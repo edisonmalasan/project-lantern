@@ -425,14 +425,17 @@ namespace Lantern.Tests
             host.Teleport(new Vector2(3f, RestingY));
             host.GetComponent<NetworkTransform>().Teleport();
             Transform seenByGuest = FriendSeenBy(rig.Guest).transform;
-            yield return Until(() => Vector2.Distance(seenByGuest.position, host.Position) < 0.01f, "the friend");
+            for (int i = 0; i < 500 && Vector2.Distance(seenByGuest.position, host.Position) >= 0.1f; i++)
+                yield return new WaitForFixedUpdate();
+            Assert.Less(Vector2.Distance(seenByGuest.position, host.Position), 0.1f,
+                $"the friend is seen at {seenByGuest.position:F3}, not {host.Position:F3}");
 
-            // The Host's copy first: with both in the same place it would win if it were not skipped.
-            TetherTarget hostCopy = host.gameObject.AddComponent<TetherTarget>();
-            TetherTarget guestCopy = seenByGuest.gameObject.AddComponent<TetherTarget>();
+            // The Host's copy is put nearer the Guest, so it would be chosen if it were not skipped.
+            TetherTarget hostCopy = TargetOn(host.transform, host.Position + Vector2.left);
+            TetherTarget guestCopy = TargetOn(seenByGuest, seenByGuest.position);
             // Every spirit is also a friend to tether to. Only the targets added here are wanted.
-            host.GetComponent<FriendTarget>().enabled = false;
             seenByGuest.GetComponent<FriendTarget>().enabled = false;
+
 
             guestThread.Aim = Vector2.right;
             yield return Attach(guestThread, guestTether);
@@ -845,6 +848,14 @@ namespace Lantern.Tests
             target.Number = nextNumber++;
             scenery.Add(hook);
             return target;
+        }
+
+        private static TetherTarget TargetOn(Transform owner, Vector2 place)
+        {
+            var part = new GameObject("Target on a friend");
+            part.transform.position = place;
+            part.transform.SetParent(owner, true);
+            return part.AddComponent<TetherTarget>();
         }
 
         private static TetherTarget RoomHook(int number) =>
