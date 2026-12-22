@@ -88,7 +88,12 @@ namespace Lantern.Tests
             Assert.IsFalse(Object.FindAnyObjectByType<PauseMenu>().IsOpen);
             Assert.IsTrue(InputSystem.actions.FindActionMap("Player").enabled);
 
+            // This session cannot use Steam, so Invite says why.
             yield return Press(Key.Escape);
+            yield return Press(Key.DownArrow);
+            yield return Focused("Invite a friend");
+            yield return Press(Key.Enter);
+            Assert.IsTrue(OnScreen(UiText.NeedsNormalStart));
             yield return Press(Key.DownArrow);
             yield return Focused("Leave");
             yield return Press(Key.Enter);
@@ -118,6 +123,8 @@ namespace Lantern.Tests
 
             yield return Press(GamepadButton.Start);
             yield return Press(GamepadButton.DpadDown);
+            yield return Press(GamepadButton.DpadDown);
+            yield return Focused("Leave");
             yield return Press(GamepadButton.South);
             yield return OnTheStartScreen(session);
 
@@ -158,10 +165,41 @@ namespace Lantern.Tests
             yield return Press(Key.Enter);
             yield return InTheGame(guest, spirits: 2);
 
+            // A Guest has no Invite button.
+            yield return Press(Key.Escape);
+            yield return Focused("Resume");
+            Assert.IsNull(GameObject.Find(UiText.Invite));
+            yield return Press(Key.DownArrow);
+            yield return Focused("Leave");
+
             host.Leave();
             yield return OnTheStartScreen(guest);
             Assert.IsTrue(OnScreen("The Host left the game."));
             yield return Focused("Play");
+        }
+
+        [UnityTest]
+        public IEnumerator AFriendsInvitationCanBeAcceptedAtTheStartScreen()
+        {
+            var steam = new SteamStandIn(myId: 222);
+            GameSession session = NewSession(changesScenes: true, steam.Setup);
+            yield return SceneManager.LoadSceneAsync(GameSession.StartScene);
+            yield return Focused("Play");
+            steam.Lobbies.AddFriendsLobby(2, Lantern.Steam.SteamLobby.MarkerValue, 111);
+
+            steam.Lobbies.Accept(2);
+            steam.Lobbies.FinishJoin(false);
+            Assert.IsTrue(OnScreen(Lantern.Steam.SteamLobby.JoinFailedMessage));
+
+            steam.Lobbies.Accept(2);
+            steam.Lobbies.FinishJoin(true);
+            Assert.AreEqual(SessionState.Joining, session.State);
+            Assert.IsTrue(OnScreen(UiText.Joining));
+
+            yield return Press(Key.Escape);
+            yield return Until(() => session.State == SessionState.Idle, "joining to be cancelled");
+            CollectionAssert.AreEqual(new ulong[] { 2 }, steam.Lobbies.Left);
+            Object.Destroy(steam.Service.gameObject);
         }
 
         [UnityTest]
@@ -174,9 +212,9 @@ namespace Lantern.Tests
             yield return InTheGame(session, spirits: 1);
         }
 
-        private GameSession NewSession(bool changesScenes)
+        private GameSession NewSession(bool changesScenes, SteamSetup steam = null)
         {
-            GameSession session = GameSession.Create(changesScenes, port);
+            GameSession session = GameSession.Create(changesScenes, port, steam);
             sessions.Add(session);
             return session;
         }

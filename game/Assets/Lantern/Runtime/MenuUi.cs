@@ -47,6 +47,15 @@ namespace Lantern
             return label;
         }
 
+        /// <summary>A label with room for a message of several lines.</summary>
+        public static Text Message(Transform parent)
+        {
+            Text label = Label(parent, "");
+            label.rectTransform.sizeDelta = new Vector2(1200, FontSize * 4f);
+            label.verticalOverflow = VerticalWrapMode.Overflow;
+            return label;
+        }
+
         public static Button Button(Transform parent, string text, UnityEngine.Events.UnityAction onClick)
         {
             var button = Control<Button>(parent, text);
