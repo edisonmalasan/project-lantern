@@ -1,9 +1,54 @@
+using FishNet.Component.Transforming;
+using FishNet.Connection;
 using FishNet.Object;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Lantern
 {
-    /// <summary>A player character. For now only a visible shape that FishNet spawns for each player.</summary>
+    /// <summary>
+    /// A player character. The owning player's PC moves it; everyone else is shown where it was sent
+    /// (ADR 0001).
+    /// </summary>
+    [RequireComponent(typeof(LanternMovement), typeof(NetworkTransform))]
     public sealed class LanternSpirit : NetworkBehaviour
     {
+        private DeviceInput devices;
+
+        public LanternMovement Movement => GetComponent<LanternMovement>();
+
+        public override void OnStartClient() => ApplyOwnership();
+
+        public override void OnOwnershipClient(NetworkConnection previousOwner) => ApplyOwnership();
+
+        public override void OnStopClient() => ReleaseDevices();
+
+        private void ApplyOwnership()
+        {
+            LanternMovement movement = Movement;
+            var body = GetComponent<Rigidbody2D>();
+            GetComponent<NetworkTransform>().SetInterpolation((ushort)movement.Settings.remoteSmoothingTicks);
+
+            if (IsOwner)
+            {
+                devices ??= new DeviceInput(InputSystem.actions);
+                movement.InputSource = devices;
+                body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            }
+            else
+            {
+                ReleaseDevices();
+                // The network moves the transform directly; physics must not smooth over it.
+                body.interpolation = RigidbodyInterpolation2D.None;
+            }
+            movement.enabled = IsOwner;
+        }
+
+        private void ReleaseDevices()
+        {
+            devices?.Dispose();
+            devices = null;
+            Movement.InputSource = null;
+        }
     }
 }
