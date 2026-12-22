@@ -33,6 +33,14 @@ Move with A/D or the arrows, jump with Space, dash with Left Shift or K. On a co
 - Anything solid must be on the `Ground` layer.
 - Tests feed input by setting `LanternMovement.InputSource` to a `ScriptedInput`.
 
+### Combat
+
+Attack with left mouse or J (west button); hold up or down on Move for an up or down swing. Hold F (north button) to heal.
+
+- Tune numbers in `Assets/Lantern/Resources/CombatSettings.asset`.
+- Anything the blade can hurt has a `Damageable` and a collider; only the Host changes its health. An attack that hurts players comes from an `AttackSource`.
+- `TakeControl` tells the code it replaces through `IMovementControl.Cancelled`. A knockback takes control, so a swing or pull must let go there.
+
 ### Run the tests
 
 Close the Editor, then from the repo root:
