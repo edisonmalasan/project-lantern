@@ -430,6 +430,9 @@ namespace Lantern.Tests
             // The Host's copy first: with both in the same place it would win if it were not skipped.
             TetherTarget hostCopy = host.gameObject.AddComponent<TetherTarget>();
             TetherTarget guestCopy = seenByGuest.gameObject.AddComponent<TetherTarget>();
+            // Every spirit is also a friend to tether to. Only the targets added here are wanted.
+            host.GetComponent<FriendTarget>().enabled = false;
+            seenByGuest.GetComponent<FriendTarget>().enabled = false;
 
             guestThread.Aim = Vector2.right;
             yield return Attach(guestThread, guestTether);
