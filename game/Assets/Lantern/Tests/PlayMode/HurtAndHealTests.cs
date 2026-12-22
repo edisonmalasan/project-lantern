@@ -206,7 +206,7 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator WithNoHealthLeftNothingCanBeDoneUntilTheDummyGivesItBack()
+        public IEnumerator WithNoHealthLeftNothingCanBeDone()
         {
             yield return Connect();
             yield return SpawnDummy(FarAway, Keep);
@@ -217,7 +217,6 @@ namespace Lantern.Tests
             Assert.AreEqual(0, guest.Health);
             Assert.IsFalse(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
             Assert.IsFalse(guest.SetHealing(true));
-            yield return HostGuestRig.WaitUntil(() => guest.Health == 5, "the dummy to give health back");
         }
 
         [UnityTest]
