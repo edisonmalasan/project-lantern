@@ -56,6 +56,7 @@ Move                A and D, or arrow keys    Left stick or D-pad
 Jump                Space                     South button (A)
 Dash                Left Shift or K           Right shoulder, right trigger or east button (B)
 Attack              Left mouse or J           West button (X)
+Swing up or down    Hold up or down (W and S, or arrows, or stick) while you attack
 Heal (hold)         F                         North button (Y)
 Tether (hold)       Right mouse or L          Left trigger or left shoulder
 Aim the Tether      Mouse                     Right stick
