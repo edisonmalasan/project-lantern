@@ -1,0 +1,280 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Lantern
+{
+    /// <summary>
+    /// How the Bell and its attacks look on this PC, all from plain squares. It only reads BellBoss.
+    /// Every warning changes the bell's shape as well as its colour, and nothing flashes fast.
+    /// </summary>
+    [RequireComponent(typeof(BellBoss))]
+    public sealed class BellLook : MonoBehaviour
+    {
+        private const int DotsPerRing = 72;
+        // The Clapper's flashes while breaking, per second. No more than three.
+        private const float BreakFlashes = 2f;
+
+        private static readonly Color Bronze = new Color(0.62f, 0.5f, 0.3f);
+        private static readonly Color Armoured = new Color(0.36f, 0.42f, 0.52f);
+        private static readonly Color SlamColour = new Color(0.9f, 0.25f, 0.18f);
+        private static readonly Color SweepColour = new Color(0.72f, 0.3f, 0.85f);
+        private static readonly Color TollColour = new Color(1f, 0.88f, 0.45f);
+        private static readonly Color WeakColour = new Color(0.45f, 1f, 0.95f);
+        private static readonly Color Dead = new Color(0.25f, 0.25f, 0.27f);
+
+        [SerializeField] private Transform bell;
+        [SerializeField] private SpriteRenderer body;
+        [SerializeField] private SpriteRenderer clapper;
+
+        private BellBoss boss;
+        private SpriteRenderer lip, leftLip, rightLip, crown, core, chain, shadow, fin;
+        private SpriteRenderer[] teeth, cracks;
+        private readonly List<SpriteRenderer> waves = new();
+        private readonly List<SpriteRenderer> dots = new();
+
+        /// <summary>How many shapes of the current attack are on screen, apart from the bell itself.</summary>
+        public int AttackShapes
+        {
+            get
+            {
+                int showing = shadow.enabled ? 1 : 0;
+                foreach (SpriteRenderer shape in waves)
+                    showing += shape.enabled ? 1 : 0;
+                foreach (SpriteRenderer shape in dots)
+                    showing += shape.enabled ? 1 : 0;
+                return showing;
+            }
+        }
+
+        private static BellSettings Settings => BellSettings.Current;
+
+        private void Awake()
+        {
+            boss = GetComponent<BellBoss>();
+            Vector2 size = Settings.bellSize;
+            body.transform.localScale = new Vector3(size.x - 0.3f, size.y, 1f);
+
+            chain = Shape("Chain", transform, -2);
+            shadow = Shape("Shadow", transform, -1);
+            crown = Shape("Crown", bell, 1);
+            crown.transform.localPosition = new Vector2(0f, size.y / 2f + 0.15f);
+            crown.transform.localScale = new Vector3(size.x * 0.4f, 0.4f, 1f);
+            lip = Shape("Lip", bell, 1);
+            leftLip = Shape("LeftLip", bell, 1);
+            rightLip = Shape("RightLip", bell, 1);
+            core = Shape("Core", bell, 2);
+            core.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            fin = Shape("Fin", bell, -1);
+            teeth = new[] { Tooth(-0.3f), Tooth(0f), Tooth(0.3f) };
+            cracks = new[] { Crack(0.1f, 0.9f, 25f), Crack(-0.15f, 0.2f, -30f), Crack(0.15f, -0.5f, 20f) };
+        }
+
+        private void LateUpdate()
+        {
+            BellPattern pattern = boss.Pattern != null && boss.PatternTime >= 0f ? boss.Pattern : null;
+            float time = pattern != null ? boss.PatternTime : 0f;
+            bool warning = pattern != null && time < pattern.Warning;
+            float grown = warning ? time / pattern.Warning : 1f;
+
+            Colour(pattern);
+            ShapeBell(pattern, warning, grown);
+            DrawChain();
+            DrawShadow(pattern, warning, grown);
+            DrawWaves(pattern, time);
+            DrawRings(pattern, time);
+        }
+
+        private void Colour(BellPattern pattern)
+        {
+            Color colour = boss.IsClapperBroken ? Armoured : Bronze;
+            colour = pattern switch
+            {
+                SlamPattern slam when boss.PatternTime < slam.Lands => SlamColour,
+                SweepPattern => SweepColour,
+                TollPattern => TollColour,
+                _ => colour
+            };
+            if (boss.Phase == BellPhase.Breaking)
+                colour = Color.Lerp(colour, Color.white, 0.5f + 0.5f * Mathf.Sin(Time.time * BreakFlashes * 2f * Mathf.PI));
+            if (boss.Phase == BellPhase.Defeated)
+                colour = Dead;
+
+            body.color = colour;
+            crown.color = lip.color = leftLip.color = rightLip.color = Color.Lerp(colour, Color.black, 0.3f);
+        }
+
+        private void ShapeBell(BellPattern pattern, bool warning, float grown)
+        {
+            Vector2 size = Settings.bellSize;
+            float bottom = -size.y / 2f;
+            bool broken = boss.IsClapperBroken;
+            bool open = boss.IsWeakPointOpen;
+
+            // Slam: the lip flares wide and teeth come out under it.
+            bool slamming = warning && pattern is SlamPattern;
+            float flare = slamming ? 1f + 0.6f * grown : 1f;
+
+            // The whole lip, until the Clapper breaks: then it is two pieces, wider apart while open.
+            lip.enabled = !broken;
+            leftLip.enabled = rightLip.enabled = broken;
+            lip.transform.localPosition = new Vector2(0f, bottom + 0.2f);
+            lip.transform.localScale = new Vector3(size.x * flare, 0.4f, 1f);
+            float apart = size.x * (open ? 0.55f : 0.27f) * flare;
+            Piece(leftLip, new Vector2(-apart, bottom + 0.2f), -14f, size.x * 0.45f * flare);
+            Piece(rightLip, new Vector2(apart, bottom + 0.2f), 14f, size.x * 0.45f * flare);
+
+            foreach (SpriteRenderer tooth in teeth)
+            {
+                tooth.enabled = slamming;
+                tooth.color = SlamColour;
+            }
+            foreach (SpriteRenderer crack in cracks)
+                crack.enabled = broken;
+
+            // Sweep: a blade sticks out of the side it is about to swing towards.
+            fin.enabled = pattern is SweepPattern sweep && (warning || sweep.IsSwinging(boss.PatternTime));
+            if (fin.enabled)
+            {
+                float side = ((SweepPattern)pattern).Direction;
+                fin.transform.localPosition = new Vector2(side * size.x * 0.55f, -size.y * 0.2f);
+                fin.transform.localScale = new Vector3(1.6f * grown, 0.35f, 1f);
+                fin.color = Color.white;
+            }
+
+            // Toll: a light grows inside. The open weak point is a bigger one, lower down, in its own colour.
+            float glow = warning && pattern is TollPattern ? grown : pattern is TollPattern ? 1f : 0f;
+            core.enabled = (open || glow > 0f) && boss.Phase != BellPhase.Defeated;
+            core.transform.localPosition = new Vector2(0f, open ? -size.y / 4f : 0f);
+            float width = open ? size.x * 0.55f : size.x * 0.6f * glow;
+            core.transform.localScale = new Vector3(width, width, 1f);
+            core.color = open ? WeakColour : Color.white;
+
+            clapper.enabled = !broken;
+        }
+
+        private void DrawChain()
+        {
+            // From the rail to the top of the bell.
+            float rail = transform.position.y + BossArena.RailHeight;
+            float top = bell.position.y + Settings.bellSize.y / 2f;
+            float length = Mathf.Max(0f, rail - top);
+            chain.enabled = boss.Phase != BellPhase.Defeated;
+            chain.transform.position = new Vector3(bell.position.x, top + length / 2f);
+            chain.transform.localScale = new Vector3(0.15f, length, 1f);
+            chain.color = Armoured;
+        }
+
+        /// <summary>Where a Slam will land.</summary>
+        private void DrawShadow(BellPattern pattern, bool warning, float grown)
+        {
+            shadow.enabled = pattern is SlamPattern && (warning || boss.PatternTime < ((SlamPattern)pattern).Lands);
+            if (!shadow.enabled)
+                return;
+
+            shadow.transform.localPosition = new Vector2(pattern.Order.ToX, 0.1f);
+            shadow.transform.localScale = new Vector3(Settings.bellSize.x * Mathf.Lerp(0.4f, 1f, grown), 0.2f, 1f);
+            shadow.color = new Color(SlamColour.r, SlamColour.g, SlamColour.b, 0.8f);
+        }
+
+        private void DrawWaves(BellPattern pattern, float time)
+        {
+            int used = 0;
+            if (pattern is SlamPattern slam)
+            {
+                foreach (Bounds wave in slam.Waves(time))
+                {
+                    SpriteRenderer shape = Pooled(waves, used++, "Wave");
+                    shape.transform.localPosition = wave.center;
+                    shape.transform.localScale = wave.size;
+                    shape.color = TollColour;
+                }
+            }
+            HideFrom(waves, used);
+        }
+
+        private void DrawRings(BellPattern pattern, float time)
+        {
+            int used = 0;
+            if (pattern is TollPattern toll)
+            {
+                for (int ring = 0; ring < toll.Count; ring++)
+                {
+                    float radius = toll.Radius(ring, time);
+                    if (radius < 0f)
+                        continue;
+
+                    for (int dot = 0; dot < DotsPerRing; dot++)
+                    {
+                        float degrees = dot * 360f / DotsPerRing;
+                        float radians = degrees * Mathf.Deg2Rad;
+                        Vector2 at = toll.Centre + new Vector2(Mathf.Cos(radians), Mathf.Sin(radians)) * radius;
+                        // Nothing under the floor or beyond the walls.
+                        if (toll.InGap(ring, degrees) || at.y < 0f || Mathf.Abs(at.x) > Settings.arenaHalfWidth)
+                            continue;
+
+                        SpriteRenderer shape = Pooled(dots, used++, "Ring");
+                        shape.transform.localPosition = at;
+                        shape.transform.localRotation = Quaternion.Euler(0f, 0f, degrees);
+                        float along = 2f * Mathf.PI * radius / DotsPerRing;
+                        shape.transform.localScale = new Vector3(Settings.ringThickness, along * 1.1f, 1f);
+                        shape.color = TollColour;
+                    }
+                }
+            }
+            HideFrom(dots, used);
+        }
+
+        private static void Piece(SpriteRenderer piece, Vector2 at, float degrees, float width)
+        {
+            piece.transform.localPosition = at;
+            piece.transform.localRotation = Quaternion.Euler(0f, 0f, degrees);
+            piece.transform.localScale = new Vector3(width, 0.4f, 1f);
+        }
+
+        private SpriteRenderer Tooth(float share)
+        {
+            SpriteRenderer tooth = Shape("Tooth", bell, 0);
+            tooth.transform.localPosition = new Vector2(share * Settings.bellSize.x, -Settings.bellSize.y / 2f);
+            tooth.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            tooth.transform.localScale = new Vector3(0.45f, 0.45f, 1f);
+            return tooth;
+        }
+
+        private SpriteRenderer Crack(float x, float y, float degrees)
+        {
+            SpriteRenderer crack = Shape("Crack", bell, 1);
+            crack.transform.localPosition = new Vector2(x, y);
+            crack.transform.localRotation = Quaternion.Euler(0f, 0f, degrees);
+            crack.transform.localScale = new Vector3(0.18f, 1.1f, 1f);
+            crack.color = new Color(0.08f, 0.06f, 0.08f);
+            return crack;
+        }
+
+        private SpriteRenderer Pooled(List<SpriteRenderer> pool, int index, string what)
+        {
+            if (index == pool.Count)
+                pool.Add(Shape(what, transform, 2));
+            pool[index].enabled = true;
+            return pool[index];
+        }
+
+        private static void HideFrom(List<SpriteRenderer> pool, int used)
+        {
+            for (int i = used; i < pool.Count; i++)
+                pool[i].enabled = false;
+        }
+
+        /// <summary>A hidden square, drawn like the body.</summary>
+        private SpriteRenderer Shape(string what, Transform parent, int order)
+        {
+            var shape = new GameObject(what).AddComponent<SpriteRenderer>();
+            shape.transform.SetParent(parent, false);
+            shape.sprite = body.sprite;
+            shape.sharedMaterial = body.sharedMaterial;
+            shape.sortingOrder = body.sortingOrder + order;
+            // The crown and chain are always shown; the rest are switched on when needed.
+            shape.enabled = what is "Crown" or "Chain";
+            return shape;
+        }
+    }
+}
