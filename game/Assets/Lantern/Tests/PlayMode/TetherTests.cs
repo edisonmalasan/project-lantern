@@ -197,11 +197,16 @@ namespace Lantern.Tests
             Assert.LessOrEqual(fastest, settings.maxSpeed + 0.01f);
             Assert.Greater(fastest, 0.9f * settings.maxSpeed, "the swing really reached the cap");
 
+            // The jump asks for far more than the cap. Afterwards the fall is an ordinary one.
             guestInput.PressJump();
             for (int i = 0; i < 40; i++)
             {
                 yield return Steps(1);
-                Assert.LessOrEqual(guest.Velocity.magnitude, settings.maxSpeed + 0.01f, $"{i} steps after letting go");
+                Vector2 velocity = guest.Velocity;
+                string when = $"{i} steps after letting go";
+                Assert.LessOrEqual(Mathf.Abs(velocity.x), settings.maxSpeed + 0.01f, when);
+                Assert.LessOrEqual(velocity.y, settings.maxSpeed + 0.01f, when);
+                Assert.GreaterOrEqual(velocity.y, -guest.Settings.maxFallSpeed - 0.01f, when);
             }
         }
 
@@ -411,6 +416,55 @@ namespace Lantern.Tests
             hostThread.LetGo();
             guestThread.LetGo();
             yield return NothingShown(hostsView, guestsView);
+        }
+
+        [UnityTest]
+        public IEnumerator ATargetOnAFriendIsShownOnBothScreensFromEachSidesOwnCopy()
+        {
+            yield return Play();
+            host.Teleport(new Vector2(3f, RestingY));
+            host.GetComponent<NetworkTransform>().Teleport();
+            Transform seenByGuest = FriendSeenBy(rig.Guest).transform;
+            yield return Until(() => Vector2.Distance(seenByGuest.position, host.Position) < 0.01f, "the friend");
+
+            // The Host's copy first: with both in the same place it would win if it were not skipped.
+            TetherTarget hostCopy = host.gameObject.AddComponent<TetherTarget>();
+            TetherTarget guestCopy = seenByGuest.gameObject.AddComponent<TetherTarget>();
+
+            guestThread.Aim = Vector2.right;
+            yield return Attach(guestThread, guestTether);
+            Assert.AreSame(guestCopy, guestTether.Shown);
+            LanternTether seenByHost = FriendSeenBy(rig.Host).GetComponent<LanternTether>();
+            yield return HostGuestRig.WaitUntil(() => seenByHost.Shown == hostCopy, "the Host to see it");
+
+            Object.Destroy(guestCopy);
+            yield return Steps(2);
+            Assert.IsFalse(guestTether.IsAttached, "the target went");
+            yield return NothingShown(guestTether, seenByHost);
+        }
+
+        [Test]
+        public void ATargetThatIsGoneIsNeverTakenForARoomHookWithTheSameNumber()
+        {
+            TetherTarget hook = Hook(0f, 4f);
+            var link = new TetherLink().AfterAttach(false, null, hook.Number, 1);
+            Assert.AreSame(hook, link.Find());
+
+            // What a link to a networked object reads as once that object is gone.
+            link = link.AfterAttach(true, null, hook.Number, 2);
+            Assert.IsNull(link.Find());
+        }
+
+        [Test]
+        public void ALateMessageNeverEndsOrReplacesANewerTether()
+        {
+            TetherLink link = new TetherLink().AfterAttach(false, null, 1, 1).AfterAttach(false, null, 2, 2);
+
+            Assert.IsTrue(link.AfterDetach(1).Attached, "the end of an older one");
+            Assert.AreEqual(2, link.AfterAttach(false, null, 1, 1).Number, "an older one");
+            Assert.IsFalse(link.AfterDetach(2).Attached, "its own end");
+            Assert.IsFalse(link.AfterDetach(2).AfterAttach(false, null, 2, 2).Attached, "after its end");
+            Assert.IsTrue(link.AfterDetach(2).AfterAttach(false, null, 3, 3).Attached, "the next one");
         }
 
         [UnityTest]

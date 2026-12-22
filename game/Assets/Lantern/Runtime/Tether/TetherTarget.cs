@@ -68,9 +68,16 @@ namespace Lantern
             }
         }
 
-        /// <summary>The target with this identity, if it exists here and can be attached to.</summary>
-        public static TetherTarget Find(NetworkObject owner, int number)
+        /// <summary>
+        /// The target with this identity, if it exists here and can be attached to. networked says the
+        /// target is part of a networked object: once that is gone, a room hook with the same number
+        /// is not a match.
+        /// </summary>
+        public static TetherTarget Find(bool networked, NetworkObject owner, int number)
         {
+            if (networked && owner == null)
+                return null;
+
             // A networked owner has its own copy on each side, so look inside it.
             IReadOnlyList<TetherTarget> candidates =
                 owner != null ? owner.GetComponentsInChildren<TetherTarget>() : All;

@@ -35,6 +35,8 @@ namespace Lantern
         private TetherTarget target, aimed;
         private bool wasTight;
         private long step, pressedAt = Never;
+        // Counts this player's attachments, so that a late message cannot end a newer one.
+        private uint attachment;
 
         public ITetherInput InputSource { get; set; }
         public TetherSettings Settings => settings;
@@ -58,8 +60,7 @@ namespace Lantern
                 if (IsOwner)
                     return IsAttached ? target : null;
 
-                TetherLink shared = link.Value;
-                return shared.Attached ? TetherTarget.Find(shared.Owner, shared.Number) : null;
+                return link.Value.Find();
             }
         }
 
@@ -198,6 +199,9 @@ namespace Lantern
             {
                 if (!Usable(candidate) || candidate.transform.IsChildOf(transform))
                     continue;
+                // Tests run the Host and a Guest in one process, where each sees the other's copies too.
+                if (candidate.Owner != null && candidate.Owner.NetworkManager != NetworkManager)
+                    continue;
 
                 Vector2 to = candidate.Position - from;
                 float distance = to.magnitude;
@@ -241,7 +245,8 @@ namespace Lantern
             pressedAt = Never;
             Length = Mathf.Clamp(Vector2.Distance(movement.Position, to.Position), settings.minLength, settings.reach);
             ShowAim(null);
-            ShareAttach(to.Owner, to.Number);
+            NetworkObject owner = to.Owner;
+            ShareAttach(owner != null, owner, to.Number, ++attachment);
         }
 
         private void Drop() => Drop(keepSpeed: false);
@@ -259,7 +264,7 @@ namespace Lantern
             if (keepSpeed && !movement.IsGrounded)
                 movement.KeepMomentum(settings.releaseAirDrag, settings.maxSpeed);
             if (share && IsSpawned && IsClientStarted)
-                ShareDetach();
+                ShareDetach(attachment);
         }
 
         /// <summary>Jump and dash leave the swing before movement uses them, so both act in the same step.</summary>
@@ -361,19 +366,36 @@ namespace Lantern
         void IMovementControl.Cancelled() => Drop();
 
         [ServerRpc]
-        private void ShareAttach(NetworkObject owner, int number) =>
-            link.Value = new TetherLink { Attached = true, Owner = owner, Number = number };
+        private void ShareAttach(bool networked, NetworkObject owner, int number, uint id) =>
+            link.Value = link.Value.AfterAttach(networked, owner, number, id);
 
         [ServerRpc]
-        private void ShareDetach() => link.Value = default;
+        private void ShareDetach(uint id) => link.Value = link.Value.AfterDetach(id);
     }
 
     /// <summary>What a Tether is attached to, in a form that means the same on every PC.</summary>
     public struct TetherLink
     {
         public bool Attached;
-        /// <summary>The networked object the target is part of, or none for a fixed part of the room.</summary>
+        /// <summary>
+        /// Whether the target is part of a networked object. Kept apart from Owner, which reads as none
+        /// once that object is gone and must not then be taken for a fixed part of the room.
+        /// </summary>
+        public bool Networked;
         public NetworkObject Owner;
         public int Number;
+        /// <summary>Which of the player's attachments this is, counting up.</summary>
+        public uint Id;
+
+        /// <summary>The link once attachment id is made. An older one changes nothing.</summary>
+        public TetherLink AfterAttach(bool networked, NetworkObject owner, int number, uint id) => id <= Id
+            ? this
+            : new TetherLink { Attached = true, Networked = networked, Owner = owner, Number = number, Id = id };
+
+        /// <summary>The link once attachment id is over. A newer one is left alone.</summary>
+        public TetherLink AfterDetach(uint id) => id < Id ? this : new TetherLink { Id = id };
+
+        /// <summary>The target on this screen, or none.</summary>
+        public TetherTarget Find() => Attached ? TetherTarget.Find(Networked, Owner, Number) : null;
     }
 }
