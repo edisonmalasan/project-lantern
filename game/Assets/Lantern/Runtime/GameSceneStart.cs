@@ -1,17 +1,18 @@
-using FishNet.Managing;
 using UnityEngine;
 
 namespace Lantern
 {
-    /// <summary>Starts this game as the Host when the scene opens. A solo game is a Host with no Guests.</summary>
-    public sealed class HostStarter : MonoBehaviour
+    /// <summary>
+    /// Sits in the game scene. Adds the pause menu, and when the scene was opened directly in the Editor
+    /// starts a solo game. A solo game is a Host with no Guests.
+    /// </summary>
+    public sealed class GameSceneStart : MonoBehaviour
     {
-        [SerializeField] private NetworkManager networkManager;
-
         private void Start()
         {
-            networkManager.ServerManager.StartConnection();
-            networkManager.ClientManager.StartConnection("127.0.0.1");
+            gameObject.AddComponent<PauseMenu>();
+            if (GameSession.Current.State == SessionState.Idle)
+                GameSession.Current.Play();
         }
     }
 }
