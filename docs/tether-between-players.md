@@ -1,6 +1,8 @@
 # The Tether between two players
 
-Status: accepted by the lead agent for issue #7, 2026-12-23. Nothing here is built or played yet, and the developer has not judged the feel. It extends the hook Tether from issue #5, read before that branch was finished. Terms are in [GLOSSARY.md](../GLOSSARY.md).
+Status: accepted by the lead agent for issue #7, 2026-12-23, and built for it the same day. It is tested in Unity between a Host and a Guest on a simulated bad connection. **Nobody has played it yet**, so the developer has not judged the feel. It extends the hook Tether from issue #5. Terms are in [GLOSSARY.md](../GLOSSARY.md).
+
+The code is `LanternTether.Friend.cs`, `FriendTarget.cs` and `FriendPull.cs` in `game/Assets/Lantern/Runtime/Tether/`.
 
 In this document the **holder** is the player whose thread it is, and the **friend** is the player it is attached to.
 
@@ -26,7 +28,8 @@ This swaps the order in the spec (#1), which tries the spring first. A well-damp
 | Friend runs, falls or swings on a hook | The holder is towed, within the limits below. The thread is slack when the friend comes closer |
 | Both in the air | The same. The friend's fall is unchanged, so two falling players do not hold each other up |
 | Both press at once | Only one Tether may join two players. The first request to reach the Host wins and the other is refused. With more players, refuse any Tether that would close a ring |
-| Tap: let go within 0.18 s | The thread ends and the friend's PC pulls the friend towards the holder. If the friend is already hanging from you, your button does only this |
+| Tap: let go within 0.18 s | The thread ends and the friend's PC pulls the friend towards the holder. If the friend is already hanging from you, your button does only this (still on letting go) |
+| A friend and a hook are both near | The usual aim decides. Point within `friendPointDegrees` of the friend with the mouse or right stick and the friend wins |
 | Someone becomes a Ghost | The Host ends every Tether to or from them |
 
 **The holder's PC, every physics step:**
@@ -36,7 +39,13 @@ This swaps the order in the spec (#1), which tries the spring first. A well-damp
 3. Limit how much the thread changes the speed in one step to `friendPullLimit` × 0.02 s. What is left over becomes stretch, taken back at `friendCatchUp`.
 4. Limit the total speed to `maxSpeed`.
 
+A hook swing stops dead against a wall or ceiling. A swing from a friend does not: ordinary movement stops at the wall, and the thread stretches until it breaks.
+
 **The pull, on the friend's PC**, is an `IMovementControl`, not a push. A single push cannot do the job: rising 6 units needs √(2 × 54 × 6) = 25 units per second, above the limit of 22. The friend goes **straight up until level with the holder, then across**. A straight line catches under the edge of the ledge the holder stands on. It ends near the holder, after `pullTime`, or on the friend's jump, dash or knockback. It is ignored during a dash, a paused game, or the 0.5 s after a break.
+
+The place to go to is taken once, as the pull starts. A friend already higher than it flies straight there. "Near the holder" counts only once level, or the friend would drop off below the edge. A pull takes over from anything else moving the friend, a hook swing or a knockback included. A friend pulled off the floor can still make an ordinary late jump in the first 0.1 s.
+
+An accepted pull cancels the friend's heal, keeping the Light, and none can start until the pull is over: healing means almost standing still ([first-fight.md](first-fight.md)). A Heal still held then starts a new one from zero.
 
 ### Messages
 
@@ -47,9 +56,10 @@ All are reliable: they can be late but not lost. Positions keep using `NetworkTr
 | `ShareAttach(owner, number, id)` | holder → Host | "I attached." The Host first clears this holder's old link, even if it then refuses |
 | `ShareDetach(id)` | holder → Host | "I let go" |
 | `RequestPull(friend)` | holder → Host | Sent instead of `ShareDetach` after a tap |
-| `ShakeOff()` | friend → Host | "Whoever holds me, stop" |
-| `EndTether(id)` | Host → holder | Refused, or ended by someone else |
-| `Pull(holder)` | Host → everyone | The friend's PC moves; the others draw the thread for `pullTime` |
+| `ShakeOff()` | friend → Host | "Whoever holds me, stop." Sent on a jump, dash or instant move while their screen shows a thread on them, and whenever a pull of theirs ends |
+| `EndTether(id, refused)` | Host → holder | Refused, or ended by someone else |
+| `Pull(holder)` | Host → everyone, on the friend | The friend's PC moves; the others draw the thread for `pullTime` |
+| `PullOver()` | Host → everyone but the friend | Sent on each `ShakeOff`: a pull that ended early stops being drawn |
 | `link` (exists, add `id`) | Host → everyone | What to draw, also for late joiners |
 
 `EndTether` is needed as well as `link`. An attach and its end within one network tick may be merged, and the holder would never hear that it ended.
@@ -84,7 +94,7 @@ At 150 ms round trip a friend is drawn about **0.21 s** in the past: 0.075 s of 
 | Holder is knocked back, falls into a `FallReturn`, or is moved instantly | Holder's PC | At once |
 | Friend is knocked back | Nobody | It holds, unless stretched too far |
 | Friend is moved instantly | Friend's PC | Sends `ShakeOff` |
-| Refused, both at once, Ghost, restart | Host | `EndTether` |
+| Refused, both at once, Ghost, restart | Host | `EndTether`. A restart calls `EndTethers()` |
 | Holder or friend disconnects or leaves | Host, when their player is removed | `link` cleared; the other PC sees its target vanish and lets go |
 | Host leaves | Everyone | The session ends |
 
@@ -93,9 +103,12 @@ At 150 ms round trip a friend is drawn about **0.21 s** in the past: 0.075 s of 
 - The holder only has to let go of the button. After a refusal, a new press is needed.
 - The friend is never moved by a held thread. A pull has its own timer on the friend's PC.
 - If a connection goes silent, `GameSession` removes the player after 8 s. Until then the holder hangs from a still friend and can let go.
-- Safety net: if a holder's PC and `link` disagree for more than 1 s, the holder lets go and sends `ShareDetach` again.
+- Safety net: if a holder's PC and `link` disagree for more than 1 s of real time, the holder lets go and sends `ShareDetach` again.
 
-**The 0.5 s rule** (`reattachDelay`). After any ending, that friend cannot be attached to or pulled. The Host and the friend's PC each time it, and either may refuse. A pull counts as 0.5 s of pull **plus** 0.5 s free. Constant tapping moved a friend 21% of the time in simulation, and the friend can cancel every pull.
+**The 0.5 s rule** (`reattachDelay`). After any ending, that friend cannot be attached to or pulled. The Host and the friend's PC each time it, and either may refuse. A pull counts as 0.5 s of pull **plus** 0.5 s free, and the free time starts again when the pull really ends. Constant tapping moved a friend 21% of the time in simulation, and the friend can cancel every pull.
+
+- The holder's PC waits too: it does not highlight or attach to the friend for 0.5 s after letting go, or 1 s after its own tap. Without this the holder would swing for a moment and then be refused. A refusal starts no wait.
+- The friend's PC times only its own jumps, dashes, moves and pulls, and allows 0.1 s for an uneven connection. The Host times every ending.
 
 **Same moment:** if a pull meets the friend's jump or dash, the friend wins. If both tap, the Host performs only the first pull.
 
@@ -115,10 +128,12 @@ Keep from `TetherSettings`: `reach` 6, `breakStretch` 1.5, `minLength` 1.5, `max
 | `pullEndSpeed` | 8 | Most speed kept afterwards |
 | `pullAimHeight` | 0.5 | Aim this far above the holder, to clear the ledge |
 | `reattachDelay` | 0.5 | Free time after any ending |
+| `friendPointDegrees` | 10 | Pointing this close to a friend chooses them over a hook |
+| `attachSoundVolume` | 0.5 | Loudness of the friend's chime |
 
 ## 5. Tests
 
-Use `HostGuestRig` with `SimulateBadConnection()`, and run each with the Host and then the Guest as holder.
+Use `HostGuestRig` with `SimulateBadConnection()`, and run each with the Host and then the Guest as holder. They are in `FriendTetherTests` and `FriendTetherRandomTests`. The random test uses seed 1; set `LANTERN_TETHER_SEEDS` (for example `1,2,3,4,5`) to run others.
 
 | Test | Limit |
 |---|---|
@@ -128,7 +143,7 @@ Use `HostGuestRig` with `SimulateBadConnection()`, and run each with the Host an
 | Tap from a ledge: friend level, falling beside it, on the floor below its edge, hanging | On the ledge within 1.2 s of the tap |
 | Friend jumps, then dashes | A pull stops the same step; the holder is free within 0.4 s |
 | Both hold, then both tap, in the same step | One Tether left within 0.5 s; exactly one pull |
-| Attach again after each ending | Refused 0.4 s and allowed 1 s after the ending; for a pull, count from its end |
+| Attach again after each ending | Refused 0.4 s and allowed 1 s after the ending; for a pull, count from its end. To test the Host alone the holder's own wait is switched off; a Guest then asks at 0.3 s, as the request takes about 0.1 s to arrive |
 | Every row of section 3 | Both screens show nothing within 1 s; the player runs normally |
 | Friend disconnects mid-swing and mid-pull | The other is free within 0.5 s of the removal |
 
@@ -140,10 +155,12 @@ Traps:
 
 ## 6. Later uses, not built now
 
-- **Snare (#8):** the same tap. The Host clears the snare before sending `Pull`.
-- **Boss's weak point (#8):** a `TetherTarget` on the boss. The Host starts the 2 seconds when it accepts the `link` and stops when the link ends.
-- **Ghost (#10):** the same tap. Holding a Ghost draws the thread, for the faster revival, but gives no swing. A Ghost cannot attach.
-- **Light (#10):** the Host moves 3 Light in one step, if the same link `id` lasted the whole 0.8 s.
+- **Snare (#8):** the same tap. The Host clears the snare in `LanternTether.RequestPull`, once the pull is allowed and before `Pull` is sent. A snare that holds the player with an `IMovementControl` is told through `Cancelled` when the pull takes over.
+- **Boss's weak point (#8):** a `TetherTarget` on the boss's networked object. On the Host, a player is on it while their `LanternTether.Shown` is that target. The Host starts the 2 seconds then and stops when it is not.
+- **Ghost (#10):** the same tap. Return true for a Ghost from `CanBeHeld` and `CanBePulled`, and give a held Ghost no swing. A Ghost still cannot attach.
+- **Light (#10):** the Host moves 3 Light in one step, if the same link `id` lasted the whole 0.8 s. **First change the combat rule** that healing ends every Tether (`unable` in `LanternTether.FixedUpdate`), or a player cannot hold heal while tethered to a friend.
+
+**More than two players (not built):** `FriendSideStep` remembers only one holder, so with 3 or 4 players a friend must track, hear and shake off every holder.
 
 ## 7. What only people can judge
 

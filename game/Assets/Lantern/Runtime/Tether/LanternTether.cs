@@ -11,12 +11,13 @@ namespace Lantern
     /// at once. It tells the Host only what it is attached to; the Host passes that on, so every other
     /// screen, also one that joins later, can draw the line.
     ///
-    /// The Tether never stretches beyond the length it had when attached, but can go slack.
+    /// On a hook the Tether never stretches beyond the length it had when attached, but can go slack.
+    /// Everything about a Tether to a friend is in LanternTether.Friend.cs.
     /// </summary>
     // Before LanternMovement, so attaching and letting go take effect in the same physics step.
     [DefaultExecutionOrder(-10)]
     [RequireComponent(typeof(LanternMovement), typeof(SpriteRenderer), typeof(LanternVitals))]
-    public sealed class LanternTether : NetworkBehaviour, IMovementControl
+    public sealed partial class LanternTether : NetworkBehaviour, IMovementControl
     {
         private const string SolidLayer = "Ground";
         // Within this of its full length the Tether counts as pulled tight.
@@ -80,12 +81,15 @@ namespace Lantern
             line.sharedMaterial = GetComponent<SpriteRenderer>().sharedMaterial;
             line.sortingOrder = -1;
             line.enabled = false;
+            SetUpFriend();
         }
 
         private void OnEnable()
         {
             movement.InputRead += OnInputRead;
+            movement.InputFiltered += OnInputFiltered;
             movement.Pushed += Drop;
+            movement.Teleported += OnTeleported;
         }
 
         private void OnDisable()
@@ -94,7 +98,9 @@ namespace Lantern
             ShowAim(null);
             line.enabled = false;
             movement.InputRead -= OnInputRead;
+            movement.InputFiltered -= OnInputFiltered;
             movement.Pushed -= Drop;
+            movement.Teleported -= OnTeleported;
         }
 
         public override void OnStartClient() => ApplyOwnership();
@@ -110,7 +116,7 @@ namespace Lantern
             Release(keepSpeed: false, share: false);
             ShowAim(null);
             ReleaseDevices();
-            line.enabled = false;
+            ForgetThreads();
         }
 
         // A game that is torn down may destroy this without stopping it first.
@@ -145,45 +151,77 @@ namespace Lantern
 
             step++;
             TetherInput input = InputSource?.Read(movement.Position) ?? default;
+            FriendSideStep(input.Off);
+            CheckAgainstHost();
             // A fallen player cannot swing, and healing means standing still.
             bool unable = vitals.IsFallen || vitals.ShouldStandStill;
             if (input.Off || !movement.enabled || unable)
             {
                 pressedAt = Never;
+                tapFriend = null;
                 Drop(keepSpeed: !unable);
                 ShowAim(null);
                 return;
             }
 
             if (input.Pressed)
+            {
                 pressedAt = step;
+                tapFriend = null;
+            }
 
+            LanternTether tapped = TakeTap(input.Held);
             if (IsAttached)
             {
-                bool tooFar = Usable(target) &&
+                bool lost = !Usable(target) ||
                     Vector2.Distance(movement.Position, target.Position) > settings.reach * settings.breakStretch;
-                if (!input.Held || !Usable(target) || tooFar)
-                    Drop(keepSpeed: true);
+                // Lost rather than let go, so it was no tap.
+                if (lost)
+                    tapFriend = tapped = null;
+                if (lost || !input.Held)
+                    Release(keepSpeed: true, share: tapped == null);
+                if (tapped != null)
+                    Tap(tapped);
+                return;
+            }
+            if (tapped != null)
+            {
+                Tap(tapped);
                 return;
             }
 
             ShowAim(Choose(input));
-            bool wanted = input.Held && step - pressedAt <= Mathf.RoundToInt(settings.pressEarlyTime / Time.fixedDeltaTime);
-            if (wanted && aimed != null && !movement.IsControlled)
+            bool wanted = input.Held && step - pressedAt <= Steps(settings.pressEarlyTime);
+            if (aimed == null || movement.IsControlled)
+                return;
+
+            if (aimed is FriendTarget friend && (input.Pressed || wanted))
+            {
+                ArmTap(friend.Friend);
+                // Their own Tether is on us: the button only pulls them, it cannot also hang us from them.
+                if (friend.Friend.HangsFrom(this))
+                {
+                    pressedAt = Never;
+                    return;
+                }
+            }
+            if (wanted)
                 Attach(aimed);
         }
 
         private void LateUpdate()
         {
-            TetherTarget shown = Shown;
-            line.enabled = shown != null;
-            if (shown == null)
+            if (!ThreadEnd(out Vector3 end))
+            {
+                line.enabled = false;
                 return;
+            }
 
+            line.enabled = true;
             line.widthMultiplier = settings.lineWidth;
             line.startColor = line.endColor = settings.lineColor;
             line.SetPosition(0, transform.position);
-            line.SetPosition(1, shown.transform.position);
+            line.SetPosition(1, end);
         }
 
         /// <summary>The valid target in reach that best matches the aim, with nothing solid in between.</summary>
@@ -212,8 +250,13 @@ namespace Lantern
                 float angle = Vector2.Angle(direction, to);
                 if (distance > settings.reach || angle > widest || Physics2D.Linecast(from, candidate.Position, solid))
                     continue;
+                var friend = candidate as FriendTarget;
+                if (friend != null && friend.Friend.MustWaitHere)
+                    continue;
 
                 float score = angle / widest + settings.nearnessWeight * distance / settings.reach;
+                if (friend != null && pointed && angle <= settings.friendPointDegrees)
+                    score -= PointedAt;
                 if (candidate == aimed)
                     score -= Stickiness;
                 if (score < bestScore)
@@ -244,6 +287,7 @@ namespace Lantern
             movement.TakeControl(this);
             movement.RefreshAirDash();
             target = to;
+            HoldIfFriend(to);
             IsAttached = true;
             wasTight = false;
             pressedAt = Never;
@@ -253,7 +297,12 @@ namespace Lantern
             ShareAttach(owner != null, owner, to.Number, ++attachment);
         }
 
-        private void Drop() => Drop(keepSpeed: false);
+        // Pushed or taken over: not a tap, whatever the button does next.
+        private void Drop()
+        {
+            tapFriend = null;
+            Drop(keepSpeed: false);
+        }
 
         private void Drop(bool keepSpeed) => Release(keepSpeed, share: true);
 
@@ -264,6 +313,7 @@ namespace Lantern
 
             IsAttached = false;
             target = null;
+            LetGoOfFriend();
             movement.ReleaseControl(this);
             if (keepSpeed && !movement.IsGrounded)
                 movement.KeepMomentum(settings.releaseAirDrag, settings.maxSpeed);
@@ -271,10 +321,24 @@ namespace Lantern
                 ShareDetach(attachment);
         }
 
-        /// <summary>Jump and dash leave the swing before movement uses them, so both act in the same step.</summary>
+        /// <summary>Jump and dash always break a friend's hold, even when healing is about to swallow them.</summary>
         private void OnInputRead(ref MovementInput input)
         {
-            if (!IsAttached || (!input.JumpPressed && !input.DashPressed))
+            if (input.JumpPressed || input.DashPressed)
+                BreakFree();
+        }
+
+        /// <summary>
+        /// Jump and dash leave the swing before movement uses them, so both act in the same step. Read after
+        /// combat has had its say: a press made as a heal starts must not launch the healing player.
+        /// </summary>
+        private void OnInputFiltered(ref MovementInput input)
+        {
+            if (!input.JumpPressed && !input.DashPressed)
+                return;
+
+            tapFriend = null;
+            if (!IsAttached)
                 return;
 
             bool airborne = !movement.IsGrounded;
@@ -293,21 +357,48 @@ namespace Lantern
             if (!IsAttached || target == null)
                 return false;
 
+            if (heldFriend != null)
+            {
+                SwingFromFriend(ref velocity, input, deltaTime);
+                return true;
+            }
+
             Vector2 position = movement.Position;
             Vector2 anchor = target.Position;
+            float distance = Vector2.Distance(position, anchor);
+            Vector2 next = Swing(ref velocity, input, deltaTime, anchor, Length, 0f, carriesSpeed: true, out _, out _);
+
+            // A wall or ceiling in the way of the swing stops it; following only one axis would stretch it.
+            Vector2 reached = movement.Reachable(next - position);
+            if (Vector2.Distance(reached, anchor) > Mathf.Max(Length, distance) + 0.005f)
+                next = position;
+
+            velocity = Vector2.ClampMagnitude((next - position) / deltaTime, settings.maxSpeed);
+            return true;
+        }
+
+        /// <summary>
+        /// One step of swinging round a point. Changes velocity and returns where this step would end without
+        /// leaving the circle. groundShift and carriesSpeed are for a point that moves (a friend): then velocity
+        /// is as seen from that point.
+        /// </summary>
+        private Vector2 Swing(ref Vector2 velocity, in MovementInput input, float deltaTime, Vector2 anchor,
+            float length, float groundShift, bool carriesSpeed, out float steer, out bool woundUp)
+        {
+            Vector2 position = movement.Position;
             Vector2 rope = position - anchor;
             float distance = rope.magnitude;
             Vector2 outward = distance > 0.001f ? rope / distance : Vector2.down;
             var round = new Vector2(-outward.y, outward.x);
 
             // At the end of the Tether now, or about to reach it during this step.
-            bool atEnd = distance >= Length - Tight || Vector2.Distance(position + velocity * deltaTime, anchor) > Length;
+            bool atEnd = distance >= length - Tight || Vector2.Distance(position + velocity * deltaTime, anchor) > length;
             float speed = velocity.magnitude;
             float outwardSpeed = Vector2.Dot(velocity, outward);
             bool movingIn = outwardSpeed < -0.5f;
             if (atEnd && !movement.IsGrounded && speed > 0.1f)
             {
-                if (!wasTight && outwardSpeed >= 0f)
+                if (carriesSpeed && !wasTight && outwardSpeed >= 0f)
                 {
                     // Caught at the end of the Tether: arriving speed carries into the swing.
                     float along = Mathf.Abs(Vector2.Dot(velocity, round));
@@ -321,60 +412,61 @@ namespace Lantern
                 }
             }
 
-            float steer = Mathf.Abs(input.Move) > movement.Settings.stickThreshold ? Mathf.Sign(input.Move) : 0f;
+            steer = Mathf.Abs(input.Move) > movement.Settings.stickThreshold ? Mathf.Sign(input.Move) : 0f;
             movement.Face(steer);
+            // Pushing stops once a tight swing can already reach level with the target. Wound over
+            // the top, the Tether would go slack and the swing would be anyone's guess.
+            float height = position.y - (anchor.y - length);
+            woundUp = wasTight &&
+                0.5f * velocity.sqrMagnitude + settings.swingGravity * height >= settings.swingGravity * length;
+            Push(ref velocity, steer, woundUp, groundShift, deltaTime);
+            velocity = Vector2.ClampMagnitude(velocity, settings.maxSpeed);
+
+            // Tight while gravity or speed presses outwards. Too slow above the target, it falls slack.
+            float roundSpeed = Vector2.Dot(velocity, round);
+            bool tight = atEnd && !movingIn && roundSpeed * roundSpeed >= settings.swingGravity * outward.y * length;
+            Vector2 next;
+            if (tight)
+            {
+                float angle = roundSpeed * deltaTime / length;
+                next = anchor + (outward * Mathf.Cos(angle) + round * Mathf.Sin(angle)) * length;
+            }
+            else
+            {
+                next = position + velocity * deltaTime;
+                next = anchor + Vector2.ClampMagnitude(next - anchor, length);
+            }
+            wasTight = tight || Vector2.Distance(next, anchor) >= length - Tight;
+            return next;
+        }
+
+        /// <summary>Everything that changes a swinger's speed apart from the thread itself.</summary>
+        private void Push(ref Vector2 velocity, float steer, bool woundUp, float groundShift, float deltaTime)
+        {
             if (movement.IsGrounded)
             {
-                velocity.x = Mathf.MoveTowards(velocity.x, steer * movement.Settings.runSpeed,
+                velocity.x = Mathf.MoveTowards(velocity.x, steer * movement.Settings.runSpeed + groundShift,
                     movement.Settings.groundAcceleration * deltaTime);
             }
             else
             {
-                // Pushing stops once a tight swing can already reach level with the target. Wound over
-                // the top, the Tether would go slack and the swing would be anyone's guess.
-                float height = position.y - (anchor.y - Length);
-                bool woundUp = wasTight &&
-                    0.5f * velocity.sqrMagnitude + settings.swingGravity * height >= settings.swingGravity * Length;
                 if (!woundUp)
                     velocity.x += steer * settings.swingPush * deltaTime;
                 velocity *= Mathf.Max(0f, 1f - settings.swingDrag * deltaTime);
             }
             velocity.y -= settings.swingGravity * deltaTime;
-            velocity = Vector2.ClampMagnitude(velocity, settings.maxSpeed);
-
-            // Tight while gravity or speed presses outwards. Too slow above the target, it falls slack.
-            float roundSpeed = Vector2.Dot(velocity, round);
-            bool tight = atEnd && !movingIn && roundSpeed * roundSpeed >= settings.swingGravity * outward.y * Length;
-            Vector2 next;
-            if (tight)
-            {
-                float angle = roundSpeed * deltaTime / Length;
-                next = anchor + (outward * Mathf.Cos(angle) + round * Mathf.Sin(angle)) * Length;
-            }
-            else
-            {
-                next = position + velocity * deltaTime;
-                next = anchor + Vector2.ClampMagnitude(next - anchor, Length);
-            }
-            wasTight = tight || Vector2.Distance(next, anchor) >= Length - Tight;
-
-            // A wall or ceiling in the way of the swing stops it; following only one axis would stretch it.
-            Vector2 reached = movement.Reachable(next - position);
-            if (Vector2.Distance(reached, anchor) > Mathf.Max(Length, distance) + 0.005f)
-                next = position;
-
-            velocity = Vector2.ClampMagnitude((next - position) / deltaTime, settings.maxSpeed);
-            return true;
         }
+
+        private static int Steps(float seconds) => Mathf.RoundToInt(seconds / Time.fixedDeltaTime);
 
         void IMovementControl.Cancelled() => Drop();
 
         [ServerRpc]
         private void ShareAttach(bool networked, NetworkObject owner, int number, uint id) =>
-            link.Value = link.Value.AfterAttach(networked, owner, number, id);
+            HostAttach(networked, owner, number, id);
 
         [ServerRpc]
-        private void ShareDetach(uint id) => link.Value = link.Value.AfterDetach(id);
+        private void ShareDetach(uint id) => HostDetach(id);
     }
 
     /// <summary>What a Tether is attached to, in a form that means the same on every PC.</summary>

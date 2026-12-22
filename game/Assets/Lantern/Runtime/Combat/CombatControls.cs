@@ -13,6 +13,7 @@ namespace Lantern
         private LanternMovement movement;
         private LanternVitals vitals;
         private LanternBlade blade;
+        private LanternTether tether;
 
         private bool healWasHeld;
         // A press made during the hit pause, kept until the blade is ready again.
@@ -26,6 +27,7 @@ namespace Lantern
             movement = GetComponent<LanternMovement>();
             vitals = GetComponent<LanternVitals>();
             blade = GetComponent<LanternBlade>();
+            tether = GetComponent<LanternTether>();
         }
 
         private void OnEnable()
@@ -47,10 +49,12 @@ namespace Lantern
         /// <summary>One physics step's input, before movement uses it.</summary>
         private void OnInput(ref MovementInput input)
         {
-            // One press gives one heal; letting go early stops it.
-            if (input.HealHeld != healWasHeld)
-                vitals.SetHealing(input.HealHeld);
-            healWasHeld = input.HealHeld;
+            // One press gives one heal; letting go early stops it. Healing means almost standing still, so a
+            // friend's pull holds the button back: a Heal still held afterwards starts again from zero.
+            bool heal = input.HealHeld && !(tether != null && tether.IsPulled);
+            if (heal != healWasHeld)
+                vitals.SetHealing(heal);
+            healWasHeld = heal;
 
             if (input.AttackPressed)
                 Attack(LanternBlade.DirectionFor(
