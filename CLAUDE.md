@@ -20,14 +20,14 @@ The user is the only developer and is new to Unity. Explain steps in plain Engli
 
 ### Open and play
 
-Unity Hub > Add > choose the `game` folder (or run `unity open game`). In the Project window open `Assets/Lantern/Scenes/Playable.unity` and press the Play button. The game starts as Host (port 7770) and shows one Lantern Spirit.
+Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/Playable.unity` and press the Play button. The game starts as Host (port 7770) and shows one Lantern Spirit.
 
 ### Run the tests
 
 Close the Editor, then from the repo root:
 
 ```powershell
-unity test game --mode PlayMode --output game/TestResults/playmode.xml --timeout 1800 --non-interactive -- -nographics
+unity test ./game --mode PlayMode --output game/TestResults/playmode.xml --timeout 1800 --non-interactive -- -nographics
 ```
 
 - Exit code 0 means everything passed; 8 means a test failed or the project did not compile.
@@ -46,6 +46,7 @@ Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host 
 
 ### Traps
 
+- Always write the path as `./game`. A bare `game` means "the project named game in Unity Hub", so from another checkout or worktree it silently tests the wrong folder.
 - Entering Play mode does not reload scripts, so `static` fields and events keep their values between runs. Reset them yourself.
 - More than one `NetworkManager` works only with Persistence set to Allow Multiple, as on `LanternNetwork.prefab`. FishNet's default destroys the second one.
 - `unity run` (for one-off `-executeMethod` scripts) quits by itself and rejects `-quit`.
