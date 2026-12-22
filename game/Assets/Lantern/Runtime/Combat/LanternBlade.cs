@@ -175,8 +175,10 @@ namespace Lantern
             if (arc != null)
             {
                 (Vector2 offset, Vector2 size) = Area(direction);
-                arc.transform.localPosition = offset;
-                arc.transform.localScale = size;
+                // Undo the Lantern Spirit's own scale, so the shape matches what the blade can touch.
+                Vector2 scale = transform.lossyScale;
+                arc.transform.localPosition = offset / scale;
+                arc.transform.localScale = size / scale;
                 arc.enabled = true;
                 arcHiddenAt = Time.time + Settings.swingActiveSeconds;
             }
