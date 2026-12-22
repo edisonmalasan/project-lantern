@@ -24,6 +24,15 @@ Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the 
 
 `GameSession` starts, joins and leaves games; screens talk only to it. It uses Steam only in a built game started normally: the Editor, tests and command-line starts stay on the local network. No real Steam connection has run yet; see `docs/steam-testing.md`. To try two copies of a development build on one PC, start them with `-lantern-play` and `-lantern-join 127.0.0.1`.
 
+### Movement
+
+Move with A/D or the arrows, jump with Space, dash with Left Shift or K. On a controller: left stick or D-pad, south button, right shoulder, right trigger or east button.
+
+- Tune numbers in `Assets/Lantern/Settings/Movement.asset` (click it in the Project window; hover a name for help).
+- `LanternMovement` runs only on the owner's PC. To push a Lantern Spirit call `AddVelocity`; to drive it for a while call `TakeControl` with an `IMovementControl`. The Host must ask the owner to do either.
+- Anything solid must be on the `Ground` layer.
+- Tests feed input by setting `LanternMovement.InputSource` to a `ScriptedInput`.
+
 ### Run the tests
 
 Close the Editor, then from the repo root:
@@ -60,6 +69,10 @@ Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that con
 - A first import can exceed a 10-minute tool timeout. Run it in the background and do not start a second copy.
 
 ## Agent skills
+
+### Game development skills
+
+Before game work, read the skills listed for your task in `docs/agents/gamedev-skills.md`.
 
 ### Issue tracker
 
