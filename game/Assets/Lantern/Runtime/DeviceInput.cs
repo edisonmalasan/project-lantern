@@ -10,7 +10,9 @@ namespace Lantern
     public sealed class DeviceInput : ILanternInput, IDisposable
     {
         private readonly InputAction move, jump, dash;
+        private readonly InputAction attack, heal;
         private bool jumpPressed, dashPressed;
+        private bool attackPressed;
 
         public DeviceInput(InputActionAsset actions)
         {
@@ -20,19 +22,27 @@ namespace Lantern
             dash = player.FindAction("Dash", true);
             jump.performed += OnJump;
             dash.performed += OnDash;
+            attack = player.FindAction("Attack", true);
+            heal = player.FindAction("Heal", true);
+            attack.performed += OnAttack;
             // Never enable the map here: the pause menu turns it off, also for a Lantern Spirit that appears meanwhile.
         }
 
         public MovementInput Read()
         {
+            UnityEngine.Vector2 direction = move.ReadValue<UnityEngine.Vector2>();
             var input = new MovementInput
             {
-                Move = move.ReadValue<UnityEngine.Vector2>().x,
+                Move = direction.x,
+                Vertical = direction.y,
+                AttackPressed = attackPressed,
+                HealHeld = heal.IsPressed(),
                 JumpHeld = jump.IsPressed(),
                 JumpPressed = jumpPressed,
                 DashPressed = dashPressed,
             };
             jumpPressed = dashPressed = false;
+            attackPressed = false;
             return input;
         }
 
@@ -40,10 +50,13 @@ namespace Lantern
         {
             jump.performed -= OnJump;
             dash.performed -= OnDash;
+            attack.performed -= OnAttack;
         }
 
         private void OnJump(InputAction.CallbackContext context) => jumpPressed = true;
 
         private void OnDash(InputAction.CallbackContext context) => dashPressed = true;
+
+        private void OnAttack(InputAction.CallbackContext context) => attackPressed = true;
     }
 }
