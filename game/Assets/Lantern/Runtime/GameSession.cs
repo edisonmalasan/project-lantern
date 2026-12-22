@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using FishNet.Managing;
 using FishNet.Transporting;
+using Lantern.Steam;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -26,13 +27,17 @@ namespace Lantern
         CouldNotJoin,
         BadAddress,
         GameFull,
-        CouldNotHost
+        CouldNotHost,
+        CouldNotJoinThroughSteam,
+        CouldNotHostThroughSteam,
+        SteamClosed
     }
 
     /// <summary>
     /// The one thing that starts, joins and leaves games, and remembers why the last one ended.
     /// Screens talk only to this class, so they do not know which kind of connection is used.
-    /// Each game gets a new network from LanternNetwork.prefab, destroyed when it ends.
+    /// Each game gets a new network, destroyed when it ends: LanternNetwork.prefab for the local network,
+    /// or LanternNetworkSteam.prefab for a game hosted or joined through Steam.
     /// </summary>
     public sealed class GameSession : MonoBehaviour
     {
@@ -44,6 +49,8 @@ namespace Lantern
         public const string GameScene = "Playable";
 
         private const float GiveUpSeconds = 8f;
+        // A first connection through Steam's relay takes longer than one over the local network.
+        private const float SteamGiveUpSeconds = 20f;
         private const ushort SilenceSeconds = 8;
         private const float GoodbyeSeconds = 1f;
 
@@ -52,9 +59,17 @@ namespace Lantern
         private bool changesScenes;
         private ushort port;
         private bool quitWhenIdle;
+        private SteamSetup steam;
+        private SteamLobby lobby;
+        private bool overSteam;
+        private ulong invitedBy;
 
-        /// <summary>The session the screens use. It survives scene changes.</summary>
-        public static GameSession Current => current != null ? current : Create();
+        /// <summary>
+        /// The session the screens use. It survives scene changes. It can use Steam, except in the Editor,
+        /// which stays on the local network. So does a command-line start, which calls Create first.
+        /// </summary>
+        public static GameSession Current =>
+            current != null ? current : Create(steam: Application.isEditor ? null : SteamSetup.Real());
 
         public SessionState State { get; private set; }
         public SessionEnd LastEnd { get; private set; }
@@ -62,6 +77,12 @@ namespace Lantern
 
         /// <summary>The address last passed to Join, so a screen can show it again.</summary>
         public string Address { get; private set; } = DefaultAddress;
+
+        /// <summary>The Steam ID of the Host joined through Steam. 0 for any other game.</summary>
+        public ulong HostSteamId { get; private set; }
+
+        /// <summary>A problem or hint about invitations, in words for the player. Empty if there is none.</summary>
+        public string Notice { get; private set; } = "";
 
         /// <summary>This game's network while one runs. For tests; screens must not use it.</summary>
         public NetworkManager Network { get; private set; }
@@ -71,37 +92,50 @@ namespace Lantern
         /// <summary>
         /// Makes a new session. Tests run several in one process: they turn scene changes off, and give a port.
         /// A session that changes scenes becomes Current. Port 0 means the port set on the network prefab.
+        /// Without a SteamSetup the session never touches Steam.
         /// </summary>
-        public static GameSession Create(bool changesScenes = true, ushort port = 0)
+        public static GameSession Create(bool changesScenes = true, ushort port = 0, SteamSetup steam = null)
         {
             var session = new GameObject(nameof(GameSession)).AddComponent<GameSession>();
             DontDestroyOnLoad(session.gameObject);
             session.changesScenes = changesScenes;
             session.port = port;
+            session.steam = steam;
+            if (steam != null)
+                steam.Service.Stopping += session.OnSteamStopping;
             if (changesScenes)
                 current = session;
             return session;
         }
 
-        /// <summary>Starts a game as Host. It works alone.</summary>
+        /// <summary>
+        /// Gets ready to hear of an accepted invitation, if Steam is there. Says nothing when it is not.
+        /// </summary>
+        public void ListenForInvites() => SteamIsReady();
+
+        /// <summary>Starts a game as Host. It works alone. Friends can be invited if Steam is running.</summary>
         public void Play()
         {
             if (State != SessionState.Idle)
                 return;
 
             IsHost = true;
+            ForgetInvitations();
+            overSteam = SteamIsReady();
             Enter(SessionState.Starting);
-            StartCoroutine(GiveUpAfter(GiveUpSeconds, SessionEnd.CouldNotHost));
+            StartCoroutine(GiveUpAfter(GiveUpSeconds, CouldNotHost));
             StartCoroutine(HostGame());
         }
 
-        /// <summary>Joins a Host's game.</summary>
+        /// <summary>Joins a Host's game over the local network.</summary>
         public void Join(string address)
         {
             if (State != SessionState.Idle)
                 return;
 
             IsHost = false;
+            ForgetInvitations();
+            overSteam = false;
             Address = address?.Trim() ?? "";
             Enter(SessionState.Joining);
             if (Uri.CheckHostName(Address) == UriHostNameType.Unknown)
@@ -113,6 +147,50 @@ namespace Lantern
             StartCoroutine(GiveUpAfter(GiveUpSeconds, SessionEnd.CouldNotJoin));
             CreateNetwork();
             Network.ClientManager.StartConnection(Address, Transport.GetPort());
+        }
+
+        /// <summary>Joins the Host with this Steam ID, as an accepted invitation does.</summary>
+        public void JoinSteam(ulong hostSteamId)
+        {
+            if (State != SessionState.Idle)
+                return;
+
+            IsHost = false;
+            HostSteamId = hostSteamId;
+            Notice = "";
+            overSteam = SteamIsReady();
+            Enter(SessionState.Joining);
+            if (!overSteam)
+            {
+                End(SessionEnd.CouldNotJoinThroughSteam);
+                return;
+            }
+
+            // FishySteamworks' own timeout does not work, so this is the only one.
+            StartCoroutine(GiveUpAfter(SteamGiveUpSeconds, CouldNotJoin));
+            CreateNetwork();
+            Network.ClientManager.StartConnection(steam.Address(hostSteamId), Transport.GetPort());
+        }
+
+        /// <summary>
+        /// Opens Steam's friend list so the Host can invite a friend. When that cannot be done,
+        /// Notice says why and what to do.
+        /// </summary>
+        public void Invite()
+        {
+            if (!IsHost || State != SessionState.Playing)
+                return;
+
+            if (!overSteam)
+                Tell(WhyNobodyCanBeInvited());
+            else if (lobby.State == SteamLobbyState.Hosting)
+                lobby.OpenInviteWindow();
+            else
+            {
+                // Steam could not open the lobby, or has not answered yet.
+                lobby.Create();
+                Tell(UiText.StillOpeningRoom);
+            }
         }
 
         /// <summary>Leaves the game, or stops trying to get into one. A Host first tells the Guests.</summary>
@@ -131,14 +209,28 @@ namespace Lantern
 
         private void Awake() => Application.wantsToQuit += OnWantsToQuit;
 
-        private void OnDestroy() => Application.wantsToQuit -= OnWantsToQuit;
+        private void OnDestroy()
+        {
+            Application.wantsToQuit -= OnWantsToQuit;
+            if (steam == null)
+                return;
+
+            steam.Service.Stopping -= OnSteamStopping;
+            if (lobby != null)
+            {
+                lobby.Changed -= OnLobbyChanged;
+                lobby.HostFound -= OnHostFound;
+                lobby.Leave();
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ForgetLastRun() => current = null;
 
         private void CreateNetwork()
         {
-            Network = Instantiate(Resources.Load<NetworkManager>("LanternNetwork"), transform);
+            string prefab = overSteam ? steam.NetworkPrefab : "LanternNetwork";
+            Network = Instantiate(Resources.Load<NetworkManager>(prefab), transform);
             if (port != 0)
                 Transport.SetPort(port);
 
@@ -160,7 +252,7 @@ namespace Lantern
             yield return ShowScene(GameScene);
             CreateNetwork();
             if (!Network.ServerManager.StartConnection())
-                End(SessionEnd.CouldNotHost);
+                End(CouldNotHost);
         }
 
         private IEnumerator ShowGameSceneThen(Action ready)
@@ -181,9 +273,14 @@ namespace Lantern
                 return;
 
             if (args.ConnectionState == LocalConnectionState.Started)
+            {
+                // Over Steam the address is ignored: the server is this same game.
                 Network.ClientManager.StartConnection(DefaultAddress, Transport.GetPort());
+                if (overSteam)
+                    lobby.Create();
+            }
             else if (args.ConnectionState == LocalConnectionState.Stopped)
-                End(State == SessionState.Starting ? SessionEnd.CouldNotHost : SessionEnd.ConnectionLost);
+                End(State == SessionState.Starting ? CouldNotHost : SessionEnd.ConnectionLost);
         }
 
         private void OnClientState(ClientConnectionStateArgs args)
@@ -192,9 +289,9 @@ namespace Lantern
                 return;
 
             if (State == SessionState.Starting)
-                End(SessionEnd.CouldNotHost);
+                End(CouldNotHost);
             else if (State == SessionState.Joining)
-                End(SessionEnd.CouldNotJoin);
+                End(CouldNotJoin);
             else if (State == SessionState.Playing)
                 End(SessionEnd.ConnectionLost);
         }
@@ -232,9 +329,106 @@ namespace Lantern
             End(SessionEnd.Left);
         }
 
+        private SessionEnd CouldNotHost =>
+            overSteam ? SessionEnd.CouldNotHostThroughSteam : SessionEnd.CouldNotHost;
+
+        private SessionEnd CouldNotJoin =>
+            overSteam ? SessionEnd.CouldNotJoinThroughSteam : SessionEnd.CouldNotJoin;
+
+        /// <summary>
+        /// Starts Steam if it can, and makes the one lobby straight away: an invitation accepted while
+        /// there is none is lost.
+        /// </summary>
+        private bool SteamIsReady()
+        {
+            if (steam == null || !steam.Service.TryStart())
+                return false;
+
+            if (lobby == null)
+            {
+                lobby = SteamLobby.For(steam.Service, steam.LobbyApi, MaxPlayers);
+                lobby.Changed += OnLobbyChanged;
+                lobby.HostFound += OnHostFound;
+            }
+
+            return true;
+        }
+
+        private string WhyNobodyCanBeInvited()
+        {
+            if (steam == null)
+                return UiText.NeedsNormalStart;
+            if (!SteamIsReady())
+                return $"{steam.Service.Problem}\n{UiText.ThenHostAgain}";
+            return UiText.StartedWithoutSteam;
+        }
+
+        /// <summary>A player who chooses Play or Join no longer wants an invitation or its messages.</summary>
+        private void ForgetInvitations()
+        {
+            lobby?.Leave();
+            HostSteamId = 0;
+            Notice = "";
+        }
+
+        private void OnLobbyChanged() => Tell(lobby?.Message ?? "");
+
+        private void Tell(string notice)
+        {
+            if (Notice == notice)
+                return;
+
+            Notice = notice;
+            Changed?.Invoke();
+        }
+
+        private void OnHostFound(ulong host)
+        {
+            bool alreadyThere = !IsHost && HostSteamId == host &&
+                                State is SessionState.Joining or SessionState.Playing;
+            if (alreadyThere || quitWhenIdle)
+                return;
+
+            if (State == SessionState.Idle)
+            {
+                JoinSteam(host);
+                return;
+            }
+
+            // Join once this game has ended.
+            invitedBy = host;
+            Leave();
+        }
+
+        private void OnSteamStopping()
+        {
+            lobby = null; // It closes itself.
+            invitedBy = 0;
+            if (!overSteam)
+                return;
+
+            if (State != SessionState.Idle && State != SessionState.Leaving)
+                End(SessionEnd.SteamClosed);
+
+            // Now, not a frame later: Steam shuts down as soon as this returns.
+            StopNetwork();
+        }
+
+        private void StopNetwork()
+        {
+            if (Network == null)
+                return;
+
+            Network.ClientManager.StopConnection();
+            Network.ServerManager.StopConnection(true);
+        }
+
         private void End(SessionEnd why)
         {
             StopAllCoroutines();
+            // A game left for an invitation keeps the lobby, which has already moved to the new Host's.
+            if (invitedBy == 0)
+                lobby?.Leave();
             if (State != SessionState.Leaving)
                 Enter(SessionState.Leaving);
             StartCoroutine(CleanUp(why));
@@ -247,8 +441,7 @@ namespace Lantern
 
             if (Network != null)
             {
-                Network.ClientManager.StopConnection();
-                Network.ServerManager.StopConnection(true);
+                StopNetwork();
                 Destroy(Network.gameObject);
                 Network = null;
                 yield return null;
@@ -260,6 +453,12 @@ namespace Lantern
             Enter(SessionState.Idle);
             if (quitWhenIdle)
                 Application.Quit();
+            else if (invitedBy != 0)
+            {
+                ulong host = invitedBy;
+                invitedBy = 0;
+                JoinSteam(host);
+            }
         }
 
         private bool OnWantsToQuit()

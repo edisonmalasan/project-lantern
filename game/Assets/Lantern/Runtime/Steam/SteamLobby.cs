@@ -28,7 +28,8 @@ namespace Lantern.Steam
         public const string WrongGameMessage = "That invitation is for a different game.";
         public const string NotHostingMessage = "Start a game first, then invite your friend.";
         public const string NoOverlayMessage =
-            "Steam cannot show your friend list over the game. Check the Steam overlay is on, then try again.";
+            "Steam cannot show your friend list over the game. Turn the overlay on " +
+            "(Steam > Settings > In Game), then restart the game.";
 
         private readonly ISteamLobbyApi api;
         private readonly int maxPlayers;
@@ -49,12 +50,16 @@ namespace Lantern.Steam
         /// A lobby on a running Steam, which closes itself when Steam stops. Make it as soon as Steam starts:
         /// an invitation accepted while there is no SteamLobby is lost.
         /// </summary>
-        public static SteamLobby For(SteamService steam, int maxPlayers = 2)
+        public static SteamLobby For(SteamService steam, int maxPlayers = 2) =>
+            For(steam, () => new SteamworksLobbyApi(), maxPlayers);
+
+        /// <summary>The same, with the lobby calls of your choice. Tests pass a stand-in.</summary>
+        public static SteamLobby For(SteamService steam, Func<ISteamLobbyApi> api, int maxPlayers = 2)
         {
             if (!steam.IsRunning)
                 throw new InvalidOperationException("Start Steam before making a SteamLobby.");
 
-            var lobby = new SteamLobby(new SteamworksLobbyApi(), maxPlayers);
+            var lobby = new SteamLobby(api(), maxPlayers);
             steam.Stopping += lobby.Dispose;
             return lobby;
         }

@@ -113,30 +113,6 @@ namespace Lantern.Tests
             Assert.AreEqual(SteamService.NotRunningMessage, real.Problem);
             Object.DestroyImmediate(real.gameObject);
         }
-
-        private sealed class FakeSteam : ISteamApi
-        {
-            public bool Running = true;
-            public string Error;
-            public uint AppId;
-            public int Starts, CallbackRuns, Shutdowns;
-
-            public bool IsSteamRunning() => Running;
-
-            public bool Start(uint appId, out string error)
-            {
-                Starts++;
-                AppId = appId;
-                error = Error;
-                return Error == null;
-            }
-
-            public ulong MySteamId => 111;
-
-            public void RunCallbacks() => CallbackRuns++;
-
-            public void Shutdown() => Shutdowns++;
-        }
     }
 
     public sealed class SteamLobbyTests
@@ -305,59 +281,6 @@ namespace Lantern.Tests
         {
             lobby.Create();
             api.FinishCreate(MyLobby);
-        }
-
-        private sealed class FakeLobbies : ISteamLobbyApi
-        {
-            public readonly List<ulong> Left = new List<ulong>();
-            public int MaxPlayers;
-            public ulong InvitedInto;
-            public bool Overlay = true;
-            public bool Disposed;
-
-            private readonly Dictionary<(ulong, string), string> data = new Dictionary<(ulong, string), string>();
-            private Action<ulong> createDone;
-            private Action<bool> joinDone;
-
-            public ulong MySteamId => Me;
-
-            public event Action<ulong> InviteAccepted;
-
-            public void Accept(ulong lobbyId) => InviteAccepted?.Invoke(lobbyId);
-
-            public void AddFriendsLobby(ulong lobbyId, string marker, ulong host)
-            {
-                SetData(lobbyId, SteamLobby.MarkerKey, marker);
-                SetData(lobbyId, SteamLobby.HostKey, host.ToString());
-            }
-
-            public void CreateFriendsOnlyLobby(int maxPlayers, Action<ulong> done)
-            {
-                MaxPlayers = maxPlayers;
-                createDone = done;
-            }
-
-            public void FinishCreate(ulong lobbyId) => createDone(lobbyId);
-
-            public void JoinLobby(ulong lobbyId, Action<bool> done) => joinDone = done;
-
-            public void FinishJoin(bool joined) => joinDone(joined);
-
-            public void LeaveLobby(ulong lobbyId) => Left.Add(lobbyId);
-
-            public void SetData(ulong lobbyId, string key, string value) => data[(lobbyId, key)] = value;
-
-            public string GetData(ulong lobbyId, string key) =>
-                data.TryGetValue((lobbyId, key), out string value) ? value : "";
-
-            public bool OpenInviteWindow(ulong lobbyId)
-            {
-                if (Overlay)
-                    InvitedInto = lobbyId;
-                return Overlay;
-            }
-
-            public void Dispose() => Disposed = true;
         }
     }
 
