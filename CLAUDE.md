@@ -41,6 +41,15 @@ Attack with left mouse or J (west button); hold up or down on Move for an up or 
 - Anything the blade can hurt has a `Damageable` and a collider; only the Host changes its health. An attack that hurts players comes from an `AttackSource`.
 - `TakeControl` tells the code it replaces through `IMovementControl.Cancelled`. A knockback takes control, so a swing or pull must let go there.
 
+### Falling and getting up
+
+A fallen player with a friend standing is a Ghost: Move floats it, attack shoves. A friend standing close revives it. When everyone is down, the screens fade and all start again.
+
+- Tune numbers in `Assets/Lantern/Resources/FallSettings.asset`.
+- The code is in `Lantern/Runtime/Fight`. `FightDirector.For(NetworkManager)` is the Host's: listen to `Restarted` to put a fight back, listen to `Shoved` for what a Ghost can knock away, call `RequestRestart` to start over.
+- `LanternVitals.IsFallen` means not a living player, Ghost or not.
+- To push a Ghost, call `AddVelocity` on its owner's PC. It takes control back from anything that calls `TakeControl`.
+
 ### Run the tests
 
 Close the Editor, then from the repo root:
