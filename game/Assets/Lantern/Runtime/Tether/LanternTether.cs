@@ -443,9 +443,12 @@ namespace Lantern
             Push(ref velocity, steer, woundUp, groundShift, deltaTime);
             velocity = Vector2.ClampMagnitude(velocity, settings.maxSpeed);
 
-            // Tight while gravity or speed presses outwards. Too slow above the target, it falls slack.
+            // Tight while gravity or speed presses outwards. Too slow above the target, it falls slack. So does a
+            // walk towards it: judged by speed alone, a walk at a friend on the same floor could never start.
             float roundSpeed = Vector2.Dot(velocity, round);
-            bool tight = atEnd && !movingIn && roundSpeed * roundSpeed >= settings.swingGravity * outward.y * length;
+            bool walkingIn = movement.IsGrounded && steer * outward.x < 0f;
+            bool tight = atEnd && !movingIn && !walkingIn &&
+                roundSpeed * roundSpeed >= settings.swingGravity * outward.y * length;
             Vector2 next;
             if (tight)
             {

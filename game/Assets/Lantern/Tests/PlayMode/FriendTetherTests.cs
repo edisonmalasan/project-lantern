@@ -77,6 +77,18 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator AHolderOnTheGroundCanWalkTowardsAStandingFriend([Values(false, true)] bool hostHolds)
+        {
+            yield return Play(hostHolds);
+            yield return Hold();
+            yield return Steps(20);
+            holderInput.Move = 1f;
+            yield return Steps(15);
+            Assert.Greater(holder.Position.x, 1f, "the holder could not walk towards the friend");
+            Assert.IsTrue(holderTether.IsAttached, "the Tether broke");
+        }
+
+        [UnityTest]
         public IEnumerator AHolderIsTowedByAFriendWhoRunsFallsAndSwings([Values(false, true)] bool hostHolds)
         {
             yield return Play(hostHolds);
