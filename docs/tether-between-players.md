@@ -49,7 +49,7 @@ An accepted pull cancels the friend's heal, keeping the Light, and none can star
 
 ### Messages
 
-All are reliable: they can be late but not lost. Positions keep using `NetworkTransform`, unreliable, 30 times a second. Each attachment has an `id` that counts up, so a late message cannot end a newer Tether.
+All are reliable: they can be late but not lost. When the friend's PC sends `ShakeOff`, the Host also sends `PullOver` to the other screens, so that a pull that ended early is not drawn on. Positions keep using `NetworkTransform`, unreliable, 30 times a second. Each attachment has an `id` that counts up, so a late message cannot end a newer Tether.
 
 | Message | From → to | Meaning |
 |---|---|---|

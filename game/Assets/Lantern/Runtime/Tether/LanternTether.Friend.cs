@@ -489,7 +489,12 @@ namespace Lantern
             hostPulledUntil = 0f;
             hostFreeAt = Mathf.Max(hostFreeAt, Time.time + settings.reattachDelay);
             HostEndHoldersOf(this);
+            PullOver();
         }
+
+        /// <summary>A pull can end early, and the other screens would draw its thread for the whole time.</summary>
+        [ObserversRpc(ExcludeOwner = true)]
+        private void PullOver() => pullThread = null;
 
         // ---- For tests ----
 
