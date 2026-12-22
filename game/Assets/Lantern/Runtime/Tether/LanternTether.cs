@@ -178,7 +178,8 @@ namespace Lantern
             LanternTether tapped = TakeTap(input.Held);
             if (IsAttached)
             {
-                bool lost = !Usable(target) || FriendChanged ||
+                // A thread to a Ghost drives nothing, so nothing tells it when other code takes over.
+                bool lost = !Usable(target) || FriendChanged || (heldAsGhost && movement.IsControlled) ||
                     Vector2.Distance(movement.Position, target.Position) > settings.reach * settings.breakStretch;
                 // Lost rather than let go, so it was no tap.
                 if (lost)

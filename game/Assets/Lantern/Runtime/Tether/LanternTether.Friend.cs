@@ -136,7 +136,7 @@ namespace Lantern
         private bool HangsFrom(LanternTether other) => FriendOf(link.Value, other) != null;
 
         /// <summary>Host only: true while this player's Tether is on that one.</summary>
-        internal bool HostHolds(LanternTether friend) => HangsFrom(friend);
+        internal bool HostHolds(LanternTether friend) => friend != null && HangsFrom(friend);
 
         private void HoldIfFriend(TetherTarget to)
         {

@@ -31,6 +31,7 @@ namespace Lantern.Tests
             HolderKnockedBack,
             HolderMovedInstantly,
             HolderPauses,
+            SomethingElseTakesOver,
             GhostJumps,
             GhostDashes,
             GhostRevived
@@ -52,6 +53,8 @@ namespace Lantern.Tests
             yield return Until(() => own.Health == 4, "the holder to know they are hurt", 30);
             yield return Hold();
             yield return Until(() => friendTether.IsHeld, "the friend to see the thread", 30);
+            Assert.IsTrue(holderOnHost.HostHolds(friendOnHost));
+            Assert.IsFalse(holderOnHost.HostHolds(null), "holding nobody in particular");
 
             holderInput.HealHeld = true;
             float pressed = Time.time;
@@ -375,6 +378,12 @@ namespace Lantern.Tests
             }
         }
 
+        /// <summary>Stands in for anything else that takes over a player's movement, for one step.</summary>
+        private sealed class Takeover : IMovementControl
+        {
+            public bool Step(ref Vector2 velocity, in MovementInput input, float deltaTime) => false;
+        }
+
         private void DropBy(GhostDrop how)
         {
             switch (how)
@@ -393,6 +402,9 @@ namespace Lantern.Tests
                     break;
                 case GhostDrop.HolderPauses:
                     holderThread.Off = true;
+                    break;
+                case GhostDrop.SomethingElseTakesOver:
+                    holder.TakeControl(new Takeover());
                     break;
                 case GhostDrop.GhostJumps:
                     friendInput.PressJump();

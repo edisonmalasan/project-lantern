@@ -164,7 +164,7 @@ Traps:
 
 **Passing Light.** Hold heal while the thread is on a standing friend. The holder's PC asks, and keeps that press away from healing until heal is let go, even if the thread drops, so nobody heals by accident. The Host waits `lightPassSeconds`, then, if the same link `id` is still there and both stand, moves `min(lightPassAmount, holder's Light, friend's room)` in one step. Letting go of heal or the thread, or anything else that ends the thread, moves nothing. The thread is gold and wider meanwhile, on both screens. One press passes once. The holder need not stand still or be hurt, and nor need the friend.
 
-**Holding a Ghost.** A Ghost is chosen like a friend. The thread only joins the two: the holder runs as usual, with no swing. Jump and dash drop it and still jump and dash; so does a knockback, a pause or an instant move. Standing within revive distance, the holder revives in `tetheredReviveSeconds` instead of `reviveSeconds`. A Ghost cannot hold anyone.
+**Holding a Ghost.** A Ghost is chosen like a friend. The thread only joins the two: the holder runs as usual, with no swing. Jump and dash drop it and still jump and dash; so does a knockback, a pause, an instant move or anything else taking over the holder's movement. Standing within revive distance, the holder revives in `tetheredReviveSeconds` instead of `reviveSeconds`. A Ghost cannot hold anyone.
 
 **Pulling a Ghost.** The same tap. The Ghost's PC moves the Ghost, and jump or dash stops the pull. A Ghost stops where the pull ends, instead of keeping speed, so it stays within its friend's reach.
 
