@@ -2,7 +2,7 @@
 
 A playtest is watching people play without helping them. You learn what the game does by itself. The goal is the gate in the [design](design.md): three pairs of friends play, and the project continues if at least two pairs ask for another round without being prompted.
 
-Print one [observation sheet](playtest-sheet.md) for each pair.
+Print one [observation sheet](playtest-sheet.md) for each pair. Run the real sessions once the boss fight is finished ([issue #10](https://github.com/edisonmalasan/project-lantern/issues/10)); the sheet asks about it.
 
 ## Make the build
 
