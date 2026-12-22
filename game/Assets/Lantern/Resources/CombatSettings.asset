@@ -15,8 +15,9 @@ MonoBehaviour:
   maxHealth: 5
   protectedSeconds: 1
   hostGraceSeconds: 0.1
-  knockbackSpeed: 6
-  knockbackUpSpeed: 4
+  knockbackSpeed: 8
+  knockbackUpSpeed: 8
+  knockbackSeconds: 0.18
   maxLight: 9
   lightPerHit: 1
   healCost: 3
@@ -27,7 +28,7 @@ MonoBehaviour:
   swingActiveSeconds: 0.1
   bladeReach: 1.6
   bladeWidth: 1
-  downHitBounceSpeed: 10
+  downHitBounceSpeed: 13
   hostHitDistance: 4
   flashSeconds: 0.1
   hitPauseSeconds: 0.05
@@ -42,3 +43,5 @@ MonoBehaviour:
   dummyRestSeconds: 2.5
   dummyStrikeSize: {x: 5, y: 1.2}
   dummyRecoverSeconds: 3
+  roomDummyPosition: {x: -11, y: -0.5}
+  roomDummyAttacks: 1

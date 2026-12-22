@@ -60,8 +60,11 @@ namespace Lantern
 
         public override void OnStartClient()
         {
-            if (IsOwner && !TryGetComponent(out CombatHud _))
+            if (IsOwner && !TryGetComponent(out CombatControls _))
+            {
+                gameObject.AddComponent<CombatControls>();
                 gameObject.AddComponent<CombatHud>();
+            }
         }
 
         /// <summary>

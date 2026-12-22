@@ -21,6 +21,8 @@ namespace Lantern
     public sealed class LanternBlade : NetworkBehaviour
     {
         private const float AimDeadZone = 0.2f;
+        // A diagonal on the keyboard or stick reads about 0.7 each way, and counts as up or down.
+        private const float UpOrDownAim = 0.5f;
 
         // Host only: the newest swing reported, and what it has already hit.
         private readonly HashSet<Damageable> counted = new();
@@ -57,13 +59,10 @@ namespace Lantern
         /// </summary>
         public static SwingDirection DirectionFor(Vector2 aim, bool facingRight, bool grounded)
         {
-            if (Mathf.Abs(aim.y) > Mathf.Abs(aim.x) && Mathf.Abs(aim.y) > AimDeadZone)
-            {
-                if (aim.y > 0f)
-                    return SwingDirection.Up;
-                if (!grounded)
-                    return SwingDirection.Down;
-            }
+            if (aim.y > UpOrDownAim)
+                return SwingDirection.Up;
+            if (aim.y < -UpOrDownAim && !grounded)
+                return SwingDirection.Down;
             if (Mathf.Abs(aim.x) > AimDeadZone)
                 facingRight = aim.x > 0f;
             return facingRight ? SwingDirection.Right : SwingDirection.Left;
@@ -134,7 +133,7 @@ namespace Lantern
             HitFlash.Show(target.gameObject);
             if (!TryGetComponent(out HitFeedback feedback))
                 feedback = gameObject.AddComponent<HitFeedback>();
-            feedback.Hit();
+            feedback.Hit(target.gameObject);
             Landed?.Invoke(target);
 
             if (swingDirection == SwingDirection.Down && !bounced)

@@ -20,10 +20,13 @@ namespace Lantern
         [Min(0)] public float hostGraceSeconds = 0.1f;
 
         [Tooltip("Sideways speed of the knockback when hit.")]
-        [Min(0)] public float knockbackSpeed = 6f;
+        [Min(0)] public float knockbackSpeed = 8f;
 
         [Tooltip("Upward speed of the knockback when hit.")]
-        [Min(0)] public float knockbackUpSpeed = 4f;
+        [Min(0)] public float knockbackUpSpeed = 8f;
+
+        [Tooltip("Seconds a knockback lasts, during which the player cannot steer.")]
+        [Min(0)] public float knockbackSeconds = 0.18f;
 
         [Header("Light and healing")]
         [Tooltip("Most Light a Lantern Spirit can hold.")]
@@ -58,7 +61,7 @@ namespace Lantern
         [Min(0)] public float bladeWidth = 1f;
 
         [Tooltip("Upward speed given by hitting something with a down swing.")]
-        [Min(0)] public float downHitBounceSpeed = 10f;
+        [Min(0)] public float downHitBounceSpeed = 13f;
 
         [Tooltip("The Host refuses a hit on something further than this from the attacker. Keep it generous: the Host sees a Guest slightly late.")]
         [Min(0)] public float hostHitDistance = 4f;
@@ -67,7 +70,7 @@ namespace Lantern
         [Tooltip("Seconds something flashes white when hit.")]
         [Min(0)] public float flashSeconds = 0.1f;
 
-        [Tooltip("Seconds the attacker's own screen holds still after a hit. Nothing else pauses.")]
+        [Tooltip("Seconds the pictures of the attacker and the thing hit hold still, on the attacker's screen only. Nothing else pauses.")]
         [Min(0)] public float hitPauseSeconds = 0.05f;
 
         [Tooltip("Length of the generated hit sound, in seconds.")]
@@ -103,6 +106,12 @@ namespace Lantern
 
         [Tooltip("A player with no health left gets full health back after this many seconds. Only until Ghosts exist.")]
         [Min(0)] public float dummyRecoverSeconds = 3f;
+
+        [Tooltip("Where the Host puts a training dummy in the game room.")]
+        public Vector2 roomDummyPosition = new Vector2(-11f, -0.5f);
+
+        [Tooltip("Whether the dummy in the game room attacks now and then, so that being hit can be tried.")]
+        public bool roomDummyAttacks = true;
 
         private static CombatSettings current;
 

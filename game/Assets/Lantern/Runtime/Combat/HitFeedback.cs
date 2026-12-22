@@ -1,12 +1,12 @@
-using System;
-using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Lantern
 {
     /// <summary>
-    /// What the attacker alone notices on a hit: a sound, and their screen holding still for a moment.
-    /// Only the picture holds. Game time, physics and the network carry on, so no other player is slowed.
+    /// What the attacker alone notices on a hit: a sound, and the pictures of the attacker and the thing hit
+    /// holding still for a moment on this screen. Only still copies of the pictures are shown meanwhile; game
+    /// time, physics, input and the network carry on, so nothing else and no other player is slowed.
     /// </summary>
     public sealed class HitFeedback : MonoBehaviour
     {
@@ -14,19 +14,18 @@ namespace Lantern
 
         private static AudioClip sound;
 
+        private readonly List<(SpriteRenderer real, SpriteRenderer still)> held = new();
         private AudioSource speaker;
-        private Texture2D heldPicture;
-        private Coroutine holding;
         private float pausedUntil;
 
-        public bool IsPaused => Time.unscaledTime < pausedUntil;
+        public bool IsPaused => held.Count > 0;
 
         public int SoundsPlayed { get; private set; }
 
         /// <summary>A short, falling thud with some crackle, made here so no sound file is needed.</summary>
         public static AudioClip Sound => sound != null ? sound : sound = MakeSound(CombatSettings.Current);
 
-        public void Hit()
+        public void Hit(GameObject target)
         {
             CombatSettings settings = CombatSettings.Current;
 
@@ -36,39 +35,53 @@ namespace Lantern
             SoundsPlayed++;
 
             pausedUntil = Time.unscaledTime + settings.hitPauseSeconds;
-            // Without a window there is no picture to hold (automated runs).
-            if (holding == null && !Application.isBatchMode)
-                holding = StartCoroutine(HoldPicture(settings.hitPauseSeconds));
+            Hold(gameObject);
+            Hold(target);
         }
 
-        private IEnumerator HoldPicture(float seconds)
+        /// <summary>Shows a still copy of each picture in place of the real one.</summary>
+        private void Hold(GameObject thing)
         {
-            yield return new WaitForEndOfFrame();
-            heldPicture = ScreenCapture.CaptureScreenshotAsTexture();
-            // Taking the picture takes a moment itself, so count from now.
-            pausedUntil = Time.unscaledTime + seconds;
-            while (IsPaused)
-                yield return null;
-            DropPicture();
+            foreach (SpriteRenderer real in thing.GetComponentsInChildren<SpriteRenderer>())
+            {
+                // One already held is hidden this way.
+                if (!real.enabled || real.forceRenderingOff)
+                    continue;
+
+                var still = new GameObject("Held picture").AddComponent<SpriteRenderer>();
+                still.transform.SetPositionAndRotation(real.transform.position, real.transform.rotation);
+                still.transform.localScale = real.transform.lossyScale;
+                still.sprite = real.sprite;
+                still.sharedMaterial = real.sharedMaterial;
+                still.color = real.color;
+                still.flipX = real.flipX;
+                still.flipY = real.flipY;
+                still.sortingLayerID = real.sortingLayerID;
+                still.sortingOrder = real.sortingOrder;
+
+                real.forceRenderingOff = true;
+                held.Add((real, still));
+            }
         }
 
-        private void OnGUI()
+        private void LateUpdate()
         {
-            if (heldPicture == null)
-                return;
-
-            GUI.depth = -100;
-            GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), heldPicture, ScaleMode.StretchToFill, false);
+            if (held.Count > 0 && Time.unscaledTime >= pausedUntil)
+                LetGo();
         }
 
-        private void OnDisable() => DropPicture();
+        private void OnDisable() => LetGo();
 
-        private void DropPicture()
+        private void LetGo()
         {
-            if (heldPicture != null)
-                Destroy(heldPicture);
-            heldPicture = null;
-            holding = null;
+            foreach ((SpriteRenderer real, SpriteRenderer still) in held)
+            {
+                if (real != null)
+                    real.forceRenderingOff = false;
+                if (still != null)
+                    Destroy(still.gameObject);
+            }
+            held.Clear();
         }
 
         private static AudioClip MakeSound(CombatSettings settings)
