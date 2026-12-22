@@ -114,18 +114,31 @@ namespace Lantern.Tests
                 .Count(found => found.NetworkManager == host.Network), "one dummy on the Host");
 
             LanternBlade blade = Own(host).GetComponent<LanternBlade>();
+            // Hurt and with Light, so that holding Heal would heal if it were let through.
+            LanternVitals vitals = Own(host).GetComponent<LanternVitals>();
+            vitals.Hurt(1);
+            vitals.AddLight(settings.healCost);
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(settings.maxHealth - 1, vitals.Health);
             yield return Until(() => Object.FindAnyObjectByType<PauseMenu>() != null, "the pause menu");
             var menu = Object.FindAnyObjectByType<PauseMenu>();
             yield return Press(Key.Escape);
             yield return Until(() => menu.IsOpen, "the menu to open");
             yield return Press(Key.J);
-            yield return Press(Key.F);
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F));
+            yield return new WaitForSeconds(settings.healSeconds + 0.4f);
             Assert.AreEqual(0, blade.SwingNumber, "no swing while paused");
+            Assert.IsFalse(vitals.ShouldStandStill, "no heal while paused");
+            Assert.AreEqual(settings.maxHealth - 1, vitals.Health);
+            Assert.AreEqual(settings.healCost, vitals.Light);
+            yield return Press(Key.None);
 
             yield return Press(Key.Escape);
             yield return Until(() => !menu.IsOpen, "the menu to close");
             yield return Press(Key.J);
             yield return Until(() => blade.SwingNumber == 1, "a swing after resuming");
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F));
+            yield return Until(() => vitals.Health == settings.maxHealth && vitals.Light == 0, "a heal after resuming");
         }
 
         private static void Send<T>(InputDevice device, T state) where T : struct, IInputStateTypeInfo
@@ -134,9 +147,10 @@ namespace Lantern.Tests
             InputSystem.Update();
         }
 
+        /// <summary>Presses a key and lets go. Key.None only lets go.</summary>
         private IEnumerator Press(Key key)
         {
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+            InputSystem.QueueStateEvent(keyboard, key == Key.None ? new KeyboardState() : new KeyboardState(key));
             for (int i = 0; i < 2; i++)
                 yield return new WaitForFixedUpdate();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());

@@ -42,6 +42,26 @@ namespace Lantern.Tests
             Assert.IsEmpty(HeldPictures());
         }
 
+        [UnityTest]
+        public IEnumerator HitsInQuickSuccessionOnOneThingFlashSoftly()
+        {
+            var thing = new GameObject("Thing");
+            thing.AddComponent<SpriteRenderer>();
+
+            HitFlash.Show(thing);
+            var flash = thing.GetComponent<HitFlash>();
+            Assert.AreEqual(1f, flash.Strength, "The first flash is bright.");
+
+            yield return new WaitForSeconds(0.15f);
+            HitFlash.Show(thing);
+            Assert.That(flash.Strength, Is.GreaterThan(0f).And.LessThan(0.5f), "A second one right after is soft.");
+
+            yield return new WaitForSeconds(0.25f);
+            HitFlash.Show(thing);
+            Assert.AreEqual(1f, flash.Strength, "Bright again a third of a second later.");
+            Object.Destroy(thing);
+        }
+
         [Test]
         public void TheHitSoundIsMadeInCode()
         {
@@ -52,6 +72,29 @@ namespace Lantern.Tests
             Assert.AreEqual(0.09f, clip.length, 0.01f);
             Assert.Greater(samples.Max(sample => Mathf.Abs(sample)), 0.2f);
             Assert.LessOrEqual(samples.Max(sample => Mathf.Abs(sample)), 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator TheHostsSwingAndHitAreEachShownOnce()
+        {
+            yield return Connect(badConnection: true);
+            yield return SpawnDummy(BesideHost, Keep);
+            int onHost = 0, onGuest = 0;
+            host.GetComponent<LanternBlade>().Swung += _ => onHost++;
+            hostOnGuest.GetComponent<LanternBlade>().Swung += _ => onGuest++;
+
+            hostInput.PressAttack();
+
+            yield return HostGuestRig.WaitUntil(
+                () => onGuest > 0 && dummyOnGuest.GetComponent<HitFlash>() != null, "the Guest to see the swing and hit");
+            yield return new WaitForSeconds(0.5f);
+            Assert.AreEqual(1, onHost, "one swing on the Host's screen");
+            Assert.AreEqual(1, onGuest, "one swing on the Guest's screen");
+            Assert.AreEqual(1, dummy.GetComponent<HitFlash>().Shown, "one flash on the Host's screen");
+            Assert.AreEqual(1, dummyOnGuest.GetComponent<HitFlash>().Shown, "one flash on the Guest's screen");
+            Assert.AreEqual(1, host.GetComponent<HitFeedback>().SoundsPlayed);
+            Assert.AreEqual(9, dummy.GetComponent<Damageable>().Health);
+            Assert.AreEqual(1, host.Light);
         }
 
         [UnityTest]

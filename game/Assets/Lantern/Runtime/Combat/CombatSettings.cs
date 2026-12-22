@@ -70,6 +70,12 @@ namespace Lantern
         [Tooltip("Seconds something flashes white when hit.")]
         [Min(0)] public float flashSeconds = 0.1f;
 
+        [Tooltip("A hit on the same thing sooner than this after a bright flash shows a softer one. A third of a second keeps bright flashes to three a second.")]
+        [Min(0)] public float brightFlashGapSeconds = 0.333f;
+
+        [Tooltip("How white the softer flash is: 0 is invisible, 1 is as bright as the full flash.")]
+        [Range(0, 1)] public float softFlashStrength = 0.35f;
+
         [Tooltip("Seconds the pictures of the attacker and the thing hit hold still, on the attacker's screen only. Nothing else pauses.")]
         [Min(0)] public float hitPauseSeconds = 0.05f;
 
@@ -118,5 +124,9 @@ namespace Lantern
         /// <summary>The one data file the game uses.</summary>
         public static CombatSettings Current =>
             current != null ? current : current = Resources.Load<CombatSettings>("CombatSettings");
+
+        // Entering Play mode does not reset static fields.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetLastRun() => current = null;
     }
 }
