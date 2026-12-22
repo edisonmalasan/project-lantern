@@ -16,7 +16,9 @@ There is also **no Invite button yet**. Issue #11 adds it, once the session clas
 3. In Unity choose **Window > General > Test Runner** and pick the **PlayMode** tab.
 4. Find `RealSteamTests`, right-click `RealSteamOpensAMarkedLobby` and choose **Run**.
 
-A green tick means this PC can start Steam and open a lobby marked as ours. Steam may show you as playing "Spacewar". That is Valve's test app, and it is expected.
+A green tick means this PC can start Steam and open a lobby marked as ours. Steam may show you as playing "Spacewar" (Valve's test app) until you close Unity. That is expected.
+
+Nobody has run this test yet, so a failure may be a mistake in the test or our code, not in your setup.
 
 If it fails, the message says why.
 
@@ -36,13 +38,13 @@ This test only runs when you pick it. The normal test command skips it. While St
 2. Copy the whole folder to the second PC (USB stick or cloud drive).
 3. If Windows asks whether to allow the game through the firewall, allow it.
 
-You do not need a `steam_appid.txt` file next to the game: the game tells Steam it is app 480 by itself.
+The game tells Steam it is app 480 by itself, so it should not need a `steam_appid.txt` file. If it says Steam could not start, try putting a text file with that name, containing only `480`, next to the game's `.exe`.
 
 ### Turn the overlay on
 
 The friend window is drawn by the **Steam overlay**. On both PCs: **Steam > Settings > In Game > Enable the Steam Overlay while in-game**.
 
-To check it, start the game and press **Shift + Tab**. If nothing appears, add the game to Steam (**Games > Add a Non-Steam Game to My Library**) and start it from your Steam library. Always test with a built game: the overlay does not work properly inside the Unity Editor.
+To check it once Invite exists, start a game over Steam and press **Shift + Tab**. If nothing appears, try adding the game to Steam (**Games > Add a Non-Steam Game to My Library**) and starting it from your Steam library. Test with a built game: the overlay often does not appear inside the Unity Editor.
 
 ### The test
 
@@ -65,7 +67,7 @@ Accepting an invitation while the game is **closed** is not supported: Steam wou
 
 ### If something goes wrong
 
-- The game writes a log at `%USERPROFILE%\AppData\LocalLow\<company name>\<game name>\Player.log`. Lines from this project start with `[Lantern]`. Keep the logs from both PCs.
+- The game writes a log at `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Project Lantern\Player.log`. Lines from this project start with `[Lantern]`. Keep the logs from both PCs.
 - "Steam is not running": start Steam and sign in first. If one program runs "as administrator" and the other does not, they cannot see each other.
 - No invitation arrives: check that the two accounts are friends and both show as online.
 
