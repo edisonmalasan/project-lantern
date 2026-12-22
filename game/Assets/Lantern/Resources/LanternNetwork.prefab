@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 4086964635015361136}
   - component: {fileID: 9168350870153804796}
   - component: {fileID: 5881035942017934454}
+  - component: {fileID: 4969083750779037184}
   m_Layer: 0
   m_Name: LanternNetwork
   m_TagString: Untagged
@@ -146,6 +147,18 @@ MonoBehaviour:
   Spawns:
   - {fileID: 147173161784287766}
   - {fileID: 8345828884257494104}
+--- !u!114 &4969083750779037184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1482856315660077759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a7c653700c07bc40aa1b54f4f09c2ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lantern::Lantern.RoomDoor
 --- !u!1 &2331577369815667823
 GameObject:
   m_ObjectHideFlags: 0

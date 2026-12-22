@@ -23,6 +23,9 @@ namespace Lantern
 
         public override void OnStopClient() => ReleaseDevices();
 
+        // A game that is torn down may destroy this without stopping it first.
+        private void OnDestroy() => ReleaseDevices();
+
         private void ApplyOwnership()
         {
             LanternMovement movement = Movement;

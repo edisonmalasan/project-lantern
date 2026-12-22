@@ -20,7 +20,7 @@ namespace Lantern
             dash = player.FindAction("Dash", true);
             jump.performed += OnJump;
             dash.performed += OnDash;
-            player.Enable();
+            // Never enable the map here: the pause menu turns it off, also for a Lantern Spirit that appears meanwhile.
         }
 
         public MovementInput Read()

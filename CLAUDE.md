@@ -20,7 +20,9 @@ The user is the only developer and is new to Unity. Explain steps in plain Engli
 
 ### Open and play
 
-Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/Playable.unity` and press the Play button. The game starts as Host (port 7770) and shows one Lantern Spirit.
+Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/StartScreen.unity` and press the Play button, then choose Play (Host, port 7770) or Join. Opening `Playable.unity` instead skips the menu and starts a solo game. Escape or the controller's Start button opens Resume and Leave.
+
+`GameSession` starts, joins and leaves games; screens talk only to it. To try two copies of a development build on one PC, start them with `-lantern-play` and `-lantern-join 127.0.0.1`.
 
 ### Movement
 
@@ -51,7 +53,7 @@ Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host 
 ### Folders (inside `game/Assets`)
 
 - `Lantern/Runtime`: game code (assembly `Lantern`).
-- `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by the scene and the tests) and `LanternSpirit.prefab`.
+- `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by `GameSession` and the tests) and `LanternSpirit.prefab`.
 - `Lantern/Scenes`, `Lantern/Tests/PlayMode`.
 - `DefaultPrefabObjects.asset`: FishNet's list of spawnable prefabs. FishNet updates it; commit it.
 

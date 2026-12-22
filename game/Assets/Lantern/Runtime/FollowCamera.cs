@@ -1,4 +1,3 @@
-using FishNet;
 using FishNet.Managing;
 using FishNet.Object;
 using UnityEngine;
@@ -9,7 +8,7 @@ namespace Lantern
     [RequireComponent(typeof(Camera))]
     public sealed class FollowCamera : MonoBehaviour
     {
-        /// <summary>Whose game this camera belongs to. Left empty, it is the game's only network.</summary>
+        /// <summary>Whose game this camera belongs to. Left empty, any network running here.</summary>
         public NetworkManager Network { get; set; }
 
         /// <summary>The Lantern Spirit being followed, once there is one.</summary>
@@ -37,8 +36,22 @@ namespace Lantern
 
         private LanternSpirit FindOwnSpirit()
         {
-            NetworkManager network = Network != null ? Network : InstanceFinder.NetworkManager;
-            if (network == null || !network.IsClientStarted)
+            if (Network != null)
+                return OwnSpiritIn(Network);
+
+            // Each game makes a new network, so look again instead of remembering one.
+            foreach (NetworkManager network in NetworkManager.Instances)
+            {
+                LanternSpirit spirit = OwnSpiritIn(network);
+                if (spirit != null)
+                    return spirit;
+            }
+            return null;
+        }
+
+        private static LanternSpirit OwnSpiritIn(NetworkManager network)
+        {
+            if (!network.IsClientStarted)
                 return null;
 
             foreach (NetworkObject spawned in network.ClientManager.Objects.Spawned.Values)
