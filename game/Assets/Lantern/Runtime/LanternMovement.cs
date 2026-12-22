@@ -58,6 +58,8 @@ namespace Lantern
         /// <summary>Sends the Lantern Spirit upwards at this speed, however fast it was falling.</summary>
         public void Bounce(float upSpeed)
         {
+            keptSpeedDrag = 0f;
+            Pushed?.Invoke();
             velocity = new Vector2(Mathf.Clamp(velocity.x, -settings.runSpeed, settings.runSpeed), upSpeed);
             pushed.y = 0f;
             dashStepsLeft = 0;
@@ -100,7 +102,7 @@ namespace Lantern
         // Speed kept from a swing: while above zero, it replaces normal air slowing.
         private float keptSpeedDrag;
 
-        /// <summary>Raised when a push is applied, so that a Tether can let go.</summary>
+        /// <summary>Raised when a push or a bounce is applied, so that a Tether can let go.</summary>
         public event Action Pushed;
 
         /// <summary>True while other code is driving.</summary>

@@ -27,7 +27,6 @@ namespace Lantern
         // Every Lantern Spirit's Tether in this process. Tests run a Host and a Guest in one.
         private static readonly List<LanternTether> players = new();
 
-        private LanternVitals vitals;
         private AudioSource speaker;
 
         // The holder's side, on the holder's PC.
@@ -76,7 +75,7 @@ namespace Lantern
         /// <summary>Owning player only: how often this player has heard a friend's thread take hold.</summary>
         public int SoundsPlayed { get; private set; }
 
-        private bool IsFallen => vitals != null && vitals.IsFallen;
+        private bool IsFallen => vitals.IsFallen;
 
         internal bool MustWaitHere => Time.time < waitHereUntil;
 
@@ -86,7 +85,6 @@ namespace Lantern
 
         private void SetUpFriend()
         {
-            vitals = GetComponent<LanternVitals>();
             gameObject.AddComponent<FriendTarget>().Belongs(this);
         }
 

@@ -16,7 +16,7 @@ namespace Lantern
     /// </summary>
     // Before LanternMovement, so attaching and letting go take effect in the same physics step.
     [DefaultExecutionOrder(-10)]
-    [RequireComponent(typeof(LanternMovement), typeof(SpriteRenderer))]
+    [RequireComponent(typeof(LanternMovement), typeof(SpriteRenderer), typeof(LanternVitals))]
     public sealed partial class LanternTether : NetworkBehaviour, IMovementControl
     {
         private const string SolidLayer = "Ground";
@@ -31,6 +31,7 @@ namespace Lantern
         private readonly SyncVar<TetherLink> link = new(new SyncTypeSettings(0f));
 
         private LanternMovement movement;
+        private LanternVitals vitals;
         private LineRenderer line;
         private TetherDeviceInput devices;
         private TetherTarget target, aimed;
@@ -71,6 +72,7 @@ namespace Lantern
         private void Awake()
         {
             movement = GetComponent<LanternMovement>();
+            vitals = GetComponent<LanternVitals>();
 
             line = new GameObject("Tether line").AddComponent<LineRenderer>();
             line.transform.SetParent(transform, false);
@@ -149,11 +151,13 @@ namespace Lantern
             TetherInput input = InputSource?.Read(movement.Position) ?? default;
             FriendSideStep(input.Off);
             CheckAgainstHost();
-            if (input.Off || !movement.enabled || IsFallen)
+            // A fallen player cannot swing, and healing means standing still.
+            bool unable = vitals.IsFallen || vitals.ShouldStandStill;
+            if (input.Off || !movement.enabled || unable)
             {
                 pressedAt = Never;
-                Drop(keepSpeed: true);
                 tapFriend = null;
+                Drop(keepSpeed: !unable);
                 ShowAim(null);
                 return;
             }
