@@ -45,6 +45,8 @@ A hook swing stops dead against a wall or ceiling. A swing from a friend does no
 
 The place to go to is taken once, as the pull starts. A friend already higher than it flies straight there. "Near the holder" counts only once level, or the friend would drop off below the edge. A pull takes over from anything else moving the friend, a hook swing or a knockback included. A friend pulled off the floor can still make an ordinary late jump in the first 0.1 s.
 
+An accepted pull cancels the friend's heal, keeping the Light, and none can start until the pull is over: healing means almost standing still ([first-fight.md](first-fight.md)). A Heal still held then starts a new one from zero.
+
 ### Messages
 
 All are reliable: they can be late but not lost. Positions keep using `NetworkTransform`, unreliable, 30 times a second. Each attachment has an `id` that counts up, so a late message cannot end a newer Tether.
@@ -57,6 +59,7 @@ All are reliable: they can be late but not lost. Positions keep using `NetworkTr
 | `ShakeOff()` | friend → Host | "Whoever holds me, stop." Sent on a jump, dash or instant move while their screen shows a thread on them, and whenever a pull of theirs ends |
 | `EndTether(id, refused)` | Host → holder | Refused, or ended by someone else |
 | `Pull(holder)` | Host → everyone, on the friend | The friend's PC moves; the others draw the thread for `pullTime` |
+| `PullOver()` | Host → everyone but the friend | Sent on each `ShakeOff`: a pull that ended early stops being drawn |
 | `link` (exists, add `id`) | Host → everyone | What to draw, also for late joiners |
 
 `EndTether` is needed as well as `link`. An attach and its end within one network tick may be merged, and the holder would never hear that it ended.
@@ -180,6 +183,8 @@ Traps:
 | Revive | About 1.5 s tethered, 2.5 s not |
 | Tap a Ghost on the floor or above | Ends within revive distance and stays |
 | Ghost jumps or dashes during a pull | Stops; no new pull for 0.5 s |
+
+**More than two players (not built):** `FriendSideStep` remembers only one holder, so with 3 or 4 players a friend must track, hear and shake off every holder.
 
 ## 7. What only people can judge
 

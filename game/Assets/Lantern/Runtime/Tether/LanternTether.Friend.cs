@@ -240,10 +240,12 @@ namespace Lantern
             if (!IsAttached || id != attachment)
                 return;
 
-            // Nothing ended for the friend, so there is nothing to wait for.
+            // Nothing ended for the friend, so there is nothing to wait for. The button may still make a tap:
+            // the Host also refuses a swing that only a pull can follow. A hold it ended cannot.
             if (refused)
                 heldFriend = null;
-            // The button may still make a tap: the Host also refuses a swing that only a pull can follow.
+            else
+                tapFriend = null;
             Release(keepSpeed: true, share: false);
         }
 
@@ -347,6 +349,8 @@ namespace Lantern
                 pull = next;
                 pulledAsGhost = IsFallen;
                 PullsStarted++;
+                // At once, not at the next step: the Host must not finish the heal in flight. The Light is kept.
+                vitals.SetHealing(false);
                 Chime();
             }
 
@@ -527,12 +531,20 @@ namespace Lantern
             hostPulledUntil = 0f;
             hostFreeAt = Mathf.Max(hostFreeAt, Time.time + settings.reattachDelay);
             HostEndHoldersOf(this);
+            PullOver();
         }
+
+        /// <summary>A pull can end early, and the other screens would draw its thread for the whole time.</summary>
+        [ObserversRpc(ExcludeOwner = true)]
+        private void PullOver() => pullThread = null;
 
         // ---- For tests ----
 
         /// <summary>What this screen has been told this player's Tether is on.</summary>
         internal TetherLink Shared => link.Value;
+
+        /// <summary>Owning player only: which of their attachments is the latest.</summary>
+        internal uint AttachmentId => attachment;
 
         /// <summary>Forgets this PC's own waiting, so that only the Host's rules are left.</summary>
         internal void ForgetWaitsHere()
