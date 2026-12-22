@@ -96,6 +96,19 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ASwitchedOffColliderDoesNotBringATargetWithinReach()
+        {
+            yield return Connect();
+            yield return SpawnDummy(GuestStart + new Vector2(8f, 0f), Keep);
+            dummy.gameObject.AddComponent<BoxCollider2D>().enabled = false;
+
+            Assert.Greater(dummy.GetComponent<Damageable>().DistanceFrom(GuestStart), 7f);
+            Blade(guest).ReportHit(1, dummyOnGuest.GetComponent<Damageable>());
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(10, Health(dummy));
+        }
+
+        [UnityTest]
         public IEnumerator TwoPlayersHittingAtTheSameTimeBothCount()
         {
             yield return Connect(badConnection: true);

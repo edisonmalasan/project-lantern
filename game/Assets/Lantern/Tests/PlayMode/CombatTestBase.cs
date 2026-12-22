@@ -18,6 +18,8 @@ namespace Lantern.Tests
         protected static readonly Vector2 HostStart = new Vector2(-4f, 0f);
         /// <summary>Within reach of a swing to the right by the Guest, and its attack covers only the Guest.</summary>
         protected static readonly Vector2 BesideGuest = new Vector2(5.3f, 0f);
+        /// <summary>The same beside the Host: within its reach, and its attack covers only the Host.</summary>
+        protected static readonly Vector2 BesideHost = new Vector2(-2.7f, 0f);
         /// <summary>Far from everyone: its attacks and reach matter to nobody.</summary>
         protected static readonly Vector2 FarAway = new Vector2(40f, 0f);
 

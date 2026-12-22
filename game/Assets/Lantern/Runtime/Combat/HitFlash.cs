@@ -15,6 +15,9 @@ namespace Lantern
 
         public bool IsFlashing => Time.time < until;
 
+        /// <summary>How many times it has been told to flash.</summary>
+        public int Shown { get; private set; }
+
         /// <summary>How white it is now: 1 is a bright flash, 0 is none.</summary>
         public float Strength => IsFlashing ? strength : 0f;
 
@@ -28,6 +31,7 @@ namespace Lantern
         private void Flash()
         {
             CombatSettings settings = CombatSettings.Current;
+            Shown++;
             // A hit during a flash only makes it last longer.
             if (!IsFlashing)
             {

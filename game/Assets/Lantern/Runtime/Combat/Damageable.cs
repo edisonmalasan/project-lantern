@@ -53,14 +53,15 @@ namespace Lantern
             return true;
         }
 
-        /// <summary>How far a point is from the nearest part of this thing.</summary>
+        /// <summary>How far a point is from the nearest part of this thing that is switched on.</summary>
         public float DistanceFrom(Vector2 point)
         {
             float nearest = float.MaxValue;
             foreach (Collider2D part in GetComponentsInChildren<Collider2D>())
             {
+                // A switched-off collider would answer with the point itself, as if it were touching.
                 // A child with its own Damageable, such as a Boss Part, is a different thing.
-                if (part.GetComponentInParent<Damageable>() == this)
+                if (part.enabled && part.GetComponentInParent<Damageable>() == this)
                     nearest = Mathf.Min(nearest, Vector2.Distance(point, part.ClosestPoint(point)));
             }
             return nearest;

@@ -25,6 +25,10 @@ namespace Lantern
         /// <summary>A short, falling thud with some crackle, made here so no sound file is needed.</summary>
         public static AudioClip Sound => sound != null ? sound : sound = MakeSound(CombatSettings.Current);
 
+        // Entering Play mode does not reset static fields.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetLastRun() => sound = null;
+
         public void Hit(GameObject target)
         {
             CombatSettings settings = CombatSettings.Current;

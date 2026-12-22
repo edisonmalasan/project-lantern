@@ -124,5 +124,9 @@ namespace Lantern
         /// <summary>The one data file the game uses.</summary>
         public static CombatSettings Current =>
             current != null ? current : current = Resources.Load<CombatSettings>("CombatSettings");
+
+        // Entering Play mode does not reset static fields.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetLastRun() => current = null;
     }
 }

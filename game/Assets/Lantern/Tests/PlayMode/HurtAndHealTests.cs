@@ -220,6 +220,68 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => guest.Health == 5, "the dummy to give health back");
         }
 
+        [UnityTest]
+        public IEnumerator TheHostAsAPlayerIsHitOnceAndKnockedAway()
+        {
+            yield return Connect(badConnection: true);
+            yield return SpawnDummy(BesideHost, Keep);
+            int knocks = 0;
+            host.KnockedBack += _ => knocks++;
+
+            dummy.StartAttack();
+
+            yield return HostGuestRig.WaitUntil(
+                () => host.Health == 4 && hostOnGuest.Health == 4, "one health lost on both screens");
+            yield return new WaitForSeconds(0.5f);
+            Assert.AreEqual(4, host.Health);
+            Assert.AreEqual(1, knocks);
+            Assert.Less(Movement(host).Position.x, HostStart.x - 0.5f, "pushed away from the dummy");
+            Assert.AreEqual(1, host.GetComponent<HitFlash>().Shown, "flashed once on the Host's screen");
+            Assert.AreEqual(1, hostOnGuest.GetComponent<HitFlash>().Shown, "and once on the Guest's");
+            Assert.AreEqual(5, guestOnHost.Health);
+        }
+
+        [UnityTest]
+        public IEnumerator TheHostAsAPlayerHealsOnceForOnePress()
+        {
+            yield return Connect(badConnection: true);
+            host.Hurt(2);
+            host.AddLight(6);
+            yield return new WaitForSeconds(0.3f);
+
+            hostInput.HealHeld = true;
+            yield return Steps(2);
+            Assert.IsTrue(host.ShouldStandStill);
+            Assert.AreEqual(3, host.Health, "A heal takes a moment.");
+            yield return new WaitForSeconds(2.2f);
+
+            Assert.AreEqual(4, host.Health);
+            Assert.AreEqual(3, host.Light);
+            Assert.AreEqual(4, hostOnGuest.Health);
+            Assert.AreEqual(3, hostOnGuest.Light);
+        }
+
+        [UnityTest]
+        public IEnumerator BeingHitCancelsTheHostsHealAndTheLightIsKept()
+        {
+            yield return Connect(badConnection: true);
+            yield return SpawnDummy(FarAway, Keep);
+            host.Hurt(1);
+            host.AddLight(3);
+            yield return new WaitForSeconds(1.1f);
+            hostInput.HealHeld = true;
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsTrue(host.ShouldStandStill);
+
+            Assert.IsTrue(host.Touched(dummy, dummy.StartAttack(), FarAway));
+            Assert.IsFalse(host.ShouldStandStill);
+            yield return new WaitForSeconds(1.2f);
+
+            Assert.AreEqual(3, host.Health);
+            Assert.AreEqual(3, host.Light);
+            Assert.AreEqual(3, hostOnGuest.Light);
+        }
+
         /// <summary>Takes one health from the Guest and waits until a heal is possible again.</summary>
         private IEnumerator HurtGuestAndGiveLight(int light)
         {
