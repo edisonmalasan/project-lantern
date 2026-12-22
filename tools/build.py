@@ -49,7 +49,8 @@ Together, with two PCs on the same home network (same router or Wi-Fi). The game
   Host:   press Play. To find your address, press the Windows key, type cmd, press Enter,
           type ipconfig and press Enter. Read the "IPv4 Address" line, for example 192.168.1.20
   Friend: type that address into "Host address" and press Join.
-This copy cannot play over the internet, and Steam invitations do not work in it.
+This copy cannot play over the internet. "Invite a friend" does not work in it: if you press it,
+it says a Steam file is missing. That is expected, so you do not need another copy.
 
 CONTROLS            KEYBOARD AND MOUSE        CONTROLLER (Xbox names in brackets)
 Move                A and D, or arrow keys    Left stick or D-pad
