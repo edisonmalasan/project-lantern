@@ -67,7 +67,6 @@ namespace Lantern.Tests
 
             Assert.AreEqual(1, api.Starts);
             Assert.AreEqual("", steam.Problem);
-            Assert.AreEqual(480u, api.AppId);
         }
 
         [UnityTest]
@@ -83,6 +82,24 @@ namespace Lantern.Tests
             yield return null;
 
             Assert.AreEqual(runs, api.CallbackRuns);
+        }
+
+        [UnityTest]
+        public IEnumerator NoticesWithinASecondOrSoThatSteamWasClosedAndCanStartAgain()
+        {
+            steam.TryStart();
+            bool told = false;
+            steam.Stopping += () => told = true;
+
+            api.Running = false;
+            yield return HostGuestRig.WaitUntil(() => !steam.IsRunning, "Steam's closing to be noticed", 3f);
+
+            Assert.IsTrue(told);
+            Assert.AreEqual(1, api.Shutdowns);
+
+            api.Running = true;
+            Assert.IsTrue(steam.TryStart());
+            Assert.AreEqual(2, api.Starts);
         }
 
         [Test]
@@ -111,31 +128,9 @@ namespace Lantern.Tests
             LogAssert.Expect(LogType.Warning, new Regex("Steam is not running"));
             Assert.IsFalse(real.TryStart());
             Assert.AreEqual(SteamService.NotRunningMessage, real.Problem);
+            Assert.AreEqual("480", Environment.GetEnvironmentVariable("SteamAppId"));
+            Assert.AreEqual("480", Environment.GetEnvironmentVariable("SteamGameId"));
             Object.DestroyImmediate(real.gameObject);
-        }
-
-        private sealed class FakeSteam : ISteamApi
-        {
-            public bool Running = true;
-            public string Error;
-            public uint AppId;
-            public int Starts, CallbackRuns, Shutdowns;
-
-            public bool IsSteamRunning() => Running;
-
-            public bool Start(uint appId, out string error)
-            {
-                Starts++;
-                AppId = appId;
-                error = Error;
-                return Error == null;
-            }
-
-            public ulong MySteamId => 111;
-
-            public void RunCallbacks() => CallbackRuns++;
-
-            public void Shutdown() => Shutdowns++;
         }
     }
 
@@ -306,59 +301,6 @@ namespace Lantern.Tests
             lobby.Create();
             api.FinishCreate(MyLobby);
         }
-
-        private sealed class FakeLobbies : ISteamLobbyApi
-        {
-            public readonly List<ulong> Left = new List<ulong>();
-            public int MaxPlayers;
-            public ulong InvitedInto;
-            public bool Overlay = true;
-            public bool Disposed;
-
-            private readonly Dictionary<(ulong, string), string> data = new Dictionary<(ulong, string), string>();
-            private Action<ulong> createDone;
-            private Action<bool> joinDone;
-
-            public ulong MySteamId => Me;
-
-            public event Action<ulong> InviteAccepted;
-
-            public void Accept(ulong lobbyId) => InviteAccepted?.Invoke(lobbyId);
-
-            public void AddFriendsLobby(ulong lobbyId, string marker, ulong host)
-            {
-                SetData(lobbyId, SteamLobby.MarkerKey, marker);
-                SetData(lobbyId, SteamLobby.HostKey, host.ToString());
-            }
-
-            public void CreateFriendsOnlyLobby(int maxPlayers, Action<ulong> done)
-            {
-                MaxPlayers = maxPlayers;
-                createDone = done;
-            }
-
-            public void FinishCreate(ulong lobbyId) => createDone(lobbyId);
-
-            public void JoinLobby(ulong lobbyId, Action<bool> done) => joinDone = done;
-
-            public void FinishJoin(bool joined) => joinDone(joined);
-
-            public void LeaveLobby(ulong lobbyId) => Left.Add(lobbyId);
-
-            public void SetData(ulong lobbyId, string key, string value) => data[(lobbyId, key)] = value;
-
-            public string GetData(ulong lobbyId, string key) =>
-                data.TryGetValue((lobbyId, key), out string value) ? value : "";
-
-            public bool OpenInviteWindow(ulong lobbyId)
-            {
-                if (Overlay)
-                    InvitedInto = lobbyId;
-                return Overlay;
-            }
-
-            public void Dispose() => Disposed = true;
-        }
     }
 
     /// <summary>
@@ -371,21 +313,26 @@ namespace Lantern.Tests
         public IEnumerator RealSteamOpensAMarkedLobby()
         {
             SteamService steam = SteamService.Create(new SteamworksApi());
-            Assert.IsTrue(steam.TryStart(), steam.Problem);
-            var api = new SteamworksLobbyApi();
-            var lobby = new SteamLobby(api);
-            steam.Stopping += lobby.Dispose;
+            try
+            {
+                Assert.IsTrue(steam.TryStart(), steam.Problem);
+                var api = new SteamworksLobbyApi();
+                var lobby = new SteamLobby(api);
+                steam.Stopping += lobby.Dispose;
 
-            lobby.Create();
-            yield return HostGuestRig.WaitUntil(
-                () => lobby.State != SteamLobbyState.Creating, "Steam to create a lobby", 30);
+                lobby.Create();
+                yield return HostGuestRig.WaitUntil(
+                    () => lobby.State != SteamLobbyState.Creating, "Steam to create a lobby", 30);
 
-            Assert.AreEqual(SteamLobbyState.Hosting, lobby.State, lobby.Message);
-            Assert.AreEqual(steam.MySteamId, lobby.HostSteamId);
-            Assert.AreEqual(SteamLobby.MarkerValue, api.GetData(lobby.LobbyId, SteamLobby.MarkerKey));
-
-            steam.Stop();
-            Object.Destroy(steam.gameObject);
+                Assert.AreEqual(SteamLobbyState.Hosting, lobby.State, lobby.Message);
+                Assert.AreEqual(steam.MySteamId, lobby.HostSteamId);
+                Assert.AreEqual(SteamLobby.MarkerValue, api.GetData(lobby.LobbyId, SteamLobby.MarkerKey));
+            }
+            finally
+            {
+                steam.Stop();
+                Object.Destroy(steam.gameObject);
+            }
         }
     }
 

@@ -22,7 +22,7 @@ The user is the only developer and is new to Unity. Explain steps in plain Engli
 
 Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/StartScreen.unity` and press the Play button, then choose Play (Host, port 7770) or Join. Opening `Playable.unity` instead skips the menu and starts a solo game. Escape or the controller's Start button opens Resume and Leave.
 
-`GameSession` starts, joins and leaves games; screens talk only to it. To try two copies of a development build on one PC, start them with `-lantern-play` and `-lantern-join 127.0.0.1`.
+`GameSession` starts, joins and leaves games; screens talk only to it. It uses Steam only in a built game started normally: the Editor, tests and command-line starts stay on the local network. No real Steam connection has run yet; see `docs/steam-testing.md`. To try two copies of a development build on one PC, start them with `-lantern-play` and `-lantern-join 127.0.0.1`.
 
 ### Movement
 
@@ -58,10 +58,12 @@ The script waits its turn if another agent is using Unity, then prints a short s
 
 Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.
 
+Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that connects over the local network.
+
 ### Folders (inside `game/Assets`)
 
 - `Lantern/Runtime`: game code (assembly `Lantern`).
-- `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by `GameSession` and the tests) and `LanternSpirit.prefab`.
+- `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by `GameSession` and the tests), its variant `LanternNetworkSteam.prefab` (the same through Steam) and `LanternSpirit.prefab`.
 - `Lantern/Scenes`, `Lantern/Tests/PlayMode`.
 - `DefaultPrefabObjects.asset`: FishNet's list of spawnable prefabs. FishNet updates it; commit it.
 

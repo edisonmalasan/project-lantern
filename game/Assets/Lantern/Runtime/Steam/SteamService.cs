@@ -20,10 +20,13 @@ namespace Lantern.Steam
         public const string MissingFileMessage =
             "A Steam file is missing from the game (steam_api64.dll). Get a fresh copy of the game.";
 
+        private const float LookForSteamSeconds = 1f;
+
         private static SteamService current;
 
         private ISteamApi api;
         private bool stopping;
+        private float nextLook;
 
         /// <summary>The one Steam connection of the game. Asking for it does not start Steam.</summary>
         public static SteamService Current
@@ -44,7 +47,10 @@ namespace Lantern.Steam
         /// <summary>This player's Steam ID, or 0 while Steam is not running.</summary>
         public ulong MySteamId => IsRunning ? api.MySteamId : 0;
 
-        /// <summary>Raised just before Steam shuts down, while it still works. Close Steam connections here.</summary>
+        /// <summary>
+        /// Raised just before Steam shuts down. Close Steam connections here: when the game stops Steam, it
+        /// still works. When the player has closed Steam, it is already gone.
+        /// </summary>
         public event Action Stopping;
 
         /// <summary>For tests, which pass a stand-in for Steam. The game uses Current.</summary>
@@ -66,7 +72,7 @@ namespace Lantern.Steam
             {
                 if (!api.IsSteamRunning())
                     return Fail(NotRunningMessage);
-                if (!api.Start(AppId, out string error))
+                if (!api.Start(out string error))
                     return Fail(StartFailedMessage + error);
             }
             catch (DllNotFoundException)
@@ -76,6 +82,7 @@ namespace Lantern.Steam
 
             Problem = "";
             IsRunning = true;
+            nextLook = Time.realtimeSinceStartup + LookForSteamSeconds;
             return true;
         }
 
@@ -99,15 +106,31 @@ namespace Lantern.Steam
 
         private bool Fail(string problem)
         {
+            // The game keeps looking for Steam, so each problem is logged once.
+            if (problem != Problem)
+                Debug.LogWarning("[Lantern] " + problem);
             Problem = problem;
-            Debug.LogWarning("[Lantern] " + problem);
             return false;
         }
 
         private void Update()
         {
-            if (IsRunning)
-                api.RunCallbacks();
+            if (!IsRunning)
+                return;
+
+            // The player can close Steam while the game runs. Asking every frame would be wasteful.
+            if (Time.realtimeSinceStartup >= nextLook)
+            {
+                nextLook = Time.realtimeSinceStartup + LookForSteamSeconds;
+                if (!api.IsSteamRunning())
+                {
+                    Debug.LogWarning("[Lantern] Steam was closed.");
+                    Stop();
+                    return;
+                }
+            }
+
+            api.RunCallbacks();
         }
 
         private void OnApplicationQuit() => Stop();
