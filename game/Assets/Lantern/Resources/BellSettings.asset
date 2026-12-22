@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbd030fc550af24aad2cdb99a6ff928, type: 3}
+  m_Name: BellSettings
+  m_EditorClassIdentifier: Lantern::Lantern.BellSettings
+  soloHealth: 60
+  pairHealth: 80
+  soloClapperHealth: 15
+  pairClapperHealth: 20
+  firstAttackSeconds: 1.5
+  restSeconds: 1
+  announceSeconds: 0.25
+  dashForgivenessSeconds: 0.1
+  arenaHalfWidth: 14
+  hangHeight: 5
+  bellSize: {x: 2.4, y: 3.2}
+  slamWarningSeconds: 0.7
+  slamRaise: 1.5
+  slamDropSeconds: 0.15
+  slamStuckSeconds: 1.2
+  slamRiseSeconds: 0.4
+  slamStuckHeight: 0.4
+  waveSpeed: 11
+  waveSize: {x: 0.6, y: 0.5}
+  slamDamage: 1
+  sweepWarningSeconds: 0.6
+  sweepSpeed: 20
+  sweepHeight: 0.1
+  sweepRiseSeconds: 0.4
+  sweepSpeedAfterClapper: 1.2
+  sweepDamage: 1
+  tollWarningSeconds: 0.9
+  ringCount: 3
+  ringSpacingSeconds: 0.6
+  ringSpeed: 8
+  ringThickness: 0.5
+  ringReach: 18
+  ringGapDegrees: 45
+  ringGapRange: {x: -150, y: -30}
+  tollDamage: 1
+  clapperBreakSeconds: 1
+  shellArmouredAfterClapper: 1
+  weakPointOpensSeconds: 1
+  weakPointOpensByItselfForTwo: 1
+  openDamageMultiplier: 1
+  heldDamageMultiplier: 2
+  hostGraceSeconds: 0.25
