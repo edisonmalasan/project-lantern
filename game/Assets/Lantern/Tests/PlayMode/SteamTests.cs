@@ -67,7 +67,6 @@ namespace Lantern.Tests
 
             Assert.AreEqual(1, api.Starts);
             Assert.AreEqual("", steam.Problem);
-            Assert.AreEqual(480u, api.AppId);
         }
 
         [UnityTest]
@@ -83,6 +82,24 @@ namespace Lantern.Tests
             yield return null;
 
             Assert.AreEqual(runs, api.CallbackRuns);
+        }
+
+        [UnityTest]
+        public IEnumerator NoticesWithinASecondOrSoThatSteamWasClosedAndCanStartAgain()
+        {
+            steam.TryStart();
+            bool told = false;
+            steam.Stopping += () => told = true;
+
+            api.Running = false;
+            yield return HostGuestRig.WaitUntil(() => !steam.IsRunning, "Steam's closing to be noticed", 3f);
+
+            Assert.IsTrue(told);
+            Assert.AreEqual(1, api.Shutdowns);
+
+            api.Running = true;
+            Assert.IsTrue(steam.TryStart());
+            Assert.AreEqual(2, api.Starts);
         }
 
         [Test]
@@ -111,6 +128,8 @@ namespace Lantern.Tests
             LogAssert.Expect(LogType.Warning, new Regex("Steam is not running"));
             Assert.IsFalse(real.TryStart());
             Assert.AreEqual(SteamService.NotRunningMessage, real.Problem);
+            Assert.AreEqual("480", Environment.GetEnvironmentVariable("SteamAppId"));
+            Assert.AreEqual("480", Environment.GetEnvironmentVariable("SteamGameId"));
             Object.DestroyImmediate(real.gameObject);
         }
     }
@@ -294,21 +313,26 @@ namespace Lantern.Tests
         public IEnumerator RealSteamOpensAMarkedLobby()
         {
             SteamService steam = SteamService.Create(new SteamworksApi());
-            Assert.IsTrue(steam.TryStart(), steam.Problem);
-            var api = new SteamworksLobbyApi();
-            var lobby = new SteamLobby(api);
-            steam.Stopping += lobby.Dispose;
+            try
+            {
+                Assert.IsTrue(steam.TryStart(), steam.Problem);
+                var api = new SteamworksLobbyApi();
+                var lobby = new SteamLobby(api);
+                steam.Stopping += lobby.Dispose;
 
-            lobby.Create();
-            yield return HostGuestRig.WaitUntil(
-                () => lobby.State != SteamLobbyState.Creating, "Steam to create a lobby", 30);
+                lobby.Create();
+                yield return HostGuestRig.WaitUntil(
+                    () => lobby.State != SteamLobbyState.Creating, "Steam to create a lobby", 30);
 
-            Assert.AreEqual(SteamLobbyState.Hosting, lobby.State, lobby.Message);
-            Assert.AreEqual(steam.MySteamId, lobby.HostSteamId);
-            Assert.AreEqual(SteamLobby.MarkerValue, api.GetData(lobby.LobbyId, SteamLobby.MarkerKey));
-
-            steam.Stop();
-            Object.Destroy(steam.gameObject);
+                Assert.AreEqual(SteamLobbyState.Hosting, lobby.State, lobby.Message);
+                Assert.AreEqual(steam.MySteamId, lobby.HostSteamId);
+                Assert.AreEqual(SteamLobby.MarkerValue, api.GetData(lobby.LobbyId, SteamLobby.MarkerKey));
+            }
+            finally
+            {
+                steam.Stop();
+                Object.Destroy(steam.gameObject);
+            }
         }
     }
 

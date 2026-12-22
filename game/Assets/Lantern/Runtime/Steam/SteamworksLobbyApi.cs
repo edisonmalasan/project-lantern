@@ -64,6 +64,7 @@ namespace Lantern.Steam
             answer = CallResult<T>.Create((result, failed) =>
             {
                 waiting.Remove(answer);
+                answer.Dispose();
                 done(result, failed);
             });
             waiting.Add(answer);

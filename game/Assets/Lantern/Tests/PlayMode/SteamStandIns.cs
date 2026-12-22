@@ -9,15 +9,13 @@ namespace Lantern.Tests
     {
         public bool Running = true;
         public string Error;
-        public uint AppId;
         public int Starts, CallbackRuns, Shutdowns;
 
         public bool IsSteamRunning() => Running;
 
-        public bool Start(uint appId, out string error)
+        public bool Start(out string error)
         {
             Starts++;
-            AppId = appId;
             error = Error;
             return Error == null;
         }
@@ -93,7 +91,9 @@ namespace Lantern.Tests
     internal sealed class SteamStandIn
     {
         public readonly FakeSteam Steam = new();
-        public readonly FakeLobbies Lobbies = new();
+
+        /// <summary>A new one for each SteamLobby made after the last was closed.</summary>
+        public FakeLobbies Lobbies { get; private set; } = new();
         public readonly List<ulong> ConnectedTo = new();
         public readonly SteamService Service;
         public readonly SteamSetup Setup;
@@ -106,7 +106,12 @@ namespace Lantern.Tests
             Setup = new SteamSetup
             {
                 Service = Service,
-                LobbyApi = () => Lobbies,
+                LobbyApi = () =>
+                {
+                    if (Lobbies.Disposed)
+                        Lobbies = new FakeLobbies { MySteamId = myId };
+                    return Lobbies;
+                },
                 Address = host =>
                 {
                     ConnectedTo.Add(host);

@@ -34,6 +34,7 @@ namespace Lantern.Steam
         private readonly ISteamLobbyApi api;
         private readonly int maxPlayers;
 
+        private SteamService steam; // Null when made without For.
         private ulong joiningLobbyId;
         private int latestRequest;
         private bool disposed;
@@ -59,7 +60,7 @@ namespace Lantern.Steam
             if (!steam.IsRunning)
                 throw new InvalidOperationException("Start Steam before making a SteamLobby.");
 
-            var lobby = new SteamLobby(api(), maxPlayers);
+            var lobby = new SteamLobby(api(), maxPlayers) { steam = steam };
             steam.Stopping += lobby.Dispose;
             return lobby;
         }
@@ -124,6 +125,9 @@ namespace Lantern.Steam
 
             Leave();
             disposed = true;
+            // "is not null", because a destroyed Unity object must still let go of this.
+            if (steam is not null)
+                steam.Stopping -= Dispose;
             api.InviteAccepted -= OnInviteAccepted;
             api.Dispose();
         }

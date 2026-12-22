@@ -124,8 +124,11 @@ namespace Lantern.Tests
             yield return Playing(host);
 
             host.Invite();
-
             Assert.AreEqual(UiText.NeedsNormalStart, host.Notice);
+
+            host.Leave();
+            yield return Ended(host);
+            Assert.AreEqual("", host.Notice, "A hint about inviting should not follow the player out.");
         }
 
         [UnityTest]
@@ -334,6 +337,70 @@ namespace Lantern.Tests
             {
                 return false;
             }
+        }
+
+        [UnityTest]
+        public IEnumerator ClosingSteamWhileHostingEndsTheGameAndPlayStillWorks()
+        {
+            SteamStandIn steam = NewStandIn();
+            GameSession host = NewSession(steam), guest = NewSession();
+            host.Play();
+            yield return Playing(host);
+            FakeLobbies first = steam.Lobbies;
+            first.FinishCreate(MyLobby);
+
+            // The player chooses Steam > Exit.
+            steam.Steam.Running = false;
+            yield return Ended(host);
+
+            Assert.AreEqual(SessionEnd.SteamClosed, host.LastEnd);
+            Assert.AreEqual(1, steam.Steam.Shutdowns);
+            Assert.IsTrue(first.Disposed);
+            CollectionAssert.AreEqual(new[] { MyLobby }, first.Left);
+
+            yield return HostAndGuest(host, guest);
+            yield return Sees(host, 2);
+            host.Invite();
+            StringAssert.StartsWith(SteamService.NotRunningMessage, host.Notice);
+            guest.Leave();
+            yield return Ended(guest);
+            host.Leave();
+            yield return Ended(host);
+
+            steam.Steam.Running = true;
+            host.Play();
+            yield return Playing(host);
+            Assert.AreNotSame(first, steam.Lobbies);
+            Assert.AreEqual(1, steam.Lobbies.Created);
+        }
+
+        [UnityTest]
+        public IEnumerator SteamClosedAndReopenedWhileWaitingIsHeardFromAgain()
+        {
+            SteamStandIn joining = NewStandIn(FriendId);
+            GameSession player = NewSession(joining);
+            player.ListenForInvites();
+            FakeLobbies first = joining.Lobbies;
+
+            joining.Steam.Running = false;
+            yield return HostGuestRig.WaitUntil(() => !joining.Service.IsRunning, "Steam's closing to be noticed", 3f);
+            Assert.IsTrue(first.Disposed);
+            Assert.AreEqual(SessionState.Idle, player.State);
+            Assert.AreEqual("", player.Notice);
+
+            player.Play();
+            yield return Playing(player);
+            yield return Sees(player, 1);
+            player.Leave();
+            yield return Ended(player);
+
+            // Nothing is pressed: the session looks again by itself.
+            joining.Steam.Running = true;
+            yield return HostGuestRig.WaitUntil(() => joining.Lobbies != first, "a new SteamLobby", 6f);
+
+            Accept(joining, FriendsLobby, HostId);
+            Assert.AreEqual(SessionState.Joining, player.State);
+            CollectionAssert.AreEqual(new[] { HostId }, joining.ConnectedTo);
         }
 
         private static void Accept(SteamStandIn standIn, ulong lobbyId, ulong hostId)

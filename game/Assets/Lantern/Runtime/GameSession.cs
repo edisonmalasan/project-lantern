@@ -51,6 +51,7 @@ namespace Lantern
         private const float GiveUpSeconds = 8f;
         // A first connection through Steam's relay takes longer than one over the local network.
         private const float SteamGiveUpSeconds = 20f;
+        private const float SteamRetrySeconds = 3f;
         private const ushort SilenceSeconds = 8;
         private const float GoodbyeSeconds = 1f;
 
@@ -63,6 +64,8 @@ namespace Lantern
         private SteamLobby lobby;
         private bool overSteam;
         private ulong invitedBy;
+        private bool wantsSteam;
+        private float nextSteamTry;
 
         /// <summary>
         /// The session the screens use. It survives scene changes. It can use Steam, except in the Editor,
@@ -209,6 +212,16 @@ namespace Lantern
 
         private void Awake() => Application.wantsToQuit += OnWantsToQuit;
 
+        private void Update()
+        {
+            // Steam may be opened, or opened again, while the player waits. Without it no invitation is heard.
+            if (wantsSteam && lobby == null && Time.realtimeSinceStartup >= nextSteamTry)
+            {
+                nextSteamTry = Time.realtimeSinceStartup + SteamRetrySeconds;
+                SteamIsReady();
+            }
+        }
+
         private void OnDestroy()
         {
             Application.wantsToQuit -= OnWantsToQuit;
@@ -341,7 +354,8 @@ namespace Lantern
         /// </summary>
         private bool SteamIsReady()
         {
-            if (steam == null || !steam.Service.TryStart())
+            wantsSteam = steam != null;
+            if (!wantsSteam || !steam.Service.TryStart())
                 return false;
 
             if (lobby == null)
@@ -404,13 +418,14 @@ namespace Lantern
         {
             lobby = null; // It closes itself.
             invitedBy = 0;
+            nextSteamTry = Time.realtimeSinceStartup + SteamRetrySeconds;
             if (!overSteam)
                 return;
 
             if (State != SessionState.Idle && State != SessionState.Leaving)
                 End(SessionEnd.SteamClosed);
 
-            // Now, not a frame later: Steam shuts down as soon as this returns.
+            // Now, not a frame later: if the game is stopping Steam, it shuts down as soon as this returns.
             StopNetwork();
         }
 
@@ -426,6 +441,8 @@ namespace Lantern
         private void End(SessionEnd why)
         {
             StopAllCoroutines();
+            // A hint about inviting belongs to the game that is ending. LastEnd says why it ended.
+            Notice = "";
             // A game left for an invitation keeps the lobby, which has already moved to the new Host's.
             if (invitedBy == 0)
                 lobby?.Leave();
