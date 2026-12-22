@@ -1,0 +1,6 @@
+{
+    "name": "Lantern",
+    "rootNamespace": "Lantern",
+    "references": ["FishNet.Runtime"],
+    "autoReferenced": true
+}

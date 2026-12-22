@@ -18,6 +18,41 @@ The user is the only developer and is new to Unity. Explain steps in plain Engli
 - The development PC has 8 GB of memory. Never run more than one Unity Editor at a time, and never start one while another agent is using it.
 - Online play is part of every feature from the start. Never build a single-player version to convert later.
 
+### Open and play
+
+Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/Playable.unity` and press the Play button. The game starts as Host (port 7770) and shows one Lantern Spirit.
+
+### Run the tests
+
+Close the Editor, then from the repo root:
+
+```powershell
+unity test ./game --mode PlayMode --output game/TestResults/playmode.xml --timeout 1800 --non-interactive -- -nographics
+```
+
+- Exit code 0 means everything passed; 8 means a test failed or the project did not compile.
+- Results are in `game/TestResults/playmode.xml`: the `<test-run>` line has the totals, and each failed `<test-case>` has a `<message>`. For compile errors, search the command's output for `error CS`.
+- About 30 to 60 seconds with `game/Library` present. A fresh clone first imports for several minutes.
+- This runs PlayMode tests only. Put new tests in the PlayMode assembly, or change this command too.
+
+Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.
+
+### Folders (inside `game/Assets`)
+
+- `Lantern/Runtime`: game code (assembly `Lantern`).
+- `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by the scene and the tests) and `LanternSpirit.prefab`.
+- `Lantern/Scenes`, `Lantern/Tests/PlayMode`.
+- `DefaultPrefabObjects.asset`: FishNet's list of spawnable prefabs. FishNet updates it; commit it.
+
+### Traps
+
+- Always write the path as `./game`. A bare `game` means "the project named game in Unity Hub", so from another checkout or worktree it silently tests the wrong folder.
+- Entering Play mode does not reload scripts, so `static` fields and events keep their values between runs. Reset them yourself.
+- More than one `NetworkManager` works only with Persistence set to Allow Multiple, as on `LanternNetwork.prefab`. FishNet's default destroys the second one.
+- `unity run` (for one-off `-executeMethod` scripts) quits by itself and rejects `-quit`.
+- Harmless, from Unity itself: the very first import logs one `Host type is not matching any asset type ... TraceRenderingLayerMask.urtshader` error, and the Editor sometimes logs an `ArgumentOutOfRangeException` from `UnityEditor.Search` while indexing. Neither came back on reopening.
+- A first import can exceed a 10-minute tool timeout. Run it in the background and do not start a second copy.
+
 ## Agent skills
 
 ### Issue tracker

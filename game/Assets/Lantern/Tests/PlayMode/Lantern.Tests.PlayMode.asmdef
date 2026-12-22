@@ -1,0 +1,9 @@
+{
+    "name": "Lantern.Tests.PlayMode",
+    "rootNamespace": "Lantern.Tests",
+    "references": ["Lantern", "FishNet.Runtime", "UnityEngine.TestRunner"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}
