@@ -5,37 +5,255 @@ namespace Lantern
     /// <summary>
     /// Runs, jumps and dashes a Lantern Spirit. It only runs on the owning player's PC (ADR 0001),
     /// in fixed physics steps, so the result does not depend on frame rate.
+    /// It moves a kinematic body itself and stops at colliders on the Ground layer.
+    ///
+    /// Other code changes movement in two ways, both on the owning player's PC only:
+    /// AddVelocity for a one-off push, TakeControl to drive it for a while.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
     public sealed class LanternMovement : MonoBehaviour
     {
+        private const string SolidLayer = "Ground";
+        // Casts use a box this much smaller on each side, so touching a floor does not snag running along it.
+        private const float Skin = 0.02f;
+        private const float GroundProbe = 0.05f;
+        private const long Never = long.MinValue / 2;
+
         [SerializeField] private MovementSettings settings;
+
+        private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
+        private Rigidbody2D body;
+        private BoxCollider2D box;
+        private ContactFilter2D solid;
+
+        private IMovementControl control;
+        private Vector2 velocity, pushed;
+        private float facing = 1f;
+        // Time is counted in whole physics steps, so grace windows are exact.
+        private long step, jumpPressedAt, groundedAt, dashStartedAt;
+        private int dashStepsLeft;
+        private bool risingFromJump, airDashUsed;
 
         public MovementSettings Settings => settings;
         public ILanternInput InputSource { get; set; }
-        public Vector2 Velocity { get; private set; }
-        public Vector2 Position => GetComponent<Rigidbody2D>().position;
+        public Vector2 Velocity => velocity;
+        /// <summary>Where the Lantern Spirit is in physics. The drawn shape trails it by under one step.</summary>
+        public Vector2 Position => Body.position;
         public bool IsGrounded { get; private set; }
-        public bool IsDashing { get; private set; }
+        public bool IsDashing => dashStepsLeft > 0;
+
+        private Rigidbody2D Body => body != null ? body : body = GetComponent<Rigidbody2D>();
 
         /// <summary>Adds a one-off push, such as knockback. It also ends a dash.</summary>
-        public void AddVelocity(Vector2 change)
-        {
-        }
+        public void AddVelocity(Vector2 change) => pushed += change;
 
         /// <summary>Hands movement to other code until it returns false or is released.</summary>
-        public void TakeControl(IMovementControl control)
+        public void TakeControl(IMovementControl newControl)
         {
+            control = newControl;
+            dashStepsLeft = 0;
+            risingFromJump = false;
         }
 
         /// <summary>Gives control back, if this is still the code in control.</summary>
-        public void ReleaseControl(IMovementControl control)
+        public void ReleaseControl(IMovementControl oldControl)
         {
+            if (control == oldControl)
+                control = null;
         }
 
         /// <summary>Moves instantly to a new place and stops.</summary>
         public void Teleport(Vector2 position)
         {
+            Body.position = position;
+            transform.position = new Vector3(position.x, position.y, transform.position.z);
+            ResetMotion();
         }
+
+        private void Awake()
+        {
+            box = GetComponent<BoxCollider2D>();
+            solid = new ContactFilter2D { useTriggers = false };
+            solid.SetLayerMask(LayerMask.GetMask(SolidLayer));
+        }
+
+        private void OnEnable() => ResetMotion();
+
+        private void ResetMotion()
+        {
+            velocity = pushed = Vector2.zero;
+            control = null;
+            dashStepsLeft = 0;
+            jumpPressedAt = groundedAt = dashStartedAt = Never;
+            risingFromJump = airDashUsed = false;
+            IsGrounded = false;
+        }
+
+        private void FixedUpdate()
+        {
+            float deltaTime = Time.fixedDeltaTime;
+            MovementInput input = InputSource?.Read() ?? default;
+            step++;
+            if (input.JumpPressed)
+                jumpPressedAt = step;
+
+            Vector2 position = Body.position;
+            IsGrounded = velocity.y <= 0f && Clearance(position, Vector2.down, GroundProbe) < GroundProbe;
+            if (IsGrounded)
+            {
+                groundedAt = step;
+                airDashUsed = false;
+                risingFromJump = false;
+            }
+
+            ApplyPush();
+
+            float verticalMove;
+            if (control != null)
+            {
+                IMovementControl current = control;
+                if (!current.Step(ref velocity, input, deltaTime))
+                    ReleaseControl(current);
+                verticalMove = velocity.y * deltaTime;
+            }
+            else
+            {
+                float direction = Mathf.Abs(input.Move) > settings.stickThreshold ? Mathf.Sign(input.Move) : 0f;
+                if (direction != 0f && !IsDashing)
+                    facing = direction;
+
+                if (input.DashPressed)
+                    TryDash();
+                TryJump(input.JumpHeld);
+
+                if (IsDashing)
+                {
+                    velocity = new Vector2(facing * settings.dashSpeed, 0f);
+                    verticalMove = 0f;
+                }
+                else
+                {
+                    Run(direction, deltaTime);
+                    verticalMove = Fall(input.JumpHeld, deltaTime);
+                }
+            }
+
+            Move(position, new Vector2(velocity.x * deltaTime, verticalMove));
+
+            if (IsDashing && --dashStepsLeft == 0)
+                velocity.x = facing * Mathf.Min(settings.runSpeed, settings.dashSpeed);
+        }
+
+        private void ApplyPush()
+        {
+            if (pushed == Vector2.zero)
+                return;
+
+            velocity += pushed;
+            dashStepsLeft = 0;
+            if (pushed.y > 0f)
+            {
+                // Off the ground: no jumping from it, and releasing jump must not cut the push short.
+                IsGrounded = false;
+                groundedAt = Never;
+                risingFromJump = false;
+            }
+            pushed = Vector2.zero;
+        }
+
+        private void TryDash()
+        {
+            bool cooledDown = step - dashStartedAt >= Steps(settings.dashCooldown);
+            if (IsDashing || !cooledDown || (!IsGrounded && airDashUsed))
+                return;
+
+            dashStartedAt = step;
+            dashStepsLeft = Mathf.Max(1, Steps(settings.dashTime));
+            airDashUsed = !IsGrounded;
+            risingFromJump = false;
+        }
+
+        private void TryJump(bool jumpHeld)
+        {
+            bool buffered = step - jumpPressedAt <= Steps(settings.jumpBufferTime);
+            bool canStillJump = step - groundedAt <= Steps(settings.coyoteTime);
+            if (buffered && canStillJump)
+            {
+                velocity.y = settings.JumpSpeed;
+                jumpPressedAt = groundedAt = Never;
+                dashStepsLeft = 0;
+                IsGrounded = false;
+                risingFromJump = true;
+            }
+
+            // Letting go early makes a low jump. A buffered tap is already released when it fires.
+            if (risingFromJump && !jumpHeld && velocity.y > 0f)
+            {
+                velocity.y *= settings.jumpReleaseMultiplier;
+                risingFromJump = false;
+            }
+        }
+
+        private void Run(float direction, float deltaTime)
+        {
+            bool turningOrStopping = direction == 0f || direction * velocity.x < 0f;
+            float speedingUp = IsGrounded ? settings.groundAcceleration : settings.airAcceleration;
+            float slowing = IsGrounded ? settings.groundDeceleration : settings.airDeceleration;
+            float rate = direction == 0f ? slowing : turningOrStopping ? Mathf.Max(speedingUp, slowing) : speedingUp;
+            velocity.x = Mathf.MoveTowards(velocity.x, direction * settings.runSpeed, rate * deltaTime);
+        }
+
+        /// <summary>Applies gravity and returns how far to move vertically this step.</summary>
+        private float Fall(bool jumpHeld, float deltaTime)
+        {
+            float before = velocity.y;
+            float gravity = settings.RiseGravity * (before > 0f ? 1f : settings.fallGravityMultiplier);
+            velocity.y = Mathf.Max(before - gravity * deltaTime, -settings.maxFallSpeed);
+            // The average of the two speeds makes a full jump reach exactly the chosen height.
+            return (before + velocity.y) * 0.5f * deltaTime;
+        }
+
+        private void Move(Vector2 position, Vector2 change)
+        {
+            if (change.x != 0f)
+            {
+                var direction = new Vector2(Mathf.Sign(change.x), 0f);
+                float wanted = Mathf.Abs(change.x);
+                float free = Clearance(position, direction, wanted);
+                position += direction * free;
+                if (free < wanted)
+                    velocity.x = 0f;
+            }
+
+            if (change.y != 0f)
+            {
+                var direction = new Vector2(0f, Mathf.Sign(change.y));
+                float wanted = Mathf.Abs(change.y);
+                float free = Clearance(position, direction, wanted);
+                position += direction * free;
+                if (free < wanted)
+                {
+                    velocity.y = 0f;
+                    risingFromJump = false;
+                }
+            }
+
+            Body.MovePosition(position);
+        }
+
+        /// <summary>How far the box can travel that way before touching something solid, up to the distance.</summary>
+        private float Clearance(Vector2 position, Vector2 direction, float distance)
+        {
+            Vector2 size = Vector2.Scale(box.size, transform.lossyScale);
+            int count = Physics2D.BoxCast(position, size - Vector2.one * (2f * Skin), 0f, direction, solid,
+                hits, distance + Skin);
+
+            for (int i = 0; i < count; i++)
+                if (Vector2.Dot(hits[i].normal, direction) < -0.5f)
+                    distance = Mathf.Min(distance, Mathf.Max(0f, hits[i].distance - Skin));
+            return distance;
+        }
+
+        private static int Steps(float seconds) => Mathf.RoundToInt(seconds / Time.fixedDeltaTime);
     }
 }

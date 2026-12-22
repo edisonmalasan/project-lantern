@@ -98,7 +98,7 @@ namespace Lantern.Tests
             Block(left: 100f, bottom: 4f, right: 105f, top: 5f);
             int coyoteSteps = Mathf.RoundToInt(settings.coyoteTime / Time.fixedDeltaTime);
 
-            foreach ((int delay, bool works) in new[] { (coyoteSteps, true), (coyoteSteps + 2, false) })
+            foreach ((int delay, bool works) in new[] { (coyoteSteps, true), (coyoteSteps + 1, false) })
             {
                 guestInput.Move = 0f;
                 guestInput.JumpHeld = false;
@@ -107,7 +107,8 @@ namespace Lantern.Tests
                 guestInput.Move = 1f;
                 yield return Until(() => !guest.IsGrounded, "the Guest to walk off the ledge");
 
-                yield return Steps(delay - 1);
+                // Being noticed as airborne takes one step, and the press is read on the next one.
+                yield return Steps(delay - 2);
                 guestInput.PressJump();
                 yield return Steps(1);
 

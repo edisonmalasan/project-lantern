@@ -22,6 +22,15 @@ The user is the only developer and is new to Unity. Explain steps in plain Engli
 
 Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/Playable.unity` and press the Play button. The game starts as Host (port 7770) and shows one Lantern Spirit.
 
+### Movement
+
+Move with A/D or the arrows, jump with Space, dash with Left Shift or K. On a controller: left stick or D-pad, south button, right shoulder, right trigger or east button.
+
+- Tune numbers in `Assets/Lantern/Settings/Movement.asset` (click it in the Project window; hover a name for help).
+- `LanternMovement` runs only on the owner's PC. To push a Lantern Spirit call `AddVelocity`; to drive it for a while call `TakeControl` with an `IMovementControl`. The Host must ask the owner to do either.
+- Anything solid must be on the `Ground` layer.
+- Tests feed input by setting `LanternMovement.InputSource` to a `ScriptedInput`.
+
 ### Run the tests
 
 Close the Editor, then from the repo root:
