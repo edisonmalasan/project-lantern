@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
+using FishNet.Connection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -172,6 +173,98 @@ namespace Lantern.Tests
             yield return SceneManager.LoadSceneAsync(GameSession.GameScene);
 
             yield return InTheGame(session, spirits: 1);
+        }
+
+        [UnityTest]
+        public IEnumerator PausingStopsOwnControlsAndTheyWorkAgainInEveryGame()
+        {
+            GameSession session = NewSession(changesScenes: true);
+            yield return SceneManager.LoadSceneAsync(GameSession.GameScene);
+            yield return InTheGame(session, spirits: 1);
+            AssertTheGameSceneIsWhole();
+            LanternSpirit own = null;
+            yield return Standing(session, spirit => own = spirit);
+            yield return Hold(own, moves: true, Key.D);
+
+            yield return Press(Key.Escape);
+            yield return Focused("Resume");
+            yield return Steps(20);
+            yield return Hold(own, moves: false, Key.D, Key.LeftShift);
+
+            // A Lantern Spirit that appears while the menu is open stays still too.
+            NetworkConnection owner = own.Owner;
+            session.Network.ServerManager.Despawn(own.gameObject);
+            yield return Until(() => HostGuestRig.SpiritsSeenBy(session.Network).Length == 0, "the despawn");
+            GameObject again = Object.Instantiate(Resources.Load<GameObject>("LanternSpirit"));
+            session.Network.ServerManager.Spawn(again, owner);
+            yield return Standing(session, spirit => own = spirit);
+            yield return Hold(own, moves: false, Key.D);
+            Assert.IsFalse(InputSystem.actions.FindActionMap("Player").enabled);
+
+            // B closes the menu and is also a dash button; A picks Resume and is also jump.
+            Vector2 before = own.Movement.Position;
+            yield return Press(GamepadButton.East);
+            yield return Steps(10);
+            Assert.Less(Vector2.Distance(before, own.Movement.Position), 0.01f, "closing with B must not dash");
+            yield return Press(GamepadButton.Start);
+            yield return Focused("Resume");
+            yield return Press(GamepadButton.South);
+            yield return Steps(10);
+            Assert.Less(Vector2.Distance(before, own.Movement.Position), 0.01f, "resuming with A must not jump");
+            yield return Hold(own, moves: true, Key.A);
+
+            yield return Press(Key.Escape);
+            yield return Press(Key.DownArrow);
+            yield return Focused("Leave");
+            yield return Press(Key.Enter);
+            yield return OnTheStartScreen(session);
+            yield return Focused("Play");
+            yield return Press(Key.Enter);
+            yield return InTheGame(session, spirits: 1);
+            yield return Standing(session, spirit => own = spirit);
+            yield return Hold(own, moves: true, Key.D);
+            Assert.AreSame(own, Object.FindAnyObjectByType<FollowCamera>().Target, "the camera in the second game");
+        }
+
+        private static void AssertTheGameSceneIsWhole()
+        {
+            GameObject[] roots = SceneManager.GetActiveScene().GetRootGameObjects();
+            foreach (Transform thing in roots.SelectMany(root => root.GetComponentsInChildren<Transform>(true)))
+                Assert.IsTrue(thing.GetComponents<Component>().All(part => part != null), $"{thing.name}: missing script");
+            Assert.IsTrue(roots.Any(root => root.name == "TestRoom" && root.GetComponentsInChildren<BoxCollider2D>().Length > 0),
+                "the test room");
+            Assert.IsNotNull(Object.FindAnyObjectByType<FollowCamera>(), "the following camera");
+            Assert.IsNotNull(Object.FindAnyObjectByType<GameSceneStart>(), "the scene starter");
+        }
+
+        private static IEnumerator Standing(GameSession session, System.Action<LanternSpirit> found)
+        {
+            yield return Until(
+                () => HostGuestRig.SpiritsSeenBy(session.Network).Any(spirit => spirit.IsOwner && spirit.Movement.IsGrounded),
+                "the own Lantern Spirit to stand");
+            found(HostGuestRig.SpiritsSeenBy(session.Network).Single(spirit => spirit.IsOwner));
+        }
+
+        /// <summary>Holds keys for a moment, lets go, and checks whether the Lantern Spirit went anywhere.</summary>
+        private IEnumerator Hold(LanternSpirit own, bool moves, params Key[] keys)
+        {
+            Vector2 before = own.Movement.Position;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+            yield return Steps(15);
+            float travelled = Vector2.Distance(before, own.Movement.Position);
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return Steps(20);
+
+            if (moves)
+                Assert.Greater(travelled, 1f, $"holding {keys[0]} should move");
+            else
+                Assert.Less(travelled, 0.01f, $"holding {keys[0]} with the menu open");
+        }
+
+        private static IEnumerator Steps(int count)
+        {
+            for (int i = 0; i < count; i++)
+                yield return new WaitForFixedUpdate();
         }
 
         private GameSession NewSession(bool changesScenes)
