@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Lantern
@@ -57,6 +58,8 @@ namespace Lantern
         /// <summary>Sends the Lantern Spirit upwards at this speed, however fast it was falling.</summary>
         public void Bounce(float upSpeed)
         {
+            keptSpeedDrag = 0f;
+            Pushed?.Invoke();
             velocity = new Vector2(Mathf.Clamp(velocity.x, -settings.runSpeed, settings.runSpeed), upSpeed);
             pushed.y = 0f;
             dashStepsLeft = 0;
@@ -92,6 +95,63 @@ namespace Lantern
             ResetMotion();
         }
 
+        // Speed kept from a swing: while above zero, it replaces normal air slowing.
+        private float keptSpeedDrag;
+
+        /// <summary>Raised when a push or a bounce is applied, so that a Tether can let go.</summary>
+        public event Action Pushed;
+
+        /// <summary>True while other code is driving.</summary>
+        public bool IsControlled => control != null;
+
+        /// <summary>Where the Lantern Spirit last stood on something solid.</summary>
+        public Vector2 LastGroundedPosition { get; private set; }
+
+        /// <summary>Turns to face left (below zero) or right (above zero).</summary>
+        public void Face(float direction)
+        {
+            if (direction != 0f)
+                facing = Mathf.Sign(direction);
+        }
+
+        /// <summary>Allows one more dash before landing.</summary>
+        public void RefreshAirDash() => airDashUsed = false;
+
+        /// <summary>
+        /// For a swing that lets go in the air: the speed carries on, losing only airDrag each second,
+        /// instead of the normal quick air slowing. Holding the other way still turns as quickly as usual.
+        /// It lasts until landing, a wall, a dash or a push. upSpeed adds a jump on the way out.
+        /// speedCap limits the speed carried out; falling afterwards is ordinary falling.
+        /// </summary>
+        public void KeepMomentum(float airDrag, float speedCap, float upSpeed = 0f)
+        {
+            if (upSpeed > 0f)
+            {
+                velocity.y = Mathf.Max(velocity.y, 0f) + upSpeed;
+                risingFromJump = false;
+            }
+            velocity = Vector2.ClampMagnitude(velocity, speedCap);
+            keptSpeedDrag = airDrag;
+            Face(velocity.x);
+        }
+
+        /// <summary>Where a move of this size would end, stopping at anything solid as movement does.</summary>
+        public Vector2 Reachable(Vector2 change)
+        {
+            Vector2 position = Body.position;
+            if (change.x != 0f)
+            {
+                var direction = new Vector2(Mathf.Sign(change.x), 0f);
+                position += direction * Clearance(position, direction, Mathf.Abs(change.x));
+            }
+            if (change.y != 0f)
+            {
+                var direction = new Vector2(0f, Mathf.Sign(change.y));
+                position += direction * Clearance(position, direction, Mathf.Abs(change.y));
+            }
+            return position;
+        }
+
         private void Awake()
         {
             box = GetComponent<BoxCollider2D>();
@@ -111,6 +171,7 @@ namespace Lantern
             jumpPressedAt = groundedAt = dashStartedAt = Never;
             risingFromJump = airDashUsed = false;
             IsGrounded = false;
+            keptSpeedDrag = 0f;
         }
 
         private void FixedUpdate()
@@ -127,6 +188,7 @@ namespace Lantern
             if (IsGrounded)
             {
                 groundedAt = step;
+                LastGroundedPosition = position;
                 airDashUsed = false;
                 risingFromJump = false;
             }
@@ -136,6 +198,7 @@ namespace Lantern
             float verticalMove;
             if (control != null)
             {
+                keptSpeedDrag = 0f;
                 IMovementControl current = control;
                 if (!current.Step(ref velocity, input, deltaTime))
                     ReleaseControl(current);
@@ -174,6 +237,8 @@ namespace Lantern
             if (pushed == Vector2.zero)
                 return;
 
+            keptSpeedDrag = 0f;
+            Pushed?.Invoke();
             velocity += pushed;
             dashStepsLeft = 0;
             if (pushed.y > 0f)
@@ -199,6 +264,7 @@ namespace Lantern
             dashStepsLeft = Mathf.Max(1, Steps(settings.dashTime));
             airDashUsed = !IsGrounded;
             risingFromJump = false;
+            keptSpeedDrag = 0f;
         }
 
         private void TryJump(bool jumpHeld)
@@ -222,8 +288,31 @@ namespace Lantern
             }
         }
 
+        /// <summary>Slows speed kept from a swing. False when normal running should apply instead.</summary>
+        private bool SlowKeptSpeed(float direction, float deltaTime)
+        {
+            if (keptSpeedDrag <= 0f)
+                return false;
+            if (IsGrounded || velocity.x == 0f)
+            {
+                keptSpeedDrag = 0f;
+                return false;
+            }
+
+            bool against = direction * velocity.x < 0f;
+            bool speedingUp = direction != 0f && Mathf.Abs(velocity.x) <= settings.runSpeed;
+            if (against || speedingUp)
+                return false;
+
+            velocity.x = Mathf.MoveTowards(velocity.x, direction * settings.runSpeed, keptSpeedDrag * deltaTime);
+            return true;
+        }
+
         private void Run(float direction, float deltaTime)
         {
+            if (SlowKeptSpeed(direction, deltaTime))
+                return;
+
             bool turningOrStopping = direction == 0f || direction * velocity.x < 0f;
             float speedingUp = IsGrounded ? settings.groundAcceleration : settings.airAcceleration;
             float slowing = IsGrounded ? settings.groundDeceleration : settings.airDeceleration;

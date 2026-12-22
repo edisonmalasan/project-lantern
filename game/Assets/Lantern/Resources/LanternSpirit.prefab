@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 1796678535015856011}
   - component: {fileID: 6647069596069802975}
   - component: {fileID: 5158718023345044295}
+  - component: {fileID: 7300112233445566778}
   m_Layer: 0
   m_Name: LanternSpirit
   m_TagString: Untagged
@@ -351,3 +352,19 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 5663436517281654620}
   _networkObjectCache: {fileID: 0}
+--- !u!114 &7300112233445566778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5273622321407838016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 567e91233be44078b702b0493161451d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lantern::Lantern.LanternTether
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 5663436517281654620}
+  _networkObjectCache: {fileID: 0}
+  settings: {fileID: 11400000, guid: b78d5b3a6a544a189c8b1a10c9e52cc4, type: 2}

@@ -58,6 +58,9 @@ namespace Lantern
         [Min(0.1f)] public float cameraSharpness = 10f;
         [Tooltip("How far above your Lantern Spirit the camera aims.")]
         public float cameraHeightOffset = 1f;
+        [Tooltip("If your Lantern Spirit moves further than this between two frames, it was moved instantly " +
+                 "and the camera cuts straight to it instead of sliding.")]
+        [Min(1f)] public float cameraCutDistance = 5f;
 
         [Header("Other players")]
         [Tooltip("How many network ticks (30 per second) other players are shown in the past. " +

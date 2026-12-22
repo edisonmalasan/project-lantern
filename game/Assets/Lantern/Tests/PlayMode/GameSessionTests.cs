@@ -182,6 +182,27 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator WhenAGuestStopsRespondingTheHostCarriesOnAndTheirPlaceIsFreed()
+        {
+            GameSession host = NewSession(), guest = NewSession(), next = NewSession();
+            yield return HostAndGuest(host, guest);
+            yield return Sees(host, 2);
+
+            // A frozen or crashed game: it sends nothing more, not even a goodbye.
+            float frozen = Time.realtimeSinceStartup;
+            guest.Network.gameObject.SetActive(false);
+            yield return HostGuestRig.WaitUntil(
+                () => SpiritsSeenBy(host.Network) == 1, "the frozen Guest to be removed", 15f);
+
+            Assert.Greater(Time.realtimeSinceStartup - frozen, 5f, "A short stall should not remove a Guest.");
+            Assert.AreEqual(SessionState.Playing, host.State);
+            next.Join(GameSession.DefaultAddress);
+            yield return Playing(next);
+            yield return Sees(host, 2);
+            yield return Sees(next, 2);
+        }
+
+        [UnityTest]
         public IEnumerator JoiningWhereNobodyIsHostingGivesUpAndPlayStillWorks()
         {
             GameSession player = NewSession();
