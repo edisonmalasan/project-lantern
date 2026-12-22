@@ -287,6 +287,8 @@ namespace Lantern.Tests
 
             // A press made while the screens fade must not catch the hook when control comes back.
             thread.LetGo();
+            // In reach of where this player will be put, so that only the fade and the fall stand in the way.
+            hook.transform.position = new Vector2(Ghost(onHost).StartPlace.x, HookPlace.y);
             Fell(friendOnHost);
             yield return HostGuestRig.WaitUntil(() => View(owner).IsFadingOut, "the screen to fade");
             thread.Press();
