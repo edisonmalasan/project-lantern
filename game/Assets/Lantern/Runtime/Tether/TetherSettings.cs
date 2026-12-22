@@ -85,6 +85,16 @@ namespace Lantern
         [Tooltip("After a Tether to a friend ends, or a pull, nobody can attach to them or pull them for this long.")]
         [Min(0f)] public float reattachDelay = 0.5f;
 
+        [Header("Passing Light")]
+        [Tooltip("The most Light moved to a friend by holding heal while your Tether is on them.")]
+        [Min(1)] public int lightPassAmount = 3;
+        [Tooltip("How long heal has to be held, with the thread unbroken, before the Light moves.")]
+        [Min(0.05f)] public float lightPassSeconds = 0.8f;
+        [Tooltip("The colour of the thread while Light is on its way.")]
+        public Color lightPassColor = new Color(1f, 0.8f, 0.2f, 0.95f);
+        [Tooltip("How thick the thread is drawn while Light is on its way, so colour is not the only sign.")]
+        [Min(0.01f)] public float lightPassWidth = 0.22f;
+
         [Header("Sound")]
         [Tooltip("How loud the chime is that you hear when a friend's Tether takes hold of you.")]
         [Range(0f, 1f)] public float attachSoundVolume = 0.5f;
