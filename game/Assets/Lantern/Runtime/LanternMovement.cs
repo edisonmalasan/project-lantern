@@ -91,7 +91,11 @@ namespace Lantern
             Body.position = position;
             transform.position = new Vector3(position.x, position.y, transform.position.z);
             ResetMotion();
+            Teleported?.Invoke();
         }
+
+        /// <summary>Raised after an instant move, so that a friend's Tether can let go.</summary>
+        public event Action Teleported;
 
         // Speed kept from a swing: while above zero, it replaces normal air slowing.
         private float keptSpeedDrag;

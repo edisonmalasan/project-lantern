@@ -1,0 +1,502 @@
+using System.Collections.Generic;
+using FishNet.Connection;
+using FishNet.Object;
+using UnityEngine;
+
+namespace Lantern
+{
+    /// <summary>
+    /// The Tether between two players (docs/tether-between-players.md). The holder is whoever's thread it is,
+    /// the friend is who it is attached to.
+    ///
+    /// Each PC moves only its own player: the holder's PC swings the holder, the friend's PC pulls the friend.
+    /// The Host decides which Tethers exist. The friend's PC has the last word on being pulled.
+    /// </summary>
+    public sealed partial class LanternTether
+    {
+        // How long the holder's PC and the Host may disagree before the holder gives up.
+        private const float DisagreeSeconds = 1f;
+        // The friend's PC learns of endings late and unevenly, so it is this much more lenient than the Host.
+        private const float NetworkSlack = 0.1f;
+        // The thread flies out on a tap, which hides the wait for the pull to begin.
+        private const float FlySeconds = 0.25f;
+        private const float FlyOutSeconds = 0.08f;
+        // Added to a pointed-at friend's score, so that no hook can beat them.
+        private const float PointedAt = 10f;
+
+        // Every Lantern Spirit's Tether in this process. Tests run a Host and a Guest in one.
+        private static readonly List<LanternTether> players = new();
+
+        private LanternVitals vitals;
+        private AudioSource speaker;
+
+        // The holder's side, on the holder's PC.
+        private LanternTether heldFriend, tapFriend;
+        private Vector2 tie, tieSpeed;
+        private long tapPressedAt, agreedAt;
+        private Transform flyTo;
+        private float flyFrom;
+
+        // The friend's side, on the friend's PC.
+        private LanternTether heldBy;
+        private uint heldById;
+        private FriendPull pull;
+        private Transform pullHolder;
+        private float ownFreeAt;
+        private bool controlsOff;
+
+        // On every PC: the thread from a pulled friend to the one who tapped.
+        private Transform pullThread;
+        private float pullThreadUntil;
+
+        // On the holder's PC, set on its copy of the friend: until then it does not offer them.
+        private float waitHereUntil;
+
+        // Host only.
+        private float hostFreeAt, hostPulledUntil;
+
+        /// <summary>
+        /// Whether a friend's Tether may hold this player. #10: a Ghost may be held, to revive faster,
+        /// but gives no swing. Allow it here.
+        /// </summary>
+        public bool CanBeHeld => !IsFallen;
+
+        /// <summary>Whether a tap may pull this player. #10: a Ghost may be pulled. Allow it here.</summary>
+        public bool CanBePulled => !IsFallen;
+
+        /// <summary>Owning player only: a friend's Tether has this player, or is pulling them.</summary>
+        public bool IsHeld => pull != null || heldBy != null;
+
+        /// <summary>Owning player only.</summary>
+        public bool IsPulled => pull != null;
+
+        /// <summary>Owning player only: how many pulls have moved this player.</summary>
+        public int PullsStarted { get; private set; }
+
+        /// <summary>Owning player only: how often this player has heard a friend's thread take hold.</summary>
+        public int SoundsPlayed { get; private set; }
+
+        private bool IsFallen => vitals != null && vitals.IsFallen;
+
+        internal bool MustWaitHere => Time.time < waitHereUntil;
+
+        // Entering Play mode does not reset static fields.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetLastRun() => players.Clear();
+
+        private void SetUpFriend()
+        {
+            vitals = GetComponent<LanternVitals>();
+            gameObject.AddComponent<FriendTarget>().Belongs(this);
+        }
+
+        public override void OnStartNetwork()
+        {
+            players.Add(this);
+            ForgetThreads();
+            waitHereUntil = hostFreeAt = hostPulledUntil = ownFreeAt = 0f;
+            agreedAt = step;
+        }
+
+        public override void OnStopNetwork() => players.Remove(this);
+
+        public override void OnStopServer()
+        {
+            // When the whole game is ending there is nobody left to tell.
+            if (!ServerManager.Started)
+                return;
+
+            HostNoteEnd(link.Value);
+            HostEndHoldersOf(this);
+        }
+
+        private void ForgetThreads()
+        {
+            heldFriend = tapFriend = heldBy = null;
+            flyTo = pullThread = pullHolder = null;
+            pull = null;
+            line.enabled = false;
+        }
+
+        // ---- The holder's side ----
+
+        /// <summary>True when this player's Tether, as this screen knows it, is on that one.</summary>
+        private bool HangsFrom(LanternTether other) => FriendOf(link.Value, other) != null;
+
+        private void HoldIfFriend(TetherTarget to)
+        {
+            heldFriend = to is FriendTarget friend ? friend.Friend : null;
+            tie = to.Position;
+            tieSpeed = Vector2.zero;
+        }
+
+        private void LetGoOfFriend()
+        {
+            if (heldFriend != null)
+                heldFriend.WaitHere(settings.reattachDelay);
+            heldFriend = null;
+        }
+
+        private void WaitHere(float seconds) => waitHereUntil = Mathf.Max(waitHereUntil, Time.time + seconds);
+
+        /// <summary>
+        /// Swings as from a hook, seen from a tie point that follows the friend smoothly. The thread can only
+        /// change the speed so much in one step; what is left over stretches it and is taken back gently.
+        /// </summary>
+        private void SwingFromFriend(ref Vector2 velocity, in MovementInput input, float deltaTime)
+        {
+            Vector2 position = movement.Position;
+            Vector2 pivot = tie;
+            // Never the drawn friend itself: it moves once a frame, which physics steps read unevenly.
+            tie = Vector2.SmoothDamp(tie, target.Position, ref tieSpeed, settings.friendSmoothing,
+                settings.maxSpeed, deltaTime);
+            Vector2 pivotVelocity = (tie - pivot) / deltaTime;
+            float radius = Mathf.Max(Length,
+                Vector2.Distance(position, pivot) - settings.friendCatchUp * deltaTime);
+
+            Vector2 seen = velocity - pivotVelocity;
+            Vector2 free = seen;
+            // No arriving speed is carried into the swing: a moving friend would throw a player who was still.
+            Vector2 next = Swing(ref seen, input, deltaTime, pivot, radius, -pivotVelocity.x, carriesSpeed: false,
+                out float steer, out bool woundUp);
+            Push(ref free, steer, woundUp, -pivotVelocity.x, deltaTime);
+            Vector2 thread = (next - position) / deltaTime - free;
+            seen = free + Vector2.ClampMagnitude(thread, settings.friendPullLimit * deltaTime);
+            velocity = Vector2.ClampMagnitude(seen + pivotVelocity, settings.maxSpeed);
+        }
+
+        private void ArmTap(LanternTether friend)
+        {
+            if (tapFriend != null)
+                return;
+
+            tapFriend = friend;
+            tapPressedAt = pressedAt;
+        }
+
+        /// <summary>The friend to pull, if the button has just been let go soon after pressing on them.</summary>
+        private LanternTether TakeTap(bool held)
+        {
+            if (tapFriend == null)
+                return null;
+
+            bool soon = step - tapPressedAt <= Steps(settings.tapTime);
+            if (held && soon)
+                return null;
+
+            LanternTether friend = tapFriend;
+            tapFriend = null;
+            return !held && soon && friend.IsSpawned && friend.CanBePulled ? friend : null;
+        }
+
+        private void Tap(LanternTether friend)
+        {
+            pressedAt = Never;
+            flyTo = friend.transform;
+            flyFrom = Time.time;
+            friend.WaitHere(settings.pullTime + settings.reattachDelay);
+            RequestPull(friend.NetworkObject);
+        }
+
+        /// <summary>A safety net: a holder who has disagreed with the Host for too long gives up.</summary>
+        private void CheckAgainstHost()
+        {
+            TetherLink shared = link.Value;
+            if (IsAttached ? shared.Attached && shared.Id == attachment : !shared.Attached)
+                agreedAt = step;
+            else if (step - agreedAt > Steps(DisagreeSeconds))
+            {
+                agreedAt = step;
+                Release(keepSpeed: true, share: false);
+                ShareDetach(attachment);
+            }
+        }
+
+        [TargetRpc]
+        private void EndTether(NetworkConnection connection, uint id, bool refused)
+        {
+            if (!IsAttached || id != attachment)
+                return;
+
+            // Nothing ended for the friend, so there is nothing to wait for.
+            if (refused)
+                heldFriend = null;
+            // The button may still make a tap: the Host also refuses a swing that only a pull can follow.
+            Release(keepSpeed: true, share: false);
+        }
+
+        // ---- The friend's side ----
+
+        private void FriendSideStep(bool off)
+        {
+            controlsOff = off;
+            if (pull != null && (off || IsFallen || Gone(pullHolder)))
+                EndPull(keepSpeed: true);
+
+            LanternTether holder = null;
+            foreach (LanternTether other in players)
+                if (other != this && other.NetworkManager == NetworkManager && FriendOf(other.link.Value, this) != null)
+                    holder = other;
+
+            uint id = holder != null ? holder.link.Value.Id : 0;
+            if (holder == heldBy && id == heldById)
+                return;
+
+            heldBy = holder;
+            heldById = id;
+            if (holder == null)
+                return;
+
+            if (Time.time < ownFreeAt - NetworkSlack)
+                ShakeOff();
+            else
+                Chime();
+        }
+
+        /// <summary>This player jumped, dashed or was moved: whoever holds or pulls them stops.</summary>
+        private void BreakFree()
+        {
+            if (!IsSpawned || !IsOwner)
+                return;
+
+            if (pull != null)
+            {
+                EndPull(keepSpeed: true);
+            }
+            else if (heldBy != null)
+            {
+                ownFreeAt = Time.time + settings.reattachDelay;
+                ShakeOff();
+            }
+        }
+
+        private void OnTeleported() => BreakFree();
+
+        private void EndPull(bool keepSpeed)
+        {
+            FriendPull ended = pull;
+            pull = null;
+            pullThread = null;
+            movement.ReleaseControl(ended);
+            if (keepSpeed && !movement.IsGrounded)
+                movement.KeepMomentum(settings.releaseAirDrag, settings.pullEndSpeed);
+            ownFreeAt = Time.time + settings.reattachDelay;
+            // Tells the Host when the free time starts.
+            if (IsSpawned && IsClientStarted)
+                ShakeOff();
+        }
+
+        [ObserversRpc]
+        private void Pull(NetworkObject holder)
+        {
+            if (holder == null)
+                return;
+
+            if (IsOwner)
+            {
+                // Ignored while dashing, paused or fallen, and just after breaking free.
+                if (IsFallen || controlsOff || movement.IsDashing || Time.time < ownFreeAt - NetworkSlack)
+                    return;
+
+                pullHolder = holder.transform;
+                var next = new FriendPull(movement, settings, holder.transform.position, over =>
+                {
+                    // Something else taking control ends it without touching the speed it gave.
+                    if (pull != null)
+                        EndPull(keepSpeed: over);
+                });
+                // Before pull is set: anything replaced is told, and must not end this one.
+                movement.TakeControl(next);
+                pull = next;
+                PullsStarted++;
+                Chime();
+            }
+
+            pullThread = holder.transform;
+            pullThreadUntil = Time.time + settings.pullTime;
+        }
+
+        private void Chime()
+        {
+            if (speaker == null)
+                speaker = gameObject.AddComponent<AudioSource>();
+            speaker.PlayOneShot(TetherSound.Clip, settings.attachSoundVolume);
+            SoundsPlayed++;
+        }
+
+        // ---- What is drawn ----
+
+        /// <summary>Where this player's thread ends on this screen, if one is drawn.</summary>
+        private bool ThreadEnd(out Vector3 end)
+        {
+            TetherTarget shown = Shown;
+            if (Time.time < pullThreadUntil && !Gone(pullThread))
+                end = pullThread.position;
+            else if (shown != null)
+                end = shown.transform.position;
+            else if (Time.time < flyFrom + FlySeconds && !Gone(flyTo))
+                end = Vector3.Lerp(transform.position, flyTo.position, (Time.time - flyFrom) / FlyOutSeconds);
+            else
+            {
+                end = default;
+                return false;
+            }
+            return true;
+        }
+
+        // A player who left may be kept, switched off, for reuse instead of destroyed.
+        private static bool Gone(Transform player) => player == null || !player.gameObject.activeInHierarchy;
+
+        // ---- The Host's rules ----
+
+        /// <summary>The player a link is attached to, or none. Given only, none unless it is that player.</summary>
+        private static LanternTether FriendOf(in TetherLink shared, LanternTether only = null)
+        {
+            if (!shared.Attached || shared.Owner == null || shared.Number != FriendTarget.FriendNumber)
+                return null;
+
+            var friend = shared.Owner.GetComponent<LanternTether>();
+            return only == null || friend == only ? friend : null;
+        }
+
+        private void HostAttach(bool networked, NetworkObject owner, int number, uint id)
+        {
+            TetherLink old = link.Value;
+            if (id <= old.Id)
+                return;
+
+            // The old one is over even if the new one is refused.
+            HostNoteEnd(old);
+            TetherLink wanted = old.AfterAttach(networked, owner, number, id);
+            if (HostAllows(wanted))
+            {
+                link.Value = wanted;
+                return;
+            }
+
+            link.Value = new TetherLink { Id = id };
+            EndTether(Owner, id, refused: true);
+        }
+
+        private bool HostAllows(in TetherLink wanted)
+        {
+            if (IsFallen)
+                return false;
+            if (!wanted.Networked || wanted.Number != FriendTarget.FriendNumber)
+                return true;
+
+            LanternTether friend = FriendOf(wanted);
+            if (friend == null || !friend.CanBeHeld || Time.time < friend.hostFreeAt)
+                return false;
+
+            // A ring of Tethers, such as two players holding each other, would hold everyone still.
+            for (LanternTether next = friend; next != null; next = FriendOf(next.link.Value))
+                if (next == this)
+                    return false;
+            return true;
+        }
+
+        private void HostDetach(uint id)
+        {
+            if (link.Value.Attached && id >= link.Value.Id)
+                HostNoteEnd(link.Value);
+            link.Value = link.Value.AfterDetach(id);
+        }
+
+        /// <summary>Starts the free time of the friend a link that is ending was on.</summary>
+        private void HostNoteEnd(in TetherLink ending)
+        {
+            LanternTether friend = FriendOf(ending);
+            if (friend != null)
+                friend.hostFreeAt = Mathf.Max(friend.hostFreeAt, Time.time + settings.reattachDelay);
+        }
+
+        /// <summary>Host only: ends this player's own Tether and tells their PC.</summary>
+        private void HostEnd()
+        {
+            TetherLink old = link.Value;
+            if (!old.Attached)
+                return;
+
+            HostNoteEnd(old);
+            link.Value = old.AfterDetach(old.Id);
+            if (Owner.IsActive)
+                EndTether(Owner, old.Id, refused: false);
+        }
+
+        private void HostEndHoldersOf(LanternTether friend)
+        {
+            foreach (LanternTether other in players)
+                if (other != friend && other.IsSpawned && other.NetworkManager == friend.NetworkManager &&
+                    FriendOf(other.link.Value, friend) != null)
+                    other.HostEnd();
+        }
+
+        /// <summary>Host only: ends every Tether to and from this player, for example on a restart.</summary>
+        public void EndTethers()
+        {
+            if (!IsServerStarted)
+                return;
+
+            HostEnd();
+            HostEndHoldersOf(this);
+        }
+
+        private void Update()
+        {
+            // Someone who becomes a Ghost loses every Tether, to them and from them.
+            if (!IsSpawned || !IsServerStarted || !link.Value.Attached)
+                return;
+
+            LanternTether friend = FriendOf(link.Value);
+            if (IsFallen || (friend != null && !friend.CanBeHeld))
+                HostEnd();
+        }
+
+        [ServerRpc]
+        private void RequestPull(NetworkObject friendObject)
+        {
+            LanternTether friend = friendObject != null ? friendObject.GetComponent<LanternTether>() : null;
+            // One pull at a time between two players. Neither may be in the middle of one.
+            bool allowed = friend != null && friend != this && friend.CanBePulled && !IsFallen &&
+                Time.time >= friend.hostFreeAt && Time.time >= friend.hostPulledUntil &&
+                Time.time >= hostPulledUntil;
+
+            // Sent instead of ShareDetach, so it ends this Tether whether or not the pull happens.
+            if (friend != null && FriendOf(link.Value, friend) != null)
+                HostDetach(link.Value.Id);
+            if (!allowed)
+                return;
+
+            if (FriendOf(friend.link.Value, this) != null)
+                friend.HostEnd();
+            friend.hostPulledUntil = Time.time + settings.pullTime;
+            // A pull counts as its whole time of pull, then the free time.
+            friend.hostFreeAt = Mathf.Max(friend.hostFreeAt, friend.hostPulledUntil + settings.reattachDelay);
+            friend.Pull(NetworkObject);
+        }
+
+        [ServerRpc]
+        private void ShakeOff()
+        {
+            hostPulledUntil = 0f;
+            hostFreeAt = Mathf.Max(hostFreeAt, Time.time + settings.reattachDelay);
+            HostEndHoldersOf(this);
+        }
+
+        // ---- For tests ----
+
+        /// <summary>What this screen has been told this player's Tether is on.</summary>
+        internal TetherLink Shared => link.Value;
+
+        /// <summary>Forgets this PC's own waiting, so that only the Host's rules are left.</summary>
+        internal void ForgetWaitsHere()
+        {
+            waitHereUntil = 0f;
+            ownFreeAt = 0f;
+        }
+
+        /// <summary>Host only: ends the link without telling the holder, as a lost message would.</summary>
+        internal void DropLinkWithoutTelling() => link.Value = link.Value.AfterDetach(link.Value.Id);
+    }
+}
