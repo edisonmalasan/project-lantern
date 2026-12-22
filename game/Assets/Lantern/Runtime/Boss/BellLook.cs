@@ -4,13 +4,14 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// How the Bell and its attacks look on this PC, all from plain squares. It only reads BellBoss.
+    /// How the Bell and its attacks look on this PC, from plain squares. It only reads BellBoss. What hurts or
+    /// can be hit is a box, and is drawn as one; only the light inside is round.
     /// Every warning changes the bell's shape as well as its colour, and nothing flashes fast.
     /// </summary>
     [RequireComponent(typeof(BellBoss))]
     public sealed class BellLook : MonoBehaviour
     {
-        private const int DotsPerRing = 72;
+        private const int PiecesPerRing = 72;
         // The Clapper's flashes while breaking, per second. No more than three.
         private const float BreakFlashes = 2f;
 
@@ -26,11 +27,12 @@ namespace Lantern
         [SerializeField] private Transform bell;
         [SerializeField] private SpriteRenderer body;
         [SerializeField] private SpriteRenderer clapper;
+        [SerializeField] private Sprite round;
 
         private BellBoss boss;
         private SpriteRenderer lip, leftLip, rightLip, crown, core, chain, shadow, fin;
         private SpriteRenderer[] teeth, cracks;
-        private SpriteRenderer mark;
+        private SpriteRenderer mark, cage;
         private readonly List<SpriteRenderer> bindings = new();
         private readonly List<SpriteRenderer> waves = new();
         private readonly List<SpriteRenderer> dots = new();
@@ -63,7 +65,7 @@ namespace Lantern
         {
             boss = GetComponent<BellBoss>();
             Vector2 size = Settings.bellSize;
-            body.transform.localScale = new Vector3(size.x - 0.3f, size.y, 1f);
+            body.transform.localScale = new Vector3(size.x, size.y, 1f);
 
             chain = Shape("Chain", transform, -2);
             shadow = Shape("Shadow", transform, -1);
@@ -110,17 +112,24 @@ namespace Lantern
                 mark.color = SnareColour;
             }
 
+            // On the Snare itself, so that a hit on it flashes. Its faint square is what the blade can hit.
+            Vector2 area = boss.Snare.GetComponent<BoxCollider2D>().size;
+            if (cage == null)
+                cage = Shape("Cage", boss.Snare.transform, 2);
+            cage.enabled = boss.Snared != null;
+            cage.transform.localScale = new Vector3(area.x, area.y, 1f);
+            cage.color = new Color(SnareColour.r, SnareColour.g, SnareColour.b, 0.3f);
+
             int left = 0;
             if (boss.Snared != null)
                 left = Mathf.CeilToInt((float)boss.Snare.Health / CombatSettings.Current.bladeDamage);
             for (int i = 0; i < left; i++)
             {
-                // On the Snare itself, so that a hit on it flashes.
                 SpriteRenderer band = Pooled(bindings, i, "Binding");
                 band.transform.SetParent(boss.Snare.transform, false);
                 band.transform.localPosition = new Vector2(0f, -0.25f + 0.25f * i);
                 band.transform.localRotation = Quaternion.Euler(0f, 0f, i % 2 == 0 ? 20f : -20f);
-                band.transform.localScale = new Vector3(1.3f, 0.14f, 1f);
+                band.transform.localScale = new Vector3(area.x, 0.14f, 1f);
                 band.color = SnareColour;
             }
             HideFrom(bindings, left);
@@ -183,9 +192,10 @@ namespace Lantern
             leftLip.enabled = rightLip.enabled = broken;
             lip.transform.localPosition = new Vector2(0f, bottom + 0.2f);
             lip.transform.localScale = new Vector3(size.x * flare, 0.4f, 1f);
-            float apart = size.x * (open ? 0.55f : 0.27f) * flare;
-            Piece(leftLip, new Vector2(-apart, bottom + 0.2f), -14f, size.x * 0.45f * flare);
-            Piece(rightLip, new Vector2(apart, bottom + 0.2f), 14f, size.x * 0.45f * flare);
+            float apart = size.x * (open ? 0.36f : 0.27f) * flare;
+            float piece = size.x * (open ? 0.28f : 0.45f) * flare;
+            Piece(leftLip, new Vector2(-apart, bottom + 0.2f), -14f, piece);
+            Piece(rightLip, new Vector2(apart, bottom + 0.2f), 14f, piece);
 
             foreach (SpriteRenderer tooth in teeth)
             {
@@ -196,7 +206,7 @@ namespace Lantern
                 crack.enabled = broken;
 
             // Sweep: a blade sticks out of the side it is about to swing towards.
-            fin.enabled = pattern is SweepPattern sweep && (warning || sweep.IsSwinging(boss.PatternTime));
+            fin.enabled = pattern is SweepPattern && warning;
             if (fin.enabled)
             {
                 float side = ((SweepPattern)pattern).Direction;
@@ -212,6 +222,8 @@ namespace Lantern
             float width = open ? size.x * 0.55f : size.x * 0.6f * glow;
             core.transform.localScale = new Vector3(width, width, 1f);
             core.color = open ? WeakColour : Color.white;
+            // A round light for the Toll, a diamond for the weak point.
+            core.sprite = open ? body.sprite : round;
 
             clapper.enabled = !broken;
         }
@@ -267,19 +279,22 @@ namespace Lantern
                     if (radius < 0f)
                         continue;
 
-                    for (int dot = 0; dot < DotsPerRing; dot++)
+                    // The pieces share out what is left of the circle beside the gap.
+                    float solid = 360f - Settings.ringGapDegrees;
+                    float start = toll.Order.Gaps[ring] + Settings.ringGapDegrees / 2f;
+                    for (int piece = 0; piece < PiecesPerRing; piece++)
                     {
-                        float degrees = dot * 360f / DotsPerRing;
+                        float degrees = start + (piece + 0.5f) * solid / PiecesPerRing;
                         float radians = degrees * Mathf.Deg2Rad;
                         Vector2 at = toll.Centre + new Vector2(Mathf.Cos(radians), Mathf.Sin(radians)) * radius;
                         // Nothing under the floor or beyond the walls.
-                        if (toll.InGap(ring, degrees) || at.y < 0f || Mathf.Abs(at.x) > Settings.arenaHalfWidth)
+                        if (at.y < 0f || Mathf.Abs(at.x) > Settings.arenaHalfWidth)
                             continue;
 
                         SpriteRenderer shape = Pooled(dots, used++, "Ring");
                         shape.transform.localPosition = at;
                         shape.transform.localRotation = Quaternion.Euler(0f, 0f, degrees);
-                        float along = 2f * Mathf.PI * radius / DotsPerRing;
+                        float along = radius * solid * Mathf.Deg2Rad / PiecesPerRing;
                         shape.transform.localScale = new Vector3(Settings.ringThickness, along * 1.1f, 1f);
                         shape.color = TollColour;
                     }

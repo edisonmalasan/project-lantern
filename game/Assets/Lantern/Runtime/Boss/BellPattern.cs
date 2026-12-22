@@ -247,10 +247,10 @@ namespace Lantern
 
         public override float Tilt(float time)
         {
-            // Leans back towards the side it will come from, like a pendulum pulled back.
-            float leaning = time < Warning
-                ? Smooth(time / Warning * 2f)
-                : 1f - Smooth((time - Warning - travelSeconds) / settings.sweepRiseSeconds);
+            // Leans back towards the side it will come from, like a pendulum pulled back, and is upright again
+            // before it swings, so that it is drawn where it hurts.
+            const float Release = 0.12f;
+            float leaning = Smooth(time / Warning * 2f) * (1f - Smooth((time - Warning + Release) / Release));
             return -Direction * Lean * leaning;
         }
 
