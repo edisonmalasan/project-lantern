@@ -97,6 +97,29 @@ namespace Lantern.Tests
                 () => bell.IsWeakPointOpen && bellOnGuest.IsWeakPointOpen, "the weak point to open");
         }
 
+        [UnityTest]
+        public IEnumerator AHoldThatRunsOutDoesNotOpenTheSameSlamAgain()
+        {
+            yield return SecondPhase(hostHolds: true);
+            yield return SlamBeside();
+            // Several frames to each physics step, as on a fast screen: the Host looks again before its own
+            // Tether has let go.
+            Time.captureDeltaTime = Time.fixedDeltaTime / 4f;
+            TakeHold();
+            yield return HostGuestRig.WaitUntil(() => bell.IsWeakPointOpen, "the weak point to be pulled open", 30f);
+            yield return HostGuestRig.WaitUntil(() => !bell.IsWeakPointOpen, "the hold to end", 30f);
+
+            float until = Time.time + 0.5f;
+            while (Time.time < until)
+            {
+                yield return null;
+                Assert.IsFalse(bell.IsWeakPointOpen, "It opened again.");
+            }
+        }
+
+        [TearDown]
+        public void LetFramesRunFreely() => Time.captureDeltaTime = 0f;
+
         private IEnumerator SecondPhase(bool hostHolds)
         {
             // No waves to knock the holder about, and nothing that hurts.

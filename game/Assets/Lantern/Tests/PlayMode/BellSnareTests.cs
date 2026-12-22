@@ -72,15 +72,14 @@ namespace Lantern.Tests
 
             friendThread.Aim = ((Vector2)On(friend == host ? rig.Host : rig.Guest, caughtOnHost).transform.position
                 - Movement(friend).Position).normalized;
+            // Jump pressed on every physics step, from before the thread is thrown until well after the pull.
+            yield return Mash(4);
             friendThread.Press();
-            yield return Steps(3);
+            // Held for as long as still counts as a tap, so that the held player's PC sees the thread on them.
+            yield return Mash(7);
+            Assert.IsTrue(friend.GetComponent<LanternTether>().IsAttached, "Mashing shook the thread off.");
             friendThread.LetGo();
-            float until = Time.time + 1.2f;
-            while (Time.time < until)
-            {
-                caughtInput.PressJump();
-                yield return Steps(4);
-            }
+            yield return Mash(60);
             caughtInput.JumpHeld = false;
 
             yield return Freed();
@@ -103,6 +102,8 @@ namespace Lantern.Tests
             caughtInput.Move = 0f;
             Assert.AreEqual(3, bell.Snare.Health, "Not by the held player's own blade.");
             Assert.IsFalse(bell.Snare.TakeHit(1, caughtOnHost.GetComponent<LanternBlade>()));
+            Assert.AreEqual(0, caught.TryGetComponent(out HitFeedback felt) ? felt.SoundsPlayed : 0,
+                "Nor does it seem to them that it does.");
 
             // Beside them, on the left.
             Place(friend, (Vector2)caught.transform.position + Vector2.left * 1.2f);
@@ -206,6 +207,15 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => seen.Count >= 12, "twelve attacks", 30f);
 
             Assert.IsFalse(seen.Any(attack => attack is SnarePattern));
+        }
+
+        private IEnumerator Mash(int steps)
+        {
+            for (int i = 0; i < steps; i++)
+            {
+                caughtInput.PressJump();
+                yield return new WaitForFixedUpdate();
+            }
         }
 
         /// <summary>A fight with the player to be caught at x = 4 or -4, and the friend across the middle.</summary>

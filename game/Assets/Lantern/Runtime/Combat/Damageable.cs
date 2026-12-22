@@ -25,6 +25,12 @@ namespace Lantern
 
         public bool CanBeHurt => IsSpawned && health.Value > 0 && !shielded.Value;
 
+        /// <summary>
+        /// Whether this blade's swing can hurt it, asked on the attacker's PC and on the Host. Override it
+        /// for a thing that some players cannot hurt.
+        /// </summary>
+        public virtual bool CanBeHurtBy(LanternBlade attacker) => CanBeHurt;
+
         /// <summary>Host only.</summary>
         public void ResetHealth(int amount)
         {
@@ -42,7 +48,7 @@ namespace Lantern
         /// <summary>Host only. False if nothing happened. Override it to change the damage, for example to double it.</summary>
         public virtual bool TakeHit(int damage, LanternBlade attacker)
         {
-            if (!IsServerInitialized || !CanBeHurt || damage <= 0)
+            if (!IsServerInitialized || !CanBeHurtBy(attacker) || damage <= 0)
                 return false;
 
             health.Value = Mathf.Max(0, health.Value - damage);

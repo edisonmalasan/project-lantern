@@ -61,6 +61,8 @@ namespace Lantern
         // The player whose thread is holding the weak point open, and during which Slam.
         private LanternTether puller;
         private int pulledSlam;
+        // Kept apart from puller, which reads as none once that player is destroyed.
+        private bool pulling;
         private BellWeakPoint weakPoint;
         // The Tether of the player this PC, as Host, has snared: a friend's pull frees them.
         private LanternTether snaredTether;
@@ -358,18 +360,21 @@ namespace Lantern
         /// </summary>
         private void WatchWeakPoint()
         {
-            if (puller != null)
+            if (pulling)
             {
-                if (Time.time < heldUntil && HasWeakPoint(puller))
+                // A holder who has left may be destroyed already.
+                if (Time.time < heldUntil && puller != null && HasWeakPoint(puller))
                     return;
 
                 LetGoOfWeakPoint();
                 spentSlam.Value = pulledSlam;
+                pulling = false;
                 puller = null;
                 return;
             }
 
-            if (Phase != BellPhase.Fighting || pattern is not SlamPattern slam)
+            // Asked here too: the Host's own Tether stays on a spent weak point until its next physics step.
+            if (!CanPullWeakPoint || pattern is not SlamPattern slam)
                 return;
 
             foreach (LanternVitals player in Players())
@@ -377,6 +382,7 @@ namespace Lantern
                 LanternTether tether = player.GetComponent<LanternTether>();
                 if (HasWeakPoint(tether) && HoldWeakPointOpen(Settings.weakPointHeldSeconds, player))
                 {
+                    pulling = true;
                     puller = tether;
                     pulledSlam = slam.Order.Number;
                     return;
@@ -608,6 +614,7 @@ namespace Lantern
             nextAttackAt = patternStartsAt + pattern.Length + Settings.restSeconds;
 
             opensAt = shutsAt = 0f;
+            pulling = false;
             puller = null;
             // Alone, or with the friend a Ghost, there is nobody to pull it open.
             bool byItself = Settings.weakPointOpensByItselfForTwo || Players().Count(player => !player.IsFallen) < 2;
@@ -659,6 +666,7 @@ namespace Lantern
         {
             EndAttack();
             opensAt = shutsAt = 0f;
+            pulling = false;
             puller = null;
             restX.Value = backTo;
             ShowCancel();

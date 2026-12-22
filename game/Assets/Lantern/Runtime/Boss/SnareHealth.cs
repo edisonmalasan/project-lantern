@@ -6,13 +6,13 @@ namespace Lantern
     /// </summary>
     public sealed class SnareHealth : Damageable
     {
-        public override bool TakeHit(int damage, LanternBlade attacker)
+        public override bool CanBeHurtBy(LanternBlade attacker)
         {
             var held = GetComponentInParent<BellBoss>().Snared;
             if (attacker != null && held != null && attacker.gameObject == held.gameObject)
                 return false;
 
-            return base.TakeHit(damage, attacker);
+            return base.CanBeHurtBy(attacker);
         }
     }
 }

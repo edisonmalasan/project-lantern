@@ -123,7 +123,7 @@ namespace Lantern
             {
                 Damageable target = found.GetComponentInParent<Damageable>();
                 // The tests run a Host and a Guest in one game, so only look at this side's copies.
-                if (target != null && target.NetworkManager == NetworkManager && target.CanBeHurt && touched.Add(target))
+                if (target != null && target.NetworkManager == NetworkManager && target.CanBeHurtBy(this) && touched.Add(target))
                     Land(target);
             }
         }
