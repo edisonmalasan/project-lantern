@@ -4,7 +4,9 @@
   python tools/unity.py run ./game ...  runs any other `unity` command
 The full output goes to game/Logs/unity-cli.log.
 """
+import contextlib
 import msvcrt
+import os
 import pathlib
 import re
 import subprocess
@@ -17,27 +19,40 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "game/TestResults/playmode.xml"
 LOG = ROOT / "game/Logs/unity-cli.log"
 LOCK = pathlib.Path(tempfile.gettempdir()) / "project-lantern-unity.lock"
+QUEUE = pathlib.Path(tempfile.gettempdir()) / "project-lantern-unity-queue"
 MAX_WAIT_SECONDS = 60 * 60
 TEST_ARGS = ["test", "./game", "--mode", "PlayMode", "--output", str(RESULTS),
              "--timeout", "1800", "--non-interactive", "--", "-nographics"]
 
 
-def take_turn(lock):
-    """Windows releases the lock by itself if the holder crashes."""
+@contextlib.contextmanager
+def place_in_queue():
+    """An open file per waiting run, named by arrival time. Windows deletes it even if the run crashes."""
+    QUEUE.mkdir(exist_ok=True)
+    ticket = QUEUE / f"{time.time_ns():020d}-{os.getpid()}"
+    handle = os.open(ticket, os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_TEMPORARY)
+    try:
+        yield ticket.name
+    finally:
+        os.close(handle)
+
+
+def take_turn(lock, ticket):
+    """First come, first served. Windows releases the lock by itself if the holder crashes."""
     deadline = time.monotonic() + MAX_WAIT_SECONDS
     told = False
     while True:
-        try:
-            lock.seek(0)
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-            return
-        except OSError:
-            if time.monotonic() > deadline:
-                sys.exit("Gave up after waiting 60 minutes for Unity.")
-            if not told:
-                print("Waiting for another agent to finish with Unity...", flush=True)
-                told = True
-            time.sleep(2)
+        if min(os.listdir(QUEUE), default=ticket) >= ticket:
+            with contextlib.suppress(OSError):
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+                return
+        if time.monotonic() > deadline:
+            sys.exit("Gave up after waiting 60 minutes for Unity.")
+        if not told:
+            print("Waiting for another agent to finish with Unity...", flush=True)
+            told = True
+        time.sleep(1)
 
 
 def editor_is_open():
@@ -66,7 +81,8 @@ def main():
     is_test = not args
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with open(LOCK, "a+b") as lock:
-        take_turn(lock)
+        with place_in_queue() as ticket:
+            take_turn(lock, ticket)
         if editor_is_open():
             sys.exit("Unity is already open. Close it first.")
         if is_test:

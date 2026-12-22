@@ -2,6 +2,8 @@
 
 Research date: **2026-12-22**. Target editor: **Unity 6.7 LTS (`6000.7.1f1`)**, 2D (`Physics2D`), Windows first, 1–4 players (**Host** plus up to three invited **Guests** on Steam), 8 GB RAM development PC, $0 paid services budget. Terms match [GLOSSARY.md](../../GLOSSARY.md) and decisions match [docs/design.md](../design.md).
 
+> **Correction (2026-12-23):** FishNet uses its own licence, not Apache-2.0. It allows free use in games but not in competing networking products. See [third-party.md](../third-party.md).
+>
 > **Correction (2026-12-22):** the current Steamworks.NET release is `2025.165.0`, not `20.0.0` as written below. See [ADR 0001](../adr/0001-players-own-their-movement.md).
 
 ## Summary and recommendation
