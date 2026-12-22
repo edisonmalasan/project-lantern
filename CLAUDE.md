@@ -27,8 +27,10 @@ Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the 
 Close the Editor, then from the repo root:
 
 ```powershell
-unity test ./game --mode PlayMode --output game/TestResults/playmode.xml --timeout 1800 --non-interactive -- -nographics
+python tools/unity.py
 ```
+
+The script waits its turn if another agent is using Unity, then prints a short summary. For any other `unity` command that starts Unity, add it after the script name, for example `python tools/unity.py run ./game -- -executeMethod ...`. Never start Unity in another way while other agents are working.
 
 - Exit code 0 means everything passed; 8 means a test failed or the project did not compile.
 - Results are in `game/TestResults/playmode.xml`: the `<test-run>` line has the totals, and each failed `<test-case>` has a `<message>`. For compile errors, search the command's output for `error CS`.
@@ -57,7 +59,7 @@ Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host 
 
 ### Issue tracker
 
-Issues and specs live in GitHub Issues for `edisonmalasan/game-research`. See `docs/agents/issue-tracker.md`.
+Issues and specs live in GitHub Issues for `edisonmalasan/project-lantern`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
