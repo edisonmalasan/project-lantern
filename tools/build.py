@@ -61,6 +61,7 @@ Swing up or down    Hold up or down (W and S, or arrows, or stick) while you att
 Heal (hold)         F                         North button (Y)
 Tether (hold)       Right mouse or L          Left trigger or left shoulder
 Aim the Tether      Mouse                     Right stick
+Tether on a friend  Hold to swing from them, tap to pull them. They break it with jump or dash.
 Menu, to leave      Escape                    Start
 Full screen/window  Alt + Enter
 Close the game      Alt + F4
