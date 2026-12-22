@@ -140,9 +140,12 @@ namespace Lantern
         [Tooltip("Seconds the weak point opens by itself after a Slam.")]
         [Min(0)] public float weakPointOpensSeconds = 1f;
 
-        [Tooltip("Whether the weak point also opens by itself with two players. " +
-                 "Only needed until the Tether can pull it open.")]
-        public bool weakPointOpensByItselfForTwo = true;
+        [Tooltip("Whether the weak point also opens by itself with two players standing, " +
+                 "instead of only when one of them pulls it open with the Tether.")]
+        public bool weakPointOpensByItselfForTwo;
+
+        [Tooltip("The longest a player's Tether can hold the weak point open. It works once for each Slam.")]
+        [Min(0.1f)] public float weakPointHeldSeconds = 2f;
 
         [Tooltip("Damage is multiplied by this while the weak point has opened by itself.")]
         [Min(1)] public int openDamageMultiplier = 1;

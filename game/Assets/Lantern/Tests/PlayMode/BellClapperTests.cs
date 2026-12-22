@@ -56,6 +56,7 @@ namespace Lantern.Tests
         [UnityTest]
         public IEnumerator AfterTheClapperTheBossIsOnlyHurtWhileTheWeakPointIsOpen()
         {
+            settings.weakPointOpensByItselfForTwo = true;
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             yield return BreakClapper();
@@ -83,7 +84,6 @@ namespace Lantern.Tests
         [UnityTest]
         public IEnumerator AHeldWeakPointDoublesEveryoneElsesHitsAndKeepsTheBellDown()
         {
-            settings.weakPointOpensByItselfForTwo = false;
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             var holder = host;
@@ -121,7 +121,6 @@ namespace Lantern.Tests
         [UnityTest]
         public IEnumerator LettingGoEndsTheHoldEarly()
         {
-            settings.weakPointOpensByItselfForTwo = false;
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             yield return BreakClapper();

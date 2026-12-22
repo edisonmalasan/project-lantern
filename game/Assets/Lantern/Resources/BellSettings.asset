@@ -51,7 +51,8 @@ MonoBehaviour:
   clapperBreakSeconds: 1
   shellArmouredAfterClapper: 1
   weakPointOpensSeconds: 1
-  weakPointOpensByItselfForTwo: 1
+  weakPointOpensByItselfForTwo: 0
+  weakPointHeldSeconds: 2
   openDamageMultiplier: 1
   heldDamageMultiplier: 2
   hostGraceSeconds: 0.25

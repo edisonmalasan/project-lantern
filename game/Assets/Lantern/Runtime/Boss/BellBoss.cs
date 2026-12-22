@@ -43,6 +43,8 @@ namespace Lantern
         private readonly SyncVar<bool> weakPointOpen = new();
         private readonly SyncVar<float> restX = new();
         private readonly SyncVar<int> fullHealth = new();
+        // The number of the last Slam whose pull has been used up: there is one for each.
+        private readonly SyncVar<int> spentSlam = new();
 
         private readonly BellChooser chooser = new();
         private BellHealth health;
@@ -55,6 +57,10 @@ namespace Lantern
         private float nextAttackAt, breakEndsAt;
         private float opensAt, shutsAt, heldUntil, lastOpenAt, defeatResetAt;
         private LanternVitals holder;
+        // The player whose thread is holding the weak point open, and during which Slam.
+        private LanternTether puller;
+        private int pulledSlam;
+        private BellWeakPoint weakPoint;
 
         // Every PC: the attack being played.
         private BellPattern pattern;
@@ -88,6 +94,10 @@ namespace Lantern
 
         public Vector2 WeakPointPosition => bell.TransformPoint(0f, -BellSettings.Current.bellSize.y / 4f, 0f);
 
+        /// <summary>Every PC: a Tether could take hold of the weak point now and pull it open.</summary>
+        public bool CanPullWeakPoint => IsSpawned && IsWeakPointExposed
+            && pattern is SlamPattern slam && slam.IsStuck(PatternTime) && spentSlam.Value != slam.Order.Number;
+
         /// <summary>The attack this PC is playing, or nothing.</summary>
         public BellPattern Pattern => pattern;
 
@@ -104,6 +114,7 @@ namespace Lantern
         private void Awake()
         {
             health = GetComponent<BellHealth>();
+            weakPoint = GetComponentInChildren<BellWeakPoint>(true);
             phase.OnChange += OnPhaseChanged;
         }
 
@@ -271,8 +282,43 @@ namespace Lantern
                 queued.Enqueue(BellPhase.Waiting);
 
             ApplyQueued();
+            WatchWeakPoint();
             UpdateWeakPoint();
         }
+
+        /// <summary>
+        /// Holds the weak point open while a standing player's Tether is on it, for a short while at most.
+        /// </summary>
+        private void WatchWeakPoint()
+        {
+            if (puller != null)
+            {
+                if (Time.time < heldUntil && HasWeakPoint(puller))
+                    return;
+
+                LetGoOfWeakPoint();
+                spentSlam.Value = pulledSlam;
+                puller = null;
+                return;
+            }
+
+            if (Phase != BellPhase.Fighting || pattern is not SlamPattern slam)
+                return;
+
+            foreach (LanternVitals player in Players())
+            {
+                LanternTether tether = player.GetComponent<LanternTether>();
+                if (HasWeakPoint(tether) && HoldWeakPointOpen(Settings.weakPointHeldSeconds, player))
+                {
+                    puller = tether;
+                    pulledSlam = slam.Order.Number;
+                    return;
+                }
+            }
+        }
+
+        private bool HasWeakPoint(LanternTether tether) =>
+            tether.IsSpawned && !tether.GetComponent<LanternVitals>().IsFallen && tether.Shown == weakPoint;
 
         private void ApplyQueued()
         {
@@ -426,7 +472,9 @@ namespace Lantern
             nextAttackAt = patternStartsAt + pattern.Length + Settings.restSeconds;
 
             opensAt = shutsAt = 0f;
-            bool byItself = Settings.weakPointOpensByItselfForTwo || Players().Count() < 2;
+            puller = null;
+            // Alone, or with the friend a Ghost, there is nobody to pull it open.
+            bool byItself = Settings.weakPointOpensByItselfForTwo || Players().Count(player => !player.IsFallen) < 2;
             if (pattern is SlamPattern slam && IsClapperBroken && byItself)
             {
                 opensAt = patternStartsAt + slam.Lands;
@@ -468,6 +516,7 @@ namespace Lantern
         {
             EndAttack();
             opensAt = shutsAt = 0f;
+            puller = null;
             restX.Value = backTo;
             ShowCancel();
         }
