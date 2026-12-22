@@ -162,7 +162,8 @@ def main():
                  "Search game/Logs/Editor.log for 'error'.")
 
     for path in folder.rglob("*"):
-        if path.name.lower() in STEAM_FILES:
+        # A development build also has .pdb files for debugging, which name the folder it was built in.
+        if path.name.lower() in STEAM_FILES or path.suffix == ".pdb":
             path.unlink()
     remove_pc_paths(folder)
     (folder / "PLAY-ME.txt").write_text(PLAY_ME.format(date=date, commit=commit), encoding="utf-8")
