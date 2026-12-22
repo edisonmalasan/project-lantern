@@ -55,6 +55,17 @@ namespace Lantern
         /// <summary>Adds a one-off push, such as knockback. It also ends a dash.</summary>
         public void AddVelocity(Vector2 change) => pushed += change;
 
+        /// <summary>Sends the Lantern Spirit upwards at this speed, however fast it was falling.</summary>
+        public void Bounce(float upSpeed)
+        {
+            keptSpeedDrag = 0f;
+            Pushed?.Invoke();
+            velocity = new Vector2(Mathf.Clamp(velocity.x, -settings.runSpeed, settings.runSpeed), upSpeed);
+            pushed.y = 0f;
+            dashStepsLeft = 0;
+            LeaveGround();
+        }
+
         /// <summary>
         /// Hands movement to other code until it returns false or is released. Code that was in control
         /// is told through Cancelled.
@@ -87,7 +98,7 @@ namespace Lantern
         // Speed kept from a swing: while above zero, it replaces normal air slowing.
         private float keptSpeedDrag;
 
-        /// <summary>Raised when a push is applied, so that a Tether can let go.</summary>
+        /// <summary>Raised when a push or a bounce is applied, so that a Tether can let go.</summary>
         public event Action Pushed;
 
         /// <summary>True while other code is driving.</summary>
@@ -231,13 +242,16 @@ namespace Lantern
             velocity += pushed;
             dashStepsLeft = 0;
             if (pushed.y > 0f)
-            {
-                // Off the ground: no jumping from it, and releasing jump must not cut the push short.
-                IsGrounded = false;
-                groundedAt = Never;
-                risingFromJump = false;
-            }
+                LeaveGround();
             pushed = Vector2.zero;
+        }
+
+        /// <summary>No jumping from here, and releasing jump must not cut the upward speed short.</summary>
+        private void LeaveGround()
+        {
+            IsGrounded = false;
+            groundedAt = Never;
+            risingFromJump = false;
         }
 
         private void TryDash()

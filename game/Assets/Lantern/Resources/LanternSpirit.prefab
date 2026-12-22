@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 2434783972060069805}
   - component: {fileID: 2858135762893705833}
   - component: {fileID: 1796678535015856011}
+  - component: {fileID: 6647069596069802975}
+  - component: {fileID: 5158718023345044295}
   - component: {fileID: 7300112233445566778}
   m_Layer: 0
   m_Name: LanternSpirit
@@ -304,6 +306,36 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
+--- !u!114 &6647069596069802975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5273622321407838016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20161e6b2ed1d1c4ab9baaaba36d7d59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lantern::Lantern.LanternVitals
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 5663436517281654620}
+  _networkObjectCache: {fileID: 0}
+--- !u!114 &5158718023345044295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5273622321407838016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f53b960b78f60b942b4523f84d694b1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Lantern::Lantern.LanternBlade
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: 5663436517281654620}
+  _networkObjectCache: {fileID: 0}
 --- !u!114 &7300112233445566778
 MonoBehaviour:
   m_ObjectHideFlags: 0
