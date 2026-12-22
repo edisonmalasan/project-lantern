@@ -50,6 +50,7 @@ Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host 
 - Entering Play mode does not reload scripts, so `static` fields and events keep their values between runs. Reset them yourself.
 - More than one `NetworkManager` works only with Persistence set to Allow Multiple, as on `LanternNetwork.prefab`. FishNet's default destroys the second one.
 - `unity run` (for one-off `-executeMethod` scripts) quits by itself and rejects `-quit`.
+- Harmless, from Unity itself: the very first import logs one `Host type is not matching any asset type ... TraceRenderingLayerMask.urtshader` error, and the Editor sometimes logs an `ArgumentOutOfRangeException` from `UnityEditor.Search` while indexing. Neither came back on reopening.
 - A first import can exceed a 10-minute tool timeout. Run it in the background and do not start a second copy.
 
 ## Agent skills
