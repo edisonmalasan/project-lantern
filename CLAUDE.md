@@ -85,6 +85,10 @@ Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host 
 
 ## Agent skills
 
+### Game development skills
+
+Before game work, read the skills listed for your task in `docs/agents/gamedev-skills.md`.
+
 ### Issue tracker
 
 Issues and specs live in GitHub Issues for `edisonmalasan/project-lantern`. See `docs/agents/issue-tracker.md`.
