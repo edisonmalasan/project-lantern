@@ -14,7 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Lantern::Lantern.FallSettings
   ghostSpeed: 3.5
   ghostAcceleration: 20
-  minimumRoomHeight: 8
   shoveCooldownSeconds: 6
   shoveRadius: 2.5
   shoveShowSeconds: 0.25

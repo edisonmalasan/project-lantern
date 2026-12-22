@@ -59,6 +59,7 @@ A fallen player with a friend standing is a Ghost: Move floats it, attack shoves
 - Tune numbers in `Assets/Lantern/Resources/FallSettings.asset`.
 - The code is in `Lantern/Runtime/Fight`. `FightDirector.For(NetworkManager)` is the Host's: listen to `Restarted` to put a fight back, listen to `Shoved` for what a Ghost can knock away, call `RequestRestart` to start over.
 - `LanternVitals.IsFallen` means not a living player, Ghost or not.
+- A Ghost stays inside the room's `RoomBounds`. `FallReturn` leaves a Ghost alone.
 - To push a Ghost, call `AddVelocity` on its owner's PC. It takes control back from anything that calls `TakeControl`.
 
 ### Run the tests

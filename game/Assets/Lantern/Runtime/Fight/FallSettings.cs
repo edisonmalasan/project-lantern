@@ -16,9 +16,6 @@ namespace Lantern
         [Tooltip("How quickly a Ghost reaches its speed, and stops.")]
         [Min(0)] public float ghostAcceleration = 20f;
 
-        [Tooltip("A Ghost stays inside the outer edges of everything solid. In a room with no tall walls, it may still float this far above the lowest floor.")]
-        [Min(1)] public float minimumRoomHeight = 8f;
-
         [Header("Ghost shove")]
         [Tooltip("Seconds between one shove and the next.")]
         [Min(0)] public float shoveCooldownSeconds = 6f;

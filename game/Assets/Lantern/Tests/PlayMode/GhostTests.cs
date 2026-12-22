@@ -9,10 +9,19 @@ namespace Lantern.Tests
     /// <summary>What a fallen player with a friend still standing is, can do and cannot do.</summary>
     public sealed class GhostTests : FallTestBase
     {
-        private GameObject room;
+        // Above the Guest's start place, in reach from the floor.
+        private static readonly Vector2 HookPlace = new Vector2(4f, 5.4f);
+        /// <summary>Hanging from the hook, clear of the floor.</summary>
+        private static readonly Vector2 Hanging = new Vector2(4f, 1.2f);
+
+        private GameObject room, hook;
 
         [TearDown]
-        public void RemoveTheRoom() => Object.Destroy(room);
+        public void RemoveTheScenery()
+        {
+            Object.Destroy(room);
+            Object.Destroy(hook);
+        }
 
         [UnityTest]
         public IEnumerator AGuestWhoFallsBecomesAGhostThatLooksDifferentOnBothScreens()
@@ -123,19 +132,36 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => Movement(guest).IsGrounded, "the Guest to stand");
             yield return GuestBecomesAGhost();
 
-            // The walls' inner faces are at -15 and 24, and their tops at 9. A Lantern Spirit is 0.8 across.
+            // Where a Ghost must stop, read from the room's own walls.
+            Bounds left = Wall("Left wall"), right = Wall("Right wall");
+            Vector2 half = guest.GetComponent<BoxCollider2D>().bounds.extents;
+            float west = left.max.x + half.x, east = right.min.x - half.x;
+            float north = right.max.y - half.y, south = right.min.y + half.y;
+
             yield return Float(Vector2.up, 1f);
-            Assert.AreEqual(8.6f, guest.transform.position.y, 0.1f, "No higher than the walls.");
+            Assert.AreEqual(north, guest.transform.position.y, 0.1f, "No higher than the walls.");
             yield return Float(Vector2.left, 1.5f);
-            Assert.AreEqual(-14.6f, guest.transform.position.x, 0.1f, "The left wall.");
-            yield return Float(Vector2.right, 2f);
-            Assert.AreEqual(23.6f, guest.transform.position.x, 0.1f, "The right wall.");
+            Assert.AreEqual(west, guest.transform.position.x, 0.1f, "The left wall.");
+            yield return Float(Vector2.right, 2.5f);
+            Assert.AreEqual(east, guest.transform.position.x, 0.1f, "The right wall.");
             yield return Float(Vector2.down, 1f);
-            Assert.GreaterOrEqual(guest.transform.position.y, -5f, "The floor.");
+            Assert.GreaterOrEqual(guest.transform.position.y, south, "The floor.");
             yield return Float(new Vector2(1f, 1f), 1f);
-            Assert.LessOrEqual(guest.transform.position.x, 23.65f);
-            Assert.LessOrEqual(guest.transform.position.y, 8.65f);
+            Assert.LessOrEqual(guest.transform.position.x, east + 0.05f);
+            Assert.LessOrEqual(guest.transform.position.y, north + 0.05f);
+
+            // Down the gap, past where a falling player is put back: it is neither moved nor lost.
+            const float overTheGap = 16f;
+            Place(guest, new Vector2(overTheGap, 2f));
+            yield return Steps(2);
+            yield return Float(Vector2.down, 1f);
+            Assert.AreEqual(overTheGap, guest.transform.position.x, 0.1f, "Not put back on a ledge.");
+            Assert.AreEqual(south, guest.transform.position.y, 0.1f, "No lower than the walls.");
+            yield return Float(Vector2.up, 0.5f);
+            Assert.Greater(guest.transform.position.y, 0f, "Out again.");
         }
+
+        private Bounds Wall(string name) => room.transform.Find(name).GetComponent<BoxCollider2D>().bounds;
 
         [UnityTest]
         public IEnumerator AGhostShovesOnceAndThenHasToWait()
@@ -184,6 +210,95 @@ namespace Lantern.Tests
             hostInput.PressAttack();
             yield return HostGuestRig.WaitUntil(() => View(hostOnGuest).IsShowingShove, "the ring on the Guest's screen");
             Assert.AreEqual(1, pebble.Shoves);
+        }
+
+        [UnityTest]
+        public IEnumerator AGuestsGhostLetsGoOfTheTetherAndCannotAttach()
+        {
+            yield return Connect(badConnection: true);
+            yield return TheTetherIsNoUseToAGhost(guest, guestOnHost, guest, guestInput, host);
+        }
+
+        [UnityTest]
+        public IEnumerator TheHostsGhostLetsGoOfTheTetherAndCannotAttach()
+        {
+            yield return Connect(badConnection: true);
+            yield return TheTetherIsNoUseToAGhost(host, host, hostOnGuest, hostInput, guestOnHost);
+        }
+
+        [UnityTest]
+        public IEnumerator AStandingPlayerCannotAttachWhileAnAskedForRestartFades()
+        {
+            yield return Connect(badConnection: true);
+            hook = new GameObject("Hook");
+            hook.transform.position = HookPlace;
+            hook.AddComponent<TetherTarget>().Number = 500;
+            var thread = new ScriptedTether { Steer = Vector2.up };
+            var tether = guest.GetComponent<LanternTether>();
+            tether.InputSource = thread;
+            Place(guest, Hanging);
+            yield return Steps(2);
+
+            Fight.RequestRestart();
+            yield return HostGuestRig.WaitUntil(() => View(guest).IsFadingOut, "the screen to fade");
+            thread.Press();
+            yield return Steps(3);
+
+            Assert.IsFalse(tether.IsAttached);
+        }
+
+        /// <param name="owner">The spirit as its own player's PC has it, which is where the Tether is used.</param>
+        private IEnumerator TheTetherIsNoUseToAGhost(LanternVitals owner, LanternVitals onHost, LanternVitals onGuest,
+            ScriptedInput input, LanternVitals friendOnHost)
+        {
+            hook = new GameObject("Hook");
+            hook.transform.position = HookPlace;
+            hook.AddComponent<TetherTarget>().Number = 500;
+            var thread = new ScriptedTether { Steer = Vector2.up };
+            var tether = owner.GetComponent<LanternTether>();
+            tether.InputSource = thread;
+            LanternTether[] screens = { onGuest.GetComponent<LanternTether>(), onHost.GetComponent<LanternTether>() };
+
+            Place(owner, Hanging);
+            yield return Steps(2);
+            thread.Press();
+            yield return HostGuestRig.WaitUntil(
+                () => tether.IsAttached && screens[0].Shown != null && screens[1].Shown != null,
+                "both screens to show the Tether");
+
+            // The button is still held when the player falls.
+            Fell(onHost);
+            yield return BothScreensShowAGhost(onGuest, onHost);
+            yield return HostGuestRig.WaitUntil(
+                () => !tether.IsAttached && screens[0].Shown == null && screens[1].Shown == null
+                    && !screens[0].Line.enabled && !screens[1].Line.enabled,
+                "both screens to drop the Tether");
+
+            // Free of the rope: it floats on past the hook, further than the Tether was long.
+            input.Vertical = 1f;
+            yield return HostGuestRig.WaitUntil(() => owner.transform.position.y > Hanging.y + 1.5f, "the Ghost to float");
+            input.Vertical = 0f;
+            thread.LetGo();
+            yield return Steps(1);
+            thread.Press();
+            yield return Steps(5);
+            Assert.IsFalse(tether.IsAttached, "A Ghost cannot attach.");
+            Assert.IsNull(tether.Aimed, "No hook is offered to a Ghost.");
+
+            // A press made while the screens fade must not catch the hook when control comes back.
+            thread.LetGo();
+            Fell(friendOnHost);
+            yield return HostGuestRig.WaitUntil(() => View(owner).IsFadingOut, "the screen to fade");
+            thread.Press();
+            yield return EveryoneIsBack();
+            yield return Steps(10);
+            Assert.IsFalse(tether.IsAttached);
+
+            // Up again, the same button works.
+            thread.LetGo();
+            yield return Steps(1);
+            thread.Press();
+            yield return HostGuestRig.WaitUntil(() => tether.IsAttached, "a living player to attach");
         }
 
         [Test]

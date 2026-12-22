@@ -26,7 +26,6 @@ namespace Lantern
         // Owning player only.
         private MovementInput held;
         private float nextShoveAt;
-        private Bounds? room;
         private int jumpTicksLeft;
 
         private LanternMovement movement;
@@ -104,7 +103,6 @@ namespace Lantern
 
             if (!IsGhost)
             {
-                room = null;
                 movement.ReleaseControl(this);
                 return;
             }
@@ -126,46 +124,23 @@ namespace Lantern
             return true;
         }
 
+        /// <summary>Walls and floors block a Ghost as they do anyone; this stops it leaving over the top or through a gap.</summary>
         private void StayInRoom(ref Vector2 velocity, float deltaTime)
         {
-            room ??= RoomAround();
+            RoomBounds room = RoomBounds.Around(movement.Position);
+            if (room == null)
+                return;
+
+            Rect area = room.Area;
             Vector2 half = Vitals.Body.extents;
-            Vector2 lowest = (Vector2)room.Value.min + half - movement.Position;
-            Vector2 highest = (Vector2)room.Value.max - half - movement.Position;
+            Vector2 lowest = area.min + half - movement.Position;
+            Vector2 highest = area.max - half - movement.Position;
             float back = Settings.ghostSpeed;
 
             // No faster than would reach the edge this step. A Ghost already outside floats back in.
             for (int axis = 0; axis < 2; axis++)
                 velocity[axis] = Mathf.Clamp(velocity[axis],
                     Mathf.Min(lowest[axis] / deltaTime, back), Mathf.Max(highest[axis] / deltaTime, -back));
-        }
-
-        /// <summary>The outer edges of everything solid. Walls and floors inside it block a Ghost as they do anyone.</summary>
-        private static Bounds RoomAround()
-        {
-            int ground = LayerMask.NameToLayer("Ground");
-            Bounds? all = null;
-            float lowestFloor = float.MaxValue;
-            foreach (Collider2D solid in FindObjectsByType<Collider2D>())
-            {
-                if (solid.gameObject.layer != ground || solid.isTrigger)
-                    continue;
-
-                Bounds bounds = solid.bounds;
-                lowestFloor = Mathf.Min(lowestFloor, bounds.max.y);
-                if (all is Bounds sofar)
-                    bounds.Encapsulate(sofar);
-                all = bounds;
-            }
-
-            // Nothing solid at all: there is no room to stay in.
-            if (all is not Bounds room)
-                return new Bounds(Vector3.zero, Vector3.one * 100000f);
-
-            Vector3 top = room.max;
-            top.y = Mathf.Max(top.y, lowestFloor + Settings.minimumRoomHeight);
-            room.SetMinMax(room.min, top);
-            return room;
         }
 
         /// <summary>Owning player only: shown at once; the Host decides whether it counts.</summary>
