@@ -8,7 +8,8 @@ The Host can invite a friend from the pause menu, and the friend joins through S
 
 ### When the game uses Steam
 
-- A **built game**, started the normal way, uses Steam if Steam is already running when you press **Play**. Open Steam before the game.
+- A **built game**, started the normal way, uses Steam if Steam is running when you press **Play**.
+- Closing Steam ends a game that was using it. Closing means **Steam > Exit**: the window's **X** only hides Steam. You can open it again without restarting the game.
 - The **Unity Editor** and command-line starts (`-lantern-play`, `-lantern-join`) never use Steam.
 - **Play** without Steam works as usual. **Join** with a typed address always uses the local network.
 
@@ -17,13 +18,13 @@ The Host can invite a friend from the pause menu, and the friend joins through S
 1. Install Steam from <https://store.steampowered.com>, open it and sign in.
 2. Open the project: `unity open ./game` (close it again before running tests from a terminal).
 3. In Unity choose **Window > General > Test Runner** and pick the **PlayMode** tab.
-4. Find `RealSteamTests`, right-click `RealSteamOpensAMarkedLobby` and choose **Run**.
+4. Find `RealSteamTests`, click `RealSteamOpensAMarkedLobby` and press **Run Selected**.
 
 A green tick means this PC can start Steam and open a lobby marked as ours. Steam may show you as playing "Spacewar" (Valve's test app) until you close Unity. That is expected.
 
 Nobody has run this test yet, so a failure may be a mistake in the test or our code, not in your setup.
 
-If it fails, the message says why.
+If it fails, the message says why. The Editor learns which Steam app this is from `game/steam_appid.txt`, which is already in the project and contains only `480`. Do not delete it.
 
 This test only runs when you pick it. The normal test command skips it. While Steam is open, the normal command also skips `TheRealSteamLibraryLoadsAndReportsSteamMissing`, which only makes sense without Steam.
 
@@ -41,13 +42,15 @@ This test only runs when you pick it. The normal test command skips it. While St
 2. Copy the whole folder to the second PC (USB stick or cloud drive).
 3. If Windows asks whether to allow the game through the firewall, allow it.
 
-The game tells Steam it is app 480 by itself, so it should not need a `steam_appid.txt` file. If it says Steam could not start, try putting a text file with that name, containing only `480`, next to the game's `.exe`.
+The game tells Steam it is app 480 by itself, so it should not need a `steam_appid.txt` file. If it says Steam could not start, put a text file with that name, containing only `480`, next to the game's `.exe`.
 
-### Turn the overlay on
+### Add the game to Steam and turn the overlay on
 
-The friend list is drawn by the **Steam overlay**. On both PCs: **Steam > Settings > In Game > Enable the Steam Overlay while in-game**.
+The friend list is drawn by the **Steam overlay**, which normally appears only in games started from Steam. So on **both PCs**:
 
-The overlay may not appear in a game started by double-clicking its `.exe`. To check, press **Shift + Tab** in the game. If nothing appears, close the game, add it to Steam (**Games > Add a Non-Steam Game to My Library > Browse**, pick the game's `.exe`) and start it from your Steam library.
+1. **Steam > Settings > In Game > Enable the Steam Overlay while in-game**.
+2. **Games > Add a Non-Steam Game to My Library > Browse**, pick the game's `.exe` and add it.
+3. Start the game from your Steam library. Press **Shift + Tab** to check that the overlay appears.
 
 ### The test
 
@@ -65,11 +68,23 @@ Start Steam on both PCs first, then the game on both PCs. Leave PC B on the star
 | PC A: invite again, PC B: accept | PC B is back in the room |
 | PC A: choose **Leave** | PC B returns to the start screen with "The Host left the game." |
 | Both PCs: press **Play**. PC A invites; PC B accepts while still in its own game | PC B leaves its own game and joins PC A |
-| Close Steam on one PC, start the game, press **Play**, choose **Invite a friend** | A message says Steam is not running and what to do. Playing alone still works |
+| PC A: while hosting, choose **Steam > Exit** | Within about 10 seconds both PCs return to the start screen. PC A says "Steam closed, so the game ended." and PC B says "Lost the connection to the Host." |
+| PC A: with Steam still closed, press **Play**, then choose **Invite a friend** | Playing alone works. A message says Steam is not running and what to do |
+| PC A: choose **Leave**, open Steam again, wait a few seconds, press **Play** and invite; PC B: accept | PC B joins, without either game being restarted |
 
 Best of all, repeat it with the two PCs on **different internet connections** (for example one on a phone hotspot), so the traffic really goes through Steam's relay.
 
-Accepting an invitation while the game is **closed** is not supported: Steam would start Spacewar, not this game. Opening Steam while the game already waits on the start screen is not noticed until you press **Play**.
+Accepting an invitation while the game is **closed** is not supported: Steam would start Spacewar, not this game.
+
+### What to watch
+
+Nobody has seen these with real Steam. Note which happen:
+
+- Does Steam start without a `steam_appid.txt` next to the built game?
+- Is a real invitation ever called "for a different game"? That would mean the lobby's details arrive after the game looks at them.
+- Do the friend list and invitations still work when the game is started as a non-Steam game?
+- Does an invitation sent in the first seconds after opening the game work? Steam's overlay and relay take a moment to get ready.
+- When you choose **Steam > Exit** during a game, does the game stay open? Steam may close a game it started itself.
 
 ### If something goes wrong
 
