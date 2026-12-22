@@ -436,7 +436,6 @@ namespace Lantern.Tests
             // Every spirit is also a friend to tether to. Only the targets added here are wanted.
             seenByGuest.GetComponent<FriendTarget>().enabled = false;
 
-
             guestThread.Aim = Vector2.right;
             yield return Attach(guestThread, guestTether);
             Assert.AreSame(guestCopy, guestTether.Shown);
