@@ -50,9 +50,23 @@ The script waits its turn if another agent is using Unity, then prints a short s
 
 Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.
 
+### Make a playtest build
+
+Close the Editor, then from the repo root:
+
+```powershell
+python tools/build.py        # the zip to give to friends, in game/Builds
+python tools/build.py --dev  # a development build: it has -lantern-play and -lantern-join
+```
+
+- It leaves out Valve's `steam_api64.dll` (see `docs/third-party.md`), so Steam play does not work in these zips.
+- The controls friends read are in `tools/build.py`. Change them there when a binding changes.
+- How to run a session: `docs/playtest.md`.
+
 ### Folders (inside `game/Assets`)
 
 - `Lantern/Runtime`: game code (assembly `Lantern`).
+- `Lantern/Editor`: Editor-only code (assembly `Lantern.Editor`), such as the build script.
 - `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by `GameSession` and the tests) and `LanternSpirit.prefab`.
 - `Lantern/Scenes`, `Lantern/Tests/PlayMode`.
 - `DefaultPrefabObjects.asset`: FishNet's list of spawnable prefabs. FishNet updates it; commit it.
