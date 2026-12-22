@@ -333,7 +333,7 @@ namespace Lantern
 
             if (IsOwner)
             {
-                // Ignored while dashing, paused or fallen, and just after breaking free.
+                // Ignored while dashing, paused or fading to a restart, and just after breaking free.
                 if (!CanBePulled || controlsOff || movement.IsDashing || Time.time < ownFreeAt - NetworkSlack)
                     return;
 
