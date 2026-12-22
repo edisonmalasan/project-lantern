@@ -16,7 +16,6 @@ namespace Lantern.Tests
         {
             yield return Connect();
             yield return SpawnDummy(BesideGuest, Keep);
-
             float step = Time.fixedDeltaTime;
 
             guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right);
@@ -24,15 +23,23 @@ namespace Lantern.Tests
             var feedback = guest.GetComponent<HitFeedback>();
             Assert.IsTrue(feedback.IsPaused, "The attacker's view holds at once.");
             Assert.AreEqual(1, feedback.SoundsPlayed);
+            Assert.IsTrue(IsHidden(guest) && IsHidden(dummyOnGuest), "Still copies stand in for attacker and target.");
+            Assert.IsFalse(IsHidden(host) || IsHidden(hostOnGuest), "The other player is not held.");
+            Assert.IsFalse(IsHidden(guestOnHost) || IsHidden(dummy), "Nothing on the Host's screen is held.");
             Assert.AreEqual(1f, Time.timeScale, "Game time must not stop.");
             Assert.AreEqual(step, Time.fixedDeltaTime, "Physics steps must not change.");
-            Assert.IsFalse(IsPaused(host), "The other player's view is untouched.");
-            Assert.IsFalse(IsPaused(guestOnHost), "The Host's screen is untouched by the Guest's hit.");
+
+            // The Lantern Spirit itself can move on under the held picture.
+            Place(guest, GuestStart + new Vector2(-2f, 0f));
+            Assert.IsTrue(HeldPictures().Any(picture => Vector2.Distance(picture.position, GuestStart) < 0.05f),
+                "The held picture stays where the hit happened.");
 
             uint tick = rig.Guest.TimeManager.LocalTick;
             yield return new WaitForSeconds(0.2f);
             Assert.Greater(rig.Guest.TimeManager.LocalTick, tick);
             Assert.IsFalse(feedback.IsPaused, "The pause is short.");
+            Assert.IsFalse(IsHidden(guest) || IsHidden(dummyOnGuest));
+            Assert.IsEmpty(HeldPictures());
         }
 
         [Test]
@@ -85,6 +92,8 @@ namespace Lantern.Tests
 
             // The attack still in the air hurts the Host, who can still hit back.
             yield return HostGuestRig.WaitUntil(() => host.Health == 4, "the Host to be hit");
+            yield return new WaitForSeconds(0.3f);
+            Place(host, new Vector2(-1.3f, 0f));
             int before = dummy.GetComponent<Damageable>().Health;
             Assert.IsTrue(host.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
             yield return HostGuestRig.WaitUntil(
@@ -111,8 +120,12 @@ namespace Lantern.Tests
             Assert.AreEqual(5, guestOnHost.Health);
         }
 
-        private static bool IsPaused(LanternVitals spirit) =>
-            spirit.TryGetComponent(out HitFeedback feedback) && feedback.IsPaused;
+        private static bool IsHidden(Component thing) => thing.GetComponent<SpriteRenderer>().forceRenderingOff;
+
+        private static Transform[] HeldPictures() => Object.FindObjectsByType<SpriteRenderer>()
+            .Where(picture => picture.name == "Held picture")
+            .Select(picture => picture.transform)
+            .ToArray();
 
         private void Keep(TrainingDummy onHost, TrainingDummy onGuest)
         {

@@ -147,16 +147,18 @@ namespace Lantern.Tests
         public IEnumerator OnlyADownHitAsksForABounce()
         {
             yield return Connect();
-            yield return SpawnDummy(GuestStart + new Vector2(0f, -1.3f), Keep);
+            var up = new Vector2(GuestStart.x, 1.7f);
+            yield return SpawnDummy(up, Keep);
             float bounce = 0f;
             Blade(guest).Bounced += speed => bounce = speed;
 
+            Place(guest, up + new Vector2(0f, 1.3f));
             Blade(guest).Swing(SwingDirection.Down);
-            Assert.AreEqual(10f, bounce, "A down hit should bounce at once.");
+            Assert.AreEqual(CombatSettings.Current.downHitBounceSpeed, bounce, "A down hit should bounce at once.");
 
             bounce = 0f;
-            Place(guest, GuestStart + new Vector2(-1.3f, -1.3f));
             yield return new WaitForSeconds(0.4f);
+            Place(guest, up + new Vector2(-1.3f, 0f));
             Assert.IsTrue(Blade(guest).Swing(SwingDirection.Right));
             yield return HostGuestRig.WaitUntil(() => Health(dummy) == 8, "the sideways hit");
             Assert.AreEqual(0f, bounce);
@@ -169,6 +171,8 @@ namespace Lantern.Tests
             Assert.AreEqual(SwingDirection.Down, LanternBlade.DirectionFor(new Vector2(0f, -1f), true, false));
             Assert.AreEqual(SwingDirection.Left, LanternBlade.DirectionFor(new Vector2(0f, -1f), false, true));
             Assert.AreEqual(SwingDirection.Right, LanternBlade.DirectionFor(new Vector2(1f, 0.3f), false, true));
+            // W and D together on a keyboard reads about 0.7 each way.
+            Assert.AreEqual(SwingDirection.Up, LanternBlade.DirectionFor(new Vector2(0.7f, 0.7f), true, true));
             Assert.AreEqual(SwingDirection.Left, LanternBlade.DirectionFor(Vector2.zero, false, false));
         }
 
