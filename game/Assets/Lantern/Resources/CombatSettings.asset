@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6de792ea7e3e0a242a5508b5558ad2b0, type: 3}
+  m_Name: CombatSettings
+  m_EditorClassIdentifier: Lantern::Lantern.CombatSettings
+  maxHealth: 5
+  protectedSeconds: 1
+  protectedGraceSeconds: 0.1
+  knockbackSpeed: 6
+  knockbackUpSpeed: 4
+  maxLight: 9
+  lightPerHit: 1
+  healCost: 3
+  healSeconds: 0.8
+  healAmount: 1
+  bladeDamage: 1
+  swingsPerSecond: 3
+  swingActiveSeconds: 0.1
+  bladeReach: 1.6
+  bladeWidth: 1
+  downHitBounceSpeed: 10
+  hostHitDistance: 4
+  flashSeconds: 0.1
+  hitPauseSeconds: 0.05
+  hitSoundSeconds: 0.09
+  hitSoundPitch: 320
+  hitSoundVolume: 0.5
+  dummyHealth: 10
+  dummyResetSeconds: 3
+  dummyAttackDamage: 1
+  dummyWarningSeconds: 1
+  dummyStrikeSeconds: 0.25
+  dummyRestSeconds: 2.5
+  dummyStrikeSize: {x: 5, y: 1.2}
+  dummyRecoverSeconds: 3
