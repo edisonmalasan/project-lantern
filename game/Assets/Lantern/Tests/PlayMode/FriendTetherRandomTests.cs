@@ -178,7 +178,9 @@ namespace Lantern.Tests
                 }
 
                 TetherLink shared = onHost.Shared;
-                disagreed = tether.IsAttached == shared.Attached ? 0 : disagreed + 1;
+                bool agreed = tether.IsAttached == shared.Attached &&
+                    (!tether.IsAttached || tether.AttachmentId == shared.Id);
+                disagreed = agreed ? 0 : disagreed + 1;
                 measured.Disagreement = Mathf.Max(measured.Disagreement, disagreed);
 
                 pulled = tether.IsPulled ? pulled + 1 : 0;

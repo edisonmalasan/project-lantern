@@ -171,7 +171,8 @@ namespace Lantern.Tests
             // The ground goes from under the friend as the holder taps.
             if (perch != null)
                 Object.Destroy(perch);
-            int tappedAt = now;
+            // The button was let go one step ago. Game time, as a frame below runs steps that are not counted.
+            float tappedAt = Time.fixedTime - Time.fixedDeltaTime;
             Assert.IsFalse(holderTether.IsAttached);
             yield return null;
             Assert.IsTrue(holderTether.Line.enabled, "the holder sees the thread fly out at once");
@@ -184,9 +185,75 @@ namespace Lantern.Tests
             }
             yield return Until(() => friend.IsGrounded && Mathf.Abs(friend.Position.y - (top + 0.4f)) < 0.05f &&
                 friend.Position.x > -0.4f, $"the friend to land on the ledge (at {friend.Position})", 60);
-            Debug.Log($"Pulled onto the ledge, {ledge}: {(now - tappedAt) * Time.fixedDeltaTime:F2} s after the tap.");
+            float taken = Time.fixedTime - tappedAt;
+            Debug.Log($"Pulled onto the ledge, {ledge}: {taken:F2} s after the tap.");
+            Assert.LessOrEqual(taken, 1.2f, "from the tap to standing on the ledge");
             Assert.AreEqual(1, friendTether.PullsStarted, "one pull");
             Assert.Less(Vector2.Distance(holder.Position, onLedge), 0.1f, "the holder stayed");
+        }
+
+        [UnityTest]
+        public IEnumerator APullCancelsAHealAndNoneStartsUntilItIsOver()
+        {
+            yield return Play(hostHolds: true, friendX: 5f);
+            var healer = friend.GetComponent<LanternVitals>();
+            var healerOnHost = friendOnHost.GetComponent<LanternVitals>();
+            CombatSettings combat = CombatSettings.Current;
+            healerOnHost.AddLight(combat.healCost);
+            Assert.IsTrue(healerOnHost.Hurt(1));
+            int hurt = combat.maxHealth - 1;
+            yield return Until(() => healer.Health == hurt && healer.Light == combat.healCost, "something to heal");
+
+            // Far enough into the heal that it would be done before the pull is.
+            int healSteps = Mathf.RoundToInt(combat.healSeconds / Time.fixedDeltaTime);
+            friendInput.HealHeld = true;
+            yield return Steps(healSteps / 2);
+            Assert.IsTrue(healer.ShouldStandStill, "healing");
+
+            yield return Tap();
+            yield return Until(() => friendTether.IsPulled, "the pull", 30);
+            yield return Steps(1);
+            Assert.IsFalse(healer.ShouldStandStill, "the pull cancels the heal");
+
+            // Pressing Heal again in flight starts nothing either.
+            friendInput.HealHeld = false;
+            yield return Steps(2);
+            friendInput.HealHeld = true;
+            yield return Steps(2);
+            Assert.IsTrue(friendTether.IsPulled, "still in flight");
+            Assert.IsFalse(healer.ShouldStandStill, "no heal starts during a pull");
+
+            yield return Until(() => !friendTether.IsPulled, "the pull to end", 40);
+            yield return Steps(2);
+            Assert.IsTrue(healer.ShouldStandStill, "Heal is still held, so a new one starts");
+            Assert.AreEqual(hurt, healerOnHost.Health, "the Host gave health for the cancelled heal");
+            Assert.AreEqual(combat.healCost, healerOnHost.Light, "the Host took Light for the cancelled heal");
+
+            // The new one counts from zero.
+            yield return Steps(healSteps - 10);
+            Assert.AreEqual(hurt, healerOnHost.Health, "the new heal finished early");
+            yield return Until(() => healerOnHost.Health == combat.maxHealth, "the new heal to finish", 30);
+            Assert.AreEqual(0, healerOnHost.Light);
+        }
+
+        [UnityTest]
+        public IEnumerator AHoldTheHostEndsIsNoTap([Values(false, true)] bool hostHolds)
+        {
+            yield return Play(hostHolds);
+            // Long enough that the Host's ending arrives while letting go would still count as a tap.
+            Change(tuned => tuned.tapTime = 1f);
+            yield return Hold();
+            yield return Until(() => holderOnHost.Shared.Attached, "the Host to hear of it", 20);
+
+            friendOnHost.EndTethers();
+            yield return Until(() => !holderTether.IsAttached, "the holder to be let go", TooSoon);
+            holderThread.LetGo();
+            yield return Steps(1);
+            yield return null;
+
+            Assert.IsFalse(holderTether.Line.enabled, "a thread flies out as for a tap");
+            yield return Steps(30);
+            Assert.AreEqual(0, friendTether.PullsStarted, "pulled");
         }
 
         [UnityTest]
