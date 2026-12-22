@@ -295,14 +295,12 @@ namespace Lantern.Tests
                 holderThread.Off = false;
                 yield return Until(NothingShown, $"both screens to show nothing after {when}", ended + tooSoon - now);
                 Assert.IsFalse(friendTether.IsPulled, when);
-                yield return Steps(Mathf.Max(0, ended + 10 - now));
-                Put(holder, new Vector2(0f, RestingY));
-                Put(friend, new Vector2(4f, RestingY));
                 yield return Steps(Mathf.Max(0, ended + tooSoon - now));
 
                 // Even a holder's PC that forgot to wait is refused by the Host. A Guest's request takes about
                 // 0.1 s to get there, so it is sent that much sooner.
                 friendOnHolder.ForgetWaitsHere();
+                StandBesideFriend();
                 AimAtFriend();
                 holderThread.Press();
                 yield return Steps(2);
@@ -321,11 +319,19 @@ namespace Lantern.Tests
                 holderThread.LetGo();
 
                 yield return Steps(Mathf.Max(0, ended + LongEnough - now));
+                StandBesideFriend();
                 yield return Hold();
                 yield return Steps(20);
                 Assert.IsTrue(holderTether.IsAttached, $"refused 1 s after {when}");
             }
         }
+
+        /// <summary>
+        /// Moves the holder within reach of where they see the friend now. Moving the holder is instant for
+        /// them; a friend put back would still be seen far off.
+        /// </summary>
+        private void StandBesideFriend() =>
+            holder.Teleport(new Vector2(friendOnHolder.transform.position.x - 4f, RestingY));
 
         [UnityTest]
         public IEnumerator AHolderDoesNotOfferAFriendWhoMustStillBeFree([Values(false, true)] bool hostHolds)
