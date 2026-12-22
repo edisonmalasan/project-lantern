@@ -21,6 +21,9 @@ namespace Lantern
         {
             if (!other.TryGetComponent(out LanternSpirit spirit) || !spirit.IsOwner)
                 return;
+            // A Ghost does not fall: it may float down here, and floats out again by itself.
+            if (spirit.TryGetComponent(out LanternGhost ghost) && ghost.IsGhost)
+                return;
 
             LanternMovement movement = spirit.Movement;
             Vector2 stood = movement.LastGroundedPosition;

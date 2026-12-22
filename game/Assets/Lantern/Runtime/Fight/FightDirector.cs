@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using FishNet.Managing;
+using UnityEngine;
+
+namespace Lantern
+{
+    /// <summary>
+    /// The Host's rules for falling: who is a Ghost, when a Ghost is revived, and when everyone is down and the
+    /// fight starts again. Anything in a fight gets it with FightDirector.For(NetworkManager) and listens.
+    /// It only does something on the Host, and sits on the game's network object.
+    /// </summary>
+    public sealed class FightDirector : MonoBehaviour
+    {
+        private readonly List<LanternGhost> players = new();
+        private NetworkManager network;
+        private float restartAt;
+
+        /// <summary>Host only: everyone has just been put back. Put the fight back too.</summary>
+        public event Action Restarted;
+
+        /// <summary>Host only: a Ghost shoved from this point, reaching this far. Move or loosen what is in reach.</summary>
+        public event Action<Vector2, float> Shoved;
+
+        /// <summary>Host only: the screens are fading and everyone is about to be put back.</summary>
+        public bool IsRestarting { get; private set; }
+
+        private static FallSettings Settings => FallSettings.Current;
+
+        public static FightDirector For(NetworkManager network) =>
+            network.TryGetComponent(out FightDirector director)
+                ? director
+                : network.gameObject.AddComponent<FightDirector>();
+
+        private void Awake() => network = GetComponent<NetworkManager>();
+
+        /// <summary>Host only: fade out, put everyone back and start the fight again.</summary>
+        public void RequestRestart()
+        {
+            if (IsRestarting || !network.IsServerStarted)
+                return;
+
+            IsRestarting = true;
+            // Real time, so that nothing which slows or stops the game can leave the screens black.
+            restartAt = Time.unscaledTime + Settings.fadeOutSeconds + Settings.blackSeconds;
+            foreach (LanternGhost player in players)
+                player.FadeOut();
+        }
+
+        internal void Add(LanternGhost player) => players.Add(player);
+
+        internal void Remove(LanternGhost player) => players.Remove(player);
+
+        internal void Shove(Vector2 from) => Shoved?.Invoke(from, Settings.shoveRadius);
+
+        /// <summary>A hit starts again any revive this player was giving.</summary>
+        internal void PlayerWasHit(LanternGhost hit)
+        {
+            foreach (LanternGhost ghost in players)
+            {
+                if (ghost.IsGhost && IsClose(hit, ghost))
+                    ghost.SetReviveProgress(0f);
+            }
+        }
+
+        private void Update()
+        {
+            if (!network.IsServerStarted)
+            {
+                IsRestarting = false;
+                return;
+            }
+
+            if (IsRestarting)
+            {
+                if (Time.unscaledTime >= restartAt)
+                    Restart();
+                return;
+            }
+
+            // Looked at every frame, so it also covers the last standing player leaving.
+            if (players.Count > 0 && players.All(player => player.IsDown))
+            {
+                RequestRestart();
+                return;
+            }
+
+            foreach (LanternGhost player in players)
+            {
+                player.SetGhost(player.IsDown);
+                if (player.IsGhost)
+                    Revive(player);
+                else
+                    player.SetReviveProgress(0f);
+            }
+        }
+
+        private void Revive(LanternGhost ghost)
+        {
+            float seconds = float.MaxValue;
+            foreach (LanternGhost friend in players)
+            {
+                if (!friend.IsDown && IsClose(friend, ghost))
+                    seconds = Mathf.Min(seconds, ReviveSeconds(ghost, friend));
+            }
+
+            if (seconds == float.MaxValue)
+            {
+                ghost.SetReviveProgress(0f);
+                return;
+            }
+
+            // A share of the whole, so a change of speed part of the way keeps what is already done.
+            float done = ghost.ReviveProgress + Time.unscaledDeltaTime / seconds;
+            if (done < 1f)
+            {
+                ghost.SetReviveProgress(done);
+                return;
+            }
+
+            ghost.Vitals.Revive(Settings.reviveHealth, Settings.safeSecondsAfterRevive);
+            ghost.SetGhost(false);
+            ghost.SetReviveProgress(0f);
+        }
+
+        /// <summary>
+        /// The one place the time of a revive is decided. The Tether will give the shorter time here while the
+        /// friend is tethered to the Ghost.
+        /// </summary>
+        private static float ReviveSeconds(LanternGhost ghost, LanternGhost friend) => Settings.reviveSeconds;
+
+        private static bool IsClose(LanternGhost one, LanternGhost other) =>
+            Vector2.Distance(one.transform.position, other.transform.position) <= Settings.reviveDistance;
+
+        private void Restart()
+        {
+            IsRestarting = false;
+            foreach (LanternGhost player in players)
+            {
+                player.Vitals.StartAgain();
+                player.SetGhost(false);
+                player.SetReviveProgress(0f);
+                player.ReturnToStart();
+            }
+            Restarted?.Invoke();
+        }
+    }
+}
