@@ -154,6 +154,7 @@ namespace Lantern
             clapper.Hurt += OnClapperHurt;
             director = FightDirector.For(NetworkManager);
             director.Restarted += OnRestarted;
+            director.Shoved += OnShoved;
             snare.SetShielded(true);
             ResetFight();
         }
@@ -164,6 +165,7 @@ namespace Lantern
             clapper.Broken -= OnClapperBroken;
             clapper.Hurt -= OnClapperHurt;
             director.Restarted -= OnRestarted;
+            director.Shoved -= OnShoved;
             StopWatchingSnared();
             queued.Clear();
         }
@@ -698,6 +700,31 @@ namespace Lantern
         {
             if (Phase == BellPhase.Fighting || Phase == BellPhase.Breaking)
                 StartFight();
+        }
+
+        /// <summary>
+        /// Host only: a Ghost shoved from here. Takes away the rings or waves in reach, on every PC. A Guest's
+        /// shove arrives a little late, so what has only just passed counts too.
+        /// </summary>
+        private void OnShoved(Vector2 from, float reach)
+        {
+            if (Phase != BellPhase.Fighting || !IsRunning)
+                return;
+
+            Vector2 place = from - (Vector2)transform.position;
+            float now = PatternTime;
+            foreach (int part in pattern.Within(place, reach, now - Settings.hostGraceSeconds, now).ToList())
+            {
+                pattern.Remove(part);
+                ShoveAway(pattern.Order.Number, part);
+            }
+        }
+
+        [ObserversRpc(ExcludeServer = true)]
+        private void ShoveAway(int attack, int part)
+        {
+            if (pattern != null && pattern.Order.Number == attack)
+                pattern.Remove(part);
         }
 
         private void OnPhaseChanged(BellPhase previous, BellPhase next, bool asServer)

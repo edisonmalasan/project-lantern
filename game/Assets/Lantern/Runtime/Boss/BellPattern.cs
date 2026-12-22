@@ -62,6 +62,20 @@ namespace Lantern
             _ => new TollPattern(order, settings)
         };
 
+        /// <summary>
+        /// The parts of this attack that a Ghost's shove from that place would take away: rings or waves that
+        /// were within reach of it at any moment from since until now.
+        /// </summary>
+        public virtual IEnumerable<int> Within(Vector2 place, float reach, float since, float now)
+        {
+            yield break;
+        }
+
+        /// <summary>Takes a ring or wave out of the attack: it is no longer drawn and hurts nobody.</summary>
+        public virtual void Remove(int part)
+        {
+        }
+
         /// <summary>Where the middle of the bell's lower edge is.</summary>
         public abstract Vector2 Rim(float time);
 
@@ -94,6 +108,7 @@ namespace Lantern
     {
         private const float ImpactSeconds = 0.05f;
 
+        private readonly bool[] shovedAway = new bool[2];
         private float stuckUntil;
 
         public SlamPattern(BellOrder order, BellSettings settings) : base(order, settings)
@@ -146,14 +161,36 @@ namespace Lantern
             if (time < Lands)
                 yield break;
 
-            float reach = settings.bellSize.x / 2f + settings.waveSpeed * (time - Lands);
-            for (int side = -1; side <= 1; side += 2)
+            for (int side = 0; side < 2; side++)
             {
-                float x = Order.ToX + side * reach;
-                if (Mathf.Abs(x) < settings.arenaHalfWidth)
+                float x = WaveX(side, time);
+                if (!shovedAway[side] && Mathf.Abs(x) < settings.arenaHalfWidth)
                     yield return new Bounds(new Vector3(x, settings.waveSize.y / 2f), settings.waveSize);
             }
         }
+
+        private float WaveX(int side, float time) => Order.ToX
+            + (side * 2 - 1) * (settings.bellSize.x / 2f + settings.waveSpeed * (time - Lands));
+
+        public override IEnumerable<int> Within(Vector2 place, float reach, float since, float now)
+        {
+            if (now < Lands)
+                yield break;
+
+            for (int side = 0; side < 2; side++)
+            {
+                // The stretch of floor the wave has crossed since then.
+                float from = WaveX(side, Mathf.Max(since, Lands)), to = WaveX(side, now);
+                if (shovedAway[side] || Mathf.Abs(from) >= settings.arenaHalfWidth)
+                    continue;
+
+                float nearest = Mathf.Clamp(place.x, Mathf.Min(from, to), Mathf.Max(from, to));
+                if (Vector2.Distance(place, new Vector2(nearest, settings.waveSize.y / 2f)) <= reach)
+                    yield return side;
+            }
+        }
+
+        public override void Remove(int part) => shovedAway[part] = true;
 
         public override bool Touches(float time, Bounds body, bool dashing)
         {
@@ -247,11 +284,12 @@ namespace Lantern
     /// <summary>Slides to the middle, glows, and sends out rings, each with a gap.</summary>
     public sealed class TollPattern : BellPattern
     {
-        private readonly bool[] dashedThrough;
+        private readonly bool[] dashedThrough, shovedAway;
 
         public TollPattern(BellOrder order, BellSettings settings) : base(order, settings)
         {
             dashedThrough = new bool[order.Gaps.Length];
+            shovedAway = new bool[order.Gaps.Length];
             Warning = settings.tollWarningSeconds;
             Length = Warning + (Count - 1) * settings.ringSpacingSeconds + settings.ringReach / settings.ringSpeed;
         }
@@ -268,8 +306,22 @@ namespace Lantern
         public float Radius(int ring, float time)
         {
             float radius = settings.ringSpeed * (time - Warning - ring * settings.ringSpacingSeconds);
-            return radius <= settings.ringReach ? radius : -1f;
+            return radius <= settings.ringReach && !shovedAway[ring] ? radius : -1f;
         }
+
+        public override IEnumerable<int> Within(Vector2 place, float reach, float since, float now)
+        {
+            float distance = Vector2.Distance(place, Centre);
+            for (int ring = 0; ring < Count; ring++)
+            {
+                float radius = Radius(ring, now);
+                if (radius >= 0f && distance <= radius + reach
+                    && distance >= Mathf.Max(0f, Radius(ring, since)) - reach)
+                    yield return ring;
+            }
+        }
+
+        public override void Remove(int part) => shovedAway[part] = true;
 
         /// <summary>Whether a direction from the middle, in degrees, is inside a ring's gap.</summary>
         public bool InGap(int ring, float degrees) =>
