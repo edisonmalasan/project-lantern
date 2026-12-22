@@ -42,16 +42,18 @@ namespace Lantern
         private readonly SyncVar<bool> clapperBroken = new();
         private readonly SyncVar<bool> weakPointOpen = new();
         private readonly SyncVar<float> restX = new();
+        private readonly SyncVar<int> fullHealth = new();
 
         private readonly BellChooser chooser = new();
         private BellHealth health;
+        private FightDirector director;
 
         // Host only.
         private readonly Queue<BellPhase> queued = new();
         private bool applying;
         private int lastAttack, cancelledUpTo, lastDamage, damageBeforeThat;
         private float nextAttackAt, breakEndsAt;
-        private float opensAt, shutsAt, heldUntil, lastOpenAt;
+        private float opensAt, shutsAt, heldUntil, lastOpenAt, defeatResetAt;
         private LanternVitals holder;
 
         // Every PC: the attack being played.
@@ -69,6 +71,8 @@ namespace Lantern
 
         public BellPhase Phase => phase.Value;
         public int Health => health.Health;
+        /// <summary>The health this fight began with, which depends on how many were playing.</summary>
+        public int FullHealth => fullHealth.Value;
         public Damageable Clapper => clapper;
         public bool IsClapperBroken => clapperBroken.Value;
 
@@ -114,6 +118,9 @@ namespace Lantern
         {
             health.Broken += OnBeaten;
             clapper.Broken += OnClapperBroken;
+            clapper.Hurt += OnClapperHurt;
+            director = FightDirector.For(NetworkManager);
+            director.Restarted += OnRestarted;
             ResetFight();
         }
 
@@ -121,6 +128,8 @@ namespace Lantern
         {
             health.Broken -= OnBeaten;
             clapper.Broken -= OnClapperBroken;
+            clapper.Hurt -= OnClapperHurt;
+            director.Restarted -= OnRestarted;
             queued.Clear();
         }
 
@@ -257,6 +266,9 @@ namespace Lantern
                 queued.Enqueue(BellPhase.Fighting);
             else if (Phase == BellPhase.Fighting && Time.time >= nextAttackAt && queued.Count == 0)
                 ChooseAttack();
+            // A beaten Bell hangs again after a while, for another go.
+            else if (Phase == BellPhase.Defeated && Time.time >= defeatResetAt && queued.Count == 0)
+                queued.Enqueue(BellPhase.Waiting);
 
             ApplyQueued();
             UpdateWeakPoint();
@@ -307,6 +319,7 @@ namespace Lantern
                     cancelledUpTo = lastAttack;
                     heldUntil = 0f;
                     CancelAttack(rim.x);
+                    defeatResetAt = Time.time + Settings.defeatResetSeconds;
                     break;
             }
             phase.Value = next;
@@ -323,7 +336,8 @@ namespace Lantern
 
             bool alone = Players().Count() < 2;
             clapperBroken.Value = false;
-            health.ResetHealth(alone ? Settings.soloHealth : Settings.pairHealth);
+            fullHealth.Value = alone ? Settings.soloHealth : Settings.pairHealth;
+            health.ResetHealth(fullHealth.Value);
             clapper.ResetHealth(alone ? Settings.soloClapperHealth : Settings.pairClapperHealth);
             CancelAttack(0f);
         }
@@ -340,7 +354,8 @@ namespace Lantern
             bool shellHard = IsClapperBroken && Settings.shellArmouredAfterClapper
                 && Time.time >= lastOpenAt + Settings.hostGraceSeconds;
             health.SetShielded(!fighting || shellHard);
-            clapper.SetShielded(!fighting);
+            // Hitting the Clapper of a waiting Bell is how the fight is started.
+            clapper.SetShielded(!fighting && Phase != BellPhase.Waiting);
         }
 
         private IEnumerable<LanternVitals> Players() => ServerManager.Objects.Spawned.Values
@@ -467,14 +482,35 @@ namespace Lantern
                 slam.HoldDownUntil(until);
         }
 
-        // These two happen in the middle of a hit, so they only ask for the change.
+        // These three happen in the middle of a hit, so they only ask for the change.
+        private void OnClapperHurt(int damage, LanternBlade attacker)
+        {
+            if (Phase != BellPhase.Waiting || queued.Count > 0)
+                return;
+
+            // The first puts the Clapper's health back, counting who is playing now.
+            queued.Enqueue(BellPhase.Waiting);
+            queued.Enqueue(BellPhase.Fighting);
+        }
+
         private void OnClapperBroken()
         {
+            // A waiting Bell's Clapper does not break: that hit starts the fight instead.
+            if (Phase == BellPhase.Waiting)
+                return;
+
             clapperBroken.Value = true;
             queued.Enqueue(BellPhase.Breaking);
         }
 
         private void OnBeaten() => queued.Enqueue(BellPhase.Defeated);
+
+        /// <summary>Host only: everyone was down and has been put back, so the fight begins again.</summary>
+        private void OnRestarted()
+        {
+            if (Phase == BellPhase.Fighting || Phase == BellPhase.Breaking)
+                StartFight();
+        }
 
         private void OnPhaseChanged(BellPhase previous, BellPhase next, bool asServer)
         {

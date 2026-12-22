@@ -23,6 +23,9 @@ namespace Lantern
         [Tooltip("The Clapper's own health when two or more players are in the fight.")]
         [Min(1)] public int pairClapperHealth = 20;
 
+        [Tooltip("Seconds after the boss is beaten until it hangs again, ready for another fight.")]
+        [Min(0)] public float defeatResetSeconds = 8f;
+
         [Header("Pace")]
         [Tooltip("Seconds between the start of the fight and the first attack.")]
         [Min(0)] public float firstAttackSeconds = 1.5f;

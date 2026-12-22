@@ -46,6 +46,14 @@ namespace Lantern
             }
         }
 
+        /// <summary>What the screen says while the Bell waits, or nothing.</summary>
+        public string Hint => boss.IsSpawned && boss.Phase == BellPhase.Waiting ? UiText.HitTheClapper : "";
+
+        /// <summary>How full the boss's health bar is, from 0 to 1, or less than 0 while there is no bar.</summary>
+        public float HealthShare => boss.IsSpawned && boss.Phase != BellPhase.Waiting && boss.FullHealth > 0
+            ? (float)boss.Health / boss.FullHealth
+            : -1f;
+
         private static BellSettings Settings => BellSettings.Current;
 
         private void Awake()
@@ -82,6 +90,27 @@ namespace Lantern
             DrawShadow(pattern, warning, grown);
             DrawWaves(pattern, time);
             DrawRings(pattern, time);
+        }
+
+        /// <summary>The boss's health bar, or how to begin, at the top of the screen.</summary>
+        private void OnGUI()
+        {
+            // Sized for a 720-line screen and scaled with the window, like the players' own display.
+            float scale = Screen.height / 720f;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+            float middle = Screen.width / scale / 2f;
+
+            float share = HealthShare;
+            if (share >= 0f)
+            {
+                GUI.color = new Color(0f, 0f, 0f, 0.6f);
+                GUI.DrawTexture(new Rect(middle - 182f, 16f, 364f, 18f), Texture2D.whiteTexture);
+                GUI.color = SlamColour;
+                GUI.DrawTexture(new Rect(middle - 180f, 18f, 360f * share, 14f), Texture2D.whiteTexture);
+            }
+            GUI.color = Color.white;
+            if (Hint.Length > 0)
+                GUI.Box(new Rect(middle - 150f, 14f, 300f, 26f), Hint);
         }
 
         private void Colour(BellPattern pattern)

@@ -16,6 +16,7 @@ MonoBehaviour:
   pairHealth: 80
   soloClapperHealth: 15
   pairClapperHealth: 20
+  defeatResetSeconds: 8
   firstAttackSeconds: 1.5
   restSeconds: 1
   announceSeconds: 0.25

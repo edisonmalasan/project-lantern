@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 
 namespace Lantern.Tests
 {
-    /// <summary>The real game scene and pretend devices: the attack and heal buttons and the room's dummy.</summary>
+    /// <summary>The real game scene and pretend devices: the attack and heal buttons and the boss's room.</summary>
     public sealed class CombatRoomTests
     {
         private static int emptyScenes;
@@ -44,6 +44,9 @@ namespace Lantern.Tests
         {
             if (sessions.Count > 0)
                 yield return EndSessions();
+            // FishNet may keep despawned objects for reuse.
+            foreach (BellBoss leftover in Object.FindObjectsByType<BellBoss>(FindObjectsInactive.Include))
+                Object.Destroy(leftover.gameObject);
             InputSystem.RemoveDevice(keyboard);
             InputSystem.RemoveDevice(mouse);
             InputSystem.RemoveDevice(gamepad);
@@ -88,7 +91,7 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheRoomHasOneDummyForBothPlayersAndPausedButtonsDoNothing()
+        public IEnumerator TheRoomIsTheArenaWithOneBellForBothPlayersAndPausedButtonsDoNothing()
         {
             using var socket = new UdpClient(new IPEndPoint(IPAddress.Loopback, 0));
             var port = (ushort)((IPEndPoint)socket.Client.LocalEndPoint).Port;
@@ -96,22 +99,25 @@ namespace Lantern.Tests
 
             GameSession host = NewSession(changesScenes: true, port);
             yield return SceneManager.LoadSceneAsync(GameSession.GameScene);
-            yield return Until(() => Own(host) != null && Object.FindAnyObjectByType<TrainingDummy>() != null,
-                "the Host's Lantern Spirit and the dummy");
-            var dummy = Object.FindAnyObjectByType<TrainingDummy>();
+            yield return Until(() => Own(host) != null && Object.FindAnyObjectByType<BellBoss>() != null,
+                "the Host's Lantern Spirit and the Bell");
             CombatSettings settings = CombatSettings.Current;
-            Assert.AreEqual(settings.roomDummyPosition, (Vector2)dummy.transform.position);
-            Assert.IsTrue(dummy.Attacks);
+            var arena = Object.FindAnyObjectByType<BossArena>();
+            Assert.AreEqual(new Vector3(0f, -1f), arena.transform.position);
+            Assert.IsTrue(arena.TryGetComponent(out RoomBounds room), "The camera has a room to stay in.");
+            Assert.AreEqual(Rect.MinMaxRect(-15f, -2f, 15f, 12f), room.Area);
+            CollectionAssert.AreEquivalent(new[] { 1, 2, 3 },
+                arena.GetComponentsInChildren<TetherTarget>().Select(hook => hook.Number).ToArray(), "three hooks");
+            Assert.IsNull(Object.FindAnyObjectByType<TrainingDummy>(), "The practice room is gone.");
             yield return Until(() => Own(host).GetComponent<LanternMovement>().IsGrounded, "the Host to stand");
-            Assert.Greater(
-                Mathf.Abs(dummy.transform.position.x - Own(host).transform.position.x),
-                settings.dummyStrikeSize.x, "The dummy's attack must not reach the start area.");
+            Assert.AreEqual(-0.6f, Own(host).transform.position.y, 0.1f, "on the arena's floor");
 
             GameSession guest = NewSession(changesScenes: false, port);
             guest.Join("127.0.0.1");
             yield return Until(() => guest.State == SessionState.Playing && Sees(guest) == 1, "the Guest to see it");
-            Assert.AreEqual(1, Object.FindObjectsByType<TrainingDummy>()
-                .Count(found => found.NetworkManager == host.Network), "one dummy on the Host");
+            BellBoss[] bells = Object.FindObjectsByType<BellBoss>();
+            Assert.AreEqual(1, bells.Count(found => found.NetworkManager == host.Network), "one Bell on the Host");
+            Assert.AreEqual(BellPhase.Waiting, bells[0].Phase);
 
             LanternBlade blade = Own(host).GetComponent<LanternBlade>();
             // Hurt and with Light, so that holding Heal would heal if it were let through.
@@ -191,7 +197,7 @@ namespace Lantern.Tests
             : null;
 
         private static int Sees(GameSession session) => session.Network.ClientManager.Objects.Spawned.Values
-            .Count(spawned => spawned.GetComponent<TrainingDummy>() != null);
+            .Count(spawned => spawned.GetComponent<BellBoss>() != null);
 
         private static IEnumerator Until(System.Func<bool> condition, string what) =>
             HostGuestRig.WaitUntil(condition, what);

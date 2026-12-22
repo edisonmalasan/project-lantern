@@ -1,0 +1,95 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Lantern.Tests
+{
+    /// <summary>How a fight begins, begins again after everyone falls, and is over, on a slow connection.</summary>
+    public sealed class BellArenaTests : BellTestBase
+    {
+        [UnityTest]
+        public IEnumerator JumpingUpAndHittingTheClapperStartsTheFightOnBothScreens([Values] bool hostHits)
+        {
+            yield return EnterArena(badConnection: true);
+            var look = bellOnGuest.GetComponent<BellLook>();
+            Assert.AreEqual(BellPhase.Waiting, bellOnGuest.Phase);
+            Assert.AreEqual(UiText.HitTheClapper, look.Hint);
+            Assert.Less(look.HealthShare, 0f, "No health bar before the fight.");
+            Assert.IsFalse(bell.GetComponent<Damageable>().CanBeHurt, "Only the Clapper can be hit.");
+            LanternVitals hitter = hostHits ? host : guest;
+            ScriptedInput input = hostHits ? hostInput : guestInput;
+            Place(hitter, Vector2.zero);
+            yield return HostGuestRig.WaitUntil(() => Movement(hitter).IsGrounded, "the hitter to stand");
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(BellPhase.Waiting, bell.Phase);
+
+            input.Vertical = 1f;
+            input.PressJump();
+            yield return new WaitForSeconds(0.3f);
+            input.PressAttack();
+
+            yield return HostGuestRig.WaitUntil(
+                () => bell.Phase == BellPhase.Fighting && bellOnGuest.Phase == BellPhase.Fighting
+                    && bellOnGuest.Health == 80 && bellOnGuest.Clapper.Health == 20,
+                "the fight to start, with the Clapper whole again");
+            input.JumpHeld = false;
+            input.Vertical = 0f;
+            Assert.AreEqual(80, bell.Health);
+            Assert.AreEqual(20, bell.Clapper.Health);
+            Assert.AreEqual("", look.Hint);
+            Assert.AreEqual(1f, look.HealthShare);
+        }
+
+        [UnityTest]
+        public IEnumerator WhenEveryoneFallsAFreshFightBeginsWithinThreeSeconds()
+        {
+            yield return EnterArena(badConnection: true);
+            yield return StartFight();
+            bell.GetComponent<Damageable>().TakeHit(30, null);
+            bell.Clapper.TakeHit(99, null);
+            yield return HostGuestRig.WaitUntil(
+                () => bellOnGuest.IsClapperBroken && bellOnGuest.Phase == BellPhase.Fighting, "the second phase");
+            Place(guest, new Vector2(9f, 0f));
+            Place(host, new Vector2(-9f, 0f));
+            yield return new WaitForSeconds(0.3f);
+
+            float fellAt = Time.time;
+            Assert.IsTrue(guestOnHost.Hurt(99));
+            Assert.IsTrue(host.Hurt(99));
+
+            yield return HostGuestRig.WaitUntil(
+                () => bellOnGuest.Phase == BellPhase.Fighting && !bellOnGuest.IsClapperBroken
+                    && bellOnGuest.Health == 80 && bellOnGuest.Clapper.Health == 20
+                    && guest.Health == 5 && hostOnGuest.Health == 5
+                    && Mathf.Abs(guest.transform.position.x) < 3f && Mathf.Abs(host.transform.position.x) < 3f,
+                "both up at the start, and a fresh fight");
+            Assert.Less(Time.time - fellAt, 3f);
+            Assert.AreEqual(80, bell.Health);
+            Assert.AreEqual(BellPhase.Fighting, bell.Phase);
+        }
+
+        [UnityTest]
+        public IEnumerator ABeatenBellHangsAgainAfterAWhileAndCanBeFoughtAgain()
+        {
+            Assert.AreEqual(8f, Resources.Load<BellSettings>("BellSettings").defeatResetSeconds);
+            settings.defeatResetSeconds = 1.5f;
+            yield return EnterArena(badConnection: true);
+            yield return StartFight();
+
+            bell.GetComponent<Damageable>().TakeHit(999, null);
+            yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Defeated, "defeat");
+            float beatenAt = Time.time;
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Phase == BellPhase.Defeated, "the Guest to see it");
+
+            yield return HostGuestRig.WaitUntil(
+                () => bellOnGuest.Phase == BellPhase.Waiting && bellOnGuest.Health == 80
+                    && bellOnGuest.Clapper.Health == 20 && !bellOnGuest.IsClapperBroken, "the Bell to hang again");
+            Assert.AreEqual(1.5f, Time.time - beatenAt, 0.5f);
+
+            Assert.IsTrue(bell.Clapper.TakeHit(1, guestOnHost.GetComponent<LanternBlade>()));
+            yield return HostGuestRig.WaitUntil(
+                () => bellOnGuest.Phase == BellPhase.Fighting && bellOnGuest.Clapper.Health == 20, "another fight");
+        }
+    }
+}

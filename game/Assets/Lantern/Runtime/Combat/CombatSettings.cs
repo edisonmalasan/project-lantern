@@ -110,12 +110,6 @@ namespace Lantern
         [Tooltip("Width and height of the area the dummy's attack covers, centred on the dummy.")]
         public Vector2 dummyStrikeSize = new Vector2(5f, 1.2f);
 
-        [Tooltip("Where the Host puts a training dummy in the game room.")]
-        public Vector2 roomDummyPosition = new Vector2(-11f, -0.5f);
-
-        [Tooltip("Whether the dummy in the game room attacks now and then, so that being hit can be tried.")]
-        public bool roomDummyAttacks = true;
-
         private static CombatSettings current;
 
         /// <summary>The one data file the game uses.</summary>
