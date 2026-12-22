@@ -1,7 +1,7 @@
 {
     "name": "Lantern.Tests.PlayMode",
     "rootNamespace": "Lantern.Tests",
-    "references": ["Lantern", "FishNet.Runtime", "UnityEngine.TestRunner", "Lantern.Steam", "FishySteamworks", "com.rlabrecque.steamworks.net"],
+    "references": ["Lantern", "FishNet.Runtime", "UnityEngine.TestRunner", "Unity.InputSystem", "UnityEngine.UI", "Lantern.Steam", "FishySteamworks", "com.rlabrecque.steamworks.net"],
     "overrideReferences": true,
     "precompiledReferences": ["nunit.framework.dll"],
     "autoReferenced": false,

@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Lantern/Scenes/StartScreen.unity
+    guid: 9f034e8c485c85e4ea1fb33e7fb3892d
+  - enabled: 1
     path: Assets/Lantern/Scenes/Playable.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects:
