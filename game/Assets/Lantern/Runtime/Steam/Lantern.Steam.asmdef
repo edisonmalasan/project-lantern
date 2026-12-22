@@ -1,0 +1,6 @@
+{
+    "name": "Lantern.Steam",
+    "rootNamespace": "Lantern.Steam",
+    "references": ["com.rlabrecque.steamworks.net"],
+    "autoReferenced": true
+}
