@@ -74,6 +74,7 @@ namespace Lantern.Tests
         /// <summary>A fight with the Guest a Ghost, floating at this place.</summary>
         private IEnumerator GhostAt(Vector2 place)
         {
+            settings.restSeconds = 100f;
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             Assert.IsTrue(guestOnHost.Hurt(99));

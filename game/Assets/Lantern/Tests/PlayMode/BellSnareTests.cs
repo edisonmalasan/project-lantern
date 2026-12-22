@@ -211,6 +211,8 @@ namespace Lantern.Tests
         /// <summary>A fight with the player to be caught at x = 4 or -4, and the friend across the middle.</summary>
         private IEnumerator Arena(bool hostCaught)
         {
+            // Only the Snare: no other attack of the Bell's own choosing after it.
+            settings.restSeconds = 100f;
             yield return EnterArena(badConnection: true);
             caught = hostCaught ? host : guest;
             friend = hostCaught ? guest : host;

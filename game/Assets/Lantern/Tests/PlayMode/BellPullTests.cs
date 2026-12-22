@@ -102,6 +102,8 @@ namespace Lantern.Tests
             // No waves to knock the holder about, and nothing that hurts.
             settings.waveSize = new Vector2(0f, -1f);
             settings.slamDamage = 0;
+            // Only the attacks a test asks for: the fight going on after the Clapper would choose its own.
+            settings.restSeconds = 100f;
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             bell.Clapper.TakeHit(99, null);

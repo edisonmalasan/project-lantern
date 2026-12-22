@@ -44,6 +44,8 @@ namespace Lantern.Tests
         [UnityTest]
         public IEnumerator WhenEveryoneFallsAFreshFightBeginsWithinThreeSeconds()
         {
+            // No attacks of the Bell's own, so that nothing has hurt them just before they fall.
+            settings.restSeconds = 100f;
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             bell.GetComponent<Damageable>().TakeHit(30, null);
