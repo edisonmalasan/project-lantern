@@ -1,6 +1,6 @@
 # The Tether between two players
 
-Status: proposal for issue #7, 2026-12-23. Nothing here is built or played yet. It extends the hook Tether from issue #5, read before that branch was finished. Terms are in [GLOSSARY.md](../GLOSSARY.md).
+Status: accepted by the lead agent for issue #7, 2026-12-23. Nothing here is built or played yet, and the developer has not judged the feel. It extends the hook Tether from issue #5, read before that branch was finished. Terms are in [GLOSSARY.md](../GLOSSARY.md).
 
 In this document the **holder** is the player whose thread it is, and the **friend** is the player it is attached to.
 
