@@ -69,6 +69,8 @@ IF WINDOWS WARNS YOU
   Only if you got the zip straight from the developer: click "More info", then "Run anyway".
 A firewall question (usually on the Host, at the first Play): tick "Private networks" and press
   "Allow access". If you refuse, your friend cannot join.
+  To undo a refusal: press the Windows key, type "Allow an app through Windows Firewall", open it,
+  click "Change settings" and tick "Private" beside every "Project Lantern" line.
 
 IF SOMETHING BREAKS
 "No game answered": check the address, that the Host is in the game and that both PCs are on the
