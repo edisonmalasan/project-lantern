@@ -6,7 +6,7 @@ namespace Lantern.Steam
         bool IsSteamRunning();
 
         /// <summary>Connects this game to the running Steam. On failure, error is Steam's own explanation.</summary>
-        bool Start(uint appId, out string error);
+        bool Start(out string error);
 
         ulong MySteamId { get; }
 

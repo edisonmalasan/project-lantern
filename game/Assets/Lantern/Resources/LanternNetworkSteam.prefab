@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4711421498817656641
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1482856315660077759, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_Name
+      value: LanternNetworkSteam
+      objectReference: {fileID: 0}
+    - target: {fileID: 4086964635015361136, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: Transport
+      value: 
+      objectReference: {fileID: 6359427442818361987}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815992714624553361, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1482856315660077759, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6359427442818361987}
+  m_SourcePrefab: {fileID: 100100000, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+--- !u!1 &6194275855703162366 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1482856315660077759, guid: fc0d05340df018c4bafe5ef5440aca34, type: 3}
+  m_PrefabInstance: {fileID: 4711421498817656641}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6359427442818361987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6194275855703162366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28b19962fe839804180bd02ce1a545f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FishySteamworks::FishySteamworks.FishySteamworks
+  _serverBindAddress: 
+  _port: 7770
+  _maximumClients: 9001
+  _peerToPeer: 1
+  _clientAddress: 

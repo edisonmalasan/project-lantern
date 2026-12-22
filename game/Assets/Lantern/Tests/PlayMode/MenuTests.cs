@@ -26,6 +26,7 @@ namespace Lantern.Tests
         private Keyboard keyboard;
         private Gamepad gamepad;
         private ushort port;
+        private SteamStandIn steamStandIn;
 
         [SetUp]
         public void PlugInDevices()
@@ -55,6 +56,9 @@ namespace Lantern.Tests
             }
 
             sessions.Clear();
+            if (steamStandIn != null)
+                Object.Destroy(steamStandIn.Service.gameObject);
+            steamStandIn = null;
             Scene empty = SceneManager.CreateScene($"Empty {emptyScenes++}");
             SceneManager.SetActiveScene(empty);
             for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
@@ -89,12 +93,18 @@ namespace Lantern.Tests
             Assert.IsFalse(Object.FindAnyObjectByType<PauseMenu>().IsOpen);
             Assert.IsTrue(InputSystem.actions.FindActionMap("Player").enabled);
 
+            // This session cannot use Steam, so Invite says why.
             yield return Press(Key.Escape);
+            yield return Press(Key.DownArrow);
+            yield return Focused("Invite a friend");
+            yield return Press(Key.Enter);
+            Assert.IsTrue(OnScreen(UiText.NeedsNormalStart));
             yield return Press(Key.DownArrow);
             yield return Focused("Leave");
             yield return Press(Key.Enter);
             yield return OnTheStartScreen(session);
             Assert.AreEqual(SessionEnd.Left, session.LastEnd);
+            Assert.IsFalse(OnScreen(UiText.NeedsNormalStart));
 
             // And again, without restarting.
             yield return Focused("Play");
@@ -119,6 +129,8 @@ namespace Lantern.Tests
 
             yield return Press(GamepadButton.Start);
             yield return Press(GamepadButton.DpadDown);
+            yield return Press(GamepadButton.DpadDown);
+            yield return Focused("Leave");
             yield return Press(GamepadButton.South);
             yield return OnTheStartScreen(session);
 
@@ -142,13 +154,7 @@ namespace Lantern.Tests
         public IEnumerator AGuestGoesToTheGameAndIsSentBackWithAMessageWhenTheHostLeaves()
         {
             GameSession host = NewSession(changesScenes: false);
-            host.Play();
-            yield return Until(() => host.State == SessionState.Playing, "the Host to be playing");
-            yield return Until(() => HostGuestRig.SpiritsSeenBy(host.Network).Length == 1, "the Host's Lantern Spirit");
-            // In two real copies each game has its own scenes. Here the Guest's scene change must not take
-            // the Host's Lantern Spirit with it.
-            foreach (LanternSpirit spirit in HostGuestRig.SpiritsSeenBy(host.Network))
-                Object.DontDestroyOnLoad(spirit.gameObject);
+            yield return HostWhoseSpiritOutlastsSceneChanges(host);
             GameSession guest = NewSession(changesScenes: true);
             yield return SceneManager.LoadSceneAsync(GameSession.StartScene);
             yield return Focused("Play");
@@ -159,10 +165,90 @@ namespace Lantern.Tests
             yield return Press(Key.Enter);
             yield return InTheGame(guest, spirits: 2);
 
+            // A Guest has no Invite button.
+            yield return Press(Key.Escape);
+            yield return Focused("Resume");
+            Assert.IsNull(GameObject.Find(UiText.Invite));
+            yield return Press(Key.DownArrow);
+            yield return Focused("Leave");
+
             host.Leave();
             yield return OnTheStartScreen(guest);
             Assert.IsTrue(OnScreen("The Host left the game."));
             yield return Focused("Play");
+        }
+
+        [UnityTest]
+        public IEnumerator AFriendsInvitationCanBeAcceptedAtTheStartScreen()
+        {
+            SteamStandIn steam = steamStandIn = new SteamStandIn(myId: 222);
+            GameSession session = NewSession(changesScenes: true, steam.Setup);
+            yield return SceneManager.LoadSceneAsync(GameSession.StartScene);
+            yield return Focused("Play");
+            steam.Lobbies.AddFriendsLobby(2, Lantern.Steam.SteamLobby.MarkerValue, 111);
+
+            steam.Lobbies.Accept(2);
+            steam.Lobbies.FinishJoin(false);
+            Assert.IsTrue(OnScreen(Lantern.Steam.SteamLobby.JoinFailedMessage));
+
+            steam.Lobbies.Accept(2);
+            steam.Lobbies.FinishJoin(true);
+            Assert.AreEqual(SessionState.Joining, session.State);
+            Assert.IsTrue(OnScreen(UiText.Joining));
+
+            yield return Press(Key.Escape);
+            yield return Until(() => session.State == SessionState.Idle, "joining to be cancelled");
+            CollectionAssert.AreEqual(new ulong[] { 2 }, steam.Lobbies.Left);
+        }
+
+        [UnityTest]
+        public IEnumerator CancellingWhileTheGameSceneLoadsStaysOnTheStartScreen()
+        {
+            GameSession session = NewSession(changesScenes: true);
+            yield return OpenStartScreen();
+
+            session.Play();
+            Assert.IsTrue(Loading(GameSession.GameScene), "The game scene should still be loading.");
+            session.Leave();
+
+            yield return StaysOnTheStartScreen(session, SessionEnd.Left);
+        }
+
+        [UnityTest]
+        public IEnumerator CancellingAJoinWhileTheGameSceneLoadsStaysOnTheStartScreen()
+        {
+            GameSession host = NewSession(changesScenes: false);
+            yield return HostWhoseSpiritOutlastsSceneChanges(host);
+            GameSession guest = NewSession(changesScenes: true);
+            yield return OpenStartScreen();
+
+            guest.Join(GameSession.DefaultAddress);
+            yield return Until(() => Loading(GameSession.GameScene), "the Guest to start loading the game");
+            guest.Leave();
+
+            yield return StaysOnTheStartScreen(guest, SessionEnd.Left);
+            Assert.AreEqual(SessionState.Playing, host.State);
+        }
+
+        [UnityTest]
+        public IEnumerator AnInvitationAcceptedWhileTheGameSceneLoadsJoinsThatHost()
+        {
+            GameSession host = NewSession(changesScenes: false);
+            yield return HostWhoseSpiritOutlastsSceneChanges(host);
+            SteamStandIn steam = steamStandIn = new SteamStandIn(myId: 222);
+            GameSession session = NewSession(changesScenes: true, steam.Setup);
+            yield return OpenStartScreen();
+
+            session.Play();
+            Assert.IsTrue(Loading(GameSession.GameScene), "The game scene should still be loading.");
+            steam.Lobbies.AddFriendsLobby(2, Lantern.Steam.SteamLobby.MarkerValue, 111);
+            steam.Lobbies.Accept(2);
+            steam.Lobbies.FinishJoin(true);
+
+            yield return InTheGame(session, spirits: 2);
+            Assert.IsFalse(session.IsHost);
+            Assert.AreEqual(111ul, session.HostSteamId);
+            CollectionAssert.AreEqual(new ulong[] { 111 }, steam.ConnectedTo);
         }
 
         [UnityTest]
@@ -214,6 +300,7 @@ namespace Lantern.Tests
             yield return Hold(own, moves: true, Key.A);
 
             yield return Press(Key.Escape);
+            yield return Press(Key.DownArrow);
             yield return Press(Key.DownArrow);
             yield return Focused("Leave");
             yield return Press(Key.Enter);
@@ -267,11 +354,49 @@ namespace Lantern.Tests
                 yield return new WaitForFixedUpdate();
         }
 
-        private GameSession NewSession(bool changesScenes)
+        private GameSession NewSession(bool changesScenes, SteamSetup steam = null)
         {
-            GameSession session = GameSession.Create(changesScenes, port);
+            GameSession session = GameSession.Create(changesScenes, port, steam);
             sessions.Add(session);
             return session;
+        }
+
+        private static IEnumerator OpenStartScreen()
+        {
+            yield return SceneManager.LoadSceneAsync(GameSession.StartScene);
+            yield return Focused("Play");
+        }
+
+        /// <summary>
+        /// In two real copies each game has its own scenes. Here another session's scene change must not take
+        /// this Host's Lantern Spirit with it.
+        /// </summary>
+        private static IEnumerator HostWhoseSpiritOutlastsSceneChanges(GameSession host)
+        {
+            host.Play();
+            yield return Until(() => host.State == SessionState.Playing, "the Host to be playing");
+            yield return Until(() => HostGuestRig.SpiritsSeenBy(host.Network).Length == 1, "the Host's Lantern Spirit");
+            foreach (LanternSpirit spirit in HostGuestRig.SpiritsSeenBy(host.Network))
+                Object.DontDestroyOnLoad(spirit.gameObject);
+        }
+
+        private static bool Loading(string name)
+        {
+            Scene scene = SceneManager.GetSceneByName(name);
+            return scene.IsValid() && !scene.isLoaded;
+        }
+
+        /// <summary>A load left running would finish after the game had ended, and bring a game back.</summary>
+        private static IEnumerator StaysOnTheStartScreen(GameSession session, SessionEnd why)
+        {
+            yield return Until(() => session.State == SessionState.Idle, "the session to end");
+            yield return new WaitForSecondsRealtime(1f);
+
+            Assert.AreEqual(SessionState.Idle, session.State);
+            Assert.AreEqual(why, session.LastEnd);
+            Assert.IsTrue(session.Network == null, "No network should be left.");
+            Assert.AreEqual(GameSession.StartScene, SceneManager.GetActiveScene().name);
+            Assert.IsNull(Object.FindAnyObjectByType<PauseMenu>(), "The game scene should be gone.");
         }
 
         private IEnumerator Press(Key key)
