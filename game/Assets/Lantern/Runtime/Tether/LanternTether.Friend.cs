@@ -60,7 +60,7 @@ namespace Lantern
         /// </summary>
         public bool CanBeHeld => !IsFallen;
 
-        /// <summary>Whether a tap may pull this player. #10: a Ghost may be pulled. Allow it here.</summary>
+        /// <summary>Whether a tap may pull this player, asked on every PC. #10: a Ghost may be pulled. Allow it here.</summary>
         public bool CanBePulled => !IsFallen;
 
         /// <summary>Owning player only: a friend's Tether has this player, or is pulling them.</summary>
@@ -228,7 +228,7 @@ namespace Lantern
         private void FriendSideStep(bool off)
         {
             controlsOff = off;
-            if (pull != null && (off || IsFallen || Gone(pullHolder)))
+            if (pull != null && (off || !CanBePulled || Gone(pullHolder)))
                 EndPull(keepSpeed: true);
 
             LanternTether holder = null;
@@ -293,7 +293,7 @@ namespace Lantern
             if (IsOwner)
             {
                 // Ignored while dashing, paused or fallen, and just after breaking free.
-                if (IsFallen || controlsOff || movement.IsDashing || Time.time < ownFreeAt - NetworkSlack)
+                if (!CanBePulled || controlsOff || movement.IsDashing || Time.time < ownFreeAt - NetworkSlack)
                     return;
 
                 pullHolder = holder.transform;
