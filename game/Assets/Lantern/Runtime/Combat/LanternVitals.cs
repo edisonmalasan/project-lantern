@@ -132,13 +132,16 @@ namespace Lantern
                 healDoneAt = 0f;
 
             if (IsServerInitialized && hostHealDoneAt > 0f && Time.time >= hostHealDoneAt)
+                FinishHealOnHost();
+        }
+
+        private void FinishHealOnHost()
+        {
+            hostHealDoneAt = 0f;
+            if (CanHeal)
             {
-                hostHealDoneAt = 0f;
-                if (CanHeal)
-                {
-                    light.Value -= Settings.healCost;
-                    health.Value = Mathf.Min(Settings.maxHealth, health.Value + Settings.healAmount);
-                }
+                light.Value -= Settings.healCost;
+                health.Value = Mathf.Min(Settings.maxHealth, health.Value + Settings.healAmount);
             }
         }
 
@@ -155,7 +158,7 @@ namespace Lantern
                 return false;
 
             health.Value = Mathf.Max(0, health.Value - damage);
-            hostProtectedUntil = Time.time + Settings.protectedSeconds - Settings.protectedGraceSeconds;
+            hostProtectedUntil = Time.time + Settings.protectedSeconds - Settings.hostGraceSeconds;
             hostHealDoneAt = 0f;
             ShowHurt(ownerAlreadyShowedIt);
             return true;
@@ -164,6 +167,9 @@ namespace Lantern
         [ServerRpc]
         private void StartHealOnHost()
         {
+            // The owner only asks again once its last heal is over, so one that is nearly done here is done.
+            if (hostHealDoneAt > 0f && hostHealDoneAt - Time.time <= Settings.hostGraceSeconds)
+                FinishHealOnHost();
             if (hostHealDoneAt <= 0f && CanHeal)
                 hostHealDoneAt = Time.time + Settings.healSeconds;
         }

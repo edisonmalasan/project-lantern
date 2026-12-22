@@ -51,7 +51,8 @@ namespace Lantern
 
         public override void OnStartNetwork()
         {
-            lastAttack = shownAttack = 0;
+            // lastAttack keeps counting up: players remember which numbers have hurt them.
+            shownAttack = 0;
             refillAt = 0f;
             fallenSince.Clear();
         }

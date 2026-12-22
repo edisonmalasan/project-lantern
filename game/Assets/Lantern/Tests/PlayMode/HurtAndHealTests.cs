@@ -156,6 +156,36 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator OneHealCanFollowAnotherAtOnce()
+        {
+            yield return Connect(badConnection: true);
+            guestOnHost.Hurt(2);
+            guestOnHost.AddLight(6);
+            yield return HostGuestRig.WaitUntil(() => guest.Health == 3 && guest.Light == 6, "two health to heal");
+
+            Assert.IsTrue(guest.SetHealing(true));
+            yield return HostGuestRig.WaitUntil(() => !guest.ShouldStandStill, "the first heal to end");
+            Assert.IsTrue(guest.SetHealing(true));
+
+            yield return HostGuestRig.WaitUntil(
+                () => guestOnHost.Health == 5 && guestOnHost.Light == 0, "both heals");
+        }
+
+        [UnityTest]
+        public IEnumerator ADummyAttacksByItselfOnlyWhenAllowed()
+        {
+            yield return Connect();
+            yield return SpawnDummy(FarAway, Keep);
+
+            Assert.IsFalse(dummy.Attacks, "Off unless someone turns it on.");
+            yield return new WaitForSeconds(2.8f);
+            Assert.IsFalse(dummyOnGuest.IsWarning);
+
+            dummy.Attacks = true;
+            yield return HostGuestRig.WaitUntil(() => dummyOnGuest.IsWarning, "the dummy's own attack");
+        }
+
+        [UnityTest]
         public IEnumerator HealingNeedsEnoughLightAndSomethingToHeal()
         {
             yield return Connect();

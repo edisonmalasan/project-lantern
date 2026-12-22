@@ -98,8 +98,11 @@ namespace Lantern.Tests
         {
             yield return Connect(badConnection: true);
             yield return SpawnDummy(BesideGuest, Keep);
+            dummy.StartAttack();
+            yield return HostGuestRig.WaitUntil(() => dummyOnGuest.IsWarning, "the attack to reach the Guest");
 
-            guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right);
+            // Both reports are on their way when the dummy is taken away.
+            Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
             guest.ReportBeingHit(dummyOnGuest, 1);
             rig.Host.ServerManager.Despawn(dummy.gameObject);
             yield return new WaitForSeconds(0.6f);

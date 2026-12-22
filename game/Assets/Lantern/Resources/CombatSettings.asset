@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Lantern::Lantern.CombatSettings
   maxHealth: 5
   protectedSeconds: 1
-  protectedGraceSeconds: 0.1
+  hostGraceSeconds: 0.1
   knockbackSpeed: 6
   knockbackUpSpeed: 4
   maxLight: 9

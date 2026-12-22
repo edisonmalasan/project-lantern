@@ -16,8 +16,8 @@ namespace Lantern
         [Tooltip("Seconds after being hit in which nothing can hurt the player.")]
         [Min(0)] public float protectedSeconds = 1f;
 
-        [Tooltip("The Host forgives this much of the protected time, so that a hit is not refused only because a message arrived a little early.")]
-        [Min(0)] public float protectedGraceSeconds = 0.1f;
+        [Tooltip("The Host forgives this much when a message arrives a little early because of the connection: in the protected time after a hit, and between one heal and the next.")]
+        [Min(0)] public float hostGraceSeconds = 0.1f;
 
         [Tooltip("Sideways speed of the knockback when hit.")]
         [Min(0)] public float knockbackSpeed = 6f;
