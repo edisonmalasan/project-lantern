@@ -40,6 +40,9 @@ namespace Lantern
 
         public event InputHandler InputRead;
 
+        /// <summary>Sees what is left after every InputRead handler has held back what it will.</summary>
+        public event InputHandler InputFiltered;
+
         public MovementSettings Settings => settings;
         public ILanternInput InputSource { get; set; }
         /// <summary>-1 when facing left, 1 when facing right.</summary>
@@ -93,7 +96,11 @@ namespace Lantern
             Body.position = position;
             transform.position = new Vector3(position.x, position.y, transform.position.z);
             ResetMotion();
+            Teleported?.Invoke();
         }
+
+        /// <summary>Raised after an instant move, so that a friend's Tether can let go.</summary>
+        public event Action Teleported;
 
         // Speed kept from a swing: while above zero, it replaces normal air slowing.
         private float keptSpeedDrag;
@@ -179,6 +186,7 @@ namespace Lantern
             float deltaTime = Time.fixedDeltaTime;
             MovementInput input = InputSource?.Read() ?? default;
             InputRead?.Invoke(ref input);
+            InputFiltered?.Invoke(ref input);
             step++;
             if (input.JumpPressed)
                 jumpPressedAt = step;

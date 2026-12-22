@@ -55,5 +55,38 @@ namespace Lantern
         [Min(0.01f)] public float lineWidth = 0.1f;
         [Tooltip("The colour of the thread of light.")]
         public Color lineColor = new Color(0.65f, 0.95f, 1f, 0.95f);
+
+        [Header("Swinging from a friend")]
+        [Tooltip("How softly the point you swing from follows your friend. Higher is smoother but trails " +
+                 "further behind them. Raise it if being towed looks jerky.")]
+        [Range(0.01f, 0.3f)] public float friendSmoothing = 0.06f;
+        [Tooltip("The most a friend's thread can change your speed, per second. Higher feels stiffer; " +
+                 "lower feels like rubber. What it cannot do at once stretches the thread.")]
+        [Min(1f)] public float friendPullLimit = 250f;
+        [Tooltip("How fast a stretched thread draws you back to its length, in units per second.")]
+        [Min(0f)] public float friendCatchUp = 6f;
+        [Tooltip("With the mouse or right stick, point this many degrees or less from a friend and they are " +
+                 "chosen, even when a hook is nearer. 0 treats friends like hooks.")]
+        [Range(0f, 45f)] public float friendPointDegrees = 10f;
+
+        [Header("Pulling a friend")]
+        [Tooltip("Let go of the Tether button sooner than this and it is a tap, which pulls your friend to you.")]
+        [Min(0.05f)] public float tapTime = 0.18f;
+        [Tooltip("How fast a pulled friend flies, in units per second.")]
+        [Min(1f)] public float pullSpeed = 18f;
+        [Tooltip("The longest a pull lasts.")]
+        [Min(0.05f)] public float pullTime = 0.5f;
+        [Tooltip("The pull ends this close to the player who tapped.")]
+        [Min(0.1f)] public float pullStop = 1.2f;
+        [Tooltip("The most speed a friend keeps when the pull ends.")]
+        [Min(0f)] public float pullEndSpeed = 8f;
+        [Tooltip("A pull aims this far above the player who tapped, so the friend clears the ledge they stand on.")]
+        [Min(0f)] public float pullAimHeight = 0.5f;
+        [Tooltip("After a Tether to a friend ends, or a pull, nobody can attach to them or pull them for this long.")]
+        [Min(0f)] public float reattachDelay = 0.5f;
+
+        [Header("Sound")]
+        [Tooltip("How loud the chime is that you hear when a friend's Tether takes hold of you.")]
+        [Range(0f, 1f)] public float attachSoundVolume = 0.5f;
     }
 }
