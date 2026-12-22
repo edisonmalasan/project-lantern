@@ -66,6 +66,7 @@ namespace Lantern
         private ulong invitedBy;
         private bool wantsSteam;
         private float nextSteamTry;
+        private AsyncOperation sceneLoad;
 
         /// <summary>
         /// The session the screens use. It survives scene changes. It can use Steam, except in the Editor,
@@ -276,8 +277,19 @@ namespace Lantern
 
         private IEnumerator ShowScene(string scene)
         {
-            if (changesScenes && SceneManager.GetActiveScene().name != scene)
-                yield return SceneManager.LoadSceneAsync(scene);
+            if (!changesScenes)
+                yield break;
+
+            // A load carries on when the coroutine that started it is stopped. Until it finishes, the
+            // active scene is still the old one, so wait before deciding what to show.
+            while (sceneLoad is { isDone: false })
+                yield return null;
+
+            if (SceneManager.GetActiveScene().name != scene)
+            {
+                sceneLoad = SceneManager.LoadSceneAsync(scene);
+                yield return sceneLoad;
+            }
         }
 
         private void OnServerState(ServerConnectionStateArgs args)
