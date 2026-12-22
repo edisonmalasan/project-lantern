@@ -519,6 +519,16 @@ namespace Lantern.Tests
                 yield return Steps(3);
                 Assert.IsFalse(guestTether.IsAttached, $"still attached after {name}");
                 yield return NothingShown(guestTether, view);
+
+                // The two sides share the hook object, so a switched-off hook hides the Tether whatever was
+                // sent. Switched on again, it shows whether the Host was told.
+                if (hook != null && !hook.enabled)
+                {
+                    hook.enabled = true;
+                    yield return Steps(3);
+                    Assert.IsNull(view.Shown, $"the Host was never told of {name}");
+                    Assert.IsFalse(view.Line.enabled, $"the Host draws it again after {name}");
+                }
             }
         }
 
