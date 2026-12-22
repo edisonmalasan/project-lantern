@@ -29,6 +29,25 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator APressDuringTheHitPauseSwingsAsSoonAsTheBladeIsReady()
+        {
+            yield return Connect();
+            yield return SpawnDummy(BesideGuest, Keep);
+            var blade = guest.GetComponent<LanternBlade>();
+
+            guestInput.PressAttack();
+            yield return Steps(1);
+            Assert.IsTrue(guest.GetComponent<HitFeedback>().IsPaused);
+            guestInput.PressAttack();
+            yield return Steps(1);
+            Assert.AreEqual(1, blade.SwingNumber, "too soon to swing again yet");
+
+            yield return new WaitForSeconds(0.6f);
+            Assert.AreEqual(2, blade.SwingNumber);
+            yield return HostGuestRig.WaitUntil(() => Health(dummy) == 8, "the Host to count both hits");
+        }
+
+        [UnityTest]
         public IEnumerator UpAndDownOfTheMoveControlChooseTheSwing()
         {
             yield return Connect();

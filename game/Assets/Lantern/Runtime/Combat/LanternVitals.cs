@@ -223,6 +223,8 @@ namespace Lantern
             if (source == null || !source.TryGetDamage(attack, out int damage) || !countedAttacks.Add((source, attack)))
                 return;
 
+            // The owner's PC has already cancelled its heal on its own screen, so the Host must agree, even
+            // when its protected time refuses the damage.
             hostHealDoneAt = 0f;
             TakeDamage(damage, ownerAlreadyShowedIt: true);
         }
