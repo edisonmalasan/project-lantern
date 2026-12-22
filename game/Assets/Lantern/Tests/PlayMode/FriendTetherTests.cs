@@ -77,6 +77,18 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator AHolderOnTheGroundCanWalkTowardsAStandingFriend([Values(false, true)] bool hostHolds)
+        {
+            yield return Play(hostHolds);
+            yield return Hold();
+            yield return Steps(20);
+            holderInput.Move = 1f;
+            yield return Steps(15);
+            Assert.Greater(holder.Position.x, 1f, "the holder could not walk towards the friend");
+            Assert.IsTrue(holderTether.IsAttached, "the Tether broke");
+        }
+
+        [UnityTest]
         public IEnumerator AHolderIsTowedByAFriendWhoRunsFallsAndSwings([Values(false, true)] bool hostHolds)
         {
             yield return Play(hostHolds);
@@ -463,7 +475,7 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator AFallenPlayerCannotHoldOrBeHeldOrPulled([Values(false, true)] bool hostHolds)
+        public IEnumerator AFallenPlayerCannotHoldButCanBePulled([Values(false, true)] bool hostHolds)
         {
             yield return Play(hostHolds);
             TetherTarget hook = Hook(0f, 3f);
@@ -489,10 +501,8 @@ namespace Lantern.Tests
             friendVitals.Hurt(1000);
             yield return Steps(30);
             yield return Tap();
-            Assert.IsNull(holderTether.Aimed, "a fallen friend was offered");
-            yield return Steps(60);
+            yield return Until(() => friendTether.PullsStarted == 1, "a fallen friend to be pulled", 30);
             Assert.IsFalse(holderTether.IsAttached);
-            Assert.AreEqual(0, friendTether.PullsStarted, "a fallen friend was pulled");
         }
 
         [UnityTest]
