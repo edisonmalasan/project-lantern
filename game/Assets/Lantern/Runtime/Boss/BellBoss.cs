@@ -247,7 +247,8 @@ namespace Lantern
 
         private void FixedUpdate()
         {
-            if (IsClientInitialized && IsRunning)
+            // The Host's own player is not even knocked back by an attack that no longer counts.
+            if (IsClientInitialized && IsRunning && !(IsServerInitialized && pattern.Order.Number <= cancelledUpTo))
                 TouchOwnPlayer();
         }
 
@@ -304,7 +305,6 @@ namespace Lantern
                     CancelAttack(rim.x);
                     break;
                 case BellPhase.Defeated:
-                    cancelledUpTo = lastAttack;
                     heldUntil = 0f;
                     CancelAttack(rim.x);
                     break;
@@ -467,14 +467,20 @@ namespace Lantern
                 slam.HoldDownUntil(until);
         }
 
-        // These two happen in the middle of a hit, so they only ask for the change.
+        // These two happen in the middle of a hit, so they only ask for the change. The running attack stops
+        // counting at once, though: it must not hurt anyone while the change waits.
         private void OnClapperBroken()
         {
+            cancelledUpTo = lastAttack;
             clapperBroken.Value = true;
             queued.Enqueue(BellPhase.Breaking);
         }
 
-        private void OnBeaten() => queued.Enqueue(BellPhase.Defeated);
+        private void OnBeaten()
+        {
+            cancelledUpTo = lastAttack;
+            queued.Enqueue(BellPhase.Defeated);
+        }
 
         private void OnPhaseChanged(BellPhase previous, BellPhase next, bool asServer)
         {
