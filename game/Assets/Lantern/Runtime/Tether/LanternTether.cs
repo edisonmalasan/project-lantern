@@ -87,6 +87,7 @@ namespace Lantern
         private void OnEnable()
         {
             movement.InputRead += OnInputRead;
+            movement.InputFiltered += OnInputFiltered;
             movement.Pushed += Drop;
             movement.Teleported += OnTeleported;
         }
@@ -97,6 +98,7 @@ namespace Lantern
             ShowAim(null);
             line.enabled = false;
             movement.InputRead -= OnInputRead;
+            movement.InputFiltered -= OnInputFiltered;
             movement.Pushed -= Drop;
             movement.Teleported -= OnTeleported;
         }
@@ -319,13 +321,22 @@ namespace Lantern
                 ShareDetach(attachment);
         }
 
-        /// <summary>Jump and dash leave the swing before movement uses them, so both act in the same step.</summary>
+        /// <summary>Jump and dash always break a friend's hold, even when healing is about to swallow them.</summary>
         private void OnInputRead(ref MovementInput input)
+        {
+            if (input.JumpPressed || input.DashPressed)
+                BreakFree();
+        }
+
+        /// <summary>
+        /// Jump and dash leave the swing before movement uses them, so both act in the same step. Read after
+        /// combat has had its say: a press made as a heal starts must not launch the healing player.
+        /// </summary>
+        private void OnInputFiltered(ref MovementInput input)
         {
             if (!input.JumpPressed && !input.DashPressed)
                 return;
 
-            BreakFree();
             tapFriend = null;
             if (!IsAttached)
                 return;

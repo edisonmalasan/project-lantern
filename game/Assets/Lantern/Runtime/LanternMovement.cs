@@ -40,6 +40,9 @@ namespace Lantern
 
         public event InputHandler InputRead;
 
+        /// <summary>Sees what is left after every InputRead handler has held back what it will.</summary>
+        public event InputHandler InputFiltered;
+
         public MovementSettings Settings => settings;
         public ILanternInput InputSource { get; set; }
         /// <summary>-1 when facing left, 1 when facing right.</summary>
@@ -183,6 +186,7 @@ namespace Lantern
             float deltaTime = Time.fixedDeltaTime;
             MovementInput input = InputSource?.Read() ?? default;
             InputRead?.Invoke(ref input);
+            InputFiltered?.Invoke(ref input);
             step++;
             if (input.JumpPressed)
                 jumpPressedAt = step;
