@@ -199,7 +199,10 @@ namespace Lantern.Tests
             yield return Hold();
             yield return Until(() => friendTether.IsHeld, "the friend to see that they are held");
             PressJumpOrDash(dash);
+            int pressedAt = now;
             yield return Until(() => !holderTether.IsAttached, "the holder to be let go", TooSoon);
+            Debug.Log($"Holder freed {(now - pressedAt) * Time.fixedDeltaTime:F2} s after the friend's " +
+                      $"{(dash ? "dash" : "jump")} (host holds: {hostHolds}).");
             holderThread.LetGo();
             friendInput.JumpHeld = false;
             yield return Steps(80);
@@ -302,8 +305,19 @@ namespace Lantern.Tests
                 friendOnHolder.ForgetWaitsHere();
                 AimAtFriend();
                 holderThread.Press();
-                yield return Steps(15);
-                Assert.IsFalse(holderTether.IsAttached, $"held again too soon after {when}");
+                yield return Steps(2);
+                Assert.IsTrue(holderTether.IsAttached, $"the holder did not even try, after {when}");
+                // The answer takes a round trip, up to 0.3 s with the network's ticks.
+                bool accepted = false;
+                for (int i = 0; i < 25 && holderTether.IsAttached; i++)
+                {
+                    yield return Steps(1);
+                    accepted |= holderOnHost.Shared.Attached;
+                }
+                Assert.IsFalse(accepted, $"the Host let them be held again too soon after {when}");
+                Assert.IsFalse(holderTether.IsAttached, $"the holder was never told, after {when}");
+                // Held long enough that letting go is no tap.
+                yield return Steps(8);
                 holderThread.LetGo();
 
                 yield return Steps(Mathf.Max(0, ended + LongEnough - now));

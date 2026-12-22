@@ -61,7 +61,9 @@ namespace Lantern
         /// </summary>
         public bool CanBeHeld => !IsFallen;
 
-        /// <summary>Whether a tap may pull this player, asked on every PC. #10: a Ghost may be pulled. Allow it here.</summary>
+        /// <summary>
+        /// Whether a tap may pull this player, asked on every PC. #10: a Ghost may be pulled. Allow it here.
+        /// </summary>
         public bool CanBePulled => !IsFallen;
 
         /// <summary>Owning player only: a friend's Tether has this player, or is pulling them.</summary>
