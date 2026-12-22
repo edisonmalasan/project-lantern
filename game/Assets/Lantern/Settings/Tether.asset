@@ -28,3 +28,15 @@ MonoBehaviour:
   releaseAirDrag: 6
   lineWidth: 0.1
   lineColor: {r: 0.65, g: 0.95, b: 1, a: 0.95}
+  friendSmoothing: 0.06
+  friendPullLimit: 250
+  friendCatchUp: 6
+  friendPointDegrees: 10
+  tapTime: 0.18
+  pullSpeed: 18
+  pullTime: 0.5
+  pullStop: 1.2
+  pullEndSpeed: 8
+  pullAimHeight: 0.5
+  reattachDelay: 0.5
+  attachSoundVolume: 0.5

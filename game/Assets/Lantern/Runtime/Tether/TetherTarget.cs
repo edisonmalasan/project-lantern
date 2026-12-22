@@ -19,7 +19,7 @@ namespace Lantern
         [Tooltip("Tells targets apart on both PCs. No two in the room, or on one object, may share a number.")]
         [SerializeField] private int number;
         [Tooltip("Optional soft shape around the target, brightened when it would be chosen.")]
-        [SerializeField] private SpriteRenderer glow;
+        [SerializeField] protected SpriteRenderer glow;
 
         private Vector3 glowScale;
         private Color glowColor;

@@ -33,17 +33,6 @@ Move with A/D or the arrows, jump with Space, dash with Left Shift or K. On a co
 - Anything solid must be on the `Ground` layer.
 - Tests feed input by setting `LanternMovement.InputSource` to a `ScriptedInput`.
 
-### Tether
-
-Hold right mouse or L (controller: left trigger or left shoulder) to attach to a glowing hook and swing; left and right pump the swing. Aim with the mouse or right stick, otherwise the movement direction, otherwise up and forward. The hook that would be chosen glows. Let go to fly on with the speed; jump leaves with a hop, dash leaves with a dash.
-
-- Tune numbers in `Assets/Lantern/Settings/Tether.asset`.
-- `LanternTether` (on the Lantern Spirit) swings on the owner's PC and tells the Host only what it is attached to.
-- It lets go by itself when pushed (`AddVelocity`), when other code calls `TakeControl` or `Teleport`, when the target goes, and while the pause menu is open. It will not attach while other code is in control. A knockback, a down-hit bounce, falling and healing all end it, and a fallen or healing player cannot attach; the blade works while swinging.
-- To attach to a new kind of target, add a `TetherTarget` to it. Targets may move. One that is part of a networked object is told apart by that object and its `number`; a fixed hook in a room by its `number` alone, so no two may share one. Override `CanTether` to refuse for a while.
-- A gap a player can fall into needs a `FallReturn` trigger under it (see `Resources/TestRoom.prefab`).
-- Each room states its size with a `RoomBounds` component; the camera keeps its view inside it and cuts straight to the player after an instant move.
-
 ### Combat
 
 Attack with left mouse or J (west button); hold up or down on Move for an up or down swing. Hold F (north button) to heal.
@@ -51,6 +40,21 @@ Attack with left mouse or J (west button); hold up or down on Move for an up or 
 - Tune numbers in `Assets/Lantern/Resources/CombatSettings.asset`.
 - Anything the blade can hurt has a `Damageable` and a collider; only the Host changes its health. An attack that hurts players comes from an `AttackSource`.
 - `TakeControl` tells the code it replaces through `IMovementControl.Cancelled`. A knockback takes control, so a swing or pull must let go there.
+### Tether
+
+Hold right mouse or L (controller: left trigger or left shoulder) to attach to a glowing hook and swing; left and right pump the swing. Aim with the mouse or right stick, otherwise the movement direction, otherwise up and forward. The hook that would be chosen glows. Let go to fly on with the speed; jump leaves with a hop, dash leaves with a dash.
+
+A friend is a target too. Hold to swing from them; tap (let go within 0.18 s) to pull them to you, onto your ledge if you stand on one. To choose a friend over a nearby hook, point at them with the mouse or right stick. The friend shakes it off by jumping or dashing, and hears a chime when a thread takes hold. Only the holder is moved by a held thread.
+
+- Tune numbers in `Assets/Lantern/Settings/Tether.asset`.
+- `LanternTether` (on the Lantern Spirit) swings on the owner's PC and tells the Host only what it is attached to.
+- The Tether between players is in `LanternTether.Friend.cs` (messages and the Host's rules), `FriendTarget` (added to every Lantern Spirit as it starts) and `FriendPull`. The rules are in `docs/tether-between-players.md`. Each PC moves only its own player, the Host decides which Tethers exist, and the friend's PC has the last word on being pulled.
+- On the Host, `EndTethers()` ends every Tether to and from a player, for a restart. `CanBeHeld` and `CanBePulled` say who may be; a fallen player may not.
+- Its tests are `FriendTetherTests` and the two-minute `FriendTetherRandomTests`; set `LANTERN_TETHER_SEEDS=1,2,3` before a run to try other seeds.
+- It lets go by itself when pushed (`AddVelocity`), when other code calls `TakeControl` or `Teleport`, when the target goes, and while the pause menu is open. It will not attach while other code is in control. A knockback, a down-hit bounce, falling and healing all end it, and a fallen or healing player cannot attach; the blade works while swinging.
+- To attach to a new kind of target, add a `TetherTarget` to it. Targets may move. One that is part of a networked object is told apart by that object and its `number`; a fixed hook in a room by its `number` alone, so no two may share one. Override `CanTether` to refuse for a while.
+- A gap a player can fall into needs a `FallReturn` trigger under it (see `Resources/TestRoom.prefab`).
+- Each room states its size with a `RoomBounds` component; the camera keeps its view inside it and cuts straight to the player after an instant move.
 
 ### Run the tests
 

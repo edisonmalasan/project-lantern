@@ -433,6 +433,8 @@ namespace Lantern.Tests
             // The Host's copy is put nearer the Guest, so it would be chosen if it were not skipped.
             TetherTarget hostCopy = TargetOn(host.transform, host.Position + Vector2.left);
             TetherTarget guestCopy = TargetOn(seenByGuest, seenByGuest.position);
+            // Every spirit is also a friend to tether to. Only the targets added here are wanted.
+            seenByGuest.GetComponent<FriendTarget>().enabled = false;
 
             guestThread.Aim = Vector2.right;
             yield return Attach(guestThread, guestTether);
@@ -517,6 +519,16 @@ namespace Lantern.Tests
                 yield return Steps(3);
                 Assert.IsFalse(guestTether.IsAttached, $"still attached after {name}");
                 yield return NothingShown(guestTether, view);
+
+                // The two sides share the hook object, so a switched-off hook hides the Tether whatever was
+                // sent. Switched on again, it shows whether the Host was told.
+                if (hook != null && !hook.enabled)
+                {
+                    hook.enabled = true;
+                    yield return Steps(3);
+                    Assert.IsNull(view.Shown, $"the Host was never told of {name}");
+                    Assert.IsFalse(view.Line.enabled, $"the Host draws it again after {name}");
+                }
             }
         }
 
@@ -678,6 +690,9 @@ namespace Lantern.Tests
             host.Teleport(new Vector2(-60f, RestingY));
             guest.Teleport(new Vector2(0f, RestingY));
             yield return Until(() => host.IsGrounded && guest.IsGrounded, "both Lantern Spirits to land");
+            // A friend can be tethered to as well, so wait until the Guest sees the Host out of reach.
+            Transform friend = FriendSeenBy(rig.Guest).transform;
+            yield return Until(() => friend.position.x < -30f, "the Guest to see the Host gone");
         }
 
         private IEnumerator PlayInTestRoom()
