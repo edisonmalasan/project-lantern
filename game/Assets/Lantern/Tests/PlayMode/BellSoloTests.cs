@@ -21,6 +21,8 @@ namespace Lantern.Tests
             settings.soloClapperHealth = 3;
             settings.firstAttackSeconds = 0.3f;
             settings.restSeconds = 0.3f;
+            // The same choice of attacks on every run.
+            Random.InitState(1);
             yield return EnterArena();
             rig.Guest.ClientManager.StopConnection();
             yield return HostGuestRig.WaitUntil(
@@ -68,22 +70,22 @@ namespace Lantern.Tests
                         if (Mathf.Abs(from) < 2.6f)
                             hostInput.Move = away;
                     }
-                    else if (slam.IsStuck(time) && Mathf.Abs(from) > 1.7f)
-                        hostInput.Move = -Mathf.Sign(from);
-                    else if (slam.IsStuck(time) && Time.time >= nextSwingAt
-                        && (!bell.IsClapperBroken || bell.IsWeakPointOpen))
+                    else if (slam.IsStuck(time) && time > slam.Lands + (Mathf.Abs(from) - 0.2f) / settings.waveSpeed)
                     {
-                        nextSwingAt = Time.time + 0.36f;
-                        SwingTowards(hostInput, -from);
+                        // The wave has gone by: close in and hit.
+                        if (Mathf.Abs(from) > 1.7f)
+                            hostInput.Move = -Mathf.Sign(from);
+                        else if (Time.time >= nextSwingAt && (!bell.IsClapperBroken || bell.IsWeakPointOpen))
+                        {
+                            nextSwingAt = Time.time + 0.36f;
+                            SwingTowards(hostInput, -from);
+                        }
                     }
 
-                    foreach (Bounds wave in slam.Waves(time))
-                    {
-                        float gap = Mathf.Abs(wave.center.x - me.x) - 0.7f;
-                        bool coming = Mathf.Abs(me.x - slam.Order.ToX) > Mathf.Abs(wave.center.x - slam.Order.ToX);
-                        if (coming && gap < 0.65f && host.GetComponent<LanternMovement>().IsGrounded)
-                            hostInput.PressJump();
-                    }
+                    // A small jump, shortly before the wave arrives.
+                    float arrives = slam.Lands + (Mathf.Abs(from) - 1.9f) / settings.waveSpeed - time;
+                    if (arrives > 0f && arrives < 0.1f && host.GetComponent<LanternMovement>().IsGrounded)
+                        hostInput.PressJump();
                     break;
 
                 case SweepPattern sweep:
