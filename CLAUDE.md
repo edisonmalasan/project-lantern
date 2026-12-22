@@ -78,7 +78,7 @@ The script waits its turn if another agent is using Unity, then prints a short s
 
 - Exit code 0 means everything passed; 8 means a test failed or the project did not compile.
 - Results are in `game/TestResults/playmode.xml`: the `<test-run>` line has the totals, and each failed `<test-case>` has a `<message>`. For compile errors, search the command's output for `error CS`.
-- About 30 to 60 seconds with `game/Library` present. A fresh clone first imports for several minutes.
+- A full run takes about 17 minutes, because network tests run in real time. While working, run only what you need: `python tools/unity.py test ./game --mode PlayMode --filter GhostTests --output game/TestResults/part.xml --timeout 1800 --non-interactive -- -nographics`. A fresh clone first imports for several more minutes.
 - This runs PlayMode tests only. Put new tests in the PlayMode assembly, or change this command too.
 
 Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.
