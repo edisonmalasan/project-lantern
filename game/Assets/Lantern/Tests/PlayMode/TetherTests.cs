@@ -678,6 +678,9 @@ namespace Lantern.Tests
             host.Teleport(new Vector2(-60f, RestingY));
             guest.Teleport(new Vector2(0f, RestingY));
             yield return Until(() => host.IsGrounded && guest.IsGrounded, "both Lantern Spirits to land");
+            // A friend can be tethered to as well, so wait until the Guest sees the Host out of reach.
+            Transform friend = FriendSeenBy(rig.Guest).transform;
+            yield return Until(() => friend.position.x < -30f, "the Guest to see the Host gone");
         }
 
         private IEnumerator PlayInTestRoom()

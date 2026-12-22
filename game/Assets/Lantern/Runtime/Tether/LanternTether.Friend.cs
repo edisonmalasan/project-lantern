@@ -32,7 +32,8 @@ namespace Lantern
         // The holder's side, on the holder's PC.
         private LanternTether heldFriend, tapFriend;
         private Vector2 tie, tieSpeed;
-        private long tapPressedAt, agreedAt;
+        private long tapPressedAt;
+        private double agreedAt;
         private Transform flyTo;
         private float flyFrom;
 
@@ -93,7 +94,7 @@ namespace Lantern
             players.Add(this);
             ForgetThreads();
             waitHereUntil = hostFreeAt = hostPulledUntil = ownFreeAt = 0f;
-            agreedAt = step;
+            agreedAt = Time.realtimeSinceStartupAsDouble;
         }
 
         public override void OnStopNetwork() => players.Remove(this);
@@ -200,11 +201,13 @@ namespace Lantern
         private void CheckAgainstHost()
         {
             TetherLink shared = link.Value;
+            // The real clock: the network runs on it, and physics steps can race ahead of it after a hitch.
+            double clock = Time.realtimeSinceStartupAsDouble;
             if (IsAttached ? shared.Attached && shared.Id == attachment : !shared.Attached)
-                agreedAt = step;
-            else if (step - agreedAt > Steps(DisagreeSeconds))
+                agreedAt = clock;
+            else if (clock - agreedAt > DisagreeSeconds)
             {
-                agreedAt = step;
+                agreedAt = clock;
                 Release(keepSpeed: true, share: false);
                 ShareDetach(attachment);
             }

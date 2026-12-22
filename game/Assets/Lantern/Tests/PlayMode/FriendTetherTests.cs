@@ -134,6 +134,7 @@ namespace Lantern.Tests
         {
             const float top = 2f;
             float floor = ledge == Ledge.FriendFallingBeside ? -30f : FloorTop;
+            GameObject perch = null;
             var onLedge = new Vector2(0.4f, top + 0.4f);
             yield return Play(hostHolds, holderX: -30f, friendX: -20f, floorTop: floor);
             Block(0f, top - 0.5f, 12f, top);
@@ -161,18 +162,26 @@ namespace Lantern.Tests
             }
             else
             {
-                Put(friend, new Vector2(-2f, 6f));
-                yield return Until(() => friendOnHolder.transform.position.y < 3.5f &&
-                    friendOnHolder.transform.position.x > -3f, "the friend seen falling beside the ledge");
-                Assert.Less(friend.Velocity.y, -5f, "the friend is falling");
+                perch = Block(-2.5f, top - 0.5f, -1.5f, top);
+                Put(friend, new Vector2(-2f, top + 0.4f));
+                yield return Steps(30);
             }
 
             yield return Tap();
+            // The ground goes from under the friend as the holder taps.
+            if (perch != null)
+                Object.Destroy(perch);
             int tappedAt = now;
             Assert.IsFalse(holderTether.IsAttached);
             yield return null;
             Assert.IsTrue(holderTether.Line.enabled, "the holder sees the thread fly out at once");
 
+            if (perch != null)
+            {
+                yield return Until(() => friendTether.IsPulled, "the pull", 30);
+                Debug.Log($"Falling beside: the pull began {top + 0.4f - friend.Position.y:F2} below the ledge.");
+                Assert.Less(friend.Position.y, top - 0.5f, "the friend had fallen below the ledge");
+            }
             yield return Until(() => friend.IsGrounded && Mathf.Abs(friend.Position.y - (top + 0.4f)) < 0.05f &&
                 friend.Position.x > -0.4f, $"the friend to land on the ledge (at {friend.Position})", 60);
             Debug.Log($"Pulled onto the ledge, {ledge}: {(now - tappedAt) * Time.fixedDeltaTime:F2} s after the tap.");
@@ -208,7 +217,8 @@ namespace Lantern.Tests
             if (dash)
                 Assert.IsTrue(friend.IsDashing, "and the friend dashes");
             else
-                Assert.LessOrEqual(friend.Velocity.magnitude, settings.pullEndSpeed + 2f, "with little speed kept");
+                // Upwards may be an ordinary late jump: the friend stood on the floor a moment ago.
+                Assert.LessOrEqual(Mathf.Abs(friend.Velocity.x), settings.pullEndSpeed, "with little speed kept");
         }
 
         [UnityTest]
@@ -243,6 +253,7 @@ namespace Lantern.Tests
         public IEnumerator AfterAnyEndingTheFriendIsFreeForHalfASecond([Values(false, true)] bool hostHolds)
         {
             yield return Play(hostHolds);
+            int tooSoon = hostHolds ? TooSoon : TooSoon - 5;
             foreach (Ending ending in System.Enum.GetValues(typeof(Ending)))
             {
                 string when = ending.ToString();
@@ -279,19 +290,20 @@ namespace Lantern.Tests
 
                 holderThread.LetGo();
                 holderThread.Off = false;
-                yield return Until(NothingShown, $"both screens to show nothing after {when}", ended + TooSoon - now);
+                yield return Until(NothingShown, $"both screens to show nothing after {when}", ended + tooSoon - now);
                 Assert.IsFalse(friendTether.IsPulled, when);
                 yield return Steps(Mathf.Max(0, ended + 10 - now));
                 Put(holder, new Vector2(0f, RestingY));
                 Put(friend, new Vector2(4f, RestingY));
-                yield return Steps(Mathf.Max(0, ended + TooSoon - now));
+                yield return Steps(Mathf.Max(0, ended + tooSoon - now));
 
-                // Even a holder's PC that forgot to wait is refused by the Host.
+                // Even a holder's PC that forgot to wait is refused by the Host. A Guest's request takes about
+                // 0.1 s to get there, so it is sent that much sooner.
                 friendOnHolder.ForgetWaitsHere();
                 AimAtFriend();
                 holderThread.Press();
                 yield return Steps(15);
-                Assert.IsFalse(holderTether.IsAttached, $"held again 0.4 s after {when}");
+                Assert.IsFalse(holderTether.IsAttached, $"held again too soon after {when}");
                 holderThread.LetGo();
 
                 yield return Steps(Mathf.Max(0, ended + LongEnough - now));
