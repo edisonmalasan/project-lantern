@@ -40,6 +40,16 @@ Attack with left mouse or J (west button); hold up or down on Move for an up or 
 - Tune numbers in `Assets/Lantern/Resources/CombatSettings.asset`.
 - Anything the blade can hurt has a `Damageable` and a collider; only the Host changes its health. An attack that hurts players comes from an `AttackSource`.
 - `TakeControl` tells the code it replaces through `IMovementControl.Cancelled`. A knockback takes control, so a swing or pull must let go there.
+### Tether
+
+Hold right mouse or L (controller: left trigger or left shoulder) to attach to a glowing hook and swing; left and right pump the swing. Aim with the mouse or right stick, otherwise the movement direction, otherwise up and forward. The hook that would be chosen glows. Let go to fly on with the speed; jump leaves with a hop, dash leaves with a dash.
+
+- Tune numbers in `Assets/Lantern/Settings/Tether.asset`.
+- `LanternTether` (on the Lantern Spirit) swings on the owner's PC and tells the Host only what it is attached to.
+- It lets go by itself when pushed (`AddVelocity`), when other code calls `TakeControl` or `Teleport`, when the target goes, and while the pause menu is open. It will not attach while other code is in control.
+- To attach to a new kind of target, add a `TetherTarget` to it. Targets may move. One that is part of a networked object is told apart by that object and its `number`; a fixed hook in a room by its `number` alone, so no two may share one. Override `CanTether` to refuse for a while.
+- A gap a player can fall into needs a `FallReturn` trigger under it (see `Resources/TestRoom.prefab`).
+- Each room states its size with a `RoomBounds` component; the camera keeps its view inside it and cuts straight to the player after an instant move.
 
 ### Run the tests
 

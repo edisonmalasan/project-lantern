@@ -45,14 +45,22 @@ namespace Lantern.Tests
             }
         }
 
-        /// <summary>Starts both and waits until each side has both Lantern Spirits.</summary>
-        public IEnumerator Connect()
+        /// <summary>
+        /// Starts both and waits until each side has both Lantern Spirits. beforeGuestJoins runs while
+        /// the Host is still alone, for testing what someone joining late sees.
+        /// </summary>
+        public IEnumerator Connect(Func<IEnumerator> beforeGuestJoins = null)
         {
             Assert.IsTrue(Host.ServerManager.StartConnection(), "The Host could not start its server.");
             yield return WaitUntil(() => Host.IsServerStarted, "the Host's server to start");
 
             Host.ClientManager.StartConnection("127.0.0.1", port);
             yield return WaitUntil(() => Host.IsClientStarted, "the Host to join its own game");
+            if (beforeGuestJoins != null)
+            {
+                yield return WaitUntil(() => SpiritsSeenBy(Host).Length == 1, "the Host's Lantern Spirit");
+                yield return beforeGuestJoins();
+            }
 
             Guest.ClientManager.StartConnection("127.0.0.1", port);
             yield return WaitUntil(() => Guest.IsClientStarted, "the Guest to connect");
