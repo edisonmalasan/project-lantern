@@ -49,7 +49,7 @@ An accepted pull cancels the friend's heal, keeping the Light, and none can star
 
 ### Messages
 
-All are reliable: they can be late but not lost. When the friend's PC sends `ShakeOff`, the Host also sends `PullOver` to the other screens, so that a pull that ended early is not drawn on. Positions keep using `NetworkTransform`, unreliable, 30 times a second. Each attachment has an `id` that counts up, so a late message cannot end a newer Tether.
+All are reliable: they can be late but not lost. Positions keep using `NetworkTransform`, unreliable, 30 times a second. Each attachment has an `id` that counts up, so a late message cannot end a newer Tether.
 
 | Message | From → to | Meaning |
 |---|---|---|
@@ -59,6 +59,7 @@ All are reliable: they can be late but not lost. When the friend's PC sends `Sha
 | `ShakeOff()` | friend → Host | "Whoever holds me, stop." Sent on a jump, dash or instant move while their screen shows a thread on them, and whenever a pull of theirs ends |
 | `EndTether(id, refused)` | Host → holder | Refused, or ended by someone else |
 | `Pull(holder)` | Host → everyone, on the friend | The friend's PC moves; the others draw the thread for `pullTime` |
+| `PullOver()` | Host → everyone but the friend | Sent on each `ShakeOff`: a pull that ended early stops being drawn |
 | `link` (exists, add `id`) | Host → everyone | What to draw, also for late joiners |
 
 `EndTether` is needed as well as `link`. An attach and its end within one network tick may be merged, and the holder would never hear that it ended.
