@@ -31,4 +31,5 @@ MonoBehaviour:
   cameraSize: 7
   cameraSharpness: 10
   cameraHeightOffset: 1
+  cameraCutDistance: 5
   remoteSmoothingTicks: 2
