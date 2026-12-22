@@ -31,6 +31,8 @@ MonoBehaviour:
   downHitBounceSpeed: 13
   hostHitDistance: 4
   flashSeconds: 0.1
+  brightFlashGapSeconds: 0.333
+  softFlashStrength: 0.35
   hitPauseSeconds: 0.05
   hitSoundSeconds: 0.09
   hitSoundPitch: 320

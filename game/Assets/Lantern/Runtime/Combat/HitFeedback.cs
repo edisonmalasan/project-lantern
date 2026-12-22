@@ -16,7 +16,7 @@ namespace Lantern
 
         private readonly List<(SpriteRenderer real, SpriteRenderer still)> held = new();
         private AudioSource speaker;
-        private float pausedUntil;
+        private double pausedUntil;
 
         public bool IsPaused => held.Count > 0;
 
@@ -34,7 +34,9 @@ namespace Lantern
             speaker.PlayOneShot(Sound, settings.hitSoundVolume);
             SoundsPlayed++;
 
-            pausedUntil = Time.unscaledTime + settings.hitPauseSeconds;
+            // The real clock, not Time.unscaledTime, which lags behind during a physics step on a slow frame.
+            // A second hit during the pause moves the end later; pauses do not add up.
+            pausedUntil = Time.realtimeSinceStartupAsDouble + settings.hitPauseSeconds;
             Hold(gameObject);
             Hold(target);
         }
@@ -66,7 +68,7 @@ namespace Lantern
 
         private void LateUpdate()
         {
-            if (held.Count > 0 && Time.unscaledTime >= pausedUntil)
+            if (held.Count > 0 && Time.realtimeSinceStartupAsDouble >= pausedUntil)
                 LetGo();
         }
 

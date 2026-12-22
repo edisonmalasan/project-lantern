@@ -42,6 +42,26 @@ namespace Lantern.Tests
             Assert.IsEmpty(HeldPictures());
         }
 
+        [UnityTest]
+        public IEnumerator HitsInQuickSuccessionOnOneThingFlashSoftly()
+        {
+            var thing = new GameObject("Thing");
+            thing.AddComponent<SpriteRenderer>();
+
+            HitFlash.Show(thing);
+            var flash = thing.GetComponent<HitFlash>();
+            Assert.AreEqual(1f, flash.Strength, "The first flash is bright.");
+
+            yield return new WaitForSeconds(0.15f);
+            HitFlash.Show(thing);
+            Assert.That(flash.Strength, Is.GreaterThan(0f).And.LessThan(0.5f), "A second one right after is soft.");
+
+            yield return new WaitForSeconds(0.25f);
+            HitFlash.Show(thing);
+            Assert.AreEqual(1f, flash.Strength, "Bright again a third of a second later.");
+            Object.Destroy(thing);
+        }
+
         [Test]
         public void TheHitSoundIsMadeInCode()
         {
