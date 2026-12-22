@@ -29,6 +29,7 @@ namespace Lantern
         private int jumpTicksLeft;
 
         private LanternMovement movement;
+        private LanternTether tether;
         private GhostView view;
 
         /// <summary>Fallen with a friend still standing: floating, safe, and able to shove.</summary>
@@ -51,6 +52,7 @@ namespace Lantern
         {
             movement = GetComponent<LanternMovement>();
             Vitals = GetComponent<LanternVitals>();
+            tether = GetComponent<LanternTether>();
             view = gameObject.AddComponent<GhostView>();
             // Listening from the start puts this ahead of combat, which holds back a fallen player's steering.
             movement.InputRead += OnInput;
@@ -108,8 +110,10 @@ namespace Lantern
             }
 
             held = input;
-            // Every step, so that a Ghost goes on floating after anything else has taken or dropped control.
-            movement.TakeControl(this);
+            // Every step, so that a Ghost goes on floating after anything else has taken or dropped control. A
+            // friend's pull is left to finish.
+            if (!tether.IsPulled)
+                movement.TakeControl(this);
             if (input.AttackPressed)
                 Shove();
         }

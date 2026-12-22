@@ -12,7 +12,8 @@ namespace Lantern
     /// screen, also one that joins later, can draw the line.
     ///
     /// On a hook the Tether never stretches beyond the length it had when attached, but can go slack.
-    /// Everything about a Tether to a friend is in LanternTether.Friend.cs.
+    /// Everything about a Tether to a friend is in LanternTether.Friend.cs, and passing them Light is in
+    /// LanternTether.Light.cs.
     /// </summary>
     // Before LanternMovement, so attaching and letting go take effect in the same physics step.
     [DefaultExecutionOrder(-10)]
@@ -90,6 +91,7 @@ namespace Lantern
             movement.InputFiltered += OnInputFiltered;
             movement.Pushed += Drop;
             movement.Teleported += OnTeleported;
+            vitals.KnockedBack += OnKnockedBack;
         }
 
         private void OnDisable()
@@ -101,6 +103,7 @@ namespace Lantern
             movement.InputFiltered -= OnInputFiltered;
             movement.Pushed -= Drop;
             movement.Teleported -= OnTeleported;
+            vitals.KnockedBack -= OnKnockedBack;
         }
 
         public override void OnStartClient() => ApplyOwnership();
@@ -175,7 +178,7 @@ namespace Lantern
             LanternTether tapped = TakeTap(input.Held);
             if (IsAttached)
             {
-                bool lost = !Usable(target) ||
+                bool lost = !Usable(target) || FriendChanged ||
                     Vector2.Distance(movement.Position, target.Position) > settings.reach * settings.breakStretch;
                 // Lost rather than let go, so it was no tap.
                 if (lost)
@@ -220,8 +223,10 @@ namespace Lantern
             }
 
             line.enabled = true;
-            line.widthMultiplier = settings.lineWidth;
-            line.startColor = line.endColor = settings.lineColor;
+            // Wider as well as gold, so that colour is not the only sign.
+            bool gold = passingLight.Value;
+            line.widthMultiplier = gold ? settings.lightPassWidth : settings.lineWidth;
+            line.startColor = line.endColor = gold ? settings.lightPassColor : settings.lineColor;
             line.SetPosition(0, transform.position);
             line.SetPosition(1, end);
         }
@@ -286,10 +291,14 @@ namespace Lantern
 
         private void Attach(TetherTarget to)
         {
-            movement.TakeControl(this);
-            movement.RefreshAirDash();
             target = to;
             HoldIfFriend(to);
+            // A Ghost gives no swing: the thread only joins the two, and the holder moves as usual.
+            if (!heldAsGhost)
+            {
+                movement.TakeControl(this);
+                movement.RefreshAirDash();
+            }
             IsAttached = true;
             wasTight = false;
             pressedAt = Never;
@@ -313,21 +322,31 @@ namespace Lantern
             if (!IsAttached)
                 return;
 
+            bool swung = !heldAsGhost;
             IsAttached = false;
             target = null;
             LetGoOfFriend();
             movement.ReleaseControl(this);
-            if (keepSpeed && !movement.IsGrounded)
+            if (keepSpeed && swung && !movement.IsGrounded)
                 movement.KeepMomentum(settings.releaseAirDrag, settings.maxSpeed);
             if (share && IsSpawned && IsClientStarted)
                 ShareDetach(attachment);
         }
 
-        /// <summary>Jump and dash break a friend's hold, even when healing is about to swallow them.</summary>
+        /// <summary>
+        /// Jump and dash break a friend's hold, even when healing is about to swallow them. They also drop a
+        /// thread to a Ghost, which is no swing to launch from: the press is left to do what it usually does.
+        /// </summary>
         private void OnInputRead(ref MovementInput input)
         {
-            if (!HeldFast && (input.JumpPressed || input.DashPressed))
-                BreakFree();
+            if (input.JumpPressed || input.DashPressed)
+            {
+                if (!HeldFast)
+                    BreakFree();
+                if (heldAsGhost)
+                    Drop();
+            }
+            ReadHealForLight(ref input);
         }
 
         /// <summary>

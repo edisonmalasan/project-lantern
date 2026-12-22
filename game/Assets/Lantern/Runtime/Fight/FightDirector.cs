@@ -124,11 +124,11 @@ namespace Lantern
             ghost.SetReviveProgress(0f);
         }
 
-        /// <summary>
-        /// The one place the time of a revive is decided. The Tether will give the shorter time here while the
-        /// friend is tethered to the Ghost.
-        /// </summary>
-        private static float ReviveSeconds(LanternGhost ghost, LanternGhost friend) => Settings.reviveSeconds;
+        /// <summary>The one place the time of a revive is decided: shorter while the friend's Tether is on the Ghost.</summary>
+        private static float ReviveSeconds(LanternGhost ghost, LanternGhost friend) =>
+            friend.GetComponent<LanternTether>().HostHolds(ghost.GetComponent<LanternTether>())
+                ? Settings.tetheredReviveSeconds
+                : Settings.reviveSeconds;
 
         private static bool IsClose(LanternGhost one, LanternGhost other) =>
             Vector2.Distance(one.transform.position, other.transform.position) <= Settings.reviveDistance;

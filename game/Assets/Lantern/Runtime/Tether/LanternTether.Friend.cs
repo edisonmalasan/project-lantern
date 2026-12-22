@@ -32,6 +32,8 @@ namespace Lantern
 
         // The holder's side, on the holder's PC.
         private LanternTether heldFriend, tapFriend;
+        // Whether they were a Ghost when the thread took hold.
+        private bool heldAsGhost;
         private Vector2 tie, tieSpeed;
         private long tapPressedAt;
         private double agreedAt;
@@ -43,6 +45,7 @@ namespace Lantern
         private uint heldById;
         private FriendPull pull;
         private Transform pullHolder;
+        private bool pulledAsGhost;
         private float ownFreeAt;
         private bool controlsOff;
 
@@ -55,17 +58,14 @@ namespace Lantern
 
         // Host only.
         private float hostFreeAt, hostPulledUntil;
+        // Whether the friend this player's link is on was a Ghost when it was made.
+        private bool hostFriendWasFallen;
 
-        /// <summary>
-        /// Whether a friend's Tether may hold this player. #10: a Ghost may be held, to revive faster,
-        /// but gives no swing. Allow it here.
-        /// </summary>
-        public bool CanBeHeld => !IsFallen;
+        /// <summary>Whether a friend's Tether may hold this player. A Ghost may be held, to revive faster.</summary>
+        public bool CanBeHeld => true;
 
-        /// <summary>
-        /// Whether a tap may pull this player, asked on every PC. #10: a Ghost may be pulled. Allow it here.
-        /// </summary>
-        public bool CanBePulled => !IsFallen;
+        /// <summary>Whether a tap may pull this player, asked on every PC. A Ghost may be pulled to safety.</summary>
+        public bool CanBePulled => true;
 
         /// <summary>Owning player only: a friend's Tether has this player, or is pulling them.</summary>
         public bool IsHeld => pull != null || heldBy != null;
@@ -123,7 +123,7 @@ namespace Lantern
 
         private void ForgetThreads()
         {
-            HeldFast = false;
+            HeldFast = heldAsGhost = lightPress = false;
             heldFriend = tapFriend = heldBy = null;
             flyTo = pullThread = pullHolder = null;
             pull = null;
@@ -141,6 +141,7 @@ namespace Lantern
         private void HoldIfFriend(TetherTarget to)
         {
             heldFriend = to is FriendTarget friend ? friend.Friend : null;
+            heldAsGhost = heldFriend != null && heldFriend.IsFallen;
             tie = to.Position;
             tieSpeed = Vector2.zero;
         }
@@ -150,7 +151,11 @@ namespace Lantern
             if (heldFriend != null)
                 heldFriend.WaitHere(settings.reattachDelay);
             heldFriend = null;
+            heldAsGhost = false;
         }
+
+        /// <summary>Falling or getting up ends a Tether: a swing and a hold on a Ghost are not the same thing.</summary>
+        private bool FriendChanged => heldFriend != null && heldFriend.IsFallen != heldAsGhost;
 
         private void WaitHere(float seconds) => waitHereUntil = Mathf.Max(waitHereUntil, Time.time + seconds);
 
@@ -247,7 +252,7 @@ namespace Lantern
         private void FriendSideStep(bool off)
         {
             controlsOff = off;
-            if (pull != null && (off || !CanBePulled || Gone(pullHolder)))
+            if (pull != null && (off || !CanBePulled || IsFallen != pulledAsGhost || Gone(pullHolder)))
                 EndPull(keepSpeed: true);
 
             LanternTether holder = null;
@@ -287,7 +292,19 @@ namespace Lantern
             }
         }
 
-        private void OnTeleported() => BreakFree();
+        // A thread to a Ghost drives nothing, so being moved or knocked back has to drop it here.
+        private void OnTeleported()
+        {
+            BreakFree();
+            if (heldAsGhost)
+                Drop();
+        }
+
+        private void OnKnockedBack(Vector2 push)
+        {
+            if (heldAsGhost)
+                Drop();
+        }
 
         private void EndPull(bool keepSpeed)
         {
@@ -295,7 +312,10 @@ namespace Lantern
             pull = null;
             pullThread = null;
             movement.ReleaseControl(ended);
-            if (keepSpeed && !movement.IsGrounded)
+            if (IsFallen)
+                // A Ghost stops where the pull leaves it, instead of drifting on out of its friend's reach.
+                movement.KeepMomentum(0f, 0f);
+            else if (keepSpeed && !movement.IsGrounded)
                 movement.KeepMomentum(settings.releaseAirDrag, settings.pullEndSpeed);
             ownFreeAt = Time.time + settings.reattachDelay;
             // Tells the Host when the free time starts.
@@ -325,6 +345,7 @@ namespace Lantern
                 // Before pull is set: anything replaced is told, and must not end this one.
                 movement.TakeControl(next);
                 pull = next;
+                pulledAsGhost = IsFallen;
                 PullsStarted++;
                 Chime();
             }
@@ -388,6 +409,8 @@ namespace Lantern
             if (HostAllows(wanted))
             {
                 link.Value = wanted;
+                LanternTether friend = FriendOf(wanted);
+                hostFriendWasFallen = friend != null && friend.IsFallen;
                 return;
             }
 
@@ -461,12 +484,16 @@ namespace Lantern
 
         private void Update()
         {
-            // Someone who becomes a Ghost loses every Tether, to them and from them.
-            if (!IsSpawned || !IsServerStarted || !link.Value.Attached)
+            if (!IsSpawned || !IsServerStarted)
                 return;
 
+            HostPassLight();
+            if (!link.Value.Attached)
+                return;
+
+            // Someone who becomes a Ghost loses every Tether, to them and from them. A revive ends one too.
             LanternTether friend = FriendOf(link.Value);
-            if (IsFallen || (friend != null && !friend.CanBeHeld))
+            if (IsFallen || (friend != null && friend.IsFallen != hostFriendWasFallen))
                 HostEnd();
         }
 

@@ -24,6 +24,7 @@ namespace Lantern.Tests
             real = FallSettings.Current;
             settings = Object.Instantiate(real);
             settings.reviveSeconds = 0.8f;
+            settings.tetheredReviveSeconds = 0.5f;
             settings.shoveCooldownSeconds = 1.2f;
             settings.fadeOutSeconds = 0.5f;
             settings.fadeInSeconds = 0.2f;
