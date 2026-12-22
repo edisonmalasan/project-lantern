@@ -104,9 +104,6 @@ namespace Lantern
         [Tooltip("Width and height of the area the dummy's attack covers, centred on the dummy.")]
         public Vector2 dummyStrikeSize = new Vector2(5f, 1.2f);
 
-        [Tooltip("A player with no health left gets full health back after this many seconds. Only until Ghosts exist.")]
-        [Min(0)] public float dummyRecoverSeconds = 3f;
-
         [Tooltip("Where the Host puts a training dummy in the game room.")]
         public Vector2 roomDummyPosition = new Vector2(-11f, -0.5f);
 

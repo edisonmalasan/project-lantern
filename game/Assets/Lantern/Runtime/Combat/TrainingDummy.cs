@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using FishNet.Object;
 using UnityEngine;
 
@@ -21,8 +20,8 @@ namespace Lantern
         private Color bodyColour;
 
         // Host only.
-        private readonly Dictionary<LanternVitals, float> fallenSince = new();
-        private int lastAttack;
+        private FightDirector fight;
+        private int lastAttack, firstAttackThisFight;
         private float nextAttackAt, refillAt;
 
         // Every side: the attack being shown.
@@ -54,7 +53,6 @@ namespace Lantern
             // lastAttack keeps counting up: players remember which numbers have hurt them.
             shownAttack = 0;
             refillAt = 0f;
-            fallenSince.Clear();
         }
 
         public override void OnStartServer()
@@ -62,9 +60,15 @@ namespace Lantern
             damageable.ResetHealth(Settings.dummyHealth);
             damageable.Hurt += OnHurt;
             nextAttackAt = Time.time + Settings.dummyRestSeconds;
+            fight = FightDirector.For(NetworkManager);
+            fight.Restarted += StartAgain;
         }
 
-        public override void OnStopServer() => damageable.Hurt -= OnHurt;
+        public override void OnStopServer()
+        {
+            damageable.Hurt -= OnHurt;
+            fight.Restarted -= StartAgain;
+        }
 
         /// <summary>Host only: attack now. Returns the attack's number.</summary>
         public int StartAttack()
@@ -80,7 +84,7 @@ namespace Lantern
         {
             damage = Settings.dummyAttackDamage;
             // The one before the newest counts too: its report may still be on the way.
-            return attack >= 1 && attack <= lastAttack && attack >= lastAttack - 1;
+            return attack >= 1 && attack <= lastAttack && attack >= lastAttack - 1 && attack >= firstAttackThisFight;
         }
 
         private void Update()
@@ -106,20 +110,16 @@ namespace Lantern
                 nextAttackAt = Time.time + Settings.dummyWarningSeconds + Settings.dummyStrikeSeconds
                     + Settings.dummyRestSeconds;
             }
+        }
 
-            // Until Ghosts exist, give a fallen player their health back, so practice can go on.
-            foreach (NetworkObject spawned in ServerManager.Objects.Spawned.Values)
-            {
-                if (!spawned.TryGetComponent(out LanternVitals player))
-                    continue;
-
-                if (!player.IsFallen)
-                    fallenSince.Remove(player);
-                else if (!fallenSince.TryGetValue(player, out float since))
-                    fallenSince[player] = Time.time;
-                else if (Time.time - since >= Settings.dummyRecoverSeconds)
-                    player.Restore();
-            }
+        /// <summary>Host only: everyone is back at the start, so the dummy is too.</summary>
+        private void StartAgain()
+        {
+            refillAt = 0f;
+            damageable.ResetHealth(Settings.dummyHealth);
+            firstAttackThisFight = lastAttack + 1;
+            nextAttackAt = Time.time + Settings.dummyRestSeconds;
+            CancelAttack();
         }
 
         /// <summary>Each player's PC decides whether the attack touched its own Lantern Spirit.</summary>
@@ -154,6 +154,9 @@ namespace Lantern
         }
 
         private void OnHurt(int damage, LanternBlade attacker) => refillAt = Time.time + Settings.dummyResetSeconds;
+
+        [ObserversRpc]
+        private void CancelAttack() => shownAttack = 0;
 
         [ObserversRpc]
         private void ShowAttack(int attack)

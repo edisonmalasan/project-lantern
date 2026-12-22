@@ -42,6 +42,5 @@ MonoBehaviour:
   dummyStrikeSeconds: 0.25
   dummyRestSeconds: 2.5
   dummyStrikeSize: {x: 5, y: 1.2}
-  dummyRecoverSeconds: 3
   roomDummyPosition: {x: -11, y: -0.5}
   roomDummyAttacks: 1
