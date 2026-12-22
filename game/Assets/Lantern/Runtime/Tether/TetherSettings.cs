@@ -42,7 +42,7 @@ namespace Lantern
         [Min(1f)] public float breakStretch = 1.5f;
 
         [Header("Speed and letting go")]
-        [Tooltip("The fastest you can go while swinging, or flying after letting go.")]
+        [Tooltip("The fastest you can go while swinging, and the most letting go carries on. Falling afterwards is ordinary falling.")]
         [Min(1f)] public float maxSpeed = 22f;
         [Tooltip("Upward speed added when you press jump to leave a swing.")]
         [Min(0f)] public float releaseJumpSpeed = 13f;

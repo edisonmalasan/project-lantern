@@ -85,7 +85,7 @@ namespace Lantern
         }
 
         // Speed kept from a swing: while above zero, it replaces normal air slowing.
-        private float keptSpeedDrag, keptSpeedCap;
+        private float keptSpeedDrag;
 
         /// <summary>Raised when a push is applied, so that a Tether can let go.</summary>
         public event Action Pushed;
@@ -110,6 +110,7 @@ namespace Lantern
         /// For a swing that lets go in the air: the speed carries on, losing only airDrag each second,
         /// instead of the normal quick air slowing. Holding the other way still turns as quickly as usual.
         /// It lasts until landing, a wall, a dash or a push. upSpeed adds a jump on the way out.
+        /// speedCap limits the speed carried out; falling afterwards is ordinary falling.
         /// </summary>
         public void KeepMomentum(float airDrag, float speedCap, float upSpeed = 0f)
         {
@@ -120,7 +121,6 @@ namespace Lantern
             }
             velocity = Vector2.ClampMagnitude(velocity, speedCap);
             keptSpeedDrag = airDrag;
-            keptSpeedCap = speedCap;
             Face(velocity.x);
         }
 
@@ -212,7 +212,6 @@ namespace Lantern
                 {
                     Run(direction, deltaTime);
                     verticalMove = Fall(input.JumpHeld, deltaTime);
-                    LimitKeptSpeed();
                 }
             }
 
@@ -293,15 +292,6 @@ namespace Lantern
 
             velocity.x = Mathf.MoveTowards(velocity.x, direction * settings.runSpeed, keptSpeedDrag * deltaTime);
             return true;
-        }
-
-        private void LimitKeptSpeed()
-        {
-            if (keptSpeedDrag <= 0f)
-                return;
-
-            float widest = Mathf.Sqrt(Mathf.Max(0f, keptSpeedCap * keptSpeedCap - velocity.y * velocity.y));
-            velocity.x = Mathf.Clamp(velocity.x, -widest, widest);
         }
 
         private void Run(float direction, float deltaTime)
