@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using FishNet.Connection;
 using FishNet.Object;
@@ -78,6 +79,15 @@ namespace Lantern
         /// <summary>Owning player only: how often this player has heard a friend's thread take hold.</summary>
         public int SoundsPlayed { get; private set; }
 
+        /// <summary>Host only: a friend's pull of this player has just been allowed.</summary>
+        internal event Action PulledByFriend;
+
+        /// <summary>
+        /// Owning player only: while true, jumping and dashing do not shake off a friend, so that a player who is
+        /// held fast cannot refuse to be rescued by mashing them.
+        /// </summary>
+        internal bool HeldFast { get; set; }
+
         private bool IsFallen => vitals.IsFallen;
 
         internal bool MustWaitHere => Time.time < waitHereUntil;
@@ -113,6 +123,7 @@ namespace Lantern
 
         private void ForgetThreads()
         {
+            HeldFast = false;
             heldFriend = tapFriend = heldBy = null;
             flyTo = pullThread = pullHolder = null;
             pull = null;
@@ -123,6 +134,9 @@ namespace Lantern
 
         /// <summary>True when this player's Tether, as this screen knows it, is on that one.</summary>
         private bool HangsFrom(LanternTether other) => FriendOf(link.Value, other) != null;
+
+        /// <summary>Host only: true while this player's Tether is on that one.</summary>
+        internal bool HostHolds(LanternTether friend) => HangsFrom(friend);
 
         private void HoldIfFriend(TetherTarget to)
         {
@@ -476,6 +490,7 @@ namespace Lantern
             friend.hostPulledUntil = Time.time + settings.pullTime;
             // A pull counts as its whole time of pull, then the free time.
             friend.hostFreeAt = Mathf.Max(friend.hostFreeAt, friend.hostPulledUntil + settings.reattachDelay);
+            friend.PulledByFriend?.Invoke();
             friend.Pull(NetworkObject);
         }
 

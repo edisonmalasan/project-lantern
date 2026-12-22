@@ -141,6 +141,7 @@ namespace Lantern
                 player.Vitals.StartAgain();
                 player.SetGhost(false);
                 player.SetReviveProgress(0f);
+                player.GetComponent<LanternTether>().EndTethers();
                 player.ReturnToStart();
             }
             Restarted?.Invoke();

@@ -151,11 +151,12 @@ namespace Lantern
 
             step++;
             TetherInput input = InputSource?.Read(movement.Position) ?? default;
-            FriendSideStep(input.Off);
+            // Nothing takes hold as a restart fades the screen: neither this player's thread nor a friend's pull.
+            bool fading = TryGetComponent(out GhostView fade) && fade.IsFadingOut;
+            FriendSideStep(input.Off || fading);
             CheckAgainstHost();
-            // A fallen player cannot swing, healing means standing still, and nothing starts as a restart fades.
-            bool unable = vitals.IsFallen || vitals.ShouldStandStill
-                || TryGetComponent(out GhostView fade) && fade.IsFadingOut;
+            // A fallen player cannot swing, and healing means standing still.
+            bool unable = vitals.IsFallen || vitals.ShouldStandStill || fading;
             if (input.Off || !movement.enabled || unable)
             {
                 pressedAt = Never;
@@ -322,10 +323,10 @@ namespace Lantern
                 ShareDetach(attachment);
         }
 
-        /// <summary>Jump and dash always break a friend's hold, even when healing is about to swallow them.</summary>
+        /// <summary>Jump and dash break a friend's hold, even when healing is about to swallow them.</summary>
         private void OnInputRead(ref MovementInput input)
         {
-            if (input.JumpPressed || input.DashPressed)
+            if (!HeldFast && (input.JumpPressed || input.DashPressed))
                 BreakFree();
         }
 
