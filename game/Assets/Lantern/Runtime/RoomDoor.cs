@@ -11,15 +11,20 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// Sits on LanternNetwork.prefab and decides who gets in. The Host welcomes a player, the player gets
-    /// ready (loads the game scene) and says so, and only then does the Host spawn their Lantern Spirit.
+    /// Sits on LanternNetwork.prefab and decides who gets in. A player knocks, the Host welcomes or refuses,
+    /// a welcomed player gets ready (loads the game scene) and says so, and only then does the Host spawn
+    /// their Lantern Spirit. One place is always kept for the Host's own player, whoever connects first.
     /// It uses only FishNet messages, so it works over any kind of connection.
     /// </summary>
     public sealed class RoomDoor : Authenticator
     {
         private const float ShowOutSeconds = 3f;
 
-        private readonly HashSet<NetworkConnection> inside = new();
+        private readonly HashSet<NetworkConnection> welcomed = new();
+        private readonly HashSet<NetworkConnection> guests = new();
+
+        // Only the Host's own player can know this, because it uses this same component.
+        private readonly string hostKey = Guid.NewGuid().ToString();
 
         public override event Action<NetworkConnection, bool> OnAuthenticationResult;
 
@@ -32,25 +37,17 @@ namespace Lantern
         public override void InitializeOnce(NetworkManager networkManager)
         {
             base.InitializeOnce(networkManager);
+            networkManager.ServerManager.RegisterBroadcast<Hello>(OnHello, false);
             networkManager.ServerManager.RegisterBroadcast<Ready>(OnReady, false);
             networkManager.ServerManager.OnRemoteConnectionState += OnRemoteState;
             networkManager.ServerManager.OnServerConnectionState += OnServerState;
+            networkManager.ClientManager.RegisterBroadcast<Knock>(OnKnock);
             networkManager.ClientManager.RegisterBroadcast<Welcome>(OnWelcome);
             networkManager.ClientManager.RegisterBroadcast<Closed>(OnClosed);
         }
 
-        public override void OnRemoteConnection(NetworkConnection connection)
-        {
-            if (inside.Count >= GameSession.MaxPlayers)
-            {
-                NetworkManager.ServerManager.Broadcast(connection, new Closed { Why = SessionEnd.GameFull }, false);
-                StartCoroutine(ShowOut(connection));
-                return;
-            }
-
-            inside.Add(connection);
-            NetworkManager.ServerManager.Broadcast(connection, new Welcome(), false);
-        }
+        public override void OnRemoteConnection(NetworkConnection connection) =>
+            NetworkManager.ServerManager.Broadcast(connection, new Knock(), false);
 
         /// <summary>Host side: tells everyone that the Host is leaving.</summary>
         public void SayGoodbye() =>
@@ -67,23 +64,54 @@ namespace Lantern
                 connection.Disconnect(true);
         }
 
+        private void OnHello(NetworkConnection connection, Hello hello, Channel channel)
+        {
+            if (connection.IsAuthenticated || welcomed.Contains(connection))
+                return;
+
+            if (hello.HostKey != hostKey)
+            {
+                if (guests.Count >= GameSession.MaxPlayers - 1)
+                {
+                    NetworkManager.ServerManager.Broadcast(connection, new Closed { Why = SessionEnd.GameFull }, false);
+                    StartCoroutine(ShowOut(connection));
+                    return;
+                }
+
+                guests.Add(connection);
+            }
+
+            welcomed.Add(connection);
+            NetworkManager.ServerManager.Broadcast(connection, new Welcome(), false);
+        }
+
         private void OnReady(NetworkConnection connection, Ready ready, Channel channel)
         {
-            if (!connection.IsAuthenticated && inside.Contains(connection))
+            if (!connection.IsAuthenticated && welcomed.Contains(connection))
                 OnAuthenticationResult?.Invoke(connection, true);
         }
 
         private void OnRemoteState(NetworkConnection connection, RemoteConnectionStateArgs args)
         {
-            if (args.ConnectionState == RemoteConnectionState.Stopped)
-                inside.Remove(connection);
+            if (args.ConnectionState != RemoteConnectionState.Stopped)
+                return;
+
+            welcomed.Remove(connection);
+            guests.Remove(connection);
         }
 
         private void OnServerState(ServerConnectionStateArgs args)
         {
-            if (args.ConnectionState == LocalConnectionState.Stopped)
-                inside.Clear();
+            if (args.ConnectionState != LocalConnectionState.Stopped)
+                return;
+
+            welcomed.Clear();
+            guests.Clear();
         }
+
+        private void OnKnock(Knock knock, Channel channel) =>
+            NetworkManager.ClientManager.Broadcast(
+                new Hello { HostKey = NetworkManager.IsServerStarted ? hostKey : "" });
 
         private void OnWelcome(Welcome welcome, Channel channel)
         {
@@ -96,6 +124,15 @@ namespace Lantern
         }
 
         private void OnClosed(Closed closed, Channel channel) => TurnedAway?.Invoke(closed.Why);
+
+        private struct Knock : IBroadcast
+        {
+        }
+
+        private struct Hello : IBroadcast
+        {
+            public string HostKey;
+        }
 
         private struct Welcome : IBroadcast
         {

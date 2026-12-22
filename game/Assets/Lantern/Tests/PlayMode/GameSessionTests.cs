@@ -105,6 +105,39 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator GuestsWhoArriveBeforeTheHostsOwnPlayerCannotTakeTheHostsPlace()
+        {
+            var rig = new HostGuestRig();
+            try
+            {
+                ushort rigPort = rig.Host.TransportManager.Transport.GetPort();
+                Assert.IsTrue(rig.Host.ServerManager.StartConnection());
+                yield return HostGuestRig.WaitUntil(() => rig.Host.IsServerStarted, "the Host's server to start");
+                GameSession first = NewSession(rigPort), second = NewSession(rigPort);
+
+                first.Join(GameSession.DefaultAddress);
+                yield return Playing(first);
+                second.Join(GameSession.DefaultAddress);
+                yield return Ended(second);
+                Assert.AreEqual(SessionEnd.GameFull, second.LastEnd);
+
+                rig.Host.ClientManager.StartConnection(GameSession.DefaultAddress, rigPort);
+                yield return HostGuestRig.WaitUntil(
+                    () => HostGuestRig.SpiritsSeenBy(rig.Host).Length == 2, "the Host's own player to get in");
+
+                first.Leave();
+                yield return Ended(first);
+            }
+            finally
+            {
+                rig.Host.ClientManager.StopConnection();
+                rig.Host.ServerManager.StopConnection(true);
+                Object.Destroy(rig.Host.gameObject);
+                Object.Destroy(rig.Guest.gameObject);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator WhenTheGuestLeavesTheHostKeepsPlaying()
         {
             GameSession host = NewSession(), guest = NewSession();
@@ -203,9 +236,11 @@ namespace Lantern.Tests
             simulator.SetEnabled(true);
         }
 
-        private GameSession NewSession()
+        private GameSession NewSession() => NewSession(port);
+
+        private GameSession NewSession(ushort onPort)
         {
-            GameSession session = GameSession.Create(changesScenes: false, port);
+            GameSession session = GameSession.Create(changesScenes: false, onPort);
             sessions.Add(session);
             return session;
         }
