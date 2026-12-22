@@ -60,5 +60,9 @@ namespace Lantern
             get => current != null ? current : current = Resources.Load<FallSettings>("FallSettings");
             internal set => current = value;
         }
+
+        // Entering Play mode does not reset static fields.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetLastRun() => current = null;
     }
 }
