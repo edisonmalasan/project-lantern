@@ -34,10 +34,12 @@ namespace Lantern
             if (ValueAfter(args, "-lantern-leave-after") is { } seconds)
                 driver.StartCoroutine(LeaveAfter(float.Parse(seconds, CultureInfo.InvariantCulture)));
 
+            // Made before anything asks for Current, so that this start stays on the local network.
+            GameSession session = GameSession.Create();
             if (play)
-                GameSession.Current.Play();
+                session.Play();
             else
-                GameSession.Current.Join(address);
+                session.Join(address);
         }
 
         private static string ValueAfter(string[] args, string name)

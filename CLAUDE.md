@@ -22,7 +22,7 @@ The user is the only developer and is new to Unity. Explain steps in plain Engli
 
 Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/StartScreen.unity` and press the Play button, then choose Play (Host, port 7770) or Join. Opening `Playable.unity` instead skips the menu and starts a solo game. Escape or the controller's Start button opens Resume and Leave.
 
-`GameSession` starts, joins and leaves games; screens talk only to it. To try two copies of a development build on one PC, start them with `-lantern-play` and `-lantern-join 127.0.0.1`.
+`GameSession` starts, joins and leaves games; screens talk only to it. It uses Steam only in a built game started normally: the Editor, tests and command-line starts stay on the local network. No real Steam connection has run yet; see `docs/steam-testing.md`. To try two copies of a development build on one PC, start them with `-lantern-play` and `-lantern-join 127.0.0.1`.
 
 ### Movement
 
@@ -32,6 +32,17 @@ Move with A/D or the arrows, jump with Space, dash with Left Shift or K. On a co
 - `LanternMovement` runs only on the owner's PC. To push a Lantern Spirit call `AddVelocity`; to drive it for a while call `TakeControl` with an `IMovementControl`. The Host must ask the owner to do either.
 - Anything solid must be on the `Ground` layer.
 - Tests feed input by setting `LanternMovement.InputSource` to a `ScriptedInput`.
+
+### Tether
+
+Hold right mouse or L (controller: left trigger or left shoulder) to attach to a glowing hook and swing; left and right pump the swing. Aim with the mouse or right stick, otherwise the movement direction, otherwise up and forward. The hook that would be chosen glows. Let go to fly on with the speed; jump leaves with a hop, dash leaves with a dash.
+
+- Tune numbers in `Assets/Lantern/Settings/Tether.asset`.
+- `LanternTether` (on the Lantern Spirit) swings on the owner's PC and tells the Host only what it is attached to.
+- It lets go by itself when pushed (`AddVelocity`), when other code calls `TakeControl` or `Teleport`, when the target goes, and while the pause menu is open. It will not attach while other code is in control. A knockback, a down-hit bounce, falling and healing all end it, and a fallen or healing player cannot attach; the blade works while swinging.
+- To attach to a new kind of target, add a `TetherTarget` to it. Targets may move. One that is part of a networked object is told apart by that object and its `number`; a fixed hook in a room by its `number` alone, so no two may share one. Override `CanTether` to refuse for a while.
+- A gap a player can fall into needs a `FallReturn` trigger under it (see `Resources/TestRoom.prefab`).
+- Each room states its size with a `RoomBounds` component; the camera keeps its view inside it and cuts straight to the player after an instant move.
 
 ### Combat
 
@@ -58,10 +69,12 @@ The script waits its turn if another agent is using Unity, then prints a short s
 
 Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.
 
+Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that connects over the local network.
+
 ### Folders (inside `game/Assets`)
 
 - `Lantern/Runtime`: game code (assembly `Lantern`).
-- `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by `GameSession` and the tests) and `LanternSpirit.prefab`.
+- `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by `GameSession` and the tests), its variant `LanternNetworkSteam.prefab` (the same through Steam) and `LanternSpirit.prefab`.
 - `Lantern/Scenes`, `Lantern/Tests/PlayMode`.
 - `DefaultPrefabObjects.asset`: FishNet's list of spawnable prefabs. FishNet updates it; commit it.
 

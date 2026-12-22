@@ -6,13 +6,15 @@ using UnityEngine.UI;
 namespace Lantern
 {
     /// <summary>
-    /// Resume or Leave, opened with Escape or the controller's Start button. The game keeps running for
-    /// everyone; only this player's own controls stop while the menu is open.
+    /// Resume, Invite or Leave, opened with Escape or the controller's Start button. The game keeps running for
+    /// everyone; only this player's own controls stop while the menu is open. Only the Host sees Invite.
     /// </summary>
     public sealed class PauseMenu : MonoBehaviour
     {
+        private GameSession session;
         private GameObject menu;
-        private Button resume;
+        private Button resume, invite, leave;
+        private Text notice;
         private InputAction toggle, back;
         private InputActionMap stoppedControls;
 
@@ -23,10 +25,14 @@ namespace Lantern
             RectTransform column = MenuUi.Column(transform, "Pause menu", new Color(0f, 0f, 0f, 0.7f));
             menu = column.parent.gameObject;
             resume = MenuUi.Button(column, UiText.Resume, Close);
-            Button leave = MenuUi.Button(column, UiText.Leave, Leave);
+            invite = MenuUi.Button(column, UiText.Invite, () => session.Invite());
+            leave = MenuUi.Button(column, UiText.Leave, Leave);
             MenuUi.Label(column, UiText.PauseHint);
-            MenuUi.Chain(resume, leave);
+            notice = MenuUi.Message(column);
             menu.SetActive(false);
+
+            session = GameSession.Current;
+            session.Changed += ShowNotice;
 
             toggle = new InputAction("Pause", InputActionType.Button, "<Keyboard>/escape");
             toggle.AddBinding("<Gamepad>/start");
@@ -46,6 +52,8 @@ namespace Lantern
 
         private void OnDestroy()
         {
+            if (session != null)
+                session.Changed -= ShowNotice;
             toggle.Dispose();
             back.Dispose();
             GiveControlsBack();
@@ -59,7 +67,7 @@ namespace Lantern
 
         private void Open()
         {
-            if (GameSession.Current.State != SessionState.Playing)
+            if (session.State != SessionState.Playing)
                 return;
 
             // So that the button which picks Resume does not also make the Lantern Spirit act.
@@ -70,9 +78,17 @@ namespace Lantern
                 stoppedControls = controls;
             }
 
+            invite.gameObject.SetActive(session.IsHost);
+            if (session.IsHost)
+                MenuUi.Chain(resume, invite, leave);
+            else
+                MenuUi.Chain(resume, leave);
+            ShowNotice();
             menu.SetActive(true);
             MenuUi.Focus(resume);
         }
+
+        private void ShowNotice() => notice.text = session.Notice;
 
         private void Close()
         {
@@ -93,7 +109,7 @@ namespace Lantern
         private void Leave()
         {
             Close();
-            GameSession.Current.Leave();
+            session.Leave();
         }
     }
 }

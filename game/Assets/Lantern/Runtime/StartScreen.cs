@@ -25,7 +25,7 @@ namespace Lantern
             address = MenuUi.Field(column, session.Address);
             join = MenuUi.Button(column, UiText.Join, Join);
             cancel = MenuUi.Button(column, UiText.Cancel, session.Leave);
-            message = MenuUi.Label(column, "");
+            message = MenuUi.Message(column);
             MenuUi.Chain(play, address, join);
             address.onSubmit.AddListener(_ => Join());
 
@@ -36,6 +36,8 @@ namespace Lantern
 
             session.Changed += Show;
             Show();
+            // So that a player waiting here can accept a friend's invitation.
+            session.ListenForInvites();
         }
 
         private void OnDestroy()
@@ -63,7 +65,7 @@ namespace Lantern
             {
                 SessionState.Starting => UiText.Starting,
                 SessionState.Joining => UiText.Joining,
-                _ => UiText.Message(session.LastEnd)
+                _ => session.Notice != "" ? session.Notice : UiText.Message(session.LastEnd)
             };
             MenuUi.Focus(idle ? play : cancel);
         }
