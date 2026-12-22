@@ -142,28 +142,35 @@ namespace Lantern.Tests
         public IEnumerator FriendsSeeTheMoveToTheStartAsAJumpNotAGlide()
         {
             yield return ConnectAndCount(badConnection: true);
-            yield return StandAway();
             Vector2 hostStart = Ghost(host).StartPlace, guestStart = Ghost(guestOnHost).StartPlace;
 
-            Fell(guestOnHost);
-            Fell(host);
-
-            // Watch every frame until both have arrived, and a little longer.
-            var hostSeen = new List<float>();
-            var guestSeen = new List<float>();
-            float giveUpAt = Time.time + 10f, until = float.MaxValue;
-            while (Time.time < until)
+            // Twice, because a single lost message used to be enough to show a glide.
+            for (int time = 1; time <= 2; time++)
             {
-                Note(hostSeen, hostOnGuest);
-                Note(guestSeen, guestOnHost);
-                if (until == float.MaxValue && AtStart(hostOnGuest, host) && AtStart(guestOnHost, guestOnHost))
-                    until = Time.time + 0.5f;
-                Assert.Less(Time.time, giveUpAt, "Both should arrive.");
-                yield return null;
-            }
+                yield return RunApart();
+                float hostFrom = hostOnGuest.transform.position.x, guestFrom = guestOnHost.transform.position.x;
 
-            AssertOnlyTheEnds(hostSeen, HostAway.x, hostStart.x);
-            AssertOnlyTheEnds(guestSeen, GuestAway.x, guestStart.x);
+                Fell(guestOnHost);
+                Fell(host);
+
+                // Watch every frame until both have arrived, and a little longer.
+                var hostSeen = new List<float>();
+                var guestSeen = new List<float>();
+                float giveUpAt = Time.time + 10f, until = float.MaxValue;
+                while (Time.time < until)
+                {
+                    Note(hostSeen, hostOnGuest);
+                    Note(guestSeen, guestOnHost);
+                    if (until == float.MaxValue && AtStart(hostOnGuest, host) && AtStart(guestOnHost, guestOnHost))
+                        until = Time.time + 0.5f;
+                    Assert.Less(Time.time, giveUpAt, "Both should arrive.");
+                    yield return null;
+                }
+
+                AssertOnlyTheEnds(hostSeen, hostFrom, hostStart.x);
+                AssertOnlyTheEnds(guestSeen, guestFrom, guestStart.x);
+                yield return EveryoneIsBack();
+            }
         }
 
         [UnityTest]
@@ -364,6 +371,20 @@ namespace Lantern.Tests
                 () => Mathf.Abs(hostOnGuest.transform.position.x - HostAway.x) < 0.1f
                     && Mathf.Abs(guestOnHost.transform.position.x - GuestAway.x) < 0.1f,
                 "both screens to show them there");
+        }
+
+        /// <summary>
+        /// Both run away from the start places, as in a real game. Placing them would leave the friend's copy
+        /// holding old news from the network.
+        /// </summary>
+        private IEnumerator RunApart()
+        {
+            hostInput.Move = -1f;
+            guestInput.Move = 1f;
+            yield return new WaitForSeconds(1f);
+            hostInput.Move = guestInput.Move = 0f;
+            yield return new WaitForSeconds(1f);
+            Assert.Greater(guestOnHost.transform.position.x - hostOnGuest.transform.position.x, 12f, "Far apart.");
         }
 
         private static void Note(List<float> positions, LanternVitals seen)

@@ -1,4 +1,3 @@
-using System.Collections;
 using FishNet.Component.Transforming;
 using FishNet.Connection;
 using FishNet.Object;
@@ -15,6 +14,8 @@ namespace Lantern
     [RequireComponent(typeof(LanternMovement), typeof(LanternVitals))]
     public sealed class LanternGhost : NetworkBehaviour, IMovementControl
     {
+        private const int JumpTicks = 3;
+
         private readonly SyncVar<bool> isGhost = new();
         private readonly SyncVar<float> reviveProgress = new();
 
@@ -26,6 +27,7 @@ namespace Lantern
         private MovementInput held;
         private float nextShoveAt;
         private Bounds? room;
+        private int jumpTicksLeft;
 
         private LanternMovement movement;
         private GhostView view;
@@ -76,6 +78,8 @@ namespace Lantern
             Vitals.WasHit -= OnWasHit;
             director.Remove(this);
         }
+
+        public override void OnStopClient() => TimeManager.OnPostTick -= SayJumpAgain;
 
         internal void SetGhost(bool value) => isGhost.Value = value;
 
@@ -207,19 +211,21 @@ namespace Lantern
         /// <summary>Moves there so that friends see a jump, not a glide.</summary>
         private void MoveAtOnce(Vector2 place)
         {
-            // Physics smoothing would slide the picture from the old place, and the network would send the slide.
-            var body = GetComponent<Rigidbody2D>();
-            body.interpolation = RigidbodyInterpolation2D.None;
             GetComponent<NetworkTransform>().Teleport();
             movement.Teleport(place);
-            StartCoroutine(SmoothAgain(body));
+            // FishNet puts "this is a jump" in one packet only. If the Host loses or ignores it, the next
+            // one is shown as a glide, so the next few ticks say it too.
+            jumpTicksLeft = JumpTicks;
+            TimeManager.OnPostTick -= SayJumpAgain;
+            TimeManager.OnPostTick += SayJumpAgain;
         }
 
-        private static IEnumerator SmoothAgain(Rigidbody2D body)
+        // Runs after the NetworkTransform has sent this tick, so the mark goes with the next one.
+        private void SayJumpAgain()
         {
-            yield return new WaitForFixedUpdate();
-            // As LanternSpirit sets it for the owner.
-            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            GetComponent<NetworkTransform>().Teleport();
+            if (--jumpTicksLeft <= 0)
+                TimeManager.OnPostTick -= SayJumpAgain;
         }
     }
 }
