@@ -159,7 +159,7 @@ def main():
         put_back(settings)
     if code != 0 or not exe.exists():
         sys.exit(f"THE BUILD FAILED (exit {code}). No zip was made. "
-                 "Search game/Logs/unity-cli.log for 'error'.")
+                 "Search game/Logs/Editor.log for 'error'.")
 
     for path in folder.rglob("*"):
         if path.name.lower() in STEAM_FILES:
