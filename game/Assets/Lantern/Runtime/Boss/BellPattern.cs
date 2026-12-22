@@ -7,7 +7,8 @@ namespace Lantern
     {
         Slam,
         Sweep,
-        Toll
+        Toll,
+        Snare
     }
 
     /// <summary>
@@ -57,6 +58,7 @@ namespace Lantern
         {
             BellMove.Slam => new SlamPattern(order, settings),
             BellMove.Sweep => new SweepPattern(order, settings),
+            BellMove.Snare => new SnarePattern(order, settings),
             _ => new TollPattern(order, settings)
         };
 
@@ -223,6 +225,23 @@ namespace Lantern
             dashedThrough = dashing;
             return !dashing;
         }
+    }
+
+    /// <summary>
+    /// Hangs still while one player is marked and then held fast. The bell itself touches nobody; BellBoss
+    /// holds, frees and hurts the player.
+    /// </summary>
+    public sealed class SnarePattern : BellPattern
+    {
+        public SnarePattern(BellOrder order, BellSettings settings) : base(order, settings)
+        {
+            Warning = settings.snareWarningSeconds;
+            Length = Warning + settings.snareHoldSeconds;
+        }
+
+        public override Vector2 Rim(float time) => new Vector2(Order.ToX, settings.hangHeight);
+
+        public override bool Touches(float time, Bounds body, bool dashing) => false;
     }
 
     /// <summary>Slides to the middle, glows, and sends out rings, each with a gap.</summary>

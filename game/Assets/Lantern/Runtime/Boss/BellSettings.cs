@@ -129,6 +129,25 @@ namespace Lantern
         [Tooltip("Health a Toll costs.")]
         [Min(0)] public int tollDamage = 1;
 
+        [Header("Snare (two players only)")]
+        [Tooltip("Seconds of warning: a mark over one player.")]
+        [Min(0)] public float snareWarningSeconds = 1f;
+
+        [Tooltip("Seconds a caught player is held before they take damage.")]
+        [Min(0.1f)] public float snareHoldSeconds = 4f;
+
+        [Tooltip("Health the Snare costs a player who was not freed.")]
+        [Min(0)] public int snareDamage = 2;
+
+        [Tooltip("Hits by the friend that break the Snare. Tapping the Tether on the held player frees them too.")]
+        [Min(1)] public int snareHits = 3;
+
+        [Tooltip("Seconds from one Snare until there can be another.")]
+        [Min(0)] public float snareCooldownSeconds = 20f;
+
+        [Tooltip("Seconds into the fight before the first Snare.")]
+        [Min(0)] public float firstSnareSeconds = 10f;
+
         [Header("Clapper and weak point")]
         [Tooltip("Seconds the fight pauses when the Clapper breaks.")]
         [Min(0)] public float clapperBreakSeconds = 1f;

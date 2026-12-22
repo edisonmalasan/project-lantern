@@ -22,6 +22,8 @@ namespace Lantern.Tests
         {
             settings = Object.Instantiate(Resources.Load<BellSettings>("BellSettings"));
             settings.firstAttackSeconds = 1000f;
+            // No Snare unless a test asks for one, so that quick attacks are the ones that were there before.
+            settings.firstSnareSeconds = 1000f;
             BellSettings.Override = settings;
         }
 

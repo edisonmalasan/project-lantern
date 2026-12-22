@@ -48,6 +48,12 @@ MonoBehaviour:
   ringGapDegrees: 45
   ringGapRange: {x: -150, y: -30}
   tollDamage: 1
+  snareWarningSeconds: 1
+  snareHoldSeconds: 4
+  snareDamage: 2
+  snareHits: 3
+  snareCooldownSeconds: 20
+  firstSnareSeconds: 10
   clapperBreakSeconds: 1
   shellArmouredAfterClapper: 1
   weakPointOpensSeconds: 1

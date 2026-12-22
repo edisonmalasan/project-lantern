@@ -45,6 +45,7 @@ namespace Lantern
         private readonly SyncVar<int> fullHealth = new();
         // The number of the last Slam whose pull has been used up: there is one for each.
         private readonly SyncVar<int> spentSlam = new();
+        private readonly SyncVar<NetworkObject> snared = new();
 
         private readonly BellChooser chooser = new();
         private BellHealth health;
@@ -61,6 +62,13 @@ namespace Lantern
         private LanternTether puller;
         private int pulledSlam;
         private BellWeakPoint weakPoint;
+        // The Tether of the player this PC, as Host, has snared: a friend's pull frees them.
+        private LanternTether snaredTether;
+        private float fightStartedAt, lastSnareAt;
+        private SnareHealth snare;
+        // Owning player only: what holds them, and the player it is holding.
+        private readonly SnareHold snareHold = new();
+        private LanternTether heldFast;
 
         // Every PC: the attack being played.
         private BellPattern pattern;
@@ -107,6 +115,18 @@ namespace Lantern
         /// <summary>The middle of the bell on this screen.</summary>
         public Vector2 BellCentre => bell.position;
 
+        /// <summary>Every PC: the player held by the Snare, or none.</summary>
+        public NetworkObject Snared => snared.Value;
+
+        /// <summary>The thing the friend hits to break the Snare.</summary>
+        public Damageable Snare => snare;
+
+        /// <summary>Every PC: the player marked by a Snare that has not caught them yet, or none.</summary>
+        public Transform MarkedForSnare => IsRunning && pattern is SnarePattern && PatternTime < pattern.Warning
+            && ClientManager.Objects.Spawned.TryGetValue(pattern.Order.TargetId, out NetworkObject marked)
+                ? marked.transform
+                : null;
+
         private bool IsRunning => pattern != null && PatternTime >= 0f;
 
         private static BellSettings Settings => BellSettings.Current;
@@ -115,6 +135,8 @@ namespace Lantern
         {
             health = GetComponent<BellHealth>();
             weakPoint = GetComponentInChildren<BellWeakPoint>(true);
+            snare = GetComponentInChildren<SnareHealth>(true);
+            snare.Broken += OnSnareBroken;
             phase.OnChange += OnPhaseChanged;
         }
 
@@ -132,6 +154,7 @@ namespace Lantern
             clapper.Hurt += OnClapperHurt;
             director = FightDirector.For(NetworkManager);
             director.Restarted += OnRestarted;
+            snare.SetShielded(true);
             ResetFight();
         }
 
@@ -141,6 +164,7 @@ namespace Lantern
             clapper.Broken -= OnClapperBroken;
             clapper.Hurt -= OnClapperHurt;
             director.Restarted -= OnRestarted;
+            StopWatchingSnared();
             queued.Clear();
         }
 
@@ -149,6 +173,8 @@ namespace Lantern
             rim = new Vector2(restX.Value, Settings.hangHeight);
             tilt = 0f;
         }
+
+        public override void OnStopClient() => LetOwnPlayerGo();
 
         /// <summary>Host only: begin a fresh fight. Health depends on how many players are in the game now.</summary>
         public void StartFight()
@@ -263,12 +289,46 @@ namespace Lantern
             if (pattern != null && PatternTime > pattern.Length)
                 EndAttack();
             PlaceBell();
+            // The same on every PC: on the held player, so that the friend's blade finds it there.
+            snare.transform.position = Snared != null ? Snared.transform.position : transform.position;
         }
 
         private void FixedUpdate()
         {
-            if (IsClientInitialized && IsRunning)
+            if (!IsClientInitialized)
+                return;
+
+            HoldOwnPlayer();
+            if (IsRunning)
                 TouchOwnPlayer();
+        }
+
+        /// <summary>This PC holds its own player still while they are snared.</summary>
+        private void HoldOwnPlayer()
+        {
+            NetworkObject held = Snared;
+            if (held == null || !held.IsOwner)
+            {
+                LetOwnPlayerGo();
+                return;
+            }
+
+            heldFast = held.GetComponent<LanternTether>();
+            // Jumping or dashing must not shake off the friend who has come to pull.
+            heldFast.HeldFast = true;
+            snareHold.Movement = held.GetComponent<LanternMovement>();
+            if (!heldFast.IsPulled)
+                snareHold.Movement.TakeControl(snareHold);
+        }
+
+        private void LetOwnPlayerGo()
+        {
+            if (heldFast == null)
+                return;
+
+            heldFast.HeldFast = false;
+            snareHold.Movement.ReleaseControl(snareHold);
+            heldFast = null;
         }
 
         private void RunOnHost()
@@ -282,6 +342,8 @@ namespace Lantern
                 queued.Enqueue(BellPhase.Waiting);
 
             ApplyQueued();
+            if (pattern is SnarePattern)
+                RunSnare();
             WatchWeakPoint();
             UpdateWeakPoint();
         }
@@ -320,6 +382,61 @@ namespace Lantern
         private bool HasWeakPoint(LanternTether tether) =>
             tether.IsSpawned && !tether.GetComponent<LanternVitals>().IsFallen && tether.Shown == weakPoint;
 
+        /// <summary>
+        /// Marks, then holds, then hurts. The Snare ends early, without harm, if the player or everyone who
+        /// could free them is gone or down.
+        /// </summary>
+        private void RunSnare()
+        {
+            NetworkObject held = snared.Value;
+            LanternVitals target = held != null
+                ? held.GetComponent<LanternVitals>()
+                : Players().FirstOrDefault(player => player.ObjectId == pattern.Order.TargetId);
+            if (target == null || !target.IsSpawned || target.IsFallen
+                || !Players().Any(player => player != target && !player.IsFallen))
+            {
+                EndSnare();
+            }
+            else if (held == null)
+            {
+                if (PatternTime >= pattern.Warning)
+                    Catch(target);
+            }
+            else if (PatternTime >= pattern.Length)
+            {
+                EndSnare();
+                target.Hurt(Settings.snareDamage);
+            }
+        }
+
+        private void Catch(LanternVitals target)
+        {
+            snaredTether = target.GetComponent<LanternTether>();
+            snaredTether.PulledByFriend += OnSnaredPulled;
+            snared.Value = target.NetworkObject;
+            snare.ResetHealth(Settings.snareHits * CombatSettings.Current.bladeDamage);
+            snare.SetShielded(false);
+        }
+
+        /// <summary>Host only: stop the Snare here, and give the players the usual rest.</summary>
+        private void EndSnare()
+        {
+            CancelAttack(rim.x);
+            nextAttackAt = Time.time + Settings.restSeconds;
+        }
+
+        // A friend's Tether pulled the held player, or their blade broke the Snare.
+        private void OnSnaredPulled() => EndSnare();
+
+        private void OnSnareBroken() => EndSnare();
+
+        private void StopWatchingSnared()
+        {
+            if (snaredTether != null)
+                snaredTether.PulledByFriend -= OnSnaredPulled;
+            snaredTether = null;
+        }
+
         private void ApplyQueued()
         {
             // Something that reacts to a change may ask for another; the loop below takes it next.
@@ -353,6 +470,8 @@ namespace Lantern
                     Restore();
                     break;
                 case BellPhase.Fighting:
+                    if (Phase == BellPhase.Waiting)
+                        fightStartedAt = Time.time;
                     // After the Clapper's pause the bell gets a rest to climb back up, as after an attack.
                     nextAttackAt = Time.time
                         + (Phase == BellPhase.Waiting ? Settings.firstAttackSeconds : Settings.restSeconds);
@@ -378,6 +497,7 @@ namespace Lantern
             chooser.Reset();
             heldUntil = 0f;
             lastOpenAt = float.NegativeInfinity;
+            lastSnareAt = float.NegativeInfinity;
             holder = null;
 
             bool alone = Players().Count() < 2;
@@ -410,7 +530,8 @@ namespace Lantern
 
         private void ChooseAttack()
         {
-            List<LanternVitals> living = Players().Where(player => !player.IsFallen).ToList();
+            List<LanternVitals> everyone = Players().ToList();
+            List<LanternVitals> living = everyone.Where(player => !player.IsFallen).ToList();
             if (living.Count == 0)
             {
                 nextAttackAt = Time.time + Settings.restSeconds;
@@ -420,6 +541,11 @@ namespace Lantern
             var allowed = new List<BellMove> { BellMove.Slam, BellMove.Sweep };
             if (!IsClapperBroken)
                 allowed.Add(BellMove.Toll);
+            // The teamwork test: only with a friend standing who can free the one caught.
+            if (living.Count >= 2 && living.Count == everyone.Count
+                && Time.time >= fightStartedAt + Settings.firstSnareSeconds
+                && Time.time >= lastSnareAt + Settings.snareCooldownSeconds)
+                allowed.Add(BellMove.Snare);
 
             BellMove move = chooser.NextMove(allowed, count => Random.Range(0, count));
             int targetId = chooser.NextTarget(living.Select(player => player.ObjectId).ToList());
@@ -452,6 +578,10 @@ namespace Lantern
                     order.ToX = targetX >= 0f ? edge : -edge;
                     order.Speed = IsClapperBroken ? Settings.sweepSpeedAfterClapper : 1f;
                     break;
+                case BellMove.Snare:
+                    order.ToX = rim.x;
+                    lastSnareAt = Time.time;
+                    break;
                 default:
                     order.ToX = 0f;
                     order.Gaps = gaps ?? Enumerable.Range(0, Settings.ringCount)
@@ -465,6 +595,8 @@ namespace Lantern
             {
                 BellMove.Slam => Settings.slamDamage,
                 BellMove.Sweep => Settings.sweepDamage,
+                // The Snare hurts through BellBoss itself, not by touching.
+                BellMove.Snare => 0,
                 _ => Settings.tollDamage
             };
             restX.Value = order.ToX;
@@ -499,6 +631,13 @@ namespace Lantern
 
             BellPattern over = pattern;
             pattern = null;
+            // However a Snare ends, nobody stays held.
+            if (IsServerInitialized && over is SnarePattern)
+            {
+                StopWatchingSnared();
+                snared.Value = null;
+                snare.SetShielded(true);
+            }
             AttackEnded?.Invoke(over);
         }
 

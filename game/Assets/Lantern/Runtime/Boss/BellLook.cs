@@ -20,6 +20,7 @@ namespace Lantern
         private static readonly Color SweepColour = new Color(0.72f, 0.3f, 0.85f);
         private static readonly Color TollColour = new Color(1f, 0.88f, 0.45f);
         private static readonly Color WeakColour = new Color(0.45f, 1f, 0.95f);
+        private static readonly Color SnareColour = new Color(1f, 0.55f, 0.1f);
         private static readonly Color Dead = new Color(0.25f, 0.25f, 0.27f);
 
         [SerializeField] private Transform bell;
@@ -29,6 +30,8 @@ namespace Lantern
         private BellBoss boss;
         private SpriteRenderer lip, leftLip, rightLip, crown, core, chain, shadow, fin;
         private SpriteRenderer[] teeth, cracks;
+        private SpriteRenderer mark;
+        private readonly List<SpriteRenderer> bindings = new();
         private readonly List<SpriteRenderer> waves = new();
         private readonly List<SpriteRenderer> dots = new();
 
@@ -73,6 +76,7 @@ namespace Lantern
             core = Shape("Core", bell, 2);
             core.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
             fin = Shape("Fin", bell, -1);
+            mark = Shape("SnareMark", transform, 3);
             teeth = new[] { Tooth(-0.3f), Tooth(0f), Tooth(0.3f) };
             cracks = new[] { Crack(0.1f, 0.9f, 25f), Crack(-0.15f, 0.2f, -30f), Crack(0.15f, -0.5f, 20f) };
         }
@@ -90,6 +94,36 @@ namespace Lantern
             DrawShadow(pattern, warning, grown);
             DrawWaves(pattern, time);
             DrawRings(pattern, time);
+            DrawSnare(grown);
+        }
+
+        /// <summary>A diamond over the marked player, then one band across the held one for each hit left.</summary>
+        private void DrawSnare(float grown)
+        {
+            Transform marked = boss.MarkedForSnare;
+            mark.enabled = marked != null;
+            if (mark.enabled)
+            {
+                mark.transform.position = marked.position + Vector3.up * 1.2f;
+                mark.transform.rotation = Quaternion.Euler(0f, 0f, 45f);
+                mark.transform.localScale = Vector3.one * Mathf.Lerp(0.3f, 0.6f, grown);
+                mark.color = SnareColour;
+            }
+
+            int left = 0;
+            if (boss.Snared != null)
+                left = Mathf.CeilToInt((float)boss.Snare.Health / CombatSettings.Current.bladeDamage);
+            for (int i = 0; i < left; i++)
+            {
+                // On the Snare itself, so that a hit on it flashes.
+                SpriteRenderer band = Pooled(bindings, i, "Binding");
+                band.transform.SetParent(boss.Snare.transform, false);
+                band.transform.localPosition = new Vector2(0f, -0.25f + 0.25f * i);
+                band.transform.localRotation = Quaternion.Euler(0f, 0f, i % 2 == 0 ? 20f : -20f);
+                band.transform.localScale = new Vector3(1.3f, 0.14f, 1f);
+                band.color = SnareColour;
+            }
+            HideFrom(bindings, left);
         }
 
         /// <summary>The boss's health bar, or how to begin, at the top of the screen.</summary>
@@ -121,6 +155,7 @@ namespace Lantern
                 SlamPattern slam when boss.PatternTime < slam.Lands => SlamColour,
                 SweepPattern => SweepColour,
                 TollPattern => TollColour,
+                SnarePattern => SnareColour,
                 _ => colour
             };
             if (boss.Phase == BellPhase.Breaking)
