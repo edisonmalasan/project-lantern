@@ -11,6 +11,7 @@ namespace Lantern
         private void Start()
         {
             gameObject.AddComponent<PauseMenu>();
+            gameObject.AddComponent<RoomDummy>();
             if (GameSession.Current.State == SessionState.Idle)
                 GameSession.Current.Play();
         }
