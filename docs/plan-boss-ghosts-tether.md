@@ -178,7 +178,7 @@ Do the merges and step 0 first. Then both branch from that commit. No file below
 
 ## 4. Open questions
 
-None of these changes `docs/design.md`.
+None of these changes `docs/design.md`. The lead accepted every recommended answer on 2026-12-23 for the first playable test. The user can still change any of them after playing.
 
 | # | Question | Recommended answer |
 |---|---|---|

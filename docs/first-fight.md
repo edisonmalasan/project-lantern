@@ -92,7 +92,7 @@ The Host chooses every attack and sends its type, target and start time once. Ea
 | Thing | Start value |
 |---|---|
 | Ghost movement | Floats slowly in any direction, cannot be hurt |
-| Ghost help | One small shove that knocks away a ring or loosens a snare, every 6 seconds |
+| Ghost help | One small shove that knocks away a ring or a Slam's wave, every 6 seconds. (It cannot loosen a snare: Snare never happens while anyone is a Ghost.) |
 | Revive | A living friend stands next to the Ghost for 2.5 seconds, or 1.5 seconds while tethered. Being hit resets it |
 | After revival | 2 health, and 2 seconds in which nothing can hurt them |
 | Everyone down | Short fade, then players, health, Light and boss reset. Back in control within 3 seconds |
