@@ -115,6 +115,7 @@ namespace Lantern.Tests
                 }
             });
 
+            Assert.IsTrue(jumped);
             Assert.AreEqual(5, guestOnHost.Health);
         }
 

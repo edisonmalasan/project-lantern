@@ -189,6 +189,54 @@ namespace Lantern.Tests
             Assert.AreEqual(53, copy.Health);
         }
 
+        [UnityTest]
+        public IEnumerator TheAttackStopsCountingAtTheBlowThatBeatsTheBoss() => BlowAsTheAttackLands(clapper: false);
+
+        [UnityTest]
+        public IEnumerator TheAttackStopsCountingAtTheBlowThatBreaksTheClapper() => BlowAsTheAttackLands(clapper: true);
+
+        /// <summary>
+        /// Lands the blow in the very physics step in which a Slam reaches the Host's player, before the Host
+        /// has changed its state, and has the Guest report the same attack.
+        /// </summary>
+        private IEnumerator BlowAsTheAttackLands(bool clapper)
+        {
+            yield return EnterArena(badConnection: true);
+            yield return StartFight();
+            bool knockedBack = false;
+            host.KnockedBack += _ => knockedBack = true;
+            Damageable struck = clapper ? bell.Clapper : bell.GetComponent<BellHealth>();
+
+            int number = bell.ForceAttack(BellMove.Slam, host);
+            bell.gameObject.AddComponent<BeforeTheBoss>().Step = () =>
+            {
+                if (struck.Health == 0 || bell.Pattern == null || bell.PatternTime < 0f)
+                    return;
+
+                Bounds body = host.Body;
+                body.center -= bell.transform.position;
+                if (!bell.Pattern.Touches(bell.PatternTime, body, false))
+                    return;
+
+                struck.TakeHit(999, null);
+                guest.ReportBeingHit(bellOnGuest, number);
+            };
+            yield return HostGuestRig.WaitUntil(() => struck.Health == 0, "the Slam to reach the Host");
+            yield return new WaitForSeconds(0.6f);
+
+            Assert.IsFalse(knockedBack, "The Host's player was knocked back.");
+            Assert.AreEqual(5, host.Health);
+            Assert.AreEqual(5, guestOnHost.Health);
+        }
+
+        [DefaultExecutionOrder(-100)]
+        private sealed class BeforeTheBoss : MonoBehaviour
+        {
+            public System.Action Step;
+
+            private void FixedUpdate() => Step?.Invoke();
+        }
+
         private IEnumerator GuestLeaves()
         {
             rig.Guest.ClientManager.StopConnection();

@@ -301,7 +301,8 @@ namespace Lantern
                 return;
 
             HoldOwnPlayer();
-            if (IsRunning)
+            // The Host's own player is not even knocked back by an attack that no longer counts.
+            if (IsRunning && !(IsServerInitialized && pattern.Order.Number <= cancelledUpTo))
                 TouchOwnPlayer();
         }
 
@@ -344,6 +345,8 @@ namespace Lantern
                 queued.Enqueue(BellPhase.Waiting);
 
             ApplyQueued();
+            // After the changes, so that a Snare cancelled by the blow that beat the boss or broke the Clapper
+            // is gone before it could hurt anyone.
             if (pattern is SnarePattern)
                 RunSnare();
             WatchWeakPoint();
@@ -483,7 +486,6 @@ namespace Lantern
                     CancelAttack(rim.x);
                     break;
                 case BellPhase.Defeated:
-                    cancelledUpTo = lastAttack;
                     heldUntil = 0f;
                     CancelAttack(rim.x);
                     defeatResetAt = Time.time + Settings.defeatResetSeconds;
@@ -672,7 +674,8 @@ namespace Lantern
                 slam.HoldDownUntil(until);
         }
 
-        // These three happen in the middle of a hit, so they only ask for the change.
+        // These three happen in the middle of a hit, so they only ask for the change. A running attack stops
+        // counting at once, though: it must not hurt anyone while the change waits.
         private void OnClapperHurt(int damage, LanternBlade attacker)
         {
             if (Phase != BellPhase.Waiting || queued.Count > 0)
@@ -689,11 +692,16 @@ namespace Lantern
             if (Phase == BellPhase.Waiting)
                 return;
 
+            cancelledUpTo = lastAttack;
             clapperBroken.Value = true;
             queued.Enqueue(BellPhase.Breaking);
         }
 
-        private void OnBeaten() => queued.Enqueue(BellPhase.Defeated);
+        private void OnBeaten()
+        {
+            cancelledUpTo = lastAttack;
+            queued.Enqueue(BellPhase.Defeated);
+        }
 
         /// <summary>Host only: everyone was down and has been put back, so the fight begins again.</summary>
         private void OnRestarted()
