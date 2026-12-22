@@ -13,5 +13,10 @@ namespace Lantern
         /// Change the velocity as you like. Return false to give control back after this step.
         /// </summary>
         bool Step(ref Vector2 velocity, in MovementInput input, float deltaTime);
+
+        /// <summary>Something else took control away, such as a knockback. Let go cleanly.</summary>
+        void Cancelled()
+        {
+        }
     }
 }

@@ -34,8 +34,15 @@ namespace Lantern
         private int dashStepsLeft;
         private bool risingFromJump, airDashUsed;
 
+        /// <summary>Sees each step's input before movement uses it, and may hold parts of it back.</summary>
+        public delegate void InputHandler(ref MovementInput input);
+
+        public event InputHandler InputRead;
+
         public MovementSettings Settings => settings;
         public ILanternInput InputSource { get; set; }
+        /// <summary>-1 when facing left, 1 when facing right.</summary>
+        public float Facing => facing;
         public Vector2 Velocity => velocity;
         /// <summary>Where the Lantern Spirit is in physics. The drawn shape trails it by under one step.</summary>
         public Vector2 Position => Body.position;
@@ -47,12 +54,27 @@ namespace Lantern
         /// <summary>Adds a one-off push, such as knockback. It also ends a dash.</summary>
         public void AddVelocity(Vector2 change) => pushed += change;
 
-        /// <summary>Hands movement to other code until it returns false or is released.</summary>
+        /// <summary>Sends the Lantern Spirit upwards at this speed, however fast it was falling.</summary>
+        public void Bounce(float upSpeed)
+        {
+            velocity = new Vector2(Mathf.Clamp(velocity.x, -settings.runSpeed, settings.runSpeed), upSpeed);
+            pushed.y = 0f;
+            dashStepsLeft = 0;
+            LeaveGround();
+        }
+
+        /// <summary>
+        /// Hands movement to other code until it returns false or is released. Code that was in control
+        /// is told through Cancelled.
+        /// </summary>
         public void TakeControl(IMovementControl newControl)
         {
+            IMovementControl previous = control;
             control = newControl;
             dashStepsLeft = 0;
             risingFromJump = false;
+            if (previous != newControl)
+                previous?.Cancelled();
         }
 
         /// <summary>Gives control back, if this is still the code in control.</summary>
@@ -82,7 +104,9 @@ namespace Lantern
         private void ResetMotion()
         {
             velocity = pushed = Vector2.zero;
+            IMovementControl previous = control;
             control = null;
+            previous?.Cancelled();
             dashStepsLeft = 0;
             jumpPressedAt = groundedAt = dashStartedAt = Never;
             risingFromJump = airDashUsed = false;
@@ -93,6 +117,7 @@ namespace Lantern
         {
             float deltaTime = Time.fixedDeltaTime;
             MovementInput input = InputSource?.Read() ?? default;
+            InputRead?.Invoke(ref input);
             step++;
             if (input.JumpPressed)
                 jumpPressedAt = step;
@@ -152,13 +177,16 @@ namespace Lantern
             velocity += pushed;
             dashStepsLeft = 0;
             if (pushed.y > 0f)
-            {
-                // Off the ground: no jumping from it, and releasing jump must not cut the push short.
-                IsGrounded = false;
-                groundedAt = Never;
-                risingFromJump = false;
-            }
+                LeaveGround();
             pushed = Vector2.zero;
+        }
+
+        /// <summary>No jumping from here, and releasing jump must not cut the upward speed short.</summary>
+        private void LeaveGround()
+        {
+            IsGrounded = false;
+            groundedAt = Never;
+            risingFromJump = false;
         }
 
         private void TryDash()
