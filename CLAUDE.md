@@ -40,6 +40,7 @@ Attack with left mouse or J (west button); hold up or down on Move for an up or 
 - Tune numbers in `Assets/Lantern/Resources/CombatSettings.asset`.
 - Anything the blade can hurt has a `Damageable` and a collider; only the Host changes its health. An attack that hurts players comes from an `AttackSource`.
 - `TakeControl` tells the code it replaces through `IMovementControl.Cancelled`. A knockback takes control, so a swing or pull must let go there.
+
 ### Tether
 
 Hold right mouse or L (controller: left trigger or left shoulder) to attach to a glowing hook and swing; left and right pump the swing. Aim with the mouse or right stick, otherwise the movement direction, otherwise up and forward. The hook that would be chosen glows. Let go to fly on with the speed; jump leaves with a hop, dash leaves with a dash.
@@ -65,6 +66,19 @@ A fallen player with a friend standing is a Ghost: Move floats it, attack shoves
 - `LanternVitals.IsFallen` means not a living player, Ghost or not.
 - A Ghost stays inside the room's `RoomBounds`. `FallReturn` leaves a Ghost alone.
 - To push a Ghost, call `AddVelocity` on its owner's PC. It takes control back from anything that calls `TakeControl`.
+
+### The boss
+
+The game room is the arena of the boss, the Bell. It hangs still until somebody hits the Clapper under it: jump and swing up. When everyone falls the fight starts again by itself, and a beaten Bell hangs again after 8 seconds.
+
+- With two players standing, a diamond can mark one, who is then snared (held fast for 4 seconds, then hurt). The friend frees them by tapping the Tether on them or hitting the Snare 3 times.
+- Once the Clapper is broken, hold the Tether on the glowing point while the Bell is stuck in the floor: it stays down for up to 2 seconds and the friend's hits count double. Alone, it opens by itself.
+- A Ghost's shove knocks away a Toll ring or a Slam's wave.
+- Tune numbers in `Assets/Lantern/Resources/BellSettings.asset`.
+- The code is in `Lantern/Runtime/Boss`. `BellBoss` holds the Host's rules, each attack is a `BellPattern` class and `BellLook` draws it. `RoomBoss` (added by `GameSceneStart`) hangs the Bell in the scene's `BossArena` once this PC hosts.
+- The room is `Resources/BossArena.prefab`. `TestRoom.prefab` and the `TrainingDummy` are now only used by tests.
+- While snared, `LanternTether.HeldFast` stops jumping and dashing from shaking off the friend who came to pull.
+- Tests start from `BellTestBase`, where the Bell attacks only when a test calls `ForceAttack`.
 
 ### Run the tests
 
