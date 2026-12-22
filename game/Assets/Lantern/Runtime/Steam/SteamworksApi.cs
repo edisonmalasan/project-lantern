@@ -6,12 +6,18 @@ namespace Lantern.Steam
     /// <summary>The real Steam, through Steamworks.NET.</summary>
     public sealed class SteamworksApi : ISteamApi
     {
+        // Tells Steam which app this is, so a copied build should work without a steam_appid.txt beside it.
+        // Set before the first call into steam_api64.dll, which may read it only as it loads.
+        public SteamworksApi()
+        {
+            Environment.SetEnvironmentVariable("SteamAppId", SteamService.AppId.ToString());
+            Environment.SetEnvironmentVariable("SteamGameId", SteamService.AppId.ToString());
+        }
+
         public bool IsSteamRunning() => SteamAPI.IsSteamRunning();
 
-        public bool Start(uint appId, out string error)
+        public bool Start(out string error)
         {
-            // Tells Steam which app this is, so a copied build works without a steam_appid.txt beside it.
-            Environment.SetEnvironmentVariable("SteamAppId", appId.ToString());
             if (SteamAPI.InitEx(out error) != ESteamAPIInitResult.k_ESteamAPIInitResult_OK)
                 return false;
 
