@@ -153,8 +153,9 @@ namespace Lantern
             TetherInput input = InputSource?.Read(movement.Position) ?? default;
             FriendSideStep(input.Off);
             CheckAgainstHost();
-            // A fallen player cannot swing, and healing means standing still.
-            bool unable = vitals.IsFallen || vitals.ShouldStandStill;
+            // A fallen player cannot swing, healing means standing still, and nothing starts as a restart fades.
+            bool unable = vitals.IsFallen || vitals.ShouldStandStill
+                || TryGetComponent(out GhostView fade) && fade.IsFadingOut;
             if (input.Off || !movement.enabled || unable)
             {
                 pressedAt = Never;

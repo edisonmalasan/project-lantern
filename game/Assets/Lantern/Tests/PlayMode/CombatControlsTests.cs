@@ -191,14 +191,14 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator AFallenPlayerCannotMoveOrSwing()
+        public IEnumerator AFallenPlayerCannotJumpDashOrSwing()
         {
             yield return Connect();
             guestOnHost.Hurt(9);
             yield return HostGuestRig.WaitUntil(() => guest.IsFallen, "the Guest to fall");
             Vector2 start = Movement(guest).Position;
 
-            guestInput.Move = 1f;
+            // As a Ghost they can float, which the Ghost tests cover.
             guestInput.PressJump();
             guestInput.PressDash();
             guestInput.PressAttack();

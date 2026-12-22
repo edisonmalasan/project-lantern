@@ -56,6 +56,16 @@ A friend is a target too. Hold to swing from them; tap (let go within 0.18 s) to
 - A gap a player can fall into needs a `FallReturn` trigger under it (see `Resources/TestRoom.prefab`).
 - Each room states its size with a `RoomBounds` component; the camera keeps its view inside it and cuts straight to the player after an instant move.
 
+### Falling and getting up
+
+A fallen player with a friend standing is a Ghost: Move floats it, attack shoves. A friend standing close revives it. When everyone is down, the screens fade and all start again.
+
+- Tune numbers in `Assets/Lantern/Resources/FallSettings.asset`.
+- The code is in `Lantern/Runtime/Fight`. `FightDirector.For(NetworkManager)` is the Host's: listen to `Restarted` to put a fight back, listen to `Shoved` for what a Ghost can knock away, call `RequestRestart` to start over.
+- `LanternVitals.IsFallen` means not a living player, Ghost or not.
+- A Ghost stays inside the room's `RoomBounds`. `FallReturn` leaves a Ghost alone.
+- To push a Ghost, call `AddVelocity` on its owner's PC. It takes control back from anything that calls `TakeControl`.
+
 ### Run the tests
 
 Close the Editor, then from the repo root:

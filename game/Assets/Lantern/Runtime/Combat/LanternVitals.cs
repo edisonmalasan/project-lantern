@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using UnityEngine;
@@ -25,6 +26,9 @@ namespace Lantern
 
         /// <summary>Owning player only: push the Lantern Spirit away at this velocity.</summary>
         public event Action<Vector2> KnockedBack;
+
+        /// <summary>Host only: this player lost health.</summary>
+        public event Action WasHit;
 
         public int Health => health.Value;
         public int Light => light.Value;
@@ -125,6 +129,30 @@ namespace Lantern
                 health.Value = Settings.maxHealth;
         }
 
+        /// <summary>Host only: back up after falling, with this much health, and safe from harm for a while.</summary>
+        public void Revive(int withHealth, float safeSeconds)
+        {
+            if (!IsServerInitialized)
+                return;
+
+            health.Value = Mathf.Clamp(withHealth, 1, Settings.maxHealth);
+            hostHealDoneAt = 0f;
+            hostProtectedUntil = Time.time + safeSeconds;
+            ResetOwnTimers(Owner, safeSeconds);
+        }
+
+        /// <summary>Host only: as at the start of a fight, with full health and no Light.</summary>
+        public void StartAgain()
+        {
+            if (!IsServerInitialized)
+                return;
+
+            Restore();
+            light.Value = 0;
+            hostHealDoneAt = hostProtectedUntil = 0f;
+            ResetOwnTimers(Owner, 0f);
+        }
+
         internal void ReportBeingHit(AttackSource source, int attack) => CountAttackOnHost(source, attack);
 
         internal void RequestHeal() => StartHealOnHost();
@@ -164,7 +192,15 @@ namespace Lantern
             hostProtectedUntil = Time.time + Settings.protectedSeconds - Settings.hostGraceSeconds;
             hostHealDoneAt = 0f;
             ShowHurt(ownerAlreadyShowedIt);
+            WasHit?.Invoke();
             return true;
+        }
+
+        [TargetRpc]
+        private void ResetOwnTimers(NetworkConnection owner, float safeSeconds)
+        {
+            protectedUntil = Time.time + safeSeconds;
+            healDoneAt = 0f;
         }
 
         [ServerRpc]
