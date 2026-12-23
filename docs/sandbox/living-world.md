@@ -99,3 +99,57 @@ We left gravestones out so that nobody's Base fills with them. So:
 ### Any Biome, anywhere (with each Biome)
 
 Put down enough of its Blocks (section 1) in any layer and it **is** that Biome: its music, Mobs, fish and weather. It gives **no** chests, ore, boss place or find that is made with the World. A boss that needs a Biome accepts a made one if its place also has 40 × 20 open.
+
+## 3. Spreading and cleaning
+
+### The great stripe (step 6)
+
+At the Turning Point, two slanting bands turn at once: one **Hurry**, one of the World's own evil, **one in each half** (section 4).
+
+| Thing | Rule |
+|---|---|
+| Width | World width ÷ 50, so 40 in a Small World |
+| Shape | From the surface to the bottom of the Deep Halls, moving 1 Spot outwards for every 2 down |
+| Where it starts | 250 to 450 columns from the start (Small; larger Worlds in proportion), from the seed |
+| Leaves alone | Spots within 12 of a lit lamp, rooms of a Base, boss places, placed brass bricks |
+| Warning | The sky shows two slanting lights for 60 seconds, and the map draws where they will fall |
+
+### Creeping
+
+Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Spot within 3 (across, down or slanting) that its evil can turn. Loaded or not makes no difference; the Host does it for the whole World, a few chunks at a time.
+
+| When | Chance |
+|---|---|
+| Before the Turning Point | 1 in 40 |
+| After it | 1 in 10 |
+| After Brass Contrary is beaten | 1 in 20 (**halved**) |
+| Nobody playing | none |
+
+**What stops it:** a lit lamp's 12, a Base, a gap of **3 or more** empty Spots, placed brass bricks. **Choice:** 3, where world.md says 4; 4 still works.
+
+**What turns:** Hush: stone, silt, salt, ice, root soil, sand, vines. Crumble: stone, timber, brass ore, frost stone. Hurry: the Crumble's list and silt. Never back walls, never furniture.
+
+### Ways to clean
+
+| Way | What it does | Step |
+|---|---|---|
+| Lamps, trenches, tuning bell | As in world.md | 3, 6 |
+| **Clearing chalk** (thrown) | Cleans a 5 × 5 patch. Bought by the handful | 6 |
+| **Hand bellows** (held) | A puff 12 long, 3 wide, that cleans, or with another bottle turns ground Hush, Crumble or Hurry. Uses bottles | 6 |
+| **Wind organ** (after the Keeper) | A jet 30 long, 9 wide, that reshapes **Biomes**: with a Biome's cartridge it turns stone, soil and their kin into that Biome's Blocks. Never a placed room, boss place or ore | 8 |
+
+**Tests:** a sick Spot beside healthy stone and a lamp 12 away: never turns. A 3-wide gap: never crosses. With the chance set to 1 in 1, one tick turns exactly one Spot for each sick Spot that has one in reach.
+
+## 4. The World's two halves (steps 3 and 6, with each Biome)
+
+The seed picks which side of the start is the **cold half**. The other is the **green half**.
+
+| Cold half | Green half | Both or the middle |
+|---|---|---|
+| Frost Yard | Wild Glasshouse | Wave's Foot, one at each edge |
+| Locked Library, near that edge | Salt Flats, beyond the Glasshouse | Lamp Streets and Sunk Streets, middle |
+| Cisterns, mostly | Star Machine, deep under the Glasshouse | Wheelhouse, Heartworks, Deep Halls |
+| Bank Vault, Dark Square | Hanging Rain, Moth Loft | Windy Roofs, the Low Fires and Foundry, all the way across |
+| The Library's boss | Living roots and Glasshouse bosses | Great Pipe, Lamplighter's Rooms, everything else |
+
+**Test on any full World:** every Biome in the first two columns has its whole region on its own side of the start.
