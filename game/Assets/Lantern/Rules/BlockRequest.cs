@@ -16,7 +16,7 @@ namespace Lantern.Rules
         public readonly BlockKind Kind;
         public readonly BlockShape Shape;
 
-        /// <summary>For digging: the stage of the pick, and the Block they saw.</summary>
+        /// <summary>For digging: the power of the pick, and the Block they saw.</summary>
         public readonly int Pick;
         public readonly Block Seen;
 

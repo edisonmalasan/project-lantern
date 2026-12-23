@@ -19,7 +19,7 @@ namespace Lantern.Rules
         Silt = 4,
         Timber = 5,
         BrassOre = 6,
-        /// <summary>Hard ground: it needs a pick of stage 3.</summary>
+        /// <summary>Hard ground: its hardness is 3.</summary>
         HardStone = 7,
         /// <summary>Lies in hard ground, and is as hard.</summary>
         ColdIronOre = 8

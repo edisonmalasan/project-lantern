@@ -10,8 +10,6 @@ namespace Lantern.Rules
         /// <summary>Easy to dig, but no thread holds on it.</summary>
         Loose,
         Firm,
-        /// <summary>Firm, and only a pick of stage 3 digs it.</summary>
-        Hard,
         /// <summary>Firm, and nobody ever digs it.</summary>
         Shell
     }
@@ -19,6 +17,14 @@ namespace Lantern.Rules
     /// <summary>What a pick can dig, and how long it takes.</summary>
     public static class Digging
     {
+        // docs/sandbox/gear-and-growing.md, section 2: Blocks a second for a pick of power 1 to 10.
+        private static readonly float[] LooseSpeeds = { 3f, 3.5f, 4f, 4.5f, 5f, 5.5f, 6f, 6.5f, 7f, 8f };
+        private static readonly float[] FirmSpeeds = { 1.5f, 1.75f, 2f, 2.5f, 3f, 3.5f, 4f, 4.5f, 5f, 6f };
+        // Running is 9, and digging must never overtake it.
+        private const float FastestDigging = 8.5f;
+        // From this hardness on, a Block takes half as long again.
+        private const int Hard = 3;
+
         public static Ground GroundOf(BlockKind kind) => kind switch
         {
             BlockKind.None => Ground.Air,
@@ -28,36 +34,55 @@ namespace Lantern.Rules
             BlockKind.Silt => Ground.Loose,
             BlockKind.Timber => Ground.Firm,
             BlockKind.BrassOre => Ground.Firm,
-            BlockKind.HardStone => Ground.Hard,
-            BlockKind.ColdIronOre => Ground.Hard,
+            BlockKind.HardStone => Ground.Firm,
+            BlockKind.ColdIronOre => Ground.Firm,
             _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "This Block has no place in the table.")
         };
 
-        /// <summary>
-        /// How long a pick of this stage works on one Block, or null if it never gets through. One swing cuts a whole
-        /// column, so a tunnel grows by one Block in this time.
-        /// </summary>
-        public static float? SecondsFor(BlockKind kind, int pick)
+        /// <summary>The power a pick needs for a natural Block of this kind, or null if no pick opens it.</summary>
+        public static int? HardnessOf(BlockKind kind) => kind switch
         {
-            float speed = BlocksASecond(GroundOf(kind), pick);
-            return speed > 0f ? 1f / speed : (float?)null;
+            BlockKind.None => null,
+            BlockKind.Frame => null,
+            BlockKind.Stone => 1,
+            BlockKind.Rubble => 1,
+            BlockKind.Silt => 1,
+            BlockKind.Timber => 1,
+            BlockKind.BrassOre => 1,
+            BlockKind.HardStone => 3,
+            BlockKind.ColdIronOre => 3,
+            _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "This Block has no hardness.")
+        };
+
+        /// <summary>
+        /// How long a pick of this power works on one Block, or null if it never gets through. One swing cuts a whole
+        /// column, so a tunnel grows by one Block in this time. faster is the sum of everything that makes digging
+        /// faster, in percent.
+        /// </summary>
+        public static float? SecondsFor(Block block, int pick, int faster = 0)
+        {
+            if (!Opens(block, pick))
+                return null;
+            float[] speeds = GroundOf(block.Kind) == Ground.Loose ? LooseSpeeds : FirmSpeeds;
+            float speed = speeds[Math.Min(pick, speeds.Length) - 1] * (100 + faster) / 100f;
+            if (HardnessOf(block.Kind) >= Hard)
+                speed *= 2f / 3f;
+            return 1f / Math.Min(speed, FastestDigging);
         }
 
-        /// <summary>Whether this player may dig there. isProtected names Spots that must stay, such as those under a chest.</summary>
+        // What a player placed opens to any pick, so nobody is ever walled in and a mistake can be put right.
+        private static bool Opens(Block block, int pick) =>
+            HardnessOf(block.Kind) is int hardness && pick >= (block.IsPlaced ? 1 : hardness);
+
+        /// <summary>
+        /// Whether this player may dig there with a pick of this power. isProtected names Spots that must stay, such
+        /// as those under a chest.
+        /// </summary>
         public static Refusal MayDig(World world, Spot spot, int pick, Body player, Predicate<Spot> isProtected = null) =>
             !player.Reaches(spot) ? Refusal.TooFar
             : world[spot].Kind == BlockKind.Frame || isProtected != null && isProtected(spot) ? Refusal.Protected
             : world[spot].Kind == BlockKind.None ? Refusal.NothingThere
-            : SecondsFor(world[spot].Kind, pick) == null ? Refusal.PickTooWeak
+            : !Opens(world[spot], pick) ? Refusal.PickTooWeak
             : Refusal.None;
-
-        // docs/sandbox/weapons-and-rarity.md, section 5. The speeds in hard ground are our own guess.
-        private static float BlocksASecond(Ground ground, int pick) => ground switch
-        {
-            Ground.Loose => pick >= 7 ? 6f : pick >= 5 ? 5f : pick >= 3 ? 4f : pick >= 1 ? 3f : 0f,
-            Ground.Firm => pick >= 7 ? 4f : pick >= 5 ? 3f : pick >= 3 ? 2f : pick >= 1 ? 1.5f : 0f,
-            Ground.Hard => pick >= 7 ? 3f : pick >= 5 ? 2f : pick >= 3 ? 1.5f : 0f,
-            _ => 0f
-        };
     }
 }

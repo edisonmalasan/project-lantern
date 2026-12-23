@@ -19,42 +19,77 @@ namespace Lantern.Tests.Rules
         [TestCase(BlockKind.ColdIronOre, false, true)]
         public void TheFirstPickAndTheThreadKnowWhatABlockIsMadeOf(BlockKind kind, bool firstPickDigs, bool threadHolds)
         {
-            Assert.AreEqual(firstPickDigs, Digging.SecondsFor(kind, pick: 1) != null);
+            Assert.AreEqual(firstPickDigs, Digging.SecondsFor(new Block(kind), 1) != null);
             Assert.AreEqual(threadHolds, new Block(kind).HoldsThread);
         }
 
-        // docs/sandbox/weapons-and-rarity.md, section 5: a tunnel 2 high grows by this many Blocks a second.
-        [TestCase(BlockKind.Silt, new[] { 3.0, 4, 5, 6 })]
-        [TestCase(BlockKind.Stone, new[] { 1.5, 2, 3, 4 })]
-        public void ABetterPickDigsFaster(BlockKind kind, double[] tunnel)
-        {
-            double[] measured = new[] { 1, 3, 5, 7 }.Select(pick => 1 / (double)Digging.SecondsFor(kind, pick)).ToArray();
+        // docs/sandbox/gear-and-growing.md, section 2: a tunnel 2 high grows by this many Blocks a second, for power 1 to 10.
+        private static readonly double[] LooseSpeeds = { 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 8 };
+        private static readonly double[] FirmSpeeds = { 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6 };
 
-            Assert.That(measured, Is.EqualTo(tunnel).Within(0.001));
+        [Test]
+        public void EveryPowerHasItsSpeed([Range(1, 10)] int power)
+        {
+            double loose = LooseSpeeds[power - 1], firm = FirmSpeeds[power - 1];
+
+            Assert.AreEqual(loose, Speed(new Block(BlockKind.Silt), power), 0.001);
+            Assert.AreEqual(firm, Speed(new Block(BlockKind.Stone), power), 0.001);
+            Assert.AreEqual(power < 3 ? 0 : firm * 2 / 3, Speed(new Block(BlockKind.HardStone), power), 0.001, "hard");
         }
 
         [Test]
-        public void HardGroundOpensToThePickOfStageThree()
+        public void APowerAboveTenDigsLikeTen()
         {
-            Assert.IsNull(Digging.SecondsFor(BlockKind.HardStone, 2));
-            Assert.IsNotNull(Digging.SecondsFor(BlockKind.HardStone, 3));
+            Assert.AreEqual(8, Speed(new Block(BlockKind.Silt), 11), 0.001);
+            Assert.AreEqual(6, Speed(new Block(BlockKind.Stone), int.MaxValue), 0.001);
+        }
+
+        [TestCase(BlockKind.Silt, 7, 0, 6.0)]
+        [TestCase(BlockKind.Silt, 7, 25, 7.5)]
+        [TestCase(BlockKind.Silt, 7, 75, 8.5, TestName = "DiggingNeverOvertakesRunning")]
+        [TestCase(BlockKind.HardStone, 7, 75, 4.667)]
+        public void WhatMakesDiggingFasterAddsUp(BlockKind kind, int power, int faster, double expected)
+        {
+            Assert.AreEqual(expected, Speed(new Block(kind), power, faster), 0.001);
+        }
+
+        [TestCase(BlockKind.None, null)]
+        [TestCase(BlockKind.Frame, null)]
+        [TestCase(BlockKind.Stone, 1)]
+        [TestCase(BlockKind.Rubble, 1)]
+        [TestCase(BlockKind.Silt, 1)]
+        [TestCase(BlockKind.Timber, 1)]
+        [TestCase(BlockKind.BrassOre, 1)]
+        [TestCase(BlockKind.HardStone, 3)]
+        [TestCase(BlockKind.ColdIronOre, 3)]
+        public void EveryKindHasItsHardness(BlockKind kind, int? hardness) => Assert.AreEqual(hardness, Digging.HardnessOf(kind));
+
+        [Test]
+        public void WhatAPlayerPlacedOpensToAnyPick([Range(1, 10)] int power)
+        {
+            double firm = FirmSpeeds[power - 1];
+
+            Assert.AreEqual(firm * 2 / 3, Speed(default(Block).Placed(BlockKind.HardStone), power), 0.001);
+            Assert.AreEqual(firm, Speed(default(Block).Placed(BlockKind.Stone), power), 0.001);
         }
 
         [Test]
-        public void APickBetweenTwoStagesDigsLikeTheLowerOneAndNoPickDigsNothing()
+        public void WithoutAPickNothingIsDug([Values] BlockKind kind, [Values(0, -1, int.MinValue)] int power)
         {
-            Assert.AreEqual(Digging.SecondsFor(BlockKind.Stone, 3), Digging.SecondsFor(BlockKind.Stone, 4));
-            Assert.AreEqual(Digging.SecondsFor(BlockKind.Stone, 7), Digging.SecondsFor(BlockKind.Stone, 200));
-            Assert.IsNull(Digging.SecondsFor(BlockKind.Silt, 0));
-            Assert.IsNull(Digging.SecondsFor(BlockKind.Silt, -1));
+            Assert.IsNull(Digging.SecondsFor(new Block(kind), power));
+            Assert.IsNull(Digging.SecondsFor(default(Block).Placed(kind), power));
         }
 
         [Test]
-        public void WithoutAPickNothingIsDug([Values] BlockKind kind) => Assert.IsNull(Digging.SecondsFor(kind, 0));
+        public void AFrameNeverOpens() => Assert.IsNull(Digging.SecondsFor(default(Block).Placed(BlockKind.Frame), 10));
 
         [Test]
         public void ABlockWithoutAPlaceInTheTableIsAnError() =>
-            Assert.Throws<ArgumentOutOfRangeException>(() => Digging.GroundOf((BlockKind)60000));
+            Assert.Multiple(() =>
+            {
+                Assert.Throws<ArgumentOutOfRangeException>(() => Digging.GroundOf((BlockKind)60000));
+                Assert.Throws<ArgumentOutOfRangeException>(() => Digging.HardnessOf((BlockKind)60000));
+            });
 
         [Test]
         public void ABlockThatIsSwitchedOffHoldsNoThread()
@@ -75,7 +110,10 @@ namespace Lantern.Tests.Rules
         public void EveryKindOfBlockHasAPlaceInTheTable()
         {
             foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
+            {
                 Assert.DoesNotThrow(() => Digging.GroundOf(kind), kind.ToString());
+                Assert.DoesNotThrow(() => Digging.HardnessOf(kind), kind.ToString());
+            }
         }
 
         // In the middle of the Spot (10, 10).
@@ -122,8 +160,22 @@ namespace Lantern.Tests.Rules
         {
             World world = Solid(BlockKind.HardStone);
 
-            Assert.AreEqual(Refusal.PickTooWeak, Digging.MayDig(world, new Spot(12, 10), 1, Player));
+            Assert.AreEqual(Refusal.PickTooWeak, Digging.MayDig(world, new Spot(12, 10), 2, Player));
             Assert.AreEqual(Refusal.None, Digging.MayDig(world, new Spot(12, 10), 3, Player));
+        }
+
+        [Test]
+        public void SomebodyWalledInByAFriendGetsOutWithTheFirstPick()
+        {
+            // Natural hard stone all around, but for the one Block the friend put in the doorway.
+            World world = Solid(BlockKind.HardStone);
+            world[new Spot(10, 10)] = default;
+            world[new Spot(11, 10)] = default(Block).Placed(BlockKind.HardStone);
+
+            Assert.AreEqual(Refusal.None, Digging.MayDig(world, new Spot(11, 10), 1, Player));
+            Assert.AreEqual(Refusal.PickTooWeak, Digging.MayDig(world, new Spot(9, 10), 1, Player));
+            Assert.AreEqual(Refusal.PickTooWeak, Digging.MayDig(world, new Spot(11, 10), 0, Player), "without a pick");
+            Assert.AreEqual(Refusal.Protected, Digging.MayDig(world, new Spot(11, 10), 1, Player, spot => true));
         }
 
         [Test]
@@ -152,6 +204,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.Protected, Digging.MayDig(world, new Spot(11, 10), 100, Player, spot => spot == new Spot(11, 10)));
             Assert.AreEqual(Refusal.None, Digging.MayDig(world, new Spot(11, 11), 100, Player, spot => spot == new Spot(11, 10)));
         }
+
+        private static double Speed(Block block, int power, int faster = 0) => 1 / (double?)Digging.SecondsFor(block, power, faster) ?? 0;
 
         private static World Solid(BlockKind kind, BlockShape shape = BlockShape.Full)
         {
