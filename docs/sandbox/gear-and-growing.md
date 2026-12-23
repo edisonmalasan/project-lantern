@@ -601,3 +601,85 @@ Stand in undo water, touch no thread, **hold down for one second**, and you go b
 | The Good Watch | **The Everywhere Watch**, section 4 |
 | Any Quarter pick | the same with reach +4 |
 
+## 7. Vaults, mist, benches, an hour
+
+### Four vaults that travel with you
+
+Each holds 40, belongs to your character and is the same in every World. Nobody else can open them.
+
+| Vault | From | How you reach it | Its own trick | Step |
+|---|---|---|---|---|
+| **Luggage Ticket** | Lost Property | From the bag, anywhere. A small suitcase comes flying and stands beside you for 30 s | The bundle you lost comes here | 4 |
+| **Cold Box** | Special Delivery | Put it down, at home | Fish, food, plants and animals in it stay fresh: they count as nearby for cooking, 40 Blocks | 6 |
+| **Costume Trunk** | Cue's second shelf | Put it down | Holds whole saved sets. Change into one from it with one press | 7 |
+| **Bag without a Bottom** | the evil's boss (Hold Still or Going Down), 10 of its pieces, 10 blue copper | From the bag | **What no longer fits into your bag goes in here** (switch it off if you like). **Potions, flasks, special shots and instruments work out of it** | 6 |
+
+None opens while a boss is awake, except the Bag for its potions. **New:** using things out of a vault was left out before; it is allowed now, but only for this one, so that there is one place to look.
+
+### Mist recipes
+
+In the mist of a place of remembrance ([living World](living-world.md), section 2) a Clock Bench shows these too. All step 5, if not said otherwise.
+
+| Thing | Made from | What it is |
+|---|---|---|
+| **Bottled mist** → 5 | 1 glass, standing in it | The material for the rest |
+| **Unseen coating** → 30 | 1 bottled mist, 2 silt pearls | The machines sheet needs a source for it |
+| **Finding glass** | 5 bottled mist, 4 glass, 4 blue copper | Shows unseen Blocks |
+| **Old photograph** | 1 bottled mist, 1 paper wing | A picture of who stands before it, a bit wrong |
+| **Pale furniture** (each) | 1 bottled mist, 6 timber | You see through it a little |
+| **Soot Feather** | 5 bottled mist, 1 vane feather | −15 Luck, 8% more damage (step 6) |
+| **Stopped pocket watch** | 1 bottled mist, 3 cogs | The Long Dim, for half the price |
+| **Lantern for the late** | 3 bottled mist, 1 lamp | Memorial lamp that shows the name and the last joke of whoever fell |
+
+### Benches after the six
+
+"Six stations, and that is all" was right for the first Worlds. Later there are four more, and none of them does anything that one of the six did.
+
+| Bench | From | For | Step |
+|---|---|---|---|
+| **Dipping Tray** | made | Flasks | 5 |
+| **Joining Bench** | Tam | Joining in several steps | 5 |
+| **Hand press** | Stop Press | Posters, pictures, Shaped Blocks | 7 |
+| **Night Desk** | House Rules, 10 black enamel, 20 timber | Everything from quarters and hours | 8 |
+
+**Beside a liquid:** some things are made at a Workbench or Clock Bench with that liquid within 3 Blocks, and it is not used up: water (silt Blocks → clay → **planter pots**), wax (**candles**, 4 from 1), molten brass (**brass Blocks**, half the ore). Step 6, brass 8.
+
+### The Night Desk
+
+Each win at a tower gives about 15 quarters of its kind. All of step 8.
+
+| Thing | Costs |
+|---|---|
+| Quarterstaff, Half a Chance, Third Wish, Full House | 10 quarters of its Class, 6 dawn metal |
+| The Long Hand (Line) | 10 flock quarters, 6 dawn metal |
+| The Quarters: cage | 6 of its Class, 10 dawn metal |
+| The Quarters: coat, boots | 8 and 6 of any kind, 10 dawn metal each |
+| Quarter pick (four looks) | 8 of one kind, 6 dawn metal |
+| Quarter Wings | 10 of any kind, 8 dawn metal |
+| **A whole hour** | 1 of each kind and 2 half an hour, or 4 half an hour |
+| A weapon of the four below | see there |
+
+**Everything for one Class** (weapon, set, pick, wings) costs 48 quarters: a bit more than three towers' worth if you swap in undo water, so after the first round everybody has the best part of a set.
+
+### Made with an hour
+
+**An hour is a whole one that somebody missed.** Every thing with an hour in it is made of weapons you have loved: they go in, with their stage and all, and **undo water gives them back.**
+
+| Weapon | Class | Made from | What it does |
+|---|---|---|---|
+| **All My Yesterdays** | Steel | 2 hours, any 6 Steel weapons from 6 stages, 10 dawn metal | Each blow is **one of the weapons you put in**, in turn, grown large and made of light, with its own trick, and they overtake each other. The order is the order in which you put them in. So no two are alike |
+| **Second Post** | Shot | 2 hours, any 4 Shot weapons, all 8 kinds of special shot (10 each), 10 dawn metal | Shoots small parcels. Each flies like one of the four and opens as one of the eight. The address is always right: a parcel that misses comes round again, once |
+| **Long Exposure** | Spark | 2 hours, any 4 Spark weapons, 10 gems, 10 dawn metal | Hold: for 3 s your way, your thread and your dashes stay in the air as a line of light. Let go, and all that touches the line is hit, in the order in which you drew it. Each Light more makes it a second longer |
+| **Family Reunion** | Flock | 2 hours, any 4 Flock weapons, 1 cake, 10 dawn metal | All four kinds of helper at once, on **one** helper key each. Every 30 s they all come together for a photograph: *flash*, and what was in the picture has done its last quick move for 5 s |
+
+**One before each, stage 7,** so that the hour does not only count at the end. 1 hour, 10 clock silver, and one weapon that you have upgraded to stage 7:
+
+| Weapon | Class | From | What it does |
+|---|---|---|---|
+| **Good Old Blade** | Steel | Stray Hand | The third on the beat flies off as a copy, 12 Blocks far |
+| **Same Old Bow** | Shot | Springbow | A full shot leaves a second one on its way, which starts when the first has hit |
+| **Everlasting Candle** | Spark | Pocket Candle | Its flames on the walls never go out, up to 12, and all jump at once |
+| **The Kettle's Mother** | Flock | Walking Kettle | A large kettle. Each hit pours a small one, up to four |
+
+So the four weapons with which everybody began on the first evening are there again at the end.
+
