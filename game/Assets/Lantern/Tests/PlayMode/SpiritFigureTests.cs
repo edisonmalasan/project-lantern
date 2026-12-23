@@ -84,16 +84,19 @@ namespace Lantern.Tests
             yield return Connect(badConnection: true);
             yield return OldPlacesArrive();
 
-            // The blade shows as soon as the swing is known, and the figure turns later in the same frame.
+            // The blade shows as soon as the swing is known, and the figure turns later in the same frame:
+            // so one frame after the blade is seen, it must have turned.
             Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Left));
-            yield return HostGuestRig.WaitUntil(
-                () => Slash(guest).enabled && Figure(guest).Facing == -1f, "the owner to see it turn and swing");
+            yield return HostGuestRig.WaitUntil(() => Slash(guest).enabled, "the owner to see the swing");
+            yield return null;
+            Assert.AreEqual(-1f, Figure(guest).Facing, "It turns to where it swings.");
             Bounds blade = Slash(guest).bounds;
             Assert.AreEqual(guest.transform.position.x - CombatSettings.Current.bladeReach, blade.min.x, 0.15f, "As far as the blade reaches.");
             Assert.AreEqual(guest.transform.position.x, blade.max.x, 0.1f);
 
-            yield return HostGuestRig.WaitUntil(
-                () => Slash(guestOnHost).enabled && Figure(guestOnHost).Facing == -1f, "the friend to see it turn and swing");
+            yield return HostGuestRig.WaitUntil(() => Slash(guestOnHost).enabled, "the friend to see the swing");
+            yield return null;
+            Assert.AreEqual(-1f, Figure(guestOnHost).Facing, "It turns on the friend's screen too.");
             yield return HostGuestRig.WaitUntil(
                 () => !Slash(guest).enabled && !Slash(guestOnHost).enabled, "the swing to fade");
         }
