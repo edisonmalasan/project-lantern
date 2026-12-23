@@ -116,7 +116,9 @@ namespace Lantern
 
             piece.Shape.sprite = PictureSheet.For(picture is "glow" or "puff" ? "dangers" : "signs")[picture];
             piece.Shape.sortingOrder = order;
-            piece.Shape.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, 0f, turn));
+            // Those on the floor have the same order as a Slam's wave, so they are a little further from the camera, behind it.
+            piece.Shape.transform.SetPositionAndRotation(
+                new Vector3(at.x, at.y, order == OnFloor ? 0.02f : 0f), Quaternion.Euler(0f, 0f, turn));
             piece.Speed = speed;
             piece.From = from;
             piece.To = to;

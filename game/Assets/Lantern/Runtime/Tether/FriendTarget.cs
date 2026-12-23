@@ -44,7 +44,8 @@ namespace Lantern
             var part = new GameObject(called).AddComponent<SpriteRenderer>();
             float unscale = 1f / transform.lossyScale.y;
             part.transform.SetParent(transform, false);
-            part.transform.localPosition = Vector3.up * (Middle * unscale);
+            // It has the same order as a Slam's wave, so it is a little further from the camera, behind it.
+            part.transform.localPosition = new Vector3(0f, Middle * unscale, 0.02f);
             part.transform.localScale = Vector3.one * (size * unscale);
             part.sprite = picture;
             part.sharedMaterial = body.sharedMaterial;
