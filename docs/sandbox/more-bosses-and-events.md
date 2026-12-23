@@ -120,3 +120,30 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Snow Shovellers:** two little men who clear the way in front of you and throw what they shovel.
 - **Friends will say:** "He's asleep on the bridge. Whose turn is it?"
 
+### Once Around · stage 6, early · optional · 5,000 health · step 7 · cost: middle
+
+**Job:** the first boss of the Hurry, right after the Turning Point, and the one that **gives riding in the air**.
+
+- **What you see:** a carousel that waited too long for somebody to get on. It has torn itself out of the ground and gallops through the bright streets on its own wooden animals, organ blaring, roof spinning like a saw.
+- **Its one idea: on foot you are too slow, so you fight from the saddle.** The street runs past under all of you. Whoever stands on it is carried towards the carousel's roof. But its animals break loose, and each can be caught and ridden.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Roof:** it catches up, saw first | The organ climbs a scale | Be faster: change to a fresh animal. Each runs well for 15 seconds, then it gets tired |
+| **Brass Rings:** rings fly past at head height | A row of small bells | Jump through one, and your animal is fresh again. The rim hurts |
+| **All Aboard:** it folds its poles down like a rake, through every Block | The lights on its roof go out one by one | Be in the air, or between two poles |
+
+- **The animals differ:** the hare jumps, the pig breaks walls, the swan glides, the snail is slow and cannot be hurt. (Everybody wants the snail once.)
+- **Building:** a Block you put down races backwards with the street, **straight into the carousel.** So you throw walls behind you. **Digging:** a hole makes it stumble, and it shows its organ.
+- **Thread:** from saddle to saddle. Tap a friend who has fallen off, and they land behind you, and one steers while the other hits.
+- **How it is woken:** put 5 tight springs (Humming Tops) into its ticket box and ride once around.
+- **A first win opens:** the **Carousel Swan**, the first animal that carries you through the air: it runs, takes off, and glides up to 40 Blocks. Not up, only far. And *Season Ticket*, an Accessory: you get on and off any ride without losing speed.
+- **Weapons:**
+  - Steel, **Merry-Go-Mace:** a pole with a small horse on it. The longer you turn on the spot, the wider the horse gallops.
+  - Shot, **Ring Toss:** throws brass rings that lie round a Mob. Every later ring slides down the same Mob and rings all the others.
+  - Spark, **Barrel Organ:** hold, and it plays notes. It plays faster the faster you are moving.
+  - Flock, **Wooden Herd:** three small animals run past from behind you, every few seconds, over everything in the way.
+- **Friends will say:** "I'm on the snail! Leave me!"
+
+**Online:** the room stands still and the street is moved, as in Going Down turned on its side. Build that one first, and this one costs half.
+
