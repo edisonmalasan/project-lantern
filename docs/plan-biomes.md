@@ -2,7 +2,7 @@
 
 # Biomes: the Districts of the city
 
-Written 2026-12-23 by the Level Designer, because the user asked for biomes "like Terraria". Paper only: nothing here is in any build. All names are working names (the Writer has not checked them yet), and every size and cost is a guess. The Game Designer has not checked how the Districts fit the bosses. It builds on the [boss plan](plan-bosses.md) and the [first area draft](plan-first-area.md). Capitalised words are in [GLOSSARY.md](../GLOSSARY.md).
+Written 2026-12-23 by the Level Designer, because the user asked for biomes "like Terraria". Paper only: nothing here is in any build. All names are working names (the Writer has not checked them yet), and every size and cost is a guess. The Game Designer has checked on paper that the Districts fit the bosses. It builds on the [boss plan](plan-bosses.md) and the [first area draft](plan-first-area.md). Capitalised words are in [GLOSSARY.md](../GLOSSARY.md).
 
 ## 1. The word
 
@@ -24,22 +24,25 @@ There are **six Districts, two in each area**. We keep three areas and eight bos
 ## 2. The city from the side
 
 ```
-AREA 3                                  [ HEARTWORKS ]------- The Two Who Went Up
-The Tower                               [ The Keeper ]        (optional)
-                                               ^  wind shutters: need Tailwind
+AREA 3                                  [ HEARTWORKS ]---( side room:
+The Tower                               [ The Keeper ]     The Two Who Went Up,
+                                               ^           optional )
+                                               |  wind shutters: need Tailwind
                                         [ WINDWARD ROOFS ]
                                         [ Brass Contrary ]
                                                ^  opens when the water drops
                                                |
 AREA 1                AREA 2                   |
 Belfry Quarter        Pump Works         [ SEA GATE: Long Patience ]
-                                               ^  lift (Neverback) and
-[ LAMP STREETS ] ---> [ WHEELHOUSE ] --------->+  flooded hall (Skim)
+                                               ^
+                      ( side loop:             |  lift (Neverback) and
+                        Tall Goodnight,        |  flooded hall (Skim)
+                        optional )             |
+                             |                 |
+[ LAMP STREETS ] ---> [ WHEELHOUSE ] --------->+
 [ Old Hush     ]  Reel[ Neverback  ]           ^
-        |             [ Tall Goodnight,        |
-        |               optional   ]           |
-        |                   |                  |
-        v  water drops      v  Reel            |
+        |                    |                 |
+        v  water drops       v  Reel           |
 [ SILT STREETS ]      [ CISTERNS: The Little Minute ]
 ```
 
@@ -57,7 +60,7 @@ Enemies, materials and finds are ideas for the Game Designer. "Trundler", "Drift
 - **Hear:** almost nothing: a creaking sign, a far bell that never finishes.
 - **The place itself:** everything is still. Hooks stay exactly where they are. This is where you learn the thread.
 - **Enemies:** Trundler (rushes), Drifter (dives), Lobber (throws).
-- **Only here:** Scrap and Glowbud, street lamps to light.
+- **Only here:** Scrap and Glowbud. It has street lamps to light, as other Districts do.
 - **Two friends:** pull each other over pits, and swing from each other where there is no hook.
 - **After Old Hush:** far lamps light and Reel hooks work.
 
@@ -65,7 +68,7 @@ Enemies, materials and finds are ideas for the Game Designer. "Trundler", "Drift
 
 - **See:** the same houses a floor lower, leaning and caked in mud, with weed hanging in ropes. Dim light from cracks above. Main colour: mud brown.
 - **Hear:** drips, and mud that sucks at your feet.
-- **The place itself:** **sticky silt.** You walk slowly and jump low in it. The thread pulls you free.
+- **The place itself:** **sticky silt.** You walk slowly and jump low in it. A Skim dash carries you over it, and the thread pulls you free.
 - **Enemies:** a Crusted Trundler (hit the crust off first), a Burrower that rises where the silt bubbles.
 - **Only here:** old keepsakes from before the flood.
 - **Two friends:** one stays on a dry ledge and pulls the other out.
@@ -77,10 +80,10 @@ Enemies, materials and finds are ideas for the Game Designer. "Trundler", "Drift
 - **Hear:** dripping pipes, then, after its boss, a slow heavy thump.
 - **The place itself:** **hooks ride on wheels.** Strike a wheel and it turns for 10 seconds.
 - **Enemies:** an Oiler that leaves a slippery patch, Lobbers on turning ledges.
-- **Only here:** cogs for upgrades.
+- **Only here:** cogs for upgrades. It also has hidden street lamps.
 - **Two friends:** one keeps the wheel going while the other rides it. Alone, you strike it and run.
 - **After Neverback:** the wheels turn on their own, pipes move, and the lift to the Sea Gate starts.
-- **Tall Goodnight's four dark rooms** are a corner of this District with the lamps out, not a District.
+- **Tall Goodnight's four dark rooms** are an optional side loop of this District with the lamps out. No required way goes through them.
 
 ### Cisterns (area 2)
 
@@ -88,7 +91,10 @@ Enemies, materials and finds are ideas for the Game Designer. "Trundler", "Drift
 - **Hear:** echoes, one drop at a time, the ticking of the fish.
 - **The place itself:** **water.** Shallows are safe to wade. Deep water sends you back, like a pit, until Skim lets a dash carry you across.
 - **Enemies:** Snappers that leap in an arc, Drifters.
-- **Only here:** tank pearls.
+- **Only here:** tank pearls. It also has hidden street lamps.
+- **The way to the boss:** shallows and hooks only, no Skim.
+- **Optional Skim rooms:** a few, off to the side, so Skim still has a use if the Silt Streets are cut.
+- **The Little Minute's arena:** 1.4 screens wide, ankle-deep water, two low ledges and three hooks. Each hook is at most 5 units from a ledge or the floor (a thread reaches 6), with room for the shoal to swim through the gaps.
 - **Two friends:** one who has crossed can pull the other over.
 - **After The Little Minute:** you have Skim, and fish swim in the city's fountains. The Cisterns are closed tanks, so they stay full when the city's water drops.
 
@@ -100,7 +106,7 @@ Enemies, materials and finds are ideas for the Game Designer. "Trundler", "Drift
 - **Enemies:** Kites that ride the gusts, Sweepers that brace and then charge downwind.
 - **Only here:** vane feathers.
 - **Two friends:** the one on a hook is an anchor the other can hold.
-- **After Brass Contrary:** you have Tailwind, the wind blows all the time, and flags and smoke move.
+- **After Brass Contrary:** you have Tailwind. The wind blows all the time, but only in what you see and hear: flags and smoke move, and it never pushes you. Timed gusts stay as before.
 
 ### Heartworks (area 3, last)
 
@@ -108,6 +114,7 @@ Enemies, materials and finds are ideas for the Game Designer. "Trundler", "Drift
 - **Hear:** one tick, a long wait, then the tick again.
 - **The place itself:** **ledges that step.** The clock ticks but cannot move on: marked ledges and hooks jump a notch on one tick and fall back on the next. The tick is the warning.
 - **Enemies:** Winders that dash on the tick. Few enemies: this is a climb.
+- **Kept still:** the Keeper's arena has no stepping ledges or hooks, because ticks warn of the Hands there. The Two Who Went Up wait in an optional side room that no required way goes through.
 - **Only here:** spring steel for the last upgrade.
 - **Two friends:** one rides a ledge ahead and pulls the other after the tick.
 - **After The Keeper:** midnight strikes and the ledges move freely.
@@ -117,6 +124,8 @@ Enemies, materials and finds are ideas for the Game Designer. "Trundler", "Drift
 - **Handmade, and the same in every World. Nothing can be dug.** A District changes only when a boss falls, and only by adding routes.
 - **Danger colours stay for dangers.** A District's main colour is dark and dull, so flames, hooks and threads stand out. The Art Director has the last word on colour.
 - **Every required path can be finished alone.** No District rule needs a friend.
+- **The way to a boss never needs that boss's reward.**
+- **No required way goes through an optional boss's rooms.**
 - **Online:** moving things should run from the game's shared clock, so each PC works out where they are. This is not tried yet. Gusts and silt only move your own player.
 
 ### Nearest in other games
@@ -145,7 +154,7 @@ A District costs a background, room pieces, sound, one rule and its enemies.
 | 3 | Cisterns | Medium | Pit return | Water and Skim |
 | 4 | Windward Roofs | Medium | Lamp Streets houses, the standing wave | Wind |
 | 5 | Heartworks | Medium | Wheelhouse wheels | The shared tick |
-| 6 | Silt Streets | Small | Lamp Streets rooms and art | Mud |
+| 6 | Silt Streets | Small | Lamp Streets rooms and art, Skim | Mud |
 
 **What to cut, first to last:**
 
