@@ -15,7 +15,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
 | 4 | QA read the final commit, 0 serious bugs | **Open** | No final commit yet |
 | 5 | Art Director passed every picture, danger colours checked | **Open** | No verdict on the pictures in the game's files |
-| 6 | Every changed rule has a test | **Open** | 35 of 40 rules covered, 5 partly, none without a test |
+| 6 | Every changed rule has a test | **Open** | 34 of 40 rules covered, 6 partly, none without a test |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
 | 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer's corrections are in. Their yes to the final sheet is open |
 
@@ -38,9 +38,9 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | # | Piece | Commit on `next-playtest` | Made by | Reviewed by, verdict | Tests written |
 |---|---|---|---|---|---|
 | 1 | First drawn figures | `011227d` | Artist | Producer: returned with one fault, the arrow over the revive bar. Fixed in `b305cbc`: pass | `SpiritFigureTests`, `SpiritLookTests`, `GhostTests`, `ReviveTests`, `TetherTests` |
-| | The Ghost, and a friend sees a heal | `b305cbc` | Artist | QA: one fault, a backwards dash, fixed in `fce99ff`. `healShown` is **open** | `SpiritFigureTests`, `GhostTests` |
+| | The Ghost, and a friend sees a heal | `b305cbc` | Artist | QA: one fault, a backwards dash, fixed in `fce99ff`. Gameplay Programmer: pass on `healShown`, written confirmation **open** | `SpiritFigureTests`, `GhostTests` |
 | | Redrawn characters, Host gold and Guest green | `fce99ff`, `0e62620`, `2ed7507` | Artist | Gameplay Programmer: pass, and it compiled in a trial merge. Art Director and the user's yes: **open** | `SpiritLookTests`, `SpiritFigureTests` |
-| | The Bell, its warnings and the room | **Open:** the Bell is drawn in `1735932`, not merged | Artist | **Open:** the Gameplay Programmer is reviewing the Bell | **Open** |
+| | The Bell, its warnings and the room | **Open:** the Bell is drawn in `1735932`, not merged | Artist | Gameplay Programmer: returned the Bell with three drawing faults, none serious, round 1 of 2 | **Open** |
 | 2 | Early attack and dash still count | `846b44d` | Gameplay Programmer | Lead Programmer: returned with one fault, jump and dash before landing. Fixed in `33cf3a8`: pass | `CombatControlsTests`, `MovementTests` |
 | | Jump and dash together | `33cf3a8` | Gameplay Programmer | Lead Programmer: pass. QA then found faults, fixed in the next row | `MovementTests` |
 | | Fixes after QA | `931b492`, `542817e` | Gameplay Programmer | Producer: pass | `MovementTests`, `CombatControlsTests` |
@@ -58,7 +58,10 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 **Extra fix:** a hit the Host refuses still cancels the heal, `2f597ab`. Made by the Gameplay Programmer. Producer: pass, read line by line. Test: `HurtAndHealTests`.
 
-**Tests only:** `1c7114e` and `0a0d4d9`, by the Gameplay Programmer. No review on record.
+**Tests only:** `1c7114e` and `0a0d4d9`, by the Gameplay Programmer. Assistant Producer: pass, by reading them against the game's code and numbers.
+
+- All 11 tests check the rule in their name. Ten of them would fail if that rule broke.
+- One note, not a fault: `SomebodyWhoJoinsAfterASlamHasLandedSeesNoLateShake` would probably still pass if the time limit in `BellShake` were removed. The Bell seems to reach a newcomer before their camera has a player to follow, so nothing could shake yet. What the player sees is right either way.
 
 ## What is new between the two PCs
 
@@ -67,7 +70,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | New message `ShowLoss` | `3d432ac` | Producer: pass on the commit |
 | `StartHealOnHost` and `ShowHurt` each send one more number | `bb25d9e` | Producer: pass on the commit |
 | `SpareOnOwnersScreen` removed | `3d432ac` | Producer: pass on the commit |
-| New shared value `healShown`, so a friend sees a heal | `b305cbc` | **Open:** the Gameplay Programmer is reading it |
+| New shared value `healShown`, so a friend sees a heal | `b305cbc` | Gameplay Programmer: pass, as told by the Producer. A one-line confirmation is **open** |
 
 ## Every changed rule since `226fa4a`, and its test
 
@@ -105,7 +108,7 @@ All tests are **written, not run**, except the last one.
 | Only a Slam landing, the Clapper breaking and the final blow shake it | `BellShakeTests.OnlyASlamLandingTheClapperBreakingAndTheFinalBlowShake` |
 | It stays in the room, ends, and a weak shake does not lengthen a strong one | `CameraTests.AShakeMovesTheViewNeverLeavesTheRoomAndEnds` |
 | The off switch works | `CameraTests.APlayerCanTurnTheShakeOff` |
-| Somebody who joins after a landing sees no late shake | `BellShakeTests.SomebodyWhoJoinsAfterASlamHasLandedSeesNoLateShake` |
+| Somebody who joins after a landing sees no late shake | **Partly:** `BellShakeTests.SomebodyWhoJoinsAfterASlamHasLandedSeesNoLateShake` checks what they see, but probably not the time limit itself |
 | **Menus and settings** | |
 | Settings are kept, stay between 0 and 10, and tell the game once | `GameOptionsTests` (4 tests) |
 | Controls and Settings work with a controller; B goes back one step | `MenuTests.ControllerAloneCanReadTheControlsAndChangeSettingsWhilePaused` |
