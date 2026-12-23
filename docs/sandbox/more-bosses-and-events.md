@@ -95,3 +95,28 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Lift Boy:** a small lift that goes up and down in one place, hits what it passes, and takes you with it if you step on.
 - **Friends will say:** "Which floor?" "All of them."
 
+### Special Delivery · stage 4 · optional · 3,500 health · step 6 · cost: middle
+
+**Job:** the boss of the Frost Yard, and the one whose wounds stay when you fall.
+
+- **What you see:** a warehouse gets up. A giant porter of ice crates, frozen coats and rope, with one very small parcel in his hands. He reads the address, sighs a cloud, and starts walking.
+- **Its one idea: he has somewhere to go, and you have as long as his walk takes.** There is no room and no frame. He crosses the real World to the other edge, in about three days of the clock. At every Dim he sits down and sleeps. **His wounds never heal:** fall, get up, eat, come back an hour later, and he is as tired as you left him.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Step:** his feet, only for those in the way | The foot hangs in the air for 0.8 s | Dash through under him |
+| **Puts Something Down:** a crate as large as a room, on you | He groans and bends one knee | Move. The crate stays as Firm ice for a day, and you may keep it |
+| **Cold Breath:** when you have hurt him, a cloud: Cold | He blows on his hands first | A lamp, or his other side. It goes round corners |
+
+- **Digging:** a pit 6 deep holds him for 10 seconds. He steps over anything smaller. **Building:** he walks **round** every Base and never breaks what somebody built; a wall in open country he simply lifts and puts down again behind him, politely.
+- **Thread:** the ropes on his back are hooks. Climb up and pull the frozen knots open: each one drops a crate with things in it.
+- **If he arrives,** he hands over the parcel, somebody at the World's edge says thank you, and he walks home. You lost nothing. He goes again whenever you ring.
+- **How he is woken:** ring the bell on the loading ramp in the Frost Yard. No thing needed. While nobody is near, he stands still, because the World there does.
+- **A first win opens:** *Cold Box*, a second small chest of your own that travels with you to every World, beside the Luggage Ticket. And you may open the parcel. (It is a pair of warm socks. They are an Outfit piece, and everybody wants them.)
+- **Weapons:**
+  - Steel, **Ice Tongs:** grab a small Mob and carry it. Throw it, or hit the others with it.
+  - Shot, **Fragile:** shoots a crate, and nobody knows what is inside. Hold to shake it, and you hear which of six it is.
+  - Spark, **Cold Breath:** draws a line of ice Blocks in the air that last 8 seconds. A bridge, a wall, or a floor under somebody's feet.
+  - Flock, **Snow Shovellers:** two little men who clear the way in front of you and throw what they shovel.
+- **Friends will say:** "He's asleep on the bridge. Whose turn is it?"
+
