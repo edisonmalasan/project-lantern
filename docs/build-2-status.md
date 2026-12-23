@@ -14,7 +14,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script has passed its review. A fresh clone of the final commit must pass too. See below |
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
 | 4 | QA read the final commit, 0 serious bugs | **Open** | No final commit yet. The Lead Programmer read everything together at `4c7bb38` and `4e70027`: pass, 0 serious bugs |
-| 5 | Art Director passed every picture, danger colours checked | **Open** | The Bell, its attacks and 12 of 13 display pictures pass. Every painted part passes the colour check. The rest is being judged. See below |
+| 5 | Art Director passed every picture, danger colours checked | **Open** | Colours: pass for everything there is at `2f571da`. Pictures: all judged ones pass except the fall in `game-moves`. To be repeated when the room, sparks and thread arrive. See below |
 | 6 | Every changed rule has a test | **Open** | 52 of 63 rules covered, 10 partly, 1 without a test: a swing on a thread that looked like a dash. Its test is written in `a51494b`, not merged |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
 | 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer agrees to the sheet for `4e70027`, with three changes that are now in. It needs their yes again if more is merged |
@@ -32,9 +32,10 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 **Line 5.** The Art Director's verdicts, as told by the Producer:
 
-- **Pass:** `game-bell`, `slam`, `sweep`, `toll`, `weak-point`, `bell-ends`, `what-hurts`, and 12 of the 13 display pictures at `4a41501`.
-- **Colour check:** `check-colours.mjs` now reads the painted pixels. All 100 parts pass at `2f571da`: run by the Producer and by the Assistant Producer. The check also says that for some colour-blind players only shape and edge tell parts of the characters from a danger, for example 56% of a flame. Wick's lamp was too near the Snare's orange, and has new colours since `32cc029`.
-- **Open:** the 13th display picture and Wick's new lamp and cloak, which the Art Director is judging now. The room, sparks and thread are not made yet.
+- **Pass:** `game-bell`, `slam`, `sweep`, `toll`, `weak-point`, `bell-ends`, `what-hurts`, `game-snare`, `game-snare-near`, both `game-swing` pictures, `hud`, `four`, and Wick's new colours, at `2f571da`.
+- **Returned, does not hold up the build:** the fall in `game-moves`. The coat panels swing up like planks.
+- **Colour check:** `check-colours.mjs` now reads the painted pixels. All 100 parts pass at `2f571da`: run by the Producer and by the Assistant Producer. The Art Director's own check of the pixels also passes. The check also says that for some colour-blind players only shape and edge tell parts of the characters from a danger, for example 56% of a flame. The Art Director accepts this for this build, with a rule: **no new danger may rely on colour alone**. Wick's lamp was too near the Snare's orange, and has new colours since `32cc029`.
+- **Open:** the room, sparks and thread are not made yet.
 
 **Line 7.** The zip is `game/Builds/ProjectLantern-2026-12-23-226fa4a.zip`, 41,580,099 bytes.
 
@@ -48,7 +49,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 |---|---|---|---|---|---|
 | 1 | First drawn figures | `011227d` | Artist | Producer: returned with one fault, the arrow over the revive bar. Fixed in `b305cbc`: pass | `SpiritFigureTests`, `SpiritLookTests`, `GhostTests`, `ReviveTests`, `TetherTests` |
 | | The Ghost, and a friend sees a heal | `b305cbc` | Artist | QA: one fault, a backwards dash, fixed in `fce99ff`. Gameplay Programmer: pass on `healShown` | `SpiritFigureTests`, `GhostTests` |
-| | Redrawn characters, Host gold and Guest green | `fce99ff`, `0e62620`, `2ed7507` | Artist | Gameplay Programmer: pass, and it compiled in a trial merge. Art Director: Wick's lamp returned, too near the Snare's orange. New colours in `32cc029`: **open**. The user's yes: **open** | `SpiritLookTests`, `SpiritFigureTests` |
+| | Redrawn characters, Host gold and Guest green | `fce99ff`, `0e62620`, `2ed7507` | Artist | Gameplay Programmer: pass, and it compiled in a trial merge. Art Director: Wick's lamp returned, too near the Snare's orange. New colours in `32cc029`: pass. The fall in `game-moves` returned, does not hold up the build. The user's yes: **open** | `SpiritLookTests`, `SpiritFigureTests` |
 | | The Bell and its warnings | `1735932`, `62a759e`, `074952a` | Artist | Gameplay Programmer: returned with three drawing faults, fixed in `62a759e`: pass in round 2. Art Director: pass | `BellAttackTests`, `BellArenaTests`, `BellClapperTests`, `PictureSheetTests` |
 | | The room | **Open** | Artist | **Open** | **Open** |
 | 2 | Early attack and dash still count | `846b44d` | Gameplay Programmer | Lead Programmer: returned with one fault, jump and dash before landing. Fixed in `33cf3a8`: pass | `CombatControlsTests`, `MovementTests` |
@@ -59,7 +60,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | | Jolt of the Bell when hit | `1735932` | Artist | As the Bell above | `BellArenaTests` |
 | | Sparks and thread | **Open** | Artist | **Open** | **Open** |
 | 5 | Health display, boss bar, prompts | `a5d2100`, `7b6795d`, `7896fc2` | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`: pass. Producer: pass | `HudTests`, `PromptTests`, `CombatViewTests` |
-| | Their 13 pictures | `d8c37a8` | Artist | Art Director: 12 pass, the last is **open**. UI/UX: pass on places and text at `4c7bb38` | `HudTests` checks places, not pictures |
+| | Their 13 pictures | `d8c37a8` | Artist | Art Director: pass. UI/UX: pass on places and text at `4c7bb38` | `HudTests` checks places, not pictures |
 | | Beads of Light in groups that each pay for a heal | `fc39eca` | UI/UX | Producer: pass | `HudTests` |
 | 6 | Pause menu, controls, settings | `97e7112`, `388d682` | Lead Programmer | Producer: pass, with one fault, the Controls page in a 4:3 window. Fixed in the next row | `MenuTests`, `GameOptionsTests` |
 | | Menus that fit any window | `c2372c8`, `6e640af` | Lead Programmer | Producer: pass. Gameplay Programmer: pass on the tests | `MenuTests` |
@@ -78,10 +79,10 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 - All 11 tests check the rule in their name. Ten of them would fail if that rule broke.
 - One note, not a fault: `SomebodyWhoJoinsAfterASlamHasLandedSeesNoLateShake` would probably still pass if the time limit in `BellShake` were removed. The Bell seems to reach a newcomer before their camera has a player to follow, so nothing could shake yet. What the player sees is right either way.
 
-**Tests on their way:** `a51494b`, by the Gameplay Programmer, not merged yet. They are waiting for the fix of the fault they found. Assistant Producer, by reading and working out the places:
+**On their way, not merged yet:** four new tests in `a51494b`, and a fix for the fault one of them found, in `8670c6d` and `bb43bdd`. All by the Gameplay Programmer.
 
-- **Pass:** a clink is heard once, a swing on a thread is no dash to a friend, a Slam's waves are drawn as large as what hurts.
-- **Returned with one fault:** `ATollsRingsAreDrawnWhereverTheyHurt` looks only where the middle of the ring is inside the room. A ring whose middle is just under the floor or behind a wall still hurts with its inner side, so an incomplete fix could pass.
+- **Tests:** Assistant Producer: pass. `ATollsRingsAreDrawnWhereverTheyHurt` was returned once, because an incomplete fix could pass. It now looks at the inner side, the middle and the outer side of the ring.
+- **Fix:** a Toll ring is drawn down to the floor and up to the walls. Assistant Producer: pass, by reading and by working out the places with the game's numbers: 0 places that hurt are left undrawn. An incomplete fix now fails the test. The Lead Programmer is reading it too: **open**.
 
 ## What is new between the two PCs
 
@@ -102,11 +103,12 @@ None of these is serious.
 | `GameSound.cs:210` | Looks through every networked object in each frame and makes a little garbage | Lead Programmer |
 | `BellBoss.Defeated` | Only a test uses it now | Lead Programmer |
 | `PictureSheet` | A `.json` that is there but damaged would still stop the drawing. `tools/check.py` finds such a file before a build | Gameplay Programmer |
-| A Toll ring | It is not drawn right down to the floor or up to the walls, up to about 0.45 units, though it hurts there. An old fault. **Being fixed now** | Gameplay Programmer |
-| The dash pose | A friend may see it for a few frames when somebody lets go of a fast, level swing | Not recorded |
-| Steam messages | Those in `SteamLobby.cs:25-31` and `SteamService.cs:18-21` are not in `UiText.cs` with the other words | Not recorded |
-| The words after a loss | A Slam's spikes can be behind their second line | Not recorded |
-| The friend's display | It can cover the crown of a Bell raised at the far left | Not recorded |
+| A Toll ring | It was not drawn right down to the floor or up to the walls, though it hurts there. **Fixed in `bb43bdd`, not merged yet** | Gameplay Programmer |
+| A large Toll ring | It is drawn up to about 1.6 units over the floor and walls. Looks only. The Artist handles it with the room | Not recorded |
+| The dash pose | A friend may see it for a few frames when somebody lets go of a fast, level swing | Gameplay Programmer |
+| Steam messages | Those in `SteamLobby.cs:25-31` and `SteamService.cs:18-21` are not in `UiText.cs` with the other words | UI/UX Designer |
+| The words after a loss | A Slam's spikes can be behind their second line | UI/UX Designer |
+| The friend's display | It can cover the crown of a Bell raised at the far left | UI/UX Designer |
 
 **For later:** real fonts, Texturina and Alegreya Sans.
 
