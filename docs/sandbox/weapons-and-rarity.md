@@ -5,7 +5,7 @@ Written 2026-12-23 by the Game Designer for ticket #19 (map #17), after [decisio
 **The short version**
 
 - Four classes, and anybody may mix them. Every weapon works with the Tether.
-- 40 weapons here, ten for each class, and [18 more from the bosses](bosses-and-their-weapons.md), where the table for all 58 is. **How hard a weapon hits comes from its stage. What it can do comes from its rarity.**
+- 40 weapons here, ten for each class, and [18 more from the bosses](bosses-and-their-weapons.md), where the table for those 58 is. Four newer ones, 62 in all, are in [weapons by step](weapons-by-step.md). **How hard a weapon hits comes from its stage. What it can do comes from its rarity.**
 - Six rarities. You can tell them apart by shape, by the light around the drop, and with your eyes closed.
 - Health grows from 100 to 300. A hit you failed to dodge still costs a fifth of your health, from the first evening to the last boss.
 - Everybody gets their own loot. Bad luck has an end.
@@ -599,7 +599,7 @@ Nothing here uses needles, silk, masks or thin silver swords. The moths are fold
 
 - **Level Designer (#29):** section 6 for mobs. The World sheet's rule that bosses break placed blocks and have one attack through walls is what keeps weapons fair in a World you can dig. Please keep it.
 - **Programmer (#21):** the limits in section 1. The hardest here are helpers on dug ground, Your Double and Backwards Key on a friend.
-- **Art Director (#22):** the six frames, half-strength friends, and 58 weapons that differ by outline.
+- **Art Director (#22):** the six frames, half-strength friends, and 62 weapons that differ by outline.
 - **Writer (#23):** every name here. Done on 2026-12-23 ([our words](words-and-story.md)).
 - **Known weak points:** four players with four helpers each may still be too busy to read, and twelve Tunings on fifty-eight weapons cannot all be tested by hand. If something has to go, cut Tunings first and never a weapon's trick.
 
