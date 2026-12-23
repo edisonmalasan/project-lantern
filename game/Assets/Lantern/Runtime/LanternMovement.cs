@@ -226,7 +226,13 @@ namespace Lantern
                     facing = direction;
 
                 if (step - dashPressedAt <= Steps(settings.dashBufferTime))
-                    TryDash();
+                {
+                    // A jump would cancel the dash and waste its cooldown, so the dash waits for the next step.
+                    if (JumpIsDue)
+                        dashPressedAt++;
+                    else
+                        TryDash();
+                }
                 TryJump(input.JumpHeld);
 
                 if (IsDashing)
@@ -283,11 +289,13 @@ namespace Lantern
             keptSpeedDrag = 0f;
         }
 
+        /// <summary>Jump was pressed, and the ground is or was just now underfoot.</summary>
+        private bool JumpIsDue =>
+            step - jumpPressedAt <= Steps(settings.jumpBufferTime) && step - groundedAt <= Steps(settings.coyoteTime);
+
         private void TryJump(bool jumpHeld)
         {
-            bool buffered = step - jumpPressedAt <= Steps(settings.jumpBufferTime);
-            bool canStillJump = step - groundedAt <= Steps(settings.coyoteTime);
-            if (buffered && canStillJump)
+            if (JumpIsDue)
             {
                 velocity.y = settings.JumpSpeed;
                 jumpPressedAt = groundedAt = Never;

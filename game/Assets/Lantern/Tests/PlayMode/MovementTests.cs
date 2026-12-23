@@ -206,6 +206,45 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator JumpAndDashPressedJustBeforeLandingBothHappen()
+        {
+            yield return Play();
+            guest.Teleport(new Vector2(0f, 10f));
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing, "the air dash is used");
+            for (int i = 0; i < 200 && guest.Position.y > RestingY + 1.4f; i++)
+                yield return Steps(1);
+            Assert.IsFalse(guest.IsGrounded, "still falling");
+
+            guestInput.PressJump();
+            guestInput.PressDash();
+            yield return JumpsThenDashes();
+        }
+
+        [UnityTest]
+        public IEnumerator JumpAndDashPressedTogetherOnTheGroundBothHappen()
+        {
+            yield return Play();
+            guestInput.PressJump();
+            guestInput.PressDash();
+            yield return JumpsThenDashes();
+        }
+
+        private IEnumerator JumpsThenDashes()
+        {
+            for (int i = 0; i < 10 && guest.Velocity.y <= 0f; i++)
+            {
+                yield return Steps(1);
+                Assert.IsFalse(guest.IsDashing, "the jump comes first");
+            }
+            Assert.Greater(guest.Velocity.y, 0f, "jumped");
+            yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing, "and dashed on the next step");
+            Assert.Greater(guest.Position.y, RestingY + 0.2f, "in the air");
+        }
+
+        [UnityTest]
         public IEnumerator WallsStopRunningAndDashing()
         {
             yield return Play();
