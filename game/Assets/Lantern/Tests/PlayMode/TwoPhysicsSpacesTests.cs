@@ -96,16 +96,52 @@ namespace Lantern.Tests
             yield return new WaitForSeconds(0.5f);
 
             float hostStart = host.transform.position.x, guestStart = guest.transform.position.x;
+            int built = 0;
             for (int i = 0; i < 40; i++)
             {
-                // As every test does that builds something.
-                Physics2D.SyncTransforms();
+                // Early between two steps, so that at least one more picture follows before the next step.
+                float way = (Time.time - Time.fixedTime) / Time.fixedDeltaTime;
+                if (way > 0.1f && way < 0.6f)
+                {
+                    // As every test does that builds something.
+                    Physics2D.SyncTransforms();
+                    built++;
+                }
                 yield return null;
             }
+            Assert.GreaterOrEqual(built, 9, "Something was built between nearly all steps.");
 
             float hostRan = host.transform.position.x - hostStart, guestRan = guest.transform.position.x - guestStart;
             Assert.Greater(hostRan, 1f, "The Host runs.");
             Assert.AreEqual(hostRan, guestRan, 0.05f, "The Guest runs as far.");
+        }
+
+        [UnityTest]
+        public IEnumerator APlayerPutBackOutOfAGapIsNeverSeenOnTheWay([Values] bool isTheHost)
+        {
+            const float overTheGap = 16f;
+            yield return Connect();
+            GameObject.Find("Floor").SetActive(false);
+            wall = Object.Instantiate(Resources.Load<GameObject>("TestRoom"));
+            rig.AlsoForGuest(wall);
+            Physics2D.SyncTransforms();
+            LanternVitals spirit = isTheHost ? host : guest;
+            Time.captureDeltaTime = Time.fixedDeltaTime / 4f;
+            Place(spirit, new Vector2(overTheGap, 2f));
+
+            float ledge = overTheGap;
+            int seen = 0;
+            for (int i = 0; i < 1000 && seen < 12; i++)
+            {
+                yield return null;
+                float x = spirit.transform.position.x;
+                if (seen == 0 && Mathf.Abs(x - overTheGap) < 0.01f)
+                    continue;
+                if (seen++ == 0)
+                    ledge = x;
+                Assert.AreEqual(ledge, x, 0.01f, "Seen at once where they are put back.");
+            }
+            Assert.AreEqual(12, seen, "Put back out of the gap.");
         }
 
         private void BuildWall(bool onTheHost, Vector2 middle, Vector2 size)
