@@ -52,6 +52,11 @@ namespace Lantern
             if (!link.Value.Attached || link.Value.Id != id)
                 return;
 
+            // With nothing to pass, or no room for it, the thread does not turn gold.
+            LanternTether friend = FriendOf(link.Value);
+            if (friend == null || LightToPass(friend) <= 0)
+                return;
+
             lightLink = id;
             lightArrivesAt = Time.time + settings.lightPassSeconds;
             passingLight.Value = true;
@@ -59,6 +64,9 @@ namespace Lantern
 
         [ServerRpc]
         private void StopLight() => passingLight.Value = false;
+
+        private int LightToPass(LanternTether friend) => Mathf.Min(settings.lightPassAmount, vitals.Light,
+            CombatSettings.Current.maxLight - friend.vitals.Light);
 
         /// <summary>Host only: called every frame.</summary>
         private void HostPassLight()
@@ -76,8 +84,7 @@ namespace Lantern
             if (broken)
                 return;
 
-            int amount = Mathf.Min(settings.lightPassAmount, vitals.Light,
-                CombatSettings.Current.maxLight - friend.vitals.Light);
+            int amount = LightToPass(friend);
             if (amount <= 0)
                 return;
 
