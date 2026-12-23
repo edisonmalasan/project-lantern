@@ -257,7 +257,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** dash under; wait for the spin to tire.
 - **Its own idea:** **hold her key with the thread** to unwind her. Fully unwound, she is harmless and plays a tune that fills Light.
 - **With a friend:** one bounces her, one catches the key.
-- **Special:** Kitemaker coat (her skirt).
+- **Special:** Glassblower coat (her skirt).
 
 ### 20. Brass Stoker · stage 7 · 390 (5) · 100, heavy 200
 
@@ -266,7 +266,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** swing over; hit the open furnace door after a pour.
 - **Its own idea:** **spilled brass cools into Firm Blocks.** Make it pour you a bridge or a wall.
 - **With a friend:** one stands where the bridge should end.
-- **Special:** Glassblower lamp cage (its furnace grate).
+- **Special:** Two Halves lamp cage (its furnace grate).
 
 ## 4. Rare ones, mini bosses and the fun ones
 
@@ -308,8 +308,8 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 16 | Latecomer | Pale spring: stage 7 weapons | Time potion | Second Thoughts, Midnight |
 | 17 | Stand-in | Grease paint: Outfits | A mask to wear | The Understudy, Midnight |
 | 18 | Hush Figure | Hush glass: tuning bells | Still dust: traps | **New:** Quiet Button, Ticking |
-| 19 | Overwound Dancer | Wound spring: springboard Blocks | Music box: furniture | Kitemaker coat, Chiming |
-| 20 | Brass Stoker | Raw brass: best Blocks and metal | Heat potion | Glassblower lamp cage, Striking |
+| 19 | Overwound Dancer | Wound spring: springboard Blocks | Music box: furniture | Glassblower coat, Chiming |
+| 20 | Brass Stoker | Raw brass: best Blocks and metal | Heat potion | Two Halves lamp cage, Striking |
 
 **New for the Game Designer:** Winding Crank, Porter's Grips, Living Coat, Quiet Button; the materials and their uses; and which armour pieces come from Mobs (the rest of each set needs a recipe).
 
