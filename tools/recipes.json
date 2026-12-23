@@ -290,6 +290,7 @@
   {"make": "Oilskin", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Oil": 10, "Felt": 6, "Cold iron": 4}},
   {"make": "Spring trap", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Spring": 2, "Cog": 1}},
   {"make": "Planter", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Timber": 4, "Seed": 1, "Rubble": 2}},
+  {"make": "Spool", "count": 1, "at": "By hand", "stage": 2, "needs": {"Thread wax": 1, "Lamp oil": 1}, "note": "one Long Thread from anywhere"},
   {"make": "Drowned watch", "count": 1, "at": "By hand", "stage": 4, "needs": {"Riveted plate": 4, "Cog": 2}, "note": "wakes The Little Minute"},
   {"make": "Great key", "count": 1, "at": "Clock Bench", "stage": 4, "needs": {"Cog": 8, "Lead pipe": 4}, "note": "starts the Parade, never used up"},
   {"make": "Go-Home Note", "count": 1, "at": "By hand", "stage": 5, "needs": {"Ratchet steel": 1, "Minute scale": 1}, "note": "wakes Long Patience"},
