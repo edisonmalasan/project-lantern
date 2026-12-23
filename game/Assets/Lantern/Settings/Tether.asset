@@ -43,4 +43,3 @@ MonoBehaviour:
   lightPassSeconds: 0.8
   lightPassColor: {r: 1, g: 0.8, b: 0.2, a: 0.95}
   lightPassWidth: 0.22
-  attachSoundVolume: 0.5

@@ -35,7 +35,6 @@ MonoBehaviour:
   brightFlashGapSeconds: 0.333
   softFlashStrength: 0.35
   hitPauseSeconds: 0.05
-  hitSoundVolume: 0.5
   dummyHealth: 10
   dummyResetSeconds: 3
   dummyAttackDamage: 1
