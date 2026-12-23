@@ -5,15 +5,15 @@ namespace Lantern
 {
     /// <summary>
     /// One player's lamp, name, health and Light. Health is a row of flames in the player's colour; a lost one is
-    /// hollow and struck through. Light is a string of beads, with a larger one wherever another heal is paid for.
-    /// The picture changes only when a number does.
+    /// hollow and struck through. Light is a string of beads in groups that each pay for one heal, the last of a group
+    /// larger. The picture changes only when a number does.
     /// </summary>
     internal sealed class PlayerDisplay
     {
         public const float Height = 128f;
 
         private const float Width = 316f, Padding = 8f, TextLeft = 104f;
-        private const float FlameStep = 38f, BeadStep = 22f;
+        private const float FlameStep = 38f, BeadStep = 20f, HealGap = 8f;
         // A friend's is this much smaller, but their name is written larger to stay readable.
         private const float FriendSize = 0.75f;
         private const int NameSize = 24, FriendNameSize = 30;
@@ -49,7 +49,7 @@ namespace Lantern
                 flames[i] = Dot("Flame", TextLeft + FlameSize.x / 2f + i * FlameStep, -66f, FlameSize);
             beads = new Image[CombatSettings.Current.maxLight];
             for (int i = 0; i < beads.Length; i++)
-                beads[i] = Dot("Bead", TextLeft + 11f + i * BeadStep, -107f,
+                beads[i] = Dot("Bead", TextLeft + 11f + BeadPlace(i), -107f,
                     Vector2.one * (PaysForAHeal(i) ? 22f : 14f));
             HudParts.Show(root, false);
         }
@@ -128,6 +128,13 @@ namespace Lantern
 
         private static bool PaysForAHeal(int bead) =>
             CombatSettings.Current.healCost > 0 && (bead + 1) % CombatSettings.Current.healCost == 0;
+
+        /// <summary>How far this bead is from the first: each group that pays for a heal stands a little apart.</summary>
+        private static float BeadPlace(int bead)
+        {
+            int cost = CombatSettings.Current.healCost;
+            return bead * BeadStep + (cost > 0 ? bead / cost * HealGap : 0f);
+        }
 
         private Image Dot(string name, float middle, float height, Vector2 size)
         {
