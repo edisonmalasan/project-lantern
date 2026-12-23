@@ -291,7 +291,7 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 | Brass Contrary | *"The wind is back! No. It is stuck on the roofs."* | *"Make a kite, and fly it on the Windy Roofs."* |
 | The first of the three Works | *"Did you hear a whistle? The morning shift. A hundred years late."* | *"Find a Works hall, and stamp your card at the door."* |
 | All three Works | *"Two whistles left. My cups are dancing off the shelf."* | *"Beat all three Works. Your forge needs a part of each."* |
-| Late Bloomer | *"Thumb says something in the Glasshouse is about to flower. Thumb is pale."* | *"Find the great bud. Hang three lit lamps around it."* |
+| Late Bloomer | *"Something in the Glasshouse is about to flower. The buds are whispering."* | *"Find the great bud. Hang three lit lamps around it."* |
 | The Two Who Went Up | *"There's an empty hook up in the Heartworks. Two of them, really."* | *"Hang a Carried Flame on the hook, right at the top."* |
 | All About Me | *"Down in the Star Machine somebody thinks it is all about them."* | *"Take the ring key and a Brass Moon to the Star Machine."* |
 | House Rules | *"The Library has a night porter. He read me the rules. All."* | *"Ring at the Library's front door in the Dim."* |
@@ -303,13 +303,13 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 
 ### Rumours: everything beside the way
 
-Each is told by one Resident, once, when the thing has become possible. Then it stays on the notice board until somebody has done it.
+Each is told by one Resident, once, when the thing has become possible. Then it stays on the notice board until somebody has done it. If that Resident does not live here yet, Crumb tells it.
 
 | Rumour of | Who | The line |
 |---|---|---|
 | Nobody Home | Crumb | *"There's a lit window down the street. Nobody lives there."* |
 | Lost Property | Dot | *"Leave one glove on a lit lamp. See who comes for it."* |
-| Drip Night, The Big Drip | Peg | *"A candle on the highest roof? Then don't blame me for the wax."* |
+| Drip Night, The Big Drip | Peg | *"A candle on the highest roof? Don't blame me for the wax."* |
 | The Long Dim | Bob | *"Moon's blank tonight. Things that bite will climb out. Lovely."* |
 | Hold Still | Sill | *"Don't break three of those glass clocks. Or do. Then don't move."* |
 | Going Down | Click | *"Cut an old chain, get a present. Third one, get a lift."* |
@@ -327,7 +327,7 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 | Last Shopping Night | Penny | *"Everything half price! On a door with nothing behind it."* |
 | The Inspection | Peg | *"Someone measured my door. Get that notebook off them. Or don't."* |
 | Shall We? | Giddy | *"She has waited so long for a dance. Take the crank."* |
-| Almost Midnight | The Keeper has no line here; Sill | *"The wave leaned. I check every day. Today it leaned."* |
+| Almost Midnight | Sill | *"The wave leaned. I check every day. Today it leaned."* |
 | Snowed Under | Dab | *"They only want to be warm. That's rather the problem."* |
 
 ## 7. One line after each new boss
@@ -350,3 +350,165 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 | Shall We? | *She has not danced so well in an hour.* |
 | House Rules | *He holds the door. After you.* |
 | All Hands | *It was one clock. It always was.* |
+
+## 8. Firsts
+
+**100 in all, with the seven we had.** 32 are things that friends do together: 29 need one friend, 3 need four players. This replaces the "about 40" in [modes and together](modes-and-together.md#firsts); its rules against chores hold.
+
+- **Counted by the Host** from things it already knows, for each character. A line names the exact number, so each can be a test.
+- **They start in step 4,** with the notebook. The Firsts of steps 1 to 3 are possible earlier, and are built then too.
+- **"→" is a signpost** (12). The notebook shows one of them at a time, the first one not yet done. All others are secret until they happen.
+- **"With" says who you need:** nobody, a friend, or four of you. The notebook says so as well.
+- **What you get:** the seven old ones keep their gifts. Each other one gives its stamp in the notebook, and every tenth stamp a frame, a flag or a hat from Sill. Never strength.
+- **None depends on luck, and none can be missed for ever:** every boss can be called again, every Event has a thing that starts it or comes back, and weather returns. Two need a World of the right kind (*Mind Your Step* the Crumble, *Nobody Moved* the Hush), and *Quite Harmless* needs its seed.
+- **Free Build** gives none, as before.
+
+### Step 1: the first World
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 1 | **Nearly** | Fall at least 20 Blocks and catch something with your thread before you land | – |
+| 2 | → **Ten Good Lamps** | Ten lamps you placed burn in one World | – |
+| 3 | → **One O'Clock** | Beat Old Hush | – |
+| 4 | **Not a Scratch** | Beat a main boss without losing any health | – |
+| 5 | **Straight Down** | Dig from the surface to the lowest row of the World and never stand more than 10 columns from where you began | – |
+| 6 | **Up There All Along** | Place a Block in the highest row of the World | – |
+| 7 | **Took It Personally** | Break 100 pots | – |
+| 8 | **Got You** | Catch a friend who had fallen more than 20 Blocks | a friend |
+| 9 | **After You** | Fall in the same second as a friend | a friend |
+| 10 | **Your Serve** | Hit a Low Note that a friend cast back with your blade, and they hit it too: 4 blows in a row | a friend |
+| 11 | **Same Hole** | You and a friend strike the same Block within half a second, 10 times | a friend |
+| 12 | **On Your Thread** | Swing from a friend who is hanging from a hook, for 3 seconds | a friend |
+| 13 | **Not Now, I'm Busy** | Get a friend up while a boss is awake | a friend |
+| 14 | **Have Some of Mine** | Give 30 Light to friends | a friend |
+| 15 | **One Each** | Your thread and a friend's hold the same Mob for 3 seconds | a friend |
+| 16 | **Show Them How** | Beat Old Hush together with somebody whose character never has, after you have | a friend |
+
+### Step 2: a home
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 17 | → **Who's There?** | Dig Crumb out and wake them | – |
+| 18 | **Somebody Lives Here** | Calm Nobody Home with a chair | – |
+| 19 | → **A Roof of Your Own** | A Resident lives in a room in which every Block was placed by a player | – |
+| 20 | **All Items Returned** | Bring every pair together in one Night of Lost Things | – |
+| 21 | **Second Coat** | Paint 100 Blocks or walls | – |
+| 22 | **Double Ticket** | Bring 5 pairs together in one night with a friend holding one of the two each time | a friend |
+| 23 | **Moving Day** | One room counts whose door, light, table and chair were placed by at least two players | a friend |
+
+### Step 3: the long way down
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 24 | **No Floor Today** | Cross three chambers without touching the ground | – |
+| 25 | **Right Address** | Bring the Lost Postman's letter to its door | – |
+| 26 | → **Two Homes** | Great lamps burn in two Biomes of one World | – |
+| 27 | **Same Way Round** | Hang on Neverback through one whole lap: floor, wall, ceiling, wall | – |
+| 28 | → **Machinery** | Beat Neverback | – |
+| 29 | **That Was Close** | Set off four different kinds of trap within one Bright and lose no health to them | – |
+| 30 | **Wet Through** | Stand outdoors for a whole Spray, from the first drop to the last | – |
+| 31 | **Somewhere Else** | Make a Biome out of Blocks you placed, where there was another one | – |
+| 32 | **Both Ends** | You and a friend hold each other by the thread at the same time for 5 seconds | a friend |
+| 33 | **Dressed Alike** | You and a friend wear the same full Outfit for a whole Bright | a friend |
+| 34 | **Everybody Everywhere** | Four players are in four different Biomes at the same moment | four |
+
+### Step 4: black water
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 35 | **It Nearly Bit** | Catch 10 things with your thread in water | – |
+| 36 | → **Swim Around Me** | Beat The Little Minute | – |
+| 37 | **Last Breath** | Come up with less than one second of air left | – |
+| 38 | **Three Courses** | Cook three different dishes within one Bright | – |
+| 39 | **Then It's Fixed** | Have a Tuning changed | – |
+| 40 | **Same Pot** | Eat the same dish as a friend within 5 seconds of each other, in the same room | a friend |
+| 41 | **Be Right There** | Fly along a Long Thread to a friend more than 500 Blocks away | a friend |
+| 42 | **Down the Thread** | Give a friend air when they have less than 3 seconds of it left | a friend |
+
+### Step 5: our city
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 43 | → **Full Street** | Five Residents live in one town | – |
+| 44 | **Good Neighbours** | All four wishes of three Residents are true at the same time | – |
+| 45 | **Four Shapes** | Make The Big Drip climb out as a candle, a slab, a ball and three small ones in one fight | – |
+| 46 | **Moved the Hand** | End a Long Dim by beating 80 Mobs, not by waiting | – |
+| 47 | **Wrong Way, March** | Lead 20 tin soldiers into one hole with your own drumming | – |
+| 48 | **They Bowed** | Stay standing until the hundredth lamp in One Lamp Too Many | – |
+| 49 | **Put That Down** | The Movers go home and have carried nothing out of the door | – |
+| 50 | **The Show Went On** | Finish A Comedy, and the curtain never fell | – |
+| 51 | **Ten Little Jars** | Ten kinds of small animal live in one Base | – |
+| 52 | **It Does Something** | One pull of a lever works a lamp, a pump and a shutter Block in the same tick | – |
+| 53 | **The Long Road** | Bring a Parade home along a road of at least 300 Blocks | – |
+| 54 | **Nobody Moved** | In Hold Still, let a friend pull you 15 Blocks while neither of you takes a step | a friend |
+| 55 | **We Are a Train** | Two carts, two players and one thread between them, for 100 Blocks | a friend |
+| 56 | **Three Crowns** | Win each of the three games at the Games Post once | a friend |
+| 57 | **That's My Ghost** | Pull a rival's Ghost away in a duel of two against two | four |
+| 58 | **Room for Four** | Four friends asleep in one Base (it was *Full House*) | four |
+
+### Step 6: the Turning Point
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 59 | → **The Water Drops** | Beat Long Patience | – |
+| 60 | **It Has My Street Lamp** | Beat Overdue after your own weapon hit you | – |
+| 61 | **Better You Than Me** | A lamp post takes a lightning strike while you stand within 5 Blocks of it | – |
+| 62 | **Signed For** | Let the porter of Special Delivery arrive, and be there | – |
+| 63 | **Street of Ships** | Win three ships in one All Aboard and keep them | – |
+| 64 | **Clean Hands** | Clean 200 sick Spots | – |
+| 65 | **All That Colour** | All 27 colours are on the walls of one Base | – |
+| 66 | **Mind Your Step** | Fall through 5 slabs in Going Down without being carried to the ceiling | – |
+| 67 | **Two Captains** | You and a friend each steer a ship in the same minute | a friend |
+| 68 | **Don't Let Go** | Cross 100 Blocks of a Salt storm with a friend on your thread the whole way | a friend |
+
+### Step 7a: high wind
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 69 | **On the Snail** | Ride the snail for 30 seconds in Once Around | – |
+| 70 | **It Hit Itself** | Make Wrong Number slap itself three times in one fight | – |
+| 71 | **Crooked Page** | Jam the roller of Stop Press three times in one fight | – |
+| 72 | **All Six Gates** | One circuit in which each of the six gates has been lit | – |
+| 73 | **Lovely Hole** | Play nine holes under par | – |
+| 74 | **Blown Home** | Travel 150 Blocks in a gale without touching the ground | – |
+| 75 | **Out of String** | Fly a kite for 10 minutes, all flights together | – |
+| 76 | → **The Next Metal** | Bring the forge to step 7 | – |
+| 77 | **Lane Four** | Bend a needle of Cross Stitch with a friend: one punched the hole, the other put the Block | a friend |
+| 78 | **After You, Really** | Play a course of nine holes with a friend to the last ball | a friend |
+
+### Step 7b: the Glasshouse
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 79 | **This Big** | Beat The One That Got Away | – |
+| 80 | **You Two Know Each Other?** | Part 12 pairs on one Visiting Day within 3 seconds each | – |
+| 81 | **Up Past Bedtime** | Beat Tall Goodnight | – |
+| 82 | **Put It By** | Fetch a thing that Perhaps has kept for you | – |
+| 83 | **Whose Lamp Is That?** | Late Bloomer grows to the lamps of two different players in one fight | a friend |
+| 84 | **All on One Line** | Hold the line of The One That Got Away together with a friend through a whole leap | a friend |
+
+### Step 8a: midnight
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 85 | **It Felt Ignored** | Three eclipses in one fight with All About Me | – |
+| 86 | **By the Book** | House Rules is stamped by his own stamp three times in one fight | – |
+| 87 | → **Four Quarters** | Send 25 Mobs home in each tower's own way | – |
+| 88 | → **One Minute Past** | Beat the Keeper | – |
+| 89 | **The Teapot Is Fine** | Sit with Whoever for one minute and buy nothing | – |
+| 90 | **Back to Bits** | Turn a thing you made back into its parts with undo water | – |
+| 91 | **Room in the Shade** | Stand in the shadow of the same moon as a friend for 10 seconds while the light swells | a friend |
+| 92 | **Everybody Hold On** | At the ending, the threads of at least two players are held out when the Keeper takes one | a friend |
+
+### Step 8b: after midnight
+
+| # | First | What you do | With |
+|---|---|---|---|
+| 93 | **Top Floor** | Reach the roof on Last Shopping Night | – |
+| 94 | **Fifteen Ways** | Finish wave 15 at The Fair with ten different tricks | – |
+| 95 | **One Two Three** | Beat Shall We? as the Matinee | – |
+| 96 | **Eight Empty Frames** | All eight strays live in one World | – |
+| 97 | **Nobody Is Knocking** | 26 Residents live in rooms of one World | – |
+| 98 | **Quite Harmless** | Beat Old Hush in a World made with Harmless Walk | – |
+| 99 | **Say Thank You** | Light every lamp on the way with a friend in the Last Lift Down | a friend |
+| 100 | **Ribbons** | Swing round a friend each time your ribbons cross in one waltz of Shall We? | a friend |
