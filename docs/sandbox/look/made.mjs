@@ -1,6 +1,6 @@
 // Single things in the cave that look the same whichever way the ground is drawn: ore, cracks, a built house, the platform, the lamps.
 import { B, W, N, clamp, mix, smooth, light, blend, hash, noise, lift, area, pen, dot, halo, curve } from './brush.mjs';
-import { C, WAY, EDGE, PALE, STONE, UMBER, UMBER_PALE, deep, each, edge, glows, grey, ground, kind, letter, paint, rim, shine, wash } from './cave.mjs';
+import { C, OLD, EDGE, PALE, STONE, UMBER, UMBER_PALE, deep, each, edge, glows, grey, ground, kind, letter, paint, rim, shine, wash } from './cave.mjs';
 import { CAP, LAMP } from './lamps.mjs';
 import { grains } from './trim.mjs';
 
@@ -117,9 +117,9 @@ export function cracks() {
   const soft = [];
   each((x, y, c) => {
     if (c !== 'x') return;
-    if (kind(x, y) === 'stone' && WAY !== 'final') for (let k = 0; k < 5; k++) crack(x + 0.42, y + 0.5, k * 1.26 + 0.4, 0.46, 2.4); else soft.push([x, y]);
+    if (kind(x, y) === 'stone' && OLD) for (let k = 0; k < 5; k++) crack(x + 0.42, y + 0.5, k * 1.26 + 0.4, 0.46, 2.4); else soft.push([x, y]);
   });
-  if (WAY === 'final') { // The same star on every kind, over the material as it is, and never past its own Block.
+  if (!OLD) { // The same star on every kind, over the material as it is, and never past its own Block.
     each((x, y, c) => { if (c !== 'x') return; const own = new Float32Array(N); for (let j = 0; j < B; j++) for (let i = 0; i < B; i++) { const o = (y * B + j) * W + x * B + i; own[o] = ground[o]; } const loose = kind(x, y) === 'silt'; for (let k = 0; k < 5; k++) crack(x + 0.45, y + 0.5, k * 1.26 + (loose ? 0.75 : 0.4), 0.46, loose ? 2 : 2.4, loose ? UMBER_PALE : C.steel, own); });
     for (const [x, y] of soft.filter(([i, j]) => kind(i, j) === 'silt').slice(0, 1)) for (let k = 0; k < 16; k++) grains.push([x - 0.02 - 0.34 * hash(k, y, 143), y + 0.1 + 1.85 * hash(k, y, 144), 0.014 + 0.024 * hash(k, y, 145) ** 2]);
     return;

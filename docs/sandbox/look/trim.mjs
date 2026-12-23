@@ -93,7 +93,7 @@ const foot = (x, y) => feet.reduce((m, [fx, fy, way]) => Math.max(m, Math.abs(y 
 /** The same at the foot of timber: a splinter, lying flat. */
 function splinter(fx, fy, way, k) {
   const h = q => hash(fx * 9 + way, fy * 9 + k, 225 + q), x = fx + way * (0.12 + 0.2 * k + 0.08 * h(1)), long = 0.05 + 0.06 * h(2), lean = 0.05 * (h(3) - 0.5), y = fy - 0.035; if (k > 3) return; const line = [[x - long, y - lean], [x + long, y + lean]];
-  pen(line, t => 5.5 - 3 * t); wash(C.abyss, 0.8); pen(line, t => 3.2 - 2 * t); wash(light(k % 2 ? '#8f8168' : '#66593f'), 1);
+  pen(line, t => 5.5 - 3 * t); wash(C.abyss, 0.8); pen(line, t => 3.2 - 2 * t); wash(light(k % 2 ? '#898171' : '#605a4b'), 1);
 }
 /** A few chips that fell off the step and lie at its foot. Low enough that nobody seems to stand in them. */
 export function fallen() {

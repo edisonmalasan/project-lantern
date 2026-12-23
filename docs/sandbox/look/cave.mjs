@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { N, clamp, mix, light, blend, Sheet, lift, area } from './brush.mjs';
+import { chambers } from './chambers.mjs';
 
 export const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '../../..'), resources = join(root, 'game/Assets/Lantern/Resources');
 export const say = text => console.log(`${process.uptime().toFixed(1).padStart(5)} s  ${text}`);
@@ -20,10 +21,10 @@ export const STONE = [grey(blend(C.cloth, C.haze, 0.6), 0.45), grey(blend(C.haze
 export const hint = (hex, part) => { const c = light(hex), v = bright(c); return c.map(k => mix(1, k / v, Math.min(part, 1 / 3))); };
 
 // ---------------------------------------------------------------- The cave: what each letter is
-/** Which picture is asked for: a, b, c, or final, which is the chosen one. */
-export const WAY = process.argv.slice(2).find(a => /^(a|b|c|final)$/.test(a)) ?? 'final';
+/** Which picture is asked for: a, b, c, or final, which is the chosen one. OLD: one of the three before it. TEST: chambers, not the cave. */
+export const WAY = process.argv.slice(2).find(a => /^(a|b|c|final|warnings-\w+)$/.test(a)) ?? 'final', OLD = /^[abc]$/.test(WAY), TEST = WAY.startsWith('warnings');
 /** The three old pictures were painted before there was timber: for them it is still stone. */
-export const COLS = 32, ROWS = 18, map = readFileSync(join(here, 'cave.txt'), 'utf8').trim().split(/\r?\n/).map(row => WAY === 'final' ? row : row.replaceAll('h', '#'));
+export const COLS = 32, ROWS = 18, map = TEST ? chambers(WAY.slice(9)) : readFileSync(join(here, 'cave.txt'), 'utf8').trim().split(/\r?\n/).map(row => OLD ? row.replaceAll('h', '#') : row);
 export const letter = (x, y) => map[clamp(y, 0, ROWS - 1)][clamp(x, 0, COLS - 1)];
 export const around = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 /** stone, timber, silt, rubble, built, or nothing for air. */
@@ -34,7 +35,7 @@ export const kind = (x, y) => {
 };
 export const dug = (x, y) => 'tR'.includes(letter(x, y));
 export const each = use => { for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) use(x, y, letter(x, y)); };
-export const find = c => { let at; each((x, y, q) => { if (q === c) at = [x, y]; }); return at; };
+export const find = c => { let at = [-99, -99]; each((x, y, q) => { if (q === c) at = [x, y]; }); return at; };
 /** For a Block cut on a slope: on which side its solid corner lies, as [left or right, up or down]. */
 export const slope = (x, y) => letter(x, y) !== 'q' ? null : [[-1, -1], [1, -1], [-1, 1], [1, 1]].find(([i, j]) => [letter(x + i, y), letter(x, y + j)].every(c => c !== 'q' && '#hvxsd'.includes(c)));
 

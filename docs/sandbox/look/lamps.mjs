@@ -1,18 +1,18 @@
 // The light: it walks through the air, round corners, and seeps about one Block into the ground.
 import { B, W, H, clamp } from './brush.mjs';
-import { WAY, each, find, ground, hint, say, token } from './cave.mjs';
+import { OLD, each, find, ground, hint, say, token } from './cave.mjs';
 
 const STEP = 10, LW = W / STEP, LH = H / STEP, slow = new Float32Array(LW * LH), lit = new Float32Array(LW * LH * 3);
 const [lx, ly] = find('L'), [wx, wy] = find('W'), [rx, ry] = find('R'), [mx, my] = find('m'), [ox, oy] = find('o');
 // How much of a player's own colour is in the light. It tints the ground by at most a quarter, so that silt stays brown beside Reed.
-const [OF_WICK, OF_REED] = WAY === 'final' ? [0.25, 0.07] : [0.33, 0.24];
+const [OF_WICK, OF_REED] = OLD ? [0.33, 0.24] : [0.25, 0.07];
 export const LAMP = [lx + 0.5, ly + 1 - 2.62], CAP = [mx + 0.5, my + 0.36], HOOK = [ox + 0.5, oy + 0.5], WICK = [wx + 0.5, wy + 1], REED = [rx + 0.42, ry + 1];
-const lights = [
+export const lights = [
   { at: LAMP, reach: 8.6, much: 1.02, colour: hint('#ffc45c', 0.33) },
   { at: [WICK[0], WICK[1] - 0.88], reach: 6.4, much: 1.05, colour: hint(token.wick, OF_WICK) },
   { at: [rx + 0.5, ry + 0.02], reach: 4.8, much: 1, colour: hint(token.reed, OF_REED) },
   { at: CAP, reach: 2.9, much: 0.65, colour: hint('#d3efe0', 0.33) },
-  { at: HOOK, reach: 1.5, much: 0.3, colour: hint(token.thread, 0.33) }
+  { at: HOOK, reach: 1.5, much: 0.3, colour: hint(token.thread, 0.33), own: true } // It lights only itself, not the edges of stone.
 ];
 const WAYS = [[1, 0], [0, 1], [1, 1], [1, -1], [2, 1], [1, 2], [2, -1], [1, -2], [3, 1], [1, 3], [3, -1], [1, -3]].flatMap(([x, y]) => [[x, y], [-x, -y]]);
 /** How far light has walked from there to each place, in Blocks. */
@@ -51,5 +51,5 @@ export function lightAt(x, y, out = [0, 0, 0]) {
 }
 /** How squarely an edge at (x, y), in Blocks, looking along (nx, ny), faces a lamp: 0 to 1. A little is left beyond the lamp's reach. */
 export function facing(x, y, nx, ny) {
-  return Math.max(...lights.slice(0, 4).map(({ at, reach }) => { const dx = at[0] - x, dy = at[1] - y, d = Math.hypot(dx, dy); return clamp((dx * nx + dy * ny) / d + 0.1) * (0.3 * clamp(2.2 - d / reach) + 0.7 * clamp(1 - (d / reach) ** 2)); }));
+  return Math.max(...lights.filter(l => !l.own).map(({ at, reach }) => { const dx = at[0] - x, dy = at[1] - y, d = Math.hypot(dx, dy); return clamp((dx * nx + dy * ny) / d + 0.1) * (0.3 * clamp(2.2 - d / reach) + 0.7 * clamp(1 - (d / reach) ** 2)); }));
 }

@@ -1,7 +1,7 @@
 // The chosen way: the outline of way A, and inside it large drawings that repeat every 16 Blocks (grounds.mjs), with the stonework of way B.
 // Everything here depends only on a Block and those close to it. Digging one Block changes nothing further away.
 import { B, W, N, mix, smooth, blend, hash, noise, lift, area, nearest, pen, curve } from './brush.mjs';
-import { C, EDGE, PALE, STONE, UMBER, UMBER_DARK, UMBER_PALE, borders, cover, deep, dug, each, edge, fill, ground, inBuilt, inStone, kind, paint, pieces, say, wash } from './cave.mjs';
+import { C, TEST, EDGE, PALE, STONE, UMBER, UMBER_DARK, UMBER_PALE, borders, cover, deep, dug, each, edge, fill, ground, inBuilt, inStone, kind, paint, pieces, say, wash } from './cave.mjs';
 import { air } from './behind.mjs';
 import { boards, cracks, dressed, ore } from './made.mjs';
 import { above, crumbs, drawLines, fallen, findFeet, glints, grass, topLine } from './trim.mjs';
@@ -12,7 +12,7 @@ const KINDS = ['stone', 'timber', 'silt', 'rubble'], natural = k => k && k !== '
 
 /** What the ground is at a place. The harder kind lies over the softer one with a ragged edge, and never the other way round. */
 const FIRM = new Set(['stone', 'timber']);
-const lies = (x, y, far) => { const own = kind(Math.floor(x), Math.floor(y)), k = material(x, y, far); return FIRM.has(own) && !FIRM.has(k) ? own : k; };
+const lies = (x, y, far) => { const own = kind(Math.floor(x), Math.floor(y)); if (TEST && natural(own)) return own; const k = material(x, y, far); return FIRM.has(own) && !FIRM.has(k) ? own : k; };
 
 export function shape() {
   const rounds = borders(kind); findFeet(rounds);

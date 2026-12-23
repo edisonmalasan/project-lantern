@@ -2,17 +2,16 @@
 //   node docs/sandbox/look/paint.mjs            writes way-a-final.png beside this file, the chosen look. With a, b or c: the three it was chosen from
 //   node docs/sandbox/look/paint.mjs --measure  also says how far the drawn edge strays from the true one, and looks for the colours of dangers
 // The light, the back wall, the house and who lives here are the same in each picture. Only the ground differs: way-final.mjs, way-a.mjs, way-b.mjs, way-c.mjs.
-import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { B, W, H, N, clamp, mix, smooth, light, hash, Sheet, lift, area, pen, halo, place } from './brush.mjs';
-import { readPng, writePng, fromLinear, toLinear } from '../../design-system/tools/sheet.mjs';
-import { C, WAY, cover, deep, ground, here, paint, resources, rim, root, say, shine, token } from './cave.mjs';
+import { B, W, H, N, clamp, mix, smooth, light, hash, Sheet, lift, area, pen } from './brush.mjs';
+import { writePng, fromLinear, toLinear } from '../../design-system/tools/sheet.mjs';
+import { C, OLD, WAY, cover, deep, ground, here, paint, rim, say, shine, token } from './cave.mjs';
 import { HOOK, REED, WICK, lightAt, shineLamps } from './lamps.mjs';
 import { open, paintBehind } from './behind.mjs';
+import { layOn, partOf } from './living.mjs';
 import { lampcaps, oreGlints, platform, streetLamp } from './made.mjs';
 
-const FINAL = WAY === 'final', file = FINAL ? 'way-a-final.png' : `way-${WAY}.png`, load = createRequire(import.meta.url);
+const FINAL = !OLD, file = FINAL ? 'way-a-final.png' : `way-${WAY}.png`;
 const way = await import(`./way-${WAY}.mjs`);
 
 way.shape();
@@ -36,17 +35,9 @@ for (let i = 0; i < N; i++) {
 say('lit');
 
 // ---------------------------------------------------------------- Those who live here: they carry their own light, so they are laid on last
-const sheets = new Map(), sheet = name => { if (!sheets.has(name)) { const list = JSON.parse(readFileSync(join(resources, name + '.json'), 'utf8')); sheets.set(name, { picture: readPng(join(resources, name + '.png')), parts: Object.fromEntries(list.parts.map(p => [p.name, p])), per: list.pixelsPerUnit }); } return sheets.get(name); };
-const lay = (name, part, at, clear = 1, tint) => { const s = sheet(name); place(s.picture, s.parts[part], { ...at, scale: (at.size ?? 1) / s.per }, (i, c, a) => out.put(i, tint ? c.map((v, k) => v * tint[k]) : c, a * clear)); };
-const Rig = load(join(root, 'docs/design-system/art/lantern-rig.js')), { Puppet } = load(join(root, 'docs/design-system/art/lantern-motion.js'));
-function figure(who, x, foot, face, act, time) {
-  const puppet = new Puppet(); for (let k = 0; k < 90; k++) puppet.update(1 / 60, 0, 0);
-  if (act) { puppet.act(act); for (let k = 0; k < Math.round(time * 60); k++) puppet.update(1 / 60, 0, 0); }
-  for (const p of Rig.place(who, puppet.pose)) if (p.part !== 'glow') lay('Figures/' + who, p.part, { x: x + face * p.x * 0.008, y: foot + p.y * 0.008, turn: face * p.turn, sx: face * p.sx, sy: p.sy, size: 0.8 }, p.alpha);
-}
-const soft = (x, y, r, c, a) => { halo(x, y, r); lift((i, q) => out.add(i, c, q * a)); };
+const { lay, figure, soft } = layOn(out);
 {
-  const chain = sheet('Drawn/room').parts['hanging-chain'], top = way.ceiling ?? 2, end = HOOK[1] - 0.5; // The ceiling over the hook is two Blocks from the top of the picture.
+  const chain = partOf('Drawn/room', 'hanging-chain'), top = way.ceiling ?? 2, end = HOOK[1] - 0.5; // The ceiling over the hook is two Blocks from the top of the picture.
   for (let y = end; y > top - 0.1; y -= chain.height / 100) lay('Drawn/room', 'hanging-chain', { x: HOOK[0], y: y - chain.height / 100 }, 1, [1.4, 1.4, 1.4]);
   soft(...HOOK, 1.1, C.thread, 0.16); lay('Drawn/signs', 'hook', { x: HOOK[0], y: HOOK[1], size: 0.62 });
 }

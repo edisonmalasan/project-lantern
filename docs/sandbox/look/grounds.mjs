@@ -21,10 +21,12 @@ const rough = (x, y, fx, fy, s) => (waves(x, y, fx, fy, s) * 4 + waves(x, y, fx 
 
 // ---------------------------------------------------------------- Stone: boulders and broken masonry
 const ACROSS = 6, DOWN = 8, LIGHT = [-0.36, -0.93]; // Shapes of about 2.7 x 2 Blocks. DOWN is even, because each second row is shifted.
+/** Shapes that were moved by hand: one boulder stood on its point, and a diamond is the sign of the Snare. */
+const MOVED = { 45: [0.3, 0.2] };
 /** Which shape lies at a place, how far off its outline is, and which way the nearest side of the outline looks. */
 function heap(x, y, round, seed) {
   const wide = SIZE / ACROSS, high = SIZE / DOWN, u = x / wide, v = y / high, cy = Math.floor(v), seeds = [];
-  for (let j = cy - 2; j <= cy + 2; j++) { const shift = 0.5 * (j & 1), cx = Math.floor(u - shift); for (let i = cx - 2; i <= cx + 2; i++) { const m = mod(i, ACROSS), n = mod(j, DOWN), px = i + shift + 0.5 + 0.85 * (hash(m, n, seed) - 0.5), py = j + 0.5 + 0.72 * (hash(m, n, seed + 1) - 0.5); seeds.push([(u - px) ** 2 + (v - py) ** 2, px, py, m, n]); } }
+  for (let j = cy - 2; j <= cy + 2; j++) { const shift = 0.5 * (j & 1), cx = Math.floor(u - shift); for (let i = cx - 2; i <= cx + 2; i++) { const m = mod(i, ACROSS), n = mod(j, DOWN), [ox, oy] = MOVED[m + n * ACROSS] ?? [0, 0], px = i + shift + 0.5 + 0.85 * (hash(m, n, seed) - 0.5) + ox, py = j + 0.5 + 0.72 * (hash(m, n, seed + 1) - 0.5) + oy; seeds.push([(u - px) ** 2 + (v - py) ** 2, px, py, m, n]); } }
   let own = seeds[0]; for (const s of seeds) if (s[0] < own[0]) own = s;
   let sum = 0, near = 9, nx = 0, ny = 0;
   for (const s of seeds) {
@@ -60,13 +62,15 @@ function silt(x, y) {
 }
 
 // ---------------------------------------------------------------- Timber: the crushed beams of a sunk house
-const WOOD = ['#2b2621', '#6a5d49', '#a3957a'].map(light), CUT = ['#453c31', '#94866b'].map(light);
+// Old wood that lay in the wet: a third of its colour is gone, so that Wick stays the warmest thing on the floor.
+const pale = hex => { const c = light(hex), v = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return blend(c, [v, v, v], 0.36); };
+const WOOD = ['#2b2621', '#6a5d49', '#a3957a'].map(pale), CUT = ['#453c31', '#94866b'].map(pale);
 /** Every beam: where its middle is, how it lies, half its length and half its height, and which of its ends is a clean cut. The last ones lie on top. */
 const beams = (() => {
   const all = [], h = (k, q) => hash(k, q, 800);
   // Those at the bottom lie nearly flat and leave no hole. Those on top were pushed through them.
-  for (let j = 0; j < 16; j++) for (let i = 0; i < 5; i++) { const k = i + j * 5; all.push({ x: (i + 0.5 * (j & 1) + 0.5 * h(k, 0)) * 3.2, y: j + 0.5 + 0.25 * (h(k, 1) - 0.5), a: (h(k, 2) - 0.5) * 0.42, l: 1.6 + 0.3 * h(k, 3), t: 0.5 + 0.22 * h(k, 4) ** 1.5, z: h(k, 5), cut: h(k, 6) > 0.4 ? 1 : -1, n: k }); }
-  for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const k = 200 + i + j * 4, way = h(k, 7) > 0.5 ? 1 : -1; all.push({ x: (i + 0.5 * (j & 1) + 0.1 + 0.8 * h(k, 0)) * 4, y: (j + 0.1 + 0.8 * h(k, 1)) * 4, a: way * (0.3 + 0.9 * h(k, 2)), l: 1.15 + 0.6 * h(k, 3), t: 0.28 + 0.36 * h(k, 4), z: 1 + h(k, 5), cut: h(k, 6) > 0.5 ? 1 : -1, n: k }); }
+  for (let j = 0; j < 16; j++) for (let i = 0; i < 5; i++) { const k = i + j * 5; all.push({ x: (i + 0.5 * (j & 1) + 0.5 * h(k, 0)) * 3.2, y: j + 0.5 + 0.25 * (h(k, 1) - 0.5), a: (h(k, 2) - 0.5) * 0.42, l: 1.85 + 0.3 * h(k, 3), t: 0.5 + 0.22 * h(k, 4) ** 1.5, z: h(k, 5), cut: h(k, 6) > 0.4 ? 1 : -1, n: k }); }
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const k = 200 + i + j * 4, way = h(k, 7) > 0.5 ? 1 : -1; all.push({ x: (i + 0.5 * (j & 1) + 0.1 + 0.8 * h(k, 0)) * 4, y: (j + 0.1 + 0.8 * h(k, 1)) * 4, a: way * (0.3 + 0.9 * h(k, 2)), l: 1.4 + 0.6 * h(k, 3), t: 0.28 + 0.36 * h(k, 4), z: 1 + h(k, 5), cut: h(k, 6) > 0.5 ? 1 : -1, n: k }); }
   // Beams that point at you: only their sawn end is seen.
   for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const k = 340 + i + j * 4; if (h(k, 7) < 0.15) continue; const half = 0.34 + 0.24 * h(k, 3); all.push({ x: (i + 0.5 * (j & 1) + 0.15 + 0.7 * h(k, 0)) * 4, y: (j + 0.15 + 0.7 * h(k, 1)) * 4, a: (h(k, 2) - 0.5) * 1.2, l: half, t: half * (0.85 + 0.2 * h(k, 4)), z: 1.3 + h(k, 5), end: true, n: k }); }
   return all.sort((p, q) => q.z - p.z).map(b => ({ ...b, cos: Math.cos(b.a), sin: Math.sin(b.a) }));
@@ -77,13 +81,23 @@ function sawn(b, u, v, half, d) {
   const split = Math.abs(Math.sin(a * 2 + b.n)) * r < 0.012 && r > 0.1 && r < 0.55, tone = 0.5 + 0.25 * hash(b.n, 8, 800) - 0.3 * ring + 0.14 * noise(u * 9, v * 9 + b.n, 802);
   return blend(blend(CUT[0], CUT[1], clamp(tone)), SEAM, Math.max(split ? 0.7 : 0, 0.35 * smooth(0.09, 0.03, d)));
 }
+/**
+ * How far the torn end of a beam is broken back at a place across it (0 to 1). Two to four long splinters, one of them far longer
+ * than the rest and each leaning its own way. Never an even row: teeth in a row are the sign of a Slam.
+ */
+function tornAt(n, across) {
+  const h = q => hash(n, q, 804), many = 2 + Math.floor(3 * h(0)), wide = Array.from({ length: many }, (_, k) => 0.35 + h(k + 1)), sum = wide.reduce((a, b) => a + b), longest = Math.floor(h(9) * many);
+  let k = 0, at = 0; const a = clamp(across, 0, 0.999) * sum; while (k < many - 1 && a >= at + wide[k]) at += wide[k++];
+  const t = (a - at) / wide[k], tip = 0.12 + 0.76 * h(k + 20), rise = t < tip ? t / tip : (1 - t) / (1 - tip), long = k === longest ? 0.55 + 0.25 * h(k + 30) : 0.05 + 0.2 * h(k + 30) ** 2;
+  return 0.8 - long * rise ** 1.25 - 0.14 * h(40) * across;
+}
 function timber(x, y) {
   let shade = 1;
   for (const b of beams) {
-    const dx = mod(x - b.x + 8, 16) - 8, dy = mod(y - b.y + 8, 16) - 8; if (dx * dx + dy * dy > 5.2) continue;
+    const dx = mod(x - b.x + 8, 16) - 8, dy = mod(y - b.y + 8, 16) - 8; if (dx * dx + dy * dy > 6) continue;
     const u = dx * b.cos + dy * b.sin, v = -dx * b.sin + dy * b.cos, way = b.cut ?? 1;
     // The edges bow a little. The end that is no clean cut is torn into long teeth of unequal length.
-    const t = b.t + 0.025 * noise(u * 1.4 + b.n, v > 0 ? 3 : 9, 803), tooth = (v / t + 1) * 2.3 + 0.4 * hash(b.n, 1, 804), torn = !b.end && u * way < 0 ? (0.12 + 0.34 * hash(Math.floor(tooth), b.n, 804)) * Math.abs(2 * (tooth - Math.floor(tooth)) - 1) ** 0.8 + 0.1 * hash(b.n, 2, 804) * (v / t + 1) : 0, d = Math.min(t - Math.abs(v), b.l - torn - Math.abs(u));
+    const t = b.t + 0.025 * noise(u * 1.4 + b.n, v > 0 ? 3 : 9, 803), torn = !b.end && u * way < 0 ? tornAt(b.n, (v / t + 1) / 2) : 0, d = Math.min(t - Math.abs(v), b.l - torn - Math.abs(u));
     if (d < 0) { if (d > -0.13 && b.z > 0.9) shade = Math.min(shade, mix(0.42, 1, smooth(0, 0.13, -d))); continue; }
     if (d < 0.028) return SEAM;
     let c; const upper = b.t - 0 - Math.abs(v) < 0.075 && v < 0;
