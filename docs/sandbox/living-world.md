@@ -72,3 +72,30 @@ A Biome never changes movement: silt slows and ice slides because of the Block y
 | 190 silt and 210 tank tile | Cisterns (210/190 beats 190/180) |
 | 180 silt, all switched off | Sunk Streets |
 | 150 Hush ice and 90 clean ice | Frost Yard with the Hush |
+
+## 2. Places that players make
+
+### A town (step 5)
+
+| | |
+|---|---|
+| **Counts** | Residents with a room whose door is within 60 Blocks of you, left or right and up or down. A housed pet counts as half, rounded down in total |
+| 3 or more | Ordinary Mobs appear a third as often. The town tune. Twice as many small animals |
+| 5 or more | No ordinary Mobs appear |
+| Never stops | World Events, bosses, a Dinner bell, a Loud potion's doubling |
+
+It goes by rooms, not by the Block window, and counts on top of any Biome.
+
+### A place of remembrance (step 5)
+
+We left gravestones out so that nobody's Base fills with them. So:
+
+- **A World setting, "Remembrance"**, off unless the maker of the World turns it on. The Host may change it.
+- On: falling leaves a small **memorial lamp** where you fell. Never in a Base or a boss place (then at the nearest Spot outside). Anybody takes it away with one swing; nothing is lost with it.
+- Players can also **craft** memorial lamps, with the setting on or off. Both kinds count.
+- **6 or more in the Block window:** a low **mist**. Mobs of the Dim appear by day, and a Clock Bench there shows **mist recipes** (items: Game Designer). Below 5, it lifts.
+- The mist never covers a warning.
+
+### Any Biome, anywhere (with each Biome)
+
+Put down enough of its Blocks (section 1) in any layer and it **is** that Biome: its music, Mobs, fish and weather. It gives **no** chests, ore, boss place or find that is made with the World. A boss that needs a Biome accepts a made one if its place also has 40 × 20 open.
