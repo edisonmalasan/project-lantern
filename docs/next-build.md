@@ -91,7 +91,7 @@ It prints where the zip is. Keep the old plain-shapes zip as a fallback.
 
 Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong; you do not need to know why.
 
-**Alone (15 minutes).** Before you press anything: does music play on the start screen? Then press **Play**.
+**Alone (15 minutes).** If you have a controller, use it for half of this time. Before you press anything: does music play on the start screen? Then press **Play**.
 
 | Try | Good if |
 |---|---|
