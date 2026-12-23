@@ -307,3 +307,33 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **School's Out:** thirty tiny fish that swim through the air behind you, and become one large one for a second whenever you leap.
 - **Friends will say:** "It was THIS big."
 
+### Shall We? · stage 8 · optional · 11,000 health · step 8 · cost: middle
+
+**Two jobs:** the late boss of the Hurry, and the prestige fight.
+
+- **What you see:** a music box as wide as a square, in a ballroom of mirrors. On it stands a porcelain dancer, twice as tall as you, with one crack across her cheek and a skirt of a hundred small mirrors. She curtsies. She has been waiting for this waltz for a very long time.
+- **Its one idea: she shows you every dance once, and then you dance it.** First the whole pattern runs through the hall in white: thin lines, no harm, one two three. Then the same again in earnest. So it is not about being fast. It is about remembering.
+
+| Dance | What fills the hall | What to remember |
+|---|---|---|
+| **Waltz** | Rings of mirror splinters, three beats each | The gap goes one step on with every beat |
+| **Mirror** | She on the left, her picture on the right; one of them throws | Which one had the crack on the correct cheek |
+| **Ladies' Choice** | She comes to you and turns you round | Give her the beat (jump on one, two, three), and she lets go with a bow |
+| **Finale** | Two dances at once | You have seen both |
+
+- **Hiding:** splinters go round corners from mirror to mirror, and the third beat goes through Blocks.
+- **Building:** Blocks you put down in the white rehearsal stay for the real dance, so you can prepare your spot. **Digging:** a mirror broken out of the wall takes its splinters out of the dance. **Thread:** from chandelier to chandelier; hanging still on a beat counts as dancing.
+- **With friends:** everybody sees the same dance but each has another colour of ribbon on the floor to follow; when two ribbons cross, they swing round each other on the thread.
+- **How it is woken:** after Late Bloomer. In the Hurry stands the great music box. Take its crank with your thread and walk around it three times. No thing needed.
+- **In the Dim** she is hard and fair. **In the Bright** it is **the Matinee: one touch, and you are out of the dance.** Same dances, shown once, half a beat quicker. Nothing else is stronger, so anybody can train for it in the Dim.
+- **A first win opens:** her four weapons, the ballroom as a place to live, and *Two Left Feet*, an Accessory: your dash goes on the beat, and three on the beat make the fourth free.
+- **The Matinee's prize** goes to those who danced to the end: **The Encore,** a Past Midnight weapon for any Class. Whatever weapon you used last, it does it again beside you, one beat later, in porcelain. One each, and a small bow that no other player can do.
+- **Weapons:**
+  - Steel, **Slipper:** a blade on a dancing shoe. On the beat each kick goes further than the last; off the beat you begin again.
+  - Shot, **Fan:** nine splinters in a fan. Close it, and they all come back to the handle.
+  - Spark, **Three-Four Time:** marks one, two, three on the ground. Whoever stands on the wrong one at the wrong time is sorry.
+  - Flock, **Corps de Ballet:** four small dancers. They always hit together, in a row, and the row is as long as you have been unhurt.
+- **Friends will say:** "One two three, one two three, WALL."
+
+**Colour:** the rehearsal is white and thin, the real dance violet and thick, so nobody mistakes one for the other. Both have their own sound.
+
