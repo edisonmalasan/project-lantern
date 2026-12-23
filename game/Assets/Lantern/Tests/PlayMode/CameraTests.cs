@@ -25,8 +25,8 @@ namespace Lantern.Tests
         [SetUp]
         public void CreateRig()
         {
-            shakeWasOn = CameraShake.IsOn;
-            CameraShake.IsOn = true;
+            shakeWasOn = GameOptions.CameraShake;
+            GameOptions.CameraShake = true;
             rig = new HostGuestRig();
             hostInput = new ScriptedInput();
             guestInput = new ScriptedInput();
@@ -36,7 +36,7 @@ namespace Lantern.Tests
         [UnityTearDown]
         public IEnumerator ShutDownRig()
         {
-            CameraShake.IsOn = shakeWasOn;
+            GameOptions.CameraShake = shakeWasOn;
             foreach (GameObject thing in scenery)
                 Object.Destroy(thing);
             scenery.Clear();
@@ -122,7 +122,7 @@ namespace Lantern.Tests
         public IEnumerator APlayerCanTurnTheShakeOff()
         {
             yield return Play();
-            CameraShake.IsOn = false;
+            GameOptions.CameraShake = false;
             var follow = view.GetComponent<FollowCamera>();
 
             follow.Shake(1f, 1f);

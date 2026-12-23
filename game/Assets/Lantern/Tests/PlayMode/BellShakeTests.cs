@@ -15,14 +15,14 @@ namespace Lantern.Tests
         [SetUp]
         public void TurnShakeOn()
         {
-            wasOn = CameraShake.IsOn;
-            CameraShake.IsOn = true;
+            wasOn = GameOptions.CameraShake;
+            GameOptions.CameraShake = true;
         }
 
         [TearDown]
         public void PutItBack()
         {
-            CameraShake.IsOn = wasOn;
+            GameOptions.CameraShake = wasOn;
             if (follow != null)
                 Object.Destroy(follow.gameObject);
         }
