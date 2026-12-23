@@ -198,6 +198,14 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Defeated, "defeat");
             float beatenAt = Time.time;
             yield return HostGuestRig.WaitUntil(() => bellOnGuest.Phase == BellPhase.Defeated, "the Guest to see it");
+            yield return null;
+            foreach (BellBoss screen in new[] { bell, bellOnGuest })
+            {
+                var look = screen.GetComponent<BellLook>();
+                Assert.AreEqual(UiText.BellSilenced, look.Hint, "The win is announced on both screens.");
+                Assert.Less(look.HealthShare, 0f, "No empty health bar.");
+                Assert.AreEqual(1, look.WinSoundsPlayed);
+            }
 
             yield return HostGuestRig.WaitUntil(
                 () => bellOnGuest.Phase == BellPhase.Waiting && bellOnGuest.Health == 80

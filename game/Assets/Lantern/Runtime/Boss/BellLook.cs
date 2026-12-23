@@ -35,6 +35,7 @@ namespace Lantern
         [SerializeField] private Sprite round;
 
         private BellBoss boss;
+        private AudioSource speaker;
         private SpriteRenderer lip, leftLip, rightLip, crown, core, chain, shadow, fin;
         private SpriteRenderer[] teeth, cracks;
         private SpriteRenderer mark, cage, path;
@@ -62,19 +63,26 @@ namespace Lantern
             }
         }
 
-        /// <summary>What the screen says while the Bell waits, or nothing.</summary>
-        public string Hint => boss.IsSpawned && boss.Phase == BellPhase.Waiting ? UiText.HitTheClapper : "";
+        /// <summary>What the screen says while the Bell waits or once it is beaten, or nothing.</summary>
+        public string Hint => !boss.IsSpawned ? ""
+            : boss.Phase == BellPhase.Waiting ? UiText.HitTheClapper
+            : boss.Phase == BellPhase.Defeated ? UiText.BellSilenced
+            : "";
 
         /// <summary>How full the boss's health bar is, from 0 to 1, or less than 0 while there is no bar.</summary>
-        public float HealthShare => boss.IsSpawned && boss.Phase != BellPhase.Waiting && boss.FullHealth > 0
-            ? (float)boss.Health / boss.FullHealth
-            : -1f;
+        public float HealthShare =>
+            boss.IsSpawned && boss.Phase is BellPhase.Fighting or BellPhase.Breaking && boss.FullHealth > 0
+                ? (float)boss.Health / boss.FullHealth
+                : -1f;
+
+        public int WinSoundsPlayed { get; private set; }
 
         private static BellSettings Settings => BellSettings.Current;
 
         private void Awake()
         {
             boss = GetComponent<BellBoss>();
+            boss.Defeated += PlayWinSound;
             Vector2 size = Settings.bellSize;
             body.transform.localScale = new Vector3(size.x, size.y, 1f);
 
@@ -93,6 +101,16 @@ namespace Lantern
             path = Shape("Path", transform, 1);
             teeth = new[] { Tooth(-0.3f), Tooth(0f), Tooth(0.3f) };
             cracks = new[] { Crack(0.1f, 0.9f, 25f), Crack(-0.15f, 0.2f, -30f), Crack(0.15f, -0.5f, 20f) };
+        }
+
+        private void OnDestroy() => boss.Defeated -= PlayWinSound;
+
+        private void PlayWinSound()
+        {
+            if (speaker == null)
+                speaker = gameObject.AddComponent<AudioSource>();
+            speaker.PlayOneShot(WinSound.Clip, CombatSettings.Current.hitSoundVolume);
+            WinSoundsPlayed++;
         }
 
         private void LateUpdate()
@@ -180,7 +198,7 @@ namespace Lantern
             }
             GUI.color = Color.white;
             if (Hint.Length > 0)
-                GUI.Box(new Rect(middle - 150f, 14f, 300f, 26f), Hint);
+                GUI.Box(new Rect(middle - 180f, 14f, 360f, 26f), Hint);
         }
 
         private void Colour(BellPattern pattern)
