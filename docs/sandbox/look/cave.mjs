@@ -48,7 +48,7 @@ export function borders(is, { size = 1, cut = slope } = {}) {
   const covers = (x, y, i, j) => { if (!inside(x, y) || !is(x, y)) return false; const s = cut?.(x, y); return !s || i === s[0] && i !== 0 || j === s[1] && j !== 0; };
   for (let y = -past; y < rows + past; y++) for (let x = -past; x < cols + past; x++) {
     if (!is(x, y)) continue;
-    const step = (ax, ay, dx, dy, nx, ny, air) => { const k = key(ax, ay); if (!steps.has(k)) steps.set(k, []); steps.get(k).push({ x: ax * size, y: ay * size, dx: dx * size, dy: dy * size, long: Math.hypot(dx, dy) * size, nx, ny, body: is(x, y), air, next: key(ax + dx, ay + dy) }); };
+    const step = (ax, ay, dx, dy, nx, ny, air) => { const k = key(ax, ay); if (!steps.has(k)) steps.set(k, []); steps.get(k).push({ x: ax * size, y: ay * size, dx: dx * size, dy: dy * size, long: Math.hypot(dx, dy) * size, nx, ny, body: is(x, y), air: air.map(v => Math.floor(v * size)), next: key(ax + dx, ay + dy) }); };
     for (const [nx, ny] of around) if (covers(x, y, nx, ny) && !covers(x + nx, y + ny, -nx, -ny)) step(x + (nx > 0 || ny > 0), y + (nx < 0 || ny > 0), -ny, nx, nx, ny, [x + nx, y + ny]);
     const s = cut?.(x, y);
     if (s) step(x + 0.5 - s[1] / 2, y + 0.5 + s[0] / 2, s[1], -s[0], -s[0] * Math.SQRT1_2, -s[1] * Math.SQRT1_2, [x, y]);

@@ -60,6 +60,7 @@ function aim(x, y) {
   area([box(0)]); lift((i, a) => { for (let k = 0; k < 3; k++) out.rgb[i * 3 + k] = out.rgb[i * 3 + k] * (1 + 0.1 * a) + 0.012 * a * C.paper[k]; });
   const line = g => { const b = box(g); return [...b, b[0]]; };
   pen(line(3 / B), 2); put(C.abyss, 0.85); pen(line(0), 2); put(C.paper, 0.55);
+  if (way.halves) for (const [i, j, u, v] of [[0.5, 0, 0, 0.13], [0.5, 1, 0, -0.13], [0, 0.5, 0.13, 0], [1, 0.5, -0.13, 0]]) { pen([[x + i, y + j], [x + i + u, y + j + v]], 2); put(C.paper, 0.6); } // It is four half Blocks.
   for (const [cx, cy, i, j] of [[x, y, 1, 1], [x + 1, y, -1, 1], [x + 1, y + 1, -1, -1], [x, y + 1, 1, -1]]) { pen([[cx + i * 0.22, cy], [cx, cy], [cx, cy + j * 0.22]], 3.4); put(C.paper, 0.95); }
 }
 aim(22, 7); aim(29, 11);
