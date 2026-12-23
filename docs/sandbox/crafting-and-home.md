@@ -22,8 +22,8 @@ Written 2026-12-23 by the Game Designer for ticket #32 (map #17). Paper only: no
 | 4 Black water | Blue copper | Hard ground of the Wheelhouse and Cisterns | 3 | Forge 4 | 10 ratchet steel, 10 cold iron bars |
 | 5 The turn | Singing nickel | Deep ground, bottom of the Deep Halls | 5 (The Little Minute) | Forge 5 | 10 minute scale, 10 blue copper bars |
 | 6 High wind | Thunder tin | Tight springs from the Hurry and from Humming Tops | any | Forge 6 | 10 gate iron, 10 singing nickel bars |
-| 7 The Heartworks | Clock silver | Hardest ground of the Heartworks and the Foundry | 7 (Brass Contrary) | Forge 7 | 10 vane brass, 10 thunder tin bars |
-| 8 Midnight | Dawn metal | Star gears from the Star Machine | any | Forge 8 | 10 frayed thread, 10 clock silver bars |
+| 7 The Heartworks | Clock silver | Hardest ground of the Heartworks and the Foundry | 7 (Brass Contrary) | Forge 7 | 10 vane brass, 10 thunder tin bars, 1 pattern card, 1 type metal, 1 talking wire |
+| 8 Midnight | Dawn metal | Star gears from the Star Machine, whose door needs Late Bloomer's ring key | any | Forge 8 | 10 frayed thread, 10 clock silver bars |
 
 - **Why a boss locks a metal:** the forge step needs 10 pieces of the last main boss. **Once for each forge, not for each player.** A height, a wall or luck never locks anything.
 - **A first win gives each player 25 pieces.** That is enough alone for the forge step (10), the pick (12) and three upgrades. Later wins give 8.
@@ -56,7 +56,9 @@ A World has the Hush **or** the Crumble, so nothing may need the one you do not 
 | **Drill** | 6 | A third faster than your pick, but **loud**: Mobs within a screen come to look. Never faster than running |
 | **Chain saw** | 6 | A tree in one go. Just as loud |
 
-### Six stations, and that is all
+### Six stations
+
+Four more come from step 5 on, for new kinds of things: [gear and growing](gear-and-growing.md), section 7.
 
 | Station | For |
 |---|---|
@@ -256,7 +258,7 @@ In an hour of mixed play (guess): 90 Mobs, 10 chests at 10 Mobs' worth each, 60 
 
 ## 5. Growing, cooking, brewing and fishing
 
-**Never needed, always nice.** The limits keep it so: **one dish and two potions** work at the same time, and no more. A dish lasts 10 minutes, a potion 5. Falling does not end them.
+**Never needed, always nice.** The limits keep it so: **one dish and two potions** work at the same time, and no more (from step 5 on [five shelves](gear-and-growing.md#how-many-at-once)). A dish lasts 10 minutes, a potion 5. Falling does not end them.
 
 ### Growing: your Light is the water
 

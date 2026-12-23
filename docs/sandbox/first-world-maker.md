@@ -1,0 +1,363 @@
+# The World maker for the first World: the exact spec
+
+Ticket [#46](https://github.com/edisonmalasan/project-lantern/issues/46), for tests without Unity ([#58](https://github.com/edisonmalasan/project-lantern/issues/58)). Written 2026-12-23 by the Level Designer. **Nothing here is built.** Numbers are chosen, not played: change them here and in the tests together. The test Worlds of section 5 were run through a throwaway walker; the full maker has never run.
+
+It follows [the World](world.md). Where this sheet differs, this one wins for the first World, and the difference is said in a line starting **Choice:**.
+
+## 0. Words and coordinates
+
+- `x` 0 to 399, left to right. `y` 0 to 119, **bottom to top**. A cell is one Block. Outside the World counts as solid.
+- **Recipe:** every size, count and limit, as data. The first World is one recipe; the test Worlds use a smaller one. Nothing is written into the code as 400 or 120.
+- **Plan:** what the maker notes besides the cells and saves with them: `surface[x]`, the reserved rectangles, the chambers, and the finds with their places.
+- **Whole numbers only.** No decimals, no engine randomness, no order taken from a hash table.
+
+| Letter | Cell | Solid | Thread holds | Scrap pick digs |
+|---|---|---|---|---|
+| `.` | air | no | no | – |
+| `-` | platform (stand on, jump up through) | no | no | yes |
+| `#` | stone | yes | yes | yes |
+| `t` | timber wall | yes | yes | yes |
+| `v` | brass ore | yes | yes | yes |
+| `r` | rubble (falls when undercut) | yes | no | yes |
+| `s` | silt | yes | no | yes |
+| `W` | stone holding the buried Street Lamp | yes | yes | yes |
+| `h` | hard stone | yes | yes | no |
+| `i` | cold iron ore | yes | yes | no |
+| `=` | boss frame | yes | yes | never |
+| `E` | edge of the World | yes | yes | never |
+
+Objects stand in an air cell and are never solid: `S` start, `L` lit lamp, `o` fixed hook (the thread holds it), `c` chest, `F` spare flame, `p` pot, `T` tree trunk, `H` Scrap heap, `B` old bed, `f` flat stone, `m` lampcap, `g` glowbud, `P` drain pipe mouth.
+
+## 1. The steps, in order
+
+**The seed** is a 64-bit number. Typed text made only of digits is that number (too large: treated as text); any other text is its FNV-1a 64-bit hash of the UTF-8 bytes. No text: the game picks a number and shows it.
+
+**Randomness:** SplitMix64. Each step of each attempt has its own stream, so a changed step does not shift the others. Its first state is `seed XOR (attempt × 0x100000001B3) XOR (step × 0x9E3779B97F4A7C15)`, wrapping at 64 bits. `range(a, b)` = `a + next() mod (b − a + 1)`, both ends included. Attempt counts from 0.
+
+| Step | Does | Takes | Gives | Later steps may not |
+|---|---|---|---|---|
+| 1 Surface | Heights of the ground | recipe | `surface[x]` | change a height |
+| 2 Ground | Fills edge, stone, hard band; air above the surface; layer border | surface | every cell | change the edge; raise hard ground above y 14 |
+| 3 Reserve | Places Belfry, start, houses, two small rooms | surface | reserved rectangles | cut or fill inside one, except where this sheet says |
+| 4 Chambers | Cuts the 14 chambers with their ledges and hooks | rectangles | chambers | fill their air or move a ledge |
+| 5 Ways | Cuts tunnels, shafts and 3 entrances | chambers | connected space | fill their air or remove their platforms |
+| 6 Roughen | Notches chamber side walls | the World | rougher walls | add a solid cell |
+| 7 Stamp | Builds Belfry, houses, rooms inside their rectangles | rectangles | handmade places | change them |
+| 8 Loose | Rubble patches, silt beds, stream beds | the World | loose ground | leave rubble without support |
+| 9 Ores | Brass and cold iron veins | the World | ore | put ore in a reserved rectangle |
+| 10 Finds | Every object of section 2 | the World | finds | put two objects in one cell |
+| 11 Slopes | Marks slope shapes (a mark, not a new material) | the World | marks | change any cell |
+| 12 Check | All checks of section 3 | World and Plan | pass or fail | change anything |
+
+**Choice:** no water step and no buried Residents in the first World. [world.md](world.md) section 10 leaves both out.
+
+## 2. Every number
+
+"5 to 7" means the seed chooses, both included.
+
+### Ground
+
+| Thing | Number |
+|---|---|
+| Size | 400 × 120 |
+| Edge `E` | columns 0, 1, 398, 399 and rows 0, 1 |
+| `surface[x]` (y of the top ground cell) | 76 to 86 |
+| Step between neighbouring columns | at most 2 |
+| Start zone | x 180 to 219 is flat at 80 |
+| Belfry zone | flat at 80 from 4 columns left of it to 4 right of it |
+| House | flat at 80 under each house and 2 columns each side |
+| Mob stretches | 4 more flat stretches, each 12 to 20 long, any one height, wholly more than 40 from x 200, outside reserved rectangles |
+| Layer border, Roofline at and above it | 67 to 73 for each column, at most 1 step between neighbours |
+| Hard band `h` | from y 2 up to 10 to 14 for each column |
+| Back wall | every cell with y ≤ `surface[x]`, and inside handmade places |
+
+Fill the fixed flats first, then walk left and right from them, keeping each step within 2 and able to reach the next flat.
+
+**Choice:** surface steps are at most 2, not the 3 of world.md, so a player walks and hops everywhere with room to spare.
+
+### Reserved places
+
+| Place | Outer size | Where |
+|---|---|---|
+| **Belfry** | 32 × 17, x `bx` to `bx+31`, y 79 to 95 | Left or right of the start (seed). Its nearer side wall is 60 to 110 columns from x 200 |
+| **Start** | x 196 to 206 | `S` at x 200, y 81. `L` 3 to 6 columns to the side away from the Belfry, y 81 |
+| **Houses** | 8 to 12 wide × 6, y 80 to 85 | 5 to 7 of them, on the surface, at least 4 columns from each other, the Belfry, the start and the World's edge |
+| **Lampcap Cellar** | 26 × 10, inside 24 × 8 | Takes one upper chamber slot |
+| **Lamplighter's Room** | 12 × 8, inside 10 × 6 | Takes one lower chamber slot, not the same column as the Cellar. Neither takes a column that holds an entrance |
+
+**The Belfry, cell by cell.** Frame `=` two thick: rows 79 and 80 (floor), rows 94 and 95 (roof), columns `bx`, `bx+1`, `bx+30`, `bx+31`. Inside: x `bx+2` to `bx+29` (28 wide), y 81 to 93 (13 high). **Doors:** the side walls are open in rows 81 to 83. From the inner left column `a = bx+2`: platforms in row 83 at `a+4..a+7` and `a+20..a+23`; hooks `o` at (`a+5`, 87), (`a+13`, 86), (`a+22`, 87). The Bell hangs from the top, as in today's arena, and is not a Block. It copies today's `BossArena` to the nearest whole cell.
+
+**A house:** walls and roof of timber `t`, one thick; floor is the ground; a doorway 2 high (rows 81, 82) in both side walls; no door.
+
+### Chambers
+
+| Thing | Number |
+|---|---|
+| Columns of slots | 8, slot `k` covers x `8+48k` to `55+48k` |
+| Rows of slots | lower: inside fits y 18 to 40. Upper: inside fits y 44 to 64 |
+| Chambers | **14** (16 slots less the two small rooms) |
+| Inside size | 20 to 40 wide, 8 to 14 high |
+| Margin | inside stays at least 3 columns from its slot's sides |
+| Ceiling | the 2 rows above the inside are stone `#` (a way may pass through) |
+| Ledges | platforms 5 to 8 wide, standing height `y0+3`, `y0+6`, `y0+9` while 2 cells stay free above; `y0` is the floor's standing row |
+| Ledges per height | 2 if the chamber is 28 wide or more, else 1 |
+| Ledge placing | overlaps, or is within 4 columns of, a ledge one height down (the first height: anywhere) |
+| Hooks | a chamber 30 wide or more has 1 hook `o` at its middle column, row `y0+5`, moved up a row while it is inside a ledge |
+
+### Ways
+
+Two shapes only. **Tunnel:** 3 high. **Shaft:** 4 wide, with a full platform row at its top and every third row below.
+
+| Way | How |
+|---|---|
+| Side by side (7 in each row) | From A's right wall a tunnel at A's floor to the middle column of the gap, a shaft from the lower floor to the higher, a tunnel at B's floor to B |
+| Upper to lower | In 4 to 6 of the 8 slot columns: a shaft from the upper chamber's floor at its middle down to row 41, a tunnel in rows 41 to 43 to the lower chamber's middle, a shaft down into it |
+| Entrances | 3 shafts from the surface into upper chambers: one 15 to 40 columns from x 200 on the side away from the Belfry, one into slot column 1 and one into column 6, each at least 4 columns from any reserved rectangle. Where the shaft is not above its chamber, a tunnel at the chamber's floor joins them |
+
+Small rooms are joined by the same ways as a chamber. A way never cuts a reserved rectangle except through its own small room's side walls.
+
+### Roughen and loose ground
+
+| Thing | Number |
+|---|---|
+| Roughen | each stone cell in a side wall of a chamber becomes air with chance 1 in 4, if the cell below it stays solid |
+| Rubble `r` | 20 to 30 patches of 3 to 8 cells, in chamber walls and floors and under the surface; every rubble cell has a solid cell below |
+| Silt beds `s` | in 4 to 6 lower chambers, 10 to 14 wide, 3 deep, replacing floor |
+| Stream beds | in 3 to 5 lower chambers, 6 to 10 wide, on the floor, holding the flat stones |
+
+### Ores
+
+| Ore | Veins | Cells a vein | Total | Where |
+|---|---|---|---|---|
+| Brass `v` | 16 | 10 to 12 | 160 to 192 | stone at y 15 and higher; at least 3 veins wholly within 60 columns of x 200 |
+| Cold iron `i` | 5 | 8 to 11 | 40 to 55 | inside the hard band |
+
+A vein is one piece: each cell touches another by a side.
+
+### Finds
+
+| Object | Count | Where |
+|---|---|---|
+| `T` trees | 40 to 46 trees, each 4 to 7 cells | surface, 4 or more columns apart, 3 or more from the start and lamp, never in a reserved rectangle or over a shaft |
+| `H` Scrap heaps | 30 to 36 | surface and house floors |
+| `g` glowbuds | 16 to 20 | surface; at least 4 within 12 columns of the start lamp |
+| `B` old beds | 8 to 10 | house floors, at most 2 in a house |
+| `m` lampcaps | 28 to 34 | floor and ledges of the Lampcap Cellar |
+| `f` flat stones | 30 to 36 | stream beds |
+| `p` pots | 130 to 145 | floors and ledges of chambers, tunnels and houses |
+| `c` chests | **5** | 1 in the Lamplighter's Room (holds Grumpy Box), 1 in a lower chamber (holds Low Note), 3 in chambers or houses. Any two 30 or more columns or rows apart |
+| `F` spare flame | **1** | a lower chamber, 80 or more columns from x 200 |
+| `W` Street Lamp | **1** | a stone cell 3 to 10 below the surface, 40 to 100 columns from x 200. Each player takes their own from it |
+| `P` pipe mouths | 12 to 18 | 3 in each of 4 to 6 chambers, in an air cell touching a side wall |
+| `L` lit lamps | **2** | start, and the Lamplighter's Room |
+
+Every object but `T` above its base and `W` rests on a solid cell or a platform.
+
+**Choice:** [world.md](world.md) says "one of each find". The crafting sheet's recipes need the amounts above, so they win.
+
+### Slopes
+
+A **ceiling slope** marks the solid cell `(x, y)`, for `d` = +1 or −1, when all are true: it is `#`, `h`, `r`, `s`, `v` or `i` outside reserved rectangles; `(x, y−1)`, `(x+d, y)`, `(x+2d, y)`, `(x+d, y−1)` are not solid; `(x+d, y+1)`, `(x, y+1)`, `(x−d, y)` are solid; `(x−d, y−1)` is not solid. All marks are decided from the World as it was before this step. **Floor slopes** are the same upside down, and the recipe has them **off** until the trial [#26](https://github.com/edisonmalasan/project-lantern/issues/26) shows movement can walk them.
+
+## 3. The checks
+
+### The walker
+
+A test player on the grid. It is more careful than a real one: it asks less than players can do (jump 3.5, gap 7.3, with a dash 11.7, thread 6).
+
+**Where it can be:** `(x, y)` is a **standing cell** when `(x, y)` and `(x, y+1)` are not solid, and `(x, y−1)` is solid or a platform.
+
+**A path** from `(x, y)` to `(xt, yt)` at height `H` is: up column `x` from `y` to `H`, along row `H` to `xt`, down column `xt` to `yt`. It is **clear** when every cell on it, and the cell above each, is not solid.
+
+| Move | Allowed when |
+|---|---|
+| **Jump** (also walking and falling) | `\|xt−x\|` ≤ 5, `yt−y` ≤ 3 (any depth down), and a clear path for some `H` from `max(y, yt)` to `y+3` |
+| **Dash jump** | `\|xt−x\|` is 6 to 9, `yt` ≤ `y`, and a clear path for some `H` from `y` to `y+3` |
+| **Thread** | An anchor `(ax, ay)`: a hook, or a cell the thread holds with a non-solid cell below it. `ay` ≥ `y+2`; `(ax−x)² + (ay−y)²` ≤ 36; column `x` from `y` to `ay−1` and row `ay−1` from `x` to `ax` are not solid. Then any `(xt, yt)` with `\|xt−ax\|` ≤ 5, `yt` ≤ `min(ay−1, y+3)` and a clear path for some `H` from `max(y, yt)` to `ay−2` |
+
+There is no damage from falling in the walker or in the first World.
+
+**Dig mode** adds these, with the Scrap pick. A cell is *openable* if it is not solid or the Scrap pick digs it. After each, the walker falls straight down to the first standing cell.
+
+| Dig move | Cells that must be openable |
+|---|---|
+| One column over, `d` = ±1, same row | `(x+d, y)`, `(x+d, y+1)` |
+| One over and one up | `(x+d, y+1)`, `(x+d, y+2)`, `(x, y+2)` |
+| One over and one down | `(x+d, y−1)`, `(x+d, y)`, `(x+d, y+1)` |
+| Straight down | `(x, y−1)`, which must be solid and diggable |
+
+It never builds, never throws Poppers and never uses a friend.
+
+**Reaching an object** at `(ox, oy)`: the walker stands at `(x, y)` with `|x−ox|` ≤ 1 and `oy−y` 0 or 1. For `W`, within 1 in every direction. For a tree, its lowest cell.
+
+**Round trip** to a place: from `S` to it **and** from it back to `S`. Compute once each: all cells reachable from `S`, and all cells that can reach `S`.
+
+### The checks, one question each
+
+"Full" checks need the Plan and run only on full Worlds. "Both" also run on the test Worlds of section 5.
+
+| # | On | Question (yes passes) |
+|---|---|---|
+| C01 | both | Are the edge columns and rows `E`, and is `E` nowhere else? |
+| C02 | both | Is there exactly one `S`, standing, with a lit lamp 3 to 6 columns away on its row? |
+| C03 | both | Is the count of every find within its range in section 2? |
+| C04 | both | **From the start to the Belfry's inside floor and back without digging** (and, on a full World, through both doors)? |
+| C05 | both | Is every find except `W` a round trip **without digging**? |
+| C06 | both | Is `W` a round trip digging? |
+| C07 | both | Is there at least the recipe's brass near the start? Full: **24 cells or more within 60 columns of x 200** |
+| C08 | both | Has every rubble cell a solid cell below it? |
+| C09 | both | From every cell the digging walker can reach from `S`, can it dig its way back to `S`? |
+| C10 | full | Is every `surface[x]` 76 to 86, with no step over 2? |
+| C11 | full | Are x 180 to 219 flat at 80, with no solid cell in rows 81 to 95 there? |
+| C12 | full | Is the Belfry exactly its drawing, cell for cell, with its nearer wall 60 to 110 columns from x 200? |
+| C13 | full | Is hard stone or cold iron only at y ≤ 14? |
+| C14 | full | Brass 160 to 192 cells and cold iron 40 to 55? |
+| C15 | full | Are there 14 chambers, each 20 to 40 by 8 to 14, in its slot? |
+| C16 | full | Is every chamber floor and every ledge a round trip without digging? |
+| C17 | full | Is every cell in the 2 rows above a chamber either stone or part of a way? |
+| C18 | full | Within 40 columns of x 200, reached without digging: 24 or more tree cells, 6 or more Scrap heaps, 4 or more glowbuds? |
+| C19 | full | Is there an entrance 15 to 40 columns from x 200? |
+| C20 | full | Room for Mobs: 4 flat stretches of 12 or more beyond 40 columns, 4 or more silt beds of 10 × 3, 12 or more pipe mouths in 4 or more chambers? |
+| C21 | full | Is a cell slope-marked exactly when the slope rule says so? |
+| C22 | full | Do two runs with the same seed give the same bytes, cells and Plan? |
+| C23 | full | For seeds 1 to 100, does the maker succeed within 20 attempts? |
+| C24 | full | Does one World take under 20 seconds on this PC? |
+
+## 4. When a check fails
+
+| | |
+|---|---|
+| **What** | Throw the whole World away. Add 1 to the attempt number. Run steps 1 to 12 again with the same seed |
+| **A step cannot place something** | (no room for a house, a find, a vein, after 200 tries) The same: a failed attempt |
+| **Give up** | After attempt 19 (20 attempts) |
+| **The player sees** | "This seed could not make a World. Try another one." The New World screen stays, with their choices kept and the seed text selected. Nothing is saved |
+| **While making** | "Making your World…" and a moving bar. Back cancels and saves nothing |
+| **The record** | The log gets the seed, the attempt and the number of every failed check |
+
+**Choice:** world.md says to repair a spot first. A repair is more code, harder to test and can break another check, and a small World is made in far under 20 seconds (a guess). So: a new attempt only.
+
+**A health test:** over seeds 1 to 1000, at least 950 pass at attempt 0. If not, a number here is wrong; do not raise the limit of 20.
+
+**Old Worlds never change:** a World is saved as its cells and Plan, with the maker's version number. Loading never runs the maker.
+
+## 5. The first test data
+
+A **test recipe**, 40 × 18: edge columns 0 and 39 and row 0; finds `T` 2 trees, `H` 1, `g` 1, `p` 2, `m` 1, `c` 1, `W` 1; near the start means within 12 columns and needs 4 brass; the Belfry's inside floor is the standing cell (24, 8). It runs C01 to C09. The top line is y = 17, the bottom y = 0.
+
+### Good: passes every check
+
+```
+E......................................E
+E......................................E
+E......................................E
+E......................................E
+E....................========..........E
+E....................=......=..........E
+E..........o.........=......=..........E
+E..T.................=......=..........E
+E..T.............................T.....E
+E..T.H...S...L..g................T..p..E
+E###########---########################E
+E###########..vvvv#####################E
+E###########...########################E
+E###........---...............####rr###E
+E#W#..........................ssss#####E
+E###.p..m........c............ssss#####E
+E##################hhhhhh#####ssss#####E
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+```
+
+### Broken A: the Belfry's doors are stone (must fail C04)
+
+```
+E......................................E
+E......................................E
+E......................................E
+E......................................E
+E....................========..........E
+E....................=......=..........E
+E..........o.........=......=..........E
+E..T.................=......=..........E
+E..T.................#......#....T.....E
+E..T.H...S...L..g....#......#....T..p..E
+E###########---########################E
+E###########..vvvv#####################E
+E###########...########################E
+E###........---...............####rr###E
+E#W#..........................ssss#####E
+E###.p..m........c............ssss#####E
+E##################hhhhhh#####ssss#####E
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+```
+
+C05 fails too, for the tree and pot beyond the walls.
+
+### Broken B: the chest is sealed in hard stone (must fail C05)
+
+```
+E......................................E
+E......................................E
+E......................................E
+E......................................E
+E....................========..........E
+E....................=......=..........E
+E..........o.........=......=..........E
+E..T.................=......=..........E
+E..T.............................T.....E
+E..T.H...S...L..g................T..p..E
+E###########---########################E
+E###########..vvvv#####################E
+E###########...########################E
+E###........---.hhh...........####rr###E
+E#W#............h.h...........ssss#####E
+E###.p..m.......hch...........ssss#####E
+E##################hhhhhh#####ssss#####E
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+```
+
+### Slopes: two tiny cases
+
+Outside a drawing counts as solid. In the first nothing is marked: a notch one wide stays square. In the second exactly one cell is marked, the one shown as `^` in the answer.
+
+```
+#######
+###.###
+.......
+```
+
+```
+########
+#####...
+........
+```
+
+```
+########
+####^...
+........
+```
+
+## 6. What must stay possible
+
+| Later | How this spec leaves room |
+|---|---|
+| Small, Medium, Large | Sizes, layer tops, slot grid and every count are the recipe. Counts grow with area (world.md section 8) |
+| Five layers, more biomes | The recipe lists layers and biomes; each biome is its own list of chambers, ground and finds |
+| The Hush or the Crumble | A step between 10 and 11 that turns one patch, chosen by the recipe. The first World's recipe has none |
+| Special and secret seeds | Each is a change to the recipe (water level, share of Firm ground, start depth), picked by name before step 1. Secret words are matched against the typed text before it is hashed. Checks C04 to C06 and C09 stay on |
+| Water, Residents, weather | New steps with their own numbers, so their randomness does not move the old steps |
+| A better maker | The version number goes up; saved Worlds are never remade |
+
+## 7. Not mine, so here is my assumption
+
+| Question | Whose | Assumed |
+|---|---|---|
+| Timber from one trunk cell | Game Designer | 1 |
+| Scrap from one heap, and for each player or shared | Game Designer | 4, each player once |
+| Do trees, glowbuds, lampcaps and heaps come back? | Game Designer | Not decided; the maker does not care |
+| What a pot or each of the 3 other chests holds | Game Designer | The Game's tables, rolled when opened |
+| Room each Mob needs (C20) | Mob numbers | As in section 3 |
+| Fall damage | Game Designer | None in the first World |
+| Do slopes and single steps move well? | #26 | Ceiling slopes on, floor slopes off |
+| Do the Bell's numbers fit the frame in Blocks? | Lead Programmer | Yes: same size as today's room |
+| Does the walker find 400 × 120 fast enough? | Lead Programmer | Yes, if it only looks 11 columns to each side |

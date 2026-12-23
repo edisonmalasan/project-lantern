@@ -2,6 +2,8 @@
 
 Ticket [#24](https://github.com/edisonmalasan/project-lantern/issues/24), map #17. Written 2026-12-23 by the UI/UX Designer, after [design.md](../design.md), [the weapons sheet](weapons-and-rarity.md) and [the World sheet](world.md). On paper: **nothing here is built or tried, and every new number is a guess.** Sizes are for a screen of 1920 by 1080.
 
+**Still to do (2026-12-24):** the set power on a key, saved sets on F1 to F3, seven Accessory slots, five potion shelves, the Luck line and the seven rings of [gear and growing](gear-and-growing.md).
+
 **Added the same day:** pings, the Long Thread, half flames, modes, riding, lasting effects, special shots, pocket instruments and QA's list, after [modes and friends](modes-and-together.md), [the finer rules of a fight](weapons-and-rarity.md#10-the-finer-rules-of-a-fight) and [the coverage check](coverage.md). Names follow [our words](words-and-story.md).
 
 **The short version**
