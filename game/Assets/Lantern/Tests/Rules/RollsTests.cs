@@ -108,7 +108,7 @@ namespace Lantern.Tests.Rules
         {
             var asked = new List<int>();
             Assert.Throws<ArgumentOutOfRangeException>(() => Drawing(asked, 0).Happens(1, 30_000_000, 0));
-            Assert.IsTrue(Drawing(asked, 14_999_999).Happens(100_000, 20_000_000, 50));
+            Assert.IsTrue(Drawing(asked, 2_099_999_999).Happens(20_000_000, 21_000_000, 50));
         }
 
         [Test]
