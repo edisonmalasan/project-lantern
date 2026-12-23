@@ -2,6 +2,8 @@
 
 Research date: **2026-12-23**. Every external link below was opened and read on **2026-12-23** via the official *Terraria* Wiki ([terraria.wiki.gg](https://terraria.wiki.gg/wiki/Terraria_Wiki)). Unless noted otherwise, numbers reflect the current Desktop release, **1.4.6.2** ([Desktop version history](https://terraria.wiki.gg/wiki/Desktop_version_history)), with earlier source-verified patch numbers noted where the wiki pins them. Interpretive notes on why players like or dislike a feature are marked **judgement**.
 
+**Note by the Producer, 2026-12-23:** QA collected these facts from the wiki; I read the sheet but did not check each number. One detail disagrees with itself: the lock on a best modifier is 1 second in 2.3 and about 0.5 seconds in section 8. Lines marked *judgement* are opinions. We take rules from here, never names, looks, text or items.
+
 ---
 
 ## 1. Weapons, Ammunition, and 20 Standout Weapons
