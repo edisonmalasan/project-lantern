@@ -163,6 +163,16 @@ python tools/build.py --dev  # a development build: it has -lantern-play and -la
 
 ## Agent skills
 
+### Engineering skills (Matt Pocock)
+
+The user wants these used whenever they fit. If the Skill tool does not list them, read `~/.claude/skills/<name>/SKILL.md` and follow it. `ask-matt` says which one fits.
+
+- Something fails or is flaky: `diagnosing-bugs`. Get a command that shows the fault before explaining it.
+- An idea becomes work: `to-spec`, then `to-tickets`. New behaviour: `tdd`. A question only play or a picture can answer: `prototype`.
+- Reviewing a change: `code-review`. After a build or a hard bug: `retro`.
+- Work and faults that outlive a conversation are GitHub issues, with blocking links and one triage label. Say the issue number in the commit or the report.
+- Skills that interview the user (`grilling`) wait until the user is there. Meanwhile the Producer answers for them.
+
 ### Game development skills
 
 Before game work, read the skills listed for your task in `docs/agents/gamedev-skills.md`.
