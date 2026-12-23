@@ -1,6 +1,6 @@
 # Build 2: status and proof
 
-Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `01c7417` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
+Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `4c7bb38` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
 
 - **Open** means there is no proof yet.
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
@@ -10,12 +10,12 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 | # | Must be true | Now | Proof so far |
 |---|---|---|---|
-| 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3, 6 and 7 are there. Pieces 1, 4 and 8 are there in part. 5 is not |
+| 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3, 6 and 8 are there. Still to come: the room and the new colours of Wick's lamp (1), sparks and thread (4), pictures for the displays (5), the old win sound to remove (7) |
 | 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script has passed its review. A fresh clone of the final commit must pass too. See below |
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
 | 4 | QA read the final commit, 0 serious bugs | **Open** | No final commit yet |
-| 5 | Art Director passed every picture, danger colours checked | **Open** | No verdict on the pictures in the game's files |
-| 6 | Every changed rule has a test | **Open** | 39 of 46 rules covered, 7 partly, none without a test |
+| 5 | Art Director passed every picture, danger colours checked | **Open** | The Bell and its attacks pass. Wick's lamp fails the colour check. See below |
+| 6 | Every changed rule has a test | **Open** | 50 of 62 rules covered, 11 partly, 1 without a test: a swing on a thread that looked like a dash |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
 | 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer's corrections are in. Their yes to the final sheet is open |
 
@@ -24,11 +24,17 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 - **Review of the script by the Assistant Producer: pass at `6e640af`.** `c2372c8` was returned with one fault: a file cut in half or filled with zeros could pass. It now reads pictures and sounds to the end and refuses zeros in text files.
 - **How that was tried:** every tracked file was damaged in memory in several ways. Every damaged picture was caught, and so was every cut sound and every text file with zeros. No good file was refused.
 - **What it still cannot see:** a text file cut short without zeros, unless another check trips over it, and zeros inside a sound. Git shows both as a change, so its first line must not say `WITH UNCOMMITTED CHANGES`. Damage to a sound that was already committed stays hidden.
-- It passed again at `01c7417` in a working copy: 132 code files with 0 errors, 541 references, 63 binary and 500 text files.
+- It passed again at `4c7bb38` in working copies, by the Producer and by the Assistant Producer: 150 code files with 0 errors, 564 references, 74 binary and 548 text files.
 - The rest does what line 2 asks. "ID" means the GUID in each `.meta` file.
-- It lists 9 load paths it cannot check. The four for drawn pictures were checked by hand: the files are there. `SoundFileTests` covers the two for sound.
+- It lists 13 load paths it cannot check, because their names are put together while playing. `SoundFileTests` covers the two for sound.
 - All 44 pictures were also read to the end by hand at `086bb43`: none is damaged.
 - `tools/check_test.py` broke 33 things one at a time, and all 33 were caught: run by the Lead Programmer.
+
+**Line 5.** The Art Director's verdicts, as told by the Producer:
+
+- **Pass:** `game-bell`, `slam`, `sweep`, `toll`, `weak-point`, `bell-ends`, `what-hurts`.
+- **Colour check** of every visible pixel against the danger colours: 0% too close, except two. **Wick's lamp fails:** 50% of its glass and 54% of its flame are near the Snare's orange. The Artist has the new colours. The old red health bar also failed, and is gone since `7896fc2`.
+- **Open:** Wick's lamp again, the pictures for the displays, the room, sparks and thread.
 
 **Line 7.** The zip is `game/Builds/ProjectLantern-2026-12-23-226fa4a.zip`, 41,580,099 bytes.
 
@@ -42,20 +48,25 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 |---|---|---|---|---|---|
 | 1 | First drawn figures | `011227d` | Artist | Producer: returned with one fault, the arrow over the revive bar. Fixed in `b305cbc`: pass | `SpiritFigureTests`, `SpiritLookTests`, `GhostTests`, `ReviveTests`, `TetherTests` |
 | | The Ghost, and a friend sees a heal | `b305cbc` | Artist | QA: one fault, a backwards dash, fixed in `fce99ff`. Gameplay Programmer: pass on `healShown` | `SpiritFigureTests`, `GhostTests` |
-| | Redrawn characters, Host gold and Guest green | `fce99ff`, `0e62620`, `2ed7507` | Artist | Gameplay Programmer: pass, and it compiled in a trial merge. Art Director and the user's yes: **open** | `SpiritLookTests`, `SpiritFigureTests` |
-| | The Bell, its warnings and the room | **Open:** the Bell is drawn in `1735932`, not merged | Artist | Gameplay Programmer: returned the Bell with three drawing faults, none serious, round 1 of 2 | **Open** |
+| | Redrawn characters, Host gold and Guest green | `fce99ff`, `0e62620`, `2ed7507` | Artist | Gameplay Programmer: pass, and it compiled in a trial merge. Art Director: Wick's lamp returned, too near the Snare's orange. The user's yes: **open** | `SpiritLookTests`, `SpiritFigureTests` |
+| | The Bell and its warnings | `1735932`, `62a759e`, `074952a` | Artist | Gameplay Programmer: returned with three drawing faults, fixed in `62a759e`: pass in round 2. Art Director: pass | `BellAttackTests`, `BellArenaTests`, `BellClapperTests`, `PictureSheetTests` |
+| | The room | **Open** | Artist | **Open** | **Open** |
 | 2 | Early attack and dash still count | `846b44d` | Gameplay Programmer | Lead Programmer: returned with one fault, jump and dash before landing. Fixed in `33cf3a8`: pass | `CombatControlsTests`, `MovementTests` |
 | | Jump and dash together | `33cf3a8` | Gameplay Programmer | Lead Programmer: pass. QA then found faults, fixed in the next row | `MovementTests` |
 | | Fixes after QA | `931b492`, `542817e` | Gameplay Programmer | Producer: pass | `MovementTests`, `CombatControlsTests` |
 | 3 | One swing hurts the Bell or the Clapper | `3d432ac` | Gameplay Programmer | Producer: pass. Game Designer: pass (`6eb11c6`) | `BellSwingTests`, `BellArenaTests`, `BellFightTests`, `BellSoloTests` |
 | 4 | Camera shake with an off switch | `3d432ac`, `97e7112` | Gameplay Programmer, Lead Programmer | Producer: pass | `BellShakeTests`, `CameraTests`, `GameOptionsTests` |
-| | Sparks, dust, jolt of the Bell | **Open** | Artist | **Open** | **Open** |
-| 5 | Health display, boss bar, prompts | **Open:** written in `f56b6ba` and `7896fc2`, not merged | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`. Producer and Lead Programmer: pass. Waits for the drawn Bell | **Open** |
+| | Jolt of the Bell when hit | `1735932` | Artist | As the Bell above | `BellArenaTests` |
+| | Sparks and thread | **Open** | Artist | **Open** | **Open** |
+| 5 | Health display, boss bar, prompts | `a5d2100`, `7b6795d`, `7896fc2` | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`: pass. Producer: pass | `HudTests`, `PromptTests`, `CombatViewTests` |
+| | Their pictures. Plain shapes stand in until then | **Open** | Artist | **Open** | **Open** |
 | 6 | Pause menu, controls, settings | `97e7112`, `388d682` | Lead Programmer | Producer: pass, with one fault, the Controls page in a 4:3 window. Fixed in the next row | `MenuTests`, `GameOptionsTests` |
 | | Menus that fit any window | `c2372c8`, `6e640af` | Lead Programmer | Producer: pass. Gameplay Programmer: pass on the tests | `MenuTests` |
-| 7 | Music and ten sounds | `88d569a`, `6214ed5` | Sound Composer | QA: pass both times, 0 serious. One small fault: a loop in `GameSoundTests` that could wait forever. The Sound Composer will fix it | `GameSoundTests`, `SoundFileTests`, `PlayerSoundTests`, `TetherSoundTests` |
+| 7 | Music and ten sounds | `88d569a`, `6214ed5` | Sound Composer | QA: pass both times, 0 serious | `GameSoundTests`, `SoundFileTests`, `PlayerSoundTests`, `TetherSoundTests` |
+| | Old hit sounds removed, and the loop that could wait forever | `95dd31b` | Sound Composer | Producer: pass | `GameSoundTests` |
+| | Old win sound removed | **Open** | Sound Composer | **Open** | **Open** |
 | 8 | Facts after a loss | `3d432ac` | Gameplay Programmer | Producer: pass | `BellLossTests`, `BellSnareTests`, `FriendTetherSupportTests` |
-| | The line on screen | **Open:** written in `f56b6ba` and `7896fc2`, not merged | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`. Producer and Lead Programmer: pass. Waits for the drawn Bell | **Open** |
+| | The line on screen | `f56b6ba`, `7896fc2` | UI/UX | As the health display above | `LossLineTests` |
 
 **Extra fix:** a Guest's heal asked for just before a hit, `bb25d9e`. Made by the Gameplay Programmer. Producer: pass. Test: `HurtAndHealTests`.
 
@@ -123,10 +134,27 @@ All tests are **written, not run**, except the last one.
 | Each attack, hit and revival is heard once, on both screens | `GameSoundTests.EachAttackIsHeardOnceOnBothScreens`, `PlayerSoundTests` (4 tests) |
 | A cut attack, a beaten Bell and a lost fight fall quiet | `GameSoundTests.AnAttackCutShortNeverLands`, `AnAttackStillGoingOnAGuestIsNotHeard...`, `TheBellFallsQuietWhenNobodyStands` |
 | The music follows the fight, and its layers play in step | `GameSoundTests.TheMusicFollowsTheFightAndFallsSilentAroundTheHour`, `TheLayersPlayInStep` |
-| Music and Effects levels work at once | `GameSoundTests.BothVolumesObeyTheSettingsAtOnce` |
+| Music and Effects levels work at once | **Partly:** `GameSoundTests.BothVolumesObeyTheSettingsAtOnce` covers `GameSound`. The old win sound in `BellLook` ignores the Effects level until it is removed |
 | Only the friend hears a thread take hold, once | `TetherSoundTests.OnlyTheFriendHearsTheThreadTakeHoldAndOnce` |
+| A swing on something shielded is heard as one clink | **Partly:** `BellArenaTests.ASwingAtTheWaitingBellClinksAndEarnsNothing` counts it. Nothing checks that `GameSound` plays it, and the old sound is gone |
 | Music plays on the start screen | **Partly:** `SoundFileTests` checks that the file exists, not that it plays |
+| **Displays and help** | |
+| Your own display comes first and largest. Names and colours are the same on both screens | `HudTests.YourOwnDisplayIsFirstAndLargest...`, `CombatViewTests` |
+| A fallen player's lamp is dark on both screens | `HudTests.AFallenPlayersLampIsDarkOnBothScreens` |
+| The boss bar lasts as long as the fight | `HudTests.TheBossBarLastsAsLongAsTheFight` |
+| The bar, the displays and the words after a loss do not cover each other in any window | **Partly:** `HudTests.TheBossBarAndTheDisplaysFit...` tries five shapes, none narrow, and not the line of help |
+| Nothing is drawn while paused or after leaving | `HudTests.NothingIsDrawnWhilePausedOrAfterLeaving` |
+| The displays make no garbage while nothing changes | `HudTests.AFrameInWhichNothingChangesMakesNoGarbage` |
+| Each line of help comes when needed and goes for good once done | `PromptTests` (7 tests) |
+| Help names the buttons of the device used last, and they are the real ones | `PromptTests.TheButtonsAreThoseOfTheDeviceUsedLast`, `EveryButtonNamedIsReallyBoundToThat` |
+| The words after a loss say how close it was and who helped | `LossLineTests.HowCloseItWas`, `WhatThePlayersDidForEachOther` |
+| Both players read the same, until a real hit or some seconds clear it | `LossLineTests` (3 tests) |
 | **The look** | |
+| What hurts is never drawn smaller than it is | **Partly:** `BellAttackTests.WhileTheBellHurtsItIsDrawnAsLargeAsWhatHurts` covers the Bell in a Slam and a Sweep, not the wave or the rings |
+| The floor a Slam will sweep is shown at full height at once | `BellAttackTests.TheFloorASlamWillSweepIsShownAtFullHeightFromTheFirstMoment` |
+| A hit jolts the picture of the Bell, not what can be hit | `BellArenaTests.AHitJoltsThePictureOfTheBellAndNotWhatCanBeHit` |
+| A missing picture becomes a plain shape and stops nothing | `PictureSheetTests` (3 tests) |
+| A swing on a thread does not look like a dash to a friend | **None** |
 | Each player is drawn, moves and swings the same on both screens | `SpiritFigureTests` (4 tests) |
 | A hit holds the whole figure still | `SpiritFigureTests.AHitHoldsTheWholeFigureStillWhileTheLanternSpiritMovesOn` |
 | A hit turns every part of the figure white | **Partly:** older tests count flashes, none looks at the figure |
