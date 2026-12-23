@@ -396,7 +396,7 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 | Lamplighter | **Silt Diver drops it**, or silt pearls | Paper wings (Shade Bearer) | Shear steel (Wick Snipper) |
 | Boilerplate | Cogs (Cog Strider) | Lead pipe (Downpipe) | **Oiler drops them**, or oil |
 | Kitemaker | Living wood (Grafter) | Paper wings (Shade Bearer) | **Tank Snapper drops them**, or tank plate |
-| Glassblower | Hush glass (Hush Figure) | Sea glass (found in the Tide Flats) | Kite cloth (Kite Warden) |
+| Glassblower | Hush glass (Hush Figure) or green bronze (Scaler, Hinge Hound), whichever your World has | Sea glass (found in the Tide Flats) | Kite cloth (Kite Warden) |
 | Keywinder | Buttons (Button Thief) | **Overwound Dancer drops it**, or wound springs | Cogs (Cog Strider) |
 | Two Halves | **Brass Stoker drops it**, or raw brass | Pale springs (Latecomer) | Grease paint (Stand-in) |
 
@@ -406,7 +406,7 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 - **Kinds:** moving, thread, light, safety, finding. At most two of the same kind, so nobody fills all five with one thing.
 - **Joining:** two accessories can be joined at a workbench into one that does both and fills one slot. Only once, so no endless chains.
 - **Never allowed:** one that stops a boss's hit, one that removes a warning, one that makes the thread longer than the camera shows.
-- **Examples:** *Felt Soles* (**moving**: your steps and landings make no sound, so sleeping Mobs stay asleep), *Quiet Button* (**standing still**: after one second without moving, Mobs take you for one of the stopped people and forget you, until you move or hit. Bosses are not fooled), *Porter's Grips* (on ice you stop when you let go, and still keep your speed while you run), *Spare Fuse* (your lamp lights twice as far for 5 seconds after a heal), *Second Knot* (hold on to a hook that has let go for half a second more), *Ear Trumpet* (ticks faster near something Striking or better).
+- **Examples:** *Felt Soles* (**moving**: your steps and landings make no sound, so sleeping Mobs stay asleep), *Quiet Button* (**standing still**: after one second without moving, Mobs take you for one of the stopped people and forget you, until you move or hit. Bosses are not fooled), its twin from the Verdigris, *Loose Button* (**falling**: after half a second of falling without your thread, Mobs lose you, until one second after you land, or you hit something or take hold. Bosses are not fooled), *Porter's Grips* (on ice you stop when you let go, and still keep your speed while you run), *Spare Fuse* (your lamp lights twice as far for 5 seconds after a heal), *Second Knot* (hold on to a hook that has let go for half a second more), *Ear Trumpet* (ticks faster near something Striking or better).
 
 **Something to ride** has a slot of its own and is not an Accessory. The first is the *Winding Crank* from the Cog Strider: wind it, and a small Cog Strider unfolds that you can ride for as long as you like. You can swing the blade from it, but heal only on foot. It folds up when a boss wakes.
 
