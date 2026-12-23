@@ -4,11 +4,13 @@
 """
 import argparse
 import pathlib
+import random
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import wave
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RUNTIME = "game/Assets/Lantern/Runtime/"
@@ -39,6 +41,41 @@ def same_guid(copy):
 
 def picture(copy):
     return next(iter(sorted((copy / "game/Assets").rglob("*.png"))))
+
+
+def damage(path, how):
+    """Changes the bytes of a file, as a crash would."""
+    def change(copy):
+        file = path(copy) if callable(path) else copy / path
+        file.write_bytes(how(file.read_bytes()))
+    return change
+
+
+def half(data):
+    return data[:len(data) // 2]
+
+
+def zero_end(data):
+    return data[:len(data) // 2] + bytes(len(data) - len(data) // 2)
+
+
+def zeros(data):
+    return bytes(len(data))
+
+
+# The project may hold no such files, so the copy gets a good one of each.
+WAV, TGA = "docs/check.wav", "docs/check.tga"
+
+
+def add_samples(copy):
+    noise = random.Random(1)
+    with wave.open(str(copy / WAV), "wb") as sound:
+        sound.setnchannels(1)
+        sound.setsampwidth(2)
+        sound.setframerate(44100)
+        sound.writeframes(noise.randbytes(8000))
+    # 32 by 32 pixels of 4 bytes, not compressed.
+    (copy / TGA).write_bytes(bytes([0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 32, 0, 32, 8]) + noise.randbytes(4096))
 
 
 def pointer(copy):
@@ -72,6 +109,20 @@ BREAKS = [
      swap(RUNTIME + "Combat/CombatSettings.cs", '("CombatSettings")', '("CombatSetting")')),
     ("an LFS pointer instead of a picture", "lfs", "LFS pointer", pointer),
     ("a picture that is no picture", "lfs", "not a real", lambda copy: picture(copy).write_bytes(b"broken")),
+    ("a picture cut in half", "lfs", "is cut off", damage(picture, half)),
+    ("a picture that ends in zeros", "lfs", "is damaged", damage(picture, zero_end)),
+    ("a sound cut in half", "lfs", "is cut off", damage(WAV, half)),
+    ("a sound that ends in zeros", "lfs", "ends in zeros", damage(WAV, zero_end)),
+    ("a .tga full of zeros", "lfs", "only zeros", damage(TGA, zeros)),
+    ("a .tga cut in half", "lfs", "is cut off", damage(TGA, half)),
+    ("a cut .json", "lfs", "not whole JSON", damage(RESOURCES + "Figures/wick.json", half)),
+    ("an emptied file", "lfs", "is empty", damage(RUNTIME + "UiText.cs", lambda data: b"")),
+    ("a .asset with zeros in it", "lfs", "zero bytes", damage(RESOURCES + "CombatSettings.asset", zeros)),
+    ("a .prefab with zeros in it", "lfs", "zero bytes", damage(RESOURCES + "LanternSpirit.prefab", zero_end)),
+    ("a .unity with zeros in it", "lfs", "zero bytes", damage("game/Assets/Lantern/Scenes/Playable.unity", zero_end)),
+    ("a .json with zeros in it", "lfs", "zero bytes", damage(RESOURCES + "Figures/wick.json", zero_end)),
+    ("a .meta with zeros in it", "lfs", "zero bytes", damage(RUNTIME + "UiText.cs.meta", zero_end)),
+    ("a .cs with zeros in it", "lfs", "zero bytes", damage(RUNTIME + "UiText.cs", zero_end)),
     ("a file over 50 MB", "sizes", "51 MB", big_file),
     ("an unknown {word} in PLAY-ME", "playme", "", swap("tools/build.py", "START\n", "START {{word}}\n")),
     ("a control without its keys", "playme", "two or three parts", swap(RESOURCES + "Controls.txt", "Jump | Space | South button (A)", "Jump")),
@@ -102,6 +153,7 @@ def main():
         for path in files:
             (copy / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, copy / path)
+        add_samples(copy)
         git("init", "-q")
         git("add", "-A")
         git("commit", "-qm", "copy")

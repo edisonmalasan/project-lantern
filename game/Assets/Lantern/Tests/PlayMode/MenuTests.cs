@@ -276,6 +276,7 @@ namespace Lantern.Tests
             Assert.AreEqual(count, menus.Length);
             foreach (CanvasScaler menu in menus)
             {
+                Assert.AreEqual(CanvasScaler.ScaleMode.ScaleWithScreenSize, menu.uiScaleMode, menu.name);
                 Assert.AreEqual(CanvasScaler.ScreenMatchMode.Expand, menu.screenMatchMode, menu.name);
                 var column = menu.transform.Find("Column").GetComponent<VerticalLayoutGroup>();
                 float height = column.spacing * (column.transform.childCount - 1);
