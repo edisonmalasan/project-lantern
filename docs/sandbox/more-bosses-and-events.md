@@ -271,7 +271,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Building:** a Block gives shade for 3 seconds, then it melts. Enough for the step from one shadow to the next. **Digging:** the rings are star brass. Dig a gap in one, and its moon stops there. That is a trick for good diggers.
 - **With friends:** each takes one moon. Alone, a moon you have stopped stays for 5 seconds.
 - **How it is woken:** the seventh moon is missing. Put a Brass Moon back (the Mobs of the Star Machine drop them, and they never run out). The door opens with the ring key.
-- **A first win opens:** the star brass can be dug and built with; **The Long Ruler** may come to a World; and the porter at the Locked Library puts his lamp out.
+- **A first win opens:** the star brass can be dug and built with; [The Inspection](#the-inspection) may come to a World; and the porter at the Locked Library puts his lamp out.
 - *Limelight*, an Accessory: whoever stands in your shadow or behind you takes a fifth less.
 - **Weapons:**
   - Steel, **Second Fiddle:** a moon on a short chain that goes round you all the time. Hit it at the right moment, and it takes the long way round.
@@ -353,7 +353,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 | **NO SHOUTING** | No weapon that is loud: no Shot, no Poppers | His stamp is silent, and weak |
 | **ONE AT A TIME** | Only one may hit him. A small light shows whose turn it is | He too hits only that one |
 
-- **Before a sign counts,** he hangs it up, clears his throat, and reads it out: 2 seconds. First one sign, then two at once, at the end three. There is never a pair that cannot be kept; the list of pairs is part of the build.
+- **Before a sign counts,** he hangs it up, clears his throat, and reads it out: 2 seconds. First one sign, then two at once, at the end three. No sign hangs longer than 12 seconds, and there is never a pair that cannot be kept; the list of pairs is part of the build.
 - **Your answer: move the signs.** Pull one down with the thread, and the rule is off for 10 seconds. Or hang it **where he will break it**: he is stamped by his own stamp, and that hurts more than anything you own. **Stamped by you** he sits down for a while and reads his own rule book.
 - **Building:** a sign needs a wall. Dig the wall away, and it has nowhere to hang. Build one, and you decide where.
 - **With friends:** one draws him over the line, one hangs the sign. Alone he is slower to notice what you moved.
@@ -378,8 +378,77 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **How it is woken:** in this seed only. Light the memory lamps of all three in one Dim, 5 lamp oil each. In the seed no other thing waits for it but its own last page.
 - **It falls apart one by one,** in the order you choose, and each that is left gets one move of the ones that have gone.
 - **A first win opens:** the seed's own ending line in the notebook, a wall clock that shows this fight in small, and *Overtime*, an Accessory: the first blow that would make you fall comes a full minute later, and if you win in that minute, it never comes. Once a day.
-- **Weapon,** one for every Class, because it is a clock with four faces: **The Works.** It takes the form of the Class whose Armour you wear: a great hand (Steel), a quiver of minutes (Shot), a striking bell (Spark), a small Old Hush who follows you, very proud (Flock).
+- **Weapon,** one for every Class, because it is a clock with four faces: **The Works.** You choose its form at the Night Desk, and may change it there: a great hand (Steel), a quiver of minutes (Shot), a striking bell (Spark), a small Old Hush who follows you, very proud (Flock).
 - **Friends will say:** nothing for a moment. Then: "Oh no. It's *all* of them."
 
 **Cost:** the bosses are there, but three at once on 8 GB must be measured. If it is too much, the fish become the two hands and nothing else, twelve instead of sixty.
+
+## 3. The missing World Events
+
+The rules for all of [our World Events](events-and-places.md) hold here too: 60 seconds' warning, no placed Block broken, nothing taken, no Resident hurt, ignoring one costs nothing, never two at once, never during a boss.
+
+**New for all Events, old and new:**
+
+- **A bar at the top of the screen** with the Event's name and how far it is, in hours of a small clock face. For Events with waves, also the number of the wave.
+- **How many come:** the number for one player is in the table; each friend who is near adds half of it. Health stays the same.
+- **Those that come by themselves** come at most once in three days, all taken together. **Those you start** you may start whenever none is running.
+- **A World setting, "Quiet World",** switches off everything that comes by itself. What such an Event would open can then be started with its thing.
+
+### Drip Night
+
+*Things fall from the sky, and an early boss ends it.* Stage 1 to 2 · step 5 · cost: small, once the Candle Works and The Big Drip are there
+
+| | |
+|---|---|
+| **Starts** | After Old Hush, by itself, 1 day in 10. Or put a candle on the highest roof of a World |
+| **Warning** | The sky goes the colour of honey, and it smells of candles. First single drops |
+| **Its idea** | **It rains wax, and what falls stays lying.** Drops with a wick hop about (three sizes). Beaten or not, each leaves a soft heap, and the World slowly fills with a layer that you can shape, dig and stand on |
+| **Goal** | 60 drops with a wick |
+| **End** | The heaps run together: **The Big Drip.** It is as large as the wax you left lying. So clean up, or build it a nice deep mould while there is time |
+| **Reward** | Much wax, candles in all colours, the boss's things |
+| **Alone** | 60 drops, about 6 minutes. Roofs help: a wick that lands on one rolls off to where you want it |
+
+### The Long Dim
+
+*The wild night.* From stage 2 · step 5 · cost: small
+
+| | |
+|---|---|
+| **Starts** | After Old Hush, 1 Dim in 9, when the moon dial shows the Blank. Or stop a pocket watch at a lit lamp (6 cogs, 1 lamp oil) |
+| **Warning** | The World's clock stops with a loud *tock*. All water turns ink blue |
+| **Its idea** | **The night does not end by itself. You move the hand.** Each Mob you beat pushes the clock on by a bit. If nobody does anything, it limps on, at a third of its speed, and dawn still comes |
+| **What comes** | Every Mob of the place, three times as many, in a hurry, and they knock on doors (they never get in). Small animals are cross for one night, and peck |
+| **Fishing** | **What bites climbs out.** Two that come no other way: the **Sunday Suit** (a soaked suit without anybody in it, very stiff) and the **Bath Plug** (it pulls you down by its chain) |
+| **End** | The hand reaches the Bright: 80 Mobs, or time. It strikes, and everything goes home, a bit ashamed |
+| **Reward** | Two times the chance for rare things. From the fished ones: a rod for the late Biomes' fish, and the *Night Shift Badge* (you hurt more in the Dim) |
+| **Alone** | Behind a good door you may sleep it out. Or fish from your own window |
+
+### The Wrong Drum
+
+*The raid that frees a Resident.* From stage 3 · step 5 · cost: middle
+
+| | |
+|---|---|
+| **Starts** | After Old Hush, once anybody has 140 health, 1 day in 8 until the first win, then 1 in 20. Or beat a **tin drum** (8 tin soldiers' buttons, dropped by the single scouts who walk about on the surface) |
+| **Warning** | A drum, very far away, that gets nearer |
+| **Its idea** | **An army of 90 tin toy soldiers out of the shop windows marches to one drum.** They step, turn, stop and strike on its beat, all together. Beside the drum they are strong; where nobody hears it they walk into walls |
+| **Four kinds** | Riflemen (in rows), Lancers (on wooden horses), Cooks (throw hot soup, slow and wide), Sappers (bring a ladder and climb over your wall; they never break it) |
+| **What you do** | The drum cart goes in the middle. Reach the drum with the thread, or by a swing, and **beat it yourself: for ten seconds they march to your beat, wherever you walk.** Into a pit, for instance |
+| **End** | At 90, or when somebody unties the small drummer from the cart. He has been trying to say all the time that he does not even like marches |
+| **Reward** | **Tam moves in,** a Resident: he trades in machines' parts and joins things (his work belongs to the gear sheet). Tin, toy furniture, a tin soldier who salutes your friends |
+| **Alone** | 90. The four kinds never use all their moves at once. A trench in front of the house is worth ten friends |
+
+### One Lamp Too Many
+
+*The lamp trial below ground.* Any stage · step 5 · cost: small
+
+| | |
+|---|---|
+| **Starts** | Once for each player: 100 lit lamps in the Block window round you, in the Under-streets or below. You can also ask for it: put a hundredth lamp down on purpose |
+| **Warning** | All lamps bow to you. Then they go out, and one, the oldest, stays |
+| **Its idea** | **Your lamps come back on one by one, in the order in which you put them down, and each throws its flame at you.** So you, and only you, know what comes next. If you put them up in a neat row, the attack is a neat row |
+| **Goal** | Stay standing until the hundredth has burned, about 90 seconds. Each does little harm. Nobody loses a lamp |
+| **End** | They all bow again |
+| **Reward** | **The Lamps' Favour,** for good: a choice in your bag, on or off. While on, every lamp you put down becomes the right lamp for its Biome by itself, and a little brighter. Also a bit of Luck in Biomes lit with their own lamps |
+| **Alone** | Always alone. Friends may watch and shout |
 
