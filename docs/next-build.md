@@ -8,7 +8,7 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 >
 > - [ ] **Artist:** new look in the game, sparks and dust
 > - [ ] **UI/UX:** health and Light display, boss bar, button prompts, the line after a loss. Then also run `Test-Group HudTests LossLineTests PromptTests`
-> - [ ] **Sound:** music and the ten effects. Then also run `Test-Group GameSoundTests PlayerSoundTests TetherSoundTests MenuTests`, and by hand: no sound is missing, too loud or annoying, and the Music and Effects levels change what they should
+> - [x] **Sound:** merged
 
 ## 1. Tests, in order (Lead Programmer)
 
@@ -22,7 +22,7 @@ python tools/check.py
 
 A fresh clone also needs `--library PATH`. `PATH` is a `game/Library` folder that Unity made, in another copy of the project.
 
-It must end with `All 7 checks passed`.
+It must end with `All 7 checks passed`. If its first line says `WITH UNCOMMITTED CHANGES`, stop and run `git status`: a file has changed or is damaged.
 
 **Small groups.** Paste this once:
 
@@ -43,6 +43,7 @@ Test-Group SpiritFigureTests SpiritLookTests GhostTests ReviveTests RestartTests
 Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
 Test-Group GameSessionTests BellSwingTests BellAttackTests BellWarningViewTests
 Test-Group FriendTetherTests CombatViewTests
+Test-Group GameSoundTests SoundFileTests PlayerSoundTests TetherSoundTests
 ```
 
 **After every line, look for a crash:**
@@ -63,6 +64,7 @@ No output is good. Any new line means stop and tell the Producer.
 | 6 | The thread starts at the flame, healing and hits while swinging, passing Light |
 | 7 | Starting and joining games, which of the two a swing hurts, the Bell's attacks, warnings in view |
 | 8 | The Tether between players, what a fight shows on screen |
+| 9 | Music and sounds. If it seems stuck, it stops by itself after 30 minutes |
 
 Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
 
@@ -82,11 +84,11 @@ python tools/build.py
 
 It prints where the zip is. Keep the old plain-shapes zip as a fallback.
 
-## 2. What to look at by hand (you, 15 minutes)
+## 2. What to look at by hand (you, 20 minutes)
 
 Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong; you do not need to know why.
 
-**Alone (8 minutes).** Press **Play**.
+**Alone (10 minutes).** Press **Play**.
 
 | Try | Good if |
 |---|---|
@@ -95,16 +97,22 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 | Let a Slam land near you | The shake feels like **weight**. If it feels like the camera **zooms**, say so: the view closes in slightly while it shakes |
 | Break the Clapper on purpose: stand close and hit it, or swing up from under its middle | You can choose the Clapper or the Bell, and see which one you hit |
 | Escape > Controls, then Settings | You can read everything. Shake off stops the shake. Settings are still there after closing the game |
+| Listen, then change the Music and Effects levels | No sound is missing, too loud or annoying. Each level changes only what it names |
+| Watch a Toll, the attack with growing rings. It comes only before the Clapper breaks | The picture stays smooth. If it stutters, say so. Win+G can show the frame rate (FPS) |
 
 There is no **Invite** button in this zip, on purpose: Steam play is left out of it.
 
-**The menu in a small window (2 minutes).** Close the game. In the unzipped folder, click the address bar, type `powershell`, press Enter, and paste:
+**The menu in odd windows (5 minutes).** Close the game. In the unzipped folder, click the address bar, type `powershell`, press Enter, and paste one line at a time. Close the game before the next line.
 
 ```powershell
 & ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 1024 -screen-height 768
+& ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 600 -screen-height 900
+& ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 1800 -screen-height 500
 ```
 
-Open **Controls** and **Settings**. The whole menu should show, only smaller. Are the words still large enough to read? Then click one setting with the mouse: the left half turns it down, the right half turns it up.
+The second is narrow and the third is very wide. In each, open **Controls** and **Settings**. The whole menu should show, only smaller. Are the words still large enough to read?
+
+In one of them, click both halves of a setting with the mouse: the left half turns it down, the right half turns it up.
 
 **With a second window (5 minutes).** Paste this twice to open two games:
 
