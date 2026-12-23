@@ -1,0 +1,91 @@
+Build 2 candidate: checks on a fresh clone
+
+Date:    2026-12-23 16:13 +0800
+Commit:  436032bc6790a07351ff42ea75811d5deb51b02f
+Last commit that changes game/: 3ab10b6
+Clone:   new, from GitHub, in an empty folder. The game/Library folder was borrowed from another copy.
+Unity was not started. The game itself has not been run.
+
+=== git status --short, before the checks (nothing listed means no changes)
+exit code: 0
+
+=== python tools/check.py --library <borrowed game/Library>
+Commit 436032b
+ok          compile     All game, Steam, Editor and test code compiles: 153 files in 5 assemblies, 0 errors
+ok          meta        Every asset has one .meta file with its own GUID: 261 .meta files
+ok          references  Everything that scenes, prefabs and assets point at exists: 589 references, 11 of them dead but unused by Unity (LEFTOVERS)
+ok          resources   Every path written out in Resources.Load exists: 24 paths; 14 built while playing, not checked: game/Assets/Lantern/Runtime/Boss/RoomLook.cs:71, game/Assets/Lantern/Runtime/Figure/PictureSheet.cs:31, game/Assets/Lantern/Runtime/Figure/PictureSheet.cs:32, game/Assets/Lantern/Runtime/Figure/SpiritPictures.cs:41, game/Assets/Lantern/Runtime/Figure/SpiritPictures.cs:42, game/Assets/Lantern/Runtime/Figure/SpiritPictures.cs:51, game/Assets/Lantern/Runtime/Figure/SpiritPictures.cs:52, game/Assets/Lantern/Runtime/GameSession.cs:254, game/Assets/Lantern/Runtime/GameSound.cs:124, game/Assets/Lantern/Runtime/GameSound.cs:127, game/Assets/Lantern/Runtime/Hud/HudPictures.cs:46, game/Assets/Lantern/Runtime/Hud/HudPictures.cs:48, game/Assets/Lantern/Tests/PlayMode/BellRoomShapeTests.cs:107, game/Assets/Lantern/Tests/PlayMode/SteamSessionTests.cs:60
+ok          lfs         Every file is there and undamaged: pictures and sounds are real and whole, text holds no zero bytes: 97 binary and 580 text files
+ok          sizes       No file is over 50 MB: 677 files, 108 MB in all
+ok          playme      The zip's PLAY-ME text and licence notices can be made: 13 controls, 7 licences
+All 7 checks passed. The game itself has not been run.
+exit code: 0
+
+=== node docs/design-system/tools/check-colours.mjs
+Players against dangers (at least 10)
+ok    wick / danger-slam: normal 30, protan 32, deutan 23, tritan 29
+ok    wick / danger-sweep: normal 35, protan 35, deutan 28, tritan 23
+ok    wick / danger-toll: normal 32, protan 31, deutan 31, tritan 14
+ok    wick / danger-snare: normal 18, protan 20, deutan 14, tritan 20
+ok    reed / danger-slam: normal 34, protan 26, deutan 12, tritan 40
+ok    reed / danger-sweep: normal 36, protan 25, deutan 11, tritan 34
+ok    reed / danger-toll: normal 28, protan 21, deutan 17, tritan 16
+ok    reed / danger-snare: normal 26, protan 16, deutan 11, tritan 32
+ok    tallow / danger-slam: normal 37, protan 42, deutan 31, tritan 40
+ok    tallow / danger-sweep: normal 37, protan 39, deutan 30, tritan 34
+ok    tallow / danger-toll: normal 29, protan 29, deutan 28, tritan 22
+ok    tallow / danger-snare: normal 28, protan 32, deutan 24, tritan 31
+ok    glim / danger-slam: normal 36, protan 29, deutan 33, tritan 36
+ok    glim / danger-sweep: normal 27, protan 12, deutan 19, tritan 31
+ok    glim / danger-toll: normal 18, protan 11, deutan 16, tritan 18
+ok    glim / danger-snare: normal 38, protan 33, deutan 38, tritan 31
+Players against hooks and threads (at least 10)
+ok    wick / thread: normal 24, protan 20, deutan 22, tritan 22
+ok    reed / thread: normal 16, protan 16, deutan 15, tritan 11
+ok    tallow / thread: normal 18, protan 11, deutan 17, tritan 19
+ok    glim / thread: normal 29, protan 30, deutan 28, tritan 24
+Dangers against hooks and threads (at least 10)
+ok    danger-slam / thread: normal 39, protan 38, deutan 27, tritan 46
+ok    danger-sweep / thread: normal 35, protan 31, deutan 18, tritan 40
+ok    danger-toll / thread: normal 23, protan 19, deutan 12, tritan 21
+ok    danger-snare / thread: normal 32, protan 31, deutan 25, tritan 37
+Players against each other (at least 8; their shapes differ too)
+ok    wick / reed: normal 21, protan 10, deutan 17, tritan 23
+ok    wick / tallow: normal 13, protan 14, deutan 12, tritan 11
+ok    wick / glim: normal 43, protan 40, deutan 45, tritan 30
+ok    reed / tallow: normal 24, protan 16, deutan 21, tritan 25
+ok    reed / glim: normal 31, protan 30, deutan 29, tritan 14
+ok    tallow / glim: normal 42, protan 39, deutan 44, tritan 36
+Text on its grounds (at least 4.5)
+ok    paper on abyss: 16.0
+ok    paper on deep: 14.1
+ok    mist on abyss: 9.4
+ok    mist on deep: 8.2
+ok    wick on abyss: 13.4
+ok    abyss on wick: 13.4
+ok    reed on abyss: 9.3
+ok    tallow on abyss: 17.2
+ok    glim on abyss: 5.0
+ok    thread on abyss: 12.9
+Shapes that carry meaning against the haze behind play (at least 3)
+ok    wick on haze: 8.2
+ok    reed on haze: 5.7
+ok    tallow on haze: 10.5
+ok    glim on haze: 3.1
+ok    danger-slam on haze: 3.3
+ok    danger-sweep on haze: 3.6
+ok    danger-toll on haze: 5.0
+ok    danger-snare on haze: 4.7
+ok    thread on haze: 7.9
+Finished pictures: no part that is not an attack within 8 of a danger
+118 parts read.
+Only shape and edge tell these from a danger in colour-blind sight: shard (46%, protan), glass (52%, deutan), flame (56%, deutan), cowl (33%, protan), weapon (26%, protan), glass (33%, deutan), cowl (40%, protan), weapon (26%, protan), bead-out (28%, deutan), bead-third-out (27%, deutan)
+All colours pass.
+exit code: 0
+
+=== node docs/design-system/tools/check-csharp.mjs
+Compared 497964 numbers. Largest difference 0.0002 (wick upswing frame 83 shin number 2). 0 over 0.1.
+exit code: 0
+
+=== git status --short, after the checks
+exit code: 0

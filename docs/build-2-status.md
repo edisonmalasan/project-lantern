@@ -1,6 +1,6 @@
 # Build 2: status and proof
 
-Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `c55986d` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
+Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `436032b` on `next-playtest`. **This is the final commit of the Build 2 candidate.** The last commit that changes the game is `3ab10b6`. After `436032b` only documents may change; any later change to the game means the checks are run again.
 
 - **Open** means there is no proof yet.
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
@@ -10,16 +10,16 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 | # | Must be true | Now | Proof so far |
 |---|---|---|---|
-| 1 | All eight pieces on `next-playtest` | **All there at `413048a`** | See the table of pieces. The last fixes are in `c55986d`. One more change is on its way, a Ghost that is easier to see |
-| 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script has passed its review. A fresh clone of the final commit must pass too. See below |
-| 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | Done for every piece at `bc02613`. Left: the Lead Programmer confirms `c55986d`, and the Ghost change must be read. See the next two tables |
-| 4 | QA read the final commit, 0 serious bugs | **Open** | QA read the whole game at `2f571da`, then the differences to `413048a` and `bc02613`: 0 serious bugs each time. The Lead Programmer found the same, last at `bc02613`. QA reads the last difference on the final commit |
-| 5 | Art Director passed every picture, danger colours checked | **Met at `bc02613`, open for the new Ghost** | All 13 game pictures and the colours pass. The Ghost is being changed, because it nearly disappears in the new room. Its new picture and colours must pass too. See below |
-| 6 | Every changed rule has a test | **Met at `c55986d`** | 65 of 74 rules covered, 9 partly, none without a test. Partly counts if this sheet says what is left and `next-build.md` has a hand check or a run for it (Producer). The Ghost change brings a test of its own |
-| 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
-| 8 | `next-build.md` is exact and the Lead Programmer agrees | **Met at `bc02613`** | The Lead Programmer agrees, with two changes of wording that are now in |
+| 1 | All eight pieces on `next-playtest` | **Met** | All there and pushed at `436032b`. See the table of pieces |
+| 2 | A fresh clone passes `tools/check.py` | **Met** | A new clone from GitHub at `436032b`: all 7 checks passed, exit 0. The whole output is in [build-2-check.txt](build-2-check.txt) |
+| 3 | Every piece reviewed by another role, new online messages read line by line | **Met** | See the next two tables. The Lead Programmer passed `436032b` as a whole |
+| 4 | QA read the final commit, 0 serious bugs | **Open** | QA found 0 serious bugs in the whole game at `2f571da`, and in the differences to `413048a` and `bc02613`. The Lead Programmer: 0 serious at `436032b`. **Left: QA's answer for `436032b`** |
+| 5 | Art Director passed every picture, danger colours checked | **Met** | All 14 game pictures and the colours pass, the new Ghost too. See below |
+| 6 | Every changed rule has a test | **Met** | 65 of 75 rules covered, 10 partly, none without a test. Partly counts if this sheet says what is left and `next-build.md` has a hand check or a run for it (Producer) |
+| 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Met** | Repeated on 2026-12-23 for `first-playable` at `1544175`. See below |
+| 8 | `next-build.md` is exact and the Lead Programmer agrees | **Met** | The Lead Programmer agrees to the sheet at `436032b` |
 
-**Line 2.** The Lead Programmer ran `tools/check.py` in a fresh GitHub clone at `f3b2de9`, with a `game/Library` borrowed from another copy: all 7 checks passed, exit 0. Without a Library, three checks say NOT CHECKED and it ends with exit 1, as it should. It also passed in working copies at `b59ecd9` (Producer) and `086bb43` (Assistant Producer).
+**Line 2.** The proof is the fresh clone of `436032b`, made by the Assistant Producer with a `game/Library` borrowed from another copy: 153 code files with 0 errors, 589 references, 97 binary and 580 text files. In the same clone `check-colours.mjs` passed with 118 parts, and `check-csharp.mjs` found no difference over 0.1. Earlier, the Lead Programmer ran `tools/check.py` in a fresh GitHub clone at `f3b2de9`, with a `game/Library` borrowed from another copy: all 7 checks passed, exit 0. Without a Library, three checks say NOT CHECKED and it ends with exit 1, as it should. It also passed in working copies at `b59ecd9` (Producer) and `086bb43` (Assistant Producer).
 
 - **Review of the script by the Assistant Producer: pass at `6e640af`.** `c2372c8` was returned with one fault: a file cut in half or filled with zeros could pass. It now reads pictures and sounds to the end and refuses zeros in text files.
 - **How that was tried:** every tracked file was damaged in memory in several ways. Every damaged picture was caught, and so was every cut sound and every text file with zeros. No good file was refused.
@@ -34,7 +34,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 - **Pass:** `game-bell`, `slam`, `sweep`, `toll`, `weak-point`, `bell-ends`, `what-hurts`, `game-snare`, `game-snare-near`, both `game-swing` pictures, `hud`, `four`, and Wick's new colours, at `2f571da`.
 - **Pass at `bc02613`:** all 13 game pictures with the room, sparks, thread and new fall, `game-what-hurts`, `flame-wick` and `lamp-wick`. The first fall was returned, because the coat panels swung up like planks. It was redrawn in `3d0457e`.
-- **Returned:** the Ghost nearly disappears in the new room. The Artist is changing it: **open**.
+- **The Ghost** was returned, because it nearly disappeared in the new room. It is brighter since `3ab10b6`, and `game-ghost.png` passes.
 - **Colour check:** `check-colours.mjs` now reads the painted pixels. All 100 parts passed at `2f571da`, run by the Producer and by the Assistant Producer, and all 118 at `413048a`, run by the Assistant Producer. The Art Director's own check of the pixels also passes. The check also says that for some colour-blind players only shape and edge tell parts of the characters from a danger, for example 56% of a flame. The Art Director accepts this for this build, with a rule: **no new danger may rely on colour alone**. Wick's lamp was too near the Snare's orange, and has new colours since `32cc029`.
 - **The Art Director's own pixel check** at `bc02613`: 0.0% danger colours on every part that is not an attack. The closest is Wick's lamp in the health display, at 8.9, where 8 is the limit.
 - **What this cannot show:** the pictures come from the game's drawing code outside Unity. The Art Director wants real screenshots from the first run.
@@ -42,8 +42,8 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 **Line 7.** The zip is `game/Builds/ProjectLantern-2026-12-23-226fa4a.zip`, 41,580,099 bytes.
 
 - SHA-256, worked out again by the Assistant Producer: `648518919026ef2c74512933374aef73e96370e7323ba6c2f2068303c427e2b8`
-- It opens without errors: checked by the Producer.
-- `git diff 226fa4a 1544175 -- game tools` shows nothing. Repeat this if `first-playable` moves.
+- It opens without errors, and all 214 files in it read whole: checked by the Producer, and again by the Assistant Producer.
+- `git diff 226fa4a origin/first-playable -- game tools` shows nothing, with `first-playable` at `1544175`. Repeat this if it moves.
 
 ## The eight pieces
 
@@ -61,7 +61,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 4 | Camera shake with an off switch | `3d432ac`, `97e7112` | Gameplay Programmer, Lead Programmer | Producer: pass | `BellShakeTests`, `CameraTests`, `GameOptionsTests` |
 | | Jolt of the Bell when hit | `1735932` | Artist | As the Bell above | `BellArenaTests` |
 | | Sparks, dust and thread | `88f5e96`, `b26bc4c` | Artist | Producer: pass on the code. Assistant Producer: pass on the tests. Lead Programmer and Art Director: pass | `SparksTests`, `SpiritFigureTests`, `GameSoundTests` |
-| | A Ghost that is easier to see | **Open** | Artist | **Open** | **Open** |
+| | A Ghost that is easier to see | `3ab10b6` | Artist | Producer, Lead Programmer and Art Director: pass. Assistant Producer: pass on the test | `SpiritFigureTests` |
 | 5 | Health display, boss bar, prompts | `a5d2100`, `7b6795d`, `7896fc2` | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`: pass. Producer: pass | `HudTests`, `PromptTests`, `CombatViewTests` |
 | | Their 13 pictures | `d8c37a8` | Artist | Art Director: pass. UI/UX: pass on places and text at `4c7bb38` | `HudTests` checks places, not pictures |
 | | Beads of Light in groups that each pay for a heal | `fc39eca` | UI/UX | Producer: pass | `HudTests` |
@@ -100,7 +100,9 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 **Two small faults found by QA**, fixed by the Producer in `bc02613`: without its pictures the thread could not be seen, and a dash into a left wall drew its lines on the wrong side. Assistant Producer: pass on the code. The first is tested in `PictureSheetTests`. The second is picture only and has no test.
 
-**One small fault found by the Lead Programmer**, fixed by the Producer in `c55986d`: dust, dash lines and the glow round a friend are now always behind a Slam's wave. Assistant Producer: pass on the code. Lead Programmer: **open**. Picture only, no test.
+**One small fault found by the Lead Programmer**, fixed by the Producer in `c55986d`: dust, dash lines and the glow round a friend are now always behind a Slam's wave. Assistant Producer and Lead Programmer: pass on the code. Picture only, no test.
+
+**The Ghost's test**, changed in `3ab10b6`. Assistant Producer: pass. It still sees the ember grow on both screens during a revive. By the Lead Programmer's sums, both are large enough at the same time for about 0.4 seconds or more. It does not check that a Ghost is bright.
 
 ## What is new between the two PCs
 
@@ -157,7 +159,7 @@ QA's list. Reading cannot show any of this:
 
 ## Every changed rule since `226fa4a`, and its test
 
-Seven of the nine rules marked **Partly** have a hand check in `next-build.md`. The Producer accepts the other two for goal line 6: when Invite shows needs a Steam build, and of a late shake only the time limit is untested, not what the player sees.
+Eight of the ten rules marked **Partly** have a hand check in `next-build.md`. The Producer accepts the other two for goal line 6: when Invite shows needs a Steam build, and of a late shake only the time limit is untested, not what the player sees.
 
 All tests are **written, not run**, except the last one.
 
@@ -235,6 +237,7 @@ All tests are **written, not run**, except the last one.
 | A hit turns every part of the figure white | **Partly:** older tests count flashes, none looks at the figure |
 | The Host is gold and the Guest green on both screens, also as Ghosts. An arrow marks your own | `SpiritLookTests`, `GhostTests`, `SpiritFigureTests` |
 | After a swing, a dash or a run the other way turns the figure round | **Partly:** `SpiritFigureTests.ADashRightAfterASwingFacesTheWayItDashes` covers the dash, not the run |
+| A Ghost is bright enough to be found at a glance | **Partly:** the Art Director passed its picture, and `SpiritFigureTests.AFallenLanternSpiritTurnsIntoAGhostAndBackOnBothScreens` checks that it is drawn, not how bright it is |
 | The revive bar is above the arrow | `ReviveTests` |
 | The thread joins at the flame | **Partly:** `TetherTests` checks the start on a hook, not the end on a friend |
 | Everything solid in the room is covered by a picture, behind the players | `BellRoomShapeTests.EverySolidBoxOfTheBellsRoomIsCoveredByAPictureAndItsPlainShapeIsHidden` |
