@@ -452,3 +452,85 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Reward** | **The Lamps' Favour,** for good: a choice in your bag, on or off. While on, every lamp you put down becomes the right lamp for its Biome by itself, and a little brighter. Also a bit of Luck in Biomes lit with their own lamps |
 | **Alone** | Always alone. Friends may watch and shout |
 
+### Opening Night
+
+*Our own defence of one place, in three plays.* Stages 2, 6 and 8 · steps 5, 7 and 8 · cost: large, the dearest Event
+
+**Its idea: you are the stage hands. A small puppet has waited a hundred years for its first night, and the show must not stop.** In the middle stands a little theatre on wheels, on it a puppet who plays with all its heart. From both sides come **the Critics:** Mobs with opera glasses, rotten cabbages, rattles and very loud coughs. They do not want to hurt it. They want it to stop.
+
+| | |
+|---|---|
+| **Starts** | Buy the theatre from **Cue**, the stage manager. Cue sits asleep in the prompter's box in the Sunk Ballroom and moves in when woken (a Resident). Put it on open ground, 60 wide, and ring the bell |
+| **The puppet** | Has courage instead of health. A cabbage takes some, applause gives some. At nought the curtain falls, you keep half of your claps, and may begin again at once |
+| **Claps** | Every Critic sent home claps in spite of itself. **Claps** are the money of this Event: during the show for props, afterwards at Cue's |
+| **Props** | You set them up between the acts and in them. Each belongs to a Class, everybody may use all, your own Class's are a third cheaper: **Trapdoor** (Steel: opens under three, then shuts), **Spotlight** (Shot: follows a Critic and burns), **Smoke Pot** (Spark: slows a wide stretch), **Cardboard Hero** (Flock: stands in the way and falls over beautifully). At most 6 at once, 2 more for each friend |
+| **Digging** | Not within the 60. **Building** too rests there, but the ground before it may be shaped as you like. **Thread:** pull a prop to another place; pull a Critic off the stage by its collar |
+
+| Play | From | Acts | The star of the evening | You get |
+|---|---|---|---|---|
+| **A Comedy** | Old Hush beaten | 3 | **The Understudy** | Cue's first shelf: props to take home as helpers that stay in one place |
+| **A Tragedy** | the Turning Point | 5 | **The Heavy** | The second shelf; props of a second size |
+| **The Grand Opera** | All About Me beaten | 7 | first both, then **The Diva** | The third shelf, four weapons' worth of stage things, a box seat for your Base |
+
+**Alone:** half as many Critics in each act, and the puppet ducks behind the scenery when both sides are attacked at once, for 5 seconds, once in an act.
+
+### All Aboard
+
+*The sea raid.* From stage 6 · step 6 · cost: middle
+
+| | |
+|---|---|
+| **Starts** | After the Turning Point, 1 day in 10. Or hang a **striped flag** on a pole at the Wave's Foot (4 cloth, 2 driftwood; both never run out) |
+| **Warning** | Shanties, somewhat out of tune. Sails of bath towels on the horizon |
+| **Its idea** | **The ships are houses, and whoever wins one keeps it.** The spray rises along the streets, and on it sail wardrobes, bathtubs and garden sheds with crews of **Deck Hands** (deck chairs that got up), **Boarders** (with umbrellas, they float over your wall) and **Gunners** (they fire crockery) |
+| **What you do** | Do not wait on your wall. Swing across, clear the crew of a ship, and take the wheel. A ship you have taken runs aground where you steer it, and **stays in the World as a little house of real Blocks, with what is in it** |
+| **Goal** | 100 of the crew, or all five ships |
+| **End** | The flagship: **The Upright** |
+| **Reward** | The ships. **Mizzen** moves in, a captain who has never seen the sea from the outside (a Resident; sells ship's things). Sea furniture, a cannon for crockery |
+| **Alone** | Three ships, one after another. The next one waits politely until the last is decided |
+
+The ships never land on a placed Block. If there is no free ground, they turn into a kit in your bag.
+
+### Visiting Day
+
+*The day of many Mobs, and the thing for the best weapons.* From stage 7 · step 7 · cost: small, because it uses Mobs that are there
+
+| | |
+|---|---|
+| **Starts** | After the first of the three Works, 1 day in 12, at the first hour of the Bright. Or send **an invitation** (5 kinds of Mob material, 1 paper) |
+| **Warning** | Somebody has put chairs out. The sky goes the brown of old photographs, although it is noon |
+| **Its idea** | **Mobs of different Biomes come visiting, in pairs that have never met, and they get on terribly well.** Two always help each other: a Downpipe holds the Moth Lamp up; an Oiler greases the way for a Trundler; a Kite Warden lends its string to a Button Thief. Twelve such pairs |
+| **What you do** | Take the pair apart. The thread is best: pull one, and both stand there and look for each other |
+| **Goal** | 120 visitors until the Dim |
+| **Reward** | **Half an hour:** a half of a clock face, 1 in 20 from a pair beaten within 3 seconds of each other. **Two of them make an hour, and an hour is in every one of the best weapons of the game** |
+| **Alone** | Pairs come one after the other, never more than two pairs at once |
+
+### The Fair Has Come
+
+*The first of the two great nights.* From stage 7 · step 8 · cost: middle
+
+| | |
+|---|---|
+| **Starts** | After Late Bloomer. Nail up a **poster** (hand press, 10 half tickets; these fall from the Mobs of the Dim). Only at the beginning of a Dim |
+| **Its idea** | **The fair does not pay for beating. It pays for how.** 15 waves in 9 minutes, and the next begins as soon as the last has enough points. The same blow again and again is worth less and less; a new trick pays well: dropped from high up, by one's own weapon, by a trap, two at once, by a friend's thread, off a swing |
+| **Who comes** | Tin Ducks (they come in rows and flip over), Coconuts (throw themselves), Mirror People (wide, tall, or upside down), and from wave 5 **Test Your Strength,** from wave 10 **The Big Wheel**, at the end two of each |
+| **End** | Dawn, or wave 15. After that it goes on with wave 15, for the score |
+| **Reward** | Prizes by points, at a stall at the end: you choose. The big one on the top shelf needs wave 15 |
+| **Score** | A board in your Base keeps the best nights, and who was there |
+| **Alone** | The points needed are counted for one. Traps you have built all count as yours |
+
+### Last Shopping Night
+
+*The second, and the harder one.* From stage 7 · step 8 · cost: large
+
+| | |
+|---|---|
+| **Starts** | After Late Bloomer. Hang a **SALE sign** on a door that leads nowhere (5 bolts of storm cloth, 1 type metal). At the beginning of a Dim |
+| **Its idea** | **Behind the door is a department store with 20 floors, and every wave is a floor.** Kitchen, beds, garden, toys, hats, lamps… each floor's goods are what attacks, and each floor's shelves are what you defend yourself with |
+| **Between two floors** | 10 seconds in the lift. **Each player takes one thing off the shelf** for this night: a pan (you stop one blow), a mattress (soft landing), a garden hose, a very good hat. So every night becomes another |
+| **Who comes** | The goods themselves: Saucepans, Pillows, Rakes, Teddies, Shoes in pairs, Standing Lamps. Floor 7 **The Grand Wardrobe,** floor 13 **Out of His Box,** floor 20 **The Manageress** |
+| **End** | Dawn, or the roof. The store shuts its door, politely, and there is a brick wall again |
+| **Reward** | By floors. What the three carry, furniture of every department, and the *Loyalty Card*: one shelf thing of your choice stays with you for good |
+| **Score** | Floors, then time |
+| **Alone** | One stairway instead of two on each floor. A placed Block here comes back to the bag after each floor |
+
