@@ -210,3 +210,143 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 | Clothier | Hem | Princess | Auntie |
 
 Ours without a twin there: Dot, Sill, Giddy, the Two and the Keeper.
+
+## 4. House pets and strays
+
+**House pets and strays are not the [pets](modes-and-together.md#pets-animals-riding-rails) that follow you.** They belong to the World, live in its rooms and never leave the Base.
+
+- **A room holds one Resident and one of them.** They ask for no room of their own.
+- **For a [town](living-world.md#a-town-step-5) and for a great lamp two of them count as one Resident.** (The town rule already says half. For the great lamp it is my proposal.)
+- They cannot be hurt, lost or sold, and none is ever needed. **What they do at home is a comfort or a joke, never strength.**
+- **You can pat all eleven.** Each does something different when you do.
+- They go under the nearest table during a storm, an Event or a boss.
+
+### Three house pets, with a licence
+
+Do the silly thing, and the animal is there, looking at you. But it does not come in yet: this is a city with rules. **Nibble writes the licence** for as many coins as an Outfit. One of each for a World. Nibble can also change its look and its name.
+
+| Step | Pet | What you see | How you meet it | At home | The licence says |
+|---|---|---|---|---|---|
+| 5 | **Doormat** | A shaggy mat with a wet nose and a tail. It says WELCOME, more or less | Walk in and out of the same door 10 times within a minute | Runs to whichever door will open next and lies down in front of it. Your friends always know where you come in. **Pat:** beats dust out of itself | *"May be stepped on. Likes it."* |
+| 6 | **Tea Cosy** | A knitted, round, warm thing with two ears and slits for eyes | Leave a Stove burning with nothing on it for a whole Bright | Sits on the warmest thing in the house. A dish left under it stays fresh, so it never has to be thrown away. **Pat:** sings like a kettle | *"Owns the house. You may stay."* |
+| 7a | **Hatbox** | A round box that hops. The lid goes up and down like two long ears | Put on five different hats or lamp cages within a minute, in front of a mirror | Every day there is another hat in it, to borrow until the Dim. **Pat:** sneezes, and hats fly | *"Contains one hat. Or does it?"* |
+
+### Eight strays
+
+**A stray is a thing that got left behind and decided to come home with somebody.** Nobody tells you how to find them. The notebook has eight empty frames, each with half a sentence, and the Resident named here lets something slip once in a while.
+
+| Step | Stray | What you see | The funny thing to do | At home | The half sentence, and who says it |
+|---|---|---|---|---|---|
+| 5 | **Third Step** | A small stair on its own, one step high, very keen | Build exactly two steps in front of Peg's door, stand on the top one and jump | Trots to wherever you are about to jump up and is one step for you. **Pat:** creaks | *"There is no third step."* Peg |
+| 5 | **Plus One** | A tablecloth with somebody under it. Only the shoes show | Lay a table with one chair more than there are players in the World, a dish on it, and all sit down for 10 seconds | Sits down beside whoever eats alone. The dish is always a bit smaller afterwards. **Pat:** shakes your hand from below | *"We always lay for one more."* Crumb |
+| 6 | **Crooked** | A picture that is never straight | Hang up a picture and knock it with your blade five times until it hangs right | Walks along the walls when nobody looks. It shows the last silly fall of the day. **Pat:** hangs straight, for one second | *"It moved. I did not paint it moving."* Smudge |
+| 6 | **Snore** | A nightcap in an empty bed that goes up and down | Lie in a bed through a whole World Event, from the warning to the end | Sleeps in whichever bed nobody uses. Whoever sleeps in the same room gets a dream: a picture of a place not yet found. **Pat:** turns over | *"Some people sleep through anything."* Sill |
+| 7a | **Wet Floor** | A folding sign on two legs, arms spread, very worried | Slide off oil or ice into water, three times within a minute | Runs to every spill, puddle and bucket, and stands beside it just after you have slipped. **Pat:** falls over | *"Somebody should put up a sign."* Click |
+| 7a | **Ding** | A door bell with small feet and no door | Put up a door in open country, with nothing beside or above it. Go in and out of it three times | Rings once when a friend comes into the World, and twice when they go. **Pat:** *ding* | *"Not every door has a house."* Dot |
+| 7b | **Small Echo** | Nearly nothing: a shimmer with a mouth | Swing the hand bell at the very bottom of a Great Pipe | Says the last sound of the room again, a second later and a little wrong. It learns tunes. **Pat:** …pat | *"I heard it twice. I rang it once."* Pling |
+| 8b | **Last Biscuit** | One biscuit on a plate, with small legs, extremely polite | Put five dishes on one table, let four be eaten, and leave the last one for a full day | Offers itself to everybody who comes in. Nobody ever takes it. If you reach for it, it says "No no, you have it". **Pat:** crumbs | *"Nobody took the last one? Nobody?"* Crumb |
+
+**For the programmer:** each line above is a counter or a check on things the Host already knows (a door used, a bed, dishes on a table). None needs luck, a date or a second player.
+
+## 5. Two who pass through
+
+Neither needs a room, neither counts for a town, and neither can be hurt.
+
+### Perhaps · step 7b · comes for a day
+
+- **What you see:** a tall coat with a hundred pockets and a tray on a strap. Between hat and collar there is only a pleasant voice.
+- **Says:** *"Do I have it? Perhaps. Do you want it? Perhaps."* · *"I was here yesterday. Not here. But here."*
+- **Comes when:** three Residents have rooms. Then 1 day in 4: there at the first hour of the Bright, gone when the Dim falls. Dot's notice board says so in the morning.
+- **Has:** 4 things out of a list of about 40, the same for everybody in the World. Looks, furniture, toys and materials from Biomes far away, sometimes an odd weapon that can also be found elsewhere. **Nothing you need, and nothing only luck can bring.**
+- **The rule that is ours:** *put it by.* Too dear, or no room in the bag? Perhaps keeps **one** thing for each player, for as long as you like, and brings it next time. So nobody is sorry they were poor on a Tuesday.
+- **Second look:** none. Splash the coat, and it is somebody else's coat.
+
+### Whoever · step 8a · sits deep below
+
+- **What you see:** in the Deep Halls or lower a very small yellow light, a blanket, a teapot, and a figure who has their back to you. If you knock on the wall, they do not turn round: *"Who's there?"*
+- **Says:** *"Whoever it is, sit down. Mind the teapot."* · *"Up? I tried up. Very bright. Too many hellos."*
+- **Where:** always one in a World, somewhere else each day, never within 100 Blocks of where they were. Your flame leans to the light from 40 Blocks away. Mobs leave the blanket alone: 12 Blocks around it are as safe as at a lit lamp.
+- **Has:** what you need just then. Light to throw, Rope shots, Spools, Poppers, Rest potions, one tool that digs faster for ten minutes. A bit dearer than above, and they also take ore instead of coins. **With each face of the moon dial one odd thing more:** a lamp that shines round corners, a bottled echo, boots that make no sound.
+- **Does not want to be rescued.** Everybody else in this city was interrupted. Whoever is having a rest.
+- **Second look:** facing you. Nobody will believe you.
+
+## 6. What to do next: Crumb's tips
+
+**Crumb never gives an order.** Crumb has heard something from a customer.
+
+- **Where:** ask Crumb "What now?". The first answer is the hint. Ask again, and you get the plain words. Both have at most 12 words.
+- **Away from home:** when a new line begins, a **letter** with the hint lies in your letter box and hangs on Dot's notice board.
+- **Which line:** the first one in the table that is not done in this World. Is somebody new in an old World? They hear the World's line, and "The clock is stopped. We are starting it."
+- **It can be switched off** together with the signposts.
+
+### The way to the ending
+
+| Until | The hint | The plain words |
+|---|---|---|
+| You have a room | *"I could bake, if I had a roof. I'm not hinting."* | *"Walls, back walls, a door, light, table, chair. Then I move in."* |
+| Old Hush | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* |
+| Neverback | *"Something runs round in the Wheelhouse. Always the same way round."* | *"Dig down to the Wheelhouse. Your new pick gets you there."* |
+| The Little Minute | *"The fish in the Cisterns swim in the shape of a seven."* | *"Make a drowned watch, and take it to the black water."* |
+| Long Patience | *"Somebody holds the sea gate. With one arm. Since then."* | *"Bring a Go-Home Note to the sea gate. Bring Armour, too."* |
+| Brass Contrary | *"The wind is back! No. It is stuck on the roofs."* | *"Make a kite, and fly it on the Windy Roofs."* |
+| The first of the three Works | *"Did you hear a whistle? The morning shift. A hundred years late."* | *"Find a Works hall, and stamp your card at the door."* |
+| All three Works | *"Two whistles left. My cups are dancing off the shelf."* | *"Beat all three Works. Your forge needs a part of each."* |
+| Late Bloomer | *"Thumb says something in the Glasshouse is about to flower. Thumb is pale."* | *"Find the great bud. Hang three lit lamps around it."* |
+| The Two Who Went Up | *"There's an empty hook up in the Heartworks. Two of them, really."* | *"Hang a Carried Flame on the hook, right at the top."* |
+| All About Me | *"Down in the Star Machine somebody thinks it is all about them."* | *"Take the ring key and a Brass Moon to the Star Machine."* |
+| House Rules | *"The Library has a night porter. He read me the rules. All."* | *"Ring at the Library's front door in the Dim."* |
+| The Quarters | *"Four towers in the mist! They were always there. Were they?"* | *"Strike the bell in each of the four towers. Any order."* |
+| The Keeper | *"The hand moved. I saw it. I dropped a tray."* | *"Take the lift to the Great Clock. Take your thread."* |
+| After the ending | *"One past midnight. I've never baked for one past midnight."* | *"Your bosses want to see how good you are now."* |
+
+**One short word before Old Hush, if you already fell three times:** *"It leans before it falls. Bread does that too."* After three losses each main boss has such a line; the Game Designer says what it should give away.
+
+### Rumours: everything beside the way
+
+Each is told by one Resident, once, when the thing has become possible. Then it stays on the notice board until somebody has done it.
+
+| Rumour of | Who | The line |
+|---|---|---|
+| Nobody Home | Crumb | *"There's a lit window down the street. Nobody lives there."* |
+| Lost Property | Dot | *"Leave one glove on a lit lamp. See who comes for it."* |
+| Drip Night, The Big Drip | Peg | *"A candle on the highest roof? Then don't blame me for the wax."* |
+| The Long Dim | Bob | *"Moon's blank tonight. Things that bite will climb out. Lovely."* |
+| Hold Still | Sill | *"Don't break three of those glass clocks. Or do. Then don't move."* |
+| Going Down | Click | *"Cut an old chain, get a present. Third one, get a lift."* |
+| The Wrong Drum | Hem | *"Tin soldiers were at my window. One of them hates marching."* |
+| One Lamp Too Many | Pling | *"A hundred lamps in one cave? They would start to talk."* |
+| Opening Night | Hem | *"Somebody snores in the prompter's box. In the Sunk Ballroom."* |
+| Special Delivery | Dot | *"A colleague waits in the Frost Yard. Ring. He walks slowly."* |
+| Overdue | Sill | *"The Library never forgets a book. Or a borrower."* |
+| All Aboard | Bob | *"Hang out a striped flag, and wardrobes come sailing. With crews."* |
+| Once Around | Tam | *"There's a merry-go-round loose. Five tight springs, and you may ride."* |
+| The One That Got Away | Bob | *"It was THIS big. Try a Loose Minute for bait."* |
+| Tall Goodnight | Sill | *"Light all the lamps in a Dark Square. Someone will object."* |
+| Visiting Day | Crumb | *"Somebody put chairs out. I didn't. I baked anyway."* |
+| The Fair Has Come | Jolly | *"Print a poster for the fair. Win ugly, win pretty. Win pretty."* |
+| Last Shopping Night | Penny | *"Everything half price! On a door with nothing behind it."* |
+| The Inspection | Peg | *"Someone measured my door. Get that notebook off them. Or don't."* |
+| Shall We? | Giddy | *"She has waited so long for a dance. Take the crank."* |
+| Almost Midnight | The Keeper has no line here; Sill | *"The wave leaned. I check every day. Today it leaned."* |
+| Snowed Under | Dab | *"They only want to be warm. That's rather the problem."* |
+
+## 7. One line after each new boss
+
+As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, then gone.
+
+| Boss | Line |
+|---|---|
+| The Big Drip | *It was very sorry about the carpet.* |
+| Hold Still | *Got it. That one goes on the wall.* |
+| Going Down | *Ground floor. Mind the ground.* |
+| Special Delivery | *Signed for. The socks are for you.* |
+| Once Around | *You may get off now. Everybody may.* |
+| Cross Stitch | *The flower is finished. It is a very long flower.* |
+| Stop Press | *LANTERN WINS. See page two for the hole.* |
+| Wrong Number | *Thank you for calling. Please never call again.* |
+| Late Bloomer | *It flowered. That was all it wanted.* |
+| All About Me | *It still thinks you came for the autograph.* |
+| The One That Got Away | *Nobody will believe you.* |
+| Shall We? | *She has not danced so well in an hour.* |
+| House Rules | *He holds the door. After you.* |
+| All Hands | *It was one clock. It always was.* |
