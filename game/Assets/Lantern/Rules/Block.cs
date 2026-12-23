@@ -18,7 +18,11 @@ namespace Lantern.Rules
         /// <summary>Loose, but it holds its shape.</summary>
         Silt = 4,
         Timber = 5,
-        BrassOre = 6
+        BrassOre = 6,
+        /// <summary>Hard ground: it needs a pick of stage 3.</summary>
+        HardStone = 7,
+        /// <summary>Lies in hard ground, and is as hard.</summary>
+        ColdIronOre = 8
     }
 
     /// <summary>What is behind a Spot, seen when no Block is in front of it. The numbers are saved, as above.</summary>
@@ -56,7 +60,7 @@ namespace Lantern.Rules
     /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
     public readonly struct Block : IEquatable<Block>
     {
-        internal const BlockKind NewestKind = BlockKind.BrassOre;
+        internal const BlockKind NewestKind = BlockKind.ColdIronOre;
         internal const WallKind NewestWall = WallKind.Stone;
         internal const BlockShape NewestShape = BlockShape.Half;
 
@@ -76,6 +80,9 @@ namespace Lantern.Rules
 
         /// <summary>A player put it here, so no spreading evil may take it.</summary>
         public bool IsPlaced => (Marks & PlacedBit) != 0;
+
+        /// <summary>The Tether can take hold of it.</summary>
+        public bool HoldsThread => !IsOff && Digging.GroundOf(Kind) >= Ground.Firm;
 
         /// <summary>A natural Block, as the World maker puts it. What a player builds comes from Placed.</summary>
         public Block(BlockKind kind, BlockShape shape = BlockShape.Full, WallKind wall = WallKind.None)
