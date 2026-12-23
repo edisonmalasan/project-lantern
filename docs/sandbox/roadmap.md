@@ -78,22 +78,28 @@ Each is a small playable piece. **Every one is done only when** Host and Guest s
 |---|---|---|---|
 | A | Own physics space for each side ([#36](https://github.com/edisonmalasan/project-lantern/issues/36)) | Nothing new. Without it no online test can check digging | – |
 | B | The trial ([#26](https://github.com/edisonmalasan/project-lantern/issues/26)) | Dig together in plain shapes. Thrown away afterwards | #13 |
-| C | A World of Blocks to move in | Run, dash and swing from Blocks, up slopes and over single steps; a friend can join late | A, B |
-| D | Dig and place | Both at once, with the right tool chosen for you. The thread lets go of a dug Block | C |
-| E | Leave and come back | World and character saved separately, with backups | D |
-| F | Dark below, lamps above | Light from lamps and from you | C |
-| G | Pick up, carry, craft | Drops, bag, quick places, chest, workbench, crafting from chests | D, E |
+| C1 | A World of Blocks to move in | Run and dash on Blocks, up slopes and over single steps | A, B |
+| C2 | A friend joins the World | Join late, and never fall through ground that has not arrived | C1 |
+| C3 | The thread holds Blocks | Swing from any Firm Block, right on every PC | C1 |
+| D | Dig and place | Both at once, with the right tool chosen for you. The thread lets go of a dug Block | C2, C3 |
+| E | Leave and come back | World and character saved separately, with backups, and a plain screen to choose both | D |
+| F | Dark below, lamps above | Light from lamps and from you | C1 |
+| G1 | Drops and the bag | Pick up what you dig. Nothing is copied or lost on a bad connection | D, E |
+| G2 | Craft and store | Chest, workbench, crafting from chests, quick places | G1 |
 | H | A new World from a seed | Lamp Streets and Sunk Streets, checked so that nothing you need is out of reach | D, F |
-| I | Falling in a dug World | Ghosts float through ground; your last lamp; getting up in a narrow tunnel | C, F |
+| I | Falling in a dug World | Ghosts float through ground; your last lamp; getting up in a narrow tunnel | C2, F |
 | J | Old Hush among Blocks | The Belfry in the World. Walls and trenches do not beat him | H, I |
-| K | The first three Mobs | Trundler, Wick Snipper, Downpipe, with drops | G, H |
-| L | Springbow and Pocket Candle | All of Shot and Spark builds on these two | G |
-| M | Brass, finds and Rarity | Forge 2, pots, chests, a spare flame, a sound for each Rarity | G, H |
+| K | The first three Mobs | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe | G1, H |
+| L | Springbow and Pocket Candle | All of Shot and Spark builds on these two | G2, K |
+| M | Brass, finds and Rarity | Forge 2, pots, chests, a spare flame, a sound for each Rarity | G2, H |
 | N | The next three Mobs | Silt Diver, Moth Lamp, Button Thief | K |
 | O | Street Lamp, Nine Skips, Low Note | Light and hook in one; a shot a friend can bat back | L, M |
-| P | Grumpy Box, Doorknocker, then the Walking Kettle | Flock begins. The Kettle is last: it must find its way over dug ground | K, O, J |
-| Q | Find each other | Arrow, pings, choosing a character and a World | E, H |
-| R | The evening with friends | The zip, the controls, the questions of gate 2 | All |
+| P | Grumpy Box and Doorknocker | Flock begins | O, J |
+| Q | Find each other | Arrow, pings, better screens to choose a character and a World | E, H |
+| R | The Walking Kettle | A Helper that finds its way over dug ground: the least certain of all | P |
+| S | The evening with friends | The zip, the controls, the questions of gate 2 | All, or all but R |
+
+The Lead Programmer checked this list and split the tickets that were too big. **D is the one we trust least:** if #26 shows that taking back a refused dig is hard, it is split too.
 
 **Beside them, not after them:** the Artist draws Blocks, Mobs and weapons, and the Sound Designer makes digging sounds. Each picture starts when its ticket has shown in plain shapes that it is fun.
 
@@ -104,7 +110,7 @@ Each is a small playable piece. **Every one is done only when** Host and Guest s
 The design says to fix the feel of the fight before building the World on it. Friends have not played it yet, and only the user can invite them. So:
 
 - **Goes on without gate 1:** tickets A to H. They do not depend on how the fight feels.
-- **Waits for gate 1:** J to P, because every Mob and weapon stands on that feel.
+- **Waits for gate 1:** J to P and R, because every Mob and weapon stands on that feel.
 
 If friends say that the fight is not fun, we fix it while the World is being built.
 
