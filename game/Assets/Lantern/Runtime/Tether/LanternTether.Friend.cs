@@ -28,8 +28,6 @@ namespace Lantern
         // Every Lantern Spirit's Tether in this process. Tests run a Host and a Guest in one.
         private static readonly List<LanternTether> players = new();
 
-        private AudioSource speaker;
-
         // The holder's side, on the holder's PC.
         private LanternTether heldFriend, tapFriend;
         // Whether they were a Ghost when the thread took hold.
@@ -358,13 +356,8 @@ namespace Lantern
             pullThreadUntil = Time.time + settings.pullTime;
         }
 
-        private void Chime()
-        {
-            if (speaker == null)
-                speaker = gameObject.AddComponent<AudioSource>();
-            speaker.PlayOneShot(TetherSound.Clip, settings.attachSoundVolume);
-            SoundsPlayed++;
-        }
+        // GameSound plays it when it sees the number go up.
+        private void Chime() => SoundsPlayed++;
 
         // ---- What is drawn ----
 

@@ -99,6 +99,10 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 - While snared, `LanternTether.HeldFast` stops jumping and dashing from shaking off the friend who came to pull.
 - Tests start from `BellTestBase`, where the Bell attacks only when a test calls `ForceAttack`.
 
+### Sound
+
+`GameSound` plays all music and effects, by watching what this PC already knows. The files in `Assets/Lantern/Resources/Audio` are made by `python tools/compose_audio.py --game` (needs numpy); never edit them by hand. What each sound means: `docs/sound-direction.md`.
+
 ### Run the tests
 
 Close the Editor, then from the repo root:
