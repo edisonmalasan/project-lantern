@@ -480,7 +480,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 
 | | |
 |---|---|
-| **Starts** | After the Turning Point, 1 day in 10. Or hang a **striped flag** on a pole at the Wave's Foot (4 cloth, 2 driftwood; both never run out) |
+| **Starts** | After the Turning Point, 1 day in 10. Or hang a **striped flag** on a pole at the Wave's Foot (4 felt, 1 snipper iron, both from Mobs) |
 | **Warning** | Shanties, somewhat out of tune. Sails of bath towels on the horizon |
 | **Its idea** | **The ships are houses, and whoever wins one keeps it.** The spray rises along the streets, and on it sail wardrobes, bathtubs and garden sheds with crews of **Deck Hands** (deck chairs that got up), **Boarders** (with umbrellas, they float over your wall) and **Gunners** (they fire crockery) |
 | **What you do** | Do not wait on your wall. Swing across, clear the crew of a ship, and take the wheel. A ship you have taken runs aground where you steer it, and **stays in the World as a little house of real Blocks, with what is in it** |
@@ -497,7 +497,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 
 | | |
 |---|---|
-| **Starts** | After the first of the three Works, 1 day in 12, at the first hour of the Bright. Or send **an invitation** (5 kinds of Mob material, 1 paper) |
+| **Starts** | After the first of the three Works, 1 day in 12, at the first hour of the Bright. Or send **an invitation** (5 kinds of Mob material, 1 paper wing) |
 | **Warning** | Somebody has put chairs out. The sky goes the brown of old photographs, although it is noon |
 | **Its idea** | **Mobs of different Biomes come visiting, in pairs that have never met, and they get on terribly well.** Two always help each other: a Downpipe holds the Moth Lamp up; an Oiler greases the way for a Trundler; a Kite Warden lends its string to a Button Thief. Twelve such pairs |
 | **What you do** | Take the pair apart. The thread is best: pull one, and both stand there and look for each other |
@@ -525,7 +525,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 
 | | |
 |---|---|
-| **Starts** | After Late Bloomer. Hang a **SALE sign** on a door that leads nowhere (5 bolts of storm cloth, 1 type metal). At the beginning of a Dim |
+| **Starts** | After Late Bloomer. Hang a **SALE sign** on a door that leads nowhere (5 storm cloth, 1 type metal). At the beginning of a Dim |
 | **Its idea** | **Behind the door is a department store with 20 floors, and every wave is a floor.** Kitchen, beds, garden, toys, hats, lamps… each floor's goods are what attacks, and each floor's shelves are what you defend yourself with |
 | **Between two floors** | 10 seconds in the lift. **Each player takes one thing off the shelf** for this night: a pan (you stop one blow), a mattress (soft landing), a garden hose, a very good hat. So every night becomes another |
 | **Who comes** | The goods themselves: Saucepans, Pillows, Rakes, Teddies, Shoes in pairs, Standing Lamps. Floor 7 **The Grand Wardrobe,** floor 13 **Out of His Box,** floor 20 **The Manageress** |
@@ -720,7 +720,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 | Half an hour | Visiting Day | Hour (2) | 7 |
 | Hour | made from 2 half an hour | the best weapons | 8 |
 
-**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 cloth, 2 driftwood), invitation (5 kinds of Mob material, 1 paper), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
+**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 felt, 1 snipper iron), invitation (5 kinds of Mob material, 1 paper wing), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
 
 **New Residents named here:** Tam, Cue, Mizzen, Old Year. **New Mobs named here:** about 40. A third are goods or toys that share one body and differ in shape and one move.
 
