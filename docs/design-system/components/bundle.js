@@ -463,7 +463,7 @@
   // The mark over the player who is about to be snared. `share` runs from 0 to 1 as it closes.
   function mark(x, y, share) {
     const q = 78 - 40 * share;
-    return glow(x, y, 90, C.snare, 0.4) + p(`M${x} ${y - 26}L${x + 19} ${y}L${x} ${y + 26}L${x - 19} ${y}Z`, C.snare, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.ink, 12) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.snare, 8) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, '#fff0df', 2.6);
+    return glow(x, y, 90, C.snare, 0.4) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.ink, 12) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.snare, 8) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, '#fff0df', 2.6);
   }
 
   // The Snare: three bands round the held player, one for each hit left. The box is 120 by 120.
@@ -581,6 +581,15 @@
   /** The springs. `wind` is how strongly speed lifts the cloak, `beats` how quickly it follows, `loose` how long it swings on. */
   const FEEL = { wind: 0.17, beats: [2.5, 2.9, 3.3, 3.1, 2.7], loose: 0.36, fan: 0.17, lampBeats: 2.6, lampLoose: 0.16, flameBeats: 4.2, flameLoose: 0.45, blendSeconds: 0.06 };
 
+  // The coat stays one coat: working outwards from the middle panel, each lies near its inner neighbour.
+  // They swing round the same side of the body, so that no panel ever flips over.
+  const APART = 25, OUTWARDS = [[2, 2], [1, 2], [0, 1], [3, 2], [4, 3]];
+  function together(angles) {
+    const out = [...angles];
+    for (const [i, inner] of OUTWARDS) out[i] = out[inner] + Math.max(-APART, Math.min(APART, out[i] - out[inner]));
+    return out;
+  }
+
   class Puppet {
     constructor() {
       this.cloth = [-20, -11, -2, 8, 17].map(a => ({ at: a, speed: 0 }));
@@ -626,19 +635,20 @@
         if (left <= 0) this.over = null;
       }
       const breeze = Math.sin(this.clock * 1.7) * 0.05;
-      this.cloth.forEach((c, i) => {
+      for (const [i, inner] of OUTWARDS) {
+        const c = this.cloth[i];
         const drop = 1 + up * FEEL.wind;
         // Falling turns the cloak inside out, and it spreads as it goes.
         const side = -ahead * FEEL.wind + (i - 2) * (FEEL.fan + 0.62 * Math.max(0, 1 - drop)) - 0.03 + breeze;
-        const target = nearest(c.at, Math.atan2(side, drop) * 180 / Math.PI);
+        const target = nearest(this.cloth[inner].at, Math.atan2(side, drop) * 180 / Math.PI);
         Puppet.spring(c, target, FEEL.beats[i], FEEL.loose, dt);
-      });
+      }
       Puppet.spring(this.lamp, -ahead * 3.2, FEEL.lampBeats, FEEL.lampLoose, dt);
       Puppet.spring(this.lean, -ahead * 1.25, FEEL.flameBeats, FEEL.flameLoose, dt);
       const flicker = 1 + 0.045 * Math.sin(this.clock * 17) + 0.03 * Math.sin(this.clock * 29.3);
       const curl = Math.max(-16, Math.min(16, -this.cloth[2].speed * 0.02 - 4));
       this.pose = {
-        ...mixed, strips: this.cloth.map(c => c.at), bend: curl,
+        ...mixed, strips: together(this.cloth.map(c => c.at)), bend: curl,
         flame: { h: mixed.flame.h * (0.62 + 0.38 * this.health) * flicker * (1 - Math.max(-0.22, Math.min(0.22, up * 0.012))), tilt: Math.max(-22, Math.min(22, this.lean.at)), eyes: mixed.flame.eyes, ring: Math.max(-70, Math.min(70, -this.lamp.at)) - mixed.lean * 0.4 }
       };
       return this.pose;

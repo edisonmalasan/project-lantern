@@ -71,6 +71,13 @@ namespace Lantern.Tests
                 "the fight to start on both sides");
         }
 
+        protected IEnumerator GuestLeaves()
+        {
+            rig.Guest.ClientManager.StopConnection();
+            yield return HostGuestRig.WaitUntil(
+                () => HostGuestRig.SpiritsSeenBy(rig.Host).Length == 1, "the Guest to be gone");
+        }
+
         /// <summary>Has the Host make an attack aimed at a player, and waits for the Guest to have it.</summary>
         protected IEnumerator Attack(BellMove move, LanternVitals targetOnHost, float[] gaps = null)
         {
@@ -94,6 +101,17 @@ namespace Lantern.Tests
             }
             // Time for the last report to reach the Host.
             yield return new WaitForSeconds(0.4f);
+        }
+
+        /// <summary>Keeps a Lantern Spirit in one place on every screen, also in the air.</summary>
+        protected IEnumerator HoldAt(LanternVitals spirit, Vector2 there, float seconds)
+        {
+            float until = Time.time + seconds;
+            while (Time.time < until)
+            {
+                Place(spirit, there);
+                yield return new WaitForFixedUpdate();
+            }
         }
 
         /// <summary>Where a Lantern Spirit is, measured like the attacks: from the middle of the floor.</summary>

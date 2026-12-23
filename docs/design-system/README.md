@@ -1,4 +1,4 @@
-> **Draft, 23 December 2026.** The drawings here show a new look that the user has not approved yet. The game still has the old one (commit `b305cbc`). Do not merge this, and do not run `build-parts.mjs` for the game, before the user says yes. `check-csharp.mjs` passes only after that run, because hinges and coats changed.
+> **For review, 23 December 2026.** The drawings here show a new look that the user has not approved yet. On the branch `chore/project-design` the game shows it too, so that it can be judged while playing. It must not reach `first-playable` or `main` before the user says yes.
 
 Lantern Spirits are small people whose heads are lamps, in a clockwork city that has drowned. The picture is dark shapes in front of lit haze, with a few glowing things that matter. It should feel lonely, quick and precise, and warm only where the players are.
 
