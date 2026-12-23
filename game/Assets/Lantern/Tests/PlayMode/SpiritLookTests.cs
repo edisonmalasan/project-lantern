@@ -19,7 +19,7 @@ namespace Lantern.Tests
                 var mine = own.GetComponent<SpiritLook>();
                 var theirs = friend.GetComponent<SpiritLook>();
                 Assert.IsTrue(mine.ShowsOwn && !mine.ShowsFriend, "A marker over your own.");
-                Assert.IsTrue(theirs.ShowsFriend && !theirs.ShowsOwn, "A notch in your friend's.");
+                Assert.IsTrue(theirs.ShowsFriend && !theirs.ShowsOwn, "Another character for your friend.");
                 Assert.AreNotEqual(own.GetComponent<SpriteRenderer>().color, friend.GetComponent<SpriteRenderer>().color);
             }
 
@@ -30,12 +30,12 @@ namespace Lantern.Tests
                 "both screens to show the Ghost");
             yield return null;
             yield return null;
-            Assert.AreNotEqual(GhostColour(guest), GhostColour(guestOnHost));
+            Assert.AreNotEqual(GhostLamp(guest), GhostLamp(guestOnHost), "Another lamp, and an ember of another colour.");
             Assert.IsTrue(guest.GetComponent<SpiritLook>().ShowsOwn);
             Assert.IsTrue(guestOnHost.GetComponent<SpiritLook>().ShowsFriend);
         }
 
-        private static Color GhostColour(LanternVitals spirit) =>
-            spirit.transform.Find("GhostShape").GetComponentsInChildren<SpriteRenderer>().First().color;
+        private static Texture GhostLamp(LanternVitals spirit) => spirit.GetComponentsInChildren<SpriteRenderer>()
+            .Single(part => part.enabled && part.sprite != null && part.sprite.name == "ghost-lamp").sprite.texture;
     }
 }

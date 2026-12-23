@@ -115,18 +115,58 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator AFallenLanternSpiritsFigureIsGoneAndComesBack()
+        public IEnumerator AFallenLanternSpiritTurnsIntoAGhostAndBackOnBothScreens()
         {
-            yield return Connect();
+            yield return Connect(badConnection: true);
 
             Assert.IsTrue(guestOnHost.Hurt(99));
             yield return HostGuestRig.WaitUntil(
-                () => !Figure(guest).IsShown && !Figure(guestOnHost).IsShown, "the figure to go on both screens");
-            Assert.IsTrue(Figure(host).IsShown && Figure(hostOnGuest).IsShown);
+                () => Figure(guest).IsGhost && Figure(guestOnHost).IsGhost, "the Ghost on both screens");
+            Assert.IsTrue(Figure(guest).IsShown && Figure(guestOnHost).IsShown);
+            Assert.IsFalse(Figure(host).IsGhost || Figure(hostOnGuest).IsGhost);
+            foreach (LanternVitals seen in new[] { guest, guestOnHost })
+                Assert.Less(Vector2.Distance(Figure(seen).Heart, seen.transform.position), 0.8f, "The ember, for a thread.");
 
-            guestOnHost.Revive(2, 1f);
+            float dark = Ember(guestOnHost).x;
+            Place(host, GuestStart + Vector2.left);
             yield return HostGuestRig.WaitUntil(
-                () => Figure(guest).IsShown && Figure(guestOnHost).IsShown, "the figure to be back on both screens");
+                () => Ember(guestOnHost).x > dark * 1.5f && Ember(guest).x > dark * 1.5f, "the ember to grow on both screens");
+
+            yield return HostGuestRig.WaitUntil(
+                () => !Figure(guest).IsGhost && !Figure(guestOnHost).IsGhost, "the living figure on both screens");
+            yield return null;
+            Assert.IsTrue(Figure(guest).IsShown && Figure(guestOnHost).IsShown);
+            Assert.Greater(Parts(guest).Length, 20);
+            Assert.Greater(Parts(guestOnHost).Length, 20);
+        }
+
+        [UnityTest]
+        public IEnumerator AFriendSeesAHealAndSeesItStopWhenAHitCancelsIt()
+        {
+            yield return Connect(badConnection: true);
+
+            foreach ((LanternVitals own, LanternVitals onHost, LanternVitals friends) in
+                new[] { (guest, guestOnHost, guestOnHost), (host, host, hostOnGuest) })
+            {
+                Assert.IsTrue(onHost.Hurt(1));
+                onHost.AddLight(CombatSettings.Current.healCost);
+                yield return HostGuestRig.WaitUntil(
+                    () => own.Health == 4 && own.Light == CombatSettings.Current.healCost, "the hit and the Light to arrive");
+                yield return new WaitForSeconds(1f);
+                Assert.AreEqual(SpiritMove.Idle, Figure(friends).Move);
+
+                Assert.IsTrue(own.SetHealing(true));
+                yield return HostGuestRig.WaitUntil(
+                    () => Figure(own).Move == SpiritMove.Heal && Figure(friends).Move == SpiritMove.Heal,
+                    "both screens to show the heal", CombatSettings.Current.healSeconds);
+
+                Assert.IsTrue(onHost.Hurt(1));
+                yield return HostGuestRig.WaitUntil(
+                    () => Figure(own).Move == SpiritMove.Idle && Figure(friends).Move == SpiritMove.Idle,
+                    "both screens to show the heal stop");
+                Assert.IsFalse(own.ShowsHealing || friends.ShowsHealing);
+                Assert.AreEqual(3, onHost.Health, "It was cancelled, not finished.");
+            }
         }
 
         /// <summary>Waits until each screen has shown this move and side, not always in the same moment.</summary>
@@ -148,6 +188,10 @@ namespace Lantern.Tests
         private static SpriteRenderer[] Parts(LanternVitals spirit) => spirit.GetComponentsInChildren<SpriteRenderer>()
             .Where(part => part.enabled && part.name == "Part")
             .ToArray();
+
+        /// <summary>How big the ember in a Ghost's lamp is drawn.</summary>
+        private static Vector3 Ember(LanternVitals spirit) =>
+            Parts(spirit).Single(part => part.sprite.name == "ember").transform.localScale;
 
         private static SpriteRenderer Slash(LanternVitals spirit) => spirit.GetComponentsInChildren<SpriteRenderer>(true)
             .Single(part => part.name == "Slash");

@@ -8,7 +8,8 @@ namespace Lantern
     /// knows, and nothing in the game reads it.
     ///
     /// It follows the Lantern Spirit's own SpriteRenderer, which stays but is see-through: when that is switched off
-    /// the figure hides, and when that is held still by a hit the figure holds still too.
+    /// the figure hides, and when that is held still by a hit the figure holds still too. A Ghost is drawn as the same
+    /// character with its flame out.
     /// </summary>
     // Before the thread of light is drawn, which starts at the flame.
     [DefaultExecutionOrder(-20)]
@@ -28,6 +29,10 @@ namespace Lantern
         private const float StruckAt = 0.05f;
         // How quickly the speed read from a friend's place follows it. Their moves arrive a little unevenly.
         private const float SpeedSettles = 0.03f;
+        // A Ghost's lamp tilts the way it floats: degrees for each unit a second, and the most.
+        private const float GhostTilt = 1.4f, GhostTiltMost = 12f;
+        // How much of a revive its ember can show or lose in a second. The Host tells of it in small steps.
+        private const float EmberFollows = 4f;
 
         private readonly SpiritRig.Place[] places = new SpiritRig.Place[SpiritRig.Most];
         private readonly SpriteRenderer[] parts = new SpriteRenderer[SpiritRig.Most];
@@ -39,16 +44,18 @@ namespace Lantern
         private LanternTether tether;
         private LanternBlade blade;
         private HitFlash flash;
+        private LanternGhost ghost;
+        private GhostView ghostView;
 
         private SpiritPictures pictures;
         private SpiritPuppet puppet;
         private Material material;
         private Transform visual;
-        private int solid;
+        private int solid, heart;
 
         private Vector2 speed, lastPlace;
         private Vector3 heldAt;
-        private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, slashAge;
+        private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, slashAge, ember;
         private bool wasGrounded, wasTethered, wasHeld;
 
         /// <summary>The name of the character it is drawn as.</summary>
@@ -60,13 +67,17 @@ namespace Lantern
         /// <summary>1 when it looks to the right, -1 to the left.</summary>
         public float Facing => facing;
 
+        /// <summary>Whether it is drawn at all, alive or as a Ghost.</summary>
         public bool IsShown => visual != null && visual.gameObject.activeSelf;
+
+        /// <summary>Whether it is drawn as a Ghost: the lamp with its flame out, without a body.</summary>
+        public bool IsGhost { get; private set; }
 
         /// <summary>Whether this is one of the figure's own parts.</summary>
         public bool Draws(SpriteRenderer part) => visual != null && part.transform.IsChildOf(visual);
 
-        /// <summary>Where a thread of light leaves it: its flame, or its middle while no figure shows.</summary>
-        public Vector3 Heart => IsShown && parts[0].enabled ? parts[0].transform.position : transform.position;
+        /// <summary>Where a thread of light leaves it: its flame or its ember, or its middle while no figure shows.</summary>
+        public Vector3 Heart => IsShown && parts[heart].enabled ? parts[heart].transform.position : transform.position;
 
         /// <summary>Draws this Lantern Spirit as one of the characters in Resources/Figures.</summary>
         internal void Show(string character)
@@ -97,6 +108,8 @@ namespace Lantern
             tether = GetComponent<LanternTether>();
             blade = GetComponent<LanternBlade>();
             blade.Swung += OnSwung;
+            ghost = GetComponent<LanternGhost>();
+            ghostView = GetComponent<GhostView>();
             solid = LayerMask.GetMask("Ground");
             lastPlace = transform.position;
 
@@ -167,17 +180,20 @@ namespace Lantern
                 return;
 
             MeasureSpeed();
-            if (visual.gameObject.activeSelf != anchor.enabled)
+            bool shows = anchor.enabled || ghostView.ShowsGhost;
+            if (visual.gameObject.activeSelf != shows || IsGhost != ghostView.ShowsGhost)
             {
-                visual.gameObject.SetActive(anchor.enabled);
+                IsGhost = ghostView.ShowsGhost;
+                visual.gameObject.SetActive(shows);
                 puppet.Play(SpiritMove.Idle, restart: true);
                 slash.enabled = false;
+                ember = 0f;
             }
-            if (!anchor.enabled)
+            if (!shows)
                 return;
 
             // A hit holds the picture still, while the Lantern Spirit itself moves on under it.
-            bool held = anchor.forceRenderingOff, holdStarts = held && !wasHeld;
+            bool held = !IsGhost && anchor.forceRenderingOff, holdStarts = held && !wasHeld;
             wasHeld = held;
             if (held && !holdStarts)
             {
@@ -188,6 +204,12 @@ namespace Lantern
             visual.localPosition = new Vector3(0f, -Feet / transform.lossyScale.y, 0f);
             heldAt = visual.position;
 
+            if (IsGhost)
+            {
+                Float();
+                return;
+            }
+
             bool grounded = IsGrounded(), tethered = tether.Shown != null;
             if (grounded && !wasGrounded)
                 landedAt = Time.time;
@@ -196,11 +218,23 @@ namespace Lantern
             wasGrounded = grounded;
             wasTethered = tethered;
 
-            Face(tethered && !grounded);
+            Face(bySpeed: tethered && !grounded);
             puppet.Health = (float)vitals.Health / CombatSettings.Current.maxHealth;
             puppet.Play(Choose(grounded, tethered));
             float seconds = holdStarts ? Mathf.Max(Time.deltaTime, StruckAt - slashAge) : Time.deltaTime;
             puppet.Update(seconds, speed.x * facing, speed.y);
+            Draw();
+        }
+
+        /// <summary>A Ghost has one move: its lamp leans the way it floats and its smoke trails behind.</summary>
+        private void Float()
+        {
+            wasGrounded = wasTethered = false;
+            Face(bySpeed: true);
+            float ahead = speed.x * facing;
+            puppet.Update(Time.deltaTime, ahead, speed.y);
+            puppet.Pose.head += Mathf.Clamp(ahead * GhostTilt, -GhostTiltMost, GhostTiltMost);
+            ember = Mathf.MoveTowards(ember, ghost.ReviveProgress, EmberFollows * Time.deltaTime);
             Draw();
         }
 
@@ -226,14 +260,14 @@ namespace Lantern
             return speed.y < RunsFrom && Physics2D.OverlapBox(feet, new Vector2(0.7f, 0.12f), 0f, solid) != null;
         }
 
-        private void Face(bool swinging)
+        private void Face(bool bySpeed)
         {
             float wanted = facing;
             if (Time.time < swungUntil)
                 wanted = swungTo;
             else if (Time.time < hurtUntil)
                 wanted = facing;
-            else if (movement.enabled && !swinging)
+            else if (movement.enabled && !bySpeed)
                 wanted = movement.Facing;
             else if (Mathf.Abs(speed.x) > RunsFrom)
                 wanted = Mathf.Sign(speed.x);
@@ -256,7 +290,7 @@ namespace Lantern
                 return SpiritMove.Swing;
             if (IsDashing())
                 return SpiritMove.Dash;
-            if (vitals.ShouldStandStill)
+            if (vitals.ShowsHealing)
                 return SpiritMove.Heal;
             if (!grounded)
                 return speed.y > 0f ? SpiritMove.Jump : SpiritMove.Fall;
@@ -293,7 +327,11 @@ namespace Lantern
 
         private void Draw()
         {
-            int count = pictures.Rig.Arrange(puppet.Pose, places);
+            int count = IsGhost
+                ? pictures.Rig.ArrangeGhost(puppet.Pose, ember, Time.time, places)
+                : pictures.Rig.Arrange(puppet.Pose, places);
+            // The glow round the flame is the first part, and the ember is the last.
+            heart = IsGhost ? count - 1 : 0;
             for (int i = 0; i < parts.Length; i++)
             {
                 SpriteRenderer part = parts[i];

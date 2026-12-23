@@ -1,4 +1,4 @@
-// Checks that the C# version of the motion gives the same numbers as the drawings do, for both characters and every move.
+// Checks that the C# version of the motion gives the same numbers as the drawings do, for both characters, every move and the Ghost.
 // It does not start Unity: it only borrows the C# compiler that comes with it.
 //   node docs/design-system/tools/check-csharp.mjs
 import { writeFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
@@ -27,7 +27,8 @@ for (const who of ['wick', 'reed']) names.forEach((move, i) => {
     if (f === 55) puppet.play(next);
     if (f === 70) puppet.turn();
     puppet.update(dt, ahead, up);
-    run.frames.push({ dt, ahead, up, places: Rig.place(who, puppet.pose).map(p => ({ part: p.part, n: [p.x, p.y, p.turn, p.sx, p.sy, p.alpha] })) });
+    const revive = f / 90, clock = f * 0.05, list = places => places.map(p => ({ part: p.part, n: [p.x, p.y, p.turn, p.sx, p.sy, p.alpha] }));
+    run.frames.push({ dt, ahead, up, revive, clock, places: list(Rig.place(who, puppet.pose)), ghost: list(Rig.placeGhost(who, puppet.pose, revive, clock)) });
   }
   runs.push(run);
 });
@@ -37,7 +38,7 @@ try {
   writeFileSync(join(work, 'runs.json'), JSON.stringify(runs));
   writeFileSync(join(work, 'Check.cs'), `
 using System; using System.IO; using System.Collections.Generic; using System.Text.Json; using Lantern;
-public class P { public string part; public float[] n; } public class F { public float dt, ahead, up; public P[] places; } public class R { public string who, move, next, act; public float health; public F[] frames; }
+public class P { public string part; public float[] n; } public class F { public float dt, ahead, up, revive, clock; public P[] places, ghost; } public class R { public string who, move, next, act; public float health; public F[] frames; }
 static class Check {
   static readonly JsonSerializerOptions O = new() { IncludeFields = true };
   static T Read<T>(string f) => JsonSerializer.Deserialize<T>(File.ReadAllText(f), O);
@@ -53,13 +54,14 @@ static class Check {
         F frame = run.frames[f];
         if (f == 10) puppet.Play(M(run.move), true); if (f == 30 && run.act != "") puppet.Act(M(run.act)); if (f == 55) puppet.Play(M(run.next)); if (f == 70) puppet.Turn();
         puppet.Update(frame.dt, frame.ahead, frame.up);
-        int count = rig.Arrange(puppet.Pose, places);
-        if (count != frame.places.Length) { Console.WriteLine($"{run.who} {run.move} frame {f}: {count} parts, not {frame.places.Length}"); return 1; }
+        foreach (P[] wanted in new[] { frame.places, frame.ghost }) {
+        int count = wanted == frame.ghost ? rig.ArrangeGhost(puppet.Pose, frame.revive, frame.clock, places) : rig.Arrange(puppet.Pose, places);
+        if (count != wanted.Length) { Console.WriteLine($"{run.who} {run.move} frame {f}: {count} parts, not {wanted.Length}"); return 1; }
         for (int i = 0; i < count; i++) {
-          var p = places[i]; var q = frame.places[i]; if (p.Part != q.part) { Console.WriteLine($"{run.who} {run.move} frame {f}: {p.Part}, not {q.part}"); return 1; }
+          var p = places[i]; var q = wanted[i]; if (p.Part != q.part) { Console.WriteLine($"{run.who} {run.move} frame {f}: {p.Part}, not {q.part}"); return 1; }
           float[] mine = { p.X, p.Y, p.Turn, p.ScaleX, p.ScaleY, p.Alpha };
           for (int k = 0; k < 6; k++) { float off = Math.Abs(mine[k] - q.n[k]); if (k == 2) off = Math.Abs(((off + 180) % 360) - 180); if (k > 2) off *= 50; compared++; if (off > 0.1f) wrong++; if (off > worst) { worst = off; where = $"{run.who} {run.move} frame {f} {q.part} number {k}"; } }
-        }
+        } }
       }
     }
     Console.WriteLine($"Compared {compared} numbers. Largest difference {worst:0.0000} ({where}). {wrong} over 0.1.");

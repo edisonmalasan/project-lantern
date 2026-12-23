@@ -25,7 +25,7 @@ It is built on a branch of its own. The first friends' playtest uses plain shape
 
 - `node docs/design-system/tools/check-csharp.mjs` proves that the game moves a figure exactly as the drawings do. Run it after changing `lantern-motion.js`, `lantern-rig.js`, `SpiritMotion.cs` or `SpiritRig.cs`. It needs no running Unity.
 - `SpiritFigure` works from what each PC already knows, so there are no network messages for it. A friend's speed is worked out from where they are shown.
-- The Lantern Spirit's own SpriteRenderer stays, see-through. The figure hides when it is switched off (a Ghost) and holds still when it is held (a hit). The networking, the tests and other pictures still use it.
+- The Lantern Spirit's own SpriteRenderer stays, see-through. When it is switched off the figure hides, unless `GhostView` says it is a Ghost, and when it is held (a hit) the figure holds still. The networking, the tests and other pictures still use it.
 - All parts sit under one child called `Visual`, with a sorting group so that two figures never mix. To turn round, `Visual` is flipped, never the root: the root has the collider and the networking.
 - The root is scaled by 0.8, and so is the figure. Its feet are 0.4 below the middle.
 - The game mixes light in linear colour, where a faint glow comes out much brighter than on a web page. `build-parts.mjs` turns the glow down to match.
@@ -44,8 +44,8 @@ Pictures from the running game: `pictures/game-moves.png`, and both screens at t
 | Hit pause | The pose holds still where the hit happened, with the blade stretched out. Only the attacker sees it, and the game runs on |
 | Own and friend | Wick and Reed, and the white arrow head over your own |
 | The Tether's thread | Starts and ends at a flame. The line itself is still plain |
-| A friend's heal | Not shown to others: no PC but the owner's knows when it starts. It needs one new network message, so ask the lead |
-| The Ghost | Still plain in the game. Its parts and how they hang are ready in `lantern-rig.js` (`ghostParts`, `placeGhost`) |
+| A friend's heal | Shown. `LanternVitals.ShowsHealing` is for drawing only: the Host tells the others, and no rule may read it. **Written, not yet run in Unity** |
+| The Ghost | The same lamp with its flame out. The smoke trails, and the ember grows during a revive (`SpiritFigure.Float`, `SpiritRig.ArrangeGhost`). The revive bar is still plain and sits over the arrow head. **Written, not yet run in Unity** |
 | The friend's glow when aimed at, dust, dash trail | Still plain or missing |
 | Room and hooks | Still plain. `node docs/design-system/tools/build-room.mjs <folder>` makes a picture of each layer, and `room.json` with its place, order and how far it follows the camera |
 | Bell, health display, menus | Still plain shapes |

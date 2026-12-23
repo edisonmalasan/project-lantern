@@ -37,7 +37,11 @@ namespace Lantern
         /// <summary>The most parts a pose can need.</summary>
         public const int Most = 26;
 
+        // How high a Ghost's lamp floats above where its feet were.
+        private const float GhostHeight = 66f;
+
         private static readonly string[] Strips = { "strip0", "strip1", "strip2", "strip3", "strip4" };
+        private static readonly string[] Smoke = { "smoke0", "smoke1", "smoke2" };
         private static readonly string[] Eyes = { "eyes-open", "eyes-fierce", "eyes-soft", "eyes-hurt", "eyes-wide" };
 
         public string name;
@@ -112,6 +116,42 @@ namespace Lantern
                 (float x, float y) loose = Within(collar, pose.head, rig.looseAt[0], rig.looseAt[1]);
                 Put("loose", loose.x, loose.y, pose.head + pose.ring * rig.looseSwing);
             }
+            return count;
+        }
+
+        /// <summary>
+        /// The same for a Ghost: its lamp without the flame, an ember that grows as a friend revives it (0 to 1), and
+        /// smoke where the body was. The ember is last. It gives the same numbers as placeGhost in lantern-rig.js.
+        /// </summary>
+        public int ArrangeGhost(SpiritPose pose, float revive, float clock, Place[] places)
+        {
+            int count = 0;
+            (float x, float y) collar = (0f, -GhostHeight);
+
+            void Put(string part, float x, float y, float turn, float scaleX = 1f, float scaleY = 1f, float alpha = 1f) =>
+                places[count++] = new Place { Part = part, X = x, Y = y, Turn = turn, ScaleX = scaleX, ScaleY = scaleY, Alpha = alpha };
+
+            void Tongue(int i) => Put(Smoke[i], (i - 1) * 7f, collar.y, -pose.strips[i + 1]);
+
+            Put("haze", 0f, collar.y - 20f, 0f, alpha: 0.2f);
+            Tongue(0);
+            Tongue(2);
+            Tongue(1);
+            if (rig.lampSwing != 0f)
+                Put("ghost-hood", 0f, collar.y, pose.head);
+            (float x, float y) lamp = Within(collar, pose.head, rig.lampAt[0], rig.lampAt[1]);
+            Put("ghost-lamp", lamp.x, lamp.y, pose.head + pose.ring * rig.lampSwing);
+            if (rig.looseSwing != 0f)
+            {
+                (float x, float y) loose = Within(collar, pose.head, rig.looseAt[0], rig.looseAt[1]);
+                Put("loose", loose.x, loose.y, pose.head + pose.ring * rig.looseSwing, alpha: 0.82f);
+            }
+            Put("rim", 0f, collar.y, pose.head);
+
+            (float x, float y) ember = Within(collar, pose.head, rig.heart[0], rig.heart[1] + 12f);
+            float size = (0.92f + 0.08f * MathF.Sin(clock * 2.6f)) * (1f + 1.6f * revive);
+            Put("wisp", ember.x, ember.y, pose.head, MathF.Sin(clock * 1.3f));
+            Put("ember", ember.x, ember.y, pose.head, size, size);
             return count;
         }
 

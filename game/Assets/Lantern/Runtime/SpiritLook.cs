@@ -21,7 +21,6 @@ namespace Lantern
         private SpiritFigure figure;
         private SpriteRenderer[] marker;
         private Color ownColour;
-        private bool own, tintedGhost;
 
         /// <summary>Whether this screen shows it as this player's own.</summary>
         public bool ShowsOwn => marker != null && marker[0].enabled;
@@ -34,13 +33,12 @@ namespace Lantern
             if (body == null)
                 Build();
 
-            own = isOwn;
             // The plain shape is see-through under the figure. It keeps its colour, which tells the two apart in code.
-            Color colour = own ? ownColour : FriendColour;
+            Color colour = isOwn ? ownColour : FriendColour;
             body.color = new Color(colour.r, colour.g, colour.b, 0f);
-            figure.Show(own ? OwnFigure : FriendFigure);
+            figure.Show(isOwn ? OwnFigure : FriendFigure);
             foreach (SpriteRenderer bar in marker)
-                bar.enabled = own;
+                bar.enabled = isOwn;
         }
 
         private void Build()
@@ -54,21 +52,6 @@ namespace Lantern
                 Shape("OwnMarker", new Vector2(-0.09f, MarkerAbove), new Vector2(0.27f, 0.09f), -45f, Marker, 3),
                 Shape("OwnMarker", new Vector2(0.09f, MarkerAbove), new Vector2(0.27f, 0.09f), 45f, Marker, 3)
             };
-        }
-
-        // A friend's Ghost is green too. GhostView draws it, the first time this player falls.
-        private void LateUpdate()
-        {
-            if (tintedGhost || own)
-                return;
-
-            Transform ghost = transform.Find("GhostShape");
-            if (ghost == null)
-                return;
-
-            foreach (SpriteRenderer part in ghost.GetComponentsInChildren<SpriteRenderer>(true))
-                part.color = new Color(0.7f, 1f, 0.75f, part.color.a);
-            tintedGhost = true;
         }
 
         /// <summary>A part with a position and size in world units.</summary>
