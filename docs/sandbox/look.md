@@ -13,6 +13,7 @@ Ticket [#22](https://github.com/edisonmalasan/project-lantern/issues/22), map #1
 | Letter | Meaning |
 |---|---|
 | `#` | Stone, natural. Firm: the thread holds it |
+| `q` | Stone cut on a slope: solid on the side of its two solid neighbours. The World maker puts these at single steps, so what you see is really solid |
 | `d` `s` | Rubble, silt. Loose: the thread does not hold |
 | `v` | Brass ore in stone |
 | `x` | Half dug: a cracked Block. Stone at the left, silt at the right |
