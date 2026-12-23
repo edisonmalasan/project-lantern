@@ -72,8 +72,16 @@ namespace Lantern.Rules
         /// </summary>
         public int VersionOf(Chunk chunk) => versions[IndexOf(chunk)];
 
+        /// <summary>
+        /// The Chunk as bytes, to be sent to a Guest or written to a file. They hold their own place, so they cannot
+        /// be unpacked at a wrong one.
+        /// </summary>
         public byte[] Pack(Chunk chunk) => PackedChunk.Write(this, chunk);
 
+        /// <summary>
+        /// Puts a packed Chunk in its place and says which it was. Throws InvalidDataException, and changes nothing,
+        /// if the bytes are damaged, belong to a World of another size or were made by a newer game.
+        /// </summary>
         public Chunk Unpack(byte[] packed) => PackedChunk.Read(this, packed);
 
         private int IndexOf(Spot spot) => spot.Y * Width + spot.X;

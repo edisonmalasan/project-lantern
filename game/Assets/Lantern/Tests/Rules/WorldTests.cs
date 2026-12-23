@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -162,5 +163,47 @@ namespace Lantern.Tests.Rules
                     if (expected[new Spot(x, y)] != actual[new Spot(x, y)])
                         Assert.Fail($"({x}, {y}) is {actual[new Spot(x, y)]} and not {expected[new Spot(x, y)]}.");
         }
+
+        [Test]
+        public void ADamagedChunkIsRefusedAndChangesNothing()
+        {
+            byte[] good = Cave(100, 100).Pack(new Chunk(1, 1));
+            var world = new World(100, 100);
+
+            for (int i = 0; i < good.Length; i++)
+            {
+                AssertRefused(world, good.Take(i).ToArray(), $"cut off after {i} bytes");
+                foreach (int wrong in new[] { 0x01, 0x80, 0xFF })
+                {
+                    var bad = (byte[])good.Clone();
+                    bad[i] ^= (byte)wrong;
+                    AssertRefused(world, bad, $"byte {i} changed by {wrong}");
+                }
+            }
+            AssertRefused(world, good.Concat(new byte[] { 0 }).ToArray(), "one byte too many");
+            AssertRefused(world, new byte[good.Length], "filled with zeros, as after a crash");
+            AssertSame(new World(100, 100), world);
+        }
+
+        [Test]
+        public void AChunkOfAWorldOfAnotherSizeIsRefused()
+        {
+            byte[] packed = Cave(100, 100).Pack(new Chunk(1, 1));
+
+            AssertRefused(new World(100, 101), packed, "another height");
+            AssertRefused(new World(101, 100), packed, "another width");
+        }
+
+        [Test]
+        public void AChunkWithABlockThisGameDoesNotKnowIsRefused()
+        {
+            var newer = new World(100, 100);
+            newer[new Spot(3, 3)] = new Block((BlockKind)60000);
+
+            AssertRefused(new World(100, 100), newer.Pack(new Chunk(0, 0)), "a kind from a newer game");
+        }
+
+        private static void AssertRefused(World world, byte[] packed, string what) =>
+            Assert.Throws<InvalidDataException>(() => world.Unpack(packed), what);
     }
 }
