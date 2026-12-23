@@ -221,7 +221,7 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 
 **Two things these showed:**
 
-- **Bare Streets + One Roof needs tree seeds,** which come in step 5. Seeds are step 8, so it holds.
+- **Bare Streets + One Roof relies on tree seeds** (felled trees drop them, step 5). Seed choices come in step 8, so they will be there.
 - **No Sky breaks the sky places.** With the ground 8 below the top there is no High Spray. The maker must then cut Brass Contrary's arena, the Great Clock and the four towers as **hollows underground** at their `x`, with their tops at the ground. Checks C39 and C40 cover it.
 
 ## 6. Finds: what lies where
@@ -279,7 +279,7 @@ They stand in the Locked Library's deep shelves, which open with Late Bloomer. E
 
 - **The key:** 1 in 500 from each Mob there, certain at the 1,000th, only after Late Bloomer. Luck counts.
 - As all our keys: yours for good, no bag place, never used up, opens that chest in any World.
-- A World has one evil, so one of Hush and Crumble has no patch. **Cleaning chalk has a twin, a pinch of that sickness** (Game Designer), or you visit a friend's World with the key.
+- A World has one evil. **For the other evil's key, play in a World that has it,** or in one with Both Troubles. The key then works at home.
 
 ## What I doubt
 
@@ -291,7 +291,7 @@ They stand in the Locked Library's deep shelves, which open with Late Bloomer. E
 
 ## For others
 
-- **Game Designer:** the six Biome weapons, the sick Mobs and finds of six mixes, odds of the second roads, the second evil's key, Salt Galleries' and Lampcap Green's materials.
+- **Game Designer:** the six Biome weapons, the sick Mobs and finds of six mixes, odds of the second roads, Salt Galleries' and Lampcap Green's materials.
 - **Game Director:** whether early Folding Wings may stay (section 4).
 - **UI/UX Designer:** one new greyed pair, Long Night with Bright Burns.
 - **Lead Programmer:** later rectangles reserved from the start; slow checks on a Small World.
