@@ -751,16 +751,16 @@ The others borrow from the boss of the same stage. Those pairs belong to the tic
 
 | Step | New from this sheet |
 |---|---|
-| 5 | Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 15 potions, Luck potion, flasks · 4 Lines · 8 weapons of new kinds · all placed helpers but one · mist |
+| 5 | Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 16 potions, Luck potion, flasks · 4 Lines · 9 weapons of new kinds · all placed helpers · mist |
 | 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours |
 | 7a | Thunder pick, first drill, Mole Mitts · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
 | 7b | 6th slot, Paper Stairs, Held Breath · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
-| 8a | Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 3 Lines · the seven upgrades, swapping, slipping |
+| 8a | Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
 | 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · The Last Minute |
 
-**Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Garden, Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.
+**Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.
 
-**New materials:** tree seed (5), bottled mist (5), golden root and golden snail (golden finds, 5), three fish (5). Quarters, half an hour, hour, medal brass, star brass, Works parts are in the boss sheet's list. **Hand-checked with a small script:** no recipe here asks for a material that is built in a later step than the thing itself.
+**New materials:** tree seed (5), bottled mist (5), golden root and golden snail (golden finds, 5), three fish (5). Quarters, half an hour, hour, medal brass, star brass, Works parts are in the boss sheet's list. **Checked with a small script, which reads the steps in `tools/recipes.json`:** no recipe here asks for a material that is built in a later step than the thing itself.
 
 ## 11. What changes in other sheets
 
@@ -783,12 +783,12 @@ One "small" is a thing in the bag with one picture; "middle" has moves of its ow
 |---|---|---|---|
 | Picks, drills, axes and other tools | 17 | small, held in the hand | small |
 | Poppers | 1 new size, 6 tempers as bands of cloth | small | very small |
-| Lamp cages | 23 new | small: only the cage changes | **middle** |
+| Lamp cages | 24 new | small: only the cage changes | **middle** |
 | Coats and boots | Tin Pot, The Quarters, 4 work sets | large, they move with the figure | **large** |
 | Set powers | 6 and 4 | small effects | middle |
 | Accessories | about 25, of which 8 are seen on the figure | small | middle |
 | Wings | 4 | middle, they unfold | middle |
-| To ride | 8 and 6 trophies (from boss drawings) | large | **large, the dearest here** |
+| To ride | 6 new, and 6 trophies (from boss drawings) | large | **large, the dearest here** |
 | Shapes | 3 | small | small |
 | Potions, flasks, dishes | about 30 | one bottle in 6 shapes and safe colours | small |
 | Lines | 12 | middle: one way to draw a moving rope, 12 skins | middle |
