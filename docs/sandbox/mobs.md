@@ -318,13 +318,13 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 4 | Silt Diver ★ | Silt pearl: Lamplighter lamp cage, pearl lamps | Air potion: for water. Until there is any, a second silt pearl | Lamplighter lamp cage, Ticking |
 | 5 | Moth Lamp ★ | Paper wing: paper lanterns, two coats | Lamp oil: lamps, waking a beaten boss again | Porch Light, Ticking |
 | 6 | Button Thief ★ | Button: beds, Toymaker lamp cage | Its stolen coins | Button Mice, Ticking |
-| 7 | Lost Postman | Stamp: notice boards, the Games Post | A letter: a map to a chest | Returned Post, Chiming |
-| 8 | Salvage Crane | Magnet iron: the Clock Bench, a magnet that pulls drops to you | Fishing bait | Ear Trumpet, Ticking |
+| 7 | Lost Postman | Stamp: Kitemaker lamp cage, notice boards, the Games Post | A letter: a map to a chest | Returned Post, Chiming |
+| 8 | Salvage Crane | Magnet iron: a magnet that pulls drops to you, Steady potion, the drill | Fishing bait | Ear Trumpet, Ticking |
 | 9 | Oiler | Oil: Boiler Suit boots, pumps | Slick shot | Boiler Suit boots, Chiming |
 | 10 | Stilt Wheel | Cog: machines, Boiler Suit lamp cage, the drowned watch | Spring: tickers, spring traps | Folding Wheel (something to ride), Striking |
 | 11 | Tin Snapper | Riveted plate: see-through tank Blocks, the drowned watch | Food fish | Kitemaker boots, Chiming |
 | 12 | Frost Porter | Cold iron ore: the stage 3 metal, once your forge can melt it | Ice Blocks: Frost shots, Mint ice | Porter's Grips (Accessory), Ticking |
-| 13 | Angry Gardener | Living wood: furniture, Kitemaker lamp cage | Seeds | Living Coat (Armour without a set), Chiming |
+| 13 | Angry Gardener | Living wood: furniture | Seeds | Living Coat (Armour without a set), Chiming |
 | 14 | Kite Warden | Kite cloth: the Glider, Glassblower boots, the kite | Long string: rope Blocks, the kite | Kite Family, Chiming |
 | 15 | Gale Coat | Storm cloth: wind machines, Storm Rooster | Bottled gust | Storm Rooster, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
 | 16 | Latecomer | Pale spring: Two Halves coat, the Carried Flame | Time potion | One Second Late, Midnight |

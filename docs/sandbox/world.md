@@ -65,7 +65,7 @@ Danger runs from 0 (safe) to 4.
 |---|---|---|---|---|
 | **Wave's Foot**, both world edges | Wrecks, the wave's foot | Wet planks; a tide pool to fish | Shells, sea glass | 1 |
 | **Wild Glasshouse**, Roofline and below | Burst glasshouses, huge roots | Vines you climb; thorns snag the thread | Seeds, living wood | 3 |
-| **Frost Yard**, Roofline and below, opposite the Glasshouse | Frosted warehouses | Ice: you slide and keep speed | Cold iron | 2 |
+| **Frost Yard**, Roofline and below, opposite the Glasshouse | Frosted warehouses | Ice: you slide and keep speed | Frost mint, Ice Blocks, most of the cold iron | 2 |
 | **Salt Flats**, Roofline | White flats, drying racks | Salt heaps fall when undercut | Salt crystal, buried carts | 2 |
 | **Locked Library**, one edge, down to the Deep | A tower of shelves, sunk | Walls cannot be dug until its boss falls; hooks are rungs | Plans for rare gear | 3 |
 | **The Star Machine**, deep in the Glasshouse | A brass globe of rings | Rings turn and carry you | Star gears | 4 |
@@ -199,7 +199,7 @@ From [the crafting sheet](crafting-and-home.md), which says what each one makes.
 | Ore | Where |
 |---|---|
 | Brass | Firm ground of the Roofline and the Under-streets |
-| Cold iron | Hard ground of the Frost Yard |
+| Cold iron | Hard ground at the bottom of the Under-streets, below the Sunk Streets. Most of it in the hard ground of the Frost Yard, once that is built |
 | Blue copper | Hard ground of the Wheelhouse and the Cisterns |
 | Singing nickel | Deep ground, at the bottom of the Deep Halls |
 | Clock silver | The hardest ground of the Heartworks and the Foundry |

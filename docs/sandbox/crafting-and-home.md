@@ -18,7 +18,7 @@ Written 2026-12-23 by the Game Designer for ticket #32 (map #17). Paper only: no
 |---|---|---|---|---|---|
 | 1 First evening | Scrap | Heaps in the Lamp Streets, Trundlers | – | Nothing | – |
 | 2 First metal | Brass | Firm ground, Roofline and Under-streets | 1 | Forge 2 | 20 stone, 8 Scrap, 3 lamp oil |
-| 3 Cold ground | Cold iron | Hard ground of the Frost Yard, Frost Porters | 3 (Old Hush) | Forge 3 | 10 bell bronze, 10 brass bars |
+| 3 Cold ground | Cold iron | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porters | 3 (Old Hush) | Forge 3 | 10 bell bronze, 10 brass bars |
 | 4 Black water | Blue copper | Hard ground of the Wheelhouse and Cisterns | 3 | Forge 4 | 10 ratchet steel, 10 cold iron bars |
 | 5 The turn | Singing nickel | Deep ground, bottom of the Deep Halls | 5 (The Little Minute) | Forge 5 | 10 minute scale, 10 blue copper bars |
 | 6 High wind | Thunder tin | Tight springs from the Hurry and from Humming Tops | any | Forge 6 | 10 gate iron, 10 singing nickel bars |
@@ -207,7 +207,7 @@ Four small wishes, each shown by a mark on their door:
 ### Great lamps
 
 - One in each Biome. It costs keepsakes, glass and cold iron.
-- It burns when **two Residents live within 60 Blocks of it and one is happy**.
+- It burns when **a happy Resident lives within 60 Blocks of it, or any two do**. So five Residents can already light four lamps.
 - From one burning great lamp you travel to any other, on the map, free. Not while a boss is awake, and not while something has just hit you.
 - The only other fast way is [the Long Thread](modes-and-together.md#the-long-thread) to a friend.
 - **What it does for the game:** a reason to build a second and third home in other Biomes.
@@ -303,7 +303,7 @@ Every dish also gives 5% more health. **The fun:** ten minutes at the stove feed
 | Potion | Made from (with 2 glass, gives 2) | What it does |
 |---|---|---|
 | Rest potion | 2 lampcaps, 1 glowbud | Heals, see below |
-| Miner's potion | 2 siltweed, 1 shell | Dig a quarter faster |
+| Miner's potion | 2 siltweed, 1 snipper iron | Dig a quarter faster |
 | Glow potion | 3 glowbuds, 1 lamp oil | Your light reaches twice as far |
 | Air potion | 2 siltweed, 1 silt pearl | Breathe under water for 2 minutes |
 | Calm potion | 1 siltweed, 1 glowbud | Half as many Mobs |
@@ -350,7 +350,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 3**
 
 - *Forge 3:* **Boiler Suit lamp cage** (10 cold iron, 10 cogs); **Boiler Suit coat** (10 cold iron, 10 lead pipes); **Boiler Suit boots** (10 cold iron, 40 oil); **House of Candles** (20 candle wax, 8 cold iron, 3 gems).
-- *Workbench:* **Singing Tower** (1 music box, 6 cold iron, 10 lampcaps); **Clock Bench** (10 timber, 4 magnet iron, 4 cold iron); **Slick shot** → 10 (1 oil); **Frost shot** → 10 (1 Ice Block); **Wax shot** → 10 (2 candle wax); **Splinter shot** → 10 (3 glass); **Notice board** (4 stamps, 6 timber); **Great lamp** (3 keepsakes, 10 glass, 6 cold iron); **Rails** → 20 (10 rails, 5 timber); **Movers' furniture (each piece)** (1 Movers' paper, 6 timber); **Games Post** (10 timber, 2 stamps, 2 paper wings); **Gem window** (2 gems, 6 glass); **Ribbon gauge (speed)** (2 cold iron, 2 paper wings); **Tally (how many you beat)** (2 cold iron, 4 buttons).
+- *Workbench:* **Singing Tower** (1 music box, 6 cold iron, 10 lampcaps); **Clock Bench** (10 timber, 4 cogs, 4 cold iron); **Slick shot** → 10 (1 oil); **Frost shot** → 10 (1 Ice Block); **Wax shot** → 10 (2 candle wax); **Splinter shot** → 10 (3 glass); **Notice board** (4 stamps, 6 timber); **Great lamp** (3 keepsakes, 10 glass, 6 cold iron); **Rails** → 20 (10 rails, 5 timber); **Movers' furniture (each piece)** (1 Movers' paper, 6 timber); **Games Post** (10 timber, 2 stamps, 2 paper wings); **Gem window** (2 gems, 6 glass); **Ribbon gauge (speed)** (2 cold iron, 2 paper wings); **Tally (how many you beat)** (2 cold iron, 4 buttons).
 - *Clock Bench:* **Soft Collar** (3 clapper leather, 4 cold iron); **Lever, pressure plate or shutter Block** → 2 (1 cog, 1 cold iron); **Brass pin (turns a wire)** → 4 (1 brass bar); **Ticker, spring plate or trip thread** (2 cogs, 1 spring, 1 cold iron); **Pin organ or steam valve** (4 lead pipes, 2 cogs); **Pump and pipes** (6 lead pipes, 4 cogs, 1 oil); **Cart** (4 wheel parts, 6 cold iron); **Hush trap (holds what steps on it for a moment)** (3 Hush dust, 2 cogs); **Weak floor (gives way under whoever stands on it, grows back)** → 4 (1 patina, 1 cog, 1 brass bar); **Drop magnet (pulls finds to you)** (12 magnet iron, 6 cold iron); **Unmaking basin** (4 undo water, 10 stone); **Oilskin** (10 oil, 6 felt, 4 cold iron); **Spring trap** (2 springs, 1 cog).
 - *Sewing Table:* **Outfit piece** (1 odd glove, 6 felt).
 - *The stall:* **Any Outfit piece at the stall** (5 claim tickets).
@@ -358,7 +358,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 **Stage 4**
 
-- *Forge 4:* **Kitemaker lamp cage** (10 blue copper, 10 living wood); **Kitemaker coat** (10 blue copper, 10 paper wings); **Kitemaker boots** (10 blue copper, 40 riveted plates); **Clock-hand statue (you can climb it)** (10 hour metal, 4 blue copper); **An upgrade without bars (here to stage 4)** (4 hour metal, 1 ratchet steel).
+- *Forge 4:* **Kitemaker lamp cage** (10 blue copper, 10 stamps); **Kitemaker coat** (10 blue copper, 10 paper wings); **Kitemaker boots** (10 blue copper, 40 riveted plates); **Clock-hand statue (you can climb it)** (10 hour metal, 4 blue copper); **An upgrade without bars (here to stage 4)** (4 hour metal, 1 ratchet steel).
 - *Clock Bench:* **Good Catch** (3 catch teeth, 4 blue copper); **Teleport lamps (a pair)** (4 gems, 6 blue copper, 6 glass); **Great key (starts the Parade, never used up)** (8 cogs, 4 lead pipes).
 - *Workbench:* **See-through tank Blocks** → 10 (2 riveted plates, 10 stone); **Living wood furniture** (4 living wood); **Never-empty bucket (water)** (1 bucket, 8 water pearls); **Big Popper** → 2 (1 blue copper, 3 lamp oil); **Street cannon** (10 blue copper, 6 cogs, 6 riveted plates).
 - *By hand:* **Drowned watch (wakes The Little Minute)** (4 riveted plates, 2 cogs).
@@ -422,22 +422,22 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Hush glass | 2 | Hush Figure; Lights Out | Glassblower lamp cage, Tuning bell |
 | Keepsake | 2 | Sunk Streets | Great lamp |
 | Lead pipe | 2 | Downpipe | Lamp post, Boiler Suit coat, Stove and 7 more |
-| Magnet iron | 2 | Salvage Crane | Drill, Clock Bench, Steady potion and 2 more |
+| Magnet iron | 2 | Salvage Crane | Drill, Steady potion, Crackle shot and 1 more |
 | Moth thread | 2 | Moth Loft | Taut potion, Rug, curtain or flag |
 | Paper wing | 2 | Moth Lamp | Paper lantern, Lamplighter coat, Kitemaker coat and 2 more |
 | Patina | 2 | Scaler | Weak floor, Dark green dye |
 | Sea glass | 2 | Wave's Foot | Glassblower coat, Shell and sea glass lamp |
-| Shell | 2 | Wave's Foot | Miner's potion, Shell and sea glass lamp |
+| Shell | 2 | Wave's Foot | Shell and sea glass lamp |
 | Silt pearl | 2 | Silt Diver | Pearl lamp, Lamplighter lamp cage, Air potion |
 | Siltweed | 2 | Sunk Streets | Miner's potion, Air potion, Calm potion and 2 more |
-| Snipper iron | 2 | Wick Snipper | Snipper axe and hammer, Chain saw, Lamplighter boots and 3 more |
+| Snipper iron | 2 | Wick Snipper | Snipper axe and hammer, Chain saw, Lamplighter boots and 4 more |
 | Stiff hinge | 2 | Hinge Hound | Trapdoor |
 | Thread wax | 2 | Wick Snipper | Rope shot, Sewing Table, Dye and 3 more |
 | Bell bronze | 3 | Old Hush | Bell pick, Forge 3, A weapon or piece upgraded to stage 3 and 1 more |
 | Claim ticket | 3 | Night of Lost Things | Any Outfit piece at the stall |
 | Clapper leather | 3 | Old Hush | Soft Collar |
-| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 10 more |
-| Cold iron ore | 3 | Frost Yard, hard ground; Frost Porter | Cold iron |
+| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Clock Bench and 11 more |
+| Cold iron ore | 3 | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porter | Cold iron |
 | Frost mint | 3 | Frost Yard | Bite potion, Heat potion, Mint ice |
 | Gem | 3 | Glass Cave | House of Candles, Teleport lamps, Gem window |
 | Ice Block | 3 | Frost Porter; Frost Yard | Mint ice, Frost shot |
@@ -450,13 +450,13 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Saltwort | 3 | Salt Flats | Steady potion, Root pie |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
 | Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap |
-| Stamp | 3 | Lost Postman | Notice board, Games Post |
+| Stamp | 3 | Lost Postman | Kitemaker lamp cage, Notice board, Games Post |
 | Undo water | 3 | Hanging Rain | Unmaking basin |
 | Wheel part | 3 | Wheelhouse | Drill, Cart |
 | Blue copper ore | 4 | Wheelhouse and Cisterns, hard ground | Blue copper |
 | Catch tooth | 4 | Neverback | Good Catch |
 | Hour metal | 4 | Fallen Clock Hand; a Falling Hour | Clock-hand statue, An upgrade without bars |
-| Living wood | 4 | Angry Gardener; Wild Glasshouse | Kitemaker lamp cage, Living wood furniture |
+| Living wood | 4 | Angry Gardener; Wild Glasshouse | Living wood furniture |
 | Ratchet steel | 4 | Neverback | Forge 4, A weapon or piece upgraded to stage 4, Five Minutes of Morning and 2 more |
 | Riveted plate | 4 | Tin Snapper | Kitemaker boots, See-through tank Blocks, Street cannon and 1 more |
 | Rootfruit | 4 | Wild Glasshouse | Heat potion, Root pie, Poppy cake |
@@ -503,14 +503,16 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Great lamps | – | Yes: four Biomes | – |
 | Coins | – | Yes, with **two** great works | More |
 | Growing | Wild plants only | Glowbud, Lampcap, Siltweed | Five plants |
-| Food and potions | – | Four dishes, five potions (Rest, Miner's, Glow, Air, Calm) | The rest |
+| Food and potions | – | Three dishes (Street toast, Fish on a stick, Cellar stew), five potions (Rest, Miner's, Glow, Air, Calm) | The rest |
 | Fishing | – | Yes, in the Cisterns (water only) | Other liquids, pets |
 | Buckets and pumps | – | – | The next step, as the liquids sheet says |
 | Sick ground | – | One kind | The other |
-| Special shots | Rope | + Chime, Water, Frost, Splinter, Popper | Slick, Wax, Crackle, Shot Box |
-| Lasting effects | Only Burning (Pocket Candle) | Wet, Cold, Stuck, Open | Slipping, Faint |
+| Special shots | Rope | + Chime, Water, Wax, Splinter, Popper | Frost (needs the Frost Yard), Slick, Crackle, Shot Box |
+| Lasting effects | Only Burning (Pocket Candle) | Wet, Stuck, Open | Cold, Slipping, Faint |
 | Machines | – | None, as the events sheet says | All |
 | Beating many of one Mob | Count from the first day | Signs and the visitor, without tasks | Tasks |
+
+**It needs only four Biomes:** Lamp Streets, Sunk Streets, Wheelhouse and Cisterns, with the Hush and a few small Biomes. Checked with `tools/recipe_check.py`: every metal, forge step, station, Armour piece and weapon recipe of stages 1 to 4 works there. It needs the Glass Cave (gems) for the House of Candles and the Sunk Ballroom (music box) for the Singing Tower. What waits for a later place is small: the Steady, Bite and Heat potions, Salt fish, Mint ice, Root pie, Frost shots, rails, the drop magnet, the Clock-hand statue, an upgrade without bars, one lamp and some furniture.
 
 **If it is too much, cut in this order:** cooking (dishes drop from chests instead), then brewing (Crumb sells potions), then the second great work. **Keep fishing:** it is cheap, it uses the thread, and it is the way out of bad luck.
 
@@ -527,7 +529,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 - **Decided by the Producer** ([decision 22](../decisions.md)): boss pieces stay out of the bundle that falls ([modes](modes-and-together.md), section 2), as gear and Quest things do: a player who lost ten bell bronze could not grow the forge.
 - **Level Designer** (now in the World sheet):
-  - Ores: blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (two old names in the World sheet both meant this one).
+  - Ores: cold iron in the hard ground at the bottom of the Under-streets, below the Sunk Streets, and more of it in the Frost Yard. **Until the Frost Yard is built, all 350 bars of a Small World lie under the Sunk Streets;** afterwards about a third. Blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (two old names in the World sheet both meant this one).
   - Bed springs in old beds and flat stones in dry stream beds, so that the first World has them without water.
   - Spare wicks need a quota: I suggest two in a Small World, one of them in the Dark Square.
   - Hour metal is one thing now, from the Fallen Clock Hand and from the Falling Hour.
