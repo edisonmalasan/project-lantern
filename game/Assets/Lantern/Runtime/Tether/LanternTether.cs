@@ -63,7 +63,7 @@ namespace Lantern
                 if (IsOwner)
                     return IsAttached ? target : null;
 
-                return link.Value.Find();
+                return link.Value.Find(NetworkManager);
             }
         }
 
@@ -246,12 +246,12 @@ namespace Lantern
             float widest = pointed ? settings.aimHelpDegrees : settings.looseAimDegrees;
 
             Vector2 from = movement.Position;
-            int solid = LayerMask.GetMask(SolidLayer);
+            int solid = movement.SolidMask;
             TetherTarget best = null;
             float bestScore = float.MaxValue;
             foreach (TetherTarget candidate in TetherTarget.All)
             {
-                if (!Usable(candidate) || candidate.transform.IsChildOf(transform))
+                if (!Usable(candidate) || !candidate.IsFor(NetworkManager) || candidate.transform.IsChildOf(transform))
                     continue;
                 // Tests run the Host and a Guest in one process, where each sees the other's copies too.
                 if (candidate.Owner != null && candidate.Owner.NetworkManager != NetworkManager)
@@ -521,6 +521,6 @@ namespace Lantern
         public TetherLink AfterDetach(uint id) => id < Id ? this : new TetherLink { Id = id };
 
         /// <summary>The target on this screen, or none.</summary>
-        public TetherTarget Find() => Attached ? TetherTarget.Find(Networked, Owner, Number) : null;
+        public TetherTarget Find(FishNet.Managing.NetworkManager side = null) => Attached ? TetherTarget.Find(Networked, Owner, Number, side) : null;
     }
 }

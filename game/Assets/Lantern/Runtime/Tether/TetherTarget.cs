@@ -42,6 +42,9 @@ namespace Lantern
         /// <summary>False while nothing may attach, and anything attached lets go.</summary>
         public virtual bool CanTether => isActiveAndEnabled;
 
+        /// <summary>TRIAL: which side of a test this belongs to.</summary>
+        public virtual bool IsFor(FishNet.Managing.NetworkManager side) => true;
+
         /// <summary>True while this PC's player would attach to it by pressing the Tether button.</summary>
         public bool IsHighlighted { get; private set; }
 
@@ -73,7 +76,7 @@ namespace Lantern
         /// target is part of a networked object: once that is gone, a room hook with the same number
         /// is not a match.
         /// </summary>
-        public static TetherTarget Find(bool networked, NetworkObject owner, int number)
+        public static TetherTarget Find(bool networked, NetworkObject owner, int number, FishNet.Managing.NetworkManager side = null)
         {
             if (networked && owner == null)
                 return null;
@@ -82,7 +85,7 @@ namespace Lantern
             IReadOnlyList<TetherTarget> candidates =
                 owner != null ? owner.GetComponentsInChildren<TetherTarget>() : All;
             foreach (TetherTarget target in candidates)
-                if (target.number == number && target.CanTether && target.Owner == owner)
+                if (target.number == number && target.CanTether && target.Owner == owner && (side == null || target.IsFor(side)))
                     return target;
             return null;
         }

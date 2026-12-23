@@ -22,10 +22,16 @@ namespace Lantern
 
         [SerializeField] private MovementSettings settings;
 
-        private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
+        private readonly RaycastHit2D[] hits = new RaycastHit2D[32];
         private Rigidbody2D body;
         private BoxCollider2D box;
         private ContactFilter2D solid;
+
+        /// <summary>TRIAL (#26): what is solid for this player.</summary>
+        public LayerMask SolidMask { get => solid.layerMask; set => solid.SetLayerMask(value); }
+        /// <summary>TRIAL (#26): walks up slopes and over single steps.</summary>
+        public bool WalksSlopes { get; set; }
+        private const float StepUp = 1.02f;
 
         private IMovementControl control;
         private Vector2 velocity, pushed;
@@ -369,7 +375,31 @@ namespace Lantern
                 float wanted = Mathf.Abs(change.x);
                 float free = Clearance(position, direction, wanted);
                 position += direction * free;
-                if (free < wanted)
+                bool walking = WalksSlopes && IsGrounded && control == null && change.y <= 0f;
+                if (free < wanted && walking)
+                {
+                    // First as little as a slope needs, then a whole step.
+                    foreach (float rise in new[] { wanted + 0.05f, StepUp })
+                    {
+                        float up = Clearance(position, Vector2.up, rise);
+                        Vector2 raised = position + Vector2.up * up;
+                        float further = Clearance(raised, direction, wanted - free);
+                        if (further <= 0.001f)
+                            continue;
+                        raised += direction * further;
+                        position = raised + Vector2.down * Clearance(raised, Vector2.down, up);
+                        free += further;
+                        break;
+                    }
+                }
+                else if (walking)
+                {
+                    // Down a slope without leaving it. On flat ground there is nothing to find.
+                    float down = Clearance(position, Vector2.down, wanted + 0.05f);
+                    if (down < wanted + 0.05f)
+                        position += Vector2.down * down;
+                }
+                if (free < wanted - (WalksSlopes ? 0.001f : 0f))
                     velocity.x = 0f;
             }
 
