@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -117,8 +118,9 @@ namespace Lantern.Tests
         /// <summary>Where a Lantern Spirit is, measured like the attacks: from the middle of the floor.</summary>
         protected Vector2 InRoom(LanternVitals spirit) => spirit.transform.position - arena.transform.position;
 
+        /// <summary>A drawn part of the Bell, by its name.</summary>
         protected static SpriteRenderer Part(BellBoss boss, string name) =>
-            boss.transform.Find(name).GetComponent<SpriteRenderer>();
+            boss.GetComponentsInChildren<SpriteRenderer>(true).First(part => part.name == name);
 
         /// <summary>Presses dash towards one side, without running there afterwards.</summary>
         protected static void DashTowards(ScriptedInput input, float side)

@@ -1,0 +1,57 @@
+// Stand-ins for the parts of the game that the drawing classes read. A scene sets their values by hand.
+// The real ones need Unity's physics and FishNet's network.
+using System;
+using UnityEngine;
+
+namespace FishNet.Object { public class NetworkObject : MonoBehaviour { public bool IsOwner; } }
+
+namespace Lantern
+{
+    using FishNet.Object;
+
+    public enum BellPhase { Waiting, Fighting, Breaking, Defeated }
+
+    public enum SwingDirection { Left, Right, Up, Down }
+
+    public sealed class BellBoss : MonoBehaviour
+    {
+        public event Action Defeated;
+        public bool IsSpawned = true, IsClapperBroken, IsWeakPointOpen, CanPullWeakPoint;
+        public BellPhase Phase = BellPhase.Fighting;
+        public int Health = 80, FullHealth = 80;
+        public BellPattern Pattern;
+        public float PatternTime;
+        public NetworkObject Snared;
+        public Damageable Snare;
+        public Transform MarkedForSnare;
+        public void Beat() => Defeated?.Invoke();
+    }
+
+    public class TetherTarget : MonoBehaviour { public SpriteRenderer glow; }
+    public sealed class Damageable : MonoBehaviour { public int Health = 3; }
+    public sealed class LanternVitals : MonoBehaviour { public int Health = 5; public bool ShowsHealing; }
+    public sealed class LanternTether : MonoBehaviour { public TetherTarget Shown; }
+    public sealed class LanternGhost : MonoBehaviour { public float ReviveProgress; }
+    public sealed class GhostView : MonoBehaviour { public bool ShowsGhost; }
+
+    public sealed class LanternBlade : MonoBehaviour
+    {
+        public event Action<SwingDirection> Swung;
+        public void Swing(SwingDirection way) => Swung?.Invoke(way);
+    }
+
+    public sealed class MovementNumbers { public float dashSpeed = 22, cameraCutDistance = 5; }
+
+    public sealed class LanternMovement : MonoBehaviour
+    {
+        public Vector2 Velocity;
+        public bool IsGrounded = true, IsDashing;
+        public float Facing = 1;
+        public readonly MovementNumbers Settings = new();
+    }
+
+    public static class BossArena { public const float RailHeight = 12f; }
+    public static class PauseMenu { public static bool IsCovering => false; }
+    public static class WinSound { public static AudioClip Clip => null; }
+    public static class UiText { public const string HitTheClapper = "", BellSilenced = ""; }
+}

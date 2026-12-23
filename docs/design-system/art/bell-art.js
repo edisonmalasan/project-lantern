@@ -31,8 +31,8 @@
     return g(inside + line('M9 -24C17 -38 38 -48 62 -47C70 -47 75 -51 78 -58', C.ink, 3) + line('M8 -31C17 -46 40 -55 64 -53', '#e8cf9c', 0.9, 'opacity=".5"'), side < 0 ? 'scale(-1 1)' : '');
   }
 
-  // Options: attack ('slam' 'sweep' 'toll' 'snare'), grown (0 to 1), awake, broken, open, defeated, direction, x, y, scale, turn.
-  function bell(o) {
+  // Everything the Bell is drawn from, each piece by itself: the game puts the same pieces together (sheets.js, BellLook.cs).
+  function pieces(o) {
     o = o || {};
     const grown = o.attack ? o.grown ?? 1 : 0, hue = ATTACK[o.attack];
     const cold = o.broken || o.defeated;
@@ -69,10 +69,11 @@
 
     const lipShape = side => p('M0 2C40 6 80 4 118 -5C120 6 124 14 128 21C84 32 40 33 0 31Z', `url(#${metal})`, `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round" transform="scale(${side} 1)"`);
     const lipY = 130;
+    const wholeLip = p('M-118 -5C-60 7 60 7 118 -5C120 6 124 14 128 21C70 34 -70 34 -128 21C-124 14 -120 6 -118 -5Z', `url(#${metal})`, `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"`) +
+        line('M-114 3C-60 14 -10 15 30 13', rim, 1.4, 'opacity=".85"') + line('M-120 14C-60 26 60 26 120 14', C.ink, 1.4, 'opacity=".8"');
     const lips = o.broken
       ? g(lipShape(-1), `translate(${o.open ? -16 : -6} ${lipY}) rotate(${o.open ? 15 : 7})`) + g(lipShape(1), `translate(${o.open ? 16 : 6} ${lipY}) rotate(${o.open ? -15 : -7})`)
-      : g(p('M-118 -5C-60 7 60 7 118 -5C120 6 124 14 128 21C70 34 -70 34 -128 21C-124 14 -120 6 -118 -5Z', `url(#${metal})`, `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"`) +
-        line('M-114 3C-60 14 -10 15 30 13', rim, 1.4, 'opacity=".85"') + line('M-120 14C-60 26 60 26 120 14', C.ink, 1.4, 'opacity=".8"'), `translate(0 ${lipY}) scale(${n(flare)} 1)`);
+      : g(wholeLip, `translate(0 ${lipY}) scale(${n(flare)} 1)`);
     const teeth = o.attack === 'slam'
       ? [-2, -1, 0, 1, 2].map(i => p(`M${i * 46 * flare - 17} 156L${n(i * 48 * flare)} ${n(156 + 46 * grown)}L${n(i * 46 * flare + 17)} 156Z`, C.slam, `stroke="${C.ink}" stroke-width="3.5" stroke-linejoin="round"`)).join('') : '';
     // A Sweep grows a clock hand out of the side it will swing towards.
@@ -97,23 +98,54 @@
     const crown = p('M-66 -160C-62 -172 -34 -178 0 -178C34 -178 62 -172 66 -160C40 -152 -40 -152 -66 -160Z', C.ink) + line('M-58 -165C-36 -173 6 -174.6 34 -172', C.edge, 1.2, 'opacity=".8"') + arm + g(arm, 'scale(-1 1)') +
       p('M-7 -176C-4 -186 -10 -192 -8 -200C-6 -206 6 -206 8 -200C10 -192 4 -186 7 -176Z', C.ink) + `<circle cx="0" cy="-216" r="10" fill="none" stroke="${C.ink}" stroke-width="6"/>` + line('M-10 -221C-8 -226 -4 -228 0 -228', C.edge, 1, 'opacity=".8"');
 
-    const art = (o.halo === false ? '' : hue ? glow(0, 0, 330, hue, 0.3 * grown) : '') + fin + (o.broken || o.clapper === false ? '' : clapper({ swing: o.swing })) + teeth + crown +
-      metalDef + shadeDef + `<clipPath id="${clip}"><path d="${BODY}"/></clipPath>` +
-      p(BODY, `url(#${metal})`) + g(patina + bands + flutes + p(BODY, `url(#${shade})`) + mask + p(BODY, `url(#${shade})`, 'opacity=".5"'), '', `clip-path="url(#${clip})"`) +
-      eye(1, eyesKind, eyeColour, false) + eye(-1, eyesKind, eyeColour, o.broken && eyesKind !== 'closed') +
-      g(wound, '', `clip-path="url(#${clip})"`) + (hue ? p(BODY, 'none', `stroke="${hue}" stroke-width="${n(24 * grown)}" stroke-linejoin="round" opacity=".22"`) + p(BODY, 'none', `stroke="${hue}" stroke-width="${n(8 * grown)}" stroke-linejoin="round"`) : '') + p(BODY, 'none', `stroke="${C.ink}" stroke-width="3.4"`) + (hue ? g(p(BODY, 'none', `stroke="${mix(hue, '#ffffff', 0.82)}" stroke-width="2.1" opacity="${n(grown)}"`), 'translate(0 2) scale(0.955 0.965)') : '') +
-      (hue ? lips.split(`stroke="${C.ink}" stroke-width="3"`).join(`stroke="${hue}" stroke-width="${n(3 + 5 * grown)}" paint-order="stroke"`) : '') + lips + inner +
-      (o.attack === 'snare' ? g(p('M0 -16L14 0L0 16L-14 0Z', C.snare, `stroke="${C.ink}" stroke-width="3"`), `translate(0 -118) scale(${n(0.6 + 0.6 * grown)})`) : '');
+    const clipped = `<clipPath id="${clip}"><path d="${BODY}"/></clipPath>`, line3 = p(BODY, 'none', `stroke="${C.ink}" stroke-width="3.4"`);
+    return {
+      hue, grown, eyesKind, eyeColour, fin, teeth, crown, line: line3, lips, inner, clipped, metalDef, wholeLip, lipShape,
+      body: metalDef + shadeDef + clipped + p(BODY, `url(#${metal})`) + g(patina + bands + flutes + p(BODY, `url(#${shade})`) + mask + p(BODY, `url(#${shade})`, 'opacity=".5"'), '', `clip-path="url(#${clip})"`),
+      wound: wound && g(wound, '', `clip-path="url(#${clip})"`)
+    };
+  }
+
+  // The Bell's outline in the colour of its attack, with a pale line inside it, so that it also shows without colour.
+  const outline = (hue, grown) => p(BODY, 'none', `stroke="${hue}" stroke-width="${n(24 * grown)}" stroke-linejoin="round" opacity=".22"`) + p(BODY, 'none', `stroke="${hue}" stroke-width="${n(8 * grown)}" stroke-linejoin="round"`);
+  const paleLine = (colour, share) => g(p(BODY, 'none', `stroke="${colour}" stroke-width="2.1" opacity="${n(share)}"`), 'translate(0 2) scale(0.955 0.965)');
+  const diamond = p('M0 -16L14 0L0 16L-14 0Z', C.snare, `stroke="${C.ink}" stroke-width="3"`);
+
+  // Options: attack ('slam' 'sweep' 'toll' 'snare'), grown (0 to 1), awake, broken, open, defeated, direction, x, y, scale, turn.
+  function bell(o) {
+    o = o || {};
+    const q = pieces(o), { hue, grown, lips } = q;
+    const art = (o.halo === false ? '' : hue ? glow(0, 0, 330, hue, 0.3 * grown) : '') + q.fin + (o.broken || o.clapper === false ? '' : clapper({ swing: o.swing })) + q.teeth + q.crown + q.body +
+      eye(1, q.eyesKind, q.eyeColour, false) + eye(-1, q.eyesKind, q.eyeColour, o.broken && q.eyesKind !== 'closed') +
+      q.wound + (hue ? outline(hue, grown) : '') + q.line + (hue ? paleLine(mix(hue, '#ffffff', 0.82), grown) : '') +
+      (hue ? lips.split(`stroke="${C.ink}" stroke-width="3"`).join(`stroke="${hue}" stroke-width="${n(3 + 5 * grown)}" paint-order="stroke"`) : '') + lips + q.inner +
+      (o.attack === 'snare' ? g(diamond, `translate(0 -118) scale(${n(0.6 + 0.6 * grown)})`) : '');
     const s = o.scale || 1;
     return g(art, `translate(${n(o.x || 0)} ${n(o.y || 0)}) rotate(${n(o.turn || 0)}) scale(${s})`);
   }
 
   // ---- What can hurt, and what helps. Sizes are in world units times 100. ----
 
-  // A Slam's wave: a row of flames as big as the box that hurts.
+  // A Slam's wave: three tongues of flame that lean the way it runs. The dark-edged flame covers the whole box that hurts.
   function wave(x, y, way, w, h) {
-    return glow(x, y - h / 2, w * 1.5, C.slam, 0.5) + p(`M${x - way * w * 0.72} ${y}C${x - way * w * 0.3} ${y - h * 0.24} ${x - way * w * 0.34} ${y - h * 0.8} ${x + way * w * 0.24} ${y - h}C${x + way * w * 0.1} ${y - h * 0.7} ${x + way * w * 0.46} ${y - h * 0.56} ${x + way * w * 0.5} ${y}Z`, C.slam, `stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"`) +
-      p(`M${x - way * w * 0.2} ${y}C${x} ${y - h * 0.26} ${x - way * w * 0.06} ${y - h * 0.5} ${x + way * w * 0.12} ${y - h * 0.66}C${x + way * w * 0.08} ${y - h * 0.4} ${x + way * w * 0.28} ${y - h * 0.3} ${x + way * w * 0.28} ${y}Z`, '#ffd9cf');
+    return glow(x, y - h / 2, w * 1.5, C.slam, 0.5) + g(
+      p('M-38 0C-34 -18 -36 -38 -50 -62C-38 -60 -30 -57 -22 -54C-20 -62 -14 -70 -4 -78C-4 -68 2 -60 12 -55C19 -62 30 -68 46 -70C38 -60 35 -50 36 -38C37 -24 36 -12 39 0Z', C.slam, `stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"`) +
+      p('M-25 0C-22 -20 -18 -36 -6 -56C-5 -44 2 -38 9 -34C14 -40 20 -44 29 -47C25 -34 26 -16 27 0Z', '#ffd9cf'), `translate(${n(x)} ${n(y)}) scale(${n(way * w / 60)} ${n(h / 50)})`);
+  }
+
+  // The sound that a moving Bell pushes along, drawn round it for as long as it hurts. It is never smaller than what hurts,
+  // which is 210 by 290 round 0,0. The front has the marks of a clock face, and the back trails off in tongues.
+  // `falls`: straight down, for a Slam. Otherwise to the right, for a Sweep.
+  function strike(falls) {
+    const hue = falls ? C.slam : C.sweep, pale = falls ? '#ffe3dc' : '#ffe1f3';
+    const edge = falls
+      ? 'M-136 92C-136 140 -114 168 -62 174C-20 178 20 178 62 174C114 168 136 140 136 92C139 30 133 -40 126 -100C124 -140 124 -190 114 -238C102 -200 88 -178 70 -163C58 -190 42 -226 32 -264C22 -222 12 -188 0 -167C-12 -188 -22 -222 -32 -264C-42 -226 -58 -190 -70 -163C-88 -178 -102 -200 -114 -238C-124 -190 -124 -140 -126 -100C-133 -40 -139 30 -136 92Z'
+      : 'M72 -167C108 -163 130 -130 136 -80C141 -20 141 40 136 92C132 132 120 156 98 166L-96 166C-130 166 -162 158 -198 140C-162 134 -138 126 -123 112C-150 96 -198 72 -240 44C-188 50 -146 38 -124 16C-150 -2 -192 -28 -226 -58C-182 -56 -142 -64 -121 -84C-136 -106 -154 -136 -180 -164C-132 -152 -92 -164 -60 -168Z';
+    const front = falls ? 'M-122 98C-120 134 -102 156 -58 161C-20 165 20 165 58 161C102 156 120 134 122 98' : 'M76 -154C102 -148 118 -120 123 -78C128 -20 128 40 123 90C120 124 111 143 94 152';
+    let ticks = '';
+    for (let i = -5; i <= 5; i++) { const long = i % 5 === 0 ? 20 : 12; ticks += falls ? `M${i * 19} ${n(155 - i * i * 0.5)}v${-long}` : `M${n(118 - i * i * 0.35)} ${i * 22}h${-long}`; }
+    const [id, def] = falls ? linear([[0, hue, 0.16], [1, hue, 0.62]]) : linear([[0, hue, 0.16], [1, hue, 0.62]], 0, 0, 1, 0);
+    return def + p(edge, `url(#${id})`) + line(edge, C.ink, 12, 'opacity=".75"') + line(edge, hue, 7) + line(front, pale, 4) + line(ticks, pale, 3);
   }
 
   // A Toll ring: the minute track of a clock, as thick as what hurts and open at the gap. `gap` is its middle in degrees, 0 to the right.
@@ -200,6 +232,6 @@
     return art + dot(x, y, size * 0.2, C.white);
   }
 
-  root.BellArt = { bell, clapper, wave, ring, snare, warnSlam, warnSweep, mark, thread, blade, slash, spark, ATTACK, mix };
+  root.BellArt = { bell, pieces, eye, outline, paleLine, diamond, BODY, clapper, wave, strike, ring, snare, warnSlam, warnSweep, mark, thread, blade, slash, spark, ATTACK, mix };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BellArt;
 })(typeof window !== 'undefined' ? window : globalThis);

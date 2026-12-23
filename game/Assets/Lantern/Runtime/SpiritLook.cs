@@ -28,8 +28,8 @@ namespace Lantern
 
             // The plain shape is see-through under the figure. It keeps its colour, which tells the two apart in code.
             Color colour = isHosts ? hostColour : GuestColour;
-            body.color = new Color(colour.r, colour.g, colour.b, 0f);
-            figure.Show(isHosts ? HostFigure : GuestFigure);
+            bool drawn = figure.Show(isHosts ? HostFigure : GuestFigure);
+            body.color = new Color(colour.r, colour.g, colour.b, drawn ? 0f : 1f);
             marker.enabled = isOwn;
         }
 
