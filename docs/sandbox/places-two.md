@@ -74,3 +74,60 @@ Not reserved, because they stand where the player or the sickness is.
 - **Towers.** The default rectangles are kept empty by the maker and hold mist. If somebody has built there, or a Base is within 100, the Host takes another free 64 × 44 in the same quarter of the High Spray; if there is none, the tower waits and says why. **Chime rope:** hooks every 5 Blocks from the tower down to 6 above the ground, so no wings are needed.
 - **The porter** walks from the ramp to the far edge, about 1,650 Blocks. As the boss sheet says, he stands still while nobody is near (150 Blocks), so he costs the Host nothing then.
 - **Hurry places** (Fairground, Ballroom): the Hurry's patches at the Turning Point start **in these two rectangles first**, unless a Base is within 60; then the boss can be woken there without the sickness.
+
+## 2. The missing Biomes
+
+Already answered elsewhere: counting Blocks, towns, remembrance, Biomes that players make, and spreading ([living World](living-world.md), sections 1 to 3).
+
+### The two halves
+
+The table of section 1 sets the last mirrored rules: the **Locked Library stands on the Frost Yard's side**, and the **Salt Flats and Hanging Rain on the Wild Glasshouse's side**.
+
+### Salt Galleries (step 6)
+
+The Salt Flats go down: under them, in the Under-streets, halls the salt carriers cut.
+
+| | |
+|---|---|
+| **Counts as** | Salt Flats, by the same 220 salt Blocks |
+| **You see** | White halls, salt pillars, rails, hanging sacks |
+| **Its rule** | Cut a pillar and its roof of salt falls, with the dust warning. A thread on salt leaves a crumb trail that shows the way you came |
+| **Only here** | Rock salt (preserving), old cart parts; its own chest (section 6) |
+
+### Lampcap Green (step 3)
+
+A city park where the lampcaps got out, on the surface between the Lamp Streets and the Salt Flats, 120 wide. It is the **Lampcap ground** Biome that the counting already has (90 lampcap soil). Caps as tall as a house bounce you; in the Spray they let go spores that glow and do no harm. Lampcaps farm here or in any made patch.
+
+### Sick Salt Flats and Frost Yard (with each sickness)
+
+**Salt crust, ice, frost stone, root soil and shell sand can turn,** besides stone, timber and brass. So every surface Biome can fall sick, and 150 sick Spots mix them as before. One sick look for an old Mob and one find each; the Game Designer sets them.
+
+| Mix | What changes |
+|---|---|
+| Hush on ice | You no longer slide: everything holds still, also your speed |
+| Crumble on ice | A sheet cracks 1.5 s after you stand on it, and water below shows |
+| Hurry on ice | You slide faster |
+| Hush on salt | Falling salt hangs in the air for 3 s before it drops |
+| Crumble on salt | Salt falls without being undercut, after the usual dust |
+| Hurry on salt | Salt heaps bounce you |
+
+### Four more small Biomes
+
+With the fifteen we have, these give one of our own for each of the fourteen on the list.
+
+| Theirs, by job | Ours | Where, in a Small World | Its rule | Step |
+|---|---|---|---|---|
+| Sky islands | Drifting Roofs | High Spray, 3 to 5 | as before | 7 |
+| Hollow trees | **Old Plane** (new): a street tree as high as a tower, with rooms inside | Lamp Streets, 2 | Branches are platforms; its wood does not spread sickness | 3 |
+| Buried monument | **Buried Pavilion** (new): a bandstand under the salt | Salt Galleries, 1 | Stepped roof; a lever in its middle lets the salt run out and uncovers the door | 6 |
+| Desert pool | **Courtyard Fountain** (new): a walled yard with washing lines | Salt Flats, 2 | The only fresh water there; lines are hooks | 6 |
+| Hives | Candle Works | Under-streets | as before | 5 |
+| Marble halls | Sunk Ballroom | Under-streets | as before | 3 |
+| Granite halls | Bank Vault | Deep Halls | as before | 5 |
+| Spider nests | Moth Loft | Under-streets | as before | 5 |
+| Glowing moss | **Dial Paint Caves** (new): spilled clock paint that shines | Deep Halls, 3 | They give light without lamps; touch it and you glow for 30 s, which some Mobs follow | 5 |
+| Sword shrines | Stopped Shrine | any depth | as before | 3 |
+| Cabins | Lamplighter's Room | cellars | as before | 1 |
+| Meteorites | Fallen Clock Hand | surface | as before | 5 |
+| Temple | Star Machine | Deep Halls | as before | 8 |
+| The odd shimmer | Hanging Rain | Glasshouse half | as before | 3 |
