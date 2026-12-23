@@ -23,7 +23,7 @@ Set by the user on 2026-12-23, 23:48:
 | # | Must be true | Now |
 |---|---|---|
 | 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | In work |
-| 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets |
+| 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets, and its rules are being written and tested without Unity (#58, #41) |
 | 3 | Every ticket was reviewed by a role that did not write it, against the spec and our standards | Every ticket |
 | 4 | QA passed every step in the running game: 0 serious faults | Waits for Unity |
 | 5 | One zip of the finished game starts and can be played alone and by a Host with Guests | Waits for 2 |
@@ -43,7 +43,7 @@ While Unity cannot run, the team writes rules that can be checked without it, te
 The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running. Any **one** of these is enough:
 
 1. **This PC, repaired:** its memory tested or replaced ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash.
-2. **Unity's own cloud, Build Automation:** it runs the tests and makes the Windows build on Unity's machines. The price list seems to give about 200 free Windows minutes a month, enough for two or three full runs. The user has to agree, because our code goes to Unity, and has to sign in. Not known until we look: whether a free account gets those minutes without a payment card, whether Git LFS works, and whether there is a time limit.
+2. **Unity's own cloud, Build Automation:** it runs the tests and makes the Windows build on Unity's machines. The price list seems to give about 200 free Windows minutes a month, enough for two or three full runs. **The user has agreed to it if it is free.** Checked on 2026-12-24: Unity answers that the free share is used up, although we never used it. Most likely the free plan must first be switched on for the account, which only the user can do (cloud.unity.com, Build Automation). If it asks for a card: stop. The steps after that are in [#15](https://github.com/edisonmalasan/project-lantern/issues/15).
 3. **Another Windows PC,** borrowed. Unity may run on only one PC at a time for each person.
 
 **Not used:** GitHub's machines with the free Unity licence. Unity's manual does not support activating it that way, and Unity's own workflow file asks for a paid serial number.
