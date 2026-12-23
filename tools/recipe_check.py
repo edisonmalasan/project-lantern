@@ -5,8 +5,8 @@
 
 It finds: an unknown or misspelled thing, a recipe that needs something before it can be had, a metal that can be
 reached without beating its boss, something that is missing in a World with the Hush or in one with the Crumble,
-a first World that cannot make its own list, a boss or World Event whose key item can run out for good,
-and a material without a use.
+a first World that cannot make its own list, a thing of the smallest version whose material is only built later,
+a boss or World Event whose key item can run out for good, and a material without a use.
 
 Exit code 0: no problem. 1: at least one, each on a line of its own.
 It cannot show that amounts, times or prices feel right. That needs play.
@@ -16,6 +16,8 @@ How recipes.json is built:
   recipes        "needs" gives amounts. "Hush glass or Green bronze" means either will do. "at" is a station, which is
                  itself a recipe, or one of "always_there". "only_in" marks things for fun in one kind of World.
   metals         the metal of each stage, and the boss piece that opens it.
+  smallest_version  the last stage and the last building step (docs/sandbox/roadmap.md) of the smallest version.
+                 "step" at a material is the step that brings it. "waits" at a recipe names what it waits for.
   sick_ground    the materials that only one of the two kinds of World has. A World never has both.
   wakes          every boss and World Event: what a player must hand over the first time, and every time after a win.
                  A sentence instead of a list means that nothing is handed over.
@@ -41,13 +43,15 @@ def choices(need):
     return need.split(" or ")
 
 
-def reachable(data, stage, without=(), only_first_world=False):
+def reachable(data, stage, without=(), only_first_world=False, step=None):
     """Everything a player can hold by the end of this stage, starting with bare hands and the first pick."""
     have, pick, grew = set(), 1, True
     while grew:
         before = len(have)
         for name, material in data["materials"].items():
             if only_first_world and not material.get("first_world"):
+                continue
+            if step is not None and material["step"] > step:
                 continue
             if material["stage"] <= stage and material["pick"] <= pick and name not in without:
                 have.add(name)
@@ -75,7 +79,7 @@ def is_count(value, lowest):
 
 def shape_problems(data):
     """A forgotten part of a line. Without this the other checks would stop with an error."""
-    lines = [(name, material, ("stage", "from", "where", "pick")) for name, material in data["materials"].items()]
+    lines = [(name, material, ("stage", "step", "from", "where", "pick")) for name, material in data["materials"].items()]
     lines += [(wake.get("what", str(wake)), wake, ("what", "stage", "first", "again")) for wake in data["wakes"]]
     lines += [(recipe.get("make", str(recipe)), recipe, ("make", "count", "at", "stage", "needs")) for recipe in data["recipes"]]
     return [f"left out: {name} has no \"{key}\"" for name, line, keys in lines for key in keys if key not in line]
@@ -115,6 +119,8 @@ def spelling_problems(data):
             found.append(f"unknown source: {name} comes from '{material['from']}'")
         if material["stage"] not in STAGES or not is_count(material["pick"], 0):
             found.append(f"wrong number: stage or pick of {name}")
+        if material["step"] not in STAGES:
+            found.append(f"wrong number: step of {name}")
     seen = set()
     for recipe in data["recipes"]:
         name = recipe["make"]
@@ -207,6 +213,19 @@ def first_world_problems(data):
             for recipe in data["recipes"] if recipe.get("first_world") and recipe["make"] not in have]
 
 
+def smallest_version_problems(data):
+    """All of its stages must be makeable with the places built by then, or say what they wait for."""
+    small = data["smallest_version"]
+    have = reachable(data, small["stage"], step=small["step"])
+    found = []
+    for recipe in data["recipes"]:
+        if recipe["make"] in have and "waits" in recipe:
+            found.append(f"waits for nothing: {recipe['make']} can already be made in the smallest version")
+        if recipe["stage"] <= small["stage"] and recipe["make"] not in have and "waits" not in recipe:
+            found.append(f"smallest version: {recipe['make']} lacks {', '.join(missing(data, recipe, have))}")
+    return found
+
+
 def use_problems(data):
     used = {name for recipe in data["recipes"] for need in recipe["needs"] for name in choices(need)}
     used |= {name for wake in data["wakes"] for when in ("first", "again") for name in handed_over(wake, when)}
@@ -215,7 +234,8 @@ def use_problems(data):
 
 def problems(data):
     # The other checks would stumble over a name that does not exist.
-    checks = (order_problems, ground_problems, lock_problems, wake_problems, first_world_problems, use_problems)
+    checks = (order_problems, ground_problems, lock_problems, wake_problems, first_world_problems,
+              smallest_version_problems, use_problems)
     return shape_problems(data) or spelling_problems(data) or [line for check in checks for line in check(data)]
 
 

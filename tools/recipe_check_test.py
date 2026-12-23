@@ -41,7 +41,7 @@ def set_material(name, **parts):
 
 def bell_bronze_from_a_mob(data):
     """What the Crumble's Mobs did at first: Old Hush could be skipped."""
-    data["materials"]["Loose bronze"] = {"stage": 2, "from": "mob", "where": "Scaler", "pick": 0}
+    data["materials"]["Loose bronze"] = {"stage": 2, "step": 6, "from": "mob", "where": "Scaler", "pick": 0}
     data["recipes"].append({"make": "Melted bronze", "count": 1, "at": "Forge 2", "stage": 2, "needs": {"Loose bronze": 1}})
     recipe(data, "Forge 3")["needs"] = {"Bell bronze or Melted bronze": 10, "Brass bar": 10}
 
@@ -67,6 +67,9 @@ BREAKS = [
     ("a forge step without its boss", "no lock: Dawn metal", set_need("Forge 8", {"Clock silver": 10})),
     ("a boss piece asked for too early", "locked too early: Brass bar already needs Bell bronze", set_need("Brass bar", {"Brass ore": 2, "Bell bronze": 1})),
     ("a first World without lamp oil", "first World: Lamp lacks Lamp oil", lambda data: data["materials"]["Lamp oil"].pop("first_world")),
+    ("cold iron only in a place built later", "smallest version: Cold iron lacks Cold iron ore", set_material("Cold iron ore", step=6)),
+    ("a thing that waits for nothing", "waits for nothing: Clock Bench", set_recipe("Clock Bench", waits="Frost Yard")),
+    ("a building step that does not exist", "wrong number: step of Felt", set_material("Felt", step=9)),
     ("a boss nobody can wake", "no way to wake: Overdue, which gives Index card", no_way_to_wake),
     ("a waking thing that does not exist", "unknown: Brass Contrary needs Kyte", set_wake("Brass Contrary", first={"Kyte": 1})),
     ("a boss woken with its own piece", "cannot be woken: Neverback needs Ratchet steel", set_wake("Neverback", first={"Ratchet steel": 1})),
