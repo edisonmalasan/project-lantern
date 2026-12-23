@@ -154,7 +154,7 @@ Also ask: *"Are you colour-blind?"* If somebody is, ask which attacks they mixed
 | Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
 | Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Yes, stop it.** Otherwise players can skip parts of later rooms |
 | Do you like the boss line in [plan-bosses.md](plan-bosses.md)? Six main bosses of different kinds, and two optional ones | **Yes**, and build Neverback, the wall-runner, second |
-| Do you like your biomes as [Districts](plan-biomes.md)? Six places inside the three areas, each with its own look, sound and one rule for moving. A draft on paper | **Decide later:** the Game Designer and the Writer have not checked it yet. It is not part of this build |
+| Do you like your biomes as [Districts](plan-biomes.md)? Six places inside the three areas, each with its own look, sound and one rule for moving. A draft on paper | **Decide later:** the Game Designer has checked that it fits the bosses, the Writer has not checked the names yet. It is not part of this build |
 
 **Changes to `design.md`** (section 5 of the [team plan](team-plan.md)). The team recommends yes to each:
 
