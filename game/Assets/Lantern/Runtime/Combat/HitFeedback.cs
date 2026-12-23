@@ -4,41 +4,31 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// What the attacker alone notices on a hit: a sound, and the pictures of the attacker and the thing hit
+    /// What the attacker alone notices on a hit: a sound (GameSound plays it), and the pictures of the attacker and the thing hit
     /// holding still for a moment on this screen. Only still copies of the pictures are shown meanwhile; game
     /// time, physics, input and the network carry on, so nothing else and no other player is slowed.
     /// </summary>
     public sealed class HitFeedback : MonoBehaviour
     {
-        private const int SampleRate = 44100;
-
         // How long the grey spark of a clink is seen.
         private const float SparkSeconds = 0.12f;
 
-        private static AudioClip sound, clinkSound;
         private static Sprite square;
 
         private readonly List<(SpriteRenderer real, SpriteRenderer still)> held = new();
-        private AudioSource speaker;
         private double pausedUntil;
 
         public bool IsPaused => held.Count > 0;
 
         public int SoundsPlayed { get; private set; }
 
+        /// <summary>GameSound plays a clink each time this goes up.</summary>
         public int ClinksPlayed { get; private set; }
-
-        /// <summary>A short, falling thud with some crackle, made here so no sound file is needed.</summary>
-        public static AudioClip Sound => sound != null ? sound : sound = MakeSound(CombatSettings.Current);
-
-        /// <summary>A short, high ring of metal, unlike the thud of a hit.</summary>
-        public static AudioClip ClinkSound => clinkSound != null ? clinkSound : clinkSound = MakeClink();
 
         // Entering Play mode does not reset static fields.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ForgetLastRun()
         {
-            sound = clinkSound = null;
             square = null;
         }
 
@@ -46,7 +36,6 @@ namespace Lantern
         {
             CombatSettings settings = CombatSettings.Current;
 
-            Speaker.PlayOneShot(Sound, settings.hitSoundVolume);
             SoundsPlayed++;
 
             // The real clock, not Time.unscaledTime, which lags behind during a physics step on a slow frame.
@@ -59,7 +48,6 @@ namespace Lantern
         /// <summary>The swing met something shielded: a clink and a grey spark there, and nothing holds still.</summary>
         public void Clink(Vector2 where)
         {
-            Speaker.PlayOneShot(ClinkSound, CombatSettings.Current.hitSoundVolume * 0.6f);
             ClinksPlayed++;
 
             var spark = new GameObject("ClinkSpark");
@@ -81,8 +69,6 @@ namespace Lantern
             }
             Destroy(spark, SparkSeconds);
         }
-
-        private AudioSource Speaker => speaker != null ? speaker : speaker = gameObject.AddComponent<AudioSource>();
 
         /// <summary>Shows a still copy of each picture in place of the real one.</summary>
         private void Hold(GameObject thing)
@@ -128,41 +114,6 @@ namespace Lantern
                     Destroy(still.gameObject);
             }
             held.Clear();
-        }
-
-        private static AudioClip MakeClink()
-        {
-            var samples = new float[Mathf.CeilToInt(SampleRate * 0.09f)];
-            for (int i = 0; i < samples.Length; i++)
-            {
-                float done = (float)i / samples.Length;
-                float time = (float)i / SampleRate;
-                float ring = 0.6f * Mathf.Sin(2f * Mathf.PI * 1900f * time) + 0.4f * Mathf.Sin(2f * Mathf.PI * 3100f * time);
-                // Struck at once, and gone quickly.
-                samples[i] = ring * Mathf.Min(1f, done * 40f) * (1f - done) * (1f - done) * (1f - done);
-            }
-
-            AudioClip clip = AudioClip.Create("Clink", samples.Length, 1, SampleRate, false);
-            clip.SetData(samples, 0);
-            return clip;
-        }
-
-        private static AudioClip MakeSound(CombatSettings settings)
-        {
-            var samples = new float[Mathf.CeilToInt(SampleRate * settings.hitSoundSeconds)];
-            var noise = new System.Random(1);
-            float phase = 0f;
-            for (int i = 0; i < samples.Length; i++)
-            {
-                float done = (float)i / samples.Length;
-                phase += 2f * Mathf.PI * settings.hitSoundPitch * (1f - 0.6f * done) / SampleRate;
-                float crackle = (float)(noise.NextDouble() * 2.0 - 1.0);
-                samples[i] = (0.7f * Mathf.Sin(phase) + 0.3f * crackle) * (1f - done) * (1f - done);
-            }
-
-            AudioClip clip = AudioClip.Create("Hit", samples.Length, 1, SampleRate, false);
-            clip.SetData(samples, 0);
-            return clip;
         }
     }
 }
