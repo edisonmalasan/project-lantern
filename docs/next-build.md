@@ -6,8 +6,8 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 
 > **Still arriving.** The Producer says when each is merged. Then add its tests to part 1 and its checks to part 2.
 >
-> - [ ] **Artist:** new colours for Wick's lamp, pictures for the health display, the room, sparks and thread
-> - [x] **Artist:** the drawn Bell and its attacks, merged
+> - [ ] **Artist:** the room, sparks and thread
+> - [x] **Artist:** the drawn Bell and its attacks, the pictures of the displays and Wick's new lamp colours, merged
 > - [x] **UI/UX:** merged
 > - [x] **Sound:** finished
 
@@ -138,6 +138,10 @@ Then try leaving. After each step there must be one piece of music, one Bell and
 
 1. In the joined window: Escape > **Leave**, then **Join** again.
 2. In the first window: Escape > **Leave**, then **Play** again.
+
+**Later, with your friends.** At the [playtest](playtest.md), say nothing about the beads of Light beforehand. Afterwards ask: *"What do the larger beads mean?"* Good if they say that a heal is ready.
+
+Also ask: *"Are you colour-blind?"* If somebody is, ask which attacks they mixed up and write them down.
 
 ## 3. What you must decide
 
