@@ -19,7 +19,7 @@ const out = resolve(process.argv[2]), scenes = process.argv.slice(3).filter(a =>
 mkdirSync(out, { recursive: true });
 
 // The game's code that draws, and what it only calculates with.
-const real = ['Boss/BellLook.cs', 'Boss/BellLook.Attacks.cs', 'Boss/RoomLook.cs', 'Boss/BellPattern.cs', 'Boss/BellSettings.cs', 'Combat/CombatSettings.cs', 'Combat/HitFlash.cs',
+const real = ['Boss/BellLook.cs', 'Boss/BellLook.Attacks.cs', 'Boss/RoomLook.cs', 'Boss/BellPattern.cs', 'Boss/BellSettings.cs', 'Combat/CombatSettings.cs', 'Combat/HitFlash.cs', 'Combat/Sparks.cs', 'Tether/ThreadLook.cs',
   'Figure/PictureSheet.cs', 'Figure/PlainShapes.cs', 'Figure/SpiritPictures.cs', 'Figure/SpiritRig.cs', 'Figure/SpiritMotion.cs', 'Figure/SpiritFigure.cs', 'SpiritLook.cs'].map(f => join(code, f));
 const work = mkdtempSync(join(tmpdir(), 'lantern-look-'));
 let shows;
@@ -79,7 +79,6 @@ function paint({ view, shapes, hurts }, scale) {
   const [cx, cy, vw, vh] = view, w = Math.round(vw * scale), h = Math.round(vh * scale), light = new Float32Array(w * h * 3), left = cx - vw / 2, top = cy + vh / 2;
   for (let i = 0; i < light.length; i += 3) { light[i] = LINEAR[15]; light[i + 1] = LINEAR[18]; light[i + 2] = LINEAR[28]; }
   for (const s of shapes) {
-    if (s.width) { thread(s); continue; }
     const list = sheet(s.t), W = list[0].w, H = list[0].h, [a, b, c, d, e, f] = s.m, [rx, ry, rw, rh] = s.r, det = a * d - b * c;
     if (Math.abs(det) < 1e-9) continue;
     const x0 = -s.p[0] * rw / s.u, y0 = -s.p[1] * rh / s.u, x1 = x0 + rw / s.u, y1 = y0 + rh / s.u;
@@ -92,14 +91,6 @@ function paint({ view, shapes, hurts }, scale) {
       if (pick[3] <= 0) continue;
       const alpha = Math.min(1, pick[3] * tint[3]), i = (py * w + px) * 3;
       for (let k = 0; k < 3; k++) { let v = pick[k] / pick[3] * tint[k]; v += (1 - v) * s.f; light[i + k] += (v - light[i + k]) * alpha; }
-    }
-  }
-  function thread({ from, to, width, c }) {
-    const [ax, ay] = from, [bx, by] = to, len = Math.hypot(bx - ax, by - ay), tint = c.map((v, k) => k < 3 ? toLinear(v) : v);
-    for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
-      const x = left + (px + 0.5) / scale - ax, y = top - (py + 0.5) / scale - ay, along = (x * (bx - ax) + y * (by - ay)) / len, off = Math.abs(x * (by - ay) - y * (bx - ax)) / len;
-      if (along < 0 || along > len || off > width / 2) continue;
-      for (let k = 0, i = (py * w + px) * 3; k < 3; k++) light[i + k] += (tint[k] - light[i + k]) * tint[3];
     }
   }
   if (boxes) for (const [x, y, hw, hh] of hurts) for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {

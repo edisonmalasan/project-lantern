@@ -51,18 +51,17 @@ static class Scenes
         var s = new Stage();
         Spirit wick = s.Add(0.9f, 0.4f, true, hostsScreen, -1), reed = s.Add(-6, 3, false, !hostsScreen);
         TetherTarget held = s.Hooks[0];
+        s.Thread(reed, held, () => held.transform.position);
         s.Boss.Phase = BellPhase.Waiting;
         for (int i = 0; i <= 40; i++)
         {
             float t = i / 60f, turn = -0.5f + t * 2.2f;
             wick.At(0.9f - t * 0.6f, 0.4f + 13.4f * t - 22 * t * t * 0.62f, -0.6f, 13.4f - 27 * t, false);
             reed.At(-8 + Mathf.Sin(turn) * 3.6f, 6 - Mathf.Cos(turn) * 3.6f, Mathf.Cos(turn) * 8, Mathf.Sin(turn) * 8, false);
-            reed.tether.Shown = held;
             if (i == 34) wick.blade.Swing(SwingDirection.Up);
-            if (i == 37) { s.Boss.Phase = BellPhase.Fighting; HitFlash.Show(s.Clapper.gameObject); }
+            if (i == 37) { s.Boss.Phase = BellPhase.Fighting; HitFlash.Show(s.Clapper.gameObject); if (hostsScreen) Sparks.Of(wick.thing).Hit(new Vector2(0.2f, 4.35f), Vector2.up); }
             s.Step();
         }
-        s.Thread(reed, held.transform.position);
         yield return s.Frame(-1.5f, 6, Wide, High);
     }
 
@@ -158,10 +157,11 @@ static class Scenes
         Run(s, 0.95f); yield return s.Frame(0.6f, 2.6f, 10, 6.4f);
         s.Boss.CanPullWeakPoint = true; Run(s, 0.6f); yield return s.Frame(0.6f, 2.6f, 10, 6.4f);
         s.Boss.CanPullWeakPoint = false; s.Boss.IsWeakPointOpen = true;
-        wick.tether.Shown = s.Boss.gameObject.AddComponent<TetherTarget>();
-        Run(s, 0.3f); s.Thread(wick, s.Bell.TransformPoint(0, -0.8f, 0)); yield return s.Frame(0.6f, 2.6f, 10, 6.4f);
+        s.Thread(wick, s.Boss.gameObject.AddComponent<TetherTarget>(), () => s.Bell.TransformPoint(0, -0.8f, 0));
+        Run(s, 0.3f); yield return s.Frame(0.6f, 2.6f, 10, 6.4f);
         reed.blade.Swing(SwingDirection.Right); HitFlash.Show(s.Boss.gameObject);
-        Run(s, 0.05f); s.Thread(wick, s.Bell.TransformPoint(0, -0.8f, 0)); yield return s.Frame(0.6f, 2.6f, 10, 6.4f);
+        Sparks.Of(reed.thing).Hit(new Vector2(-1.15f, 0.7f), Vector2.right);
+        Run(s, 0.05f); yield return s.Frame(0.6f, 2.6f, 10, 6.4f);
     }
 
     /// <summary>The Clapper breaks, and the end: the light goes out of it.</summary>
@@ -205,6 +205,25 @@ static class Scenes
         Run(s, 0.5f); yield return s.Frame(-2.55f, 6, Wide, High);
         wick.At(11.5f, 0.4f); reed.At(8.4f, 3.2f);
         Run(s, 0.3f); yield return s.Frame(2.55f, 6, Wide, High);
+    }
+
+    /// <summary>What lasts a blink: a hit, a clink, dust, and a thread that snaps tight and passes Light. Seven moments of each.</summary>
+    public static IEnumerable<object> Blinks()
+    {
+        foreach ((string row, float apart, System.Action<Stage, Spirit, Spirit> starts) in new (string, float, System.Action<Stage, Spirit, Spirit>)[]
+        {
+            ("Hit", 1 / 30f, (s, wick, _) => { wick.blade.Swing(SwingDirection.Right); Sparks.Of(wick.thing).Hit(new Vector2(1.1f, 0.6f), Vector2.right); }),
+            ("Clink", 1 / 30f, (s, wick, _) => { wick.blade.Swing(SwingDirection.Right); Sparks.Of(wick.thing).Clink(new Vector2(1.1f, 0.6f), Vector2.left); }),
+            ("Landing", 1 / 20f, (s, wick, _) => Sparks.Of(wick.thing).Puff(new Vector2(0, 0), 1)),
+            ("Thread to a friend", 1 / 30f, (s, wick, reed) => s.Thread(wick, reed.thing.AddComponent<TetherTarget>(), () => reed.thing.GetComponent<SpiritFigure>().Heart)),
+            ("Passing Light", 1 / 30f, (s, wick, reed) => s.Thread(wick, reed.thing.AddComponent<TetherTarget>(), () => reed.thing.GetComponent<SpiritFigure>().Heart, true)),
+        })
+        {
+            var s = new Stage(withBell: false);
+            Spirit wick = s.Add(0, 0.4f, true, true), reed = s.Add(row.Contains("Thread") || row.Contains("Light") ? 2.2f : 20, 0.4f, false, false, -1);
+            Run(s, 0.4f); starts(s, wick, reed);
+            for (int i = 0; i < 7; i++) { s.Step(); yield return s.Frame(1, 0.95f, 3.4f, 2.6f, row); Run(s, apart - 1 / 60f); }
+        }
     }
 
     /// <summary>Six moments of a Slam as its bell lands, a few hundredths of a second apart.</summary>

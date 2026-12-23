@@ -34,7 +34,7 @@ namespace UnityEngine
         public float x, y, z;
         public Vector3(float x, float y, float z = 0) { this.x = x; this.y = y; this.z = z; }
         public static Vector3 zero => new(0, 0); public static Vector3 one => new(1, 1, 1); public static Vector3 up => new(0, 1);
-        public static Vector3 right => new(1, 0);
+        public static Vector3 right => new(1, 0); public static Vector3 back => new(0, 0, -1);
         public float magnitude => MathF.Sqrt(x * x + y * y + z * z);
         public static Vector3 Lerp(Vector3 a, Vector3 b, float t) => a + (b - a) * Mathf.Clamp01(t);
         public static float Distance(Vector3 a, Vector3 b) => (a - b).magnitude;
@@ -234,6 +234,13 @@ namespace UnityEngine
 
     public class Renderer : Component { public bool enabled = true, forceRenderingOff; public int sortingOrder, sortingLayerID; public Material sharedMaterial; }
     public sealed class SpriteRenderer : Renderer { public Sprite sprite; public Color color = Color.white; public bool flipX, flipY; }
+    public sealed class LineRenderer : Renderer
+    {
+        private readonly Vector3[] places = new Vector3[2];
+        public float widthMultiplier = 0.1f; public Color startColor = new(0.65f, 0.95f, 1f, 0.95f);
+        public void SetPosition(int i, Vector3 at) => places[i] = at;
+        public Vector3 GetPosition(int i) => places[i];
+    }
     public class Collider2D : Component { public bool enabled = true; }
     public sealed class BoxCollider2D : Collider2D { public Vector2 size = Vector2.one; }
     public static class Physics2D { public static Collider2D OverlapBox(Vector2 at, Vector2 size, float turn, int mask) => null; }

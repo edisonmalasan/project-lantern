@@ -80,8 +80,8 @@ namespace Lantern
             line.positionCount = 2;
             line.useWorldSpace = true;
             line.sharedMaterial = GetComponent<SpriteRenderer>().sharedMaterial;
-            line.sortingOrder = -1;
             line.enabled = false;
+            line.gameObject.AddComponent<ThreadLook>();
             SetUpFriend();
         }
 

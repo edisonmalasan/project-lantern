@@ -61,10 +61,11 @@ What the game's own code draws (made with `look.mjs`, scenes Moves, SwingOwn and
 | Hit flash | Every part turns white, by `Figure.shader` |
 | Hit pause | The pose holds still where the hit happened, with the blade stretched out. Only the attacker sees it, and the game runs on |
 | Who is who | The Host is Wick and the Guest is Reed on both screens, and a white arrow head marks your own. **Written, not yet run in Unity** |
-| The Tether's thread | Starts and ends at a flame. The line itself is still plain |
+| The Tether's thread | Drawn by `ThreadLook`, over the Bell and behind the players: a dark edge, a white core and a knot of light where it holds on. It snaps tight as it takes hold. `LanternTether.Line` still says where it is, and its colour and width come from `Tether.asset`. **Written, not yet run in Unity** |
+| Sparks and dust | `Sparks`: a burst where the attacker's blade lands, a small grey one for a clink, dust for a landing and a dash. **Written, not yet run in Unity** |
 | A friend's heal | Shown. `LanternVitals.ShowsHealing` is for drawing only: the Host tells the others, and no rule may read it. **Written, not yet run in Unity** |
 | The Ghost | The same lamp with its flame out. The smoke trails, and the ember grows during a revive (`SpiritFigure.Float`, `SpiritRig.ArrangeGhost`). The revive bar is still plain and sits over the arrow head. **Written, not yet run in Unity** |
-| The friend's glow when aimed at, dust, dash trail | Still plain or missing |
+| The friend's glow when aimed at, dash trail | Still plain or missing |
 | Room and hooks | Drawn. The floor and walls are drawn over a Toll ring that leaves the room (order 4) and the ledges under it (order -4). **Written, not yet run in Unity** |
 | The Bell, its attacks and their warnings | Drawn. **Written, not yet run in Unity** |
 | Health display, menus | Built by the UI/UX thread; their pictures come from here |

@@ -41,6 +41,7 @@ Attack with left mouse or J (west button); hold up or down on Move for an up or 
 
 - Tune numbers in `Assets/Lantern/Resources/CombatSettings.asset`.
 - Anything the blade can hurt has a `Damageable` and a collider; only the Host changes its health. An attack that hurts players comes from an `AttackSource`.
+- Sparks and dust are `Sparks.Of(thing)`: pictures only, never in a danger's colour. Sparks show only on the attacker's PC, dust on both.
 - `TakeControl` tells the code it replaces through `IMovementControl.Cancelled`. A knockback takes control, so a swing or pull must let go there.
 
 ### Tether
