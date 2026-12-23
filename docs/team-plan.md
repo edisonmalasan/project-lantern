@@ -1,4 +1,4 @@
-**Old plan, from before the game became a sandbox** ([decision 15](decisions.md)). [design.md](design.md) wins wherever they differ. Good ideas here may be used again.
+**Old plan, from before the game became a sandbox** ([decision 15](decisions.md)). [design.md](design.md) wins wherever they differ, and [docs/agents/team.md](agents/team.md) holds the current 14-role roster, thread IDs, and workflow. Good ideas here may be used again.
 
 # Team plan
 

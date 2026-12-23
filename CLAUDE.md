@@ -188,3 +188,7 @@ The five default labels are used unchanged. See `docs/agents/triage-labels.md`.
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+### Team
+
+When handing off work, requesting a review, or routing across roles, read `docs/agents/team.md` for the 14-role roster, T3 thread IDs, and SDD/Unity workflow rules.
