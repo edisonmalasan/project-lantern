@@ -81,7 +81,7 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheSwingThatStartsTheFightDoesNotHurtTheBell([Values] bool hostHits)
+        public IEnumerator TheSwingThatStartsTheFightDoesNotHurtTheBell([Values] bool hostHits, [Values] bool rising)
         {
             // Long enough to be still out when the swinger's screen learns that the fight has started.
             usualSwing = CombatSettings.Current.swingActiveSeconds;
@@ -92,7 +92,24 @@ namespace Lantern.Tests
             var there = new Vector2(0f, 3.4f);
             // The Host believes a Guest's hit only once it has seen the Guest there.
             yield return HoldAt(hitter, there, 0.5f);
-            Assert.IsTrue(hitter.GetComponent<LanternBlade>().Swing(SwingDirection.Up));
+            if (rising)
+            {
+                // Low enough to reach only the Clapper, until the fight is on and the Bell can be hurt.
+                yield return HoldAt(hitter, new Vector2(0f, 2.6f), 0.2f);
+                Assert.IsTrue(hitter.GetComponent<LanternBlade>().Swing(SwingDirection.Up));
+                float swungAt = Time.time;
+                var seen = (hostHits ? bell : bellOnGuest).GetComponent<Damageable>();
+                while (!seen.CanBeHurt)
+                {
+                    Assert.Less(Time.time - swungAt, 0.4f, "The fight did not start while the swing was still out.");
+                    yield return HoldAt(hitter, new Vector2(0f, 2.6f), 0.02f);
+                }
+                Assert.AreEqual(0, Clinks(hitter), "The swing reached the Bell too early for this test.");
+            }
+            else
+            {
+                Assert.IsTrue(hitter.GetComponent<LanternBlade>().Swing(SwingDirection.Up));
+            }
             yield return HoldAt(hitter, there, 1f);
 
             Assert.AreEqual(BellPhase.Fighting, bell.Phase);
@@ -128,6 +145,9 @@ namespace Lantern.Tests
             settings.restSeconds = 100f;
             yield return EnterArena();
             yield return StartFight();
+            // As a Snare that ended without being cut leaves it.
+            bell.Snare.ResetHealth(3);
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Snare.Health == 3, "the Guest to know");
             Place(guest, new Vector2(-1f, 0f));
             yield return Steps(10);
 

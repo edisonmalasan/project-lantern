@@ -103,6 +103,26 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheThreadIsNoLongerGoldOnceNothingCanPass(
+            [Values(false, true)] bool hostHolds, [Values(false, true)] bool friendIsFull)
+        {
+            yield return Play(hostHolds);
+            // Long, so that the thread cannot lose its gold only because the pass is over.
+            Change(numbers => numbers.lightPassSeconds = 10f);
+            yield return Give(5, 1);
+            yield return Hold();
+            holderInput.HealHeld = true;
+            yield return Until(() => Gold(holderTether), "the thread to turn gold", 25);
+
+            if (friendIsFull)
+                Taker.AddLight(8);
+            else
+                Giver.AddLight(-5);
+            yield return Until(() => !Gold(holderTether) && !Gold(holderOnFriend), "the gold to go", 40);
+            Assert.IsTrue(holderTether.IsAttached, "the thread stays");
+        }
+
+        [UnityTest]
         [Timeout(300000)]
         public IEnumerator AnInterruptedPassMovesNothing([Values(false, true)] bool hostHolds)
         {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FishNet.Connection;
 using FishNet.Object;
 using UnityEngine;
 
@@ -106,8 +107,18 @@ namespace Lantern
         internal void Spare(Damageable thing)
         {
             counted.Add(thing);
-            // The Host's own swing is this same blade: it must not flash or pause on it either.
+            // The swing may still be out on the attacker's screen: it must not flash or pause there either.
+            // This reaches a Guest before the news that the thing can now be hurt.
             if (IsOwner)
+                touched.Add(thing);
+            else if (Owner.IsActive)
+                SpareOnOwnersScreen(Owner, countedSwing, thing);
+        }
+
+        [TargetRpc]
+        private void SpareOnOwnersScreen(NetworkConnection owner, int swing, Damageable thing)
+        {
+            if (swing == SwingNumber && thing != null)
                 touched.Add(thing);
         }
 
