@@ -1,0 +1,12 @@
+<!-- @dsCard group="Characters" height=320 subtitle="Blade, spear and hammer: parts of a clock" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Weapons</title></head>
+<body class="ln">
+<div class="ln-row" id="all" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))"></div>
+<script>
+const L = Lantern, words = { blade: ['Blade', 'An hour hand. Quick, short reach.'], spear: ['Spear', 'A second hand with its counterweight. Long and thin.'], hammer: ['Hammer', 'A pendulum with its bob. Slow and heavy.'] };
+for (const weapon of Object.keys(words)) { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${words[weapon][0]}</b>${words[weapon][1]}</p>`); document.getElementById('all').append(c); L.Spirit(c.firstChild, { who: { blade: 'wick', spear: 'reed', hammer: 'tallow' }[weapon], move: 'attack', weapon, box: [-120, -170, 290, 190] }); }
+</script>
+</body>
+</html>

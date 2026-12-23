@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Lantern design system</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Texturina:opsz,wght@12..72,400;12..72,500&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>:root{--wick:#ffcf5c;--reed:#53c88f;--tallow:#f7f1d0;--glim:#4b78fc;--danger-slam:#f3443b;--danger-sweep:#e950b1;--danger-toll:#c390ff;--danger-snare:#fe7d1d;--thread:#63e2ff;--thread-core:#e9fcff;--light:var(--wick);--abyss:#080c14;--ink:#0b111b;--deep:#111c28;--cloth:#1c2a38;--haze:#203a44;--mid:#2f5560;--far:#4b7a82;--fog:#8fb6b5;--edge:#7fa9ae;--paper:#efe8d8;--mist:#9fb8bd;--bronze-dark:#3d3020;--bronze:#8a6b3c;--bronze-light:#c19c5c;--verdigris:#3f7f78;--steel:#d9e6e8;--steel-dark:#6f8a94;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:32px;--space-6:64px;--radius-plate:2px;--radius-cap:7px;--radius-lamp:999px}
+/* Project Lantern: the interface, and the frames the drawings sit in. Values come from tokens.json. */
+.ln { margin: 0; padding: 24px; background: var(--abyss); color: var(--paper); font: 500 18px/26px "Alegreya Sans", "Segoe UI", sans-serif; }
+.ln *, .ln *::before, .ln *::after { box-sizing: border-box; }
+.ln-art { display: block; width: 100%; height: auto; }
+.ln-haze { background: linear-gradient(var(--haze), #3c6b72 62%, var(--haze)); border-radius: var(--radius-plate); overflow: hidden; }
+.ln-row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(150px,100%),1fr)); }
+.ln-cap { margin: 8px 0 0; color: var(--mist); font-size: 18px; line-height: 24px; }
+.ln-cap b { display: block; color: var(--paper); font: 500 24px/30px "Texturina", Georgia, serif; }
+.ln-stage { position: relative; aspect-ratio: 1244 / 700; overflow: hidden; background: var(--abyss); }
+.ln-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ln-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; align-items: center; }
+.ln-pick { min-height: 40px; padding: 6px 14px; border: 1px solid var(--edge); border-radius: var(--radius-plate); background: transparent; color: var(--paper); font: 500 18px/26px "Alegreya Sans", "Segoe UI", sans-serif; cursor: pointer; }
+.ln-pick:hover { background: var(--deep); }
+.ln-pick[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--abyss); }
+.ln-pick:focus-visible, .ln-item:focus-visible { outline: 2px solid var(--thread); outline-offset: 3px; }
+
+.ln-menu { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ln-item { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 4px 16px 4px 0; border: 0; background: none; color: var(--mist); font: 500 34px/46px "Texturina", Georgia, serif; text-align: left; cursor: pointer; }
+.ln-item svg { width: 34px; height: 40px; flex: none; }
+.ln-wick { fill: var(--ink); stroke: var(--edge); stroke-width: 1.8; }
+.ln-wick-heart { fill: none; }
+.ln-item:hover, .ln-item:focus-visible, .ln-item.is-on { color: var(--paper); }
+.ln-item:hover .ln-wick, .ln-item:focus-visible .ln-wick, .ln-item.is-on .ln-wick { fill: var(--light); stroke: var(--ink); }
+.ln-item:hover .ln-wick-heart, .ln-item:focus-visible .ln-wick-heart, .ln-item.is-on .ln-wick-heart { fill: #fff; }
+.ln-item:disabled { color: var(--steel-dark); cursor: default; }
+
+.ln-prompt { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px 10px 12px; background: rgba(8, 12, 20, .86); color: var(--paper); font: 500 30px/38px "Alegreya Sans", "Segoe UI", sans-serif; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%); }
+.ln-key { min-width: 44px; padding: 3px 11px; border: 2px solid var(--edge); border-bottom-width: 4px; border-radius: var(--radius-cap); background: var(--deep); color: var(--paper); font: inherit; text-align: center; }
+.display { font-weight: 500; font-family: "Texturina", "Palatino Linotype", Georgia, serif; }
+.ui { font-family: "Alegreya Sans", "Segoe UI", Verdana, sans-serif; font-weight: 500; }
+
+main{max-width:1320px;margin:0 auto}
+section{padding:40px 0}
+h1{font:500 56px/64px "Texturina",Georgia,serif;margin:24px 0 8px}
+h2{font:500 36px/44px "Texturina",Georgia,serif;margin:0 0 8px}
+.lead{max-width:70ch;margin:0 0 20px;color:var(--mist);font-size:20px;line-height:30px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px 24px}
+.swatches div{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:17px;line-height:23px;color:var(--mist)}
+.swatches i{height:64px;border:1px solid var(--edge)}
+.swatches b{display:block;color:var(--paper);font-size:19px}
+</style></head>
+<body class="ln"><main><h1>Project Lantern</h1><p class="lead">How the game looks and moves. Everything here is drawn and animated by code in <code>art/</code>. The rules are in <code>README.md</code>.</p>
+<script src="components/bundle.js"></script>
+<section id="Fight"><h2>A fight</h2><p class="lead">A short fight that plays by itself, to judge the look in motion.</p>
+<div class="ln-tools"><button class="ln-pick" id="Fight-play" type="button" aria-pressed="true">Playing</button><button class="ln-pick" id="Fight-slow" type="button" aria-pressed="false">Quarter speed</button><span class="ln-tools" id="Fight-jump" style="margin:0"></span></div>
+<div id="Fight-stage"></div>
+
+<script>{
+const play = document.getElementById('Fight-play'), slow = document.getElementById('Fight-slow');
+const label = on => { play.setAttribute('aria-pressed', on); play.textContent = on ? 'Playing' : 'Paused'; };
+const f = Lantern.Fight(document.getElementById('Fight-stage'), { onPlay: label });
+label(f.run.playing);
+play.onclick = () => f.run.play(!f.run.playing);
+slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', on); f.run.speed = on ? 0.25 : 1; };
+[['Slam', 0.9], ['Weak point', 2.4], ['Sweep', 5.1], ['Toll', 8.1]].forEach(([name, t]) => { const b = Lantern.el('button', 'ln-pick', name); b.type = 'button'; b.onclick = () => f.goTo(t); document.getElementById('Fight-jump').append(b); });
+}</script></section>
+<section id="Spirits"><h2>Lantern Spirits</h2><p class="lead">The four Lantern Spirits. Each head is a lantern, and the flame inside it is the face.</p>
+<div class="ln-row" id="Spirits-four"></div>
+<div class="ln-haze" id="Spirits-small" style="margin-top:24px"></div>
+<p class="ln-cap">Above: about the size they have in the game, then as plain outlines, then with the box that can be hit. The box is the same for all four.</p>
+
+<script>{
+const L = Lantern, words = { wick: 'Round ship\'s lantern. The ring swings when they turn.', reed: 'Tall street lamp with a steep roof. The longest legs.', tallow: 'Squat storm lamp with a wide flat brim. The smallest.', glim: 'A hood that curls over and carries the lamp in front.' };
+const four = document.getElementById('Spirits-four');
+for (const who of Object.keys(L.Art.WHO)) {
+  const card = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b style="color:${L.Art.WHO[who].colour}">${L.Art.WHO[who].name}</b>${words[who]}</p>`);
+  four.append(card);
+  L.Spirit(card.firstChild, { who, move: 'idle', box: [-104, -186, 212, 206] });
+}
+let art = '';
+Object.keys(L.Art.WHO).forEach((who, i) => {
+  const at = k => ({ who, y: -14, x: 44 + i * 88 + k * 356, scale: 0.62 });
+  art += L.Art.spirit(at(0));
+  art += `<g style="filter:brightness(0)">${L.Art.spirit({ ...at(1), glow: 0 })}</g>`;
+  art += L.Art.spirit(at(2)) + `<rect x="${at(2).x - 31}" y="-76" width="62" height="62" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+});
+L.Picture(document.getElementById('Spirits-small'), [0, -140, 1080, 150], art);
+}</script></section>
+<section id="Moves"><h2>Moves</h2><p class="lead">Every move of a Lantern Spirit, at the speed of the game.</p>
+<div class="ln-tools"><span id="Moves-who" class="ln-tools" style="margin:0"></span><button class="ln-pick" id="Moves-slow" aria-pressed="false">Quarter speed</button><button class="ln-pick" id="Moves-play" aria-pressed="true">Playing</button></div>
+<div class="ln-row" id="Moves-all" style="grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))"></div>
+
+<script>{
+const L = Lantern, times = { idle: 'breathes, 2.4 s', run: '0.44 s for two steps', turn: '0.1 s', jump: '0.36 s to the top', fall: 'cloak turns up', land: '0.14 s', dash: '0.16 s', attack: 'hits from the first frame', upswing: 'hold up', downhit: 'bounces off a hit', swing: 'on the Tether', throw: 'sends the thread', heal: '0.8 s, flame climbs', hurt: '0.18 s, thrown back' };
+const names = { downhit: 'Down swing', upswing: 'Up swing', attack: 'Swing', swing: 'Tether swing', throw: 'Tether throw' };
+const room = { swing: [-120, -215, 240, 230], attack: [-116, -230, 300, 288], upswing: [-150, -250, 300, 288], downhit: [-150, -178, 300, 288] };
+const all = document.getElementById('Moves-all'), shown = [];
+for (const move of Object.keys(L.SHOW)) {
+  const card = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${names[move] || move[0].toUpperCase() + move.slice(1)}</b>${times[move]}</p>`);
+  all.append(card);
+  shown.push(L.Spirit(card.firstChild, { who: 'wick', move, box: room[move] || [-120, -178, 240, 230] }));
+}
+const pick = document.getElementById('Moves-who');
+for (const who of Object.keys(L.Art.WHO)) {
+  const b = L.el('button', 'ln-pick', L.Art.WHO[who].name); b.type = 'button'; b.setAttribute('aria-pressed', who === 'wick');
+  b.onclick = () => { pick.querySelectorAll('button').forEach(q => q.setAttribute('aria-pressed', q === b)); shown.forEach(s => s.set({ who })); };
+  pick.append(b);
+}
+const slow = document.getElementById('Moves-slow'), play = document.getElementById('Moves-play');
+slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', on); shown.forEach(s => { s.run.speed = on ? 0.25 : 1; }); };
+const label = on => { play.setAttribute('aria-pressed', on); play.textContent = on ? 'Playing' : 'Paused'; };
+play.onclick = () => { const on = play.getAttribute('aria-pressed') !== 'true'; shown.forEach(s => s.run.play(on)); label(on); };
+label(shown[0].run.playing);
+}</script></section>
+<section id="Ghost"><h2>Ghost</h2><p class="lead">A fallen Lantern Spirit: the flame is out, an ember is left, and smoke trails where the body was.</p>
+<div class="ln-row" id="Ghost-four"></div>
+
+<script>{
+for (const who of Object.keys(Lantern.Art.WHO)) { const c = Lantern.el('div', 'ln-haze'); document.getElementById('Ghost-four').append(c); Lantern.Ghost(c, { who }); }
+}</script></section>
+<section id="Weapons"><h2>Weapons</h2><p class="lead">The weapons are parts of a clock: an hour hand, a second hand and a pendulum.</p>
+<div class="ln-row" id="Weapons-all" style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))"></div>
+
+<script>{
+const L = Lantern, words = { blade: ['Blade', 'An hour hand. Quick, short reach.'], spear: ['Spear', 'A second hand with its counterweight. Long and thin.'], hammer: ['Hammer', 'A pendulum with its bob. Slow and heavy.'] };
+for (const weapon of Object.keys(words)) { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${words[weapon][0]}</b>${words[weapon][1]}</p>`); document.getElementById('Weapons-all').append(c); L.Spirit(c.firstChild, { who: { blade: 'wick', spear: 'reed', hammer: 'tallow' }[weapon], move: 'attack', weapon, box: [-120, -170, 290, 190] }); }
+}</script></section>
+<section id="Bell"><h2>The Bell</h2><p class="lead">The first boss: a cast bell with a mask in the metal.</p>
+<div class="ln-row" id="Bell-all" style="grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))"></div>
+
+<script>{
+const L = Lantern, box = [-250, -960, 500, 560];
+const show = (title, words, o) => { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${title}</b>${words}</p>`); document.getElementById('Bell-all').append(c); L.Bell(c.firstChild, { box, ...o }); };
+const state = (title, words, props) => { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${title}</b>${words}</p>`); document.getElementById('Bell-all').append(c); L.Picture(c.firstChild, box, L.World.chain(0, -980, -870, 13, L.Art.C.ink) + L.BellArt.bell({ y: -660, awake: 1, ...props })); };
+show('Waiting', 'Eyes shut. Hit the Clapper to begin.', { awake: false });
+show('Fighting', 'Eyes open and gold.', {});
+state('Slam', 'Teeth and a wide lip. Falls.', { attack: 'slam' });
+state('Sweep', 'A clock hand on the side it goes to.', { attack: 'sweep', direction: 1 });
+state('Toll', 'Bands and mouth light up. Rings.', { attack: 'toll' });
+state('Snare', 'A diamond on its forehead.', { attack: 'snare' });
+show('Clapper breaks', 'Cold metal, one dead eye, a split lip.', { move: 'shatter', wait: 1.6, still: 0.3 });
+state('Weak point open', 'The stolen light shows. Only now can it be hurt.', { broken: 1, open: 1 });
+show('Beaten', 'The light goes home.', { move: 'beaten', order: { from: 0, rim: 5 }, box: [-430, -960, 860, 963], wait: 1.4, still: 1.7 });
+}</script></section>
+<section id="BellAttacks"><h2>The Bell's attacks</h2><p class="lead">The Bell's four attacks at the speed of the game, warning included.</p>
+<div class="ln-row" id="BellAttacks-all" style="grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))"></div>
+
+<script>{
+const L = Lantern;
+const show = (title, words, o) => { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${title}</b>${words}</p>`); document.getElementById('BellAttacks-all').append(c); L.Bell(c.firstChild, { room: 1, box: [-1244, -1290, 2488, 1380], ...o }); };
+show('Slam', '0.7 s of warning. Move away from the column, then jump the wave.', { move: 'slam', order: { from: -6, to: 3 }, still: 0.62 });
+show('Sweep', '0.6 s of warning. Dash through it or get above the band.', { move: 'sweep', order: { from: 0, to: 11 }, still: 0.5 });
+show('Toll', '0.9 s of warning, three rings. Stand in the gap or dash through.', { move: 'toll', order: { from: -5, gaps: [-90, -130, -55] }, still: 2 });
+show('Snare', '1 s of warning over one player. Three hits by a friend, or a tap of the Tether, free them.', { move: 'snare', order: { from: 0 }, length: 3.4, still: 0.8 });
+}</script></section>
+<section id="Tether"><h2>Tether</h2><p class="lead">The Tether and the hooks it holds on to, all in cold light.</p>
+<div class="ln-haze" id="Tether-one"></div>
+<p class="ln-cap">From left to right: a hook, the hook that would be chosen, holding a friend, and passing them Light.</p>
+
+<script>{
+const L = Lantern; let t = 0; const host = document.getElementById('Tether-one');
+const heart = o => L.Art.heartOf(o);
+L.live(host, dt => { t += dt; }, () => {
+  const a = { who: 'wick', pose: 'idle', x: 690, y: 0, time: t }, b = { who: 'reed', pose: 'idle', x: 1010, y: 0, flip: 1, time: t }, c = { who: 'tallow', pose: 'heal', x: 1270, y: 0, time: t }, d = { who: 'glim', pose: 'idle', x: 1570, y: 0, flip: 1, time: t };
+  const join = (p, q, o) => { const m = heart(p), n = heart(q); return L.BellArt.thread(m[0], m[1], n[0], n[1], { time: t, ...o }); };
+  L.Picture(host, [0, -330, 1720, 380], L.World.floor(0, 1720, 0, 60) + L.World.hook(130, -180, { chain: -340 }) + L.World.hook(400, -180, { chain: -340, chosen: 1 }) + join(a, b, { sag: 14 }) + join(c, d, { light: 1, sag: 8 }) + [a, b, c, d].map(L.Art.spirit).join(''));
+});
+}</script></section>
+<section id="PlayerDisplay"><h2>Health and Light</h2><p class="lead">Health and Light of one player: five flames and a string of nine beads.</p>
+<div class="ln-row ln-haze" id="PlayerDisplay-all" style="grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));padding:24px"></div>
+<p class="ln-cap">Every third bead of Light is a diamond, because three make one heal. A lost flame is empty and struck through, so it does not depend on colour.</p>
+
+<script>{
+[['wick', 5, 9], ['reed', 2, 4], ['tallow', 4, 6], ['glim', 0, 1]].forEach(([who, health, light]) => { const c = Lantern.el('div'); document.getElementById('PlayerDisplay-all').append(c); Lantern.PlayerDisplay(c, { who, health, light }); });
+}</script></section>
+<section id="BossBar"><h2>Boss bar</h2><p class="lead">The boss's name and how much of it is left, at the top in the middle.</p>
+<div id="BossBar-bar" class="ln-haze" style="padding:8px 24px"></div>
+
+<script>{
+Lantern.BossBar(document.getElementById('BossBar-bar'), { name: 'The Bell', share: 0.62 });
+}</script></section>
+<section id="Prompt"><h2>Prompt</h2><p class="lead">One line of help: a key cap and what it does.</p>
+<div class="ln-haze" id="Prompt-all" style="padding:24px;display:flex;flex-wrap:wrap;gap:16px"></div>
+
+<script>{
+document.getElementById('Prompt-all').innerHTML = [['W + J', 'Hit the clapper to begin'], ['L', 'Hold to swing, tap to pull a friend'], ['F', 'Hold to heal']].map(q => Lantern.prompt(...q)).join('');
+}</script></section>
+<section id="Menu"><h2>Menu</h2><p class="lead">Menu lines without boxes. The flame beside a line lights when it is chosen.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;align-items:center">
+<div class="ln-menu" id="Menu-menu"></div><div class="ln-haze" id="Menu-pic"></div></div>
+
+<script>{
+const L = Lantern, menu = document.getElementById('Menu-menu');
+menu.innerHTML = [['Play', ''], ['Join a friend', ''], ['Settings', ''], ['Quit', '']].map(q => L.menuItem(...q)).join('');
+menu.firstElementChild.classList.add('is-on');
+menu.addEventListener('pointerover', e => { const b = e.target.closest('.ln-item'); if (b) { menu.querySelectorAll('.is-on').forEach(q => q.classList.remove('is-on')); b.classList.add('is-on'); } });
+menu.addEventListener('focusin', e => { menu.querySelectorAll('.is-on').forEach(q => q.classList.remove('is-on')); e.target.closest('.ln-item').classList.add('is-on'); });
+L.Spirit(document.getElementById('Menu-pic'), { who: 'wick', move: 'idle', box: [-150, -190, 300, 220] });
+}</script></section>
+<section id="Colours"><h2>Colours</h2><p class="lead">Checked with <code>tools/check-colours.mjs</code>, also for the three kinds of colour blindness.</p><div class="swatches"><div><i style="background:var(--wick)"></i><span><b>wick</b>Wick, the first Lantern Spirit: their flame, cloak, blade edge and health. Also Light, the resource. Text on abyss or deep.</span></div><div><i style="background:var(--reed)"></i><span><b>reed</b>Reed, the second Lantern Spirit: flame, cloak, blade edge and health. Never for "correct" or "go".</span></div><div><i style="background:var(--tallow)"></i><span><b>tallow</b>Tallow, the third Lantern Spirit: flame, cloak, blade edge and health.</span></div><div><i style="background:var(--glim)"></i><span><b>glim</b>Glim, the fourth Lantern Spirit: flame, cloak, blade edge and health. Bluer and darker than thread, so the two never mix.</span></div><div><i style="background:var(--danger-slam)"></i><span><b>danger-slam</b>Anything that falls or runs along the floor: Slam, its wave and its warning. Always with teeth. Also the boss health bar.</span></div><div><i style="background:var(--danger-sweep)"></i><span><b>danger-sweep</b>Anything that crosses the room: Sweep and its warning. Always with clock hands pointing the way it goes.</span></div><div><i style="background:var(--danger-toll)"></i><span><b>danger-toll</b>Anything that spreads from a point: Toll rings. Always with minute marks and a gap.</span></div><div><i style="background:var(--danger-snare)"></i><span><b>danger-snare</b>Anything that holds a player: the Snare and its mark. Always a diamond or a thorned band.</span></div><div><i style="background:var(--thread)"></i><span><b>thread</b>Cold light, which always means "you can use this": hooks, the Tether, an open weak point, the focus mark in menus.</span></div><div><i style="background:var(--thread-core)"></i><span><b>thread-core</b>The bright middle of cold light: the core of a thread, a hook or the weak point.</span></div><div><i style="background:var(--light)"></i><span><b>light</b>Light, the resource: beads in the display, and the Tether while Light is passed along it.</span></div><div><i style="background:var(--abyss)"></i><span><b>abyss</b>The darkest colour. Menu ground, the edges of the view, foreground shapes. Ground for paper and mist text.</span></div><div><i style="background:var(--ink)"></i><span><b>ink</b>Limbs, lamp frames, floors, ledges, chains and every outline. Anything solid enough to stand on.</span></div><div><i style="background:var(--deep)"></i><span><b>deep</b>Panels over the game and menu cards. Ground for paper and mist text.</span></div><div><i style="background:var(--cloth)"></i><span><b>cloth</b>Quiet detail cut into ink: floor joints and rivets. Never carries meaning.</span></div><div><i style="background:var(--haze)"></i><span><b>haze</b>The darkest haze a character may stand in front of. Every player and danger colour is at least 3 to 1 against it.</span></div><div><i style="background:var(--mid)"></i><span><b>mid</b>Gears and towers in the middle distance; inlays in the floor.</span></div><div><i style="background:var(--far)"></i><span><b>far</b>The far city and the great clock face.</span></div><div><i style="background:var(--fog)"></i><span><b>fog</b>Light shafts, dust and the mist between layers. Used at 10 to 45 per cent.</span></div><div><i style="background:var(--edge)"></i><span><b>edge</b>The thin lit top edge of everything you can stand on, and the frame lines of the display.</span></div><div><i style="background:var(--paper)"></i><span><b>paper</b>Main text on abyss or deep.</span></div><div><i style="background:var(--mist)"></i><span><b>mist</b>Second text on abyss or deep: hints, labels, numbers that matter less.</span></div><div><i style="background:var(--bronze-dark)"></i><span><b>bronze-dark</b>Shadow side of the Bell and of brass fittings.</span></div><div><i style="background:var(--bronze)"></i><span><b>bronze</b>The Bell's metal, the Clapper and weapon fittings.</span></div><div><i style="background:var(--bronze-light)"></i><span><b>bronze-light</b>Lit side of bronze. Duller than wick, so metal is never read as a player.</span></div><div><i style="background:var(--verdigris)"></i><span><b>verdigris</b>Old copper stains where water has run. Shows the Bell has hung here for a long time.</span></div><div><i style="background:var(--steel)"></i><span><b>steel</b>Blades and other weapons. The brightest hard thing in the picture.</span></div><div><i style="background:var(--steel-dark)"></i><span><b>steel-dark</b>Shadow side of steel, and the Bell's cracks while its weak point is shut.</span></div></div></section>
+</main></body></html>

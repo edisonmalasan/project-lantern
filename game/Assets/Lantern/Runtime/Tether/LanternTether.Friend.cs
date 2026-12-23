@@ -373,11 +373,11 @@ namespace Lantern
         {
             TetherTarget shown = Shown;
             if (Time.time < pullThreadUntil && !Gone(pullThread))
-                end = pullThread.position;
+                end = Heart(pullThread);
             else if (shown != null)
-                end = shown.transform.position;
+                end = Heart(shown.transform);
             else if (Time.time < flyFrom + FlySeconds && !Gone(flyTo))
-                end = Vector3.Lerp(transform.position, flyTo.position, (Time.time - flyFrom) / FlyOutSeconds);
+                end = Vector3.Lerp(Heart(transform), Heart(flyTo), (Time.time - flyFrom) / FlyOutSeconds);
             else
             {
                 end = default;
@@ -385,6 +385,10 @@ namespace Lantern
             }
             return true;
         }
+
+        /// <summary>Where a thread joins something: at a player's flame, or in the middle of anything else.</summary>
+        private static Vector3 Heart(Transform thing) =>
+            thing.TryGetComponent(out SpiritFigure figure) ? figure.Heart : thing.position;
 
         // A player who left may be kept, switched off, for reuse instead of destroyed.
         private static bool Gone(Transform player) => player == null || !player.gameObject.activeInHierarchy;

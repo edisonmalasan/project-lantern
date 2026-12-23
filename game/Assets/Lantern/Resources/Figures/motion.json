@@ -1,0 +1,1485 @@
+{
+ "moves": [
+  {
+   "name": "idle",
+   "loop": true,
+   "steady": false,
+   "seconds": 2.4,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 2,
+     "head": 0,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -9,
+      3,
+      0,
+      11,
+      -3,
+      0
+     ],
+     "arms": [
+      -24,
+      6,
+      34,
+      62
+     ],
+     "armed": true,
+     "weapon": 58,
+     "flameHeight": 1,
+     "flameTilt": -2,
+     "eyes": 0
+    },
+    {
+     "time": 1.2,
+     "lean": 3,
+     "head": 2,
+     "lift": -1.4,
+     "crouch": 0,
+     "legs": [
+      -9,
+      3,
+      0,
+      11,
+      -3,
+      0
+     ],
+     "arms": [
+      -24,
+      6,
+      34,
+      62
+     ],
+     "armed": true,
+     "weapon": 58,
+     "flameHeight": 1,
+     "flameTilt": -2,
+     "eyes": 0
+    },
+    {
+     "time": 2.4,
+     "lean": 2,
+     "head": 0,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -9,
+      3,
+      0,
+      11,
+      -3,
+      0
+     ],
+     "arms": [
+      -24,
+      6,
+      34,
+      62
+     ],
+     "armed": true,
+     "weapon": 58,
+     "flameHeight": 1,
+     "flameTilt": -2,
+     "eyes": 0
+    }
+   ]
+  },
+  {
+   "name": "run",
+   "loop": true,
+   "steady": true,
+   "seconds": 0.44,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 24,
+     "head": -13,
+     "lift": 3,
+     "crouch": 0,
+     "legs": [
+      -36,
+      -80,
+      52,
+      44,
+      10,
+      -16
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.055,
+     "lean": 26,
+     "head": -13,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -20,
+      -98,
+      56,
+      28,
+      -14,
+      0
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.11,
+     "lean": 24,
+     "head": -13,
+     "lift": 4,
+     "crouch": 0,
+     "legs": [
+      24,
+      -78,
+      34,
+      2,
+      -18,
+      0
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.165,
+     "lean": 22,
+     "head": -13,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      54,
+      -14,
+      6,
+      -30,
+      -46,
+      26
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.22,
+     "lean": 24,
+     "head": -13,
+     "lift": 3,
+     "crouch": 0,
+     "legs": [
+      44,
+      10,
+      -16,
+      -36,
+      -80,
+      52
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.275,
+     "lean": 26,
+     "head": -13,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      28,
+      -14,
+      0,
+      -20,
+      -98,
+      56
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.33,
+     "lean": 24,
+     "head": -13,
+     "lift": 4,
+     "crouch": 0,
+     "legs": [
+      2,
+      -18,
+      0,
+      24,
+      -78,
+      34
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.385,
+     "lean": 22,
+     "head": -13,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -30,
+      -46,
+      26,
+      54,
+      -14,
+      6
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.44,
+     "lean": 24,
+     "head": -13,
+     "lift": 3,
+     "crouch": 0,
+     "legs": [
+      -36,
+      -80,
+      52,
+      44,
+      10,
+      -16
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    }
+   ]
+  },
+  {
+   "name": "turn",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.1,
+   "keys": [
+    {
+     "time": 0,
+     "lean": -16,
+     "head": 10,
+     "lift": 4,
+     "crouch": 0,
+     "legs": [
+      26,
+      6,
+      0,
+      -22,
+      -34,
+      20
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    },
+    {
+     "time": 0.1,
+     "lean": 14,
+     "head": -6,
+     "lift": 4,
+     "crouch": 0,
+     "legs": [
+      -34,
+      -82,
+      50,
+      46,
+      6,
+      -14
+     ],
+     "arms": [
+      -64,
+      -34,
+      -26,
+      -52
+     ],
+     "armed": true,
+     "weapon": -98,
+     "flameHeight": 0.92,
+     "flameTilt": -12,
+     "eyes": 0
+    }
+   ]
+  },
+  {
+   "name": "jump",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.36,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 12,
+     "head": -4,
+     "lift": 6,
+     "crouch": 0,
+     "legs": [
+      -32,
+      -40,
+      60,
+      6,
+      -6,
+      60
+     ],
+     "arms": [
+      -62,
+      -40,
+      70,
+      104
+     ],
+     "armed": true,
+     "weapon": 150,
+     "flameHeight": 0.84,
+     "flameTilt": -5,
+     "eyes": 0
+    },
+    {
+     "time": 0.07,
+     "lean": 8,
+     "head": -4,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -26,
+      -52,
+      50,
+      46,
+      -38,
+      30
+     ],
+     "arms": [
+      -62,
+      -40,
+      70,
+      104
+     ],
+     "armed": true,
+     "weapon": 150,
+     "flameHeight": 0.84,
+     "flameTilt": -5,
+     "eyes": 0
+    },
+    {
+     "time": 0.36,
+     "lean": 4,
+     "head": -4,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -10,
+      -44,
+      44,
+      34,
+      -26,
+      26
+     ],
+     "arms": [
+      -62,
+      -40,
+      70,
+      104
+     ],
+     "armed": true,
+     "weapon": 150,
+     "flameHeight": 0.84,
+     "flameTilt": -5,
+     "eyes": 0
+    }
+   ]
+  },
+  {
+   "name": "fall",
+   "loop": true,
+   "steady": false,
+   "seconds": 0.5,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 6,
+     "head": 6,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -16,
+      -40,
+      40,
+      26,
+      -6,
+      30
+     ],
+     "arms": [
+      -118,
+      -146,
+      84,
+      120
+     ],
+     "armed": true,
+     "weapon": 128,
+     "flameHeight": 1.16,
+     "flameTilt": -3,
+     "eyes": 4
+    },
+    {
+     "time": 0.25,
+     "lean": 6,
+     "head": 6,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -22,
+      -46,
+      40,
+      32,
+      -2,
+      26
+     ],
+     "arms": [
+      -118,
+      -146,
+      84,
+      120
+     ],
+     "armed": true,
+     "weapon": 128,
+     "flameHeight": 1.16,
+     "flameTilt": -3,
+     "eyes": 4
+    },
+    {
+     "time": 0.5,
+     "lean": 6,
+     "head": 6,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -16,
+      -40,
+      40,
+      26,
+      -6,
+      30
+     ],
+     "arms": [
+      -118,
+      -146,
+      84,
+      120
+     ],
+     "armed": true,
+     "weapon": 128,
+     "flameHeight": 1.16,
+     "flameTilt": -3,
+     "eyes": 4
+    }
+   ]
+  },
+  {
+   "name": "land",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.14,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 14,
+     "head": -6,
+     "lift": 0,
+     "crouch": 15,
+     "legs": [
+      -58,
+      24,
+      0,
+      62,
+      -30,
+      0
+     ],
+     "arms": [
+      -24,
+      6,
+      34,
+      62
+     ],
+     "armed": true,
+     "weapon": 58,
+     "flameHeight": 1,
+     "flameTilt": -2,
+     "eyes": 0
+    },
+    {
+     "time": 0.05,
+     "lean": 16,
+     "head": -4,
+     "lift": 0,
+     "crouch": 17,
+     "legs": [
+      -62,
+      28,
+      0,
+      66,
+      -34,
+      0
+     ],
+     "arms": [
+      -24,
+      6,
+      34,
+      62
+     ],
+     "armed": true,
+     "weapon": 58,
+     "flameHeight": 1,
+     "flameTilt": -2,
+     "eyes": 0
+    },
+    {
+     "time": 0.14,
+     "lean": 2,
+     "head": 0,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -9,
+      3,
+      0,
+      11,
+      -3,
+      0
+     ],
+     "arms": [
+      -24,
+      6,
+      34,
+      62
+     ],
+     "armed": true,
+     "weapon": 58,
+     "flameHeight": 1,
+     "flameTilt": -2,
+     "eyes": 0
+    }
+   ]
+  },
+  {
+   "name": "dash",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.16,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 44,
+     "head": -32,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -74,
+      -82,
+      66,
+      -60,
+      -88,
+      66
+     ],
+     "arms": [
+      -88,
+      -84,
+      -62,
+      -78
+     ],
+     "armed": true,
+     "weapon": -90,
+     "flameHeight": 0.72,
+     "flameTilt": -20,
+     "eyes": 1
+    },
+    {
+     "time": 0.03,
+     "lean": 68,
+     "head": -52,
+     "lift": 4,
+     "crouch": 0,
+     "legs": [
+      -74,
+      -82,
+      66,
+      -60,
+      -88,
+      66
+     ],
+     "arms": [
+      -88,
+      -84,
+      -62,
+      -78
+     ],
+     "armed": true,
+     "weapon": -90,
+     "flameHeight": 0.72,
+     "flameTilt": -20,
+     "eyes": 1
+    },
+    {
+     "time": 0.13,
+     "lean": 66,
+     "head": -50,
+     "lift": 4,
+     "crouch": 0,
+     "legs": [
+      -74,
+      -82,
+      66,
+      -60,
+      -88,
+      66
+     ],
+     "arms": [
+      -88,
+      -84,
+      -62,
+      -78
+     ],
+     "armed": true,
+     "weapon": -90,
+     "flameHeight": 0.72,
+     "flameTilt": -20,
+     "eyes": 1
+    },
+    {
+     "time": 0.16,
+     "lean": 34,
+     "head": -20,
+     "lift": 6,
+     "crouch": 0,
+     "legs": [
+      -74,
+      -82,
+      66,
+      -60,
+      -88,
+      66
+     ],
+     "arms": [
+      -88,
+      -84,
+      -62,
+      -78
+     ],
+     "armed": true,
+     "weapon": -90,
+     "flameHeight": 0.72,
+     "flameTilt": -20,
+     "eyes": 1
+    }
+   ]
+  },
+  {
+   "name": "attack",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.33,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 6,
+     "head": -2,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      -40,
+      -10,
+      130,
+      158
+     ],
+     "armed": true,
+     "weapon": 172,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.05,
+     "lean": 27,
+     "head": -16,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      -86,
+      -54,
+      78,
+      92
+     ],
+     "armed": true,
+     "weapon": 92,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.1,
+     "lean": 25,
+     "head": -14,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      -92,
+      -60,
+      62,
+      72
+     ],
+     "armed": true,
+     "weapon": 62,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.2,
+     "lean": 18,
+     "head": -10,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      -70,
+      -40,
+      50,
+      62
+     ],
+     "armed": true,
+     "weapon": 50,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.33,
+     "lean": 6,
+     "head": -2,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -14,
+      -2,
+      0,
+      14,
+      -3,
+      0
+     ],
+     "arms": [
+      -24,
+      6,
+      34,
+      62
+     ],
+     "armed": true,
+     "weapon": 58,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    }
+   ]
+  },
+  {
+   "name": "upswing",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.33,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 8,
+     "head": -16,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      -50,
+      -30,
+      86,
+      100
+     ],
+     "armed": true,
+     "weapon": 96,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.05,
+     "lean": -4,
+     "head": -20,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      -60,
+      -40,
+      160,
+      176
+     ],
+     "armed": true,
+     "weapon": 178,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.1,
+     "lean": -8,
+     "head": -18,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      -60,
+      -40,
+      186,
+      204
+     ],
+     "armed": true,
+     "weapon": 214,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.33,
+     "lean": 2,
+     "head": 0,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      -24,
+      6,
+      34,
+      62
+     ],
+     "armed": true,
+     "weapon": 58,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    }
+   ]
+  },
+  {
+   "name": "downhit",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.33,
+   "keys": [
+    {
+     "time": 0,
+     "lean": -14,
+     "head": 9,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -38,
+      -92,
+      50,
+      30,
+      -48,
+      40
+     ],
+     "arms": [
+      -94,
+      -120,
+      24,
+      4
+     ],
+     "armed": true,
+     "weapon": -52,
+     "flameHeight": 1.1,
+     "flameTilt": 2,
+     "eyes": 1
+    },
+    {
+     "time": 0.05,
+     "lean": -5,
+     "head": 9,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -38,
+      -92,
+      50,
+      30,
+      -48,
+      40
+     ],
+     "arms": [
+      -94,
+      -120,
+      24,
+      4
+     ],
+     "armed": true,
+     "weapon": 2,
+     "flameHeight": 1.1,
+     "flameTilt": 2,
+     "eyes": 1
+    },
+    {
+     "time": 0.12,
+     "lean": -2,
+     "head": 9,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -38,
+      -92,
+      50,
+      30,
+      -48,
+      40
+     ],
+     "arms": [
+      -94,
+      -120,
+      24,
+      4
+     ],
+     "armed": true,
+     "weapon": 14,
+     "flameHeight": 1.1,
+     "flameTilt": 2,
+     "eyes": 1
+    },
+    {
+     "time": 0.33,
+     "lean": 4,
+     "head": 9,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -38,
+      -92,
+      50,
+      30,
+      -48,
+      40
+     ],
+     "arms": [
+      -94,
+      -120,
+      24,
+      4
+     ],
+     "armed": true,
+     "weapon": 60,
+     "flameHeight": 1.1,
+     "flameTilt": 2,
+     "eyes": 1
+    }
+   ]
+  },
+  {
+   "name": "swing",
+   "loop": true,
+   "steady": false,
+   "seconds": 1.2,
+   "keys": [
+    {
+     "time": 0,
+     "lean": -29,
+     "head": 19,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      4,
+      -22,
+      30,
+      34,
+      12,
+      30
+     ],
+     "arms": [
+      166,
+      174,
+      -26,
+      4
+     ],
+     "armed": true,
+     "weapon": -46,
+     "flameHeight": 0.96,
+     "flameTilt": -9,
+     "eyes": 0
+    },
+    {
+     "time": 0.6,
+     "lean": -29,
+     "head": 19,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      -6,
+      -40,
+      30,
+      20,
+      -4,
+      30
+     ],
+     "arms": [
+      166,
+      174,
+      -26,
+      4
+     ],
+     "armed": true,
+     "weapon": -46,
+     "flameHeight": 0.96,
+     "flameTilt": -9,
+     "eyes": 0
+    },
+    {
+     "time": 1.2,
+     "lean": -29,
+     "head": 19,
+     "lift": 8,
+     "crouch": 0,
+     "legs": [
+      4,
+      -22,
+      30,
+      34,
+      12,
+      30
+     ],
+     "arms": [
+      166,
+      174,
+      -26,
+      4
+     ],
+     "armed": true,
+     "weapon": -46,
+     "flameHeight": 0.96,
+     "flameTilt": -9,
+     "eyes": 0
+    }
+   ]
+  },
+  {
+   "name": "throw",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.18,
+   "keys": [
+    {
+     "time": 0,
+     "lean": -6,
+     "head": -14,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      60,
+      110,
+      -40,
+      -30
+     ],
+     "armed": true,
+     "weapon": -70,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.05,
+     "lean": 14,
+     "head": -14,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      118,
+      122,
+      -52,
+      -40
+     ],
+     "armed": true,
+     "weapon": -84,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    },
+    {
+     "time": 0.18,
+     "lean": 4,
+     "head": -14,
+     "lift": 0,
+     "crouch": 0,
+     "legs": [
+      -46,
+      -40,
+      0,
+      44,
+      4,
+      0
+     ],
+     "arms": [
+      110,
+      118,
+      -34,
+      -20
+     ],
+     "armed": true,
+     "weapon": -60,
+     "flameHeight": 1.18,
+     "flameTilt": -8,
+     "eyes": 1
+    }
+   ]
+  },
+  {
+   "name": "heal",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.8,
+   "keys": [
+    {
+     "time": 0,
+     "lean": 5,
+     "head": 6,
+     "lift": 0,
+     "crouch": 4,
+     "legs": [
+      -62,
+      30,
+      0,
+      70,
+      -34,
+      0
+     ],
+     "arms": [
+      30,
+      98,
+      42,
+      108
+     ],
+     "armed": false,
+     "weapon": 0,
+     "flameHeight": 0.7,
+     "flameTilt": 0,
+     "eyes": 2
+    },
+    {
+     "time": 0.12,
+     "lean": 5,
+     "head": 17,
+     "lift": 0,
+     "crouch": 13,
+     "legs": [
+      -62,
+      30,
+      0,
+      70,
+      -34,
+      0
+     ],
+     "arms": [
+      30,
+      98,
+      42,
+      108
+     ],
+     "armed": false,
+     "weapon": 0,
+     "flameHeight": 0.86,
+     "flameTilt": 0,
+     "eyes": 2
+    },
+    {
+     "time": 0.74,
+     "lean": 5,
+     "head": 19,
+     "lift": 0,
+     "crouch": 14,
+     "legs": [
+      -62,
+      30,
+      0,
+      70,
+      -34,
+      0
+     ],
+     "arms": [
+      30,
+      98,
+      42,
+      108
+     ],
+     "armed": false,
+     "weapon": 0,
+     "flameHeight": 1.45,
+     "flameTilt": 0,
+     "eyes": 2
+    },
+    {
+     "time": 0.8,
+     "lean": 5,
+     "head": -8,
+     "lift": 0,
+     "crouch": 3,
+     "legs": [
+      -62,
+      30,
+      0,
+      70,
+      -34,
+      0
+     ],
+     "arms": [
+      30,
+      98,
+      42,
+      108
+     ],
+     "armed": false,
+     "weapon": 0,
+     "flameHeight": 1.7,
+     "flameTilt": 0,
+     "eyes": 4
+    }
+   ]
+  },
+  {
+   "name": "hurt",
+   "loop": false,
+   "steady": false,
+   "seconds": 0.18,
+   "keys": [
+    {
+     "time": 0,
+     "lean": -34,
+     "head": -22,
+     "lift": 6,
+     "crouch": 0,
+     "legs": [
+      14,
+      -16,
+      24,
+      46,
+      28,
+      10
+     ],
+     "arms": [
+      70,
+      104,
+      96,
+      128
+     ],
+     "armed": true,
+     "weapon": 164,
+     "flameHeight": 0.5,
+     "flameTilt": 11,
+     "eyes": 3
+    },
+    {
+     "time": 0.18,
+     "lean": -14,
+     "head": -4,
+     "lift": 6,
+     "crouch": 0,
+     "legs": [
+      14,
+      -16,
+      24,
+      46,
+      28,
+      10
+     ],
+     "arms": [
+      70,
+      104,
+      96,
+      128
+     ],
+     "armed": true,
+     "weapon": 164,
+     "flameHeight": 0.5,
+     "flameTilt": 11,
+     "eyes": 3
+    }
+   ]
+  }
+ ],
+ "feel": {
+  "wind": 0.17,
+  "beats": [
+   2.5,
+   2.9,
+   3.3,
+   3.1,
+   2.7
+  ],
+  "loose": 0.36,
+  "fan": 0.17,
+  "lampBeats": 2.6,
+  "lampLoose": 0.16,
+  "flameBeats": 4.2,
+  "flameLoose": 0.45,
+  "blendSeconds": 0.06
+ }
+}

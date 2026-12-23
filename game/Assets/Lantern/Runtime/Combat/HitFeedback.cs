@@ -87,10 +87,11 @@ namespace Lantern
         /// <summary>Shows a still copy of each picture in place of the real one.</summary>
         private void Hold(GameObject thing)
         {
+            thing.TryGetComponent(out SpiritFigure figure);
             foreach (SpriteRenderer real in thing.GetComponentsInChildren<SpriteRenderer>())
             {
-                // One already held is hidden this way.
-                if (!real.enabled || real.forceRenderingOff)
+                // One already held is hidden this way. A figure has many parts and holds them still by itself.
+                if (!real.enabled || real.forceRenderingOff || (figure != null && figure.Draws(real)))
                     continue;
 
                 var still = new GameObject("Held picture").AddComponent<SpriteRenderer>();

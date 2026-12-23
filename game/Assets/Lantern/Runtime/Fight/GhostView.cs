@@ -3,24 +3,25 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// What a screen shows of falling, in plain shapes: the Ghost, the bar of a revive, the ring of a shove,
-    /// and on the owner's screen the fade to black. It decides nothing.
+    /// What a screen shows of falling: whether the Ghost is there, which SpiritFigure draws, the bar of a revive, the
+    /// ring of a shove, and on the owner's screen the fade to black. It decides nothing.
     /// </summary>
     public sealed class GhostView : MonoBehaviour
     {
         private const int RingDots = 12;
-        private const float BarWidth = 1.6f, BarHeight = 0.22f, BarAbove = 1.1f;
+        // The bar is over the arrow head that SpiritLook puts over your own.
+        private const float BarWidth = 1.6f, BarHeight = 0.22f, BarAbove = 1.5f;
 
         private static Sprite square;
 
         private LanternGhost ghost;
         private SpriteRenderer body;
-        private GameObject shape, bar, ring;
+        private GameObject bar, ring;
         private Transform fill;
         private float fadeTarget, fadeSeconds, shoveShownAt;
 
         /// <summary>Whether this screen shows a Ghost in place of the living Lantern Spirit.</summary>
-        public bool ShowsGhost => shape != null && shape.activeSelf;
+        public bool ShowsGhost { get; private set; }
 
         /// <summary>How far the revive bar is filled on this screen, or 0 while there is no bar.</summary>
         public float BarFill => bar != null && bar.activeSelf ? fill.lossyScale.x / BarWidth : 0f;
@@ -78,23 +79,9 @@ namespace Lantern
                 GrowRing();
         }
 
-        /// <summary>A small head under a flat halo, with a tail of diamonds: a different outline, not only a different colour.</summary>
         private void Show(bool isGhost)
         {
-            if (shape == null)
-            {
-                if (!isGhost)
-                    return;
-
-                shape = Child("GhostShape", transform);
-                var pale = new Color(0.75f, 0.9f, 1f, 0.55f);
-                Part(body.sprite, pale, new Vector2(0f, 0.12f), new Vector2(0.7f, 0.7f), 0f);
-                Part(Square, pale, new Vector2(0f, 0.66f), new Vector2(0.8f, 0.1f), 0f);
-                Part(Square, pale, new Vector2(0f, -0.36f), new Vector2(0.3f, 0.3f), 45f);
-                Part(Square, pale, new Vector2(0.1f, -0.66f), new Vector2(0.2f, 0.2f), 45f);
-                Part(Square, pale, new Vector2(-0.04f, -0.9f), new Vector2(0.12f, 0.12f), 45f);
-            }
-            shape.SetActive(isGhost);
+            ShowsGhost = isGhost;
             body.enabled = !isGhost;
         }
 
@@ -171,14 +158,6 @@ namespace Lantern
             drawn.color = colour;
             drawn.sortingOrder = body.sortingOrder + above;
             return drawn;
-        }
-
-        private void Part(Sprite sprite, Color colour, Vector2 position, Vector2 size, float turned)
-        {
-            Transform part = Shape(shape.transform, sprite, colour, 0).transform;
-            part.localPosition = position;
-            part.localScale = size;
-            part.localRotation = Quaternion.Euler(0f, 0f, turned);
         }
 
         /// <summary>A size in world units, as a scale under the Lantern Spirit's own.</summary>

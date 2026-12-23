@@ -1,0 +1,11 @@
+<!-- @dsCard group="Characters" height=285 subtitle="A fallen Lantern Spirit: the flame is out, an ember is left" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Ghost</title></head>
+<body class="ln">
+<div class="ln-row" id="four"></div>
+<script>
+for (const who of Object.keys(Lantern.Art.WHO)) { const c = Lantern.el('div', 'ln-haze'); document.getElementById('four').append(c); Lantern.Ghost(c, { who }); }
+</script>
+</body>
+</html>

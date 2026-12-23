@@ -1,0 +1,11 @@
+<!-- @dsCard group="Interface" height=255 subtitle="One line of help: a key and what it does" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Prompt</title></head>
+<body class="ln">
+<div class="ln-haze" id="all" style="padding:24px;display:flex;flex-wrap:wrap;gap:16px"></div>
+<script>
+document.getElementById('all').innerHTML = [['W + J', 'Hit the clapper to begin'], ['L', 'Hold to swing, tap to pull a friend'], ['F', 'Hold to heal']].map(q => Lantern.prompt(...q)).join('');
+</script>
+</body>
+</html>

@@ -37,8 +37,6 @@ namespace Lantern
         private SwingDirection swingDirection;
 
         private LanternVitals vitals;
-        private SpriteRenderer arc;
-        private float arcHiddenAt;
 
         /// <summary>Every side: this Lantern Spirit swung.</summary>
         public event Action<SwingDirection> Swung;
@@ -95,7 +93,7 @@ namespace Lantern
             touched.Clear();
             SwingNumber++;
 
-            Show(direction);
+            Swung?.Invoke(direction);
             SendSwing(direction);
             TouchWhatIsInReach();
             return true;
@@ -129,8 +127,6 @@ namespace Lantern
                 TouchWhatIsInReach();
                 swinging = Time.time < swingEndsAt;
             }
-            if (arc != null && Time.time >= arcHiddenAt)
-                arc.enabled = false;
         }
 
         private void TouchWhatIsInReach()
@@ -200,36 +196,11 @@ namespace Lantern
             return (aim * (Settings.bladeReach / 2f), size);
         }
 
-        /// <summary>A pale shape where the blade is, for as long as the swing lasts.</summary>
-        private void Show(SwingDirection direction)
-        {
-            if (arc == null && TryGetComponent(out SpriteRenderer body))
-            {
-                arc = new GameObject("SwingArc").AddComponent<SpriteRenderer>();
-                arc.transform.SetParent(transform, false);
-                arc.sprite = body.sprite;
-                arc.sharedMaterial = body.sharedMaterial;
-                arc.color = new Color(1f, 1f, 1f, 0.45f);
-                arc.sortingOrder = body.sortingOrder + 1;
-            }
-            if (arc != null)
-            {
-                (Vector2 offset, Vector2 size) = Area(direction);
-                // Undo the Lantern Spirit's own scale, so the shape matches what the blade can touch.
-                Vector2 scale = transform.lossyScale;
-                arc.transform.localPosition = offset / scale;
-                arc.transform.localScale = size / scale;
-                arc.enabled = true;
-                arcHiddenAt = Time.time + Settings.swingActiveSeconds;
-            }
-            Swung?.Invoke(direction);
-        }
-
         [ServerRpc]
         private void SendSwing(SwingDirection direction) => ShowOnOtherScreens(direction);
 
         [ObserversRpc(ExcludeOwner = true)]
-        private void ShowOnOtherScreens(SwingDirection direction) => Show(direction);
+        private void ShowOnOtherScreens(SwingDirection direction) => Swung?.Invoke(direction);
 
         [ServerRpc]
         private void CountHitOnHost(int swing, Damageable target)
