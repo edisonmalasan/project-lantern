@@ -27,10 +27,14 @@ namespace Lantern.Tests
         private Gamepad gamepad;
         private ushort port;
         private SteamStandIn steamStandIn;
+        private bool cleanedUp = true;
 
         [SetUp]
         public void PlugInDevices()
         {
+            if (!cleanedUp)
+                RemoveWhatAFailedTestLeft();
+            cleanedUp = false;
             GameOptions.ReadAgain("Test ");
             GameOptions.Erase();
             // Tests run without a focused window, which would otherwise swallow all input.
@@ -70,6 +74,36 @@ namespace Lantern.Tests
                     yield return SceneManager.UnloadSceneAsync(scene);
             }
 
+            PutBack();
+            cleanedUp = true;
+        }
+
+        /// <summary>
+        /// Unity stops the clean-up above when an error comes during it. What then stays would fail every later test.
+        /// It must go at once: one more frame would let it make another error.
+        /// </summary>
+        private void RemoveWhatAFailedTestLeft()
+        {
+            foreach (GameSession session in Object.FindObjectsByType<GameSession>())
+            {
+                if (session.Network != null)
+                {
+                    session.Network.ClientManager.StopConnection();
+                    session.Network.ServerManager.StopConnection(true);
+                }
+                Object.DestroyImmediate(session.gameObject);
+            }
+            foreach (LanternSpirit spirit in Object.FindObjectsByType<LanternSpirit>())
+                Object.DestroyImmediate(spirit.gameObject);
+            if (steamStandIn != null && steamStandIn.Service != null)
+                Object.DestroyImmediate(steamStandIn.Service.gameObject);
+            sessions.Clear();
+            steamStandIn = null;
+            PutBack();
+        }
+
+        private void PutBack()
+        {
             GameOptions.Erase();
             GameOptions.ReadAgain("");
             StartScreen.CloseGame = Application.Quit;
