@@ -1,3 +1,5 @@
+**Old plan, from before the game became a sandbox** ([decision 15](decisions.md)). [design.md](design.md) wins wherever they differ. Good ideas here may be used again.
+
 # The first area, small version: the rules
 
 Status: draft by the Game Designer, 2026-12-23. Paper only: nothing is built until the friends' playtest says yes. **Every number is a guess** to keep in a settings file, and none has been tried. The rooms are in the Level Designer's `first-area-rooms.md`, compared with this sheet at `8a98155`. Where this differs from [plan-first-area.md](plan-first-area.md), this wins for the small version. Capitalised words are in [GLOSSARY.md](../GLOSSARY.md). Sizes are in units (a Lantern Spirit is 0.8), times in seconds.

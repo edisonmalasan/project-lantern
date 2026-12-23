@@ -24,7 +24,7 @@ Stone takes 2 swings at first. Better picks cut faster and 3 high. Digging must 
 
 ### What this asks of the Tether
 
-**The thread holds any sound block** (stone, timber, brass) in reach and in clear view, plus hooks and lamp posts that players place. It does not hold loose ground (rubble, silt, snow). So a ceiling's material tells you at a glance whether you can swing.
+**The thread holds any Firm Block** (stone, timber, brass) in reach and in clear view, plus hooks and lamp posts that players place. It does not hold loose ground (rubble, silt, snow). So a ceiling's material tells you at a glance whether you can swing.
 
 ## 2. Sizes and layers
 
@@ -141,7 +141,7 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 1. **Lay the ground line.** Gentle hills, never a step over 3 blocks, a flat stretch of 40 at the middle.
 2. **Band the layers**, with wavy borders.
 3. **Place biomes** left to right: Tide Flats at both edges, the Archive near one, Glasshouse and Ice Stores on opposite sides, Lamp Streets in the middle, Heartworks below them.
-4. **Cut chambers for swinging**, not noise alone: 20 to 40 wide, 8 to 14 high, with a ceiling of sound stone. Inside: floors and ledges at most 3 apart upwards, gaps of 4 (jump), 8 (dash) or 16 with hooks (thread).
+4. **Cut chambers for swinging**, not noise alone: 20 to 40 wide, 8 to 14 high, with a ceiling of firm stone. Inside: floors and ledges at most 3 apart upwards, gaps of 4 (jump), 8 (dash) or 16 with hooks (thread).
 5. **Join them** with tunnels at least 3 high and shafts with a ledge every 3 or a sound overhang every 5.
 6. **Roughen** walls with noise, never into the space steps 4 and 5 cleared.
 7. **Stamp handmade rooms:** boss places, ruins with treasure, Lamplighter's Rooms. Those that must stay whole get a shell that cannot be dug.
@@ -243,7 +243,7 @@ It leaves out spreading, time, weather, traps and water.
 ssssssssssssssssssssssssssssssssssssssssssssssssssss
 ```
 
-`#` stone (sound), `d` rubble and `s` silt (loose: no thread), `=` the Belfry's frame (drawn small here; the real one is about 28 by 13), `.` air, `S` start, `L` lamp, `o` hook, `c` chest, `F` spare flame, `p` pot, `v` brass ore.
+`#` stone (firm), `d` rubble and `s` silt (loose: no thread), `=` the Belfry's frame (drawn small here; the real one is about 28 by 13), `.` air, `S` start, `L` lamp, `o` hook, `c` chest, `F` spare flame, `p` pot, `v` brass ore.
 
 It is a sketch of what step 4 should cut: two chambers with ceilings to swing from, a shaft down, and ground to dig. It has not been walked by a checker.
 

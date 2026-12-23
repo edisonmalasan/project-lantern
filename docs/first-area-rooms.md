@@ -1,3 +1,5 @@
+**Old plan, from before the game became a sandbox** ([decision 15](decisions.md)). [design.md](design.md) wins wherever they differ. Good ideas here may be used again.
+
 # The first area, small version: the rooms
 
 Written 2026-12-23 by the Level Designer. Paper only: nothing is built until the friends' playtest says yes. The rules and numbers are the Game Designer's, in `first-area-rules.md`. All sizes are in units (a Lantern Spirit is 0.8 by 0.8). Capitalised words are in [GLOSSARY.md](../GLOSSARY.md). Nothing here has been tried in Unity.

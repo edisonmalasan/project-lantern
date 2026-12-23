@@ -1,3 +1,5 @@
+**Old plan, from before the game became a sandbox** ([decision 15](decisions.md)). [design.md](design.md) wins wherever they differ. Good ideas here may be used again.
+
 **Direction accepted on 2026-12-23** ([decision 6](decisions.md)). Names and details are still a draft.
 
 # Biomes: the Districts of the city

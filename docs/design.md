@@ -86,7 +86,7 @@ Exact rules and numbers belong to the Game Designer (#19).
 
 | Area | Decision |
 |---|---|
-| Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. Blade, spear and hammer come first |
+| Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. 40 are designed and the first eight chosen in [the weapons sheet](sandbox/weapons-and-rarity.md) |
 | Classes (4.1) | Close, far, Light and helpers. Your gear makes your Class, so you can change it at any time. Light weapons spend the same Light that heals |
 | Rarity (4.9) | Every item has one, shown by colour **and** mark, with its own sound when it drops. Never a danger's colour |
 | Modifiers (4.3) | An item can carry a small random change. A Resident can change it for coins, with the odds shown |

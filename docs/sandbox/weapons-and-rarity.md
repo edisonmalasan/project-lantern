@@ -416,15 +416,15 @@ Flame's big casts come on top, because the same Light would have healed you.
 
 The World sheet asks for these. First guesses, built on its rule that one swing cuts a column 2 blocks high and that digging stays slower than running (9 units a second).
 
-| Pick from stage | Loose ground: rubble, silt, snow | Sound ground: stone, timber, brass | Cuts | New ground it opens |
+| Pick from stage | Loose ground: rubble, silt, snow | Firm ground: stone, timber, brass | Cuts | New ground it opens |
 |---|---|---|---|---|
-| 1 | 3 blocks a second | 1.5 | 2 high | Loose and sound |
+| 1 | 3 blocks a second | 1.5 | 2 high | Loose and firm |
 | 3 | 4 | 2 | 2 high | Hard: dark granite, cold iron |
 | 5 | 5 | 3 | 3 high | Deep: the ground of the Furnace Deep |
 | 7 | 6 | 4 | 3 high | Everything but a boss's shell |
 
 - **Weapons do not dig.** Only the Runaway Gear eats ground, and only loose ground.
-- **What the thread holds:** I agree with the World sheet: sound and hard blocks, hooks and lamp posts. Not loose ground.
+- **What the thread holds:** I agree with the World sheet: firm and hard blocks, hooks and lamp posts. Not loose ground.
 - A pick is also a weak weapon of its stage (half damage), so nobody is helpless while digging.
 
 ## 6. Drops
@@ -521,11 +521,11 @@ Nothing here uses needles, silk, masks or thin silver swords. The moths are fold
 
 ## 9. To decide, and for others
 
-**For the Producer** (my recommendation is what the sheet already says):
+**Decided by the Producer on 2026-12-23: yes to all three** ([decision 17](../decisions.md)). The second is tried early and has a way back.
 
-1. **Raising old weapons** to a new stage. For: every weapon stays worth building. Against: a new find feels a little less urgent. I recommend yes.
-2. **Magic uses the same Light as healing**, instead of a second bar. For: a real choice, and passing Light means more. Against: a bad Flame player cannot heal. I recommend yes, and trying it early.
-3. **A boss lets you choose** between two weapons instead of rolling. I recommend yes.
+1. **Raising old weapons** to a new stage. For: every weapon stays worth building. Against: a new find feels a little less urgent. Yes.
+2. **Magic uses the same Light as healing**, instead of a second bar. For: a real choice, and passing Light means more. Against: a bad Flame player cannot heal. Yes, tried early.
+3. **A boss lets you choose** between two weapons instead of rolling. Yes.
 
 **For others**
 

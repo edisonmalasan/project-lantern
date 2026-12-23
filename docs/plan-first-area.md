@@ -1,3 +1,5 @@
+**Old plan, from before the game became a sandbox** ([decision 15](decisions.md)). [design.md](design.md) wins wherever they differ. Good ideas here may be used again.
+
 **Draft, not approved.**
 
 # The first area: how it plays

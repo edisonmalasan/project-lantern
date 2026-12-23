@@ -1,3 +1,5 @@
+**Old plan, from before the game became a sandbox** ([decision 15](decisions.md)). [design.md](design.md) wins wherever they differ. Good ideas here may be used again.
+
 # Team plan
 
 Written by the Producer on 2026-12-23, after all twelve roles gave their ideas. The Game Director settled the disagreements. [design.md](design.md) is the approved design. The changes in section 5 were made on 2026-12-23.
