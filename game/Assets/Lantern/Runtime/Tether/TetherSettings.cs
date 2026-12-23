@@ -94,9 +94,5 @@ namespace Lantern
         public Color lightPassColor = new Color(1f, 0.8f, 0.2f, 0.95f);
         [Tooltip("How thick the thread is drawn while Light is on its way, so colour is not the only sign.")]
         [Min(0.01f)] public float lightPassWidth = 0.22f;
-
-        [Header("Sound")]
-        [Tooltip("How loud the chime is that you hear when a friend's Tether takes hold of you.")]
-        [Range(0f, 1f)] public float attachSoundVolume = 0.5f;
     }
 }

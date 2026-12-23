@@ -44,7 +44,6 @@ namespace Lantern
         [SerializeField] private SpriteRenderer clapper;
 
         private BellBoss boss;
-        private AudioSource speaker;
         private PictureSheet metal, dangers;
         private Material material;
         private HitFlash flash, clapperFlash;
@@ -72,8 +71,6 @@ namespace Lantern
                 ? (float)boss.Health / boss.FullHealth
                 : -1f;
 
-        public int WinSoundsPlayed { get; private set; }
-
         /// <summary>The boss bar and the hint, which the display shows, are hidden while the pause menu is open.</summary>
         public bool IsTextShown => !PauseMenu.IsCovering;
 
@@ -82,7 +79,6 @@ namespace Lantern
         private void Awake()
         {
             boss = GetComponent<BellBoss>();
-            boss.Defeated += PlayWinSound;
             metal = PictureSheet.For("bell");
             dangers = PictureSheet.For("dangers");
             material = SpiritPictures.NewMaterial(clapper.sharedMaterial);
@@ -133,7 +129,6 @@ namespace Lantern
 
         private void OnDestroy()
         {
-            boss.Defeated -= PlayWinSound;
             Destroy(material);
             Destroy(snareMaterial);
         }
@@ -144,14 +139,6 @@ namespace Lantern
             flash = how;
             joltedAt = Time.time;
             joltWay = -joltWay;
-        }
-
-        private void PlayWinSound()
-        {
-            if (speaker == null)
-                speaker = gameObject.AddComponent<AudioSource>();
-            speaker.PlayOneShot(WinSound.Clip, CombatSettings.Current.hitSoundVolume);
-            WinSoundsPlayed++;
         }
 
         private void LateUpdate()
