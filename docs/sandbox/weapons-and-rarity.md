@@ -404,7 +404,7 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 
 - **Three slots at first, five by the end.** The fourth comes from Neverback, the fifth when the World changes.
 - **Kinds:** moving, thread, light, safety, finding. At most two of the same kind, so nobody fills all five with one thing.
-- **Joining:** two accessories can be joined at a workbench into one that does both and fills one slot. Only once, so no endless chains.
+- **Joining:** two Accessories can be joined at the Clock Bench into one that does both and fills one slot. Only once, so no endless chains.
 - **Never allowed:** one that stops a boss's hit, one that removes a warning, one that makes the thread longer than the camera shows.
 - **Examples:** *Felt Soles* (**moving**: your steps and landings make no sound, so sleeping Mobs stay asleep), *Stopped Button* (**standing still**: after one second without moving, Mobs take you for one of the stopped people and forget you, until you move or hit. Bosses are not fooled), its twin from the Crumble, *Loose Button* (**falling**: after half a second of falling without your thread, Mobs lose you, until one second after you land, or you hit something or take hold. Bosses are not fooled), *Porter's Grips* (on ice you stop when you let go, and still keep your speed while you run), *Spare Fuse* (your lamp lights twice as far for 5 seconds after a heal), *Second Knot* (hold on to a hook that has let go for half a second more), *Ear Trumpet* (ticks faster near something Striking or better).
 
@@ -420,7 +420,7 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 First evening | none | 100 | 0 | 20 | 20% | 20% | 10 | 30 (3) | – | – |
 | 2 First metal | Old Hush | 120 | 10 | 26 | 20% | 26% | 14 | 40 (3) | 1,050 | 2.6 min |
-| 3 Deep ground | Neverback | 140 | 20 | 34 | 20% | 25% | 20 | 70 (4) | 1,600 | 2.8 |
+| 3 Cold ground | Neverback | 140 | 20 | 34 | 20% | 25% | 20 | 70 (4) | 1,600 | 2.8 |
 | 4 Black water | The Little Minute | 160 | 30 | 42 | 20% | 25% | 28 | 110 (4) | 2,500 | 3.1 |
 | 5 The turn | Long Patience | 200 | 50 | 60 | 20% | 29% | 40 | 160 (4) | 3,800 | 3.3 |
 | **The World changes** | | | | | | | | | | |
@@ -454,8 +454,8 @@ The World sheet asks for these. First guesses, built on its rule that one swing 
 |---|---|---|---|---|
 | 1 | 3 blocks a second | 1.5 | 2 high | Loose and firm |
 | 3 | 4 | 2 | 2 high | Hard: dark granite, cold iron |
-| 5 | 5 | 3 | 3 high | Deep: the ground of the Foundry |
-| 7 | 6 | 4 | 3 high | Everything but a boss's shell |
+| 5 | 5 | 3 | 3 high | Deep: the bottom of the Deep Halls, with singing nickel |
+| 7 | 6 | 4 | 3 high | The hardest: the Heartworks and the Foundry, with clock silver. Everything but a boss's shell |
 
 - **Weapons do not dig.** Only the Runaway Gear eats ground, and only loose ground.
 - **What the thread holds:** I agree with the World sheet: firm and hard blocks, hooks and lamp posts. Not loose ground.
