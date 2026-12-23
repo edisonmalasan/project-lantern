@@ -204,3 +204,101 @@ A day is one round of the clock, 24 minutes. Weather is the Host's, the same for
 | TNT barrel | **Oil barrel**: a hit or a spark sets it off, 3 s | The label flame | Wheelhouse | 5 |
 | Cracked brick | **Cracked shelf**: breaks under you after 0.5 s | The crack, falling dust | Locked Library | 6 |
 | Rigged chest | **Ticking chest**: 1 s of ticking after the lid; step away | A thin red thread at the hinge. A friend can hold it shut with the Tether | Any, 1 chest in 30 | 5 |
+
+## 7. Seeds (step 8)
+
+They replace the list in [events-and-places.md](events-and-places.md) section 5. A seed changes the recipe or one World rule; the maker's checks run on every mix, and a mix that fails 20 attempts says so.
+
+### The nine special seeds
+
+Chosen from the New World list.
+
+**Both Troubles**
+The Hush starts in one half and the Crumble in the other.
+Both evils' finds, in one World.
+
+**Wax Works**
+Pools, rain and traps are wax; candle people's furniture everywhere.
+Sticky, slow and full of soft landings.
+
+**Iron Hour**
+Mobs and bosses hit harder and each boss gains one move from Very Hard.
+Better finds. A seed for players who have finished.
+
+**Birthday City**
+Lanterns everywhere, party hats, Residents arrive on the first day.
+Gentle and silly: the Parade can start at once.
+
+**Hungry Dark**
+Outside lamp light your own Light drains, and empty it costs health.
+Food matters: a meal slows the drain.
+
+**Harmless Walk**
+The sign at the start says there are no traps. There are five times as many.
+Every one still warns.
+
+**Upside Clock**
+You start in the Low Fires.
+The sky is the last place you reach.
+
+**One Roof**
+You start on one small roof in the High Spray with a lamp, a tree and a box.
+Everything else is far below or must be grown and fished.
+
+**Midnight Sharp** (joins them all)
+All eight above at once, with One Roof set in the Low Fires.
+Its own last boss: **All Hands**, the first three main bosses woken together (Game Designer).
+
+### The 38 secret seeds
+
+Each is words found on a plaque in some World. Once found, it is in the list and **may be mixed** with any other and with a special seed.
+
+| # | Name | The one change |
+|---|---|---|
+| 1 | High Water | sea level up to the Roofline |
+| 2 | Long Night | the clock stays in the Dim |
+| 3 | Loose Ceilings | chamber ceilings are rubble |
+| 4 | Raining Upwards | everywhere you jump higher and fall slower |
+| 5 | Every Lost Thing | the lost-property stall comes every Dim |
+| 6 | Everybody Home | the early Residents are there at the start |
+| 7 | Already Turned | the World begins after the Turning Point |
+| 8 | Sick City | every turnable Spot starts with the World's evil, but 60 round the start |
+| 9 | Wound Too Tight | the same with the Hurry |
+| 10 | Spotless | no starting patch of evil |
+| 11 | Restless Ground | creeping chances × 4 |
+| 12 | Two Libraries | a Locked Library near each edge |
+| 13 | No Sky | ground line at y = top − 8 |
+| 14 | Only Roofs | rock between chambers is air |
+| 15 | Wet Cellars | every chamber floor holds water 3 deep |
+| 16 | Dry City | no water pools |
+| 17 | Brass Cellars | pools below the Under-streets are molten brass |
+| 18 | Rich Seams | ore veins × 2 |
+| 19 | No Shears | Wick Snippers never appear |
+| 20 | Full Pockets | chests × 2 |
+| 21 | Pottery | pots × 3 |
+| 22 | Orchard Streets | trees × 3 |
+| 23 | Bare Streets | no trees; timber only from beams |
+| 24 | Rush Hour | Mob caps + 3 |
+| 25 | Nobody Out | no ordinary Mobs |
+| 26 | Golden Day | Gilded Mobs 1 in 20 |
+| 27 | Big Ones | every ordinary Mob is Winding |
+| 28 | Hooks Everywhere | fixed hooks × 5 |
+| 29 | Frozen Street | surface ground is ice |
+| 30 | Springy | a long fall bounces you |
+| 31 | Never Still | wind never below 25 |
+| 32 | Always Spraying | Spray without end |
+| 33 | Loud Sky | every Spray is a thunderstorm |
+| 34 | Unseen City | natural Blocks are drawn only inside your Light |
+| 35 | Wet Paint | every natural Block has a random paint |
+| 36 | Little Flame | your Light reaches half as far |
+| 37 | Bright Burns | in the Bright, outdoors, you lose 2% of health a second without a hat or shade, never the last of it |
+| 38 | Far Homes | each Team starts at its own lamp, far apart |
+
+**Who wins in a mix:** 8, 9, 10 and Both Troubles' patches: only one of 8, 9, 10. 15 or 16, not both. 22 or 23. With 25, seeds 24, 26 and 27 do nothing. 13, 14, Upside Clock and One Roof: only one. The New World list greys out what cannot join and says why.
+
+## What I doubt
+
+- **13, 14, One Roof and 38** are not small: each needs its own start and its own checks.
+- Block counts are untried: a made Biome may be too cheap, a natural one may not reach its number.
+- Creeping over a Large World may cost the Host too much; it may have to creep only in chunks seen.
+- Puddle Jack, Grit Whirl and All Hands are only names here.
