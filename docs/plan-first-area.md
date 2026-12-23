@@ -145,7 +145,9 @@ One is worn at a time, changed at the Base or a checkpoint. An outfit changes on
 | Outfit | Its rule | With a friend |
 |---|---|---|
 | **Lamplighter's Coat** | Healing takes 0.6 s instead of 0.8 | Passing Light also takes 0.6 s |
-| **Bell Coat** | Every 20 s, one hit rings off and does no damage. Not the Snare: that is for a friend to solve | A friend tethered to you can use the ring instead |
+| **Bell Coat** | Finishing a heal sends out a small ring that pushes small enemies away. It does no damage and does not move a boss | The ring also clears the space around a friend or Ghost beside you |
+
+**What this breaks:** the Bell Coat is earned after most enemies are behind you, and in the smallest version only room 4 has any, so room 11 needs a Trundler or two to use it on.
 
 ### Small rewards for exploring
 

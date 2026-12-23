@@ -147,6 +147,25 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator AHitThatNoLongerCountsStillCancelsTheHealOnBothSides()
+        {
+            yield return Connect(badConnection: true);
+            yield return SpawnDummy(FarAway, Keep);
+            yield return HurtGuestAndGiveLight(3);
+            guest.SetHealing(true);
+            yield return HostGuestRig.WaitUntil(() => guestOnHost.ShowsHealing, "the Host to know of the heal");
+
+            // The Host refuses it, as it does a wave that touches a Guest just after the Bell's attack was called off.
+            Assert.IsTrue(guest.Touched(dummyOnGuest, 7, FarAway));
+            Assert.IsFalse(guest.ShouldStandStill);
+            yield return new WaitForSeconds(1.3f);
+
+            Assert.IsFalse(guestOnHost.ShowsHealing);
+            Assert.AreEqual(4, guestOnHost.Health, "Neither hurt nor healed.");
+            Assert.AreEqual(3, guestOnHost.Light);
+        }
+
+        [UnityTest]
         public IEnumerator DamageTheHostDealsAlsoCancelsAHeal()
         {
             yield return Connect(badConnection: true);

@@ -1,0 +1,117 @@
+# When testing is safe
+
+For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest` since commit `226fa4a` compiles, but **has not been tested in Unity**.
+
+**Do not start until the Producer says the PC is safe.** If the PC restarts at any point, stop and tell the Producer.
+
+> **Still arriving.** The Producer says when each is merged. Then add its tests to part 1 and its checks to part 2.
+>
+> - [ ] **Artist:** new look in the game, sparks and dust
+> - [ ] **UI/UX:** health and Light display, boss bar, button prompts, the line after a loss (the facts are ready, but nothing shows them yet)
+> - [ ] **Sound:** music and the ten effects
+
+## 1. Tests, in order (Lead Programmer)
+
+Before starting: push everything to GitHub, close the Unity Editor and close Steam. Use a fresh clone if the PC's memory was faulty. Work in PowerShell from the repo root.
+
+**Small groups.** Paste this once:
+
+```powershell
+function Test-Group { foreach ($t in $args) {
+  python tools/unity.py test ./game --mode PlayMode --filter $t --output "game/TestResults/$t.xml" --timeout 1800 --non-interactive -- -nographics
+  if ($LASTEXITCODE -ne 0) { Write-Host "STOP: $t"; break } } }
+```
+
+Then run one line at a time. It stops at the first problem. Fix that before the next line.
+
+```powershell
+Test-Group GameOptionsTests CameraTests MenuTests SteamSessionTests
+Test-Group MovementTests CombatControlsTests HurtAndHealTests BladeTests
+Test-Group BellArenaTests BellClapperTests BellFightTests BellSoloTests
+Test-Group BellSnareTests BellLossTests BellShakeTests
+Test-Group SpiritFigureTests SpiritLookTests GhostTests ReviveTests RestartTests
+Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
+```
+
+| Line | What it checks |
+|---|---|
+| 1 | Saved settings, camera shake, menus, inviting through a pretend Steam |
+| 2 | Early attack and dash, jump with dash, a late heal |
+| 3 | One swing hurts the Clapper or the Bell |
+| 4 | Snare, facts after a loss, when the camera shakes |
+| 5 | Drawn characters and the Ghost on both screens, starting again |
+| 6 | The thread starts at the flame, healing and hits while swinging, passing Light |
+
+This holds every "run first" list the roles sent, without repeats, plus `BellClapperTests`, because the code it checks changed. Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
+
+**One full run.** About 25 minutes, or longer in a fresh clone. This gives it 60 minutes, because plain `python tools/unity.py` stops at 30:
+
+```powershell
+python tools/unity.py test ./game --mode PlayMode --output game/TestResults/playmode.xml --timeout 3600 --non-interactive -- -nographics
+```
+
+It must end with `exit 0`. Exit 8 means a test failed or the code did not compile: look for `Failed` in the `.xml` file.
+
+**The zip.** Commit first, then:
+
+```powershell
+python tools/build.py
+```
+
+It prints where the zip is. Keep the old plain-shapes zip as a fallback.
+
+## 2. What to look at by hand (you, 15 minutes)
+
+Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong; you do not need to know why.
+
+**Alone (8 minutes).** Press **Play**.
+
+| Try | Good if |
+|---|---|
+| Run, jump, swing, heal | You always know where you are, and the character looks right |
+| Press jump and dash together, ten times | You get both every time. Neither press is lost |
+| Let a Slam land near you | The shake feels like **weight**. If it feels like the camera **zooms**, say so: the view closes in slightly while it shakes |
+| Break the Clapper on purpose: stand close and hit it, or swing up from under its middle | You can choose the Clapper or the Bell, and see which one you hit |
+| Escape > Controls, then Settings | You can read everything. Shake off stops the shake. Settings are still there after closing the game |
+| Listen | No sound is missing, too loud or annoying. Music and Effects levels change what they should |
+
+**The menu in a small window (2 minutes).** Close the game. In the unzipped folder, click the address bar, type `powershell`, press Enter, and paste:
+
+```powershell
+& ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 1024 -screen-height 768
+```
+
+Open **Controls** and **Settings**. Check that no words are cut off at the sides. The Controls page is the likeliest to fail in this narrow shape.
+
+**With a second window (5 minutes).** Paste this twice to open two games:
+
+```powershell
+& ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 960 -screen-height 540
+```
+
+Press **Play** in one. In the other, type `127.0.0.1` and press **Join**. Keys reach only the window you clicked last.
+
+- The player who pressed **Play** is gold and the one who joined is green, in both windows. In each window an arrow marks your own.
+- Run, swing and heal in one window. The other shows the same.
+- Let one player fall. The Ghost is clear, and standing next to it brings them back.
+- Let both fall. The fight starts again in both windows.
+
+## 3. What you must decide
+
+| Question | The team recommends |
+|---|---|
+| Do you approve the look? Open `docs/design-system/index.html` | **Yes, if you like it.** The Art Director checks each picture first. Nothing joins the main game without your yes |
+| Do outfits belong in the game? | **Yes, kept small:** one at a time, one rule each, no armour points. For example, with the Bell Coat, finishing a heal pushes small enemies away |
+| Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
+| Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Yes, stop it.** Otherwise players can skip parts of later rooms |
+
+**Changes to `design.md`** (section 5 of the [team plan](team-plan.md)). The team recommends yes to each:
+
+| Change | In short |
+|---|---|
+| Outfits | Add them, if you said yes above |
+| Boss rewards | Winning always gives the new move. Breaking the Boss Part gives the outfit |
+| Weapons | Each has its own Tether move. One new weapon per area |
+| Story | Add it, if you said yes above. Beating a boss changes the city |
+| Who draws | The Artist and Animator thread does all art and animation |
+| Style | Add "hand-drawn, elegant, with lamp heads and clock parts" |

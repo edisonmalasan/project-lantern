@@ -94,6 +94,10 @@ def controls():
     return "\n".join(f"{row[0]:<20}{row[1]:<26}{''.join(row[2:])}".rstrip() for row in rows)
 
 
+def play_me(date, commit):
+    return PLAY_ME.format(date=date, commit=commit, controls=controls())
+
+
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
@@ -180,7 +184,7 @@ def main():
         if path.name.lower() in STEAM_FILES or path.suffix == ".pdb":
             path.unlink()
     remove_pc_paths(folder)
-    (folder / "PLAY-ME.txt").write_text(PLAY_ME.format(date=date, commit=commit, controls=controls()), encoding="utf-8")
+    (folder / "PLAY-ME.txt").write_text(play_me(date, commit), encoding="utf-8")
     (folder / "THIRD-PARTY-NOTICES.txt").write_text(notices(), encoding="utf-8")
 
     # Zip under another name first, so that an interrupted run cannot leave half a zip.

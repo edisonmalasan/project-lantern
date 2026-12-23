@@ -1,0 +1,17 @@
+{
+ "name": "signs",
+ "pixelsPerUnit": 200,
+ "width": 256,
+ "height": 104,
+ "parts": [
+  {
+   "name": "own-marker",
+   "x": 6,
+   "y": 6,
+   "width": 104,
+   "height": 92,
+   "hingeX": 52,
+   "hingeY": 80
+  }
+ ]
+}

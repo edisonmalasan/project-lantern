@@ -4,7 +4,7 @@ Agreed with the lead on 2026-12-23. The drawings are code, so they are turned in
 
 ## Order
 
-1. **First slice:** Wick as your own character and Reed as the friend's, with idle, run, jump, fall and swing, seen correctly on both PCs. The lead reviews this before anything else is built.
+1. **First slice:** Wick and Reed, with idle, run, jump, fall and swing, seen correctly on both PCs. The lead reviews this before anything else is built.
 2. The other moves, the Ghost, the hit flash and the Tether's thread.
 3. Room and hooks.
 4. The Bell and its attacks.
@@ -42,7 +42,7 @@ Pictures from the running game: `pictures/game-moves.png`, and both screens at t
 |---|---|
 | Hit flash | Every part turns white, by `Figure.shader` |
 | Hit pause | The pose holds still where the hit happened, with the blade stretched out. Only the attacker sees it, and the game runs on |
-| Own and friend | Wick and Reed, and the white arrow head over your own |
+| Who is who | The Host is Wick and the Guest is Reed on both screens, and a white arrow head marks your own. **Written, not yet run in Unity** |
 | The Tether's thread | Starts and ends at a flame. The line itself is still plain |
 | A friend's heal | Shown. `LanternVitals.ShowsHealing` is for drawing only: the Host tells the others, and no rule may read it. **Written, not yet run in Unity** |
 | The Ghost | The same lamp with its flame out. The smoke trails, and the ember grows during a revive (`SpiritFigure.Float`, `SpiritRig.ArrangeGhost`). The revive bar is still plain and sits over the arrow head. **Written, not yet run in Unity** |

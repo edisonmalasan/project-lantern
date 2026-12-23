@@ -91,7 +91,7 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 - `BellShake` shakes the camera for a Slam landing, the Clapper breaking and the final blow, and nothing else. `GameOptions.CameraShake` is the player's saved choice.
 - A Ghost's shove knocks away a Toll ring or a Slam's wave.
 - The room is wider than the screen, so every warning must be in view from either end: a Sweep and a Slam show the area that will hurt right across the room (`BellWarningViewTests`).
-- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. Your own Lantern Spirit is drawn as Wick, gold with an arrow head over it; a friend's as Reed, taller and green (`SpiritLook`).
+- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. The Host is drawn as Wick, gold, and the Guest as Reed, taller and green, the same on both screens; a white arrow head marks your own (`SpiritLook`).
 - What hurts or can be hit is a box and is drawn with `Art/Square.png`; hooks and glows stay round.
 - Tune numbers in `Assets/Lantern/Resources/BellSettings.asset`.
 - The code is in `Lantern/Runtime/Boss`. `BellBoss` holds the Host's rules, each attack is a `BellPattern` class and `BellLook` draws it. `RoomBoss` (added by `GameSceneStart`) hangs the Bell in the scene's `BossArena` once this PC hosts.
@@ -117,6 +117,14 @@ The script waits its turn if another agent is using Unity, then prints a short s
 Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.
 
 Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that connects over the local network.
+
+### Check without Unity
+
+```powershell
+python tools/check.py --library PATH   # PATH: a game/Library folder Unity made; leave it out if this copy has one
+```
+
+It compiles all code and checks `.meta` files, references, `Resources.Load` paths, LFS files, file sizes and the zip's texts. It never starts Unity, so it cannot show that the game works. `python tools/check_test.py --library PATH` proves that each check can fail; run it after changing `check.py`.
 
 ### Make a playtest build
 

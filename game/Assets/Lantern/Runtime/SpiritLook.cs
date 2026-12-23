@@ -3,75 +3,51 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// Tells this player's Lantern Spirit and a friend's apart on one screen, by shape and by colour. Your own is
-    /// drawn as Wick, small and gold with a round lamp and a white arrow head over it; a friend's is drawn as Reed,
-    /// tall and green with a long lamp.
+    /// Who a Lantern Spirit is, the same on every screen: the Host's is drawn as Wick, small and gold with a round
+    /// lamp, and the Guest's as Reed, tall and green with a long lamp. On each screen a white arrow head hangs over
+    /// the one that is this player's own.
     /// </summary>
     public sealed class SpiritLook : MonoBehaviour
     {
-        private static readonly Color FriendColour = new Color(0.45f, 0.88f, 0.5f);
-        private static readonly Color Marker = new Color(1f, 1f, 1f, 0.9f);
-        private const string OwnFigure = "wick", FriendFigure = "reed";
-        // Over the lamp of the tallest move.
-        private const float MarkerAbove = 1.15f;
+        private const string HostFigure = "wick", GuestFigure = "reed";
+        private static readonly Color GuestColour = new Color(0.45f, 0.88f, 0.5f);
+        // The tip of the arrow head, over the lamp of the tallest move.
+        private const float MarkerAbove = 1.12f;
 
-        private static Sprite square;
-
-        private SpriteRenderer body;
+        private SpriteRenderer body, marker;
         private SpiritFigure figure;
-        private SpriteRenderer[] marker;
-        private Color ownColour;
+        private Color hostColour;
 
-        /// <summary>Whether this screen shows it as this player's own.</summary>
-        public bool ShowsOwn => marker != null && marker[0].enabled;
+        /// <summary>Whether this screen marks it as this player's own.</summary>
+        public bool ShowsOwn => marker != null && marker.enabled;
 
-        /// <summary>Whether this screen shows it as a friend's.</summary>
-        public bool ShowsFriend => figure != null && figure.Character == FriendFigure;
-
-        internal void Show(bool isOwn)
+        internal void Show(bool isOwn, bool isHosts)
         {
             if (body == null)
                 Build();
 
             // The plain shape is see-through under the figure. It keeps its colour, which tells the two apart in code.
-            Color colour = isOwn ? ownColour : FriendColour;
+            Color colour = isHosts ? hostColour : GuestColour;
             body.color = new Color(colour.r, colour.g, colour.b, 0f);
-            figure.Show(isOwn ? OwnFigure : FriendFigure);
-            foreach (SpriteRenderer bar in marker)
-                bar.enabled = isOwn;
+            figure.Show(isHosts ? HostFigure : GuestFigure);
+            marker.enabled = isOwn;
         }
 
         private void Build()
         {
             body = GetComponent<SpriteRenderer>();
-            ownColour = body.color;
+            hostColour = body.color;
             figure = gameObject.AddComponent<SpiritFigure>();
-            // A small V, pointing down at the player.
-            marker = new[]
-            {
-                Shape("OwnMarker", new Vector2(-0.09f, MarkerAbove), new Vector2(0.27f, 0.09f), -45f, Marker, 3),
-                Shape("OwnMarker", new Vector2(0.09f, MarkerAbove), new Vector2(0.27f, 0.09f), 45f, Marker, 3)
-            };
-        }
 
-        /// <summary>A part with a position and size in world units.</summary>
-        private SpriteRenderer Shape(string name, Vector2 position, Vector2 size, float turned, Color colour, int above)
-        {
-            var part = new GameObject(name).AddComponent<SpriteRenderer>();
-            part.transform.SetParent(transform, false);
-            Vector2 scale = transform.lossyScale;
-            part.transform.localPosition = position / scale;
-            part.transform.localScale = size / scale;
-            part.transform.localRotation = Quaternion.Euler(0f, 0f, turned);
-            part.sprite = Square;
-            part.sharedMaterial = body.sharedMaterial;
-            part.color = colour;
-            part.sortingOrder = body.sortingOrder + above;
-            return part;
+            marker = new GameObject("OwnMarker").AddComponent<SpriteRenderer>();
+            marker.transform.SetParent(transform, false);
+            // The picture is drawn at the size it has in the world, whatever the size of the Lantern Spirit.
+            float scale = transform.lossyScale.y;
+            marker.transform.localPosition = new Vector3(0f, MarkerAbove / scale, 0f);
+            marker.transform.localScale = Vector3.one / scale;
+            marker.sprite = PictureSheet.For("signs")["own-marker"];
+            marker.sharedMaterial = body.sharedMaterial;
+            marker.sortingOrder = body.sortingOrder + 3;
         }
-
-        private static Sprite Square => square != null
-            ? square
-            : square = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 0.5f), 4f);
     }
 }
