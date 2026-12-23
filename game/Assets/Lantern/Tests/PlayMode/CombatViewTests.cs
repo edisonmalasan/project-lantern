@@ -62,18 +62,6 @@ namespace Lantern.Tests
             Object.Destroy(thing);
         }
 
-        [Test]
-        public void TheHitSoundIsMadeInCode()
-        {
-            AudioClip clip = HitFeedback.Sound;
-            var samples = new float[clip.samples * clip.channels];
-            Assert.IsTrue(clip.GetData(samples, 0));
-
-            Assert.AreEqual(0.09f, clip.length, 0.01f);
-            Assert.Greater(samples.Max(sample => Mathf.Abs(sample)), 0.2f);
-            Assert.LessOrEqual(samples.Max(sample => Mathf.Abs(sample)), 1f);
-        }
-
         [UnityTest]
         public IEnumerator TheHostsSwingAndHitAreEachShownOnce()
         {

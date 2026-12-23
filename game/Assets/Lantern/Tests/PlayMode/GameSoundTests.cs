@@ -124,11 +124,9 @@ namespace Lantern.Tests
             {
                 yield return StartFight();
                 bell.GetComponent<Damageable>().TakeHit(999, null);
-                while (bellOnGuest.Phase != BellPhase.Defeated)
-                    yield return null;
+                yield return HostGuestRig.WaitUntil(() => bellOnGuest.Phase == BellPhase.Defeated, "the win");
 
-                // As if the message that ends the attack came later than the news of the win. Before this frame's
-                // LateUpdate, in which GameSound first sees the win.
+                // As if the message that ends the attack came later than the news of the win.
                 var order = new BellOrder { Number = 999, Move = BellMove.Slam, TargetId = -1, Speed = 1f };
                 SetOnGuest("pattern", BellPattern.For(order, settings));
                 SetOnGuest("patternStartsAt", Time.time - 0.1f);
