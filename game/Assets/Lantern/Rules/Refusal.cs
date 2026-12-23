@@ -18,6 +18,10 @@ namespace Lantern.Rules
         /// <summary>A player or Mob stands where the Block would be.</summary>
         SomebodyThere = 7,
         /// <summary>Air, a Frame, or something this game does not know.</summary>
-        CannotBePlaced = 8
+        CannotBePlaced = 8,
+        /// <summary>Another Block is there now than the one the player saw.</summary>
+        Changed = 9,
+        /// <summary>This request, or a later one of the same player, was answered before.</summary>
+        AlreadyAnswered = 10
     }
 }
