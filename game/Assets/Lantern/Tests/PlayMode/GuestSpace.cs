@@ -148,6 +148,8 @@ namespace Lantern.Tests
         /// <summary>
         /// Shows a body on its way from where the last step found it to where that step put it, if it asks for that
         /// with its interpolation setting. Only the picture glides: the body is back in its real place for each step.
+        /// An instant move cuts. One limit: after Physics2D.SyncTransforms between steps, the body reads as being where
+        /// the picture is until the next frame.
         /// </summary>
         private sealed class Glide
         {
@@ -155,18 +157,30 @@ namespace Lantern.Tests
             private Vector2 from, to;
             // Where this left the picture. Found anywhere else, somebody moved it, and it stays there.
             private Vector3 shown;
-            private bool gliding;
+            private bool gliding, cut;
 
-            public Glide(Rigidbody2D body) => this.body = body;
+            public Glide(Rigidbody2D body)
+            {
+                this.body = body;
+                if (body.TryGetComponent(out LanternMovement movement))
+                    movement.Teleported += () => cut = true;
+            }
 
             public bool IsGone => body == null;
 
             public bool IsOf(Rigidbody2D other) => body == other;
 
-            public void BeforeStep() => from = body.position;
+            public void BeforeStep()
+            {
+                from = body.position;
+                cut = false;
+            }
 
+            // A FallReturn moves a player instantly inside the step itself.
             public void AfterStep()
             {
+                if (IsGone)
+                    return;
                 to = body.position;
                 shown = body.transform.position;
                 gliding = body.interpolation == RigidbodyInterpolation2D.Interpolate && body.gameObject.activeInHierarchy;
@@ -195,7 +209,7 @@ namespace Lantern.Tests
                     body.position = to;
             }
 
-            private bool IsUntouched() => gliding = gliding && body.transform.position == shown;
+            private bool IsUntouched() => gliding = gliding && !cut && body.transform.position == shown;
 
             private void MovePicture(Vector2 there)
             {
