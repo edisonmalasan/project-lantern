@@ -35,7 +35,7 @@ namespace Lantern
 
         /// <summary>Whether a piece with this picture is seen now. For tests.</summary>
         internal bool Shows(string picture) =>
-            pieces.Exists(piece => piece.Age < piece.Lasts && piece.Shape.sprite.name == picture);
+            holder != null && pieces.Exists(piece => piece.Age < piece.Lasts && piece.Shape.sprite.name == picture);
 
         /// <summary>Those of this thing, which makes them if it has none yet.</summary>
         public static Sparks Of(GameObject thing) =>
@@ -97,6 +97,7 @@ namespace Lantern
 
         private void Add(string picture, Vector2 at, Vector2 speed, float turn, float lasts, Vector2 from, Vector2 to, Color colour, int order)
         {
+            ForgetLost();
             Piece piece = null;
             foreach (Piece one in pieces)
                 if (one.Age >= one.Lasts)
@@ -131,6 +132,15 @@ namespace Lantern
             enabled = true;
         }
 
+        /// <summary>The scene the pieces were made in can go while the thing they belong to stays.</summary>
+        private void ForgetLost()
+        {
+            if (holder != null)
+                return;
+            pieces.Clear();
+            Shown = 0;
+        }
+
         private void Build()
         {
             // Not under the thing itself: that moves, turns and is scaled.
@@ -149,6 +159,7 @@ namespace Lantern
 
         private void LateUpdate()
         {
+            ForgetLost();
             Shown = 0;
             foreach (Piece piece in pieces)
             {

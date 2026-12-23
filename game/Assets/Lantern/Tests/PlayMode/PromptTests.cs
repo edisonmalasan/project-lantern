@@ -164,9 +164,7 @@ namespace Lantern.Tests
             yield return EnterArena();
             TakeOver();
             yield return StartFight();
-            bell.Clapper.TakeHit(99, null);
-            yield return HostGuestRig.WaitUntil(
-                () => bellOnGuest.IsClapperBroken && bellOnGuest.Phase == BellPhase.Fighting, "the second phase");
+            yield return BreakClapper();
             Place(host, new Vector2(-2f, 0f));
             Place(guest, new Vector2(-5f, 0f));
             yield return new WaitForSeconds(0.5f);

@@ -98,9 +98,7 @@ namespace Lantern.Tests
         public IEnumerator ADoubledHitOnTheOpenWeakPointGivesOneLight([Values] bool hostHits)
         {
             yield return Begin(hostHits);
-            bell.Clapper.TakeHit(99, null);
-            yield return HostGuestRig.WaitUntil(
-                () => bellOnGuest.IsClapperBroken && bellOnGuest.Phase == BellPhase.Fighting, "the second phase");
+            yield return BreakClapper();
             yield return StickInTheFloor();
             Assert.IsTrue(bell.HoldWeakPointOpen(4f, friendOnHost));
 
@@ -136,7 +134,8 @@ namespace Lantern.Tests
         private IEnumerator StickInTheFloor()
         {
             Place(hitter, new Vector2(3f, 0f));
-            Place(friend, new Vector2(SlamX, 0f));
+            // Long enough for their older places, still on the way to the Host, to have arrived.
+            yield return HoldAt(friend, new Vector2(SlamX, 0f), 0.5f);
             yield return HostGuestRig.WaitUntil(
                 () => Mathf.Abs(friendOnHost.transform.position.x - SlamX) < 0.1f, "the Host to see the friend there");
             yield return Attack(BellMove.Slam, friendOnHost);

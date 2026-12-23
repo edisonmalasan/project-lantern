@@ -82,16 +82,18 @@ namespace Lantern.Tests
         public IEnumerator ASwingShowsTheBladeOnBothScreens()
         {
             yield return Connect(badConnection: true);
+            yield return OldPlacesArrive();
 
+            // The blade shows as soon as the swing is known, and the figure turns later in the same frame.
             Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Left));
-            yield return HostGuestRig.WaitUntil(() => Slash(guest).enabled, "the owner to see the swing");
-            Assert.AreEqual(-1f, Figure(guest).Facing, "It turns to where it swings.");
+            yield return HostGuestRig.WaitUntil(
+                () => Slash(guest).enabled && Figure(guest).Facing == -1f, "the owner to see it turn and swing");
             Bounds blade = Slash(guest).bounds;
             Assert.AreEqual(guest.transform.position.x - CombatSettings.Current.bladeReach, blade.min.x, 0.15f, "As far as the blade reaches.");
             Assert.AreEqual(guest.transform.position.x, blade.max.x, 0.1f);
 
-            yield return HostGuestRig.WaitUntil(() => Slash(guestOnHost).enabled, "the friend to see the swing");
-            Assert.AreEqual(-1f, Figure(guestOnHost).Facing);
+            yield return HostGuestRig.WaitUntil(
+                () => Slash(guestOnHost).enabled && Figure(guestOnHost).Facing == -1f, "the friend to see it turn and swing");
             yield return HostGuestRig.WaitUntil(
                 () => !Slash(guest).enabled && !Slash(guestOnHost).enabled, "the swing to fade");
         }
@@ -100,6 +102,7 @@ namespace Lantern.Tests
         public IEnumerator ADashRightAfterASwingFacesTheWayItDashes()
         {
             yield return Connect(badConnection: true);
+            yield return OldPlacesArrive();
             guestInput.Move = 1f;
             yield return BothShow(SpiritMove.Run, 1f);
 
@@ -114,7 +117,8 @@ namespace Lantern.Tests
                 {
                     foreach (LanternVitals seen in new[] { guest, guestOnHost })
                         if (Figure(seen).Move == SpiritMove.Dash)
-                            Assert.AreEqual(1f, Figure(seen).Facing, "It never dashes backwards.");
+                            Assert.AreEqual(1f, Figure(seen).Facing,
+                                $"It never dashes backwards. {(seen == guest ? "Owner" : "Friend")} at {seen.transform.position.x}, a frame of {Time.deltaTime} s.");
                     if (Slash(guest).enabled)
                         Assert.Less(Slash(guest).bounds.center.x, Figure(guest).transform.position.x, "The blade stays where it hit.");
                     own |= Figure(guest).Move == SpiritMove.Dash;
@@ -191,6 +195,22 @@ namespace Lantern.Tests
             yield return BothMake("puff", "sliver");
         }
 
+        [UnityTest]
+        public IEnumerator AnInstantMoveOutOfAFallRaisesNoDust()
+        {
+            yield return Connect();
+            Movement(guest).Teleport(GuestStart + new Vector2(0f, 30f));
+            yield return HostGuestRig.WaitUntil(() => Movement(guest).Velocity.y < -10f, "a fast fall");
+            yield return SparksSettle();
+            Movement(guest).Teleport(GuestStart);
+            for (float until = Time.time + 0.3f; Time.time < until;)
+            {
+                Assert.IsFalse(SparksOf(guest).Shows("puff"));
+                yield return null;
+            }
+            Assert.IsTrue(Movement(guest).IsGrounded);
+        }
+
         [Test]
         public void AFallingCoatNeverLiftsPastTheBody([Values(-9f, 0f, 9f)] float ahead)
         {
@@ -265,6 +285,15 @@ namespace Lantern.Tests
                 Assert.IsFalse(own.ShowsHealing || friends.ShowsHealing);
                 Assert.AreEqual(3, onHost.Health, "It was cancelled, not finished.");
             }
+        }
+
+        /// <summary>
+        /// Connect puts the friend's copy in its place by hand, while older places are still on their way. Until those
+        /// have arrived, the copy jumps back and forth, and that looks like dashes.
+        /// </summary>
+        private static IEnumerator OldPlacesArrive()
+        {
+            yield return new WaitForSeconds(0.4f);
         }
 
         /// <summary>Waits until each screen has shown this move and side, not always in the same moment.</summary>

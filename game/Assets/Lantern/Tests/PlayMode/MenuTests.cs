@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using FishNet.Connection;
 using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -16,6 +17,7 @@ using UnityEngine.UI;
 namespace Lantern.Tests
 {
     /// <summary>The real scenes and menus, worked with a pretend keyboard or controller and no mouse.</summary>
+    [MenuTests.CleansUpAfterAFailure]
     public sealed class MenuTests
     {
         private static int emptyScenes;
@@ -27,10 +29,12 @@ namespace Lantern.Tests
         private Gamepad gamepad;
         private ushort port;
         private SteamStandIn steamStandIn;
+        private static MenuTests unfinished;
 
         [SetUp]
         public void PlugInDevices()
         {
+            unfinished = this;
             GameOptions.ReadAgain("Test ");
             GameOptions.Erase();
             // Tests run without a focused window, which would otherwise swallow all input.
@@ -61,6 +65,14 @@ namespace Lantern.Tests
             if (steamStandIn != null)
                 Object.Destroy(steamStandIn.Service.gameObject);
             steamStandIn = null;
+            yield return UnloadScenes();
+            PutBack();
+            unfinished = null;
+        }
+
+        /// <summary>Leaves an empty scene, so that nothing of a menu or of the arena stays for the next test.</summary>
+        private static IEnumerator UnloadScenes()
+        {
             Scene empty = SceneManager.CreateScene($"Empty {emptyScenes++}");
             SceneManager.SetActiveScene(empty);
             for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
@@ -69,7 +81,54 @@ namespace Lantern.Tests
                 if (scene != empty && (scene.name == GameSession.StartScene || scene.name == GameSession.GameScene))
                     yield return SceneManager.UnloadSceneAsync(scene);
             }
+        }
 
+        /// <summary>
+        /// Unity stops the clean-up above when an error comes during it. What then stays would go on making errors, and
+        /// those fail the next test before its SetUp has even begun. So this comes straight after the test that failed.
+        /// </summary>
+        [System.AttributeUsage(System.AttributeTargets.Class)]
+        private sealed class CleansUpAfterAFailureAttribute : NUnitAttribute, IOuterUnityTestAction
+        {
+            public IEnumerator BeforeTest(ITest test)
+            {
+                yield break;
+            }
+
+            public IEnumerator AfterTest(ITest test)
+            {
+                if (unfinished == null)
+                    yield break;
+                unfinished.RemoveWhatAFailedTestLeft();
+                unfinished = null;
+                IEnumerator unloading = UnloadScenes();
+                while (unloading.MoveNext())
+                    yield return unloading.Current;
+            }
+        }
+
+        private void RemoveWhatAFailedTestLeft()
+        {
+            foreach (GameSession session in Object.FindObjectsByType<GameSession>())
+            {
+                if (session.Network != null)
+                {
+                    session.Network.ClientManager.StopConnection();
+                    session.Network.ServerManager.StopConnection(true);
+                }
+                Object.DestroyImmediate(session.gameObject);
+            }
+            foreach (LanternSpirit spirit in Object.FindObjectsByType<LanternSpirit>())
+                Object.DestroyImmediate(spirit.gameObject);
+            if (steamStandIn != null && steamStandIn.Service != null)
+                Object.DestroyImmediate(steamStandIn.Service.gameObject);
+            sessions.Clear();
+            steamStandIn = null;
+            PutBack();
+        }
+
+        private void PutBack()
+        {
             GameOptions.Erase();
             GameOptions.ReadAgain("");
             StartScreen.CloseGame = Application.Quit;
