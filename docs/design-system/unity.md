@@ -42,6 +42,7 @@ Pictures from the running game: `pictures/game-moves.png`, and both screens at t
 |---|---|
 | `art/sheets.js` | Which drawings the game needs besides the Lantern Spirits, and round which point each is drawn. |
 | `game/Assets/Lantern/Resources/Drawn` | Made by `node docs/design-system/tools/build-sheets.mjs [name]`: a sheet of pictures and a list of what lies where. Never change these by hand. |
+| `art/hud.js`, `Resources/Hud` | The pictures of the display on screen, one file each, made by `node docs/design-system/tools/build-hud.mjs`. `HudPictures` finds them by name, and draws a plain shape for one that is missing. `pictures/hud.png` shows them laid out. |
 | `PictureSheet` | Cuts a sheet: `PictureSheet.For("dangers")["wave"]`. A missing picture becomes a plain shape of the right size (`PlainShapes`) and one error, so it can never stop the game. |
 | `BellLook` | The Bell itself. `BellLook.Attacks.cs` draws what the attacks do in the room. |
 
