@@ -101,6 +101,81 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheNewestOfTwoEarlyPressesChoosesTheDirection()
+        {
+            yield return Connect();
+            var swings = new List<SwingDirection>();
+            guest.GetComponent<LanternBlade>().Swung += swings.Add;
+
+            guestInput.PressAttack();
+            yield return Steps(11);
+            guestInput.Vertical = 1f;
+            guestInput.PressAttack();
+            yield return Steps(1);
+            guestInput.Vertical = 0f;
+            guestInput.Move = -1f;
+            guestInput.PressAttack();
+            yield return Steps(1);
+            guestInput.Move = 0f;
+            Assert.AreEqual(1, swings.Count, "the blade is not ready yet");
+
+            yield return new WaitForSeconds(0.5f);
+            CollectionAssert.AreEqual(new[] { SwingDirection.Right, SwingDirection.Left }, swings,
+                "one swing for both presses, the way of the last");
+        }
+
+        [UnityTest]
+        public IEnumerator AnEarlyDownSwingSwingsForwardIfThePlayerHasLandedMeanwhile()
+        {
+            yield return Connect();
+            var swings = new List<SwingDirection>();
+            guest.GetComponent<LanternBlade>().Swung += swings.Add;
+            Place(guest, new Vector2(4f, 8f));
+
+            guestInput.PressAttack();
+            yield return Steps(11);
+            Assert.IsFalse(Movement(guest).IsGrounded);
+            guestInput.Vertical = -1f;
+            guestInput.PressAttack();
+            yield return Steps(1);
+            Place(guest, GuestStart);
+            yield return Steps(2);
+            Assert.IsTrue(Movement(guest).IsGrounded);
+            Assert.AreEqual(1, swings.Count, "the blade is not ready yet");
+
+            yield return new WaitForSeconds(0.5f);
+            CollectionAssert.AreEqual(new[] { SwingDirection.Right, SwingDirection.Right }, swings);
+        }
+
+        [UnityTest]
+        public IEnumerator AnEarlyJumpIsForgottenWhenAHealStarts([Values] bool heals)
+        {
+            yield return Connect();
+            yield return HurtGuest(damage: 1, light: 3);
+            LanternMovement movement = Movement(guest);
+            // Low enough to land while the press still counts.
+            Place(guest, GuestStart + Vector2.up * 0.25f);
+            guestInput.PressJump();
+            yield return Steps(1);
+            Assert.IsFalse(movement.IsGrounded);
+            Assert.LessOrEqual(movement.Velocity.y, 0f, "too early to jump");
+
+            guestInput.HealHeld = heals;
+            float fastest = 0f;
+            for (int i = 0; i < 15; i++)
+            {
+                yield return Steps(1);
+                fastest = Mathf.Max(fastest, movement.Velocity.y);
+            }
+
+            Assert.AreEqual(heals, guest.ShouldStandStill);
+            if (heals)
+                Assert.LessOrEqual(fastest, 0f, "The early press should be forgotten.");
+            else
+                Assert.Greater(fastest, 5f, "Without the heal it jumps on landing.");
+        }
+
+        [UnityTest]
         public IEnumerator AnEarlyDashIsForgottenWhenAHealStarts()
         {
             yield return Connect();

@@ -86,6 +86,77 @@ namespace Lantern.Tests
             Assert.IsEmpty(onGuest);
         }
 
+        [UnityTest]
+        public IEnumerator ALonePlayerIsToldOutOfTheHealthOfAFightForOne()
+        {
+            yield return Fight();
+            yield return GuestLeaves();
+            bell.StartFight();
+            yield return HostGuestRig.WaitUntil(
+                () => bell.Phase == BellPhase.Fighting && bell.Health == 60, "a fight for one");
+            bell.GetComponent<Damageable>().TakeHit(10, null);
+
+            Assert.IsTrue(host.Hurt(99));
+
+            yield return OnlyTheHostIsTold(hitsLeft: 50, share: 50f / 60f, TeamDeed.None, count: 0);
+        }
+
+        [UnityTest]
+        public IEnumerator FallingDuringTheClappersPauseIsALossLikeAnyOther()
+        {
+            settings.clapperBreakSeconds = 5f;
+            yield return Fight();
+            bell.GetComponent<Damageable>().TakeHit(30, null);
+            bell.Clapper.TakeHit(99, null);
+            yield return HostGuestRig.WaitUntil(
+                () => bell.Phase == BellPhase.Breaking && bellOnGuest.Phase == BellPhase.Breaking, "the pause");
+
+            yield return EveryoneFalls(losses: 1);
+
+            foreach (FightLoss loss in new[] { onHost[0], onGuest[0] })
+            {
+                Assert.AreEqual(50, loss.HitsLeft);
+                Assert.AreEqual(50f / 80f, loss.HealthShareLeft, 0.001f);
+                Assert.AreEqual(TeamDeed.None, loss.Deed);
+            }
+            yield return HostGuestRig.WaitUntil(
+                () => bell.Phase == BellPhase.Fighting && bell.Health == 80 && !bell.IsClapperBroken
+                    && host.Health == 5 && guestOnHost.Health == 5, "a fresh fight", 5f);
+        }
+
+        [UnityTest]
+        public IEnumerator WhenTheLastOneStandingLeavesItIsALossThatDoesNotNameThem()
+        {
+            settings.snareWarningSeconds = 0.1f;
+            yield return Fight();
+            yield return Free(host, by: guestOnHost);
+            Tally.AddRevive();
+            bell.GetComponent<Damageable>().TakeHit(30, null);
+            Assert.IsTrue(host.Hurt(99));
+            yield return HostGuestRig.WaitUntil(() => host.GetComponent<LanternGhost>().IsGhost, "the Host's Ghost");
+            Assert.IsEmpty(onHost, "Nothing is lost while the Guest stands.");
+
+            yield return GuestLeaves();
+
+            // Still out of the health the fight began with. The next one is for one player.
+            yield return OnlyTheHostIsTold(hitsLeft: 50, share: 50f / 80f, TeamDeed.Revived, count: 1);
+            yield return HostGuestRig.WaitUntil(
+                () => bell.Phase == BellPhase.Fighting && bell.Health == 60 && host.Health == 5, "a fresh fight for one", 5f);
+        }
+
+        private IEnumerator OnlyTheHostIsTold(int hitsLeft, float share, TeamDeed deed, int count)
+        {
+            yield return HostGuestRig.WaitUntil(() => onHost.Count > 0, "the Host to be told");
+            yield return new WaitForSeconds(0.4f);
+            Assert.AreEqual(1, onHost.Count, "Told once.");
+            Assert.IsEmpty(onGuest, "Somebody who has left is told nothing.");
+            Assert.AreEqual(hitsLeft, onHost[0].HitsLeft);
+            Assert.AreEqual(share, onHost[0].HealthShareLeft, 0.001f);
+            Assert.AreEqual((deed, count), (onHost[0].Deed, onHost[0].Count));
+            Assert.IsNull(onHost[0].Helper);
+            Assert.IsNull(onHost[0].Helped);
+        }
+
         private TeamTally Tally => FightDirector.For(rig.Host).Tally;
 
         private IEnumerator Fight()

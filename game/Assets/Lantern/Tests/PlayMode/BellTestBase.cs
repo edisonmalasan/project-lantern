@@ -71,6 +71,13 @@ namespace Lantern.Tests
                 "the fight to start on both sides");
         }
 
+        protected IEnumerator GuestLeaves()
+        {
+            rig.Guest.ClientManager.StopConnection();
+            yield return HostGuestRig.WaitUntil(
+                () => HostGuestRig.SpiritsSeenBy(rig.Host).Length == 1, "the Guest to be gone");
+        }
+
         /// <summary>Has the Host make an attack aimed at a player, and waits for the Guest to have it.</summary>
         protected IEnumerator Attack(BellMove move, LanternVitals targetOnHost, float[] gaps = null)
         {
