@@ -34,7 +34,9 @@ It is built on a branch of its own. The first friends' playtest uses plain shape
 - When taking a picture from a test, draw into a finer picture first (`RGB111110Float`) and copy that, as the game does. Drawn straight into a plain one, faint glows get rings that the game does not have.
 - The figure must stay on the box that can be hit. `build-parts.mjs` stops if a move is drawn more than 10 above it.
 
-Pictures from the running game: `pictures/game-moves.png`, and both screens at the same moment in `game-swing-*.png`.
+What the game's own code draws (made with `look.mjs`, scenes Moves, SwingOwn and SwingFriend): `pictures/game-moves.png`, and both screens at the same moment in `game-swing-*.png`.
+
+**Colours:** `node docs/design-system/tools/check-colours.mjs` reads every pixel of the finished pictures in `Drawn`, `Figures` and `Hud`, and fails if a part that is not an attack is painted in a danger's colour. A new part that is an attack must be named in its list `ATTACKS`.
 
 ## How everything else is drawn
 
@@ -42,6 +44,7 @@ Pictures from the running game: `pictures/game-moves.png`, and both screens at t
 |---|---|
 | `art/sheets.js` | Which drawings the game needs besides the Lantern Spirits, and round which point each is drawn. |
 | `game/Assets/Lantern/Resources/Drawn` | Made by `node docs/design-system/tools/build-sheets.mjs [name]`: a sheet of pictures and a list of what lies where. Never change these by hand. |
+| `art/hud.js`, `Resources/Hud` | The pictures of the display on screen, one file each, made by `node docs/design-system/tools/build-hud.mjs`. `HudPictures` finds them by name, and draws a plain shape for one that is missing. `pictures/hud.png` shows them laid out. |
 | `PictureSheet` | Cuts a sheet: `PictureSheet.For("dangers")["wave"]`. A missing picture becomes a plain shape of the right size (`PlainShapes`) and one error, so it can never stop the game. |
 | `BellLook` | The Bell itself. `BellLook.Attacks.cs` draws what the attacks do in the room. |
 
