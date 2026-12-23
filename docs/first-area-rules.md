@@ -1,6 +1,6 @@
 # The first area, small version: the rules
 
-Status: draft by the Game Designer, 2026-12-23. Paper only: nothing is built until the friends' playtest says yes. **Every number is a guess** to keep in a settings file, and none has been tried. The rooms are in the Level Designer's `first-area-rooms.md`. Where this differs from [plan-first-area.md](plan-first-area.md), this wins for the small version. Capitalised words are in [GLOSSARY.md](../GLOSSARY.md). Sizes are in units (a Lantern Spirit is 0.8), times in seconds.
+Status: draft by the Game Designer, 2026-12-23. Paper only: nothing is built until the friends' playtest says yes. **Every number is a guess** to keep in a settings file, and none has been tried. The rooms are in the Level Designer's `first-area-rooms.md`, compared with this sheet at `8a98155`. Where this differs from [plan-first-area.md](plan-first-area.md), this wins for the small version. Capitalised words are in [GLOSSARY.md](../GLOSSARY.md). Sizes are in units (a Lantern Spirit is 0.8), times in seconds.
 
 ## What it must prove
 
@@ -9,7 +9,7 @@ One question: **is "explore, beat, craft, open" fun?** The loop runs twice:
 1. Find Scrap, beat Trundlers, craft **Lunge** at the bench, and use it on the way back out.
 2. Beat the Bell, craft the **Reel** from its Spring, and use it to climb the Shaft.
 
-Rooms: 1 Wake, 2 Long Step, 3 Base, 4 Scrap Yard, 5 Hook Hall, 6 Checkpoint, 7 The Bell, 8 Shaft.
+Rooms: 1 Wake, 2 Long Step, 3 Base, 4 Scrap Yard, 5 Hook Hall, 6 Checkpoint, 7 The Bell, 8 Shaft. "In a room" means between the room edges in the room sheet. Base and Shaft count as one room.
 
 **Who decides**, as in the Bell fight: each player's own PC moves its player, and decides whether an attack touched them and what their blade touched. The Host decides everything else, and checks what it is told.
 
@@ -24,19 +24,20 @@ A low clockwork box on wheels. It is not solid, and **touching it never hurts**.
 | Sees | A standing player within 8 across and 4 up, with nothing solid between |
 | Warning | 0.6, after 0.25 of standing still so that a Guest sees all of it |
 | Rush | 13 a second for up to 8 units (0.6 s). 1 damage |
+| Its ground | Never more than 11 from its place, nor out of its room |
 | Tired | 1.0, standing still |
 
 | Moment | What happens | You see | You hear | Who decides |
 |---|---|---|---|---|
 | **Sees you** | It picks the nearest player it sees. If it sees two, it picks the one it did not rush last. The direction is fixed now | It stops and turns to that side | Its ticking stops | Host |
 | **Warns** | Nothing hurts yet. Crossing to its other side makes it miss | It leans back, gets shorter, and its front glows orange | A spring creaks tighter, and snaps as the rush starts | Host, sent once with its start time |
-| **Rushes** | A straight line to an end fixed beforehand: 8 units, a wall, or the end of its floor. It never falls off | It leans forward, red in front | A rattle that passes you | The path: Host. Whether it touched you: your PC |
-| **Tired** | Then it warns again if it sees anyone, or walks back to its place | It sags and puffs | A sigh, then slow ticks | Host |
+| **Rushes** | A straight line to an end fixed beforehand: 8 units, a wall, or the end of its floor or ground. It never falls off | It leans forward, red in front | A rattle that passes you | The path: Host. Whether it touched you: your PC |
+| **Tired** | Then it warns again if it sees anyone and has at least 3 units to rush in. Otherwise it walks back to its place | It sags and puffs | A sigh, then slow ticks | Host |
 
 - **Avoiding it:** a full jump clears it, a tapped hop does not. A dash through it is safe, as with a Sweep. You run at 9, so you cannot outrun it. It hurts you once per rush, as the Bell's attacks do.
 - **Hurting it:** at any time, from any side, for 1 Light a hit. A down hit bounces you. An ordinary hit does not stop or push it.
 - **Beaten:** it falls apart, and a rush it was making stops counting at once. It cannot be Tethered to.
-- **Comes back** at its place, whole, when nobody (Ghosts included) has been in its room for 10 seconds, or after everybody falls. The Host decides.
+- **Comes back** at its place, whole, when nobody (Ghosts included) has been in its room for 5 seconds and nobody is within 14 of its place, so it never appears on a screen. Also after everybody falls. The Host decides.
 
 **Two players:** it rushes one, and the other hits it while it is tired.
 
@@ -93,7 +94,7 @@ The button and the choice of target stay as today. What you aimed at decides wha
 | Friend or Ghost | **They** fly to you, as today | Swing, or hold the Ghost |
 
 - **Flight:** a straight line at 18 a second from up to 6 away, 0.5 seconds at most. It ends with your middle at the hook. Then you hop: 13 a second upwards, so your feet rise about 1.1 above the hook, with at most 8 a second sideways. Your air dash is back, as on any hook.
-- **Ends early:** jump gives the hop there and then, and dash gives a dash. A wall, a hit, a friend's pull, falling, the pause menu or a restart ends it with no hop.
+- **Ends early:** jump gives the hop there and then, and dash gives a dash. A hit, a friend's pull, falling, the pause menu or a restart ends it with no hop. A ledge or wall in the way does not: you slide along it, and it ends only if the 0.5 seconds run out.
 - **Not while** healing, fallen, snared or being pulled.
 - **No hovering:** you cannot Reel to the same hook again until you have landed or used another one.
 - **Seen and heard:** the thread stays tight and shortens. A quick whirr rises, then clicks on arrival. A Reel hook is a small ring, not a round hook.
@@ -103,14 +104,14 @@ The button and the choice of target stay as today. What you aimed at decides wha
 
 | Situation | Rule | Who decides |
 |---|---|---|
-| **Lamp** in rooms 3 and 6 | A standing player within 1.5 lights it, and it fills that player's health, not Light. The last one lit or visited is where **everybody** returns. Until then, that is the start | Host |
-| **One of two falls** | A Ghost, as today, kept inside its room. After 10 seconds with no standing friend in that room, it may hold Heal for 1 second to stand up at the lamp with full health | Host. Your PC moves you |
+| **Lamp** in rooms 3 and 6 | A standing player within 1.5 lights it, and it fills that player's health, not Light. The last one lit or visited is where **everybody** returns, one on each side of it. Until then, that is the start | Host |
+| **One of two falls** | A Ghost, as today, kept inside its room. After 10 seconds with no standing friend in that room, it may hold Heal for 1 second to stand up at the lamp with full health. On every screen it goes out like a flame and lights again there, never drawn moving between | Host. Your PC moves you |
 | **Alone, or both fall** | As today: fade, full health, no Light, control within 3 seconds. All stand at the lamp, Trundlers are back, and the Bell hangs whole **and waits** | Host |
 | **What is kept** | Scrap, crafted things, cut piles, the broken wall, lit lamps. Nothing is dropped | Host |
 | **Into the Bell's room** | Press Up at the doorway in room 6. The same way out | Your PC moves you |
 | **The fight starts** | The first hit on the Clapper, as today. Anybody elsewhere is moved in, Ghosts too, and the doorway shuts | Host |
 | **The Bell is beaten** | It stays beaten. **Every player in the game gets 1 Bell's Spring**, Ghosts too. All stand up fresh, and the doorway opens | Host |
-| **The end** | One hit on the street lamp at the top of the Shaft lights it for everybody: "That is all for now" | Host |
+| **The end** | The street lamp at the top of the Shaft is behind a shutter, and a swing at it clinks. The shutter opens for good when anybody Reels to the upper Reel hook. Then one hit lights the lamp for everybody: "That is all for now" | Host |
 
 ### Joining late and leaving
 
@@ -126,7 +127,8 @@ Saving; other enemies; Glowbuds; outfits, so the Clapper gives nothing yet; othe
 
 - `BellBoss.OnRestarted` starts the fight again at once. Here it must wait for the Clapper. `defeatResetSeconds` must not bring a beaten Bell back.
 - The Bell aims at every player in the game, wherever they are. That is why everybody is moved in.
-- Fixed hooks are found by `number` alone. With all rooms in one scene, numbers must differ across the whole area. The arena already uses 1, 2 and 3.
+- Fixed hooks are found by `number` alone. With all rooms in one scene, numbers must differ across the whole area. The arena uses 1, 2 and 3, and the rooms use 11 to 14.
+- One `RoomBounds` covers rooms 1 to 6 and 8, for the camera. A Ghost must be kept in by the room edges instead, and no higher than y 8.
 - `CanTether` gives one answer for all players, but a Reel hook's answer depends on this PC's player.
 - `hostHitDistance` is 4. A Guest's Lunge reaches 2.4 while moving at 22, and I expect the Host to see them about 2 units behind. It could refuse good hits.
 
