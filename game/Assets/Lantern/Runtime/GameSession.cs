@@ -216,7 +216,8 @@ namespace Lantern
         private void Update()
         {
             // Steam may be opened, or opened again, while the player waits. Without it no invitation is heard.
-            if (wantsSteam && lobby == null && Time.realtimeSinceStartup >= nextSteamTry)
+            if (wantsSteam && lobby == null && !steam.Service.CanNeverStart &&
+                Time.realtimeSinceStartup >= nextSteamTry)
             {
                 nextSteamTry = Time.realtimeSinceStartup + SteamRetrySeconds;
                 SteamIsReady();
@@ -385,7 +386,12 @@ namespace Lantern
             if (steam == null)
                 return UiText.NeedsNormalStart;
             if (!SteamIsReady())
-                return $"{steam.Service.Problem}\n{UiText.ThenHostAgain}";
+            {
+                // Hosting again would not help a copy that can never use Steam.
+                return steam.Service.CanNeverStart
+                    ? steam.Service.Problem
+                    : $"{steam.Service.Problem}\n{UiText.ThenHostAgain}";
+            }
             return UiText.StartedWithoutSteam;
         }
 

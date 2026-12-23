@@ -91,6 +91,26 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ACopyWithoutTheSteamFileSaysSoAndStopsLooking()
+        {
+            SteamStandIn steam = NewStandIn();
+            steam.Steam.NoSteamFile = true;
+            LogAssert.Expect(LogType.Warning, "[Lantern] " + SteamService.MissingFileMessage);
+            GameSession host = NewSession(steam);
+            host.ListenForInvites();
+            host.Play();
+            yield return Playing(host);
+
+            host.Invite();
+
+            Assert.AreEqual(SteamService.MissingFileMessage, host.Notice, "No advice to host again.");
+            int asked = steam.Steam.Asked;
+            yield return new WaitForSecondsRealtime(3.5f);
+            host.Invite();
+            Assert.AreEqual(asked, steam.Steam.Asked, "No more looking.");
+        }
+
+        [UnityTest]
         public IEnumerator AGameStartedWithoutSteamAsksForANewOne()
         {
             SteamStandIn steam = NewStandIn();
