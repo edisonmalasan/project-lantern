@@ -49,7 +49,9 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => !tether.IsAttached, "the thread to drop");
             yield return new WaitForSeconds(0.4f);
             Assert.Less(holder.transform.position.y, 1f, "The rising Bell did not yank the holder up.");
-            Assert.IsFalse(body.TakeHit(1, friendOnHost.GetComponent<LanternBlade>()));
+            health = bell.Health;
+            Assert.IsTrue(body.TakeHit(1, friendOnHost.GetComponent<LanternBlade>()));
+            Assert.AreEqual(health - 1, bell.Health, "Shut again, it is worth a normal hit.");
         }
 
         [UnityTest]

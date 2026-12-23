@@ -91,7 +91,9 @@ namespace Lantern.Tests
             {
                 yield return Give(has, friendHas);
                 holderInput.HealHeld = true;
-                yield return Steps(75);
+                yield return Steps(20);
+                Assert.AreEqual(moves > 0, Gold(holderTether), $"a gold thread from {has} to {friendHas}");
+                yield return Steps(55);
                 holderInput.HealHeld = false;
                 yield return Steps(20);
                 Assert.IsTrue(holderTether.IsAttached, "the thread broke");

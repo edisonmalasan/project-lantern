@@ -8,10 +8,16 @@ namespace Lantern.Tests
     internal sealed class FakeSteam : ISteamApi
     {
         public bool Running = true;
+        /// <summary>As in a copy of the game without Valve's file.</summary>
+        public bool NoSteamFile;
         public string Error;
-        public int Starts, CallbackRuns, Shutdowns;
+        public int Starts, CallbackRuns, Shutdowns, Asked;
 
-        public bool IsSteamRunning() => Running;
+        public bool IsSteamRunning()
+        {
+            Asked++;
+            return NoSteamFile ? throw new DllNotFoundException("steam_api64") : Running;
+        }
 
         public bool Start(out string error)
         {

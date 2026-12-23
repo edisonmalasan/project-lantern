@@ -120,6 +120,9 @@ namespace Lantern
 
         public bool IsStuck(float time) => time >= Lands && time < stuckUntil;
 
+        /// <summary>The moment the bell starts to get up.</summary>
+        internal float StuckUntil => stuckUntil;
+
         /// <summary>
         /// Keeps the bell in the floor until then. It never rises before its usual time, so an earlier time
         /// only undoes a longer hold.

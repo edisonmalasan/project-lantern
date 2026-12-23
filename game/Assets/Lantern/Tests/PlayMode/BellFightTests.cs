@@ -178,15 +178,86 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(
                 () => copy.Health == 53 && copy.Phase == BellPhase.Fighting && copy.Clapper.Health == 15,
                 "the newcomer to see the fight as it is");
-            Assert.IsNull(copy.Pattern, "An attack they got no warning of cannot hurt them.");
+            yield return HostGuestRig.WaitUntil(() => copy.Pattern is TollPattern, "them to see the Toll already under way");
 
             yield return HostGuestRig.WaitUntil(() => bell.Pattern == null, "the Toll to end");
             var newcomer = System.Array.Find(HostGuestRig.SpiritsSeenBy(rig.Guest), spirit => spirit.IsOwner)
                 .GetComponent<LanternVitals>();
             yield return HostGuestRig.WaitUntil(() => newcomer.Health == 5, "the newcomer's health");
+            yield return new WaitForSeconds(0.5f);
+            Assert.AreEqual(5, newcomer.Health, "An attack they got no warning of cannot hurt them.");
             bell.ForceAttack(BellMove.Sweep, On(rig.Host, newcomer));
             yield return HostGuestRig.WaitUntil(() => newcomer.Health == 4, "them to be part of the fight");
             Assert.AreEqual(53, copy.Health);
+        }
+
+        [UnityTest]
+        public IEnumerator AGuestWhoJoinsDuringASlamSeesTheBellStuckAndCanHitIt()
+        {
+            settings.slamStuckSeconds = 1.2f;
+            settings.restSeconds = 100f;
+            yield return EnterArena();
+            yield return GuestLeaves();
+            bell.StartFight();
+            yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Fighting, "the fight to start");
+            bell.Clapper.TakeHit(99, null);
+            yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Breaking, "the Clapper's pause");
+            yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Fighting, "the second phase");
+            Assert.Greater(bell.ForceAttack(BellMove.Slam, host), 0);
+            var slam = (SlamPattern)bell.Pattern;
+            yield return HostGuestRig.WaitUntil(() => bell.PatternTime >= slam.Lands + 0.3f, "the bell to be stuck");
+            // Held for longer than a Slam stays down by itself.
+            Assert.IsTrue(bell.HoldWeakPointOpen(8f, host));
+
+            rig.Guest.ClientManager.StartConnection("127.0.0.1",
+                rig.Guest.TransportManager.Transport.GetPort());
+            yield return HostGuestRig.WaitUntil(
+                () => HostGuestRig.SpiritsSeenBy(rig.Guest).Length == 2
+                    && rig.Guest.ClientManager.Objects.Spawned.ContainsKey(bell.ObjectId), "the Guest to join again");
+            BellBoss copy = On(rig.Guest, bell);
+            var newcomer = System.Array.Find(HostGuestRig.SpiritsSeenBy(rig.Guest), spirit => spirit.IsOwner)
+                .GetComponent<LanternVitals>();
+            var input = new ScriptedInput();
+            Movement(newcomer).InputSource = input;
+            // Beside the bell, on its right.
+            Place(newcomer, new Vector2(bell.BellCentre.x + 2.2f, 0f));
+            yield return new WaitForSeconds(2f);
+
+            Assert.IsTrue(copy.Pattern is SlamPattern seen && seen.IsStuck(copy.PatternTime), "Stuck on both screens.");
+            Assert.IsTrue(copy.IsWeakPointOpen);
+            Assert.AreEqual(bell.BellCentre.y, copy.BellCentre.y, 0.1f, "The bell is drawn where it is.");
+            int health = bell.Health;
+            SwingTowards(input, -1f);
+            yield return HostGuestRig.WaitUntil(() => bell.Health < health, "their hit to count", 3f);
+        }
+
+        [UnityTest]
+        public IEnumerator ADashPressedOnTheVeryStepASweepArrivesGetsThrough()
+        {
+            settings.restSeconds = 100f;
+            yield return EnterArena();
+            yield return StartFight();
+            Place(guest, new Vector2(3f, 0f));
+            yield return new WaitForSeconds(0.3f);
+            yield return Attack(BellMove.Sweep, guestOnHost);
+            bool pressed = false;
+            bellOnGuest.gameObject.AddComponent<BeforeTheBoss>().Step = () =>
+            {
+                if (pressed || bellOnGuest.Pattern == null || bellOnGuest.PatternTime < 0f)
+                    return;
+
+                Bounds body = guest.Body;
+                body.center -= bellOnGuest.transform.position;
+                if (!bellOnGuest.Pattern.Touches(bellOnGuest.PatternTime, body, false))
+                    return;
+
+                pressed = true;
+                DashTowards(guestInput, -bellOnGuest.BellCentre.x);
+            };
+            yield return PlayOut();
+
+            Assert.IsTrue(pressed, "The Sweep reached them.");
+            Assert.AreEqual(5, guestOnHost.Health);
         }
 
         [UnityTest]

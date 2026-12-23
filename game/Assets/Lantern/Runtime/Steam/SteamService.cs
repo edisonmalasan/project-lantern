@@ -44,6 +44,9 @@ namespace Lantern.Steam
         /// <summary>Why the last TryStart failed, in words for the player. Empty if it did not fail.</summary>
         public string Problem { get; private set; } = "";
 
+        /// <summary>This copy has no Steam file, so no later try can work.</summary>
+        public bool CanNeverStart { get; private set; }
+
         /// <summary>This player's Steam ID, or 0 while Steam is not running.</summary>
         public ulong MySteamId => IsRunning ? api.MySteamId : 0;
 
@@ -67,6 +70,8 @@ namespace Lantern.Steam
         {
             if (IsRunning)
                 return true;
+            if (CanNeverStart)
+                return false;
 
             try
             {
@@ -77,6 +82,7 @@ namespace Lantern.Steam
             }
             catch (DllNotFoundException)
             {
+                CanNeverStart = true;
                 return Fail(MissingFileMessage);
             }
 

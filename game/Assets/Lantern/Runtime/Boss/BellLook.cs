@@ -20,7 +20,7 @@ namespace Lantern
         private const float ArrowSpacing = 4f;
 
         private static readonly Color Bronze = new Color(0.62f, 0.5f, 0.3f);
-        private static readonly Color Armoured = new Color(0.36f, 0.42f, 0.52f);
+        private static readonly Color Steel = new Color(0.36f, 0.42f, 0.52f);
         // Dangers: none of these is the colour of a player, a hook or a thread.
         private static readonly Color SlamColour = new Color(0.92f, 0.2f, 0.18f);
         private static readonly Color SweepColour = new Color(1f, 0.35f, 0.68f);
@@ -35,6 +35,7 @@ namespace Lantern
         [SerializeField] private Sprite round;
 
         private BellBoss boss;
+        private AudioSource speaker;
         private SpriteRenderer lip, leftLip, rightLip, crown, core, chain, shadow, fin;
         private SpriteRenderer[] teeth, cracks;
         private SpriteRenderer mark, cage, path;
@@ -62,19 +63,29 @@ namespace Lantern
             }
         }
 
-        /// <summary>What the screen says while the Bell waits, or nothing.</summary>
-        public string Hint => boss.IsSpawned && boss.Phase == BellPhase.Waiting ? UiText.HitTheClapper : "";
+        /// <summary>What the screen says while the Bell waits or once it is beaten, or nothing.</summary>
+        public string Hint => !boss.IsSpawned ? ""
+            : boss.Phase == BellPhase.Waiting ? UiText.HitTheClapper
+            : boss.Phase == BellPhase.Defeated ? UiText.BellSilenced
+            : "";
 
         /// <summary>How full the boss's health bar is, from 0 to 1, or less than 0 while there is no bar.</summary>
-        public float HealthShare => boss.IsSpawned && boss.Phase != BellPhase.Waiting && boss.FullHealth > 0
-            ? (float)boss.Health / boss.FullHealth
-            : -1f;
+        public float HealthShare =>
+            boss.IsSpawned && boss.Phase is BellPhase.Fighting or BellPhase.Breaking && boss.FullHealth > 0
+                ? (float)boss.Health / boss.FullHealth
+                : -1f;
+
+        public int WinSoundsPlayed { get; private set; }
+
+        /// <summary>The bar and the words are hidden while the pause menu is open.</summary>
+        public bool IsTextShown => !PauseMenu.IsCovering;
 
         private static BellSettings Settings => BellSettings.Current;
 
         private void Awake()
         {
             boss = GetComponent<BellBoss>();
+            boss.Defeated += PlayWinSound;
             Vector2 size = Settings.bellSize;
             body.transform.localScale = new Vector3(size.x, size.y, 1f);
 
@@ -93,6 +104,16 @@ namespace Lantern
             path = Shape("Path", transform, 1);
             teeth = new[] { Tooth(-0.3f), Tooth(0f), Tooth(0.3f) };
             cracks = new[] { Crack(0.1f, 0.9f, 25f), Crack(-0.15f, 0.2f, -30f), Crack(0.15f, -0.5f, 20f) };
+        }
+
+        private void OnDestroy() => boss.Defeated -= PlayWinSound;
+
+        private void PlayWinSound()
+        {
+            if (speaker == null)
+                speaker = gameObject.AddComponent<AudioSource>();
+            speaker.PlayOneShot(WinSound.Clip, CombatSettings.Current.hitSoundVolume);
+            WinSoundsPlayed++;
         }
 
         private void LateUpdate()
@@ -165,6 +186,9 @@ namespace Lantern
         /// <summary>The boss's health bar, or how to begin, at the top of the screen.</summary>
         private void OnGUI()
         {
+            if (!IsTextShown)
+                return;
+
             // Sized for a 720-line screen and scaled with the window, like the players' own display.
             float scale = Screen.height / 720f;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
@@ -180,12 +204,12 @@ namespace Lantern
             }
             GUI.color = Color.white;
             if (Hint.Length > 0)
-                GUI.Box(new Rect(middle - 150f, 14f, 300f, 26f), Hint);
+                GUI.Box(new Rect(middle - 180f, 14f, 360f, 26f), Hint);
         }
 
         private void Colour(BellPattern pattern)
         {
-            Color colour = boss.IsClapperBroken ? Armoured : Bronze;
+            Color colour = boss.IsClapperBroken ? Steel : Bronze;
             colour = pattern switch
             {
                 SlamPattern slam when boss.PatternTime < slam.Lands => SlamColour,
@@ -264,7 +288,7 @@ namespace Lantern
             chain.enabled = boss.Phase != BellPhase.Defeated;
             chain.transform.position = new Vector3(bell.position.x, top + length / 2f);
             chain.transform.localScale = new Vector3(0.15f, length, 1f);
-            chain.color = Armoured;
+            chain.color = Steel;
         }
 
         /// <summary>Where a Slam will land.</summary>

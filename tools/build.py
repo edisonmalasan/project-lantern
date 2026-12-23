@@ -45,12 +45,12 @@ START
 
 PLAY ALONE OR TOGETHER
 Alone: press Play.
-Together, with two PCs on the same home network (same router or Wi-Fi). The game takes 2 players.
+Together (2 players), with both PCs on the same home network (same router or Wi-Fi):
   Host:   press Play. To find your address, press the Windows key, type cmd, press Enter,
           type ipconfig and press Enter. Read the "IPv4 Address" line, for example 192.168.1.20
   Friend: type that address into "Host address" and press Join.
-This copy cannot play over the internet. "Invite a friend" does not work in it: if you press it,
-it says a Steam file is missing. That is expected, so you do not need another copy.
+This copy cannot play over the internet. "Invite a friend" says a Steam file is missing:
+that is expected, so you do not need another copy.
 
 CONTROLS            KEYBOARD AND MOUSE        CONTROLLER (Xbox names in brackets)
 Move                A and D, or arrow keys    Left stick or D-pad
@@ -66,13 +66,24 @@ Tether on a friend  Hold to swing from them, tap to pull them. They break it wit
 As a fallen Ghost   Move to float, Attack to shove
 Menu, to leave      Escape                    Start
 Full screen/window  Alt + Enter
-Close the game      Alt + F4
+Close the game      Quit on the first screen, or Alt + F4
+
+HOW IT WORKS
+To begin the fight, jump and hit the piece hanging under the Bell.
+A down swing works only in the air, and a hit with it bounces you up.
+Your hits fill Light (the yellow bar). Healing spends it.
+The Tether also attaches to the glowing hooks, to a Ghost and, once the piece under the Bell is
+  broken, to the glowing point on the Bell while it is stuck: your friend's hits then count double.
+To revive a fallen friend, stand next to the Ghost for a few seconds. It is faster while your
+  Tether holds the Ghost, and a tap pulls it to you. Being hit starts the revive again.
 
 IF WINDOWS WARNS YOU
 "Windows protected your PC": this appears because the game is new and not signed.
   Only if you got the zip straight from the developer: click "More info", then "Run anyway".
 A firewall question (usually on the Host, at the first Play): tick "Private networks" and press
   "Allow access". If you refuse, your friend cannot join.
+  Windows can call a home network Public, and then ticking Private does not help: set the network
+  to Private (Settings > Network & internet > your connection > Private network).
   To undo a refusal: press the Windows key, type "Allow an app through Windows Firewall", open it,
   click "Change settings" and tick "Private" beside every "Project Lantern" line.
 

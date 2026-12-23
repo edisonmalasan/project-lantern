@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -46,6 +47,40 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator WhenABeatenBellHangsAgainEveryoneIsFreshWhereTheyAre([Values] bool hostFell)
+        {
+            settings.defeatResetSeconds = 1.5f;
+            settings.restSeconds = 100f;
+            yield return EnterArena(badConnection: true);
+            yield return StartFight();
+            LanternVitals fallen = hostFell ? host : guest, fallenOnHost = hostFell ? host : guestOnHost;
+            LanternVitals otherOnHost = hostFell ? guestOnHost : host;
+            Place(fallen, new Vector2(7f, 0f));
+            yield return new WaitForSeconds(0.5f);
+            otherOnHost.AddLight(5);
+            fallenOnHost.AddLight(3);
+            Assert.IsTrue(otherOnHost.Hurt(2));
+            Assert.IsTrue(fallenOnHost.Hurt(99));
+            yield return HostGuestRig.WaitUntil(
+                () => fallen.GetComponent<LanternGhost>().IsGhost, "the fallen player to be a Ghost");
+            float where = fallen.transform.position.x;
+
+            bell.GetComponent<Damageable>().TakeHit(999, null);
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Phase == BellPhase.Defeated, "the win");
+            Assert.AreEqual(3, otherOnHost.Health, "Nothing changes until the Bell hangs again.");
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Phase == BellPhase.Waiting, "the Bell to hang again");
+
+            var everyone = new[] { host, guest, guestOnHost, hostOnGuest };
+            yield return HostGuestRig.WaitUntil(
+                () => everyone.All(player => player.Health == 5 && player.Light == 0
+                    && !player.GetComponent<LanternGhost>().IsGhost),
+                "everyone to be fresh on both screens");
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(where, fallen.transform.position.x, 0.3f, "The Ghost stood up where it was.");
+            Assert.AreEqual(0f, fallen.GetComponent<GhostView>().Black, "No fade.");
+        }
+
+        [UnityTest]
         public IEnumerator TheSwingThatStartsTheFightDoesNotHurtTheBell([Values] bool hostHits)
         {
             // Long enough to be still out when the swinger's screen learns that the fight has started.
@@ -62,7 +97,72 @@ namespace Lantern.Tests
 
             Assert.AreEqual(BellPhase.Fighting, bell.Phase);
             Assert.AreEqual(80, bell.Health, "The same swing hurt the Bell.");
+            Assert.AreEqual(0, Clinks(hitter), "A swing that hit does not also clink.");
+            foreach (BellBoss screen in new[] { bell, bellOnGuest })
+                Assert.AreEqual(0, screen.TryGetComponent(out HitFlash flash) ? flash.Shown : 0, "Nor does the Bell flash.");
         }
+
+        [UnityTest]
+        public IEnumerator ASwingAtTheWaitingBellClinksAndEarnsNothing([Values] bool hostSwings)
+        {
+            yield return EnterArena();
+            LanternVitals hitter = hostSwings ? host : guest;
+            LanternVitals onHost = hostSwings ? host : guestOnHost;
+            // In the air beside the Bell, where a sideways swing reaches it and not the Clapper under it.
+            var there = new Vector2(-2f, 6f);
+            yield return HoldAt(hitter, there, 0.5f);
+            Assert.IsTrue(hitter.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+            yield return HoldAt(hitter, there, 0.5f);
+
+            Assert.AreEqual(1, Clinks(hitter), "One clink for one swing.");
+            var felt = hitter.GetComponent<HitFeedback>();
+            Assert.AreEqual(0, felt.SoundsPlayed, "No sound of a hit.");
+            Assert.IsFalse(felt.IsPaused);
+            Assert.AreEqual(0, onHost.Light, "No Light.");
+            Assert.AreEqual(BellPhase.Waiting, bell.Phase);
+        }
+
+        [UnityTest]
+        public IEnumerator ASwingAtTheFootOfTheBellDoesNotClinkOnTheUnseenSnare()
+        {
+            settings.restSeconds = 100f;
+            yield return EnterArena();
+            yield return StartFight();
+            Place(guest, new Vector2(-1f, 0f));
+            yield return Steps(10);
+
+            Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+            yield return new WaitForSeconds(0.3f);
+
+            Assert.AreEqual(0, Clinks(guest));
+        }
+
+        [UnityTest]
+        public IEnumerator AHitOnTheBellHoldsOnlyTheBellStill()
+        {
+            settings.tollDamage = 0;
+            settings.restSeconds = 100f;
+            yield return EnterArena();
+            yield return StartFight();
+            yield return Attack(BellMove.Toll, guestOnHost);
+            yield return HostGuestRig.WaitUntil(
+                () => bellOnGuest.PatternTime >= settings.tollWarningSeconds + 0.7f, "the rings to be out");
+            yield return null;
+            if (!guest.TryGetComponent(out HitFeedback felt))
+                felt = guest.gameObject.AddComponent<HitFeedback>();
+
+            felt.Hit(bellOnGuest.gameObject);
+
+            SpriteRenderer[] rings = bellOnGuest.GetComponentsInChildren<SpriteRenderer>()
+                .Where(shape => shape.enabled && shape.name == "Ring").ToArray();
+            Assert.Greater(rings.Length, 50);
+            Assert.IsTrue(rings.All(shape => !shape.forceRenderingOff), "The rings go on being drawn as they move.");
+            Assert.IsTrue(Part(bellOnGuest, "Bell/Body").forceRenderingOff, "The bell holds still.");
+            Assert.Less(Object.FindObjectsByType<SpriteRenderer>().Count(shape => shape.name == "Held picture"), 25);
+        }
+
+        private static int Clinks(LanternVitals spirit) =>
+            spirit.TryGetComponent(out HitFeedback felt) ? felt.ClinksPlayed : 0;
 
         private IEnumerator HoldAt(LanternVitals spirit, Vector2 there, float seconds)
         {
@@ -124,6 +224,14 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Defeated, "defeat");
             float beatenAt = Time.time;
             yield return HostGuestRig.WaitUntil(() => bellOnGuest.Phase == BellPhase.Defeated, "the Guest to see it");
+            yield return null;
+            foreach (BellBoss screen in new[] { bell, bellOnGuest })
+            {
+                var look = screen.GetComponent<BellLook>();
+                Assert.AreEqual(UiText.BellSilenced, look.Hint, "The win is announced on both screens.");
+                Assert.Less(look.HealthShare, 0f, "No empty health bar.");
+                Assert.AreEqual(1, look.WinSoundsPlayed);
+            }
 
             yield return HostGuestRig.WaitUntil(
                 () => bellOnGuest.Phase == BellPhase.Waiting && bellOnGuest.Health == 80

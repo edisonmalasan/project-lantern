@@ -32,7 +32,7 @@ namespace Lantern
         private readonly HashSet<Damageable> touched = new();
         private readonly List<Collider2D> overlaps = new();
         private float nextSwingAt, swingEndsAt;
-        private bool swinging, bounced;
+        private bool swinging, bounced, landed, clinked;
         private SwingDirection swingDirection;
 
         private LanternVitals vitals;
@@ -90,7 +90,7 @@ namespace Lantern
             swingEndsAt = Time.time + Settings.swingActiveSeconds;
             swingDirection = direction;
             swinging = true;
-            bounced = false;
+            bounced = landed = clinked = false;
             touched.Clear();
             SwingNumber++;
 
@@ -103,7 +103,13 @@ namespace Lantern
         internal void ReportHit(int swing, Damageable target) => CountHitOnHost(swing, target);
 
         /// <summary>Host only: the swing being counted does not hurt this after all.</summary>
-        internal void Spare(Damageable thing) => counted.Add(thing);
+        internal void Spare(Damageable thing)
+        {
+            counted.Add(thing);
+            // The Host's own swing is this same blade: it must not flash or pause on it either.
+            if (IsOwner)
+                touched.Add(thing);
+        }
 
         private void Update()
         {
@@ -122,21 +128,42 @@ namespace Lantern
             Physics2D.OverlapBox((Vector2)transform.position + offset, size, 0f,
                 new ContactFilter2D { useTriggers = true }, overlaps);
 
+            Collider2D shielded = null;
             foreach (Collider2D found in overlaps)
             {
                 Damageable target = found.GetComponentInParent<Damageable>();
                 // The tests run a Host and a Guest in one game, so only look at this side's copies.
-                if (target != null && target.NetworkManager == NetworkManager && target.CanBeHurtBy(this) && touched.Add(target))
-                    Land(target);
+                if (target == null || target.NetworkManager != NetworkManager)
+                    continue;
+                if (target.CanBeHurtBy(this))
+                {
+                    if (touched.Add(target))
+                        Land(target);
+                }
+                else if (target.Clinks)
+                {
+                    shielded = found;
+                    // Met shielded, so this swing leaves it alone even if the shield drops meanwhile.
+                    touched.Add(target);
+                }
+            }
+
+            // Once a swing, and only for one that has hit nothing else.
+            if (shielded != null && !clinked && !landed)
+            {
+                clinked = true;
+                Feedback.Clink(shielded.ClosestPoint(transform.position));
             }
         }
 
+        private HitFeedback Feedback =>
+            TryGetComponent(out HitFeedback feedback) ? feedback : gameObject.AddComponent<HitFeedback>();
+
         private void Land(Damageable target)
         {
+            landed = true;
             HitFlash.Show(target.gameObject);
-            if (!TryGetComponent(out HitFeedback feedback))
-                feedback = gameObject.AddComponent<HitFeedback>();
-            feedback.Hit(target.gameObject);
+            Feedback.Hit(target.gameObject);
             Landed?.Invoke(target);
 
             if (swingDirection == SwingDirection.Down && !bounced)
