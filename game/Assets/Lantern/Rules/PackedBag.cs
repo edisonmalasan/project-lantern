@@ -91,8 +91,8 @@ namespace Lantern.Rules
             byte stage = reader.ReadByte();
             var tuning = (Tuning)reader.ReadByte();
             byte colour = reader.ReadByte(), parts = reader.ReadByte();
-            if (stage == 0 || parts > Thing.MostParts)
-                throw new InvalidDataException($"This bag has a thing of stage {stage} with {parts} parts.");
+            if (stage == 0)
+                throw new InvalidDataException("This bag has a thing of stage 0.");
             var read = new Thing[parts];
             for (int i = 0; i < parts; i++)
                 read[i] = ReadThing(reader, joins + 1);

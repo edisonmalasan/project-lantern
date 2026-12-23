@@ -240,6 +240,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WeaponsOfOneKindAreSortedByStageThenTuningThenColour()
+        {
+            Thing[] order =
+            {
+                Hand, new Thing(Hand, colour: 4), new Thing(Hand, tuning: Tuning.Long), new Thing(Hand, tuning: Tuning.Taut), new Thing(Hand, 2)
+            };
+            var bag = new Bag();
+            for (int i = 0; i < order.Length; i++)
+                bag.Put(Last - i, new Stack(order[i], 1));
+
+            bag.Sort();
+
+            Assert.AreEqual(order, Enumerable.Range(Row, order.Length).Select(place => bag[place].Thing).ToArray());
+        }
+
+        [Test]
         public void SortingLeavesFavouritesWhereTheyAre()
         {
             Bag bag = With((Row + 1, Ore, 3), (Row + 5, Stone, 4), (Last, Silt, 2));
