@@ -53,7 +53,9 @@ namespace Lantern.Tests
         {
             yield return Arena(hostCaught: false);
             Assert.Greater(bell.ForceAttack(BellMove.Snare, caughtOnHost), 0);
-            yield return new WaitForSeconds(1f);
+            // Lifted just before it catches, so that they are still high up when it does.
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Pattern != null
+                && bellOnGuest.PatternTime >= bellOnGuest.Pattern.Warning - 0.15f, "the end of the warning");
             Place(caught, new Vector2(4f, 8f));
 
             yield return HostGuestRig.WaitUntil(() => bellOnGuest.Snared != null, "the Snare to catch");
@@ -196,9 +198,8 @@ namespace Lantern.Tests
             };
             yield return StartFight();
             startedAt = Time.time;
-
-            yield return new WaitForSeconds(12f);
-            Assert.GreaterOrEqual(snares.Count, 2, "It does come.");
+            // Which attack comes is luck, so wait for it to come a few times.
+            yield return HostGuestRig.WaitUntil(() => snares.Count >= 3, "the Snare to come three times", 45f);
             Assert.Greater(snares[0], 2f, "Not before its time.");
             for (int i = 1; i < snares.Count; i++)
                 Assert.Greater(snares[i] - snares[i - 1], 1.4f, "Not twice within the wait.");

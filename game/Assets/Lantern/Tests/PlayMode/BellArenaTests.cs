@@ -26,8 +26,10 @@ namespace Lantern.Tests
 
             input.Vertical = 1f;
             input.PressJump();
-            yield return new WaitForSeconds(0.3f);
+            // Near the top of the jump, however fast this PC draws.
+            yield return HostGuestRig.WaitUntil(() => hitter.transform.position.y > 3f, "the jump");
             input.PressAttack();
+            yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Fighting, "the swing to start the fight");
 
             yield return HostGuestRig.WaitUntil(
                 () => bell.Phase == BellPhase.Fighting && bellOnGuest.Phase == BellPhase.Fighting
