@@ -71,3 +71,63 @@ A circuit runs only while all of it is near a player. Asleep, it keeps its level
 | **Golf cup** | For 2 ticks when a ball drops in | 7 |
 
 **Choice:** plates and eyes never say which player, so no machine can pick on a friend.
+
+## 3. Outputs
+
+### Any Block, switched
+
+A **switch clip** goes on any Block, natural or placed. While its input is lit the Block is **off**: see-through, passable, holding no thread, still counting for its [Biome](living-world.md).
+
+- Never on the World's edge, a boss frame, a chest, a furnished Spot or a Block that a chest or lamp stands on.
+- It turns solid only when **nobody and nothing stands in the Spot**; until then it waits. It never crushes.
+- Loose Blocks resting on it fall, with their usual warning.
+
+The **shutter Block** stays, as the cheap first one (step 5). Clips: step 7.
+
+### The other receivers
+
+| Output | Does | Step |
+|---|---|---|
+| **Pump** | While lit, moves one full Block of liquid a second from intake to outlet. It stops if the outlet is full | 5 |
+| **Teleport lamps** | On the rise, carries the player who worked them to the pair, up to 30 away, as before | 5 |
+| **Long lamps** | On the rise, the same over **any distance**, when **both ends stand in a room of a Base**. Not while a boss is awake. **Choice:** a third way to travel far, only between homes | 7 |
+| **Traps** (every kind) | On the rise, gives its warning, then fires | 5 |
+| **Lamp** | Follows | 5 |
+| **Music box** | Follows | 7 |
+| **Wind machine** | Follows | 7 |
+
+### Statues (step 7)
+
+On the rise. Found in the World; each can be moved.
+
+| Statue | Gives | Wait | Limit |
+|---|---|---|---|
+| **Nest** (one per kind of small animal) | 1 animal | 10 s | 6 alive from it |
+| **Mob** (one per kind) | 1 Mob | 10 s | 3 alive from it, 10 within 100 Blocks |
+| **Heart** | 1 ember healing 20 | 30 s | 1 lying |
+| **Light** | 1 mote of 3 Light | 30 s | 1 lying |
+
+A statue's Mob drops its common material only: no special thing, no count towards bad luck's end, no notebook count. So a farm never beats hunting.
+
+### Logic gates (step 7)
+
+A gate counts its **incoming threads**: `n` lit of `k`. With `k` = 0 every gate is dark.
+
+| Gate | Lit when | For two inputs A B: 00, 01, 10, 11 |
+|---|---|---|
+| **Clasp** (AND) | `n` = `k` | 0 0 0 1 |
+| **Fork** (OR) | `n` ≥ 1 | 0 1 1 1 |
+| **Slack clasp** (NAND) | `n` < `k` | 1 1 1 0 |
+| **Turncoat** (NOR; with one thread, NOT) | `n` = 0 | 1 0 0 0 |
+| **Odd one** (XOR) | `n` = 1 | 0 1 1 0 |
+| **Twins** (XNOR) | `n` ≠ 1 | 1 0 0 1 |
+
+With three inputs, Odd one is lit for exactly one lit, not for three.
+
+**Beads** (the gate lamps), set on a gate or thread them in as senders:
+
+| Bead | Output |
+|---|---|
+| **Lit bead** | always lit |
+| **Dead bead** | always dark |
+| **Flicker bead** | has one input. At each rise it rolls: with chance 1 in 2, 4 or 8 (set by hand) it lights until the input falls |
