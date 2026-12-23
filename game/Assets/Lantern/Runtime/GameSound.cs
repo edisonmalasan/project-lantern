@@ -411,16 +411,12 @@ namespace Lantern
         /// <summary>One Lantern Spirit on this screen, and what has already been heard of it.</summary>
         private sealed class Player
         {
-            // How long after being hit on their own screen the Host's word on it may still come.
-            private const float WaitForHost = 1f;
-
             private readonly GameSound sound;
             private readonly LanternBlade blade;
             private readonly LanternTether tether;
             private readonly LanternGhost ghost;
-            private int health, chimes, clinks;
+            private int health, flashes, chimes, clinks;
             private bool wasGhost;
-            private float heardHurtUntil;
 
             public LanternVitals Vitals { get; }
 
@@ -434,31 +430,27 @@ namespace Lantern
                 tether = vitals.GetComponent<LanternTether>();
                 ghost = vitals.GetComponent<LanternGhost>();
                 health = vitals.Health;
+                flashes = Flashes;
                 chimes = tether.SoundsPlayed;
                 clinks = Clinks;
                 wasGhost = ghost.IsGhost;
                 blade.Landed += OnLanded;
-                vitals.KnockedBack += OnKnockedBack;
             }
 
             private int Clinks => blade.TryGetComponent(out HitFeedback felt) ? felt.ClinksPlayed : 0;
 
-            public void LetGo()
-            {
-                blade.Landed -= OnLanded;
-                Vitals.KnockedBack -= OnKnockedBack;
-            }
+            private int Flashes => Vitals.TryGetComponent(out HitFlash flash) ? flash.Shown : 0;
+
+            public void LetGo() => blade.Landed -= OnLanded;
 
             public void Listen()
             {
-                if (Vitals.Health < health)
-                {
-                    // Their own PC played it the moment they were touched, before the Host had counted it.
-                    if (Time.time >= heardHurtUntil)
-                        PlayHurt();
-                    heardHurtUntil = 0f;
-                }
+                // Your own screen flashes once for each hit, at once, before the Host has counted it. Of a friend
+                // this screen hears only from the Host, and their health says whether they fell.
+                if (Vitals.IsOwner ? Flashes > flashes : Vitals.Health < health)
+                    PlayHurt();
                 health = Vitals.Health;
+                flashes = Flashes;
 
                 // A fight that starts again also ends every Ghost, but with full health.
                 if (wasGhost && !ghost.IsGhost && !Vitals.IsFallen && health < CombatSettings.Current.maxHealth)
@@ -475,12 +467,6 @@ namespace Lantern
             }
 
             private void OnLanded(Damageable target) => sound.Play(sound.near, GameEffect.BladeHit);
-
-            private void OnKnockedBack(Vector2 speed)
-            {
-                PlayHurt();
-                heardHurtUntil = Time.time + WaitForHost;
-            }
 
             // A friend's fall matters as much as your own; their smaller hits are quieter.
             private void PlayHurt() => sound.Play(sound.near, GameEffect.Hurt,
