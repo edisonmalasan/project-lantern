@@ -170,7 +170,10 @@ namespace Lantern.Tests
             var tether = guest.GetComponent<LanternTether>();
             Assert.IsTrue(tether.IsAttached, "the Tether did not attach");
 
-            float fastest = 0f, began = Time.time;
+            // The camera moves after this test in each frame, so a step seen now was made in the frame before, and is
+            // compared with how long that one lasted. Only a whole frame has a length to compare with.
+            yield return null;
+            float fastest = 0f, began = Time.time, lasted = Time.deltaTime;
             Vector2 was = view.transform.position;
             while (Time.time - began < 2f)
             {
@@ -179,8 +182,9 @@ namespace Lantern.Tests
                 float step = Vector2.Distance(view.transform.position, was);
                 was = view.transform.position;
                 // The camera never moves further in a frame than the fastest the player can, plus a little.
-                Assert.LessOrEqual(step, tether.Settings.maxSpeed * Time.deltaTime * 1.5f + 0.05f,
+                Assert.LessOrEqual(step, tether.Settings.maxSpeed * lasted * 1.5f + 0.05f,
                     "the camera jumped");
+                lasted = Time.deltaTime;
             }
             Assert.Greater(fastest, 12f, "the swing was fast");
         }

@@ -13,7 +13,8 @@ namespace Lantern.Tests
         public void EveryHookIsDrawnBehindTheBell()
         {
             GameObject room = Object.Instantiate(Resources.Load<GameObject>("BossArena"));
-            GameObject boss = Object.Instantiate(Resources.Load<GameObject>("BellBoss"));
+            // Only looked at, not made: FishNet reports an error for a networked thing made before any game was started.
+            var boss = Resources.Load<GameObject>("BellBoss");
             try
             {
                 int bell = boss.GetComponentsInChildren<SpriteRenderer>(true).Min(shape => shape.sortingOrder);
@@ -26,7 +27,6 @@ namespace Lantern.Tests
             finally
             {
                 Object.DestroyImmediate(room);
-                Object.DestroyImmediate(boss);
             }
         }
 

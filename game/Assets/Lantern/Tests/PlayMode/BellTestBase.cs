@@ -72,6 +72,20 @@ namespace Lantern.Tests
                 "the fight to start on both sides");
         }
 
+        /// <summary>
+        /// Breaks the Clapper and waits for the second phase on both sides. The Guest may hear that it broke a moment
+        /// before they hear of the pause, so "broken and fighting" on their side alone can still be the first phase.
+        /// </summary>
+        protected IEnumerator BreakClapper()
+        {
+            bell.Clapper.TakeHit(bell.Clapper.Health, null);
+            yield return HostGuestRig.WaitUntil(
+                () => bell.Phase == BellPhase.Breaking, "the pause to begin");
+            yield return HostGuestRig.WaitUntil(
+                () => bell.Phase == BellPhase.Fighting && bellOnGuest.Phase == BellPhase.Fighting
+                    && bellOnGuest.IsClapperBroken, "the second phase on both sides");
+        }
+
         protected IEnumerator GuestLeaves()
         {
             rig.Guest.ClientManager.StopConnection();

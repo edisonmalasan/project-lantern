@@ -21,6 +21,7 @@ namespace Lantern
         private Transform holder;
         private SpriteRenderer glow, edge, body, core, knot;
         private float beamLong, age;
+        private bool wasOn;
 
         /// <summary>Whether the thread is drawn now.</summary>
         public bool IsShown => holder != null && holder.gameObject.activeSelf;
@@ -29,7 +30,11 @@ namespace Lantern
         {
             line = GetComponent<LineRenderer>();
             line.forceRenderingOff = true;
+            Build();
+        }
 
+        private void Build()
+        {
             Sprite beam = PictureSheet.For("signs")["beam"];
             beamLong = beam.bounds.size.x;
             // Not under the Lantern Spirit: that is scaled, and holds its pictures still for a moment on a hit.
@@ -56,11 +61,14 @@ namespace Lantern
 
         private void LateUpdate()
         {
-            if (line.enabled != IsShown)
-            {
-                holder.gameObject.SetActive(line.enabled);
+            // The scene it was made in can go while the Lantern Spirit stays.
+            if (line.enabled && holder == null)
+                Build();
+            if (line.enabled && !wasOn)
                 age = 0f;
-            }
+            wasOn = line.enabled;
+            if (line.enabled != IsShown)
+                holder.gameObject.SetActive(line.enabled);
             if (!line.enabled)
                 return;
 
@@ -90,6 +98,7 @@ namespace Lantern
 
         private void OnDisable()
         {
+            wasOn = false;
             if (holder != null)
                 holder.gameObject.SetActive(false);
         }

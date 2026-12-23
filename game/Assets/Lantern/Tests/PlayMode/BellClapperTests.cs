@@ -139,15 +139,5 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(
                 () => bell.Pattern == null && bellOnGuest.Pattern == null, "the bell to get up as usual", 4f);
         }
-
-        private IEnumerator BreakClapper()
-        {
-            bell.Clapper.TakeHit(bell.Clapper.Health, null);
-            yield return HostGuestRig.WaitUntil(
-                () => bell.Phase == BellPhase.Breaking, "the pause to begin");
-            yield return HostGuestRig.WaitUntil(
-                () => bell.Phase == BellPhase.Fighting && bellOnGuest.Phase == BellPhase.Fighting
-                    && bellOnGuest.IsClapperBroken, "the fight to go on");
-        }
     }
 }
