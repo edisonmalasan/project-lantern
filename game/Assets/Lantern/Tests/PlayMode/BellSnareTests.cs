@@ -89,6 +89,25 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ATapOnTheHeldPlayerFreesThemAtOnce([Values] bool hostCaught)
+        {
+            yield return Arena(hostCaught);
+            yield return Snare();
+
+            friendThread.Aim = ((Vector2)On(friend == host ? rig.Host : rig.Guest, caughtOnHost).transform.position
+                - Movement(friend).Position).normalized;
+            friendThread.Press();
+            yield return Steps(3);
+            friendThread.LetGo();
+            float tappedAt = Time.time;
+
+            yield return Freed();
+            Assert.Less(Time.time - tappedAt, 1.5f, "Freed by the pull, not by waiting it out.");
+            yield return new WaitForSeconds(0.5f);
+            Assert.AreEqual(5, caughtOnHost.Health);
+        }
+
+        [UnityTest]
         public IEnumerator ThreeHitsByTheFriendBreakItAndTheirOwnDoNothing([Values] bool hostCaught)
         {
             yield return Arena(hostCaught);

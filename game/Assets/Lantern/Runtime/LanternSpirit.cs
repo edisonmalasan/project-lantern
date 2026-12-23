@@ -45,6 +45,10 @@ namespace Lantern
                 body.interpolation = RigidbodyInterpolation2D.None;
             }
             movement.enabled = IsOwner;
+
+            if (!TryGetComponent(out SpiritLook look))
+                look = gameObject.AddComponent<SpiritLook>();
+            look.Show(IsOwner);
         }
 
         private void ReleaseDevices()

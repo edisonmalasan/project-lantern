@@ -8,6 +8,27 @@ namespace Lantern.Tests
     public sealed class BellRoomShapeTests
     {
         [Test]
+        public void EveryHookIsDrawnBehindTheBell()
+        {
+            GameObject room = Object.Instantiate(Resources.Load<GameObject>("BossArena"));
+            GameObject boss = Object.Instantiate(Resources.Load<GameObject>("BellBoss"));
+            try
+            {
+                int bell = boss.GetComponentsInChildren<SpriteRenderer>(true).Min(shape => shape.sortingOrder);
+                TetherTarget[] hooks = room.GetComponentsInChildren<TetherTarget>();
+                Assert.AreEqual(3, hooks.Length);
+                foreach (SpriteRenderer shape in hooks.SelectMany(hook => hook.GetComponentsInChildren<SpriteRenderer>()))
+                    // The chain is drawn a little further back than anything saved in the Bell.
+                    Assert.Less(shape.sortingOrder, bell - 2, shape.transform.parent.name);
+            }
+            finally
+            {
+                Object.DestroyImmediate(room);
+                Object.DestroyImmediate(boss);
+            }
+        }
+
+        [Test]
         public void EverySolidBoxIsDrawnAsASquareOfTheSameSize([Values("BossArena", "TestRoom")] string name)
         {
             GameObject room = Object.Instantiate(Resources.Load<GameObject>(name));

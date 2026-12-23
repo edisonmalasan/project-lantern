@@ -88,13 +88,11 @@ namespace Lantern
         /// </summary>
         public abstract bool Touches(float time, Bounds body, bool dashing);
 
-        protected bool BellTouches(Vector2 rim, Bounds body)
-        {
-            // A little smaller than it looks, so a near miss is a miss.
-            Vector2 size = settings.bellSize - Vector2.one * 0.3f;
-            var bell = new Bounds(rim + Vector2.up * (settings.bellSize.y / 2f), size);
-            return Overlap(bell, body);
-        }
+        // A little smaller than it looks, so a near miss is a miss.
+        protected Bounds BellBox(Vector2 rim) =>
+            new Bounds(rim + Vector2.up * (settings.bellSize.y / 2f), settings.bellSize - Vector2.one * 0.3f);
+
+        protected bool BellTouches(Vector2 rim, Bounds body) => Overlap(BellBox(rim), body);
 
         protected static bool Overlap(Bounds area, Bounds body) =>
             Mathf.Abs(area.center.x - body.center.x) < area.extents.x + body.extents.x &&
@@ -154,6 +152,10 @@ namespace Lantern
             return new Vector2(Order.ToX,
                 Mathf.Lerp(settings.slamStuckHeight, settings.hangHeight, Smooth(risen)));
         }
+
+        /// <summary>The floor the waves will run along.</summary>
+        public Bounds WavePath => new Bounds(new Vector3(0f, settings.waveSize.y / 2f),
+            new Vector3(2f * settings.arenaHalfWidth, settings.waveSize.y));
 
         /// <summary>The waves on the floor at this moment.</summary>
         public IEnumerable<Bounds> Waves(float time)
@@ -227,6 +229,17 @@ namespace Lantern
         public float Direction => Mathf.Sign(Order.ToX);
 
         public bool IsSwinging(float time) => time >= Warning && time < Warning + travelSeconds;
+
+        /// <summary>Everywhere the swing will hurt.</summary>
+        public Bounds Path
+        {
+            get
+            {
+                Bounds path = BellBox(new Vector2(StartX, settings.sweepHeight));
+                path.Encapsulate(BellBox(new Vector2(Order.ToX, settings.sweepHeight)));
+                return path;
+            }
+        }
 
         public override Vector2 Rim(float time)
         {
