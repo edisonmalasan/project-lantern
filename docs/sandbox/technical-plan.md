@@ -151,4 +151,4 @@ Throwaway code, plain shapes, 400 × 120, two players, 150 ms round trip, 2% of 
 6. Mobs that walk on changing ground. **A Helper finding its way over dug ground is the hardest single thing in the first step.** I would build the Walking Kettle last of its eight weapons.
 7. Liquids, after the first step.
 
-**For the Producer to decide:** whether the Host deciding every Block becomes decision record 0002. I recommend yes, once #26 has passed.
+**For the Producer to decide:** whether the Host deciding every Block becomes a decision record of its own (0002 is taken by [the rules without Unity](../adr/0002-rules-without-the-engine.md)). I recommend yes, once #26 has passed.

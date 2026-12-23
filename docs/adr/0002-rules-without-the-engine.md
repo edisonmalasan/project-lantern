@@ -1,0 +1,48 @@
+# The rules of the game live in an assembly that knows nothing of Unity
+
+What the World **is** and what may happen in it (which Block is where, what a pick may dig, what is saved, what a seed makes, what a recipe costs) is plain C# in `game/Assets/Lantern/Rules`. Its tests run in seconds with `python tools/rules.py`, without Unity. We need that now because the PC cannot run Unity safely (#15), and we want it afterwards because a full run in Unity takes 37 minutes.
+
+## What belongs there
+
+**Ask: could it be right or wrong with no screen, no clock and no second PC?** Then it is a rule.
+
+| In `Lantern.Rules` | In `Lantern`, as before |
+|---|---|
+| The World's Blocks, packing them, and a save file's contents | Colliders, pictures, sound, the camera |
+| Whether a dig, a placing, a move in the bag or a recipe is allowed, and what it changes | The key press, the swing, the message that carries it |
+| Light as numbers, the World maker, the walker that checks a World | The light's picture, the loading screen |
+| Which Chunks a Guest still needs, and what a refused dig puts back | FishNet, who is connected, where a player is |
+| Tables: Block kinds, recipes, Rarity, drops | The settings a person tunes for feel, such as jump height |
+
+Movement, the Tether's swing and the boss stay where they are. They stand on Unity's physics, and their feel is their rule.
+
+## How a rule is written
+
+- **It is told everything it needs.** Time, a random number and a player's place come in as values. It never looks at a clock, a file, or a static.
+- **It returns what happened** instead of showing it. The game draws and sends the answer.
+- **The Host and the Guest call the same rule.** The Guest to show a change at once, the Host to decide. So the two cannot disagree about what is allowed.
+- No `UnityEngine`, no FishNet, C# 9, .NET Standard 2.1. Unity (`noEngineReferences`), `tools/check.py` and `tools/rules.py` each refuse anything else.
+- **A number that is saved or sent never changes its meaning.** A test holds each one.
+
+## The World's interface
+
+A `World` is read and changed at a `Spot`. Outside it is Frame, which nobody can dig, so callers need not look at the edges. It is handled in `Chunk`s of 32 by 32: `Pack` and `Unpack` for sending and saving, and `VersionOf` for everybody who must work again after a change. There are no events: a reader who comes late, or looks less often, misses nothing.
+
+`World` does not decide who may change it. That is a rule beside it (digging, #41). It does not know which Chunks have arrived at a Guest either (joining late, #39).
+
+A `Block` is changed only through what can happen to it: `Dug`, `Placed`, `Turned` (by an evil) and `Switched` (by a machine). Each keeps what it does not name, so nobody forgets by accident that a player built it.
+
+A packed Chunk has six bytes for each Block: kind 2, wall 2, shape 1, marks 1. Four of the eight mark bits are free, and a new one needs no new format: an older game refuses a Chunk that uses it. Liquids will be version 2, with version 1 still read as "no liquid". How a Block lies in memory may change at any time without touching a saved World.
+
+## Considered options
+
+- **Tests in Unity only,** as until now. They still have to run for movement and online play, but they need a safe PC and minutes instead of seconds.
+- **Unity's own NUnit file with a small runner of ours,** instead of the packages from nuget.org. It needs no download, but it needs Unity's files on every machine. With the packages, the rules can also be tested on a PC without Unity.
+- **A separate project outside `game/`,** given to Unity as a finished DLL. A second build step, and nobody could follow the code from the Editor.
+
+## Consequences
+
+- A passing rule test says nothing about the game on the screen. Every ticket still needs its run in Unity.
+- The test files are compiled for Unity too, as `Lantern.Tests.Rules`, so they should run in Unity's test runner. **That has not been tried yet.**
+- Two kinds of test project, one of each: a rule goes to `Tests/Rules`, everything else to `Tests/PlayMode`.
+- `Lantern.Rules` and Unity both have a type for whole-number places (`Spot`, `Vector2Int`). The game translates between them at its edge.

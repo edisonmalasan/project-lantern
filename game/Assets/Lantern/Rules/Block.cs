@@ -42,6 +42,15 @@ namespace Lantern.Rules
         CeilingRisesLeft = 4
     }
 
+    /// <summary>What has turned a Block. It keeps its kind. The numbers are saved, as above.</summary>
+    public enum Sickness : byte
+    {
+        None = 0,
+        Hush = 1,
+        Crumble = 2,
+        Hurry = 3
+    }
+
     /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
     public readonly struct Block : IEquatable<Block>
     {
@@ -53,23 +62,52 @@ namespace Lantern.Rules
         public readonly WallKind Wall;
         public readonly BlockShape Shape;
 
+        /// <summary>1 and 2 are the sickness, 4 is switched off, 8 is placed. Saved like this.</summary>
+        internal readonly byte Marks;
+        internal const byte EveryMark = 15;
+        private const int SickBits = 3, OffBit = 4, PlacedBit = 8;
+
+        public Sickness Sickness => (Sickness)(Marks & SickBits);
+
+        /// <summary>A machine made it see-through and passable. It is still there, and counts for its Biome.</summary>
+        public bool IsOff => (Marks & OffBit) != 0;
+
+        /// <summary>A player put it here, so no spreading evil may take it.</summary>
+        public bool IsPlaced => (Marks & PlacedBit) != 0;
+
+        /// <summary>A natural Block, as the World maker puts it. What a player builds comes from Placed.</summary>
         public Block(BlockKind kind, BlockShape shape = BlockShape.Full, WallKind wall = WallKind.None)
+            : this(kind, shape, wall, 0) { }
+
+        internal Block(BlockKind kind, BlockShape shape, WallKind wall, int marks)
         {
+            // Air has a wall behind it and nothing else.
+            bool air = kind == BlockKind.None;
             Kind = kind;
-            Shape = kind == BlockKind.None ? BlockShape.Full : shape;
+            Shape = air ? BlockShape.Full : shape;
             Wall = wall;
+            Marks = air ? (byte)0 : (byte)marks;
         }
 
-        /// <summary>
-        /// Another kind here, as a full Block, with the same wall behind it. With(BlockKind.None) digs it out.
-        /// </summary>
-        public Block With(BlockKind kind) => new Block(kind, BlockShape.Full, Wall);
+        // What can happen to a Block. Each gives the changed Block and keeps everything it does not name.
 
-        public bool Equals(Block other) => Kind == other.Kind && Wall == other.Wall && Shape == other.Shape;
+        /// <summary>Air, with the same wall behind it.</summary>
+        public Block Dug() => new Block(BlockKind.None, BlockShape.Full, Wall);
+
+        /// <summary>A new Block that a player puts here, in front of the same wall.</summary>
+        public Block Placed(BlockKind kind, BlockShape shape = BlockShape.Full) => new Block(kind, shape, Wall, PlacedBit);
+
+        /// <summary>The same Block turned by an evil, or healed with Sickness.None.</summary>
+        public Block Turned(Sickness sickness) => new Block(Kind, Shape, Wall, Marks & ~SickBits | (int)sickness);
+
+        /// <summary>The same Block switched off or on by a machine.</summary>
+        public Block Switched(bool off) => new Block(Kind, Shape, Wall, off ? Marks | OffBit : Marks & ~OffBit);
+
+        public bool Equals(Block other) => Kind == other.Kind && Wall == other.Wall && Shape == other.Shape && Marks == other.Marks;
         public override bool Equals(object other) => other is Block block && Equals(block);
-        public override int GetHashCode() => HashCode.Combine(Kind, Wall, Shape);
+        public override int GetHashCode() => HashCode.Combine(Kind, Wall, Shape, Marks);
         public static bool operator ==(Block a, Block b) => a.Equals(b);
         public static bool operator !=(Block a, Block b) => !a.Equals(b);
-        public override string ToString() => $"{Kind} {Shape}, wall {Wall}";
+        public override string ToString() => $"{Kind} {Shape}, wall {Wall}, sickness {Sickness}{(IsOff ? ", off" : "")}{(IsPlaced ? ", placed" : "")}";
     }
 }

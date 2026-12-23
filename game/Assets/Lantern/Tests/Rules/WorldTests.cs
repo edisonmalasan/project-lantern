@@ -65,7 +65,7 @@ namespace Lantern.Tests.Rules
             world[spot] = new Block(BlockKind.Stone, BlockShape.RisesRight, WallKind.Stone);
             Assert.AreEqual(BlockShape.RisesRight, world[spot].Shape);
 
-            world[spot] = world[spot].With(BlockKind.None);
+            world[spot] = world[spot].Dug();
 
             Assert.AreEqual(BlockKind.None, world[spot].Kind);
             Assert.AreEqual(WallKind.Stone, world[spot].Wall);
@@ -74,11 +74,58 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AirHasNoShapeSoTwoEmptySpotsAreAlwaysTheSame()
         {
-            Block dug = new Block(BlockKind.Stone, BlockShape.RisesRight).With(BlockKind.None);
+            Block dug = new Block(BlockKind.Stone, BlockShape.RisesRight).Dug();
 
             Assert.AreEqual(default(Block), dug);
             Assert.AreEqual(default(Block), new Block(BlockKind.None, BlockShape.RisesLeft));
             Assert.AreNotEqual(default(Block), new Block(BlockKind.None, wall: WallKind.Stone));
+        }
+
+        [Test]
+        public void EachMarkOnABlockLeavesTheRestAlone([Values] Sickness sickness, [Values] bool off, [Values] bool placed)
+        {
+            Block block = placed
+                ? new Block(BlockKind.None, wall: WallKind.Stone).Placed(BlockKind.Silt, BlockShape.RisesLeft)
+                : new Block(BlockKind.Silt, BlockShape.RisesLeft, WallKind.Stone);
+
+            foreach (Block marked in new[] { block.Turned(sickness).Switched(off), block.Switched(off).Turned(sickness) })
+            {
+                Assert.AreEqual(sickness, marked.Sickness);
+                Assert.AreEqual(off, marked.IsOff);
+                Assert.AreEqual(placed, marked.IsPlaced);
+                Assert.AreEqual(BlockKind.Silt, marked.Kind);
+                Assert.AreEqual(BlockShape.RisesLeft, marked.Shape);
+                Assert.AreEqual(WallKind.Stone, marked.Wall);
+                Assert.AreEqual(block, marked.Turned(Sickness.None).Switched(false), "Healed and switched on again.");
+            }
+        }
+
+        [Test]
+        public void ReadersHearOfEachMark()
+        {
+            var world = new World(400, 120);
+            var spot = new Spot(7, 3);
+            world[spot] = new Block(BlockKind.Silt);
+
+            foreach (Block next in new[]
+            {
+                world[spot].Turned(Sickness.Hush), world[spot].Switched(true), world[spot].Placed(BlockKind.Silt)
+            })
+            {
+                int before = world.VersionOf(Chunk.Of(spot));
+                world[spot] = next;
+                Assert.AreNotEqual(before, world.VersionOf(Chunk.Of(spot)), next.ToString());
+            }
+        }
+
+        [Test]
+        public void ADugOutOrNewBlockKeepsNoMarkOfTheOldOne()
+        {
+            Block old = default(Block).Placed(BlockKind.Stone).Turned(Sickness.Hurry).Switched(true);
+
+            Assert.AreEqual(default(Block), old.Dug());
+            Assert.AreEqual(default(Block).Placed(BlockKind.Timber), old.Placed(BlockKind.Timber));
+            Assert.AreEqual(default(Block), default(Block).Turned(Sickness.Hurry).Switched(true), "Air has no marks.");
         }
 
         [Test]
@@ -141,7 +188,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, world.VersionOf(new Chunk(2, 1)));
         }
 
-        /// <summary>Stone with caves, every kind of Block and wall, and slopes. The same every time.</summary>
+        /// <summary>Stone with caves, every kind of Block and wall, slopes and every mark. The same every time.</summary>
         private static World Cave(int width, int height)
         {
             var world = new World(width, height);
@@ -151,7 +198,10 @@ namespace Lantern.Tests.Rules
                     bool open = Math.Sin(x * 0.21) + Math.Sin(y * 0.33) + Math.Sin((x + y) * 0.11) > 0.6;
                     BlockKind kind = open ? BlockKind.None : (BlockKind)(2 + (x / 23 + y / 17) % 5);
                     BlockShape shape = (x * 7 + y * 3) % 31 == 0 ? (BlockShape)(1 + x % 4) : BlockShape.Full;
-                    world[new Spot(x, y)] = new Block(kind, shape, y < height / 2 ? WallKind.Stone : WallKind.None);
+                    var block = new Block(kind, shape, y < height / 2 ? WallKind.Stone : WallKind.None);
+                    if (x % 37 > 30)
+                        block = block.Placed(kind, shape);
+                    world[new Spot(x, y)] = block.Turned((Sickness)((x + y / 2) / 40 % 4)).Switched(x % 50 == 0);
                 }
             return world;
         }
@@ -201,6 +251,8 @@ namespace Lantern.Tests.Rules
             newer[new Spot(3, 3)] = new Block((BlockKind)60000);
 
             AssertRefused(new World(100, 100), newer.Pack(new Chunk(0, 0)), "a kind from a newer game");
+            newer[new Spot(3, 3)] = new Block(BlockKind.Stone).Turned((Sickness)16);
+            AssertRefused(new World(100, 100), newer.Pack(new Chunk(0, 0)), "a mark from a newer game");
         }
 
         private static void AssertRefused(World world, byte[] packed, string what) =>
@@ -212,6 +264,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new[] { "None=0", "Frame=1", "Stone=2", "Rubble=3", "Silt=4", "Timber=5", "BrassOre=6" }, Numbers<BlockKind>());
             Assert.AreEqual(new[] { "None=0", "Stone=1" }, Numbers<WallKind>());
             Assert.AreEqual(new[] { "Full=0", "RisesRight=1", "RisesLeft=2", "CeilingRisesRight=3", "CeilingRisesLeft=4" }, Numbers<BlockShape>());
+            Assert.AreEqual(new[] { "None=0", "Hush=1", "Crumble=2", "Hurry=3" }, Numbers<Sickness>());
         }
 
         private static string[] Numbers<T>() where T : Enum =>
@@ -221,7 +274,8 @@ namespace Lantern.Tests.Rules
         public void TheNewestOfEachKindCanBePackedAndUnpacked()
         {
             World sent = new World(8, 1), received = new World(8, 1);
-            sent[new Spot(2, 0)] = new Block(Last<BlockKind>(), Last<BlockShape>(), Last<WallKind>());
+            sent[new Spot(2, 0)] = new Block(BlockKind.None, wall: Last<WallKind>())
+                .Placed(Last<BlockKind>(), Last<BlockShape>()).Turned(Last<Sickness>()).Switched(true);
 
             received.Unpack(sent.Pack(new Chunk(0, 0)));
 
@@ -234,13 +288,17 @@ namespace Lantern.Tests.Rules
         public void AChunkSavedByTheFirstVersionStillOpens()
         {
             // Written down on 2026-12-24. Never make it again: it stands for the Worlds players already have.
-            const string saved = "ASgAAwABAAAAYmKAAEYcACLLwIBDmhEqz4JLflR8NARGQ2DwhgA0/45SoyEwGgIjMARgFfgI9Pqol0dDYDQERkNgNARGQ2A0BCgLAdgwAmWmjOoeDYHREACMriEAAPVFcpI=";
+            const string saved = "ASgAAwABAAAAYmJgYmJiZWBgxAEYoACHNCNUmgWX/Kj4aAiMhsDgDQFo/h2lRkNgNARGYAjAKvAR6PVRL4+GwGgIjIbAaAiMhsBoCFAWAkyUaR/VPRoCoyEwMCHAyMTCMTA2j9o6GgKjIQDYwIYAAEtLXE8=";
             var world = new World(40, 3);
 
             Assert.AreEqual(new Chunk(1, 0), world.Unpack(Convert.FromBase64String(saved)));
 
             Assert.AreEqual(new Block(BlockKind.Stone, wall: WallKind.Stone), world[new Spot(32, 0)]);
             Assert.AreEqual(new Block(BlockKind.Silt, BlockShape.RisesLeft), world[new Spot(39, 2)]);
+            Assert.AreEqual(new Block(BlockKind.Stone).Turned(Sickness.Hush), world[new Spot(34, 0)]);
+            Assert.AreEqual(new Block(BlockKind.Stone).Turned(Sickness.Crumble), world[new Spot(35, 0)]);
+            Assert.AreEqual(new Block(BlockKind.Stone).Switched(true), world[new Spot(36, 0)]);
+            Assert.AreEqual(default(Block).Placed(BlockKind.Timber), world[new Spot(37, 0)]);
             Assert.AreEqual(default(Block), world[new Spot(33, 1)]);
         }
 

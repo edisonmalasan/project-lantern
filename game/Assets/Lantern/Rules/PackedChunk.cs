@@ -29,7 +29,7 @@ namespace Lantern.Rules
             }
 
             // One byte of every Block, then the next byte of every Block: long rows of one number squeeze well.
-            var plain = new byte[Spots * 5];
+            var plain = new byte[Spots * 6];
             for (int i = 0; i < Spots; i++)
             {
                 Block block = world[SpotAt(chunk, i)];
@@ -38,6 +38,7 @@ namespace Lantern.Rules
                 plain[i + Spots * 2] = (byte)block.Wall;
                 plain[i + Spots * 3] = (byte)((ushort)block.Wall >> 8);
                 plain[i + Spots * 4] = (byte)block.Shape;
+                plain[i + Spots * 5] = block.Marks;
             }
             using (var squeezer = new DeflateStream(packed, CompressionLevel.Fastest, leaveOpen: true))
                 squeezer.Write(plain, 0, plain.Length);
@@ -75,7 +76,7 @@ namespace Lantern.Rules
 
         private static Block[] ReadBlocks(Stream squeezed)
         {
-            var plain = new byte[Spots * 5];
+            var plain = new byte[Spots * 6];
             using (var opener = new DeflateStream(squeezed, CompressionMode.Decompress))
             {
                 int have = 0, more;
@@ -91,9 +92,10 @@ namespace Lantern.Rules
                 var kind = (BlockKind)(plain[i] | plain[i + Spots] << 8);
                 var wall = (WallKind)(plain[i + Spots * 2] | plain[i + Spots * 3] << 8);
                 var shape = (BlockShape)plain[i + Spots * 4];
-                if (kind > Block.NewestKind || wall > Block.NewestWall || shape > Block.NewestShape)
-                    throw new InvalidDataException($"This Chunk has a Block this game does not know: {kind} {shape}, wall {wall}.");
-                blocks[i] = new Block(kind, shape, wall);
+                byte marks = plain[i + Spots * 5];
+                if (kind > Block.NewestKind || wall > Block.NewestWall || shape > Block.NewestShape || marks > Block.EveryMark)
+                    throw new InvalidDataException($"This Chunk has a Block this game does not know: {kind} {shape}, wall {wall}, marks {marks}.");
+                blocks[i] = new Block(kind, shape, wall, marks);
             }
             return blocks;
         }

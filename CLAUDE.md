@@ -123,6 +123,17 @@ Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host 
 
 Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that connects over the local network.
 
+### Test the rules without Unity
+
+```powershell
+python tools/rules.py              # all of them, about 15 seconds
+python tools/rules.py WorldTests   # only those whose name contains this
+```
+
+- What needs no engine lives in `Lantern/Rules` (assembly `Lantern.Rules`), its tests in `Lantern/Tests/Rules`. What belongs there and how a rule is written: `docs/adr/0002-rules-without-the-engine.md`. Write the test first and see it fail.
+- The numbers behind `BlockKind`, `WallKind`, `BlockShape`, `Sickness` and a Block's marks, and the bytes of a packed `Chunk`, are in saved Worlds. Never change one; add new kinds at the end.
+- The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
+
 ### Check without Unity
 
 ```powershell
@@ -147,9 +158,10 @@ python tools/build.py --dev  # a development build: it has -lantern-play and -la
 ### Folders (inside `game/Assets`)
 
 - `Lantern/Runtime`: game code (assembly `Lantern`).
+- `Lantern/Rules`: rules that need no Unity (assembly `Lantern.Rules`), such as the `World` of Blocks.
 - `Lantern/Editor`: Editor-only code (assembly `Lantern.Editor`), such as the build script.
 - `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by `GameSession` and the tests), its variant `LanternNetworkSteam.prefab` (the same through Steam) and `LanternSpirit.prefab`.
-- `Lantern/Scenes`, `Lantern/Tests/PlayMode`.
+- `Lantern/Scenes`, `Lantern/Tests/PlayMode`, `Lantern/Tests/Rules`.
 - `DefaultPrefabObjects.asset`: FishNet's list of spawnable prefabs. FishNet updates it; commit it.
 
 ### Traps
