@@ -93,10 +93,35 @@
     };
   }
 
+  // What can be stood on or touched in the Bell's room. The solid part of each is exactly as large as its box in
+  // BossArena.prefab; 0,0 is the middle of that box, except for the wall and the rail.
+  function room() {
+    const TILE = 118 * 3, HANG = 7 * 1.45 * 2 * 10;
+    return {
+      scale: 1, width: 3024, parts: [
+        // 30 units wide and 1 high, with its top at 0,0, and grass on it.
+        part('floor', [-1500, -22, 3000, 122], W.floor(-1500, 1500, 0, 100)),
+        // 4 units wide and 0.4 high. The right one is not the left one turned round: its growth is its own.
+        ...[['ledge-left', -800], ['ledge-right', 800]].map(([name, x]) => part(name, [-206, -36, 412, 170], g(W.ledge(x, -20, 400, 40), `translate(${-x} 0)`))),
+        // A piece of the wall on the right, which repeats upwards. The side that is touched is at 0, and 0,0 is its foot.
+        part('wall', [0, -TILE, 100, TILE], g(W.wall(0, -TILE * 3, TILE, 110, 1), 'translate(0 30)')),
+        strip('rail', 2800, -62, 74, W.rail(-1400, 1400, 0)),
+        // Ten pairs of links, hanging down from 0,0.
+        strip('hanging-chain', 12, 0, HANG, W.chain(0, -7 * 1.45 * 4, HANG + 40, 7, C.ink))
+      ]
+    };
+  }
+
   root.LanternSheets = {
-    // Signs over the players' heads.
-    signs: () => ({ scale: 2, width: 256, parts: [part('own-marker', [-26, -40, 52, 46], W.marker(0, 0))] }),
-    bell, dangers
+    // Small things that are looked at closely: the mark over the player's own head, a hook, and the ring round the chosen one.
+    signs: () => ({
+      scale: 2, width: 256, parts: [
+        part('own-marker', [-26, -40, 52, 46], W.marker(0, 0)),
+        part('hook', [-46, -70, 92, 118], glow(0, 0, 44, C.threadCore, 0.6) + W.hook(0, 0, { bare: true })),
+        part('hook-ring', [-58, -58, 116, 116], `<circle r="54" fill="none" stroke="${C.ink}" stroke-width="5" stroke-dasharray="4 11.4" stroke-linecap="round"/><circle r="54" fill="none" stroke="${C.threadCore}" stroke-width="2.6" stroke-dasharray="4 11.4" stroke-linecap="round"/>`)
+      ]
+    }),
+    bell, dangers, room
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.LanternSheets;
 })(typeof window !== 'undefined' ? window : globalThis);

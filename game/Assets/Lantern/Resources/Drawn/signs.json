@@ -2,12 +2,30 @@
  "name": "signs",
  "pixelsPerUnit": 200,
  "width": 256,
- "height": 104,
+ "height": 584,
  "parts": [
+  {
+   "name": "hook",
+   "x": 6,
+   "y": 6,
+   "width": 184,
+   "height": 236,
+   "hingeX": 92,
+   "hingeY": 140
+  },
+  {
+   "name": "hook-ring",
+   "x": 6,
+   "y": 248,
+   "width": 232,
+   "height": 232,
+   "hingeX": 116,
+   "hingeY": 116
+  },
   {
    "name": "own-marker",
    "x": 6,
-   "y": 6,
+   "y": 486,
    "width": 104,
    "height": 92,
    "hingeX": 52,

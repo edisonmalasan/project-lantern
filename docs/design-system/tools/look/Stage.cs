@@ -44,13 +44,30 @@ sealed class Stage
     public readonly SpriteRenderer Clapper, HoldGlow;
     public readonly BellLook Look;
     public readonly List<Line> Lines = new();
+    public readonly TetherTarget[] Hooks = new TetherTarget[3];
     private readonly BellSettings settings = BellSettings.Current;
+    private readonly RoomLook room;
     private float startsAt;
 
     public Stage(bool withBell = true)
     {
         GameObject.Everything.Clear();
         Time.time = 10;
+        Camera.main = new GameObject("Camera").AddComponent<Camera>();
+
+        // As in Resources/BossArena.prefab.
+        Transform arena = new GameObject("BossArena").transform;
+        arena.gameObject.AddComponent<RoomBounds>();
+        foreach ((string name, float x, float y, float wide, float high) in new[] { ("Floor", 0f, -0.5f, 30f, 1f), ("LeftWall", -14.5f, 6f, 1f, 13f), ("RightWall", 14.5f, 6f, 1f, 13f), ("LeftLedge", -8f, 2.6f, 4f, 0.4f), ("RightLedge", 8f, 2.6f, 4f, 0.4f), ("Rail", 0f, 12f, 28f, 0.2f) })
+            Sprite(Child(name, arena, x, y, wide, high), 0);
+        foreach ((int i, float x, float y) in new[] { (0, -8f, 6f), (1, 0f, 5.5f), (2, 8f, 6f) })
+        {
+            GameObject hook = Child("Hook", arena, x, y, 0.45f, 0.45f);
+            Sprite(hook, -10);
+            Hooks[i] = hook.AddComponent<TetherTarget>();
+            Hooks[i].glow = Sprite(Child("glow", hook.transform, 0, 0, 2.4f, 2.4f), -11);
+        }
+        room = arena.gameObject.AddComponent<RoomLook>();
         if (!withBell) return;
 
         // As in Resources/BellBoss.prefab.
@@ -114,6 +131,14 @@ sealed class Stage
 
     public void Rest() => Boss.Pattern = null;
 
+    /// <summary>The hook that pressing the Tether button would take, as TetherTarget.Highlight shows it.</summary>
+    public void Choose(TetherTarget hook)
+    {
+        hook.IsHighlighted = true;
+        hook.glow.transform.localScale *= 1.5f;
+        hook.glow.color = new Color(hook.glow.color.r, hook.glow.color.g, hook.glow.color.b, hook.glow.color.a * 2.5f);
+    }
+
     /// <summary>The thread as LanternTether draws it.</summary>
     public void Thread(Spirit from, Vector3 to, int order = -1)
     {
@@ -157,6 +182,9 @@ sealed class Stage
     /// <summary>Every picture on the screen now, from back to front.</summary>
     public object Frame(float x, float y, float width, float height, string row = null)
     {
+        // A closer look is still taken from where the camera would be.
+        Camera.main.transform.position = new Vector3(Mathf.Clamp(x, -2.55f, 2.55f), 6);
+        GameObject.Call(room, "LateUpdate");
         var shown = new List<(int, int, int, float, object)>();
         int turn = 0;
         foreach (GameObject thing in GameObject.Everything)

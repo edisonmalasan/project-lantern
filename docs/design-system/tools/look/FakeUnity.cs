@@ -63,7 +63,7 @@ namespace UnityEngine
     {
         public float r, g, b, a;
         public Color(float r, float g, float b, float a = 1) { this.r = r; this.g = g; this.b = b; this.a = a; }
-        public static Color white => new(1, 1, 1); public static Color black => new(0, 0, 0);
+        public static Color white => new(1, 1, 1); public static Color clear => new(0, 0, 0, 0); public static Color black => new(0, 0, 0);
         public static Color Lerp(Color p, Color q, float t) { t = Mathf.Clamp01(t); return new(p.r + (q.r - p.r) * t, p.g + (q.g - p.g) * t, p.b + (q.b - p.b) * t, p.a + (q.a - p.a) * t); }
     }
 
@@ -75,7 +75,7 @@ namespace UnityEngine
         public static implicit operator Color(Color32 c) => new(c.r / 255f, c.g / 255f, c.b / 255f, c.a / 255f);
     }
 
-    public struct Rect { public float x, y, width, height; public Rect(float x, float y, float width, float height) { this.x = x; this.y = y; this.width = width; this.height = height; } }
+    public struct Rect { public float x, y, width, height; public Rect(float x, float y, float width, float height) { this.x = x; this.y = y; this.width = width; this.height = height; } public float yMax => y + height; public Vector2 center => new(x + width / 2, y + height / 2); }
 
     public struct Bounds
     {
@@ -133,6 +133,7 @@ namespace UnityEngine
     public class Sprite : Object
     {
         public Texture2D texture; public Rect rect; public Vector2 pivot; public float ppu;
+        public Bounds bounds => new(new Vector3((0.5f - pivot.x) * rect.width / ppu, (0.5f - pivot.y) * rect.height / ppu), new Vector3(rect.width / ppu, rect.height / ppu));
         public static Sprite Create(Texture2D texture, Rect rect, Vector2 pivot, float ppu, uint extrude = 0, SpriteMeshType mesh = 0) => new() { texture = texture, rect = rect, pivot = pivot, ppu = ppu };
     }
 
@@ -142,8 +143,17 @@ namespace UnityEngine
         public static T Load<T>(string path) where T : Object
         {
             object made = typeof(T) == typeof(TextAsset) ? new TextAsset { name = path, text = System.IO.File.ReadAllText($"{Folder}/{path}.json") }
-                : typeof(T) == typeof(Texture2D) ? new Texture2D { name = path } : Activator.CreateInstance<T>();
+                : typeof(T) == typeof(Texture2D) ? Picture(path) : Activator.CreateInstance<T>();
             return (T)made;
+        }
+
+        // A PNG file says its size in its first bytes.
+        private static Texture2D Picture(string path)
+        {
+            byte[] start = new byte[24];
+            using (var file = System.IO.File.OpenRead($"{Folder}/{path}.png")) file.Read(start, 0, 24);
+            int Number(int at) => start[at] << 24 | start[at + 1] << 16 | start[at + 2] << 8 | start[at + 3];
+            return new Texture2D(Number(16), Number(20)) { name = path };
         }
     }
 

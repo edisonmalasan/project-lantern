@@ -27,7 +27,8 @@ namespace Lantern
         public void Beat() => Defeated?.Invoke();
     }
 
-    public class TetherTarget : MonoBehaviour { public SpriteRenderer glow; }
+    public class TetherTarget : MonoBehaviour { public SpriteRenderer glow; public bool IsHighlighted; }
+    public sealed class RoomBounds : MonoBehaviour { public Rect Area => new(-15, -1, 30, 14); }
     public sealed class Damageable : MonoBehaviour { public int Health = 3; }
     public sealed class LanternVitals : MonoBehaviour { public int Health = 5; public bool ShowsHealing; }
     public sealed class LanternTether : MonoBehaviour { public TetherTarget Shown; }
@@ -50,7 +51,7 @@ namespace Lantern
         public readonly MovementNumbers Settings = new();
     }
 
-    public static class BossArena { public const float RailHeight = 12f; }
+    public sealed class BossArena : MonoBehaviour { public const float RailHeight = 12f; }
     public static class PauseMenu { public static bool IsCovering => false; }
     public static class WinSound { public static AudioClip Clip => null; }
     public static class UiText { public const string HitTheClapper = "", BellSilenced = ""; }

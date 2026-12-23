@@ -220,10 +220,10 @@
     idle: { lean: 2, head: 0, legs: [[-9, 3, 0], [11, -3, 0]], arms: [[-24, 6], [34, 62]], weapon: 58, strips: [-20, -11, -2, 8, 17], bend: -4, flame: { h: 1, tilt: -2, eyes: 'open' } },
     run: { lean: 24, head: -13, lift: 4, legs: [[-34, -82, 50], [46, 6, -14]], arms: [[-64, -34], [-26, -52]], weapon: -98, strips: [-80, -72, -62, -50, -32], bend: -12, flame: { h: 0.92, tilt: -12, eyes: 'open' } },
     jump: { lean: 7, head: -4, lift: 34, legs: [[-30, -58, 46], [38, -22, 30]], arms: [[-62, -40], [70, 104]], weapon: 150, strips: [-30, -16, -4, 8, 24], bend: -7, flame: { h: 0.84, tilt: -5, eyes: 'open' } },
-    fall: { lean: 6, head: 6, lift: 44, legs: [[-16, -40, 40], [26, -6, 30]], arms: [[-118, -146], [84, 120]], weapon: 128, strips: [-122, -140, -158, -176, 158], bend: 7, flame: { h: 1.16, tilt: -3, eyes: 'wide' } },
+    fall: { lean: 6, head: 6, lift: 44, legs: [[-16, -40, 40], [26, -6, 30]], arms: [[-118, -146], [84, 120]], weapon: 128, strips: [-50, -26, -2, 26, 50], bend: 7, flame: { h: 1.16, tilt: -3, eyes: 'wide' } },
     dash: { lean: 66, head: -50, lift: 16, legs: [[-74, -82, 66], [-60, -88, 66]], arms: [[-88, -84], [-62, -78]], weapon: -90, strips: [-97, -92, -87, -82, -76], bend: -3, flame: { h: 0.72, tilt: -20, eyes: 'fierce' } },
     attack: { lean: 23, head: -14, lift: 0, legs: [[-46, -40, 0], [44, 4, 0]], arms: [[-86, -54], [78, 92]], weapon: 97, strips: [-66, -52, -36, -18, 6], bend: -10, flame: { h: 1.18, tilt: -8, eyes: 'fierce' } },
-    downhit: { lean: -5, head: 9, lift: 52, legs: [[-38, -92, 50], [30, -48, 40]], arms: [[-94, -120], [24, 4]], weapon: 2, strips: [-70, -92, -108, 124, 88], bend: 5, flame: { h: 1.1, tilt: 2, eyes: 'fierce' } },
+    downhit: { lean: -5, head: 9, lift: 52, legs: [[-38, -92, 50], [30, -48, 40]], arms: [[-94, -120], [24, 4]], weapon: 2, strips: [-52, -30, -6, 20, 46], bend: 5, flame: { h: 1.1, tilt: 2, eyes: 'fierce' } },
     swing: { lean: -29, head: 19, lift: 60, legs: [[4, -22, 30], [34, 12, 30]], arms: [[166, 174], [-26, 4]], weapon: -46, strips: [-52, -38, -24, -10, 6], bend: -9, flame: { h: 0.96, tilt: -9, eyes: 'open' } },
     heal: { lean: 5, head: 17, legs: [[-62, 30, 0], [70, -34, 0]], arms: [[30, 98], [42, 108]], weapon: null, strips: [-34, -17, 0, 17, 33], bend: 2, crouch: 13, flame: { h: 1.32, tilt: 0, eyes: 'soft' } },
     hurt: { lean: -26, head: -14, lift: 20, legs: [[14, -16, 24], [46, 28, 10]], arms: [[70, 104], [96, 128]], weapon: 164, strips: [12, 26, 40, 54, 68], bend: 9, flame: { h: 0.5, tilt: 11, eyes: 'hurt' } }
@@ -613,6 +613,10 @@
   /** The springs. `wind` is how strongly speed lifts the cloak, `beats` how quickly it follows, `loose` how long it swings on. */
   const FEEL = { wind: 0.17, beats: [2.5, 2.9, 3.3, 3.1, 2.7], loose: 0.36, fan: 0.17, lampBeats: 2.6, lampLoose: 0.16, flameBeats: 4.2, flameLoose: 0.45, blendSeconds: 0.06 };
 
+  // Wind from below never lifts the coat past the body: it opens like a bell instead. OPENS: how far each panel may
+  // swing out during a fast fall, in degrees, so that the body stays covered.
+  const LEAST_DROP = 0.35, FAST_FALL = 6, OPENS = [60, 45, 24, 45, 60];
+
   // The coat stays one coat: working outwards from the middle panel, each lies near its inner neighbour.
   // They swing round the same side of the body, so that no panel ever flips over.
   const APART = 25, OUTWARDS = [[2, 2], [1, 2], [0, 1], [3, 2], [4, 3]];
@@ -667,13 +671,16 @@
         if (left <= 0) this.over = null;
       }
       const breeze = Math.sin(this.clock * 1.7) * 0.05;
+      const falls = this.clip === 'fall' ? Math.min(1, Math.max(0, -up / FAST_FALL)) : 0;
       for (const [i, inner] of OUTWARDS) {
         const c = this.cloth[i];
-        const drop = 1 + up * FEEL.wind;
-        // Falling turns the cloak inside out, and it spreads as it goes.
+        const drop = Math.max(LEAST_DROP, 1 + up * FEEL.wind);
+        // It spreads as it falls.
         const side = -ahead * FEEL.wind + (i - 2) * (FEEL.fan + 0.62 * Math.max(0, 1 - drop)) - 0.03 + breeze;
         const target = nearest(this.cloth[inner].at, Math.atan2(side, drop) * 180 / Math.PI);
-        Puppet.spring(c, target, FEEL.beats[i], FEEL.loose, dt);
+        const most = 120 + (OPENS[i] - 120) * falls;
+        Puppet.spring(c, Math.min(most, Math.max(-most, target)), FEEL.beats[i], FEEL.loose, dt);
+        if (falls > 0) c.at = Math.min(most, Math.max(-most, c.at));
       }
       Puppet.spring(this.lamp, -ahead * 3.2, FEEL.lampBeats, FEEL.lampLoose, dt);
       Puppet.spring(this.lean, -ahead * 1.25, FEEL.flameBeats, FEEL.flameLoose, dt);

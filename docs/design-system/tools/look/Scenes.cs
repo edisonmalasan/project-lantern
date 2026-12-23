@@ -50,8 +50,7 @@ static class Scenes
     {
         var s = new Stage();
         Spirit wick = s.Add(0.9f, 0.4f, true, hostsScreen, -1), reed = s.Add(-6, 3, false, !hostsScreen);
-        var hook = new GameObject("Hook") { }; hook.transform.position = new Vector3(-8, 6);
-        TetherTarget held = hook.AddComponent<TetherTarget>();
+        TetherTarget held = s.Hooks[0];
         s.Boss.Phase = BellPhase.Waiting;
         for (int i = 0; i <= 40; i++)
         {
@@ -63,7 +62,7 @@ static class Scenes
             if (i == 37) { s.Boss.Phase = BellPhase.Fighting; HitFlash.Show(s.Clapper.gameObject); }
             s.Step();
         }
-        s.Thread(reed, hook.transform.position);
+        s.Thread(reed, held.transform.position);
         yield return s.Frame(-1.5f, 6, Wide, High);
     }
 
@@ -194,6 +193,18 @@ static class Scenes
             Run(s, 1.12f); yield return s.Frame(0, 3.4f, 8, 8);
         }
         Run(s, 0.55f); yield return s.Frame(-9, 3.4f, 8, 8);
+    }
+
+    /// <summary>The whole room at both ends of the camera's way, with the hook that would be taken.</summary>
+    public static IEnumerable<object> Room()
+    {
+        var s = new Stage();
+        s.Boss.Phase = BellPhase.Waiting;
+        Spirit wick = s.Add(-11, 0.4f, true, true), reed = s.Add(-8.4f, 3.2f, false, false);
+        s.Choose(s.Hooks[0]);
+        Run(s, 0.5f); yield return s.Frame(-2.55f, 6, Wide, High);
+        wick.At(11.5f, 0.4f); reed.At(8.4f, 3.2f);
+        Run(s, 0.3f); yield return s.Frame(2.55f, 6, Wide, High);
     }
 
     /// <summary>Six moments of a Slam as its bell lands, a few hundredths of a second apart.</summary>
