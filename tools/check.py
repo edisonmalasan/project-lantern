@@ -299,10 +299,6 @@ def check_sizes(options):
 def check_play_me(options):
     """The zip's PLAY-ME text and licence notices can be made"""
     problems = []
-    text = build.play_me("2000-01-01", "abc1234")
-    left = re.findall(r"\{\w*\}", text)
-    if left:
-        problems.append(f"PLAY-ME.txt still holds {', '.join(left)}")
     rows = [line for line in build.CONTROLS.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
     for row in rows:
         cells = [cell.strip() for cell in row.split("|")]
@@ -310,6 +306,11 @@ def check_play_me(options):
             problems.append(f'{name(build.CONTROLS)}: "{row}" needs two or three parts, none empty')
     if len(rows) < 5:
         problems.append(f"{name(build.CONTROLS)}: only {len(rows)} controls")
+    # A broken row would stop the text from being made at all.
+    if not problems:
+        left = re.findall(r"\{\w*\}", build.play_me("2000-01-01", "abc1234"))
+        if left:
+            problems.append(f"PLAY-ME.txt still holds {', '.join(left)}")
     library = need_library(options)
     for title, pattern in build.NOTICES.items():
         inside = pattern.removeprefix("Library/")
