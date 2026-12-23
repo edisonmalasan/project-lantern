@@ -18,7 +18,7 @@ namespace Lantern.Steam
             "Steam is not running. Start Steam and sign in (install it first if you do not have it), then try again.";
         public const string StartFailedMessage = "Steam could not start. Restart Steam and try again. Steam said: ";
         public const string MissingFileMessage =
-            "A Steam file is missing from the game (steam_api64.dll). Get a fresh copy of the game.";
+            "This copy of the game cannot use Steam (steam_api64.dll is missing). Playing alone or over a home network still works.";
 
         private const float LookForSteamSeconds = 1f;
 
