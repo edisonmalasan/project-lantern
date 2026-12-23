@@ -15,8 +15,8 @@ namespace Lantern.Tests
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             yield return Attack(BellMove.Toll, guestOnHost);
-            SpriteRenderer lip = Part(bellOnGuest, "Bell/Lip"), piece = Part(bellOnGuest, "Bell/LeftLip");
-            Color before = Part(bellOnGuest, "Bell/Body").color;
+            SpriteRenderer lip = Part(bellOnGuest, "Lip"), piece = Part(bellOnGuest, "LeftLip");
+            Color before = Part(bellOnGuest, "Body").color;
             Assert.IsTrue(lip.enabled);
 
             HurryUp();
@@ -31,13 +31,13 @@ namespace Lantern.Tests
             Assert.AreEqual(BellPhase.Breaking, bell.Phase);
             Assert.IsNull(bell.Pattern, "The Toll stops.");
             yield return null;
-            Assert.IsFalse(Part(bellOnGuest, "Bell/Clapper").enabled);
+            Assert.IsFalse(Part(bellOnGuest, "Clapper").enabled);
             Assert.IsFalse(lip.enabled);
             Assert.IsTrue(piece.enabled, "A broken lip: a different shape.");
 
             yield return HostGuestRig.WaitUntil(() => bell.Pattern != null, "the fight to go on");
             Assert.GreaterOrEqual(Time.time - brokenAt, 0.95f, "A second's pause.");
-            Assert.AreNotEqual(before, Part(bellOnGuest, "Bell/Body").color);
+            Assert.AreNotEqual(before, Part(bellOnGuest, "Body").color);
 
             after.Clear();
             yield return HostGuestRig.WaitUntil(() => after.Count >= 8, "eight attacks", 20f);

@@ -242,8 +242,30 @@ namespace Lantern.Tests
                 .Where(shape => shape.enabled && shape.name == "Ring").ToArray();
             Assert.Greater(rings.Length, 50);
             Assert.IsTrue(rings.All(shape => !shape.forceRenderingOff), "The rings go on being drawn as they move.");
-            Assert.IsTrue(Part(bellOnGuest, "Bell/Body").forceRenderingOff, "The bell holds still.");
+            Assert.IsTrue(Part(bellOnGuest, "Body").forceRenderingOff, "The bell holds still.");
             Assert.Less(Object.FindObjectsByType<SpriteRenderer>().Count(shape => shape.name == "Held picture"), 25);
+        }
+
+        [UnityTest]
+        public IEnumerator AHitJoltsThePictureOfTheBellAndNotWhatCanBeHit()
+        {
+            settings.restSeconds = 100f;
+            yield return EnterArena();
+            yield return StartFight();
+            Transform look = bellOnGuest.transform.Find("Bell/Look");
+            var box = bellOnGuest.transform.Find("Bell/Hitbox").GetComponent<Collider2D>();
+            Bounds before = box.bounds;
+
+            HitFlash.Show(bellOnGuest.gameObject);
+            float most = 0f;
+            for (float until = Time.time + 0.3f; Time.time < until;)
+            {
+                yield return null;
+                most = Mathf.Max(most, Mathf.Abs(Mathf.DeltaAngle(0f, look.eulerAngles.z)));
+                Assert.Less(Vector2.Distance(before.center, box.bounds.center), 0.001f, "What can be hit stays where it is.");
+            }
+            // Hanging still it sways by less than a degree.
+            Assert.Greater(most, 1.2f, "The picture jolts.");
         }
 
         private static int Clinks(LanternVitals spirit) =>

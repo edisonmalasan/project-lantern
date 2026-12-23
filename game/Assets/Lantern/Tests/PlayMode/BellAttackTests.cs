@@ -189,13 +189,13 @@ namespace Lantern.Tests
             settings.slamDamage = settings.sweepDamage = settings.tollDamage = 0;
             yield return EnterArena();
             yield return StartFight();
-            SpriteRenderer body = Part(bellOnGuest, "Bell/Body");
+            SpriteRenderer body = Part(bellOnGuest, "Body");
             Color resting = body.color;
 
             var colours = new System.Collections.Generic.List<Color> { resting };
             foreach (BellMove move in new[] { BellMove.Slam, BellMove.Sweep, BellMove.Toll })
             {
-                string shape = move switch { BellMove.Slam => "Bell/Tooth", BellMove.Sweep => "Bell/Fin", _ => "Bell/Core" };
+                string shape = move switch { BellMove.Slam => "Tooth", BellMove.Sweep => "Fin", _ => "Core" };
                 Assert.IsFalse(Part(bellOnGuest, shape).enabled, $"{move}: the shape is not there before.");
 
                 yield return Attack(move, guestOnHost);
@@ -209,6 +209,64 @@ namespace Lantern.Tests
             }
 
             Assert.AreEqual(4, colours.Distinct().Count(), "Each warning has a colour of its own.");
+        }
+
+        [UnityTest]
+        public IEnumerator WhileTheBellHurtsItIsDrawnAsLargeAsWhatHurts([Values(BellMove.Slam, BellMove.Sweep)] BellMove move)
+        {
+            settings.slamDamage = settings.sweepDamage = 0;
+            settings.slamDropSeconds = 0.5f;
+            yield return EnterArena();
+            yield return StartFight();
+            SpriteRenderer strike = Part(bellOnGuest, "Strike");
+
+            yield return Attack(move, guestOnHost);
+            int looked = 0;
+            while (bellOnGuest.Pattern != null)
+            {
+                float time = bellOnGuest.PatternTime;
+                bool hurts = bellOnGuest.Pattern is SlamPattern slam
+                    ? time > slam.Warning && time < slam.Lands
+                    : ((SweepPattern)bellOnGuest.Pattern).IsSwinging(time);
+                // What is drawn now was drawn at the end of the frame before.
+                yield return null;
+                if (!hurts || bellOnGuest.Pattern == null)
+                    continue;
+
+                looked++;
+                Assert.IsTrue(strike.enabled && strike.color.a > 0.99f, "It is drawn, and strongly.");
+                Vector2 half = settings.bellSize / 2f - Vector2.one * 0.15f, centre = bellOnGuest.BellCentre;
+                Bounds drawn = strike.bounds;
+                Assert.LessOrEqual(drawn.min.x, centre.x - half.x);
+                Assert.LessOrEqual(drawn.min.y, centre.y - half.y);
+                Assert.GreaterOrEqual(drawn.max.x, centre.x + half.x);
+                Assert.GreaterOrEqual(drawn.max.y, centre.y + half.y);
+            }
+
+            Assert.Greater(looked, 0);
+            yield return null;
+            Assert.IsFalse(strike.enabled, "and not once it is over.");
+        }
+
+        [UnityTest]
+        public IEnumerator TheFloorASlamWillSweepIsShownAtFullHeightFromTheFirstMoment()
+        {
+            settings.slamDamage = 0;
+            yield return EnterArena();
+            yield return StartFight();
+            yield return Attack(BellMove.Slam, guestOnHost);
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.PatternTime > 0f, "the warning to begin");
+            yield return null;
+
+            SpriteRenderer[] teeth = bellOnGuest.GetComponentsInChildren<SpriteRenderer>()
+                .Where(shape => shape.enabled && shape.name == "Path").ToArray();
+            Assert.Less(bellOnGuest.PatternTime, settings.slamWarningSeconds / 2f, "It is still early.");
+            Assert.Greater(teeth.Length * 0.5f, 2f * settings.arenaHalfWidth - 1f, "It crosses the whole room.");
+            foreach (SpriteRenderer tooth in teeth)
+            {
+                Assert.GreaterOrEqual(tooth.bounds.max.y, bellOnGuest.transform.position.y + settings.waveSize.y);
+                Assert.Greater(tooth.color.a, 0.5f);
+            }
         }
 
         [UnityTest]

@@ -1,0 +1,179 @@
+{
+ "name": "dangers",
+ "pixelsPerUnit": 100,
+ "width": 1024,
+ "height": 952,
+ "parts": [
+  {
+   "name": "slam-column",
+   "x": 6,
+   "y": 6,
+   "width": 256,
+   "height": 668,
+   "hingeX": 128,
+   "hingeY": 666
+  },
+  {
+   "name": "strike-fall",
+   "x": 268,
+   "y": 6,
+   "width": 292,
+   "height": 460,
+   "hingeX": 146,
+   "hingeY": 274
+  },
+  {
+   "name": "strike-sweep",
+   "x": 566,
+   "y": 6,
+   "width": 400,
+   "height": 354,
+   "hingeX": 250,
+   "hingeY": 178
+  },
+  {
+   "name": "glow",
+   "x": 6,
+   "y": 680,
+   "width": 202,
+   "height": 202,
+   "hingeX": 101,
+   "hingeY": 101
+  },
+  {
+   "name": "snare-mark",
+   "x": 214,
+   "y": 680,
+   "width": 108,
+   "height": 140,
+   "hingeX": 54,
+   "hingeY": 70
+  },
+  {
+   "name": "snare-cage",
+   "x": 328,
+   "y": 680,
+   "width": 128,
+   "height": 128,
+   "hingeX": 64,
+   "hingeY": 64
+  },
+  {
+   "name": "wave",
+   "x": 462,
+   "y": 680,
+   "width": 184,
+   "height": 122,
+   "hingeX": 92,
+   "hingeY": 117
+  },
+  {
+   "name": "puff",
+   "x": 652,
+   "y": 680,
+   "width": 122,
+   "height": 122,
+   "hingeX": 61,
+   "hingeY": 61
+  },
+  {
+   "name": "mote",
+   "x": 780,
+   "y": 680,
+   "width": 60,
+   "height": 66,
+   "hingeX": 30,
+   "hingeY": 36
+  },
+  {
+   "name": "slam-tooth",
+   "x": 846,
+   "y": 680,
+   "width": 64,
+   "height": 60,
+   "hingeX": 32,
+   "hingeY": 58
+  },
+  {
+   "name": "sweep-hand",
+   "x": 6,
+   "y": 888,
+   "width": 142,
+   "height": 56,
+   "hingeX": 54,
+   "hingeY": 28
+  },
+  {
+   "name": "snare-band",
+   "x": 154,
+   "y": 888,
+   "width": 144,
+   "height": 44,
+   "hingeX": 72,
+   "hingeY": 12
+  },
+  {
+   "name": "ring",
+   "x": 304,
+   "y": 888,
+   "width": 58,
+   "height": 32,
+   "hingeX": 29,
+   "hingeY": 16
+  },
+  {
+   "name": "ring-hour",
+   "x": 368,
+   "y": 888,
+   "width": 58,
+   "height": 32,
+   "hingeX": 29,
+   "hingeY": 16
+  },
+  {
+   "name": "origin",
+   "x": 432,
+   "y": 888,
+   "width": 56,
+   "height": 32,
+   "hingeX": 26,
+   "hingeY": 16
+  },
+  {
+   "name": "sweep-edge",
+   "x": 494,
+   "y": 888,
+   "width": 40,
+   "height": 24,
+   "hingeX": 20,
+   "hingeY": 8
+  },
+  {
+   "name": "ring-end",
+   "x": 540,
+   "y": 888,
+   "width": 68,
+   "height": 18,
+   "hingeX": 34,
+   "hingeY": 9
+  },
+  {
+   "name": "flat",
+   "x": 614,
+   "y": 888,
+   "width": 16,
+   "height": 16,
+   "hingeX": 8,
+   "hingeY": 8
+  },
+  {
+   "name": "streak",
+   "x": 636,
+   "y": 888,
+   "width": 200,
+   "height": 8,
+   "hingeX": 100,
+   "hingeY": 4
+  }
+ ]
+}

@@ -36,6 +36,19 @@ It is built on a branch of its own. The first friends' playtest uses plain shape
 
 Pictures from the running game: `pictures/game-moves.png`, and both screens at the same moment in `game-swing-*.png`.
 
+## How everything else is drawn
+
+| Where | What |
+|---|---|
+| `art/sheets.js` | Which drawings the game needs besides the Lantern Spirits, and round which point each is drawn. |
+| `game/Assets/Lantern/Resources/Drawn` | Made by `node docs/design-system/tools/build-sheets.mjs [name]`: a sheet of pictures and a list of what lies where. Never change these by hand. |
+| `PictureSheet` | Cuts a sheet: `PictureSheet.For("dangers")["wave"]`. A missing picture becomes a plain shape of the right size (`PlainShapes`) and one error, so it can never stop the game. |
+| `BellLook` | The Bell itself. `BellLook.Attacks.cs` draws what the attacks do in the room. |
+
+- **Look without Unity:** `node docs/design-system/tools/look.mjs <folder> [scene] [--boxes]` runs the game's own `BellLook` and `SpiritFigure` in made-up scenes (`tools/look/Scenes.cs`) and paints what they show, with Unity's way of mixing light. It also measures that every box that hurts is covered by a danger. It does not show Unity's effects, the camera or the network, so it does not replace a look at the running game. The pictures `pictures/game-bell*.png`, `game-slam.png`, `game-sweep.png`, `game-toll.png`, `game-snare*.png`, `game-weak-point.png` and `game-what-hurts.png` were made with it.
+- The Bell's own object is what can hit and be hit, and is never moved by its picture. All that is seen hangs under `Bell/Look`, which squashes, sways and jolts.
+- The Bell is narrower at the top than the box that hurts. So while it hurts, the sound it pushes along (`strike-fall`, `strike-sweep`) is drawn round it, larger than the box.
+
 ## Done and still to do
 
 | Part | Now |
@@ -48,7 +61,8 @@ Pictures from the running game: `pictures/game-moves.png`, and both screens at t
 | The Ghost | The same lamp with its flame out. The smoke trails, and the ember grows during a revive (`SpiritFigure.Float`, `SpiritRig.ArrangeGhost`). The revive bar is still plain and sits over the arrow head. **Written, not yet run in Unity** |
 | The friend's glow when aimed at, dust, dash trail | Still plain or missing |
 | Room and hooks | Still plain. `node docs/design-system/tools/build-room.mjs <folder>` makes a picture of each layer, and `room.json` with its place, order and how far it follows the camera |
-| Bell, health display, menus | Still plain shapes |
+| The Bell, its attacks and their warnings | Drawn. **Written, not yet run in Unity** |
+| Health display, menus | Built by the UI/UX thread; their pictures come from here |
 
 ## Keep
 

@@ -13,7 +13,7 @@ namespace Lantern
     /// </summary>
     // Before the thread of light is drawn, which starts at the flame.
     [DefaultExecutionOrder(-20)]
-    public sealed class SpiritFigure : MonoBehaviour
+    public sealed class SpiritFigure : MonoBehaviour, IShowsHits
     {
         // From the middle of the body to its feet.
         private const float Feet = 0.4f;
@@ -79,24 +79,30 @@ namespace Lantern
         /// <summary>Where a thread of light leaves it: its flame or its ember, or its middle while no figure shows.</summary>
         public Vector3 Heart => IsShown && parts[heart].enabled ? parts[heart].transform.position : transform.position;
 
-        /// <summary>Draws this Lantern Spirit as one of the characters in Resources/Figures.</summary>
-        internal void Show(string character)
+        /// <summary>Draws this Lantern Spirit as one of the characters in Resources/Figures. False if its pictures are missing.</summary>
+        internal bool Show(string character)
         {
             if (character == Character)
-                return;
+                return true;
 
+            SpiritPictures found = SpiritPictures.For(character);
+            if (found == null)
+                return false;
             if (visual == null)
                 Build();
             Character = character;
-            pictures = SpiritPictures.For(character);
+            pictures = found;
             System.Array.Clear(shown, 0, shown.Length);
             slash.sprite = pictures["slash"];
+            return true;
         }
 
         /// <summary>It was hurt, or hit: it flashes as this says, and flinches.</summary>
-        internal void Flinch(HitFlash how)
+        public void Flinch(HitFlash how)
         {
             flash = how;
+            if (puppet == null)
+                return;
             hurtUntil = Time.time + SpiritPictures.Motion[SpiritMove.Hurt].seconds;
         }
 
@@ -114,7 +120,7 @@ namespace Lantern
             lastPlace = transform.position;
 
             puppet = new SpiritPuppet(SpiritPictures.Motion);
-            material = new Material(SpiritPictures.Shader);
+            material = SpiritPictures.NewMaterial(anchor.sharedMaterial);
 
             visual = new GameObject("Visual").transform;
             visual.SetParent(transform, false);
@@ -313,9 +319,9 @@ namespace Lantern
             if (movement.enabled)
                 return movement.IsDashing;
 
-            // Nothing else moves a player this fast and this level.
+            // Nothing else moves a player this fast and this level, except a swing on a thread.
             float dash = movement.Settings.dashSpeed;
-            return Mathf.Abs(speed.x) > dash * 0.7f && Mathf.Abs(speed.y) < dash * 0.1f;
+            return tether.Shown == null && Mathf.Abs(speed.x) > dash * 0.7f && Mathf.Abs(speed.y) < dash * 0.1f;
         }
 
         /// <summary>

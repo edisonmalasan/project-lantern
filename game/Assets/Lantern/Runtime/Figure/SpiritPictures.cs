@@ -25,6 +25,15 @@ namespace Lantern
         public static SpiritMotion Motion =>
             motion ??= JsonUtility.FromJson<SpiritMotion>(Resources.Load<TextAsset>(Folder + "motion").text);
 
+        /// <summary>A material whose _Flash turns what it draws white, or a copy of the plain one if its shader is missing.</summary>
+        public static Material NewMaterial(Material plain)
+        {
+            if (Shader != null)
+                return new Material(Shader);
+            Debug.LogError($"Resources/{Folder}Figure is missing, so hits do not flash.");
+            return new Material(plain);
+        }
+
         public static Shader Shader => shader != null ? shader : shader = Resources.Load<Shader>(Folder + "Figure");
 
         private SpiritPictures(string name)
@@ -33,10 +42,18 @@ namespace Lantern
             sprites = PictureSheet.Cut(Resources.Load<Texture2D>(Folder + name), Rig.parts, Rig.pixelsPerUnit, Rig.height);
         }
 
+        /// <summary>The pictures of this character, or nothing if they are missing.</summary>
         public static SpiritPictures For(string name)
         {
-            if (!loaded.TryGetValue(name, out SpiritPictures pictures))
-                loaded.Add(name, pictures = new SpiritPictures(name));
+            if (loaded.TryGetValue(name, out SpiritPictures pictures))
+                return pictures;
+
+            if (Resources.Load<TextAsset>(Folder + "motion") == null || Resources.Load<TextAsset>(Folder + name) == null
+                || Resources.Load<Texture2D>(Folder + name) == null)
+                Debug.LogError($"No pictures of \"{name}\" in Resources/{Folder}. A plain shape is drawn instead.");
+            else
+                pictures = new SpiritPictures(name);
+            loaded.Add(name, pictures);
             return pictures;
         }
 
