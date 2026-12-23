@@ -2,6 +2,8 @@
 
 Research date: **2026-12-23**. Source basis: official Terraria Wiki (`terraria.wiki.gg`), where the current Desktop version on this date is **1.4.6.2** ([Current versions](https://terraria.wiki.gg/wiki/Template:Current_versions)). Every number states the version it comes from; "not found" marks details not confirmed on opened pages. Written in our own words as a tickable inventory covering each feature from smallest to largest: what it is, how it works, why players like or dislike it, and a link.
 
+**What is a fact and what is not** (Producer): what a thing is and how it works comes from the linked page. What players like or dislike about it is the writer's judgement unless a link says so. The Producer spot-checked the world sizes from memory only, because the wiki refuses simple scripts.
+
 ---
 
 ## 1. World Making
