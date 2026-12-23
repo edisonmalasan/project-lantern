@@ -91,3 +91,60 @@ Selection and excitement notes are **judgement**, grounded in verified mechanics
 18. **[Stardust Dragon Staff](https://terraria.wiki.gg/wiki/Stardust_Dragon_Staff)** (Summon minion, post-Lunatic Cultist): Each extra summon slot lengthens and powers up one wall-phasing dragon (+69% base bonus on first cast, +46% per extra slot in 1.4.5.8). *Exciting because:* Watching your minion physically grow into a giant sky-serpent makes stacking summon slots visibly exciting.
 19. **[Terraprisma](https://terraria.wiki.gg/wiki/Terraprisma)** (Summon minion, daytime Empress of Light): Guaranteed drop only if 100% of damage is dealt during daytime (where every hit is lethal); radiant blades fan out like wings behind you and slash relentlessly. *Exciting because:* Ultimate skill trophy—earning it proves mastery, and the floating sword-wings look incredible.
 20. **[Kaleidoscope](https://terraria.wiki.gg/wiki/Kaleidoscope)** (Summon whip, Empress of Light drop): Cracks a rainbow arc that adds +20 flat tag damage and +10% minion critical strike chance (1.4.5.3). *Exciting because:* Turns fast-hitting minions into crit machines and makes aggressive whip-play feel electric.
+
+---
+
+## 2. Rarity, Modifiers, and Reforging
+
+### 2.1 Rarity Tiers, Colours, and What They Really Mean
+
+Every item carries a **Rarity** tier displayed as the colour of its name text ([Rarity](https://terraria.wiki.gg/wiki/Rarity)). Primarily a visual shorthand for progression stage and acquisition difficulty, rarity also has two concrete rules: items at **White (0)** or **Gray (−1)** (since 1.4.5.0 for Gray) burn up when dropped halfway into lava (except a specific lava-immune list), whereas Blue (1) and above never burn in lava; and a modifier can shift an item's displayed rarity up or down by up to **±2 tiers** ([Rarity](https://terraria.wiki.gg/wiki/Rarity), [Modifiers](https://terraria.wiki.gg/wiki/Modifiers)).
+
+*Colour hex values verified from `1.4.4.9` source notes on [Rarity](https://terraria.wiki.gg/wiki/Rarity):*
+
+- [ ] **−1 Gray (`#828282`)** — Fishing junk, Used Gas Trap, or White/Blue gear downgraded by bad modifiers; burns in lava since 1.4.5.0.
+- [ ] **0 White (`#FFFFFF`)** — Everyday blocks, furniture, early wood/ore tools and armor, common drops, coins, hearts, mana stars; burns in lava (with specific exceptions).
+- [ ] **1 Blue (`#9696FF`)** — Early pre-Hardmode loot (chest accessories, banners, trophies, masks, most buff potions); first lava-safe tier.
+- [ ] **2 Green (`#96FF96`)** — Mid pre-Hardmode progression (e.g., evil-biome and Dungeon-era gear).
+- [ ] **3 Orange (`#FFC896`)** — Late pre-Hardmode (Hellstone, Underground Jungle, Underworld, early summon staffs, pets, Void Bag) plus some Hardmode raw materials and Greater Healing Potions.
+- [ ] **4 Light Red (`#FF9696`)** — Early Hardmode (first six Hardmode ores, common Hardmode drops) plus rare pre-Hardmode finds like Slime Staff.
+- [ ] **5 Pink (`#FF96FF`)** — Mid Hardmode / post-mechanical bosses (Hallowed armor, Flamethrower, mid-tier wings, expensive vendor gear like Clentaminator).
+- [ ] **6 Light Purple (`#D2A0FF`)** — Small tier of rare pre-Plantera drops (Death Sickle, Coin Gun), Shimmer consumables, and high-tier Tinkerer combinations (Ankh Charm).
+- [ ] **7 Lime (`#96FF0A`)** — Plantera and Golem stage (Chlorophyte gear, Ankh Shield, Temple Key, Terraspark Boots, Rod of Discord).
+- [ ] **8 Yellow (`#FFFF0A`)** — Hardmode Dungeon (Spectre/Shroomite/Biome Chests), post-Golem events (Pumpkin/Frost Moon, Martian Madness, Tier 3 Old One's Army), Duke Fishron, Empress of Light, Terra Blade, Beetle armor.
+- [ ] **9 Cyan (`#05C8FF`)** — Lunar Events materials (Lunar Fragments, Monoliths) and Expert Treasure Bag developer sets.
+- [ ] **10 Red (`#FF2864`)** — Endgame Lunar-fragment/Luminite crafts at the Ancient Manipulator and Moon Lord drops.
+- [ ] **11 Purple (`#B428FF`)** — Unobtainable as a base rarity; only reached when Cyan (9) or Red (10) gear rolls strong positive modifiers.
+- [ ] **−12 Rainbow (animated)** — Expert Mode–exclusive items and Treasure Bags (except developer sets).
+- [ ] **−13 Fiery Red (animated)** — Master Mode–exclusive items (added 1.4.0.1; except 0x33's Aviators).
+- [ ] **−11 Amber (`#FFAF00`)** — Quest items only (Angler quest fish, Dye Trader Strange Plants).
+
+*Why players like/dislike (**judgement**):* Instant colour-coding gives a satisfying dopamine cue when a Lime, Yellow, Red, or Rainbow drop hits the floor and teaches rough progression order without numbers; however, modifier shifts (±2 tiers) and scattered exceptions mean colour is an approximate hint rather than a strict power rank.
+
+### 2.2 Modifiers (Prefixes)
+
+Modifiers permanently adjust stats on non-stackable weapons, functional accessories (not vanity, Music Boxes, or Voodoo Dolls), and damaging tools; armor and ammo never get modifiers ([Modifiers](https://terraria.wiki.gg/wiki/Modifiers)). Up to **75%** of freshly crafted, chest-looted, grab-bag, or enemy-dropped eligible items spawn with a modifier, with a "mercy" rule giving 18 listed bad weapon modifiers a **2/3 chance** to be voided to plain; NPC shop purchases (since 1.4.0.1, to prevent buy-refund rerolling), fishing catches, Presents, and Angler rewards spawn unmodified ([Modifiers](https://terraria.wiki.gg/wiki/Modifiers)).
+
+Modifiers fall into seven pools (Desktop **1.4.6.2**, including the 13 Summon prefixes added in **1.4.5.0**; [Modifiers](https://terraria.wiki.gg/wiki/Modifiers)):
+
+- [ ] **Accessory modifiers (19 total, all positive):** Active only in functional accessory slots. Six stat lines:
+  - *Defense:* Hard (+1), Guarding (+2), Armored (+3), **Warding (+4)**.
+  - *Critical chance:* Precise (+2%), **Lucky (+4%)**.
+  - *Damage:* Jagged (+1%), Spiked (+2%), Angry (+3%), **Menacing (+4%)**.
+  - *Movement speed:* Brisk (+1%), Fleeting (+2%), Hasty (+3%), **Quick (+4%)**.
+  - *Melee speed:* Wild (+1%), Rash (+2%), Intrepid (+3%), **Violent (+4%)**.
+  - *Mana:* **Arcane (+20 max mana)**.
+- [ ] **Universal weapon modifiers (14 total):** Available to all prefixable weapons and the *only* pool for flails, spears, yoyos (except Terrarian's unique Legendary), boomerangs, and drills/chainsaws (which cannot modify speed). Affects damage, crit, and knockback—from **Godly** (+15% dmg, +5% crit, +15% KB) and **Demonic** (+15% dmg, +5% crit) or **Ruthless** (+18% dmg, −10% KB) down to **Broken** (−30% dmg, −20% KB).
+- [ ] **Common weapon modifiers (10 total):** Shared by swords, whips, ranged, magic, and speed-modifiable tools. Modifies speed alongside damage/crit/KB—from **Deadly** (+10% dmg, +10% speed) and **Murderous** (+7% dmg, +6% speed, +3% crit) down to **Annoying** (−20% dmg, −15% speed).
+- [ ] **Melee-only modifiers (16 total):** Adds weapon **size** alongside damage, speed, crit, and KB—topped by **Legendary** (+15% dmg, +10% speed, +5% crit, +10% size, +15% KB; +209.85% value) and **Light** (+15% speed, best for mining tools), down to **Terrible** (−15% dmg, −13% size, −15% KB).
+- [ ] **Ranged-only modifiers (12 total):** Adds projectile **velocity**—topped by **Unreal** (+15% dmg, +10% speed, +5% crit, +10% velocity, +15% KB; +209.85% value), down to **Awful** (−15% dmg, −10% velocity, −10% KB).
+- [ ] **Magic-only modifiers (12 total):** Adds **mana cost** reduction/penalty—topped by **Mythical** (+15% dmg, +10% speed, +5% crit, −10% mana, +15% KB; +209.85% value) and **Masterful** (+15% dmg, −15% mana, +5% KB), down to **Ignorant** (−10% dmg, +20% mana).
+- [ ] **Summon-only modifiers (13 total, added in 1.4.5.0):** Exclusive to minion and sentry staffs (whips use melee/common/universal), modifying **damage, armor penetration, bonus summon tag damage, and knockback**—topped by **Fabled** (+15% dmg, +10 armor pen, +3 tag dmg, +15% KB; +174.81% value), **Eager** (+25 armor pen), and **Loyal** (+10% dmg, +5 armor pen, +3 tag dmg, +5% KB), down to **Petty** (−30% dmg) and **Feeble** (−25% KB).
+
+### 2.3 Reforging and Costs
+
+- [ ] **Goblin Tinkerer Reforge** ([Modifiers](https://terraria.wiki.gg/wiki/Modifiers), [Goblin Tinkerer](https://terraria.wiki.gg/wiki/Goblin_Tinkerer)): Unlocked by rescuing the Bound Goblin underground after defeating a Goblin Army. Replaces (or adds) a random eligible modifier with **equal odds** across the pool (no mercy rule).
+- [ ] **Cost formula** ([Modifiers](https://terraria.wiki.gg/wiki/Modifiers)): **1/3 of the item's current buy value** (5/3 of its sell price). Because modifiers multiply item value by up to **+209.85%** (more than 3× base) or cut it by **−68.64%**, good prefixes cost far more to roll away from than bad ones. Cost scales with the Goblin Tinkerer's **happiness** and drops another **20%** with a Discount Card or Greedy Ring. Craftable items can alternatively be decrafted in **Shimmer** and recrafted for free rerolls ([Goblin Tinkerer](https://terraria.wiki.gg/wiki/Goblin_Tinkerer)).
+- [ ] **Best-reforge safety lock (1.4.5.0)** ([Modifiers](https://terraria.wiki.gg/wiki/Modifiers)): Rolling the item's highest-value prefix locks the reforge button for **60 ticks (1 second)**, plays a celebration chime, and flashes the name in rainbow text so players cannot accidentally click past Legendary/Unreal/Mythical/Fabled.
+
+*Why players like/dislike (**judgement**):* Rolling a free Legendary on a fresh craft or stacking +24 defense across six Warding accessories gives huge build-tweaking satisfaction and acts as Terraria's main gold sink; on the flip side, pure-RNG reforging is infamous for eating entire Platinum stacks on Broken/Annoying loops, which is why the 1.4.5.0 anti-skip lock and Shimmer free-reroll trick are widely celebrated.
