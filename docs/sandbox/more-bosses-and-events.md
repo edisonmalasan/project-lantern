@@ -147,3 +147,34 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 
 **Online:** the room stands still and the street is moved, as in Going Down turned on its side. Build that one first, and this one costs half.
 
+### The three Works
+
+**The sea has gone down, and the drowned Works of the city start their morning shift, some hundred years late.** Three great machines, each in its own hall, each main, **in any order.** Each keeps one part of what the city needs: *a pattern, a stamp, a line.*
+
+- **Together they open the next metal.** Forge 7 (clock silver) asks for 10 vane brass and 10 thunder tin as before, and now also **one Works part of each of the three.** So there are four bosses in stage 6, and only your pick decides which Works you reach first.
+- Beat the first, and the whistles of the other two sound across the World. Beat all three, and the **Works whistle** blows once every Bright from then on: the great sleeping buds in the Wild Glasshouse hear it.
+- **They are not the old bosses in metal.** Each is a machine that does honest work, and you happen to stand in it.
+- **How they are woken:** each hall has a time clock at the door. **Stamp your card.** No thing needed, and it is free again after a loss.
+
+### Cross Stitch · stage 6 · main · 5,900 health · step 7 · cost: middle
+
+- **What you see:** an embroidery machine as wide as the hall. Eight needles, each taller than you, hang in a row. Above them a great punched card creeps through a brass reader. It stitches a very long flower, and you are in its way.
+- **Its one idea: its attacks stand on the card, and you can dig holes in the card.** The card has eight lanes, one for each needle, and moves down one row at every beat. Where the row has a hole, that needle comes down. So everybody can read the next ten beats. And everybody can change them.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Stitch:** the needles come down where the row has holes | The card itself, ten beats ahead; then the lane glows | Stand in a lane without a hole |
+| **Running Stitch:** one needle runs sideways across the hall, through every Block, with the thread behind it | A long hum, and the thread goes taut | Jump over it. The thread stays as a line you can walk on |
+| **Change of Card:** at two thirds and one third of its health, a new, denser card | A bell | Climb up and get to work |
+
+- **Digging:** punch your own holes. **Building:** plug a hole with a Block, and that needle stays up. **Put a Firm Block in a lane and punch a hole above it: the needle comes down on it and bends.** A bent needle hangs in reach for 6 seconds. That is how you win.
+- **Thread:** the only way up to the card. Its unused bobbins are hooks.
+- **With friends:** one reads aloud, one punches, two hit. Alone, a bent needle stays bent for longer.
+- **Works part:** a pattern card. **A first win opens:** the **punched card** for machines, a timer with eight lanes which you punch yourself.
+- **Weapons:**
+  - Steel, **Hem:** a needle as long as a lance. A stab leaves a thread in the Mob; the next stab in another Mob sews the two together.
+  - Shot, **Pattern Gun:** paint a shape of up to eight dots; every shot leaves in that shape.
+  - Spark, **Patchwork:** throw squares of cloth on a wall. Where two different ones touch, the seam burns.
+  - Flock, **Thimble Knights:** three thimbles on legs who stand in front of you, side by side, and let nothing small through.
+- **Friends will say:** "Lane four! No, my four!"
+
