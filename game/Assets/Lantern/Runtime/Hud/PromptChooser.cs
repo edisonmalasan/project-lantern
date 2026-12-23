@@ -87,7 +87,7 @@ namespace Lantern
 
             if (needed != null && needed == Current)
                 neededAt = Time.unscaledTime;
-            else if (!StaysFor(needed))
+            else if (!StaysFor(needed, facts.Bell))
             {
                 Current = needed;
                 neededAt = Time.unscaledTime;
@@ -95,8 +95,8 @@ namespace Lantern
         }
 
         /// <summary>Whether the current line stays a little longer, instead of this one or none.</summary>
-        private bool StaysFor(Prompt next) =>
-            Current != null && Current.Lingers && !IsDone(Current) && !own.IsFallen && !view.IsFadingOut
+        private bool StaysFor(Prompt next, BellBoss bell) =>
+            Current != null && Current.Lingers && !IsDone(Current) && !own.IsFallen && !IsHeld(bell) && !view.IsFadingOut
             && Time.unscaledTime < neededAt + LingerSeconds
             && (next == null || Array.IndexOf(Prompt.All, next) > Array.IndexOf(Prompt.All, Current));
 
@@ -118,7 +118,8 @@ namespace Lantern
         {
             if (prompt == Prompt.Shove)
                 return ghost.IsGhost;
-            if (own.IsFallen)
+            // Nothing a player held by the Snare does helps them.
+            if (own.IsFallen || IsHeld(bell))
                 return false;
 
             if (prompt == Prompt.FreeFriend)
@@ -143,6 +144,9 @@ namespace Lantern
 
         private bool IsCaught(BellBoss bell) =>
             friend != null && bell != null && bell.Snared != null && bell.Snared == friend.NetworkObject;
+
+        private bool IsHeld(BellBoss bell) =>
+            bell != null && bell.Snared != null && bell.Snared == own.NetworkObject;
 
         private static bool IsHook(TetherTarget target) =>
             target != null && target is not FriendTarget && target is not BellWeakPoint;

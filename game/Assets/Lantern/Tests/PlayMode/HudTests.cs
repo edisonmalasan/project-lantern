@@ -161,6 +161,23 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator AFriendWhoLeavesIsNoLongerDrawn()
+        {
+            yield return Connect();
+            yield return null;
+            Transform onScreen = Hud(host).Layer.transform;
+            Assert.IsTrue(onScreen.Find("Friend's display").gameObject.activeSelf);
+
+            rig.Guest.ClientManager.StopConnection();
+            yield return HostGuestRig.WaitUntil(
+                () => HostGuestRig.SpiritsSeenBy(rig.Host).Length == 1, "the Guest to be gone");
+            yield return Steps(3);
+            // What is drawn, and not what the display believes: it once forgot the friend and still showed them.
+            Assert.IsFalse(onScreen.Find("Friend's display").gameObject.activeSelf);
+            Assert.IsTrue(onScreen.Find("Own display").gameObject.activeSelf);
+        }
+
+        [UnityTest]
         public IEnumerator AFrameInWhichNothingChangesMakesNoGarbage()
         {
             yield return EnterArena();

@@ -73,7 +73,8 @@ namespace Lantern
         /// <summary>Called every frame with the player to show, or none.</summary>
         public void Show(LanternVitals player)
         {
-            if (player != shown)
+            // Not !=, which takes a player who has been removed for the same as none, and would leave them drawn.
+            if (!ReferenceEquals(player, shown))
             {
                 shown = player;
                 HudParts.Show(root, player != null);

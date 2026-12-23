@@ -154,6 +154,27 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator SomeoneCaughtIsNotToldToDoWhatTheyCannot()
+        {
+            settings.snareWarningSeconds = 0.3f;
+            settings.restSeconds = 100f;
+            yield return EnterArena(badConnection: true);
+            TakeOver();
+            yield return StartFight();
+            yield return Steps(2);
+            Assert.AreEqual("[Space] Jump", Says(guest));
+            Assert.Greater(bell.ForceAttack(BellMove.Snare, guestOnHost), 0);
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Snared != null, "the Snare to catch");
+            yield return Steps(2);
+            Assert.AreEqual("", Says(guest));
+
+            Assert.IsTrue(bell.Snare.TakeHit(settings.snareHits, host.GetComponent<LanternBlade>()));
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Snared == null, "the Snare to end", 3f);
+            yield return Steps(2);
+            Assert.AreEqual("[Space] Jump", Says(guest));
+        }
+
+        [UnityTest]
         public IEnumerator TheOpenWeakPointIsPointedOutUntilItHasBeenHeld()
         {
             // No waves, nothing that hurts, and time to look.

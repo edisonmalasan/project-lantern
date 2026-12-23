@@ -131,6 +131,17 @@ python tools/check.py --library PATH   # PATH: a game/Library folder Unity made;
 
 It compiles all code and checks `.meta` files, references, `Resources.Load` paths, files a crash damaged (cut off or filled with zeros), file sizes and the zip's texts. It never starts Unity, so it cannot show that the game works. `python tools/check_test.py --library PATH` proves that each check can fail; run it after changing `check.py`.
 
+### See the fight without playing
+
+`FightPictures` plays the important moments as Host and Guest and saves a picture of each screen. It needs no window, mouse or keyboard, and does nothing in a normal test run. Look at the pictures after every change to what is drawn: tests ask the code what it believes, not what is on the screen.
+
+```powershell
+$env:LANTERN_PICTURES = "$HOME/Pictures/lantern-fight"
+python tools/unity.py test ./game --mode PlayMode --filter FightPictures --output game/TestResults/part.xml --timeout 1500 --non-interactive
+```
+
+Leave out `-nographics`, or the pictures are empty. Not in them: the line after a loss, sound, the menus, and real key presses.
+
 ### Make a playtest build
 
 Close the Editor, then from the repo root:
