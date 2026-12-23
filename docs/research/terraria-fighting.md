@@ -2,7 +2,7 @@
 
 Research date: **2026-12-23**. Every external link below was opened and read on **2026-12-23** via the official *Terraria* Wiki ([terraria.wiki.gg](https://terraria.wiki.gg/wiki/Terraria_Wiki)). Unless noted otherwise, numbers reflect the current Desktop release, **1.4.6.2** ([Desktop version history](https://terraria.wiki.gg/wiki/Desktop_version_history)), with earlier source-verified patch numbers noted where the wiki pins them. Interpretive notes on why players like or dislike a feature are marked **judgement**.
 
-**Note by the Producer, 2026-12-23:** QA collected these facts from the wiki; I read the sheet but did not check each number. One detail disagrees with itself: the lock on a best modifier is 1 second in 2.3 and about 0.5 seconds in section 8. Lines marked *judgement* are opinions. We take rules from here, never names, looks, text or items.
+**Note by the Producer, 2026-12-23:** QA collected these facts from the wiki; I read the sheet but did not check each number. Lines marked *judgement* are opinions. We take rules from here, never names, looks, text or items. *(2026-12-23 QA fix: checked `Modifiers` / `Terraria.Main.ReforgeItemInReforgeSlot` (`1.4.5.4`) — the best-modifier reforge lock is **60 ticks (1 second)**; section 8 updated to match section 2.3.)*
 
 ---
 
@@ -414,7 +414,7 @@ Character difficulty is set at character creation and governs only the **death p
 - [ ] **Combat testing & utility comforts (`Target Dummy`, `DPS Meter`, `Smart Doors`, `Autopause`, `Reforge Lock`, `Jump-to-Skip Respawn`, `/bossdamage`):**
   - **`Target Dummy` + `DPS Meter`** (plus `Stopwatch`, `Lifeform Analyzer`, `Radar`) let players benchmark weapons, modifiers, and builds safely at home (note: Target Dummy has 0 defense and ignores homing/some on-hit procs; DPS Meter misses melee-contact crits and DoT, `1.4.4.9`). ([Target Dummy](https://terraria.wiki.gg/wiki/Target_Dummy), [DPS Meter](https://terraria.wiki.gg/wiki/DPS_Meter))
   - **`Smart Doors`** auto-open/close doors as you run past; **`Hover Controls`** (`Hold` vs `Click`) and **`Activate Set Bonuses`** (`Up` vs `Down`) let players tune movement ergonomics; **`Autopause`** and **`Pause When Unfocused`** protect solo players (`1.4.5.x`). ([Settings](https://terraria.wiki.gg/wiki/Settings))
-  - **Best-modifier Reforge Safety Lock (`1.4.5.0`)** pauses reforge clicks for ~0.5 s on top modifiers so players don't accidentally click past Legendary/Mythical/Unreal; **`Jump` skips the respawn timer** outside active fights (`1.4.5.7`); **`/bossdamage`** (`1.4.5.0`) prints co-op boss damage breakdowns in chat. ([Modifiers](https://terraria.wiki.gg/wiki/Modifiers), [Death](https://terraria.wiki.gg/wiki/Death), [Bosses](https://terraria.wiki.gg/wiki/Bosses))
+  - **Best-modifier Reforge Safety Lock (`1.4.5.0` / `1.4.5.4`)** pauses reforge clicks for **60 ticks (1 second)** on top modifiers so players don't accidentally click past Legendary/Mythical/Unreal/Fabled; **`Jump` skips the respawn timer** outside active fights (`1.4.5.7`); **`/bossdamage`** (`1.4.5.0`) prints co-op boss damage breakdowns in chat. ([Modifiers](https://terraria.wiki.gg/wiki/Modifiers), [Death](https://terraria.wiki.gg/wiki/Death), [Bosses](https://terraria.wiki.gg/wiki/Bosses))
   - *Why players like/dislike (**judgement**):* Every one of these removes a tiny point of pain players complained about for years, turning a 15-year-old game into one of the smoothest-feeling action sandboxes ever made.
 
 ---
