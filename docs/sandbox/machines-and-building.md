@@ -219,3 +219,65 @@ Courses at the World's start: none. It is what players build.
 | **Kinds** | 12, each found or made once, shown in the notebook |
 | **Prize** | A flight of 1, 3 and 10 minutes over a World's life each gives a thing from the greenkeeper |
 | **Luck** | While it flies, +1 Luck for you (the Luck number of decision 33) |
+
+## 8. Fishing, plants and small animals
+
+### The fishing number (step 5)
+
+`F` = 20 + bait (0 to 30) + worn things (0 to 30) + Bite potion 15 + Drop moon 10 + Spray 10 + the Dim 5 − 20 in water under 100 Spots; then kept between 0 and 100. It is shown when you throw.
+
+| `F` changes | How |
+|---|---|
+| Time between bites | 30 s × 120 ÷ (100 + `F`), so about two a minute at `F` = 20 … 100 |
+| The drowned box | every `15 − F ÷ 20` catches, whole numbers |
+| Special things | their listed odds, **not** changed: the notebook stays true |
+
+**Test:** `F` = 20 gives 30 s and a box every 14th catch; `F` = 100 gives 18 s and every 10th.
+
+### The wild night (step 5)
+
+**Sleepless Night:** 1 Dim in 4 that falls on a Blank moon face, once Old Hush is beaten. A clock-face moon glares, Mobs come twice as often, and a fishing line may bring up **a Mob**: 1 catch in 5, after a 1-second warning (the thread jerks and hums). Three kinds, only then, with their own finds. It never enters a Base.
+
+### Other liquids
+
+| In | Needs | Catches | Step |
+|---|---|---|---|
+| Wax | nothing | wax fish, candle things | 6 |
+| Molten brass | a **brass-proof wrap** (worn) | brass fish, furnace things | 8 |
+
+### Plants
+
+Every plant still ripens in a day and never withers. A ripe plant is **open** at its own time; open gives two and a seed, closed gives one and no seed.
+
+| Plant | Open | Plant | Open |
+|---|---|---|---|
+| Glowbud | the Dim | Frost mint | Drop moon |
+| Lampcap | always | Rootfruit | the Bright |
+| Siltweed | in Spray | Gale poppy | wind 25 or more |
+| Saltwort | the last minute before the Dim | Cinderwort | Gear moon |
+
+The **gardener's sickle** (step 7) cuts 3 in a row, plants each again from the harvest, and finds one seed more 1 time in 4.
+
+### Small animals (step 5, more with each step)
+
+| Where | Animals |
+|---|---|
+| Lamp Streets | lamp sparrow, button snail, tin frog, wind-up beetle, roof cat-mouse |
+| Sunk Streets, cellars | silt shrimp, thimble crab, cellar moth, copper woodlouse |
+| Cisterns and water | pool crab, spoon newt, glass minnow, drop strider |
+| Deep and hot | ember tick, spark fly, slag lizard |
+| Roofs and sky | paper finch, weather pigeon, spray midge |
+| Glasshouse, Frost, Salt | leaf hopper, frost hare, salt skipper |
+| Evils | a still dove (Hush), a flake beetle (Crumble), a spring flea (Hurry) |
+
+- **Caught** by a Tether tap. Kept in a jar or cage, set free in a garden, sold, or used as bait.
+- **Cooked:** silt shrimp, pool crab and slag lizard go in the stove with the fish.
+- **Golden ones:** 1 in 400 of any kind is gilt, with a glint and a soft chime. Gives a golden jar, or the best bait (+30).
+- **Gentle hands** (worn): your swings and shots never hurt a small animal.
+
+## What I doubt
+
+- Sliding at 22 and switch clips both change the ground under a moving player: they need the digging trial's care.
+- Long lamps break "two ways to travel far". The Game Director may refuse them.
+- Twelve kites, a greenkeeper, three night Mobs and about 25 animals are much art for small joys.
+- The fishing and Luck numbers are untried, and Luck itself has no sheet yet.
