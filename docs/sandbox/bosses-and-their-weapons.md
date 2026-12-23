@@ -1,0 +1,415 @@
+# Bosses for a World that can be dug, and all their weapons
+
+Written 2026-12-23 by the Game Designer for ticket #30 (map #17). Paper only: nothing here is built or played, except the Bell as it is today. Names are working names. Sizes and costs are guesses.
+
+It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, story and attacks. This sheet says what **changes** now that players dig, build and bring gear. Health and damage are in [the weapons sheet](weapons-and-rarity.md), section 5. Places follow [the World](world.md).
+
+**The short version**
+
+- **Seven main bosses, seven different kinds of fight.** Four more are optional. No two ask for the same thing.
+- **Digging and building are part of each fight**, in a different way each time. Hiding never wins.
+- **A boss gives you its own trick.** What it did to you, you can now do to others.
+- 18 new weapons. Each main boss now has four, one for each Class. With the first forty, that makes 58.
+
+## 1. The line
+
+| Stage | Boss | Kind | Where | How you wake it | What a first win opens |
+|---|---|---|---|---|---|
+| 1, surprise | **To Let** | A house you fight from inside | Lamp Streets | Spend the first Guttering in an empty house with a lit window | A finished home for your first Resident |
+| 2 | **Old Hush** | Hangs and falls | The Belfry, Roofline | Hit the Clapper | The Reel; the pick for hard ground; World Events begin |
+| 3, World Event | **Lost Property** | Grows from what it picks up | Anywhere on the Roofline | It ends the Night of Lost Things | A small chest you reach from anywhere |
+| 3 | **Neverback** | Runs, one way only | Wheelhouse, Undercroft | Get its four stopped wheels turning | Carts and machines run by themselves; a fourth Accessory slot |
+| 4 | **The Little Minute** | A swarm of sixty | Cisterns, Undercroft | Wind up a drowned watch and drop it into the black water | Skim; the pick for deep ground |
+| 5, optional | **Overdue** | A room that borrows your weapons | The Sealed Archive | Take the book from the desk | The Archive's walls can be dug; plans for rare gear |
+| 5 | **Long Patience** | A giant you climb and build on | The Sea Gate, in the Tide Flats | Show it a Relief Slip | **The Turning Point**; a fifth Accessory slot |
+| 6 | **Brass Contrary** | Flies on the wind | Windward Roofs, Crest | Fly a kite from its rod | Tailwind; the pick for everything but shells |
+| 6, optional | **Tall Goodnight** | Hunts you in the dark | The Snuffed Square | Light every dead lamp in the square | The lamps stay lit, and a safe place to live there |
+| 7 | **The Two Who Went Up** | A pair who play as you do | Heartworks, its top | Hang a Spare Flame on the empty hook | The lift to the Great Clock. Both move in as Residents |
+| 8 | **The Keeper** | Fast, your own size | The Great Clock | Hold the clock's hand at one minute to midnight | The ending; harder versions of every boss |
+
+**Rules for the line**
+
+- **Nothing you need is behind an optional boss.**
+- Long Patience needs both Neverback and The Little Minute, because the Relief Slip is made from a piece of each. You may try those two in either order. Neverback is the easier one.
+- **The next stage's metal needs a piece of the last main boss.** That is the lock. The way to a boss is never locked by height or by a movement ability.
+- **Fight again:** a beaten boss leaves a small lamp in its place. Light it with a little of its material, and you fight it again as a memory. The World does not change back.
+- Every boss can be won alone.
+
+## 2. Digging and building, boss by boss
+
+These add to the [World sheet](world.md)'s seven rules (section 9): the frame cannot be dug, placed Blocks break when an attack touches them, and leaving heals the boss.
+
+| Boss | What preparing really gives you | The attack that goes through Blocks | What stops hiding |
+|---|---|---|---|
+| To Let | A light, a table and a chair in your bag | Its Slam: every wall shakes | You are inside it |
+| Old Hush | Platforms to reach the Clapper | Toll | It heals if nobody stands in its frame |
+| Lost Property | Junk to throw at it, chosen by you | Heap: it rolls over everything | It comes for the nearest player, and loose ground just feeds it |
+| Neverback | Firm Blocks as brakes on its track | Shed: spines fall through platforms | It climbs any wall and any roof |
+| The Little Minute | Low ledges over the water | Hand: to these fish, ground is water | The shoal swims through your wall |
+| Overdue | Different weapons in your bag | Stamp | The shelves are its walls, and they move |
+| Long Patience | Steps fixed **to its body** | Steam fills any hole | You win only by climbing |
+| Brass Contrary | Shelters against the wind | Dive | A shelter lasts one Dive |
+| Tall Goodnight | More lamps, further apart | Cone: reaches down any shaft | The dark puts out your lamps one by one |
+| The Two Who Went Up | Little: **they build and dig too** | Tripwire: their thread cuts through | They dig you out |
+| The Keeper | Nothing for long | Once More | The room goes back to how it was a minute ago |
+
+**No fight spoils what you built elsewhere.** Whatever breaks inside a boss's place comes back into your bag when the fight ends, won or lost.
+
+## 3. The seven main bosses, changed
+
+Attacks not named here stay as in the boss plan. The **thread** line is the one moment of each boss that a thread opens.
+
+### Old Hush · stage 2
+
+- **New with Blocks:** a Slam breaks placed floor and leaves a hole to swing over. Platforms last until the Slam or the Sweep finds them, so you rebuild between attacks, or a friend does.
+- **Thread:** hold the inside open while it is stuck in the floor. This is built.
+- **The World after it:** the first hour strikes. Far lamps light up, and the city notices you: World Events can come.
+- **Material:** bell bronze. **Boss Part, the Clapper:** *Soft Collar*, an Accessory: a heavy hit pushes you half as far.
+
+### Neverback · stage 3
+
+- **New with Blocks:** its lap round floor, walls and ceiling is a track. **Put a Firm Block in the track and it breaks, but Neverback stumbles** for half a second. Only once each lap, and it comes a little faster afterwards. Brake at the right moment, and it stumbles right under your friend.
+- **Thread:** when it stops on the ceiling, hold its Catch and pull it down.
+- **The World after it:** pumps and wheels turn everywhere. Old tram lines run. Machines no longer need you to strike them.
+- **Material:** ratchet steel. **Boss Part, the Catch:** *Good Catch*, an Accessory: hold on to any Firm wall for one second before you slide.
+
+### The Little Minute · stage 4
+
+- **New with Blocks:** the fish swim **through** ground as if it were water. You see ripples on the wall first. So a tunnel is not a shelter: it is a place where they come from every side.
+- **Thread:** stretch it across their path. The shoal parts round it, and the Key fish hangs bare.
+- **The World after it:** the fish live in the fountains and pools of the World, and every stopped clock ticks.
+- **Material:** minute scales. **Boss Part, the Key:** *Small Fry*, an Accessory: one little fish brings you what you dropped or what fell, even through ground.
+
+### Long Patience · stage 5 · the Turning Point
+
+- **New with Blocks: you may build on it.** Its suit counts as Firm. Fix platforms, hooks and lamps to it, as high as you like. Then its shoulders sink: **the Shrug throws off everything you built**, and you with it if you do not hold on. So you build only what you need for the next climb. It never attacks first. You can look at it for an hour.
+- **Thread:** hold a rivet during the Shrug, then pull open the latch of its face window.
+- **The World after it:** it locks the gate, says thank you and sits down. **The water drops in the whole World.** Drowned streets and old depths lie open, the Overwind wakes, harder Mobs and ores appear. It stays where it sits, and you can live on its knee.
+- **Material:** gate iron. **Boss Part, the Air Hose:** *Air Hose*, an Accessory: breathe under water.
+- **This must be tried first in plain shapes**, online: a moving body that Blocks are fixed to is the riskiest thing in this sheet. **Fallback:** ready-made places on the suit where a platform can be clipped on, instead of free building.
+
+### Brass Contrary · stage 6
+
+- **New with Blocks:** any wall you build stops the wind, until a Dive smashes it. The pieces fly in the wind, harmless to you.
+- **How you wake it:** it holds the wind so that nobody else may. A kite on its own rod is an insult.
+- **Thread:** hold its rod after a Dive and it carries you.
+- **The World after it:** the wind is back. Mills turn, and Gales are stronger and bring better things.
+- **Material:** vane brass. **Boss Part, the Tail:** *Tail Feather*, an Accessory: turn once in the middle of a dash.
+
+### The Two Who Went Up · stage 7 · now a main boss
+
+- **Why now main:** two lost Lantern Spirits, joined by a thread, are the idea of the game. And in a World like this they can do something no other boss does.
+- **New with Blocks: they play the game as you do.** One digs the floor from under you. The other builds a wall to save their friend, or steps to reach you. At most 12 Blocks at once, each announced by a short glow, and all gone after the fight.
+- **Thread:** hold one of them away from the other, and both slow down.
+- **How it ends:** you relight them. No last blow.
+- **The World after it:** both move into your Base, side by side, and start the lift to the Great Clock.
+- **Material:** frayed thread. **Boss Part, the Knot:** *Good Knot*, an Accessory: pass Light to a friend even while you swing.
+- **If building opponents cost too much:** they only dig. Then they only fight.
+
+### The Keeper · stage 8
+
+- **How you wake them:** no item. Be on the clock face when the hand creeps to one minute before midnight. They come to drag it back. **Hold the hand with your thread**, and the day stops, and they turn round. You get one chance in each day of about 24 minutes, and everybody in the World hears the clock strain.
+- **New with Blocks:** twice in the fight the Keeper turns the room back **to how it was one minute ago**. What you built is gone, and what was broken is whole. You see pale outlines of it first.
+- **Thread:** being joined protects you, and at the end you hold it out and they take it.
+- **The World after it:** midnight strikes. The wave comes down as rain. The clock runs on, day follows night by itself, and you go on living there.
+- **Material:** mainspring steel. **Boss Part, the Crank:** *Spare Crank*, for your Base: turn it to change between Lit and Guttering when you like.
+
+## 4. Four optional bosses
+
+Each has an idea no other boss here has.
+
+### To Let · stage 1 · the early surprise · 450 health
+
+- **What you see:** a crooked narrow house with a warm window and a sign, TO LET. It is the first Guttering, it is getting dark, and you have no home yet. You go in. The door shuts. **The house stands up.**
+- **Kind:** you fight it **from inside**. Through the windows you see the roofs go by. The room itself stays still in the game: only the picture outside moves, so nobody slides about over a slow connection.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Slam:** it sits down hard, and everybody on the floor is hurt | The walls stretch upwards, and plates rattle | Be in the air: jump, or hang from the ceiling beam |
+| **Draught:** furniture slides from one side to the other | The lamp swings to that side | Jump over it, or stand on it |
+| **Cough:** the stove spits soot | The stove door trembles | Step to the side, then hit the open stove |
+
+- **Its own idea: you can win in two ways, or a mix.** Hit the stove. Or **make it a home**: put down a light, a table and a chair while you dodge. Each one that has stood for 10 seconds takes a third of its anger. The Draught knocks it over unless somebody stands beside it, so three quick clicks are not a win. All it ever wanted was somebody to live there.
+- **Thread:** hold the stove door open.
+- **Friend:** one furnishes, one holds the door.
+- **You get:** the house. It sits down for good, its walls become ordinary Blocks you own, and it is already a room that counts. So the first boss teaches the first rule of building without a word of text. Also *Latchkey*, an Accessory: hold Heal to go to your bed instead of your last lamp.
+- **Friends will say:** "I put a chair in it and it stopped."
+
+### Lost Property · stage 3 · ends the Night of Lost Things · 1,600 health
+
+- **What you see:** all night, lost things have walked through the streets: hats, gloves, umbrellas. Now they climb onto each other, and the heap opens a lost-property ticket window and looks at you.
+- **Kind:** it is **made of what it picks up**, and it changes with it.
+
+| It has eaten | Then it |
+|---|---|
+| Umbrellas (its own) | Floats, and drops from above |
+| Boots (its own) | Stamps in a line |
+| Silt or rubble you threw | Slow and heavy, and it leaves mud |
+| Glass you threw | Rings, and bursts in a ring of splinters when hit hard |
+| Something soft: felt, cloth, a cake | Falls asleep for 3 seconds |
+
+- **Its own idea: you feed it, so you choose the fight.** It takes only what is loose on the ground, never what you built and never gear. Everything it ate lies there when it falls apart.
+- **Thread:** pull the top hat off the heap and it cannot see.
+- **Friend:** one throws, one hits.
+- **You get:** *Left-Luggage Ticket*: your own small chest, opened from anywhere. And an Outfit piece each time, of the hundred it wears.
+- **For Seasonal Events:** the same boss in other clothes. That makes it the cheapest themed boss we can have (decision 5).
+- **Friends will say:** "Who gave it the glass?"
+
+### Overdue · stage 5 · 3,800 health
+
+- **What you see:** a round reading room as high as three screens, all drawers. A desk, a small brass stamp on a long arm, and a notice: SILENCE.
+- **Kind:** the **room** is the boss. It has no body, only the arm and the drawers.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Stamp:** comes down on one player and **borrows the weapon in their hand** for 20 seconds | A square mark follows you, then stands still | Dash off the mark. Or change to a weapon you can spare |
+| **Shelves:** two walls of drawers slide together | They unlock with a row of clicks | Up, by the drawer handles, which are hooks |
+| **Reading Aloud:** the weapon it borrowed comes out of a drawer and is used against you, slowly | You hear your own weapon | You know that weapon. Dodge it |
+
+- **Its own idea: it rewards a full bag.** Whoever has only one weapon has a bad time. Whoever has four enjoys it. The weapon is always given back, at the latest when the fight ends or you leave.
+- **Thread:** pull your drawer open early and your weapon flies back to you, with double damage on its first hit.
+- **Friend:** they pull it out for you, or lend you theirs.
+- **You get:** plans for rare gear, and *Library Card*, an Accessory: change to another saved loadout once during a boss fight, where gear is otherwise fixed.
+- **Friends will say:** "It has my Lamppost. **It has my Lamppost!**"
+
+### Tall Goodnight · stage 6 · 5,900 health
+
+As in the boss plan, with these changes:
+
+- **Place:** the Snuffed Square, dead lamps in rows. No four rooms any more, so it costs less.
+- **New with Blocks:** your lamps are your ground. It puts out one after another, and you light them again or place new ones. If all are dark, it hunts you alone until somebody lights one. A lamp in a tight shaft does not help: the Cone comes down the shaft.
+- **Thread:** a lamp you hold cannot be put out.
+- **You get:** the Tall Light, or the choice between two Modifiers once you have it, and *Night Cap*, an Accessory: Mobs of the Guttering see you only half as far.
+
+**Not designed on purpose:** bosses for the Orrery, the Glasshouse and the Furnace Deep. They are good places, but I have no idea for them yet that is as good as these four. The Level Designer's three mini bosses hold those places until then.
+
+### Harder versions
+
+They open after the ending, and in the harder modes from the start (4.8). **One changed rule each**, as decided. Those that change because of Blocks:
+
+| Boss | The one new rule |
+|---|---|
+| To Let | It really walks: the windows show another Biome, and its weather comes in |
+| Neverback | Your brakes stay in its teeth, and it throws them |
+| Long Patience | The water rises, so whatever you build below is lost |
+| The Two Who Went Up | They use the weapons **you** left at home |
+| The others | As in the boss plan |
+
+## 5. The eighteen weapons
+
+Numbers go on from the first forty. The rules are the same: how hard a weapon hits comes from its stage, what it does from its Rarity.
+
+| Boss | Forge | Flight | Flame | Flock |
+|---|---|---|---|---|
+| Old Hush | Doorknocker | **Under Glass** | **Bell Pull** | **Drop-Ins** |
+| Neverback | Runaway Gear | **Lap Runner** | **Turnstile** | **Local Train** |
+| The Little Minute | **Whatever Shape** | **Long Way Round** | Window Maker | Ground Minnows |
+| Long Patience | Revolving Door | Pump Main | **Deep End** | **Big Glove** |
+| Brass Contrary | **The Other Way** | Longest Bow | **Draught** | **Contrary Hen** |
+| The Two Who Went Up | **Hand-Me-Down** | Call and Answer | **Change Places** | **Not Done Yet** |
+| The Keeper | The Last Minute | **Before You Know It** | **Once More** | The Whole Orchestra |
+
+### Old Hush
+
+**41. Under Glass** · Chiming · Flight · stage 2
+- **See and feel:** a heavy glass bell jar, thrown underarm. It comes down with a clear *dong*.
+- **Trick:** a small Mob it lands on is **caught inside**, hopping mad. Hit the jar and the ring hurts everything around it. On a big one it sits like a hat and rings with every hit.
+- **Thread or friend:** drag the jar along behind you, Mob and all, and swing it into its friends.
+- **Show a friend because** you are walking an angry monster in a jar.
+
+**42. Bell Pull** · Striking · Flame · stage 2
+- **See and feel:** a tasselled cord of light drops from the ceiling. You pull it, and somewhere far off a servants' bell rings.
+- **Trick:** **every lit lamp in view flashes** and strikes what stands next to it. Yours, a street lamp, up to eight. It costs 3 Light, however many lamps.
+- **Thread or friend:** a friend's own lamp counts too. If you both pull, it flashes twice.
+- **Show a friend because** your whole street just hit back.
+
+**43. Drop-Ins** · Ticking · Flock · stage 2
+- **See and feel:** small round bells that sleep under the ceiling, mumbling. When something walks below, one lets go, *bonk*, and hops back up, embarrassed.
+- **Trick:** the ceiling is their home. They move along with you from beam to beam, so a tunnel you dug is their best place.
+- **Thread or friend:** swing past and ring one, and all of them drop at once.
+- **Show a friend because** the ceiling is on your side.
+
+### Neverback
+
+**44. Lap Runner** · Striking · Flight · stage 3
+- **See and feel:** a spiked clockwork wheel the size of a fist. You wind it, let go, and it is off with a whirr.
+- **Trick:** it runs along floor, wall and ceiling, **always the same way round**, until it is back. Each lap hits harder. Catch it and send it off again.
+- **Thread or friend:** a friend can catch it and pass it on, like a baton in a relay, and the laps go on counting.
+- **Show a friend because** you dug it a race track.
+
+**45. Turnstile** · Chiming · Flame · stage 3
+- **See and feel:** draw a line, and a gate of pale light stands there with a little counter on top. *Click. Click.*
+- **Trick:** small Mobs can go through **one way only**. Each click hurts them, and the more the counter shows, the more the next click hurts. Fill a cellar with them, then deal with the cellar.
+- **Thread or friend:** friends go both ways and are pushed through fast. Bosses simply break through, but pay the click.
+- **Show a friend because** there are nineteen Mobs in your cellar and none can leave.
+
+**46. Local Train** · Chiming · Flock · stage 3
+- **See and feel:** a tin train that puffs along behind you, with one more carriage for each key.
+- **Trick:** it runs on **exactly the way you went**, a moment later. You jump, it jumps. You swing a loop, it drives a loop in the air.
+- **Thread or friend:** a friend can sit on it and be taken wherever you just were.
+- **Show a friend because** your train just did a loop-the-loop.
+
+### The Little Minute
+
+**47. Whatever Shape** · Chiming · Forge · stage 4
+- **See and feel:** sixty brass scales that float round a handle and snap together with a rattle.
+- **Trick:** its shape follows **what you are doing**. Standing: a long spear. Running: a round saw. Falling: a block as wide as you. Each change makes the next hit harder.
+- **Thread or friend:** joined to a friend, the scales string themselves along your thread, and the thread itself cuts.
+- **Show a friend because** you never press a button for it. You just move.
+
+**48. Long Way Round** · Striking · Flight · stage 4
+- **See and feel:** a small brass pen gun. Hold it and draw a line in the air, and the line stays, glowing faintly.
+- **Trick:** let go, and ten little fish darts swim **along your line**, round corners, through holes, back again. The longer the line, up to 14 units, the harder they hit.
+- **Thread or friend:** a friend can draw on from the end of your line.
+- **Show a friend because** you signed your name through a monster.
+
+### Long Patience
+
+**49. Deep End** · Midnight · Flame · stage 5
+- **See and feel:** a green wave of light rolls out and stands still. Sounds go dull. Bubbles rise.
+- **Trick:** for 6 seconds the space around you, 10 units wide, **is the sea**, without a drop of water. You and your friends swim in all directions. Small Mobs float up, kicking. It costs 6 Light.
+- **Thread or friend:** pull a friend and you both shoot through the water. Ground Minnows and Long Way Round swim twice as fast in it.
+- **Show a friend because** you are both swimming in the middle of a street.
+
+**50. Big Glove** · Striking · Flock · stage 5
+- **See and feel:** a brass diving glove as big as a chair. It hops on its cuff. When all is quiet it pats your head.
+- **Trick:** point, and it **holds on**. A small Mob. A door. A falling boulder. The end of a rope. It does not let go until you say so.
+- **Thread or friend:** it holds out a flat hand, and a friend has a step over the drop. Point up, and it throws them.
+- **Show a friend because** it caught you, and then it gave you a thumbs up.
+
+### Brass Contrary
+
+**51. The Other Way** · Striking · Forge · stage 6
+- **See and feel:** a brass hammer with a wind horn at the back. Every swing roars out behind.
+- **Trick:** you fly **the opposite way** to your swing. Hit down, go up. Hit left, shoot right. It never stops you: it steers you. Three swings in the air, then you must land or take a thread.
+- **Thread or friend:** on the thread, each swing speeds you round. Joined to a friend, you whirl round each other.
+- **Show a friend because** you crossed the whole roof backwards without touching it.
+
+**52. Draught** · Striking · Flame · stage 6
+- **See and feel:** throw two paper streamers, and between them the air begins to run. You see it by the scraps it carries.
+- **Trick:** a **road of wind**, up to 12 units, for 8 seconds. Friends fly along it, shots fly faster, small Mobs are blown off its end.
+- **Thread or friend:** hang in it by your thread like a flag, and fight from there. At home, it turns a mill.
+- **Show a friend because** you built them a road with no floor.
+
+**53. Contrary Hen** · Ticking · Flock · stage 6
+- **See and feel:** a small brass hen with a very straight neck. She looks at you, then goes the other way.
+- **Trick:** she does **the opposite** of what you do. Go left, she goes right. So you steer her by walking. When a Mob stands exactly between you, she lays an egg, and it goes off.
+- **Thread or friend:** hold her on the thread and she has to come along, furious, laying all the way.
+- **Show a friend because** you had an argument with a hen and won.
+
+### The Two Who Went Up
+
+**54. Hand-Me-Down** · Chiming · Forge · stage 7
+- **See and feel:** an old broad blade with two worn grips and somebody's name scratched off.
+- **Trick:** **throw it to a friend.** It hits on the way, and each time it changes hands it hits harder, up to six times. Drop it, and it starts again from one.
+- **Thread or friend:** along a thread the pass never misses. Alone, throw it at a wall or a hook and catch it again.
+- **Show a friend because** it is no good without them. And then it is terrifying.
+
+**55. Change Places** · Midnight · Flame · stage 7
+- **See and feel:** two small flames on one plate. They lean towards each other, and swap.
+- **Trick:** you and your target **change places**: a friend, a lamp, a helper, a small Mob. Whatever stands between you is cut by the light. It costs 3 Light.
+- **Thread or friend:** a friend sees it coming for 0.4 seconds and can jump to refuse. A Mob cannot. It is now where you were: over the pit.
+- **Show a friend because** you stood on the edge, waved, and then *it* stood on the edge.
+
+**56. Not Done Yet** · Midnight · Flock · stage 7
+- **See and feel:** a small grey Lantern Spirit without a flame, who walks one step behind you and carries your things.
+- **Trick:** when you fall, it catches your flame, and **as a Ghost you steer it** and go on fighting. Its hits help your friend get you up: every five make it a second shorter.
+- **Thread or friend:** a friend can swing from it. Alone there is no Ghost: once in each fight it has 5 seconds to land three hits for you, and then you stand up with a fifth of your health.
+- **Show a friend because** you were down, and you saved *them*.
+
+### The Keeper
+
+**57. Before You Know It** · Midnight · Flight · stage 8
+- **See and feel:** a long quiet rifle with the hammer on the wrong side. Aim, press, and the enemy is already hit. *Then* comes the bang.
+- **Trick:** the shot flies **backwards**: it starts in the enemy and comes home to you, through everything on the way. Stand in the right place and it passes through six of them. Catch it by standing still, and the next is stronger.
+- **Thread or friend:** a friend on the line can catch it for you, and it hits again on its way to you.
+- **Show a friend because** it hit before you fired, and they cannot explain it.
+
+**58. Once More** · Thirteenth · Flame · stage 8
+- **See and feel:** you stop a watch. Everything pauses for one breath. Then pale outlines of all of you walk back into the room.
+- **Trick:** **the last five seconds of everybody's attacks happen again**, at half strength, where they happened. It costs all your Light.
+- **Thread or friend:** four players make four outlines. Agree on it: five seconds of everything you have, then press.
+- **Show a friend because** you are suddenly eight.
+
+### The table of Rarities, all 58
+
+| Rarity | Forge | Flight | Flame | Flock | All |
+|---|---|---|---|---|---|
+| Still | 1 | 1 | 1 | 1 | 4 |
+| Ticking | 2 | 2 | 2 | 4 | 10 |
+| Chiming | 4 | 4 | 3 | 4 | 15 |
+| Striking | 4 | 4 | 5 | 3 | 16 |
+| Midnight | 1 | 2 | 3 | 2 | 8 |
+| Thirteenth | 1 | 1 | 2 | 1 | 5 |
+| **All** | **13** | **14** | **16** | **15** | **58** |
+
+Forge has the fewest and Flame the most. The next new weapons should be Forge.
+
+**Closest to each other, so watch them:** Second Thoughts and Once More both repeat attacks (one is yours alone and one second old, the other is everybody's and five). Call and Answer, Longest Bow and Hand-Me-Down all shine with a friend and have a way alone. If a trial shows that two feel the same, one changes.
+
+## 6. What a boss gives, in one place
+
+1. **A weapon:** you choose between two you do not have yet. Four wins give you all four.
+2. **Its material:** makes one piece of Armour of the next stage, or raises one weapon or piece to it.
+3. **Its Boss Part, if you broke it:** the material for its Accessory (section 3).
+4. **The first time:** what the last column of section 1 says, the same for everybody present. A friend who joins later gets it from the memory lamp.
+5. **1 in 10:** its trophy, certain at the 20th.
+
+Optional bosses give their one special thing on the first win. After that, material and the trophy.
+
+## 7. What to build, and what it costs
+
+| Boss | Cost (guess) | Why |
+|---|---|---|
+| Old Hush | Small | Built. New: broken Blocks, and what it gives |
+| **To Let** | **Small to medium** | One still room and three simple attacks. No body to animate, only a room |
+| Neverback | Medium | A path round a room, and Blocks as brakes |
+| Lost Property | Medium | One body in many clothes. Each thing it eats is one small rule: start with three |
+| The Little Minute | Medium to large | Sixty fish that part round a thread, the same on every screen |
+| Overdue | Medium | A still room. Using a player's weapon against them is the hard part: start with eight weapons |
+| Tall Goodnight | Medium | A hunter who finds a way over changing ground |
+| Brass Contrary | Medium | Wind that pushes players, free flight |
+| The Two Who Went Up | Large | Two bodies who dig, build and work together |
+| The Keeper | Large | Quick close fighting, a room that goes back in time, the ending |
+| **Long Patience** | **The dearest** | Three screens tall, moves, and Blocks are fixed to it |
+
+**The first World that can be dug (400 × 120):** Old Hush only. It answers gate 2's question: do walls and trenches beat the Bell? A second boss would not answer it better.
+
+**The smallest full version:** Old Hush, Neverback and The Little Minute, as [the design](../design.md) says. **I recommend adding To Let.** It is cheap, it comes in the first evening, it teaches building, and it is the story people will tell. Then Lost Property, if time allows, because a World Event is already part of that version. It ends **before** the Turning Point, so it is a complete first half and not a broken whole.
+
+**Weapons for that version:** the first eight, then two for each of the three bosses, then the rest. In this order, cheapest for the most joy: Doorknocker, Bell Pull, Lap Runner, Runaway Gear, Window Maker, Whatever Shape.
+
+**The dearest of the 18:** Deep End (everybody moves differently in one place), Not Done Yet (a Ghost who fights), Once More (four players' attacks remembered and played again), Local Train (many carriages on a dug path: draw it from the path you went, and send only the path). **The cheapest:** Bell Pull, Turnstile, Drop-Ins, Contrary Hen.
+
+**What to cut, in order:** Tall Goodnight. Overdue (then the Archive opens after Long Patience). Building by The Two. Free building on Long Patience. **Never the thread moment of a boss.**
+
+**Try these in plain shapes, online, before anybody draws them:**
+
+1. Standing on Blocks that are fixed to something that moves (Long Patience).
+2. A shoal that parts round a thread (The Little Minute).
+3. Hand-Me-Down over 150 ms: does a pass feel fair?
+
+## 8. Is it ours?
+
+I compared the bosses and weapons with QA's list of Terraria's bosses and loved weapons (`terraria-fighting.md`). For all other games I worked **from memory**, without a search. QA and the Writer should check again.
+
+| Came close to | What makes ours different |
+|---|---|
+| A house that comes alive (films, old tales) | You fight from inside, and win by furnishing it |
+| A ball that grows from what it rolls over (a well-known game) | It is not your toy: it is a boss, and you choose its powers by feeding it |
+| A walking hand (films, several games) | An empty diving glove that hops on its cuff, never on fingers |
+| A long helper that grows with each summons (Terraria) | A train on the ground that repeats your own path |
+| Weapons that come back when thrown (many games) | Lap Runner goes round the room along the walls. Before You Know It starts in the enemy |
+| Changing places with a target (several games) | Kept. A friend can refuse, and lamps you placed count |
+| A boss that uses copies of the player (many games) | The Two are two people with their own look and story, and you save them |
+| A boss that a player must not leave behind, a skull at a dungeon's door, robot versions of old bosses (Terraria) | Left out on purpose |
+
+## 9. For others
+
+- **For the Producer to decide** (the sheet is written as if yes): The Two Who Went Up become a main boss, and To Let joins the smallest version.
+- **Changed in the other sheets with this ticket:** the World changes **after** stage 5, when Long Patience is beaten, as the design says. My table had it before. So the Overwound Dancer, who needs the Overwind, moves to stage 6 and wears the **Keywinder** coat instead of the Glassblower one. The key in her back fits it better.
+- **Level Designer:** a place for each boss in the World sheet's section 9: the Sea Gate (about 30 × 42), the house (about 16 × 8 inside), the reading room (about 24 × 42), the Snuffed Square. How often TO LET houses appear near the start: I suggest one, always.
+- **Programmer:** Blocks that break in a boss's place come back to the player who placed them. The room of the Keeper is saved every few seconds, so that it can go back.
+- **Art Director:** Under Glass, Window Maker and Deep End must not hide a warning behind glass or green light. Lost Property's pieces are Outfits we draw anyway.
+- **Writer:** every name. "Overdue", "To Let" and "Lost Property" are signs people know, on purpose.
+- **Known weak points:** eleven bosses are many for one developer. The line works with four alone: To Let, Old Hush, Neverback and The Little Minute. And Not Done Yet may be too strong for one player: watch it.

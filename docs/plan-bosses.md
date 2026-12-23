@@ -1,5 +1,7 @@
 **Accepted by the Producer for the user on 2026-12-23** ([decision 1](decisions.md)). The Game Director approved this line on 2026-12-23, with five changes now included. Paper only: nothing here is in the current build.
 
+**Since 2026-12-23 the World can be dug.** What that changes for each boss, four more optional bosses and all boss weapons are in [bosses and their weapons](sandbox/bosses-and-their-weapons.md). Where the two disagree, that sheet wins. Looks, stories and attacks here still hold.
+
 # The bosses: different kinds, one after another
 
 Written 2026-12-23 by the Game Designer. Names and story reasons are the Writer's, and arenas are the Level Designer's. Every size and time is a guess until somebody plays it. Capitalised words are in [GLOSSARY.md](../GLOSSARY.md).
