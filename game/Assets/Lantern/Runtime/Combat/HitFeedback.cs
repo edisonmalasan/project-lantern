@@ -53,7 +53,7 @@ namespace Lantern
             // A second hit during the pause moves the end later; pauses do not add up.
             pausedUntil = Time.realtimeSinceStartupAsDouble + settings.hitPauseSeconds;
             Hold(gameObject);
-            Hold(target);
+            Hold(target.TryGetComponent(out Damageable hurt) ? hurt.Picture.gameObject : target);
         }
 
         /// <summary>The swing met something shielded: a clink and a grey spark there, and nothing holds still.</summary>

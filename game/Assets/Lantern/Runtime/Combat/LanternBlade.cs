@@ -32,7 +32,7 @@ namespace Lantern
         private readonly HashSet<Damageable> touched = new();
         private readonly List<Collider2D> overlaps = new();
         private float nextSwingAt, swingEndsAt;
-        private bool swinging, bounced, clinked;
+        private bool swinging, bounced, landed, clinked;
         private SwingDirection swingDirection;
 
         private LanternVitals vitals;
@@ -90,7 +90,7 @@ namespace Lantern
             swingEndsAt = Time.time + Settings.swingActiveSeconds;
             swingDirection = direction;
             swinging = true;
-            bounced = clinked = false;
+            bounced = landed = clinked = false;
             touched.Clear();
             SwingNumber++;
 
@@ -103,7 +103,13 @@ namespace Lantern
         internal void ReportHit(int swing, Damageable target) => CountHitOnHost(swing, target);
 
         /// <summary>Host only: the swing being counted does not hurt this after all.</summary>
-        internal void Spare(Damageable thing) => counted.Add(thing);
+        internal void Spare(Damageable thing)
+        {
+            counted.Add(thing);
+            // The Host's own swing is this same blade: it must not flash or pause on it either.
+            if (IsOwner)
+                touched.Add(thing);
+        }
 
         private void Update()
         {
@@ -135,11 +141,15 @@ namespace Lantern
                         Land(target);
                 }
                 else if (target.Clinks)
+                {
                     shielded = found;
+                    // Met shielded, so this swing leaves it alone even if the shield drops meanwhile.
+                    touched.Add(target);
+                }
             }
 
             // Once a swing, and only for one that has hit nothing else.
-            if (shielded != null && !clinked && touched.Count == 0)
+            if (shielded != null && !clinked && !landed)
             {
                 clinked = true;
                 Feedback.Clink(shielded.ClosestPoint(transform.position));
@@ -151,6 +161,7 @@ namespace Lantern
 
         private void Land(Damageable target)
         {
+            landed = true;
             HitFlash.Show(target.gameObject);
             Feedback.Hit(target.gameObject);
             Landed?.Invoke(target);

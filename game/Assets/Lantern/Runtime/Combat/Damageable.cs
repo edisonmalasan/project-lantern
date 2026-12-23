@@ -37,6 +37,9 @@ namespace Lantern
         /// </summary>
         public virtual bool Clinks => IsSpawned && health.Value > 0 && shielded.Value;
 
+        /// <summary>What holds still on the attacker's screen when this is hit, with everything under it.</summary>
+        public virtual Transform Picture => transform;
+
         /// <summary>Host only.</summary>
         public void ResetHealth(int amount)
         {

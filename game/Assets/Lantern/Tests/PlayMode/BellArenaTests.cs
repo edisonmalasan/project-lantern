@@ -98,6 +98,8 @@ namespace Lantern.Tests
             Assert.AreEqual(BellPhase.Fighting, bell.Phase);
             Assert.AreEqual(80, bell.Health, "The same swing hurt the Bell.");
             Assert.AreEqual(0, Clinks(hitter), "A swing that hit does not also clink.");
+            foreach (BellBoss screen in new[] { bell, bellOnGuest })
+                Assert.AreEqual(0, screen.TryGetComponent(out HitFlash flash) ? flash.Shown : 0, "Nor does the Bell flash.");
         }
 
         [UnityTest]
@@ -133,6 +135,30 @@ namespace Lantern.Tests
             yield return new WaitForSeconds(0.3f);
 
             Assert.AreEqual(0, Clinks(guest));
+        }
+
+        [UnityTest]
+        public IEnumerator AHitOnTheBellHoldsOnlyTheBellStill()
+        {
+            settings.tollDamage = 0;
+            settings.restSeconds = 100f;
+            yield return EnterArena();
+            yield return StartFight();
+            yield return Attack(BellMove.Toll, guestOnHost);
+            yield return HostGuestRig.WaitUntil(
+                () => bellOnGuest.PatternTime >= settings.tollWarningSeconds + 0.7f, "the rings to be out");
+            yield return null;
+            if (!guest.TryGetComponent(out HitFeedback felt))
+                felt = guest.gameObject.AddComponent<HitFeedback>();
+
+            felt.Hit(bellOnGuest.gameObject);
+
+            SpriteRenderer[] rings = bellOnGuest.GetComponentsInChildren<SpriteRenderer>()
+                .Where(shape => shape.enabled && shape.name == "Ring").ToArray();
+            Assert.Greater(rings.Length, 50);
+            Assert.IsTrue(rings.All(shape => !shape.forceRenderingOff), "The rings go on being drawn as they move.");
+            Assert.IsTrue(Part(bellOnGuest, "Bell/Body").forceRenderingOff, "The bell holds still.");
+            Assert.Less(Object.FindObjectsByType<SpriteRenderer>().Count(shape => shape.name == "Held picture"), 25);
         }
 
         private static int Clinks(LanternVitals spirit) =>
