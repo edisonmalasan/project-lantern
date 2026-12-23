@@ -1,6 +1,6 @@
 # Build 2: status and proof
 
-Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `086bb43` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
+Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `2aa79b2` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
 
 - **Open** means there is no proof yet.
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
@@ -11,22 +11,21 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | # | Must be true | Now | Proof so far |
 |---|---|---|---|
 | 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3 and 6 are there. Pieces 1, 4 and 8 are there in part. 5 and 7 are not |
-| 2 | A fresh clone passes `tools/check.py` | **Open** | Not from a fresh clone yet, and the script was returned with one fault. See below |
+| 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script still has one fault, and the final commit must pass too. See below |
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
 | 4 | QA read the final commit, 0 serious bugs | **Open** | No final commit yet |
 | 5 | Art Director passed every picture, danger colours checked | **Open** | No verdict on the pictures in the game's files |
-| 6 | Every changed rule has a test | **Open** | 34 of 40 rules covered, 5 partly, 1 not: the click test, with the Lead Programmer |
+| 6 | Every changed rule has a test | **Open** | 35 of 40 rules covered, 5 partly, none without a test |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
-| 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | Written. The Lead Programmer has not agreed yet |
+| 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer's corrections are in. Their yes to the final sheet is open |
 
-**Line 2.** All 7 checks of `tools/check.py` passed twice, each time in a working copy, not a fresh clone: on `b59ecd9` (Producer) and on `086bb43` (Assistant Producer). 131 code files with 0 errors, 518 references, 44 binary files, no file over 50 MB.
+**Line 2.** The Lead Programmer ran `tools/check.py` in a fresh GitHub clone at `f3b2de9`, with a `game/Library` borrowed from another copy: all 7 checks passed, exit 0. Without a Library, three checks say NOT CHECKED and it ends with exit 1, as it should. It also passed in working copies at `b59ecd9` (Producer) and `086bb43` (Assistant Producer).
 
-- **Review of the script (`c2372c8`) by the Assistant Producer: returned with one fault.** It reads only the first bytes of a picture or sound, so one cut in half or partly filled with zeros still passes. So does a settings file (`.asset`) full of zeros. A crash can leave files like that.
+- **Review of the script (`c2372c8`) by the Assistant Producer: returned with one fault.** It reads only the first bytes of a picture or sound, so one cut in half or partly filled with zeros still passes. So does a settings file (`.asset`) full of zeros. A crash can leave files like that. **Still open:** `f3b2de9` changed only the controls check.
 - The rest does what line 2 asks. "ID" means the GUID in each `.meta` file.
 - It lists 7 load paths it cannot check. The four for drawn pictures were checked by hand: the files are there.
 - All 44 pictures were also read to the end by hand at `086bb43`: none is damaged.
-- A fresh clone has no `game/Library`, so the final run needs `--library` with another copy's folder.
-- `tools/check_test.py` was read, not run.
+- `tools/check_test.py` broke 19 things one at a time, and all 19 were caught: run by the Lead Programmer. The damaged files above are not among them.
 
 **Line 7.** The zip is `game/Builds/ProjectLantern-2026-12-23-226fa4a.zip`, 41,580,099 bytes.
 
@@ -48,12 +47,12 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 3 | One swing hurts the Bell or the Clapper | `3d432ac` | Gameplay Programmer | Producer: pass. Game Designer: pass (`6eb11c6`) | `BellSwingTests`, `BellArenaTests`, `BellFightTests`, `BellSoloTests` |
 | 4 | Camera shake with an off switch | `3d432ac`, `97e7112` | Gameplay Programmer, Lead Programmer | Producer: pass | `BellShakeTests`, `CameraTests`, `GameOptionsTests` |
 | | Sparks, dust, jolt of the Bell | **Open** | Artist | **Open** | **Open** |
-| 5 | Health display, boss bar, prompts | **Open:** written in `f56b6ba`, not merged | UI/UX | **Open:** Lead Programmer returned it for one line, 4:3 windows. Fix under way, round 1 of 2 | **Open** |
+| 5 | Health display, boss bar, prompts | **Open:** written in `f56b6ba` and `7896fc2`, not merged | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`. Producer: pass. The Lead Programmer's yes is **open** | **Open** |
 | 6 | Pause menu, controls, settings | `97e7112`, `388d682` | Lead Programmer | Producer: pass, with one fault, the Controls page in a 4:3 window. Fixed in the next row | `MenuTests`, `GameOptionsTests` |
 | | Menus that fit any window | `c2372c8` | Lead Programmer | Producer: pass | `MenuTests` |
-| 7 | Music and ten sounds | **Open:** written in `88d569a`, not merged | Sound Composer | **Open:** QA is reviewing it | **Open** |
+| 7 | Music and ten sounds | **Open:** written in `88d569a`, not merged | Sound Composer | QA: pass, 0 serious and 4 small faults, being fixed | **Open** |
 | 8 | Facts after a loss | `3d432ac` | Gameplay Programmer | Producer: pass | `BellLossTests`, `BellSnareTests`, `FriendTetherSupportTests` |
-| | The line on screen | **Open:** written in `f56b6ba`, not merged | UI/UX | **Open:** Lead Programmer returned it for one line, 4:3 windows. Fix under way, round 1 of 2 | **Open** |
+| | The line on screen | **Open:** written in `f56b6ba` and `7896fc2`, not merged | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`. Producer: pass. The Lead Programmer's yes is **open** | **Open** |
 
 **Extra fix:** a Guest's heal asked for just before a hit, `bb25d9e`. Made by the Gameplay Programmer. Producer: pass. Test: `HurtAndHealTests`.
 
@@ -113,7 +112,7 @@ All tests are **written, not run**, except the last one.
 | Settings open from the start screen, and an invitation closes them | `MenuTests.SettingsOpenFromTheStartScreenAndAnInvitationClosesThem` |
 | Invite shows only to a Host whose copy can use Steam | **Partly:** `MenuTests` covers with and without Steam, not a copy that has Steam while it is closed |
 | Every menu fits a window of any shape | **Partly:** `MenuTests.EveryMenuFitsInAWindowOfAnyShape` measures the boxes, not whether the words fit in them |
-| Clicking the left or right half changes a setting | **None** |
+| Clicking the left or right half changes a setting | `MenuTests.ClickingTheLeftOrRightHalfOfASettingChangesIt` |
 | **The look** | |
 | Each player is drawn, moves and swings the same on both screens | `SpiritFigureTests` (4 tests) |
 | A hit holds the whole figure still | `SpiritFigureTests.AHitHoldsTheWholeFigureStillWhileTheLanternSpiritMovesOn` |
