@@ -1,23 +1,37 @@
 # Build 2: status and proof
 
-Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `436032b` on `next-playtest`. **This is the final commit of the Build 2 candidate.** The last commit that changes the game is `3ab10b6`. After `436032b` only documents may change; any later change to the game means the checks are run again.
+Kept by the Assistant Producer for [the goal](goal.md) and for issue #13.
 
-- **All eight lines are met**, by reading, calculating and the checks named here.
-- **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
-- Every commit has the same author name in Git, so who made and who reviewed each piece comes from the Producer.
+- **It has run.** On 2026-12-23, from 18:20 to 18:57, all tests ran in Unity at `b4627e8`: 478 tests, 477 passed, 0 failed, 1 skipped on purpose (real Steam). The PC did not crash. Merged into `next-playtest` as `23254a8`.
+- **Checked again by the Assistant Producer in the result file:** every test named in the table of rules below is in it and passed.
+- **Not shown by it:** the game's looks (the run had no graphics), its sound and feel, a build, and real Steam.
+- Reviews from before the run were made by reading only. Every commit has the same author name in Git, so who made and who reviewed each piece comes from the Producer.
 
 ## The first run in Unity
 
-Started on 2026-12-23 at 16:24 by the Lead Programmer, on the branch `test/first-run`. **Still going, so `436032b` is no longer the final commit.** The table below is the proof for `436032b`; the checks are repeated on the new final commit after the run.
+By the Lead Programmer on the branch `test/first-run`, from 16:24. Every test class ran on its own first, then all of them together.
 
-| Found by running | What it was | Fixed in |
+**Three faults in the game, found and fixed.** None would have stopped a player:
+
+| Fault | What it was | Fixed in |
 |---|---|---|
-| 13 of 16 menu tests failed | One fault: sparks used pictures that had gone with their scene. A player could not meet it. The thread had the same weakness | `cfda2f5` |
-| Your own landing raised no dust | A real fault. The fall speed was forgotten one step before the landing was seen. On a bad connection a friend's screen also missed 13 of 120. After the second commit: 120 of 120 on both screens. Picture only | `63a7aae`, `0b987fb` |
-| The camera "jumped" in a test, once in two runs | The test compared a step with the length of the wrong frame | `edcdd74` |
-| A swing and a dash "faced the wrong way" in tests | The tests looked too early, or before the players' places had arrived | `76997ff` |
+| Sparks and the thread | They used pictures that had gone with their scene. A player could not meet it, but 13 of 16 menu tests failed on it | `cfda2f5` |
+| Your own landing raised no dust | The fall speed was forgotten one step before the landing was seen. Picture only | `63a7aae` |
+| A friend's landing raised no dust in 13 of 120 | On a bad connection, when their last move was lost. Since the fix, 120 of 120 on both screens. Picture only | `0b987fb` |
+
+**Faults in tests, not in the game:** some looked too early, or before the players' places had arrived. Fixed in `edcdd74`, `76997ff`, `c454009`, `167a859`, `8f91b55`, `cf374c2` and `b4627e8`. The menu tests also clean up better after a failure (`f6038f7`, `00148c0`, `18e880f`).
+
+**A fresh clone of `next-playtest`** at `037f947` passed `tools/check.py`: all 7 checks, exit 0, 153 code files with 0 errors, 602 references, 97 binary and 602 text files. The game in it is the same as at `b4627e8`. Made by the Assistant Producer after the run.
+
+**Still open for issue #13:**
+
+- A review of every repair by somebody who did not make it, which also checks that no test was made easier to pass.
+- QA and the Lead Programmer read everything that changed since `436032b`.
+- A build, played by a Host and a Guest, with screenshots for the Art Director.
 
 ## The goal, line by line
+
+This is the proof for `436032b`, the candidate **before** it ran. It is kept as it was.
 
 | # | Must be true | Now | Proof so far |
 |---|---|---|---|
@@ -68,7 +82,7 @@ Started on 2026-12-23 at 16:24 by the Lead Programmer, on the branch `test/first
 |---|---|---|---|---|---|
 | 1 | First drawn figures | `011227d` | Artist | Producer: returned with one fault, the arrow over the revive bar. Fixed in `b305cbc`: pass | `SpiritFigureTests`, `SpiritLookTests`, `GhostTests`, `ReviveTests`, `TetherTests` |
 | | The Ghost, and a friend sees a heal | `b305cbc` | Artist | QA: one fault, a backwards dash, fixed in `fce99ff`. Gameplay Programmer: pass on `healShown` | `SpiritFigureTests`, `GhostTests` |
-| | Redrawn characters, Host gold and Guest green | `fce99ff`, `0e62620`, `2ed7507` | Artist | Gameplay Programmer: pass, and it compiled in a trial merge. Art Director: Wick's lamp returned, too near the Snare's orange. New colours in `32cc029`: pass. The fall in `game-moves` returned; new one in `3d0457e`: pass. The look: the user left the decision to the Producer on 2026-12-23, who accepted it for this candidate. The user still sees it run before it joins `first-playable` | `SpiritLookTests`, `SpiritFigureTests` |
+| | Redrawn characters, Host gold and Guest green | `fce99ff`, `0e62620`, `2ed7507` | Artist | Gameplay Programmer: pass, and it compiled in a trial merge. Art Director: Wick's lamp returned, too near the Snare's orange. New colours in `32cc029`: pass. The fall in `game-moves` returned; new one in `3d0457e`: pass. The look: the user left the decision to the Producer on 2026-12-23, who accepted it for this candidate. Whether it joins `first-playable` is now the Producer's decision | `SpiritLookTests`, `SpiritFigureTests` |
 | | The Bell and its warnings | `1735932`, `62a759e`, `074952a` | Artist | Gameplay Programmer: returned with three drawing faults, fixed in `62a759e`: pass in round 2. Art Director: pass | `BellAttackTests`, `BellArenaTests`, `BellClapperTests`, `PictureSheetTests` |
 | | The room | `dc34386` | Artist | Producer, Lead Programmer and Art Director: pass | `BellRoomShapeTests` |
 | 2 | Early attack and dash still count | `846b44d` | Gameplay Programmer | Lead Programmer: returned with one fault, jump and dash before landing. Fixed in `33cf3a8`: pass | `CombatControlsTests`, `MovementTests` |
@@ -153,9 +167,10 @@ None of these is serious.
 | The dash pose | A friend may see it for a few frames when somebody lets go of a fast, level swing | Gameplay Programmer |
 | Sparks | If a Lantern Spirit were switched off without being removed, its sparks would stay on screen. Nothing in the game does that | QA |
 | A large Toll ring | In a window wider than 2.5 to 1 it can show up to 0.6 units outside the walls. Looks only | QA |
-| The Ghost's mist | Its bright middle may look like a solid patch instead of mist when it moves over a wave or a ring. Look at it in the run | QA |
-| A friend's landing on a bad connection | About 1 in 10 looks as if they sink slowly over the last half unit, for up to half a second. It comes from how a friend's place is smoothed. Look at it again after the playtest | Lead Programmer |
-| A short instant move | On the friend's screen, one under 5 units would look like a dash with dust. Only `FallReturn` makes such moves, and the Bell's room has none. Fix it before the first room with a gap | Lead Programmer |
+| The Ghost's mist | Its bright middle may look like a solid patch instead of mist when it moves over a wave or a ring. Look at it in the build | QA |
+| A friend's landing on a bad connection | In 13 of 120 they seem to glide down the last half unit, for up to half a second. They now raise dust, but the glide is still there. It comes from how a friend's place is smoothed. Look at it again after the playtest | Lead Programmer |
+| A short instant move | On the friend's screen, one under 5 units looks like a dash. Only `FallReturn` makes such moves, and the Bell's room has none. Fix it before the first room with a gap | Lead Programmer |
+| The Clapper breaking | In 5 of 40 the Guest hears that it broke one network tick before they hear of the pause after it | Lead Programmer |
 | Dust, two rare cases | A jump pressed up to 0.12 s before landing: no dust on your own screen. A dash pressed just before landing: two puffs in one place. Picture only | Gameplay Programmer |
 | Dust | A small step down, over about 0.05 units, already raises a little. Picture only | Gameplay Programmer |
 | Steam messages | Those in `SteamLobby.cs:25-31` and `SteamService.cs:18-21` are not in `UiText.cs` with the other words | UI/UX Designer |
@@ -164,14 +179,15 @@ None of these is serious.
 
 **For later:** real fonts, Texturina and Alegreya Sans. `hud.png` painted again with yellow flames.
 
-## Not proven, needs a run
+## Not proven yet
 
-QA's list. Reading cannot show any of this:
+**Proven by the run:** Unity imports and compiles the game, and every test passes, also those on a bad connection and `FriendTetherRandomTests`.
 
-- **Unity itself:** the full import and compile, and every PlayMode test, above all the new ones, those on a bad connection and `FriendTetherRandomTests`.
+QA's list of what tests cannot show. It needs eyes, ears or a build:
+
 - **The picture:** the shader, the picture sheets, what is drawn over what (the floor behind a Slam's wave), and Wick's new lamp colours.
 - **Speed and memory:** five see-through layers fill the screen behind the room. The pictures need about 14 MB of graphics memory: calculated, not measured. If a weak laptop stutters, leave out the layer `beams` first (Lead Programmer).
-- **The sound:** loudness, clipping, the four layers of music in step, the volume settings by ear, and music on the start screen.
+- **The sound:** loudness, clipping, whether the four layers of music sound right together, the volume settings by ear, and music on the start screen.
 - **The feel, on keyboard and controller:** early attacks and dashes, jump and dash over a wave, the shake and its off switch, the pause on a hit, the Tether on a slow connection.
 - **Window shapes** (4:3, narrow, very wide, 1080p): whether the words fit and can be read in the displays, the boss bar, the words after a loss, the lines of help and the Controls page.
 - **The zip:** starting it on a PC without Unity, a real Host and Guest on one home network with only `PLAY-ME.txt` to help, and playing again within 3 seconds after a loss.
@@ -180,9 +196,9 @@ QA's list. Reading cannot show any of this:
 
 ## Every changed rule since `226fa4a`, and its test
 
-Eight of the ten rules marked **Partly** have a hand check in `next-build.md`. The Producer accepts the other two for goal line 6: when Invite shows needs a Steam build, and of a late shake only the time limit is untested, not what the player sees.
+**All tests named here passed at `b4627e8`.** Of 75 rules, 65 are covered and 10 partly.
 
-All tests are **written, not run**, except the last one.
+Eight of the ten rules marked **Partly** have a hand check in `next-build.md`. The Producer accepts the other two for goal line 6: when Invite shows needs a Steam build, and of a late shake only the time limit is untested, not what the player sees.
 
 | Rule | Test |
 |---|---|
@@ -270,4 +286,4 @@ All tests are **written, not run**, except the last one.
 | A landing raises dust on both screens, and running does not | `SpiritFigureTests.ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot` |
 | A falling coat never lifts past the body | `SpiritFigureTests.AFallingCoatNeverLiftsPastTheBody` |
 | **The zip** | |
-| `PLAY-ME.txt` uses the same controls list as the menu | `tools/check.py`, the `playme` check. This one has run: 13 controls |
+| `PLAY-ME.txt` uses the same controls list as the menu | `tools/check.py`, the `playme` check. It lists 13 controls |
