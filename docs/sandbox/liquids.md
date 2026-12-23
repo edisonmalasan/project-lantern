@@ -44,7 +44,7 @@ A Lantern Spirit is a flame in glass, so **what runs out is air in the lamp.**
 | Thing | What it does |
 |---|---|
 | **Bucket** | Scoops and pours one full Block |
-| **Never-empty bucket** | Water early and rare; wax and brass late; never undo water |
+| **Never-empty bucket** | Water early and rare; wax and brass late; undo water only after The Keeper ([gear and growing](gear-and-growing.md), section 6) |
 | **Pipe and pump** | A pump takes a Block a second from its intake and puts it at the pipe's end. A wire switches it. Nothing is simulated inside the pipe |
 
 **Friends will build:** a water shaft to swim up into the Base; a wax pool under a tall swing tower; a fishing pond (30 Blocks of water or more); a casting line, pouring water on brass, to make bridges.
