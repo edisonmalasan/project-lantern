@@ -178,7 +178,7 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 6. **Roughen** walls with noise, never into the space steps 4 and 5 cleared.
 7. **Stamp handmade rooms:** boss places, ruins with treasure, Lamplighter's Rooms. Those that must stay whole get a shell that cannot be dug. Boss places are reserved before step 4, so no cave is cut in half.
 8. **Lay ores** by depth: deeper is better.
-9. **Fill water** as still pools. Flowing comes with its own ticket.
+9. **Fill water** as still pools. How they flow: [liquids](liquids.md).
 10. **Scatter finds** to the quota in section 8.
 11. **Set the start**, a lit lamp and the first Resident on the flat stretch.
 12. **Check** (below). A failed check repairs the spot; a failed repair makes that region again.

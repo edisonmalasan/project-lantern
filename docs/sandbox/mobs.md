@@ -320,7 +320,7 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 8 | Salvage Crane | Magnet iron: an item that pulls drops to you | Fishing bait | Ear Trumpet, Ticking |
 | 9 | Oiler | Oil: machines, fire traps | Slick load | Boilerplate boots, Chiming |
 | 10 | Cog Strider | Cog: machines, wheels | Spring | Winding Crank (something to ride), Striking |
-| 11 | Tank Snapper | Tank plate: water-tight Blocks | Food fish | Kitemaker boots, Chiming |
+| 11 | Tank Snapper | Tank plate: see-through tank Blocks | Food fish | Kitemaker boots, Chiming |
 | 12 | Frost Porter | Cold iron: stage 3 metal | Ice Blocks | Porter's Grips (Accessory), Ticking |
 | 13 | Grafter | Living wood: furniture, farms | Seeds | Living Coat (Armour without a set), Chiming |
 | 14 | Kite Warden | Kite cloth: gliding gear | Long string: rope Blocks | Kite Family, Chiming |
