@@ -469,21 +469,154 @@ One card for every thing in the game, from any list, also from a chest or the no
 
 ```
 +--------------------------------------------------------------+
-|  SPRING                     you have 6: bag 2, chest PARTS 4 |
+|  COG                        you have 6: bag 2, chest PARTS 4 |
 |--------------------------------------------------------------|
-|  You make from it    Sticky... Bouncy Popper, Brass key      |
-|                      Pressure plate, Good Ear potion    + 9  |
+|  You make from it    Clock Bench, Lever, Ticker, Pin organ   |
+|                      Boiler Suit cage, Toymaker boots  + 7   |
 |  It swaps into       nothing                                 |
-|  Somebody wants it   Click: Quest "Counting down"            |
-|  It wakes            Once Around, 5 at the gate              |
-|  It comes from       Stilt Wheel, 1 in 3 (with Luck 2 in 5)  |
-|                      Clockwork chests                        |
+|  Somebody wants it   Click buys it: 4 coins each             |
+|  It wakes            nothing                                 |
+|  It comes from       Stilt Wheel, often                      |
+|                      Wheelhouse, in the Night Shift          |
 |--------------------------------------------------------------|
 |  And 3 things you do not know yet                            |
 +--------------------------------------------------------------+
 ```
 
 - **Five questions, always in this order.** A row without an answer stays and says "nothing", so you learn that you may sell it.
-- Choose any name in it, and its own card opens. B or Escape goes one card back, B held closes all.
+- Choose any name in it, and its own card opens, with "Back" as its first line. B or Escape closes everything, as everywhere.
 - **It never spoils:** what you have not met is only counted.
 - Crumb says the same aloud, one at a time, for those who like people better than lists.
+
+## 4. Building
+
+### Build mode with everything new (steps 1, 2, 5a, 7a)
+
+**Two keys do all of it.** They mean the same whatever is in your hand.
+
+| In your hand | **Z** (LB and RB): the next kind | Hold it: the choice card | **X** (LB and X), in build mode: the other side |
+|---|---|---|---|
+| Block, hammer | Full, half, slope rising right, slope rising left, the two on the ceiling, platform | The seven shapes as pictures | Front or back wall |
+| Thread tool, Spindle | Channel: plain, knotted, beaded, twisted | The four, each with an eye to hide it | Lay or take away |
+| Switch clips | – | – | Fit or take off |
+| Brush, roller | Your last six colours | All 27 colours and three coatings | Block or back wall |
+| Scraper | Colour, coating, both | – | Block or back wall |
+| Litter bag | The next bit of this Biome | Biomes and bits | – |
+| Golf club (no build mode needed) | Tapper, driver, lifter | The three with their arc | – |
+| A Shot weapon | The next special shot you carry | All you carry, with numbers | – |
+| *Small Change*, *Bottle Rocket* | Coin, Popper | The same | – |
+
+The key says "kind" on its help line, for instance "[Z] Next colour".
+
+- **The build strip** over the help line always says the four things you must know: *"Slope, rising right . Front . Reach 5 . 84 left"*. With a line drawn: *"14 of 84"*.
+- **Taking** (middle mouse or Ctrl; LB and A) takes **what is under the frame into your hand, with its shape, colour or channel.** On a painted Block with the brush in hand it takes the colour.
+- **Cancel a line, box or stroke with Swap** (Q, or a tap of LB). The first sheet said the Tether button. That cannot work: you may be hanging on that very thread while you draw.
+- **C stays the set power, in build mode too,** because the Scaffold set's ladders are wanted exactly there. It was "take a Block" in the first sheet.
+
+**The same small house, both ways**
+
+| | Keyboard and mouse | Controller |
+|---|---|---|
+| Open it | B | Press the right stick |
+| Floor of 12 | Left button held, move, let go | RT held, D-pad or right stick, let go |
+| Slope for the roof | Z, Z, then click | LB held, RB, RB, let go; RT |
+| Back wall | X, then draw | LB held, X, let go; then RT |
+| Paint it | Number of the brush, hold Z, choose, draw | LB held, right stick on the brush; LB and RB held, right stick chooses; RT |
+| Leave | B, or just attack | Press the right stick, or X |
+
+### The thread view (step 5a)
+
+**While a thread tool is in your hand, the World steps back:** Blocks at half strength, no weather, machine parts and threads on top. Warnings stay in front, as always. The rest of the time no thread is drawn, unless you wear the Thread spectacles.
+
+**Four channels, four shapes.** Seen from as far as the camera goes, and in grey:
+
+```
+   plain     ----------------->-----------------     a smooth line
+   knotted   ----#------#------>----#------#----     a knot every Block
+   beaded    -o-o-o-o-o-o-o-o->o-o-o-o-o-o-o-o-      beads, close together
+   twisted   /\/\/\/\/\/\/\/\/\>/\/\/\/\/\/\/\/\      two strands round each other
+
+   dark      ----------------->-----------------     thin
+   lit       =======*=========>========*========     twice as thick, and small
+                                                     lights run along it
+```
+
+- **All four in the same pale colour.** So nobody asks "which one is green". The Art Director may add a tint, never instead.
+- The arrow in the middle shows from where to where.
+- **A line under a chosen part** says what it feels: *"Odd one: 2 of 3 lit, so it is dark."* That sentence is the best help there is for building with gates.
+- **Hiding a channel** is for your own eyes only. The build strip then says "Twisted hidden", so nobody thinks it is broken.
+- A part with more than 150 of its circuit's 200 parts says how many are left; at the World's 4,000 likewise.
+
+**Laying one thread:** aim at a part, use; aim at the next, use. A pale line follows your frame and turns into a broken one with a cross when it is too long (16) or the part takes no more.
+
+*For the Level Designer:* your sheet lays with a tap of the **Tether**. I ask for the **use** button instead. Everywhere else the hand decides what the main button does, and the Tether is only for holding and swinging; a lamp is both a hook and a part of a machine, so a tap there would mean two things.
+
+### The Spindle's boxes (step 7a)
+
+```
+      box 1: senders               box 2: receivers
+     .- - - - - - - .             [===============]
+     | 1 (eye)      |             [ 1 #    2 #    ]
+     | 2 (lever)    |  ----->     [ 3 #    4 #    ]
+     | 3 (plate)    |             [               ]
+     '- - - - - - - '             [===============]
+
+   In order: 1 to 1, 2 to 2, 3 to 3.  Number 4 stays without.
+   12 of 40 threads.      [Z] Plain    [X] One to all    let go: lay
+```
+
+1. Hold use and drag the first box round the senders. Its edge is **broken**.
+2. Drag the second round the receivers. Its edge is **double**. Now the numbers stand on every part, and pale threads show what will come.
+3. The build strip names the way: *in order* or *one to all*. X changes between lay, one to all, and take away. (For the Spindle that is "the other side".)
+4. Use again: done. Swap: nothing happened.
+
+With **clips**, one box is enough. Blocks that may not have one get a small cross. **Controller:** the D-pad moves the corner one Block at a time while RT is held, the right stick glides it.
+
+### Paint (step 2, coatings 5a)
+
+```
+   +--------------------- hold Z ---------------------+
+   |        1    2    3    4    5    6    7   ...  12 |
+   | plain [~~] [//] [..] [##] [||] [oo] [vv]  ... [ ]|
+   | deep  [~~] [//] [..] [##] [||] [oo] [vv]  ... [ ]|
+   |        25 White    26 Grey    27 Black           |
+   | coat  [Glowing]   [Negative]   [Unseen]  [none]  |
+   |                                                  |
+   |  7 deep: Moss           you have used: 3, 7, 26  |
+   +--------------------------------------------------+
+```
+
+- **Each colour has a number, a name and a small pattern in its patch.** Two friends can say "twelve deep" and mean the same, whatever they see.
+- The Block under the frame shows the new colour **before** you press.
+- There is no red, pink, violet or orange, and the card says so once: *"Those four are kept for danger."*
+- **Unseen Blocks** in build mode always have a thin broken outline for whoever holds a brush or scraper. Otherwise nobody could ever take the coating off.
+
+### The Folding Yard (step 5a)
+
+Hold it: a fine grid lies over the World, every tenth line stronger, numbered from where you stand. Hold use and drag: *"14 wide, 6 high, 84 Blocks. You have 120 Stone."* For a room it also says *"Inside 60: enough for a Resident."* It draws nothing and costs nothing. Let go, and the frame stays until you press again, so you can build into it with something else in your hand.
+
+### Golf (step 7a)
+
+```
+        HOLE 3 of 9      Par 4      Stroke 2              ( the bar's place )
+        Wick -1     Reed +2     Tallow, their turn
+
+                                            .  '  '
+                        12              . '
+                     9  o  3   <- power  '
+        (ball) ------   6          the clock hand runs round once a second,
+                                   let go to strike
+```
+
+- **One stroke:** club in your hand, stand at the ball. Aim with the mouse or the right stick; a dotted line shows the first 4 Blocks, no more. **Hold use:** the hand runs from 6 round to 12 in one second and stops there. **Let go:** strike. Swap: put it down again.
+- The camera follows the ball and comes back. Moving your feet brings it back at once.
+- **The score card** opens at every tee and cup with E: holes across, players down, a ring round a stroke under par, a square round one over. A shape, not a colour.
+- Taking turns: whose turn it is stands in words, and their lamp is raised. After 30 seconds the next may go first.
+- **Setting up a course:** use a tee, and its card asks for the course's name, hole and par, with plus and minus. No typing needed: it suggests *"Course at the Lamp Post"*.
+- A boss or Event takes the bar's place at once. The game of golf waits.
+
+### Signs, boxes, posters
+
+- **A sign's text:** at most 4 lines of 24 letters. With a controller Steam's keyboard opens. Without one there are 40 ready words with pictures ("Potions", "Do not dig", "Mind the drop") which can be put together.
+- **What friends typed can be switched off** in the settings: signs, chat and names of chests then show their picture only.
+- **Music box:** holding it shows the name of the tune and a ring for 3 seconds: "Keeping: Sunk Streets".
