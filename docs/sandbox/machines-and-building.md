@@ -149,3 +149,44 @@ Terraria players found a trick in a fault. Ours is a rule, said out loud, and **
 - 22 is the dash's speed, which collision must already bear. **Do not raise it without a trial.**
 
 **Tests:** on a 10-long polished slope from rest, the speed at the end is at most 22; a sprung slope under a ceiling stops you below the ceiling; a jump on it leaves it in that tick.
+
+## 5. Shaping, paint and coatings
+
+### One tool shapes
+
+The **hammer** steps a Block round: full → half (bottom) → slope rising right → rising left → ceiling rising right → rising left → platform (where the material has one) → full. Aim up or down while striking to jump straight to the ceiling or floor slopes. (The Lead Programmer's shapes need **half** added.)
+
+### Paint (step 2), coatings (step 5)
+
+| Tool | Does |
+|---|---|
+| Brush | One Spot: the Block, or the back wall if no Block |
+| Roller | 3 × 3 |
+| Scraper | Takes paint and coating off, and returns nothing |
+
+**Colours:** 12 hues, each plain and deep, with white, grey and black: **27**. **None is a danger colour** (red, pink, violet, orange keep to warnings; our hues leave them free).
+
+| Coating | Does |
+|---|---|
+| **Glowing** | Drawn at full brightness in the dark. **It gives no light**, so Mobs are not kept away |
+| **Negative** | The picture's light and dark swapped |
+| **Unseen** | Not drawn. Still solid, still held by the thread |
+
+**Finding unseen Blocks:** within 2 Spots of you they shimmer; your thread's aim outlines the one it would hold; dust and footsteps show on top; the **Finding glass** (worn) shows all on your screen; a **Finding lamp** (placed) shows all within 12 to everybody.
+
+**No warning can be painted away.** Paint and coatings go only on plain Blocks, walls and furniture. Never on traps, machine parts, boss frames, liquids or sick Blocks; and a Block that becomes sick loses its paint. Every warning is drawn **above** paint.
+
+**For the Lead Programmer:** a Spot needs a colour (5 bits) and coating (2 bits), for the Block and again for the wall: two bytes more.
+
+## 6. Decorating (steps 5 and 7)
+
+| Thing | Rule | Step |
+|---|---|---|
+| **Litter bag** | Places natural bits (stones, weeds, broken boards, bones of clocks) of the Biome you choose. Not solid, one a Spot, taken off by one swing | 5 |
+| **Small things on top** | A table, shelf or **bar stack** (placed metal bars) holds one small thing a Spot: bottle, book, pot, candle, cup | 5 |
+| **Kite peg** | A post that flies a chosen kite in today's wind. A picture only | 7 |
+| **Silt ball** | Thrown; makes a silt Block where it lands. Not on players, not in another's room | 5 |
+| **Tall tonic** | A planted **tree seed** grows twice as high, where 20 Spots above are free | 7 |
+| **Music box** | Hold it 3 seconds where a tune plays: it keeps **that** tune, once. Placed and lit, it plays within 20 Blocks. Any tune of the game, a boss's after you beat it | 7 |
+| **Silent box** | A box that recorded silence: no music within 20 Blocks | 7 |
+| **Master Thimble** (Accessory) | For big builders: reach +4, place twice as fast, see threads and unseen Blocks, pick a colour from the World. Joined from the smaller builder Accessories | 7 |
