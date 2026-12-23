@@ -1,4 +1,4 @@
-**Draft, not approved.**
+**Direction accepted on 2026-12-23** ([decision 6](decisions.md)). Names and details are still a draft.
 
 # Biomes: the Districts of the city
 
@@ -68,7 +68,7 @@ Enemies, materials and finds are ideas for the Game Designer. "Trundler", "Drift
 
 - **See:** the same houses a floor lower, leaning and caked in mud, with weed hanging in ropes. Dim light from cracks above. Main colour: mud brown.
 - **Hear:** drips, and mud that sucks at your feet.
-- **The place itself:** **sticky silt.** You walk slowly and jump low in it. A Skim dash carries you over it, and the thread pulls you free.
+- **The place itself:** **sticky silt.** You walk slowly and jump low in it. A Skim dash carries you over it, and the thread pulls you free. Some stretches are wider than one Skim, with dry ledges or hooks between, so silt still matters and the thread is still useful.
 - **Enemies:** a Crusted Trundler (hit the crust off first), a Burrower that rises where the silt bubbles.
 - **Only here:** old keepsakes from before the flood.
 - **Two friends:** one stays on a dry ledge and pulls the other out.

@@ -154,7 +154,7 @@ On 2026-12-23 you left the decisions to the Producer. Those made for you are in 
 | Do you still like the look now that it moves? | You left this to the Producer, who accepted it for this build. Nothing joins the main game before you have seen it run |
 | Do outfits belong in the game? | **Yes, kept small:** one at a time, one rule each, no armour points. For example, with the Bell Coat, finishing a heal pushes small enemies away |
 | Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
-| Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Yes, stop it.** Otherwise players can skip parts of later rooms |
+| Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Open until friends have played.** Watch whether they find it and enjoy it. Until then, no locked path may rely on height alone. If it spoils rooms, limit it |
 | Do you like the boss line in [plan-bosses.md](plan-bosses.md)? Six main bosses of different kinds, and two optional ones | **Yes**, and build Neverback, the wall-runner, second |
 | Do you like your biomes as [Districts](plan-biomes.md)? Six places inside the three areas, each with its own look, sound and one rule for moving. A draft on paper | **Yes** as the direction. The names may still change. It is not part of this build |
 
@@ -163,7 +163,7 @@ On 2026-12-23 you left the decisions to the Producer. Those made for you are in 
 | Change | In short |
 |---|---|
 | Outfits | Added, kept small |
-| Boss rewards | Winning always gives the new move. Breaking the Boss Part gives the outfit |
+| Boss rewards | Winning always gives a new move or a weapon. Breaking the Boss Part gives an outfit or an upgrade |
 | Weapons | Each has its own Tether move. One new weapon per area |
 | Story | Added. Beating a boss changes the city |
 | Who draws | The Artist and Animator thread does all art and animation |

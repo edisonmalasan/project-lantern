@@ -138,7 +138,7 @@ Together the recipes need 36 Scrap and 9 Glowbud. The rooms hold more, so nobody
 | Scrap | 3 | 9 | 6 | 3 | 6 | 9 | 3 | 6 | **45** |
 | Glowbud | – | 1 | 1 | 4 | 1 | 2 | 2 | 3 | **14** |
 
-### Outfits (a proposed addition to the design; needs the user's yes)
+### Outfits (added to the design on 2026-12-23, [decision 7](decisions.md))
 
 One is worn at a time, changed at the Base or a checkpoint. An outfit changes one rule. It never changes speed, jump, reach or the size of what can be hit.
 

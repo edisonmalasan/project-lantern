@@ -22,7 +22,7 @@ A 2D action game in which small Lantern Spirits relight a drowned clockwork city
 | World | Fully handmade, and the same layout in every World. Terrain cannot be dug. The city has **Districts**, each with its own look, sound and one rule for moving or the **Tether**. Beating a boss changes the city in the same way in every World, and only adds routes |
 | Progression | Each main boss before the last gives the material for a new movement ability or a new weapon, always, by winning. Breaking its **Boss Part** gives the material for an outfit or an upgrade. Abilities and changes to the city open new areas; weapons never do |
 | Weapons | Three types: fast blade, long spear, heavy hammer. Upgrades change how a weapon plays, not only its damage. Each type has its own Tether move |
-| Outfits | One worn at a time, each with one rule and no armour points. At most one for each boss. The first thing to cut if time is short |
+| Outfits | One worn at a time, each with one rule and no armour points. At most one for each boss. If time is short, keep at least the first area's two. A Boss Part whose outfit is cut gives an upgrade instead |
 | Materials | From enemies, Boss Parts, and plants or scrap found while exploring |
 | Crafting | At the Base, with small upgrades at checkpoints. No hunger, item breakage or long grinding |
 | Healing | Hitting enemies fills Light, and healing spends it |
@@ -38,7 +38,7 @@ A 2D action game in which small Lantern Spirits relight a drowned clockwork city
 | Team play | Launch-and-finish combos, passing Light through the Tether, Tether swings and rescues |
 | Death with friends | The player becomes a Ghost until revived. If everyone falls, all return to the checkpoint and the boss resets |
 | Death alone | Straight back to the checkpoint. Some materials drop, never gear |
-| Bosses | Every boss is a different kind of body and movement. Some are optional and woken by the players. Slightly more health per player, plus attacks that test teamwork. Nearby players are pulled in, and others can teleport from a checkpoint before the fight |
+| Bosses | Every boss is a different kind of body and movement. Up to two more are optional, if time allows, and woken by the players. Slightly more health per player, plus attacks that test teamwork. Nearby players are pulled in, and others can teleport from a checkpoint before the fight |
 | Base | Each player can build a room that gives the group a bonus |
 | Rivalry | Awards after bosses, races, and duels that both players accept. Prizes are decorations only |
 
@@ -79,7 +79,7 @@ AI-made content that ships in the game has to be described in Steam's content su
 
 ## Main risks
 
-- **Size.** Balanced was estimated at 1.5 to 2.5 years before all six co-op ideas and Quests were added. That is optimistic for a first Unity project. Bosses of different kinds and Districts add more work, so optional bosses and the smallest District are cut first.
+- **Size.** Balanced was estimated at 1.5 to 2.5 years before all six co-op ideas and Quests were added. That is optimistic for a first Unity project. Bosses of different kinds and Districts add more work, so we cut in this order: Tall Goodnight, the Silt Streets, The Two Who Went Up, then extra outfits. The Balanced list is a ceiling, not a promise. When the first area is finished, we compare the time it took with the plan and cut the list before starting area 2.
 - **The Tether online.** Two moving players joined by physics over a delayed connection is the hardest technical part. The first test exists to answer it.
 - **Feel.** Agents can write and test code, but a person must judge whether it is fun.
 - **Similarity to Silksong.** Players will compare them. The Tether, co-op and setting must stand out.

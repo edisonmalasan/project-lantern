@@ -11,13 +11,15 @@ Decisions the Producer made for the user. On 2026-12-23 the user wrote: "I trust
 | 3 | Beating a boss changes the city, the same in every World, and only adds routes | A world that moves on, without random maps | Not mentioned |
 | 4 | Harder boss versions open after the ending, and each changes one rule | More to do without a new boss | "Harder boss versions with new parts" |
 | 5 | A Seasonal Event brings a themed version of an existing boss | Saves building a ninth boss | "a themed boss" |
-| 6 | Six [Districts](plan-biomes.md), up to two in each area | The user asked for biomes. The Game Designer checked that they fit the bosses. The smallest is cut first | "three areas" |
-| 7 | Outfits, kept small: one at a time, one rule each, no armour points | A reward that changes how you play without numbers to balance. First to be cut | Not mentioned |
+| 6 | Six [Districts](plan-biomes.md), up to two in each area | The user asked for biomes. The Game Designer checked that they fit the bosses. If time is short, the Silt Streets go first | "three areas" |
+| 7 | Outfits, kept small: one at a time, one rule each, no armour points | A reward that changes how you play without numbers to balance. Extra ones are cut before the first area's two | Not mentioned |
 | 8 | Each weapon type has its own Tether move | It sets the game apart from others in this style | "Three types" |
 | 9 | The story: a clock stopped one minute before midnight to hold back a wave. The Keeper needs help and is no villain. Residents are clock figures | It explains rules the game already has. The Writer still has to fit it to the boss line | "a drowned clockwork city" |
 | 10 | The Artist and Animator thread draws and animates everything. Style: hand-drawn, elegant, lamp heads, clock parts | It is what the team already does | GPT-6.3 Astra and Sonnet 5.6 were named |
-| 11 | Hook climbing will be stopped. Jumping from a hook and grabbing it again climbs 6 to 9 units | Otherwise players can skip parts of later rooms. **Not before Build 2 has run**, because no code is added until then | Possible today |
+| 11 | Hook climbing stays **open until friends have played**. Jumping from a hook and grabbing it again climbs 6 to 9 units. Until then, no locked path may rely on height alone | It may be the kind of skilled play people love. Watch whether they find it and enjoy it. If it spoils rooms, limit it (Game Director) | The team first recommended stopping it |
 | 12 | Unity runs again since 2026-12-23, about 16:30, without the 24 quiet hours in [goal.md](goal.md) | The user wrote: "The pc is safe continue using unity". Any new blue screen stops it again | No Unity |
+
+**All of it together is a ceiling, not a promise.** When the first area is finished, the time it took decides what is cut. The order: Tall Goodnight, the Silt Streets, The Two Who Went Up, then extra outfits. The Game Director checked this log on 2026-12-23 and agrees.
 
 ## Left for the user
 

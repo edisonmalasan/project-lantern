@@ -1,4 +1,4 @@
-**Draft.** The Game Director approved this line on 2026-12-23, with five changes now included. It still waits for the user's yes. Paper only: nothing here is in the current build.
+**Accepted by the Producer for the user on 2026-12-23** ([decision 1](decisions.md)). The Game Director approved this line on 2026-12-23, with five changes now included. Paper only: nothing here is in the current build.
 
 # The bosses: different kinds, one after another
 
@@ -252,4 +252,4 @@ These come on top of the list in the [team plan](team-plan.md), section 5.
 | Build order, step 3 | "three areas, 5 to 6 bosses, three weapons" | "three areas, 5 to 6 main bosses, up to 2 optional ones if time allows, three weapons" |
 | Main risks, Size | "That is optimistic for a first Unity project." | Add: "Bosses of different kinds add more work, so optional bosses are cut first" |
 
-If the user says yes, the Writer also changes the boss table in the story draft: the Pump, the Weights, the Pendulum and the Calendar give way to this line.
+The Writer still has to change the boss table in the story draft: the Pump, the Weights, the Pendulum and the Calendar give way to this line.
