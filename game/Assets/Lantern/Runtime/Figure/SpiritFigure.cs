@@ -55,7 +55,7 @@ namespace Lantern
 
         private Vector2 speed, lastPlace;
         private Vector3 heldAt;
-        private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, slashAge, ember;
+        private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, slashAge, slashSize, slashSide, ember;
         private bool wasGrounded, wasTethered, wasHeld;
 
         /// <summary>The name of the character it is drawn as.</summary>
@@ -165,10 +165,11 @@ namespace Lantern
                 SwingDirection.Down => -90f,
                 _ => 0f
             });
+            slashSide = direction == SwingDirection.Left ? -1f : direction == SwingDirection.Right ? 1f : 0f;
             // Undo the Lantern Spirit's own scale, so the drawing shows what the blade can touch.
             CombatSettings combat = CombatSettings.Current;
-            slash.transform.localScale = new Vector3(combat.bladeReach / DrawnReach, combat.bladeWidth / DrawnWidth, 1f)
-                / transform.lossyScale.y;
+            slashSize = combat.bladeReach / DrawnReach / transform.lossyScale.y;
+            slash.transform.localScale = new Vector3(slashSize, combat.bladeWidth / DrawnWidth / transform.lossyScale.y, 1f);
             slashAge = 0f;
             slash.enabled = true;
         }
@@ -263,6 +264,9 @@ namespace Lantern
         private void Face(bool bySpeed)
         {
             float wanted = facing;
+            // It looks where it swung, but a dash, or a run the other way once the blade has passed, comes first.
+            if (IsDashing() || slashAge > SlashSeconds && speed.x * swungTo < -RunsFrom)
+                swungUntil = 0f;
             if (Time.time < swungUntil)
                 wanted = swungTo;
             else if (Time.time < hurtUntil)
@@ -358,6 +362,9 @@ namespace Lantern
                 float left = 1f - (slashAge - SlashFadesFrom) / (SlashSeconds - SlashFadesFrom);
                 slash.color = new Color(1f, 1f, 1f, Mathf.Clamp01(left));
                 slash.enabled = left > 0f;
+                // It stays on the side that was swung at, also when a dash turns the figure round.
+                Vector3 size = slash.transform.localScale;
+                slash.transform.localScale = new Vector3(slashSide == 0f ? slashSize : slashSize * slashSide * facing, size.y, 1f);
             }
         }
     }

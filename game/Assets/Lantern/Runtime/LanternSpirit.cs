@@ -48,7 +48,9 @@ namespace Lantern
 
             if (!TryGetComponent(out SpiritLook look))
                 look = gameObject.AddComponent<SpiritLook>();
-            look.Show(IsOwner);
+            // With two players the one that is not the Host's is the Guest's, so each PC knows who is who by itself.
+            // More players need a character for each, which the Host must then hand out.
+            look.Show(isOwn: IsOwner, isHosts: IsOwner == IsServerStarted);
         }
 
         private void ReleaseDevices()

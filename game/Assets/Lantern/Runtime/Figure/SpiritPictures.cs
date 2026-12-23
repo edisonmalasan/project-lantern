@@ -15,7 +15,7 @@ namespace Lantern
         private static SpiritMotion motion;
         private static Shader shader;
 
-        private readonly Dictionary<string, Sprite> sprites = new();
+        private readonly Dictionary<string, Sprite> sprites;
 
         public SpiritRig Rig { get; }
 
@@ -30,16 +30,7 @@ namespace Lantern
         private SpiritPictures(string name)
         {
             Rig = JsonUtility.FromJson<SpiritRig>(Resources.Load<TextAsset>(Folder + name).text);
-            var texture = Resources.Load<Texture2D>(Folder + name);
-            foreach (SpiritRig.Part part in Rig.parts)
-            {
-                // The list counts down from the top, and Unity up from the bottom.
-                var area = new Rect(part.x, Rig.height - part.y - part.height, part.width, part.height);
-                var hinge = new Vector2(part.hingeX / part.width, 1f - part.hingeY / part.height);
-                Sprite sprite = Sprite.Create(texture, area, hinge, Rig.pixelsPerUnit, 0, SpriteMeshType.FullRect);
-                sprite.name = part.name;
-                sprites.Add(part.name, sprite);
-            }
+            sprites = PictureSheet.Cut(Resources.Load<Texture2D>(Folder + name), Rig.parts, Rig.pixelsPerUnit, Rig.height);
         }
 
         public static SpiritPictures For(string name)

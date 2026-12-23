@@ -321,7 +321,8 @@
   }
 
   // Marks which Lantern Spirit is yours.
-  const marker = (x, y) => p(`M${x - 13} ${y - 14}L${x} ${y - 7}L${x + 13} ${y - 14}L${x} ${y + 6}Z`, C.white, `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"`);
+  // A plain white arrow head, its tip at x, y. Large, with a dark edge, so that it is found at a glance.
+  const marker = (x, y) => p(`M${x - 21} ${y - 34}L${x} ${y - 23}L${x + 21} ${y - 34}L${x} ${y}Z`, C.white, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"`);
 
   root.WorldArt = { gear, chain, weed, tower, clockFace, column, hook, ledge, floor, wall, lancet, foil, turned, bay, statue, scroll, worn, moss, layers, backdrop, foreground, rail, trolley, pane, wick, badge, playerHud, bossBar, marker, chance };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.WorldArt;

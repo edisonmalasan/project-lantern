@@ -4,22 +4,22 @@
  "width": 1024,
  "height": 1024,
  "rig": {
-  "hip": 50,
-  "body": 42,
+  "hip": 52,
+  "body": 44,
   "arm": 15,
-  "thigh": 24,
-  "shin": 26,
+  "thigh": 24.96,
+  "shin": 27.04,
   "stripLength": [
-   66,
-   70,
-   74,
-   62,
-   54
+   78,
+   84,
+   87,
+   82,
+   72
   ],
-  "stripWidth": 18,
-  "stripGap": 3.4,
-  "stripSpread": 1,
-  "cowl": 15,
+  "stripWidth": 17,
+  "stripGap": 3.6,
+  "stripSpread": 0.72,
+  "cowl": 14,
   "heart": [
    1,
    -21
@@ -30,15 +30,15 @@
   ],
   "lampSwing": 0,
   "looseAt": [
-   1,
-   -88
+   0,
+   -92
   ],
-  "looseSwing": 0.5,
+  "looseSwing": 0.9,
   "flameAt": [
-   0.5,
-   -6
+   0,
+   -13
   ],
-  "flameSize": 0.93,
+  "flameSize": 0.88,
   "flameHeight": 1,
   "flameMost": 9
  },
@@ -75,76 +75,85 @@
    "x": 356,
    "y": 384,
    "width": 112,
-   "height": 200,
+   "height": 218,
    "hingeX": 56,
-   "hingeY": 188
+   "hingeY": 206
   },
   {
    "name": "front",
    "x": 474,
    "y": 384,
    "width": 112,
-   "height": 200,
+   "height": 218,
    "hingeX": 56,
-   "hingeY": 188
+   "hingeY": 206
   },
   {
    "name": "ghost-lamp",
    "x": 592,
    "y": 384,
    "width": 112,
-   "height": 200,
+   "height": 218,
    "hingeX": 56,
-   "hingeY": 188
+   "hingeY": 206
+  },
+  {
+   "name": "strip2",
+   "x": 710,
+   "y": 384,
+   "width": 62,
+   "height": 210,
+   "hingeX": 31,
+   "hingeY": 14
+  },
+  {
+   "name": "strip1",
+   "x": 778,
+   "y": 384,
+   "width": 62,
+   "height": 204,
+   "hingeX": 31,
+   "hingeY": 14
+  },
+  {
+   "name": "strip3",
+   "x": 846,
+   "y": 384,
+   "width": 62,
+   "height": 200,
+   "hingeX": 31,
+   "hingeY": 14
+  },
+  {
+   "name": "strip0",
+   "x": 914,
+   "y": 384,
+   "width": 62,
+   "height": 191,
+   "hingeX": 31,
+   "hingeY": 14
   },
   {
    "name": "smoke1",
-   "x": 710,
-   "y": 384,
+   "x": 6,
+   "y": 654,
    "width": 84,
    "height": 188,
    "hingeX": 42,
    "hingeY": 10
   },
   {
-   "name": "strip2",
-   "x": 800,
-   "y": 384,
-   "width": 64,
-   "height": 182,
-   "hingeX": 32,
-   "hingeY": 14
-  },
-  {
-   "name": "strip1",
-   "x": 870,
-   "y": 384,
-   "width": 64,
-   "height": 174,
-   "hingeX": 32,
-   "hingeY": 14
-  },
-  {
-   "name": "strip0",
-   "x": 940,
-   "y": 384,
-   "width": 64,
-   "height": 165,
-   "hingeX": 32,
-   "hingeY": 14
-  },
-  {
-   "name": "strip3",
-   "x": 6,
+   "name": "strip4",
+   "x": 96,
    "y": 654,
-   "width": 64,
-   "height": 156,
-   "hingeX": 32,
+   "width": 62,
+   "height": 178,
+   "hingeX": 31,
    "hingeY": 14
   },
   {
    "name": "smoke0",
-   "x": 76,
+   "x": 164,
    "y": 654,
    "width": 68,
    "height": 144,
@@ -152,17 +161,8 @@
    "hingeY": 10
   },
   {
-   "name": "strip4",
-   "x": 150,
-   "y": 654,
-   "width": 64,
-   "height": 139,
-   "hingeX": 32,
-   "hingeY": 14
-  },
-  {
    "name": "smoke2",
-   "x": 220,
+   "x": 238,
    "y": 654,
    "width": 64,
    "height": 132,
@@ -171,16 +171,16 @@
   },
   {
    "name": "torso",
-   "x": 290,
+   "x": 308,
    "y": 654,
    "width": 40,
-   "height": 116,
+   "height": 120,
    "hingeX": 20,
-   "hingeY": 100
+   "hingeY": 104
   },
   {
    "name": "flame",
-   "x": 336,
+   "x": 354,
    "y": 654,
    "width": 76,
    "height": 82,
@@ -189,7 +189,7 @@
   },
   {
    "name": "wisp",
-   "x": 418,
+   "x": 436,
    "y": 654,
    "width": 36,
    "height": 76,
@@ -198,7 +198,7 @@
   },
   {
    "name": "ember",
-   "x": 460,
+   "x": 478,
    "y": 654,
    "width": 76,
    "height": 76,
@@ -207,34 +207,34 @@
   },
   {
    "name": "thigh",
-   "x": 542,
+   "x": 560,
    "y": 654,
    "width": 24,
-   "height": 72,
+   "height": 74,
    "hingeX": 12,
    "hingeY": 12
   },
   {
    "name": "shin",
-   "x": 572,
+   "x": 590,
    "y": 654,
    "width": 20,
-   "height": 70,
+   "height": 73,
    "hingeX": 10,
    "hingeY": 10
   },
   {
    "name": "cowl",
-   "x": 598,
+   "x": 616,
    "y": 654,
-   "width": 82,
-   "height": 60,
-   "hingeX": 40.8,
+   "width": 77,
+   "height": 70,
+   "hingeX": 38.48,
    "hingeY": 14
   },
   {
    "name": "upperarm",
-   "x": 686,
+   "x": 699,
    "y": 654,
    "width": 24,
    "height": 54,
@@ -243,7 +243,7 @@
   },
   {
    "name": "forearm",
-   "x": 716,
+   "x": 729,
    "y": 654,
    "width": 24,
    "height": 52,
@@ -252,7 +252,7 @@
   },
   {
    "name": "weapon",
-   "x": 746,
+   "x": 759,
    "y": 654,
    "width": 182,
    "height": 48,
@@ -260,18 +260,9 @@
    "hingeY": 24
   },
   {
-   "name": "loose",
-   "x": 934,
-   "y": 654,
-   "width": 52,
-   "height": 40,
-   "hingeX": 46,
-   "hingeY": 10
-  },
-  {
    "name": "eyes-open",
-   "x": 6,
-   "y": 816,
+   "x": 947,
+   "y": 654,
    "width": 48,
    "height": 40,
    "hingeX": 24,
@@ -279,8 +270,8 @@
   },
   {
    "name": "eyes-fierce",
-   "x": 60,
-   "y": 816,
+   "x": 6,
+   "y": 848,
    "width": 48,
    "height": 40,
    "hingeX": 24,
@@ -288,8 +279,8 @@
   },
   {
    "name": "eyes-soft",
-   "x": 114,
-   "y": 816,
+   "x": 60,
+   "y": 848,
    "width": 48,
    "height": 40,
    "hingeX": 24,
@@ -297,8 +288,8 @@
   },
   {
    "name": "eyes-hurt",
-   "x": 168,
-   "y": 816,
+   "x": 114,
+   "y": 848,
    "width": 48,
    "height": 40,
    "hingeX": 24,
@@ -306,17 +297,26 @@
   },
   {
    "name": "eyes-wide",
-   "x": 222,
-   "y": 816,
+   "x": 168,
+   "y": 848,
    "width": 48,
    "height": 40,
    "hingeX": 24,
    "hingeY": 20
   },
   {
+   "name": "loose",
+   "x": 222,
+   "y": 848,
+   "width": 62,
+   "height": 32,
+   "hingeX": 56,
+   "hingeY": 14
+  },
+  {
    "name": "foot",
-   "x": 276,
-   "y": 816,
+   "x": 290,
+   "y": 848,
    "width": 32,
    "height": 20,
    "hingeX": 10,
@@ -324,8 +324,8 @@
   },
   {
    "name": "rim",
-   "x": 314,
-   "y": 816,
+   "x": 328,
+   "y": 848,
    "width": 64,
    "height": 18,
    "hingeX": 32,

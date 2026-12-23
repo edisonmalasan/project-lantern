@@ -25,24 +25,24 @@ function Test-Group { foreach ($t in $args) {
 Then run one line at a time. It stops at the first problem. Fix that before the next line.
 
 ```powershell
-Test-Group GameOptionsTests CameraTests MenuTests
+Test-Group GameOptionsTests CameraTests MenuTests SteamSessionTests
 Test-Group MovementTests CombatControlsTests HurtAndHealTests BladeTests
 Test-Group BellArenaTests BellClapperTests BellFightTests BellSoloTests
 Test-Group BellSnareTests BellLossTests BellShakeTests
-Test-Group SpiritFigureTests SpiritLookTests GhostTests ReviveTests
-Test-Group TetherTests FriendTetherSupportTests
+Test-Group SpiritFigureTests SpiritLookTests GhostTests ReviveTests RestartTests
+Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
 ```
 
 | Line | What it checks |
 |---|---|
-| 1 | Saved settings, camera shake, pause menu |
+| 1 | Saved settings, camera shake, menus, inviting through a pretend Steam |
 | 2 | Early attack and dash, jump with dash, a late heal |
 | 3 | One swing hurts the Clapper or the Bell |
 | 4 | Snare, facts after a loss, when the camera shakes |
-| 5 | Drawn characters and the Ghost, on both screens |
-| 6 | The thread starts at the flame, passing Light |
+| 5 | Drawn characters and the Ghost on both screens, starting again |
+| 6 | The thread starts at the flame, healing and hits while swinging, passing Light |
 
-The commits hold no "run first" lists. This list is every test file changed since `226fa4a`, plus `BladeTests` and `BellClapperTests`, because the code they check changed.
+This holds every "run first" list the roles sent, without repeats, plus `BellClapperTests`, because the code it checks changed. Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
 
 **One full run.** About 25 minutes, or longer in a fresh clone. This gives it 60 minutes, because plain `python tools/unity.py` stops at 30:
 
@@ -101,7 +101,7 @@ Press **Play** in one. In the other, type `127.0.0.1` and press **Join**. Keys r
 | Question | The team recommends |
 |---|---|
 | Do you approve the look? Open `docs/design-system/index.html` | **Yes, if you like it.** The Art Director checks each picture first. Nothing joins the main game without your yes |
-| Do outfits belong in the game? | **Yes, kept small:** one at a time, one rule each, no armour points. The Bell Coat has two different rules in our drafts; the Game Designer must pick one before it is built |
+| Do outfits belong in the game? | **Yes, kept small:** one at a time, one rule each, no armour points. For example, with the Bell Coat, finishing a heal pushes small enemies away |
 | Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
 | Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Yes, stop it.** Otherwise players can skip parts of later rooms |
 
