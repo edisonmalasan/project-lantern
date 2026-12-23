@@ -79,8 +79,8 @@ namespace Lantern
         /// <summary>Owning player only: how often this player has heard a friend's thread take hold.</summary>
         public int SoundsPlayed { get; private set; }
 
-        /// <summary>Host only: a friend's pull of this player has just been allowed.</summary>
-        internal event Action PulledByFriend;
+        /// <summary>Host only: this friend's pull of this player has just been allowed.</summary>
+        internal event Action<LanternTether> PulledByFriend;
 
         /// <summary>
         /// Owning player only: while true, jumping and dashing do not shake off a friend, so that a player who is
@@ -525,7 +525,7 @@ namespace Lantern
             friend.hostPulledUntil = Time.time + settings.pullTime;
             // A pull counts as its whole time of pull, then the free time.
             friend.hostFreeAt = Mathf.Max(friend.hostFreeAt, friend.hostPulledUntil + settings.reattachDelay);
-            friend.PulledByFriend?.Invoke();
+            friend.PulledByFriend?.Invoke(this);
             friend.Pull(NetworkObject);
         }
 

@@ -90,6 +90,12 @@ namespace Lantern
         /// <summary>Every PC: an attack is over, whether it ran out or was cut short. Raised once for each.</summary>
         public event Action<BellPattern> AttackEnded;
 
+        /// <summary>
+        /// Every PC: everyone fell and this attempt is lost. Raised once, just before the screen fades and the
+        /// fight starts again. Not raised when the boss is beaten in the same moment.
+        /// </summary>
+        public event Action<FightLoss> Lost;
+
         public BellPhase Phase => phase.Value;
         public int Health => health.Health;
         /// <summary>The health this fight began with, which depends on how many were playing.</summary>
@@ -143,7 +149,9 @@ namespace Lantern
             health = GetComponent<BellHealth>();
             weakPoint = GetComponentInChildren<BellWeakPoint>(true);
             snare = GetComponentInChildren<SnareHealth>(true);
-            snare.Broken += OnSnareBroken;
+            snare.Hurt += OnSnareHurt;
+            clapper.PartOf = health;
+            gameObject.AddComponent<BellShake>();
             phase.OnChange += OnPhaseChanged;
         }
 
@@ -163,6 +171,7 @@ namespace Lantern
             director = FightDirector.For(NetworkManager);
             director.Restarted += OnRestarted;
             director.Shoved += OnShoved;
+            director.EveryoneFell += OnEveryoneFell;
             snare.SetShielded(true);
             ResetFight();
         }
@@ -174,6 +183,7 @@ namespace Lantern
             clapper.Hurt -= OnClapperHurt;
             director.Restarted -= OnRestarted;
             director.Shoved -= OnShoved;
+            director.EveryoneFell -= OnEveryoneFell;
             StopWatchingSnared();
             queued.Clear();
         }
@@ -447,9 +457,20 @@ namespace Lantern
         }
 
         // A friend's Tether pulled the held player, or their blade broke the Snare.
-        private void OnSnaredPulled() => EndSnare();
+        private void OnSnaredPulled(LanternTether friend) => FreedBy(friend.NetworkObject);
 
-        private void OnSnareBroken() => EndSnare();
+        private void OnSnareHurt(int damage, LanternBlade attacker)
+        {
+            if (snare.Health == 0)
+                FreedBy(attacker != null ? attacker.NetworkObject : null);
+        }
+
+        private void FreedBy(NetworkObject friend)
+        {
+            if (friend != null && Snared != null)
+                director.Tally.AddFree(friend, Snared);
+            EndSnare();
+        }
 
         private void StopWatchingSnared()
         {
@@ -492,7 +513,10 @@ namespace Lantern
                     break;
                 case BellPhase.Fighting:
                     if (Phase == BellPhase.Waiting)
+                    {
                         fightStartedAt = Time.time;
+                        director.Tally.Clear();
+                    }
                     // After the Clapper's pause the bell gets a rest to climb back up, as after an attack.
                     nextAttackAt = Time.time
                         + (Phase == BellPhase.Waiting ? Settings.firstAttackSeconds : Settings.restSeconds);
@@ -714,9 +738,6 @@ namespace Lantern
         {
             if (Phase != BellPhase.Waiting)
                 return;
-            // The swing that starts the fight must not also hurt the Bell, which it may still be touching.
-            if (attacker != null)
-                attacker.Spare(health);
             if (queued.Count > 0)
                 return;
 
@@ -741,6 +762,21 @@ namespace Lantern
             cancelledUpTo = lastAttack;
             queued.Enqueue(BellPhase.Defeated);
         }
+
+        /// <summary>Host only: tells every PC how close this attempt came.</summary>
+        private void OnEveryoneFell()
+        {
+            if (Phase != BellPhase.Fighting && Phase != BellPhase.Breaking || Health <= 0)
+                return;
+
+            int hitsLeft = Mathf.CeilToInt((float)Health / Mathf.Max(1, CombatSettings.Current.bladeDamage));
+            (TeamDeed deed, int count, NetworkObject helper, NetworkObject helped) = director.Tally.Best();
+            ShowLoss(hitsLeft, (float)Health / FullHealth, deed, count, helper, helped);
+        }
+
+        [ObserversRpc]
+        private void ShowLoss(int hitsLeft, float share, TeamDeed deed, int count, NetworkObject helper,
+            NetworkObject helped) => Lost?.Invoke(new FightLoss(hitsLeft, share, deed, count, helper, helped));
 
         /// <summary>Host only: everyone was down and has been put back, so the fight begins again.</summary>
         private void OnRestarted()

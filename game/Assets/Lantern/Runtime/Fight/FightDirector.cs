@@ -20,11 +20,17 @@ namespace Lantern
         /// <summary>Host only: everyone has just been put back. Put the fight back too.</summary>
         public event Action Restarted;
 
+        /// <summary>Host only: everyone has just fallen, and the screens are about to fade.</summary>
+        public event Action EveryoneFell;
+
         /// <summary>Host only: a Ghost shoved from this point, reaching this far. Move or loosen what is in reach.</summary>
         public event Action<Vector2, float> Shoved;
 
         /// <summary>Host only: the screens are fading and everyone is about to be put back.</summary>
         public bool IsRestarting { get; private set; }
+
+        /// <summary>Host only: what the players did for each other. Whoever starts a fight clears it.</summary>
+        internal TeamTally Tally { get; } = new();
 
         private static FallSettings Settings => FallSettings.Current;
 
@@ -99,6 +105,7 @@ namespace Lantern
             // Looked at every frame, so it also covers the last standing player leaving.
             if (players.Count > 0 && players.All(player => player.IsDown))
             {
+                EveryoneFell?.Invoke();
                 RequestRestart();
                 return;
             }
@@ -139,6 +146,7 @@ namespace Lantern
             ghost.Vitals.Revive(Settings.reviveHealth, Settings.safeSecondsAfterRevive);
             ghost.SetGhost(false);
             ghost.SetReviveProgress(0f);
+            Tally.AddRevive();
         }
 
         /// <summary>The one place the time of a revive is decided: shorter while the friend's Tether is on the Ghost.</summary>

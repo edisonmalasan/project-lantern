@@ -84,6 +84,9 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 
 - With two players standing, a diamond can mark one, who is then snared (held fast for 4 seconds, then hurt). The friend frees them by tapping the Tether on them or hitting the Snare 3 times.
 - Once the Clapper is broken, hold the Tether on the glowing point while the Bell is stuck in the floor: it stays down for up to 2 seconds and the friend's hits count double. Alone, it opens by itself.
+- One swing hurts the Clapper or the Bell, never both, and gives one Light: the first it touches, or the Clapper if both at once. A new Boss Part gets the same rule by setting its `Damageable.PartOf` on every PC.
+- When everyone falls, `BellBoss.Lost` tells every PC, once, how close it was and one thing the team did (`FightLoss`). `FightDirector.Tally` counts it on the Host.
+- `BellShake` shakes the camera for a Slam landing, the Clapper breaking and the final blow, and nothing else. `CameraShake.IsOn` is the player's saved choice.
 - A Ghost's shove knocks away a Toll ring or a Slam's wave.
 - The room is wider than the screen, so every warning must be in view from either end: a Sweep and a Slam show the area that will hurt right across the room (`BellWarningViewTests`).
 - Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. Your own Lantern Spirit is drawn as Wick, gold with an arrow head over it; a friend's as Reed, taller and green (`SpiritLook`).
