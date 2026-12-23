@@ -337,3 +337,33 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 
 **Colour:** the rehearsal is white and thin, the real dance violet and thick, so nobody mistakes one for the other. Both have their own sound.
 
+### House Rules · stage 8 · main · 14,000 health · step 8 · cost: middle
+
+**Job:** the one before the ending. Beating it starts [The Quarters](#the-quarters).
+
+- **What you see:** the front steps of the Locked Library at night. The night porter comes out, and keeps coming: he is as tall as the door, and the door is tall. On his arm hang enamel signs, in his other hand is a very large rubber stamp. He is perfectly polite.
+- **Its one idea: he hangs up rules, and they hold for everybody, also for him.** Whoever breaks one is stamped, right where they are, through any wall.
+
+| Sign | For you | For him |
+|---|---|---|
+| **NO JUMPING** | Stay on the ground, or hang on the thread (hanging is not jumping) | He cannot step over anything: a low wall holds him |
+| **NO STANDING** | Keep moving | He must walk, and walks into whatever you built |
+| **NO LIGHTS** | Put your lamp away, and do not use Light | He cannot see you |
+| **KEEP LEFT** | The right half of the room is forbidden | For him too. Get him over there |
+| **NO SHOUTING** | No weapon that is loud: no Shot, no Poppers | His stamp is silent, and weak |
+| **ONE AT A TIME** | Only one may hit him. A small light shows whose turn it is | He too hits only that one |
+
+- **Before a sign counts,** he hangs it up, clears his throat, and reads it out: 2 seconds. First one sign, then two at once, at the end three. There is never a pair that cannot be kept; the list of pairs is part of the build.
+- **Your answer: move the signs.** Pull one down with the thread, and the rule is off for 10 seconds. Or hang it **where he will break it**: he is stamped by his own stamp, and that hurts more than anything you own. **Stamped by you** he sits down for a while and reads his own rule book.
+- **Building:** a sign needs a wall. Dig the wall away, and it has nowhere to hang. Build one, and you decide where.
+- **With friends:** one draws him over the line, one hangs the sign. Alone he is slower to notice what you moved.
+- **How it is woken:** ring at the Library's front door in the Dim, after All About Me and The Two Who Went Up. No thing needed.
+- **A first win opens:** the **Night Desk**, the last bench (it makes the Quarter weapons, and what the Keeper gives), and **The Quarters.** He keeps his job. From now on he holds the door open for you.
+- **He is a guard who does his duty,** like all of them. He never says why nobody may go up; only that it is after hours.
+- **Weapons:**
+  - Steel, **Rubber Stamp:** slow and huge. Whoever is stamped DENIED cannot do its next attack. (A boss does it a little later.)
+  - Shot, **Fine Print:** very small, very many. Every tenth shot is the clause that matters.
+  - Spark, **By Order:** hang a sign of your own: NO STANDING, NO JUMPING or KEEP OUT. Mobs that break it are hurt.
+  - Flock, **Queue Here:** a rope between two brass posts. Mobs line up at it, one behind the other, and that is exactly how you want them.
+- **Friends will say:** "You jumped." "I did NOT ju—"
+
