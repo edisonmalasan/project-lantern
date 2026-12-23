@@ -36,6 +36,30 @@ _Avoid_: Sound block, solid block
 The one moment, halfway through, when beating a certain boss makes a **World** harder and richer for good.
 _Avoid_: Hardmode, second half
 
+**Hush**:
+Ground where the order to hold has leaked out, so that everything slows and stops. A **World** starts with either this or the **Crumble**.
+_Avoid_: Corruption, evil
+
+**Crumble**:
+Ground where the order to hold has worn out, so that **Firm Blocks** give way. A **World** starts with either this or the **Hush**.
+_Avoid_: Verdigris, rust, corruption
+
+**Hurry**:
+Ground where held-back time bursts out, so that everything runs too fast. It appears at the **Turning Point**.
+_Avoid_: Overwind, rush
+
+**Bright**:
+The longer part of a **World**'s day, when lamps burn high and **Mobs** are gentler.
+_Avoid_: Lit, daytime
+
+**Dim**:
+The shorter part of a **World**'s day, when lamps burn low and other **Mobs** come out.
+_Avoid_: Guttering, night
+
+**Great Lamp**:
+A large lamp that players can travel to from any other one they have lit.
+_Avoid_: Pylon, teleporter, waypoint
+
 **Base**:
 Any place in a **World** where the players have built rooms to live in. A World can have several.
 _Avoid_: Town, house
@@ -65,16 +89,24 @@ A creature that lives in a **World** and can fight the players, but is not a bos
 _Avoid_: Enemy, monster
 
 **Class**:
-A way of fighting (close, far, with **Light** or with helpers) that comes from the gear a player wears, not from a choice made once.
+A way of fighting that comes from the gear a player holds and wears, not from a choice made once: Steel (close), Shot (far), Spark (with **Light**) or Flock (with **Helpers**).
 _Avoid_: Role, job
 
+**Helper**:
+A small companion that fights for the player who called it.
+_Avoid_: Minion, summon, pet
+
+**Stage**:
+One of the eight steps of a **World**'s progress. It sets how strong **Mobs**, metals and gear are.
+_Avoid_: Tier, level, phase
+
 **Rarity**:
-One of a fixed row of steps that says how special an item is.
+One of six fixed steps that say how special an item is, never how strong: Quiet, Ticking, Chiming, Striking, Midnight, Past Midnight.
 _Avoid_: Tier, quality, level
 
-**Modifier**:
+**Tuning**:
 A small random change that one copy of an item carries.
-_Avoid_: Prefix, reforge, enchantment
+_Avoid_: Modifier, prefix, reforge, enchantment
 
 **Armour**:
 Worn pieces that lower the damage a player takes, with a bonus for a full set.
@@ -88,8 +120,12 @@ _Avoid_: Charm, trinket
 What a **Lantern Spirit** is seen wearing. It changes the look and nothing else.
 _Avoid_: Armour, skin, costume, vanity
 
+**Keeper**:
+The one who stopped the great clock and holds it still. The last main boss, and no villain.
+_Avoid_: Villain, final boss
+
 **Resident**:
-A rescued character who lives in a room of a **Base** and offers a service, such as a shop or **Quests**.
+A rescued clock figure who lives in a room of a **Base** and offers a service, such as a shop or **Quests**.
 _Avoid_: NPC, villager
 
 **Quest**:
