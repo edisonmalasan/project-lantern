@@ -223,3 +223,77 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 
 - **Bare Streets + One Roof needs tree seeds,** which come in step 5. Seeds are step 8, so it holds.
 - **No Sky breaks the sky places.** With the ground 8 below the top there is no High Spray. The maker must then cut Brass Contrary's arena, the Great Clock and the four towers as **hollows underground** at their `x`, with their tops at the ground. Checks C39 and C40 cover it.
+
+## 6. Finds: what lies where
+
+**The sheet that names a thing's source stays right.** Where the [gear sheet](gear-and-growing.md) makes a thing by hand or drops it from a Mob, a chest here is a **second road**, from the thing's own step on. Odds are the Game Designer's.
+
+### One fixed thing in each small Biome's chest
+
+| Small Biome | Its chest | Always holds | Source |
+|---|---|---|---|
+| Lamplighter's Room | tin trunk | *Grumpy Box* | weapons |
+| Sunk Ballroom | music chest | *Shadow Show* | weapons |
+| Old Tramway | signal box locker | *Crossed Threads* | weapons |
+| Pin Cellar | pin box | *Second Step* | weapons |
+| Drifting Roofs | sky chest | *Folding Wings* | weapons |
+| Dark Square | a bare hook | a spare wick | World |
+| Stopped Shrine | the figure's hand | its tool | World |
+| Candle Works | wax-sealed crate | *Oven Mitts* | second road |
+| Moth Loft | moth-proof press | *Rain Hat*; *Held Breath* 1 in 40, as the gear sheet says | second road; gear |
+| Lampcap Cellar | mushroom basket | *Chalk Bag* | second road |
+| Glass Cave | crystal case | a Gem Lamp, the shape by seed | second road |
+| Bank Vault | deposit box | *Small Change* | second road |
+| Great Pipe | grating box | *Door Hook* | second road |
+| Hanging Rain | floating hatbox | *Drinking Straw* | second road |
+| Fallen Clock Hand | hub box | *Plumb Bob* | second road |
+| Old Plane | knot hole | *Sapling Popgun* | second road |
+| Buried Pavilion | bandsman's case | *Back Stove* | second road |
+| Courtyard Fountain | peg bag | *Duckboards* | second road |
+| Dial Paint Caves | painter's satchel | *Night Light* | second road |
+| Salt Galleries | carrier's chest | *Butter Dish* | second road |
+
+### Other chests
+
+| Chest | Holds |
+|---|---|
+| Any ordinary chest | *Bent Farthing*, 1 in 40 |
+| Under-streets | *Low Note* |
+| Deep Halls | *Marble Run* |
+| Banded, Wheelhouse and Cisterns | *Long Swing*; in the Deep Halls also *Second Wrist* |
+| Hour chest, Heartworks | *Backwards Key* |
+| Great Wild Glasshouse hall, in the crown | *Third Step* |
+
+### Locked chests late in the game: six Biome chests
+
+They stand in the Locked Library's deep shelves, which open with Late Bloomer. Each holds **one weapon that is found nowhere else** (the Game Designer names six, Midnight Rarity).
+
+| Chest | Key from any Mob in |
+|---|---|
+| Glasshouse | the Wild Glasshouse |
+| Frost | the Frost Yard |
+| Salt | the Salt Flats or Galleries |
+| Hush | a Hush |
+| Crumble | a Crumble |
+| Hurry | a Hurry |
+
+- **The key:** 1 in 500 from each Mob there, certain at the 1,000th, only after Late Bloomer. Luck counts.
+- As all our keys: yours for good, no bag place, never used up, opens that chest in any World.
+- A World has one evil, so one of Hush and Crumble has no patch. **Cleaning chalk has a twin, a pinch of that sickness** (Game Designer), or you visit a friend's World with the key.
+
+## What I doubt
+
+- The layout is paper. Only the rectangles are checked; whether the walker reaches them in a made World is not.
+- Reserving later bosses' rectangles in early Worlds costs cave space, about 3% of a Small World.
+- The exchange under the street and the two open places on the street may look like holes or lots. The Art Director should see them.
+- The six keys are a long hunt; 1 in 500 is a guess.
+- Medium and Large Worlds have no rectangle table yet. The same order, spread wider, should work, but nobody has checked.
+
+## For others
+
+- **Game Designer:** the six Biome weapons, the sick Mobs and finds of six mixes, odds of the second roads, the second evil's key, Salt Galleries' and Lampcap Green's materials.
+- **Game Director:** whether early Folding Wings may stay (section 4).
+- **UI/UX Designer:** one new greyed pair, Long Night with Bright Burns.
+- **Lead Programmer:** later rectangles reserved from the start; slow checks on a Small World.
+- **Writer:** the names of the four new small Biomes and the chests.
+- **Art Director:** looks for the four small Biomes, Salt Galleries, Lampcap Green.
