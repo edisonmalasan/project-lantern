@@ -28,7 +28,7 @@ The Keeper is no villain. They made a loving choice and never let anyone help. *
 | **Why we dig** | **Somebody is knocking.** The people are down there, and so are the lamps, the metal and the parts of the clock |
 | Building a Base | The city fell in a heap. You put a piece of it back, your own way |
 | Bright and Dim, our day and night | The hand creeps, the lamps burn low, the Keeper pulls it back |
-| 58 strange weapons | Lost everyday things: a kettle, a door, a street lamp. The clock's strength went into whatever stood near |
+| 62 strange weapons | Lost everyday things: a kettle, a door, a street lamp. The clock's strength went into whatever stood near |
 | Rarity | How close a thing is to striking midnight |
 | Bosses | Mostly great parts of the clock, still obeying "Hold". They are guards, not monsters. The others were simply left behind |
 | Mobs | Small machines and stopped people still doing their old job |
@@ -334,6 +334,16 @@ Small ones that belong to one Biome: **Cart Race** (Lamp Streets), **Silt Rises*
 
 **Buttons that hide you:** the *Stopped Button* works while you stand still, the *Loose Button* while you fall. One belongs to the Hush, the other to the Crumble.
 
+### Accessories that move you
+
+| Name | Meaning |
+|---|---|
+| Lead Soles | You drop like a stone, and a jump on landing takes you high |
+| Buffers | Like the two at the end of a railway line: dash into a wall, and it throws you back |
+| Second Step | A paper step unfolds under you in the air |
+| Running Start | Run long enough, and you run faster |
+| Glider · Folding Wings | One sinks slowly · the other trades speed for height |
+
 ### Coins, bag and buttons
 
 | Word | Meaning |
@@ -404,19 +414,24 @@ To see that the check works, I put in names I knew were taken (*Zenith*, *Lanter
 
 *Both Troubles, Raining Upwards, Moving-in Supper, Banded chest, Hour chest, Everybody Home, Every Lost Thing, Chairs Outside, Big Airing, Kite Weeks, Wrong Faces, Warm Windows* and *Last Lift Down* were found nowhere. *Cart Race* and *Well Done* are everyday words: no wiki has a page for either.
 
-**Common words that others use too, and I keep:** Finders Keepers, Full House, Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
+**The fourth round: four weapons and five Accessories**, by the same check. All nine stay:
+
+- *Crossed Threads, The Other Boot, Lead Soles, Buffers, Second Step, Running Start, Folding Wings:* no wiki has a page for them, and Steam has no game with the name.
+- *Tall Order:* only a game on Steam. *This Side Up:* a game on Steam, and an achievement (not a weapon) in World of Warcraft. Both are everyday sayings, and neither other use is anything like ours. *This Side Up* is what is stamped on every mover's crate, so no other name says it as well.
+
+**Common words that others use too, and I keep:** Finders Keepers, Full House, Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Tall Order, This Side Up, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
 **The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
 
-### All 58 weapons
+### All 62 weapons
 
 **Changed is bold.** Reasons other than "taken": two of our own names were too close (*The Last Minute* and the boss *The Little Minute*), or the word was hard (*mortar*, *vane*, *understudy*, *draught*).
 
 | Class | Names |
 |---|---|
-| Steel | Stray Hand, **Street Lamp**, Doorknocker, Runaway Gear, Long Swing, **Big Slosh**, Revolving Door, **Storm Rooster**, **One Second Late**, **Twelve at Once**, Whatever Shape, The Other Way, Hand-Me-Down |
+| Steel | Stray Hand, **Street Lamp**, Doorknocker, Runaway Gear, Long Swing, **Big Slosh**, Revolving Door, **Storm Rooster**, **One Second Late**, **Twelve at Once**, Whatever Shape, The Other Way, Hand-Me-Down, This Side Up, Tall Order, The Other Boot |
 | Shot | Springbow, **Nine Skips**, **Washing Line**, Marble Run, Returned Post, **Waiting Fireworks**, **Thirsty Hose**, Longest Bow, Call and Answer, The Borrowed Moon, Under Glass, Lap Runner, Long Way Round, Before You Know It |
-| Spark | Pocket Candle, Low Note, Porch Light, House of Candles, Shadow Show, Window Maker, Weather Jar, Tall Light, **Backwards Key**, Five Minutes of Morning, Bell Pull, **One-Way Gate**, Deep End, **Wind Road**, Change Places, Once More |
+| Spark | Pocket Candle, Low Note, Porch Light, House of Candles, Shadow Show, Window Maker, Weather Jar, Tall Light, **Backwards Key**, Five Minutes of Morning, Bell Pull, **One-Way Gate**, Deep End, **Wind Road**, Change Places, Once More, Crossed Threads |
 | Flock | Walking Kettle, **Grumpy Box**, Button Mice, **Singing Tower**, Night Watchman, **Floor Fish**, Kite Family, **Tiny Builders**, **Your Double**, The Whole Orchestra, **Sleepy Bells**, Local Train, Big Glove, Contrary Hen, Not Done Yet |
 
 ### Mobs

@@ -172,13 +172,13 @@ Same rules as for the others: how hard a weapon hits comes from its stage, what 
 | Tall Order | Things to ride | You are the weapon. It ends when you fall over |
 | This Side Up | Street Lamp | What you furnish your house with decides how it hits |
 
-**Is it ours?** Checked **from memory only**. Targets that share damage, falling heavy things and fighting with furniture exist in other games; a trousered stilt that grows with each kick and a friend's blows sent down a thread I do not know from any. The names need the Writer's search.
+**Is it ours?** Checked **from memory only**. Targets that share damage, falling heavy things and fighting with furniture exist in other games; a trousered stilt that grows with each kick and a friend's blows sent down a thread I do not know from any. The Writer searched for the names on 2026-12-23, and all four stay ([what was checked](words-and-story.md#found-and-what-i-did)).
 
 ## 5. For others
 
 - **Producer:** done, *The Other Boot* is in.
 - **Lead Programmer, what is hard here:** This Side Up takes placed furniture out of the World and puts it back (the Host decides, like planting the Street Lamp). Tall Order lifts the player's body off the ground, so movement has to look for the ground 2 to 6 Blocks further down. Crossed Threads needs a guard against going in circles: one hop, never two.
-- **Writer:** the four names. *Tall Order* and *This Side Up* are common sayings, so somebody will have used them for something.
+- **Writer:** the four names, done. *Tall Order* and *This Side Up* are common sayings, and others have used them, but not for anything like ours.
 - **Crafting sheet, later:** a piano and a bathtub are not among our furniture yet. Both are worth having for this weapon alone.
 - **Artist:** outlines that nobody can mistake: a piano on a strap, a very tall person, two pins on a thread, a boot.
 - **Level Designer:** a signal box with one chest at the end of each Old Tramway. The Glass Cave and the Sunk Ballroom already in step 3.
