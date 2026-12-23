@@ -174,18 +174,25 @@ namespace Lantern.Tests
 
             public void Show()
             {
-                if (IsUntouched())
-                    MovePicture(Vector2.Lerp(from, to, (Time.time - Time.fixedTime) / Time.fixedDeltaTime));
+                if (!IsUntouched())
+                    return;
+                FreeBody();
+                MovePicture(Vector2.Lerp(from, to, (Time.time - Time.fixedTime) / Time.fixedDeltaTime));
             }
 
             public void PutBack()
             {
                 if (!IsUntouched())
                     return;
-                // Physics2D.SyncTransforms, called while the picture was on its way, took the body along.
+                FreeBody();
+                MovePicture(body.position);
+            }
+
+            // Physics2D.SyncTransforms, called while the picture was on its way, takes the body along to it.
+            private void FreeBody()
+            {
                 if (body.position == (Vector2)shown)
                     body.position = to;
-                MovePicture(body.position);
             }
 
             private bool IsUntouched() => gliding = gliding && body.transform.position == shown;
