@@ -1,6 +1,6 @@
 # World Events, the Turning Point, boss places and machines
 
-Ticket [#33](https://github.com/edisonmalasan/project-lantern/issues/33), map #17. Written 2026-12-23 by the Level Designer. On paper: **nothing here is built or tried, and new numbers are guesses.** Names are working names. It builds on [the World](world.md), [the bosses](bosses-and-their-weapons.md) and [the Mobs](mobs.md).
+Ticket [#33](https://github.com/edisonmalasan/project-lantern/issues/33), map #17. Written 2026-12-23 by the Level Designer. On paper: **nothing here is built or tried, and new numbers are guesses.** Names follow [our words](words-and-story.md). It builds on [the World](world.md), [the bosses](bosses-and-their-weapons.md) and [the Mobs](mobs.md).
 
 ## 1. World Events
 
@@ -46,6 +46,39 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 | **The Parade** (you start it) | You chose it: turn the great key. You make it once at the Clock Bench, and it is never used up | Clockwork floats march **along a road you built** | Keep them moving: clear the way, rewind each with your thread | One float alone, more with friends | Better rewards for a longer, stranger road: fireworks, and the weapon Waiting Fireworks |
 
 **The big one, near the end: Almost Midnight** (after the Two Who Went Up). The hand runs forward and the wave begins to move. Five great lamps across the World must be lit and **held** with a thread while Mobs of the spray attack. A lamp you leave holds itself for 90 seconds, so one player can run a circle and four can each take one. Win: a banner that hangs over your Base and the best odds of the game. Lose: the Keeper drags the hand back, as every night, and nothing is harmed.
+
+### Small events of the Biomes
+
+Short happenings, two or three minutes, inside one Biome, while somebody is there. They need no boss first. A sound and a sight give 15 seconds' warning. At most one a day in each Biome, never in a Base or within 12 blocks of a lit lamp, and ignoring one costs nothing.
+
+**The first two belong to the first World** and use only its Blocks and its six Mobs.
+
+**Cart Race** (Lamp Streets)
+- **See:** a horn, then Trundlers line up and race down the street, lamps swinging.
+- **Do:** jump them, or hook the leader with the thread and drag it round so the pack follows you into a wall or a ditch.
+- **Get:** scrap and felt; a bit more for each cart you stop.
+- **Thread and light:** the thread steers the race. A cart slows as it passes a lamp you put down.
+
+**Silt Rises** (Sunk Streets)
+- **See:** the silt floor bubbles; old chairs, clocks and trunks bob up, then sink again.
+- **Do:** hook them and drag them onto firm ground before they go under. Silt Divers come to the noise.
+- **Get:** keepsakes, silt pearls, sometimes a small chest.
+- **Thread and light:** hang from the ceiling and fish from above. Your Light shows which lump is treasure and which is a Diver. The silt itself does not move, so nothing is buried.
+
+| Event | See | Do | Get | Thread or light |
+|---|---|---|---|---|
+| **Night Shift** (Wheelhouse) | A whistle; every wheel turns at double speed, Oilers clock in | Jam wheels with a Block before the shift ends | Cogs, oil | Hooks on wheels now fling you far |
+| **Flood** (Cisterns) | Pipes knock, water climbs 4 blocks | Turn three valves to drain it | What the water carried in, fish | Pull a valve with the thread; a friend pulls you out |
+| **Skipped Tick** (Heartworks) | Everything freezes for a beat, then ledges jump two steps | Reach the loose gear and set it back | Clock silver scraps | Your thread is the only thing that does not skip |
+| **Low Tide** (Wave's Foot) | The wave's foot draws back and bares wrecks | Loot them before it returns, a slow creak warning you | Shells, sea glass, a chest | Swing from masts over the soft ground |
+| **Big Bloom** (Wild Glasshouse) | Huge buds open, pollen glows | Ride them up before they close | Seeds, a rare plant | Buds open only towards your Light |
+| **Hard Frost** (Frost Yard) | Breath shows; pools and pipes freeze | Slide to the frozen crates and crack them | Ice Blocks, potions' stuff | Hold a hook or you slide past |
+| **Salt Storm** (Salt Flats) | A white wall on the horizon | Shelter, or follow lamp posts to the buried cart it uncovers | Salt crystal, what the cart held | Friends tethered together are not blown apart |
+| **Late Fees** (Locked Library) | A bell; drawers slam, clerks come asking | Put the flying books back on the right shelf | Plans, or a mark off your notebook's gaps | Books are caught with the thread |
+| **Stars in Line** (Star Machine) | The rings stop one by one | Cross them while they line up | Star gears | The rings are hooks; your Light marks the next one |
+| **Boil-Over** (Foundry) | Vats bulge and hiss | Keep above the brass; cool spills with water | White slag, clock silver | Updraughts lengthen a swing |
+
+No small event breaks a placed Block.
 
 ## 2. The World after each boss
 
@@ -150,6 +183,16 @@ READING ROOM, 24 x 42         SEA GATE, 30 x 42
 
 No machine digs, and none hurts a player unless a player built it to. A machine never fires while nobody is near.
 
+### Edge rules
+
+| Question | Rule |
+|---|---|
+| Two threads cross | **They do not join.** Threads join only at a brass pin. Threads come plain, knotted and beaded, so you can tell them apart without colour |
+| Loops and size | A part changes at most 10 times a second, so a loop only blinks. One circuit holds at most 200 parts |
+| Machines that move items | A **chute** drops them down a pipe; a **sorting arm** moves them between chests up to 16 apart. Items are always in a chest or on the ground, never made or lost. Neither takes a favourite, a bag or a Resident's things |
+| Teleport lamps | A pair at most 30 blocks apart, joined by a thread: a door within a Base, **not a way to travel far.** Players only, on their own press or plate, 2 seconds' rest. Never into or out of a boss place or an unopened shell. A blocked far end refuses |
+| Out of loaded ground | A circuit runs only while **all** of it is near some player ([technical plan](technical-plan.md)). Otherwise it pauses as it is, and carries on later: no catching up |
+
 ## 5. Special seeds
 
 Typed or ticked when a World is made, one at a time at first. Difficulty is separate, and the Game Director has it.
@@ -162,6 +205,49 @@ Typed or ticked when a World is made, one at a time at first. Difficulty is sepa
 | **Upside Clock** | You start in the Low Fires | The sky is the last place you reach |
 
 A seed never breaks the rule that every required path can be finished alone, and the checker runs on it too.
+
+**Joining:** any two of the four, except High Water with Upside Clock.
+
+**Secret seeds** are words you find written in the World, such as on a shrine's plaque, and type when making a new one. They do not join at first.
+
+| Secret seed | The World |
+|---|---|
+| **Both Troubles** | The Hush and the Crumble, one at each end |
+| **Raining Upwards** | Hanging Rain everywhere: high, slow jumps |
+| **Every Lost Thing** | The stall never leaves, and odd things wander every Dim |
+| **Everybody Home** | Every early Resident is already there, among ruined houses you mend |
+
+## Peaceful celebrations
+
+In a Base with Residents, during the Bright or an evening. They cost nothing, you miss nothing by being away, and no Mob comes into that Base while they last.
+
+| Celebration | When | What changes |
+|---|---|---|
+| **Moving-in Supper** | A new Resident's first evening | Everyone gathers at a table; that Resident sells one extra fresh thing |
+| **Chairs Outside** | Four or more happy Residents, on a Lamp face of the moon dial | Everybody carries a chair out into the street, all windows are lit, music, dancing you can join |
+| **Well Done** | The day after a main boss is first beaten | Residents hang a banner of it and say what they saw |
+| **Your Own** | You ring a small hand bell at home, any time | Music and lanterns until you ring it again |
+
+## Events of the seasons
+
+Written by the Writer. **The clock stands still, but somewhere outside a real year goes on, and four times a year a little of it gets in.** No real holiday, no religion.
+
+- **When:** by the date on the Host's PC, so it works offline. Never two at once.
+- **Missed it?** The Host can switch any of the four on in the World's settings, on any day, and then everything in it can be had. So nobody waits a year, and nobody needs to change their PC's date.
+- **What you can only get while one runs** is for looks and laughs, never strength. What you got stays yours, and you may give it to a friend.
+- **The boss:** Lost Property in other clothes, with the same attacks and warnings. It comes at the end of the Night of Lost Things, as always, and gives that season's Outfit piece.
+- None touches a placed Block, and none changes the Bright, the Dim or what Mobs drop.
+
+| Event | What you see | What changes | Only then | Lost Property wears |
+|---|---|---|---|---|
+| **Big Airing** (20 March to 3 April) | The whole city hangs its bedding out. Rugs on lines from window to window, dust in the sun | You bounce on the rugs. Beat one, and out fall coins and somebody's lost thing | Recipes: patchwork rug, quilt coat, a line with your own washing | Clean sheets. It looks very pleased |
+| **Kite Weeks** (20 June to 4 July) | Paper kites over every roof, drifting slowly | **Each kite is a hook that moves.** Swing from one to the next, far out over the streets | Recipes: a kite for your roof in your flame's colour, a hat with a tail | A hundred kites, and it nearly takes off |
+| **Wrong Faces** (20 October to 3 November) | Everybody wears a paper mask. A Trundler comes as a Moth Lamp | Tap a mask with your thread and it comes off. The Mob is so embarrassed that it bows and leaves. **Masks change the face only:** size, moves, sounds and warnings stay true | Recipes: a paper mask of every Mob you have unmasked, a wall to hang them on | Masks of you and your friends |
+| **Warm Windows** (18 December to 1 January) | Empty houses in the dark have one lit window, and a small parcel on the sill | **Take one, leave one.** Any thing you own can be wrapped. A friend finds yours by its ribbon. Alone, the Residents answer | Recipes: wrapping paper, a window that glows from inside, a scarf long enough for two | Wrapping paper. It rustles, so you hear it coming |
+
+**Fair to a friend's things:** a parcel shows who wrapped it, and only a player you play with now, or a Resident, can open it. If nobody has after a day of the clock, it comes back to you.
+
+**Cost (guess):** small to medium each, once Lost Property exists. **First: Warm Windows,** because it needs no Mob and no movement. Dearest: Kite Weeks, because hooks that move must be in the same place on every PC.
 
 ## 6. What to build, and what to try
 

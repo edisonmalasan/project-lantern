@@ -70,6 +70,22 @@ Midnight strikes. The pumps are turning and the lamps are lit, so the city can b
 
 It is one ending, and it works alone: the Residents take hold of the thread with you.
 
+### The thank-you: the Last Lift Down
+
+**The credits are the way home.** Under the Great Clock waits the lift you came up in. The Keeper works the brake. Step in, and it sinks slowly past dark street lamps on both sides of the shaft. Rain taps on the roof.
+
+- **Each lamp is a name.** Touch it with your thread and it lights, and the wall shows who it is and one thing they did: *"Tested the Bell. Fell 61 times."* Hold on, and the lift waits while you read.
+- **Miss one, and it lights by itself** as you pass. Nobody goes without thanks.
+- **With friends** you share the lift, and everybody sees each lamp that anybody lights. The more of you hang about in it, the fewer lamps you miss.
+- **The last lamps are yours:** one for each player who fought here, with something they did in this World, such as *"Reed. Lit 214 lamps."* Below them hangs one lamp without a name. It reads *"And whoever you bring next."*
+- Then the doors open on wet streets and a sky.
+
+**It never holds anybody.** It takes about two minutes. Step off at any landing, go home by your lamp, or do not get in at all: the ending counts already, and the lift is there on every other day. A friend who joins later can ride it once the Keeper is beaten.
+
+**Also on the start screen:** "Thank you", the same names as a plain list, with the notices for the tools and code we use ([third parties](../third-party.md)). A list can be read by everybody, and the notices must be findable without beating the game.
+
+**Before it is built:** ask every person how they want to be named, or whether they do. Players' names in the last lamps are read from the World and are sent nowhere.
+
 ### How it is told
 
 1. **Nothing stops a player.** No scene takes control, and no text pauses the game.
@@ -235,7 +251,7 @@ Where each is found and what it makes is in [ores, crafting and home](crafting-a
 |---|---|---|
 | 1 | Scrap | Bits of everything |
 | 2 | Brass | Old machines, pressed into the rock |
-| 3 | Cold Iron | Never gets warm, from frozen ground |
+| 3 | Cold Iron | Never gets warm, from ground that no lamp ever reached |
 | 4 | **Blue Copper** | Long under black water |
 | 5 | **Singing Nickel** | Hums by itself. It lay closest to the clock, and still feels its pull |
 | 6 | **Thunder Tin** | Tight springs melted down. It cracks like thunder, because the held-back time in it wants out |
@@ -290,7 +306,11 @@ Clock figures, small and stiff, a little proud of their job. **Each one was inte
 | The Parade | Clockwork floats march down your road |
 | **Almost Midnight** | The big one: the wave begins to lean |
 
-Small ones that belong to one Biome: **Silt Rises**, **Night Shift**, Flood, Skipped Tick, Low Tide, **Big Bloom**, **Hard Frost**, Salt Storm, **Late Fees** (Locked Library), **Stars in Line**, Boil-Over.
+Small ones that belong to one Biome: **Cart Race** (Lamp Streets), **Silt Rises**, **Night Shift**, Flood, Skipped Tick, Low Tide, **Big Bloom**, **Hard Frost**, Salt Storm, **Late Fees** (Locked Library), **Stars in Line**, Boil-Over.
+
+**Events of the seasons:** **Big Airing** (spring), **Kite Weeks** (summer), **Wrong Faces** (autumn), **Warm Windows** (winter). What happens in each is in [the events sheet](events-and-places.md#events-of-the-seasons).
+
+**Peaceful celebrations:** Moving-in Supper, **Chairs Outside**, Well Done, Your Own. **Secret seeds:** Both Troubles, Raining Upwards, **Every Lost Thing**, **Everybody Home**. **Locked chests:** Banded chest, Hour chest.
 
 ### Difficulty
 
@@ -374,6 +394,16 @@ To see that the check works, I put in names I knew were taken (*Zenith*, *Lanter
 
 *Long Thread, One Wick, Loose Button, Squeaky Pup, Green Bronze, Clock Bench, Games Post*, the four pets, the three rides, *The Floor Is Brass*, *Tug of Light*, the plants and the dishes were found on none of the 20 wikis.
 
+**The third round: seeds, celebrations, chests and seasons**, by the same check:
+
+| Name | Taken by | Now |
+|---|---|---|
+| House Call | World of Warcraft; a game on Steam | **Everybody Home**, the friendly twin of Nobody Home |
+| Lost and Found | World of Warcraft, Borderlands; several games on Steam | **Every Lost Thing** |
+| Lamp Evening | Not taken, but close to Terraria's *Lantern Night*, which is also a peaceful evening of lanterns | **Chairs Outside** |
+
+*Both Troubles, Raining Upwards, Moving-in Supper, Banded chest, Hour chest, Everybody Home, Every Lost Thing, Chairs Outside, Big Airing, Kite Weeks, Wrong Faces, Warm Windows* and *Last Lift Down* were found nowhere. *Cart Race* and *Well Done* are everyday words: no wiki has a page for either.
+
 **Common words that others use too, and I keep:** Finders Keepers, Full House, Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
 **The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
@@ -439,6 +469,7 @@ For anybody who reads an old issue or note. Anything not here kept its name.
 | Materials | shear steel → **snipper iron** · tank plate → **riveted plate** · tank pearl → **water pearl** · wound spring → **tight spring** · raw brass → **white slag** · still dust → **Hush dust** · star metal → **hour metal** · spring steel, deep ore → **clock silver** · hand metal → **hour metal** · river tin → **blue copper** · dark copper → **singing nickel** · the Crumble's bell bronze → **green bronze** (Old Hush's bell bronze keeps its name) |
 | Things you make | Keen axe and hammer → **Snipper axe and hammer** · odd potion → **Wrong potion** |
 | First | Return to Sender → **Right Address** |
+| Secret seeds, celebrations | House Call → **Everybody Home** · Lost and Found → **Every Lost Thing** · Lamp Evening → **Chairs Outside** |
 | Attack of Nobody Home | Draught → **Gust** |
 | Boss | To Let → **Nobody Home** |
 | Summon | Relief Slip → **Go-Home Note** |

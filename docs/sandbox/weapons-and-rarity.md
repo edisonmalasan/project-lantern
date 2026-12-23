@@ -147,7 +147,7 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** friends' shots find the address too.
 - **Show a friend because** you walk away, throw over your shoulder, and hit.
 
-**16. Waiting Fireworks** · Chiming · stage 4 · the lantern festival event
+**16. Waiting Fireworks** · Chiming · stage 4 · the Parade
 - **See and feel:** a fat paper tube on your shoulder. White, green and blue fireworks, with a thud in your chest.
 - **Trick:** shells stop in the air and **wait**. Attack without aiming and all of them go off together.
 - **Thread or friend:** the burst throws you and your friends high without hurting you.
@@ -395,7 +395,7 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 |---|---|---|---|
 | Lamplighter | **Silt Diver drops it**, or silt pearls | Paper wings (Moth Lamp) | Snipper iron (Wick Snipper) |
 | Boiler Suit | Cogs (Stilt Wheel) | Lead pipe (Downpipe) | **Oiler drops them**, or oil |
-| Kitemaker | Living wood (Angry Gardener) | Paper wings (Moth Lamp) | **Tin Snapper drops them**, or riveted plate |
+| Kitemaker | Stamps (Lost Postman) | Paper wings (Moth Lamp) | **Tin Snapper drops them**, or riveted plate |
 | Glassblower | Hush glass (Hush Figure) or green bronze (Scaler, Hinge Hound), whichever your World has | Sea glass (found at the Wave's Foot) | Kite cloth (Kite Warden) |
 | Toymaker | Buttons (Button Thief) | **Humming Top drops it**, or tight springs | Cogs (Stilt Wheel) |
 | Two Halves | **Furnace Cook drops it**, or white slag | Pale springs (Latecomer) | Grease paint (Stand-in) |
@@ -530,6 +530,8 @@ For the first playable step: two friends dig, place and fight in a small World. 
 | 7 | **Low Note** (Spark) | The only weapon that is better **because** there are blocks | A line through the ground, dust on the other side | 26 damage, 1.2 a second, reaches 5 units |
 | 8 | **Grumpy Box** (Flock) | A trap, a joke and a way up | A placed thing that throws you. Pushing a player exists | 38 damage every 3 seconds; baton 10 |
 
+**Exact times, reach, online rules and tests for each: [the first nine weapons](first-weapons.md).**
+
 Weapons 1 to 4 and 6 are stage 1 strength, 5, 7 and 8 stage 2.
 
 The first step also has the Belfry. When Old Hush falls there, it lets you choose between two of these eight that you do not have. Its own Doorknocker is the ninth weapon to build.
@@ -651,7 +653,7 @@ A special shot changes **what a shot does**, never how hard it hits by itself.
 ### A steered shot, and hits that give something back
 
 - **Steered shot:** we have one that is ours, the *Long Way Round*. You draw the way first and the shot follows it. A shot you steer while it flies would leave you standing still, so that is **left out on purpose**.
-- **Hits that give Light** are the heart of our game already: every weapon does it, and Light heals. A weapon that gives back **health** directly is **left out on purpose**, because it would make that choice worthless. Who wants more takes the Tuning *Glowing*.
+- **Hits that give Light** are the heart of our game already: every weapon does it, and Light heals. Only a helper's own hits do not, or it would heal you while you stand still. A weapon that gives back **health** directly is **left out on purpose**, because it would make that choice worthless. Who wants more takes the Tuning *Glowing*.
 
 ### Beating many of one Mob
 
