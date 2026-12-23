@@ -343,13 +343,13 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 2**
 
 - *Forge 2:* **Lamplighter lamp cage** (10 brass bars, 20 silt pearls); **Lamplighter coat** (10 brass bars, 10 paper wings); **Lamplighter boots** (10 brass bars, 10 snipper iron).
-- *Workbench:* **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
+- *Workbench:* **Sewing Table** (10 timber, 4 snipper iron, 2 thread wax); **Stove** (12 bricks, 2 lead pipes, 2 brass bars); **Brewing Shelf** (6 glass, 4 lead pipes, 2 brass bars); **Chime shot** → 10 (1 glass, 1 brass bar); **Water shot** → 10 (1 lead pipe, 1 glass); **House furniture (each piece)** (1 house nail, 6 timber); **Tuning bell (cleans sick ground)** (4 Hush glass or green bronze, 4 brass bars); **Trapdoor** → 2 (1 stiff hinge, 4 timber); **Jar for a small animal** (2 glass); **Bucket** (3 brass bars); **Shell and sea glass lamp** (3 shells, 2 sea glass, 1 lamp oil); **Hour hand (time)** (2 brass bars, 1 glass); **Plumb line (depth)** (1 lead pipe, 1 thread wax).
 - *Sewing Table:* **Dye** → 2 (1 thread wax, 1 siltweed); **Rug, curtain or flag** (3 felt, 2 moth thread); **Dark green dye** → 2 (1 patina, 1 thread wax).
 
 **Stage 3**
 
 - *Forge 3:* **Boiler Suit lamp cage** (10 cold iron, 10 cogs); **Boiler Suit coat** (10 cold iron, 10 lead pipes); **Boiler Suit boots** (10 cold iron, 40 oil); **House of Candles** (20 candle wax, 8 cold iron, 3 gems).
-- *Workbench:* **Singing Tower** (1 music box, 6 cold iron, 10 lampcaps); **Clock Bench** (10 timber, 4 magnet iron, 4 cold iron); **Slick shot** → 10 (1 oil); **Frost shot** → 10 (1 Ice Block); **Wax shot** → 10 (2 candle wax); **Splinter shot** → 10 (3 glass); **Notice board** (4 stamps, 6 timber); **Great lamp** (3 keepsakes, 10 glass, 6 cold iron); **Rails** → 20 (10 rails, 5 timber); **Movers' furniture (each piece)** (1 Movers' paper, 6 timber); **Gem window** (2 gems, 6 glass); **Ribbon gauge (speed)** (2 cold iron, 2 paper wings); **Tally (how many you beat)** (2 cold iron, 4 buttons).
+- *Workbench:* **Singing Tower** (1 music box, 6 cold iron, 10 lampcaps); **Clock Bench** (10 timber, 4 magnet iron, 4 cold iron); **Slick shot** → 10 (1 oil); **Frost shot** → 10 (1 Ice Block); **Wax shot** → 10 (2 candle wax); **Splinter shot** → 10 (3 glass); **Notice board** (4 stamps, 6 timber); **Great lamp** (3 keepsakes, 10 glass, 6 cold iron); **Rails** → 20 (10 rails, 5 timber); **Movers' furniture (each piece)** (1 Movers' paper, 6 timber); **Games Post** (10 timber, 2 stamps, 2 paper wings); **Gem window** (2 gems, 6 glass); **Ribbon gauge (speed)** (2 cold iron, 2 paper wings); **Tally (how many you beat)** (2 cold iron, 4 buttons).
 - *Clock Bench:* **Soft Collar** (3 clapper leather, 4 cold iron); **Lever, pressure plate or shutter Block** → 2 (1 cog, 1 cold iron); **Brass pin (turns a wire)** → 4 (1 brass bar); **Ticker, spring plate or trip thread** (2 cogs, 1 spring, 1 cold iron); **Pin organ or steam valve** (4 lead pipes, 2 cogs); **Pump and pipes** (6 lead pipes, 4 cogs, 1 oil); **Cart** (4 wheel parts, 6 cold iron); **Hush trap (holds what steps on it for a moment)** (3 Hush dust, 2 cogs); **Weak floor (gives way under whoever stands on it, grows back)** → 4 (1 patina, 1 cog, 1 brass bar); **Drop magnet (pulls finds to you)** (12 magnet iron, 6 cold iron); **Unmaking basin** (4 undo water, 10 stone); **Oilskin** (10 oil, 6 felt, 4 cold iron); **Spring trap** (2 springs, 1 cog).
 - *Sewing Table:* **Outfit piece** (1 odd glove, 6 felt).
 - *The stall:* **Any Outfit piece at the stall** (5 claim tickets).
@@ -406,7 +406,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Seed | 1 | any ripe plant; Angry Gardener | Planter |
 | Silt | 1 | Sunk Streets | Glass |
 | Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 1 more |
-| Timber | 1 | beams and street trees | Workbench, Platform, Springbow and 17 more |
+| Timber | 1 | beams and street trees | Workbench, Platform, Springbow and 18 more |
 | Brass ore | 2 | Roofline and Under-streets | Brass bar |
 | Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 1 more |
 | Fishing bait | 2 | Salvage Crane; sold | Bite potion |
@@ -419,7 +419,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Lead pipe | 2 | Downpipe | Lamp post, Boiler Suit coat, Stove and 6 more |
 | Magnet iron | 2 | Salvage Crane | Drill, Clock Bench, Steady potion and 2 more |
 | Moth thread | 2 | Moth Loft | Taut potion, Rug, curtain or flag |
-| Paper wing | 2 | Moth Lamp | Paper lantern, Lamplighter coat, Kitemaker coat and 1 more |
+| Paper wing | 2 | Moth Lamp | Paper lantern, Lamplighter coat, Kitemaker coat and 2 more |
 | Patina | 2 | Scaler | Weak floor, Dark green dye |
 | Sea glass | 2 | Wave's Foot | Glassblower coat, Shell and sea glass lamp |
 | Shell | 2 | Wave's Foot | Miner's potion, Shell and sea glass lamp |
@@ -445,7 +445,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Saltwort | 3 | Salt Flats | Steady potion, Root pie |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
 | Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap |
-| Stamp | 3 | Lost Postman | Notice board |
+| Stamp | 3 | Lost Postman | Notice board, Games Post |
 | Undo water | 3 | Hanging Rain | Unmaking basin |
 | Wheel part | 3 | Wheelhouse | Drill, Cart |
 | Blue copper ore | 4 | Wheelhouse and Cisterns, hard ground | Blue copper |
@@ -518,7 +518,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 ## 8. For others
 
-- **Producer, to decide:** nothing falls out of the bag as coins when you fall alone; "some materials drop", as the design says, and boss pieces never.
+- **Producer, to decide:** a quarter of your materials falls in the bundle ([modes](modes-and-together.md), section 2). Boss pieces should stay out of it, as gear and Quest things do: a player who lost ten bell bronze could not grow the forge.
 - **Level Designer:**
   - Ores: blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (your "spring steel" and "deep ore" are both this one).
   - Bed springs in old beds and flat stones in dry stream beds, so that the first World has them without water.
