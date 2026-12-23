@@ -287,9 +287,7 @@ namespace Lantern.Tests
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             bell.GetComponent<Damageable>().TakeHit(30, null);
-            bell.Clapper.TakeHit(99, null);
-            yield return HostGuestRig.WaitUntil(
-                () => bellOnGuest.IsClapperBroken && bellOnGuest.Phase == BellPhase.Fighting, "the second phase");
+            yield return BreakClapper();
             Place(guest, new Vector2(9f, 0f));
             Place(host, new Vector2(-9f, 0f));
             yield return new WaitForSeconds(0.3f);

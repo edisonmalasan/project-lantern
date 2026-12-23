@@ -98,9 +98,7 @@ namespace Lantern.Tests
         public IEnumerator ADoubledHitOnTheOpenWeakPointGivesOneLight([Values] bool hostHits)
         {
             yield return Begin(hostHits);
-            bell.Clapper.TakeHit(99, null);
-            yield return HostGuestRig.WaitUntil(
-                () => bellOnGuest.IsClapperBroken && bellOnGuest.Phase == BellPhase.Fighting, "the second phase");
+            yield return BreakClapper();
             yield return StickInTheFloor();
             Assert.IsTrue(bell.HoldWeakPointOpen(4f, friendOnHost));
 
