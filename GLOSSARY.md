@@ -60,6 +60,10 @@ _Avoid_: Guttering, night
 A large lamp that players can travel to from any other one they have lit.
 _Avoid_: Pylon, teleporter, waypoint
 
+**Long Thread**:
+A thread thrown from a lit lamp that carries a player across the **World** to a friend who agrees.
+_Avoid_: Teleport, recall, warp
+
 **Base**:
 Any place in a **World** where the players have built rooms to live in. A World can have several.
 _Avoid_: Town, house
@@ -71,6 +75,18 @@ _Avoid_: Silk, rope, web
 **Ghost**:
 A fallen player who can still help the group and can be revived.
 _Avoid_: Spectator, dead player
+
+**Bundle**:
+The materials a fallen player leaves behind and can fetch again.
+_Avoid_: Corpse, grave, loot bag
+
+**One Wick**:
+A character with a single life: when nobody gets them up, their story ends.
+_Avoid_: Hardcore, permadeath
+
+**Steady Hand**:
+A switch a player sets for themselves alone, which halves what hits cost them.
+_Avoid_: Easy mode, assist mode
 
 **Lantern Spirit**:
 The kind of being every player character is: a small spirit that carries light.
@@ -131,6 +147,10 @@ _Avoid_: NPC, villager
 **Quest**:
 A task given by a **Resident** whose progress belongs to the **World** and whose reward goes to every player present.
 _Avoid_: Mission, job
+
+**First**:
+Something a player did for the first time, kept in their notebook with a small reward.
+_Avoid_: Achievement, trophy
 
 **Live Copy**:
 The one copy of a **World** that can currently be played and progressed, when the **Host** has shared it with chosen friends.

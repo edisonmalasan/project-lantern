@@ -38,11 +38,11 @@ Lit lamps let you travel between them. The Host holds the World and sends each G
 
 | Layer, top down (Small) | Deep | What it is |
 |---|---|---|
-| The Crest | 100 | Open sky and the standing wave's spray. You fall more slowly |
+| The High Spray | 100 | Open sky and the standing wave's spray. You fall more slowly |
 | The Roofline | 80 | The surface: streets, roofs, the clock in the distance |
 | Under-streets | 140 | Cellars, silt, the first caves |
-| The Undercroft | 180 | Great caverns, old works, the best swinging |
-| The Mainspring Deep | 100 | Heat, molten brass, the oldest machines |
+| The Deep Halls | 180 | Great caverns, old works, the best swinging |
+| The Low Fires | 100 | Heat, molten brass, the oldest machines |
 
 ## 3. Biomes
 
@@ -53,71 +53,71 @@ Danger runs from 0 (safe) to 4.
 | Biome, layer | You see | To movement or the Tether | Only here | Danger |
 |---|---|---|---|---|
 | **Lamp Streets**, Roofline (start) | Narrow houses, bent lamps | Nothing moves: learn the thread | Scrap, lamp oil | 0 to 1 |
-| **Silt Streets**, Under-streets | Sunk houses, weed | Silt slows and lowers your jump; Skim crosses it | Keepsakes, silt pearls | 2 |
-| **Wheelhouse**, Undercroft | Water wheels, pipes | Hooks ride on wheels you strike | Cogs, wheel parts for machines | 2 |
-| **Cisterns**, Undercroft | Vaulted tanks, black water | Deep water; Skim carries a dash over it | Tank pearls, the best fishing | 2 |
-| **Windward Roofs**, Crest and high Roofline | Steep roofs, vanes | Gusts; a held thread holds you | Vane feathers | 3 |
-| **Heartworks**, Undercroft, centre | Huge toothed wheels | Ledges step on each tick | Spring steel | 3 |
+| **Sunk Streets**, Under-streets | Sunk houses, weed | Silt slows and lowers your jump; Skim crosses it | Keepsakes, silt pearls | 2 |
+| **Wheelhouse**, Deep Halls | Water wheels, pipes | Hooks ride on wheels you strike | Cogs, wheel parts for machines, blue copper | 2 |
+| **Cisterns**, Deep Halls | Vaulted tanks, black water | Deep water; Skim carries a dash over it | Water pearls, blue copper, the best fishing | 2 |
+| **Windy Roofs**, High Spray and high Roofline | Steep roofs, vanes | Gusts; a held thread holds you | Vane feathers | 3 |
+| **Heartworks**, Deep Halls, centre | Huge toothed wheels | Ledges step on each tick | Clock silver | 3 |
 
 ### New biomes
 
 | Biome, layer | You see | To movement or the Tether | Only here | Danger |
 |---|---|---|---|---|
-| **Tide Flats**, both world edges | Wrecks, the wave's foot | Wet planks; a tide pool to fish | Shells, sea glass | 1 |
-| **Glasshouse Tangle**, Roofline and below | Burst glasshouses, huge roots | Vines you climb; thorns snag the thread | Seeds, living wood | 3 |
-| **Ice Stores**, Roofline and below, opposite the Glasshouse | Frosted warehouses | Ice: you slide and keep speed | Cold iron | 2 |
-| **Salt Pans**, Roofline | White flats, drying racks | Salt heaps fall when undercut | Salt crystal, buried carts | 2 |
-| **Sealed Archive**, one edge, down to the Deep | A tower of shelves, sunk | Walls cannot be dug until its boss falls; hooks are rungs | Plans for rare gear | 3 |
-| **The Orrery**, deep in the Glasshouse | A brass globe of rings | Rings turn and carry you | Star gears | 4 |
-| **Furnace Deep**, bottom | Forges, molten brass | Brass burns; heat updraughts lift you | Deep ore | 4 |
+| **Wave's Foot**, both world edges | Wrecks, the wave's foot | Wet planks; a tide pool to fish | Shells, sea glass | 1 |
+| **Wild Glasshouse**, Roofline and below | Burst glasshouses, huge roots | Vines you climb; thorns snag the thread | Seeds, living wood | 3 |
+| **Frost Yard**, Roofline and below, opposite the Glasshouse | Frosted warehouses | Ice: you slide and keep speed | Cold iron | 2 |
+| **Salt Flats**, Roofline | White flats, drying racks | Salt heaps fall when undercut | Salt crystal, buried carts | 2 |
+| **Locked Library**, one edge, down to the Deep | A tower of shelves, sunk | Walls cannot be dug until its boss falls; hooks are rungs | Plans for rare gear | 3 |
+| **The Star Machine**, deep in the Glasshouse | A brass globe of rings | Rings turn and carry you | Star gears | 4 |
+| **The Foundry**, bottom | Forges, molten brass | Brass burns; heat updraughts lift you | Cinderwort; clock silver too | 4 |
 
 ### Small biomes
 
 | Small biome | You see | To movement or the Tether | Only here | Danger |
 |---|---|---|---|---|
 | Lampcap Cellar | Glowing fungus | Caps bounce you | Lampcaps, which grow in farms | 1 |
-| Glass Grotto | Coloured crystal | A thread on crystal chimes and swings faster | Gems | 2 |
-| Moth Loft | Pale silk | Silk slows; the blade cuts it | Moth thread | 2 |
-| Chandlery | Vats of wax | Wax is sticky and breaks a fall | Candle wax | 1 |
+| Glass Cave | Coloured crystal | A thread on crystal chimes and swings faster | Gems | 2 |
+| Moth Loft | Pale moth thread | It slows you; the blade cuts it | Moth thread | 2 |
+| Candle Works | Vats of wax | Wax is sticky and breaks a fall | Candle wax | 1 |
 | Old Tramway | Rails in tunnels | A cart to ride; hook its cable | Carts, rails | 1 |
 | Sunk Ballroom | Marble, chandeliers | Chandeliers swing with you | Dance furniture, a wearable | 2 |
 | Bank Vault | Polished iron, mirror bright | Slick walls: no thread | Coins | 3 |
-| Pin Cellar | Floors of pins | Cross by thread | A charm, on the far side | 3 |
-| Snuffed Square | Dead lamps in rows | Your light is short | A rare wick | 3 |
-| Fallen Hand | A giant clock hand in a crater | Its length is a climbing beam | Hand metal for weapons | 3 |
-| Still Pocket | Drops hanging in the air | You jump higher and fall slowly | Still water, which unmakes a crafted thing | 1 |
-| Drifting Roofs (Crest) | Roofs held on spray | Long swings between them | Sky chest: a movement item | 2 |
+| Pin Cellar | Floors of pins | Cross by thread | An Accessory, on the far side | 3 |
+| Dark Square | Dead lamps in rows | Your light is short | A spare wick | 3 |
+| Fallen Clock Hand | A giant clock hand in a crater | Its length is a climbing beam | Hour metal for weapons | 3 |
+| Hanging Rain | Drops hanging in the air | You jump higher and fall slowly | Undo water, which unmakes a crafted thing | 1 |
+| Drifting Roofs (High Spray) | Roofs held on spray | Long swings between them | Sky chest: a movement item | 2 |
 | Lamplighter's Room | A small furnished cellar | None | A chest and a lamp | 0 |
 | Stopped Shrine | A clock figure holding a tool | None | That tool, if you wake the figure | 2 |
 | Great Pipe | A hollow pipe to walk inside | A long drop, hooks down its side | A chest at the bottom | 2 |
 
-## 4. Hush, Verdigris and Overwind
+## 4. Hush, Crumble and Hurry
 
-The evil is the order that stopped the city, leaking. **A new World gets one of two,** picked by you or by the seed: the Hush or the Verdigris.
+The evil is the order that stopped the city, leaking. **A new World gets one of two,** picked by you or by the seed: the Hush or the Crumble.
 
-| | **The Hush** | **The Overwind** (its opposite) |
+| | **The Hush** | **The Hurry** (its opposite) |
 |---|---|---|
 | Looks | Pale, colourless, dust hanging still | Bright, humming, springs uncoiling |
 | Does | Your jump and fall are slowed; still figures wake as you pass | Ground bounces you; everything moves a quarter faster |
-| Only here | Hush glass | Wound springs |
+| Only here | Hush glass | Tight springs |
 | Spreads into | Stone, soil, water | Stone, timber, brass |
 
-### The Verdigris, the other evil
+### The Crumble, the other evil
 
-Where the Hush holds everything still, **the Verdigris lets go of everything.** The city's metal is ageing all the lost time at once.
+Where the Hush holds everything still, **the Crumble lets go of everything.** The city's metal is ageing all the lost time at once.
 
-| | **The Verdigris** |
+| | **The Crumble** |
 |---|---|
 | Looks | Dark blue-green crust, wet shine, flakes falling; it creaks and pings. Green is Reed's colour too: the Art Director must keep them apart |
 | Rule | A Firm Block turned green **gives way** 1.5 seconds after you hang from or stand on it, with a crack you hear. It grows back after 8 seconds |
 | Danger | The fall, not the blow. Keep moving, or bring your own footing |
 | Spreads into | Stone, timber, brass. Not loose ground |
-| Only here | Bell bronze (makes tuning bells, as Hush glass does) and patina: a dye, and a trap floor you can build |
-| Mobs | 21 Scaler and 22 Hinge Hound ([Mobs](mobs.md#the-verdigris-pair)) |
+| Only here | Green bronze (makes tuning bells and the Glassblower lamp cage, as Hush glass does) and patina: a dye, and a trap floor you can build |
+| Mobs | 21 Scaler and 22 Hinge Hound ([Mobs](mobs.md#the-crumble-pair)) |
 
-It never gives way within 12 blocks of a lit lamp, never takes the frame of a boss place, and hooks and lamp posts you placed hold. The three ways of stopping it are the Hush's, below, and the Overwind pushes it back too.
+It never gives way within 12 blocks of a lit lamp, never takes the frame of a boss place, and hooks and lamp posts you placed hold. The three ways of stopping it are the Hush's, below, and the Hurry pushes it back too.
 
-The World starts with one patch of its evil. The Overwind appears after the great turning point (a mid-game boss), and the two push each other back where they meet.
+The World starts with one patch of its evil. The Hurry appears after the great turning point (a mid-game boss), and the two push each other back where they meet.
 
 **Friends stop it** three ways: a **lit lamp** keeps a circle of about 12 blocks clean; a **trench** 4 blocks wide or a brass wall blocks it; a **tuning bell**, carried and struck, cleans a patch. Two friends who strike two bells at once clean far more. **It spreads only while somebody is playing**, and never into a Base.
 
@@ -127,8 +127,8 @@ The World starts with one patch of its evil. The Overwind appears after the grea
 
 | Time | Length | What changes |
 |---|---|---|
-| **Lit** | about 15 minutes | Lamps bright, gentler creatures |
-| **Guttering** | about 9 minutes | Lamps dim, harsher creatures, rarer finds |
+| **The Bright** | about 15 minutes | Lamps bright, gentler Mobs |
+| **The Dim** | about 9 minutes | Lamps dim, harsher Mobs, rarer finds |
 
 The final ending lets midnight strike.
 
@@ -139,7 +139,7 @@ A painted disc on the Great Clock moves one notch each time the Keeper drags the
 | Face | What it favours |
 |---|---|
 | Lamp | A calm night |
-| Drop | More Spray, rare fish, the only time a Spring Tide comes |
+| Drop | More Spray, rare fish, the only time a High Tide comes |
 | Gear | Machines run faster, ore glints more |
 | Blank | Rare Mobs twice as often; the Night of Lost Things is likelier |
 
@@ -154,7 +154,7 @@ After the ending, a fifth face sometimes shows a true moon: the rarest night, wh
 | Spray | Water falls from the wave: pools fill, lampcaps grow |
 | Gale | Pushes you in the air, and lengthens a swing with the wind |
 | Soot fog | You see less; lamps matter |
-| Falling hour | Now and then a clock piece drops from the sky and leaves a Fallen Hand |
+| Falling Hour | Now and then a clock piece drops from the sky and leaves a Fallen Clock Hand |
 
 | Trap | Warning | Tether answer |
 |---|---|---|
@@ -172,16 +172,30 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 
 1. **Lay the ground line.** Gentle hills, never a step over 3 blocks, a flat stretch of 40 at the middle.
 2. **Band the layers**, with wavy borders.
-3. **Place biomes** left to right: Tide Flats at both edges, the Archive near one, Glasshouse and Ice Stores on opposite sides, Lamp Streets in the middle, Heartworks below them.
+3. **Place biomes** left to right: Wave's Foot at both edges, the Locked Library near one, Wild Glasshouse and Frost Yard on opposite sides, Lamp Streets in the middle, Heartworks below them.
 4. **Cut chambers for swinging**, not noise alone: 20 to 40 wide, 8 to 14 high, with a ceiling of firm stone. Inside: floors and ledges at most 3 apart upwards, gaps of 4 (jump), 8 (dash) or 16 with hooks (thread).
 5. **Join them** with tunnels at least 3 high and shafts with a ledge every 3 or a sound overhang every 5.
 6. **Roughen** walls with noise, never into the space steps 4 and 5 cleared.
 7. **Stamp handmade rooms:** boss places, ruins with treasure, Lamplighter's Rooms. Those that must stay whole get a shell that cannot be dug. Boss places are reserved before step 4, so no cave is cut in half.
-8. **Lay ores** by depth: deeper is better.
+8. **Lay ores** by depth: deeper is better. Where each one lies is below.
 9. **Fill water** as still pools. How they flow: [liquids](liquids.md).
 10. **Scatter finds** to the quota in section 8.
-11. **Set the start**, a lit lamp and the first Resident on the flat stretch.
+11. **Set the start** and a lit lamp on the flat stretch. **Bury the Residents who knock:** Crumb about 8 blocks under the start, not beside the lamp, and no two Residents within 80 blocks of each other.
 12. **Check** (below). A failed check repairs the spot; a failed repair makes that region again.
+
+### Where the ores are
+
+From [the crafting sheet](crafting-and-home.md), which says what each one makes.
+
+| Ore | Where |
+|---|---|
+| Brass | Firm ground of the Roofline and the Under-streets |
+| Cold iron | Hard ground of the Frost Yard |
+| Blue copper | Hard ground of the Wheelhouse and the Cisterns |
+| Singing nickel | Deep ground, at the bottom of the Deep Halls |
+| Clock silver | The hardest ground of the Heartworks and the Foundry |
+
+Scrap lies in heaps in the Lamp Streets. Thunder tin and dawn metal are not dug: they are melted from tight springs and star gears.
 
 ### The checks
 
@@ -217,7 +231,7 @@ The rule: **never a screen with nothing that glints.** An explorer passes about 
 | 1 minute | An ore vein, 6 to 15 blocks | 1 per 3000 |
 | 3 minutes | A chest | 1 per 10,000 (about 120 in a Small World) |
 | 5 minutes | A small biome or handmade room | 1 per 15,000 |
-| 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000; every World has at least 6 wicks |
+| 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000. **Spare wicks: two in a Small World,** one of them in the Dark Square |
 | 30 to 60 minutes | A boss place | By hand |
 
 Each player gets their own chest contents. What rarity a find has is the Game Designer's (#19).
@@ -242,9 +256,9 @@ Preparing the ground is part of the fun. Hiding in it must not win.
 |---|---|
 | Size | 400 × 120 blocks (45 seconds across) |
 | Layers | Roofline (top 50), Under-streets (bottom 70). **Unlit caves and cellars count as dark,** so dark-only Mobs live there |
-| Biomes | Lamp Streets, Silt Streets |
+| Biomes | Lamp Streets, Sunk Streets |
 | One of each find | Brass ore, pot, chest, spare flame, spare wick, Lampcap Cellar, Lamplighter's Room |
-| Also | A few old drain pipes in cellar walls, for the Downpipe |
+| Also | A few old drain pipes in cellar walls, for the Downpipe. Bed springs in old beds in empty houses, and flat stones in dry stream beds in the Sunk Streets |
 | Boss place | One Belfry with the Bell (built) |
 
 It leaves out spreading, time, weather, traps and water. Until there is water, the Silt Diver drops a second silt pearl instead of an air potion.
@@ -285,5 +299,5 @@ It is a sketch of what step 4 should cut: two chambers with ceilings to swing fr
 - **Game Designer (#19):** pick speeds, block hardness, what the thread holds.
 - **Lead Programmer:** block data, sending it to Guests, and whether 400 × 120 and then 2000 × 600 fit 8 GB.
 - **Art Director:** 1-unit blocks, and each biome's look. Ground you can hold must look different from loose ground.
-- **Writer:** every name here.
+- **Writer:** every name here, done on 2026-12-23 ([our words](words-and-story.md)).
 - **Level Designer next (#29):** the creatures.

@@ -1,6 +1,6 @@
 # Difficulty, falling, friends and collecting
 
-Ticket [#35](https://github.com/edisonmalasan/project-lantern/issues/35), map #17. Written 2026-12-23 by the Game Director. On paper: **nothing here is built or tried unless it says so, and every new number is a guess.** Names of modes, places and Mobs follow [our words](words-and-story.md); new ones here are working names. It builds on [the design](../design.md), [weapons and numbers](weapons-and-rarity.md), [the bosses](bosses-and-their-weapons.md) and [screens and controls](screens-and-controls.md).
+Ticket [#35](https://github.com/edisonmalasan/project-lantern/issues/35), map #17. Written 2026-12-23 by the Game Director. On paper: **nothing here is built or tried unless it says so, and every new number is a guess.** Names of modes, places and Mobs follow [our words](words-and-story.md); new ones here have been checked. It builds on [the design](../design.md), [weapons and numbers](weapons-and-rarity.md), [the bosses](bosses-and-their-weapons.md) and [screens and controls](screens-and-controls.md).
 
 **The short version**
 
@@ -146,14 +146,14 @@ Only outside boss fights, and only if nobody got you up:
 | Tool | How it works |
 |---|---|
 | **Arrow** | At the screen's edge: a friend's lamp, name and distance. It droops when they are low on health, and shows an ember when they are a Ghost |
-| **Ping** | Point and press **G** or the left stick. A ring and a soft chime for 10 seconds, for everybody. It says what you point at: "Here", a Mob's name, "A chest", "My bundle". Hold for four words: *Come, Wait, Help, Look.* Three in 5 seconds at most |
+| **Ping** | Point and press **G**. On a controller, **point with the right stick and press the left stick**, so nobody pings by accident while running. A ring and a soft chime for 10 seconds, for everybody. It says what you point at: "Here", a Mob's name, "A chest", "My bundle". Hold for four words: *Come, Wait, Help, Look.* Three in 5 seconds at most |
 | **Map** | What anybody lit while you played together, everybody's place, lamps, bundles and pins. A pin stays until its owner takes it away |
 | **Few words** | Enter opens a line to type. Later, eight gestures: wave, bow, sit, laugh, shrug, clap, point, hug |
 | **Handing over** | Throw something while you hold a friend on your thread, and it runs down into their bag |
 
 ### The Long Thread
 
-**Stand at any lit lamp, choose a friend on the map, and throw.** They see "Wick wants to come" and press Tether, or have "always yes" switched on. A thread runs off into the dark, and you fly along it to them.
+**Stand at any lit lamp, choose a friend on the map, and throw.** They see "Wick wants to come" and **hold G (or the left stick)**, where the first word now reads "Yes", or have "always yes" switched on. A thread runs off into the dark, and you fly along it to them.
 
 - **Free from any lit lamp,** once a minute. From anywhere else it costs a *Spool*: 1 thread wax and 1 lamp oil.
 - Not while a boss is awake on either side, nor within 5 seconds of a hit on either of you. A Spool is not a way out of a fight.
@@ -238,7 +238,7 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 | **Somebody Lives Here** | Calm Nobody Home with a chair | A door plate with your name |
 | **Got You** | Catch a friend who had fallen more than 20 Blocks | The *hug*, for both |
 | **After You** | Fall in the same second as a friend | The *slow clap*, for both |
-| **Return to Sender** | Bring the Lost Postman's letter to its door | A letter box. Now and then there is something in it |
+| **Right Address** | Bring the Lost Postman's letter to its door | A letter box. Now and then there is something in it |
 | **It Has My Street Lamp** | Beat Overdue after your own weapon hit you | A library stamp for your forehead |
 | **No Floor Today** | Cross three chambers without touching the ground | Shoes that leave tiny footprints on ceilings |
 | **Full House** | Four friends asleep in one Base | A blanket big enough for four |
@@ -280,9 +280,9 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 ## For others
 
 - **Lead Programmer (#21):** the last lamp, the bundle in the character's file, saving a boss's place at the start of a fight, four players in four places, who decides a hit in a duel.
-- **UI/UX:** G and the left stick for pings; half flames; a pet's slot; a button for riding; the words on each mode.
+- **UI/UX:** half flames; a pet's slot; a button for riding; the words on each mode.
 - **Game Designer:** the second rule of each boss's Accessory, and which two attacks each boss joins.
 - **Level Designer:** a lamp at each boss's door. For Lost Property and Nobody Home, the nearest lit lamp does its job.
-- **Writer:** names of Firsts, pets and games, and one line for each Mob and each way to fall.
+- **Writer:** the names are done ([our words](words-and-story.md)). Still to write: one line for each Mob and each way to fall.
 
-**Is it ours?** Modes, duels, pets and achievements belong to many games, and learning items to copy them is a rule Terraria has too. The Long Thread, the door lamp, the bundle that comes home, the Ghost you can steal and the three games come from our lamps and thread. Names were compared from memory only.
+**Is it ours?** Modes, duels, pets and achievements belong to many games, and learning items to copy them is a rule Terraria has too. The Long Thread, the door lamp, the bundle that comes home, the Ghost you can steal and the three games come from our lamps and thread. Names were checked by the Writer on 2026-12-23.

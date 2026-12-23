@@ -1,6 +1,6 @@
 # Our words and our story
 
-Ticket [#23](https://github.com/edisonmalasan/project-lantern/issues/23), map #17. Written 2026-12-23 by the Writer. It replaces the older story draft, which was written for a handmade city. Numbers and rules belong to the other sheets. **For the names in them, this page wins**; section 5 lists every change.
+Ticket [#23](https://github.com/edisonmalasan/project-lantern/issues/23), map #17. Written 2026-12-23 by the Writer. It replaces the older story draft, which was written for a handmade city. Numbers and rules belong to the other sheets. **For the names in them, this page wins.** All sheets have used these names since 2026-12-23; section 5 keeps the old ones, for old issues and the research.
 
 **How names were chosen:** one plain word if there is one. A name says what a thing looks like or does. A working name stays unless it was taken, hard to guess, or already meant something else here.
 
@@ -205,9 +205,31 @@ It is one ending, and it works alone: the Residents take hold of the thread with
 | **Glowing** | Bright | **Jingling** | Lucky |
 | Airy | Airy | **Friendly** | Loyal |
 
+Those twelve are for weapons. Accessories and picks have their own four each:
+
+| On an Accessory | It was | On a pick | It was |
+|---|---|---|---|
+| Sturdy | Sturdy | **Snappy** | Brisk |
+| **Striding** | Swift | Long | Long |
+| **Biting** | Keen | **Muffled** | Quiet |
+| **Beaming** | Glowing | **Generous** | Lucky |
+
+**One word, one meaning:** *Snappy*, *Long* and *Biting* do the same kind of thing wherever they stand. *Quiet* is a Rarity, so a pick is Muffled. *Glowing* gives Light, so wider light is Beaming.
+
+### Lasting effects and special shots
+
+| Effect | Meaning | Effect | Meaning |
+|---|---|---|---|
+| Wet | Dripping | Stuck | Held in wax |
+| Cold | Slow, and frozen if wet too | Slipping | On oil |
+| Burning | On fire | **Faint** | Your own light is small. It was *Dim*, which is our night |
+| Open | The next hit counts more | | |
+
+**Special shots:** Rope, Chime, Water, Slick, Frost, Wax, Splinter and **Crackle**, which jumps between wet things. It was *Spark*, which is a Class. On screen always with the word: "Crackle shot".
+
 ### Metals, in order
 
-Names for the Game Designer's ticket #32, which decides where each is found and what it makes.
+Where each is found and what it makes is in [ores, crafting and home](crafting-and-home.md).
 
 | Stage | Metal | Meaning |
 |---|---|---|
@@ -215,26 +237,31 @@ Names for the Game Designer's ticket #32, which decides where each is found and 
 | 2 | Brass | Old machines, pressed into the rock |
 | 3 | Cold Iron | Never gets warm, from frozen ground |
 | 4 | **Blue Copper** | Long under black water |
-| 5 | **Singing Nickel** | Hums since the water dropped |
-| 6 | **Thunder Tin** | Lightning has been in it |
-| 7 | **Clock Silver** | Wheels of the great clock |
-| 8 | **Dawn Metal** | Pale and warm. Nobody knows why yet |
+| 5 | **Singing Nickel** | Hums by itself. It lay closest to the clock, and still feels its pull |
+| 6 | **Thunder Tin** | Tight springs melted down. It cracks like thunder, because the held-back time in it wants out |
+| 7 | **Clock Silver** | From the clock's own wheels |
+| 8 | **Dawn Metal** | Star gears melted down. Pale and warm, like a morning nobody has seen yet |
+
+Two boss metals sound alike, and that is fine once you know: **bell bronze** comes only from Old Hush. **Green bronze** is what the Crumble leaves of old metal, from the Scaler and the Hinge Hound.
 
 ### Crafting stations
 
-Also for #32. Plain words, because everybody has to find them in a list.
+Six, in plain words, because everybody has to find them in a list.
 
-| Name | For | Name | For |
-|---|---|---|---|
-| Workbench | First tools, furniture | **Glass Oven** | Glass, lamps, jars |
-| **Smelter** | Metal | **Clock Bench** | Accessories, machines |
-| Forge | Weapons, Armour, upgrades | **Brewing Shelf** | Potions |
-| **Sewing Table** | Coats, Outfits, dyes | **Tuning Stand** | Tuning bells |
-| **Stove** | Food | **Dawn Forge** | The last stage |
+| Name | For |
+|---|---|
+| Workbench | Things of timber and Scrap, special shots, furniture |
+| Forge | Metal, glass, picks, Armour, upgrades. One forge that grows from step 2 to step 8. **Dawn Forge** is the name of the last step |
+| **Sewing Table** | Outfits, dyes, rugs and flags |
+| **Stove** | Food |
+| **Brewing Shelf** | Potions |
+| **Clock Bench** | Machines, Accessories, joining two Accessories |
+
+My Smelter, Glass Oven and Tuning Stand are gone: the forge does their work.
 
 ### Residents, ten to start
 
-Clock figures, small and stiff, a little proud of their job. **Each one was interrupted, and their Quest finishes it.** I recommend Crumb, Peg and Dot for the smallest version. When each arrives and what things cost is #32's.
+Clock figures, small and stiff, a little proud of their job. **Each one was interrupted, and their Quest finishes it.** I recommend Crumb, Peg and Dot for the smallest version. When each arrives and what things cost is in [ores, crafting and home](crafting-and-home.md).
 
 | Name | Was, and is | Does for you | Was in the middle of | A line |
 |---|---|---|---|---|
@@ -267,7 +294,25 @@ Small ones that belong to one Biome: **Silt Rises**, **Night Shift**, Flood, Ski
 
 ### Difficulty
 
-**Free Build · Gentle · Normal · Hard · Very Hard.** Plain on purpose. This is the one choice nobody should have to guess, and it is made before the game has taught any of our words. For the Game Director's #35.
+**Free Build · Gentle · Normal · Hard · Very Hard.** Plain on purpose. This is the one choice nobody should have to guess, and it is made before the game has taught any of our words. What each changes is in [modes and friends](modes-and-together.md).
+
+### Friends, falling and collecting
+
+| Word | Meaning |
+|---|---|
+| **Long Thread** | You throw it from a lit lamp and fly along it to a friend |
+| **Spool** | A crafted roll of thread: one Long Thread from anywhere |
+| **Steady Hand** | A player's own switch: hits cost them half |
+| **One Wick** | A character with one life |
+| Bundle | The materials you drop when you fall |
+| **Games Post** | The post where you start a duel or a little game |
+| **First** | A thing done for the first time. Our word for an achievement |
+| **Odd Glove, Small Seven, Paper Moth, Dust Cat** | The first pets. **Squeaky Pup** is the Hinge Hound's |
+| **Folding Wheel, Bath on Feet, Newspaper Heron** | Things and creatures to ride |
+| **The Floor Is Brass, Finders Keepers, Tug of Light** | The three little games |
+| Somebody Lives Here, Got You, After You, **Right Address**, It Has My Street Lamp, No Floor Today, Full House | The named Firsts |
+
+**Buttons that hide you:** the *Stopped Button* works while you stand still, the *Loose Button* while you fall. One belongs to the Hush, the other to the Crumble.
 
 ### Coins, bag and buttons
 
@@ -283,7 +328,7 @@ Small ones that belong to one Biome: **Silt Rises**, **Night Shift**, Flood, Ski
 | **The Light button** | Heals, gives to a friend, casts a Big Spark |
 | **Upgrade** | Lift a weapon or Armour to a new stage (was "raise", which also sounds like reviving a Ghost) |
 | **Helper key** | Each lets you have one more helper (was "key", which also opens doors) |
-| **Special shot** | A crafted extra for Shot: rope shot, chime shot, water shot (was "load") |
+| **Special shot** | A crafted extra for Shot, such as a Rope shot (was "load") |
 | Spare flame · spare wick | More health for good · room for more Light |
 | **Undo water** | Turns a crafted thing back into its parts (was "still water") |
 | Great lamp | A big lamp you travel between |
@@ -317,9 +362,20 @@ To see that the check works, I put in names I knew were taken (*Zenith*, *Lanter
 | Boilermaker, my own first idea for a set | Borderlands | Boiler Suit |
 | Second Thoughts | World of Warcraft | **One Second Late**, which also says what it does |
 
-**Common words that others use too, and I keep:** Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
+**The second round, for the names in the crafting and the modes sheets**, went through the same check (77 names):
 
-**The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Art Director and the Level Designer should agree.
+| Name | Taken by | Now |
+|---|---|---|
+| Return to Sender | Minecraft: an achievement, just as ours was. Also World of Warcraft, and games on Steam | **Right Address** |
+| Keen axe and hammer | *Keen* is a modifier in Terraria; Keen Axe is in World of Warcraft | **Snipper axe and hammer** |
+| Odd potion | Zelda | **Wrong potion** |
+| Swift, Keen, Quiet, Lucky (Tunings) | Modifiers in Terraria, or already a word of ours | Changed, see above |
+
+*Long Thread, One Wick, Loose Button, Squeaky Pup, Green Bronze, Clock Bench, Games Post*, the four pets, the three rides, *The Floor Is Brass*, *Tug of Light*, the plants and the dishes were found on none of the 20 wikis.
+
+**Common words that others use too, and I keep:** Finders Keepers, Full House, Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
+
+**The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
 
 ### All 58 weapons
 
@@ -358,7 +414,7 @@ They stay, except **To Let**, now **Nobody Home**. "To let" is mostly British, a
 
 ## 5. Old name to new name
 
-For everybody's own sheet. Anything not here keeps its name.
+For anybody who reads an old issue or note. Anything not here kept its name.
 
 | Kind | Old → new |
 |---|---|
@@ -370,13 +426,19 @@ For everybody's own sheet. Anything not here keeps its name.
 | Classes | Forge → **Steel** · Flight → **Shot** · Flame → **Spark** · big cast → **Big Spark** |
 | Rarities | Still → **Quiet** · Thirteenth → **Past Midnight** |
 | Tunings | Modifier → **Tuning** · reforging → **tuning** · Brisk → **Snappy** · Heavy → **Shoving** · Sharp → **Biting** · Bright → **Glowing** · Patient → **Waiting** · Kind → **Giving** · Lucky → **Jingling** · Loyal → **Friendly** |
+| Tunings of Accessories | Swift → **Striding** · Keen → **Biting** · Glowing → **Beaming** |
+| Tunings of picks | Brisk → **Snappy** · Quiet → **Muffled** · Lucky → **Generous** |
+| Effects, special shots | Dim → **Faint** · Spark → **Crackle** |
 | Weapons, 1 to 40 | Lamppost → **Street Lamp** · Undertow → **Big Slosh** · Storm Vane → **Storm Rooster** · Second Thoughts → **One Second Late** · The Last Minute → **Twelve at Once** · Ninth Skip → **Nine Skips** · Washday → **Washing Line** · Festival Mortar → **Waiting Fireworks** · Pump Main → **Thirsty Hose** · Wind Back → **Backwards Key** · Rude Box → **Grumpy Box** · Stacked Choir → **Singing Tower** · Ground Minnows → **Floor Fish** · Small Works Crew → **Tiny Builders** · The Understudy → **Your Double** |
 | Weapons, 41 to 58 | Drop-Ins → **Sleepy Bells** · Turnstile → **One-Way Gate** · Draught → **Wind Road** |
 | Mobs | Shade Bearer → **Moth Lamp** · Cog Strider → **Stilt Wheel** · Tank Snapper → **Tin Snapper** · Grafter → **Angry Gardener** · Overwound Dancer → **Humming Top** · Brass Stoker → **Furnace Cook** |
 | Other Mobs | Shrine Keeper → **Shrine Guard** (there is one Keeper) · Tram Ghosts → **Tram Riders** (a Ghost is a player) · Drowned crews → **Stranded crews** (nobody drowned) · "Winding" versions → **"Great"** versions |
 | Armour | Boilerplate → **Boiler Suit** · Keywinder → **Toymaker** |
 | Accessories | Quiet Button → **Stopped Button** · Winding Crank → **Folding Wheel** · Left-Luggage Ticket → **Luggage Ticket** |
-| Materials | shear steel → **snipper iron** · tank plate → **riveted plate** · tank pearl → **water pearl** · wound spring → **tight spring** · raw brass → **white slag** · still dust → **Hush dust** · star metal → **hour metal** · spring steel → **Clock Silver** |
+| Materials | shear steel → **snipper iron** · tank plate → **riveted plate** · tank pearl → **water pearl** · wound spring → **tight spring** · raw brass → **white slag** · still dust → **Hush dust** · star metal → **hour metal** · spring steel, deep ore → **clock silver** · hand metal → **hour metal** · river tin → **blue copper** · dark copper → **singing nickel** · the Crumble's bell bronze → **green bronze** (Old Hush's bell bronze keeps its name) |
+| Things you make | Keen axe and hammer → **Snipper axe and hammer** · odd potion → **Wrong potion** |
+| First | Return to Sender → **Right Address** |
+| Attack of Nobody Home | Draught → **Gust** |
 | Boss | To Let → **Nobody Home** |
 | Summon | Relief Slip → **Go-Home Note** |
 | World Events | The Bailiffs → **The Movers** · A Falling Hour → **Falling Hour** · Spring Tide → **High Tide** · Rehearsal for Midnight → **Almost Midnight** |
