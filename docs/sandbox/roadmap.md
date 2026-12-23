@@ -20,12 +20,32 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 | **2 A home** | Somebody moves in with you, and the first strange night comes | A fresh, larger World (800 × 240) with Bright and Dim | Nobody Home, Lost Property | A Resident lives in a room you built |
 | **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, Glass Cave, Sunk Ballroom, the Hush | Neverback | Four friends can each go their own way |
 | **4 Black water** | Water that flows, and everything the smallest version promises | Cisterns | The Little Minute | Gate 3: **the smallest version that deserves the name** |
-| **5 Our city** | Machines, carts, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | No boss: The Movers and The Parade | People show each other what they built |
-| **6 The Turning Point** | The first half of the story ends and the World changes for good | Frost Yard, Wave's Foot, Salt Flats, Locked Library, the Crumble, then the Hurry | Overdue, Long Patience | The water drops |
-| **7 High wind** | The second half: harder, faster, stranger | Windy Roofs, Wild Glasshouse, Drifting Roofs | Tall Goodnight, Brass Contrary | – |
-| **8 Midnight** | The deepest places, the best weapons and the ending | Heartworks, Foundry, Star Machine, the Great Clock | The Two Who Went Up, The Keeper | The ending, then harder bosses and special seeds |
+| **5 Our city** | Machines, carts, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | The Big Drip, Hold Still. Also The Movers and The Parade | People show each other what they built |
+| **6 The Turning Point** | The first half of the story ends and the World changes for good | Frost Yard, Wave's Foot, Salt Flats, Locked Library, the Crumble, then the Hurry | Overdue, Special Delivery, Going Down, Long Patience | The water drops |
+| **7a High wind** | The second half: harder, faster, stranger | Windy Roofs, Drifting Roofs, the three Works | Once Around, Brass Contrary, Cross Stitch, Stop Press, Wrong Number | The next metal, Forge 7 |
+| **7b The Glasshouse** | Something grows towards your lamp | Wild Glasshouse | Late Bloomer, The One That Got Away, Tall Goodnight | Spreading slows down for good |
+| **8a Midnight** | The deepest places, the best weapons and the ending | Heartworks, Foundry, Star Machine, the four towers, the Great Clock | The Two Who Went Up, All About Me, House Rules, The Keeper | The ending |
+| **8b After midnight** | Everything for those who stay | Mirror ballroom | Shall We?, All Hands, harder versions of every boss | Special seeds, secret seeds, the great nights |
 
 **Early Access is possible after step 4, not before.** Whether, when and at what price stays with the user.
+
+## What was added on 2026-12-24
+
+The user wants every feature of the [Terraria list](../research/terraria-features.md) ([decisions 30 and 33](../decisions.md)). **Where a sheet says 7 or 8, its own table says which half.** Each new sheet names the step of every single thing; this is the overview.
+
+| Step | From [the living World](living-world.md) | From [machines and building](machines-and-building.md) | From [more bosses and Events](more-bosses-and-events.md) |
+|---|---|---|---|
+| 1 | Counting Blocks for the Biome; marks for sick, off and placed | Half Blocks in the saved format | A boss may ask how much anybody moved |
+| 2 | – | Brush, roller, scraper | – |
+| 3 | The wind as a number, Spray, five traps, spreading before the Turning Point, the two halves of a World | – | The bar for Events |
+| 4 | – | – | – |
+| 5 | Towns, places of remembrance, six more traps | Threads, levers, pumps, lamps, coatings, decorating, the fishing number, small animals | Drip Night, The Long Dim, The Wrong Drum, One Lamp Too Many, Opening Night (A Comedy) |
+| 6 | The great stripe, storms, falling lights, chalk and bellows | Fishing in wax | All Aboard |
+| 7a, 7b | The push of a gale | Any Block switched, gates, statues, sliding slopes, golf, kites, music boxes, long lamps | A Tragedy, Visiting Day |
+| 8a | The last traps, the Wind organ | Fishing in molten brass | The Quarters, The Inspection |
+| 8b | 9 special and 38 secret seeds | – | The Fair, Last Shopping Night, The Grand Opera, Snowed Under |
+
+**If something must wait, 8b waits first:** nothing on the way to the ending depends on it.
 
 ## Where each feature begins
 

@@ -247,13 +247,18 @@ def named_in_sheets(sheets):
     """Every boss and World Event that the sheets describe, and all the text about them."""
     bosses = (sheets / "bosses-and-their-weapons.md").read_text(encoding="utf-8")
     events = (sheets / "events-and-places.md").read_text(encoding="utf-8")
+    more = (sheets / "more-bosses-and-events.md").read_text(encoding="utf-8")
     line = bosses.partition("## 1. The line")[2].partition("\n### ")[0].partition("\n## ")[0]
     part = events.partition("## 1. World Events")[2].partition("\n## ")[0]
     names = re.findall(r"^\| \d[^|]*\| \*\*([^*]+)\*\*", line, re.MULTILINE)
     names += re.findall(r"^### (The Night [^·\n]+)", part, re.MULTILINE)
     names += re.findall(r"^\| \*\*([^*]+)\*\*[^|]*\|", part.partition("### The other five")[2].partition("\n### ")[0], re.MULTILINE)
     names += re.findall(r"^\*\*The big one[^:*]*: ([^*]+)\*\*", part, re.MULTILINE)
-    return names, (bosses + events).lower()
+    new_bosses = more.partition("## 2. The new bosses")[2].partition("\n## ")[0]
+    names += re.findall(r"^### ([^·\n]+?) · ", new_bosses, re.MULTILINE)
+    new_events = more.partition("## 3. The missing World Events")[2].partition("\n## ")[0]
+    names += re.findall(r"^### (.+)", new_events, re.MULTILINE)
+    return names, (bosses + events + more).lower()
 
 
 def sheet_problems(data, sheets=SHEETS):
@@ -266,9 +271,10 @@ def sheet_problems(data, sheets=SHEETS):
     found += [f"not in the boss or events sheet: {name}, which wakes {wake['what']}" for wake in data["wakes"]
               for when in ("first", "again") for name in handed_over(wake, when) if name.lower() not in text]
     home = " ".join(re.sub(r"[^a-z0-9 ]", "", line.lower().replace("’", "'"))
-                    for line in (sheets / "crafting-and-home.md").read_text(encoding="utf-8").splitlines())
+                    for sheet in ("crafting-and-home.md", "more-bosses-and-events.md")
+                    for line in (sheets / sheet).read_text(encoding="utf-8").splitlines())
     names = [*data["materials"], *(recipe["make"] for recipe in data["recipes"])]
-    found += [f"not in crafting-and-home.md: {name}" for name in names if plain(name) not in home]
+    found += [f"not in crafting-and-home.md or more-bosses-and-events.md: {name}" for name in names if plain(name) not in home]
     known = {plain(name) for name in names} | {plain(name) for name in data["other_drops"]}
     mobs = (sheets / "mobs.md").read_text(encoding="utf-8").partition("## 5. Drops")[2]
     rows = re.findall(r"^\| (\d+) \|[^|]+\|([^|]+)\|([^|]+)\|", mobs, re.MULTILINE)

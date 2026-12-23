@@ -22,8 +22,8 @@ Written 2026-12-23 by the Game Designer for ticket #32 (map #17). Paper only: no
 | 4 Black water | Blue copper | Hard ground of the Wheelhouse and Cisterns | 3 | Forge 4 | 10 ratchet steel, 10 cold iron bars |
 | 5 The turn | Singing nickel | Deep ground, bottom of the Deep Halls | 5 (The Little Minute) | Forge 5 | 10 minute scale, 10 blue copper bars |
 | 6 High wind | Thunder tin | Tight springs from the Hurry and from Humming Tops | any | Forge 6 | 10 gate iron, 10 singing nickel bars |
-| 7 The Heartworks | Clock silver | Hardest ground of the Heartworks and the Foundry | 7 (Brass Contrary) | Forge 7 | 10 vane brass, 10 thunder tin bars |
-| 8 Midnight | Dawn metal | Star gears from the Star Machine | any | Forge 8 | 10 frayed thread, 10 clock silver bars |
+| 7 The Heartworks | Clock silver | Hardest ground of the Heartworks and the Foundry | 7 (Brass Contrary) | Forge 7 | 10 vane brass, 10 thunder tin bars, 1 pattern card, 1 type metal, 1 talking wire |
+| 8 Midnight | Dawn metal | Star gears from the Star Machine, whose door needs Late Bloomer's ring key | any | Forge 8 | 10 frayed thread, 10 clock silver bars |
 
 - **Why a boss locks a metal:** the forge step needs 10 pieces of the last main boss. **Once for each forge, not for each player.** A height, a wall or luck never locks anything.
 - **A first win gives each player 25 pieces.** That is enough alone for the forge step (10), the pick (12) and three upgrades. Later wins give 8.

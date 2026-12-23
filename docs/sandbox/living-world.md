@@ -122,7 +122,7 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 |---|---|
 | Before the Turning Point | 1 in 40 |
 | After it | 1 in 10 |
-| After Brass Contrary is beaten | 1 in 20 (**halved**) |
+| After [Late Bloomer](more-bosses-and-events.md) is beaten | 1 in 20 (**halved**) |
 | Nobody playing | none |
 
 **A placed Block is never turned,** wherever it stands, and the Crumble never makes one give way. Every Spot carries the mark "placed by a player".

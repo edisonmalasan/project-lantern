@@ -577,7 +577,7 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 - **When all four have sounded,** there is silence, everywhere, for ten seconds. Then the hand of the Great Clock moves for the first time, by one minute. **Now it can be held:** [The Keeper](bosses-and-their-weapons.md).
 - **Alone:** 100 for one; each friend adds 25. No tower asks for two at once.
 - **Afterwards** they can be called again by leaving a lamp on the clock's step for a night: more quarters, and The Keeper again.
-- **Almost Midnight** stays, and comes after The Keeper: it is the day on which everybody holds what he can no longer hold alone.
+- **Almost Midnight** stays, and can come from now on until The Keeper is beaten: the hand has moved, so the wave leans for the first time. It is optional. (Producer: not after The Keeper, because then the wave has come down as rain and he no longer drags the hand back.)
 
 ### Snowed Under
 
@@ -644,7 +644,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | 8 | **House Rules** | All About Me, The Two Who Went Up | Night Desk, The Quarters | 8 |
 | 8 | **The Quarters** | House Rules | The hand can be held | 8 |
 | 8 | **The Keeper** | The Quarters | The ending, harder bosses | 8 |
-| 8 | Almost Midnight | The Keeper | A banner, the best odds | 8 |
+| 8 | Almost Midnight | The Quarters | A banner, the best odds | 8 |
 | hidden | All Hands | the seed Midnight Sharp | Its own last page | 8 |
 
 **In one line, the way to the ending:** Old Hush → Neverback and The Little Minute → Long Patience → Brass Contrary and the three Works → Late Bloomer and The Two Who Went Up → All About Me → House Rules → The Quarters → The Keeper.
@@ -684,10 +684,10 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | All Hands | The Great Clock | 30 × 18, better 40 × 24 | Only in its seed |
 | The Quarters | Four towers | 60 × 40 each | Reserved with the World, seen as mist before |
 
-**Changes these make in other sheets.** I have not touched them; the Producer decides:
+**Changes these make in other sheets.** Decided and made on 2026-12-24 ([decision 36](../decisions.md)):
 
 1. [living-world.md](living-world.md), section 3: creeping is halved after **Late Bloomer**, no longer after Brass Contrary.
-2. [events-and-places.md](events-and-places.md): **Almost Midnight** after The Keeper, no longer after The Two Who Went Up.
+2. [events-and-places.md](events-and-places.md): **Almost Midnight** after The Quarters, no longer after The Two Who Went Up.
 3. [bosses-and-their-weapons.md](bosses-and-their-weapons.md): **The Keeper** can be fought once The Quarters have sounded. The lift alone is no longer enough. Tall Goodnight's row says stage 6 without a lock; it needs the Turning Point.
 4. [crafting-and-home.md](crafting-and-home.md): **Forge 7** also asks for 1 pattern card, 1 type metal and 1 talking wire. The Star Machine needs the ring key, so **star gears** come after Late Bloomer.
 5. [roadmap.md](roadmap.md): steps 7 and 8 each in two halves.

@@ -88,7 +88,8 @@ BREAKS = [
 def sheets_with(change):
     """The real sheets with one word changed, compared with the same data."""
     with tempfile.TemporaryDirectory() as folder:
-        for name in ("mobs.md", "crafting-and-home.md", "bosses-and-their-weapons.md", "events-and-places.md"):
+        for name in ("mobs.md", "crafting-and-home.md", "bosses-and-their-weapons.md", "events-and-places.md",
+                     "more-bosses-and-events.md"):
             text = (check.SHEETS / name).read_text(encoding="utf-8")
             (pathlib.Path(folder) / name).write_text(change(name, text), encoding="utf-8")
         return check.sheet_problems(DATA, pathlib.Path(folder))
@@ -123,14 +124,19 @@ def main():
     said = "\n".join(sheets_with(lambda name, text: text.replace("Scrap: first weapons", "Scrup: first weapons")))
     report("not in recipes.json: Scrup, dropped by Mob 1" in said, "a new drop in the Mob sheet", said)
     said = "\n".join(sheets_with(lambda name, text: text.replace("Pocket Candle", "Pocket Torch") if name.startswith("craft") else text))
-    report("not in crafting-and-home.md: Pocket Candle" in said, "a renamed thing in the crafting sheet", said)
+    report("not in crafting-and-home.md or more-bosses-and-events.md: Pocket Candle" in said, "a renamed thing in the crafting sheet", said)
 
     said = "\n".join(sheets_with(lambda name, text: text.replace("**Overdue** |", "**Overslept** |")))
     report("no way to wake in recipes.json: Overslept" in said, "a new boss in the boss sheet", said)
     said = "\n".join(sheets_with(lambda name, text: text.replace("**High Tide** |", "**Low Tide** |")))
     report("no way to wake in recipes.json: Low Tide" in said, "a new World Event in the events sheet", said)
 
-    print(f"{wrong} went wrong." if wrong else f"All {len(BREAKS) + 5} faults were caught.")
+    said = "\n".join(sheets_with(lambda name, text: text.replace("### Hold Still ·", "### Hold On ·")))
+    report("no way to wake in recipes.json: Hold On" in said, "a new boss in the sheet of more bosses", said)
+    said = "\n".join(sheets_with(lambda name, text: text.replace("### Visiting Day", "### Moving Day")))
+    report("no way to wake in recipes.json: Moving Day" in said, "a new World Event in the sheet of more bosses", said)
+
+    print(f"{wrong} went wrong." if wrong else f"All {len(BREAKS) + 7} faults were caught.")
     return 1 if wrong else 0
 
 

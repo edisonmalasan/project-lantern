@@ -127,7 +127,7 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 
 ### The Keeper · stage 8
 
-- **How you wake them:** no item. Be on the clock face when the hand creeps to one minute before midnight. They come to drag it back. **Hold the hand with your thread**, and the day stops, and they turn round. You get one chance in each day of about 24 minutes, and everybody in the World hears the clock strain.
+- **How you wake them:** no item. First [The Quarters](more-bosses-and-events.md#the-quarters) must have sounded; the World setting "Short Way" leaves them out. Then be on the clock face when the hand creeps to one minute before midnight. They come to drag it back. **Hold the hand with your thread**, and the day stops, and they turn round. You get one chance in each day of about 24 minutes, and everybody in the World hears the clock strain.
 - **New with Blocks:** twice in the fight the Keeper turns the room back **to how it was one minute ago**. What you built is gone, and what was broken is whole. You see pale outlines of it first.
 - **Thread:** being joined protects you, and at the end you hold it out and they take it.
 - **The World after it:** midnight strikes. The wave comes down as rain. The clock runs on, day follows night by itself, and you go on living there.
