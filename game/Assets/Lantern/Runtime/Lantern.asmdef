@@ -1,6 +1,6 @@
 {
     "name": "Lantern",
     "rootNamespace": "Lantern",
-    "references": ["FishNet.Runtime", "Unity.InputSystem", "UnityEngine.UI", "Lantern.Steam"],
+    "references": ["FishNet.Runtime", "Unity.InputSystem", "UnityEngine.UI", "Lantern.Steam", "Lantern.Rules"],
     "autoReferenced": true
 }

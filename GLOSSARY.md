@@ -28,6 +28,18 @@ _Avoid_: District, zone, area
 The smallest piece of a **World** that can be dug out or placed.
 _Avoid_: Tile, cell, cube
 
+**Spot**:
+One place in a **World** where a **Block** can be, counted from the bottom left corner.
+_Avoid_: Cell, position, coordinate
+
+**Chunk**:
+A square of 32 by 32 **Spots**: the piece in which a **World** is sent, saved and shown. Players never see the word.
+_Avoid_: Piece, sector, region
+
+**Frame**:
+The shell of a handmade place, such as a boss's. Nobody can dig it. The **World** ends in it on every side.
+_Avoid_: Bedrock, border
+
 **Firm Block**:
 A **Block** strong enough for the **Tether** to hold, such as stone, timber or brass.
 _Avoid_: Sound block, solid block

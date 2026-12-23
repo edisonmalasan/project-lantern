@@ -113,16 +113,39 @@ def check_library_fits(library):
             raise NotChecked(f"{library} belongs to a project with another {path}. Use a newer Library.")
 
 
+def settings_of(title, content, library):
+    """The compiler's settings that Unity last used for this assembly."""
+    # Rules must do without the engine. Their settings are made here from the game's, with .NET alone, so that
+    # nothing slips in, whatever the Library remembers.
+    alone = content.get("noEngineReferences", False)
+    wanted = "Lantern" if alone else title
+    made = sorted(library.glob(f"Bee/artifacts/*/{wanted}.rsp"), key=lambda p: p.stat().st_mtime)
+    if not made:
+        raise NotChecked(f"{library} has no compiler settings for {wanted}. Use a newer Library.")
+    lines = made[-1].read_text(encoding="utf-8-sig").splitlines()
+    if not alone:
+        return lines
+    lines = [line for line in lines if not re.match(r"[-/](r|reference|analyzer|additionalfile):", line)
+             or re.match(r"[-/]r", line) and "/Data/NetStandard/" in line.replace("\\", "/")]
+    for dll in content.get("precompiledReferences", []):
+        found = sorted(library.glob(f"PackageCache/com.unity.ext.nunit@*/*/unity-custom/{dll}"))
+        if not found:
+            raise NotChecked(f"{title} uses {dll}, which is not in Unity's NUnit package in {library}.")
+        lines.append(f'-r:"{found[-1]}"')
+    return lines
+
+
 def compile_code(options):
     """All game, Steam, Editor and test code compiles"""
     library = need_library(options)
     check_library_fits(library)
     sources, stray = assemblies()
     problems = [f"{name(path)}: belongs to no .asmdef" for path in stray]
-    definitions = {}
+    definitions, contents = {}, {}
     for path in sources:
         content = json.loads(path.read_text(encoding="utf-8-sig"))
         definitions[content["name"]] = (path, content.get("references", []))
+        contents[content["name"]] = content
 
     command, errors, count = compiler(options.editor), 0, 0
     with tempfile.TemporaryDirectory() as out:
@@ -134,11 +157,8 @@ def compile_code(options):
                 problems.append(f"{title}: not compiled, because it uses one that failed")
                 broken.add(title)
                 continue
-            made = sorted(library.glob(f"Bee/artifacts/*/{title}.rsp"), key=lambda p: p.stat().st_mtime)
-            if not made:
-                raise NotChecked(f"{library} has no compiler settings for {title}. Use a newer Library.")
             lines, given = [], set()
-            for line in made[-1].read_text(encoding="utf-8-sig").splitlines():
+            for line in settings_of(title, contents[title], library):
                 if line.strip('"').endswith(".cs") or re.match(r"[-/](out|refout|pdb):", line):
                     continue
                 reference = re.fullmatch(r'[-/]r(?:eference)?:"?(.*?/)?([^/"]+?)(?:\.ref)?\.dll"?', line.replace("\\", "/"))
@@ -151,7 +171,10 @@ def compile_code(options):
                         line = f'-r:"{out / (reference[2] + ".dll")}"'
                 lines.append(line)
             for need in needs:
-                if need not in given:
+                if need not in given and contents.get(need, {}).get("noEngineReferences"):
+                    # A rules assembly can be newer than the Library: nothing in it comes from Unity.
+                    lines.append(f'-r:"{out / (need + ".dll")}"')
+                elif need not in given:
                     raise NotChecked(f"{title} refers to {need}, which the Library does not know yet. Use a newer Library.")
             lines += [f'"{source}"' for source in sources[path]] + [f'-out:"{out / (title + ".dll")}"']
             settings = out / f"{title}.rsp"

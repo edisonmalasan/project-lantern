@@ -11,6 +11,14 @@ Every package added from outside Unity, with its licence. Check the licence befo
 | Newtonsoft.Json (a Unity package that FishNet needs) | the one Unity installs | Unity Package Manager | MIT. Commercial use allowed; keep the notice |
 | Valve's `steam_api64.dll` (comes inside Steamworks.NET) | the one in 2025.165.0 | Valve's Steamworks SDK | **Not MIT.** It belongs to Valve, under the [Steamworks SDK Access Agreement](https://partner.steamgames.com/documentation/sdk_access_agreement) |
 
+**Only for testing the rules on a developer's PC** (`tools/rules`). None of it is in the game or its zip, and the versions are held by `packages.lock.json`:
+
+| What | Version | Source | Licence |
+|---|---|---|---|
+| NUnit | 3.14.0 | <https://www.nuget.org/packages/NUnit/3.14.0> | MIT |
+| NUnit3TestAdapter | 4.6.0 | <https://www.nuget.org/packages/NUnit3TestAdapter/4.6.0> | MIT |
+| Microsoft.NET.Test.Sdk, and what it brings | 17.14.1 | <https://www.nuget.org/packages/Microsoft.NET.Test.Sdk/17.14.1> | MIT |
+
 ## Before selling the game
 
 - **Valve's DLL:** you may ship it with a game once you have joined Steamworks and accepted Valve's agreement, which you must do anyway to publish on Steam. Do not treat the MIT licence of Steamworks.NET as covering it.

@@ -14,6 +14,7 @@ import wave
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RUNTIME = "game/Assets/Lantern/Runtime/"
+RULES = "game/Assets/Lantern/Rules/World.cs"
 RESOURCES = "game/Assets/Lantern/Resources/"
 
 
@@ -94,6 +95,9 @@ BREAKS = [
     ("Steam code", "compile", "error CS", add(RUNTIME + "Steam/SteamService.cs", "\nclass Broken { int x = nothing; }\n")),
     ("Editor code", "compile", "error CS", add("game/Assets/Lantern/Editor/PlaytestBuild.cs", "\nclass Broken { int x = nothing; }\n")),
     ("test code", "compile", "error CS", add("game/Assets/Lantern/Tests/PlayMode/MenuTests.cs", "\nclass Broken { int x = nothing; }\n")),
+    ("rules", "compile", "error CS", add(RULES, "\nclass Broken { int x = nothing; }\n")),
+    ("rules that use the engine", "compile", "error CS", add(RULES, "\nclass Broken { UnityEngine.Vector2 x; }\n")),
+    ("a test of rules", "compile", "error CS", add("game/Assets/Lantern/Tests/Rules/WorldTests.cs", "\nclass Broken { int x = nothing; }\n")),
     ("other package versions", "compile", "NOT CHECKED", add("game/Packages/packages-lock.json", "x")),
     ("an asset without .meta", "meta", "has no .meta", delete(RUNTIME + "UiText.cs.meta")),
     ("a .meta without its asset", "meta", "asset is gone", delete(RUNTIME + "UiText.cs")),

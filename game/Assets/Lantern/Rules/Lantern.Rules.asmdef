@@ -1,0 +1,9 @@
+{
+    "name": "Lantern.Rules",
+    "rootNamespace": "Lantern.Rules",
+    "references": [],
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "noEngineReferences": true
+}

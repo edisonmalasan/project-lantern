@@ -1,0 +1,10 @@
+{
+    "name": "Lantern.Tests.Rules",
+    "rootNamespace": "Lantern.Tests.Rules",
+    "references": ["Lantern.Rules"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "noEngineReferences": true
+}

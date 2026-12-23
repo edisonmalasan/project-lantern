@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <Assets>$(MSBuildThisFileDirectory)../../game/Assets/Lantern</Assets>
+    <!-- Everything made here goes in one folder that git ignores. -->
+    <Made>$(MSBuildThisFileDirectory).made/$(MSBuildProjectName)/</Made>
+    <BaseIntermediateOutputPath>$(Made)obj/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(Made)bin/</BaseOutputPath>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>

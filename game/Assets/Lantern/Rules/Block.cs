@@ -1,0 +1,116 @@
+using System;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// What a Block is made of. The numbers are in saved Worlds: never change one, and never use one again for
+    /// another kind. Add new kinds at the end, and let Block.NewestKind follow.
+    /// </summary>
+    public enum BlockKind : ushort
+    {
+        /// <summary>Air.</summary>
+        None = 0,
+        /// <summary>The shell of a handmade place. Nobody can dig it. All round the World is Frame too.</summary>
+        Frame = 1,
+        Stone = 2,
+        /// <summary>Loose: it falls when undercut.</summary>
+        Rubble = 3,
+        /// <summary>Loose, but it holds its shape.</summary>
+        Silt = 4,
+        Timber = 5,
+        BrassOre = 6
+    }
+
+    /// <summary>What is behind a Spot, seen when no Block is in front of it. The numbers are saved, as above.</summary>
+    public enum WallKind : ushort
+    {
+        None = 0,
+        Stone = 1
+    }
+
+    /// <summary>Which part of its Spot a Block fills. The numbers are saved, as above.</summary>
+    public enum BlockShape : byte
+    {
+        Full = 0,
+        /// <summary>Ground that climbs to the right: solid below the slope.</summary>
+        RisesRight = 1,
+        /// <summary>Ground that climbs to the left.</summary>
+        RisesLeft = 2,
+        /// <summary>A ceiling that climbs to the right: solid above the slope.</summary>
+        CeilingRisesRight = 3,
+        /// <summary>A ceiling that climbs to the left.</summary>
+        CeilingRisesLeft = 4
+    }
+
+    /// <summary>What has turned a Block. It keeps its kind. The numbers are saved, as above.</summary>
+    public enum Sickness : byte
+    {
+        None = 0,
+        Hush = 1,
+        Crumble = 2,
+        Hurry = 3
+    }
+
+    /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
+    public readonly struct Block : IEquatable<Block>
+    {
+        internal const BlockKind NewestKind = BlockKind.BrassOre;
+        internal const WallKind NewestWall = WallKind.Stone;
+        internal const BlockShape NewestShape = BlockShape.CeilingRisesLeft;
+        internal const Sickness NewestSickness = Sickness.Hurry;
+
+        public readonly BlockKind Kind;
+        public readonly WallKind Wall;
+        public readonly BlockShape Shape;
+
+        /// <summary>1 and 2 are the sickness, 4 is switched off, 8 is placed. Saved like this.</summary>
+        internal readonly byte Marks;
+        internal const byte EveryMark = 15;
+        private const int SickBits = 3, OffBit = 4, PlacedBit = 8;
+
+        public Sickness Sickness => (Sickness)(Marks & SickBits);
+
+        /// <summary>A machine made it see-through and passable. It is still there, and counts for its Biome.</summary>
+        public bool IsOff => (Marks & OffBit) != 0;
+
+        /// <summary>A player put it here, so no spreading evil may take it.</summary>
+        public bool IsPlaced => (Marks & PlacedBit) != 0;
+
+        /// <summary>A natural Block, as the World maker puts it. What a player builds comes from Placed.</summary>
+        public Block(BlockKind kind, BlockShape shape = BlockShape.Full, WallKind wall = WallKind.None)
+            : this(kind, shape, wall, 0) { }
+
+        internal Block(BlockKind kind, BlockShape shape, WallKind wall, int marks)
+        {
+            // Air has a wall behind it and nothing else.
+            bool air = kind == BlockKind.None;
+            Kind = kind;
+            Shape = air ? BlockShape.Full : shape;
+            Wall = wall;
+            Marks = air ? (byte)0 : (byte)marks;
+        }
+
+        // What can happen to a Block. Each gives the changed Block and keeps everything it does not name.
+
+        /// <summary>Air, with the same wall behind it.</summary>
+        public Block Dug() => new Block(BlockKind.None, BlockShape.Full, Wall);
+
+        /// <summary>A new Block that a player puts here, in front of the same wall.</summary>
+        public Block Placed(BlockKind kind, BlockShape shape = BlockShape.Full) => new Block(kind, shape, Wall, PlacedBit);
+
+        /// <summary>The same Block turned by an evil, or healed with Sickness.None.</summary>
+        public Block Turned(Sickness sickness) => sickness <= NewestSickness
+            ? new Block(Kind, Shape, Wall, Marks & ~SickBits | (int)sickness)
+            : throw new ArgumentOutOfRangeException(nameof(sickness), sickness, "There is no such sickness.");
+
+        /// <summary>The same Block switched off or on by a machine.</summary>
+        public Block Switched(bool off) => new Block(Kind, Shape, Wall, off ? Marks | OffBit : Marks & ~OffBit);
+
+        public bool Equals(Block other) => Kind == other.Kind && Wall == other.Wall && Shape == other.Shape && Marks == other.Marks;
+        public override bool Equals(object other) => other is Block block && Equals(block);
+        public override int GetHashCode() => HashCode.Combine(Kind, Wall, Shape, Marks);
+        public static bool operator ==(Block a, Block b) => a.Equals(b);
+        public static bool operator !=(Block a, Block b) => !a.Equals(b);
+        public override string ToString() => $"{Kind} {Shape}, wall {Wall}, sickness {Sickness}{(IsOff ? ", off" : "")}{(IsPlaced ? ", placed" : "")}";
+    }
+}

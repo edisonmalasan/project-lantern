@@ -117,11 +117,22 @@ The script waits its turn if another agent is using Unity, then prints a short s
 - Exit code 0 means everything passed; 8 means a test failed or the project did not compile.
 - Results are in `game/TestResults/playmode.xml`: the `<test-run>` line has the totals, and each failed `<test-case>` has a `<message>`. For compile errors, search the command's output for `error CS`.
 - A full run takes about 37 minutes, because network tests run in real time; give it `--timeout 5400`. While working, run only what you need: `python tools/unity.py test ./game --mode PlayMode --filter GhostTests --output game/TestResults/part.xml --timeout 1800 --non-interactive -- -nographics`. A fresh clone first imports for several more minutes.
-- This runs PlayMode tests only. Put new tests in the PlayMode assembly, or change this command too.
+- This runs PlayMode tests only. A new test that needs Unity goes in the PlayMode assembly; a test of a rule goes in `Tests/Rules` (next section).
 
 Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.
 
 Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that connects over the local network.
+
+### Test the rules without Unity
+
+```powershell
+python tools/rules.py              # all of them, about 15 seconds
+python tools/rules.py WorldTests   # only those whose name contains this
+```
+
+- What needs no engine lives in `Lantern/Rules` (assembly `Lantern.Rules`), its tests in `Lantern/Tests/Rules`. What belongs there and how a rule is written: `docs/adr/0002-rules-without-the-engine.md`. Write the test first and see it fail.
+- The numbers behind `BlockKind`, `WallKind`, `BlockShape`, `Sickness` and a Block's marks, and the bytes of a packed `Chunk`, are in saved Worlds. Never change one; add new kinds at the end.
+- The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
 ### Check without Unity
 
@@ -147,9 +158,10 @@ python tools/build.py --dev  # a development build: it has -lantern-play and -la
 ### Folders (inside `game/Assets`)
 
 - `Lantern/Runtime`: game code (assembly `Lantern`).
+- `Lantern/Rules`: rules that need no Unity (assembly `Lantern.Rules`), such as the `World` of Blocks.
 - `Lantern/Editor`: Editor-only code (assembly `Lantern.Editor`), such as the build script.
 - `Lantern/Resources`: `LanternNetwork.prefab` (FishNet setup, used by `GameSession` and the tests), its variant `LanternNetworkSteam.prefab` (the same through Steam) and `LanternSpirit.prefab`.
-- `Lantern/Scenes`, `Lantern/Tests/PlayMode`.
+- `Lantern/Scenes`, `Lantern/Tests/PlayMode`, `Lantern/Tests/Rules`.
 - `DefaultPrefabObjects.asset`: FishNet's list of spawnable prefabs. FishNet updates it; commit it.
 
 ### Traps
