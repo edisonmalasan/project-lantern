@@ -518,7 +518,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 ## 8. For others
 
-- **Producer, to decide:** a quarter of your materials falls in the bundle ([modes](modes-and-together.md), section 2). Boss pieces should stay out of it, as gear and Quest things do: a player who lost ten bell bronze could not grow the forge.
+- **Decided by the Producer** ([decision 22](../decisions.md)): boss pieces stay out of the bundle that falls ([modes](modes-and-together.md), section 2), as gear and Quest things do: a player who lost ten bell bronze could not grow the forge.
 - **Level Designer:**
   - Ores: blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (your "spring steel" and "deep ore" are both this one).
   - Bed springs in old beds and flat stones in dry stream beds, so that the first World has them without water.

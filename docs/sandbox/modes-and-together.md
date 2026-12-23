@@ -125,7 +125,7 @@ Friends are rarely equally good. So **each player can switch on a Steady Hand fo
 
 Only outside boss fights, and only if nobody got you up:
 
-- **A quarter of each stack of materials** falls in one **bundle.** Never gear, coins, Blocks, potions, favourites or anything for a Quest.
+- **A quarter of each stack of materials** falls in one **bundle.** Never gear, coins, Blocks, potions, favourites, pieces of bosses or anything for a Quest.
 - It lies at the last safe ground you stood on, never in water or brass. The map and an arrow show it, and only you can open it. **Your thread can fetch it** from 6 Blocks, and a friend can carry it to you.
 - **After 24 minutes of play it comes to your own small chest by itself,** even in another World. So there is always a reason to go back, and never a reason to despair. Your character's file remembers it, so leaving the game changes nothing.
 - A small burnt mark with one line stays until the bundle is gone: *"Reed. An umbrella."* It is only a picture, so nobody's Base fills with gravestones.
