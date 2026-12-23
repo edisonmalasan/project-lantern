@@ -70,7 +70,7 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 | | |
 |---|---|
 | **Opens** | Drowned streets and old depths, new ores, Long Patience's knee as a home |
-| **Dangerous** | Stage 5 Mobs, each older Mob with one new move, and patches of the Overwind |
+| **Dangerous** | Stage 6 Mobs, each older Mob with one new move, and patches of the Overwind |
 | **Stays safe** | Every Base and lit lamp. The Overwind never starts within 60 blocks of a Base |
 | **Water** | Only the sea's own water drains. Closed tanks (the Cisterns) and water you pumped or poured stay |
 | **Built things** | Nothing placed is destroyed. A raft or dock is left high and dry |
@@ -150,27 +150,18 @@ READING ROOM, 24 x 42         SEA GATE, 30 x 42
 
 No machine digs, and none hurts a player unless a player built it to. A machine never fires while nobody is near.
 
-## 5. Difficulty modes and seeds with a twist
+## 5. Special seeds
 
-Chosen when a World is made.
+Typed or ticked when a World is made, one at a time at first. Difficulty is separate, and the Game Director has it.
 
-| Mode | What changes |
-|---|---|
-| **Free** | No damage, every part to research and then take freely. Kept apart from other characters |
-| **Gentle** | Warnings last a third longer; less damage |
-| **Normal** | As designed |
-| **Hard** | Mobs gain one move; harder boss versions from the start; better finds |
-| **Last Minute** | As Hard; falling drops all materials where you fell; an Outfit nobody else has |
+| Seed | The World | What it changes about play |
+|---|---|---|
+| **High Water** | Starts drowned to the Roofline | Rafts, Skim and swinging over the sea matter from the start |
+| **Long Night** | Always Guttering | Lamps and your Light are everything; better finds |
+| **Loose City** | Little Firm ground | You build what you swing from |
+| **Upside Clock** | You start in the Mainspring Deep | The sky is the last place you reach |
 
-| Twist seed | The World |
-|---|---|
-| **High Water** | Starts drowned to the Roofline; rafts and Skim matter |
-| **Long Night** | Always Guttering |
-| **Gale** | The wind never stops |
-| **Loose City** | Little Firm ground: you build what you swing from |
-| **Upside Clock** | You start in the Mainspring Deep and climb to the sky |
-
-A twist never breaks the rule that every required path can be finished alone, and the checker runs on it too.
+A seed never breaks the rule that every required path can be finished alone, and the checker runs on it too.
 
 ## 6. What to build, and what to try
 
