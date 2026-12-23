@@ -158,3 +158,67 @@ Every object but `T` above its base and `W` rests on a solid cell or a platform.
 ### Slopes
 
 A **ceiling slope** marks the solid cell `(x, y)`, for `d` = +1 or −1, when all are true: it is `#`, `h`, `r`, `s`, `v` or `i` outside reserved rectangles; `(x, y−1)`, `(x+d, y)`, `(x+d, y−1)` are not solid; `(x+d, y+1)`, `(x, y+1)`, `(x−d, y)` are solid; `(x−d, y−1)` is not solid. All marks are decided from the World as it was before this step. **Floor slopes** are the same upside down, and the recipe has them **off** until the trial [#26](https://github.com/edisonmalasan/project-lantern/issues/26) shows movement can walk them.
+
+## 3. The checks
+
+### The walker
+
+A test player on the grid. It is more careful than a real one: it asks less than players can do (jump 3.5, gap 7.3, with a dash 11.7, thread 6).
+
+**Where it can be:** `(x, y)` is a **standing cell** when `(x, y)` and `(x, y+1)` are not solid, and `(x, y−1)` is solid or a platform.
+
+**A path** from `(x, y)` to `(xt, yt)` at height `H` is: up column `x` from `y` to `H`, along row `H` to `xt`, down column `xt` to `yt`. It is **clear** when every cell on it, and the cell above each, is not solid.
+
+| Move | Allowed when |
+|---|---|
+| **Jump** (also walking and falling) | `\|xt−x\|` ≤ 5, `yt−y` ≤ 3 (any depth down), and a clear path for some `H` from `max(y, yt)` to `y+3` |
+| **Dash jump** | `\|xt−x\|` is 6 to 9, `yt` ≤ `y`, and a clear path for some `H` from `y` to `y+3` |
+| **Thread** | An anchor `(ax, ay)`: a hook, or a cell the thread holds with a non-solid cell below it. `ay` ≥ `y+2`; `(ax−x)² + (ay−y)²` ≤ 36; column `x` from `y` to `ay−1` and row `ay−1` from `x` to `ax` are not solid. Then any `(xt, yt)` with `\|xt−ax\|` ≤ 5, `yt` ≤ `min(ay−1, y+3)` and a clear path for some `H` from `max(y, yt)` to `ay−2` |
+
+There is no damage from falling in the walker or in the first World.
+
+**Dig mode** adds these, with the Scrap pick. A cell is *openable* if it is not solid or the Scrap pick digs it. After each, the walker falls straight down to the first standing cell.
+
+| Dig move | Cells that must be openable |
+|---|---|
+| One column over, `d` = ±1, same row | `(x+d, y)`, `(x+d, y+1)` |
+| One over and one up | `(x+d, y+1)`, `(x+d, y+2)`, `(x, y+2)` |
+| One over and one down | `(x+d, y−1)`, `(x+d, y)`, `(x+d, y+1)` |
+| Straight down | `(x, y−1)`, which must be solid and diggable |
+
+It never builds, never throws Poppers and never uses a friend.
+
+**Reaching an object** at `(ox, oy)`: the walker stands at `(x, y)` with `|x−ox|` ≤ 1 and `oy−y` 0 or 1. For `W`, within 1 in every direction. For a tree, its lowest cell.
+
+**Round trip** to a place: from `S` to it **and** from it back to `S`. Compute once each: all cells reachable from `S`, and all cells that can reach `S`.
+
+### The checks, one question each
+
+"Full" checks need the Plan and run only on full Worlds. "Both" also run on the test Worlds of section 5.
+
+| # | On | Question (yes passes) |
+|---|---|---|
+| C01 | both | Are the edge columns and rows `E`, and is `E` nowhere else? |
+| C02 | both | Is there exactly one `S`, standing, with a lit lamp 3 to 6 columns away on its row? |
+| C03 | both | Is the count of every find within its range in section 2? |
+| C04 | both | **From the start to the Belfry's inside floor and back without digging** (and, on a full World, through both doors)? |
+| C05 | both | Is every find except `W` a round trip **without digging**? |
+| C06 | both | Is `W` a round trip digging? |
+| C07 | both | Is there at least the recipe's brass near the start? Full: **24 cells or more within 60 columns of x 200** |
+| C08 | both | Has every rubble cell a solid cell below it? |
+| C09 | both | From every cell the digging walker can reach from `S`, can it dig its way back to `S`? |
+| C10 | full | Is every `surface[x]` 76 to 86, with no step over 2? |
+| C11 | full | Are x 180 to 219 flat at 80, with no solid cell in rows 81 to 95 there? |
+| C12 | full | Is the Belfry exactly its drawing, cell for cell, with its nearer wall 60 to 110 columns from x 200? |
+| C13 | full | Is hard stone or cold iron only at y ≤ 14? |
+| C14 | full | Brass 160 to 192 cells and cold iron 40 to 55? |
+| C15 | full | Are there 14 chambers, each 20 to 40 by 8 to 14, in its slot? |
+| C16 | full | Is every chamber floor and every ledge a round trip without digging? |
+| C17 | full | Is every cell in the 2 rows above a chamber either stone or part of a way? |
+| C18 | full | Within 40 columns of x 200, reached without digging: 24 or more tree cells, 6 or more Scrap heaps, 4 or more glowbuds? |
+| C19 | full | Is there an entrance 15 to 40 columns from x 200? |
+| C20 | full | Room for Mobs: 4 flat stretches of 12 or more beyond 40 columns, 4 or more silt beds of 10 × 3, 12 or more pipe mouths in 4 or more chambers? |
+| C21 | full | Is a cell slope-marked exactly when the slope rule says so? |
+| C22 | full | Do two runs with the same seed give the same bytes, cells and Plan? |
+| C23 | full | For seeds 1 to 100, does the maker succeed within 20 attempts? |
+| C24 | full | Does one World take under 20 seconds on this PC? |
