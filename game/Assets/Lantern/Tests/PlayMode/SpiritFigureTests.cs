@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -148,8 +149,7 @@ namespace Lantern.Tests
         {
             yield return Connect(badConnection: true);
             yield return SpawnDummy(BesideGuest, (_, onGuest) => dummyOnGuest = onGuest);
-            yield return HostGuestRig.WaitUntil(
-                () => SparksOf(guest).Shown == 0 && SparksOf(guestOnHost).Shown == 0, "the dust of arriving to settle");
+            yield return SparksSettle();
 
             Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
             Assert.Greater(SparksOf(guest).Shown, 3, "At once, before the Host has counted it.");
@@ -172,8 +172,7 @@ namespace Lantern.Tests
             yield return Connect(badConnection: true);
             guestInput.Move = 1f;
             yield return BothShow(SpiritMove.Run, 1f);
-            yield return HostGuestRig.WaitUntil(
-                () => SparksOf(guest).Shown == 0 && SparksOf(guestOnHost).Shown == 0, "the dust of arriving to settle");
+            yield return SparksSettle();
             for (float until = Time.time + 0.5f; Time.time < until;)
             {
                 Assert.AreEqual(0, SparksOf(guest).Shown + SparksOf(guestOnHost).Shown, "Running raises none.");
@@ -184,13 +183,12 @@ namespace Lantern.Tests
             yield return BothShow(SpiritMove.Idle, 1f);
             guestInput.PressJump();
             yield return HostGuestRig.WaitUntil(() => !Movement(guest).IsGrounded, "the jump");
-            yield return BothRaiseDust("the landing");
+            yield return BothMake("puff");
             Assert.IsTrue(Movement(guest).IsGrounded, "It came with the landing.");
 
-            yield return HostGuestRig.WaitUntil(
-                () => SparksOf(guest).Shown == 0 && SparksOf(guestOnHost).Shown == 0, "that dust to settle");
+            yield return SparksSettle();
             guestInput.PressDash();
-            yield return BothRaiseDust("the dash");
+            yield return BothMake("puff", "sliver");
         }
 
         [Test]
@@ -281,18 +279,32 @@ namespace Lantern.Tests
                 $"both screens to show {move}", 5f);
         }
 
-        /// <summary>Waits until each screen has shown it, not always in the same moment.</summary>
-        private IEnumerator BothRaiseDust(string of)
+        /// <summary>Waits until each screen has shown each of these pictures, not always in the same moment.</summary>
+        private IEnumerator BothMake(params string[] pictures)
         {
-            bool own = false, friend = false;
+            var missing = new HashSet<(LanternVitals, string)>(
+                pictures.SelectMany(picture => new[] { (guest, picture), (guestOnHost, picture) }));
             yield return HostGuestRig.WaitUntil(
                 () =>
                 {
-                    own |= SparksOf(guest).Shown > 0;
-                    friend |= SparksOf(guestOnHost).Shown > 0;
-                    return own && friend;
+                    missing.RemoveWhere(one => SparksOf(one.Item1).Shows(one.Item2));
+                    return missing.Count == 0;
                 },
-                $"both screens to show the dust of {of}", 3f);
+                $"both screens to show {string.Join(" and ", pictures)}", 3f);
+        }
+
+        /// <summary>Waits until both screens have shown none for a moment, so that no late message still brings one.</summary>
+        private IEnumerator SparksSettle()
+        {
+            float quietSince = Time.time;
+            yield return HostGuestRig.WaitUntil(
+                () =>
+                {
+                    if (SparksOf(guest).Shown + SparksOf(guestOnHost).Shown > 0)
+                        quietSince = Time.time;
+                    return Time.time - quietSince > 0.3f;
+                },
+                "the sparks and dust to settle");
         }
 
         private static Sparks SparksOf(LanternVitals spirit) => Sparks.Of(spirit.gameObject);

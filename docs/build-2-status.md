@@ -125,6 +125,8 @@ None of these is serious.
 | Stepping off a ledge while holding a Ghost | It shows the swing pose. Picture only | QA |
 | A hit on the Snare | The whole box turns white and hides the friend for a moment. Picture only | Art Director |
 | The dash pose | A friend may see it for a few frames when somebody lets go of a fast, level swing | Gameplay Programmer |
+| Sparks | If a Lantern Spirit were switched off without being removed, its sparks would stay on screen. Nothing in the game does that | QA |
+| A large Toll ring | In a window wider than 2.5 to 1 it can show up to 0.6 units outside the walls. Looks only | QA |
 | Steam messages | Those in `SteamLobby.cs:25-31` and `SteamService.cs:18-21` are not in `UiText.cs` with the other words | UI/UX Designer |
 | The words after a loss | A Slam's spikes can be behind their second line | UI/UX Designer |
 | The friend's display | It can cover the crown of a Bell raised at the far left | UI/UX Designer |

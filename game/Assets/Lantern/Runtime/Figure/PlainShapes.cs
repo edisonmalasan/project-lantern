@@ -41,7 +41,9 @@ namespace Lantern
             ["snare-mark"] = (new Rect(-0.4f, 0.4f, 0.8f, 0.15f), Orange),
             ["snare-band"] = (new Rect(-0.6f, -0.1f, 1.2f, 0.2f), Orange),
             ["own-marker"] = (new Rect(-0.15f, 0f, 0.3f, 0.3f), Color.white),
-            ["flat"] = (new Rect(-0.08f, -0.08f, 0.16f, 0.16f), Color.white)
+            ["flat"] = (new Rect(-0.08f, -0.08f, 0.16f, 0.16f), Color.white),
+            // The thread of light, which must always be seen.
+            ["beam"] = (new Rect(-0.2f, -0.16f, 0.4f, 0.32f), Color.white)
         };
 
         public static Sprite For(string part)

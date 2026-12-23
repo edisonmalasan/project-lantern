@@ -234,7 +234,8 @@ namespace Lantern
             if (dashes && Time.time >= rushesAt)
             {
                 rushesAt = Time.time + RushEvery;
-                Sparks.Of(gameObject).Rush(transform.position, Mathf.Sign(speed.x));
+                // Against a wall it dashes without getting anywhere.
+                Sparks.Of(gameObject).Rush(transform.position, speed.x != 0f ? Mathf.Sign(speed.x) : facing);
             }
             wasDashing = dashes;
             speedBefore = speed;

@@ -33,6 +33,10 @@ namespace Lantern
         /// <summary>How many pieces are seen now.</summary>
         public int Shown { get; private set; }
 
+        /// <summary>Whether a piece with this picture is seen now. For tests.</summary>
+        internal bool Shows(string picture) =>
+            pieces.Exists(piece => piece.Age < piece.Lasts && piece.Shape.sprite.name == picture);
+
         /// <summary>Those of this thing, which makes them if it has none yet.</summary>
         public static Sparks Of(GameObject thing) =>
             thing.TryGetComponent(out Sparks found) ? found : thing.AddComponent<Sparks>();
