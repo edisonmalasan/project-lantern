@@ -25,6 +25,8 @@ Each line needs proof in `docs/build-2-status.md`: who checked, which commit, wh
 
 ## The next goal: run it
 
+**Stopped again on 2026-12-23, 20:33:** five crashes in 25 minutes, four of them without Unity ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)).
+
 **Started on 2026-12-23, about 16:30.** The plan was to wait until the PC is repaired, or its memory tests are clean, **and** it has then gone 24 hours without a crash. The user then wrote that the PC is safe and to use Unity again.
 
 1. Fresh import, small groups of tests, the full run, a build. Check the crash log after each step.
