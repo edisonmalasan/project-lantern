@@ -178,6 +178,25 @@ static class Scenes
         Run(s, 0.8f); yield return s.Frame(0, 5, 14, 11);
     }
 
+    /// <summary>A Ghost has to be found by its friend: Reed's in the open, in front of the middle pillar and at a ledge, and Wick's own in a Slam's warning.</summary>
+    public static IEnumerable<object> Ghost()
+    {
+        foreach ((float x, float y, float friend) in new[] { (-3.6f, 1.6f, -1f), (0.1f, 1.9f, 3f), (-9.6f, 3.6f, -6.5f) })
+        {
+            var s = new Stage();
+            s.Add(friend, 0.4f, true, true, -1);
+            Spirit reed = s.Add(x, y, false, false);
+            Fall(reed); Run(s, 0.8f);
+            yield return s.Frame(Mathf.Max(x, -8.8f), 3, Wide / 2, High / 2);
+        }
+        var slam = new Stage();
+        Spirit wick = slam.Add(3.6f, 1.1f, true, true, -1); slam.Add(6.5f, 0.4f, false, false, -1);
+        Fall(wick); Run(slam, 0.5f); slam.Attack(BellMove.Slam, 0, 0);
+        Run(slam, 0.68f); yield return slam.Frame(3, 3, Wide / 2, High / 2);
+    }
+
+    private static void Fall(Spirit player) { player.body.enabled = false; player.ghostView.ShowsGhost = true; }
+
     /// <summary>Everything that hurts, close by: a falling bell, one that swings each way, and the waves.</summary>
     public static IEnumerable<object> Hurts()
     {

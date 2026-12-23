@@ -223,10 +223,12 @@ namespace Lantern.Tests
             foreach (LanternVitals seen in new[] { guest, guestOnHost })
                 Assert.Less(Vector2.Distance(Figure(seen).Heart, seen.transform.position), 0.8f, "The ember, for a thread.");
 
-            float dark = Ember(guestOnHost).x;
+            // The sizes of SpiritRig.ArrangeGhost: it breathes, but at rest it is never over 2.
+            Assert.LessOrEqual(Ember(guestOnHost).x, 2.01f);
+            Assert.LessOrEqual(Ember(guest).x, 2.01f);
             Place(host, GuestStart + Vector2.left);
             yield return HostGuestRig.WaitUntil(
-                () => Ember(guestOnHost).x > dark * 1.5f && Ember(guest).x > dark * 1.5f, "the ember to grow on both screens");
+                () => Ember(guestOnHost).x > 2.15f && Ember(guest).x > 2.15f, "the ember to grow on both screens");
 
             yield return HostGuestRig.WaitUntil(
                 () => !Figure(guest).IsGhost && !Figure(guestOnHost).IsGhost, "the living figure on both screens");
