@@ -83,8 +83,10 @@ namespace Lantern
             else
             {
                 bool paused = TryGetComponent(out HitFeedback feedback) && feedback.IsPaused;
+                float until = paused ? float.PositiveInfinity : Time.time + CombatSettings.Current.swingBufferSeconds;
+                // The newest press chooses the direction, but never shortens the wait of an earlier one.
+                waitingUntil = waitingSwing.HasValue ? Mathf.Max(waitingUntil, until) : until;
                 waitingSwing = direction;
-                waitingUntil = paused ? float.PositiveInfinity : Time.time + CombatSettings.Current.swingBufferSeconds;
             }
         }
 
