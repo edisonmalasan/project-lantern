@@ -87,7 +87,7 @@ python tools/build.py
 
 It prints where the zip is. Keep the old plain-shapes zip as a fallback.
 
-## 2. What to look at by hand (you, 35 minutes)
+## 2. What to look at by hand (you, 30 minutes)
 
 Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong; you do not need to know why.
 

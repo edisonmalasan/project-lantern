@@ -24,7 +24,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 - **Review of the script by the Assistant Producer: pass at `6e640af`.** `c2372c8` was returned with one fault: a file cut in half or filled with zeros could pass. It now reads pictures and sounds to the end and refuses zeros in text files.
 - **How that was tried:** every tracked file was damaged in memory in several ways. Every damaged picture was caught, and so was every cut sound and every text file with zeros. No good file was refused.
 - **What it still cannot see:** a text file cut short without zeros, unless another check trips over it, and zeros inside a sound. Git shows both as a change, so its first line must not say `WITH UNCOMMITTED CHANGES`. Damage to a sound that was already committed stays hidden.
-- It passed again at `4c7bb38` in working copies, by the Producer and by the Assistant Producer: 150 code files with 0 errors, 564 references, 74 binary and 548 text files.
+- It passed again in working copies at `4c7bb38` (Producer) and `4e70027` (Assistant Producer): 149 code files with 0 errors, 563 references, 74 binary and 546 text files.
 - The rest does what line 2 asks. "ID" means the GUID in each `.meta` file.
 - It lists 13 load paths it cannot check, because their names are put together while playing. `SoundFileTests` covers the two for sound.
 - All 44 pictures were also read to the end by hand at `086bb43`: none is damaged.
