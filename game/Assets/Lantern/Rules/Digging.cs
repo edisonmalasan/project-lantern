@@ -43,6 +43,14 @@ namespace Lantern.Rules
             return speed > 0f ? 1f / speed : (float?)null;
         }
 
+        /// <summary>Whether this player may dig there. isProtected names Spots that must stay, such as those under a chest.</summary>
+        public static Refusal MayDig(World world, Spot spot, int pick, Body player, Predicate<Spot> isProtected = null) =>
+            !player.Reaches(spot) ? Refusal.TooFar
+            : world[spot].Kind == BlockKind.Frame || isProtected != null && isProtected(spot) ? Refusal.Protected
+            : world[spot].Kind == BlockKind.None ? Refusal.NothingThere
+            : SecondsFor(world[spot].Kind, pick) == null ? Refusal.PickTooWeak
+            : Refusal.None;
+
         // docs/sandbox/weapons-and-rarity.md, section 5. The speeds in hard ground are our own guess.
         private static float BlocksASecond(Ground ground, int pick) => ground switch
         {
