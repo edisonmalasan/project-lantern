@@ -1,6 +1,6 @@
 namespace Lantern
 {
-    /// <summary>Every word the player reads.</summary>
+    /// <summary>The menus' words, and the Bell's two hints. Words over the fight are in HudText.</summary>
     public static class UiText
     {
         public const string Title = "Project Lantern";

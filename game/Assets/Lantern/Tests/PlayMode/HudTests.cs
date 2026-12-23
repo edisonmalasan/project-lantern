@@ -72,6 +72,38 @@ namespace Lantern.Tests
             Assert.AreEqual(UiText.BellSilenced, bar.Hint);
         }
 
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator BeadsStandInGroupsThatEachPayForAHealAndStayInsideTheDisplay()
+        {
+            yield return Connect();
+            Hud(host).Refresh();
+            int cost = CombatSettings.Current.healCost;
+            Assert.Greater(cost, 1, "Otherwise there are no groups to see.");
+
+            foreach (string name in new[] { "Own display", "Friend's display" })
+            {
+                var display = (RectTransform)Hud(host).Layer.transform.Find(name);
+                RectTransform[] beads = display.Cast<RectTransform>().Where(part => part.name == "Bead").ToArray();
+                Assert.AreEqual(CombatSettings.Current.maxLight, beads.Length, name);
+
+                float Left(int bead) => beads[bead].anchoredPosition.x - beads[bead].sizeDelta.x / 2f;
+                float Right(int bead) => beads[bead].anchoredPosition.x + beads[bead].sizeDelta.x / 2f;
+                float Step(int bead) => beads[bead].anchoredPosition.x - beads[bead - 1].anchoredPosition.x;
+
+                for (int i = 1; i < beads.Length; i++)
+                {
+                    Assert.Greater(Left(i), Right(i - 1), $"{name}: bead {i} does not touch the one before.");
+                    if (i % cost == 0)
+                        Assert.Greater(Step(i), Step(1) + 1f, $"{name}: a new group begins at bead {i}.");
+                    else
+                        Assert.AreEqual(Step(1), Step(i), 0.01f, $"{name}: bead {i} belongs to the group before it.");
+                }
+                Assert.GreaterOrEqual(Left(0), 0f, name);
+                Assert.LessOrEqual(Right(beads.Length - 1), display.sizeDelta.x, name);
+            }
+        }
+
         // Written, not run. It works out the places itself, so it needs no window of that size.
         [UnityTest]
         public IEnumerator TheBossBarAndTheDisplaysFitBesideEachOtherInAWindowOfAnyShape()
