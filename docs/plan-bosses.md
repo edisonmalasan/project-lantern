@@ -12,7 +12,7 @@ Written 2026-12-23 by the Game Designer. Names and story reasons are the Writer'
 |---|---|---|---|---|---|---|
 | 1 | **Old Hush** (the Bell) | Hangs and falls | 1 Belfry Quarter | The **Reel**: tap a hook and fly to it | Outfit | Its waves come back from the walls |
 | 2 | **Neverback** | Runs and climbs | 2 Pump Works | The **spear** | Spear upgrade | Once a lap, it turns round |
-| 3 | **The Little Minute** | A swarm of sixty | 2 Pump Works | **Skim**: a dash carries you across water | Outfit | Makes two shapes at once |
+| 3 | **The Little Minute** | A swarm of sixty | 2 Pump Works | **Skim**: a dash carries you across water, and over silt | Outfit | Makes two shapes at once |
 | 4 | **Long Patience** | A giant you climb | 2, its end | The **hammer** | Hammer upgrade | The water rises during the fight |
 | 5 | **Brass Contrary** | Flies | 3 The Tower | **Tailwind**: dash upwards too | Outfit | The wind turns in mid-dive |
 | 6 | **The Keeper** | Fast, your own size | 3, the top | The ending | Blade upgrade | A friendly rematch, with both hands free |
@@ -21,6 +21,7 @@ Written 2026-12-23 by the Game Designer. Names and story reasons are the Writer'
 
 **Where you choose:**
 
+- **The way to a boss never needs what that boss gives,** and no required way passes through an optional boss's rooms.
 - **Bosses 2 and 3 can be fought in either order.** Both can be reached with only the Reel. You need both wins to reach boss 4.
 - **A and B are built only if time allows, and are never required.** You wake them yourself. A comes when you relight every hidden street lamp in area 2. B comes when you craft a Spare Flame and hang it on the empty hook in the Tower.
 - **Harder versions** open after the ending. Each changes one rule, as well as its numbers, and gives a new material.
@@ -35,7 +36,7 @@ The map is the same in every World. Each win changes it in the same way, and onl
 | Neverback | The pumps turn, and pipes shake awake | The lift to the sea gate |
 | The Little Minute | Its fish swim in the fountains. Every stopped clock ticks, but does not move on | With Skim, the flooded hall before the lift |
 | **Long Patience** | It locks the gate and sits down for good. **The water drops across the whole city** | The Tower, and old streets under area 1 with tougher enemies |
-| Brass Contrary | The wind is back: flags, smoke and hanging signs move | With Tailwind, the wind shutters on the way to the Keeper |
+| Brass Contrary | The wind is back: flags, smoke and hanging signs move. It does not push players any harder than before | With Tailwind, the wind shutters on the way to the Keeper |
 | The Keeper | Midnight strikes, the wave breaks, and the clock runs | Harder versions |
 | Tall Goodnight | It hangs up its pole. The hidden lamps stay lit | Nothing |
 | The Two Who Went Up | Two new flames burn in the Tower window | Nothing |
@@ -113,7 +114,7 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 
 **Silhouette:** sixty wind-up fish that move as one and are never the same shape for long.
 **Moves:** swims through the air above ankle-deep water. The fish are its health: as it is hurt, fish drop out.
-**Arena:** 1.4 screens wide, with two low ledges and three hooks.
+**Arena:** 1.4 screens wide, with two low ledges and three hooks. Each hook is at most 5 units from a ledge or the floor, because a thread reaches 6, and every attack takes the shoal through at least one of those gaps.
 **Story:** they are the sixty seconds left before midnight, told not to pass.
 
 | Attack | Warning | Answer |
@@ -126,7 +127,7 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 - **Boss Part:** the Key, carried by one bright fish deep inside the shoal, where the blade cannot reach. Once broken, the whole shoal winds down now and then and drops for a moment.
 - **Tether:** stretch a thread across its path, from you to a friend or from you to a hook. The shoal parts round the thread and hangs still for a moment, its Key fish bare in the gap. Cut the halves to win sooner, or the Key fish to break the Key.
 - **Team:** two make the thread, and whoever is free cuts. With only two of you, the friend you hold can still swing. A friend can also cut a hole in the Net. **Alone:** hang from a hook so that the shoal swims through your thread, then let go and cut. The gap stays open for a moment after you do, and the Net's gap is wider.
-- **Fair limits:** a thread reaches 6 units, so the shoal must often pass between hooks and ledges that close together. It parts once per attack, so holding a thread all day gains nothing.
+- **Fair limits:** a thread reaches 6 units, which is why the arena keeps its hooks low. The shoal parts once per attack, so holding a thread all day gains nothing.
 - **If that costs too much:** hold the thread on the Key fish to pin it, and the shape falls apart while you do. This is close to the Bell's trick, so it is only the fallback.
 - **Teaches:** the thread itself is a tool, not only what it is tied to.
 - **Friends will say:** "Hold still, they're coming through us!"
