@@ -1,6 +1,6 @@
 # Difficulty, falling, friends and collecting
 
-Ticket [#35](https://github.com/edisonmalasan/project-lantern/issues/35), map #17. Written 2026-12-23 by the Game Director. On paper: **nothing here is built or tried unless it says so, and every new number is a guess.** Names are working names. It builds on [the design](../design.md), [weapons and numbers](weapons-and-rarity.md), [the bosses](bosses-and-their-weapons.md) and [screens and controls](screens-and-controls.md).
+Ticket [#35](https://github.com/edisonmalasan/project-lantern/issues/35), map #17. Written 2026-12-23 by the Game Director. On paper: **nothing here is built or tried unless it says so, and every new number is a guess.** Names of modes, places and Mobs follow [our words](words-and-story.md); new ones here are working names. It builds on [the design](../design.md), [weapons and numbers](weapons-and-rarity.md), [the bosses](bosses-and-their-weapons.md) and [screens and controls](screens-and-controls.md).
 
 **The short version**
 
@@ -16,17 +16,17 @@ Chosen when a World is made. The mode belongs to the World.
 
 | Mode | For whom |
 |---|---|
-| **Free Hand** | You want to build and play about, and gathering is in your way |
-| **Night Light** | You came for the caves, the house and your friends, and fights may be kind |
-| **Lamplight** (the normal one) | You want to be surprised, to lose now and then, and to win because you learned |
-| **Low Flame** | You know the warnings, and you want the bosses to know something new |
-| **Last Match** | You have seen the ending, and you want a story to tell |
+| **Free Build** | You want to build and play about, and gathering is in your way |
+| **Gentle** | You came for the caves, the house and your friends, and fights may be kind |
+| **Normal** | You want to be surprised, to lose now and then, and to win because you learned |
+| **Hard** | You know the warnings, and you want the bosses to know something new |
+| **Very Hard** | You have seen the ending, and you want a story to tell |
 
 ### What changes
 
-| | Night Light | Lamplight | Low Flame | Last Match |
+| | Gentle | Normal | Hard | Very Hard |
 |---|---|---|---|---|
-| **Rules** | Warnings last a third longer. At most 2 Mobs attack at once. Alone, you get up by yourself once in each boss fight | As in all sheets | Every boss has the new rule of its [harder version](bosses-and-their-weapons.md#harder-versions) from the start. Mobs have their extra move before the Turning Point too. At most 4 attack at once | All of Low Flame. In the last third of its health, a boss joins two attacks together. Each player can be revived only once in a boss fight |
+| **Rules** | Warnings last a third longer. At most 2 Mobs attack at once. Alone, you get up by yourself once in each boss fight | As in all sheets | Every boss has the new rule of its [harder version](bosses-and-their-weapons.md#harder-versions) from the start. Mobs have their extra move before the Turning Point too. At most 4 attack at once | All of Hard. In the last third of its health, a boss joins two attacks together. Each player can be revived only once in a boss fight |
 | **A normal hit costs** | Half a flame | One flame | One flame | One and a half |
 | **A heavy hit costs** | One | Two | Two | Three |
 | **Boss health** | Three quarters | Full | Full | A quarter more |
@@ -35,18 +35,18 @@ Chosen when a World is made. The mode belongs to the World.
 
 A **flame** is a fifth of your full health, as on the screen, in gear of the same stage.
 
-- **One hit never takes more than 90% of your full health,** in any mode. Without this, old gear in Last Match would mean sudden ends (calculated: a heavy hit in gear two stages old would cost 118%).
+- **One hit never takes more than 90% of your full health,** in any mode. Without this, old gear in Very Hard would mean sudden ends (calculated: a heavy hit in gear two stages old would cost 118%).
 - **Two joined attacks** each keep their own full warning, and there is always one place or move that answers both. Each pair is chosen by hand. It is never left to chance.
-- **Low Flame costs us little:** it uses rules and moves we make anyway.
+- **Hard costs us little:** it uses rules and moves we make anyway.
 
 ### What it gives
 
 | Mode | Reward |
 |---|---|
-| Night Light | Everything Lamplight gives: every boss, weapon, find and the ending. No screen ever calls it easy |
-| Lamplight | The game. After the ending, harder bosses open here as well |
-| Low Flame | Beating a **harder** boss gives its Accessory a second rule. *Soft Collar* also rings when something heavy is about to hit. *Air Hose* also gives air to the friend on your thread. Lamplight players earn the same after the ending, so it comes earlier here, not only here |
-| Last Match | The boss's trophy, surely, with its last pose and the names of everybody who was there. Nothing that makes you stronger |
+| Gentle | Everything Normal gives: every boss, weapon, find and the ending. No screen ever calls it easy |
+| Normal | The game. After the ending, harder bosses open here as well |
+| Hard | Beating a **harder** boss gives its Accessory a second rule. *Soft Collar* also rings when something heavy is about to hit. *Air Hose* also gives air to the friend on your thread. Normal players earn the same after the ending, so it comes earlier here, not only here |
+| Very Hard | The boss's trophy, surely, with its last pose and the names of everybody who was there. Nothing that makes you stronger |
 
 ### May it be changed later?
 
@@ -54,9 +54,9 @@ A **flame** is a fifth of your full health, as on the screen, in gear of the sam
 
 ### A Steady Hand: one friend finds it harder
 
-Friends are rarely equally good. So **each player can switch on a Steady Hand for themselves,** in Night Light and Lamplight: hits cost them half. Nobody else's game changes, no reward is lost, and only that player sees the switch. This matters more than any mode, because it decides whether four friends can play one World.
+Friends are rarely equally good. So **each player can switch on a Steady Hand for themselves,** in Gentle and Normal: hits cost them half. Nobody else's game changes, no reward is lost, and only that player sees the switch. This matters more than any mode, because it decides whether four friends can play one World.
 
-### Free Hand, the builders' mode
+### Free Build, the builders' mode
 
 **You learn an item by giving some of it away, once. Then you can copy it for ever.**
 
@@ -64,7 +64,7 @@ Friends are rarely equally good. So **each player can switch on a Steady Hand fo
 |---|---|
 | Weapon, tool, Armour, Accessory, Outfit | 1 |
 | Furniture | 2 |
-| Potion, food, load | 10 |
+| Potion, food, special shot | 10 |
 | Material | 25 |
 | Block, back wall | 50 |
 
@@ -77,13 +77,13 @@ Friends are rarely equally good. So **each player can switch on a Steady Hand fo
 | Time: stop it, set it, up to 8 times as fast | Nothing hurts me |
 | Weather and the face of the moon dial | Fly |
 | Mobs: none, few, normal, many | Reach 15 Blocks |
-| Fights as in: Night Light, Lamplight, Low Flame, Last Match | Dig at once |
+| Fights as in: Gentle, Normal, Hard, Very Hard | Dig at once |
 | Spreading: on or off | |
 
 **How it stays apart**
 
-1. Free Hand has its own characters and Worlds, with their own frame in the lists. They never meet the others, because one copied sword would spoil a friend's hunt.
-2. **A copy may go in, nothing comes out.** You can copy any character or World into Free Hand. The first one stays as it was. So you can try out your castle, then build it for real.
+1. Free Build has its own characters and Worlds, with their own frame in the lists. They never meet the others, because one copied sword would spoil a friend's hunt.
+2. **A copy may go in, nothing comes out.** You can copy any character or World into Free Build. The first one stays as it was. So you can try out your castle, then build it for real.
 3. Joining a friend there without such a character, you are offered a copy of yours on the spot.
 4. No achievements there. The notebook works.
 
@@ -116,10 +116,10 @@ Friends are rarely equally good. So **each player can switch on a Steady Hand fo
 **Ten seconds from losing to fighting again.** This is what makes people say "once more".
 
 1. **Every boss's place has a lamp at its door.** Light it before you go in, and you come back to it.
-2. **What wakes a boss is used up only when you win.** The drowned watch and the Relief Slip come back to you.
+2. **What wakes a boss is used up only when you win.** The drowned watch and the Go-Home Note come back to you.
 3. **A boss you lost to waits.** Touch its door lamp and it begins again, whatever the hour. Without this, a lost fight with the Keeper would mean waiting for up to 24 minutes. The first meeting keeps its own moment.
 4. **What you had built inside is put back** as it stood when the fight began, with the Blocks that came back to you. If saving that costs too much, the Blocks are simply in your bag, as the boss sheet says.
-5. Nothing is dropped. Potions and loads you used are used.
+5. Nothing is dropped. Potions and special shots you used are used.
 
 ### What you lose, and how it comes back
 
@@ -181,12 +181,12 @@ Only outside boss fights, and only if nobody got you up:
 
 ### How everybody agrees
 
-1. Open **a Games Post,** a piece of furniture, or hold E on a friend for a quick duel.
+1. Open **a Games Post,** a piece of furniture, or press E on a friend for a quick duel.
 2. Choose the game. A ring of small lamps shows its ground, at most 40 × 20 Blocks.
-3. Each player who wants to play **steps in and holds E for 1 second.** Nobody can say yes for anybody else.
+3. Each player who wants to play **steps into the ring and presses E.** Nobody can say yes for anybody else.
 4. Three ticks, and it begins. Whoever stays out cannot be hit, pushed or pulled by it.
 
-Leaving the ring for 5 seconds is giving up. No game starts during a boss fight or World Event, and no Mob enters the ring. **Afterwards everybody has the health, Light, potions and loads they had before.** Nobody becomes a Ghost for good, drops anything or loses anything.
+Leaving the ring for 5 seconds is giving up. No game starts during a boss fight or World Event, and no Mob enters the ring. **Afterwards everybody has the health, Light, potions and special shots they had before.** Nobody becomes a Ghost for good, drops anything or loses anything.
 
 **Teams** are two against two, or one against three. A solid or a dashed ring at the feet shows the side, never a new colour: your lamp and flame still say who you are.
 
@@ -235,11 +235,11 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 
 | First | You | You get |
 |---|---|---|
-| **Somebody Lives Here** | Calm To Let with a chair | A door plate with your name |
+| **Somebody Lives Here** | Calm Nobody Home with a chair | A door plate with your name |
 | **Got You** | Catch a friend who had fallen more than 20 Blocks | The *hug*, for both |
 | **After You** | Fall in the same second as a friend | The *slow clap*, for both |
 | **Return to Sender** | Bring the Lost Postman's letter to its door | A letter box. Now and then there is something in it |
-| **It Has My Lamppost** | Beat Overdue after your own weapon hit you | A library stamp for your forehead |
+| **It Has My Street Lamp** | Beat Overdue after your own weapon hit you | A library stamp for your forehead |
 | **No Floor Today** | Cross three chambers without touching the ground | Shoes that leave tiny footprints on ceilings |
 | **Full House** | Four friends asleep in one Base | A blanket big enough for four |
 
@@ -249,12 +249,12 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 
 - **Pets** have a place of their own on the Gear page. They hide when a boss wakes, so they never cover a warning. You can pat them. Some carry a light about 4 Blocks wide.
   - *Odd Glove* waves at friends, and gives everybody a high five after a boss. From the Night of Lost Things.
-  - *Small Seven* is a lost numeral that trots behind you and falls over at seven o'clock. From a Falling Hour.
+  - *Small Seven* is a lost numeral that trots behind you and falls over at seven o'clock. From the Falling Hour.
   - *Paper Moth* sits on whoever has the most Light, so it leaves you when you cast. From the Moth Loft.
   - *Dust Cat* sleeps on the chest you open most. It moves in when a Base has ten chests.
 - **Small animals** are caught **by a tap of the thread, not with a net.** Lamp Sparrows, Button Snails and the tin frog come first. Keep them in jars, or let them go in your garden, and they stay. A snail in a jar gives bait every day, and is not used up. The tin frog on your shoulder looks towards the nearest chest.
 - **Creatures to ride** use the slot in the [weapons sheet](weapons-and-rarity.md#accessories): blade yes, healing on foot, folded away when a boss wakes. Throw your thread, and you leave the saddle swinging. A friend can sit behind you.
-  - *Small Cog Strider* steps over gaps 4 wide. It exists on paper.
+  - *Folding Wheel*, a small Stilt Wheel, steps over gaps 4 wide. It is already in the weapons sheet.
   - *Bath on Feet* walks along the bottom of water, with air inside.
   - *Newspaper Heron*, late, flies for 4 seconds, then glides.
 - **Carts and rails:** put rails down along your thread, like any line of Blocks. A cart runs at 18 a second, twice as fast as you, so a Small World takes about two minutes. **Throw your thread at a friend's cart and you are a train.** Jump from rail to rail, and lean out on the thread to take a coin. Old tram lines wait in the World, and after Neverback carts run by themselves.
@@ -263,12 +263,12 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 
 | When | What |
 |---|---|
-| **First World that can be dug** (400 × 120) | Falling: Ghosts in dug ground, the last lamp, the door lamp of the Belfry, quick tries. Arrow and ping. Only Lamplight |
-| **Smallest version** | Night Light and the Steady Hand. The bundle. Map, pins, the Long Thread, handing over, typed words. The notebook with Mob pages. Twelve signposts and eight stories. One pet (Odd Glove) and three small animals. *If time allows:* The Floor Is Brass |
-| **Next** | Free Hand. The Games Post with all three games, races, duels. Gestures. Carts and rails, with Neverback's gift. The Small Cog Strider |
-| **After the Turning Point is built** | Low Flame, Last Match, One Wick, the other pets and creatures to ride |
+| **First World that can be dug** (400 × 120) | Falling: Ghosts in dug ground, the last lamp, the door lamp of the Belfry, quick tries. Arrow and ping. Only Normal |
+| **Smallest version** | Gentle and the Steady Hand. The bundle. Map, pins, the Long Thread, handing over, typed words. The notebook with Mob pages. Twelve signposts and eight stories. One pet (Odd Glove) and three small animals. *If time allows:* The Floor Is Brass |
+| **Next** | Free Build. The Games Post with all three games, races, duels. Gestures. Carts and rails, with Neverback's gift. The Folding Wheel |
+| **After the Turning Point is built** | Hard, Very Hard, One Wick, the other pets and creatures to ride |
 
-**To cut, in order:** Last Match's joined attacks, duels "as you are", Newspaper Heron, Tug of Light. **Never cut:** quick tries, the Long Thread, the Steady Hand.
+**To cut, in order:** Very Hard's joined attacks, duels "as you are", Newspaper Heron, Tug of Light. **Never cut:** quick tries, the Long Thread, the Steady Hand.
 
 **Try early, two players, slow connection:**
 
@@ -282,7 +282,7 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 - **Lead Programmer (#21):** the last lamp, the bundle in the character's file, saving a boss's place at the start of a fight, four players in four places, who decides a hit in a duel.
 - **UI/UX:** G and the left stick for pings; half flames; a pet's slot; a button for riding; the words on each mode.
 - **Game Designer:** the second rule of each boss's Accessory, and which two attacks each boss joins.
-- **Level Designer:** a lamp at each boss's door. For Lost Property and To Let, the nearest lit lamp does its job.
-- **Writer:** names of modes, Firsts, pets and games, and one line for each Mob and each way to fall.
+- **Level Designer:** a lamp at each boss's door. For Lost Property and Nobody Home, the nearest lit lamp does its job.
+- **Writer:** names of Firsts, pets and games, and one line for each Mob and each way to fall.
 
 **Is it ours?** Modes, duels, pets and achievements belong to many games, and learning items to copy them is a rule Terraria has too. The Long Thread, the door lamp, the bundle that comes home, the Ghost you can steal and the three games come from our lamps and thread. Names were compared from memory only.

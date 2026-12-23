@@ -1,6 +1,6 @@
 # Project Lantern: game design
 
-Status: rewritten on 2026-12-23 by the Game Director, because the user decided that the game gets **all the features of Terraria** ([decision 15](decisions.md)). Numbers in brackets, such as (1.2), are the user's [list of features](proposal-terraria/brief.md); every one has a place here. Only the first fight exists; the rest is on paper, with working names.
+Status: rewritten on 2026-12-23 by the Game Director, because the user decided that the game gets **all the features of Terraria** ([decision 15](decisions.md)). Numbers in brackets, such as (1.2), are the user's [list of features](proposal-terraria/brief.md); every one has a place here. Only the first fight exists; the rest is on paper. Names and story: [our words](sandbox/words-and-story.md).
 
 "Project Lantern" is an internal code name; the public name is still open. Words in capitals are in [GLOSSARY.md](../GLOSSARY.md).
 
@@ -45,18 +45,18 @@ Swinging, pulling, passing Light and moving Ghosts are built. The rest is untrie
 
 ## The World
 
-Details: [The World](sandbox/world.md).
+Details: [The World](sandbox/world.md). What the player sees and presses: [screens and controls](sandbox/screens-and-controls.md).
 
 | Area | Decision |
 |---|---|
 | Making it (1.1) | Made by the computer from a seed, in three sizes, with special seeds and a choice of evil. Handmade boss places and treasure rooms are set into it |
-| Layers and Biomes (1.4, 1.7) | Five Layers, from open sky to molten brass. 13 Biomes and 15 small ones that give every kind of place on the user's list our own form |
+| Layers and Biomes (1.4, 1.7) | Five Layers, from the High Spray to the Low Fires. 13 Biomes and 15 small ones that give every kind of place on the user's list our own form |
 | Digging and placing (1.2, 1.3) | Dig, chop and place Blocks and back walls; shape slopes, half-blocks and platforms |
 | Light (1.5) | Your own circle grows with your Light. Lamps, ores and Biomes glow in colour. Darkness never hides a danger |
 | Liquids (1.6) | Water, molten brass and wax flow and mix; still water hangs where it is. Drowning, buckets and pumps: [liquids](sandbox/liquids.md) |
-| Spreading places (1.8) | A World starts with one evil: the Hush stops things, or the Verdigris lets them crumble. At the Turning Point the Overwind joins and drives things mad. They spread only while somebody plays, never into a Base. Lit lamps and tuning bells clean them |
-| Time, weather, dangers (1.9) | The clock's hand creeps to midnight and is dragged back: that is our day and night. A moon dial turns through four faces. Rain, storms, wind, falling clock pieces, and traps that warn |
-| The World changes (4.7) | Each main boss [changes something](sandbox/events-and-places.md) for everyone. The Turning Point is beating Long Patience: the water drops, old depths open, the Overwind wakes, and harder Mobs, ores and bosses arrive |
+| Spreading places (1.8) | A World starts with one evil: the Hush stops things, or the Crumble lets them give way. At the Turning Point the Hurry joins and drives things mad. They spread only while somebody plays, never into a Base. Lit lamps and tuning bells clean them |
+| Time, weather, dangers (1.9) | The clock's hand creeps to midnight and is dragged back: that is our day and night, the Bright and the Dim. A moon dial turns through four faces. Rain, storms, wind, falling clock pieces, and traps that warn |
+| The World changes (4.7) | Each main boss [changes something](sandbox/events-and-places.md) for everyone. The Turning Point is beating Long Patience: the water drops, old depths open, the Hurry wakes, and harder Mobs, ores and bosses arrive |
 | Finds (5.2) | Pots, chests, shrines, locked vaults and things to break open. Each player gets their own chest contents |
 
 ## Base, Residents and machines
@@ -65,7 +65,7 @@ Details: [The World](sandbox/world.md).
 |---|---|
 | Building (2.1) | Build freely, anywhere: walls, doors, furniture, chests, stations, lamps, decoration, paint |
 | Rooms that count (2.2) | A Resident needs walls, a door, a light, a table, a chair and enough space |
-| Residents (2.3) | Rescued clock figures move in. They sell for coins, heal, change Modifiers and give Quests |
+| Residents (2.3) | Rescued clock figures move in. They sell for coins, heal, change Tunings and give Quests |
 | Happiness and travel (2.4) | Residents like certain Biomes and neighbours. Happy ones sell cheaper and light a great lamp; you travel between great lamps |
 | Machines (5.3) | Strung threads join switches, plates, timers, pumps, traps, teleporters, logic gates and Blocks that turn solid or open |
 
@@ -87,16 +87,16 @@ Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and
 | Area | Decision |
 |---|---|
 | Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. 58 are designed: [the first forty](sandbox/weapons-and-rarity.md), eight of them chosen for the first step, and [the bosses' eighteen](sandbox/bosses-and-their-weapons.md) |
-| Classes (4.1) | Close, far, Light and helpers. Your gear makes your Class, so you can change it at any time. Light weapons spend the same Light that heals |
-| Rarity (4.9) | Every item has one, shown by colour **and** mark, with its own sound when it drops. Never a danger's colour |
-| Modifiers (4.3) | A weapon, an Accessory or a pick can carry one small change, never a bad one. A Resident shows three for coins, and you pick one |
+| Classes (4.1) | Steel (close), Shot (far), Spark (Light) and Flock (Helpers). Your gear makes your Class, so you can change it at any time. Spark weapons spend the same Light that heals |
+| Rarity (4.9) | Every item has one of six, from Quiet to Past Midnight, shown by colour **and** mark, with its own sound when it drops. Never a danger's colour |
+| Tunings (4.3) | A weapon, an Accessory or a pick can carry one small change, never a bad one. A Resident shows three for coins, and you pick one |
 | Armour and looks (4.2) | Armour has points and a set bonus. Accessories add one rule each and can be combined. An Outfit and dyes change only how you look. Sets of gear can be saved and swapped. Lamp shape and flame colour always show who you are |
 | Movement (4.4) | The Reel, Skim and Tailwind; extra jumps, boots, dashes, wings, creatures to ride, carts and rails. They save time and reach treasure, but are never the only key |
 | Growing (4.5) | Hidden spare flames give health for good, and spare wicks give room for Light |
 | Healing | Hitting Mobs and bosses fills Light. Healing spends it. Potions help |
 | Mobs | Each has a warning, an answer in our movement, and drops whose odds the notebook shows |
 | Bosses (4.6) | [Seven main bosses and four optional ones](sandbox/bosses-and-their-weapons.md), each a different kind of fight. Each has a place, a way to wake it and its own finds. A first win always gives what the next step needs. A Boss Part adds an extra reward. Beaten bosses can be fought again |
-| Difficulty (4.8) | [Five modes](sandbox/modes-and-together.md), chosen for each World: a free one for builders with item research, a gentle one, the normal one and two harder ones. Harder means a new rule, not only numbers. All but the free one can be switched later. Any player can make hits on themselves gentler |
+| Difficulty (4.8) | [Five modes](sandbox/modes-and-together.md), chosen for each World: Free Build, for builders, with item research; Gentle; Normal; Hard; Very Hard. Harder means a new rule, not only numbers. All but Free Build can be switched later. Any player can make hits on themselves gentler |
 
 **Bosses against digging:** their places have frames that cannot be dug, placed walls break when an attack touches them and come back to your bag, one clearly warned attack passes through Blocks, and leaving resets the fight.
 
@@ -117,7 +117,7 @@ Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and
 
 ### Who owns what (6.1)
 
-- **The player keeps** their character, bag, gear, coins, recipes and a small chest of their own, and takes them into any World. Free-mode characters and Worlds stay apart: a copy may go in, nothing comes out.
+- **The player keeps** their character, bag, gear, coins, recipes and a small chest of their own, and takes them into any World. Free Build characters and Worlds stay apart: a copy may go in, nothing comes out.
 - **The World keeps** its Blocks, Base, chests, Residents, Quests, beaten bosses and how far it has changed.
 - **A Guest who is ahead** keeps their gear, with its power, picks included, lowered to suit the World. The Host may switch this off.
 - **If the Host is offline**, chosen friends can continue the World. Only one Live Copy exists at a time.
@@ -139,11 +139,11 @@ This is years of work, not months. The [art estimate](proposal-terraria/art-dire
 
 **The smallest version that deserves the name:** one Small World that two to four friends want to come back to.
 
-- Lamp Streets, Silt Streets, Wheelhouse and Cisterns, with lit Blocks, day and dark.
+- Lamp Streets, Sunk Streets, Wheelhouse and Cisterns, with lit Blocks, the Bright and the Dim.
 - Free digging and building, comfort included. Three Residents with rooms.
 - All four Classes, with a few very different weapons each, Rarity, Armour and Accessories.
-- Four bosses: To Let (the house that stands up on the first evening), Old Hush, Neverback and The Little Minute. One World Event.
-- The normal and the gentle mode. Quick new tries, a map, and the Long Thread to a friend.
+- Four bosses: Nobody Home (the house that stands up on the first evening), Old Hush, Neverback and The Little Minute. One World Event.
+- Normal and Gentle. Quick new tries, a map, and the Long Thread to a friend.
 - Characters and Worlds saved separately.
 
 Everything else joins a World that already works. The order is the roadmap's job (#25).
