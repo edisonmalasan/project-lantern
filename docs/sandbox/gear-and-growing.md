@@ -76,7 +76,7 @@ So each point of Luck makes a chance one hundredth larger **than it was**: +50 t
 | **Hurting a beetle, a sparrow or a golden animal** | −10 | 8 minutes | 5 |
 | **An open umbrella in a room that counts** | −5 | while open | 5 |
 | **Breaking a mirror** | −10 | 7 minutes (it was going to be years) | 5 |
-| ***Soot Feather***, an Accessory: 8% more damage, and | −15 | worn | 5 |
+| ***Soot Feather***, an Accessory: 8% more damage, and | −15 | worn | 7 |
 
 **Coins in undo water:** throw coins in and they come back to nobody. `L` = +4 for 10 Mobs' worth, +8 for 50, +14 for 250, +20 for 1,000, by the prices of the furthest stage you have reached. It falls by 1 every minute. A new throw counts only if it is more than what is left.
 
@@ -172,7 +172,7 @@ One temper for each Popper. **Bottle Rocket** (section 5) and the Street Cannon 
 | Thing | What it does | Made from | Step |
 |---|---|---|---|
 | **Glow reed** → 6 | Throw it: light 8 Blocks wide for 5 minutes, also under water. Pick it up again | 1 glowbud, 1 glass | 5 |
-| **Sticky, bouncy, finding glow reed** | Sticks. Bounces. Ore, chests, pots and spare flames within 10 Blocks glint through the wall while it glows | + 1 thread wax; + 1 spring for 6; + 1 frost mint | 5 |
+| **Sticky, bouncy, finding glow reed** | Sticks. Bounces. Ore, chests, pots and spare flames within 10 Blocks glint through the wall while it glows | + 1 thread wax; + 1 spring for 6; + 1 gem for 6 | 5 |
 | **Folding Yard** | While you hold it, the grid of Spots lies over the World, with the width and height from where you pressed | 4 timber, 1 brass | 5 |
 | **Your thread measures too** | With the Yard in the bag, the thread shows its length in Blocks | – | 5 |
 | **Pocket instruments** | Twelve of them, see section 4, third tree | – | 4 to 7 |
@@ -216,8 +216,8 @@ Coats and boots stay as they are, with 10 of the stage's metal each. **Every new
 | 1 | Tin Pot: cage 6 Scrap, coat 10 Scrap and 2 felt, boots 6 Scrap | | | | 5 |
 | 2 | 10 snipper iron | 10 lead pipes | 10 candle wax | 10 buttons | 5 |
 | 3 | as it is | 10 springs | 40 lamp oil | 10 stamps | 5 |
-| 4 | 40 riveted plates | as it is | 10 water pearls | 10 living wood | 5 |
-| 5 | 10 magnet iron | 10 long strings | as it is | 10 kite cloth | 6 |
+| 4 | 40 riveted plates | as it is | 10 water pearls | 10 wheel parts | 5 |
+| 5 | 10 magnet iron | 10 long strings | as it is | 10 kite cloth | 7 |
 | 6 | 40 tight springs | 10 storm cloth | 10 vane feathers | as it is | 7 |
 | 7 | 60 white slag | 10 grease paint | 10 pale springs | 10 pale springs, 2 music boxes | 8 |
 | 8 | 6 steel quarters | 6 shot quarters | 6 spark quarters | 6 flock quarters | 8 |
@@ -336,7 +336,7 @@ Those that the trees need, and one for every job that nobody did yet.
 | *Third Step* | moving | A second paper step in the same jump, 1.5 high | Late Bloomer's hall, in the crown | 7 |
 | **Paper Stairs** | moving | *Second Step* + *Third Step* joined: 2.5, then 1.5 | Joining Bench | 7 |
 | *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Moth Loft, 1 in 40 | 7 |
-| *Bent Farthing, Soot Feather* | finding | section 1 | – | 5 |
+| *Bent Farthing, Soot Feather* | finding | section 1 | – | 5, 7 |
 | *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's Quests | 5 |
 | *Gentle hands, Master Thimble* | | in the [machines sheet](machines-and-building.md) | – | 5, 7 |
 
@@ -421,24 +421,24 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | Potion | Shelf | What it does | Made from | Step |
 |---|---|---|---|---|
 | **Thick Coat** | F | Armour + 5 + a tenth of yours | 2 lampcaps, 1 riveted plate | 5 |
-| **Full Lamp** | F | Full health a fifth larger. When it ends you lose only what is above | 2 rootfruit, 1 silt pearl | 5 |
-| **Strong Hand** | F | 8% more damage | 1 saltwort, 1 snipper iron | 5 |
-| **Good Ear** | F | A Clean Hit does three quarters more, not half | 1 glowbud, 1 bell bronze | 5 |
-| **Slow Embers** | F | After 5 s without being hurt: 1% health every 2 s, up to half | 3 glowbuds, 1 rootfruit | 5 |
-| **Quick Feet** | F | Run and swing (blades) a tenth faster | 2 frost mint, 1 spring | 5 |
-| **Prickly** | F | Whoever touches you gets half of what it did | 2 saltwort, 1 button | 5 |
+| **Full Lamp** | F | Full health a fifth larger. When it ends you lose only what is above | 3 lampcaps, 1 silt pearl | 5 |
+| **Strong Hand** | F | 8% more damage | 2 siltweed, 1 spring | 5 |
+| **Good Ear** | F | A Clean Hit does three quarters more, not half | 1 glowbud, 1 cog | 5 |
+| **Slow Embers** | F | After 5 s without being hurt: 1% health every 2 s, up to half | 3 glowbuds, 1 water pearl | 5 |
+| **Quick Feet** | F | Run and swing (blades) a tenth faster | 2 glowbuds, 1 spring | 5 |
+| **Prickly** | F | Whoever touches you gets half of what it did | 2 snipper iron, 1 button | 5 |
 | **Company** | F | One more helper key | 1 music box, 2 lampcaps | 5 |
-| **Long Light** | F | Big Sparks cost 2 instead of 3. Heals still 3 | 2 gale poppies, 1 lamp oil | 6 |
+| **Long Light** | F | Big Sparks cost 2 instead of 3. Heals still 3 | 2 gale poppies, 1 lamp oil | 7 |
 | **Thin Smoke** | F | Mobs see you half as far | 1 patina or Hush dust, 2 siltweed | 5 |
-| **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls | 1 frost mint, 1 gem | 5 |
+| **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls | 2 glowbuds, 1 gem | 5 |
 | **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 trip thread | 5 |
 | **Builder's** | W | Place a quarter faster, reach +1 | 1 lampcap, 1 brick, 1 thread wax | 5 |
-| **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 6 |
+| **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 7 |
 | **Dry Socks** | W | Walk on water and wax | 1 water pearl, 1 siltweed | 5 |
 | **Box Tide** | W | Drowned boxes come a third sooner | 1 riveted plate, 1 fishing bait, 1 siltweed | 6 |
 | **Upside** | W | **You fall up.** Press jump twice on the ground to turn it round and back. Lasts 2 minutes | 1 undo water, 2 gale poppies | 8 |
 | **Light potion** | – | 4 Light at once, then none for 45 s | 2 glowbuds, 1 lamp oil | 5 |
-| **Rest potion, strong** | – | 40% instead of 30, same wait. From stage 6 | 2 rootfruit, 1 cinderwort | 7 |
+| **Rest potion, strong** | – | 40% instead of 30, same wait. From stage 6 | 2 rootfruit, 1 gale poppy | 7 |
 | **Home potion** | – | To your bed, after 1 s. Not while a boss is awake | 1 lampcap, 1 stamp | 5 |
 | **Anywhere potion** | – | To a random safe place of this World. Nobody knows | 1 stamp, 1 patina or Hush dust | 5 |
 | **Luck potion,** small, middle, large | Luck | +10 for 5 min, +20 for 10, +30 for 15 | 1 water pearl and 1 glowbud; + 1 gem; + 1 golden animal | 5 |
@@ -452,7 +452,7 @@ Shot has special shots, Spark has Light. **A flask coats your blade, your baton 
 | Flask | Effect | Made from |
 |---|---|---|
 | **Lamp Fire** | Burning | 2 lamp oil, 1 glowbud |
-| **Deep Frost** | Cold | 1 Ice Block, 1 frost mint |
+| **Deep Frost** (step 6) | Cold | 1 Ice Block, 1 frost mint |
 | **Hot Wax** | Stuck | 3 candle wax |
 | **Slippery** | Slipping | 1 oil |
 | **Rust** | Open | 2 patina, or 2 Hush dust |
@@ -496,7 +496,7 @@ The weapons sheet left some out because others have them. The kind comes; the th
 | Comes back to you | **Coat Hanger** | Steel, 2 | Thrown, returns. Catch it **in the air**, and the next throw has two. Up to four | Lost Property, or 10 Scrap, 10 felt | 5 |
 | Short stabbing blade | **Letter Opener** | Steel, 1 | Quick stabs in eight directions. **The only blade you can use while a thread pulls you**, and it opens the bag of the Mob: a second material 1 in 5 | Dot's third Quest | 5 |
 | Repeater | **Coffee Grinder** | Shot, 5 | Turn the handle: the longer you hold, the faster, up to 9 a second, and the wider. Let go, and it goes on for a second by itself | 8 singing nickel, 6 cogs, 6 timber | 6 |
-| Flame thrower | **Stove Pipe** | Shot, 6 | A broad warm flame, 7 Blocks, Burning. **It eats lamp oil:** 1 for 5 s | 10 thunder tin, 10 lead pipes, 4 cinderwort | 7 |
+| Flame thrower | **Stove Pipe** | Shot, 6 | A broad warm flame, 7 Blocks, Burning. **It eats lamp oil:** 1 for 5 s | 10 thunder tin, 10 lead pipes, 4 oil | 7 |
 | Shoots money | **Small Change** | Shot, 4 | Shoots coins. The dearer the coin (you set it: 1, 5, 25 Mobs' worth for 100 shots), the harder: 90, 110, 130% | Sold by a travelling seller | 5 |
 | Rockets | **Bottle Rocket** | Shot, 4 | Shoots any Popper, with its temper. A quiet one leaves the ground whole | 8 blue copper, 6 glass, 2 Big Poppers | 5 |
 | Darts | **Drinking Straw** | Shot, 1 | Shoots seeds, any; nearly without sound. **Special shots last twice as long in it** | 1 lead pipe, 4 siltweed | 5 |
@@ -517,10 +517,10 @@ Furniture that helps. **Two kinds: those that work while you are near** (within 
 | 4 | **Grindstone** | touch | Steel and Lines: every tenth hit counts as a Clean Hit | 20 stone, 4 cold iron | 5 |
 | 5 | **Button Tin** | touch | 1 special shot in 5 is not used up | 10 buttons, 4 cold iron | 5 |
 | 6 | **Reading Lamp** | touch | Every third Big Spark costs 1 Light less | 4 blue copper, 2 gems, 1 lamp | 5 |
-| 7 | **Roll Call** (a board with hooks) | touch | One more helper key | 8 timber, 4 magnet iron, 2 stamps | 5 |
+| 7 | **Roll Call** (a board with hooks) | touch | One more helper key | 8 timber, 4 cogs, 2 stamps | 5 |
 | 8 | **Stage Plan** | touch | One more thing that stays in one place (box, tower, stove, prop) | Cue, first shelf | 5 |
 | 9 | **Street Fountain** | near (3 Blocks) | Stand in it: 3% health a second, until you are full. Then dry for you until the next Bright | 40 stone, 8 water pearls, 10 blue copper | 5 |
-| + | **Cake** | touch | 2 minutes: run and dig a fifth faster. 12 slices | 3 rootfruit, 4 glowbuds, 1 salt crystal | 5 |
+| + | **Cake** | touch | 2 minutes: run and dig a fifth faster. 12 slices | 6 glowbuds, 4 lampcaps, 1 silt pearl | 5 |
 | + | **Sun Pot** | near | A quarter fewer Mobs, and you run 5% faster | 1 planter, 3 glowbuds | 5 |
 
 **Helper keys, all in one place:** 1 at the start, 1 found in stage 3, 1 in stage 5, and + 1 or + 2 (set), + 1 (Company), + 1 (Roll Call). **Cut to 6 for each player**, and to 8 in On the Hour. The weapons sheet planned four. Four players with six each is 24 helpers for the Host: measure that before step 7, and lower the cut if it is too much.
@@ -627,7 +627,7 @@ In the mist of a place of remembrance ([living World](living-world.md), section 
 | **Finding glass** | 5 bottled mist, 4 glass, 4 blue copper | Shows unseen Blocks |
 | **Old photograph** | 1 bottled mist, 1 paper wing | A picture of who stands before it, a bit wrong |
 | **Pale furniture** (each) | 1 bottled mist, 6 timber | You see through it a little |
-| **Soot Feather** | 5 bottled mist, 1 vane feather | −15 Luck, 8% more damage (step 6) |
+| **Soot Feather** | 5 bottled mist, 1 vane feather | −15 Luck, 8% more damage (step 7) |
 | **Stopped pocket watch** | 1 bottled mist, 3 cogs | The Long Dim, for half the price |
 | **Lantern for the late** | 3 bottled mist, 1 lamp | Memorial lamp that shows the name and the last joke of whoever fell |
 
@@ -642,7 +642,7 @@ In the mist of a place of remembrance ([living World](living-world.md), section 
 | **Hand press** | Stop Press | Posters, pictures, Shaped Blocks | 7 |
 | **Night Desk** | House Rules, 10 black enamel, 20 timber | Everything from quarters and hours | 8 |
 
-**Beside a liquid:** some things are made at a Workbench or Clock Bench with that liquid within 3 Blocks, and it is not used up: water (silt Blocks → clay → **planter pots**), wax (**candles**, 4 from 1), molten brass (**brass Blocks**, half the ore). Step 6, brass 8.
+**Beside a liquid:** some things are made at a Workbench or Clock Bench with that liquid within 3 Blocks, and it is not used up: water (**planters**, with 2 silt in place of the rubble), wax (**candles**, 4 from 1), molten brass (**brass Blocks**, half the ore). Step 6, brass 8.
 
 ### The Night Desk
 
@@ -720,17 +720,17 @@ So the four weapons with which everybody began on the first evening are there ag
 | **Prize** | The boss's trophy in black, and a clock on your save with the hand at midnight |
 
 - **Not changed later:** a World in The Last Minute may be set down to Very Hard, never up again.
-- **Fair:** every pair "boss and borrowed attack" is chosen and tried by hand, one move answers both. 21 pairs. If a pair cannot be made fair, the boss borrows from the one before that.
+- **Fair:** every pair "boss and borrowed attack" is chosen and tried by hand, one move answers both. If a pair cannot be made fair, the boss borrows from the one before that.
 
 | Boss | Borrows | Boss | Borrows |
 |---|---|---|---|
-| Neverback | Old Hush's ring of sound | Late Bloomer | Wrong Number's reaching through a mouth |
-| The Little Minute | Neverback's run round the wall | The Two Who Went Up | Late Bloomer's pollen |
-| Long Patience | The Little Minute's bite from the ground | All About Me | The Two's double |
-| Brass Contrary | Long Patience's wave | House Rules | All About Me's shine, for one sign |
-| Cross Stitch, Stop Press, Wrong Number | Each from the one you beat before | The Keeper | House Rules: one sign, NO STANDING |
+| Neverback | Old Hush: Toll | Late Bloomer | Wrong Number: Hold the Line |
+| The Little Minute | Neverback: Shed | The Two Who Went Up | Late Bloomer: Pollen |
+| Long Patience | The Little Minute: Rain | All About Me | The Two: Tripwire |
+| Brass Contrary | Long Patience: Steam | House Rules | All About Me: Look at Me |
+| Cross Stitch, Stop Press, Wrong Number | One from the last of the three you beat | The Keeper | House Rules: one sign, NO STANDING |
 
-The others borrow from the boss of the same stage. The rest of the pairs belongs to the ticket.
+The others borrow from the boss of the same stage. Those pairs belong to the ticket.
 
 ## 9. Small gaps, closed
 
@@ -744,4 +744,68 @@ The others borrow from the boss of the same stage. The rest of the pairs belongs
 | Colours for all | Dye slots for Accessories you can see, pet, what you ride, thread end (never its cyan), helpers. **Moving dyes** (7) from odd plants: 1 plant a day somewhere in the World | 6 |
 | Ingredients from fish | Three: moon bream (Finder's), ink eel (Thin Smoke), lamp carp (Light). Each stands for one ingredient of that potion | 5 |
 | Mending a Tuning by mistake | You always see the old one beside the three new ones, and must choose | 4, as it is |
+
+## 10. What comes when
+
+**Steps 1 to 4 do not grow:** only the four foundations at the top of this sheet, three saved-set keys and the sign drawer (step 4). **So `tools/recipes.json` needs nothing from this sheet yet.**
+
+| Step | New from this sheet |
+|---|---|
+| 5 | Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 15 potions, Luck potion, flasks · 4 Lines · 8 weapons of new kinds · all placed helpers but one · mist |
+| 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours |
+| 7a | Thunder pick, first drill, Mole Mitts · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
+| 7b | 6th slot, Paper Stairs, Held Breath · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
+| 8a | Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 3 Lines · the seven upgrades, swapping, slipping |
+| 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · The Last Minute |
+
+**Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Garden, Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.
+
+**New materials:** tree seed (5), bottled mist (5), golden root and golden snail (golden finds, 5), three fish (5). Quarters, half an hour, hour, medal brass, star brass, Works parts are in the boss sheet's list. **Hand-checked with a small script:** no recipe here asks for a material that is built in a later step than the thing itself.
+
+## 11. What changes in other sheets
+
+I have not touched them.
+
+| Sheet | Change |
+|---|---|
+| [weapons](weapons-and-rarity.md) | Section 4: joining more than once; 5 slots become 7; cages for each Class; immune to effects at the end of a tree. Section 10: Luck exists. "Left out": the kinds in section 5 here |
+| [crafting](crafting-and-home.md) | Two potions become five shelves; six stations and four more; swapping is no longer only Crumb's |
+| [liquids](liquids.md) | A never-empty bucket of undo water, after The Keeper |
+| [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. **Sleepless Night there and The Long Dim in my boss sheet are the same Event, written twice on the same day:** I suggest The Long Dim's rule (you move the hand), and their fishing chance (1 catch in 5, 1 second of warning) and their three kinds |
+| [screens](screens-and-controls.md) | Key C, F1 to F3, seven slots, five shelves, Luck line, seven rings |
+| [modes](modes-and-together.md) | Empty Hands, The Last Minute |
+
+## 12. What it costs to draw
+
+One "small" is a thing in the bag with one picture; "middle" has moves of its own; "large" is a figure or a machine.
+
+| Things | How many | Each | Together |
+|---|---|---|---|
+| Picks, drills, axes and other tools | 17 | small, held in the hand | small |
+| Poppers | 1 new size, 6 tempers as bands of cloth | small | very small |
+| Lamp cages | 23 new | small: only the cage changes | **middle** |
+| Coats and boots | Tin Pot, The Quarters, 4 work sets | large, they move with the figure | **large** |
+| Set powers | 6 and 4 | small effects | middle |
+| Accessories | about 25, of which 8 are seen on the figure | small | middle |
+| Wings | 4 | middle, they unfold | middle |
+| To ride | 8 and 6 trophies (from boss drawings) | large | **large, the dearest here** |
+| Shapes | 3 | small | small |
+| Potions, flasks, dishes | about 30 | one bottle in 6 shapes and safe colours | small |
+| Lines | 12 | middle: one way to draw a moving rope, 12 skins | middle |
+| Weapons of new kinds and with an hour | 11 kinds (Gem Lamps in 4 glasses) and 8 | middle | **large** |
+| Placed helpers | 11 | small, with one small move | middle |
+| Vaults, benches | 6 | small | small |
+
+**Cheapest joy:** Tin Pot, Coat Hanger, Cake, Confetti, the Button. **Do without first:** Milk Float, Paper Airship, walking trophies, three of the Gem Lamps, two of the Quarter picks' looks.
+
+## 13. What I doubt
+
+1. **Helpers.** Six keys, two marks, a set that makes them strike together: Flock could become the strongest and the least readable Class. Everything about helpers needs a measured trial.
+2. **Wings and the thread.** I made the thread fill the wings at once. If people still stop swinging once they have wings, Quarter Wings go down to 7.
+3. **17.5 Blocks of height** changes which places are out of reach. The Level Designer should know before step 8.
+4. **Upside** (you fall up) turns the whole movement round: camera, thread, slopes. It is one potion, and it may cost as much as a boss. A cheap answer: only in seed 4, "Raining Upwards".
+5. **All My Yesterdays** needs the tricks of six weapons to work out of one. Easy if every weapon's trick is written so that something else can call it. The Lead Programmer should say so before many are built.
+6. **Eight more damage percent** (Pins, Strong Hand, Soot Feather, 8% each, with Biting) make about a third together. Boss health was not counted with that. It belongs into the numbers of step 6.
+7. **Slipping through Blocks** breaks "nothing passes through a Block". I made it one request to the Host with a known end, so it is a journey and not a movement.
+8. **Trust:** nobody has checked these names against other games. Good Ear, Company and Strong Hand are plain on purpose.
 
