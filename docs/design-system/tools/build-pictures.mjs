@@ -15,7 +15,7 @@ const tokens = JSON.parse(readFileSync(join(home, 'tokens.json'), 'utf8'));
 const colours = ':root{' + tokens.color.tokens.map(t => `--${t.name}:${t.value.game.startsWith('{') ? `var(--${t.value.game.slice(1, -1)})` : t.value.game}`).join(';') + '}';
 const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Texturina:opsz,wght@12..72,500&family=Alegreya+Sans:wght@500&display=block">';
 
-const MOMENTS = { fight: 3.42, 'weak-point': 3.1, slam: 1.62, sweep: 6.28, toll: 10.05 }; // Seconds into the fight.
+const MOMENTS = { fight: 3.42, 'weak-point': 3.1, slam: 1.62, sweep: 5.95, toll: 10.05 }; // Seconds into the fight.
 function moment(seconds) {
   const fight = new Stage.Fight(), room = Stage.room(), V = Stage.VIEW;
   fight.goTo(seconds);

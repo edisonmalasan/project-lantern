@@ -6,7 +6,7 @@
 
   const C = {
     abyss: '#080c14', ink: '#0b111b', deep: '#111c28', cloth: '#1c2a38', haze: '#203a44', mid: '#2f5560',
-    far: '#4b7a82', fog: '#8fb6b5', mist: '#9fb8bd', paper: '#efe8d8', edge: '#7fa9ae',
+    far: '#4b7a82', fog: '#8fb6b5', mist: '#9fb8bd', paper: '#efe8d8', lit: '#cfe6df', edge: '#7fa9ae',
     bronze: '#8a6b3c', bronzeLight: '#c19c5c', bronzeDark: '#3d3020', verdigris: '#3f7f78',
     steel: '#d9e6e8', steelDark: '#6f8a94',
     thread: '#63e2ff', threadCore: '#e9fcff', gold: '#ffcf5c',
@@ -15,10 +15,10 @@
 
   // The four Lantern Spirits. `cloak` runs from shade to light. `flame` runs from the heart outwards.
   const WHO = {
-    wick: { name: 'Wick', colour: '#ffcf5c', cloak: ['#1d1710', '#5e3c12', '#c98a2b'], flame: ['#fffbe8', '#ffe39a', '#ffb52e'], glass: '#6b420f', hip: 41, body: 36, head: 'round' },
-    reed: { name: 'Reed', colour: '#53c88f', cloak: ['#0d1c19', '#17503c', '#38a075'], flame: ['#f4fff6', '#bdf7d3', '#53c88f'], glass: '#114632', hip: 50, body: 42, head: 'tall' },
-    tallow: { name: 'Tallow', colour: '#f7f1d0', cloak: ['#1e1d1a', '#6b6450', '#c4ba9b'], flame: ['#ffffff', '#fdf8df', '#dccf9b'], glass: '#5f583f', hip: 31, body: 34, head: 'wide' },
-    glim: { name: 'Glim', colour: '#4b78fc', cloak: ['#0f1530', '#21388a', '#4a6fe6'], flame: ['#f3f7ff', '#a9c2ff', '#4b78fc'], glass: '#16286b', hip: 41, body: 38, head: 'hook' }
+    wick: { name: 'Wick', colour: '#ffc566', cloak: ['#0d0f15', '#241f21', '#5a4430'], line: '#c9935a', flame: ['#fffaf0', '#ffe2a6', '#f0a040'], glass: '#3a2310', hip: 42, body: 38, head: 'round' },
+    reed: { name: 'Reed', colour: '#7fdcb4', cloak: ['#0b1116', '#16262a', '#335850'], line: '#7cb8a2', flame: ['#f5fffa', '#c2f3dc', '#4fb98c'], glass: '#0f2f29', hip: 52, body: 44, head: 'tall' },
+    tallow: { name: 'Tallow', colour: '#f3ead0', cloak: ['#111217', '#2b2a2d', '#6e675c'], line: '#c4b99f', flame: ['#ffffff', '#fbf3dc', '#c9b88c'], glass: '#37322a', hip: 31, body: 34, head: 'wide' },
+    glim: { name: 'Glim', colour: '#8fb0ff', cloak: ['#0b0f1b', '#1a2340', '#3b4f86'], line: '#8ba4dc', flame: ['#f6f9ff', '#c0d2ff', '#5f86ee'], glass: '#131f45', hip: 42, body: 40, head: 'hook' }
   };
 
   let count = 0;
@@ -54,10 +54,11 @@
 
   // An arm or a leg. The lamp above catches its front edge, so that it can still be seen where everything behind it is dark.
   function limb(x1, y1, x2, y2, w1, w2, w) {
-    const a = Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2, c = Math.cos(a) * 0.5, s = Math.sin(a) * 0.5;
-    return taper(x1, y1, x2, y2, w1, w2, C.ink) + line(`M${n(x1 - c * w1)} ${n(y1 - s * w1)}L${n(x2 - c * w2)} ${n(y2 - s * w2)}`, w.cloak[2], 1.5, 'opacity=".75"');
+    const a = Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2, c = Math.cos(a) * 0.55, s = Math.sin(a) * 0.55;
+    w1 *= 0.72; w2 *= 0.72;
+    return taper(x1, y1, x2, y2, w1, w2, C.ink) + line(`M${n(x1 - c * w1)} ${n(y1 - s * w1)}L${n(x2 - c * w2)} ${n(y2 - s * w2)}`, w.line, 0.8, 'opacity=".6"');
   }
-  const foot = w => p('M-1.8 -4C-0.6 -4.6 1.4 -3.8 2.2 -2.4L8 -0.3C8.6 0.5 7.6 1 6.4 1H-1.4C-2.6 0.4 -2.6 -2.6 -1.8 -4Z', C.ink) + line('M1.6 -2.2L6.6 -0.5', w.cloak[2], 1.3, 'opacity=".75"');
+  const foot = w => p('M-1.5 -4C-0.4 -4.4 1 -3.6 1.8 -2.2L9 0.2C9 0.9 7.6 1 6.4 1H-1C-2 0.4 -2.2 -2.6 -1.5 -4Z', C.ink) + line('M1.4 -2.2L7 -0.2', w.line, 0.8, 'opacity=".6"');
 
   function leg(x, y, angles, length, w) {
     const [kx, ky] = at(x, y, angles[0], length * 0.48);
@@ -68,50 +69,46 @@
   }
 
   // One strip of the cloak: a rigid piece hinged at the collar. The lamp lights its top, its torn tip is in shadow.
-  function strip(x, y, angle, length, width, bend, w, front, inkLine) {
+  function strip(x, y, angle, length, width, bend, w, front) {
+    const h = width / 2, l = length, q = (a, b) => `${n(a * h + bend * b * b)} ${n(b * l)}`;
     const [id, def] = linear(front
-      ? [[0, w.cloak[2]], [0.34, w.cloak[2]], [0.7, w.cloak[1]], [1, w.cloak[0]]]
-      : [[0, w.cloak[1]], [0.5, w.cloak[1]], [1, w.cloak[0]]]);
-    const h = width / 2, l = length;
-    const d = `M${n(-h * 0.5)} -4C${n(-h * 0.85)} ${n(l * 0.2)} ${n(-h * 1.05 + bend * 0.2)} ${n(l * 0.44)} ${n(-h * 0.86 + bend * 0.5)} ${n(l * 0.72)}L${n(-h * 0.5 + bend * 0.6)} ${n(l * 0.7)}C${n(-h * 0.36 + bend * 0.8)} ${n(l * 0.84)} ${n(bend - h * 0.1)} ${n(l * 0.93)} ${n(bend * 1.25)} ${n(l * 1.08)}C${n(h * 0.3 + bend)} ${n(l * 0.92)} ${n(h * 0.74 + bend * 0.7)} ${n(l * 0.78)} ${n(h * 0.86 + bend * 0.45)} ${n(l * 0.58)}C${n(h * 0.98 + bend * 0.2)} ${n(l * 0.4)} ${n(h * 0.86)} ${n(l * 0.18)} ${n(h * 0.5)} -4Z`;
-    const fold = `M${n(h * 0.1)} 7C${n(h * 0.2)} ${n(l * 0.3)} ${n(h * 0.24 + bend * 0.5)} ${n(l * 0.55)} ${n(bend * 0.95)} ${n(l * 0.84)}`;
-    return g(def + p(d, `url(#${id})`, `stroke="${C.ink}" stroke-width="${inkLine ?? 2}" stroke-linejoin="round"`) +
-      line(fold, C.ink, 1.1, 'opacity=".5"'), `translate(${n(x)} ${n(y)}) rotate(${n(-angle)})`);
+      ? [[0, w.cloak[2]], [0.3, w.cloak[1]], [0.72, w.cloak[0]], [1, w.cloak[0]]]
+      : [[0, w.cloak[1]], [0.45, w.cloak[0]], [1, w.cloak[0]]]);
+    const d = `M${q(-0.5, -0.06)}C${q(-0.86, 0.16)} ${q(-0.98, 0.4)} ${q(-1, 0.7)}C${q(-0.98, 0.84)} ${q(-0.9, 0.92)} ${q(-0.8, 1.02)}C${q(-0.72, 0.94)} ${q(-0.62, 0.9)} ${q(-0.52, 0.86)}C${q(-0.44, 0.98)} ${q(-0.26, 1.06)} ${q(-0.06, 1.16)}C${q(-0.02, 1.02)} ${q(0.08, 0.94)} ${q(0.2, 0.88)}C${q(0.34, 0.94)} ${q(0.5, 1)} ${q(0.62, 1.08)}C${q(0.7, 0.96)} ${q(0.92, 0.84)} ${q(0.96, 0.66)}C${q(1, 0.4)} ${q(0.82, 0.16)} ${q(0.5, -0.06)}Z`;
+    const brush = (a, b, from, to, wide) => p(`M${q(a, from)}C${q(a * 1.5, from + (to - from) * 0.35)} ${q(b * 1.2, from + (to - from) * 0.7)} ${q(b, to)}C${q(b * 1.2 + wide, from + (to - from) * 0.66)} ${q(a * 1.5 + wide * 1.5, from + (to - from) * 0.33)} ${q(a, from)}Z`, w.line, `opacity="${front ? 0.42 : 0.2}"`);
+    const [edge, edgeDef] = linear([[0, w.line, front ? 0.9 : 0.4], [0.75, w.line, 0.18], [1, w.line, 0]]);
+    return g(def + edgeDef + p(d, `url(#${id})`) + brush(-0.12, -0.36, 0.08, 0.8, 0.07) + brush(0.22, 0.34, 0.14, 0.72, 0.06) + (front ? brush(0.05, 0.02, 0.3, 0.98, 0.05) : '') +
+      line(`M${q(-0.5, -0.02)}C${q(-0.86, 0.16)} ${q(-0.98, 0.4)} ${q(-0.99, 0.7)}`, `url(#${edge})`, 1), `translate(${n(x)} ${n(y)}) rotate(${n(-angle)})`);
   }
 
-  function eyes(kind, x, y, s) {
-    const e = (dx, d) => g(d, `translate(${n(x + dx)} ${n(y)}) scale(${s})`);
-    const shapes = {
-      open: ['M0.4 -7C2.6 -6.4 3 -2 2.5 1.4C2.1 4.6 1.2 6.2 0 6.2C-1.7 6 -2.7 3 -2.4 -0.6C-2.1 -4 -1.2 -6.8 0.4 -7Z', 'M-0.2 -7C1.7 -6.6 2.7 -3.4 2.5 0.2C2.3 3.6 1.3 6.2 0 6.2C-1.6 6 -2.6 3.4 -2.5 0C-2.4 -3.6 -1.8 -6.8 -0.2 -7Z'],
-      fierce: ['M-3 -4.2L3 -0.6C3 2.6 1.6 4.6 -0.2 4.6C-2.4 4.4 -3.4 0.4 -3 -4.2Z', 'M3 -4.2L-3 -0.6C-3 2.6 -1.6 4.6 0.2 4.6C2.4 4.4 3.4 0.4 3 -4.2Z'],
-      soft: ['M-3.4 1.2C-1.8 -2 1.8 -2 3.4 1.2C1.6 -0.2 -1.6 -0.2 -3.4 1.2Z', 'M-3.4 1.2C-1.8 -2 1.8 -2 3.4 1.2C1.6 -0.2 -1.6 -0.2 -3.4 1.2Z'],
-      hurt: ['M-3.2 -3L3 0L-3.2 3L-1 0Z', 'M3.2 -3L-3 0L3.2 3L1 0Z'],
-      wide: ['M0 -6.2C3 -6.2 3.6 -2 3.4 0.6C3.2 4 1.6 6 0 6C-2 6 -3.4 3.6 -3.4 0.4C-3.4 -3 -2.2 -6.2 0 -6.2Z', 'M0 -6.2C3 -6.2 3.6 -2 3.4 0.6C3.2 4 1.6 6 0 6C-2 6 -3.4 3.6 -3.4 0.4C-3.4 -3 -2.2 -6.2 0 -6.2Z']
-    }[kind];
-    return e(-5 * s, p(shapes[0], C.ink)) + e(5 * s, p(shapes[1], C.ink));
+  function eyes(kind, x, y, s, colour) {
+    const e = (dx, d, turn, sx, sy) => g(p(d, colour || '#ffffff'), `translate(${n(x + dx * s)} ${n(y)}) rotate(${turn}) scale(${n(sx * s)} ${n(sy * s)})`);
+    const tongue = 'M0 8.4C-2.6 8 -3.4 4.8 -2.7 1.6C-2 -1.8 -0.4 -4.6 0.6 -9.6C1.6 -5 3 -2 3 1.6C3 5.2 2.4 8 0 8.4Z', closed = 'M-4 0.6C-2 -1.6 2 -1.6 4 0.6C2 0 -2 0 -4 0.6Z';
+    const [a, b] = { open: [[-6, tongue, -4, 1, 1], [6, tongue, 4, 1, 1]], fierce: [[-6, tongue, -34, 1, 0.82], [6, tongue, 34, 1, 0.82]], soft: [[-6, closed, 0, 1, 1.3], [6, closed, 0, 1, 1.3]], hurt: [[-6, tongue, 58, 0.8, 0.6], [6, tongue, -58, 0.8, 0.6]], wide: [[-6.4, tongue, -2, 1.24, 1.12], [6.4, tongue, 2, 1.24, 1.12]] }[kind];
+    return e(...a) + e(...b);
   }
 
   // The flame is the face. `h` is its height (1 is calm), `tilt` leans it away from the movement.
   function flame(x, y, w, s, f) {
-    const [id, def] = radial([[0, w.flame[0]], [0.62, w.flame[0]], [0.86, w.flame[1]], [1, w.flame[2]]], { cx: 0.52, cy: 0.66, r: 0.62 });
-    const h = 32 * f.h, t = f.tilt;
-    const d = `M0 0C-10 0 -14 -7 -13 -14C-12 -21 -7 -${n(h * 0.62)} ${n(t * 0.5 - 3)} -${n(h * 0.8)}C${n(t * 0.8 - 1)} -${n(h * 0.9)} ${n(t)} -${n(h)} ${n(t + 1)} -${n(h * 1.02)}C${n(t * 0.7 + 4)} -${n(h * 0.84)} ${n(t * 0.3 + 8)} -${n(h * 0.7)} 11 -20C15 -11 11 0 0 0Z`;
-    return g(def + p(d, `url(#${id})`) + (f.eyes ? eyes(f.eyes, 2.6, -11.5, 0.98) : ''), `translate(${n(x)} ${n(y)}) scale(${s})`);
+    const h = 32 * f.h, t = f.tilt, [id, def] = radial([[0, w.flame[2], 0.95], [0.45, w.flame[2], 0.6], [1, w.flame[2], 0]], { cx: 0.5, cy: 0.62, r: 0.55 });
+    const d = `M0 1C-11 0 -15 -7 -14 -14C-13 -21 -7 -${n(h * 0.62)} ${n(t * 0.5 - 3)} -${n(h * 0.84)}C${n(t * 0.8 - 1)} -${n(h * 0.94)} ${n(t)} -${n(h * 1.04)} ${n(t + 1)} -${n(h * 1.1)}C${n(t * 0.7 + 4)} -${n(h * 0.88)} ${n(t * 0.3 + 8)} -${n(h * 0.72)} 12 -20C16 -11 12 0 0 1Z`;
+    return g(def + p(d, `url(#${id})`) + (f.eyes ? eyes(f.eyes, 0, -14, 0.98, w.flame[0]) : ''), `translate(${n(x)} ${n(y)}) scale(${s})`);
   }
 
-  const collar = width => p(`M${-width} -5C${-width * 0.6} -8 ${width * 0.6} -8 ${width} -5L${width * 0.84} 3C${width * 0.4} 5.6 ${-width * 0.4} 5.6 ${-width * 0.84} 3Z`, C.ink) +
-    line(`M${-width * 0.72} -2.6C${-width * 0.3} -4.6 ${width * 0.3} -4.6 ${width * 0.72} -2.6`, C.edge, 1.1, 'opacity=".55"');
+  // Fine metal: a dark shape with one hair-thin light along its top.
+  const collar = width => p(`M${-width * 0.8} -7L${width * 0.8} -7L${width} -3C${width * 0.6} -1.4 ${width * 0.7} 1 ${width * 0.5} 3.4C${width * 0.2} 5 ${-width * 0.2} 5 ${-width * 0.5} 3.4C${-width * 0.7} 1 ${-width * 0.6} -1.4 ${-width} -3Z`, C.ink) +
+    line(`M${-width * 0.86} -3.6C${-width * 0.3} -5 ${width * 0.3} -5 ${width * 0.86} -3.6`, C.edge, 0.8, 'opacity=".6"');
 
   // The mantle that joins the strips. It catches the most light.
   const cowl = (w, half) => {
-    const [id, def] = linear([[0, w.flame[2]], [0.45, w.cloak[2]], [1, w.cloak[1]]]);
-    return def + p(`M${-half * 0.62} -3C${-half * 0.9} 3 ${-half * 1.05} 8 ${-half * 1.16} 15C${-half * 0.8} 12.6 ${-half * 0.6} 13 ${-half * 0.42} 19C${-half * 0.1} 13.6 ${half * 0.2} 13.6 ${half * 0.44} 18C${half * 0.62} 12.6 ${half * 0.86} 11.6 ${half * 1.12} 13.4C${half * 1.02} 7 ${half * 0.88} 3 ${half * 0.62} -3Z`, `url(#${id})`, `stroke="${C.ink}" stroke-width="2" stroke-linejoin="round"`);
+    const [id, def] = linear([[0, w.line], [0.16, w.cloak[2]], [1, w.cloak[1]]]), leaf = (x, wide, long, turn) => g(p(`M${-wide * 0.5} -1C${-wide * 0.8} ${long * 0.4} ${-wide * 0.3} ${long * 0.8} 0 ${long}C${wide * 0.3} ${long * 0.8} ${wide * 0.8} ${long * 0.4} ${wide * 0.5} -1Z`, `url(#${id})`) + line(`M0 2C${-wide * 0.1} ${long * 0.4} 0 ${long * 0.7} 0 ${long * 0.9}`, C.ink, 0.8, 'opacity=".7"') + line(`M${-wide * 0.5} -1C${-wide * 0.8} ${long * 0.4} ${-wide * 0.3} ${long * 0.8} 0 ${long}`, w.line, 0.7, 'opacity=".65"'), `translate(${n(x)} 0) rotate(${turn})`);
+    return def + leaf(-half * 0.62, half * 0.62, 24, 24) + leaf(half * 0.62, half * 0.62, 22, -24) + leaf(-half * 0.3, half * 0.66, 27, 9) + leaf(half * 0.34, half * 0.66, 26, -10) + leaf(0, half * 0.6, 23, 0);
   };
 
   function glassFill(w, lit) {
     return lit
-      ? radial([[0, w.flame[1], 0.95], [0.55, w.flame[2], 0.72], [1, w.glass, 0.96]], { cx: 0.52, cy: 0.66, r: 0.68 })
-      : radial([[0, C.mid, 0.5], [1, C.deep, 0.85]]);
+      ? radial([[0, w.flame[2], 0.95], [0.5, w.glass, 0.98], [1, C.abyss, 0.98]], { cx: 0.5, cy: 0.66, r: 0.74 })
+      : radial([[0, C.mid, 0.4], [1, C.abyss, 0.9]]);
   }
 
   // Heads sit on the collar at 0,0. Each has its own outline, because shape is what tells friends apart.
@@ -121,33 +118,36 @@
     round(w, lit) {
       const [id, def] = glassFill(w, lit);
       return {
-        glass: def + p('M-13 -4C-24 -9 -27 -22 -23 -33C-20 -41 -13 -45 0 -45C13 -45 20 -41 23 -33C27 -22 24 -9 13 -4Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="3"`),
-        flame: { x: 0, y: -6, s: 1, h: 1 },
-        front: line('M-17 -7C-22 -18 -22 -30 -17 -41', C.ink, 2) + line('M17 -7C22 -18 22 -30 17 -41', C.ink, 2) +
-          p('M-30 -39C-26 -45 -20 -46 -17 -51C-12 -60 -6 -63 0 -63C7 -63 13 -59 17 -51C20 -46 26 -45 30 -39C20 -42 10 -42.5 0 -42.5C-10 -42.5 -20 -42 -30 -39Z', C.ink) +
-          line('M-15 -50C-11 -57 -5 -60 1 -60', C.edge, 1.8, 'opacity=".9"') + (lit ? line('M-25 -41.6C-17 -44 -8 -44.4 0 -44.4C8 -44.4 17 -44 25 -41.6', w.flame[2], 1.5, 'opacity=\".7\"') : '') + collar(15),
-        loose: { at: [0, -61], swing: 1, art: `<ellipse cx="0" cy="-9" rx="6.4" ry="8" fill="none" stroke="${C.ink}" stroke-width="3"/>` }
+        glass: def + p('M-11 -6C-20 -11 -23 -29 -15 -42L15 -42C23 -29 20 -11 11 -6Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="1.8"`),
+        flame: { x: 0, y: -8, s: 0.96, h: 1 },
+        front: line('M-9.6 -6.6C-15 -18 -15 -32 -10 -42', C.ink, 1.3) + line('M9.6 -6.6C15 -18 15 -32 10 -42', C.ink, 1.3) + line('M-19.4 -25C-8 -21.6 8 -21.6 19.4 -25', C.ink, 0) +
+          line('M-18.4 -14C-21.6 -21 -21 -32 -17 -39', w.line, 0.9, `opacity="${lit ? 0.9 : 0.3}"`) +
+          p('M-25 -40.4C-14 -43 14 -43 25 -40.4C21 -43.4 17 -45 15.4 -47C14.6 -54 8 -59 2.4 -60.4L1.6 -66L0 -71L-1.6 -66L-2.4 -60.4C-8 -59 -14.6 -54 -15.4 -47C-17 -45 -21 -43.4 -25 -40.4Z', C.ink) +
+          line('M-12.6 -48.4C-11.4 -53.6 -7 -57.4 -2.4 -58.6', C.edge, 1, 'opacity=".85"') + line('M-14 -46.8C-6 -48.6 6 -48.6 14 -46.8', C.edge, 0.7, 'opacity=".45"') +
+          (lit ? line('M-21 -41.6C-10 -43.4 10 -43.4 21 -41.6', w.flame[2], 0.9, 'opacity=".9"') : '') + collar(14),
+        loose: { at: [0, -46], swing: 0.8, art: line('M-17 1C-23 -18 -13 -36 0 -37C13 -36 23 -18 17 1', C.ink, 1.9) + line('M-19 -8C-20 -22 -11 -34 -1 -35.6', C.edge, 0.7, 'opacity=".6"') + dot(-17, 1, 2, C.ink) + dot(17, 1, 2, C.ink) }
       };
     },
     tall(w, lit) {
       const [id, def] = glassFill(w, lit);
       return {
-        glass: def + p('M-11 -4L-16 -44L16 -44L12 -4Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"`),
-        flame: { x: 0.5, y: -6, s: 0.93, h: 1 },
-        front: line('M-13.4 -23L-6 -24M13.8 -23L8 -24', C.ink, 1.6) +
-          p('M-22 -41C-17 -45 -13 -52 -10 -62C-8 -70 -5 -80 1 -91C3 -80 7 -70 10 -62C13 -52 17 -45 23 -40C16 -43 8 -44 0 -44C-8 -44 -16 -43.5 -22 -41Z', C.ink) +
-          line('M-12 -52C-9 -60 -5 -74 0 -85', C.edge, 1.8, 'opacity=".9"') + (lit ? line('M-18 -43.4C-12 -45.6 -6 -46 0 -46C6 -46 12 -45.4 18 -43', w.flame[2], 1.5, 'opacity=\".7\"') : '') + collar(13),
-        loose: { at: [1, -88], swing: 0.5, art: p('M0 0C-8 -1 -15 3 -20 9C-13 8 -8 9 -4 12C-3 8 -1 4 0 0Z', C.ink) }
+        glass: def + p('M-9 -5L-15 -45L15 -45L9 -5Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="1.8" stroke-linejoin="round"`),
+        flame: { x: 0, y: -8, s: 0.88, h: 1 },
+        front: line('M-11.2 -40C-8 -47 8 -47 11.2 -40', C.ink, 1.1) + line('M0 -45V-40', C.ink, 1.1) + line('M-9.2 -10L-13.8 -42', w.line, 0.9, `opacity="${lit ? 0.9 : 0.3}"`) +
+          p('M-21 -43L-20 -49L-17.4 -45.6L-13 -47C-8 -56 -4 -74 0 -100C4 -74 8 -56 13 -47L17.4 -45.6L20 -49L21 -43C10 -45 -10 -45 -21 -43Z', C.ink) +
+          line('M-10.6 -49C-6.6 -58 -3 -74 -0.6 -90', C.edge, 1, 'opacity=".85"') + line('M-6.4 -62C-2 -63.4 2 -63.4 6.4 -62', C.edge, 0.7, 'opacity=".4"') + p('M-2.6 -55C-2.4 -59 -1 -61 0 -62C1 -61 2.4 -59 2.6 -55Z', w.line, 'opacity=".55"') +
+          (lit ? line('M-17 -44.4C-8 -46 8 -46 17 -44.4', w.flame[2], 0.9, 'opacity=".9"') : '') + collar(12),
+        loose: { at: [0, -92], swing: 0.9, art: p('M0 -1.4C-9 -4 -15 1 -23 -1C-19 1.6 -21 3 -25 4.4C-17 5.6 -9 2.4 0 2Z', w.cloak[2]) + line('M0 -1.4C-9 -4 -15 1 -23 -1', w.line, 0.8, 'opacity=".8"') }
       };
     },
     wide(w, lit) {
       const [id, def] = glassFill(w, lit);
       return {
-        glass: def + p('M-19 -3C-29 -7 -33 -15 -31 -23C-29 -30 -23 -33 0 -33C23 -33 29 -30 31 -23C33 -15 29 -7 19 -3Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="3"`),
-        flame: { x: -0.5, y: -5, s: 1, h: 0.78, most: 1.05 },
-        front: line('M-21 -5C-26 -13 -26 -22 -22 -31', C.ink, 2) + line('M21 -5C26 -13 26 -22 22 -31', C.ink, 2) +
-          p('M-44 -26C-33 -31 -25 -32 -20 -38C-15 -44 -8 -46 0 -46C9 -46 16 -44 20 -38C25 -32 34 -31 45 -26C30 -30 15 -31 0 -31C-15 -31 -30 -30 -44 -26Z', C.ink) +
-          line('M-17 -38C-13 -42 -7 -43.5 0 -43.5', C.edge, 1.8, 'opacity=".9"') + (lit ? line('M-36 -29C-24 -32.4 -12 -33 0 -33C12 -33 24 -32.4 36 -29', w.flame[2], 1.5, 'opacity=\".7\"') : '') + p('M-5 -45L-3.4 -54C-1 -56 2 -56 4 -54L5.4 -45Z', C.ink) + collar(18)
+        glass: def + p('M-17 -4C-27 -8 -31 -16 -28 -24C-25 -31 -18 -33 0 -33C18 -33 25 -31 28 -24C31 -16 27 -8 17 -4Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="1.8"`),
+        flame: { x: 0, y: -5, s: 0.94, h: 0.74, most: 1.05 },
+        front: line('M-16 -5C-21 -13 -21 -23 -17 -32', C.ink, 1.3) + line('M16 -5C21 -13 21 -23 17 -32', C.ink, 1.3) + line('M-25 -12C-28 -18 -27 -25 -23 -29', w.line, 0.9, `opacity="${lit ? 0.9 : 0.3}"`) +
+          p('M-47 -27C-34 -31 -24 -33 -18 -38.6C-14 -43 -8 -45.4 -4 -46L-3 -51L-5 -53.4L0 -59L5 -53.4L3 -51L4 -46C8 -45.4 14 -43 18 -38.6C24 -33 34 -31 47 -27C32 -30 16 -31.6 0 -31.6C-16 -31.6 -32 -30 -47 -27Z', C.ink) +
+          line('M-15 -38.6C-11.6 -41.8 -7 -43.6 -2.6 -44', C.edge, 1, 'opacity=".85"') + (lit ? line('M-38 -29C-24 -32 -12 -32.6 0 -32.6C12 -32.6 24 -32 38 -29', w.flame[2], 0.9, 'opacity=".9"') : '') + collar(17)
       };
     },
     // The body's own hood climbs over and carries the lamp in front, like a street lamp that has woken up.
@@ -155,9 +155,9 @@
       const [id, def] = glassFill(w, lit);
       return {
         base: p('M-15 3C-19 -12 -19 -30 -12 -44C-5 -58 12 -65 24 -59C32 -55 34 -47 31 -41C28 -48 21 -50 14 -46C5 -41 3 -29 7 -17C10 -9 13 -3 14 3C5 7 -7 7 -15 3Z', C.ink) +
-          line('M-12 -20C-12 -34 -5 -48 8 -54C14 -56.6 20 -56 24 -53', C.edge, 1.8, 'opacity=".9"') + line('M29.6 -45L29.6 -38', C.ink, 2.6) + g(collar(14), 'translate(0 1)'),
+          line('M-12 -20C-12 -34 -5 -48 8 -54C14 -56.6 20 -56 24 -53', C.edge, 1, 'opacity=".85"') + line('M-6 0C-9 -14 -7 -30 0 -40', w.line, 0.8, 'opacity=".4"') + line('M29.6 -45L29.6 -38', C.ink, 1.6) + g(collar(14), 'translate(0 1)'),
         lamp: { at: [29.6, -34], swing: 1 },
-        glass: def + p('M-10 4C-17 8 -19 19 -15 28C-12 33 -7 35 0 35C7 35 12 33 15 28C19 19 17 8 10 4Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="3"`),
+        glass: def + p('M-10 4C-17 8 -19 19 -15 28C-12 33 -7 35 0 35C7 35 12 33 15 28C19 19 17 8 10 4Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="1.8"`),
         flame: { x: 0, y: 32, s: 0.82, h: 0.86 },
         front: p('M-15 6C-12 -1 -6 -6 0 -6C6 -6 12 -1 15 6C10 3.4 5 3 0 3C-5 3 -10 3.4 -15 6Z', C.ink) + p('M-8 34C-4 32 4 32 8 34L5 39C2 40.4 -2 40.4 -5 39Z', C.ink)
       };
@@ -177,9 +177,8 @@
   const WEAPON = {
     blade: () => {
       const [id, def] = linear([[0, C.white], [0.5, C.steel], [1, C.steelDark]]);
-      return def + line('M-9 0H3', C.ink, 5) + dot(-9, 0, 3.6, C.ink) +
-        p('M2 -3.4L34 -4.4C36 -9.4 47 -9.4 49.4 -4.2L73 0L49.4 4.2C47 9.4 36 9.4 34 4.4L2 3.4C0.6 2 0.6 -2 2 -3.4Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="2.2" stroke-linejoin="round"`) +
-        dot(41.6, 0, 3.5, C.ink);
+      return def + p('M-13 0C-13 -2.6 -9 -3 -7.6 -0.9L2 -1.5V1.5L-7.6 0.9C-9 3 -13 2.6 -13 0Z', C.ink) +
+        p('M0 -2.1L40 -1.3C41 -7 53 -7.6 56 -1.5L86 0L56 1.5C53 7.6 41 7 40 1.3L0 2.1ZM43.4 0C43.4 5 52.6 5 52.6 0C52.6 -5 43.4 -5 43.4 0Z', `url(#${id})`, `fill-rule="evenodd" stroke="${C.ink}" stroke-width="1.1" stroke-linejoin="round"`) + line('M4 -0.5L38 -0.4M58 -0.4L78 -0.1', C.white, 0.6);
     },
     spear: () => {
       const [id, def] = linear([[0, C.white], [0.5, C.steel], [1, C.steelDark]]);
@@ -222,8 +221,8 @@
     const wide = w.head === 'wide', tall = w.head === 'tall';
     const [cx, cy] = at(0, hipY, 180 - base.lean, w.body + breathe * 0.6);
     const shoulder = at(0, hipY, 180 - base.lean, w.body - 7);
-    const lengths = tall ? [66, 70, 74, 62, 54] : wide ? [42, 44, 46, 42, 36] : [56, 58, 58, 50, 44];
-    const width = wide ? 27 : tall ? 18 : 19;
+    const lengths = tall ? [72, 80, 84, 76, 66] : wide ? [46, 50, 52, 48, 42] : [58, 65, 68, 61, 52];
+    const width = wide ? 34 : tall ? 23 : 25;
     const strips = base.strips.map((a, i) => ({ a: (wide ? a * 1.2 : a) + sway * (i - 2 ? 1.6 : 1), l: lengths[i], x: (i - 2) * (wide ? 6 : 3.4) }));
     const piece = (i, front) => strip(cx + strips[i].x, cy + 4, strips[i].a, strips[i].l, width, base.bend + sway, w, front);
     const armLength = 15;

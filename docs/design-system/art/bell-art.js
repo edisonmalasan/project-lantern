@@ -7,31 +7,28 @@
   const ATTACK = { slam: C.slam, sweep: C.sweep, toll: C.toll, snare: C.snare };
   const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
 
-  const BODY = 'M-58 -160C-84 -158 -98 -146 -101 -122C-105 -76 -98 -22 -101 36C-103 82 -110 112 -120 138L-120 160H120L120 138C110 112 103 82 101 36C98 -22 105 -76 101 -122C98 -146 84 -158 58 -160Z';
+  const BODY = 'M-46 -160C-70 -158 -84 -147 -88 -124C-93 -92 -90 -40 -94 12C-97 62 -104 104 -120 138L-120 160H120L120 138C104 104 97 62 94 12C90 -40 93 -92 88 -124C84 -147 70 -158 46 -160Z';
 
   function clapper(o) {
-    const [id, def] = radial([[0, '#e2c083'], [0.3, '#b08a4c'], [0.31, '#8a6b3c'], [0.66, '#6d5230'], [0.67, '#33261a'], [1, '#1d1712']], { cx: 0.3, cy: 0.26, r: 0.95 });
-    const swing = o.swing || 0;
-    return g(def + line('M0 -14V20', C.ink, 12) + line('M-2 -10V14', C.bronze, 3) +
-      p('M-13 16C-20 32 -40 44 -40 66C-40 82 -22 90 0 90C22 90 40 82 40 66C40 44 20 32 13 16C6 12 -6 12 -13 16Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="5"`) +
-      line('M-37 60C-20 68 20 68 37 60', C.ink, 3) + line('M-31 74C-16 81 16 81 31 74', C.ink, 2.4) +
-      p('M0 26L7 40L0 54L-7 40Z', C.ink) + p('M0 32L3 40L0 48L-3 40Z', C.gold) + line('M-25 42C-20 36 -15 31 -11 25', '#f6e3b6', 2.6, 'opacity=".8"'),
+    const [id, def] = linear([[0, '#1a140f'], [0.3, '#5c4527'], [0.42, '#b48d50'], [0.56, '#4e3a20'], [1, '#120f0d']], 0, 0, 1, 0.2), swing = o.swing || 0;
+    return g(def + line('M0 -14V20', C.ink, 9) + line('M-1.6 -10V14', C.bronze, 1.8) + p('M-9 14C-10 20 -16 22 -16 27C-16 32 16 32 16 27C16 22 10 20 9 14Z', C.ink) +
+      p('M-10 28C-14 42 -38 50 -40 68C-41 82 -22 86 -8 87L0 96L8 87C22 86 41 82 40 68C38 50 14 42 10 28Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="2.6" stroke-linejoin="round"`) +
+      line('M-39 64C-20 72 20 72 39 64', C.ink, 1.8) + line('M-38 67C-20 75 4 76 14 74.6', '#f0d9a4', 0.8, 'opacity=".7"') + line('M-34 77C-16 83 16 83 34 77', C.ink, 1.4) +
+      p('M0 38C5 46 5 53 0 58C-5 53 -5 46 0 38Z', C.ink) + p('M0 42C3 47 3 52 0 55C-3 52 -3 47 0 42Z', C.gold) + glow(0, 49, 22, C.gold, 0.5) + line('M-30 56C-26 50 -16 46 -12 38', '#f6e3b6', 1.2, 'opacity=".8"'),
       `translate(0 160) rotate(${n(swing)})`);
   }
 
   function eye(side, kind, colour, dim) {
-    // Drawn for the right eye and turned round for the left.
-    const socket = 'M12 -30C24 -50 58 -56 80 -40C74 -18 52 -4 30 -8C18 -10 10 -18 12 -30Z';
-    let inside;
-    if (kind === 'closed') {
-      inside = p(socket, C.ink) + line('M13 -26C28 -9 58 -10 79 -37', C.edge, 2.4, 'opacity=".6"') + line('M13 -30C30 -16 58 -18 78 -40', C.ink, 3);
-    } else if (dim) {
-      inside = p(socket, C.ink) + line('M24 -36L62 -18M58 -42L34 -14', C.steelDark, 3.4);
-    } else {
-      const slit = { open: 'M22 -28C34 -40 56 -44 70 -37C62 -22 46 -14 32 -16C25 -18 21 -22 22 -28Z', fierce: 'M22 -20C36 -28 56 -40 74 -44C68 -24 50 -10 34 -11C27 -12 22 -15 22 -20Z', wide: 'M18 -29C28 -46 58 -52 75 -40C70 -20 50 -7 32 -10C22 -13 16 -19 18 -29Z', half: 'M20 -26C36 -22 58 -26 74 -36C68 -20 50 -9 34 -11C26 -13 20 -18 20 -26Z' }[kind];
-      inside = p(socket, C.ink) + glow(47, -28, 54, colour, 0.6) + p(slit, colour) + p('M47 -36C51 -33 52 -26 48 -19C44 -23 43 -31 47 -36Z', C.white);
+    // Drawn for the right eye and turned round for the left. A long lid, as on a sleeping face.
+    const socket = 'M9 -24C17 -38 38 -48 62 -47C59 -31 43 -17 25 -17C14 -17 8 -19 9 -24Z';
+    let inside = p(socket, C.ink);
+    if (kind === 'closed') inside += line('M10 -24C24 -14 48 -22 62 -48', C.edge, 1.4, 'opacity=".8"') + line('M20 -16L17 -8M31 -17L31 -7M42 -22L46 -12M52 -31L59 -22', C.ink, 2) + line('M12 -29C26 -22 46 -30 58 -50', C.edge, 0.8, 'opacity=".45"');
+    else if (dim) inside += line('M18 -40L50 -22M46 -44L26 -19', C.steelDark, 1.8, 'opacity=".8"');
+    else {
+      const slit = { open: 'M14 -23C22 -37 40 -46 58 -47C52 -32 38 -21 25 -20C18 -20 13 -21 14 -23Z', fierce: 'M14 -20C26 -27 42 -39 60 -49C55 -31 40 -19 26 -18C19 -18 14 -18 14 -20Z', wide: 'M11 -24C18 -42 38 -52 61 -50C56 -32 42 -17 25 -17C16 -17 10 -19 11 -24Z', half: 'M14 -21C30 -22 46 -30 60 -44C54 -29 40 -19 26 -18C19 -18 14 -19 14 -21Z' }[kind];
+      inside += glow(36, -32, 62, colour, 0.75) + p(slit, colour) + p('M31 -41C35 -36 36 -28 33 -21C29 -26 28 -34 31 -41Z', C.white);
     }
-    return g(inside + line('M12 -30C24 -50 58 -56 80 -40', C.ink, 5), side < 0 ? 'scale(-1 1)' : '');
+    return g(inside + line('M9 -24C17 -38 38 -48 62 -47C70 -47 75 -51 78 -58', C.ink, 3) + line('M8 -31C17 -46 40 -55 64 -53', '#e8cf9c', 0.9, 'opacity=".5"'), side < 0 ? 'scale(-1 1)' : '');
   }
 
   // Options: attack ('slam' 'sweep' 'toll' 'snare'), grown (0 to 1), awake, broken, open, defeated, direction, x, y, scale, turn.
@@ -39,47 +36,50 @@
     o = o || {};
     const grown = o.attack ? o.grown ?? 1 : 0, hue = ATTACK[o.attack];
     const cold = o.broken || o.defeated;
-    let light = cold ? '#7d95a0' : '#a98146', base = cold ? '#3e525d' : '#6d5230', dark = cold ? '#141e27' : '#1d1712';
+    let light = cold ? '#7c8a87' : '#b08a4e', base = cold ? '#34403f' : '#523c22', dark = cold ? '#0f171d' : '#15110f';
     if (o.defeated) { light = '#4b5559'; base = '#2c3438'; dark = '#12171b'; }
     if (hue) { light = mix(light, hue, 0.24 * grown); base = mix(base, hue, 0.16 * grown); }
-    const [metal, metalDef] = linear([[0, dark], [0.12, dark], [0.13, base], [0.34, base], [0.36, light], [0.52, light], [0.55, base], [0.74, base], [0.76, dark], [1, dark]], 0, 0, 1, 0.12);
-    const [shade, shadeDef] = linear([[0, C.ink, 0.72], [0.22, C.ink, 0.08], [0.62, C.ink, 0.12], [1, C.ink, 0.66]]);
+    const [metal, metalDef] = linear([[0, light], [0.025, base], [0.12, dark], [0.28, base], [0.38, light], [0.47, base], [0.74, dark], [0.95, dark], [1, base]], 0, 0, 1, 0.08);
+    const [shade, shadeDef] = linear([[0, C.ink, 0.62], [0.2, C.ink, 0.06], [0.55, C.ink, 0.16], [0.86, C.ink, 0.62], [1, C.ink, 0.3]]);
     const clip = uid('c');
     const flare = o.attack === 'slam' ? 1 + 0.32 * grown : 1;
     const eyesKind = o.defeated || !(o.awake || o.attack) ? 'closed' : { slam: 'fierce', sweep: 'half', toll: 'wide', snare: 'half' }[o.attack] || 'open';
     const eyeColour = hue || C.gold;
 
-    const patina = o.defeated ? '' : p('M-112 -122C-100 -138 -70 -150 -40 -152C-44 -128 -52 -126 -56 -104C-60 -122 -70 -118 -74 -92C-78 -110 -88 -108 -92 -66C-98 -92 -106 -90 -112 -96Z', C.verdigris, 'opacity=".7"') +
-      p('M112 -122C104 -136 86 -148 66 -152C68 -134 76 -130 80 -112C84 -122 94 -116 98 -88C102 -100 108 -100 112 -104Z', C.verdigris, 'opacity=".5"') +
-      p('M-120 138C-112 112 -109 96 -108 74C-100 92 -98 108 -88 116C-92 126 -84 132 -86 144H-120Z', C.verdigris, 'opacity=".55"');
-    const band = y => line(`M-116 ${y}C-60 ${y + 11} 60 ${y + 11} 116 ${y}`, C.ink, 3.2) + line(`M-116 ${y + 22}C-60 ${y + 33} 60 ${y + 33} 116 ${y + 22}`, C.ink, 3.2) +
-      [-84, -56, -28, 0, 28, 56, 84].map(x => {
-        const dip = y + 11 + 7 * (1 - (x / 100) ** 2);
-        const lit = o.attack === 'toll' ? C.toll : C.ink;
-        return p(`M${x} ${n(dip - 8)}C${x + 5} ${n(dip - 2)} ${x + 4} ${n(dip + 6)} ${x} ${n(dip + 7)}C${x - 4} ${n(dip + 6)} ${x - 5} ${n(dip - 2)} ${x} ${n(dip - 8)}Z`, lit, o.attack === 'toll' ? `opacity="${n(0.3 + 0.7 * grown)}"` : '');
-      }).join('');
-    // A sleeping mask cast into the bronze.
-    const rim = mix(light, '#fff2d0', 0.35);
-    const face = 'M0 -112C30 -112 74 -96 86 -58C90 -34 74 -12 52 8C34 26 14 56 0 92C-14 56 -34 26 -52 8C-74 -12 -90 -34 -86 -58C-74 -96 -30 -112 0 -112Z';
-    const ribs = [1, -1].map(k => g(
-      line('M15 -92C36 -90 58 -80 70 -62M20 8C26 0 38 -4 48 -4M16 24C22 16 31 11 38 10M11 40C15 33 22 27 28 25M7 56C10 50 14 45 18 42', C.ink, 3.4) +
-      line('M17 -88C36 -86 54 -77 65 -62M22 12C27 5 37 1 45 1M18 28C23 21 30 16 35 15M12 44C16 37 21 32 25 30', rim, 1.5, 'opacity=".5"'), k < 0 ? 'scale(-1 1)' : '')).join('');
-    const mask = p(face, base) + p('M0 -112C-30 -112 -74 -96 -86 -58C-90 -34 -74 -12 -52 8C-34 26 -14 56 0 92Z', light, 'opacity=".55"') + ribs +
-      p('M0 -100C5 -82 12 -70 11 -48C10 -22 6 20 0 78C-6 20 -10 -22 -11 -48C-12 -70 -5 -82 0 -100Z', mix(light, '#fff2d0', 0.12), `stroke="${C.ink}" stroke-width="3.2" stroke-linejoin="round"`) + p('M0 -100C5 -82 12 -70 11 -48C10 -22 6 20 0 78Z', C.ink, 'opacity=".34"') +
-      line(face, C.ink, 4.4) + line('M-80 -62C-68 -92 -30 -106 -2 -106', rim, 2, 'opacity=".55"');
+    const rim = mix(light, '#fff2d0', 0.45);
+    const cutIn = (d, wide, o2) => line(d, C.ink, wide, 'opacity=".85"') + g(line(d, rim, wide * 0.42, `opacity="${o2 || 0.5}"`), `translate(0 ${n(wide * 0.7)})`);
+    const patina = o.defeated ? '' : p('M-92 -118C-86 -140 -66 -154 -44 -156C-50 -138 -58 -132 -60 -112C-64 -122 -70 -118 -72 -96C-76 -108 -82 -104 -84 -72C-88 -90 -92 -92 -96 -84Z', C.verdigris, 'opacity=".5"') +
+      p('M92 -120C86 -140 70 -152 54 -156C58 -140 66 -134 68 -116C72 -124 78 -116 80 -92C84 -102 88 -100 94 -96Z', C.verdigris, 'opacity=".34"') + p('M-118 138C-106 112 -100 92 -98 66C-92 88 -90 104 -80 110C-84 122 -76 130 -78 144H-120Z', C.verdigris, 'opacity=".42"') +
+      p('M-34 88C-32 100 -36 116 -30 134L-24 118C-22 128 -18 124 -16 112L-12 90Z', C.verdigris, 'opacity=".26"');
+    // Two bands: the hours as flames, and a line of writing that nobody in the city can still read.
+    const hours = [-72, -48, -24, 0, 24, 48, 72].map(x => { const y = -130 + 5 * (1 - (x / 90) ** 2); return p(`M${x} ${n(y - 9)}C${x + 4.4} ${n(y - 2)} ${x + 4} ${n(y + 6)} ${x} ${n(y + 7)}C${x - 4} ${n(y + 6)} ${x - 4.4} ${n(y - 2)} ${x} ${n(y - 9)}Z`, o.attack === 'toll' ? C.toll : C.ink, o.attack === 'toll' ? `opacity="${n(0.3 + 0.7 * grown)}"` : `stroke="${rim}" stroke-width=".7" stroke-opacity=".6"`); }).join('');
+    const marks = ['M0 0V16M-4 5H4', 'M-4 0C4 2 4 14 -4 16M2 8H6', 'M0 0C-7 6 -7 12 0 16M0 6V10', 'M-4 0V16M-4 8C2 8 4 4 4 0', 'M-4 2H4M0 2V16M-3 10L3 13', 'M4 0C-6 2 6 12 -4 16'];
+    let writing = '';
+    for (let i = -8; i <= 8; i++) { const x = i * 11.6; writing += g(line(marks[((i + 9) * 5 + (i > 1 ? 2 : 0)) % 6], rim, 1.3, `opacity="${n(0.75 - Math.abs(i) * 0.045)}"`), `translate(${n(x)} ${n(103 - (x / 100) ** 2 * 7)})`); }
+    const bands = cutIn('M-90 -146C-50 -138 50 -138 90 -146', 1.8) + cutIn('M-93 -116C-50 -108 50 -108 93 -116', 1.8) + cutIn('M-93 -110C-50 -102 50 -102 93 -110', 1) + cutIn('M-104 92C-60 101 60 101 104 92', 1.8) + cutIn('M-112 118C-60 128 60 128 112 118', 1.8) + hours + writing;
+    // The face: a calm mask cast into the bronze, with the minutes of a clock round it like a halo.
+    let halo = '';
+    for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, long = i % 5 === 0, c = Math.sin(a), d = -Math.cos(a); halo += `M${n(c * 76)} ${n(-10 + d * 84)}L${n(c * (long ? 90 : 81))} ${n(-10 + d * (long ? 97 : 89))}`; }
+    const face = 'M0 -98C34 -96 62 -78 65 -46C67 -8 46 34 22 64C12 76 5 82 0 88C-5 82 -12 76 -22 64C-46 34 -67 -8 -65 -46C-62 -78 -34 -96 0 -98Z';
+    const [skin, skinDef] = linear([[0, light], [0.4, base], [1, dark]], 0.1, 0, 0.9, 1);
+    const half = cutIn('M10 -66C22 -80 44 -84 62 -72', 1.6) + cutIn('M14 -2C18 14 14 32 6 50', 1.1, 0.4) + cutIn('M26 -8C32 8 26 28 14 46', 1.1, 0.4) + cutIn('M39 -14C46 2 40 20 26 38', 1.1, 0.4) + cutIn('M16 -86C34 -84 48 -78 56 -68', 0.9, 0.4);
+    const mask = line(halo, C.ink, 2.2) + line(halo, rim, 0.8, 'opacity=".45"') + skinDef + p(face, `url(#${skin})`) + half + g(half, 'scale(-1 1)') +
+      p('M0 -90C5 -74 9 -60 8 -44C7 -18 5 8 0 34C-5 8 -7 -18 -8 -44C-9 -60 -5 -74 0 -90Z', mix(light, '#fff2d0', 0.1), `stroke="${C.ink}" stroke-width="1.6" stroke-linejoin="round"`) + p('M0 -90C5 -74 9 -60 8 -44C7 -18 5 8 0 34Z', C.ink, 'opacity=".5"') +
+      line('M-7 56C-3 53 3 53 7 56', C.ink, 1.8) + line(face, C.ink, 2.6) + line('M-63 -48C-58 -74 -30 -90 -2 -92', rim, 1.1, 'opacity=".75"');
+    const flutes = [-0.94, -0.84, 0.84, 0.94].map(k => cutIn(`M${n(k * 86)} -104C${n(k * 92)} -80 ${n(k * 90)} -30 ${n(k * 94)} 12C${n(k * 97)} 46 ${n(k * 100)} 66 ${n(k * 104)} 86`, 1, k < 0 ? 0.5 : 0.24)).join('');
 
-    const lipShape = side => p('M0 0C40 4 80 3 120 -6L126 22C84 32 40 32 0 30Z', `url(#${metal})`, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round" transform="scale(${side} 1)"`);
+    const lipShape = side => p('M0 2C40 6 80 4 118 -5C120 6 124 14 128 21C84 32 40 33 0 31Z', `url(#${metal})`, `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round" transform="scale(${side} 1)"`);
     const lipY = 130;
     const lips = o.broken
       ? g(lipShape(-1), `translate(${o.open ? -16 : -6} ${lipY}) rotate(${o.open ? 15 : 7})`) + g(lipShape(1), `translate(${o.open ? 16 : 6} ${lipY}) rotate(${o.open ? -15 : -7})`)
-      : g(p('M-120 -6C-60 6 60 6 120 -6L126 22C70 34 -70 34 -126 22Z', `url(#${metal})`, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) +
-        line('M-112 4C-60 14 -10 14 20 13', mix(light, '#ffffff', 0.4), 2.6, 'opacity=".7"'), `translate(0 ${lipY}) scale(${n(flare)} 1)`);
+      : g(p('M-118 -5C-60 7 60 7 118 -5C120 6 124 14 128 21C70 34 -70 34 -128 21C-124 14 -120 6 -118 -5Z', `url(#${metal})`, `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"`) +
+        line('M-114 3C-60 14 -10 15 30 13', rim, 1.4, 'opacity=".85"') + line('M-120 14C-60 26 60 26 120 14', C.ink, 1.4, 'opacity=".8"'), `translate(0 ${lipY}) scale(${n(flare)} 1)`);
     const teeth = o.attack === 'slam'
       ? [-2, -1, 0, 1, 2].map(i => p(`M${i * 46 * flare - 17} 156L${n(i * 48 * flare)} ${n(156 + 46 * grown)}L${n(i * 46 * flare + 17)} 156Z`, C.slam, `stroke="${C.ink}" stroke-width="3.5" stroke-linejoin="round"`)).join('') : '';
     // A Sweep grows a clock hand out of the side it will swing towards.
     const way = o.direction || 1;
     const fin = o.attack === 'sweep'
-      ? g(p('M0 -15L78 -10C86 -26 116 -26 122 -9L186 0L122 9C116 26 86 26 78 10L0 15Z', C.steel, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + dot(101, 0, 8, C.sweep, `stroke="${C.ink}" stroke-width="3"`),
+      ? g(p('M0 -15L78 -10C86 -26 116 -26 122 -9L186 0L122 9C116 26 86 26 78 10L0 15Z', C.steel, `stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"`) + dot(101, 0, 8, C.sweep, `stroke="${C.ink}" stroke-width="3"`),
         `translate(${way * 96} 58) scale(${n(way * grown)} 1) rotate(8)`) : '';
     const inner = o.attack === 'toll' ? glow(0, 150, 150 * (0.4 + 0.6 * grown), C.toll, 0.75 * grown) : o.attack === 'slam' ? glow(0, 170, 140, C.slam, 0.5 * grown) : '';
 
@@ -87,22 +87,23 @@
     let wound = '';
     if (o.broken) {
       const cracks = 'M52 -158L40 -128L58 -108L34 -78L48 -52L26 -26M34 -78L10 -86M40 -128L18 -134M26 -26L30 4L8 30M-70 8L-46 26L-52 48L-22 58M60 60L38 66L30 58';
-      wound = line(cracks, C.ink, 7) + line(cracks, o.open ? C.thread : C.steelDark, 2);
+      wound = line(cracks, C.ink, 4) + line(cracks, o.open ? C.thread : C.steelDark, 1.3);
       wound += o.open
-        ? p('M0 2L22 26L40 34L46 66L66 82L44 104L38 132L14 140L0 160L-16 138L-40 130L-44 100L-66 80L-46 62L-38 32L-20 28Z', C.ink) + glow(0, 80, 150, C.thread, 0.85) +
-          p('M0 18L16 36L32 44L36 70L52 82L34 100L30 124L10 130L0 146L-12 128L-32 122L-34 96L-52 80L-36 66L-30 42L-16 38Z', C.thread) +
-          p('M0 36C10 54 25 66 24 88C24 106 14 118 0 118C-14 118 -24 106 -24 88C-25 66 -6 58 0 36Z', C.threadCore) + dot(0, 94, 8, C.white)
+        ? p('M4 -14C8 14 18 26 27 40L22 52L38 70L30 86L40 104C30 122 22 132 14 146L6 138L-2 162L-12 140L-20 146C-26 128 -34 120 -38 102L-28 88L-40 68L-24 50L-28 38C-14 26 -4 10 4 -14Z', C.ink) + glow(0, 80, 170, C.thread, 0.9) +
+          p('M3 8C8 26 14 36 19 44L14 54L29 72L21 86L30 103C23 117 16 125 11 132L5 124L-2 146L-10 126L-16 131C-20 119 -26 114 -29 101L-19 87L-31 69L-16 52L-19 42C-10 32 -2 22 3 8Z', C.thread) +
+          p('M2 34C8 54 21 66 20 88C20 106 11 116 0 116C-11 116 -20 106 -20 88C-21 68 -4 56 2 34Z', C.threadCore) + p('M0 66C5 76 9 84 8 94C8 102 4 106 0 106C-4 106 -8 102 -8 94C-9 84 -4 76 0 66Z', C.white)
         : p('M0 34L12 52L28 62L22 84L30 100L10 118L0 140L-12 116L-30 100L-22 82L-28 60L-10 52Z', C.ink) + glow(0, 86, 44, C.thread, 0.5) + p('M0 58L8 74L4 100L0 112L-6 98L-8 74Z', C.thread, 'opacity=".55"');
     }
-    const crown = p('M-88 -186C-70 -196 70 -196 88 -186L92 -168C60 -158 -60 -158 -92 -168Z', C.ink) + line('M-82 -183C-60 -190 40 -190 78 -184', C.edge, 2.6, 'opacity=".6"') +
-      line('M-30 -164C-46 -186 -40 -212 -22 -212C-8 -212 -10 -190 -14 -170M30 -164C46 -186 40 -212 22 -212C8 -212 10 -190 14 -170', C.ink, 9) + line('M0 -170V-222', C.ink, 13) + dot(0, -222, 12, C.ink) + dot(0, -222, 4.6, C.edge);
+    const arm = line('M50 -166C66 -178 62 -204 42 -206C28 -207 24 -192 34 -188M26 -168C34 -188 24 -202 10 -204', C.ink, 6) + line('M52 -169C64 -180 60 -201 42 -203.6', C.edge, 1, 'opacity=".8"') + p('M58 -176C68 -184 72 -194 71 -206C64 -198 58 -190 54 -182Z', C.ink);
+    const crown = p('M-66 -160C-62 -172 -34 -178 0 -178C34 -178 62 -172 66 -160C40 -152 -40 -152 -66 -160Z', C.ink) + line('M-58 -165C-36 -173 6 -174.6 34 -172', C.edge, 1.2, 'opacity=".8"') + arm + g(arm, 'scale(-1 1)') +
+      p('M-7 -176C-4 -186 -10 -192 -8 -200C-6 -206 6 -206 8 -200C10 -192 4 -186 7 -176Z', C.ink) + `<circle cx="0" cy="-216" r="10" fill="none" stroke="${C.ink}" stroke-width="6"/>` + line('M-10 -221C-8 -226 -4 -228 0 -228', C.edge, 1, 'opacity=".8"');
 
     const art = (o.halo === false ? '' : hue ? glow(0, 0, 330, hue, 0.3 * grown) : '') + fin + (o.broken || o.clapper === false ? '' : clapper({ swing: o.swing })) + teeth + crown +
       metalDef + shadeDef + `<clipPath id="${clip}"><path d="${BODY}"/></clipPath>` +
-      p(BODY, `url(#${metal})`) + g(patina + mask + band(-140) + band(94) + p(BODY, `url(#${shade})`), '', `clip-path="url(#${clip})"`) +
+      p(BODY, `url(#${metal})`) + g(patina + bands + flutes + p(BODY, `url(#${shade})`) + mask + p(BODY, `url(#${shade})`, 'opacity=".5"'), '', `clip-path="url(#${clip})"`) +
       eye(1, eyesKind, eyeColour, false) + eye(-1, eyesKind, eyeColour, o.broken && eyesKind !== 'closed') +
-      g(wound, '', `clip-path="url(#${clip})"`) + (hue ? p(BODY, 'none', `stroke="${hue}" stroke-width="${n(15 * grown)}" stroke-linejoin="round"`) : '') + p(BODY, 'none', `stroke="${C.ink}" stroke-width="6"`) +
-      (hue ? lips.split(`stroke="${C.ink}" stroke-width="5"`).join(`stroke="${hue}" stroke-width="${n(5 + 9 * grown)}" paint-order="stroke"`) : '') + lips + inner +
+      g(wound, '', `clip-path="url(#${clip})"`) + (hue ? p(BODY, 'none', `stroke="${hue}" stroke-width="${n(24 * grown)}" stroke-linejoin="round" opacity=".22"`) + p(BODY, 'none', `stroke="${hue}" stroke-width="${n(8 * grown)}" stroke-linejoin="round"`) : '') + p(BODY, 'none', `stroke="${C.ink}" stroke-width="3.4"`) +
+      (hue ? lips.split(`stroke="${C.ink}" stroke-width="3"`).join(`stroke="${hue}" stroke-width="${n(3 + 5 * grown)}" paint-order="stroke"`) : '') + lips + inner +
       (o.attack === 'snare' ? g(p('M0 -16L14 0L0 16L-14 0Z', C.snare, `stroke="${C.ink}" stroke-width="3"`), `translate(0 -118) scale(${n(0.6 + 0.6 * grown)})`) : '');
     const s = o.scale || 1;
     return g(art, `translate(${n(o.x || 0)} ${n(o.y || 0)}) rotate(${n(o.turn || 0)}) scale(${s})`);
@@ -138,7 +139,7 @@
     const [col, colDef] = linear([[0, C.slam, 0], [1, C.slam, 0.44 * share]]);
     let teeth = '';
     for (let q = Math.ceil(l / 50) * 50; q < r; q += 50) { const h = 50 * Math.min(1, Math.max(0, share * 1.7 - Math.abs(q - x) / 2600)); if (h > 4) teeth += `M${q} 0L${q + 25} ${n(-h)}L${q + 50} 0`; }
-    return colDef + `<rect x="${x - 120}" y="-660" width="240" height="660" fill="url(#${col})"/>` + p(teeth + 'Z', C.slam, `opacity="${n(0.3 + 0.35 * share)}"`) + line(teeth, C.slam, 4, `opacity="${n(0.5 + 0.5 * share)}"`);
+    return colDef + `<rect x="${x - 120}" y="-660" width="240" height="660" fill="url(#${col})"/>` + p(teeth + 'Z', C.slam, `opacity="${n(0.3 + 0.35 * share)}"`) + line(teeth, C.ink, 10, `opacity="${n(0.35 + 0.4 * share)}"`) + line(teeth, C.slam, 5.5, `opacity="${n(0.5 + 0.5 * share)}"`) + line(teeth, '#ffe3dc', 1.8, `opacity="${n(0.4 + 0.6 * share)}"`);
   }
 
   // Where a Sweep will hurt: a band right across the room, with clock hands pointing the way it will go.
@@ -146,7 +147,7 @@
     let hands = '';
     const step = 260, slide = ((time || 0) * 420) % step;
     for (let q = l - step; q < r + step; q += step) { const x = q + (way > 0 ? slide : -slide); if (x > l + 40 && x < r - 40) hands += p(`M${n(x - way * 46)} -178L${n(x + way * 16)} -174C${n(x + way * 22)} -190 ${n(x + way * 42)} -188 ${n(x + way * 46)} -174L${n(x + way * 80)} -170L${n(x + way * 46)} -166C${n(x + way * 42)} -152 ${n(x + way * 22)} -150 ${n(x + way * 16)} -166L${n(x - way * 46)} -162Z`, C.sweep, `opacity="${n(0.25 + 0.65 * share)}"`); }
-    return `<rect x="${l}" y="-330" width="${r - l}" height="320" fill="${C.sweep}" opacity="${n(0.1 + 0.16 * share)}"/>` + line(`M${l} -330H${r}M${l} -10H${r}`, C.sweep, 5, `stroke-dasharray="34 18" opacity="${n(0.4 + 0.6 * share)}"`) + hands;
+    return `<rect x="${l}" y="-330" width="${r - l}" height="320" fill="${C.sweep}" opacity="${n(0.1 + 0.16 * share)}"/>` + line(`M${l} -330H${r}M${l} -10H${r}`, C.ink, 11, 'opacity=".6"') + line(`M${l} -330H${r}M${l} -10H${r}`, '#ffe1f3', 1.8) + line(`M${l} -330H${r}M${l} -10H${r}`, C.sweep, 6, `stroke-dasharray="34 18" opacity="${n(0.4 + 0.6 * share)}"`) + hands;
   }
 
   // The mark over the player who is about to be snared. `share` runs from 0 to 1 as it closes.
@@ -172,17 +173,22 @@
     const sag = o.sag || 0, mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag;
     const d = `M${n(x1)} ${n(y1)}Q${n(mx)} ${n(my)} ${n(x2)} ${n(y2)}`;
     let beads = '';
-    for (let i = 1; i < 8; i++) {
-      const t = (i / 8 + (o.time || 0) * 0.6) % 1, u = 1 - t;
-      const bx = u * u * x1 + 2 * u * t * mx + t * t * x2, by = u * u * y1 + 2 * u * t * my + t * t * y2;
-      beads += dot(bx, by, o.light ? 7 : 3.6, core) + (o.light ? glow(bx, by, 26, colour, 0.8) : '');
+    for (let i = 0; i < 6; i++) {
+      const t = (i / 6 + (o.time || 0) * 0.6) % 1, u = 1 - t, bx = u * u * x1 + 2 * u * t * mx + t * t * x2, by = u * u * y1 + 2 * u * t * my + t * t * y2;
+      beads += o.light ? dot(bx, by, 6, core) + glow(bx, by, 26, colour, 0.8) : glow(bx, by, 13, core, 0.9);
     }
-    return line(d, colour, 20, 'opacity=".14"') + line(d, colour, o.light ? 13 : 8, 'opacity=".5"') + line(d, core, o.light ? 5 : 3.2) + beads;
+    const far = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / far, ny = (x2 - x1) / far, strand = (way, wide) => {
+      let q = '';
+      for (let i = 0; i <= 28; i++) { const t = i / 28, u = 1 - t, off = Math.sin(t * far / 26 + way + (o.time || 0) * 5) * wide * Math.sin(Math.PI * t) ** 0.5; q += `${i ? 'L' : 'M'}${n(u * u * x1 + 2 * u * t * mx + t * t * x2 + nx * off)} ${n(u * u * y1 + 2 * u * t * my + t * t * y2 + ny * off)}`; }
+      return line(q, core, 0.9, 'opacity=".75"');
+    };
+    return line(d, colour, 22, 'opacity=".12"') + line(d, colour, o.light ? 12 : 7, 'opacity=".4"') + line(d, core, o.light ? 4.4 : 2.4) + strand(0, 4.6) + strand(Math.PI, 4.6) + beads;
   }
 
   // A blade swing: 160 long and 100 wide, like the box that hits. `turn` is 0 for forward, -90 up, 90 down.
-  const blade = (colour, k) => p('M8 -52C70 -74 146 -50 164 2C148 36 96 54 34 50C86 40 116 24 116 0C114 -26 70 -46 8 -52Z', colour, `opacity="${n(0.75 * k)}"`) +
-    p('M34 -52C88 -62 142 -40 160 2C146 28 110 42 70 45C108 32 130 18 128 -2C124 -28 86 -44 34 -52Z', C.white, `opacity="${n(k)}"`);
+  const blade = (colour, k) => p('M2 -44C62 -76 146 -54 165 2C150 40 92 58 26 50C92 46 132 26 132 0C128 -32 74 -54 2 -44Z', colour, `opacity="${n(0.5 * k)}"`) +
+    p('M22 -52C86 -68 146 -44 163 2C150 32 112 47 62 50C116 38 142 20 142 0C138 -30 90 -52 22 -52Z', C.white, `opacity="${n(k)}"`) +
+    p('M-6 -30C54 -46 108 -34 122 -2C106 -24 62 -36 -6 -30Z', C.white, `opacity="${n(0.6 * k)}"`) + p('M10 36C62 40 100 28 116 8C104 34 66 48 10 36Z', C.white, `opacity="${n(0.45 * k)}"`) + p('M40 -10C74 -16 98 -10 108 0C94 -6 72 -10 40 -10Z', colour, `opacity="${n(0.7 * k)}"`);
   function slash(x, y, turn, colour, way, share) {
     const k = share === undefined ? 1 : share;
     return g(glow(96, 0, 110, colour, 0.28 * k) + blade(colour, k), `translate(${n(x)} ${n(y)}) scale(${way || 1} 1) rotate(${turn || 0})`);
@@ -190,7 +196,7 @@
 
   function spark(x, y, size, colour) {
     let art = glow(x, y, size * 1.7, colour, 0.7);
-    [12, 78, 131, 196, 248, 311].forEach((a, i) => { art += g(p(`M0 -3.4L${size * (i % 2 ? 0.72 : 1.15)} 0L0 3.4Z`, i % 2 ? colour : C.white), `translate(${x} ${y}) rotate(${a})`); });
+    [12, 47, 78, 131, 160, 196, 248, 281, 311].forEach((a, i) => { art += g(p(`M0 -2L${n(size * [0.8, 0.4, 1.5, 0.7, 0.45, 1.25, 0.6, 0.35, 1.1][i])} 0L0 2Z`, i % 2 ? colour : C.white), `translate(${x} ${y}) rotate(${a})`); });
     return art + dot(x, y, size * 0.2, C.white);
   }
 
