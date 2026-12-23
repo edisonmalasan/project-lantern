@@ -54,5 +54,29 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentOutOfRangeException>(() => new World(400, wrong));
             Assert.IsTrue(new World(400, 120).Contains(new Spot(399, 119)));
         }
+
+        [Test]
+        public void DiggingABlockLeavesTheWallBehindIt()
+        {
+            var world = new World(400, 120);
+            var spot = new Spot(7, 3);
+            world[spot] = new Block(BlockKind.Stone, BlockShape.RisesRight, WallKind.Stone);
+            Assert.AreEqual(BlockShape.RisesRight, world[spot].Shape);
+
+            world[spot] = world[spot].With(BlockKind.None);
+
+            Assert.AreEqual(BlockKind.None, world[spot].Kind);
+            Assert.AreEqual(WallKind.Stone, world[spot].Wall);
+        }
+
+        [Test]
+        public void AirHasNoShapeSoTwoEmptySpotsAreAlwaysTheSame()
+        {
+            Block dug = new Block(BlockKind.Stone, BlockShape.RisesRight).With(BlockKind.None);
+
+            Assert.AreEqual(default(Block), dug);
+            Assert.AreEqual(default(Block), new Block(BlockKind.None, BlockShape.RisesLeft));
+            Assert.AreNotEqual(default(Block), new Block(BlockKind.None, wall: WallKind.Stone));
+        }
     }
 }
