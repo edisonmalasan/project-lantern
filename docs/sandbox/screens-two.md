@@ -159,11 +159,11 @@ Air, wings, a flying ride, a shape and a held breath all end, and you must feel 
 The user's list has four portrait styles. **Ours change how you see your own health**, with the same place and the same truth in each. Friends' rows follow.
 
 ```
-  LAMP (the standard)     WHOLE                PLAIN               GONE
-  .--.  Wick              .--.   Wick          Wick                (nothing, until
-  |oo|  ) ) ) ) (         /##\  ) ) ) ) (      Health  84 / 100     you are hurt or
-  '--'  o o o  o o o      /  \  o o o  o o o   Light    6 /   9     hold Heal, then
-                                                                    LAMP for 3 s)
+  LAMP (the standard)     WHOLE                PLAIN            GONE
+  .--.  Wick              .--.   Wick          Wick             (nothing, until
+  |oo|  ) ) ) ) (         /##\  ) ) ) ) (      Health  84 / 100  you are hurt or
+  '--'  o o o  o o o      /  \  o o o  o o o   Light    6 /   9  hold Heal, then
+                                                                 LAMP for 3 s)
 ```
 
 | Style | What it is | For whom |
@@ -850,7 +850,7 @@ These screens have no World behind them, so they use the whole width. Somebody w
 
 ### Teams outside the ring (step 5a)
 
-**Decided long ago and not changed: nobody can be hurt by a friend without saying yes first.** So this is a yes from everybody, seen by everybody, and it can be taken back.
+**Decided (21) and not changed: nobody can be hurt by a friend without saying yes first.** So this is a yes from everybody, seen by everybody, and it can be taken back.
 
 ```
 +--------------------------------------------------------------+
@@ -859,22 +859,22 @@ These screens have no World behind them, so they use the whole width. Somebody w
 |              Team              Fight other Teams?            |
 |  Wick        [Key     ]        yes                           |
 |  Reed        [Key     ]        yes                           |
-|  Tallow      [Umbrella]        not yet                       |
+|  Tallow      [Hat     ]        not yet                       |
 |  (free)                                          [Invite]    |
 |--------------------------------------------------------------|
 |  Your Team   < Key >                                         |
 |  Fight other Teams outside the ring?   [ Hold for yes ]      |
 |                                                              |
-|  Falls are ordinary falls. Nobody takes anything from you.   |
+|  If a friend brings you down, you drop nothing.              |
 |  Bases, beds and boss fights stay peaceful.                  |
 +--------------------------------------------------------------+
 ```
 
 It is the page "Together" in the pause menu.
 
-- **Four Teams with four things: Key, Umbrella, Boot, Teacup.** White pictures, never colours, because the colour is already the person. The picture stands beside the name, on the arrow, on the map, and small on the back of the coat.
+- **Four Teams with four things: Key, Hat, Boot, Teacup.** White pictures, never colours, because the colour is already the person. The picture stands beside the name, on the arrow, on the map, and small on the back of the coat.
 - Everybody starts in the same Team, so nothing changes for people who never open this page.
-- **It begins** when all in two Teams have said yes: *"In 10 seconds Key and Umbrella may fight."* **It ends** at once for everybody when one says no, but not within 5 seconds of a hit.
+- **It begins** when all in two Teams have said yes: *"In 10 seconds Key and Hat may fight."* **It ends** at once for everybody when one says no, but not within 5 seconds of a hit.
 - Your Team's arrows, lamps and pins are seen by your Team only, while it runs. Otherwise by all, as always.
 - The rules of a duel hold (who was hit has the last word, 5 to 25 for a hit, nothing is lost).
 - The setting must be on in that World (section 5). *Far Homes* gives each Team its own lamp.
@@ -926,7 +926,7 @@ A World that runs without its Host's game has nobody sitting in front of it. So 
 
 | Where | What |
 |---|---|
-| **For everybody who plays** | "Together" says *Server: The Old Lamp Room, kept by Reed* where the Host's name stood. When all have left: "asleep". Before a stop: *"The server rests in 60 seconds. Everything is saved."* A small floppy-free sign for "saved": a lamp in a drawer |
+| **For everybody who plays** | "Together" says *Server: The Old Lamp Room, kept by Reed* where the Host's name stood. When all have left: "asleep". Before a stop: *"The server rests in 60 seconds. Everything is saved."* The sign for "saved" is a small lamp in a drawer |
 | **For the keeper, in the game** | A page "Server" beside "Together": who is here, who may join, who may help. World settings, difficulty. [Save now] [Restart] [Put to sleep]. Copies of the World with day and size, and [Go back to this one] with 2 seconds of holding |
 | **For helpers** | The same page with only what the keeper ticked: restart, let in, send away |
 | **On the server's own machine** | One plain window of text: name, the three words, players, last save, memory. No picture of the game. Its log writes names, never addresses, unless the keeper asks for them there |
@@ -953,4 +953,211 @@ A World that runs without its Host's game has nobody sitting in front of it. So 
 | 11 | Windows only, or also playing from other machines on the same network | Both, and decision 34 | Windows |
 | 12 | How are people kept out for good? | Steam's identity | By Steam account, shown by name |
 
-**For the Producer or the user:** a public list of servers (12 above is not enough for strangers); whether a rented server is ever offered (money).
+**For the Producer or the user:** a public list of servers (for strangers, sending people away is not enough); whether a rented server is ever offered (money).
+
+## 7. Every button, in one table
+
+**It replaces the table in section 1 of [the first sheet](screens-and-controls.md#1-buttons).** Everything old and new is in it. The present fight keeps its buttons until the first World that can be dug (decision 18).
+
+### How to read it
+
+**One situation at a time.** The game always knows which one you are in, and the help line shows it.
+
+| Letter | You are |
+|---|---|
+| **W** | In the World with a weapon in hand |
+| **T** | With a tool, a Block or any other thing in hand |
+| **B** | In build mode |
+| **L** | Drawing: a line, a box or a stroke is held |
+| **V** | Riding, or in another shape |
+| **G** | A Ghost |
+| **C** | Holding the choice card open |
+| **N** | Holding the four words open |
+| **S** | In a screen: bag, chest, crafting, a card |
+| **M** | On the map |
+| **O** | Typing |
+| **X** | Watching a friend |
+
+- "tap" counts when you let go within a quarter of a second, "hold" after it. Without a word before it, a key acts at once.
+- **"Ring"** is LB held down on a controller. The keyboard needs no ring.
+- "air", "platform", "ground" and "undo water" say where your feet are. The same key may do something else there, because you see the difference.
+- "down" is S, the down arrow or the left stick held down. "DP" is the D-pad, "RS" and "LS" are the sticks.
+- A choice that is **off at first** is marked "(off)".
+
+<!-- keys -->
+| What | Keyboard and mouse | Controller | In | Step |
+|---|---|---|---|---|
+| Move; float; lean; up and down for swings and a kite's string | W, A, S, D, Up, Down, Left, Right | LS | W T B L V G C N | 1 |
+| Jump; a stroke in water; a ride's jump or climb | Space | A | W T B L V C N | 1 |
+| Paper step; go on holding: wings, glider; with Fly on: rise | air Space | air A | W T B | 6 |
+| Drop through a platform | platform down+Space | platform down+A | W T B V | 1 |
+| Turn round while *Upside* works | ground down+Space | ground down+A | W T B | 8b |
+| *Held Breath*: hang still | air down+Space | air down+A | W T B | 7b |
+| Slip through Blocks, 1 second | undo water hold down | undo water hold down | W T | 8a |
+| Dash | Left Shift, K | RB, B | W T B V C N | 1 |
+| *Lead Soles*: drop like a stone | air down+Left Shift, air down+K | air down+RB, air down+B | W T B | 3 |
+| Dash by tapping twice (off) | twice A, twice D | twice LS | W T B | 5a |
+| Tether: hold to swing, tap a friend to pull | Right mouse, L | LT | W T B L V | 1 |
+| Pull a friend, only with "press once" for the Tether (off) | Y, Mouse side 2 | Ring+B | W T B | 4 |
+| Aim | Mouse | RS | W T B L V | 1 |
+| Use what is in your hand; hold for its trick, a line, a stroke | Left mouse, H | RT | W T B V | 1 |
+| Finish the line, box or stroke | let go Left mouse, let go H | let go RT | L | 1 |
+| Cancel the line, box or stroke | Q | tap LB | L | 1 |
+| A Ghost's shove | Left mouse, H, J, Mouse side 1 | RT, X | G | 1 |
+| Attack with your weapon; hold for its trick. Ends build mode | J, Mouse side 1 | X | W T B V | 1 |
+| Heal, give Light. New press when nothing can be healed, 3 seconds: to your last lamp | hold F | hold Y | W T B | 1 |
+| A Ghost outside a boss fight: to your lamp, 1 second | hold F | hold Y | G | 1 |
+| Big Spark, with a Spark weapon | F+Left mouse, F+J | Y+RT, Y+X | W | 1 |
+| **Set power**, with a weapon in hand | C | press RS, Ring+Y | W | 5b |
+| **Set power**, otherwise | C | Ring+Y | T B V | 5b |
+| Build mode, on and off | B | press RS | T B | 1 |
+| Swap: last weapon, last tool or Block | Q | tap LB | W T B V | 1 |
+| Quick bar | 1 to 8, Wheel | DP left, DP right, Ring+RS | W T V | 1 |
+| Quick bar in build mode | 1 to 8, Wheel | Ring+RS | B | 1 |
+| Open, talk, touch, get in, read | tap E | tap DP up | W T V | 1 |
+| What the thing before you asks to be held for; otherwise: into nearby chests | hold E | hold DP up | W T V | 1 |
+| Open, touch, into chests, in build mode | tap E, hold E | - leave build mode first | B | 1 |
+| Potion: tap the best healing one, hold all marked ones | tap R, hold R | tap DP down, hold DP down | W T V | 3 |
+| Potion in build mode | tap R, hold R | - leave build mode first | B | 3 |
+| **Next kind** of what is in your hand | tap Z | Ring+tap RB | W T B | 1 |
+| **Choice card** of all its kinds | hold Z | Ring+hold RB | W T B | 2 |
+| Choose on the card, let go to take | Mouse, Wheel | RS, DP | C | 2 |
+| Show or hide this channel | X | X | C | 5a |
+| **The other side**: back wall, take away | X | Ring+X | B | 2 |
+| Take what is under the frame | Middle mouse, Left Ctrl | Ring+A | B | 1 |
+| Move the frame one Block | - the mouse does it | DP | B | 1 |
+| Ride, get off; change shape and back | V | Ring+A | W T V | 5a |
+| Throw or hand over, hold for all | tap T, hold T | Ring+tap X, Ring+hold X | W T | 1 |
+| **Saved set 1, 2, 3** | F1, F2, F3 | Ring+DP left, Ring+DP up, Ring+DP right | W T B V | 4 |
+| *Quick Change*: your other looks | F4 | Ring+DP down | W T B V | 5b |
+| Ping, where you point | tap G | RS+tap press LS | W T B V G X | 1 |
+| Four words, and "Yes" to a friend's question | hold G | hold press LS | W T B V G X | 1 |
+| Choose a word, let go to say it | Mouse | RS | N | 1 |
+| Turn over: words, gestures | Q | LB | N | 5a |
+| Type a line | Enter | - from the four words | W T B V G X | 4 |
+| Type a line, from the four words | Enter | Y | N | 4 |
+| Bag, with Gear, Craft and Notebook | Tab | tap View | W T B V | 1 |
+| Map | M | hold View | W T B V G X S | 4 |
+| Menu, with Settings and Together | Escape | Start | W T B L V G C N X | 0 |
+| Full screen or window | Alt+Enter | - in the settings | W T B L V G C N S M O X | 0 |
+| Screen: walk, jump and dash meanwhile | A, D, Space, Left Shift | - B closes it first | S | 1 |
+| Screen: choose | Mouse, Up, Down, Left, Right | LS, DP | S | 1 |
+| Screen: pick up, put down, press | Left mouse, Enter | A | S | 1 |
+| Screen: send to the other side | Ctrl+Left mouse, Ctrl+Enter | tap X | S | 1 |
+| Screen: half of it to the other side; with the mouse: pick up half | Right mouse | hold X | S | 1 |
+| Screen: **the list of all you can do** | Q | Y | S | 1 |
+| Screen: favourite | F | - in the list | S | 1 |
+| Screen: into place 1 to 8 of the quick bar | 1 to 8 | - in the list | S | 1 |
+| Screen: throw away | T | - in the list | S | 1 |
+| Screen: next page | Page Up, Page Down | LB, RB | S | 1 |
+| Screen: next tab on this page | Z, X | LT, RT | S | 1 |
+| Screen: scroll | Wheel | RS | S | 1 |
+| Screen: saved sets | F1, F2, F3 | - on the Gear page | S | 4 |
+| Screen: close | Escape, Tab, E | B, tap View, Start | S | 1 |
+| Map: move it | W, A, S, D, Up, Down, Left, Right, hold Left mouse | LS | M | 4 |
+| Map: pin; on a great lamp: travel | tap Left mouse, Enter | A | M | 4 |
+| Map: larger, smaller | Wheel, Q, E | LT, RT | M | 4 |
+| Map: next friend | Page Up, Page Down | LB, RB | M | 4 |
+| Map: throw a Long Thread to them | T | X | M | 4 |
+| Map: "always yes" for them | F | Y | M | 4 |
+| Map: what is shown | 1 to 8 | DP | M | 4 |
+| Map: close | M, Escape, Tab | B, tap View, Start | M | 4 |
+| Typing | all letters | - Steam's keyboard | O | 4 |
+| Typing: done; leave | Enter, Escape | - Steam's keyboard | O | 4 |
+| Watching: another friend | A, D | LB, RB | X | 5a |
+| Watching: look around | Mouse | RS | X | 5a |
+| Watching: back to the friend | Space | A | X | 5a |
+| Watching: play again, if you may | hold E | hold X | X | 5a |
+<!-- /keys -->
+
+### The proof
+
+`python tools/screens_check.py` reads this table and fails if
+
+1. one key has two jobs in one situation (tap and hold of a key may differ, nothing else);
+2. something has neither a way with the keyboard nor one with a controller, or a "-" without a reason;
+3. two places on the display (section 1) overlap;
+4. a sketch is wider or longer than its screen has room for at letters of 27.
+
+@@RESULT@@
+
+`python tools/screens_check_test.py` breaks each of these in a copy and checks that it is found.
+
+**What the program cannot see: one key, one job, but a job that depends on what is there.** I went through these by hand.
+
+| Key | Depends on | Why it is safe |
+|---|---|---|
+| **Hold E** | The nearest thing with a held question (undo water, a plunger, a World's "yes"). Only when there is none: into chests | The help line names it before you press. Without this rule, dipping a thing beside your chests would also have tidied your bag |
+| **Tap E** on a door | It opens by itself when you walk in, so E shows the pictures of what the room needs | With "doors open by themselves" off, tap opens, hold shows |
+| **Hold F** | Can heal: heals. Friend on the thread: gives. Neither, new press, 3 seconds: to your lamp | A ring round you for 3 seconds, let go and nothing happened. *One danger stays:* somebody with full health who wants to give, just as the thread breaks. The new press answers it |
+| **Hold G** | A question waits: the first word reads "Yes" | The word itself changes |
+| **Jump, held in the air** | Paper step first, then wings or glider | One after the other, in one press. With *Paper Stairs* the first two presses are steps |
+| **Tether, tapped** | On a friend, a small animal, a Mob's thing | You see which one glows |
+| **Z** on a Shot weapon | The special shot | Weapons of other Classes have no kinds, so nothing happens |
+
+### Clashes I found, and what I changed
+
+| # | Clash | Where | Now |
+|---|---|---|---|
+| 1 | Shift and click sends a thing, and Shift dashes while the bag is open | My first sheet | Ctrl and click |
+| 2 | Cancel a line with the Tether, while you hang on it | My first sheet | Swap cancels |
+| 3 | C takes a Block in build mode, and is the set power | My first sheet and the gear sheet | Ctrl or middle mouse takes; C is always the power |
+| 4 | Arrows choose in a screen and also walk | My first sheet | In a screen the arrows choose, A and D walk |
+| 5 | Hold View and D-pad for saved sets; holding View opens the map | The gear sheet | Hold LB and D-pad |
+| 6 | Set power on the right stick only with a weapon in hand; with a tool there was none | The gear sheet | LB and Y works always |
+| 7 | *Upside*: "press jump twice on the ground". The second press is already in the air, where it is a paper step | The gear sheet | Down and jump, on solid ground |
+| 8 | Hold E at undo water also puts things into chests | The gear sheet and mine | The thing before you comes first |
+| 9 | A tap of the Tether lays a thread, and a lamp is a hook as well | The machines sheet | Use lays it |
+
+**If somebody runs out of fingers:** LB and RB and the right stick together (the choice card) is the hardest grip in the game. It is only for choosing among many, never in a fight, and the setting "press once" makes LB stay open.
+
+### Ready-made layouts
+
+All are made from the table by exchanging whole columns, so the same program checks them.
+
+| Layout | What changes |
+|---|---|
+| **Standard** | The table |
+| **D-pad moves** | D-pad and left stick change places everywhere. The stick then turns the quick bar, opens, drinks and moves the frame |
+| **Left-handed mouse** | Left and right mouse change places; W A S D become I J K L, and the keys around them move along: each keeps its place under the same finger, mirrored. *Not checked yet: that needs its own table* |
+| **One hand** (later) | "Press once" for all that is held, and the ring stays open. To be tried with somebody who needs it |
+
+## 8. When what comes
+
+| Step | From this sheet |
+|---|---|
+| 1 | Letters of 27; the places; the key table; the list on Y and Q; next kind; four lamps; "nobody has two colours"; plain World chooser |
+| 2 | Paint card, "What is this for?" with Crumb, back walls with X |
+| 3 | Event bar, Accessory slots, good and harmful effects apart |
+| 4 | Four ways to see yourself, switches, saved sets, first vault, instruments, notebook with the sign drawer, all of making a character, friends' games |
+| 5a | Tabs and favourites in crafting, thread view, Folding Yard, watching, Teams, Free Build, World settings |
+| 5b | Set power and dial, Luck, five shelves, joining, *Quick Change* |
+| 6 | Medium Worlds, choice of sick ground, colours for all, two vaults |
+| 7a, 7b | Spindle, golf, clips; Empty Hands, Costume Trunk, slots 6 |
+| 8a, 8b | Undo water, seven rings, One Wick, slot 7; seeds, Large Worlds |
+
+**Already wrong in today's code,** for the next time somebody is in there: names on the display are 24 high, and friends' names 30 at three quarters, so 22 (`PlayerDisplay.cs:18-19`); key caps in the help line are 24 (`PromptLine.cs:10`). All should be 27 or more.
+
+## 9. What I doubt
+
+1. **Too much on Y.** A list is easy to find and slow to use. If people open it for the same thing again and again, that thing gets its own button.
+2. **Eight pictures of good things** are many to tell apart at 36. The shelf's shape helps; I would try five.
+3. **Seven slots, three leaves, five shelves:** Gear is the heaviest screen of the game. It should open slowly over the steps, and it does, but nobody has seen it whole.
+4. **The set power on a stick press** will go off by accident. None of the powers hurts, so it costs at most 60 seconds of waiting. If it annoys, only LB and Y stays.
+5. **Four flame colours are few** for people who want to look like nobody else. The measurement leaves no more room, unless the dangers change.
+6. **Teams outside the ring** may bring quarrels into a peaceful game. I would build it last of step 5a.
+7. **Nothing here was tried on a screen of 1280 by 720.** Before step 1 is drawn: one picture of the bag at that size, in grey.
+
+## For others
+
+- **Producer:** the plain Event bar already in step 2. Changes 5 to 9 above touch other sheets. No list of strangers' servers without the user.
+- **Lead Programmer:** the twelve questions in section 6; the typed address in plain letters; watching.
+- **Game Director:** Teams outside the ring with a yes from everybody.
+- **Game Designer:** One Wick and Empty Hands together? Which Tuning stays when joining? Change 6, 7, 8. **"Spring" in the gear sheet:** the recipes know a *bed spring*, a *tight spring* and a *pale spring*, but no plain one. Without the right name "What is this for?" cannot answer.
+- **Level Designer:** use instead of the Tether to lay threads; five more seed pairs.
+- **Artist and Art Director:** four more lamps, six flame shapes, eight eyes, tops and coats; cages that fit round every lamp; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
+- **Writer:** every sentence in quotes; the 27 names of paints; the names of the switches; *Lamp, Whole, Plain, Gone*; *Next, Strength, Looks*.
+- **Sound Designer:** six tunes of three notes, the dial's bell, an hour of the Event bar.
+- **QA:** the two programs above go into the usual checks.
+
+**Is it ours?** Tabs, saved sets, seeds that mix and lists of friends belong to many games. The clock face for every Event, "next kind and other side" for whatever you hold, channels told apart as kinds of thread, Teams by lost things and three words for a server are our own. No layout was taken from another game.
