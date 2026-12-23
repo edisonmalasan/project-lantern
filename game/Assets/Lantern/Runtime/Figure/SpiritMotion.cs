@@ -100,7 +100,7 @@ namespace Lantern
     /// </summary>
     public sealed class SpiritPuppet
     {
-        private const float LongestStep = 0.008f, FadeOutSeconds = 0.08f;
+        private const float LongestStep = 0.008f, FadeOutSeconds = 0.08f, StripsApart = 25f;
 
         private struct Spring
         {
@@ -124,6 +124,9 @@ namespace Lantern
                 }
             }
         }
+
+        // The strips from the middle outwards, and the inner neighbour of each.
+        private static readonly int[] Outwards = { 2, 1, 0, 3, 4 }, Inner = { 1, 2, 2, 2, 3 };
 
         private readonly SpiritMotion motion;
         private readonly SpiritPose sampled = new(), from = new(), mixed = new(), top = new(), both = new();
@@ -197,11 +200,12 @@ namespace Lantern
 
             float breeze = MathF.Sin(clock * 1.7f) * 0.05f;
             float drop = 1f + up * feel.wind;
-            for (int i = 0; i < cloth.Length; i++)
+            foreach (int i in Outwards)
             {
                 // Falling turns the cloak inside out, and it spreads as it goes.
                 float side = -ahead * feel.wind + (i - 2) * (feel.fan + 0.62f * Math.Max(0f, 1f - drop)) - 0.03f + breeze;
-                float target = SpiritPose.Nearest(cloth[i].At, MathF.Atan2(side, drop) * 180f / MathF.PI);
+                // All swing round the same side of the body, so that no strip ever flips over.
+                float target = SpiritPose.Nearest(cloth[Inner[i]].At, MathF.Atan2(side, drop) * 180f / MathF.PI);
                 cloth[i].Follow(target, feel.beats[i], feel.loose, seconds);
             }
             lamp.Follow(-ahead * 3.2f, feel.lampBeats, feel.lampLoose, seconds);
@@ -210,10 +214,21 @@ namespace Lantern
             Pose.CopyFrom(mixed);
             for (int i = 0; i < cloth.Length; i++)
                 Pose.strips[i] = cloth[i].At;
+            KeepTogether(Pose.strips);
             float flicker = 1f + 0.045f * MathF.Sin(clock * 17f) + 0.03f * MathF.Sin(clock * 29.3f);
             Pose.flameHeight = mixed.flameHeight * (0.62f + 0.38f * Health) * flicker * (1f - Math.Clamp(up * 0.012f, -0.22f, 0.22f));
             Pose.flameTilt = Math.Clamp(flame.At, -22f, 22f);
             Pose.ring = Math.Clamp(-lamp.At, -70f, 70f) - mixed.lean * 0.4f;
+        }
+
+        /// <summary>The coat stays one coat: working outwards from the middle strip, each lies near its inner neighbour.</summary>
+        private static void KeepTogether(float[] strips)
+        {
+            foreach (int i in Outwards)
+            {
+                float inner = strips[Inner[i]];
+                strips[i] = inner + Math.Clamp(strips[i] - inner, -StripsApart, StripsApart);
+            }
         }
 
         private void PutOnTop(float seconds)

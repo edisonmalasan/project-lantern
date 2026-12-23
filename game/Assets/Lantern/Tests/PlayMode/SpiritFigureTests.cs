@@ -95,6 +95,34 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ADashRightAfterASwingFacesTheWayItDashes()
+        {
+            yield return Connect(badConnection: true);
+            guestInput.Move = 1f;
+            yield return BothShow(SpiritMove.Run, 1f);
+
+            Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Left));
+            yield return HostGuestRig.WaitUntil(() => Figure(guest).Facing == -1f, "it to turn to where it swings");
+            guestInput.PressDash();
+
+            // The dash is over long before the figure has finished the swing.
+            bool own = false, friend = false;
+            yield return HostGuestRig.WaitUntil(
+                () =>
+                {
+                    foreach (LanternVitals seen in new[] { guest, guestOnHost })
+                        if (Figure(seen).Move == SpiritMove.Dash)
+                            Assert.AreEqual(1f, Figure(seen).Facing, "It never dashes backwards.");
+                    if (Slash(guest).enabled)
+                        Assert.Less(Slash(guest).bounds.center.x, Figure(guest).transform.position.x, "The blade stays where it hit.");
+                    own |= Figure(guest).Move == SpiritMove.Dash;
+                    friend |= Figure(guestOnHost).Move == SpiritMove.Dash;
+                    return own && friend;
+                },
+                "both screens to show the dash");
+        }
+
+        [UnityTest]
         public IEnumerator AHitHoldsTheWholeFigureStillWhileTheLanternSpiritMovesOn()
         {
             yield return Connect();
