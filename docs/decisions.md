@@ -35,6 +35,9 @@ Decisions the Producer made for the user. On 2026-12-23 the user wrote: "I trust
 | 27 | The fight is seen by letting it play itself: pictures of both screens, no mouse needed (`FightPictures`). They count as "played through and seen" for joining the new look. **They do not show** the real window, real key presses, the menus in play, or sound | The PC is in use, and waiting for a quiet moment held everything up. They found a fault that every test had missed: a friend who left stayed on the screen | Somebody plays the finished build with two windows |
 | 28 | **No Unity again since 2026-12-23, 20:33** (ends decision 12). It starts again only after a memory test ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)) or on another PC | The PC went down five times in 25 minutes: once during the full test run, four times without Unity. Windows recorded no error code | Unity allowed |
 | 29 | [The goal](goal.md) is set again: Build 2 runs, and friends can play it. Unity needs a machine that does not crash: this PC repaired, Unity's own cloud, or a borrowed PC | The user asked for the goal to be set again. The old one was finished, and the PC went down ten times in two hours | Goal "Build 2 candidate" |
+| 30 | **Every feature in [the user's Terraria list](research/terraria-features.md) is adapted.** What belongs to other companies there (the crossovers, names, characters, pictures, music) becomes something of our own with the same use | **Decided by the user**: "the full feature terraria has [...] that i want to fully adapt in our game" | The 33 features of the first list |
+| 31 | **No playtest with friends.** QA checks each step, the user plays the finished game. Gates 1 to 3 of the roadmap become QA gates, so Mobs, weapons and the boss no longer wait for an evening with friends. Hook climbing (decision 11) stays in, and QA and the Game Director watch it | **Decided by the user**: "We can also remove the part where it would be tested by my friends. I will be testing it myself if its fully done" | Tickets J to P and R waited for friends (decision 24) |
+| 32 | Unity's own cloud may be used if it is free. Nobody enters a payment card | **Decided by the user** | Open |
 
 **Decision 15 wins over 1 to 13 wherever they disagree.** Which of them live on is at the end of [design.md](design.md). Everything we take from other games is a rule or a quality, never their names, pictures, sounds, text or level layouts.
 
@@ -43,4 +46,4 @@ Decisions the Producer made for the user. On 2026-12-23 the user wrote: "I trust
 ## Left for the user
 
 - Money, and anything public: the name, the store page, a trailer.
-- Inviting friends for the playtest.
+- Playing the finished game.

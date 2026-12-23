@@ -1,23 +1,42 @@
-# The current goal: Build 2 runs, and friends can play it
+# The goal: the whole game, with all of Terraria's features
 
-Set again on 2026-12-23, 22:45, by the Producer, because the user asked for it. The goal before it, "Build 2 candidate" (written and reviewed, not run), is **done**: all eight lines have proof in [the status sheet](build-2-status.md).
+**To pick this goal up again after it is lost:** read this file, then [the team](agents/team.md), [the order of building](sandbox/roadmap.md) and the open [tickets](https://github.com/edisonmalasan/project-lantern/issues). Take the first line under "Now" that is not done.
 
-**Finish the new look on a machine that does not crash, join it to the main game, and give the user one zip that friends can play.** After that, build step 1 of the sandbox: the first World that can be dug ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)).
+## In the user's own words
 
-**Where we are going:** a sandbox with all of Terraria's features, large and small, with many awesome weapons and their Rarity, and the quality of look and movement of Silksong. All of it our own. See [design.md](design.md) and [the order of building](sandbox/roadmap.md).
+Set by the user on 2026-12-23, 23:48:
+
+> Okay then continue leading (as you are the Producer/Lead) this game project with the "docs\agents\team.md" and here is the full feature terraria has "docs\research\terraria-features.md" that i want to fully adapt in our game. I also approve in using Unity's cloud if its free and possible. Follow mattpocock workflow (SDD, TDD and more) and ill leave the decisions to you since i trust you. We can also remove the part where it would be tested by my friends. I will be testing it myself if its fully done. For now QA Test agent is enough for testing. Don't make mistakes and mega swarm it. Save this goal in "\docs\goal.md" so that we can retrieve whenever it will be lost
+
+## What that means
+
+1. **Every feature in [the user's Terraria list](research/terraria-features.md) gets a place in our game,** in our own form: our names, pictures, sounds, story and maps. [The coverage sheet](sandbox/coverage.md) shows where each one is.
+2. **From Silksong:** the quality of look and characters, and how they move. Nothing copied.
+3. **Online for up to four from the start,** and every step is saved.
+4. **The workflow** is Matt Pocock's: spec, tickets, test first, build, review by somebody else. [The team sheet](agents/team.md) has the rules.
+5. **QA checks every step. No playtest with friends.** The user plays the finished game.
+6. **Unity's cloud may be used if it is free.** Nobody enters a payment card.
+7. **The Producer decides,** except on money, accounts, legal questions and anything public.
 
 ## Done when
 
-| # | Must be true | Who | Now |
-|---|---|---|---|
-| 1 | There is a machine for Unity that does not crash (see below) | **The user** | Open |
-| 2 | All tests pass on the final commit of `fix/seen-in-pictures` | Lead Programmer | Written and reviewed. The full run was cut off by a crash |
-| 3 | The new look is on the main game, with a tag on the commit before it ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)) | Producer | Waits for 2 |
-| 4 | The zip is made from that commit. It starts, and a Host and a Guest can join each other | Lead Programmer | Waits for 3 |
-| 5 | The user has played it for about 30 minutes with sound, following [next-build.md](next-build.md), and says yes or no | **The user** | Waits for 4 |
-| 6 | One win and one loss from the finished zip, on two PCs ([#12](https://github.com/edisonmalasan/project-lantern/issues/12)) | **The user**, with a friend | Waits for 4 |
+| # | Must be true | Now |
+|---|---|---|
+| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | In work |
+| 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets |
+| 3 | Every ticket was reviewed by a role that did not write it, against the spec and our standards | Every ticket |
+| 4 | QA passed every step in the running game: 0 serious faults | Waits for Unity |
+| 5 | One zip of the finished game starts and can be played alone and by a Host with Guests | Waits for 2 |
+| 6 | The user has played it and says yes | **The user**, at the end |
 
-**On paper while line 1 is open**, one job at a time: the Guest's gliding in the online tests ([#36](https://github.com/edisonmalasan/project-lantern/issues/36)), then its review by QA. No new features: nothing piles up that has not run.
+## Now, in this order
+
+1. **The list against the design:** find what is missing, give it a form and a step.
+2. **A place where Unity can run** (below). Without it nothing can be called working.
+3. **Step 0:** the full test run on `fix/seen-in-pictures`, then join the new look to the main game ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)) and make the zip.
+4. **Step 1:** the first World that can be dug ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)), one ticket after the other.
+
+While Unity cannot run, the team writes rules that can be checked without it, test first, and says "written, not run" about everything else.
 
 ## A machine for Unity
 
@@ -41,7 +60,9 @@ The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without
 
 - No Unity on this PC before it is safe. Any blue screen or sudden restart starts the 24 hours again.
 - Push after every small step: the PC can go down at any moment.
-- Nobody says "works" about something that has not run. A failed test goes back to its owner before the next full run.
-- After any change to the game, the checks are run again.
-- The user decides on `design.md`, money, accounts and anything public. The Producer approves the team's work.
-- **Never cut:** clear warnings, the thread, telling players apart, instant controls, hit sounds, the fast restart.
+- The PC has 8 GB of memory: at most three roles work at the same time, and only one Unity.
+- Nobody says "works" about something that has not run.
+- No test is loosened to make it pass.
+- **Never cut:** clear warnings, the thread, telling players apart, instant controls, hit sounds, the fast restart, saving.
+
+**Done before this goal:** "Build 2 candidate", see [the status sheet](build-2-status.md).
