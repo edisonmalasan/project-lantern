@@ -224,7 +224,7 @@ In a Base with Residents, during the Bright or an evening. They cost nothing, yo
 | Celebration | When | What changes |
 |---|---|---|
 | **Moving-in Supper** | A new Resident's first evening | Everyone gathers at a table; that Resident sells one extra fresh thing |
-| **Chairs Outside** | Four or more happy Residents, on a Lamp face of the moon dial | Lanterns strung between houses, music, dancing you can join |
+| **Chairs Outside** | Four or more happy Residents, on a Lamp face of the moon dial | Everybody carries a chair out into the street, all windows are lit, music, dancing you can join |
 | **Well Done** | The day after a main boss is first beaten | Residents hang a banner of it and say what they saw |
 | **Your Own** | You ring a small hand bell at home, any time | Music and lanterns until you ring it again |
 

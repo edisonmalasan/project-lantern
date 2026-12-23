@@ -84,32 +84,34 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 
 ## Step 1 in tickets
 
+All of them, with what blocks each: [#37](https://github.com/edisonmalasan/project-lantern/issues/37).
+
 Each is a small playable piece. **Every one is done only when** Host and Guest see the same with 150 ms and 2% loss, it is still there after closing and loading, and somebody else has reviewed it.
 
 | # | Ticket | What you can do afterwards | Needs |
 |---|---|---|---|
 | A | Own physics space for each side ([#36](https://github.com/edisonmalasan/project-lantern/issues/36)) | Nothing new. Without it no online test can check digging | – |
 | B | The trial ([#26](https://github.com/edisonmalasan/project-lantern/issues/26)) | Dig together in plain shapes. Thrown away afterwards | #13 |
-| C1 | A World of Blocks to move in | Run and dash on Blocks, up slopes and over single steps | A, B |
-| C2 | A friend joins the World | Join late, and never fall through ground that has not arrived | C1 |
-| C3 | The thread holds Blocks | Swing from any Firm Block, right on every PC | C1 |
-| D | Dig and place | Both at once, with the right tool chosen for you. The thread lets go of a dug Block | C2, C3 |
-| E | Leave and come back | World and character saved separately, with backups, and a plain screen to choose both | D |
-| F | Dark below, lamps above | Light from lamps and from you | C1 |
-| G1 | Drops and the bag | Pick up what you dig. Nothing is copied or lost on a bad connection | D, E |
-| G2 | Craft and store | Chest, workbench, crafting from chests, quick places | G1 |
-| H | A new World from a seed | Lamp Streets and Sunk Streets, checked so that nothing you need is out of reach | D, F |
-| I | Falling in a dug World | Ghosts float through ground; your last lamp; getting up in a narrow tunnel | C2, F |
-| J | Old Hush among Blocks | The Belfry in the World. Walls and trenches do not beat him. Each player chooses one of two weapons | H, I, L |
-| K | The first three Mobs | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe. The thread holds a Mob | G1, H, C3 |
-| L | Stray Hand, Springbow, Pocket Candle | First today's blade becomes a weapon with its own settings, then the first of Shot and of Spark | G2, K, F |
-| M | Brass, finds and Rarity | Forge 2, pots, chests, a spare flame, a sound for each Rarity | G2, H |
-| N | The next three Mobs | Silt Diver, Moth Lamp, Button Thief | K |
-| O | Street Lamp, Nine Skips, Low Note | Light and hook in one; a shot a friend can bat back (that part first) | L, M, C3, D |
-| P | Grumpy Box and Doorknocker | Flock begins | O, J |
-| Q | Find each other | Arrow, pings, better screens to choose a character and a World | E, H |
-| R | The Walking Kettle | A Helper that follows you, and turns to steam and back when it is stuck | P |
-| S | The evening with friends | The zip, the controls, the questions of gate 2 | All, or all but R |
+| C1 | A World of Blocks to move in ([#38](https://github.com/edisonmalasan/project-lantern/issues/38)) | Run and dash on Blocks, up slopes and over single steps | A, B |
+| C2 | A friend joins the World ([#39](https://github.com/edisonmalasan/project-lantern/issues/39)) | Join late, and never fall through ground that has not arrived | C1 |
+| C3 | The thread holds Blocks ([#40](https://github.com/edisonmalasan/project-lantern/issues/40)) | Swing from any Firm Block, right on every PC | C1 |
+| D | Dig and place ([#41](https://github.com/edisonmalasan/project-lantern/issues/41)) | Both at once, with the right tool chosen for you. The thread lets go of a dug Block | C2, C3 |
+| E | Leave and come back ([#42](https://github.com/edisonmalasan/project-lantern/issues/42)) | World and character saved separately, with backups, and a plain screen to choose both | D |
+| F | Dark below, lamps above ([#43](https://github.com/edisonmalasan/project-lantern/issues/43)) | Light from lamps and from you | C1 |
+| G1 | Drops and the bag ([#44](https://github.com/edisonmalasan/project-lantern/issues/44)) | Pick up what you dig. Nothing is copied or lost on a bad connection | D, E |
+| G2 | Craft and store ([#45](https://github.com/edisonmalasan/project-lantern/issues/45)) | Chest, workbench, crafting from chests, quick places | G1 |
+| H | A new World from a seed ([#46](https://github.com/edisonmalasan/project-lantern/issues/46)) | Lamp Streets and Sunk Streets, checked so that nothing you need is out of reach | D, F |
+| I | Falling in a dug World ([#47](https://github.com/edisonmalasan/project-lantern/issues/47)) | Ghosts float through ground; your last lamp; getting up in a narrow tunnel | C2, F |
+| J | Old Hush among Blocks ([#50](https://github.com/edisonmalasan/project-lantern/issues/50)) | The Belfry in the World. Walls and trenches do not beat him. Each player chooses one of two weapons | H, I, L |
+| K | The first three Mobs ([#48](https://github.com/edisonmalasan/project-lantern/issues/48)) | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe. The thread holds a Mob | G1, H, C3 |
+| L | Stray Hand, Springbow, Pocket Candle ([#49](https://github.com/edisonmalasan/project-lantern/issues/49)) | First today's blade becomes a weapon with its own settings, then the first of Shot and of Spark | G2, K, F |
+| M | Brass, finds and Rarity ([#51](https://github.com/edisonmalasan/project-lantern/issues/51)) | Forge 2, pots, chests, a spare flame, a sound for each Rarity | G2, H |
+| N | The next three Mobs ([#52](https://github.com/edisonmalasan/project-lantern/issues/52)) | Silt Diver, Moth Lamp, Button Thief | K |
+| O | Street Lamp, Nine Skips, Low Note ([#53](https://github.com/edisonmalasan/project-lantern/issues/53)) | Light and hook in one; a shot a friend can bat back (that part first) | L, M, C3, D |
+| P | Grumpy Box and Doorknocker ([#54](https://github.com/edisonmalasan/project-lantern/issues/54)) | Flock begins | O, J |
+| Q | Find each other ([#55](https://github.com/edisonmalasan/project-lantern/issues/55)) | Arrow, pings, better screens to choose a character and a World | E, H |
+| R | The Walking Kettle ([#56](https://github.com/edisonmalasan/project-lantern/issues/56)) | A Helper that follows you, and turns to steam and back when it is stuck | P |
+| S | The evening with friends ([#57](https://github.com/edisonmalasan/project-lantern/issues/57)) | The zip, the controls, the questions of gate 2 | All, or all but R |
 
 The Lead Programmer checked this list and split the tickets that were too big; the Game Designer found what was in no ticket. Exact rules for the weapons: [the first nine](first-weapons.md). **D is the one we trust least:** if #26 shows that taking back a refused dig is hard, it is split too.
 
