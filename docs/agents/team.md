@@ -39,4 +39,4 @@ Use Matt Pocock's SDD flow with guardrails for Unity on an 8 GB PC:
    - **One Unity at a time:** only the Lead Programmer starts Unity, and only when [docs/goal.md](../goal.md) allows Unity runs. Never spin up raw parallel `/implement-spec` Unity worktrees.
    - **Keep active threads small:** run only the roles needed for the current step so the 8 GB PC keeps memory free.
    - **Push after every small step** so no work is lost if the PC restarts.
-   - **Stop at playtest gates:** never say something "works" until it has run, and pause at milestone gates for the user to play by hand.
+   - **Stop at playtest gates:** never say something "works" until it has run, and end every step at a gate that QA holds. The user plays the finished game ([decision 31](../decisions.md)).

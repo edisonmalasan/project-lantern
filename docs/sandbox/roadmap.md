@@ -7,7 +7,7 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 1. **Two friends can play it online, and it is saved.** Nothing is built for one player first.
 2. **It is worth playing by itself,** even if the next step never came.
 3. **Dangerous things first.** What could break the plan is tried in plain shapes before anybody draws it.
-4. **A step ends with a zip and an evening with friends,** not with a list of finished code.
+4. **A step ends with a zip that QA has played with two copies of the game,** not with a list of finished code.
 5. **No dates yet.** We have never built a step of this kind, so any date would be made up. We write down how long each ticket of step 1 really takes, and only then estimate step 2.
 6. **Fewer items of a kind before fewer kinds.** Every feature keeps its place in this list. If a step takes too long, it gets fewer weapons, Mobs or furniture.
 
@@ -111,7 +111,7 @@ Each is a small playable piece. **Every one is done only when** Host and Guest s
 | P | Grumpy Box and Doorknocker ([#54](https://github.com/edisonmalasan/project-lantern/issues/54)) | Flock begins | O, J |
 | Q | Find each other ([#55](https://github.com/edisonmalasan/project-lantern/issues/55)) | Arrow, pings, better screens to choose a character and a World | E, H |
 | R | The Walking Kettle ([#56](https://github.com/edisonmalasan/project-lantern/issues/56)) | A Helper that follows you, and turns to steam and back when it is stuck | P |
-| S | The evening with friends ([#57](https://github.com/edisonmalasan/project-lantern/issues/57)) | The zip, the controls, the questions of gate 2 | All, or all but R |
+| S | QA plays the first World ([#57](https://github.com/edisonmalasan/project-lantern/issues/57)) | The zip, the controls, the questions of gate 2 | All, or all but R |
 
 The Lead Programmer checked this list and split the tickets that were too big; the Game Designer found what was in no ticket. Exact rules for the weapons: [the first nine](first-weapons.md). **D is the one we trust least:** if #26 shows that taking back a refused dig is hard, it is split too.
 
@@ -119,17 +119,14 @@ The Lead Programmer checked this list and split the tickets that were too big; t
 
 **If step 1 takes too long, cut in this order:** the Walking Kettle (the Grumpy Box stays, so all Classes stay), the Button Thief and Moth Lamp, the Low Note, the Sunk Streets. **Never cut:** saving, comfort in building, the thread on Blocks, one weapon of each Class.
 
-## Gate 1 and step 1
+## No wait for friends
 
-The design says to fix the feel of the fight before building the World on it. Friends have not played it yet, and only the user can invite them. So:
+The user decided on 2026-12-23 that nobody plays the game before it is finished, except QA ([decision 31](../decisions.md)). So nothing waits for gate 1 any more. Every step ends with a gate that QA holds: the finished zip, two copies of the game, the questions of [design.md](../design.md). What only a person can judge goes on a list for the user's own evening.
 
-- **Goes on without gate 1:** tickets A to H. They do not depend on how the fight feels.
-- **Waits for gate 1:** J to P and R, because every Mob and weapon stands on that feel.
-
-If friends say that the fight is not fun, we fix it while the World is being built.
+**Rules first.** What needs no engine is written and really tested without Unity ([#58](https://github.com/edisonmalasan/project-lantern/issues/58)): Blocks, digging, saving, the World maker, drops, crafting, Rarity. What needs Unity follows when Unity may run.
 
 ## What could change this order
 
 - **#26 fails.** If you cannot walk up slopes well, floors keep steps and only ceilings get slopes. If movement catches on joined ground, movement first gets its own way to ask the World where it is solid. If the Host cannot carry it on 8 GB, Worlds get smaller, not the features.
-- **Gate 2 fails.** Then step 2 waits, and step 1 is changed until friends come back unasked.
+- **Gate 2 fails.** Then step 2 waits, and step 1 is changed until QA and the Game Director pass it.
 - **The user says something else.** That wins.

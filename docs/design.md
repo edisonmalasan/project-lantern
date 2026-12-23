@@ -150,10 +150,13 @@ Everything else joins a World that already works. The order is the roadmap's job
 
 ## Gates
 
-1. **The present fight.** Three pairs of friends play it. Go on if two pairs ask for another round without being prompted. If not, fix the feel before building the World on it. Plans, trials and the World itself may go on meanwhile; new Mobs and weapons wait (decision 24).
-2. **The first World that can be dug** (400 × 120 Blocks, two Biomes, the Bell). Three pairs play for an hour and may come back another day. **Go on if** two pairs return to the same World unasked, two pairs use the thread while digging or building without being told, and no Block is lost or different between screens.
+**QA holds every gate.** The user decided on 2026-12-23 that there is no playtest with friends and that they play the finished game themselves ([decision 31](decisions.md)).
 
-**What we ask after gate 2:** Tell a friend what this game is, in one sentence (we hope for lamps or thread, not only another game's name). What did you want to do next? When was digging boring, or in the way of moving? How did you beat the Bell (did walls and trenches do the work)? What in that World feels like yours?
+1. **The present fight.** QA plays it from the finished zip with two copies: a win, a loss, joining and leaving, 0 serious faults. The Game Director compares it with the quality bar in [goal.md](goal.md).
+2. **The first World that can be dug** (400 × 120 Blocks, two Biomes, the Bell). A Host and a Guest dig, build, craft, beat the Bell, leave and come back. **Go on if** no Block is lost or different between screens, walls and trenches do not beat the Bell, and there are 0 serious faults.
+3. **The smallest version** (step 4): the same for everything on its list above.
+
+**What only a person can answer,** kept for the user's own evening: Tell a friend what this game is, in one sentence (we hope for lamps or thread, not only another game's name). What did you want to do next? When was digging boring, or in the way of moving? How did you beat the Bell (did walls and trenches do the work)? What in that World feels like yours?
 
 ## Main risks
 
@@ -167,7 +170,7 @@ Everything else joins a World that already works. The order is the roadmap's job
 | **Too much art; busy screens hide warnings** | Shared parts, one set of rules, and every attack checked among Blocks |
 | **Grind** | A sure first reward, shown odds, a second way to rare things |
 | **8 GB of memory** | Measure 400 × 120 Blocks first. The World's size follows the result |
-| **Feel** | Agents test rules; only people can say it is fun |
+| **Feel** | Agents test rules; only people can say it is fun. **Without playtests we learn this late,** at the user's own evening. So numbers for feel stay easy to change, and the user may play any step's zip whenever they like |
 
 ## Still open
 
