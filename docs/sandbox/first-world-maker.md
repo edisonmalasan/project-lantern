@@ -157,7 +157,7 @@ Every object but `T` above its base and `W` rests on a solid cell or a platform.
 
 ### Slopes
 
-A **ceiling slope** marks the solid cell `(x, y)`, for `d` = +1 or −1, when all are true: it is `#`, `h`, `r`, `s`, `v` or `i` outside reserved rectangles; `(x, y−1)`, `(x+d, y)`, `(x+d, y−1)` are not solid; `(x+d, y+1)`, `(x, y+1)`, `(x−d, y)` are solid; `(x−d, y−1)` is not solid. All marks are decided from the World as it was before this step. **Floor slopes** are the same upside down, and the recipe has them **off** until the trial [#26](https://github.com/edisonmalasan/project-lantern/issues/26) shows movement can walk them.
+A **ceiling slope** marks the solid cell `(x, y)`, for `d` = +1 or −1, when all are true: it is `#`, `h`, `r`, `s`, `v` or `i` outside reserved rectangles; `(x, y−1)`, `(x+d, y)`, `(x+2d, y)`, `(x+d, y−1)` are not solid; `(x+d, y+1)`, `(x, y+1)`, `(x−d, y)` are solid; `(x−d, y−1)` is not solid. All marks are decided from the World as it was before this step. **Floor slopes** are the same upside down, and the recipe has them **off** until the trial [#26](https://github.com/edisonmalasan/project-lantern/issues/26) shows movement can walk them.
 
 ## 3. The checks
 
@@ -242,7 +242,7 @@ It never builds, never throws Poppers and never uses a friend.
 
 ## 5. The first test data
 
-A **test recipe**, 40 × 18: edge columns 0 and 39 and row 0; finds `T` 3 trees, `H` 1, `g` 1, `p` 2, `m` 1, `c` 1, `W` 1; near the start means within 12 columns and needs 4 brass; the Belfry's inside floor is the standing cell (24, 8). It runs C01 to C09. The top line is y = 17, the bottom y = 0.
+A **test recipe**, 40 × 18: edge columns 0 and 39 and row 0; finds `T` 2 trees, `H` 1, `g` 1, `p` 2, `m` 1, `c` 1, `W` 1; near the start means within 12 columns and needs 4 brass; the Belfry's inside floor is the standing cell (24, 8). It runs C01 to C09. The top line is y = 17, the bottom y = 0.
 
 ### Good: passes every check
 
@@ -315,18 +315,24 @@ E##################hhhhhh#####ssss#####E
 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 ```
 
-### Slopes: a tiny case
+### Slopes: two tiny cases
 
-Row 2 is the top. Only the two cells marked `^` in the second picture are ceiling slopes.
-
-```
-######        ######
-##..##        ##..##      top row: a one-wide notch stays square
-......        ......
-```
+Outside a drawing counts as solid. In the first nothing is marked: a notch one wide stays square. In the second exactly one cell is marked, the one shown as `^` in the answer.
 
 ```
-########      ########
-#####...      ####^...    a ceiling one step higher, two or more wide: marked
-##......      #^......
+#######
+###.###
+.......
+```
+
+```
+########
+#####...
+........
+```
+
+```
+########
+####^...
+........
 ```
