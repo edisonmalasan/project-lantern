@@ -55,6 +55,7 @@ namespace Lantern.Tests
             // Its floor lies where the test floor is, so the Lantern Spirits stay where they stand.
             arena = Object.Instantiate(Resources.Load<BossArena>("BossArena"), new Vector3(0f, -0.4f),
                 Quaternion.identity);
+            rig.AlsoForGuest(arena.gameObject);
             Physics2D.SyncTransforms();
             bell = arena.SpawnBell(rig.Host);
             yield return HostGuestRig.WaitUntil(

@@ -302,7 +302,8 @@ namespace Lantern
                 return movement.IsGrounded;
 
             Vector2 feet = (Vector2)transform.position + Vector2.down * Feet;
-            return speed.y < RunsFrom && Physics2D.OverlapBox(feet, new Vector2(0.7f, 0.12f), 0f, solid) != null;
+            return speed.y < RunsFrom
+                && gameObject.scene.GetPhysicsScene2D().OverlapBox(feet, new Vector2(0.7f, 0.12f), 0f, solid) != null;
         }
 
         private void Face(bool bySpeed)

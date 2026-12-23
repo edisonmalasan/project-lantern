@@ -115,7 +115,7 @@ namespace Lantern
         private void TouchWhatIsInReach()
         {
             (Vector2 offset, Vector2 size) = Area(swingDirection);
-            Physics2D.OverlapBox((Vector2)transform.position + offset, size, 0f,
+            gameObject.scene.GetPhysicsScene2D().OverlapBox((Vector2)transform.position + offset, size, 0f,
                 new ContactFilter2D { useTriggers = true }, overlaps);
 
             Collider2D shielded = null;

@@ -59,6 +59,7 @@ namespace Lantern.Tests
             floor = new GameObject("Floor") { layer = LayerMask.NameToLayer("Ground") };
             floor.transform.position = new Vector2(0f, -1.4f);
             floor.AddComponent<BoxCollider2D>().size = new Vector2(400f, 2f);
+            rig.AlsoForGuest(floor);
             Physics2D.SyncTransforms();
             yield return rig.Connect();
 
