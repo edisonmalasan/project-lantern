@@ -1,0 +1,23 @@
+// Lays parts of the game's painted sheets on a finished picture: those who live here, and what threatens them.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { lift, halo, place } from './brush.mjs';
+import { readPng } from '../../design-system/tools/sheet.mjs';
+import { resources, root } from './cave.mjs';
+
+const load = createRequire(import.meta.url), sheets = new Map();
+const sheet = name => { if (!sheets.has(name)) { const list = JSON.parse(readFileSync(join(resources, name + '.json'), 'utf8')); sheets.set(name, { picture: readPng(join(resources, name + '.png')), parts: Object.fromEntries(list.parts.map(p => [p.name, p])), per: list.pixelsPerUnit }); } return sheets.get(name); };
+export const partOf = (name, part) => sheet(name).parts[part];
+const Rig = load(join(root, 'docs/design-system/art/lantern-rig.js')), { Puppet } = load(join(root, 'docs/design-system/art/lantern-motion.js'));
+export function layOn(out) {
+  /** at: x, y in Blocks, turn in degrees, sx, sy, size. tint: a colour to multiply with. only: which pixels may change. */
+  const lay = (name, part, at, clear = 1, tint, only) => { const s = sheet(name); place(s.picture, s.parts[part], { ...at, scale: (at.size ?? 1) / s.per }, (i, c, a) => { if (!only || only(i)) out.put(i, tint ? c.map((v, k) => v * tint[k]) : c, a * clear); }); };
+  function figure(who, x, foot, face, act, time) {
+    const puppet = new Puppet(); for (let k = 0; k < 90; k++) puppet.update(1 / 60, 0, 0);
+    if (act) { puppet.act(act); for (let k = 0; k < Math.round(time * 60); k++) puppet.update(1 / 60, 0, 0); }
+    for (const p of Rig.place(who, puppet.pose)) if (p.part !== 'glow') lay('Figures/' + who, p.part, { x: x + face * p.x * 0.008, y: foot + p.y * 0.008, turn: face * p.turn, sx: face * p.sx, sy: p.sy, size: 0.8 }, p.alpha);
+  }
+  const soft = (x, y, r, c, a) => { halo(x, y, r); lift((i, q) => out.add(i, c, q * a)); };
+  return { lay, figure, soft };
+}
