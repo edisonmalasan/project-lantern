@@ -221,7 +221,8 @@ namespace Lantern
                 }
             }
 
-            if (found == boss)
+            // Not ==: a boss that was removed reads the same as none.
+            if (ReferenceEquals(found, boss))
                 return;
 
             // Whatever it was already doing when it came into view is not news.

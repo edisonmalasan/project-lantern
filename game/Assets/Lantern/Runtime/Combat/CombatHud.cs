@@ -114,7 +114,8 @@ namespace Lantern
             bossBar.Show(facts.Bell);
             chooser.Choose(facts);
             promptLine.Show(chooser.Current, device.Kind);
-            if (facts.Bell != heard)
+            // Not !=: a boss that was removed reads the same as none, and would never be let go of.
+            if (!ReferenceEquals(facts.Bell, heard))
                 Hear(facts.Bell);
             lossLine.Watch(facts.Bell);
         }

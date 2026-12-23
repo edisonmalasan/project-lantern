@@ -284,7 +284,8 @@ namespace Lantern
 
         private void ShowAim(TetherTarget next)
         {
-            if (next == aimed)
+            // Not ==: a target that was removed reads the same as none.
+            if (ReferenceEquals(next, aimed))
                 return;
 
             if (aimed != null)

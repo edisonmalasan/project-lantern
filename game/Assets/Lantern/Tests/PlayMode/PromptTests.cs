@@ -117,6 +117,22 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator AFriendWhoLeavesHalfRevivedHasNotTaughtHowToRevive()
+        {
+            yield return Begin();
+            Assert.IsTrue(guestOnHost.Hurt(99));
+            yield return HostGuestRig.WaitUntil(() => Ghost(guestOnHost).IsGhost, "the Ghost");
+            Place(host, (Vector2)guest.transform.position + Vector2.left);
+            yield return HostGuestRig.WaitUntil(() => Ghost(guestOnHost).ReviveProgress > 0.6f, "half a revival");
+
+            rig.Guest.ClientManager.StopConnection();
+            yield return HostGuestRig.WaitUntil(
+                () => HostGuestRig.SpiritsSeenBy(rig.Host).Length == 1, "the Guest to be gone");
+            yield return Steps(5);
+            Assert.IsFalse(Prompts(host).IsDone(Prompt.Revive));
+        }
+
+        [UnityTest]
         public IEnumerator FreeingAFriendGoesOnceTheThreadHasDoneItAndNotTheBlade([Values] bool byThread)
         {
             settings.snareWarningSeconds = 0.3f;

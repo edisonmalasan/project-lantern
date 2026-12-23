@@ -56,6 +56,12 @@ namespace Lantern.Tests
             if (photographer == null)
                 yield break;
             Object.Destroy(photographer.gameObject);
+            foreach (Camera view in new[] { hostView, guestView })
+            {
+                RenderTexture film = view.targetTexture;
+                view.targetTexture = null;
+                Object.Destroy(film);
+            }
             yield return SceneManager.UnloadSceneAsync("Playable");
         }
 

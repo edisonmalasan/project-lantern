@@ -54,7 +54,8 @@ namespace Lantern
         /// <summary>Called every frame with the boss, or none.</summary>
         public void Show(BellBoss bell)
         {
-            if (bell != boss)
+            // Not !=: a boss that was removed reads the same as none.
+            if (!ReferenceEquals(bell, boss))
             {
                 boss = bell;
                 look = bell != null ? bell.GetComponent<BellLook>() : null;

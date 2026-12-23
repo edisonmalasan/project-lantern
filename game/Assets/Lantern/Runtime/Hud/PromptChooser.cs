@@ -104,7 +104,8 @@ namespace Lantern
 
         private void Meet(LanternVitals other)
         {
-            if (other == friend)
+            // Not ==: a friend who left has been removed, and that reads the same as none.
+            if (ReferenceEquals(other, friend))
                 return;
 
             friend = other;

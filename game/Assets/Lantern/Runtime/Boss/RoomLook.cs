@@ -112,7 +112,10 @@ namespace Lantern
             at.GetComponent<SpriteRenderer>().color = Color.clear;
             // The hook is scaled down for its plain round shape, and the drawing is not.
             float unscale = 1f / at.localScale.y;
-            Add("Hook", at, signs["hook"], HookOrder, Vector2.zero).transform.localScale = Vector3.one * unscale;
+            Transform drawn = Add("Hook", at, signs["hook"], HookOrder, Vector2.zero).transform;
+            drawn.localScale = Vector3.one * unscale;
+            // It is also turned, to stand on a corner while it was a plain square.
+            drawn.rotation = Quaternion.identity;
             SpriteRenderer ring = Add("Ring", at, signs["hook-ring"], HookOrder + 1, Vector2.zero);
             ring.transform.localScale = Vector3.one * unscale;
             ring.enabled = false;

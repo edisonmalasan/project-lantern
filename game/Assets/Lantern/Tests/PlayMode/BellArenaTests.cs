@@ -29,6 +29,17 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator EveryHookIsDrawnUpright()
+        {
+            yield return EnterArena();
+            SpriteRenderer[] drawn = arena.GetComponentsInChildren<SpriteRenderer>()
+                .Where(shape => shape.name == "Hook picture").ToArray();
+            Assert.AreEqual(3, drawn.Length);
+            foreach (SpriteRenderer hook in drawn)
+                Assert.Less(Quaternion.Angle(hook.transform.rotation, Quaternion.identity), 1f, hook.transform.parent.name);
+        }
+
+        [UnityTest]
         public IEnumerator JumpingUpAndHittingTheClapperStartsTheFightOnBothScreens([Values] bool hostHits)
         {
             yield return EnterArena(badConnection: true);
