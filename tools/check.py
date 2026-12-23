@@ -12,12 +12,14 @@ It cannot show that the game works: FishNet's code step, values set in the Edito
 timing and feel all need Unity.
 """
 import argparse
+import hashlib
 import json
 import pathlib
 import re
 import subprocess
 import sys
 import tempfile
+import zlib
 
 sys.dont_write_bytecode = True
 import build  # noqa: E402
@@ -268,25 +270,103 @@ def check_resources(options):
 
 # ---- The repository ----
 
+def png_fault(data):
+    """Reads every piece of a picture. Each piece ends with a checksum, so damage anywhere shows."""
+    at, kind = 8, b""
+    while kind != b"IEND":
+        size, kind = int.from_bytes(data[at:at + 4], "big"), data[at + 4:at + 8]
+        end = at + 12 + size
+        if end > len(data):
+            return "is cut off"
+        if zlib.crc32(data[at + 4:end - 4]) != int.from_bytes(data[end - 4:end], "big"):
+            return f"is damaged at byte {at}"
+        at = end
+    return "has something after its end" if at != len(data) else ""
+
+
+def wav_fault(data):
+    if data[8:12] != b"WAVE":
+        return "is not a real .wav file"
+    if int.from_bytes(data[4:8], "little") + 8 > len(data):
+        return "is cut off"
+    at, found = 12, set()
+    while at + 8 <= len(data):
+        kind, size = data[at:at + 4], int.from_bytes(data[at + 4:at + 8], "little")
+        if at + 8 + size > len(data):
+            return "is cut off"
+        if size > 0:
+            found.add(kind)
+        at += 8 + size + size % 2
+    return "" if {b"fmt ", b"data"} <= found else "holds no sound"
+
+
+def tga_fault(data):
+    wide, high = int.from_bytes(data[12:14], "little"), int.from_bytes(data[14:16], "little")
+    if len(data) < 18 or data[2] not in (1, 2, 3, 9, 10, 11) or not wide or not high:
+        return "is not a real .tga file"
+    # Kinds 1 to 3 are not compressed, so their length is known.
+    colours = int.from_bytes(data[5:7], "little") * ((data[7] + 7) // 8) if data[1] else 0
+    needed = 18 + data[0] + colours + wide * high * ((data[16] + 7) // 8)
+    return "is cut off" if data[2] <= 3 and len(data) < needed else ""
+
+
+FAULTS = {".png": png_fault, ".wav": wav_fault, ".tga": tga_fault}
+
+
+def binary_fault(path, data, committed):
+    kind = path.suffix.lower()
+    if data.startswith(b"version https://git-lfs"):
+        return "is only an LFS pointer. Run: git lfs pull"
+    if not data.strip(b"\0"):
+        return "is empty or holds only zeros"
+    if kind in STARTS and not any(data.startswith(real) for real in STARTS[kind]):
+        return f"is not a real {kind} file"
+    if kind in FAULTS and (fault := FAULTS[kind](data)):
+        return fault
+    # A crash can leave zeros at the end. In a sound that is also silence, so ask what was committed.
+    if data.endswith(bytes(512)) and committed.get(name(path), hashlib.sha256(data).hexdigest()) != hashlib.sha256(data).hexdigest():
+        return "ends in zeros and is not the committed file. If the change is yours, commit it"
+    return ""
+
+
+def text_fault(path, data):
+    if not data and path.name != ".gitkeep":
+        return "is empty"
+    if b"\0" in data:
+        return "is text but holds zero bytes, as a crash leaves behind"
+    if path.suffix.lower() in (".json", ".asmdef", ".inputactions"):
+        try:
+            json.loads(data.decode("utf-8-sig"))
+        except ValueError as why:
+            return f"is not whole JSON: {why}"
+    return ""
+
+
 def check_lfs(options):
-    """Every image, sound and other binary file is the real file"""
-    problems, count = [], 0
+    """Every file is there and undamaged: pictures and sounds are real and whole, text holds no zero bytes"""
+    attributes = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    binary = {kind.lower() for kind in re.findall(r"^\*(\.\w+)\s.*filter=lfs", attributes, re.MULTILINE)}
+    listed = re.findall(r"^([0-9a-f]{64}) [*-] (.+)$", git("lfs", "ls-files", "--long").stdout, re.MULTILINE)
+    committed = {path: oid for oid, path in listed}
+
+    problems, binaries, texts = [], 0, 0
     for path in tracked():
         if not path.is_file():
             problems.append(f"{name(path)}: is in git but not on disk")
             continue
-        with path.open("rb") as file:
-            start = file.read(64)
-        if start.startswith(b"version https://git-lfs"):
-            problems.append(f"{name(path)}: is only an LFS pointer. Run: git lfs pull")
-        elif path.suffix.lower() in STARTS:
-            count += 1
-            if not any(start.startswith(real) for real in STARTS[path.suffix.lower()]):
-                problems.append(f"{name(path)}: is not a real {path.suffix} file")
+        data = path.read_bytes()
+        if path.suffix.lower() in binary:
+            binaries += 1
+            fault = binary_fault(path, data, committed)
+        else:
+            texts += 1
+            fault = text_fault(path, data)
+        if fault:
+            problems.append(f"{name(path)}: {fault}")
     fsck = git("lfs", "fsck")
     if fsck.returncode != 0:
         problems.append("git lfs fsck: " + " / ".join((fsck.stdout + fsck.stderr).strip().splitlines()[:5]))
-    return problems, f"{count} binary files"
+    return problems, f"{binaries} binary and {texts} text files"
 
 
 def check_sizes(options):
