@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace Lantern
 {
     /// <summary>The boss's own health. A hit counts for more while its weak point is open.</summary>
