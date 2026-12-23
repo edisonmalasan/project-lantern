@@ -1,6 +1,6 @@
 # Build 2: status and proof
 
-Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `413048a` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
+Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `bc02613` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
 
 - **Open** means there is no proof yet.
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
@@ -10,12 +10,12 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 | # | Must be true | Now | Proof so far |
 |---|---|---|---|
-| 1 | All eight pieces on `next-playtest` | **All there at `413048a`** | See the table of pieces. One test must still be corrected, so this is not the final commit |
+| 1 | All eight pieces on `next-playtest` | **All there at `413048a`** | See the table of pieces. The last fixes are in `bc02613`. The Lead Programmer and the Art Director may still ask for changes |
 | 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script has passed its review. A fresh clone of the final commit must pass too. See below |
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
-| 4 | QA read the final commit, 0 serious bugs | **Open** | QA read the whole game at `2f571da`: 0 serious bugs. The Lead Programmer did the same at `4c7bb38` and `4e70027`. QA reads the difference again on the final commit |
+| 4 | QA read the final commit, 0 serious bugs | **Open** | QA read the whole game at `2f571da`, then the difference to `413048a`: 0 serious bugs both times. The Lead Programmer did the same at `4c7bb38` and `4e70027`. QA reads the last difference on the final commit |
 | 5 | Art Director passed every picture, danger colours checked | **Open** | Colours: pass for everything there is at `2f571da`. Pictures: all pass except the fall in `game-moves`, which is fixed together with the sparks and thread. The room, sparks, thread and new fall are merged, and wait for the Art Director. See below |
-| 6 | Every changed rule has a test | **Open** | 64 of 74 rules covered, 10 partly, none without a test. Partly counts if this sheet says what is left and `next-build.md` has a hand check or a run for it (Producer) |
+| 6 | Every changed rule has a test | **Open** | 65 of 74 rules covered, 9 partly, none without a test. Partly counts if this sheet says what is left and `next-build.md` has a hand check or a run for it (Producer) |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
 | 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer agrees to the sheet for `4e70027`, with three changes that are now in. It needs their yes again if more is merged |
 
@@ -24,7 +24,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 - **Review of the script by the Assistant Producer: pass at `6e640af`.** `c2372c8` was returned with one fault: a file cut in half or filled with zeros could pass. It now reads pictures and sounds to the end and refuses zeros in text files.
 - **How that was tried:** every tracked file was damaged in memory in several ways. Every damaged picture was caught, and so was every cut sound and every text file with zeros. No good file was refused.
 - **What it still cannot see:** a text file cut short without zeros, unless another check trips over it, and zeros inside a sound. Git shows both as a change, so its first line must not say `WITH UNCOMMITTED CHANGES`. Damage to a sound that was already committed stays hidden.
-- It passed again in working copies at `4c7bb38` (Producer), `4e70027`, `2f571da`, `3c66dd9` and `413048a` (Assistant Producer). At `413048a`: 153 code files with 0 errors, 589 references, 96 binary and 580 text files.
+- It passed again in working copies at `4c7bb38` (Producer), `4e70027`, `2f571da`, `3c66dd9`, `413048a` and `bc02613` (Assistant Producer). At `bc02613`: 153 code files with 0 errors, 589 references, 96 binary and 580 text files.
 - The rest does what line 2 asks. "ID" means the GUID in each `.meta` file.
 - It lists 14 load paths it cannot check, because their names are put together while playing. `SoundFileTests` covers the two for sound.
 - All 44 pictures were also read to the end by hand at `086bb43`: none is damaged.
@@ -58,7 +58,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 3 | One swing hurts the Bell or the Clapper | `3d432ac` | Gameplay Programmer | Producer: pass. Game Designer: pass (`6eb11c6`) | `BellSwingTests`, `BellArenaTests`, `BellFightTests`, `BellSoloTests` |
 | 4 | Camera shake with an off switch | `3d432ac`, `97e7112` | Gameplay Programmer, Lead Programmer | Producer: pass | `BellShakeTests`, `CameraTests`, `GameOptionsTests` |
 | | Jolt of the Bell when hit | `1735932` | Artist | As the Bell above | `BellArenaTests` |
-| | Sparks, dust and thread | `88f5e96`, `b26bc4c` | Artist | Producer: pass on the code. Assistant Producer: pass on the tests, except one returned, see below. Lead Programmer and Art Director: **open** | `SparksTests` |
+| | Sparks, dust and thread | `88f5e96`, `b26bc4c` | Artist | Producer: pass on the code. Assistant Producer: pass on the tests. Lead Programmer and Art Director: **open** | `SparksTests` |
 | 5 | Health display, boss bar, prompts | `a5d2100`, `7b6795d`, `7896fc2` | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`: pass. Producer: pass | `HudTests`, `PromptTests`, `CombatViewTests` |
 | | Their 13 pictures | `d8c37a8` | Artist | Art Director: pass. UI/UX: pass on places and text at `4c7bb38` | `HudTests` checks places, not pictures |
 | | Beads of Light in groups that each pay for a heal | `fc39eca` | UI/UX | Producer: pass | `HudTests` |
@@ -93,7 +93,9 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 **Last tests:** `5a5bf03`, by the Producer. Assistant Producer:
 
 - **Pass:** the sparks of a hit, the sparks of a clink, the falling coat, the thread's width, and the comments in `LossLine.cs`.
-- **Returned with one fault:** `ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot`. Its landing and running parts are right. Its dash part would still pass if a dash raised no dust, because the lines of light behind a dash are counted too.
+- **Returned once:** `ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot` could not tell the dust of a dash from its lines of light. Corrected in `bc02613`: pass.
+
+**Two small faults found by QA**, fixed by the Producer in `bc02613`: without its pictures the thread could not be seen, and a dash into a left wall drew its lines on the wrong side. Assistant Producer: pass on the code. The first is tested in `PictureSheetTests`. The second is picture only and has no test.
 
 ## What is new between the two PCs
 
@@ -143,11 +145,13 @@ QA's list. Reading cannot show any of this:
 - **The sound:** loudness, clipping, the four layers of music in step, the volume settings by ear, and music on the start screen.
 - **The feel, on keyboard and controller:** early attacks and dashes, jump and dash over a wave, the shake and its off switch, the pause on a hit, the Tether on a slow connection.
 - **Window shapes** (4:3, narrow, very wide, 1080p): whether the words fit and can be read in the displays, the boss bar, the words after a loss, the lines of help and the Controls page.
-- **The zip:** starting it on a PC without Unity, a real Host and Guest on one home network with only `PLAY-ME.txt` to help, playing again within 3 seconds after a loss, and when Invite shows.
+- **The zip:** starting it on a PC without Unity, a real Host and Guest on one home network with only `PLAY-ME.txt` to help, and playing again within 3 seconds after a loss.
+- **Invite:** that it stays hidden while Steam is closed. This needs a build with Steam.
+- **The room** (QA, `413048a`): the moss on the floor over a stuck Bell or a Slam's teeth, whether the city layers move smoothly, and whether the black covers a window of any shape.
 
 ## Every changed rule since `226fa4a`, and its test
 
-Eight of the ten rules marked **Partly** have a hand check in `next-build.md`. The other two: when Invite shows needs a Steam build, and the time limit for a late shake can only be read in the code. What the player sees of that one has a test.
+Seven of the nine rules marked **Partly** have a hand check in `next-build.md`. The Producer accepts the other two for goal line 6: when Invite shows needs a Steam build, and of a late shake only the time limit is untested, not what the player sees.
 
 All tests are **written, not run**, except the last one.
 
@@ -230,7 +234,7 @@ All tests are **written, not run**, except the last one.
 | Everything solid in the room is covered by a picture, behind the players | `BellRoomShapeTests.EverySolidBoxOfTheBellsRoomIsCoveredByAPictureAndItsPlainShapeIsHidden` |
 | The city fills the view at both ends of the room and moves with the camera | `BellRoomShapeTests.TheCityBehindFillsTheViewAtBothEndsOfTheRoomAndFollowsTheCamera` |
 | Sparks show where a blade lands, on the attacker's screen only, and grey ones where it bounces off | `SpiritFigureTests.AHitThatCountsMakesSparksWhereItLandedOnTheAttackersScreenOnly`, `GameSoundTests.AClinkIsHeardOnceByWhoeverSwung`, `SparksTests` |
-| A dash raises dust and leaves lines of light behind it | **Partly:** `SpiritFigureTests.ALandingAndADashRaiseDust...` sees that a dash shows something, not which of the two |
+| A dash raises dust and leaves lines of light behind it | `SpiritFigureTests.ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot`, `SparksTests.ADashLeavesItsLinesBehindItAndNotInFront` |
 | The drawn thread reaches from end to end and goes with the line | `SparksTests.TheDrawnThreadReachesFromOneEndToTheOtherAndGoesWithTheLine` |
 | The chosen hook or friend gets a turning ring | **Partly:** `TetherTests` and `FriendTetherTests` check which one is chosen, not the ring |
 | A landing raises dust on both screens, and running does not | `SpiritFigureTests.ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot` |
