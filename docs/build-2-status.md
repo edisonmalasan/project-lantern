@@ -17,7 +17,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 5 | Art Director passed every picture, danger colours checked | **Met** | All 14 game pictures and the colours pass, the new Ghost too. See below |
 | 6 | Every changed rule has a test | **Met** | 65 of 75 rules covered, 10 partly, none without a test. Partly counts if this sheet says what is left and `next-build.md` has a hand check or a run for it (Producer) |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Met** | Repeated on 2026-12-23 for `first-playable` at `1544175`. See below |
-| 8 | `next-build.md` is exact and the Lead Programmer agrees | **Met** | The Lead Programmer agrees to the sheet at `436032b` |
+| 8 | `next-build.md` is exact and the Lead Programmer agrees | **Met** | The Lead Programmer agrees to the sheet at `436032b`, and again at `de4a1d1` with its last two lines |
 
 **Line 2.** The proof is the fresh clone of `436032b`, made by the Assistant Producer with a `game/Library` borrowed from another copy: 153 code files with 0 errors, 589 references, 97 binary and 580 text files. In the same clone `check-colours.mjs` passed with 118 parts, and `check-csharp.mjs` found no difference over 0.1. Earlier, the Lead Programmer ran `tools/check.py` in a fresh GitHub clone at `f3b2de9`, with a `game/Library` borrowed from another copy: all 7 checks passed, exit 0. Without a Library, three checks say NOT CHECKED and it ends with exit 1, as it should. It also passed in working copies at `b59ecd9` (Producer) and `086bb43` (Assistant Producer).
 
