@@ -585,3 +585,24 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 
 Sledges without anybody come down every roof, in rows, with snow figures on them that wear **lost hats** (yours too, if you ever lost one). They want one thing: to be let in where it is warm, and there they melt all over the floor. 80 of them. Their idea: **they are fast downhill and helpless uphill,** so the shape of your street decides the fight. Knock off the hat, and it is only snow. At the end the last sledge brings **Old Year**, a very tired guest with much luggage, a Resident who lives with you as long as the season lasts, or for ever if the World's settings say so. What Old Year sells is for looks only, as with all seasons.
 
+## 4. Mini bosses
+
+**What a mini boss is:** one large Mob with a name and one idea, a third of its stage's boss health, no frame, no memory lamp. It comes with its Event or its place, again and again. If you leave, it goes. Everything has a warning, as with all Mobs.
+
+**Those we have:** the Night Cart, the Head Gardener, the Shrine Guard. **Ten new ones, one for each job in the user's list:**
+
+| Its job there | Ours, and where | Health | What you see, and its one idea | Drops |
+|---|---|---|---|---|
+| The defence, first star | **The Understudy** · A Comedy | 350 | A thin puppet in a costume three sizes too big. **It plays the part of whichever Critic you sent home last**, with that one's move. So choose whom you send home last | *Quick Change*: your Outfit's second set on one key |
+| The defence, second star | **The Heavy** · A Tragedy | 1,700 | A huge tenor in armour of tin foil. **He holds one long note that pushes everything away, and he can hit only while he breathes in.** So count his breath | *Deep Breath*: you hold on under water and against wind |
+| The defence, last star | **The Diva** · The Grand Opera | 5,000 | She flies above the stage on six ropes, throwing roses with thorns and one whole chandelier. **Every rope you cut takes a direction from her.** With none left she sings on the ground, much louder | *Bouquet* (Shot): roses that stick in the ground and make a hedge |
+| The sea raid's flagship | **The Upright** · All Aboard | 2,000 | A piano as a warship, under full sail. **Its keys are the cannons, and it plays a tune:** left keys fire low and slow, right ones high and quick. Whoever knows the tune knows the salvo | *Grand Entrance* (Steel): a piano on a rope. You drop it. |
+| First great night, first | **Test Your Strength** · The Fair | 2,900 | The hammer and bell machine, walking. **It hits you as hard as you hit it:** its bell shows how high your last blow went, and that comes back. Many small ones are wiser than a big one | *Gold Star*: your fifth blow counts double if you take your time |
+| First great night, second | **The Big Wheel** · The Fair | 2,900 | It rolls through the night with eight gondolas, in each a Mob. **Whoever is at the top gets out next.** Ride up yourself, and it carries you round behind itself | *Front Seat* (Flock): a gondola that two may sit in and which hits what it rolls over |
+| Second great night, first | **The Grand Wardrobe** · floor 7 | 2,900 | It opens its doors, breathes in, and whoever is inside comes out **in somebody else's clothes:** for 10 seconds you have a random jump, dash and speed. It is the one that is in a bad temper about it | *Winter Coat*: Cold does nothing to you |
+| Second great night, second | **Out of His Box** · floor 13 | 2,900 | A box with a crank that turns by itself, playing a tune that everybody knows. **He jumps out on the last note, and each time somebody has left out one more note.** | *Spring Heels* (Steel): boots that box |
+| Second great night, last | **The Manageress** · floor 20 | 5,100 | She sticks price labels on everything. **What has a label belongs to her:** a labelled Block turns against you, a labelled friend cannot hurt her. Pull the labels off each other, or stick one on her | *Everything Must Go* (Spark): labels things; when you say "Sale", all fly to one spot |
+| The late raid's machine | **The Long Ruler** · The Inspection | 5,000 | A folding rule as long as the street, flying, with a glass eye in the last joint. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also close. With you in it | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
+
+**Cost:** The Heavy, Test Your Strength, The Big Wheel, The Upright: small, one body with few moves. The Understudy, The Grand Wardrobe, Out of His Box, The Long Ruler: small to middle. The Diva and The Manageress: middle, almost bosses.
+
