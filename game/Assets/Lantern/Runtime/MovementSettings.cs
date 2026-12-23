@@ -49,6 +49,9 @@ namespace Lantern
         [Tooltip("Dash buffering: a dash pressed this long before you can dash again, or before you land, " +
                  "still happens as soon as you can. 0 turns it off.")]
         [Min(0f)] public float dashBufferTime = 0.12f;
+        [Tooltip("A dash pressed together with a jump, or just after it, waits until the jump has lifted you this high. " +
+                 "Keep it above a Slam's wave, which is 0.5 high.")]
+        [Min(0f)] public float dashLiftHeight = 0.6f;
 
         [Header("Controls")]
         [Tooltip("How far a controller stick must be pushed sideways before you run. Running is always full speed.")]

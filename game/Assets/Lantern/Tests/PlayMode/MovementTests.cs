@@ -239,9 +239,31 @@ namespace Lantern.Tests
                 Assert.IsFalse(guest.IsDashing, "the jump comes first");
             }
             Assert.Greater(guest.Velocity.y, 0f, "jumped");
+            yield return DashesClearOfAWave();
+        }
+
+        /// <summary>The dash comes at once to the eye, but not before the jump has cleared a Slam's wave.</summary>
+        private IEnumerator DashesClearOfAWave()
+        {
+            for (int i = 0; i < 4 && !guest.IsDashing; i++)
+                yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing, "and dashed within a few steps");
+            float wave = BellSettings.Current.waveSize.y;
+            while (guest.IsDashing)
+            {
+                Assert.Greater(guest.Position.y - HalfSize, FloorTop + wave, "dashing into the wave");
+                yield return Steps(1);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ADashPressedRightAfterAJumpAlsoClearsAWave()
+        {
+            yield return Play();
+            guestInput.PressJump();
             yield return Steps(1);
-            Assert.IsTrue(guest.IsDashing, "and dashed on the next step");
-            Assert.Greater(guest.Position.y, RestingY + 0.2f, "in the air");
+            guestInput.PressDash();
+            yield return DashesClearOfAWave();
         }
 
         [UnityTest]

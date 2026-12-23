@@ -124,6 +124,29 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator AHealAskedForJustBeforeTheHostHurtsThemNeverStartsAndTheNextOneWorks()
+        {
+            yield return Connect(badConnection: true);
+            yield return HurtGuestAndGiveLight(3);
+
+            // The request is still on its way when the Host's own damage lands, as at the end of a Snare.
+            Assert.IsTrue(guest.SetHealing(true));
+            Assert.IsTrue(guestOnHost.Hurt(1));
+            float until = Time.time + 1.5f;
+            while (Time.time < until)
+            {
+                Assert.IsFalse(guestOnHost.ShowsHealing, "The Host shows a heal that was cancelled.");
+                yield return null;
+            }
+            Assert.IsFalse(guest.ShouldStandStill);
+            Assert.AreEqual(3, guestOnHost.Health);
+            Assert.AreEqual(3, guestOnHost.Light);
+
+            Assert.IsTrue(guest.SetHealing(true));
+            yield return HostGuestRig.WaitUntil(() => guestOnHost.Health == 4 && guestOnHost.Light == 0, "the next heal");
+        }
+
+        [UnityTest]
         public IEnumerator DamageTheHostDealsAlsoCancelsAHeal()
         {
             yield return Connect(badConnection: true);

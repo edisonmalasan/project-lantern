@@ -48,6 +48,30 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ASecondEarlyPressDoesNotLoseTheOneMadeDuringTheHitPause()
+        {
+            yield return Connect();
+            yield return SpawnDummy(BesideGuest, Keep);
+            var blade = guest.GetComponent<LanternBlade>();
+            var feedback = guest.GetComponent<HitFeedback>();
+
+            guestInput.PressAttack();
+            yield return Steps(1);
+            feedback = feedback != null ? feedback : guest.GetComponent<HitFeedback>();
+            Assert.IsTrue(feedback.IsPaused);
+            guestInput.PressAttack();
+            yield return Steps(1);
+            yield return HostGuestRig.WaitUntil(() => !feedback.IsPaused, "the pause to end");
+            // By itself this press would be forgotten before the blade is ready.
+            guestInput.PressAttack();
+            yield return Steps(1);
+            Assert.AreEqual(1, blade.SwingNumber, "too soon to swing again yet");
+
+            yield return new WaitForSeconds(0.8f);
+            Assert.AreEqual(2, blade.SwingNumber, "one swing for both presses");
+        }
+
+        [UnityTest]
         public IEnumerator APressJustBeforeTheBladeIsReadySwingsAndAMuchEarlierOneDoesNot()
         {
             yield return Connect();

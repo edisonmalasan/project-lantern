@@ -34,6 +34,8 @@ namespace Lantern
         private long step, jumpPressedAt, groundedAt, dashPressedAt, dashStartedAt;
         private int dashStepsLeft;
         private bool risingFromJump, airDashUsed;
+        // While rising from a jump, a dash waits until this height, so that it does not flatten the jump at once.
+        private float dashFromHeight = float.NegativeInfinity;
 
         /// <summary>Sees each step's input before movement uses it, and may hold parts of it back.</summary>
         public delegate void InputHandler(ref MovementInput input);
@@ -182,6 +184,7 @@ namespace Lantern
             risingFromJump = airDashUsed = false;
             IsGrounded = false;
             keptSpeedDrag = 0f;
+            dashFromHeight = float.NegativeInfinity;
         }
 
         private void FixedUpdate()
@@ -214,6 +217,7 @@ namespace Lantern
                 keptSpeedDrag = 0f;
                 // A dash must not burst out once a knockback, a pull or a Snare is over.
                 dashPressedAt = Never;
+                dashFromHeight = float.NegativeInfinity;
                 IMovementControl current = control;
                 if (!current.Step(ref velocity, input, deltaTime))
                     ReleaseControl(current);
@@ -227,8 +231,9 @@ namespace Lantern
 
                 if (step - dashPressedAt <= Steps(settings.dashBufferTime))
                 {
-                    // A jump would cancel the dash and waste its cooldown, so the dash waits for the next step.
-                    if (JumpIsDue)
+                    // A jump would cancel the dash and waste its cooldown, and a dash would flatten a jump that has
+                    // only just begun. So the jump goes first, and the press is kept meanwhile.
+                    if (JumpIsDue || (velocity.y > 0f && position.y < dashFromHeight))
                         dashPressedAt++;
                     else
                         TryDash();
@@ -273,6 +278,7 @@ namespace Lantern
             IsGrounded = false;
             groundedAt = Never;
             risingFromJump = false;
+            dashFromHeight = float.NegativeInfinity;
         }
 
         private void TryDash()
@@ -302,6 +308,7 @@ namespace Lantern
                 dashStepsLeft = 0;
                 IsGrounded = false;
                 risingFromJump = true;
+                dashFromHeight = Body.position.y + settings.dashLiftHeight;
             }
 
             // Letting go early makes a low jump. A buffered tap is already released when it fires.

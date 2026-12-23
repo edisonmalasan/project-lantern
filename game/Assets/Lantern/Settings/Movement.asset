@@ -28,6 +28,7 @@ MonoBehaviour:
   dashTime: 0.16
   dashCooldown: 0.35
   dashBufferTime: 0.12
+  dashLiftHeight: 0.6
   stickThreshold: 0.25
   cameraSize: 7
   cameraSharpness: 10
