@@ -10,14 +10,14 @@ Sizes are for a screen of 1920 by 1080. "Step" is a step of [the roadmap](roadma
 - One bar at the top is shared by bosses, World Events and golf. They never need it at the same time.
 - **Two keys now fit everything you hold:** Z (LB and RB) is "the next kind", X in build mode is "the other side". So threads, paint, clubs and special shots need no keys of their own.
 - In a screen, one button opens **a list of all you can do with a thing**. So nothing has to be remembered.
-- Section 7 is the only key table. A small program checks it: no key does two things in one situation. It found six clashes, four of them in my own first sheet.
+- Section 7 is the only key table. A small program checks that no key does two things in one situation. While filling it in I found nine clashes in the sheets, five of them at least partly my own; all are answered there.
 
 **Rules for every screen**
 
 | Rule | How |
 |---|---|
 | Letters | 27 at least, body 30, titles 36. The "125%" and "150%" settings come on top |
-| A right-hand screen | 960 wide. Room for about 64 letters in a row and 28 rows. Every sketch below keeps to that |
+| A right-hand screen | 960 wide. Room for about 64 letters in a row and 28 rows. Every sketch below keeps to that. Measured at 27: the longest row is 753 wide in Arial and 829 in the broad Verdana, and there is room for 880. At 125% the tabs take two rows |
 | Never by colour only | Everything has a shape, a number or a word as well |
 | One chosen thing | It always has a frame with four corners. So arrows or a stick alone are enough |
 | Nothing is hidden | What you cannot do is shown, with the reason in words |
@@ -815,6 +815,12 @@ These screens have no World behind them, so they use the whole width. Somebody w
 - **The sign drawer** (step 4): for every 50 more beaten after the first 100 you may take one sign, whenever you want. Nothing lies in the bag until you ask. "Take" with a full bag says so and takes nothing.
 - One in 50 at Luck 15 is 1 in 43: the page works it out, and a player who has Luck switched off sees only the first number.
 
+### Two small pages
+
+**Free Build's switches** (step 5a) are a fifth page of the bag, "World", after the notebook. Left the World's switches (time, wind, weather, dial, how many Mobs, difficulty, spreading), right your own (nothing hurts me, fly, reach, dig at once). Every one is a row with a name, a value and left and right; those the Host has not allowed you say "Ask Wick". With **Fly** on, hold jump to rise and hold down to sink; wings and paper steps rest meanwhile, so no key is shared.
+
+**Packs** (open: the Lead Programmer decides whether and when) would be a page in the settings: a list with a tick for each pack, moved up and down, "what it changes: pictures, sound, words" and a picture before and after. Two rules from my side: **a pack can never change a warning, a danger's colour or the display's places**, and at the top always stands "Everything as made". Mods that change rules are another matter: then the World's card must say so, and a friend must read it before joining.
+
 ## 6. Together
 
 ### Watching a friend (step 5a; for One Wick 8a)
@@ -838,7 +844,7 @@ These screens have no World behind them, so they use the whole width. Somebody w
 | Reed: are you still there?                                                     |
 |                                                                                |
 |                          WATCHING REED     1 of 2                              |
-|           [A] [D] another friend    [E] Play again    [Esc] Leave              |
+|           [A] [D] another friend    hold [E] Play again  [Esc] Leave           |
 +--------------------------------------------------------------------------------+
 ```
 
@@ -1079,9 +1085,9 @@ A World that runs without its Host's game has nobody sitting in front of it. So 
 3. two places on the display (section 1) overlap;
 4. a sketch is wider or longer than its screen has room for at letters of 27.
 
-@@RESULT@@
+**Result on 2026-12-24:** 81 jobs, 565 buttons in 12 situations, 14 places, 26 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
 
-`python tools/screens_check_test.py` breaks each of these in a copy and checks that it is found.
+`python tools/screens_check_test.py` breaks each of these in a copy, 16 ways, and checks that it is found.
 
 **What the program cannot see: one key, one job, but a job that depends on what is there.** I went through these by hand.
 
@@ -1113,13 +1119,13 @@ A World that runs without its Host's game has nobody sitting in front of it. So 
 
 ### Ready-made layouts
 
-All are made from the table by exchanging whole columns, so the same program checks them.
+An exchange of two whole groups of buttons makes no new clash. Whatever is more than an exchange needs a table of its own for the program.
 
 | Layout | What changes |
 |---|---|
 | **Standard** | The table |
 | **D-pad moves** | D-pad and left stick change places everywhere. The stick then turns the quick bar, opens, drinks and moves the frame |
-| **Left-handed mouse** | Left and right mouse change places; W A S D become I J K L, and the keys around them move along: each keeps its place under the same finger, mirrored. *Not checked yet: that needs its own table* |
+| **Left-handed mouse** | Left and right mouse change places; W A S D become I J K L, and the keys around them move along: each keeps its place under the same finger, mirrored. *This is more than an exchange, and not checked yet* |
 | **One hand** (later) | "Press once" for all that is held, and the ring stays open. To be tried with somebody who needs it |
 
 ## 8. When what comes
@@ -1158,6 +1164,21 @@ All are made from the table by exchanging whole columns, so the same program che
 - **Artist and Art Director:** four more lamps, six flame shapes, eight eyes, tops and coats; cages that fit round every lamp; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
 - **Writer:** every sentence in quotes; the 27 names of paints; the names of the switches; *Lamp, Whole, Plain, Gone*; *Next, Strength, Looks*.
 - **Sound Designer:** six tunes of three notes, the dial's bell, an hour of the Event bar.
-- **QA:** the two programs above go into the usual checks.
+- **QA:** the program and its test go into the usual checks. The table below says where each of your rows is answered.
+
+| Row in QA's check | Here |
+|---|---|
+| Portrait styles, effects switch, screen shake | 1, "Four ways", "Switches" |
+| Event bar on the display | 1 |
+| Seeds menu, mixing | 5 |
+| Making a character, colours | 5; colours for all in 2 |
+| Watching; Teams in the open World; list of games without IP addresses; server | 6 |
+| Tabs in crafting, recipe look-up | 3 |
+| Saved sets and set power on a key | 2 and 7 |
+| Drawer for signs, notebook pages | 5 |
+| Mass wiring, thread switch, paint | 4 |
+| Four vaults, seven slots, Luck | 2 |
+| Music boxes | 4, last lines |
+| Resource packs, mods; Free Build's switches | 5, end |
 
 **Is it ours?** Tabs, saved sets, seeds that mix and lists of friends belong to many games. The clock face for every Event, "next kind and other side" for whatever you hold, channels told apart as kinds of thread, Teams by lost things and three words for a server are our own. No layout was taken from another game.
