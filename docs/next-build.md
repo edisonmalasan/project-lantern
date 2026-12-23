@@ -141,6 +141,8 @@ Then try leaving. After each step there must be one piece of music, one Bell and
 
 **Later, with your friends.** At the [playtest](playtest.md), say nothing about the beads of Light beforehand. Afterwards ask: *"What do the larger beads mean?"* Good if they say that a heal is ready.
 
+Also ask: *"Are you colour-blind?"* If somebody is, ask which attacks they mixed up and write them down.
+
 ## 3. What you must decide
 
 | Question | The team recommends |
