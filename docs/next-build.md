@@ -7,12 +7,22 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 > **Still arriving.** The Producer says when each is merged. Then add its tests to part 1 and its checks to part 2.
 >
 > - [ ] **Artist:** new look in the game, sparks and dust
-> - [ ] **UI/UX:** health and Light display, boss bar, button prompts, the line after a loss (the facts are ready, but nothing shows them yet)
-> - [ ] **Sound:** music and the ten effects
+> - [ ] **UI/UX:** health and Light display, boss bar, button prompts, the line after a loss. Then also run `Test-Group HudTests LossLineTests PromptTests`
+> - [ ] **Sound:** music and the ten effects. Then also run `Test-Group GameSoundTests PlayerSoundTests TetherSoundTests MenuTests`, and by hand: no sound is missing, too loud or annoying, and the Music and Effects levels change what they should
 
 ## 1. Tests, in order (Lead Programmer)
 
 Before starting: push everything to GitHub, close the Unity Editor and close Steam. Use a fresh clone if the PC's memory was faulty. Work in PowerShell from the repo root.
+
+**First, the check without Unity:**
+
+```powershell
+python tools/check.py
+```
+
+A fresh clone also needs `--library PATH`. `PATH` is a `game/Library` folder that Unity made, in another copy of the project.
+
+It must end with `All 7 checks passed`.
 
 **Small groups.** Paste this once:
 
@@ -31,7 +41,17 @@ Test-Group BellArenaTests BellClapperTests BellFightTests BellSoloTests
 Test-Group BellSnareTests BellLossTests BellShakeTests
 Test-Group SpiritFigureTests SpiritLookTests GhostTests ReviveTests RestartTests
 Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
+Test-Group GameSessionTests BellSwingTests BellAttackTests BellWarningViewTests
+Test-Group FriendTetherTests CombatViewTests
 ```
+
+**After every line, look for a crash:**
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,1001; StartTime=(Get-Date).AddHours(-1)} -ErrorAction SilentlyContinue
+```
+
+No output is good. Any new line means stop and tell the Producer.
 
 | Line | What it checks |
 |---|---|
@@ -41,8 +61,10 @@ Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
 | 4 | Snare, facts after a loss, when the camera shakes |
 | 5 | Drawn characters and the Ghost on both screens, starting again |
 | 6 | The thread starts at the flame, healing and hits while swinging, passing Light |
+| 7 | Starting and joining games, which of the two a swing hurts, the Bell's attacks, warnings in view |
+| 8 | The Tether between players, what a fight shows on screen |
 
-This holds every "run first" list the roles sent, without repeats, plus `BellClapperTests`, because the code it checks changed. Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
+Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
 
 **One full run.** About 25 minutes, or longer in a fresh clone. This gives it 60 minutes, because plain `python tools/unity.py` stops at 30:
 
@@ -73,7 +95,8 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 | Let a Slam land near you | The shake feels like **weight**. If it feels like the camera **zooms**, say so: the view closes in slightly while it shakes |
 | Break the Clapper on purpose: stand close and hit it, or swing up from under its middle | You can choose the Clapper or the Bell, and see which one you hit |
 | Escape > Controls, then Settings | You can read everything. Shake off stops the shake. Settings are still there after closing the game |
-| Listen | No sound is missing, too loud or annoying. Music and Effects levels change what they should |
+
+There is no **Invite** button in this zip, on purpose: Steam play is left out of it.
 
 **The menu in a small window (2 minutes).** Close the game. In the unzipped folder, click the address bar, type `powershell`, press Enter, and paste:
 
@@ -81,7 +104,7 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 & ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 1024 -screen-height 768
 ```
 
-Open **Controls** and **Settings**. Check that no words are cut off at the sides. The Controls page is the likeliest to fail in this narrow shape.
+Open **Controls** and **Settings**. The whole menu should show, only smaller. Are the words still large enough to read? Then click one setting with the mouse: the left half turns it down, the right half turns it up.
 
 **With a second window (5 minutes).** Paste this twice to open two games:
 
