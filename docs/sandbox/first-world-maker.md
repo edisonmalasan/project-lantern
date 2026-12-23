@@ -50,3 +50,111 @@ Objects stand in an air cell and are never solid: `S` start, `L` lit lamp, `o` f
 | 12 Check | All checks of section 3 | World and Plan | pass or fail | change anything |
 
 **Choice:** no water step and no buried Residents in the first World. [world.md](world.md) section 10 leaves both out.
+
+## 2. Every number
+
+"5 to 7" means the seed chooses, both included.
+
+### Ground
+
+| Thing | Number |
+|---|---|
+| Size | 400 × 120 |
+| Edge `E` | columns 0, 1, 398, 399 and rows 0, 1 |
+| `surface[x]` (y of the top ground cell) | 76 to 86 |
+| Step between neighbouring columns | at most 2 |
+| Start zone | x 180 to 219 is flat at 80 |
+| Belfry zone | flat at 80 from 4 columns left of it to 4 right of it |
+| House | flat at 80 under each house and 2 columns each side |
+| Mob stretches | 4 more flat stretches, each 12 to 20 long, any one height, wholly more than 40 from x 200, outside reserved rectangles |
+| Layer border, Roofline at and above it | 67 to 73 for each column, at most 1 step between neighbours |
+| Hard band `h` | from y 2 up to 10 to 14 for each column |
+| Back wall | every cell with y ≤ `surface[x]`, and inside handmade places |
+
+Fill the fixed flats first, then walk left and right from them, keeping each step within 2 and able to reach the next flat.
+
+**Choice:** surface steps are at most 2, not the 3 of world.md, so a player walks and hops everywhere with room to spare.
+
+### Reserved places
+
+| Place | Outer size | Where |
+|---|---|---|
+| **Belfry** | 32 × 17, x `bx` to `bx+31`, y 79 to 95 | Left or right of the start (seed). Its nearer side wall is 60 to 110 columns from x 200 |
+| **Start** | x 196 to 206 | `S` at x 200, y 81. `L` 3 to 6 columns to the side away from the Belfry, y 81 |
+| **Houses** | 8 to 12 wide × 6, y 80 to 85 | 5 to 7 of them, on the surface, at least 4 columns from each other, the Belfry, the start and the World's edge |
+| **Lampcap Cellar** | 26 × 10, inside 24 × 8 | Takes one upper chamber slot |
+| **Lamplighter's Room** | 12 × 8, inside 10 × 6 | Takes one lower chamber slot, not the same column as the Cellar. Neither takes a column that holds an entrance |
+
+**The Belfry, cell by cell.** Frame `=` two thick: rows 79 and 80 (floor), rows 94 and 95 (roof), columns `bx`, `bx+1`, `bx+30`, `bx+31`. Inside: x `bx+2` to `bx+29` (28 wide), y 81 to 93 (13 high). **Doors:** the side walls are open in rows 81 to 83. From the inner left column `a = bx+2`: platforms in row 83 at `a+4..a+7` and `a+20..a+23`; hooks `o` at (`a+5`, 87), (`a+13`, 86), (`a+22`, 87). The Bell hangs from the top, as in today's arena, and is not a Block. It copies today's `BossArena` to the nearest whole cell.
+
+**A house:** walls and roof of timber `t`, one thick; floor is the ground; a doorway 2 high (rows 81, 82) in both side walls; no door.
+
+### Chambers
+
+| Thing | Number |
+|---|---|
+| Columns of slots | 8, slot `k` covers x `8+48k` to `55+48k` |
+| Rows of slots | lower: inside fits y 18 to 40. Upper: inside fits y 44 to 64 |
+| Chambers | **14** (16 slots less the two small rooms) |
+| Inside size | 20 to 40 wide, 8 to 14 high |
+| Margin | inside stays at least 3 columns from its slot's sides |
+| Ceiling | the 2 rows above the inside are stone `#` (a way may pass through) |
+| Ledges | platforms 5 to 8 wide, standing height `y0+3`, `y0+6`, `y0+9` while 2 cells stay free above; `y0` is the floor's standing row |
+| Ledges per height | 2 if the chamber is 28 wide or more, else 1 |
+| Ledge placing | overlaps, or is within 4 columns of, a ledge one height down (the first height: anywhere) |
+| Hooks | a chamber 30 wide or more has 1 hook `o` at its middle column, row `y0+5`, moved up a row while it is inside a ledge |
+
+### Ways
+
+Two shapes only. **Tunnel:** 3 high. **Shaft:** 4 wide, with a full platform row at its top and every third row below.
+
+| Way | How |
+|---|---|
+| Side by side (7 in each row) | From A's right wall a tunnel at A's floor to the middle column of the gap, a shaft from the lower floor to the higher, a tunnel at B's floor to B |
+| Upper to lower | In 4 to 6 of the 8 slot columns: a shaft from the upper chamber's floor at its middle down to row 41, a tunnel in rows 41 to 43 to the lower chamber's middle, a shaft down into it |
+| Entrances | 3 shafts from the surface into upper chambers: one 15 to 40 columns from x 200 on the side away from the Belfry, one into slot column 1 and one into column 6, each at least 4 columns from any reserved rectangle. Where the shaft is not above its chamber, a tunnel at the chamber's floor joins them |
+
+Small rooms are joined by the same ways as a chamber. A way never cuts a reserved rectangle except through its own small room's side walls.
+
+### Roughen and loose ground
+
+| Thing | Number |
+|---|---|
+| Roughen | each stone cell in a side wall of a chamber becomes air with chance 1 in 4, if the cell below it stays solid |
+| Rubble `r` | 20 to 30 patches of 3 to 8 cells, in chamber walls and floors and under the surface; every rubble cell has a solid cell below |
+| Silt beds `s` | in 4 to 6 lower chambers, 10 to 14 wide, 3 deep, replacing floor |
+| Stream beds | in 3 to 5 lower chambers, 6 to 10 wide, on the floor, holding the flat stones |
+
+### Ores
+
+| Ore | Veins | Cells a vein | Total | Where |
+|---|---|---|---|---|
+| Brass `v` | 16 | 10 to 12 | 160 to 192 | stone at y 15 and higher; at least 3 veins wholly within 60 columns of x 200 |
+| Cold iron `i` | 5 | 8 to 11 | 40 to 55 | inside the hard band |
+
+A vein is one piece: each cell touches another by a side.
+
+### Finds
+
+| Object | Count | Where |
+|---|---|---|
+| `T` trees | 40 to 46 trees, each 4 to 7 cells | surface, 4 or more columns apart, 3 or more from the start and lamp, never in a reserved rectangle or over a shaft |
+| `H` Scrap heaps | 30 to 36 | surface and house floors |
+| `g` glowbuds | 16 to 20 | surface; at least 4 within 12 columns of the start lamp |
+| `B` old beds | 8 to 10 | house floors, at most 2 in a house |
+| `m` lampcaps | 28 to 34 | floor and ledges of the Lampcap Cellar |
+| `f` flat stones | 30 to 36 | stream beds |
+| `p` pots | 130 to 145 | floors and ledges of chambers, tunnels and houses |
+| `c` chests | **5** | 1 in the Lamplighter's Room (holds Grumpy Box), 1 in a lower chamber (holds Low Note), 3 in chambers or houses. Any two 30 or more columns or rows apart |
+| `F` spare flame | **1** | a lower chamber, 80 or more columns from x 200 |
+| `W` Street Lamp | **1** | a stone cell 3 to 10 below the surface, 40 to 100 columns from x 200. Each player takes their own from it |
+| `P` pipe mouths | 12 to 18 | 3 in each of 4 to 6 chambers, in an air cell touching a side wall |
+| `L` lit lamps | **2** | start, and the Lamplighter's Room |
+
+Every object but `T` above its base and `W` rests on a solid cell or a platform.
+
+**Choice:** [world.md](world.md) says "one of each find". The crafting sheet's recipes need the amounts above, so they win.
+
+### Slopes
+
+A **ceiling slope** marks the solid cell `(x, y)`, for `d` = +1 or −1, when all are true: it is `#`, `h`, `r`, `s`, `v` or `i` outside reserved rectangles; `(x, y−1)`, `(x+d, y)`, `(x+d, y−1)` are not solid; `(x+d, y+1)`, `(x, y+1)`, `(x−d, y)` are solid; `(x−d, y−1)` is not solid. All marks are decided from the World as it was before this step. **Floor slopes** are the same upside down, and the recipe has them **off** until the trial [#26](https://github.com/edisonmalasan/project-lantern/issues/26) shows movement can walk them.
