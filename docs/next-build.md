@@ -4,7 +4,12 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 
 **Do not start until the Producer says the PC is safe.** If the PC restarts at any point, stop and tell the Producer.
 
-> Everything planned for Build 2 is merged since `413048a`.
+> **Still arriving.** The Producer says when each is merged. Then add its tests to part 1 and its checks to part 2.
+>
+> - [x] **Artist:** the room, sparks and thread, merged. The Art Director still has to judge them
+> - [x] **Artist:** the drawn Bell and its attacks, the pictures of the displays and Wick's new lamp colours, merged
+> - [x] **UI/UX:** merged
+> - [x] **Sound:** finished
 
 ## 1. Tests, in order (Lead Programmer)
 
@@ -33,14 +38,15 @@ Then run one line at a time. It stops at the first problem. Fix that before the 
 ```powershell
 Test-Group GameOptionsTests CameraTests MenuTests SteamSessionTests
 Test-Group MovementTests CombatControlsTests HurtAndHealTests BladeTests
-Test-Group BellRoomShapeTests BellArenaTests BellClapperTests BellFightTests BellSoloTests
+Test-Group BellArenaTests BellClapperTests BellFightTests BellSoloTests
 Test-Group BellSnareTests BellLossTests BellShakeTests
-Test-Group SpiritFigureTests SpiritLookTests SparksTests GhostTests ReviveTests RestartTests
+Test-Group SpiritFigureTests SpiritLookTests GhostTests ReviveTests RestartTests
 Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
 Test-Group GameSessionTests BellSwingTests BellAttackTests BellWarningViewTests
 Test-Group FriendTetherTests CombatViewTests
 Test-Group GameSoundTests SoundFileTests PlayerSoundTests TetherSoundTests
 Test-Group PictureSheetTests HudTests LossLineTests PromptTests
+Test-Group BellRoomShapeTests SparksTests
 ```
 
 **After every line, look for a crash:**
@@ -55,14 +61,15 @@ No output is good. Any new line means stop and tell the Producer.
 |---|---|
 | 1 | Saved settings, camera shake, menus, inviting through a pretend Steam |
 | 2 | Early attack and dash, jump with dash, a late heal |
-| 3 | The drawn room, one swing hurts the Clapper or the Bell, and the drawn Bell when hit and broken |
+| 3 | One swing hurts the Clapper or the Bell, and the drawn Bell when hit and broken |
 | 4 | Snare, facts after a loss, when the camera shakes |
-| 5 | Drawn characters, sparks, dust and thread, the Ghost on both screens, starting again |
+| 5 | Drawn characters and the Ghost on both screens, starting again |
 | 6 | The thread starts at the flame, healing and hits while swinging, passing Light |
 | 7 | Starting and joining games, which of the two a swing hurts, the Bell's attacks and how they are drawn, warnings in view |
 | 8 | The Tether between players, what a fight shows on screen |
 | 9 | Music and sounds. If it seems stuck, it stops by itself after 30 minutes |
 | 10 | Plain shapes for missing pictures, health displays and boss bar, the words after a loss, lines of help |
+| 11 | The drawn room covers everything solid, sparks, lines behind a dash, the drawn thread |
 
 Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
 
@@ -90,16 +97,14 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 
 | Try | Good if |
 |---|---|
-| Run, jump, swing, heal | You always know where you are, and the character looks right |
+| Run, jump, swing, heal | You always know where you are, and the character looks right, also while falling |
+| Look at the new room, the sparks and the thread | Players, attacks and hooks stand out from the city behind. You can see what is solid |
 | Press jump and dash together, ten times | You get both every time. Neither press is lost |
 | Let a Slam land near you | The shake feels like **weight**. If it feels like the camera **zooms**, say so: the view closes in slightly while it shakes |
 | Watch the Slam fall. It lasts only 0.15 seconds | You can see clearly that it falls, and where |
 | Look at the health display, the boss bar and the lines of help | You can read them during the fight. Each line of help goes away once you have done it |
-| Look at the new room, from the far left to the far right | It looks deep, and you never take the background for a ledge, a hook or a danger |
-| Hit the Bell, hit it where it clinks, dash, land from high up | You see sparks, a small grey clink, lines of light and dust. None of it hides a warning |
-| Hold the Tether on a hook | The thread is bold and joins at your lamp |
-| Lose once on purpose | The screen fades to black smoothly, and you have time to read how close you were |
-| Lose again, and press Escape while it fades | The menu is easy to read on black |
+| Lose once on purpose | The screen fades to black and back smoothly, all of it. You have time to read how close you were |
+| Lose again, and press Escape while it fades | You can read the whole menu on the black |
 | Break the Clapper on purpose: stand close and hit it, or swing up from under its middle | You can choose the Clapper or the Bell, and see which one you hit |
 | Escape > Controls, then Settings | You can read everything. Shake off stops the shake. Settings are still there after closing the game |
 | Listen, then change the Music and Effects levels | No sound is missing, too loud or annoying. Each level changes only what it names. When you beat the Bell, you hear the win once |
@@ -150,6 +155,7 @@ Also ask: *"Are you colour-blind?"* If somebody is, ask which attacks they mixed
 | Do outfits belong in the game? | **Yes, kept small:** one at a time, one rule each, no armour points. For example, with the Bell Coat, finishing a heal pushes small enemies away |
 | Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
 | Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Yes, stop it.** Otherwise players can skip parts of later rooms |
+| Do you like the boss line in [plan-bosses.md](plan-bosses.md)? Six main bosses of different kinds, and two optional ones | **Yes**, and build Neverback, the wall-runner, second |
 
 **Changes to `design.md`** (section 5 of the [team plan](team-plan.md)). The team recommends yes to each:
 
