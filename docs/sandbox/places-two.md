@@ -180,3 +180,27 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C41 | 8 | For each seed pair allowed by section 5 and seeds 1 to 100, do all checks pass within 20 attempts, or is the mix listed as failing? |
 
 **For the Lead Programmer:** C28, C32 and C41 on 2000 × 600 are slow with a walker that tries every cell. Walk chunk by chunk and stop when the target is met. Measure before promising 20 seconds.
+
+## 4. Heights, now that players climb 17.5
+
+**No lock of ours holds by height.** Since digging and building came in, a height was never a lock ([World](world.md), section 7). I went through what looks high:
+
+| Place | Looks locked by height | What really holds it |
+|---|---|---|
+| Great Clock | far up in the High Spray | a sealed shell, opened by the lift; the Keeper also waits for The Quarters |
+| The towers | in the sky | they do not exist until House Rules |
+| Drifting Roofs and their chest | stage 6 | **nothing.** An early builder reaches them and gets Folding Wings early. I suggest: let them. It is a reward for a long climb |
+| Locked Library | a tall tower | its walls cannot be dug, its door is shut until Overdue; no window can be climbed into |
+| Star Machine | – | the ring key |
+| Shelled boss rooms | ledges | a roof |
+
+**Inside fights,** wings and stairs could skip a fight's way up:
+
+| Fight | Risk | Rule |
+|---|---|---|
+| Cross Stitch | the thread is meant to be the way to the card | the card is **punched by tugging it with the thread**, however you got up there |
+| Long Patience, replayed | the face at y 34 is a flight away | allowed; it is a replay with better gear |
+| Brass Contrary, open sky | climb over everything | its frame has a top, as every frame |
+| Two Who Went Up, All About Me | wings shorten dodges | allowed: wings fill only on ground or thread |
+
+**Pin Cellar:** its Accessory is crossed by thread. Its roof is 5 above the pins, so there is no room to glide over. Keep it low.
