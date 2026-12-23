@@ -33,7 +33,7 @@ One owner for each group of files at a time. Every piece is reviewed by somebody
 | **Make the first fight great before growing the game** | The approved design has a gate: three pairs of friends play first. Nobody has played by hand yet |
 | **The setting stays the drowned clockwork city.** Space and kitchen ideas are dropped | It explains rules we already have: health is a flame, a Ghost is a lamp gone out |
 | **Dark and elegant, but clearly ours:** lamp heads, bronze clock-hand blades, plain coats, clock parts for decoration | The Director, Art Director and Marketing all said the thin silver sword, torn cloaks and curls looked like *Hollow Knight* or *Silksong*. They are being redrawn |
-| **Who you are is the lamp shape and flame colour.** Nothing may ever hide it | Four players must be told apart at a glance, also by colour-blind players |
+| **Who you are is the lamp shape and flame colour,** the same on every screen: the Host is Wick (gold), the Guest is Reed (green). An arrow marks your own | Players can say "I'm the green one". Shape helps colour-blind players |
 | **Each weapon has its own Tether move** (table below) | No other game in this style has it, and it makes weapons change how you play |
 | **Two rewards for each boss.** Winning always gives the new movement ability. Breaking the Boss Part gives an outfit | Skill earns extras but never blocks the way. Bosses can be fought again, so nothing is lost |
 | **Locked paths open with an ability, never a weapon and never distance alone** | Otherwise new weapons would break old rooms |
@@ -47,7 +47,7 @@ One owner for each group of files at a time. Every piece is reviewed by somebody
 | Spear (second hand) | Best at the tip. A down hit vaults you forward | Thrown into a large, slow or stunned enemy, it is a hook for everyone for 3 seconds | Area 2 |
 | Hammer (pendulum weight) | Slow. Best at breaking Boss Parts | Hits harder the faster you swing | Area 3 |
 
-**Outfits** (proposed). One whole suit at a time, each with one rule and no armour points. Example, the **Bell Coat:** every 20 seconds, one hit rings off harmlessly. A suit changes only coat and shoulders, and never speed, jump or reach. Two in the first area, then at most one per boss.
+**Outfits** (proposed). One whole suit at a time, each with one rule and no armour points. Example, the **Bell Coat:** finishing a heal sends out a small ring that pushes small enemies away. A suit changes only coat and shoulders, and never speed, jump or reach. Two in the first area, then at most one per boss.
 
 **Crafting, the same four steps in every area:** explore for a weapon upgrade, beat the boss for the ability, break its part for the outfit, use the ability to reach the next area. The bench shows outlines of what you cannot make yet and where to find its material. Nothing drops at random.
 
@@ -70,7 +70,7 @@ Goal: a pair of friends asks for another round. All of it improves the fight tha
 
 1. Each piece is made on its own branch, then collected on `next-playtest`. That branch joins the main game only after the user has seen the look and approved it.
 2. Everything is saved to GitHub **before** Unity starts. Only one Unity runs at a time: first a small group of tests, then larger ones, then one full run.
-3. If the PC shows a blue screen, all Unity work stops until the user is back.
+3. The user reported the memory test as done with no errors, but Windows has no record of it. So Unity runs are short and careful at first, and after any blue screen all Unity work stops until the user is back.
 4. We change one thing at a time in the fight. Boss health stays as it is until somebody has timed real wins.
 
 **After the playtest:** if two of three pairs ask for another round, start the first area. If not, fix the feel first.
@@ -79,7 +79,7 @@ Goal: a pair of friends asks for another round. All of it improves the fight tha
 
 | Step | What | Not yet |
 |---|---|---|
-| **First area, small version** | 8 rooms, one enemy, scrap, the bench, the Lunge upgrade and the Reel, in plain shapes. Is "explore, beat, craft, open" fun? | Anything saved |
+| **First area, small version** | 8 rooms (the draft's 7 plus Long Step, which teaches the dash that Lunge needs), one enemy, scrap, the bench, the Lunge upgrade and the Reel, in plain shapes. Is "explore, beat, craft, open" fun? | Anything saved |
 | **First area, full** | 12 rooms, three enemies, blade upgrades, two outfits, checkpoints, saving, the city's first changes, final art and sound | Residents |
 | **Before area 2** | Make the game work for 3 and 4 players. Today it allows 2, and this is a large job | |
 | **Balanced version** | Areas 2 and 3, spear, hammer, 5 to 6 bosses, Residents with Quests, one Seasonal Event, choosing your character | The larger version |
