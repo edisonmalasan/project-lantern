@@ -9,7 +9,7 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 > - [ ] **Artist:** new colours for Wick's lamp, pictures for the health display, the room, sparks and thread
 > - [x] **Artist:** the drawn Bell and its attacks, merged
 > - [x] **UI/UX:** merged
-> - [x] **Sound:** merged. One old sound for the win is still to be removed. Until then the win is heard twice, and the Effects level does not change the old one
+> - [x] **Sound:** finished
 
 ## 1. Tests, in order (Lead Programmer)
 
@@ -87,7 +87,7 @@ python tools/build.py
 
 It prints where the zip is. Keep the old plain-shapes zip as a fallback.
 
-## 2. What to look at by hand (you, 25 minutes)
+## 2. What to look at by hand (you, 35 minutes)
 
 Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong; you do not need to know why.
 
@@ -103,7 +103,7 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 | Lose once on purpose | You have time to read how close you were |
 | Break the Clapper on purpose: stand close and hit it, or swing up from under its middle | You can choose the Clapper or the Bell, and see which one you hit |
 | Escape > Controls, then Settings | You can read everything. Shake off stops the shake. Settings are still there after closing the game |
-| Listen, then change the Music and Effects levels | No sound is missing, too loud or annoying. Each level changes only what it names |
+| Listen, then change the Music and Effects levels | No sound is missing, too loud or annoying. Each level changes only what it names. When you beat the Bell, you hear the win once |
 | Watch a Toll, the attack with growing rings. It comes only before the Clapper breaks | The picture stays smooth. If it stutters, say so. Win+G can show the frame rate (FPS) |
 
 There is no **Invite** button in this zip, on purpose: Steam play is left out of it.
@@ -120,18 +120,24 @@ The second is narrow and the third is very wide. In each, open **Controls** and 
 
 In one of them, click both halves of a setting with the mouse: the left half turns it down, the right half turns it up.
 
-**With a second window (5 minutes).** Paste this twice to open two games:
+**With a second window (10 minutes).** Paste this twice to open two games:
 
 ```powershell
 & ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 960 -screen-height 540
 ```
 
-Press **Play** in one. In the other, type `127.0.0.1` and press **Join**. Keys reach only the window you clicked last.
+Press **Play** in one and start the fight: jump and swing up at the Clapper. While the fight is running, type `127.0.0.1` in the other and press **Join**. Keys reach only the window you clicked last.
 
+- Both windows show the same boss health and the same attack.
 - The player who pressed **Play** is gold and the one who joined is green, in both windows. In each window an arrow marks your own.
 - Run, swing and heal in one window. The other shows the same.
 - Let one player fall. The Ghost is clear, and standing next to it brings them back.
 - Let both fall. The fight starts again in both windows.
+
+Then try leaving. After each step there must be one piece of music, one Bell and one boss bar once the fight runs, never two:
+
+1. In the joined window: Escape > **Leave**, then **Join** again.
+2. In the first window: Escape > **Leave**, then **Play** again.
 
 ## 3. What you must decide
 
