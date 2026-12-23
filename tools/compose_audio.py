@@ -2,12 +2,14 @@
 
     python tools/compose_audio.py            # writes everything to audio-drafts/
     python tools/compose_audio.py --out DIR
+    python tools/compose_audio.py --game     # also puts the files the game uses into the Unity project
 
 Every sound is made here from plain waves and noise: no samples, no recordings, no bought assets.
 The musical ideas are explained in docs/sound-direction.md.
 """
 
 import argparse
+import hashlib
 import re
 import wave
 from functools import lru_cache
@@ -70,6 +72,26 @@ def bell(freq, seconds, dark=1.0):
             wave_ = np.sin(2 * np.pi * freq * ratio * t) + 0.5 * np.sin(2 * np.pi * freq * ratio * wobble * t)
             out += level * ratio ** (-0.4 * (dark - 1)) * wave_ * np.exp(-t * 3.2 / (seconds * life))
     return shape(out / 4.5, 0.002, seconds * 0.2)
+
+
+@lru_cache(maxsize=48)
+def cracked(freq, seconds, seed=1):
+    """The Toll: a bell with a crack through it. Its partials pull apart, buzz against each other and die early."""
+    t = clock(seconds)
+    partials = [(1, 1.0, 0.5), (1.045, 0.9, 0.45), (1.27, 0.8, 0.4), (1.415, 0.9, 0.45), (1.93, 0.6, 0.3),
+                (2.09, 0.6, 0.28), (2.74, 0.45, 0.2), (3.37, 0.4, 0.16), (4.31, 0.3, 0.12), (5.83, 0.2, 0.08)]
+    out = sum(level * np.sin(2 * np.pi * freq * ratio * t + ratio) * np.exp(-t * 5 / (seconds * life))
+              for ratio, level, life in partials if freq * ratio < RATE / 2.2)
+    # The two sides of the crack knock together while it rings.
+    knock = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 31 * t + 0.8 * np.sin(2 * np.pi * 7 * t)))
+    rattle = band(noise(len(t), seed), 900, 5000) * knock * np.exp(-t * 7 / seconds)
+    return shape(np.tanh(1.3 * out * (0.45 + 0.55 * knock)) * 0.8 + 0.5 * rattle, 0.001, seconds * 0.25)
+
+
+@lru_cache(maxsize=48)
+def muffled(freq, seconds):
+    """The Bell before the fight: its Clapper is bound in cloth, so it can only knock."""
+    return band(bell(freq, seconds, 1.5) * np.exp(-clock(seconds) * 2.5), 40, 380, 2) * 1.6
 
 
 @lru_cache(maxsize=48)
@@ -315,7 +337,7 @@ def compose_fight():
             hanging.add(at + i * beat / 2, tick(i % 2 == 0, i), 0.13 if i % 2 == 0 else 0.08, 0.3 * (-1) ** i, 0.35)
         hanging.add(at, pad(bass, 4.4 * beat, 3), 0.17, 0, 0.2)
         if bar % 4 == 0:
-            hanging.add(at, bell(pitch("D3"), 5, 1.5), 0.22, 0, 0.8)
+            hanging.add(at, muffled(pitch("D3"), 3), 0.30, 0, 0.8)
 
         # 2. Fighting: drums and low strings on 3+3+2, running strings, and the tune.
         for i in (0, 3, 6):
@@ -354,12 +376,7 @@ def compose_fight():
 
 def compose_stingers():
     """Short pieces for one moment each. They end in silence instead of looping."""
-    win = Loop(6.5)
-    for at, name in ((0, "D4"), (.22, "A4"), (.44, "D5"), (.66, "F#5"), (1.1, "A5")):
-        win.add(at, glass(pitch(name), 2.6), 0.30, 0, 0.6)
-        win.add(at, bell(pitch(name), 3.5), 0.22, 0, 0.6)
-    for i, name in enumerate(("D3", "A3", "D4", "F#4")):
-        win.add(1.1, bowed(pitch(name), 3.2, 6, 0.3, 1.6), 0.14, (i - 1.5) * 0.4, 0.5)
+    strike = hour_strike()
 
     fallen = Loop(5.0)
     for at, name in ((0, "A4"), (.45, "F4"), (.9, "Eb4"), (1.45, "D4")):
@@ -374,8 +391,33 @@ def compose_stingers():
     clapper.add(0.02, bell(pitch("A3"), 1.8, 1.2), 0.3, 0.3, 0.6)
     for i, delay in enumerate((.28, .47, .6, .69, .75)):
         clapper.add(delay, anvil(0.3, 20 + i), 0.22 - 0.03 * i, 0.5 * (-1) ** i, 0.5)
-    return {"moment-win": ending(win.mix(1.6)), "moment-everyone-down": ending(fallen.mix(1.5)),
+    return {"moment-hour-strike": strike, "moment-everyone-down": ending(fallen.mix(1.5)),
             "moment-clapper-breaks": ending(clapper.mix(1.2))}
+
+
+STRIKE_WAITS = 0.18
+
+
+def hour_strike():
+    """
+    The winning hit makes the Bell strike the hour, once: whole, clear and deep, with nothing else sounding.
+    A short silence comes first, so that the blow lands, the city holds its breath, and then it rings.
+    """
+    out = Loop(9.0)
+    t = clock(8.6)
+    # A well-tuned bell: hum, prime, minor third, fifth, octave and the brighter ones that give the strike its edge.
+    partials = [(0.5, .75, 6.5), (1, 1.0, 5.0), (1.2, .55, 3.6), (1.5, .30, 2.6), (2, .80, 3.0), (2.4, .22, 1.7), (3, .34, 1.7),
+                (4, .24, 1.1), (5.33, .14, .7), (6.8, .10, .45), (8.4, .07, .3), (11.2, .05, .16)]
+    root = pitch("D3")
+    for side in (-1, 1):
+        # Each ear hears the pairs of partials beat slowly and a little differently, as round a real bell.
+        ring = sum(level * np.exp(-t / life) * (np.sin(2 * np.pi * root * ratio * t)
+                                                + 0.3 * np.sin(2 * np.pi * (root * ratio + side * (0.22 + 0.05 * ratio)) * t))
+                   for ratio, level, life in partials)
+        out.add(STRIKE_WAITS, shape(ring / 4, 0.0025, 1.5), 0.62, 0.55 * side, 0.45)
+    out.add(STRIKE_WAITS, drum(95, 52, 0.5, 0.1, 92), 0.30, 0, 0.2)
+    out.add(STRIKE_WAITS, scrape(0.06, 93, 900, 4500, 70), 0.10, 0, 0.6)
+    return ending(out.mix(4.2, 3000)[: int(8.8 * RATE)], 1.8)
 
 
 def ending(sound, seconds=0.4):
@@ -468,9 +510,10 @@ def compose_effects():
                                         (0, swell(band(noise(int(0.6 * RATE), 84), 1400, 4200), 2), 0.6),
                                         (0, bell(pitch("A4"), 0.5), 0.3), (0.25, bell(pitch("Eb4"), 0.35), 0.3))
     out["bell-sweep"] = layered(1.3, (0, air(1.2, 85, 120, 2200, 0.45), 1.0), (0, shape(sweep(150, 70, 1.2), 0.2, 0.5), 0.5))
-    strikes = [(i * 0.3, bell(pitch("D5"), 0.32), 0.3 + 0.15 * i) for i in range(3)]
-    out["bell-toll-warning"] = layered(0.9, *strikes, (0, swell(choir(pitch("D4"), 0.9), 1), 0.4))
-    out["bell-toll-ring"] = layered(1.5, (0, bell(pitch("D4"), 1.5), 0.8), (0, bell(pitch("D3"), 1.5), 0.6), (0, drum(150, 60, 0.3, 0.3, 86), 0.4))
+    strikes = [(i * 0.3, cracked(pitch("Eb5"), 0.32, 94 + i), 0.35 + 0.15 * i) for i in range(3)]
+    out["bell-toll-warning"] = layered(0.9, *strikes, (0, swell(cracked(pitch("A3"), 2.4, 97)[: int(0.9 * RATE)], 1), 0.5))
+    out["bell-toll-ring"] = layered(1.4, (0, cracked(pitch("D4"), 1.4, 98), 0.8), (0, cracked(pitch("D3"), 1.4, 99), 0.6),
+                                    (0, drum(150, 60, 0.3, 0.5, 86), 0.4))
     pulses = [(at, shape(sweep(622, 587, 0.09), 0.004, 0.03), 0.45) for at in (0, .25, .45, .6, .72, .81, .9)]
     out["bell-snare-warning"] = layered(1.0, *pulses, (0, swell(bowed(pitch("Eb4"), 1.0, 8, 0.1, 0.02), 1.5), 0.35))
     out["bell-snare-catches"] = layered(0.8, (0, anvil(0.5, 87), 0.5), (0.06, anvil(0.5, 88), 0.4), (0, shape(sweep(900, 200, 0.2), 0.002, 0.1), 0.35),
@@ -572,8 +615,8 @@ def hear_fight(fight, moments):
            + loops["bell-3-clapper-broken"] * fade_between(total, [(0, 0), (broken_at - .05, 0), (broken_at, 1), (end, 1)]))
     mix *= fade_between(total, [(0, 1), (broken_at - 1.75, 1), (broken_at - 1.65, 0.15), (broken_at - 0.05, 0.15), (broken_at, 1),
                                 (end - 0.05, 1), (end, 0)])
-    out = np.concatenate([mix, np.zeros((len(moments["moment-win"]), 2))])
-    for at, name in ((broken_at - bar, "moment-clapper-breaks"), (end, "moment-win")):
+    out = np.concatenate([mix, np.zeros((len(moments["moment-hour-strike"]), 2))])
+    for at, name in ((broken_at - bar, "moment-clapper-breaks"), (end, "moment-hour-strike")):
         start = int(at * RATE)
         out[start:start + len(moments[name])] += moments[name]
     return out
@@ -613,10 +656,70 @@ def effect_peak(name):
     return -5 if name in ("hurt", "tether-friend", "ghost-fall") else -9
 
 
+# What the game plays (Runtime/GameSound.cs loads them by these names). Everything else stays a draft.
+GAME_FILES = {
+    "Music": ["theme-1-alone", "bell-1-hanging", "bell-2-fighting", "bell-3-clapper-broken", "bell-4-friend"],
+    "Effects": ["blade-hit-1", "blade-hit-2", "blade-hit-3", "blade-clink", "bell-slam-warning", "bell-slam-lands",
+                "bell-sweep-warning", "bell-toll-warning", "bell-toll-ring", "bell-snare-warning", "moment-hour-strike",
+                "hurt", "tether-friend", "ghost-revived"],
+}
+
+# Music (load type 2) is read from disk while it plays; effects (0) are unpacked into memory. Both are Vorbis (1).
+SOUND_META = """fileFormatVersion: 2
+guid: {guid}
+AudioImporter:
+  externalObjects: {{}}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: {load_type}
+    sampleRateSetting: 0
+    sampleRateOverride: 44100
+    compressionFormat: 1
+    quality: {quality}
+    conversionMode: 0
+    preloadAudioData: 1
+  platformSettingOverrides: {{}}
+  forceToMono: 0
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+"""
+
+FOLDER_META = """fileFormatVersion: 2
+guid: {guid}
+folderAsset: yes
+DefaultImporter:
+  externalObjects: {{}}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+"""
+
+
+def put_in_game(folder, name, sound):
+    """Write one sound into the Unity project. A .meta file that exists is kept: Unity knows the sound by it."""
+    save(folder / f"{name}.wav", sound)
+    music = folder.name == "Music"
+    for thing, text in ((folder.parent, FOLDER_META), (folder, FOLDER_META), (folder / f"{name}.wav", SOUND_META)):
+        meta = thing.with_name(thing.name + ".meta")
+        if not meta.exists():
+            guid = hashlib.md5(f"lantern-audio/{thing.name}".encode()).hexdigest()
+            meta.write_text(text.format(guid=guid, load_type=2 if music else 0, quality=0.6 if music else 0.7),
+                            encoding="utf-8", newline="\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent.parent / "audio-drafts")
-    out = parser.parse_args().out
+    root = Path(__file__).resolve().parent.parent
+    parser.add_argument("--out", type=Path, default=root / "audio-drafts")
+    parser.add_argument("--game", action="store_true", help="also write the files the game uses, with their .meta files")
+    options = parser.parse_args()
+    out = options.out
 
     theme, fight, moments = compose_theme(), compose_fight(), compose_stingers()
     # Layers of one piece share one gain, so they still balance when the game adds them together.
@@ -624,7 +727,8 @@ def main():
     theme = {name: scale(sound, gain) for name, sound in theme.items()}
     gain = -18 - loudness(sum(fight.values()))
     fight = {name: scale(sound, gain) for name, sound in fight.items()}
-    moments = {name: scale(sound, -6 - peak_db(sound)) for name, sound in moments.items()}
+    moments = {name: scale(sound, (-3 if name == "moment-hour-strike" else -6) - peak_db(sound))
+               for name, sound in moments.items()}
     effects = {name: scale(sound, effect_peak(name) - peak_db(sound)) for name, sound in compose_effects().items()}
 
     listen = {"1-two-threads": hear_theme(theme), "2-the-bell": hear_fight(fight, moments),
@@ -634,6 +738,12 @@ def main():
             save(out / folder / f"{name}.wav", limit(sound))
             print(f"{folder + '/' + name:34} {len(sound) / RATE:6.2f} s  {loudness(limit(sound)):6.1f} LUFS  "
                   f"peak {peak_db(limit(sound)):6.1f} dB (before limiting {peak_db(sound):5.1f})", flush=True)
+
+    if options.game:
+        made = theme | fight | moments | effects
+        for folder, names in GAME_FILES.items():
+            for name in names:
+                put_in_game(root / "game" / "Assets" / "Lantern" / "Resources" / "Audio" / folder, name, limit(made[name]))
 
 
 if __name__ == "__main__":
