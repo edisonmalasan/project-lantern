@@ -70,3 +70,28 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 
 **Online:** the Host adds up how much anybody moved and moves the plates by it. Your own PC decides whether one touches you. On a bad connection the plates go on for about 0.15 s after you stop; that must be tried first.
 
+### Going Down · stage 3 · optional · 1,600 health · step 6 · cost: middle
+
+**Job:** the boss of the Crumble.
+
+- **What you see:** a rusty hotel lift, brass gate, a little bell, two green buttons for eyes. You step on the landing, the bell says *ding*, and **the whole floor gives way.**
+- **Its one idea: the fight is one long fall.** You, the lift and half a street fall together, down past cellar after cellar, until one of you is beaten. In the game the room stands still and the walls run upwards, as with Nobody Home, so nobody slides about online.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Next Floor:** a slab of street rushes up from below, right across | A dust line and a rising creak, 1.2 s | **Dig a hole through it** before it has carried you up to the ceiling, or stand where it has a gap |
+| **Doors:** the gate opens, and it snaps to the left or right | The arrow above the door lights | Be on the other side, or jam the gate |
+| **Counterweight:** a great iron weight comes down from above | The cable hums and a shadow grows | Swing aside. It smashes every Block |
+
+- **Digging:** the way through. A better pick means more time to hit. **Building:** a Block placed in the air falls along with you, so it stays where it is, until the next slab sweeps it away. A Block in the gate jams it for 3 seconds.
+- **Thread:** take the lift's cable, and you ride on its roof where nothing hits you, for as long as it takes to notice you.
+- **With friends:** one digs the hole, the others follow through it.
+- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it. **Each third one calls the lift.** They grow rusty again after a day.
+- **A first win opens:** the same lamp powder, and *Handrail*, an Accessory: when ground gives way under you, your thread takes the nearest edge by itself, once in 10 seconds.
+- **Weapons:**
+  - Steel, **Falling Short:** a short stabbing blade that loses a piece with every hit. Dash, and all the pieces fly back through whatever is in between.
+  - Shot, **Rivet Gun:** fast and small. At the tenth rivet everything you riveted comes apart at once.
+  - Spark, **Weak Spot:** touch the ground, and it is gone for 2 seconds, and then it is back. Whoever stood on it is in the cellar.
+  - Flock, **Lift Boy:** a small lift that goes up and down in one place, hits what it passes, and takes you with it if you step on.
+- **Friends will say:** "Which floor?" "All of them."
+
