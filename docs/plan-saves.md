@@ -1,6 +1,6 @@
 # Plan: saving
 
-Status: a plan on paper. Nothing here is built until friends have played the first test. Words in capitals are defined in [GLOSSARY.md](../GLOSSARY.md). The rules come from [design.md](design.md) and [ADR 0001](adr/0001-players-own-their-movement.md).
+Status: **draft, not approved.** A plan on paper. Nothing here is built until friends have played the first test. Words in capitals are defined in [GLOSSARY.md](../GLOSSARY.md). The rules come from [design.md](design.md) and [ADR 0001](adr/0001-players-own-their-movement.md).
 
 **In short:** two kinds of small, readable file. Each PC writes only its own. A new file is written beside the old one, then swapped in. The fight itself is never saved, so the plan holds if the fight changes.
 
@@ -9,7 +9,7 @@ Status: a plan on paper. Nothing here is built until friends have played the fir
 | File | Holds | Written by |
 |---|---|---|
 | **Character file** (one per character) | Name, character id, movement abilities, weapons and their upgrades, health and Light upgrades, recipes, materials | Only the PC of the player who owns it |
-| **World file** (one per World) | World id and name, owner, Base rooms (and who built each), defeated bosses, opened shortcuts, one-time finds already taken, Residents, Quest progress, lit checkpoints, the current checkpoint, chosen friends and history (section 6), the owner's abilities (decision 7) | Only the PC that is Host at that moment |
+| **World file** (one per World) | World id and name, owner, Base rooms (and who built each), defeated bosses, opened shortcuts, one-time finds and which characters have taken each, Residents, Quest progress, lit checkpoints, the current checkpoint, chosen friends and history (section 6), the owner's abilities (decision 7) | Only the PC that is Host at that moment |
 
 A **Guest's character file stays on the Guest's PC**; the Host is told only what it needs to run the game (section 4). Residents and Quests are added to the World file when they exist, not before.
 
@@ -179,5 +179,5 @@ The version steps of section 3 are built the first time the format changes, with
 | 6 | When is sharing built? | After the first area, with the history line in the World file from version 1. |
 | 7 | When a friend hosts for the owner, which abilities are lent? | Also those the owner last had there, so nobody is stuck behind a path they could pass before. |
 | 8 | Who gets a boss's materials? | Every player present gets their own share, kept in their character file. |
-| 9 | Are materials left behind on death alone recoverable? | Yes, pick them up where you fell (the character file remembers the spot), which fits "nothing is lost forever". |
-| 10 | Can a beaten boss be fought again? | Yes, by choice, so friends can still earn its materials. |
+| 9 | *(Also in the [first area](plan-first-area.md).)* Are materials left behind on death alone recoverable? | Yes, pick them up where you fell (the character file remembers the spot), which fits "nothing is lost forever". |
+| 10 | *(Also in the first area.)* Can a beaten boss be fought again? | Yes, by choice, so friends can still earn its materials. |

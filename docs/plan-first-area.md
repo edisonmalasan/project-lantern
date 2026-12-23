@@ -100,7 +100,7 @@ The blade starts as it is now: forward, up and down, 3 swings a second, down hit
 
 ## 5. Materials and recipes
 
-Three materials. **Scrap** comes from scrap piles you cut (3 each) and from enemies (1 each). **Glowbud** is a plant. The **Clapper** is the Bell's Boss Part. Piles and plants give their reward once per World, to every player present.
+Three materials. **Scrap** comes from scrap piles you cut (3 each) and from enemies (1 each). **Glowbud** is a plant. The **Clapper** is the Bell's Boss Part. Each player can take each pile and plant once per World, so a friend who joins later misses nothing.
 
 | Make | Where | Cost | Enough by |
 |---|---|---|---|
@@ -178,4 +178,5 @@ Three. **Touching them does not hurt.** Only an attack hurts, and every attack h
 | When alone, the design says "some materials drop". Which? | Half your Scrap and Glowbud, waiting where you fell, and never a Clapper. |
 | With friends, what if you fall far from everyone and become a Ghost? | After 10 seconds you may choose to return to the checkpoint, so you are not left waiting. |
 | Are all blade upgrades on at once? | Yes for this area, and choosing between them comes with the next one. |
+| A friend joins after you have taken the scrap and plants. Can they still take them? | Yes, each player once per World, so they can craft too. |
 | Is 12 rooms the right size? | Yes, but build the 7-room version first and decide after people play it. |
