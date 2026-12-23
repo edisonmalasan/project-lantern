@@ -27,11 +27,18 @@ namespace Lantern
         public void Beat() => Defeated?.Invoke();
     }
 
-    public class TetherTarget : MonoBehaviour { public SpriteRenderer glow; public bool IsHighlighted; }
+    public class TetherTarget : MonoBehaviour { public SpriteRenderer glow; public bool IsHighlighted; public int Number; public virtual bool CanTether => true; }
     public sealed class RoomBounds : MonoBehaviour { public Rect Area => new(-15, -1, 30, 14); }
     public sealed class Damageable : MonoBehaviour { public int Health = 3; }
     public sealed class LanternVitals : MonoBehaviour { public int Health = 5; public bool ShowsHealing; }
-    public sealed class LanternTether : MonoBehaviour { public TetherTarget Shown; }
+    public sealed class ThreadNumbers { public Color lineColor = new(0.65f, 0.95f, 1f, 0.95f); }
+
+    public sealed class LanternTether : MonoBehaviour
+    {
+        public TetherTarget Shown;
+        public bool IsSpawned = true, CanBeHeld = true, IsHeld, IsOwner;
+        public readonly ThreadNumbers Settings = new();
+    }
     public sealed class LanternGhost : MonoBehaviour { public float ReviveProgress; }
     public sealed class GhostView : MonoBehaviour { public bool ShowsGhost; }
 

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// Short-lived pieces of light and dust: where a blade lands, where it bounces off, and under the feet. They are
+    /// Short-lived pieces of light and dust: where a blade lands, where it bounces off, under the feet and behind a dash. They are
     /// only pictures and use none of the danger colours. The pieces are kept and used again.
     /// </summary>
     public sealed class Sparks : MonoBehaviour
@@ -12,7 +12,8 @@ namespace Lantern
         // In front of the players, and dust behind them but on the floor.
         private const int Front = 20, OnFloor = 4;
         private const int Slivers = 5;
-        private const float Drag = 9f;
+        // How long a sliver is drawn.
+        private const float Drag = 9f, SliverLong = 0.34f;
 
         private static readonly Color Light = new(1f, 0.97f, 0.88f), Grey = new(0.75f, 0.77f, 0.8f), Dust = new(0.72f, 0.84f, 0.82f, 0.75f);
 
@@ -58,6 +59,22 @@ namespace Lantern
             for (int side = -1; side <= 1; side += 2)
                 Add("puff", feet + new Vector2(side * 0.16f, 0.12f), new Vector2(side * (1.5f + 2f * strength), 0.35f), 0f, 0.34f,
                     new Vector2(0.36f, 0.24f), new Vector2(1.05f, 0.6f) * (0.6f + 0.4f * strength), Fade(Dust, 0.5f + 0.5f * strength), OnFloor);
+        }
+
+        /// <summary>
+        /// Someone dashes past there: thin lines of light are left behind them. way is 1 to the right and -1 to the left.
+        /// Called again and again while the dash lasts.
+        /// </summary>
+        public void Rush(Vector2 middle, float way)
+        {
+            float shake = NextTurn();
+            Add("glow", middle + new Vector2(-way * 0.2f, 0.2f), Vector2.zero, 0f, 0.2f, new Vector2(0.55f, 0.36f), new Vector2(0.6f, 0.12f), Fade(Dust, 0.4f), OnFloor);
+            for (int i = 0; i < 2; i++)
+            {
+                float high = (i == 0 ? 0.34f : -0.16f) + 0.2f * Mathf.Sin(shake + i * 2f), length = 1f + 0.35f * Mathf.Sin(shake * 1.3f + i);
+                Add("sliver", middle + new Vector2(-way * (0.25f + length / 2f), high), new Vector2(way * 2f, 0f), 0f, 0.22f,
+                    new Vector2(length / SliverLong, 1f), new Vector2(length * 0.7f / SliverLong, 0.4f), Fade(Light, 0.85f), OnFloor);
+            }
         }
 
         private void Fly(Vector2 at, Vector2 way, float spread, float speed, Color colour, float lasts)

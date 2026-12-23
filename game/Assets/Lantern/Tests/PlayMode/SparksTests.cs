@@ -41,6 +41,27 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ADashLeavesItsLinesBehindItAndNotInFront([Values(1f, -1f)] float way)
+        {
+            var thing = new GameObject("Thing");
+            try
+            {
+                Sparks sparks = Sparks.Of(thing);
+                sparks.Rush(new Vector2(3f, 2f), way);
+                Assert.Greater(sparks.Shown, 1);
+                Assert.IsTrue(Pieces().All(piece => (piece.transform.position.x - 3f) * way < 0f));
+                yield return new WaitForSeconds(0.5f);
+                Assert.AreEqual(0, sparks.Shown);
+            }
+            finally
+            {
+                Object.Destroy(thing);
+            }
+            yield return null;
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator TheDrawnThreadReachesFromOneEndToTheOtherAndGoesWithTheLine()
         {
             var thing = new GameObject("Line");

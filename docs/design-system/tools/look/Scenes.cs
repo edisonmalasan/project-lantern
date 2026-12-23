@@ -215,12 +215,13 @@ static class Scenes
             ("Hit", 1 / 30f, (s, wick, _) => { wick.blade.Swing(SwingDirection.Right); Sparks.Of(wick.thing).Hit(new Vector2(1.1f, 0.6f), Vector2.right); }),
             ("Clink", 1 / 30f, (s, wick, _) => { wick.blade.Swing(SwingDirection.Right); Sparks.Of(wick.thing).Clink(new Vector2(1.1f, 0.6f), Vector2.left); }),
             ("Landing", 1 / 20f, (s, wick, _) => Sparks.Of(wick.thing).Puff(new Vector2(0, 0), 1)),
+            ("A friend you aim at", 1 / 30f, (s, wick, reed) => { var friend = reed.thing.AddComponent<FriendTarget>(); friend.Belongs(reed.tether); s.Choose(friend); }),
             ("Thread to a friend", 1 / 30f, (s, wick, reed) => s.Thread(wick, reed.thing.AddComponent<TetherTarget>(), () => reed.thing.GetComponent<SpiritFigure>().Heart)),
             ("Passing Light", 1 / 30f, (s, wick, reed) => s.Thread(wick, reed.thing.AddComponent<TetherTarget>(), () => reed.thing.GetComponent<SpiritFigure>().Heart, true)),
         })
         {
             var s = new Stage(withBell: false);
-            Spirit wick = s.Add(0, 0.4f, true, true), reed = s.Add(row.Contains("Thread") || row.Contains("Light") ? 2.2f : 20, 0.4f, false, false, -1);
+            Spirit wick = s.Add(0, 0.4f, true, true), reed = s.Add(row.Contains("riend") || row.Contains("Light") ? 2.2f : 20, 0.4f, false, false, -1);
             Run(s, 0.4f); starts(s, wick, reed);
             for (int i = 0; i < 7; i++) { s.Step(); yield return s.Frame(1, 0.95f, 3.4f, 2.6f, row); Run(s, apart - 1 / 60f); }
         }

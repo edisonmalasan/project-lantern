@@ -65,7 +65,8 @@ What the game's own code draws (made with `look.mjs`, scenes Moves, SwingOwn and
 | Sparks and dust | `Sparks`: a burst where the attacker's blade lands, a small grey one for a clink, dust for a landing and a dash. **Written, not yet run in Unity** |
 | A friend's heal | Shown. `LanternVitals.ShowsHealing` is for drawing only: the Host tells the others, and no rule may read it. **Written, not yet run in Unity** |
 | The Ghost | The same lamp with its flame out. The smoke trails, and the ember grows during a revive (`SpiritFigure.Float`, `SpiritRig.ArrangeGhost`). The revive bar is still plain and sits over the arrow head. **Written, not yet run in Unity** |
-| The friend's glow when aimed at, dash trail | Still plain or missing |
+| The friend's glow when aimed at | A soft light behind them and the turning ring of a chosen hook (`FriendTarget`). **Written, not yet run in Unity** |
+| Dash trail | Thin lines of light left behind (`Sparks.Rush`). **Written, not yet run in Unity** |
 | Room and hooks | Drawn. The floor and walls are drawn over a Toll ring that leaves the room (order 4) and the ledges under it (order -4). **Written, not yet run in Unity** |
 | The Bell, its attacks and their warnings | Drawn. **Written, not yet run in Unity** |
 | Health display, menus | Built by the UI/UX thread; their pictures come from here |

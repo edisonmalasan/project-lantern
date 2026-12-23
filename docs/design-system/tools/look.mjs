@@ -19,7 +19,7 @@ const out = resolve(process.argv[2]), scenes = process.argv.slice(3).filter(a =>
 mkdirSync(out, { recursive: true });
 
 // The game's code that draws, and what it only calculates with.
-const real = ['Boss/BellLook.cs', 'Boss/BellLook.Attacks.cs', 'Boss/RoomLook.cs', 'Boss/BellPattern.cs', 'Boss/BellSettings.cs', 'Combat/CombatSettings.cs', 'Combat/HitFlash.cs', 'Combat/Sparks.cs', 'Tether/ThreadLook.cs',
+const real = ['Boss/BellLook.cs', 'Boss/BellLook.Attacks.cs', 'Boss/RoomLook.cs', 'Boss/BellPattern.cs', 'Boss/BellSettings.cs', 'Combat/CombatSettings.cs', 'Combat/HitFlash.cs', 'Combat/Sparks.cs', 'Tether/ThreadLook.cs', 'Tether/FriendTarget.cs',
   'Figure/PictureSheet.cs', 'Figure/PlainShapes.cs', 'Figure/SpiritPictures.cs', 'Figure/SpiritRig.cs', 'Figure/SpiritMotion.cs', 'Figure/SpiritFigure.cs', 'SpiritLook.cs'].map(f => join(code, f));
 const work = mkdtempSync(join(tmpdir(), 'lantern-look-'));
 let shows;

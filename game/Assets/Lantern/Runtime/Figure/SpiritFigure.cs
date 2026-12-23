@@ -23,6 +23,8 @@ namespace Lantern
         private const float RunsOnFor = 0.05f;
         private const float LandSeconds = 0.14f;
         private const float SlashSeconds = 0.16f, SlashFadesFrom = 0.06f;
+        // How often a dash leaves lines of light behind.
+        private const float RushEvery = 0.03f;
         // How fast it must come down to raise dust, and to raise the most.
         private const float DustFrom = 3f, DustMost = 16f;
         // How far the blade reaches in the drawing of a swing, and how wide it is.
@@ -57,7 +59,7 @@ namespace Lantern
 
         private Vector2 speed, speedBefore, lastPlace;
         private Vector3 heldAt;
-        private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, slashAge, slashSize, slashSide, ember;
+        private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, rushesAt, slashAge, slashSize, slashSide, ember;
         private bool wasGrounded, wasTethered, wasHeld, wasDashing;
 
         /// <summary>The name of the character it is drawn as.</summary>
@@ -229,6 +231,11 @@ namespace Lantern
             bool dashes = IsDashing();
             if (dashes && !wasDashing)
                 Dust(1f);
+            if (dashes && Time.time >= rushesAt)
+            {
+                rushesAt = Time.time + RushEvery;
+                Sparks.Of(gameObject).Rush(transform.position, Mathf.Sign(speed.x));
+            }
             wasDashing = dashes;
             speedBefore = speed;
             if (tethered && !wasTethered)
