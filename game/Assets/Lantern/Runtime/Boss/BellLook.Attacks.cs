@@ -18,7 +18,7 @@ namespace Lantern
         private const float EdgeWide = 0.4f, FlatWide = 0.16f, SnareWide = 1.2f;
         // The clock hands along the path of a Sweep: how far apart, and how fast they slide.
         private const float HandSpacing = 2.6f, HandSpeed = 4.2f;
-        private const float DustSeconds = 0.6f, ShardSeconds = 0.8f, MoteSeconds = 2.3f;
+        private const float DustSeconds = 0.7f, ShardSeconds = 0.8f, MoteSeconds = 2.3f;
 
         private static readonly Color DustColour = new Color32(143, 182, 181, 255);
 
@@ -30,10 +30,10 @@ namespace Lantern
             new(1.54f, 0.32f, -26f, 0.52f)
         };
 
-        private SpriteRenderer shadow, mark, cage;
+        private SpriteRenderer shadow, strike, mark, cage;
         private Material snareMaterial;
         private readonly List<SpriteRenderer> path = new(), arrows = new(), origins = new(), bindings = new();
-        private readonly List<SpriteRenderer> waves = new(), rings = new(), minutes = new(), effects = new();
+        private readonly List<SpriteRenderer> waves = new(), rings = new(), ends = new(), effects = new();
 
         /// <summary>How many shapes of the current attack are on screen, apart from the bell itself.</summary>
         public int AttackShapes
@@ -41,7 +41,7 @@ namespace Lantern
             get
             {
                 int showing = shadow != null && shadow.enabled ? 1 : 0;
-                foreach (List<SpriteRenderer> pool in new[] { path, arrows, origins, waves, rings, minutes })
+                foreach (List<SpriteRenderer> pool in new[] { path, arrows, origins, waves, rings, ends })
                     foreach (SpriteRenderer shape in pool)
                         showing += shape.enabled ? 1 : 0;
                 return showing;
@@ -51,6 +51,7 @@ namespace Lantern
         private void DrawAttack(BellPattern pattern, bool warning, float time, float share)
         {
             DrawLanding(pattern, time, share);
+            DrawStrike(pattern, time);
             DrawPath(pattern, warning, time, share);
             DrawOrigin(pattern, warning, share);
             DrawWaves(pattern, time);
@@ -69,7 +70,37 @@ namespace Lantern
 
             shadow.transform.localPosition = new Vector2(pattern.Order.ToX, 0f);
             shadow.transform.localScale = new Vector3(Settings.bellSize.x / DrawnWidth, 1f, 1f);
-            shadow.color = new Color(1f, 1f, 1f, 0.35f + 0.65f * share);
+            shadow.color = new Color(1f, 1f, 1f, 0.75f + 0.25f * share);
+        }
+
+        /// <summary>
+        /// The sound a moving bell pushes along, for as long as the bell itself hurts. The bell is narrower at its top
+        /// than the box that hurts, and this is as large as that box, so nobody is hurt by what looks like empty air.
+        /// </summary>
+        private void DrawStrike(BellPattern pattern, float time)
+        {
+            const float Rises = 0.1f, Fades = 0.12f;
+            if (strike == null)
+                strike = Shape("Strike", bell, dangers["strike-sweep"], Under + 1);
+            float from = 0f, until = 0f;
+            if (pattern is SlamPattern slam)
+                (from, until) = (slam.Warning, slam.Lands + SlamPattern.ImpactSeconds);
+            else if (pattern is SweepPattern sweep)
+                (from, until) = (sweep.Warning, SwingEnds(sweep));
+
+            // It gathers just before, is whole while it hurts, and fades after.
+            float strength = until <= 0f ? 0f
+                : time < from ? 1f - (from - time) / Rises
+                : time < until ? 1f
+                : 1f - (time - until) / Fades;
+            Tint(strike, Color.white, Mathf.Clamp01(strength));
+            if (!strike.enabled)
+                return;
+
+            Vector2 size = Settings.bellSize;
+            strike.sprite = dangers[pattern is SlamPattern ? "strike-fall" : "strike-sweep"];
+            strike.transform.localScale = new Vector3(
+                size.x / DrawnWidth * (pattern is SweepPattern swung ? swung.Direction : 1f), size.y / DrawnHeight, 1f);
         }
 
         /// <summary>
@@ -84,13 +115,13 @@ namespace Lantern
                 Bounds area = sweep.Path;
                 SpriteRenderer band = Pooled(path, used++, "Path", dangers["flat"], Under);
                 Place(band, area.center, new Vector2(area.size.x, area.size.y) / FlatWide);
-                band.color = new Color(SweepColour.r, SweepColour.g, SweepColour.b, 0.08f + 0.12f * share);
+                band.color = new Color(SweepColour.r, SweepColour.g, SweepColour.b, 0.22f + 0.08f * share);
                 for (int side = -1; side <= 1; side += 2)
                 {
                     SpriteRenderer edge = Pooled(path, used++, "Path", dangers["sweep-edge"], Under);
                     Place(edge, new Vector2(area.center.x, area.center.y + side * area.extents.y),
                         new Vector2(area.size.x / EdgeWide, side));
-                    edge.color = new Color(1f, 1f, 1f, 0.5f + 0.5f * share);
+                    edge.color = new Color(1f, 1f, 1f, 0.8f + 0.2f * share);
                 }
 
                 float slide = Mathf.Repeat(sweep.Direction * time * HandSpeed, HandSpacing);
@@ -102,7 +133,7 @@ namespace Lantern
                         continue;
                     SpriteRenderer hand = Pooled(arrows, hands++, "Arrow", dangers["sweep-hand"], Under + 1);
                     Place(hand, new Vector2(x, area.center.y), new Vector2(sweep.Direction, 1f));
-                    hand.color = new Color(1f, 1f, 1f, (0.35f + 0.6f * share) * Mathf.Clamp01(inside));
+                    hand.color = new Color(1f, 1f, 1f, (0.8f + 0.2f * share) * Mathf.Clamp01(inside));
                 }
             }
             else if (pattern is SlamPattern slam && time < slam.Lands)
@@ -110,13 +141,11 @@ namespace Lantern
                 Bounds area = slam.WavePath;
                 for (float x = area.min.x + ToothWide / 2f; x < area.max.x; x += ToothWide)
                 {
-                    // The teeth stand up from under the bell outwards, and lean the way the wave will run.
-                    float far = Mathf.Abs(x - slam.Order.ToX);
-                    float high = Mathf.Clamp(share * 1.7f - far / 26f, 0.35f, 1f);
+                    // As tall as the wave from the first moment, and leaning the way it will run.
                     SpriteRenderer tooth = Pooled(path, used++, "Path", dangers["slam-tooth"], Under + 1);
                     Place(tooth, new Vector2(x, 0f),
-                        new Vector2(x < slam.Order.ToX ? -1f : 1f, high * area.size.y / WaveHigh));
-                    tooth.color = new Color(1f, 1f, 1f, 0.4f + 0.6f * share);
+                        new Vector2(x < slam.Order.ToX ? -1f : 1f, area.size.y / WaveHigh));
+                    tooth.color = new Color(1f, 1f, 1f, 0.6f + 0.4f * share);
                 }
             }
             HideFrom(path, used);
@@ -139,7 +168,7 @@ namespace Lantern
                     SpriteRenderer hour = Pooled(origins, used, "Origin", dangers["origin"], Over);
                     PlaceOnRing(hour, toll.Centre, radius, used * 360f / Count);
                     hour.transform.localScale = Vector3.one * Mathf.Lerp(0.9f, 1.4f, share);
-                    hour.color = new Color(1f, 1f, 1f, 0.5f + 0.5f * share);
+                    hour.color = new Color(1f, 1f, 1f, 0.85f + 0.15f * share);
                 }
             }
             HideFrom(origins, used);
@@ -161,7 +190,7 @@ namespace Lantern
         /// <summary>Each ring is the minute track of a clock, as thick as what hurts, shut at both sides of its gap.</summary>
         private void DrawRings(BellPattern pattern, float time)
         {
-            int used = 0, marks = 0;
+            int used = 0, shut = 0;
             if (pattern is TollPattern toll)
                 for (int ring = 0; ring < toll.Count; ring++)
                 {
@@ -179,25 +208,25 @@ namespace Lantern
                         float degrees = start + (piece + 0.5f) * solid / PiecesPerRing;
                         if (!IsInRoom(toll.Centre, radius, degrees))
                             continue;
-                        SpriteRenderer shape = Pooled(rings, used++, "Ring", dangers["ring"], Over - 1);
+                        // Each piece has one minute mark, and every sixth an hour mark.
+                        SpriteRenderer shape = Pooled(
+                            rings, used++, "Ring", dangers[piece % 6 == 3 ? "ring-hour" : "ring"], Over - 1);
                         PlaceOnRing(shape, toll.Centre, radius, degrees);
                         shape.transform.localScale = new Vector3(thick / RingThick, along / RingPiece * 1.02f, 1f);
                     }
 
-                    int count = Mathf.Clamp(Mathf.RoundToInt(radius * 20f), 20, 120);
-                    for (int i = 0; i <= count; i++)
+                    for (int side = 0; side < 2; side++)
                     {
-                        float degrees = start + i * solid / count;
+                        float degrees = start + side * solid;
                         if (!IsInRoom(toll.Centre, radius, degrees))
                             continue;
-                        string drawn = i == 0 || i == count ? "ring-end" : i % 5 == 0 ? "ring-hour" : "ring-minute";
-                        SpriteRenderer minute = Pooled(minutes, marks++, "RingMark", dangers[drawn], Over);
-                        PlaceOnRing(minute, toll.Centre, radius, degrees);
-                        minute.transform.localScale = new Vector3(thick / RingThick, 1f, 1f);
+                        SpriteRenderer end = Pooled(ends, shut++, "RingEnd", dangers["ring-end"], Over);
+                        PlaceOnRing(end, toll.Centre, radius, degrees);
+                        end.transform.localScale = new Vector3(thick / RingThick, 1f, 1f);
                     }
                 }
             HideFrom(rings, used);
-            HideFrom(minutes, marks);
+            HideFrom(ends, shut);
         }
 
         /// <summary>A diamond that closes round the marked player, then one band across the held one for each hit left.</summary>
@@ -206,7 +235,7 @@ namespace Lantern
             if (mark == null)
             {
                 mark = Shape("SnareMark", transform, dangers["snare-mark"], OverPlayers);
-                snareMaterial = new Material(SpiritPictures.Shader);
+                snareMaterial = SpiritPictures.NewMaterial(clapper.sharedMaterial);
                 // On the Snare itself, so that a hit on it flashes. The faint box is what the blade can hit.
                 cage = Shape("Cage", boss.Snare.transform, dangers["snare-cage"], OverPlayers - 3);
                 cage.sharedMaterial = snareMaterial;
@@ -241,7 +270,7 @@ namespace Lantern
             if (boss.Snared != null)
             {
                 left = Mathf.CeilToInt((float)boss.Snare.Health / CombatSettings.Current.bladeDamage);
-                snareMaterial.SetFloat("_Flash", boss.Snare.TryGetComponent(out HitFlash hit) ? hit.Strength : 0f);
+                snareMaterial.SetFloat("_Flash", boss.Snare.TryGetComponent(out HitFlash hit) ? HitWhite * hit.Strength : 0f);
             }
             for (int i = 0; i < left; i++)
             {
@@ -285,12 +314,16 @@ namespace Lantern
             }
 
             float gone = after / DustSeconds, spread = Mathf.Sqrt(Mathf.Clamp01(gone));
-            for (int i = 0; gone < 1f && i < 10; i++)
+            // It rolls out along the floor to both sides, thick near the bell and thin at its ends.
+            for (int i = 0; gone < 1f && i < 14; i++)
             {
-                float way = i % 2 == 0 ? 1f : -1f, reach = 1.2f + (0.4f + i * 0.26f) * spread;
+                float way = i % 2 == 0 ? 1f : -1f, far = i / 14f, uneven = i * 5 % 7 / 7f;
+                float reach = 0.9f + (0.2f + 2.6f * far) * spread;
                 SpriteRenderer puff = Effect(ref used, dangers["puff"],
-                    new Vector2(x + way * reach, 0.12f + (0.12f + i * 0.09f) * spread), Faded(DustColour, 0.5f * (1f - gone)));
-                puff.transform.localScale = Vector3.one * ((0.65f - i * 0.03f) * (0.5f + 0.9f * gone));
+                    new Vector2(x + way * reach, 0.1f + (0.15f + 0.6f * uneven * (1f - far)) * spread),
+                    Faded(DustColour, (0.6f - 0.3f * far) * (1f - gone) * (1f - gone)));
+                float size = (1.3f - 0.6f * far + 0.5f * uneven) * (0.45f + 0.75f * spread);
+                puff.transform.localScale = new Vector3(size * 1.25f, size * 0.85f, 1f);
             }
         }
 
@@ -301,11 +334,12 @@ namespace Lantern
             burst.transform.localScale = Vector3.one * (2.4f * (0.5f + gone));
             for (int i = 0; i < 9; i++)
             {
-                float angle = i * 40f + 12f, far = 0.6f + 3.8f * gone;
+                // Each goes its own way and turns at its own speed.
+                float uneven = i * 5 % 9 / 9f, angle = i * 40f * Mathf.Deg2Rad + uneven, far = 0.4f + (2.2f + 2.6f * uneven) * gone;
                 var at = new Vector2(Mathf.Sin(angle) * far, -Mathf.Cos(angle) * far * 0.7f - 4.2f * gone * gone);
                 SpriteRenderer shard = Effect(ref used, metal["shard"], from + at, Color.white);
-                shard.transform.localRotation = Quaternion.Euler(0f, 0f, -angle * 9f - gone * 500f);
-                shard.transform.localScale = Vector3.one * (1.6f - gone);
+                shard.transform.localRotation = Quaternion.Euler(0f, 0f, i * 77f + gone * (300f + 400f * uneven) * (i % 2 == 0 ? 1f : -1f));
+                shard.transform.localScale = new Vector3(1.9f - 0.9f * uneven, 1.2f - 0.4f * uneven, 1f) * (1f - 0.6f * gone);
             }
         }
 
@@ -318,8 +352,8 @@ namespace Lantern
                 if (risen <= 0f || risen >= 1f)
                     continue;
                 var at = new Vector2(Mathf.Sin(i * 2.4f + risen * 5f) * 0.6f * (1f - risen * 0.4f), -0.8f + risen * 6.4f);
-                SpriteRenderer mote = Effect(ref used, dangers["glow"], from + at, Faded(ThreadColour, 1f - risen));
-                mote.transform.localScale = Vector3.one * (0.45f * (1f - 0.6f * risen));
+                SpriteRenderer mote = Effect(ref used, dangers["mote"], from + at, Faded(Color.white, 1f - risen * risen));
+                mote.transform.localScale = Vector3.one * (1.5f - 0.7f * risen - i % 3 * 0.25f);
             }
         }
 
@@ -327,6 +361,8 @@ namespace Lantern
         {
             SpriteRenderer shape = Pooled(effects, used++, "Effect", sprite, Over);
             Place(shape, at, Vector2.one);
+            // A little further from the camera, so that dust never covers a wave.
+            shape.transform.localPosition = new Vector3(at.x, at.y, 0.01f);
             shape.color = colour;
             return shape;
         }

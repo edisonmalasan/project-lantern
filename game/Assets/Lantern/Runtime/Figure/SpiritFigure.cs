@@ -79,24 +79,30 @@ namespace Lantern
         /// <summary>Where a thread of light leaves it: its flame or its ember, or its middle while no figure shows.</summary>
         public Vector3 Heart => IsShown && parts[heart].enabled ? parts[heart].transform.position : transform.position;
 
-        /// <summary>Draws this Lantern Spirit as one of the characters in Resources/Figures.</summary>
-        internal void Show(string character)
+        /// <summary>Draws this Lantern Spirit as one of the characters in Resources/Figures. False if its pictures are missing.</summary>
+        internal bool Show(string character)
         {
             if (character == Character)
-                return;
+                return true;
 
+            SpiritPictures found = SpiritPictures.For(character);
+            if (found == null)
+                return false;
             if (visual == null)
                 Build();
             Character = character;
-            pictures = SpiritPictures.For(character);
+            pictures = found;
             System.Array.Clear(shown, 0, shown.Length);
             slash.sprite = pictures["slash"];
+            return true;
         }
 
         /// <summary>It was hurt, or hit: it flashes as this says, and flinches.</summary>
         public void Flinch(HitFlash how)
         {
             flash = how;
+            if (puppet == null)
+                return;
             hurtUntil = Time.time + SpiritPictures.Motion[SpiritMove.Hurt].seconds;
         }
 
@@ -114,7 +120,7 @@ namespace Lantern
             lastPlace = transform.position;
 
             puppet = new SpiritPuppet(SpiritPictures.Motion);
-            material = new Material(SpiritPictures.Shader);
+            material = SpiritPictures.NewMaterial(anchor.sharedMaterial);
 
             visual = new GameObject("Visual").transform;
             visual.SetParent(transform, false);

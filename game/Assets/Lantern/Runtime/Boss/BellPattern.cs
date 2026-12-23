@@ -104,7 +104,8 @@ namespace Lantern
     /// <summary>Rises and shakes over the target, drops, and sends a low wave both ways.</summary>
     public sealed class SlamPattern : BellPattern
     {
-        private const float ImpactSeconds = 0.05f;
+        /// <summary>How long after it lands the bell still crushes.</summary>
+        internal const float ImpactSeconds = 0.05f;
 
         private readonly bool[] shovedAway = new bool[2];
         private float stuckUntil;

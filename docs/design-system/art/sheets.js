@@ -27,8 +27,10 @@
         part('outline', [-140, -176, 280, 352], B.outline(C.white, 1) + whole.line),
         part('pale-line', [-122, -160, 244, 320], B.paleLine(C.white, 1)),
         part('hours', [-84, -150, 168, 36], [-72, -48, -24, 0, 24, 48, 72].map(x => { const y = -130 + 5 * (1 - (x / 90) ** 2); return p(`M${x} ${n(y - 9)}C${x + 4.4} ${n(y - 2)} ${x + 4} ${n(y + 6)} ${x} ${n(y + 7)}C${x - 4} ${n(y + 6)} ${x - 4.4} ${n(y - 2)} ${x} ${n(y - 9)}Z`, C.white); }).join('')),
-        part('wound', [-104, -162, 208, 330], shut.wound),
-        part('wound-open', [-122, -162, 244, 326], open.wound),
+        part('wound', [-104, -162, 208, 330], shut.clipped + shut.wound),
+        part('wound-open', [-122, -164, 244, 328], open.clipped + open.wound),
+        // The light in the wound while a thread can take hold of it: the same drop of light as in a hook. 0,0 is its middle.
+        part('ready', [-34, -58, 68, 112], g(p('M3 -50C10 -24 30 -14 28 14C28 36 14 46 0 46C-14 46 -28 36 -28 14C-29 -12 -6 -22 3 -50Z', C.thread, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"`) + p('M2 -30C7 -12 21 -4 20 14C20 29 10 38 0 38C-10 38 -20 29 -20 14C-20 -4 -3 -10 2 -30Z', C.threadCore) + p('M0 -6C5 4 10 11 9 20C9 27 4 31 0 31C-4 31 -9 27 -9 20C-10 11 -5 4 0 -6Z', C.white))),
         ...eyes.map(([name, kind, colour]) => part('eye-' + name, [-28, -96, 128, 128], B.eye(1, kind, colour, false))),
         part('eye-closed', [0, -72, 90, 72], B.eye(1, 'closed', C.gold, false)),
         part('eye-dim', [0, -72, 90, 62], B.eye(1, 'open', C.gold, true)),
@@ -62,15 +64,17 @@
       scale: 1, width: 1024, parts: [
         // A Slam's wave runs to the right. Its box is 60 by 50 on the floor.
         part('wave', [-92, -117, 184, 122], B.wave(0, 0, 1, 60, 50)),
+        // Round the Bell while it hurts: falling, and swinging to the right.
+        part('strike-fall', [-146, -274, 292, 460], B.strike(true)), part('strike-sweep', [-250, -178, 400, 354], B.strike(false)),
         // One tooth of the comb along the floor, 50 by 50, leaning the way the wave will run.
         part('slam-tooth', [-32, -58, 64, 60], p('M-25 0L13 -50L25 0Z', C.slam, 'opacity=".5"') + line('M-25 0L13 -50L25 0', C.ink, 13, 'opacity=".75"') + line('M-25 0L13 -50L25 0', C.slam, 9) + line('M-25 0L13 -50L25 0', pale.slam, 4)),
         part('slam-column', [-128, -666, 256, 668], colDef + `<rect x="-120" y="-660" width="240" height="660" fill="url(#${col})"/>` + line(sides, C.ink, 10) + line(sides, pale.slam, 4)),
         // An edge of the band a Sweep will hurt. The band is below it, and the line itself lies inside the band.
         strip('sweep-edge', 40, -8, 24, `<rect x="-22" y="-5" width="44" height="13" fill="${C.ink}" opacity=".6"/><rect x="-22" y="0" width="44" height="3.6" fill="${pale.sweep}"/><rect x="-22" y="7" width="44" height="6" fill="${C.sweep}"/>`),
         part('sweep-hand', [-54, -28, 142, 56], p('M-46 -8L16 -4C22 -20 42 -18 46 -4L80 0L46 4C42 18 22 20 16 4L-46 8Z', C.sweep, `stroke="${C.ink}" stroke-width="10" stroke-linejoin="round"`) + p('M-46 -8L16 -4C22 -20 42 -18 46 -4L80 0L46 4C42 18 22 20 16 4L-46 8Z', C.sweep, `stroke="${pale.sweep}" stroke-width="4" stroke-linejoin="round"`)),
-        part('ring', [-29, -16, 58, 32], ring),
-        part('ring-minute', [-12, -4, 24, 8], line('M-7 0H7', pale.toll, 4)),
-        part('ring-hour', [-26, -4, 52, 8], line('M-18 0H18', pale.toll, 4)),
+        // Each piece has one minute mark of a clock, and some an hour mark.
+        part('ring', [-29, -16, 58, 32], ring + line('M-7 0H7', pale.toll, 3)),
+        part('ring-hour', [-29, -16, 58, 32], ring + line('M-19 0H19', pale.toll, 4)),
         // Shuts each end of a ring, so that its gap is plain.
         part('ring-end', [-34, -9, 68, 18], line('M-25 0H25', C.ink, 16) + line('M-25 0H25', C.toll, 10) + line('M-25 0H25', pale.toll, 4)),
         // Where the rings will come from: an hour of a clock, pointing out from the middle.
@@ -81,7 +85,9 @@
         part('snare-band', [-72, -12, 144, 44], line(band, C.ink, 15) + line(band, C.snare, 9) + line('M-60 -1C-30 10 30 10 60 -1', pale.snare, 2.6) + [-40, 0, 40].map(q => p(`M${q - 6} ${n(9 - Math.abs(q) / 9)}L${q} ${n(24 - Math.abs(q) / 9)}L${q + 6} ${n(9 - Math.abs(q) / 9)}Z`, C.snare, `stroke="${C.ink}" stroke-width="2.4"`)).join('')),
         strip('streak', 200, -4, 8, (() => { const [id, def] = linear([[0, C.white, 0], [1, C.white, 1]], 0, 0, 1, 0); return def + `<rect x="-100" y="-3" width="200" height="6" fill="url(#${id})"/>`; })()),
         // Soft light and dust, white for the game to colour.
-        halo('glow', 100, C.white, GLOW), halo('puff', 40, C.white, [[0, 1], [0.55, 0.8], [0.85, 0.25], [1, 0]]),
+        halo('glow', 100, C.white, GLOW), halo('puff', 60, C.white, [[0, 0.8], [0.4, 0.5], [0.75, 0.14], [1, 0]]),
+        // A drop of light that got away.
+        part('mote', [-30, -36, 60, 66], glow(0, 0, 29, C.thread, 0.75) + p('M1 -16C3 -7 9 -4 8 4C8 9 4 12 0 12C-4 12 -8 9 -8 4C-9 -4 -2 -7 1 -16Z', C.threadCore) + p('M0 -6C2 -1 4 1 4 5C4 8 2 9 0 9C-2 9 -4 8 -4 5C-4 1 -2 -1 0 -6Z', C.white)),
         part('flat', [-8, -8, 16, 16], `<rect x="-9" y="-9" width="18" height="18" fill="${C.white}"/>`)
       ]
     };

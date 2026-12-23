@@ -126,10 +126,26 @@
 
   // ---- What can hurt, and what helps. Sizes are in world units times 100. ----
 
-  // A Slam's wave: a row of flames as big as the box that hurts.
+  // A Slam's wave: three tongues of flame that lean the way it runs. The dark-edged flame covers the whole box that hurts.
   function wave(x, y, way, w, h) {
-    return glow(x, y - h / 2, w * 1.5, C.slam, 0.5) + p(`M${x - way * w * 0.5} ${y}C${x - way * w * 0.3} ${y - h * 0.24} ${x - way * w * 0.34} ${y - h * 0.8} ${x + way * w * 0.24} ${y - h}C${x + way * w * 0.1} ${y - h * 0.7} ${x + way * w * 0.46} ${y - h * 0.56} ${x + way * w * 0.5} ${y}Z`, C.slam, `stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"`) +
-      p(`M${x - way * w * 0.2} ${y}C${x} ${y - h * 0.26} ${x - way * w * 0.06} ${y - h * 0.5} ${x + way * w * 0.12} ${y - h * 0.66}C${x + way * w * 0.08} ${y - h * 0.4} ${x + way * w * 0.28} ${y - h * 0.3} ${x + way * w * 0.28} ${y}Z`, '#ffd9cf');
+    return glow(x, y - h / 2, w * 1.5, C.slam, 0.5) + g(
+      p('M-38 0C-34 -18 -36 -38 -50 -62C-38 -60 -30 -57 -22 -54C-20 -62 -14 -70 -4 -78C-4 -68 2 -60 12 -55C19 -62 30 -68 46 -70C38 -60 35 -50 36 -38C37 -24 36 -12 39 0Z', C.slam, `stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"`) +
+      p('M-25 0C-22 -20 -18 -36 -6 -56C-5 -44 2 -38 9 -34C14 -40 20 -44 29 -47C25 -34 26 -16 27 0Z', '#ffd9cf'), `translate(${n(x)} ${n(y)}) scale(${n(way * w / 60)} ${n(h / 50)})`);
+  }
+
+  // The sound that a moving Bell pushes along, drawn round it for as long as it hurts. It is never smaller than what hurts,
+  // which is 210 by 290 round 0,0. The front has the marks of a clock face, and the back trails off in tongues.
+  // `falls`: straight down, for a Slam. Otherwise to the right, for a Sweep.
+  function strike(falls) {
+    const hue = falls ? C.slam : C.sweep, pale = falls ? '#ffe3dc' : '#ffe1f3';
+    const edge = falls
+      ? 'M-136 92C-136 140 -114 168 -62 174C-20 178 20 178 62 174C114 168 136 140 136 92C139 30 133 -40 126 -100C124 -140 124 -190 114 -238C102 -200 88 -178 70 -163C58 -190 42 -226 32 -264C22 -222 12 -188 0 -167C-12 -188 -22 -222 -32 -264C-42 -226 -58 -190 -70 -163C-88 -178 -102 -200 -114 -238C-124 -190 -124 -140 -126 -100C-133 -40 -139 30 -136 92Z'
+      : 'M72 -167C108 -163 130 -130 136 -80C141 -20 141 40 136 92C132 132 120 156 98 166L-96 166C-130 166 -162 158 -198 140C-162 134 -138 126 -123 112C-150 96 -198 72 -240 44C-188 50 -146 38 -124 16C-150 -2 -192 -28 -226 -58C-182 -56 -142 -64 -121 -84C-136 -106 -154 -136 -180 -164C-132 -152 -92 -164 -60 -168Z';
+    const front = falls ? 'M-122 98C-120 134 -102 156 -58 161C-20 165 20 165 58 161C102 156 120 134 122 98' : 'M76 -154C102 -148 118 -120 123 -78C128 -20 128 40 123 90C120 124 111 143 94 152';
+    let ticks = '';
+    for (let i = -5; i <= 5; i++) { const long = i % 5 === 0 ? 20 : 12; ticks += falls ? `M${i * 19} ${n(155 - i * i * 0.5)}v${-long}` : `M${n(118 - i * i * 0.35)} ${i * 22}h${-long}`; }
+    const [id, def] = falls ? linear([[0, hue, 0.16], [1, hue, 0.62]]) : linear([[0, hue, 0.16], [1, hue, 0.62]], 0, 0, 1, 0);
+    return def + p(edge, `url(#${id})`) + line(edge, C.ink, 12, 'opacity=".75"') + line(edge, hue, 7) + line(front, pale, 4) + line(ticks, pale, 3);
   }
 
   // A Toll ring: the minute track of a clock, as thick as what hurts and open at the gap. `gap` is its middle in degrees, 0 to the right.
@@ -216,6 +232,6 @@
     return art + dot(x, y, size * 0.2, C.white);
   }
 
-  root.BellArt = { bell, pieces, eye, outline, paleLine, diamond, BODY, clapper, wave, ring, snare, warnSlam, warnSweep, mark, thread, blade, slash, spark, ATTACK, mix };
+  root.BellArt = { bell, pieces, eye, outline, paleLine, diamond, BODY, clapper, wave, strike, ring, snare, warnSlam, warnSweep, mark, thread, blade, slash, spark, ATTACK, mix };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BellArt;
 })(typeof window !== 'undefined' ? window : globalThis);

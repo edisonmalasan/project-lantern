@@ -67,7 +67,7 @@ namespace Lantern
                 white.transform.SetParent(body.transform, false);
                 white.sprite = body.sprite;
                 // Turns a drawing white as well as a plain shape.
-                white.sharedMaterial = material = new Material(SpiritPictures.Shader);
+                white.sharedMaterial = material = SpiritPictures.NewMaterial(body.sharedMaterial);
                 material.SetFloat("_Flash", 1f);
                 white.sortingOrder = body.sortingOrder + 2;
             }

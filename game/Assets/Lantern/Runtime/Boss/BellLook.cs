@@ -15,8 +15,10 @@ namespace Lantern
     {
         // The size the Bell is drawn at.
         private const float DrawnWidth = 2.4f, DrawnHeight = 3.2f;
-        // The Clapper's flashes while breaking, per second. No more than three.
+        // How often the light in it wells up while the Clapper breaks, per second. No more than three.
         private const float BreakFlashes = 2f;
+        // How white a hit turns it. It is big, so not all the way: its face still shows.
+        private const float HitWhite = 0.7f;
         // How far the chain starts above the bell, in the ring of its crown, and the length of two of its links.
         private const float ChainAbove = 0.46f, ChainLink = 0.377f;
         // How fast the broken lip opens and shuts, in whole ways a second.
@@ -31,9 +33,11 @@ namespace Lantern
         private static readonly Color TollColour = new Color32(195, 144, 255, 255);
         private static readonly Color SnareColour = new Color32(254, 125, 29, 255);
         private static readonly Color ThreadColour = new Color32(99, 226, 255, 255);
+        private static readonly Color MetalLight = new Color32(255, 226, 150, 255);
         // The metal keeps its own colours at white. Broken it is a little duller, and beaten it is cold.
         private static readonly Color Cracked = new Color(0.9f, 0.9f, 0.93f);
         private static readonly Color Dead = new Color(0.45f, 0.58f, 0.8f);
+        private static readonly Color Dark = new Color(0.12f, 0.14f, 0.18f);
 
         [SerializeField] private Transform bell;
         [SerializeField] private SpriteRenderer body;
@@ -47,7 +51,7 @@ namespace Lantern
 
         private Transform look;
         private SpriteRenderer halo, outline, paleLine, hours, wound, leftEye, rightEye, lip, leftLip, rightLip;
-        private SpriteRenderer core, fin, diamond, clapperPicture, trolley;
+        private SpriteRenderer core, ready, fin, diamond, clapperPicture, clapperGlow, trolley;
         private SpriteRenderer[] teeth;
         private readonly List<SpriteRenderer> links = new();
 
@@ -81,7 +85,7 @@ namespace Lantern
             boss.Defeated += PlayWinSound;
             metal = PictureSheet.For("bell");
             dangers = PictureSheet.For("dangers");
-            material = new Material(SpiritPictures.Shader);
+            material = SpiritPictures.NewMaterial(clapper.sharedMaterial);
 
             look = new GameObject("Look").transform;
             look.SetParent(bell, false);
@@ -92,7 +96,7 @@ namespace Lantern
             body.sprite = metal["body"];
             body.sharedMaterial = material;
 
-            halo = Part("Halo", dangers["glow"], -2);
+            halo = Part("Halo", dangers["glow"], -3);
             halo.transform.localScale = Vector3.one * 3.3f;
             fin = Part("Fin", metal["hand"], -1);
             outline = Part("Outline", metal["outline"], 1);
@@ -107,6 +111,7 @@ namespace Lantern
             rightLip = Part("RightLip", metal["lip-half"], 3);
             diamond = Part("Diamond", metal["diamond"], 3, 1.18f);
             core = Part("Core", dangers["glow"], 4);
+            ready = Part("Ready", metal["ready"], 3, -0.8f);
             teeth = new SpriteRenderer[5];
             for (int i = 0; i < teeth.Length; i++)
                 teeth[i] = Part("Tooth", metal["tooth"], -1);
@@ -116,6 +121,7 @@ namespace Lantern
             clapperPicture = Shape("ClapperPicture", clapper.transform, metal["clapper"], -1);
             Vector3 box = clapper.transform.localScale;
             clapperPicture.transform.localScale = new Vector3(1f / box.x, 1f / box.y, 1f);
+            clapperGlow = Shape("ClapperGlow", clapper.transform, dangers["glow"], -2);
             trolley = Shape("Trolley", transform, metal["trolley"], -2);
             trolley.enabled = true;
 
@@ -258,11 +264,13 @@ namespace Lantern
             Tint(paleLine, Color.Lerp(hue, Color.white, 0.82f), grown);
             Tint(hours, TollColour, pattern is TollPattern ? 0.3f + 0.7f * grown : 0f);
 
-            float white = flash != null ? flash.Strength : 0f;
-            if (phase == BellPhase.Breaking)
-                white = Mathf.Max(white, 0.25f - 0.25f * Mathf.Cos((Time.time - phaseSince) * BreakFlashes * 2f * Mathf.PI));
-            material.SetFloat("_Flash", white);
+            material.SetFloat("_Flash", Mathf.Max(flash != null ? HitWhite * flash.Strength : 0f, 0.1f * Breaks()));
         }
+
+        /// <summary>The light that wells up in it while the Clapper breaks, from 0 to 1.</summary>
+        private float Breaks() => phase == BellPhase.Breaking
+            ? 0.5f - 0.5f * Mathf.Cos((Time.time - phaseSince) * BreakFlashes * 2f * Mathf.PI)
+            : 0f;
 
         private static Color HueOf(BellPattern pattern) => pattern switch
         {
@@ -307,6 +315,8 @@ namespace Lantern
             PlaceLip(rightLip, 1f, flare);
             PlaceLip(leftLip, -1f, flare);
             wound.sprite = metal[open && !beaten ? "wound-open" : "wound"];
+            // Beaten, the light in it goes out.
+            wound.color = beaten ? Color.Lerp(Color.white, Dark, (Time.time - phaseSince) / MoteSeconds) : Color.white;
 
             // Sweep: a clock hand sticks out of the side it is about to swing towards. It is gone before it swings.
             fin.enabled = warning && pattern is SweepPattern;
@@ -321,14 +331,20 @@ namespace Lantern
             diamond.enabled = pattern is SnarePattern;
             diamond.transform.localScale = Vector3.one * (0.6f + 0.6f * grown);
 
-            // Toll: a light grows inside. The open weak point is another one, in its own colour.
-            float ringing = pattern is TollPattern ? grown : 0f;
-            core.enabled = (open || ringing > 0f) && !beaten;
-            core.transform.localPosition = Above(open ? -0.8f : -1.5f);
-            core.transform.localScale = Vector3.one * (open ? 1.4f + 0.1f * Mathf.Sin(Time.time * 5f) : 0.6f + 0.9f * ringing);
-            core.color = open ? Faded(ThreadColour, 0.45f) : Faded(TollColour, 0.75f * ringing);
+            // Toll: a light grows inside. The light in the wound is another one, in the colour of the thread.
+            float ringing = pattern is TollPattern ? grown : 0f, stolen = open ? 0.45f : 0.7f * Breaks();
+            core.enabled = (stolen > 0f || ringing > 0f) && !beaten;
+            core.transform.localPosition = Above(stolen > 0f ? -0.8f : -1.5f);
+            core.transform.localScale = Vector3.one * (stolen > 0f ? 1.4f + 0.1f * Mathf.Sin(Time.time * 5f) : 0.6f + 0.9f * ringing);
+            core.color = stolen > 0f ? Faded(ThreadColour, stolen) : Faded(TollColour, 0.75f * ringing);
+            // A thread can take hold of it now.
+            ready.enabled = boss.CanPullWeakPoint && !open;
+            ready.transform.localScale = Vector3.one * (0.85f + 0.07f * Mathf.Sin(Time.time * 5f));
 
             clapper.enabled = clapperPicture.enabled = !broken;
+            // Hitting the Clapper starts the fight, so it glows while the Bell waits.
+            clapperGlow.enabled = phase == BellPhase.Waiting && !broken;
+            clapperGlow.color = Faded(MetalLight, 0.32f + 0.1f * Mathf.Sin(Time.time * 2.6f));
         }
 
         private void PlaceLip(SpriteRenderer half, float side, float flare)

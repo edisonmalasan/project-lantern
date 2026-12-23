@@ -36,9 +36,9 @@
    "x": 324,
    "y": 606,
    "width": 366,
-   "height": 489,
+   "height": 492,
    "hingeX": 183,
-   "hingeY": 243
+   "hingeY": 246
   },
   {
    "name": "pale-line",
@@ -104,8 +104,17 @@
    "hingeY": 30
   },
   {
-   "name": "trolley",
+   "name": "ready",
    "x": 552,
+   "y": 1593,
+   "width": 102,
+   "height": 168,
+   "hingeX": 51,
+   "hingeY": 87
+  },
+  {
+   "name": "trolley",
+   "x": 660,
    "y": 1593,
    "width": 180,
    "height": 120,
@@ -114,7 +123,7 @@
   },
   {
    "name": "eye-closed",
-   "x": 738,
+   "x": 846,
    "y": 1593,
    "width": 135,
    "height": 108,
@@ -123,8 +132,8 @@
   },
   {
    "name": "eye-dim",
-   "x": 879,
-   "y": 1593,
+   "x": 6,
+   "y": 1791,
    "width": 135,
    "height": 93,
    "hingeX": 0,
@@ -132,7 +141,7 @@
   },
   {
    "name": "slab",
-   "x": 6,
+   "x": 147,
    "y": 1791,
    "width": 102,
    "height": 93,
@@ -141,7 +150,7 @@
   },
   {
    "name": "hand",
-   "x": 114,
+   "x": 255,
    "y": 1791,
    "width": 288,
    "height": 90,
@@ -150,7 +159,7 @@
   },
   {
    "name": "tooth",
-   "x": 408,
+   "x": 549,
    "y": 1791,
    "width": 66,
    "height": 87,
@@ -159,7 +168,7 @@
   },
   {
    "name": "lip-half",
-   "x": 480,
+   "x": 621,
    "y": 1791,
    "width": 210,
    "height": 81,

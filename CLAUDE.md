@@ -90,7 +90,7 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 - A Ghost's shove knocks away a Toll ring or a Slam's wave.
 - The room is wider than the screen, so every warning must be in view from either end: a Sweep and a Slam show the area that will hurt right across the room (`BellWarningViewTests`).
 - Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. The Host is drawn as Wick, gold, and the Guest as Reed, taller and green, the same on both screens; a white arrow head marks your own (`SpiritLook`).
-- What hurts or can be hit is a box and is drawn with `Art/Square.png`; hooks and glows stay round.
+- What hurts or can be hit is a box, or a ring for a Toll. Its drawing may be larger while it hurts, never smaller: `node docs/design-system/tools/look.mjs <folder> Hurts --boxes` shows and measures it without Unity.
 - Tune numbers in `Assets/Lantern/Resources/BellSettings.asset`.
 - The code is in `Lantern/Runtime/Boss`. `BellBoss` holds the Host's rules, each attack is a `BellPattern` class and `BellLook` draws it. `RoomBoss` (added by `GameSceneStart`) hangs the Bell in the scene's `BossArena` once this PC hosts.
 - The room is `Resources/BossArena.prefab`. `TestRoom.prefab` and the `TrainingDummy` are now only used by tests.
