@@ -153,3 +153,54 @@ The seed picks which side of the start is the **cold half**. The other is the **
 | The Library's boss | Living roots and Glasshouse bosses | Great Pipe, Lamplighter's Rooms, everything else |
 
 **Test on any full World:** every Biome in the first two columns has its whole region on its own side of the start.
+
+## 5. Weather and the sky
+
+### The wind, always there
+
+One whole number, **−40 to +40**; positive blows to the right. The Host picks a new aim every 5 minutes and moves 1 step every 2 seconds. You see it in flags, smoke, falling spray and a small vane on the screen.
+
+| Strength | Name | Does |
+|---|---|---|
+| 0 to 9 | Calm | Nothing |
+| 10 to 24 | Breezy | Pictures, kites, seeds drift |
+| 25 to 40 | **Gale** | Outdoors and in the air, pushes you at strength ÷ 16 units a second (at most 2.5). A swing with it is longer |
+
+Never pushes indoors (a back wall behind you) or below ground. The number: step 3. The push: step 7.
+
+### The rest
+
+A day is one round of the clock, 24 minutes. Weather is the Host's, the same for all; what you see of it follows your Biome.
+
+| Weather | When | How long | Changes | Seen before it hurts | Step |
+|---|---|---|---|---|---|
+| **Spray** (rain) | 1 day in 4 | 4 to 8 min | Lampcaps grow twice as fast, better fishing, **Puddle Jack** appears | Darkening sky, first drops 30 s ahead. It does not hurt | 3 (Puddle Jack 6) |
+| **Blizzard** | Spray, seen from the Frost Yard | as the Spray | You see 14 Blocks, gale push, twice the Frost Porters | Howl and white edge, 30 s | 6 |
+| **Thunderstorm** | A Spray while the wind is 25 or more. 1 Spray in 4 raises it to 30 | as the Spray | Dark sky, lightning, Residents and pets **go indoors** (they still sell at the door) | See below | 6 |
+| **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | You see 12 Blocks, strong push, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
+| **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up (use: Game Designer); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
+
+**Lightning:** every 6 to 14 seconds, near one player outdoors, on the highest solid Spot of a column within 20. **1.2 seconds before:** a crackle, your flame leans, and a violet ring and thin line mark the Spot. It takes a quarter of full health within 1.5, never the last of it, breaks nothing and never falls in a Base. A **lamp post** takes every strike within 12: a lightning rod you can build. A falling light takes a tenth, on the same terms.
+
+## 6. Traps
+
+**The rule for every trap:** (1) its body can be seen before it is set off, with a small danger-colour part that glints even in the dark; (2) at least **0.5 s** and a sound of its own between setting off and harm; (3) never kills from full health; (4) can be picked up and built with.
+
+| On the list | Ours | Seen first by | Where | Step |
+|---|---|---|---|---|
+| Dart | **Pin organ** | Holes in the wall, a red key | Any cellar | 3 |
+| Boulder | **Hour weight** | Its chain | Deep Halls | 3 |
+| Geyser | **Steam valve** | A brass nozzle, wisps | Wheelhouse | 3 |
+| Trigger | **Trip thread**, **Spring plate** | The thread; raised brass | Anywhere | 3 |
+| Explosives | **Popper mine** | A fuse sticking out | Foundry | 3 |
+| Bouncing boulder | **Rubber drum** | Stripes, it wobbles | Heartworks | 8 |
+| Life boulder | **Paste flame**: looks like a spare flame, rolls | It does not flicker | Deep Halls | 5 |
+| Upside boulder | **Balloon weight**: falls **up** | A taut rope to the floor | Star Machine | 8 |
+| Rainbow boulder | **Paint drum**: leaves colours that hurt for 3 s | Drips | Sunk Ballroom | 5 |
+| Magma boulder | **Coal drum**: leaves a burning trail | Glow and smoke | Low Fires | 8 |
+| Dung boulder | **Glue pot**: slows, barely hurts | A sticky ring under it | Candle Works | 5 |
+| Rolling cactus | **Bramble wheel** | Thorns shiver | Wild Glasshouse | 7 |
+| Gas | **Soot bellows** | Black dust at its mouth | Under-streets | 5 |
+| TNT barrel | **Oil barrel**: a hit or a spark sets it off, 3 s | The label flame | Wheelhouse | 5 |
+| Cracked brick | **Cracked shelf**: breaks under you after 0.5 s | The crack, falling dust | Locked Library | 6 |
+| Rigged chest | **Ticking chest**: 1 s of ticking after the lid; step away | A thin red thread at the hinge. A friend can hold it shut with the Tether | Any, 1 chest in 30 | 5 |
