@@ -1,6 +1,6 @@
 # Weapons, rarity, armour and drops
 
-Written 2026-12-23 by the Game Designer for ticket #19 (map #17), after [decision 15](../decisions.md). Paper only: nothing here is built or played. All names are working names until the Writer has checked them. Numbers marked "calculated" come from a small script; the rest are first guesses to tune by playing.
+Written 2026-12-23 by the Game Designer for ticket #19 (map #17), after [decision 15](../decisions.md). Paper only: nothing here is built or played. All names are working names until the Writer has checked them. Places, weather and times of day follow [the World sheet](world.md) (#20). Numbers marked "calculated" come from a small script; the rest are first guesses to tune by playing.
 
 **The short version**
 
@@ -75,7 +75,7 @@ Four players with helpers could hide every warning. So:
 
 **4. Runaway Gear** · Striking · stage 3 · Neverback
 - **See and feel:** a toothed wheel taller than you. Push, and it rolls off, chewing whatever it meets.
-- **Trick:** jump on top and ride it, along the floor, up walls and through soft ground, which it eats.
+- **Trick:** jump on top and ride it, along the floor, up walls and through loose ground (rubble, silt, snow), which it eats.
 - **Thread or friend:** hold the thread on it and it tows you. Two can ride, one facing back and shooting.
 - **Show a friend because** you come out of the wall of their mine, riding a wheel. (It leaves built walls alone.)
 
@@ -85,7 +85,7 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** hang on a hook and you are the pendulum: each pass that hits goes higher.
 - **Show a friend because** three perfect swings clear the whole room.
 
-**6. Undertow** · Chiming · stage 5 · fished up from deep water
+**6. Undertow** · Chiming · stage 5 · fished up in the Cisterns
 - **See and feel:** a wide blade of thick green tank glass with sea water moving inside it. It swings with a slosh.
 - **Trick:** it pulls. Everything it hits is drawn towards you, and a down-hit leaves a low wave you can ride.
 - **Thread or friend:** a tethered friend is carried along behind you on the same wave.
@@ -97,7 +97,7 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** a friend who runs in on one side is shot out on the other.
 - **Show a friend because** you throw them at the enemy through a door.
 
-**8. Storm Vane** · Striking · stage 6 · only during a storm, from what the storm brings
+**8. Storm Vane** · Striking · stage 6 · only during a Gale, from what the wind brings
 - **See and feel:** a spear made from a rooster weather vane. It turns in your hand to face the wind.
 - **Trick:** throw it and it stays where it lands. Two seconds later, pale lightning finds it.
 - **Thread or friend:** it is a hook while it stands there, so you can swing from it, if you let go in time. Two vanes, and the bolt jumps between them.
@@ -135,7 +135,7 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** hit the line and everyone standing on it is thrown up.
 - **Show a friend because** six monsters tripped over your laundry.
 
-**14. Marble Run** · Chiming · stage 3 · chest underground
+**14. Marble Run** · Chiming · stage 3 · chest in the Undercroft
 - **See and feel:** one big glass marble with a swirl inside. It rolls, clicks and gathers speed.
 - **Trick:** it follows the ground and hits harder the further down it has rolled. **The tunnels you dig are the barrel of your gun.**
 - **Thread or friend:** hold your thread on it and swing it round, then let go. A friend at the bottom can bat it back up.
@@ -161,7 +161,7 @@ Four players with helpers could hide every warning. So:
 
 **18. Longest Bow** · Striking · stage 6 · Brass Contrary
 - **See and feel:** two bronze horns with nothing between them. The string is **your own thread**.
-- **Trick:** hold the thread on a hook and walk back. It stretches and groans. Let go: a huge bolt leaves from the hook, stronger with every step you took.
+- **Trick:** hold the thread on a hook or a stone wall and walk back. It stretches and groans. Let go: a huge bolt leaves from the far end, stronger with every step you took.
 - **Thread or friend:** use a friend as the other end. You both pull, and the bolt flies from the middle.
 - **Show a friend because** it takes two of you and half the street to fire it.
 
@@ -185,13 +185,13 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** a flame runs along your thread.
 - **Show a friend because** you light the cave first, and then the cave fights for you.
 
-**22. Low Note** · Ticking · stage 2 · chest underground
+**22. Low Note** · Ticking · stage 2 · chest in the Under-streets
 - **See and feel:** a tuning fork as long as your arm. Hit the ground: dust jumps, and you feel it in your feet.
 - **Trick:** the note travels **through solid ground** and strikes what stands on the other side. Hollow places answer, so it also finds caves.
 - **Thread or friend:** along a thread, the note arrives at full strength at the other end.
 - **Show a friend because** you hit something that did not know you were there.
 
-**23. Porch Light** · Ticking · stage 2 · drops at night
+**23. Porch Light** · Ticking · stage 2 · drops in the Guttering, the dark hours
 - **See and feel:** a small shaded lamp you hang anywhere. Pale paper moths come out of the dark, one after another.
 - **Trick:** the longer it burns, the more moths. Click it off, and all of them rush to the next light: the enemy you hit last.
 - **Thread or friend:** let a friend be the next light. The moths circle them and stop small thrown things.
@@ -203,7 +203,7 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** both of you can swing from it. The one who lets go last pays.
 - **Show a friend because** everybody has always wanted to drop a chandelier.
 
-**25. Shadow Show** · Striking · stage 4 · chest in a sunken theatre
+**25. Shadow Show** · Striking · stage 4 · chest in the Sunk Ballroom
 - **See and feel:** a magic lantern. It throws a shadow beast on the wall behind the enemy, and the shadow bites.
 - **Trick:** the further the wall, the bigger the beast. In a tunnel it is a dog. In a great hall it is a whale.
 - **Thread or friend:** a friend steps into the beam, and a **giant shadow of them** copies each of their swings.
@@ -217,9 +217,9 @@ Four players with helpers could hide every warning. So:
 
 **27. Weather Jar** · Striking · stage 5 · crafted from tank glass
 - **See and feel:** a big jar with a lid. Inside, very small, is a storm.
-- **Trick:** open it in any weather and you **catch that weather**. Open it later and it is here: rain slows, wind throws, snow freezes, sand blinds.
-- **Thread or friend:** wind from the jar lifts a friend and turns their swing into a flight.
-- **Show a friend because** you carried a snowstorm home from the other end of the World.
+- **Trick:** open it in any weather and you **catch that weather**. Open it later and it is here: spray slows, a gale throws, soot hides you. Catch a falling hour, and a piece of clock drops from the sky where you point.
+- **Thread or friend:** a gale from the jar lifts a friend and turns their swing into a flight.
+- **Show a friend because** you carried a gale home from the other end of the World.
 
 **28. Tall Light** · Striking · stage 6 · Tall Goodnight
 - **See and feel:** your own lamp opens and a long white beam swings slowly round you, like a lighthouse. Low humming.
@@ -247,13 +247,13 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** a friend can kick it back.
 - **Show a friend because** it is a kettle with legs and it is trying so hard.
 
-**32. Rude Box** · Ticking · stage 2 · chest in a toy shop
+**32. Rude Box** · Ticking · stage 2 · chest in a Lamplighter's Room
 - **See and feel:** a painted box you put down. When something comes near, a tune winds up, faster and faster, and out comes a fist on a spring.
 - **Trick:** it does not care who stands on it. Stand on the lid and it throws **you** up, 8 units.
 - **Thread or friend:** pull an enemy or a friend onto the lid.
 - **Show a friend because** you ask them to stand just there.
 
-**33. Button Mice** · Ticking · stage 2 · drops at night
+**33. Button Mice** · Ticking · stage 2 · drops in the Guttering, the dark hours
 - **See and feel:** three clockwork mice with buttons for wheels. They squeak, nibble and hurry.
 - **Trick:** they steal. Eight bites and they unscrew one extra material from the enemy. They also fetch what lies on the ground.
 - **Thread or friend:** they run along your thread to a friend and bring what you send: a potion, blocks, anything.
@@ -412,6 +412,21 @@ A weapon can carry **one tuning**, a small extra in one word. One in three dropp
 
 Flame's big casts come on top, because the same Light would have healed you.
 
+### Picks and ground
+
+The World sheet asks for these. First guesses, built on its rule that one swing cuts a column 2 blocks high and that digging stays slower than running (9 units a second).
+
+| Pick from stage | Loose ground: rubble, silt, snow | Sound ground: stone, timber, brass | Cuts | New ground it opens |
+|---|---|---|---|---|
+| 1 | 3 blocks a second | 1.5 | 2 high | Loose and sound |
+| 3 | 4 | 2 | 2 high | Hard: dark granite, cold iron |
+| 5 | 5 | 3 | 3 high | Deep: the ground of the Furnace Deep |
+| 7 | 6 | 4 | 3 high | Everything but a boss's shell |
+
+- **Weapons do not dig.** Only the Runaway Gear eats ground, and only loose ground.
+- **What the thread holds:** I agree with the World sheet: sound and hard blocks, hooks and lamp posts. Not loose ground.
+- A pick is also a weak weapon of its stage (half damage), so nobody is helpless while digging.
+
 ## 6. Drops
 
 These are the rules the Level Designer builds the mobs on (#29).
@@ -434,13 +449,25 @@ These are the rules the Level Designer builds the mobs on (#29).
 
 **The end of bad luck:** each miss is counted, and at twice the odds the thing is certain (calculated: about one player in seven needs this). The count belongs to your character, goes with you into other Worlds, is shown in the notebook of creatures, and starts again once you have the thing.
 
+**What a find holds** (for the quotas in the World sheet)
+
+| Find | About every | Holds |
+|---|---|---|
+| Pot | Screen | Coins, loads, Light. Never something special |
+| Chest | 3 minutes | Always useful things. 1 in 3 also has something special: 7 in 10 Ticking, 3 in 10 Chiming. Certain in every fifth chest |
+| Small biome or handmade room | 5 minutes | One fixed thing of its own, always, so friends can tell each other where to go |
+| The rare find | 15 minutes | 6 in 10 Chiming, 4 in 10 Striking |
+| Locked chest, from stage 7 | A long search | Midnight |
+
+A find gives something you do not have yet, from the stage of its layer, as long as there is one.
+
 **Own loot**
 
 1. Everybody who took part gets their own drops, visible only to them. **Taking part** means: you hit it, or within the last 10 seconds you healed, freed, pulled or passed Light to somebody who did. A Ghost counts.
 2. The Host rolls for each player separately. Nobody can take somebody else's.
 3. You may give anything away: throw it, and it is anybody's.
 4. **Blocks and ore are shared**, as they come out of the ground: whoever picks them up has them.
-5. **A special chest gives one copy to each player** who opens it, once for each character in each World.
+5. **A chest has its own contents for each player**, once for each character in each World.
 6. Mobs killed by traps or helpers while nobody moves for two minutes drop only coins, so nobody wins by leaving the game on.
 
 **A boss always gives, to each player**
@@ -468,6 +495,8 @@ For the first playable step: two friends dig, place and fight in a small World. 
 | 8 | **Rude Box** (Flock) | A trap, a joke and a way up | A placed thing that throws you. Pushing a player exists | 38 damage every 3 seconds; baton 10 |
 
 Weapons 1 to 4 and 6 are stage 1 strength, 5, 7 and 8 stage 2.
+
+The first step also has the Belfry. When Old Hush falls there, it lets you choose between two of these eight that you do not have. Its own Doorknocker is the ninth weapon to build.
 
 **How it stays right online**, the same way as today: the attacker's PC decides that it hit, the Host decides health, and each PC moves only its own player. A shot is sent once, with place, direction and time, and every PC draws the flight itself. Only helpers need their place sent again and again. Being thrown by a Rude Box is asked of the owner's PC.
 
@@ -500,7 +529,7 @@ Nothing here uses needles, silk, masks or thin silver swords. The moths are fold
 
 **For others**
 
-- **Level Designer (#29, #20):** section 6 for mobs. Soft ground the Runaway Gear may eat needs a list. A boss that cannot reach anybody for 5 seconds must have an answer, such as breaking placed blocks.
+- **Level Designer (#29):** section 6 for mobs. The World sheet's rule that bosses break placed blocks and have one attack through walls is what keeps weapons fair in a World you can dig. Please keep it.
 - **Programmer (#21):** the limits in section 1. The hardest here are helpers on dug ground, The Understudy and Wind Back on a friend.
 - **Art Director (#22):** the six frames, half-strength friends, and 40 weapons that differ by outline.
 - **Writer (#23):** class names, rarity names, "tuning", "raise", "key", "load", "helper".
