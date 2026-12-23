@@ -5,10 +5,10 @@ import { CAP, LAMP } from './lamps.mjs';
 import { grains } from './trim.mjs';
 
 // ---------------------------------------------------------------- Brass ore
-const BRASS = blend(C.bronze, C['bronze-light'], 0.35).map((v, k) => v * [1.12, 1, 0.9][k]), GLINT = light('#fff3d2'), glints = [];
+export const BRASS = blend(C.bronze, C['bronze-light'], 0.35).map((v, k) => v * [1.12, 1, 0.9][k]), GLINT = light('#fff3d2'), glints = [];
 const isVein = (x, y) => letter(x, y) === 'v';
 /** A bent scrap of brass round (0, 0), one unit large. fold: the part that is bent away from the light. */
-const SCRAPS = [
+export const SCRAPS = [
   () => { const ring = [], span = 3.9; for (let k = 0; k < 6; k++) for (const [t, q] of [[0.05, 0.74], [0.18, 1], [0.55, 1], [0.7, 0.74]]) { const a = (k + t) / 6 * span; ring.push([Math.cos(a) * q, Math.sin(a) * q]); } for (let k = 12; k >= 0; k--) { const a = k / 12 * span; ring.push([Math.cos(a) * 0.4, Math.sin(a) * 0.4]); } return { shape: ring }; }, // Part of a gear.
   () => ({ shape: [[-1.05, -0.2], [-0.72, -0.62], [-0.2, -0.5], [0.1, -0.78], [0.9, -0.42], [1.12, 0.12], [0.7, 0.08], [0.62, 0.42], [0.2, 0.34], [-0.12, 0.66], [-0.4, 0.3], [-0.86, 0.36]], fold: [[0.1, -0.78], [0.9, -0.42], [1.12, 0.12], [0.7, 0.08], [0.62, 0.42], [0.2, 0.34]], holes: [[-0.55, -0.14]] }), // A torn plate.
   () => ({ shape: [[-1.1, -0.42], [-0.2, -0.12], [0.25, -0.62], [1.1, -0.38], [1.05, 0.1], [0.34, -0.12], [-0.1, 0.44], [-1.1, 0.1]], fold: [[-0.2, -0.12], [0.25, -0.62], [0.34, -0.12], [-0.1, 0.44]] }) // A kinked strip.
@@ -165,7 +165,7 @@ export function streetLamp() {
   }
 }
 /** A lampcap: a mushroom whose cap is a pleated lamp shade. The light sits under it. */
-function lampcap(x, foot, s, lean) {
+export function lampcap(x, foot, s, lean) {
   const cx = x + lean, cy = foot - s, half = 0.44 * s, tall = 0.42 * s;
   const stem = curve([[x - 0.05 * s, foot], [x - 0.035 * s + lean * 0.3, foot - 0.45 * s], [cx - 0.045 * s, cy + 0.12 * s]], 6), other = curve([[x + 0.07 * s, foot], [x + 0.045 * s + lean * 0.3, foot - 0.45 * s], [cx + 0.045 * s, cy + 0.12 * s]], 6);
   area([[...stem, ...other.reverse()]]); lift((i, a) => { paint.put(i, blend(C.fog, C.paper, 0.4), a); shine.add(i, C.fog, 0.05 * a); });

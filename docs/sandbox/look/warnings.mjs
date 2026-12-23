@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { B, W, H, N, clamp, mix, smooth, light, hash, Sheet } from './brush.mjs';
 import { readPng, writePng, fromLinear } from '../../design-system/tools/sheet.mjs';
 import { DANGERS, FLOOR, KINDS, LEFT, WIDE, chamberAt } from './chambers.mjs';
+import { write } from './words.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url)), TALL = 270; // Pixels for each row: 4.5 Blocks.
 // Where the picture of each row begins, in Blocks from the top of its map. A Sweep is 3.3 high, so it needs more air.
@@ -21,9 +22,7 @@ function whole() {
   try {
     DANGERS.forEach((danger, n) => { const file = join(work, danger + '.png'); execFileSync(process.execPath, [fileURLToPath(import.meta.url), 'warnings-' + danger, file], { stdio: 'inherit' }); Buffer.from(readPng(file).data).copy(data, n * TALL * W * 4); });
     const plain = join(work, 'plain.png'); writePng(plain, { width: W, height: H, data });
-    // Words are the only thing that plain Node cannot draw.
-    const words = DANGERS.flatMap((d, r) => KINDS.map(([k], c) => `W ${(LEFT + c * WIDE) * B + 12} ${r * TALL + TALL - 28} '${d[0].toUpperCase() + d.slice(1)} on ${k}'`));
-    execFileSync('powershell', ['-NoProfile', '-Command', `Add-Type -AssemblyName System.Drawing; $p = New-Object System.Drawing.Bitmap '${plain}'; $g = [System.Drawing.Graphics]::FromImage($p); $g.TextRenderingHint = 'AntiAlias'; $f = New-Object System.Drawing.Font 'Segoe UI', 15, ([System.Drawing.FontStyle]::Regular), ([System.Drawing.GraphicsUnit]::Pixel); $b = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 169, 182, 188)); function W($x, $y, $t) { $g.DrawString($t, $f, $b, $x, $y) }; ${words.join('; ')}; $p.Save('${join(here, 'warnings.png')}', [System.Drawing.Imaging.ImageFormat]::Png)`], { stdio: 'inherit' });
+    write(plain, join(here, 'warnings.png'), DANGERS.flatMap((d, r) => KINDS.map(([k], c) => [(LEFT + c * WIDE) * B + 12, r * TALL + TALL - 28, `${d[0].toUpperCase() + d.slice(1)} on ${k}`])));
   } finally { rmSync(work, { recursive: true, force: true }); }
 }
 

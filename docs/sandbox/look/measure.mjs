@@ -17,6 +17,10 @@ export function measure(data, LINEAR8, way) {
     if (!(name in worst) || far > worst[name][0]) worst[name] = [far, x, y];
   }
   console.log('Furthest from the true edge, in Blocks:\n' + Object.entries(worst).sort().map(([k, v]) => `  ${k.padEnd(18)} ${v[0].toFixed(3)} at ${v[1]}, ${v[2]}`).join('\n'));
+  dangerColours(data, LINEAR8);
+}
+/** Looks for pixels in the colour of a danger. */
+export function dangerColours(data, LINEAR8) {
   // The same distance as in check-colours.mjs: under 8 is the same colour to the eye.
   const lab = ([r, g, b]) => { const q = [Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)]; return [0.2104542553 * q[0] + 0.793617785 * q[1] - 0.0040720468 * q[2], 1.9779984951 * q[0] - 2.428592205 * q[1] + 0.4505937099 * q[2], 0.0259040371 * q[0] + 0.7827717662 * q[1] - 0.808675766 * q[2]]; };
   const dangers = ['slam', 'sweep', 'toll', 'snare'].map(d => [d, lab(C['danger-' + d])]), least = dangers.map(([d]) => [d, 1e9]); let same = 0;
