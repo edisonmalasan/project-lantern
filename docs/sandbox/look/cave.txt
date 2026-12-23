@@ -10,7 +10,7 @@
 ####BBBBB.............ssssssssss
 ####bbbbB.............ssssssssss
 ####bbbb..............tttttttxss
-####bbbb....L.W...m...tttttRtxss
+####bbbb.##.L.W...m...tttttRtxss
 ################ddddd#ssssssssss
 #################ddd##ssssssssss
 ################################
