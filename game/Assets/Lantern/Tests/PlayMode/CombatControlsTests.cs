@@ -48,6 +48,86 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator APressJustBeforeTheBladeIsReadySwingsAndAMuchEarlierOneDoesNot()
+        {
+            yield return Connect();
+            var blade = guest.GetComponent<LanternBlade>();
+            float between = 1f / CombatSettings.Current.swingsPerSecond;
+
+            // Nothing is hit, so there is no hit pause to keep the press.
+            guestInput.PressAttack();
+            yield return Steps(1);
+            Assert.AreEqual(1, blade.SwingNumber);
+            yield return Steps(2);
+            guestInput.PressAttack();
+            yield return new WaitForSeconds(between + 0.2f);
+            Assert.AreEqual(1, blade.SwingNumber, "far too early");
+
+            guestInput.PressAttack();
+            yield return Steps(1);
+            Assert.AreEqual(2, blade.SwingNumber);
+            yield return Steps(Mathf.RoundToInt((between - 0.08f) / Time.fixedDeltaTime));
+            guestInput.PressAttack();
+            yield return Steps(1);
+            Assert.AreEqual(2, blade.SwingNumber, "the blade is not ready yet");
+            yield return new WaitForSeconds(0.2f);
+            Assert.AreEqual(3, blade.SwingNumber, "swung once it was");
+            yield return new WaitForSeconds(between + 0.2f);
+            Assert.AreEqual(3, blade.SwingNumber, "and only once");
+        }
+
+        [UnityTest]
+        public IEnumerator AnEarlyDashIsForgottenWhenAHealStarts()
+        {
+            yield return Connect();
+            yield return HurtGuest(damage: 1, light: 3);
+            LanternMovement movement = Movement(guest);
+            yield return DashAndPressAgainTooEarly(movement);
+
+            guestInput.HealHeld = true;
+            yield return Steps(1);
+            Assert.IsTrue(guest.ShouldStandStill);
+            yield return NoDashFollows(movement);
+        }
+
+        [UnityTest]
+        public IEnumerator AnEarlyDashIsForgottenWhenOtherCodeTakesControl()
+        {
+            yield return Connect();
+            LanternMovement movement = Movement(guest);
+            yield return DashAndPressAgainTooEarly(movement);
+
+            // As short as a knockback can be, so the press would still be fresh enough afterwards.
+            var other = new DriftRight();
+            movement.TakeControl(other);
+            yield return Steps(1);
+            Assert.AreEqual(1, other.Steps);
+            movement.ReleaseControl(other);
+            yield return NoDashFollows(movement);
+        }
+
+        /// <summary>Dashes, then presses dash again three steps before another is allowed.</summary>
+        private IEnumerator DashAndPressAgainTooEarly(LanternMovement movement)
+        {
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsTrue(movement.IsDashing);
+            yield return Steps(Mathf.RoundToInt(movement.Settings.dashCooldown / Time.fixedDeltaTime) - 4);
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsFalse(movement.IsDashing, "too early");
+        }
+
+        private static IEnumerator NoDashFollows(LanternMovement movement)
+        {
+            for (int i = 0; i < 15; i++)
+            {
+                yield return Steps(1);
+                Assert.IsFalse(movement.IsDashing, "The early press should be forgotten.");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator UpAndDownOfTheMoveControlChooseTheSwing()
         {
             yield return Connect();

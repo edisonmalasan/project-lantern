@@ -51,6 +51,9 @@ namespace Lantern
         [Tooltip("How many swings a player can make each second.")]
         [Min(0.1f)] public float swingsPerSecond = 3f;
 
+        [Tooltip("Attack buffering: a press this many seconds before the blade is ready still swings, as soon as it is. 0 turns it off, except during a hit pause.")]
+        [Min(0)] public float swingBufferSeconds = 0.15f;
+
         [Tooltip("Seconds a swing can touch things.")]
         [Min(0)] public float swingActiveSeconds = 0.1f;
 

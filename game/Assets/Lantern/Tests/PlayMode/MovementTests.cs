@@ -176,6 +176,36 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ADashPressedALittleEarlyHappensAsSoonAsItCan()
+        {
+            yield return Play();
+            int cooldown = Mathf.RoundToInt(settings.dashCooldown / Time.fixedDeltaTime);
+            int buffer = Mathf.RoundToInt(settings.dashBufferTime / Time.fixedDeltaTime);
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing);
+
+            // The next dash is allowed `cooldown` steps after the first. This press is one step too old by then.
+            yield return Steps(cooldown - buffer - 2);
+            guestInput.PressDash();
+            for (int i = 0; i < buffer + 4; i++)
+            {
+                yield return Steps(1);
+                Assert.IsFalse(guest.IsDashing, "pressed far too early");
+            }
+
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing);
+            yield return Steps(cooldown - 4);
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsFalse(guest.IsDashing, "not allowed yet");
+            yield return Steps(3);
+            Assert.IsTrue(guest.IsDashing, "dashed once it was");
+        }
+
+        [UnityTest]
         public IEnumerator WallsStopRunningAndDashing()
         {
             yield return Play();
