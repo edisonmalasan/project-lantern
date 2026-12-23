@@ -1,0 +1,168 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    public sealed class SavedBagTests
+    {
+        private const ItemKind Stone = ItemKind.Stone, Hand = ItemKind.StrayHand;
+
+        private static Bag Example()
+        {
+            var bag = new Bag();
+            bag.Put(1, new Stack(new Thing(Hand, 3, Tuning.Airy, 5, Hand, new Thing(Hand, tuning: Tuning.Long)), 2), true);
+            bag.Put(2, new Stack(Stone, 999));
+            bag.Put(Bag.Places - 1, new Stack(ItemKind.BrassOre, 300));
+            return bag;
+        }
+
+        private static void AssertSame(Bag expected, Bag actual)
+        {
+            for (int place = 0; place < Bag.Places; place++)
+                Assert.AreEqual((expected[place], expected.IsFavourite(place)), (actual[place], actual.IsFavourite(place)), $"Place {place}.");
+        }
+
+        [Test]
+        public void ASavedBagComesBackTheSame()
+        {
+            var opened = new Bag();
+            opened.Put(7, new Stack(Stone, 1));
+
+            opened.Unpack(Example().Pack());
+
+            AssertSame(Example(), opened);
+            Assert.AreNotEqual(new Bag().Version, opened.Version);
+        }
+
+        [Test]
+        public void AnEmptyBagAndAFullOneComeBackToo()
+        {
+            Bag full = new Bag(), opened = Example();
+            for (int place = 1; place < Bag.Places; place++)
+                full.Put(place, new Stack(new Thing(Hand, 8, Tuning.Generous, 255, Enumerable.Repeat(ThingTests.Chain(2), 6).ToArray()), 99), place % 2 == 0);
+
+            opened.Unpack(new Bag().Pack());
+            AssertSame(new Bag(), opened);
+            opened.Unpack(full.Pack());
+            AssertSame(full, opened);
+            opened.Put(1, new Stack(ThingTests.Chain(8), 1));
+            full.Unpack(opened.Pack());
+            AssertSame(opened, full);
+        }
+
+        [Test]
+        public void ABagSavedByTheFirstVersionStillOpens()
+        {
+            // Written down on 2026-12-24. Never make it again: it stands for the characters players already have.
+            const string saved = "QgEDAQECAAcAAwYFAgcAAQAAAAcAAQIAAAIA5wMBAAEAAAAvACwBBQACAAAA4crD7A==";
+            var opened = new Bag();
+
+            opened.Unpack(Convert.FromBase64String(saved));
+
+            AssertSame(Example(), opened);
+        }
+
+        [Test]
+        public void ADamagedBagIsRefusedAndChangesNothing()
+        {
+            byte[] good = Example().Pack();
+            for (int i = 0; i < good.Length; i++)
+            {
+                AssertRefused(good.Take(i).ToArray(), $"cut off after {i} bytes");
+                foreach (int wrong in new[] { 0x01, 0x80, 0xFF })
+                {
+                    var bad = (byte[])good.Clone();
+                    bad[i] ^= (byte)wrong;
+                    AssertRefused(bad, $"byte {i} changed by {wrong}");
+                }
+            }
+            AssertRefused(good.Concat(new byte[] { 0 }).ToArray(), "one byte too many");
+            AssertRefused(new byte[good.Length], "filled with zeros, as after a crash");
+            Assert.Throws<ArgumentNullException>(() => new Bag().Unpack(null));
+        }
+
+        // The bytes of a bag: 'B', version, how many places are used, and for each: place, favourite, count (2 bytes),
+        // then the thing: kind (2 bytes), stage, Tuning, colour, how many parts, and each part like a thing.
+        private static readonly byte[] OneStone = { (byte)'B', 1, 1, 3, 0, 7, 0, 1, 0, 1, 0, 0, 0 };
+
+        [Test]
+        public void AForgedBagWithNothingWrongIsAccepted()
+        {
+            var bag = new Bag();
+            bag.Unpack(Closed(OneStone));
+            Assert.AreEqual(new Stack(Stone, 7), bag[3]);
+        }
+
+        [TestCase(0, 'C', "not a bag")]
+        [TestCase(1, 2, "a newer format")]
+        [TestCase(1, 0, "format 0")]
+        [TestCase(2, 0, "bytes left over")]
+        [TestCase(2, 2, "a place is missing")]
+        [TestCase(3, 0, "the tools' place")]
+        [TestCase(3, 48, "a place outside")]
+        [TestCase(4, 2, "a mark from a newer game")]
+        [TestCase(5, 0, "a stack of none")]
+        [TestCase(6, 4, "a stack too large")]
+        [TestCase(7, 0, "no kind")]
+        [TestCase(7, 8, "the next kind")]
+        [TestCase(8, 200, "a far kind")]
+        [TestCase(9, 0, "stage 0")]
+        [TestCase(9, 9, "stage 9")]
+        [TestCase(10, 18, "the next Tuning")]
+        [TestCase(12, 1, "a part is missing")]
+        [TestCase(12, 7, "too many parts")]
+        public void AnUndamagedBagThatCannotBeIsRefused(int at, int number, string what)
+        {
+            byte[] wrong = (byte[])OneStone.Clone();
+            wrong[at] = (byte)number;
+            AssertRefused(Closed(wrong), what);
+        }
+
+        [Test]
+        public void ABagWithTheSamePlaceTwiceIsRefused()
+        {
+            byte[] twice = OneStone.Concat(OneStone.Skip(3)).ToArray();
+            twice[2] = 2;
+            AssertRefused(Closed(twice), "one stack would hide the other");
+            twice[OneStone.Length] = 4;
+            Assert.DoesNotThrow(() => new Bag().Unpack(Closed(twice)));
+        }
+
+        [Test]
+        public void ManyThingsJoinedIntoEachOtherAreRefusedNotFollowedForEver()
+        {
+            var deep = new List<byte>(OneStone.Take(7));
+            for (int i = 0; i < 100_000; i++)
+                deep.AddRange(new byte[] { 7, 0, 1, 0, 0, 1 });
+            AssertRefused(Closed(deep.ToArray()), "a crash of the stack cannot be caught");
+        }
+
+        [Test]
+        public void AChunkOfAWorldIsNotABag()
+        {
+            AssertRefused(new World(40, 40).Pack(new Chunk(0, 0)), "a Chunk");
+        }
+
+        /// <summary>With a right check number, as another game could make it.</summary>
+        private static byte[] Closed(byte[] open)
+        {
+            uint check = 2166136261;
+            foreach (byte one in open)
+                check = unchecked((check ^ one) * 16777619);
+            return open.Concat(BitConverter.GetBytes(check)).ToArray();
+        }
+
+        private static void AssertRefused(byte[] packed, string what)
+        {
+            Bag bag = Example();
+            int before = bag.Version;
+            Assert.Throws<InvalidDataException>(() => bag.Unpack(packed), what);
+            AssertSame(Example(), bag);
+            Assert.AreEqual(before, bag.Version, what);
+        }
+    }
+}
