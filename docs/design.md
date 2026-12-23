@@ -86,7 +86,7 @@ Exact rules and numbers belong to the Game Designer (#19).
 
 | Area | Decision |
 |---|---|
-| Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. 40 are designed and the first eight chosen in [the weapons sheet](sandbox/weapons-and-rarity.md) |
+| Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. 58 are designed: [the first forty](sandbox/weapons-and-rarity.md), eight of them chosen for the first step, and [the bosses' eighteen](sandbox/bosses-and-their-weapons.md) |
 | Classes (4.1) | Close, far, Light and helpers. Your gear makes your Class, so you can change it at any time. Light weapons spend the same Light that heals |
 | Rarity (4.9) | Every item has one, shown by colour **and** mark, with its own sound when it drops. Never a danger's colour |
 | Modifiers (4.3) | An item can carry a small random change. A Resident can change it for coins, with the odds shown |
@@ -95,7 +95,7 @@ Exact rules and numbers belong to the Game Designer (#19).
 | Growing (4.5) | Hidden spare flames give health for good, and spare wicks give room for Light |
 | Healing | Hitting Mobs and bosses fills Light. Healing spends it. Potions help |
 | Mobs | Each has a warning, an answer in our movement, and drops whose odds the notebook shows |
-| Bosses (4.6) | Our [six bosses](plan-bosses.md) are the spine, and more join them. Each has a place, a way to wake it and its own finds. A first win always gives what the next step needs. A Boss Part adds an extra reward. Beaten bosses can be fought again |
+| Bosses (4.6) | [Seven main bosses and four optional ones](sandbox/bosses-and-their-weapons.md), each a different kind of fight. Each has a place, a way to wake it and its own finds. A first win always gives what the next step needs. A Boss Part adds an extra reward. Beaten bosses can be fought again |
 | Difficulty (4.8) | Chosen for each World: a free one for builders with item research, a gentle one, the normal one and two harder ones. Harder bosses change rules, not only numbers |
 
 **Bosses against digging:** their places have frames that cannot be dug, placed walls break when an attack touches them, one clearly warned attack passes through Blocks, and leaving resets the fight.
@@ -141,7 +141,7 @@ This is years of work, not months. The [art estimate](proposal-terraria/art-dire
 - Lamp Streets, Silt Streets, Wheelhouse and Cisterns, with lit Blocks, day and dark.
 - Free digging and building, comfort included. Three Residents with rooms.
 - All four Classes, with a few very different weapons each, Rarity, Armour and Accessories.
-- Three bosses: Old Hush, Neverback and The Little Minute. One World Event.
+- Four bosses: To Let (the house that stands up on the first evening), Old Hush, Neverback and The Little Minute. One World Event.
 - Characters and Worlds saved separately.
 
 Everything else joins a World that already works. The order is the roadmap's job (#25).
@@ -178,7 +178,7 @@ Everything else joins a World that already works. The order is the roadmap's job
 | Now | Decisions |
 |---|---|
 | **Live on** | **4** harder bosses, now also in the difficulty modes. **5** Seasonal versions of bosses. **8** a Tether move for each weapon, now for every kind. **9** the story, except that the clock's hand now creeps and is dragged back. **10** who draws, and the style. **12** Unity runs again |
-| **Change** | **1** the six bosses are the spine, and more join. **2** a first win still always gives what the next step needs, but tools and weapons may now open the way. **3** bosses still change every World the same way, but may bring dangers as well as routes; they never destroy what players built. **6** the six Districts become Biomes, beside new ones |
+| **Change** | **1** the six bosses are now seven main and four optional ones. **2** a first win still always gives what the next step needs, but tools and weapons may now open the way. **3** bosses still change every World the same way, but may bring dangers as well as routes; they never destroy what players built. **6** the six Districts become Biomes, beside new ones |
 | **Settled** | **11** hook climbing is allowed: height is no lock when players can dig and build |
 | **Go** | **7** Outfits with a rule and no armour points: Armour has the points and set bonuses now, and an Outfit is only a look. **13** the small handmade first area: the first World that can be dug takes its place |
 
