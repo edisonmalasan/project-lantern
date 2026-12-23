@@ -15,7 +15,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
 | 4 | QA read the final commit, 0 serious bugs | **Open** | QA read the whole game at `2f571da`: 0 serious bugs. The Lead Programmer did the same at `4c7bb38` and `4e70027`. QA reads the difference again on the final commit |
 | 5 | Art Director passed every picture, danger colours checked | **Open** | Colours: pass for everything there is at `2f571da`. Pictures: all pass except the fall in `game-moves`, which is fixed together with the sparks and thread. The room, sparks, thread and new fall are merged, and wait for the Art Director. See below |
-| 6 | Every changed rule has a test | **Open** | 60 of 72 rules covered, 11 partly, 1 without a test, which is only about pictures |
+| 6 | Every changed rule has a test | **Open** | 64 of 74 rules covered, 10 partly, none without a test. Partly counts if this sheet says what is left and `next-build.md` has a hand check or a run for it (Producer) |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
 | 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer agrees to the sheet for `4e70027`, with three changes that are now in. It needs their yes again if more is merged |
 
@@ -58,7 +58,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 3 | One swing hurts the Bell or the Clapper | `3d432ac` | Gameplay Programmer | Producer: pass. Game Designer: pass (`6eb11c6`) | `BellSwingTests`, `BellArenaTests`, `BellFightTests`, `BellSoloTests` |
 | 4 | Camera shake with an off switch | `3d432ac`, `97e7112` | Gameplay Programmer, Lead Programmer | Producer: pass | `BellShakeTests`, `CameraTests`, `GameOptionsTests` |
 | | Jolt of the Bell when hit | `1735932` | Artist | As the Bell above | `BellArenaTests` |
-| | Sparks, dust and thread | `88f5e96`, `b26bc4c` | Artist | Producer: pass on the code. Assistant Producer: one test returned, see below. Lead Programmer and Art Director: **open** | `SparksTests` |
+| | Sparks, dust and thread | `88f5e96`, `b26bc4c` | Artist | Producer: pass on the code. Assistant Producer: pass on the tests, except one returned, see below. Lead Programmer and Art Director: **open** | `SparksTests` |
 | 5 | Health display, boss bar, prompts | `a5d2100`, `7b6795d`, `7896fc2` | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`: pass. Producer: pass | `HudTests`, `PromptTests`, `CombatViewTests` |
 | | Their 13 pictures | `d8c37a8` | Artist | Art Director: pass. UI/UX: pass on places and text at `4c7bb38` | `HudTests` checks places, not pictures |
 | | Beads of Light in groups that each pay for a heal | `fc39eca` | UI/UX | Producer: pass | `HudTests` |
@@ -88,7 +88,12 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 **Tests of the room, sparks and thread:** read by the Assistant Producer.
 
 - `BellRoomShapeTests`: pass. The sizes of the pictures and boxes were worked out by hand and fit.
-- `SparksTests`: **returned with one fault, in the test and not in the game.** `TheDrawnThreadReachesFromOneEndToTheOtherAndGoesWithTheLine` never sets the width of its line. Unity then makes it 1 unit wide, so the picture measures about 6.7 by 5.0 units or more, and the test allows 6.4 by 4.4. It would fail on its first run. Setting the line to the game's own width corrects it.
+- `SparksTests`: pass. It was returned once, because the thread's line had no width of its own. Corrected in `5a5bf03`.
+
+**Last tests:** `5a5bf03`, by the Producer. Assistant Producer:
+
+- **Pass:** the sparks of a hit, the sparks of a clink, the falling coat, the thread's width, and the comments in `LossLine.cs`.
+- **Returned with one fault:** `ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot`. Its landing and running parts are right. Its dash part would still pass if a dash raised no dust, because the lines of light behind a dash are counted too.
 
 ## What is new between the two PCs
 
@@ -139,6 +144,8 @@ QA's list. Reading cannot show any of this:
 - **The zip:** starting it on a PC without Unity, a real Host and Guest on one home network with only `PLAY-ME.txt` to help, playing again within 3 seconds after a loss, and when Invite shows.
 
 ## Every changed rule since `226fa4a`, and its test
+
+Eight of the ten rules marked **Partly** have a hand check in `next-build.md`. The other two: when Invite shows needs a Steam build, and the time limit for a late shake can only be read in the code. What the player sees of that one has a test.
 
 All tests are **written, not run**, except the last one.
 
@@ -220,9 +227,11 @@ All tests are **written, not run**, except the last one.
 | The thread joins at the flame | **Partly:** `TetherTests` checks the start on a hook, not the end on a friend |
 | Everything solid in the room is covered by a picture, behind the players | `BellRoomShapeTests.EverySolidBoxOfTheBellsRoomIsCoveredByAPictureAndItsPlainShapeIsHidden` |
 | The city fills the view at both ends of the room and moves with the camera | `BellRoomShapeTests.TheCityBehindFillsTheViewAtBothEndsOfTheRoomAndFollowsTheCamera` |
-| Sparks show where a blade lands, and a dash leaves lines behind it | **Partly:** `SparksTests` checks the pictures by themselves, not that a hit or a dash makes them |
-| The drawn thread reaches from end to end and goes with the line | **Partly:** `SparksTests`, but this test must be corrected first, see above |
+| Sparks show where a blade lands, on the attacker's screen only, and grey ones where it bounces off | `SpiritFigureTests.AHitThatCountsMakesSparksWhereItLandedOnTheAttackersScreenOnly`, `GameSoundTests.AClinkIsHeardOnceByWhoeverSwung`, `SparksTests` |
+| A dash raises dust and leaves lines of light behind it | **Partly:** `SpiritFigureTests.ALandingAndADashRaiseDust...` sees that a dash shows something, not which of the two |
+| The drawn thread reaches from end to end and goes with the line | `SparksTests.TheDrawnThreadReachesFromOneEndToTheOtherAndGoesWithTheLine` |
 | The chosen hook or friend gets a turning ring | **Partly:** `TetherTests` and `FriendTetherTests` check which one is chosen, not the ring |
-| A landing and a dash raise dust, and a falling coat never lifts past the body | **None.** Pictures only. `check-csharp.mjs` shows that the game moves the coat as the drawing does |
+| A landing raises dust on both screens, and running does not | `SpiritFigureTests.ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot` |
+| A falling coat never lifts past the body | `SpiritFigureTests.AFallingCoatNeverLiftsPastTheBody` |
 | **The zip** | |
 | `PLAY-ME.txt` uses the same controls list as the menu | `tools/check.py`, the `playme` check. This one has run: 13 controls |

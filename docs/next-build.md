@@ -99,6 +99,7 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 |---|---|
 | Run, jump, swing, heal | You always know where you are, and the character looks right, also while falling |
 | Look at the new room, the sparks and the thread | Players, attacks and hooks stand out from the city behind. You can see what is solid |
+| Dash, swing and run back the other way, go near a hook, get hit once | The dash leaves dust and lines of light. The character turns round at once. The hook you would grab has a turning ring. When hit, the whole character flashes white |
 | Press jump and dash together, ten times | You get both every time. Neither press is lost |
 | Let a Slam land near you | The shake feels like **weight**. If it feels like the camera **zooms**, say so: the view closes in slightly while it shakes |
 | Watch the Slam fall. It lasts only 0.15 seconds | You can see clearly that it falls, and where |
@@ -110,7 +111,7 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 | Listen, then change the Music and Effects levels | No sound is missing, too loud or annoying. Each level changes only what it names. When you beat the Bell, you hear the win once |
 | Watch a Toll, the attack with growing rings. It comes only before the Clapper breaks | The picture stays smooth. If it stutters, say so. Win+G can show the frame rate (FPS) |
 
-There is no **Invite** button in this zip, on purpose: Steam play is left out of it.
+There is no **Invite** button in this zip, on purpose: Steam play is left out of it. When it shows, also with Steam closed, is checked later with a Steam build.
 
 **The menu in odd windows (5 minutes).** Close the game. In the unzipped folder, click the address bar, type `powershell`, press Enter, and paste one line at a time. Close the game before the next line.
 
@@ -135,6 +136,7 @@ Press **Play** in one and start the fight: jump and swing up at the Clapper. Whi
 - Both windows show the same boss health and the same attack.
 - The player who pressed **Play** is gold and the one who joined is green, in both windows. In each window an arrow marks your own.
 - Run, swing and heal in one window. The other shows the same.
+- Stand near the other player and hold the Tether on them. A ring shows round them first, and the thread goes from flame to flame.
 - Let one player fall. The Ghost is clear, and standing next to it brings them back.
 - Let both fall. The fight starts again in both windows.
 
