@@ -14,6 +14,14 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 
 Before starting: push everything to GitHub, close the Unity Editor and close Steam. Use a fresh clone if the PC's memory was faulty. Work in PowerShell from the repo root.
 
+**The check without Unity.** `PATH` is the `game/Library` folder of another copy of the project that Unity has already opened:
+
+```powershell
+python tools/check.py --library PATH
+```
+
+It must end with `All 7 checks passed`.
+
 **Small groups.** Paste this once:
 
 ```powershell
@@ -27,7 +35,7 @@ Then run one line at a time. It stops at the first problem. Fix that before the 
 ```powershell
 Test-Group GameOptionsTests CameraTests MenuTests SteamSessionTests
 Test-Group MovementTests CombatControlsTests HurtAndHealTests BladeTests
-Test-Group BellArenaTests BellClapperTests BellFightTests BellSoloTests
+Test-Group BellSwingTests BellArenaTests BellClapperTests BellFightTests BellSoloTests
 Test-Group BellSnareTests BellLossTests BellShakeTests
 Test-Group SpiritFigureTests SpiritLookTests GhostTests ReviveTests RestartTests
 Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
@@ -42,7 +50,7 @@ Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
 | 5 | Drawn characters and the Ghost on both screens, starting again |
 | 6 | The thread starts at the flame, healing and hits while swinging, passing Light |
 
-This holds every "run first" list the roles sent, without repeats, plus `BellClapperTests`, because the code it checks changed. Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
+This holds every "run first" list the roles sent, without repeats, plus `BellClapperTests` and the new `BellSwingTests`. Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
 
 **One full run.** About 25 minutes, or longer in a fresh clone. This gives it 60 minutes, because plain `python tools/unity.py` stops at 30:
 
@@ -81,7 +89,7 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 & ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 1024 -screen-height 768
 ```
 
-Open **Controls** and **Settings**. Check that no words are cut off at the sides. The Controls page is the likeliest to fail in this narrow shape.
+Open **Controls** and **Settings**. Check that no words are cut off at the sides. The Controls page was too wide for this shape before; that is fixed but not tried.
 
 **With a second window (5 minutes).** Paste this twice to open two games:
 
