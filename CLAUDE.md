@@ -118,6 +118,14 @@ Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host 
 
 Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that connects over the local network.
 
+### Check without Unity
+
+```powershell
+python tools/check.py --library PATH   # PATH: a game/Library folder Unity made; leave it out if this copy has one
+```
+
+It compiles all code and checks `.meta` files, references, `Resources.Load` paths, LFS files, file sizes and the zip's texts. It never starts Unity, so it cannot show that the game works. `python tools/check_test.py --library PATH` proves that each check can fail; run it after changing `check.py`.
+
 ### Make a playtest build
 
 Close the Editor, then from the repo root:
