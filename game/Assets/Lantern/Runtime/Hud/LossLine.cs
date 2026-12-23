@@ -13,17 +13,17 @@ namespace Lantern
         // Seconds over the restarted room.
         private const float StaySeconds = 4f;
         private const float AppearSeconds = 0.25f, GoSeconds = 0.4f;
-        // On a screen 1080 high.
+        // On a screen of 1920 by 1080, like everything in HudParts.
         private const float Top = 124f, LineHeight = 44f, WordSize = 34f, ShadowOffset = 2f;
         // In front of GhostView's black, which is at -100. Lower is nearer.
         private const int Depth = -200;
 
         private readonly GUIContent words = new();
         private GUIStyle style;
-        private float from, until;
+        private float from, restartsAt, until;
         private int lines;
-        // The boss's and its Clapper's health in the last frame, to notice a hit.
-        private int health;
+        // The boss's and its Clapper's health in the last frame, to notice a hit, and what the boss began with.
+        private int health, fullHealth;
 
         /// <summary>The words on the screen, or nothing.</summary>
         public string Says => enabled && !PauseMenu.IsCovering ? words.text : "";
@@ -48,8 +48,9 @@ namespace Lantern
             words.text = text;
             lines = text.IndexOf('\n') >= 0 ? 2 : 1;
             from = Now;
-            until = Now + FallSettings.Current.fadeOutSeconds + FallSettings.Current.blackSeconds + StaySeconds;
-            health = int.MaxValue;
+            restartsAt = Now + FallSettings.Current.fadeOutSeconds + FallSettings.Current.blackSeconds;
+            until = restartsAt + StaySeconds;
+            fullHealth = -1;
             enabled = true;
         }
 
@@ -59,11 +60,16 @@ namespace Lantern
             if (!enabled)
                 return;
 
-            // The restart puts health back up. Only a hit takes it down.
-            int now = bell != null && bell.IsSpawned ? bell.Health + bell.Clapper.Health : health;
-            if (now < health && health != int.MaxValue)
-                until = Mathf.Min(until, Now + GoSeconds);
-            health = now;
+            if (bell != null && bell.IsSpawned)
+            {
+                int now = bell.Health + bell.Clapper.Health;
+                // A late hit of the lost attempt does not count. Nor does a restart with less health, because a
+                // friend has left: then what the boss began with has changed too.
+                if (Now >= restartsAt && bell.FullHealth == fullHealth && now < health)
+                    until = Mathf.Min(until, Now + GoSeconds);
+                health = now;
+                fullHealth = bell.FullHealth;
+            }
             if (Now >= until)
                 enabled = false;
         }
@@ -74,16 +80,23 @@ namespace Lantern
             if (PauseMenu.IsCovering || Event.current.type != EventType.Repaint)
                 return;
 
-            float scale = Screen.height / 1080f;
+            float scale = HudParts.ScaleIn(Screen.width, Screen.height);
             style ??= new GUIStyle { font = HudParts.Font, alignment = TextAnchor.MiddleCenter };
             // Written at its true size instead of being stretched, so that it is sharp on every screen.
             style.fontSize = Mathf.RoundToInt(WordSize * scale);
 
             float strength = Mathf.Clamp01(Mathf.Min((Now - from) / AppearSeconds, (until - Now) / GoSeconds));
-            var place = new Rect(0f, Top * scale, Screen.width, lines * LineHeight * scale);
+            Rect place = PlaceIn(Screen.width, Screen.height, lines);
             float offset = Mathf.Max(1f, ShadowOffset * scale);
             Write(new Rect(place.x + offset, place.y + offset, place.width, place.height), Color.black, strength);
             Write(place, HudParts.Paper, strength);
+        }
+
+        /// <summary>Where the words go in a window of this size, measured from its top left corner.</summary>
+        internal static Rect PlaceIn(float width, float height, int lines)
+        {
+            float scale = HudParts.ScaleIn(width, height);
+            return new Rect(0f, Top * scale, width, lines * LineHeight * scale);
         }
 
         private void Write(Rect place, Color colour, float strength)

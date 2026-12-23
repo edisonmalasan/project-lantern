@@ -5,12 +5,16 @@ namespace Lantern
 {
     /// <summary>
     /// Makes the parts of everything drawn over the game. Sizes are for a screen of 1920 by 1080 and grow and
-    /// shrink with the height of the window, as in the menus.
+    /// shrink with the window so that all of that always fits, as in the menus. A window of another shape shows more
+    /// around it, never less.
     /// </summary>
     internal static class HudParts
     {
         // Under the menus, which are at 10.
         private const int Order = 5;
+
+        /// <summary>The screen that every size and place is written for.</summary>
+        private static readonly Vector2 MadeFor = new(1920f, 1080f);
 
         // From docs/design-system/tokens.json. None of them is a danger's colour.
         public static readonly Color Paper = new Color32(0xef, 0xe8, 0xd8, 0xff);
@@ -41,10 +45,14 @@ namespace Lantern
             canvas.sortingOrder = Order;
             var scaler = layer.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 1;
+            scaler.referenceResolution = MadeFor;
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             return canvas;
         }
+
+        /// <summary>How much larger than written a layer is shown in a window of this size, for OnGUI to match.</summary>
+        public static float ScaleIn(float width, float height) =>
+            Mathf.Min(width / MadeFor.x, height / MadeFor.y);
 
         /// <summary>
         /// An empty part. corner is the point of its parent it is measured from, and also its own point that is

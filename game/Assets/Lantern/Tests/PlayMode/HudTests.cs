@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.TestTools.Constraints;
+using UnityEngine.UI;
 using Is = UnityEngine.TestTools.Constraints.Is;
 
 namespace Lantern.Tests
@@ -71,6 +72,38 @@ namespace Lantern.Tests
             Assert.AreEqual(UiText.BellSilenced, bar.Hint);
         }
 
+        // Written, not run. It works out the places itself, so it needs no window of that size.
+        [UnityTest]
+        public IEnumerator TheBossBarAndTheDisplaysFitBesideEachOtherInAWindowOfAnyShape()
+        {
+            yield return Connect();
+            Hud(host).Refresh();
+            var scaler = Hud(host).Layer.GetComponent<CanvasScaler>();
+
+            foreach (Vector2 window in new[]
+                     {
+                         new Vector2(1024f, 768f), new Vector2(1280f, 1024f), new Vector2(1280f, 800f),
+                         new Vector2(1280f, 720f), new Vector2(2560f, 1080f)
+                     })
+            {
+                float scale = ScaleOf(scaler, window);
+                var screen = new Rect(Vector2.zero, window / scale);
+                Rect bar = Area(scaler, "Boss bar", screen), hint = Area(scaler, "Hint", screen),
+                    own = Area(scaler, "Own display", screen), friend = Area(scaler, "Friend's display", screen);
+
+                foreach (Rect part in new[] { bar, hint, own, friend })
+                    Assert.IsTrue(part.xMin >= 0f && part.yMin >= 0f && part.xMax <= screen.width
+                        && part.yMax <= screen.height, $"{part} is on the screen at {window}.");
+                Assert.IsFalse(own.Overlaps(friend), $"The displays at {window}.");
+                foreach (Rect top in new[] { bar, hint })
+                    Assert.IsFalse(top.Overlaps(own) || top.Overlaps(friend), $"{top} at {window}.");
+
+                float barEnds = (screen.height - bar.yMin) * scale;
+                Assert.GreaterOrEqual(LossLine.PlaceIn(window.x, window.y, lines: 2).yMin, barEnds,
+                    $"The words after a loss are under the bar at {window}.");
+            }
+        }
+
         [UnityTest]
         public IEnumerator NothingIsDrawnWhilePausedOrAfterLeaving()
         {
@@ -106,6 +139,43 @@ namespace Lantern.Tests
             hud.Refresh();
 
             Assert.That(() => hud.Refresh(), Is.Not.AllocatingGCMemory());
+        }
+
+        /// <summary>How much the layer is enlarged in a window of this size, as CanvasScaler works it out.</summary>
+        private static float ScaleOf(CanvasScaler scaler, Vector2 window)
+        {
+            Vector2 share = window / scaler.referenceResolution;
+            return scaler.screenMatchMode switch
+            {
+                CanvasScaler.ScreenMatchMode.Expand => Mathf.Min(share.x, share.y),
+                CanvasScaler.ScreenMatchMode.Shrink => Mathf.Max(share.x, share.y),
+                _ => Mathf.Pow(2f, Mathf.Lerp(Mathf.Log(share.x, 2f), Mathf.Log(share.y, 2f), scaler.matchWidthOrHeight))
+            };
+        }
+
+        /// <summary>Everything of this part of the layer, on a screen of that many units.</summary>
+        private static Rect Area(CanvasScaler layer, string name, Rect screen)
+        {
+            Transform part = layer.transform.Find(name);
+            Assert.IsNotNull(part, name);
+            return Area((RectTransform)part, screen, 1f);
+        }
+
+        private static Rect Area(RectTransform part, Rect parent, float scale)
+        {
+            Assert.AreEqual(part.anchorMin, part.anchorMax, $"{part.name} does not stretch.");
+            Vector2 at = parent.min + parent.size * part.anchorMin + part.anchoredPosition * scale;
+            scale *= part.localScale.x;
+            Vector2 size = part.sizeDelta * scale;
+            var own = new Rect(at - size * part.pivot, size);
+            Rect all = own;
+            foreach (RectTransform child in part)
+            {
+                Rect inside = Area(child, own, scale);
+                all = Rect.MinMaxRect(Mathf.Min(all.xMin, inside.xMin), Mathf.Min(all.yMin, inside.yMin),
+                    Mathf.Max(all.xMax, inside.xMax), Mathf.Max(all.yMax, inside.yMax));
+            }
+            return all;
         }
 
         private static CombatHud Hud(LanternVitals own) => own.GetComponent<CombatHud>();

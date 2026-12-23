@@ -31,6 +31,9 @@ namespace Lantern
         /// <summary>Whether anything is on the screen at this moment.</summary>
         internal bool IsDrawn => layer != null && layer.isActiveAndEnabled;
 
+        /// <summary>The layer all of it is on.</summary>
+        internal Canvas Layer => layer;
+
         /// <summary>The displays in use, this PC's own player first.</summary>
         internal IEnumerable<PlayerDisplay> Displays => displays.Where(display => display.IsShown);
 

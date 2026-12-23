@@ -57,6 +57,7 @@ namespace Lantern.Tests
             const string words = "The Bell was 9 hits from falling.\nReed freed Wick twice.";
             yield return HostGuestRig.WaitUntil(
                 () => Line(host).Says == words && Line(guest).Says == words, "both to read it");
+            Assert.IsTrue(bell.Clapper.TakeHit(1, null), "A late hit of the lost attempt.");
 
             yield return HostGuestRig.WaitUntil(
                 () => bellOnGuest.Health == 80 && bellOnGuest.Phase == BellPhase.Fighting
@@ -67,6 +68,43 @@ namespace Lantern.Tests
             Assert.IsTrue(bell.Clapper.TakeHit(1, guestOnHost.GetComponent<LanternBlade>()));
             yield return HostGuestRig.WaitUntil(
                 () => Line(host).Says == "" && Line(guest).Says == "", "the words to make way", 1.5f);
+        }
+
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator ARestartWithLessHealthBecauseAFriendLeftIsNoHit()
+        {
+            FallSettings real = FallSettings.Current;
+            FallSettings slow = Object.Instantiate(real);
+            // Time for the Guest to be gone before the fight starts again.
+            slow.fadeOutSeconds = 2f;
+            FallSettings.Current = slow;
+            try
+            {
+                settings.restSeconds = 100f;
+                yield return EnterArena();
+                yield return StartFight();
+                yield return null;
+                FightDirector.For(rig.Host).Tally.AddLight(3);
+                Assert.IsTrue(host.Hurt(99));
+                Assert.IsTrue(guestOnHost.Hurt(99));
+                yield return HostGuestRig.WaitUntil(
+                    () => Line(host).Says == "You shared 3 Light.", "the words", 1f);
+
+                rig.Guest.ClientManager.StopConnection();
+                yield return HostGuestRig.WaitUntil(
+                    () => bell.Health == 60 && bell.FullHealth == 60 && !host.IsFallen, "the restart alone", 4f);
+                yield return new WaitForSeconds(1f);
+                Assert.AreEqual("You shared 3 Light.", Line(host).Says, "Less health, but nobody hit it.");
+
+                Assert.IsTrue(bell.Clapper.TakeHit(1, host.GetComponent<LanternBlade>()));
+                yield return HostGuestRig.WaitUntil(() => Line(host).Says == "", "the words to make way", 1f);
+            }
+            finally
+            {
+                FallSettings.Current = real;
+                Object.Destroy(slow);
+            }
         }
 
         [UnityTest]
