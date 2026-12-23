@@ -30,6 +30,7 @@ namespace Lantern.Tests
             settings.slamDamage = 0;
             settings.slamStuckSeconds = 20f;
             settings.weakPointOpensSeconds = 20f;
+            settings.weakPointOpensByItselfForTwo = true;
             yield return EnterArena(badConnection: true);
             int defeatsOnHost = 0, defeatsOnGuest = 0;
             bell.Defeated += () => defeatsOnHost++;

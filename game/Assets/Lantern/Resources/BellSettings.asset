@@ -16,6 +16,7 @@ MonoBehaviour:
   pairHealth: 80
   soloClapperHealth: 15
   pairClapperHealth: 20
+  defeatResetSeconds: 8
   firstAttackSeconds: 1.5
   restSeconds: 1
   announceSeconds: 0.25
@@ -47,10 +48,17 @@ MonoBehaviour:
   ringGapDegrees: 45
   ringGapRange: {x: -150, y: -30}
   tollDamage: 1
+  snareWarningSeconds: 1
+  snareHoldSeconds: 4
+  snareDamage: 2
+  snareHits: 3
+  snareCooldownSeconds: 20
+  firstSnareSeconds: 10
   clapperBreakSeconds: 1
   shellArmouredAfterClapper: 1
   weakPointOpensSeconds: 1
-  weakPointOpensByItselfForTwo: 1
+  weakPointOpensByItselfForTwo: 0
+  weakPointHeldSeconds: 2
   openDamageMultiplier: 1
   heldDamageMultiplier: 2
   hostGraceSeconds: 0.25

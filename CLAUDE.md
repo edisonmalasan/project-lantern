@@ -40,6 +40,7 @@ Attack with left mouse or J (west button); hold up or down on Move for an up or 
 - Tune numbers in `Assets/Lantern/Resources/CombatSettings.asset`.
 - Anything the blade can hurt has a `Damageable` and a collider; only the Host changes its health. An attack that hurts players comes from an `AttackSource`.
 - `TakeControl` tells the code it replaces through `IMovementControl.Cancelled`. A knockback takes control, so a swing or pull must let go there.
+
 ### Tether
 
 Hold right mouse or L (controller: left trigger or left shoulder) to attach to a glowing hook and swing; left and right pump the swing. Aim with the mouse or right stick, otherwise the movement direction, otherwise up and forward. The hook that would be chosen glows. Let go to fly on with the speed; jump leaves with a hop, dash leaves with a dash.
@@ -49,7 +50,10 @@ A friend is a target too. Hold to swing from them; tap (let go within 0.18 s) to
 - Tune numbers in `Assets/Lantern/Settings/Tether.asset`.
 - `LanternTether` (on the Lantern Spirit) swings on the owner's PC and tells the Host only what it is attached to.
 - The Tether between players is in `LanternTether.Friend.cs` (messages and the Host's rules), `FriendTarget` (added to every Lantern Spirit as it starts) and `FriendPull`. The rules are in `docs/tether-between-players.md`. Each PC moves only its own player, the Host decides which Tethers exist, and the friend's PC has the last word on being pulled.
-- On the Host, `EndTethers()` ends every Tether to and from a player, for a restart. `CanBeHeld` and `CanBePulled` say who may be; a fallen player may not.
+- On the Host, `EndTethers()` ends every Tether to and from a player, for a restart. `CanBeHeld` and `CanBePulled` say who may be; a Ghost may.
+- Hold heal while tethered to a standing friend to pass them Light; it does not heal you. Numbers are in `Tether.asset`.
+- A Ghost can be held (no swing; the revive then takes `tetheredReviveSeconds` in `FallSettings`) or tapped to pull it closer.
+- A boss reads a friend's pull through `LanternTether.PulledByFriend`, stops jump and dash from refusing it with `HeldFast`, and asks who holds whom with `HostHolds`.
 - Its tests are `FriendTetherTests` and the two-minute `FriendTetherRandomTests`; set `LANTERN_TETHER_SEEDS=1,2,3` before a run to try other seeds.
 - It lets go by itself when pushed (`AddVelocity`), when other code calls `TakeControl` or `Teleport`, when the target goes, and while the pause menu is open. It will not attach while other code is in control. A knockback, a down-hit bounce, falling and healing all end it, and a fallen or healing player cannot attach; the blade works while swinging. A friend's pull cancels the pulled player's heal and holds Heal back until it is over.
 - To attach to a new kind of target, add a `TetherTarget` to it. Targets may move. One that is part of a networked object is told apart by that object and its `number`; a fixed hook in a room by its `number` alone, so no two may share one. Override `CanTether` to refuse for a while.
@@ -66,6 +70,22 @@ A fallen player with a friend standing is a Ghost: Move floats it, attack shoves
 - A Ghost stays inside the room's `RoomBounds`. `FallReturn` leaves a Ghost alone.
 - To push a Ghost, call `AddVelocity` on its owner's PC. It takes control back from anything that calls `TakeControl`.
 
+### The boss
+
+The game room is the arena of the boss, the Bell. It hangs still until somebody hits the Clapper under it: jump and swing up. When everyone falls the fight starts again by itself, and a beaten Bell hangs again after 8 seconds.
+
+- With two players standing, a diamond can mark one, who is then snared (held fast for 4 seconds, then hurt). The friend frees them by tapping the Tether on them or hitting the Snare 3 times.
+- Once the Clapper is broken, hold the Tether on the glowing point while the Bell is stuck in the floor: it stays down for up to 2 seconds and the friend's hits count double. Alone, it opens by itself.
+- A Ghost's shove knocks away a Toll ring or a Slam's wave.
+- The room is wider than the screen, so every warning must be in view from either end: a Sweep and a Slam show the area that will hurt right across the room (`BellWarningViewTests`).
+- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. Your own Lantern Spirit has an arrow head over it; a friend's is green with a notch (`SpiritLook`).
+- What hurts or can be hit is a box and is drawn with `Art/Square.png`; hooks and glows stay round.
+- Tune numbers in `Assets/Lantern/Resources/BellSettings.asset`.
+- The code is in `Lantern/Runtime/Boss`. `BellBoss` holds the Host's rules, each attack is a `BellPattern` class and `BellLook` draws it. `RoomBoss` (added by `GameSceneStart`) hangs the Bell in the scene's `BossArena` once this PC hosts.
+- The room is `Resources/BossArena.prefab`. `TestRoom.prefab` and the `TrainingDummy` are now only used by tests.
+- While snared, `LanternTether.HeldFast` stops jumping and dashing from shaking off the friend who came to pull.
+- Tests start from `BellTestBase`, where the Bell attacks only when a test calls `ForceAttack`.
+
 ### Run the tests
 
 Close the Editor, then from the repo root:
@@ -78,7 +98,7 @@ The script waits its turn if another agent is using Unity, then prints a short s
 
 - Exit code 0 means everything passed; 8 means a test failed or the project did not compile.
 - Results are in `game/TestResults/playmode.xml`: the `<test-run>` line has the totals, and each failed `<test-case>` has a `<message>`. For compile errors, search the command's output for `error CS`.
-- A full run takes about 17 minutes, because network tests run in real time. While working, run only what you need: `python tools/unity.py test ./game --mode PlayMode --filter GhostTests --output game/TestResults/part.xml --timeout 1800 --non-interactive -- -nographics`. A fresh clone first imports for several more minutes.
+- A full run takes about 25 minutes, because network tests run in real time; give it `--timeout 3600`. While working, run only what you need: `python tools/unity.py test ./game --mode PlayMode --filter GhostTests --output game/TestResults/part.xml --timeout 1800 --non-interactive -- -nographics`. A fresh clone first imports for several more minutes.
 - This runs PlayMode tests only. Put new tests in the PlayMode assembly, or change this command too.
 
 Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.

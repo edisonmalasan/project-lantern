@@ -14,6 +14,7 @@ namespace Lantern
         public const string Starting = "Starting...";
         public const string Joining = "Joining...";
         public const string Invite = "Invite a friend";
+        public const string HitTheClapper = "Hit the clapper to begin";
         public const string StillOpeningRoom = "Steam is still opening a room. Press Invite again in a moment.";
         public const string ThenHostAgain = "Then choose Leave, press Play again and invite your friend.";
         public const string StartedWithoutSteam =

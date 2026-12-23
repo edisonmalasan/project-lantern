@@ -318,8 +318,8 @@ namespace Lantern.Tests
             GameObject[] roots = SceneManager.GetActiveScene().GetRootGameObjects();
             foreach (Transform thing in roots.SelectMany(root => root.GetComponentsInChildren<Transform>(true)))
                 Assert.IsTrue(thing.GetComponents<Component>().All(part => part != null), $"{thing.name}: missing script");
-            Assert.IsTrue(roots.Any(root => root.name == "TestRoom" && root.GetComponentsInChildren<BoxCollider2D>().Length > 0),
-                "the test room");
+            Assert.IsTrue(roots.Any(root => root.name == "BossArena" && root.GetComponentsInChildren<BoxCollider2D>().Length > 0),
+                "the boss's room");
             Assert.IsNotNull(Object.FindAnyObjectByType<FollowCamera>(), "the following camera");
             Assert.IsNotNull(Object.FindAnyObjectByType<GameSceneStart>(), "the scene starter");
         }

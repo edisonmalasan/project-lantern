@@ -39,11 +39,14 @@ namespace Lantern.Tests
         {
             yield return EnterArena();
 
+            var numbers = new HashSet<int>();
             foreach (string hook in new[] { "HookLeft", "HookCentre", "HookRight" })
             {
                 Transform place = arena.transform.Find(hook);
                 Assert.IsNotNull(place, hook);
-                Assert.AreEqual(0, place.childCount);
+                Assert.IsTrue(place.TryGetComponent(out TetherTarget target), $"{hook} can be tethered to.");
+                Assert.IsTrue(numbers.Add(target.Number), $"{hook} has a number of its own.");
+                Assert.IsNotNull(place.Find("glow"), $"{hook} glows.");
                 Assert.IsTrue(arena.Bounds.Contains(place.position), $"{hook} is inside the room.");
             }
             foreach (string solid in new[] { "Floor", "LeftWall", "RightWall", "LeftLedge", "RightLedge" })

@@ -102,6 +102,9 @@ namespace Lantern
 
         internal void ReportHit(int swing, Damageable target) => CountHitOnHost(swing, target);
 
+        /// <summary>Host only: the swing being counted does not hurt this after all.</summary>
+        internal void Spare(Damageable thing) => counted.Add(thing);
+
         private void Update()
         {
             if (swinging)
@@ -123,7 +126,7 @@ namespace Lantern
             {
                 Damageable target = found.GetComponentInParent<Damageable>();
                 // The tests run a Host and a Guest in one game, so only look at this side's copies.
-                if (target != null && target.NetworkManager == NetworkManager && target.CanBeHurt && touched.Add(target))
+                if (target != null && target.NetworkManager == NetworkManager && target.CanBeHurtBy(this) && touched.Add(target))
                     Land(target);
             }
         }
