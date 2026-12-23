@@ -91,7 +91,7 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 - `BellShake` shakes the camera for a Slam landing, the Clapper breaking and the final blow, and nothing else. `GameOptions.CameraShake` is the player's saved choice.
 - A Ghost's shove knocks away a Toll ring or a Slam's wave.
 - The room is wider than the screen, so every warning must be in view from either end: a Sweep and a Slam show the area that will hurt right across the room (`BellWarningViewTests`).
-- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. Your own Lantern Spirit is drawn as Wick, gold with an arrow head over it; a friend's as Reed, taller and green (`SpiritLook`).
+- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. The Host is drawn as Wick, gold, and the Guest as Reed, taller and green, the same on both screens; a white arrow head marks your own (`SpiritLook`).
 - What hurts or can be hit is a box and is drawn with `Art/Square.png`; hooks and glows stay round.
 - Tune numbers in `Assets/Lantern/Resources/BellSettings.asset`.
 - The code is in `Lantern/Runtime/Boss`. `BellBoss` holds the Host's rules, each attack is a `BellPattern` class and `BellLook` draws it. `RoomBoss` (added by `GameSceneStart`) hangs the Bell in the scene's `BossArena` once this PC hosts.

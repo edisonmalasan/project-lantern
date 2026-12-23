@@ -10,7 +10,7 @@ namespace Lantern
     {
         private const int RingDots = 12;
         // The bar is over the arrow head that SpiritLook puts over your own.
-        private const float BarWidth = 1.6f, BarHeight = 0.22f, BarAbove = 1.5f;
+        private const float BarWidth = 1.6f, BarHeight = 0.22f, BarAbove = 1.78f;
 
         private static Sprite square;
 
