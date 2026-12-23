@@ -110,5 +110,57 @@ namespace Lantern.Tests.Rules
             Assert.Contains(Chunk.Of(new Spot(0, 0)), all);
             Assert.Contains(Chunk.Of(new Spot(399, 119)), all);
         }
+
+        [Test]
+        public void AWorldSentChunkByChunkIsTheSameOnTheOtherSide()
+        {
+            World sent = Cave(400, 120), received = new World(400, 120);
+
+            foreach (Chunk chunk in sent.Chunks)
+                Assert.AreEqual(chunk, received.Unpack(sent.Pack(chunk)));
+
+            AssertSame(sent, received);
+        }
+
+        [Test]
+        public void UnpackingChangesOnlyItsOwnChunk()
+        {
+            World full = Cave(100, 100), world = new World(100, 100);
+            var chunk = new Chunk(3, 1);
+
+            world.Unpack(full.Pack(chunk));
+
+            for (int y = 0; y < 100; y++)
+                for (int x = 0; x < 100; x++)
+                {
+                    var spot = new Spot(x, y);
+                    Assert.AreEqual(Chunk.Of(spot) == chunk ? full[spot] : default, world[spot], spot.ToString());
+                }
+            Assert.AreNotEqual(1, world.VersionOf(chunk), "Whoever draws it hears of it.");
+            Assert.AreEqual(1, world.VersionOf(new Chunk(2, 1)));
+        }
+
+        /// <summary>Stone with caves, every kind of Block and wall, and slopes. The same every time.</summary>
+        private static World Cave(int width, int height)
+        {
+            var world = new World(width, height);
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    bool open = Math.Sin(x * 0.21) + Math.Sin(y * 0.33) + Math.Sin((x + y) * 0.11) > 0.6;
+                    BlockKind kind = open ? BlockKind.None : (BlockKind)(2 + (x / 23 + y / 17) % 5);
+                    BlockShape shape = (x * 7 + y * 3) % 31 == 0 ? (BlockShape)(1 + x % 4) : BlockShape.Full;
+                    world[new Spot(x, y)] = new Block(kind, shape, y < height / 2 ? WallKind.Stone : WallKind.None);
+                }
+            return world;
+        }
+
+        private static void AssertSame(World expected, World actual)
+        {
+            for (int y = 0; y < expected.Height; y++)
+                for (int x = 0; x < expected.Width; x++)
+                    if (expected[new Spot(x, y)] != actual[new Spot(x, y)])
+                        Assert.Fail($"({x}, {y}) is {actual[new Spot(x, y)]} and not {expected[new Spot(x, y)]}.");
+        }
     }
 }

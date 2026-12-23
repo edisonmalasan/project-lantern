@@ -72,6 +72,10 @@ namespace Lantern.Rules
         /// </summary>
         public int VersionOf(Chunk chunk) => versions[IndexOf(chunk)];
 
+        public byte[] Pack(Chunk chunk) => PackedChunk.Write(this, chunk);
+
+        public Chunk Unpack(byte[] packed) => PackedChunk.Read(this, packed);
+
         private int IndexOf(Spot spot) => spot.Y * Width + spot.X;
 
         private int IndexOf(Chunk chunk) => chunk.X >= 0 && chunk.X < chunksWide && chunk.Y >= 0 && chunk.Y < chunksHigh
