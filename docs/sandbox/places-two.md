@@ -131,3 +131,52 @@ With the fifteen we have, these give one of our own for each of the fourteen on 
 | Meteorites | Fallen Clock Hand | surface | as before | 5 |
 | Temple | Star Machine | Deep Halls | as before | 8 |
 | The odd shimmer | Hanging Rain | Glasshouse half | as before | 3 |
+
+## 3. What the World maker must do more
+
+The rules of [the first World maker](first-world-maker.md) stay. A new step takes a **new number** (13 on), so it has its own randomness and old steps do not move. It runs where the column "after" says. **A saved World is never made again;** a later version adds nothing to it except what a boss or Event itself places.
+
+### Steps
+
+| No. | Game step | Does | After |
+|---|---|---|---|
+| 13 | 2 | Day surface: the recipe for 800 × 240; a plot kept flat for Lost Property; a Resident's buried knock | 7 |
+| 14 | 3 | Choose the sides (mirror or not) and lay the Biome columns of section 1 | 1 |
+| 15 | 3 | Three layers, then five as they are built | 2 |
+| 16 | 3 | Reserve every rectangle of section 1 whose boss exists in this version, **and every one of a later step too,** empty, so an old World can still get its later bosses | 3 |
+| 17 | 3 | Small Biomes, by their counts | 5 |
+| 18 | 3 | Traps | 10 |
+| 19 | 3 | One starting patch of the World's sickness, 60 or more from the start | 10 |
+| 20 | 3 | Ores of each Biome and depth | 8 |
+| 21 | 4 | Water: tanks, pools; sea water carries its mark | 7 |
+| 22 | 5 | Tramway with its signal box; Candle hall floor; Stopped Hours or Tired Chains | 17 |
+| 23 | 6 | Frost Yard's ramp, Library shell, Salt Galleries | 17 |
+| 24 | 7 | Works halls, Glass hall, Drifting Roofs, fairground | 17 |
+| 25 | 8 | Star Machine, towers' mist, Great Clock | 17 |
+| 26 | 8 | Special and secret seeds change the recipe **before** step 1 | – |
+
+**What is made during play** is not the maker's: the stripe of the Turning Point, Hurry patches, new ores after bosses, spare flames at a Falling Hour. Each has its own test.
+
+### Checks
+
+| No. | Game step | Question (yes passes) |
+|---|---|---|
+| C25 | 2 | Is there a flat open spot of 30 × 14, 40 or more from the start, for the stall? |
+| C26 | 3 | Are the Biome columns in the order of section 1, or its mirror? |
+| C27 | 3 | Is every reserved rectangle where the table says, and does nothing but its own stamp stand in it? |
+| C28 | 3 | From the start, can the **digging** walker reach each boss place's door and come back, with the pick of that boss's stage, through nothing harder than it digs? |
+| C29 | 3 | Is every small Biome there in its count, each with its chest, and reached with a round trip? |
+| C30 | 3 | Is no sick Spot within 60 of the start, and no trap within 40 of it? |
+| C31 | 3 | Is each ore only in its Biome and depth, in at least the recipe's amount? |
+| C32 | 3 | Does surface travel pass every reserved rectangle: a street over it, or a door on each side? |
+| C33 | 4 | After the water has settled, does no pool stand in a doorway or on the way of C04 and C28? |
+| C34 | 4 | Does every pool deeper than 3 have a way out? |
+| C35 | 5 | Can Stopped Hours or Tired Chains be reached, three at least? |
+| C36 | 6 | Has each half of the World its Biomes, and the Library a front door at street level? |
+| C37 | 7 | Is the floor under each boss that wants digging soft as deep as section 1 says? |
+| C38 | 7 | Is there ground beside the Wave's Foot shore for posts, 40 wide? |
+| C39 | 8 | Has each tower a chime rope unbroken to 6 above the ground? |
+| C40 | 8 | Can every main boss be reached **alone**, with no friend, wings or Accessory? |
+| C41 | 8 | For each seed pair allowed by section 5 and seeds 1 to 100, do all checks pass within 20 attempts, or is the mix listed as failing? |
+
+**For the Lead Programmer:** C28, C32 and C41 on 2000 × 600 are slow with a walker that tries every cell. Walk chunk by chunk and stop when the target is met. Measure before promising 20 seconds.
