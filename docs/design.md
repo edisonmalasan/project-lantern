@@ -1,94 +1,185 @@
 # Project Lantern: game design
 
-Status: approved by the user on 2026-12-22. Changed on 2026-12-23 by the Producer, after the user left the decisions to them. Every change, and what it said before, is in [the decision log](decisions.md).
+Status: rewritten on 2026-12-23 by the Game Director, because the user decided that the game gets **all the features of Terraria** ([decision 15](decisions.md)). Numbers in brackets, such as (1.2), are the user's [list of features](proposal-terraria/brief.md); every one has a place here. Only the first fight exists; the rest is on paper, with working names.
 
-> **Being rewritten.** On 2026-12-23 the user decided that the game gets all the features of Terraria ([decision 15](decisions.md)). Until the new version is here, these parts of this page no longer hold: a handmade World that is always the same, terrain that cannot be dug, three weapon types, no armour points, no weapon that opens an area, small crafting, and the build order after step 1. Still true: Lantern Spirits, the look, the movement, the Tether, up to four friends with one as the Host, online from the first day, and nothing lost forever.
+"Project Lantern" is an internal code name; the public name is still open. Words in capitals are in [GLOSSARY.md](../GLOSSARY.md).
 
-"Project Lantern" is an internal code name. The public name is still open: Lanternbound and Tetherlight are both [taken on Steam](research/concept-competitors-and-name.md). Terms in capitals are defined in [GLOSSARY.md](../GLOSSARY.md). Market evidence is in [the first research report](research/steam-player-hosted-sandbox.md) and [the competitor check](research/concept-competitors-and-name.md), which rates this concept as mixed.
+## The best idea
+
+**You do not carry a torch. You are the lamp, and your thread of light is the one tool that does everything.** It swings you through the caves you dig, holds a friend over the drop, measures the bridge you build, carries power to your machines and pulls bosses open.
 
 ## The game in one paragraph
 
-A 2D action game in which small Lantern Spirits relight a drowned clockwork city, whose great clock was stopped one minute before midnight to hold back a wave. Fights are fast and precise. Players beat bosses and craft what they leave into weapons, outfits, and movement abilities that open new areas. It can be finished alone, or with up to three invited friends on the Host's own PC.
+A drowned clockwork city hangs one minute before midnight, under a wave that stands still. You are a Lantern Spirit, a small living lamp. Alone, or with up to three invited friends, you dig into a World made new for you, fight what lives in the dark, find and craft strange weapons, and build a home where rescued Residents move in. Every lamp you light stays lit. Every boss you beat moves the clock, and the World with it.
+
+## The first minute
+
+You wake on a roof. Behind the city stands a wave as tall as the sky, and the great hand trembles at one minute to midnight. The roof gives way and you fall into the dark, seeing only as far as your own Light. You throw a thread at the ceiling and swing. Something glints; you cut it out of the wall. Your friend misses a ledge, and you catch them on your thread. Together you light a dead street lamp, and the clock ticks once.
+
+**A stranger should then say:** "It's the one where you're lamps, tied together by light."
 
 ## Principles
 
-1. **Combat and movement come first.** When crafting or building conflicts with them, combat and movement win.
-2. **Multiplayer is optional for players, not for the code.** Online play is built in from the first test.
-3. **Inspired by Silksong's quality of feel, not its content.** Characters, art, music, map and story are our own.
-4. **Nothing is lost forever.** Players do not lose gear on death or miss Seasonal Event rewards for good.
+When two ideas disagree, the higher one wins.
 
-## Play
+1. **Moving is the joy.** Running, swinging and dashing feel as good in a cave you dug as in a room we made. Digging never becomes the fastest way to travel.
+2. **Try the thread first.** Before adding a new tool, ask whether the Tether can do the job.
+3. **Built for friends, finished alone.** Every feature works online and is saved from its first version. Nothing required needs a second player.
+4. **Preparing helps, hiding does not win.** Digging and building before a fight are welcome. A boss still has to be read and dodged.
+5. **Gear forgives mistakes; it never plays for you.** Numbers grow, but a boss's warning matters to the end.
+6. **Your time is safe.** No gear is lost for good, nothing you built is spoiled while you are away, and comfort comes in the first version.
+7. **Features may be shared; content is ours.** No name, picture, sound, text, item list or layout comes from another game.
+
+## What the Tether does
+
+| Part of the game | The Tether |
+|---|---|
+| Digging | Holds Firm Blocks (stone, timber, brass), not loose ground. Hang from it and dig below you. Drag a heavy find home, faster with a friend |
+| Building | Stretch it between two points and fill the line with Blocks or platforms from your bag. Leave it strung as a rope |
+| Machines | A thread strung from a lever to a lamp, door or trap is the wire: Light runs along it |
+| Weapons | Each kind has its own Tether move |
+| Bosses | Every boss has one moment that a thread opens, alone or with a friend |
+| Friends | Swing from them, pull them out, pass them Light, move their Ghost |
+
+Swinging, pulling, passing Light and moving Ghosts are built. The rest is untried.
+
+## The World
+
+Details: [The World](sandbox/world.md).
 
 | Area | Decision |
 |---|---|
-| World | Fully handmade, and the same layout in every World. Terrain cannot be dug. The city has **Districts**, each with its own look, sound and one rule for moving or the **Tether**. Beating a boss changes the city in the same way in every World, and only adds routes |
-| Progression | Each main boss before the last gives the material for a new movement ability or a new weapon, always, by winning. Breaking its **Boss Part** gives the material for an outfit or an upgrade. Abilities and changes to the city open new areas; weapons never do |
-| Weapons | Three types: fast blade, long spear, heavy hammer. Upgrades change how a weapon plays, not only its damage. Each type has its own Tether move |
-| Outfits | One worn at a time, each with one rule and no armour points. At most one for each boss. If time is short, keep at least the first area's two. A Boss Part whose outfit is cut gives an upgrade instead |
-| Materials | From enemies, Boss Parts, and plants or scrap found while exploring |
-| Crafting | At the Base, with small upgrades at checkpoints. No hunger, item breakage or long grinding |
-| Healing | Hitting enemies fills Light, and healing spends it |
-| Tether | Attaches to friends, glowing hooks and some enemies. Every required path can be finished alone |
-| Quests | Rescued Residents move into the Base. They give handmade story Quests and small repeatable ones |
-| Replay value | Harder boss versions with new parts, different weapon builds, Seasonal Events. Harder versions open after the ending, and each changes one rule |
+| Making it (1.1) | Made by the computer from a seed, in three sizes, with special seeds and a choice of evil. Handmade boss places and treasure rooms are set into it |
+| Layers and Biomes (1.4, 1.7) | Five Layers, from open sky to molten brass. 13 Biomes and 15 small ones that give every kind of place on the user's list our own form |
+| Digging and placing (1.2, 1.3) | Dig, chop and place Blocks and back walls; shape slopes, half-blocks and platforms |
+| Light (1.5) | Your own circle grows with your Light. Lamps, ores and Biomes glow in colour. Darkness never hides a danger |
+| Liquids (1.6) | Water, molten brass, wax and still water flow and mix, with drowning, buckets and pumps |
+| Spreading places (1.8) | The Hush stops things, the Overwind drives them mad. They spread only while somebody plays, never into a Base. Lit lamps and tuning bells clean them |
+| Time, weather, dangers (1.9) | The clock's hand creeps to midnight and is dragged back: that is our day and night. Rain, storms, wind, falling clock pieces, and traps that warn |
+| The World changes (4.7) | Each main boss changes something for everyone. The Turning Point is beating Long Patience: the water drops, old depths open, the Overwind wakes, and harder Mobs, ores and bosses arrive |
+| Finds (5.2) | Pots, chests, shrines, locked vaults and things to break open. Each player gets their own chest contents |
+
+## Base, Residents and machines
+
+| Area | Decision |
+|---|---|
+| Building (2.1) | Build freely, anywhere: walls, doors, furniture, chests, stations, lamps, decoration, paint |
+| Rooms that count (2.2) | A Resident needs walls, a door, a light, a table, a chair and enough space |
+| Residents (2.3) | Rescued clock figures move in. They sell for coins, heal, change Modifiers and give Quests |
+| Happiness and travel (2.4) | Residents like certain Biomes and neighbours. Happy ones sell cheaper and light a great lamp; you travel between great lamps |
+| Machines (5.3) | Strung threads join switches, plates, timers, pumps, traps, teleporters, logic gates and Blocks that turn solid or open |
+
+## Gathering and crafting
+
+| Area | Decision |
+|---|---|
+| Tools (3.1) | Picks, axes, hammers, drills and chainsaws. Better picks cut harder ground and open new depths |
+| Ores and stations (3.2, 3.3) | Steps of ore from the first brass to the last depth, each with better stations |
+| Recipes (3.4) | Weapons, Armour, tools, potions, furniture, Accessories and Outfits. The bench shows what a material can become |
+| Plants, potions, food (3.5) | Grow, brew and cook for a bonus. Going without never hurts you |
+| Fishing (3.6) | Its own finds, and a second way to things you were unlucky with |
+| Comfort | **In the first version:** the cursor picks the right tool and Block, quick stacking, sorting, marked favourites, crafting from nearby chests, recipe search |
+
+## Fighting and gear
+
+Exact rules and numbers belong to the Game Designer (#19).
+
+| Area | Decision |
+|---|---|
+| Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. Blade, spear and hammer come first |
+| Classes (4.1) | Close, far, Light and helpers. Your gear makes your Class, so you can change it at any time. Light weapons spend the same Light that heals |
+| Rarity (4.9) | Every item has one, shown by colour **and** mark, with its own sound when it drops. Never a danger's colour |
+| Modifiers (4.3) | An item can carry a small random change. A Resident can change it for coins, with the odds shown |
+| Armour and looks (4.2) | Armour has points and a set bonus. Accessories add one rule each and can be combined. An Outfit and dyes change only how you look. Sets of gear can be saved and swapped. Lamp shape and flame colour always show who you are |
+| Movement (4.4) | The Reel, Skim and Tailwind; extra jumps, boots, dashes, wings, creatures to ride, carts and rails. They save time and reach treasure, but are never the only key |
+| Growing (4.5) | Hidden spare flames give health for good, and spare wicks give room for Light |
+| Healing | Hitting Mobs and bosses fills Light. Healing spends it. Potions help |
+| Mobs | Each has a warning, an answer in our movement, and drops whose odds the notebook shows |
+| Bosses (4.6) | Our [six bosses](plan-bosses.md) are the spine, and more join them. Each has a place, a way to wake it and its own finds. A first win always gives what the next step needs. A Boss Part adds an extra reward. Beaten bosses can be fought again |
+| Difficulty (4.8) | Chosen for each World: a free one for builders with item research, a gentle one, the normal one and two harder ones. Harder bosses change rules, not only numbers |
+
+**Bosses against digging:** their places have frames that cannot be dug, placed walls break when an attack touches them, one clearly warned attack passes through Blocks, and leaving resets the fight.
+
+## Events and collecting
+
+- **World Events (5.1):** attacks on the Base, strange nights and storms. Some come by themselves, with a warning; players can start others.
+- **Seasonal Events:** a themed version of a boss, with recipes and decorations. They start by date or when the Host switches them on, and work offline.
+- **Collecting (5.4):** a notebook of creatures, small animals to catch, pets and achievements.
 
 ## Playing together
 
 | Area | Decision |
 |---|---|
-| Group | Up to 4 players including the Host, by invitation. Each has their own screen and may explore separately |
-| Team play | Launch-and-finish combos, passing Light through the Tether, Tether swings and rescues |
-| Death with friends | The player becomes a Ghost until revived. If everyone falls, all return to the checkpoint and the boss resets |
-| Death alone | Straight back to the checkpoint. Some materials drop, never gear |
-| Bosses | Every boss is a different kind of body and movement. Up to two more are optional, if time allows, and woken by the players. Slightly more health per player, plus attacks that test teamwork. Nearby players are pulled in, and others can teleport from a checkpoint before the fight |
-| Base | Each player can build a room that gives the group a bonus |
-| Rivalry | Awards after bosses, races, and duels that both players accept. Prizes are decorations only |
+| Group (6.2) | Up to 4 players including the Host, by invitation, exploring together or apart. Bosses scale with the players present. Each player gets their own boss rewards |
+| Falling | With a friend standing you become a Ghost and can be revived. Otherwise you return to your last lamp and a boss resets. Alone, some materials drop where you fell and wait there. Never gear |
+| Against each other (6.2) | Duels and teams, only when everybody in them agrees. Prizes are decorations. Races and awards stay |
 
-### Who owns what
+### Who owns what (6.1)
 
-- **The player keeps** their character, gear and recipes when they leave.
-- **The World keeps** the Base, defeated bosses, Residents and Quest progress.
-- **A Guest who is behind** borrows the Host's movement abilities while in that World.
-- **A Guest who is ahead** keeps their gear, with its power lowered to suit the World.
+- **The player keeps** their character, bag, gear, coins, recipes and a small chest of their own, and takes them into any World. Characters and Worlds from the free mode stay apart from the rest.
+- **The World keeps** its Blocks, Base, chests, Residents, Quests, beaten bosses and how far it has changed.
+- **A Guest who is ahead** keeps their gear, with its power, picks included, lowered to suit the World. The Host may switch this off.
 - **If the Host is offline**, chosen friends can continue the World. Only one Live Copy exists at a time.
 
-## Seasonal Events
-
-Each adds a themed version of an existing boss, recipes and decorations. They start by date, or whenever the Host switches them on, and work offline.
-
-## Production
+## Look and production
 
 | Area | Decision |
 |---|---|
-| Engine | Unity, 2D |
-| First platform | Windows on Steam, with controller and keyboard from the start |
-| Developer | One person, full time, new to Unity, working with AI agents |
-| Art style | Hand-drawn and elegant: dark silhouettes with glowing accents, lamp heads and clock parts. Characters are jointed cut-outs |
-| Art and animation | The Artist and Animator thread draws and animates everything. The Art Director reviews |
-| Spending | No bought assets. Steam's $100 fee is unavoidable. RAM is upgraded only if Unity struggles |
-| Selling | About $15, a free demo, no paid items. Early Access only once the first area and online play are solid |
+| Look | Silksong's level of finish, in our own style: hand-drawn dark shapes, lamp heads, clock parts, warm lamps against cold depth. Blocks are drawn as soft masses, not a grid of squares. The Artist and Animator thread draws and animates; the Art Director reviews |
+| Danger colours | Red, pink, violet and orange mean danger, and nothing else in a fight uses them |
+| Engine and platform | Unity, 2D. Windows on Steam first, controller and keyboard from the start. Each PC moves only its own player; the Host decides the rest ([why](adr/0001-players-own-their-movement.md)) |
+| Developer | One person, full time, new to Unity, with AI agents |
+| Spending | No bought assets. Steam's $100 fee is unavoidable |
+| Selling | About $15, a free demo, no paid items. To be looked at again: Terraria costs $9.99. Early Access only once the smallest version below is solid. AI-made content must be described on Steam |
 
-AI-made content that ships in the game has to be described in Steam's content survey.
+## Size, honestly
 
-## Build order
+This is years of work, not months. The [art estimate](proposal-terraria/art-director.md) alone is 2,200 to 5,500 new picture parts without item icons; the first fight took 139. So every step must be worth playing by itself, and all of today's work is used: movement, blade, Tether, online play, the look and the Bell.
 
-1. **First playable test:** one room, one boss, the Tether, two players online, placeholder art.
-2. **First area:** real art, one weapon with upgrades, crafting, Base, checkpoints, saves.
-3. **Balanced version:** three areas of up to two Districts each, 5 to 6 main bosses, up to 2 optional ones if time allows, three weapons, Residents and Quests, rivalry features, one Seasonal Event.
-4. **Larger version:** only if Balanced does well.
+**The smallest version that deserves the name:** one Small World that two to four friends want to come back to.
 
-**Gate after step 1:** three pairs of friends play. Continue if at least two pairs ask for another round without being prompted. Otherwise, fix the feel before adding anything.
+- Lamp Streets, Silt Streets, Wheelhouse and Cisterns, with lit Blocks, day and dark.
+- Free digging and building, comfort included. Three Residents with rooms.
+- All four Classes, with a few very different weapons each, Rarity, Armour and Accessories.
+- Three bosses: Old Hush, Neverback and The Little Minute. One World Event.
+- Characters and Worlds saved separately.
+
+Everything else joins a World that already works. The order is the roadmap's job (#25).
+
+## Gates
+
+1. **The present fight.** Three pairs of friends play it. Go on if two pairs ask for another round without being prompted. If not, fix the feel before building the World on it. Plans and throwaway trials may go on meanwhile.
+2. **The first World that can be dug** (400 × 120 Blocks, two Biomes, the Bell). Three pairs play for an hour and may come back another day. **Go on if** two pairs return to the same World unasked, two pairs use the thread while digging or building without being told, and no Block is lost or different between screens.
+
+**What we ask after gate 2:** Tell a friend what this game is, in one sentence (we hope for lamps or thread, not only another game's name). What did you want to do next? When was digging boring, or in the way of moving? How did you beat the Bell (did walls and trenches do the work)? What in that World feels like yours?
 
 ## Main risks
 
-- **Size.** Balanced was estimated at 1.5 to 2.5 years before all six co-op ideas and Quests were added. That is optimistic for a first Unity project. Bosses of different kinds and Districts add more work, so we cut in this order: Tall Goodnight, the Silt Streets, The Two Who Went Up, then extra outfits. The Balanced list is a ceiling, not a promise. When the first area is finished, we compare the time it took with the plan and cut the list before starting area 2.
-- **The Tether online.** Two moving players joined by physics over a delayed connection is the hardest technical part. The first test exists to answer it.
-- **Feel.** Agents can write and test code, but a person must judge whether it is fun.
-- **Similarity to Silksong.** Players will compare them. The Tether, co-op and setting must stand out.
-- **AI-made art.** Style may drift between images, and some players dislike it.
-- **Hardware.** The development PC reports about 7 GB of usable memory, which is tight for Unity plus a second running game.
+| Risk | What we do |
+|---|---|
+| **Called a copy** of Terraria or Silksong | Lead every picture and minute one with lamps, thread, wave and clock. Ask the one-sentence question at every gate |
+| **Too big to finish** | Small steps, each playable. Measure each step's time before planning the next. Fewer items per feature before fewer features |
+| **Digging spoils movement or bosses** | Caves are cut for swinging. Boss rules above. Try the Bell with Blocks early |
+| **Blocks and the Tether online** | Two friends dig over a slow connection (#26) before anything is built on it |
+| **A lost or broken World** | Backups, and a load test at every step |
+| **Too much art; busy screens hide warnings** | Shared parts, one set of rules, and every attack checked among Blocks |
+| **Grind** | A sure first reward, shown odds, a second way to rare things |
+| **8 GB of memory** | Measure 400 × 120 Blocks first. The World's size follows the result |
+| **Feel** | Agents test rules; only people can say it is fun |
 
-## Still to check
+## Still open
 
-- A public name that is free to use.
-- Which Unity networking library to use, and whether movement feels good over a slow connection.
+- The public name.
+- Whether a World can run without its Host's game, as a separate server program.
+- Each open ticket on the [map](https://github.com/edisonmalasan/project-lantern/issues/17).
+
+## What became of decisions 1 to 13
+
+| Now | Decisions |
+|---|---|
+| **Live on** | **4** harder bosses, now also in the difficulty modes. **5** Seasonal versions of bosses. **8** a Tether move for each weapon, now for every kind. **9** the story, except that the clock's hand now creeps and is dragged back. **10** who draws, and the style. **12** Unity runs again |
+| **Change** | **1** the six bosses are the spine, and more join. **2** a first win still always gives what the next step needs, but tools and weapons may now open the way. **3** bosses still change every World the same way, but may bring dangers as well as routes; they never destroy what players built. **6** the six Districts become Biomes, beside new ones |
+| **Settled** | **11** hook climbing is allowed: height is no lock when players can dig and build |
+| **Go** | **7** Outfits with a rule and no armour points: Armour has the points and set bonuses now, and an Outfit is only a look. **13** the small handmade first area: the first World that can be dug takes its place |
+
+Also gone from the old page: borrowing the Host's movement abilities (they are no longer keys), and the bonus from each player's own room (Residents give the services).
