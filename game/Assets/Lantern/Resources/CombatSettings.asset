@@ -25,6 +25,7 @@ MonoBehaviour:
   healAmount: 1
   bladeDamage: 1
   swingsPerSecond: 3
+  swingBufferSeconds: 0.15
   swingActiveSeconds: 0.1
   bladeReach: 1.6
   bladeWidth: 1

@@ -46,6 +46,9 @@ namespace Lantern
         [Tooltip("Shortest time from the start of one dash to the start of the next. " +
                  "You also get only one dash in the air until you land again.")]
         [Min(0f)] public float dashCooldown = 0.35f;
+        [Tooltip("Dash buffering: a dash pressed this long before you can dash again, or before you land, " +
+                 "still happens as soon as you can. 0 turns it off.")]
+        [Min(0f)] public float dashBufferTime = 0.12f;
 
         [Header("Controls")]
         [Tooltip("How far a controller stick must be pushed sideways before you run. Running is always full speed.")]
