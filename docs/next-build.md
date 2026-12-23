@@ -6,9 +6,10 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 
 > **Still arriving.** The Producer says when each is merged. Then add its tests to part 1 and its checks to part 2.
 >
-> - [ ] **Artist:** new look in the game, sparks and dust
-> - [ ] **UI/UX:** health and Light display, boss bar, button prompts, the line after a loss. Then also run `Test-Group HudTests LossLineTests PromptTests`
-> - [x] **Sound:** merged
+> - [ ] **Artist:** new colours for Wick's lamp, pictures for the health display, the room, sparks and thread
+> - [x] **Artist:** the drawn Bell and its attacks, merged
+> - [x] **UI/UX:** merged
+> - [x] **Sound:** merged. One old sound for the win is still to be removed. Until then the win is heard twice, and the Effects level does not change the old one
 
 ## 1. Tests, in order (Lead Programmer)
 
@@ -44,6 +45,7 @@ Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
 Test-Group GameSessionTests BellSwingTests BellAttackTests BellWarningViewTests
 Test-Group FriendTetherTests CombatViewTests
 Test-Group GameSoundTests SoundFileTests PlayerSoundTests TetherSoundTests
+Test-Group PictureSheetTests HudTests LossLineTests PromptTests
 ```
 
 **After every line, look for a crash:**
@@ -58,13 +60,14 @@ No output is good. Any new line means stop and tell the Producer.
 |---|---|
 | 1 | Saved settings, camera shake, menus, inviting through a pretend Steam |
 | 2 | Early attack and dash, jump with dash, a late heal |
-| 3 | One swing hurts the Clapper or the Bell |
+| 3 | One swing hurts the Clapper or the Bell, and the drawn Bell when hit and broken |
 | 4 | Snare, facts after a loss, when the camera shakes |
 | 5 | Drawn characters and the Ghost on both screens, starting again |
 | 6 | The thread starts at the flame, healing and hits while swinging, passing Light |
-| 7 | Starting and joining games, which of the two a swing hurts, the Bell's attacks, warnings in view |
+| 7 | Starting and joining games, which of the two a swing hurts, the Bell's attacks and how they are drawn, warnings in view |
 | 8 | The Tether between players, what a fight shows on screen |
 | 9 | Music and sounds. If it seems stuck, it stops by itself after 30 minutes |
+| 10 | Plain shapes for missing pictures, health displays and boss bar, the words after a loss, lines of help |
 
 Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
 
@@ -84,17 +87,20 @@ python tools/build.py
 
 It prints where the zip is. Keep the old plain-shapes zip as a fallback.
 
-## 2. What to look at by hand (you, 20 minutes)
+## 2. What to look at by hand (you, 25 minutes)
 
 Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong; you do not need to know why.
 
-**Alone (10 minutes).** Press **Play**.
+**Alone (15 minutes).** Before you press anything: does music play on the start screen? Then press **Play**.
 
 | Try | Good if |
 |---|---|
 | Run, jump, swing, heal | You always know where you are, and the character looks right |
 | Press jump and dash together, ten times | You get both every time. Neither press is lost |
 | Let a Slam land near you | The shake feels like **weight**. If it feels like the camera **zooms**, say so: the view closes in slightly while it shakes |
+| Watch the Slam fall. It lasts only 0.15 seconds | You can see clearly that it falls, and where |
+| Look at the health display, the boss bar and the lines of help | You can read them during the fight. Each line of help goes away once you have done it |
+| Lose once on purpose | You have time to read how close you were |
 | Break the Clapper on purpose: stand close and hit it, or swing up from under its middle | You can choose the Clapper or the Bell, and see which one you hit |
 | Escape > Controls, then Settings | You can read everything. Shake off stops the shake. Settings are still there after closing the game |
 | Listen, then change the Music and Effects levels | No sound is missing, too loud or annoying. Each level changes only what it names |
@@ -110,7 +116,7 @@ There is no **Invite** button in this zip, on purpose: Steam play is left out of
 & ".\Project Lantern.exe" -screen-fullscreen 0 -screen-width 1800 -screen-height 500
 ```
 
-The second is narrow and the third is very wide. In each, open **Controls** and **Settings**. The whole menu should show, only smaller. Are the words still large enough to read?
+The second is narrow and the third is very wide. In each, open **Controls** and **Settings**. The whole menu should show, only smaller. Are the words still large enough to read? Then press **Play**: the boss bar, the health display and the line of help should not cover each other.
 
 In one of them, click both halves of a setting with the mouse: the left half turns it down, the right half turns it up.
 
