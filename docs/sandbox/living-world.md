@@ -1,0 +1,304 @@
+# The living World
+
+Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2026-12-24 by the Level Designer, for decisions 30 to 34 and [QA's strict check](coverage-user-list.md). **Nothing here is built, and every number is a guess.** It adds to [the World](world.md) and [the World maker](first-world-maker.md); where it differs, this one wins. "Step" means a step of [the roadmap](roadmap.md). Machines, wires and building have a later sheet.
+
+## 1. Biomes by counting Blocks
+
+**Step 1 builds the counting** (a foundation, decision 33). Each Biome's own Blocks arrive with the Biome.
+
+### The window
+
+| Thing | Rule |
+|---|---|
+| Window | **49 wide × 33 high**, centred on the player's Spot: 24 to each side, 16 up and down. Spots outside the World count nothing |
+| What counts | The kind of **the Block in the Spot**, natural or placed. Back walls, liquids, objects and furniture do not. A platform does not |
+| Switched off | A Block that a machine has made see-through and passable **still counts** |
+| Sick Blocks | A turned Block keeps its kind and gains a **sickness** (Hush, Crumble or Hurry). It counts for both |
+| When | Every half second for each player. Each PC counts for its own screen and sound; the Host counts for Mobs and fishing |
+
+**For the Lead Programmer:** a Spot needs two marks now, **off** (1 bit) and **sickness** (none, Hush, Crumble, Hurry: 2 bits). The shape needs 3, so all fit in the one byte beside the Block.
+
+### Which Blocks, and how many
+
+| Order | Biome | Blocks that count | Needed | Blocks arrive |
+|---|---|---|---|---|
+| 1 | Star Machine | star brass | 170 | step 8 |
+| 2 | Locked Library | shelf Block | 180 | step 6 |
+| 3 | Heartworks | cog brass | 210 | step 8 |
+| 4 | Foundry | slag brick | 230 | step 8 |
+| 5 | Lampcap ground | lampcap soil | 90 | step 3 |
+| 6 | Cisterns | tank tile | 190 | step 4 |
+| 7 | Wheelhouse | pipe brick | 190 | step 3 |
+| 8 | Windy Roofs | roof slate | 150 | step 7 |
+| 9 | Wild Glasshouse | root soil, living wood | 200 | step 7 |
+| 10 | Frost Yard | ice, frost stone | 240 | step 6 |
+| 11 | Salt Flats | salt, salt crust | 220 | step 6 |
+| 12 | Wave's Foot | shell sand, wet plank | 180 | step 6 |
+| 13 | Sunk Streets | silt, sunk brick | 180 | **step 1** (silt) |
+| 14 | Lamp Streets | cobble | 180 | step 3 |
+
+**When none reaches its number,** the layer of the player's Spot decides: High Spray → open sky; Roofline → **Lamp Streets**; Under-streets → **Sunk Streets**; Deep Halls → plain Deep Halls; Low Fires → plain Low Fires. So the first World needs no new Blocks.
+
+**When two or more reach theirs:** the highest `count / needed` wins (compare as `countA × neededB` against `countB × neededA`, whole numbers). A tie: the lower Order.
+
+**No flicker:** the Biome you are in stays while its count is at least `needed × 9 / 10` (rounded down) and no other Biome that reaches its full number has a higher ratio.
+
+### The evils, on top
+
+Count the Spots of each sickness in the same window. **150 or more** puts that evil on top of the Biome: a sick Frost Yard is both (a mixed Biome, with its own Mobs and fish). If two reach 150, the larger count wins; a tie: Hurry, then Crumble, then Hush. It leaves below 135.
+
+### What changes at once
+
+| Changes | How |
+|---|---|
+| Music and background | Cross-fade in 1 second |
+| Water colour | At once, for the water on your screen |
+| Mobs | What can appear **from now**. Those already there stay |
+| Fishing | The table of the Biome at your **float**, counted by the Host round the float |
+| Weather you feel | The storms of section 5 follow your Biome |
+
+A Biome never changes movement: silt slows and ice slides because of the Block you stand on.
+
+### Tests
+
+| Given | Answer |
+|---|---|
+| Under-streets, plain stone all round | Sunk Streets |
+| Roofline, 179 silt in the window | Lamp Streets |
+| Roofline, 180 silt | Sunk Streets |
+| Then silt falls to 162 | still Sunk Streets |
+| Then 161 | Lamp Streets |
+| 200 silt and 200 tank tile | Sunk Streets (200/180 beats 200/190) |
+| 190 silt and 210 tank tile | Cisterns (210/190 beats 190/180) |
+| 180 silt, all switched off | Sunk Streets |
+| 150 Hush ice and 90 clean ice | Frost Yard with the Hush |
+
+## 2. Places that players make
+
+### A town (step 5)
+
+| | |
+|---|---|
+| **Counts** | Residents with a room whose door is within 60 Blocks of you, left or right and up or down. A housed pet counts as half, rounded down in total |
+| 3 or more | Ordinary Mobs appear a third as often. The town tune. Twice as many small animals |
+| 5 or more | No ordinary Mobs appear |
+| Never stops | World Events, bosses, a Dinner bell, a Loud potion's doubling |
+
+It goes by rooms, not by the Block window, and counts on top of any Biome.
+
+### A place of remembrance (step 5)
+
+We left gravestones out so that nobody's Base fills with them. So:
+
+- **A World setting, "Remembrance"**, off unless the maker of the World turns it on. The Host may change it.
+- On: falling leaves a small **memorial lamp** where you fell. Never in a Base or a boss place (then at the nearest Spot outside). Anybody takes it away with one swing; nothing is lost with it.
+- Players can also **craft** memorial lamps, with the setting on or off. Both kinds count.
+- **6 or more in the Block window:** a low **mist**. Mobs of the Dim appear by day, and a Clock Bench there shows **mist recipes** (items: Game Designer). Below 5, it lifts.
+- The mist never covers a warning.
+
+### Any Biome, anywhere (with each Biome)
+
+Put down enough of its Blocks (section 1) in any layer and it **is** that Biome: its music, Mobs, fish and weather. It gives **no** chests, ore, boss place or find that is made with the World. A boss that needs a Biome accepts a made one if its place also has 40 × 20 open.
+
+## 3. Spreading and cleaning
+
+### The great stripe (step 6)
+
+At the Turning Point, two slanting bands turn at once: one **Hurry**, one of the World's own evil, **one in each half** (section 4).
+
+| Thing | Rule |
+|---|---|
+| Width | World width ÷ 50, so 40 in a Small World |
+| Shape | From the surface to the bottom of the Deep Halls, moving 1 Spot outwards for every 2 down |
+| Where it starts | 250 to 450 columns from the start (Small; larger Worlds in proportion), from the seed |
+| Leaves alone | Spots within 12 of a lit lamp, rooms of a Base, boss places, placed brass bricks |
+| Warning | The sky shows two slanting lights for 60 seconds, and the map draws where they will fall |
+
+### Creeping
+
+Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Spot within 3 (across, down or slanting) that its evil can turn. Loaded or not makes no difference; the Host does it for the whole World, a few chunks at a time.
+
+| When | Chance |
+|---|---|
+| Before the Turning Point | 1 in 40 |
+| After it | 1 in 10 |
+| After Brass Contrary is beaten | 1 in 20 (**halved**) |
+| Nobody playing | none |
+
+**What stops it:** a lit lamp's 12, a Base, a gap of **3 or more** empty Spots, placed brass bricks. **Choice:** 3, where world.md says 4; 4 still works.
+
+**What turns:** Hush: stone, silt, salt, ice, root soil, sand, vines. Crumble: stone, timber, brass ore, frost stone. Hurry: the Crumble's list and silt. Never back walls, never furniture.
+
+### Ways to clean
+
+| Way | What it does | Step |
+|---|---|---|
+| Lamps, trenches, tuning bell | As in world.md | 3, 6 |
+| **Clearing chalk** (thrown) | Cleans a 5 × 5 patch. Bought by the handful | 6 |
+| **Hand bellows** (held) | A puff 12 long, 3 wide, that cleans, or with another bottle turns ground Hush, Crumble or Hurry. Uses bottles | 6 |
+| **Wind organ** (after the Keeper) | A jet 30 long, 9 wide, that reshapes **Biomes**: with a Biome's cartridge it turns stone, soil and their kin into that Biome's Blocks. Never a placed room, boss place or ore | 8 |
+
+**Tests:** a sick Spot beside healthy stone and a lamp 12 away: never turns. A 3-wide gap: never crosses. With the chance set to 1 in 1, one tick turns exactly one Spot for each sick Spot that has one in reach.
+
+## 4. The World's two halves (steps 3 and 6, with each Biome)
+
+The seed picks which side of the start is the **cold half**. The other is the **green half**.
+
+| Cold half | Green half | Both or the middle |
+|---|---|---|
+| Frost Yard | Wild Glasshouse | Wave's Foot, one at each edge |
+| Locked Library, near that edge | Salt Flats, beyond the Glasshouse | Lamp Streets and Sunk Streets, middle |
+| Cisterns, mostly | Star Machine, deep under the Glasshouse | Wheelhouse, Heartworks, Deep Halls |
+| Bank Vault, Dark Square | Hanging Rain, Moth Loft | Windy Roofs, the Low Fires and Foundry, all the way across |
+| The Library's boss | Living roots and Glasshouse bosses | Great Pipe, Lamplighter's Rooms, everything else |
+
+**Test on any full World:** every Biome in the first two columns has its whole region on its own side of the start.
+
+## 5. Weather and the sky
+
+### The wind, always there
+
+One whole number, **−40 to +40**; positive blows to the right. The Host picks a new aim every 5 minutes and moves 1 step every 2 seconds. You see it in flags, smoke, falling spray and a small vane on the screen.
+
+| Strength | Name | Does |
+|---|---|---|
+| 0 to 9 | Calm | Nothing |
+| 10 to 24 | Breezy | Pictures, kites, seeds drift |
+| 25 to 40 | **Gale** | Outdoors and in the air, pushes you at strength ÷ 16 units a second (at most 2.5). A swing with it is longer |
+
+Never pushes indoors (a back wall behind you) or below ground. The number: step 3. The push: step 7.
+
+### The rest
+
+A day is one round of the clock, 24 minutes. Weather is the Host's, the same for all; what you see of it follows your Biome.
+
+| Weather | When | How long | Changes | Seen before it hurts | Step |
+|---|---|---|---|---|---|
+| **Spray** (rain) | 1 day in 4 | 4 to 8 min | Lampcaps grow twice as fast, better fishing, **Puddle Jack** appears | Darkening sky, first drops 30 s ahead. It does not hurt | 3 (Puddle Jack 6) |
+| **Blizzard** | Spray, seen from the Frost Yard | as the Spray | You see 14 Blocks, gale push, twice the Frost Porters | Howl and white edge, 30 s | 6 |
+| **Thunderstorm** | A Spray while the wind is 25 or more. 1 Spray in 4 raises it to 30 | as the Spray | Dark sky, lightning, Residents and pets **go indoors** (they still sell at the door) | See below | 6 |
+| **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | You see 12 Blocks, strong push, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
+| **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up (use: Game Designer); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
+
+**Lightning:** every 6 to 14 seconds, near one player outdoors, on the highest solid Spot of a column within 20. **1.2 seconds before:** a crackle, your flame leans, and a violet ring and thin line mark the Spot. It takes a quarter of full health within 1.5, never the last of it, breaks nothing and never falls in a Base. A **lamp post** takes every strike within 12: a lightning rod you can build. A falling light takes a tenth, on the same terms.
+
+## 6. Traps
+
+**The rule for every trap:** (1) its body can be seen before it is set off, with a small danger-colour part that glints even in the dark; (2) at least **0.5 s** and a sound of its own between setting off and harm; (3) never kills from full health; (4) can be picked up and built with.
+
+| On the list | Ours | Seen first by | Where | Step |
+|---|---|---|---|---|
+| Dart | **Pin organ** | Holes in the wall, a red key | Any cellar | 3 |
+| Boulder | **Hour weight** | Its chain | Deep Halls | 3 |
+| Geyser | **Steam valve** | A brass nozzle, wisps | Wheelhouse | 3 |
+| Trigger | **Trip thread**, **Spring plate** | The thread; raised brass | Anywhere | 3 |
+| Explosives | **Popper mine** | A fuse sticking out | Foundry | 3 |
+| Bouncing boulder | **Rubber drum** | Stripes, it wobbles | Heartworks | 8 |
+| Life boulder | **Paste flame**: looks like a spare flame, rolls | It does not flicker | Deep Halls | 5 |
+| Upside boulder | **Balloon weight**: falls **up** | A taut rope to the floor | Star Machine | 8 |
+| Rainbow boulder | **Paint drum**: leaves colours that hurt for 3 s | Drips | Sunk Ballroom | 5 |
+| Magma boulder | **Coal drum**: leaves a burning trail | Glow and smoke | Low Fires | 8 |
+| Dung boulder | **Glue pot**: slows, barely hurts | A sticky ring under it | Candle Works | 5 |
+| Rolling cactus | **Bramble wheel** | Thorns shiver | Wild Glasshouse | 7 |
+| Gas | **Soot bellows** | Black dust at its mouth | Under-streets | 5 |
+| TNT barrel | **Oil barrel**: a hit or a spark sets it off, 3 s | The label flame | Wheelhouse | 5 |
+| Cracked brick | **Cracked shelf**: breaks under you after 0.5 s | The crack, falling dust | Locked Library | 6 |
+| Rigged chest | **Ticking chest**: 1 s of ticking after the lid; step away | A thin red thread at the hinge. A friend can hold it shut with the Tether | Any, 1 chest in 30 | 5 |
+
+## 7. Seeds (step 8)
+
+They replace the list in [events-and-places.md](events-and-places.md) section 5. A seed changes the recipe or one World rule; the maker's checks run on every mix, and a mix that fails 20 attempts says so.
+
+### The nine special seeds
+
+Chosen from the New World list.
+
+**Both Troubles**
+The Hush starts in one half and the Crumble in the other.
+Both evils' finds, in one World.
+
+**Wax Works**
+Pools, rain and traps are wax; candle people's furniture everywhere.
+Sticky, slow and full of soft landings.
+
+**Iron Hour**
+Mobs and bosses hit harder and each boss gains one move from Very Hard.
+Better finds. A seed for players who have finished.
+
+**Birthday City**
+Lanterns everywhere, party hats, Residents arrive on the first day.
+Gentle and silly: the Parade can start at once.
+
+**Hungry Dark**
+Outside lamp light your own Light drains, and empty it costs health.
+Food matters: a meal slows the drain.
+
+**Harmless Walk**
+The sign at the start says there are no traps. There are five times as many.
+Every one still warns.
+
+**Upside Clock**
+You start in the Low Fires.
+The sky is the last place you reach.
+
+**One Roof**
+You start on one small roof in the High Spray with a lamp, a tree and a box.
+Everything else is far below or must be grown and fished.
+
+**Midnight Sharp** (joins them all)
+All eight above at once, with One Roof set in the Low Fires.
+Its own last boss: **All Hands**, the first three main bosses woken together (Game Designer).
+
+### The 38 secret seeds
+
+Each is words found on a plaque in some World. Once found, it is in the list and **may be mixed** with any other and with a special seed.
+
+| # | Name | The one change |
+|---|---|---|
+| 1 | High Water | sea level up to the Roofline |
+| 2 | Long Night | the clock stays in the Dim |
+| 3 | Loose Ceilings | chamber ceilings are rubble |
+| 4 | Raining Upwards | everywhere you jump higher and fall slower |
+| 5 | Every Lost Thing | the lost-property stall comes every Dim |
+| 6 | Everybody Home | the early Residents are there at the start |
+| 7 | Already Turned | the World begins after the Turning Point |
+| 8 | Sick City | every turnable Spot starts with the World's evil, but 60 round the start |
+| 9 | Wound Too Tight | the same with the Hurry |
+| 10 | Spotless | no starting patch of evil |
+| 11 | Restless Ground | creeping chances × 4 |
+| 12 | Two Libraries | a Locked Library near each edge |
+| 13 | No Sky | ground line at y = top − 8 |
+| 14 | Only Roofs | rock between chambers is air |
+| 15 | Wet Cellars | every chamber floor holds water 3 deep |
+| 16 | Dry City | no water pools |
+| 17 | Brass Cellars | pools below the Under-streets are molten brass |
+| 18 | Rich Seams | ore veins × 2 |
+| 19 | No Shears | Wick Snippers never appear |
+| 20 | Full Pockets | chests × 2 |
+| 21 | Pottery | pots × 3 |
+| 22 | Orchard Streets | trees × 3 |
+| 23 | Bare Streets | no trees; timber only from beams |
+| 24 | Rush Hour | Mob caps + 3 |
+| 25 | Nobody Out | no ordinary Mobs |
+| 26 | Golden Day | Gilded Mobs 1 in 20 |
+| 27 | Big Ones | every ordinary Mob is Winding |
+| 28 | Hooks Everywhere | fixed hooks × 5 |
+| 29 | Frozen Street | surface ground is ice |
+| 30 | Springy | a long fall bounces you |
+| 31 | Never Still | wind never below 25 |
+| 32 | Always Spraying | Spray without end |
+| 33 | Loud Sky | every Spray is a thunderstorm |
+| 34 | Unseen City | natural Blocks are drawn only inside your Light |
+| 35 | Wet Paint | every natural Block has a random paint |
+| 36 | Little Flame | your Light reaches half as far |
+| 37 | Bright Burns | in the Bright, outdoors, you lose 2% of health a second without a hat or shade, never the last of it |
+| 38 | Far Homes | each Team starts at its own lamp, far apart |
+
+**Who wins in a mix:** 8, 9, 10 and Both Troubles' patches: only one of 8, 9, 10. 15 or 16, not both. 22 or 23. With 25, seeds 24, 26 and 27 do nothing. 13, 14, Upside Clock and One Roof: only one. The New World list greys out what cannot join and says why.
+
+## What I doubt
+
+- **13, 14, One Roof and 38** are not small: each needs its own start and its own checks.
+- Block counts are untried: a made Biome may be too cheap, a natural one may not reach its number.
+- Creeping over a Large World may cost the Host too much; it may have to creep only in chunks seen.
+- Puddle Jack, Grit Whirl and All Hands are only names here.
