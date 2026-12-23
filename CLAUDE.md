@@ -191,4 +191,4 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 ### Team
 
-When handing off work, requesting a review, or routing across roles, read `docs/agents/team.md` for the 14-role roster, T3 thread IDs, and SDD/Unity workflow rules.
+When handing off work, requesting a review, or routing across roles, read `docs/agents/team.md` for the 14-role roster and SDD/Unity workflow rules.
