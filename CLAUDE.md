@@ -132,6 +132,8 @@ python tools/rules.py WorldTests   # only those whose name contains this
 
 - What needs no engine lives in `Lantern/Rules` (assembly `Lantern.Rules`), its tests in `Lantern/Tests/Rules`. What belongs there and how a rule is written: `docs/adr/0002-rules-without-the-engine.md`. Write the test first and see it fail.
 - The numbers behind `BlockKind`, `WallKind`, `BlockShape`, `Sickness` and a Block's marks, and the bytes of a packed `Chunk`, are in saved Worlds. Never change one; add new kinds at the end.
+- The same holds for `ItemKind`, `Tuning` and the bytes of a packed `Bag`. A new `BlockKind` that can be dug needs an item in the table in `Item.cs`; a test says so.
+- Every chance goes through `Rolls`, with the player's Luck. Things move between bags and the World only through `LooseItems`, so that none is copied or lost.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
 ### Check without Unity
