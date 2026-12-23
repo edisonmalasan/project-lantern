@@ -201,9 +201,9 @@ namespace Lantern.Tests
             bell.StartFight();
             yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Fighting, "the fight to start");
             bell.Clapper.TakeHit(99, null);
-            yield return HostGuestRig.WaitUntil(
-                () => bell.IsClapperBroken && bell.Phase == BellPhase.Fighting, "the second phase");
-            bell.ForceAttack(BellMove.Slam, host);
+            yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Breaking, "the Clapper's pause");
+            yield return HostGuestRig.WaitUntil(() => bell.Phase == BellPhase.Fighting, "the second phase");
+            Assert.Greater(bell.ForceAttack(BellMove.Slam, host), 0);
             var slam = (SlamPattern)bell.Pattern;
             yield return HostGuestRig.WaitUntil(() => bell.PatternTime >= slam.Lands + 0.3f, "the bell to be stuck");
             // Held for longer than a Slam stays down by itself.
@@ -220,7 +220,7 @@ namespace Lantern.Tests
             var input = new ScriptedInput();
             Movement(newcomer).InputSource = input;
             // Beside the bell, on its right.
-            Place(newcomer, new Vector2(host.transform.position.x + 2.2f, 0f));
+            Place(newcomer, new Vector2(bell.BellCentre.x + 2.2f, 0f));
             yield return new WaitForSeconds(2f);
 
             Assert.IsTrue(copy.Pattern is SlamPattern seen && seen.IsStuck(copy.PatternTime), "Stuck on both screens.");
