@@ -102,6 +102,9 @@ namespace Lantern
 
         internal void ReportHit(int swing, Damageable target) => CountHitOnHost(swing, target);
 
+        /// <summary>Host only: the swing being counted does not hurt this after all.</summary>
+        internal void Spare(Damageable thing) => counted.Add(thing);
+
         private void Update()
         {
             if (swinging)

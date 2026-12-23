@@ -8,6 +8,8 @@ namespace Lantern.Tests
     /// <summary>How a fight begins, begins again after everyone falls, and is over, on a slow connection.</summary>
     public sealed class BellArenaTests : BellTestBase
     {
+        private float usualSwing;
+
         [UnityTest]
         public IEnumerator JumpingUpAndHittingTheClapperStartsTheFightOnBothScreens([Values] bool hostHits)
         {
@@ -41,6 +43,43 @@ namespace Lantern.Tests
             Assert.AreEqual(20, bell.Clapper.Health);
             Assert.AreEqual("", look.Hint);
             Assert.AreEqual(1f, look.HealthShare);
+        }
+
+        [UnityTest]
+        public IEnumerator TheSwingThatStartsTheFightDoesNotHurtTheBell([Values] bool hostHits)
+        {
+            // Long enough to be still out when the swinger's screen learns that the fight has started.
+            usualSwing = CombatSettings.Current.swingActiveSeconds;
+            CombatSettings.Current.swingActiveSeconds = 0.6f;
+            yield return EnterArena();
+            LanternVitals hitter = hostHits ? host : guest;
+            // Held in the air where one upward swing reaches the Clapper and the Bell above it.
+            var there = new Vector2(0f, 3.4f);
+            // The Host believes a Guest's hit only once it has seen the Guest there.
+            yield return HoldAt(hitter, there, 0.5f);
+            Assert.IsTrue(hitter.GetComponent<LanternBlade>().Swing(SwingDirection.Up));
+            yield return HoldAt(hitter, there, 1f);
+
+            Assert.AreEqual(BellPhase.Fighting, bell.Phase);
+            Assert.AreEqual(80, bell.Health, "The same swing hurt the Bell.");
+        }
+
+        private IEnumerator HoldAt(LanternVitals spirit, Vector2 there, float seconds)
+        {
+            float until = Time.time + seconds;
+            while (Time.time < until)
+            {
+                Place(spirit, there);
+                yield return new WaitForFixedUpdate();
+            }
+        }
+
+        [TearDown]
+        public void PutTheSwingBack()
+        {
+            if (usualSwing > 0f)
+                CombatSettings.Current.swingActiveSeconds = usualSwing;
+            usualSwing = 0f;
         }
 
         [UnityTest]

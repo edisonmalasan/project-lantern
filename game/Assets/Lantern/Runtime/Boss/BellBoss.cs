@@ -686,7 +686,12 @@ namespace Lantern
         // counting at once, though: it must not hurt anyone while the change waits.
         private void OnClapperHurt(int damage, LanternBlade attacker)
         {
-            if (Phase != BellPhase.Waiting || queued.Count > 0)
+            if (Phase != BellPhase.Waiting)
+                return;
+            // The swing that starts the fight must not also hurt the Bell, which it may still be touching.
+            if (attacker != null)
+                attacker.Spare(health);
+            if (queued.Count > 0)
                 return;
 
             // The first puts the Clapper's health back, counting who is playing now.
