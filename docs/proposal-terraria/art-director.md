@@ -13,7 +13,7 @@
 | Hard edges | Grass and dust over seams | Little |
 | Flat depth | Painted layers behind | The view, once underground |
 
-**Danger colours** need calm behind them. Glowing ores and torches compete. Lava would share the Snare's orange; a violet or red evil biome would hide warnings.
+**Danger colours** need calm behind them. Glowing ores compete. Lava would share the Snare's orange; a violet or red evil biome would hide warnings.
 
 ## The six groups
 
@@ -28,7 +28,7 @@
 
 ## How much to draw
 
-**Basis:** the first fight uses 139 picture parts and took about seven review rounds: 20 parts a round. Drawing is quick here; keeping hundreds of parts good and alike is slow.
+**Basis:** the first fight uses 139 picture parts and took about seven review rounds: 20 parts a round. Drawing is quick here; keeping hundreds alike is slow.
 
 | Option | New parts | Review rounds |
 |---|---|---|
@@ -48,7 +48,7 @@
 | Enemies: 80 to 150, each 8 to 15 | 640 to 2,250 |
 | Bosses: 10 to 15, each 43 like the Bell | 430 to 645 |
 
-Armour assumes one shared body. Ours differ, so it could be up to four times more.
+Armour assumes one shared body. Ours differ, so up to four times more.
 
 ## Option C: beautiful silt
 
@@ -57,7 +57,7 @@ Armour assumes one shared body. Ours differ, so it could be up to four times mor
 - **Darkness:** players' lamps light soft circles, wider with more Light. It never hides a danger, a hook or a friend's lamp.
 - **Shared with today's art:** characters, hooks, thread, walls, dust, glows. New: silt, buried rooms, finds.
 
-This suits "one light in the dark" better than anything else proposed.
+Nothing else proposed suits "one light in the dark" better.
 
 ## Verdicts
 
@@ -80,8 +80,6 @@ This suits "one light in the dark" better than anything else proposed.
 | B | Nearest Silksong | Lamp heads, clock parts, fewer Gothic arches | Style drifts | One furnished Base corner |
 | C | Same, plus one dark place | Silt lit by players | Looks like pasted mud | One picture, three ways: squares, smoothed, round bites |
 | D | Terraria at first glance | Lamp heads, thread | Ordinary look, lost warnings | One picture: a Slam among blocks, beside today's room |
-
-These tries are pictures and need no Unity.
 
 ## Recommendation
 
