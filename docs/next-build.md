@@ -91,7 +91,7 @@ Open **Controls** and **Settings**. Check that no words are cut off at the sides
 
 Press **Play** in one. In the other, type `127.0.0.1` and press **Join**. Keys reach only the window you clicked last.
 
-- You are gold with an arrow in each window, and the other player is green.
+- The player who pressed **Play** is gold and the one who joined is green, in both windows. In each window an arrow marks your own.
 - Run, swing and heal in one window. The other shows the same.
 - Let one player fall. The Ghost is clear, and standing next to it brings them back.
 - Let both fall. The fight starts again in both windows.
