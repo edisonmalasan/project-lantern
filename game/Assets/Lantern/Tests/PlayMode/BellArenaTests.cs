@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -43,6 +44,40 @@ namespace Lantern.Tests
             Assert.AreEqual(20, bell.Clapper.Health);
             Assert.AreEqual("", look.Hint);
             Assert.AreEqual(1f, look.HealthShare);
+        }
+
+        [UnityTest]
+        public IEnumerator WhenABeatenBellHangsAgainEveryoneIsFreshWhereTheyAre([Values] bool hostFell)
+        {
+            settings.defeatResetSeconds = 1.5f;
+            settings.restSeconds = 100f;
+            yield return EnterArena(badConnection: true);
+            yield return StartFight();
+            LanternVitals fallen = hostFell ? host : guest, fallenOnHost = hostFell ? host : guestOnHost;
+            LanternVitals otherOnHost = hostFell ? guestOnHost : host;
+            Place(fallen, new Vector2(7f, 0f));
+            yield return new WaitForSeconds(0.5f);
+            otherOnHost.AddLight(5);
+            fallenOnHost.AddLight(3);
+            Assert.IsTrue(otherOnHost.Hurt(2));
+            Assert.IsTrue(fallenOnHost.Hurt(99));
+            yield return HostGuestRig.WaitUntil(
+                () => fallen.GetComponent<LanternGhost>().IsGhost, "the fallen player to be a Ghost");
+            float where = fallen.transform.position.x;
+
+            bell.GetComponent<Damageable>().TakeHit(999, null);
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Phase == BellPhase.Defeated, "the win");
+            Assert.AreEqual(3, otherOnHost.Health, "Nothing changes until the Bell hangs again.");
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Phase == BellPhase.Waiting, "the Bell to hang again");
+
+            var everyone = new[] { host, guest, guestOnHost, hostOnGuest };
+            yield return HostGuestRig.WaitUntil(
+                () => everyone.All(player => player.Health == 5 && player.Light == 0
+                    && !player.GetComponent<LanternGhost>().IsGhost),
+                "everyone to be fresh on both screens");
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(where, fallen.transform.position.x, 0.3f, "The Ghost stood up where it was.");
+            Assert.AreEqual(0f, fallen.GetComponent<GhostView>().Black, "No fade.");
         }
 
         [UnityTest]

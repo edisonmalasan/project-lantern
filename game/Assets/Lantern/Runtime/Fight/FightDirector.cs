@@ -48,6 +48,23 @@ namespace Lantern
                 player.FadeOut();
         }
 
+        /// <summary>
+        /// Host only: full health and no Light for everyone, at once, and every Ghost stands up where it floats.
+        /// No fade, and nobody is moved. For between one fight and the next.
+        /// </summary>
+        public void MakeEveryoneFresh()
+        {
+            if (IsRestarting || !network.IsServerStarted)
+                return;
+
+            foreach (LanternGhost player in players)
+            {
+                player.Vitals.StartAgain();
+                player.SetGhost(false);
+                player.SetReviveProgress(0f);
+            }
+        }
+
         internal void Add(LanternGhost player) => players.Add(player);
 
         internal void Remove(LanternGhost player) => players.Remove(player);

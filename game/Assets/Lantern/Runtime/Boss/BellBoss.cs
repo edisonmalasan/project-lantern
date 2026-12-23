@@ -344,7 +344,10 @@ namespace Lantern
                 ChooseAttack();
             // A beaten Bell hangs again after a while, for another go.
             else if (Phase == BellPhase.Defeated && Time.time >= defeatResetAt && queued.Count == 0)
+            {
+                director.MakeEveryoneFresh();
                 queued.Enqueue(BellPhase.Waiting);
+            }
 
             ApplyQueued();
             // After the changes, so that a Snare cancelled by the blow that beat the boss or broke the Clapper
