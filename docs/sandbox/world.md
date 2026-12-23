@@ -243,7 +243,7 @@ It leaves out spreading, time, weather, traps and water.
 ssssssssssssssssssssssssssssssssssssssssssssssssssss
 ```
 
-`#` stone (sound), `d` rubble and `s` silt (loose: no thread), `=` the Belfry's frame (its edge is shown), `.` air, `S` start, `L` lamp, `o` hook, `c` chest, `F` spare flame, `p` pot, `v` brass ore.
+`#` stone (sound), `d` rubble and `s` silt (loose: no thread), `=` the Belfry's frame (drawn small here; the real one is about 28 by 13), `.` air, `S` start, `L` lamp, `o` hook, `c` chest, `F` spare flame, `p` pot, `v` brass ore.
 
 It is a sketch of what step 4 should cut: two chambers with ceilings to swing from, a shaft down, and ground to dig. It has not been walked by a checker.
 
