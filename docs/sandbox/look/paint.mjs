@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { B, W, H, N, clamp, mix, smooth, light, hash, Sheet, lift, area, pen, halo, place } from './brush.mjs';
 import { readPng, writePng, fromLinear, toLinear } from '../../design-system/tools/sheet.mjs';
-import { C, COLS, ROWS, cover, deep, ground, here, letter, paint, resources, rim, root, say, shine, token } from './cave.mjs';
+import { C, cover, deep, ground, here, paint, resources, rim, root, say, shine, token } from './cave.mjs';
 import { HOOK, REED, WICK, lightAt, shineLamps } from './lamps.mjs';
 import { open, paintBehind } from './behind.mjs';
 import { lampcaps, oreGlints, platform, streetLamp } from './made.mjs';

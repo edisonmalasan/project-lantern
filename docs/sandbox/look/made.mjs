@@ -1,7 +1,7 @@
 // Single things in the cave that look the same whichever way the ground is drawn: ore, cracks, a built house, the platform, the lamps.
-import { B, W, N, clamp, mix, smooth, light, blend, hash, noise, hills, lift, area, pen, dot, halo, curve } from './brush.mjs';
+import { B, W, N, clamp, mix, smooth, light, blend, hash, noise, lift, area, pen, dot, halo, curve } from './brush.mjs';
 import { C, EDGE, PALE, STONE, UMBER, UMBER_PALE, deep, each, edge, glows, grey, ground, kind, letter, paint, rim, shine, wash } from './cave.mjs';
-import { CAP, LAMP, lightAt } from './lamps.mjs';
+import { CAP, LAMP } from './lamps.mjs';
 import { grains } from './trim.mjs';
 
 // ---------------------------------------------------------------- Brass ore
@@ -17,11 +17,12 @@ const SCRAPS = [
  * One ore Block, or several that touch and so make a vein: a dark socket in the stone, packed with large bent scraps that the
  * stone partly covers. It must say "in the wall, dig here" even when the picture is small.
  */
-export function ore(cells) {
+export function ore(cells, { key = (x, y) => [x, y], stars = glints } = {}) {
   const has = (x, y) => cells.some(([i, j]) => i === x && j === y), socket = new Float32Array(N), inner = new Float32Array(N);
   const hollow = grow => { for (const [x, y] of cells) {
-    area([curve(Array.from({ length: 11 }, (_, k) => { const a = (k + 0.7 * hash(x * 7 + k, y, 233)) / 11 * Math.PI * 2, q = 0.36 + 0.14 * hash(x * 11 + k, y, 230) + grow; return [x + 0.5 + Math.cos(a) * q * 1.04, y + 0.5 + Math.sin(a) * q]; }), 1, true)]);
-    for (const [i, j] of [[1, 0], [0, 1]]) if (has(x + i, y + j)) { const w = 0.31 + 0.07 * hash(x, y, 235 + i) + grow, m = 0.16 * (hash(x, y, 231 + i) - 0.5); const side = way => [0, 0.2, 0.38, 0.55, 0.74, 1].map((t, k) => [0.5 + t, way * (w + (k % 5 ? 0.09 * (hash(x * 9 + k, y * 9 + way, 237 + i) - 0.4) : 0)) + m * (t - 0.5)]); area([[...side(-1), ...side(1).reverse()].map(([t, q]) => i ? [x + t, y + 0.5 + q] : [x + 0.5 + q, y + t])]); }
+    const [kx, ky] = key(x, y);
+    area([curve(Array.from({ length: 11 }, (_, k) => { const a = (k + 0.7 * hash(kx * 7 + k, ky, 233)) / 11 * Math.PI * 2, q = 0.36 + 0.14 * hash(kx * 11 + k, ky, 230) + grow; return [x + 0.5 + Math.cos(a) * q * 1.04, y + 0.5 + Math.sin(a) * q]; }), 1, true)]);
+    for (const [i, j] of [[1, 0], [0, 1]]) if (has(x + i, y + j)) { const w = 0.31 + 0.07 * hash(kx, ky, 235 + i) + grow, m = 0.16 * (hash(kx, ky, 231 + i) - 0.5); const side = way => [0, 0.2, 0.38, 0.55, 0.74, 1].map((t, k) => [0.5 + t, way * (w + (k % 5 ? 0.09 * (hash(kx * 9 + k, ky * 9 + way, 237 + i) - 0.4) : 0)) + m * (t - 0.5)]); area([[...side(-1), ...side(1).reverse()].map(([t, q]) => i ? [x + t, y + 0.5 + q] : [x + 0.5 + q, y + t])]); }
     if (has(x + 1, y) && has(x, y + 1) && has(x + 1, y + 1)) area([[[x + 0.5, y + 0.5], [x + 1.5, y + 0.5], [x + 1.5, y + 1.5], [x + 0.5, y + 1.5]]]);
   } };
   hollow(0); lift((i, a) => { socket[i] = a * ground[i]; }); hollow(-0.05); lift((i, a) => { inner[i] = a * ground[i]; });
@@ -33,7 +34,7 @@ export function ore(cells) {
   const heaps = cells.map(([x, y]) => [x, y, 1]); for (const [x, y] of cells) for (const [i, j] of [[1, 0], [0, 1]]) if (has(x + i, y + j)) heaps.unshift([x + i / 2, y + j / 2, 0]);
   for (const [x, y] of cells) if (has(x + 1, y) && has(x, y + 1) && has(x + 1, y + 1)) heaps.unshift([x + 0.5, y + 0.5, null]);
   for (const [x, y, whole] of heaps) {
-    const h = k => hash(x * 26 + k, y * 34, 240), turn0 = h(0) * 6.28;
+    const [kx, ky] = key(x, y), h = k => hash(kx * 26 + k, ky * 34, 240), turn0 = h(0) * 6.28;
     // The largest lie at the bottom of the heap. The first is in the middle, the others lean on it.
     (whole ? [[0.05, 0.43], [0.24, 0.36], [0.26, 0.33], ...(h(1) > 0.45 ? [[0.3, 0.26]] : [])] : [[0.06, whole === 0 ? 0.3 : 0.38]]).forEach(([off, r], n) => {
       const a = turn0 + n * 2.2 + 0.6 * h(n + 2), turn = 6.28 * h(n + 8), cx = x + 0.5 + Math.cos(a) * off, cy = y + 0.5 + Math.sin(a) * off, at = ([u, v]) => [cx + (u * Math.cos(turn) - v * Math.sin(turn)) * r, cy + (u * Math.sin(turn) + v * Math.cos(turn)) * r];
@@ -43,12 +44,12 @@ export function ore(cells) {
       if (fold) lay([fold.map(at)], C['bronze-dark'], 0.72, 0.2);
       for (const q of holes) { const [u, v] = at(q); dot(u, v, r * 0.11 + 0.006); lift((i, a) => { paint.put(i, C.abyss, a * inner[i]); for (let k = 0; k < 3; k++) shine.rgb[i * 3 + k] *= 1 - a * inner[i]; }); }
       for (let k = 0; k < out.length; k++) { const p = out[k], q = out[(k + 1) % out.length]; if (q[0] - p[0] > Math.abs(q[1] - p[1]) * 0.3) { pen([p, q], 2.6); lift((i, a) => { const w = a * inner[i]; paint.put(i, light('#e9d7a4'), w); shine.add(i, light('#e9d7a4'), 0.16 * w * seen(i)); }); } }
-      if (n === 1) glints.push([cx + 0.04, cy - r * 0.62]);
+      if (n === 1) stars.push([cx + 0.04, cy - r * 0.62]);
     });
   }
   // Splinters of the stone lie over the brass, so that it sits in the wall and not on it.
   for (const [x, y] of cells) for (let k = 0; k < 7; k++) {
-    const h = q => hash(x * 31 + k, y * 37, 250 + q), a = (k + 0.6 * h(0)) / 7 * Math.PI * 2, u = Math.cos(a), v = Math.sin(a); if (has(x + Math.sign(Math.round(u)), y) && Math.abs(u) > 0.6 || has(x, y + Math.sign(Math.round(v))) && Math.abs(v) > 0.6 || h(1) < 0.25) continue;
+    const [kx, ky] = key(x, y), h = q => hash(kx * 31 + k, ky * 37, 250 + q), a = (k + 0.6 * h(0)) / 7 * Math.PI * 2, u = Math.cos(a), v = Math.sin(a); if (has(x + Math.sign(Math.round(u)), y) && Math.abs(u) > 0.6 || has(x, y + Math.sign(Math.round(v))) && Math.abs(v) > 0.6 || h(1) < 0.25) continue;
     const at = (q, w) => [x + 0.5 + u * q - v * w, y + 0.5 + v * q + u * w], tip = 0.25 + 0.09 * h(2), wide = 0.1 + 0.09 * h(3), shard = [at(0.52, -wide), at(tip + 0.06, -wide * 0.55), at(tip, wide * 0.1), at(tip + 0.1, wide * 0.7), at(0.52, wide)];
     pen(shard, 5); lift((i, a) => { const w = a * socket[i] * 0.9; paint.put(i, C.abyss, w); for (let q = 0; q < 3; q++) shine.rgb[i * 3 + q] *= 1 - w; });
     area([shard]); lift((i, a) => { const w = a * socket[i]; paint.put(i, blend(STONE[0], STONE[1], 0.35 + 0.5 * h(4)), w); for (let q = 0; q < 3; q++) shine.rgb[i * 3 + q] *= 1 - w; });
@@ -62,6 +63,7 @@ export function ore(cells) {
     if (rimUp > 0) { paint.put(i, PALE, 0.85 * rimUp); shine.add(i, light('#d9c793'), 0.13 * rimUp * seen(i)); } if (low > 0) paint.put(i, PALE, 0.35 * low);
   }
 }
+export const star = (x, y) => glints.push([x, y]);
 /** Hard pale stars, one for each ore Block. They are seen further than the brass. Call it last. */
 export function oreGlints() {
   for (const [x, y] of glints) {

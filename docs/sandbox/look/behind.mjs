@@ -1,6 +1,6 @@
 // What lies behind the ground: the deep city where nobody closed the back wall, and the natural back wall.
 import { join } from 'node:path';
-import { B, W, H, N, clamp, mix, smooth, blend, hash, noise, hills, Sheet, lift, pen, place } from './brush.mjs';
+import { B, W, H, N, clamp, mix, smooth, blend, hash, noise, hills, Sheet, pen, place } from './brush.mjs';
 import { readPng } from '../../design-system/tools/sheet.mjs';
 import { C, PALE, UMBER, UMBER_DARK, around, dug, edge, grey, ground, kind, letter, paint, resources, say, shine, wash } from './cave.mjs';
 

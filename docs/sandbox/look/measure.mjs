@@ -1,6 +1,6 @@
 // How far the ground that is painted strays from the ground that is solid, and whether anything has the colour of a danger.
 import { B, W, H, N, clamp } from './brush.mjs';
-import { C, COLS, ROWS, borders, cover, dug, ground, kind } from './cave.mjs';
+import { C, borders, cover, dug, ground, kind } from './cave.mjs';
 
 export function measure(data, LINEAR8, way) {
   const steps = (way.truth?.() ?? borders(kind)).flat(), near = new Map();

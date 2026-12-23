@@ -1,6 +1,6 @@
 // Way B: the game counts in half Blocks. Boulders, broken masonry and tongues of silt lie under the grid, and the half Blocks simply cut through them.
-import { B, W, N, clamp, mix, smooth, blend, hash, noise, hills, lift, pen, nearest } from './brush.mjs';
-import { C, COLS, PALE, ROWS, STONE, UMBER, UMBER_DARK, UMBER_PALE, around, borders, deep, dug, each, edge, fill, grey, ground, inBuilt, inStone, kind, letter, paint, pieces, say, wash } from './cave.mjs';
+import { B, W, N, clamp, mix, smooth, blend, hash, noise, hills, pen, nearest } from './brush.mjs';
+import { C, COLS, PALE, ROWS, STONE, UMBER, UMBER_DARK, UMBER_PALE, around, borders, deep, dug, each, edge, fill, ground, inBuilt, inStone, kind, letter, paint, pieces, say, wash } from './cave.mjs';
 import { HOOK } from './lamps.mjs';
 import { boards, cracks, dressed, ore } from './made.mjs';
 import { above, drawLines, fallen, findFeet, grass, topLine } from './trim.mjs';

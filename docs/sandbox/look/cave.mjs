@@ -80,7 +80,7 @@ export const cover = new Float32Array(N), rim = new Float32Array(N);
 /** The drawn edge, as short pieces: [from, to] with the step of the true edge it belongs to, and its style. */
 export const pieces = [];
 /** For each pixel the nearest piece and how far off it is, in Blocks. */
-export const edge = { far: null, who: null };
+export const edge = { far: new Float32Array(N), who: null };
 export const fill = (sheet, loops) => { area(loops); lift((i, a) => { sheet[i] = Math.max(sheet[i], a); }); };
 export const wash = (c, a = 1, where) => lift((i, q) => { const w = where ? where[i] : 1; if (w > 0) paint.put(i, c, q * a * w); });
 export const glows = (c, a = 1) => lift((i, q) => shine.add(i, c, q * a));
