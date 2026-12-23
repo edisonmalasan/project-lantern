@@ -84,12 +84,11 @@ namespace Lantern.Tests.Rules
         public void AFrameNeverOpens() => Assert.IsNull(Digging.SecondsFor(default(Block).Placed(BlockKind.Frame), 10));
 
         [Test]
-        public void ABlockWithoutAPlaceInTheTableIsAnError() =>
-            Assert.Multiple(() =>
-            {
-                Assert.Throws<ArgumentOutOfRangeException>(() => Digging.GroundOf((BlockKind)60000));
-                Assert.Throws<ArgumentOutOfRangeException>(() => Digging.HardnessOf((BlockKind)60000));
-            });
+        public void ABlockWithoutAPlaceInTheTableIsAnError()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => Digging.GroundOf((BlockKind)60000));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Digging.HardnessOf((BlockKind)60000));
+        }
 
         [Test]
         public void ABlockThatIsSwitchedOffHoldsNoThread()
