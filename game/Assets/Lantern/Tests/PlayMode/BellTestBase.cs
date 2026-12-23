@@ -96,6 +96,17 @@ namespace Lantern.Tests
             yield return new WaitForSeconds(0.4f);
         }
 
+        /// <summary>Keeps a Lantern Spirit in one place on every screen, also in the air.</summary>
+        protected IEnumerator HoldAt(LanternVitals spirit, Vector2 there, float seconds)
+        {
+            float until = Time.time + seconds;
+            while (Time.time < until)
+            {
+                Place(spirit, there);
+                yield return new WaitForFixedUpdate();
+            }
+        }
+
         /// <summary>Where a Lantern Spirit is, measured like the attacks: from the middle of the floor.</summary>
         protected Vector2 InRoom(LanternVitals spirit) => spirit.transform.position - arena.transform.position;
 
