@@ -312,28 +312,28 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 
 | # | Mob | Material: its use | Second thing | Special thing, rarity |
 |---|---|---|---|---|
-| 1 | Trundler ★ | Scrap: first weapons | Felt: quiet furniture, soles | Felt Soles, Ticking |
-| 2 | Wick Snipper ★ | Snipper iron: better picks | Thread wax: dyes | Second Knot, Ticking |
-| 3 | Downpipe ★ | Lead pipe: pumps and pipes for building | Water shot | Spare Fuse, Ticking |
-| 4 | Silt Diver ★ | Silt pearl: Lamplighter pieces | Air potion | Lamplighter lamp cage, Ticking |
-| 5 | Moth Lamp ★ | Paper wing: Spark recipes, lanterns | Lamp oil | Porch Light, Ticking |
-| 6 | Button Thief ★ | Button: Flock recipes | Its stolen coins | Button Mice, Ticking |
-| 7 | Lost Postman | Stamp: Quests, notice boards | A letter: a map to a chest | Returned Post, Chiming |
-| 8 | Salvage Crane | Magnet iron: an item that pulls drops to you | Fishing bait | Ear Trumpet, Ticking |
-| 9 | Oiler | Oil: machines, fire traps | Slick shot | Boiler Suit boots, Chiming |
-| 10 | Stilt Wheel | Cog: machines, wheels | Spring | Folding Wheel (something to ride), Striking |
-| 11 | Tin Snapper | Riveted plate: see-through tank Blocks | Food fish | Kitemaker boots, Chiming |
-| 12 | Frost Porter | Cold iron ore: the stage 3 metal, once your forge can melt it | Ice Blocks | Porter's Grips (Accessory), Ticking |
-| 13 | Angry Gardener | Living wood: furniture, farms | Seeds | Living Coat (Armour without a set), Chiming |
-| 14 | Kite Warden | Kite cloth: gliding gear | Long string: rope Blocks | Kite Family, Chiming |
-| 15 | Gale Coat | Storm cloth: wind machines | Bottled gust | Storm Rooster, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
-| 16 | Latecomer | Pale spring: stage 7 weapons | Time potion | One Second Late, Midnight |
-| 17 | Stand-in | Grease paint: Outfits | A mask to wear | Your Double, Midnight |
-| 18 | Hush Figure | Hush glass: tuning bells | Hush dust: traps | Stopped Button (Accessory), Ticking |
-| 19 | Humming Top | Tight spring: springboard Blocks | Music box: furniture | Toymaker coat, Chiming |
-| 20 | Furnace Cook | White slag: best Blocks and metal | Heat potion | Two Halves lamp cage, Striking |
-| 21 | Scaler | Green bronze: tuning bells | Patina pot: a dye, weak floors to build | Loose Button (Accessory), Ticking |
-| 22 | Hinge Hound | Green bronze: tuning bells | Stiff hinge: trapdoors | Squeaky Pup (a pet), Chiming |
+| 1 | Trundler ★ | Scrap: first weapons, lamps | Felt: beds, rugs, Outfits | Felt Soles, Ticking |
+| 2 | Wick Snipper ★ | Snipper iron: better axe and hammer, Lamplighter boots | Thread wax: dyes, Rope shots | Second Knot, Ticking |
+| 3 | Downpipe ★ | Lead pipe: lamp posts, pumps, Boiler Suit coat | Water shot | Spare Fuse, Ticking |
+| 4 | Silt Diver ★ | Silt pearl: Lamplighter lamp cage, pearl lamps | Air potion: for water. Until there is any, a second silt pearl | Lamplighter lamp cage, Ticking |
+| 5 | Moth Lamp ★ | Paper wing: paper lanterns, two coats | Lamp oil: lamps, waking a beaten boss again | Porch Light, Ticking |
+| 6 | Button Thief ★ | Button: beds, Toymaker lamp cage | Its stolen coins | Button Mice, Ticking |
+| 7 | Lost Postman | Stamp: notice boards, the Games Post | A letter: a map to a chest | Returned Post, Chiming |
+| 8 | Salvage Crane | Magnet iron: the Clock Bench, a magnet that pulls drops to you | Fishing bait | Ear Trumpet, Ticking |
+| 9 | Oiler | Oil: Boiler Suit boots, pumps | Slick shot | Boiler Suit boots, Chiming |
+| 10 | Stilt Wheel | Cog: machines, Boiler Suit lamp cage, the drowned watch | Spring: tickers, spring traps | Folding Wheel (something to ride), Striking |
+| 11 | Tin Snapper | Riveted plate: see-through tank Blocks, the drowned watch | Food fish | Kitemaker boots, Chiming |
+| 12 | Frost Porter | Cold iron ore: the stage 3 metal, once your forge can melt it | Ice Blocks: Frost shots, Mint ice | Porter's Grips (Accessory), Ticking |
+| 13 | Angry Gardener | Living wood: furniture, Kitemaker lamp cage | Seeds | Living Coat (Armour without a set), Chiming |
+| 14 | Kite Warden | Kite cloth: the Glider, Glassblower boots, the kite | Long string: rope Blocks, the kite | Kite Family, Chiming |
+| 15 | Gale Coat | Storm cloth: wind machines, Storm Rooster | Bottled gust | Storm Rooster, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
+| 16 | Latecomer | Pale spring: Two Halves coat, the Carried Flame | Time potion | One Second Late, Midnight |
+| 17 | Stand-in | Grease paint: Two Halves boots, the Stage Outfit | A mask to wear | Your Double, Midnight |
+| 18 | Hush Figure | Hush glass: tuning bells, Glassblower lamp cage | Hush dust: Hush traps | Stopped Button (Accessory), Ticking |
+| 19 | Humming Top | Tight spring: thunder tin, springboards, Toymaker coat | Music box: Singing Tower | Toymaker coat, Chiming |
+| 20 | Furnace Cook | White slag: white slag Blocks, Two Halves lamp cage | Heat potion | Two Halves lamp cage, Striking |
+| 21 | Scaler | Green bronze: tuning bells, Glassblower lamp cage | Patina pot: a dye, weak floors to build | Loose Button (Accessory), Ticking |
+| 22 | Hinge Hound | Green bronze: tuning bells, Glassblower lamp cage | Stiff hinge: trapdoors | Squeaky Pup (a pet), Chiming |
 
 **Armour:** every piece can also be made at a bench, so nobody waits for luck. Mobs drop five of the eighteen pieces as a shortcut (4, 9, 11, 19, 20).
 

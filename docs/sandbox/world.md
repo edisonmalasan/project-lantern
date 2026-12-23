@@ -34,7 +34,7 @@ Stone takes 2 swings at first. Better picks cut faster and 3 high. Digging must 
 | Medium | 3500 × 900 | about 6½ minutes | 2 to 4 |
 | Large | 5000 × 1200 | about 9 minutes | 4 |
 
-Lit lamps let you travel between them. The Host holds the World and sends each Guest the parts near them.
+You travel far in two ways only: between burning [great lamps](crafting-and-home.md#great-lamps), and by [the Long Thread](modes-and-together.md#the-long-thread) to a friend. An ordinary lit lamp is where you wake after falling, not a way to travel. The Host holds the World and sends each Guest the parts near them.
 
 | Layer, top down (Small) | Deep | What it is |
 |---|---|---|
@@ -84,7 +84,7 @@ Danger runs from 0 (safe) to 4.
 | Bank Vault | Polished iron, mirror bright | Slick walls: no thread | Coins | 3 |
 | Pin Cellar | Floors of pins | Cross by thread | An Accessory, on the far side | 3 |
 | Dark Square | Dead lamps in rows | Your light is short | A spare wick | 3 |
-| Fallen Clock Hand | A giant clock hand in a crater | Its length is a climbing beam | Hour metal for weapons | 3 |
+| Fallen Clock Hand | A giant clock hand in a crater | Its length is a climbing beam | Hour metal: upgrades without bars, a statue | 3 |
 | Hanging Rain | Drops hanging in the air | You jump higher and fall slowly | Undo water, which unmakes a crafted thing | 1 |
 | Drifting Roofs (High Spray) | Roofs held on spray | Long swings between them | Sky chest: a movement item | 2 |
 | Lamplighter's Room | A small furnished cellar | None | A chest and a lamp | 0 |
@@ -180,7 +180,7 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 8. **Lay ores** by depth: deeper is better. Where each one lies is below.
 9. **Fill water** as still pools. How they flow: [liquids](liquids.md).
 10. **Scatter finds** to the quota in section 8.
-11. **Set the start** and a lit lamp on the flat stretch. **Bury the Residents who knock:** Crumb about 8 blocks under the start, not beside the lamp, and no two Residents within 80 blocks of each other.
+11. **Set the start** and a lit lamp on the flat stretch. **Bury the Residents who knock:** Crumb about 8 blocks under the start, not beside the lamp, and no two Residents within 80 blocks of each other. The first playable step leaves the Residents out.
 12. **Check** (below). A failed check repairs the spot; a failed repair makes that region again.
 
 ### Where the ores are
@@ -257,11 +257,11 @@ Preparing the ground is part of the fun. Hiding in it must not win.
 | Size | 400 × 120 blocks (45 seconds across) |
 | Layers | Roofline (top 50), Under-streets (bottom 70). **Unlit caves and cellars count as dark,** so dark-only Mobs live there |
 | Biomes | Lamp Streets, Sunk Streets |
-| One of each find | Brass ore, pot, chest, spare flame, spare wick, Lampcap Cellar, Lamplighter's Room |
+| One of each find | Brass ore, pot, chest, spare flame, Lampcap Cellar, Lamplighter's Room |
 | Also | A few old drain pipes in cellar walls, for the Downpipe. Bed springs in old beds in empty houses, and flat stones in dry stream beds in the Sunk Streets |
 | Boss place | One Belfry with the Bell (built) |
 
-It leaves out spreading, time, weather, traps and water. Until there is water, the Silt Diver drops a second silt pearl instead of an air potion.
+It leaves out spreading, time, weather, traps, water and Residents. Crumb's knock under the start comes in the step after it. Spare wicks belong to stage 3, so there is none here. Until there is water, the Silt Diver drops a second silt pearl instead of an air potion.
 
 ### A slice of it, 52 × 22 blocks
 

@@ -330,6 +330,7 @@ Small ones that belong to one Biome: **Silt Rises**, **Night Shift**, Flood, Ski
 | **Helper key** | Each lets you have one more helper (was "key", which also opens doors) |
 | **Special shot** | A crafted extra for Shot, such as a Rope shot (was "load") |
 | Spare flame · spare wick | More health for good · room for more Light |
+| Carried Flame | Hung on the empty hook, it wakes The Two Who Went Up. It costs no health. On its card: *"Not yours. You are only bringing it."* Never shortened to "flame", which is health |
 | **Undo water** | Turns a crafted thing back into its parts (was "still water") |
 | Great lamp | A big lamp you travel between |
 

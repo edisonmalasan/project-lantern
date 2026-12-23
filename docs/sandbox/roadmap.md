@@ -1,0 +1,121 @@
+# The order of building
+
+Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #17. Written 2026-12-23 by the Producer (AI). It says **when** each part comes. What each part is stands in the other sheets.
+
+## Rules for every step
+
+1. **Two friends can play it online, and it is saved.** Nothing is built for one player first.
+2. **It is worth playing by itself,** even if the next step never came.
+3. **Dangerous things first.** What could break the plan is tried in plain shapes before anybody draws it.
+4. **A step ends with a zip and an evening with friends,** not with a list of finished code.
+5. **No dates yet.** We have never built a step of this kind, so any date would be made up. We write down how long each ticket of step 1 really takes, and only then estimate step 2.
+6. **Fewer items of a kind before fewer kinds.** Every feature keeps its place in this list. If a step takes too long, it gets fewer weapons, Mobs or furniture.
+
+## The steps
+
+| Step | In one sentence | New places | Bosses | Ends with |
+|---|---|---|---|---|
+| **0 The fight** | Today's game with its new look | The Belfry's room | Old Hush (the Bell) | Gate 1 |
+| **1 The first World** | Two friends dig, build and fight in one small World, and come back to it | Lamp Streets, Sunk Streets, 400 × 120 | Old Hush among Blocks | Gate 2 |
+| **2 A home** | Somebody moves in with you | The same, with Bright and Dim | Nobody Home | A Resident lives in a room you built |
+| **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, the Hush | Neverback | Four friends can each go their own way |
+| **4 Black water** | Water that flows, and everything the smallest version promises | Cisterns | The Little Minute, Lost Property | Gate 3: **the smallest version that deserves the name** |
+| **5 Our city** | Machines, carts, games against each other, building without limits | – | – | People show each other what they built |
+| **6 The Turning Point** | The first half of the story ends and the World changes for good | Frost Yard, Wave's Foot, Salt Flats, Locked Library, the Crumble | Overdue, Long Patience | The water drops |
+| **7 High wind** | The second half: harder, faster, stranger | Windy Roofs, Wild Glasshouse, Drifting Roofs, the Hurry | Tall Goodnight, Brass Contrary | – |
+| **8 Midnight** | The deepest places, the best weapons and the ending | Heartworks, Foundry, Star Machine, the Great Clock | The Two Who Went Up, The Keeper | The ending, then harder bosses and special seeds |
+
+**Early Access is possible after step 4, not before.** Whether, when and at what price stays with the user.
+
+## Where each feature begins
+
+The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begins" is the first step in which players have it. "Grows" is where most of the rest arrives.
+
+| Feature | Begins | Grows |
+|---|---|---|
+| 1.1 World made by the computer | 1: one size, one seed | 3 Small, 6 choice of evil and Medium, 8 Large and special seeds |
+| 1.2 Digging, trees, placing, back walls | 1 | 2 back walls |
+| 1.3 Slopes, half-Blocks, platforms | 1 platforms, and slopes the World maker cuts, **if #26 shows that you can walk up them** | 2 slopes and half-Blocks you hammer yourself |
+| 1.4 Depth layers | 1: two | 3 three, 7 High Spray, 8 Low Fires |
+| 1.5 Moving light | 1 | 3 glowing ores and Biomes |
+| 1.6 Liquids | 4 water | 5 buckets and pumps, 6 wax and the draining, 8 molten brass, undo water |
+| 1.7 Biomes | 1: two | 3, 4, 6, 7, 8. Small ones a few in each step |
+| 1.8 Spreading places and cleaning | 3 the Hush | 6 the Crumble, 7 the Hurry |
+| 1.9 Time, weather, dangers | 2 Bright and Dim | 3 rain and traps, 6 storms, 7 wind |
+| 2.1 Free building | 1 | 2 furniture and paint, 5 most of it |
+| 2.2 Rooms that count | 2 | |
+| 2.3 Residents, shops, coins, healing, Tunings, Quests | 2 Crumb, Peg, coins | 3 Dot and Quests, 4 Pling and Tunings, the rest one at a time |
+| 2.4 Happiness and great lamps | 3 | |
+| 3.1 Tools | 1 | A pick with stages 3, 4, 6 and 7; drill and chain saw 7 |
+| 3.2 Ores | 1 brass | 3 cold iron, 4 blue copper, 6 singing nickel, 7 thunder tin, 8 the last two |
+| 3.3 Stations | 1 workbench, Forge 2 | One forge step with each main boss |
+| 3.4 Recipes | 1: 29 of them | 167 in all |
+| 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4 growing and cooking |
+| 3.6 Fishing | 4 | 5 more liquids and pets |
+| 4.1 Classes | 1: all four | |
+| 4.2 Armour, Accessories, looks | 2 first Armour | 3 Accessories, 4 saved sets and dyes, 6 joining two |
+| 4.3 Tunings | 4 | |
+| 4.4 Movement gear | 1 hooks you place | Reel from Old Hush (3), Skim (4), carts and riding (5), extra jumps and wings (6, 7) |
+| 4.5 Growing for good | 1 a spare flame | 3 spare wicks |
+| 4.6 Boss progress and own loot | 1 | Every step |
+| 4.7 The World changes | 3 small changes after each boss | **6 the Turning Point** |
+| 4.8 Difficulty modes | 4 Gentle and the Steady Hand | 5 Free Build, 7 Hard, 8 Very Hard and One Wick |
+| 4.9 Many weapons and Rarity | **1: nine weapons, Rarity on every item** | The weapon plan below |
+| 5.1 World Events | 4 the Night of Lost Things | 5 to 8, one or two each |
+| 5.2 Finds | 1 pots, chests | 3 shrines and signposts, 6 locked chests |
+| 5.3 Machines | 5 | 7 |
+| 5.4 Notebook, pets, small animals, Firsts | 4 | 5 to 8 |
+| 6.1 Characters and Worlds saved separately | 1 | |
+| 6.2 Friends, own loot, boss grows with players | 1 | 5 duels and teams. Four players in four places: step 3, **if #26 shows that the Host can carry it** |
+
+**Weapons, 58 in all:** 9 in step 1. After that each step brings those of its bosses, its Mobs and its places, for all four Classes. No step brings fewer than four new ones, because they are what the user asked for most.
+
+## Step 1 in tickets
+
+Each is a small playable piece. **Every one is done only when** Host and Guest see the same with 150 ms and 2% loss, it is still there after closing and loading, and somebody else has reviewed it.
+
+| # | Ticket | What you can do afterwards | Needs |
+|---|---|---|---|
+| A | Own physics space for each side ([#36](https://github.com/edisonmalasan/project-lantern/issues/36)) | Nothing new. Without it no online test can check digging | – |
+| B | The trial ([#26](https://github.com/edisonmalasan/project-lantern/issues/26)) | Dig together in plain shapes. Thrown away afterwards | #13 |
+| C1 | A World of Blocks to move in | Run and dash on Blocks, up slopes and over single steps | A, B |
+| C2 | A friend joins the World | Join late, and never fall through ground that has not arrived | C1 |
+| C3 | The thread holds Blocks | Swing from any Firm Block, right on every PC | C1 |
+| D | Dig and place | Both at once, with the right tool chosen for you. The thread lets go of a dug Block | C2, C3 |
+| E | Leave and come back | World and character saved separately, with backups, and a plain screen to choose both | D |
+| F | Dark below, lamps above | Light from lamps and from you | C1 |
+| G1 | Drops and the bag | Pick up what you dig. Nothing is copied or lost on a bad connection | D, E |
+| G2 | Craft and store | Chest, workbench, crafting from chests, quick places | G1 |
+| H | A new World from a seed | Lamp Streets and Sunk Streets, checked so that nothing you need is out of reach | D, F |
+| I | Falling in a dug World | Ghosts float through ground; your last lamp; getting up in a narrow tunnel | C2, F |
+| J | Old Hush among Blocks | The Belfry in the World. Walls and trenches do not beat him | H, I |
+| K | The first three Mobs | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe | G1, H |
+| L | Springbow and Pocket Candle | All of Shot and Spark builds on these two | G2, K |
+| M | Brass, finds and Rarity | Forge 2, pots, chests, a spare flame, a sound for each Rarity | G2, H |
+| N | The next three Mobs | Silt Diver, Moth Lamp, Button Thief | K |
+| O | Street Lamp, Nine Skips, Low Note | Light and hook in one; a shot a friend can bat back | L, M |
+| P | Grumpy Box and Doorknocker | Flock begins | O, J |
+| Q | Find each other | Arrow, pings, better screens to choose a character and a World | E, H |
+| R | The Walking Kettle | A Helper that finds its way over dug ground: the least certain of all | P |
+| S | The evening with friends | The zip, the controls, the questions of gate 2 | All, or all but R |
+
+The Lead Programmer checked this list and split the tickets that were too big. **D is the one we trust least:** if #26 shows that taking back a refused dig is hard, it is split too.
+
+**Beside them, not after them:** the Artist draws Blocks, Mobs and weapons, and the Sound Designer makes digging sounds. Each picture starts when its ticket has shown in plain shapes that it is fun.
+
+**If step 1 takes too long, cut in this order:** the Walking Kettle (the Grumpy Box stays, so all Classes stay), the Button Thief and Moth Lamp, the Low Note, the Sunk Streets. **Never cut:** saving, comfort in building, the thread on Blocks, one weapon of each Class.
+
+## Gate 1 and step 1
+
+The design says to fix the feel of the fight before building the World on it. Friends have not played it yet, and only the user can invite them. So:
+
+- **Goes on without gate 1:** tickets A to H. They do not depend on how the fight feels.
+- **Waits for gate 1:** J to P and R, because every Mob and weapon stands on that feel.
+
+If friends say that the fight is not fun, we fix it while the World is being built.
+
+## What could change this order
+
+- **#26 fails.** If you cannot walk up slopes well, floors keep steps and only ceilings get slopes. If movement catches on joined ground, movement first gets its own way to ask the World where it is solid. If the Host cannot carry it on 8 GB, Worlds get smaller, not the features.
+- **Gate 2 fails.** Then step 2 waits, and step 1 is changed until friends come back unasked.
+- **The user says something else.** That wins.

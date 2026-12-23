@@ -150,7 +150,7 @@ Everything else joins a World that already works. The order is the roadmap's job
 
 ## Gates
 
-1. **The present fight.** Three pairs of friends play it. Go on if two pairs ask for another round without being prompted. If not, fix the feel before building the World on it. Plans and throwaway trials may go on meanwhile.
+1. **The present fight.** Three pairs of friends play it. Go on if two pairs ask for another round without being prompted. If not, fix the feel before building the World on it. Plans, trials and the World itself may go on meanwhile; new Mobs and weapons wait (decision 24).
 2. **The first World that can be dug** (400 × 120 Blocks, two Biomes, the Bell). Three pairs play for an hour and may come back another day. **Go on if** two pairs return to the same World unasked, two pairs use the thread while digging or building without being told, and no Block is lost or different between screens.
 
 **What we ask after gate 2:** Tell a friend what this game is, in one sentence (we hope for lamps or thread, not only another game's name). What did you want to do next? When was digging boring, or in the way of moving? How did you beat the Bell (did walls and trenches do the work)? What in that World feels like yours?

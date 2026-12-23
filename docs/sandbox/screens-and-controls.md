@@ -368,12 +368,12 @@ It fills the whole screen, because you cannot read half a map. It closes when yo
 |          [Shop]   [Have a thing tuned]  [Quest]   [Bye]      |
 |--------------------------------------------------------------|
 |  They sell                    |  You sell                    |
-|  > Washing Line       220     |  Silt pearl   x3    45 each  |
-|    Rope, 10            15     |  Brass        x41    2 each  |
-|    Potion of rest      30     |  [Sell all marked "to sell"] |
+|  > Washing Line       324     |  Silt pearl   x3     3 each  |
+|    Rope, 10            14     |  Brass        x41    2 each  |
+|    Potion of rest      27     |  [Sell all marked "to sell"] |
 |-------------------------------+------------------------------|
 |  the card of the chosen thing |  You have 1240 coins         |
-|  Price 220: happy, 10% less   |  [Buy]                       |
+|  Price 324: happy, 10% less   |  [Buy]                       |
 +--------------------------------------------------------------+
 ```
 

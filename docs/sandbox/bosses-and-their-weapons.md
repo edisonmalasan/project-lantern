@@ -15,7 +15,7 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 
 | Stage | Boss | Kind | Where | How you wake it | What a first win opens |
 |---|---|---|---|---|---|
-| 1, surprise | **Nobody Home** | A house you fight from inside | Lamp Streets | Spend the first Dim in an empty house with a lit window | A finished home for your first Resident |
+| 1, surprise | **Nobody Home** | A house you fight from inside | Lamp Streets | Be in the empty house with the lit window when the Dim falls. It waits until somebody is | A finished home for your first Resident |
 | 2 | **Old Hush** | Hangs and falls | The Belfry, Roofline | Hit the Clapper | The Reel; the pick for hard ground; World Events begin |
 | 3, World Event | **Lost Property** | Grows from what it picks up | Anywhere on the Roofline | It ends the Night of Lost Things | A small chest you reach from anywhere |
 | 3 | **Neverback** | Runs, one way only | Wheelhouse, Deep Halls | Get its four stopped wheels turning | Carts and machines run by themselves; a fourth Accessory slot |
@@ -24,16 +24,33 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 | 5 | **Long Patience** | A giant you climb and build on | The Sea Gate, at the Wave's Foot | Show it a Go-Home Note | **The Turning Point**; a fifth Accessory slot |
 | 6 | **Brass Contrary** | Flies on the wind | Windy Roofs, High Spray | Fly a kite from its rod | Tailwind; the pick for everything but shells |
 | 6, optional | **Tall Goodnight** | Hunts you in the dark | The Dark Square | Light every dead lamp in the square | The lamps stay lit, and a safe place to live there |
-| 7 | **The Two Who Went Up** | A pair who play as you do | Heartworks, its top | Hang a Spare Flame on the empty hook | The lift to the Great Clock. Both move in as Residents |
+| 7 | **The Two Who Went Up** | A pair who play as you do | Heartworks, its top | Hang a Carried Flame on the empty hook | The lift to the Great Clock. Both move in as Residents |
 | 8 | **The Keeper** | Fast, your own size | The Great Clock | Hold the clock's hand at one minute to midnight | The ending; harder versions of every boss |
 
 **Rules for the line**
 
 - **Nothing you need is behind an optional boss.**
-- Long Patience needs both Neverback and The Little Minute, because the Go-Home Note is made from a piece of each. You may try those two in either order. Neverback is the easier one.
+- Long Patience needs both Neverback and The Little Minute, because the Go-Home Note is made by hand from a piece of each. You may try those two in either order. Neverback is the easier one.
 - **The next stage's metal needs a piece of the last main boss.** That is the lock. The way to a boss is never locked by height or by a movement ability.
-- **Fight again:** a beaten boss leaves a small lamp in its place. Light it with a little of its material, and you fight it again as a memory. The World does not change back.
+- **Fight again:** a beaten boss leaves a small lamp in its place. Fill it with 5 lamp oil, and you fight it again as a memory. The World does not change back. Lost Property has no such lamp: it comes back with its night.
 - Every boss can be won alone.
+
+### What wakes them, and why it never runs out
+
+Seven of the eleven need no thing at all. For the others, and for every later fight, **each thing comes, in the end, from Mobs that keep coming back.** Nothing is used up when you lose.
+
+| Wakes | Thing | Made by hand from |
+|---|---|---|
+| The Little Minute | Drowned watch | 4 riveted plates (Tin Snappers, in the Cisterns) and 2 cogs (Stilt Wheels) |
+| Long Patience | Go-Home Note | 1 ratchet steel (Neverback) and 1 minute scale (The Little Minute) |
+| Brass Contrary | Kite | 4 kite cloth and 2 long strings (Kite Wardens) |
+| The Two Who Went Up | Carried Flame | 5 lamp oil and 2 pale springs (Latecomers) |
+| The Parade | Great key, never used up | 8 cogs and 4 lead pipes, at the Clock Bench |
+| Any beaten boss, again | 5 lamp oil in its memory lamp | Moth Lamps drop it, pots hold it, Crumb sells it |
+
+- **Why oil, and no longer the boss's own material:** a player who had spent all their ratchet steel could not have woken Neverback again, so could not have made the Go-Home Note, and that World would have been stuck before its Turning Point.
+- **Why a Carried Flame, and no longer a Spare Flame:** a spare flame is health for good, and a World holds only so many. Nobody should pay for a boss with health, or have none left.
+- **Checked** by `tools/recipe_check.py`: the first fight and every later one, for all bosses and World Events.
 
 ## 2. Digging and building, boss by boss
 
@@ -132,7 +149,7 @@ Each has an idea no other boss here has.
 - **Its own idea: you can win in two ways, or a mix.** Hit the stove. Or **make it a home**: put down a light, a table and a chair while you dodge. Each one that has stood for 10 seconds takes a third of its anger. The Gust knocks it over unless somebody stands beside it, so three quick clicks are not a win. All it ever wanted was somebody to live there.
 - **Thread:** hold the stove door open.
 - **Friend:** one furnishes, one holds the door.
-- **You get:** the house. It sits down for good, its walls become ordinary Blocks you own, and it is already a room that counts. So the first boss teaches the first rule of building without a word of text. Also *Latchkey*, an Accessory: hold Heal to go to your bed instead of your last lamp.
+- **You get:** the house. It sits down for good, its walls become ordinary Blocks you own, and it is already a room that counts. So the first boss teaches the first rule of building without a word of text. Also *Latchkey*, an Accessory: hold Heal for 3 seconds to go to your own bed, whichever lamp you touched last. Falling does not change: you still wake at your last lamp ([modes](modes-and-together.md#how-long-until-you-play-again)).
 - **Friends will say:** "I put a chair in it and it stopped."
 
 ### Lost Property · stage 3 · ends the Night of Lost Things · 1,600 health

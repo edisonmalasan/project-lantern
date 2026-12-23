@@ -12,6 +12,23 @@ namespace Lantern.Tests
         private float usualSwing;
 
         [UnityTest]
+        public IEnumerator EveryHookIsDrawnBehindTheLivingBellOnBothScreens()
+        {
+            yield return EnterArena();
+            TetherTarget[] hooks = arena.GetComponentsInChildren<TetherTarget>();
+            Assert.AreEqual(3, hooks.Length);
+            foreach (BellBoss seen in new[] { bell, bellOnGuest })
+            {
+                // With everything the Bell adds to itself when it wakes, such as its halo.
+                SpriteRenderer[] parts = seen.GetComponentsInChildren<SpriteRenderer>(true);
+                Assert.IsTrue(parts.Any(part => part.name == "Halo"), "The Bell has made its own parts.");
+                int lowest = parts.Min(part => part.sortingOrder);
+                foreach (SpriteRenderer shape in hooks.SelectMany(hook => hook.GetComponentsInChildren<SpriteRenderer>()))
+                    Assert.Less(shape.sortingOrder, lowest - 2, shape.transform.parent.name);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator JumpingUpAndHittingTheClapperStartsTheFightOnBothScreens([Values] bool hostHits)
         {
             yield return EnterArena(badConnection: true);
