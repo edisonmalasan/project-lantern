@@ -217,6 +217,8 @@
       return `<mask id="${m}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${l - 40}" y="${t}" width="${w + 80}" height="${h}">${art}</mask>` + art + g(veils.map(veil).join(''), '', `mask="url(#${m})"`);
     };
     const k = chance(12);
+    // Piers grow paler towards the floor, so that a dark coat is never lost in front of one.
+    const pier = uid('l'), pierDef = `<linearGradient id="${pier}" gradientUnits="userSpaceOnUse" x1="0" y1="${n(Y(0.62))}" x2="0" y2="${n(Y(0.8))}"><stop offset="0" stop-color="#0c1e28"/><stop offset="1" stop-color="#2f5560"/></linearGradient>`;
     let city = '', mid = '', near = '', motes = '', lamps = '';
     const [CITY, MID, NEAR, LIT] = ['#20444e', '#15323c', '#0c1e28', '#5f8d94'];
     for (let i = 0; i < 26; i++) { const q = i / 25, hill = 0.3 + 0.34 * Math.abs(q - 0.5) * 2; city += tower(X(q) + (k() - 0.5) * 70, b, 50 + k() * 78, h * (hill * 0.86 + k() * 0.22), CITY, 100 + i * 7, i % 3 === 0 ? '#e9dcae' : null); }
@@ -229,7 +231,7 @@
     // The window the fight stands in front of.
     const bays = Math.round(w / 830), wide = w / bays;
     for (let i = 0; i < bays; i++) near += bay(X(i / bays) + 52, X((i + 1) / bays) - 52, t - 60, Y(0.52), b, NEAR, LIT, 71 + i * 5, bays % 2 && i === (bays - 1) / 2);
-    for (let i = 0; i <= bays; i++) { near += column(X(i / bays), Y(0.44), b, 104, NEAR, LIT); if (i && i < bays) near += statue(X(i / bays), Y(0.7), 1.25, '#142e39', LIT, i % 2 ? 1 : -1); }
+    for (let i = 0; i <= bays; i++) { near += column(X(i / bays), Y(0.44), b, 104, `url(#${pier})`, LIT); if (i && i < bays) near += statue(X(i / bays), Y(0.7), 1.25, '#234651', LIT, i % 2 ? 1 : -1); }
     for (let i = 0; i < bays; i++) near += weed(X(i / bays) + 90, Y(0.36), 150, NEAR, 71 + i, true) + weed(X((i + 1) / bays) - 120, Y(0.3), 190, NEAR, 91 + i, true);
     // Torn cloth hung between the piers.
     for (let i = 0; i < bays; i++) { const x = X((i + (i % 2 ? 0.2 : 0.8)) / bays), y = Y(0.1); near += p(`M${n(x - 34)} ${n(y)}H${n(x + 34)}C${n(x + 28)} ${n(y + 110)} ${n(x + 40)} ${n(y + 210)} ${n(x + 26)} ${n(y + 330)}L${n(x + 16)} ${n(y + 270)}L${n(x + 9)} ${n(y + 372)}L${n(x - 4)} ${n(y + 290)}L${n(x - 15)} ${n(y + 344)}L${n(x - 30)} ${n(y + 250)}C${n(x - 40)} ${n(y + 160)} ${n(x - 28)} ${n(y + 80)} ${n(x - 34)} ${n(y)}Z`, NEAR) + [-20, -4, 14].map(q => p(`M${n(x + q)} ${n(y)}C${n(x + q + 8)} ${n(y + 90)} ${n(x + q - 6)} ${n(y + 160)} ${n(x + q + 3)} ${n(y + 250)}C${n(x + q)} ${n(y + 160)} ${n(x + q + 12)} ${n(y + 90)} ${n(x + q)} ${n(y)}Z`, LIT, 'opacity=".4"')).join(''); }
@@ -242,7 +244,7 @@
       city: hazed(g(city, '', `filter="url(#${pCity})" opacity=".8"`), ...(alone ? [0.8, 0.62, 0.3] : [0.8])),
       mid: hazed(g(mid, '', `filter="url(#${pMid})" opacity=".92"`) + g(lamps, '', `filter="url(#${blurry})"`), ...(alone ? [0.62, 0.3] : [0.62])),
       beams,
-      near: hazed(g(near, '', `filter="url(#${pNear})"`), 0.3),
+      near: hazed(pierDef + g(near, '', `filter="url(#${pNear})"`), 0.3),
       motes
     };
   }
@@ -298,7 +300,7 @@
   function badge(x, y, who, s, fallen) {
     const clip = uid('m'), window = lancet(0, 84, -14, 40), frame = lancet(0, 96, -14, 46);
     return g(p(frame, C.ink) + `<clipPath id="${clip}"><path d="${window}"/></clipPath>` + p(window, C.abyss) + glow(0, 0, 70, WHO[who].colour, 0.26) + g(fallen ? A.ghost({ who, x: 0, y: 26, scale: 0.95 }) : A.spirit({ who, x: who === 'glim' ? -13 : 0, y: { tall: 118, wide: 84, round: 104, hook: 100 }[WHO[who].head], scale: 1.02, glow: 0.4, weapon: null }), '', `clip-path="url(#${clip})"`) +
-      line(window, WHO[who].colour, 1.3) + line(frame, C.edge, 1) + scroll(6, 46, 0.62, 1, C.ink, 7) + scroll(-6, 46, 0.62, -1, C.ink, 7) + scroll(6, 46, 0.62, 1, C.edge, 1.7) + scroll(-6, 46, 0.62, -1, C.edge, 1.7) + p('M-5 44L0 72L5 44Z', C.ink, `stroke="${C.edge}" stroke-width=".9"`) + p('M0 -108C4 -100 4 -96 0 -90C-4 -96 -4 -100 0 -108Z', WHO[who].colour), `translate(${n(x)} ${n(y)}) scale(${s})`);
+      line(window, WHO[who].colour, 1.3) + line(frame, C.edge, 1) + p('M-52 45H52V55H-52Z', C.ink, `stroke="${C.edge}" stroke-width="1"`) + [-44, -30, -15, 0, 15, 30, 44].map((q, i) => i % 3 ? line(`M${q} 48V52`, C.edge, 1.1) : dot(q, 50, 2, C.edge)).join('') + p('M0 -108C4 -100 4 -96 0 -90C-4 -96 -4 -100 0 -108Z', WHO[who].colour), `translate(${n(x)} ${n(y)}) scale(${s})`);
   }
 
   function playerHud(x, y, who, health, light, s, name) {
@@ -311,9 +313,11 @@
   }
 
   function bossBar(x, y, w, share, name) {
-    const h = w / 2, end = way => g(scroll(0, 0, 0.5, 1, C.ink, 9) + scroll(0, 0, 0.5, 1, C.edge, 2) + g(scroll(0, 0, 0.5, 1, C.ink, 9) + scroll(0, 0, 0.5, 1, C.edge, 2), 'scale(1 -1)') + p('M-8 -5L48 0L-8 5Z', C.ink, `stroke="${C.edge}" stroke-width="1"`), `translate(${way * h} 0) scale(${way} 1)`);
-    return g(end(1) + end(-1) + p(`M${-h} -6C${-h * 0.5} -7.4 ${h * 0.5} -7.4 ${h} -6V6C${h * 0.5} 7.4 ${-h * 0.5} 7.4 ${-h} 6Z`, C.abyss, `stroke="${C.edge}" stroke-width="1.1"`) + p(`M${-h + 3} -3.4H${n(-h + 3 + (w - 6) * share)}L${n(-h + (w - 6) * share - 5)} 3.4H${-h + 3}Z`, C.paper) + glow(-h + 3 + (w - 6) * share, 0, 24, C.paper, 0.6) +
-      `<text x="0" y="-26" text-anchor="middle" class="display" fill="${C.paper}" font-size="34" letter-spacing="3">${name}</text>`, `translate(${x} ${y})`);
+    const h = w / 2, end = way => g(p('M0 -9H9L52 0L9 9H0Z', C.ink, `stroke="${C.edge}" stroke-width="1.1" stroke-linejoin="round"`) + dot(9, 0, 2.6, C.edge), `translate(${way * h} 0) scale(${way} 1)`);
+    let marks = '';
+    for (let i = 0; i <= 60; i++) marks += line(`M${n(-h + w * i / 60)} 10V${i % 5 ? 13 : 18}`, C.edge, i % 5 ? 1 : 1.8, 'opacity=".8"');
+    return g(marks + p(`M${-h} -7H${h}V7H${-h}Z`, C.abyss, `stroke="${C.edge}" stroke-width="1.2"`) + p(`M${-h + 3} -4H${n(-h + 3 + (w - 6) * share)}V4H${-h + 3}Z`, C.paper) + line(`M${n(-h + 3 + (w - 6) * share)} -8V8`, C.white, 2.4) + end(1) + end(-1) +
+      `<text x="0" y="-24" text-anchor="middle" class="display" fill="${C.paper}" font-size="34" letter-spacing="2">${name}</text>`, `translate(${x} ${y})`);
   }
 
   // Marks which Lantern Spirit is yours.

@@ -9,11 +9,11 @@
 
   // What differs from one Lantern Spirit to another.
   function rig(who) {
-    const w = WHO[who], wide = w.head === 'wide', tall = w.head === 'tall', h = HEAD[w.head](w, true);
+    const w = WHO[who], h = HEAD[w.head](w, true);
     return {
       hip: w.hip, body: w.body, arm: ARM, thigh: w.hip * THIGH, shin: w.hip * SHIN,
-      stripLength: tall ? [66, 70, 74, 62, 54] : wide ? [42, 44, 46, 42, 36] : [56, 58, 58, 50, 44], stripWidth: wide ? 27 : tall ? 18 : 19, stripGap: wide ? 6 : 3.4, stripSpread: wide ? 1.2 : 1,
-      cowl: wide ? 23 : tall ? 15 : 18, heart: HEART[w.head],
+      stripLength: w.cut.lengths, stripWidth: w.cut.width, stripGap: w.cut.gap, stripSpread: w.cut.spread,
+      cowl: w.cut.cowl, heart: HEART[w.head],
       lampAt: h.lamp ? h.lamp.at : [0, 0], lampSwing: h.lamp ? h.lamp.swing : 0, looseAt: h.loose ? h.loose.at : [0, 0], looseSwing: h.loose ? h.loose.swing : 0,
       flameAt: [h.flame.x, h.flame.y], flameSize: h.flame.s, flameHeight: h.flame.h, flameMost: h.flame.most ?? 9
     };
@@ -24,7 +24,7 @@
     const w = WHO[who], k = rig(who), h = HEAD[w.head](w, true), list = [];
     const add = (name, art, box) => list.push({ name, art, box });
     for (let i = 0; i < 5; i++) { const l = k.stripLength[i], half = k.stripWidth / 2 + 7; add('strip' + i, strip(0, 0, 0, l, k.stripWidth, -4, w, i === 2 || i === 3), [-half, -7, half * 2, l * 1.08 + 11]); }
-    add('cowl', cowl(w, k.cowl), [-k.cowl * 1.16 - 3, -7, k.cowl * 2.32 + 6, 30]);
+    add('cowl', cowl(w, k.cowl), [-k.cowl * 1.16 - 3, -7, k.cowl * 2.32 + 6, 35]);
     add('torso', taper(0, -k.body + 2, 0, 0, 7.5, 6, C.ink), [-10, -k.body - 8, 20, k.body + 16]);
     add('thigh', limb(0, 0, 0, k.thigh, 4, 2.7, w), [-6, -6, 12, k.thigh + 12]);
     add('shin', limb(0, 0, 0, k.shin, 2.8, 1.5, w), [-5, -5, 10, k.shin + 9]);
@@ -32,13 +32,13 @@
     add('upperarm', limb(0, 0, 0, ARM, 3.4, 2.8, w), [-6, -6, 12, ARM + 12]);
     add('forearm', limb(0, 0, 0, ARM, 2.8, 2.5, w) + dot(0, ARM, 3.5, C.ink), [-6, -5, 12, ARM + 11]);
     add('weapon', WEAPON[weapon || 'blade'](), { blade: [-15, -12, 91, 24], spear: [-60, -13, 165, 26], hammer: [-22, -27, 110, 54] }[weapon || 'blade']);
-    const big = { round: [-34, -66, 68, 74], tall: [-28, -94, 56, 100], wide: [-48, -58, 97, 66], hook: [-20, -10, 40, 54] }[w.head];
+    const big = { round: [-34, -74, 68, 82], tall: [-28, -103, 56, 109], wide: [-49, -62, 98, 70], hook: [-20, -10, 40, 54] }[w.head];
     if (h.base) add('hood', h.base, [-24, -66, 62, 78]);
     add('glass', h.glass, big);
     add('front', h.front, big);
-    if (h.loose) add('loose', h.loose.art, w.head === 'round' ? [-10, -20, 20, 22] : [-23, -5, 26, 20]);
+    if (h.loose) add('loose', h.loose.art, w.head === 'round' ? [-25, -40, 50, 46] : [-28, -7, 31, 16]);
     add('flame', flame(0, 0, w, k.flameSize, { h: 1, tilt: 0 }), [-19, -38, 38, 41]);
-    for (const e of EYES) add('eyes-' + e, eyes(e, 0, 0, 0.98 * k.flameSize), [-12, -10, 24, 20]);
+    for (const e of EYES) add('eyes-' + e, eyes(e, 0, 0, 0.98 * k.flameSize, w.flame[0]), [-12, -10, 24, 20]);
     add('glow', glow(0, 0, 92, w.colour, 1), [-93, -93, 186, 186]);
     return list;
   }
@@ -81,7 +81,7 @@
   function ghostParts(who, k) {
     const w = WHO[who], h = HEAD[w.head](w, false), list = [];
     const add = (name, art, box) => list.push({ name, art, box });
-    const big = { round: [-34, -66, 68, 74], tall: [-28, -94, 56, 100], wide: [-48, -58, 97, 66], hook: [-20, -10, 40, 54] }[w.head];
+    const big = { round: [-34, -74, 68, 82], tall: [-28, -103, 56, 109], wide: [-49, -62, 98, 70], hook: [-20, -10, 40, 54] }[w.head];
     if (h.base) add('ghost-hood', g(h.base, '', 'opacity=".82"'), [-24, -66, 62, 78]);
     add('ghost-lamp', g(h.glass + h.front, '', 'opacity=".82"'), big);
     [[34, 72], [42, 94], [32, 66]].forEach(([wide, long], i) => add('smoke' + i, smoke(i, k), [-wide / 2, -5, wide, long]));

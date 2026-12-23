@@ -51,12 +51,11 @@
     const patina = o.defeated ? '' : p('M-92 -118C-86 -140 -66 -154 -44 -156C-50 -138 -58 -132 -60 -112C-64 -122 -70 -118 -72 -96C-76 -108 -82 -104 -84 -72C-88 -90 -92 -92 -96 -84Z', C.verdigris, 'opacity=".5"') +
       p('M92 -120C86 -140 70 -152 54 -156C58 -140 66 -134 68 -116C72 -124 78 -116 80 -92C84 -102 88 -100 94 -96Z', C.verdigris, 'opacity=".34"') + p('M-118 138C-106 112 -100 92 -98 66C-92 88 -90 104 -80 110C-84 122 -76 130 -78 144H-120Z', C.verdigris, 'opacity=".42"') +
       p('M-34 88C-32 100 -36 116 -30 134L-24 118C-22 128 -18 124 -16 112L-12 90Z', C.verdigris, 'opacity=".26"');
-    // Two bands: the hours as flames, and a line of writing that nobody in the city can still read.
+    // Two bands: the hours as flames, and the minutes.
     const hours = [-72, -48, -24, 0, 24, 48, 72].map(x => { const y = -130 + 5 * (1 - (x / 90) ** 2); return p(`M${x} ${n(y - 9)}C${x + 4.4} ${n(y - 2)} ${x + 4} ${n(y + 6)} ${x} ${n(y + 7)}C${x - 4} ${n(y + 6)} ${x - 4.4} ${n(y - 2)} ${x} ${n(y - 9)}Z`, o.attack === 'toll' ? C.toll : C.ink, o.attack === 'toll' ? `opacity="${n(0.3 + 0.7 * grown)}"` : `stroke="${rim}" stroke-width=".7" stroke-opacity=".6"`); }).join('');
-    const marks = ['M0 0V16M-4 5H4', 'M-4 0C4 2 4 14 -4 16M2 8H6', 'M0 0C-7 6 -7 12 0 16M0 6V10', 'M-4 0V16M-4 8C2 8 4 4 4 0', 'M-4 2H4M0 2V16M-3 10L3 13', 'M4 0C-6 2 6 12 -4 16'];
-    let writing = '';
-    for (let i = -8; i <= 8; i++) { const x = i * 11.6; writing += g(line(marks[((i + 9) * 5 + (i > 1 ? 2 : 0)) % 6], rim, 1.3, `opacity="${n(0.75 - Math.abs(i) * 0.045)}"`), `translate(${n(x)} ${n(103 - (x / 100) ** 2 * 7)})`); }
-    const bands = cutIn('M-90 -146C-50 -138 50 -138 90 -146', 1.8) + cutIn('M-93 -116C-50 -108 50 -108 93 -116', 1.8) + cutIn('M-93 -110C-50 -102 50 -102 93 -110', 1) + cutIn('M-104 92C-60 101 60 101 104 92', 1.8) + cutIn('M-112 118C-60 128 60 128 112 118', 1.8) + hours + writing;
+    let minutes = '';
+    for (let i = -24; i <= 24; i++) { const x = i * 4.2, y = 104 - (x / 100) ** 2 * 7, tall = i % 5 ? 4 : 9; minutes += line(`M${n(x)} ${n(y - tall / 2)}V${n(y + tall / 2)}`, rim, i % 5 ? 0.8 : 1.5, `opacity="${n(0.75 - Math.abs(i) * 0.012)}"`); }
+    const bands = cutIn('M-90 -146C-50 -138 50 -138 90 -146', 1.8) + cutIn('M-93 -116C-50 -108 50 -108 93 -116', 1.8) + cutIn('M-93 -110C-50 -102 50 -102 93 -110', 1) + cutIn('M-104 92C-60 101 60 101 104 92', 1.8) + cutIn('M-112 118C-60 128 60 128 112 118', 1.8) + hours + minutes;
     // The face: a calm mask cast into the bronze, with the minutes of a clock round it like a halo.
     let halo = '';
     for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, long = i % 5 === 0, c = Math.sin(a), d = -Math.cos(a); halo += `M${n(c * 76)} ${n(-10 + d * 84)}L${n(c * (long ? 90 : 81))} ${n(-10 + d * (long ? 97 : 89))}`; }
@@ -102,7 +101,7 @@
       metalDef + shadeDef + `<clipPath id="${clip}"><path d="${BODY}"/></clipPath>` +
       p(BODY, `url(#${metal})`) + g(patina + bands + flutes + p(BODY, `url(#${shade})`) + mask + p(BODY, `url(#${shade})`, 'opacity=".5"'), '', `clip-path="url(#${clip})"`) +
       eye(1, eyesKind, eyeColour, false) + eye(-1, eyesKind, eyeColour, o.broken && eyesKind !== 'closed') +
-      g(wound, '', `clip-path="url(#${clip})"`) + (hue ? p(BODY, 'none', `stroke="${hue}" stroke-width="${n(24 * grown)}" stroke-linejoin="round" opacity=".22"`) + p(BODY, 'none', `stroke="${hue}" stroke-width="${n(8 * grown)}" stroke-linejoin="round"`) : '') + p(BODY, 'none', `stroke="${C.ink}" stroke-width="3.4"`) +
+      g(wound, '', `clip-path="url(#${clip})"`) + (hue ? p(BODY, 'none', `stroke="${hue}" stroke-width="${n(24 * grown)}" stroke-linejoin="round" opacity=".22"`) + p(BODY, 'none', `stroke="${hue}" stroke-width="${n(8 * grown)}" stroke-linejoin="round"`) : '') + p(BODY, 'none', `stroke="${C.ink}" stroke-width="3.4"`) + (hue ? g(p(BODY, 'none', `stroke="${mix(hue, '#ffffff', 0.82)}" stroke-width="2.1" opacity="${n(grown)}"`), 'translate(0 2) scale(0.955 0.965)') : '') +
       (hue ? lips.split(`stroke="${C.ink}" stroke-width="3"`).join(`stroke="${hue}" stroke-width="${n(3 + 5 * grown)}" paint-order="stroke"`) : '') + lips + inner +
       (o.attack === 'snare' ? g(p('M0 -16L14 0L0 16L-14 0Z', C.snare, `stroke="${C.ink}" stroke-width="3"`), `translate(0 -118) scale(${n(0.6 + 0.6 * grown)})`) : '');
     const s = o.scale || 1;
@@ -139,7 +138,8 @@
     const [col, colDef] = linear([[0, C.slam, 0], [1, C.slam, 0.44 * share]]);
     let teeth = '';
     for (let q = Math.ceil(l / 50) * 50; q < r; q += 50) { const h = 50 * Math.min(1, Math.max(0, share * 1.7 - Math.abs(q - x) / 2600)); if (h > 4) teeth += `M${q} 0L${q + 25} ${n(-h)}L${q + 50} 0`; }
-    return colDef + `<rect x="${x - 120}" y="-660" width="240" height="660" fill="url(#${col})"/>` + p(teeth + 'Z', C.slam, `opacity="${n(0.3 + 0.35 * share)}"`) + line(teeth, C.ink, 10, `opacity="${n(0.35 + 0.4 * share)}"`) + line(teeth, C.slam, 5.5, `opacity="${n(0.5 + 0.5 * share)}"`) + line(teeth, '#ffe3dc', 1.8, `opacity="${n(0.4 + 0.6 * share)}"`);
+    const sides = `M${x - 120} -660V0M${x + 120} -660V0` + [-540, -380, -220].map(y => `M${x - 46} ${y - 30}L${x} ${y + 16}L${x + 46} ${y - 30}`).join(''), strong = `opacity="${n(0.35 + 0.65 * share)}"`;
+    return colDef + `<rect x="${x - 120}" y="-660" width="240" height="660" fill="url(#${col})"/>` + line(sides, C.ink, 10, strong) + line(sides, '#ffe3dc', 4, strong) + p(teeth + 'Z', C.slam, `opacity="${n(0.3 + 0.35 * share)}"`) + line(teeth, C.ink, 13, `opacity="${n(0.35 + 0.4 * share)}"`) + line(teeth, C.slam, 9, `opacity="${n(0.5 + 0.5 * share)}"`) + line(teeth, '#ffe3dc', 4, `opacity="${n(0.4 + 0.6 * share)}"`);
   }
 
   // Where a Sweep will hurt: a band right across the room, with clock hands pointing the way it will go.
@@ -147,13 +147,13 @@
     let hands = '';
     const step = 260, slide = ((time || 0) * 420) % step;
     for (let q = l - step; q < r + step; q += step) { const x = q + (way > 0 ? slide : -slide); if (x > l + 40 && x < r - 40) hands += p(`M${n(x - way * 46)} -178L${n(x + way * 16)} -174C${n(x + way * 22)} -190 ${n(x + way * 42)} -188 ${n(x + way * 46)} -174L${n(x + way * 80)} -170L${n(x + way * 46)} -166C${n(x + way * 42)} -152 ${n(x + way * 22)} -150 ${n(x + way * 16)} -166L${n(x - way * 46)} -162Z`, C.sweep, `opacity="${n(0.25 + 0.65 * share)}"`); }
-    return `<rect x="${l}" y="-330" width="${r - l}" height="320" fill="${C.sweep}" opacity="${n(0.1 + 0.16 * share)}"/>` + line(`M${l} -330H${r}M${l} -10H${r}`, C.ink, 11, 'opacity=".6"') + line(`M${l} -330H${r}M${l} -10H${r}`, '#ffe1f3', 1.8) + line(`M${l} -330H${r}M${l} -10H${r}`, C.sweep, 6, `stroke-dasharray="34 18" opacity="${n(0.4 + 0.6 * share)}"`) + hands;
+    return `<rect x="${l}" y="-330" width="${r - l}" height="320" fill="${C.sweep}" opacity="${n(0.1 + 0.16 * share)}"/>` + line(`M${l} -330H${r}M${l} -10H${r}`, C.ink, 11, 'opacity=".6"') + line(`M${l} -330H${r}M${l} -10H${r}`, '#ffe1f3', 3) + line(`M${l} -322H${r}M${l} -18H${r}`, C.sweep, 6, `stroke-dasharray="34 18" opacity="${n(0.4 + 0.6 * share)}"`) + hands;
   }
 
   // The mark over the player who is about to be snared. `share` runs from 0 to 1 as it closes.
   function mark(x, y, share) {
     const q = 78 - 40 * share;
-    return glow(x, y, 90, C.snare, 0.4) + p(`M${x} ${y - 26}L${x + 19} ${y}L${x} ${y + 26}L${x - 19} ${y}Z`, C.snare, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.ink, 9) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.snare, 5);
+    return glow(x, y, 90, C.snare, 0.4) + p(`M${x} ${y - 26}L${x + 19} ${y}L${x} ${y + 26}L${x - 19} ${y}Z`, C.snare, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.ink, 12) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.snare, 8) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, '#fff0df', 2.6);
   }
 
   // The Snare: three bands round the held player, one for each hit left. The box is 120 by 120.
@@ -161,7 +161,7 @@
     let art = glow(x, y, 120, C.snare, 0.35) + `<rect x="${x - 60}" y="${y - 60}" width="120" height="120" rx="26" fill="${C.snare}" opacity=".15"/>`;
     for (let i = 0; i < left; i++) {
       const dy = -30 + i * 30, tilt = i % 2 ? -13 : 13;
-      art += g(line('M-62 0C-30 12 30 12 62 0', C.ink, 15) + line('M-62 0C-30 12 30 12 62 0', C.snare, 9) + [-40, 0, 40].map(q => p(`M${q - 6} ${n(9 - Math.abs(q) / 9)}L${q} ${n(24 - Math.abs(q) / 9)}L${q + 6} ${n(9 - Math.abs(q) / 9)}Z`, C.snare, `stroke="${C.ink}" stroke-width="2.4"`)).join(''), `translate(${x} ${y + dy}) rotate(${tilt})`);
+      art += g(line('M-62 0C-30 12 30 12 62 0', C.ink, 15) + line('M-62 0C-30 12 30 12 62 0', C.snare, 9) + line('M-60 -1C-30 10 30 10 60 -1', '#fff0df', 2.6) + [-40, 0, 40].map(q => p(`M${q - 6} ${n(9 - Math.abs(q) / 9)}L${q} ${n(24 - Math.abs(q) / 9)}L${q + 6} ${n(9 - Math.abs(q) / 9)}Z`, C.snare, `stroke="${C.ink}" stroke-width="2.4"`)).join(''), `translate(${x} ${y + dy}) rotate(${tilt})`);
     }
     return art;
   }

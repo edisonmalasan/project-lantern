@@ -17,11 +17,21 @@
 
   // The four Lantern Spirits. `cloak` runs from shade to light. `flame` runs from the heart outwards.
   const WHO = {
-    wick: { name: 'Wick', colour: '#ffc566', cloak: ['#0d0f15', '#241f21', '#5a4430'], line: '#c9935a', flame: ['#fffaf0', '#ffe2a6', '#f0a040'], glass: '#3a2310', hip: 42, body: 38, head: 'round' },
-    reed: { name: 'Reed', colour: '#7fdcb4', cloak: ['#0b1116', '#16262a', '#335850'], line: '#7cb8a2', flame: ['#f5fffa', '#c2f3dc', '#4fb98c'], glass: '#0f2f29', hip: 52, body: 44, head: 'tall' },
-    tallow: { name: 'Tallow', colour: '#f3ead0', cloak: ['#111217', '#2b2a2d', '#6e675c'], line: '#c4b99f', flame: ['#ffffff', '#fbf3dc', '#c9b88c'], glass: '#37322a', hip: 31, body: 34, head: 'wide' },
-    glim: { name: 'Glim', colour: '#8fb0ff', cloak: ['#0b0f1b', '#1a2340', '#3b4f86'], line: '#8ba4dc', flame: ['#f6f9ff', '#c0d2ff', '#5f86ee'], glass: '#131f45', hip: 42, body: 40, head: 'hook' }
+    wick: { name: 'Wick', colour: '#ffc566', cloak: ['#130e10', '#3a2519', '#a8692c'], line: '#f5b562', flame: ['#fffaf0', '#ffe2a6', '#f0a040'], glass: '#3a2310', hip: 42, body: 38, head: 'round' },
+    reed: { name: 'Reed', colour: '#7fdcb4', cloak: ['#0a1518', '#143b37', '#2f8f74'], line: '#92e6c6', flame: ['#f5fffa', '#c2f3dc', '#4fb98c'], glass: '#0f2f29', hip: 52, body: 44, head: 'tall' },
+    tallow: { name: 'Tallow', colour: '#f3ead0', cloak: ['#161517', '#403c39', '#a0967f'], line: '#eadfc4', flame: ['#ffffff', '#fbf3dc', '#c9b88c'], glass: '#37322a', hip: 31, body: 34, head: 'wide' },
+    glim: { name: 'Glim', colour: '#8fb0ff', cloak: ['#0c1126', '#1d2c5e', '#4d6cc4'], line: '#a9c0ff', flame: ['#f6f9ff', '#c0d2ff', '#5f86ee'], glass: '#131f45', hip: 42, body: 40, head: 'hook' }
   };
+
+  // How each coat is cut, and the size of its five panels. Everyone's coat must be told apart by its outline alone.
+  // Wick: a pleated travelling coat. Reed: a long narrow coat. Tallow: a broad mantle. Glim: a short cape, long behind.
+  const CUT = {
+    wick: { lengths: [56, 64, 67, 60, 50], width: 22, gap: 3.6, spread: 0.92, cowl: 17, top: 0.42, middle: 0.8, end: 1, slant: 0.05, folds: [-0.42, 0.2], trim: [0.93] },
+    reed: { lengths: [78, 84, 87, 82, 72], width: 17, gap: 3.6, spread: 0.72, cowl: 14, top: 0.56, middle: 0.9, end: 1, slant: 0.03, folds: [0.1], trim: [0.9, 0.95] },
+    tallow: { lengths: [44, 50, 52, 48, 41], width: 30, gap: 6, spread: 1.15, cowl: 23, top: 0.5, middle: 0.94, end: 1, slant: 0.09, folds: [-0.3, 0.35], trim: [0.9] },
+    glim: { lengths: [58, 42, 45, 40, 34], width: 23, gap: 3.4, spread: 1, cowl: 17, top: 0.44, middle: 0.9, end: 1, slant: 0.16, folds: [0], trim: [0.92] }
+  };
+  for (const who in CUT) WHO[who].cut = CUT[who];
 
   let count = 0;
   const uid = p => p + '-' + (++count);
@@ -71,16 +81,20 @@
   }
 
   // One strip of the cloak: a rigid piece hinged at the collar. The lamp lights its top, its torn tip is in shadow.
+  // One panel of a coat: a clean hem with a lit trim, never torn points. How it is cut comes from CUT.
   function strip(x, y, angle, length, width, bend, w, front) {
-    const h = width / 2, l = length, q = (a, b) => `${n(a * h + bend * b * b)} ${n(b * l)}`;
+    const h = width / 2, l = length, k = w.cut, q = (a, b) => `${n(a * h + bend * b * b)} ${n(b * l)}`;
     const [id, def] = linear(front
-      ? [[0, w.cloak[2]], [0.3, w.cloak[1]], [0.72, w.cloak[0]], [1, w.cloak[0]]]
-      : [[0, w.cloak[1]], [0.45, w.cloak[0]], [1, w.cloak[0]]]);
-    const d = `M${q(-0.5, -0.06)}C${q(-0.86, 0.16)} ${q(-0.98, 0.4)} ${q(-1, 0.7)}C${q(-0.98, 0.84)} ${q(-0.9, 0.92)} ${q(-0.8, 1.02)}C${q(-0.72, 0.94)} ${q(-0.62, 0.9)} ${q(-0.52, 0.86)}C${q(-0.44, 0.98)} ${q(-0.26, 1.06)} ${q(-0.06, 1.16)}C${q(-0.02, 1.02)} ${q(0.08, 0.94)} ${q(0.2, 0.88)}C${q(0.34, 0.94)} ${q(0.5, 1)} ${q(0.62, 1.08)}C${q(0.7, 0.96)} ${q(0.92, 0.84)} ${q(0.96, 0.66)}C${q(1, 0.4)} ${q(0.82, 0.16)} ${q(0.5, -0.06)}Z`;
-    const brush = (a, b, from, to, wide) => p(`M${q(a, from)}C${q(a * 1.5, from + (to - from) * 0.35)} ${q(b * 1.2, from + (to - from) * 0.7)} ${q(b, to)}C${q(b * 1.2 + wide, from + (to - from) * 0.66)} ${q(a * 1.5 + wide * 1.5, from + (to - from) * 0.33)} ${q(a, from)}Z`, w.line, `opacity="${front ? 0.42 : 0.2}"`);
-    const [edge, edgeDef] = linear([[0, w.line, front ? 0.9 : 0.4], [0.75, w.line, 0.18], [1, w.line, 0]]);
-    return g(def + edgeDef + p(d, `url(#${id})`) + brush(-0.12, -0.36, 0.08, 0.8, 0.07) + brush(0.22, 0.34, 0.14, 0.72, 0.06) + (front ? brush(0.05, 0.02, 0.3, 0.98, 0.05) : '') +
-      line(`M${q(-0.5, -0.02)}C${q(-0.86, 0.16)} ${q(-0.98, 0.4)} ${q(-0.99, 0.7)}`, `url(#${edge})`, 1), `translate(${n(x)} ${n(y)}) rotate(${n(-angle)})`);
+      ? [[0, w.cloak[2]], [0.34, w.cloak[1]], [0.72, w.cloak[1]], [1, w.cloak[0]]]
+      : [[0, w.cloak[1]], [0.5, w.cloak[0]], [1, w.cloak[0]]]);
+    // The hem is cut at a slant, so that the panels overlap in clean steps.
+    const hem = (b, e) => `C${q(-e * 0.3, b + k.slant * 0.1)} ${q(e * 0.3, b + k.slant * 0.5)} ${q(e, b + k.slant)}`;
+    const d = `M${q(-k.top, -0.06)}C${q(-k.top - 0.1, 0.2)} ${q(-k.middle, 0.5)} ${q(-k.end, 0.98 - k.slant)}${hem(1 - k.slant * 0.8, k.end)}C${q(k.middle, 0.5)} ${q(k.top + 0.1, 0.2)} ${q(k.top, -0.06)}Z`;
+    const wide = b => k.top + (k.end - k.top) * b;
+    const folds = k.folds.map(a => line(`M${q(a * wide(0.16), 0.16)}C${q(a * wide(0.45), 0.45)} ${q(a * wide(0.7), 0.7)} ${q(a * wide(0.94), 0.955 - k.slant)}`, C.ink, 1.3, `opacity="${front ? 0.5 : 0.35}"`) + line(`M${q(a * wide(0.16) + 0.08, 0.2)}C${q(a * wide(0.45) + 0.08, 0.45)} ${q(a * wide(0.7) + 0.08, 0.7)} ${q(a * wide(0.9) + 0.08, 0.9 - k.slant)}`, w.line, 0.7, `opacity="${front ? 0.4 : 0.15}"`)).join('');
+    const trim = k.trim.map(b => line(`M${q(-wide(b) + 0.05, b - k.slant)}${hem(b - k.slant * 0.8, wide(b) - 0.05)}`, w.line, 0.9, `opacity="${front ? 0.55 : 0.2}"`)).join('');
+    return g(def + p(d, `url(#${id})`, `stroke="${C.ink}" stroke-width="0.8" stroke-linejoin="round"`) + folds + trim +
+      line(`M${q(-k.top - 0.02, 0.02)}C${q(-k.top - 0.08, 0.2)} ${q(-k.middle + 0.07, 0.5)} ${q(-k.end + 0.06, 0.92)}`, w.line, 0.9, `opacity="${front ? 0.6 : 0.25}"`), `translate(${n(x)} ${n(y)}) rotate(${n(-angle)})`);
   }
 
   function eyes(kind, x, y, s, colour) {
@@ -92,9 +106,9 @@
 
   // The flame is the face. `h` is its height (1 is calm), `tilt` leans it away from the movement.
   function flame(x, y, w, s, f) {
-    const h = 32 * f.h, t = f.tilt, [id, def] = radial([[0, w.flame[2], 0.95], [0.45, w.flame[2], 0.6], [1, w.flame[2], 0]], { cx: 0.5, cy: 0.62, r: 0.55 });
+    const h = 32 * f.h, t = f.tilt, [id, def] = radial([[0, w.flame[1], 0.8], [0.5, w.flame[2], 1], [1, w.flame[2], 0.25]], { cx: 0.5, cy: 0.66, r: 0.6 });
     const d = `M0 1C-11 0 -15 -7 -14 -14C-13 -21 -7 -${n(h * 0.62)} ${n(t * 0.5 - 3)} -${n(h * 0.84)}C${n(t * 0.8 - 1)} -${n(h * 0.94)} ${n(t)} -${n(h * 1.04)} ${n(t + 1)} -${n(h * 1.1)}C${n(t * 0.7 + 4)} -${n(h * 0.88)} ${n(t * 0.3 + 8)} -${n(h * 0.72)} 12 -20C16 -11 12 0 0 1Z`;
-    return g(def + p(d, `url(#${id})`) + (f.eyes ? eyes(f.eyes, 0, -14, 0.98, w.flame[0]) : ''), `translate(${n(x)} ${n(y)}) scale(${s})`);
+    return g(def + p(d, `url(#${id})`) + (f.eyes ? eyes(f.eyes, 2.6, -11.5, 0.98, w.flame[0]) : ''), `translate(${n(x)} ${n(y)}) scale(${s})`);
   }
 
   // Fine metal: a dark shape with one hair-thin light along its top.
@@ -102,14 +116,18 @@
     line(`M${-width * 0.86} -3.6C${-width * 0.3} -5 ${width * 0.3} -5 ${width * 0.86} -3.6`, C.edge, 0.8, 'opacity=".6"');
 
   // The mantle that joins the strips. It catches the most light.
+  // The shoulders: a short cape of four angular panels, lit from the lamp above.
   const cowl = (w, half) => {
-    const [id, def] = linear([[0, w.line], [0.16, w.cloak[2]], [1, w.cloak[1]]]), leaf = (x, wide, long, turn) => g(p(`M${-wide * 0.5} -1C${-wide * 0.8} ${long * 0.4} ${-wide * 0.3} ${long * 0.8} 0 ${long}C${wide * 0.3} ${long * 0.8} ${wide * 0.8} ${long * 0.4} ${wide * 0.5} -1Z`, `url(#${id})`) + line(`M0 2C${-wide * 0.1} ${long * 0.4} 0 ${long * 0.7} 0 ${long * 0.9}`, C.ink, 0.8, 'opacity=".7"') + line(`M${-wide * 0.5} -1C${-wide * 0.8} ${long * 0.4} ${-wide * 0.3} ${long * 0.8} 0 ${long}`, w.line, 0.7, 'opacity=".65"'), `translate(${n(x)} 0) rotate(${turn})`);
-    return def + leaf(-half * 0.62, half * 0.62, 24, 24) + leaf(half * 0.62, half * 0.62, 22, -24) + leaf(-half * 0.3, half * 0.66, 27, 9) + leaf(half * 0.34, half * 0.66, 26, -10) + leaf(0, half * 0.6, 23, 0);
+    const [id, def] = linear([[0, w.line], [0.14, w.cloak[2]], [1, w.cloak[1]]]);
+    const panel = (d, edge) => p(d, `url(#${id})`, `stroke="${C.ink}" stroke-width="0.9" stroke-linejoin="round"`) + line(edge, w.line, 0.9, 'opacity=".8"');
+    const h = half, at = (x, y) => `${n(x * h)} ${y}`;
+    const outer = panel(`M${at(0.1, -2)}L${at(0.66, -3)}C${at(0.92, 2)} ${at(1.06, 9)} ${at(1.14, 18)}L${at(0.66, 22)}Z`, `M${at(1.12, 17.4)}L${at(0.68, 21)}`), inner = panel(`M${at(-0.06, -2)}L${at(0.44, -2.5)}C${at(0.6, 6)} ${at(0.7, 14)} ${at(0.74, 21)}L${at(0.06, 25)}Z`, `M${at(0.72, 20.4)}L${at(0.1, 24)}`);
+    return def + g(outer, 'scale(-1 1)') + outer + g(inner, 'scale(-1 1)') + inner;
   };
 
   function glassFill(w, lit) {
     return lit
-      ? radial([[0, w.flame[2], 0.95], [0.5, w.glass, 0.98], [1, C.abyss, 0.98]], { cx: 0.5, cy: 0.66, r: 0.74 })
+      ? radial([[0, w.flame[2], 1], [0.42, w.flame[2], 0.82], [1, w.glass, 0.98]], { cx: 0.5, cy: 0.62, r: 0.78 })
       : radial([[0, C.mid, 0.4], [1, C.abyss, 0.9]]);
   }
 
@@ -121,7 +139,7 @@
       const [id, def] = glassFill(w, lit);
       return {
         glass: def + p('M-11 -6C-20 -11 -23 -29 -15 -42L15 -42C23 -29 20 -11 11 -6Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="1.8"`),
-        flame: { x: 0, y: -8, s: 0.96, h: 1 },
+        flame: { x: 0, y: -12, s: 0.96, h: 0.92 },
         front: line('M-9.6 -6.6C-15 -18 -15 -32 -10 -42', C.ink, 1.3) + line('M9.6 -6.6C15 -18 15 -32 10 -42', C.ink, 1.3) + line('M-19.4 -25C-8 -21.6 8 -21.6 19.4 -25', C.ink, 0) +
           line('M-18.4 -14C-21.6 -21 -21 -32 -17 -39', w.line, 0.9, `opacity="${lit ? 0.9 : 0.3}"`) +
           p('M-25 -40.4C-14 -43 14 -43 25 -40.4C21 -43.4 17 -45 15.4 -47C14.6 -54 8 -59 2.4 -60.4L1.6 -66L0 -71L-1.6 -66L-2.4 -60.4C-8 -59 -14.6 -54 -15.4 -47C-17 -45 -21 -43.4 -25 -40.4Z', C.ink) +
@@ -134,7 +152,7 @@
       const [id, def] = glassFill(w, lit);
       return {
         glass: def + p('M-9 -5L-15 -45L15 -45L9 -5Z', `url(#${id})`, `stroke="${C.ink}" stroke-width="1.8" stroke-linejoin="round"`),
-        flame: { x: 0, y: -8, s: 0.88, h: 1 },
+        flame: { x: 0, y: -13, s: 0.88, h: 1 },
         front: line('M-11.2 -40C-8 -47 8 -47 11.2 -40', C.ink, 1.1) + line('M0 -45V-40', C.ink, 1.1) + line('M-9.2 -10L-13.8 -42', w.line, 0.9, `opacity="${lit ? 0.9 : 0.3}"`) +
           p('M-21 -43L-20 -49L-17.4 -45.6L-13 -47C-8 -56 -4 -74 0 -100C4 -74 8 -56 13 -47L17.4 -45.6L20 -49L21 -43C10 -45 -10 -45 -21 -43Z', C.ink) +
           line('M-10.6 -49C-6.6 -58 -3 -74 -0.6 -90', C.edge, 1, 'opacity=".85"') + line('M-6.4 -62C-2 -63.4 2 -63.4 6.4 -62', C.edge, 0.7, 'opacity=".4"') + p('M-2.6 -55C-2.4 -59 -1 -61 0 -62C1 -61 2.4 -59 2.6 -55Z', w.line, 'opacity=".55"') +
@@ -177,10 +195,12 @@
 
   // Weapons are parts of a clock. They start at the hand and point to the right.
   const WEAPON = {
+    // The hour hand of a tower clock: bronze, broad at the grip and running to a point, one side lit and the other dark,
+    // with the heavy round end that balanced it. No eye, not thin, not silver.
     blade: () => {
-      const [id, def] = linear([[0, C.white], [0.5, C.steel], [1, C.steelDark]]);
-      return def + p('M-13 0C-13 -2.6 -9 -3 -7.6 -0.9L2 -1.5V1.5L-7.6 0.9C-9 3 -13 2.6 -13 0Z', C.ink) +
-        p('M0 -2.1L40 -1.3C41 -7 53 -7.6 56 -1.5L86 0L56 1.5C53 7.6 41 7 40 1.3L0 2.1ZM43.4 0C43.4 5 52.6 5 52.6 0C52.6 -5 43.4 -5 43.4 0Z', `url(#${id})`, `fill-rule="evenodd" stroke="${C.ink}" stroke-width="1.1" stroke-linejoin="round"`) + line('M4 -0.5L38 -0.4M58 -0.4L78 -0.1', C.white, 0.6);
+      const [id, def] = linear([[0, '#fff0c4'], [1, '#d6a04c']]), [dark, darkDef] = linear([[0, '#94672f'], [1, '#54371a']]), edge = `stroke="${C.ink}" stroke-width="1.7" stroke-linejoin="round"`;
+      return def + darkDef + p('M-6 -2.2H12V2.2H-6Z', C.ink) + dot(-9, 0, 5, `url(#${dark})`, edge) + p('M-13 -1.6A4.6 4.6 0 0 1 -6 -3.2', 'none', 'stroke="#ffe3a6" stroke-width="1.2" stroke-linecap="round"') +
+        p('M8 0L21 -8.4L74.6 0L21 8.4Z', C.ink, edge) + p('M8 0L21 -8.4L74.6 0Z', `url(#${id})`) + p('M8 0L21 8.4L74.6 0Z', `url(#${dark})`) + p('M12 -6.4L16 -9.6L17.4 9.6L12 6.4Z', C.bronzeDark, `stroke="${C.ink}" stroke-width="1"`) + line('M15.6 -8L16.4 7', C.bronzeLight, 0.9);
     },
     spear: () => {
       const [id, def] = linear([[0, C.white], [0.5, C.steel], [1, C.steelDark]]);
@@ -220,13 +240,10 @@
     if (t !== undefined) { f.h *= 1 + 0.05 * Math.sin(t * 7.1) + 0.03 * Math.sin(t * 12.7); f.tilt += 1.6 * Math.sin(t * 4.3); }
     const legLength = w.hip, crouch = base.crouch || 0;
     const hipY = -(legLength + (base.lift || 0) - crouch);
-    const wide = w.head === 'wide', tall = w.head === 'tall';
     const [cx, cy] = at(0, hipY, 180 - base.lean, w.body + breathe * 0.6);
     const shoulder = at(0, hipY, 180 - base.lean, w.body - 7);
-    const lengths = tall ? [72, 80, 84, 76, 66] : wide ? [46, 50, 52, 48, 42] : [58, 65, 68, 61, 52];
-    const width = wide ? 34 : tall ? 23 : 25;
-    const strips = base.strips.map((a, i) => ({ a: (wide ? a * 1.2 : a) + sway * (i - 2 ? 1.6 : 1), l: lengths[i], x: (i - 2) * (wide ? 6 : 3.4) }));
-    const piece = (i, front) => strip(cx + strips[i].x, cy + 4, strips[i].a, strips[i].l, width, base.bend + sway, w, front);
+    const strips = base.strips.map((a, i) => ({ a: a * w.cut.spread + sway * (i - 2 ? 1.6 : 1), l: w.cut.lengths[i], x: (i - 2) * w.cut.gap }));
+    const piece = (i, front) => strip(cx + strips[i].x, cy + 4, strips[i].a, strips[i].l, w.cut.width, base.bend + sway, w, front);
     const armLength = 15;
     const arm = (which, dx) => {
       const a = base.arms[which];
@@ -248,7 +265,7 @@
       taper(cx, cy + 2, 0, hipY, 7.5, 6, C.ink) +
       piece(1, false) + piece(3, true) + piece(2, true) +
       weapon + front.art +
-      g(cowl(w, wide ? 23 : tall ? 15 : 18), `translate(${n(cx)} ${n(cy)}) rotate(${n(base.lean * 0.92)})`) +
+      g(cowl(w, w.cut.cowl), `translate(${n(cx)} ${n(cy)}) rotate(${n(base.lean * 0.92)})`) +
       g(head(w, f), `translate(${n(cx)} ${n(cy)}) rotate(${n(headTurn)})`);
     const s = o.scale || 1;
     return g(inner, `translate(${n(o.x || 0)} ${n(o.y || 0)}) scale(${o.flip ? -s : s} ${s})`, o.id ? `id="${o.id}"` : '');
@@ -344,12 +361,11 @@
     const patina = o.defeated ? '' : p('M-92 -118C-86 -140 -66 -154 -44 -156C-50 -138 -58 -132 -60 -112C-64 -122 -70 -118 -72 -96C-76 -108 -82 -104 -84 -72C-88 -90 -92 -92 -96 -84Z', C.verdigris, 'opacity=".5"') +
       p('M92 -120C86 -140 70 -152 54 -156C58 -140 66 -134 68 -116C72 -124 78 -116 80 -92C84 -102 88 -100 94 -96Z', C.verdigris, 'opacity=".34"') + p('M-118 138C-106 112 -100 92 -98 66C-92 88 -90 104 -80 110C-84 122 -76 130 -78 144H-120Z', C.verdigris, 'opacity=".42"') +
       p('M-34 88C-32 100 -36 116 -30 134L-24 118C-22 128 -18 124 -16 112L-12 90Z', C.verdigris, 'opacity=".26"');
-    // Two bands: the hours as flames, and a line of writing that nobody in the city can still read.
+    // Two bands: the hours as flames, and the minutes.
     const hours = [-72, -48, -24, 0, 24, 48, 72].map(x => { const y = -130 + 5 * (1 - (x / 90) ** 2); return p(`M${x} ${n(y - 9)}C${x + 4.4} ${n(y - 2)} ${x + 4} ${n(y + 6)} ${x} ${n(y + 7)}C${x - 4} ${n(y + 6)} ${x - 4.4} ${n(y - 2)} ${x} ${n(y - 9)}Z`, o.attack === 'toll' ? C.toll : C.ink, o.attack === 'toll' ? `opacity="${n(0.3 + 0.7 * grown)}"` : `stroke="${rim}" stroke-width=".7" stroke-opacity=".6"`); }).join('');
-    const marks = ['M0 0V16M-4 5H4', 'M-4 0C4 2 4 14 -4 16M2 8H6', 'M0 0C-7 6 -7 12 0 16M0 6V10', 'M-4 0V16M-4 8C2 8 4 4 4 0', 'M-4 2H4M0 2V16M-3 10L3 13', 'M4 0C-6 2 6 12 -4 16'];
-    let writing = '';
-    for (let i = -8; i <= 8; i++) { const x = i * 11.6; writing += g(line(marks[((i + 9) * 5 + (i > 1 ? 2 : 0)) % 6], rim, 1.3, `opacity="${n(0.75 - Math.abs(i) * 0.045)}"`), `translate(${n(x)} ${n(103 - (x / 100) ** 2 * 7)})`); }
-    const bands = cutIn('M-90 -146C-50 -138 50 -138 90 -146', 1.8) + cutIn('M-93 -116C-50 -108 50 -108 93 -116', 1.8) + cutIn('M-93 -110C-50 -102 50 -102 93 -110', 1) + cutIn('M-104 92C-60 101 60 101 104 92', 1.8) + cutIn('M-112 118C-60 128 60 128 112 118', 1.8) + hours + writing;
+    let minutes = '';
+    for (let i = -24; i <= 24; i++) { const x = i * 4.2, y = 104 - (x / 100) ** 2 * 7, tall = i % 5 ? 4 : 9; minutes += line(`M${n(x)} ${n(y - tall / 2)}V${n(y + tall / 2)}`, rim, i % 5 ? 0.8 : 1.5, `opacity="${n(0.75 - Math.abs(i) * 0.012)}"`); }
+    const bands = cutIn('M-90 -146C-50 -138 50 -138 90 -146', 1.8) + cutIn('M-93 -116C-50 -108 50 -108 93 -116', 1.8) + cutIn('M-93 -110C-50 -102 50 -102 93 -110', 1) + cutIn('M-104 92C-60 101 60 101 104 92', 1.8) + cutIn('M-112 118C-60 128 60 128 112 118', 1.8) + hours + minutes;
     // The face: a calm mask cast into the bronze, with the minutes of a clock round it like a halo.
     let halo = '';
     for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, long = i % 5 === 0, c = Math.sin(a), d = -Math.cos(a); halo += `M${n(c * 76)} ${n(-10 + d * 84)}L${n(c * (long ? 90 : 81))} ${n(-10 + d * (long ? 97 : 89))}`; }
@@ -395,7 +411,7 @@
       metalDef + shadeDef + `<clipPath id="${clip}"><path d="${BODY}"/></clipPath>` +
       p(BODY, `url(#${metal})`) + g(patina + bands + flutes + p(BODY, `url(#${shade})`) + mask + p(BODY, `url(#${shade})`, 'opacity=".5"'), '', `clip-path="url(#${clip})"`) +
       eye(1, eyesKind, eyeColour, false) + eye(-1, eyesKind, eyeColour, o.broken && eyesKind !== 'closed') +
-      g(wound, '', `clip-path="url(#${clip})"`) + (hue ? p(BODY, 'none', `stroke="${hue}" stroke-width="${n(24 * grown)}" stroke-linejoin="round" opacity=".22"`) + p(BODY, 'none', `stroke="${hue}" stroke-width="${n(8 * grown)}" stroke-linejoin="round"`) : '') + p(BODY, 'none', `stroke="${C.ink}" stroke-width="3.4"`) +
+      g(wound, '', `clip-path="url(#${clip})"`) + (hue ? p(BODY, 'none', `stroke="${hue}" stroke-width="${n(24 * grown)}" stroke-linejoin="round" opacity=".22"`) + p(BODY, 'none', `stroke="${hue}" stroke-width="${n(8 * grown)}" stroke-linejoin="round"`) : '') + p(BODY, 'none', `stroke="${C.ink}" stroke-width="3.4"`) + (hue ? g(p(BODY, 'none', `stroke="${mix(hue, '#ffffff', 0.82)}" stroke-width="2.1" opacity="${n(grown)}"`), 'translate(0 2) scale(0.955 0.965)') : '') +
       (hue ? lips.split(`stroke="${C.ink}" stroke-width="3"`).join(`stroke="${hue}" stroke-width="${n(3 + 5 * grown)}" paint-order="stroke"`) : '') + lips + inner +
       (o.attack === 'snare' ? g(p('M0 -16L14 0L0 16L-14 0Z', C.snare, `stroke="${C.ink}" stroke-width="3"`), `translate(0 -118) scale(${n(0.6 + 0.6 * grown)})`) : '');
     const s = o.scale || 1;
@@ -432,7 +448,8 @@
     const [col, colDef] = linear([[0, C.slam, 0], [1, C.slam, 0.44 * share]]);
     let teeth = '';
     for (let q = Math.ceil(l / 50) * 50; q < r; q += 50) { const h = 50 * Math.min(1, Math.max(0, share * 1.7 - Math.abs(q - x) / 2600)); if (h > 4) teeth += `M${q} 0L${q + 25} ${n(-h)}L${q + 50} 0`; }
-    return colDef + `<rect x="${x - 120}" y="-660" width="240" height="660" fill="url(#${col})"/>` + p(teeth + 'Z', C.slam, `opacity="${n(0.3 + 0.35 * share)}"`) + line(teeth, C.ink, 10, `opacity="${n(0.35 + 0.4 * share)}"`) + line(teeth, C.slam, 5.5, `opacity="${n(0.5 + 0.5 * share)}"`) + line(teeth, '#ffe3dc', 1.8, `opacity="${n(0.4 + 0.6 * share)}"`);
+    const sides = `M${x - 120} -660V0M${x + 120} -660V0` + [-540, -380, -220].map(y => `M${x - 46} ${y - 30}L${x} ${y + 16}L${x + 46} ${y - 30}`).join(''), strong = `opacity="${n(0.35 + 0.65 * share)}"`;
+    return colDef + `<rect x="${x - 120}" y="-660" width="240" height="660" fill="url(#${col})"/>` + line(sides, C.ink, 10, strong) + line(sides, '#ffe3dc', 4, strong) + p(teeth + 'Z', C.slam, `opacity="${n(0.3 + 0.35 * share)}"`) + line(teeth, C.ink, 13, `opacity="${n(0.35 + 0.4 * share)}"`) + line(teeth, C.slam, 9, `opacity="${n(0.5 + 0.5 * share)}"`) + line(teeth, '#ffe3dc', 4, `opacity="${n(0.4 + 0.6 * share)}"`);
   }
 
   // Where a Sweep will hurt: a band right across the room, with clock hands pointing the way it will go.
@@ -440,13 +457,13 @@
     let hands = '';
     const step = 260, slide = ((time || 0) * 420) % step;
     for (let q = l - step; q < r + step; q += step) { const x = q + (way > 0 ? slide : -slide); if (x > l + 40 && x < r - 40) hands += p(`M${n(x - way * 46)} -178L${n(x + way * 16)} -174C${n(x + way * 22)} -190 ${n(x + way * 42)} -188 ${n(x + way * 46)} -174L${n(x + way * 80)} -170L${n(x + way * 46)} -166C${n(x + way * 42)} -152 ${n(x + way * 22)} -150 ${n(x + way * 16)} -166L${n(x - way * 46)} -162Z`, C.sweep, `opacity="${n(0.25 + 0.65 * share)}"`); }
-    return `<rect x="${l}" y="-330" width="${r - l}" height="320" fill="${C.sweep}" opacity="${n(0.1 + 0.16 * share)}"/>` + line(`M${l} -330H${r}M${l} -10H${r}`, C.ink, 11, 'opacity=".6"') + line(`M${l} -330H${r}M${l} -10H${r}`, '#ffe1f3', 1.8) + line(`M${l} -330H${r}M${l} -10H${r}`, C.sweep, 6, `stroke-dasharray="34 18" opacity="${n(0.4 + 0.6 * share)}"`) + hands;
+    return `<rect x="${l}" y="-330" width="${r - l}" height="320" fill="${C.sweep}" opacity="${n(0.1 + 0.16 * share)}"/>` + line(`M${l} -330H${r}M${l} -10H${r}`, C.ink, 11, 'opacity=".6"') + line(`M${l} -330H${r}M${l} -10H${r}`, '#ffe1f3', 3) + line(`M${l} -322H${r}M${l} -18H${r}`, C.sweep, 6, `stroke-dasharray="34 18" opacity="${n(0.4 + 0.6 * share)}"`) + hands;
   }
 
   // The mark over the player who is about to be snared. `share` runs from 0 to 1 as it closes.
   function mark(x, y, share) {
     const q = 78 - 40 * share;
-    return glow(x, y, 90, C.snare, 0.4) + p(`M${x} ${y - 26}L${x + 19} ${y}L${x} ${y + 26}L${x - 19} ${y}Z`, C.snare, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.ink, 9) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.snare, 5);
+    return glow(x, y, 90, C.snare, 0.4) + p(`M${x} ${y - 26}L${x + 19} ${y}L${x} ${y + 26}L${x - 19} ${y}Z`, C.snare, `stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"`) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.ink, 12) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, C.snare, 8) + line(`M${x} ${n(y - q)}L${n(x + q * 0.74)} ${y}L${x} ${n(y + q)}L${n(x - q * 0.74)} ${y}Z`, '#fff0df', 2.6);
   }
 
   // The Snare: three bands round the held player, one for each hit left. The box is 120 by 120.
@@ -454,7 +471,7 @@
     let art = glow(x, y, 120, C.snare, 0.35) + `<rect x="${x - 60}" y="${y - 60}" width="120" height="120" rx="26" fill="${C.snare}" opacity=".15"/>`;
     for (let i = 0; i < left; i++) {
       const dy = -30 + i * 30, tilt = i % 2 ? -13 : 13;
-      art += g(line('M-62 0C-30 12 30 12 62 0', C.ink, 15) + line('M-62 0C-30 12 30 12 62 0', C.snare, 9) + [-40, 0, 40].map(q => p(`M${q - 6} ${n(9 - Math.abs(q) / 9)}L${q} ${n(24 - Math.abs(q) / 9)}L${q + 6} ${n(9 - Math.abs(q) / 9)}Z`, C.snare, `stroke="${C.ink}" stroke-width="2.4"`)).join(''), `translate(${x} ${y + dy}) rotate(${tilt})`);
+      art += g(line('M-62 0C-30 12 30 12 62 0', C.ink, 15) + line('M-62 0C-30 12 30 12 62 0', C.snare, 9) + line('M-60 -1C-30 10 30 10 60 -1', '#fff0df', 2.6) + [-40, 0, 40].map(q => p(`M${q - 6} ${n(9 - Math.abs(q) / 9)}L${q} ${n(24 - Math.abs(q) / 9)}L${q + 6} ${n(9 - Math.abs(q) / 9)}Z`, C.snare, `stroke="${C.ink}" stroke-width="2.4"`)).join(''), `translate(${x} ${y + dy}) rotate(${tilt})`);
     }
     return art;
   }
@@ -851,6 +868,8 @@
       return `<mask id="${m}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="${l - 40}" y="${t}" width="${w + 80}" height="${h}">${art}</mask>` + art + g(veils.map(veil).join(''), '', `mask="url(#${m})"`);
     };
     const k = chance(12);
+    // Piers grow paler towards the floor, so that a dark coat is never lost in front of one.
+    const pier = uid('l'), pierDef = `<linearGradient id="${pier}" gradientUnits="userSpaceOnUse" x1="0" y1="${n(Y(0.62))}" x2="0" y2="${n(Y(0.8))}"><stop offset="0" stop-color="#0c1e28"/><stop offset="1" stop-color="#2f5560"/></linearGradient>`;
     let city = '', mid = '', near = '', motes = '', lamps = '';
     const [CITY, MID, NEAR, LIT] = ['#20444e', '#15323c', '#0c1e28', '#5f8d94'];
     for (let i = 0; i < 26; i++) { const q = i / 25, hill = 0.3 + 0.34 * Math.abs(q - 0.5) * 2; city += tower(X(q) + (k() - 0.5) * 70, b, 50 + k() * 78, h * (hill * 0.86 + k() * 0.22), CITY, 100 + i * 7, i % 3 === 0 ? '#e9dcae' : null); }
@@ -863,7 +882,7 @@
     // The window the fight stands in front of.
     const bays = Math.round(w / 830), wide = w / bays;
     for (let i = 0; i < bays; i++) near += bay(X(i / bays) + 52, X((i + 1) / bays) - 52, t - 60, Y(0.52), b, NEAR, LIT, 71 + i * 5, bays % 2 && i === (bays - 1) / 2);
-    for (let i = 0; i <= bays; i++) { near += column(X(i / bays), Y(0.44), b, 104, NEAR, LIT); if (i && i < bays) near += statue(X(i / bays), Y(0.7), 1.25, '#142e39', LIT, i % 2 ? 1 : -1); }
+    for (let i = 0; i <= bays; i++) { near += column(X(i / bays), Y(0.44), b, 104, `url(#${pier})`, LIT); if (i && i < bays) near += statue(X(i / bays), Y(0.7), 1.25, '#234651', LIT, i % 2 ? 1 : -1); }
     for (let i = 0; i < bays; i++) near += weed(X(i / bays) + 90, Y(0.36), 150, NEAR, 71 + i, true) + weed(X((i + 1) / bays) - 120, Y(0.3), 190, NEAR, 91 + i, true);
     // Torn cloth hung between the piers.
     for (let i = 0; i < bays; i++) { const x = X((i + (i % 2 ? 0.2 : 0.8)) / bays), y = Y(0.1); near += p(`M${n(x - 34)} ${n(y)}H${n(x + 34)}C${n(x + 28)} ${n(y + 110)} ${n(x + 40)} ${n(y + 210)} ${n(x + 26)} ${n(y + 330)}L${n(x + 16)} ${n(y + 270)}L${n(x + 9)} ${n(y + 372)}L${n(x - 4)} ${n(y + 290)}L${n(x - 15)} ${n(y + 344)}L${n(x - 30)} ${n(y + 250)}C${n(x - 40)} ${n(y + 160)} ${n(x - 28)} ${n(y + 80)} ${n(x - 34)} ${n(y)}Z`, NEAR) + [-20, -4, 14].map(q => p(`M${n(x + q)} ${n(y)}C${n(x + q + 8)} ${n(y + 90)} ${n(x + q - 6)} ${n(y + 160)} ${n(x + q + 3)} ${n(y + 250)}C${n(x + q)} ${n(y + 160)} ${n(x + q + 12)} ${n(y + 90)} ${n(x + q)} ${n(y)}Z`, LIT, 'opacity=".4"')).join(''); }
@@ -876,7 +895,7 @@
       city: hazed(g(city, '', `filter="url(#${pCity})" opacity=".8"`), ...(alone ? [0.8, 0.62, 0.3] : [0.8])),
       mid: hazed(g(mid, '', `filter="url(#${pMid})" opacity=".92"`) + g(lamps, '', `filter="url(#${blurry})"`), ...(alone ? [0.62, 0.3] : [0.62])),
       beams,
-      near: hazed(g(near, '', `filter="url(#${pNear})"`), 0.3),
+      near: hazed(pierDef + g(near, '', `filter="url(#${pNear})"`), 0.3),
       motes
     };
   }
@@ -932,7 +951,7 @@
   function badge(x, y, who, s, fallen) {
     const clip = uid('m'), window = lancet(0, 84, -14, 40), frame = lancet(0, 96, -14, 46);
     return g(p(frame, C.ink) + `<clipPath id="${clip}"><path d="${window}"/></clipPath>` + p(window, C.abyss) + glow(0, 0, 70, WHO[who].colour, 0.26) + g(fallen ? A.ghost({ who, x: 0, y: 26, scale: 0.95 }) : A.spirit({ who, x: who === 'glim' ? -13 : 0, y: { tall: 118, wide: 84, round: 104, hook: 100 }[WHO[who].head], scale: 1.02, glow: 0.4, weapon: null }), '', `clip-path="url(#${clip})"`) +
-      line(window, WHO[who].colour, 1.3) + line(frame, C.edge, 1) + scroll(6, 46, 0.62, 1, C.ink, 7) + scroll(-6, 46, 0.62, -1, C.ink, 7) + scroll(6, 46, 0.62, 1, C.edge, 1.7) + scroll(-6, 46, 0.62, -1, C.edge, 1.7) + p('M-5 44L0 72L5 44Z', C.ink, `stroke="${C.edge}" stroke-width=".9"`) + p('M0 -108C4 -100 4 -96 0 -90C-4 -96 -4 -100 0 -108Z', WHO[who].colour), `translate(${n(x)} ${n(y)}) scale(${s})`);
+      line(window, WHO[who].colour, 1.3) + line(frame, C.edge, 1) + p('M-52 45H52V55H-52Z', C.ink, `stroke="${C.edge}" stroke-width="1"`) + [-44, -30, -15, 0, 15, 30, 44].map((q, i) => i % 3 ? line(`M${q} 48V52`, C.edge, 1.1) : dot(q, 50, 2, C.edge)).join('') + p('M0 -108C4 -100 4 -96 0 -90C-4 -96 -4 -100 0 -108Z', WHO[who].colour), `translate(${n(x)} ${n(y)}) scale(${s})`);
   }
 
   function playerHud(x, y, who, health, light, s, name) {
@@ -945,9 +964,11 @@
   }
 
   function bossBar(x, y, w, share, name) {
-    const h = w / 2, end = way => g(scroll(0, 0, 0.5, 1, C.ink, 9) + scroll(0, 0, 0.5, 1, C.edge, 2) + g(scroll(0, 0, 0.5, 1, C.ink, 9) + scroll(0, 0, 0.5, 1, C.edge, 2), 'scale(1 -1)') + p('M-8 -5L48 0L-8 5Z', C.ink, `stroke="${C.edge}" stroke-width="1"`), `translate(${way * h} 0) scale(${way} 1)`);
-    return g(end(1) + end(-1) + p(`M${-h} -6C${-h * 0.5} -7.4 ${h * 0.5} -7.4 ${h} -6V6C${h * 0.5} 7.4 ${-h * 0.5} 7.4 ${-h} 6Z`, C.abyss, `stroke="${C.edge}" stroke-width="1.1"`) + p(`M${-h + 3} -3.4H${n(-h + 3 + (w - 6) * share)}L${n(-h + (w - 6) * share - 5)} 3.4H${-h + 3}Z`, C.paper) + glow(-h + 3 + (w - 6) * share, 0, 24, C.paper, 0.6) +
-      `<text x="0" y="-26" text-anchor="middle" class="display" fill="${C.paper}" font-size="34" letter-spacing="3">${name}</text>`, `translate(${x} ${y})`);
+    const h = w / 2, end = way => g(p('M0 -9H9L52 0L9 9H0Z', C.ink, `stroke="${C.edge}" stroke-width="1.1" stroke-linejoin="round"`) + dot(9, 0, 2.6, C.edge), `translate(${way * h} 0) scale(${way} 1)`);
+    let marks = '';
+    for (let i = 0; i <= 60; i++) marks += line(`M${n(-h + w * i / 60)} 10V${i % 5 ? 13 : 18}`, C.edge, i % 5 ? 1 : 1.8, 'opacity=".8"');
+    return g(marks + p(`M${-h} -7H${h}V7H${-h}Z`, C.abyss, `stroke="${C.edge}" stroke-width="1.2"`) + p(`M${-h + 3} -4H${n(-h + 3 + (w - 6) * share)}V4H${-h + 3}Z`, C.paper) + line(`M${n(-h + 3 + (w - 6) * share)} -8V8`, C.white, 2.4) + end(1) + end(-1) +
+      `<text x="0" y="-24" text-anchor="middle" class="display" fill="${C.paper}" font-size="34" letter-spacing="2">${name}</text>`, `translate(${x} ${y})`);
   }
 
   // Marks which Lantern Spirit is yours.
