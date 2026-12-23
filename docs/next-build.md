@@ -4,12 +4,7 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 
 **Do not start until the Producer says the PC is safe.** If the PC restarts at any point, stop and tell the Producer.
 
-> **Still arriving.** The Producer says when each is merged. Then add its tests to part 1 and its checks to part 2.
->
-> - [ ] **Artist:** the room, sparks and thread
-> - [x] **Artist:** the drawn Bell and its attacks, the pictures of the displays and Wick's new lamp colours, merged
-> - [x] **UI/UX:** merged
-> - [x] **Sound:** finished
+> Everything planned for Build 2 is merged since `413048a`.
 
 ## 1. Tests, in order (Lead Programmer)
 
@@ -38,9 +33,9 @@ Then run one line at a time. It stops at the first problem. Fix that before the 
 ```powershell
 Test-Group GameOptionsTests CameraTests MenuTests SteamSessionTests
 Test-Group MovementTests CombatControlsTests HurtAndHealTests BladeTests
-Test-Group BellArenaTests BellClapperTests BellFightTests BellSoloTests
+Test-Group BellRoomShapeTests BellArenaTests BellClapperTests BellFightTests BellSoloTests
 Test-Group BellSnareTests BellLossTests BellShakeTests
-Test-Group SpiritFigureTests SpiritLookTests GhostTests ReviveTests RestartTests
+Test-Group SpiritFigureTests SpiritLookTests SparksTests GhostTests ReviveTests RestartTests
 Test-Group TetherTests TetherCombatTests FriendTetherSupportTests
 Test-Group GameSessionTests BellSwingTests BellAttackTests BellWarningViewTests
 Test-Group FriendTetherTests CombatViewTests
@@ -60,9 +55,9 @@ No output is good. Any new line means stop and tell the Producer.
 |---|---|
 | 1 | Saved settings, camera shake, menus, inviting through a pretend Steam |
 | 2 | Early attack and dash, jump with dash, a late heal |
-| 3 | One swing hurts the Clapper or the Bell, and the drawn Bell when hit and broken |
+| 3 | The drawn room, one swing hurts the Clapper or the Bell, and the drawn Bell when hit and broken |
 | 4 | Snare, facts after a loss, when the camera shakes |
-| 5 | Drawn characters and the Ghost on both screens, starting again |
+| 5 | Drawn characters, sparks, dust and thread, the Ghost on both screens, starting again |
 | 6 | The thread starts at the flame, healing and hits while swinging, passing Light |
 | 7 | Starting and joining games, which of the two a swing hurts, the Bell's attacks and how they are drawn, warnings in view |
 | 8 | The Tether between players, what a fight shows on screen |
@@ -100,7 +95,11 @@ Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong;
 | Let a Slam land near you | The shake feels like **weight**. If it feels like the camera **zooms**, say so: the view closes in slightly while it shakes |
 | Watch the Slam fall. It lasts only 0.15 seconds | You can see clearly that it falls, and where |
 | Look at the health display, the boss bar and the lines of help | You can read them during the fight. Each line of help goes away once you have done it |
-| Lose once on purpose | You have time to read how close you were |
+| Look at the new room, from the far left to the far right | It looks deep, and you never take the background for a ledge, a hook or a danger |
+| Hit the Bell, hit it where it clinks, dash, land from high up | You see sparks, a small grey clink, lines of light and dust. None of it hides a warning |
+| Hold the Tether on a hook | The thread is bold and joins at your lamp |
+| Lose once on purpose | The screen fades to black smoothly, and you have time to read how close you were |
+| Lose again, and press Escape while it fades | The menu is easy to read on black |
 | Break the Clapper on purpose: stand close and hit it, or swing up from under its middle | You can choose the Clapper or the Bell, and see which one you hit |
 | Escape > Controls, then Settings | You can read everything. Shake off stops the shake. Settings are still there after closing the game |
 | Listen, then change the Music and Effects levels | No sound is missing, too loud or annoying. Each level changes only what it names. When you beat the Bell, you hear the win once |
@@ -147,7 +146,7 @@ Also ask: *"Are you colour-blind?"* If somebody is, ask which attacks they mixed
 
 | Question | The team recommends |
 |---|---|
-| Do you approve the look? Open `docs/design-system/index.html` | **Yes, if you like it.** The Art Director checks each picture first. Nothing joins the main game without your yes |
+| Do you still like the look now that it moves? | You left this to the Producer, who accepted it for this build. Nothing joins the main game before you have seen it run |
 | Do outfits belong in the game? | **Yes, kept small:** one at a time, one rule each, no armour points. For example, with the Bell Coat, finishing a heal pushes small enemies away |
 | Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
 | Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Yes, stop it.** Otherwise players can skip parts of later rooms |
