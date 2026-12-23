@@ -20,6 +20,13 @@ namespace Lantern
 
         public bool IsOpen => menu.activeSelf;
 
+        /// <summary>A pause menu is open on this PC. What is drawn over the game hides meanwhile.</summary>
+        public static bool IsCovering { get; private set; }
+
+        // Entering Play mode does not reset static fields.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetLastRun() => IsCovering = false;
+
         private void Awake()
         {
             RectTransform column = MenuUi.Column(transform, "Pause menu", new Color(0f, 0f, 0f, 0.7f));
@@ -52,6 +59,7 @@ namespace Lantern
 
         private void OnDestroy()
         {
+            IsCovering = false;
             if (session != null)
                 session.Changed -= ShowNotice;
             toggle.Dispose();
@@ -85,6 +93,7 @@ namespace Lantern
                 MenuUi.Chain(resume, leave);
             ShowNotice();
             menu.SetActive(true);
+            IsCovering = true;
             MenuUi.Focus(resume);
         }
 
@@ -96,6 +105,7 @@ namespace Lantern
                 return;
 
             menu.SetActive(false);
+            IsCovering = false;
             EventSystem.current.SetSelectedGameObject(null);
             GiveControlsBack();
         }

@@ -68,6 +68,7 @@ namespace Lantern.Tests
                     yield return SceneManager.UnloadSceneAsync(scene);
             }
 
+            StartScreen.CloseGame = Application.Quit;
             InputSystem.RemoveDevice(keyboard);
             InputSystem.RemoveDevice(gamepad);
             InputSystem.settings.backgroundBehavior = background;
@@ -84,14 +85,19 @@ namespace Lantern.Tests
             yield return Press(Key.Enter);
             yield return InTheGame(session, spirits: 1);
 
+            var hud = Object.FindAnyObjectByType<CombatHud>();
+            var bar = Object.FindAnyObjectByType<BellLook>();
+            Assert.IsTrue(hud.IsShown && bar.IsTextShown);
             yield return Press(Key.Escape);
             yield return Focused("Resume");
+            Assert.IsFalse(hud.IsShown || bar.IsTextShown, "Nothing is drawn over the pause menu.");
             Assert.AreEqual(1f, Time.timeScale, "The pause menu must not stop the game.");
             Assert.IsFalse(InputSystem.actions.FindActionMap("Player").enabled, "Own controls should stop.");
 
             yield return Press(Key.Enter);
             Assert.IsFalse(Object.FindAnyObjectByType<PauseMenu>().IsOpen);
             Assert.IsTrue(InputSystem.actions.FindActionMap("Player").enabled);
+            Assert.IsTrue(hud.IsShown && bar.IsTextShown);
 
             // This session cannot use Steam, so Invite says why.
             yield return Press(Key.Escape);
@@ -110,6 +116,28 @@ namespace Lantern.Tests
             yield return Focused("Play");
             yield return Press(Key.Enter);
             yield return InTheGame(session, spirits: 1);
+        }
+
+        [UnityTest]
+        public IEnumerator KeyboardAndControllerCanQuitFromTheStartScreen()
+        {
+            int quits = 0;
+            StartScreen.CloseGame = () => quits++;
+            NewSession(changesScenes: true);
+            yield return SceneManager.LoadSceneAsync(GameSession.StartScene);
+            yield return Focused("Play");
+
+            yield return Press(Key.UpArrow);
+            yield return Focused("Quit");
+            yield return Press(Key.Enter);
+            Assert.AreEqual(1, quits);
+
+            yield return Press(GamepadButton.DpadDown);
+            yield return Focused("Play");
+            yield return Press(GamepadButton.DpadUp);
+            yield return Focused("Quit");
+            yield return Press(GamepadButton.South);
+            Assert.AreEqual(2, quits);
         }
 
         [UnityTest]

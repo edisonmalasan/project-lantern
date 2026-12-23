@@ -8,6 +8,7 @@ namespace Lantern
         public const string Join = "Join";
         public const string Address = "Host address";
         public const string Cancel = "Cancel";
+        public const string Quit = "Quit";
         public const string Resume = "Resume";
         public const string Leave = "Leave";
         public const string PauseHint = "The game keeps running.";

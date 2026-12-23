@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -5,11 +6,14 @@ using UnityEngine.UI;
 
 namespace Lantern
 {
-    /// <summary>Play or Join. It talks only to GameSession.</summary>
+    /// <summary>Play, Join or Quit. It talks only to GameSession.</summary>
     public sealed class StartScreen : MonoBehaviour
     {
+        /// <summary>What Quit does. Tests swap it, so that they are not closed.</summary>
+        internal static Action CloseGame = Application.Quit;
+
         private GameSession session;
-        private Button play, join, cancel;
+        private Button play, join, cancel, quit;
         private InputField address;
         private Text message;
         private InputAction back;
@@ -25,8 +29,9 @@ namespace Lantern
             address = MenuUi.Field(column, session.Address);
             join = MenuUi.Button(column, UiText.Join, Join);
             cancel = MenuUi.Button(column, UiText.Cancel, session.Leave);
+            quit = MenuUi.Button(column, UiText.Quit, () => CloseGame());
             message = MenuUi.Message(column);
-            MenuUi.Chain(play, address, join);
+            MenuUi.Chain(play, address, join, quit);
             address.onSubmit.AddListener(_ => Join());
 
             back = new InputAction("Back", InputActionType.Button, "<Keyboard>/escape");
@@ -39,6 +44,10 @@ namespace Lantern
             // So that a player waiting here can accept a friend's invitation.
             session.ListenForInvites();
         }
+
+        // Entering Play mode does not reset static fields.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ForgetLastRun() => CloseGame = Application.Quit;
 
         private void OnDestroy()
         {
@@ -61,6 +70,7 @@ namespace Lantern
             bool idle = session.State == SessionState.Idle;
             play.interactable = address.interactable = join.interactable = idle;
             cancel.gameObject.SetActive(!idle);
+            quit.gameObject.SetActive(idle);
             message.text = session.State switch
             {
                 SessionState.Starting => UiText.Starting,

@@ -77,6 +77,9 @@ namespace Lantern
 
         public int WinSoundsPlayed { get; private set; }
 
+        /// <summary>The bar and the words are hidden while the pause menu is open.</summary>
+        public bool IsTextShown => !PauseMenu.IsCovering;
+
         private static BellSettings Settings => BellSettings.Current;
 
         private void Awake()
@@ -183,6 +186,9 @@ namespace Lantern
         /// <summary>The boss's health bar, or how to begin, at the top of the screen.</summary>
         private void OnGUI()
         {
+            if (!IsTextShown)
+                return;
+
             // Sized for a 720-line screen and scaled with the window, like the players' own display.
             float scale = Screen.height / 720f;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
