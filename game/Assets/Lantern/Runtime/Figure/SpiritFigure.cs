@@ -58,7 +58,8 @@ namespace Lantern
         private int solid, heart;
 
         private Vector2 speed, lastPlace;
-        // How fast it last fell since it stood or dashed. Its own speed is already zero when it is seen to stand.
+        // The fastest it fell since it stood, rose or dashed. When it is seen to stand, its own speed is already zero,
+        // and a friend whose last move was lost on the way glides slowly down the last bit.
         private float fell;
         private Vector3 heldAt;
         private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, rushesAt, slashAge, slashSize, slashSide, ember;
@@ -245,10 +246,11 @@ namespace Lantern
                 Sparks.Of(gameObject).Rush(transform.position, speed.x != 0f ? Mathf.Sign(speed.x) : facing);
             }
             wasDashing = dashes;
-            if (grounded || dashes)
+            // On a thread only the speed of now counts, because the thread may have slowed the fall.
+            if (grounded || dashes || speed.y > 0f)
                 fell = 0f;
-            else if (speed.y != 0f)
-                fell = speed.y;
+            else if (!tethered || speed.y < 0f)
+                fell = tethered ? speed.y : Mathf.Min(fell, speed.y);
             if (tethered && !wasTethered)
                 puppet.Act(SpiritMove.Throw);
             wasGrounded = grounded;
