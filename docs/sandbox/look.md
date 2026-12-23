@@ -1,6 +1,6 @@
 # How Blocks look
 
-Ticket [#22](https://github.com/edisonmalasan/project-lantern/issues/22), map #17. **Decided by the Art Director, 2026-12-23.** Still pictures only; nothing here is in the game. **The chosen look: [way-a-final.png](look/way-a-final.png)**, passed at `ee4735b`. Two pictures are still to come: warnings on every ground, and the Rarity frames.
+Ticket [#22](https://github.com/edisonmalasan/project-lantern/issues/22), map #17. **Decided by the Art Director, 2026-12-23.** Still pictures only; nothing here is in the game. **The chosen look: [way-a-final.png](look/way-a-final.png)**, passed at `ee4735b`. The Rarity frames passed too: [rarities.png](look/rarities.png). Still open: two changes in [warnings.png](look/warnings.png).
 
 ## The one idea all three ways share
 
@@ -81,6 +81,23 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 5. Glints of ore and falling dust stop inside a warned area.
 6. A new kind of ground passes only when all four dangers are clear on it under the brightest lamp, in grey and in red-green colour blindness.
 
+**Tested on 2026-12-23** at `ac51b0f`, on five kinds of ground, lit and unlit, in colour, in grey and in simulated red-green colour blindness (two kinds). Only the strongest moment of each warning was painted.
+
+| Danger | Verdict |
+|---|---|
+| Slam | Clear everywhere, by its teeth and its edge lines |
+| Toll | Clear everywhere |
+| Snare, the mark | Clear everywhere |
+| Sweep | You see the danger by its edges and hands. **To change:** in the dark its field hides the ground inside it |
+| Snare, the cage | The danger is clear. **To change:** in the dark its brown field hides the friend you must free |
+
+So two more rules:
+
+7. **The field of a danger never hides where you can stand.** The pale line of the tops is drawn over the field.
+8. **A danger never hides the player inside it.** Head, body and lamp stay readable, also unlit.
+
+**What the game cannot do yet** (for whoever builds dangers among Blocks): teeth and waves are placed at one height, a Toll is drawn only above the floor, and the Slam's column ends at one floor height.
+
 ## What a new kind of ground really costs
 
 Measured by drawing timber: **1 drawing, 4 rounds of correction,** about 45 lines of script for separate things lying on each other (beams), about 10 for a pattern (silt). Plan 3 to 4 rounds for each kind. A drawing is 960 x 960 pixels, about 0.9 MB of graphics memory, so twenty kinds take about 18 MB (calculated, not measured).
@@ -89,18 +106,20 @@ Measured by drawing timber: **1 drawing, 4 rounds of correction,** about 45 line
 
 ## The frames of the six Rarities
 
-56 x 56 pixels, with 36 x 36 free in the middle for the thing itself. **The outline tells the Rarity; the colour only agrees.** All lie on ink `#0b111b`.
+56 x 56 pixels, with a free circle of 36 in the middle for the thing itself (Midnight: 35). **The outline tells the Rarity; the colour only agrees.** All lie on ink `#0b111b`. Picture: [rarities.png](look/rarities.png), passed at `ac51b0f`.
 
 | # | Name | Outline | Rim | Inside |
 |---|---|---|---|---|
 | 1 | Still | Plain circle, 3 px | `#66737a` | Ink |
-| 2 | Ticking | Circle, 2 notches: top and bottom, 8 px wide, 5 deep | `#5f9c8c` | Ink |
-| 3 | Chiming | Circle, 3 notches: top, lower left, lower right | `#94774d` | Ink |
-| 4 | Striking | Gear with 8 square teeth, 6 px high | `#c9d6da` | Ink |
+| 2 | Ticking | Circle, 2 notches: top and bottom, 10 px wide, 5.5 deep | `#5f9c8c` | Ink |
+| 3 | Chiming | Circle, 3 notches of the same size: top, lower left, lower right | `#94774d` | Ink |
+| 4 | Striking | Gear with 8 square teeth, 4.8 px high, line 3 px | `#c9d6da` | Ink |
 | 5 | Midnight | Star with 12 sharp points | `#2f4fa8`, outer line `#c9d6da` | Dark blue, 5 white stars |
-| 6 | Thirteenth | Black disc with nothing cut out of it, and a small thirteenth mark outside it at the top | `#f4f7f8`, 4 px | Black, with a soft white ring of light round it |
+| 6 | Thirteenth | Ring 46 px across, 3.5 px below the middle, with a small thirteenth mark above it | `#f4f7f8`, 4 px | Black, with a soft white light round the ring |
 
-All six rims were measured: the nearest to a danger is Chiming, at 18, where 8 or less counts as the same colour. **Still open:** whether all six can be told apart at 56 pixels in grey. That needs the drawn sheet.
+All six can be told apart at true size in grey, also in a full bag. 0 pixels in a danger's colour. **Test with real players:** Still, Ticking and Chiming are the most alike, because only the notches tell them apart, and they are the most common.
+
+Light stays a filled gold diamond. The rule "no diamonds" is for ground; the Snare's sign is a large, open, orange one.
 
 ## How many parts the first World needs
 
