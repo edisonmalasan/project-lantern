@@ -219,7 +219,7 @@ namespace Lantern
                     for (int side = 0; side < 2; side++)
                     {
                         float degrees = start + side * solid;
-                        if (!IsInRoom(toll.Centre, radius, degrees, 0f))
+                        if (!IsInRoom(toll.Centre, radius, degrees, thick / 2f))
                             continue;
                         SpriteRenderer end = Pooled(ends, shut++, "RingEnd", dangers["ring-end"], Over);
                         PlaceOnRing(end, toll.Centre, radius, degrees);

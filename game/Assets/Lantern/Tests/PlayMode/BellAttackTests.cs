@@ -327,17 +327,21 @@ namespace Lantern.Tests
 
                     for (float degrees = 0f; degrees < 360f; degrees += 1.5f)
                     {
-                        Vector2 way = Quaternion.Euler(0f, 0f, degrees) * Vector2.right, at = toll.Centre + way * radius;
-                        // Its inner or outer side may still be in the room when its middle is not.
-                        Vector2 half = way * (settings.ringThickness / 2f);
-                        bool inRoom = new[] { at - half, at, at + half }.Any(
-                            place => place.y >= 0f && Mathf.Abs(place.x) <= settings.arenaHalfWidth);
-                        if (toll.InGap(ring, degrees) || !inRoom)
+                        if (toll.InGap(ring, degrees))
                             continue;
 
-                        looked++;
-                        Assert.IsTrue(pieces.Any(piece => Covers(piece, at, way)),
-                            $"Ring {ring} hurts at {at} in the room, {radius:0.0} from the Bell, and is not drawn there.");
+                        Vector2 way = Quaternion.Euler(0f, 0f, degrees) * Vector2.right;
+                        // One side of it may still be in the room, and hurt there, when its middle is not.
+                        foreach (float side in new[] { -0.5f, 0f, 0.5f })
+                        {
+                            Vector2 at = toll.Centre + way * (radius + side * settings.ringThickness);
+                            if (at.y < 0f || Mathf.Abs(at.x) > settings.arenaHalfWidth)
+                                continue;
+
+                            looked++;
+                            Assert.IsTrue(pieces.Any(piece => Covers(piece, at)),
+                                $"Ring {ring} hurts at {at} in the room, {radius:0.0} from the Bell, and is not drawn there.");
+                        }
                     }
                 }
             }
@@ -345,20 +349,14 @@ namespace Lantern.Tests
             Assert.Greater(looked, 0);
         }
 
-        /// <summary>Whether a piece of a ring is drawn at this place in the room, from the ring's inner side to its outer side.</summary>
-        private bool Covers(SpriteRenderer piece, Vector2 at, Vector2 outwards)
+        /// <summary>Whether a piece of a ring is drawn at this place in the room.</summary>
+        private bool Covers(SpriteRenderer piece, Vector2 at)
         {
             // The band in the picture is 0.5 thick, and a piece of it 0.32 long. The pieces are straight and the ring
             // is round, so a hair's breadth may be missing.
             const float HalfThick = 0.25f, HalfLong = 0.16f, Hair = 0.02f;
-            foreach (float side in new[] { -0.5f, 0f, 0.5f })
-            {
-                Vector2 place = at + outwards * (side * settings.ringThickness);
-                Vector2 inPicture = piece.transform.InverseTransformPoint(bellOnGuest.transform.position + (Vector3)place);
-                if (Mathf.Abs(inPicture.x) > HalfThick + Hair || Mathf.Abs(inPicture.y) > HalfLong + Hair)
-                    return false;
-            }
-            return true;
+            Vector2 inPicture = piece.transform.InverseTransformPoint(bellOnGuest.transform.position + (Vector3)at);
+            return Mathf.Abs(inPicture.x) <= HalfThick + Hair && Mathf.Abs(inPicture.y) <= HalfLong + Hair;
         }
 
         private SpriteRenderer[] Showing(string name) => bellOnGuest.GetComponentsInChildren<SpriteRenderer>()
