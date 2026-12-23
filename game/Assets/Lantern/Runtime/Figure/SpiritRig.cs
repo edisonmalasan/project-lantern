@@ -133,7 +133,8 @@ namespace Lantern
 
             void Tongue(int i) => Put(Smoke[i], (i - 1) * 7f, collar.y, -pose.strips[i + 1]);
 
-            Put("haze", 0f, collar.y - 20f, 0f, alpha: 0.2f);
+            // Bright enough to be found at a glance, also in front of a dark pillar: a friend has to reach it.
+            Put("haze", 0f, collar.y - 8f, 0f, 0.75f);
             Tongue(0);
             Tongue(2);
             Tongue(1);
@@ -149,7 +150,7 @@ namespace Lantern
             Put("rim", 0f, collar.y, pose.head);
 
             (float x, float y) ember = Within(collar, pose.head, rig.heart[0], rig.heart[1] + 12f);
-            float size = (0.92f + 0.08f * MathF.Sin(clock * 2.6f)) * (1f + 1.6f * revive);
+            float size = (0.92f + 0.08f * MathF.Sin(clock * 2.6f)) * (2f + 0.8f * revive);
             Put("wisp", ember.x, ember.y, pose.head, MathF.Sin(clock * 1.3f));
             Put("ember", ember.x, ember.y, pose.head, size, size);
             return count;
