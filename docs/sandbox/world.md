@@ -144,7 +144,7 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 4. **Cut chambers for swinging**, not noise alone: 20 to 40 wide, 8 to 14 high, with a ceiling of firm stone. Inside: floors and ledges at most 3 apart upwards, gaps of 4 (jump), 8 (dash) or 16 with hooks (thread).
 5. **Join them** with tunnels at least 3 high and shafts with a ledge every 3 or a sound overhang every 5.
 6. **Roughen** walls with noise, never into the space steps 4 and 5 cleared.
-7. **Stamp handmade rooms:** boss places, ruins with treasure, Lamplighter's Rooms. Those that must stay whole get a shell that cannot be dug.
+7. **Stamp handmade rooms:** boss places, ruins with treasure, Lamplighter's Rooms. Those that must stay whole get a shell that cannot be dug. Boss places are reserved before step 4, so no cave is cut in half.
 8. **Lay ores** by depth: deeper is better.
 9. **Fill water** as still pools. Flowing comes with its own ticket.
 10. **Scatter finds** to the quota in section 8.
@@ -194,7 +194,7 @@ Each player gets their own chest contents. What rarity a find has is the Game De
 
 Preparing the ground is part of the fun. Hiding in it must not win.
 
-1. **Each boss has a place**, stamped in by hand, with a frame that cannot be dug.
+1. **Each boss has a place**, stamped in by hand, with a frame that cannot be dug. Sizes and how each is set into a World: [boss places](events-and-places.md#3-boss-places).
 2. **Preparing counts:** platforms, hook posts, lamps and healing furniture stay.
 3. **Walls do not last:** any full block a player placed breaks when a boss attack touches it.
 4. **Each boss has one attack that passes through blocks**, shown clearly first.
