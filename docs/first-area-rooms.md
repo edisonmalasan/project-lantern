@@ -48,7 +48,7 @@ Each pit has its own `FallReturn`: a trigger 2 high with its **top at y −6**.
 | Long Step, x 40 to 48 | 40, −8, 8, 2 | (39, 0.4) and (49, 0.4) |
 | Hook Hall, x 163 to 179 | 163, −8, 16, 2 | (162, 0.4) and (180, 0.4) |
 
-**The known small fault** (on a friend's screen, an instant move under 5 units looks like a dash): **no FallReturn here does it**, because every return is at least 6 units up. It would happen with a shallower pit, so keep every trigger's top 6 below its floor. **One place can still do it:** a Ghost who stands up at a lamp less than 5 units away. That is in the rules, not in a room, and should be fixed with it.
+**The known small fault** (on a friend's screen, an instant move under 5 units looks like a dash): **no FallReturn here does it**, because every return is at least 6 units up. It would happen with a shallower pit, so keep every trigger's top 6 below its floor. A Ghost who stands up at a lamp is handled by the rules: it goes out and lights again there, never drawn moving.
 
 ### What was checked, and how
 
@@ -152,6 +152,7 @@ In the side views, one column is 1 unit across and one row is 1 unit up. `#` flo
 ```
 
 - **Things:** a lamp at x 66, the bench at x 73, Reel hook A at (80, 7.5) with its ledge above. No Trundler.
+- **After a restart:** one player on each side of the lamp, at x 65 and 67.
 - **In and out:** left and right. **Up:** to the Shaft.
 - **Asks:** nothing. The Reel hook and ledge are in view from the floor, and dark.
 - **Alone / two:** the same. Both can use the bench at once.
@@ -213,7 +214,7 @@ In the side views, one column is 1 unit across and one row is 1 unit up. `#` flo
 - **Boxes:** floor to x 163, a 16 pit, floor from 179. A ledge 3 up at x 139 to 143.
 - **Things:** pile 4 on the ledge, Trundler 3 at x 149, hooks at (166.5, 5) and (174, 5). The hooks sit as in today's test room, which has an automated test.
 - **In:** left. **Out:** right. The way back is used after the Bell.
-- **Trundler:** floor of 26. It starts 12 from where you come in. Its furthest rush ends at x 160, 3 short of the pit.
+- **Trundler:** floor of 26. It starts 12 from where you come in. It never goes more than 11 from its place, so its furthest rush ends at x 160, 3 short of the pit.
 - **Alone:** hold, swing, let go, and catch the second hook. **Two:** the same. A friend cannot be pulled from the near side (16 is more than 6), only once they have flown to within 6.
 - **Can be skipped:** the pile and the Trundler. A skilled player can cross with one hook, which is fine.
 
@@ -242,6 +243,7 @@ In the side views, one column is 1 unit across and one row is 1 unit up. `#` flo
 
 - **Boxes:** flat floor, a wall at the right end.
 - **Things:** a lamp at x 194 and the doorway at x 204 (press Up).
+- **After a restart:** one player on each side of the lamp, at x 193 and 195.
 - **In and out:** left. The doorway goes to room 7.
 - **Asks:** nothing. No Trundler.
 - **Alone / two:** the same. When the Clapper is first hit, anybody elsewhere is moved in.
@@ -306,7 +308,7 @@ In the side views, one column is 1 unit across and one row is 1 unit up. `#` flo
 
 1. Wake, Long Step (3 Scrap), Base (see the hook, the ledge and the bench).
 2. Scrap Yard. With piles 1 to 3 you have 9, or 11 after both Trundlers.
-3. Back to the Base, craft Lunge (6), and go out again. The Trundlers are back after 10 seconds.
+3. Back to the Base, craft Lunge (6), and go out again. The Trundlers are back after 5 seconds, if nobody is within 14 of their place.
 4. Hook Hall, Checkpoint, the Bell.
 5. Walk back: Hook Hall pit the other way, Scrap Yard, Base. Craft the Reel, climb, light the lamp.
 
@@ -315,6 +317,6 @@ The walk back is about 135 units, about 15 seconds of running without fights.
 ## 4. For the Lead Programmer
 
 - A new scene for the area. The current game scene and its tests stay as they are.
-- Room edges (section 1) are not camera edges. A Ghost stays inside its room by these edges, not by `RoomBounds`.
+- Room edges (section 1) are not camera edges. A Ghost stays inside its room by these edges, not by `RoomBounds`, and no higher than y 8. The Base and the Shaft count as one room for the rules.
 - New things: lamp, bench, pile, breakable wall, doorway, shutter, Reel hook, Trundler.
 - `FightDirector`'s restart must put players at the last lamp.
