@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -77,6 +78,37 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(default(Block), dug);
             Assert.AreEqual(default(Block), new Block(BlockKind.None, BlockShape.RisesLeft));
             Assert.AreNotEqual(default(Block), new Block(BlockKind.None, wall: WallKind.Stone));
+        }
+
+        [Test]
+        public void EachReaderCanTellWhichChunksChangedSinceItLastLooked()
+        {
+            var world = new World(400, 120);
+            Chunk changed = Chunk.Of(new Spot(33, 3)), other = Chunk.Of(new Spot(31, 3));
+            Assert.AreNotEqual(changed, other);
+            int before = world.VersionOf(changed), otherBefore = world.VersionOf(other);
+
+            world[new Spot(33, 3)] = new Block(BlockKind.Stone);
+
+            int after = world.VersionOf(changed);
+            Assert.AreNotEqual(before, after);
+            Assert.AreEqual(otherBefore, world.VersionOf(other));
+            // Putting there what is there already changes nothing, so nobody has to work for it.
+            world[new Spot(33, 3)] = new Block(BlockKind.Stone);
+            Assert.AreEqual(after, world.VersionOf(changed));
+        }
+
+        [Test]
+        public void TheChunksCoverTheWholeWorldOnce()
+        {
+            var world = new World(400, 120);
+
+            Chunk[] all = world.Chunks.ToArray();
+
+            Assert.AreEqual(52, all.Length, "13 wide and 4 high.");
+            Assert.AreEqual(52, all.Distinct().Count());
+            Assert.Contains(Chunk.Of(new Spot(0, 0)), all);
+            Assert.Contains(Chunk.Of(new Spot(399, 119)), all);
         }
     }
 }
