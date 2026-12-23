@@ -2,6 +2,8 @@
 
 Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2026-12-24 by the Writer (AI), after [decisions 30 and 33](../decisions.md) and section 7 of [QA's strict check](coverage-user-list.md). It adds to [our words](words-and-story.md) and [ores, crafting and home](crafting-and-home.md), whose rules for rooms, wishes and prices hold here. **On paper only: nothing is built or tried, and every number is a guess.** "Step" is when we build a thing, "stage" is how far the player is ([roadmap](roadmap.md)).
 
+**Names:** where section 9 proposes a better name for a thing in another sheet, this sheet still uses the old one, except for *home lamps* (long lamps).
+
 **The short version**
 
 - **31 Residents:** 17 we had and 14 new. Two more only pass through.
@@ -66,7 +68,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Does:** jars, cages, feed. Buys small animals, and pays more for each kind that is new to the World. Gives the [licences](#4-house-pets-and-strays) for house pets. The further the animal pages of your notebook, the longer the shop list.
 - **Likes:** the Sunk Streets · Thumb. **Throws:** a handful of seed, so the Mob gets birds. **Second look:** a hen. Just a hen, with nine pockets.
 
-### Fuse · step 6 · things that go bang
+### Oops · step 6 · things that go bang
 
 - **What you see:** a black, singed figure, quite round, with a string on the head that is always just burning out.
 - **Was in the middle of:** saying "Three, two".
@@ -91,7 +93,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Says:** *"Everybody wins. Not today, but everybody."* · *"Aim at the middle. Please note: not my middle."*
 - **Comes when:** somebody hits a thing more than 25 Blocks away, 20 times. Cork heard about it.
 - **Does:** every special shot whose recipe you know, by the hundred. Practice targets, still ones and ones that run. One Shot weapon in the window, another each day.
-- **Likes:** the Windy Roofs · Fuse. **Throws:** a cork on a string. It comes back. **Second look:** a tin duck.
+- **Likes:** the Windy Roofs · Oops. **Throws:** a cork on a string. It comes back. **Second look:** a tin duck.
 
 ### Turf · step 7a · golf and kites: the greenkeeper
 
@@ -182,14 +184,14 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 | 3 | Dot, Hem | – | – | 2 |
 | 4 | Pling, Bob | – | – | 2 |
 | 5 | Click, Tam, Cue | Trim, Nibble | – | 5 |
-| 6 | Dab, Sill, Mizzen | Fuse, Smudge | – | 5 |
+| 6 | Dab, Sill, Mizzen | Oops, Smudge | – | 5 |
 | 7a | – | Cork, Turf, Giddy, Bellow, Penny | – | 5 |
 | 7b | Thumb | Shoo, Moss, Jolly | Perhaps | 5 |
 | 8a | The Two (2), the Keeper | Presto | Whoever | 5 |
 | 8b | Old Year | Auntie | – | 2 |
 | **All** | **17** | **14** | **2** | **33** |
 
-**In the finished game a player does not wait for step 7 to meet them.** Fuse, Jolly, Penny and Cork can all come in stage 2 or 3, if you do what brings them.
+**In the finished game a player does not wait for step 7 to meet them.** Oops, Jolly, Penny and Cork can all come in stage 2 or 3, if you do what brings them.
 
 ### Every service of the user's list, and who does it
 
@@ -198,14 +200,14 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 | Guide | Crumb | Tavernkeep | Cue |
 | Merchant | Crumb, Peg | Goblin Tinkerer | Pling (Tunings), Tam (joining) |
 | Nurse | Dab | Witch Doctor | Shoo |
-| Demolitionist | Fuse | Mechanic | Click |
+| Demolitionist | Oops | Mechanic | Click |
 | Dye Trader | Hem | Party Girl | Jolly |
 | Angler | Bob | Wizard | Presto |
 | Zoologist | Nibble | Tax Collector | Penny, the other way round |
 | Dryad | Thumb (plants), Bellow (how sick the World is) | Truffle | Moss |
 | Painter | Smudge | Pirate | Mizzen |
 | Golfer | Turf | Steampunker | Bellow |
-| Arms Dealer | Cork | Cyborg | Fuse's second shelf |
+| Arms Dealer | Cork | Cyborg | Oops's second shelf |
 | Stylist | Trim | Santa Claus | Old Year |
 | Clothier | Hem | Princess | Auntie |
 
@@ -512,3 +514,81 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 | 98 | **Quite Harmless** | Beat Old Hush in a World made with Harmless Walk | – |
 | 99 | **Say Thank You** | Light every lamp on the way with a friend in the Last Lift Down | a friend |
 | 100 | **Ribbons** | Swing round a friend each time your ribbons cross in one waltz of Shall We? | a friend |
+
+## 9. The names in the three new sheets, and mine
+
+**How:** on 2026-12-24 I put about 370 names from [the living World](living-world.md), [machines and building](machines-and-building.md), [more bosses and Events](more-bosses-and-events.md) and this sheet through [the same check as before](words-and-story.md#how): a page with exactly that name on 20 game wikis, the full text of Terraria's wiki, and games on Steam. My new Firsts went through the 20 wikis and against the lists of achievements of Terraria and Minecraft. Four names I knew were taken went in as a test, and it found them all. A few web searches for the names that worried me most.
+
+**It is no legal check,** it finds the same name and not the same idea, and nobody has compared pictures.
+
+### Please change
+
+I have changed nothing in those sheets. New names went through the 20 wikis as well, except *Lens Cap*, *Shovel Men* and other plain descriptions where that says little.
+
+| Now | What it is | Why | Better |
+|---|---|---|---|
+| **Cross Stitch** | Boss, step 7a | **Silksong has a move with exactly this name** | **Follow the Pattern**, which also says how to win |
+| **Hem** | Steel weapon of that boss | Our tailor is Hem. **And a lance-long needle that trails a thread is very close to the heroine of Silksong.** Name and picture should both go | **Zip**: a blade like a large zip fastener. Stab one Mob, then another, and it zips them together. The rule stays |
+| **Music box** (the one that records) | Furniture | Terraria: same name, same use. Also a material of ours | **Tune Jar.** The Silent box becomes **Silent Jar** |
+| **Negative** | Coating | Terraria has Negative Paint with the same use. Also a weapon of ours | **Swapped.** The weapon keeps *Negative* |
+| **Gem lock**, **Golf cup** | Machine parts | Terraria: same names, same use | **Gem Keyhole**, **Buttonhole** (the ball is a button) |
+| **Silt ball** | Thrown | Terraria | **Handful of silt** |
+| **Critter plate** | Input | "Critter" is Terraria's word for small animals; we never say it | **Paw plate** |
+| **Flying Fish** | Accessory | Terraria: a Mob in the rain | **Good Leap** |
+| **Bad News** | Shot weapon | Destiny 2: a gun | **Page One** |
+| **Paper Boy** | Flock weapon | *Paperboy* is a well-known game about one who throws newspapers | **Folded Boy** |
+| **Whopper** | Spark weapon | A burger chain's best-known name | **Fish Story** |
+| **Rush Hour** | Secret seed | A well-known puzzle game, also on Steam | **Crowded** |
+| **Full House** | Quarter weapon of Flock | It was one of our Firsts | The weapon keeps it. The First is now **Room for Four** |
+| **Shutter** | Accessory of Hold Still | We have the shutter Block | **Lens Cap** |
+| **The Works** | Weapon of All Hands | The three Works | **The Whole Clock** |
+| **The Understudy** | Mini boss | We dropped this word once because it is hard | **The Spare Part** |
+| **The Wrong Drum** | World Event | *Wrong Number, Wrong Faces, Wrong potion*: four of them | **Toy March** |
+| **Corps de Ballet** | Flock weapon | Hard to read and to say | **Back Row** |
+| **Snow Shovellers** | Flock weapon | Hard to spell | **Shovel Men** |
+| **Merry-Go-Mace** | Steel weapon | The joke needs good English | **Wild Horse** |
+| **Night Shift Badge** | Accessory | *Night Shift* is an Event in the Wheelhouse | **Night Badge** |
+| **Wound Too Tight** | Secret seed | *Wound* also means an injury. We avoid it | **Turned Too Tight** |
+| **"Winding" Mobs** | Secret seed 27 | An old word | **"Great" Mobs** |
+| **Long lamps** | Machine | Not long. And we have Long Thread, Long Dim, Long Night, Long Ruler | **Home lamps**, because both ends must be in a Base |
+
+**Mine that changed:** the explosives Resident was *Fuse*. *Apex Legends* has an explosives expert with that name (from memory), so ours is **Oops**.
+
+### Used elsewhere, and I would keep them
+
+*Special Delivery, Hold Still, Going Down, All Aboard, The One That Got Away, Test Your Strength, Deep Breath, Soft Landing, Party Line, Quick Change, Green Thumb, Rule of Thumb, Ring Toss, Handrail, Spotlight, Trapdoor, Magnet, Coconut, Plunger, Ticker, Turncoat, Loyalty Card; Nibble, Smudge, Moss, Shoo, Presto, Penny, Strays; By the Book, Mind Your Step, Top Floor, Machinery, Ribbons.* Everyday words, or used for something different. The pages behind most of them I have not read one by one.
+
+**Not as the title of our game:** *Wrong Number* (also half the name of *Hotline Miami 2*), *Hold Still, All Hands, Going Down, Special Delivery, Overtime, Limelight, Spindle, Deep Breath, Long Night, Sleepless Night, Everything Must Go, Cardboard Hero, Rubber Stamp, Spirit Level* are games on Steam or parts of their names.
+
+**Many with "Night":** Drip Night, Long Night, Sleepless Night, Opening Night, Last Shopping Night, Night Shift, Night Desk. One less would help, see the first line below.
+
+## 10. Where the sheets do not agree
+
+I decide none of these.
+
+1. **Two wild nights.** *Sleepless Night* (machines, section 8) and *The Long Dim* (bosses, section 3) are the same feature with different odds (1 Dim in 4 on a Blank face; 1 in 9), different numbers of Mobs (twice; three times) and three or two Mobs to fish up. I would keep The Long Dim.
+2. **Two ways to travel far between any two points.** Home lamps only work between rooms of a Base, so that exploring stays worth it. The pair of telephones from Wrong Number works anywhere, which undoes that rule.
+3. **A net.** The Loose Minute is caught "with a net or a bucket". Small animals are caught with the thread, and *not* with a net.
+4. **Dab comes late.** Healing for coins waits for the Frost Yard, which we build in step 6 only. Until then nobody heals. Dab could lie in a block of ice in the cold ground under the Sunk Streets instead, and come in step 4.
+5. **Undo water.** Hanging Rain gives it in stage 3, the roadmap builds it in step 8. Second looks and the First *Back to Bits* follow the roadmap.
+6. **Luck.** Machines and bosses give "+1 Luck". The weapons sheet still says "no hidden luck".
+7. **Tam joins Accessories,** and so does the Clock Bench. Either Tam does it cheaper, or Tam only sells the parts.
+8. **The great lamp that works anywhere** and comes with a full notebook is on the user's list and in none of our sheets that I read. Sill could give it.
+
+## 11. For others
+
+- **Game Designer:** what a Resident's throw does; Penny's rent; the lists of Perhaps and Whoever; whether two house pets count as one Resident for a great lamp; the points in section 10.
+- **Level Designer:** a place for Whoever each day; Perhaps's way in and out. Only Crumb, Peg, Dot and the others we had knock from below. My 14 come by themselves, so they need no places.
+- **UI/UX:** "What now?" at Crumb's; "Put it by" at Perhaps's; the Rent Purse; Trim's mirror, which can use the screen for a new character; eight empty frames in the notebook.
+- **Art Director:** 14 figures, 2 passers-by, 3 house pets, 8 strays, and 31 second looks. Eleven of the small ones are single things with feet, on purpose.
+- **Lead Programmer:** 100 Firsts as a table of counters, not as 100 pieces of code.
+- **After it is decided,** the names go into [our words](words-and-story.md) and the list of Firsts in [modes and together](modes-and-together.md#firsts) points here.
+
+## What I doubt
+
+1. **31 is many.** The user's list has 26. If some must go: Giddy (Turf could sell saddles), Smudge (Peg has paint) and Cork (Crumb sells Rope shots already). Everybody would still have every service.
+2. **Second looks** are 31 more drawings for one joke each. They are the first thing I would cut, or make as colours only.
+3. **Things done on purpose by accident.** Nobody finds *Third Step* without the half sentence. I cannot tell from paper whether the half sentences are too clear or too dark.
+4. **Same Hole** needs two PCs to agree on half a second. On a bad connection it may never count.
+5. **Several Firsts lean on bosses nobody has played,** such as eclipses and slabs. If the fight changes, the First must change with it.
+6. **The jokes are English.** *Oops, Shoo, Buttonhole* and *Put it by* need a translator who may invent.
