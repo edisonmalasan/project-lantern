@@ -31,7 +31,7 @@ Ticket [#29](https://github.com/edisonmalasan/project-lantern/issues/29), map #1
 | Where | At once, near one player | Note |
 |---|---|---|
 | Surface, lit | up to 3 | |
-| Surface in the Guttering, or underground | up to 5 | |
+| Surface in the Dim, or underground | up to 5 | |
 | Deep, or a World Event | up to 7 | |
 
 - Each friend nearby adds 2, up to 12 on one screen. **At most 3 attack at once;** the rest circle and wait.
@@ -41,7 +41,7 @@ Ticket [#29](https://github.com/edisonmalasan/project-lantern/issues/29), map #1
 
 ### Darkness
 
-- In the Guttering and in unlit caves: more Mobs, other kinds, and better finds.
+- In the Dim and in unlit caves: more Mobs, other kinds, and better finds.
 - A Mob outside your Light shows as **two small lamps for eyes**, or its own glow, before you can see its shape.
 - Some are changed by light itself (6, 18). Your Light is a tool against them.
 
@@ -53,23 +53,23 @@ Everybody who took part gets their own drop. Each player has their own count tow
 
 Numbers are the 20 below. Words are others, not yet designed. "After" means after the Turning Point, when every Mob of an earlier stage also gets one new move.
 
-| Biome (Layer) | Lit | Dark or Guttering | World Event | After |
+| Biome (Layer) | Bright | Dark or Dim | World Event | After |
 |---|---|---|---|---|
 | Lamp Streets (Roofline) | 1, 2, 3 | 5, 6 (also in unlit cellars by day) | Night of Lost Things: 7 | Hurry patches |
 | Sunk Streets (Under-streets) | 4, 3 | 4, 5, 6 | Silt Rises | 18 |
 | Wheelhouse (Deep Halls) | 9, 10 | 9, 2 | Night Shift | Iron Oiler |
 | Cisterns (Deep Halls) | 11 | 11, 3 | Flood | Lamp Snapper |
-| Windy Roofs (Crest) | 14 | 14, kite flocks | Gale: 15 | 15 |
+| Windy Roofs (High Spray) | 14 | 14, kite flocks | Gale: 15 | 15 |
 | Heartworks (Deep Halls) | 16, 17 | 16, 17 | Skipped Tick | Quicker ticks |
-| Wave's Foot (Roofline) | 8 | Wreck Lamps | Low tide | Stranded crews |
-| Wild Glasshouse | 13 | 13, Seed Spitters | Bloom | 19 |
+| Wave's Foot (Roofline) | 8 | Wreck Lamps | Low Tide | Stranded crews |
+| Wild Glasshouse | 13 | 13, Seed Spitters | Big Bloom | 19 |
 | Frost Yard | 12 | 12, 6 | Hard Frost | Black ice Porter |
 | Salt Flats | 1, Salt Rakes | 5 | Salt storm | 15 |
-| Locked Library | Paper Clerks | 16 | Audit | 17 |
+| Locked Library | Paper Clerks | 16 | Late Fees | 17 |
 | The Star Machine | Brass Moons | Brass Moons | Stars in Line | 16 |
-| Foundry (Low Fires) | 20 | 20 | Boil-over | Overwound Stoker |
+| Foundry (Low Fires) | 20 | 20 | Boil-Over | Overwound Cook |
 
-**Layers without a Biome:** plain Roofline 1, 2, 5; plain Under-streets 3, 4; plain Deep Halls 7, 9; Low Fires 20; open Crest 14.
+**Layers without a Biome:** plain Roofline 1, 2, 5; plain Under-streets 3, 4; plain Deep Halls 7, 9; Low Fires 20; open High Spray 14.
 
 | Small biome | Who | Small biome | Who |
 |---|---|---|---|
@@ -165,7 +165,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Look:** an oil can with a long neck on three wheels.
 - **Moves and attacks:** leaves slick trails. Tips back with a glug (0.6 s) and squirts an arc.
 - **Answer:** stay off the floor; swing over.
-- **Its own idea:** **its oil works for anyone.** You slide faster on it, other Mobs fall over, and a flame weapon sets the trail alight.
+- **Its own idea:** **its oil works for anyone.** You slide faster on it, other Mobs fall over, and a Spark weapon sets the trail alight.
 - **With a friend:** one leads it in circles, one lights the ring.
 - **Special:** Boiler Suit boots (its wheel guards).
 
@@ -196,7 +196,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **With a friend:** one baits the throw, one climbs.
 - **Special:** Porter's Grips: on ice you stop when you let go, and still keep your speed while you run.
 
-### 13. Grafter · stage 4 · 110 (4) · 42
+### 13. Angry Gardener · stage 4 · 110 (4) · 42
 
 - **Look:** a gardener's frame with shears, a watering arm and a flowerpot head.
 - **Moves and attacks:** tends its beds. Snips twice in the air (0.6 s), then lunges.
@@ -252,12 +252,12 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 
 ### 19. Humming Top · stage 6 · 250 (5) · 82
 
-- **Look:** a music-box dancer on a spring, with a key in her back.
-- **Moves and attacks:** bounces off walls, winding faster; a rising whirr (0.6 s) before each pounce.
+- **Look:** a tin spinning top with a frilled skirt, and a key in its back.
+- **Moves and attacks:** bounces off walls, turning faster; a rising whirr (0.6 s) before each pounce.
 - **Answer:** dash under; wait for the spin to tire.
-- **Its own idea:** **hold her key with the thread** to unwind her. Fully unwound, she is harmless and plays a tune that fills Light.
-- **With a friend:** one bounces her, one catches the key.
-- **Special:** Toymaker coat (hers, with the hole for the key).
+- **Its own idea:** **hold its key with the thread** to slow it. Once it has run down, it is harmless and plays a tune that fills Light.
+- **With a friend:** one bounces it, one catches the key.
+- **Special:** Toymaker coat (its skirt, with the hole for the key).
 
 ### 20. Furnace Cook · stage 7 · 390 (5) · 100, heavy 200
 
@@ -295,9 +295,9 @@ Only in a World whose evil is the Crumble. Stage 2 to 5, with that stage's healt
 | Kind | What it is |
 |---|---|
 | **Gilded** versions | 1 in 200 of any Mob: brighter, faster, runs more, drops its special thing **surely** |
-| **Winding** versions | 1 in 50: bigger, one extra move, double materials |
+| **Great** versions | 1 in 50: bigger, one extra move, double materials |
 | Mini boss: Night Cart | A Trundler train of five. Each car beaten leaves a faster, shorter train |
-| Mini boss: Head Gardener | A great Grafter whose beds are the whole room |
+| Mini boss: Head Gardener | A great Angry Gardener whose beds are the whole room |
 | Mini boss: Shrine Guard | Guards a Stopped Shrine; beaten without breaking the shrine, gives its tool |
 | Thief | 6, and the Magpie Kite that steals a dropped find |
 | Cowards | 6, and the Tin Porter, who runs to friends for help |
@@ -314,17 +314,17 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 |---|---|---|---|---|
 | 1 | Trundler ★ | Scrap: first weapons | Felt: quiet furniture, soles | Felt Soles, Ticking |
 | 2 | Wick Snipper ★ | Snipper iron: better picks | Thread wax: dyes | Second Knot, Ticking |
-| 3 | Downpipe ★ | Lead pipe: pumps and pipes for building | Water load | Spare Fuse, Ticking |
+| 3 | Downpipe ★ | Lead pipe: pumps and pipes for building | Water shot | Spare Fuse, Ticking |
 | 4 | Silt Diver ★ | Silt pearl: Lamplighter pieces | Air potion | Lamplighter lamp cage, Ticking |
-| 5 | Moth Lamp ★ | Paper wing: Flame recipes, lanterns | Lamp oil | Porch Light, Ticking |
+| 5 | Moth Lamp ★ | Paper wing: Spark recipes, lanterns | Lamp oil | Porch Light, Ticking |
 | 6 | Button Thief ★ | Button: Flock recipes | Its stolen coins | Button Mice, Ticking |
 | 7 | Lost Postman | Stamp: Quests, notice boards | A letter: a map to a chest | Returned Post, Chiming |
 | 8 | Salvage Crane | Magnet iron: an item that pulls drops to you | Fishing bait | Ear Trumpet, Ticking |
-| 9 | Oiler | Oil: machines, fire traps | Slick load | Boiler Suit boots, Chiming |
+| 9 | Oiler | Oil: machines, fire traps | Slick shot | Boiler Suit boots, Chiming |
 | 10 | Stilt Wheel | Cog: machines, wheels | Spring | Folding Wheel (something to ride), Striking |
 | 11 | Tin Snapper | Riveted plate: see-through tank Blocks | Food fish | Kitemaker boots, Chiming |
 | 12 | Frost Porter | Cold iron ore: the stage 3 metal, once your forge can melt it | Ice Blocks | Porter's Grips (Accessory), Ticking |
-| 13 | Grafter | Living wood: furniture, farms | Seeds | Living Coat (Armour without a set), Chiming |
+| 13 | Angry Gardener | Living wood: furniture, farms | Seeds | Living Coat (Armour without a set), Chiming |
 | 14 | Kite Warden | Kite cloth: gliding gear | Long string: rope Blocks | Kite Family, Chiming |
 | 15 | Gale Coat | Storm cloth: wind machines | Bottled gust | Storm Rooster, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
 | 16 | Latecomer | Pale spring: stage 7 weapons | Time potion | One Second Late, Midnight |

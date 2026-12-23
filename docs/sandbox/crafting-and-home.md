@@ -1,6 +1,6 @@
 # Ores, crafting, home, Residents and coins
 
-Written 2026-12-23 by the Game Designer for ticket #32 (map #17). Paper only: nothing here is built or played. Names are the Writer's, from [words and story](words-and-story.md). The older sheets still use some old names; its section 5 translates.
+Written 2026-12-23 by the Game Designer for ticket #32 (map #17). Paper only: nothing here is built or played. Names are the Writer's, from [words and story](words-and-story.md).
 
 **Calculated** means a small script worked it out from the recipes below. Rates and times marked "guess" need a real trial. Fighting rules, special shots and Tunings are in [the weapons sheet](weapons-and-rarity.md), section 10.
 
@@ -44,15 +44,15 @@ A World has the Hush **or** the Crumble, so nothing may need the one you do not 
 | | | *Squeaky Pup*: a pet that clanks its ears before a weak floor |
 
 - **Holds and lets go.** One button hides you when you hold still, the other when you let go. Pling swaps one for the other, so nobody needs a second World for it.
-- **Green bronze is not bell bronze.** The World sheet says bell bronze. That is Old Hush's piece: from a stage 2 Mob it would let you walk past the boss, so I changed the Mobs' drop.
+- **Green bronze is not bell bronze.** Bell bronze is Old Hush's piece: from a stage 2 Mob it would let you walk past the boss.
 
 ### Tools
 
 | Tool | Stages | What it does |
 |---|---|---|
 | **Pick** | 1, 3, 5, 7 | Speeds are in the weapons sheet, section 5. You start with a Scrap one |
-| **Axe** | 1, Keen from 2 | Fells timber. A cut tree falls as one, away from you |
-| **Hammer** | 1, Keen from 2 | Shapes Blocks into slopes and halves, takes down back walls |
+| **Axe** | 1, Snipper from 2 | Fells timber. A cut tree falls as one, away from you |
+| **Hammer** | 1, Snipper from 2 | Shapes Blocks into slopes and halves, takes down back walls |
 | **Drill** | 6 | A third faster than your pick, but **loud**: Mobs within a screen come to look. Never faster than running |
 | **Chain saw** | 6 | A tree in one go. Just as loud |
 
@@ -69,7 +69,7 @@ A World has the Hush **or** the Crumble, so nothing may need the one you do not 
 
 They take from every chest within 16 Blocks. The later ones stand well together, so a workshop becomes a room you enjoy building.
 
-**Changed from the Writer's list of ten:** the Smelter, Glass Oven, Tuning Stand and Dawn Forge are not separate. One forge that grows does their work, and "Dawn Forge" can be the name of its last step. Fewer things to carry, place and draw.
+**Changed from the Writer's list of ten:** the Smelter, Glass Oven, Tuning Stand and Dawn Forge are not separate. One forge that grows does their work, and "Dawn Forge" is the name of its last step. Fewer things to carry, place and draw.
 
 ## 2. The first World, 400 × 120, in full
 
@@ -102,7 +102,7 @@ They take from every chest within 16 Blocks. The later ones stand well together,
 | Lamp post | Workbench | 2 lead pipes, 1 lamp oil, 1 brass bar | Light **and** hook |
 | Paper lantern × 2 | Workbench | 2 paper wings, 1 lamp oil | Soft light, hangs from ceilings |
 | Pearl lamp | Workbench | 4 silt pearls, 2 glass, 1 brass bar | Light half as wide again |
-| Keen axe and hammer | Forge 2 | 6 snipper iron, 4 brass bars | Twice as fast |
+| Snipper axe and hammer | Forge 2 | 6 snipper iron, 4 brass bars | Twice as fast |
 | Rope shot × 10 | Workbench | 1 thread wax, 2 Scrap | Ties a Mob to the wall |
 | A weapon upgraded to stage 2 | Forge 2 | 8 brass bars | 14 instead of 10 damage. Do this before Old Hush |
 | Bell pick | Forge 2 | 12 bell bronze, 4 brass bars | After Old Hush: digs faster, ready for the next World |
@@ -298,7 +298,7 @@ Every dish also gives 5% more health. **The fun:** ten minutes at the stove feed
 ### Brewing: try things
 
 - The shelf works alone for a minute. **Give it 1 Light and it is done at once.**
-- The notebook shows half of each recipe once you hold one of its ingredients. Find the other half by trying. A wrong mix gives an **Odd potion**: harmless, and for one minute your voice is high, or your lamp hiccups, or you leave wet footprints.
+- The notebook shows half of each recipe once you hold one of its ingredients. Find the other half by trying. A wrong mix gives a **Wrong potion**: harmless, and for one minute your voice is high, or your lamp hiccups, or you leave wet footprints.
 
 | Potion | Made from (with 2 glass, gives 2) | What it does |
 |---|---|---|
@@ -366,7 +366,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Forge 4:* **Scale pick** (12 minute scales, 4 blue copper).
 - *Forge 5:* **Glassblower lamp cage** (10 singing nickel, 10 Hush glass or green bronze); **Glassblower coat** (10 singing nickel, 10 sea glass); **Glassblower boots** (10 singing nickel, 10 kite cloth); **Weather Jar** (8 water pearls, 20 glass, 8 singing nickel).
 - *Clock Bench:* **Small Fry** (3 bright keys, 4 singing nickel); **Shot Box (one special shot, never runs out)** (10 singing nickel, 10 buttons).
-- *Workbench:* **Spark shot** → 10 (1 magnet iron, 1 singing nickel); **Library furniture (each piece)** (1 index card, 6 timber); **Rope Blocks** → 20 (1 long string); **Glider** (12 kite cloth, 4 long strings, 4 singing nickel).
+- *Workbench:* **Crackle shot** → 10 (1 magnet iron, 1 singing nickel); **Library furniture (each piece)** (1 index card, 6 timber); **Rope Blocks** → 20 (1 long string); **Glider** (12 kite cloth, 4 long strings, 4 singing nickel).
 
 **Stage 6**
 
@@ -425,7 +425,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Shell | 2 | Wave's Foot | Miner's potion, Shell and sea glass lamp |
 | Silt pearl | 2 | Silt Diver | Pearl lamp, Lamplighter lamp cage, Air potion |
 | Siltweed | 2 | Sunk Streets | Miner's potion, Air potion, Calm potion and 2 more |
-| Snipper iron | 2 | Wick Snipper | Keen axe and hammer, Chain saw, Lamplighter boots and 3 more |
+| Snipper iron | 2 | Wick Snipper | Snipper axe and hammer, Chain saw, Lamplighter boots and 3 more |
 | Stiff hinge | 2 | Hinge Hound | Trapdoor |
 | Thread wax | 2 | Wick Snipper | Rope shot, Sewing Table, Dye and 2 more |
 | Bell bronze | 3 | Old Hush | Bell pick, Forge 3, A weapon or piece upgraded to stage 3 and 1 more |
@@ -500,8 +500,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Fishing | – | Yes, in the Cisterns (water only) | Other liquids, pets |
 | Buckets and pumps | – | – | The next step, as the liquids sheet says |
 | Sick ground | – | One kind | The other |
-| Special shots | Rope | + Chime, Water, Frost, Splinter, Popper | Slick, Wax, Spark, Shot Box |
-| Lasting effects | Only Burning (Pocket Candle) | Wet, Cold, Stuck, Open | Slipping, Dim |
+| Special shots | Rope | + Chime, Water, Frost, Splinter, Popper | Slick, Wax, Crackle, Shot Box |
+| Lasting effects | Only Burning (Pocket Candle) | Wet, Cold, Stuck, Open | Slipping, Faint |
 | Machines | – | None, as the events sheet says | All |
 | Beating many of one Mob | Count from the first day | Signs and the visitor, without tasks | Tasks |
 
@@ -519,15 +519,15 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 ## 8. For others
 
 - **Decided by the Producer** ([decision 22](../decisions.md)): boss pieces stay out of the bundle that falls ([modes](modes-and-together.md), section 2), as gear and Quest things do: a player who lost ten bell bronze could not grow the forge.
-- **Level Designer:**
-  - Ores: blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (your "spring steel" and "deep ore" are both this one).
+- **Level Designer** (now in the World sheet):
+  - Ores: blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (two old names in the World sheet both meant this one).
   - Bed springs in old beds and flat stones in dry stream beds, so that the first World has them without water.
   - Spare wicks need a quota: I suggest two in a Small World, one of them in the Dark Square.
-  - Hour metal and hour metal are one thing now: hour metal.
-  - In the World sheet, "bell bronze" from the Crumble should become green bronze.
+  - Hour metal is one thing now, from the Fallen Clock Hand and from the Falling Hour.
+  - The Crumble gives green bronze, not bell bronze.
   - The knocking Residents need places in the World: Crumb about 8 Blocks under the start, not standing beside the lamp, and no two within 80 Blocks of each other.
 - **Programmer:** the forge belongs to the World, the boss pieces to the player. Crafting is decided by the Host in one step, as the screens sheet says. A room is checked only when a Block near it changes.
 - **UI/UX Designer:** the door that shows what a room lacks, one place for the special shot in use, and the shop's example prices: 45 for a silt pearl should be about 3.
-- **Writer:** your metals fit the chain with two small changes to their meaning. *Singing Nickel* is needed **before** the water drops, so it cannot hum since then. *Thunder Tin* is melted from tight springs, so the lightning is the time let loose in them. New names from me to check: green bronze, Loose Button, Squeaky Pup, Clock Bench as one bench for machines and Accessories. For your renaming pass, the weapons sheet still says blue copper (Blue Copper) and singing nickel (Singing Nickel). And one clash: the lasting effect *Dim* in the weapons sheet is now also our night.
+- **Writer:** done on 2026-12-23. The metals' meanings, the six stations and every new name here are in [our words](words-and-story.md).
 - **Is it ours?** Ores, stations, housing and fishing are rules many games share. Our own are one growing forge, wishes without anger, plants fed with Light, a thread for a line, the drowned box and the great works. I checked names against our Terraria sheets and otherwise from memory only.
 - **Known weak points:** 87 materials are many to draw and to remember. If icons become too much, the seconds (thread wax, felt, Hush dust, patina, long string) go first.

@@ -20,7 +20,7 @@ Six, each with one idea of its own. They begin after Old Hush.
 
 | | |
 |---|---|
-| **When** | The second Guttering after Old Hush; later, now and then. Or leave one odd glove on a lit lamp |
+| **When** | The second Dim after Old Hush; later, now and then. Or leave one odd glove on a lit lamp |
 | **Warning** | A single glove walks past. A ticket drifts down to each player. The clock face shows an umbrella |
 | **Where** | A lost-property stall appears on open ground, at least 40 blocks from any Base |
 | **What changes** | Gloves, boots, hats, umbrellas and odd keys wander in from both sides. Each has one twin |
@@ -41,9 +41,9 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 |---|---|---|---|---|---|
 | **The Movers** (on a Base) | Knocking, three times; a stamped black notice on your door | They do not break in. **They try to carry furniture out** through your doors | Stop the carriers until dawn. Traps and walls you built count | Fewer carriers alone. Friends each hold a door | Their papers: rare furniture. Anything carried off waits in an impound chest nearby, free |
 | **Lights Out** | Lamps flicker in turn, towards you | Every lamp goes out. **Light can only be passed along a thread** from one that burns | Relight a chain from a far great lamp to home | Alone, a lit lamp stays lit. Friends make the chain twice as fast | Hush glass, the Hush Figures' things |
-| **A Falling Hour** | A whistle, and a shadow that grows over one spot | A giant numeral drops and **lies there ticking** | Dig it out and drag it home before it winds down (8 minutes) | Alone you drag slowly; two threads drag fast | Hour metal; the numeral as a trophy. It lands only on natural ground, far from anything placed |
+| **Falling Hour** | A whistle, and a shadow that grows over one spot | A giant numeral drops and **lies there ticking** | Dig it out and drag it home before it winds down (8 minutes) | Alone you drag slowly; two threads drag fast | Hour metal; the numeral as a trophy. It lands only on natural ground, far from anything placed |
 | **High Tide** | The standing wave creaks and leans | **Water rises from below**, then falls back | Ride it: rafts, swinging, high lamps | Friends pull each other out | Wrecks and fish left behind. It never enters a room with a closed door, and drains completely |
-| **The Parade** (you start it) | You chose it: wind the great key | Clockwork floats march **along a road you built** | Keep them moving: clear the way, rewind each with your thread | One float alone, more with friends | Better rewards for a longer, stranger road: fireworks, the Waiting Fireworks |
+| **The Parade** (you start it) | You chose it: turn the great key | Clockwork floats march **along a road you built** | Keep them moving: clear the way, rewind each with your thread | One float alone, more with friends | Better rewards for a longer, stranger road: fireworks, and the weapon Waiting Fireworks |
 
 **The big one, near the end: Almost Midnight** (after the Two Who Went Up). The hand runs forward and the wave begins to move. Five great lamps across the World must be lit and **held** with a thread while Mobs of the spray attack. A lamp you leave holds itself for 90 seconds, so one player can run a circle and four can each take one. Win: a banner that hangs over your Base and the best odds of the game. Lose: the Keeper drags the hand back, as every night, and nothing is harmed.
 
@@ -51,12 +51,12 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 
 | Beaten | Opens | Newly dangerous | Stays safe | You notice in ten seconds |
 |---|---|---|---|---|
-| To Let | A first Resident | Nothing | Your house | It sits down, and its windows light |
+| Nobody Home | A first Resident | Nothing | Your house | It sits down, and its windows light |
 | Old Hush | Hard ground, Reel, World Events | Events | Bases | The hour strikes; far lamps come on one by one |
 | Lost Property | A chest from anywhere | Nothing | All | Every dropped thing turns and waves |
 | Neverback | Carts, self-running machines | Machinery traps wake | Bases | Every wheel and pipe starts at once |
 | The Little Minute | Deep ground, Skim | Snappers in the pools | Bases | Fish swim in the fountains; stopped clocks tick |
-| Overdue | The Archive can be dug | The Archive's deep shelves | Bases | Every drawer in the World slams |
+| Overdue | The Locked Library can be dug | The Library's deep shelves | Bases | Every drawer in the World slams |
 | **Long Patience** | **See below** | | | |
 | Brass Contrary | Shells can be cut, Tailwind | Gales | Indoors | Flags, smoke and hanging signs all move |
 | Tall Goodnight | A safe place in the Square | Nothing | The Square | Its lamps stay lit on your map |
@@ -87,7 +87,7 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 
 | Boss | Place | Inside, wide × high | Stamped |
 |---|---|---|---|
-| To Let | A crooked house | 16 × 8 | One always, 30 to 60 blocks from the start |
+| Nobody Home | A crooked house | 16 × 8 | One always, 30 to 60 blocks from the start |
 | Old Hush | Belfry | 28 × 13 | With the World, Roofline |
 | Neverback | Wheel pit, four stopped wheels | 30 × 16 | With the World, Wheelhouse |
 | The Little Minute | Flooded tank | 35 × 16 | With the World, Cisterns |
@@ -104,7 +104,7 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 One character is about 2 blocks across.
 
 ```
-TO LET, 16 x 8 inside         SNUFFED SQUARE, 50 x 18
+NOBODY HOME, 16 x 8 inside    DARK SQUARE, 50 x 18
   /\                            .   .   .   .   .    . dead lamp
  /  \__                         |   |   |   |   |
 | ==== |  == ceiling beam       |  ===  |  ===  |    === roof ledge
@@ -124,7 +124,7 @@ READING ROOM, 24 x 42         SEA GATE, 30 x 42
 |___D__X_____|  X desk         |_______________D|
 ```
 
-- **To Let:** one still room. The ceiling beam is how you avoid its Slam.
+- **Nobody Home:** one still room. The ceiling beam is how you avoid its Slam.
 - **Dark Square:** wide and low, lamps 10 apart, so relighting one is a choice.
 - **Reading room:** hooks up both walls, ledges at most 8 apart, one floor door.
 - **Sea Gate:** dry ledges at the right; everything else to stand on is Long Patience.
@@ -157,7 +157,7 @@ Typed or ticked when a World is made, one at a time at first. Difficulty is sepa
 | Seed | The World | What it changes about play |
 |---|---|---|
 | **High Water** | Starts drowned to the Roofline | Rafts, Skim and swinging over the sea matter from the start |
-| **Long Night** | Always Guttering | Lamps and your Light are everything; better finds |
+| **Long Night** | Always the Dim | Lamps and your Light are everything; better finds |
 | **Loose City** | Little Firm ground | You build what you swing from |
 | **Upside Clock** | You start in the Low Fires | The sky is the last place you reach |
 
@@ -167,8 +167,8 @@ A seed never breaks the rule that every required path can be finished alone, and
 
 | | Guess |
 |---|---|
-| **Smallest version needs** | The Night of Lost Things; the places of To Let, Old Hush, Neverback, The Little Minute and the stall; reserving places when a World is made. No machines |
-| **Cheap** | To Let's house, the Parade's floats on a road, lever and plate |
+| **Smallest version needs** | The Night of Lost Things; the places of Nobody Home, Old Hush, Neverback, The Little Minute and the stall; reserving places when a World is made. No machines |
+| **Cheap** | Nobody Home's house, the Parade's floats on a road, lever and plate |
 | **Dear** | The Turning Point (water draining everywhere, the same on every screen), Almost Midnight, the clasp and turncoat, floats that follow any road |
 
 **Try early, two players, slow connection:** dragging twins together with the thread; a shutter Block that opens while somebody stands by it; reserving a framed place in a made World and checking every doorway can be reached; draining a large pool.
