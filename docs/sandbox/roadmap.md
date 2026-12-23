@@ -17,10 +17,10 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 |---|---|---|---|---|
 | **0 The fight** | Today's game with its new look | The Belfry's room | Old Hush (the Bell) | Gate 1 |
 | **1 The first World** | Two friends dig, build and fight in one small World, and come back to it | Lamp Streets, Sunk Streets, 400 × 120 | Old Hush among Blocks | Gate 2 |
-| **2 A home** | Somebody moves in with you | The same, with Bright and Dim | Nobody Home | A Resident lives in a room you built |
+| **2 A home** | Somebody moves in with you, and the first strange night comes | A fresh, larger World (800 × 240) with Bright and Dim | Nobody Home, Lost Property | A Resident lives in a room you built |
 | **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, the Hush | Neverback | Four friends can each go their own way |
-| **4 Black water** | Water that flows, and everything the smallest version promises | Cisterns | The Little Minute, Lost Property | Gate 3: **the smallest version that deserves the name** |
-| **5 Our city** | Machines, carts, games against each other, building without limits | – | – | People show each other what they built |
+| **4 Black water** | Water that flows, and everything the smallest version promises | Cisterns | The Little Minute | Gate 3: **the smallest version that deserves the name** |
+| **5 Our city** | Machines, carts, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | No boss: The Movers and The Parade | People show each other what they built |
 | **6 The Turning Point** | The first half of the story ends and the World changes for good | Frost Yard, Wave's Foot, Salt Flats, Locked Library, the Crumble, then the Hurry | Overdue, Long Patience | The water drops |
 | **7 High wind** | The second half: harder, faster, stranger | Windy Roofs, Wild Glasshouse, Drifting Roofs | Tall Goodnight, Brass Contrary | – |
 | **8 Midnight** | The deepest places, the best weapons and the ending | Heartworks, Foundry, Star Machine, the Great Clock | The Two Who Went Up, The Keeper | The ending, then harder bosses and special seeds |
@@ -35,7 +35,7 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 
 | Feature | Begins | Grows |
 |---|---|---|
-| 1.1 World made by the computer | 1: one size, one seed | 3 Small, 6 choice of evil and Medium, 8 Large and special seeds |
+| 1.1 World made by the computer | 1: one size, one seed | 2 larger, 3 Small, 6 choice of evil and Medium, 8 Large and special seeds |
 | 1.2 Digging, trees, placing, back walls | 1 | 2 back walls |
 | 1.3 Slopes, half-Blocks, platforms | 1 platforms, and slopes the World maker cuts, **if #26 shows that you can walk up them** | 2 slopes and half-Blocks you hammer yourself |
 | 1.4 Depth layers | 1: two | 3 three, 7 High Spray, 8 Low Fires |
@@ -51,19 +51,19 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | 3.1 Tools | 1 | Three better picks: from Old Hush (1), The Little Minute (4) and Brass Contrary (7). Drill and chain saw 7 |
 | 3.2 Ores | 1 brass | 3 cold iron, 4 blue copper, 6 singing nickel, 7 thunder tin, 8 the last two |
 | 3.3 Stations | 1 workbench, Forge 2 | One forge step with each main boss |
-| 3.4 Recipes | 1: 29 of them | 167 in all |
-| 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4 growing and cooking |
+| 3.4 Recipes | 1: 29 of them | 173 in all |
+| 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4 growing and three dishes |
 | 3.6 Fishing | 4 | 5 more liquids and pets |
 | 4.1 Classes | 1: all four | |
 | 4.2 Armour, Accessories, looks | 2 first Armour | 3 Accessories, 4 saved sets and dyes, 6 joining two |
 | 4.3 Tunings | 4 | |
-| 4.4 Movement gear | 1 hooks you place | 3 the Reel, which Old Hush gives from then on, 4 Skim, 5 carts and riding, 6 and 7 extra jumps and wings, 7 Tailwind |
+| 4.4 Movement gear | 1 hooks you place | 2 the Reel, which Old Hush gives from then on, 4 Skim, 5 carts and riding, 6 and 7 extra jumps and wings, 7 Tailwind |
 | 4.5 Growing for good | 1 a spare flame | 3 spare wicks |
 | 4.6 Boss progress and own loot | 1 | Every step |
 | 4.7 The World changes | 3 small changes after each boss | **6 the Turning Point** |
 | 4.8 Difficulty modes | 4 Gentle and the Steady Hand | 5 Free Build, 7 Hard, 8 Very Hard and One Wick |
 | 4.9 Many weapons and Rarity | **1: nine weapons, Rarity on every item** | The weapon plan below |
-| 5.1 World Events | 4 the Night of Lost Things | 5 to 8, one or two each. Events of the seasons 8 |
+| 5.1 World Events | 2 the Night of Lost Things | 5 The Movers and The Parade, 6 to 8 one or two each. Events of the seasons 8 |
 | 5.2 Finds | 1 pots, chests | 3 shrines and signposts, 4 locked chests |
 | 5.3 Machines | 5 | 7 |
 | 5.4 Notebook, pets, small animals, Firsts | 4 | 5 to 8 |
@@ -75,12 +75,12 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | Rule | Begins | Grows |
 |---|---|---|
 | Damage numbers, Clean Hits, safe time after a hit | 1 | |
-| Lasting effects | 1 Burning only | 4 Wet, Cold, Stuck, Open; the others with their places |
+| Lasting effects | 1 Burning only | 4 Wet, Stuck, Open; the others with their places |
 | Special shots, Poppers, practice dummy, dinner bell | 1 Rope shot and the other three | 4 more shots, 7 the Street Cannon |
 | Beating many of one Mob | 1 counting only | 4 the signs and the visitor |
 | Pocket instruments | 4, if there is time | |
 
-**Weapons, 58 in all:** 9 in step 1. After that each step brings those of its bosses, its Mobs and its places, for all four Classes. No step brings fewer than four new ones, because they are what the user asked for most.
+**Weapons, 58 in all:** 9 in step 1. After that each step brings those of its bosses, its Mobs and its places, for all four Classes. No step brings fewer than four new ones, because they are what the user asked for most. For step 5 that still has to be planned: today it has only one.
 
 ## Step 1 in tickets
 
@@ -100,18 +100,18 @@ Each is a small playable piece. **Every one is done only when** Host and Guest s
 | G2 | Craft and store | Chest, workbench, crafting from chests, quick places | G1 |
 | H | A new World from a seed | Lamp Streets and Sunk Streets, checked so that nothing you need is out of reach | D, F |
 | I | Falling in a dug World | Ghosts float through ground; your last lamp; getting up in a narrow tunnel | C2, F |
-| J | Old Hush among Blocks | The Belfry in the World. Walls and trenches do not beat him | H, I |
-| K | The first three Mobs | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe | G1, H |
-| L | Springbow and Pocket Candle | All of Shot and Spark builds on these two | G2, K |
+| J | Old Hush among Blocks | The Belfry in the World. Walls and trenches do not beat him. Each player chooses one of two weapons | H, I, L |
+| K | The first three Mobs | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe. The thread holds a Mob | G1, H, C3 |
+| L | Stray Hand, Springbow, Pocket Candle | First today's blade becomes a weapon with its own settings, then the first of Shot and of Spark | G2, K, F |
 | M | Brass, finds and Rarity | Forge 2, pots, chests, a spare flame, a sound for each Rarity | G2, H |
 | N | The next three Mobs | Silt Diver, Moth Lamp, Button Thief | K |
-| O | Street Lamp, Nine Skips, Low Note | Light and hook in one; a shot a friend can bat back | L, M |
+| O | Street Lamp, Nine Skips, Low Note | Light and hook in one; a shot a friend can bat back (that part first) | L, M, C3, D |
 | P | Grumpy Box and Doorknocker | Flock begins | O, J |
 | Q | Find each other | Arrow, pings, better screens to choose a character and a World | E, H |
-| R | The Walking Kettle | A Helper that finds its way over dug ground: the least certain of all | P |
+| R | The Walking Kettle | A Helper that follows you, and turns to steam and back when it is stuck | P |
 | S | The evening with friends | The zip, the controls, the questions of gate 2 | All, or all but R |
 
-The Lead Programmer checked this list and split the tickets that were too big. **D is the one we trust least:** if #26 shows that taking back a refused dig is hard, it is split too.
+The Lead Programmer checked this list and split the tickets that were too big; the Game Designer found what was in no ticket. Exact rules for the weapons: [the first nine](first-weapons.md). **D is the one we trust least:** if #26 shows that taking back a refused dig is hard, it is split too.
 
 **Beside them, not after them:** the Artist draws Blocks, Mobs and weapons, and the Sound Designer makes digging sounds. Each picture starts when its ticket has shown in plain shapes that it is fun.
 
