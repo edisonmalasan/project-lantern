@@ -97,7 +97,7 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** a friend who runs in on one side is shot out on the other.
 - **Show a friend because** you throw them at the enemy through a door.
 
-**8. Storm Vane** · Striking · stage 6 · only during a Gale, from what the wind brings
+**8. Storm Vane** · Striking · stage 6 · only during a Gale: dropped by the Gale Coat, or made from its cloth
 - **See and feel:** a spear made from a rooster weather vane. It turns in your hand to face the wind.
 - **Trick:** throw it and it stays where it lands. Two seconds later, pale lightning finds it.
 - **Thread or friend:** it is a hook while it stands there, so you can swing from it, if you let go in time. Two vanes, and the bolt jumps between them.
@@ -357,6 +357,8 @@ A weapon can carry **one tuning**, a small extra in one word. One in three dropp
 - **What armour does:** damage taken = hit × 100 ÷ (100 + armour). More always helps, and nobody ever becomes safe.
 - **A floor under every hit:** an ordinary enemy always costs at least 5% of your full health, a boss at least 10%. Old places get easy, never meaningless.
 - **Full set:** one rule that changes how you play. Never "more damage" and nothing else.
+- **Pieces without a set:** a few pieces stand alone. They have the armour of their stage and one small rule, and you give up a set bonus for them. So far one: the *Living Coat*. Stand still on soil for 2 seconds and you slowly heal, up to half your health. It rests while anything has hit you, or you have hit anything, in the last 5 seconds, and near a waking boss. So it saves Light on the road and never wins a fight.
+- **Armour can be raised** to a new stage, like a weapon. So your favourite set, and your Class, never run out of armour.
 - **Looks are free.** A second row of slots holds what you want to be seen in, and dyes colour the coat, from safe colours. Three saved *loadouts* change it all at once, outside a fight.
 
 | Set | Stage, class | With all three pieces |
@@ -368,13 +370,36 @@ A weapon can carry **one tuning**, a small extra in one word. One in three dropp
 | **Keywinder** | 6, Flock | One more key, and your helpers ride on your thread when you swing |
 | **Two Halves** | 7, any, made for two | While you and a friend are tethered, both have the better armour of the two. Alone, hanging on a hook makes the first hit push you less |
 
+**Where the pieces come from**
+
+**Luck is never the only way.** Every piece of every set can be made at a bench. A Mob that wears a piece may drop it early: that is a lucky shortcut. The recipe is known from the first time you see the Mob or hold the material.
+
+| A dropped piece is | Its recipe asks for the Mob's own material | That is about |
+|---|---|---|
+| Ticking | 20 | 10 of that Mob |
+| Chiming | 40 | 20 |
+| Striking | 60 | 30 |
+
+Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
+
+| Set | Lamp cage | Coat | Boots |
+|---|---|---|---|
+| Lamplighter | **Silt Diver drops it**, or silt pearls | Paper wings (Shade Bearer) | Shear steel (Wick Snipper) |
+| Boilerplate | Cogs (Cog Strider) | Lead pipe (Downpipe) | **Oiler drops them**, or oil |
+| Kitemaker | Living wood (Grafter) | Paper wings (Shade Bearer) | **Tank Snapper drops them**, or tank plate |
+| Glassblower | Hush glass (Hush Figure) | **Overwound Dancer drops it**, or wound springs | Kite cloth (Kite Warden) |
+| Keywinder | Wound springs (Overwound Dancer) | Kite cloth (Kite Warden) | Cogs (Cog Strider) |
+| Two Halves | **Brass Stoker drops it**, or raw brass | Pale springs (Latecomer) | Grease paint (Stand-in) |
+
 ### Accessories
 
 - **Three slots at first, five by the end.** The fourth comes from a boss, the fifth when the World changes.
 - **Kinds:** moving, thread, light, safety, finding. At most two of the same kind, so nobody fills all five with one thing.
 - **Joining:** two accessories can be joined at a workbench into one that does both and fills one slot. Only once, so no endless chains.
 - **Never allowed:** one that stops a boss's hit, one that removes a warning, one that makes the thread longer than the camera shows.
-- **Examples:** *Felt Soles* (land without a sound, sleeping enemies stay asleep), *Spare Fuse* (your lamp lights twice as far for 5 seconds after a heal), *Second Knot* (hold on to a hook that has let go for half a second more), *Ear Trumpet* (ticks faster near something Striking or better).
+- **Examples:** *Felt Soles* (**moving**: your steps and landings make no sound, so sleeping Mobs stay asleep), *Quiet Button* (**standing still**: after one second without moving, Mobs take you for one of the stopped people and forget you, until you move or hit. Bosses are not fooled), *Porter's Grips* (on ice you stop when you let go, and still keep your speed while you run), *Spare Fuse* (your lamp lights twice as far for 5 seconds after a heal), *Second Knot* (hold on to a hook that has let go for half a second more), *Ear Trumpet* (ticks faster near something Striking or better).
+
+**Something to ride** has a slot of its own and is not an Accessory. The first is the *Winding Crank* from the Cog Strider: wind it, and a small Cog Strider unfolds that you can ride for as long as you like. You can swing the blade from it, but heal only on foot. It folds up when a boss wakes.
 
 ## 5. Numbers from start to end
 
@@ -449,6 +474,8 @@ These are the rules the Level Designer builds the mobs on (#29).
 
 **The end of bad luck:** each miss is counted, and at twice the odds the thing is certain (calculated: about one player in seven needs this). The count belongs to your character, goes with you into other Worlds, is shown in the notebook of creatures, and starts again once you have the thing.
 
+**Things you can only hunt now and then:** a Mob that comes only in one kind of weather or World Event drops its special thing **twice as often** as its Rarity says, and the thing **also has a recipe** from what that Mob always drops, at half the usual amount. The first is the Storm Vane: 1 in 25, certain at the 50th, or 30 storm cloth and 10 vane feathers. That is about 15 Gale Coats, by which time nearly half of all players will have been lucky anyway (calculated: 46%). The count and the cloth both last from one Gale to the next.
+
 **What a find holds** (for the quotas in the World sheet)
 
 | Find | About every | Holds |
@@ -473,7 +500,7 @@ A find gives something you do not have yet, from the stage of its layer, as long
 **A boss always gives, to each player**
 
 1. **One weapon: you choose between two** you do not have yet. Once you own all of that boss's, you choose between two tunings for a weapon you hold.
-2. Enough of its material for one piece of armour.
+2. Enough of its material to make one piece of armour of the **next** stage, or to raise one piece to it.
 3. The first time: what opens the next stage. The same for all, so no friend is left behind.
 4. 1 in 10: its trophy for your wall, certain at the 20th.
 
