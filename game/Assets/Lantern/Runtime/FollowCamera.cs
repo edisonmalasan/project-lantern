@@ -33,11 +33,11 @@ namespace Lantern
 
         /// <summary>
         /// Shakes by up to this many units, dying away over this time. Does nothing if the player has turned it
-        /// off (CameraShake), or during a stronger shake.
+        /// off (GameOptions), or during a stronger shake.
         /// </summary>
         public void Shake(float strength, float seconds)
         {
-            if (!CameraShake.IsOn || seconds <= 0f || strength <= ShakeNow)
+            if (!GameOptions.CameraShake || seconds <= 0f || strength <= ShakeNow)
                 return;
 
             shakeStrength = strength;
