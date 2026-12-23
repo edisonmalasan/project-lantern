@@ -57,7 +57,9 @@ namespace Lantern
         private Transform visual;
         private int solid, heart;
 
-        private Vector2 speed, speedBefore, lastPlace;
+        private Vector2 speed, lastPlace;
+        // How fast it last fell since it stood or dashed. Its own speed is already zero when it is seen to stand.
+        private float fell;
         private Vector3 heldAt;
         private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, rushesAt, slashAge, slashSize, slashSide, ember;
         private bool wasGrounded, wasTethered, wasHeld, wasDashing;
@@ -118,6 +120,7 @@ namespace Lantern
             tether = GetComponent<LanternTether>();
             blade = GetComponent<LanternBlade>();
             blade.Swung += OnSwung;
+            movement.Teleported += ForgetFall;
             ghost = GetComponent<LanternGhost>();
             ghostView = GetComponent<GhostView>();
             solid = LayerMask.GetMask("Ground");
@@ -153,8 +156,12 @@ namespace Lantern
         {
             if (blade != null)
                 blade.Swung -= OnSwung;
+            if (movement != null)
+                movement.Teleported -= ForgetFall;
             Destroy(material);
         }
+
+        private void ForgetFall() => fell = 0f;
 
         private void OnSwung(SwingDirection direction)
         {
@@ -225,8 +232,8 @@ namespace Lantern
             if (grounded && !wasGrounded)
             {
                 landedAt = Time.time;
-                if (speedBefore.y < -DustFrom)
-                    Dust(Mathf.Clamp01(-speedBefore.y / DustMost));
+                if (fell < -DustFrom)
+                    Dust(Mathf.Clamp01(-fell / DustMost));
             }
             bool dashes = IsDashing();
             if (dashes && !wasDashing)
@@ -238,7 +245,10 @@ namespace Lantern
                 Sparks.Of(gameObject).Rush(transform.position, speed.x != 0f ? Mathf.Sign(speed.x) : facing);
             }
             wasDashing = dashes;
-            speedBefore = speed;
+            if (grounded || dashes)
+                fell = 0f;
+            else if (speed.y != 0f)
+                fell = speed.y;
             if (tethered && !wasTethered)
                 puppet.Act(SpiritMove.Throw);
             wasGrounded = grounded;
@@ -259,6 +269,7 @@ namespace Lantern
         private void Float()
         {
             wasGrounded = wasTethered = wasDashing = false;
+            fell = 0f;
             Face(bySpeed: true);
             float ahead = speed.x * facing;
             puppet.Update(Time.deltaTime, ahead, speed.y);
@@ -275,7 +286,10 @@ namespace Lantern
             if (movement.enabled)
                 speed = movement.Velocity;
             else if (moved.magnitude > movement.Settings.cameraCutDistance)
+            {
                 speed = Vector2.zero;
+                fell = 0f;
+            }
             else if (Time.deltaTime > 0f)
                 speed = Vector2.Lerp(speed, moved / Time.deltaTime, 1f - Mathf.Exp(-Time.deltaTime / SpeedSettles));
         }
