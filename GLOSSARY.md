@@ -157,7 +157,7 @@ The one copy of a **World** that can currently be played and progressed, when th
 _Avoid_: Main save, backup
 
 **Seasonal Event**:
-A themed set of content tied to a real-world holiday, such as Halloween or Christmas. It starts by date or when a **Host** switches it on.
+A themed set of content tied to a time of the real year, but to no real holiday. It starts by date or when a **Host** switches it on.
 _Avoid_: Event (on its own), festival
 
 **World Event**:

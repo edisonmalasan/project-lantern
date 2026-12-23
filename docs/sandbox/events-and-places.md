@@ -1,6 +1,6 @@
 # World Events, the Turning Point, boss places and machines
 
-Ticket [#33](https://github.com/edisonmalasan/project-lantern/issues/33), map #17. Written 2026-12-23 by the Level Designer. On paper: **nothing here is built or tried, and new numbers are guesses.** Names are working names. It builds on [the World](world.md), [the bosses](bosses-and-their-weapons.md) and [the Mobs](mobs.md).
+Ticket [#33](https://github.com/edisonmalasan/project-lantern/issues/33), map #17. Written 2026-12-23 by the Level Designer. On paper: **nothing here is built or tried, and new numbers are guesses.** Names follow [our words](words-and-story.md). It builds on [the World](world.md), [the bosses](bosses-and-their-weapons.md) and [the Mobs](mobs.md).
 
 ## 1. World Events
 
@@ -214,8 +214,8 @@ A seed never breaks the rule that every required path can be finished alone, and
 |---|---|
 | **Both Troubles** | The Hush and the Crumble, one at each end |
 | **Raining Upwards** | Hanging Rain everywhere: high, slow jumps |
-| **Lost and Found** | The stall never leaves, and odd things wander every Dim |
-| **House Call** | Every early Resident is already there, among ruined houses you mend |
+| **Every Lost Thing** | The stall never leaves, and odd things wander every Dim |
+| **Everybody Home** | Every early Resident is already there, among ruined houses you mend |
 
 ## Peaceful celebrations
 
@@ -224,9 +224,30 @@ In a Base with Residents, during the Bright or an evening. They cost nothing, yo
 | Celebration | When | What changes |
 |---|---|---|
 | **Moving-in Supper** | A new Resident's first evening | Everyone gathers at a table; that Resident sells one extra fresh thing |
-| **Lamp Evening** | Four or more happy Residents, on a Lamp face of the moon dial | Lanterns strung between houses, music, dancing you can join |
+| **Chairs Outside** | Four or more happy Residents, on a Lamp face of the moon dial | Lanterns strung between houses, music, dancing you can join |
 | **Well Done** | The day after a main boss is first beaten | Residents hang a banner of it and say what they saw |
 | **Your Own** | You ring a small hand bell at home, any time | Music and lanterns until you ring it again |
+
+## Events of the seasons
+
+Written by the Writer. **The clock stands still, but somewhere outside a real year goes on, and four times a year a little of it gets in.** No real holiday, no religion.
+
+- **When:** by the date on the Host's PC, so it works offline. Never two at once.
+- **Missed it?** The Host can switch any of the four on in the World's settings, on any day, and then everything in it can be had. So nobody waits a year, and nobody needs to change their PC's date.
+- **What you can only get while one runs** is for looks and laughs, never strength. What you got stays yours, and you may give it to a friend.
+- **The boss:** Lost Property in other clothes, with the same attacks and warnings. It comes at the end of the Night of Lost Things, as always, and gives that season's Outfit piece.
+- None touches a placed Block, and none changes the Bright, the Dim or what Mobs drop.
+
+| Event | What you see | What changes | Only then | Lost Property wears |
+|---|---|---|---|---|
+| **Big Airing** (20 March to 3 April) | The whole city hangs its bedding out. Rugs on lines from window to window, dust in the sun | You bounce on the rugs. Beat one, and out fall coins and somebody's lost thing | Recipes: patchwork rug, quilt coat, a line with your own washing | Clean sheets. It looks very pleased |
+| **Kite Weeks** (20 June to 4 July) | Paper kites over every roof, drifting slowly | **Each kite is a hook that moves.** Swing from one to the next, far out over the streets | Recipes: a kite for your roof in your flame's colour, a hat with a tail | A hundred kites, and it nearly takes off |
+| **Wrong Faces** (20 October to 3 November) | Everybody wears a paper mask. A Trundler comes as a Moth Lamp | Tap a mask with your thread and it comes off. The Mob is so embarrassed that it bows and leaves. **Masks change the face only:** size, moves, sounds and warnings stay true | Recipes: a paper mask of every Mob you have unmasked, a wall to hang them on | Masks of you and your friends |
+| **Warm Windows** (18 December to 1 January) | Empty houses in the dark have one lit window, and a small parcel on the sill | **Take one, leave one.** Any thing you own can be wrapped. A friend finds yours by its ribbon. Alone, the Residents answer | Recipes: wrapping paper, a window that glows from inside, a scarf long enough for two | Wrapping paper. It rustles, so you hear it coming |
+
+**Fair to a friend's things:** a parcel shows who wrapped it, and only a player you play with now, or a Resident, can open it. If nobody has after a day of the clock, it comes back to you.
+
+**Cost (guess):** small to medium each, once Lost Property exists. **First: Warm Windows,** because it needs no Mob and no movement. Dearest: Kite Weeks, because hooks that move must be in the same place on every PC.
 
 ## 6. What to build, and what to try
 
