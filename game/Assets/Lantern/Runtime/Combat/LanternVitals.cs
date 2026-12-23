@@ -246,13 +246,13 @@ namespace Lantern
         [ServerRpc]
         private void CountAttackOnHost(AttackSource source, int attack)
         {
-            // Nothing to do if the source is gone, made no such attack, or this attack was already counted.
+            // The owner's PC has already cancelled its heal on its own screen, so the Host must agree, even when
+            // the attack no longer counts or its protected time refuses the damage.
+            SetHealOnHost(0f);
+            // Nothing more to do if the source is gone, made no such attack, or this attack was already counted.
             if (source == null || !source.TryGetDamage(attack, out int damage) || !countedAttacks.Add((source, attack)))
                 return;
 
-            // The owner's PC has already cancelled its heal on its own screen, so the Host must agree, even
-            // when its protected time refuses the damage.
-            SetHealOnHost(0f);
             TakeDamage(damage, ownerAlreadyShowedIt: true);
         }
 
