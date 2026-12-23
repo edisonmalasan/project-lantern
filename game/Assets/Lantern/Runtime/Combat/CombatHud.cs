@@ -1,91 +1,106 @@
 using System.Collections.Generic;
 using System.Linq;
-using FishNet.Object;
 using UnityEngine;
 
 namespace Lantern
 {
     /// <summary>
-    /// Every player's health and Light in the top left corner, this player first. It is added to the owning
-    /// player's own Lantern Spirit. A simple stand-in until the game has real art.
+    /// Everything drawn over the fight on this PC: every player's health and Light in the top left corner, this
+    /// player's own first and largest, and the boss bar. It is added to the owning player's own Lantern Spirit.
+    /// It only reads the game and changes nothing in it. The parts are in Runtime/Hud.
     /// </summary>
     public sealed class CombatHud : MonoBehaviour
     {
-        private LanternVitals own;
-        // Worked out once a frame: the screen is drawn several times in one.
-        private readonly List<LanternVitals> shown = new();
-        private readonly List<string> lines = new();
-        private int readInFrame = -1;
+        // From the edges of a screen of 1920 by 1080, and between two displays.
+        private const float Edge = 48f, Gap = 24f;
 
-        private void Awake() => own = GetComponent<LanternVitals>();
+        private readonly List<PlayerDisplay> displays = new();
+        private FightFacts facts;
+        private Canvas layer;
+        private BossBar bossBar;
 
-        /// <summary>Hidden while the pause menu is open, which this would otherwise be drawn over.</summary>
+        /// <summary>Hidden while the pause menu is open.</summary>
         public bool IsShown => !PauseMenu.IsCovering;
 
-        /// <summary>What the display says, one line for each player.</summary>
-        public string[] Lines() => Players().Select(Line).ToArray();
+        /// <summary>Whether anything is on the screen at this moment.</summary>
+        internal bool IsDrawn => layer != null && layer.isActiveAndEnabled;
 
-        private string Line(LanternVitals player) =>
-            $"{(player == own ? "You" : "Friend")}: " +
-            $"Health {player.Health}/{CombatSettings.Current.maxHealth}, " +
-            $"Light {player.Light}/{CombatSettings.Current.maxLight}";
+        /// <summary>The displays in use, this PC's own player first.</summary>
+        internal IEnumerable<PlayerDisplay> Displays => displays.Where(display => display.IsShown);
 
-        private IEnumerable<LanternVitals> Players()
+        internal BossBar BossBar => bossBar;
+
+        /// <summary>What the displays say, one line for each player. For tests: it makes garbage.</summary>
+        public string[] Lines()
         {
-            if (!own.IsClientInitialized)
-                return Enumerable.Empty<LanternVitals>();
-
-            return own.NetworkManager.ClientManager.Objects.Spawned.Values
-                .Select(spawned => spawned.GetComponent<LanternVitals>())
-                .Where(player => player != null)
-                .OrderBy(player => player != own)
-                .ThenBy(player => player.ObjectId);
+            Refresh();
+            return Displays.Select(display => $"{display.Name}: " +
+                $"Health {display.Health}/{CombatSettings.Current.maxHealth}, " +
+                $"Light {display.Light}/{CombatSettings.Current.maxLight}").ToArray();
         }
 
-        private void Read()
+        private void Awake()
         {
-            if (readInFrame == Time.frameCount)
-                return;
-
-            readInFrame = Time.frameCount;
-            shown.Clear();
-            shown.AddRange(Players());
-            lines.Clear();
-            lines.AddRange(shown.Select(Line));
+            facts = new FightFacts(GetComponent<LanternVitals>());
+            Build();
         }
 
-        private void OnGUI()
+        private void Build()
         {
-            if (!IsShown)
-                return;
-
-            Read();
-            // Sized for a 720-line screen and scaled with the window.
-            float scale = Screen.height / 720f;
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
-
-            for (int i = 0; i < shown.Count; i++)
-            {
-                // One may have left since this frame's first pass.
-                if (shown[i] == null)
-                    continue;
-
-                float top = 12f + i * 56f;
-                GUI.color = Color.white;
-                GUI.Box(new Rect(12f, top, 270f, 50f), GUIContent.none);
-                GUI.Label(new Rect(20f, top + 2f, 260f, 22f), lines[i]);
-                for (int point = 0; point < CombatSettings.Current.maxHealth; point++)
-                    Bar(new Rect(20f + point * 20f, top + 24f, 16f, 10f), point < shown[i].Health, Color.red);
-                for (int point = 0; point < CombatSettings.Current.maxLight; point++)
-                    Bar(new Rect(20f + point * 20f, top + 37f, 16f, 7f), point < shown[i].Light, Color.yellow);
-            }
-            GUI.color = Color.white;
+            layer = HudParts.Layer("Fight display");
+            displays.Clear();
+            bossBar = new BossBar(layer.transform);
         }
 
-        private static void Bar(Rect where, bool full, Color colour)
+        private void OnEnable()
         {
-            GUI.color = full ? colour : new Color(1f, 1f, 1f, 0.15f);
-            GUI.DrawTexture(where, Texture2D.whiteTexture);
+            if (layer != null)
+                layer.gameObject.SetActive(true);
+        }
+
+        // A Lantern Spirit that leaves may be kept, switched off, for reuse. The layer may be gone already.
+        private void OnDisable()
+        {
+            if (layer != null)
+                layer.gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (layer != null)
+                Destroy(layer.gameObject);
+        }
+
+        // After everything has moved and every message of this frame has been read.
+        private void LateUpdate() => Refresh();
+
+        /// <summary>Called every frame, so it must make no garbage while nothing changes.</summary>
+        internal void Refresh()
+        {
+            // It belongs to the scene it was made in, which the Lantern Spirit may outlive.
+            if (layer == null)
+                Build();
+            facts.Read();
+            layer.enabled = IsShown && facts.Players.Count > 0;
+
+            while (displays.Count < facts.Players.Count)
+                AddDisplay();
+            for (int i = 0; i < displays.Count; i++)
+                displays[i].Show(i < facts.Players.Count ? facts.Players[i] : null);
+            bossBar.Show(facts.Bell);
+        }
+
+        /// <summary>For tests: look for the players and the boss at the next Refresh.</summary>
+        internal void SearchAgain() => facts.Forget();
+
+        private void AddDisplay()
+        {
+            float down = Edge;
+            foreach (PlayerDisplay above in displays)
+                down += PlayerDisplay.Height * above.Size + Gap;
+            var display = new PlayerDisplay(layer.transform, own: displays.Count == 0);
+            display.PutAt(Edge, down);
+            displays.Add(display);
         }
     }
 }

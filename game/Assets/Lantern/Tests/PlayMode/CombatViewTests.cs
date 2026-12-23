@@ -107,10 +107,10 @@ namespace Lantern.Tests
                 () => guest.Health == 4 && guest.Light == 2 && hostOnGuest.Health == 5, "the Guest to know");
 
             CollectionAssert.AreEqual(
-                new[] { "You: Health 4/5, Light 2/9", "Friend: Health 5/5, Light 0/9" },
+                new[] { "Reed (you): Health 4/5, Light 2/9", "Wick: Health 5/5, Light 0/9" },
                 guest.GetComponent<CombatHud>().Lines());
             CollectionAssert.AreEqual(
-                new[] { "You: Health 5/5, Light 0/9", "Friend: Health 4/5, Light 2/9" },
+                new[] { "Wick (you): Health 5/5, Light 0/9", "Reed: Health 4/5, Light 2/9" },
                 host.GetComponent<CombatHud>().Lines());
         }
 
@@ -142,7 +142,7 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(
                 () => dummy.GetComponent<Damageable>().Health == before - 1 && host.Light == 1, "the Host's hit");
             CollectionAssert.AreEqual(
-                new[] { "You: Health 4/5, Light 1/9" }, host.GetComponent<CombatHud>().Lines());
+                new[] { "Wick (you): Health 4/5, Light 1/9" }, host.GetComponent<CombatHud>().Lines());
         }
 
         [UnityTest]
