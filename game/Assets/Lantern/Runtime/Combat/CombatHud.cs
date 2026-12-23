@@ -6,7 +6,7 @@ namespace Lantern
 {
     /// <summary>
     /// Everything drawn over the fight on this PC: every player's health and Light in the top left corner, this
-    /// player's own first and largest, the boss bar and one line of help. It is added to the owning player's own Lantern Spirit.
+    /// player's own first and largest, the boss bar, one line of help, and the words after a loss. It is added to the owning player's own Lantern Spirit.
     /// It only reads the game and changes nothing in it. The parts are in Runtime/Hud.
     /// </summary>
     public sealed class CombatHud : MonoBehaviour
@@ -21,6 +21,8 @@ namespace Lantern
         private PromptChooser chooser;
         private PromptLine promptLine;
         private readonly LastDevice device = new();
+        private LossLine lossLine;
+        private BellBoss heard;
         private LanternMovement movement;
 
         /// <summary>Hidden while the pause menu is open.</summary>
@@ -33,6 +35,7 @@ namespace Lantern
         internal IEnumerable<PlayerDisplay> Displays => displays.Where(display => display.IsShown);
 
         internal BossBar BossBar => bossBar;
+        internal LossLine LossLine => lossLine;
         internal PromptLine PromptLine => promptLine;
         internal PromptChooser Prompts => chooser;
         internal LastDevice Device => device;
@@ -52,6 +55,7 @@ namespace Lantern
             facts = new FightFacts(own);
             chooser = new PromptChooser(own);
             movement = GetComponent<LanternMovement>();
+            lossLine = gameObject.AddComponent<LossLine>();
             Build();
         }
 
@@ -76,6 +80,8 @@ namespace Lantern
         {
             movement.InputRead -= chooser.OnInput;
             device.Stop();
+            Hear(null);
+            lossLine.enabled = false;
             if (layer != null)
                 layer.gameObject.SetActive(false);
         }
@@ -105,7 +111,23 @@ namespace Lantern
             bossBar.Show(facts.Bell);
             chooser.Choose(facts);
             promptLine.Show(chooser.Current, device.Kind);
+            if (facts.Bell != heard)
+                Hear(facts.Bell);
+            lossLine.Watch(facts.Bell);
         }
+
+        /// <summary>Listens to this boss, or none, and no longer to the last one.</summary>
+        private void Hear(BellBoss bell)
+        {
+            // Also when it has been destroyed, which reads as null: the event is still there to let go of.
+            if (heard is not null)
+                heard.Lost -= OnLost;
+            heard = bell;
+            if (bell != null)
+                bell.Lost += OnLost;
+        }
+
+        private void OnLost(FightLoss loss) => lossLine.Show(HudText.AfterLoss(loss));
 
         /// <summary>For tests: look for the players and the boss at the next Refresh.</summary>
         internal void SearchAgain() => facts.Forget();
