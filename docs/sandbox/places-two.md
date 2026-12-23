@@ -204,3 +204,22 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | Two Who Went Up, All About Me | wings shorten dodges | allowed: wings fill only on ground or thread |
 
 **Pin Cellar:** its Accessory is crossed by thread. Its roof is 5 above the pins, so there is no room to glide over. Keep it low.
+
+## 5. The five seed pairs
+
+A pair is greyed out only when one of the two changes **cannot happen at all.**
+
+| Pair | Clash? | Why, and what happens |
+|---|---|---|
+| High Water + Dry City | **No** | Dry City takes away pools; the sea still comes up |
+| Long Night + Bright Burns | **Yes** | There is never a Bright. "The sun never comes up" |
+| Bare Streets + One Roof | **No** | The roof's own tree is part of the start, not a street tree. It drops seeds, so timber never runs out |
+| Dry City + Wax Works | **No** | Dry City empties every pool, wax ones too. Rain, traps and furniture stay wax |
+| No Sky + Bright Burns, or + Loud Sky | **No** | There are still 8 Blocks of sky above the ground; both can happen there |
+
+So one new line for the screen, and four pairs the UI/UX Designer can let be.
+
+**Two things these showed:**
+
+- **Bare Streets + One Roof needs tree seeds,** which come in step 5. Seeds are step 8, so it holds.
+- **No Sky breaks the sky places.** With the ground 8 below the top there is no High Spray. The maker must then cut Brass Contrary's arena, the Great Clock and the four towers as **hollows underground** at their `x`, with their tops at the ground. Checks C39 and C40 cover it.
