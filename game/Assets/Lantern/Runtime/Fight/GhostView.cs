@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Lantern
 {
@@ -11,6 +12,8 @@ namespace Lantern
         private const int RingDots = 12;
         // The bar is over the arrow head that SpiritLook puts over your own.
         private const float BarWidth = 1.6f, BarHeight = 0.22f, BarAbove = 1.78f;
+        // Over everything of the game and its display, which is at 5, and under the menus, which are at 10.
+        private const int BlackOrder = 8;
 
         private static Sprite square;
 
@@ -18,6 +21,7 @@ namespace Lantern
         private SpriteRenderer body;
         private GameObject bar, ring;
         private Transform fill;
+        private Image curtain;
         private float fadeTarget, fadeSeconds, shoveShownAt;
 
         /// <summary>Whether this screen shows a Ghost in place of the living Lantern Spirit.</summary>
@@ -62,7 +66,17 @@ namespace Lantern
         }
 
         // When the player leaves, so no screen is left black. Update puts the shapes right if it appears again.
-        private void OnDisable() => fadeTarget = Black = 0f;
+        private void OnDisable()
+        {
+            fadeTarget = Black = 0f;
+            DrawBlack();
+        }
+
+        private void OnDestroy()
+        {
+            if (curtain != null)
+                Destroy(curtain.gameObject);
+        }
 
         private void Update()
         {
@@ -70,6 +84,7 @@ namespace Lantern
             Black = fadeSeconds > 0f
                 ? Mathf.MoveTowards(Black, fadeTarget, Time.unscaledDeltaTime / fadeSeconds)
                 : fadeTarget;
+            DrawBlack();
 
             bool isGhost = ghost.IsSpawned && ghost.IsGhost;
             if (isGhost != ShowsGhost)
@@ -127,16 +142,24 @@ namespace Lantern
             }
         }
 
-        private void OnGUI()
+        /// <summary>
+        /// A layer and not OnGUI, which would cover the pause menu. It stays black behind that menu, so that opening
+        /// it does not show the room being put back.
+        /// </summary>
+        private void DrawBlack()
         {
-            if (Black <= 0f)
-                return;
+            if (curtain == null)
+            {
+                if (Black <= 0f)
+                    return;
 
-            // In front of the health display.
-            GUI.depth = -100;
-            GUI.color = new Color(0f, 0f, 0f, Black);
-            GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
-            GUI.color = Color.white;
+                Canvas layer = HudParts.Layer("Fade to black");
+                layer.sortingOrder = BlackOrder;
+                curtain = layer.gameObject.AddComponent<Image>();
+                curtain.raycastTarget = false;
+            }
+            curtain.enabled = Black > 0f;
+            curtain.color = new Color(0f, 0f, 0f, Black);
         }
 
         private static Sprite Square => square != null

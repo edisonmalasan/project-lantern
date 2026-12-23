@@ -257,6 +257,36 @@ namespace Lantern.Tests
             Assert.IsTrue(InputSystem.actions.FindActionMap("Player").enabled);
         }
 
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator ThePauseMenuIsInFrontOfTheFadeAfterALossAndTheRoomStaysBlackBehindIt()
+        {
+            GameSession session = NewSession(changesScenes: true);
+            yield return SceneManager.LoadSceneAsync(GameSession.GameScene);
+            yield return InTheGame(session, spirits: 1);
+            LanternSpirit own = HostGuestRig.SpiritsSeenBy(session.Network).Single();
+            var vitals = own.GetComponent<LanternVitals>();
+            var fade = own.GetComponent<GhostView>();
+            yield return Until(() => vitals.Health > 0, "the Lantern Spirit to be ready");
+            yield return Press(Key.Escape);
+            yield return Focused("Resume");
+
+            Assert.IsTrue(vitals.Hurt(99));
+            yield return Until(() => fade.Black >= 1f, "the screen to be black");
+            Canvas[] layers = Object.FindObjectsByType<Canvas>();
+            Canvas black = layers.Single(layer => layer.name == "Fade to black");
+            Canvas menu = layers.Single(layer => layer.name == "Pause menu");
+            var curtain = black.GetComponent<Image>();
+            Assert.IsTrue(curtain.enabled, "Opening the menu does not show the room early.");
+            Assert.AreEqual(Color.black, curtain.color);
+            Assert.Greater(menu.sortingOrder, black.sortingOrder, "The menu can be read.");
+            foreach (Canvas layer in layers.Where(layer => layer.isRootCanvas && layer != black && layer != menu))
+                Assert.Less(layer.sortingOrder, black.sortingOrder, $"{layer.name} is under the black.");
+
+            yield return Until(() => fade.Black <= 0f && !vitals.IsFallen, "the fight to start again");
+            Assert.IsFalse(curtain.enabled);
+        }
+
         [UnityTest]
         public IEnumerator EveryMenuFitsInAWindowOfAnyShape()
         {
