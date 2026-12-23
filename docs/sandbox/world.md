@@ -83,7 +83,7 @@ Danger runs from 0 (safe) to 4.
 | Sunk Ballroom | Marble, chandeliers | Chandeliers swing with you | Dance furniture, a wearable | 2 |
 | Bank Vault | Polished iron, mirror bright | Slick walls: no thread | Coins | 3 |
 | Pin Cellar | Floors of pins | Cross by thread | An Accessory, on the far side | 3 |
-| Dark Square | Dead lamps in rows | Your light is short | A rare wick | 3 |
+| Dark Square | Dead lamps in rows | Your light is short | A spare wick | 3 |
 | Fallen Clock Hand | A giant clock hand in a crater | Its length is a climbing beam | Hour metal for weapons | 3 |
 | Hanging Rain | Drops hanging in the air | You jump higher and fall slowly | Undo water, which unmakes a crafted thing | 1 |
 | Drifting Roofs (High Spray) | Roofs held on spray | Long swings between them | Sky chest: a movement item | 2 |

@@ -126,10 +126,10 @@ Each has an idea no other boss here has.
 | Attack | Warning | Answer |
 |---|---|---|
 | **Slam:** it sits down hard, and everybody on the floor is hurt | The walls stretch upwards, and plates rattle | Be in the air: jump, or hang from the ceiling beam |
-| **Draught:** furniture slides from one side to the other | The lamp swings to that side | Jump over it, or stand on it |
+| **Gust:** furniture slides from one side to the other | The lamp swings to that side | Jump over it, or stand on it |
 | **Cough:** the stove spits soot | The stove door trembles | Step to the side, then hit the open stove |
 
-- **Its own idea: you can win in two ways, or a mix.** Hit the stove. Or **make it a home**: put down a light, a table and a chair while you dodge. Each one that has stood for 10 seconds takes a third of its anger. The Draught knocks it over unless somebody stands beside it, so three quick clicks are not a win. All it ever wanted was somebody to live there.
+- **Its own idea: you can win in two ways, or a mix.** Hit the stove. Or **make it a home**: put down a light, a table and a chair while you dodge. Each one that has stood for 10 seconds takes a third of its anger. The Gust knocks it over unless somebody stands beside it, so three quick clicks are not a win. All it ever wanted was somebody to live there.
 - **Thread:** hold the stove door open.
 - **Friend:** one furnishes, one holds the door.
 - **You get:** the house. It sits down for good, its walls become ordinary Blocks you own, and it is already a room that counts. So the first boss teaches the first rule of building without a word of text. Also *Latchkey*, an Accessory: hold Heal to go to your bed instead of your last lamp.
@@ -391,7 +391,7 @@ Optional bosses give their one special thing on the first win. After that, mater
 
 ## 8. Is it ours?
 
-I compared the bosses and weapons with QA's list of Terraria's bosses and loved weapons (`terraria-fighting.md`). For all other games I worked **from memory**, without a search. QA and the Writer should check again.
+I compared the bosses and weapons with QA's list of Terraria's bosses and loved weapons (`terraria-fighting.md`). For all other games I worked **from memory**, without a search. The Writer searched for the names on 2026-12-23 ([what was checked](words-and-story.md#3-weapons-mobs-armour-and-bosses-what-was-checked)). Nobody has compared looks yet: that is QA's.
 
 | Came close to | What makes ours different |
 |---|---|

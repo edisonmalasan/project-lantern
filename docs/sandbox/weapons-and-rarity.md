@@ -312,7 +312,7 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 | # | Name | What it promises | Frame in the bag | What you see when it drops | What you hear |
 |---|---|---|---|---|---|
 | 1 | **Quiet** | It works well, with its class's Tether move | Plain round rim, dull iron | It just lies there | Nothing |
-| 2 | **Ticking** | A trick of its own | Rim with 2 notches, verdigris green | A clock hand turns slowly round it | Tick, tick |
+| 2 | **Ticking** | A trick of its own | Rim with 2 notches, green like old copper | A clock hand turns slowly round it | Tick, tick |
 | 3 | **Chiming** | A trick that **builds up**, or sets up what comes next | 3 notches, bronze | The hand, with small marks round it | One glass chime |
 | 4 | **Striking** | A trick that uses **the place itself**: ground, walls, hooks, weather or light | Toothed gear, bright steel | A full dial on the ground, lit in white | Four quick strokes |
 | 5 | **Midnight** | A trick that **bends a rule of the game** | Twelve points, deep blue with white stars | The dial, and stars rising from it | Twelve strokes, faster and faster |
@@ -368,7 +368,7 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 - **Full set:** one rule that changes how you play. Never "more damage" and nothing else.
 - **Pieces without a set:** a few pieces stand alone. They have the armour of their stage and one small rule, and you give up a set bonus for them. So far one: the *Living Coat*. Stand still on soil for 2 seconds and you slowly heal, up to half your health. It rests while anything has hit you, or you have hit anything, in the last 5 seconds, and near a waking boss. So it saves Light on the road and never wins a fight.
 - **Armour can be upgraded** to a new stage, like a weapon. So your favourite set, and your Class, never run out of armour.
-- **Looks are free.** A second row of slots holds what you want to be seen in, and dyes colour the coat, from safe colours. Three saved *saved sets* change it all at once, outside a fight.
+- **Looks are free.** A second row of slots holds what you want to be seen in, and dyes colour the coat, from safe colours. Three *saved sets* change it all at once, outside a fight.
 
 | Set | Stage, class | With all three pieces |
 |---|---|---|
@@ -540,7 +540,7 @@ The first step also has the Belfry. When Old Hush falls there, it lets you choos
 
 ## 8. Is it ours?
 
-Rules like classes, rarity, sets and changing a Tuning are shared by many games, and the user asked for them. Names, looks and signature weapons must be ours. I checked these **from memory**, not with a search. QA and the Writer should check again.
+Rules like classes, rarity, sets and changing a Tuning are shared by many games, and the user asked for them. Names, looks and signature weapons must be ours. I checked looks and rules **from memory**, not with a search. The Writer searched for the names on 2026-12-23 ([what was checked](words-and-story.md#3-weapons-mobs-armour-and-bosses-what-was-checked)). Nobody has compared looks yet: that is QA's.
 
 | Came close to | What I changed |
 |---|---|

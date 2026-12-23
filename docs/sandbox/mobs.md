@@ -64,7 +64,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 | Wave's Foot (Roofline) | 8 | Wreck Lamps | Low Tide | Stranded crews |
 | Wild Glasshouse | 13 | 13, Seed Spitters | Big Bloom | 19 |
 | Frost Yard | 12 | 12, 6 | Hard Frost | Black ice Porter |
-| Salt Flats | 1, Salt Rakes | 5 | Salt storm | 15 |
+| Salt Flats | 1, Salt Rakes | 5 | Salt Storm | 15 |
 | Locked Library | Paper Clerks | 16 | Late Fees | 17 |
 | The Star Machine | Brass Moons | Brass Moons | Stars in Line | 16 |
 | Foundry (Low Fires) | 20 | 20 | Boil-Over | Overwound Cook |
@@ -176,11 +176,11 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** dash away; hit the planted leg.
 - **Its own idea:** **you can ride it.** Hold its crank with the thread when it is tired and climb on; it strides 8 gaps until it shakes you off.
 - **With a friend:** one rides and steers, one fights from the ground.
-- **Special:** Folding Wheel: wind it, and a small Stilt Wheel of your own unfolds to ride.
+- **Special:** Folding Wheel: turn its key, and a small Stilt Wheel of your own unfolds to ride.
 
 ### 11. Tin Snapper · stage 4 · 110 (4) · 42
 
-- **Look:** a long jaw of riveted riveted plate, like a stove door with fins.
+- **Look:** a long jaw of riveted plate, like a stove door with fins.
 - **Moves and attacks:** lurks in water, its lamp showing. Ripples gather (0.7 s), then it leaps in an arc and bites.
 - **Answer:** dash past; strike at the top of the leap.
 - **Its own idea:** **hook it in the air and land it.** On dry floor it flops, helpless, and takes double.
