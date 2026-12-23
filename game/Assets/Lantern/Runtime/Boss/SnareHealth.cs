@@ -6,6 +6,9 @@ namespace Lantern
     /// </summary>
     public sealed class SnareHealth : Damageable
     {
+        // While nobody is held it waits, unseen, at the foot of the Bell.
+        public override bool Clinks => false;
+
         public override bool CanBeHurtBy(LanternBlade attacker)
         {
             var held = GetComponentInParent<BellBoss>().Snared;

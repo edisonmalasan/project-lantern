@@ -31,6 +31,12 @@ namespace Lantern
         /// </summary>
         public virtual bool CanBeHurtBy(LanternBlade attacker) => CanBeHurt;
 
+        /// <summary>
+        /// There, but shielded for the moment, such as the Bell while it waits: a swing that touches it clinks
+        /// instead of looking like a miss.
+        /// </summary>
+        public virtual bool Clinks => IsSpawned && health.Value > 0 && shielded.Value;
+
         /// <summary>Host only.</summary>
         public void ResetHealth(int amount)
         {

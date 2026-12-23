@@ -62,7 +62,46 @@ namespace Lantern.Tests
 
             Assert.AreEqual(BellPhase.Fighting, bell.Phase);
             Assert.AreEqual(80, bell.Health, "The same swing hurt the Bell.");
+            Assert.AreEqual(0, Clinks(hitter), "A swing that hit does not also clink.");
         }
+
+        [UnityTest]
+        public IEnumerator ASwingAtTheWaitingBellClinksAndEarnsNothing([Values] bool hostSwings)
+        {
+            yield return EnterArena();
+            LanternVitals hitter = hostSwings ? host : guest;
+            LanternVitals onHost = hostSwings ? host : guestOnHost;
+            // In the air beside the Bell, where a sideways swing reaches it and not the Clapper under it.
+            var there = new Vector2(-2f, 6f);
+            yield return HoldAt(hitter, there, 0.5f);
+            Assert.IsTrue(hitter.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+            yield return HoldAt(hitter, there, 0.5f);
+
+            Assert.AreEqual(1, Clinks(hitter), "One clink for one swing.");
+            var felt = hitter.GetComponent<HitFeedback>();
+            Assert.AreEqual(0, felt.SoundsPlayed, "No sound of a hit.");
+            Assert.IsFalse(felt.IsPaused);
+            Assert.AreEqual(0, onHost.Light, "No Light.");
+            Assert.AreEqual(BellPhase.Waiting, bell.Phase);
+        }
+
+        [UnityTest]
+        public IEnumerator ASwingAtTheFootOfTheBellDoesNotClinkOnTheUnseenSnare()
+        {
+            settings.restSeconds = 100f;
+            yield return EnterArena();
+            yield return StartFight();
+            Place(guest, new Vector2(-1f, 0f));
+            yield return Steps(10);
+
+            Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+            yield return new WaitForSeconds(0.3f);
+
+            Assert.AreEqual(0, Clinks(guest));
+        }
+
+        private static int Clinks(LanternVitals spirit) =>
+            spirit.TryGetComponent(out HitFeedback felt) ? felt.ClinksPlayed : 0;
 
         private IEnumerator HoldAt(LanternVitals spirit, Vector2 there, float seconds)
         {
