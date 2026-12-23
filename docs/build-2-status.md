@@ -1,6 +1,6 @@
 # Build 2: status and proof
 
-Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `2f571da` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
+Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `3c66dd9` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
 
 - **Open** means there is no proof yet.
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
@@ -10,12 +10,12 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 | # | Must be true | Now | Proof so far |
 |---|---|---|---|
-| 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3, 6, 7 and 8 are there. Piece 5 is there, with one picture still to pass. Still to come: the room (1), sparks and thread (4) |
+| 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3, 6, 7 and 8 are there. Piece 5 is there too. Still to come: the room (1), sparks and thread (4) |
 | 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script has passed its review. A fresh clone of the final commit must pass too. See below |
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
-| 4 | QA read the final commit, 0 serious bugs | **Open** | No final commit yet. The Lead Programmer read everything together at `4c7bb38` and `4e70027`: pass, 0 serious bugs |
-| 5 | Art Director passed every picture, danger colours checked | **Open** | Colours: pass for everything there is at `2f571da`. Pictures: all judged ones pass except the fall in `game-moves`. To be repeated when the room, sparks and thread arrive. See below |
-| 6 | Every changed rule has a test | **Open** | 52 of 63 rules covered, 10 partly, 1 without a test: a swing on a thread that looked like a dash. Its test is written in `a51494b`, not merged |
+| 4 | QA read the final commit, 0 serious bugs | **Open** | QA read the whole game at `2f571da`: 0 serious bugs. The Lead Programmer did the same at `4c7bb38` and `4e70027`. QA reads the difference again on the final commit |
+| 5 | Art Director passed every picture, danger colours checked | **Open** | Colours: pass for everything there is at `2f571da`. Pictures: all pass except the fall in `game-moves`, which is fixed together with the sparks and thread. To be repeated when the room, sparks and thread arrive. See below |
+| 6 | Every changed rule has a test | **Open** | 55 of 63 rules covered, 8 partly, none without a test |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
 | 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer agrees to the sheet for `4e70027`, with three changes that are now in. It needs their yes again if more is merged |
 
@@ -24,7 +24,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 - **Review of the script by the Assistant Producer: pass at `6e640af`.** `c2372c8` was returned with one fault: a file cut in half or filled with zeros could pass. It now reads pictures and sounds to the end and refuses zeros in text files.
 - **How that was tried:** every tracked file was damaged in memory in several ways. Every damaged picture was caught, and so was every cut sound and every text file with zeros. No good file was refused.
 - **What it still cannot see:** a text file cut short without zeros, unless another check trips over it, and zeros inside a sound. Git shows both as a change, so its first line must not say `WITH UNCOMMITTED CHANGES`. Damage to a sound that was already committed stays hidden.
-- It passed again in working copies at `4c7bb38` (Producer), `4e70027` and `2f571da` (Assistant Producer). At `2f571da`: 149 code files with 0 errors, 577 references, 88 binary and 562 text files.
+- It passed again in working copies at `4c7bb38` (Producer), `4e70027`, `2f571da` and `3c66dd9` (Assistant Producer). At `3c66dd9`: 149 code files with 0 errors, 577 references, 88 binary and 562 text files.
 - The rest does what line 2 asks. "ID" means the GUID in each `.meta` file.
 - It lists 13 load paths it cannot check, because their names are put together while playing. `SoundFileTests` covers the two for sound.
 - All 44 pictures were also read to the end by hand at `086bb43`: none is damaged.
@@ -79,10 +79,9 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 - All 11 tests check the rule in their name. Ten of them would fail if that rule broke.
 - One note, not a fault: `SomebodyWhoJoinsAfterASlamHasLandedSeesNoLateShake` would probably still pass if the time limit in `BellShake` were removed. The Bell seems to reach a newcomer before their camera has a player to follow, so nothing could shake yet. What the player sees is right either way.
 
-**On their way, not merged yet:** four new tests in `a51494b`, and a fix for the fault one of them found, in `8670c6d` and `bb43bdd`. All by the Gameplay Programmer.
+**Extra fix:** a Toll ring is drawn down to the floor and up to the walls, wherever it hurts, `8670c6d` and `bb43bdd`. Made by the Gameplay Programmer. Lead Programmer and Assistant Producer: pass, both also worked out the places with the game's numbers.
 
-- **Tests:** Assistant Producer: pass. `ATollsRingsAreDrawnWhereverTheyHurt` was returned once, because an incomplete fix could pass. It now looks at the inner side, the middle and the outer side of the ring.
-- **Fix:** a Toll ring is drawn down to the floor and up to the walls. Assistant Producer: pass, by reading and by working out the places with the game's numbers: 0 places that hurt are left undrawn. An incomplete fix now fails the test. The Lead Programmer is reading it too: **open**.
+**Tests only:** four new tests in `a51494b`, by the Gameplay Programmer. Assistant Producer: pass. `ATollsRingsAreDrawnWhereverTheyHurt` was returned once, because an incomplete fix could pass, and corrected in `bb43bdd`.
 
 ## What is new between the two PCs
 
@@ -92,6 +91,10 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | `StartHealOnHost` and `ShowHurt` each send one more number | `bb25d9e` | Producer: pass on the commit |
 | `SpareOnOwnersScreen` removed | `3d432ac` | Producer: pass on the commit |
 | New shared value `healShown`, so a friend sees a heal | `b305cbc` | Gameplay Programmer: pass |
+| `CountHitOnHost` counts the Bell and its Clapper as one enemy | `3d432ac` | Producer: pass on the commit |
+| A refused hit still cancels the heal, in `CountAttackOnHost` | `2f597ab` | Producer: pass |
+
+QA also read every changed message and shared value line by line at `2f571da`, those above and `ShowOnOtherScreens` and `StopHealOnHost`: all fine.
 
 ## Smaller faults, known and not fixed
 
@@ -103,7 +106,13 @@ None of these is serious.
 | `GameSound.cs:210` | Looks through every networked object in each frame and makes a little garbage | Lead Programmer |
 | `BellBoss.Defeated` | Only a test uses it now | Lead Programmer |
 | `PictureSheet` | A `.json` that is there but damaged would still stop the drawing. `tools/check.py` finds such a file before a build | Gameplay Programmer |
-| A Toll ring | It was not drawn right down to the floor or up to the walls, though it hurts there. **Fixed in `bb43bdd`, not merged yet** | Gameplay Programmer |
+| Pause menu | The black fade after a loss can cover it for a moment. **Being fixed** | QA |
+| Pause menu | An attack or dash pressed just before it opens still happens behind it. **Being fixed** | QA |
+| Camera shake | Switching it off does not stop a shake that is already running, 0.6 seconds at most. **Being fixed** | QA |
+| A late swing | It can flash a slash on a Ghost for 0.16 seconds. Picture only | QA |
+| A friend pulled level | They look like they dash, on the holder's screen. Picture only | QA |
+| Stepping off a ledge while holding a Ghost | It shows the swing pose. Picture only | QA |
+| A hit on the Snare | The whole box turns white and hides the friend for a moment. Picture only | Art Director |
 | A large Toll ring | It is drawn up to about 1.6 units over the floor and walls. Looks only. The Artist handles it with the room | Not recorded |
 | The dash pose | A friend may see it for a few frames when somebody lets go of a fast, level swing | Gameplay Programmer |
 | Steam messages | Those in `SteamLobby.cs:25-31` and `SteamService.cs:18-21` are not in `UiText.cs` with the other words | UI/UX Designer |
@@ -111,6 +120,17 @@ None of these is serious.
 | The friend's display | It can cover the crown of a Bell raised at the far left | UI/UX Designer |
 
 **For later:** real fonts, Texturina and Alegreya Sans.
+
+## Not proven, needs a run
+
+QA's list. Reading cannot show any of this:
+
+- **Unity itself:** the full import and compile, and every PlayMode test, above all the new ones, those on a bad connection and `FriendTetherRandomTests`.
+- **The picture:** the shader, the picture sheets, what is drawn over what, and Wick's new lamp colours.
+- **The sound:** loudness, clipping, the four layers of music in step, the volume settings by ear, and music on the start screen.
+- **The feel, on keyboard and controller:** early attacks and dashes, jump and dash over a wave, the shake and its off switch, the pause on a hit, the Tether on a slow connection.
+- **Window shapes** (4:3, narrow, very wide, 1080p): whether the words fit and can be read in the displays, the boss bar, the words after a loss, the lines of help and the Controls page.
+- **The zip:** starting it on a PC without Unity, a real Host and Guest on one home network with only `PLAY-ME.txt` to help, playing again within 3 seconds after a loss, and when Invite shows.
 
 ## Every changed rule since `226fa4a`, and its test
 
@@ -162,7 +182,7 @@ All tests are **written, not run**, except the last one.
 | The music follows the fight, and its layers play in step | `GameSoundTests.TheMusicFollowsTheFightAndFallsSilentAroundTheHour`, `TheLayersPlayInStep` |
 | Music and Effects levels work at once | `GameSoundTests.BothVolumesObeyTheSettingsAtOnce`. Since `c51a4ce`, only `GameSound` plays any sound |
 | Only the friend hears a thread take hold, once | `TetherSoundTests.OnlyTheFriendHearsTheThreadTakeHoldAndOnce` |
-| A swing on something shielded is heard as one clink | **Partly:** `BellArenaTests.ASwingAtTheWaitingBellClinksAndEarnsNothing` counts it. Nothing checks that `GameSound` plays it, and the old sound is gone |
+| A swing on something shielded is heard as one clink, by whoever swung | `GameSoundTests.AClinkIsHeardOnceByWhoeverSwung` |
 | Music plays on the start screen | **Partly:** `SoundFileTests` checks that the file exists, not that it plays |
 | **Displays and help** | |
 | Your own display comes first and largest. Names and colours are the same on both screens | `HudTests.YourOwnDisplayIsFirstAndLargest...`, `CombatViewTests` |
@@ -177,11 +197,11 @@ All tests are **written, not run**, except the last one.
 | The words after a loss say how close it was and who helped | `LossLineTests.HowCloseItWas`, `WhatThePlayersDidForEachOther` |
 | Both players read the same, until a real hit or some seconds clear it | `LossLineTests` (3 tests) |
 | **The look** | |
-| What hurts is never drawn smaller than it is | **Partly:** `BellAttackTests.WhileTheBellHurtsItIsDrawnAsLargeAsWhatHurts` covers the Bell in a Slam and a Sweep, not the wave or the rings |
+| What hurts is never drawn smaller than it is | `BellAttackTests.WhileTheBellHurtsItIsDrawnAsLargeAsWhatHurts`, `ASlamsWavesAreDrawnAsLargeAsWhatHurts`, `ATollsRingsAreDrawnWhereverTheyHurt` |
 | The floor a Slam will sweep is shown at full height at once | `BellAttackTests.TheFloorASlamWillSweepIsShownAtFullHeightFromTheFirstMoment` |
 | A hit jolts the picture of the Bell, not what can be hit | `BellArenaTests.AHitJoltsThePictureOfTheBellAndNotWhatCanBeHit` |
 | A missing picture becomes a plain shape and stops nothing | `PictureSheetTests` (3 tests) |
-| A swing on a thread does not look like a dash to a friend | **None** |
+| A swing on a thread does not look like a dash to a friend | `TetherCombatTests.ASwingOnATetherDoesNotLookLikeADashToAFriend` |
 | Each player is drawn, moves and swings the same on both screens | `SpiritFigureTests` (4 tests) |
 | A hit holds the whole figure still | `SpiritFigureTests.AHitHoldsTheWholeFigureStillWhileTheLanternSpiritMovesOn` |
 | A hit turns every part of the figure white | **Partly:** older tests count flashes, none looks at the figure |
