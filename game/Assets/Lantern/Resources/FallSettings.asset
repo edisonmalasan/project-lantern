@@ -19,6 +19,7 @@ MonoBehaviour:
   shoveShowSeconds: 0.25
   reviveDistance: 1.5
   reviveSeconds: 2.5
+  tetheredReviveSeconds: 1.5
   reviveHealth: 2
   safeSecondsAfterRevive: 2
   fadeOutSeconds: 0.8

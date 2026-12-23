@@ -33,6 +33,9 @@ namespace Lantern
         [Tooltip("Seconds the friend has to stay close. Being hit starts it again.")]
         [Min(0.01f)] public float reviveSeconds = 2.5f;
 
+        [Tooltip("The same while the friend's Tether is on the Ghost. They still have to stay close.")]
+        [Min(0.01f)] public float tetheredReviveSeconds = 1.5f;
+
         [Tooltip("Health after being revived.")]
         [Min(1)] public int reviveHealth = 2;
 

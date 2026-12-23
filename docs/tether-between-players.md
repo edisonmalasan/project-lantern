@@ -2,7 +2,7 @@
 
 Status: accepted by the lead agent for issue #7, 2026-12-23, and built for it the same day. It is tested in Unity between a Host and a Guest on a simulated bad connection. **Nobody has played it yet**, so the developer has not judged the feel. It extends the hook Tether from issue #5. Terms are in [GLOSSARY.md](../GLOSSARY.md).
 
-The code is `LanternTether.Friend.cs`, `FriendTarget.cs` and `FriendPull.cs` in `game/Assets/Lantern/Runtime/Tether/`.
+The code is `LanternTether.Friend.cs`, `LanternTether.Light.cs`, `FriendTarget.cs` and `FriendPull.cs` in `game/Assets/Lantern/Runtime/Tether/`. Passing Light and helping a Ghost (section 6) were added for issue #10.
 
 In this document the **holder** is the player whose thread it is, and the **friend** is the player it is attached to.
 
@@ -30,7 +30,7 @@ This swaps the order in the spec (#1), which tries the spring first. A well-damp
 | Both press at once | Only one Tether may join two players. The first request to reach the Host wins and the other is refused. With more players, refuse any Tether that would close a ring |
 | Tap: let go within 0.18 s | The thread ends and the friend's PC pulls the friend towards the holder. If the friend is already hanging from you, your button does only this (still on letting go) |
 | A friend and a hook are both near | The usual aim decides. Point within `friendPointDegrees` of the friend with the mouse or right stick and the friend wins |
-| Someone becomes a Ghost | The Host ends every Tether to or from them |
+| Someone becomes a Ghost | The Host ends every Tether to or from them. A new press can then hold the Ghost (section 6) |
 
 **The holder's PC, every physics step:**
 
@@ -94,7 +94,8 @@ At 150 ms round trip a friend is drawn about **0.21 s** in the past: 0.075 s of 
 | Holder is knocked back, falls into a `FallReturn`, or is moved instantly | Holder's PC | At once |
 | Friend is knocked back | Nobody | It holds, unless stretched too far |
 | Friend is moved instantly | Friend's PC | Sends `ShakeOff` |
-| Refused, both at once, Ghost, restart | Host | `EndTether`. A restart calls `EndTethers()` |
+| Refused, both at once, friend or holder becomes a Ghost, held Ghost is revived, restart | Host | `EndTether`. A restart calls `EndTethers()` |
+| While the screens fade for a restart | Each PC | No thread starts, and a pull is ignored or stops |
 | Holder or friend disconnects or leaves | Host, when their player is removed | `link` cleared; the other PC sees its target vanish and lets go |
 | Host leaves | Everyone | The session ends |
 
@@ -130,6 +131,12 @@ Keep from `TetherSettings`: `reach` 6, `breakStretch` 1.5, `minLength` 1.5, `max
 | `reattachDelay` | 0.5 | Free time after any ending |
 | `friendPointDegrees` | 10 | Pointing this close to a friend chooses them over a hook |
 | `attachSoundVolume` | 0.5 | Loudness of the friend's chime |
+| `lightPassAmount` | 3 | Most Light moved by one press of heal |
+| `lightPassSeconds` | 0.8 | How long heal is held before it moves |
+| `lightPassColor` | gold | The thread's colour meanwhile |
+| `lightPassWidth` | 0.22 | Its width meanwhile, so colour is not the only sign |
+
+`tetheredReviveSeconds` (1.5) is in `FallSettings`, with the other revive numbers.
 
 ## 5. Tests
 
@@ -153,12 +160,29 @@ Traps:
 - `TetherTarget.All` is shared by the Host and Guest in one process. Skip targets that belong to another `NetworkManager`.
 - When a friend is removed, `link.Owner` becomes empty and `TetherTarget.Find` would look for a room hook with the same number. Give friends a number that no hook uses.
 
-## 6. Later uses, not built now
+## 6. Passing Light and helping a Ghost
 
-- **Snare (#8):** the same tap. The Host clears the snare in `LanternTether.RequestPull`, once the pull is allowed and before `Pull` is sent. A snare that holds the player with an `IMovementControl` is told through `Cancelled` when the pull takes over.
-- **Boss's weak point (#8):** a `TetherTarget` on the boss's networked object. On the Host, a player is on it while their `LanternTether.Shown` is that target. The Host starts the 2 seconds then and stops when it is not.
-- **Ghost (#10):** the same tap. Return true for a Ghost from `CanBeHeld` and `CanBePulled`, and give a held Ghost no swing. A Ghost still cannot attach.
-- **Light (#10):** the Host moves 3 Light in one step, if the same link `id` lasted the whole 0.8 s. **First change the combat rule** that healing ends every Tether (`unable` in `LanternTether.FixedUpdate`), or a player cannot hold heal while tethered to a friend.
+**Passing Light.** Hold heal while the thread is on a standing friend. The holder's PC asks, and keeps that press away from healing until heal is let go, even if the thread drops, so nobody heals by accident. The Host waits `lightPassSeconds`, then, if the same link `id` is still there and both stand, moves `min(lightPassAmount, holder's Light, friend's room)` in one step. Letting go of heal or the thread, or anything else that ends the thread, moves nothing. The thread is gold and wider meanwhile, on both screens. One press passes once. The holder need not stand still or be hurt, and nor need the friend.
+
+**Holding a Ghost.** A Ghost is chosen like a friend. The thread only joins the two: the holder runs as usual, with no swing. Jump and dash drop it and still jump and dash; so does a knockback, a pause, an instant move or anything else taking over the holder's movement. Standing within revive distance, the holder revives in `tetheredReviveSeconds` instead of `reviveSeconds`. A Ghost cannot hold anyone.
+
+**Pulling a Ghost.** The same tap. The Ghost's PC moves the Ghost, and jump or dash stops the pull. A Ghost stops where the pull ends, instead of keeping speed, so it stays within its friend's reach.
+
+**For the boss (#8):**
+
+- **Snare:** the same tap. The Host is told through `LanternTether.PulledByFriend` once a pull is allowed. While the owner's `HeldFast` is true, jumping and dashing do not refuse the rescue.
+- **Weak point:** a `TetherTarget` on the boss's networked object. On the Host, a player is on it while their `LanternTether.Shown` is that target.
+
+| Test (`FriendTetherSupportTests`, Host and Guest each as holder) | Expect |
+|---|---|
+| Pass Light | 3 moves after 0.8 s; the sum is the same on both screens |
+| Giver has 2; friend has 8; friend has 9; giver has none | Moves 2; 1; 0; 0 |
+| Interrupted by either player, a fall or the Host | Nothing moves |
+| Thread dropped with heal still held | No heal until a new press |
+| Hold a Ghost, run, jump | No swing; the jump is ordinary and drops the thread |
+| Revive | About 1.5 s tethered, 2.5 s not |
+| Tap a Ghost on the floor or above | Ends within revive distance and stays |
+| Ghost jumps or dashes during a pull | Stops; no new pull for 0.5 s |
 
 **More than two players (not built):** `FriendSideStep` remembers only one holder, so with 3 or 4 players a friend must track, hear and shake off every holder.
 
