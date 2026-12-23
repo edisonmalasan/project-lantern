@@ -296,6 +296,8 @@ On 2026-12-23 I asked the wikis' own search for a page with each name, with and 
 
 - **Terraria's wiki** and the **Hollow Knight and Silksong wiki**, first of all.
 - **18 more:** Minecraft, Starbound, Don't Starve, Dead Cells, Elden Ring, Dark Souls, Zelda, Core Keeper, Noita, Stardew Valley, Hades, Risk of Rain 2, The Binding of Isaac, Destiny, Borderlands, Warframe, World of Warcraft, and the Terraria mod Calamity.
+- **The full text of Terraria's wiki** for nearly all the new and kept names of weapons, Mobs, sets, Biomes and bosses. Only everyday uses of words came up, besides what is in the table below.
+- **Steam's shop**, for games with the same names.
 - A few web searches for the names that worried me most.
 
 To see that the check works, I put in names I knew were taken (*Zenith*, *Lantern Night*, *Cogwork Dancers*, *Choir Elder*). It found them all.
@@ -315,7 +317,7 @@ To see that the check works, I put in names I knew were taken (*Zenith*, *Lanter
 | Boilermaker, my own first idea for a set | Borderlands | Boiler Suit |
 | Second Thoughts | World of Warcraft | **One Second Late**, which also says what it does |
 
-**Common words that others use too, and I keep:** Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. *Marble Run* is also the name of several small Steam games.
+**Common words that others use too, and I keep:** Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
 **The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Art Director and the Level Designer should agree.
 
@@ -346,7 +348,7 @@ They stay, except **To Let**, now **Nobody Home**. "To let" is mostly British, a
 
 - **The check finds exact names, not likeness.** *Stilt Wheel* would not show up beside a "Wheel on Stilts". Nobody has compared pictures.
 - Games without one of these wikis, very new things, and names in other languages.
-- My search of Terraria's page **texts** was cut short by the site's limit, so a name only mentioned inside a page could be missed. The search by page title was complete.
+- The smallest words (materials, Biome events, screen words, Residents' first names) were checked by page title only, or are everyday words I did not check. Several first names, such as Bob and Dot, are surely used elsewhere.
 - **This is no legal check.** Before anything is public, somebody should look at the names we use in the shop and the trailer.
 
 ## 4. Two things to watch
