@@ -176,7 +176,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** dash away; hit the planted leg.
 - **Its own idea:** **you can ride it.** Hold its crank with the thread when it is tired and climb on; it strides 8 gaps until it shakes you off.
 - **With a friend:** one rides and steers, one fights from the ground.
-- **Special:** Winding Crank, a charm that lets rides last longer.
+- **Special:** Winding Crank: wind it, and a small Cog Strider of your own unfolds to ride.
 
 ### 11. Tank Snapper · stage 4 · 110 (4) · 42
 
@@ -194,7 +194,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** dash under it.
 - **Its own idea:** **the crate stays as a Firm Block for 10 seconds:** a step, a shield or something to hang from. Make him throw it where you want one.
 - **With a friend:** one baits the throw, one climbs.
-- **Special:** Porter's Grips: you stop sliding on ice.
+- **Special:** Porter's Grips: on ice you stop when you let go, and still keep your speed while you run.
 
 ### 13. Grafter · stage 4 · 110 (4) · 42
 
@@ -203,7 +203,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** jump back, then up-hit its head.
 - **Its own idea:** **it attacks anything that steps on its beds, Mobs too.** Lead them across. What it waters grows into a ladder of roots.
 - **With a friend:** one treads the beds, one strikes its back.
-- **Special:** Living Coat: standing still on soil, you heal a little.
+- **Special:** Living Coat, a piece without a set: out of a fight, standing still on soil slowly heals you, up to half your health.
 
 ### 14. Kite Warden · stage 5 · 160 (4) · 60
 
@@ -221,7 +221,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** hang on a hook and let it pass under.
 - **Its own idea:** **take away its wind.** Behind a wall you built, it sags to the floor.
 - **With a friend:** one tethers its sleeve, the other hits.
-- **Special:** Storm Vane (the vane itself).
+- **Special:** Storm Vane (the vane itself). It can also be made from this Mob's cloth.
 
 ### 16. Latecomer · stage 7 · 390 (5) · 100
 
@@ -248,7 +248,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** keep your Light on it; hit it while still.
 - **Its own idea:** beaten under a lit lamp, it wakes, says one line and walks to your Base as a visitor.
 - **With a friend:** one watches it while the other digs.
-- **Special:** Quiet Button: your footsteps make no sound.
+- **Special:** Quiet Button: stand still for a second and Mobs take you for one of the stopped people.
 
 ### 19. Overwound Dancer · stage 5 · 160 (4) · 60
 
@@ -286,34 +286,36 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 
 ## 5. Drops
 
-Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (50), Striking 1 in 50 (100), Midnight 1 in 100 (200). Always: coins and 1 to 3 of the material. Often: 1 in 3 of the second thing. **New** marks an item invented here, for the Game Designer.
+Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (50), Striking 1 in 50 (100), Midnight 1 in 100 (200). Always: coins and 1 to 3 of the material. Often: 1 in 3 of the second thing. **Agreed by the Game Designer on 2026-12-23,** with changes to 10, 13, 15 and 18. The rules for each item are in [the weapons sheet](weapons-and-rarity.md), sections 4 and 6.
 
 | # | Mob | Material: its use | Second thing | Special thing, rarity |
 |---|---|---|---|---|
 | 1 | Trundler ★ | Scrap: first weapons | Felt: quiet furniture, soles | Felt Soles, Ticking |
 | 2 | Wick Snipper ★ | Shear steel: better picks | Thread wax: dyes | Second Knot, Ticking |
 | 3 | Downpipe ★ | Lead pipe: pumps and pipes for building | Water load | Spare Fuse, Ticking |
-| 4 | Silt Diver ★ | Silt pearl: Lamplighter pieces | Air potion | Lamplighter lamp cage, Ticking (**new** as a drop) |
+| 4 | Silt Diver ★ | Silt pearl: Lamplighter pieces | Air potion | Lamplighter lamp cage, Ticking |
 | 5 | Shade Bearer ★ | Paper wing: Flame recipes, lanterns | Lamp oil | Porch Light, Ticking |
 | 6 | Button Thief ★ | Button: Flock recipes | Its stolen coins | Button Mice, Ticking |
 | 7 | Lost Postman | Stamp: Quests, notice boards | A letter: a map to a chest | Returned Post, Chiming |
 | 8 | Salvage Crane | Magnet iron: an item that pulls drops to you | Fishing bait | Ear Trumpet, Ticking |
 | 9 | Oiler | Oil: machines, fire traps | Slick load | Boilerplate boots, Chiming |
-| 10 | Cog Strider | Cog: machines, wheels | Spring | **New:** Winding Crank, Striking |
+| 10 | Cog Strider | Cog: machines, wheels | Spring | Winding Crank (something to ride), Striking |
 | 11 | Tank Snapper | Tank plate: water-tight Blocks | Food fish | Kitemaker boots, Chiming |
-| 12 | Frost Porter | Cold iron: stage 3 metal | Ice Blocks | **New:** Porter's Grips, Ticking |
-| 13 | Grafter | Living wood: furniture, farms | Seeds | **New:** Living Coat (an armour piece), Chiming |
+| 12 | Frost Porter | Cold iron: stage 3 metal | Ice Blocks | Porter's Grips (Accessory), Ticking |
+| 13 | Grafter | Living wood: furniture, farms | Seeds | Living Coat (Armour without a set), Chiming |
 | 14 | Kite Warden | Kite cloth: gliding gear | Long string: rope Blocks | Kite Family, Chiming |
-| 15 | Gale Coat | Storm cloth: wind machines | Bottled gust | Storm Vane, Striking |
+| 15 | Gale Coat | Storm cloth: wind machines | Bottled gust | Storm Vane, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
 | 16 | Latecomer | Pale spring: stage 7 weapons | Time potion | Second Thoughts, Midnight |
 | 17 | Stand-in | Grease paint: Outfits | A mask to wear | The Understudy, Midnight |
-| 18 | Hush Figure | Hush glass: tuning bells | Still dust: traps | **New:** Quiet Button, Ticking |
+| 18 | Hush Figure | Hush glass: tuning bells | Still dust: traps | Quiet Button (Accessory), Ticking |
 | 19 | Overwound Dancer | Wound spring: springboard Blocks | Music box: furniture | Glassblower coat, Chiming |
 | 20 | Brass Stoker | Raw brass: best Blocks and metal | Heat potion | Two Halves lamp cage, Striking |
 
-**New for the Game Designer:** Winding Crank, Porter's Grips, Living Coat, Quiet Button; the materials and their uses; and which armour pieces come from Mobs (the rest of each set needs a recipe).
+**Armour:** every piece can also be made at a bench, so nobody waits for luck. Mobs drop five of the eighteen pieces as a shortcut (4, 9, 11, 19, 20).
 
-**Weapons the sheet gives to Mobs, all placed:** Returned Post, Porch Light, Button Mice, Kite Family, Storm Vane, Second Thoughts, The Understudy. Storm Vane's 1 in 50 needs about 100 Gale Coats at worst, and Gales are rare: **the Game Designer should check this one.**
+**Weapons the sheet gives to Mobs, all placed:** Returned Post, Porch Light, Button Mice, Kite Family, Storm Vane, Second Thoughts, The Understudy.
+
+**A rule for new Mobs that come only in some weather or World Event:** their special thing drops twice as often as its Rarity says, and has a recipe from their own material.
 
 ## 6. What to try early, and what is dear
 
