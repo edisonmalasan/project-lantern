@@ -155,7 +155,7 @@ Four players with helpers could hide every warning. So:
 
 **17. Pump Main** · Striking · stage 5 · Long Patience
 - **See and feel:** a brass fire hose with a will of its own. It bucks, and it pushes you backwards.
-- **Trick:** it shoots **whatever you stand in**. Water pushes, oil makes things slip, mud makes them slow, honey makes them stick. On dry ground it shoots air. It never places liquid in the World.
+- **Trick:** it shoots **whatever you stand in**. Water pushes, wax makes things stick, molten brass burns them, still water slows them ([liquids](liquids.md)). On dry ground it shoots air. It never places liquid in the World.
 - **Thread or friend:** hang on a hook over a pool and drink from it with your thread. A friend's frost load turns your water to ice.
 - **Show a friend because** you stood in honey and the whole wave of enemies stuck to the wall.
 
