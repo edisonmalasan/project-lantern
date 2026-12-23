@@ -63,6 +63,8 @@ namespace Lantern
         // Never quite nothing: Unity may set a silent source aside, and it could come back out of step.
         private const float Inaudible = 0.001f;
         private const float DuckedByWarning = 0.7f, DuckedByBreak = 0.15f, DuckedByLoss = 0.35f;
+        // How much of the Bell goes in a second once everyone is down.
+        private const float BellFadeSpeed = 2f;
         private const float FriendsHurtVolume = 0.5f;
         // How far a warning leans to the side the Bell is on. 1 would be one ear only.
         private const float SideShare = 0.5f;
@@ -72,7 +74,7 @@ namespace Lantern
         private AudioClip[][] effects;
         private AudioSource[] music;
         private float[] layers;
-        private float duck = 1f;
+        private float duck = 1f, bellShare = 1f;
         private bool musicWasOff;
         // The warning is apart from the rest, because it stops when its attack is cut short.
         private AudioSource near, bell, warning;
@@ -173,7 +175,7 @@ namespace Lantern
         {
             if (watchesGame)
             {
-                near.volume = bell.volume = warning.volume = GameOptions.EffectsVolume;
+                near.volume = warning.volume = GameOptions.EffectsVolume;
                 FindPlayersAndBoss();
                 foreach (Player player in players)
                     player.Listen();
@@ -257,10 +259,16 @@ namespace Lantern
                 warned = false;
                 strikesHeard = attack != null ? StrikesBy(attack, time) : 0;
             }
-            // A Guest can hear that the Bell is beaten before it hears that the attack is off.
-            if (phase == BellPhase.Defeated)
+            // A Guest can hear that the Bell is beaten before it hears that the attack is off. And while the
+            // screens fade after everyone fell, an attack that goes on is no danger to anybody.
+            bool lost = EveryoneIsDown && phase != BellPhase.Defeated;
+            FadeBell(lost);
+            if (lost || phase == BellPhase.Defeated)
             {
                 StopWarning();
+                // Not to be heard later either, should somebody stand up while it is still going.
+                warned = true;
+                strikesHeard = attack != null ? StrikesBy(attack, time) : 0;
                 return;
             }
             if (attack == null || time < 0f)
@@ -314,6 +322,16 @@ namespace Lantern
             warning.Play();
         }
 
+        /// <summary>The strike that felled the last player fades with the screen. Then the Bell is at full strength again.</summary>
+        private void FadeBell(bool lost)
+        {
+            float before = bellShare;
+            bellShare = lost ? Mathf.MoveTowards(bellShare, 0f, BellFadeSpeed * Time.unscaledDeltaTime) : 1f;
+            if (before > 0f && bellShare <= 0f || before < 1f && !lost && phase != BellPhase.Defeated)
+                bell.Stop();
+            bell.volume = GameOptions.EffectsVolume * bellShare;
+        }
+
         private void StopWarning()
         {
             IsWarning = false;
@@ -359,10 +377,9 @@ namespace Lantern
             float wanted = 1f;
             if (watchesGame)
             {
-                bool warningNow = pattern != null && boss.PatternTime >= 0f && boss.PatternTime < pattern.Warning;
                 wanted = phase == BellPhase.Breaking ? DuckedByBreak
-                    : players.Count > 0 && Standing() == 0 ? DuckedByLoss
-                    : warningNow ? DuckedByWarning
+                    : EveryoneIsDown ? DuckedByLoss
+                    : IsWarning ? DuckedByWarning
                     : 1f;
             }
             duck = Mathf.MoveTowards(duck, wanted, (phase == BellPhase.Breaking ? 12f : 3f) * Time.unscaledDeltaTime);
@@ -399,6 +416,8 @@ namespace Lantern
             // The first hit is answered at once. A friend who comes or falls is noticed, not switched.
             return layer != Friend && target > 0f ? 10f : 1.5f;
         }
+
+        private bool EveryoneIsDown => players.Count > 0 && Standing() == 0;
 
         private int Standing()
         {
