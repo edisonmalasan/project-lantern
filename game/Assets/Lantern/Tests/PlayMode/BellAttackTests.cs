@@ -221,7 +221,7 @@ namespace Lantern.Tests
             SpriteRenderer strike = Part(bellOnGuest, "Strike");
 
             yield return Attack(move, guestOnHost);
-            int looked = 0;
+            int looked = 0, lookedAfter = 0;
             while (bellOnGuest.Pattern != null)
             {
                 float time = bellOnGuest.PatternTime;
@@ -230,6 +230,11 @@ namespace Lantern.Tests
                     : ((SweepPattern)bellOnGuest.Pattern).IsSwinging(time);
                 // What is drawn now was drawn at the end of the frame before.
                 yield return null;
+                if (bellOnGuest.Pattern is SlamPattern landed && time > landed.Lands + 0.3f)
+                {
+                    lookedAfter++;
+                    Assert.IsFalse(strike.enabled, "A bell stuck in the floor is safe to stand by, and looks it.");
+                }
                 if (!hurts || bellOnGuest.Pattern == null)
                     continue;
 
@@ -244,9 +249,118 @@ namespace Lantern.Tests
             }
 
             Assert.Greater(looked, 0);
+            if (move == BellMove.Slam)
+                Assert.Greater(lookedAfter, 0);
             yield return null;
             Assert.IsFalse(strike.enabled, "and not once it is over.");
         }
+
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator ASlamsWavesAreDrawnAsLargeAsWhatHurts()
+        {
+            settings.slamDamage = 0;
+            // Not the size of the picture, so that a wave of a fixed size is found out.
+            settings.waveSize = new Vector2(0.9f, 0.8f);
+            yield return EnterArena();
+            yield return StartFight();
+            yield return Attack(BellMove.Slam, guestOnHost);
+
+            int looked = 0;
+            while (bellOnGuest.Pattern is SlamPattern slam)
+            {
+                Bounds[] hurting = slam.Waves(bellOnGuest.PatternTime).ToArray();
+                // What is drawn now was drawn at the end of the frame before.
+                yield return null;
+                if (bellOnGuest.Pattern == null)
+                    break;
+
+                SpriteRenderer[] drawn = Showing("Wave");
+                Assert.AreEqual(hurting.Length, drawn.Length, "One picture for each wave, and none without one.");
+                foreach (Bounds wave in hurting)
+                {
+                    looked++;
+                    Vector2 foot = bellOnGuest.transform.position + new Vector3(wave.center.x, wave.min.y);
+                    SpriteRenderer picture = drawn.OrderBy(
+                        shape => Vector2.Distance(shape.transform.position, foot)).First();
+                    Assert.Less(Vector2.Distance(picture.transform.position, foot), 0.01f, "It is where it hurts.");
+                    // The flame in the picture covers a box of 0.6 by 0.5. The picture itself has a clear margin.
+                    Vector3 scale = picture.transform.lossyScale;
+                    Assert.GreaterOrEqual(Mathf.Abs(scale.x) * 0.6f, wave.size.x - 0.001f);
+                    Assert.GreaterOrEqual(scale.y * 0.5f, wave.size.y - 0.001f);
+                    Assert.Greater(picture.color.a, 0.99f);
+                }
+            }
+
+            Assert.Greater(looked, 0);
+        }
+
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator ATollsRingsAreDrawnWhereverTheyHurt()
+        {
+            settings.tollDamage = 0;
+            // Not the thickness of the picture, so that a ring of a fixed thickness is found out.
+            settings.ringThickness = 0.7f;
+            yield return EnterArena();
+            yield return StartFight();
+            // Gaps under the Bell and to both sides, so that solid parts of a ring reach the floor and both walls.
+            yield return Attack(BellMove.Toll, guestOnHost, new[] { -90f, -30f, -150f });
+
+            int looked = 0;
+            while (bellOnGuest.Pattern is TollPattern toll)
+            {
+                float time = bellOnGuest.PatternTime;
+                // What is drawn now was drawn at the end of the frame before.
+                yield return null;
+                if (bellOnGuest.Pattern == null)
+                    break;
+
+                SpriteRenderer[] pieces = Showing("Ring");
+                Assert.IsTrue(pieces.All(piece => piece.color.a > 0.99f));
+                for (int ring = 0; ring < toll.Count; ring++)
+                {
+                    float radius = toll.Radius(ring, time);
+                    // While it is still inside the bell nobody can see it.
+                    if (radius < 2f)
+                        continue;
+
+                    for (float degrees = 0f; degrees < 360f; degrees += 1.5f)
+                    {
+                        if (toll.InGap(ring, degrees))
+                            continue;
+
+                        Vector2 way = Quaternion.Euler(0f, 0f, degrees) * Vector2.right;
+                        // One side of it may still be in the room, and hurt there, when its middle is not.
+                        foreach (float side in new[] { -0.5f, 0f, 0.5f })
+                        {
+                            Vector2 at = toll.Centre + way * (radius + side * settings.ringThickness);
+                            if (at.y < 0f || Mathf.Abs(at.x) > settings.arenaHalfWidth)
+                                continue;
+
+                            looked++;
+                            Assert.IsTrue(pieces.Any(piece => Covers(piece, at)),
+                                $"Ring {ring} hurts at {at} in the room, {radius:0.0} from the Bell, and is not drawn there.");
+                        }
+                    }
+                }
+            }
+
+            Assert.Greater(looked, 0);
+        }
+
+        /// <summary>Whether a piece of a ring is drawn at this place in the room.</summary>
+        private bool Covers(SpriteRenderer piece, Vector2 at)
+        {
+            // The band in the picture is 0.5 thick, and a piece of it 0.32 long. The pieces are straight and the ring
+            // is round, so a hair's breadth may be missing.
+            const float HalfThick = 0.25f, HalfLong = 0.16f, Hair = 0.02f;
+            Vector2 inPicture = piece.transform.InverseTransformPoint(bellOnGuest.transform.position + (Vector3)at);
+            return Mathf.Abs(inPicture.x) <= HalfThick + Hair && Mathf.Abs(inPicture.y) <= HalfLong + Hair;
+        }
+
+        private SpriteRenderer[] Showing(string name) => bellOnGuest.GetComponentsInChildren<SpriteRenderer>()
+            .Where(shape => shape.enabled && shape.name == name).ToArray();
 
         [UnityTest]
         public IEnumerator TheFloorASlamWillSweepIsShownAtFullHeightFromTheFirstMoment()
