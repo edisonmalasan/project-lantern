@@ -51,18 +51,22 @@ Written 2026-12-23 by the Game Designer (AI) for step 1 of [the roadmap](roadmap
 
 It stays as it is today: **the attacker's PC decides that it hit, the Host decides health, and each PC moves only its own player.**
 
+**Helpers are the one exception.** Box and Kettle belong to the Host: it moves them and decides their hits, as it does for Mobs. The hits of your baton are yours.
+
 | Message | From, to | Holds | How often |
 |---|---|---|---|
-| `Use` | Attacker → Host → the others | Use number, weapon, direction, place, network time, strength | Once for each use. About 20 bytes |
+| `Use` | Attacker → Host → the others | Use number, weapon, direction, place, network time, strength | Once for each use. About 20 bytes. For anything you wind or hold it leaves **with the shot**, not with the press, because the strength is not known before |
+| `Stopped` | Attacker → Host → the others | Use number | When a dash or a knockback breaks off a start. Otherwise friends would see a Street Lamp blow that never happened |
 | `Hits` | Attacker → Host | A list of use number, target and strength | See below |
 | `Bat`, `Place`, `TakeBack`, `Kick` | The PC of the player who does it → Host → the others | See each weapon | Rare |
 
-- **Bundling, one wish to the Lead Programmer:** the plan sends hits ten times a second. Please send the **first hit after a quiet moment at once,** and gather only those of the next 0.1 s. The same number of messages in a crowd, but a single hit is up to 0.1 s faster.
-- **The Host takes the damage from its own data,** never from the message. It refuses a hit if:
+- **Order:** `Hits` and `Stopped` travel after their `Use` in the same ordered channel, so a hit never arrives before its use.
+- **Bundling:** the **first hit after a quiet moment goes at once,** and only those of the next 0.1 s are gathered (agreed by the Lead Programmer). The same number of messages in a crowd, but a single hit is up to 0.1 s faster.
+- **The Host takes the damage from its own data,** never from the message, and limits the strength it is told: the speed of a swing counts 100% to 150%, and a bow is never tighter than the time since its last shot allows. It refuses a hit if:
   - the use is unknown, or this use already hit this target (a boss and its Boss Part count as one, as today);
   - the player does not carry the weapon;
   - there were more uses in the last 2 seconds than the weapon allows, plus 2, because late messages arrive in bunches;
-  - the target is further away than reach plus 2.5 Blocks. For the blade today it is 1.6 plus 2.4. For a shot, measure from its line of flight at that time.
+  - the target is further away than reach plus 2.5 Blocks. For the blade today it is 1.6 plus 2.4. For a shot, measure from its line of flight at that time. On a bad connection the Host can see a fast Guest 2 to 3 Blocks late (an estimate), so 2.5 may be too tight: a test below looks for it.
 - **A shot is never sent again while it flies.** Every PC works out the flight from place, direction and time. Move it with a cast from the last place to the next: at 28 a second it goes 0.56 Blocks in one step and could jump through a corner.
 - **A shot has two sizes:** a radius of 0.1 for Blocks, so that it fits through a tunnel, and 0.25 for targets, so that a near miss counts.
 - **A shot stops where that PC sees a Block.** If a friend has just dug it away, two screens may differ for a moment. Only the attacker's screen counts.
@@ -74,7 +78,7 @@ With a round trip of 150 ms, news from a Guest reaches the Host after 75 ms, and
 - **A swing** plays from its beginning when the news arrives. Nobody can tell that it is late, because the figure is late too.
 - **A shot** leaves the figure's hand and flies half as fast again until it has caught up with its true place: 0.15 s after the shot on the Host's screen, 0.3 s on another Guest's.
 - **A use that arrives more than 0.5 s late** is not shown from its beginning. A shot appears in flight, a swing is left out.
-- **The Mob:** your own screen shows flash, number and sound at once. If your hit should kill it, it freezes in its stagger on your screen until the Host's answer, so that a dead Mob never hits back. If the Host says it lives, it goes on.
+- **The Mob:** your own screen shows flash, number and sound at once. If your hit should kill it, it freezes in its stagger on your screen until the Host says that it is dead, so that a dead Mob never hits back. After 0.5 s without that news it simply goes on: no extra message.
 - **Friends' effects** are drawn at half strength, and warnings lie on top of everything.
 
 ### Feel, look and sound
@@ -90,6 +94,8 @@ With a round trip of 150 ms, news from a Guest reaches the Host after 75 ms, and
 2. **One settings file for each weapon** with the numbers of its section: start, hit, rest, reach, damage, trick. Tuning a weapon must never need code.
 3. `LanternBlade` becomes the first weapon that reads such a file. **Its tests must still pass with today's numbers.** Only then add the second weapon.
 4. `Damageable.TakeHit(damage, LanternBlade)` names the blade. It needs "which player, which weapon, which use" instead.
+5. **A round hit area** for Steel's circle. Today's blade knows only boxes.
+6. **A look for Blocks between you and the target.** Today's blade hits through walls, which nobody notices in an arena without any.
 
 ### Tests that every weapon gets
 
@@ -101,6 +107,8 @@ In PlayMode with `HostGuestRig` and `SimulateBadConnection()` (150 ms, 2% lost),
 4. A made-up hit is refused: too far, too often, a weapon not carried.
 5. It lets go cleanly on a knockback, a fall, a restart, a dash during the start, and a swap.
 6. A Block between you and the target stops it, except for the Low Note.
+7. Swinging on a thread at 22 a second over the bad connection, for 60 seconds: **no honest hit is refused.**
+8. A dash during the start: the other side shows no blow.
 
 Each section names only the tests that this weapon needs on top. Tests with Blocks need #36.
 
@@ -311,7 +319,7 @@ Ticket R, last. **We do not build path-finding.** The Kettle is allowed to be si
 | **A kick back** | A friend may kick it again while it flies, as with Nine Skips, once for each boil. Version 2 |
 | **It cannot be hurt.** | Mobs pay it no attention. A Kettle that dies is sad, and one that draws Mobs away would be an Accessory |
 | **Thread** | Tap it: it flies to you and hits each Mob on the way for 9 |
-| **Friend, 150 ms later** | The owner's PC moves its own Kettle and decides its hits. It sends place and mood 10 times a second, under 200 bytes; others draw it 0.2 s late, like the owner. A friend's kick is asked of the owner's PC: the friend sees it held 0.10 s and then fly |
+| **Friend, 150 ms later** | The Host moves it and decides its hits, as for a Mob, and sends place and mood with the Mobs. So a Guest sees even their own Kettle a little late, which nobody minds in something that runs by itself. **A kick** is felt at once: your PC holds the Kettle at your weapon for 0.10 s and asks the Host, which takes the first kick; then it flies on every screen |
 | **Blocks** | It needs one free cell. In narrow holes it often turns to steam. Good: that is a joke that works |
 | **Sound** | Small tin steps, *tink* for a headbutt, and a kettle's whistle that everybody knows |
 | **Look** | A small dented black kettle on two thin legs, with its spout as a nose and a lid that lifts when it is proud |
@@ -330,9 +338,8 @@ Ticket R, last. **We do not build path-finding.** The Kettle is allowed to be si
 ## 13. For others
 
 - **Lead Programmer:**
-  - Is "the first hit at once, the rest bundled" fine?
-  - Is a throw at 29.4 a second safe against joined ground? The dash is only 22. The trial #26 could test it in passing.
-  - The messages in section 2 are a proposal; the behaviour is what counts.
+  - Checked against today's code on 2026-12-23. All corrections are in section 2 now.
+  - The throw at 29.4 a second is measured in #26.
 - **Producer:** the Stray Hand and the thread on a Mob are in no ticket of step 1. I suggest the first in L and the second in K. O also needs C3 and D (hook, digging the ground away, notes through Blocks); L also needs F, because a stuck flame is a lamp.
 - **New rules that I decided here:** a Helper's own hits give no Light; holding the Stray Hand never makes the third; the Doorknocker's numbers; a wall counts as a skip; the Kettle turns to steam instead of finding a way; Mobs ignore it.
 - **Sound Designer:** nine notes in a scale for the stone, three clicks for the bow, a tick under the Stray Hand. Each of them is information, so they come with version 1.
