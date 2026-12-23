@@ -122,12 +122,12 @@ Friends move down by 40, whether anything runs above them or not, so they never 
 - **Eight at most: those that end first.** A ninth is a small "+3" on the last. All are on the Gear page.
 - **In a boss fight** only those stay that end within a minute.
 - **What has no end** (a Street Fire near you, a beetle's Luck) is not in the row. It has a small house in the list on the Gear page.
-- The picture is the **shelf's shape first** (a fist for Fight, a hammer for Work, a clover for Luck, a plate, a drop for the flask), with the potion's own sign inside. So you see "one Fight potion ends" without knowing them all.
+- The picture is the **shelf's shape first** (a fist for Fight, a hammer for Work, a beetle for Luck, a plate, a drop for the flask), with the potion's own sign inside. So you see "one Fight potion ends" without knowing them all.
 - Switch: "Good things: all, only those about to end, none."
 
 ### Luck (step 5b)
 
-- **It is not on the display all the time.** When it changes, one line says so among the picked-up things: "Luck +10: a beetle", "Luck +0: the beetle has gone". Good Luck has a clover, bad Luck an umbrella.
+- **It is not on the display all the time.** When it changes, one line says so among the picked-up things: "Luck +10: a beetle", "Luck +0: the beetle has gone". Good Luck has a beetle, bad Luck an open umbrella.
 - **The Gear page has the whole sum** (section 2). The notebook shows both odds.
 - "Show my Luck beside the instruments" is a switch, off at first. "Never show Luck" is another, and then no line and no odds appear.
 
@@ -193,3 +193,297 @@ The user's list has four portrait styles. **Ours change how you see your own hea
 
 "Quiet picture", one switch on top, sets shake off, flashes none, sparks half, background still. It is asked once, at the first start, together with the size of letters: *"Is this easy to read?"*
 
+
+## 2. Bag and gear
+
+### One list for everything a thing can do
+
+The bag now holds things you can join, dip, colour, show, drink from afar and hand over. A button for each would be ten buttons. So **Y (keyboard: Q) opens the list of the chosen thing**, and only what is possible now is in it, the most used first.
+
+```
+  +----------------------------+
+  | Duckboards                 |
+  | > Wear                     |
+  |   What is this for?        |
+  |   Favourite                |
+  |   Colour                   |
+  |   Put into a vault       > |
+  |   Hand to Reed             |
+  |   Throw away               |
+  +----------------------------+
+```
+
+**This changes the first sheet:** X now sends a thing to the other side (hold X: half of it), and RT is free for turning tabs. Favourite moves into the list. With a mouse, sending is **Ctrl** and click. It was Shift and click, but Shift also dashes, and you can dash while the bag is open.
+
+### The bag
+
+```
++--------------------------------------------------------------+
+| < [ BAG ]   Gear    Craft    Notebook >          Coins 1240  |
+|--------------------------------------------------------------|
+| In the quick bar                                             |
+| [Tools][Hand ][Bow  ][Stone][Wood ][Lamp ][     ][     ]     |
+|--------------------------------------------------------------|
+| [All]  Weapons   Blocks   Materials   Potions   Other        |
+| [*Can][Stone][Stone][Brass][Silt ][Cap  ][Oil  ][Rope ]      |
+| [     ][    ][     ][     ][     ][     ][     ][     ]      |
+| [     ][    ][     ][     ][     ][     ][     ][     ]      |
+| [     ][    ][     ][     ][     ][     ][     ][     ]      |
+| [     ][    ][     ][     ][     ][     ][     ][     ]      |
+|--------------------------------------------------------------|
+| Vaults  (Ticket) open   (Bottomless) 12 of 40                |
+|         (Cold Box) at home   (Trunk) at home                 |
+|--------------------------------------------------------------|
+| [Sort]   [Into nearby chests]                                |
+| the card of the chosen thing                                 |
++--------------------------------------------------------------+
+```
+
+- **Asked first:** nothing. It opens on what you looked at last.
+- Things that are the same in every way share a place, up to 99. The corner shows the number, and a set's 1, 2 or 3.
+- **With a controller:** left stick or D-pad chooses, A picks up and puts down, X sends across, Y opens the list, LB and RB turn pages, LT and RT turn tabs, B closes.
+
+### Gear, in three leaves (step 3, grows to 8b)
+
+Everything on one page would be a wall. So Gear has three tabs, turned like all tabs: **Worn, Looks, Strength.** The page always opens on Worn.
+
+```
++--------------------------------------------------------------+
+| <  Bag   [ GEAR ]   Craft    Notebook >    Set [1] 2  3      |
+|          [Worn]   Looks   Strength                           |
+|--------------------------------------------------------------|
+|  [Cage ]        (o)          [Pick  ]    To ride [Wheel ]    |
+|  [Coat ]       /|#|\         [Axe   ]    Pet     [Glove ]    |
+|  [Boots]        |#|          [Hammer]    Special shot        |
+|                 / \                      [Rope 34 ]          |
+|--------------------------------------------------------------|
+|  Accessories: 5 of 7                                         |
+|  [Soles][Watch][Pin  ][Rain ][     ][ -- ][ -- ]             |
+|   move   find   trade  safe    free   later  later           |
+|--------------------------------------------------------------|
+|  Boiler Suit 3 of 3: down-hits bounce higher, with steam     |
+|  Power [C]: Let Off Steam, every 15 s                        |
+|  the card of the chosen thing                                |
++--------------------------------------------------------------+
+```
+
+**Seven slots**
+
+- A closed slot is a flat line, not an empty place. Its card says *"Opens after a boss further on"*. The boss's name appears once you have met it.
+- **The kind stands under each slot, as a picture and a word.** With two of a kind worn, a third asks: *"Two of the moving kind already. Swap which one?"*, with the two side by side. It never just refuses.
+- A joined Accessory shows its number of parts, "x4". Its card lists all it does, one line each.
+- Two that use the same press (Glider and wings) ask in the same way.
+
+**Looks**
+
+```
+|          Worn   [Looks]   Strength                           |
+|--------------------------------------------------------------|
+|  Cage    seen [Party hat]   (eye) shown     colour [ 7 Sand] |
+|  Coat    seen [ = worn  ]   (eye) shown     colour [12 Fern] |
+|  Boots   seen [ nothing ]   (-)   hidden    colour [  --   ] |
+|  On you       [Scarf    ]   (eye) shown     colour [ 3 Bone] |
+|  Pet          [Dust Cat ]   (eye) shown     colour [ moving] |
+|  To ride      [Wheel    ]                   colour [ 1 Chalk]|
+|  Thread's end [Hook     ]                   colour [ 9 Moss] |
+|  Helpers      [all      ]                   colour [  --   ] |
+|--------------------------------------------------------------|
+|   (you, large, turning)      [How friends see you, small]    |
+```
+
+- **Shown or hidden** is an open eye or a dash, with the word. "Hidden" boots leave your bare feet; a hidden Accessory still works.
+- **What cannot be hidden:** your lamp's shape and your flame's colour, because they say who you are; and whatever carries you, while it carries you (wings, paper steps), because friends must see why you fly.
+- **Colour:** choose the thing, then the pot. Each pot has a name, a number and a small pattern, and you try it on before one is used up. There are no pots in red, pink, violet or orange, and the thread itself keeps its own cold colour: only its end piece can be dyed.
+- "On you" lists only Accessories that can be seen. It is one line each.
+
+**Strength**
+
+```
+|          Worn   Looks   [Strength]                           |
+|--------------------------------------------------------------|
+|  Armour 42    a hit of 34 costs you 24                       |
+|  Luck  +15    see what it is made of                      >  |
+|  Helper keys  2 of 3                                         |
+|--------------------------------------------------------------|
+|  Fight   [Coat  4:10] [Ear   1:52]                           |
+|  Work    [Miner 3:00] [ free     ]                           |
+|  Luck    [ free     ]                                        |
+|  Dish    [Mint  7:20]                                        |
+|  Flask   [Rust 14:00]                                        |
+|  Near    (Street Fire) (right lamp)                          |
+|--------------------------------------------------------------|
+|  ( ) ( ) (*) ( ) ( ) ( ) ( )    Pearl Button: Armour +4      |
+```
+
+- **Armour is explained with a real hit**, the last one you took.
+- **Luck** opens to its list: *"Right lamp +5, while near. Beetle +10, 3:12 left. Together 15."* At the limits it says "50 is the most".
+- **Five shelves.** A third Fight potion asks before you drink it: *"Pushes out Thick Coat, 4:10 left. Drink?"* **Not in a fight:** there it drinks at once and one line says what went. A question in a fight is a trap.
+- **Seven rings** appear with the first one you fill. Empty ones have a small hint of shape, no words, until you have touched undo water once.
+
+### Saved sets (step 4)
+
+**Three sets, one press each: F1, F2, F3.** On a controller hold LB and press the D-pad left, up or right. (The gear sheet says hold View and D-pad; but holding View opens the map.) Your figure turns once, a small 1, 2 or 3 shows, done in half a second.
+
+Not while a boss is awake, nor within 5 seconds of a hit; the *Library Card* allows one change in a boss's fight. Then it says "Not now: something just hit you".
+
+**A set holds:** cage, coat, boots, Accessories, special shot, looks and colours of what is worn. **Not:** tools, pet, what you ride.
+
+**What happens when a thing is in two sets**
+
+A set is a list of *which* things, never a copy and never a place of its own.
+
+| Case | What happens |
+|---|---|
+| The same boots in set 1 and set 2 | You change, and they stay on. That is the normal case, not a special one |
+| You upgrade, tune, dye or join it | **Every set that named it now names the new one.** A joined one takes the slot of its first part. The slot of the other part becomes free |
+| You take a joined one apart | The sets name its first part again. The others wait in the bag |
+| You have two that are the same in every way | Either will do |
+| Sold, thrown, handed over, in a chest | The slot shows a pale outline and "Not with you". The rest of the set still goes on |
+| It is in a chest or vault nearby | The list says where: "In the chest STONE". One press fetches it |
+| It lies in the Costume Trunk with set 3 | See below |
+| More Accessories in the set than open slots | The last ones stay in the bag |
+| You sell something a set needs | It asks once: "Set 2 uses this. Sell?" |
+
+**The Costume Trunk** (step 7b) holds whole sets as things. So a thing can lie in it only once. If boots belong to set 1 on you and set 3 in the Trunk, they stay on you, and set 3 fetches them when you change. The Trunk's screen shows such a place with "worn now".
+
+**Tests for the Programmer:** change 1, 2, 1 with the same boots in both: worn all the time, one pair in all. Upgrade them in set 1, change to 2: the upgraded ones. Sell them: both sets show "Not with you". Change sets with a full bag: nothing falls to the ground, because each thing takes the place of the one that comes out.
+
+*Quick Change*, the prize of The Understudy, swaps only your looks: **F4**, or LB and D-pad down.
+
+### Four vaults (steps 4, 6, 7b)
+
+One screen for all four: the chest's screen, with 40 places, its own picture at the top and one line for its trick.
+
+```
++--------------------------------------------------------------+
+| BAG WITHOUT A BOTTOM            12 of 40      yours only     |
+| [x] What does not fit in my bag goes here                    |
+| [x] Drink, load and read from here                           |
+|--------------------------------------------------------------|
+| [Rest ][Glow ][Rope ][Tally][     ][     ][     ][     ]     |
+| [     ][     ][     ][     ][     ][     ][     ][     ]     |
+| (three more rows)                                            |
+|--------------------------------------------------------------|
+| [Add to what is here] [Put all in] [Take all] [Sort]         |
+| Your bag                                                     |
+| [*Can][Stone][Brass][Silt ][Cap  ][Oil  ][     ][     ]      |
++--------------------------------------------------------------+
+```
+
+| Vault | Opened | Its line |
+|---|---|---|
+| **Luggage Ticket** | In the bag, anywhere | "Your lost bundle comes here" |
+| **Cold Box** | E, beside it | "Stays fresh. Counts for cooking within 40 Blocks" |
+| **Costume Trunk** | E, beside it | "Whole sets: choose one to change into" |
+| **Bag without a Bottom** | In the bag, anywhere | The two switches above |
+
+- All four stand in one row in the bag, so you see what you own, also from far away ("at home").
+- While a boss is awake they are shut, with that word. What the Bag without a Bottom gives by itself goes on working.
+- Things in vaults count in searches: "What is this for?" and crafting know where each thing lies.
+
+## 3. Crafting
+
+### The page (tabs and favourites step 5a; list and search step 1)
+
+```
++--------------------------------------------------------------+
+| <  Bag    Gear   [ CRAFT ]   Notebook >                      |
+| [*] [All]  Weapons  Blocks  Materials  Potions  Other        |
+|--------------------------------------------------------------|
+| Search [ lamp_______ ]       [x] Only what I can make now    |
+| At: Workbench, beside water  [x] From chests: 3, vaults: 1   |
+|--------------------------------------------------------------|
+| >*Lamp            make 4   |  LAMP                           |
+|   Lamp post       make 1   |  Light for 12 Blocks around.    |
+|   Hanging lamp    no wax   |  Your thread holds it.          |
+|   Pocket Candle   no wax   |                                 |
+|   Planter         make 2   |  Scrap     12 of 2   bag        |
+|   ----------------------   |  Lamp oil   4 of 1   chest      |
+|   Elsewhere:               |                                 |
+|   Glow potion     Shelf    |  You have 6 already             |
+|                            |  Goes into: 4 things         >  |
+|                            |                                 |
+|                            |  [Make 1]   hold: make more     |
++--------------------------------------------------------------+
+```
+
+- **Asked first:** nothing. It opens on "All", with what you can make now at the top.
+- **Six tabs, the same as in the bag**, and a star before them for your favourites. A favourite recipe also stands at the top of its own tab. Make it one through the list (Y or Q).
+- **The search needs no typing.** With a controller you go up to the field and press A: Steam's keyboard opens if there is one. The other way is to start from the thing: "What is this for?".
+- **What stands near counts for the page:** the bench, and water, wax, brass or mist beside it. A recipe that needs more says it in words: "needs water within 3 Blocks".
+- **From chests and vaults:** all within 16 Blocks (Cold Box for food: 40). Where each part would come from stands behind it. Your bag is used last if "Use my chests first" is on. A chest marked "not for crafting" and every favourite is left alone.
+- The Host takes everything and gives the result in one step. If a friend was faster: "Somebody took the wax. Nothing is lost."
+- **Controller:** LT and RT turn tabs, left stick the recipes, right stick the text on the right, A makes, hold A makes more, Y the list.
+
+### Joining in several steps (step 5b)
+
+The Joining Bench and the Clock Bench open the same page with another tab: **Join**. It shows a tree lying on its side, because that fits 28 rows and an arrow key.
+
+```
+| [*] [All]  Weapons  Blocks  Materials  Potions  Other [JOIN] |
+|--------------------------------------------------------------|
+|  ANYWHERE SHOES                         step 3    2 of 5     |
+|  +- All-Weather Shoes                   step 2               |
+|  |  +- Street Shoes                     step 1    [Join]     |
+|  |  |  +- Running Start                 you wear it          |
+|  |  |  +- Porter's Grips                chest STONE          |
+|  |  +- Rain Shoes                       step 1               |
+|  |     +- Duckboards                    Silt Rises, 1 in 25  |
+|  |     +- Oven Soles                    not known yet        |
+|  +- Second Step                         Pin Cellar           |
+|--------------------------------------------------------------|
+|  Street Shoes: run at 12, also on ice.                       |
+|  Costs 4 Blue Copper and 80 coins.                           |
+|  The Tuning of the first one stays: Striding                 |
+```
+
+- Every row says **where the part is, or where it comes from**, if you know it. So the tree is also a list of wishes.
+- Only the join you can do now has a button. What you wear may be joined without taking it off; sets follow by themselves (section 2).
+- **Before you say yes** it names what is new and what gets lost, such as the second Tuning.
+- *For the Game Designer:* which Tuning stays is not in the gear sheet. I suggest: you choose one of the two.
+
+### Undo water (step 8a)
+
+You hold a thing and touch the water. A small card asks. **Nothing ever happens by falling in.**
+
+```
++--------------------------------------------------------------+
+|  UNDO WATER                      in your hand: Rain Hat      |
+|--------------------------------------------------------------|
+|  > Swap        Oven Mitts > [Rain Hat] > Winter Coat > ...   |
+|                you get: Winter Coat. The Tuning stays        |
+|    Take apart  4 felt, 1 glass come back                     |
+|--------------------------------------------------------------|
+|  Hold [E] to do it                         another way: Q    |
++--------------------------------------------------------------+
+```
+
+- **A circle is written as a line** with your thing in the middle and the next one behind it. So you can count how often you must dip.
+- If a thing can become only one thing, the card has one line.
+- What must never be lost is named: "The hour comes back too."
+- Things that are part of a set say so, as when selling.
+
+### "What is this for?" (step 2 with Crumb, full in 5a)
+
+One card for every thing in the game, from any list, also from a chest or the notebook.
+
+```
++--------------------------------------------------------------+
+|  SPRING                     you have 6: bag 2, chest PARTS 4 |
+|--------------------------------------------------------------|
+|  You make from it    Sticky... Bouncy Popper, Brass key      |
+|                      Pressure plate, Good Ear potion    + 9  |
+|  It swaps into       nothing                                 |
+|  Somebody wants it   Click: Quest "Counting down"            |
+|  It wakes            Once Around, 5 at the gate              |
+|  It comes from       Stilt Wheel, 1 in 3 (with Luck 2 in 5)  |
+|                      Clockwork chests                        |
+|--------------------------------------------------------------|
+|  And 3 things you do not know yet                            |
++--------------------------------------------------------------+
+```
+
+- **Five questions, always in this order.** A row without an answer stays and says "nothing", so you learn that you may sell it.
+- Choose any name in it, and its own card opens. B or Escape goes one card back, B held closes all.
+- **It never spoils:** what you have not met is only counted.
+- Crumb says the same aloud, one at a time, for those who like people better than lists.
