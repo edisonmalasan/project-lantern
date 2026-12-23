@@ -258,6 +258,37 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator EveryMenuFitsInAWindowOfAnyShape()
+        {
+            GameSession session = NewSession(changesScenes: true);
+            yield return OpenStartScreen();
+            AssertMenusFit(count: 2);
+            session.Play();
+            yield return InTheGame(session, spirits: 1);
+            AssertMenusFit(count: 3);
+        }
+
+        /// <summary>Each fits the size it was made for, and the whole of that size is always in the window.</summary>
+        private static void AssertMenusFit(int count)
+        {
+            CanvasScaler[] menus = Object.FindObjectsByType<CanvasScaler>(FindObjectsInactive.Include)
+                .Where(scaler => scaler.transform.Find("Column") != null).ToArray();
+            Assert.AreEqual(count, menus.Length);
+            foreach (CanvasScaler menu in menus)
+            {
+                Assert.AreEqual(CanvasScaler.ScreenMatchMode.Expand, menu.screenMatchMode, menu.name);
+                var column = menu.transform.Find("Column").GetComponent<VerticalLayoutGroup>();
+                float height = column.spacing * (column.transform.childCount - 1);
+                foreach (RectTransform part in column.transform)
+                {
+                    height += part.sizeDelta.y;
+                    Assert.LessOrEqual(part.sizeDelta.x, menu.referenceResolution.x, $"{menu.name}: {part.name}");
+                }
+                Assert.LessOrEqual(height, menu.referenceResolution.y, menu.name);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator SettingsOpenFromTheStartScreenAndAnInvitationClosesThem()
         {
             SteamStandIn steam = steamStandIn = new SteamStandIn(myId: 222);

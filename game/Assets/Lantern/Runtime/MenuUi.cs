@@ -26,7 +26,8 @@ namespace Lantern
             var scaler = root.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
-            scaler.matchWidthOrHeight = 1;
+            // A window of another shape shows more around the menu, never less of it.
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             root.GetComponent<Image>().color = background;
 
             var column = new GameObject("Column", typeof(VerticalLayoutGroup));
