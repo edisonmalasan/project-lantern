@@ -2,6 +2,8 @@
 
 Status: approved by the user on 2026-12-22. Changed on 2026-12-23 by the Producer, after the user left the decisions to them. Every change, and what it said before, is in [the decision log](decisions.md).
 
+> **Being rewritten.** On 2026-12-23 the user decided that the game gets all the features of Terraria ([decision 15](decisions.md)). Until the new version is here, these parts of this page no longer hold: a handmade World that is always the same, terrain that cannot be dug, three weapon types, no armour points, no weapon that opens an area, small crafting, and the build order after step 1. Still true: Lantern Spirits, the look, the movement, the Tether, up to four friends with one as the Host, online from the first day, and nothing lost forever.
+
 "Project Lantern" is an internal code name. The public name is still open: Lanternbound and Tetherlight are both [taken on Steam](research/concept-competitors-and-name.md). Terms in capitals are defined in [GLOSSARY.md](../GLOSSARY.md). Market evidence is in [the first research report](research/steam-player-hosted-sandbox.md) and [the competitor check](research/concept-competitors-and-name.md), which rates this concept as mixed.
 
 ## The game in one paragraph

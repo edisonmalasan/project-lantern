@@ -1,6 +1,6 @@
 # The user's proposal: the features of Terraria
 
-Written 2026-12-23 by the Producer. **Status: being evaluated. Nothing in [design.md](../design.md) has changed.** The user has left the choice to the Producer ([decision 14](../decisions.md)), who decides once every role has answered.
+Written 2026-12-23 by the Producer. **Status: decided by the user on 2026-12-23: option D, all of it** ([decision 15](../decisions.md)), plus many kinds of weapons with a rarity system (feature 4.9). The answers in this folder were written before that. They stay useful as the list of dangers to design for.
 
 The user wrote: "adding all the features that Terraria has (but still following silk song character/visual design), like terrain digging, biomes, and more, and I want the team to evaluate how this would work for the game". They asked for "the trade-offs, scope impact, and options" before any approved decision changes.
 
@@ -46,6 +46,7 @@ The user's own list. The numbers are ours, so that everybody means the same thin
 - 4.6 Boss progress: summon items, place and time conditions, own loot
 - 4.7 Hardmode: the world changes for good, with new biomes, ores, enemies and bosses
 - 4.8 Difficulty modes: Journey, Classic, Expert, Master
+- 4.9 Many different kinds of weapons, and a rarity for every weapon and item (added by the user with the decision)
 
 **5. Events, exploring and machines**
 
