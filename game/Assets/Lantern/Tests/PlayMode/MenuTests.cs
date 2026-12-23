@@ -65,6 +65,14 @@ namespace Lantern.Tests
             if (steamStandIn != null)
                 Object.Destroy(steamStandIn.Service.gameObject);
             steamStandIn = null;
+            yield return UnloadScenes();
+            PutBack();
+            unfinished = null;
+        }
+
+        /// <summary>Leaves an empty scene, so that nothing of a menu or of the arena stays for the next test.</summary>
+        private static IEnumerator UnloadScenes()
+        {
             Scene empty = SceneManager.CreateScene($"Empty {emptyScenes++}");
             SceneManager.SetActiveScene(empty);
             for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
@@ -73,9 +81,6 @@ namespace Lantern.Tests
                 if (scene != empty && (scene.name == GameSession.StartScene || scene.name == GameSession.GameScene))
                     yield return SceneManager.UnloadSceneAsync(scene);
             }
-
-            PutBack();
-            unfinished = null;
         }
 
         /// <summary>
@@ -92,9 +97,13 @@ namespace Lantern.Tests
 
             public IEnumerator AfterTest(ITest test)
             {
-                unfinished?.RemoveWhatAFailedTestLeft();
+                if (unfinished == null)
+                    yield break;
+                unfinished.RemoveWhatAFailedTestLeft();
                 unfinished = null;
-                yield break;
+                IEnumerator unloading = UnloadScenes();
+                while (unloading.MoveNext())
+                    yield return unloading.Current;
             }
         }
 

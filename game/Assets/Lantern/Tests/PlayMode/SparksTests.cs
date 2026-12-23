@@ -166,7 +166,9 @@ namespace Lantern.Tests
                     .Single(part => part.name == "Thread").gameObject);
                 yield return null;
                 yield return null;
-                Assert.IsFalse(look.IsShown, "Nothing is made while there is no thread.");
+                Assert.IsFalse(look.IsShown);
+                Assert.IsFalse(Object.FindObjectsByType<Transform>(FindObjectsInactive.Include).Any(part => part.name == "Thread"),
+                    "Nothing is made while there is no thread.");
 
                 line.enabled = true;
                 yield return null;
