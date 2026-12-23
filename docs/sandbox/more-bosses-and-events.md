@@ -254,3 +254,29 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Window Box:** a box of flowers that turns to whoever you point at. Water it, and it gets one more flower, up to five.
 - **Friends will say:** "Who left their lamp on?"
 
+### All About Me · stage 8 · main · 13,000 health · step 8 · cost: middle
+
+**Job:** the boss of the Star Machine.
+
+- **What you see:** the middle of the great brass globe. A small, very bright, very vain clockwork sun, with a face like an old medal. Seven moons go round it on their rings. It is sure that this is about it.
+- **Its one idea: it burns everything it can see, and only the shadow of a moon is safe.** The moons move, so the shadows move, and you move with them. Its light is a danger, so it is orange, with a hard edge to every shadow.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Shine:** always there. In its light you lose a tenth of your health every second | You see the light's edge all the time | Walk in a shadow; change over where two shadows touch |
+| **Look at Me:** it swells, and the light gets through everything but a moon | It draws breath, 2 s | A moon's shadow. This stops hiding |
+| **Temper:** it throws a moon out of its ring, right across | The ring rattles | Leave that shadow in time. The moon comes back |
+
+- **How you win:** the moons are hooks. **Pull one, and it runs faster or slower on its ring.** Get three to stand in one line, and there is an eclipse: the sun goes dark for 8 seconds, feels ignored, and can be hit from everywhere.
+- **Building:** a Block gives shade for 3 seconds, then it melts. Enough for the step from one shadow to the next. **Digging:** the rings are star brass. Dig a gap in one, and its moon stops there. That is a trick for good diggers.
+- **With friends:** each takes one moon. Alone, a moon you have stopped stays for 5 seconds.
+- **How it is woken:** the seventh moon is missing. Put a Brass Moon back (the Mobs of the Star Machine drop them, and they never run out). The door opens with the ring key.
+- **A first win opens:** the star brass can be dug and built with; **The Long Ruler** may come to a World; and the porter at the Locked Library puts his lamp out.
+- *Limelight*, an Accessory: whoever stands in your shadow or behind you takes a fifth less.
+- **Weapons:**
+  - Steel, **Second Fiddle:** a moon on a short chain that goes round you all the time. Hit it at the right moment, and it takes the long way round.
+  - Shot, **Seven Sisters:** seven small moons, one shot each. They come back to you in a wide curve, through everything.
+  - Spark, **Bright Idea:** a small sun that stays where you put it and burns whatever it can see. Not you, and not behind walls: so build it a window.
+  - Flock, **Hangers-On:** small moons go round **whoever you point at**, friend or Mob. A friend they shield, a Mob they hit.
+- **Friends will say:** "Don't look at it. It likes that."
+
