@@ -393,8 +393,8 @@ namespace Lantern
         private float Clearance(Vector2 position, Vector2 direction, float distance)
         {
             Vector2 size = Vector2.Scale(box.size, transform.lossyScale);
-            int count = Physics2D.BoxCast(position, size - Vector2.one * (2f * Skin), 0f, direction, solid,
-                hits, distance + Skin);
+            int count = gameObject.scene.GetPhysicsScene2D().BoxCast(position, size - Vector2.one * (2f * Skin), 0f,
+                direction, distance + Skin, solid, hits);
 
             for (int i = 0; i < count; i++)
                 if (Vector2.Dot(hits[i].normal, direction) < -0.5f)

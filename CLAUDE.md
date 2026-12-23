@@ -121,6 +121,8 @@ The script waits its turn if another agent is using Unity, then prints a short s
 
 Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host and Guest in one process. Call `SimulateBadConnection()` before `Connect()` for 150 ms round trip and 2% loss. A lost reliable message is only delayed (30% longer), and the Host's own player is never delayed.
 
+Each side of the rig has its own physics space, as on two PCs. What a test builds is solid for the Host only: call `rig.AlsoForGuest(thing)` to give the Guest a copy. Game code never asks `Physics2D` directly; it asks `gameObject.scene.GetPhysicsScene2D()`.
+
 Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that connects over the local network.
 
 ### Check without Unity

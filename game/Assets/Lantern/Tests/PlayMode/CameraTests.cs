@@ -192,6 +192,7 @@ namespace Lantern.Tests
         private IEnumerator Play()
         {
             GameObject testRoom = Object.Instantiate(Resources.Load<GameObject>("TestRoom"));
+            rig.AlsoForGuest(testRoom);
             scenery.Add(testRoom);
             room = testRoom.GetComponent<RoomBounds>();
             yield return rig.Connect();

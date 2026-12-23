@@ -695,7 +695,9 @@ namespace Lantern.Tests
 
         private IEnumerator PlayInTestRoom()
         {
-            scenery.Add(Object.Instantiate(Resources.Load<GameObject>("TestRoom")));
+            GameObject room = Object.Instantiate(Resources.Load<GameObject>("TestRoom"));
+            rig.AlsoForGuest(room);
+            scenery.Add(room);
             yield return rig.Connect();
             Take();
             yield return Until(() => host.IsGrounded && guest.IsGrounded, "both Lantern Spirits to land");
@@ -877,6 +879,7 @@ namespace Lantern.Tests
             var block = new GameObject("Block") { layer = LayerMask.NameToLayer("Ground") };
             block.transform.position = new Vector2((left + right) / 2f, (bottom + top) / 2f);
             block.AddComponent<BoxCollider2D>().size = new Vector2(right - left, top - bottom);
+            rig.AlsoForGuest(block);
             Physics2D.SyncTransforms();
             scenery.Add(block);
             return block;

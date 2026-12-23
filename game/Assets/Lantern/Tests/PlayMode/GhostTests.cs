@@ -131,6 +131,7 @@ namespace Lantern.Tests
             // The real game room instead of the endless test floor.
             GameObject.Find("Floor").SetActive(false);
             room = Object.Instantiate(Resources.Load<GameObject>("TestRoom"));
+            rig.AlsoForGuest(room);
             Physics2D.SyncTransforms();
             // A spot with no ledge above it.
             Place(guest, Vector2.zero);

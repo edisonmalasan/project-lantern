@@ -247,6 +247,7 @@ namespace Lantern
 
             Vector2 from = movement.Position;
             int solid = LayerMask.GetMask(SolidLayer);
+            PhysicsScene2D space = gameObject.scene.GetPhysicsScene2D();
             TetherTarget best = null;
             float bestScore = float.MaxValue;
             foreach (TetherTarget candidate in TetherTarget.All)
@@ -260,7 +261,7 @@ namespace Lantern
                 Vector2 to = candidate.Position - from;
                 float distance = to.magnitude;
                 float angle = Vector2.Angle(direction, to);
-                if (distance > settings.reach || angle > widest || Physics2D.Linecast(from, candidate.Position, solid))
+                if (distance > settings.reach || angle > widest || space.Linecast(from, candidate.Position, solid))
                     continue;
                 var friend = candidate as FriendTarget;
                 if (friend != null && friend.Friend.MustWaitHere)

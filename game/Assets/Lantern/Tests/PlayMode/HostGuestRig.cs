@@ -14,6 +14,8 @@ namespace Lantern.Tests
     /// <summary>
     /// A Host and a Guest in this one Unity process, talking over the local connection on a free port.
     /// Use it like this: new rig, optionally SimulateBadConnection, yield Connect, test, yield Shutdown.
+    /// As on two PCs, each side has its own physics space: what a test builds is solid for the Host only, until
+    /// AlsoForGuest gives the Guest the same.
     /// </summary>
     public sealed class HostGuestRig
     {
@@ -23,12 +25,22 @@ namespace Lantern.Tests
         public NetworkManager Guest { get; }
 
         private readonly ushort port = FreeUdpPort();
+        private readonly GuestSpace guestSpace = GuestSpace.Create();
 
         public HostGuestRig()
         {
             Host = CreateNetwork("Host");
             Guest = CreateNetwork("Guest");
         }
+
+        /// <summary>
+        /// Gives the Guest's side a copy of this scenery: only what is solid or catches a fall, without pictures.
+        /// It is switched on and off and removed with the original, but does not move with it.
+        /// </summary>
+        public void AlsoForGuest(GameObject scenery) => guestSpace.Copy(scenery);
+
+        /// <summary>Takes this scenery from the Host's side to the Guest's.</summary>
+        public void OnlyForGuest(GameObject scenery) => guestSpace.Take(scenery);
 
         /// <summary>
         /// Delays and drops what both sides send. Loss is 0 to 1. A lost unreliable message is gone;
@@ -107,6 +119,7 @@ namespace Lantern.Tests
             foreach (LanternSpirit leftover in Object.FindObjectsByType<LanternSpirit>(FindObjectsInactive.Include))
                 Object.Destroy(leftover.gameObject);
             yield return null;
+            yield return guestSpace.Remove();
         }
 
         private static bool Stopped(NetworkManager network) =>
@@ -117,7 +130,7 @@ namespace Lantern.Tests
             var prefab = Resources.Load<NetworkManager>("LanternNetwork");
             Assert.IsNotNull(prefab, "Resources/LanternNetwork.prefab is missing.");
 
-            NetworkManager network = Object.Instantiate(prefab);
+            NetworkManager network = name == "Guest" ? guestSpace.CreateNetwork(prefab) : Object.Instantiate(prefab);
             network.name = name;
 
             Transport transport = network.TransportManager.Transport;
