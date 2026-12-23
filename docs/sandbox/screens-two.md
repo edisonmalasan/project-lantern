@@ -743,16 +743,16 @@ These screens have no World behind them, so they use the whole width. Somebody w
 |---------------------------------------+----------------------------------------|
 |  ( ) none                             |  [ ] High Water                        |
 |  ( ) Both Troubles                    |  [x] Raining Upwards                   |
-|  ( ) Wax Works                        |  [ ] Wet Cellars                       |
-|  (o) Iron Hour                        |   -  Dry City        not with a Wax    |
-|  ( ) Birthday City                    |                      Works World       |
+|  ( ) Wax Works                        |  [x] Wet Cellars                       |
+|  (o) Iron Hour                        |   -  Dry City        not with          |
+|  ( ) Birthday City                    |                      Wet Cellars       |
 |  ( ) Hungry Dark                      |  [ ] Bare Streets                      |
 |  ( ) Harmless Walk                    |  [ ] Springy                           |
 |  ( ) Upside Clock                     |                                        |
 |  ( ) One Roof                         |  32 more are written on plaques,       |
 |   -  Midnight Sharp   finish first    |  in some World or other.               |
 |---------------------------------------+----------------------------------------|
-|  IRON HOUR + 1    Everything hits harder. You jump higher and fall slower.     |
+|  IRON HOUR + 2    All hits are harder. You fall slower. Cellars hold water.    |
 |  [ Use this mix ]        [ By chance ]        [ None ]            [ Back ]     |
 +--------------------------------------------------------------------------------+
 ```
@@ -794,7 +794,7 @@ These screens have no World behind them, so they use the whole width. Somebody w
 |  Scrap: always.  Felt: 2 in 3                                |
 |  Felt Soles: 1 in 50.  With your Luck today: 1 in 43         |
 |  You know its trade: a tenth more damage                     |
-|  Its sign: you may take 4 more       [Take one]              |
+|  Its sign: you may take 1            [Take one]              |
 +--------------------------------------------------------------+
 ```
 
@@ -814,3 +814,143 @@ These screens have no World behind them, so they use the whole width. Somebody w
 - **What is missing is a "?" in its true outline**, never a gap, and its card has half a sentence of help. "Only what is missing here" shows what this Biome still has for you.
 - **The sign drawer** (step 4): for every 50 more beaten after the first 100 you may take one sign, whenever you want. Nothing lies in the bag until you ask. "Take" with a full bag says so and takes nothing.
 - One in 50 at Luck 15 is 1 in 43: the page works it out, and a player who has Luck switched off sees only the first number.
+
+## 6. Together
+
+### Watching a friend (step 5a; for One Wick 8a)
+
+**Nobody who fell normally ever has to watch:** you are back in 3 seconds, or you are a Ghost and can help. Watching is for three people:
+
+| Who | How they come to it |
+|---|---|
+| A character with One Wick whose story has ended | After the memorial lamp: *"Moss's story ends here, 14 days. [Watch the others] [New character] [Leave]"* |
+| Somebody who only wants to look | "Come and look" instead of "Play", when joining |
+| Somebody whose part of a game is over (golf, a little game, a fight of Teams) | By itself, and it ends by itself |
+
+```
++--------------------------------------------------------------------------------+
+| [Reed: lamp, 5 flames   ]        (the boss's or Event's bar)     .-----------. |
+| [Tallow                 ]                                        | small map | |
+|                                                                  '-----------' |
+|                                                                                |
+|                         (the World, as Reed sees it)                           |
+|                                                                                |
+| Reed: are you still there?                                                     |
+|                                                                                |
+|                          WATCHING REED     1 of 2                              |
+|           [A] [D] another friend    [E] Play again    [Esc] Leave              |
++--------------------------------------------------------------------------------+
+```
+
+- **You see what your friend sees:** their place, their darkness, nothing more. No bag, no aim, no map of yours beyond theirs.
+- **You can** go from friend to friend, look around a little (half a screen; it comes back when you let go), ping, use the four words and gestures, type, open the map. A watcher's ping has an eye beside the lamp. The Host can switch watchers' pings off.
+- **You cannot** touch anything, and you count for nothing: no boss gets more health because of you.
+- Friends see a small eye with a number under their row, so nobody is watched without knowing.
+- If your friend travels or falls, the picture fades and follows. If they leave, it goes to the next.
+
+### Teams outside the ring (step 5a)
+
+**Decided long ago and not changed: nobody can be hurt by a friend without saying yes first.** So this is a yes from everybody, seen by everybody, and it can be taken back.
+
+```
++--------------------------------------------------------------+
+|  TOGETHER               Host: Wick            3 of 4 here    |
+|--------------------------------------------------------------|
+|              Team              Fight other Teams?            |
+|  Wick        [Key     ]        yes                           |
+|  Reed        [Key     ]        yes                           |
+|  Tallow      [Umbrella]        not yet                       |
+|  (free)                                          [Invite]    |
+|--------------------------------------------------------------|
+|  Your Team   < Key >                                         |
+|  Fight other Teams outside the ring?   [ Hold for yes ]      |
+|                                                              |
+|  Falls are ordinary falls. Nobody takes anything from you.   |
+|  Bases, beds and boss fights stay peaceful.                  |
++--------------------------------------------------------------+
+```
+
+It is the page "Together" in the pause menu.
+
+- **Four Teams with four things: Key, Umbrella, Boot, Teacup.** White pictures, never colours, because the colour is already the person. The picture stands beside the name, on the arrow, on the map, and small on the back of the coat.
+- Everybody starts in the same Team, so nothing changes for people who never open this page.
+- **It begins** when all in two Teams have said yes: *"In 10 seconds Key and Umbrella may fight."* **It ends** at once for everybody when one says no, but not within 5 seconds of a hit.
+- Your Team's arrows, lamps and pins are seen by your Team only, while it runs. Otherwise by all, as always.
+- The rules of a duel hold (who was hit has the last word, 5 to 25 for a hit, nothing is lost).
+- The setting must be on in that World (section 5). *Far Homes* gives each Team its own lamp.
+- *For the Game Director:* this goes further than "inside a game that both joined". I kept it to a yes from everybody. Is that enough?
+
+### Finding a game: friends and servers (friends step 4, servers open)
+
+"Join" on the start screen. Three tabs. **No tab, no message and no waiting screen ever shows an IP address**, not yours and not theirs.
+
+```
++--------------------------------------------------------------------------------+
+|  JOIN       [ FRIENDS ]     Servers     Same network           as: Moss (lamp) |
+|--------------------------------------------------------------------------------|
+|  > Reed        Crooked Chimney      Normal      2 of 4     good     [Join]     |
+|    Tallow      Salt Row             Hard        4 of 4     --       full       |
+|    Ember       Free Build World     Free Build  1 of 4     good     [Join]     |
+|    Glim        (playing alone, not open)                            [Ask]      |
+|--------------------------------------------------------------------------------|
+|  CROOKED CHIMNEY    Medium, 31 hours, the Hush. Beaten: Old Hush, Neverback    |
+|  With: Reed, Wick.   Your character may join. Nobody there has your colour.    |
+|  [ Join ]    [ Come and look ]                                    [ Back ]     |
++--------------------------------------------------------------------------------+
+```
+
+- **What stops you is said before you press:** full, another version, One Wick needs the Host's yes, a Free Build World needs a Free Build character ("Make a copy of Moss?").
+- **The connection in words and bars:** good, slow, poor. Never only a number.
+- "Ask" sends one quiet question. No answer is no answer.
+- **The Host decides who sees their game**, in "Together": *Friends may join* (standard) · *Friends may ask* · *Only whom I invite* · *Nobody*. The World's name can be hidden: then only "Reed is playing".
+
+```
+|  JOIN         Friends     [ SERVERS ]     Same network         as: Moss (lamp) |
+|--------------------------------------------------------------------------------|
+|  > * The Old Lamp Room      kept by Reed       Normal   1 of 4  good  [Join]   |
+|      Tuesday World          kept by Tallow     Hard     asleep        [Wake]   |
+|  [ Add a server ]   its word: [ lamp - otter - kettle ]                        |
+```
+
+- **Servers are only those you know:** where you have been, where you were invited, or whose three words you typed. A star keeps one at the top.
+- **Three words instead of an address.** They can be said aloud, and the owner can change them at any time. The words are shown as dots with an eye to open them, for people who stream.
+- **There is no list of strangers' servers.** The design says "invited friends". Whether that ever changes is a question for the user, because it is public.
+
+"Same network" lists games in your house by name. The typed address of today stays there, for tests and people without Steam, **shown as dots**, with an eye to open it. *For the Lead Programmer:* today the start screen shows the last typed address in plain letters again (`StartScreen.cs:33`).
+
+"Hide what others could misuse" in the settings hides words, codes, names of Worlds and typed text at once, for streaming.
+
+### What a server of its own needs on the screen (open)
+
+A World that runs without its Host's game has nobody sitting in front of it. So the screens must say who decides.
+
+| Where | What |
+|---|---|
+| **For everybody who plays** | "Together" says *Server: The Old Lamp Room, kept by Reed* where the Host's name stood. When all have left: "asleep". Before a stop: *"The server rests in 60 seconds. Everything is saved."* A small floppy-free sign for "saved": a lamp in a drawer |
+| **For the keeper, in the game** | A page "Server" beside "Together": who is here, who may join, who may help. World settings, difficulty. [Save now] [Restart] [Put to sleep]. Copies of the World with day and size, and [Go back to this one] with 2 seconds of holding |
+| **For helpers** | The same page with only what the keeper ticked: restart, let in, send away |
+| **On the server's own machine** | One plain window of text: name, the three words, players, last save, memory. No picture of the game. Its log writes names, never addresses, unless the keeper asks for them there |
+| **Host's questions** | One Wick's yes, the Turning Point, Seasons, Free Build's switches: the keeper answers; if the keeper is not there, the helper who has been there longest; if nobody, the World setting |
+
+**Sending somebody away** (every Host, from step 4): choose the name, "Send away" or "Send away and do not let in again". It names people, never addresses.
+
+### To decide before any of this is drawn
+
+**For the Lead Programmer.** My suggestion is what I drew.
+
+| # | Question | Steam or server? | I drew |
+|---|---|---|---|
+| 1 | Do watchers take one of the four places? | Both: size of the lobby | Yes. A fifth and sixth place only if #26 shows room |
+| 2 | Can the Host send a watcher the ground around **another** player? | Host's work | Yes, as if they stood there |
+| 3 | What may friends read before they join: World's name, places, mode, version, connection? | Steam's lobby data | All of it, unless the Host hides the name |
+| 4 | Can "good, slow, poor" be known before joining? | Steam | If not, that column goes |
+| 5 | "Ask" and "Friends may ask" | Steam invitations or our own message | If hard, leave it out: they can write to each other in Steam |
+| 6 | Does play through Steam keep both sides' IP addresses from each other? I believe its relay does, but I have not checked | Steam | The screen never shows one. Whether the other PC could find it out is yours |
+| 7 | Will there be a server program at all, and in which step? | Server | Its screens wait. Nothing above depends on it |
+| 8 | Three words that lead to a server: who keeps that list? | Needs Steam's or somebody's service | If nobody, servers are found only through a friend who is there |
+| 9 | Who is "the Host" where nobody sits? | Server | The keeper, then a helper |
+| 10 | Is a server's machine run by a player at home? Then its address is a private one | Server | The log hides it |
+| 11 | Windows only, or also playing from other machines on the same network | Both, and decision 34 | Windows |
+| 12 | How are people kept out for good? | Steam's identity | By Steam account, shown by name |
+
+**For the Producer or the user:** a public list of servers (12 above is not enough for strangers); whether a rented server is ever offered (money).
