@@ -6,7 +6,7 @@ namespace Lantern
 {
     /// <summary>
     /// Everything drawn over the fight on this PC: every player's health and Light in the top left corner, this
-    /// player's own first and largest, and the boss bar. It is added to the owning player's own Lantern Spirit.
+    /// player's own first and largest, the boss bar and one line of help. It is added to the owning player's own Lantern Spirit.
     /// It only reads the game and changes nothing in it. The parts are in Runtime/Hud.
     /// </summary>
     public sealed class CombatHud : MonoBehaviour
@@ -18,6 +18,10 @@ namespace Lantern
         private FightFacts facts;
         private Canvas layer;
         private BossBar bossBar;
+        private PromptChooser chooser;
+        private PromptLine promptLine;
+        private readonly LastDevice device = new();
+        private LanternMovement movement;
 
         /// <summary>Hidden while the pause menu is open.</summary>
         public bool IsShown => !PauseMenu.IsCovering;
@@ -29,6 +33,9 @@ namespace Lantern
         internal IEnumerable<PlayerDisplay> Displays => displays.Where(display => display.IsShown);
 
         internal BossBar BossBar => bossBar;
+        internal PromptLine PromptLine => promptLine;
+        internal PromptChooser Prompts => chooser;
+        internal LastDevice Device => device;
 
         /// <summary>What the displays say, one line for each player. For tests: it makes garbage.</summary>
         public string[] Lines()
@@ -41,7 +48,10 @@ namespace Lantern
 
         private void Awake()
         {
-            facts = new FightFacts(GetComponent<LanternVitals>());
+            var own = GetComponent<LanternVitals>();
+            facts = new FightFacts(own);
+            chooser = new PromptChooser(own);
+            movement = GetComponent<LanternMovement>();
             Build();
         }
 
@@ -50,10 +60,13 @@ namespace Lantern
             layer = HudParts.Layer("Fight display");
             displays.Clear();
             bossBar = new BossBar(layer.transform);
+            promptLine = new PromptLine(layer.transform);
         }
 
         private void OnEnable()
         {
+            movement.InputRead += chooser.OnInput;
+            device.Listen();
             if (layer != null)
                 layer.gameObject.SetActive(true);
         }
@@ -61,6 +74,8 @@ namespace Lantern
         // A Lantern Spirit that leaves may be kept, switched off, for reuse. The layer may be gone already.
         private void OnDisable()
         {
+            movement.InputRead -= chooser.OnInput;
+            device.Stop();
             if (layer != null)
                 layer.gameObject.SetActive(false);
         }
@@ -88,6 +103,8 @@ namespace Lantern
             for (int i = 0; i < displays.Count; i++)
                 displays[i].Show(i < facts.Players.Count ? facts.Players[i] : null);
             bossBar.Show(facts.Bell);
+            chooser.Choose(facts);
+            promptLine.Show(chooser.Current, device.Kind);
         }
 
         /// <summary>For tests: look for the players and the boss at the next Refresh.</summary>
