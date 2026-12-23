@@ -130,7 +130,6 @@ Keep from `TetherSettings`: `reach` 6, `breakStretch` 1.5, `minLength` 1.5, `max
 | `pullAimHeight` | 0.5 | Aim this far above the holder, to clear the ledge |
 | `reattachDelay` | 0.5 | Free time after any ending |
 | `friendPointDegrees` | 10 | Pointing this close to a friend chooses them over a hook |
-| `attachSoundVolume` | 0.5 | Loudness of the friend's chime |
 | `lightPassAmount` | 3 | Most Light moved by one press of heal |
 | `lightPassSeconds` | 0.8 | How long heal is held before it moves |
 | `lightPassColor` | gold | The thread's colour meanwhile |
