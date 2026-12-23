@@ -53,7 +53,7 @@ Details: [The World](sandbox/world.md). What the player sees and presses: [scree
 | Layers and Biomes (1.4, 1.7) | Five Layers, from the High Spray to the Low Fires. 13 Biomes and 15 small ones that give every kind of place on the user's list our own form |
 | Digging and placing (1.2, 1.3) | Dig, chop and place Blocks and back walls; shape slopes, half-blocks and platforms |
 | Light (1.5) | Your own circle grows with your Light. Lamps, ores and Biomes glow in colour. Darkness never hides a danger |
-| Liquids (1.6) | Water, molten brass and wax flow and mix; still water hangs where it is. Drowning, buckets and pumps: [liquids](sandbox/liquids.md) |
+| Liquids (1.6) | Water, molten brass and wax flow and mix; undo water hangs where it is. Drowning, buckets and pumps: [liquids](sandbox/liquids.md) |
 | Spreading places (1.8) | A World starts with one evil: the Hush stops things, or the Crumble lets them give way. At the Turning Point the Hurry joins and drives things mad. They spread only while somebody plays, never into a Base. Lit lamps and tuning bells clean them |
 | Time, weather, dangers (1.9) | The clock's hand creeps to midnight and is dragged back: that is our day and night, the Bright and the Dim. A moon dial turns through four faces. Rain, storms, wind, falling clock pieces, and traps that warn |
 | The World changes (4.7) | Each main boss [changes something](sandbox/events-and-places.md) for everyone. The Turning Point is beating Long Patience: the water drops, old depths open, the Hurry wakes, and harder Mobs, ores and bosses arrive |

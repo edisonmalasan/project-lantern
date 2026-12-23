@@ -1,6 +1,6 @@
 # Weapons, rarity, armour and drops
 
-Written 2026-12-23 by the Game Designer for ticket #19 (map #17), after [decision 15](../decisions.md). Paper only: nothing here is built or played. All names are working names until the Writer has checked them. Places, weather and times of day follow [the World sheet](world.md) (#20). Numbers marked "calculated" come from a small script; the rest are first guesses to tune by playing.
+Written 2026-12-23 by the Game Designer for ticket #19 (map #17), after [decision 15](../decisions.md). Paper only: nothing here is built or played. Names are the Writer's, from [words and story](words-and-story.md). Places, weather and times of day follow [the World sheet](world.md) (#20). Numbers marked "calculated" come from a small script; the rest are first guesses to tune by playing.
 
 **The short version**
 
@@ -16,17 +16,17 @@ You are not locked in. Your class is simply what you hold and wear. Armour sets 
 
 | Class | What it is | Why it is fun from the first minute | Its Tether move, on every weapon of the class |
 |---|---|---|---|
-| **Forge** | Blades and heavy things, up close | The fastest feedback: every hit pushes, and a down-hit bounces you | Attack while swinging and the weapon goes **all the way round you**. The faster you swing, the harder it hits |
-| **Flight** | Things you shoot or throw | You fight from the air: run, jump, turn and shoot back | A shot fired while swinging **takes your speed with it** |
-| **Flame** | Light and clockwork magic | A small cast is free. A big cast costs Light, the same Light that heals you: a real choice each time | Light **runs along your thread** and hits whatever is at the other end |
+| **Steel** | Blades and heavy things, up close | The fastest feedback: every hit pushes, and a down-hit bounces you | Attack while swinging and the weapon goes **all the way round you**. The faster you swing, the harder it hits |
+| **Shot** | Things you shoot or throw | You fight from the air: run, jump, turn and shoot back | A shot fired while swinging **takes your speed with it** |
+| **Spark** | Light and clockwork magic | A small cast is free. A Big Spark costs Light, the same Light that heals you: a real choice each time | Light **runs along your thread** and hits whatever is at the other end |
 | **Flock** | Helpers you wind up, who fight for you | You are never alone, and your helpers have character | Tap the thread on a helper and it **flies to you**, hitting everything on the way |
 
 **Rules for all four**
 
-- **Controls stay as they are.** Attack, hold attack, aim, Tether. One trick for each weapon, no extra buttons. A big cast is Heal held with attack, because Heal is the button that spends Light: to be tried, since a hurried healer might cast instead. All buttons are in [screens and controls](screens-and-controls.md).
-- **Flight never runs out.** Plain shots are free. Crafted *loads* add an effect and are used up (section 10).
-- **Flame does not get a second bar.** Free casts earn Light when they hit, as the blade does now. A friend can pass you Light for one more big cast. That already works in our game.
-- **Flock:** a helper needs a *key*. You start with one, and find or wear more, up to four. You also hold a light baton that hits and points.
+- **Controls stay as they are.** Attack, hold attack, aim, Tether. One trick for each weapon, no extra buttons. A Big Spark is Heal held with attack, because Heal is the button that spends Light: to be tried, since a hurried healer might cast instead. All buttons are in [screens and controls](screens-and-controls.md).
+- **Shot never runs out.** Plain shots are free. Crafted *special shots* add an effect and are used up (section 10).
+- **Spark does not get a second bar.** Free casts earn Light when they hit, as the blade does now. A friend can pass you Light for one more Big Spark. That already works in our game.
+- **Flock:** a helper needs a *helper key*. You start with one, and find or wear more, up to four. You also hold a light baton that hits and points.
 - **No hurting friends**, outside the duels both agreed to.
 
 ### What keeps a fight readable
@@ -44,33 +44,33 @@ Four players with helpers could hide every warning. So:
 
 **Stage** is where you find it (section 5). **Rarity** is explained in section 3.
 
-| Rarity | Forge | Flight | Flame | Flock | All |
+| Rarity | Steel | Shot | Spark | Flock | All |
 |---|---|---|---|---|---|
-| Still | 1 | 1 | 1 | 1 | 4 |
+| Quiet | 1 | 1 | 1 | 1 | 4 |
 | Ticking | 2 | 2 | 2 | 2 | 8 |
 | Chiming | 2 | 3 | 2 | 3 | 10 |
 | Striking | 3 | 2 | 3 | 2 | 10 |
 | Midnight | 1 | 1 | 1 | 1 | 4 |
-| Thirteenth | 1 | 1 | 1 | 1 | 4 |
+| Past Midnight | 1 | 1 | 1 | 1 | 4 |
 
-### Forge
+### Steel
 
-**1. Stray Hand** · Still · stage 1 · made from Scrap
+**1. Stray Hand** · Quiet · stage 1 · made from Scrap
 - **See and feel:** a broad bronze clock hand, as long as you are. It clicks when it lands.
 - **Trick:** swing on an even beat, and every third swing jumps forward one tick, with you behind it.
 - **Thread or friend:** cuts a full circle while you swing.
 - **Show a friend because** once you hear the beat, you cannot stop fighting to it.
 
-**2. Lamppost** · Ticking · stage 2 · dug out of the ground, whole
+**2. Street Lamp** · Ticking · stage 2 · dug out of the ground, whole
 - **See and feel:** a bent street lamp, still lit, twice your height. You drag it and it scrapes sparks. When it lands, dust jumps.
 - **Trick:** hold attack to plant it. Now it is a real light, **and a hook**. Pull it out again with one huge upward swing.
 - **Thread or friend:** when a friend swings from it, the lamp turns with them and its arm knocks down everything around.
-- **Show a friend because** you hit a monster with a street lamp and then swung from it.
+- **Show a friend because** you hit a Mob with a street lamp and then swung from it.
 
 **3. Doorknocker** · Ticking · stage 2 · Old Hush
 - **See and feel:** a heavy brass knocker worn on the fist. Short, quick, loud: *knock, knock*.
-- **Trick:** the third knock opens the enemy. A little door swings open in its side, and for 3 seconds everybody's hits do more.
-- **Thread or friend:** pull a friend into the enemy. Their arrival counts as the third knock.
+- **Trick:** the third knock opens the target. A little door swings open in its side, and for 3 seconds everybody's hits do more.
+- **Thread or friend:** pull a friend into the target. Their arrival counts as the third knock.
 - **Show a friend because** you knock twice and they are the third.
 
 **4. Runaway Gear** · Striking · stage 3 · Neverback
@@ -85,7 +85,7 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** hang on a hook and you are the pendulum: each pass that hits goes higher.
 - **Show a friend because** three perfect swings clear the whole room.
 
-**6. Undertow** · Chiming · stage 5 · fished up in the Cisterns
+**6. Big Slosh** · Chiming · stage 5 · fished up in the Cisterns
 - **See and feel:** a wide blade of thick green tank glass with sea water moving inside it. It swings with a slosh.
 - **Trick:** it pulls. Everything it hits is drawn towards you, and a down-hit leaves a low wave you can ride.
 - **Thread or friend:** a tethered friend is carried along behind you on the same wave.
@@ -95,47 +95,47 @@ Four players with helpers could hide every warning. So:
 - **See and feel:** the brass and glass door of an old hotel, carried like a shield. It spins with a soft whump.
 - **Trick:** attack turns it. Small thrown things that enter on one side leave on the other, back at the thrower. Boss warnings still go through: dodge those.
 - **Thread or friend:** a friend who runs in on one side is shot out on the other.
-- **Show a friend because** you throw them at the enemy through a door.
+- **Show a friend because** you throw them at a Mob through a door.
 
-**8. Storm Vane** · Striking · stage 6 · only during a Gale: dropped by the Gale Coat, or made from its cloth
+**8. Storm Rooster** · Striking · stage 6 · only during a Gale: dropped by the Gale Coat, or made from its cloth
 - **See and feel:** a spear made from a rooster weather vane. It turns in your hand to face the wind.
 - **Trick:** throw it and it stays where it lands. Two seconds later, pale lightning finds it.
 - **Thread or friend:** it is a hook while it stands there, so you can swing from it, if you let go in time. Two vanes, and the bolt jumps between them.
 - **Show a friend because** they will hang on one second too long.
 
-**9. Second Thoughts** · Midnight · stage 7 · very rare drop
+**9. One Second Late** · Midnight · stage 7 · very rare drop
 - **See and feel:** a dark blade with a pale outline that never quite lines up with it.
 - **Trick:** one second later, a pale outline of you makes the same swing again, **in the place where you were**. You fight beside your own past.
 - **Thread or friend:** swing round a hook and the outline follows the same arc. A friend who hits at the same moment as your outline makes both count more.
-- **Show a friend because** you jump away and the enemy is still being beaten up by you.
+- **Show a friend because** you jump away and the Mob is still being beaten up by you.
 
-**10. The Last Minute** · Thirteenth · stage 8 · The Keeper
+**10. Twelve at Once** · Past Midnight · stage 8 · The Keeper
 - **See and feel:** the minute hand of the Great Clock. It makes no sound at all when it hits.
 - **Trick:** hits do nothing yet. Each leaves a mark, up to twelve. Hold attack: a clock hand of light sweeps once round the screen, and every hit lands as the hand passes it.
-- **Thread or friend:** friends' hits leave marks too. Swinging round the enemy sets them fastest.
+- **Thread or friend:** friends' hits leave marks too. Swinging round the target sets them fastest.
 - **Show a friend because** everything is quiet, and then it is midnight.
 
-### Flight
+### Shot
 
-**11. Springbow** · Still · stage 1 · made from Scrap and a bed spring
+**11. Springbow** · Quiet · stage 1 · made from Scrap and a bed spring
 - **See and feel:** a crossbow with a mattress spring. *Click, click, click, boing.*
 - **Trick:** hold to wind it. Three clicks, three strengths, and you hear which one you have.
 - **Thread or friend:** a shot fired from a swing flies much further.
 - **Show a friend because** of the sound, honestly.
 
-**12. Ninth Skip** · Ticking · stage 1 · flat stones from any shore
+**12. Nine Skips** · Ticking · stage 1 · flat stones from any shore
 - **See and feel:** a smooth stone thrown low. It skips over ground and water with a rising note.
 - **Trick:** each skip hits harder, up to nine. A small number counts them.
 - **Thread or friend:** any friend can hit the stone in the air with any weapon and send it back faster. The count goes on.
-- **Show a friend because** you have invented tennis with a monster in the middle.
+- **Show a friend because** you have invented tennis with a Mob in the middle.
 
-**13. Washday** · Ticking · stage 2 · sold by a Resident
+**13. Washing Line** · Ticking · stage 2 · sold by a Resident
 - **See and feel:** two pegs and a laundry line, shot to left and right. The line twangs tight, with a few socks on it.
 - **Trick:** whatever runs into the line falls over. You can walk along it, and it bounces.
 - **Thread or friend:** hit the line and everyone standing on it is thrown up.
-- **Show a friend because** six monsters tripped over your laundry.
+- **Show a friend because** six Mobs tripped over your laundry.
 
-**14. Marble Run** · Chiming · stage 3 · chest in the Undercroft
+**14. Marble Run** · Chiming · stage 3 · chest in the Deep Halls
 - **See and feel:** one big glass marble with a swirl inside. It rolls, clicks and gathers speed.
 - **Trick:** it follows the ground and hits harder the further down it has rolled. **The tunnels you dig are the barrel of your gun.**
 - **Thread or friend:** hold your thread on it and swing it round, then let go. A friend at the bottom can bat it back up.
@@ -147,16 +147,16 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** friends' shots find the address too.
 - **Show a friend because** you walk away, throw over your shoulder, and hit.
 
-**16. Festival Mortar** · Chiming · stage 4 · the lantern festival event
+**16. Waiting Fireworks** · Chiming · stage 4 · the lantern festival event
 - **See and feel:** a fat paper tube on your shoulder. White, green and blue fireworks, with a thud in your chest.
 - **Trick:** shells stop in the air and **wait**. Attack without aiming and all of them go off together.
 - **Thread or friend:** the burst throws you and your friends high without hurting you.
 - **Show a friend because** you hung eight of them in the sky and gave your friend the countdown.
 
-**17. Pump Main** · Striking · stage 5 · Long Patience
+**17. Thirsty Hose** · Striking · stage 5 · Long Patience
 - **See and feel:** a brass fire hose with a will of its own. It bucks, and it pushes you backwards.
-- **Trick:** it shoots **whatever you stand in**. Water pushes, wax makes things stick, still water slows them to a crawl, and molten brass burns, if you dare to stand in it ([liquids](liquids.md)). On dry ground it shoots air. It never places liquid in the World.
-- **Thread or friend:** hang on a hook over a pool and drink from it with your thread. A friend's frost load turns your water to ice.
+- **Trick:** it shoots **whatever you stand in**. Water pushes, wax makes things stick, undo water slows them to a crawl, and molten brass burns, if you dare to stand in it ([liquids](liquids.md)). On dry ground it shoots air. It never places liquid in the World.
+- **Thread or friend:** hang on a hook over a pool and drink from it with your thread. A friend's Frost shot turns your water to ice.
 - **Show a friend because** you stood in a vat of wax and the whole crowd stuck to the wall.
 
 **18. Longest Bow** · Striking · stage 6 · Brass Contrary
@@ -171,17 +171,17 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** lend a friend one half, and every shot flies between the two of you. Alone, hang the other half on a hook.
 - **Show a friend because** one half has their name on it.
 
-**20. The Borrowed Moon** · Thirteenth · stage 8 · the rarest night, after the ending
+**20. The Borrowed Moon** · Past Midnight · stage 8 · the rarest night, after the ending
 - **See and feel:** a cold white moon the size of your head, much too heavy. You throw it with both arms. The night goes quiet.
-- **Trick:** it leaves the screen on one side and comes back on the other, bigger, three times. It has a tide: small enemies, drops and water lean towards it.
+- **Trick:** it leaves the screen on one side and comes back on the other, bigger, three times. It has a tide: small Mobs, drops and water lean towards it.
 - **Thread or friend:** everybody's shots bend round it and speed up. Yes, you can swing from the moon.
 - **Show a friend because** you swung from the moon.
 
-### Flame
+### Spark
 
-**21. Pocket Candle** · Still · stage 1 · made from lampcaps and wax
+**21. Pocket Candle** · Quiet · stage 1 · made from lampcaps and wax
 - **See and feel:** a stub of candle on a brass plate. Little flames in your own colour hop from it with a soft puff.
-- **Trick:** hold attack and the flame **sticks** to a wall and stays as a light. Hit it later and it jumps on to the nearest enemy.
+- **Trick:** hold attack and the flame **sticks** to a wall and stays as a light. Hit it later and it jumps on to the nearest target.
 - **Thread or friend:** a flame runs along your thread.
 - **Show a friend because** you light the cave first, and then the cave fights for you.
 
@@ -191,9 +191,9 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** along a thread, the note arrives at full strength at the other end.
 - **Show a friend because** you hit something that did not know you were there.
 
-**23. Porch Light** · Ticking · stage 2 · drops in the Guttering, the dark hours
+**23. Porch Light** · Ticking · stage 2 · drops in the Dim, the dark hours
 - **See and feel:** a small shaded lamp you hang anywhere. Pale paper moths come out of the dark, one after another.
-- **Trick:** the longer it burns, the more moths. Click it off, and all of them rush to the next light: the enemy you hit last.
+- **Trick:** the longer it burns, the more moths. Click it off, and all of them rush to the next light: the one you hit last.
 - **Thread or friend:** let a friend be the next light. The moths circle them and stop small thrown things.
 - **Show a friend because** they are suddenly wearing twenty moths.
 
@@ -204,7 +204,7 @@ Four players with helpers could hide every warning. So:
 - **Show a friend because** everybody has always wanted to drop a chandelier.
 
 **25. Shadow Show** · Striking · stage 4 · chest in the Sunk Ballroom
-- **See and feel:** a magic lantern. It throws a shadow beast on the wall behind the enemy, and the shadow bites.
+- **See and feel:** a magic lantern. It throws a shadow beast on the wall behind the target, and the shadow bites.
 - **Trick:** the further the wall, the bigger the beast. In a tunnel it is a dog. In a great hall it is a whale.
 - **Thread or friend:** a friend steps into the beam, and a **giant shadow of them** copies each of their swings.
 - **Show a friend because** they are four units tall and they know it.
@@ -217,7 +217,7 @@ Four players with helpers could hide every warning. So:
 
 **27. Weather Jar** · Striking · stage 5 · crafted from tank glass
 - **See and feel:** a big jar with a lid. Inside, very small, is a storm.
-- **Trick:** open it in any weather and you **catch that weather**. Open it later and it is here: spray slows, a gale throws, soot hides you. Catch a falling hour, and a piece of clock drops from the sky where you point.
+- **Trick:** open it in any weather and you **catch that weather**. Open it later and it is here: spray slows, a gale throws, soot hides you. Catch a Falling Hour, and a piece of clock drops from the sky where you point.
 - **Thread or friend:** a gale from the jar lifts a friend and turns their swing into a flight.
 - **Show a friend because** you carried a gale home from the other end of the World.
 
@@ -227,53 +227,53 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** a friend passing you Light keeps it turning. Or they carry you.
 - **Show a friend because** you are a lighthouse and they are the engine.
 
-**29. Wind Back** · Midnight · stage 7 · locked chest in the Heartworks
+**29. Backwards Key** · Midnight · stage 7 · locked chest in the Heartworks
 - **See and feel:** a large silver-grey key. Turn it in the air and everything ticks backwards.
-- **Trick:** an enemy walks **backwards along the way it came** for 3 seconds, through whatever you put there and into its own friends.
-- **Thread or friend:** turned on a friend, it returns them to where they stood 3 seconds ago, with the health they had. It costs 6 Light and does not raise a Ghost.
+- **Trick:** a Mob walks **backwards along the way it came** for 3 seconds, through whatever you put there and into its own friends.
+- **Thread or friend:** turned on a friend, it returns them to where they stood 3 seconds ago, with the health they had. It costs 6 Light and does not revive a Ghost.
 - **Show a friend because** they fell in, and then they had not.
 
-**30. Five Minutes of Morning** · Thirteenth · stage 8 · made from a piece of all seven main bosses
+**30. Five Minutes of Morning** · Past Midnight · stage 8 · made from a piece of all seven main bosses
 - **See and feel:** a small brass sun on a stick. You lift it, the sky turns pale, and birds start.
-- **Trick:** for 12 seconds it is **morning**. Light crosses the whole screen, enemies of the night slow down, and each throws a long shadow that you can hit too.
+- **Trick:** for 12 seconds it is **morning**. Light crosses the whole screen, Mobs of the Dim slow down, and each throws a long shadow that you can hit too.
 - **Thread or friend:** everybody's Light fills up while it lasts. It costs all of yours.
 - **Show a friend because** nobody in this World has seen the sun come up before.
 
 ### Flock
 
-**31. Walking Kettle** · Still · stage 1 · made from Scrap
+**31. Walking Kettle** · Quiet · stage 1 · made from Scrap
 - **See and feel:** a small dented kettle on two legs. It runs at things and headbutts them, tink, tink.
 - **Trick:** after five hits it boils and whistles. **Kick it** and it flies off in a cloud of steam.
 - **Thread or friend:** a friend can kick it back.
 - **Show a friend because** it is a kettle with legs and it is trying so hard.
 
-**32. Rude Box** · Ticking · stage 2 · chest in a Lamplighter's Room
+**32. Grumpy Box** · Ticking · stage 2 · chest in a Lamplighter's Room
 - **See and feel:** a painted box you put down. When something comes near, a tune winds up, faster and faster, and out comes a fist on a spring.
 - **Trick:** it does not care who stands on it. Stand on the lid and it throws **you** up, 8 units.
-- **Thread or friend:** pull an enemy or a friend onto the lid.
+- **Thread or friend:** pull a Mob or a friend onto the lid.
 - **Show a friend because** you ask them to stand just there.
 
-**33. Button Mice** · Ticking · stage 2 · drops in the Guttering, the dark hours
+**33. Button Mice** · Ticking · stage 2 · drops in the Dim, the dark hours
 - **See and feel:** three clockwork mice with buttons for wheels. They squeak, nibble and hurry.
-- **Trick:** they steal. Eight bites and they unscrew one extra material from the enemy. They also fetch what lies on the ground.
+- **Trick:** they steal. Eight bites and they unscrew one extra material from the Mob. They also fetch what lies on the ground.
 - **Thread or friend:** they run along your thread to a friend and bring what you send: a potion, blocks, anything.
 - **Show a friend because** the mice just delivered your lunch.
 
-**34. Stacked Choir** · Chiming · stage 3 · crafted
+**34. Singing Tower** · Chiming · stage 3 · crafted
 - **See and feel:** little singing lamp figures who stand on each other's shoulders, wobbling. Each has one note.
-- **Trick:** each key you give adds one on top. The taller the tower, the further they sing.
+- **Trick:** each helper key you give adds one on top. The taller the tower, the further they sing.
 - **Thread or friend:** two players' choirs near each other sing in harmony, and both reach further.
 - **Show a friend because** your towers are singing together, and in tune.
 
 **35. Night Watchman** · Chiming · stage 3 · from a Resident's Quest
 - **See and feel:** a big slow clock figure in a coat, with a lantern. He stands where you put him, and he sighs.
-- **Trick:** he lifts the lantern and says "Halt". Small enemies who step into his light stop for a moment.
+- **Trick:** he lifts the lantern and says "Halt". Small Mobs who step into his light stop for a moment.
 - **Thread or friend:** a Ghost beside him gets up a fifth faster.
 - **Show a friend because** he waited beside them until they were back.
 
-**36. Ground Minnows** · Striking · stage 4 · The Little Minute
+**36. Floor Fish** · Striking · stage 4 · The Little Minute
 - **See and feel:** a silver shoal that dives **into the floor** and swims on. Only fins and ripples show.
-- **Trick:** to them, ground is water. They jump out under the enemy.
+- **Trick:** to them, ground is water. They jump out under the target.
 - **Thread or friend:** they circle whoever holds your thread, and leap when that friend attacks.
 - **Show a friend because** you have fish in the floor.
 
@@ -283,19 +283,19 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** a friend can hold on below. You both come down gently.
 - **Show a friend because** you jumped off the highest roof together.
 
-**38. Small Works Crew** · Striking · stage 6 · from a Resident's Quest
+**38. Tiny Builders** · Striking · stage 6 · from a Resident's Quest
 - **See and feel:** three tiny builders in helmets, arguing. They throw bricks.
 - **Trick:** they throw **the block you give them**: stone is heavy, glass splinters, sand blinds, ice slips. Point at a gap and they build a step there, from your blocks.
 - **Thread or friend:** they hold up the platform a friend stands on.
 - **Show a friend because** they built you a staircase in the middle of a boss fight.
 
-**39. The Understudy** · Midnight · stage 7 · very rare drop
+**39. Your Double** · Midnight · stage 7 · very rare drop
 - **See and feel:** a clock figure your size, in your coat, with a painted lamp. It bows before every fight.
 - **Trick:** it fights with **any weapon you hand it**, trick included, at a third of the strength.
 - **Thread or friend:** a friend can lend it theirs. You can swing from it, as from a friend.
-- **Show a friend because** you gave it the Lamppost, and it is better with it than you are.
+- **Show a friend because** you gave it the Street Lamp, and it is better with it than you are.
 
-**40. The Whole Orchestra** · Thirteenth · stage 8 · The Keeper
+**40. The Whole Orchestra** · Past Midnight · stage 8 · The Keeper
 - **See and feel:** a thin white baton. When you lift it, the music of the fight stops and waits for you.
 - **Trick:** attack on the beat. On each beat **every helper of every friend** strikes at the same instant, and the music grows with you.
 - **Thread or friend:** friends who attack on the beat join in and count too.
@@ -311,12 +311,12 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 
 | # | Name | What it promises | Frame in the bag | What you see when it drops | What you hear |
 |---|---|---|---|---|---|
-| 1 | **Still** | It works well, with its class's Tether move | Plain round rim, dull iron | It just lies there | Nothing |
-| 2 | **Ticking** | A trick of its own | Rim with 2 notches, verdigris green | A clock hand turns slowly round it | Tick, tick |
+| 1 | **Quiet** | It works well, with its class's Tether move | Plain round rim, dull iron | It just lies there | Nothing |
+| 2 | **Ticking** | A trick of its own | Rim with 2 notches, green like old copper | A clock hand turns slowly round it | Tick, tick |
 | 3 | **Chiming** | A trick that **builds up**, or sets up what comes next | 3 notches, bronze | The hand, with small marks round it | One glass chime |
 | 4 | **Striking** | A trick that uses **the place itself**: ground, walls, hooks, weather or light | Toothed gear, bright steel | A full dial on the ground, lit in white | Four quick strokes |
 | 5 | **Midnight** | A trick that **bends a rule of the game** | Twelve points, deep blue with white stars | The dial, and stars rising from it | Twelve strokes, faster and faster |
-| 6 | **Thirteenth** | A trick that **changes the whole screen, for everybody** | A black disc with a white rim | Light all round dims, and a black sun hangs over it | Twelve strokes. Silence. One more |
+| 6 | **Past Midnight** | A trick that **changes the whole screen, for everybody** | A black disc with a white rim | Light all round dims, and a black sun hangs over it | Twelve strokes. Silence. One more |
 
 **The colour problem, solved**
 
@@ -330,31 +330,31 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 **Rules**
 
 - **Rarity never means bigger numbers.** Two weapons from the same stage hit equally hard for their class.
-- **A weapon you love never goes out of date.** At a forge you can *raise* it to the stage you have reached, for that stage's metal and one piece of the boss that opened it. A Lamppost can go all the way to The Keeper.
+- **A weapon you love never goes out of date.** At a forge you can *upgrade* it to the stage you have reached, for that stage's metal and one piece of the boss that opened it. A Street Lamp can go all the way to The Keeper.
 - **Everything has a rarity**, not only weapons: armour, accessories, furniture, fish, pets, dyes. For those it says how special it is, with the same frame and sound.
 - **Friends hear it.** From Striking upwards, everybody in the World hears your strokes and sees what you found.
 
-## 4. Modifiers, armour, sets and accessories
+## 4. Tunings, armour, sets and accessories
 
-### Modifiers
+### Tunings
 
-**A weapon, an Accessory or a pick can carry one Modifier**, a small extra in one word. Armour has none, because its set is its rule. One in three of these you find already has one. **None is bad.**
+**A weapon, an Accessory or a pick can carry one Tuning**, a small extra in one word. Armour has none, because its set is its rule. One in three of these you find already has one. **None is bad.**
 
 | On a weapon | What it does | On a weapon | What it does |
 |---|---|---|---|
-| Brisk | 8% faster | Taut | 15% more in the second after you leave the thread |
-| Long | 10% more reach or range | Patient | First hit after 2 quiet seconds does 30% more |
-| Heavy | Pushes a quarter further | Stubborn | Pushes you back less |
-| Sharp | 8% more damage | Kind | Passing Light to a friend is a third faster |
-| Bright | Every tenth hit gives 1 extra Light | Lucky | Mobs drop 10% more coins |
-| Airy | 12% more while in the air | Loyal | 12% more within 6 units of a friend |
+| Snappy | 8% faster | Taut | 15% more in the second after you leave the thread |
+| Long | 10% more reach or range | Waiting | First hit after 2 quiet seconds does 30% more |
+| Shoving | Pushes a quarter further | Stubborn | Pushes you back less |
+| Biting | 8% more damage | Giving | Passing Light to a friend is a third faster |
+| Glowing | Every tenth hit gives 1 extra Light | Jingling | Mobs drop 10% more coins |
+| Airy | 12% more while in the air | Friendly | 12% more within 6 units of a friend |
 
 | On an Accessory | What it does | On a pick | What it does |
 |---|---|---|---|
-| Sturdy | 3% more Armour | Brisk | Digs 10% faster |
-| Swift | Run 3% faster | Long | Reaches 1 Block further |
-| Keen | 3% more damage | Quiet | Mobs do not hear you dig |
-| Glowing | Your circle of light is a tenth wider | Lucky | Every twelfth ore gives one more |
+| Sturdy | 3% more Armour | Snappy | Digs 10% faster |
+| Striding | Run 3% faster | Long | Reaches 1 Block further |
+| Biting | 3% more damage | Muffled | Mobs do not hear you dig |
+| Beaming | Your circle of light is a tenth wider | Generous | Every twelfth ore gives one more |
 
 **The same one on several Accessories counts twice at most.** So five of them never add up to more than 6%.
 
@@ -364,19 +364,19 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 
 - **Three pieces:** lamp cage, coat, boots. Each adds armour. Your flame's colour never changes, because it says who you are.
 - **What armour does:** damage taken = hit × 100 ÷ (100 + armour). More always helps, and nobody ever becomes safe.
-- **A floor under every hit:** an ordinary enemy always costs at least 5% of your full health, a boss at least 10%. Old places get easy, never meaningless.
+- **A floor under every hit:** an ordinary Mob always costs at least 5% of your full health, a boss at least 10%. Old places get easy, never meaningless.
 - **Full set:** one rule that changes how you play. Never "more damage" and nothing else.
 - **Pieces without a set:** a few pieces stand alone. They have the armour of their stage and one small rule, and you give up a set bonus for them. So far one: the *Living Coat*. Stand still on soil for 2 seconds and you slowly heal, up to half your health. It rests while anything has hit you, or you have hit anything, in the last 5 seconds, and near a waking boss. So it saves Light on the road and never wins a fight.
-- **Armour can be raised** to a new stage, like a weapon. So your favourite set, and your Class, never run out of armour.
-- **Looks are free.** A second row of slots holds what you want to be seen in, and dyes colour the coat, from safe colours. Three saved *loadouts* change it all at once, outside a fight.
+- **Armour can be upgraded** to a new stage, like a weapon. So your favourite set, and your Class, never run out of armour.
+- **Looks are free.** A second row of slots holds what you want to be seen in, and dyes colour the coat, from safe colours. Three *saved sets* change it all at once, outside a fight.
 
 | Set | Stage, class | With all three pieces |
 |---|---|---|
 | **Lamplighter** | 2, any | Near a light you placed, a heal costs 2 Light instead of 3 |
-| **Boilerplate** | 3, Forge | Your down-hit bounces higher and lets out a ring of steam that pushes small enemies away |
-| **Kitemaker** | 4, Flight | Shooting in the air holds you up for a moment, once for each jump |
-| **Glassblower** | 5, Flame | Each big cast leaves a glass bead. A friend who touches it gets 1 Light |
-| **Keywinder** | 6, Flock | One more key, and your helpers ride on your thread when you swing |
+| **Boiler Suit** | 3, Steel | Your down-hit bounces higher and lets out a ring of steam that pushes small Mobs away |
+| **Kitemaker** | 4, Shot | Shooting in the air holds you up for a moment, once for each jump |
+| **Glassblower** | 5, Spark | Each Big Spark leaves a glass bead. A friend who touches it gets 1 Light |
+| **Toymaker** | 6, Flock | One more helper key, and your helpers ride on your thread when you swing |
 | **Two Halves** | 7, any, made for two | While you and a friend are tethered, both have the better armour of the two. Alone, hanging on a hook makes the first hit push you less |
 
 **Where the pieces come from**
@@ -393,12 +393,12 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 
 | Set | Lamp cage | Coat | Boots |
 |---|---|---|---|
-| Lamplighter | **Silt Diver drops it**, or silt pearls | Paper wings (Shade Bearer) | Shear steel (Wick Snipper) |
-| Boilerplate | Cogs (Cog Strider) | Lead pipe (Downpipe) | **Oiler drops them**, or oil |
-| Kitemaker | Living wood (Grafter) | Paper wings (Shade Bearer) | **Tank Snapper drops them**, or tank plate |
-| Glassblower | Hush glass (Hush Figure) or green bronze (Scaler, Hinge Hound), whichever your World has | Sea glass (found in the Tide Flats) | Kite cloth (Kite Warden) |
-| Keywinder | Buttons (Button Thief) | **Overwound Dancer drops it**, or wound springs | Cogs (Cog Strider) |
-| Two Halves | **Brass Stoker drops it**, or raw brass | Pale springs (Latecomer) | Grease paint (Stand-in) |
+| Lamplighter | **Silt Diver drops it**, or silt pearls | Paper wings (Moth Lamp) | Snipper iron (Wick Snipper) |
+| Boiler Suit | Cogs (Stilt Wheel) | Lead pipe (Downpipe) | **Oiler drops them**, or oil |
+| Kitemaker | Living wood (Angry Gardener) | Paper wings (Moth Lamp) | **Tin Snapper drops them**, or riveted plate |
+| Glassblower | Hush glass (Hush Figure) or green bronze (Scaler, Hinge Hound), whichever your World has | Sea glass (found at the Wave's Foot) | Kite cloth (Kite Warden) |
+| Toymaker | Buttons (Button Thief) | **Humming Top drops it**, or tight springs | Cogs (Stilt Wheel) |
+| Two Halves | **Furnace Cook drops it**, or white slag | Pale springs (Latecomer) | Grease paint (Stand-in) |
 
 ### Accessories
 
@@ -406,13 +406,13 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 - **Kinds:** moving, thread, light, safety, finding. At most two of the same kind, so nobody fills all five with one thing.
 - **Joining:** two accessories can be joined at a workbench into one that does both and fills one slot. Only once, so no endless chains.
 - **Never allowed:** one that stops a boss's hit, one that removes a warning, one that makes the thread longer than the camera shows.
-- **Examples:** *Felt Soles* (**moving**: your steps and landings make no sound, so sleeping Mobs stay asleep), *Quiet Button* (**standing still**: after one second without moving, Mobs take you for one of the stopped people and forget you, until you move or hit. Bosses are not fooled), its twin from the Verdigris, *Loose Button* (**falling**: after half a second of falling without your thread, Mobs lose you, until one second after you land, or you hit something or take hold. Bosses are not fooled), *Porter's Grips* (on ice you stop when you let go, and still keep your speed while you run), *Spare Fuse* (your lamp lights twice as far for 5 seconds after a heal), *Second Knot* (hold on to a hook that has let go for half a second more), *Ear Trumpet* (ticks faster near something Striking or better).
+- **Examples:** *Felt Soles* (**moving**: your steps and landings make no sound, so sleeping Mobs stay asleep), *Stopped Button* (**standing still**: after one second without moving, Mobs take you for one of the stopped people and forget you, until you move or hit. Bosses are not fooled), its twin from the Crumble, *Loose Button* (**falling**: after half a second of falling without your thread, Mobs lose you, until one second after you land, or you hit something or take hold. Bosses are not fooled), *Porter's Grips* (on ice you stop when you let go, and still keep your speed while you run), *Spare Fuse* (your lamp lights twice as far for 5 seconds after a heal), *Second Knot* (hold on to a hook that has let go for half a second more), *Ear Trumpet* (ticks faster near something Striking or better).
 
-**Something to ride** has a slot of its own and is not an Accessory. The first is the *Winding Crank* from the Cog Strider: wind it, and a small Cog Strider unfolds that you can ride for as long as you like. You can swing the blade from it, but heal only on foot. It folds up when a boss wakes.
+**Something to ride** has a slot of its own and is not an Accessory. The first is the *Folding Wheel* from the Stilt Wheel: turn its key, and a small Stilt Wheel unfolds that you can ride for as long as you like. You can swing the blade from it, but heal only on foot. It folds up when a boss wakes.
 
 ## 5. Numbers from start to end
 
-**Yes, we move to larger numbers.** Today a player has 5 health and a blade does 1. That leaves no room for armour, Modifiers or eight stages. **Old 1 becomes 20 for the player**, so 5 health becomes 100. A weapon's hit starts at 10.
+**Yes, we move to larger numbers.** Today a player has 5 health and a blade does 1. That leaves no room for armour, Tunings or eight stages. **Old 1 becomes 20 for the player**, so 5 health becomes 100. A weapon's hit starts at 10.
 
 **How a warning keeps its meaning:** a normal hit costs a fifth of your health and a heavy one two fifths, in gear of the same stage. This is calculated for all eight stages. So five mistakes, or two heavy ones and one small, always end the same way. The look of a warning says which of the two it is.
 
@@ -439,12 +439,12 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 
 | Class | Damage for each use | Part of the time you can really use it | Together |
 |---|---|---|---|
-| Forge | 100% | 16% | 16.0 |
-| Flight | 60% | 27% | 16.2 |
-| Flame, free casts | 75% | 21% | 15.8 |
+| Steel | 100% | 16% | 16.0 |
+| Shot | 60% | 27% | 16.2 |
+| Spark, free casts | 75% | 21% | 15.8 |
 | Flock | baton 70%, helpers 30% | baton 12% (by hand), helpers 27% | 16.5 |
 
-Flame's big casts come on top, because the same Light would have healed you.
+Spark's Big Sparks come on top, because the same Light would have healed you.
 
 ### Picks and ground
 
@@ -454,7 +454,7 @@ The World sheet asks for these. First guesses, built on its rule that one swing 
 |---|---|---|---|---|
 | 1 | 3 blocks a second | 1.5 | 2 high | Loose and firm |
 | 3 | 4 | 2 | 2 high | Hard: dark granite, cold iron |
-| 5 | 5 | 3 | 3 high | Deep: the ground of the Furnace Deep |
+| 5 | 5 | 3 | 3 high | Deep: the ground of the Foundry |
 | 7 | 6 | 4 | 3 high | Everything but a boss's shell |
 
 - **Weapons do not dig.** Only the Runaway Gear eats ground, and only loose ground.
@@ -470,7 +470,7 @@ These are the rules the Level Designer builds the mobs on (#29).
 | Slot | Chance | What |
 |---|---|---|
 | Always | Every time | Coins, and 1 to 3 of its own material |
-| Often | 1 in 3 | A second material, a potion or a load |
+| Often | 1 in 3 | A second material, a potion or a special shot |
 | Its one special thing | See below | One weapon, accessory or armour piece. **The mob wears or uses it**, so you can see what you are hunting for |
 
 | Rarity of the special thing | Chance for each mob | Certain at | On average | At 4 mobs a minute (a guess) |
@@ -479,17 +479,17 @@ These are the rules the Level Designer builds the mobs on (#29).
 | Chiming | 1 in 25 | 50th | 22 | 5 minutes |
 | Striking | 1 in 50 | 100th | 43 | 11 minutes |
 | Midnight | 1 in 100 | 200th | 87 | 22 minutes |
-| Thirteenth | 1 in 200 | 400th | 173 | 43 minutes |
+| Past Midnight | 1 in 200 | 400th | 173 | 43 minutes |
 
 **The end of bad luck:** each miss is counted, and at twice the odds the thing is certain (calculated: about one player in seven needs this). The count belongs to your character, goes with you into other Worlds, is shown in the notebook of creatures, and starts again once you have the thing.
 
-**Things you can only hunt now and then:** a Mob that comes only in one kind of weather or World Event drops its special thing **twice as often** as its Rarity says, and the thing **also has a recipe** from what that Mob always drops, at half the usual amount. The first is the Storm Vane: 1 in 25, certain at the 50th, or 30 storm cloth and 10 vane feathers. That is about 15 Gale Coats, by which time nearly half of all players will have been lucky anyway (calculated: 46%). The count and the cloth both last from one Gale to the next.
+**Things you can only hunt now and then:** a Mob that comes only in one kind of weather or World Event drops its special thing **twice as often** as its Rarity says, and the thing **also has a recipe** from what that Mob always drops, at half the usual amount. The first is the Storm Rooster: 1 in 25, certain at the 50th, or 30 storm cloth and 10 vane feathers. That is about 15 Gale Coats, by which time nearly half of all players will have been lucky anyway (calculated: 46%). The count and the cloth both last from one Gale to the next.
 
 **What a find holds** (for the quotas in the World sheet)
 
 | Find | About every | Holds |
 |---|---|---|
-| Pot | Screen | Coins, loads, Light. Never something special |
+| Pot | Screen | Coins, special shots, Light. Never something special |
 | Chest | 3 minutes | Always useful things. 1 in 3 also has something special: 7 in 10 Ticking, 3 in 10 Chiming. Certain in every fifth chest |
 | Small biome or handmade room | 5 minutes | One fixed thing of its own, always, so friends can tell each other where to go |
 | The rare find | 15 minutes | 6 in 10 Chiming, 4 in 10 Striking |
@@ -508,8 +508,8 @@ A find gives something you do not have yet, from the stage of its layer, as long
 
 **A boss always gives, to each player**
 
-1. **One weapon: you choose between two** you do not have yet. Once you own all of that boss's, you choose between two Modifiers for a weapon you hold.
-2. Enough of its material to make one piece of armour of the **next** stage, or to raise one piece to it.
+1. **One weapon: you choose between two** you do not have yet. Once you own all of that boss's, you choose between two Tunings for a weapon you hold.
+2. Enough of its material to make one piece of armour of the **next** stage, or to upgrade one piece to it.
 3. The first time: what opens the next stage. The same for all, so no friend is left behind.
 4. 1 in 10: its trophy for your wall, certain at the 20th.
 
@@ -521,26 +521,26 @@ For the first playable step: two friends dig, place and fight in a small World. 
 
 | Order | Weapon | Why it earns its place | What it needs that we do not have | First numbers |
 |---|---|---|---|---|
-| 1 | **Stray Hand** (Forge) | It is today's blade, plus a beat | Almost nothing | 10 damage, 3 a second, third on the beat reaches 1 unit further |
-| 2 | **Springbow** (Flight) | Our first shot. All of Flight builds on it | A shot everybody sees at the right place | 12 damage fully wound, 1.5 a second; 4 unwound |
-| 3 | **Pocket Candle** (Flame) | Fights **and** lights the caves you dig | A light that sticks to a block | 8 damage, 2.8 a second; big cast 40 for 3 Light |
+| 1 | **Stray Hand** (Steel) | It is today's blade, plus a beat | Almost nothing | 10 damage, 3 a second, third on the beat reaches 1 unit further |
+| 2 | **Springbow** (Shot) | Our first shot. All of Shot builds on it | A shot everybody sees at the right place | 12 damage when fully tight, 1.5 a second; 4 when loose |
+| 3 | **Pocket Candle** (Spark) | Fights **and** lights the caves you dig | A light that sticks to a block | 8 damage, 2.8 a second; Big Spark 40 for 3 Light |
 | 4 | **Walking Kettle** (Flock) | Everybody will love it | A helper that finds its way over dug ground: **the hardest of the eight** | Kettle 9 damage, 1 a second; baton 7, 3 a second |
-| 5 | **Lamppost** (Forge) | Weapon, light and hook in one, for a digging game | A placed thing with a hook on it. Hooks exist | 35 damage, 1.2 a second |
-| 6 | **Ninth Skip** (Flight) | A friend can bat it back: the best co-op toy here | A shot that bounces, and that a friend can hit | 4 damage plus 2 for each skip, 1.5 a second |
-| 7 | **Low Note** (Flame) | The only weapon that is better **because** there are blocks | A line through the ground, dust on the other side | 26 damage, 1.2 a second, reaches 5 units |
-| 8 | **Rude Box** (Flock) | A trap, a joke and a way up | A placed thing that throws you. Pushing a player exists | 38 damage every 3 seconds; baton 10 |
+| 5 | **Street Lamp** (Steel) | Weapon, light and hook in one, for a digging game | A placed thing with a hook on it. Hooks exist | 35 damage, 1.2 a second |
+| 6 | **Nine Skips** (Shot) | A friend can bat it back: the best co-op toy here | A shot that bounces, and that a friend can hit | 4 damage plus 2 for each skip, 1.5 a second |
+| 7 | **Low Note** (Spark) | The only weapon that is better **because** there are blocks | A line through the ground, dust on the other side | 26 damage, 1.2 a second, reaches 5 units |
+| 8 | **Grumpy Box** (Flock) | A trap, a joke and a way up | A placed thing that throws you. Pushing a player exists | 38 damage every 3 seconds; baton 10 |
 
 Weapons 1 to 4 and 6 are stage 1 strength, 5, 7 and 8 stage 2.
 
 The first step also has the Belfry. When Old Hush falls there, it lets you choose between two of these eight that you do not have. Its own Doorknocker is the ninth weapon to build.
 
-**How it stays right online**, the same way as today: the attacker's PC decides that it hit, the Host decides health, and each PC moves only its own player. A shot is sent once, with place, direction and time, and every PC draws the flight itself. Only helpers need their place sent again and again. Being thrown by a Rude Box is asked of the owner's PC.
+**How it stays right online**, the same way as today: the attacker's PC decides that it hit, the Host decides health, and each PC moves only its own player. A shot is sent once, with place, direction and time, and every PC draws the flight itself. Only helpers need their place sent again and again. Being thrown by a Grumpy Box is asked of the owner's PC.
 
-**Try these with plain shapes first:** Springbow and Ninth Skip over the slow connection. If a batted stone does not feel fair at 150 ms, Ninth Skip waits and Returned Post takes its place.
+**Try these with plain shapes first:** Springbow and Nine Skips over the slow connection. If a batted stone does not feel fair at 150 ms, Nine Skips waits and Returned Post takes its place.
 
 ## 8. Is it ours?
 
-Rules like classes, rarity, sets and reforging are shared by many games, and the user asked for them. Names, looks and signature weapons must be ours. I checked these **from memory**, not with a search. QA and the Writer should check again.
+Rules like classes, rarity, sets and changing a Tuning are shared by many games, and the user asked for them. Names, looks and signature weapons must be ours. I checked looks and rules **from memory**, not with a search. The Writer searched for the names on 2026-12-23 ([what was checked](words-and-story.md#3-weapons-mobs-armour-and-bosses-what-was-checked)). Nobody has compared looks yet: that is QA's.
 
 | Came close to | What I changed |
 |---|---|
@@ -550,7 +550,7 @@ Rules like classes, rarity, sets and reforging are shared by many games, and the
 | A water pack that lets you hover (a Mario game) | A hose that shoots what you stand in and only pushes you back |
 | An umbrella to fall slowly (many games) | Dropped. The Kite Family does it |
 | A sword that calls falling stars, a flail, a yoyo, a returning throwing blade | Left out on purpose |
-| Going back a few seconds (several games) | Kept, because it is our clock. Ours walks the enemy backwards along its own way |
+| Going back a few seconds (several games) | Kept, because it is our clock. Ours walks the Mob backwards along its own way |
 | Many cuts that land at once (several games) | Kept as a clock hand that sweeps over twelve marks, which friends can set too |
 
 Nothing here uses needles, silk, masks or thin silver swords. The moths are folded paper.
@@ -559,17 +559,17 @@ Nothing here uses needles, silk, masks or thin silver swords. The moths are fold
 
 **Decided by the Producer on 2026-12-23: yes to all three** ([decision 17](../decisions.md)). The second is tried early and has a way back.
 
-1. **Raising old weapons** to a new stage. For: every weapon stays worth building. Against: a new find feels a little less urgent. Yes.
-2. **Magic uses the same Light as healing**, instead of a second bar. For: a real choice, and passing Light means more. Against: a bad Flame player cannot heal. Yes, tried early.
+1. **Upgrading old weapons** to a new stage. For: every weapon stays worth building. Against: a new find feels a little less urgent. Yes.
+2. **Magic uses the same Light as healing**, instead of a second bar. For: a real choice, and passing Light means more. Against: a bad Spark player cannot heal. Yes, tried early.
 3. **A boss lets you choose** between two weapons instead of rolling. Yes.
 
 **For others**
 
 - **Level Designer (#29):** section 6 for mobs. The World sheet's rule that bosses break placed blocks and have one attack through walls is what keeps weapons fair in a World you can dig. Please keep it.
-- **Programmer (#21):** the limits in section 1. The hardest here are helpers on dug ground, The Understudy and Wind Back on a friend.
+- **Programmer (#21):** the limits in section 1. The hardest here are helpers on dug ground, Your Double and Backwards Key on a friend.
 - **Art Director (#22):** the six frames, half-strength friends, and 58 weapons that differ by outline.
-- **Writer (#23):** class names, rarity names, "raise", "key", "load", "helper".
-- **Known weak points:** four players with four helpers each may still be too busy to read, and twelve Modifiers on fifty-eight weapons cannot all be tested by hand. If something has to go, cut Modifiers first and never a weapon's trick.
+- **Writer (#23):** every name here. Done on 2026-12-23 ([our words](words-and-story.md)).
+- **Known weak points:** four players with four helpers each may still be too busy to read, and twelve Tunings on fifty-eight weapons cannot all be tested by hand. If something has to go, cut Tunings first and never a weapon's trick.
 
 ## 10. The finer rules of a fight
 
@@ -600,11 +600,11 @@ Seven, and no more. The same ones work on players, Mobs and bosses.
 | Effect | What it does | Lasts | How you see it | What ends it early |
 |---|---|---|---|---|
 | **Burning** | On a Mob: about 80% of one hit, spread over the time. On you: a tenth of your health | 4 to 5 seconds | Pale flames in the owner's colour, crackling | Water; a heal |
-| **Wet** | Puts out Burning. Spark jumps from one wet thing to the next | 8 | Shine and drops | Standing at a fire |
+| **Wet** | Puts out Burning. Crackle shot jumps from one wet thing to the next | 8 | Shine and drops | Standing at a fire |
 | **Cold** | A third slower. **Wet and Cold: a small Mob freezes** into a Block you can stand on | 4 | White edge, breath | Fire |
 | **Stuck** | Wax: cannot walk, can still jump off with two presses. Burns twice as well | 3 | Strings to the ground | Jump twice; a pull on the thread |
 | **Slipping** | Cannot stop at once. Mobs fall over | 4 | Feet slide, a wet track | Holding a thread |
-| **Dim** | Your own circle of light is half as wide. Warnings stay as bright as ever | 6 | A small, low flame | A lit lamp; Light from a friend |
+| **Faint** | Your own circle of light is half as wide. Warnings stay as bright as ever | 6 | A small, low flame | A lit lamp; Light from a friend |
 | **Open** | Everybody's hits do a quarter more | 3 | A little door hangs open on it | – |
 
 - **No piling up.** The same effect again starts its time again, and only the stronger one counts. Otherwise four players with fire would win everything.
@@ -615,15 +615,15 @@ Seven, and no more. The same ones work on players, Mobs and bosses.
 - **To resist:** *Oilskin*, an Accessory: Wet, Cold and Stuck last half as long on you. Nothing makes you immune to all.
 - **Harder modes:** effects on players last half as long again.
 
-### Loads
+### Special shots
 
-A load changes **what a shot does**, never how hard it hits by itself.
+A special shot changes **what a shot does**, never how hard it hits by itself.
 
-- **How you carry them:** they lie in the bag like anything else. The Gear page has **one place for the load in use**. Each shot takes one, hit or miss. When the place is empty, the next of the same kind moves up, and after that you shoot plain shots, which are free.
-- **They work with every Flight weapon**, and only there. A weapon's own trick stays.
-- **From stage 5, the Load Box:** made for one kind of load, and that kind never runs out again.
+- **How you carry them:** they lie in the bag like anything else. The Gear page has **one place for the special shot in use**. Each shot takes one, hit or miss. When the place is empty, the next of the same kind moves up, and after that you shoot plain shots, which are free.
+- **They work with every Shot weapon**, and only there. A weapon's own trick stays.
+- **From stage 5, the Shot Box:** made for one kind of special shot, and that kind never runs out again.
 
-| Load | What it does | Ten of them cost | From stage |
+| Special shot | What it does | Ten of them cost | From stage |
 |---|---|---|---|
 | **Rope** | Ties the target to the nearest Firm Block for 3 seconds | 1 thread wax, 2 Scrap | 2 |
 | **Chime** | It rings. The next hit by **anybody else** does 30% more | 1 glass, 1 brass | 2 |
@@ -632,7 +632,7 @@ A load changes **what a shot does**, never how hard it hits by itself.
 | **Frost** | Cold | 1 Ice Block | 3 |
 | **Wax** | Stuck | 2 candle wax | 3 |
 | **Splinter** | Breaks into three at the first wall, each 40% | 3 glass | 3 |
-| **Spark** | Jumps on to two more that are Wet | 1 magnet iron, 1 dark copper | 5 |
+| **Crackle** | Jumps on to two more that are Wet | 1 magnet iron, 1 singing nickel | 5 |
 
 **Two friends, one idea:** one shoots Water, the other Frost, and the crowd is a row of steps.
 
@@ -640,9 +640,9 @@ A load changes **what a shot does**, never how hard it hits by itself.
 
 | Thing | What it does | Cost | Stage |
 |---|---|---|---|
-| **Popper** | A fat paper cap. Clears 3 × 3 of loose and firm ground, hits Mobs one and a half times as hard as a Forge weapon of its stage | 3 for 1 lead pipe, 1 lamp oil | 2 |
-| **Big Popper** | 5 × 5, and hard ground too | 2 for 1 river tin, 3 lamp oil | 4 |
-| **Street Cannon** | A placed machine. It shoots Poppers, Blocks, or **a friend** | River tin, cogs, tank plate | 4 |
+| **Popper** | A fat paper cap. Clears 3 × 3 of loose and firm ground, hits Mobs one and a half times as hard as a Steel weapon of its stage | 3 for 1 lead pipe, 1 lamp oil | 2 |
+| **Big Popper** | 5 × 5, and hard ground too | 2 for 1 blue copper, 3 lamp oil | 4 |
+| **Street Cannon** | A placed machine. It shoots Poppers, Blocks, or **a friend** | Blue copper, cogs, riveted plate | 4 |
 
 - **It never breaks what a player has built**, only natural ground. So nobody can spoil a Base, not even by accident.
 - **It pushes you and your friends, and does not hurt you.** A Popper under your feet is a fine jump.
@@ -651,7 +651,7 @@ A load changes **what a shot does**, never how hard it hits by itself.
 ### A steered shot, and hits that give something back
 
 - **Steered shot:** we have one that is ours, the *Long Way Round*. You draw the way first and the shot follows it. A shot you steer while it flies would leave you standing still, so that is **left out on purpose**.
-- **Hits that give Light** are the heart of our game already: every weapon does it, and Light heals. A weapon that gives back **health** directly is **left out on purpose**, because it would make that choice worthless. Who wants more takes the Modifier *Bright*.
+- **Hits that give Light** are the heart of our game already: every weapon does it, and Light heals. A weapon that gives back **health** directly is **left out on purpose**, because it would make that choice worthless. Who wants more takes the Tuning *Glowing*.
 
 ### Beating many of one Mob
 
@@ -664,7 +664,7 @@ The notebook counts them, for each player.
 | 25 | **You know its trade:** a tenth more damage against it |
 | 100 | **Its sign** for your wall, and **one of them leaves its old job and comes to your Base** |
 
-**The last one is ours.** Our Mobs are stopped people and machines still doing an old job. So the hundredth Trundler does not fight. It puts down its lamp and follows you home, one of each kind for each World. At first it only lives there, does its walk and can be greeted. Later each gets a small task: a Trundler carries things between two chests, a Downpipe waters the plants, a Shade Bearer goes round with a light. **Build the visitor first and the tasks one at a time.**
+**The last one is ours.** Our Mobs are stopped people and machines still doing an old job. So the hundredth Trundler does not fight. It puts down its lamp and follows you home, one of each kind for each World. At first it only lives there, does its walk and can be greeted. Later each gets a small task: a Trundler carries things between two chests, a Downpipe waters the plants, a Moth Lamp goes round with a light. **Build the visitor first and the tasks one at a time.**
 
 No hidden luck: **left out on purpose.** Odds are what the notebook says.
 
@@ -682,4 +682,4 @@ The limit of 12 on one screen, and 3 attacking at once, holds always.
 - **Practice dummy:** hangs in your Base and shows the last hit, the damage for each second and the best ten seconds. It never drops anything and gives no Light.
 - **After a boss**, one line for each player, and never only damage: most Clean Hits, most Light given, most friends caught, longest swing.
 - **Pocket instruments** are not Accessories and take no slot. Keep them in the bag, and choose up to three to show: *Hour hand* (how long until midnight), *Plumb line* (depth), *Ribbon gauge* (speed), *Tally* (how many of this Mob).
-- **Your own small chest** opens from any cave with the *Left-Luggage Ticket* (from Lost Property). Not while a boss is awake.
+- **Your own small chest** opens from any cave with the *Luggage Ticket* (from Lost Property). Not while a boss is awake.

@@ -31,7 +31,7 @@ Ticket [#29](https://github.com/edisonmalasan/project-lantern/issues/29), map #1
 | Where | At once, near one player | Note |
 |---|---|---|
 | Surface, lit | up to 3 | |
-| Surface in the Guttering, or underground | up to 5 | |
+| Surface in the Dim, or underground | up to 5 | |
 | Deep, or a World Event | up to 7 | |
 
 - Each friend nearby adds 2, up to 12 on one screen. **At most 3 attack at once;** the rest circle and wait.
@@ -41,7 +41,7 @@ Ticket [#29](https://github.com/edisonmalasan/project-lantern/issues/29), map #1
 
 ### Darkness
 
-- In the Guttering and in unlit caves: more Mobs, other kinds, and better finds.
+- In the Dim and in unlit caves: more Mobs, other kinds, and better finds.
 - A Mob outside your Light shows as **two small lamps for eyes**, or its own glow, before you can see its shape.
 - Some are changed by light itself (6, 18). Your Light is a tool against them.
 
@@ -53,36 +53,36 @@ Everybody who took part gets their own drop. Each player has their own count tow
 
 Numbers are the 20 below. Words are others, not yet designed. "After" means after the Turning Point, when every Mob of an earlier stage also gets one new move.
 
-| Biome (Layer) | Lit | Dark or Guttering | World Event | After |
+| Biome (Layer) | Bright | Dark or Dim | World Event | After |
 |---|---|---|---|---|
-| Lamp Streets (Roofline) | 1, 2, 3 | 5, 6 (also in unlit cellars by day) | Night of Lost Things: 7 | Overwind patches |
-| Silt Streets (Under-streets) | 4, 3 | 4, 5, 6 | Silt surge | 18 |
-| Wheelhouse (Undercroft) | 9, 10 | 9, 2 | Runaway shift | Iron Oiler |
-| Cisterns (Undercroft) | 11 | 11, 3 | Flood | Lamp Snapper |
-| Windward Roofs (Crest) | 14 | 14, kite flocks | Gale: 15 | 15 |
-| Heartworks (Undercroft) | 16, 17 | 16, 17 | Skipped Tick | Quicker ticks |
-| Tide Flats (Roofline) | 8 | Wreck Lamps | Low tide | Drowned crews |
-| Glasshouse Tangle | 13 | 13, Seed Spitters | Bloom | 19 |
-| Ice Stores | 12 | 12, 6 | Cold snap | Black ice Porter |
-| Salt Pans | 1, Salt Rakes | 5 | Salt storm | 15 |
-| Sealed Archive | Paper Clerks | 16 | Audit | 17 |
-| The Orrery | Brass Moons | Brass Moons | Alignment | 16 |
-| Furnace Deep (Mainspring Deep) | 20 | 20 | Boil-over | Overwound Stoker |
+| Lamp Streets (Roofline) | 1, 2, 3 | 5, 6 (also in unlit cellars by day) | Night of Lost Things: 7 | Hurry patches |
+| Sunk Streets (Under-streets) | 4, 3 | 4, 5, 6 | Silt Rises | 18 |
+| Wheelhouse (Deep Halls) | 9, 10 | 9, 2 | Night Shift | Iron Oiler |
+| Cisterns (Deep Halls) | 11 | 11, 3 | Flood | Lamp Snapper |
+| Windy Roofs (High Spray) | 14 | 14, kite flocks | Gale: 15 | 15 |
+| Heartworks (Deep Halls) | 16, 17 | 16, 17 | Skipped Tick | Quicker ticks |
+| Wave's Foot (Roofline) | 8 | Wreck Lamps | Low Tide | Stranded crews |
+| Wild Glasshouse | 13 | 13, Seed Spitters | Big Bloom | 19 |
+| Frost Yard | 12 | 12, 6 | Hard Frost | Black ice Porter |
+| Salt Flats | 1, Salt Rakes | 5 | Salt Storm | 15 |
+| Locked Library | Paper Clerks | 16 | Late Fees | 17 |
+| The Star Machine | Brass Moons | Brass Moons | Stars in Line | 16 |
+| Foundry (Low Fires) | 20 | 20 | Boil-Over | Overwound Cook |
 
-**Layers without a Biome:** plain Roofline 1, 2, 5; plain Under-streets 3, 4; plain Undercroft 7, 9; Mainspring Deep 20; open Crest 14.
+**Layers without a Biome:** plain Roofline 1, 2, 5; plain Under-streets 3, 4; plain Deep Halls 7, 9; Low Fires 20; open High Spray 14.
 
 | Small biome | Who | Small biome | Who |
 |---|---|---|---|
 | Lampcap Cellar | 6 | Bank Vault | Strongbox Walkers |
-| Glass Grotto | Chime Mites | Pin Cellar | 2 |
-| Moth Loft | 5 | Snuffed Square | 18 |
-| Chandlery | Wax Dippers | Fallen Hand | 10 |
-| Old Tramway | 7, Tram Ghosts | Still Pocket | none |
+| Glass Cave | Chime Mites | Pin Cellar | 2 |
+| Moth Loft | 5 | Dark Square | 18 |
+| Candle Works | Wax Dippers | Fallen Clock Hand | 10 |
+| Old Tramway | 7, Tram Riders | Hanging Rain | none |
 | Sunk Ballroom | 17 | Drifting Roofs | 14 |
 | Lamplighter's Room | none | Stopped Shrine | its keeper (a mini boss) |
 | Great Pipe | 3 | | |
 
-**The evils:** 18 lives in the Hush, 21 and 22 in the Verdigris, 19 in the Overwind. There, other Mobs move slower or faster with the ground.
+**The evils:** 18 lives in the Hush, 21 and 22 in the Crumble, 19 in the Hurry. There, other Mobs move slower or faster with the ground.
 
 ## 3. The first twenty
 
@@ -124,7 +124,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **With a friend:** one digs as bait; the other hooks its helmet with the thread as it surfaces and drags it out.
 - **Special:** Lamplighter lamp cage (its helmet).
 
-### ★ 5. Shade Bearer · stage 2, dark · 40 (3) · 26
+### ★ 5. Moth Lamp · stage 2, dark · 40 (3) · 26
 
 - **Look:** a tall thin figure under a fringed lampshade, with paper moths round it.
 - **Moves and attacks:** drifts slowly. Tilts its shade with a rustle (0.6 s) and pours out moths in a fan.
@@ -165,22 +165,22 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Look:** an oil can with a long neck on three wheels.
 - **Moves and attacks:** leaves slick trails. Tips back with a glug (0.6 s) and squirts an arc.
 - **Answer:** stay off the floor; swing over.
-- **Its own idea:** **its oil works for anyone.** You slide faster on it, other Mobs fall over, and a flame weapon sets the trail alight.
+- **Its own idea:** **its oil works for anyone.** You slide faster on it, other Mobs fall over, and a Spark weapon sets the trail alight.
 - **With a friend:** one leads it in circles, one lights the ring.
-- **Special:** Boilerplate boots (its wheel guards).
+- **Special:** Boiler Suit boots (its wheel guards).
 
-### 10. Cog Strider · stage 3 · 70 (4) · 34, heavy 68
+### 10. Stilt Wheel · stage 3 · 70 (4) · 34, heavy 68
 
 - **Look:** a toothed wheel on two long legs, with a crank on its back.
 - **Moves and attacks:** strides over gaps. Raises a leg with a ratchet clatter (0.8 s) and stamps.
 - **Answer:** dash away; hit the planted leg.
 - **Its own idea:** **you can ride it.** Hold its crank with the thread when it is tired and climb on; it strides 8 gaps until it shakes you off.
 - **With a friend:** one rides and steers, one fights from the ground.
-- **Special:** Winding Crank: wind it, and a small Cog Strider of your own unfolds to ride.
+- **Special:** Folding Wheel: turn its key, and a small Stilt Wheel of your own unfolds to ride.
 
-### 11. Tank Snapper · stage 4 · 110 (4) · 42
+### 11. Tin Snapper · stage 4 · 110 (4) · 42
 
-- **Look:** a long jaw of riveted tank plate, like a stove door with fins.
+- **Look:** a long jaw of riveted plate, like a stove door with fins.
 - **Moves and attacks:** lurks in water, its lamp showing. Ripples gather (0.7 s), then it leaps in an arc and bites.
 - **Answer:** dash past; strike at the top of the leap.
 - **Its own idea:** **hook it in the air and land it.** On dry floor it flops, helpless, and takes double.
@@ -196,7 +196,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **With a friend:** one baits the throw, one climbs.
 - **Special:** Porter's Grips: on ice you stop when you let go, and still keep your speed while you run.
 
-### 13. Grafter · stage 4 · 110 (4) · 42
+### 13. Angry Gardener · stage 4 · 110 (4) · 42
 
 - **Look:** a gardener's frame with shears, a watering arm and a flowerpot head.
 - **Moves and attacks:** tends its beds. Snips twice in the air (0.6 s), then lunges.
@@ -221,7 +221,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** hang on a hook and let it pass under.
 - **Its own idea:** **take away its wind.** Behind a wall you built, it sags to the floor.
 - **With a friend:** one tethers its sleeve, the other hits.
-- **Special:** Storm Vane (the vane itself). It can also be made from this Mob's cloth.
+- **Special:** Storm Rooster (the vane itself). It can also be made from this Mob's cloth.
 
 ### 16. Latecomer · stage 7 · 390 (5) · 100
 
@@ -230,7 +230,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** its blow lands **where you were one second ago.** Keep moving.
 - **Its own idea:** **make it hit itself:** walk a circle so your old place is where it now stands.
 - **With a friend:** it chases one person's past; the other is safe to strike.
-- **Special:** Second Thoughts (its dark blade).
+- **Special:** One Second Late (its dark blade).
 
 ### 17. Stand-in · stage 7 · 390 (5) · 100
 
@@ -239,27 +239,27 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Answer:** think about what you do; a move you make is one it learns.
 - **Its own idea:** **show it something silly:** heal, or swing at air, and it copies that and leaves itself open.
 - **With a friend:** it copies the last to hit it, so take turns.
-- **Special:** The Understudy (the dummy itself bows to you).
+- **Special:** Your Double (the dummy itself bows to you).
 
 ### 18. Hush Figure · stage 2 to 5 · stage health · stage damage, heavy
 
-- **Look:** a pale townsperson stopped in mid-step, covered in still dust.
+- **Look:** a pale townsperson stopped in mid-step, covered in Hush dust.
 - **Moves and attacks:** **moves only outside every player's Light.** In the dark, its joints click as it closes; an arm rises (0.8 s).
 - **Answer:** keep your Light on it; hit it while still.
 - **Its own idea:** beaten under a lit lamp, it wakes, says one line and walks to your Base as a visitor.
 - **With a friend:** one watches it while the other digs.
-- **Special:** Quiet Button: stand still for a second and Mobs take you for one of the stopped people.
+- **Special:** Stopped Button: stand still for a second and Mobs take you for one of the stopped people.
 
-### 19. Overwound Dancer · stage 6 · 250 (5) · 82
+### 19. Humming Top · stage 6 · 250 (5) · 82
 
-- **Look:** a music-box dancer on a spring, with a key in her back.
-- **Moves and attacks:** bounces off walls, winding faster; a rising whirr (0.6 s) before each pounce.
+- **Look:** a tin spinning top with a frilled skirt, and a key in its back.
+- **Moves and attacks:** bounces off walls, turning faster; a rising whirr (0.6 s) before each pounce.
 - **Answer:** dash under; wait for the spin to tire.
-- **Its own idea:** **hold her key with the thread** to unwind her. Fully unwound, she is harmless and plays a tune that fills Light.
-- **With a friend:** one bounces her, one catches the key.
-- **Special:** Keywinder coat (hers, with the hole for the key).
+- **Its own idea:** **hold its key with the thread** to slow it. Once it has run down, it is harmless and plays a tune that fills Light.
+- **With a friend:** one bounces it, one catches the key.
+- **Special:** Toymaker coat (its skirt, with the hole for the key).
 
-### 20. Brass Stoker · stage 7 · 390 (5) · 100, heavy 200
+### 20. Furnace Cook · stage 7 · 390 (5) · 100, heavy 200
 
 - **Look:** a furnace on bowed legs carrying a long ladle.
 - **Moves and attacks:** lifts the ladle with a hiss (0.8 s) and pours molten brass.
@@ -268,9 +268,9 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **With a friend:** one stands where the bridge should end.
 - **Special:** Two Halves lamp cage (its furnace grate).
 
-### The Verdigris pair
+### The Crumble pair
 
-Only in a World whose evil is the Verdigris. Stage 2 to 5, with that stage's health and damage.
+Only in a World whose evil is the Crumble. Stage 2 to 5, with that stage's health and damage.
 
 **21. Scaler.** A window cleaner on a fraying rope, with a long scraper.
 - **Moves and attacks:** lets itself down from above. Raises the scraper with a squeal (0.8 s) and scrapes away **the Block you hang from**.
@@ -295,13 +295,13 @@ Only in a World whose evil is the Verdigris. Stage 2 to 5, with that stage's hea
 | Kind | What it is |
 |---|---|
 | **Gilded** versions | 1 in 200 of any Mob: brighter, faster, runs more, drops its special thing **surely** |
-| **Winding** versions | 1 in 50: bigger, one extra move, double materials |
+| **Great** versions | 1 in 50: bigger, one extra move, double materials |
 | Mini boss: Night Cart | A Trundler train of five. Each car beaten leaves a faster, shorter train |
-| Mini boss: Head Gardener | A great Grafter whose beds are the whole room |
-| Mini boss: Shrine Keeper | Guards a Stopped Shrine; beaten without breaking the shrine, gives its tool |
+| Mini boss: Head Gardener | A great Angry Gardener whose beds are the whole room |
+| Mini boss: Shrine Guard | Guards a Stopped Shrine; beaten without breaking the shrine, gives its tool |
 | Thief | 6, and the Magpie Kite that steals a dropped find |
 | Cowards | 6, and the Tin Porter, who runs to friends for help |
-| Fight each other | 13 against all; Hush and Overwind Mobs on their border |
+| Fight each other | 13 against all; Hush and Hurry Mobs on their border |
 | Ride | 10; a wheeled Trundler once stunned; the Crane's raft |
 | Lead into a trap | 1 into pits, 4 by sound, 5 by light, 7 to his door |
 | Harmless, to catch | Lamp Sparrows, Button Snails, a tin frog that points to chests |
@@ -313,31 +313,31 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | # | Mob | Material: its use | Second thing | Special thing, rarity |
 |---|---|---|---|---|
 | 1 | Trundler ★ | Scrap: first weapons | Felt: quiet furniture, soles | Felt Soles, Ticking |
-| 2 | Wick Snipper ★ | Shear steel: better picks | Thread wax: dyes | Second Knot, Ticking |
-| 3 | Downpipe ★ | Lead pipe: pumps and pipes for building | Water load | Spare Fuse, Ticking |
+| 2 | Wick Snipper ★ | Snipper iron: better picks | Thread wax: dyes | Second Knot, Ticking |
+| 3 | Downpipe ★ | Lead pipe: pumps and pipes for building | Water shot | Spare Fuse, Ticking |
 | 4 | Silt Diver ★ | Silt pearl: Lamplighter pieces | Air potion | Lamplighter lamp cage, Ticking |
-| 5 | Shade Bearer ★ | Paper wing: Flame recipes, lanterns | Lamp oil | Porch Light, Ticking |
+| 5 | Moth Lamp ★ | Paper wing: Spark recipes, lanterns | Lamp oil | Porch Light, Ticking |
 | 6 | Button Thief ★ | Button: Flock recipes | Its stolen coins | Button Mice, Ticking |
 | 7 | Lost Postman | Stamp: Quests, notice boards | A letter: a map to a chest | Returned Post, Chiming |
 | 8 | Salvage Crane | Magnet iron: an item that pulls drops to you | Fishing bait | Ear Trumpet, Ticking |
-| 9 | Oiler | Oil: machines, fire traps | Slick load | Boilerplate boots, Chiming |
-| 10 | Cog Strider | Cog: machines, wheels | Spring | Winding Crank (something to ride), Striking |
-| 11 | Tank Snapper | Tank plate: see-through tank Blocks | Food fish | Kitemaker boots, Chiming |
+| 9 | Oiler | Oil: machines, fire traps | Slick shot | Boiler Suit boots, Chiming |
+| 10 | Stilt Wheel | Cog: machines, wheels | Spring | Folding Wheel (something to ride), Striking |
+| 11 | Tin Snapper | Riveted plate: see-through tank Blocks | Food fish | Kitemaker boots, Chiming |
 | 12 | Frost Porter | Cold iron ore: the stage 3 metal, once your forge can melt it | Ice Blocks | Porter's Grips (Accessory), Ticking |
-| 13 | Grafter | Living wood: furniture, farms | Seeds | Living Coat (Armour without a set), Chiming |
+| 13 | Angry Gardener | Living wood: furniture, farms | Seeds | Living Coat (Armour without a set), Chiming |
 | 14 | Kite Warden | Kite cloth: gliding gear | Long string: rope Blocks | Kite Family, Chiming |
-| 15 | Gale Coat | Storm cloth: wind machines | Bottled gust | Storm Vane, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
-| 16 | Latecomer | Pale spring: stage 7 weapons | Time potion | Second Thoughts, Midnight |
-| 17 | Stand-in | Grease paint: Outfits | A mask to wear | The Understudy, Midnight |
-| 18 | Hush Figure | Hush glass: tuning bells | Still dust: traps | Quiet Button (Accessory), Ticking |
-| 19 | Overwound Dancer | Wound spring: springboard Blocks | Music box: furniture | Keywinder coat, Chiming |
-| 20 | Brass Stoker | Raw brass: best Blocks and metal | Heat potion | Two Halves lamp cage, Striking |
+| 15 | Gale Coat | Storm cloth: wind machines | Bottled gust | Storm Rooster, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
+| 16 | Latecomer | Pale spring: stage 7 weapons | Time potion | One Second Late, Midnight |
+| 17 | Stand-in | Grease paint: Outfits | A mask to wear | Your Double, Midnight |
+| 18 | Hush Figure | Hush glass: tuning bells | Hush dust: traps | Stopped Button (Accessory), Ticking |
+| 19 | Humming Top | Tight spring: springboard Blocks | Music box: furniture | Toymaker coat, Chiming |
+| 20 | Furnace Cook | White slag: best Blocks and metal | Heat potion | Two Halves lamp cage, Striking |
 | 21 | Scaler | Green bronze: tuning bells | Patina pot: a dye, weak floors to build | Loose Button (Accessory), Ticking |
 | 22 | Hinge Hound | Green bronze: tuning bells | Stiff hinge: trapdoors | Squeaky Pup (a pet), Chiming |
 
 **Armour:** every piece can also be made at a bench, so nobody waits for luck. Mobs drop five of the eighteen pieces as a shortcut (4, 9, 11, 19, 20).
 
-**Weapons the sheet gives to Mobs, all placed:** Returned Post, Porch Light, Button Mice, Kite Family, Storm Vane, Second Thoughts, The Understudy.
+**Weapons the sheet gives to Mobs, all placed:** Returned Post, Porch Light, Button Mice, Kite Family, Storm Rooster, One Second Late, Your Double.
 
 **A rule for new Mobs that come only in some weather or World Event:** their special thing drops twice as often as its Rarity says, and has a recipe from their own material.
 

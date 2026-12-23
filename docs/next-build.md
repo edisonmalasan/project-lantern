@@ -1,12 +1,23 @@
-# When testing is safe
+# Testing the next build
 
-For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest` since commit `226fa4a` compiles, but **has not been tested in Unity**.
+For stage 2 of the [team plan](team-plan.md).
 
-**Do not start until the Producer says the PC is safe.** If the PC restarts at any point, stop and tell the Producer.
+**All tests ran in Unity on 2026-12-23, from 18:20 to 18:57, at commit `b4627e8`: 477 passed, 0 failed.** One more, for real Steam, was skipped on purpose. The PC did not crash. The run was merged into `next-playtest` as `23254a8`.
 
-## 1. Tests, in order (Lead Programmer)
+**What that run does not show:**
 
-Before starting: push everything to GitHub, close the Unity Editor and close Steam. Use a fresh clone if the PC's memory was faulty. Work in PowerShell from the repo root.
+- How the game looks: it ran without graphics.
+- How it sounds and feels.
+- Whether a finished build starts and works.
+- Playing through real Steam.
+
+Part 2 is for the first three. Steam has [its own sheet](steam-testing.md).
+
+## 1. How to run the tests again (Lead Programmer)
+
+Do this after any change to the game. Unity may run again since 2026-12-23. **If the PC restarts by itself or shows a blue screen, stop and tell the Producer.**
+
+Before starting: push everything to GitHub, close the Unity Editor and close Steam. Work in PowerShell from the repo root.
 
 **First, the check without Unity:**
 
@@ -40,6 +51,9 @@ Test-Group FriendTetherTests CombatViewTests
 Test-Group GameSoundTests SoundFileTests PlayerSoundTests TetherSoundTests
 Test-Group PictureSheetTests HudTests LossLineTests PromptTests
 Test-Group BellRoomShapeTests SparksTests
+Test-Group BellPullTests BellChooserTests BellRulesTests BellShoveTests CombatRoomTests
+Test-Group HostGuestTests TetherControlsTests FriendTetherSeamTests FriendTetherRandomTests
+Test-Group SteamServiceTests SteamLobbyTests SteamTransportTests
 ```
 
 **After every line, look for a crash:**
@@ -63,18 +77,21 @@ No output is good. Any new line means stop and tell the Producer.
 | 9 | Music and sounds. If it seems stuck, it stops by itself after 30 minutes |
 | 10 | Plain shapes for missing pictures, health displays and boss bar, the words after a loss, lines of help |
 | 11 | The drawn room covers everything solid, sparks, lines behind a dash, the drawn thread |
+| 12 | Holding the stuck Bell with the Tether, which attack comes next, the Bell's rules and room, a Ghost's shove, the attack and heal buttons |
+| 13 | A Host and a Guest together, the buttons of the Tether, the Tether between players when a fight starts again, and with random moves for two minutes |
+| 14 | The Steam code, with a pretend Steam |
 
-Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
+Which test covers which rule, and what is only partly covered, is in [the status sheet](build-2-status.md).
 
-**Green small groups do not mean finished.** 12 test classes run only in the full run, among them `FriendTetherRandomTests`, `HostGuestTests`, `BellPullTests` and `BellShoveTests`. One more, `RealSteamTests`, runs in neither: it is started by hand with Steam open, see [steam-testing.md](steam-testing.md).
+One class is in no line and is skipped by the full run: `RealSteamTests`. It is started by hand with Steam open, see [steam-testing.md](steam-testing.md).
 
-**One full run.** About 25 minutes, or longer in a fresh clone. This gives it 60 minutes, because plain `python tools/unity.py` stops at 30:
+**One full run.** It took 37 minutes, and a fresh clone needs longer. This gives it 90 minutes, because plain `python tools/unity.py` stops at 30:
 
 ```powershell
-python tools/unity.py test ./game --mode PlayMode --output game/TestResults/playmode.xml --timeout 3600 --non-interactive -- -nographics
+python tools/unity.py test ./game --mode PlayMode --output game/TestResults/playmode.xml --timeout 5400 --non-interactive -- -nographics
 ```
 
-It must end with `exit 0`. Exit 8 means a test failed or the code did not compile: look for `Failed` in the `.xml` file.
+It must end with `exit 0`. Exit 8 means a test failed or the code did not compile: look for `Failed` in the `.xml` file. Its `total` was 478 at `b4627e8`. If it is lower and nobody removed a test, some did not run.
 
 **The zip.** Commit first, then:
 
@@ -86,7 +103,7 @@ It prints where the zip is. Keep the old plain-shapes zip as a fallback.
 
 ## 2. What to look at by hand (you, 30 minutes)
 
-Unzip the new zip and open **Project Lantern.exe**. Write down what feels wrong; you do not need to know why.
+The Producer tells you when the new zip is ready. Unzip it and open **Project Lantern.exe**. Write down what feels wrong; you do not need to know why.
 
 **Alone (15 minutes).** If you have a controller, use it for half of this time. Before you press anything: does music play on the start screen? Then press **Play**.
 
@@ -145,26 +162,8 @@ Then try leaving. After each step there must be one piece of music, one Bell and
 
 Also ask: *"Are you colour-blind?"* If somebody is, ask which attacks they mixed up and write them down.
 
-## 3. What you must decide
+## 3. Decisions
 
-On 2026-12-23 you left the decisions to the Producer. Those made for you are in [the decision log](decisions.md), and you can undo any of them. **Only the first row still needs you**, because only you can say it.
+You left the decisions to the Producer, also whether the new look joins the main game. The game has since become a sandbox, so the old questions about its design are answered in [the decision log](decisions.md). You can undo any of them by telling the Producer its number.
 
-| Question | What the Producer decided |
-|---|---|
-| Do you still like the look now that it moves? | You left this to the Producer, who accepted it for this build. Nothing joins the main game before you have seen it run |
-| Do outfits belong in the game? | **Yes, kept small:** one at a time, one rule each, no armour points. For example, with the Bell Coat, finishing a heal pushes small enemies away |
-| Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
-| Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Open until friends have played.** Watch whether they find it and enjoy it. Until then, no locked path may rely on height alone. If it spoils rooms, limit it |
-| Do you like the boss line in [plan-bosses.md](plan-bosses.md)? Six main bosses of different kinds, and two optional ones | **Yes**, and build Neverback, the wall-runner, second |
-| Do you like your biomes as [Districts](plan-biomes.md)? Six places inside the three areas, each with its own look, sound and one rule for moving. A draft on paper | **Yes** as the direction. The names may still change. It is not part of this build |
-
-**Changes to `design.md`** (section 5 of the [team plan](team-plan.md)). All made on 2026-12-23:
-
-| Change | In short |
-|---|---|
-| Outfits | Added, kept small |
-| Boss rewards | Winning always gives a new move or a weapon. Breaking the Boss Part gives an outfit or an upgrade |
-| Weapons | Each has its own Tether move. One new weapon per area |
-| Story | Added. Beating a boss changes the city |
-| Who draws | The Artist and Animator thread does all art and animation |
-| Style | Add "hand-drawn, elegant, with lamp heads and clock parts" |
+Still yours: money, anything public, and inviting friends.
