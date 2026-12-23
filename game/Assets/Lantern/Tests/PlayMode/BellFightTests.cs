@@ -307,13 +307,6 @@ namespace Lantern.Tests
             private void FixedUpdate() => Step?.Invoke();
         }
 
-        private IEnumerator GuestLeaves()
-        {
-            rig.Guest.ClientManager.StopConnection();
-            yield return HostGuestRig.WaitUntil(
-                () => HostGuestRig.SpiritsSeenBy(rig.Host).Length == 1, "the Guest to be gone");
-        }
-
         private IEnumerator SwingUntil(System.Func<bool> done, string what)
         {
             float deadline = Time.time + 10f;

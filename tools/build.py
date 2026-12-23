@@ -35,7 +35,10 @@ NOTICES = {
     "Newtonsoft.Json (comes with FishNet)": "Library/PackageCache/com.unity.nuget.newtonsoft-json@*/Third Party Notices.md",
 }
 
-# What the friends read. This is the only copy of the controls: change them here when a binding changes.
+# The controls, which the pause menu shows too. Change them there when a binding changes.
+CONTROLS = GAME / "Assets/Lantern/Resources/Controls.txt"
+
+# What the friends read.
 PLAY_ME = """PROJECT LANTERN - early test with plain shapes
 Build of {date}, version {commit}. Please do not pass it on.
 
@@ -49,23 +52,10 @@ Together (2 players), with both PCs on the same home network (same router or Wi-
   Host:   press Play. To find your address, press the Windows key, type cmd, press Enter,
           type ipconfig and press Enter. Read the "IPv4 Address" line, for example 192.168.1.20
   Friend: type that address into "Host address" and press Join.
-This copy cannot play over the internet. "Invite a friend" says a Steam file is missing:
-that is expected, so you do not need another copy.
+This copy cannot play over the internet, so the menu has no "Invite a friend". You do not need
+another copy.
 
-CONTROLS            KEYBOARD AND MOUSE        CONTROLLER (Xbox names in brackets)
-Move                A and D, or arrow keys    Left stick or D-pad
-Jump                Space                     South button (A)
-Dash                Left Shift or K           Right shoulder, right trigger or east button (B)
-Attack              Left mouse or J           West button (X)
-Swing up or down    Hold up or down (W and S, or arrows, or stick) while you attack
-Heal (hold)         F                         North button (Y)
-Give Light          Hold Heal while your Tether holds them
-Tether (hold)       Right mouse or L          Left trigger or left shoulder
-Aim the Tether      Mouse                     Right stick
-Tether on a friend  Hold to swing from them, tap to pull them. They break it with jump or dash.
-As a fallen Ghost   Move to float, Attack to shove
-Menu, to leave      Escape                    Start
-Full screen/window  Alt + Enter
+{controls}
 Close the game      Quit on the first screen, or Alt + F4
 
 HOW IT WORKS
@@ -93,6 +83,19 @@ IF SOMETHING BREAKS
 Send the developer this file (paste the line into the address bar of File Explorer):
   %USERPROFILE%\\AppData\\LocalLow\\DefaultCompany\\Project Lantern\\Player.log
 """
+
+
+def controls():
+    """The controls as a table. A row with one text for keyboard and controller runs on over both columns."""
+    rows = [("CONTROLS", "KEYBOARD AND MOUSE", "CONTROLLER (Xbox names in brackets)")]
+    for line in CONTROLS.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            rows.append([cell.strip() for cell in line.split("|")])
+    return "\n".join(f"{row[0]:<20}{row[1]:<26}{''.join(row[2:])}".rstrip() for row in rows)
+
+
+def play_me(date, commit):
+    return PLAY_ME.format(date=date, commit=commit, controls=controls())
 
 
 def git(*args):
@@ -181,7 +184,7 @@ def main():
         if path.name.lower() in STEAM_FILES or path.suffix == ".pdb":
             path.unlink()
     remove_pc_paths(folder)
-    (folder / "PLAY-ME.txt").write_text(PLAY_ME.format(date=date, commit=commit), encoding="utf-8")
+    (folder / "PLAY-ME.txt").write_text(play_me(date, commit), encoding="utf-8")
     (folder / "THIRD-PARTY-NOTICES.txt").write_text(notices(), encoding="utf-8")
 
     # Zip under another name first, so that an interrupted run cannot leave half a zip.

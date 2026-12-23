@@ -271,16 +271,6 @@ namespace Lantern.Tests
         private static int Clinks(LanternVitals spirit) =>
             spirit.TryGetComponent(out HitFeedback felt) ? felt.ClinksPlayed : 0;
 
-        private IEnumerator HoldAt(LanternVitals spirit, Vector2 there, float seconds)
-        {
-            float until = Time.time + seconds;
-            while (Time.time < until)
-            {
-                Place(spirit, there);
-                yield return new WaitForFixedUpdate();
-            }
-        }
-
         [TearDown]
         public void PutTheSwingBack()
         {

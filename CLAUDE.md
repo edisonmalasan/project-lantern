@@ -20,7 +20,9 @@ The user is the only developer and is new to Unity. Explain steps in plain Engli
 
 ### Open and play
 
-Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/StartScreen.unity` and press the Play button, then choose Play (Host, port 7770) or Join. Opening `Playable.unity` instead skips the menu and starts a solo game. Escape or the controller's Start button opens Resume and Leave.
+Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/StartScreen.unity` and press the Play button, then choose Play (Host, port 7770) or Join. Opening `Playable.unity` instead skips the menu and starts a solo game. Escape or the controller's Start button opens the pause menu.
+
+`GameOptions` holds the player's music level, effects level and camera shake, saved on their PC. Multiply every sound's volume by `MusicVolume` or `EffectsVolume`.
 
 `GameSession` starts, joins and leaves games; screens talk only to it. It uses Steam only in a built game started normally: the Editor, tests and command-line starts stay on the local network. No real Steam connection has run yet; see `docs/steam-testing.md`. To try two copies of a development build on one PC, start them with `-lantern-play` and `-lantern-join 127.0.0.1`.
 
@@ -86,7 +88,7 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 - Once the Clapper is broken, hold the Tether on the glowing point while the Bell is stuck in the floor: it stays down for up to 2 seconds and the friend's hits count double. Alone, it opens by itself.
 - One swing hurts the Clapper or the Bell, never both, and gives one Light: the first it touches, or the Clapper if both at once. A new Boss Part gets the same rule by setting its `Damageable.PartOf` on every PC.
 - When everyone falls, `BellBoss.Lost` tells every PC, once, how close it was and one thing the team did (`FightLoss`). `FightDirector.Tally` counts it on the Host.
-- `BellShake` shakes the camera for a Slam landing, the Clapper breaking and the final blow, and nothing else. `CameraShake.IsOn` is the player's saved choice.
+- `BellShake` shakes the camera for a Slam landing, the Clapper breaking and the final blow, and nothing else. `GameOptions.CameraShake` is the player's saved choice.
 - A Ghost's shove knocks away a Toll ring or a Slam's wave.
 - The room is wider than the screen, so every warning must be in view from either end: a Sweep and a Slam show the area that will hurt right across the room (`BellWarningViewTests`).
 - Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. The Host is drawn as Wick, gold, and the Guest as Reed, taller and green, the same on both screens; a white arrow head marks your own (`SpiritLook`).
@@ -96,6 +98,10 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 - The room is `Resources/BossArena.prefab`. `TestRoom.prefab` and the `TrainingDummy` are now only used by tests.
 - While snared, `LanternTether.HeldFast` stops jumping and dashing from shaking off the friend who came to pull.
 - Tests start from `BellTestBase`, where the Bell attacks only when a test calls `ForceAttack`.
+
+### Sound
+
+`GameSound` plays all music and effects, by watching what this PC already knows. The files in `Assets/Lantern/Resources/Audio` are made by `python tools/compose_audio.py --game` (needs numpy); never edit them by hand. What each sound means: `docs/sound-direction.md`.
 
 ### Run the tests
 
@@ -116,6 +122,14 @@ Network tests use `HostGuestRig` (`Assets/Lantern/Tests/PlayMode`): a real Host 
 
 Steam tests give `GameSession.Create` a `SteamStandIn`: a pretend Steam that connects over the local network.
 
+### Check without Unity
+
+```powershell
+python tools/check.py --library PATH   # PATH: a game/Library folder Unity made; leave it out if this copy has one
+```
+
+It compiles all code and checks `.meta` files, references, `Resources.Load` paths, files a crash damaged (cut off or filled with zeros), file sizes and the zip's texts. It never starts Unity, so it cannot show that the game works. `python tools/check_test.py --library PATH` proves that each check can fail; run it after changing `check.py`.
+
 ### Make a playtest build
 
 Close the Editor, then from the repo root:
@@ -126,7 +140,7 @@ python tools/build.py --dev  # a development build: it has -lantern-play and -la
 ```
 
 - It leaves out Valve's `steam_api64.dll` (see `docs/third-party.md`), so Steam play does not work in these zips.
-- The controls friends read are in `tools/build.py`. Change them there when a binding changes.
+- The controls players read, in the pause menu and in the zip, are in `Assets/Lantern/Resources/Controls.txt`. Change them there when a binding changes.
 - How to run a session: `docs/playtest.md`.
 
 ### Folders (inside `game/Assets`)

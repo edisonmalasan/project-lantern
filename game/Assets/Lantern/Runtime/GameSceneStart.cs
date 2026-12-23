@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// Sits in the game scene. Adds the pause menu, and when the scene was opened directly in the Editor
+    /// Sits in the game scene. Adds the pause menu and the sound, and when the scene was opened directly in the Editor
     /// starts a solo game. A solo game is a Host with no Guests.
     /// </summary>
     public sealed class GameSceneStart : MonoBehaviour
@@ -12,6 +12,7 @@ namespace Lantern
         {
             gameObject.AddComponent<PauseMenu>();
             gameObject.AddComponent<RoomBoss>();
+            GameSound.InGame(gameObject);
             if (GameSession.Current.State == SessionState.Idle)
                 GameSession.Current.Play();
         }

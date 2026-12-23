@@ -59,7 +59,7 @@ Start Steam on both PCs first, then the game on both PCs. Leave PC B on the star
 | Step | What you should see |
 |---|---|
 | PC A: press **Play** | You are in the room, playing as Host |
-| PC A: press **Escape** (controller: **Start**) | The pause menu shows Resume, **Invite a friend** and Leave |
+| PC A: press **Escape** (controller: **Start**) | The pause menu shows Resume, **Invite a friend**, Controls, Settings and Leave |
 | PC A: choose **Invite a friend** | Steam's friend list opens over the game |
 | PC A: invite the other account | PC B gets a Steam notification about an invitation to Spacewar |
 | PC B: accept it | PC B says "Joining...", then joins PC A's room, and each player sees both Lantern Spirits |
