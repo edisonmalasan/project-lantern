@@ -123,7 +123,11 @@ namespace Lantern
         }
 
         // A game that is torn down may destroy this without stopping it first.
-        private void OnDestroy() => ReleaseDevices();
+        private void OnDestroy()
+        {
+            players.Remove(this);
+            ReleaseDevices();
+        }
 
         private void ApplyOwnership()
         {
