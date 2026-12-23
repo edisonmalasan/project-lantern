@@ -9,12 +9,12 @@ export const grains = [];
 /** Firm ground has an unbroken pale line on its tops, and nowhere else. */
 export function topLine() { for (const p of pieces) if (FIRM.has(p.style) && above(p)) { pen([p[0], p[1]], 3.6); lift((i, a) => { rim[i] = Math.max(rim[i], a); }); } }
 /**
- * On ceilings and sides Firm ground has short separate glints instead, where an edge faces a lamp. A glint never runs through
- * a corner, or it would draw the steps of the Blocks. Loose ground has none.
+ * On ceilings and sides natural stone has short separate glints instead, where an edge faces a lamp. A glint never runs through
+ * a corner, or it would draw the steps of the Blocks. Loose ground has none, nor has a built wall: nothing on it is chipped.
  */
 export function glints() {
   for (const run of runs()) {
-    const { s, line, from, to } = run; if (!FIRM.has(run.style) || s.ny < -0.5 || dug(...s.air)) continue;
+    const { s, line, from, to } = run; if (run.style !== 'stone' || s.ny < -0.5 || dug(...s.air)) continue;
     const h = k => hash(s.x * 20 + s.dx * 3, s.y * 20 + s.dy * 3, 300 + k), long = Math.min(to - from - 0.1, 0.3 + 0.5 * h(0)); if (long < 0.24 || h(1) < 0.2) continue;
     const start = from + 0.05 + (to - from - 0.1 - long) * h(2), part = cut(line, s, start, start + long); if (part.length < 2) continue;
     const mid = part[part.length >> 1], much = facing(...mid, s.nx, s.ny); if (much < 0.12) continue;
