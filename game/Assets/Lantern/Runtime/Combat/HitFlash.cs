@@ -2,6 +2,13 @@ using UnityEngine;
 
 namespace Lantern
 {
+    /// <summary>A drawn thing of many parts, which shows a hit by itself.</summary>
+    public interface IShowsHits
+    {
+        /// <summary>It was hit: it turns as white as this says, for as long as this says.</summary>
+        void Flinch(HitFlash how);
+    }
+
     /// <summary>
     /// Turns something white for a moment on this screen. It is added when first needed. Hits that follow
     /// each other quickly flash softly, so that nothing blinks bright more than three times a second.
@@ -9,6 +16,7 @@ namespace Lantern
     public sealed class HitFlash : MonoBehaviour
     {
         private SpriteRenderer white;
+        private Material material;
         private float until;
         private float brightAt = float.NegativeInfinity;
         private float strength;
@@ -42,16 +50,15 @@ namespace Lantern
             }
             until = Time.time + settings.flashSeconds;
 
-            // A figure has many parts and turns them white by itself.
-            if (TryGetComponent(out SpiritFigure figure))
+            if (TryGetComponent(out IShowsHits drawn))
             {
-                figure.Flinch(this);
+                drawn.Flinch(this);
                 return;
             }
 
             if (white == null)
             {
-                SpriteRenderer body = GetComponentInChildren<SpriteRenderer>();
+                SpriteRenderer body = FirstSeen();
                 if (body == null)
                     return;
 
@@ -59,11 +66,22 @@ namespace Lantern
                 white = new GameObject("HitFlash").AddComponent<SpriteRenderer>();
                 white.transform.SetParent(body.transform, false);
                 white.sprite = body.sprite;
-                white.sharedMaterial = body.sharedMaterial;
+                // Turns a drawing white as well as a plain shape.
+                white.sharedMaterial = material = new Material(SpiritPictures.Shader);
+                material.SetFloat("_Flash", 1f);
                 white.sortingOrder = body.sortingOrder + 2;
             }
             white.color = new Color(1f, 1f, 1f, strength);
             white.enabled = true;
+        }
+
+        // Some things keep a see-through shape for the code, and are drawn by a child.
+        private SpriteRenderer FirstSeen()
+        {
+            foreach (SpriteRenderer part in GetComponentsInChildren<SpriteRenderer>())
+                if (part.enabled && part.color.a > 0f)
+                    return part;
+            return null;
         }
 
         private void Update()
@@ -71,5 +89,7 @@ namespace Lantern
             if (white != null)
                 white.enabled = IsFlashing;
         }
+
+        private void OnDestroy() => Destroy(material);
     }
 }

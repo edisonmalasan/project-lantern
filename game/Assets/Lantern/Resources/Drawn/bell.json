@@ -1,0 +1,215 @@
+{
+ "name": "bell",
+ "pixelsPerUnit": 150,
+ "width": 1024,
+ "height": 1972,
+ "parts": [
+  {
+   "name": "body",
+   "x": 6,
+   "y": 6,
+   "width": 384,
+   "height": 594,
+   "hingeX": 192,
+   "hingeY": 348
+  },
+  {
+   "name": "outline",
+   "x": 396,
+   "y": 6,
+   "width": 420,
+   "height": 528,
+   "hingeX": 210,
+   "hingeY": 264
+  },
+  {
+   "name": "wound",
+   "x": 6,
+   "y": 606,
+   "width": 312,
+   "height": 495,
+   "hingeX": 156,
+   "hingeY": 243
+  },
+  {
+   "name": "wound-open",
+   "x": 324,
+   "y": 606,
+   "width": 366,
+   "height": 489,
+   "hingeX": 183,
+   "hingeY": 243
+  },
+  {
+   "name": "pale-line",
+   "x": 6,
+   "y": 1107,
+   "width": 366,
+   "height": 480,
+   "hingeX": 183,
+   "hingeY": 240
+  },
+  {
+   "name": "eye-open",
+   "x": 378,
+   "y": 1107,
+   "width": 192,
+   "height": 192,
+   "hingeX": 42,
+   "hingeY": 144
+  },
+  {
+   "name": "eye-slam",
+   "x": 576,
+   "y": 1107,
+   "width": 192,
+   "height": 192,
+   "hingeX": 42,
+   "hingeY": 144
+  },
+  {
+   "name": "eye-sweep",
+   "x": 774,
+   "y": 1107,
+   "width": 192,
+   "height": 192,
+   "hingeX": 42,
+   "hingeY": 144
+  },
+  {
+   "name": "eye-toll",
+   "x": 6,
+   "y": 1593,
+   "width": 192,
+   "height": 192,
+   "hingeX": 42,
+   "hingeY": 144
+  },
+  {
+   "name": "eye-snare",
+   "x": 204,
+   "y": 1593,
+   "width": 192,
+   "height": 192,
+   "hingeX": 42,
+   "hingeY": 144
+  },
+  {
+   "name": "clapper",
+   "x": 402,
+   "y": 1593,
+   "width": 144,
+   "height": 183,
+   "hingeX": 72,
+   "hingeY": 30
+  },
+  {
+   "name": "trolley",
+   "x": 552,
+   "y": 1593,
+   "width": 180,
+   "height": 120,
+   "hingeX": 90,
+   "hingeY": 63
+  },
+  {
+   "name": "eye-closed",
+   "x": 738,
+   "y": 1593,
+   "width": 135,
+   "height": 108,
+   "hingeX": 0,
+   "hingeY": 108
+  },
+  {
+   "name": "eye-dim",
+   "x": 879,
+   "y": 1593,
+   "width": 135,
+   "height": 93,
+   "hingeX": 0,
+   "hingeY": 108
+  },
+  {
+   "name": "slab",
+   "x": 6,
+   "y": 1791,
+   "width": 102,
+   "height": 93,
+   "hingeX": 51,
+   "hingeY": 78
+  },
+  {
+   "name": "hand",
+   "x": 114,
+   "y": 1791,
+   "width": 288,
+   "height": 90,
+   "hingeX": 0,
+   "hingeY": 45
+  },
+  {
+   "name": "tooth",
+   "x": 408,
+   "y": 1791,
+   "width": 66,
+   "height": 87,
+   "hingeX": 33,
+   "hingeY": 6
+  },
+  {
+   "name": "lip-half",
+   "x": 480,
+   "y": 1791,
+   "width": 210,
+   "height": 81,
+   "hingeX": 9,
+   "hingeY": 21
+  },
+  {
+   "name": "lip",
+   "x": 6,
+   "y": 1890,
+   "width": 402,
+   "height": 75,
+   "hingeX": 201,
+   "hingeY": 18
+  },
+  {
+   "name": "diamond",
+   "x": 414,
+   "y": 1890,
+   "width": 54,
+   "height": 60,
+   "hingeX": 27,
+   "hingeY": 30
+  },
+  {
+   "name": "chain",
+   "x": 474,
+   "y": 1890,
+   "width": 24,
+   "height": 57,
+   "hingeX": 12,
+   "hingeY": 28.275
+  },
+  {
+   "name": "hours",
+   "x": 504,
+   "y": 1890,
+   "width": 252,
+   "height": 54,
+   "hingeX": 126,
+   "hingeY": 225
+  },
+  {
+   "name": "shard",
+   "x": 762,
+   "y": 1890,
+   "width": 45,
+   "height": 39,
+   "hingeX": 21,
+   "hingeY": 18
+  }
+ ]
+}

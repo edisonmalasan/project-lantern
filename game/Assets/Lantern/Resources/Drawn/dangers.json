@@ -1,0 +1,161 @@
+{
+ "name": "dangers",
+ "pixelsPerUnit": 100,
+ "width": 1024,
+ "height": 748,
+ "parts": [
+  {
+   "name": "slam-column",
+   "x": 6,
+   "y": 6,
+   "width": 256,
+   "height": 668,
+   "hingeX": 128,
+   "hingeY": 666
+  },
+  {
+   "name": "glow",
+   "x": 268,
+   "y": 6,
+   "width": 202,
+   "height": 202,
+   "hingeX": 101,
+   "hingeY": 101
+  },
+  {
+   "name": "snare-mark",
+   "x": 476,
+   "y": 6,
+   "width": 108,
+   "height": 140,
+   "hingeX": 54,
+   "hingeY": 70
+  },
+  {
+   "name": "snare-cage",
+   "x": 590,
+   "y": 6,
+   "width": 128,
+   "height": 128,
+   "hingeX": 64,
+   "hingeY": 64
+  },
+  {
+   "name": "wave",
+   "x": 724,
+   "y": 6,
+   "width": 184,
+   "height": 122,
+   "hingeX": 92,
+   "hingeY": 117
+  },
+  {
+   "name": "puff",
+   "x": 914,
+   "y": 6,
+   "width": 82,
+   "height": 82,
+   "hingeX": 41,
+   "hingeY": 41
+  },
+  {
+   "name": "slam-tooth",
+   "x": 6,
+   "y": 680,
+   "width": 64,
+   "height": 60,
+   "hingeX": 32,
+   "hingeY": 58
+  },
+  {
+   "name": "sweep-hand",
+   "x": 76,
+   "y": 680,
+   "width": 142,
+   "height": 56,
+   "hingeX": 54,
+   "hingeY": 28
+  },
+  {
+   "name": "snare-band",
+   "x": 224,
+   "y": 680,
+   "width": 144,
+   "height": 44,
+   "hingeX": 72,
+   "hingeY": 12
+  },
+  {
+   "name": "ring",
+   "x": 374,
+   "y": 680,
+   "width": 58,
+   "height": 32,
+   "hingeX": 29,
+   "hingeY": 16
+  },
+  {
+   "name": "origin",
+   "x": 438,
+   "y": 680,
+   "width": 56,
+   "height": 32,
+   "hingeX": 26,
+   "hingeY": 16
+  },
+  {
+   "name": "sweep-edge",
+   "x": 500,
+   "y": 680,
+   "width": 40,
+   "height": 24,
+   "hingeX": 20,
+   "hingeY": 8
+  },
+  {
+   "name": "ring-end",
+   "x": 546,
+   "y": 680,
+   "width": 68,
+   "height": 18,
+   "hingeX": 34,
+   "hingeY": 9
+  },
+  {
+   "name": "flat",
+   "x": 620,
+   "y": 680,
+   "width": 16,
+   "height": 16,
+   "hingeX": 8,
+   "hingeY": 8
+  },
+  {
+   "name": "ring-minute",
+   "x": 642,
+   "y": 680,
+   "width": 24,
+   "height": 8,
+   "hingeX": 12,
+   "hingeY": 4
+  },
+  {
+   "name": "ring-hour",
+   "x": 672,
+   "y": 680,
+   "width": 52,
+   "height": 8,
+   "hingeX": 26,
+   "hingeY": 4
+  },
+  {
+   "name": "streak",
+   "x": 730,
+   "y": 680,
+   "width": 200,
+   "height": 8,
+   "hingeX": 100,
+   "hingeY": 4
+  }
+ ]
+}

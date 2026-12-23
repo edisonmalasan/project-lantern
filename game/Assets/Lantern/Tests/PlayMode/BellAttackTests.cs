@@ -189,13 +189,13 @@ namespace Lantern.Tests
             settings.slamDamage = settings.sweepDamage = settings.tollDamage = 0;
             yield return EnterArena();
             yield return StartFight();
-            SpriteRenderer body = Part(bellOnGuest, "Bell/Body");
+            SpriteRenderer body = Part(bellOnGuest, "Body");
             Color resting = body.color;
 
             var colours = new System.Collections.Generic.List<Color> { resting };
             foreach (BellMove move in new[] { BellMove.Slam, BellMove.Sweep, BellMove.Toll })
             {
-                string shape = move switch { BellMove.Slam => "Bell/Tooth", BellMove.Sweep => "Bell/Fin", _ => "Bell/Core" };
+                string shape = move switch { BellMove.Slam => "Tooth", BellMove.Sweep => "Fin", _ => "Core" };
                 Assert.IsFalse(Part(bellOnGuest, shape).enabled, $"{move}: the shape is not there before.");
 
                 yield return Attack(move, guestOnHost);

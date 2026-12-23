@@ -13,7 +13,7 @@ namespace Lantern
     /// </summary>
     // Before the thread of light is drawn, which starts at the flame.
     [DefaultExecutionOrder(-20)]
-    public sealed class SpiritFigure : MonoBehaviour
+    public sealed class SpiritFigure : MonoBehaviour, IShowsHits
     {
         // From the middle of the body to its feet.
         private const float Feet = 0.4f;
@@ -94,7 +94,7 @@ namespace Lantern
         }
 
         /// <summary>It was hurt, or hit: it flashes as this says, and flinches.</summary>
-        internal void Flinch(HitFlash how)
+        public void Flinch(HitFlash how)
         {
             flash = how;
             hurtUntil = Time.time + SpiritPictures.Motion[SpiritMove.Hurt].seconds;
@@ -313,9 +313,9 @@ namespace Lantern
             if (movement.enabled)
                 return movement.IsDashing;
 
-            // Nothing else moves a player this fast and this level.
+            // Nothing else moves a player this fast and this level, except a swing on a thread.
             float dash = movement.Settings.dashSpeed;
-            return Mathf.Abs(speed.x) > dash * 0.7f && Mathf.Abs(speed.y) < dash * 0.1f;
+            return tether.Shown == null && Mathf.Abs(speed.x) > dash * 0.7f && Mathf.Abs(speed.y) < dash * 0.1f;
         }
 
         /// <summary>
