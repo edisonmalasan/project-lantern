@@ -177,6 +177,12 @@ namespace Lantern
         }
 
         /// <summary>
+        /// Whether to offer Invite: a Host, in a copy that can use Steam. It is also true while Steam is closed,
+        /// because Invite then says what to do about it.
+        /// </summary>
+        public bool CanOfferInvite => IsHost && steam != null && !steam.Service.CanNeverStart;
+
+        /// <summary>
         /// Opens Steam's friend list so the Host can invite a friend. When that cannot be done,
         /// Notice says why and what to do.
         /// </summary>

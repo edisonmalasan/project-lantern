@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -27,6 +28,8 @@ namespace Lantern.Tests
             float onHost = View(host).BarFill, onGuest = View(hostOnGuest).BarFill;
             Assert.That(onHost, Is.InRange(0.2f, 0.7f), "The bar on the Ghost's screen.");
             Assert.That(onGuest, Is.InRange(0.2f, 0.7f), "The bar on the friend's screen.");
+            Assert.Less(Drawn(host, "OwnMarker").max.y, Drawn(host, "ReviveBar").min.y,
+                "The fallen player sees the bar over the arrow head, not on it.");
             yield return new WaitForSeconds(0.5f);
             Assert.Greater(View(host).BarFill, onHost + 0.1f, "The bar grows longer.");
             Assert.Greater(View(hostOnGuest).BarFill, onGuest + 0.1f);
@@ -159,5 +162,11 @@ namespace Lantern.Tests
             Assert.AreEqual(5, host.Health);
             Assert.AreEqual(4, host.Light);
         }
+
+        /// <summary>The space that pictures of this name take up on the screen of this Lantern Spirit.</summary>
+        private static Bounds Drawn(LanternVitals spirit, string name) => spirit.GetComponentsInChildren<SpriteRenderer>()
+            .Where(part => part.enabled && (part.name == name || part.transform.parent.name == name))
+            .Select(part => part.bounds)
+            .Aggregate((a, b) => { a.Encapsulate(b); return a; });
     }
 }

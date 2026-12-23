@@ -42,6 +42,13 @@ namespace Lantern
             }
             until = Time.time + settings.flashSeconds;
 
+            // A figure has many parts and turns them white by itself.
+            if (TryGetComponent(out SpiritFigure figure))
+            {
+                figure.Flinch(this);
+                return;
+            }
+
             if (white == null)
             {
                 SpriteRenderer body = GetComponentInChildren<SpriteRenderer>();

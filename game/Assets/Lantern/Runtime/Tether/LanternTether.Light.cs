@@ -88,6 +88,7 @@ namespace Lantern
             int amount = LightToPass(friend);
             vitals.AddLight(-amount);
             friend.vitals.AddLight(amount);
+            FightDirector.For(NetworkManager).Tally.AddLight(amount);
         }
     }
 }

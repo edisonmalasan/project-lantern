@@ -20,10 +20,13 @@ namespace Lantern.Tests
         private LanternMovement guest;
         private Camera view;
         private RoomBounds room;
+        private bool shakeWasOn;
 
         [SetUp]
         public void CreateRig()
         {
+            shakeWasOn = GameOptions.CameraShake;
+            GameOptions.CameraShake = true;
             rig = new HostGuestRig();
             hostInput = new ScriptedInput();
             guestInput = new ScriptedInput();
@@ -33,6 +36,7 @@ namespace Lantern.Tests
         [UnityTearDown]
         public IEnumerator ShutDownRig()
         {
+            GameOptions.CameraShake = shakeWasOn;
             foreach (GameObject thing in scenery)
                 Object.Destroy(thing);
             scenery.Clear();
@@ -81,6 +85,51 @@ namespace Lantern.Tests
             guest.Teleport(new Vector2(0f, RestingY));
             yield return new WaitForSeconds(0.5f);
             AssertCloseTo(room.Area.center, "a tiny room");
+        }
+
+        [UnityTest]
+        public IEnumerator AShakeMovesTheViewNeverLeavesTheRoomAndEnds()
+        {
+            yield return Play();
+            // The room the Bell is in is no taller than the view: the camera has no space to move up or down.
+            room.Set(new Vector2(-15f, -1f), new Vector2(15f, 13f));
+            view.aspect = 16f / 9f;
+            var follow = view.GetComponent<FollowCamera>();
+            foreach (float x in new[] { -10f, 0f, 7f })
+            {
+                guest.Teleport(new Vector2(x, RestingY));
+                yield return new WaitForSeconds(0.5f);
+                Vector2 before = view.transform.position;
+
+                follow.Shake(0.4f, 0.5f);
+                follow.Shake(0.1f, 5f);
+                float up = 0f, began = Time.time;
+                while (Time.time - began < 0.7f)
+                {
+                    yield return null;
+                    AssertInsideRoom($"shaking at {x}");
+                    up = Mathf.Max(up, Mathf.Abs(view.transform.position.y - before.y));
+                }
+
+                Assert.Greater(up, 0.05f, "it shook up and down");
+                Assert.AreEqual(0f, follow.ShakeNow, "a weaker shake does not make a stronger one longer");
+                Assert.AreEqual(guest.Settings.cameraSize, view.orthographicSize);
+                Assert.Less(Vector2.Distance(before, view.transform.position), 0.01f, "back where it was");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator APlayerCanTurnTheShakeOff()
+        {
+            yield return Play();
+            GameOptions.CameraShake = false;
+            var follow = view.GetComponent<FollowCamera>();
+
+            follow.Shake(1f, 1f);
+
+            Assert.AreEqual(0f, follow.ShakeNow);
+            yield return null;
+            Assert.AreEqual(guest.Settings.cameraSize, view.orthographicSize);
         }
 
         [UnityTest]

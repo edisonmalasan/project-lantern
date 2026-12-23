@@ -79,8 +79,8 @@ namespace Lantern
         /// <summary>Owning player only: how often this player has heard a friend's thread take hold.</summary>
         public int SoundsPlayed { get; private set; }
 
-        /// <summary>Host only: a friend's pull of this player has just been allowed.</summary>
-        internal event Action PulledByFriend;
+        /// <summary>Host only: this friend's pull of this player has just been allowed.</summary>
+        internal event Action<LanternTether> PulledByFriend;
 
         /// <summary>
         /// Owning player only: while true, jumping and dashing do not shake off a friend, so that a player who is
@@ -373,11 +373,11 @@ namespace Lantern
         {
             TetherTarget shown = Shown;
             if (Time.time < pullThreadUntil && !Gone(pullThread))
-                end = pullThread.position;
+                end = Heart(pullThread);
             else if (shown != null)
-                end = shown.transform.position;
+                end = Heart(shown.transform);
             else if (Time.time < flyFrom + FlySeconds && !Gone(flyTo))
-                end = Vector3.Lerp(transform.position, flyTo.position, (Time.time - flyFrom) / FlyOutSeconds);
+                end = Vector3.Lerp(Heart(transform), Heart(flyTo), (Time.time - flyFrom) / FlyOutSeconds);
             else
             {
                 end = default;
@@ -385,6 +385,10 @@ namespace Lantern
             }
             return true;
         }
+
+        /// <summary>Where a thread joins something: at a player's flame, or in the middle of anything else.</summary>
+        private static Vector3 Heart(Transform thing) =>
+            thing.TryGetComponent(out SpiritFigure figure) ? figure.Heart : thing.position;
 
         // A player who left may be kept, switched off, for reuse instead of destroyed.
         private static bool Gone(Transform player) => player == null || !player.gameObject.activeInHierarchy;
@@ -521,7 +525,7 @@ namespace Lantern
             friend.hostPulledUntil = Time.time + settings.pullTime;
             // A pull counts as its whole time of pull, then the free time.
             friend.hostFreeAt = Mathf.Max(friend.hostFreeAt, friend.hostPulledUntil + settings.reattachDelay);
-            friend.PulledByFriend?.Invoke();
+            friend.PulledByFriend?.Invoke(this);
             friend.Pull(NetworkObject);
         }
 

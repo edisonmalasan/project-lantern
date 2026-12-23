@@ -20,7 +20,9 @@ The user is the only developer and is new to Unity. Explain steps in plain Engli
 
 ### Open and play
 
-Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/StartScreen.unity` and press the Play button, then choose Play (Host, port 7770) or Join. Opening `Playable.unity` instead skips the menu and starts a solo game. Escape or the controller's Start button opens Resume and Leave.
+Unity Hub > Add > choose the `game` folder (or run `unity open ./game`). In the Project window open `Assets/Lantern/Scenes/StartScreen.unity` and press the Play button, then choose Play (Host, port 7770) or Join. Opening `Playable.unity` instead skips the menu and starts a solo game. Escape or the controller's Start button opens the pause menu.
+
+`GameOptions` holds the player's music level, effects level and camera shake, saved on their PC. Multiply every sound's volume by `MusicVolume` or `EffectsVolume`.
 
 `GameSession` starts, joins and leaves games; screens talk only to it. It uses Steam only in a built game started normally: the Editor, tests and command-line starts stay on the local network. No real Steam connection has run yet; see `docs/steam-testing.md`. To try two copies of a development build on one PC, start them with `-lantern-play` and `-lantern-join 127.0.0.1`.
 
@@ -70,15 +72,26 @@ A fallen player with a friend standing is a Ghost: Move floats it, attack shoves
 - A Ghost stays inside the room's `RoomBounds`. `FallReturn` leaves a Ghost alone.
 - To push a Ghost, call `AddVelocity` on its owner's PC. It takes control back from anything that calls `TakeControl`.
 
+### How a Lantern Spirit looks
+
+The figures are drawn in `docs/design-system`, and the game shows them with `SpiritFigure`. It is only a picture: it reads what each PC already knows, and nothing in the game reads it.
+
+- To change a drawing or a move, change `docs/design-system/art`, run `node docs/design-system/tools/build-parts.mjs`, then `node docs/design-system/tools/check-csharp.mjs`. Never edit `Assets/Lantern/Resources/Figures` by hand.
+- The Lantern Spirit's own SpriteRenderer is see-through but still in charge: switch it off and the figure hides, hold it still and the figure holds still.
+- How it is built, and what is still plain shapes: `docs/design-system/unity.md`.
+
 ### The boss
 
 The game room is the arena of the boss, the Bell. It hangs still until somebody hits the Clapper under it: jump and swing up. When everyone falls the fight starts again by itself, and a beaten Bell hangs again after 8 seconds.
 
 - With two players standing, a diamond can mark one, who is then snared (held fast for 4 seconds, then hurt). The friend frees them by tapping the Tether on them or hitting the Snare 3 times.
 - Once the Clapper is broken, hold the Tether on the glowing point while the Bell is stuck in the floor: it stays down for up to 2 seconds and the friend's hits count double. Alone, it opens by itself.
+- One swing hurts the Clapper or the Bell, never both, and gives one Light: the first it touches, or the Clapper if both at once. A new Boss Part gets the same rule by setting its `Damageable.PartOf` on every PC.
+- When everyone falls, `BellBoss.Lost` tells every PC, once, how close it was and one thing the team did (`FightLoss`). `FightDirector.Tally` counts it on the Host.
+- `BellShake` shakes the camera for a Slam landing, the Clapper breaking and the final blow, and nothing else. `GameOptions.CameraShake` is the player's saved choice.
 - A Ghost's shove knocks away a Toll ring or a Slam's wave.
 - The room is wider than the screen, so every warning must be in view from either end: a Sweep and a Slam show the area that will hurt right across the room (`BellWarningViewTests`).
-- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. Your own Lantern Spirit has an arrow head over it; a friend's is green with a notch (`SpiritLook`).
+- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. Your own Lantern Spirit is drawn as Wick, gold with an arrow head over it; a friend's as Reed, taller and green (`SpiritLook`).
 - What hurts or can be hit is a box and is drawn with `Art/Square.png`; hooks and glows stay round.
 - Tune numbers in `Assets/Lantern/Resources/BellSettings.asset`.
 - The code is in `Lantern/Runtime/Boss`. `BellBoss` holds the Host's rules, each attack is a `BellPattern` class and `BellLook` draws it. `RoomBoss` (added by `GameSceneStart`) hangs the Bell in the scene's `BossArena` once this PC hosts.
@@ -115,7 +128,7 @@ python tools/build.py --dev  # a development build: it has -lantern-play and -la
 ```
 
 - It leaves out Valve's `steam_api64.dll` (see `docs/third-party.md`), so Steam play does not work in these zips.
-- The controls friends read are in `tools/build.py`. Change them there when a binding changes.
+- The controls players read, in the pause menu and in the zip, are in `Assets/Lantern/Resources/Controls.txt`. Change them there when a binding changes.
 - How to run a session: `docs/playtest.md`.
 
 ### Folders (inside `game/Assets`)

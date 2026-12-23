@@ -4,7 +4,7 @@
 
 Written 2026-12-23. This is step 2 of the build order in the [design](design.md). Nothing here gets built until friends have played the first test and you approve this. All names (rooms, enemies, materials) are working names. All times and costs are guesses until someone plays them.
 
-**The idea:** walk a short route that teaches one thing per room, beat the Bell, craft a new move from its Clapper, and use it to open the way up.
+**The idea:** walk a short route that teaches one thing per room, beat the Bell, craft a new move from its Spring, and use it to open the way up.
 
 ## 1. The first 30 minutes
 
@@ -21,7 +21,7 @@ Written 2026-12-23. This is step 2 of the build order in the [design](design.md)
 | 17–20 | **Broken Crossing:** everything together | Optional two-lever treasure |
 | 20–22 | **Checkpoint.** Open the shortcut, go to the Base, craft | The same |
 | 22–28 | **The Bell.** Lose a few times, then win | Snare rescues and the weak point. Revive each other |
-| 28–29 | At the Base, craft the **Reel** from the Clapper | Each player crafts their own |
+| 28–29 | At the Base, craft the **Reel** from the Bell's Spring | Each player crafts their own |
 | 29–30 | **Shaft:** tap a high hook and fly up | Climb together |
 
 A new player may well spend longer on the Bell. That is fine: the shortcut makes crafting and coming back quick.
@@ -57,7 +57,7 @@ One **screen** is what the camera shows now: about 25 units wide and 14 tall. A 
 | 7 Long Walk | Ranged danger | 1.5 | Dash past shots, close in | Nothing but enemies | – |
 | 8 Broken Crossing | Test of everything | 2 | Swinging with enemies near | Two hook pits | Swinging |
 | 9 Checkpoint | Rest before the boss | 1 | Checkpoint, shortcut | Shortcut gate | Hit its lever |
-| 10 The Bell | Boss (already built) | 1.2 | – | The Bell | Beating it gives the Clapper |
+| 10 The Bell | Boss (already built) | 1.2 | – | The Bell | Beating it gives the Bell's Spring |
 | 11 Shaft | Try the new move | 1.5, tall | Reel | Ledges 8 high | Reel hooks |
 | 12 High Room | Last materials, a view of what comes later | 1 | Reel with enemies | End of the area | – |
 
@@ -75,7 +75,7 @@ A pit never hurts: you return to the side you came from. Every required path can
 
 **One thing to check first.** Reading the code (not testing it): on a hook you can press jump, grab again, press jump again, and climb higher each time. So "too high" may not stop a good player. That is why the area's one locked door is a special hook, not a height.
 
-## 3. The new move, made from the Clapper
+## 3. The new move, made from the Bell's Spring
 
 | Choice | What it does | Opens | Work and risk |
 |---|---|---|---|
@@ -94,30 +94,68 @@ The blade starts as it is now: forward, up and down, 3 swings a second, down hit
 | Upgrade | What changes in play |
 |---|---|
 | **Lunge** | Attack during a dash: a long stab that carries you through small enemies |
-| **Spring Edge** | A down hit gives your air dash back, so you can bounce and dash from enemy to enemy |
+| **Bounce Edge** | A down hit gives your air dash back, so you can bounce and dash from enemy to enemy |
 | **Circle Cut** | Attack while swinging on the Tether: the blade hits all around you |
-| **Turn Back** (cut first if short on time) | Hit a thrown ball and it flies back at the thrower |
+
+**Turn Back** (hit a thrown ball back at the thrower) is cut from this area.
 
 ## 5. Materials and recipes
 
-Three materials. **Scrap** comes from scrap piles you cut (3 each) and from enemies (1 each). **Glowbud** is a plant. The **Clapper** is the Bell's Boss Part. Each player can take each pile and plant once per World, so a friend who joins later misses nothing.
+| Material | Where from |
+|---|---|
+| **Scrap** | Scrap piles you cut (3 each) and enemies (1 each) |
+| **Glowbud** | Plants |
+| **Bell's Spring** | Beating the Bell, always |
+| **Clapper**, the Bell's Boss Part | Beating the Bell in a fight where its Clapper was broken |
+
+Everyone present at the win gets the same boss rewards, Ghosts too. Nothing is paid for a fight you lose. The Bell can be fought again, so a missed Clapper costs one more win at most. Only the Reel is ever required. Each player can take each pile and plant once per World, so a friend who joins later misses nothing.
+
+**Smallest version:** one weapon and two outfits.
+
+| Item | Cost | Enough by |
+|---|---|---|
+| Fast blade | You start with it | Start |
+| Lamplighter's Coat (outfit) | You start with it | Start |
+| Lunge (blade upgrade) | 6 Scrap | Room 4 |
+| Reel (new move) | 1 Bell's Spring | First win |
+| Bell Coat (outfit) | 1 Clapper, 6 Scrap | First win with the Clapper broken |
+
+All are made at the Base. This needs 12 Scrap; rooms 4 and 5 hold 15, before the Bell.
+
+**Full version adds:**
 
 | Make | Where | Cost | Enough by |
 |---|---|---|---|
-| Lunge | Base | 6 Scrap | Rooms 2 and 4 |
-| Spring Edge | Base | 6 Scrap, 2 Glowbud | Checkpoint |
+| Bounce Edge | Base | 6 Scrap, 2 Glowbud | Checkpoint |
 | Circle Cut | Base | 8 Scrap, 3 Glowbud | Checkpoint |
 | +1 health (once) | Checkpoint | 4 Glowbud | Checkpoint, if you visited the Garden |
 | Lamp Room: +3 Light storage for everyone | Base | 10 Scrap | Any time, one per World |
-| Reel | Base | 1 Clapper | 1 Bell win |
-| Turn Back | Base | 6 Scrap, 3 Glowbud | Room 12 |
 
-The recipes need 36 Scrap and 12 Glowbud. The rooms hold more, so nobody ever has to farm (enemy drops are extra):
+Together the recipes need 36 Scrap and 9 Glowbud. The rooms hold more, so nobody ever has to farm (enemy drops are extra). The Level Designer may move piles and plants, as long as the totals and the "enough by" column still hold:
 
 | In room | 2 | 4 | 5 | 6 | 7 | 8 | 11 | 12 | Total |
 |---|---|---|---|---|---|---|---|---|---|
 | Scrap | 3 | 9 | 6 | 3 | 6 | 9 | 3 | 6 | **45** |
 | Glowbud | – | 1 | 1 | 4 | 1 | 2 | 2 | 3 | **14** |
+
+### Outfits (a proposed addition to the design; needs the user's yes)
+
+One is worn at a time, changed at the Base or a checkpoint. An outfit changes one rule. It never changes speed, jump, reach or the size of what can be hit.
+
+| Outfit | Its rule | With a friend |
+|---|---|---|
+| **Lamplighter's Coat** | Healing takes 0.6 s instead of 0.8 | Passing Light also takes 0.6 s |
+| **Bell Coat** | Every 20 s, one hit rings off and does no damage. Not the Snare: that is for a friend to solve | A friend tethered to you can use the ring instead |
+
+### Small rewards for exploring
+
+These make secrets differ from each other. None makes a player stronger, so none needs balancing.
+
+| Reward | What it does | Kept by |
+|---|---|---|
+| **Street lamp** | Hit a dark lamp in a hidden spot and it stays lit. One more light also shows in the view from the Base | World |
+| **Keepsake** | A small object that appears on a shelf at the Base, for everyone to see | World |
+| **Thread pattern** | Changes how your Tether is drawn: beads, a braid, dashes. Never its colour, because colours carry meaning | Player |
 
 ## 6. Small enemies
 
@@ -150,7 +188,7 @@ Three. **Touching them does not hurt.** Only an attack hurts, and every attack h
 
 **Left out:** other weapons, Residents and Quests, Seasonal Events, enemies you can Tether to, a second boss, a harder Bell, choosing between upgrades, more than one kind of Base room, rivalry, running your World without the Host, and lowering an advanced Guest's power.
 
-**Smallest version worth building first:** rooms 1, 3, 4, 5, 9, 10 and 11, one enemy (Trundler), Scrap only, Lunge and Reel, plain shapes, nothing saved. It answers one question: is "explore, beat, craft, open" fun? If not, do not build the rest.
+**Smallest version worth building first:** rooms 1, 3, 4, 5, 9, 10 and 11, one enemy (Trundler), Scrap only, Lunge, the Reel and the Bell Coat, plain shapes, nothing saved. It answers one question: is "explore, beat, craft, open" fun? If not, do not build the rest.
 
 **Build steps**
 
@@ -161,7 +199,7 @@ Three. **Touching them does not hurt.** Only an attack hurts, and every attack h
 5. Trundler.
 6. Scrap, the bench and recipes (each player's own).
 7. The Reel and reel hooks.
-8. The Bell stays beaten and gives the Clapper.
+8. The Bell stays beaten and gives its Spring, and the Clapper if that was broken. Then the two outfits.
 9. **Playtest the smallest version.**
 10. Saving: the player's gear and recipes, and the World's progress and Base.
 11. The other rooms, two enemies, the other upgrades, shortcut, levers and Lamp Room.
@@ -173,9 +211,10 @@ Three. **Touching them does not hurt.** Only an attack hurts, and every attack h
 | Question | I recommend |
 |---|---|
 | Which new move? | The Reel, because it grows out of the Tether and is cheap to build. |
-| You can beat the Bell without breaking the Clapper. Do you still get it? | Yes, every player present gets one on a win, so nobody is stuck. |
+| Do outfits belong in the game? | Yes, if they stay this small: one worn at a time, one rule each. |
+| Should winning and breaking a part give different rewards? | Yes. A win always gives the Bell's Spring for the Reel, so nobody is stuck. Breaking the Clapper first adds the Bell Coat's material. |
 | Can the Bell be fought again after a win? | Yes, with a lever to wake it, so a friend who joins later can have the fight. |
-| When alone, the design says "some materials drop". Which? | Half your Scrap and Glowbud, waiting where you fell, and never a Clapper. |
+| When alone, the design says "some materials drop". Which? | Half your Scrap and Glowbud. They wait where you fell until you collect them, however often you fall. Never a Spring or a Clapper. |
 | With friends, what if you fall far from everyone and become a Ghost? | After 10 seconds you may choose to return to the checkpoint, so you are not left waiting. |
 | Are all blade upgrades on at once? | Yes for this area, and choosing between them comes with the next one. |
 | A friend joins after you have taken the scrap and plants. Can they still take them? | Yes, each player once per World, so they can craft too. |

@@ -15,14 +15,19 @@ namespace Lantern
     {
         private readonly SyncVar<int> health = new();
         private readonly SyncVar<int> light = new();
+        // For drawing only: no rule may read it.
+        private readonly SyncVar<bool> healShown = new();
 
         // Host only.
         private readonly HashSet<(AttackSource, int)> countedAttacks = new();
         private float hostProtectedUntil, hostHealDoneAt;
+        // How often the Host has hurt this player by itself, and how many of those the owner has been told of.
+        private int hostHurts;
 
         // Owning player only.
         private readonly HashSet<(AttackSource, int)> touchedAttacks = new();
         private float protectedUntil, healDoneAt;
+        private int hostHurtsSeen;
 
         /// <summary>Owning player only: push the Lantern Spirit away at this velocity.</summary>
         public event Action<Vector2> KnockedBack;
@@ -39,6 +44,12 @@ namespace Lantern
         /// <summary>Owning player only: true while healing, when movement should be nearly still.</summary>
         public bool ShouldStandStill => healDoneAt > 0f;
 
+        /// <summary>
+        /// For drawing only: healing, as this screen knows it. The owner knows at once, the others when the Host
+        /// says so.
+        /// </summary>
+        public bool ShowsHealing => IsOwner ? ShouldStandStill : healShown.Value;
+
         /// <summary>The space the Lantern Spirit takes up, for attacks to test against.</summary>
         public Bounds Body => TryGetComponent(out Collider2D shape)
             ? shape.bounds
@@ -54,12 +65,14 @@ namespace Lantern
             countedAttacks.Clear();
             touchedAttacks.Clear();
             hostProtectedUntil = hostHealDoneAt = protectedUntil = healDoneAt = 0f;
+            hostHurts = hostHurtsSeen = 0;
         }
 
         public override void OnStartServer()
         {
             health.Value = Settings.maxHealth;
             light.Value = 0;
+            healShown.Value = false;
         }
 
         public override void OnStartClient()
@@ -136,7 +149,7 @@ namespace Lantern
                 return;
 
             health.Value = Mathf.Clamp(withHealth, 1, Settings.maxHealth);
-            hostHealDoneAt = 0f;
+            SetHealOnHost(0f);
             hostProtectedUntil = Time.time + safeSeconds;
             ResetOwnTimers(Owner, safeSeconds);
         }
@@ -149,13 +162,14 @@ namespace Lantern
 
             Restore();
             light.Value = 0;
-            hostHealDoneAt = hostProtectedUntil = 0f;
+            SetHealOnHost(0f);
+            hostProtectedUntil = 0f;
             ResetOwnTimers(Owner, 0f);
         }
 
         internal void ReportBeingHit(AttackSource source, int attack) => CountAttackOnHost(source, attack);
 
-        internal void RequestHeal() => StartHealOnHost();
+        internal void RequestHeal() => StartHealOnHost(hostHurtsSeen);
 
         private void Update()
         {
@@ -166,9 +180,16 @@ namespace Lantern
                 FinishHealOnHost();
         }
 
+        /// <summary>When the heal under way will be done, or 0 for none. Every screen is told whether there is one.</summary>
+        private void SetHealOnHost(float doneAt)
+        {
+            hostHealDoneAt = doneAt;
+            healShown.Value = doneAt > 0f;
+        }
+
         private void FinishHealOnHost()
         {
-            hostHealDoneAt = 0f;
+            SetHealOnHost(0f);
             if (CanHeal)
             {
                 light.Value -= Settings.healCost;
@@ -190,8 +211,10 @@ namespace Lantern
 
             health.Value = Mathf.Max(0, health.Value - damage);
             hostProtectedUntil = Time.time + Settings.protectedSeconds - Settings.hostGraceSeconds;
-            hostHealDoneAt = 0f;
-            ShowHurt(ownerAlreadyShowedIt);
+            SetHealOnHost(0f);
+            if (!ownerAlreadyShowedIt)
+                hostHurts++;
+            ShowHurt(ownerAlreadyShowedIt, hostHurts);
             WasHit?.Invoke();
             return true;
         }
@@ -204,17 +227,21 @@ namespace Lantern
         }
 
         [ServerRpc]
-        private void StartHealOnHost()
+        private void StartHealOnHost(int hurtsSeen)
         {
+            // Asked before the owner knew of the Host's latest hurt, which cancels the heal on their screen too.
+            if (hurtsSeen != hostHurts)
+                return;
+
             // The owner only asks again once its last heal is over, so one that is nearly done here is done.
             if (hostHealDoneAt > 0f && hostHealDoneAt - Time.time <= Settings.hostGraceSeconds)
                 FinishHealOnHost();
             if (hostHealDoneAt <= 0f && CanHeal)
-                hostHealDoneAt = Time.time + Settings.healSeconds;
+                SetHealOnHost(Time.time + Settings.healSeconds);
         }
 
         [ServerRpc]
-        private void StopHealOnHost() => hostHealDoneAt = 0f;
+        private void StopHealOnHost() => SetHealOnHost(0f);
 
         [ServerRpc]
         private void CountAttackOnHost(AttackSource source, int attack)
@@ -225,13 +252,14 @@ namespace Lantern
 
             // The owner's PC has already cancelled its heal on its own screen, so the Host must agree, even
             // when its protected time refuses the damage.
-            hostHealDoneAt = 0f;
+            SetHealOnHost(0f);
             TakeDamage(damage, ownerAlreadyShowedIt: true);
         }
 
         [ObserversRpc]
-        private void ShowHurt(bool ownerAlreadyShowedIt)
+        private void ShowHurt(bool ownerAlreadyShowedIt, int hurts)
         {
+            hostHurtsSeen = hurts;
             if (!IsOwner)
                 HitFlash.Show(gameObject);
             else if (!ownerAlreadyShowedIt)

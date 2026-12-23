@@ -31,6 +31,8 @@ namespace Lantern.Tests
         [SetUp]
         public void PlugInDevices()
         {
+            GameOptions.ReadAgain("Test ");
+            GameOptions.Erase();
             // Tests run without a focused window, which would otherwise swallow all input.
             background = InputSystem.settings.backgroundBehavior;
             inEditor = InputSystem.settings.editorInputBehaviorInPlayMode;
@@ -68,6 +70,8 @@ namespace Lantern.Tests
                     yield return SceneManager.UnloadSceneAsync(scene);
             }
 
+            GameOptions.Erase();
+            GameOptions.ReadAgain("");
             StartScreen.CloseGame = Application.Quit;
             InputSystem.RemoveDevice(keyboard);
             InputSystem.RemoveDevice(gamepad);
@@ -99,18 +103,15 @@ namespace Lantern.Tests
             Assert.IsTrue(InputSystem.actions.FindActionMap("Player").enabled);
             Assert.IsTrue(hud.IsShown && bar.IsTextShown);
 
-            // This session cannot use Steam, so Invite says why.
+            // This session cannot use Steam, so there is no Invite.
             yield return Press(Key.Escape);
-            yield return Press(Key.DownArrow);
-            yield return Focused("Invite a friend");
-            yield return Press(Key.Enter);
-            Assert.IsTrue(OnScreen(UiText.NeedsNormalStart));
-            yield return Press(Key.DownArrow);
+            yield return Focused("Resume");
+            Assert.IsNull(GameObject.Find(UiText.Invite));
+            yield return Press(Key.UpArrow);
             yield return Focused("Leave");
             yield return Press(Key.Enter);
             yield return OnTheStartScreen(session);
             Assert.AreEqual(SessionEnd.Left, session.LastEnd);
-            Assert.IsFalse(OnScreen(UiText.NeedsNormalStart));
 
             // And again, without restarting.
             yield return Focused("Play");
@@ -156,8 +157,7 @@ namespace Lantern.Tests
             Assert.IsFalse(Object.FindAnyObjectByType<PauseMenu>().IsOpen);
 
             yield return Press(GamepadButton.Start);
-            yield return Press(GamepadButton.DpadDown);
-            yield return Press(GamepadButton.DpadDown);
+            yield return Press(GamepadButton.DpadUp);
             yield return Focused("Leave");
             yield return Press(GamepadButton.South);
             yield return OnTheStartScreen(session);
@@ -197,13 +197,108 @@ namespace Lantern.Tests
             yield return Press(Key.Escape);
             yield return Focused("Resume");
             Assert.IsNull(GameObject.Find(UiText.Invite));
-            yield return Press(Key.DownArrow);
+            yield return Press(Key.UpArrow);
             yield return Focused("Leave");
 
             host.Leave();
             yield return OnTheStartScreen(guest);
             Assert.IsTrue(OnScreen("The Host left the game."));
             yield return Focused("Play");
+        }
+
+        [UnityTest]
+        public IEnumerator ControllerAloneCanReadTheControlsAndChangeSettingsWhilePaused()
+        {
+            GameSession session = NewSession(changesScenes: true);
+            yield return SceneManager.LoadSceneAsync(GameSession.GameScene);
+            yield return InTheGame(session, spirits: 1);
+            var pause = Object.FindAnyObjectByType<PauseMenu>();
+            yield return Press(GamepadButton.Start);
+            yield return Press(GamepadButton.DpadDown);
+            yield return Focused("Controls");
+
+            yield return Press(GamepadButton.South);
+            yield return Focused("Back");
+            foreach (string cell in ControlsList.Rows().SelectMany(row => row))
+                Assert.IsTrue(OnScreen(cell), cell);
+            Assert.IsFalse(OnScreen(UiText.PauseHint), "The page takes the menu's place.");
+            Assert.IsTrue(pause.IsOpen && PauseMenu.IsCovering);
+            yield return Press(GamepadButton.East);
+            yield return Focused("Controls");
+            Assert.IsTrue(pause.IsOpen, "B goes back one step only.");
+
+            yield return Press(GamepadButton.DpadDown);
+            yield return Focused("Settings");
+            yield return Press(GamepadButton.South);
+            yield return Focused("Music");
+            yield return Press(GamepadButton.DpadLeft);
+            Assert.AreEqual(7, GameOptions.MusicLevel);
+            Assert.IsTrue(OnScreen("Music    <  7  >"));
+            yield return Press(GamepadButton.DpadDown);
+            yield return Focused("Effects");
+            for (int i = 0; i < 3; i++)
+                yield return Press(GamepadButton.DpadRight);
+            Assert.AreEqual(10, GameOptions.EffectsLevel, "no louder than the loudest");
+            yield return Press(GamepadButton.DpadDown);
+            yield return Focused("Camera shake");
+            yield return Press(GamepadButton.DpadRight);
+            Assert.IsFalse(GameOptions.CameraShake);
+            Assert.IsTrue(OnScreen("Camera shake    <  Off  >"));
+            yield return Press(GamepadButton.South);
+            Assert.IsTrue(GameOptions.CameraShake, "A flips it too.");
+
+            yield return Press(GamepadButton.DpadDown);
+            yield return Focused("Back");
+            yield return Press(GamepadButton.South);
+            yield return Focused("Settings");
+            Assert.IsFalse(InputSystem.actions.FindActionMap("Player").enabled, "Still paused.");
+            yield return Press(GamepadButton.East);
+            Assert.IsFalse(pause.IsOpen || PauseMenu.IsCovering);
+            Assert.IsTrue(InputSystem.actions.FindActionMap("Player").enabled);
+        }
+
+        [UnityTest]
+        public IEnumerator SettingsOpenFromTheStartScreenAndAnInvitationClosesThem()
+        {
+            SteamStandIn steam = steamStandIn = new SteamStandIn(myId: 222);
+            GameSession session = NewSession(changesScenes: true, steam.Setup);
+            yield return OpenStartScreen();
+            yield return Press(Key.UpArrow);
+            yield return Press(Key.UpArrow);
+            yield return Focused("Settings");
+            yield return Press(Key.Enter);
+            yield return Focused("Music");
+            yield return Press(Key.RightArrow);
+            Assert.AreEqual(9, GameOptions.MusicLevel);
+            yield return Press(Key.Escape);
+            yield return Focused("Settings");
+
+            yield return Press(Key.Enter);
+            yield return Focused("Music");
+            steam.Lobbies.AddFriendsLobby(2, Lantern.Steam.SteamLobby.MarkerValue, 111);
+            steam.Lobbies.Accept(2);
+            steam.Lobbies.FinishJoin(true);
+            Assert.AreEqual(SessionState.Joining, session.State);
+            yield return Focused("Cancel");
+            Assert.IsTrue(OnScreen(UiText.Joining));
+        }
+
+        [UnityTest]
+        public IEnumerator AHostWithSteamCanInviteFromThePauseMenu()
+        {
+            SteamStandIn steam = steamStandIn = new SteamStandIn();
+            GameSession session = NewSession(changesScenes: true, steam.Setup);
+            yield return SceneManager.LoadSceneAsync(GameSession.GameScene);
+            yield return InTheGame(session, spirits: 1);
+
+            yield return Press(Key.Escape);
+            yield return Press(Key.DownArrow);
+            yield return Focused("Invite a friend");
+            yield return Press(Key.Enter);
+            Assert.IsTrue(OnScreen(UiText.StillOpeningRoom));
+            steam.Lobbies.FinishCreate(5);
+            yield return Press(Key.Enter);
+            Assert.AreEqual(5ul, steam.Lobbies.InvitedInto);
         }
 
         [UnityTest]
@@ -328,8 +423,7 @@ namespace Lantern.Tests
             yield return Hold(own, moves: true, Key.A);
 
             yield return Press(Key.Escape);
-            yield return Press(Key.DownArrow);
-            yield return Press(Key.DownArrow);
+            yield return Press(Key.UpArrow);
             yield return Focused("Leave");
             yield return Press(Key.Enter);
             yield return OnTheStartScreen(session);

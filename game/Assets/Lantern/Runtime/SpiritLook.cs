@@ -3,67 +3,55 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// Tells this player's Lantern Spirit and a friend's apart on one screen, by shape and by colour. Your own
-    /// has a small arrow head over it; a friend's is green with a notch cut into its top.
+    /// Tells this player's Lantern Spirit and a friend's apart on one screen, by shape and by colour. Your own is
+    /// drawn as Wick, small and gold with a round lamp and a white arrow head over it; a friend's is drawn as Reed,
+    /// tall and green with a long lamp.
     /// </summary>
     public sealed class SpiritLook : MonoBehaviour
     {
         private static readonly Color FriendColour = new Color(0.45f, 0.88f, 0.5f);
         private static readonly Color Marker = new Color(1f, 1f, 1f, 0.9f);
-        // The camera's own background, so that the notch reads as a piece missing.
-        private static readonly Color Gap = new Color(0.06f, 0.07f, 0.11f);
+        private const string OwnFigure = "wick", FriendFigure = "reed";
+        // Over the lamp of the tallest move.
+        private const float MarkerAbove = 1.15f;
 
         private static Sprite square;
 
-        private SpriteRenderer body, notch;
+        private SpriteRenderer body;
+        private SpiritFigure figure;
         private SpriteRenderer[] marker;
         private Color ownColour;
-        private bool own, tintedGhost;
 
         /// <summary>Whether this screen shows it as this player's own.</summary>
         public bool ShowsOwn => marker != null && marker[0].enabled;
 
         /// <summary>Whether this screen shows it as a friend's.</summary>
-        public bool ShowsFriend => notch != null && notch.enabled;
+        public bool ShowsFriend => figure != null && figure.Character == FriendFigure;
 
         internal void Show(bool isOwn)
         {
             if (body == null)
                 Build();
 
-            own = isOwn;
-            body.color = own ? ownColour : FriendColour;
-            notch.enabled = !own;
+            // The plain shape is see-through under the figure. It keeps its colour, which tells the two apart in code.
+            Color colour = isOwn ? ownColour : FriendColour;
+            body.color = new Color(colour.r, colour.g, colour.b, 0f);
+            figure.Show(isOwn ? OwnFigure : FriendFigure);
             foreach (SpriteRenderer bar in marker)
-                bar.enabled = own;
+                bar.enabled = isOwn;
         }
 
         private void Build()
         {
             body = GetComponent<SpriteRenderer>();
             ownColour = body.color;
-            notch = Shape("Notch", new Vector2(0f, 0.4f), new Vector2(0.3f, 0.3f), 45f, Gap, 1);
+            figure = gameObject.AddComponent<SpiritFigure>();
             // A small V, pointing down at the player.
             marker = new[]
             {
-                Shape("OwnMarker", new Vector2(-0.09f, 0.7f), new Vector2(0.27f, 0.09f), -45f, Marker, 3),
-                Shape("OwnMarker", new Vector2(0.09f, 0.7f), new Vector2(0.27f, 0.09f), 45f, Marker, 3)
+                Shape("OwnMarker", new Vector2(-0.09f, MarkerAbove), new Vector2(0.27f, 0.09f), -45f, Marker, 3),
+                Shape("OwnMarker", new Vector2(0.09f, MarkerAbove), new Vector2(0.27f, 0.09f), 45f, Marker, 3)
             };
-        }
-
-        // A friend's Ghost is green too. GhostView draws it, the first time this player falls.
-        private void LateUpdate()
-        {
-            if (tintedGhost || own)
-                return;
-
-            Transform ghost = transform.Find("GhostShape");
-            if (ghost == null)
-                return;
-
-            foreach (SpriteRenderer part in ghost.GetComponentsInChildren<SpriteRenderer>(true))
-                part.color = new Color(0.7f, 1f, 0.75f, part.color.a);
-            tintedGhost = true;
         }
 
         /// <summary>A part with a position and size in world units.</summary>

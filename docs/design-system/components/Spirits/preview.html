@@ -1,0 +1,27 @@
+<!-- @dsCard group="Characters" height=535 subtitle="The four Lantern Spirits, told apart by outline first and colour second" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Spirits</title></head>
+<body class="ln">
+<div class="ln-row" id="four"></div>
+<div class="ln-haze" id="small" style="margin-top:24px"></div>
+<p class="ln-cap">Above: about the size they have in the game, then as plain outlines, then with the box that can be hit. The box is the same for all four.</p>
+<script>
+const L = Lantern, words = { wick: 'Round ship\'s lantern. The ring swings when they turn.', reed: 'Tall street lamp with a steep roof. The longest legs.', tallow: 'Squat storm lamp with a wide flat brim. The smallest.', glim: 'A hood that curls over and carries the lamp in front.' };
+const four = document.getElementById('four');
+for (const who of Object.keys(L.Art.WHO)) {
+  const card = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b style="color:${L.Art.WHO[who].colour}">${L.Art.WHO[who].name}</b>${words[who]}</p>`);
+  four.append(card);
+  L.Spirit(card.firstChild, { who, move: 'idle', box: [-104, -186, 212, 206] });
+}
+let art = '';
+Object.keys(L.Art.WHO).forEach((who, i) => {
+  const at = k => ({ who, y: -14, x: 44 + i * 88 + k * 356, scale: 0.62 });
+  art += L.Art.spirit(at(0));
+  art += `<g style="filter:brightness(0)">${L.Art.spirit({ ...at(1), glow: 0 })}</g>`;
+  art += L.Art.spirit(at(2)) + `<rect x="${at(2).x - 31}" y="-76" width="62" height="62" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+});
+L.Picture(document.getElementById('small'), [0, -140, 1080, 150], art);
+</script>
+</body>
+</html>

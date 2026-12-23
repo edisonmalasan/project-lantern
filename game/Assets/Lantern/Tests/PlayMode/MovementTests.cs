@@ -176,6 +176,97 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ADashPressedALittleEarlyHappensAsSoonAsItCan()
+        {
+            yield return Play();
+            int cooldown = Mathf.RoundToInt(settings.dashCooldown / Time.fixedDeltaTime);
+            int buffer = Mathf.RoundToInt(settings.dashBufferTime / Time.fixedDeltaTime);
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing);
+
+            // The next dash is allowed `cooldown` steps after the first. This press is one step too old by then.
+            yield return Steps(cooldown - buffer - 2);
+            guestInput.PressDash();
+            for (int i = 0; i < buffer + 4; i++)
+            {
+                yield return Steps(1);
+                Assert.IsFalse(guest.IsDashing, "pressed far too early");
+            }
+
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing);
+            yield return Steps(cooldown - 4);
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsFalse(guest.IsDashing, "not allowed yet");
+            yield return Steps(3);
+            Assert.IsTrue(guest.IsDashing, "dashed once it was");
+        }
+
+        [UnityTest]
+        public IEnumerator JumpAndDashPressedJustBeforeLandingBothHappen()
+        {
+            yield return Play();
+            guest.Teleport(new Vector2(0f, 10f));
+            guestInput.PressDash();
+            yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing, "the air dash is used");
+            for (int i = 0; i < 200 && guest.Position.y > RestingY + 1.4f; i++)
+                yield return Steps(1);
+            Assert.IsFalse(guest.IsGrounded, "still falling");
+
+            guestInput.PressJump();
+            guestInput.PressDash();
+            yield return JumpsThenDashes();
+        }
+
+        [UnityTest]
+        public IEnumerator JumpAndDashPressedTogetherOnTheGroundBothHappen()
+        {
+            yield return Play();
+            guestInput.PressJump();
+            guestInput.PressDash();
+            yield return JumpsThenDashes();
+        }
+
+        private IEnumerator JumpsThenDashes()
+        {
+            for (int i = 0; i < 10 && guest.Velocity.y <= 0f; i++)
+            {
+                yield return Steps(1);
+                Assert.IsFalse(guest.IsDashing, "the jump comes first");
+            }
+            Assert.Greater(guest.Velocity.y, 0f, "jumped");
+            yield return DashesClearOfAWave();
+        }
+
+        /// <summary>The dash comes at once to the eye, but not before the jump has cleared a Slam's wave.</summary>
+        private IEnumerator DashesClearOfAWave()
+        {
+            for (int i = 0; i < 4 && !guest.IsDashing; i++)
+                yield return Steps(1);
+            Assert.IsTrue(guest.IsDashing, "and dashed within a few steps");
+            float wave = BellSettings.Current.waveSize.y;
+            while (guest.IsDashing)
+            {
+                Assert.Greater(guest.Position.y - HalfSize, FloorTop + wave, "dashing into the wave");
+                yield return Steps(1);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ADashPressedRightAfterAJumpAlsoClearsAWave()
+        {
+            yield return Play();
+            guestInput.PressJump();
+            yield return Steps(1);
+            guestInput.PressDash();
+            yield return DashesClearOfAWave();
+        }
+
+        [UnityTest]
         public IEnumerator WallsStopRunningAndDashing()
         {
             yield return Play();

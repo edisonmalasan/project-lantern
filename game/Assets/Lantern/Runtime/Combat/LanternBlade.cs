@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using FishNet.Connection;
 using FishNet.Object;
 using UnityEngine;
 
@@ -25,20 +24,20 @@ namespace Lantern
         // A diagonal on the keyboard or stick reads about 0.7 each way, and counts as up or down.
         private const float UpOrDownAim = 0.5f;
 
-        // Host only: the newest swing reported, and what it has already hit.
+        // Host only: the newest swing reported, and the enemies it has already hit.
         private readonly HashSet<Damageable> counted = new();
         private int countedSwing;
 
         // Owning player only.
         private readonly HashSet<Damageable> touched = new();
+        // The enemies this swing has hurt. A boss and its Boss Part are one.
+        private readonly HashSet<Damageable> struck = new();
         private readonly List<Collider2D> overlaps = new();
         private float nextSwingAt, swingEndsAt;
         private bool swinging, bounced, landed, clinked;
         private SwingDirection swingDirection;
 
         private LanternVitals vitals;
-        private SpriteRenderer arc;
-        private float arcHiddenAt;
 
         /// <summary>Every side: this Lantern Spirit swung.</summary>
         public event Action<SwingDirection> Swung;
@@ -93,34 +92,16 @@ namespace Lantern
             swinging = true;
             bounced = landed = clinked = false;
             touched.Clear();
+            struck.Clear();
             SwingNumber++;
 
-            Show(direction);
+            Swung?.Invoke(direction);
             SendSwing(direction);
             TouchWhatIsInReach();
             return true;
         }
 
         internal void ReportHit(int swing, Damageable target) => CountHitOnHost(swing, target);
-
-        /// <summary>Host only: the swing being counted does not hurt this after all.</summary>
-        internal void Spare(Damageable thing)
-        {
-            counted.Add(thing);
-            // The swing may still be out on the attacker's screen: it must not flash or pause there either.
-            // This reaches a Guest before the news that the thing can now be hurt.
-            if (IsOwner)
-                touched.Add(thing);
-            else if (Owner.IsActive)
-                SpareOnOwnersScreen(Owner, countedSwing, thing);
-        }
-
-        [TargetRpc]
-        private void SpareOnOwnersScreen(NetworkConnection owner, int swing, Damageable thing)
-        {
-            if (swing == SwingNumber && thing != null)
-                touched.Add(thing);
-        }
 
         private void Update()
         {
@@ -129,8 +110,6 @@ namespace Lantern
                 TouchWhatIsInReach();
                 swinging = Time.time < swingEndsAt;
             }
-            if (arc != null && Time.time >= arcHiddenAt)
-                arc.enabled = false;
         }
 
         private void TouchWhatIsInReach()
@@ -148,7 +127,8 @@ namespace Lantern
                     continue;
                 if (target.CanBeHurtBy(this))
                 {
-                    if (touched.Add(target))
+                    // Both at the same moment: the Boss Part is the one hurt.
+                    if (!ReachesPartOf(target) && touched.Add(target) && struck.Add(target.Enemy))
                         Land(target);
                 }
                 else if (target.Clinks)
@@ -165,6 +145,18 @@ namespace Lantern
                 clinked = true;
                 Feedback.Clink(shielded.ClosestPoint(transform.position));
             }
+        }
+
+        /// <summary>Whether the swing is also touching a Boss Part of this that it can hurt.</summary>
+        private bool ReachesPartOf(Damageable boss)
+        {
+            foreach (Collider2D found in overlaps)
+            {
+                Damageable part = found.GetComponentInParent<Damageable>();
+                if (part != null && part.PartOf == boss && !touched.Contains(part) && part.CanBeHurtBy(this))
+                    return true;
+            }
+            return false;
         }
 
         private HitFeedback Feedback =>
@@ -200,36 +192,11 @@ namespace Lantern
             return (aim * (Settings.bladeReach / 2f), size);
         }
 
-        /// <summary>A pale shape where the blade is, for as long as the swing lasts.</summary>
-        private void Show(SwingDirection direction)
-        {
-            if (arc == null && TryGetComponent(out SpriteRenderer body))
-            {
-                arc = new GameObject("SwingArc").AddComponent<SpriteRenderer>();
-                arc.transform.SetParent(transform, false);
-                arc.sprite = body.sprite;
-                arc.sharedMaterial = body.sharedMaterial;
-                arc.color = new Color(1f, 1f, 1f, 0.45f);
-                arc.sortingOrder = body.sortingOrder + 1;
-            }
-            if (arc != null)
-            {
-                (Vector2 offset, Vector2 size) = Area(direction);
-                // Undo the Lantern Spirit's own scale, so the shape matches what the blade can touch.
-                Vector2 scale = transform.lossyScale;
-                arc.transform.localPosition = offset / scale;
-                arc.transform.localScale = size / scale;
-                arc.enabled = true;
-                arcHiddenAt = Time.time + Settings.swingActiveSeconds;
-            }
-            Swung?.Invoke(direction);
-        }
-
         [ServerRpc]
         private void SendSwing(SwingDirection direction) => ShowOnOtherScreens(direction);
 
         [ObserversRpc(ExcludeOwner = true)]
-        private void ShowOnOtherScreens(SwingDirection direction) => Show(direction);
+        private void ShowOnOtherScreens(SwingDirection direction) => Swung?.Invoke(direction);
 
         [ServerRpc]
         private void CountHitOnHost(int swing, Damageable target)
@@ -243,7 +210,7 @@ namespace Lantern
                 countedSwing = swing;
                 counted.Clear();
             }
-            if (target.DistanceFrom(transform.position) > Settings.hostHitDistance || !counted.Add(target))
+            if (target.DistanceFrom(transform.position) > Settings.hostHitDistance || !counted.Add(target.Enemy))
                 return;
 
             if (target.TakeHit(Settings.bladeDamage, this))
