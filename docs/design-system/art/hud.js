@@ -7,11 +7,14 @@
   const A = need('LanternArt', './lantern-art.js'), W = need('WorldArt', './world-art.js');
   const { C, WHO, line, path: p, dot, group: g, glow, radial, linear, n, uid } = A;
 
+  // The colour of a player's light on screen. Wick's is the yellow of his own flame: more orange, it would look like a Snare.
+  const LIGHT = { wick: WHO.wick.flame[2], reed: WHO.reed.colour };
+
   // One point of health: a flame in an iron cradle. 28 by 44, round its middle.
   const DROP = 'M1.5 -21C4 -12 12.4 -7 12.4 4.6C12.4 13 7 17.6 0 17.6C-7 17.6 -12.4 13 -12.4 4.6C-12.4 -4 -5 -9 1.5 -21Z';
   const cradle = line('M-12.6 9C-11 18 -6 19.4 0 19.4C6 19.4 11 18 12.6 9', C.ink, 4) + line('M-12.6 9C-11 18 -6 19.4 0 19.4C6 19.4 11 18 12.6 9', C.steel, 1.3) + p('M-2.8 18.6L0 22L2.8 18.6Z', C.steel);
   function flame(who, lit) {
-    const colour = WHO[who].colour;
+    const colour = LIGHT[who];
     if (!lit)
       // Lost: empty, cracked right across, and with no light at all.
       return p(DROP, C.abyss, `stroke="${C.ink}" stroke-width="3.4"`) + p(DROP, 'none', `stroke="${C.edge}" stroke-width="1.5"`) + line('M-7.5 11L-1.6 3.4L-3.4 0.6L6.4 -8.6', C.ink, 4.4) + line('M-7.5 11L-1.6 3.4L-3.4 0.6L6.4 -8.6', C.edge, 1.7) + cradle;
@@ -28,7 +31,7 @@
 
   // The player's own lamp, close by, in a pointed window. 84 by 112, round its middle.
   function lamp(who, lit) {
-    const clip = uid('m'), frame = W.lancet(0, 82, 15.5, 55), pane = W.lancet(0, 71, 12.5, 47), colour = WHO[who].colour;
+    const clip = uid('m'), frame = W.lancet(0, 82, 15.5, 55), pane = W.lancet(0, 71, 12.5, 47), colour = LIGHT[who];
     const inside = who === 'reed' ? { x: 0, y: 118, scale: 1.02 } : { x: 0, y: 112, scale: 1.1 };
     return p(frame, C.ink) + `<clipPath id="${clip}"><path d="${pane}"/></clipPath>` + p(pane, lit ? C.deep : C.abyss) +
       g((lit ? glow(0, 4, 62, colour, 0.34) + A.spirit({ who, ...inside, glow: 0.4, weapon: null }) : A.ghost({ who, x: 0, y: who === 'reed' ? 30 : 26, scale: who === 'reed' ? 0.94 : 1.02 })), '', `clip-path="url(#${clip})"`) +

@@ -221,8 +221,10 @@ namespace Lantern
                         float degrees = start + side * solid;
                         if (!IsInRoom(toll.Centre, radius, degrees, thick / 2f))
                             continue;
-                        SpriteRenderer end = Pooled(ends, shut++, "RingEnd", dangers["ring-end"], Over);
+                        // With the rings, so that the floor and walls hide it too, and a little nearer to the camera than they are.
+                        SpriteRenderer end = Pooled(ends, shut++, "RingEnd", dangers["ring-end"], Over - 1);
                         PlaceOnRing(end, toll.Centre, radius, degrees);
+                        end.transform.localPosition += Vector3.back * 0.01f;
                         end.transform.localScale = new Vector3(thick / RingThick, 1f, 1f);
                     }
                 }

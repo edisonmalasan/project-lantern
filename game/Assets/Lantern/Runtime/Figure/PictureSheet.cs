@@ -34,7 +34,11 @@ namespace Lantern
             sprites = contents?.parts != null && picture != null
                 ? Cut(picture, contents.parts, contents.pixelsPerUnit, contents.height)
                 : new Dictionary<string, Sprite>();
+            IsHere = sprites.Count > 0;
         }
+
+        /// <summary>False when its files are missing or damaged.</summary>
+        public bool IsHere { get; }
 
         /// <summary>
         /// One drawing. The point it was drawn around is the one it is placed and turned by. If it is missing, a plain

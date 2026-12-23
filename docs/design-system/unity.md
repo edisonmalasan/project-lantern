@@ -47,8 +47,10 @@ What the game's own code draws (made with `look.mjs`, scenes Moves, SwingOwn and
 | `art/hud.js`, `Resources/Hud` | The pictures of the display on screen, one file each, made by `node docs/design-system/tools/build-hud.mjs`. `HudPictures` finds them by name, and draws a plain shape for one that is missing. `pictures/hud.png` shows them laid out. |
 | `PictureSheet` | Cuts a sheet: `PictureSheet.For("dangers")["wave"]`. A missing picture becomes a plain shape of the right size (`PlainShapes`) and one error, so it can never stop the game. |
 | `BellLook` | The Bell itself. `BellLook.Attacks.cs` draws what the attacks do in the room. |
+| `Resources/Room` | The five layers behind the fight, made by `node docs/design-system/tools/build-room.mjs [name]`. They take about 11 MB of graphics memory, and the floor, walls, ledges and rail (sheet `room`) 2 MB more. |
+| `RoomLook` | Draws the Bell's room. The far layers move with the camera, so the hall looks deep. The boxes in `BossArena.prefab` stay what is solid, see-through. If the sheet is missing they are shown as they are. |
 
-- **Look without Unity:** `node docs/design-system/tools/look.mjs <folder> [scene] [--boxes]` runs the game's own `BellLook` and `SpiritFigure` in made-up scenes (`tools/look/Scenes.cs`) and paints what they show, with Unity's way of mixing light. It also measures that every box that hurts is covered by a danger. It does not show Unity's effects, the camera or the network, so it does not replace a look at the running game. The pictures `pictures/game-bell*.png`, `game-slam.png`, `game-sweep.png`, `game-toll.png`, `game-snare*.png`, `game-weak-point.png` and `game-what-hurts.png` were made with it.
+- **Look without Unity:** `node docs/design-system/tools/look.mjs <folder> [scene] [--boxes]` runs the game's own `RoomLook`, `BellLook` and `SpiritFigure` in made-up scenes (`tools/look/Scenes.cs`) and paints what they show, with Unity's way of mixing light. It also measures that every box that hurts is covered by a danger. It does not show Unity's effects, the camera or the network, so it does not replace a look at the running game. The pictures `pictures/game-bell*.png`, `game-slam.png`, `game-sweep.png`, `game-toll.png`, `game-snare*.png`, `game-weak-point.png`, `game-room.png` and `game-what-hurts.png` were made with it.
 - The Bell's own object is what can hit and be hit, and is never moved by its picture. All that is seen hangs under `Bell/Look`, which squashes, sways and jolts.
 - The Bell is narrower at the top than the box that hurts. So while it hurts, the sound it pushes along (`strike-fall`, `strike-sweep`) is drawn round it, larger than the box.
 
@@ -59,11 +61,13 @@ What the game's own code draws (made with `look.mjs`, scenes Moves, SwingOwn and
 | Hit flash | Every part turns white, by `Figure.shader` |
 | Hit pause | The pose holds still where the hit happened, with the blade stretched out. Only the attacker sees it, and the game runs on |
 | Who is who | The Host is Wick and the Guest is Reed on both screens, and a white arrow head marks your own. **Written, not yet run in Unity** |
-| The Tether's thread | Starts and ends at a flame. The line itself is still plain |
+| The Tether's thread | Drawn by `ThreadLook`, over the Bell and behind the players: a dark edge, a white core and a knot of light where it holds on. It snaps tight as it takes hold. `LanternTether.Line` still says where it is, and its colour and width come from `Tether.asset`. **Written, not yet run in Unity** |
+| Sparks and dust | `Sparks`: a burst where the attacker's blade lands, a small grey one for a clink, dust for a landing and a dash. **Written, not yet run in Unity** |
 | A friend's heal | Shown. `LanternVitals.ShowsHealing` is for drawing only: the Host tells the others, and no rule may read it. **Written, not yet run in Unity** |
 | The Ghost | The same lamp with its flame out. The smoke trails, and the ember grows during a revive (`SpiritFigure.Float`, `SpiritRig.ArrangeGhost`). The revive bar is still plain and sits over the arrow head. **Written, not yet run in Unity** |
-| The friend's glow when aimed at, dust, dash trail | Still plain or missing |
-| Room and hooks | Still plain. `node docs/design-system/tools/build-room.mjs <folder>` makes a picture of each layer, and `room.json` with its place, order and how far it follows the camera |
+| The friend's glow when aimed at | A soft light behind them and the turning ring of a chosen hook (`FriendTarget`). **Written, not yet run in Unity** |
+| Dash trail | Thin lines of light left behind (`Sparks.Rush`). **Written, not yet run in Unity** |
+| Room and hooks | Drawn. The floor and walls are drawn over a Toll ring that leaves the room (order 4) and the ledges under it (order -4). **Written, not yet run in Unity** |
 | The Bell, its attacks and their warnings | Drawn. **Written, not yet run in Unity** |
 | Health display, menus | Built by the UI/UX thread; their pictures come from here |
 

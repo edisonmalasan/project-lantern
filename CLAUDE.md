@@ -41,6 +41,7 @@ Attack with left mouse or J (west button); hold up or down on Move for an up or 
 
 - Tune numbers in `Assets/Lantern/Resources/CombatSettings.asset`.
 - Anything the blade can hurt has a `Damageable` and a collider; only the Host changes its health. An attack that hurts players comes from an `AttackSource`.
+- Sparks and dust are `Sparks.Of(thing)`: pictures only, never in a danger's colour. Sparks show only on the attacker's PC, dust on both.
 - `TakeControl` tells the code it replaces through `IMovementControl.Cancelled`. A knockback takes control, so a swing or pull must let go there.
 
 ### Tether
@@ -95,7 +96,7 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 - What hurts or can be hit is a box, or a ring for a Toll. Its drawing may be larger while it hurts, never smaller: `node docs/design-system/tools/look.mjs <folder> Hurts --boxes` shows and measures it without Unity.
 - Tune numbers in `Assets/Lantern/Resources/BellSettings.asset`.
 - The code is in `Lantern/Runtime/Boss`. `BellBoss` holds the Host's rules, each attack is a `BellPattern` class and `BellLook` draws it. `RoomBoss` (added by `GameSceneStart`) hangs the Bell in the scene's `BossArena` once this PC hosts.
-- The room is `Resources/BossArena.prefab`. `TestRoom.prefab` and the `TrainingDummy` are now only used by tests.
+- The room is `Resources/BossArena.prefab`, drawn by `RoomLook`: move a box there and its picture moves along, but a box of another size needs a new drawing. `TestRoom.prefab` and the `TrainingDummy` are now only used by tests.
 - While snared, `LanternTether.HeldFast` stops jumping and dashing from shaking off the friend who came to pull.
 - Tests start from `BellTestBase`, where the Bell attacks only when a test calls `ForceAttack`.
 

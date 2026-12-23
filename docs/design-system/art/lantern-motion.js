@@ -65,6 +65,10 @@
   /** The springs. `wind` is how strongly speed lifts the cloak, `beats` how quickly it follows, `loose` how long it swings on. */
   const FEEL = { wind: 0.17, beats: [2.5, 2.9, 3.3, 3.1, 2.7], loose: 0.36, fan: 0.17, lampBeats: 2.6, lampLoose: 0.16, flameBeats: 4.2, flameLoose: 0.45, blendSeconds: 0.06 };
 
+  // Wind from below never lifts the coat past the body: it opens like a bell instead. OPENS: how far each panel may
+  // swing out during a fast fall, in degrees, so that the body stays covered.
+  const LEAST_DROP = 0.35, FAST_FALL = 6, OPENS = [60, 45, 24, 45, 60];
+
   // The coat stays one coat: working outwards from the middle panel, each lies near its inner neighbour.
   // They swing round the same side of the body, so that no panel ever flips over.
   const APART = 25, OUTWARDS = [[2, 2], [1, 2], [0, 1], [3, 2], [4, 3]];
@@ -119,13 +123,16 @@
         if (left <= 0) this.over = null;
       }
       const breeze = Math.sin(this.clock * 1.7) * 0.05;
+      const falls = this.clip === 'fall' ? Math.min(1, Math.max(0, -up / FAST_FALL)) : 0;
       for (const [i, inner] of OUTWARDS) {
         const c = this.cloth[i];
-        const drop = 1 + up * FEEL.wind;
-        // Falling turns the cloak inside out, and it spreads as it goes.
+        const drop = Math.max(LEAST_DROP, 1 + up * FEEL.wind);
+        // It spreads as it falls.
         const side = -ahead * FEEL.wind + (i - 2) * (FEEL.fan + 0.62 * Math.max(0, 1 - drop)) - 0.03 + breeze;
         const target = nearest(this.cloth[inner].at, Math.atan2(side, drop) * 180 / Math.PI);
-        Puppet.spring(c, target, FEEL.beats[i], FEEL.loose, dt);
+        const most = 120 + (OPENS[i] - 120) * falls;
+        Puppet.spring(c, Math.min(most, Math.max(-most, target)), FEEL.beats[i], FEEL.loose, dt);
+        if (falls > 0) c.at = Math.min(most, Math.max(-most, c.at));
       }
       Puppet.spring(this.lamp, -ahead * 3.2, FEEL.lampBeats, FEEL.lampLoose, dt);
       Puppet.spring(this.lean, -ahead * 1.25, FEEL.flameBeats, FEEL.flameLoose, dt);

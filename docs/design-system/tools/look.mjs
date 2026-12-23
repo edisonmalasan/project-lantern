@@ -1,17 +1,16 @@
-// Shows what the game's own code draws, without starting Unity: the real BellLook, SpiritFigure and SpiritLook place the
+// Shows what the game's own code draws, without starting Unity: the real RoomLook, BellLook, SpiritFigure and SpiritLook place the
 // real pictures from Resources, and this paints them the way Unity mixes light. The scenes are in look/Scenes.cs.
 //   node docs/design-system/tools/look.mjs <folder> [scene…] [--boxes]
 // --boxes also draws the boxes that hurt. With or without it, it says how much of the edge of each is covered by a danger.
 // It is for looking, not proof: Unity's own effects, the camera and the network are not in it.
-import { writeFileSync, readFileSync, mkdtempSync, mkdirSync, rmSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { createRequire } from 'node:module';
+import { writeFileSync, readFileSync, mkdtempSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { draw, readPng, writePng, toLinear, fromLinear } from './sheet.mjs';
 
-const here = dirname(fileURLToPath(import.meta.url)), home = join(here, '..'), load = createRequire(import.meta.url);
+const here = dirname(fileURLToPath(import.meta.url)), home = join(here, '..');
 const lantern = join(home, '../../game/Assets/Lantern'), code = join(lantern, 'Runtime'), resources = join(lantern, 'Resources');
 const sdk = join(process.env.UNITY_DATA || 'C:/Program Files/Unity/Hub/Editor/6000.7.1f1/Editor/Data', 'DotNetSdk');
 const newest = (...path) => join(sdk, ...path, readdirSync(join(sdk, ...path)).filter(n => /^\d/.test(n)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })).pop());
@@ -20,7 +19,7 @@ const out = resolve(process.argv[2]), scenes = process.argv.slice(3).filter(a =>
 mkdirSync(out, { recursive: true });
 
 // The game's code that draws, and what it only calculates with.
-const real = ['Boss/BellLook.cs', 'Boss/BellLook.Attacks.cs', 'Boss/BellPattern.cs', 'Boss/BellSettings.cs', 'Combat/CombatSettings.cs', 'Combat/HitFlash.cs',
+const real = ['Boss/BellLook.cs', 'Boss/BellLook.Attacks.cs', 'Boss/RoomLook.cs', 'Boss/BellPattern.cs', 'Boss/BellSettings.cs', 'Combat/CombatSettings.cs', 'Combat/HitFlash.cs', 'Combat/Sparks.cs', 'Tether/ThreadLook.cs', 'Tether/FriendTarget.cs',
   'Figure/PictureSheet.cs', 'Figure/PlainShapes.cs', 'Figure/SpiritPictures.cs', 'Figure/SpiritRig.cs', 'Figure/SpiritMotion.cs', 'Figure/SpiritFigure.cs', 'SpiritLook.cs'].map(f => join(code, f));
 const work = mkdtempSync(join(tmpdir(), 'lantern-look-'));
 let shows;
@@ -34,20 +33,6 @@ try {
   execFileSync(join(sdk, 'dotnet.exe'), [dll, resources, join(work, 'shows.json'), ...scenes], { stdio: ['ignore', 'inherit', 'inherit'] });
   shows = JSON.parse(readFileSync(join(work, 'shows.json')));
 } finally { rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
-
-/** The room behind it or its solid parts, kept until its drawing changes: x −15 to 15 and y −1 to 13, 80 pixels for a unit. */
-const ROOM = 80;
-function room(which) {
-  const kept = join(tmpdir(), `lantern-look-${which}.png`), art = ['world-art.js', 'lantern-art.js'].map(f => join(home, 'art', f));
-  if (!existsSync(kept) || art.some(f => statSync(f).mtimeMs > statSync(kept).mtimeMs)) {
-    const W = load(join(home, 'art/world-art.js')), q = W.layers(-1500, -1300, 1500, 100, true);
-    const hooks = [[-800, -600], [0, -550], [800, -600]].map(([x, y]) => W.hook(x, y, {})).join('');
-    const solid = W.rail(-1500, 1500, -1200) + W.ledge(-800, -260, 400, 40) + W.ledge(800, -260, 400, 40) + W.wall(-1400, -1300, 0, 100, -1) + W.wall(1400, -1300, 0, 100, 1) + W.floor(-1500, 1500, 0, 100);
-    const art = which === 'solid' ? solid : q.defs + q.far + q.city + q.mid + q.beams + q.near + hooks;
-    writePng(kept, draw(`<svg xmlns="http://www.w3.org/2000/svg" width="${30 * ROOM}" height="${14 * ROOM}" viewBox="-1500 -1300 3000 1400" style="display:block">${art}</svg>`, 30 * ROOM, 14 * ROOM));
-  }
-  return levels(readPng(kept));
-}
 
 const LINEAR = Float32Array.from({ length: 256 }, (_, i) => toLinear(i / 255));
 /** A picture in real light, and smaller copies of it, as a graphics card keeps. Colour is held together with how clear it is. */
@@ -90,23 +75,10 @@ function danger(shapes, wx, wy) {
 /** The least solid place along the edge of a box that hurts. */
 const least = (shapes, [x, y, hw, hh]) => { let low = 1; for (let i = 0; i <= 40; i++) { const k = i / 20 - 1; for (const [px, py] of [[x + k * hw, y + hh], [x + k * hw, y - hh + 0.02], [x - hw, y + k * (hh - 0.02)], [x + hw, y + k * (hh - 0.02)]]) low = Math.min(low, danger(shapes, px, py)); } return low; };
 
-const behind = room('behind');
-sheets.set('solid', room('solid'));
-// The floor, walls and ledges: in front of the Bell and behind the players.
-const SOLID = { t: 'solid', o: 1, r: [0, 0, 30 * ROOM, 14 * ROOM], p: [0.5, 0.5], u: ROOM, m: [1, 0, 0, 1, 0, 6], c: [1, 1, 1, 1], f: 0 };
-
 function paint({ view, shapes, hurts }, scale) {
   const [cx, cy, vw, vh] = view, w = Math.round(vw * scale), h = Math.round(vh * scale), light = new Float32Array(w * h * 3), left = cx - vw / 2, top = cy + vh / 2;
-  const back = Math.max(0, Math.round(Math.log2(ROOM / scale)));
-  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 3) {
-    const wx = left + (x + 0.5) / scale, wy = top - (y + 0.5) / scale;
-    if (wx < -15 || wx > 15 || wy < -1 || wy > 13) { light[i] = LINEAR[15]; light[i + 1] = LINEAR[18]; light[i + 2] = LINEAR[28]; continue; }
-    sample(behind, back, (wx + 15) / 30, (13 - wy) / 14); light[i] = pick[0]; light[i + 1] = pick[1]; light[i + 2] = pick[2];
-  }
-  const after = shapes.findIndex(s => s.o > SOLID.o), all = shapes.slice();
-  all.splice(after < 0 ? all.length : after, 0, SOLID);
-  for (const s of all) {
-    if (s.width) { thread(s); continue; }
+  for (let i = 0; i < light.length; i += 3) { light[i] = LINEAR[15]; light[i + 1] = LINEAR[18]; light[i + 2] = LINEAR[28]; }
+  for (const s of shapes) {
     const list = sheet(s.t), W = list[0].w, H = list[0].h, [a, b, c, d, e, f] = s.m, [rx, ry, rw, rh] = s.r, det = a * d - b * c;
     if (Math.abs(det) < 1e-9) continue;
     const x0 = -s.p[0] * rw / s.u, y0 = -s.p[1] * rh / s.u, x1 = x0 + rw / s.u, y1 = y0 + rh / s.u;
@@ -119,14 +91,6 @@ function paint({ view, shapes, hurts }, scale) {
       if (pick[3] <= 0) continue;
       const alpha = Math.min(1, pick[3] * tint[3]), i = (py * w + px) * 3;
       for (let k = 0; k < 3; k++) { let v = pick[k] / pick[3] * tint[k]; v += (1 - v) * s.f; light[i + k] += (v - light[i + k]) * alpha; }
-    }
-  }
-  function thread({ from, to, width, c }) {
-    const [ax, ay] = from, [bx, by] = to, len = Math.hypot(bx - ax, by - ay), tint = c.map((v, k) => k < 3 ? toLinear(v) : v);
-    for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
-      const x = left + (px + 0.5) / scale - ax, y = top - (py + 0.5) / scale - ay, along = (x * (bx - ax) + y * (by - ay)) / len, off = Math.abs(x * (by - ay) - y * (bx - ax)) / len;
-      if (along < 0 || along > len || off > width / 2) continue;
-      for (let k = 0, i = (py * w + px) * 3; k < 3; k++) light[i + k] += (tint[k] - light[i + k]) * tint[3];
     }
   }
   if (boxes) for (const [x, y, hw, hh] of hurts) for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {

@@ -125,6 +125,11 @@ namespace Lantern
             }
         }
 
+        // Wind from below never lifts the coat past the body: it opens like a bell instead. How far each strip may swing
+        // out during a fast fall, in degrees, so that the body stays covered.
+        private const float LeastDrop = 0.35f, FastFall = 6f;
+        private static readonly float[] Opens = { 60f, 45f, 24f, 45f, 60f };
+
         // The strips from the middle outwards, and the inner neighbour of each.
         private static readonly int[] Outwards = { 2, 1, 0, 3, 4 }, Inner = { 1, 2, 2, 2, 3 };
 
@@ -199,14 +204,18 @@ namespace Lantern
                 PutOnTop(seconds);
 
             float breeze = MathF.Sin(clock * 1.7f) * 0.05f;
-            float drop = 1f + up * feel.wind;
+            float drop = Math.Max(LeastDrop, 1f + up * feel.wind);
+            float falls = Move == SpiritMove.Fall ? Math.Clamp(-up / FastFall, 0f, 1f) : 0f;
             foreach (int i in Outwards)
             {
-                // Falling turns the cloak inside out, and it spreads as it goes.
+                // It spreads as it falls.
                 float side = -ahead * feel.wind + (i - 2) * (feel.fan + 0.62f * Math.Max(0f, 1f - drop)) - 0.03f + breeze;
                 // All swing round the same side of the body, so that no strip ever flips over.
+                float most = 120f + (Opens[i] - 120f) * falls;
                 float target = SpiritPose.Nearest(cloth[Inner[i]].At, MathF.Atan2(side, drop) * 180f / MathF.PI);
-                cloth[i].Follow(target, feel.beats[i], feel.loose, seconds);
+                cloth[i].Follow(Math.Clamp(target, -most, most), feel.beats[i], feel.loose, seconds);
+                if (falls > 0f)
+                    cloth[i].At = Math.Clamp(cloth[i].At, -most, most);
             }
             lamp.Follow(-ahead * 3.2f, feel.lampBeats, feel.lampLoose, seconds);
             flame.Follow(-ahead * 1.25f, feel.flameBeats, feel.flameLoose, seconds);
