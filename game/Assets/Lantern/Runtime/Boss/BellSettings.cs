@@ -152,10 +152,6 @@ namespace Lantern
         [Tooltip("Seconds the fight pauses when the Clapper breaks.")]
         [Min(0)] public float clapperBreakSeconds = 1f;
 
-        [Tooltip("Once the Clapper is broken, the boss can only be hurt while its weak point is open. " +
-                 "Untick to let the rest of the bell be hurt at any time.")]
-        public bool shellArmouredAfterClapper = true;
-
         [Tooltip("Seconds the weak point opens by itself after a Slam.")]
         [Min(0)] public float weakPointOpensSeconds = 1f;
 

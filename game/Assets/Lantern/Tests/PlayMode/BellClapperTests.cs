@@ -54,13 +54,13 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
-        public IEnumerator AfterTheClapperTheBossIsOnlyHurtWhileTheWeakPointIsOpen()
+        public IEnumerator AfterTheClapperTheBellCanStillBeHurtAndTheWeakPointOpensAfterASlam()
         {
             settings.weakPointOpensByItselfForTwo = true;
             yield return EnterArena(badConnection: true);
             yield return StartFight();
             yield return BreakClapper();
-            Assert.IsFalse(bell.TryGetComponent(out Damageable body) && body.CanBeHurt, "Armoured.");
+            Assert.IsTrue(bell.TryGetComponent(out Damageable body) && body.CanBeHurt, "No armour.");
 
             yield return Attack(BellMove.Slam, host);
             Assert.IsFalse(bellOnGuest.IsWeakPointOpen, "Not during the warning.");
@@ -76,9 +76,9 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => !bell.IsWeakPointOpen, "it to shut again");
             Assert.AreEqual(1f, Time.time - openedAt, 0.2f);
             yield return new WaitForSeconds(settings.hostGraceSeconds + 0.05f);
-            Assert.IsFalse(body.TakeHit(1, guestOnHost.GetComponent<LanternBlade>()));
+            Assert.IsTrue(body.TakeHit(1, guestOnHost.GetComponent<LanternBlade>()), "Shut, and still hurt.");
             yield return HostGuestRig.WaitUntil(
-                () => bellOnGuest.Health == health - 1 && !bellOnGuest.IsWeakPointOpen, "the Guest to agree");
+                () => bellOnGuest.Health == health - 2 && !bellOnGuest.IsWeakPointOpen, "the Guest to agree");
         }
 
         [UnityTest]
@@ -115,7 +115,9 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => !bell.IsWeakPointOpen, "the hold to end");
             Assert.AreEqual(2f, Time.time - heldAt, 0.2f);
             yield return new WaitForSeconds(settings.hostGraceSeconds + 0.05f);
-            Assert.IsFalse(body.TakeHit(1, friend));
+            health = bell.Health;
+            body.TakeHit(1, friend);
+            Assert.AreEqual(health - 1, bell.Health, "No bonus once the hold is over.");
         }
 
         [UnityTest]
@@ -136,17 +138,6 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => !bellOnGuest.IsWeakPointOpen, "the Guest to see it shut");
             yield return HostGuestRig.WaitUntil(
                 () => bell.Pattern == null && bellOnGuest.Pattern == null, "the bell to get up as usual", 4f);
-        }
-
-        [UnityTest]
-        public IEnumerator TheArmourAfterTheClapperCanBeSwitchedOff()
-        {
-            settings.shellArmouredAfterClapper = false;
-            yield return EnterArena();
-            yield return StartFight();
-            yield return BreakClapper();
-
-            Assert.IsTrue(bell.GetComponent<Damageable>().CanBeHurt);
         }
 
         private IEnumerator BreakClapper()

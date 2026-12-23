@@ -527,9 +527,7 @@ namespace Lantern
                 lastOpenAt = Time.time;
             weakPointOpen.Value = open;
 
-            bool shellHard = IsClapperBroken && Settings.shellArmouredAfterClapper
-                && Time.time >= lastOpenAt + Settings.hostGraceSeconds;
-            health.SetShielded(!fighting || shellHard);
+            health.SetShielded(!fighting);
             // Hitting the Clapper of a waiting Bell is how the fight is started.
             clapper.SetShielded(!fighting && Phase != BellPhase.Waiting);
         }

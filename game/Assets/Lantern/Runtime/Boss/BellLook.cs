@@ -20,7 +20,7 @@ namespace Lantern
         private const float ArrowSpacing = 4f;
 
         private static readonly Color Bronze = new Color(0.62f, 0.5f, 0.3f);
-        private static readonly Color Armoured = new Color(0.36f, 0.42f, 0.52f);
+        private static readonly Color Steel = new Color(0.36f, 0.42f, 0.52f);
         // Dangers: none of these is the colour of a player, a hook or a thread.
         private static readonly Color SlamColour = new Color(0.92f, 0.2f, 0.18f);
         private static readonly Color SweepColour = new Color(1f, 0.35f, 0.68f);
@@ -185,7 +185,7 @@ namespace Lantern
 
         private void Colour(BellPattern pattern)
         {
-            Color colour = boss.IsClapperBroken ? Armoured : Bronze;
+            Color colour = boss.IsClapperBroken ? Steel : Bronze;
             colour = pattern switch
             {
                 SlamPattern slam when boss.PatternTime < slam.Lands => SlamColour,
@@ -264,7 +264,7 @@ namespace Lantern
             chain.enabled = boss.Phase != BellPhase.Defeated;
             chain.transform.position = new Vector3(bell.position.x, top + length / 2f);
             chain.transform.localScale = new Vector3(0.15f, length, 1f);
-            chain.color = Armoured;
+            chain.color = Steel;
         }
 
         /// <summary>Where a Slam will land.</summary>

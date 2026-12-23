@@ -78,10 +78,11 @@ While it is attached, Toll can happen. When it breaks:
 - Everyone sees a one-second pause in the fight and a clear change in the boss's shape.
 - Toll is gone. Sweep becomes 20% faster.
 - The inside of the boss is exposed as a **weak point** after each Slam.
+- The rest of the Bell can still be hurt for normal damage at any time. It has no armour.
 
 ### Combo for two
 
-After the Clapper breaks, one player can attach the Tether to the weak point and pull it open for 2 seconds. Hits from the **other** player do double damage during that time. Alone, the weak point opens by itself for 1 second after each Slam, so a solo player can win without it.
+After the Clapper breaks, one player can attach the Tether to the weak point and pull it open for 2 seconds. Hits from the **other** player do double damage during that time. Alone, the weak point opens by itself for 1 second after each Slam. It gives no bonus then, so a solo player loses nothing by ignoring it.
 
 ### Agreement between screens
 

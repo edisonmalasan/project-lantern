@@ -55,7 +55,6 @@ MonoBehaviour:
   snareCooldownSeconds: 20
   firstSnareSeconds: 10
   clapperBreakSeconds: 1
-  shellArmouredAfterClapper: 1
   weakPointOpensSeconds: 1
   weakPointOpensByItselfForTwo: 0
   weakPointHeldSeconds: 2
