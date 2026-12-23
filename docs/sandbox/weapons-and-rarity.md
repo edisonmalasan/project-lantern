@@ -24,7 +24,7 @@ You are not locked in. Your class is simply what you hold and wear. Armour sets 
 **Rules for all four**
 
 - **Controls stay as they are.** Attack, hold attack, aim, Tether. One trick for each weapon, no extra buttons. A big cast is Heal held with attack, because Heal is the button that spends Light: to be tried, since a hurried healer might cast instead. All buttons are in [screens and controls](screens-and-controls.md).
-- **Flight never runs out.** Plain shots are free. Crafted *loads* (rope, chime, frost) add an effect and are used up.
+- **Flight never runs out.** Plain shots are free. Crafted *loads* add an effect and are used up (section 10).
 - **Flame does not get a second bar.** Free casts earn Light when they hit, as the blade does now. A friend can pass you Light for one more big cast. That already works in our game.
 - **Flock:** a helper needs a *key*. You start with one, and find or wear more, up to four. You also hold a light baton that hits and points.
 - **No hurting friends**, outside the duels both agreed to.
@@ -155,9 +155,9 @@ Four players with helpers could hide every warning. So:
 
 **17. Pump Main** · Striking · stage 5 · Long Patience
 - **See and feel:** a brass fire hose with a will of its own. It bucks, and it pushes you backwards.
-- **Trick:** it shoots **whatever you stand in**. Water pushes, oil makes things slip, mud makes them slow, honey makes them stick. On dry ground it shoots air. It never places liquid in the World.
+- **Trick:** it shoots **whatever you stand in**. Water pushes, wax makes things stick, still water slows them to a crawl, and molten brass burns, if you dare to stand in it. On dry ground it shoots air. It never places liquid in the World.
 - **Thread or friend:** hang on a hook over a pool and drink from it with your thread. A friend's frost load turns your water to ice.
-- **Show a friend because** you stood in honey and the whole wave of enemies stuck to the wall.
+- **Show a friend because** you stood in a vat of wax and the whole crowd stuck to the wall.
 
 **18. Longest Bow** · Striking · stage 6 · Brass Contrary
 - **See and feel:** two bronze horns with nothing between them. The string is **your own thread**.
@@ -179,7 +179,7 @@ Four players with helpers could hide every warning. So:
 
 ### Flame
 
-**21. Pocket Candle** · Still · stage 1 · made from Glowbud and wax
+**21. Pocket Candle** · Still · stage 1 · made from lampcaps and wax
 - **See and feel:** a stub of candle on a brass plate. Little flames in your own colour hop from it with a soft puff.
 - **Trick:** hold attack and the flame **sticks** to a wall and stays as a light. Hit it later and it jumps on to the nearest enemy.
 - **Thread or friend:** a flame runs along your thread.
@@ -330,26 +330,35 @@ The World's clock stopped one minute before midnight. So a rarity says **how clo
 **Rules**
 
 - **Rarity never means bigger numbers.** Two weapons from the same stage hit equally hard for their class.
-- **A weapon you love never goes out of date.** At a forge you can *raise* it to the stage you have reached, for that stage's metal and one piece of its boss. A Lamppost can go all the way to The Keeper.
+- **A weapon you love never goes out of date.** At a forge you can *raise* it to the stage you have reached, for that stage's metal and one piece of the boss that opened it. A Lamppost can go all the way to The Keeper.
 - **Everything has a rarity**, not only weapons: armour, accessories, furniture, fish, pets, dyes. For those it says how special it is, with the same frame and sound.
 - **Friends hear it.** From Striking upwards, everybody in the World hears your strokes and sees what you found.
 
 ## 4. Modifiers, armour, sets and accessories
 
-### Tunings
+### Modifiers
 
-A weapon can carry **one tuning**, a small extra in one word. One in three dropped weapons already has one. There are twelve, and none is bad.
+**A weapon, an Accessory or a pick can carry one Modifier**, a small extra in one word. Armour has none, because its set is its rule. One in three of these you find already has one. **None is bad.**
 
-| Tuning | What it does | Tuning | What it does |
+| On a weapon | What it does | On a weapon | What it does |
 |---|---|---|---|
 | Brisk | 8% faster | Taut | 15% more in the second after you leave the thread |
 | Long | 10% more reach or range | Patient | First hit after 2 quiet seconds does 30% more |
 | Heavy | Pushes a quarter further | Stubborn | Pushes you back less |
 | Sharp | 8% more damage | Kind | Passing Light to a friend is a third faster |
-| Bright | Every tenth hit gives 1 extra Light | Lucky | Enemies drop 10% more coins |
+| Bright | Every tenth hit gives 1 extra Light | Lucky | Mobs drop 10% more coins |
 | Airy | 12% more while in the air | Loyal | 12% more within 6 units of a friend |
 
-**Reforging:** the Tuner, a Resident with a fork for a hand, shows you **three** tunings. You pick one or keep the old one. It costs coins. The price depends only on the stage and never climbs with each try. There are no bad results to undo.
+| On an Accessory | What it does | On a pick | What it does |
+|---|---|---|---|
+| Sturdy | 3% more Armour | Brisk | Digs 10% faster |
+| Swift | Run 3% faster | Long | Reaches 1 Block further |
+| Keen | 3% more damage | Quiet | Mobs do not hear you dig |
+| Glowing | Your circle of light is a tenth wider | Lucky | Every twelfth ore gives one more |
+
+**The same one on several Accessories counts twice at most.** So five of them never add up to more than 6%.
+
+**Changing it:** the Resident who tunes things shows you **three**. You pick one or keep the old one. It costs coins. The price depends only on the stage and never climbs with each try. There are no bad results to undo.
 
 ### Armour
 
@@ -403,7 +412,7 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 
 ## 5. Numbers from start to end
 
-**Yes, we move to larger numbers.** Today a player has 5 health and a blade does 1. That leaves no room for armour, tunings or eight stages. **Old 1 becomes 20 for the player**, so 5 health becomes 100. A weapon's hit starts at 10.
+**Yes, we move to larger numbers.** Today a player has 5 health and a blade does 1. That leaves no room for armour, Modifiers or eight stages. **Old 1 becomes 20 for the player**, so 5 health becomes 100. A weapon's hit starts at 10.
 
 **How a warning keeps its meaning:** a normal hit costs a fifth of your health and a heavy one two fifths, in gear of the same stage. This is calculated for all eight stages. So five mistakes, or two heavy ones and one small, always end the same way. The look of a warning says which of the two it is.
 
@@ -499,7 +508,7 @@ A find gives something you do not have yet, from the stage of its layer, as long
 
 **A boss always gives, to each player**
 
-1. **One weapon: you choose between two** you do not have yet. Once you own all of that boss's, you choose between two tunings for a weapon you hold.
+1. **One weapon: you choose between two** you do not have yet. Once you own all of that boss's, you choose between two Modifiers for a weapon you hold.
 2. Enough of its material to make one piece of armour of the **next** stage, or to raise one piece to it.
 3. The first time: what opens the next stage. The same for all, so no friend is left behind.
 4. 1 in 10: its trophy for your wall, certain at the 20th.
@@ -559,5 +568,118 @@ Nothing here uses needles, silk, masks or thin silver swords. The moths are fold
 - **Level Designer (#29):** section 6 for mobs. The World sheet's rule that bosses break placed blocks and have one attack through walls is what keeps weapons fair in a World you can dig. Please keep it.
 - **Programmer (#21):** the limits in section 1. The hardest here are helpers on dug ground, The Understudy and Wind Back on a friend.
 - **Art Director (#22):** the six frames, half-strength friends, and 58 weapons that differ by outline.
-- **Writer (#23):** class names, rarity names, "tuning", "raise", "key", "load", "helper".
-- **Known weak points:** four players with four helpers each may still be too busy to read, and twelve tunings on forty weapons cannot all be tested by hand. If something has to go, cut tunings first and never a weapon's trick.
+- **Writer (#23):** class names, rarity names, "raise", "key", "load", "helper".
+- **Known weak points:** four players with four helpers each may still be too busy to read, and twelve Modifiers on fifty-eight weapons cannot all be tested by hand. If something has to go, cut Modifiers first and never a weapon's trick.
+
+## 10. The finer rules of a fight
+
+Added on 2026-12-23 after QA's [coverage check](coverage.md). Paper only, first guesses.
+
+### Hits
+
+| Question | Our rule |
+|---|---|
+| **Critical hits** | **None by luck. Ours is earned: a Clean Hit.** Your first hit within 1 second after a Mob or boss attacked and did **not** hurt you does half as much again, with a bigger number, a ring and a clear *ting*. So good dodging is what makes you strong. Helpers never land one |
+| **Random damage** | **Left out on purpose.** The same hit always does the same. Then a player can learn that a Trundler takes three |
+| **Numbers** | Your own hits only, and they can be switched off ([screens](screens-and-controls.md)) |
+| **Safe after a hit** | You cannot be hurt for **1 second**, as today. One exception: if something heavier hits you in that second, you lose **the difference**. So nobody can step on a small trap to walk through a boss's Slam |
+| **Mobs and bosses** | **Never safe.** Each swing or shot counts once for each target, whoever else is hitting. Four players and all their helpers never take hits from each other |
+| **Weapons that hit many times** | The weapon says how often: at most 5 times a second for one target. Shots that split share their strength |
+| **Being pushed** | A hit pushes you, as today. Holding a thread, you swing instead of flying off. *Stubborn* and *Soft Collar* make it less. **Nothing removes it completely**, because then standing still would be an answer |
+| **Bosses** | Are never pushed |
+| **Armour that is pierced, or lowers damage by percent** | **Left out on purpose.** One Armour number that everybody understands is enough. What "opens" a Mob is the effect Open, below |
+
+**For the Programmer:** at the very worst, 4 players with 4 helpers each land about 60 hits a second on one boss (3 swings, and 3 for each helper). Bundle them: the Host needs a sum ten times a second, not sixty messages.
+
+**For the numbers in section 5:** Clean Hits make a careful player up to about a sixth faster against a boss (a guess: one Clean Hit for every second attack). Boss health stays as it is until the playtest measures it.
+
+### Lasting effects
+
+Seven, and no more. The same ones work on players, Mobs and bosses.
+
+| Effect | What it does | Lasts | How you see it | What ends it early |
+|---|---|---|---|---|
+| **Burning** | On a Mob: about 80% of one hit, spread over the time. On you: a tenth of your health | 4 to 5 seconds | Pale flames in the owner's colour, crackling | Water; a heal |
+| **Wet** | Puts out Burning. Spark jumps from one wet thing to the next | 8 | Shine and drops | Standing at a fire |
+| **Cold** | A third slower. **Wet and Cold: a small Mob freezes** into a Block you can stand on | 4 | White edge, breath | Fire |
+| **Stuck** | Wax: cannot walk, can still jump off with two presses. Burns twice as well | 3 | Strings to the ground | Jump twice; a pull on the thread |
+| **Slipping** | Cannot stop at once. Mobs fall over | 4 | Feet slide, a wet track | Holding a thread |
+| **Dim** | Your own circle of light is half as wide. Warnings stay as bright as ever | 6 | A small, low flame | A lit lamp; Light from a friend |
+| **Open** | Everybody's hits do a quarter more | 3 | A little door hangs open on it | – |
+
+- **No piling up.** The same effect again starts its time again, and only the stronger one counts. Otherwise four players with fire would win everything.
+- **You carry at most three**, and an effect never takes your last bit of health.
+- **A heal ends all of them.** The Resident who mends people ends them too.
+- **A boss** feels each for half the time. None of them stops it.
+- **On screen:** small round pictures beside your health, each with a ring that runs out. Never red, pink, violet or orange, not even for Burning.
+- **To resist:** *Oilskin*, an Accessory: Wet, Cold and Stuck last half as long on you. Nothing makes you immune to all.
+- **Harder modes:** effects on players last half as long again.
+
+### Loads
+
+A load changes **what a shot does**, never how hard it hits by itself.
+
+- **How you carry them:** they lie in the bag like anything else. The Gear page has **one place for the load in use**. Each shot takes one, hit or miss. When the place is empty, the next of the same kind moves up, and after that you shoot plain shots, which are free.
+- **They work with every Flight weapon**, and only there. A weapon's own trick stays.
+- **From stage 5, the Load Box:** made for one kind of load, and that kind never runs out again.
+
+| Load | What it does | Ten of them cost | From stage |
+|---|---|---|---|
+| **Rope** | Ties the target to the nearest Firm Block for 3 seconds | 1 thread wax, 2 Scrap | 2 |
+| **Chime** | It rings. The next hit by **anybody else** does 30% more | 1 glass, 1 brass | 2 |
+| **Water** | Wet, and puts out fires | 1 lead pipe, 1 glass. Downpipes drop it too | 2 |
+| **Slick** | A trail of oil: Slipping | 1 oil | 3 |
+| **Frost** | Cold | 1 Ice Block | 3 |
+| **Wax** | Stuck | 2 candle wax | 3 |
+| **Splinter** | Breaks into three at the first wall, each 40% | 3 glass | 3 |
+| **Spark** | Jumps on to two more that are Wet | 1 magnet iron, 1 dark copper | 5 |
+
+**Two friends, one idea:** one shoots Water, the other Frost, and the crowd is a row of steps.
+
+### Things that go bang
+
+| Thing | What it does | Cost | Stage |
+|---|---|---|---|
+| **Popper** | A fat paper cap. Clears 3 × 3 of loose and firm ground, hits Mobs one and a half times as hard as a Forge weapon of its stage | 3 for 1 lead pipe, 1 lamp oil | 2 |
+| **Big Popper** | 5 × 5, and hard ground too | 2 for 1 river tin, 3 lamp oil | 4 |
+| **Street Cannon** | A placed machine. It shoots Poppers, Blocks, or **a friend** | River tin, cogs, tank plate | 4 |
+
+- **It never breaks what a player has built**, only natural ground. So nobody can spoil a Base, not even by accident.
+- **It pushes you and your friends, and does not hurt you.** A Popper under your feet is a fine jump.
+- **You light it with your thread:** put it down, walk away, throw your thread at it. A Popper on a plate is a mine.
+
+### A steered shot, and hits that give something back
+
+- **Steered shot:** we have one that is ours, the *Long Way Round*. You draw the way first and the shot follows it. A shot you steer while it flies would leave you standing still, so that is **left out on purpose**.
+- **Hits that give Light** are the heart of our game already: every weapon does it, and Light heals. A weapon that gives back **health** directly is **left out on purpose**, because it would make that choice worthless. Who wants more takes the Modifier *Bright*.
+
+### Beating many of one Mob
+
+The notebook counts them, for each player.
+
+| Beaten | You get |
+|---|---|
+| 1 | Its page, with picture and drops |
+| 10 | The odds, and its favourite place |
+| 25 | **You know its trade:** a tenth more damage against it |
+| 100 | **Its sign** for your wall, and **one of them leaves its old job and comes to your Base** |
+
+**The last one is ours.** Our Mobs are stopped people and machines still doing an old job. So the hundredth Trundler does not fight. It puts down its lamp and follows you home, one of each kind for each World. At first it only lives there, does its walk and can be greeted. Later each gets a small task: a Trundler carries things between two chests, a Downpipe waters the plants, a Shade Bearer goes round with a light. **Build the visitor first and the tasks one at a time.**
+
+No hidden luck: **left out on purpose.** Odds are what the notebook says.
+
+### More Mobs, or fewer
+
+| Want | Use |
+|---|---|
+| Fewer | Lit lamps, as always. *Calm potion*: half as many for 5 minutes |
+| More | *Loud potion*: twice as many for 5 minutes. ***Dinner bell***, a placed thing for a hunting ground: strike it, and within 40 Blocks twice as many come for 5 minutes, **even near lamps**, but never into a room that counts |
+
+The limit of 12 on one screen, and 3 attacking at once, holds always.
+
+### Things that tell you something
+
+- **Practice dummy:** hangs in your Base and shows the last hit, the damage for each second and the best ten seconds. It never drops anything and gives no Light.
+- **After a boss**, one line for each player, and never only damage: most Clean Hits, most Light given, most friends caught, longest swing.
+- **Pocket instruments** are not Accessories and take no slot. Keep them in the bag, and choose up to three to show: *Hour hand* (how long until midnight), *Plumb line* (depth), *Ribbon gauge* (speed), *Tally* (how many of this Mob).
+- **Your own small chest** opens from any cave with the *Left-Luggage Ticket* (from Lost Property). Not while a boss is awake.

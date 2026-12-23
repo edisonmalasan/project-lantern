@@ -89,7 +89,7 @@ Exact rules and numbers belong to the Game Designer (#19).
 | Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. 58 are designed: [the first forty](sandbox/weapons-and-rarity.md), eight of them chosen for the first step, and [the bosses' eighteen](sandbox/bosses-and-their-weapons.md) |
 | Classes (4.1) | Close, far, Light and helpers. Your gear makes your Class, so you can change it at any time. Light weapons spend the same Light that heals |
 | Rarity (4.9) | Every item has one, shown by colour **and** mark, with its own sound when it drops. Never a danger's colour |
-| Modifiers (4.3) | An item can carry a small random change. A Resident can change it for coins, with the odds shown |
+| Modifiers (4.3) | A weapon, an Accessory or a pick can carry one small change, never a bad one. A Resident shows three for coins, and you pick one |
 | Armour and looks (4.2) | Armour has points and a set bonus. Accessories add one rule each and can be combined. An Outfit and dyes change only how you look. Sets of gear can be saved and swapped. Lamp shape and flame colour always show who you are |
 | Movement (4.4) | The Reel, Skim and Tailwind; extra jumps, boots, dashes, wings, creatures to ride, carts and rails. They save time and reach treasure, but are never the only key |
 | Growing (4.5) | Hidden spare flames give health for good, and spare wicks give room for Light |
