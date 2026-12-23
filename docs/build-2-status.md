@@ -1,6 +1,6 @@
 # Build 2: status and proof
 
-Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `2aa79b2` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
+Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `01c7417` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
 
 - **Open** means there is no proof yet.
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
@@ -10,22 +10,25 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 | # | Must be true | Now | Proof so far |
 |---|---|---|---|
-| 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3 and 6 are there. Pieces 1, 4 and 8 are there in part. 5 and 7 are not |
-| 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script still has one fault, and the final commit must pass too. See below |
+| 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3, 6 and 7 are there. Pieces 1, 4 and 8 are there in part. 5 is not |
+| 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script has passed its review. A fresh clone of the final commit must pass too. See below |
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
 | 4 | QA read the final commit, 0 serious bugs | **Open** | No final commit yet |
 | 5 | Art Director passed every picture, danger colours checked | **Open** | No verdict on the pictures in the game's files |
-| 6 | Every changed rule has a test | **Open** | 34 of 40 rules covered, 6 partly, none without a test |
+| 6 | Every changed rule has a test | **Open** | 39 of 46 rules covered, 7 partly, none without a test |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
 | 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer's corrections are in. Their yes to the final sheet is open |
 
 **Line 2.** The Lead Programmer ran `tools/check.py` in a fresh GitHub clone at `f3b2de9`, with a `game/Library` borrowed from another copy: all 7 checks passed, exit 0. Without a Library, three checks say NOT CHECKED and it ends with exit 1, as it should. It also passed in working copies at `b59ecd9` (Producer) and `086bb43` (Assistant Producer).
 
-- **Review of the script (`c2372c8`) by the Assistant Producer: returned with one fault.** It reads only the first bytes of a picture or sound, so one cut in half or partly filled with zeros still passes. So does a settings file (`.asset`) full of zeros. A crash can leave files like that. **Still open:** `f3b2de9` changed only the controls check.
+- **Review of the script by the Assistant Producer: pass at `6e640af`.** `c2372c8` was returned with one fault: a file cut in half or filled with zeros could pass. It now reads pictures and sounds to the end and refuses zeros in text files.
+- **How that was tried:** every tracked file was damaged in memory in several ways. Every damaged picture was caught, and so was every cut sound and every text file with zeros. No good file was refused.
+- **What it still cannot see:** a text file cut short without zeros, unless another check trips over it, and zeros inside a sound. Git shows both as a change, so its first line must not say `WITH UNCOMMITTED CHANGES`. Damage to a sound that was already committed stays hidden.
+- It passed again at `01c7417` in a working copy: 132 code files with 0 errors, 541 references, 63 binary and 500 text files.
 - The rest does what line 2 asks. "ID" means the GUID in each `.meta` file.
-- It lists 7 load paths it cannot check. The four for drawn pictures were checked by hand: the files are there.
+- It lists 9 load paths it cannot check. The four for drawn pictures were checked by hand: the files are there. `SoundFileTests` covers the two for sound.
 - All 44 pictures were also read to the end by hand at `086bb43`: none is damaged.
-- `tools/check_test.py` broke 19 things one at a time, and all 19 were caught: run by the Lead Programmer. The damaged files above are not among them.
+- `tools/check_test.py` broke 33 things one at a time, and all 33 were caught: run by the Lead Programmer.
 
 **Line 7.** The zip is `game/Builds/ProjectLantern-2026-12-23-226fa4a.zip`, 41,580,099 bytes.
 
@@ -38,7 +41,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | # | Piece | Commit on `next-playtest` | Made by | Reviewed by, verdict | Tests written |
 |---|---|---|---|---|---|
 | 1 | First drawn figures | `011227d` | Artist | Producer: returned with one fault, the arrow over the revive bar. Fixed in `b305cbc`: pass | `SpiritFigureTests`, `SpiritLookTests`, `GhostTests`, `ReviveTests`, `TetherTests` |
-| | The Ghost, and a friend sees a heal | `b305cbc` | Artist | QA: one fault, a backwards dash, fixed in `fce99ff`. Gameplay Programmer: pass on `healShown`, written confirmation **open** | `SpiritFigureTests`, `GhostTests` |
+| | The Ghost, and a friend sees a heal | `b305cbc` | Artist | QA: one fault, a backwards dash, fixed in `fce99ff`. Gameplay Programmer: pass on `healShown` | `SpiritFigureTests`, `GhostTests` |
 | | Redrawn characters, Host gold and Guest green | `fce99ff`, `0e62620`, `2ed7507` | Artist | Gameplay Programmer: pass, and it compiled in a trial merge. Art Director and the user's yes: **open** | `SpiritLookTests`, `SpiritFigureTests` |
 | | The Bell, its warnings and the room | **Open:** the Bell is drawn in `1735932`, not merged | Artist | Gameplay Programmer: returned the Bell with three drawing faults, none serious, round 1 of 2 | **Open** |
 | 2 | Early attack and dash still count | `846b44d` | Gameplay Programmer | Lead Programmer: returned with one fault, jump and dash before landing. Fixed in `33cf3a8`: pass | `CombatControlsTests`, `MovementTests` |
@@ -47,12 +50,12 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 3 | One swing hurts the Bell or the Clapper | `3d432ac` | Gameplay Programmer | Producer: pass. Game Designer: pass (`6eb11c6`) | `BellSwingTests`, `BellArenaTests`, `BellFightTests`, `BellSoloTests` |
 | 4 | Camera shake with an off switch | `3d432ac`, `97e7112` | Gameplay Programmer, Lead Programmer | Producer: pass | `BellShakeTests`, `CameraTests`, `GameOptionsTests` |
 | | Sparks, dust, jolt of the Bell | **Open** | Artist | **Open** | **Open** |
-| 5 | Health display, boss bar, prompts | **Open:** written in `f56b6ba` and `7896fc2`, not merged | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`. Producer: pass. The Lead Programmer's yes is **open** | **Open** |
+| 5 | Health display, boss bar, prompts | **Open:** written in `f56b6ba` and `7896fc2`, not merged | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`. Producer and Lead Programmer: pass. Waits for the drawn Bell | **Open** |
 | 6 | Pause menu, controls, settings | `97e7112`, `388d682` | Lead Programmer | Producer: pass, with one fault, the Controls page in a 4:3 window. Fixed in the next row | `MenuTests`, `GameOptionsTests` |
-| | Menus that fit any window | `c2372c8` | Lead Programmer | Producer: pass | `MenuTests` |
-| 7 | Music and ten sounds | **Open:** written in `88d569a`, not merged | Sound Composer | QA: pass, 0 serious and 4 small faults, being fixed | **Open** |
+| | Menus that fit any window | `c2372c8`, `6e640af` | Lead Programmer | Producer: pass. Gameplay Programmer: pass on the tests | `MenuTests` |
+| 7 | Music and ten sounds | `88d569a`, `6214ed5` | Sound Composer | QA: pass both times, 0 serious. One small fault: a loop in `GameSoundTests` that could wait forever. The Sound Composer will fix it | `GameSoundTests`, `SoundFileTests`, `PlayerSoundTests`, `TetherSoundTests` |
 | 8 | Facts after a loss | `3d432ac` | Gameplay Programmer | Producer: pass | `BellLossTests`, `BellSnareTests`, `FriendTetherSupportTests` |
-| | The line on screen | **Open:** written in `f56b6ba` and `7896fc2`, not merged | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`. Producer: pass. The Lead Programmer's yes is **open** | **Open** |
+| | The line on screen | **Open:** written in `f56b6ba` and `7896fc2`, not merged | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`. Producer and Lead Programmer: pass. Waits for the drawn Bell | **Open** |
 
 **Extra fix:** a Guest's heal asked for just before a hit, `bb25d9e`. Made by the Gameplay Programmer. Producer: pass. Test: `HurtAndHealTests`.
 
@@ -70,7 +73,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | New message `ShowLoss` | `3d432ac` | Producer: pass on the commit |
 | `StartHealOnHost` and `ShowHurt` each send one more number | `bb25d9e` | Producer: pass on the commit |
 | `SpareOnOwnersScreen` removed | `3d432ac` | Producer: pass on the commit |
-| New shared value `healShown`, so a friend sees a heal | `b305cbc` | Gameplay Programmer: pass, as told by the Producer. A one-line confirmation is **open** |
+| New shared value `healShown`, so a friend sees a heal | `b305cbc` | Gameplay Programmer: pass |
 
 ## Every changed rule since `226fa4a`, and its test
 
@@ -116,6 +119,13 @@ All tests are **written, not run**, except the last one.
 | Invite shows only to a Host whose copy can use Steam | **Partly:** `MenuTests` covers with and without Steam, not a copy that has Steam while it is closed |
 | Every menu fits a window of any shape | **Partly:** `MenuTests.EveryMenuFitsInAWindowOfAnyShape` measures the boxes, not whether the words fit in them |
 | Clicking the left or right half changes a setting | `MenuTests.ClickingTheLeftOrRightHalfOfASettingChangesIt` |
+| **Sound** | |
+| Each attack, hit and revival is heard once, on both screens | `GameSoundTests.EachAttackIsHeardOnceOnBothScreens`, `PlayerSoundTests` (4 tests) |
+| A cut attack, a beaten Bell and a lost fight fall quiet | `GameSoundTests.AnAttackCutShortNeverLands`, `AnAttackStillGoingOnAGuestIsNotHeard...`, `TheBellFallsQuietWhenNobodyStands` |
+| The music follows the fight, and its layers play in step | `GameSoundTests.TheMusicFollowsTheFightAndFallsSilentAroundTheHour`, `TheLayersPlayInStep` |
+| Music and Effects levels work at once | `GameSoundTests.BothVolumesObeyTheSettingsAtOnce` |
+| Only the friend hears a thread take hold, once | `TetherSoundTests.OnlyTheFriendHearsTheThreadTakeHoldAndOnce` |
+| Music plays on the start screen | **Partly:** `SoundFileTests` checks that the file exists, not that it plays |
 | **The look** | |
 | Each player is drawn, moves and swings the same on both screens | `SpiritFigureTests` (4 tests) |
 | A hit holds the whole figure still | `SpiritFigureTests.AHitHoldsTheWholeFigureStillWhileTheLanternSpiritMovesOn` |
