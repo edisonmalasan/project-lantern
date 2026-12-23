@@ -19,11 +19,11 @@ Decisions the Producer made for the user. On 2026-12-23 the user wrote: "I trust
 | 11 | Hook climbing stays **open until friends have played**. Jumping from a hook and grabbing it again climbs 6 to 9 units. Until then, no locked path may rely on height alone | It may be the kind of skilled play people love. Watch whether they find it and enjoy it. If it spoils rooms, limit it (Game Director) | The team first recommended stopping it |
 | 12 | Unity runs again since 2026-12-23, about 16:30, without the 24 quiet hours in [goal.md](goal.md) | The user wrote: "The pc is safe continue using unity". Any new blue screen stops it again | No Unity |
 | 13 | The small first area follows [first-area-rules.md](first-area-rules.md), with its five recommendations. **Only in that version**, nothing drops when you fall alone, and the Bell cannot be fought again | It keeps the test on one question: is "explore, beat, craft, open" fun? Dropping materials comes back with saving. Nothing is built before the friends' playtest | design.md: "Some materials drop, never gear", which stays the rule for the full game |
+| 14 | The Producer approves the team's work, including the answer to the [Terraria proposal](proposal-terraria/brief.md) | The user wrote: "no need for my approval you are the producer so you will be the one approving what theyve done" | The user approved changes to the design, and whether the new look joins the main game |
 
 **All of it together is a ceiling, not a promise.** When the first area is finished, the time it took decides what is cut. The order: Tall Goodnight, the Silt Streets, The Two Who Went Up, then extra outfits. The Game Director checked this log on 2026-12-23 and agrees.
 
 ## Left for the user
 
-- **Whether the new look joins the main game.** The user wanted to see it move first, so it stays on `next-playtest`.
 - Money, and anything public: the name, the store page, a trailer.
 - Inviting friends for the playtest.

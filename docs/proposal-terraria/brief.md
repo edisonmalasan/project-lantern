@@ -1,6 +1,6 @@
 # The user's proposal: the features of Terraria
 
-Written 2026-12-23 by the Producer. **Status: being evaluated. Nothing in [design.md](../design.md) has changed, and nothing changes until the user has chosen.**
+Written 2026-12-23 by the Producer. **Status: being evaluated. Nothing in [design.md](../design.md) has changed.** The user has left the choice to the Producer ([decision 14](../decisions.md)), who decides once every role has answered.
 
 The user wrote: "adding all the features that Terraria has (but still following silk song character/visual design), like terrain digging, biomes, and more, and I want the team to evaluate how this would work for the game". They asked for "the trade-offs, scope impact, and options" before any approved decision changes.
 
