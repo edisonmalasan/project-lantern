@@ -1,0 +1,18 @@
+<!-- @dsCard group="The room" height=590 subtitle="Two Lantern Spirits and the Bell, played by the real numbers of the game" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Fight</title></head>
+<body class="ln">
+<div class="ln-tools"><button class="ln-pick" id="play" type="button" aria-pressed="true">Playing</button><button class="ln-pick" id="slow" type="button" aria-pressed="false">Quarter speed</button><span class="ln-tools" id="jump" style="margin:0"></span></div>
+<div id="stage"></div>
+<script>
+const play = document.getElementById('play'), slow = document.getElementById('slow');
+const label = on => { play.setAttribute('aria-pressed', on); play.textContent = on ? 'Playing' : 'Paused'; };
+const f = Lantern.Fight(document.getElementById('stage'), { onPlay: label });
+label(f.run.playing);
+play.onclick = () => f.run.play(!f.run.playing);
+slow.onclick = () => { const on = slow.getAttribute('aria-pressed') !== 'true'; slow.setAttribute('aria-pressed', on); f.run.speed = on ? 0.25 : 1; };
+[['Slam', 0.9], ['Weak point', 2.4], ['Sweep', 5.1], ['Toll', 8.1]].forEach(([name, t]) => { const b = Lantern.el('button', 'ln-pick', name); b.type = 'button'; b.onclick = () => f.goTo(t); document.getElementById('jump').append(b); });
+</script>
+</body>
+</html>

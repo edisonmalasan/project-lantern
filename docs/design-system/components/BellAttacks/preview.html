@@ -1,0 +1,16 @@
+<!-- @dsCard group="The Bell" height=740 subtitle="The four attacks at the speed of the game, warning included" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>BellAttacks</title></head>
+<body class="ln">
+<div class="ln-row" id="all" style="grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))"></div>
+<script>
+const L = Lantern;
+const show = (title, words, o) => { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${title}</b>${words}</p>`); document.getElementById('all').append(c); L.Bell(c.firstChild, { room: 1, box: [-1244, -1290, 2488, 1380], ...o }); };
+show('Slam', '0.7 s of warning. Move away from the column, then jump the wave.', { move: 'slam', order: { from: -6, to: 3 }, still: 0.62 });
+show('Sweep', '0.6 s of warning. Dash through it or get above the band.', { move: 'sweep', order: { from: 0, to: 11 }, still: 0.5 });
+show('Toll', '0.9 s of warning, three rings. Stand in the gap or dash through.', { move: 'toll', order: { from: -5, gaps: [-90, -130, -55] }, still: 2 });
+show('Snare', '1 s of warning over one player. Three hits by a friend, or a tap of the Tether, free them.', { move: 'snare', order: { from: 0 }, length: 3.4, still: 0.8 });
+</script>
+</body>
+</html>

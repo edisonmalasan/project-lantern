@@ -9,7 +9,8 @@ namespace Lantern
     public sealed class GhostView : MonoBehaviour
     {
         private const int RingDots = 12;
-        private const float BarWidth = 1.6f, BarHeight = 0.22f, BarAbove = 1.1f;
+        // The bar is over the arrow head that SpiritLook puts over your own.
+        private const float BarWidth = 1.6f, BarHeight = 0.22f, BarAbove = 1.5f;
 
         private static Sprite square;
 

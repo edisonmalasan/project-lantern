@@ -1,0 +1,30 @@
+/* Project Lantern: the interface, and the frames the drawings sit in. Values come from tokens.json. */
+.ln { margin: 0; padding: 24px; background: var(--abyss); color: var(--paper); font: 500 18px/26px "Alegreya Sans", "Segoe UI", sans-serif; }
+.ln *, .ln *::before, .ln *::after { box-sizing: border-box; }
+.ln-art { display: block; width: 100%; height: auto; }
+.ln-haze { background: linear-gradient(var(--haze), #3c6b72 62%, var(--haze)); border-radius: var(--radius-plate); overflow: hidden; }
+.ln-row { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(150px,100%),1fr)); }
+.ln-cap { margin: 8px 0 0; color: var(--mist); font-size: 18px; line-height: 24px; }
+.ln-cap b { display: block; color: var(--paper); font: 500 24px/30px "Texturina", Georgia, serif; }
+.ln-stage { position: relative; aspect-ratio: 1244 / 700; overflow: hidden; background: var(--abyss); }
+.ln-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ln-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; align-items: center; }
+.ln-pick { min-height: 40px; padding: 6px 14px; border: 1px solid var(--edge); border-radius: var(--radius-plate); background: transparent; color: var(--paper); font: 500 18px/26px "Alegreya Sans", "Segoe UI", sans-serif; cursor: pointer; }
+.ln-pick:hover { background: var(--deep); }
+.ln-pick[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--abyss); }
+.ln-pick:focus-visible, .ln-item:focus-visible { outline: 2px solid var(--thread); outline-offset: 3px; }
+
+.ln-menu { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.ln-item { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 4px 16px 4px 0; border: 0; background: none; color: var(--mist); font: 500 34px/46px "Texturina", Georgia, serif; text-align: left; cursor: pointer; }
+.ln-item svg { width: 34px; height: 40px; flex: none; }
+.ln-wick { fill: var(--ink); stroke: var(--edge); stroke-width: 1.8; }
+.ln-wick-heart { fill: none; }
+.ln-item:hover, .ln-item:focus-visible, .ln-item.is-on { color: var(--paper); }
+.ln-item:hover .ln-wick, .ln-item:focus-visible .ln-wick, .ln-item.is-on .ln-wick { fill: var(--light); stroke: var(--ink); }
+.ln-item:hover .ln-wick-heart, .ln-item:focus-visible .ln-wick-heart, .ln-item.is-on .ln-wick-heart { fill: #fff; }
+.ln-item:disabled { color: var(--steel-dark); cursor: default; }
+
+.ln-prompt { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px 10px 12px; background: rgba(8, 12, 20, .86); color: var(--paper); font: 500 30px/38px "Alegreya Sans", "Segoe UI", sans-serif; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%); }
+.ln-key { min-width: 44px; padding: 3px 11px; border: 2px solid var(--edge); border-bottom-width: 4px; border-radius: var(--radius-cap); background: var(--deep); color: var(--paper); font: inherit; text-align: center; }
+.display { font-weight: 500; font-family: "Texturina", "Palatino Linotype", Georgia, serif; }
+.ui { font-family: "Alegreya Sans", "Segoe UI", Verdana, sans-serif; font-weight: 500; }

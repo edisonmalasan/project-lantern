@@ -1,0 +1,33 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cover</title>
+<style>
+/* From the system: haze behind ink, the great clock face with flames for hours, one warm lamp and one line of cold light. */
+.cover{position:relative;height:288px;overflow:hidden;background:var(--abyss);color:var(--paper)}
+.cover svg{position:absolute;inset:0;width:960px;height:288px}
+.words{position:absolute;left:32px;bottom:28px;width:420px}
+.name{font:500 44px/50px "Texturina",Georgia,serif;margin:0}
+.line{font:500 20px/28px "Alegreya Sans","Segoe UI",sans-serif;margin:8px 0 0;color:var(--mist)}
+.haze{fill:var(--haze)}.far{fill:var(--far)}.ink{fill:var(--ink)}.wick{fill:var(--wick)}.core{fill:var(--paper)}
+.marks{fill:none;stroke:var(--fog);stroke-width:3}.thread{fill:none;stroke:var(--thread);stroke-width:5}.cold{fill:var(--thread)}
+</style></head>
+<body style="margin:0">
+<div class="cover">
+<svg viewBox="0 0 960 288" aria-hidden="true" id="art"></svg>
+<div class="words"><p class="name">Project Lantern</p><p class="line">Dark shapes, lit haze, one small flame</p></div>
+</div>
+<script>
+const at = (a, r) => { const q = (a - 90) * Math.PI / 180; return [(760 + Math.cos(q) * r).toFixed(1), (150 + Math.sin(q) * r).toFixed(1)]; };
+let marks = '', hours = '';
+for (let i = 0; i < 60; i++) if (i % 5) marks += `M${at(i * 6, 176)}L${at(i * 6, 192)}`;
+for (let i = 0; i < 12; i++) { const [x, y] = at(i * 30, 183); hours += `<path class="far" transform="translate(${x} ${y}) rotate(${i * 30})" d="M0 -20C8 -8 9 6 7 12C5 18 -5 18 -7 12C-9 6 -8 -8 0 -20Z"/>`; }
+document.getElementById('art').innerHTML = `<rect class="haze" x="480" width="480" height="288"/><path class="marks" d="${marks}"/>${hours}` +
+  '<path class="ink" d="M480 0H560C556 60 536 96 524 120V288H480ZM480 252H960V288H480Z"/>' +
+  '<path class="thread" d="M676 170L872 74"/><circle class="cold" cx="872" cy="74" r="13"/>' +
+  '<path class="ink" d="M640 96C660 92 690 92 710 96L728 116H622ZM632 116H718C724 150 722 186 706 204H644C628 186 626 150 632 116ZM650 204H700L716 252H634Z"/>' +
+  '<path class="wick" d="M642 122H708C712 150 710 178 698 196H652C640 178 638 150 642 122Z"/><path class="core" d="M675 128C692 148 697 166 692 180C688 194 662 194 658 180C653 166 658 148 675 128Z"/>' +
+  '<path class="ink" d="M667 164h5v18h-5zM679 164h5v18h-5z"/>';
+</script>
+</body>
+</html>

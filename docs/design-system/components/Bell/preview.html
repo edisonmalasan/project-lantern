@@ -1,0 +1,22 @@
+<!-- @dsCard group="The Bell" height=1190 subtitle="The first boss in each of its states" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Bell</title></head>
+<body class="ln">
+<div class="ln-row" id="all" style="grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))"></div>
+<script>
+const L = Lantern, box = [-250, -960, 500, 560];
+const show = (title, words, o) => { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${title}</b>${words}</p>`); document.getElementById('all').append(c); L.Bell(c.firstChild, { box, ...o }); };
+const state = (title, words, props) => { const c = L.el('div', '', `<div class="ln-haze"></div><p class="ln-cap"><b>${title}</b>${words}</p>`); document.getElementById('all').append(c); L.Picture(c.firstChild, box, L.World.chain(0, -980, -870, 13, L.Art.C.ink) + L.BellArt.bell({ y: -660, awake: 1, ...props })); };
+show('Waiting', 'Eyes shut. Hit the Clapper to begin.', { awake: false });
+show('Fighting', 'Eyes open and gold.', {});
+state('Slam', 'Teeth and a wide lip. Falls.', { attack: 'slam' });
+state('Sweep', 'A clock hand on the side it goes to.', { attack: 'sweep', direction: 1 });
+state('Toll', 'Bands and mouth light up. Rings.', { attack: 'toll' });
+state('Snare', 'A diamond on its forehead.', { attack: 'snare' });
+show('Clapper breaks', 'Cold metal, one dead eye, a split lip.', { move: 'shatter', wait: 1.6, still: 0.3 });
+state('Weak point open', 'The stolen light shows. Only now can it be hurt.', { broken: 1, open: 1 });
+show('Beaten', 'The light goes home.', { move: 'beaten', order: { from: 0, rim: 5 }, box: [-430, -960, 860, 963], wait: 1.4, still: 1.7 });
+</script>
+</body>
+</html>

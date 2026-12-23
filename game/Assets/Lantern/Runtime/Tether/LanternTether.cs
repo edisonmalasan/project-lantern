@@ -232,7 +232,7 @@ namespace Lantern
             bool gold = passingLight.Value;
             line.widthMultiplier = gold ? settings.lightPassWidth : settings.lineWidth;
             line.startColor = line.endColor = gold ? settings.lightPassColor : settings.lineColor;
-            line.SetPosition(0, transform.position);
+            line.SetPosition(0, Heart(transform));
             line.SetPosition(1, end);
         }
 

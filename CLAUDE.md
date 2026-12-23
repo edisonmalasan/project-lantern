@@ -70,6 +70,14 @@ A fallen player with a friend standing is a Ghost: Move floats it, attack shoves
 - A Ghost stays inside the room's `RoomBounds`. `FallReturn` leaves a Ghost alone.
 - To push a Ghost, call `AddVelocity` on its owner's PC. It takes control back from anything that calls `TakeControl`.
 
+### How a Lantern Spirit looks
+
+The figures are drawn in `docs/design-system`, and the game shows them with `SpiritFigure`. It is only a picture: it reads what each PC already knows, and nothing in the game reads it.
+
+- To change a drawing or a move, change `docs/design-system/art`, run `node docs/design-system/tools/build-parts.mjs`, then `node docs/design-system/tools/check-csharp.mjs`. Never edit `Assets/Lantern/Resources/Figures` by hand.
+- The Lantern Spirit's own SpriteRenderer is see-through but still in charge: switch it off and the figure hides, hold it still and the figure holds still.
+- How it is built, and what is still plain shapes: `docs/design-system/unity.md`.
+
 ### The boss
 
 The game room is the arena of the boss, the Bell. It hangs still until somebody hits the Clapper under it: jump and swing up. When everyone falls the fight starts again by itself, and a beaten Bell hangs again after 8 seconds.
@@ -78,7 +86,7 @@ The game room is the arena of the boss, the Bell. It hangs still until somebody 
 - Once the Clapper is broken, hold the Tether on the glowing point while the Bell is stuck in the floor: it stays down for up to 2 seconds and the friend's hits count double. Alone, it opens by itself.
 - A Ghost's shove knocks away a Toll ring or a Slam's wave.
 - The room is wider than the screen, so every warning must be in view from either end: a Sweep and a Slam show the area that will hurt right across the room (`BellWarningViewTests`).
-- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. Your own Lantern Spirit has an arrow head over it; a friend's is green with a notch (`SpiritLook`).
+- Dangers are red, pink, violet and orange. Players, hooks and threads never use those colours. Your own Lantern Spirit is drawn as Wick, gold with an arrow head over it; a friend's as Reed, taller and green (`SpiritLook`).
 - What hurts or can be hit is a box and is drawn with `Art/Square.png`; hooks and glows stay round.
 - Tune numbers in `Assets/Lantern/Resources/BellSettings.asset`.
 - The code is in `Lantern/Runtime/Boss`. `BellBoss` holds the Host's rules, each attack is a `BellPattern` class and `BellLook` draws it. `RoomBoss` (added by `GameSceneStart`) hangs the Bell in the scene's `BossArena` once this PC hosts.

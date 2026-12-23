@@ -71,8 +71,7 @@ namespace Lantern.Tests
             Assert.IsFalse(guestTether.IsAttached, "nothing attaches without the button");
             yield return Attach(guestThread, guestTether);
             Assert.AreSame(hook, guestTether.Shown);
-            yield return null;
-            AssertLine(guestTether, guest.transform, hook);
+            yield return AssertLine(guestTether, hook);
             guestThread.LetGo();
             yield return Steps(2);
             Assert.IsFalse(guestTether.IsAttached);
@@ -404,8 +403,8 @@ namespace Lantern.Tests
                     Assert.GreaterOrEqual(view.Nearest, view.Length - 0.6f, "seen off the circle, inwards");
                     Assert.Greater(view.Width, 4f, "really seen swinging");
                 }
-                AssertLine(hostsView, hostsView.transform, guestHook);
-                AssertLine(guestsView, guestsView.transform, hostHook);
+                yield return AssertLine(hostsView, guestHook);
+                yield return AssertLine(guestsView, hostHook);
             }
             finally
             {
@@ -481,8 +480,7 @@ namespace Lantern.Tests
 
             LanternTether view = FriendSeenBy(rig.Guest).GetComponent<LanternTether>();
             yield return HostGuestRig.WaitUntil(() => view.Shown == hook, "the late Guest to see the Tether");
-            yield return null;
-            AssertLine(view, view.transform, hook);
+            yield return AssertLine(view, hook);
         }
 
         [UnityTest]
@@ -842,11 +840,15 @@ namespace Lantern.Tests
         private static int LinesShown() =>
             Object.FindObjectsByType<LineRenderer>().Count(line => line.enabled);
 
-        private static void AssertLine(LanternTether tether, Transform from, TetherTarget to)
+        /// <summary>The line is drawn at the end of a frame, so this compares it with where things were in that frame.</summary>
+        private static IEnumerator AssertLine(LanternTether tether, TetherTarget to)
         {
+            Vector2 middle = tether.transform.position, end = to.Position;
+            yield return null;
             Assert.IsTrue(tether.Line.enabled, "no line is drawn");
-            Assert.Less(Vector2.Distance(tether.Line.GetPosition(0), from.position), 0.5f, "where the line starts");
-            Assert.Less(Vector2.Distance(tether.Line.GetPosition(1), to.Position), 0.01f, "where the line ends");
+            Assert.Less(Vector2.Distance(tether.Line.GetPosition(0), middle), 0.7f,
+                "where the line starts: at the flame, a little above the middle");
+            Assert.Less(Vector2.Distance(tether.Line.GetPosition(1), end), 0.01f, "where the line ends");
         }
 
         private TetherTarget Hook(float x, float y)

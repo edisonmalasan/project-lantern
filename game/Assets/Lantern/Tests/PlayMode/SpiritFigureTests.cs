@@ -1,0 +1,155 @@
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Lantern.Tests
+{
+    /// <summary>The drawn figures: the same moves on both screens, from what each PC knows by itself.</summary>
+    public sealed class SpiritFigureTests : CombatTestBase
+    {
+        private TrainingDummy dummyOnGuest;
+
+        [UnityTest]
+        public IEnumerator EveryLanternSpiritIsDrawnOnBothScreens()
+        {
+            yield return Connect();
+            yield return new WaitForSeconds(0.4f);
+
+            foreach (LanternVitals spirit in new[] { guest, guestOnHost, host, hostOnGuest })
+            {
+                SpiritFigure figure = Figure(spirit);
+                Assert.IsTrue(figure.IsShown);
+                Assert.AreEqual(spirit.IsOwner ? "wick" : "reed", figure.Character);
+                Assert.AreEqual(SpiritMove.Idle, figure.Move);
+                Assert.AreEqual(0f, spirit.GetComponent<SpriteRenderer>().color.a, "The plain shape does not show under it.");
+                SpriteRenderer[] parts = Parts(spirit);
+                Assert.Greater(parts.Length, 20);
+                Assert.IsTrue(parts.All(part => part.sprite != null));
+
+                Bounds drawn = parts.Where(part => part.sprite.name != "glow").Select(part => part.bounds)
+                    .Aggregate((a, b) => { a.Encapsulate(b); return a; });
+                float feet = spirit.transform.position.y - 0.4f;
+                Assert.AreEqual(feet, drawn.min.y, 0.12f, "It stands on the floor.");
+                Assert.That(drawn.max.y - feet, Is.InRange(1.1f, 1.7f), "How tall it is.");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator RunningJumpingAndFallingLookTheSameToAFriend()
+        {
+            yield return Connect(badConnection: true);
+            yield return new WaitForSeconds(0.4f);
+
+            guestInput.Move = -1f;
+            yield return BothShow(SpiritMove.Run, -1f);
+            guestInput.Move = 1f;
+            yield return BothShow(SpiritMove.Run, 1f);
+
+            guestInput.Move = 0f;
+            yield return BothShow(SpiritMove.Idle, 1f);
+            guestInput.PressJump();
+            yield return BothShow(SpiritMove.Jump, 1f);
+            yield return BothShow(SpiritMove.Fall, 1f);
+            yield return BothShow(SpiritMove.Idle, 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator AFriendsRunIsSteadyAndTheirDashIsSeen()
+        {
+            yield return Connect(badConnection: true);
+            guestInput.Move = 1f;
+            yield return BothShow(SpiritMove.Run, 1f);
+            yield return new WaitForSeconds(0.3f);
+
+            // Their moves arrive unevenly, but it must not look like stopping, falling or dashing.
+            for (float until = Time.time + 2f; Time.time < until;)
+            {
+                Assert.AreEqual(SpiritMove.Run, Figure(guestOnHost).Move);
+                Assert.AreEqual(1f, Figure(guestOnHost).Facing);
+                yield return null;
+            }
+
+            guestInput.PressDash();
+            yield return BothShow(SpiritMove.Dash, 1f);
+            yield return BothShow(SpiritMove.Run, 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator ASwingShowsTheBladeOnBothScreens()
+        {
+            yield return Connect(badConnection: true);
+
+            Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Left));
+            yield return HostGuestRig.WaitUntil(() => Slash(guest).enabled, "the owner to see the swing");
+            Assert.AreEqual(-1f, Figure(guest).Facing, "It turns to where it swings.");
+            Bounds blade = Slash(guest).bounds;
+            Assert.AreEqual(guest.transform.position.x - CombatSettings.Current.bladeReach, blade.min.x, 0.15f, "As far as the blade reaches.");
+            Assert.AreEqual(guest.transform.position.x, blade.max.x, 0.1f);
+
+            yield return HostGuestRig.WaitUntil(() => Slash(guestOnHost).enabled, "the friend to see the swing");
+            Assert.AreEqual(-1f, Figure(guestOnHost).Facing);
+            yield return HostGuestRig.WaitUntil(
+                () => !Slash(guest).enabled && !Slash(guestOnHost).enabled, "the swing to fade");
+        }
+
+        [UnityTest]
+        public IEnumerator AHitHoldsTheWholeFigureStillWhileTheLanternSpiritMovesOn()
+        {
+            yield return Connect();
+            yield return SpawnDummy(BesideGuest, (_, onGuest) => dummyOnGuest = onGuest);
+            Vector3 stood = Parts(guest)[0].transform.parent.position;
+
+            Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+            Assert.IsNotNull(dummyOnGuest);
+            yield return null;
+            Place(guest, GuestStart + new Vector2(-2f, 0f));
+            yield return null;
+            Assert.IsTrue(guest.GetComponent<HitFeedback>().IsPaused);
+            Assert.Less(Vector2.Distance(stood, Parts(guest)[0].transform.parent.position), 0.05f);
+            Assert.IsTrue(Slash(guest).enabled, "The blade is seen in the held picture.");
+
+            yield return new WaitForSeconds(0.2f);
+            Assert.AreEqual(guest.transform.position.x, Parts(guest)[0].transform.parent.position.x, 0.05f);
+        }
+
+        [UnityTest]
+        public IEnumerator AFallenLanternSpiritsFigureIsGoneAndComesBack()
+        {
+            yield return Connect();
+
+            Assert.IsTrue(guestOnHost.Hurt(99));
+            yield return HostGuestRig.WaitUntil(
+                () => !Figure(guest).IsShown && !Figure(guestOnHost).IsShown, "the figure to go on both screens");
+            Assert.IsTrue(Figure(host).IsShown && Figure(hostOnGuest).IsShown);
+
+            guestOnHost.Revive(2, 1f);
+            yield return HostGuestRig.WaitUntil(
+                () => Figure(guest).IsShown && Figure(guestOnHost).IsShown, "the figure to be back on both screens");
+        }
+
+        /// <summary>Waits until each screen has shown this move and side, not always in the same moment.</summary>
+        private IEnumerator BothShow(SpiritMove move, float facing)
+        {
+            bool own = false, friend = false;
+            yield return HostGuestRig.WaitUntil(
+                () =>
+                {
+                    own |= Figure(guest).Move == move && Figure(guest).Facing == facing;
+                    friend |= Figure(guestOnHost).Move == move && Figure(guestOnHost).Facing == facing;
+                    return own && friend;
+                },
+                $"both screens to show {move}", 5f);
+        }
+
+        private static SpiritFigure Figure(LanternVitals spirit) => spirit.GetComponent<SpiritFigure>();
+
+        private static SpriteRenderer[] Parts(LanternVitals spirit) => spirit.GetComponentsInChildren<SpriteRenderer>()
+            .Where(part => part.enabled && part.name == "Part")
+            .ToArray();
+
+        private static SpriteRenderer Slash(LanternVitals spirit) => spirit.GetComponentsInChildren<SpriteRenderer>(true)
+            .Single(part => part.name == "Slash");
+    }
+}

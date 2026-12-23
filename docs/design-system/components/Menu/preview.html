@@ -1,0 +1,17 @@
+<!-- @dsCard group="Interface" height=350 subtitle="Menu lines: the flame beside a line lights when it is chosen" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Menu</title></head>
+<body class="ln">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;align-items:center">
+<div class="ln-menu" id="menu"></div><div class="ln-haze" id="pic"></div></div>
+<script>
+const L = Lantern, menu = document.getElementById('menu');
+menu.innerHTML = [['Play', ''], ['Join a friend', ''], ['Settings', ''], ['Quit', '']].map(q => L.menuItem(...q)).join('');
+menu.firstElementChild.classList.add('is-on');
+menu.addEventListener('pointerover', e => { const b = e.target.closest('.ln-item'); if (b) { menu.querySelectorAll('.is-on').forEach(q => q.classList.remove('is-on')); b.classList.add('is-on'); } });
+menu.addEventListener('focusin', e => { menu.querySelectorAll('.is-on').forEach(q => q.classList.remove('is-on')); e.target.closest('.ln-item').classList.add('is-on'); });
+L.Spirit(document.getElementById('pic'), { who: 'wick', move: 'idle', box: [-150, -190, 300, 220] });
+</script>
+</body>
+</html>

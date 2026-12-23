@@ -1,0 +1,60 @@
+# Bringing it into Unity
+
+Agreed with the lead on 2026-12-23. The drawings are code, so they are turned into pictures of parts, and the motion into C#.
+
+## Order
+
+1. **First slice:** Wick as your own character and Reed as the friend's, with idle, run, jump, fall and swing, seen correctly on both PCs. The lead reviews this before anything else is built.
+2. The other moves, the Ghost, the hit flash and the Tether's thread.
+3. Room and hooks.
+4. The Bell and its attacks.
+5. Health, Light and the boss bar, which are drawn with OnGUI today, then the menus, which use a Canvas. The typefaces must work in both.
+
+It is built on a branch of its own. The first friends' playtest uses plain shapes and does not wait for it.
+
+## How a Lantern Spirit is built
+
+| Where | What |
+|---|---|
+| `art/` | The drawings and the motion, as code. Change them here. |
+| `game/Assets/Lantern/Resources/Figures` | Made by `node docs/design-system/tools/build-parts.mjs`: one picture of all parts for each character, a list of where each part lies and turns, and `motion.json` with every move. Never change these by hand. |
+| `SpiritPictures` | Cuts the picture into parts. |
+| `SpiritPuppet` (in `SpiritMotion.cs`) | Plays the moves and swings the cloak, the lamp and the flame. |
+| `SpiritRig` | Turns a pose into a place and an angle for each part. |
+| `SpiritFigure` | Chooses the move and shows it. |
+
+- `node docs/design-system/tools/check-csharp.mjs` proves that the game moves a figure exactly as the drawings do. Run it after changing `lantern-motion.js`, `lantern-rig.js`, `SpiritMotion.cs` or `SpiritRig.cs`. It needs no running Unity.
+- `SpiritFigure` works from what each PC already knows, so there are no network messages for it. A friend's speed is worked out from where they are shown.
+- The Lantern Spirit's own SpriteRenderer stays, see-through. The figure hides when it is switched off (a Ghost) and holds still when it is held (a hit). The networking, the tests and other pictures still use it.
+- All parts sit under one child called `Visual`, with a sorting group so that two figures never mix. To turn round, `Visual` is flipped, never the root: the root has the collider and the networking.
+- The root is scaled by 0.8, and so is the figure. Its feet are 0.4 below the middle.
+- The game mixes light in linear colour, where a faint glow comes out much brighter than on a web page. `build-parts.mjs` turns the glow down to match.
+- `SpiritFigure` runs before `LanternTether` each frame, so the thread starts at the flame where it is drawn in that same frame.
+- The drawn swing is as long and as wide as `bladeReach` and `bladeWidth` in `CombatSettings`.
+- When taking a picture from a test, draw into a finer picture first (`RGB111110Float`) and copy that, as the game does. Drawn straight into a plain one, faint glows get rings that the game does not have.
+- The figure must stay on the box that can be hit. `build-parts.mjs` stops if a move is drawn more than 10 above it.
+
+Pictures from the running game: `pictures/game-moves.png`, and both screens at the same moment in `game-swing-*.png`.
+
+## Done and still to do
+
+| Part | Now |
+|---|---|
+| Hit flash | Every part turns white, by `Figure.shader` |
+| Hit pause | The pose holds still where the hit happened, with the blade stretched out. Only the attacker sees it, and the game runs on |
+| Own and friend | Wick and Reed, and the white arrow head over your own |
+| The Tether's thread | Starts and ends at a flame. The line itself is still plain |
+| A friend's heal | Not shown to others: no PC but the owner's knows when it starts. It needs one new network message, so ask the lead |
+| The Ghost | Still plain in the game. Its parts and how they hang are ready in `lantern-rig.js` (`ghostParts`, `placeGhost`) |
+| The friend's glow when aimed at, dust, dash trail | Still plain or missing |
+| Room and hooks | Still plain. `node docs/design-system/tools/build-room.mjs <folder>` makes a picture of each layer, and `room.json` with its place, order and how far it follows the camera |
+| Bell, health display, menus | Still plain shapes |
+
+## Keep
+
+- Hit boxes, times and numbers.
+- A hit pause stops only the picture on the attacker's PC.
+- Danger colours stay red, pink, violet and orange, and nothing else uses them.
+- Every warning is seen from both ends of the room.
+- The rules the drawing tests protect. A test may change when the art does, but the rule stays, and the report says which tests changed.
+- Camera shake is new behaviour, so it is proposed to the lead separately.

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Interface" height=430 subtitle="Five flames of health and nine beads of Light" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PlayerDisplay</title></head>
+<body class="ln">
+<div class="ln-row ln-haze" id="all" style="grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));padding:24px"></div>
+<p class="ln-cap">Every third bead of Light is a diamond, because three make one heal. A lost flame is empty and struck through, so it does not depend on colour.</p>
+<script>
+[['wick', 5, 9], ['reed', 2, 4], ['tallow', 4, 6], ['glim', 0, 1]].forEach(([who, health, light]) => { const c = Lantern.el('div'); document.getElementById('all').append(c); Lantern.PlayerDisplay(c, { who, health, light }); });
+</script>
+</body>
+</html>

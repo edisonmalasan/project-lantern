@@ -1,0 +1,18 @@
+<!-- @dsCard group="Tether" height=275 subtitle="Cold light means you can use it; gold means Light is passing" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tether</title></head>
+<body class="ln">
+<div class="ln-haze" id="one"></div>
+<p class="ln-cap">From left to right: a hook, the hook that would be chosen, holding a friend, and passing them Light.</p>
+<script>
+const L = Lantern; let t = 0; const host = document.getElementById('one');
+const heart = o => L.Art.heartOf(o);
+L.live(host, dt => { t += dt; }, () => {
+  const a = { who: 'wick', pose: 'idle', x: 690, y: 0, time: t }, b = { who: 'reed', pose: 'idle', x: 1010, y: 0, flip: 1, time: t }, c = { who: 'tallow', pose: 'heal', x: 1270, y: 0, time: t }, d = { who: 'glim', pose: 'idle', x: 1570, y: 0, flip: 1, time: t };
+  const join = (p, q, o) => { const m = heart(p), n = heart(q); return L.BellArt.thread(m[0], m[1], n[0], n[1], { time: t, ...o }); };
+  L.Picture(host, [0, -330, 1720, 380], L.World.floor(0, 1720, 0, 60) + L.World.hook(130, -180, { chain: -340 }) + L.World.hook(400, -180, { chain: -340, chosen: 1 }) + join(a, b, { sag: 14 }) + join(c, d, { light: 1, sag: 8 }) + [a, b, c, d].map(L.Art.spirit).join(''));
+});
+</script>
+</body>
+</html>
