@@ -15,6 +15,18 @@ def recipe(data, name):
     return next(line for line in data["recipes"] if line["make"] == name)
 
 
+def wake(data, name):
+    return next(line for line in data["wakes"] if line["what"] == name)
+
+
+def set_wake(name, **parts):
+    return lambda data: wake(data, name).update(parts)
+
+
+def no_way_to_wake(data):
+    data["wakes"].remove(wake(data, "Overdue"))
+
+
 def set_need(name, needs):
     return lambda data: recipe(data, name).update(needs=needs)
 
@@ -55,6 +67,17 @@ BREAKS = [
     ("a forge step without its boss", "no lock: Dawn metal", set_need("Forge 8", {"Clock silver": 10})),
     ("a boss piece asked for too early", "locked too early: Brass bar already needs Bell bronze", set_need("Brass bar", {"Brass ore": 2, "Bell bronze": 1})),
     ("a first World without lamp oil", "first World: Lamp lacks Lamp oil", lambda data: data["materials"]["Lamp oil"].pop("first_world")),
+    ("a boss nobody can wake", "no way to wake: Overdue, which gives Index card", no_way_to_wake),
+    ("a waking thing that does not exist", "unknown: Brass Contrary needs Kyte", set_wake("Brass Contrary", first={"Kyte": 1})),
+    ("a boss woken with its own piece", "cannot be woken: Neverback needs Ratchet steel", set_wake("Neverback", first={"Ratchet steel": 1})),
+    ("a memory lamp that burns the boss's own piece", "can run dry: Old Hush needs Bell bronze to be woken again",
+     set_wake("Old Hush", again={"Bell bronze": 1})),
+    ("two bosses that each need the other's piece", "can run dry: Neverback needs Minute scale to be woken again",
+     lambda data: (set_wake("Neverback", again={"Minute scale": 1})(data), set_wake("The Little Minute", again={"Ratchet steel": 1})(data))),
+    ("a waking thing made of what is found once", "can run dry: The Little Minute needs Drowned watch to be woken the first time",
+     set_need("Drowned watch", {"Water pearl": 1})),
+    ("a boss woken with a thing from a later stage", "cannot be woken: The Little Minute needs Kite", set_wake("The Little Minute", first={"Kite": 1})),
+    ("a boss listed twice", "twice in the list: Old Hush", lambda data: data["wakes"].append(dict(wake(data, "Old Hush")))),
     ("a material without a use", "no use: Claim ticket", set_need("Any Outfit piece at the stall", {"Felt": 5})),
 ]
 
@@ -62,7 +85,7 @@ BREAKS = [
 def sheets_with(change):
     """The real sheets with one word changed, compared with the same data."""
     with tempfile.TemporaryDirectory() as folder:
-        for name in ("mobs.md", "crafting-and-home.md"):
+        for name in ("mobs.md", "crafting-and-home.md", "bosses-and-their-weapons.md", "events-and-places.md"):
             text = (check.SHEETS / name).read_text(encoding="utf-8")
             (pathlib.Path(folder) / name).write_text(change(name, text), encoding="utf-8")
         return check.sheet_problems(DATA, pathlib.Path(folder))
@@ -99,7 +122,12 @@ def main():
     said = "\n".join(sheets_with(lambda name, text: text.replace("Pocket Candle", "Pocket Torch") if name.startswith("craft") else text))
     report("not in crafting-and-home.md: Pocket Candle" in said, "a renamed thing in the crafting sheet", said)
 
-    print(f"{wrong} went wrong." if wrong else f"All {len(BREAKS) + 3} faults were caught.")
+    said = "\n".join(sheets_with(lambda name, text: text.replace("**Overdue** |", "**Overslept** |")))
+    report("no way to wake in recipes.json: Overslept" in said, "a new boss in the boss sheet", said)
+    said = "\n".join(sheets_with(lambda name, text: text.replace("**High Tide** |", "**Low Tide** |")))
+    report("no way to wake in recipes.json: Low Tide" in said, "a new World Event in the events sheet", said)
+
+    print(f"{wrong} went wrong." if wrong else f"All {len(BREAKS) + 5} faults were caught.")
     return 1 if wrong else 0
 
 

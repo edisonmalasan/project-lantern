@@ -5,7 +5,8 @@
 
 It finds: an unknown or misspelled thing, a recipe that needs something before it can be had, a metal that can be
 reached without beating its boss, something that is missing in a World with the Hush or in one with the Crumble,
-a first World that cannot make its own list, and a material without a use.
+a first World that cannot make its own list, a boss or World Event whose key item can run out for good,
+and a material without a use.
 
 Exit code 0: no problem. 1: at least one, each on a line of its own.
 It cannot show that amounts, times or prices feel right. That needs play.
@@ -16,6 +17,9 @@ How recipes.json is built:
                  itself a recipe, or one of "always_there". "only_in" marks things for fun in one kind of World.
   metals         the metal of each stage, and the boss piece that opens it.
   sick_ground    the materials that only one of the two kinds of World has. A World never has both.
+  wakes          every boss and World Event: what a player must hand over the first time, and every time after a win.
+                 A sentence instead of a list means that nothing is handed over.
+  endless        marks a find or an ore that also has a source that never runs dry, such as a Mob.
   first_world    marks what the first small World has and what its players can make there.
   other_drops    what Mobs drop that is used as it is, or goes by a slightly different name in the Mob sheet.
 """
@@ -30,6 +34,7 @@ DATA = pathlib.Path(__file__).resolve().with_name("recipes.json")
 SHEETS = ROOT / "docs" / "sandbox"
 STAGES = range(1, 9)
 SOURCES = {"ground", "find", "plant", "mob", "boss", "event"}
+ENDLESS = {"plant", "mob", "event"}  # Ground and finds are used up, and a boss gives only while it can be woken.
 
 
 def choices(need):
@@ -71,8 +76,34 @@ def is_count(value, lowest):
 def shape_problems(data):
     """A forgotten part of a line. Without this the other checks would stop with an error."""
     lines = [(name, material, ("stage", "from", "where", "pick")) for name, material in data["materials"].items()]
+    lines += [(wake.get("what", str(wake)), wake, ("what", "stage", "first", "again")) for wake in data["wakes"]]
     lines += [(recipe.get("make", str(recipe)), recipe, ("make", "count", "at", "stage", "needs")) for recipe in data["recipes"]]
     return [f"left out: {name} has no \"{key}\"" for name, line, keys in lines for key in keys if key not in line]
+
+
+def handed_over(wake, when):
+    """The things a wake asks for. A sentence asks for nothing."""
+    return [] if isinstance(wake[when], str) else list(wake[when])
+
+
+def endless(data, stage):
+    """Everything that can still be had after any number of fights, when all that lay in the World is used up."""
+    in_reach = reachable(data, stage)
+    wakes = {wake["what"]: wake for wake in data["wakes"]}
+    have, grew = set(), True
+    while grew:
+        before = len(have)
+        for name, material in data["materials"].items():
+            source = material["from"] in ENDLESS or material.get("endless")
+            if material["from"] == "boss":
+                source = all(need in have for need in handed_over(wakes[material["where"]], "again"))
+            if source and name in in_reach:
+                have.add(name)
+        for recipe in data["recipes"]:
+            if recipe["make"] in in_reach and all(any(name in have for name in choices(need)) for need in recipe["needs"]):
+                have.add(recipe["make"])
+        grew = len(have) > before
+    return have
 
 
 def spelling_problems(data):
@@ -99,6 +130,16 @@ def spelling_problems(data):
             found.append(f"unknown station: {name} is made at {recipe['at']}")
         if recipe.get("only_in") not in (None, *data["sick_ground"]):
             found.append(f"unknown ground: {name} is only in '{recipe['only_in']}'")
+    woken = [wake["what"] for wake in data["wakes"]]
+    found += [f"twice in the list: {name}" for name in sorted(set(woken)) if woken.count(name) > 1]
+    for wake in data["wakes"]:
+        for when in ("first", "again"):
+            if wake["stage"] not in STAGES or not wake[when] \
+                    or isinstance(wake[when], dict) and not all(is_count(amount, 1) for amount in wake[when].values()):
+                found.append(f"wrong number: stage or an amount of {wake['what']}")
+            found += [f"unknown: {wake['what']} needs {name}" for name in handed_over(wake, when) if name not in known]
+    found += [f"no way to wake: {material['where']}, which gives {name}" for name, material in data["materials"].items()
+              if material["from"] == "boss" and material["where"] not in woken]
     named = [*data["picks"], *(metal[key] for metal in data["metals"] for key in ("metal", "opened_by") if key in metal),
              *(name for names in data["sick_ground"].values() for name in names)]
     return found + [f"unknown: {name}, named outside the two lists" for name in named if name not in known]
@@ -145,6 +186,21 @@ def lock_problems(data):
     return found
 
 
+def wake_problems(data):
+    found = []
+    for wake in data["wakes"]:
+        own = {name for name, material in data["materials"].items()
+               if material["from"] == "boss" and material["where"] == wake["what"]}
+        before_it = reachable(data, wake["stage"], without=own)
+        never_dry = endless(data, wake["stage"])
+        found += [f"cannot be woken: {wake['what']} needs {name}, which cannot be had before it"
+                  for name in handed_over(wake, "first") if name not in before_it]
+        for when, words in (("first", "the first time"), ("again", "again")):
+            found += [f"can run dry: {wake['what']} needs {name} to be woken {words}"
+                      for name in handed_over(wake, when) if name not in never_dry]
+    return found
+
+
 def first_world_problems(data):
     have = reachable(data, STAGES[-1], only_first_world=True)
     return [f"first World: {recipe['make']} lacks {', '.join(missing(data, recipe, have)) or 'a way to be made'}"
@@ -153,21 +209,42 @@ def first_world_problems(data):
 
 def use_problems(data):
     used = {name for recipe in data["recipes"] for need in recipe["needs"] for name in choices(need)}
+    used |= {name for wake in data["wakes"] for when in ("first", "again") for name in handed_over(wake, when)}
     return [f"no use: {name}" for name in data["materials"] if name not in used]
 
 
 def problems(data):
     # The other checks would stumble over a name that does not exist.
-    return shape_problems(data) or spelling_problems(data) or (order_problems(data) + ground_problems(data) + lock_problems(data)
-                                                             + first_world_problems(data) + use_problems(data))
+    checks = (order_problems, ground_problems, lock_problems, wake_problems, first_world_problems, use_problems)
+    return shape_problems(data) or spelling_problems(data) or [line for check in checks for line in check(data)]
 
 
 def plain(name):
     return re.sub(r"[^a-z0-9 ]", "", name.lower().replace("’", "'").strip()).removesuffix("s")
 
 
+def named_in_sheets(sheets):
+    """Every boss and World Event that the sheets describe, and all the text about them."""
+    bosses = (sheets / "bosses-and-their-weapons.md").read_text(encoding="utf-8")
+    events = (sheets / "events-and-places.md").read_text(encoding="utf-8")
+    line = bosses.partition("## 1. The line")[2].partition("\n### ")[0].partition("\n## ")[0]
+    part = events.partition("## 1. World Events")[2].partition("\n## ")[0]
+    names = re.findall(r"^\| \d[^|]*\| \*\*([^*]+)\*\*", line, re.MULTILINE)
+    names += re.findall(r"^### (The Night [^·\n]+)", part, re.MULTILINE)
+    names += re.findall(r"^\| \*\*([^*]+)\*\*[^|]*\|", part.partition("### The other five")[2], re.MULTILINE)
+    names += re.findall(r"^\*\*The big one[^:*]*: ([^*]+)\*\*", part, re.MULTILINE)
+    return names, (bosses + events).lower()
+
+
 def sheet_problems(data, sheets=SHEETS):
     found = []
+    described, text = named_in_sheets(sheets)
+    woken = {plain(wake["what"].removeprefix("The ")) for wake in data["wakes"]}
+    found += [f"no way to wake in recipes.json: {name}" for name in described if plain(name.removeprefix("The ")) not in woken]
+    if len(described) != len(data["wakes"]):
+        found.append(f"the sheets describe {len(described)} bosses and World Events, recipes.json wakes {len(data['wakes'])}")
+    found += [f"not in the boss or events sheet: {name}, which wakes {wake['what']}" for wake in data["wakes"]
+              for when in ("first", "again") for name in handed_over(wake, when) if name.lower() not in text]
     home = " ".join(re.sub(r"[^a-z0-9 ]", "", line.lower().replace("’", "'"))
                     for line in (sheets / "crafting-and-home.md").read_text(encoding="utf-8").splitlines())
     names = [*data["materials"], *(recipe["make"] for recipe in data["recipes"])]
