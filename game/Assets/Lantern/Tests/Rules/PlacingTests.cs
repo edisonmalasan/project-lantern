@@ -107,6 +107,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlockMayGoRightAboveAHead()
+        {
+            World world = Floor();
+            world[new Spot(9, 11)] = new Block(BlockKind.Stone);
+
+            Assert.AreEqual(Refusal.None, Place(world, new Spot(10, 11)));
+        }
+
+        [Test]
         public void AHalfBlockFitsUnderSomebodyWhoIsHalfABlockUp()
         {
             // Its lower edge is at 10.6.

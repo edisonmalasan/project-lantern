@@ -144,6 +144,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnyDifferenceAPlayerCouldSeeMakesItAnotherBlock()
+        {
+            Block saw = world[Ground];
+            int number = 0;
+            foreach (Block now in new[]
+            {
+                new Block(BlockKind.Timber, saw.Shape, saw.Wall), saw.Shaped(BlockShape.Half), saw.Placed(saw.Kind, saw.Shape)
+            })
+            {
+                world[Ground] = now;
+                Assert.AreEqual(Refusal.Changed, host.Decide(Wick, Dig(++number), Player, Nobody).Refusal, now.ToString());
+                Assert.AreEqual(now, world[Ground]);
+            }
+        }
+
+        [Test]
         public void ABlockThatFellSickMeanwhileIsStillTheSameBlock()
         {
             world[Ground] = world[Ground].Turned(Sickness.Crumble).Switched(true);

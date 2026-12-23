@@ -63,6 +63,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AProtectedSpotIsLeftAloneHereToo()
+        {
+            guess = new BlockGuess(mine, spot => spot == Ground || spot == Free);
+
+            Assert.AreEqual(Refusal.Protected, guess.Dig(Ground, 1, Player, out _));
+            Assert.AreEqual(Refusal.Protected, guess.Place(Free, BlockKind.Stone, BlockShape.Full, Player, Nobody, out _));
+            AssertEqual(truth, mine);
+        }
+
+        [Test]
+        public void NothingIsShownInsideSomebodyThisPCSees()
+        {
+            var friend = new Body(12.5f, 10.4f, 0.8f, 0.8f);
+
+            Assert.AreEqual(Refusal.SomebodyThere,
+                guess.Place(Free, BlockKind.Stone, BlockShape.Full, Player, new[] { friend }, out _));
+            AssertEqual(truth, mine);
+        }
+
+        [Test]
         public void EveryRequestHasAHigherNumber()
         {
             int first = Place(BlockKind.Stone).Number, second = Dig().Number;

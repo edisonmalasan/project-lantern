@@ -50,6 +50,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WithoutAPickNothingIsDug([Values] BlockKind kind) => Assert.IsNull(Digging.SecondsFor(kind, 0));
+
+        [Test]
+        public void ABlockWithoutAPlaceInTheTableIsAnError() =>
+            Assert.Throws<ArgumentOutOfRangeException>(() => Digging.GroundOf((BlockKind)60000));
+
+        [Test]
         public void ABlockThatIsSwitchedOffHoldsNoThread()
         {
             Assert.IsFalse(new Block(BlockKind.Stone).Switched(true).HoldsThread);
@@ -94,6 +101,14 @@ namespace Lantern.Tests.Rules
         public void ReachIsFiveBlocksEveryWay(int x, int y, Refusal expected)
         {
             Assert.AreEqual(expected, Digging.MayDig(Solid(BlockKind.Stone), new Spot(x, y), 1, Player));
+        }
+
+        [Test]
+        public void AHairMoreThanFiveBlocksIsTooFar()
+        {
+            var further = new Body(Player.X - 0.05f, Player.Y, Player.Width, Player.Height);
+
+            Assert.AreEqual(Refusal.TooFar, Digging.MayDig(Solid(BlockKind.Stone), new Spot(15, 10), 1, further));
         }
 
         [Test]
