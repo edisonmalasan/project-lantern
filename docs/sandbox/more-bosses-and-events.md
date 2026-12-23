@@ -367,3 +367,19 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Queue Here:** a rope between two brass posts. Mobs line up at it, one behind the other, and that is exactly how you want them.
 - **Friends will say:** "You jumped." "I did NOT ju—"
 
+### All Hands · hidden · only in the seed Midnight Sharp · 24,000 health · step 8 · cost: middle
+
+**Job:** the last boss of the joined special seed ([living World](living-world.md), section 7).
+
+- **What you see:** at one minute to midnight the first three wake together, and they fit: **Neverback is the rim, Old Hush hangs in the middle of it, and the sixty fish of The Little Minute are the hands.** It is one clock. It always was.
+- **Its one idea: it is a clock, and it does what it shows.** You read the time off it. The fish form two hands; where the great hand points, Old Hush strikes; where the small one points, Neverback runs past next. And when the hands meet, all three strike at once.
+- **Digging and building:** all you learned from the three. Loose ground lets the fish through, a wall on the rim turns Neverback over, a low ceiling stops the bell's fall.
+- **Thread:** take a hand and hold it. For as long as you hold (at most 3 seconds alone, longer with each friend) the clock shows the wrong time and the three hit one another.
+- **How it is woken:** in this seed only. Light the memory lamps of all three in one Dim, 5 lamp oil each. In the seed no other thing waits for it but its own last page.
+- **It falls apart one by one,** in the order you choose, and each that is left gets one move of the ones that have gone.
+- **A first win opens:** the seed's own ending line in the notebook, a wall clock that shows this fight in small, and *Overtime*, an Accessory: the first blow that would make you fall comes a full minute later, and if you win in that minute, it never comes. Once a day.
+- **Weapon,** one for every Class, because it is a clock with four faces: **The Works.** It takes the form of the Class whose Armour you wear: a great hand (Steel), a quiver of minutes (Shot), a striking bell (Spark), a small Old Hush who follows you, very proud (Flock).
+- **Friends will say:** nothing for a moment. Then: "Oh no. It's *all* of them."
+
+**Cost:** the bosses are there, but three at once on 8 GB must be measured. If it is too much, the fish become the two hands and nothing else, twelve instead of sixty.
+
