@@ -70,7 +70,7 @@ Goal: a pair of friends asks for another round. All of it improves the fight tha
 
 1. Each piece is made on its own branch, then collected on `next-playtest`. That branch joins the main game only after the user has seen the look and approved it.
 2. Everything is saved to GitHub **before** Unity starts. Only one Unity runs at a time: first a small group of tests, then larger ones, then one full run.
-3. The user reported the memory test as done with no errors, but Windows has no record of it. So Unity runs are short and careful at first, and after any blue screen all Unity work stops until the user is back.
+3. **No Unity until the user is back.** The PC crashed again on 23 December at 14:35, while Unity was not running. Until then, new work is written, compiled and reviewed, but not tested. Everybody saves to GitHub after every step.
 4. We change one thing at a time in the fight. Boss health stays as it is until somebody has timed real wins.
 
 **After the playtest:** if two of three pairs ask for another round, start the first area. If not, fix the feel first.
@@ -102,5 +102,5 @@ If time is short, we cut in this order: extra outfits, optional rooms, extra ene
 
 - **Nobody has played it.** Tests prove rules, not fun.
 - **Being called a clone.** Lamp heads, the thread, and pictures that always show two players are our answer. Some buyers also avoid games with AI-made art, which Steam makes us declare.
-- **The PC.** Ten sudden restarts since 20 December, and no memory test result in Windows' records.
+- **The PC.** Eleven sudden restarts since 20 December, the last without Unity running, and no memory test result in Windows' records. Nothing can be tested or built safely until this is solved.
 - **Combinations.** Weapons, outfits, abilities and four players multiply the testing. So each new item changes one rule, and one area is finished before the next begins.
