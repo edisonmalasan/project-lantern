@@ -3,39 +3,43 @@ import { B, W, N, clamp, mix, smooth, blend, hash, noise, hills, lift, area, pen
 import { C, EDGE, PALE, STONE, UMBER, UMBER_DARK, UMBER_PALE, around, borders, cover, deep, dug, each, edge, fill, ground, inBuilt, inStone, kind, paint, pieces, say, turned, wash } from './cave.mjs';
 import { air } from './behind.mjs';
 import { boards, cracks, dressed, ore } from './made.mjs';
-import { crumbs, drawLines, fallen, findFeet, glints, grass, topLine } from './trim.mjs';
+import { CUT, crumbs, drawLines, fallen, findFeet, glints, grass, topLine } from './trim.mjs';
 
 const solid = (x, y) => !!kind(x, y);
 
 // ---------------------------------------------------------------- The drawn edge
-const LOOSE_ROUND = 0.28, RUBBLE_ROUND = 0.34, INSET = 0.13; // A corner of radius r is cut back by 0.41 r, and the edge may stray 0.12.
-const styleOf = s => s.body === 'built' ? 'built' : dug(...s.air) ? 'dug' : s.body;
+const LOOSE_ROUND = 0.28; // A corner of radius r is cut back by 0.41 r, and the edge may stray 0.12.
+/** How the body of rubble lies inside the true edge: its corners, how far in it lies on a side and on a top, and how much it wanders. */
+const RUBBLE = { round: 0.34, inset: 0.13, top: 0.13, wander: 0.09 };
+export const styleOf = s => s.body === 'built' ? 'built' : dug(...s.air) ? 'dug' : s.body;
 /** Draws one round by hand: chips for stone, soft for loose, straight for built, scooped where a player dug. */
-function drawn(round) {
+export function drawn(round, rubble = RUBBLE) {
   const points = [], n = round.length;
   for (let i = 0; i < n; i++) {
     const s = round[i], before = round[(i + n - 1) % n], after = round[(i + 1) % n], style = styleOf(s), top = s.ny < -0.5, long = s.long, ux = s.dx / long, uy = s.dy / long;
-    const turnIn = turned(before, s), turnOut = turned(s, after), back = style === 'rubble' ? INSET : 0; // The stones of rubble stick out of its edge instead.
+    const turnIn = turned(before, s), turnOut = turned(s, after), back = style === 'rubble' ? (top ? rubble.top : rubble.inset) : 0; // The stones of rubble stick out of its edge instead.
     const put = (d, off, soft) => points.push({ at: [s.x + ux * d + s.nx * (off - back), s.y + uy * d + s.ny * (off - back)], s, style, soft }), h = k => hash(s.x * 2 + s.dx, s.y * 2 + s.dy, Math.round(s.nx * 3 + s.ny * 5) + 20 + k * 31);
     if (style === 'built') { if (turnIn) put(0, 0); if (turnOut) put(long, 0); continue; }
-    if (style === 'stone') {
-      const free = styleOf(before) === 'stone', next = styleOf(after) === 'stone', cutOff = (turn, q) => Math.abs(turn) < 0.75 ? 0.05 : turn > 0 ? 0.09 + 0.08 * h(q) : 0.06;
+    if (CUT.has(style)) {
+      const free = styleOf(before) === style, next = styleOf(after) === style, cutOff = (turn, q) => Math.abs(turn) < 0.75 ? 0.05 : turn > 0 ? 0.09 + 0.08 * h(q) : 0.06;
       if (!free) put(0, 0); else if (turnIn) put(cutOff(turnIn, 1), 0);
       const much = top ? 0.034 : 0.085;
-      for (const [k, t] of long > 1.1 ? [[3, 0.24], [4, 0.5], [9, 0.76]] : [[3, 0.3], [4, 0.68]]) if (h(k) > 0.22) put((t + (h(k + 2) - 0.5) * 0.22) * long, (h(k + 4) * 2 - 1) * much);
+      // Timber breaks along its grain: straight, with a square notch where the end of a beam is missing.
+      if (style === 'timber') { const t = 0.25 + 0.3 * h(3), deepen = top ? -0.04 : -0.1; put(t * long, 0.02 * h(5)); if (h(4) > 0.35) { put(t * long + 0.01, deepen); put((t + 0.16 + 0.12 * h(6)) * long, deepen * 0.9); put((t + 0.17 + 0.12 * h(6)) * long, 0.01); } }
+      else      for (const [k, t] of long > 1.1 ? [[3, 0.24], [4, 0.5], [9, 0.76]] : [[3, 0.3], [4, 0.68]]) if (h(k) > 0.22) put((t + (h(k + 2) - 0.5) * 0.22) * long, (h(k + 4) * 2 - 1) * much);
       if (!next) put(long, 0);
       else if (turnOut > 0.75 && s.ny < -0.9 && h(8) > 0.3) { put(long - 0.17, 0); put(long - 0.09, -0.065); } // A chip out of the corner of a step.
       else if (turnOut) put(long - cutOff(turnOut, 2), 0);
       continue;
     }
-    const r = style === 'rubble' ? RUBBLE_ROUND : LOOSE_ROUND, from = turnIn && styleOf(before) !== 'stone' ? r : 0, to = turnOut ? 1 - r : 1;
+    const r = style === 'rubble' ? rubble.round : LOOSE_ROUND, from = turnIn && !CUT.has(styleOf(before)) ? r : 0, to = turnOut ? 1 - r : 1;
     const wander = t => {
       const px = s.x + s.dx * t, py = s.y + s.dy * t, ends = Math.min(1, (turnIn ? t - from : 1) / 0.2, (turnOut ? to - t : 1) / 0.2);
       if (style === 'dug') { const along = (px + py) * 1.7 + 0.3 * noise(px * 0.7, py * 0.7, 5), bite = Math.sin(Math.PI * (along - Math.floor(along))); return (top ? -0.045 : -0.1) * bite * Math.max(0.3, ends) + (top ? 0.005 : 0.02); }
-      return noise(px * 1.1 + 3, py * 1.1, 9) * (top ? 0.045 : 0.09) * Math.max(0, ends);
+      return noise(px * 1.1 + 3, py * 1.1, 9) * (top ? 0.045 : style === 'rubble' ? rubble.wander : 0.09) * Math.max(0, ends);
     };
     for (let t = from; t < to - 0.01; t += 0.1) put(t, wander(t), true);
-    if (turnOut && styleOf(after) === 'stone') { put(to, 0, true); if (style === 'rubble') put(1, 0, true); }
+    if (turnOut && CUT.has(styleOf(after))) { put(to, 0, true); if (style === 'rubble') put(1, 0, true); }
     else if (turnOut && styleOf(after) === 'built') put(1, 0, true);
     else if (turnOut) { // A quarter round to the next step.
       const cx = s.x + s.dx * (1 - r) - s.nx * r * turnOut, cy = s.y + s.dy * (1 - r) - s.ny * r * turnOut;
@@ -48,7 +52,7 @@ function drawn(round) {
 // ---------------------------------------------------------------- What lies where inside
 const natural = k => k && k !== 'built';
 /** The kind of ground at a place. Two kinds do not meet in a straight line: the slabs of the stone end raggedly. At the surface the border is exact. */
-function material(x, y, far) {
+export function material(x, y, far) {
   const i = Math.floor(x), j = Math.floor(y), much = smooth(0.1, 0.6, far), bed = Math.floor(y * 2.6 + 0.3 * noise(x * 1.1, 3, 74)), post = Math.floor(x * 1.9 + 0.3 * noise(y, 5, 74));
   const k = kind(Math.floor(x + much * (0.62 * (hash(bed, i, 75) - 0.5) + 0.12 * noise(x * 2, y * 2.4, 76))), Math.floor(y + much * (0.4 * (hash(post, j, 77) - 0.5) + 0.1 * noise(x * 2.4, y * 2, 78))));
   if (natural(k)) return k;
@@ -59,7 +63,7 @@ function material(x, y, far) {
 }
 export function shape() {
   const rounds = borders(kind); findFeet(rounds);
-  const bodies = rounds.map(drawn);
+  const bodies = rounds.map(r => drawn(r));
   for (const r of bodies) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; pieces.push(Object.assign([p.at, q.at], { s: p.s, style: q.style === 'rubble' ? 'rubble' : p.style })); });
   fill(ground, bodies.map(r => r.map(p => p.at)));
   Object.assign(edge, nearest(pieces, 2.4));

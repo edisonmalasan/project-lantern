@@ -1,18 +1,18 @@
 // Paints the test cave of cave.txt, to find out how Blocks can look (ticket #22). Plain Node: no browser, no Unity.
-//   node docs/sandbox/look/paint.mjs a            writes way-a.png beside this file. Also: b, c
-//   node docs/sandbox/look/paint.mjs a --measure  also says how far the drawn edge strays from the true one, and looks for the colours of dangers
-// The light, the back wall, the house and who lives here are the same in each picture. Only the ground differs: way-a.mjs, way-b.mjs, way-c.mjs.
+//   node docs/sandbox/look/paint.mjs            writes way-a-final.png beside this file, the chosen look. With a, b or c: the three it was chosen from
+//   node docs/sandbox/look/paint.mjs --measure  also says how far the drawn edge strays from the true one, and looks for the colours of dangers
+// The light, the back wall, the house and who lives here are the same in each picture. Only the ground differs: way-final.mjs, way-a.mjs, way-b.mjs, way-c.mjs.
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { B, W, H, N, clamp, mix, smooth, light, hash, Sheet, lift, area, pen, halo, place } from './brush.mjs';
 import { readPng, writePng, fromLinear, toLinear } from '../../design-system/tools/sheet.mjs';
-import { C, cover, deep, ground, here, paint, resources, rim, root, say, shine, token } from './cave.mjs';
+import { C, WAY, cover, deep, ground, here, paint, resources, rim, root, say, shine, token } from './cave.mjs';
 import { HOOK, REED, WICK, lightAt, shineLamps } from './lamps.mjs';
 import { open, paintBehind } from './behind.mjs';
 import { lampcaps, oreGlints, platform, streetLamp } from './made.mjs';
 
-const WAY = process.argv.slice(2).find(a => /^[abc]$/.test(a)) ?? 'a', file = `way-${WAY}.png`, load = createRequire(import.meta.url);
+const FINAL = WAY === 'final', file = FINAL ? 'way-a-final.png' : `way-${WAY}.png`, load = createRequire(import.meta.url);
 const way = await import(`./way-${WAY}.mjs`);
 
 way.shape();
@@ -23,12 +23,13 @@ platform(); streetLamp(); lampcaps(); oreGlints();
 say('platform and lamps');
 
 // ---------------------------------------------------------------- Light falls on the paint
-const DARK = [0.012, 0.021, 0.026], out = new Sheet(), l = [0, 0, 0], INK = C.ink.map(v => v * 0.8);
+// Where no lamp shines everything is a little blue-green. Silt is brown, and that would make it green, so on silt the dark has no colour.
+const DARK = [0.012, 0.021, 0.026], PLAIN = [0.0175, 0.0185, 0.0185], out = new Sheet(), l = [0, 0, 0], INK = C.ink.map(v => v * 0.8);
 for (let i = 0; i < N; i++) {
   lightAt(i % W, Math.floor(i / W), l);
   const body = Math.max(ground[i], cover[i]), misty = (1 - body) * (1 - 0.6 * smooth(0.47, 0.53, open[i]));
   for (let k = 0; k < 3; k++) {
-    const o = i * 3 + k, fall = l[k] * mix(2, 3.4, body * (1 - rim[i])), v = paint.rgb[o] * (DARK[k] * 11 + fall / (1 + 0.35 * rim[i] * fall));
+    const o = i * 3 + k, fall = l[k] * mix(2, 3.4, body * (1 - rim[i])), v = paint.rgb[o] * ((way.silty ? mix(DARK[k], PLAIN[k], way.silty[i]) : DARK[k]) * 11 + fall / (1 + 0.35 * rim[i] * fall));
     out.rgb[o] = mix(v, INK[k], deep[i]) + shine.rgb[o] + misty * l[k] * 0.016;
   }
 }
@@ -57,9 +58,9 @@ lay('Drawn/signs', 'sliver', { x: REED[0] + 1.43, y: REED[1] - 0.72, turn: -150 
 /** The Block you aim at: the exact cell, square even where the drawn edge is round. Not thread blue, which means "hold here". */
 function aim(x, y) {
   const box = g => [[x - g, y - g], [x + 1 + g, y - g], [x + 1 + g, y + 1 + g], [x - g, y + 1 + g]], put = (c, much) => lift((i, a) => out.put(i, c, a * much));
-  area([box(0)]); lift((i, a) => { for (let k = 0; k < 3; k++) out.rgb[i * 3 + k] = out.rgb[i * 3 + k] * (1 + 0.1 * a) + 0.012 * a * C.paper[k]; });
+  if (!FINAL) { area([box(0)]); lift((i, a) => { for (let k = 0; k < 3; k++) out.rgb[i * 3 + k] = out.rgb[i * 3 + k] * (1 + 0.1 * a) + 0.012 * a * C.paper[k]; }); }
   const line = g => { const b = box(g); return [...b, b[0]]; };
-  pen(line(3 / B), 2); put(C.abyss, 0.85); pen(line(0), 2); put(C.paper, 0.55);
+  pen(line((FINAL ? 2.5 : 3) / B), FINAL ? 3 : 2); put(C.abyss, FINAL ? 1 : 0.85); pen(line(0), 2); put(C.paper, 0.55);
   if (way.halves) for (const [i, j, u, v] of [[0.5, 0, 0, 0.13], [0.5, 1, 0, -0.13], [0, 0.5, 0.13, 0], [1, 0.5, -0.13, 0]]) { pen([[x + i, y + j], [x + i + u, y + j + v]], 2); put(C.paper, 0.6); } // It is four half Blocks.
   for (const [cx, cy, i, j] of [[x, y, 1, 1], [x + 1, y, -1, 1], [x + 1, y + 1, -1, -1], [x, y + 1, 1, -1]]) { pen([[cx + i * 0.22, cy], [cx, cy], [cx, cy + j * 0.22]], 3.4); put(C.paper, 0.95); }
 }

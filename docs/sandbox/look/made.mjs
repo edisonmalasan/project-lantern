@@ -1,6 +1,6 @@
 // Single things in the cave that look the same whichever way the ground is drawn: ore, cracks, a built house, the platform, the lamps.
 import { B, W, N, clamp, mix, smooth, light, blend, hash, noise, lift, area, pen, dot, halo, curve } from './brush.mjs';
-import { C, EDGE, PALE, STONE, UMBER, UMBER_PALE, deep, each, edge, glows, grey, ground, kind, letter, paint, rim, shine, wash } from './cave.mjs';
+import { C, WAY, EDGE, PALE, STONE, UMBER, UMBER_PALE, deep, each, edge, glows, grey, ground, kind, letter, paint, rim, shine, wash } from './cave.mjs';
 import { CAP, LAMP } from './lamps.mjs';
 import { grains } from './trim.mjs';
 
@@ -105,20 +105,25 @@ export function dressed() {
 }
 
 // ---------------------------------------------------------------- Half dug
-function crack(x, y, a, long, wide) {
+function crack(x, y, a, long, wide, colour = C.steel, where = ground) {
   const pts = [[x, y]]; let turn = a;
-  for (let k = 0; k < Math.ceil(long / 0.1); k++) { turn += (hash(x * 97 + k, y * 89, 130) - 0.5) * 1.1; x += Math.cos(turn) * 0.1; y += Math.sin(turn) * 0.1; pts.push([x, y]); if (k > 0 && wide > 1.6 && hash(x * 97, y * 89 + k, 131) > 0.62) crack(x, y, turn + (hash(k, x * 50, 132) > 0.5 ? 0.9 : -0.9), long * 0.45, wide * 0.55); }
-  pen(pts, t => wide * 2.1 * (1 - t * 0.8)); wash(C.abyss, 0.85, ground); pen(pts, t => wide * (1 - t * 0.75)); wash(C.steel, 0.95, ground);
+  for (let k = 0; k < Math.ceil(long / 0.1); k++) { turn += (hash(x * 97 + k, y * 89, 130) - 0.5) * 1.1; x += Math.cos(turn) * 0.1; y += Math.sin(turn) * 0.1; pts.push([x, y]); if (k > 0 && wide > 1.6 && hash(x * 97, y * 89 + k, 131) > 0.62) crack(x, y, turn + (hash(k, x * 50, 132) > 0.5 ? 0.9 : -0.9), long * 0.45, wide * 0.55, colour, where); }
+  pen(pts, t => wide * 2.1 * (1 - t * 0.8)); wash(C.abyss, 0.85, where); pen(pts, t => wide * (1 - t * 0.75)); wash(colour, 0.95, where);
 }
 // Bites of a blade in soft ground: how high in the Block, how deep, how tall, how it leans. No two alike.
 const BITES = [[0.3, 0.62, 0.17, -0.16], [0.86, 0.36, 0.1, 0.1], [1.34, 0.74, 0.21, 0.14], [1.8, 0.3, 0.09, -0.2]];
-/** Stone gets pale branching cracks. Soft ground gets a few uneven bites, and grains fall from it. */
+/** Half dug: pale branching cracks, and grains that fall from soft ground. In the three old pictures soft ground has uneven bites instead. */
 export function cracks() {
   const soft = [];
   each((x, y, c) => {
     if (c !== 'x') return;
-    if (kind(x, y) === 'stone') for (let k = 0; k < 5; k++) crack(x + 0.42, y + 0.5, k * 1.26 + 0.4, 0.46, 2.4); else soft.push([x, y]);
+    if (kind(x, y) === 'stone' && WAY !== 'final') for (let k = 0; k < 5; k++) crack(x + 0.42, y + 0.5, k * 1.26 + 0.4, 0.46, 2.4); else soft.push([x, y]);
   });
+  if (WAY === 'final') { // The same star on every kind, over the material as it is, and never past its own Block.
+    each((x, y, c) => { if (c !== 'x') return; const own = new Float32Array(N); for (let j = 0; j < B; j++) for (let i = 0; i < B; i++) { const o = (y * B + j) * W + x * B + i; own[o] = ground[o]; } const loose = kind(x, y) === 'silt'; for (let k = 0; k < 5; k++) crack(x + 0.45, y + 0.5, k * 1.26 + (loose ? 0.75 : 0.4), 0.46, loose ? 2 : 2.4, loose ? UMBER_PALE : C.steel, own); });
+    for (const [x, y] of soft.filter(([i, j]) => kind(i, j) === 'silt').slice(0, 1)) for (let k = 0; k < 16; k++) grains.push([x - 0.02 - 0.34 * hash(k, y, 143), y + 0.1 + 1.85 * hash(k, y, 144), 0.014 + 0.024 * hash(k, y, 145) ** 2]);
+    return;
+  }
   if (!soft.length) return;
   const [x, y] = soft[0];
   for (const [v, long, tall, lean] of BITES) {

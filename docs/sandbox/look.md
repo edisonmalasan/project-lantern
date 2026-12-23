@@ -123,6 +123,7 @@ A later Biome then needs about 15 to 25 new parts: 1 or 2 large drawings, an ore
 |---|---|
 | `#` | Stone, natural. Firm: the thread holds it |
 | `q` | Stone cut on a slope: solid on the side of its two solid neighbours. The World maker puts these at single steps, so what you see is really solid |
+| `h` | Timber: the crushed beams of a sunk house. Firm: the thread holds it. The older pictures A, B and C show stone here |
 | `d` `s` | Rubble, silt. Loose: the thread does not hold |
 | `v` | Brass ore in stone |
 | `x` | Half dug: a cracked Block. Stone at the left, silt at the right |
