@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using FishNet.Connection;
 using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -16,6 +17,7 @@ using UnityEngine.UI;
 namespace Lantern.Tests
 {
     /// <summary>The real scenes and menus, worked with a pretend keyboard or controller and no mouse.</summary>
+    [MenuTests.CleansUpAfterAFailure]
     public sealed class MenuTests
     {
         private static int emptyScenes;
@@ -27,14 +29,12 @@ namespace Lantern.Tests
         private Gamepad gamepad;
         private ushort port;
         private SteamStandIn steamStandIn;
-        private bool cleanedUp = true;
+        private static MenuTests unfinished;
 
         [SetUp]
         public void PlugInDevices()
         {
-            if (!cleanedUp)
-                RemoveWhatAFailedTestLeft();
-            cleanedUp = false;
+            unfinished = this;
             GameOptions.ReadAgain("Test ");
             GameOptions.Erase();
             // Tests run without a focused window, which would otherwise swallow all input.
@@ -75,13 +75,29 @@ namespace Lantern.Tests
             }
 
             PutBack();
-            cleanedUp = true;
+            unfinished = null;
         }
 
         /// <summary>
-        /// Unity stops the clean-up above when an error comes during it. What then stays would fail every later test.
-        /// It must go at once: one more frame would let it make another error.
+        /// Unity stops the clean-up above when an error comes during it. What then stays would go on making errors, and
+        /// those fail the next test before its SetUp has even begun. So this comes straight after the test that failed.
         /// </summary>
+        [System.AttributeUsage(System.AttributeTargets.Class)]
+        private sealed class CleansUpAfterAFailureAttribute : NUnitAttribute, IOuterUnityTestAction
+        {
+            public IEnumerator BeforeTest(ITest test)
+            {
+                yield break;
+            }
+
+            public IEnumerator AfterTest(ITest test)
+            {
+                unfinished?.RemoveWhatAFailedTestLeft();
+                unfinished = null;
+                yield break;
+            }
+        }
+
         private void RemoveWhatAFailedTestLeft()
         {
             foreach (GameSession session in Object.FindObjectsByType<GameSession>())
