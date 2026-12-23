@@ -280,3 +280,30 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Hangers-On:** small moons go round **whoever you point at**, friend or Mob. A friend they shield, a Mob they hit.
 - **Friends will say:** "Don't look at it. It likes that."
 
+### The One That Got Away · any stage from 6 · optional · 12,500 health · step 7 · cost: middle
+
+**Job:** the sea boss that is worth beating early. It is made for stage 8, hits like stage 8, and can be hooked right after the Turning Point.
+
+- **What you see:** nothing, for a long time. Then your float goes under, the line hums, and the sea **stands up.** Everybody in the city knows somebody who nearly caught it. It wears every hook and every line that ever broke.
+- **Its one idea: the whole fight hangs on one line.** You are hooked to it and it to you. It pulls you through the water, out of it, over the roofs of the drowned street and down again. You do not chase it. **You hold on.**
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Run:** it drags you through wrecks and masts | A clear way ahead shows between them | Steer left and right on the thread, as on any swing |
+| **Leap:** it goes up out of the water and falls on its back | Bubbles, and the line goes steep | Let go at the top, land beside it, hook on again |
+| **Dive:** straight down. Below there is no air for long | The line goes straight down | Let go in time. Then you have 10 seconds to catch the line again |
+| **Sweep of the tail:** a wall of water over the shore, through every Block | The water draws back, 1.5 s | Be in the air. Nobody wins this from a hut on the beach |
+
+- **A taut line counts double.** While you pull against it, every blow of yours and your friends hurts twice as much. While the line is slack it rests, and heals.
+- **If the line is lost for 10 seconds, it gets away,** with all its health. The bait does not come back, but it is easy to get. Next time it wears **your** lost line, and one more hook. By the tenth time it looks like a wreck itself.
+- **Building:** posts on the shore. Let the line run round one, and it brakes. Two or three in a row, and you have a plan. **Digging:** a channel leads it into shallow water, where it cannot dive.
+- **With friends:** all on one line, one behind the other. If the first lets go, the second has it.
+- **How it is woken:** fish at the Wave's Foot with a **Loose Minute**: a tiny bright thing that swims in the Cisterns' black water in the Dim, and is caught with a net or a bucket. There are always more.
+- **A first win opens:** nothing on the way to the ending. But its things are as good as those of the last stage: *Flying Fish*, an Accessory that lets you glide 60 Blocks after leaping out of water, and up a little; and a tall tale for every Resident.
+- **Weapons:**
+  - Steel, **Tail End:** a tail fin as a blade. Each blow pushes a wave ahead of it; three waves in a row stand up as one.
+  - Shot, **Old Hooks:** shoots hooks on lines. When five are in, pull, and all come out together.
+  - Spark, **Whopper:** a fish of light. **Every time you tell it (throw it again without hitting anything else in between) it is bigger.** Up to house size.
+  - Flock, **School's Out:** thirty tiny fish that swim through the air behind you, and become one large one for a second whenever you leap.
+- **Friends will say:** "It was THIS big."
+
