@@ -153,7 +153,7 @@ namespace Lantern.Tests
             var random = new System.Random(26);
             var thread = host.GetComponent<LanternTether>();
             Time.timeScale = 8f;
-            float worst = 0f; int inside = 0, swings = 0, dashes = 0, stuck = 0, still = 0, deep = 0; Vector2 was = host.Position;
+            float worst = 0f; int inside = 0, swings = 0, dashes = 0, throws = 0, stuck = 0, still = 0, deep = 0; Vector2 was = host.Position;
             for (int step = 0; step < 30000; step++)
             {
                 if (step % 12 == 0)
@@ -162,6 +162,8 @@ namespace Lantern.Tests
                     int act = random.Next(10);
                     if (act < 3) hostInput.PressJump(); else hostInput.JumpHeld = act < 6;
                     if (act == 7 || act == 3) { hostInput.PressDash(); dashes++; }
+                    // The Grumpy Box's throw: 29.4 a second, up from the ground.
+                    if (act == 8 && host.IsGrounded) { host.Bounce(29.4f); throws++; }
                     if (hostThread.Held && random.Next(4) == 0) hostThread.LetGo();
                     else if (!hostThread.Held && Ceiling(random) is { } above) { hostThread.Aim = (above.Position - host.Position).normalized; hostThread.Press(); }
                 }
@@ -180,7 +182,7 @@ namespace Lantern.Tests
                     host.Teleport(Start(hostWorld, 20 + random.Next(360))); yield return null;
                 }
             }
-            Say($"random {way}, slopes and steps {smooth}: steps 30000, swings {swings}, dashes {dashes}, steps inside a Block {inside}, deepest {worst:0.000}, pushed for 2 s without moving {stuck}");
+            Say($"random {way}, slopes and steps {smooth}: steps 30000, swings {swings}, dashes {dashes}, throws at 29.4 {throws}, steps inside a Block {inside}, deepest {worst:0.000}, pushed for 2 s without moving {stuck}");
             Assert.Less(worst, .1f);
         }
 
