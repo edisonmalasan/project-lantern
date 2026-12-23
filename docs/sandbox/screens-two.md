@@ -472,7 +472,7 @@ One card for every thing in the game, from any list, also from a chest or the no
 |  COG                        you have 6: bag 2, chest PARTS 4 |
 |--------------------------------------------------------------|
 |  You make from it    Clock Bench, Lever, Ticker, Pin organ   |
-|                      Boiler Suit cage, Toymaker boots  + 7   |
+|                      Boiler Suit cage, Toymaker boots  + 8   |
 |  It swaps into       nothing                                 |
 |  Somebody wants it   Click buys it: 4 coins each             |
 |  It wakes            nothing                                 |
@@ -497,7 +497,7 @@ One card for every thing in the game, from any list, also from a chest or the no
 | In your hand | **Z** (LB and RB): the next kind | Hold it: the choice card | **X** (LB and X), in build mode: the other side |
 |---|---|---|---|
 | Block, hammer | Full, half, slope rising right, slope rising left, the two on the ceiling, platform | The seven shapes as pictures | Front or back wall |
-| Thread tool, Spindle | Channel: plain, knotted, beaded, twisted | The four, each with an eye to hide it | Lay or take away |
+| Thread tool, Spindle | Channel: plain, knotted, beaded, twisted | The four, each with an eye to hide it | Lay or take away (Spindle also: one to all) |
 | Switch clips | – | – | Fit or take off |
 | Brush, roller | Your last six colours | All 27 colours and three coatings | Block or back wall |
 | Scraper | Colour, coating, both | – | Block or back wall |
@@ -620,3 +620,197 @@ Hold it: a fine grid lies over the World, every tenth line stronger, numbered fr
 - **A sign's text:** at most 4 lines of 24 letters. With a controller Steam's keyboard opens. Without one there are 40 ready words with pictures ("Potions", "Do not dig", "Mind the drop") which can be put together.
 - **What friends typed can be switched off** in the settings: signs, chat and names of chests then show their picture only.
 - **Music box:** holding it shows the name of the tune and a ring for 3 seconds: "Keeping: Sunk Streets".
+
+## 5. Before the game, and the notebook
+
+These screens have no World behind them, so they use the whole width. Somebody who has played before still needs only two presses: the last character and the last World are already chosen.
+
+### Making a character (step 1: four lamps; step 4: the rest)
+
+```
++--------------------------------------------------------------------------------+
+|  WHO ARE YOU?                                          [ Surprise me ]         |
+|--------------------------------------------------------------------------------|
+|  > Lamp       <  3 of 8  Wide       >     |                                    |
+|    Flame      <  2 of 4  Green      >     |          (you, large,              |
+|    Its shape  <  1 of 6  Candle     >     |           running, jumping,        |
+|    Eyes       <  5 of 8  Half moons >     |           swinging in turn)        |
+|    On top     <  2 of 8  Ring       >     |                                    |
+|    Coat       <  4 of 8  Raincoat   >     |   (as small as in   (as a plain    |
+|    Your notes <  1 of 6  (plays)    >     |    the game)         dark shape)   |
+|    Name       [ Moss________ ]            |                                    |
+|                                           |                                    |
+|    How you play   < Ordinary >            |   You can change all but how you   |
+|                                           |   play later, at a mirror.         |
+|--------------------------------------------------------------------------------|
+|  [ Done ]                                                     [ Back ]         |
++--------------------------------------------------------------------------------+
+```
+
+- **Asked first:** the lamp. "Surprise me" is always there, and "Done" is allowed at once: a name is suggested (*Moss, Fern, Tinder, Pip...*).
+- **Controller:** up and down choose the row, left and right the kind. A on "Done". Nothing needs typing.
+- The three pictures show what others will really see: you large, you at true size, you as a dark shape.
+- The game never asks for he or she. Every text uses your name.
+
+**What may be chosen**
+
+| What | The choices | Why these |
+|---|---|---|
+| **Lamp** (8) | **Round** ship's lamp (Wick) · **Tall** street lamp (Reed) · **Wide** storm lamp (Tallow) · **Hood** with the lamp in front (Glim) · *Box*, a square railway lamp · *Jar*, a jam jar on a wire · *Paper*, a folded paper lamp that sways · *Shade*, a bedside lamp with a fringe | Each is a clear black shape. The first four are drawn. No bell: the boss is one |
+| **Flame** (4) | Gold · green · candle white · blue | See below: there is no room for a fifth |
+| **Its shape** (6) | Candle · leaf · round · curl · crown · restless | All equally tall at full health, because a low flame means "hurt". None with two tongues: that is Burning |
+| **Eyes** (8) | Drops (today) · dots · lines · half moons · wide · one large, one small · squares · rings, like glasses | No mouths: the flame is the face |
+| **On top** (8) | Nothing · ring · pennant · knob · feather · bow · weathercock · paper boat | Our "hair". It swings when you turn |
+| **Coat** (8) | Cloak (today) · short jacket · apron · raincoat · dungarees · shawl · postman's coat · patched blanket | The first coat has your flame's colour. Dyes come with Hem |
+| **Your notes** (6) | Six short tunes of three notes | They sound with your ping, so friends know you by ear |
+
+8 × 4 × 6 × 8 × 8 × 8 × 6 are about 590,000 different ones, from 48 drawings and tunes.
+
+**Why only four flame colours.** I measured 11 more with the usual sums for the three kinds of colour blindness (Machado's tables, distance in OKLab × 100). Between today's four the smallest distance is 10. Ten of the eleven fall below that beside a danger, the thread or another flame: lime 2 beside gold, grass green 1 beside a Slam's red, silver 6 beside green, ice blue 2 beside the thread. The last, a dark blue, is only a darker Glim. **So four players have four colours, and more variety comes from shapes.**
+
+- **No two in one World have the same colour.** If a friend already has yours, you read *"Reed has green too. For this visit you are:"* with the free ones. Your own character does not change.
+- *For the Artist:* 24 lamp cages (Armour) times 8 lamps would be 192 drawings. I suggest a cage is a frame **around** the lamp, fitted by three sizes, so that the lamp's own outline stays. That also keeps the rule that your lamp says who you are.
+
+### How you play: four cards with a plain warning
+
+```
++--------------------------------------------------------------------------------+
+|  HOW DO YOU WANT TO PLAY?          This one thing can never be changed later.  |
+|--------------------------------------------------------------------------------|
+| > ORDINARY          | EMPTY HANDS       | ONE WICK          | FREE BUILD       |
+|  You fall, you get  | You fall, and all | You fall alone,   | Build and play   |
+|  up at a lamp.      | you carry falls.  | and this charac-  | about. Copy what |
+|                     | You can fetch it. | ter is gone.      | you have learned.|
+|  Lost: a quarter of | Lost: nothing for | Lost: this char-  | Lost: nothing.   |
+|  your materials,    | good, if you go   | acter, for good.  | Only in Free     |
+|  until you fetch    | back for it.      | Their things stay | Build Worlds.    |
+|  them.              |                   | in a chest.       | No Firsts.       |
+|  [ Choose ]         | [ Hold 2 seconds ]| [ Hold 2 seconds ]| [ Choose ]       |
++--------------------------------------------------------------------------------+
+```
+
+- **Each says what is lost, in the same place.** One Wick also says: *"Friends can still get you up. A crash or a lost connection never counts."*
+- The two hard ones want two seconds of holding. The mark is a small ring round the name, and the word beside it wherever it matters: *"Moss, One Wick"*.
+- Only the ways that are built are shown: Free Build in step 5a, Empty Hands in 7b, One Wick in 8a. Before that the question is not asked at all.
+- *For the Game Designer:* may one character have both? The sheets do not say. I drew it as one choice.
+
+### Making a World (step 1, grows to 8b)
+
+```
++--------------------------------------------------------------------------------+
+|  WHERE TO?   A NEW WORLD                                                       |
+|--------------------------------------------------------------------------------|
+|  > Name         [ Crooked Chimney ]  (new) |  NORMAL                           |
+|    Size         < Small          >         |  A hit costs a flame. Learn the   |
+|    Sick ground  < Let it choose  >         |  warnings, and you win.           |
+|    Difficulty   < Normal         >         |                                   |
+|    Seed         [ by chance ]    (new)     |  The Host can change this later,  |
+|                                            |  whenever no boss is awake.       |
+|    World settings      all as usual    >   |                                   |
+|    Special and secret seeds   none     >   |                                   |
+|--------------------------------------------------------------------------------|
+|  [ Make this World ]     about 20 seconds                       [ Back ]       |
++--------------------------------------------------------------------------------+
+```
+
+| Choice | What it says |
+|---|---|
+| **Small** | 2000 × 600. "About 4 minutes from end to end, running. For one or two" |
+| **Medium** (step 6) | 3500 × 900. "About 6 minutes. For three or four" |
+| **Large** (step 8b) | 5000 × 1200. "About 9 minutes. Long journeys" |
+| **Let it choose** | "The Hush or the Crumble. You will find out" |
+| **The Hush** | "Things go pale and stop" |
+| **The Crumble** (step 6) | "Metal gives way under you" |
+| **Difficulty** | Five, in the words of the first sheet. *The Last Minute* only for those who have seen it |
+
+**World settings** (step 5a). Each is one line with a tick and one sentence, and at the end "All as usual".
+
+| Setting | Usual | It says | Later? |
+|---|---|---|---|
+| **Quiet World** | off | "World Events come only when you start them" | yes |
+| **Remembrance** | off | "Where somebody fell, a small lamp stays" | yes |
+| **Full Shelves** | off | "Four Fight and four Work potions at once, not two" | yes |
+| **Short Way** | off | "The Keeper wakes earlier. For those who know the way" | until The Keeper |
+| **Old Year stays** | off | "The winter guest lives with you all year" | yes |
+| **Teams may fight outside the ring** | off | See section 6 | yes |
+| **Everything is open** | off | Free Build only: "Copy everything at once, learn nothing" | no |
+
+### Special and secret seeds (step 8b)
+
+```
++--------------------------------------------------------------------------------+
+|  SPECIAL (one)                        |  SECRET (as many as you like)  6 of 38 |
+|---------------------------------------+----------------------------------------|
+|  ( ) none                             |  [ ] High Water                        |
+|  ( ) Both Troubles                    |  [x] Raining Upwards                   |
+|  ( ) Wax Works                        |  [ ] Wet Cellars                       |
+|  (o) Iron Hour                        |   -  Dry City        not with a Wax    |
+|  ( ) Birthday City                    |                      Works World       |
+|  ( ) Hungry Dark                      |  [ ] Bare Streets                      |
+|  ( ) Harmless Walk                    |  [ ] Springy                           |
+|  ( ) Upside Clock                     |                                        |
+|  ( ) One Roof                         |  32 more are written on plaques,       |
+|   -  Midnight Sharp   finish first    |  in some World or other.               |
+|---------------------------------------+----------------------------------------|
+|  IRON HOUR + 1    Everything hits harder. You jump higher and fall slower.     |
+|  [ Use this mix ]        [ By chance ]        [ None ]            [ Back ]     |
++--------------------------------------------------------------------------------+
+```
+
+- **Left one, right many.** The line at the bottom always says in plain words what the whole mix does: one short sentence for each.
+- **What cannot join is a dash instead of a box, with the reason beside it.** It is never only paler. Choose it all the same, and it asks: *"Take Wet Cellars out and Dry City in?"*
+- What you have not found is only counted. When you read a plaque in a World: *"Written down. You can use it for a new World."* No typing. Typing the words works as well.
+- **If a mix fails** after 20 tries: *"These do not make a World together. Try another number, or leave one out: Wet Cellars was in the way most often."*
+- The World's card later lists its seeds, with "Copy this seed" for a friend.
+
+**What cannot join, and what the screen says**
+
+| Pair or group | It says |
+|---|---|
+| Sick City, Wound Too Tight, Spotless: one of them | "The ground can be only one of these" |
+| Spotless with Both Troubles | "One wants no sick ground, the other both kinds" |
+| Wet Cellars with Dry City | "Wet or dry" |
+| Orchard Streets with Bare Streets | "Many trees or none" |
+| No Sky, Only Roofs, Upside Clock, One Roof: one of them | "Each begins in another place" |
+| Rush Hour, Golden Day, Big Ones with Nobody Out | "There would be nobody to change" |
+| No Sky or Only Roofs with Midnight Sharp | "Midnight Sharp already begins somewhere of its own" |
+| Far Homes with fewer than two Teams | "Needs two Teams. Choose them after you start" (allowed) |
+
+**Five more that the seed sheet does not name** and that seem to clash. *For the Level Designer:* High Water with Dry City (sea or none). Long Night with Bright Burns (the Bright never comes). Bare Streets with One Roof (its only tree). Dry City with Wax Works (are pools of wax "water pools"? I drew it as a clash). No Sky with Bright Burns or Loud Sky (nobody is ever outdoors).
+
+### The notebook (step 4, grows)
+
+```
++--------------------------------------------------------------+
+| <  Craft   [ NOTEBOOK ]   Bag >                  all  41%    |
+| [Next]  Mobs  Bosses  Animals  Places  People  Things  Firsts|
+|--------------------------------------------------------------|
+|  Mobs 14 of 48        [ ] Only what is missing here          |
+|  [Trundler][Snipper ][Downpipe][  ?    ][Moth L. ][  ?    ]  |
+|  [ 100 *  ][  31    ][  12    ][       ][   4    ][       ]  |
+|--------------------------------------------------------------|
+|  TRUNDLER                    100 beaten                      |
+|  "He asked me the way. I had no idea either."                |
+|  Scrap: always.  Felt: 2 in 3                                |
+|  Felt Soles: 1 in 50.  With your Luck today: 1 in 43         |
+|  You know its trade: a tenth more damage                     |
+|  Its sign: you may take 4 more       [Take one]              |
++--------------------------------------------------------------+
+```
+
+**Eight tabs, everything that can be collected.** Each says "so many of so many", and the whole notebook one per cent number.
+
+| Tab | In it |
+|---|---|
+| **Next** | One signpost, one tip of Crumb's, your Quests, your bundles. It is what opens first |
+| **Mobs** | All Mobs, their counts and **the sign drawer** |
+| **Bosses** | Bosses, mini bosses, World Events with the best score, trophies |
+| **Animals** | Small animals, golden ones apart, fish, pets, house pets, strays |
+| **Places** | Biomes, small Biomes, courses and their par, shrines. A finished Biome gives its wall picture |
+| **People** | Residents with both looks, visitors |
+| **Things** | Weapons, Accessories, Outfits, colours, kites, tunes, dishes, potions: one row each kind, by Rarity |
+| **Firsts** | One hundred stamps, ten to a row |
+
+- **What is missing is a "?" in its true outline**, never a gap, and its card has half a sentence of help. "Only what is missing here" shows what this Biome still has for you.
+- **The sign drawer** (step 4): for every 50 more beaten after the first 100 you may take one sign, whenever you want. Nothing lies in the bag until you ask. "Take" with a full bag says so and takes nothing.
+- One in 50 at Luck 15 is 1 in 43: the page works it out, and a player who has Luck switched off sees only the first number.
