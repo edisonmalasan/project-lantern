@@ -10,18 +10,25 @@ namespace Lantern.Tests
     public sealed class SpiritLookTests : CombatTestBase
     {
         [UnityTest]
-        public IEnumerator OnEachScreenYourOwnAndYourFriendsDifferInShapeAndColour()
+        public IEnumerator EveryoneIsTheSameCharacterOnBothScreensAndAnArrowMarksYourOwn()
         {
             yield return Connect();
 
+            foreach (LanternVitals hosts in new[] { host, hostOnGuest })
+                Assert.AreEqual("wick", hosts.GetComponent<SpiritFigure>().Character);
+            foreach (LanternVitals guests in new[] { guest, guestOnHost })
+                Assert.AreEqual("reed", guests.GetComponent<SpiritFigure>().Character);
             foreach ((LanternVitals own, LanternVitals friend) in new[] { (guest, hostOnGuest), (host, guestOnHost) })
             {
-                var mine = own.GetComponent<SpiritLook>();
-                var theirs = friend.GetComponent<SpiritLook>();
-                Assert.IsTrue(mine.ShowsOwn && !mine.ShowsFriend, "A marker over your own.");
-                Assert.IsTrue(theirs.ShowsFriend && !theirs.ShowsOwn, "Another character for your friend.");
+                Assert.IsTrue(own.GetComponent<SpiritLook>().ShowsOwn, "An arrow over your own.");
+                Assert.IsFalse(friend.GetComponent<SpiritLook>().ShowsOwn, "None over your friend.");
                 Assert.AreNotEqual(own.GetComponent<SpriteRenderer>().color, friend.GetComponent<SpriteRenderer>().color);
             }
+
+            // Large enough to find at a glance, and clear of the lamp under it.
+            Bounds arrow = guest.GetComponentsInChildren<SpriteRenderer>().Single(part => part.name == "OwnMarker").bounds;
+            Assert.Greater(arrow.size.x, 0.4f);
+            Assert.Greater(arrow.min.y, guest.transform.position.y + 1f);
 
             // Still apart as a Ghost.
             Assert.IsTrue(guestOnHost.Hurt(99));
@@ -30,9 +37,12 @@ namespace Lantern.Tests
                 "both screens to show the Ghost");
             yield return null;
             yield return null;
-            Assert.AreNotEqual(GhostLamp(guest), GhostLamp(guestOnHost), "Another lamp, and an ember of another colour.");
+            Texture reed = SpiritPictures.For("reed")["ghost-lamp"].texture;
+            Assert.AreNotEqual(SpiritPictures.For("wick")["ghost-lamp"].texture, reed);
+            Assert.AreEqual(reed, GhostLamp(guest), "Its own lamp, and an ember of its own colour.");
+            Assert.AreEqual(reed, GhostLamp(guestOnHost), "The same on the friend's screen.");
             Assert.IsTrue(guest.GetComponent<SpiritLook>().ShowsOwn);
-            Assert.IsTrue(guestOnHost.GetComponent<SpiritLook>().ShowsFriend);
+            Assert.IsFalse(guestOnHost.GetComponent<SpiritLook>().ShowsOwn);
         }
 
         private static Texture GhostLamp(LanternVitals spirit) => spirit.GetComponentsInChildren<SpriteRenderer>()

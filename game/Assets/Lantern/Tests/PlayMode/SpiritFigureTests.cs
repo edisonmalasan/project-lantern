@@ -21,7 +21,8 @@ namespace Lantern.Tests
             {
                 SpiritFigure figure = Figure(spirit);
                 Assert.IsTrue(figure.IsShown);
-                Assert.AreEqual(spirit.IsOwner ? "wick" : "reed", figure.Character);
+                bool isHosts = spirit == host || spirit == hostOnGuest;
+                Assert.AreEqual(isHosts ? "wick" : "reed", figure.Character, "The same on both screens.");
                 Assert.AreEqual(SpiritMove.Idle, figure.Move);
                 Assert.AreEqual(0f, spirit.GetComponent<SpriteRenderer>().color.a, "The plain shape does not show under it.");
                 SpriteRenderer[] parts = Parts(spirit);
