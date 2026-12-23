@@ -74,6 +74,9 @@ namespace Lantern.Tests
             yield return Until(() => LightIs(2, 4) && !Gold(holderTether) && !Gold(holderOnFriend),
                 "both screens to show the move", 30);
 
+            (TeamDeed deed, int count, _, _) = FightDirector.For(holderOnHost.NetworkManager).Tally.Best();
+            Assert.AreEqual((TeamDeed.LightPassed, 3), (deed, count), "counted for the line after a loss");
+
             // One press, one pass.
             yield return Steps(75);
             Assert.IsTrue(LightIs(2, 4), "a second pass from one press");

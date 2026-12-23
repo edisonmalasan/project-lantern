@@ -140,6 +140,71 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator OneSwingHurtsTheClapperOrTheBellAndTheHostCountsOnlyOne([Values] bool hostHits)
+        {
+            yield return EnterArena(badConnection: true);
+            yield return StartFight();
+            LanternVitals hitter = hostHits ? host : guest;
+            LanternVitals onHost = hostHits ? host : guestOnHost;
+            BellBoss seen = hostHits ? bell : bellOnGuest;
+            var blade = hitter.GetComponent<LanternBlade>();
+
+            // Under the middle, where an upward swing reaches both at the same moment.
+            var middle = new Vector2(0f, 3.4f);
+            yield return HoldAt(hitter, middle, 0.5f);
+            Assert.IsTrue(blade.Swing(SwingDirection.Up));
+            yield return HoldAt(hitter, middle, 0.6f);
+            Assert.AreEqual(19, bell.Clapper.Health, "The Clapper is the one hurt.");
+            Assert.AreEqual(80, bell.Health);
+            Assert.AreEqual(1, onHost.Light, "One Light for one swing.");
+            Assert.AreEqual(1, hitter.GetComponent<HitFeedback>().SoundsPlayed);
+            foreach (BellBoss screen in new[] { bell, bellOnGuest })
+                Assert.AreEqual(0, screen.TryGetComponent(out HitFlash flash) ? flash.Shown : 0, "The Bell flashed.");
+
+            // Even if a PC reports the other as well.
+            blade.ReportHit(blade.SwingNumber, seen.GetComponent<Damageable>());
+            yield return HoldAt(hitter, middle, 0.4f);
+            Assert.AreEqual(80, bell.Health);
+            Assert.AreEqual(1, onHost.Light);
+
+            // Under the edge, where it reaches only the Bell.
+            var edge = new Vector2(1.5f, 3.4f);
+            yield return HoldAt(hitter, edge, 0.5f);
+            Assert.IsTrue(blade.Swing(SwingDirection.Up));
+            yield return HoldAt(hitter, edge, 0.6f);
+            blade.ReportHit(blade.SwingNumber, seen.Clapper);
+            yield return HoldAt(hitter, edge, 0.4f);
+            Assert.AreEqual(79, bell.Health);
+            Assert.AreEqual(19, bell.Clapper.Health);
+            Assert.AreEqual(2, onHost.Light);
+        }
+
+        [UnityTest]
+        public IEnumerator TheSwingThatBreaksTheClapperDoesNotHurtTheBell([Values] bool hostHits)
+        {
+            // Still out when the pause is over and the Bell can be hurt again.
+            usualSwing = CombatSettings.Current.swingActiveSeconds;
+            CombatSettings.Current.swingActiveSeconds = 1f;
+            settings.clapperBreakSeconds = 0.1f;
+            settings.restSeconds = 100f;
+            yield return EnterArena();
+            yield return StartFight();
+            bell.Clapper.ResetHealth(1);
+            yield return HostGuestRig.WaitUntil(() => bellOnGuest.Clapper.Health == 1, "the Guest to know");
+            LanternVitals hitter = hostHits ? host : guest;
+            var there = new Vector2(0f, 3.4f);
+            yield return HoldAt(hitter, there, 0.5f);
+
+            Assert.IsTrue(hitter.GetComponent<LanternBlade>().Swing(SwingDirection.Up));
+            yield return HoldAt(hitter, there, 1.3f);
+
+            Assert.IsTrue(bell.IsClapperBroken);
+            Assert.AreEqual(BellPhase.Fighting, bell.Phase);
+            Assert.AreEqual(80, bell.Health);
+            Assert.AreEqual(1, (hostHits ? host : guestOnHost).Light);
+        }
+
+        [UnityTest]
         public IEnumerator ASwingAtTheFootOfTheBellDoesNotClinkOnTheUnseenSnare()
         {
             settings.restSeconds = 100f;

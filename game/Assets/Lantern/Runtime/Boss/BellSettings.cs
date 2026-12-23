@@ -173,6 +173,25 @@ namespace Lantern
                  "because a Guest's hit arrives a little late.")]
         [Min(0)] public float hostGraceSeconds = 0.25f;
 
+        [Header("Camera shake")]
+        [Tooltip("How far the camera shakes, in units, when a Slam lands. 0 turns this one off.")]
+        [Range(0, 1)] public float slamShake = 0.25f;
+
+        [Tooltip("Seconds that shake takes to die away.")]
+        [Range(0, 1)] public float slamShakeSeconds = 0.3f;
+
+        [Tooltip("The same when the Clapper breaks.")]
+        [Range(0, 1)] public float clapperShake = 0.3f;
+
+        [Tooltip("Seconds that shake takes to die away.")]
+        [Range(0, 1)] public float clapperShakeSeconds = 0.4f;
+
+        [Tooltip("The same for the blow that beats the boss.")]
+        [Range(0, 1)] public float finalShake = 0.4f;
+
+        [Tooltip("Seconds that shake takes to die away.")]
+        [Range(0, 1)] public float finalShakeSeconds = 0.6f;
+
         private static BellSettings loaded;
 
         /// <summary>Tests put their own copy here to shorten a fight, and take it out again.</summary>

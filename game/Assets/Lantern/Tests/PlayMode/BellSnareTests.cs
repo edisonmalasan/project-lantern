@@ -105,6 +105,8 @@ namespace Lantern.Tests
 
             yield return Freed();
             Assert.Less(Time.time - tappedAt, 1.5f, "Freed by the pull, not by waiting it out.");
+            Assert.AreEqual((TeamDeed.SnareFreed, 1, friendOnHost.NetworkObject, caughtOnHost.NetworkObject),
+                FightDirector.For(rig.Host).Tally.Best(), "Counted, with who freed whom.");
             yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(5, caughtOnHost.Health);
         }

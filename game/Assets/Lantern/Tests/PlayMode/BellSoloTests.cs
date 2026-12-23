@@ -17,7 +17,8 @@ namespace Lantern.Tests
         [UnityTest]
         public IEnumerator ALonePlayerCanBeatTheBoss()
         {
-            settings.soloHealth = 8;
+            // Eight swings in all: a swing that hurts the Clapper does not hurt the Bell.
+            settings.soloHealth = 5;
             settings.soloClapperHealth = 3;
             settings.firstAttackSeconds = 0.3f;
             settings.restSeconds = 0.3f;

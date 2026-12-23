@@ -61,3 +61,9 @@ MonoBehaviour:
   openDamageMultiplier: 1
   heldDamageMultiplier: 2
   hostGraceSeconds: 0.25
+  slamShake: 0.25
+  slamShakeSeconds: 0.3
+  clapperShake: 0.3
+  clapperShakeSeconds: 0.4
+  finalShake: 0.4
+  finalShakeSeconds: 0.6

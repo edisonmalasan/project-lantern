@@ -80,6 +80,35 @@ While it is attached, Toll can happen. When it breaks:
 - The inside of the boss is exposed as a **weak point** after each Slam.
 - The rest of the Bell can still be hurt for normal damage at any time. It has no armour.
 
+### One swing hurts the Clapper or the Bell (for the playtest build)
+
+Not built yet. Before this rule, one swing usually hurt both, so the Clapper broke by itself. Now breaking it is a choice.
+
+**The rule:** the Bell and its Clapper count as one enemy. One swing hurts only one of them: the first it touches, or the Clapper if it touches both at the same moment. That choice holds for the whole swing.
+
+While the Clapper is on, this means:
+
+| Swing | Hurts the Clapper | Hurts the Bell |
+|---|---|---|
+| Forward, Bell stuck in the floor | Standing close, within about 2 units of its middle | From the tip of the blade, about 2 to 2.8 units away, or after a small hop |
+| Up, Bell hanging | From under its middle | From under its edge |
+| Down | Only low down, near the floor | From on top. Either one bounces you |
+
+- **Opening hit:** as now. Hitting the hanging Clapper starts the fight at full health, and that swing hurts nothing else.
+- **Breaking swing:** the swing that breaks the Clapper does not also hurt the Bell. After that only the Bell can be touched.
+- **Light:** a swing gives at most 1 Light from the Bell and Clapper together. Doubled damage still gives 1. The Snare is a separate thing and works as now.
+- **Weak point:** unchanged. While a friend holds it open, the other player's swing does 2 to the Bell and the holder's does 1. It opens only after the Clapper is gone, so the Clapper never takes double damage.
+- **Who decides:** the attacker's PC picks which one was hit, flashes only that one and reports it. For each swing the Host accepts only the first of the two.
+
+**Health stays at 60 and 80, and the Clapper at 15 and 20, for the playtest.** Change one thing, then time every win. These estimates come from a rough simulation that ignores falls and healing:
+
+| Practised | Before | Clapper first | Clapper ignored |
+|---|---|---|---|
+| Two players | 75 s | 90 s | 110 s |
+| Alone | 125 s | 155 s | 160 s |
+
+A pair is still likely to finish under the 2 minute goal. Watch two side effects: less Light before the Clapper breaks, and a longer fight for a new player alone.
+
 ### Combo for two
 
 After the Clapper breaks, one player can attach the Tether to the weak point and pull it open for 2 seconds. Hits from the **other** player do double damage during that time. Alone, the weak point opens by itself for 1 second after each Slam. It gives no bonus then, so a solo player loses nothing by ignoring it.

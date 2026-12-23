@@ -16,8 +16,9 @@ namespace Lantern
         private LanternTether tether;
 
         private bool healWasHeld;
-        // A press made during the hit pause, kept until the blade is ready again.
+        // A press made a little too early, kept until the blade is ready again or this time has passed.
         private SwingDirection? waitingSwing;
+        private float waitingUntil;
         private Vector2 knock;
         private int knockStepsLeft;
         private bool knockStarting;
@@ -59,27 +60,43 @@ namespace Lantern
             if (input.AttackPressed)
                 Attack(LanternBlade.DirectionFor(
                     new Vector2(input.Move, input.Vertical), movement.Facing > 0f, movement.IsGrounded));
-            else if (waitingSwing.HasValue && blade.Swing(waitingSwing.Value))
-                waitingSwing = null;
+            else if (waitingSwing.HasValue)
+                SwingLate(waitingSwing.Value);
 
             if (vitals.ShouldStandStill || vitals.IsFallen)
             {
                 waitingSwing = null;
+                movement.ForgetPresses();
                 input.Move = 0f;
                 input.JumpHeld = input.JumpPressed = input.DashPressed = false;
             }
         }
 
         /// <summary>
-        /// Swings if the blade is ready. The wait between swings covers the whole hit pause, so a press made
-        /// while the picture is held would otherwise be lost.
+        /// Swings if the blade is ready. A press just before that is kept for a moment. One made while the
+        /// picture is held by a hit is kept for as long as it takes: the wait between swings covers the whole pause.
         /// </summary>
         private void Attack(SwingDirection direction)
         {
             if (blade.Swing(direction))
                 waitingSwing = null;
-            else if (TryGetComponent(out HitFeedback feedback) && feedback.IsPaused)
+            else
+            {
+                bool paused = TryGetComponent(out HitFeedback feedback) && feedback.IsPaused;
+                float until = paused ? float.PositiveInfinity : Time.time + CombatSettings.Current.swingBufferSeconds;
+                // The newest press chooses the direction, but never shortens the wait of an earlier one.
+                waitingUntil = waitingSwing.HasValue ? Mathf.Max(waitingUntil, until) : until;
                 waitingSwing = direction;
+            }
+        }
+
+        private void SwingLate(SwingDirection direction)
+        {
+            // Landed since the press: there is no down swing on the ground.
+            if (direction == SwingDirection.Down && movement.IsGrounded)
+                direction = movement.Facing > 0f ? SwingDirection.Right : SwingDirection.Left;
+            if (Time.time > waitingUntil || blade.Swing(direction))
+                waitingSwing = null;
         }
 
         /// <summary>Takes over movement for a moment, so that neither steering nor air slowing cancels the push.</summary>

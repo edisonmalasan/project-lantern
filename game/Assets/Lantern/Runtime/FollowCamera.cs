@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using FishNet.Managing;
 using FishNet.Object;
 using UnityEngine;
@@ -7,6 +8,7 @@ namespace Lantern
     /// <summary>
     /// Keeps the camera on this player's own Lantern Spirit, never on a friend's. It glides after it,
     /// cuts straight there after an instant move, and never shows anything outside the room (RoomBounds).
+    /// It can shake for a moment, also without showing anything outside the room.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public sealed class FollowCamera : MonoBehaviour
@@ -17,7 +19,38 @@ namespace Lantern
         /// <summary>The Lantern Spirit being followed, once there is one.</summary>
         public LanternSpirit Target { get; private set; }
 
+        /// <summary>How far the camera is shaking at this moment, in units. 0 when it is not.</summary>
+        public float ShakeNow => shakeLeft > 0f ? shakeStrength * shakeLeft / shakeSeconds : 0f;
+
+        internal static IReadOnlyList<FollowCamera> All => all;
+
+        private static readonly List<FollowCamera> all = new();
+
         private Vector2 targetWas;
+        // Where the camera would be without the shake.
+        private Vector2 still;
+        private float shakeStrength, shakeSeconds, shakeLeft;
+
+        /// <summary>
+        /// Shakes by up to this many units, dying away over this time. Does nothing if the player has turned it
+        /// off (GameOptions), or during a stronger shake.
+        /// </summary>
+        public void Shake(float strength, float seconds)
+        {
+            if (!GameOptions.CameraShake || seconds <= 0f || strength <= ShakeNow)
+                return;
+
+            shakeStrength = strength;
+            shakeSeconds = shakeLeft = seconds;
+        }
+
+        private void OnEnable() => all.Add(this);
+
+        private void OnDisable()
+        {
+            all.Remove(this);
+            shakeLeft = 0f;
+        }
 
         private void LateUpdate()
         {
@@ -43,10 +76,26 @@ namespace Lantern
             Vector3 goal = InsideRoom(target + Vector2.up * settings.cameraHeightOffset, target, view);
             // Otherwise close the same share of the gap per second at any frame rate.
             float share = cut ? 1f : 1f - Mathf.Exp(-settings.cameraSharpness * Time.deltaTime);
-            Vector3 next = Vector2.Lerp(transform.position, goal, share);
-            next = InsideRoom(next, target, view);
+            still = InsideRoom(Vector2.Lerp(still, goal, share), target, view);
+            Vector3 next = Shaken(target, view);
             next.z = transform.position.z;
             transform.position = next;
+        }
+
+        /// <summary>
+        /// Where the shake puts the camera now. The view closes in by as much as it shakes: a room no taller than
+        /// the view would otherwise leave it no space to move up or down.
+        /// </summary>
+        private Vector2 Shaken(Vector2 target, Camera view)
+        {
+            float size = ShakeNow;
+            if (size <= 0f)
+                return still;
+
+            shakeLeft -= Time.deltaTime;
+            view.orthographicSize -= size;
+            var offset = new Vector2(Mathf.Sin(Time.time * 83f), Mathf.Sin(Time.time * 107f + 1f)) * size;
+            return InsideRoom(still + offset, target, view);
         }
 
         /// <summary>The nearest place for the camera where its whole view is inside the room.</summary>
