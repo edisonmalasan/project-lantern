@@ -1,0 +1,15 @@
+# The controls players read: in the pause menu, and in PLAY-ME.txt (tools/build.py). Change them only here.
+# What it does | Keyboard and mouse | Controller. With one part after the name, it holds for both.
+Move | A and D, or arrow keys | Left stick or D-pad
+Jump | Space | South button (A)
+Dash | Left Shift or K | Right shoulder, right trigger or east button (B)
+Attack | Left mouse or J | West button (X)
+Swing up or down | Hold up or down (W and S, or arrows, or stick) while you attack
+Heal (hold) | F | North button (Y)
+Give Light | Hold Heal while your Tether holds a friend
+Tether (hold) | Right mouse or L | Left trigger or left shoulder
+Aim the Tether | Mouse | Right stick
+Tether on a friend | Hold to swing from them, tap to pull them. They break it with jump or dash.
+As a fallen Ghost | Move to float, Attack to shove
+Menu | Escape | Start
+Full screen/window | Alt + Enter

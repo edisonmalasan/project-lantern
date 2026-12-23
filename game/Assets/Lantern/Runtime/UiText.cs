@@ -15,6 +15,17 @@ namespace Lantern
         public const string Starting = "Starting...";
         public const string Joining = "Joining...";
         public const string Invite = "Invite a friend";
+        public const string Controls = "Controls";
+        public const string Settings = "Settings";
+        public const string Back = "Back";
+        public const string Music = "Music";
+        public const string Effects = "Effects";
+        public const string CameraShake = "Camera shake";
+        public const string On = "On";
+        public const string Off = "Off";
+        public const string SettingsHint = "Left and right change a setting.";
+        public const string Keyboard = "Keyboard and mouse";
+        public const string Controller = "Controller (Xbox names in brackets)";
         public const string HitTheClapper = "Hit the clapper to begin";
         public const string BellSilenced = "The Bell is silent! It will hang again soon.";
         public const string StillOpeningRoom = "Steam is still opening a room. Press Invite again in a moment.";

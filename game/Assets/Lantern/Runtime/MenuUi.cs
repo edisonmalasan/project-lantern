@@ -11,6 +11,7 @@ namespace Lantern
     {
         private const int FontSize = 32;
         private static readonly Vector2 ControlSize = new(440, 64);
+        private static readonly float[] ColumnStarts = { 0f, 320f, 760f };
 
         /// <summary>A full-screen layer with a centred column to put controls in.</summary>
         public static RectTransform Column(Transform parent, string name, Color background)
@@ -74,6 +75,33 @@ namespace Lantern
             field.textComponent = text;
             field.text = value;
             return field;
+        }
+
+        /// <summary>A choice that left and right change. See MenuOption.</summary>
+        public static MenuOption Option(Transform parent, string name, System.Func<string> show,
+            System.Action<int> step, bool onSubmit)
+        {
+            var option = Control<MenuOption>(parent, name);
+            Text label = NewText(option.transform, "", FontSize, Color.black);
+            Fill(label.rectTransform);
+            option.SetUp(label, show, step, onSubmit);
+            return option;
+        }
+
+        /// <summary>One line of a table with three columns. The last of only two cells runs on over the third.</summary>
+        public static void Row(Transform parent, string[] cells)
+        {
+            var row = new GameObject("Row", typeof(RectTransform));
+            row.transform.SetParent(parent, false);
+            ((RectTransform)row.transform).sizeDelta = new Vector2(1560, 38);
+            for (int i = 0; i < cells.Length; i++)
+            {
+                Text cell = NewText(row.transform, cells[i], 26, Color.white);
+                cell.alignment = TextAnchor.MiddleLeft;
+                cell.horizontalOverflow = HorizontalWrapMode.Overflow;
+                Fill(cell.rectTransform);
+                cell.rectTransform.offsetMin = new Vector2(ColumnStarts[i], 0f);
+            }
         }
 
         /// <summary>Up and down move through these controls, in this order, and wrap around.</summary>
