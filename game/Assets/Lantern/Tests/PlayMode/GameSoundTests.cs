@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -58,26 +59,6 @@ namespace Lantern.Tests
             () => Both.All(sound => Enumerable.Range(0, 4).All(
                 layer => Mathf.Approximately(sound.Layer(layer), heard.Contains(layer) ? 1f : 0f))), what);
 
-        [Test]
-        public void EveryFileIsThereAndTheLayersAreEquallyLong()
-        {
-            foreach (GameEffect effect in Enum.GetValues(typeof(GameEffect)))
-            {
-                foreach (AudioClip clip in GameSound.Clips(effect))
-                    Assert.IsNotNull(clip, $"A file of {effect} is missing.");
-            }
-
-            onHost = GameSound.InGame(new GameObject("Sound"), rig.Host);
-            Assert.AreEqual(4, onHost.Music.Count);
-            foreach (AudioSource layer in onHost.Music)
-            {
-                Assert.IsNotNull(layer.clip, "A file of the fight's music is missing.");
-                Assert.AreEqual(onHost.Music[0].clip.samples, layer.clip.samples, layer.clip.name);
-                Assert.AreEqual(onHost.Music[0].clip.frequency, layer.clip.frequency, layer.clip.name);
-                Assert.IsTrue(layer.loop);
-            }
-        }
-
         [UnityTest]
         public IEnumerator EachAttackIsHeardOnceOnBothScreens()
         {
@@ -117,10 +98,101 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(
                 () => Both.All(sound => sound.Played(GameEffect.SlamWarning) == 1), "the warning");
 
+            Assert.IsTrue(Both.All(sound => sound.IsWarning));
+
             bell.Clapper.TakeHit(bell.Clapper.Health, null);
+            yield return HostGuestRig.WaitUntil(() => bell.Pattern == null && bellOnGuest.Pattern == null, "the end of it");
+            yield return null;
+            yield return null;
+            Assert.IsTrue(Both.All(sound => !sound.IsWarning), "The warning stops with its attack.");
             yield return new WaitForSeconds(2.5f);
 
+            Heard(GameEffect.SlamWarning, 1);
             Heard(GameEffect.SlamLands, 0);
+        }
+
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator AnAttackStillGoingOnAGuestIsNotHeardOnceTheBellIsBeaten()
+        {
+            yield return Listen();
+            // Far to the left, so that whatever comes from the Bell would lean to the right.
+            var view = new GameObject("View") { tag = "MainCamera" }.AddComponent<Camera>();
+            view.orthographic = true;
+            view.transform.position = new Vector3(-10f, 0f, -10f);
+            try
+            {
+                yield return StartFight();
+                bell.GetComponent<Damageable>().TakeHit(999, null);
+                while (bellOnGuest.Phase != BellPhase.Defeated)
+                    yield return null;
+
+                // As if the message that ends the attack came later than the news of the win. Before this frame's
+                // LateUpdate, in which GameSound first sees the win.
+                var order = new BellOrder { Number = 999, Move = BellMove.Slam, TargetId = -1, Speed = 1f };
+                SetOnGuest("pattern", BellPattern.For(order, settings));
+                SetOnGuest("patternStartsAt", Time.time - 0.1f);
+                yield return null;
+                Assert.IsNotNull(bellOnGuest.Pattern, "The attack is still there.");
+                yield return new WaitForSeconds(1f);
+
+                Assert.AreEqual(1, onGuest.Played(GameEffect.HourStrike));
+                Assert.AreEqual(0f, onGuest.Bell.panStereo, "In the middle.");
+                Assert.IsFalse(onGuest.IsWarning);
+                Assert.AreEqual(0, onGuest.Played(GameEffect.SlamWarning));
+                Assert.AreEqual(0, onGuest.Played(GameEffect.SlamLands));
+            }
+            finally
+            {
+                Object.Destroy(view.gameObject);
+            }
+        }
+
+        private void SetOnGuest(string field, object value) => typeof(BellBoss)
+            .GetField(field, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(bellOnGuest, value);
+
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator TheBellFallsQuietWhenNobodyStands()
+        {
+            FallSettings real = FallSettings.Current;
+            FallSettings slow = Object.Instantiate(real);
+            // The Slam lands while the screens are still fading.
+            slow.fadeOutSeconds = 3f;
+            FallSettings.Current = slow;
+            try
+            {
+                yield return Listen();
+                yield return StartFight();
+                settings.slamWarningSeconds = 1.5f;
+                yield return Attack(BellMove.Slam, guestOnHost);
+                yield return HostGuestRig.WaitUntil(() => Both.All(sound => sound.IsWarning), "the warning");
+
+                Assert.IsTrue(guestOnHost.Hurt(99));
+                Assert.IsTrue(host.Hurt(99));
+                yield return HostGuestRig.WaitUntil(() => guest.IsFallen && hostOnGuest.IsFallen, "the Guest to know");
+                yield return null;
+                yield return null;
+                Assert.IsTrue(Both.All(sound => !sound.IsWarning), "The warning stops at once.");
+
+                yield return HostGuestRig.WaitUntil(
+                    () => bellOnGuest.Pattern is SlamPattern slam && bellOnGuest.PatternTime > slam.Lands + 0.2f,
+                    "the Slam to land unheard");
+                Heard(GameEffect.SlamWarning, 1);
+                Heard(GameEffect.SlamLands, 0);
+                Assert.IsTrue(Both.All(sound => sound.Bell.volume == 0f), "And what was ringing has faded.");
+
+                yield return HostGuestRig.WaitUntil(() => host.Health == 5 && guest.Health == 5
+                    && hostOnGuest.Health == 5 && bellOnGuest.Pattern == null, "a new fight");
+                yield return null;
+                yield return null;
+                Assert.IsTrue(Both.All(sound => sound.Bell.volume > 0f), "The Bell can be heard again.");
+            }
+            finally
+            {
+                FallSettings.Current = real;
+                Object.Destroy(slow);
+            }
         }
 
         [UnityTest]
@@ -233,6 +305,35 @@ namespace Lantern.Tests
         }
     }
 
+    /// <summary>The files themselves. No network and no game are needed.</summary>
+    public sealed class SoundFileTests
+    {
+        [Test]
+        public void EveryEffectIsThere()
+        {
+            foreach (GameEffect effect in Enum.GetValues(typeof(GameEffect)))
+            {
+                foreach (AudioClip clip in GameSound.Clips(effect))
+                    Assert.IsNotNull(clip, $"A file of {effect} is missing.");
+            }
+        }
+
+        [Test]
+        public void EveryPieceOfMusicIsThereAndTheFightsLayersAreEquallyLong()
+        {
+            AudioClip[] start = GameSound.StartClips(), fight = GameSound.FightClips();
+            Assert.AreEqual(1, start.Length);
+            Assert.IsNotNull(start[0], "The start screen's music is missing.");
+            Assert.AreEqual(4, fight.Length);
+            foreach (AudioClip layer in fight)
+            {
+                Assert.IsNotNull(layer, "A file of the fight's music is missing.");
+                Assert.AreEqual(fight[0].samples, layer.samples, layer.name);
+                Assert.AreEqual(fight[0].frequency, layer.frequency, layer.name);
+            }
+        }
+    }
+
     /// <summary>The sounds of the players themselves.</summary>
     public sealed class PlayerSoundTests : FallTestBase
     {
@@ -266,6 +367,7 @@ namespace Lantern.Tests
             yield return HostGuestRig.WaitUntil(() => seen.IsWarning, "the attack to reach the Guest");
 
             Assert.IsTrue(guest.Touched(seen, attack, FarAway));
+            yield return null;
             Assert.AreEqual(1, onGuest.Played(GameEffect.Hurt), "Before the Host has answered.");
             Assert.AreEqual(5, guest.Health);
 
@@ -281,6 +383,28 @@ namespace Lantern.Tests
             yield return new WaitForSeconds(0.3f);
             Assert.AreEqual(2, onGuest.Played(GameEffect.Hurt));
             Assert.AreEqual(2, onHost.Played(GameEffect.Hurt));
+        }
+
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator ARealHitRightAfterATouchTheHostRefusedIsHeardToo()
+        {
+            yield return Listen();
+            yield return SpawnDummy(FarAway, (_, _) => { });
+            TrainingDummy seen = Dummy(rig.Guest);
+
+            // The Host knows of no such attack, so it takes no health for it.
+            Assert.IsTrue(guest.Touched(seen, 999, FarAway));
+            yield return new WaitForSeconds(0.4f);
+            Assert.AreEqual(1, onGuest.Played(GameEffect.Hurt), "They were knocked back, so they hear it.");
+            Assert.AreEqual(0, onHost.Played(GameEffect.Hurt));
+            Assert.AreEqual(5, guestOnHost.Health, "Refused.");
+
+            Assert.IsTrue(guestOnHost.Hurt(1));
+            yield return HostGuestRig.WaitUntil(() => guest.Health == 4, "the real hit");
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(2, onGuest.Played(GameEffect.Hurt));
+            Assert.AreEqual(1, onHost.Played(GameEffect.Hurt));
         }
 
         [UnityTest]

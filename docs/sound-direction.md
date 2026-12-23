@@ -49,4 +49,4 @@ It writes 48 WAV files to `audio-drafts/`, which Git ignores. Start with the thr
 - **Music** starts all layers at one moment and only changes their loudness. It dips under warnings, while the Clapper breaks and when everyone is down.
 - **Who hears what:** warnings, hurt, revived and the hour strike play on every screen. Blade hits and clinks play for the attacker, and the Tether chime for the friend it takes hold of.
 - **A new effect:** add it to `GameEffect` and `EffectFiles`, and its file to `GAME_FILES`.
-- **Tests:** `GameSoundTests`, `PlayerSoundTests` and `TetherSoundTests`. They count sounds and look at volumes. Only ears can say whether it sounds good.
+- **Tests:** `SoundFileTests`, `GameSoundTests`, `PlayerSoundTests` and `TetherSoundTests`. They count sounds and look at volumes. Only ears can say whether it sounds good.
