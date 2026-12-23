@@ -60,7 +60,7 @@ The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without
 
 - No Unity on this PC before it is safe. Any blue screen or sudden restart starts the 24 hours again.
 - Push after every small step: the PC can go down at any moment.
-- The PC has 8 GB of memory: at most three roles work at the same time, and only one Unity.
+- The PC has 8 GB of memory: at most four roles work at the same time, only while more than 1 GB is free, and only one Unity (then at most two roles beside it).
 - Nobody says "works" about something that has not run.
 - No test is loosened to make it pass.
 - **Never cut:** clear warnings, the thread, telling players apart, instant controls, hit sounds, the fast restart, saving.
