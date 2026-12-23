@@ -100,7 +100,7 @@ All together would be 95, so nobody needs all. Time runs only while you play, an
 | 2 | **Brass pick** | 2 | 10 brass, 4 timber | 3.5 | 1.75 | – | 5 |
 | 3 | **Bell pick** | 3 | as it is | 4 | 2 | hard: dark granite, cold iron, blue copper | 1 |
 | 4 | **Blue pick** | 4 | 10 blue copper, 2 springs | 4.5 | 2.5 | – | 5 |
-| 5 | **Scale pick** | 5 | as it is | 5 | 3 | deep: singing nickel, polished iron | 4 |
+| 5 | **Scale pick** | 5 | as it is | 5 | 3 | deep: singing nickel | 4 |
 | 6 | **Thunder pick** | 6 | 10 thunder tin, 10 magnet iron | 5.5 | 3.5 | – | 7 |
 | 7 | **Vane pick** | 7 | as it is | 6 | 4 | hardest: clock silver, slag brick, cog brass | 7 |
 | 8 | **Works pick**, fells trees too | 7 | 8 clock silver, 4 pattern cards, 4 type metal, 4 talking wire | 6.5 | 4.5 | – | 8 |
@@ -115,7 +115,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of the pick's own ha
 |---|---|---|---|---|
 | **Mole Mitts** | 6 | A pair of iron gloves. Twice as fast as the pick, **reach 2** instead of 5. For shafts straight ahead | Salvage Crane, 1 in 50, or 60 magnet iron and 10 thunder tin | 7 |
 | **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron | 7, 8, 8 |
-| **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a theodolite | The Long Ruler gives it, 1 in 5, certain at the 10th | 8 |
+| **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a wasp in a jar | The Long Ruler gives it, 1 in 5, certain at the 10th | 8 |
 
 ### Pick or drill
 
@@ -176,4 +176,85 @@ One temper for each Popper. **Bottle Rocket** (section 5) and the Street Cannon 
 | **Folding Yard** | While you hold it, the grid of Spots lies over the World, with the width and height from where you pressed | 4 timber, 1 brass | 5 |
 | **Your thread measures too** | With the Yard in the bag, the thread shows its length in Blocks | – | 5 |
 | **Pocket instruments** | Twelve of them, see section 4, third tree | – | 4 to 7 |
+
+## 3. Armour
+
+### One coat, four cages
+
+Until now each stage had a set for one Class. From now on **a stage has one coat and one pair of boots, and four lamp cages, one for each Class.** The cage decides the rule. So every Class has a set at every stage, and we draw 4 cages and not 4 whole figures. The six sets we have keep their names and rules; the sheet's Class is now the first of four.
+
+**Armour of each piece** (the sum is the table in the weapons sheet):
+
+| Stage | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Cage | 1 | 3 | 6 | 9 | 15 | 21 | 25 | 30 |
+| Coat | 2 | 4 | 8 | 12 | 20 | 28 | 35 | 40 |
+| Boots | 1 | 3 | 6 | 9 | 15 | 21 | 25 | 30 |
+| **All** | 4 | 10 | 20 | 30 | 50 | 70 | 85 | 100 |
+
+### The rules, with all three pieces
+
+**Bold** is what we have already. Nothing here is "more damage" and nothing else.
+
+| Stage, set | Steel | Shot | Spark | Flock |
+|---|---|---|---|---|
+| **1 Tin Pot** (any Class): the first hit after 20 quiet seconds costs you half, with a loud *bonk* | | | | |
+| **2 Lamplighter** (**any**: near a light you placed, a heal costs 2 Light) | After a heal, your next blow lets go a ring of light: half damage, 3 Blocks | A shot that flies through your lamp's light carries a spark on and lights where it lands for 5 s | In your lamp's light every fifth free cast gives 1 Light | In your lamp's light, helpers strike a fifth more often |
+| **3 Boiler Suit** | **Your down-hit bounces higher, with a ring of steam that pushes small Mobs** | Stand still for a second and pressure builds: the next shot goes through one Mob more and pushes you back | A Big Spark leaves a cloud of steam for 3 s. Small thrown things get lost in it | A helper you call back whistles, and Mobs near it look at it for 2 s, not at you |
+| **4 Kitemaker** | Each hit in the air lifts you by half a Block, three times in a jump | **Shooting in the air holds you up for a moment, once in a jump** | In the air you hang still for as long as a cast takes, once in a jump | Helpers fly at your side as soon as you leave the ground. None stays behind |
+| **5 Glassblower** | A Clean Hit leaves a pane of glass behind you for 3 s. It stops one thrown thing | Every fourth shot is a marble. Shoot the marble, and it bursts into five | **Each Big Spark leaves a glass bead. A friend who touches it gets 1 Light** | A helper that is beaten breaks into pieces and stands up again at once, once in 10 s |
+| **6 Toymaker** | Ten hits tighten your spring. Then your next dash goes through small Mobs and hits them | Dash, and a tin copy of you stays for 2 s and fires your last shot again | On a thread or in the air, a Big Spark jumps on to a second target | **One more helper key; helpers ride on your thread when you swing** |
+| **7 Two Halves** (**any**: tethered to a friend, both have the better Armour; on a hook, the first hit pushes you less) | Hit something from the left and then from the right within 1 s, and the second counts as a Clean Hit | A shot that ends in a wall sends half of itself back to you, through whoever is between | Pass or spend 3 Light, and one comes back 3 s later | When a helper hits, the one furthest from it hits too, for a third |
+| **8 The Quarters** | Your fourth blow rings, and within 3 Blocks of what you hit you lose a fifth less | A shot does 1% more for each Block it flew, up to 20 | Full Light turns over: each Light too many becomes a small moon, up to 3, that hits what comes near | Two more helper keys, and all helpers strike together on every second beat |
+
+### What the new pieces are made of
+
+Coats and boots stay as they are, with 10 of the stage's metal each. **Every new cage: 10 of the stage's metal and the material below.** All step 5, 6, 7 or 8, together with the step's other gear.
+
+| Stage | Steel | Shot | Spark | Flock | Step |
+|---|---|---|---|---|---|
+| 1 | Tin Pot: cage 6 Scrap, coat 10 Scrap and 2 felt, boots 6 Scrap | | | | 5 |
+| 2 | 10 snipper iron | 10 lead pipes | 10 candle wax | 10 buttons | 5 |
+| 3 | as it is | 10 springs | 40 lamp oil | 10 stamps | 5 |
+| 4 | 40 riveted plates | as it is | 10 water pearls | 10 living wood | 5 |
+| 5 | 10 magnet iron | 10 long strings | as it is | 10 kite cloth | 6 |
+| 6 | 40 tight springs | 10 storm cloth | 10 vane feathers | as it is | 7 |
+| 7 | 60 white slag | 10 grease paint | 10 pale springs | 10 pale springs, 2 music boxes | 8 |
+| 8 | 6 steel quarters | 6 shot quarters | 6 spark quarters | 6 flock quarters | 8 |
+
+The Quarters' coat: 10 dawn metal, 8 quarters of any kind. Boots: 10 dawn metal, 6 of any kind. Made at the Night Desk.
+
+### Set powers, on a key
+
+From stage 3 a full set has a **power**: one press, the same for all four cages, because it sits in the coat. **Key: C. Controller: press the right stick with a weapon in hand** (with a tool in hand it is build mode). The UI/UX Designer has the last word. A small dial at your health shows when it is ready. None hurts a boss, none stops a boss's hit.
+
+| Set | Power | What it does | Ready again |
+|---|---|---|---|
+| Boiler Suit | **Let Off Steam** | A ring, 5 Blocks wide: pushes small Mobs, puts out Burning on you and friends | 15 s |
+| Kitemaker | **Upwind** | A gust from below lifts you and friends within 4 Blocks by 6 Blocks | 20 s, and only after ground or thread |
+| Glassblower | **Cheese Cover** | A bell of glass for 2 s. Small thrown things bounce off it, your own go out | 25 s |
+| Toymaker | **Full Spring** | 5 s: run a quarter faster, jump half as high again | 30 s |
+| Two Halves | **Half of Me** | A paper half of you stays standing for 5 s and Mobs go for it. Press again, and you are back where it stands, if the way is free of a boss | 30 s |
+| The Quarters | **Strike** | A stroke of the bell, 8 Blocks: everything of yours that had to wait is ready at once (dash, weapon tricks, special jumps), not the power itself | 60 s |
+
+Work sets have powers too, below.
+
+### Work sets
+
+Each piece gives a part, all three the rule. Armour is that of the **stage before** yours, and they are upgraded like the others. So you may fight in them, but not well.
+
+| Set | Each piece | All three | Power | Made from | Step |
+|---|---|---|---|---|---|
+| **Cellar set** (digging) | dig 5% faster | Your circle of light is half as wide again, ore within 8 Blocks glints | **Lamp Up:** for 10 s you see the ground within 15 Blocks as if it were glass | from stage 2: 8 metal and 10 felt; 10 snipper iron; 10 lead pipes | 5 |
+| **Pier set** (fishing) | +5 fishing number | Two lines at once | **Quiet Now:** the next bite comes at once | 8 metal and 10 thread wax; 20 siltweed; 10 riveted plates | 5 |
+| **Scaffold set** (building) | place 10% faster | Reach +2, and in build mode you do not walk off an edge | **Bring Ladders:** a stair of platforms unfolds in front of you, 8 long, from your bag | 8 metal and 20 timber; 10 rope shot; 10 house nails | 5 |
+| **Garden set** (growing, animals) | plants near you grow a tenth faster | A ripe plant you touch is cut and planted again | **Sunny Side:** the row in front of you ripens without Light, once a day | 8 metal and 10 rootfruit; 10 seeds; 4 living wood | 7 |
+
+"8 metal" is the metal of the stage in which you make it.
+
+### Dash by double tap
+
+**A choice, off at first:** *"Dash by tapping twice"*. Two presses of the same direction within 0.25 s dash that way; up and down only in the air. It is the same dash with the same rest. The dash key goes on working, and still dashes where you point.
+
+**Test:** with the choice off, two taps in 0.1 s never dash.
 
