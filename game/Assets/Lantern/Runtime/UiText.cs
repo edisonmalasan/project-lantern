@@ -1,6 +1,6 @@
 namespace Lantern
 {
-    /// <summary>Every word the player reads.</summary>
+    /// <summary>The menus' words, and the Bell's two hints. Words over the fight are in HudText.</summary>
     public static class UiText
     {
         public const string Title = "Project Lantern";
@@ -26,7 +26,7 @@ namespace Lantern
         public const string SettingsHint = "Left and right change a setting.";
         public const string Keyboard = "Keyboard and mouse";
         public const string Controller = "Controller (Xbox names in brackets)";
-        public const string HitTheClapper = "Hit the clapper to begin";
+        public const string HitTheClapper = "Hit the Clapper to begin";
         public const string BellSilenced = "The Bell is silent! It will hang again soon.";
         public const string StillOpeningRoom = "Steam is still opening a room. Press Invite again in a moment.";
         public const string ThenHostAgain = "Then choose Leave, press Play again and invite your friend.";

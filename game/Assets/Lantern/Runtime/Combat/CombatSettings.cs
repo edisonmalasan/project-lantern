@@ -82,15 +82,6 @@ namespace Lantern
         [Tooltip("Seconds the pictures of the attacker and the thing hit hold still, on the attacker's screen only. Nothing else pauses.")]
         [Min(0)] public float hitPauseSeconds = 0.05f;
 
-        [Tooltip("Length of the generated hit sound, in seconds.")]
-        [Min(0.01f)] public float hitSoundSeconds = 0.09f;
-
-        [Tooltip("Pitch of the generated hit sound, in hertz. It drops while the sound plays.")]
-        [Min(20)] public float hitSoundPitch = 320f;
-
-        [Tooltip("Loudness of the hit sound, from 0 to 1.")]
-        [Range(0, 1)] public float hitSoundVolume = 0.5f;
-
         [Header("Training dummy")]
         [Tooltip("Health of the training dummy.")]
         [Min(1)] public int dummyHealth = 10;
