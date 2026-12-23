@@ -50,6 +50,14 @@ namespace Lantern
         /// <summary>One physics step's input, before movement uses it.</summary>
         private void OnInput(ref MovementInput input)
         {
+            // A press still waiting as the pause menu opens must not act behind it, nor once it is closed.
+            if (PauseMenu.IsCovering)
+            {
+                waitingSwing = null;
+                movement.ForgetPresses();
+                input = default;
+            }
+
             // One press gives one heal; letting go early stops it. Healing means almost standing still, so a
             // friend's pull holds the button back: a Heal still held afterwards starts again from zero.
             bool heal = input.HealHeld && !(tether != null && tether.IsPulled);
