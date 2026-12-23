@@ -60,7 +60,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Thread:** hanging still on a thread is standing still. And if a friend who stands still pulls you, **nobody moves, and you travel across the whole room for nothing.** That is the moment of this fight. Alone, a hook does it: reel yourself in, and it counts half.
 - **With friends:** it moves as much as the one who moves most. So somebody has to say "Stop!"
 - **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good (a Hush weapon, a spare part, oil). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
-- **A first win opens:** **lamp powder** at Crumb's: throw it, and a circle of 5 Blocks of sick ground is well again. And *Shutter*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
+- **A first win opens:** **clearing chalk** at Crumb's ([living World](living-world.md), section 3): throw it, and a patch of 5 × 5 sick ground is well again. And *Shutter*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
 - **Weapons:**
   - Steel, **Left Hanging:** every swing stays in the air for 3 seconds, where you made it. Mobs walk into it.
   - Shot, **Flash Pan:** a wide, short flash. Whatever was in the picture stands still for a moment, and the picture falls out for your wall.
@@ -87,7 +87,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Thread:** take the lift's cable, and you ride on its roof where nothing hits you, for as long as it takes to notice you.
 - **With friends:** one digs the hole, the others follow through it.
 - **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it. **Each third one calls the lift.** They grow rusty again after a day.
-- **A first win opens:** the same lamp powder, and *Handrail*, an Accessory: when ground gives way under you, your thread takes the nearest edge by itself, once in 10 seconds.
+- **A first win opens:** the same clearing chalk, and *Handrail*, an Accessory: when ground gives way under you, your thread takes the nearest edge by itself, once in 10 seconds.
 - **Weapons:**
   - Steel, **Falling Short:** a short stabbing blade that loses a piece with every hit. Dash, and all the pieces fly back through whatever is in between.
   - Shot, **Rivet Gun:** fast and small. At the tenth rivet everything you riveted comes apart at once.
@@ -512,7 +512,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | | |
 |---|---|
 | **Starts** | After Late Bloomer. Nail up a **poster** (hand press, 10 half tickets; these fall from the Mobs of the Dim). Only at the beginning of a Dim |
-| **Its idea** | **The fair does not pay for beating. It pays for how.** 15 waves in 9 minutes, and the next begins as soon as the last has enough points. The same blow again and again is worth less and less; a new trick pays well: dropped from high up, by one's own weapon, by a trap, two at once, by a friend's thread, off a swing |
+| **Its idea** | **The fair does not pay for beating. It pays for how.** 15 waves in 9 minutes, and the next begins as soon as the last has enough points. The same blow again and again is worth less and less; a new trick pays well: dropped from high up, by its own weapon, by a trap, two at once, by a friend's thread, off a swing |
 | **Who comes** | Tin Ducks (they come in rows and flip over), Coconuts (throw themselves), Mirror People (wide, tall, or upside down), and from wave 5 **Test Your Strength,** from wave 10 **The Big Wheel**, at the end two of each |
 | **End** | Dawn, or wave 15. After that it goes on with wave 15, for the score |
 | **Reward** | Prizes by points, at a stall at the end: you choose. The big one on the top shelf needs wave 15 |
@@ -605,4 +605,137 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | The late raid's machine | **The Long Ruler** · The Inspection | 5,000 | A folding rule as long as the street, flying, with a glass eye in the last joint. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also close. With you in it | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
 
 **Cost:** The Heavy, Test Your Strength, The Big Wheel, The Upright: small, one body with few moves. The Understudy, The Grand Wardrobe, Out of His Box, The Long Ruler: small to middle. The Diva and The Manageress: middle, almost bosses.
+
+## 5. The order of everything
+
+**Bold** is main: something on the way to the ending waits for it. All others are optional and lock nothing that you need. "Stage" is how far the player is. "Step" is when we build it.
+
+| Stage | Boss or Event | Needs first | Opens | Step |
+|---|---|---|---|---|
+| 1 | Nobody Home | nothing | A first Resident's house | 2 |
+| 2 | **Old Hush** | nothing | Hard ground, Reel, all World Events | 0, 1 |
+| 2 | Drip Night, then The Big Drip | Old Hush | Wax, moulds | 5 |
+| 2 | The Long Dim | Old Hush | Fish of the late Biomes, early | 5 |
+| 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5 |
+| any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5 |
+| 3 | Night of Lost Things, then Lost Property | Old Hush | Luggage Ticket | 2 |
+| 3 | Hold Still, or Going Down | the evil of this World | Clearing chalk | 5, 6 |
+| 3 | The Wrong Drum | Old Hush, 140 health | Tam | 5 |
+| 3 | **Neverback** | Old Hush | Machines, 4th Accessory slot | 3 |
+| 4 | **The Little Minute** | Old Hush | Skim, deep ground | 4 |
+| 4 | Special Delivery | nothing | Cold Box | 6 |
+| 5 | Overdue | deep ground | The Library | 6 |
+| 5 | **Long Patience** | Neverback, The Little Minute | **The Turning Point**, 5th slot, Forge 6 | 6 |
+| 6 | All Aboard, with The Upright | Long Patience | Mizzen, houses that sailed in | 6 |
+| 6 | Once Around | Long Patience | Riding through the air | 7 |
+| 6 to 8 | The One That Got Away | Long Patience | Things of the last stage | 7 |
+| 6 | **Brass Contrary** | Long Patience | Tailwind, the hardest ground | 7 |
+| 6 | **Cross Stitch, Stop Press, Wrong Number**, any order | Long Patience | With Brass Contrary: **Forge 7**. All three: the buds | 7 |
+| 6 | Tall Goodnight | Long Patience | A safe square | 7 |
+| 6 | Opening Night, A Tragedy | Long Patience | Larger props | 7 |
+| 7 | Visiting Day | one of the three Works | Half an hour | 7 |
+| 7 | **Late Bloomer** | all three Works | Spreading halved, ring key, the Library's night shift | 7 |
+| 7 | **The Two Who Went Up** | hardest ground | Lift, Forge 8, two Residents | 8 |
+| 7 | The Fair Has Come; Last Shopping Night | Late Bloomer | Scores, prizes | 8 |
+| 6 on, in winter | Snowed Under | Long Patience | Old Year | 8 |
+| 8 | **All About Me** | Late Bloomer | Star brass, The Inspection | 8 |
+| 8 | Shall We?, and the Matinee | Late Bloomer | The Encore | 8 |
+| 8 | The Inspection; The Grand Opera | All About Me | Building tools; Cue's last shelf | 8 |
+| 8 | **House Rules** | All About Me, The Two Who Went Up | Night Desk, The Quarters | 8 |
+| 8 | **The Quarters** | House Rules | The hand can be held | 8 |
+| 8 | **The Keeper** | The Quarters | The ending, harder bosses | 8 |
+| 8 | Almost Midnight | The Keeper | A banner, the best odds | 8 |
+| hidden | All Hands | the seed Midnight Sharp | Its own last page | 8 |
+
+**In one line, the way to the ending:** Old Hush → Neverback and The Little Minute → Long Patience → Brass Contrary and the three Works → Late Bloomer and The Two Who Went Up → All About Me → House Rules → The Quarters → The Keeper.
+
+**I walked every lock on paper:** each "needs first" is a main boss or something every World has; no main line needs an optional one; no waking thing is used up on a loss.
+
+**Counted:** 11 bosses before and 14 new make **25** (the user's list has 18 and one hidden). In one World you meet 23, because it has either Hold Still or Going Down, and All Hands needs its seed. 12 new Events with 10 mini bosses.
+
+**Steps 1 to 4 do not grow.** Two foundations they need anyway: a boss may ask "how much did anybody move" (Host), and an Event has one number for the bar. New work by step:
+
+| Step | New bosses | New Events and mini bosses | My guess |
+|---|---|---|---|
+| 5 | The Big Drip, Hold Still | Drip Night, The Long Dim, The Wrong Drum, One Lamp Too Many, A Comedy with The Understudy | A full step now. It had no boss before |
+| 6 | Going Down, Special Delivery | All Aboard with The Upright | Fits |
+| 7 | Once Around, the three Works, Late Bloomer, The One That Got Away | A Tragedy with The Heavy, Visiting Day | **Too large. Cut in two:** 7a up to Forge 7, 7b from Late Bloomer |
+| 8 | All About Me, Shall We?, House Rules, All Hands | The Fair, Last Shopping Night, The Inspection, The Quarters, The Grand Opera, Snowed Under, and seven mini bosses | **Too large. Cut in two:** 8a up to The Keeper, 8b the optional rest |
+
+## 6. For the others
+
+### New places for the Level Designer
+
+| Boss | Place | Inside, wide × high | Notes |
+|---|---|---|---|
+| The Big Drip | Open ground, or a Candle Works | 40 × 16 | The floor must be dug at least 8 deep |
+| Hold Still | A street in the Hush | 36 × 18 | Wherever the Stopped Hour was broken |
+| Going Down | A shaft in the Crumble | 24 × 18 | The walls run past |
+| Special Delivery | None: he crosses the World on the surface | – | Loading ramp in the Frost Yard. The Host must walk him also where no player is |
+| Once Around | A ring street in the Hurry | 50 × 16 | The street runs past |
+| Cross Stitch | Works hall, under the Lamp Streets | 32 × 20 | 8 lanes of 4 |
+| Stop Press | Works hall, Deep Halls | 36 × 14 | Floor of type, 6 deep |
+| Wrong Number | Works hall, Roofline | 36 × 22 | 8 mouths of 3 × 3 |
+| Late Bloomer | Great hall of the Wild Glasshouse | 50 × 36 | 8 of soil below the floor |
+| All About Me | The middle of the Star Machine | 44 × 44 | Three rings, seven moons. Door for the ring key |
+| The One That Got Away | The Wave's Foot | 140 × 50, sea and shore | No frame. It never goes further |
+| Shall We? | Ballroom in the Hurry | 44 × 24 | Made at the Turning Point; reserve it with the World |
+| House Rules | The Library's front steps | 40 × 20 | Walls that can be dug, for the signs |
+| All Hands | The Great Clock | 30 × 18, better 40 × 24 | Only in its seed |
+| The Quarters | Four towers | 60 × 40 each | Reserved with the World, seen as mist before |
+
+**Changes these make in other sheets.** I have not touched them; the Producer decides:
+
+1. [living-world.md](living-world.md), section 3: creeping is halved after **Late Bloomer**, no longer after Brass Contrary.
+2. [events-and-places.md](events-and-places.md): **Almost Midnight** after The Keeper, no longer after The Two Who Went Up.
+3. [bosses-and-their-weapons.md](bosses-and-their-weapons.md): **The Keeper** can be fought once The Quarters have sounded. The lift alone is no longer enough. Tall Goodnight's row says stage 6 without a lock; it needs the Turning Point.
+4. [crafting-and-home.md](crafting-and-home.md): **Forge 7** also asks for 1 pattern card, 1 type metal and 1 talking wire. The Star Machine needs the ring key, so **star gears** come after Late Bloomer.
+5. [roadmap.md](roadmap.md): steps 7 and 8 each in two halves.
+
+### New materials for `tools/recipes.json`
+
+A first win gives each player 25 of a boss's material, later ones 8, as before. **No thing here has only a source that ends.**
+
+| Material | From | Used for (so far) | Step |
+|---|---|---|---|
+| Great wick | The Big Drip | its weapons, moulds | 5 |
+| Silver plate | Hold Still | its weapons | 5 |
+| Lift cable | Going Down | its weapons. Crumb swaps it 1 for 1 with silver plate | 6 |
+| Parcel string | Special Delivery | its weapons | 6 |
+| Fairground gilt | Once Around | its weapons | 7 |
+| Pattern card | Cross Stitch | Forge 7, its weapons, punched card | 7 |
+| Type metal | Stop Press | Forge 7, its weapons, hand press, SALE sign | 7 |
+| Talking wire | Wrong Number | Forge 7, its weapons, pair of telephones | 7 |
+| Late petal | Late Bloomer | its weapons | 7 |
+| Ring key (a key, one for each player) | Late Bloomer | The Star Machine's door | 7 |
+| Old line | The One That Got Away | its weapons | 7 |
+| Medal brass | All About Me | its weapons | 8 |
+| Star brass | dug in the Star Machine after All About Me | building; gear | 8 |
+| Mirror porcelain | Shall We? | its weapons | 8 |
+| Black enamel | House Rules | its weapons, Night Desk | 8 |
+| Quarters, four kinds: steel, shot, spark, flock | The Quarters | Quarter weapons, last gear | 8 |
+| Tin button | Tin soldiers, The Wrong Drum | Tin drum, toy furniture | 5 |
+| Clap (money) | Opening Night | Cue's shelves | 5 |
+| Half ticket | Mobs of the Dim, after Late Bloomer | Poster | 8 |
+| Half an hour | Visiting Day | Hour (2) | 7 |
+| Hour | made from 2 half an hour | the best weapons | 8 |
+
+**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 cloth, 2 driftwood), invitation (5 kinds of Mob material, 1 paper), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
+
+**New Residents named here:** Tam, Cue, Mizzen, Old Year. **New Mobs named here:** about 40. A third are goods or toys that share one body and differ in shape and one move.
+
+**Weapons promised here:** 54 from bosses, 4 from The Quarters, 6 from mini bosses: **64.** With the 62 we have, 126.
+
+## 7. What I doubt
+
+1. **The amount.** 14 bosses, 12 Events, 10 mini bosses, about 40 Mobs and 64 weapons. Drawing them well is far more work than programming them. If something has to wait, wait with 8b first: nothing depends on it.
+2. **Hold Still online.** On a slow connection its plates go on for a moment after you stopped. Try it with grey boxes before anybody draws a camera.
+3. **Wrong Number** moves players between places by the Host's word. It may feel late. It is also the best use of the thread in the whole game, so I would try it first of the three.
+4. **Late Bloomer's shoots change the World's Blocks all the time,** and every PC must see the same tree. I guess a limit of 400 grown Blocks.
+5. **Special Delivery walks where no player is.** That may cost the Host too much. The simple way out: he only walks near a player, and otherwise only his place on the map moves.
+6. **All About Me's shadows** must be the same for the eye and for the harm. Moons and Blocks as simple shapes, no soft edges.
+7. **House Rules forbids whole Classes for up to 12 seconds.** Funny or annoying? A player with one weapon must always have a sign to move.
+8. **All Hands on 8 GB:** not measured.
+9. **The way to the ending is longer by six fights and The Quarters.** I like it for a World played for weeks. A World setting "Short Way" could let The Keeper wake after The Two, as before.
+10. **Two of my bosses use a street that runs past** (Going Down, Once Around). They must not feel like one. If they do, Once Around becomes a real ring you ride through.
 

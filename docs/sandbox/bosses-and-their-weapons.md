@@ -1,5 +1,7 @@
 # Bosses for a World that can be dug, and all their weapons
 
+**Fourteen more bosses, ten mini bosses and twelve World Events** are in [more bosses and events](more-bosses-and-events.md), with the order of everything.
+
 Written 2026-12-23 by the Game Designer for ticket #30 (map #17). Paper only: nothing here is built or played, except the Bell as it is today. Names are working names. Sizes and costs are guesses.
 
 It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, story and attacks. This sheet says what **changes** now that players dig, build and bring gear. Health and damage are in [the weapons sheet](weapons-and-rarity.md), section 5. Places follow [the World](world.md).
