@@ -1,6 +1,6 @@
 # How Blocks look
 
-Ticket [#22](https://github.com/edisonmalasan/project-lantern/issues/22), map #17. **Decided by the Art Director, 2026-12-23.** Still pictures only; nothing here is in the game. **The chosen look: [way-a-final.png](look/way-a-final.png)**, passed at `ee4735b`. The Rarity frames passed too: [rarities.png](look/rarities.png). Still open: two changes in [warnings.png](look/warnings.png).
+Ticket [#22](https://github.com/edisonmalasan/project-lantern/issues/22), map #17. **Decided by the Art Director, 2026-12-23.** Still pictures only; nothing here is in the game. **The chosen look: [way-a-final.png](look/way-a-final.png)**, passed at `ee4735b`. The Rarity frames passed too: [rarities.png](look/rarities.png). So did the [warnings on every ground](look/warnings.png), at `48da242`.
 
 ## The one idea all three ways share
 
@@ -32,7 +32,7 @@ Judged on 2026-12-23 from the pictures at `affedb0`: [A](look/way-a.png), [B](lo
 
 1. **Neighbours of one kind are one body.** No line between two Blocks of the same kind, ever.
 2. **Tops tell the exact truth:** at most 0.05 of a Block from what is solid. Sides, ceilings and corners: at most 0.12.
-3. **Only tops you can stand on get the pale line, unbroken.** Ceilings and sides get short glints. A full line there traces the grid.
+3. **Only tops you can stand on get the pale line:** unbroken on Firm ground, broken on loose. Ceilings and sides get short glints. A full line there traces the grid.
 4. **Firm is cornered, loose is round.** Firm: straight edges, sharp chips, corners cut short. Loose: corners of 0.28 or rounder, and crumbs hanging from it. This must also be readable in grey, because the thread depends on it.
 5. **Single steps in natural ground are cut into slopes** by the World maker, and what looks sloped is solid as a slope.
 6. **Two kinds meet at a dark crack,** and the harder one lies over the softer.
@@ -81,22 +81,22 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 5. Glints of ore and falling dust stop inside a warned area.
 6. A new kind of ground passes only when all four dangers are clear on it under the brightest lamp, in grey and in red-green colour blindness.
 
-**Tested on 2026-12-23** at `ac51b0f`, on five kinds of ground, lit and unlit, in colour, in grey and in simulated red-green colour blindness (two kinds). Only the strongest moment of each warning was painted.
+**Tested on 2026-12-23** at `ac51b0f` and again at `48da242`, on five kinds of ground, lit and unlit, in colour, in grey and in simulated red-green colour blindness (two kinds). Only the strongest moment of each warning was painted.
 
 | Danger | Verdict |
 |---|---|
 | Slam | Clear everywhere, by its teeth and its edge lines |
 | Toll | Clear everywhere |
 | Snare, the mark | Clear everywhere |
-| Sweep | You see the danger by its edges and hands. **To change:** in the dark its field hides the ground inside it |
-| Snare, the cage | The danger is clear. **To change:** in the dark its brown field hides the friend you must free |
+| Sweep | Clear everywhere, by its edges and hands. Changed: its field ends at 0.20 instead of 0.30, and the pale line of the tops is drawn over it, at full strength, lit or not |
+| Snare, the cage | Clear everywhere. Changed: its brown field is at one third, and the held player gets a pale outline: `#cfe6ea`, 2.2 px at 60 px for a Block, at half strength |
 
 So two more rules:
 
 7. **The field of a danger never hides where you can stand.** The pale line of the tops is drawn over the field.
 8. **A danger never hides the player inside it.** Head, body and lamp stay readable, also unlit.
 
-**What the game cannot do yet** (for whoever builds dangers among Blocks): teeth and waves are placed at one height, a Toll is drawn only above the floor, and the Slam's column ends at one floor height.
+**What the game cannot do yet** (for whoever builds dangers among Blocks): teeth and waves are placed at one height, a Toll is drawn only above the floor, and the Slam's column ends at one floor height. The changes to the Sweep and the cage are only in the picture so far. The outline round the held player does not exist in the game and is new work.
 
 ## What a new kind of ground really costs
 
