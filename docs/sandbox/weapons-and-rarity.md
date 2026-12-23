@@ -147,7 +147,7 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** friends' shots find the address too.
 - **Show a friend because** you walk away, throw over your shoulder, and hit.
 
-**16. Waiting Fireworks** · Chiming · stage 4 · the lantern festival event
+**16. Waiting Fireworks** · Chiming · stage 4 · the Parade
 - **See and feel:** a fat paper tube on your shoulder. White, green and blue fireworks, with a thud in your chest.
 - **Trick:** shells stop in the air and **wait**. Attack without aiming and all of them go off together.
 - **Thread or friend:** the burst throws you and your friends high without hurting you.
