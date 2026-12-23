@@ -178,3 +178,26 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Thimble Knights:** three thimbles on legs who stand in front of you, side by side, and let nothing small through.
 - **Friends will say:** "Lane four! No, my four!"
 
+### Stop Press · stage 6 · main · 5,900 health · step 7 · cost: middle
+
+- **What you see:** the printing house of the city's newspaper. The room is empty and rather low. Then you notice that the ceiling has a front page on it, in mirror writing, and that it is coming down.
+- **Its one idea: the whole ceiling comes down, and it stops on the highest thing in the room.** What stands highest carries it, and you decide what that is.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Edition:** the ceiling, wall to wall, about every 15 seconds | Bells, 3 seconds, and a line on the wall shows how far | Be in a hole at least 2 deep, or beside a pillar that holds it |
+| **Ink Roller:** a heavy roller runs along under the plate | It squeaks, and paints its track first | Jump. It presses Blocks flat, and it flows into holes as ink, slow and sticky |
+| **Extra! Extra!:** sheets shoot out of the slot, each with a headline about you | A stack rises in the slot | Duck, or ride one |
+
+- **Building:** a Block under the plate breaks when the plate rests on it for 3 seconds; Hard Blocks last three times. **Digging:** the floor is type: small lead letters, quick to dig. They fill in again after each Edition, so no hole is for ever.
+- **How you win: tilt it.** Pile up only one side, and the plate comes down crooked. The roller runs down to the low end and jams there, and the works behind it lie open for 8 seconds. The steeper, the longer.
+- **Thread:** hooks at both upper edges of the plate. A pull while it is tilted holds it there for 2 seconds more. **With friends,** one on each side.
+- **The headlines** are made from what you really did: "LOCAL LANTERN FALLS OFF OWN LADDER".
+- **Works part:** a stamp of type metal. **A first win opens:** the **hand press** for your Base: it prints any picture you took and any headline as a poster, and presses a Shaped Block out of 1 Block, a hundred at a time.
+- **Weapons:**
+  - Steel, **Full Stop:** a black ball on a long handle. At the end of three blows comes the Full Stop: everything small in reach simply stops for a second.
+  - Shot, **Bad News:** folds newspapers and throws them. They unfold in the air and wrap themselves round a head.
+  - Spark, **Capital Letters:** type a letter, and it falls from above, as large as a door. Each letter falls differently: O rolls, I stabs, T lands and stays.
+  - Flock, **Paper Boy:** a small folded boy runs from Mob to Mob and shouts. Whoever has heard the news takes more from everybody.
+- **Friends will say:** "Higher! No, only on MY side!"
+
