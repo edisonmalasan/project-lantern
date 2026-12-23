@@ -36,7 +36,7 @@
     o = o || {};
     const grown = o.attack ? o.grown ?? 1 : 0, hue = ATTACK[o.attack];
     const cold = o.broken || o.defeated;
-    let light = cold ? '#7c8a87' : '#b08a4e', base = cold ? '#34403f' : '#523c22', dark = cold ? '#0f171d' : '#15110f';
+    let light = cold ? '#a88c55' : '#c09a5a', base = cold ? '#564527' : '#66492a', dark = cold ? '#1d1812' : '#1d1610';
     if (o.defeated) { light = '#4b5559'; base = '#2c3438'; dark = '#12171b'; }
     if (hue) { light = mix(light, hue, 0.24 * grown); base = mix(base, hue, 0.16 * grown); }
     const [metal, metalDef] = linear([[0, light], [0.025, base], [0.12, dark], [0.28, base], [0.38, light], [0.47, base], [0.74, dark], [0.95, dark], [1, base]], 0, 0, 1, 0.08);
@@ -146,7 +146,7 @@
   function warnSweep(l, r, way, share, time) {
     let hands = '';
     const step = 260, slide = ((time || 0) * 420) % step;
-    for (let q = l - step; q < r + step; q += step) { const x = q + (way > 0 ? slide : -slide); if (x > l + 40 && x < r - 40) hands += p(`M${n(x - way * 46)} -178L${n(x + way * 16)} -174C${n(x + way * 22)} -190 ${n(x + way * 42)} -188 ${n(x + way * 46)} -174L${n(x + way * 80)} -170L${n(x + way * 46)} -166C${n(x + way * 42)} -152 ${n(x + way * 22)} -150 ${n(x + way * 16)} -166L${n(x - way * 46)} -162Z`, C.sweep, `opacity="${n(0.25 + 0.65 * share)}"`); }
+    for (let q = l - step; q < r + step; q += step) { const x = q + (way > 0 ? slide : -slide); if (x > l + 40 && x < r - 40) hands += p(`M${n(x - way * 46)} -178L${n(x + way * 16)} -174C${n(x + way * 22)} -190 ${n(x + way * 42)} -188 ${n(x + way * 46)} -174L${n(x + way * 80)} -170L${n(x + way * 46)} -166C${n(x + way * 42)} -152 ${n(x + way * 22)} -150 ${n(x + way * 16)} -166L${n(x - way * 46)} -162Z`, C.sweep, `opacity="${n(0.25 + 0.65 * share)}" stroke="#ffe1f3" stroke-width="4" stroke-linejoin="round"`); }
     return `<rect x="${l}" y="-330" width="${r - l}" height="320" fill="${C.sweep}" opacity="${n(0.1 + 0.16 * share)}"/>` + line(`M${l} -330H${r}M${l} -10H${r}`, C.ink, 11, 'opacity=".6"') + line(`M${l} -330H${r}M${l} -10H${r}`, '#ffe1f3', 3) + line(`M${l} -322H${r}M${l} -18H${r}`, C.sweep, 6, `stroke-dasharray="34 18" opacity="${n(0.4 + 0.6 * share)}"`) + hands;
   }
 
@@ -182,7 +182,7 @@
       for (let i = 0; i <= 28; i++) { const t = i / 28, u = 1 - t, off = Math.sin(t * far / 26 + way + (o.time || 0) * 5) * wide * Math.sin(Math.PI * t) ** 0.5; q += `${i ? 'L' : 'M'}${n(u * u * x1 + 2 * u * t * mx + t * t * x2 + nx * off)} ${n(u * u * y1 + 2 * u * t * my + t * t * y2 + ny * off)}`; }
       return line(q, core, 0.9, 'opacity=".75"');
     };
-    return line(d, colour, 22, 'opacity=".12"') + line(d, colour, o.light ? 12 : 7, 'opacity=".4"') + line(d, core, o.light ? 4.4 : 2.4) + strand(0, 4.6) + strand(Math.PI, 4.6) + beads;
+    return line(d, colour, 46, 'opacity=".1"') + line(d, colour, 26, 'opacity=".2"') + line(d, colour, o.light ? 15 : 12, 'opacity=".75"') + line(d, core, o.light ? 6.4 : 5.4) + strand(0, 8) + strand(Math.PI, 8) + beads;
   }
 
   // A blade swing: 160 long and 100 wide, like the box that hits. `turn` is 0 for forward, -90 up, 90 down.
