@@ -22,7 +22,7 @@
   // Light: cut beads. Every third is larger, because three are one heal.
   function bead(r, lit, third) {
     const cut = q => `M0 ${n(-q)}L${n(q)} 0L0 ${n(q)}L${n(-q)} 0Z`, k = r - 1;
-    if (!lit) return p(cut(k), C.abyss, `stroke="${C.ink}" stroke-width="2" stroke-linejoin="round" paint-order="stroke"`) + p(cut(k * 0.78), C.abyss, `stroke="${C.steel}" stroke-width="${third ? 1.7 : 1.3}" stroke-linejoin="round"`);
+    if (!lit) return p(cut(k), C.abyss, `stroke="${C.ink}" stroke-width="2" stroke-linejoin="round" paint-order="stroke"`) + p(cut(k * 0.78), C.abyss, `stroke="${C.edge}" stroke-width="${third ? 1.7 : 1.3}" stroke-linejoin="round"`);
     return p(cut(k), C.ink, `stroke="${C.ink}" stroke-width="2" stroke-linejoin="round"`) + p(cut(k * 0.86), C.gold) + p(`M0 ${n(-k * 0.86)}L${n(k * 0.86)} 0L0 0Z`, '#fff3cf') + p(`M0 ${n(k * 0.86)}L${n(-k * 0.86)} 0L0 0Z`, C.ink, 'opacity=".22"') + (third ? p(cut(k * 0.4), C.white) : '');
   }
 
