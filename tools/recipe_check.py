@@ -251,7 +251,7 @@ def named_in_sheets(sheets):
     part = events.partition("## 1. World Events")[2].partition("\n## ")[0]
     names = re.findall(r"^\| \d[^|]*\| \*\*([^*]+)\*\*", line, re.MULTILINE)
     names += re.findall(r"^### (The Night [^·\n]+)", part, re.MULTILINE)
-    names += re.findall(r"^\| \*\*([^*]+)\*\*[^|]*\|", part.partition("### The other five")[2], re.MULTILINE)
+    names += re.findall(r"^\| \*\*([^*]+)\*\*[^|]*\|", part.partition("### The other five")[2].partition("\n### ")[0], re.MULTILINE)
     names += re.findall(r"^\*\*The big one[^:*]*: ([^*]+)\*\*", part, re.MULTILINE)
     return names, (bosses + events).lower()
 
