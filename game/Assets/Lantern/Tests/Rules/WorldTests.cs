@@ -119,6 +119,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnotherShapeOrWallLeavesTheRestAlone([Values] Sickness sickness, [Values] bool off, [Values] bool placed)
+        {
+            Block Make(BlockShape shape, WallKind wall) =>
+                (placed ? new Block(BlockKind.None, wall: wall).Placed(BlockKind.Silt, shape) : new Block(BlockKind.Silt, shape, wall))
+                .Turned(sickness).Switched(off);
+            Block block = Make(BlockShape.RisesLeft, WallKind.Stone);
+
+            Assert.AreEqual(Make(BlockShape.Half, WallKind.Stone), block.Shaped(BlockShape.Half));
+            Assert.AreEqual(Make(BlockShape.RisesLeft, WallKind.None), block.Walled(WallKind.None));
+        }
+
+        [Test]
+        public void AirGetsAWallButNoShape()
+        {
+            Assert.AreEqual(new Block(BlockKind.None, wall: WallKind.Stone), default(Block).Walled(WallKind.Stone));
+            Assert.AreEqual(default(Block), default(Block).Shaped(BlockShape.Half));
+        }
+
+        [Test]
         public void ADugOutOrNewBlockKeepsNoMarkOfTheOldOne()
         {
             Block old = default(Block).Placed(BlockKind.Stone).Turned(Sickness.Hurry).Switched(true);

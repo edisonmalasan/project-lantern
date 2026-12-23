@@ -112,6 +112,12 @@ namespace Lantern.Rules
         /// <summary>The same Block switched off or on by a machine.</summary>
         public Block Switched(bool off) => new Block(Kind, Shape, Wall, off ? Marks | OffBit : Marks & ~OffBit);
 
+        /// <summary>The same Block in another shape. Air has none.</summary>
+        public Block Shaped(BlockShape shape) => new Block(Kind, shape, Wall, Marks);
+
+        /// <summary>The same Block or air with another wall behind it, or with none.</summary>
+        public Block Walled(WallKind wall) => new Block(Kind, Shape, wall, Marks);
+
         public bool Equals(Block other) => Kind == other.Kind && Wall == other.Wall && Shape == other.Shape && Marks == other.Marks;
         public override bool Equals(object other) => other is Block block && Equals(block);
         public override int GetHashCode() => HashCode.Combine(Kind, Wall, Shape, Marks);
