@@ -225,3 +225,32 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 
 **Online:** the Host owns the cords. Whoever walks into a mouth is moved by their own PC, after the Host has said where it leads, so a step through costs one round trip; the ringing hides it. Try this before anything else in this boss.
 
+### Late Bloomer · stage 7 · main · 8,600 health · step 7 · cost: large
+
+**Three jobs:** the boss of the Wild Glasshouse, the end of fast spreading, and the key to the Star Machine.
+
+- **What you see:** a bud as large as a house, green and shut, asleep between broken panes since the hour stopped. When it opens, it is beautiful, and it wants to be **everywhere**.
+- **Its one idea: it grows towards the brightest light, and you carry the light.** Its shoots are not thrown at you. They grow, Block by Block, through floors and walls, always to the brightest lamp in the hall. What they have grown through stays as wood.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Shoot:** a shoot grows to the brightest light, through every Block, and swells there into thorns | The tip leans over and rustles | Lead it away: put a lamp where you want it to go, and leave |
+| **Pollen:** gold-grey dust falls and makes you sleepy: slow for 4 seconds | The bud shakes itself, 1 s | Under a roof. Or in the smoke of a lamp that has gone out |
+| **Roots:** three roots under the floor drink. While one drinks, the bloom heals slowly | The floor swells and gurgles | Dig down and cut it. It grows again after 30 seconds |
+
+- **How you win:** a flower opens only at the end of a shoot that has reached a light. So give it one, high up and far from where you are, climb the wood it has grown there, and hit the open flower. **By the end the empty hall is a tree, and each group has grown a different one.**
+- **Building:** a lamp is your steering wheel. Lamps come back to the bag. **Thread:** hang from its shoots; a pull on a tip bends its way by 3 Blocks.
+- **With friends:** each carries a lamp, and the one who is brightest is It. Put yours away, and it turns to somebody else. ("My lamp's off. Good luck.")
+- **How it is woken:** once all three Works are beaten, a bud stands in the Glasshouse, and a new one every day. Hang three lit lamps around it.
+- **A first win opens:**
+  - **Fast spreading ends.** Its pollen carried the Hush, the Crumble and the Hurry through the World. From now on they creep half as fast, for good.
+  - The **ring key**, which had grown into its heart: the door of the Star Machine.
+  - **The Locked Library's night shift:** the deep shelves open, with new Mobs and the things of stage 7.
+  - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still.
+- **Weapons:**
+  - Steel, **Pruning Hour:** shears as long as you are. What you cut falls off and lies there as a weapon for once: a Mob's own claw, wheel, or umbrella.
+  - Shot, **Seed Catalogue:** every shot plants a seed in what it hits. It grows for 5 seconds. Hit it again early for a little, or wait for a lot.
+  - Spark, **Follow the Light:** throw your Light, and a shoot grows after it through everything, along the way you drew.
+  - Flock, **Window Box:** a box of flowers that turns to whoever you point at. Water it, and it gets one more flower, up to five.
+- **Friends will say:** "Who left their lamp on?"
+
