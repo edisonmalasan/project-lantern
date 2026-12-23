@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using FishNet.Managing;
 using FishNet.Object;
 using FishNet.Utility.Performance;
 using UnityEngine;
+using UnityEngine.LowLevel;
+using UnityEngine.PlayerLoop;
 using UnityEngine.SceneManagement;
 
 namespace Lantern.Tests
@@ -11,6 +14,8 @@ namespace Lantern.Tests
     /// <summary>
     /// The Guest's own physics space: a scene of its own, holding everything FishNet makes for the Guest and the
     /// Guest's copy of the scenery. The Host stays in the space Unity runs by itself. Used through HostGuestRig.
+    /// Unity neither steps such a space nor moves its bodies smoothly between steps, so both are done here. A test
+    /// of the Guest's smooth movement therefore tests the game with this stand-in; the Host has Unity's own.
     /// </summary>
     [DefaultExecutionOrder(-32000)]
     public sealed class GuestSpace : MonoBehaviour
@@ -19,6 +24,7 @@ namespace Lantern.Tests
         private static int made;
 
         private readonly List<(GameObject original, GameObject copy)> copies = new();
+        private readonly List<Glide> glides = new();
         // Nothing under it wakes up.
         private Transform asleep;
 
@@ -28,7 +34,7 @@ namespace Lantern.Tests
             var holder = new GameObject("Guest's physics");
             SceneManager.MoveGameObjectToScene(holder, scene);
             var space = holder.AddComponent<GuestSpace>();
-            holder.AddComponent<Clock>();
+            holder.AddComponent<Clock>().Space = space;
             space.asleep = new GameObject("Asleep").transform;
             space.asleep.gameObject.SetActive(false);
             space.asleep.SetParent(holder.transform);
@@ -40,7 +46,7 @@ namespace Lantern.Tests
         {
             // It takes the pool it finds on itself as it wakes up.
             NetworkManager network = Instantiate(prefab, asleep);
-            network.gameObject.AddComponent<Pool>().Space = gameObject.scene;
+            network.gameObject.AddComponent<Pool>().Space = this;
             network.transform.SetParent(null);
             return network;
         }
@@ -67,9 +73,56 @@ namespace Lantern.Tests
                 yield return SceneManager.UnloadSceneAsync(gameObject.scene);
         }
 
+        private void OnEnable() => ChangeFrame(systems =>
+        {
+            // Where Unity does it for the common space: after the physics steps, before every Update.
+            int place = systems.FindIndex(system => system.type == typeof(PreUpdate.Physics2DUpdate));
+            systems.Insert(place + 1, new PlayerLoopSystem { type = typeof(GuestSpace), updateDelegate = ShowGlides });
+        });
+
+        private void OnDisable() => ChangeFrame(systems => systems.RemoveAll(system => system.updateDelegate == ShowGlides));
+
+        /// <summary>Changes what Unity does in each frame just before the Updates.</summary>
+        private static void ChangeFrame(Action<List<PlayerLoopSystem>> change)
+        {
+            PlayerLoopSystem frame = PlayerLoop.GetCurrentPlayerLoop();
+            int part = Array.FindIndex(frame.subSystemList, system => system.type == typeof(PreUpdate));
+            var systems = new List<PlayerLoopSystem>(frame.subSystemList[part].subSystemList);
+            change(systems);
+            frame.subSystemList[part].subSystemList = systems.ToArray();
+            PlayerLoop.SetPlayerLoop(frame);
+        }
+
+        private void ShowGlides()
+        {
+            glides.RemoveAll(glide => glide.IsGone);
+            foreach (Glide glide in glides)
+                glide.Show();
+        }
+
+        private void Add(NetworkObject made)
+        {
+            if (made.TryGetComponent(out Rigidbody2D body) && !glides.Exists(glide => glide.IsOf(body)))
+                glides.Add(new Glide(body));
+        }
+
+        private void Step()
+        {
+            glides.RemoveAll(glide => glide.IsGone);
+            foreach (Glide glide in glides)
+                glide.BeforeStep();
+            gameObject.scene.GetPhysicsScene2D().Simulate(Time.fixedDeltaTime);
+            foreach (Glide glide in glides)
+                glide.AfterStep();
+        }
+
         // Before anything asks physics in this step.
         private void FixedUpdate()
         {
+            glides.RemoveAll(glide => glide.IsGone);
+            foreach (Glide glide in glides)
+                glide.PutBack();
+
             for (int i = copies.Count - 1; i >= 0; i--)
             {
                 (GameObject original, GameObject copy) = copies[i];
@@ -87,12 +140,66 @@ namespace Lantern.Tests
         [DefaultExecutionOrder(32000)]
         private sealed class Clock : MonoBehaviour
         {
-            private void FixedUpdate() => gameObject.scene.GetPhysicsScene2D().Simulate(Time.fixedDeltaTime);
+            public GuestSpace Space { get; set; }
+
+            private void FixedUpdate() => Space.Step();
+        }
+
+        /// <summary>
+        /// Shows a body on its way from where the last step found it to where that step put it, if it asks for that
+        /// with its interpolation setting. Only the picture glides: the body is back in its real place for each step.
+        /// </summary>
+        private sealed class Glide
+        {
+            private readonly Rigidbody2D body;
+            private Vector2 from, to;
+            // Where this left the picture. Found anywhere else, somebody moved it, and it stays there.
+            private Vector3 shown;
+            private bool gliding;
+
+            public Glide(Rigidbody2D body) => this.body = body;
+
+            public bool IsGone => body == null;
+
+            public bool IsOf(Rigidbody2D other) => body == other;
+
+            public void BeforeStep() => from = body.position;
+
+            public void AfterStep()
+            {
+                to = body.position;
+                shown = body.transform.position;
+                gliding = body.interpolation == RigidbodyInterpolation2D.Interpolate && body.gameObject.activeInHierarchy;
+            }
+
+            public void Show()
+            {
+                if (IsUntouched())
+                    MovePicture(Vector2.Lerp(from, to, (Time.time - Time.fixedTime) / Time.fixedDeltaTime));
+            }
+
+            public void PutBack()
+            {
+                if (!IsUntouched())
+                    return;
+                // Physics2D.SyncTransforms, called while the picture was on its way, took the body along.
+                if (body.position == (Vector2)shown)
+                    body.position = to;
+                MovePicture(body.position);
+            }
+
+            private bool IsUntouched() => gliding = gliding && body.transform.position == shown;
+
+            private void MovePicture(Vector2 there)
+            {
+                body.transform.position = new Vector3(there.x, there.y, shown.z);
+                shown = body.transform.position;
+            }
         }
 
         private sealed class Pool : DefaultObjectPool
         {
-            public Scene Space { get; set; }
+            public GuestSpace Space { get; set; }
 
             public override NetworkObject RetrieveObject(int prefabId, ushort collectionId, ObjectPoolRetrieveOption options,
                 Transform parent = null, Vector3? nullablePosition = null, Quaternion? nullableRotation = null,
@@ -100,8 +207,11 @@ namespace Lantern.Tests
             {
                 NetworkObject made = base.RetrieveObject(prefabId, collectionId, options, parent, nullablePosition,
                     nullableRotation, nullableScale, asServer);
-                if (made != null && made.transform.parent == null)
-                    SceneManager.MoveGameObjectToScene(made.gameObject, Space);
+                if (made == null)
+                    return null;
+                if (made.transform.parent == null)
+                    SceneManager.MoveGameObjectToScene(made.gameObject, Space.gameObject.scene);
+                Space.Add(made);
                 return made;
             }
         }

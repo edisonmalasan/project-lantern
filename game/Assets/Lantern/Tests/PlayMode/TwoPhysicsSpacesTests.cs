@@ -87,6 +87,27 @@ namespace Lantern.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator BuildingBetweenStepsHoldsNobodyBack()
+        {
+            yield return Connect();
+            Time.captureDeltaTime = Time.fixedDeltaTime / 4f;
+            hostInput.Move = guestInput.Move = 1f;
+            yield return new WaitForSeconds(0.5f);
+
+            float hostStart = host.transform.position.x, guestStart = guest.transform.position.x;
+            for (int i = 0; i < 40; i++)
+            {
+                // As every test does that builds something.
+                Physics2D.SyncTransforms();
+                yield return null;
+            }
+
+            float hostRan = host.transform.position.x - hostStart, guestRan = guest.transform.position.x - guestStart;
+            Assert.Greater(hostRan, 1f, "The Host runs.");
+            Assert.AreEqual(hostRan, guestRan, 0.05f, "The Guest runs as far.");
+        }
+
         private void BuildWall(bool onTheHost, Vector2 middle, Vector2 size)
         {
             wall = new GameObject("Wall") { layer = LayerMask.NameToLayer("Ground") };
