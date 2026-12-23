@@ -129,7 +129,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of the pick's own ha
 | Gains from "dig faster" | all | all |
 | Used as a weapon | half of the stage's damage, pushes | a quarter, 5 times a second, holds small Mobs off |
 
-**How speeds add up:** `speed × (100 + sum) ÷ 100`. The sum is Tuning *Snappy* 10, Miner's potion 25, Cellar stew 10, *Second Wrist* 15, Miner's set 15, so 75 at best. **Then cut to 8.5 Blocks a second,** because running is 9 and digging must never overtake it.
+**How speeds add up:** `speed × (100 + sum) ÷ 100`. The sum is Tuning *Snappy* 10, Miner's potion 25, Cellar stew 10, *Second Wrist* 15, Cellar set 15, so 75 at best. **Then cut to 8.5 Blocks a second,** because running is 9 and digging must never overtake it.
 
 **Tests:** Vane pick, sum 75, loose: 6 × 1.75 = 10.5, cut to 8.5. The same in clock silver: 4 × 1.75 × ⅔ = 4.67. Brass pick at dark granite: a *clack*, a spark, no damage to the Block, and the words "needs power 3".
 
@@ -209,7 +209,7 @@ Until now each stage had a set for one Class. From now on **a stage has one coat
 
 ### What the new pieces are made of
 
-Coats and boots stay as they are, with 10 of the stage's metal each. **Every new cage: 10 of the stage's metal and the material below.** All step 5, 6, 7 or 8, together with the step's other gear.
+Coats and boots stay as they are, with 10 of the stage's metal each. **Every new cage: 10 of the stage's metal and the material below.**
 
 | Stage | Steel | Shot | Spark | Flock | Step |
 |---|---|---|---|---|---|
@@ -247,7 +247,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 |---|---|---|---|---|---|
 | **Cellar set** (digging) | dig 5% faster | Your circle of light is half as wide again, ore within 8 Blocks glints | **Lamp Up:** for 10 s you see the ground within 15 Blocks as if it were glass | from stage 2: 8 metal and 10 felt; 10 snipper iron; 10 lead pipes | 5 |
 | **Pier set** (fishing) | +5 fishing number | Two lines at once | **Quiet Now:** the next bite comes at once | 8 metal and 10 thread wax; 20 siltweed; 10 riveted plates | 5 |
-| **Scaffold set** (building) | place 10% faster | Reach +2, and in build mode you do not walk off an edge | **Bring Ladders:** a stair of platforms unfolds in front of you, 8 long, from your bag | 8 metal and 20 timber; 10 rope shot; 10 house nails | 5 |
+| **Scaffold set** (building) | place 10% faster | Reach +2, and in build mode you do not walk off an edge | **Bring Ladders:** a stair of platforms unfolds in front of you, 8 long, from your bag | 8 metal and 20 timber; 10 Rope shots; 10 buttons | 5 |
 | **Garden set** (growing, animals) | plants near you grow a tenth faster | A ripe plant you touch is cut and planted again | **Sunny Side:** the row in front of you ripens without Light, once a day | 8 metal and 10 rootfruit; 10 seeds; 4 living wood | 7 |
 
 "8 metal" is the metal of the stage in which you make it.
@@ -257,4 +257,144 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 **A choice, off at first:** *"Dash by tapping twice"*. Two presses of the same direction within 0.25 s dash that way; up and down only in the air. It is the same dash with the same rest. The dash key goes on working, and still dashes where you point.
 
 **Test:** with the choice off, two taps in 0.1 s never dash.
+
+## 4. Accessories, riding, carts
+
+### Slots: three to seven
+
+| Slot | Opens with | Step |
+|---|---|---|
+| 1 to 3 | from the start | 3 |
+| 4 | Neverback | 3 |
+| 5 | Long Patience | 6 |
+| 6 | **Late Bloomer** | 7 |
+| 7 | **The Keeper** | 8 |
+
+- **In a Hard World** the 6th opens already with the first of the three Works, **in Very Hard** the 7th with House Rules. So harder play is rewarded earlier, and nobody is shut out.
+- **At most two of one kind** stays. Kinds: moving, thread, light, safety, finding, and new **trade** (for a Class or a kind of work).
+- A joined Accessory counts once, as the kind of its first part.
+
+### Joining in several steps
+
+**The rule "only once" ends.** The Clock Bench joins two simple Accessories, as before. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
+
+- A joined thing does **all** that its parts did. The same number from two parts counts once, the larger.
+- Each join costs 4 bars of the furthest stage among its parts, and 10 Mobs' worth of coins for each part.
+- Undo water takes the last join apart, and everything comes back.
+- For the Programmer: a thing with a list of parts. No joined thing has code of its own, except the last of each tree.
+
+**The tree of moving: Anywhere Shoes**
+
+| Step | Name | From | New in it |
+|---|---|---|---|
+| 1 | **Street Shoes** | *Running Start* + *Porter's Grips* | Run at 12 also on ice |
+| 1 | **Rain Shoes** | *Duckboards* (you walk on water and wax for 4 s, then you sink slowly) + *Oven Soles* (hot Blocks do nothing, and molten brass burns only after 2 s) | – |
+| 2 | **All-Weather Shoes** | Street Shoes + Rain Shoes | Running, you never sink in |
+| 3 | **Anywhere Shoes** | All-Weather Shoes + *Second Step* | Your paper steps last 6 s, and your running speed counts on them |
+
+**The tree of staying alive: Good House.** Until now nothing made anybody immune to all seven effects, for good reason. Now it is the end of a long search.
+
+| Step | Name | From | New in it |
+|---|---|---|---|
+| 0 | seven small things, each against one effect | *Oven Mitts* (Burning), *Rain Hat* (Wet), *Winter Coat* (Cold), *Butter Dish* (Stuck), *Chalk Bag* (Slipping), *Good Match* (Faint), *Door Hook* (Open) | That effect does nothing to you |
+| 1 | **Rainy Day** | Rain Hat + Winter Coat | – |
+| 1 | **Kitchen Drawer** | Oven Mitts + Butter Dish | – |
+| 1 | **Front Door** | Good Match + Door Hook + Chalk Bag | – |
+| 2 | **Weather House** | Rainy Day + Kitchen Drawer + Front Door | All seven. **From a boss, half as long instead of nothing** |
+| 3 | **Good House** | Weather House + *Soft Collar* | A heavy hit pushes you half as far, and after it you give friends within 4 Blocks your protection for 3 s |
+
+**The tree of knowing: The Good Watch.** Its parts are pocket instruments, which take no slot. Up to three can be shown; a joined one counts as one. So whoever builds the tree sees everything.
+
+| Trio | Instruments | Joined |
+|---|---|---|
+| When | *Hour hand* (time), *Moon Glass* (the dial's face), *Small Vane* (wind, weather) | **Almanac** |
+| Where | *Plumb line* (depth), *Compass Pin* (left and right of the start), *Ribbon gauge* (speed) | **Street Plan** |
+| Who | *Tally* (this Mob, beaten), *Head Count* (Mobs near), *Peep Glass* (a rare Mob or golden animal near) | **Guest List** |
+| What | *Float Bell* (fishing number), *Damage Dial* (damage a second), *Ore Whistle* (the best ore within a screen) | **Toolbox Lid** |
+
+| Step | Name | From | New in it |
+|---|---|---|---|
+| 1 | the four above | each its three | – |
+| 2 | **The Good Watch** | all four + *Latchkey* | Press it: home to your bed. No slot, and you can press it from the bag |
+| 3 | **The Everywhere Watch** | dip The Good Watch in undo water after The Keeper | A dial to choose from: your bed, the start, both shores of the Wave's Foot, the edge of the Low Fires, the last place where you fell |
+
+You reach only what you have been to, never while a boss is awake or something has just hit you, and it takes 3 s. That is a fourth way to travel, on purpose at the very end.
+
+### New simple Accessories
+
+Those that the trees need, and one for every job that nobody did yet.
+
+| Accessory | Kind | What it does | From | Step |
+|---|---|---|---|---|
+| *Duckboards* | moving | above | Silt Rises trunks, 1 in 25 | 5 |
+| *Oven Soles* | moving | above | Furnace Cook, 1 in 25 | 8 |
+| *Oven Mitts, Rain Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50. *Winter Coat*: The Grand Wardrobe, or Frost Porter 1 in 100 | 6, 7 |
+| *Class Pins*, four | trade | 8% more damage with your Class, and its Tether move is ready a third sooner | Long Patience: each player chooses one. The others by undo water | 6 |
+| *Full Row* | trade | All four Pins joined: 8% for whatever you hold | Joining Bench | 8 |
+| *Second Wrist* | trade | Dig and place 15% faster | Locked chests of the Deep Halls | 5 |
+| *Night Light* | light | Drinks a Light potion by itself when you want a Big Spark and have too little | 1 Light potion of each kind, 4 singing nickel | 6 |
+| *Third Step* | moving | A second paper step in the same jump, 1.5 high | Late Bloomer's hall, in the crown | 7 |
+| **Paper Stairs** | moving | *Second Step* + *Third Step* joined: 2.5, then 1.5 | Joining Bench | 7 |
+| *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Moth Loft, 1 in 40 | 7 |
+| *Bent Farthing, Soot Feather* | finding | section 1 | – | 5 |
+| *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's Quests | 5 |
+| *Gentle hands, Master Thimble* | | in the [machines sheet](machines-and-building.md) | – | 5, 7 |
+
+### Wings
+
+[Decision 26](../decisions.md) stands: **no wings that lift you for ever.** But lift for a moment is a kind of its own, so it comes, and the thread pays for it.
+
+| Wings | Climb, at most | Then | From | Step |
+|---|---|---|---|---|
+| **Kite Wings** | 4 Blocks | like the Glider: sink 3 a second, forward 11 | Glider + 10 storm cloth + 10 tight springs | 7 |
+| **Works Wings** | 7 | the same, forward 12 | 10 clock silver, 4 of each Works part | 8 |
+| **Moth Wings** | 7, and you may stop in the middle and go on | the same | Shall We?, 1 in 10, certain at the 20th | 8 |
+| **Quarter Wings** | 10 | the same, forward 13 | 10 quarters of any kind, 8 dawn metal | 8 |
+
+- **Press:** hold jump in the air. First the climb, 8 Blocks a second, then the glide.
+- **They fill only on ground (after 1 second) or on a thread (at once).** So with wings a thread is worth more than before.
+- **Kind:** moving. Never with Glider or Folding Wings, which use the same press.
+- **Not in reach of a sum:** Paper Stairs and wings may be worn together. The highest anybody gets from standing ground is 3.5 (jump) + 2.5 + 1.5 + 10 = 17.5 Blocks. **No place may count on 17 Blocks being out of reach once step 8 is there.**
+- Endless flying exists: "Fly" in Free Build.
+
+### Something to ride
+
+One slot, key V. Blade yes, healing on foot, folded away when a boss wakes (except where a boss is made for it: Once Around). **Dismount with the thread, and you keep the speed.** One for every job first:
+
+| To ride | Job | What it does | From | Step |
+|---|---|---|---|---|
+| **Folding Wheel** | first, ground | as it is | Stilt Wheel | 5 |
+| **Bath on Feet** | bottom of water | as it is | as it is | 5 |
+| **Tin Hare** | jumping | Three jumps one after the other, each higher: 4, 6, 9 Blocks. Miss the beat, and begin again | Cart Race, 1 in 10 | 5 |
+| **Milk Float** | for all four | Slow (7 a second), four seats, a lamp in front, and it clinks | Peg, a great work | 5 |
+| **Paddle Duck** | on water | 16 a second on water and wax, dives for 3 s, then pops up 5 Blocks into the air | Bob's 20th Quest | 6 |
+| **Runaway Broom** | fast, ground | 18 a second, sweeps small things up into your bag, turns badly | The Fair, 200 points | 8 |
+| **Carousel Swan** | gliding | [Once Around](more-bosses-and-events.md) | Once Around | 7 |
+| **Newspaper Heron** | flying | 4 s up and down as you like, then it glides | as it is | 7 |
+| **Paper Airship** | flying, late | 12 s, 10 a second, two seats. Fills on the ground in 3 s | The Inspection, 1 in 20 | 8 |
+| **The Burrower** | digging | A drill car: 4 high, 6 Blocks a second through all up to hardness 8, everything goes into your bag. Loud. Not in Bases, not in boss places | Works pick, 10 thunder tin, 6 talking wire, 8 dawn metal | 8 |
+| **Hold Still's Shadow** | to show off | A camera on three legs that walks. Folding Wheel's numbers | Hold Still in Very Hard, surely. Each boss in Very Hard has one such look, first three of them | 8 |
+
+### Changing shape
+
+Uses the slot and key of riding. You **are** it. No weapon, no heal, warnings and harm as always; a hit that costs you a flame turns you back.
+
+| Shape | Size | What it can | From | Step |
+|---|---|---|---|---|
+| **Button** | 1 × 1 | Rolls: 9 on the flat, up to 20 downhill, bounces, fits through holes 1 high | Button Thief, 1 in 100 | 5 |
+| **Minnow** | 1 × 1 | Swims 14 a second, breathes water, flops on land | The Little Minute, instead of its trophy, 1 in 10 | 6 |
+| **Paper Moth** | 1 × 1 | Flutters: 5 a second, up too, for 6 s, then it must sit down, on a wall if need be | Moth Lamp in the Dim, 1 in 200 | 7 |
+
+You turn back only where there is room for you (2 high); if there is none, a soft *no*.
+
+### Carts and rails
+
+| Thing | What it does | Step |
+|---|---|---|
+| **Cart** | As it is: 18 a second. Two can be hooked by the thread | 5 |
+| **Padded Cart** | Pushes Mobs off the rails and hits them with your weapon's damage | 5 |
+| **Express Cart** | 22 a second. 1 cart, 10 thunder tin | 7 |
+| **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works | 7 |
+| **Rails** | plain; **buffer** (sends you back); **station** (stops, press to go on); **sprung** (pushes to full speed); **switch** (by wire, or lean with up and down) | 5, switch 7 |
+| **Off the end** | You fly on as you came, cart and all, and land on the next rail if one is there, up to 12 Blocks | 5 |
 
