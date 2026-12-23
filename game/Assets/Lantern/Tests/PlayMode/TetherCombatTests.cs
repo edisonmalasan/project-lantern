@@ -163,6 +163,53 @@ namespace Lantern.Tests
             Assert.IsTrue(tether.IsAttached, "a swing of the blade does not let go");
         }
 
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator ASwingOnATetherDoesNotLookLikeADashToAFriend()
+        {
+            yield return HangFromTheHook();
+            var moves = new List<SpiritMove>();
+
+            // Through the air, and at the lowest point of a swing that skims the floor.
+            foreach (float height in new[] { Hanging.y, 0f })
+            {
+                yield return FlyOnTheHostsScreen(height, moves);
+                Assert.IsNotNull(tetherOnHost.Shown, "The thread held all the time.");
+                CollectionAssert.DoesNotContain(moves, SpiritMove.Dash, $"at height {height}");
+            }
+
+            // The same flight without a thread is a dash, so it was fast and level enough to be taken for one.
+            thread.LetGo();
+            yield return NothingShown();
+            foreach (float height in new[] { Hanging.y, 0f })
+            {
+                yield return FlyOnTheHostsScreen(height, moves);
+                CollectionAssert.Contains(moves, SpiritMove.Dash, $"at height {height}");
+            }
+        }
+
+        /// <summary>
+        /// Moves only the Host's picture of the Guest, level and nearly as fast as a dash, which is as fast as a
+        /// Tether can swing. A real swing is this fast and level only for a moment.
+        /// </summary>
+        private IEnumerator FlyOnTheHostsScreen(float height, List<SpiritMove> moves)
+        {
+            var figure = guestOnHost.GetComponent<SpiritFigure>();
+            float speed = Movement(guest).Settings.dashSpeed * 0.95f;
+            // Further away than cameraCutDistance, so that getting there is not taken for speed.
+            var from = new Vector2(20f, height);
+            guestOnHost.transform.position = from;
+            yield return null;
+            moves.Clear();
+            for (float startedAt = Time.time; Time.time < startedAt + 0.4f;)
+            {
+                // After its real place has arrived for this frame, and before the figure is drawn.
+                guestOnHost.transform.position = from + Vector2.right * (speed * (Time.time - startedAt));
+                yield return null;
+                moves.Add(figure.Move);
+            }
+        }
+
         [UnityTest]
         public IEnumerator ADownHitBounceEndsTheSwingAndBounces()
         {

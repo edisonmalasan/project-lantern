@@ -205,6 +205,58 @@ namespace Lantern.Tests
             yield return NoDashFollows(movement);
         }
 
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator AWaitingPressIsForgottenWhenThePauseMenuOpens(
+            [Values("jump", "dash", "swing")] string press, [Values] bool pauses)
+        {
+            yield return Connect();
+            LanternMovement movement = Movement(guest);
+            var blade = guest.GetComponent<LanternBlade>();
+            int swings = 0;
+            if (press == "jump")
+            {
+                // Low enough to land while the press still counts.
+                Place(guest, GuestStart + Vector2.up * 0.25f);
+                guestInput.PressJump();
+                yield return Steps(1);
+                Assert.IsFalse(movement.IsGrounded, "too early to jump");
+            }
+            else if (press == "dash")
+            {
+                yield return DashAndPressAgainTooEarly(movement);
+            }
+            else
+            {
+                guestInput.PressAttack();
+                yield return Steps(1);
+                swings = blade.SwingNumber;
+                float wait = 1f / CombatSettings.Current.swingsPerSecond;
+                yield return Steps(Mathf.RoundToInt(wait / Time.fixedDeltaTime) - 4);
+                guestInput.PressAttack();
+                yield return Steps(1);
+                Assert.AreEqual(swings, blade.SwingNumber, "too early to swing");
+            }
+
+            // Closed again while the press would still count: it must be forgotten, not only held back.
+            HudTests.Pause(pauses);
+            yield return Steps(1);
+            HudTests.Pause(false);
+            bool acted = false;
+            for (int i = 0; i < 15; i++)
+            {
+                yield return Steps(1);
+                acted |= press == "jump" ? movement.Velocity.y > 5f
+                    : press == "dash" ? movement.IsDashing
+                    : blade.SwingNumber > swings;
+            }
+
+            Assert.AreEqual(!pauses, acted, pauses ? "The early press should be forgotten." : "Without the menu it acts.");
+        }
+
+        [TearDown]
+        public void CloseThePauseMenu() => HudTests.Pause(false);
+
         /// <summary>Dashes, then presses dash again three steps before another is allowed.</summary>
         private IEnumerator DashAndPressAgainTooEarly(LanternMovement movement)
         {

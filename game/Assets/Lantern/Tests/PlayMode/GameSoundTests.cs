@@ -88,6 +88,30 @@ namespace Lantern.Tests
             Heard(GameEffect.SlamLands, 1);
         }
 
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator AClinkIsHeardOnceByWhoeverSwung([Values] bool hostSwings)
+        {
+            yield return Listen();
+            LanternVitals swinger = hostSwings ? host : guest;
+            GameSound own = hostSwings ? onHost : onGuest, friends = hostSwings ? onGuest : onHost;
+            // In the air beside the waiting Bell, where a sideways swing reaches it and not the Clapper under it.
+            var there = new Vector2(-2f, 6f);
+            yield return HoldAt(swinger, there, 0.5f);
+            Heard(GameEffect.BladeClink, 0, "Before the swing.");
+
+            for (int swing = 1; swing <= 2; swing++)
+            {
+                Assert.IsTrue(swinger.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+                Assert.Greater(Sparks.Of(swinger.gameObject).Shown, 3, "Whoever swung sees grey sparks.");
+                yield return HoldAt(swinger, there, 0.6f);
+                Assert.AreEqual(swing, own.Played(GameEffect.BladeClink), "One clink for each swing.");
+            }
+
+            Assert.AreEqual(0, friends.Played(GameEffect.BladeClink), "The friend's screen plays none.");
+            Heard(GameEffect.BladeHit, 0, "It hurt nothing.");
+        }
+
         [UnityTest]
         public IEnumerator AnAttackCutShortNeverLands()
         {

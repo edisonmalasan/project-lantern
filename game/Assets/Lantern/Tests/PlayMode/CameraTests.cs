@@ -118,6 +118,30 @@ namespace Lantern.Tests
             }
         }
 
+        // Written, not run.
+        [UnityTest]
+        public IEnumerator TurningTheShakeOffStopsOneThatIsRunningForGood()
+        {
+            yield return Play();
+            var follow = view.GetComponent<FollowCamera>();
+            yield return new WaitForSeconds(0.5f);
+            Vector2 before = view.transform.position;
+            follow.Shake(0.4f, 5f);
+            yield return null;
+            Assert.Greater(follow.ShakeNow, 0.1f);
+
+            GameOptions.CameraShake = false;
+            yield return null;
+            yield return null;
+            Assert.AreEqual(0f, follow.ShakeNow);
+            Assert.AreEqual(guest.Settings.cameraSize, view.orthographicSize);
+            Assert.Less(Vector2.Distance(before, view.transform.position), 0.01f, "back where it was");
+
+            GameOptions.CameraShake = true;
+            yield return null;
+            Assert.AreEqual(0f, follow.ShakeNow, "The rest of it does not come back.");
+        }
+
         [UnityTest]
         public IEnumerator APlayerCanTurnTheShakeOff()
         {

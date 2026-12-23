@@ -88,6 +88,9 @@ namespace Lantern
         /// </summary>
         private Vector2 Shaken(Vector2 target, Camera view)
         {
+            // Turned off during a shake: it ends at once.
+            if (!GameOptions.CameraShake)
+                shakeLeft = 0f;
             float size = ShakeNow;
             if (size <= 0f)
                 return still;

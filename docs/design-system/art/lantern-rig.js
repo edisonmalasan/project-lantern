@@ -99,14 +99,15 @@
     const k = rig(who), out = [], turn = pose.head, ring = pose.flame.ring ?? 0;
     const put = (part, x, y, angle, sx, sy, alpha) => out.push({ part, x, y, turn: angle, sx: sx ?? 1, sy: sy ?? 1, alpha: alpha ?? 1 });
     const within = (x, y) => { const c = Math.cos(rad(turn)), s = Math.sin(rad(turn)); return [x * c - y * s, -COLLAR + x * s + y * c]; };
-    put('haze', 0, -COLLAR - 20, 0, 1, 1, 0.2);
+    // Bright enough to be found at a glance, also in front of a dark pillar: a friend has to reach it.
+    put('haze', 0, -COLLAR - 8, 0, 0.75, 1, 1);
     for (const i of [0, 2, 1]) put('smoke' + i, (i - 1) * 7, -COLLAR, -pose.strips[i + 1]);
     if (k.lampSwing) put('ghost-hood', 0, -COLLAR, turn);
     const lamp = within(...k.lampAt);
     put('ghost-lamp', lamp[0], lamp[1], turn + ring * k.lampSwing);
     if (k.looseSwing) { const q = within(...k.looseAt); put('loose', q[0], q[1], turn + ring * k.looseSwing, 1, 1, 0.82); }
     put('rim', 0, -COLLAR, turn);
-    const at = within(k.heart[0], k.heart[1] + 12), size = (0.92 + 0.08 * Math.sin(clock * 2.6)) * (1 + 1.6 * revive);
+    const at = within(k.heart[0], k.heart[1] + 12), size = (0.92 + 0.08 * Math.sin(clock * 2.6)) * (2 + 0.8 * revive);
     put('wisp', at[0], at[1], turn, Math.sin(clock * 1.3));
     put('ember', at[0], at[1], turn, size, size);
     return out;

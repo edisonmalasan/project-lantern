@@ -4,15 +4,20 @@ namespace Lantern
 {
     /// <summary>
     /// A friend as something a Tether can attach to. Every Lantern Spirit adds one to itself. It also is the
-    /// friend's glow: brighter when they would be chosen, and lit on their own screen while they are held.
+    /// friend's glow: brighter and inside the same turning ring as a hook when they would be chosen, and lit on their
+    /// own screen while they are held.
     /// </summary>
     public sealed class FriendTarget : TetherTarget
     {
         /// <summary>No hook or other target in a room uses a negative number.</summary>
         public const int FriendNumber = -1;
 
-        private const float GlowSize = 1.8f;
-        private const float GlowAlpha = 0.3f;
+        // The pictures of the glow and the ring are 1 and 0.54 units from the middle to the edge.
+        private const float GlowRadius = 0.9f, GlowAlpha = 0.34f, RingRadius = 0.78f, RingTurns = 20f;
+        // The middle of the drawn figure, from the middle of its body.
+        private const float Middle = 0.2f;
+
+        private SpriteRenderer ring;
 
         public LanternTether Friend { get; private set; }
 
@@ -26,23 +31,37 @@ namespace Lantern
             Friend = friend;
             Number = FriendNumber;
 
-            // A larger, faint copy of the spirit behind it, so no picture file is needed.
-            var body = friend.GetComponent<SpriteRenderer>();
-            glow = new GameObject("Tether glow").AddComponent<SpriteRenderer>();
-            glow.transform.SetParent(transform, false);
-            glow.transform.localScale = Vector3.one * GlowSize;
-            glow.sprite = body.sprite;
-            glow.sharedMaterial = body.sharedMaterial;
-            glow.sortingOrder = body.sortingOrder - 1;
+            glow = Behind("Tether glow", PictureSheet.For("dangers")["glow"], GlowRadius);
             Color colour = friend.Settings.lineColor;
             glow.color = new Color(colour.r, colour.g, colour.b, GlowAlpha);
-            glow.enabled = false;
+            ring = Behind("Tether ring", PictureSheet.For("signs")["hook-ring"], RingRadius / 0.54f);
+        }
+
+        /// <summary>A picture behind the friend. size: how many times larger than it was drawn.</summary>
+        private SpriteRenderer Behind(string called, Sprite picture, float size)
+        {
+            var body = Friend.GetComponent<SpriteRenderer>();
+            var part = new GameObject(called).AddComponent<SpriteRenderer>();
+            float unscale = 1f / transform.lossyScale.y;
+            part.transform.SetParent(transform, false);
+            // It has the same order as a Slam's wave, so it is a little further from the camera, behind it.
+            part.transform.localPosition = new Vector3(0f, Middle * unscale, 0.02f);
+            part.transform.localScale = Vector3.one * (size * unscale);
+            part.sprite = picture;
+            part.sharedMaterial = body.sharedMaterial;
+            part.sortingOrder = body.sortingOrder - 1;
+            part.enabled = false;
+            return part;
         }
 
         private void LateUpdate()
         {
-            if (glow != null)
-                glow.enabled = IsHighlighted || (Friend.IsOwner && Friend.IsHeld);
+            if (glow == null)
+                return;
+
+            glow.enabled = IsHighlighted || (Friend.IsOwner && Friend.IsHeld);
+            ring.enabled = IsHighlighted;
+            ring.transform.localRotation = Quaternion.Euler(0f, 0f, -RingTurns * Time.time);
         }
     }
 }

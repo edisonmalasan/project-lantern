@@ -13,6 +13,8 @@ namespace Lantern
         /// <summary>Height of the rail the Bell slides along, above the floor.</summary>
         public const float RailHeight = 12f;
 
+        private void Awake() => gameObject.AddComponent<RoomLook>();
+
         /// <summary>The space inside the walls, from the floor to the rail, for a camera to stay within.</summary>
         public Bounds Bounds
         {

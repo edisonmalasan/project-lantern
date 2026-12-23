@@ -4,17 +4,12 @@ using UnityEngine;
 namespace Lantern
 {
     /// <summary>
-    /// What the attacker alone notices on a hit: a sound (GameSound plays it), and the pictures of the attacker and the thing hit
-    /// holding still for a moment on this screen. Only still copies of the pictures are shown meanwhile; game
-    /// time, physics, input and the network carry on, so nothing else and no other player is slowed.
+    /// What the attacker alone notices on a hit: a sound (GameSound plays it), sparks where the blade landed (Sparks),
+    /// and the pictures of the attacker and the thing hit holding still for a moment on this screen. Only still copies
+    /// of the pictures are shown meanwhile; game time, physics, input and the network carry on, so nothing else and no other player is slowed.
     /// </summary>
     public sealed class HitFeedback : MonoBehaviour
     {
-        // How long the grey spark of a clink is seen.
-        private const float SparkSeconds = 0.12f;
-
-        private static Sprite square;
-
         private readonly List<(SpriteRenderer real, SpriteRenderer still)> held = new();
         private double pausedUntil;
 
@@ -24,13 +19,6 @@ namespace Lantern
 
         /// <summary>GameSound plays a clink each time this goes up.</summary>
         public int ClinksPlayed { get; private set; }
-
-        // Entering Play mode does not reset static fields.
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ForgetLastRun()
-        {
-            square = null;
-        }
 
         public void Hit(GameObject target)
         {
@@ -43,6 +31,29 @@ namespace Lantern
             pausedUntil = Time.realtimeSinceStartupAsDouble + settings.hitPauseSeconds;
             Hold(gameObject);
             Hold(target.TryGetComponent(out Damageable hurt) ? hurt.Picture.gameObject : target);
+
+            Vector2 from = transform.position, at = NearestOn(target, hurt, from);
+            Vector2 onwards = at - from;
+            Sparks.Of(gameObject).Hit(at, onwards == Vector2.zero ? Vector2.up : onwards);
+        }
+
+        /// <summary>The nearest place to the attacker on what was hit, but not on another thing that hangs under it.</summary>
+        private static Vector2 NearestOn(GameObject target, Damageable hurt, Vector2 from)
+        {
+            Vector2 nearest = target.transform.position;
+            float least = float.MaxValue;
+            foreach (Collider2D part in target.GetComponentsInChildren<Collider2D>())
+            {
+                if (!part.enabled || part.GetComponentInParent<Damageable>() != hurt)
+                    continue;
+                Vector2 place = part.ClosestPoint(from);
+                float distance = Vector2.Distance(place, from);
+                if (distance >= least)
+                    continue;
+                least = distance;
+                nearest = place;
+            }
+            return nearest;
         }
 
         /// <summary>The swing met something shielded: a clink and a grey spark there, and nothing holds still.</summary>
@@ -50,24 +61,8 @@ namespace Lantern
         {
             ClinksPlayed++;
 
-            var spark = new GameObject("ClinkSpark");
-            spark.transform.position = where;
-            Material material = TryGetComponent(out SpriteRenderer body) ? body.sharedMaterial : null;
-            if (square == null)
-                square = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 0.5f), 4f);
-            for (int i = 0; i < 3; i++)
-            {
-                var bar = new GameObject("Bar").AddComponent<SpriteRenderer>();
-                bar.transform.SetParent(spark.transform, false);
-                bar.transform.localRotation = Quaternion.Euler(0f, 0f, 15f + 60f * i);
-                bar.transform.localScale = new Vector3(0.7f, 0.08f, 1f);
-                bar.sprite = square;
-                if (material != null)
-                    bar.sharedMaterial = material;
-                bar.color = new Color(0.75f, 0.77f, 0.8f);
-                bar.sortingOrder = 20;
-            }
-            Destroy(spark, SparkSeconds);
+            Vector2 back = (Vector2)transform.position - where;
+            Sparks.Of(gameObject).Clink(where, back == Vector2.zero ? Vector2.up : back);
         }
 
         /// <summary>Shows a still copy of each picture in place of the real one.</summary>

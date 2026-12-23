@@ -28,7 +28,7 @@ Each line needs proof in `docs/build-2-status.md`: who checked, which commit, wh
 This starts only when the PC is repaired, or its memory tests are clean, **and** it has then gone 24 hours without a crash.
 
 1. Fresh import, small groups of tests, the full run, a build. Check the crash log after each step.
-2. The user plays for 15 minutes with sound, on keyboard and controller, and says yes or no to the look.
+2. The user plays for about 30 minutes, following docs/next-build.md, with sound, on keyboard and controller, and says yes or no to the look.
 3. One win and one loss from the finished zip on a second PC.
 
 Any blue screen stops everything and starts the 24 hours again. A failed test goes back to its owner before the full run.

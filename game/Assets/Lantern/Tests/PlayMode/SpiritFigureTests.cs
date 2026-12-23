@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -144,6 +145,72 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator AHitThatCountsMakesSparksWhereItLandedOnTheAttackersScreenOnly()
+        {
+            yield return Connect(badConnection: true);
+            yield return SpawnDummy(BesideGuest, (_, onGuest) => dummyOnGuest = onGuest);
+            yield return SparksSettle();
+
+            Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+            Assert.Greater(SparksOf(guest).Shown, 3, "At once, before the Host has counted it.");
+            SpriteRenderer burst = Object.FindObjectsByType<SpriteRenderer>()
+                .Single(piece => piece.enabled && piece.name == "Spark" && piece.sprite.name == "hit-burst");
+            Vector2 landed = dummyOnGuest.GetComponent<Collider2D>().ClosestPoint(guest.transform.position);
+            Assert.Less(Vector2.Distance(landed, burst.transform.position), 0.1f);
+
+            // Longer than the swing takes to reach the friend's screen.
+            for (float until = Time.time + 0.5f; Time.time < until;)
+            {
+                Assert.AreEqual(0, SparksOf(guestOnHost).Shown);
+                yield return null;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot()
+        {
+            yield return Connect(badConnection: true);
+            guestInput.Move = 1f;
+            yield return BothShow(SpiritMove.Run, 1f);
+            yield return SparksSettle();
+            for (float until = Time.time + 0.5f; Time.time < until;)
+            {
+                Assert.AreEqual(0, SparksOf(guest).Shown + SparksOf(guestOnHost).Shown, "Running raises none.");
+                yield return null;
+            }
+
+            guestInput.Move = 0f;
+            yield return BothShow(SpiritMove.Idle, 1f);
+            guestInput.PressJump();
+            yield return HostGuestRig.WaitUntil(() => !Movement(guest).IsGrounded, "the jump");
+            yield return BothMake("puff");
+            Assert.IsTrue(Movement(guest).IsGrounded, "It came with the landing.");
+
+            yield return SparksSettle();
+            guestInput.PressDash();
+            yield return BothMake("puff", "sliver");
+        }
+
+        [Test]
+        public void AFallingCoatNeverLiftsPastTheBody([Values(-9f, 0f, 9f)] float ahead)
+        {
+            // How far each strip may swing out in a fast fall, from the back to the front.
+            float[] most = { 60f, 45f, 24f, 45f, 60f };
+            var puppet = new SpiritPuppet(SpiritPictures.Motion);
+            puppet.Play(SpiritMove.Jump);
+            for (int frame = 0; frame < 20; frame++)
+                puppet.Update(1f / 60f, ahead, 15f);
+
+            puppet.Play(SpiritMove.Fall);
+            for (int frame = 0; frame < 120; frame++)
+            {
+                puppet.Update(1f / 60f, ahead, -20f);
+                for (int strip = 0; strip < most.Length; strip++)
+                    Assert.LessOrEqual(Mathf.Abs(puppet.Pose.strips[strip]), most[strip] + 0.01f, $"Strip {strip} in frame {frame}.");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator AFallenLanternSpiritTurnsIntoAGhostAndBackOnBothScreens()
         {
             yield return Connect(badConnection: true);
@@ -156,10 +223,12 @@ namespace Lantern.Tests
             foreach (LanternVitals seen in new[] { guest, guestOnHost })
                 Assert.Less(Vector2.Distance(Figure(seen).Heart, seen.transform.position), 0.8f, "The ember, for a thread.");
 
-            float dark = Ember(guestOnHost).x;
+            // The sizes of SpiritRig.ArrangeGhost: it breathes, but at rest it is never over 2.
+            Assert.LessOrEqual(Ember(guestOnHost).x, 2.01f);
+            Assert.LessOrEqual(Ember(guest).x, 2.01f);
             Place(host, GuestStart + Vector2.left);
             yield return HostGuestRig.WaitUntil(
-                () => Ember(guestOnHost).x > dark * 1.5f && Ember(guest).x > dark * 1.5f, "the ember to grow on both screens");
+                () => Ember(guestOnHost).x > 2.15f && Ember(guest).x > 2.15f, "the ember to grow on both screens");
 
             yield return HostGuestRig.WaitUntil(
                 () => !Figure(guest).IsGhost && !Figure(guestOnHost).IsGhost, "the living figure on both screens");
@@ -211,6 +280,36 @@ namespace Lantern.Tests
                 },
                 $"both screens to show {move}", 5f);
         }
+
+        /// <summary>Waits until each screen has shown each of these pictures, not always in the same moment.</summary>
+        private IEnumerator BothMake(params string[] pictures)
+        {
+            var missing = new HashSet<(LanternVitals, string)>(
+                pictures.SelectMany(picture => new[] { (guest, picture), (guestOnHost, picture) }));
+            yield return HostGuestRig.WaitUntil(
+                () =>
+                {
+                    missing.RemoveWhere(one => SparksOf(one.Item1).Shows(one.Item2));
+                    return missing.Count == 0;
+                },
+                $"both screens to show {string.Join(" and ", pictures)}", 3f);
+        }
+
+        /// <summary>Waits until both screens have shown none for a moment, so that no late message still brings one.</summary>
+        private IEnumerator SparksSettle()
+        {
+            float quietSince = Time.time;
+            yield return HostGuestRig.WaitUntil(
+                () =>
+                {
+                    if (SparksOf(guest).Shown + SparksOf(guestOnHost).Shown > 0)
+                        quietSince = Time.time;
+                    return Time.time - quietSince > 0.3f;
+                },
+                "the sparks and dust to settle");
+        }
+
+        private static Sparks SparksOf(LanternVitals spirit) => Sparks.Of(spirit.gameObject);
 
         private static SpiritFigure Figure(LanternVitals spirit) => spirit.GetComponent<SpiritFigure>();
 

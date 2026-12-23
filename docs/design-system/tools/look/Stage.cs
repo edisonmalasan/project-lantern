@@ -22,6 +22,9 @@ sealed class Spirit
     public GhostView ghostView;
     public NetworkObject network;
     public SpriteRenderer body;
+    public LineRenderer line;
+    /// <summary>Where its thread holds on, or none.</summary>
+    public Func<Vector3> holds;
 
     /// <summary>Goes there at that speed, as its owner's PC would show it.</summary>
     public void At(float x, float y, float speedX = 0, float speedY = 0, bool grounded = true, bool dashing = false)
@@ -34,8 +37,6 @@ sealed class Spirit
     }
 }
 
-sealed class Line { public float[] from, to, c; public float width; public int o; }
-
 /// <summary>A scene: what is in it, what happens at each step, and the moments to look at.</summary>
 sealed class Stage
 {
@@ -43,14 +44,31 @@ sealed class Stage
     public readonly Transform Bell;
     public readonly SpriteRenderer Clapper, HoldGlow;
     public readonly BellLook Look;
-    public readonly List<Line> Lines = new();
+    private readonly List<Spirit> spirits = new();
+    public readonly TetherTarget[] Hooks = new TetherTarget[3];
     private readonly BellSettings settings = BellSettings.Current;
+    private readonly RoomLook room;
     private float startsAt;
 
     public Stage(bool withBell = true)
     {
         GameObject.Everything.Clear();
         Time.time = 10;
+        Camera.main = new GameObject("Camera").AddComponent<Camera>();
+
+        // As in Resources/BossArena.prefab.
+        Transform arena = new GameObject("BossArena").transform;
+        arena.gameObject.AddComponent<RoomBounds>();
+        foreach ((string name, float x, float y, float wide, float high) in new[] { ("Floor", 0f, -0.5f, 30f, 1f), ("LeftWall", -14.5f, 6f, 1f, 13f), ("RightWall", 14.5f, 6f, 1f, 13f), ("LeftLedge", -8f, 2.6f, 4f, 0.4f), ("RightLedge", 8f, 2.6f, 4f, 0.4f), ("Rail", 0f, 12f, 28f, 0.2f) })
+            Sprite(Child(name, arena, x, y, wide, high), 0);
+        foreach ((int i, float x, float y) in new[] { (0, -8f, 6f), (1, 0f, 5.5f), (2, 8f, 6f) })
+        {
+            GameObject hook = Child("Hook", arena, x, y, 0.45f, 0.45f);
+            Sprite(hook, -10);
+            Hooks[i] = hook.AddComponent<TetherTarget>();
+            Hooks[i].glow = Sprite(Child("glow", hook.transform, 0, 0, 2.4f, 2.4f), -11);
+        }
+        room = arena.gameObject.AddComponent<RoomLook>();
         if (!withBell) return;
 
         // As in Resources/BellBoss.prefab.
@@ -102,6 +120,9 @@ sealed class Stage
         s.blade = s.thing.AddComponent<LanternBlade>();
         s.ghost = s.thing.AddComponent<LanternGhost>();
         s.ghostView = s.thing.AddComponent<GhostView>();
+        s.line = new GameObject("Tether line").AddComponent<LineRenderer>(); s.line.enabled = false;
+        s.line.gameObject.AddComponent<ThreadLook>();
+        spirits.Add(s);
         typeof(SpiritLook).GetMethod("Show", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(s.thing.AddComponent<SpiritLook>(), new object[] { isOwn, isHosts });
         return s;
     }
@@ -114,18 +135,27 @@ sealed class Stage
 
     public void Rest() => Boss.Pattern = null;
 
-    /// <summary>The thread as LanternTether draws it.</summary>
-    public void Thread(Spirit from, Vector3 to, int order = -1)
+    /// <summary>The hook that pressing the Tether button would take, as TetherTarget.Highlight shows it.</summary>
+    public void Choose(TetherTarget hook)
     {
-        Vector3 at = from.thing.GetComponent<SpiritFigure>().Heart;
-        Lines.Add(new Line { from = new[] { at.x, at.y }, to = new[] { to.x, to.y }, width = 0.1f, o = order, c = new[] { 0.65f, 0.95f, 1f, 0.95f } });
+        hook.IsHighlighted = true;
+        hook.glow.transform.localScale *= 1.5f;
+        hook.glow.color = new Color(hook.glow.color.r, hook.glow.color.g, hook.glow.color.b, hook.glow.color.a * 2.5f);
+    }
+
+    /// <summary>A thread from this player to a target, as LanternTether has it. gold: while it passes Light.</summary>
+    public void Thread(Spirit from, TetherTarget to, Func<Vector3> place, bool gold = false)
+    {
+        from.tether.Shown = to;
+        from.holds = place;
+        from.line.widthMultiplier = gold ? 0.22f : 0.1f;
+        from.line.startColor = gold ? new Color(1f, 0.8f, 0.2f, 0.95f) : new Color(0.65f, 0.95f, 1f, 0.95f);
     }
 
     public void Step(float seconds = 1 / 60f)
     {
         Time.deltaTime = Time.unscaledDeltaTime = seconds;
         Time.time += seconds;
-        Lines.Clear();
         if (Boss != null)
         {
             Boss.PatternTime = Time.time - startsAt;
@@ -137,7 +167,19 @@ sealed class Stage
         }
         var parts = GameObject.Everything.ToArray().SelectMany(g => g.Parts.ToArray()).OfType<MonoBehaviour>().ToList();
         foreach (MonoBehaviour part in parts) GameObject.Call(part, "Update");
-        foreach (MonoBehaviour part in parts.OrderBy(p => p.GetType().GetCustomAttribute<DefaultExecutionOrderAttribute>()?.Order ?? 0)) GameObject.Call(part, "LateUpdate");
+        foreach (MonoBehaviour part in parts.OrderBy(p => p.GetType().GetCustomAttribute<DefaultExecutionOrderAttribute>()?.Order ?? 0))
+        {
+            // LanternTether places the lines after the figures.
+            if (part is ThreadLook thread)
+                foreach (Spirit s in spirits)
+                    if (s.line.gameObject == thread.gameObject)
+                    {
+                        s.line.enabled = s.holds != null;
+                        if (s.holds == null) continue;
+                        s.line.SetPosition(0, s.thing.GetComponent<SpiritFigure>().Heart); s.line.SetPosition(1, s.holds());
+                    }
+            if (part.enabled) GameObject.Call(part, "LateUpdate");
+        }
     }
 
     /// <summary>The boxes that hurt now, as BellPattern has them: the middle, then half the size.</summary>
@@ -157,6 +199,9 @@ sealed class Stage
     /// <summary>Every picture on the screen now, from back to front.</summary>
     public object Frame(float x, float y, float width, float height, string row = null)
     {
+        // A closer look is still taken from where the camera would be.
+        Camera.main.transform.position = new Vector3(Mathf.Clamp(x, -2.55f, 2.55f), 6);
+        GameObject.Call(room, "LateUpdate");
         var shown = new List<(int, int, int, float, object)>();
         int turn = 0;
         foreach (GameObject thing in GameObject.Everything)
@@ -172,7 +217,6 @@ sealed class Stage
                     m = thing.transform.Matrix(), c = new[] { s.color.r, s.color.g, s.color.b, s.color.a }, f = s.sharedMaterial?.Flash ?? 0
                 }));
             }
-        foreach (Line line in Lines) shown.Add((line.o, 0, line.o, 0, line));
         return new { row, view = new[] { x, y, width, height }, hurts = Hurts().ToArray(), shapes = shown.OrderBy(q => q.Item1).ThenBy(q => q.Item2).ThenBy(q => q.Item3).ThenBy(q => q.Item4).Select(q => q.Item5).ToArray() };
     }
 }

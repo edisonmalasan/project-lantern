@@ -23,6 +23,10 @@ namespace Lantern
         private const float RunsOnFor = 0.05f;
         private const float LandSeconds = 0.14f;
         private const float SlashSeconds = 0.16f, SlashFadesFrom = 0.06f;
+        // How often a dash leaves lines of light behind.
+        private const float RushEvery = 0.03f;
+        // How fast it must come down to raise dust, and to raise the most.
+        private const float DustFrom = 3f, DustMost = 16f;
         // How far the blade reaches in the drawing of a swing, and how wide it is.
         private const float DrawnReach = 1.6f, DrawnWidth = 1f;
         // How far into a swing the blade is stretched out: the pose a hit holds still.
@@ -53,10 +57,10 @@ namespace Lantern
         private Transform visual;
         private int solid, heart;
 
-        private Vector2 speed, lastPlace;
+        private Vector2 speed, speedBefore, lastPlace;
         private Vector3 heldAt;
-        private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, slashAge, slashSize, slashSide, ember;
-        private bool wasGrounded, wasTethered, wasHeld;
+        private float facing = 1f, swungTo, swungUntil, landedAt, ranAt, turnsUntil, hurtUntil, rushesAt, slashAge, slashSize, slashSide, ember;
+        private bool wasGrounded, wasTethered, wasHeld, wasDashing;
 
         /// <summary>The name of the character it is drawn as.</summary>
         public string Character { get; private set; }
@@ -219,7 +223,22 @@ namespace Lantern
 
             bool grounded = IsGrounded(), tethered = tether.Shown != null;
             if (grounded && !wasGrounded)
+            {
                 landedAt = Time.time;
+                if (speedBefore.y < -DustFrom)
+                    Dust(Mathf.Clamp01(-speedBefore.y / DustMost));
+            }
+            bool dashes = IsDashing();
+            if (dashes && !wasDashing)
+                Dust(1f);
+            if (dashes && Time.time >= rushesAt)
+            {
+                rushesAt = Time.time + RushEvery;
+                // Against a wall it dashes without getting anywhere.
+                Sparks.Of(gameObject).Rush(transform.position, speed.x != 0f ? Mathf.Sign(speed.x) : facing);
+            }
+            wasDashing = dashes;
+            speedBefore = speed;
             if (tethered && !wasTethered)
                 puppet.Act(SpiritMove.Throw);
             wasGrounded = grounded;
@@ -233,10 +252,13 @@ namespace Lantern
             Draw();
         }
 
+        private void Dust(float strength) =>
+            Sparks.Of(gameObject).Puff((Vector2)transform.position + Vector2.down * Feet, strength);
+
         /// <summary>A Ghost has one move: its lamp leans the way it floats and its smoke trails behind.</summary>
         private void Float()
         {
-            wasGrounded = wasTethered = false;
+            wasGrounded = wasTethered = wasDashing = false;
             Face(bySpeed: true);
             float ahead = speed.x * facing;
             puppet.Update(Time.deltaTime, ahead, speed.y);

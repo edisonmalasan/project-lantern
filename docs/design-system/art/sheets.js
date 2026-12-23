@@ -93,10 +93,46 @@
     };
   }
 
+  // What can be stood on or touched in the Bell's room. The solid part of each is exactly as large as its box in
+  // BossArena.prefab; 0,0 is the middle of that box, except for the wall and the rail.
+  function room() {
+    const TILE = 118 * 3, HANG = 7 * 1.45 * 2 * 10;
+    return {
+      scale: 1, width: 3024, parts: [
+        // 30 units wide and 1 high, with its top at 0,0, and grass on it.
+        part('floor', [-1500, -22, 3000, 122], W.floor(-1500, 1500, 0, 100)),
+        // 4 units wide and 0.4 high. The right one is not the left one turned round: its growth is its own.
+        ...[['ledge-left', -800], ['ledge-right', 800]].map(([name, x]) => part(name, [-206, -36, 412, 170], g(W.ledge(x, -20, 400, 40), `translate(${-x} 0)`))),
+        // A piece of the wall on the right, which repeats upwards. The side that is touched is at 0, and 0,0 is its foot.
+        part('wall', [0, -TILE, 100, TILE], g(W.wall(0, -TILE * 3, TILE, 110, 1), 'translate(0 30)')),
+        strip('rail', 2800, -62, 74, W.rail(-1400, 1400, 0)),
+        // Ten pairs of links, hanging down from 0,0.
+        strip('hanging-chain', 12, 0, HANG, W.chain(0, -7 * 1.45 * 4, HANG + 40, 7, C.ink))
+      ]
+    };
+  }
+
+  // Thin marks round a middle, each from and to a distance and so wide at its thickest.
+  const rays = (count, shape) => Array.from({ length: count }, (_, i) => { const [from, to, wide] = shape(i), at = from + (to - from) * 0.35; return g(p(`M0 ${-from}L${wide / 2} ${n(-at)}L0 ${-to}L${-wide / 2} ${n(-at)}Z`, C.white, `stroke="${C.ink}" stroke-width="2" stroke-linejoin="round" paint-order="stroke"`), `rotate(${n(i * 360 / count)})`); }).join('');
+
   root.LanternSheets = {
-    // Signs over the players' heads.
-    signs: () => ({ scale: 2, width: 256, parts: [part('own-marker', [-26, -40, 52, 46], W.marker(0, 0))] }),
-    bell, dangers
+    // Small things that are looked at closely: the mark over the player's own head, a hook, and the ring round the chosen one.
+    // Also the light of a hit, a clink and the thread: white, for the game to colour, with a dark edge.
+    signs: () => ({
+      scale: 2, width: 512, parts: [
+        // A hit: the twelve hours of a clock. A clink: six short chips.
+        part('hit-burst', [-62, -62, 124, 124], rays(12, i => i % 3 ? [24, 36, 2.6] : [10, 60, 5.4])),
+        part('clink', [-50, -50, 100, 100], rays(6, i => i % 2 ? [10, 28, 5.4] : [8, 46, 7])),
+        part('sliver', [-20, -6, 40, 12], p('M-17 0C-6 -2.6 6 -3 17 0C6 3 -6 2.6 -17 0Z', C.white, `stroke="${C.ink}" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke"`)),
+        // A piece of the thread, 32 wide with smooth sides, and of the light beside it, as wide as its box.
+        strip('beam', 40, -20, 40, (() => { const [id, def] = linear([[0, C.white, 0], [0.12, C.white, 1], [0.88, C.white, 1], [1, C.white, 0]]); return def + `<rect x="-24" y="-18" width="48" height="36" fill="url(#${id})"/>`; })()),
+        strip('beam-glow', 40, -20, 40, (() => { const [id, def] = linear([[0, C.white, 0], [0.2, C.white, 0.08], [0.36, C.white, 0.4], [0.5, C.white, 0.9], [0.64, C.white, 0.4], [0.8, C.white, 0.08], [1, C.white, 0]]); return def + `<rect x="-24" y="-20" width="48" height="40" fill="url(#${id})"/>`; })()),
+        part('own-marker', [-26, -40, 52, 46], W.marker(0, 0)),
+        part('hook', [-46, -70, 92, 118], glow(0, 0, 44, C.threadCore, 0.6) + W.hook(0, 0, { bare: true })),
+        part('hook-ring', [-58, -58, 116, 116], `<circle r="54" fill="none" stroke="${C.ink}" stroke-width="5" stroke-dasharray="4 11.4" stroke-linecap="round"/><circle r="54" fill="none" stroke="${C.threadCore}" stroke-width="2.6" stroke-dasharray="4 11.4" stroke-linecap="round"/>`)
+      ]
+    }),
+    bell, dangers, room
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.LanternSheets;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -213,7 +213,7 @@ namespace Lantern.Tests
         private static CombatHud Hud(LanternVitals own) => own.GetComponent<CombatHud>();
 
         /// <summary>As if the pause menu were open. MenuTests opens the real one.</summary>
-        private static void Pause(bool covering) => typeof(PauseMenu)
+        internal static void Pause(bool covering) => typeof(PauseMenu)
             .GetProperty(nameof(PauseMenu.IsCovering), BindingFlags.Static | BindingFlags.Public)
             .GetSetMethod(true).Invoke(null, new object[] { covering });
     }

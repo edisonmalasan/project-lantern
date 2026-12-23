@@ -19,6 +19,7 @@ namespace Lantern.Tests
             Assert.AreEqual(0f, nothing["wave"].bounds.min.y, 0.001f, "It stands on the floor.");
             Assert.AreEqual(2.4f, nothing["body"].bounds.size.x, 0.001f);
             Assert.IsNotNull(nothing["no such picture"]);
+            Assert.AreEqual(1f, nothing["beam"].texture.GetPixel(0, 0).a, "The thread of light is still seen.");
         }
 
         [Test]
