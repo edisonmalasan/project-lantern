@@ -1,0 +1,256 @@
+# The World: how it is made and how we move in it
+
+Ticket [#20](https://github.com/edisonmalasan/project-lantern/issues/20), map #17. Written 2026-12-23 by the Level Designer. On paper: **nothing here has been tried, and every new number is a guess.** All names are working names. It follows decision 15: a sandbox with all the features of Terraria, in our own form.
+
+Movement numbers are today's: a player's hit box is 0.8 by 0.8 and the figure is drawn about 1.3 tall; jump 3.5 up; a jump crosses 7.3 and a jump with a dash 11.7 at the very best; the Tether reaches 6; the screen shows about 25 by 14.
+
+## 1. The block
+
+**One block is 1 unit.** A player is a little smaller than a block and is drawn a block and a third tall.
+
+| Why | With 1 unit |
+|---|---|
+| Movement reads in blocks | Jump: 3 blocks and a bit to spare. Dash gap: 8 comfortably. Thread: 6 |
+| Digging is quick | One swing cuts a column 2 high. At 3 swings a second, soft ground opens at 3 blocks a second |
+| Tunnels | The hit box fits a gap 1 high; the drawing needs 2, which is what one swing cuts |
+| Cost | A screen holds about 350 blocks, a quarter of what half-unit blocks would need |
+| What exists | Our handmade rooms are already on whole units. Thin ledges become platforms |
+
+Stone takes 2 swings at first. Better picks cut faster and 3 high. Digging must stay slower than running (9), or nobody runs.
+
+**Second choice: half a unit**, dug 2 by 2. Caves and buildings look finer and slopes matter less. But it means four times the blocks to draw, save and send, on an 8 GB computer. Choose it only if a trial shows 1-unit caves look like stairs.
+
+**To try first:** dig, run and swing for ten minutes in a plain 1-unit cave, two players.
+
+### What this asks of the Tether
+
+**The thread holds any sound block** (stone, timber, brass) in reach and in clear view, plus hooks and lamp posts that players place. It does not hold loose ground (rubble, silt, snow). So a ceiling's material tells you at a glance whether you can swing.
+
+## 2. Sizes and layers
+
+| World | Blocks, wide by deep | Running straight across | For |
+|---|---|---|---|
+| Small | 2000 × 600 | under 4 minutes | 1 or 2 players |
+| Medium | 3500 × 900 | about 6½ minutes | 2 to 4 |
+| Large | 5000 × 1200 | about 9 minutes | 4 |
+
+Lit lamps let you travel between them. The Host holds the World and sends each Guest the parts near them.
+
+| Layer, top down (Small) | Deep | What it is |
+|---|---|---|
+| The Crest | 100 | Open sky and the standing wave's spray. You fall more slowly |
+| The Roofline | 80 | The surface: streets, roofs, the clock in the distance |
+| Under-streets | 140 | Cellars, silt, the first caves |
+| The Undercroft | 180 | Great caverns, old works, the best swinging |
+| The Mainspring Deep | 100 | Heat, molten brass, the oldest machines |
+
+## 3. Biomes
+
+Danger runs from 0 (safe) to 4.
+
+### The six Districts, now biomes
+
+| Biome, layer | You see | To movement or the Tether | Only here | Danger |
+|---|---|---|---|---|
+| **Lamp Streets**, Roofline (start) | Narrow houses, bent lamps | Nothing moves: learn the thread | Scrap, lamp oil | 0 to 1 |
+| **Silt Streets**, Under-streets | Sunk houses, weed | Silt slows and lowers your jump; Skim crosses it | Keepsakes, silt pearls | 2 |
+| **Wheelhouse**, Undercroft | Water wheels, pipes | Hooks ride on wheels you strike | Cogs, wheel parts for machines | 2 |
+| **Cisterns**, Undercroft | Vaulted tanks, black water | Deep water; Skim carries a dash over it | Tank pearls, the best fishing | 2 |
+| **Windward Roofs**, Crest and high Roofline | Steep roofs, vanes | Gusts; a held thread holds you | Vane feathers | 3 |
+| **Heartworks**, Undercroft, centre | Huge toothed wheels | Ledges step on each tick | Spring steel | 3 |
+
+### New biomes
+
+| Biome, layer | You see | To movement or the Tether | Only here | Danger |
+|---|---|---|---|---|
+| **Tide Flats**, both world edges | Wrecks, the wave's foot | Wet planks; a tide pool to fish | Shells, sea glass | 1 |
+| **Glasshouse Tangle**, Roofline and below | Burst glasshouses, huge roots | Vines you climb; thorns snag the thread | Seeds, living wood | 3 |
+| **Ice Stores**, Roofline and below, opposite the Glasshouse | Frosted warehouses | Ice: you slide and keep speed | Cold iron | 2 |
+| **Salt Pans**, Roofline | White flats, drying racks | Salt heaps fall when undercut | Salt crystal, buried carts | 2 |
+| **Sealed Archive**, one edge, down to the Deep | A tower of shelves, sunk | Walls cannot be dug until its boss falls; hooks are rungs | Plans for rare gear | 3 |
+| **The Orrery**, deep in the Glasshouse | A brass globe of rings | Rings turn and carry you | Star gears | 4 |
+| **Furnace Deep**, bottom | Forges, molten brass | Brass burns; heat updraughts lift you | Deep ore | 4 |
+
+### Small biomes
+
+| Small biome | You see | To movement or the Tether | Only here | Danger |
+|---|---|---|---|---|
+| Lampcap Cellar | Glowing fungus | Caps bounce you | Lampcaps, which grow in farms | 1 |
+| Glass Grotto | Coloured crystal | A thread on crystal chimes and swings faster | Gems | 2 |
+| Moth Loft | Pale silk | Silk slows; the blade cuts it | Moth thread | 2 |
+| Chandlery | Vats of wax | Wax is sticky and breaks a fall | Candle wax | 1 |
+| Old Tramway | Rails in tunnels | A cart to ride; hook its cable | Carts, rails | 1 |
+| Sunk Ballroom | Marble, chandeliers | Chandeliers swing with you | Dance furniture, a wearable | 2 |
+| Bank Vault | Dark granite, iron doors | Slick walls: no thread | Coins | 3 |
+| Pin Cellar | Floors of pins | Cross by thread | A charm, on the far side | 3 |
+| Snuffed Square | Dead lamps in rows | Your light is short | A rare wick | 3 |
+| Fallen Hand | A giant clock hand in a crater | Its length is a climbing beam | Hand metal for weapons | 3 |
+| Still Pocket | Drops hanging in the air | You jump higher and fall slowly | Still water, which unmakes a crafted thing | 1 |
+| Drifting Roofs (Crest) | Roofs held on spray | Long swings between them | Sky chest: a movement item | 2 |
+| Lamplighter's Room | A small furnished cellar | None | A chest and a lamp | 0 |
+| Stopped Shrine | A clock figure holding a tool | None | That tool, if you wake the figure | 2 |
+| Great Pipe | A hollow pipe to walk inside | A long drop, hooks down its side | A chest at the bottom | 2 |
+
+## 4. Hush and Overwind
+
+The evil is the order that stopped the city, leaking.
+
+| | **The Hush** | **The Overwind** (its opposite) |
+|---|---|---|
+| Looks | Pale, colourless, dust hanging still | Bright, humming, springs uncoiling |
+| Does | Your jump and fall are slowed; still figures wake as you pass | Ground bounces you; everything moves a quarter faster |
+| Only here | Hush glass | Wound springs |
+| Spreads into | Stone, soil, water | Stone, timber, brass |
+
+The World starts with one patch of the Hush. The Overwind appears after the great turning point (a mid-game boss), and the two push each other back where they meet.
+
+**Friends stop it** three ways: a **lit lamp** keeps a circle of about 12 blocks clean; a **trench** 4 blocks wide or a brass wall blocks it; a **tuning bell**, carried and struck, cleans a patch. Two friends who strike two bells at once clean far more. **It spreads only while somebody is playing**, and never into a Base.
+
+## 5. Time, weather and traps
+
+**The clock starts, but never arrives.** The great hand creeps towards midnight, and at one minute before, the Keeper drags it back. That loop is our day, about 24 minutes, and the hand in the sky shows it.
+
+| Time | Length | What changes |
+|---|---|---|
+| **Lit** | about 15 minutes | Lamps bright, gentler creatures |
+| **Guttering** | about 9 minutes | Lamps dim, harsher creatures, rarer finds |
+
+The final ending lets midnight strike.
+
+| Weather | What it does |
+|---|---|
+| Spray | Water falls from the wave: pools fill, lampcaps grow |
+| Gale | Pushes you in the air, and lengthens a swing with the wind |
+| Soot fog | You see less; lamps matter |
+| Falling hour | Now and then a clock piece drops from the sky and leaves a Fallen Hand |
+
+| Trap | Warning | Tether answer |
+|---|---|---|
+| Hour weight (drops and rolls) | Chain creaks, dust | Swing up out of its way |
+| Pin organ (darts) | Keys click down | Pull your friend back |
+| Steam valve | Whistle | Cross above it |
+| Trip thread | A visible line | Do not touch; Reel past |
+| Spring plate | Raised brass | Throws you, or your friend, on purpose |
+
+No trap kills from full health. Players can pick up a trap and place it again.
+
+## 6. How the computer makes a World
+
+One seed number decides everything. **Only the Host makes the World**, so two computers never have to get the same sums.
+
+1. **Lay the ground line.** Gentle hills, never a step over 3 blocks, a flat stretch of 40 at the middle.
+2. **Band the layers**, with wavy borders.
+3. **Place biomes** left to right: Tide Flats at both edges, the Archive near one, Glasshouse and Ice Stores on opposite sides, Lamp Streets in the middle, Heartworks below them.
+4. **Cut chambers for swinging**, not noise alone: 20 to 40 wide, 8 to 14 high, with a ceiling of sound stone. Inside: floors and ledges at most 3 apart upwards, gaps of 4 (jump), 8 (dash) or 16 with hooks (thread).
+5. **Join them** with tunnels at least 3 high and shafts with a ledge every 3 or a sound overhang every 5.
+6. **Roughen** walls with noise, never into the space steps 4 and 5 cleared.
+7. **Stamp handmade rooms:** boss places, ruins with treasure, Lamplighter's Rooms. Those that must stay whole get a shell that cannot be dug.
+8. **Lay ores** by depth: deeper is better.
+9. **Fill water** as still pools. Flowing comes with its own ticket.
+10. **Scatter finds** to the quota in section 8.
+11. **Set the start**, a lit lamp and the first Resident on the flat stretch.
+12. **Check** (below). A failed check repairs the spot; a failed repair makes that region again.
+
+### The checks
+
+A test walker moves over the finished blocks using **comfortable** moves (up 3, across 4, or 8 with a dash, thread 6), not the best possible ones. It must:
+
+- reach every boss place and every shelled room **from the start and back**, digging only ground the first pick can cut;
+- find a way out of every shell, and out of every pool deeper than 3;
+- find no shell that walls in the start.
+
+**What this can promise:** the main places can be reached. It cannot promise that players will not trap themselves by digging and building. For that: **hold Heal for 3 seconds, out of a fight, to return to your last lamp.** Nothing is lost.
+
+**Every required path can still be finished alone.** No door needs two players.
+
+## 7. Locks, when players can dig
+
+A height or a gap is no longer a lock, because you can dig or build past it. Locks are now:
+
+| Lock | Opened by |
+|---|---|
+| Hard ground | A better pick, from a boss's material |
+| Sealed brass shell | The boss that holds it |
+| Deep water, silt, shutters | Skim, Tailwind: shortcuts and treasure, not the only way |
+
+The Reel, Skim and Tailwind stay joys that save time and reach treasure.
+
+## 8. Reward per minute
+
+The rule: **never a screen with nothing that glints.** An explorer passes about 3000 blocks in a minute (a guess).
+
+| About every | You find | World quota |
+|---|---|---|
+| Screen | A pot, plant or ore glint | 2 per 350 blocks |
+| 1 minute | An ore vein, 6 to 15 blocks | 1 per 3000 |
+| 3 minutes | A chest | 1 per 10,000 (about 120 in a Small World) |
+| 5 minutes | A small biome or handmade room | 1 per 15,000 |
+| 15 minutes | A spare flame, a rare weapon or a movement item | 1 per 45,000 |
+| 30 to 60 minutes | A boss place | By hand |
+
+Each player gets their own chest contents. What rarity a find has is the Game Designer's (#19).
+
+## 9. Bosses in a World you can dig
+
+Preparing the ground is part of the fun. Hiding in it must not win.
+
+1. **Each boss has a place**, stamped in by hand, with a frame that cannot be dug.
+2. **Preparing counts:** platforms, hook posts, lamps and healing furniture stay.
+3. **Walls do not last:** any full block a player placed breaks when a boss attack touches it.
+4. **Each boss has one attack that passes through blocks**, shown clearly first.
+5. **Its weak point asks for movement**, never just standing and hitting.
+6. **Leave, and it resets:** 40 blocks away, the fight ends and the boss heals.
+7. **A boss woken elsewhere** needs open space of 40 by 20, or the summon refuses and says why.
+
+**The Bell:** it hangs in a Belfry on the Roofline, about 28 wide and 13 high inside, like today's arena. Platforms built before the fight help you reach its Clapper: that is allowed. A wall in front of the Sweep shatters. A Slam breaks placed floor and makes a hole you must swing over. The Toll passes through everything, so you dash through its gap. Digging a trench does not save you: it heals if nobody stands in its frame.
+
+## 10. The first playable step
+
+| Thing | Value |
+|---|---|
+| Size | 400 × 120 blocks (45 seconds across) |
+| Layers | Roofline (top 50), Under-streets (bottom 70) |
+| Biomes | Lamp Streets, Silt Streets |
+| One of each find | Brass ore, pot, chest, spare flame, Lampcap Cellar, Lamplighter's Room |
+| Boss place | One Belfry with the Bell (built) |
+
+It leaves out spreading, time, weather, traps and water.
+
+### A slice of it, 52 × 22 blocks
+
+```
+....................................................
+..........................................o.........
+..=====.............................................
+..=...=......................########...............
+..=...=....S.L.......p.......#......#...............
+################.....###########....#####....#######
+################.....###########....#####....#######
+###########......................########....#######
+########.............................###.....#######
+######.............o...........................#####
+#####...........................................####
+#####....c.............................vvv......####
+########.......####........####.......vvvv.....#####
+###############ddd#........#######################ss
+###############ddd#........######################sss
+################dd#........#sssssssssss##########sss
+#########.......................sssssssssss.....ssss
+########...F....................ssssssssssssssssssss
+########.......................sssssssssssssssssssss
+########ppp.....########sssssssssssssssssssssss..sss
+################ssssssssssssssssssssssssssssssssssss
+ssssssssssssssssssssssssssssssssssssssssssssssssssss
+```
+
+`#` stone (sound), `d` rubble and `s` silt (loose: no thread), `=` the Belfry's frame (drawn small here; the real one is about 28 by 13), `.` air, `S` start, `L` lamp, `o` hook, `c` chest, `F` spare flame, `p` pot, `v` brass ore.
+
+It is a sketch of what step 4 should cut: two chambers with ceilings to swing from, a shaft down, and ground to dig. It has not been walked by a checker.
+
+## For others
+
+- **Game Designer (#19):** pick speeds, block hardness, what the thread holds.
+- **Lead Programmer:** block data, sending it to Guests, and whether 400 × 120 and then 2000 × 600 fit 8 GB.
+- **Art Director:** 1-unit blocks, and each biome's look. Ground you can hold must look different from loose ground.
+- **Writer:** every name here.
+- **Level Designer next (#29):** the creatures.
