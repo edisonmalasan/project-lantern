@@ -1,6 +1,6 @@
 # Build 2: status and proof
 
-Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `4c7bb38` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
+Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `4e70027` on `next-playtest`. **That is not the final commit, so every check is repeated at the end.**
 
 - **Open** means there is no proof yet.
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
@@ -10,14 +10,14 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 | # | Must be true | Now | Proof so far |
 |---|---|---|---|
-| 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3, 6 and 8 are there. Still to come: the room and the new colours of Wick's lamp (1), sparks and thread (4), pictures for the displays (5), the old win sound to remove (7) |
+| 1 | All eight pieces on `next-playtest` | **Open** | Pieces 2, 3, 6, 7 and 8 are there. Still to come: the room and the new colours of Wick's lamp (1), sparks and thread (4), pictures for the displays (5) |
 | 2 | A fresh clone passes `tools/check.py` | **Open** | A fresh clone passed at `f3b2de9`. The script has passed its review. A fresh clone of the final commit must pass too. See below |
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Open** | See the next two tables |
-| 4 | QA read the final commit, 0 serious bugs | **Open** | No final commit yet |
+| 4 | QA read the final commit, 0 serious bugs | **Open** | No final commit yet. The Lead Programmer read everything together at `4c7bb38` and `4e70027`: pass, 0 serious bugs |
 | 5 | Art Director passed every picture, danger colours checked | **Open** | The Bell and its attacks pass. Wick's lamp fails the colour check. See below |
-| 6 | Every changed rule has a test | **Open** | 50 of 62 rules covered, 11 partly, 1 without a test: a swing on a thread that looked like a dash |
+| 6 | Every changed rule has a test | **Open** | 51 of 62 rules covered, 10 partly, 1 without a test: a swing on a thread that looked like a dash. The Gameplay Programmer is writing that test and two more |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Proven for `1544175`** | See below |
-| 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer's corrections are in. Their yes to the final sheet is open |
+| 8 | `next-build.md` is exact and the Lead Programmer agrees | **Open** | The Lead Programmer agrees to the sheet for `4e70027`, with three changes that are now in. It needs their yes again if more is merged |
 
 **Line 2.** The Lead Programmer ran `tools/check.py` in a fresh GitHub clone at `f3b2de9`, with a `game/Library` borrowed from another copy: all 7 checks passed, exit 0. Without a Library, three checks say NOT CHECKED and it ends with exit 1, as it should. It also passed in working copies at `b59ecd9` (Producer) and `086bb43` (Assistant Producer).
 
@@ -34,7 +34,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 
 - **Pass:** `game-bell`, `slam`, `sweep`, `toll`, `weak-point`, `bell-ends`, `what-hurts`.
 - **Colour check** of every visible pixel against the danger colours: 0% too close, except two. **Wick's lamp fails:** 50% of its glass and 54% of its flame are near the Snare's orange. The Artist has the new colours. The old red health bar also failed, and is gone since `7896fc2`.
-- **Open:** Wick's lamp again, the pictures for the displays, the room, sparks and thread.
+- **Open:** Wick's lamp again, the pictures for the displays (made in `4a41501`, not merged; the Art Director and UI/UX will judge them), the room, sparks and thread.
 
 **Line 7.** The zip is `game/Builds/ProjectLantern-2026-12-23-226fa4a.zip`, 41,580,099 bytes.
 
@@ -59,12 +59,12 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | | Jolt of the Bell when hit | `1735932` | Artist | As the Bell above | `BellArenaTests` |
 | | Sparks and thread | **Open** | Artist | **Open** | **Open** |
 | 5 | Health display, boss bar, prompts | `a5d2100`, `7b6795d`, `7896fc2` | UI/UX | Lead Programmer: returned with one fault, 4:3 windows. Fixed in `7896fc2`: pass. Producer: pass | `HudTests`, `PromptTests`, `CombatViewTests` |
-| | Their pictures. Plain shapes stand in until then | **Open** | Artist | **Open** | **Open** |
+| | Their pictures. Plain shapes stand in until then | **Open:** made in `4a41501`, not merged | Artist | **Open:** the Art Director and UI/UX | **Open** |
 | 6 | Pause menu, controls, settings | `97e7112`, `388d682` | Lead Programmer | Producer: pass, with one fault, the Controls page in a 4:3 window. Fixed in the next row | `MenuTests`, `GameOptionsTests` |
 | | Menus that fit any window | `c2372c8`, `6e640af` | Lead Programmer | Producer: pass. Gameplay Programmer: pass on the tests | `MenuTests` |
 | 7 | Music and ten sounds | `88d569a`, `6214ed5` | Sound Composer | QA: pass both times, 0 serious | `GameSoundTests`, `SoundFileTests`, `PlayerSoundTests`, `TetherSoundTests` |
 | | Old hit sounds removed, and the loop that could wait forever | `95dd31b` | Sound Composer | Producer: pass | `GameSoundTests` |
-| | Old win sound removed | **Open** | Sound Composer | **Open** | **Open** |
+| | Old win sound removed | `c51a4ce` | Sound Composer | Producer: pass | `GameSoundTests` |
 | 8 | Facts after a loss | `3d432ac` | Gameplay Programmer | Producer: pass | `BellLossTests`, `BellSnareTests`, `FriendTetherSupportTests` |
 | | The line on screen | `f56b6ba`, `7896fc2` | UI/UX | As the health display above | `LossLineTests` |
 
@@ -85,6 +85,17 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | `StartHealOnHost` and `ShowHurt` each send one more number | `bb25d9e` | Producer: pass on the commit |
 | `SpareOnOwnersScreen` removed | `3d432ac` | Producer: pass on the commit |
 | New shared value `healShown`, so a friend sees a heal | `b305cbc` | Gameplay Programmer: pass |
+
+## Smaller faults, known and not fixed
+
+None of these is serious.
+
+| Fault | What it does | Found by |
+|---|---|---|
+| `BellLook.LateUpdate` | A Guest who joins just after the Clapper broke, or after a win, sees the shards or lights again. Picture only | Lead Programmer |
+| `GameSound.cs:210` | Looks through every networked object in each frame and makes a little garbage | Lead Programmer |
+| `BellBoss.Defeated` | Only a test uses it now | Lead Programmer |
+| `PictureSheet` | A `.json` that is there but damaged would still stop the drawing. `tools/check.py` finds such a file before a build | Gameplay Programmer |
 
 ## Every changed rule since `226fa4a`, and its test
 
@@ -134,7 +145,7 @@ All tests are **written, not run**, except the last one.
 | Each attack, hit and revival is heard once, on both screens | `GameSoundTests.EachAttackIsHeardOnceOnBothScreens`, `PlayerSoundTests` (4 tests) |
 | A cut attack, a beaten Bell and a lost fight fall quiet | `GameSoundTests.AnAttackCutShortNeverLands`, `AnAttackStillGoingOnAGuestIsNotHeard...`, `TheBellFallsQuietWhenNobodyStands` |
 | The music follows the fight, and its layers play in step | `GameSoundTests.TheMusicFollowsTheFightAndFallsSilentAroundTheHour`, `TheLayersPlayInStep` |
-| Music and Effects levels work at once | **Partly:** `GameSoundTests.BothVolumesObeyTheSettingsAtOnce` covers `GameSound`. The old win sound in `BellLook` ignores the Effects level until it is removed |
+| Music and Effects levels work at once | `GameSoundTests.BothVolumesObeyTheSettingsAtOnce`. Since `c51a4ce`, only `GameSound` plays any sound |
 | Only the friend hears a thread take hold, once | `TetherSoundTests.OnlyTheFriendHearsTheThreadTakeHoldAndOnce` |
 | A swing on something shielded is heard as one clink | **Partly:** `BellArenaTests.ASwingAtTheWaitingBellClinksAndEarnsNothing` counts it. Nothing checks that `GameSound` plays it, and the old sound is gone |
 | Music plays on the start screen | **Partly:** `SoundFileTests` checks that the file exists, not that it plays |
