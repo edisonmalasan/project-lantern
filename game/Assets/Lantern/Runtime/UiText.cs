@@ -26,7 +26,7 @@ namespace Lantern
         public const string SettingsHint = "Left and right change a setting.";
         public const string Keyboard = "Keyboard and mouse";
         public const string Controller = "Controller (Xbox names in brackets)";
-        public const string HitTheClapper = "Hit the clapper to begin";
+        public const string HitTheClapper = "Hit the Clapper to begin";
         public const string BellSilenced = "The Bell is silent! It will hang again soon.";
         public const string StillOpeningRoom = "Steam is still opening a room. Press Invite again in a moment.";
         public const string ThenHostAgain = "Then choose Leave, press Play again and invite your friend.";
