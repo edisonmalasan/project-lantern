@@ -222,3 +222,111 @@ It never builds, never throws Poppers and never uses a friend.
 | C22 | full | Do two runs with the same seed give the same bytes, cells and Plan? |
 | C23 | full | For seeds 1 to 100, does the maker succeed within 20 attempts? |
 | C24 | full | Does one World take under 20 seconds on this PC? |
+
+## 4. When a check fails
+
+| | |
+|---|---|
+| **What** | Throw the whole World away. Add 1 to the attempt number. Run steps 1 to 12 again with the same seed |
+| **A step cannot place something** | (no room for a house, a find, a vein, after 200 tries) The same: a failed attempt |
+| **Give up** | After attempt 19 (20 attempts) |
+| **The player sees** | "This seed could not make a World. Try another one." The New World screen stays, with their choices kept and the seed text selected. Nothing is saved |
+| **While making** | "Making your World…" and a moving bar. Back cancels and saves nothing |
+| **The record** | The log gets the seed, the attempt and the number of every failed check |
+
+**Choice:** world.md says to repair a spot first. A repair is more code, harder to test and can break another check, and a small World is made in far under 20 seconds (a guess). So: a new attempt only.
+
+**A health test:** over seeds 1 to 1000, at least 950 pass at attempt 0. If not, a number here is wrong; do not raise the limit of 20.
+
+**Old Worlds never change:** a World is saved as its cells and Plan, with the maker's version number. Loading never runs the maker.
+
+## 5. The first test data
+
+A **test recipe**, 40 × 18: edge columns 0 and 39 and row 0; finds `T` 3 trees, `H` 1, `g` 1, `p` 2, `m` 1, `c` 1, `W` 1; near the start means within 12 columns and needs 4 brass; the Belfry's inside floor is the standing cell (24, 8). It runs C01 to C09. The top line is y = 17, the bottom y = 0.
+
+### Good: passes every check
+
+```
+E......................................E
+E......................................E
+E......................................E
+E......................................E
+E....................========..........E
+E....................=......=..........E
+E..........o.........=......=..........E
+E..T.................=......=..........E
+E..T.............................T.....E
+E..T.H...S...L..g................T..p..E
+E###########---########################E
+E###########..vvvv#####################E
+E###########...########################E
+E###........---...............####rr###E
+E#W#..........................ssss#####E
+E###.p..m........c............ssss#####E
+E##################hhhhhh#####ssss#####E
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+```
+
+### Broken A: the Belfry's doors are stone (must fail C04)
+
+```
+E......................................E
+E......................................E
+E......................................E
+E......................................E
+E....................========..........E
+E....................=......=..........E
+E..........o.........=......=..........E
+E..T.................=......=..........E
+E..T.................#......#....T.....E
+E..T.H...S...L..g....#......#....T..p..E
+E###########---########################E
+E###########..vvvv#####################E
+E###########...########################E
+E###........---...............####rr###E
+E#W#..........................ssss#####E
+E###.p..m........c............ssss#####E
+E##################hhhhhh#####ssss#####E
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+```
+
+C05 fails too, for the tree and pot beyond the walls.
+
+### Broken B: the chest is sealed in hard stone (must fail C05)
+
+```
+E......................................E
+E......................................E
+E......................................E
+E......................................E
+E....................========..........E
+E....................=......=..........E
+E..........o.........=......=..........E
+E..T.................=......=..........E
+E..T.............................T.....E
+E..T.H...S...L..g................T..p..E
+E###########---########################E
+E###########..vvvv#####################E
+E###########...########################E
+E###........---.hhh...........####rr###E
+E#W#............h.h...........ssss#####E
+E###.p..m.......hch...........ssss#####E
+E##################hhhhhh#####ssss#####E
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+```
+
+### Slopes: a tiny case
+
+Row 2 is the top. Only the two cells marked `^` in the second picture are ceiling slopes.
+
+```
+######        ######
+##..##        ##..##      top row: a one-wide notch stays square
+......        ......
+```
+
+```
+########      ########
+#####...      ####^...    a ceiling one step higher, two or more wide: marked
+##......      #^......
+```
