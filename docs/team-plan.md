@@ -53,7 +53,13 @@ One owner for each group of files at a time. Every piece is reviewed by somebody
 
 ## 3. What we build now: the playtest build
 
-Goal: a pair of friends asks for another round. All of it improves the fight that exists. The current plain-shapes zip stays as a fallback.
+**Goal: a playtest build that makes two friends ask for another round.** All of it improves the fight that exists. The current plain-shapes zip stays as a fallback.
+
+The goal is reached in three stages:
+
+1. **Written:** all eight pieces below are on `next-playtest`, they compile, somebody who did not make them has reviewed them, and QA has no serious problem left. This needs no Unity.
+2. **Tested:** the PC is safe again, every test passes, the user has played it for 15 minutes and approved the look, and there is a new zip.
+3. **Played:** three pairs of friends have played it. Only the user can arrange this.
 
 | # | Piece | Builds it | Checks it |
 |---|---|---|---|
