@@ -20,7 +20,8 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 | **2 A home** | Somebody moves in with you, and the first strange night comes | A fresh, larger World (800 × 240) with Bright and Dim | Nobody Home, Lost Property | A Resident lives in a room you built |
 | **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, Glass Cave, Sunk Ballroom, the Hush | Neverback | Four friends can each go their own way |
 | **4 Black water** | Water that flows, and everything the smallest version promises | Cisterns | The Little Minute | Gate 3: **the smallest version that deserves the name** |
-| **5 Our city** | Machines, carts, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | The Big Drip, Hold Still. Also The Movers and The Parade | People show each other what they built |
+| **5a Our city** | Machines, carts, towns, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | No boss: The Movers and The Parade | People show each other what they built |
+| **5b Wild nights** | Many more ways to fight and to get stronger, and five new nights to use them in | – | The Big Drip, Hold Still | You choose your evening: a raid, a play, a wild night |
 | **6 The Turning Point** | The first half of the story ends and the World changes for good | Frost Yard, Wave's Foot, Salt Flats, Locked Library, the Crumble, then the Hurry | Overdue, Special Delivery, Going Down, Long Patience | The water drops |
 | **7a High wind** | The second half: harder, faster, stranger | Windy Roofs, Drifting Roofs, the three Works | Once Around, Brass Contrary, Cross Stitch, Stop Press, Wrong Number | The next metal, Forge 7 |
 | **7b The Glasshouse** | Something grows towards your lamp | Wild Glasshouse | Late Bloomer, The One That Got Away, Tall Goodnight | Spreading slows down for good |
@@ -44,6 +45,10 @@ The user wants every feature of the [Terraria list](../research/terraria-feature
 | 7a, 7b | The push of a gale | Any Block switched, gates, statues, sliding slopes, golf, kites, music boxes, long lamps | A Tragedy, Visiting Day |
 | 8a | The last traps, the Wind organ | Fishing in molten brass | The Quarters, The Inspection |
 | 8b | 9 special and 38 secret seeds | – | The Fair, Last Shopping Night, The Grand Opera, Snowed Under |
+
+[**Gear and growing**](gear-and-growing.md) has its own table in section 10. In short: step 1 gets three foundations (Luck in every roll, picks and Blocks as numbers, things that remember what was joined into them); 5a the tools, Poppers and carts; 5b Luck, sets, shelves of potions, flasks, Lines and new kinds of weapons; 6 the Class Pins and vaults; 7a and 7b the trees and wings; 8a the best of everything; 8b the trophies and the hidden difficulty.
+
+**5a and 5b:** what is built, ridden or wired is 5a. What you fight with or against is 5b.
 
 **If something must wait, 8b waits first:** nothing on the way to the ending depends on it.
 

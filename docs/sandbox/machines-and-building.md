@@ -218,7 +218,7 @@ Courses at the World's start: none. It is what players build.
 | **Lost** | A kite whose string crosses a Block falls; walk to it |
 | **Kinds** | 12, each found or made once, shown in the notebook |
 | **Prize** | A flight of 1, 3 and 10 minutes over a World's life each gives a thing from the greenkeeper |
-| **Luck** | While it flies, +1 Luck for you (the Luck number of decision 33) |
+| **Luck** | While it flies, +5 [Luck](gear-and-growing.md#1-luck) for you |
 
 ## 8. Fishing, plants and small animals
 
@@ -236,7 +236,7 @@ Courses at the World's start: none. It is what players build.
 
 ### The wild night (step 5)
 
-**Sleepless Night:** 1 Dim in 4 that falls on a Blank moon face, once Old Hush is beaten. A clock-face moon glares, Mobs come twice as often, and a fishing line may bring up **a Mob**: 1 catch in 5, after a 1-second warning (the thread jerks and hums). Three kinds, only then, with their own finds. It never enters a Base.
+This is [The Long Dim](more-bosses-and-events.md#the-long-dim) of the boss sheet, and its rules hold (the two were written on the same day as two Events). Added from here: a fishing line brings up **a Mob** in 1 catch of 5, after a 1-second warning (the thread jerks and hums). There are three kinds, only then, with their own finds. They never enter a Base.
 
 ### Other liquids
 
@@ -280,4 +280,4 @@ The **gardener's sickle** (step 7) cuts 3 in a row, plants each again from the h
 - Sliding at 22 and switch clips both change the ground under a moving player: they need the digging trial's care.
 - Long lamps break "two ways to travel far". The Game Director may refuse them.
 - Twelve kites, a greenkeeper, three night Mobs and about 25 animals are much art for small joys.
-- The fishing and Luck numbers are untried, and Luck itself has no sheet yet.
+- The fishing numbers are untried.

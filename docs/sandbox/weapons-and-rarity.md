@@ -1,5 +1,7 @@
 # Weapons, rarity, armour and drops
 
+**Gear and growing wins where they differ** ([the sheet](gear-and-growing.md), 2026-12-24): a cage for each Class at every stage, up to seven Accessory slots, joining in several steps, Luck, Lines, and the kinds of weapons that this sheet left out.
+
 Written 2026-12-23 by the Game Designer for ticket #19 (map #17), after [decision 15](../decisions.md). Paper only: nothing here is built or played. Names are the Writer's, from [words and story](words-and-story.md). Places, weather and times of day follow [the World sheet](world.md) (#20). Numbers marked "calculated" come from a small script; the rest are first guesses to tune by playing.
 
 **The short version**
@@ -698,7 +700,7 @@ The notebook counts them, for each player.
 
 **The last one is ours.** Our Mobs are stopped people and machines still doing an old job. So the hundredth Trundler does not fight. It puts down its lamp and follows you home, one of each kind for each World. At first it only lives there, does its walk and can be greeted. Later each gets a small task: a Trundler carries things between two chests, a Downpipe waters the plants, a Moth Lamp goes round with a light. **Build the visitor first and the tasks one at a time.**
 
-No hidden luck: **left out on purpose.** Odds are what the notebook says.
+No hidden luck. There is an open number, [Luck](gear-and-growing.md#1-luck), from step 5 on, and the notebook shows the odds with and without it.
 
 ### More Mobs, or fewer
 

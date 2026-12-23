@@ -56,7 +56,9 @@ A World has the Hush **or** the Crumble, so nothing may need the one you do not 
 | **Drill** | 6 | A third faster than your pick, but **loud**: Mobs within a screen come to look. Never faster than running |
 | **Chain saw** | 6 | A tree in one go. Just as loud |
 
-### Six stations, and that is all
+### Six stations
+
+Four more come from step 5 on, for new kinds of things: [gear and growing](gear-and-growing.md), section 7.
 
 | Station | For |
 |---|---|
@@ -256,7 +258,7 @@ In an hour of mixed play (guess): 90 Mobs, 10 chests at 10 Mobs' worth each, 60 
 
 ## 5. Growing, cooking, brewing and fishing
 
-**Never needed, always nice.** The limits keep it so: **one dish and two potions** work at the same time, and no more. A dish lasts 10 minutes, a potion 5. Falling does not end them.
+**Never needed, always nice.** The limits keep it so: **one dish and two potions** work at the same time, and no more (from step 5 on [five shelves](gear-and-growing.md#how-many-at-once)). A dish lasts 10 minutes, a potion 5. Falling does not end them.
 
 ### Growing: your Light is the water
 
