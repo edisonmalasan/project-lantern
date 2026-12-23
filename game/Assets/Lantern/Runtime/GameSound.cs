@@ -104,6 +104,12 @@ namespace Lantern
         /// <summary>For tests: how often this effect has been played.</summary>
         internal int Played(GameEffect effect) => played[(int)effect];
 
+        /// <summary>For tests: a warning is being played. Also right on a PC with no sound device.</summary>
+        internal bool IsWarning { get; private set; }
+
+        /// <summary>For tests: where the Bell's strikes come from.</summary>
+        internal AudioSource Bell => bell;
+
         internal IReadOnlyList<AudioSource> Music => music;
 
         /// <summary>How present a layer of the music is, from 0 to 1, before the player's own choice of volume.</summary>
@@ -247,13 +253,21 @@ namespace Lantern
             if (attack != pattern)
             {
                 pattern = attack;
-                warning.Stop();
+                StopWarning();
                 warned = false;
                 strikesHeard = attack != null ? StrikesBy(attack, time) : 0;
+            }
+            // A Guest can hear that the Bell is beaten before it hears that the attack is off.
+            if (phase == BellPhase.Defeated)
+            {
+                StopWarning();
+                return;
             }
             if (attack == null || time < 0f)
                 return;
 
+            if (time >= attack.Warning)
+                IsWarning = false;
             bell.panStereo = warning.panStereo = Side();
             if (!warned)
             {
@@ -293,10 +307,17 @@ namespace Lantern
             if (clip == null)
                 return;
 
+            IsWarning = true;
             warning.clip = clip;
             warning.pitch = clip.length / attack.Warning;
             warning.time = Mathf.Clamp(time * warning.pitch, 0f, clip.length * 0.99f);
             warning.Play();
+        }
+
+        private void StopWarning()
+        {
+            IsWarning = false;
+            warning.Stop();
         }
 
         private float Side()
