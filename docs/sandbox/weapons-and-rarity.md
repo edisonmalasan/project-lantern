@@ -301,6 +301,8 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** friends who attack on the beat join in and count too.
 - **Show a friend because** the four of you are the music.
 
+**In which step each one is built, and four more (59 to 62): [all weapons, step by step](weapons-by-step.md).**
+
 ### What a new weapon must pass
 
 Forty is the start, not the end. Each new one answers four questions with yes: Does it have a trick no other has? Can a friend join in? Would you still smile without seeing its damage number? Can you tell it from the others by its outline alone?
@@ -407,6 +409,34 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 - **Joining:** two Accessories can be joined at the Clock Bench into one that does both and fills one slot. Only once, so no endless chains.
 - **Never allowed:** one that stops a boss's hit, one that removes a warning, one that makes the thread longer than the camera shows.
 - **Examples:** *Felt Soles* (**moving**: your steps and landings make no sound, so sleeping Mobs stay asleep), *Stopped Button* (**standing still**: after one second without moving, Mobs take you for one of the stopped people and forget you, until you move or hit. Bosses are not fooled), its twin from the Crumble, *Loose Button* (**falling**: after half a second of falling without your thread, Mobs lose you, until one second after you land, or you hit something or take hold. Bosses are not fooled), *Porter's Grips* (on ice you stop when you let go, and still keep your speed while you run), *Spare Fuse* (your lamp lights twice as far for 5 seconds after a heal), *Second Knot* (hold on to a hook that has let go for half a second more), *Ear Trumpet* (ticks faster near something Striking or better).
+
+#### Moving Accessories
+
+Our movement is the best thing in the game, so each of these is **a new way to move, not a bigger number**. First guesses, not played.
+
+1. **Nothing gives height for nothing.** You pay with speed, with a fall, or with the one use you have.
+2. **Standing on ground or taking hold of a thread fills all of them again,** as it does for the dash today. So the thread makes every one of them better, and none replaces it.
+3. **Nothing is faster than a good swing** (22 a second), and nothing passes through a Block.
+4. **No new buttons,** and never two for the same press. Like all of a kind, at most two at once.
+5. **Never the only key** to a place. Every boss is made for bare legs. If one of these makes a warning meaningless, we change the Accessory, not the boss.
+6. Your own PC moves you, as always. Friends see the pose, and the paper step as a real thing.
+
+| Accessory | Press | What it does | With thread or friend | From, step |
+|---|---|---|---|---|
+| **Lead Soles** | Dash while holding down, in the air | You drop like a stone, 30 a second. Jump within 0.3 s of landing and you go higher: a quarter of what you fell, at most 4 Blocks more. Small Mobs beside you fall over | Let go at the top of a swing and stamp. **A shaft you dug is a spring** | Trunks of Silt Rises, stage 2. Step 3 |
+| **Buffers** | Dash into a wall | It throws you back and 4 Blocks up, and the dash is ready again. Each wall once, until ground or thread | Dash into a friend, and both of you fly apart | Tram Riders, stage 4. Step 5 |
+| **Second Step** | Jump, in the air | A paper step unfolds under you and you jump 2.5 Blocks. **It stays for 3 seconds and holds anybody** | You climb, and a friend climbs after you on your steps | Far side of the Pin Cellar, stage 4. Step 6 |
+| **Running Start** | None: run 2 seconds without stopping | From 9 to 12 a second, with sparks at your heels. A wall, a hit or turning round ends it | Take a thread at that speed and it goes into the swing. **It asks for a street, so you build one** | Buried carts of the Salt Flats, stage 5. Step 6 |
+| **Glider** | Hold jump while you fall | You sink only 3 a second and go forward 11. Speed from a swing lasts longer. Warm air lifts you | A friend hangs on your thread below: together you sink 6 a second | Made (recipe in the crafting sheet), stage 5. Step 7 |
+| **Folding Wings** | Hold jump while you fall | **Speed becomes height, height becomes speed.** Dive and pull up, and you get four fifths of the height back; from the fastest swing about 3.5 Blocks. Standing still they do nothing | The way up is: swing, let go, pull up, take the next thread | Sky chest of the Drifting Roofs, stage 6. Step 7 |
+
+Already ours: *Good Catch* (hold a wall for a second), *Tail Feather* (turn once in a dash), *Porter's Grips* (ice), *Felt Soles* (silent). The Reel, Skim and Tailwind come from bosses, are yours for good and take no slot.
+
+**Joined at the Clock Bench,** the best pairs are Lead Soles with Second Step (stamp, bounce, step) and Buffers with Tail Feather. Glider and Folding Wings share a press, so they cannot be worn together or joined.
+
+**Left out on purpose:** wings that beat you upwards for as long as you like, a dash through walls, many jumps in a row. With them nobody would dig a shaft or throw a thread again.
+
+**Try first:** Lead Soles. They are cheap, they need holes, and they show at once whether a new move beside the thread is fun.
 
 **Something to ride** has a slot of its own and is not an Accessory. The first is the *Folding Wheel* from the Stilt Wheel: turn its key, and a small Stilt Wheel unfolds that you can ride for as long as you like. You can swing the blade from it, but heal only on foot. It folds up when a boss wakes.
 

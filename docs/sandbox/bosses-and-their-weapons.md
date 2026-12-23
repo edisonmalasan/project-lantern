@@ -360,7 +360,7 @@ Numbers go on from the first forty. The rules are the same: how hard a weapon hi
 | Past Midnight | 1 | 1 | 2 | 1 | 5 |
 | **All** | **13** | **14** | **16** | **15** | **58** |
 
-Steel has the fewest and Spark the most. The next new weapons should be Steel.
+Steel has the fewest and Spark the most, so three of the [four newest](weapons-by-step.md#4-the-new-ones) (59 to 62) are Steel. They are not counted here.
 
 **Closest to each other, so watch them:** One Second Late and Once More both repeat attacks (one is yours alone and one second old, the other is everybody's and five). Call and Answer, Longest Bow and Hand-Me-Down all shine with a friend and have a way alone. If a trial shows that two feel the same, one changes.
 
