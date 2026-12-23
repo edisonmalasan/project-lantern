@@ -23,6 +23,7 @@ namespace Lantern
         private void Start()
         {
             session = GameSession.Current;
+            GameSound.OnStartScreen(gameObject);
 
             RectTransform column = MenuUi.Column(transform, "Start menu", new Color(0.07f, 0.08f, 0.12f));
             menu = column.parent.gameObject;
