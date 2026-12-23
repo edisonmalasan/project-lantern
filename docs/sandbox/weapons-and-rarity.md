@@ -23,7 +23,7 @@ You are not locked in. Your class is simply what you hold and wear. Armour sets 
 
 **Rules for all four**
 
-- **Controls stay as they are.** Attack, hold attack, aim, Tether. One trick for each weapon, no extra buttons.
+- **Controls stay as they are.** Attack, hold attack, aim, Tether. One trick for each weapon, no extra buttons. A big cast is Heal held with attack, because Heal is the button that spends Light: to be tried, since a hurried healer might cast instead. All buttons are in [screens and controls](screens-and-controls.md).
 - **Flight never runs out.** Plain shots are free. Crafted *loads* (rope, chime, frost) add an effect and are used up.
 - **Flame does not get a second bar.** Free casts earn Light when they hit, as the blade does now. A friend can pass you Light for one more big cast. That already works in our game.
 - **Flock:** a helper needs a *key*. You start with one, and find or wear more, up to four. You also hold a light baton that hits and points.

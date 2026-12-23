@@ -159,7 +159,7 @@ A test walker moves over the finished blocks using **comfortable** moves (up 3, 
 - find a way out of every shell, and out of every pool deeper than 3;
 - find no shell that walls in the start.
 
-**What this can promise:** the main places can be reached. It cannot promise that players will not trap themselves by digging and building. For that: **hold Heal for 3 seconds, out of a fight, to return to your last lamp.** Nothing is lost.
+**What this can promise:** the main places can be reached. It cannot promise that players will not trap themselves by digging and building. For that: **hold Heal for 3 seconds, out of a fight, to return to your last lamp.** Nothing is lost. It counts only from a new press, when no heal can start and no friend is on your thread ([screens](screens-and-controls.md), section 1).
 
 **Every required path can still be finished alone.** No door needs two players.
 
