@@ -10,6 +10,14 @@ namespace Lantern.Rules
         Protected = 2,
         /// <summary>There is no Block to dig.</summary>
         NothingThere = 3,
-        PickTooWeak = 4
+        PickTooWeak = 4,
+        /// <summary>A Block is there already.</summary>
+        Taken = 5,
+        /// <summary>No Block beside it and no wall behind it.</summary>
+        NothingToHoldOn = 6,
+        /// <summary>A player or Mob stands where the Block would be.</summary>
+        SomebodyThere = 7,
+        /// <summary>Air, a Frame, or something this game does not know.</summary>
+        CannotBePlaced = 8
     }
 }
