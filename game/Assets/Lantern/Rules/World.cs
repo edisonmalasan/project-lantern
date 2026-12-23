@@ -10,6 +10,9 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class World
     {
+        /// <summary>240 MB. The largest World we plan, 5000 x 1200, has 6 million.</summary>
+        private const int MostBlocks = 40_000_000;
+
         public readonly int Width, Height;
 
         private readonly int chunksWide, chunksHigh;
@@ -23,6 +26,8 @@ namespace Lantern.Rules
                 throw new ArgumentOutOfRangeException(nameof(width), width, "A World is 1 to 65535 Blocks wide.");
             if (height < 1 || height > ushort.MaxValue)
                 throw new ArgumentOutOfRangeException(nameof(height), height, "A World is 1 to 65535 Blocks high.");
+            if ((long)width * height > MostBlocks)
+                throw new ArgumentOutOfRangeException(nameof(height), height, $"A World has at most {MostBlocks} Blocks, and {width} x {height} is more.");
 
             Width = width;
             Height = height;
@@ -76,7 +81,11 @@ namespace Lantern.Rules
         /// The Chunk as bytes, to be sent to a Guest or written to a file. They hold their own place, so they cannot
         /// be unpacked at a wrong one.
         /// </summary>
-        public byte[] Pack(Chunk chunk) => PackedChunk.Write(this, chunk);
+        public byte[] Pack(Chunk chunk)
+        {
+            IndexOf(chunk); // Throws outside the World, where the place would be written down as another one's.
+            return PackedChunk.Write(this, chunk);
+        }
 
         /// <summary>
         /// Puts a packed Chunk in its place and says which it was. Throws InvalidDataException, and changes nothing,

@@ -57,6 +57,7 @@ namespace Lantern.Rules
         internal const BlockKind NewestKind = BlockKind.BrassOre;
         internal const WallKind NewestWall = WallKind.Stone;
         internal const BlockShape NewestShape = BlockShape.CeilingRisesLeft;
+        internal const Sickness NewestSickness = Sickness.Hurry;
 
         public readonly BlockKind Kind;
         public readonly WallKind Wall;
@@ -98,7 +99,9 @@ namespace Lantern.Rules
         public Block Placed(BlockKind kind, BlockShape shape = BlockShape.Full) => new Block(kind, shape, Wall, PlacedBit);
 
         /// <summary>The same Block turned by an evil, or healed with Sickness.None.</summary>
-        public Block Turned(Sickness sickness) => new Block(Kind, Shape, Wall, Marks & ~SickBits | (int)sickness);
+        public Block Turned(Sickness sickness) => sickness <= NewestSickness
+            ? new Block(Kind, Shape, Wall, Marks & ~SickBits | (int)sickness)
+            : throw new ArgumentOutOfRangeException(nameof(sickness), sickness, "There is no such sickness.");
 
         /// <summary>The same Block switched off or on by a machine.</summary>
         public Block Switched(bool off) => new Block(Kind, Shape, Wall, off ? Marks | OffBit : Marks & ~OffBit);

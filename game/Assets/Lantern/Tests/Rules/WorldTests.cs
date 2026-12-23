@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -55,6 +56,35 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentOutOfRangeException>(() => new World(wrong, 120));
             Assert.Throws<ArgumentOutOfRangeException>(() => new World(400, wrong));
             Assert.IsTrue(new World(400, 120).Contains(new Spot(399, 119)));
+        }
+
+        [Test]
+        public void AWorldTooBigForMemoryIsRefusedWithAReason()
+        {
+            // The first is just too big; the others would count past what an int can hold.
+            foreach ((int width, int height) in new[] { (40000, 1001), (65535, 65535), (65535, 65534) })
+            {
+                var refused = Assert.Throws<ArgumentOutOfRangeException>(() => new World(width, height));
+                StringAssert.Contains("40000000 Blocks", refused.Message);
+            }
+        }
+
+        [Test]
+        public void SpotsLeftOfAndBelowTheWorldAreInChunksOfTheirOwn()
+        {
+            Assert.AreEqual(new Chunk(-1, -1), Chunk.Of(new Spot(-1, -1)));
+            Assert.AreEqual(new Chunk(-1, 0), Chunk.Of(new Spot(-32, 31)));
+            Assert.AreEqual(new Chunk(0, -2), Chunk.Of(new Spot(0, -33)));
+        }
+
+        [Test]
+        public void AChunkOutsideTheWorldCannotBePacked()
+        {
+            var world = new World(400, 120);
+
+            // 65536 would be written down as 0: a Chunk full of Frame for the place of the real one.
+            foreach (Chunk chunk in new[] { new Chunk(65536, 0), new Chunk(0, 65536), new Chunk(-1, 0), new Chunk(0, -1), new Chunk(13, 0), new Chunk(0, 4) })
+                Assert.Throws<ArgumentOutOfRangeException>(() => world.Pack(chunk), chunk.ToString());
         }
 
         [Test]
@@ -126,6 +156,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(default(Block), old.Dug());
             Assert.AreEqual(default(Block).Placed(BlockKind.Timber), old.Placed(BlockKind.Timber));
             Assert.AreEqual(default(Block), default(Block).Turned(Sickness.Hurry).Switched(true), "Air has no marks.");
+        }
+
+        [Test]
+        public void ASicknessThatDoesNotExistIsRefusedAndNeverBecomesAnotherMark([Values(4, 8, 16, 255)] int number)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new Block(BlockKind.Stone).Turned((Sickness)number));
         }
 
         [Test]
@@ -247,12 +283,89 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AChunkWithABlockThisGameDoesNotKnowIsRefused()
         {
-            var newer = new World(100, 100);
-            newer[new Spot(3, 3)] = new Block((BlockKind)60000);
+            byte[] good = Cave(100, 100).Pack(new Chunk(1, 1));
+            var world = new World(100, 100);
 
-            AssertRefused(new World(100, 100), newer.Pack(new Chunk(0, 0)), "a kind from a newer game");
-            newer[new Spot(3, 3)] = new Block(BlockKind.Stone).Turned((Sickness)16);
-            AssertRefused(new World(100, 100), newer.Pack(new Chunk(0, 0)), "a mark from a newer game");
+            // The first number past what this game knows, and one far past it, in the very last Block: everything
+            // before it is good, and must not be put in the World either.
+            void Refused(int plane, int number, string what) =>
+                AssertRefused(world, Forged(good, blocks: all => all[Spots * (plane + 1) - 1] = (byte)number), what);
+            Refused(0, (int)Last<BlockKind>() + 1, "the next kind");
+            Refused(1, 200, "a far kind");
+            Refused(2, (int)Last<WallKind>() + 1, "the next wall");
+            Refused(3, 200, "a far wall");
+            Refused(4, (int)Last<BlockShape>() + 1, "the next shape");
+            Refused(5, 16, "the next mark");
+
+            AssertSame(new World(100, 100), world);
+            Assert.IsTrue(world.Chunks.All(chunk => world.VersionOf(chunk) == 1));
+        }
+
+        [Test]
+        public void AChunkInAnotherFormatOrPlaceIsRefusedEvenIfUndamaged()
+        {
+            byte[] good = Cave(100, 100).Pack(new Chunk(1, 1));
+            var world = new World(100, 100);
+
+            AssertRefused(world, Forged(good, head: head => head[0] = 0), "format 0");
+            AssertRefused(world, Forged(good, head: head => head[0] = 2), "format 2");
+            AssertRefused(world, Forged(good, head: head => head[5] = 4), "right of the World");
+            AssertRefused(world, Forged(good, head: head => head[7] = 4), "above the World");
+            AssertSame(new World(100, 100), world);
+        }
+
+        [Test]
+        public void AChunkWithTooFewOrTooManyBlocksIsRefused()
+        {
+            byte[] good = Cave(100, 100).Pack(new Chunk(1, 1));
+            var world = new World(100, 100);
+
+            AssertRefused(world, Forged(good, length: Spots * 6 - 1), "one byte too few");
+            AssertRefused(world, Forged(good, length: Spots * 6 + 1), "one byte too many");
+            AssertRefused(world, Forged(good, length: 0), "none");
+            AssertSame(new World(100, 100), world);
+        }
+
+        [Test]
+        public void NothingIsNotAChunk()
+        {
+            Assert.Throws<ArgumentNullException>(() => new World(100, 100).Unpack(null));
+        }
+
+        [Test]
+        public void AForgedChunkWithNothingChangedIsAccepted()
+        {
+            World sent = Cave(100, 100), received = new World(100, 100);
+            foreach (Chunk chunk in sent.Chunks)
+                received.Unpack(Forged(sent.Pack(chunk)));
+            AssertSame(sent, received);
+        }
+
+        private const int Spots = Chunk.Size * Chunk.Size, HeadBytes = 9;
+
+        /// <summary>
+        /// A packed Chunk opened, changed and closed again with a right check number, as another game could make it.
+        /// </summary>
+        private static byte[] Forged(byte[] packed, Action<byte[]> head = null, Action<byte[]> blocks = null, int length = Spots * 6)
+        {
+            byte[] first = packed.Take(HeadBytes).ToArray();
+            head?.Invoke(first);
+
+            var plain = new MemoryStream();
+            using (var opener = new DeflateStream(new MemoryStream(packed, HeadBytes, packed.Length - HeadBytes - 4), CompressionMode.Decompress))
+                opener.CopyTo(plain);
+            byte[] all = plain.ToArray();
+            blocks?.Invoke(all);
+            Array.Resize(ref all, length);
+
+            var forged = new MemoryStream();
+            forged.Write(first, 0, first.Length);
+            using (var squeezer = new DeflateStream(forged, CompressionLevel.Fastest, leaveOpen: true))
+                squeezer.Write(all, 0, all.Length);
+            uint check = 2166136261;
+            foreach (byte one in forged.ToArray())
+                check = unchecked((check ^ one) * 16777619);
+            return forged.ToArray().Concat(BitConverter.GetBytes(check)).ToArray();
         }
 
         private static void AssertRefused(World world, byte[] packed, string what) =>
