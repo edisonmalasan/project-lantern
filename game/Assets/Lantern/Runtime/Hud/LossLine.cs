@@ -5,8 +5,8 @@ namespace Lantern
     /// <summary>
     /// The words after a lost attempt: how close it was, and one thing the players did for each other. They come
     /// with the fade to black and stay a while over the restarted room, where play has already begun again, so they
-    /// stand under the boss bar, above the hanging Bell. It is drawn with OnGUI, as the black is: nothing else can be
-    /// in front of that. It is switched off, and costs nothing, while there is nothing to say.
+    /// stand under the boss bar, above the hanging Bell. It is drawn with OnGUI, which is
+    /// in front of every layer, so also of the black. It is switched off, and costs nothing, while there is nothing to say.
     /// </summary>
     public sealed class LossLine : MonoBehaviour
     {
@@ -15,7 +15,7 @@ namespace Lantern
         private const float AppearSeconds = 0.25f, GoSeconds = 0.4f;
         // On a screen of 1920 by 1080, like everything in HudParts.
         private const float Top = 124f, LineHeight = 44f, WordSize = 34f, ShadowOffset = 2f;
-        // In front of GhostView's black, which is at -100. Lower is nearer.
+        // In front of anything else drawn with OnGUI. Lower is nearer.
         private const int Depth = -200;
 
         private readonly GUIContent words = new();

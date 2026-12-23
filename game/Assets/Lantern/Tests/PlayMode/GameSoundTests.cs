@@ -103,6 +103,7 @@ namespace Lantern.Tests
             for (int swing = 1; swing <= 2; swing++)
             {
                 Assert.IsTrue(swinger.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+                Assert.Greater(Sparks.Of(swinger.gameObject).Shown, 3, "Whoever swung sees grey sparks.");
                 yield return HoldAt(swinger, there, 0.6f);
                 Assert.AreEqual(swing, own.Played(GameEffect.BladeClink), "One clink for each swing.");
             }

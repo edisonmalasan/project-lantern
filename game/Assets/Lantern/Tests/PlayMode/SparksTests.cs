@@ -67,6 +67,7 @@ namespace Lantern.Tests
             var thing = new GameObject("Line");
             var line = thing.AddComponent<LineRenderer>();
             line.positionCount = 2;
+            line.widthMultiplier = 0.1f; // Unity's own is 1, far wider than any thread.
             line.enabled = false;
             var look = thing.AddComponent<ThreadLook>();
             try

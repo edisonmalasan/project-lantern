@@ -144,6 +144,75 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator AHitThatCountsMakesSparksWhereItLandedOnTheAttackersScreenOnly()
+        {
+            yield return Connect(badConnection: true);
+            yield return SpawnDummy(BesideGuest, (_, onGuest) => dummyOnGuest = onGuest);
+            yield return HostGuestRig.WaitUntil(
+                () => SparksOf(guest).Shown == 0 && SparksOf(guestOnHost).Shown == 0, "the dust of arriving to settle");
+
+            Assert.IsTrue(guest.GetComponent<LanternBlade>().Swing(SwingDirection.Right));
+            Assert.Greater(SparksOf(guest).Shown, 3, "At once, before the Host has counted it.");
+            SpriteRenderer burst = Object.FindObjectsByType<SpriteRenderer>()
+                .Single(piece => piece.enabled && piece.name == "Spark" && piece.sprite.name == "hit-burst");
+            Vector2 landed = dummyOnGuest.GetComponent<Collider2D>().ClosestPoint(guest.transform.position);
+            Assert.Less(Vector2.Distance(landed, burst.transform.position), 0.1f);
+
+            // Longer than the swing takes to reach the friend's screen.
+            for (float until = Time.time + 0.5f; Time.time < until;)
+            {
+                Assert.AreEqual(0, SparksOf(guestOnHost).Shown);
+                yield return null;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ALandingAndADashRaiseDustOnBothScreensAndRunningDoesNot()
+        {
+            yield return Connect(badConnection: true);
+            guestInput.Move = 1f;
+            yield return BothShow(SpiritMove.Run, 1f);
+            yield return HostGuestRig.WaitUntil(
+                () => SparksOf(guest).Shown == 0 && SparksOf(guestOnHost).Shown == 0, "the dust of arriving to settle");
+            for (float until = Time.time + 0.5f; Time.time < until;)
+            {
+                Assert.AreEqual(0, SparksOf(guest).Shown + SparksOf(guestOnHost).Shown, "Running raises none.");
+                yield return null;
+            }
+
+            guestInput.Move = 0f;
+            yield return BothShow(SpiritMove.Idle, 1f);
+            guestInput.PressJump();
+            yield return HostGuestRig.WaitUntil(() => !Movement(guest).IsGrounded, "the jump");
+            yield return BothRaiseDust("the landing");
+            Assert.IsTrue(Movement(guest).IsGrounded, "It came with the landing.");
+
+            yield return HostGuestRig.WaitUntil(
+                () => SparksOf(guest).Shown == 0 && SparksOf(guestOnHost).Shown == 0, "that dust to settle");
+            guestInput.PressDash();
+            yield return BothRaiseDust("the dash");
+        }
+
+        [Test]
+        public void AFallingCoatNeverLiftsPastTheBody([Values(-9f, 0f, 9f)] float ahead)
+        {
+            // How far each strip may swing out in a fast fall, from the back to the front.
+            float[] most = { 60f, 45f, 24f, 45f, 60f };
+            var puppet = new SpiritPuppet(SpiritPictures.Motion);
+            puppet.Play(SpiritMove.Jump);
+            for (int frame = 0; frame < 20; frame++)
+                puppet.Update(1f / 60f, ahead, 15f);
+
+            puppet.Play(SpiritMove.Fall);
+            for (int frame = 0; frame < 120; frame++)
+            {
+                puppet.Update(1f / 60f, ahead, -20f);
+                for (int strip = 0; strip < most.Length; strip++)
+                    Assert.LessOrEqual(Mathf.Abs(puppet.Pose.strips[strip]), most[strip] + 0.01f, $"Strip {strip} in frame {frame}.");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator AFallenLanternSpiritTurnsIntoAGhostAndBackOnBothScreens()
         {
             yield return Connect(badConnection: true);
@@ -211,6 +280,22 @@ namespace Lantern.Tests
                 },
                 $"both screens to show {move}", 5f);
         }
+
+        /// <summary>Waits until each screen has shown it, not always in the same moment.</summary>
+        private IEnumerator BothRaiseDust(string of)
+        {
+            bool own = false, friend = false;
+            yield return HostGuestRig.WaitUntil(
+                () =>
+                {
+                    own |= SparksOf(guest).Shown > 0;
+                    friend |= SparksOf(guestOnHost).Shown > 0;
+                    return own && friend;
+                },
+                $"both screens to show the dust of {of}", 3f);
+        }
+
+        private static Sparks SparksOf(LanternVitals spirit) => Sparks.Of(spirit.gameObject);
 
         private static SpiritFigure Figure(LanternVitals spirit) => spirit.GetComponent<SpiritFigure>();
 
