@@ -332,7 +332,7 @@ Those that the trees need, and one for every job that nobody did yet.
 | *Class Pins*, four | trade | 8% more damage with your Class, and its Tether move is ready a third sooner | Long Patience: each player chooses one. The others by undo water | 6 |
 | *Full Row* | trade | All four Pins joined: 8% for whatever you hold | Joining Bench | 8 |
 | *Second Wrist* | trade | Dig and place 15% faster | Locked chests of the Deep Halls | 5 |
-| *Night Light* | light | Drinks a Light potion by itself when you want a Big Spark and have too little | 1 Light potion of each kind, 4 singing nickel | 6 |
+| *Night Light* | light | Drinks a Light potion by itself when you want a Big Spark and have too little | 3 Light potions, 4 singing nickel | 6 |
 | *Third Step* | moving | A second paper step in the same jump, 1.5 high | Late Bloomer's hall, in the crown | 7 |
 | **Paper Stairs** | moving | *Second Step* + *Third Step* joined: 2.5, then 1.5 | Joining Bench | 7 |
 | *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Moth Loft, 1 in 40 | 7 |
@@ -373,7 +373,7 @@ One slot, key V. Blade yes, healing on foot, folded away when a boss wakes (exce
 | **Newspaper Heron** | flying | 4 s up and down as you like, then it glides | as it is | 7 |
 | **Paper Airship** | flying, late | 12 s, 10 a second, two seats. Fills on the ground in 3 s | The Inspection, 1 in 20 | 8 |
 | **The Burrower** | digging | A drill car: 4 high, 6 Blocks a second through all up to hardness 8, everything goes into your bag. Loud. Not in Bases, not in boss places | Works pick, 10 thunder tin, 6 talking wire, 8 dawn metal | 8 |
-| **Hold Still's Shadow** | to show off | A camera on three legs that walks. Folding Wheel's numbers | Hold Still in Very Hard, surely. Each boss in Very Hard has one such look, first three of them | 8 |
+| **Six walking trophies** | to show off | Look like a small boss (the camera on three legs, the lift, the carousel, the piano, the bud, the little sun), ride like the Folding Wheel | That boss in Very Hard, surely | 8 |
 
 ### Changing shape
 
@@ -381,11 +381,11 @@ Uses the slot and key of riding. You **are** it. No weapon, no heal, warnings an
 
 | Shape | Size | What it can | From | Step |
 |---|---|---|---|---|
-| **Button** | 1 × 1 | Rolls: 9 on the flat, up to 20 downhill, bounces, fits through holes 1 high | Button Thief, 1 in 100 | 5 |
-| **Minnow** | 1 × 1 | Swims 14 a second, breathes water, flops on land | The Little Minute, instead of its trophy, 1 in 10 | 6 |
-| **Paper Moth** | 1 × 1 | Flutters: 5 a second, up too, for 6 s, then it must sit down, on a wall if need be | Moth Lamp in the Dim, 1 in 200 | 7 |
+| **Button** | 0.4 | Rolls: 9 on the flat, up to 20 downhill, bounces, **fits through gaps half a Block high** | Button Thief, 1 in 100 | 5 |
+| **Minnow** | 0.4 | Swims 14 a second, breathes water, flops on land | The Little Minute, instead of its trophy, 1 in 10 | 6 |
+| **Paper Moth** | 0.4 | Flutters: 5 a second, up too, for 6 s, then it must sit down, on a wall if need be | Moth Lamp in the Dim, 1 in 200 | 7 |
 
-You turn back only where there is room for you (2 high); if there is none, a soft *no*.
+You turn back only where there is room for you (one free Spot); if there is none, a soft *no*. A half-high gap never leads to anything that you need.
 
 ### Carts and rails
 
@@ -397,4 +397,131 @@ You turn back only where there is room for you (2 high); if there is none, a sof
 | **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works | 7 |
 | **Rails** | plain; **buffer** (sends you back); **station** (stops, press to go on); **sprung** (pushes to full speed); **switch** (by wire, or lean with up and down) | 5, switch 7 |
 | **Off the end** | You fly on as you came, cart and all, and land on the next rail if one is there, up to 12 Blocks | 5 |
+
+## 5. Potions, flasks, Lines, and weapons of new kinds
+
+### How many at once
+
+"Two potions" was too few for all that comes now, and "as many as you like" is a wall of small pictures. So **five shelves:**
+
+| Shelf | How many work at once | What stands on it |
+|---|---|---|
+| **Fight** | 2 | marked F below |
+| **Work** | 2 | marked W below |
+| **Luck** | 1 | the Luck potion |
+| **Dish** | 1 | the dishes, as they are |
+| **Flask** | 1 | the flasks |
+
+A third Fight potion pushes out the older one, and the game says so first. Healing potions, Light potions and those that work at once stand on no shelf. Falling ends none. A World setting, "Full Shelves", allows 4 and 4. At most **8 small pictures** are shown, those that end first; the rest is on the Gear page.
+
+### Potions
+
+Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bite are **W**. Time and Rest stand on no shelf. All new ones: 2 glass, gives 2, lasts 5 minutes, unless it says otherwise.
+
+| Potion | Shelf | What it does | Made from | Step |
+|---|---|---|---|---|
+| **Thick Coat** | F | Armour + 5 + a tenth of yours | 2 lampcaps, 1 riveted plate | 5 |
+| **Full Lamp** | F | Full health a fifth larger. When it ends you lose only what is above | 2 rootfruit, 1 life-warm silt pearl | 5 |
+| **Strong Hand** | F | 8% more damage | 1 saltwort, 1 snipper iron | 5 |
+| **Good Ear** | F | A Clean Hit does three quarters more, not half | 1 glowbud, 1 bell bronze | 5 |
+| **Slow Embers** | F | After 5 s without being hurt: 1% health every 2 s, up to half | 3 glowbuds, 1 rootfruit | 5 |
+| **Quick Feet** | F | Run and swing (blades) a tenth faster | 2 frost mint, 1 spring | 5 |
+| **Prickly** | F | Whoever touches you gets half of what it did | 2 saltwort, 1 button | 5 |
+| **Company** | F | One more helper key | 1 music box, 2 lampcaps | 5 |
+| **Long Light** | F | Big Sparks cost 2 instead of 3. Heals still 3 | 2 gale poppies, 1 lamp oil | 6 |
+| **Thin Smoke** | F | Mobs see you half as far | 1 patina or Hush dust, 2 siltweed | 5 |
+| **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls | 1 frost mint, 1 gem | 5 |
+| **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 trip thread | 5 |
+| **Builder's** | W | Place a quarter faster, reach +1 | 1 lampcap, 1 brick, 1 thread wax | 5 |
+| **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 6 |
+| **Dry Socks** | W | Walk on water and wax | 1 water pearl, 1 siltweed | 5 |
+| **Box Tide** | W | Drowned boxes come a third sooner | 1 riveted plate, 1 fishing bait, 1 siltweed | 6 |
+| **Upside** | W | **You fall up.** Press jump twice on the ground to turn it round and back. Lasts 2 minutes | 1 undo water, 2 gale poppies | 8 |
+| **Light potion** | – | 4 Light at once, then none for 45 s | 2 glowbuds, 1 lamp oil | 5 |
+| **Rest potion, strong** | – | 40% instead of 30, same wait. From stage 6 | 2 rootfruit, 1 cinderwort | 7 |
+| **Home potion** | – | To your bed, after 1 s. Not while a boss is awake | 1 lampcap, 1 stamp | 5 |
+| **Anywhere potion** | – | To a random safe place of this World. Nobody knows | 1 stamp, 1 patina or Hush dust | 5 |
+| **Luck potion,** small, middle, large | Luck | +10 for 5 min, +20 for 10, +30 for 15 | 1 water pearl and 1 glowbud; + 1 gem; + 1 golden animal | 5 |
+
+**Test:** five shelves full at once: nothing pushes out anything from another shelf. Time potion doubles the rest time of all four others once, not twice.
+
+### Flasks, for Steel and Flock
+
+Shot has special shots, Spark has Light. **A flask coats your blade, your baton and your Line** for 20 minutes: **every third hit** has the effect (one of the seven we have). Falling does not end it. Bench: the **Dipping Tray** (Workbench: 6 glass, 6 cold iron, 1 bucket; step 5). All from 2 glass and give 2.
+
+| Flask | Effect | Made from |
+|---|---|---|
+| **Lamp Fire** | Burning | 2 lamp oil, 1 glowbud |
+| **Deep Frost** | Cold | 1 Ice Block, 1 frost mint |
+| **Hot Wax** | Stuck | 3 candle wax |
+| **Slippery** | Slipping | 1 oil |
+| **Rust** | Open | 2 patina, or 2 Hush dust |
+| **Puddle** | Wet | 1 lead pipe, 1 siltweed |
+| **Jingle** | Mobs drop a fifth more coins | 2 buttons, 1 claim ticket |
+| **Confetti** | Confetti. Everybody should have it once | 1 paper wing, 1 felt |
+
+### Lines: whips that mark
+
+A **Line** is a Flock weapon in place of the baton: something long and soft that hits everything in a flat arc, 5 to 9 Blocks long. **Whatever its tip touched last is marked for 4 seconds:** all your helpers go there, and **each helper's hit on it does more.** You may change between two Lines, and **two different marks may be on one target**, no more.
+
+**Numbers:** a Line's blow does what a baton does (70% of the Class's damage), at 0.12 s start, 0.10 hit, 0.28 rest. The second target gets 70%, the third 50%, each further one 30%. "+15%" below means of the helper's own hit.
+
+| # | Line | Stage | Mark | Its trick | From | Step |
+|---|---|---|---|---|---|---|
+| 1 | **Washing Cord** | 2 | +15% | None. The first one, wet, and it cracks nicely | 2 moth thread, 4 timber | 5 |
+| 2 | **Skipping Rope** | 3 | +10% | Swing on the beat, and helpers strike 8% faster with each, up to 3 times | Cart Race, 1 in 10 | 5 |
+| 3 | **String of Lamps** | 3 | +10% | The marked one shines, even through walls, and is Burning | 6 paper lanterns, 8 cold iron | 5 |
+| 4 | **Bell Rope** | 4 | +12% | Every helper's hit on it rings: the nearest other Mob gets a third of it | Old Hush in Hard, or 10 bell bronze, 6 blue copper | 5 |
+| 5 | **Float and Line** | 5 | +15% | The tip pulls small Mobs to your nearest helper | Bob's 10th Quest | 6 |
+| 6 | **Kite Tail** | 5 | +12% | In the air it is twice as long. A marked small Mob floats up 2 Blocks | Kite Warden, 1 in 25 | 7 |
+| 7 | **Cold Chain** | 6 | +15% | Cold; on a Wet one, frozen | Special Delivery | 6 |
+| 8 | **Tape Measure** | 7 | +5% to +30% | The further away the tip hit, the higher the mark | Tape Men, 1 in 25 | 8 |
+| 9 | **Fuse** | 7 | – | The mark burns down for 4 s and gives back 40% of all that helpers did in that time, in one *bang* | Test Your Strength | 8 |
+| 10 | **Talking Cord** | 7 | +15% | Marks two at once; helpers' hits on one also count, for half, on the other | Wrong Number | 7 |
+| 11 | **Curtain Rope** | 8 | +20% | Every tenth blow drops a curtain: marked Mobs do not see you for 2 s | Cue's last shelf | 8 |
+| 12 | **The Long Hand** | 8 | +25% | Goes right round you like the hand of a clock, and helpers strike as it passes | 10 flock quarters, 6 dawn metal | 8 |
+
+**A boss** can be marked like everybody else. **Test:** 3 helpers with 20 damage on a target with marks +15% and +10%: each hit 25. A third Line pushes out the older mark.
+
+**Also for Flock, a rule for all:** when you get up or wake at a lamp, **your helpers are there again by themselves**, as they were set.
+
+### Weapons of kinds that we left out
+
+The weapons sheet left some out because others have them. The kind comes; the thing is ours. Each gets its full section in its step. Damage by Class and stage, as always.
+
+| Kind | Ours | Class, stage | What you see, and its trick | From | Step |
+|---|---|---|---|---|---|
+| Ball on a chain | **Plumb Bob** | Steel, 3 | A builder's lead on a cord. Hold, and it goes round you; let go, and it flies. **If the cord meets a hook or a post, it goes round that instead**, for 5 s | 8 cold iron, 1 long pipe (3 lead pipes), 1 thread wax | 5 |
+| Yo-yo | **Buzz Button** | Steel, 2 | The old toy: a button on two threads. It hums at the place you point to, at most 7 Blocks away, for 4 s. Pull on the beat, and it hums on without end | 12 buttons, 2 moth thread | 5 |
+| Comes back to you | **Coat Hanger** | Steel, 2 | Thrown, returns. Catch it **in the air**, and the next throw has two. Up to four | Lost Property, or 10 Scrap, 10 felt | 5 |
+| Short stabbing blade | **Letter Opener** | Steel, 1 | Quick stabs in eight directions. **The only blade you can use while a thread pulls you**, and it opens the bag of the Mob: a second material 1 in 5 | Dot's third Quest | 5 |
+| Repeater | **Coffee Grinder** | Shot, 5 | Turn the handle: the longer you hold, the faster, up to 9 a second, and the wider. Let go, and it goes on for a second by itself | 8 singing nickel, 6 cogs, 1 grinder (locked chest) | 6 |
+| Flame thrower | **Stove Pipe** | Shot, 6 | A broad warm flame, 7 Blocks, Burning. **It eats lamp oil:** 1 for 5 s | 10 thunder tin, 10 lead pipes, 4 cinderwort | 7 |
+| Shoots money | **Small Change** | Shot, 4 | Shoots coins. The dearer the coin (you set it: 1, 5, 25 Mobs' worth for 100 shots), the harder: 90, 110, 130% | Sold by a travelling seller | 5 |
+| Rockets | **Bottle Rocket** | Shot, 4 | Shoots any Popper, with its temper. A quiet one leaves the ground whole | 8 blue copper, 6 glass, 2 Big Poppers | 5 |
+| Darts | **Drinking Straw** | Shot, 1 | Shoots seeds, any; nearly without sound. **Special shots last twice as long in it** | 1 lead pipe, 4 siltweed | 5 |
+| Gem staves | **Gem Lamps,** four | Spark, 2 and 3 | A lamp glass with a gem. Round: flies straight and far. Drop: bounces twice. Star: goes through three. Square: slow and large | 8 brass or cold iron, 4 gems, 1 glass | 5 |
+| A turret on your back | **Back Stove** | Flock, 3 | A little stove on your back that puffs fire at whoever comes near. **Put it down, and it stays as a stove:** wider, stronger, and you are quicker without it | Shelf one of Cue, or 10 cold iron, 1 Stove | 5 |
+
+**The best of them, made with "an hour",** are in section 7.
+
+### The nine placed helpers
+
+Furniture that helps. **Two kinds: those that work while you are near** (within 25 Blocks, the same one counts once) and **those you touch** (E, lasts 10 minutes, falling does not end it). They need no shelf. They work in a boss's place if you had put them there before, and break like any Block.
+
+| # | Thing | Kind | What it does | Made from | Step |
+|---|---|---|---|---|---|
+| 1 | **Street Fire** | near | 1% health every 4 s. Not within 5 s after a hit | 6 timber, 2 Scrap, 1 lamp oil | 5 |
+| 2 | **Warm Window** (hangs) | near | A heal gives a tenth more | 4 glass, 1 spare fuse of a lamp (1 lamp oil, 1 brass), 4 glowbuds | 5 |
+| 3 | **Umbrella Stand** | near | 5% more Armour, at least 2 | 4 cold iron, 1 claim ticket | 5 |
+| 4 | **Grindstone** | touch | Steel and Lines: every tenth hit counts as a Clean Hit | 20 stone, 4 cold iron | 5 |
+| 5 | **Button Tin** | touch | 1 special shot in 5 is not used up | 10 buttons, 4 cold iron | 5 |
+| 6 | **Reading Lamp** | touch | Every third Big Spark costs 1 Light less | 4 blue copper, 2 gems, 1 lamp | 5 |
+| 7 | **Roll Call** (a board with hooks) | touch | One more helper key | 8 timber, 4 magnet iron, 2 stamps | 5 |
+| 8 | **Stage Plan** | touch | One more thing that stays in one place (box, tower, stove, prop) | Cue, first shelf | 5 |
+| 9 | **Street Fountain** | near (3 Blocks) | Stand in it: 3% health a second, until you are full. Then dry for you until the next Bright | 40 stone, 8 water pearls, 10 blue copper | 5 |
+| + | **Cake** | touch | 2 minutes: run and dig a fifth faster. 12 slices | 3 rootfruit, 1 food fish oil (1 oil), 4 glowbuds | 5 |
+| + | **Sun Pot** | near | A quarter fewer Mobs, and you run 5% faster | 1 planter, 3 glowbuds | 5 |
+
+**Highest with everything:** helper keys: 4 at stage 8, + 2 (set), + 1 (Company), + 1 (Roll Call) = 8. In On the Hour 3 more, so **11 helpers of one player**. The weapons sheet planned 4. **At most 8 may act; the others wait.** That limit must be measured.
 
