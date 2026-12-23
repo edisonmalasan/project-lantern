@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using UnityEngine;
@@ -29,6 +30,8 @@ namespace Lantern
     /// The Host's state is a small state machine (BellPhase). Changes are queued and applied in one place, so
     /// that one change never starts in the middle of another.
     /// </summary>
+    // After LanternMovement, so that a dash pressed on the step an attack arrives already counts.
+    [DefaultExecutionOrder(10)]
     [RequireComponent(typeof(BellHealth))]
     public sealed class BellBoss : AttackSource
     {
@@ -78,6 +81,8 @@ namespace Lantern
         private Vector2 rim;
         private float tilt;
         private float lastDashAt;
+        // The attack that was under way when this PC came in: it was never warned of it, so it cannot hurt it.
+        private int joinedDuring;
 
         /// <summary>Every PC: the boss was defeated. Raised once.</summary>
         public event Action Defeated;
@@ -146,6 +151,7 @@ namespace Lantern
         {
             // lastAttack keeps counting up: players remember which numbers have hurt them.
             pattern = null;
+            joinedDuring = 0;
             lastDashAt = float.NegativeInfinity;
         }
 
@@ -304,7 +310,8 @@ namespace Lantern
 
             HoldOwnPlayer();
             // The Host's own player is not even knocked back by an attack that no longer counts.
-            if (IsRunning && !(IsServerInitialized && pattern.Order.Number <= cancelledUpTo))
+            if (IsRunning && pattern.Order.Number != joinedDuring
+                && !(IsServerInitialized && pattern.Order.Number <= cancelledUpTo))
                 TouchOwnPlayer();
         }
 
@@ -660,6 +667,24 @@ namespace Lantern
             // than the announced time from now, in case this PC's estimate of the Host's clock is behind.
             float wait = (float)(((long)order.StartTick - TimeManager.Tick) * TimeManager.TickDelta);
             Play(order, Mathf.Clamp(wait, 0f, Settings.announceSeconds));
+        }
+
+        public override void OnSpawnServer(NetworkConnection connection)
+        {
+            // A Guest who comes in during an attack has missed its announcement.
+            if (!connection.IsLocalClient && pattern != null)
+                ShowRunningAttack(connection, pattern.Order, PatternTime,
+                    pattern is SlamPattern slam ? slam.StuckUntil : 0f);
+        }
+
+        [TargetRpc]
+        private void ShowRunningAttack(NetworkConnection guest, BellOrder order, float age, float stuckUntil)
+        {
+            Play(order, -age);
+            // A bell held down by a Tether stays down longer than usual.
+            if (pattern is SlamPattern slam)
+                slam.HoldDownUntil(stuckUntil);
+            joinedDuring = order.Number;
         }
 
         /// <summary>Host only: drop the attack being played, on every PC.</summary>
