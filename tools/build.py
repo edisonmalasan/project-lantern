@@ -59,6 +59,7 @@ Dash                Left Shift or K           Right shoulder, right trigger or e
 Attack              Left mouse or J           West button (X)
 Swing up or down    Hold up or down (W and S, or arrows, or stick) while you attack
 Heal (hold)         F                         North button (Y)
+Give Light          Hold Heal while your Tether holds them
 Tether (hold)       Right mouse or L          Left trigger or left shoulder
 Aim the Tether      Mouse                     Right stick
 Tether on a friend  Hold to swing from them, tap to pull them. They break it with jump or dash.
