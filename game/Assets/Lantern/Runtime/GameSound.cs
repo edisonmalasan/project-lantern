@@ -117,6 +117,12 @@ namespace Lantern
         /// <summary>How present a layer of the music is, from 0 to 1, before the player's own choice of volume.</summary>
         internal float Layer(int layer) => layers[layer];
 
+        internal static AudioClip[] FightClips() => Array.ConvertAll(FightMusic, LoadMusic);
+
+        internal static AudioClip[] StartClips() => Array.ConvertAll(StartMusic, LoadMusic);
+
+        private static AudioClip LoadMusic(string file) => Resources.Load<AudioClip>("Audio/Music/" + file);
+
         internal static AudioClip[] Clips(GameEffect effect) =>
             Array.ConvertAll(EffectFiles[(int)effect], file => Resources.Load<AudioClip>("Audio/Effects/" + file));
 
@@ -137,7 +143,7 @@ namespace Lantern
             for (int i = 0; i < files.Length; i++)
             {
                 music[i] = Speaker();
-                music[i].clip = Resources.Load<AudioClip>("Audio/Music/" + files[i]);
+                music[i].clip = LoadMusic(files[i]);
                 music[i].loop = true;
                 // The last to be dropped when many sounds play at once.
                 music[i].priority = 0;
@@ -268,10 +274,8 @@ namespace Lantern
                 StopWarning();
                 // Not to be heard later either, should somebody stand up while it is still going.
                 warned = true;
-                strikesHeard = attack != null ? StrikesBy(attack, time) : 0;
-                return;
             }
-            if (attack == null || time < 0f)
+            if (attack == null || time < 0f || phase == BellPhase.Defeated)
                 return;
 
             if (time >= attack.Warning)
@@ -285,7 +289,8 @@ namespace Lantern
             }
 
             int strikes = StrikesBy(attack, time);
-            if (strikes > strikesHeard)
+            // The Slam that fells the last player may land a moment after they fell, so it may sound in the fade.
+            if (strikes > strikesHeard && bellShare > 0f)
                 Play(bell, attack is SlamPattern ? GameEffect.SlamLands : GameEffect.TollRing);
             strikesHeard = strikes;
         }
