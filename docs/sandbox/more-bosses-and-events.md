@@ -42,3 +42,31 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Moulded Friend:** pour it into a hole, and a helper of that shape climbs out: a tall guard, a flat bridge, a rolling ball.
 - **Friends will say:** "Dig it narrower!"
 
+### Hold Still · stage 3 · optional · 1,600 health · step 5 · cost: middle
+
+**Job:** the boss of the Hush. A World with the Crumble has Going Down instead; both stand for the same place in the line and give the same amount.
+
+- **What you see:** a pale street without colour. In the middle a photographer's camera as tall as a house, on three wooden legs, under a black cloth. Everything around it hangs in the air like in a picture.
+- **Its one idea: its dangers move only while somebody moves.** Stand still, and a thrown glass plate hangs a hand's width from your face. Take a step, and everything goes on by one step.
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Plates:** glass plates fly from its bellows, many at once | You see their whole way, because they hang there | Go three steps, stop, look, go on |
+| **Flash:** a white cone | The shutter opens a little further with every step anybody takes | Do not be in the cone when it is fully open. It goes through Blocks |
+| **Three legs:** it steps over to where you are | One leg is lifted and stays in the air until you move | Walk under it |
+
+- **What does not count as moving:** hitting, **placing a Block**, and **being pulled**. So you may build a wall in front of a hanging plate in complete peace.
+- **Digging** counts as moving, but slowly. **Building** is thinking time turned into a wall.
+- **Thread:** hanging still on a thread is standing still. And if a friend who stands still pulls you, **nobody moves, and you travel across the whole room for nothing.** That is the moment of this fight. Alone, a hook does it: reel yourself in, and it counts half.
+- **With friends:** it moves as much as the one who moves most. So somebody has to say "Stop!"
+- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good (a Hush weapon, a spare part, oil). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
+- **A first win opens:** **lamp powder** at Crumb's: throw it, and a circle of 5 Blocks of sick ground is well again. And *Shutter*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
+- **Weapons:**
+  - Steel, **Left Hanging:** every swing stays in the air for 3 seconds, where you made it. Mobs walk into it.
+  - Shot, **Flash Pan:** a wide, short flash. Whatever was in the picture stands still for a moment, and the picture falls out for your wall.
+  - Spark, **Negative:** throw a square in which light is dark and dark is light. What is inside gets hurt when you put it down, and again when you take it away.
+  - Flock, **Family Portrait:** hang a picture on any wall. The people in it lean out and hit whoever walks past.
+- **Friends will say:** "Nobody. Move."
+
+**Online:** the Host adds up how much anybody moved and moves the plates by it. Your own PC decides whether one touches you. On a bad connection the plates go on for about 0.15 s after you stop; that must be tried first.
+
