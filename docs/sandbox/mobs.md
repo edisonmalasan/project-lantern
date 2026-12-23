@@ -277,16 +277,18 @@ Only in a World whose evil is the Verdigris. Stage 2 to 5, with that stage's hea
 - **Answer:** change hooks; up-hit it.
 - **Its own idea:** **its rope is Firm:** swing from it and you drag it down with you.
 - **With a friend:** one hangs as bait, one cuts its rope.
-- **Drops:** bell bronze; often a patina pot.
+- **Drops:** green bronze; often a patina pot.
+- **Special:** Loose Button: while you fall, Mobs lose you.
 
 **22. Hinge Hound.** A heavy dog made of rusted hinges.
 - **Moves and attacks:** creeps, creaking. Its ears clank flat (0.6 s), then it bounds.
 - **Answer:** jump over; strike its back while it gathers itself.
 - **Its own idea:** **it is too heavy for green ground.** Make it pounce onto a weak floor and it goes through.
 - **With a friend:** one lures, one waits below.
-- **Drops:** bell bronze; often a stiff hinge (trapdoor Blocks).
+- **Drops:** green bronze; often a stiff hinge (trapdoor Blocks).
+- **Special:** Squeaky Pup, a small hinge dog that follows you and clanks its ears before a weak floor.
 
-Their special things are for the Game Designer to choose; the Verdigris needs an answer to the Quiet Button.
+**Green bronze, not bell bronze:** bell bronze is Old Hush's own, and opens the next metal. From a stage 2 Mob it would let you walk past the boss. Green bronze does what Hush glass does: tuning bells and the Glassblower lamp cage.
 
 ## 4. Rare ones, mini bosses and the fun ones
 
@@ -330,6 +332,8 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 18 | Hush Figure | Hush glass: tuning bells | Still dust: traps | Quiet Button (Accessory), Ticking |
 | 19 | Overwound Dancer | Wound spring: springboard Blocks | Music box: furniture | Keywinder coat, Chiming |
 | 20 | Brass Stoker | Raw brass: best Blocks and metal | Heat potion | Two Halves lamp cage, Striking |
+| 21 | Scaler | Green bronze: tuning bells | Patina pot: a dye, weak floors to build | Loose Button (Accessory), Ticking |
+| 22 | Hinge Hound | Green bronze: tuning bells | Stiff hinge: trapdoors | Squeaky Pup (a pet), Chiming |
 
 **Armour:** every piece can also be made at a bench, so nobody waits for luck. Mobs drop five of the eighteen pieces as a shortcut (4, 9, 11, 19, 20).
 
