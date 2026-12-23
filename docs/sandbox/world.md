@@ -179,9 +179,18 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 7. **Stamp handmade rooms:** boss places, ruins with treasure, Lamplighter's Rooms. Those that must stay whole get a shell that cannot be dug. Boss places are reserved before step 4, so no cave is cut in half.
 8. **Lay ores** by depth: deeper is better. Where each one lies is below.
 9. **Fill water** as still pools. How they flow: [liquids](liquids.md).
-10. **Scatter finds** to the quota in section 8.
+10. **Scatter finds** to the quota in section 8. Then **cut slopes** (below).
 11. **Set the start** and a lit lamp on the flat stretch. **Bury the Residents who knock:** Crumb about 8 blocks under the start, not beside the lamp, and no two Residents within 80 blocks of each other. The first playable step leaves the Residents out.
 12. **Check** (below). A failed check repairs the spot; a failed repair makes that region again.
+
+### Slopes
+
+Single steps look like stairs, so the World maker takes the corner off them, in natural ground only.
+
+- **Where:** a surface that changes by exactly one Block. The last Block of the higher side becomes a one-across, one-down slope. The same, mirrored, on ceilings.
+- **Stays square:** a drop of two or more (a wall or a gap's lip, so jumps are as they look), a ledge one Block wide, a single spike or notch, handmade rooms, boss frames, and the walls of a water tank.
+- Cutting only ever opens space, so no path gets narrower. The thread holds a sloped Firm Block like any other. A slope keeps its shape until it is dug or hammered.
+- **Ceilings always. Floors only if the trial [#26](https://github.com/edisonmalasan/project-lantern/issues/26) shows you can walk and dash up them.**
 
 ### Where the ores are
 
@@ -220,6 +229,17 @@ A height or a gap is no longer a lock, because you can dig or build past it. Loc
 | Deep water, silt, shutters | Skim, Tailwind: shortcuts and treasure, not the only way |
 
 The Reel, Skim and Tailwind stay joys that save time and reach treasure.
+
+### Locked chests
+
+Two kinds. A locked chest cannot be broken or dug out.
+
+| Lock | Where | The key, from whom | Inside, besides the usual |
+|---|---|---|---|
+| **Banded chest** (stage 4) | Wheelhouse and Cisterns | **Click** hands it over when you first meet, after Neverback | Long Swing |
+| **Hour chest** (stage 7) | Heartworks | **Dot** has a letter for you with it inside, after Brass Contrary | Backwards Key |
+
+**A key is never lost and never a chore:** it is yours for good, takes no bag place, is never used up, and opens every chest of its kind in any World. Each player gets their own contents. A friend who joins later gets theirs from the same Resident.
 
 ## 8. Reward per minute
 

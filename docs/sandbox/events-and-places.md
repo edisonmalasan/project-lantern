@@ -47,6 +47,39 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 
 **The big one, near the end: Almost Midnight** (after the Two Who Went Up). The hand runs forward and the wave begins to move. Five great lamps across the World must be lit and **held** with a thread while Mobs of the spray attack. A lamp you leave holds itself for 90 seconds, so one player can run a circle and four can each take one. Win: a banner that hangs over your Base and the best odds of the game. Lose: the Keeper drags the hand back, as every night, and nothing is harmed.
 
+### Small events of the Biomes
+
+Short happenings, two or three minutes, inside one Biome, while somebody is there. They need no boss first. A sound and a sight give 15 seconds' warning. At most one a day in each Biome, never in a Base or within 12 blocks of a lit lamp, and ignoring one costs nothing.
+
+**The first two belong to the first World** and use only its Blocks and its six Mobs.
+
+**Cart Race** (Lamp Streets)
+- **See:** a horn, then Trundlers line up and race down the street, lamps swinging.
+- **Do:** jump them, or hook the leader with the thread and drag it round so the pack follows you into a wall or a ditch.
+- **Get:** scrap and felt; a bit more for each cart you stop.
+- **Thread and light:** the thread steers the race. A cart slows as it passes a lamp you put down.
+
+**Silt Rises** (Sunk Streets)
+- **See:** the silt floor bubbles; old chairs, clocks and trunks bob up, then sink again.
+- **Do:** hook them and drag them onto firm ground before they go under. Silt Divers come to the noise.
+- **Get:** keepsakes, silt pearls, sometimes a small chest.
+- **Thread and light:** hang from the ceiling and fish from above. Your Light shows which lump is treasure and which is a Diver. The silt itself does not move, so nothing is buried.
+
+| Event | See | Do | Get | Thread or light |
+|---|---|---|---|---|
+| **Night Shift** (Wheelhouse) | A whistle; every wheel turns at double speed, Oilers clock in | Jam wheels with a Block before the shift ends | Cogs, oil | Hooks on wheels now fling you far |
+| **Flood** (Cisterns) | Pipes knock, water climbs 4 blocks | Turn three valves to drain it | What the water carried in, fish | Pull a valve with the thread; a friend pulls you out |
+| **Skipped Tick** (Heartworks) | Everything freezes for a beat, then ledges jump two steps | Reach the loose gear and set it back | Clock silver scraps | Your thread is the only thing that does not skip |
+| **Low Tide** (Wave's Foot) | The wave's foot draws back and bares wrecks | Loot them before it returns, a slow creak warning you | Shells, sea glass, a chest | Swing from masts over the soft ground |
+| **Big Bloom** (Wild Glasshouse) | Huge buds open, pollen glows | Ride them up before they close | Seeds, a rare plant | Buds open only towards your Light |
+| **Hard Frost** (Frost Yard) | Breath shows; pools and pipes freeze | Slide to the frozen crates and crack them | Ice Blocks, potions' stuff | Hold a hook or you slide past |
+| **Salt Storm** (Salt Flats) | A white wall on the horizon | Shelter, or follow lamp posts to the buried cart it uncovers | Salt crystal, what the cart held | Friends tethered together are not blown apart |
+| **Late Fees** (Locked Library) | A bell; drawers slam, clerks come asking | Put the flying books back on the right shelf | Plans, or a mark off your notebook's gaps | Books are caught with the thread |
+| **Stars in Line** (Star Machine) | The rings stop one by one | Cross them while they line up | Star gears | The rings are hooks; your Light marks the next one |
+| **Boil-Over** (Foundry) | Vats bulge and hiss | Keep above the brass; cool spills with water | Raw brass, deep ore | Updraughts lengthen a swing |
+
+No small event breaks a placed Block.
+
 ## 2. The World after each boss
 
 | Beaten | Opens | Newly dangerous | Stays safe | You notice in ten seconds |
@@ -150,6 +183,16 @@ READING ROOM, 24 x 42         SEA GATE, 30 x 42
 
 No machine digs, and none hurts a player unless a player built it to. A machine never fires while nobody is near.
 
+### Edge rules
+
+| Question | Rule |
+|---|---|
+| Two threads cross | **They do not join.** Threads join only at a brass pin. Threads come plain, knotted and beaded, so you can tell them apart without colour |
+| Loops and size | A part changes at most 10 times a second, so a loop only blinks. One circuit holds at most 200 parts |
+| Machines that move items | A **chute** drops them down a pipe; a **sorting arm** moves them between chests up to 16 apart. Items are always in a chest or on the ground, never made or lost. Neither takes a favourite, a bag or a Resident's things |
+| Teleport lamps | A pair at most 30 blocks apart, joined by a thread: a door within a Base, **not a way to travel far.** Players only, on their own press or plate, 2 seconds' rest. Never into or out of a boss place or an unopened shell. A blocked far end refuses |
+| Out of loaded ground | A circuit runs only while **all** of it is near some player ([technical plan](technical-plan.md)). Otherwise it pauses as it is, and carries on later: no catching up |
+
 ## 5. Special seeds
 
 Typed or ticked when a World is made, one at a time at first. Difficulty is separate, and the Game Director has it.
@@ -162,6 +205,28 @@ Typed or ticked when a World is made, one at a time at first. Difficulty is sepa
 | **Upside Clock** | You start in the Low Fires | The sky is the last place you reach |
 
 A seed never breaks the rule that every required path can be finished alone, and the checker runs on it too.
+
+**Joining:** any two of the four, except High Water with Upside Clock.
+
+**Secret seeds** are words you find written in the World, such as on a shrine's plaque, and type when making a new one. They do not join at first.
+
+| Secret seed | The World |
+|---|---|
+| **Both Troubles** | The Hush and the Crumble, one at each end |
+| **Raining Upwards** | Hanging Rain everywhere: high, slow jumps |
+| **Lost and Found** | The stall never leaves, and odd things wander every Dim |
+| **House Call** | Every early Resident is already there, among ruined houses you mend |
+
+## Peaceful celebrations
+
+In a Base with Residents, during the Bright or an evening. They cost nothing, you miss nothing by being away, and no Mob comes into that Base while they last.
+
+| Celebration | When | What changes |
+|---|---|---|
+| **Moving-in Supper** | A new Resident's first evening | Everyone gathers at a table; that Resident sells one extra fresh thing |
+| **Lamp Evening** | Four or more happy Residents, on a Lamp face of the moon dial | Lanterns strung between houses, music, dancing you can join |
+| **Well Done** | The day after a main boss is first beaten | Residents hang a banner of it and say what they saw |
+| **Your Own** | You ring a small hand bell at home, any time | Music and lanterns until you ring it again |
 
 ## 6. What to build, and what to try
 

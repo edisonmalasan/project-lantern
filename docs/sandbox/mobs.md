@@ -55,7 +55,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 
 | Biome (Layer) | Bright | Dark or Dim | World Event | After |
 |---|---|---|---|---|
-| Lamp Streets (Roofline) | 1, 2, 3 | 5, 6 (also in unlit cellars by day) | Night of Lost Things: 7 | Hurry patches |
+| Lamp Streets (Roofline) | 1, 2, 3 | 5, 6 (also in unlit cellars by day) | Night of Lost Things: 7. Cart Race: 1 | Hurry patches |
 | Sunk Streets (Under-streets) | 4, 3 | 4, 5, 6 | Silt Rises | 18 |
 | Wheelhouse (Deep Halls) | 9, 10 | 9, 2 | Night Shift | Iron Oiler |
 | Cisterns (Deep Halls) | 11 | 11, 3 | Flood | Lamp Snapper |
