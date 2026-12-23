@@ -55,8 +55,8 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 
 | Biome (Layer) | Lit | Dark or Guttering | World Event | After |
 |---|---|---|---|---|
-| Lamp Streets (Roofline) | 1, 2, 3 | 5, 6 | Night of Lost Things: 7 | Overwind patches |
-| Silt Streets (Under-streets) | 4, 3 | 4, 6 | Silt surge | 18 |
+| Lamp Streets (Roofline) | 1, 2, 3 | 5, 6 (also in unlit cellars by day) | Night of Lost Things: 7 | Overwind patches |
+| Silt Streets (Under-streets) | 4, 3 | 4, 5, 6 | Silt surge | 18 |
 | Wheelhouse (Undercroft) | 9, 10 | 9, 2 | Runaway shift | Iron Oiler |
 | Cisterns (Undercroft) | 11 | 11, 3 | Flood | Lamp Snapper |
 | Windward Roofs (Crest) | 14 | 14, kite flocks | Gale: 15 | 15 |
@@ -82,7 +82,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 | Lamplighter's Room | none | Stopped Shrine | its keeper (a mini boss) |
 | Great Pipe | 3 | | |
 
-**Hush and Overwind:** 18 lives in the Hush, 19 in the Overwind. There, other Mobs move slower or faster with the ground.
+**The evils:** 18 lives in the Hush, 21 and 22 in the Verdigris, 19 in the Overwind. There, other Mobs move slower or faster with the ground.
 
 ## 3. The first twenty
 
@@ -267,6 +267,26 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **Its own idea:** **spilled brass cools into Firm Blocks.** Make it pour you a bridge or a wall.
 - **With a friend:** one stands where the bridge should end.
 - **Special:** Two Halves lamp cage (its furnace grate).
+
+### The Verdigris pair
+
+Only in a World whose evil is the Verdigris. Stage 2 to 5, with that stage's health and damage.
+
+**21. Scaler.** A window cleaner on a fraying rope, with a long scraper.
+- **Moves and attacks:** lets itself down from above. Raises the scraper with a squeal (0.8 s) and scrapes away **the Block you hang from**.
+- **Answer:** change hooks; up-hit it.
+- **Its own idea:** **its rope is Firm:** swing from it and you drag it down with you.
+- **With a friend:** one hangs as bait, one cuts its rope.
+- **Drops:** bell bronze; often a patina pot.
+
+**22. Hinge Hound.** A heavy dog made of rusted hinges.
+- **Moves and attacks:** creeps, creaking. Its ears clank flat (0.6 s), then it bounds.
+- **Answer:** jump over; strike its back while it gathers itself.
+- **Its own idea:** **it is too heavy for green ground.** Make it pounce onto a weak floor and it goes through.
+- **With a friend:** one lures, one waits below.
+- **Drops:** bell bronze; often a stiff hinge (trapdoor Blocks).
+
+Their special things are for the Game Designer to choose; the Verdigris needs an answer to the Quiet Button.
 
 ## 4. Rare ones, mini bosses and the fun ones
 
