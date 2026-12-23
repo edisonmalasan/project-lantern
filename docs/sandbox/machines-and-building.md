@@ -131,3 +131,21 @@ With three inputs, Odd one is lit for exactly one lit, not for three.
 | **Lit bead** | always lit |
 | **Dead bead** | always dark |
 | **Flicker bead** | has one input. At each rise it rolls: with chance 1 in 2, 4 or 8 (set by hand) it lights until the input falls |
+
+## 4. Sliding slopes (step 7)
+
+Terraria players found a trick in a fault. Ours is a rule, said out loud, and **nothing ever passes through a Block.**
+
+| Piece | Rule |
+|---|---|
+| **Polished slope** (polished iron) | Touching it, you slide **downhill**, gaining 40 Blocks a second each second, up to 22 |
+| **Polished flat** | Keeps the speed you have |
+| **Sprung slope** (a slope with a spring clip) | Touching it, you are carried **along the way it rises**, at 18 a second. A thread into the clip turns it on; with none, it is always on |
+
+- It carries players, Mobs, small animals and dropped items.
+- **Jump or dash leaves it** at any moment, keeping the speed.
+- If a Block is in the way you stop against it. No damage.
+- A wall of sprung slopes, left and right in turn, is a lift. A long polished track is a ride home, or a way to drag a Mob into a trap.
+- 22 is the dash's speed, which collision must already bear. **Do not raise it without a trial.**
+
+**Tests:** on a 10-long polished slope from rest, the speed at the end is at most 22; a sprung slope under a ceiling stops you below the ceiling; a jump on it leaves it in that tick.
