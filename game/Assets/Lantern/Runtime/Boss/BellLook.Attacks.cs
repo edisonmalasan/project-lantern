@@ -206,7 +206,8 @@ namespace Lantern
                     for (int piece = 0; piece < PiecesPerRing; piece++)
                     {
                         float degrees = start + (piece + 0.5f) * solid / PiecesPerRing;
-                        if (!IsInRoom(toll.Centre, radius, degrees))
+                        // Also when only an end or an edge of it is in the room, because that hurts too.
+                        if (!IsInRoom(toll.Centre, radius, degrees, (along + thick) / 2f))
                             continue;
                         // Each piece has one minute mark, and every sixth an hour mark.
                         SpriteRenderer shape = Pooled(
@@ -218,7 +219,7 @@ namespace Lantern
                     for (int side = 0; side < 2; side++)
                     {
                         float degrees = start + side * solid;
-                        if (!IsInRoom(toll.Centre, radius, degrees))
+                        if (!IsInRoom(toll.Centre, radius, degrees, 0f))
                             continue;
                         SpriteRenderer end = Pooled(ends, shut++, "RingEnd", dangers["ring-end"], Over);
                         PlaceOnRing(end, toll.Centre, radius, degrees);
@@ -367,11 +368,11 @@ namespace Lantern
             return shape;
         }
 
-        /// <summary>Not under the floor or beyond the walls.</summary>
-        private static bool IsInRoom(Vector2 centre, float radius, float degrees)
+        /// <summary>Not further under the floor or beyond the walls than the margin.</summary>
+        private static bool IsInRoom(Vector2 centre, float radius, float degrees, float margin)
         {
             Vector2 at = centre + Around(degrees) * radius;
-            return at.y >= 0f && Mathf.Abs(at.x) <= Settings.arenaHalfWidth;
+            return at.y >= -margin && Mathf.Abs(at.x) <= Settings.arenaHalfWidth + margin;
         }
 
         private static Vector2 Around(float degrees) =>

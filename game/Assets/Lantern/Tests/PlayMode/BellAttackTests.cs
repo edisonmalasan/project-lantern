@@ -328,7 +328,11 @@ namespace Lantern.Tests
                     for (float degrees = 0f; degrees < 360f; degrees += 1.5f)
                     {
                         Vector2 way = Quaternion.Euler(0f, 0f, degrees) * Vector2.right, at = toll.Centre + way * radius;
-                        if (toll.InGap(ring, degrees) || at.y < 0f || Mathf.Abs(at.x) > settings.arenaHalfWidth)
+                        // Its inner or outer side may still be in the room when its middle is not.
+                        Vector2 half = way * (settings.ringThickness / 2f);
+                        bool inRoom = new[] { at - half, at, at + half }.Any(
+                            place => place.y >= 0f && Mathf.Abs(place.x) <= settings.arenaHalfWidth);
+                        if (toll.InGap(ring, degrees) || !inRoom)
                             continue;
 
                         looked++;
