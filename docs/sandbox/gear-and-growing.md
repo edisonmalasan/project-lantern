@@ -421,7 +421,7 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | Potion | Shelf | What it does | Made from | Step |
 |---|---|---|---|---|
 | **Thick Coat** | F | Armour + 5 + a tenth of yours | 2 lampcaps, 1 riveted plate | 5 |
-| **Full Lamp** | F | Full health a fifth larger. When it ends you lose only what is above | 2 rootfruit, 1 life-warm silt pearl | 5 |
+| **Full Lamp** | F | Full health a fifth larger. When it ends you lose only what is above | 2 rootfruit, 1 silt pearl | 5 |
 | **Strong Hand** | F | 8% more damage | 1 saltwort, 1 snipper iron | 5 |
 | **Good Ear** | F | A Clean Hit does three quarters more, not half | 1 glowbud, 1 bell bronze | 5 |
 | **Slow Embers** | F | After 5 s without being hurt: 1% health every 2 s, up to half | 3 glowbuds, 1 rootfruit | 5 |
@@ -491,11 +491,11 @@ The weapons sheet left some out because others have them. The kind comes; the th
 
 | Kind | Ours | Class, stage | What you see, and its trick | From | Step |
 |---|---|---|---|---|---|
-| Ball on a chain | **Plumb Bob** | Steel, 3 | A builder's lead on a cord. Hold, and it goes round you; let go, and it flies. **If the cord meets a hook or a post, it goes round that instead**, for 5 s | 8 cold iron, 1 long pipe (3 lead pipes), 1 thread wax | 5 |
+| Ball on a chain | **Plumb Bob** | Steel, 3 | A builder's lead on a cord. Hold, and it goes round you; let go, and it flies. **If the cord meets a hook or a post, it goes round that instead**, for 5 s | 8 cold iron, 3 lead pipes, 1 thread wax | 5 |
 | Yo-yo | **Buzz Button** | Steel, 2 | The old toy: a button on two threads. It hums at the place you point to, at most 7 Blocks away, for 4 s. Pull on the beat, and it hums on without end | 12 buttons, 2 moth thread | 5 |
 | Comes back to you | **Coat Hanger** | Steel, 2 | Thrown, returns. Catch it **in the air**, and the next throw has two. Up to four | Lost Property, or 10 Scrap, 10 felt | 5 |
 | Short stabbing blade | **Letter Opener** | Steel, 1 | Quick stabs in eight directions. **The only blade you can use while a thread pulls you**, and it opens the bag of the Mob: a second material 1 in 5 | Dot's third Quest | 5 |
-| Repeater | **Coffee Grinder** | Shot, 5 | Turn the handle: the longer you hold, the faster, up to 9 a second, and the wider. Let go, and it goes on for a second by itself | 8 singing nickel, 6 cogs, 1 grinder (locked chest) | 6 |
+| Repeater | **Coffee Grinder** | Shot, 5 | Turn the handle: the longer you hold, the faster, up to 9 a second, and the wider. Let go, and it goes on for a second by itself | 8 singing nickel, 6 cogs, 6 timber | 6 |
 | Flame thrower | **Stove Pipe** | Shot, 6 | A broad warm flame, 7 Blocks, Burning. **It eats lamp oil:** 1 for 5 s | 10 thunder tin, 10 lead pipes, 4 cinderwort | 7 |
 | Shoots money | **Small Change** | Shot, 4 | Shoots coins. The dearer the coin (you set it: 1, 5, 25 Mobs' worth for 100 shots), the harder: 90, 110, 130% | Sold by a travelling seller | 5 |
 | Rockets | **Bottle Rocket** | Shot, 4 | Shoots any Popper, with its temper. A quiet one leaves the ground whole | 8 blue copper, 6 glass, 2 Big Poppers | 5 |
@@ -512,7 +512,7 @@ Furniture that helps. **Two kinds: those that work while you are near** (within 
 | # | Thing | Kind | What it does | Made from | Step |
 |---|---|---|---|---|---|
 | 1 | **Street Fire** | near | 1% health every 4 s. Not within 5 s after a hit | 6 timber, 2 Scrap, 1 lamp oil | 5 |
-| 2 | **Warm Window** (hangs) | near | A heal gives a tenth more | 4 glass, 1 spare fuse of a lamp (1 lamp oil, 1 brass), 4 glowbuds | 5 |
+| 2 | **Warm Window** (hangs) | near | A heal gives a tenth more | 4 glass, 1 lamp, 4 glowbuds | 5 |
 | 3 | **Umbrella Stand** | near | 5% more Armour, at least 2 | 4 cold iron, 1 claim ticket | 5 |
 | 4 | **Grindstone** | touch | Steel and Lines: every tenth hit counts as a Clean Hit | 20 stone, 4 cold iron | 5 |
 | 5 | **Button Tin** | touch | 1 special shot in 5 is not used up | 10 buttons, 4 cold iron | 5 |
@@ -520,8 +520,84 @@ Furniture that helps. **Two kinds: those that work while you are near** (within 
 | 7 | **Roll Call** (a board with hooks) | touch | One more helper key | 8 timber, 4 magnet iron, 2 stamps | 5 |
 | 8 | **Stage Plan** | touch | One more thing that stays in one place (box, tower, stove, prop) | Cue, first shelf | 5 |
 | 9 | **Street Fountain** | near (3 Blocks) | Stand in it: 3% health a second, until you are full. Then dry for you until the next Bright | 40 stone, 8 water pearls, 10 blue copper | 5 |
-| + | **Cake** | touch | 2 minutes: run and dig a fifth faster. 12 slices | 3 rootfruit, 1 food fish oil (1 oil), 4 glowbuds | 5 |
+| + | **Cake** | touch | 2 minutes: run and dig a fifth faster. 12 slices | 3 rootfruit, 4 glowbuds, 1 salt crystal | 5 |
 | + | **Sun Pot** | near | A quarter fewer Mobs, and you run 5% faster | 1 planter, 3 glowbuds | 5 |
 
-**Highest with everything:** helper keys: 4 at stage 8, + 2 (set), + 1 (Company), + 1 (Roll Call) = 8. In On the Hour 3 more, so **11 helpers of one player**. The weapons sheet planned 4. **At most 8 may act; the others wait.** That limit must be measured.
+**Helper keys, all in one place:** 1 at the start, 1 found in stage 3, 1 in stage 5, and + 1 or + 2 (set), + 1 (Company), + 1 (Roll Call). **Cut to 6 for each player**, and to 8 in On the Hour. The weapons sheet planned four. Four players with six each is 24 helpers for the Host: measure that before step 7, and lower the cut if it is too much.
+
+## 6. Undo water
+
+It hangs in the air like a mirror, and **what it touches goes back.** Taking a thing apart stands in the [liquids sheet](liquids.md). Everything here happens only after a yes: hold the thing in your hand, touch the water, read what will come of it, hold E. Nothing changes by falling in. All of it step 8, unless a line says otherwise.
+
+### Swapping round
+
+**One for one, in a circle.** Whoever has the first gets the second, and so on, and after the last the first again. No loss, as often as you like, and the Tuning stays. So a double find is never useless.
+
+| Circle | In this order |
+|---|---|
+| Buttons | Stopped Button → Loose Button (Pling does that too) |
+| Class Pins | Steel → Shot → Spark → Flock |
+| Against effects | Oven Mitts → Rain Hat → Winter Coat → Butter Dish → Chalk Bag → Good Match → Door Hook |
+| Luck | Bent Farthing → Soot Feather |
+| Instruments | the three of each trio |
+| Gem Lamps | round → drop → star → square |
+| Quarters | steel → shot → spark → flock |
+| Evil boss pieces | silver plate → lift cable |
+| Finds of one small Biome, of one Rarity | in the order of the notebook |
+
+**Never in a circle:** boss weapons, keys, quest things, anything made with an hour.
+
+### Down, not up
+
+One bar of a metal becomes one bar of the metal **before** it (dawn metal → clock silver → thunder tin → …→ brass → Scrap). Never up: the lock of each stage stays shut.
+
+### Walls that call
+
+A back wall dipped in undo water (10 at a time) becomes an **old wall**: the same picture, a little paler. **In front of it Mobs may appear, even in a room, even near a lamp,** by the rules of the Biome that counts there. For hunting grounds. A room with one does not count for Residents, and its door says why. **Libraries' and Works' own walls** can be taken so and built up at home, with the Mobs that belong to them.
+
+### Seven upgrades for good
+
+**You dip something you could have used, and use what comes out.** Each once for each character. The Gear page shows seven small empty rings from the first one on.
+
+| # | Dip this | Get this | For good |
+|---|---|---|---|
+| 1 | a spare flame | **Second Ember** | A heal goes a tenth faster |
+| 2 | a spare wick | **Long Wick** | Every twelfth hit gives 1 Light more |
+| 3 | 5 water pearls | **Pearl Button** | Armour + 4 |
+| 4 | a golden root (1 rootfruit in 50, with Luck) | **Sugar Root** | Dig and place 5% faster (inside the sum of section 2, and its cut) |
+| 5 | a golden snail | **Glass Snail** | Fishing number + 3 |
+| 6 | 7 gems | **Glass Marble** | Luck + 5 |
+| 7 | an index card | **Good Customer** | A travelling seller brings you one more thing to choose from |
+
+If you did not know and used up all your spare flames: a World makes one new spare flame at each Falling Hour, once your health is full. So nobody can lock themselves out.
+
+### Residents, visitors, animals
+
+- A Resident who steps in comes out in **the other coat:** the same person, another look, a second set of lines about how fresh it is in there. No other change. Again, and they are back.
+- With the **Splash Can** (2 glass, 4 brass, filled with undo water, never used up) you do it from 8 Blocks away. It works on visitors, pets and statues too, and on friends: they get wet and laugh.
+- A small animal becomes a **glass animal**, to put on a shelf. It is alive, it just does not need anything any more.
+
+### Slipping through Blocks
+
+Stand in undo water, touch no thread, **hold down for one second**, and you go back to before the ground was there: you sink **straight down through Blocks**, 12 a second, until there is a free place at least 2 high, and then you stand in it.
+
+| Rule | |
+|---|---|
+| Not through | boss frames, unopened shells, liquids, the bottom of the World. If one comes first, you turn round and are back in the pool |
+| Hurt | Nothing hurts you while you slip, and you cannot do anything |
+| Never | while a boss is awake or something hit you within 5 s |
+| Online | Your own PC works out the end **before** you start, and asks the Host for it: one request, one answer, no moving through walls step by step. Friends see you go like a drop |
+| Digging meanwhile | If the end is no longer free when you arrive, you go on to the next free place |
+
+**Test:** pool, 30 Blocks of stone, a cave 2 high: you stand in the cave after 2.5 s. With a cave 1 high above it: you pass it.
+
+### After The Keeper
+
+| Dip | Get |
+|---|---|
+| Never-empty bucket (water) | **Never-empty bucket of undo water** (new: the liquids sheet said never. After the ending it spoils nothing) |
+| *Change Places* (Spark) | **Without Asking:** it goes to any free Spot you see, and costs nothing for 3 s after a Clean Hit |
+| Wind organ | **Wind organ without cartridges** ([living World](living-world.md)) |
+| The Good Watch | **The Everywhere Watch**, section 4 |
+| Any Quarter pick | the same with reach +4 |
 
