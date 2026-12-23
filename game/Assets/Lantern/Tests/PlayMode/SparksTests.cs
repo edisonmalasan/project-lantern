@@ -99,6 +99,88 @@ namespace Lantern.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator SparksAreMadeAnewWhenTheirPicturesAreGone()
+        {
+            var thing = new GameObject("Thing");
+            try
+            {
+                Sparks sparks = Sparks.Of(thing);
+                sparks.Hit(Vector2.zero, Vector2.right);
+                // As when the scene they were made in goes and the thing they belong to stays.
+                Object.DestroyImmediate(GameObject.Find("Sparks of Thing"));
+                Assert.IsFalse(sparks.Shows("sliver"));
+                yield return null;
+                yield return null;
+                Assert.AreEqual(0, sparks.Shown);
+                Assert.IsFalse(sparks.enabled);
+
+                sparks.Hit(Vector2.zero, Vector2.right);
+                Assert.Greater(sparks.Shown, 3);
+                Assert.IsTrue(sparks.Shows("sliver"));
+                yield return new WaitForSeconds(0.6f);
+                Assert.AreEqual(0, sparks.Shown);
+
+                // Gone while all of them wait to be used again.
+                Object.DestroyImmediate(GameObject.Find("Sparks of Thing"));
+                sparks.Hit(Vector2.zero, Vector2.right);
+                Assert.Greater(sparks.Shown, 3);
+                Assert.IsTrue(Pieces().Any(piece => piece.enabled));
+            }
+            finally
+            {
+                Object.Destroy(thing);
+            }
+            yield return null;
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TheThreadIsDrawnAnewWhenItsPicturesAreGone()
+        {
+            var thing = new GameObject("Line");
+            var line = thing.AddComponent<LineRenderer>();
+            line.positionCount = 2;
+            line.widthMultiplier = 0.1f;
+            line.SetPosition(0, new Vector2(-2f, 1f));
+            line.SetPosition(1, new Vector2(4f, 5f));
+            var look = thing.AddComponent<ThreadLook>();
+            try
+            {
+                // It has snapped tight by now.
+                yield return new WaitForSeconds(0.4f);
+                Assert.IsTrue(look.IsShown);
+                Vector3 size = GameObject.Find("Thread").transform.Find("Body").localScale;
+
+                Object.DestroyImmediate(GameObject.Find("Thread"));
+                yield return null;
+                yield return null;
+                Assert.IsTrue(look.IsShown);
+                Assert.Less(Vector3.Distance(size, GameObject.Find("Thread").transform.Find("Body").localScale), 0.001f,
+                    "It does not snap a second time.");
+
+                line.enabled = false;
+                yield return null;
+                yield return null;
+                Object.DestroyImmediate(Object.FindObjectsByType<Transform>(FindObjectsInactive.Include)
+                    .Single(part => part.name == "Thread").gameObject);
+                yield return null;
+                yield return null;
+                Assert.IsFalse(look.IsShown, "Nothing is made while there is no thread.");
+
+                line.enabled = true;
+                yield return null;
+                yield return null;
+                Assert.IsTrue(look.IsShown);
+            }
+            finally
+            {
+                Object.Destroy(thing);
+            }
+            yield return null;
+            yield return null;
+        }
+
         private static SpriteRenderer[] Pieces() => Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include)
             .Where(piece => piece.name == "Spark" && piece.transform.root.name == "Sparks of Thing").ToArray();
     }
