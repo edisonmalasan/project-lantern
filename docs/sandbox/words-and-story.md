@@ -290,7 +290,7 @@ Clock figures, small and stiff, a little proud of their job. **Each one was inte
 | The Parade | Clockwork floats march down your road |
 | **Almost Midnight** | The big one: the wave begins to lean |
 
-Small ones that belong to one Biome: **Silt Rises**, **Night Shift**, Flood, Skipped Tick, Low Tide, **Big Bloom**, **Hard Frost**, Salt Storm, **Late Fees** (Locked Library), **Stars in Line**, Boil-Over.
+Small ones that belong to one Biome: **Cart Race** (Lamp Streets), **Silt Rises**, **Night Shift**, Flood, Skipped Tick, Low Tide, **Big Bloom**, **Hard Frost**, Salt Storm, **Late Fees** (Locked Library), **Stars in Line**, Boil-Over.
 
 ### Difficulty
 

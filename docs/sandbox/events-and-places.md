@@ -76,7 +76,7 @@ Short happenings, two or three minutes, inside one Biome, while somebody is ther
 | **Salt Storm** (Salt Flats) | A white wall on the horizon | Shelter, or follow lamp posts to the buried cart it uncovers | Salt crystal, what the cart held | Friends tethered together are not blown apart |
 | **Late Fees** (Locked Library) | A bell; drawers slam, clerks come asking | Put the flying books back on the right shelf | Plans, or a mark off your notebook's gaps | Books are caught with the thread |
 | **Stars in Line** (Star Machine) | The rings stop one by one | Cross them while they line up | Star gears | The rings are hooks; your Light marks the next one |
-| **Boil-Over** (Foundry) | Vats bulge and hiss | Keep above the brass; cool spills with water | Raw brass, deep ore | Updraughts lengthen a swing |
+| **Boil-Over** (Foundry) | Vats bulge and hiss | Keep above the brass; cool spills with water | White slag, clock silver | Updraughts lengthen a swing |
 
 No small event breaks a placed Block.
 
