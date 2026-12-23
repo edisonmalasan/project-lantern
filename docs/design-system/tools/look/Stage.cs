@@ -155,7 +155,7 @@ sealed class Stage
     private static float Depth(Transform at) => at == null ? 0 : at.localPosition.z + Depth(at.parent);
 
     /// <summary>Every picture on the screen now, from back to front.</summary>
-    public object Frame(float x, float y, float width, float height)
+    public object Frame(float x, float y, float width, float height, string row = null)
     {
         var shown = new List<(int, int, int, float, object)>();
         int turn = 0;
@@ -173,7 +173,7 @@ sealed class Stage
                 }));
             }
         foreach (Line line in Lines) shown.Add((line.o, 0, line.o, 0, line));
-        return new { view = new[] { x, y, width, height }, hurts = Hurts().ToArray(), shapes = shown.OrderBy(q => q.Item1).ThenBy(q => q.Item2).ThenBy(q => q.Item3).ThenBy(q => q.Item4).Select(q => q.Item5).ToArray() };
+        return new { row, view = new[] { x, y, width, height }, hurts = Hurts().ToArray(), shapes = shown.OrderBy(q => q.Item1).ThenBy(q => q.Item2).ThenBy(q => q.Item3).ThenBy(q => q.Item4).Select(q => q.Item5).ToArray() };
     }
 }
 

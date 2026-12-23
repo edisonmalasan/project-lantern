@@ -138,10 +138,14 @@ function paint({ view, shapes, hurts }, scale) {
 
 for (const [name, frames] of Object.entries(shows)) {
   // All moments of one scene on one page, two or more to a row, each at most as sharp as on a 1920 x 1080 screen.
-  const [, , vw, vh] = frames[0].view, across = frames.length <= 4 ? 2 : Math.ceil(frames.length / 2), scale = Math.min(77, 1900 / across / vw);
+  const [, , vw, vh] = frames[0].view, across = frames[0].row ? frames.filter(f => f.row === frames[0].row).length : frames.length <= 4 ? Math.min(2, frames.length) : Math.ceil(frames.length / 2), scale = Math.min(77, 1900 / across / vw);
   const made = frames.map(f => paint(f, scale)), { w, h } = made[0], rows = Math.ceil(made.length / across), gap = 6;
   const page = { width: across * w + (across - 1) * gap, height: rows * h + (rows - 1) * gap }; page.data = new Uint8Array(page.width * page.height * 4).fill(255);
   made.forEach((m, n) => { const ox = n % across * (w + gap), oy = Math.floor(n / across) * (h + gap); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let k = 0; k < 3; k++) page.data[((oy + y) * page.width + ox + x) * 4 + k] = Math.round(255 * fromLinear(Math.min(1, Math.max(0, m.light[(y * w + x) * 3 + k])))); });
+  if (frames[0].row) {
+    const say = draw(`<svg xmlns="http://www.w3.org/2000/svg" width="${page.width}" height="${page.height}" style="display:block" font-family="Segoe UI" font-size="20" fill="#e8f1ff">${Array.from({ length: rows }, (_, r) => `<text x="12" y="${r * (h + gap) + 28}">${frames[r * across].row}</text>`).join('')}</svg>`, page.width, page.height);
+    for (let i = 0; i < page.data.length; i += 4) for (let k = 0, a = say.data[i + 3] / 255; k < 3; k++) page.data[i + k] += (say.data[i + k] - page.data[i + k]) * a;
+  }
   writePng(join(out, name + '.png'), page);
   frames.forEach((f, i) => f.hurts.forEach(box => console.log(`  ${name} ${i + 1}: a box of ${(box[2] * 2).toFixed(2)} x ${(box[3] * 2).toFixed(2)} that hurts, covered at least ${Math.round(100 * least(f.shapes, box))}% along its edge`)));
   console.log(name.padEnd(10), `${page.width} x ${page.height}, ${frames.length} moments, ${frames.map(f => f.shapes.length).join('/')} pictures`);

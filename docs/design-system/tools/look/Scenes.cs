@@ -10,6 +10,63 @@ static class Scenes
 
     private static void Run(Stage s, float seconds) { for (int i = 0; i < Mathf.RoundToInt(seconds * 60); i++) s.Step(); }
 
+    /// <summary>What a Lantern Spirit does, one move to a row and seven moments of each.</summary>
+    public static IEnumerable<object> Moves()
+    {
+        const float Fast = 8.5f, Floor = 0.4f;
+        foreach ((string row, bool wick, float wait, float apart, System.Action<Stage, Spirit, float> does) in new (string, bool, float, float, System.Action<Stage, Spirit, float>)[]
+        {
+            ("Stand", true, 0.5f, 0.3f, (_, p, _) => p.At(0, Floor)),
+            ("Run", true, 0.6f, 0.07f, (_, p, t) => p.At(-9 + t * Fast, Floor, Fast)),
+            ("Turn", false, 0.5f, 0.05f, (_, p, t) => p.At(t < 0.5f ? -4 + t * Fast : 0.25f - (t - 0.5f) * Fast, Floor, t < 0.5f ? Fast : -Fast)),
+            ("Jump, fall and land", true, 0.05f, 0.11f, (_, p, t) => { float up = 13.4f - 44 * t, y = Floor + 13.4f * t - 22 * t * t; p.At(-3 + t * 5, Mathf.Max(Floor, y), y > Floor ? 5 : 0, y > Floor ? up : 0, y <= Floor); }),
+            ("Swing the blade", true, 0.42f, 0.04f, (_, p, t) => { p.At(0, Floor); if (At(t, 0.42f)) p.blade.Swing(SwingDirection.Right); }),
+            ("Swing up", false, 0.42f, 0.04f, (_, p, t) => { p.At(0, Floor); if (At(t, 0.42f)) p.blade.Swing(SwingDirection.Up); }),
+            ("Dash", false, 0.42f, 0.04f, (_, p, t) => { bool dash = t > 0.42f && t < 0.6f; p.At(-4 + Mathf.Clamp(t - 0.42f, 0, 0.18f) * 22, 1.6f, dash ? 22 : 0.1f, 0, false, dash); }),
+            ("Get hurt", false, 0.42f, 0.06f, (_, p, t) => { p.At(0 - Mathf.Clamp(t - 0.42f, 0, 0.2f) * 6, Floor); if (At(t, 0.42f)) HitFlash.Show(p.thing); }),
+            ("Heal", true, 0.6f, 0.15f, (_, p, _) => { p.At(0, Floor); p.vitals.ShowsHealing = true; }),
+        })
+        {
+            var s = new Stage(withBell: false);
+            Spirit player = s.Add(0, Floor, wick, wick);
+            float time = 0, next = wait;
+            for (int shown = 0; shown < 7;)
+            {
+                does(s, player, time); s.Step(); time += 1 / 60f;
+                if (time < next) continue;
+                next += apart; shown++;
+                yield return s.Frame(player.thing.transform.position.x, player.thing.transform.position.y + 0.55f, 3.2f, 2.9f, row);
+            }
+        }
+    }
+
+    private static bool At(float time, float moment) => time <= moment && time + 1 / 60f > moment;
+
+    /// <summary>Wick, the Host, strikes the Clapper while Reed swings on a thread: what each of the two sees at that moment.</summary>
+    public static IEnumerable<object> SwingOwn() => Strikes(true);
+    public static IEnumerable<object> SwingFriend() => Strikes(false);
+
+    private static IEnumerable<object> Strikes(bool hostsScreen)
+    {
+        var s = new Stage();
+        Spirit wick = s.Add(0.9f, 0.4f, true, hostsScreen, -1), reed = s.Add(-6, 3, false, !hostsScreen);
+        var hook = new GameObject("Hook") { }; hook.transform.position = new Vector3(-8, 6);
+        TetherTarget held = hook.AddComponent<TetherTarget>();
+        s.Boss.Phase = BellPhase.Waiting;
+        for (int i = 0; i <= 40; i++)
+        {
+            float t = i / 60f, turn = -0.5f + t * 2.2f;
+            wick.At(0.9f - t * 0.6f, 0.4f + 13.4f * t - 22 * t * t * 0.62f, -0.6f, 13.4f - 27 * t, false);
+            reed.At(-8 + Mathf.Sin(turn) * 3.6f, 6 - Mathf.Cos(turn) * 3.6f, Mathf.Cos(turn) * 8, Mathf.Sin(turn) * 8, false);
+            reed.tether.Shown = held;
+            if (i == 34) wick.blade.Swing(SwingDirection.Up);
+            if (i == 37) { s.Boss.Phase = BellPhase.Fighting; HitFlash.Show(s.Clapper.gameObject); }
+            s.Step();
+        }
+        s.Thread(reed, hook.transform.position);
+        yield return s.Frame(-1.5f, 6, Wide, High);
+    }
+
     /// <summary>The warning, just before it falls, just landed, and the waves.</summary>
     public static IEnumerable<object> Slam()
     {
