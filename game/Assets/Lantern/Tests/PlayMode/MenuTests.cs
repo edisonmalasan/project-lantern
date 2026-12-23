@@ -289,6 +289,46 @@ namespace Lantern.Tests
         }
 
         [UnityTest]
+        public IEnumerator ClickingTheLeftOrRightHalfOfASettingChangesIt()
+        {
+            NewSession(changesScenes: true);
+            yield return OpenStartScreen();
+            yield return Press(Key.UpArrow);
+            yield return Press(Key.UpArrow);
+            yield return Focused("Settings");
+            yield return Press(Key.Enter);
+            yield return Focused("Music");
+
+            Click("Music", 0.25f);
+            Assert.AreEqual(7, GameOptions.MusicLevel, "the left half turns it down");
+            Assert.IsTrue(OnScreen("Music    <  7  >"));
+            Click("Music", 0.75f);
+            Click("Music", 0.75f);
+            Assert.AreEqual(9, GameOptions.MusicLevel, "the right half turns it up");
+            Assert.IsTrue(OnScreen("Music    <  9  >"));
+            Click("Music", 0.25f, PointerEventData.InputButton.Right);
+            Assert.AreEqual(9, GameOptions.MusicLevel, "only the left mouse button counts");
+            Assert.AreEqual(8, GameOptions.EffectsLevel, "a click changes only its own setting");
+
+            Click("Camera shake", 0.25f);
+            Assert.IsFalse(GameOptions.CameraShake);
+            Click("Camera shake", 0.75f);
+            Assert.IsTrue(GameOptions.CameraShake);
+        }
+
+        /// <summary>A click on a control. across is how far along it, from 0 at its left end to 1 at its right.</summary>
+        private static void Click(string control, float across,
+            PointerEventData.InputButton button = PointerEventData.InputButton.Left)
+        {
+            GameObject target = Object.FindObjectsByType<MenuOption>().Single(option => option.name == control).gameObject;
+            var rect = (RectTransform)target.transform;
+            var place = new Vector2(Mathf.Lerp(rect.rect.xMin, rect.rect.xMax, across), rect.rect.center.y);
+            // The menus lie flat on the screen, so a place in the world is also a place on the screen.
+            var click = new PointerEventData(EventSystem.current) { button = button, position = rect.TransformPoint(place) };
+            Assert.IsTrue(ExecuteEvents.Execute(target, click, ExecuteEvents.pointerClickHandler), $"{control} takes clicks");
+        }
+
+        [UnityTest]
         public IEnumerator SettingsOpenFromTheStartScreenAndAnInvitationClosesThem()
         {
             SteamStandIn steam = steamStandIn = new SteamStandIn(myId: 222);
