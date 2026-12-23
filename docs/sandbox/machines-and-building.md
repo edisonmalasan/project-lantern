@@ -48,3 +48,26 @@ A circuit runs only while all of it is near a player. Asleep, it keeps its level
 - **Showing:** threads are drawn only while you hold a thread tool or wear **Thread spectacles**. Each player may hide each channel. A trap's own body and warning are **always** drawn.
 
 **Tests:** two gates feeding each other change at most 10 times a second; a lever and a shutter joined through 3 pins act in the same tick; through one gate, one tick later; a plain and a knotted thread through one pin do not light each other.
+
+## 2. Inputs
+
+| Input | Lit when | Step |
+|---|---|---|
+| **Lever** | Changes each time it is used or struck | 5 |
+| **Push button** | For 1 second after a use | 5 |
+| **Walker plate** | While a player stands on it | 5 |
+| **Critter plate** | While a Mob or small animal stands on it | 7 |
+| **Weight plate** | While anything rests on it: player, Mob, dropped item or Block | 7 |
+| **Shot plate** | For half a second after a shot or blade hits it | 7 |
+| **Trip thread** | For half a second after a player or Mob crosses it | 5 |
+| **Day eye** | In the Bright | 7 |
+| **Night eye** | In the Dim | 7 |
+| **Watching eye** | While a player is within its reach, set from 3 to 12, with no Block between | 7 |
+| **Float** (water, wax, brass) | While its Spot holds that liquid at level 4 or more | 7 |
+| **Ticker** | For 2 ticks every ¼, ½, 1, 3 or 5 seconds (5, 10, 20, 60, 100 ticks). With no thread in, it always runs; otherwise only while lit, counting from 0 | 5 |
+| **Plunger** (detonator) | For 2 ticks when pushed. Every mine on it goes off after its own warning | 7 |
+| **Bell chest** (rigged) | For 1 second when its lid is opened. The World's ticking chests are its trap cousins | 5 |
+| **Gem lock** | While its gem is in. The one who put it in, or the Host, takes it out | 7 |
+| **Golf cup** | For 2 ticks when a ball drops in | 7 |
+
+**Choice:** plates and eyes never say which player, so no machine can pick on a friend.
