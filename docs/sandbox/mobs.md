@@ -321,7 +321,7 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 9 | Oiler | Oil: machines, fire traps | Slick load | Boilerplate boots, Chiming |
 | 10 | Cog Strider | Cog: machines, wheels | Spring | Winding Crank (something to ride), Striking |
 | 11 | Tank Snapper | Tank plate: see-through tank Blocks | Food fish | Kitemaker boots, Chiming |
-| 12 | Frost Porter | Cold iron: stage 3 metal | Ice Blocks | Porter's Grips (Accessory), Ticking |
+| 12 | Frost Porter | Cold iron ore: the stage 3 metal, once your forge can melt it | Ice Blocks | Porter's Grips (Accessory), Ticking |
 | 13 | Grafter | Living wood: furniture, farms | Seeds | Living Coat (Armour without a set), Chiming |
 | 14 | Kite Warden | Kite cloth: gliding gear | Long string: rope Blocks | Kite Family, Chiming |
 | 15 | Gale Coat | Storm cloth: wind machines | Bottled gust | Storm Vane, Striking, **1 in 25, certain at 50**, or made from 30 storm cloth and 10 vane feathers |
