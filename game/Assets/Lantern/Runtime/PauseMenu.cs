@@ -6,19 +6,22 @@ using UnityEngine.UI;
 namespace Lantern
 {
     /// <summary>
-    /// Resume, Invite or Leave, opened with Escape or the controller's Start button. The game keeps running for
-    /// everyone; only this player's own controls stop while the menu is open. Only the Host sees Invite.
+    /// Resume, Invite, Controls, Settings or Leave, opened with Escape or the controller's Start button. The game
+    /// keeps running for everyone; only this player's own controls stop while the menu is open. Only a Host who
+    /// can use Steam sees Invite.
     /// </summary>
     public sealed class PauseMenu : MonoBehaviour
     {
         private GameSession session;
         private GameObject menu;
-        private Button resume, invite, leave;
+        private Button resume, invite, controls, settings, leave;
+        private MenuPage controlsPage, settingsPage;
         private Text notice;
         private InputAction toggle, back;
         private InputActionMap stoppedControls;
 
-        public bool IsOpen => menu.activeSelf;
+        /// <summary>True on its Controls and Settings pages too.</summary>
+        public bool IsOpen { get; private set; }
 
         /// <summary>A pause menu is open on this PC. What is drawn over the game hides meanwhile.</summary>
         public static bool IsCovering { get; private set; }
@@ -33,10 +36,14 @@ namespace Lantern
             menu = column.parent.gameObject;
             resume = MenuUi.Button(column, UiText.Resume, Close);
             invite = MenuUi.Button(column, UiText.Invite, () => session.Invite());
+            controls = MenuUi.Button(column, UiText.Controls, () => controlsPage.Open(menu, controls));
+            settings = MenuUi.Button(column, UiText.Settings, () => settingsPage.Open(menu, settings));
             leave = MenuUi.Button(column, UiText.Leave, Leave);
             MenuUi.Label(column, UiText.PauseHint);
             notice = MenuUi.Message(column);
             menu.SetActive(false);
+            controlsPage = MenuPage.Controls(transform);
+            settingsPage = MenuPage.Settings(transform);
 
             session = GameSession.Current;
             session.Changed += ShowNotice;
@@ -46,14 +53,14 @@ namespace Lantern
             toggle.performed += _ =>
             {
                 if (IsOpen)
-                    Close();
+                    GoBack();
                 else
                     Open();
             };
             toggle.Enable();
 
             back = new InputAction("Back", InputActionType.Button, "<Gamepad>/buttonEast");
-            back.performed += _ => Close();
+            back.performed += _ => GoBack();
             back.Enable();
         }
 
@@ -69,7 +76,14 @@ namespace Lantern
 
         private void Update()
         {
-            if (IsOpen && EventSystem.current.currentSelectedGameObject == null)
+            if (!IsOpen || EventSystem.current.currentSelectedGameObject != null)
+                return;
+
+            if (controlsPage.IsOpen)
+                controlsPage.Focus();
+            else if (settingsPage.IsOpen)
+                settingsPage.Focus();
+            else
                 MenuUi.Focus(resume);
         }
 
@@ -79,31 +93,45 @@ namespace Lantern
                 return;
 
             // So that the button which picks Resume does not also make the Lantern Spirit act.
-            InputActionMap controls = InputSystem.actions != null ? InputSystem.actions.FindActionMap("Player") : null;
-            if (controls is { enabled: true })
+            InputActionMap player = InputSystem.actions != null ? InputSystem.actions.FindActionMap("Player") : null;
+            if (player is { enabled: true })
             {
-                controls.Disable();
-                stoppedControls = controls;
+                player.Disable();
+                stoppedControls = player;
             }
 
-            invite.gameObject.SetActive(session.IsHost);
-            if (session.IsHost)
-                MenuUi.Chain(resume, invite, leave);
+            bool canInvite = session.CanOfferInvite;
+            invite.gameObject.SetActive(canInvite);
+            if (canInvite)
+                MenuUi.Chain(resume, invite, controls, settings, leave);
             else
-                MenuUi.Chain(resume, leave);
+                MenuUi.Chain(resume, controls, settings, leave);
             ShowNotice();
             menu.SetActive(true);
+            IsOpen = true;
             IsCovering = true;
             MenuUi.Focus(resume);
         }
 
         private void ShowNotice() => notice.text = session.Notice;
 
+        /// <summary>From a page to the menu, and from the menu to the game.</summary>
+        private void GoBack()
+        {
+            if (controlsPage.IsOpen)
+                controlsPage.Close();
+            else if (settingsPage.IsOpen)
+                settingsPage.Close();
+            else
+                Close();
+        }
+
         private void Close()
         {
             if (!IsOpen)
                 return;
 
+            IsOpen = false;
             menu.SetActive(false);
             IsCovering = false;
             EventSystem.current.SetSelectedGameObject(null);
