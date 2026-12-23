@@ -1,0 +1,26 @@
+# Decision log
+
+Decisions the Producer made for the user. On 2026-12-23 the user wrote: "I trust you so Ill leave all the decisions to you". Before that, the user had been asked about these and had the team's recommendation.
+
+**To undo one:** tell the Producer its number. Nothing here is built yet except where it says so, so undoing costs only words.
+
+| # | Decided | Why | Before |
+|---|---|---|---|
+| 1 | The boss line in [plan-bosses.md](plan-bosses.md): six main bosses of different kinds, up to two optional ones | The user asked for different kinds of bosses that get harder. The Game Director agrees | "5 to 6 bosses", with only the Bell planned |
+| 2 | A main boss always gives a movement ability or a weapon. Its Boss Part gives an outfit or an upgrade | Skill earns extras but never blocks the way | "Bosses give materials. Players craft movement abilities from them" |
+| 3 | Beating a boss changes the city, the same in every World, and only adds routes | A world that moves on, without random maps | Not mentioned |
+| 4 | Harder boss versions open after the ending, and each changes one rule | More to do without a new boss | "Harder boss versions with new parts" |
+| 5 | A Seasonal Event brings a themed version of an existing boss | Saves building a ninth boss | "a themed boss" |
+| 6 | Six [Districts](plan-biomes.md), up to two in each area | The user asked for biomes. The Game Designer checked that they fit the bosses. The smallest is cut first | "three areas" |
+| 7 | Outfits, kept small: one at a time, one rule each, no armour points | A reward that changes how you play without numbers to balance. First to be cut | Not mentioned |
+| 8 | Each weapon type has its own Tether move | It sets the game apart from others in this style | "Three types" |
+| 9 | The story: a clock stopped one minute before midnight to hold back a wave. The Keeper needs help and is no villain. Residents are clock figures | It explains rules the game already has. The Writer still has to fit it to the boss line | "a drowned clockwork city" |
+| 10 | The Artist and Animator thread draws and animates everything. Style: hand-drawn, elegant, lamp heads, clock parts | It is what the team already does | GPT-6.3 Astra and Sonnet 5.6 were named |
+| 11 | Hook climbing will be stopped. Jumping from a hook and grabbing it again climbs 6 to 9 units | Otherwise players can skip parts of later rooms. **Not before Build 2 has run**, because no code is added until then | Possible today |
+| 12 | Unity runs again since 2026-12-23, about 16:30, without the 24 quiet hours in [goal.md](goal.md) | The user wrote: "The pc is safe continue using unity". Any new blue screen stops it again | No Unity |
+
+## Left for the user
+
+- **Whether the new look joins the main game.** The user wanted to see it move first, so it stays on `next-playtest`.
+- Money, and anything public: the name, the store page, a trailer.
+- Inviting friends for the playtest.

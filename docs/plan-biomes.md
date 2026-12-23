@@ -166,7 +166,7 @@ A District costs a background, room pieces, sound, one rule and its enemies.
 
 **Before building more than the Lamp Streets:** try a moving hook over a slow connection, in plain shapes.
 
-## 6. Changes to design.md that need the user's yes
+## 6. Changes to design.md (made on 2026-12-23, see the [decision log](decisions.md))
 
 These come on top of the lists in the [team plan](team-plan.md) and the [boss plan](plan-bosses.md).
 

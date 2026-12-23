@@ -238,7 +238,7 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 
 Every boss was compared with boss lists for [Hollow Knight](https://holdtoreset.com/hollow-knight-boss-list), [Silksong](https://game-checklists.com/silksong/all-bosses.html) ([second list](https://www.pcgamesn.com/hollow-knight-silksong/bosses)) and [Terraria](https://terraria.wiki.gg/wiki/Bosses). No boss there has one of our names. **The limits:** the Hollow Knight list misses some bosses, we compared descriptions and not pictures, and Fourth Chorus, Nosk and the final bosses are partly from memory. Before any boss is drawn, the Art Director should compare pictures with these three games, and with *BioShock*'s Big Daddy, *Shadow of the Colossus* and *Cuphead*. None of those last three has been checked yet.
 
-## 7. Changes to design.md that need the user's yes
+## 7. Changes to design.md (made on 2026-12-23, see the [decision log](decisions.md))
 
 These come on top of the list in the [team plan](team-plan.md), section 5.
 

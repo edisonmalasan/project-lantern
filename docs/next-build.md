@@ -147,22 +147,24 @@ Also ask: *"Are you colour-blind?"* If somebody is, ask which attacks they mixed
 
 ## 3. What you must decide
 
-| Question | The team recommends |
+On 2026-12-23 you left the decisions to the Producer. Those made for you are in [the decision log](decisions.md), and you can undo any of them. **Only the first row still needs you**, because only you can say it.
+
+| Question | What the Producer decided |
 |---|---|
 | Do you still like the look now that it moves? | You left this to the Producer, who accepted it for this build. Nothing joins the main game before you have seen it run |
 | Do outfits belong in the game? | **Yes, kept small:** one at a time, one rule each, no armour points. For example, with the Bell Coat, finishing a heal pushes small enemies away |
 | Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
 | Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Yes, stop it.** Otherwise players can skip parts of later rooms |
 | Do you like the boss line in [plan-bosses.md](plan-bosses.md)? Six main bosses of different kinds, and two optional ones | **Yes**, and build Neverback, the wall-runner, second |
-| Do you like your biomes as [Districts](plan-biomes.md)? Six places inside the three areas, each with its own look, sound and one rule for moving. A draft on paper | **Decide later:** the Game Designer has checked that it fits the bosses, the Writer has not checked the names yet. It is not part of this build |
+| Do you like your biomes as [Districts](plan-biomes.md)? Six places inside the three areas, each with its own look, sound and one rule for moving. A draft on paper | **Yes** as the direction. The names may still change. It is not part of this build |
 
-**Changes to `design.md`** (section 5 of the [team plan](team-plan.md)). The team recommends yes to each:
+**Changes to `design.md`** (section 5 of the [team plan](team-plan.md)). All made on 2026-12-23:
 
 | Change | In short |
 |---|---|
-| Outfits | Add them, if you said yes above |
+| Outfits | Added, kept small |
 | Boss rewards | Winning always gives the new move. Breaking the Boss Part gives the outfit |
 | Weapons | Each has its own Tether move. One new weapon per area |
-| Story | Add it, if you said yes above. Beating a boss changes the city |
+| Story | Added. Beating a boss changes the city |
 | Who draws | The Artist and Animator thread does all art and animation |
 | Style | Add "hand-drawn, elegant, with lamp heads and clock parts" |

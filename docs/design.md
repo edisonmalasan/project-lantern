@@ -1,12 +1,12 @@
 # Project Lantern: game design
 
-Status: approved by the user on 2026-12-22.
+Status: approved by the user on 2026-12-22. Changed on 2026-12-23 by the Producer, after the user left the decisions to them. Every change, and what it said before, is in [the decision log](decisions.md).
 
 "Project Lantern" is an internal code name. The public name is still open: Lanternbound and Tetherlight are both [taken on Steam](research/concept-competitors-and-name.md). Terms in capitals are defined in [GLOSSARY.md](../GLOSSARY.md). Market evidence is in [the first research report](research/steam-player-hosted-sandbox.md) and [the competitor check](research/concept-competitors-and-name.md), which rates this concept as mixed.
 
 ## The game in one paragraph
 
-A 2D action game in which small Lantern Spirits relight a drowned clockwork city. Fights are fast and precise. Players break parts off bosses and craft them into weapons and movement abilities that open new areas. It can be finished alone, or with up to three invited friends on the Host's own PC.
+A 2D action game in which small Lantern Spirits relight a drowned clockwork city, whose great clock was stopped one minute before midnight to hold back a wave. Fights are fast and precise. Players beat bosses and craft what they leave into weapons, outfits, and movement abilities that open new areas. It can be finished alone, or with up to three invited friends on the Host's own PC.
 
 ## Principles
 
@@ -19,15 +19,16 @@ A 2D action game in which small Lantern Spirits relight a drowned clockwork city
 
 | Area | Decision |
 |---|---|
-| World | Fully handmade, and the same layout in every World. Terrain cannot be dug |
-| Progression | Bosses give materials. Players craft movement abilities from them, and those abilities open new areas |
-| Weapons | Three types: fast blade, long spear, heavy hammer. Upgrades change how a weapon plays, not only its damage |
+| World | Fully handmade, and the same layout in every World. Terrain cannot be dug. The city has **Districts**, each with its own look, sound and one rule for moving or the **Tether**. Beating a boss changes the city in the same way in every World, and only adds routes |
+| Progression | Each main boss before the last gives the material for a new movement ability or a new weapon, always, by winning. Breaking its **Boss Part** gives the material for an outfit or an upgrade. Abilities and changes to the city open new areas; weapons never do |
+| Weapons | Three types: fast blade, long spear, heavy hammer. Upgrades change how a weapon plays, not only its damage. Each type has its own Tether move |
+| Outfits | One worn at a time, each with one rule and no armour points. At most one for each boss. The first thing to cut if time is short |
 | Materials | From enemies, Boss Parts, and plants or scrap found while exploring |
 | Crafting | At the Base, with small upgrades at checkpoints. No hunger, item breakage or long grinding |
 | Healing | Hitting enemies fills Light, and healing spends it |
 | Tether | Attaches to friends, glowing hooks and some enemies. Every required path can be finished alone |
 | Quests | Rescued Residents move into the Base. They give handmade story Quests and small repeatable ones |
-| Replay value | Harder boss versions with new parts, different weapon builds, Seasonal Events |
+| Replay value | Harder boss versions with new parts, different weapon builds, Seasonal Events. Harder versions open after the ending, and each changes one rule |
 
 ## Playing together
 
@@ -37,7 +38,7 @@ A 2D action game in which small Lantern Spirits relight a drowned clockwork city
 | Team play | Launch-and-finish combos, passing Light through the Tether, Tether swings and rescues |
 | Death with friends | The player becomes a Ghost until revived. If everyone falls, all return to the checkpoint and the boss resets |
 | Death alone | Straight back to the checkpoint. Some materials drop, never gear |
-| Bosses | Slightly more health per player, plus attacks that test teamwork. Nearby players are pulled in, and others can teleport from a checkpoint before the fight |
+| Bosses | Every boss is a different kind of body and movement. Some are optional and woken by the players. Slightly more health per player, plus attacks that test teamwork. Nearby players are pulled in, and others can teleport from a checkpoint before the fight |
 | Base | Each player can build a room that gives the group a bonus |
 | Rivalry | Awards after bosses, races, and duels that both players accept. Prizes are decorations only |
 
@@ -51,7 +52,7 @@ A 2D action game in which small Lantern Spirits relight a drowned clockwork city
 
 ## Seasonal Events
 
-Each adds a themed boss, recipes and decorations. They start by date, or whenever the Host switches them on, and work offline.
+Each adds a themed version of an existing boss, recipes and decorations. They start by date, or whenever the Host switches them on, and work offline.
 
 ## Production
 
@@ -60,8 +61,8 @@ Each adds a themed boss, recipes and decorations. They start by date, or wheneve
 | Engine | Unity, 2D |
 | First platform | Windows on Steam, with controller and keyboard from the start |
 | Developer | One person, full time, new to Unity, working with AI agents |
-| Art style | Dark silhouettes with glowing accents. Characters are jointed cut-outs |
-| Art and animation | GPT-6.3 Astra draws. Sonnet 5.6 (high) handles animation and Unity setup. The lead agent reviews |
+| Art style | Hand-drawn and elegant: dark silhouettes with glowing accents, lamp heads and clock parts. Characters are jointed cut-outs |
+| Art and animation | The Artist and Animator thread draws and animates everything. The Art Director reviews |
 | Spending | No bought assets. Steam's $100 fee is unavoidable. RAM is upgraded only if Unity struggles |
 | Selling | About $15, a free demo, no paid items. Early Access only once the first area and online play are solid |
 
@@ -71,14 +72,14 @@ AI-made content that ships in the game has to be described in Steam's content su
 
 1. **First playable test:** one room, one boss, the Tether, two players online, placeholder art.
 2. **First area:** real art, one weapon with upgrades, crafting, Base, checkpoints, saves.
-3. **Balanced version:** three areas, 5 to 6 bosses, three weapons, Residents and Quests, rivalry features, one Seasonal Event.
+3. **Balanced version:** three areas of up to two Districts each, 5 to 6 main bosses, up to 2 optional ones if time allows, three weapons, Residents and Quests, rivalry features, one Seasonal Event.
 4. **Larger version:** only if Balanced does well.
 
 **Gate after step 1:** three pairs of friends play. Continue if at least two pairs ask for another round without being prompted. Otherwise, fix the feel before adding anything.
 
 ## Main risks
 
-- **Size.** Balanced was estimated at 1.5 to 2.5 years before all six co-op ideas and Quests were added. That is optimistic for a first Unity project.
+- **Size.** Balanced was estimated at 1.5 to 2.5 years before all six co-op ideas and Quests were added. That is optimistic for a first Unity project. Bosses of different kinds and Districts add more work, so optional bosses and the smallest District are cut first.
 - **The Tether online.** Two moving players joined by physics over a delayed connection is the hardest technical part. The first test exists to answer it.
 - **Feel.** Agents can write and test code, but a person must judge whether it is fun.
 - **Similarity to Silksong.** Players will compare them. The Tether, co-op and setting must stand out.

@@ -93,7 +93,7 @@ The goal is reached in three stages:
 
 If time is short, we cut in this order: extra outfits, optional rooms, extra enemies. The Tether moves go last.
 
-## 5. Proposed changes to design.md (waiting for the user)
+## 5. Proposed changes to design.md (made on 2026-12-23, see the [decision log](decisions.md))
 
 | Now | Proposed |
 |---|---|

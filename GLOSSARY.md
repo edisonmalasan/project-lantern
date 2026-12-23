@@ -20,6 +20,10 @@ _Avoid_: Server, map, save
 The shared home in a **World**, made of rooms built by the players.
 _Avoid_: Town, house
 
+**District**:
+A part of the city with its own look, sound and one rule of its own for moving or using the **Tether**. An area holds up to two.
+_Avoid_: Biome, zone, level
+
 **Tether**:
 A thread of light from a player to a friend, a glowing hook or certain enemies, used to swing, pull or rescue.
 _Avoid_: Silk, rope, web
@@ -39,6 +43,10 @@ _Avoid_: Mana, energy, silk
 **Boss Part**:
 A breakable piece of a boss that gives its own crafting material.
 _Avoid_: Loot, drop
+
+**Outfit**:
+A whole suit that a **Lantern Spirit** wears, with one rule of its own and no armour points. Only one is worn at a time.
+_Avoid_: Armour, skin, costume
 
 **Resident**:
 A character rescued by the players who lives in the **Base** and gives **Quests**.
