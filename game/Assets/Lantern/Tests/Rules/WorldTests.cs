@@ -205,5 +205,67 @@ namespace Lantern.Tests.Rules
 
         private static void AssertRefused(World world, byte[] packed, string what) =>
             Assert.Throws<InvalidDataException>(() => world.Unpack(packed), what);
+
+        [Test]
+        public void TheNumbersInSavedWorldsNeverChange()
+        {
+            Assert.AreEqual(new[] { "None=0", "Frame=1", "Stone=2", "Rubble=3", "Silt=4", "Timber=5", "BrassOre=6" }, Numbers<BlockKind>());
+            Assert.AreEqual(new[] { "None=0", "Stone=1" }, Numbers<WallKind>());
+            Assert.AreEqual(new[] { "Full=0", "RisesRight=1", "RisesLeft=2", "CeilingRisesRight=3", "CeilingRisesLeft=4" }, Numbers<BlockShape>());
+        }
+
+        private static string[] Numbers<T>() where T : Enum =>
+            Enum.GetValues(typeof(T)).Cast<T>().Select(value => $"{value}={Convert.ToInt32(value)}").ToArray();
+
+        [Test]
+        public void TheNewestOfEachKindCanBePackedAndUnpacked()
+        {
+            World sent = new World(8, 1), received = new World(8, 1);
+            sent[new Spot(2, 0)] = new Block(Last<BlockKind>(), Last<BlockShape>(), Last<WallKind>());
+
+            received.Unpack(sent.Pack(new Chunk(0, 0)));
+
+            AssertSame(sent, received);
+        }
+
+        private static T Last<T>() where T : Enum => Enum.GetValues(typeof(T)).Cast<T>().Last();
+
+        [Test]
+        public void AChunkSavedByTheFirstVersionStillOpens()
+        {
+            // Written down on 2026-12-24. Never make it again: it stands for the Worlds players already have.
+            const string saved = "ASgAAwABAAAAYmKAAEYcACLLwIBDmhEqz4JLflR8NARGQ2DwhgA0/45SoyEwGgIjMARgFfgI9Pqol0dDYDQERkNgNARGQ2A0BCgLAdgwAmWmjOoeDYHREACMriEAAPVFcpI=";
+            var world = new World(40, 3);
+
+            Assert.AreEqual(new Chunk(1, 0), world.Unpack(Convert.FromBase64String(saved)));
+
+            Assert.AreEqual(new Block(BlockKind.Stone, wall: WallKind.Stone), world[new Spot(32, 0)]);
+            Assert.AreEqual(new Block(BlockKind.Silt, BlockShape.RisesLeft), world[new Spot(39, 2)]);
+            Assert.AreEqual(default(Block), world[new Spot(33, 1)]);
+        }
+
+        [Test]
+        public void TheBiggestWorldTakesSixBytesForEachBlock()
+        {
+            long before = GC.GetTotalMemory(true);
+            var world = new World(5000, 1200);
+            double megabytes = (GC.GetTotalMemory(true) - before) / 1e6;
+            GC.KeepAlive(world);
+
+            Assert.AreEqual(36.0, megabytes, 1.0, "6 million Blocks.");
+        }
+
+        [Test]
+        public void TheFirstWorldIsSmallEnoughToSendInThreeSeconds()
+        {
+            World world = Cave(400, 120);
+
+            int[] sizes = world.Chunks.Select(chunk => world.Pack(chunk).Length).ToArray();
+
+            TestContext.Out.WriteLine($"{sizes.Length} Chunks, {sizes.Sum()} bytes, the largest {sizes.Max()}.");
+            // The Host sends at most 32 KB a second (docs/sandbox/technical-plan.md, section 4).
+            Assert.Less(sizes.Sum(), 3 * 32000);
+            Assert.Less(sizes.Max(), 1500);
+        }
     }
 }
