@@ -683,3 +683,65 @@ Each win at a tower gives about 15 quarters of its kind. All of step 8.
 
 So the four weapons with which everybody began on the first evening are there again at the end.
 
+## 8. Two ways to play that we had left out
+
+### Empty Hands
+
+*Everything falls when you fall.* A choice when a **character** is made, beside One Wick, never later. Step 7.
+
+| | |
+|---|---|
+| **What falls** | Everything in the bag, in the quick bar and worn, also in a boss fight. **Not:** coins, keys, Quest things, pieces of bosses, vaults, the seven upgrades, spare flames, what is in your chests |
+| **Where** | In one bundle, at your last safe ground, in a boss's place at its door. It stays there for ever, does not come home by itself, and only you may open it, or whom you allow. The map shows it |
+| **What you have then** | At your lamp stands a box with **loan things**: Scrap pick, Stray Hand, 2 lamps, 5 platforms. They vanish when you take up your bundle. So you never need the gear to fetch the gear |
+| **Several bundles** | All stay. The map shows each with its day |
+| **If a friend gets you up** | Nothing falls |
+| **A lost connection, a crash** | Never counts |
+| **Prize** | A small ring round the name, like One Wick's, with a bag in it |
+
+**Test:** fall with 40 things in two Worlds one after the other: two bundles, nothing double, nothing lost, also after closing the game between the two.
+
+### The Last Minute
+
+*The hidden difficulty above Very Hard.* A mode of the World. Step 8.
+
+- **How it opens:** nobody is told. Make a new World with the seed **Iron Hour** and choose Very Hard: the hand on the dial goes on by one more minute, and there it is. Once seen, it is always in the list.
+- **Rules:** all of Very Hard, and:
+
+| | |
+|---|---|
+| **A normal hit costs** | Two flames, a heavy one three. One hit never takes more than 90%, as always |
+| **Boss health** | Half as much again |
+| **What one boss knows, the next has learned** | In the last third, each boss uses **one attack of the boss before it** in the line, in its own body, with that attack's own warning. Before that, two joined attacks from half of its health on |
+| **Mobs** | 1 in 8 is a Winding one. At most 5 attack at once |
+| **Reviving** | Once for each player in a fight, and the Ghost must stay close for a second longer |
+| **Lamps** | Keep Mobs away from 8 Blocks, not 12 |
+| **Odds** | As in Very Hard. It gives nothing that makes you stronger |
+| **Prize** | The boss's trophy in black, and a clock on your save with the hand at midnight |
+
+- **Not changed later:** a World in The Last Minute may be set down to Very Hard, never up again.
+- **Fair:** every pair "boss and borrowed attack" is chosen and tried by hand, one move answers both. 21 pairs. If a pair cannot be made fair, the boss borrows from the one before that.
+
+| Boss | Borrows | Boss | Borrows |
+|---|---|---|---|
+| Neverback | Old Hush's ring of sound | Late Bloomer | Wrong Number's reaching through a mouth |
+| The Little Minute | Neverback's run round the wall | The Two Who Went Up | Late Bloomer's pollen |
+| Long Patience | The Little Minute's bite from the ground | All About Me | The Two's double |
+| Brass Contrary | Long Patience's wave | House Rules | All About Me's shine, for one sign |
+| Cross Stitch, Stop Press, Wrong Number | Each from the one you beat before | The Keeper | House Rules: one sign, NO STANDING |
+
+The others borrow from the boss of the same stage. The rest of the pairs belongs to the ticket.
+
+## 9. Small gaps, closed
+
+| Gap | Rule | Step |
+|---|---|---|
+| Saved sets with one press | F1, F2, F3; on a controller hold View and D-pad. Outside a fight | 4 |
+| A sign for every 100 beaten | A drawer in the notebook. Take as many as you have earned, at 50 more each time another one. Nothing lies in the bag until you ask | 4 |
+| Brewing saves something | At a **Brewing Shelf with a lamp and a chair** beside it: each ingredient is saved 1 in 3 (with Luck) | 5 |
+| Chute and sorting arm | Chute: 4 lead pipes, 1 cog. Draws in what lies within 2 Blocks above its mouth and puts it into the chest below. Sorting arm: 2 cogs, 2 springs, 2 cold iron | 5 |
+| Tabs in crafting | the same six as in the bag | 5 |
+| Colours for all | Dye slots for Accessories you can see, pet, what you ride, thread end (never its cyan), helpers. **Moving dyes** (7) from odd plants: 1 plant a day somewhere in the World | 6 |
+| Ingredients from fish | Three: moon bream (Finder's), ink eel (Thin Smoke), lamp carp (Light). Each stands for one ingredient of that potion | 5 |
+| Mending a Tuning by mistake | You always see the old one beside the three new ones, and must choose | 4, as it is |
+
