@@ -111,7 +111,7 @@ At the Turning Point, two slanting bands turn at once: one **Hurry**, one of the
 | Width | World width ÷ 50, so 40 in a Small World |
 | Shape | From the surface to the bottom of the Deep Halls, moving 1 Spot outwards for every 2 down |
 | Where it starts | 250 to 450 columns from the start (Small; larger Worlds in proportion), from the seed |
-| Leaves alone | Spots within 12 of a lit lamp, rooms of a Base, boss places, placed brass bricks |
+| Leaves alone | **Every Block a player placed**, inside or outside a Base; Spots within 12 of a lit lamp; rooms of a Base; boss places |
 | Warning | The sky shows two slanting lights for 60 seconds, and the map draws where they will fall |
 
 ### Creeping
@@ -125,7 +125,9 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 | After Brass Contrary is beaten | 1 in 20 (**halved**) |
 | Nobody playing | none |
 
-**What stops it:** a lit lamp's 12, a Base, a gap of **3 or more** empty Spots, placed brass bricks. **Choice:** 3, where world.md says 4; 4 still works.
+**A placed Block is never turned,** wherever it stands, and the Crumble never makes one give way. Every Spot carries the mark "placed by a player".
+
+**What stops it:** a lit lamp's 12, a Base, a gap of **3 or more** empty Spots, or a wall of placed Blocks **3 or more** thick. **Choice:** 3, where world.md says a 4 wide trench or a brass wall.
 
 **What turns:** Hush: stone, silt, salt, ice, root soil, sand, vines. Crumble: stone, timber, brass ore, frost stone. Hurry: the Crumble's list and silt. Never back walls, never furniture.
 
@@ -293,6 +295,8 @@ Each is words found on a plaque in some World. Once found, it is in the list and
 | 36 | Little Flame | your Light reaches half as far |
 | 37 | Bright Burns | in the Bright, outdoors, you lose 2% of health a second without a hat or shade, never the last of it |
 | 38 | Far Homes | each Team starts at its own lamp, far apart |
+
+**Built last in step 8,** because they are costly: 13 No Sky, 14 Only Roofs, 38 Far Homes and the special seed One Roof.
 
 **Who wins in a mix:** 8, 9, 10 and Both Troubles' patches: only one of 8, 9, 10. 15 or 16, not both. 22 or 23. With 25, seeds 24, 26 and 27 do nothing. 13, 14, Upside Clock and One Roof: only one. The New World list greys out what cannot join and says why.
 
