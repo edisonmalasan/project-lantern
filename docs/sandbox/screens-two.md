@@ -692,7 +692,7 @@ These screens have no World behind them, so they use the whole width. Somebody w
 - **Each says what is lost, in the same place.** One Wick also says: *"Friends can still get you up. A crash or a lost connection never counts."*
 - The two hard ones want two seconds of holding. The mark is a small ring round the name, and the word beside it wherever it matters: *"Moss, One Wick"*.
 - Only the ways that are built are shown: Free Build in step 5a, Empty Hands in 7b, One Wick in 8a. Before that the question is not asked at all.
-- *For the Game Designer:* may one character have both? The sheets do not say. I drew it as one choice.
+- One choice only: nobody is both (Producer, 2026-12-24).
 
 ### Making a World (step 1, grows to 8b)
 
@@ -884,7 +884,7 @@ It is the page "Together" in the pause menu.
 - Your Team's arrows, lamps and pins are seen by your Team only, while it runs. Otherwise by all, as always.
 - The rules of a duel hold (who was hit has the last word, 5 to 25 for a hit, nothing is lost).
 - The setting must be on in that World (section 5). *Far Homes* gives each Team its own lamp.
-- *For the Game Director:* this goes further than "inside a game that both joined". I kept it to a yes from everybody. Is that enough?
+- Accepted by the Producer on 2026-12-24, because everybody says yes first.
 
 ### Finding a game: friends and servers (friends step 4, servers open)
 
