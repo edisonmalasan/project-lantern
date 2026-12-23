@@ -39,7 +39,9 @@ namespace Lantern.Rules
         /// <summary>A ceiling that climbs to the right: solid above the slope.</summary>
         CeilingRisesRight = 3,
         /// <summary>A ceiling that climbs to the left.</summary>
-        CeilingRisesLeft = 4
+        CeilingRisesLeft = 4,
+        /// <summary>The bottom half.</summary>
+        Half = 5
     }
 
     /// <summary>What has turned a Block. It keeps its kind. The numbers are saved, as above.</summary>
@@ -56,7 +58,7 @@ namespace Lantern.Rules
     {
         internal const BlockKind NewestKind = BlockKind.BrassOre;
         internal const WallKind NewestWall = WallKind.Stone;
-        internal const BlockShape NewestShape = BlockShape.CeilingRisesLeft;
+        internal const BlockShape NewestShape = BlockShape.Half;
 
         public readonly BlockKind Kind;
         public readonly WallKind Wall;

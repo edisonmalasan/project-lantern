@@ -263,7 +263,7 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(new[] { "None=0", "Frame=1", "Stone=2", "Rubble=3", "Silt=4", "Timber=5", "BrassOre=6" }, Numbers<BlockKind>());
             Assert.AreEqual(new[] { "None=0", "Stone=1" }, Numbers<WallKind>());
-            Assert.AreEqual(new[] { "Full=0", "RisesRight=1", "RisesLeft=2", "CeilingRisesRight=3", "CeilingRisesLeft=4" }, Numbers<BlockShape>());
+            Assert.AreEqual(new[] { "Full=0", "RisesRight=1", "RisesLeft=2", "CeilingRisesRight=3", "CeilingRisesLeft=4", "Half=5" }, Numbers<BlockShape>());
             Assert.AreEqual(new[] { "None=0", "Hush=1", "Crumble=2", "Hurry=3" }, Numbers<Sickness>());
         }
 
@@ -280,6 +280,13 @@ namespace Lantern.Tests.Rules
             received.Unpack(sent.Pack(new Chunk(0, 0)));
 
             AssertSame(sent, received);
+        }
+
+        [Test]
+        public void EveryShapeFitsInThreeBitsBesideTheMarks()
+        {
+            // docs/sandbox/living-world.md: shape and marks may one day share a byte in memory. Platforms still have to come.
+            Assert.Less((int)Last<BlockShape>(), 7);
         }
 
         private static T Last<T>() where T : Enum => Enum.GetValues(typeof(T)).Cast<T>().Last();
