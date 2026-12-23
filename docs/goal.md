@@ -1,39 +1,33 @@
-# The current goal: Build 2 candidate
+# The current goal: Build 2 runs, and friends can play it
 
-Set on 2026-12-23 by the Producer, with the Game Director, Lead Programmer and QA. The eight pieces are in [the team plan](team-plan.md), section 3.
+Set again on 2026-12-23, 22:45, by the Producer, because the user asked for it. The goal before it, "Build 2 candidate" (written and reviewed, not run), is **done**: all eight lines have proof in [the status sheet](build-2-status.md).
 
-**Finish writing and reviewing the improved first fight, ready for its first run. Then stop adding code until it has run.**
+**Finish the new look on a machine that does not crash, join it to the main game, and give the user one zip that friends can play.** After that, build step 1 of the sandbox: the first World that can be dug ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)).
 
-"Candidate" means written, reviewed and **not run**. The PC crashes, so running it is the next goal.
+**Where we are going:** a sandbox with all of Terraria's features, large and small, with many awesome weapons and their Rarity, and the quality of look and movement of Silksong. All of it our own. See [design.md](design.md) and [the order of building](sandbox/roadmap.md).
 
 ## Done when
 
-Each line needs proof in `docs/build-2-status.md`: who checked, which commit, what the result was. All proof is for **one final commit** on `next-playtest`. Any later change to the game means the checks are run again.
+| # | Must be true | Who | Now |
+|---|---|---|---|
+| 1 | There is a machine for Unity that does not crash (see below) | **The user** | Open |
+| 2 | All tests pass on the final commit of `fix/seen-in-pictures` | Lead Programmer | Written and reviewed. The full run was cut off by a crash |
+| 3 | The new look is on the main game, with a tag on the commit before it ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)) | Producer | Waits for 2 |
+| 4 | The zip is made from that commit. It starts, and a Host and a Guest can join each other | Lead Programmer | Waits for 3 |
+| 5 | The user has played it for about 30 minutes with sound, following [next-build.md](next-build.md), and says yes or no | **The user** | Waits for 4 |
+| 6 | One win and one loss from the finished zip, on two PCs ([#12](https://github.com/edisonmalasan/project-lantern/issues/12)) | **The user**, with a friend | Waits for 4 |
 
-| # | Must be true | Proof |
-|---|---|---|
-| 1 | All eight pieces are on `next-playtest` and pushed | Commit for each |
-| 2 | A fresh clone passes `tools/check.py`: the code compiles with 0 errors, no asset or reference is missing, no ID is used twice, every image and sound is a real file, no file is over 50 MB | Its saved output |
-| 3 | Every piece passed a review by a role that did not make it. New online messages were read line by line, because the compiler cannot check them | Reviewer and verdict |
-| 4 | QA read the final commit. **0 serious bugs.** Smaller ones are listed. What only a running game can show is marked "not proven" | QA's list |
-| 5 | The Art Director passed every picture in the game's files. No player, hook or thread uses a danger colour | Verdict and colour check |
-| 6 | Every changed rule has a test, marked "written, not run" | List of tests |
-| 7 | The old zip opens and its fingerprint is written down. `first-playable` has no change in `game/` or `tools/` since `226fa4a` | Fingerprint and comparison |
-| 8 | `docs/next-build.md` says exactly what to run, try and decide next | The Lead Programmer agrees with it |
+**On paper while line 1 is open**, one job at a time: the Guest's gliding in the online tests ([#36](https://github.com/edisonmalasan/project-lantern/issues/36)), then its review by QA. No new features: nothing piles up that has not run.
 
-**A serious bug** crashes or hangs the game, stops friends joining or leaving, traps a player, makes two screens disagree about health, Light, the Tether or the boss, hides a warning or an attack, or breaks a rule in `first-fight.md`.
+## A machine for Unity
 
-## The next goal: run it
+The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running. Any **one** of these is enough:
 
-**Stopped again on 2026-12-23, 20:33:** five crashes in 25 minutes, four of them without Unity ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)).
+1. **This PC, repaired:** its memory tested or replaced ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash.
+2. **Unity's own cloud, Build Automation:** it runs the tests and makes the Windows build on Unity's machines. The price list seems to give about 200 free Windows minutes a month, enough for two or three full runs. The user has to agree, because our code goes to Unity, and has to sign in. Not known until we look: whether a free account gets those minutes without a payment card, whether Git LFS works, and whether there is a time limit.
+3. **Another Windows PC,** borrowed. Unity may run on only one PC at a time for each person.
 
-**Started on 2026-12-23, about 16:30.** The plan was to wait until the PC is repaired, or its memory tests are clean, **and** it has then gone 24 hours without a crash. The user then wrote that the PC is safe and to use Unity again.
-
-1. Fresh import, small groups of tests, the full run, a build. Check the crash log after each step.
-2. The user plays for about 30 minutes, following docs/next-build.md, with sound, on keyboard and controller, and says yes or no to the look.
-3. One win and one loss from the finished zip on a second PC.
-
-Any blue screen stops everything and starts the 24 hours again. A failed test goes back to its owner before the full run.
+**Not used:** GitHub's machines with the free Unity licence. Unity's manual does not support activating it that way, and Unity's own workflow file asks for a paid serial number.
 
 **The Game Director's quality bar**, checked in the running game:
 
@@ -45,9 +39,9 @@ Any blue screen stops everything and starts the 24 hours again. A failed test go
 
 ## Rules
 
-- No Unity before the PC is safe.
-- Nothing from the "later" list: spear, hammer, outfits, crafting, saves, new rooms, three or four players.
-- The user decides on `design.md`, money and anything public.
-- Push after every step. Nobody says "works" about something that has not run.
-- Two rounds of fixes for each piece at most. Then the Game Director cuts, in this order: music, extra sparks and background detail, the settings page except volume and shake.
+- No Unity on this PC before it is safe. Any blue screen or sudden restart starts the 24 hours again.
+- Push after every small step: the PC can go down at any moment.
+- Nobody says "works" about something that has not run. A failed test goes back to its owner before the next full run.
+- After any change to the game, the checks are run again.
+- The user decides on `design.md`, money, accounts and anything public. The Producer approves the team's work.
 - **Never cut:** clear warnings, the thread, telling players apart, instant controls, hit sounds, the fast restart.
