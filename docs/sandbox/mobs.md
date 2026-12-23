@@ -250,14 +250,14 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 - **With a friend:** one watches it while the other digs.
 - **Special:** Quiet Button: stand still for a second and Mobs take you for one of the stopped people.
 
-### 19. Overwound Dancer · stage 5 · 160 (4) · 60
+### 19. Overwound Dancer · stage 6 · 250 (5) · 82
 
 - **Look:** a music-box dancer on a spring, with a key in her back.
 - **Moves and attacks:** bounces off walls, winding faster; a rising whirr (0.6 s) before each pounce.
 - **Answer:** dash under; wait for the spin to tire.
 - **Its own idea:** **hold her key with the thread** to unwind her. Fully unwound, she is harmless and plays a tune that fills Light.
 - **With a friend:** one bounces her, one catches the key.
-- **Special:** Glassblower coat (her skirt).
+- **Special:** Keywinder coat (hers, with the hole for the key).
 
 ### 20. Brass Stoker · stage 7 · 390 (5) · 100, heavy 200
 
@@ -308,7 +308,7 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 16 | Latecomer | Pale spring: stage 7 weapons | Time potion | Second Thoughts, Midnight |
 | 17 | Stand-in | Grease paint: Outfits | A mask to wear | The Understudy, Midnight |
 | 18 | Hush Figure | Hush glass: tuning bells | Still dust: traps | Quiet Button (Accessory), Ticking |
-| 19 | Overwound Dancer | Wound spring: springboard Blocks | Music box: furniture | Glassblower coat, Chiming |
+| 19 | Overwound Dancer | Wound spring: springboard Blocks | Music box: furniture | Keywinder coat, Chiming |
 | 20 | Brass Stoker | Raw brass: best Blocks and metal | Heat potion | Two Halves lamp cage, Striking |
 
 **Armour:** every piece can also be made at a bench, so nobody waits for luck. Mobs drop five of the eighteen pieces as a shortcut (4, 9, 11, 19, 20).

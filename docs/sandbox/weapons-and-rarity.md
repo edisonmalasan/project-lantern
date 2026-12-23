@@ -5,7 +5,7 @@ Written 2026-12-23 by the Game Designer for ticket #19 (map #17), after [decisio
 **The short version**
 
 - Four classes, and anybody may mix them. Every weapon works with the Tether.
-- 40 weapons, ten for each class. **How hard a weapon hits comes from its stage. What it can do comes from its rarity.**
+- 40 weapons here, ten for each class, and [18 more from the bosses](bosses-and-their-weapons.md), where the table for all 58 is. **How hard a weapon hits comes from its stage. What it can do comes from its rarity.**
 - Six rarities. You can tell them apart by shape, by the light around the drop, and with your eyes closed.
 - Health grows from 100 to 300. A hit you failed to dodge still costs a fifth of your health, from the first evening to the last boss.
 - Everybody gets their own loot. Bad luck has an end.
@@ -40,7 +40,7 @@ Four players with helpers could hide every warning. So:
 5. **No weapon moves, stops or rewinds a boss.** Where a trick would, the boss takes a quarter more damage from that hit instead.
 6. **Plain shots stop at blocks.** The two weapons that go through ground do half damage to a boss that way, so a wall is not a safe place to win from.
 
-## 2. The forty weapons
+## 2. The first forty weapons
 
 **Stage** is where you find it (section 5). **Rarity** is explained in section 3.
 
@@ -387,13 +387,13 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 | Lamplighter | **Silt Diver drops it**, or silt pearls | Paper wings (Shade Bearer) | Shear steel (Wick Snipper) |
 | Boilerplate | Cogs (Cog Strider) | Lead pipe (Downpipe) | **Oiler drops them**, or oil |
 | Kitemaker | Living wood (Grafter) | Paper wings (Shade Bearer) | **Tank Snapper drops them**, or tank plate |
-| Glassblower | Hush glass (Hush Figure) | **Overwound Dancer drops it**, or wound springs | Kite cloth (Kite Warden) |
-| Keywinder | Wound springs (Overwound Dancer) | Kite cloth (Kite Warden) | Cogs (Cog Strider) |
+| Glassblower | Hush glass (Hush Figure) | Sea glass (found in the Tide Flats) | Kite cloth (Kite Warden) |
+| Keywinder | Buttons (Button Thief) | **Overwound Dancer drops it**, or wound springs | Cogs (Cog Strider) |
 | Two Halves | **Brass Stoker drops it**, or raw brass | Pale springs (Latecomer) | Grease paint (Stand-in) |
 
 ### Accessories
 
-- **Three slots at first, five by the end.** The fourth comes from a boss, the fifth when the World changes.
+- **Three slots at first, five by the end.** The fourth comes from Neverback, the fifth when the World changes.
 - **Kinds:** moving, thread, light, safety, finding. At most two of the same kind, so nobody fills all five with one thing.
 - **Joining:** two accessories can be joined at a workbench into one that does both and fills one slot. Only once, so no endless chains.
 - **Never allowed:** one that stops a boss's hit, one that removes a warning, one that makes the thread longer than the camera shows.
@@ -413,8 +413,8 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 | 2 First metal | Old Hush | 120 | 10 | 26 | 20% | 26% | 14 | 40 (3) | 1,050 | 2.6 min |
 | 3 Deep ground | Neverback | 140 | 20 | 34 | 20% | 25% | 20 | 70 (4) | 1,600 | 2.8 |
 | 4 Black water | The Little Minute | 160 | 30 | 42 | 20% | 25% | 28 | 110 (4) | 2,500 | 3.1 |
-| **The World changes** | | | | | | | | | | |
 | 5 The turn | Long Patience | 200 | 50 | 60 | 20% | 29% | 40 | 160 (4) | 3,800 | 3.3 |
+| **The World changes** | | | | | | | | | | |
 | 6 High wind | Brass Contrary | 240 | 70 | 82 | 20% | 27% | 56 | 250 (5) | 5,900 | 3.6 |
 | 7 The Heartworks | The Two Who Went Up | 270 | 85 | 100 | 20% | 24% | 78 | 390 (5) | 8,600 | 3.8 |
 | 8 Midnight | The Keeper | 300 | 100 | 120 | 20% | 24% | 110 | 550 (5) | 15,400 | 4.8 |
@@ -504,7 +504,7 @@ A find gives something you do not have yet, from the stage of its layer, as long
 3. The first time: what opens the next stage. The same for all, so no friend is left behind.
 4. 1 in 10: its trophy for your wall, certain at the 20th.
 
-**What is still missing:** in the end each of the seven main bosses should give four weapons, one for each class: 28 places. This sheet fills 10 (Doorknocker, Runaway Gear, Window Maker, Ground Minnows, Revolving Door, Pump Main, Longest Bow, Call and Answer, The Last Minute, The Whole Orchestra). **18 are still to design.** Until then a boss offers what it has. Tall Goodnight is optional and gives the Tall Light.
+**All seven main bosses now have four weapons each**, one for each Class. The 18 new ones, the optional bosses and what every Boss Part gives are in [bosses and their weapons](bosses-and-their-weapons.md).
 
 ## 7. The first eight to build
 
@@ -558,6 +558,6 @@ Nothing here uses needles, silk, masks or thin silver swords. The moths are fold
 
 - **Level Designer (#29):** section 6 for mobs. The World sheet's rule that bosses break placed blocks and have one attack through walls is what keeps weapons fair in a World you can dig. Please keep it.
 - **Programmer (#21):** the limits in section 1. The hardest here are helpers on dug ground, The Understudy and Wind Back on a friend.
-- **Art Director (#22):** the six frames, half-strength friends, and 40 weapons that differ by outline.
+- **Art Director (#22):** the six frames, half-strength friends, and 58 weapons that differ by outline.
 - **Writer (#23):** class names, rarity names, "tuning", "raise", "key", "load", "helper".
 - **Known weak points:** four players with four helpers each may still be too busy to read, and twelve tunings on forty weapons cannot all be tested by hand. If something has to go, cut tunings first and never a weapon's trick.
