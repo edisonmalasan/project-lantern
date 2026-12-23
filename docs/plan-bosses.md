@@ -1,4 +1,4 @@
-**Draft, not approved.** Paper only: nothing here is in the current build.
+**Draft.** The Game Director approved this line on 2026-12-23, with five changes now included. It still waits for the user's yes. Paper only: nothing here is in the current build.
 
 # The bosses: different kinds, one after another
 
@@ -16,13 +16,13 @@ Written 2026-12-23 by the Game Designer. Names and story reasons are the Writer'
 | 4 | **Long Patience** | A giant you climb | 2, its end | The **hammer** | Hammer upgrade | The water rises during the fight |
 | 5 | **Brass Contrary** | Flies | 3 The Tower | **Tailwind**: dash upwards too | Outfit | The wind turns in mid-dive |
 | 6 | **The Keeper** | Fast, your own size | 3, the top | The ending | Blade upgrade | A friendly rematch, with both hands free |
-| A | **Tall Goodnight** (optional) | Hunts you through rooms | 2 | 1 more health | Outfit | You have no lamp to hide behind |
-| B | **The Two Who Went Up** (optional) | A pair, joined by a thread | 3 | Room for 3 more Light | Thread pattern | They relight each other once |
+| A | **Tall Goodnight** (only if time allows) | Hunts you through rooms | 2 | 1 more health | Outfit | You have no lamp to hide behind |
+| B | **The Two Who Went Up** (only if time allows) | A pair, joined by a thread | 3 | Room for 3 more Light | Thread pattern | They relight each other once |
 
 **Where you choose:**
 
 - **Bosses 2 and 3 can be fought in either order.** Both can be reached with only the Reel. You need both wins to reach boss 4.
-- **A and B are never required.** You wake them yourself. A comes when you relight every hidden street lamp in area 2. B comes when you craft a Spare Flame and hang it on the empty hook in the Tower.
+- **A and B are built only if time allows, and are never required.** You wake them yourself. A comes when you relight every hidden street lamp in area 2. B comes when you craft a Spare Flame and hang it on the empty hook in the Tower.
 - **Harder versions** open after the ending. Each changes one rule, as well as its numbers, and gives a new material.
 
 ## 2. How the World moves on
@@ -57,7 +57,7 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 |---|---|---|---|
 | Old Hush | – | Built, not yet played by hand | Done |
 | **Neverback: build second** | Weak point held by the Tether, Slam's landing | A path round floor, walls and ceiling | Medium |
-| The Little Minute | Weak point held by the Tether, rings | Sixty fish drawn as shapes, and water for Skim | Medium |
+| The Little Minute | The Tether between players, rings | Sixty fish drawn as shapes, a shoal that parts round a thread, and water for Skim | Medium |
 | Long Patience | Weak point, hooks, safe falling | A three-screen body, one moving arm, being thrown off, four players at different heights | **Large** |
 | Brass Contrary | Hooks that move | Wind that pushes players, free flight | Medium |
 | The Keeper | Snare, Sweep | Quick close fighting, the ending | Medium to large |
@@ -66,12 +66,15 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 
 **Why Neverback second:** it is one body with one Boss Part, so it is the smallest step from the Bell, yet it plays nothing like it. It proves we can make a different kind of boss before we risk a hard one.
 
-**Test early:** a plain-shape version of Long Patience with a still body and one moving arm. If climbing it online feels bad, that still body becomes the real design.
+**Two tests before the real work:**
+
+- **Long Patience:** climb a plain-shape version online, with a still body and one moving arm, **before anyone draws it or builds its area.** If the moving arm feels bad online, the still body becomes the real design.
+- **The Little Minute:** the Lead Programmer checks whether a shoal can part round a thread online at a fair cost. If not, use the simpler pin on its card.
 
 **What to cut, in order:**
 
-1. **The Two Who Went Up: the cheapest cut.** No route, ability or weapon depends on it.
-2. Tall Goodnight, for the same reason.
+1. **Tall Goodnight: the cheapest cut.** No route, ability or weapon depends on it, and it saves the most work of the two optional ones. The hidden street lamps stay as small rewards.
+2. The Two Who Went Up. Nothing depends on it either, but keep it longer: a lost pair joined by a thread is the idea of the whole game.
 3. Brass Contrary, if a main boss has to go. Tailwind would move to Long Patience, and the hammer would be found in the Tower. That leaves five main bosses, still inside the approved "5 to 6".
 
 ## 5. The cards
@@ -120,11 +123,13 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 | **Net:** closes round one player | A thin ring forms, with a gap | Dash through the gap |
 | **Rain:** leaps up and falls in lines | Ripples show where each line will land | Stand between the ripples |
 
-- **Boss Part:** the Key, carried by one bright fish. Once broken, the whole shoal winds down now and then and drops for a moment.
-- **Tether:** hold the thread on the Key fish to pin it. The shape falls apart while you do.
-- **Team:** one pins the Key fish, the others cut. A friend can also cut a hole in the Net. **Alone:** the Net's gap is wider, and the pinned fish hangs within your reach.
-- **Teaches:** finding the one thing that matters in a crowd.
-- **Friends will say:** "There were three fish left!"
+- **Boss Part:** the Key, carried by one bright fish deep inside the shoal, where the blade cannot reach. Once broken, the whole shoal winds down now and then and drops for a moment.
+- **Tether:** stretch a thread across its path, from you to a friend or from you to a hook. The shoal parts round the thread and hangs still for a moment, its Key fish bare in the gap. Cut the halves to win sooner, or the Key fish to break the Key.
+- **Team:** two make the thread, and whoever is free cuts. With only two of you, the friend you hold can still swing. A friend can also cut a hole in the Net. **Alone:** hang from a hook so that the shoal swims through your thread, then let go and cut. The gap stays open for a moment after you do, and the Net's gap is wider.
+- **Fair limits:** a thread reaches 6 units, so the shoal must often pass between hooks and ledges that close together. It parts once per attack, so holding a thread all day gains nothing.
+- **If that costs too much:** hold the thread on the Key fish to pin it, and the shape falls apart while you do. This is close to the Bell's trick, so it is only the fallback.
+- **Teaches:** the thread itself is a tool, not only what it is tied to.
+- **Friends will say:** "Hold still, they're coming through us!"
 - **Originality:** no boss we found is a crowd that draws clock shapes. *Terraria*'s Duke Fishron is one large fish monster.
 
 ### 4. Long Patience
@@ -145,7 +150,7 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 - **Team:** one holds the latch open while the others hit. Friends pull up anyone who fell. **Alone:** the latch stays open for a few seconds after you pull it.
 - **Teaches:** holding on while everything moves.
 - **Friends will say:** "I was hanging off you, over nothing!"
-- **Originality:** you climb a worker who is busy and cannot leave. *Silksong*'s Fourth Chorus is also huge, so ours is seen from the side and never becomes a giant face with two hands.
+- **Originality:** you climb a worker who is busy and cannot leave. *Silksong*'s Fourth Chorus is also huge, so ours is seen from the side and never becomes a giant face with two hands. *BioShock*'s Big Daddy is also a diving suit, and *Shadow of the Colossus* is also about climbing giants: compare pictures with both before drawing.
 
 ### 5. Brass Contrary
 
@@ -183,7 +188,7 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 
 - **Boss Part:** the Crank. Once broken, there are no more Three Turns, but the Hands come faster.
 - **Tether:** being joined to a friend or a hook protects you. At the end nobody strikes: you hold out the thread, and they take it.
-- **Team:** they go for whoever stands alone, so stay joined. **Alone:** hooks protect you just as well, and the Residents you rescued take hold of the thread at the end.
+- **Team:** they go for whoever stands alone, so stay joined. **Alone:** hooks protect you just as well. At the end, the lamps you relit across the city lend their light to your thread. This works with no Residents rescued. Any you did rescue take hold of it too.
 - **Teaches:** nothing new. It asks for everything you know.
 - **Friends will say:** "We didn't beat them. We helped."
 - **Originality:** you win by helping. To stay clear of *Hollow Knight* and *Silksong*: no needle or thin sword, no white silk, no mask, and never drawn as a prisoner in chains.
@@ -230,7 +235,7 @@ Today's boss code is written for the Bell alone. Before any second boss, one **m
 
 ## 6. How originality was checked
 
-Every boss was compared with boss lists for [Hollow Knight](https://holdtoreset.com/hollow-knight-boss-list), [Silksong](https://game-checklists.com/silksong/all-bosses.html) ([second list](https://www.pcgamesn.com/hollow-knight-silksong/bosses)) and [Terraria](https://terraria.wiki.gg/wiki/Bosses). No boss there has one of our names. **The limits:** the Hollow Knight list misses some bosses, we compared descriptions and not pictures, and Fourth Chorus, Nosk and the final bosses are partly from memory. The Art Director should compare pictures before any boss is drawn.
+Every boss was compared with boss lists for [Hollow Knight](https://holdtoreset.com/hollow-knight-boss-list), [Silksong](https://game-checklists.com/silksong/all-bosses.html) ([second list](https://www.pcgamesn.com/hollow-knight-silksong/bosses)) and [Terraria](https://terraria.wiki.gg/wiki/Bosses). No boss there has one of our names. **The limits:** the Hollow Knight list misses some bosses, we compared descriptions and not pictures, and Fourth Chorus, Nosk and the final bosses are partly from memory. Before any boss is drawn, the Art Director should compare pictures with these three games, and with *BioShock*'s Big Daddy, *Shadow of the Colossus* and *Cuphead*. None of those last three has been checked yet.
 
 ## 7. Changes to design.md that need the user's yes
 
@@ -243,7 +248,7 @@ These come on top of the list in the [team plan](team-plan.md), section 5.
 | Play, Replay value | "Harder boss versions with new parts, different weapon builds, Seasonal Events" | Add: "Harder versions open after the ending, and each changes one rule" |
 | Playing together, Bosses | "Slightly more health per player, plus attacks that test teamwork. Nearby players are pulled in, and others can teleport from a checkpoint before the fight" | Add in front: "Every boss is a different kind of body and movement. Some are optional and woken by the players" |
 | Seasonal Events | "Each adds a themed boss, recipes and decorations" | "Each adds a themed version of an existing boss, recipes and decorations" (this saves building a ninth boss) |
-| Build order, step 3 | "three areas, 5 to 6 bosses, three weapons" | "three areas, 5 to 6 main bosses and up to 2 optional ones, three weapons" |
+| Build order, step 3 | "three areas, 5 to 6 bosses, three weapons" | "three areas, 5 to 6 main bosses, up to 2 optional ones if time allows, three weapons" |
 | Main risks, Size | "That is optimistic for a first Unity project." | Add: "Bosses of different kinds add more work, so optional bosses are cut first" |
 
 If the user says yes, the Writer also changes the boss table in the story draft: the Pump, the Weights, the Pendulum and the Calendar give way to this line.
