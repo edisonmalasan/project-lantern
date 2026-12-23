@@ -53,10 +53,10 @@ Details: [The World](sandbox/world.md).
 | Layers and Biomes (1.4, 1.7) | Five Layers, from open sky to molten brass. 13 Biomes and 15 small ones that give every kind of place on the user's list our own form |
 | Digging and placing (1.2, 1.3) | Dig, chop and place Blocks and back walls; shape slopes, half-blocks and platforms |
 | Light (1.5) | Your own circle grows with your Light. Lamps, ores and Biomes glow in colour. Darkness never hides a danger |
-| Liquids (1.6) | Water, molten brass, wax and still water flow and mix, with drowning, buckets and pumps |
-| Spreading places (1.8) | The Hush stops things, the Overwind drives them mad. They spread only while somebody plays, never into a Base. Lit lamps and tuning bells clean them |
-| Time, weather, dangers (1.9) | The clock's hand creeps to midnight and is dragged back: that is our day and night. Rain, storms, wind, falling clock pieces, and traps that warn |
-| The World changes (4.7) | Each main boss changes something for everyone. The Turning Point is beating Long Patience: the water drops, old depths open, the Overwind wakes, and harder Mobs, ores and bosses arrive |
+| Liquids (1.6) | Water, molten brass and wax flow and mix; still water hangs where it is. Drowning, buckets and pumps: [liquids](sandbox/liquids.md) |
+| Spreading places (1.8) | A World starts with one evil: the Hush stops things, or the Verdigris lets them crumble. At the Turning Point the Overwind joins and drives things mad. They spread only while somebody plays, never into a Base. Lit lamps and tuning bells clean them |
+| Time, weather, dangers (1.9) | The clock's hand creeps to midnight and is dragged back: that is our day and night. A moon dial turns through four faces. Rain, storms, wind, falling clock pieces, and traps that warn |
+| The World changes (4.7) | Each main boss [changes something](sandbox/events-and-places.md) for everyone. The Turning Point is beating Long Patience: the water drops, old depths open, the Overwind wakes, and harder Mobs, ores and bosses arrive |
 | Finds (5.2) | Pots, chests, shrines, locked vaults and things to break open. Each player gets their own chest contents |
 
 ## Base, Residents and machines
@@ -82,7 +82,7 @@ Details: [The World](sandbox/world.md).
 
 ## Fighting and gear
 
-Exact rules and numbers belong to the Game Designer (#19).
+Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and-rarity.md) and [the Mobs](sandbox/mobs.md).
 
 | Area | Decision |
 |---|---|
@@ -96,27 +96,28 @@ Exact rules and numbers belong to the Game Designer (#19).
 | Healing | Hitting Mobs and bosses fills Light. Healing spends it. Potions help |
 | Mobs | Each has a warning, an answer in our movement, and drops whose odds the notebook shows |
 | Bosses (4.6) | [Seven main bosses and four optional ones](sandbox/bosses-and-their-weapons.md), each a different kind of fight. Each has a place, a way to wake it and its own finds. A first win always gives what the next step needs. A Boss Part adds an extra reward. Beaten bosses can be fought again |
-| Difficulty (4.8) | Chosen for each World: a free one for builders with item research, a gentle one, the normal one and two harder ones. Harder bosses change rules, not only numbers |
+| Difficulty (4.8) | [Five modes](sandbox/modes-and-together.md), chosen for each World: a free one for builders with item research, a gentle one, the normal one and two harder ones. Harder means a new rule, not only numbers. All but the free one can be switched later. Any player can make hits on themselves gentler |
 
-**Bosses against digging:** their places have frames that cannot be dug, placed walls break when an attack touches them, one clearly warned attack passes through Blocks, and leaving resets the fight.
+**Bosses against digging:** their places have frames that cannot be dug, placed walls break when an attack touches them and come back to your bag, one clearly warned attack passes through Blocks, and leaving resets the fight.
 
 ## Events and collecting
 
-- **World Events (5.1):** attacks on the Base, strange nights and storms. Some come by themselves, with a warning; players can start others.
+- **World Events (5.1):** [strange nights, storms, visitors who carry off your furniture](sandbox/events-and-places.md). Each has its own idea and a long warning, and none breaks what you built. Some come by themselves; players can start others.
 - **Seasonal Events:** a themed version of a boss, with recipes and decorations. They start by date or when the Host switches them on, and work offline.
-- **Collecting (5.4):** a notebook of creatures, small animals to catch, pets and achievements.
+- **Collecting (5.4):** a notebook of creatures, small animals to catch, pets and achievements. They give company, jokes and toys; none is needed and none is a chore.
 
 ## Playing together
 
 | Area | Decision |
 |---|---|
 | Group (6.2) | Up to 4 players including the Host, by invitation, exploring together or apart. Bosses scale with the players present. Each player gets their own boss rewards |
-| Falling | With a friend standing you become a Ghost and can be revived. Otherwise you return to your last lamp and a boss resets. Alone, some materials drop where you fell and wait there. Never gear |
-| Against each other (6.2) | Duels and teams, only when everybody in them agrees. Prizes are decorations. Races and awards stay |
+| Finding each other | Arrows, pings and a shared map. From any lit lamp a Long Thread carries you to a friend who says yes |
+| Falling | With a friend near you become a Ghost and can be revived. Otherwise you are back at your last lamp in 3 seconds. A boss resets, and a new try starts at its door and costs nothing. Elsewhere a quarter of your materials drops, waits for you, and in the end comes home by itself. Never gear. [Details](sandbox/modes-and-together.md) |
+| Against each other (6.2) | Duels, teams, races and small games on the thread, only for those who step in and say yes. Nothing is lost, and the prize is a paper crown |
 
 ### Who owns what (6.1)
 
-- **The player keeps** their character, bag, gear, coins, recipes and a small chest of their own, and takes them into any World. Characters and Worlds from the free mode stay apart from the rest.
+- **The player keeps** their character, bag, gear, coins, recipes and a small chest of their own, and takes them into any World. Free-mode characters and Worlds stay apart: a copy may go in, nothing comes out.
 - **The World keeps** its Blocks, Base, chests, Residents, Quests, beaten bosses and how far it has changed.
 - **A Guest who is ahead** keeps their gear, with its power, picks included, lowered to suit the World. The Host may switch this off.
 - **If the Host is offline**, chosen friends can continue the World. Only one Live Copy exists at a time.
@@ -142,6 +143,7 @@ This is years of work, not months. The [art estimate](proposal-terraria/art-dire
 - Free digging and building, comfort included. Three Residents with rooms.
 - All four Classes, with a few very different weapons each, Rarity, Armour and Accessories.
 - Four bosses: To Let (the house that stands up on the first evening), Old Hush, Neverback and The Little Minute. One World Event.
+- The normal and the gentle mode. Quick new tries, a map, and the Long Thread to a friend.
 - Characters and Worlds saved separately.
 
 Everything else joins a World that already works. The order is the roadmap's job (#25).
