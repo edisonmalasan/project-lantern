@@ -4,13 +4,6 @@ For stage 2 of the [team plan](team-plan.md). Everything added to `next-playtest
 
 **Do not start until the Producer says the PC is safe.** If the PC restarts at any point, stop and tell the Producer.
 
-> **Still arriving.** The Producer says when each is merged. Then add its tests to part 1 and its checks to part 2.
->
-> - [x] **Artist:** the room, sparks and thread, merged. The Art Director still has to judge them
-> - [x] **Artist:** the drawn Bell and its attacks, the pictures of the displays and Wick's new lamp colours, merged
-> - [x] **UI/UX:** merged
-> - [x] **Sound:** finished
-
 ## 1. Tests, in order (Lead Programmer)
 
 Before starting: push everything to GitHub, close the Unity Editor and close Steam. Use a fresh clone if the PC's memory was faulty. Work in PowerShell from the repo root.
@@ -72,6 +65,8 @@ No output is good. Any new line means stop and tell the Producer.
 | 11 | The drawn room covers everything solid, sparks, lines behind a dash, the drawn thread |
 
 Which test covers which rule, and what has no test, is in [the status sheet](build-2-status.md).
+
+**Green small groups do not mean finished.** 12 test classes run only in the full run, among them `FriendTetherRandomTests`, `HostGuestTests`, `BellPullTests` and `BellShoveTests`. One more, `RealSteamTests`, runs in neither: it is started by hand with Steam open, see [steam-testing.md](steam-testing.md).
 
 **One full run.** About 25 minutes, or longer in a fresh clone. This gives it 60 minutes, because plain `python tools/unity.py` stops at 30:
 
@@ -137,7 +132,7 @@ Press **Play** in one and start the fight: jump and swing up at the Clapper. Whi
 - The player who pressed **Play** is gold and the one who joined is green, in both windows. In each window an arrow marks your own.
 - Run, swing and heal in one window. The other shows the same.
 - Stand near the other player and hold the Tether on them. A ring shows round them first, and the thread goes from flame to flame.
-- Let one player fall. The Ghost is clear, and standing next to it brings them back.
+- Let one player fall. You find the Ghost at a glance, also in front of a pillar. Standing next to it brings them back.
 - Let both fall. The fight starts again in both windows.
 
 Then try leaving. After each step there must be one piece of music, one Bell and one boss bar once the fight runs, never two:
