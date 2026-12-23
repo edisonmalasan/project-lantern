@@ -348,8 +348,8 @@ def compose_fight():
     for at, name, beats in tune(FIGHT_SECOND, 4):
         friend.add(at * beat, bowed(pitch(name), beats * beat + 0.08, 6, attack=0.07), 0.17, 0.3, 0.45)
         friend.add(at * beat, glass(pitch(name), 1.4), 0.13, 0.3, 0.5)
-    return {"bell-1-hanging": hanging.mix(), "bell-2-fighting": fighting.mix(1.6),
-            "bell-3-clapper-broken": broken.mix(1.8), "bell-4-friend": friend.mix(2.0)}
+    return {"bell-1-hanging": hanging.mix() * 1.9, "bell-2-fighting": fighting.mix(1.6),
+            "bell-3-clapper-broken": broken.mix(1.8) * 1.8, "bell-4-friend": friend.mix(2.0) * 1.15}
 
 
 def compose_stingers():
@@ -432,8 +432,8 @@ def compose_effects():
     out["jump"] = layered(0.16, (0, shape(sweep(300, 560, 0.13), 0.01, 0.08), 0.3), (0, air(0.14, 70, 500, 3000, 0.2), 0.4))
     out["land"] = layered(0.18, (0, drum(170, 70, 0.15, 0.4, 71), 0.6), (0, scrape(0.1, 72, 400, 2600, 40), 0.3))
     out["dash"] = layered(0.3, (0, air(0.28, 73, 500, 6500, 0.15), 0.9), (0, shape(sweep(700, 240, 0.22), 0.005, 0.15), 0.2))
-    out["hurt"] = layered(0.45, (0, drum(190, 60, 0.3, 0.6, 74), 0.8), (0.01, bell(pitch("Eb5"), 0.42), 0.35),
-                          (0.01, bell(pitch("A4"), 0.42), 0.35))
+    out["hurt"] = layered(0.45, (0, drum(240, 90, 0.2, 0.6, 74), 0.4), (0.01, bell(pitch("Eb5"), 0.42), 0.6),
+                          (0.01, bell(pitch("A4"), 0.42), 0.6))
 
     # The Tether is always the interval of the main tune: D up to A.
     out["tether-hook"] = layered(0.55, (0, scrape(0.03, 75, 2500, 9000, 120), 0.4), (0, glass(pitch("D5"), 0.45), 0.4),
@@ -462,8 +462,8 @@ def compose_effects():
     out["bell-slam-warning"] = layered(0.7, (0, swell(shape(sweep(110, 233, 0.7), 0.02, 0.02)), 0.5),
                                        (0, swell(band(noise(len(t), 80), 500, 3500) * rattle, 1), 0.55),
                                        (0, bell(pitch("D4"), 0.6), 0.35))
-    out["bell-slam-lands"] = layered(1.6, (0, drum(130, 34, 0.9, 0.8, 81), 0.9), (0, bell(pitch("D2"), 1.6, 1.0), 0.7),
-                                     (0, scrape(0.5, 82, 150, 1800, 9), 0.6), (0, anvil(0.4, 83), 0.25))
+    out["bell-slam-lands"] = layered(1.6, (0, drum(130, 34, 0.9, 0.8, 81), 0.55), (0, bell(pitch("D3"), 1.6, 1.0), 0.8),
+                                     (0, scrape(0.5, 82, 300, 3500, 9), 0.7), (0, anvil(0.6, 83), 0.6))
     out["bell-sweep-warning"] = layered(0.6, (0, swell(shape(sweep(880, 415, 0.6), 0.01, 0.02), 1), 0.35),
                                         (0, swell(band(noise(int(0.6 * RATE), 84), 1400, 4200), 2), 0.6),
                                         (0, bell(pitch("A4"), 0.5), 0.3), (0.25, bell(pitch("Eb4"), 0.35), 0.3))
@@ -602,6 +602,8 @@ def hear_effects_in_fight(fight, effects):
 
 # How loud each kind of effect is, as its highest peak in dB. Dangers sit on top of the player's own sounds.
 def effect_peak(name):
+    if name in ("bell-weak-point", "bell-snare-warning"):
+        return -8  # long steady notes, which sound louder than their peak
     if name.startswith("bell-"):
         return -4 if "warning" in name or "lands" in name else -6
     if name.startswith(("step", "menu-move")):
