@@ -6,7 +6,7 @@ Written 2026-12-23 by the Game Designer (AI) for [the roadmap](roadmap.md). It s
 
 - **Every step brings at least six new weapons, from all four Classes.**
 - Moving alone was enough for steps 1, 3, 4, 6, 7 and 8. Step 5 got two by moving, and **three new ones**: *This Side Up*, *Tall Order* and *Crossed Threads*.
-- Step 2 had no Steel weapon at all, and none could be moved there. So the fourth new one, *The Other Boot*, is **an offer for step 2**. Without it there are 61 weapons, and step 2 has seven.
+- Step 2 had no Steel weapon at all, and none could be moved there. So the fourth new one is *The Other Boot*, for step 2. The Producer said yes on 2026-12-23.
 - Three of the four are Steel, the Class that had the fewest.
 
 ## 1. How many
@@ -23,7 +23,6 @@ Written 2026-12-23 by the Game Designer (AI) for [the roadmap](roadmap.md). It s
 | 8 | 3 | 3 | 4 | 3 | **13** |
 | **All** | **16** | **14** | **17** | **15** | **62** |
 
-With *The Other Boot* in step 2.
 
 ## 2. What moved, and why
 
@@ -177,7 +176,7 @@ Same rules as for the others: how hard a weapon hits comes from its stage, what 
 
 ## 5. For others
 
-- **Producer:** yes or no to *The Other Boot* for step 2. The roadmap's sentence about step 5 can go: it has six.
+- **Producer:** done, *The Other Boot* is in.
 - **Lead Programmer, what is hard here:** This Side Up takes placed furniture out of the World and puts it back (the Host decides, like planting the Street Lamp). Tall Order lifts the player's body off the ground, so movement has to look for the ground 2 to 6 Blocks further down. Crossed Threads needs a guard against going in circles: one hop, never two.
 - **Writer:** the four names. *Tall Order* and *This Side Up* are common sayings, so somebody will have used them for something.
 - **Crafting sheet, later:** a piano and a bathtub are not among our furniture yet. Both are worth having for this weapon alone.

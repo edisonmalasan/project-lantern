@@ -18,7 +18,7 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 | **0 The fight** | Today's game with its new look | The Belfry's room | Old Hush (the Bell) | Gate 1 |
 | **1 The first World** | Two friends dig, build and fight in one small World, and come back to it | Lamp Streets, Sunk Streets, 400 × 120 | Old Hush among Blocks | Gate 2 |
 | **2 A home** | Somebody moves in with you, and the first strange night comes | A fresh, larger World (800 × 240) with Bright and Dim | Nobody Home, Lost Property | A Resident lives in a room you built |
-| **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, the Hush | Neverback | Four friends can each go their own way |
+| **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, Glass Cave, Sunk Ballroom, the Hush | Neverback | Four friends can each go their own way |
 | **4 Black water** | Water that flows, and everything the smallest version promises | Cisterns | The Little Minute | Gate 3: **the smallest version that deserves the name** |
 | **5 Our city** | Machines, carts, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | No boss: The Movers and The Parade | People show each other what they built |
 | **6 The Turning Point** | The first half of the story ends and the World changes for good | Frost Yard, Wave's Foot, Salt Flats, Locked Library, the Crumble, then the Hurry | Overdue, Long Patience | The water drops |
@@ -57,7 +57,7 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | 4.1 Classes | 1: all four | |
 | 4.2 Armour, Accessories, looks | 2 first Armour | 3 Accessories, 4 saved sets and dyes, 6 joining two |
 | 4.3 Tunings | 4 | |
-| 4.4 Movement gear | 1 hooks you place | 2 the Reel, which Old Hush gives from then on, 4 Skim, 5 carts and riding, 6 and 7 extra jumps and wings, 7 Tailwind |
+| 4.4 Movement gear | 1 hooks you place | 2 the Reel, which Old Hush gives from then on, 4 Skim, 5 carts and riding, 7 Tailwind. Moving Accessories 3, 5, 6 and 7 |
 | 4.5 Growing for good | 1 a spare flame | 3 spare wicks |
 | 4.6 Boss progress and own loot | 1 | Every step |
 | 4.7 The World changes | 3 small changes after each boss | **6 the Turning Point** |
@@ -80,7 +80,7 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | Beating many of one Mob | 1 counting only | 4 the signs and the visitor |
 | Pocket instruments | 4, if there is time | |
 
-**Weapons, 58 in all:** 9 in step 1. After that each step brings those of its bosses, its Mobs and its places, for all four Classes. No step brings fewer than four new ones, because they are what the user asked for most. For step 5 that still has to be planned: today it has only one.
+**Weapons, 62 in all,** [each with its step](weapons-by-step.md): 9, 8, 6, 6, 6, 6, 8 and 13. After that each step brings those of its bosses, its Mobs and its places, for all four Classes. No step brings fewer than four new ones, because they are what the user asked for most.
 
 ## Step 1 in tickets
 

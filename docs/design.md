@@ -86,7 +86,7 @@ Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and
 
 | Area | Decision |
 |---|---|
-| Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. 58 are designed: [the first forty](sandbox/weapons-and-rarity.md), eight of them chosen for the first step, and [the bosses' eighteen](sandbox/bosses-and-their-weapons.md) |
+| Weapons (4.9) | Many kinds, each with its own rhythm and Tether move. A new one changes what you do, not only how hard you hit. 62 are designed: [the first forty](sandbox/weapons-and-rarity.md), eight of them chosen for the first step, [the bosses' eighteen](sandbox/bosses-and-their-weapons.md) and [four more, with the step in which each is built](sandbox/weapons-by-step.md) |
 | Classes (4.1) | Steel (close), Shot (far), Spark (Light) and Flock (Helpers). Your gear makes your Class, so you can change it at any time. Spark weapons spend the same Light that heals |
 | Rarity (4.9) | Every item has one of six, from Quiet to Past Midnight, shown by colour **and** mark, with its own sound when it drops. Never a danger's colour |
 | Tunings (4.3) | A weapon, an Accessory or a pick can carry one small change, never a bad one. A Resident shows three for coins, and you pick one |
