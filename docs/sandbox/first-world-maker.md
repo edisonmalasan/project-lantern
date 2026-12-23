@@ -336,3 +336,28 @@ Outside a drawing counts as solid. In the first nothing is marked: a notch one w
 ####^...
 ........
 ```
+
+## 6. What must stay possible
+
+| Later | How this spec leaves room |
+|---|---|
+| Small, Medium, Large | Sizes, layer tops, slot grid and every count are the recipe. Counts grow with area (world.md section 8) |
+| Five layers, more biomes | The recipe lists layers and biomes; each biome is its own list of chambers, ground and finds |
+| The Hush or the Crumble | A step between 10 and 11 that turns one patch, chosen by the recipe. The first World's recipe has none |
+| Special and secret seeds | Each is a change to the recipe (water level, share of Firm ground, start depth), picked by name before step 1. Secret words are matched against the typed text before it is hashed. Checks C04 to C06 and C09 stay on |
+| Water, Residents, weather | New steps with their own numbers, so their randomness does not move the old steps |
+| A better maker | The version number goes up; saved Worlds are never remade |
+
+## 7. Not mine, so here is my assumption
+
+| Question | Whose | Assumed |
+|---|---|---|
+| Timber from one trunk cell | Game Designer | 1 |
+| Scrap from one heap, and for each player or shared | Game Designer | 4, each player once |
+| Do trees, glowbuds, lampcaps and heaps come back? | Game Designer | Not decided; the maker does not care |
+| What a pot or each of the 3 other chests holds | Game Designer | The Game's tables, rolled when opened |
+| Room each Mob needs (C20) | Mob numbers | As in section 3 |
+| Fall damage | Game Designer | None in the first World |
+| Do slopes and single steps move well? | #26 | Ceiling slopes on, floor slopes off |
+| Do the Bell's numbers fit the frame in Blocks? | Lead Programmer | Yes: same size as today's room |
+| Does the walker find 400 × 120 fast enough? | Lead Programmer | Yes, if it only looks 11 columns to each side |
