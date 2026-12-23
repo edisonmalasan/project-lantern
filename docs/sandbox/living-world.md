@@ -1,0 +1,74 @@
+# The living World
+
+Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2026-12-24 by the Level Designer, for decisions 30 to 34 and [QA's strict check](coverage-user-list.md). **Nothing here is built, and every number is a guess.** It adds to [the World](world.md) and [the World maker](first-world-maker.md); where it differs, this one wins. "Step" means a step of [the roadmap](roadmap.md). Machines, wires and building have a later sheet.
+
+## 1. Biomes by counting Blocks
+
+**Step 1 builds the counting** (a foundation, decision 33). Each Biome's own Blocks arrive with the Biome.
+
+### The window
+
+| Thing | Rule |
+|---|---|
+| Window | **49 wide × 33 high**, centred on the player's Spot: 24 to each side, 16 up and down. Spots outside the World count nothing |
+| What counts | The kind of **the Block in the Spot**, natural or placed. Back walls, liquids, objects and furniture do not. A platform does not |
+| Switched off | A Block that a machine has made see-through and passable **still counts** |
+| Sick Blocks | A turned Block keeps its kind and gains a **sickness** (Hush, Crumble or Hurry). It counts for both |
+| When | Every half second for each player. Each PC counts for its own screen and sound; the Host counts for Mobs and fishing |
+
+**For the Lead Programmer:** a Spot needs two marks now, **off** (1 bit) and **sickness** (none, Hush, Crumble, Hurry: 2 bits). The shape needs 3, so all fit in the one byte beside the Block.
+
+### Which Blocks, and how many
+
+| Order | Biome | Blocks that count | Needed | Blocks arrive |
+|---|---|---|---|---|
+| 1 | Star Machine | star brass | 170 | step 8 |
+| 2 | Locked Library | shelf Block | 180 | step 6 |
+| 3 | Heartworks | cog brass | 210 | step 8 |
+| 4 | Foundry | slag brick | 230 | step 8 |
+| 5 | Lampcap ground | lampcap soil | 90 | step 3 |
+| 6 | Cisterns | tank tile | 190 | step 4 |
+| 7 | Wheelhouse | pipe brick | 190 | step 3 |
+| 8 | Windy Roofs | roof slate | 150 | step 7 |
+| 9 | Wild Glasshouse | root soil, living wood | 200 | step 7 |
+| 10 | Frost Yard | ice, frost stone | 240 | step 6 |
+| 11 | Salt Flats | salt, salt crust | 220 | step 6 |
+| 12 | Wave's Foot | shell sand, wet plank | 180 | step 6 |
+| 13 | Sunk Streets | silt, sunk brick | 180 | **step 1** (silt) |
+| 14 | Lamp Streets | cobble | 180 | step 3 |
+
+**When none reaches its number,** the layer of the player's Spot decides: High Spray → open sky; Roofline → **Lamp Streets**; Under-streets → **Sunk Streets**; Deep Halls → plain Deep Halls; Low Fires → plain Low Fires. So the first World needs no new Blocks.
+
+**When two or more reach theirs:** the highest `count / needed` wins (compare as `countA × neededB` against `countB × neededA`, whole numbers). A tie: the lower Order.
+
+**No flicker:** the Biome you are in stays while its count is at least `needed × 9 / 10` (rounded down) and no other Biome that reaches its full number has a higher ratio.
+
+### The evils, on top
+
+Count the Spots of each sickness in the same window. **150 or more** puts that evil on top of the Biome: a sick Frost Yard is both (a mixed Biome, with its own Mobs and fish). If two reach 150, the larger count wins; a tie: Hurry, then Crumble, then Hush. It leaves below 135.
+
+### What changes at once
+
+| Changes | How |
+|---|---|
+| Music and background | Cross-fade in 1 second |
+| Water colour | At once, for the water on your screen |
+| Mobs | What can appear **from now**. Those already there stay |
+| Fishing | The table of the Biome at your **float**, counted by the Host round the float |
+| Weather you feel | The storms of section 5 follow your Biome |
+
+A Biome never changes movement: silt slows and ice slides because of the Block you stand on.
+
+### Tests
+
+| Given | Answer |
+|---|---|
+| Under-streets, plain stone all round | Sunk Streets |
+| Roofline, 179 silt in the window | Lamp Streets |
+| Roofline, 180 silt | Sunk Streets |
+| Then silt falls to 162 | still Sunk Streets |
+| Then 161 | Lamp Streets |
+| 200 silt and 200 tank tile | Sunk Streets (200/180 beats 200/190) |
+| 190 silt and 210 tank tile | Cisterns (210/190 beats 190/180) |
+| 180 silt, all switched off | Sunk Streets |
+| 150 Hush ice and 90 clean ice | Frost Yard with the Hush |
