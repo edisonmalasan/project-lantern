@@ -31,7 +31,7 @@ Decisions the Producer made for the user. On 2026-12-23 the user wrote: "I trust
 
 **Decision 15 wins over 1 to 13 wherever they disagree.** Which of them live on is at the end of [design.md](design.md). Everything we take from other games is a rule or a quality, never their names, pictures, sounds, text or level layouts.
 
-**The list of decisions 1 to 13 together was a ceiling, not a promise.** When the first area is finished, the time it took decides what is cut. The order: Tall Goodnight, the Silt Streets, The Two Who Went Up, then extra outfits. The Game Director checked this log on 2026-12-23 and agrees.
+**The list of decisions 1 to 13 together was a ceiling, not a promise.** When the first area is finished, the time it took decides what is cut. The order: Tall Goodnight, the Sunk Streets, The Two Who Went Up, then extra outfits. The Game Director checked this log on 2026-12-23 and agrees.
 
 ## Left for the user
 

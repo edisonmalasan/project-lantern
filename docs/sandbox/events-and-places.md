@@ -39,13 +39,13 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 
 | Event | Warning | Its idea | Goal | Alone / friends | Reward |
 |---|---|---|---|---|---|
-| **The Bailiffs** (on a Base) | Knocking, three times; a stamped black notice on your door | They do not break in. **They try to carry furniture out** through your doors | Stop the carriers until dawn. Traps and walls you built count | Fewer carriers alone. Friends each hold a door | Their papers: rare furniture. Anything carried off waits in an impound chest nearby, free |
+| **The Movers** (on a Base) | Knocking, three times; a stamped black notice on your door | They do not break in. **They try to carry furniture out** through your doors | Stop the carriers until dawn. Traps and walls you built count | Fewer carriers alone. Friends each hold a door | Their papers: rare furniture. Anything carried off waits in an impound chest nearby, free |
 | **Lights Out** | Lamps flicker in turn, towards you | Every lamp goes out. **Light can only be passed along a thread** from one that burns | Relight a chain from a far great lamp to home | Alone, a lit lamp stays lit. Friends make the chain twice as fast | Hush glass, the Hush Figures' things |
-| **A Falling Hour** | A whistle, and a shadow that grows over one spot | A giant numeral drops and **lies there ticking** | Dig it out and drag it home before it winds down (8 minutes) | Alone you drag slowly; two threads drag fast | Star metal; the numeral as a trophy. It lands only on natural ground, far from anything placed |
-| **Spring Tide** | The standing wave creaks and leans | **Water rises from below**, then falls back | Ride it: rafts, swinging, high lamps | Friends pull each other out | Wrecks and fish left behind. It never enters a room with a closed door, and drains completely |
-| **The Parade** (you start it) | You chose it: wind the great key | Clockwork floats march **along a road you built** | Keep them moving: clear the way, rewind each with your thread | One float alone, more with friends | Better rewards for a longer, stranger road: fireworks, the Festival Mortar |
+| **A Falling Hour** | A whistle, and a shadow that grows over one spot | A giant numeral drops and **lies there ticking** | Dig it out and drag it home before it winds down (8 minutes) | Alone you drag slowly; two threads drag fast | Hour metal; the numeral as a trophy. It lands only on natural ground, far from anything placed |
+| **High Tide** | The standing wave creaks and leans | **Water rises from below**, then falls back | Ride it: rafts, swinging, high lamps | Friends pull each other out | Wrecks and fish left behind. It never enters a room with a closed door, and drains completely |
+| **The Parade** (you start it) | You chose it: wind the great key | Clockwork floats march **along a road you built** | Keep them moving: clear the way, rewind each with your thread | One float alone, more with friends | Better rewards for a longer, stranger road: fireworks, the Waiting Fireworks |
 
-**The big one, near the end: Rehearsal for Midnight** (after the Two Who Went Up). The hand runs forward and the wave begins to move. Five great lamps across the World must be lit and **held** with a thread while Mobs of the spray attack. A lamp you leave holds itself for 90 seconds, so one player can run a circle and four can each take one. Win: a banner that hangs over your Base and the best odds of the game. Lose: the Keeper drags the hand back, as every night, and nothing is harmed.
+**The big one, near the end: Almost Midnight** (after the Two Who Went Up). The hand runs forward and the wave begins to move. Five great lamps across the World must be lit and **held** with a thread while Mobs of the spray attack. A lamp you leave holds itself for 90 seconds, so one player can run a circle and four can each take one. Win: a banner that hangs over your Base and the best odds of the game. Lose: the Keeper drags the hand back, as every night, and nothing is harmed.
 
 ## 2. The World after each boss
 
@@ -70,8 +70,8 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 | | |
 |---|---|
 | **Opens** | Drowned streets and old depths, new ores, Long Patience's knee as a home |
-| **Dangerous** | Stage 6 Mobs, each older Mob with one new move, and patches of the Overwind |
-| **Stays safe** | Every Base and lit lamp. The Overwind never starts within 60 blocks of a Base |
+| **Dangerous** | Stage 6 Mobs, each older Mob with one new move, and patches of the Hurry |
+| **Stays safe** | Every Base and lit lamp. The Hurry never starts within 60 blocks of a Base |
 | **Water** | Only the sea's own water drains. Closed tanks (the Cisterns) and water you pumped or poured stay |
 | **Built things** | Nothing placed is destroyed. A raft or dock is left high and dry |
 
@@ -92,10 +92,10 @@ So doing well in the night gives an easier boss, and feeding it odd things gives
 | Neverback | Wheel pit, four stopped wheels | 30 × 16 | With the World, Wheelhouse |
 | The Little Minute | Flooded tank | 35 × 16 | With the World, Cisterns |
 | Lost Property | The stall | 30 × 14 of open air | On the night |
-| Overdue | Reading room | 24 × 42 | With the World, Sealed Archive |
-| Long Patience | Sea Gate | 30 × 42 | With the World, a Tide Flats edge |
-| Brass Contrary | Rooftops round a rod | 40 × 22, open sky | With the World, Windward Roofs |
-| Tall Goodnight | Snuffed Square | 50 × 18 | With the World |
+| Overdue | Reading room | 24 × 42 | With the World, Locked Library |
+| Long Patience | Sea Gate | 30 × 42 | With the World, a Wave's Foot edge |
+| Brass Contrary | Rooftops round a rod | 40 × 22, open sky | With the World, Windy Roofs |
+| Tall Goodnight | Dark Square | 50 × 18 | With the World |
 | The Two Who Went Up | Tower room | 36 × 22 | With the World, Heartworks top |
 | The Keeper | The Great Clock | 30 × 18 | With the World |
 
@@ -125,7 +125,7 @@ READING ROOM, 24 x 42         SEA GATE, 30 x 42
 ```
 
 - **To Let:** one still room. The ceiling beam is how you avoid its Slam.
-- **Snuffed Square:** wide and low, lamps 10 apart, so relighting one is a choice.
+- **Dark Square:** wide and low, lamps 10 apart, so relighting one is a choice.
 - **Reading room:** hooks up both walls, ledges at most 8 apart, one floor door.
 - **Sea Gate:** dry ledges at the right; everything else to stand on is Long Patience.
 
@@ -145,7 +145,7 @@ READING ROOM, 24 x 42         SEA GATE, 30 x 42
 **Things friends will want to build:**
 
 1. **The friend cannon:** a spring plate on a lever. One stands, the other pulls.
-2. **A drawbridge home:** a trip thread drops shutter Blocks behind you as the Bailiffs follow.
+2. **A drawbridge home:** a trip thread drops shutter Blocks behind you as the Movers follow.
 3. **A two-key treasure vault:** two levers, one clasp, at opposite ends of the Base.
 
 No machine digs, and none hurts a player unless a player built it to. A machine never fires while nobody is near.
@@ -159,7 +159,7 @@ Typed or ticked when a World is made, one at a time at first. Difficulty is sepa
 | **High Water** | Starts drowned to the Roofline | Rafts, Skim and swinging over the sea matter from the start |
 | **Long Night** | Always Guttering | Lamps and your Light are everything; better finds |
 | **Loose City** | Little Firm ground | You build what you swing from |
-| **Upside Clock** | You start in the Mainspring Deep | The sky is the last place you reach |
+| **Upside Clock** | You start in the Low Fires | The sky is the last place you reach |
 
 A seed never breaks the rule that every required path can be finished alone, and the checker runs on it too.
 
@@ -169,6 +169,6 @@ A seed never breaks the rule that every required path can be finished alone, and
 |---|---|
 | **Smallest version needs** | The Night of Lost Things; the places of To Let, Old Hush, Neverback, The Little Minute and the stall; reserving places when a World is made. No machines |
 | **Cheap** | To Let's house, the Parade's floats on a road, lever and plate |
-| **Dear** | The Turning Point (water draining everywhere, the same on every screen), Rehearsal for Midnight, the clasp and turncoat, floats that follow any road |
+| **Dear** | The Turning Point (water draining everywhere, the same on every screen), Almost Midnight, the clasp and turncoat, floats that follow any road |
 
 **Try early, two players, slow connection:** dragging twins together with the thread; a shutter Block that opens while somebody stands by it; reserving a framed place in a made World and checking every doorway can be reached; draining a large pool.
