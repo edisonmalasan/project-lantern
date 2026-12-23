@@ -534,3 +534,54 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Score** | Floors, then time |
 | **Alone** | One stairway instead of two on each floor. A placed Block here comes back to the bag after each floor |
 
+### The Inspection
+
+*The late raid that starts because a scout got away.* From stage 8 · step 8 · cost: middle
+
+| | |
+|---|---|
+| **Starts** | After All About Me. Now and then a **Surveyor** walks across the surface: a pair of brass dividers on two thin legs with a notebook. It measures you, your friends and your roof. **If it gets away at the edge of the screen with its notes, they come** (in the next 2 minutes). Pull the notebook out of its hand, and they do not. Want them? Then let it measure |
+| **Warning** | It blows a whistle, and every door in the neighbourhood gets a small yellow label |
+| **Its idea** | **They measure everything, and where a tape lies, something happens.** Inspectors walk in twos with a tape between them. Whatever is between the two is hit on the next beat. Cut the tape, and both fall over |
+| **Who comes** | Tape Men (in twos), Plumb Bobs (hang above you and drop), Folding Rules (long, thin, fast in one line), Stampers (with a small shield of forms) |
+| **Goal** | 130 of them, or **The Long Ruler** |
+| **Reward** | Building tools with a longer reach, and the *Spirit Level*, an Accessory: a platform stays under you for a second after you walked off it. And your Base gets a certificate, with a mark. It is never quite the best |
+| **Alone** | Twos come one after the other, and the thread cuts a tape as you swing through it |
+
+### The Quarters
+
+*Four towers, one for each Class, before the ending.* Stage 8 · step 8 · cost: large
+
+The Great Clock strikes four quarters before the hour. They have been missing since it stopped. When House Rules opens the way, **four chime towers** come out of the mist, one in each quarter of the World, at the height of the surface or above it, never within 100 Blocks of a Base.
+
+- **Its idea: each quarter asks for one Class's way of fighting, and the ground there is made for it.** Anybody can win each of them with anything, but whoever does as the tower likes needs half as long.
+- **The shell:** a tower's bell hangs in a glass case that nothing breaks. It counts 100: a Mob sent home counts 1, one sent home **in the tower's way** counts 2. The count stays when you fall or leave. At 100 the glass bursts. Then strike the bell, 3,000 health, and the quarter sounds across the World.
+- Any order, and you may stop between them for days.
+
+| Quarter | Class | What the place is like | The tower's way | Three Mobs of its own |
+|---|---|---|---|---|
+| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Beadles with poles, Cannonball Dancers, Boxers on springs |
+| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Skeets, Weather Hens, Glass Riders |
+| **Third Quarter** | Spark | Dark, without lamps. Your Light fills twice as fast, and shines twice as far | With Light, or in the light of your lamp | Snuffers, Smoke Rings, Dim Bulbs |
+| **On the Hour** | Flock | You get 3 more helper keys. The Mobs go for your helpers first | By helpers, traps, props and friends' pulls | Dog Catchers, Magnets, Brass Nannies |
+
+- **Reward:** each tower gives about 15 **quarters** of its kind for every player. At the Night Desk they make one weapon each, and later the last tools and Armour (gear sheet).
+
+| Quarter weapon | Class | In one line |
+|---|---|---|
+| **Quarterstaff** | Steel | A long staff that strikes twice at both ends; the fourth blow rings, and the ring runs on through the ground |
+| **Half a Chance** | Shot | Each shot splits into two halves that fly to two targets. If both come back to one, it counts four times |
+| **Third Wish** | Spark | Two small wishes, then a great one. What the great one is depends on the two before: nine in all |
+| **Full House** | Flock | One key, four small helpers of four kinds: one hits, one shoots, one shines, one fetches |
+
+- **When all four have sounded,** there is silence, everywhere, for ten seconds. Then the hand of the Great Clock moves for the first time, by one minute. **Now it can be held:** [The Keeper](bosses-and-their-weapons.md).
+- **Alone:** 100 for one; each friend adds 25. No tower asks for two at once.
+- **Afterwards** they can be called again by leaving a lamp on the clock's step for a night: more quarters, and The Keeper again.
+- **Almost Midnight** stays, and comes after The Keeper: it is the day on which everybody holds what he can no longer hold alone.
+
+### Snowed Under
+
+*The winter raid, small.* From stage 6 · with the season Warm Windows · step 8 · cost: small
+
+Sledges without anybody come down every roof, in rows, with snow figures on them that wear **lost hats** (yours too, if you ever lost one). They want one thing: to be let in where it is warm, and there they melt all over the floor. 80 of them. Their idea: **they are fast downhill and helpless uphill,** so the shape of your street decides the fight. Knock off the hat, and it is only snow. At the end the last sledge brings **Old Year**, a very tired guest with much luggage, a Resident who lives with you as long as the season lasts, or for ever if the World's settings say so. What Old Year sells is for looks only, as with all seasons.
+
