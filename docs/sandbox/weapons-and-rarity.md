@@ -395,7 +395,7 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 |---|---|---|---|
 | Lamplighter | **Silt Diver drops it**, or silt pearls | Paper wings (Moth Lamp) | Snipper iron (Wick Snipper) |
 | Boiler Suit | Cogs (Stilt Wheel) | Lead pipe (Downpipe) | **Oiler drops them**, or oil |
-| Kitemaker | Living wood (Angry Gardener) | Paper wings (Moth Lamp) | **Tin Snapper drops them**, or riveted plate |
+| Kitemaker | Stamps (Lost Postman) | Paper wings (Moth Lamp) | **Tin Snapper drops them**, or riveted plate |
 | Glassblower | Hush glass (Hush Figure) or green bronze (Scaler, Hinge Hound), whichever your World has | Sea glass (found at the Wave's Foot) | Kite cloth (Kite Warden) |
 | Toymaker | Buttons (Button Thief) | **Humming Top drops it**, or tight springs | Cogs (Stilt Wheel) |
 | Two Halves | **Furnace Cook drops it**, or white slag | Pale springs (Latecomer) | Grease paint (Stand-in) |

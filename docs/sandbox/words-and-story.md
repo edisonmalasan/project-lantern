@@ -235,7 +235,7 @@ Where each is found and what it makes is in [ores, crafting and home](crafting-a
 |---|---|---|
 | 1 | Scrap | Bits of everything |
 | 2 | Brass | Old machines, pressed into the rock |
-| 3 | Cold Iron | Never gets warm, from frozen ground |
+| 3 | Cold Iron | Never gets warm, from ground that no lamp ever reached |
 | 4 | **Blue Copper** | Long under black water |
 | 5 | **Singing Nickel** | Hums by itself. It lay closest to the clock, and still feels its pull |
 | 6 | **Thunder Tin** | Tight springs melted down. It cracks like thunder, because the held-back time in it wants out |
