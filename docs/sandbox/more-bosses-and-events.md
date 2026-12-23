@@ -201,3 +201,27 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Paper Boy:** a small folded boy runs from Mob to Mob and shouts. Whoever has heard the news takes more from everybody.
 - **Friends will say:** "Higher! No, only on MY side!"
 
+### Wrong Number · stage 6 · main · 5,900 health · step 7 · cost: large
+
+- **What you see:** the city's telephone exchange. A wall of brass mouths, each as big as a door, and in the middle a switchboard with twelve arms and a headset, that connects everybody with the wrong people, politely, without a pause.
+- **Its one idea: the room has eight mouths, and cords join them in pairs. Whatever goes in at one comes out at the other.** You, your arrows, your Blocks, its own arms. It changes the cords all the time. **And so can you.**
+
+| Attack | Warning | Answer |
+|---|---|---|
+| **Putting You Through:** an arm reaches into a mouth and comes out of its twin | Both mouths ring, and the cord between them shakes | Look along the cord: where does it end? |
+| **Hold the Line:** it hums, and a loud tone runs through all open mouths and fills the room | The hum rises, 2 s | Stand in front of a mouth that has no cord. This one goes through Blocks |
+| **Crossed Lines:** all cords change at once | All mouths click | Do not be halfway through one |
+
+- **Thread: this is the fight that belongs to it.** Hold a cord's plug and carry it to another mouth. Join the mouth it is reaching into with the one behind its own back, and **it slaps itself.** Your own thread also works as a cord: hang it between two empty mouths and they are joined for as long as you hold.
+- **Building:** a Block in a mouth shuts it, and shuts the twin too. **Digging:** behind the wall run the cords; whoever digs there can cut a pair for the rest of the round.
+- **With friends:** two hold one line between them, the third walks through. Alone, a plug stays wherever you put it.
+- **Works part:** a coil of talking wire. **A first win opens:** a **pair of telephones**: put down one here and one there, anywhere in the same World, and step in at one end. One pair for each player. Not into a boss place, and not while you are being hit.
+- **Weapons:**
+  - Steel, **Long Distance:** a short blade with a door on it. The blow comes out at the place where you last hung up, however far.
+  - Shot, **Party Line:** the first four shots make a chain of small mouths; every later shot flies through all of them.
+  - Spark, **Hold Music:** put a tune on a Mob. As long as it plays, the Mob waits, and all harm it was dealt comes at the end, at once. Not on bosses: there it only delays.
+  - Flock, **Switchboard Operator:** sits on your shoulder and sends every other blow of your friends to whoever you point at.
+- **Friends will say:** "I went in there. Why am I behind you?"
+
+**Online:** the Host owns the cords. Whoever walks into a mouth is moved by their own PC, after the Host has said where it leads, so a step through costs one round trip; the ringing hides it. Try this before anything else in this boss.
+
