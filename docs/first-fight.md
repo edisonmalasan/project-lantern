@@ -82,7 +82,7 @@ While it is attached, Toll can happen. When it breaks:
 
 ### One swing hurts the Clapper or the Bell (for the playtest build)
 
-Not built yet. Before this rule, one swing usually hurt both, so the Clapper broke by itself. Now breaking it is a choice.
+Written and merged (`3d432ac`), but not run yet: its tests wait until Unity may be used. Before this rule, one swing usually hurt both, so the Clapper broke by itself. Now breaking it is a choice.
 
 **The rule:** the Bell and its Clapper count as one enemy. One swing hurts only one of them: the first it touches, or the Clapper if it touches both at the same moment. That choice holds for the whole swing.
 
