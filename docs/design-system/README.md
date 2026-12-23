@@ -1,4 +1,4 @@
-> **Draft, 23 December 2026.** The drawings here show a new look that the user has not approved yet. The game still has the old one (commit `b305cbc`). Do not merge this, and do not run `build-parts.mjs` for the game, before the user says yes. Until the parts are rebuilt, `check-csharp.mjs` fails, because two hinges moved.
+> **Draft, 23 December 2026.** The drawings here show a new look that the user has not approved yet. The game still has the old one (commit `b305cbc`). Do not merge this, and do not run `build-parts.mjs` for the game, before the user says yes. `check-csharp.mjs` passes only after that run, because hinges and coats changed.
 
 Lantern Spirits are small people whose heads are lamps, in a clockwork city that has drowned. The picture is dark shapes in front of lit haze, with a few glowing things that matter. It should feel lonely, quick and precise, and warm only where the players are.
 
@@ -12,7 +12,7 @@ Lantern Spirits are small people whose heads are lamps, in a clockwork city that
 
 ## Our own, not a copy
 
-The aim is the feel of *Hollow Knight: Silksong*: quick, exact, hand-drawn, dark and a little sad. Its things stay out of our game: no insects, pale horned masks, needles, silk, red cloaks or lace. If a drawing would make someone name that game before ours, change it.
+The aim is the feel of *Hollow Knight: Silksong*: quick, exact, hand-drawn, dark and a little sad. Its things stay out of our game: no insects, pale horned masks, needles, silk, red cloaks or lace. If a drawing would make someone name that game before ours, change it. So the blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points.
 
 ## Colours and what they mean
 
@@ -27,6 +27,7 @@ The aim is the feel of *Hollow Knight: Silksong*: quick, exact, hand-drawn, dark
 | Words | `paper`, `mist` on `abyss` or `deep` | Never set words straight on the haze |
 
 - Give every coloured shape an `ink` outline. The haze can come close to a colour's brightness; the outline keeps them apart.
+- Every danger also has a dark edge and a pale line. The room can be as bright as a danger's own colour, so the colour alone is not enough.
 - A danger changes shape as well as colour. The colours are checked for the three kinds of colour blindness, but no player should need them.
 - A new place in the city changes only the haze: its hue and how light it is. Ink, players, dangers and cold light stay the same everywhere.
 
