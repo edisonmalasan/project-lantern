@@ -6,6 +6,17 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
 - Every commit has the same author name in Git, so who made and who reviewed each piece comes from the Producer.
 
+## The first run in Unity
+
+Started on 2026-12-23 at 16:24 by the Lead Programmer, on the branch `test/first-run`. **Still going, so `436032b` is no longer the final commit.** The table below is the proof for `436032b`; the checks are repeated on the new final commit after the run.
+
+| Found by running | What it was | Fixed in |
+|---|---|---|
+| 13 of 16 menu tests failed | One fault: sparks used pictures that had gone with their scene. A player could not meet it. The thread had the same weakness | `cfda2f5` |
+| Your own landing raised no dust | A real fault. The fall speed was forgotten one step before the landing was seen. Picture only | `63a7aae` |
+| The camera "jumped" in a test, once in two runs | The test compared a step with the length of the wrong frame | `edcdd74` |
+| A swing and a dash "faced the wrong way" in tests | The tests looked too early, or before the players' places had arrived | `76997ff` |
+
 ## The goal, line by line
 
 | # | Must be true | Now | Proof so far |
@@ -143,6 +154,7 @@ None of these is serious.
 | Sparks | If a Lantern Spirit were switched off without being removed, its sparks would stay on screen. Nothing in the game does that | QA |
 | A large Toll ring | In a window wider than 2.5 to 1 it can show up to 0.6 units outside the walls. Looks only | QA |
 | The Ghost's mist | Its bright middle may look like a solid patch instead of mist when it moves over a wave or a ring. Look at it in the run | QA |
+| A short instant move | On the friend's screen, one under 5 units would look like a dash with dust. Only `FallReturn` makes such moves, and the Bell's room has none. Fix it before the first room with a gap | Lead Programmer |
 | Dust | A small step down, over about 0.05 units, already raises a little. Picture only | Gameplay Programmer |
 | Steam messages | Those in `SteamLobby.cs:25-31` and `SteamService.cs:18-21` are not in `UiText.cs` with the other words | UI/UX Designer |
 | The words after a loss | A Slam's spikes can be behind their second line | UI/UX Designer |
