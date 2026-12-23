@@ -1,6 +1,6 @@
 # How Blocks look
 
-Ticket [#22](https://github.com/edisonmalasan/project-lantern/issues/22), map #17. **Decided by the Art Director, 2026-12-23.** Still pictures only; nothing here is in the game. Three pictures are still to come: the chosen way with a second kind of Firm ground, warnings on every ground, and the Rarity frames.
+Ticket [#22](https://github.com/edisonmalasan/project-lantern/issues/22), map #17. **Decided by the Art Director, 2026-12-23.** Still pictures only; nothing here is in the game. **The chosen look: [way-a-final.png](look/way-a-final.png)**, passed at `ee4735b`. Two pictures are still to come: warnings on every ground, and the Rarity frames.
 
 ## The one idea all three ways share
 
@@ -36,7 +36,7 @@ Judged on 2026-12-23 from the pictures at `affedb0`: [A](look/way-a.png), [B](lo
 4. **Firm is cornered, loose is round.** Firm: straight edges, sharp chips, corners cut short. Loose: corners of 0.28 or rounder, and crumbs hanging from it. This must also be readable in grey, because the thread depends on it.
 5. **Single steps in natural ground are cut into slopes** by the World maker, and what looks sloped is solid as a slope.
 6. **Two kinds meet at a dark crack,** and the harder one lies over the softer.
-7. **Every stone has a fixed place in the World.** Digging one Block never moves a stone in another.
+7. **Every stone has a fixed place in the World.** Digging one Block never moves a stone in another. A stone that lies across several Blocks falls out when one of them goes, and smaller ones show behind it.
 
 ### Inside the ground
 
@@ -66,7 +66,8 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 ### Light and colour
 
 - Ground has little colour of its own. Stone leans to blue, silt to brown, rubble to grey. Each kind must differ from the others in **shape** as well.
-- Street lamps are warm white. A player's own lamp tints the ground by at most a quarter, so Reed's green light does not turn silt green.
+- Street lamps are warm white. A player's own lamp tints the ground by at most a quarter, so Reed's green light does not turn silt green. On **brown ground** (silt, timber) use 7% for that tint, and give the unlit dark almost no blue: the dark turned silt green more than Reed did.
+- Lit ground is never warmer or brighter than a Lantern Spirit standing on it.
 - Unlit ground is ink, never pure black. Hooks, ore, lampcaps and dangers are seen without a lamp.
 - The Verdigris is dark blue-green `#1f5a55` or darker, with a wet white shine and flaking edges. Reed is bright and clean, `#53c88f`. Never the same lightness.
 - Red, pink, violet and orange belong to dangers, on every kind of ground. The colour check covers each new drawing. In the three pictures: 0 pixels.
@@ -76,9 +77,15 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 1. Dangers are drawn over ground, over back walls and **over the darkness**. A dark cave never dims one.
 2. A danger that passes through Blocks is as strong inside the ground as in the air.
 3. A warning along the ground follows the real tops: steps, slopes and holes.
-4. Each keeps its own shape, dark edge and pale line. No ground may use a danger's shape: no rows of teeth, no diamonds, no open rings.
+4. Each keeps its own shape, dark edge and pale line. No ground may use a danger's shape: no rows of teeth, no diamonds, no open rings. So broken wood ends in a few long, uneven splinters, never a zigzag.
 5. Glints of ore and falling dust stop inside a warned area.
 6. A new kind of ground passes only when all four dangers are clear on it under the brightest lamp, in grey and in red-green colour blindness.
+
+## What a new kind of ground really costs
+
+Measured by drawing timber: **1 drawing, 4 rounds of correction,** about 45 lines of script for separate things lying on each other (beams), about 10 for a pattern (silt). Plan 3 to 4 rounds for each kind. A drawing is 960 x 960 pixels, about 0.9 MB of graphics memory, so twenty kinds take about 18 MB (calculated, not measured).
+
+**The repeat of 16 Blocks** cannot be seen in the cave. It can in a straight, evenly lit tunnel of 128 Blocks, in stone and timber. Players see at most two repeats on one screen, so we start with one drawing for each kind. If playtesters notice it, stone gets a second one.
 
 ## The frames of the six Rarities
 
