@@ -131,9 +131,7 @@ namespace Lantern.Tests
             settings.restSeconds = 100f;
             yield return EnterArena(badConnection: true);
             yield return StartFight();
-            bell.Clapper.TakeHit(99, null);
-            yield return HostGuestRig.WaitUntil(
-                () => bellOnGuest.IsClapperBroken && bellOnGuest.Phase == BellPhase.Fighting, "the second phase");
+            yield return BreakClapper();
 
             holder = hostHolds ? host : guest;
             friend = hostHolds ? guest : host;

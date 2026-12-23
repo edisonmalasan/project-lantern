@@ -39,10 +39,13 @@ namespace Lantern.Tests
                     yield return Attack(move, target);
 
                     int looked = 0;
-                    while (bellOnGuest.Pattern != null && bellOnGuest.PatternTime < bellOnGuest.Pattern.Warning - 0.05f)
+                    while (bellOnGuest.Pattern != null)
                     {
-                        // What is drawn now was drawn at the end of the frame before.
-                        if (bellOnGuest.PatternTime > 0.05f)
+                        // What is seen now was drawn at the end of the frame before, for the time it was then.
+                        float drawnAt = bellOnGuest.PatternTime - Time.deltaTime;
+                        if (drawnAt >= bellOnGuest.Pattern.Warning - 0.05f)
+                            break;
+                        if (drawnAt > 0.05f)
                         {
                             looked++;
                             Assert.IsTrue(InView(view),

@@ -39,6 +39,14 @@ namespace Lantern.Tests
 
             // Real swings by the Guest at a bell stuck beside them.
             yield return Attack(BellMove.Slam, guestOnHost);
+            // Also a Slam without damage throws them into the air, and a swing from there passes over the Clapper.
+            var slam = (SlamPattern)bellOnGuest.Pattern;
+            yield return HostGuestRig.WaitUntil(
+                () => bellOnGuest.PatternTime >= slam.Lands + 0.15f && slam.IsStuck(bellOnGuest.PatternTime)
+                    && Movement(guest).IsGrounded,
+                "the Bell to be stuck and the Guest to be back on the floor");
+            // Near enough to reach the Clapper, and long enough for the Host to see them there.
+            yield return HoldAt(guest, new Vector2(slam.Order.ToX + 1.6f, 0f), 0.5f);
             yield return SwingUntil(() => bellOnGuest.IsClapperBroken, "the Clapper to break");
             yield return HostGuestRig.WaitUntil(
                 () => bell.Phase == BellPhase.Fighting && bellOnGuest.Phase == BellPhase.Fighting, "the pause to end");
