@@ -45,8 +45,7 @@ namespace Lantern.Tests
             yield return new WaitForSeconds(0.5f);
             Agree();
             Assert.AreEqual(0, bellOnGuest.Clapper.Health);
-            Assert.Less(bellOnGuest.Health, 8);
-            Assert.Greater(bellOnGuest.Health, 0);
+            Assert.AreEqual(8, bellOnGuest.Health, "The swings that broke the Clapper did not hurt the Bell.");
 
             yield return Attack(BellMove.Slam, guestOnHost);
             yield return HostGuestRig.WaitUntil(() => bellOnGuest.IsWeakPointOpen, "the weak point to open");

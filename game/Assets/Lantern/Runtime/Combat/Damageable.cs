@@ -40,6 +40,15 @@ namespace Lantern
         /// <summary>What holds still on the attacker's screen when this is hit, with everything under it.</summary>
         public virtual Transform Picture => transform;
 
+        /// <summary>
+        /// For a Boss Part: the boss it belongs to. The two count as one enemy, so one swing hurts only one of them.
+        /// Set it on every PC.
+        /// </summary>
+        public Damageable PartOf { get; internal set; }
+
+        /// <summary>What a swing may hurt only once: the boss for a Boss Part, itself for anything else.</summary>
+        internal Damageable Enemy => PartOf != null ? PartOf : this;
+
         /// <summary>Host only.</summary>
         public void ResetHealth(int amount)
         {
