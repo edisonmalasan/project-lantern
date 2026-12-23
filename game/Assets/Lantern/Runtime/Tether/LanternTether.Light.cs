@@ -75,8 +75,9 @@ namespace Lantern
                 return;
 
             LanternTether friend = link.Value.Id == lightLink ? FriendOf(link.Value) : null;
-            // Anything that ends the thread, or makes either a Ghost, moves nothing.
-            bool broken = friend == null || friend.IsFallen || IsFallen;
+            // Anything that ends the thread, or makes either a Ghost, moves nothing. So does a friend who has
+            // filled up, or a giver who has run out, on the way.
+            bool broken = friend == null || friend.IsFallen || IsFallen || LightToPass(friend) <= 0;
             if (!broken && Time.time < lightArrivesAt)
                 return;
 
@@ -85,9 +86,6 @@ namespace Lantern
                 return;
 
             int amount = LightToPass(friend);
-            if (amount <= 0)
-                return;
-
             vitals.AddLight(-amount);
             friend.vitals.AddLight(amount);
         }
