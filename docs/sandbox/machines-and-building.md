@@ -190,3 +190,32 @@ The **hammer** steps a Block round: full → half (bottom) → slope rising righ
 | **Music box** | Hold it 3 seconds where a tune plays: it keeps **that** tune, once. Placed and lit, it plays within 20 Blocks. Any tune of the game, a boss's after you beat it | 7 |
 | **Silent box** | A box that recorded silence: no music within 20 Blocks | 7 |
 | **Master Thimble** (Accessory) | For big builders: reach +4, place twice as fast, see threads and unseen Blocks, pick a colour from the World. Joined from the smaller builder Accessories | 7 |
+
+## 7. Golf and kites (step 7)
+
+### Button golf
+
+| | Rule |
+|---|---|
+| **The ball** | A brass button. Set it on a **tee** |
+| **The stroke** | Your blade is the club. Aim for the angle; hold for strength, up to 1 second. Three clubs: **tapper** (rolls), **driver** (far, low), **lifter** (high) |
+| **The ball's path** | Worked out by the Host at 50 steps a second; a bounce keeps half the speed; silt stops it; sprung and polished slopes work on it |
+| **Cup and flag** | The ball must arrive slower than 8 to drop |
+| **Out** | Into liquid or out of the World: back where you struck, 1 stroke more |
+| **Course** | Up to 9 holes, numbered tees and cups; the builder sets each par |
+| **Score** | Strokes against par. Each character keeps its best for each course |
+| **With friends** | In turns, or all at once; balls do not hit balls. Nobody's thread can touch a ball |
+| **Prizes** | From the **greenkeeper** (a Resident; the Writer names them): ball colours at par, flags, an Outfit, a trophy for 9 holes under par. Cosmetic only |
+
+Courses at the World's start: none. It is what players build.
+
+### Kites
+
+| | Rule |
+|---|---|
+| **Flying** | Hold a kite outdoors with wind 10 or more. Up and down let the string out from 6 to 16. It drifts with the wind; steer it left and right |
+| **Gale** | At 25 or more it tugs you along as you walk |
+| **Lost** | A kite whose string crosses a Block falls; walk to it |
+| **Kinds** | 12, each found or made once, shown in the notebook |
+| **Prize** | A flight of 1, 3 and 10 minutes over a World's life each gives a thing from the greenkeeper |
+| **Luck** | While it flies, +1 Luck for you (the Luck number of decision 33) |
