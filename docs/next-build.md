@@ -133,6 +133,7 @@ Press **Play** in one and start the fight: jump and swing up at the Clapper. Whi
 - Run, swing and heal in one window. The other shows the same.
 - Stand near the other player and hold the Tether on them. A ring shows round them first, and the thread goes from flame to flame.
 - Let one player fall. You find the Ghost at a glance, also in front of a pillar. Standing next to it brings them back.
+- Float the Ghost low over the floor during a Slam, and into the path of a Toll. Good if you never lose sight of the wave or the ring.
 - Let both fall. The fight starts again in both windows.
 
 Then try leaving. After each step there must be one piece of music, one Bell and one boss bar once the fight runs, never two:
@@ -153,6 +154,7 @@ Also ask: *"Are you colour-blind?"* If somebody is, ask which attacks they mixed
 | Is this the story: a clock stopped one minute before midnight to hold back a wave? | **Yes.** It explains rules the game already has. The draft is `docs/story.md` on branch `docs/game-narrative-design` |
 | Stop hook climbing? Jumping from a hook and grabbing it again climbs 6 to 9 units | **Yes, stop it.** Otherwise players can skip parts of later rooms |
 | Do you like the boss line in [plan-bosses.md](plan-bosses.md)? Six main bosses of different kinds, and two optional ones | **Yes**, and build Neverback, the wall-runner, second |
+| Do you like your biomes as [Districts](plan-biomes.md)? Six places inside the three areas, each with its own look, sound and one rule for moving. A draft on paper | **Decide later:** the Game Designer and the Writer have not checked it yet. It is not part of this build |
 
 **Changes to `design.md`** (section 5 of the [team plan](team-plan.md)). The team recommends yes to each:
 

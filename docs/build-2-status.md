@@ -2,7 +2,7 @@
 
 Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at commit `436032b` on `next-playtest`. **This is the final commit of the Build 2 candidate.** The last commit that changes the game is `3ab10b6`. After `436032b` only documents may change; any later change to the game means the checks are run again.
 
-- **Open** means there is no proof yet.
+- **All eight lines are met**, by reading, calculating and the checks named here.
 - **Nothing here has run in Unity.** For reviews, "pass" means passed by reading only.
 - Every commit has the same author name in Git, so who made and who reviewed each piece comes from the Producer.
 
@@ -13,7 +13,7 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 | 1 | All eight pieces on `next-playtest` | **Met** | All there and pushed at `436032b`. See the table of pieces |
 | 2 | A fresh clone passes `tools/check.py` | **Met** | A new clone from GitHub at `436032b`: all 7 checks passed, exit 0. The whole output is in [build-2-check.txt](build-2-check.txt) |
 | 3 | Every piece reviewed by another role, new online messages read line by line | **Met** | See the next two tables. The Lead Programmer passed `436032b` as a whole |
-| 4 | QA read the final commit, 0 serious bugs | **Open** | QA found 0 serious bugs in the whole game at `2f571da`, and in the differences to `413048a` and `bc02613`. The Lead Programmer: 0 serious at `436032b`. **Left: QA's answer for `436032b`** |
+| 4 | QA read the final commit, 0 serious bugs | **Met** | **QA: 0 serious bugs at `436032b`.** QA read the whole game at `2f571da`, then every difference up to `413048a`, `bc02613` and `436032b`. The Lead Programmer: also 0 serious at `436032b`. Smaller faults and what only a run can show are listed below |
 | 5 | Art Director passed every picture, danger colours checked | **Met** | All 14 game pictures and the colours pass, the new Ghost too. See below |
 | 6 | Every changed rule has a test | **Met** | 65 of 75 rules covered, 10 partly, none without a test. Partly counts if this sheet says what is left and `next-build.md` has a hand check or a run for it (Producer) |
 | 7 | Old zip opens, fingerprint written down, `first-playable` unchanged | **Met** | Repeated on 2026-12-23 for `first-playable` at `1544175`. See below |
@@ -38,6 +38,12 @@ Kept by the Assistant Producer for [the goal](goal.md). Checked on 2026-12-23 at
 - **Colour check:** `check-colours.mjs` now reads the painted pixels. All 100 parts passed at `2f571da`, run by the Producer and by the Assistant Producer, and all 118 at `413048a`, run by the Assistant Producer. The Art Director's own check of the pixels also passes. The check also says that for some colour-blind players only shape and edge tell parts of the characters from a danger, for example 56% of a flame. The Art Director accepts this for this build, with a rule: **no new danger may rely on colour alone**. Wick's lamp was too near the Snare's orange, and has new colours since `32cc029`.
 - **The Art Director's own pixel check** at `bc02613`: 0.0% danger colours on every part that is not an attack. The closest is Wick's lamp in the health display, at 8.9, where 8 is the limit.
 - **What this cannot show:** the pictures come from the game's drawing code outside Unity. The Art Director wants real screenshots from the first run.
+
+**The Ghost's mist** is the one thing drawn stronger in the last game commit, so the Lead Programmer and QA checked that it hides no danger. The Lead Programmer's first reason used a wrong number (0.2 strong). The Producer read the pixels, and the Lead Programmer judged it again:
+
+- The mist is solid (0.99) in its middle, half strong at a fifth of the way out, 0 at the edge. More than half solid: about 0.26 wide and 0.34 high.
+- **Pass, by calculation.** A Ghost cannot sink into the floor, so the middle of the mist stays above a Slam's wave and covers at most 0.34 of its strength. Of the stretch of a Toll ring behind a Ghost, about a tenth is more than half hidden, for about 0.1 seconds. A standing friend hides more.
+- **Check this again** if a Ghost may ever sink into the floor, if the mist is made larger, stronger or lower, or if a new danger is as small as 0.3 units.
 
 **Line 7.** The zip is `game/Builds/ProjectLantern-2026-12-23-226fa4a.zip`, 41,580,099 bytes.
 
@@ -136,6 +142,7 @@ None of these is serious.
 | The dash pose | A friend may see it for a few frames when somebody lets go of a fast, level swing | Gameplay Programmer |
 | Sparks | If a Lantern Spirit were switched off without being removed, its sparks would stay on screen. Nothing in the game does that | QA |
 | A large Toll ring | In a window wider than 2.5 to 1 it can show up to 0.6 units outside the walls. Looks only | QA |
+| The Ghost's mist | Its bright middle may look like a solid patch instead of mist when it moves over a wave or a ring. Look at it in the run | QA |
 | Dust | A small step down, over about 0.05 units, already raises a little. Picture only | Gameplay Programmer |
 | Steam messages | Those in `SteamLobby.cs:25-31` and `SteamService.cs:18-21` are not in `UiText.cs` with the other words | UI/UX Designer |
 | The words after a loss | A Slam's spikes can be behind their second line | UI/UX Designer |
