@@ -46,7 +46,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Hour tower | Flock | 1718 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
 | Candle hall | The Big Drip | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
 | Dark Square | Tall Goodnight | 720 | 330 | 54 | 22 | Under | – | 50×18 | 0 | tunnel |
-| Stitch hall | Cross Stitch | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
+| Stitch hall | Follow the Pattern | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
 | Ballroom | Shall We? | 1150 | 300 | 48 | 28 | Under | – | 44×24 | 0 | tunnel |
 | Glass hall | Late Bloomer | 1640 | 370 | 54 | 48 | Under | – | 50×36 | 8 | down from the Glasshouse |
 | Wheel pit | Neverback | 500 | 200 | 34 | 20 | Deep | – | 30×16 | 0 | tunnel from the Wheelhouse |
@@ -118,7 +118,7 @@ With the fifteen we have, these give one of our own for each of the fourteen on 
 | Theirs, by job | Ours | Where, in a Small World | Its rule | Step |
 |---|---|---|---|---|
 | Sky islands | Drifting Roofs | High Spray, 3 to 5 | as before | 7 |
-| Hollow trees | **Old Plane** (new): a street tree as high as a tower, with rooms inside | Lamp Streets, 2 | Branches are platforms; its wood does not spread sickness | 3 |
+| Hollow trees | **Tower Tree** (new): a street tree as high as a tower, with rooms inside | Lamp Streets, 2 | Branches are platforms; its wood does not spread sickness | 3 |
 | Buried monument | **Buried Pavilion** (new): a bandstand under the salt | Salt Galleries, 1 | Stepped roof; a lever in its middle lets the salt run out and uncovers the door | 6 |
 | Desert pool | **Courtyard Fountain** (new): a walled yard with washing lines | Salt Flats, 2 | The only fresh water there; lines are hooks | 6 |
 | Hives | Candle Works | Under-streets | as before | 5 |
@@ -198,7 +198,7 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 
 | Fight | Risk | Rule |
 |---|---|---|
-| Cross Stitch | the thread is meant to be the way to the card | the card is **punched by tugging it with the thread**, however you got up there |
+| Follow the Pattern | the thread is meant to be the way to the card | the card is **punched by tugging it with the thread**, however you got up there |
 | Long Patience, replayed | the face at y 34 is a flight away | allowed; it is a replay with better gear |
 | Brass Contrary, open sky | climb over everything | its frame has a top, as every frame |
 | Two Who Went Up, All About Me | wings shorten dodges | allowed: wings fill only on ground or thread |
@@ -236,18 +236,18 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 | Sunk Ballroom | music chest | *Shadow Show* | weapons |
 | Old Tramway | signal box locker | *Crossed Threads* | weapons |
 | Pin Cellar | pin box | *Second Step* | weapons |
-| Drifting Roofs | sky chest | *Folding Wings* | weapons |
+| Drifting Roofs | roof box | *Folding Wings* | weapons |
 | Dark Square | a bare hook | a spare wick | World |
 | Stopped Shrine | the figure's hand | its tool | World |
 | Candle Works | wax-sealed crate | *Oven Mitts* | second road |
 | Moth Loft | moth-proof press | *Rain Hat*; *Held Breath* 1 in 40, as the gear sheet says | second road; gear |
-| Lampcap Cellar | mushroom basket | *Chalk Bag* | second road |
+| Lampcap Cellar | lampcap basket | *Chalk Bag* | second road |
 | Glass Cave | crystal case | a Gem Lamp, the shape by seed | second road |
 | Bank Vault | deposit box | *Small Change* | second road |
 | Great Pipe | grating box | *Door Hook* | second road |
 | Hanging Rain | floating hatbox | *Drinking Straw* | second road |
 | Fallen Clock Hand | hub box | *Plumb Bob* | second road |
-| Old Plane | knot hole | *Sapling Popgun* | second road |
+| Tower Tree | knot hole | *Sapling Popgun* | second road |
 | Buried Pavilion | bandsman's case | *Back Stove* | second road |
 | Courtyard Fountain | peg bag | *Duckboards* | second road |
 | Dial Paint Caves | painter's satchel | *Night Light* | second road |

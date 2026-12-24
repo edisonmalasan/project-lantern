@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch stops the older run: the free minutes are limited.
+# A newer push to the same branch stops the older run.
 concurrency:
   group: rules-${{ github.ref }}
   cancel-in-progress: true
