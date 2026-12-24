@@ -431,7 +431,16 @@ namespace Lantern.Tests.Rules
                         Assert.IsTrue(thin.TryGetValue((hold.Spot, hold.Side), out bool seen) && seen, $"{what}: {hold.Spot} {hold.Side} is not to be seen");
                         double score = Score(sides.Single(one => one.Spot == hold.Spot && one.Side == hold.Side));
                         Assert.AreEqual(score, choice.Score, 0.001, what);
-                        Assert.LessOrEqual(score, best + 0.001, what);
+                        if (score > best + 0.001)
+                        {
+                            var one = sides.First(side => wide[(side.Spot, side.Side)] && Score(side) <= best);
+                            CellHit? hit = CellCast.First(world, x, y, one.X, one.Y, 0, false);
+                            string cells = string.Join("; ", sides.Select(side => side.Spot).Distinct()
+                                .Where(spot => Math.Abs(spot.X - x) < 8 && Math.Abs(spot.Y - y) < 8)
+                                .Select(spot => $"{spot.X},{spot.Y} {world[spot].Shape}"));
+                            Assert.Fail($"{what}: took {hold.Spot} {hold.Side} at {score}, but {one.Spot} {one.Side} at {one.X},{one.Y} scores {best}; "
+                                + $"the way there meets {hit?.Spot} {hit?.Side} at {hit?.Along}. Cells: {cells}");
+                        }
                     }
                     else
                     {
