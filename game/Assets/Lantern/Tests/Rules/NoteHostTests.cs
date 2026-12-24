@@ -73,6 +73,16 @@ namespace Lantern.Tests.Rules
                 "A note's hits are told as such.");
         }
 
+        [TestCase(5f, 1.4f)]
+        [TestCase(12f, 6f)]
+        [TestCase(10f, 6f)]
+        public void OnlyWhatIsAlongTheStruckLineIsHit(float x, float y)
+        {
+            Use(1, 100);
+
+            Assert.AreEqual(HitRefusal.TooFar, Hit(1, x, y: y).Refusal);
+        }
+
         [Test]
         public void OnlyANoteIsToldAsOne()
         {
@@ -93,7 +103,7 @@ namespace Lantern.Tests.Rules
             StoneState state = host.StoneOf(2, 1).At(world, 100.3);
 
             Assert.AreEqual(HitRefusal.None,
-                host.Bat(Anna, 1, 2, 1, 0, state.X, state.Y, 1, 0, false, 100.4, state.Skips, world, 100.4));
+                host.Bat(Anna, 1, 2, 1, 0, state.X, state.Y, 1, 0, false, 100.4, state.Skips, world, 100.4, out _));
         }
     }
 }

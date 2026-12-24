@@ -63,7 +63,7 @@ namespace Lantern.Tests.Rules
             host.Use(new Blow(Anna, 1, ItemKind.StreetLamp, ItemKind.StreetLamp, 10.5f, 1.4f, 1, 0, 100), bag,
                 new Body(10.5f, 1.4f, 0.8f, 0.8f), 100, out _);
 
-            Assert.AreEqual(HitRefusal.None, host.Plant(Anna, 1, world, new Spot(12, 1), objects, 100.3));
+            Assert.AreEqual(HitRefusal.None, host.Plant(Anna, 1, world, new Spot(12, 1), objects, new Body(10.5f, 1.4f, 0.8f, 0.8f), 100.3));
 
             Assert.AreEqual(new Spot(12, 1), objects.Lamps.Of(Anna).Value.Foot);
         }

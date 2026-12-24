@@ -163,21 +163,24 @@ namespace Lantern.Tests.Rules
             Assert.Less(At(stone, 0.2).Y, state.Y);
         }
 
-        [Test]
-        public void OnASlopeItHopsAlongTheSlope()
+        [TestCase(1)]
+        [TestCase(-1)]
+        public void OnASlopeItHopsAlongTheSlope(int way)
         {
+            // Up to the right, or the same to the left.
             for (int i = 0; i < 8; i++)
             {
-                Put(8 + i, 1 + i, BlockShape.RisesRight);
+                int column = way > 0 ? 8 + i : 51 - i;
+                Put(column, 1 + i, way > 0 ? BlockShape.RisesRight : BlockShape.RisesLeft);
                 for (int y = 1; y < 1 + i; y++)
-                    Put(8 + i, y);
+                    Put(column, y);
             }
-            SkipStone stone = Throw();
+            SkipStone stone = Throw(way > 0 ? 2f : 58f, 2f, way);
 
             StoneState early = At(stone, 0.75), late = At(stone, 0.95);
 
             Assert.IsFalse(late.Turned);
-            Assert.AreEqual(2.8f, late.X - early.X, 0.2f);
+            Assert.AreEqual(2.8f * way, late.X - early.X, 0.2f);
             Assert.AreEqual(2.8f, late.Y - early.Y, 0.3f);
         }
 
@@ -293,6 +296,17 @@ namespace Lantern.Tests.Rules
             stone.FlyTo(world, Thrown + 1);
 
             Assert.AreEqual(Thrown, stone.EndsAt, 0.01);
+        }
+
+        [Test]
+        public void BattedIntoABlockItWedgesAndEnds()
+        {
+            SkipStone stone = Throw();
+
+            stone.Bat(world, Ben, 10.5f, 0.5f, 1f, 0f, false, Thrown + 0.5, 0);
+            stone.FlyTo(world, Thrown + 1);
+
+            Assert.AreEqual(Thrown + 0.5, stone.EndsAt, 1e-6);
         }
 
         [Test]

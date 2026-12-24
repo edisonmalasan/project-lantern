@@ -30,8 +30,8 @@ namespace Lantern.Tests.Rules
             new Blow(Anna, ++uses, ItemKind.StreetLamp, ItemKind.StreetLamp, x, 1.4f, 1, 0, now, strength), bag,
             new Body(x, 1.4f, 0.8f, 0.8f), now, out _);
 
-        private HitRefusal Plant(int use, int column = 12, double now = 100.2) =>
-            host.Plant(Anna, use, world, new Spot(column, 1), null, now);
+        private HitRefusal Plant(int use, int column = 12, double now = 100.2, float seen = 10.5f) =>
+            host.Plant(Anna, use, world, new Spot(column, 1), null, new Body(seen, 1.4f, 0.8f, 0.8f), now);
 
         [Test]
         public void ASwingHits35AndCanLeaveItStanding()
@@ -63,7 +63,7 @@ namespace Lantern.Tests.Rules
         {
             Use(100);
             Assert.AreEqual(HitRefusal.UnknownUse, Plant(9));
-            Assert.AreEqual(HitRefusal.TooFar, Plant(1, 15));
+            Assert.AreEqual(HitRefusal.TooFar, Plant(1, 18));
             world[new Spot(12, 2)] = new Block(BlockKind.Stone);
             Assert.AreEqual(HitRefusal.NothingThere, Plant(1), "The Spot is taken: it jumps back.");
             Assert.IsNull(host.Lamps.Of(Anna));
@@ -84,9 +84,64 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(HitRefusal.TooFar, Use(103, 2, 6f), "More than 3 from the post, and a little for a late picture.");
             Assert.IsNotNull(host.Lamps.Of(Anna));
             Assert.AreEqual(HitRefusal.None, Use(104, 2, 9.5f));
-            Assert.IsNull(host.Lamps.Of(Anna));
+            Assert.IsNotNull(host.Lamps.Of(Anna), "Still in the ground: the blow has not come.");
             Assert.AreEqual(52, host.Hit(Anna, uses, Dummy, new Body(12, 1.4f, 0.8f, 0.8f), 104.1).Damage);
+            Assert.IsNull(host.Lamps.Of(Anna), "A hit is a blow.");
             Assert.AreEqual(HitRefusal.UnknownUse, Plant(uses, now: 104.2), "A pull-out plants nothing.");
+        }
+
+        [Test]
+        public void APlantingIsJudgedWhereThePlayerIsThen()
+        {
+            Use(100);
+
+            // They have run on 8 Blocks during the swing, and it goes in beside them.
+            Assert.AreEqual(HitRefusal.None, Plant(1, 20, seen: 18.5f));
+            Use(101);
+            Assert.AreEqual(HitRefusal.NotCarried, Use(102));
+            host.Lamps.Remove(Anna);
+            Use(103);
+            // Where they swung is no help once they are far off.
+            Assert.AreEqual(HitRefusal.TooFar, Plant(uses, 12, 103.2, seen: 25f));
+        }
+
+        [Test]
+        public void APullOutThatIsBrokenOffLeavesItStanding()
+        {
+            Use(100);
+            Plant(1);
+            Assert.AreEqual(HitRefusal.None, Use(101, 2, 11f));
+            host.Stopped(Anna, uses);
+
+            Assert.IsNotNull(host.Lamps.Of(Anna));
+            Assert.AreEqual(HitRefusal.UnknownUse, host.Pull(Anna, uses, 101.1));
+            Assert.IsNotNull(host.Lamps.Of(Anna));
+        }
+
+        [Test]
+        public void TheBlowOfAPullOutTakesItOutOfTheGround()
+        {
+            Use(100);
+            Plant(1);
+            Assert.AreEqual(HitRefusal.UnknownUse, host.Pull(Anna, 1, 100.3), "A swing pulls nothing out.");
+            Assert.AreEqual(HitRefusal.None, Use(101, 2, 11f));
+
+            Assert.AreEqual(HitRefusal.None, host.Pull(Anna, uses, 101.1));
+            Assert.IsNull(host.Lamps.Of(Anna));
+            Assert.AreEqual(52, host.Hit(Anna, uses, Dummy, new Body(12, 1.4f, 0.8f, 0.8f), 101.2).Damage);
+        }
+
+        [Test]
+        public void APullOutCanNotHitOnceTheLampIsBackInTheHand()
+        {
+            Use(100);
+            Plant(1);
+            Use(101, 2, 11f);
+            host.Recall(Anna, bag);
+
+            Assert.AreEqual(HitRefusal.NothingThere, host.Pull(Anna, uses, 101.1));
+            Assert.AreEqual(HitRefusal.NothingThere,
+                host.Hit(Anna, uses, Dummy, new Body(12, 1.4f, 0.8f, 0.8f), 101.2).Refusal);
         }
 
         [Test]

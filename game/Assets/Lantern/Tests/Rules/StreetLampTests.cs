@@ -223,6 +223,32 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Spot(10, 3), Where());
         }
 
+        // The middle is past the edge, but the back foot still stands on column 10.
+        [TestCase(false, 11.2f, 11)]
+        [TestCase(true, 9.8f, 7)]
+        public void OnTheVeryEdgeItStandsUnderTheBackFoot(bool facesLeft, float x, int hole)
+        {
+            for (int column = hole; column < hole + 3; column++)
+            {
+                Dig(column, 2);
+                Dig(column, 1);
+            }
+
+            Assert.AreEqual(new Spot(10, 3), Where(x, facesLeft));
+        }
+
+        [TestCase(LampAt.InHand)]
+        [TestCase(LampAt.Near)]
+        public void ACallThatNoLongerMakesSenseDoesNothing(LampAt now)
+        {
+            var hand = new Hand(Weapon.StreetLamp) { Lamp = LampAt.Far };
+            hand.Press(100);
+            hand.Advance(100.2);
+            hand.Lamp = now;
+
+            CollectionAssert.IsEmpty(hand.Advance(102));
+        }
+
         [Test]
         public void From1BlockAboveYourFeetTo1Below()
         {

@@ -20,6 +20,27 @@ namespace Lantern.Rules
         }
     }
 
+    /// <summary>A bat as the Host took it: what SkipStone.Bat of every other PC is given.</summary>
+    public readonly struct StoneBat
+    {
+        public readonly int Player, Skips;
+        public readonly float X, Y, DirX, DirY;
+        public readonly bool FacesLeft;
+        public readonly double Leaves;
+
+        public StoneBat(int player, float x, float y, float dirX, float dirY, bool facesLeft, double leaves, int skips)
+        {
+            Player = player;
+            X = x;
+            Y = y;
+            DirX = dirX;
+            DirY = dirY;
+            FacesLeft = facesLeft;
+            Leaves = leaves;
+            Skips = skips;
+        }
+    }
+
     /// <summary>
     /// A stone of the Nine Skips (docs/sandbox/first-weapons.md, section 7). Every PC works out its flight from the throw,
     /// the bats and its own Blocks, and gets the same however often it asks. Times are network times.

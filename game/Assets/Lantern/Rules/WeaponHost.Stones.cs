@@ -27,13 +27,17 @@ namespace Lantern.Rules
         public SkipStone StoneOf(int thrower, int throwUse) =>
             stones.TryGetValue((thrower, throwUse), out InAir one) ? one.Stone : null;
 
+        /// <summary>The blow of a pull-out has happened.</summary>
+        public HitRefusal Pull(int player, int use, double now) => HitRefusal.UnknownUse;
+
         /// <summary>
         /// A player's PC says that the use `use` of theirs batted a stone. x, y: where it was held; leaves: when it flew
         /// on; skips: how many their PC counted.
         /// </summary>
         public HitRefusal Bat(int player, int use, int thrower, int throwUse, int flight, float x, float y, float dirX,
-            float dirY, bool facesLeft, double leaves, int skips, World world, double now)
+            float dirY, bool facesLeft, double leaves, int skips, World world, double now, out StoneBat accepted)
         {
+            accepted = default;
             if (!stones.TryGetValue((thrower, throwUse), out InAir one))
                 return HitRefusal.NothingThere;
             Made made = Find(player, use);
@@ -164,7 +168,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>A player's PC says that the swing of a use left the lamp standing there.</summary>
-        public HitRefusal Plant(int player, int use, World world, Spot foot, ILampRoom room, double now)
+        public HitRefusal Plant(int player, int use, World world, Spot foot, ILampRoom room, Body seen, double now)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)

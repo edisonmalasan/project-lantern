@@ -215,6 +215,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AStepOfABlockAndAHalfIsAWallToo()
+        {
+            Put(11, 1);
+            Put(11, 2, BlockShape.Half);
+
+            Assert.IsFalse(Strike(10f, 1.4f).InFloor);
+        }
+
+        [Test]
         public void ALowPassageIsNoWall()
         {
             // The ceiling is 1 above the floor.

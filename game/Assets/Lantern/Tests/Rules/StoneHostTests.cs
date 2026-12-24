@@ -46,7 +46,7 @@ namespace Lantern.Tests.Rules
             StoneState state = Now;
             now += SkipStone.Held;
             return host.Bat(player, use, Anna, 1, flight, state.X + off, state.Y, dirX, 0f, false, now, skips ?? state.Skips,
-                world, now);
+                world, now, out _);
         }
 
         // A swing of this player, standing where the stone is.
@@ -137,7 +137,7 @@ namespace Lantern.Tests.Rules
             bag.Put(1, default);
             Assert.AreEqual(HitRefusal.NotCarried, Use(Ben, ItemKind.StrayHand, Now.X));
             Assert.AreEqual(HitRefusal.NotCarried, Bat(Ben, uses, 0));
-            Assert.AreEqual(HitRefusal.NothingThere, host.Bat(Ben, uses, Anna, 9, 0, 0, 0, 1, 0, false, now, 0, world, now));
+            Assert.AreEqual(HitRefusal.NothingThere, host.Bat(Ben, uses, Anna, 9, 0, 0, 0, 1, 0, false, now, 0, world, now, out _));
         }
 
         [Test]
@@ -168,10 +168,10 @@ namespace Lantern.Tests.Rules
 
             now = leaves + 1.01;
             Assert.AreEqual(HitRefusal.TooLate,
-                host.Bat(Ben, ben, Anna, 1, 0, state.X, state.Y, -1, 0, false, leaves, state.Skips, world, now));
+                host.Bat(Ben, ben, Anna, 1, 0, state.X, state.Y, -1, 0, false, leaves, state.Skips, world, now, out _));
             now = leaves + 0.99;
             Assert.AreEqual(HitRefusal.None,
-                host.Bat(Ben, ben, Anna, 1, 0, state.X, state.Y, -1, 0, false, leaves, state.Skips, world, now));
+                host.Bat(Ben, ben, Anna, 1, 0, state.X, state.Y, -1, 0, false, leaves, state.Skips, world, now, out _));
         }
 
         [Test]
@@ -255,6 +255,73 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AStoneThatHasEndedHitsNothingMore()
+        {
+            // Untouched for 3 seconds, it is gone by now + 3.
+            now += 2.9;
+            Assert.AreEqual(HitRefusal.None, HitStone(Anna, 0).Refusal);
+            double ends = Stone.EndsAt;
+            Assert.Less(ends, now + 1);
+
+            now = ends + 0.5;
+            Assert.AreEqual(HitRefusal.TooLate, HitStone(Anna, 0, Dummy + 1, at: now).Refusal);
+        }
+
+        [Test]
+        public void AHitIsLookedForOnlyNearItsTime()
+        {
+            // The target is where the stone was 0.1 s after the throw; the hit is told as 0.9 s later.
+            StoneState early = Stone.At(world, 100.1);
+            now = 101;
+
+            Assert.AreEqual(HitRefusal.TooFar,
+                host.HitStone(Anna, Anna, 1, 0, Dummy, new Body(early.X, early.Y, 0.8f, 1.8f), now, world, now).Refusal);
+        }
+
+        [Test]
+        public void AHitTakesTheSkipsTheStoneHadWhereItPassedNeverMore()
+        {
+            // It passes the target at 0.1 s, before its first skip; the hit is told after that skip.
+            StoneState early = Stone.At(world, 100.1);
+            now = 100.35;
+            Assert.Greater(Now.Skips, 0);
+
+            HitAnswer hit = host.HitStone(Anna, Anna, 1, 0, Dummy, new Body(early.X, early.Y, 0.8f, 1.8f), now, world, now);
+
+            Assert.AreEqual((HitRefusal.None, 4), (hit.Refusal, hit.Damage));
+        }
+
+        [Test]
+        public void OldStonesAreClearedWithoutANewThrow()
+        {
+            now += 31;
+
+            Use(Ben, ItemKind.StrayHand, 5f);
+
+            Assert.IsNull(Stone);
+        }
+
+        [Test]
+        public void WhatTheHostAcceptedOfABatMakesTheSameStoneElsewhere()
+        {
+            var copy = new SkipStone(new Blow(Anna, 1, ItemKind.NineSkips, ItemKind.NineSkips, 2f, 2f, 1, 0, 100));
+            now += 0.4;
+            int ben = Swing(Ben);
+            StoneState state = Now;
+            now += SkipStone.Held;
+
+            // A count of skips far from the Host's own, and a direction that is not yet of length 1.
+            Assert.AreEqual(HitRefusal.None, host.Bat(Ben, ben, Anna, 1, 0, state.X, state.Y, -3f, 0f, true, now,
+                state.Skips + 5, world, now, out StoneBat accepted));
+
+            Assert.AreEqual((Ben, -1f, 0f, true), (accepted.Player, accepted.DirX, accepted.DirY, accepted.FacesLeft));
+            copy.Bat(world, accepted.Player, accepted.X, accepted.Y, accepted.DirX, accepted.DirY, accepted.FacesLeft,
+                accepted.Leaves, accepted.Skips);
+            StoneState there = copy.At(world, now + 0.4), here = Stone.At(world, now + 0.4);
+            Assert.AreEqual((here.X, here.Y, here.Skips), (there.X, there.Y, there.Skips));
+        }
+
+        [Test]
         public void OnlyWhoTouchedItLastTellsItsHits()
         {
             now += 0.5;
@@ -310,7 +377,7 @@ namespace Lantern.Tests.Rules
                     host.Use(new Blow(player, use, ItemKind.StrayHand, ItemKind.StrayHand, at, 2, dirX, 0, time), bag,
                         new Body(at, 2, 0.8f, 1.8f), now, out _);
                     HitRefusal answer = host.Bat(player, use, Anna, 1, flight, state.X, state.Y, dirX, 0.25f, false, leaves,
-                        skips, world, now);
+                        skips, world, now, out _);
                     if (answer != HitRefusal.None)
                     {
                         refused.Add(answer);
