@@ -35,7 +35,7 @@ Three tries were made. **The third is the master:** it has the quietest grass, t
 
 What is wrong in it, and whether it matters:
 
-- **The acorns are too orange:** they hold most of the pixels within 8 of a Snare's colour. Mended in their part, below.
+- **The acorns are too orange.** About 150 pixels of the picture are within 8 of a Snare's colour: half of them in the acorns, some in the daisy's middle, the rest along edges and thin twigs, where I take it to be magenta mixed in. Mended in the parts, below.
 - **The eye is less hidden than asked.** Does not matter: `fringe` is a part of its own and we hang it lower.
 - **The far horn grows into the near one.** Does not matter: it is not painted again, we lay it ourselves.
 - **The magenta is uneven,** up to 12 from pure (OKLab x 100). Does not matter for cutting out, if the script allows for it.
@@ -73,7 +73,7 @@ The sizes are those of the master.
 1. **Paint each part as large as its sheet allows,** at least twice the master's size where there is room, all parts of one sheet at the same scale. We make them smaller. But **do not add detail** because there is room: as many blades, stones and strokes as in the master.
 2. **Every part turned as in the master:** the head level, the horn with its curl open and thick end below, the legs upright.
 3. **The horn is one closed piece of twisted root. The hole in the curl is see-through:** magenta shows in it. The same between the branches of the oak.
-4. **The acorns dull ochre brown,** like the horn but a little lighter. Not orange, no bright shine.
+4. **The acorns dull ochre brown,** like the horn but a little lighter. Not orange, no bright shine. **The daisy's middle pale yellow,** not orange either.
 5. **The eye pale yellow** with a round dark pupil, a whole circle, no lid and no brow. It is laid into the hollow of the head.
 6. **The body is a hill without anything on it:** no head, legs, tail, tree, bench or daisy, and no holes or shadows where they were. Turf and earth run on there. The torn place at the rear is the master's.
 7. **The dark outline goes round every part,** also round hidden ends. Where it would show at a joint we take it away.
