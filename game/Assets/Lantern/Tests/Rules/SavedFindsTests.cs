@@ -319,7 +319,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(opened.Finds.HasTaken(Reed, new Spot(39, 34)));
             Assert.IsFalse(opened.Finds.HasOpened(Harbour, chest));
 
-            byte[] noLamps = Part(new LastLamps().Pack()).ToArray(), nothingLoose = Part(new LooseItems().Pack()), end = Part(world.Finds.Pack()).Concat(nothingLoose).ToArray();
+            byte[] noLamps = Part(new LastLamps().Pack()).Concat(new byte[3]).ToArray(), nothingLoose = Part(new LooseItems().Pack()), end = Part(world.Finds.Pack()).Concat(nothingLoose).ToArray();
             byte[] start = file.Take(file.Length - 4 - noLamps.Length - end.Length).ToArray();
             Assert.AreEqual(file, Closed(start.Concat(end).Concat(noLamps).ToArray()), "This is how it is written.");
             Assert.AreEqual(new WorldFinds().Pack(), OpenWorld(OfVersion(3, start)).Finds.Pack(), "An older World has none.");
@@ -631,6 +631,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((1, 2, 5), (opened.Gifts.Cards.Count, opened.Owed.Things.Count, opened.Owed.Coins));
             Assert.IsTrue(opened.Finds.HasTaken(Harbour, new Spot(300, 90)));
             Assert.AreEqual(world.Finds.Pack(), openedWorld.Finds.Pack());
+            LandFactsTests.AssertIsAllSunkCity(openedWorld.World);
             Assert.AreEqual(new Stack(Iron, 6), openedWorld.Finds.Open(Reed, new Spot(12, 7), null, out _)[4]);
             Assert.AreEqual((new Stack(Iron, 7), new Spot(20, 3)), (openedWorld.Loose[1], openedWorld.Loose.At(1)));
             opened.Coins = 0;

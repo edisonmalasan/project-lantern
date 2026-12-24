@@ -1,0 +1,213 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    /// <summary>Which Mob comes in which land: docs/sandbox/lands.md, "Which Mobs come there" (#66).</summary>
+    public sealed class MobListsTests
+    {
+        private const LandKind Whitewood = (LandKind)101;
+        private const MobKind Gulp = (MobKind)101, Ram = (MobKind)102, Mole = (MobKind)103, LuckyGulp = (MobKind)104, Frog = (MobKind)105,
+            Ape = (MobKind)106, WhiteOne = (MobKind)107, Pumpkin = (MobKind)108, Prize = (MobKind)109;
+        private static readonly MobKind[] Nobody = new MobKind[0];
+        private static readonly MobTime[] Always = { MobTime.Day, MobTime.Night, MobTime.Below };
+
+        /// <summary>The Orchard has no Mobs by night.</summary>
+        private static readonly MobLists Lists = new MobLists(new Dictionary<LandKind, MobList>
+        {
+            [LandKind.LongMeadow] = new MobList
+            {
+                Day = new MobShare[] { (Gulp, 65), (Ram, 35) },
+                Night = new MobShare[] { (Gulp, 1) },
+                Below = new MobShare[] { (Mole, 60), (Gulp, 40) },
+                InWeather = new (Weather, MobShare)[] { (Weather.SootFog, (Frog, 40)) },
+                Rare = new[] { (LuckyGulp, Always) }
+            },
+            [Whitewood] = new MobList { Day = new MobShare[] { (Ape, 100) }, Night = new MobShare[] { (Ape, 100) }, Rare = new[] { (WhiteOne, new[] { MobTime.Night }) } },
+            [LandKind.Caverns] = new MobList { Below = new MobShare[] { (Ape, 100) } }
+        }, new Dictionary<Sickness, MobList>
+        {
+            [Sickness.Crumble] = new MobList { Day = new MobShare[] { (Pumpkin, 100) }, Below = new MobShare[] { (Pumpkin, 100) }, Rare = new[] { (Prize, new[] { MobTime.Day }) } }
+        });
+
+        /// <summary>These numbers are drawn, one after the other, and no others.</summary>
+        private static MobKind Draw(LandHere here, MobTime time, Weather weather, MobKind[] near, int luck, params int[] draws)
+        {
+            var left = new Queue<int>(draws);
+            MobKind drawn = Lists.Draw(here, time, weather, luck, near, new Rolls(below =>
+            {
+                Assert.Less(left.Peek(), below);
+                return left.Dequeue();
+            }));
+            Assert.IsEmpty(left, "draws that nobody asked for");
+            return drawn;
+        }
+
+        private const int NotRare = 9999;
+
+        private static MobKind Draw(LandHere here, MobTime time, params int[] draws) => Draw(here, time, Weather.None, Nobody, 0, draws);
+
+        private static LandHere Meadow(Sickness evil = Sickness.None) => new LandHere(LandKind.LongMeadow, evil);
+
+        // ---- The sheet
+
+        [Test]
+        public void TheListsAreTheSheets()
+        {
+            string sheet = Sheets.Read("docs/sandbox/lands.md");
+            string Name(MobShare line) => $"{Mob.Of(line.Kind).Name} {line.Share}";
+            var rows = Sheets.Table(sheet, "A share is a weight.");
+            foreach (LandKind land in Enum.GetValues(typeof(LandKind)))
+            {
+                MobList list = MobLists.Real.Of(land);
+                string name = land == LandKind.SunkCity ? "Sunk City" : land == LandKind.LongMeadow ? "Long Meadow" : land.ToString();
+                string Said(string when) => rows.SingleOrDefault(row => row[0] == name && row[1] == when)?[2] ?? "";
+                if (land == LandKind.LongMeadow)
+                {
+                    // Its Mobs are not made yet.
+                    StringAssert.Contains("Gulp", Said("day"));
+                    Assert.IsEmpty(list.Day.Concat(list.Night).Concat(list.Below));
+                    continue;
+                }
+                Assert.AreEqual(Said("day"), string.Join(", ", list.Day.Select(Name)), name);
+                Assert.AreEqual(Said("night"), string.Join(", ", list.Night.Select(Name)), name);
+                Assert.AreEqual(Said("below"), string.Join(", ", list.Below.Select(Name)), name);
+                Assert.AreEqual(Said("rare"), string.Join(", ", list.Rare.Select(one => Mob.Of(one.Kind).Name)), name);
+            }
+            Assert.AreEqual("Trundler 60, Wick Snipper 25, Downpipe 15", string.Join(", ", MobLists.Real.Of(LandKind.SunkCity).Day.Select(Name)));
+            string[] fog = Sheets.Table(sheet, "**Weather** joins").Single(row => row[1] == "Soot fog");
+            Assert.AreEqual(new[] { "Sunk City", "Soot fog", "Moth Lamp 25" }, fog);
+            Assert.AreEqual((Weather.SootFog, "Moth Lamp 25"),
+                MobLists.Real.Of(LandKind.SunkCity).InWeather.Select(one => (one.Weather, Name(one.Joins))).Single());
+            StringAssert.Contains($"**1 in {MobLists.RareOdds}** a rare one", sheet);
+        }
+
+        // ---- Today's World
+
+        private static MobKind[] Come(LandHere here, MobTime time, Weather weather = Weather.None)
+        {
+            var random = new Random(3);
+            return Enumerable.Range(0, 2000).Select(i => MobLists.Real.Draw(here, time, weather, 0, Nobody, new Rolls(random.Next)))
+                .Distinct().OrderBy(kind => kind).ToArray();
+        }
+
+        [Test]
+        public void InAnOldWorldTheSixOfTodayCome()
+        {
+            var city = new LandHere(LandKind.SunkCity);
+            MobKind[] day = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
+            Assert.AreEqual(day, Come(city, MobTime.Day));
+            Assert.AreEqual(day.Append(MobKind.MothLamp).Append(MobKind.ButtonThief), Come(city, MobTime.Night));
+            Assert.AreEqual(Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1), Come(city, MobTime.Below));
+            Assert.AreEqual(day.Append(MobKind.MothLamp), Come(city, MobTime.Day, Weather.SootFog));
+            Assert.AreEqual(day, Come(city, MobTime.Day, (Weather)99), "another weather");
+        }
+
+        [Test]
+        public void EachComesAsOftenAsItsShareSays()
+        {
+            var random = new Random(7);
+            var city = new LandHere(LandKind.SunkCity);
+            int trundlers = Enumerable.Range(0, 10000)
+                .Count(i => MobLists.Real.Draw(city, MobTime.Day, Weather.None, 0, Nobody, new Rolls(random.Next)) == MobKind.Trundler);
+            Assert.That(trundlers, Is.InRange(5800, 6200));
+        }
+
+        [Test]
+        public void ALandWithoutAListHasNoMobs()
+        {
+            foreach (LandKind land in new[] { LandKind.Caverns, LandKind.OpenSky, LandKind.LongMeadow })
+                foreach (MobTime time in Always)
+                    Assert.AreEqual(new[] { MobKind.None }, Come(new LandHere(land), time), $"{land}, {time}");
+            Assert.AreEqual(MobKind.None, Draw(new LandHere(Whitewood), MobTime.Below));
+        }
+
+        [Test]
+        public void WhichListGoesByTheSpotAndTheClock()
+        {
+            var world = new World(100, 100) { LowestGround = 50 };
+            Assert.AreEqual(MobTime.Day, MobLists.TimeAt(world, new Spot(5, 50), false));
+            Assert.AreEqual(MobTime.Night, MobLists.TimeAt(world, new Spot(5, 50), true));
+            Assert.AreEqual(MobTime.Below, MobLists.TimeAt(world, new Spot(5, 49), false), "also at noon");
+            Assert.AreEqual(MobTime.Below, MobLists.TimeAt(world, new Spot(5, 49), true));
+        }
+
+        // ---- The draw
+
+        [Test]
+        public void TheSharesOfAListAreDrawn()
+        {
+            Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Day, NotRare, 64));
+            Assert.AreEqual(Ram, Draw(Meadow(), MobTime.Day, NotRare, 65));
+            Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Night, NotRare, 0));
+            Assert.AreEqual(Mole, Draw(Meadow(), MobTime.Below, NotRare, 59));
+        }
+
+        [Test]
+        public void OneInAHundredIsTheRareOneAndLuckHelps()
+        {
+            Assert.AreEqual(LuckyGulp, Draw(Meadow(), MobTime.Day, 99, 0));
+            Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Day, 100, 0));
+            Assert.AreEqual(LuckyGulp, Draw(Meadow(), MobTime.Day, Weather.None, Nobody, 50, 149, 0));
+            Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Day, Weather.None, Nobody, 50, 150, 0));
+        }
+
+        [Test]
+        public void ARareOneHasItsOwnTimes()
+        {
+            Assert.AreEqual(WhiteOne, Draw(new LandHere(Whitewood), MobTime.Night, 0, 0));
+            Assert.AreEqual(Ape, Draw(new LandHere(Whitewood), MobTime.Day, 0), "by day nobody asks for it");
+        }
+
+        [Test]
+        public void NeverTwoRareOnesNearTheSamePlayer()
+        {
+            Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Day, Weather.None, new[] { Gulp, WhiteOne }, 0, 0), "one of another land counts too");
+            Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Day, Weather.None, new[] { Prize }, 0, 0), "and one of an evil");
+            Assert.AreEqual(LuckyGulp, Draw(Meadow(), MobTime.Day, Weather.None, new[] { Gulp, Ape }, 0, 0, 0));
+            Assert.Throws<ArgumentNullException>(() => Lists.Draw(Meadow(), MobTime.Day, Weather.None, 0, null, new Rolls(below => 0)));
+        }
+
+        [Test]
+        public void WeatherJoinsOnTheSurfaceOnly()
+        {
+            Assert.AreEqual(Ram, Draw(Meadow(), MobTime.Day, Weather.SootFog, Nobody, 0, NotRare, 99));
+            Assert.AreEqual(Frog, Draw(Meadow(), MobTime.Day, Weather.SootFog, Nobody, 0, NotRare, 100));
+            Assert.AreEqual(Frog, Draw(Meadow(), MobTime.Night, Weather.SootFog, Nobody, 0, NotRare, 1));
+            // The very last of the list: one that had joined would stand there.
+            MobKind Last(MobTime time) => Lists.Draw(Meadow(), time, Weather.SootFog, 0, Nobody, new Rolls(below => below - 1));
+            Assert.AreEqual(Frog, Last(MobTime.Day));
+            Assert.AreEqual(Gulp, Last(MobTime.Below));
+        }
+
+        // ---- An evil on top
+
+        [Test]
+        public void OnAnyOtherLandTheEvilAndTheLandSendHalfEach()
+        {
+            var both = new LandHere(Whitewood, Sickness.Crumble);
+            Assert.AreEqual(Ape, Draw(both, MobTime.Day, 0, 0));
+            Assert.AreEqual(Pumpkin, Draw(both, MobTime.Day, 1, NotRare, 0));
+            Assert.AreEqual(Prize, Draw(both, MobTime.Day, 1, 0, 0), "with its own rare one");
+        }
+
+        [Test]
+        public void InTheMeadowAndTheCavernsOnlyTheEvilSendsItsMobs()
+        {
+            Assert.AreEqual(Pumpkin, Draw(Meadow(Sickness.Crumble), MobTime.Day, NotRare, 0));
+            Assert.AreEqual(Pumpkin, Draw(new LandHere(LandKind.Caverns, Sickness.Crumble), MobTime.Below, 0));
+            Assert.AreEqual(Ape, Draw(new LandHere(LandKind.Caverns), MobTime.Below, 0), "without an evil they have their own");
+        }
+
+        [Test]
+        public void IfOneOfTheTwoHasNobodyForThisTimeTheOtherIsTakenAlone()
+        {
+            Assert.AreEqual(Ape, Draw(new LandHere(Whitewood, Sickness.Crumble), MobTime.Night, NotRare, 0), "the evil does not come by night");
+            Assert.AreEqual(Gulp, Draw(Meadow(Sickness.Hush), MobTime.Day, NotRare, 0), "an evil without Mobs");
+            Assert.AreEqual(Pumpkin, Draw(new LandHere(LandKind.OpenSky, Sickness.Crumble), MobTime.Day, NotRare, 0), "a land without Mobs");
+        }
+    }
+}

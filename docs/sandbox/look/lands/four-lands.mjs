@@ -69,7 +69,7 @@ function meadow() {
     o += thin(P(d + 'Z', '#6fae43', out(2))) + L(`M${x0 + 3} ${y}H${w - 5}`, '#cdea8a', 2.6); });
   const flower = (x, y, c, h = r(16, 28)) => L(`M${n(x)} ${y}q3 ${n(-h / 2)} 0 ${n(-h)}`, '#3f7a3c', 2) + [0, 72, 144, 216, 288].map(t => G(E(0, -4.4, 3, 4.6, c, out(.9)), `translate(${n(x)} ${n(y - h)}) rotate(${t})`)).join('') + C(x, y - h, 2.4, '#f0c84a', out(.8));
   [[34, 1], [62, 1], [180, 0], [205, 0], [232, 0], [560, 0], [590, 0], [676, 1], [700, 1], [920, 1]].forEach(([x, h], i) => o += flower(x, GY - h * B - 2, ['#ffffff', '#dfe6ff', '#fff3b8'][i % 3]));
-  // A Wobble that has eaten a stone and a daisy.
+  // A Gulp that has eaten a stone and a daisy.
   const [jel, dj] = grad([[0, '#bfeb9a'], [1, '#58a548']]);
   o += dj + body(G(E(0, 2, 40, 5, '#2a2019', 'opacity=".35"') + P('M-37 0C-44 -22 -28 -48 0 -49C28 -48 44 -22 37 0C22 5 -22 5 -37 0Z', jel, 'opacity=".95" ' + out(2.4)) + P('M8 -8L16 -20L27 -16L29 -6L18 -2Z', '#8b9096', out(1.4)) + G([0, 72, 144, 216, 288].map(t => G(E(0, -4, 2.8, 4.2, '#fff'), `rotate(${t})`)).join('') + C(0, 0, 2.2, '#f0c84a'), 'translate(-20 -12)') + L('M-24 -31C-18 -40 -8 -43 0 -43', '#f3ffe2', 4) +
     E(-9, -26, 4, 6, INK) + E(10, -23, 4, 6, INK) + C(-7.6, -28.4, 1.5, '#fff') + C(11.4, -25.4, 1.5, '#fff'), `translate(500 ${GY - 1}) scale(1.1)`));

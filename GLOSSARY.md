@@ -24,9 +24,9 @@ _Avoid_: Session
 One of the bands that divide a **World** by depth, from the sky to the bottom.
 _Avoid_: Level, floor
 
-**Biome**:
-A part of a **World** with its own look, sound, **Mobs**, finds and rule for moving or using the **Tether**.
-_Avoid_: District, zone, area
+**Land**:
+A part of a **World** with its own look, sound, **Mobs**, finds and rule for moving or using the **Tether**. Small lands lie inside large ones.
+_Avoid_: Biome (the word of older sheets), district, zone, area
 
 **Block**:
 The smallest piece of a **World** that can be dug out or placed.

@@ -96,7 +96,7 @@ namespace Lantern.Tests.Rules
                 Assert.Throws<InvalidDataException>(() => World.FromFacts(wrong), wrong.Length + " bytes");
             foreach ((int width, int height, int sky) in new[] { (0, 120, 0), (400, 0, 0), (65535, 65535, 0), (400, 120, 121) })
             {
-                byte[] wrong = new[] { width, height, sky }.SelectMany(number => BitConverter.GetBytes((ushort)number)).ToArray();
+                byte[] wrong = new[] { width, height, sky }.SelectMany(number => BitConverter.GetBytes((ushort)number)).Concat(new byte[3]).ToArray();
                 Assert.Throws<InvalidDataException>(() => World.FromFacts(wrong), $"{width} x {height}, sky from {sky}");
             }
         }
