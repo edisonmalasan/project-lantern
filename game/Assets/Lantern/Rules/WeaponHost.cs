@@ -51,6 +51,9 @@ namespace Lantern.Rules
         private const int LateUses = 2;
         // How long a use is remembered, how far ahead its time may be said to be, and how unsure that time is.
         private const double Keep = 5, Ahead = 0.1, Unsure = 0.03;
+        // The oldest a use may say it is. Late messages of an honest player arrive within it, with their hits, and the
+        // longest flight is shorter; further back, many strong uses would fit into one moment.
+        private const double Late = 1;
         private const double FlightStep = 0.01;
 
         private sealed class Made
@@ -170,8 +173,7 @@ namespace Lantern.Rules
         private static HitRefusal Judge(Attacker attacker, Blow said, Bag bag, Body seen, double now)
         {
             Weapon held = Weapon.Find(said.Held);
-            bool hasAWay = float.IsFinite(said.DirX) && float.IsFinite(said.DirY) && (said.DirX != 0f || said.DirY != 0f);
-            if (held == null || Weapon.Find(said.Weapon) == null || !hasAWay)
+            if (held == null || Weapon.Find(said.Weapon) == null || ShotPath.Way(said.DirX, said.DirY) == (0f, 0f))
                 return HitRefusal.UnknownUse;
             if (!Carries(bag, said.Held, said.Weapon))
                 return HitRefusal.NotCarried;
@@ -194,14 +196,15 @@ namespace Lantern.Rules
         {
             Weapon weapon = Weapon.Find(said.Weapon);
             double told = double.IsNaN(said.Time) ? now : said.Time;
-            double time = Math.Max(Math.Max(attacker.Time, now - Keep), Math.Min(now + Ahead, told));
+            double time = Math.Max(Math.Max(attacker.Time, now - Late), Math.Min(now + Ahead, told));
             int strength = Math.Max(1, Math.Min(weapon.Strengths, said.Strength));
             // Another weapon's blow asks for its strength outright: there was no hand whose doing could be checked.
             if (said.Held == said.Weapon)
                 strength = Possible(attacker, weapon, strength, time);
             // Nothing makes a blow larger than it is yet.
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
-            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, said.DirX, said.DirY, time, strength, size);
+            (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
+            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size);
         }
 
         private static int Possible(Attacker attacker, Weapon weapon, int strength, double time)

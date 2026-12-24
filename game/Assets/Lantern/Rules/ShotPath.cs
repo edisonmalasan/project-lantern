@@ -10,14 +10,26 @@ namespace Lantern.Rules
         /// <summary>The direction may have any length but none.</summary>
         public ShotPath(float x, float y, float dirX, float dirY, float speed, float falls)
         {
-            float length = (float)Math.Sqrt(dirX * dirX + dirY * dirY);
-            if (!(length > 0f) || float.IsInfinity(length))
+            (float wayX, float wayY) = Way(dirX, dirY);
+            if (wayX == 0f && wayY == 0f)
                 throw new ArgumentException($"A shot goes some way, not ({dirX}, {dirY}).");
             X = x;
             Y = y;
-            SpeedX = dirX / length * speed;
-            SpeedY = dirY / length * speed;
+            SpeedX = wayX * speed;
+            SpeedY = wayY * speed;
             Falls = falls;
+        }
+
+        /// <summary>
+        /// The same direction with length 1, or (0, 0) if this is none. In double, where the square of any float is
+        /// neither nothing nor endless.
+        /// </summary>
+        internal static (float X, float Y) Way(float dirX, float dirY)
+        {
+            double length = Math.Sqrt((double)dirX * dirX + (double)dirY * dirY);
+            return length > 0 && !double.IsInfinity(length)
+                ? ((float)(dirX / length), (float)(dirY / length))
+                : (0f, 0f);
         }
 
         public (float X, float Y) At(double seconds) =>

@@ -6,13 +6,13 @@ file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
             if (!busy)
             {
-                Begin(now, events);
-                Run(events);
+                Begin(now);
+                Run();
             }
             else if'''
 new = '''
             if (!busy)
-                Begin(now, events);
+                Begin(now);
             else if'''
 
 [[break]]
@@ -133,7 +133,7 @@ name = "the second flame flies when the glowing candle is let go"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
                 glowing = false;
-                Throw(events);'''
+                Throw();'''
 new = '                glowing = false;'
 
 [[break]]
@@ -148,23 +148,20 @@ new = '            strength = 2;'
 name = "a dash breaks a start off"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
-            List<HandEvent> events = Run(at);
-            BreakOff(events);
-            return events;'''
-new = '''
-            List<HandEvent> events = Run(at);
-            return events;'''
+            BreakOff();
+            return Heard();'''
+new = '            return Heard();'
 
 [[break]]
 name = "a knockback puts out the glow"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
-            BreakOff(events);
+            BreakOff();
             PutOut();
-            return events;'''
+            return Heard();'''
 new = '''
-            BreakOff(events);
-            return events;'''
+            BreakOff();
+            return Heard();'''
 
 [[break]]
 name = "a fall forgets the button"
@@ -266,8 +263,8 @@ new = 'Start + Hit'
 [[break]]
 name = "a shot without a way is refused"
 file = "game/Assets/Lantern/Rules/ShotPath.cs"
-old = '!(length > 0f) || '
-new = ''
+old = 'if (wayX == 0f && wayY == 0f)'
+new = 'if (false)'
 
 [[break]]
 name = "a shot falls"
@@ -332,8 +329,8 @@ new = 'shot.Blow.Use == use'
 [[break]]
 name = "only a Block holds a flame"
 file = "game/Assets/Lantern/Rules/StuckFlames.cs"
-old = 'return block.CarriesFeet && block.Shape'
-new = 'return block.Shape'
+old = ' && block.CarriesFeet'
+new = ''
 
 [[break]]
 name = "nothing sticks to a Platform"
@@ -434,7 +431,7 @@ new = 'if (false)'
 [[break]]
 name = "a use needs a way"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = '|| !hasAWay'
+old = ' || ShotPath.Way(said.DirX, said.DirY) == (0f, 0f)'
 new = ''
 
 [[break]]
@@ -616,3 +613,81 @@ name = "nothing there"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = 'return HitRefusal.NothingThere;'
 new = 'return HitRefusal.None;'
+
+[[break]]
+name = "a tiny or huge way is a way"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = 'double length = Math.Sqrt((double)dirX * dirX + (double)dirY * dirY);'
+new = 'double length = (float)Math.Sqrt(dirX * dirX + dirY * dirY);'
+
+[[break]]
+name = "an endless way is none"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = ' && !double.IsInfinity(length)'
+new = ''
+
+[[break]]
+name = "the Host passes on a way of length 1"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.X, said.Y, wayX, wayY,'
+new = 'said.X, said.Y, said.DirX, said.DirY,'
+
+[[break]]
+name = "a use is dated back a second at most"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'now - Late)'
+new = 'now - Keep)'
+
+[[break]]
+name = "a slope's flame shines from in front of its face"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '_ => BeforeTheSlope(world)'
+new = '_ => Spot'
+
+[[break]]
+name = "a floor slope faces up, a ceiling slope down"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'BlockShape.RisesLeft ? 1 : -1;'
+new = 'BlockShape.RisesLeft ? 1 : 1;'
+
+[[break]]
+name = "each slope faces its own side"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'BlockShape.CeilingRisesRight ? 1 : -1;'
+new = 'BlockShape.CeilingRisesRight ? -1 : -1;'
+
+[[break]]
+name = "above or below the face comes first"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '!world[above].IsSolid ? above : '
+new = ''
+
+[[break]]
+name = "beside the face if not there"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '!world[beside].IsSolid ? beside : Spot'
+new = 'Spot'
+
+[[break]]
+name = "no flame outside the World"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'world.Contains(spot) && '
+new = ''
+
+[[break]]
+name = "a hand with nothing to say makes no list"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '?? Array.Empty<HandEvent>();'
+new = '?? new List<HandEvent>();'
+
+[[break]]
+name = "no shot ended makes no list"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'return Array.Empty<Shot>();'
+new = 'return new List<Shot>();'
+
+[[break]]
+name = "a Platform above the feet is no ground"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = ' && (under.Shape != BlockShape.Platform || row + 1 <= bottom + Body.Touch)'
+new = ''

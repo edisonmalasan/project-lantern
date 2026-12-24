@@ -56,11 +56,13 @@ namespace Lantern.Rules
             return false;
         }
 
-        // Something in the row under the feet, or a ramp that goes on one row lower.
+        // Something in the row under the feet, or a ramp that goes on one row lower. A Platform whose board is above
+        // the feet does not carry them.
         private static bool HasGround(World world, int column, float bottom)
         {
             int row = (int)Math.Floor(bottom - Body.Touch);
-            if (world[new Spot(column, row)].CarriesFeet)
+            Block under = world[new Spot(column, row)];
+            if (under.CarriesFeet && (under.Shape != BlockShape.Platform || row + 1 <= bottom + Body.Touch))
                 return true;
             Block below = world[new Spot(column, row - 1)];
             return below.CarriesFeet && (below.Shape == BlockShape.RisesRight || below.Shape == BlockShape.RisesLeft);

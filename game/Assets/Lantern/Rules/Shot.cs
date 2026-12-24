@@ -102,13 +102,16 @@ namespace Lantern.Rules
         /// <summary>Flies every shot up to now, and gives back those that have ended: stuck or spent.</summary>
         public IReadOnlyList<Shot> Advance(World world, double now)
         {
-            var ended = new List<Shot>();
+            // No list until one has ended, which in most steps none has.
+            List<Shot> ended = null;
             foreach (Shot shot in flying)
             {
                 shot.FlyTo(world, now - shot.Blow.Time);
                 if (shot.Gone)
-                    ended.Add(shot);
+                    (ended ?? (ended = new List<Shot>())).Add(shot);
             }
+            if (ended == null)
+                return Array.Empty<Shot>();
             flying.RemoveAll(shot => shot.Gone);
             return ended;
         }

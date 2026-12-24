@@ -30,9 +30,20 @@ namespace Lantern.Rules
             CellSide.Right => new Spot(Spot.X + 1, Spot.Y),
             CellSide.Bottom => new Spot(Spot.X, Spot.Y - 1),
             CellSide.Top => new Spot(Spot.X, Spot.Y + 1),
-            // A slanted face looks into its own Spot.
-            _ => Spot
+            _ => BeforeTheSlope(world)
         }, StuckFlames.LightBlocks);
+
+        // A slope is solid for light, so what shone from its own Spot would be nearly gone at once. Its face looks up
+        // or down, and to one side; if both of those Spots are solid, it shines from its own after all.
+        private Spot BeforeTheSlope(World world)
+        {
+            BlockShape shape = world[Spot].Shape;
+            int up = shape == BlockShape.RisesRight || shape == BlockShape.RisesLeft ? 1 : -1;
+            int across = shape == BlockShape.RisesLeft || shape == BlockShape.CeilingRisesRight ? 1 : -1;
+            var above = new Spot(Spot.X, Spot.Y + up);
+            var beside = new Spot(Spot.X + across, Spot.Y);
+            return !world[above].IsSolid ? above : !world[beside].IsSolid ? beside : Spot;
+        }
     }
 
     /// <summary>
@@ -128,7 +139,7 @@ namespace Lantern.Rules
         private static bool Holds(World world, Spot spot, CellSide side)
         {
             Block block = world[spot];
-            return block.CarriesFeet && block.Shape != BlockShape.Platform
+            return world.Contains(spot) && block.CarriesFeet && block.Shape != BlockShape.Platform
                 && CellShape.Of(block.Shape).Sides.Any(edge => edge.Name == side);
         }
     }
