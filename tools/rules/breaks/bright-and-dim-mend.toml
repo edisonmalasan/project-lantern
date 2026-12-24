@@ -1,7 +1,31 @@
-# The one entry of bright-and-dim.toml that no test noticed, alone for one run. How this works: tools/break_rules.py
+# What is new or was not noticed of bright-and-dim.toml, alone for one run. How this works: tools/break_rules.py
 
 [[break]]
 name = "clock: no brighter than the Bright"
 file = "game/Assets/Lantern/Rules/WorldClock.cs"
 old = 'Math.Max(0, 1 - IntoDay / ChangeLasts)'
 new = '(1 - IntoDay / ChangeLasts)'
+
+[[break]]
+name = "beds: five times as fast"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'InBedFaster = 5;'
+new = 'InBedFaster = 4;'
+
+[[break]]
+name = "beds: all of them, not only some"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'lying >= players'
+new = 'lying > 0'
+
+[[break]]
+name = "beds: somebody must play"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'players > 0 && '
+new = ''
+
+[[break]]
+name = "beds: not in an Event or a boss fight"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = ' && !eventOrBoss'
+new = ''
