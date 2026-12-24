@@ -23,8 +23,8 @@ namespace Lantern.Tests.Rules
             bag.Put(1, new Stack(ItemKind.LowNote, 1));
         }
 
-        private HitRefusal Use(int use, double now, float y = 1.4f) => host.Use(
-            new Blow(Anna, use, ItemKind.LowNote, ItemKind.LowNote, 10, y, 1, 0, now), bag, new Body(10, y, 0.8f, 0.8f), now, out _);
+        private HitRefusal Use(int use, double now, float y = 1.4f, float x = 10f, ItemKind weapon = ItemKind.LowNote) =>
+            host.Use(new Blow(Anna, use, weapon, weapon, x, y, 1, 0, now), bag, new Body(x, y, 0.8f, 0.8f), now, out _);
 
         private HitAnswer Hit(int use, float x, int enemy = Dummy, float y = 1.4f, bool boss = false) =>
             host.HitNote(Anna, use, enemy, new Body(x, y, 0.8f, 0.8f), boss, world, 100.2);
@@ -74,12 +74,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OnlyANoteIsToldAsOne()
+        {
+            bag.Put(2, new Stack(ItemKind.StrayHand, 1));
+            Use(1, 100, weapon: ItemKind.StrayHand);
+
+            Assert.AreEqual(HitRefusal.UnknownUse, Hit(1, 11).Refusal);
+        }
+
+        [Test]
         public void ANoteBatsAStone()
         {
             bag.Put(2, new Stack(ItemKind.NineSkips, 1));
             host.Use(new Blow(2, 1, ItemKind.NineSkips, ItemKind.NineSkips, 18, 2, -1, 0, 100), bag, new Body(18, 2, 0.8f, 0.8f),
                 100, out _);
-            Use(1, 100.2);
+            // 9 Blocks from the stone: further than a note is long, but not further than it can get.
+            Use(1, 100.2, x: 4.5f);
             StoneState state = host.StoneOf(2, 1).At(world, 100.3);
 
             Assert.AreEqual(HitRefusal.None,

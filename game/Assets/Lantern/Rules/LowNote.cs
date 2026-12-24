@@ -143,7 +143,6 @@ namespace Lantern.Rules
             near.Fill(middle, yours);
 
             var spot = new Spot((int)Math.Floor(startX + wayX * CellCast.Hair), (int)Math.Floor(startY + wayY * CellCast.Hair));
-            bool behind = false;
             while (true)
             {
                 // From the start to the side of this Spot that the line comes to first.
@@ -151,10 +150,8 @@ namespace Lantern.Rules
                     : wayY > 0 ? spot.Y - startY : startY - spot.Y - 1;
                 if (away > Listens || !world.Contains(spot))
                     return Array.Empty<Spot>();
-                if (!near.IsAir(spot))
-                    behind = true;
-                // Air that is joined to yours is passed over.
-                else if (behind && !yours.Contains(spot))
+                // Air that is joined to yours is passed over. Any other lies behind a Block.
+                if (near.IsAir(spot) && !yours.Contains(spot))
                 {
                     var hollow = new HashSet<Spot>();
                     near.Fill(spot, hollow);

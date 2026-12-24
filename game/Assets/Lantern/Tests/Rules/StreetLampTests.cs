@@ -96,6 +96,31 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AfterPlantNothingFurtherHappensUntilTheCallerAsksAgain()
+        {
+            var hand = new Hand(Weapon.StreetLamp);
+
+            var heard = hand.Press(100).Concat(hand.Advance(103)).ToArray();
+
+            Assert.AreEqual(HandEventKind.Plant, heard.Last().Kind);
+            CollectionAssert.AreEqual(new[] { HandEventKind.Ready }, Kinds(hand.Advance(103)));
+        }
+
+        [Test]
+        public void ATapRememberedForAFarLampCallsNothing()
+        {
+            var hand = new Hand(Weapon.StreetLamp);
+            hand.Press(100);
+            hand.Advance(100.5);
+            hand.Lamp = LampAt.Far;
+            hand.Release(100.7);
+            hand.Press(100.75);
+            hand.Release(100.8);
+
+            CollectionAssert.DoesNotContain(Kinds(hand.Advance(103)), HandEventKind.Recall);
+        }
+
+        [Test]
         public void LetGoBeforeTheSwingIsOverItStaysInTheHand()
         {
             var hand = new Hand(Weapon.StreetLamp);

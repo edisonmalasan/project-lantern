@@ -144,6 +144,12 @@ namespace Lantern.Tests.Rules
         public void AShotBatsFromFarOff()
         {
             now += 0.4;
+            // A shot goes its own way: one that leaves the stone behind does not bat it.
+            double then = now;
+            Assert.AreEqual(HitRefusal.None, Use(3, ItemKind.Springbow, Now.X + 3, Now.Y));
+            Assert.AreEqual(HitRefusal.TooFar, Bat(3, uses, 0));
+            now = then;
+
             // From 6 Blocks ahead of the stone, shot back at it.
             Assert.AreEqual(HitRefusal.None, Use(Ben, ItemKind.Springbow, Now.X + 6, Now.Y, dirX: -1));
             int shot = uses;
@@ -178,6 +184,23 @@ namespace Lantern.Tests.Rules
             now = then;
             Assert.AreEqual(HitRefusal.None, Use(Ben, ItemKind.StrayHand, Now.X + 4.2f));
             Assert.AreEqual(HitRefusal.TooFar, Bat(Ben, uses, 0));
+        }
+
+        [Test]
+        public void AStoneBatsNoStone()
+        {
+            now += 0.4;
+            Assert.AreEqual(HitRefusal.None, Use(Ben, ItemKind.NineSkips, Now.X));
+
+            Assert.AreEqual(HitRefusal.UnknownUse, Bat(Ben, uses, 0));
+        }
+
+        [Test]
+        public void WhoLeavesTakesTheirStoneAlong()
+        {
+            host.Forget(Anna);
+
+            Assert.IsNull(Stone);
         }
 
         [Test]
@@ -247,6 +270,7 @@ namespace Lantern.Tests.Rules
             now += 0.5;
 
             // Its side is 2.75 from the line of flight at the most: the stone's 0.25 and 2.5 besides.
+            Assert.AreEqual(HitRefusal.TooLate, HitStone(Anna, 0, Dummy + 2, at: now - 1.2).Refusal, "Told too late.");
             Assert.AreEqual(HitRefusal.None, HitStone(Anna, 0, above: 3.4f).Refusal);
             Assert.AreEqual(HitRefusal.TooFar, HitStone(Anna, 0, Dummy + 1, above: 3.9f).Refusal);
         }

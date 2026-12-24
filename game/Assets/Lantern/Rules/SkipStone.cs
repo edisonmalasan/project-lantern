@@ -157,8 +157,7 @@ namespace Lantern.Rules
                 throw new ArgumentException($"A stone goes some way, not ({dirX}, {dirY}).");
             double touch = leaves - Held;
             FlyTo(world, touch);
-            // What this PC made of it after the touch never happened.
-            arcs.RemoveAll(arc => arc.Time > touch);
+            // What this PC made of it after the touch never happened: the arcs from here on hide it.
             Speed = Math.Min(Speed * Faster, Fastest);
             this.facesLeft = facesLeft;
             flights.Add((player, leaves));

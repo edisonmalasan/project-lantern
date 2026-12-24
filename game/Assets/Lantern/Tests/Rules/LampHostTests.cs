@@ -42,6 +42,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((HitRefusal.None, 35, 1), (hit.Refusal, hit.Damage, hit.Light));
             Assert.AreEqual(HitRefusal.None, Plant(1));
             Assert.AreEqual(new Spot(12, 1), host.Lamps.Of(Anna).Value.Foot);
+            Assert.AreEqual(HitRefusal.UnknownUse, Plant(1, 11), "A swing plants once.");
         }
 
         [Test]

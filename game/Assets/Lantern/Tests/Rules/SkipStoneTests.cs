@@ -196,6 +196,66 @@ namespace Lantern.Tests.Rules
             Assert.Greater(down.Y, 3f, "It hops on the board.");
         }
 
+        [Test]
+        public void ABoardItDoesNotGetAboveNeverStopsIt()
+        {
+            for (int x = 0; x < 60; x++)
+                Put(x, 2, BlockShape.Platform);
+            // It rises to 2.97, within its own size of the board at 3, and falls again.
+            SkipStone stone = Throw(2f, 2.32f, 1f, 0.6f);
+
+            Assert.AreEqual(0, At(stone, 0.3).Skips);
+        }
+
+        [Test]
+        public void OnHalfBlocksItHopsHalfABlockUp()
+        {
+            for (int x = 0; x < 60; x++)
+                Put(x, 1, BlockShape.Half);
+
+            StoneState state = At(Throw(2f, 2.5f), 0.31);
+
+            Assert.AreEqual((1, false), (state.Skips, state.Turned));
+            Assert.AreEqual(1.8f, state.Y, 0.02f);
+        }
+
+        [Test]
+        public void ASlopingCeilingTurnsItDownToo()
+        {
+            for (int x = 0; x < 60; x++)
+                Put(x, 4, BlockShape.CeilingRisesRight);
+            SkipStone stone = Throw(2f, 3f, 1f, 1f);
+
+            StoneState state = At(stone, 0.2);
+
+            Assert.IsTrue(state.Turned);
+            Assert.Less(At(stone, 0.3).Y, state.Y);
+        }
+
+        [Test]
+        public void ABatThatWasInTimeBringsItBackOnAPcWhereItHadBroken()
+        {
+            SkipStone stone = Throw();
+            stone.FlyTo(world, Thrown + 2.5);
+            Assert.Less(stone.EndsAt, Thrown + 2);
+
+            stone.Bat(world, Ben, 20f, 1.3f, 1f, 0f, false, Thrown + 1.8, 7);
+
+            Assert.AreEqual(double.PositiveInfinity, stone.EndsAt);
+        }
+
+        [Test]
+        public void ItIsGone3SecondsAfterItsLastBatToo()
+        {
+            world = new World(60, 400);
+            SkipStone stone = Throw(2f, 390f);
+            stone.Bat(world, Ben, 4f, 380f, 1f, 0f, false, Thrown + 2, 0);
+
+            stone.FlyTo(world, Thrown + 10);
+
+            Assert.AreEqual(Thrown + 5, stone.EndsAt, 1e-9);
+        }
+
         [TestCase(1f, false)]
         [TestCase(1f, true)]
         [TestCase(-1f, false)]

@@ -253,6 +253,9 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AimedALittleUpItStillGoesForward() => Assert.IsTrue(Strike(10f, 1.4f, 1f, 0.3f).InFloor);
+
+        [Test]
         public void UpItStartsAtYourHead()
         {
             Fill(0, 3, 30, 1);
@@ -323,6 +326,15 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(12, heard.Count);
             Assert.IsTrue(heard.All(spot => spot.X >= 16));
+        }
+
+        [Test]
+        public void StandingOnAHalfBlockYourAirIsStillYours()
+        {
+            Put(11, 1, BlockShape.Half);
+
+            // The middle, at 1.9, is in the Spot of the half Block.
+            CollectionAssert.IsEmpty(LowNote.Listen(world, Note(11.5f, 1.9f)));
         }
 
         [TestCase(20, true)]
