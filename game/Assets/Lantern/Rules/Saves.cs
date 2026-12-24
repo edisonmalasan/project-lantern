@@ -113,7 +113,7 @@ namespace Lantern.Rules
         /// file may hold something that it could not hold before: a new Item, Block, wall, shape, mark or Tuning, or a
         /// larger stack. A test says so if you forget.
         /// </summary>
-        public const ushort KnownKinds = 2;
+        public const ushort KnownKinds = 3;
 
         /// <summary>
         /// For the screen where a player chooses: every World on this disk, those of which only a copy is left too.

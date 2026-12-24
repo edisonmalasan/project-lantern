@@ -17,7 +17,47 @@ namespace Lantern.Rules
         Lamp = 6,
         StrayHand = 7,
         HardStone = 8,
-        ColdIronOre = 9
+        ColdIronOre = 9,
+        FlatStone = 10,
+        CandleWax = 11,
+        BedSpring = 12,
+        LampOil = 13,
+        Lampcap = 14,
+        Scrap = 15,
+        SnipperIron = 16,
+        LeadPipe = 17,
+        SiltPearl = 18,
+        PaperWing = 19,
+        Button = 20,
+        Felt = 21,
+        ThreadWax = 22,
+        BellBronze = 23,
+        Workbench = 24,
+        Platform = 25,
+        Springbow = 26,
+        PocketCandle = 27,
+        WalkingKettle = 28,
+        NineSkips = 29,
+        Chest = 30,
+        Door = 31,
+        Table = 32,
+        Chair = 33,
+        Bed = 34,
+        PracticeDummy = 35,
+        Forge2 = 36,
+        BrassBar = 37,
+        Glass = 38,
+        Brick = 39,
+        Hook = 40,
+        LampPost = 41,
+        PaperLantern = 42,
+        PearlLamp = 43,
+        SnipperAxe = 44,
+        SnipperHammer = 45,
+        RopeShot = 46,
+        BellPick = 47,
+        Popper = 48,
+        DinnerBell = 49
     }
 
     /// <summary>The pages of the bag, in the order in which sorting puts them.</summary>
@@ -45,10 +85,50 @@ namespace Lantern.Rules
             new Item(ItemKind.Silt, "Silt", ItemGroup.Block, 1, Many, BlockKind.Silt),
             new Item(ItemKind.Timber, "Timber", ItemGroup.Block, 1, Many, BlockKind.Timber),
             new Item(ItemKind.BrassOre, "Brass ore", ItemGroup.Material, 2, Many, BlockKind.BrassOre),
-            new Item(ItemKind.Lamp, "Lamp", ItemGroup.Block, 1, Many),
+            new Item(ItemKind.Lamp, "Lamp", ItemGroup.Block, 1, Many, placesObject: true),
             new Item(ItemKind.StrayHand, "Stray Hand", ItemGroup.Weapon, 1, Some),
             new Item(ItemKind.HardStone, "Hard stone", ItemGroup.Block, 1, Many, BlockKind.HardStone),
-            new Item(ItemKind.ColdIronOre, "Cold iron ore", ItemGroup.Material, 3, Many, BlockKind.ColdIronOre)
+            new Item(ItemKind.ColdIronOre, "Cold iron ore", ItemGroup.Material, 3, Many, BlockKind.ColdIronOre),
+            new Item(ItemKind.FlatStone, "Flat stone", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.CandleWax, "Candle wax", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.BedSpring, "Bed spring", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.LampOil, "Lamp oil", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.Lampcap, "Lampcap", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.Scrap, "Scrap", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.SnipperIron, "Snipper iron", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.LeadPipe, "Lead pipe", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.SiltPearl, "Silt pearl", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.PaperWing, "Paper wing", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.Button, "Button", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.Felt, "Felt", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.ThreadWax, "Thread wax", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.BellBronze, "Bell bronze", ItemGroup.Material, 3, Many),
+            new Item(ItemKind.Workbench, "Workbench", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.Platform, "Platform", ItemGroup.Block, 1, Many),
+            new Item(ItemKind.Springbow, "Springbow", ItemGroup.Weapon, 1, Some),
+            new Item(ItemKind.PocketCandle, "Pocket Candle", ItemGroup.Weapon, 1, Some),
+            new Item(ItemKind.WalkingKettle, "Walking Kettle", ItemGroup.Weapon, 1, Some),
+            new Item(ItemKind.NineSkips, "Nine Skips", ItemGroup.Weapon, 1, Some),
+            new Item(ItemKind.Chest, "Chest", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.Door, "Door", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.Table, "Table", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.Chair, "Chair", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.Bed, "Bed", ItemGroup.Block, 2, Many, placesObject: true),
+            new Item(ItemKind.PracticeDummy, "Practice dummy", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.Forge2, "Forge 2", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.BrassBar, "Brass bar", ItemGroup.Material, 2, Many),
+            new Item(ItemKind.Glass, "Glass", ItemGroup.Block, 1, Many),
+            new Item(ItemKind.Brick, "Brick", ItemGroup.Block, 1, Many),
+            new Item(ItemKind.Hook, "Hook", ItemGroup.Block, 2, Many, placesObject: true),
+            new Item(ItemKind.LampPost, "Lamp post", ItemGroup.Block, 2, Many, placesObject: true),
+            new Item(ItemKind.PaperLantern, "Paper lantern", ItemGroup.Block, 2, Many, placesObject: true),
+            new Item(ItemKind.PearlLamp, "Pearl lamp", ItemGroup.Block, 2, Many, placesObject: true),
+            new Item(ItemKind.SnipperAxe, "Snipper axe", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.SnipperHammer, "Snipper hammer", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.RopeShot, "Rope shot", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.BellPick, "Bell pick", ItemGroup.Other, 3, Some),
+            new Item(ItemKind.Popper, "Popper", ItemGroup.Other, 2, Some, placesObject: true),
+            new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Many, placesObject: true)
         };
 
         public readonly ItemKind Kind;
@@ -62,7 +142,11 @@ namespace Lantern.Rules
         /// <summary>The Block it places, which gives it back when dug. None if it is not a Block.</summary>
         public readonly BlockKind Block;
 
-        private Item(ItemKind kind, string name, ItemGroup group, int stage, int largest, BlockKind block = BlockKind.None)
+        /// <summary>It is put down as a thing of its own, not as a Block: a lamp, a chest, a station.</summary>
+        public readonly bool PlacesObject;
+
+        private Item(ItemKind kind, string name, ItemGroup group, int stage, int largest, BlockKind block = BlockKind.None,
+            bool placesObject = false)
         {
             Kind = kind;
             Name = name;
@@ -70,6 +154,7 @@ namespace Lantern.Rules
             Stage = stage;
             Largest = largest;
             Block = block;
+            PlacesObject = placesObject;
         }
 
         /// <summary>Throws for None and for a kind this game does not know.</summary>
