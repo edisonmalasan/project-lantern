@@ -64,7 +64,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Why it cannot be opened, or null. Only the beginning of the file was read, so opening may still find
-        /// damage. Name, time played and size are missing then.
+        /// damage. Name, time played and size are missing if it is damaged or from a newer game.
         /// </summary>
         public readonly SaveRefusal? Refusal;
         public readonly string Name;
@@ -76,7 +76,11 @@ namespace Lantern.Rules
         /// <summary>Of a World, in Blocks. 0 for a character.</summary>
         public readonly int Width, Height;
 
-        public SaveInfo Refused(SaveRefusal why) => throw new System.NotImplementedException();
+        /// <summary>The same facts, with a reason why it cannot be opened now.</summary>
+        public SaveInfo Refused(SaveRefusal why) => new SaveInfo(this, why);
+
+        private SaveInfo(SaveInfo it, SaveRefusal why) : this(it.Id, it.Name, it.SecondsPlayed, it.SavedAt, it.Width, it.Height) =>
+            Refusal = why;
 
         public SaveInfo(Guid id, SaveRefusal refusal)
         {
@@ -136,7 +140,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// For the screen where a player chooses: every World on this disk, those of which only a copy is left too.
-        /// It reads the files, but does not unpack them.
+        /// It reads the files, but does not unpack them. What another copy of the game has open says so; to see that, its
+        /// lock is taken and given back at once.
         /// </summary>
         public IReadOnlyList<SaveInfo> ListWorlds() => List(SavedKind.World);
         public IReadOnlyList<SaveInfo> ListCharacters() => List(SavedKind.Character);
@@ -416,8 +421,21 @@ namespace Lantern.Rules
             RefuseWhileInUse();
             var list = new List<SaveInfo>();
             foreach (Guid id in Ids(kind))
-                list.Add(InfoOf(id, kind));
+            {
+                SaveInfo info = InfoOf(id, kind);
+                list.Add(info.Refusal == null && IsHeldElsewhere(NameOf(id, kind)) ? info.Refused(SaveRefusal.OpenElsewhere) : info);
+            }
             return list;
+        }
+
+        private bool IsHeldElsewhere(string name)
+        {
+            if (open.Contains(name))
+                return false;
+            if (!disk.Hold(name + Lock))
+                return true;
+            disk.LetGo(name + Lock);
+            return false;
         }
 
         private SaveInfo InfoOf(Guid id, SavedKind kind)
