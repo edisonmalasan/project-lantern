@@ -2,6 +2,10 @@ namespace Lantern.Rules
 {
     public static class SiltDiver
     {
-        public const float BurstWide = 0, DiggingHeard = 0;
+        /// <summary>How wide its burst is. How high is Mob.AttackFar.</summary>
+        public const float BurstWide = 2;
+
+        /// <summary>From how far it hears digging.</summary>
+        public const float DiggingHeard = 15;
     }
 }

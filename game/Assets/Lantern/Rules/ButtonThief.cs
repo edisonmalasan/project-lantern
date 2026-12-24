@@ -2,7 +2,10 @@ namespace Lantern.Rules
 {
     public static class ButtonThief
     {
-        public const float FleeSpeed = 0, GivesUpAfter = 0;
-        public const int MaterialTaken = 0, MobsWorthOfCoins = 0;
+        /// <summary>How fast it runs away, and after how long it drops what it took.</summary>
+        public const float FleeSpeed = 8, GivesUpAfter = 12;
+
+        /// <summary>So many of one material, or the coins of so many Mobs.</summary>
+        public const int MaterialTaken = 3, MobsWorthOfCoins = 5;
     }
 }

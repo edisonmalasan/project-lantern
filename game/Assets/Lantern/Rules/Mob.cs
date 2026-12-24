@@ -68,7 +68,10 @@ namespace Lantern.Rules
         /// <summary>How far it sees a player, and how far a taut thread; 0 if it does not care.</summary>
         public readonly float Sight, ThreadSight;
         public readonly int Coins;
-        /// <summary>What it drops: always its material, sometimes its second thing, and rarely its special thing.</summary>
+        /// <summary>
+        /// What it drops: always its material, sometimes its second thing, and rarely its special thing. A second thing
+        /// of None is none: the Button Thief's is what it stole.
+        /// </summary>
         public readonly ItemKind Material, Second, Special;
 
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
@@ -115,7 +118,20 @@ namespace Lantern.Rules
             new Mob(MobKind.Downpipe, "Downpipe", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1,
                 speed: 5, warning: 0.7f, rest: 1.8f, restAfterWall: 1.8f, attackFar: 12, attackSpeed: 6, shotWidth: 1,
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.LeadPipe, second: ItemKind.LeadPipe,
-                special: ItemKind.SpareFuse)
+                special: ItemKind.SpareFuse, moves: MobMoves.Pipes),
+            new Mob(MobKind.SiltDiver, "Silt Diver", stage: 2, health: 40, hits: 3, hit: 26, width: 1.2f, height: 1,
+                speed: 5, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f, attackFar: 4, attackSpeed: 0, shotWidth: 0,
+                sight: 8, threadSight: 0, coins: 6, material: ItemKind.SiltPearl, second: ItemKind.SiltPearl,
+                special: ItemKind.LamplighterCage, moves: MobMoves.Digs, heavyHit: 52),
+            new Mob(MobKind.MothLamp, "Moth Lamp", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1.9f,
+                speed: 1.5f, warning: 0.6f, rest: 2, restAfterWall: 2, attackFar: 9, attackSpeed: 6, shotWidth: 0.4f,
+                sight: 12, threadSight: 0, coins: 6, material: ItemKind.PaperWing, second: ItemKind.LampOil,
+                special: ItemKind.PorchLight, moves: MobMoves.Floats),
+            // It rests only after giving up: see ButtonThief.
+            new Mob(MobKind.ButtonThief, "Button Thief", stage: 2, health: 40, hits: 3, hit: 26, width: 1,
+                height: 1.5f, speed: 3, warning: 0.8f, rest: 0, restAfterWall: 0, attackFar: 1.5f, attackSpeed: 0,
+                shotWidth: 0, sight: 10, threadSight: 0, coins: 6, material: ItemKind.Button, second: ItemKind.None,
+                special: ItemKind.ButtonMice)
         };
 
         public static Mob Of(MobKind kind) => kind > MobKind.None && (int)kind <= All.Length
