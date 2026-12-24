@@ -42,7 +42,8 @@ namespace Lantern.Rules
         {
             if (boss < 0 || boss > ushort.MaxValue || players < 1 || players > byte.MaxValue)
                 throw new ArgumentOutOfRangeException(nameof(boss), "There is no such boss, or it is for nobody.");
-            if (place.X < 0 || place.Y < 0 || place.Width < 1 || place.Height < 1 || place.Right > ushort.MaxValue || place.Top > ushort.MaxValue)
+            if (place.X < 0 || place.Y < 0 || place.Width < 1 || place.Height < 1 || place.Right > ushort.MaxValue || place.Top > ushort.MaxValue
+                || place.Width > ushort.MaxValue || place.Height > ushort.MaxValue)
                 throw new ArgumentOutOfRangeException(nameof(place), place, "That is in no World.");
             if (phase > BossPhase.Beaten || !double.IsFinite(since))
                 throw new ArgumentOutOfRangeException(nameof(phase), phase, "There is no such phase or no such time.");

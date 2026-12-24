@@ -272,6 +272,36 @@ old = '''
 new = ''
 
 [[break]]
+name = "a rescue waits like any other pull"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = ' && !IsSnared(player)'
+new = ''
+
+[[break]]
+name = "everybody can be held again when one is snared"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'bosses.Values.Any(there => there.Snare?.Player == player)'
+new = 'bosses.Values.Any(there => there.Snare != null)'
+
+[[break]]
+name = "a loss to no boss is said"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '!bosses.ContainsKey(boss)'
+new = 'false'
+
+[[break]]
+name = "a place too wide"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'place.Width > ushort.MaxValue || '
+new = ''
+
+[[break]]
+name = "a place too tall"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = ' || place.Height > ushort.MaxValue'
+new = ''
+
+[[break]]
 name = "a tap frees nobody"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = '''

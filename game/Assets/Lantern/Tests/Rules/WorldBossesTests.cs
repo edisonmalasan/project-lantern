@@ -343,6 +343,8 @@ namespace Lantern.Tests.Rules
             bram.Guest.Pull(ThreadEnd.OnPlayer(2), bram.Body);
             wick.Guest.Hold(ThreadEnd.OnPlayer(1), wick.Body);
             Play(0.3);
+            bram.Guest.Hold(ThreadEnd.OnPlayer(2), bram.Body);
+            Assert.IsTrue(host.ThreadOf(3).IsNothing, "who is not snared stays free for a while after a pull");
             reed.Guest.ShakeOff(reed.Body);
             Play(1.5);
             Assert.IsEmpty(over);
@@ -358,6 +360,32 @@ namespace Lantern.Tests.Rules
             wick.Guest.Pull(ThreadEnd.OnPlayer(1), wick.Body);
             Play(0.3);
             Assert.IsEmpty(over, "nobody is snared any longer");
+        }
+
+        [Test]
+        public void NothingKeepsAFriendFromTheRescue([Values(false, true)] bool isOfTheHost)
+        {
+            Pc wick = Joined(2, 163.5f), reed = isOfTheHost ? JoinedHere(1, 160.5f, With()) : Joined(1);
+            HushFights();
+            var order = new List<string>();
+            reed.Guest.Pulled += (end, by) => order.Add("pulled, snared " + reed.Guest.Snares.Count);
+            wick.Guest.Pull(ThreadEnd.OnPlayer(1), wick.Body);
+            Play(0.3);
+            wick.Guest.Hold(ThreadEnd.OnPlayer(1), wick.Body);
+            Play(0.2);
+            Assert.IsTrue(host.ThreadOf(2).IsNothing, "so soon nobody takes hold of them again");
+            host.Snare(Hush.Number, 1);
+            reed.Guest.ShakeOff(reed.Body);
+            Play(0.1);
+            // As a tap is: they take hold, and let go at once.
+            wick.Guest.Hold(ThreadEnd.OnPlayer(1), wick.Body);
+            Play(0.16);
+            Assert.AreEqual(ThreadEnd.OnPlayer(1), host.ThreadOf(2));
+            Assert.IsNotNull(host.SnareOf(Hush.Number), "holding alone does not free them");
+            wick.Guest.Pull(ThreadEnd.OnPlayer(1), wick.Body);
+            Play(0.3);
+            Assert.IsNull(host.SnareOf(Hush.Number));
+            CollectionAssert.AreEqual(new[] { "pulled, snared 0", "pulled, snared 0" }, order);
         }
 
         [Test]
@@ -413,6 +441,8 @@ namespace Lantern.Tests.Rules
             var heard = new List<(int, int, BossLoss)>();
             foreach (Pc pc in pcs)
                 pc.Guest.BossLost += (boss, loss) => heard.Add((pc.Player, boss, loss));
+            Assert.Throws<InvalidOperationException>(() => host.BossLost(Hush.Number, default));
+            HushFights();
             var close = new BossLoss(3, 0.0625f, 1, 4, 2, 1);
             host.BossLost(Hush.Number, close);
             Play(0.3);
@@ -605,6 +635,8 @@ namespace Lantern.Tests.Rules
             Refused(() => new BossState(1, new Area(5, 5, 0, 5), BossPhase.Waiting, 0, 1, 1, 1));
             Refused(() => new BossState(1, new Area(5, 5, 5, 0), BossPhase.Waiting, 0, 1, 1, 1));
             Refused(() => new BossState(1, new Area(5, 65535, 5, 2), BossPhase.Waiting, 0, 1, 1, 1));
+            Refused(() => new BossState(1, new Area(0, 0, 65536, 1), BossPhase.Waiting, 0, 1, 1, 1));
+            Refused(() => new BossState(1, new Area(0, 0, 1, 65536), BossPhase.Waiting, 0, 1, 1, 1));
             Refused(() => new BossAttack(1, -1, 1, 0, 0, new float[0]));
             Refused(() => new BossAttack(1, 256, 1, 0, 0, new float[0]));
             Refused(() => new BossLoss(1, 0.5f, 256, 0, 0, 0));

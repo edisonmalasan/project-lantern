@@ -123,11 +123,16 @@ namespace Lantern.Rules
         }
 
         /// <summary>For the line after a lost fight. Once.</summary>
-        public void BossLost(int boss, BossLoss loss) => TellEverybody(Messages.Write(MessageKind.BossLost, writer =>
+        public void BossLost(int boss, BossLoss loss)
         {
-            writer.Write((ushort)boss);
-            Messages.Write(writer, loss);
-        }));
+            if (!bosses.ContainsKey(boss))
+                throw new InvalidOperationException("There is no such boss.");
+            TellEverybody(Messages.Write(MessageKind.BossLost, writer =>
+            {
+                writer.Write((ushort)boss);
+                Messages.Write(writer, loss);
+            }));
+        }
 
         private BossThere Fighting(int boss) =>
             bosses.TryGetValue(boss, out BossThere there) && there.Now.Phase == BossPhase.Fighting
@@ -145,6 +150,8 @@ namespace Lantern.Rules
                 writer.Write(attack.Number);
             }));
         }
+
+        private bool IsSnared(int player) => bosses.Values.Any(there => there.Snare?.Player == player);
 
         private void EndSnaresOn(int player, SnareEnd how, int? by = null)
         {
