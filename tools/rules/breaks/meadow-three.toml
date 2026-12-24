@@ -1,0 +1,487 @@
+# The Hill Ram, the Crowcoat and the Chimney Mole (#70). How: the top of tools/break_rules.py.
+
+# ---- The Hill Ram
+
+[[break]]
+name = "the oak needs room to walk"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'public int Rows => (int)Math.Ceiling(Height + Above);'
+new = 'public int Rows => (int)Math.Ceiling(Height);'
+
+[[break]]
+name = "the oak needs room in a rush"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'private int Rows => (int)Math.Ceiling(height + above);'
+new = 'private int Rows => (int)Math.Ceiling(height);'
+
+[[break]]
+name = "a ram rests longer after something solid"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'end == RushEnd.Far ? Rest : RestAfterWall'
+new = 'Rest'
+
+[[break]]
+name = "a ditch counts as a wall does"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'end == RushEnd.Far ? Rest : RestAfterWall'
+new = 'end == RushEnd.Wall ? RestAfterWall : Rest'
+
+[[break]]
+name = "the back is weak"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'fromBehind ? (int)'
+new = 'false ? (int)'
+
+[[break]]
+name = "only the back is weak"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'fromBehind ? (int)'
+new = 'true ? (int)'
+
+[[break]]
+name = "half a point more counts"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = '(int)Math.Round(damage * WeakBack, MidpointRounding.AwayFromZero)'
+new = '(int)(damage * WeakBack)'
+
+[[break]]
+name = "a ram stamps before it is cross"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = '''
+            else if (!inTheDark && stamps > 0)
+                Stamp(seconds, sees);'''
+new = '''
+            else if (!inTheDark && stamps > 0 && sees)
+                Rouse();'''
+
+[[break]]
+name = "who has gone is left alone"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = '''
+                if (sees)
+                    Rouse();'''
+new = '''
+                Rouse();'''
+
+[[break]]
+name = "the next one has the whole stamp"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = 'stamped = 0;'
+new = ';'
+
+[[break]]
+name = "a hit ends the stamping"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = '''
+            IsStamping = false;
+            noWay = 0;'''
+new = '''
+            noWay = 0;'''
+
+[[break]]
+name = "acorns fall twice and no more"
+file = "game/Assets/Lantern/Rules/OwnOak.cs"
+old = 'if (shaken == Times)'
+new = 'if (shaken == Times + 1)'
+
+[[break]]
+name = "from two to four acorns"
+file = "game/Assets/Lantern/Rules/OwnOak.cs"
+old = 'rolls.HowMany(LeastAcorns, MostAcorns, 0)'
+new = 'LeastAcorns'
+
+[[break]]
+name = "each ram has its own oak"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            if (!oaks.TryGetValue(mob, out OwnOak oak))
+                oaks.Add(mob, oak = new OwnOak());'''
+new = '''
+            if (!oaks.TryGetValue(0, out OwnOak oak))
+                oaks.Add(0, oak = new OwnOak());'''
+
+[[break]]
+name = "only a ram has an oak"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'if (ram.Kind != MobKind.HillRam)'
+new = 'if (ram.Kind == MobKind.None)'
+
+[[break]]
+name = "acorns lie at its feet"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'new Stack(ItemKind.Acorn, acorns), InTheWorld(ram.X, ram.Y - Mob.Of(ram.Kind).Height / 2 + Body.Touch)'
+new = 'new Stack(ItemKind.Acorn, acorns), InTheWorld(ram.X, ram.Y + 2)'
+
+[[break]]
+name = "a rush meets another ram"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '''
+                if (other.Overlaps(Math.Min(from, to) - width / 2, on, Math.Max(from, to) + width / 2, on + height))
+                    return true;'''
+new = '''
+                if (other.Width < 0)
+                    return true;'''
+
+[[break]]
+name = "a stunned one rests"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'since = ends = warning;'
+new = 'since = ends = 0;'
+
+[[break]]
+name = "a stunned one rests as long as said"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'resting = seconds;'
+new = 'resting = rest;'
+
+# ---- The Crowcoat
+
+[[break]]
+name = "by day it is a coat"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = '''
+                Hangs = true;
+                attack.Stop();'''
+new = '''
+                attack.Stop();'''
+
+[[break]]
+name = "the arm goes down at dawn"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = '''
+                Hangs = true;
+                attack.Stop();'''
+new = '''
+                Hangs = true;'''
+
+[[break]]
+name = "one that walked leaves at dawn"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'LeavesWhenUnseen |= !Hangs;'
+new = ';'
+
+[[break]]
+name = "a coat that never moved stays"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'LeavesWhenUnseen |= !Hangs;'
+new = 'LeavesWhenUnseen = true;'
+
+[[break]]
+name = "it climbs down only when somebody is near"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'else if (Hangs && isNear && !isLit)'
+new = 'else if (Hangs && !isLit)'
+
+[[break]]
+name = "it does not climb down in the Light"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'else if (Hangs && isNear && !isLit)'
+new = 'else if (Hangs && isNear)'
+
+[[break]]
+name = "lit it stands stiff"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'IsStiff = !Hangs && isLit;'
+new = 'IsStiff = false;'
+
+[[break]]
+name = "lit in its warning the attack is off"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'if (IsStiff && attack.Phase == AttackPhase.Warning)'
+new = 'if (IsStiff && attack.Phase == AttackPhase.Ready)'
+
+[[break]]
+name = "after its swing it rests on"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'if (IsStiff && attack.Phase == AttackPhase.Warning)'
+new = 'if (IsStiff)'
+
+[[break]]
+name = "a third stands"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = '&& (goes || attack.Phase'
+new = '&& (true || attack.Phase'
+
+[[break]]
+name = "a third ends its warning first"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = '(goes || attack.Phase == AttackPhase.Warning || attack.Phase == AttackPhase.Danger)'
+new = '(goes || attack.Phase == AttackPhase.Danger)'
+
+[[break]]
+name = "a third ends its swing first"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = '(goes || attack.Phase == AttackPhase.Warning || attack.Phase == AttackPhase.Danger)'
+new = '(goes || attack.Phase == AttackPhase.Warning)'
+
+[[break]]
+name = "only the nearest two go"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'return nearer < Mob.Of(MobKind.Crowcoat).MostNearOne;'
+new = 'return nearer <= Mob.Of(MobKind.Crowcoat).MostNearOne;'
+
+[[break]]
+name = "of two as far the lower number goes"
+file = "game/Assets/Lantern/Rules/CoatMind.cs"
+old = 'Away(other.Value) == mine && other.Key < id'
+new = 'Away(other.Value) == mine && other.Key > id'
+
+[[break]]
+name = "the swing goes to their side"
+file = "game/Assets/Lantern/Rules/Swing.cs"
+old = 'IsToRight = player.X >= mob.X;'
+new = 'IsToRight = true;'
+
+[[break]]
+name = "the swing reaches from its front"
+file = "game/Assets/Lantern/Rules/Swing.cs"
+old = 'left = IsToRight ? mob.X + mob.Width / 2 : mob.X - mob.Width / 2 - shape.Far;'
+new = 'left = IsToRight ? mob.X : mob.X - shape.Far;'
+
+[[break]]
+name = "the swing is as high as itself"
+file = "game/Assets/Lantern/Rules/Swing.cs"
+old = 'above = mob.Y + mob.Height / 2;'
+new = 'above = mob.Y + mob.Height;'
+
+[[break]]
+name = "a swing hurts each once"
+file = "game/Assets/Lantern/Rules/Swing.cs"
+old = '&& Covers(body) && hurt.Add(player);'
+new = '&& Covers(body);'
+
+[[break]]
+name = "a swing that is over hurts nobody"
+file = "game/Assets/Lantern/Rules/Swing.cs"
+old = '!IsOver && Covers(body)'
+new = 'Covers(body)'
+
+[[break]]
+name = "no third appears near a player"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'others.Count(other => IsNear(player.Body, other)) >= mob.MostNearOne'
+new = 'others.Count(other => IsNear(player.Body, other)) > mob.MostNearOne'
+
+[[break]]
+name = "only those near a player count"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'others.Count(other => IsNear(player.Body, other))'
+new = 'others.Length'
+
+[[break]]
+name = "the others must be named"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = '''
+            if (alike == null)
+                throw new ArgumentNullException(nameof(alike), $"No more than {mob.MostNearOne} of this one come near a player.");
+            Body[] others = alike.ToArray();'''
+new = '''
+            Body[] others = (alike ?? Enumerable.Empty<Body>()).ToArray();'''
+
+[[break]]
+name = "a coat on its pole is not held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'it.Act != MobAct.Hidden && it.Act != MobAct.Thing'
+new = 'it.Act != MobAct.Hidden'
+
+[[break]]
+name = "a Guest is told of a thing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.Thing)'
+new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
+
+# ---- The Chimney Mole
+
+[[break]]
+name = "the Mole digs in nothing built"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'IsLoose(block) && !(digger.ShunsBuilt && block.IsPlaced)'
+new = 'IsLoose(block)'
+
+[[break]]
+name = "the Silt Diver digs in what is built"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'IsLoose(block) && !(digger.ShunsBuilt && block.IsPlaced)'
+new = 'IsLoose(block) && !block.IsPlaced'
+
+[[break]]
+name = "it comes up through no built floor"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '!block.IsSolid && !(digger.ShunsBuilt && block.IsPlaced)'
+new = '!block.IsSolid'
+
+[[break]]
+name = "its burst stops at what is built"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = '!block.IsSolid && !(shape.SparesBuilt && block.IsPlaced)'
+new = '!block.IsSolid'
+
+[[break]]
+name = "it sees six"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'sight: 6, threadSight: 0, coins: 4, material: ItemKind.Velvet'
+new = 'sight: 8, threadSight: 0, coins: 4, material: ItemKind.Velvet'
+
+[[break]]
+name = "no chimney with two Blocks above"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'int least = digger.ChimneyUnder;'
+new = 'int least = digger.ChimneyUnder + 1;'
+
+[[break]]
+name = "the chimney stands where less lies above"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '''
+                    least = on;
+                    tip = spot;'''
+new = '''
+                    tip = spot;'''
+
+[[break]]
+name = "no chimney through stone"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'if (on < least && IsOpen(digger, world[spot]))'
+new = 'if (on < least)'
+
+[[break]]
+name = "no chimney out of the ground"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'if (digger.ChimneyUnder == 0 || !IsIn(world, digger, at))'
+new = 'if (digger.ChimneyUnder == 0)'
+
+[[break]]
+name = "held it cannot dive"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '(!held || Chimney(world, digger, to) != null)'
+new = 'true'
+
+[[break]]
+name = "held it still follows what it hears"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'dug.X + 0.5f, dug.Y + 0.5f, held);'
+new = 'dug.X + 0.5f, dug.Y + 0.5f, !held);'
+
+[[break]]
+name = "it comes up where both halves are free"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'isFree = false;'
+new = ';'
+
+[[break]]
+name = "a tap drags it out once"
+file = "game/Assets/Lantern/Rules/DragOut.cs"
+old = 'if (wasDragged)'
+new = 'if (lies > 0 && !wasDragged)'
+
+[[break]]
+name = "its next burst lets it be dragged again"
+file = "game/Assets/Lantern/Rules/DragOut.cs"
+old = '''
+            wasDragged = false;
+            hasBurst = true;'''
+new = '''
+            hasBurst = true;'''
+
+[[break]]
+name = "it lies three seconds"
+file = "game/Assets/Lantern/Rules/DragOut.cs"
+old = 'LiesFor = 3;'
+new = 'LiesFor = 2;'
+
+[[break]]
+name = "held up only after a burst"
+file = "game/Assets/Lantern/Rules/DragOut.cs"
+old = 'if (!hasBurst || !isHeld)'
+new = 'if (!isHeld)'
+
+[[break]]
+name = "held up only while held"
+file = "game/Assets/Lantern/Rules/DragOut.cs"
+old = 'if (!hasBurst || !isHeld)'
+new = 'if (!hasBurst)'
+
+[[break]]
+name = "held up three seconds and no longer"
+file = "game/Assets/Lantern/Rules/DragOut.cs"
+old = 'return kept < keptUpFor;'
+new = 'return true;'
+
+[[break]]
+name = "a new burst, a new three seconds"
+file = "game/Assets/Lantern/Rules/DragOut.cs"
+old = 'kept = 0;'
+new = ';'
+
+[[break]]
+name = "in the Light it sits longer"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'resting += longer;'
+new = ';'
+
+[[break]]
+name = "longer once"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'if (dazzled || Phase'
+new = 'if (Phase'
+
+[[break]]
+name = "each attack can be dazzled anew"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'dazzled = false;'
+new = ';'
+
+[[break]]
+name = "not dazzled before it strikes"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'Phase != AttackPhase.Danger && Phase != AttackPhase.Rest)'
+new = 'false)'
+
+[[break]]
+name = "its warning ends the thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '&& (it.Act != MobAct.Warns || Mob.Of(it.Kind).ChimneyUnder == 0);'
+new = ';'
+
+[[break]]
+name = "another's warning ends no thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '&& (it.Act != MobAct.Warns || Mob.Of(it.Kind).ChimneyUnder == 0);'
+new = '&& it.Act != MobAct.Warns;'
+
+[[break]]
+name = "it comes into ground it can dig in"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobMoves.Digs => SiltDiver.IsIn(world, mob, at),'
+new = 'MobMoves.Digs => SiltDiver.IsIn(world, at),'
+
+[[break]]
+name = "none before the first Dim"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'worldTime < Mob.ComesFrom(drawn) ? MobKind.None : drawn'
+new = 'drawn'
+
+[[break]]
+name = "at 900 it comes"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'worldTime < Mob.ComesFrom(drawn)'
+new = 'worldTime <= Mob.ComesFrom(drawn)'
+
+# ---- The lists and the items
+
+[[break]]
+name = "the Ram comes by day"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = ', (MobKind.HillRam, 35)'
+new = ''
+
+[[break]]
+name = "the Turnip Grin is Chiming"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'ItemKind.TurnipGrin => Rarity.Chiming,'
+new = 'ItemKind.TurnipGrin => Rarity.Ticking,'
+
+[[break]]
+name = "the Fingernails are Ticking"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = ' or ItemKind.DirtyFingernails => Rarity.Ticking,'
+new = ' => Rarity.Ticking,'

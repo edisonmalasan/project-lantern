@@ -213,6 +213,16 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - Lucky Gulp: one `LuckyRun` for each. When `Hopped` says yes, call `WorldHost.DropCoin`; give `CoinsLeft` to `MobBeaten` as its trail. Call `TouchCoins` for every player who stands, never for a Ghost.
 - What a Mob drops comes from `MobDrops.Roll`, not from `LinesOf` alone.
 
+### The Hill Ram, the Crowcoat and the Chimney Mole
+
+`docs/sandbox/meadow-mobs.md`. The Host's, all in `Lantern/Rules`; the game does not use them yet.
+
+- Each new rule of theirs is data in its line of `Mob`. `MobLists.Draw` wants `WorldClock.Time`: no Mole before the first Dim.
+- Hill Ram: `new Temper(inTheDark, mob.StampsFor)`, and say `MobAct.Stamps` while `IsStamping`. Run it with `new Rush(mob, body, right)`, so that its oak needs room, then `MobAttack.Over(mob.RestAfter(end))`; after a wall `WorldHost.ShakeOak`. `Rush.Meets` another ram: `MobAttack.Stun` both. A hit from behind goes through `Mob.DamageFrom`.
+- Crowcoat: a `CoatMind` for each, `Passes` in every step with `ButtonThief.IsLit` and `CoatMind.GoesFor`. Say `MobAct.Thing` while it `Hangs` (nothing may hit it) and `Frozen` while `IsStiff`, and let it act only when `MayAct`. Make its `Swing` when the warning begins. Give `MobSpawning.MayAppear` the other coats as `alike`.
+- Chimney Mole: call `SiltDiver` with its line as digger, and `held: true` while a thread is on it. `SiltDiver.Chimney` draws its pipe on every PC. Its burst is `new Burst(world, at, (BurstShape)mob.Attack)`; lit on top, `MobAttack.Dazzle(mob.Dazzled)`.
+- A `DragOut` for each Mob that digs: `Tapped` at a tap (then `ComesUpAt`), `Burst` at each burst, `KeptUp` when its rest is over.
+
 ### Which land a place is
 
 `docs/sandbox/lands.md`, "Which land a place is" and "Which Mobs come there". All in `Lantern/Rules`; the game does not use it yet.

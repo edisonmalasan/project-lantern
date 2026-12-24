@@ -89,7 +89,6 @@ namespace Lantern.Rules
             if (acorns == 0)
                 return;
             loose.Add(new Stack(ItemKind.Acorn, acorns), InTheWorld(ram.X, ram.Y - Mob.Of(ram.Kind).Height / 2 + Body.Touch));
-            TellLoose();
         }
 
         /// <summary>This Button Thief grabs at this player. True if it got something: say so to its ThiefMind.</summary>
