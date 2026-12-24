@@ -209,8 +209,10 @@ new = 'public void Hit() { }'
 [[break]]
 name = "in the dark it is cross from the start"
 file = "game/Assets/Lantern/Rules/Temper.cs"
-old = 'public Temper(bool inTheDark, double stamps = 0) => IsCross = inTheDark;'
-new = 'public Temper(bool inTheDark, double stamps = 0) { }'
+old = '''
+IsCross = inTheDark;
+            this.stamps = stamps;'''
+new = 'this.stamps = stamps;'
 
 [[break]]
 name = "a way to somebody starts the count again"

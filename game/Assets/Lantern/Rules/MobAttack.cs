@@ -20,7 +20,7 @@ namespace Lantern.Rules
         // When the danger of this attack ends, and how long the rest after it is.
         private double ends, resting;
         private double since;
-        private bool begun;
+        private bool begun, dazzled;
 
         public MobAttack(double warning, double danger, double rest)
         {
@@ -45,6 +45,7 @@ namespace Lantern.Rules
             if (begun)
                 return false;
             begun = true;
+            dazzled = false;
             since = 0;
             ends = warning + danger;
             resting = rest;
@@ -77,9 +78,25 @@ namespace Lantern.Rules
                 begun = false;
         }
 
-        public void Stun(double seconds) { }
+        /// <summary>Whatever it was doing, it now rests so long, as when the horns of two rams meet.</summary>
+        public void Stun(double seconds)
+        {
+            begun = true;
+            since = ends = warning;
+            resting = seconds;
+        }
 
-        public void Dazzle(double longer) { }
+        /// <summary>
+        /// Somebody's Light is on it while it strikes or rests: it rests so much longer, once for each attack. Call it
+        /// in every step in which it is lit.
+        /// </summary>
+        public void Dazzle(double longer)
+        {
+            if (dazzled || Phase != AttackPhase.Danger && Phase != AttackPhase.Rest)
+                return;
+            dazzled = true;
+            resting += longer;
+        }
 
         /// <summary>Ready again, whatever it was doing.</summary>
         public void Stop() => begun = false;

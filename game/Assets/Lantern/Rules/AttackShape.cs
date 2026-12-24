@@ -34,9 +34,14 @@ namespace Lantern.Rules
     public sealed class BurstShape : AttackShape
     {
         public readonly int Wide;
+        /// <summary>It comes up through nothing that somebody built, and neither does its burst go there.</summary>
+        public readonly bool SparesBuilt;
 
-        public BurstShape(int wide, float high, float lasts, bool sparesBuilt = false) : base(high, 0, Above0(lasts, nameof(lasts))) =>
+        public BurstShape(int wide, float high, float lasts, bool sparesBuilt = false) : base(high, 0, Above0(lasts, nameof(lasts)))
+        {
             Wide = (int)Above0(wide, nameof(wide));
+            SparesBuilt = sparesBuilt;
+        }
     }
 
     /// <summary>Shots fanned out, flying straight: MothFan.</summary>
@@ -64,7 +69,7 @@ namespace Lantern.Rules
     /// <summary>A swing to one side: Swing.</summary>
     public sealed class SwingShape : AttackShape
     {
-        public SwingShape(float far, float lasts) : base(far, 0, lasts) { }
+        public SwingShape(float far, float lasts) : base(far, 0, Above0(lasts, nameof(lasts))) { }
     }
 
     /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>

@@ -225,7 +225,7 @@ namespace Lantern.Tests.Rules
             var two = new[] { Player(100, 2), Player(140, 2) };
 
             Assert.IsFalse(MayAppear(120, two, 75, 80), "The one on the left has two.");
-            Assert.IsTrue(MayAppear(120, two, 75, 175), "Each has one.");
+            Assert.IsTrue(MayAppear(120, two, 75, 165), "Each has one.");
         }
 
         [Test]

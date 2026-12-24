@@ -24,6 +24,8 @@ namespace Lantern.Rules
     {
         private readonly RushShape shape;
         private readonly float width, height;
+        // Over its body, as the oak of a Hill Ram: it needs room and hurts nobody.
+        private readonly float above;
         // Right is 1, left -1.
         private readonly int way;
         private readonly HashSet<int> hurt = new HashSet<int>();
@@ -44,9 +46,19 @@ namespace Lantern.Rules
             row = (int)Math.Ceiling(from.Y - from.Height / 2 - Body.Touch);
         }
 
-        public Rush(Mob mob, Body from, bool right) : this((RushShape)mob.Attack, from, right) { }
+        /// <summary>The rush of this Mob, which needs room for what it carries too.</summary>
+        public Rush(Mob mob, Body from, bool right) : this((RushShape)mob.Attack, from, right) => above = mob.Above;
 
-        public bool Meets(Body other) => false;
+        /// <summary>
+        /// Whether this body was in the way of the last Passes: another ram, whose horns then meet its own. Stun both.
+        /// </summary>
+        public bool Meets(Body other)
+        {
+            foreach ((float from, float to, int on) in swept)
+                if (other.Overlaps(Math.Min(from, to) - width / 2, on, Math.Max(from, to) + width / 2, on + height))
+                    return true;
+            return false;
+        }
 
         public Body Body => new Body(x, row + height / 2, width, height);
 
@@ -54,7 +66,7 @@ namespace Lantern.Rules
 
         public bool IsOver => End != RushEnd.None;
 
-        private int Rows => (int)Math.Ceiling(height);
+        private int Rows => (int)Math.Ceiling(height + above);
 
         public RushEnd Passes(World world, double seconds)
         {
@@ -97,13 +109,7 @@ namespace Lantern.Rules
         /// True once for each player: this body was in the way of the last Passes. Ask after each. A rush that does not
         /// move hurts nobody.
         /// </summary>
-        public bool TryHit(int player, Body body)
-        {
-            foreach ((float from, float to, int on) in swept)
-                if (body.Overlaps(Math.Min(from, to) - width / 2, on, Math.Max(from, to) + width / 2, on + height))
-                    return hurt.Add(player);
-            return false;
-        }
+        public bool TryHit(int player, Body body) => Meets(body) && hurt.Add(player);
 
         private void RunTo(float to)
         {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -88,14 +89,29 @@ namespace Lantern.Rules
         /// </summary>
         public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
             IEnumerable<Body> mobs, IEnumerable<Spot> lamps, IEnumerable<Body> alike = null) =>
-            mob.Moves switch
+            HasRoomForItsKind(mob, mob.BodyAt(at), players, alike)
+            && mob.Moves switch
             {
                 MobMoves.Walks or MobMoves.Hops => MobWalking.CanStand(world, mob, at),
-                MobMoves.Digs => SiltDiver.IsIn(world, at),
+                MobMoves.Digs => SiltDiver.IsIn(world, mob, at),
                 MobMoves.Floats => MobFloating.HasRoom(world, mob, at),
                 _ => false
             }
             && MayComeAt(world, mob.BodyAt(at), players, mobs, lamps);
+
+        // A Mob with such a rule (Mob.MostNearOne): alike are the bodies of the others of its kind that are about.
+        private static bool HasRoomForItsKind(Mob mob, Body body, IReadOnlyList<PlayerThere> players, IEnumerable<Body> alike)
+        {
+            if (mob.MostNearOne == 0)
+                return true;
+            if (alike == null)
+                throw new ArgumentNullException(nameof(alike), $"No more than {mob.MostNearOne} of this one come near a player.");
+            Body[] others = alike.ToArray();
+            foreach (PlayerThere player in players)
+                if (IsNear(player.Body, body) && others.Count(other => IsNear(player.Body, other)) >= mob.MostNearOne)
+                    return false;
+            return true;
+        }
 
         /// <summary>Whether a Downpipe may come into the pipes by this mouth: as MayComeAt says, and the mouth is not shut.</summary>
         public static bool MayAppear(World world, PipeMouth mouth, IReadOnlyList<PlayerThere> players,

@@ -234,8 +234,8 @@ new = ''
 [[break]]
 name = "a Mob in the ground is held"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'MobsThere.Has(mob) && MobsThere[mob].Act != MobAct.Hidden'
-new = 'MobsThere.Has(mob)'
+old = 'it.Act != MobAct.Hidden && it.Act != MobAct.Thing'
+new = 'it.Act != MobAct.Thing'
 
 [[break]]
 name = "a pull is never too fast"
@@ -385,11 +385,11 @@ new = 'true'
 name = "a thread stays on a Mob that is gone"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
 old = '''
-            mobPulledAt.Remove(mob);
+            oaks.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
 '''
 new = '''
-            mobPulledAt.Remove(mob);
+            oaks.Remove(mob);
 '''
 
 [[break]]

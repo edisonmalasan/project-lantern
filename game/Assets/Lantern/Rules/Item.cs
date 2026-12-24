@@ -207,7 +207,8 @@ namespace Lantern.Rules
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
                 or ItemKind.PorchLight or ItemKind.ButtonMice or ItemKind.LamplighterCage
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
-                or ItemKind.BouncingBoots => Rarity.Ticking,
+                or ItemKind.BouncingBoots or ItemKind.HardHead or ItemKind.DirtyFingernails => Rarity.Ticking,
+            ItemKind.TurnipGrin => Rarity.Chiming,
             _ => Rarity.Quiet
         };
 

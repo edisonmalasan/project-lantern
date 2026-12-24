@@ -93,10 +93,10 @@ namespace Lantern.Tests.Rules
         {
             World world = Field();
             // Its eye is over its bed, at (2.5, 3.5) or (3.5, 3.5).
-            Assert.IsTrue(SiltDiver.Sees(world, Mole, new Spot(2, 1), On(9, 3), inTheDark: false));
-            Assert.IsFalse(SiltDiver.Sees(world, Mole, new Spot(2, 1), On(11, 3), inTheDark: false));
-            Assert.IsTrue(SiltDiver.Sees(world, Diver, new Spot(2, 1), On(11, 3), inTheDark: false), "That one sees 8.");
-            Assert.AreEqual(new Spot(3, 1), SiltDiver.Swim(world, Mole, new Spot(2, 1), new DigHearing(), new[] { On(9, 3) }, inTheDark: false));
+            Assert.IsTrue(SiltDiver.Sees(world, Mole, new Spot(2, 1), On(8, 3), inTheDark: false));
+            Assert.IsFalse(SiltDiver.Sees(world, Mole, new Spot(2, 1), On(10, 3), inTheDark: false));
+            Assert.IsTrue(SiltDiver.Sees(world, Diver, new Spot(2, 1), On(10, 3), inTheDark: false), "That one sees 8.");
+            Assert.AreEqual(new Spot(3, 1), SiltDiver.Swim(world, Mole, new Spot(2, 1), new DigHearing(), new[] { On(8, 3) }, inTheDark: false));
         }
 
         // ---- Its chimney

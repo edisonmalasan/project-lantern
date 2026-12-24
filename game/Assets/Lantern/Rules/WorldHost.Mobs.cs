@@ -17,6 +17,9 @@ namespace Lantern.Rules
         // So often do they hear where the Mobs are, in seconds. What a Mob does is said at once.
         private const double MobsEvery = 0.1;
 
+        // For each Hill Ram that has run into something.
+        private readonly Dictionary<int, OwnOak> oaks = new Dictionary<int, OwnOak>();
+
         /// <summary>All Mobs. Keep it true, and take one out with MobBeaten or MobTakenAway.</summary>
         public MobsThere MobsThere { get; }
 
@@ -69,6 +72,24 @@ namespace Lantern.Rules
         {
             GiveBack(mob);
             Remove(mob, MobEnd.TakenAway);
+        }
+
+        /// <summary>
+        /// This Hill Ram has run into something solid. The acorns of its oak lie at its feet for whoever comes, the first
+        /// two times.
+        /// </summary>
+        public void ShakeOak(int mob, Rolls rolls)
+        {
+            MobState ram = MobsThere[mob];
+            if (ram.Kind != MobKind.HillRam)
+                throw new ArgumentException("It has no oak.", nameof(mob));
+            if (!oaks.TryGetValue(mob, out OwnOak oak))
+                oaks.Add(mob, oak = new OwnOak());
+            int acorns = oak.Shake(rolls);
+            if (acorns == 0)
+                return;
+            loose.Add(new Stack(ItemKind.Acorn, acorns), InTheWorld(ram.X, ram.Y - Mob.Of(ram.Kind).Height / 2 + Body.Touch));
+            TellLoose();
         }
 
         /// <summary>This Button Thief grabs at this player. True if it got something: say so to its ThiefMind.</summary>
@@ -135,6 +156,7 @@ namespace Lantern.Rules
         {
             MobsThere.Remove(mob);
             mobPulledAt.Remove(mob);
+            oaks.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
             foreach (Guest guest in Everybody())
                 if (guest.Mobs.Remove(mob))

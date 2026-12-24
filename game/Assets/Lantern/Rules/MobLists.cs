@@ -86,9 +86,9 @@ namespace Lantern.Rules
             // The others of its sheet join when they are made.
             [LandKind.LongMeadow] = new MobList
             {
-                Day = new MobShare[] { (MobKind.Gulp, 65) },
-                Night = new MobShare[] { (MobKind.Gulp, 30) },
-                Below = new MobShare[] { (MobKind.Gulp, 40) },
+                Day = new MobShare[] { (MobKind.Gulp, 65), (MobKind.HillRam, 35) },
+                Night = new MobShare[] { (MobKind.Gulp, 30), (MobKind.Crowcoat, 35) },
+                Below = new MobShare[] { (MobKind.ChimneyMole, 60), (MobKind.Gulp, 40) },
                 Rare = new[] { (MobKind.LuckyGulp, new[] { MobTime.Day, MobTime.Night, MobTime.Below }) }
             }
         }, new Dictionary<Sickness, MobList>());
@@ -115,9 +115,18 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Who comes, or None: here is LandTable.At for the Spot, luck that of the player it comes for, and near the
-        /// Mobs that are near that player: never two rare ones.
+        /// Mobs that are near that player: never two rare ones. worldTime is WorldClock.Time: None too for a Mob that does
+        /// not come so early (Mob.NotBefore).
         /// </summary>
-        public MobKind Draw(LandHere here, MobTime time, Weather weather, int luck, IEnumerable<MobKind> near, Rolls rolls, double worldTime)
+        public MobKind Draw(LandHere here, MobTime time, Weather weather, int luck, IEnumerable<MobKind> near, Rolls rolls,
+            double worldTime)
+        {
+            MobKind drawn = Drawn(here, time, weather, luck, near, rolls);
+            // One that does not come yet: the try fails, and nothing comes in its place.
+            return worldTime < Mob.ComesFrom(drawn) ? MobKind.None : drawn;
+        }
+
+        private MobKind Drawn(LandHere here, MobTime time, Weather weather, int luck, IEnumerable<MobKind> near, Rolls rolls)
         {
             if (near == null)
                 throw new ArgumentNullException(nameof(near));

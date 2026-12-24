@@ -132,8 +132,16 @@ namespace Lantern.Rules
             return asked.There.IsWithin(threadTuning.Reach + MobBehind, it.X, it.Y) ? Refusal.None : Refusal.TooFar;
         }
 
-        // In the ground or in a pipe nothing holds it.
-        private bool CanBeHeld(int mob) => MobsThere.Has(mob) && MobsThere[mob].Act != MobAct.Hidden;
+        // In the ground or in a pipe nothing holds it, and a thing of the landscape is no Mob. A chimney sinks away as
+        // its digger warns.
+        private bool CanBeHeld(int mob)
+        {
+            if (!MobsThere.Has(mob))
+                return false;
+            MobState it = MobsThere[mob];
+            return it.Act != MobAct.Hidden && it.Act != MobAct.Thing
+                && (it.Act != MobAct.Warns || Mob.Of(it.Kind).ChimneyUnder == 0);
+        }
 
         // Two who hang from each other could neither of them move away.
         private bool WouldCloseARing(int player, int friend)
