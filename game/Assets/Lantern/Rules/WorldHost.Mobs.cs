@@ -133,6 +133,7 @@ namespace Lantern.Rules
         private void Remove(int mob, MobEnd how)
         {
             MobsThere.Remove(mob);
+            mobPulledAt.Remove(mob);
             foreach (Guest guest in Everybody())
                 if (guest.Mobs.Remove(mob))
                     guest.Send(Gone(mob, how));

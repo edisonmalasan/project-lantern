@@ -1,0 +1,137 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    // What the player does with their thread, and what the Host says of everybody's.
+    public sealed partial class WorldGuest
+    {
+        private readonly Dictionary<int, ThreadEnd> threads = new Dictionary<int, ThreadEnd>();
+        // The number of the request by which Held was asked for.
+        private int heldNumber;
+        private bool isPulled;
+
+        /// <summary>The number by which the Host and everybody else name this player.</summary>
+        public int Player { get; private set; }
+
+        /// <summary>Whose thread is tied to what, as the Host last said. Draw all but this player's own, which is Held.</summary>
+        public IReadOnlyDictionary<int, ThreadEnd> Threads => threads;
+
+        /// <summary>What this player's own thread is tied to. It is so at once, before the Host has said yes.</summary>
+        public ThreadEnd Held { get; private set; }
+
+        /// <summary>Held is nothing now, though the player did not let go.</summary>
+        public event Action<ThreadLoss> ThreadLost;
+
+        /// <summary>
+        /// This friend or Mob is pulled by that player. If the friend is this player, move them, and ShakeOff when it is
+        /// over, however it ends. Everybody draws the thread meanwhile.
+        /// </summary>
+        public event Action<ThreadEnd, int> Pulled;
+
+        /// <summary>This friend is no longer pulled.</summary>
+        public event Action<int> PullOver;
+
+        /// <summary>The thread took hold of this, after ThreadAim or a hook's rules chose it. An older one ends.</summary>
+        public Refusal Hold(ThreadEnd end, Body player)
+        {
+            if (!IsIn || end.IsNothing)
+                return Refusal.NothingThere;
+            // First, for the Host's own player has the answer before Ask is over.
+            Held = end;
+            heldNumber = NextNumber();
+            Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);
+            return Refusal.None;
+        }
+
+        /// <summary>Lets go, whatever the reason: the button, a jump, a knockback. Nothing is sent if nothing is held.</summary>
+        public void LetGo(Body player)
+        {
+            if (Held.IsNothing)
+                return;
+            HoldNothing();
+            Ask(MessageKind.LetGo, player, writer => { });
+        }
+
+        /// <summary>In place of LetGo after a tap on a friend or a Mob: they are pulled, if the Host agrees.</summary>
+        public Refusal Pull(ThreadEnd end, Body player)
+        {
+            if (!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob)
+                return Refusal.NothingThere;
+            HoldNothing();
+            Ask(MessageKind.Pull, player, writer => Messages.Write(writer, end));
+            return Refusal.None;
+        }
+
+        /// <summary>
+        /// Whoever holds or pulls this player must stop. Call it at every jump, dash and instant move, and when a pull is
+        /// over: it is sent only if somebody does.
+        /// </summary>
+        public void ShakeOff(Body player)
+        {
+            if (!IsIn || !isPulled && !threads.Values.Contains(ThreadEnd.OnPlayer(Player)))
+                return;
+            isPulled = false;
+            Ask(MessageKind.ShakeOff, player, writer => { });
+        }
+
+        // What the Host says may be about one they let go of long ago.
+        private bool IsHeld(int number) => !Held.IsNothing && number == heldNumber;
+
+        private void HoldNothing()
+        {
+            Held = default;
+            heldNumber = 0;
+        }
+
+        private void Lose(ThreadLoss why)
+        {
+            HoldNothing();
+            ThreadLost?.Invoke(why);
+        }
+
+        private void HearAnswer(int number, Refusal refusal)
+        {
+            moving.Remove(number);
+            if (refusal != Refusal.None && IsHeld(number))
+                Lose(ThreadLoss.Refused);
+        }
+
+        // Whether it was about threads.
+        private bool HearOfThreads(MessageKind kind, BinaryReader reader)
+        {
+            switch (kind)
+            {
+                case MessageKind.Thread:
+                {
+                    (int player, int number, ThreadEnd end, bool isCut) = Messages.ReadAll(reader, r =>
+                        (r.ReadInt32(), r.ReadInt32(), Messages.ReadThreadEnd(r), PackedRecord.ReadYesOrNo(r)));
+                    if (!end.IsNothing)
+                        threads[player] = end;
+                    else
+                    {
+                        threads.Remove(player);
+                        if (player == Player && IsHeld(number))
+                            Lose(isCut ? ThreadLoss.Cut : ThreadLoss.Ended);
+                    }
+                    return true;
+                }
+                case MessageKind.Pulled:
+                {
+                    (ThreadEnd end, int by) = Messages.ReadAll(reader, r => (Messages.ReadPulled(r), r.ReadInt32()));
+                    if (end.Equals(ThreadEnd.OnPlayer(Player)))
+                        isPulled = true;
+                    Pulled?.Invoke(end, by);
+                    return true;
+                }
+                case MessageKind.PullOver:
+                    PullOver?.Invoke(Messages.ReadAll(reader, r => r.ReadInt32()));
+                    return true;
+                default:
+                    return false;
+            }
+        }
+    }
+}

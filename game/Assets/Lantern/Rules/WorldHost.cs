@@ -60,6 +60,12 @@ namespace Lantern.Rules
             // The Mobs they know, as they were told of them last, and when they may hear again where those are.
             public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
             public double MobsNext;
+            // What their thread is tied to, and by which request.
+            public ThreadEnd Thread;
+            public int ThreadNumber;
+            // From when on they may tie one again after a cut, from when on a thread may be tied to them, and until when
+            // they are pulled at the longest.
+            public double HoldsAgainFrom, HeldAgainFrom, PulledUntil;
 
             /// <summary>Whether they have this Chunk, or will have it before anything sent from now on arrives.</summary>
             public bool Has(Chunk chunk) => !IsOfTheHost && Chunks.HasSent(chunk);
@@ -113,7 +119,7 @@ namespace Lantern.Rules
         private ushort stays;
         private double clock;
 
-        public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits)
+        public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -121,6 +127,8 @@ namespace Lantern.Rules
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             blocks = new BlockHost(world, objects, loose);
             things = new ObjectHost(objects, loose);
+            threadTuning = threads ?? new ThreadTuning();
+            threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
         }
 
@@ -147,7 +155,7 @@ namespace Lantern.Rules
             if (visits.Enter(character, visit) == Entered.AlreadyHere)
                 return null;
             var guest = new Guest { IsOfTheHost = true, Who = character, Visit = visit, Stay = ++stays, Counted = clock };
-            WorldGuest end = WorldGuest.OfTheHost(character, world, objects, guest.Stay, message => Hear(player, message));
+            WorldGuest end = WorldGuest.OfTheHost(player, character, world, objects, guest.Stay, message => Hear(player, message));
             guest.Send = end.Hear;
             // They have all the ground at once, so they may ask at once.
             guest.See(there, clock);
@@ -177,6 +185,7 @@ namespace Lantern.Rules
             guests.Remove(player);
             blocks.Forget(player);
             things.Forget(player);
+            threadsOnBlocks.Forget(player);
             if (guest.Who == null)
                 return;
             int? thief = Thefts.ThiefOf(guest.Who.Id);
@@ -318,6 +327,7 @@ namespace Lantern.Rules
             guest.Send(Messages.Write(MessageKind.Welcome, writer =>
             {
                 writer.Write(guest.Stay);
+                writer.Write(player);
                 writer.Write(visit.ToByteArray());
                 PackedRecord.WritePart(writer, world.PackFacts());
                 PackedRecord.WritePart(writer, character.Pack());
