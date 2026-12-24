@@ -27,27 +27,26 @@ new = 'far'
 [[break]]
 name = "he falls against a wall"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = '''if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)
-                right = !right;'''
+old = 'right ^= HasTurned;'
 new = ''
 
 [[break]]
 name = "he turns round for a wall that is far enough"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)'
-new = 'if (right ? atRight <= Uncle.LeastRoom && atLeft > atRight : atLeft <= Uncle.LeastRoom && atRight > atLeft)'
+old = 'HasTurned = right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft;'
+new = 'HasTurned = right ? atRight <= Uncle.LeastRoom && atLeft > atRight : atLeft <= Uncle.LeastRoom && atRight > atLeft;'
 
 [[break]]
 name = "he turns round though there is less room"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)'
-new = 'if (right ? atRight < Uncle.LeastRoom : atLeft < Uncle.LeastRoom)'
+old = 'HasTurned = right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft;'
+new = 'HasTurned = right ? atRight < Uncle.LeastRoom : atLeft < Uncle.LeastRoom;'
 
 [[break]]
 name = "he only turns from the right wall"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)'
-new = 'if (right && atRight < Uncle.LeastRoom && atLeft > atRight)'
+old = 'HasTurned = right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft;'
+new = 'HasTurned = right && atRight < Uncle.LeastRoom && atLeft > atRight;'
 
 [[break]]
 name = "only the landing lies there as a pancake"
@@ -302,8 +301,32 @@ new = 'new UnclePour(world, green, wide, from, right)'
 [[break]]
 name = "he falls though nobody is there"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'Nearest(bodies, near).Away <= wide / 2 + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near)'
+old = '!mustSpit && Nearest(bodies, near).Away <= wide / 2 + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near)'
 new = 'AtTheNearest(move, bodies, near)'
+
+[[break]]
+name = "the corner is a safe place"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'mustSpit = hasTurned;'
+new = ''
+
+[[break]]
+name = "once in a corner he only spits"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'mustSpit = hasTurned;'
+new = 'mustSpit |= hasTurned;'
+
+[[break]]
+name = "he bites once in a fight"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'hasBitten = mustSpit = false;'
+new = 'mustSpit = false;'
+
+[[break]]
+name = "he remembers the corner in his next shape"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'hasBitten = mustSpit = false;'
+new = 'hasBitten = false;'
 
 [[break]]
 name = "he reaches from his middle"
