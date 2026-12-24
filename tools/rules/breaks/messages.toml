@@ -306,14 +306,14 @@ new = ''
 [[break]]
 name = "the Host waits for its ground"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = 'if (!IsIn || Ground != null && Ground.IsUnknown(spot))'
-new = 'if (!IsIn || Ground.IsUnknown(spot))'
+old = 'Ground != null && WorldObject'
+new = 'WorldObject'
 
 [[break]]
 name = "one puts an object into unknown ground"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = 'if (!IsIn || Ground != null && Ground.IsUnknown(spot))'
-new = 'if (!IsIn)'
+old = 'Ground != null && WorldObject.SpotsOf(spot, type.Width, type.Height).Any(Ground.IsUnknown)'
+new = 'false'
 
 [[break]]
 name = "the Host digs without asking the rules"
@@ -1274,3 +1274,27 @@ name = "where they were is forgotten from when they came there"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = 'seen[1].From < now - SavedUp'
 new = 'seen[0].From < now - SavedUp'
+
+[[break]]
+name = "only the lowest Spot of an object must be known"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Ground != null && WorldObject.SpotsOf(spot, type.Width, type.Height).Any(Ground.IsUnknown)'
+new = 'Ground != null && Ground.IsUnknown(spot)'
+
+[[break]]
+name = "things lie in a Chunk that arrived damaged"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = ' && (Ground == null || Ground.Has(Chunk.Of(lies.Spot)))'
+new = ''
+
+[[break]]
+name = "the Host's own player sees nothing that lies loose"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '(Ground == null || Ground.Has(Chunk.Of(lies.Spot)))'
+new = 'Ground != null && Ground.Has(Chunk.Of(lies.Spot))'
+
+[[break]]
+name = "the Host's own player waits to be seen"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'guest.See(there, clock);'
+new = ''

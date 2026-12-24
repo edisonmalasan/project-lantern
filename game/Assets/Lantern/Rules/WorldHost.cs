@@ -11,7 +11,7 @@ namespace Lantern.Rules
     /// order. Nothing a Guest sends is believed, and nothing they send makes it throw.
     /// Use it from one thread.
     /// </summary>
-    public sealed class WorldHost
+    public sealed partial class WorldHost
     {
         /// <summary>The longest message a Guest may send. A character with a full bag is far shorter.</summary>
         public const int MostBytes = 65_536;

@@ -25,7 +25,7 @@ namespace Lantern.Rules
     /// is dropped, and never makes it throw.
     /// Use it from one thread.
     /// </summary>
-    public sealed class WorldGuest
+    public sealed partial class WorldGuest
     {
         private readonly SavedCharacter character;
         private readonly Action<byte[]> send;
@@ -152,13 +152,15 @@ namespace Lantern.Rules
         /// <summary>Puts an object down out of this place of the bag. spot is its lowest left one.</summary>
         public Refusal PutObject(int bagPlace, Spot spot, Body player, IEnumerable<Body> others)
         {
-            if (!IsIn || Ground != null && Ground.IsUnknown(spot))
+            if (!IsIn)
                 return Refusal.Protected;
             Thing thing = Seen(bagPlace);
             if (thing == null || !IsLeft(thing))
                 return Refusal.NotInTheBag;
             ObjectType type = ObjectType.Of(thing.Kind);
-            Refusal refusal = type == null ? Refusal.CannotBePlaced : Objects.MayPlace(type.Kind, spot, player, others);
+            Refusal refusal = type == null ? Refusal.CannotBePlaced
+                : Ground != null && WorldObject.SpotsOf(spot, type.Width, type.Height).Any(Ground.IsUnknown) ? Refusal.Protected
+                : Objects.MayPlace(type.Kind, spot, player, others);
             if (refusal != Refusal.None)
                 return refusal;
             // First, for the Host's own player has the answer before Send is over.
@@ -508,7 +510,8 @@ namespace Lantern.Rules
                 Spot spot = Messages.ReadSpot(r);
                 return (number, new LooseThing(new Stack(Messages.ReadThing(r), count), spot));
             });
-            if (it is LooseThing lies)
+            // Into ground that arrived damaged: it comes again with that Chunk.
+            if (it is LooseThing lies && (Ground == null || Ground.Has(Chunk.Of(lies.Spot))))
                 loose[id] = lies;
             else
                 loose.Remove(id);
