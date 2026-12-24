@@ -1,0 +1,79 @@
+# What only Windows can show of Folder: it keeps others out of an open file (#42). breaks.yml runs every list whose name
+# ends in -windows on a Windows machine: when the list or Folder.cs changes, or by hand.
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "Folder: others are kept out"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''FileAccess.ReadWrite, FileShare.Read)'''
+new = '''FileAccess.ReadWrite, FileShare.ReadWrite)'''
+
+[[break]]
+name = "Folder: others may copy a lock"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''FileAccess.ReadWrite, FileShare.Read)'''
+new = '''FileAccess.ReadWrite, FileShare.None)'''
+
+[[break]]
+name = "Folder: held is an answer, not a fault"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''when ((wrong.HResult & 0xFFFF) == SharingViolation)'''
+new = '''when (false)'''
+
+[[break]]
+name = "Folder: who has it may ask again"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''            if (held.ContainsKey(name))
+                return true;
+'''
+new = ''''''
+
+[[break]]
+name = "Folder: letting go closes it"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''                file.Dispose();
+        }
+
+        public void Dispose'''
+new = '''                return;
+        }
+
+        public void Dispose'''
+
+[[break]]
+name = "Folder: its end closes all"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''                file.Dispose();
+            held.Clear();'''
+new = '''                { }
+            held.Clear();'''
+
+[[break]]
+name = "Folder: a lock waits for a moment"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''held[name] = Patiently(() => new FileStream(At(name), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.Read));'''
+new = '''held[name] = new FileStream(At(name), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.Read);'''
+
+[[break]]
+name = "Folder: a lock that lies there already"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''FileMode.OpenOrCreate, FileAccess.ReadWrite'''
+new = '''FileMode.CreateNew, FileAccess.ReadWrite'''
+
+[[break]]
+name = "Folder: reading waits for a moment"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''Read(string name) => Patiently('''
+new = '''Read(string name) => new Func<Func<byte[]>, byte[]>(once => once())('''
+
+[[break]]
+name = "Folder: writing waits for a moment"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''byte[] bytes) => Patiently('''
+new = '''byte[] bytes) => new Func<Func<bool>, bool>(once => once())('''
+
+[[break]]
+name = "Folder: moving waits for a moment"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''string to) => Patiently('''
+new = '''string to) => new Func<Func<bool>, bool>(once => once())('''

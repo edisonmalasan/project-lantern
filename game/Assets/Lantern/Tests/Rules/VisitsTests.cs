@@ -357,6 +357,149 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoLeavesWhileASaveRunsHasTheirVisitSavedToo()
+        {
+            var saves = new Saves(new PretendDisk());
+            SavedCharacter host = NewCharacter("Wren", 1);
+            Guid own = Guid.NewGuid();
+            harbour.Visits.Enter(host, own);
+            var saver = new Saver(saves, host, harbour);
+            Saving saving = saver.Ask();
+            saver.Continue(Evening, 1);
+
+            harbour.Visits.Leave(host.Id);
+            Assert.Throws<InvalidOperationException>(() => harbour.Visits.Enter(host, Guid.NewGuid()), "Not before it is known how the last visit ended.");
+            Assert.IsFalse(harbour.Visits.IsHere(host.Id));
+            saver.Finish(Evening);
+
+            Assert.IsNull(saving.Wrong);
+            Assert.AreEqual(own, host.Visit);
+            Assert.AreEqual(own, saves.OpenCharacter(host.Id).It.Visit);
+            saves.Save(host, Evening);
+            Assert.AreEqual(Entered.AsKept, harbour.Visits.Enter(host, Guid.NewGuid()));
+        }
+
+        public enum LastSave
+        {
+            AskedBeforeLeaving,
+            AskedAfterLeaving,
+            AskedAgainWhileOneRuns,
+            WithoutASaver,
+        }
+
+        /// <summary>In whichever order the Host leaves and saves, and if the disk fails at any step of the first try.</summary>
+        [Test]
+        public void TheLastSaveOfAHostWhoLeavesHoldsEverything([Values] LastSave order, [Values] bool savedBefore, [Range(-1, 5)] int failsAt)
+        {
+            var disk = new PretendDisk();
+            var saves = new Saves(disk);
+            SavedCharacter host = NewCharacter("Wren", 1);
+            harbour.Visits.Enter(host, Guid.NewGuid());
+            var saver = new Saver(saves, host, harbour);
+            if (savedBefore)
+                saves.Save(host, harbour, Evening);
+            if (order == LastSave.AskedAgainWhileOneRuns)
+            {
+                saver.Ask();
+                saver.Continue(Evening, 1);
+            }
+            host.Bag.Add(Item.Dug(harbour.World[new Spot(0, 0)]));
+            harbour.World[new Spot(0, 0)] = harbour.World[new Spot(0, 0)].Dug();
+            bool fails = failsAt >= 0;
+            int step = 0;
+            disk.Before = _ =>
+            {
+                if (fails && step++ == failsAt)
+                    throw new IOException("The disk is full.");
+            };
+
+            Exception Try()
+            {
+                if (order == LastSave.WithoutASaver)
+                {
+                    try
+                    {
+                        saves.Save(host, harbour, Evening);
+                        return null;
+                    }
+                    catch (IOException wrong)
+                    {
+                        return wrong;
+                    }
+                }
+                Saving last = saver.Ask();
+                if (harbour.Visits.IsHere(host.Id))
+                    harbour.Visits.Leave(host.Id);
+                saver.Finish(Evening);
+                return last.Wrong;
+            }
+
+            if (order == LastSave.AskedAfterLeaving || order == LastSave.WithoutASaver)
+                harbour.Visits.Leave(host.Id);
+            Exception first = Try();
+            // With one save running before it, the first six steps are that one's.
+            if (order != LastSave.AskedAgainWhileOneRuns)
+                Assert.AreEqual(fails, first is IOException);
+            fails = false;
+            Assert.IsNull(Try(), "Tried again.");
+
+            var after = new Saves(new PretendDisk(disk.Files));
+            SavedCharacter character = after.OpenCharacter(host.Id).It;
+            SavedWorld world = after.OpenWorld(harbour.Id).It;
+            Assert.AreEqual((2, 399), (Stones(character), Stones(world)));
+            Assert.AreEqual(Entered.AsKept, world.Visits.Enter(character, Guid.NewGuid()));
+            Assert.AreEqual(2, Stones(character));
+        }
+
+        /// <summary>The same visit, but the bag of another moment: World and bag would no longer fit together.</summary>
+        [Test]
+        public void ACharacterOpenedAgainDuringItsVisitIsNotSavedWithTheWorld()
+        {
+            var saves = new Saves(new PretendDisk());
+            SavedCharacter host = NewCharacter("Wren", 1);
+            harbour.Visits.Enter(host, Guid.NewGuid());
+            saves.Save(host, harbour, Evening);
+            SavedCharacter copy = saves.OpenCharacter(host.Id).It;
+            Assert.AreEqual(host.Visit, copy.Visit);
+
+            Assert.Throws<ArgumentException>(() => saves.Save(copy, harbour, Evening));
+            saves.Save(host, harbour, Evening);
+        }
+
+        [Test]
+        public void WhoLeftEntersNoOtherWorldBeforeTheOldOneIsSaved()
+        {
+            var saves = new Saves(new PretendDisk());
+            SavedCharacter host = NewCharacter("Wren", 1);
+            SavedWorld elsewhere = NewWorld("Elsewhere");
+            harbour.Visits.Enter(host, Guid.NewGuid());
+            saves.Save(host, harbour, Evening);
+            Assert.Throws<InvalidOperationException>(() => elsewhere.Visits.Enter(host, Guid.NewGuid()), "They are still here.");
+
+            // This save begins before they leave, so it does not hold what they did last.
+            var saver = new Saver(saves, host, harbour);
+            saver.Ask();
+            saver.Continue(Evening, 1);
+            harbour.Visits.Leave(host.Id);
+            saver.Finish(Evening);
+            Assert.Throws<InvalidOperationException>(() => elsewhere.Visits.Enter(host, Guid.NewGuid()));
+            Assert.IsFalse(elsewhere.Visits.IsHere(host.Id));
+
+            saver.Ask();
+            saver.Finish(Evening);
+            Assert.AreEqual(Entered.AsBrought, elsewhere.Visits.Enter(host, Guid.NewGuid()));
+            Assert.Throws<ArgumentException>(() => saves.Save(host, harbour, Evening), "They belong to the other World now.");
+            saver.Ask();
+            Assert.Throws<ArgumentException>(() => saver.Finish(Evening), "Nor through the Saver that still waits for the old one.");
+            saves.Save(host, elsewhere, Evening);
+            saves.Save(harbour, Evening);
+            Assert.Throws<InvalidOperationException>(() => harbour.Visits.Enter(host, Guid.NewGuid()), "That save says nothing of where they are now.");
+            elsewhere.Visits.Leave(host.Id);
+            saves.Save(host, elsewhere, Evening);
+            Assert.AreEqual(Entered.AsBrought, harbour.Visits.Enter(host, Guid.NewGuid()), "And back again.");
+        }
+
+        [Test]
         public void TheHostsOwnBagAlwaysFitsTheWorldWhereverThePowerGoes([Values] bool withSaver)
         {
             var disk = new PretendDisk();
@@ -434,12 +577,6 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentException>(() => harbour.Visits.Leave(guest.Id), "left already");
 
             SavedCharacter host = NewCharacter("Wren", 0);
-            harbour.Visits.Enter(host, Guid.NewGuid());
-            var saver = new Saver(saves, host, harbour);
-            harbour.Visits.Leave(host.Id);
-            saver.Ask();
-            Assert.Throws<ArgumentException>(() => saver.Continue(Evening), "left before the save began");
-
             SavedCharacter other = NewCharacter("Wren", 0);
             Assert.Throws<ArgumentException>(() => other.StartVisit(Guid.NewGuid(), visitor.Pack()), "somebody else's");
             Assert.Throws<ArgumentException>(() => other.StartVisit(Guid.Empty, other.Pack()));
@@ -503,7 +640,7 @@ namespace Lantern.Tests.Rules
                 Join();
                 for (int i = 0; i < 80; i++)
                 {
-                    switch (random.Next(16))
+                    switch (random.Next(17))
                     {
                         case 0:
                         case 1:
@@ -545,6 +682,13 @@ namespace Lantern.Tests.Rules
                             // Both at once, as in one house.
                             GuestCrashesOnly();
                             HostCrashes();
+                            StartHost();
+                            Join();
+                            break;
+                        case 11:
+                            HostLeaves();
+                            GuestSaves();
+                            guestsFiles = guestsDisk.Files;
                             StartHost();
                             Join();
                             break;
@@ -635,6 +779,42 @@ namespace Lantern.Tests.Rules
                 if (told)
                     foreach (Guid visit in saving.VisitsSaved)
                         guest?.VisitIsSaved(visit);
+            }
+
+            /// <summary>In any order, and the disk may be full at first.</summary>
+            private void HostLeaves()
+            {
+                bool runs = random.Next(2) == 0, asksFirst = random.Next(2) == 0;
+                int failsAt = random.Next(10), step = 0;
+                hostsDisk.Before = _ =>
+                {
+                    if (step++ == failsAt)
+                        throw new IOException("The disk is full.");
+                };
+                if (runs)
+                {
+                    saver.Ask();
+                    saver.Continue(Evening, 1);
+                    MoveAStone(host, harbour.World);
+                }
+                Saving last = asksFirst ? saver.Ask() : null;
+                harbour.Visits.Leave(hostId);
+                last ??= saver.Ask();
+                saver.Finish(Evening);
+                if (last.Wrong != null)
+                {
+                    Assert.IsInstanceOf<IOException>(last.Wrong);
+                    hostsDisk.Before = _ => { };
+                    last = saver.Ask();
+                    saver.Finish(Evening);
+                }
+                Assert.IsNull(last.Wrong);
+                string left = Convert.ToBase64String(host.Bag.Pack());
+                hostsFiles = hostsDisk.Files;
+                fromHostsFile = 0;
+                var saves = new Saves(new PretendDisk(hostsFiles));
+                Assert.AreEqual(left, Convert.ToBase64String(saves.OpenCharacter(hostId).It.Bag.Pack()));
+                Assert.AreEqual(host.Visit, saves.OpenCharacter(hostId).It.Visit);
             }
 
             private void HostCrashes()
