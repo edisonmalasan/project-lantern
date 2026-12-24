@@ -1,0 +1,565 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// The numbers of one kind of Helper that walks. A later Helper is mostly another of these. Distances are in Blocks,
+    /// speeds in Blocks a second, times in seconds.
+    /// </summary>
+    public sealed class HelperKind
+    {
+        /// <summary>The weapon whose baton calls it.</summary>
+        public readonly ItemKind Weapon;
+        public readonly float Width, Height, Speed, JumpHeight;
+
+        /// <summary>How near to you a Mob is that it goes for by itself.</summary>
+        public readonly float Sight;
+        /// <summary>Further from you than this it comes back at once, and forgets a Mob you marked.</summary>
+        public readonly float Leash;
+        /// <summary>So long without getting on, and it comes back.</summary>
+        public readonly double StuckAfter;
+        /// <summary>How long it leaves a Mob alone that it got stuck on the way to.</summary>
+        public readonly double LeftAlone;
+        /// <summary>It trots to this far behind you, and stands while it is this near.</summary>
+        public readonly float TrotsBehind, StandsWithin;
+        /// <summary>How far from you it can be sent, how near to that Spot it fights, and for how long.</summary>
+        public readonly float OrderFar, Guards;
+        public readonly double OrderLasts;
+
+        /// <summary>Its one attack.</summary>
+        public readonly double Start, Hit, Rest;
+        public readonly int Damage;
+        public readonly float Reach;
+
+        /// <summary>After so many hits it boils: it does not fight, and can be kicked. 0 if it never does.</summary>
+        public readonly int HitsToBoil;
+        public readonly double Whistle;
+        public readonly float KickSpeed;
+        public readonly double KickTime;
+        public readonly int KickDamage;
+
+        public HelperKind(ItemKind weapon, float width, float height, float speed, float jumpHeight, float sight,
+            float leash, double stuckAfter, double leftAlone, float trotsBehind, float standsWithin, float orderFar,
+            float guards, double orderLasts, double start, double hit, double rest, int damage, float reach,
+            int hitsToBoil = 0, double whistle = 0, float kickSpeed = 0, double kickTime = 0, int kickDamage = 0)
+        {
+            Weapon = weapon;
+            Width = width;
+            Height = height;
+            Speed = speed;
+            JumpHeight = jumpHeight;
+            Sight = sight;
+            Leash = leash;
+            StuckAfter = stuckAfter;
+            LeftAlone = leftAlone;
+            TrotsBehind = trotsBehind;
+            StandsWithin = standsWithin;
+            OrderFar = orderFar;
+            Guards = guards;
+            OrderLasts = orderLasts;
+            Start = start;
+            Hit = hit;
+            Rest = rest;
+            Damage = damage;
+            Reach = reach;
+            HitsToBoil = hitsToBoil;
+            Whistle = whistle;
+            KickSpeed = kickSpeed;
+            KickTime = kickTime;
+            KickDamage = kickDamage;
+        }
+
+        /// <summary>docs/sandbox/first-weapons.md, section 11.</summary>
+        public static readonly HelperKind WalkingKettle = new HelperKind(ItemKind.WalkingKettle,
+            width: 0.8f, height: 0.8f, speed: 10f, jumpHeight: 3.5f,
+            sight: 10f, leash: 15f, stuckAfter: 1, leftAlone: 3, trotsBehind: 1.5f, standsWithin: 2.5f,
+            orderFar: 10f, guards: 4f, orderLasts: 10,
+            start: 0.30, hit: 0.10, rest: 0.60, damage: 9, reach: 0.8f,
+            hitsToBoil: 5, whistle: 8, kickSpeed: 18f, kickTime: 0.8, kickDamage: 27);
+
+        /// <summary>The Helper that walks which this weapon calls, or null if it calls none.</summary>
+        public static HelperKind Find(ItemKind weapon) => weapon == ItemKind.WalkingKettle ? WalkingKettle : null;
+    }
+
+    /// <summary>What a Helper is doing, as it is shown. The numbers are sent: never change one.</summary>
+    public enum HelperMood : byte
+    {
+        Walks = 0,
+        /// <summary>It attacks: it leans back first.</summary>
+        Butts = 1,
+        /// <summary>Its player is a Ghost.</summary>
+        Sits = 2,
+        /// <summary>It boils, and can be kicked.</summary>
+        Whistles = 3,
+        /// <summary>It was kicked.</summary>
+        Flies = 4
+    }
+
+    /// <summary>The player a Helper belongs to, as the Host sees them now.</summary>
+    public readonly struct HelperOwner
+    {
+        public readonly Body Body;
+        public readonly bool FacesLeft;
+        /// <summary>Not a living player: a Ghost.</summary>
+        public readonly bool Fallen;
+
+        public HelperOwner(Body body, bool facesLeft, bool fallen = false)
+        {
+            Body = body;
+            FacesLeft = facesLeft;
+            Fallen = fallen;
+        }
+    }
+
+    /// <summary>What happened in one step of a Helper.</summary>
+    public readonly struct HelperStep
+    {
+        /// <summary>It turned to steam, and is somewhere else now.</summary>
+        public readonly bool Steamed;
+        /// <summary>The Mobs it hit, and with how much, before an open target takes more.</summary>
+        public readonly IReadOnlyList<(int Mob, int Damage)> Hits;
+
+        public HelperStep(bool steamed, IReadOnlyList<(int Mob, int Damage)> hits)
+        {
+            Steamed = steamed;
+            Hits = hits;
+        }
+    }
+
+    /// <summary>
+    /// One Helper that walks. The Host alone moves it, as it does a Mob, and every PC is told where it is. There is no
+    /// finding of ways: it runs straight at what it wants, jumps what is in the way, and comes back to its player as
+    /// steam when that does not do. Nothing hurts it.
+    /// </summary>
+    public sealed class Helper
+    {
+        // How it jumps and falls is how a player does (Movement.asset), and a test reads it there.
+        public const double TimeToApex = 0.36, FallFaster = 1.7, MostFall = 20;
+
+        // Less than this in the time it has is stuck. The longest step it takes at once. Near enough to a place.
+        private const float GetsOn = 0.5f, There = 0.05f;
+        private const double Longest = 0.02, Same = 1e-6;
+
+        private float upSpeed;
+        private bool placed, grounded, trots;
+
+        // Where it was, and when, the last time it got on.
+        private float fromX, fromY;
+        private double since;
+
+        private int? marked;
+        private readonly Dictionary<int, double> leftAlone = new Dictionary<int, double>();
+        private (float X, float Y, double Until)? order;
+
+        private double? buttsFrom;
+        private int butting, hitCount;
+        private bool hasButted;
+
+        private double? whistlesUntil, fliesUntil;
+        private float flightX, flightY;
+        private readonly HashSet<int> flownThrough = new HashSet<int>();
+
+        private bool sits;
+
+        internal Helper(int owner, HelperKind kind)
+        {
+            Owner = owner;
+            Kind = kind;
+        }
+
+        public int Owner { get; }
+        public HelperKind Kind { get; }
+        /// <summary>The middle of its body.</summary>
+        public float X { get; private set; }
+        public float Y { get; private set; }
+        public bool FacesLeft { get; private set; }
+        public Body Body => new Body(X, Y, Kind.Width, Kind.Height);
+
+        public HelperMood Mood =>
+            fliesUntil != null ? HelperMood.Flies
+            : whistlesUntil != null ? HelperMood.Whistles
+            : sits ? HelperMood.Sits
+            : buttsFrom != null ? HelperMood.Butts
+            : HelperMood.Walks;
+
+        /// <summary>Its player hit this Mob with the baton: that is what it goes for now.</summary>
+        internal void Mark(int mob)
+        {
+            marked = mob;
+            order = null;
+            leftAlone.Remove(mob);
+        }
+
+        /// <summary>Sent to this Spot. The newest wish wins: a Mob that was marked is forgotten.</summary>
+        public void Order(Spot spot, double now)
+        {
+            order = (spot.X + 0.5f, spot.Y + 0.5f, now + Kind.OrderLasts);
+            marked = null;
+        }
+
+        /// <summary>A hit of a player's on it. It flies where they aim; false if it does not whistle.</summary>
+        public bool Kick(float dirX, float dirY, double now)
+        {
+            (float wayX, float wayY) = ShotPath.Way(dirX, dirY);
+            if (whistlesUntil == null || fliesUntil != null || (wayX, wayY) == (0f, 0f))
+                return false;
+            flightX = wayX * Kind.KickSpeed;
+            flightY = wayY * Kind.KickSpeed;
+            fliesUntil = now + Kind.KickTime;
+            whistlesUntil = null;
+            buttsFrom = null;
+            flownThrough.Clear();
+            return true;
+        }
+
+        /// <summary>
+        /// Goes on by dt seconds, to the time now. mobs: all near by, where the Host has them, each with its number: the
+        /// same for a boss and its Boss Part.
+        /// </summary>
+        public HelperStep Step(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt)
+        {
+            var hits = new List<(int, int)>();
+            bool steamed = false;
+            sits = owner.Fallen;
+            // It has not come out yet, or somebody has put a Block where it is.
+            if (!placed || Overlaps(world, X, Y))
+            {
+                Steam(world, owner, now);
+                steamed = true;
+            }
+            // Nobody kicked it: it cools down, and fights again at once.
+            if (whistlesUntil <= now + Same)
+            {
+                whistlesUntil = null;
+                buttsFrom = null;
+                hitCount = 0;
+            }
+
+            if (fliesUntil != null)
+                Fly(world, mobs, now, dt, hits);
+            else if (owner.Fallen)
+            {
+                // It waits where it is, for as long as it takes.
+                order = null;
+                buttsFrom = null;
+                trots = false;
+                Walk(world, X, dt);
+                GotOn(now);
+            }
+            else if (Away(owner.Body) > Kind.Leash)
+            {
+                Steam(world, owner, now);
+                steamed = true;
+            }
+            else
+                steamed |= Act(world, owner, mobs, now, dt, hits);
+            return new HelperStep(steamed, hits);
+        }
+
+        // Fights, goes where it was sent, or trots along. True if it turned to steam.
+        private bool Act(World world, HelperOwner owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt,
+            List<(int, int)> hits)
+        {
+            if (marked is int gone && !(Find(mobs, gone) is Body still && Away(owner.Body, still.X, still.Y) <= Kind.Leash))
+                marked = null;
+            if (order?.Until <= now + Same)
+                order = null;
+
+            if (buttsFrom is double from)
+            {
+                if (!hasButted && now >= from + Kind.Start - Same)
+                    Butt(world, mobs, now, hits);
+                if (now < from + Kind.Start + Kind.Hit + Kind.Rest - Same)
+                {
+                    Walk(world, X, dt);
+                    GotOn(now);
+                    return false;
+                }
+                buttsFrom = null;
+            }
+
+            (int Mob, Body Body)? target = whistlesUntil == null ? Choose(world, owner.Body, mobs, now) : null;
+            float goal = X;
+            bool wants = false;
+            if (target is { } one)
+            {
+                FacesLeft = one.Body.X < X;
+                if (InReach(world, one.Body))
+                {
+                    buttsFrom = now;
+                    butting = one.Mob;
+                    hasButted = false;
+                    Walk(world, X, dt);
+                    GotOn(now);
+                    return false;
+                }
+                goal = one.Body.X;
+                wants = true;
+            }
+            else if (order is { } sent)
+            {
+                goal = sent.X;
+                wants = Math.Abs(goal - X) > There;
+            }
+            else
+            {
+                goal = owner.Body.X + (owner.FacesLeft ? 1 : -1) * Kind.TrotsBehind;
+                float away = Away(owner.Body);
+                if (away > Kind.StandsWithin)
+                    trots = true;
+                else if (Math.Abs(goal - X) <= There)
+                    trots = false;
+                wants = trots;
+            }
+
+            Walk(world, wants ? goal : X, dt);
+            if (!wants || Math.Abs(X - fromX) >= GetsOn || Y <= fromY - GetsOn)
+                GotOn(now);
+            else if (now - since >= Kind.StuckAfter - Same)
+            {
+                if (target is { } behind)
+                    leftAlone[behind.Mob] = now + Kind.LeftAlone;
+                Steam(world, owner, now);
+                return true;
+            }
+            return false;
+        }
+
+        private void GotOn(double now)
+        {
+            fromX = X;
+            fromY = Y;
+            since = now;
+        }
+
+        // Where it was sent, the Mob nearest to that Spot; else the marked one, or the nearest to you that you can see.
+        private (int Mob, Body Body)? Choose(World world, Body owner, IReadOnlyList<(int Mob, Body Body)> mobs, double now)
+        {
+            bool Leaves(int mob) => leftAlone.TryGetValue(mob, out double until) && now < until - Same;
+
+            if (order == null && marked is int wished && !Leaves(wished))
+                return (wished, Find(mobs, wished).Value);
+            (int Mob, Body Body)? nearest = null;
+            float best = float.MaxValue;
+            foreach ((int Mob, Body Body) mob in mobs)
+            {
+                float away = order is { } sent
+                    ? Away(mob.Body, sent.X, sent.Y)
+                    : Away(owner, mob.Body.X, mob.Body.Y);
+                if (away < best && away <= (order != null ? Kind.Guards : Kind.Sight) && !Leaves(mob.Mob)
+                    && (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false) == null))
+                {
+                    best = away;
+                    nearest = mob;
+                }
+            }
+            return nearest;
+        }
+
+        private static Body? Find(IReadOnlyList<(int Mob, Body Body)> mobs, int number)
+        {
+            foreach ((int Mob, Body Body) one in mobs)
+                if (one.Mob == number)
+                    return one.Body;
+            return null;
+        }
+
+        private float Away(Body owner) => Away(owner, X, Y);
+
+        private static float Away(Body from, float x, float y) =>
+            (float)Math.Sqrt((x - from.X) * (x - from.X) + (y - from.Y) * (y - from.Y));
+
+        private bool InReach(World world, Body mob) =>
+            WeaponHost.Gap(mob, X, Y) <= Kind.Reach && CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false) == null;
+
+        private void Butt(World world, IReadOnlyList<(int Mob, Body Body)> mobs, double now, List<(int, int)> hits)
+        {
+            hasButted = true;
+            if (!(Find(mobs, butting) is Body mob && InReach(world, mob)))
+                return;
+            hits.Add((butting, Kind.Damage));
+            if (Kind.HitsToBoil > 0 && ++hitCount >= Kind.HitsToBoil)
+                whistlesUntil = now + Kind.Whistle;
+        }
+
+        private void Fly(World world, IReadOnlyList<(int Mob, Body Body)> mobs, double now, double dt, List<(int, int)> hits)
+        {
+            double time = Math.Max(0, Math.Min(dt, fliesUntil.Value - (now - dt)));
+            int steps = (int)Math.Ceiling(time / Longest - Same);
+            bool stopped = false;
+            for (int i = 0; i < steps && !stopped; i++)
+            {
+                float step = (float)(time / steps);
+                stopped = !Across(world, flightX * step);
+                stopped |= !Up(world, flightY * step);
+                foreach ((int Mob, Body Body) one in mobs)
+                    if (one.Body.Overlaps(X - Kind.Width / 2f, Y - Kind.Height / 2f, X + Kind.Width / 2f, Y + Kind.Height / 2f)
+                        && flownThrough.Add(one.Mob))
+                        hits.Add((one.Mob, Kind.KickDamage));
+            }
+            if (stopped || now >= fliesUntil - Same)
+            {
+                fliesUntil = null;
+                hitCount = 0;
+                upSpeed = 0f;
+                grounded = false;
+            }
+            GotOn(now);
+        }
+
+        // Runs towards this place across, jumps what is in the way, and falls where nothing carries it.
+        private void Walk(World world, float goal, double dt)
+        {
+            int steps = Math.Max(1, (int)Math.Ceiling(dt / Longest - Same));
+            float step = (float)(dt / steps);
+            float gravity = 2f * Kind.JumpHeight / (float)(TimeToApex * TimeToApex);
+            for (int i = 0; i < steps; i++)
+            {
+                float most = Kind.Speed * step;
+                float across = Math.Max(-most, Math.Min(most, goal - X));
+                if (across != 0f)
+                {
+                    FacesLeft = across < 0f;
+                    if (!Across(world, across) && grounded)
+                    {
+                        upSpeed = gravity * (float)TimeToApex;
+                        grounded = false;
+                    }
+                }
+                Fall(world, gravity, step);
+            }
+        }
+
+        private void Fall(World world, float gravity, float time)
+        {
+            float feet = Y - Kind.Height / 2f;
+            if (upSpeed <= 0f && Floor(world, feet, feet - Body.Touch) != null)
+            {
+                upSpeed = 0f;
+                grounded = true;
+                return;
+            }
+            grounded = false;
+            float speed = Math.Max(upSpeed - gravity * (upSpeed > 0f ? 1f : (float)FallFaster) * time, -(float)MostFall);
+            float up = (upSpeed + speed) / 2f * time;
+            upSpeed = speed;
+            if (up < 0f && Floor(world, feet, feet + up) is float floor)
+            {
+                Y = floor + Kind.Height / 2f;
+                upSpeed = 0f;
+                grounded = true;
+            }
+            else if (!Up(world, up))
+                upSpeed = 0f;
+        }
+
+        // The highest thing that carries feet which go from the one height down to the other.
+        private float? Floor(World world, float from, float to)
+        {
+            float? floor = null;
+            for (int x = (int)Math.Floor(X - Kind.Width / 2f + Body.Touch); x < X + Kind.Width / 2f - Body.Touch; x++)
+                for (int y = (int)Math.Floor(to) - 1; y <= (int)Math.Floor(from); y++)
+                {
+                    Block block = world[new Spot(x, y)];
+                    float top = y + (block.Shape == BlockShape.Half ? 0.5f : 1f);
+                    if (block.CarriesFeet && top <= from + Body.Touch && top >= to && !(floor >= top))
+                        floor = top;
+                }
+            return floor;
+        }
+
+        // False if a Block stopped it: then it is up against that Block.
+        private bool Across(World world, float by)
+        {
+            if (!Overlaps(world, X + by, Y))
+            {
+                X += by;
+                return true;
+            }
+            float half = Kind.Width / 2f;
+            float against = by > 0f ? (float)Math.Floor(X + by + half) - half : (float)Math.Floor(X + by - half) + 1f + half;
+            if (!Overlaps(world, against, Y))
+                X = against;
+            return false;
+        }
+
+        private bool Up(World world, float by)
+        {
+            if (!Overlaps(world, X, Y + by))
+            {
+                Y += by;
+                return true;
+            }
+            return false;
+        }
+
+        private bool Overlaps(World world, float x, float y)
+        {
+            var body = new Body(x, y, Kind.Width, Kind.Height);
+            for (int column = (int)Math.Floor(x - Kind.Width / 2f); column <= (int)Math.Floor(x + Kind.Width / 2f); column++)
+                for (int row = (int)Math.Floor(y - Kind.Height / 2f); row <= (int)Math.Floor(y + Kind.Height / 2f); row++)
+                {
+                    var spot = new Spot(column, row);
+                    Block block = world[spot];
+                    if (block.IsSolid && body.IsIn(spot, block.Shape))
+                        return true;
+                }
+            return false;
+        }
+
+        // At once beside its player: behind them, in front of them, or where they are.
+        private void Steam(World world, HelperOwner owner, double now)
+        {
+            int column = (int)Math.Floor(owner.Body.X), row = (int)Math.Floor(owner.Body.Y);
+            int back = owner.FacesLeft ? 1 : -1;
+            var behind = new Spot(column + back, row);
+            var ahead = new Spot(column - back, row);
+            Spot cell = !world[behind].IsSolid ? behind : !world[ahead].IsSolid ? ahead : new Spot(column, row);
+            X = cell.X + 0.5f;
+            Y = cell.Y + Kind.Height / 2f;
+            FacesLeft = owner.FacesLeft;
+            upSpeed = 0f;
+            grounded = trots = false;
+            placed = true;
+            order = null;
+            buttsFrom = null;
+            fliesUntil = null;
+            GotOn(now);
+        }
+    }
+
+    /// <summary>
+    /// The Helpers that walk, one for a player at the most while a player has one helper key: the Host's list. They are
+    /// in no file.
+    /// </summary>
+    public sealed class Helpers
+    {
+        private readonly List<Helper> all = new List<Helper>();
+
+        public IReadOnlyList<Helper> All => all;
+
+        public Helper Of(int owner) => all.Find(one => one.Owner == owner);
+
+        /// <summary>This player's Helper of this kind; one that was not out comes out at its next step.</summary>
+        public Helper Call(int owner, HelperKind kind)
+        {
+            Helper helper = Of(owner);
+            if (helper?.Kind == kind)
+                return helper;
+            Remove(owner);
+            helper = new Helper(owner, kind);
+            all.Add(helper);
+            return helper;
+        }
+
+        /// <summary>This player hit this Mob with a baton.</summary>
+        public void Mark(int owner, int mob) => Of(owner)?.Mark(mob);
+
+        /// <summary>It is gone. False if none was out.</summary>
+        public bool Remove(int owner) => all.RemoveAll(one => one.Owner == owner) > 0;
+
+        /// <summary>A restart, and the World closing.</summary>
+        public void Clear() => all.Clear();
+    }
+}

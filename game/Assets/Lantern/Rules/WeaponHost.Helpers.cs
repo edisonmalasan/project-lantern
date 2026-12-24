@@ -1,0 +1,112 @@
+using System;
+
+namespace Lantern.Rules
+{
+    public sealed partial class WeaponHost
+    {
+        /// <summary>
+        /// The Helpers that walk, as the Host has them. It takes away: Forget for who has left, CheckHelper when a bag
+        /// changes, Clear at a restart and when the World closes. The Host steps each one, and HelperHit says what a
+        /// hit of its does.
+        /// </summary>
+        public Helpers Helpers { get; } = new Helpers();
+
+        // A player has one helper key: the Kettle brings the box back, and the box the Kettle.
+        private void CallHelper(Blow blow)
+        {
+            if (blow.Held != blow.Weapon || !(HelperKind.Find(blow.Weapon) is HelperKind kind))
+                return;
+            Boxes.Remove(blow.Player);
+            Helpers.Call(blow.Player, kind);
+        }
+
+        /// <summary>A player's PC says that the baton of this use was held: their Helper is sent to this Spot.</summary>
+        public HitRefusal Order(int player, int use, World world, Spot spot, Body seen, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return HitRefusal.UnknownUse;
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+            // Only the baton that called it sends it, and each swing once.
+            Helper helper = Helpers.Of(player);
+            if (helper == null || made.Blow.Weapon != helper.Kind.Weapon || made.Planted)
+                return HitRefusal.UnknownUse;
+            float x = spot.X + 0.5f, y = spot.Y + 0.5f;
+            if (!seen.IsWithin(helper.Kind.OrderFar + OrderSlack, x, y))
+                return HitRefusal.TooFar;
+            if (!world.Contains(spot) || CellCast.First(world, seen.X, seen.Y, x, y, 0f, false) != null)
+                return HitRefusal.NothingThere;
+            helper.Order(spot, now);
+            made.Planted = true;
+            return HitRefusal.None;
+        }
+
+        /// <summary>
+        /// A player's PC says that a use hit the Helper of `owner`, their own or a friend's: it flies where they aimed.
+        /// The first kick counts.
+        /// </summary>
+        public HitRefusal Kick(int player, int use, int owner, World world, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return HitRefusal.UnknownUse;
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+            Helper helper = Helpers.Of(owner);
+            if (helper == null)
+                return HitRefusal.NothingThere;
+
+            Weapon weapon = Weapon.Find(made.Blow.Weapon);
+            bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;
+            if (shot && (made.Struck.Count > 0 || made.Stuck))
+                return HitRefusal.AlreadyHit;
+            if (!CanReach(player, made, helper.Body, world, now))
+                return HitRefusal.TooFar;
+            if (!helper.Kick(made.Blow.DirX, made.Blow.DirY, now))
+                return helper.Mood == HelperMood.Flies ? HitRefusal.TooLate : HitRefusal.NothingThere;
+            made.Stuck |= shot;
+            return HitRefusal.None;
+        }
+
+        // Whether this use can have hit something there, by the way its weapon reaches.
+        private bool CanReach(int player, Made made, Body target, World world, double now)
+        {
+            Weapon weapon = Weapon.Find(made.Blow.Weapon);
+            Power power = weapon.Of(made.Blow.Strength);
+            switch (weapon.Style)
+            {
+                case HandStyle.Wound:
+                case HandStyle.Candle:
+                    return FromFlight(made.Blow, power, target, now) <= TargetRadius + Beyond;
+                case HandStyle.Once:
+                    return FromLine(made.Blow, LowNote.Strike(world, made.Blow), target) <= Beyond;
+                case HandStyle.Throw:
+                    SkipStone stone = StoneOf(player, made.Blow.Use);
+                    if (stone == null)
+                        return false;
+                    stone.FlyTo(world, now);
+                    for (double at = Math.Max(made.Blow.Time, now - Late); at <= Math.Min(now, stone.EndsAt); at += FlightStep)
+                    {
+                        StoneState state = stone.At(world, at);
+                        if (Gap(target, state.X, state.Y) <= TargetRadius + Beyond)
+                            return true;
+                    }
+                    return false;
+                default:
+                    return Gap(target, made.Blow.X, made.Blow.Y) <= power.Reach * made.Blow.Size + Beyond;
+            }
+        }
+
+        /// <summary>What a hit of a Helper does to one Mob that its step names. It gives no Light.</summary>
+        public HitAnswer HelperHit(int enemy, int damage, double now) =>
+            new HitAnswer(HitRefusal.None, Doors.Raised(enemy, damage, now));
+
+        /// <summary>After a bag changed: takes the Helper away if its owner carries no weapon that calls it.</summary>
+        public bool CheckHelper(int player, Bag bag)
+        {
+            Helper helper = Helpers.Of(player);
+            return helper != null && !Carries(bag, helper.Kind.Weapon, helper.Kind.Weapon) && Helpers.Remove(player);
+        }
+    }
+}
