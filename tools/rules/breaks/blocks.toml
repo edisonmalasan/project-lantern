@@ -58,14 +58,14 @@ new = '''new BlockType(BlockKind.Stone, '?', Ground.Firm, 1, ItemKind.Stone, isN
 [[break]]
 name = "Rubble: firm"
 file = "game/Assets/Lantern/Rules/BlockType.cs"
-old = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true)'''
-new = '''new BlockType(BlockKind.Rubble, 'r', Ground.Firm, 1, ItemKind.Rubble, isNatural: true)'''
+old = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true, falls: true)'''
+new = '''new BlockType(BlockKind.Rubble, 'r', Ground.Firm, 1, ItemKind.Rubble, isNatural: true, falls: true)'''
 
 [[break]]
 name = "Rubble: not natural"
 file = "game/Assets/Lantern/Rules/BlockType.cs"
-old = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true)'''
-new = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble)'''
+old = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true, falls: true)'''
+new = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, falls: true)'''
 
 [[break]]
 name = "Silt: firm"

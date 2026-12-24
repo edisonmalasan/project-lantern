@@ -28,7 +28,7 @@ namespace Lantern.Rules
 
         /// <summary>The lands there are. Where two of one line are equal, the one that stands first wins.</summary>
         public static readonly LandTable Real = new LandTable(
-            new Land(LandKind.LongMeadow, LandLine.Meadow, 200),
+            new Land(LandKind.LongMeadow, LandLine.Meadow, 200, new[] { BlockKind.MeadowSoil }),
             new Land(LandKind.Caverns),
             new Land(LandKind.SunkCity),
             new Land(LandKind.OpenSky));
