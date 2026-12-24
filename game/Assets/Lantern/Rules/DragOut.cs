@@ -26,6 +26,8 @@ namespace Lantern.Rules
             if (wasDragged)
                 return false;
             wasDragged = true;
+            // It lies instead of being kept up.
+            hasBurst = false;
             lies = LiesFor;
             return true;
         }

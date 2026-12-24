@@ -229,20 +229,24 @@ new = ''
 [[break]]
 name = "by day it is not cross by itself"
 file = "game/Assets/Lantern/Rules/Temper.cs"
-old = 'else if (inTheDark && sees && hasAWay)'
-new = 'else if (sees && hasAWay)'
+old = '''
+else if (inTheDark)
+            {'''
+new = '''
+else if (inTheDark || sees)
+            {'''
 
 [[break]]
 name = "in the dark it must see somebody"
 file = "game/Assets/Lantern/Rules/Temper.cs"
-old = 'else if (inTheDark && sees && hasAWay)'
-new = 'else if (inTheDark && hasAWay)'
+old = 'if (sees && hasAWay)'
+new = 'if (hasAWay)'
 
 [[break]]
 name = "and have a way to them"
 file = "game/Assets/Lantern/Rules/Temper.cs"
-old = 'else if (inTheDark && sees && hasAWay)'
-new = 'else if (inTheDark && sees)'
+old = 'if (sees && hasAWay)'
+new = 'if (sees)'
 
 [[break]]
 name = "the gate takes its time"

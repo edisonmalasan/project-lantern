@@ -26,7 +26,9 @@ namespace Lantern.Rules
         private static bool IsLoose(Block block) => block.IsSolid && Digging.GroundOf(block.Kind) == Ground.Loose;
 
         // Whether this one gets about in such a Block.
-        private static bool DigsIn(Mob digger, Block block) => IsLoose(block) && !(digger.ShunsBuilt && block.IsPlaced);
+        private static bool DigsIn(Mob digger, Block block) =>
+            (IsLoose(block) || digger.DigsSoil && block.Kind == BlockKind.MeadowSoil)
+            && !(digger.ShunsBuilt && block.IsPlaced);
 
         // Whether nothing is there that keeps it from coming up.
         private static bool IsOpen(Mob digger, Block block) => !block.IsSolid && !(digger.ShunsBuilt && block.IsPlaced);
@@ -134,8 +136,8 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// It looks out from just above the loose ground over it, along a free line. A column with something firm on its
-        /// loose ground is blind.
+        /// It looks out from just above the ground over it that it digs in, along a free line. A column with something
+        /// else on that ground is blind.
         /// </summary>
         public static bool Sees(World world, Spot at, SeenPlayer player, bool inTheDark) =>
             Sees(world, Diver, at, player, inTheDark);
@@ -147,7 +149,7 @@ namespace Lantern.Rules
             for (int x = 0; x < digger.Columns; x++)
             {
                 var eye = new Spot(at.X + x, at.Y + 1);
-                while (IsLoose(world[eye]))
+                while (DigsIn(digger, world[eye]))
                     eye = new Spot(eye.X, eye.Y + 1);
                 // From inside something firm no line is free.
                 if (MobSight.Sees(world, eye.X + 0.5f, eye.Y + 0.5f, player.Body, digger.SightIn(inTheDark)))

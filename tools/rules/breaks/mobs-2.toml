@@ -116,8 +116,8 @@ new = '''if (player.Id < 0)
 [[break]]
 name = "it looks out from over its silt"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'while (IsLoose(world[eye]))'
-new = 'while (IsLoose(world[eye]) && eye.Y < 0)'
+old = 'while (DigsIn(digger, world[eye]))'
+new = 'while (DigsIn(digger, world[eye]) && eye.Y < 0)'
 
 [[break]]
 name = "the Diver sees further in the dark"

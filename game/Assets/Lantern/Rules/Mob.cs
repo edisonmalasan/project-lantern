@@ -96,6 +96,9 @@ namespace Lantern.Rules
         /// <summary>So long a thread can keep it above the ground after a burst (DragOut).</summary>
         public readonly float KeptUpFor;
 
+        /// <summary>It digs in meadow soil too, which is firm ground.</summary>
+        public readonly bool DigsSoil;
+
         /// <summary>It digs in no ground that somebody built, and comes up through none.</summary>
         public bool ShunsBuilt => Attack is BurstShape burst && burst.SparesBuilt;
 
@@ -152,7 +155,7 @@ namespace Lantern.Rules
             float attackSpeed = 0, float shotWidth = 0, MobMoves moves = MobMoves.Walks, int heavyHit = 0,
             float lift = 0, bool dark = false, bool holdsThread = true, HopShape hop = null, float above = 0,
             float weakBack = 1, double stamps = 0, int mostNearOne = 0, double notBefore = 0, float dazzled = 0,
-            int chimneyUnder = 0, float keptUp = 0)
+            int chimneyUnder = 0, float keptUp = 0, bool digsSoil = false)
         {
             Above = above;
             WeakBack = weakBack;
@@ -162,6 +165,7 @@ namespace Lantern.Rules
             Dazzled = dazzled;
             ChimneyUnder = chimneyUnder;
             KeptUpFor = keptUp;
+            DigsSoil = digsSoil;
             Hop = hop;
             Attack = attack;
             Moves = moves;
@@ -241,14 +245,14 @@ namespace Lantern.Rules
             new Mob(MobKind.Crowcoat, "Crowcoat", stage: 1, health: 30, hits: 3, hit: 20, width: 1, height: 1.8f,
                 speed: 5, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f, attack: new SwingShape(far: 2, lasts: 0.2f),
                 sight: 12, threadSight: 0, coins: 4, material: ItemKind.PatchCloth, second: ItemKind.TurnipLantern,
-                special: ItemKind.TurnipGrin, mostNearOne: 2),
+                special: ItemKind.TurnipGrin, mostNearOne: 2, dark: true),
             // It digs as the Silt Diver does, with that one's rules in SiltDiver.
             new Mob(MobKind.ChimneyMole, "Chimney Mole", stage: 1, health: 30, hits: 3, hit: 20, width: 1.2f, height: 1,
                 speed: 4, warning: 0.8f, rest: 1.8f, restAfterWall: 1.8f,
                 attack: new BurstShape(wide: 2, high: 3, lasts: Burst.LastsFor, sparesBuilt: true),
                 sight: 6, threadSight: 0, coins: 4, material: ItemKind.Velvet, second: ItemKind.BrassOre,
                 special: ItemKind.DirtyFingernails, moves: MobMoves.Digs, heavyHit: 40,
-                notBefore: WorldClock.BrightLasts, dazzled: 1, chimneyUnder: 2, keptUp: 3)
+                notBefore: WorldClock.BrightLasts, dazzled: 1, chimneyUnder: 2, keptUp: 3, digsSoil: true)
         };
 
         private static readonly Dictionary<MobKind, Mob> ByKind = All.ToDictionary(mob => mob.Kind);

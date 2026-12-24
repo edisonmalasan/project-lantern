@@ -48,10 +48,10 @@ new = '(int)(damage * WeakBack)'
 name = "a ram stamps before it is cross"
 file = "game/Assets/Lantern/Rules/Temper.cs"
 old = '''
-            else if (!inTheDark && stamps > 0)
+else if (stamps > 0)
                 Stamp(seconds, sees);'''
 new = '''
-            else if (!inTheDark && stamps > 0 && sees)
+else if (stamps > 0 && sees)
                 Rouse();'''
 
 [[break]]
@@ -295,14 +295,20 @@ new = '(MobAct)ReadUpTo(reader, (int)MobAct.Stamps)'
 [[break]]
 name = "the Mole digs in nothing built"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'IsLoose(block) && !(digger.ShunsBuilt && block.IsPlaced)'
-new = 'IsLoose(block)'
+old = '''
+BlockKind.MeadowSoil)
+            && !(digger.ShunsBuilt && block.IsPlaced);'''
+new = 'BlockKind.MeadowSoil);'
 
 [[break]]
 name = "the Silt Diver digs in what is built"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'IsLoose(block) && !(digger.ShunsBuilt && block.IsPlaced)'
-new = 'IsLoose(block) && !block.IsPlaced'
+old = '''
+BlockKind.MeadowSoil)
+            && !(digger.ShunsBuilt && block.IsPlaced);'''
+new = '''
+BlockKind.MeadowSoil)
+            && !block.IsPlaced;'''
 
 [[break]]
 name = "it comes up through no built floor"
@@ -485,3 +491,61 @@ name = "the Fingernails are Ticking"
 file = "game/Assets/Lantern/Rules/Item.cs"
 old = ' or ItemKind.DirtyFingernails => Rarity.Ticking,'
 new = ' => Rarity.Ticking,'
+
+[[break]]
+name = "the way of a big Mob asks for two rows only"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'row < y + high'
+new = 'row < y + 2'
+
+[[break]]
+name = "the walk is not told how high the Mob is"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'Math.Max(2, mob.Rows)'
+new = '2'
+
+[[break]]
+name = "one that is 1 high goes through a gap of 1"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'Math.Max(2, mob.Rows)'
+new = 'mob.Rows'
+
+[[break]]
+name = "a ram goes on stamping when the dark falls"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = '''
+IsStamping = false;
+                if (sees && hasAWay)'''
+new = 'if (sees && hasAWay)'
+
+[[break]]
+name = "a tapped Mole is kept up after it has lain"
+file = "game/Assets/Lantern/Rules/DragOut.cs"
+old = '''
+// It lies instead of being kept up.
+            hasBurst = false;'''
+new = '// It lies instead of being kept up.'
+
+[[break]]
+name = "the Mole looks out from inside its soil and through floors"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'while (DigsIn(digger, world[eye]))'
+new = 'while (IsLoose(world[eye]))'
+
+[[break]]
+name = "the Mole cannot dig meadow soil"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'digger.DigsSoil && block.Kind == BlockKind.MeadowSoil'
+new = 'false'
+
+[[break]]
+name = "every digger digs meadow soil"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'digger.DigsSoil && block.Kind == BlockKind.MeadowSoil'
+new = 'block.Kind == BlockKind.MeadowSoil'
+
+[[break]]
+name = "a Crowcoat comes before it is really dark"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'mostNearOne: 2, dark: true'
+new = 'mostNearOne: 2'

@@ -44,9 +44,14 @@ namespace Lantern.Rules
                 noWay = hasAWay ? 0 : noWay + seconds;
                 IsCross = noWay < MobPatience.InterestLostAfter;
             }
-            else if (inTheDark && sees && hasAWay)
-                Rouse();
-            else if (!inTheDark && stamps > 0)
+            else if (inTheDark)
+            {
+                // Nothing stamps in the dark, also one that had begun by day.
+                IsStamping = false;
+                if (sees && hasAWay)
+                    Rouse();
+            }
+            else if (stamps > 0)
                 Stamp(seconds, sees);
         }
 
