@@ -1,0 +1,212 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lantern.Rules
+{
+    // Steps 4 and 5: chambers to swing in, and the tunnels and shafts that join them.
+    public sealed partial class WorldMaker
+    {
+        private void CutChambers(Chance chance)
+        {
+            foreach (bool isUpper in new[] { false, true })
+                for (int slot = 0; slot < recipe.SlotColumns; slot++)
+                {
+                    bool isCellar = isUpper && slot == cellarSlot, isRoom = !isUpper && slot == roomSlot;
+                    bool isSmall = isCellar || isRoom;
+                    int width = isCellar ? recipe.CellarWidth : isRoom ? recipe.RoomWidth : Pick(chance, recipe.ChamberWidth);
+                    int height = isCellar ? recipe.CellarHeight : isRoom ? recipe.RoomHeight : Pick(chance, recipe.ChamberHeight);
+                    // The outer wall of a small room stays inside the margin too.
+                    int margin = recipe.SlotMargin + (isSmall ? 1 : 0);
+                    Amount rows = isUpper ? recipe.UpperRows : recipe.LowerRows;
+                    var inside = new Area(
+                        chance.Range(SlotStart(slot) + margin, SlotStart(slot + 1) - margin - width),
+                        chance.Range(rows.Least, rows.Most - height + 1), width, height);
+
+                    var chamber = new Chamber(inside, slot, isUpper, isSmall);
+                    plan.Chambers.Add(chamber);
+                    Cut(inside);
+                    if (isSmall)
+                        plan.Reserved.Add(inside.Around(1));
+                    if (isCellar)
+                        AddCellarLedges(chamber);
+                    else if (!isRoom)
+                    {
+                        AddLedges(chance, chamber);
+                        AddHook(chamber);
+                    }
+                    foreach (Area ledge in chamber.Ledges)
+                        LayPlatform(ledge);
+                }
+        }
+
+        private void AddLedges(Chance chance, Chamber chamber)
+        {
+            Area inside = chamber.Inside;
+            int each = inside.Width >= recipe.TwoLedgesFromWidth ? 2 : 1;
+            for (int level = 1; level <= recipe.LedgeLevels; level++)
+            {
+                // Who stands on it needs two free rows.
+                int standing = chamber.Floor + level * recipe.LedgeStep;
+                if (standing + 1 > inside.Top)
+                    return;
+                List<Area> below = chamber.Ledges.FindAll(ledge => ledge.Y == standing - 1 - recipe.LedgeStep);
+                // The lowest ones mostly touch a side wall, where a pipe mouth can be reached from them.
+                bool isLeft = chance.Range(0, 1) == 0;
+                var row = new List<Area>();
+                // The first may stand in the only place that the second could have had. Then both are placed anew.
+                for (int i = 0; row.Count < each; i++)
+                {
+                    if (i == Tries)
+                        throw new NoRoom("a ledge");
+                    bool isAtWall = level == 1 && !chance.OneIn(8);
+                    Area? ledge = PickLedge(chance, chamber, standing - 1, isAtWall, isLeft == (row.Count == 0), row, below);
+                    if (ledge == null)
+                        row.Clear();
+                    else
+                        row.Add(ledge.Value);
+                }
+                chamber.Ledges.AddRange(row);
+            }
+        }
+
+        /// <summary>A shorter one if the length that was drawn fits nowhere.</summary>
+        private Area? PickLedge(Chance chance, Chamber chamber, int row, bool isAtWall, bool isLeft, List<Area> beside, List<Area> below)
+        {
+            Area inside = chamber.Inside;
+            for (int width = Pick(chance, recipe.LedgeWidth); width >= recipe.LedgeWidth.Least; width--)
+            {
+                int last = inside.Right - width + 1;
+                int? x = PickColumn(chance, isAtWall && !isLeft ? last : inside.X, isAtWall && isLeft ? inside.X : last, from =>
+                {
+                    var ledge = new Area(from, row, width, 1);
+                    return !beside.Exists(other => other.ColumnsFrom(ledge) < 1)
+                        && (below.Count == 0 || below.Exists(other => other.ColumnsFrom(ledge) <= recipe.LedgeReach));
+                });
+                if (x != null)
+                    return new Area(x.Value, row, width, 1);
+            }
+            return null;
+        }
+
+        // Two low ledges and a high one between them.
+        private static void AddCellarLedges(Chamber cellar)
+        {
+            Area inside = cellar.Inside;
+            cellar.Ledges.Add(new Area(inside.X + 2, inside.Y + 2, 8, 1));
+            cellar.Ledges.Add(new Area(inside.X + 14, inside.Y + 2, 8, 1));
+            cellar.Ledges.Add(new Area(inside.X + 8, inside.Y + 5, 8, 1));
+        }
+
+        private void AddHook(Chamber chamber)
+        {
+            if (chamber.Inside.Width < recipe.HookFromWidth)
+                return;
+            var hook = new Spot(chamber.Middle, chamber.Floor + recipe.HookRow);
+            while (chamber.Ledges.Exists(ledge => ledge.Contains(hook)))
+                hook = new Spot(hook.X, hook.Y + 1);
+            plan.Finds.Add(new Find(FindKind.Hook, hook));
+        }
+
+        private void CutWays(Chance chance)
+        {
+            foreach (bool isUpper in new[] { false, true })
+                for (int slot = 0; slot + 1 < recipe.SlotColumns; slot++)
+                    JoinNeighbours(ChamberAt(slot, isUpper), ChamberAt(slot + 1, isUpper));
+
+            var slots = new List<int>();
+            for (int slot = 0; slot < recipe.SlotColumns; slot++)
+                if (slot != cellarSlot && slot != roomSlot)
+                    slots.Add(slot);
+            Shuffle(chance, slots);
+            int crossings = Pick(chance, recipe.Crossings);
+            for (int i = 0; i < crossings; i++)
+                JoinUpperToLower(ChamberAt(slots[i], true), ChamberAt(slots[i], false));
+
+            for (int i = 0; i < plan.Entrances.Count; i++)
+            {
+                Area entrance = plan.Entrances[i];
+                Chamber chamber = ChamberAt(SlotOf(entrance.X), true);
+                // The near one is an open hole, so that nobody walks over it without seeing it.
+                CutShaft(entrance.X, chamber.Floor, entrance.Y, hasTop: i > 0);
+                Area inside = chamber.Inside;
+                if (entrance.X < inside.X)
+                    CutTunnel(entrance.X, inside.X - 1, chamber.Floor);
+                else if (entrance.Right > inside.Right)
+                    CutTunnel(inside.Right + 1, entrance.Right, chamber.Floor);
+            }
+        }
+
+        private Chamber ChamberAt(int slot, bool isUpper) =>
+            plan.Chambers.Find(chamber => chamber.Slot == slot && chamber.IsUpper == isUpper);
+
+        private void JoinNeighbours(Chamber left, Chamber right)
+        {
+            int from = left.Inside.Right + 1, to = right.Inside.X - 1;
+            if (left.Floor == right.Floor)
+            {
+                CutTunnel(from, to, left.Floor);
+                return;
+            }
+            int shaft = ShaftAround((from + to) / 2);
+            CutTunnel(from, shaft + recipe.ShaftWidth - 1, left.Floor);
+            CutTunnel(shaft, to, right.Floor);
+            int low = Math.Min(left.Floor, right.Floor), high = Math.Max(left.Floor, right.Floor);
+            CutShaft(shaft, low, high - 1);
+        }
+
+        private void JoinUpperToLower(Chamber upper, Chamber lower)
+        {
+            int from = ShaftAround(upper.Middle), to = ShaftAround(lower.Middle);
+            CutTunnel(Math.Min(from, to), Math.Max(from, to) + recipe.ShaftWidth - 1, recipe.CrossingRow);
+            CutShaft(from, recipe.CrossingRow, upper.Floor - 1);
+            CutShaft(to, lower.Floor, recipe.CrossingRow - 1);
+        }
+
+        private int ShaftAround(int column) => column - 1;
+
+        private void CutTunnel(int from, int to, int floor)
+        {
+            var space = new Area(from, floor, to - from + 1, recipe.TunnelHeight);
+            Cut(space);
+            plan.Ways.Add(new Way(space, isShaft: false));
+        }
+
+        /// <summary>
+        /// From the row in which a player stands at the bottom to the platform at the top, if it has one. The others are
+        /// counted from below, so that in a chamber they lie in the same rows as its ledges.
+        /// </summary>
+        private void CutShaft(int x, int floor, int top, bool hasTop = true)
+        {
+            var space = new Area(x, floor, recipe.ShaftWidth, top - floor + 1);
+            Cut(space);
+            plan.Ways.Add(new Way(space, isShaft: true));
+            for (int y = floor + recipe.LedgeStep - 1; y < top; y += recipe.LedgeStep)
+                LayPlatform(new Area(x, y, recipe.ShaftWidth, 1));
+            if (hasTop)
+                LayPlatform(new Area(x, top, recipe.ShaftWidth, 1));
+        }
+
+        /// <summary>Takes the ground out and leaves the wall behind it. Platforms that are there already stay.</summary>
+        private void Cut(Area area)
+        {
+            for (int x = area.X; x <= area.Right; x++)
+                for (int y = area.Y; y <= area.Top; y++)
+                {
+                    var spot = new Spot(x, y);
+                    if (world[spot].IsSolid)
+                        world[spot] = world[spot].Dug();
+                }
+        }
+
+        // Laid by nature, so to say: it does not count as built by a player.
+        private void LayPlatform(Area area)
+        {
+            for (int x = area.X; x <= area.Right; x++)
+            {
+                var spot = new Spot(x, area.Y);
+                if (!plan.Finds.Exists(find => find.Kind == FindKind.Hook && find.Spot == spot))
+                    world[spot] = new Block(BlockKind.Timber, BlockShape.Platform, world[spot].Wall);
+            }
+        }
+    }
+}

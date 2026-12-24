@@ -45,7 +45,9 @@ namespace Lantern.Rules
         /// <summary>A ceiling that climbs to the left.</summary>
         CeilingRisesLeft = 4,
         /// <summary>The bottom half.</summary>
-        Half = 5
+        Half = 5,
+        /// <summary>A thin board at the top: you stand on it, jump up through it, and no thread holds.</summary>
+        Platform = 6
     }
 
     /// <summary>What has turned a Block. It keeps its kind. The numbers are saved, as above.</summary>
@@ -62,7 +64,7 @@ namespace Lantern.Rules
     {
         internal const BlockKind NewestKind = BlockKind.ColdIronOre;
         internal const WallKind NewestWall = WallKind.Stone;
-        internal const BlockShape NewestShape = BlockShape.Half;
+        internal const BlockShape NewestShape = BlockShape.Platform;
         internal const Sickness NewestSickness = Sickness.Hurry;
 
         public readonly BlockKind Kind;
@@ -82,8 +84,14 @@ namespace Lantern.Rules
         /// <summary>A player put it here, so no spreading evil may take it.</summary>
         public bool IsPlaced => (Marks & PlacedBit) != 0;
 
+        /// <summary>Nobody walks or falls into it. A Platform lets everybody through, except feet from above.</summary>
+        internal bool IsSolid => CarriesFeet && Shape != BlockShape.Platform;
+
+        /// <summary>One can stand on it.</summary>
+        internal bool CarriesFeet => Kind != BlockKind.None && !IsOff;
+
         /// <summary>The Tether can take hold of it.</summary>
-        public bool HoldsThread => !IsOff && Digging.GroundOf(Kind) >= Ground.Firm;
+        public bool HoldsThread => !IsOff && Shape != BlockShape.Platform && Digging.GroundOf(Kind) >= Ground.Firm;
 
         /// <summary>A natural Block, as the World maker puts it. What a player builds comes from Placed.</summary>
         public Block(BlockKind kind, BlockShape shape = BlockShape.Full, WallKind wall = WallKind.None)

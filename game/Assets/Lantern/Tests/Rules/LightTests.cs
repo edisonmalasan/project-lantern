@@ -68,7 +68,8 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void BehindAWallOfOneBlockItIsDimmer([Values] BlockShape shape)
+        public void BehindAWallOfOneBlockItIsDimmer([Values(BlockShape.Full, BlockShape.RisesRight, BlockShape.RisesLeft,
+            BlockShape.CeilingRisesRight, BlockShape.CeilingRisesLeft, BlockShape.Half)] BlockShape shape)
         {
             Light light = Worked(WithWall(43, new Block(BlockKind.Stone, shape)), LightSource.Lamp(Middle));
 
@@ -84,6 +85,14 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(20, on[new Spot(47, 30)]);
             Assert.AreEqual(60, off[new Spot(47, 30)]);
+        }
+
+        [Test]
+        public void APlatformTakesWhatAirTakes()
+        {
+            Light light = Worked(WithWall(46, new Block(BlockKind.Timber, BlockShape.Platform)), LightSource.Lamp(Middle));
+
+            Assert.AreEqual(60, light[new Spot(47, 30)]);
         }
 
         [Test]
@@ -302,6 +311,18 @@ namespace Lantern.Tests.Rules
                 for (int x = 0; x < 80; x++)
                     world[new Spot(x, y)] = new Block(BlockKind.Stone);
             world[new Spot(40, 30)] = new Block(BlockKind.Stone).Switched(true);
+
+            Assert.AreEqual(60, Worked(world, Light.DaylightInTheBright)[new Spot(40, 30)]);
+        }
+
+        [Test]
+        public void APlatformUnderTheOpenSkyHasDaylightInIt()
+        {
+            var world = new World(80, 60);
+            for (int y = 0; y < 60; y++)
+                for (int x = 0; x < 80; x++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            world[new Spot(40, 30)] = new Block(BlockKind.Timber, BlockShape.Platform);
 
             Assert.AreEqual(60, Worked(world, Light.DaylightInTheBright)[new Spot(40, 30)]);
         }
