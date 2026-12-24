@@ -436,6 +436,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all 213 names of step 1 have their PASS. The three built back walls of stone, brick and glass (#59) are new, in [walls.png](walls.png), and wait for theirs. The last ones are in [again.png](again.png) and [timber-group.png](timber-group.png). They were judged as still pictures; none has been seen in the running game yet.
+**Art Director:** all 216 names have their PASS, also the three built back walls of stone, brick and glass (#59), in [walls.png](walls.png). The last ones are in [again.png](again.png) and [timber-group.png](timber-group.png). They were judged as still pictures; none has been seen in the running game yet.
 
 **Next:** nothing. Every name on the list is drawn; what comes back is drawn again.
