@@ -167,6 +167,29 @@ namespace Lantern.Tests.Rules
             saver.Finish(Evening);
         }
 
+        /// <summary>Else the clean-up of memory would stop the game, which this is all about.</summary>
+        [Test]
+        public void TheNextSaveUsesTheSameMemoryForItsCopies()
+        {
+            long Taken()
+            {
+                foreach (Chunk chunk in world.World.Chunks)
+                    world.World[chunk.Corner] = new Block(world.World[chunk.Corner].Kind == BlockKind.Timber ? BlockKind.Stone : BlockKind.Timber);
+                saver.Ask();
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                saver.Continue(Evening, 11);
+                long taken = GC.GetAllocatedBytesForCurrentThread() - before;
+                Assert.AreEqual(1, saver.ChunksLeft);
+                saver.Finish(Evening);
+                Assert.AreEqual(Now, OnDisk());
+                return taken;
+            }
+
+            // A Chunk is 6 KB.
+            Assert.Greater(Taken(), 60_000);
+            Assert.Less(Taken(), 20_000);
+        }
+
         [Test]
         public void OnlyWhatChangedIsCopiedAgain()
         {

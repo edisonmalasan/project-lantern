@@ -11,6 +11,11 @@ namespace Lantern.Rules
         private readonly byte[][] chunks;
         private readonly int[] versions;
 
+        // Memory of earlier copies, used again. Else the clean-up of it would stop the game for some milliseconds.
+        // Taken while a World is copied and given back while it is packed: never both at once.
+        private const int MostSpare = 1024;
+        private readonly Stack<Block[]> spare = new Stack<Block[]>();
+
         public PackedWorld(World world)
         {
             World = world;
@@ -21,6 +26,14 @@ namespace Lantern.Rules
         public IReadOnlyList<byte[]> Chunks => chunks;
 
         public bool IsOld(int chunk) => versions[chunk] != World.VersionAt(chunk);
+
+        public Block[] TakeSpare() => spare.Count > 0 ? spare.Pop() : new Block[Chunk.Size * Chunk.Size];
+
+        public void GiveBack(Block[] blocks)
+        {
+            if (spare.Count < MostSpare)
+                spare.Push(blocks);
+        }
 
         public void Remember(int chunk, int version, byte[] packed)
         {
@@ -85,7 +98,7 @@ namespace Lantern.Rules
         {
             if (!isMissing[chunk])
                 return;
-            var blocks = new Block[Chunk.Size * Chunk.Size];
+            Block[] blocks = packed.TakeSpare();
             packed.World.CopyOut(chunk, blocks);
             copies.Add((chunk, packed.World.VersionAt(chunk), blocks));
             isMissing[chunk] = false;
@@ -103,7 +116,10 @@ namespace Lantern.Rules
         public PackedWorld Pack()
         {
             foreach ((int chunk, int version, Block[] blocks) in copies)
+            {
                 packed.Remember(chunk, version, PackedChunk.Write(packed.World, chunk, blocks));
+                packed.GiveBack(blocks);
+            }
             return packed;
         }
     }

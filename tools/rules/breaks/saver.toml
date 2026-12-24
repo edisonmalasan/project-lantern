@@ -130,6 +130,13 @@ new = '''if (ChunksLeft <= 1)
 '''
 
 [[break]]
+name = "PackedWorld: memory is used again"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = '''                packed.GiveBack(blocks);
+'''
+new = ''
+
+[[break]]
 name = "Saver: who asks before it has begun gets the same"
 file = "game/Assets/Lantern/Rules/Saver.cs"
 old = 'waiting ??= new Saving()'
