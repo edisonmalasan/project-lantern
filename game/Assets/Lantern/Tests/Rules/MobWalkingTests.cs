@@ -219,14 +219,15 @@ namespace Lantern.Tests.Rules
         [TestCaseSource(nameof(Walkers))]
         public void ItDropsThroughAPlatformToAPlayerBelow(MobKind kind)
         {
+            // The empty row on top is for its head.
             Scene scene = Draw(
+                "..........",
                 "..m.......",
                 "----------",
                 "..........",
                 "..........",
                 "......p...",
                 "##########");
-            scene.Mob = new Spot(2, 5);
 
             Assert.IsTrue(Way(scene, Mob.Of(kind)).Reaches);
         }
