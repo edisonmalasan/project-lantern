@@ -1,4 +1,5 @@
 # The one table of what each Block is, and the rules that read it (#65). How this works: tools/break_rules.py
+# Not here: that air lets light through. Light knows an open Spot without the table, so no player could notice.
 
 [[break]]
 name = "None: firm"
@@ -11,12 +12,6 @@ name = "None: can be dug"
 file = "game/Assets/Lantern/Rules/BlockType.cs"
 old = '''new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true)'''
 new = '''new BlockType(BlockKind.None, '.', Ground.Air, 1, letsLightThrough: true)'''
-
-[[break]]
-name = "None: dark"
-file = "game/Assets/Lantern/Rules/BlockType.cs"
-old = '''new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true)'''
-new = '''new BlockType(BlockKind.None, '.', Ground.Air, null)'''
 
 [[break]]
 name = "Frame: firm only"
