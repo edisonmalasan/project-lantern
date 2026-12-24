@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
@@ -63,27 +62,40 @@ namespace Lantern.Rules
             if (tuning == null)
                 throw new ArgumentNullException(nameof(tuning));
             var look = new Look(x, y, aimX, aimY, pointed, facing, tuning);
+            // An aim that is no number points nowhere.
+            if (!float.IsFinite(look.AlongX + look.AlongY))
+                return new ThreadChoice(ThreadRefusal.None, default);
 
-            var faces = new List<(float Rank, float Score, Face Face)>();
-            foreach (Spot spot in Around(world, x, y, tuning.Reach))
-            {
-                if (!world[spot].HoldsThread)
-                    continue;
-                foreach (CellShape.Side side in CellShape.Of(world[spot].Shape).Sides)
+            // This runs in every picture, so no list is made: the best so far is kept, and the clear view, which costs
+            // the most, is asked only of one that would be better.
+            ThreadHold? best = null;
+            float bestScore = 0, bestRank = 0;
+            Area near = Around(world, x, y, tuning.Reach);
+            for (int cx = near.X; cx <= near.Right; cx++)
+                for (int cy = near.Y; cy <= near.Top; cy++)
                 {
-                    if (!Seen(world, look, spot, side, tuning.Reach, out Face face))
+                    var spot = new Spot(cx, cy);
+                    Block block = world[spot];
+                    if (!block.HoldsThread)
                         continue;
-                    float score = face.Degrees / look.Widest + tuning.NearnessWeight * face.Distance / tuning.Reach;
-                    bool isHeld = held is ThreadHold now && now.Spot == spot && now.Side == side.Name;
-                    faces.Add((isHeld ? score - tuning.Stickiness : score, score, face));
+                    foreach (CellShape.Side side in CellShape.Of(block.Shape).Sides)
+                    {
+                        if (!Seen(world, look, spot, side, tuning.Reach, out Face face))
+                            continue;
+                        float score = face.Degrees / look.Widest + tuning.NearnessWeight * face.Distance / tuning.Reach;
+                        bool isHeld = held is ThreadHold now && now.Spot == spot && now.Side == side.Name;
+                        float rank = isHeld ? score - tuning.Stickiness : score;
+                        if (best is ThreadHold other
+                            && (rank > bestRank || rank == bestRank && Order(face.Hold, other) > 0))
+                            continue;
+                        if (!IsInView(world, x, y, face.Hold))
+                            continue;
+                        best = face.Hold;
+                        bestScore = score;
+                        bestRank = rank;
+                    }
                 }
-            }
-            // Best first, and only as many are looked at as it takes to find one in clear view.
-            faces.Sort((a, b) => a.Rank != b.Rank ? a.Rank.CompareTo(b.Rank) : Order(a.Face.Hold, b.Face.Hold));
-            foreach ((float Rank, float Score, Face Face) one in faces)
-                if (IsInView(world, x, y, one.Face.Hold))
-                    return new ThreadChoice(one.Face.Hold, one.Score);
-            return WhyNot(world, look, tuning);
+            return best is ThreadHold taken ? new ThreadChoice(taken, bestScore) : WhyNot(world, look, tuning);
         }
 
         /// <summary>
@@ -107,9 +119,13 @@ namespace Lantern.Rules
         /// Whether a hook or lamp post is taken in place of the Block, by their scores. Whichever of the two is chosen
         /// now keeps it unless the other is clearly better.
         /// </summary>
-        public static bool HookWins(float hook, bool hookIsChosen, float block, bool blockIsChosen, ThreadTuning tuning) =>
-            hook - tuning.HookMargin - (hookIsChosen ? tuning.Stickiness : 0)
-            <= block - (blockIsChosen ? tuning.Stickiness : 0);
+        public static bool HookWins(float hook, bool hookIsChosen, float block, bool blockIsChosen, ThreadTuning tuning)
+        {
+            if (tuning == null)
+                throw new ArgumentNullException(nameof(tuning));
+            return hook - tuning.HookMargin - (hookIsChosen ? tuning.Stickiness : 0)
+                <= block - (blockIsChosen ? tuning.Stickiness : 0);
+        }
 
         // Whether this side faces the player, is within reach and within the help.
         private static bool Seen(World world, Look look, Spot spot, CellShape.Side side, float reach, out Face face)
@@ -146,44 +162,48 @@ namespace Lantern.Rules
                 look.Y + look.AlongY * far, 0, platformsStop: false);
             if (ahead is CellHit met && world.Contains(met.Spot))
             {
-                if (!world[met.Spot].HoldsThread)
-                    return new ThreadChoice(Why(world[met.Spot]), met.Spot);
                 foreach (CellShape.Side side in CellShape.Of(world[met.Spot].Shape).Sides)
                 {
                     if (side.Name != met.Side)
                         continue;
+                    // The aim reaches it, though not the middle of its side, maybe. One a rough aim never takes is
+                    // passed over, whatever it is.
                     Seen(world, look, met.Spot, side, tuning.Reach, out Face face);
-                    if (face.Distance > tuning.Reach)
-                        return new ThreadChoice(ThreadRefusal.TooFar, met.Spot);
-                    // The aim reaches it, though not the middle of its side. One a rough aim never takes is passed over.
                     if (MayTake(look, face.Hold, side))
-                        return new ThreadChoice(ThreadRefusal.Covered, met.Spot);
+                        return new ThreadChoice(Refused(world[met.Spot], face.Distance, tuning), met.Spot);
                 }
             }
 
             Face? nearest = null;
-            foreach (Spot spot in Around(world, look.X, look.Y, far))
-            {
-                Block block = world[spot];
-                // A Platform is not in the thread's way, so it is no reason either.
-                if (!block.CarriesFeet || block.Shape == BlockShape.Platform)
-                    continue;
-                foreach (CellShape.Side side in CellShape.Of(block.Shape).Sides)
+            Area near = Around(world, look.X, look.Y, far);
+            for (int cx = near.X; cx <= near.Right; cx++)
+                for (int cy = near.Y; cy <= near.Top; cy++)
                 {
-                    if (!Seen(world, look, spot, side, far, out Face face))
+                    var spot = new Spot(cx, cy);
+                    Block block = world[spot];
+                    // A Platform is not in the thread's way, so it is no reason either.
+                    if (!block.CarriesFeet || block.Shape == BlockShape.Platform)
                         continue;
-                    if (nearest is Face best && (face.Degrees > best.Degrees
-                        || face.Degrees == best.Degrees && face.Distance >= best.Distance))
-                        continue;
-                    nearest = face;
+                    foreach (CellShape.Side side in CellShape.Of(block.Shape).Sides)
+                    {
+                        if (!Seen(world, look, spot, side, far, out Face face))
+                            continue;
+                        if (nearest is Face best && (face.Degrees > best.Degrees
+                            || face.Degrees == best.Degrees && face.Distance >= best.Distance))
+                            continue;
+                        nearest = face;
+                    }
                 }
-            }
             if (!(nearest is Face found))
                 return new ThreadChoice(ThreadRefusal.None, default);
             Spot at = found.Hold.Spot;
-            return new ThreadChoice(!world[at].HoldsThread ? Why(world[at])
-                : found.Distance > tuning.Reach ? ThreadRefusal.TooFar : ThreadRefusal.Covered, at);
+            return new ThreadChoice(Refused(world[at], found.Distance, tuning), at);
         }
+
+        // Why a Block that was not taken was not: it does not hold, or is too far, or else something is in the way.
+        private static ThreadRefusal Refused(Block block, float distance, ThreadTuning tuning) =>
+            !block.HoldsThread ? Why(block)
+            : distance > tuning.Reach ? ThreadRefusal.TooFar : ThreadRefusal.Covered;
 
         // Why a Block that no thread holds does not.
         internal static ThreadRefusal Why(Block block) =>
@@ -193,13 +213,11 @@ namespace Lantern.Rules
             spot.X + (float)(side.X + side.ToX) / 2, spot.Y + (float)(side.Y + side.ToY) / 2);
 
         // The Spots of the World that could have something within this far of the place.
-        private static IEnumerable<Spot> Around(World world, float x, float y, float far)
+        private static Area Around(World world, float x, float y, float far)
         {
             int left = Math.Max(0, (int)Math.Floor(x - far) - 1), right = Math.Min(world.Width - 1, (int)Math.Floor(x + far) + 1);
             int low = Math.Max(0, (int)Math.Floor(y - far) - 1), high = Math.Min(world.Height - 1, (int)Math.Floor(y + far) + 1);
-            for (int cx = left; cx <= right; cx++)
-                for (int cy = low; cy <= high; cy++)
-                    yield return new Spot(cx, cy);
+            return new Area(left, low, right - left + 1, high - low + 1);
         }
 
         // Which of two holds that are as good comes first: the same on every PC.
