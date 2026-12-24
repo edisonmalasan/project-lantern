@@ -55,6 +55,38 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void MyPlacingShowsTheShapeIAskedFor()
+        {
+            guess.Place(Free, BlockKind.Timber, BlockShape.Half, Player, Nobody, out _);
+
+            Assert.AreEqual(default(Block).Placed(BlockKind.Timber, BlockShape.Half), mine[Free]);
+        }
+
+        [Test]
+        public void ARepeatedAnswerDoesNotCountForTheRequestThatStillWaits()
+        {
+            BlockRequest place = Place(BlockKind.Timber);
+            guess.Hear(Ask(place));
+            Dig();
+
+            guess.Hear(Ask(place));
+            guess.Hear(Ground, truth[Ground].Switched(true));
+
+            Assert.AreEqual(BlockKind.None, mine[Ground].Kind, "The dig has no answer yet.");
+        }
+
+        [Test]
+        public void AnAnswerThatComesFirstCountsForItsOwnRequestOnly()
+        {
+            Place(BlockKind.Timber);
+            guess.Hear(Ask(Dig()));
+
+            guess.Hear(Free, default);
+
+            Assert.AreEqual(BlockKind.Timber, mine[Free].Kind, "The placing has no answer yet.");
+        }
+
+        [Test]
         public void WhatTheRulesForbidHereIsNotEvenShown()
         {
             Assert.AreEqual(Refusal.NothingThere, guess.Dig(Free, 1, Player, out _));
@@ -173,7 +205,8 @@ namespace Lantern.Tests.Rules
         }
 
         // A Host whose own player digs too, and three Guests. Everything is late, some requests come twice, a Mob only
-        // the Host sees stands in the way, and the World changes by itself.
+        // the Host sees stands in the way, the World changes by itself, some requests overtake others, and now and then
+        // a Guest leaves and comes back.
         [Test]
         public void AtTheEndEveryPCHasTheSameWorld([Range(1, 40)] int seed)
         {
@@ -185,9 +218,11 @@ namespace Lantern.Tests.Rules
 
             for (int guest = 1; guest < RandomGame.Players; guest++)
                 AssertEqual(game.Truth, game.Mine[guest]);
-            game.AssertEveryBlockCameOutOnce();
+            game.AssertEveryBlockIsAccountedFor();
 
             // Otherwise the game was too tame to prove anything.
+            Assert.Greater(game.TimesLeft, 0, "times a Guest left");
+            Assert.Greater(game.TimesOvertaken, 0, "requests that came after a later one");
             Assert.Greater(game.TimesDifferent, 100, "ticks on which a guess was not yet the truth");
             foreach (Refusal refusal in new[] { Refusal.None, Refusal.NothingThere, Refusal.Taken, Refusal.SomebodyThere, Refusal.AlreadyAnswered })
                 Assert.Greater(game.Answers.Count(answer => answer == refusal), 0, $"answers of the kind {refusal}");
@@ -231,7 +266,7 @@ namespace Lantern.Tests.Rules
             public readonly World Truth = new World(Size, Size);
             public readonly World[] Mine = new World[Players];
             public readonly List<Refusal> Answers = new List<Refusal>();
-            public int TimesDifferent;
+            public int TimesDifferent, TimesLeft, TimesOvertaken;
 
             private readonly Random random;
             private readonly BlockHost host;
@@ -239,7 +274,13 @@ namespace Lantern.Tests.Rules
             private readonly Line[] toHost = new Line[Players], toGuest = new Line[Players];
             // Where each player is on their own PC, and where the Host sees them. The last body is the Mob.
             private readonly Body[] places = new Body[Players + 1], seen = new Body[Players + 1];
-            private readonly Dictionary<BlockKind, int> shouldBeThere = new Dictionary<BlockKind, int>();
+
+            // The books are kept apart from the code under test. A request is a promise of at most one Block, however
+            // often it comes: so digs and placings are counted for each request once, whatever the Host said.
+            private readonly Dictionary<BlockKind, int> madeByTheWorld = new Dictionary<BlockKind, int>();
+            private readonly Dictionary<(int Player, int Visit, int Number), (BlockKind Kind, int Change)> books =
+                new Dictionary<(int, int, int), (BlockKind, int)>();
+            private readonly int[] visit = new int[Players], highest = new int[Players];
             private int now, hostNumber;
 
             public RandomGame(int seed)
@@ -259,7 +300,7 @@ namespace Lantern.Tests.Rules
                     Truth[spot] = block;
                     foreach (World world in Mine)
                         world[spot] = block;
-                    Count(block.Kind, 1);
+                    Made(block.Kind, 1);
                 }
                 for (int i = 0; i < places.Length; i++)
                     places[i] = seen[i] = Somewhere();
@@ -288,16 +329,34 @@ namespace Lantern.Tests.Rules
                 HostActs();
                 for (int guest = 1; guest < Players; guest++)
                 {
+                    if (random.Next(400) == 0)
+                        LeaveAndComeBack(guest);
                     GuestActs(guest);
                     if (AllSpots().Any(spot => Truth[spot] != Mine[guest][spot]))
                         TimesDifferent++;
                 }
             }
 
-            public void AssertEveryBlockCameOutOnce()
+            public void AssertEveryBlockIsAccountedFor()
             {
                 foreach (BlockKind kind in Kinds)
-                    Assert.AreEqual(shouldBeThere[kind], AllSpots().Count(spot => Truth[spot].Kind == kind), $"{kind} left");
+                    Assert.AreEqual(madeByTheWorld[kind] + books.Values.Where(entry => entry.Kind == kind).Sum(entry => entry.Change),
+                        AllSpots().Count(spot => Truth[spot].Kind == kind), $"{kind} left");
+            }
+
+            // The connection takes everything on its way along. Back again, the Guest gets the World as it is.
+            private void LeaveAndComeBack(int guest)
+            {
+                TimesLeft++;
+                host.Forget(guest);
+                visit[guest]++;
+                highest[guest] = 0;
+                toHost[guest] = new Line();
+                toGuest[guest] = new Line();
+                Mine[guest] = new World(Size, Size);
+                foreach (Spot spot in AllSpots())
+                    Mine[guest][spot] = Truth[spot];
+                guesses[guest] = new BlockGuess(Mine[guest]);
             }
 
             private void HostActs()
@@ -323,18 +382,32 @@ namespace Lantern.Tests.Rules
                 if (refusal != Refusal.None)
                     return;
                 for (int times = random.Next(5) == 0 ? 2 : 1; times > 0; times--)
-                    toHost[guest].Send(now + random.Next(1, 12), () => Decide(guest, request));
+                    toHost[guest].Send(now + random.Next(1, 12), () => Decide(guest, request), mayOvertake: random.Next(4) == 0);
             }
 
             private void Decide(int player, BlockRequest request)
             {
+                Block before = Truth[request.Spot];
+                bool isLate = request.Number <= highest[player];
+                highest[player] = Math.Max(highest[player], request.Number);
+
                 BlockAnswer answer = host.Decide(player, request, seen[player], seen.Where((_, i) => i != player).ToArray());
                 Answers.Add(answer.Refusal);
-                if (answer.Refusal == Refusal.None)
+                bool isYes = answer.Refusal == Refusal.None;
+                var name = (player, visit[player], request.Number);
+                if (isLate)
                 {
-                    Count(request.IsDig ? answer.CameOut : request.Kind, request.IsDig ? -1 : 1);
-                    Tell(answer.Spot, answer.Truth, except: player);
+                    Assert.AreEqual(Refusal.AlreadyAnswered, answer.Refusal, $"request {name}");
+                    if (!books.ContainsKey(name))
+                        TimesOvertaken++;
                 }
+                Assert.AreEqual(isYes && request.IsDig ? before.Kind : BlockKind.None, answer.CameOut, $"what came out for {name}");
+                if (!isYes)
+                    Assert.AreEqual(before, Truth[request.Spot], $"changed by a no to {name}");
+                if (!books.ContainsKey(name))
+                    books[name] = !isYes ? (BlockKind.None, 0) : request.IsDig ? (before.Kind, -1) : (request.Kind, 1);
+                if (isYes)
+                    Tell(answer.Spot, answer.Truth, except: player);
                 if (player != 0)
                     toGuest[player].Send(now + random.Next(1, 12), () => guesses[player].Hear(answer));
             }
@@ -353,8 +426,8 @@ namespace Lantern.Tests.Rules
                 if (before.Kind == BlockKind.None && after.Kind == BlockKind.None)
                     return;
                 Truth[spot] = after;
-                Count(before.Kind, -1);
-                Count(after.Kind, 1);
+                Made(before.Kind, -1);
+                Made(after.Kind, 1);
                 Tell(spot, after, except: 0);
             }
 
@@ -368,10 +441,10 @@ namespace Lantern.Tests.Rules
                 }
             }
 
-            private void Count(BlockKind kind, int change)
+            private void Made(BlockKind kind, int change)
             {
-                shouldBeThere.TryGetValue(kind, out int count);
-                shouldBeThere[kind] = count + change;
+                madeByTheWorld.TryGetValue(kind, out int count);
+                madeByTheWorld[kind] = count + change;
             }
 
             private Body Somewhere() => new Body(3 + 4 * (float)random.NextDouble(), 3 + 4 * (float)random.NextDouble(), 0.8f, 0.8f);
@@ -382,22 +455,25 @@ namespace Lantern.Tests.Rules
                 from x in Enumerable.Range(0, Size) from y in Enumerable.Range(0, Size) select new Spot(x, y);
         }
 
-        // One way between two PCs: late, but always in order.
+        // One way between two PCs: late, and in order unless a message may overtake the others.
         private sealed class Line
         {
-            private readonly Queue<(int When, Action What)> messages = new Queue<(int, Action)>();
+            private readonly List<(int When, Action What)> messages = new List<(int, Action)>();
             private int last;
 
-            public void Send(int when, Action what)
+            public void Send(int when, Action what, bool mayOvertake = false)
             {
-                last = Math.Max(last, when);
-                messages.Enqueue((last, what));
+                if (!mayOvertake)
+                    when = last = Math.Max(last, when);
+                messages.Add((when, what));
             }
 
             public void Deliver(int now)
             {
-                while (messages.Count > 0 && messages.Peek().When <= now)
-                    messages.Dequeue().What();
+                (int When, Action What)[] due = messages.Where(message => message.When <= now).OrderBy(message => message.When).ToArray();
+                messages.RemoveAll(message => message.When <= now);
+                foreach ((_, Action what) in due)
+                    what();
             }
         }
     }

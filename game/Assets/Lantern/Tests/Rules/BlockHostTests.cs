@@ -178,6 +178,57 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoLeavesTakesNobodyElsesCountAlong()
+        {
+            host.Decide(Wick, Dig(1), Player, Nobody);
+            world[Ground] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+
+            host.Forget(Reed);
+
+            Assert.AreEqual(Refusal.AlreadyAnswered, host.Decide(Wick, Dig(1), Player, Nobody).Refusal);
+        }
+
+        [Test]
+        public void AnOvertakenRequestDoesNotOpenTheWayForARepeatedOne()
+        {
+            host.Decide(Wick, Dig(5), Player, Nobody);
+            world[Ground] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            host.Decide(Wick, Place(4), Player, Nobody);
+
+            Assert.AreEqual(Refusal.AlreadyAnswered, host.Decide(Wick, Dig(5), Player, Nobody).Refusal);
+            Assert.AreEqual(BlockKind.Stone, world[Ground].Kind);
+        }
+
+        [Test]
+        public void APlayerWhoRanAheadReachesFromWhereTheySayTheyAre()
+        {
+            // 4.5 from where they are, and 7 from where the Host still sees them.
+            var ahead = new Spot(17, 10);
+            world[ahead] = new Block(BlockKind.Stone);
+
+            Assert.AreEqual(Refusal.None,
+                host.Decide(Wick, BlockRequest.Dig(1, ahead, 13f, 10.4f, 1, world[ahead]), Player, Nobody).Refusal);
+        }
+
+        [TestCase(2.9f, Refusal.None)]
+        [TestCase(3.1f, Refusal.TooFar)]
+        public void TheHostBelievesAPlaceUpToThreeBlocksAway(float away, Refusal expected)
+        {
+            Assert.AreEqual(expected,
+                host.Decide(Wick, BlockRequest.Dig(1, Ground, Player.X + away, Player.Y, 1, world[Ground]), Player, Nobody).Refusal);
+        }
+
+        [TestCase(0.8f, 1.6f, Refusal.SomebodyThere, TestName = "SomebodyTallAtTheirOwnPlaceStopsTheirPlacing")]
+        [TestCase(1.6f, 0.8f, Refusal.None, TestName = "SomebodyWideIsNotTakenForTall")]
+        public void ThePlayerKeepsTheirSizeWhereTheySayTheyAre(float width, float height, Refusal expected)
+        {
+            // Their middle is at 11.7: only a tall one reaches down into the Spot whose top is 11.
+            BlockRequest under = BlockRequest.Place(1, new Spot(10, 10), 10.5f, 11.7f, BlockKind.Stone, BlockShape.Full);
+
+            Assert.AreEqual(expected, host.Decide(Wick, under, new Body(10.5f, 11.7f, width, height), Nobody).Refusal);
+        }
+
+        [Test]
         public void APlayerIsWhereTheySayIfThatIsNearWhereTheHostSeesThem()
         {
             // They jumped and put a Block under their feet. The Host still sees them on the floor, in that very Spot.

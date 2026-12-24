@@ -84,6 +84,12 @@ namespace Lantern.Tests.Rules
             foreach (BlockKind kind in new[] { BlockKind.None, BlockKind.Frame, (BlockKind)60000 })
                 Assert.AreEqual(Refusal.CannotBePlaced, Place(Floor(), OnTheFloor, kind), kind.ToString());
             Assert.AreEqual(Refusal.CannotBePlaced, Place(Floor(), OnTheFloor, shape: (BlockShape)200));
+
+            // The very next numbers, which a newer game would use first.
+            var nextKind = (BlockKind)(Enum.GetValues(typeof(BlockKind)).Cast<BlockKind>().Max(kind => (int)kind) + 1);
+            var nextShape = (BlockShape)(Enum.GetValues(typeof(BlockShape)).Cast<BlockShape>().Max(shape => (int)shape) + 1);
+            Assert.AreEqual(Refusal.CannotBePlaced, Place(Floor(), OnTheFloor, nextKind));
+            Assert.AreEqual(Refusal.CannotBePlaced, Place(Floor(), OnTheFloor, shape: nextShape));
         }
 
         [Test]
@@ -106,14 +112,31 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.SomebodyThere, Place(Floor(), OnTheFloor, others: new[] { new Body(3f, 10.4f, 0.8f, 0.8f), halfInside }));
         }
 
-        [Test]
-        public void YouMayPlaceABlockYouOnlyTouch()
+        // The Spot reaches from 12 to 13 across and from 11 to 12 upwards. Each body is a thousandth inside one edge,
+        // because the sum of the numbers is never quite exact.
+        [TestCase(11.601f, 11.5f, TestName = "YouMayPlaceABlockYouTouchFromTheLeft")]
+        [TestCase(13.399f, 11.5f, TestName = "YouMayPlaceABlockYouTouchFromTheRight")]
+        [TestCase(12.5f, 12.399f, TestName = "YouMayPlaceABlockYouStandOn")]
+        [TestCase(12.5f, 10.601f, TestName = "YouMayPlaceABlockYourHeadTouches")]
+        public void YouMayPlaceABlockYouOnlyTouch(float x, float y)
         {
-            // Pressed against it, and standing exactly on top of it: the sum of the numbers is never quite exact.
-            var beside = new Body(11.601f, 10.4f, 0.8f, 0.8f);
-            var onTop = new Body(12.5f, 11.399f, 0.8f, 0.8f);
+            World world = Floor();
+            world[new Spot(13, 12)] = world[new Spot(12, 12)] = new Block(BlockKind.Stone);
 
-            Assert.AreEqual(Refusal.None, Place(Floor(), OnTheFloor, others: new[] { beside, onTop }));
+            Assert.AreEqual(Refusal.None, Place(world, new Spot(12, 11), others: new[] { new Body(x, y, 0.8f, 0.8f) }));
+        }
+
+        // Today's players are square; a Mob need not be. Both stand with their middle at 11.5, 11.7.
+        [TestCase(0.8f, 1.6f, 11, 10, Refusal.SomebodyThere, TestName = "ATallBodyReachesDown")]
+        [TestCase(0.8f, 1.6f, 12, 11, Refusal.None, TestName = "ATallBodyDoesNotReachAside")]
+        [TestCase(1.6f, 0.8f, 11, 10, Refusal.None, TestName = "AWideBodyDoesNotReachDown")]
+        [TestCase(1.6f, 0.8f, 12, 11, Refusal.SomebodyThere, TestName = "AWideBodyReachesAside")]
+        public void ABodyIsAsWideAndAsTallAsItSays(float width, float height, int x, int y, Refusal expected)
+        {
+            World world = Floor();
+            world[new Spot(13, 11)] = new Block(BlockKind.Stone);
+
+            Assert.AreEqual(expected, Place(world, new Spot(x, y), others: new[] { new Body(11.5f, 11.7f, width, height) }));
         }
 
         [Test]

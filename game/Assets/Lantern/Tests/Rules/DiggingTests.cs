@@ -59,6 +59,7 @@ namespace Lantern.Tests.Rules
         [TestCase(BlockKind.Silt, 7, 75, 8.5, TestName = "DiggingNeverOvertakesRunning")]
         [TestCase(BlockKind.HardStone, 3, 75, 2.333)]
         [TestCase(BlockKind.HardStone, 4, 75, 4.375)]
+        [TestCase(BlockKind.HardStone, 3, 1000, 8.5, TestName = "TheLimitIsForTheSpeedAtTheEnd")]
         public void WhatMakesDiggingFasterAddsUp(BlockKind kind, int power, int faster, double expected)
         {
             Assert.AreEqual(expected, Speed(new Block(kind), power, faster), 0.001);
@@ -202,6 +203,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.PickTooWeak, Digging.MayDig(world, new Spot(9, 10), 1, Player));
             Assert.AreEqual(Refusal.PickTooWeak, Digging.MayDig(world, new Spot(11, 10), 0, Player), "without a pick");
             Assert.AreEqual(Refusal.Protected, Digging.MayDig(world, new Spot(11, 10), 1, Player, spot => true));
+        }
+
+        [Test]
+        public void AProtectedSpotIsCalledProtectedAlsoWhenItIsAir()
+        {
+            Assert.AreEqual(Refusal.Protected, Digging.MayDig(new World(20, 20), new Spot(12, 10), 1, Player, spot => true));
         }
 
         [Test]
