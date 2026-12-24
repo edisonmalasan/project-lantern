@@ -406,7 +406,8 @@ Added 2026-12-24. The Producer's rule: **an old World never lacks anything the m
 1. Keep a copy of the save as it was.
 2. **Places:** for each place of this version whose kept rectangle is not yet built: pack what players put there (below), then build the place into the rectangle, and its soft floor. Nothing outside the rectangle changes. A tower first takes another free 64 × 44, as [before](places-two.md#how-the-awkward-ones-work); only if there is none does it use its own rectangle this way, so it never waits for ever.
 3. **Water** (from the version that has it): fill the dry tanks and pools that the Plan lists. Water goes only into empty cells; what a player built there stays.
-4. Mark each as done in the Plan, so it happens once. Save.
+4. **Finds of a layer that wakes** (High Spray from step 7, Low Fires from step 8): pots, chests and flame 13 or 14, by [the finds sheet's rules](finds.md#the-two-layers-that-wake-later), in free Spots on natural ground. No ground is changed. (The Game Designer's first guess, not yet approved by the Producer.)
+5. Mark each as done in the Plan, so it happens once. Save.
 
 ### Where players' things go
 
@@ -429,13 +430,13 @@ Added 2026-12-24. The Producer's rule: **an old World never lacks anything the m
 Shown when a newer game first opens the World, and kept on the World's card in the list:
 
 - For each place built: "**The Sea Gate** has been built. What was there is in crates by the start lamp." (The second sentence only if there was something.)
-- If it lacks optional places: "This World is older than some places: **the Tramway, the Buried Pavilion.** They are only in a new World. Everything the main road needs is here." The names are those whose first version is later than the World's maker version.
+- If it lacks optional places: "This World is older than some places: **the Tramway, the Buried Pavilion.** They are only in a new World. What they hold turns up in other chests. Everything the main road needs is here." The names are those whose first version is later than the World's maker version.
 
 Making a new World is always free. Nothing is asked before the old one opens.
 
 ### What the save must hold, beyond today
 
-The maker's version number; a name and "built or not" for each kept rectangle; each dry tank's fill height; who placed each chest. #46's Plan keeps a list of reserved rectangles without names, and I found no version number in it.
+The maker's version number; a name and "built or not" for each kept rectangle; each dry tank's fill height; which layers' finds are laid; who placed each chest. #46's Plan keeps a list of reserved rectangles without names, and I found no version number in it.
 
 ### Test questions
 
@@ -445,4 +446,5 @@ The maker's version number; a name and "built or not" for each kept rectangle; e
 | O2 | Opening it a second time changes nothing |
 | O3 | The same with its owner not connected |
 | O4 | A player saved inside the rectangle stands at the start |
-| O5 | No cell outside the kept rectangles differs, except water in dry tanks and pools |
+| O5 | No cell outside the kept rectangles differs, except water in dry tanks and pools, and the new pots, chests and flame of a layer that woke |
+| O6 | None of those finds stands within 12 Blocks of a placed Block or thing, or of a Base, or in a kept rectangle; opening again adds none |
