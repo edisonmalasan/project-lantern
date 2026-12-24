@@ -151,7 +151,7 @@ The World sheet's quotas give about 16 veins, so 168 brass ore, and about 137 po
 
 So after the first hour there is still something to come back for: that is what gate 2 asks. **If a trial shows that Scrap or felt takes longest, give more; never make Mobs slower to find.**
 
-**The first ten minutes, step by step:** timber → workbench → a chest → Scrap from the first Trundler → Springbow → down into the dark → lampcaps → Pocket Candle. Something new about every two minutes.
+**The first ten minutes in step 1's small World** (from step 2 on: [the first two hours](first-two-hours.md)): timber → workbench → a chest → Scrap from the first Trundler → Springbow → down into the dark → lampcaps → Pocket Candle. Something new about every two minutes.
 
 ## 3. Rooms and Residents
 
@@ -194,7 +194,7 @@ By the Game Designer, 2026-12-24, for ticket 2C. First guesses, not played.
 4. **Only one knocks at a time** where you can hear it, so the sound always means one place.
 5. In a group, one waking counts for all. A Resident never dies: if one falls, they are back in their room at the next Bright.
 
-**The first knock is right under the place where you wake**, about 8 Blocks down: a minute of digging that teaches digging.
+**The first knock is right under the place where you wake**, about 8 Blocks down: a minute of digging that teaches digging. **It begins when the World is 4 minutes old** (240 s of its clock), not at once: [the first two hours](first-two-hours.md).
 
 ### Who comes, and when
 
