@@ -10,7 +10,7 @@ Written 2026-12-24 by the Game Designer (AI) after [decision 33](../decisions.md
 |---|---|
 | Every roll goes through one function that takes Luck (section 1). Luck is 0 | 1 |
 | A pick has a **power** and a **speed**, a Block has a **hardness**: numbers, not kinds of pick (section 2) | 1 |
-| A thing in the bag can carry a **list of what was joined into it** (section 4) and a Tuning. Things that are the same in every way (kind, stage, Tuning, colour, list) share one place, up to 99 | 1 |
+| A thing in the bag can carry a **list of what was joined into it** (section 4) and a Tuning. Things that are the same in every way (kind, stage, Tuning, colour, list) share one place, up to 99 (Blocks, materials and special shots: 999) | 1 |
 | Everything that changes you (gear, potion, dish, placed helper) is one kind of entry: *which number, how much, until when, from where* (section 5) | 3 |
 
 ## 1. Luck

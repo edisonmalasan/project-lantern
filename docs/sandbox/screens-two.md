@@ -240,7 +240,7 @@ The bag now holds things you can join, dip, colour, show, drink from afar and ha
 ```
 
 - **Asked first:** nothing. It opens on what you looked at last.
-- Things that are the same in every way share a place, up to 99. The corner shows the number, and a set's 1, 2 or 3.
+- Things that are the same in every way share a place: Blocks, materials and special shots up to 999, all else up to 99. The corner shows the number, and a set's 1, 2 or 3.
 - **With a controller:** left stick or D-pad chooses, A picks up and puts down, X sends across, Y opens the list, LB and RB turn pages, LT and RT turn tabs, B closes.
 
 ### Gear, in three leaves (step 3, grows to 8b)
