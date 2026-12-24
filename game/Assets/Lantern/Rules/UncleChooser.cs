@@ -53,6 +53,7 @@ namespace Lantern.Rules
         private bool hasPoured, hasBitten, mustSpit, mayHop;
         private UncleMove last;
         private (int Wide, int High) box;
+        private int thingsOut;
 
         public UncleShape Shape { get; private set; }
 
@@ -77,6 +78,7 @@ namespace Lantern.Rules
         {
             Shape = form.Shape;
             box = form.Box;
+            thingsOut = form.ThingsOut;
             shapeSince = now;
             hasBitten = mustSpit = mayHop = false;
             done.Clear();
@@ -127,6 +129,7 @@ namespace Lantern.Rules
             {
                 // For that he is a hill again.
                 Shape = UncleShape.Hill;
+                box = Uncle.Hill[thingsOut];
                 hasBitten = true;
                 turn = AtTheNearest(UncleMove.Bite, bodies, near);
             }

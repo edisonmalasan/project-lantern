@@ -44,6 +44,35 @@ namespace Lantern.Tests.Rules
         private static Body Standing(int x, int feet) => new Body(x + 0.5f, feet + 0.4f, 0.8f, 0.8f);
 
         [Test]
+        public void WhenTheWorldIsClosedWhatLiesInAHoleComesUp()
+        {
+            ground.Remember();
+            // A tunnel, and a hole that somebody has closed again.
+            Dig(8, 7, 7);
+            Dig(10, 8, 9);
+            Put(10, 9);
+            int inTheTunnel = loose.Add(new Stack(ItemKind.Honey, 1), new Spot(8, 7)), beside = loose.Add(new Stack(ItemKind.Jelly, 1), new Spot(12, 10));
+
+            ground.GoesBack(Nobody, isClosing: true);
+
+            Assert.IsTrue(ground.IsWhole);
+            Assert.AreEqual((BlockKind.Silt, BlockKind.Silt, BlockKind.Silt), (At(8, 7), At(10, 8), At(10, 9)));
+            int timber = loose.Ids.Last();
+            Assert.AreEqual((new Spot(8, 10), new Spot(12, 10), new Spot(10, 10)), (loose.At(inTheTunnel), loose.At(beside), loose.At(timber)));
+        }
+
+        [Test]
+        public void WhenTheWorldIsClosedOnlyWhatStandsInAHoleKeepsItOpen()
+        {
+            ground.Remember();
+            Dig(8, 9, 9);
+            Dig(10, 9, 9);
+            objects.Put(new WorldObject(ItemKind.Chest, new Spot(8, 9)));
+            ground.GoesBack(Nobody, isClosing: true);
+            Assert.AreEqual((BlockKind.None, BlockKind.Silt), (At(8, 9), At(10, 9)));
+        }
+
+        [Test]
         public void HolesFromTheFightAreFilledAndThoseFromBeforeStay()
         {
             Dig(6, 7, 9);

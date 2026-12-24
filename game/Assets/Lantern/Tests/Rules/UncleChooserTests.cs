@@ -155,6 +155,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ForHisBiteHeIsAsWideAsAHillAgain()
+        {
+            Play(100, 122, true, Ann);
+            chooser.Becomes(new UncleForm(UncleShape.Tower, false, 1, (30, 4, 30)), 200, true);
+            BossPlayer far = At(1, 79.5f), farther = At(1, 80.5f);
+            Assert.IsNull(Next(220, true, far), "45.5 from the middle of a tower that is 4 wide.");
+            Assert.AreEqual(UncleMove.Bite, Next(220, true, Ann).Value.Move);
+            chooser.Over(221, true);
+            Assert.IsNull(Next(224, true, farther));
+            Assert.AreEqual(UncleMove.Pour, Next(224, true, far).Value.Move, "And 12 as this hill.");
+        }
+
+        [Test]
         public void HeEndsAnAttackFirst()
         {
             Becomes(UncleShape.Tower, 200, false);
