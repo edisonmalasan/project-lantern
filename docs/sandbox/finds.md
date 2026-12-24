@@ -49,9 +49,9 @@ So a fifth to a half of M.
 |---|---|---|---|---|---|---|---|
 | Lamp oil | 1 | 2 | 1 | 30 | 30 | 20 | 20 |
 | Candle wax | 1 | 2 | 1 | 15 | 15 | 10 | 10 |
-| Scrap | 1 | 3 | 1 | 25 | 15 | 0 | 0 |
+| Scrap | 1 | 3 | 1 | 25 | 16 | 0 | 0 |
 | Lamp | 1 | 1 | 1 | 10 | 10 | 15 | 15 |
-| Special shots | 2 | 4 | 1 | 5 | 10 | 25 | 25 |
+| Special shots | 2 | 4 | 1 | 5 | 9 | 25 | 25 |
 | Light | 2 | 3 | 1 | 15 | 20 | 20 | 20 |
 | Popper | 1 | 1 | 1 | 0 | 0 | 10 | 10 |
 <!-- /pots -->
@@ -73,9 +73,9 @@ So a fifth to a half of M.
 | 2 | Metal | 2 | 3 | always | 2 |
 | 2 | Metal in the first World | 1 | 2 | always | 1 |
 | 3 | Material | 3 | 5 | always | 1 |
-| 4 | Special shots | 10 | 15 | weight 12 | 1 |
+| 4 | Special shots | 10 | 15 | weight 13 | 1 |
 | 4 | Popper | 2 | 4 | weight 22 | 1 |
-| 4 | Lamp | 3 | 5 | weight 24 | 1 |
+| 4 | Lamp | 3 | 5 | weight 23 | 1 |
 | 4 | Hook | 2 | 4 | weight 22 | 1 |
 | 4 | Paper lantern | 2 | 3 | weight 20 | 1 |
 | 4 | Rest potion | 1 | 1 | weight 20 | 3 |
@@ -130,7 +130,7 @@ So a fifth to a half of M.
 | **Spare flame** | See below | 1 |
 | **Spare wick** | Light +3 for good. Two in a Small World, so 9 becomes 15 | with the Small World |
 
-**The first World has 8 chests, 6 of them ordinary.** They stand closer than elsewhere, because a small World is searched closely, and hold fewer bars. The [maker's sheet](first-world-maker.md) still says 5; the Producer has decided for 8.
+**The first World has 8 chests, 6 of them ordinary.** They stand closer than elsewhere, because a small World is searched closely, and hold fewer bars. So the [maker's sheet](first-world-maker.md) says too.
 
 ### The spare flame
 
@@ -168,21 +168,21 @@ To compare unlike things I count: a coin of the stage as it is · a material ½ 
 
 ## 7. Step 1: what two players carry home
 
-The first World has 130 to 145 pots, here 137, and 8 chests. **Apart:** each pot is broken with nobody near, so one roll. **Together:** always within 20 Blocks, so two rolls. The truth lies between. Chests give both players their own.
+The first World has 130 to 145 pots, here 137, and 8 chests. About a tenth of the pots stand on the Roofline, in the houses (counted by the Level Designer). **Apart:** each pot is broken with nobody near, so one roll. **Together:** always within 20 Blocks, so two rolls. The truth lies between. Chests give both players their own.
 
 <!-- step 1 -->
 | Thing | Two friends who make everything need | Pots, apart | Pots, together | Chests |
 |---|---|---|---|---|
 | Lamp oil | 28 | 62 | 123 | 0 |
 | Candle wax | 6 | 31 | 62 | 0 |
-| Scrap | 100 | 47 | 93 | 0 |
+| Scrap | 100 | 46 | 93 | 0 |
 | Lamp | 30 | 14 | 27 | 15 |
 | Brass bar | 40 | 0 | 0 | 23 |
-| Special shots | – | 37 | 74 | 24 |
+| Special shots | – | 35 | 71 | 26 |
 | Popper | – | 0 | 0 | 11 |
 | Hook | – | 0 | 0 | 11 |
 | Paper lantern | – | 0 | 0 | 8 |
-| Light | – | 65 | 130 | 0 |
+| Light | – | 67 | 134 | 0 |
 <!-- /step 1 -->
 
 What this shows (minutes are guesses, resting on [the gathering table](crafting-and-home.md#is-there-enough-and-how-long-does-it-take)):
@@ -196,7 +196,7 @@ What this shows (minutes are guesses, resting on [the gathering table](crafting-
 
 | Who | What |
 |---|---|
-| Level Designer | 12 spare flames in a Small World, and where. 8 chests in the first World, 6 of them ordinary. Pots counted for each layer, so that section 7 need not guess that a fifth of them stand on the Roofline |
+| Level Designer | 12 spare flames in a Small World, and where. 8 chests in the first World, 6 of them ordinary. |
 | Programmer | The tables between the marks can be read as they are. Two counts of bad luck for each character: "special, 5th" and "look, 4th" for each place |
 | UI | The pale outline of a spare flame that you have taken |
 

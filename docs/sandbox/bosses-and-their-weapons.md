@@ -188,8 +188,23 @@ Each has an idea no other boss here has.
 - **Its own idea: it rewards a full bag.** Whoever has only one weapon has a bad time. Whoever has four enjoys it. The weapon is always given back, at the latest when the fight ends or you leave.
 - **Thread:** pull your drawer open early and your weapon flies back to you, with double damage on its first hit.
 - **Friend:** they pull it out for you, or lend you theirs.
-- **You get:** plans for rare gear, and *Library Card*, an Accessory: change to another saved set once during a boss fight, where gear is otherwise fixed.
+- **You get:** a plan for rare gear ([below](#overdues-plans)), and *Library Card*, an Accessory: change to another saved set once during a boss fight, where gear is otherwise fixed.
 - **Friends will say:** "It has my Street Lamp. **It has my Street Lamp!**"
+
+#### Overdue's plans
+
+By the Game Designer, 2026-12-24. First guesses. **One rule instead of a list: a plan is a recipe for a special thing that you would otherwise have to hunt.**
+
+- **Each win, for each player:** two plans to choose from. Each names the special thing of a Mob of stage 1 to 5 that you do not own and have no plan for, Ticking, Chiming or Striking, and that this step has. None left: two Tunings.
+- **A plan stays in your notebook** for good, in every World. Making the thing does not use it up, so you can make one for a friend.
+
+| Rarity | The plan asks for, at the Workbench | That is |
+|---|---|---|
+| Ticking | 10 of the Mob's own material, 2 index cards | About 5 of the Mob instead of 9 |
+| Chiming | 24 of it, 2 index cards | About 12 instead of 22 |
+| Striking | 48 of it, 2 index cards | About 24 instead of 43 |
+
+So a plan is about half the hunt, and it is sure. The World Event **Late Fees** gives such a plan too, 1 in 4.
 
 ### Tall Goodnight · stage 6 · 7,600 health
 

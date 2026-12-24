@@ -64,7 +64,7 @@ So each point of Luck makes a chance one hundredth larger **than it was**: +50 t
 
 | Source | Luck | How long | Step |
 |---|---|---|---|
-| **The right lamp:** a lit lamp of this Biome's own kind within 12 Blocks | +5 | while near | 5 |
+| **The right lamp:** a lit lamp of this Biome's own kind within 12 Blocks ([which one](#the-right-lamp-for-each-biome)) | +5 | while near | 5 |
 | **Doorstep Sitter:** a small stone figure with a pipe, found under 1 felled tree in 60. Put it down facing you as you come home | +5, only one counts | within 40 Blocks | 5 |
 | **A beetle on your sleeve:** stand still near a wind-up beetle for 3 seconds, and it climbs on | +10 | 8 minutes | 5 |
 | **A celebration** in your Base, for all who were there | +10 | until the next Dim | 5 |
@@ -87,6 +87,31 @@ All together would be 95, so nobody needs all. Time runs only while you play, an
 **We say it openly.** On the Gear page beside Armour: *Luck +17*. Choose it, and it lists where each part comes from and how long it lasts. The notebook gives both odds: *"1 in 25. With your Luck today, 1 in 21."* (`100 × b ÷ (a × (100 + Luck))`, rounded.) A player who does not want to think about it switches the line off for themselves.
 
 **This changes** the weapons sheet, section 10, "No hidden luck": there is Luck now, and it is not hidden.
+
+### The right lamp for each Biome
+
+By the Game Designer, 2026-12-24. **The rule: a lamp made of the place.** Which Biome you are in, the [Block window](living-world.md#1-biomes-by-counting-blocks) says.
+
+| Biome | Its lamp | Step |
+|---|---|---|
+| Lamp Streets, plain Roofline | Lamp post | 1 |
+| Sunk Streets, plain Under-streets | Pearl lamp | 1 |
+| Open sky of the High Spray | Paper lantern | 1 |
+| Lampcap ground | Spore lamp | 5 |
+| Wheelhouse, plain Deep Halls | **Pipe lamp** (1 lamp, 1 lead pipe, 2 oil) | 5 |
+| Cisterns | **Tank lamp** (1 lamp, 2 riveted plates) | 5 |
+| Wave's Foot | Shell and sea glass lamp | 6 |
+| Salt Flats, Salt Galleries | Salt lamp | 6 |
+| Frost Yard · Locked Library | The lamp of Ice furniture · of Library furniture | 6 |
+| Hush, Crumble | **Trouble lamp** (1 lamp, 4 Hush glass or 4 green bronze) | 6 |
+| Hurry | Quick lamp | 7 |
+| Wild Glasshouse · Windy Roofs | The lamp of Living wood furniture · of Roof furniture | 7 |
+| Foundry, plain Low Fires | **Slag lamp** (1 lamp, 2 white slag) | 8 |
+| Heartworks · Star Machine | The lamp of Cog furniture · of Planet furniture | 8 |
+
+- **On sick ground** the lamp of the sickness and the lamp of the Biome are both right.
+- Only one counts, however many burn. A lamp that is out, or that a machine has switched off, does not.
+- **For the Artist:** four new lamps. Of the six furniture themes named here, **the lamp is drawn first**, also if the rest of the theme never comes.
 
 ## 2. Tools
 
@@ -124,7 +149,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 |---|---|---|
 | Speed | as in the table | a third faster |
 | Reach | 5 | 4 |
-| Noise | Mobs within 8 Blocks look | Mobs within a screen look |
+| Noise | Mobs within 8 Blocks look | Mobs within [a screen](world.md#what-a-screen-is-in-blocks) look |
 | Tuning | yes | no |
 | Gains from "swing faster" (blades) | **half of it** | nothing |
 | Gains from "dig faster" | all | all |
@@ -249,7 +274,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 
 | Set | Each piece | All three | Power | Made from | Step |
 |---|---|---|---|---|---|
-| **Cellar set** (digging) | dig 5% faster | Your circle of light is half as wide again, ore within 8 Blocks glints | **Lamp Up:** for 10 s you see the ground within 15 Blocks as if it were glass | from stage 2: 8 metal and 10 felt; 10 snipper iron; 10 lead pipes | 5 |
+| **Cellar set** (digging) | dig 5% faster | Your circle of light is half as wide again, ore within 8 Blocks glints | **Lamp Up:** for 10 s you see the ground on your whole screen as if it were glass | from stage 2: 8 metal and 10 felt; 10 snipper iron; 10 lead pipes | 5 |
 | **Pier set** (fishing) | +5 fishing number | Two lines at once | **Quiet Now:** the next bite comes at once | 8 metal and 10 thread wax; 20 siltweed; 10 riveted plates | 5 |
 | **Scaffold set** (building) | place 10% faster | Reach +2, and in build mode you do not walk off an edge | **Bring Ladders:** a stair of platforms unfolds in front of you, 8 long, from your bag | 8 metal and 20 timber; 10 Rope shots; 10 buttons | 5 |
 | **Garden set** (growing, animals) | plants near you grow a tenth faster | A ripe plant you touch is cut and planted again | **Sunny Side:** the row in front of you ripens without Light, once a day | 8 metal and 10 rootfruit; 10 seeds; 4 living wood | 7 |
@@ -322,7 +347,9 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | When | *Hour hand* (time), *Moon Glass* (the dial's face), *Small Vane* (wind, weather) | **Almanac** |
 | Where | *Plumb line* (depth), *Compass Pin* (left and right of the start), *Ribbon gauge* (speed) | **Street Plan** |
 | Who | *Chalk Marks* (this Mob, beaten), *Head Count* (Mobs near), *Peep Glass* (a rare Mob or golden animal near) | **Guest List** |
-| What | *Float Bell* (fishing number), *Damage Dial* (damage a second), *Ore Whistle* (the best ore within a screen) | **Toolbox Lid** |
+| What | *Float Bell* (fishing number), *Damage Dial* (damage a second), *Ore Whistle* (the best ore within [a screen](world.md#what-a-screen-is-in-blocks)) | **Toolbox Lid** |
+
+**Where the twelve come from:** eleven are made at the Workbench, two metals and one small thing each, so you can have most of them long before the tree ([recipes](crafting-and-home.md#6-everything-else-you-can-make)): *Hour hand, Plumb line, Compass Pin* in step 2, *Ribbon gauge, Chalk Marks, Moon Glass, Small Vane* 3, *Head Count, Damage Dial* 4, *Float Bell* 5, *Ore Whistle* 6. The *Peep Glass* is the notebook's prize for 40%.
 
 | Step | Name | From | New in it |
 |---|---|---|---|
@@ -354,7 +381,7 @@ Those that the trees need, and one for every job that nobody did yet.
 |---|---|---|---|---|
 | *Duckboards* | moving | above | Silt Rises trunks, 1 in 25 | 5 |
 | *Oven Soles* | moving | above | Furnace Cook, 1 in 25 | 8 |
-| *Oven Mitts, Newspaper Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50. *Winter Coat*: The Grand Wardrobe, or Frost Porter 1 in 100 | 6, 7 |
+| *Oven Mitts, Newspaper Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50 ([which one](#who-carries-the-things-that-stop-an-effect)). *Winter Coat*: The Grand Wardrobe, or Frost Porter 1 in 100 | 6, 7 |
 | *Class Pins*, four | trade | 8% more damage with your Class, and its Tether move is ready a third sooner | Long Patience: each player chooses one. The others by undo water | 6 |
 | *Full Row* | trade | All four Pins joined: 8% for whatever you hold | Joining Bench | 8 |
 | *Second Wrist* | trade | Dig and place 15% faster | Locked chests of the Deep Halls | 5 |
@@ -363,11 +390,24 @@ Those that the trees need, and one for every job that nobody did yet.
 | **Paper Stairs** | moving | *Second Step* + *Third Step* joined: 2.5, then 1.5 | Joining Bench | 7 |
 | *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Every Moth Loft, 1 in 8, certain at the 16th | 7 |
 | *Bent Farthing, Soot Feather* | finding | section 1 | – | 5, 7 |
-| *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's Quests | 5 |
+| *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's 4th Quest, Bob's 8th | 5 |
 | *Gentle hands* | trade | Your swings and shots never hurt a small animal | Nibble, once your notebook has 10 kinds of them, 40 Mobs' worth | 5 |
 | *Long Sleeve, Quick Thimble, Thread spectacles, Finding glass, Paint Thumb* | trade | in the tree of building, above | there | 5, 6 |
 | *Spirit Level* | moving | Walk or run off an edge, and a platform 3 wide stays under you for 1 s. It counts as ground: a full jump, and the dash is ready again. Hold down to fall through. Once, until you touch real ground or a thread | [The Inspection](more-bosses-and-events.md#the-inspection), 1 in 4, certain at the 8th | 8 |
 | *Brass-proof wrap* | thread | Your thread does not burn: you can fish in molten brass | 20 white slag, 6 felt, 2 clock silver; Bob | 8 |
+
+#### Who carries the things that stop an effect
+
+By the Game Designer, 2026-12-24. **Beside** the Mob's own special thing and rolled by itself: 1 in 50, with Luck, certain at the 100th. Each count goes with you. The small Biomes' chests are the second road.
+
+| Thing | Stops | Mob | Why this one |
+|---|---|---|---|
+| *Oven Mitts* | Burning | Cook of the Toy March | Its soup burns. A march has 15 of them, and a tin drum calls one whenever you like |
+| *Newspaper Hat* | Wet | Downpipe, after the Turning Point | Its new move leaves a puddle |
+| *Butter Dish* | Stuck | Wax Dipper | Its wax |
+| *Chalk Bag* | Slipping | Salt Rake | The line it draws |
+| *Good Match* | Faint | Ink Blot | It drinks your flame |
+| *Door Hook* | Open | Strongbox Walker, after the Turning Point | Its new move: when its door flies open, so does yours |
 
 ### Wings
 
@@ -393,13 +433,13 @@ One slot, key V. Blade yes, healing on foot, folded away when a boss wakes (exce
 | To ride | Job | What it does | From | Step |
 |---|---|---|---|---|
 | **Folding Wheel** | first, ground | as it is | Stilt Wheel | 5 |
-| **Bath on Feet** | bottom of water | as it is | as it is | 5 |
+| **Bath on Feet** | bottom of water | Walks 7 a second along the bottom, up steps of 1 Block, jumps 3.5. Air inside for as long as you sit in it | Your own bath gets feet: 1 bath, 6 riveted plates, 4 springs, at the Clock Bench | 5 |
 | **Tin Hare** | jumping | Three jumps one after the other, each higher: 4, 6, 9 Blocks. Miss the beat, and begin again | Cart Race, 1 in 10 | 5 |
 | **Milk Float** | for all four | Slow (7 a second), four seats, a lamp in front, and it clinks | Peg, a great work | 5 |
 | **Paddle Duck** | on water | 16 a second on water and wax, dives for 3 s, then pops up 5 Blocks into the air | Bob's 20th Quest | 6 |
 | **Runaway Broom** | fast, ground | 18 a second, sweeps small things up into your bag, turns badly | The Fair, one of the prizes of the middle shelf: 1,200 points | 8 |
-| **Carousel Swan** | gliding | [Once Around](more-bosses-and-events.md) | Once Around | 7 |
-| **Newspaper Heron** | flying | 4 s up and down as you like, then it glides | as it is | 7 |
+| **Carousel Swan** | gliding | Runs 12, glides up to 40 Blocks at 14 ([numbers](more-bosses-and-events.md#once-around--stage-6-early--optional--5000-health--step-7--cost-middle)) | Once Around | 7 |
+| **Newspaper Heron** | flying | 4 s up and down as you like, 10 a second, then it glides: sinks 3 a second. Full again after 1 s on the ground | Folded from 20 paper wings, 8 kite cloth, 4 stamps, at the Sewing Table | 7 |
 | **Paper Airship** | flying, late | 12 s, 10 a second, two seats. Fills on the ground in 3 s | The Inspection, 1 in 20 | 8 |
 | **The Burrower** | digging | A drill car: 4 high, 6 Blocks a second through all up to hardness 8, everything goes into your bag. Loud. Not in Bases, not in boss places | Works pick, 10 thunder tin, 6 talking wire, 8 dawn metal | 8 |
 | **Six walking trophies** | to show off | Look like a small boss (the camera on three legs, the lift, the carousel, the piano, the bud, the little sun), ride like the Folding Wheel | That boss in Very Hard, surely | 8 |
@@ -459,7 +499,7 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | **Company** | F | One more helper key | 1 music box, 2 lampcaps | 5 |
 | **Long Light** | F | Big Sparks cost 2 instead of 3, and never less. Heals still 3 | 2 gale poppies, 1 lamp oil | 7 |
 | **Thin Smoke** | F | Mobs see you half as far | 1 patina or Hush dust, 2 siltweed | 5 |
-| **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls | 2 glowbuds, 1 gem | 5 |
+| **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls; those off the picture as a glint [on its edge](world.md#what-a-screen-is-in-blocks) | 2 glowbuds, 1 gem | 5 |
 | **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 moth thread | 5 |
 | **Builder's** | W | Place a quarter faster, reach +1 | 1 lampcap, 1 brick, 1 thread wax | 5 |
 | **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 7 |

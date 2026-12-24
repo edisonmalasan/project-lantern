@@ -756,7 +756,7 @@ All three come only in their weather, so their special thing drops twice as ofte
 | **Best answer** | Put a Block or a lamp on the puddle: it needs open ones | Hold on to it with the thread, and it is a kite that carries you | Throw anything in: it takes it, chokes, and sits down |
 | **With a friend** | One stands beside a puddle, one waits at the other | One is lifted, the other pulls the sleeve | One in it, one hits: it cannot turn meanwhile |
 | **Always, often** | Rubber (3 for a *Puddle boots* recipe); siltweed | Felt; a button | Salt crystal; a gem |
-| **Special thing** | *Puddle Boots*, Accessory (moving), Ticking: in the Spray or in shallow water you run a tenth faster. Or 15 of its rubber | *Big Shirt*, Outfit, Chiming: its sleeves fly behind you. Or 15 felt and 5 buttons | *Dust Goggles*, Accessory (light), Chiming: storms, soot and pollen do not shorten your sight. Or 15 salt crystals, 4 glass |
+| **Special thing** | *Puddle Boots*, Accessory (moving), Ticking: in the Spray or in shallow water you run a tenth faster. Or 15 of its rubber | *Big Shirt*, Outfit, Chiming: its sleeves fly behind you. Or 15 felt and 5 buttons | *Dust Goggles*, Accessory (light), Chiming: storms, soot and pollen do not shorten your sight: their fog is [a fifth as thick](living-world.md#how-far-you-see-in-a-storm). Or 15 salt crystals, 4 glass |
 
 "Rubber" is the *hose rubber* we have. It gets a second source by this.
 
