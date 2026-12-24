@@ -193,6 +193,67 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(before, read.Pack());
         }
 
+        private static byte[] With(byte[] good, int at, int number) => Changed(good, body =>
+        {
+            BitConverter.GetBytes(number).CopyTo(body, at);
+            return body;
+        });
+
+        // The count at this place made 2, and the one entry after it once more.
+        private static byte[] Twice(byte[] good, int countAt, int entryAt) => Changed(good, body =>
+        {
+            body[countAt]++;
+            return body.Concat(body.Skip(entryAt).ToArray()).ToArray();
+        });
+
+        // Refused without first setting aside what the record only says it holds.
+        private static void RefusedCheaply(Action unpack)
+        {
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            Refused(unpack);
+            Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 1_000_000);
+        }
+
+        [Test]
+        public void ALengthLongerThanTheRecordTakesNoMemory()
+        {
+            var finds = new WorldFinds();
+            finds.Open(Anna, Here, Roll, out _);
+            var anna = new CharacterFinds();
+            const int Huge = 200_000_000;
+
+            // After the letter and the version: the count of chests, whose and where, and the length of the first.
+            RefusedCheaply(() => new WorldFinds().Unpack(With(finds.Pack(), 2 + 4 + 24, Huge)));
+            // After the letter and the version: the length of the counts of bad luck.
+            RefusedCheaply(() => new CharacterFinds().Unpack(With(anna.Pack(), 2, Huge)));
+            Refused(() => new WorldFinds().Unpack(With(finds.Pack(), 2 + 4 + 24, -1)));
+            Refused(() => new CharacterFinds().Unpack(With(anna.Pack(), 2, -1)));
+        }
+
+        [Test]
+        public void ACountBelowNothingIsDamage()
+        {
+            byte[] empty = new WorldFinds().Pack();
+
+            Refused(() => new WorldFinds().Unpack(With(empty, 2, -1)));
+            Refused(() => new WorldFinds().Unpack(With(empty, 6, int.MinValue)));
+        }
+
+        [Test]
+        public void WhatIsThereTwiceIsDamage()
+        {
+            var finds = new WorldFinds();
+            finds.TakeOnce(Anna, There);
+            var anna = new CharacterFinds();
+            anna.TakeFlame(Town, There);
+            byte[] flames = anna.Pack();
+            // The count of flames stands before the one flame at the end of the record.
+            int countAt = flames.Length - 4 - 24 - 1;
+
+            Refused(() => new WorldFinds().Unpack(Twice(finds.Pack(), 6, 10)));
+            Refused(() => new CharacterFinds().Unpack(Twice(flames, countAt, countAt + 1)));
+        }
+
         [Test]
         public void ASpareFlameGivesHealthOnceAndTenAtMost()
         {

@@ -21,6 +21,14 @@ namespace Lantern.Tests.Rules
 
         private static string Sheet() => Sheets.Read("docs/sandbox/finds.md");
 
+        // What a sentence of the sheet says, where the pattern has its brackets.
+        private static string[] Says(string pattern)
+        {
+            Match match = Regex.Match(Sheet(), pattern);
+            Assert.IsTrue(match.Success, $"The sheet no longer says: {pattern}");
+            return match.Groups.Cast<Group>().Skip(1).Select(group => group.Value).ToArray();
+        }
+
         private static List<string[]> Table(string from) => Sheets.Table(Sheet(), from);
 
         private static int Digits(string text) => int.Parse(new string(text.Where(char.IsDigit).ToArray()));
@@ -110,8 +118,9 @@ namespace Lantern.Tests.Rules
                 FindPlace place = row[0] == "Roofline" ? Finds.Roofline : Finds.UnderStreets;
                 CollectionAssert.AreEquivalent(row[1].Split('·').Select(name => Named(name.Trim())), place.Materials, row[0]);
             }
-            CollectionAssert.AreEqual(new[] { ItemKind.NineSkips }, Finds.Roofline.Specials);
-            CollectionAssert.AreEqual(new[] { ItemKind.NineSkips }, Finds.UnderStreets.Specials);
+            ItemKind also = Named(Says(@"the Under-streets \*([^*]+)\* counts too")[0]);
+            CollectionAssert.AreEqual(new[] { also }, Finds.Roofline.Specials);
+            CollectionAssert.AreEqual(new[] { also }, Finds.UnderStreets.Specials);
         }
 
         [Test]
@@ -201,7 +210,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((0, new Stack(ItemKind.LampOil, 1)), (full.Light, full.Things.Single()));
             var oil = Enumerable.Range(0, 2000).Select(_ => Finds.Pot(Finds.Roofline, 1, true, rolls, 0))
                 .Where(loot => loot.Things[0].Thing.Kind == ItemKind.LampOil).Select(loot => loot.Things[0].Count);
-            Assert.AreEqual(2, oil.Max());
+            int[] said = Says("you get ([0-9]+) to ([0-9]+) lamp oil instead").Select(int.Parse).ToArray();
+            Assert.AreEqual((said[0], said[1]), (oil.Min(), oil.Max()));
         }
 
         private static int Draw(ref bool first, int at)
@@ -297,7 +307,9 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhoHasNineSkipsGetsBarsInstead()
         {
-            foreach ((bool firstWorld, int step, int bars) in new[] { (true, 1, 1 + 2), (false, 2, 2 + 6) })
+            int[] instead = Says("before that ([0-9]+) bars, as in slot 2, and in the first World ([0-9]+)").Select(int.Parse).ToArray();
+            // With the lowest draws slot 2 gives the fewest: 1 in the first World, 2 elsewhere.
+            foreach ((bool firstWorld, int step, int bars) in new[] { (true, 1, 1 + instead[1]), (false, 2, 2 + instead[0]) })
             {
                 Loot loot = Finds.Chest(Finds.Roofline, step, firstWorld, kind => kind == ItemKind.NineSkips, new BadLuck(), Lucky, 0);
 
@@ -450,7 +462,7 @@ namespace Lantern.Tests.Rules
             var pot = new Spot(10, 10);
             Body At(float x, float y) => new Body(x, y, 0.8f, 1.8f);
 
-            Assert.AreEqual(20f, Finds.PotReach);
+            Assert.AreEqual(float.Parse(Says("every friend within ([0-9]+) Blocks")[0]), Finds.PotReach);
             Assert.IsTrue(Finds.SharesAPot(pot, At(30.5f, 10.5f)));
             Assert.IsFalse(Finds.SharesAPot(pot, At(30.6f, 10.5f)));
             Assert.IsTrue(Finds.SharesAPot(pot, At(10.5f, -9.5f)));
