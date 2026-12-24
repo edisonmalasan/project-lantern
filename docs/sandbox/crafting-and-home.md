@@ -419,8 +419,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Scrap | 1 | Trundler; heaps in the Lamp Streets | Lamp, Stray Hand, Springbow and 5 more |
 | Seed | 1 | any ripe plant; Angry Gardener | Planter |
 | Silt | 1 | Sunk Streets | Glass |
-| Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 1 more |
-| Timber | 1 | beams and street trees | Workbench, Platform, Springbow and 18 more |
+| Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 2 more |
+| Timber | 1 | beams and street trees | Workbench, Platform, Springbow and 19 more |
 | Brass ore | 2 | Roofline and Under-streets | Brass bar |
 | Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 1 more |
 | Fishing bait | 2 | Salvage Crane; sold | Bite potion |
@@ -432,7 +432,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Keepsake | 2 | Sunk Streets | Great lamp |
 | Lead pipe | 2 | Downpipe | Lamp post, Boiler Suit coat, Stove and 7 more |
 | Magnet iron | 2 | Salvage Crane | Drill, Steady potion, Crackle shot and 1 more |
-| Moth thread | 2 | Moth Loft | Taut potion, Rug, curtain or flag |
+| Moth thread | 2 | Moth Loft | Taut potion, Rug, curtain or flag, Spare wick from falling lights |
 | Paper wing | 2 | Moth Lamp | Paper lantern, Lamplighter coat, Kitemaker coat and 2 more |
 | Patina | 2 | Scaler | Weak floor, Dark green dye |
 | Sea glass | 2 | Wave's Foot | Glassblower coat, Shell and sea glass lamp |
@@ -441,7 +441,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Siltweed | 2 | Sunk Streets | Miner's potion, Air potion, Calm potion and 2 more |
 | Snipper iron | 2 | Wick Snipper | Snipper axe and hammer, Chain saw, Lamplighter boots and 4 more |
 | Stiff hinge | 2 | Hinge Hound | Trapdoor |
-| Thread wax | 2 | Wick Snipper | Rope shot, Sewing Table, Dye and 3 more |
+| Thread wax | 2 | Wick Snipper | Rope shot, Sewing Table, Dye and 4 more |
 | Cap skin | 2 | Giant caps of the Lampcap Green, cut with an axe; step 5 | Cap cushion |
 | Spray spore | 2 | Lampcap Green, in the Spray, caught with a tap of the thread; step 5 | Spore lamp, Glowing coating |
 | Bell bronze | 3 | Old Hush | Bell pick, Forge 3, A weapon or piece upgraded to stage 3 and 1 more |

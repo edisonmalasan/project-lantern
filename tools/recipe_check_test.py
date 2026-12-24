@@ -85,6 +85,20 @@ BREAKS = [
 ]
 
 
+# What is broken in the crafting sheet, the words the check must say, the old words, the new ones.
+CRAFTING = [
+    ("another amount in the sheet", "other amounts in crafting-and-home.md: Salt lamp", "(6 rock salt, 1 lamp)", "(5 rock salt, 1 lamp)"),
+    ("another number of things made", "other amounts in crafting-and-home.md: Cap cushion", "**Cap cushion** → 4", "**Cap cushion** → 3"),
+    ("another amount in the first table", "other amounts in crafting-and-home.md: Door", "| Door | Workbench | 6 timber |", "| Door | Workbench | 7 timber |"),
+    ("another station in the sheet", "another station in crafting-and-home.md: Hanging cart", "*Clock Bench:* **Hanging cart**", "*Stove:* **Hanging cart**"),
+    ("a recipe only in the sheet", "not in recipes.json: Salt crook", "**Salt crock**", "**Salt crook**"),
+    ("a material missing in the sheet's table", "not in the table of materials in crafting-and-home.md: Quick drop", "| Quick drop | 6 |", "| Quack drop | 6 |"),
+    ("another stage in the sheet's table", "another stage in crafting-and-home.md: Slow drop", "| Slow drop | 6 |", "| Slow drop | 5 |"),
+    ("another step in the sheet's table", "another step in crafting-and-home.md: Falling light", "falling lights; step 6", "falling lights; step 5"),
+    ("a use the sheet's table forgot", "goes into 2 things, not what crafting-and-home.md says: Spray spore", "| Spore lamp, Glowing coating |", "| Spore lamp |"),
+]
+
+
 def sheets_with(change):
     """The real sheets with one word changed, compared with the same data."""
     with tempfile.TemporaryDirectory() as folder:
@@ -109,6 +123,9 @@ def main():
     found = check.problems(DATA)
     wrong += bool(found)
     print("WRONG   the unbroken recipes fail:\n" + "\n".join(found) if found else "ok      the unbroken recipes pass")
+    found = check.sheet_problems(DATA)
+    wrong += bool(found)
+    print("WRONG   the sheets and recipes.json differ:\n" + "\n".join(found) if found else "ok      the sheets say the same as recipes.json")
     for what, words, change in BREAKS:
         data = copy.deepcopy(DATA)
         change(data)
@@ -136,7 +153,13 @@ def main():
     said = "\n".join(sheets_with(lambda name, text: text.replace("### Visiting Day", "### Moving Day")))
     report("no way to wake in recipes.json: Moving Day" in said, "a new World Event in the sheet of more bosses", said)
 
-    print(f"{wrong} went wrong." if wrong else f"All {len(BREAKS) + 7} faults were caught.")
+    for what, words, old, new in CRAFTING:
+        said = "\n".join(sheets_with(lambda name, text: text.replace(old, new) if name.startswith("craft") else text))
+        report(words in said, what, said)
+    read = check.recipes_in_sheet((check.SHEETS / "crafting-and-home.md").read_text(encoding="utf-8"))
+    report(len(read) > 140 and all(line[3] for line in read), f"{len(read)} recipes were read from the crafting sheet", read)
+
+    print(f"{wrong} went wrong." if wrong else f"All {len(BREAKS) + len(CRAFTING) + 8} faults were caught.")
     return 1 if wrong else 0
 
 
