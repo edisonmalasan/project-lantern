@@ -58,7 +58,7 @@ Every weapon stands in the first step that has its place, its Mob, its boss and 
 | 1 | 31 | Walking Kettle | Flock | Quiet | 1 | Made from Scrap |
 | 1 | 32 | Grumpy Box | Flock | Ticking | 2 | Chest in a Lamplighter's Room |
 | 2 | 62 | The Other Boot **new** | Steel | Chiming | 3 | Night of Lost Things |
-| 2 | 13 | Washing Line | Shot | Ticking | 2 | Crumb sells it |
+| 2 | 13 | Washing Line | Shot | Ticking | 2 | Peg sells it |
 | 2 | 15 | Returned Post | Shot | Chiming | 3 | Lost Postman, in the Night of Lost Things |
 | 2 | 41 | Under Glass | Shot | Chiming | 2 | Old Hush |
 | 2 | 23 | Porch Light | Spark | Ticking | 2 | Moth Lamp, in the Dim |

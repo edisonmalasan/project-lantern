@@ -59,20 +59,22 @@ namespace Lantern.Rules
                 character.Learn(kept);
                 if (character.Visit == last.Visit || character.Visit == last.Before)
                 {
-                    character.Bag.Unpack(kept.Bag.Pack());
+                    character.TakeOver(kept);
                     entered = Entered.AsKept;
                 }
             }
             stays[character.Id] = new Stay { Visit = visit, Before = character.Visit, Who = character };
             character.Coming = visit;
             character.In = this;
+            character.Settle();
             return entered;
         }
 
         public bool IsHere(Guid character) => stays.TryGetValue(character, out Stay stay) && stay.Left == null;
 
         /// <summary>
-        /// They left, or their connection broke. The World keeps them as they are now. The Host's own character can
+        /// They left, or their connection broke. Open cards are settled and what they are owed goes into the bag, as far as
+        /// it has room: from now on no thief holds anything of theirs. Then the World keeps them as they are. The Host's own character can
         /// still be saved with it, before or after, and again if that fails; until it is, they enter no other World.
         /// </summary>
         public void Leave(Guid character)
@@ -80,6 +82,7 @@ namespace Lantern.Rules
             if (!IsHere(character))
                 throw new ArgumentException("They are not here.", nameof(character));
             Stay stay = stays[character];
+            stay.Who.Settle();
             stay.Left = stay.Who.PackAsItIs();
         }
 

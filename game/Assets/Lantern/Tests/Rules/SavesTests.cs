@@ -87,6 +87,12 @@ namespace Lantern.Tests.Rules
         private static byte[] WithUnreadableBag(byte[] file, long number) => AsNumber(file, number, bytes =>
             BitConverter.GetBytes(-1).CopyTo(bytes, NameAt + 1 + "Wren".Length + 8));
 
+        private static IEnumerable<byte> Part(byte[] record) => BitConverter.GetBytes(record.Length).Concat(record);
+
+        /// <summary>What version 4 added, with nothing in it: to a World, and to a character.</summary>
+        private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).ToArray(),
+            NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4]).ToArray();
+
         private static byte[] Closed(byte[] bytes)
         {
             uint number = 2166136261;
@@ -190,7 +196,7 @@ namespace Lantern.Tests.Rules
             }
 
             byte[] backup = disk.Files[Main + ".bak"];
-            disk.Files[Main + ".bak"] = FromVersion(backup, 4);
+            disk.Files[Main + ".bak"] = FromVersion(backup, 5);
             Assert.AreEqual(SaveRefusal.NewerGame, Listed().Refusal);
 
             foreach (string name in disk.Files.Keys.ToArray())
@@ -686,7 +692,7 @@ namespace Lantern.Tests.Rules
                 var saves = new Saves(disk);
                 SavedCharacter mine = saves.OpenCharacter(Id).It;
                 // Something is behind what this version knows, as rule 6 says.
-                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 4, 1, 2, 3);
+                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 5, 1, 2, 3);
                 int steps = disk.Steps.Count;
 
                 Refused(SaveRefusal.NewerGame, () => saves.OpenCharacter(Id), ending);
@@ -939,9 +945,9 @@ namespace Lantern.Tests.Rules
                 Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(Closed(time)), "a time before or after all times");
             }
 
-            // Before the bag is written how long it is, and after it comes the visit.
+            // Before the bag is written how long it is, and after it come the visit and what is new.
             byte[] huge = character.Take(character.Length - 4).ToArray();
-            BitConverter.GetBytes(500_000_000).CopyTo(huge, huge.Length - 16 - new Bag().Pack().Length - 4);
+            BitConverter.GetBytes(500_000_000).CopyTo(huge, huge.Length - NothingNew.Length - 16 - new Bag().Pack().Length - 4);
             huge = Closed(huge);
             long before = GC.GetAllocatedBytesForCurrentThread();
             Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(huge), "a bag longer than the file");
@@ -957,7 +963,7 @@ namespace Lantern.Tests.Rules
             string name = Id.ToString("N") + ".world";
             byte[][] parts = saved.World.Chunks.Select(chunk => saved.World.Pack(chunk)).Select(part => BitConverter.GetBytes(part.Length).Concat(part).ToArray()).ToArray();
             byte[] file = disk.Files[name];
-            byte[] nothingElse = new byte[2 + 2 + 4 + 1]; // no visits, the sky from row 0, no objects, no Plan
+            byte[] nothingElse = new byte[2 + 2 + 4 + 1].Concat(NoFinds).ToArray(); // no visits, the sky from row 0, no objects, no Plan, no finds, nothing loose
             IEnumerable<byte> start = file.Take(file.Length - 4 - nothingElse.Length - parts.Sum(part => part.Length));
             Assert.AreEqual(file, Closed(start.Concat(parts.SelectMany(part => part)).Concat(nothingElse).ToArray()), "This is how a World is written.");
 
@@ -1003,8 +1009,8 @@ namespace Lantern.Tests.Rules
             new Saves(disk).Save(WithHoles(), Evening);
             string name = Id.ToString("N") + ".world";
             byte[] body = disk.Files[name].SkipLast(4).ToArray();
-            // Behind it are the number of Chunks with objects and the Plan.
-            int at = body.Length - 1 - 4 - 2;
+            // Behind it are the number of Chunks with objects, the Plan, the finds and what lies loose.
+            int at = body.Length - NoFinds.Length - 1 - 4 - 2;
             Assert.AreEqual(21, body[at]);
             body[at] = 36;
             disk.Files[name] = Closed(body);
@@ -1020,7 +1026,7 @@ namespace Lantern.Tests.Rules
             {
                 new Saves(disk).Save(world, Evening);
                 // Version 2 ends behind the visits.
-                byte[] body = disk.Files[name].SkipLast(4 + 1 + 4 + 2).ToArray();
+                byte[] body = disk.Files[name].SkipLast(4 + NoFinds.Length + 1 + 4 + 2).ToArray();
                 body[5] = 2;
                 disk.Files[name] = Closed(body);
                 return new Saves(disk).OpenWorld(Id).It.World.SkyFrom;

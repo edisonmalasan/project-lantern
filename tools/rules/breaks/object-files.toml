@@ -256,10 +256,10 @@ new = 'saved -= waiting.Length;'
 # The World's file
 
 [[break]]
-name = "files say version 2"
+name = "files say version 3"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 3;'
-new = 'Version = 2;'
+old = 'Version = 4;'
+new = 'Version = 3;'
 
 [[break]]
 name = "older files are read as new ones"

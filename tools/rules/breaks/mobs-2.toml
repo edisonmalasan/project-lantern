@@ -468,7 +468,7 @@ new = 'since < 100'
 [[break]]
 name = "one Thief at a time robs a player"
 file = "game/Assets/Lantern/Rules/Thefts.cs"
-old = 'Holds(thief) || ThiefOf(owner) != null'
+old = 'Holds(thief) || owner.Stolen != null'
 new = 'Holds(thief)'
 
 [[break]]
@@ -498,8 +498,8 @@ new = 'bag.CountOf(kind.Key)'
 [[break]]
 name = "never the last coin"
 file = "game/Assets/Lantern/Rules/Thefts.cs"
-old = 'coins - 1)'
-new = 'coins)'
+old = 'owner.Coins - 1)'
+new = 'owner.Coins)'
 
 [[break]]
 name = "coins or a material, an even chance"
@@ -510,26 +510,26 @@ new = 'new[] { 1, 0 }'
 [[break]]
 name = "the coins come back"
 file = "game/Assets/Lantern/Rules/Thefts.cs"
-old = 'coins += theft.Coins;'
-new = 'coins += 0;'
+old = 'owner.Coins += theft.Coins;'
+new = 'owner.Coins += 0;'
 
 [[break]]
 name = "the things come back"
 file = "game/Assets/Lantern/Rules/Thefts.cs"
-old = 'fall ? stack : bag.Add(stack)'
+old = 'fall ? stack : owner.Bag.Add(stack)'
 new = 'fall ? stack : default'
 
 [[break]]
 name = "near their owner they fall at its feet"
 file = "game/Assets/Lantern/Rules/Thefts.cs"
-old = 'fall ? stack : bag.Add(stack)'
-new = 'fall && false ? stack : bag.Add(stack)'
+old = 'fall ? stack : owner.Bag.Add(stack)'
+new = 'fall && false ? stack : owner.Bag.Add(stack)'
 
 [[break]]
 name = "what is given back is held no more"
 file = "game/Assets/Lantern/Rules/Thefts.cs"
-old = 'held.Remove(thief);'
-new = 'held.ContainsKey(thief);'
+old = 'owner.Stolen = null;'
+new = '{ }'
 
 [[break]]
 name = "what has no room lies in the World"

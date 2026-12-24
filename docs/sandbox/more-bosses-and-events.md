@@ -693,7 +693,7 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 | 2 | The Long Dim | Old Hush | Fish of the late Biomes, early | 5 |
 | 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5 |
 | any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5 |
-| 3 | Night of Lost Things, then Lost Property | Old Hush | Luggage Ticket | 2 |
+| 3 | Night of Lost Things, then Lost Property | Old Hush | Luggage Ticket (from step 4) | 2 |
 | 3 | Hold Still, or Going Down | the evil of this World | Clearing chalk | 5, 6 |
 | 3 | Toy March | Old Hush, 140 health | Tam | 5 |
 | 3 | **Neverback** | Old Hush | Machines, 4th Accessory slot | 3 |

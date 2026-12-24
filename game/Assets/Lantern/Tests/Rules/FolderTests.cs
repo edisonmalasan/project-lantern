@@ -168,6 +168,26 @@ namespace Lantern.Tests.Rules
             other.LetGo("b.lock");
         }
 
+        [Test, Platform("Win")]
+        public void AskingWhetherAnotherHoldsAFileWaitsForNothingAndMakesNoFile()
+        {
+            using var other = new Folder(path);
+            Assert.IsFalse(folder.IsHeld("a.lock"));
+            CollectionAssert.IsEmpty(folder.Names);
+
+            other.Hold("a.lock");
+            var clock = Stopwatch.StartNew();
+            for (int i = 0; i < 5; i++)
+                Assert.IsTrue(folder.IsHeld("a.lock"));
+            Assert.Less(clock.ElapsedMilliseconds, 1000, "Waiting as for a save would take more than 2 seconds.");
+
+            other.LetGo("a.lock");
+            Assert.IsFalse(folder.IsHeld("a.lock"));
+            Assert.IsTrue(folder.Hold("a.lock"), "Asking holds nothing.");
+            Assert.IsFalse(folder.IsHeld("a.lock"), "One's own lock is not another's.");
+            Assert.IsTrue(other.IsHeld("a.lock"));
+        }
+
         // Unity's Editor goes on living after a game.
         [Test, Platform("Win")]
         public void AFolderThatIsNoLongerUsedLetsGoOfEverything()

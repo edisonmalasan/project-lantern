@@ -123,7 +123,7 @@ namespace Lantern.Tests.Rules
         {
             var loose = new LooseItems();
             Bag found = Bag.ToStartWith(), sent = Bag.ToStartWith(), took = Bag.ToStartWith();
-            Assert.AreEqual(1, loose.PickUp(loose.Add(Of(ItemKind.BellPick, 1)), found, 1, 0));
+            Assert.AreEqual(1, loose.PickUp(loose.Add(Of(ItemKind.BellPick, 1), default), found, 1, 0));
             var chest = new Chest();
             chest.Put(3, Of(ItemKind.BellPick, 1));
             Assert.IsTrue(chest.Send(sent, Place.InChest(3), ItemKind.BellPick));

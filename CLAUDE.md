@@ -135,8 +135,9 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - The numbers behind `BlockKind`, `WallKind`, `BlockShape`, `Sickness` and a Block's marks, and the bytes of a packed `Chunk`, are in saved Worlds. Never change one; add new kinds at the end.
 - The same holds for `ItemKind`, `Tuning` and the bytes of a packed `Bag`. A new `BlockKind` that can be dug needs an item in the table in `Item.cs`; a test says so.
 - `Saves` writes and opens Worlds and characters; nothing else touches those files. While playing, save through a `Saver`: `Ask()` when something should be saved, `Continue(DateTime.UtcNow)` in every picture, `Finish(DateTime.UtcNow)` before leaving. A Guest's PC gives it no World. What is opened is locked for other copies of the game (`SaveRefusal.OpenElsewhere`) until `Saves.Close`, called after the last save, or until the program ends, also by a crash. Whoever plays in a World must enter it first: `world.Visits.Enter(character, Guid.NewGuid())`, the Host's own character too, and `Leave` when they go or their connection breaks. For a Guest the Host then sends the id and the packed character (the Guest's PC calls `StartVisit`), calls `Ask()` at once, and passes on `Saving.VisitsSaved` (the Guest's PC calls `VisitIsSaved`); before that the Guest's PC cannot save. Why: `docs/adr/0002`, How a visit ends. The bytes of `SaveFile` never change their meaning: a new part goes to the end under the next version, and one file of each version stays in `SavesTests`. After adding an Item, Block, wall, shape, mark or Tuning, raise `Saves.KnownKinds` as the failing test says.
-- Every chance goes through `Rolls`, with the player's Luck. Things move between bags and the World only through `LooseItems`, so that none is copied or lost.
-- What pots, chests and other finds give is in `Finds` (`docs/sandbox/finds.md`), and a test compares every row. Drops of every kind are rolled by `Loot` with the character's `BadLuck`, once for each player. `WorldFinds` (each character's own contents of found chests; for the World's file) and `CharacterFinds` (bad luck and spare flames; for the character's file, and a visit must carry it) are not in `SaveFile` yet.
+- Every chance goes through `Rolls`, with the player's Luck. Things move between bags and the World only through `LooseItems`, so that none is copied or lost. A World has one, `SavedWorld.Loose`, saved with it: give that one to `BlockHost` and `ObjectHost`. Whoever adds or throws says the Spot, and calls `MoveTo` when the thing comes to rest elsewhere. Its ids are good only while the World is open. `TakeChanged` is for one caller, who tells the Guests.
+- What pots, chests and other finds give is in `Finds` (`docs/sandbox/finds.md`), and a test compares every row. Drops of every kind are rolled by `Loot` with the character's `BadLuck`, once for each player. `SavedWorld.Finds` holds each character's own contents of found chests.
+- With a `SavedCharacter` go the bag, `Coins`, `Finds` (bad luck, spare flames), `Gifts` (what bosses gave, and open cards) and `Owed`: what belongs to them but is not in the bag, because a thief holds it or there was no room. Whatever leaves the bag that way goes into `Owed` in the same step, never anywhere else, so that no crash loses or doubles it. The Host calls `TakeOwed()` when the bag has changed; it does nothing while a thief holds something of theirs. `Enter` and `Leave` do it by themselves. After any change of these the Host sends `character.Pack()`, and the Guest's PC calls `Follow`.
 - `WorldMaker` (`Rules/Making`) makes a World from a seed. Its numbers are in `WorldRecipe`, its random numbers come only from `Chance`, and a new step gets a new step number. `python tools/world.py SEED` draws a World as a PNG in the current folder. If a change is meant to change Worlds, put the new check numbers into `MadeWorldTests`.
 - **For now, do not run the rule tests on this PC** ([decision 56](docs/decisions.md)): push, and GitHub runs them.
 - Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
@@ -187,7 +188,7 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe: take its mouths from `GroupsIn`, and while it leans out use `LeaningOut` for what can be hit and as one of the others in `Placing`.
 - `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
 - To look for players give a `SeenPlayer` for each. `MobAttack` times warning, danger and rest. Silt Diver: `SiltDiver.Swim` with a `DigHearing`, `BurstsAt`, then a `Burst`. Moth Lamp: `MothLamp.Brightest`, `MobFloating.Way`, `MayPour`, then a `MothFan`.
-- Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. `Thefts` is not saved: before a player leaves and before the World is closed, `GiveBack` all it holds.
+- Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. What a thief holds is in its owner's `Owed`, so it is saved, and `Leave` gives it back by itself: after that `Thefts.Holds` says no, and the thief's `ThiefMind` needs `GaveBack`.
 - A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
 
 ### The thread on Blocks
@@ -199,6 +200,16 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - The Host answers a `ThreadRequest` with `ThreadHost.Decide`, for its own player too.
 - A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
 - `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
+
+### Find each other
+
+Arrows to friends, pings, and the lists of characters and Worlds, so far without a screen. All in `Lantern/Rules`; the numbers are in the sheets (`screens-two.md`, `modes-and-together.md`).
+
+- `EdgeMarks.Place` says where the arrows and the pings out of view stand. Ask it in every picture with the `Picture` this PC draws and the areas of the display that show now. The screen waits 0.3 s before showing a new arrow.
+- `Pings` is the Host's: `Ask(player, body, request)` with the player from the connection, `Passes(seconds)`, `Leave`. Only `TooMany` has a line. A Guest's PC draws what the Host sends.
+- `PingAim.At` (mouse) and `PingAim.Toward` (right stick) make the request. Both sides need an `IPingSights`: the Mobs, the things on the ground and what light falls on. In the dark a chest or a thing is only "Here".
+- A ping's ring in the picture is half as big in the place of a boss that is awake; that is the drawing's.
+- `Chooser.Rows` makes the rows of either list from what `Saves` lists. It gives numbers and reasons, never words. Make it once when the screen opens; pressing Play looks again.
 
 ### Check without Unity
 
