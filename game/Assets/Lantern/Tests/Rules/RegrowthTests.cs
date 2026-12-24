@@ -116,6 +116,7 @@ namespace Lantern.Tests.Rules
             Grows(false, "a Block that is switched off", world => world.World[spot] = new Block(BlockKind.Stone).Switched(true));
             Grows(false, "a chair", world => world.Objects.Put(new WorldObject((Thing)ItemKind.Chair, spot)));
             Grows(false, "a planted Street Lamp", world => Assert.IsTrue(world.Objects.Lamps.Stand(world.World, 1, spot, null)));
+            Grows(false, "a Grumpy Box", world => Assert.IsTrue(world.Objects.Boxes.Stand(world.World, 1, spot, null, 0)));
             Grows(false, "no ground", world => world.World[new Spot(3, 0)] = default);
             Grows(true, "a platform is ground", world => world.World[new Spot(3, 0)] = new Block(BlockKind.Timber, BlockShape.Platform));
             Grows(false, "somebody in it", world => { }, Places.Standing(20, 1), Places.Standing(3, 1));
