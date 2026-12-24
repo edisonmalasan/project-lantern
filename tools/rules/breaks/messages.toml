@@ -712,7 +712,7 @@ new = 'if (refusal == Refusal.NotInTheBag)'
 [[break]]
 name = "objects do not fall for the others"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'answer.Drops.Skip(1)'
+old = 'answer.Drops.Where(drop => drop.Spot != spot)'
 new = 'answer.Drops.Skip(99)'
 
 [[break]]

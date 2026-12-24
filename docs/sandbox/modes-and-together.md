@@ -124,8 +124,8 @@ What each switch does exactly, with a test: [the switches, finished](filling-gap
 
 1. **Every boss's place has a lamp at its door.** Light it before you go in, and you come back to it.
 2. **What wakes a boss is used up only when you win.** The Go-Home Note, the kite and the Carried Flame come back to you.
-3. **A boss you lost to waits.** Touch its door lamp and it begins again, whatever the hour. ([Old Hush](bosses-and-their-weapons.md#old-hush-among-blocks) hangs there anyway: hit his Clapper.) Without this, a lost fight with the Keeper would mean waiting for up to 24 minutes. The first meeting keeps its own moment.
-4. **What you had built inside is put back** as it stood when the fight began, with the Blocks that came back to you. If saving that costs too much, the Blocks are simply in your bag, as the boss sheet says.
+3. **A boss you lost to waits.** Its door lamp is where you wake, and it begins again at once, whatever the hour: by touching that lamp, or as its own sheet says. ([Great-Uncle Gulp](boss-fights.md#8-waking-him-and-what-he-gives): strike the pond.) ([Old Hush](bosses-and-their-weapons.md#old-hush-among-blocks) hangs there anyway: hit his Clapper.) Without this, a lost fight with the Keeper would mean waiting for up to 24 minutes. The first meeting keeps its own moment.
+4. **The ground goes back to how it stood when the boss woke,** for every boss who fights in open land, however the fight ends. What you had placed and what was broken lies there as things. Exactly: [Great-Uncle Gulp's place](boss-fights.md#1-his-place).
 5. Nothing is dropped. Potions and special shots you used are used.
 
 ### What you lose, and how it comes back

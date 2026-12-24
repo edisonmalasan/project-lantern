@@ -1,0 +1,263 @@
+# The ground after a fight in open land, for every boss, and the pond nobody touches while he sleeps (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "nothing is remembered but the ground"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''if (!before.ContainsKey(spot))
+                        before.Add'''
+new = '''if (!before.ContainsKey(spot) && world[spot].Kind != BlockKind.None)
+                        before.Add'''
+
+[[break]]
+name = "what has not gone back is forgotten"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''                    if (!before.ContainsKey(spot))
+                        before.Add(spot, world[spot]);'''
+new = '                    before[spot] = world[spot];'
+
+[[break]]
+name = "not the last column"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'x <= place.Right; x++'
+new = 'x < place.Right; x++'
+
+[[break]]
+name = "not the top row"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'y <= place.Top; y++'
+new = 'y < place.Top; y++'
+
+[[break]]
+name = "a placed Block comes back by itself"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (!was.IsPlaced && !IsSame(now, was))'
+new = 'if (!IsSame(now, was))'
+
+[[break]]
+name = "what was placed in the fight stays"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (!IsSame(now, was) && now.Kind != BlockKind.None)'
+new = 'if (false)'
+
+[[break]]
+name = "what was placed in the fight is gone"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''                    if (now.IsPlaced)
+                        loose.Add(Item.Dug(now), spot);
+'''
+new = ''
+
+[[break]]
+name = "nobody hears what went"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''world[spot] = now = now.Dug();
+                    changed.Add(spot);'''
+new = 'world[spot] = now = now.Dug();'
+
+[[break]]
+name = "an object hangs in the air"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'letGo.UnionWith(objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)));'
+new = ''
+
+[[break]]
+name = "nobody hears of the object"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'letGo.UnionWith(objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)));'
+new = 'objects.LetGo(spot, loose);'
+
+[[break]]
+name = "nobody waits"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'holes.Where(spot => !waiting.Contains(spot))'
+new = 'holes'
+
+[[break]]
+name = "what has gone back goes back again"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''                world[spot] = before[spot];
+                before.Remove(spot);'''
+new = '                world[spot] = before[spot];'
+
+[[break]]
+name = "nobody hears what is filled"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''                before.Remove(spot);
+                changed.Add(spot);'''
+new = '                before.Remove(spot);'
+
+[[break]]
+name = "whoever stands in a hole is buried"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'holes.Where(spot => bodies.Any(body => body.IsIn(spot, BlockShape.Full)))'
+new = 'new Spot[0]'
+
+[[break]]
+name = "only the Spot itself waits for somebody"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (holes.Contains(beside) && waiting.Add(beside))'
+new = 'if (false)'
+
+[[break]]
+name = "a thing is buried"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'loose.Ids.Select(loose.At).Concat('
+new = 'new Spot[0].Concat('
+
+[[break]]
+name = "a chest is buried"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '.Concat(holes.Where(spot => !objects.IsFree(spot)))'
+new = ''
+
+[[break]]
+name = "a thing is shut in from above"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = '''for (Spot above = spot; holes.Contains(above); above = new Spot(above.X, above.Y + 1))
+                    waiting.Add(above);'''
+new = '''if (holes.Contains(spot))
+                    waiting.Add(spot);'''
+
+[[break]]
+name = "a sick Block is another one"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'a.Shape == b.Shape && a.IsPlaced == b.IsPlaced'
+new = 'a.Equals(b)'
+
+[[break]]
+name = "dug and built up again is the same"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'a.Kind == b.Kind && a.Shape == b.Shape && a.IsPlaced == b.IsPlaced'
+new = '(a.Kind != BlockKind.None) == (b.Kind != BlockKind.None)'
+
+[[break]]
+name = "ground of the fight is there twice"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'if (dug.IsPlaced || !IsLent(spot))'
+new = 'if (true)'
+
+[[break]]
+name = "a placed Block is lost in the fight"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'if (dug.IsPlaced || !IsLent(spot))'
+new = 'if (!IsLent(spot))'
+
+[[break]]
+name = "the Host never asks whether ground is lent"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '{ IsLent = IsLent }'
+new = ''
+
+[[break]]
+name = "the ground never goes back"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''            GroundGoesBack();
+'''
+new = ''
+
+[[break]]
+name = "his pond is dug while he sleeps"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ': IsKept(spot) ? new BlockAnswer(asked.Number, spot, Refusal.Protected, world[spot])'
+new = ''
+
+[[break]]
+name = "his pond is filled while he sleeps"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'IsKept(spot) ? Refusal.Protected : '
+new = ''
+
+[[break]]
+name = "a table stands in his pond"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'type.Height).Any(IsKept))'
+new = 'type.Height).Any(spot => false))'
+
+[[break]]
+name = "only the first Spot of a table counts"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsKept)'
+new = 'IsKept(request.Spot)'
+
+[[break]]
+name = "his pond is kept in the fight too"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'bosses.Values.Any(there => there.Now.Phase != BossPhase.Fighting && there.Keeps'
+new = 'bosses.Values.Any(there => there.Keeps'
+
+[[break]]
+name = "the ground goes back in the fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'bosses.Values.Where(there => there.Now.Phase != BossPhase.Fighting)'
+new = 'bosses.Values'
+
+[[break]]
+name = "a Mob is buried"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '.Select(guest => guest.Seen.Value).Concat(Mobs));'
+new = '.Select(guest => guest.Seen.Value));'
+
+[[break]]
+name = "a player is buried"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'GoesBack(there, Everybody().Where(guest => guest.Stands && guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));'
+new = 'GoesBack(there, Mobs);'
+
+[[break]]
+name = "the ground goes back for the Host alone"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''            foreach (Spot spot in changed)
+                TellChanged(spot, null);
+'''
+new = ''
+
+[[break]]
+name = "the lamp falls for the Host alone"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''            foreach (Chunk chunk in letGo)
+                TellObjects(chunk);
+'''
+new = ''
+
+[[break]]
+name = "a boss that is not there"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '? there : throw new InvalidOperationException("There is no such boss.")'
+new = '? there : new BossThere()'
+
+[[break]]
+name = "he remembers nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''            there.Ground.Remember();
+'''
+new = ''
+
+[[break]]
+name = "what lies in a hole keeps it open for ever"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (isClosing)'
+new = 'if (false)'
+
+[[break]]
+name = "what lies in a hole always comes up"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (isClosing)'
+new = 'if (true)'
+
+[[break]]
+name = "what lies in a tunnel comes up into the ground"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'holes.Contains(open) || world.Contains(open) && world[open].IsSolid'
+new = 'holes.Contains(open)'
+
+[[break]]
+name = "it comes up into the next hole"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'holes.Contains(open) || world.Contains(open) && world[open].IsSolid'
+new = 'world.Contains(open) && world[open].IsSolid'
+
+[[break]]
+name = "the Host does not say that it closes"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'there.Ground.GoesBack(bodies, isClosing)'
+new = 'there.Ground.GoesBack(bodies)'

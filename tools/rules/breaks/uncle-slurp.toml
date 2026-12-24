@@ -1,0 +1,358 @@
+# Great-Uncle Gulp breathes in, whom he swallows, and how they come out (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "he slurps once in a fight"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'hasBitten = hasSlurped = mustSpit = mayHop = false;'
+new = 'hasBitten = mustSpit = mayHop = false;'
+
+[[break]]
+name = "after a Slurp he stays"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'last == UncleMove.Slurp || '
+new = ''
+
+[[break]]
+name = "a new waking remembers the last Slurp"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'hasPoured = slurpedLast = false;'
+new = 'hasPoured = false;'
+
+[[break]]
+name = "a friend who is down counts"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'Slurps(near.Count == 1)'
+new = 'Slurps(players.Count() == 1)'
+
+[[break]]
+name = "nobody is alone"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'Slurps(near.Count == 1)'
+new = 'Slurps(false)'
+
+[[break]]
+name = "he slurps and slurps"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '''            if (hasSlurped)
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "with friends half as often too"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'slurpedLast = !isAlone || !slurpedLast'
+new = 'slurpedLast = !slurpedLast'
+
+[[break]]
+name = "for whoever is alone every time"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'slurpedLast = !isAlone || !slurpedLast'
+new = 'slurpedLast = true'
+
+[[break]]
+name = "for whoever is alone never"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'slurpedLast = !isAlone || !slurpedLast'
+new = 'slurpedLast = !isAlone'
+
+[[break]]
+name = "an order to slurp makes nothing"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '''                (UncleMove.Slurp, UncleShape.Hill, 0) => new UncleSlurp(green, wide, high, from, right),
+'''
+new = ''
+
+[[break]]
+name = "any shape slurps"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Slurp, UncleShape.Hill, 0)'
+new = '(UncleMove.Slurp, _, 0)'
+
+[[break]]
+name = "he always slurps to the right"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'side = right ? 1 : -1;'
+new = 'side = 1;'
+
+[[break]]
+name = "his breath goes through the left wall"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'System.Math.Max(green.LeftWall, System.Math.Min(a, b))'
+new = 'System.Math.Min(a, b)'
+
+[[break]]
+name = "his breath goes through the right wall"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'System.Math.Min(green.RightWall, System.Math.Max(a, b))'
+new = 'System.Math.Max(a, b)'
+
+[[break]]
+name = "his mouth begins at his edge"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'InFront(0, edge + Uncle.SlurpCatches)'
+new = 'InFront(edge, edge + Uncle.SlurpCatches)'
+
+[[break]]
+name = "only whoever touches him goes in"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'InFront(0, edge + Uncle.SlurpCatches)'
+new = 'InFront(0, edge)'
+
+[[break]]
+name = "within him nothing draws"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'InFront(0, edge + Uncle.SlurpFar)'
+new = 'InFront(edge, edge + Uncle.SlurpFar)'
+
+[[break]]
+name = "he draws from his middle"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'InFront(0, edge + Uncle.SlurpFar)'
+new = 'InFront(0, Uncle.SlurpFar)'
+
+[[break]]
+name = "the bubble is half in the ground"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'green.Floor + Uncle.BubbleHigh / 2'
+new = 'green.Floor'
+
+[[break]]
+name = "he spits over the shorter side"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'toRight >= toLeft ?'
+new = 'toRight < toLeft ?'
+
+[[break]]
+name = "he spits against the wall"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'green.RightWall - toRight / 2 : green.LeftWall + toLeft / 2'
+new = 'green.RightWall : green.LeftWall'
+
+[[break]]
+name = "he is Open for no time"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'Warning + Uncle.SlurpTakes + Uncle.SlurpOpen'
+new = 'Warning + Uncle.SlurpTakes'
+
+[[break]]
+name = "he blows"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = '? -side * Uncle.SlurpSpeed'
+new = '? side * Uncle.SlurpSpeed'
+
+[[break]]
+name = "he draws from everywhere"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'Breathes(time) && Air.Meets(player)'
+new = 'Breathes(time)'
+
+[[break]]
+name = "he swallows from everywhere"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'Breathes(time) && mouth.Meets(player)'
+new = 'Breathes(time)'
+
+[[break]]
+name = "he swallows before and after his breath"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'Breathes(time) && mouth.Meets(player)'
+new = 'mouth.Meets(player)'
+
+[[break]]
+name = "he breathes in the warning"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'time >= Warning && time < Warning + Uncle.SlurpTakes'
+new = 'time < Warning + Uncle.SlurpTakes'
+
+[[break]]
+name = "he never stops breathing"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = 'time >= Warning && time < Warning + Uncle.SlurpTakes'
+new = 'time >= Warning'
+
+[[break]]
+name = "two in one breath"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = '''            if (hadSomebody)
+                return null;
+'''
+new = ''
+
+[[break]]
+name = "he swallows Ghosts"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = '!one.Player.IsDown && '
+new = ''
+
+[[break]]
+name = "whoever cannot bear it goes in"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = ' && one.Health > Uncle.SlurpDamage'
+new = ''
+
+[[break]]
+name = "whoever would have nothing left goes in"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'one.Health > Uncle.SlurpDamage'
+new = 'one.Health >= Uncle.SlurpDamage'
+
+[[break]]
+name = "the farther one goes in"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'caught.OrderBy('
+new = 'caught.OrderByDescending('
+
+[[break]]
+name = "whoever is named first goes in"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'caught.OrderBy(player => Math.Abs(player.Body.X - slurp.Bubble.X)).First()'
+new = 'caught.First()'
+
+[[break]]
+name = "he spits at once"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'spitsAt = now + Uncle.Inside;'
+new = 'spitsAt = now;'
+
+[[break]]
+name = "he spits by his breath"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'spitsAt = now + Uncle.Inside;'
+new = 'spitsAt = begins + Uncle.Inside;'
+
+[[break]]
+name = "his attack is over with somebody in him"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = '''            openUntil = double.PositiveInfinity;
+'''
+new = ''
+
+[[break]]
+name = "he spits nobody"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'inside != null && now >= spitsAt'
+new = 'now >= spitsAt'
+
+[[break]]
+name = "they come out twice"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = '''            if (inside == null)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "whoever jumps out makes him cough"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'by != null && by != inside'
+new = 'by != null'
+
+[[break]]
+name = "no friend makes him cough"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'by != null && by != inside ? Uncle.SlurpOpenPulled : Uncle.SlurpOpen'
+new = 'Uncle.SlurpOpen'
+
+[[break]]
+name = "everybody makes him cough"
+file = "game/Assets/Lantern/Rules/UncleBelly.cs"
+old = 'by != null && by != inside ? Uncle.SlurpOpenPulled : Uncle.SlurpOpen'
+new = 'Uncle.SlurpOpenPulled'
+
+[[break]]
+name = "from inside a blow is like any other"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'if (isFromInside)'
+new = 'if (false)'
+
+[[break]]
+name = "from inside a blow on the bulge counts four times"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '            else if (doubleFor > 0'
+new = '            if (doubleFor > 0'
+
+[[break]]
+name = "Old Hush lets go of who jumps"
+file = "game/Assets/Lantern/Rules/Boss.cs"
+old = '=> boss == Uncle.Number'
+new = '=> true'
+
+[[break]]
+name = "nobody jumps out of him"
+file = "game/Assets/Lantern/Rules/Boss.cs"
+old = '=> boss == Uncle.Number'
+new = '=> false'
+
+[[break]]
+name = "whoever jumps frees a friend"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'one.Value.Snare?.Player == player && Boss.IsLeftByJumping(one.Key)'
+new = 'Boss.IsLeftByJumping(one.Key)'
+
+[[break]]
+name = "the Host lets everybody jump"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'one.Value.Snare?.Player == player && Boss.IsLeftByJumping(one.Key)'
+new = 'one.Value.Snare?.Player == player'
+
+[[break]]
+name = "nobody hears who jumped"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''EndSnare(boss, SnareEnd.Freed, player);
+            return'''
+new = '''EndSnare(boss, SnareEnd.Freed);
+            return'''
+
+[[break]]
+name = "the Host does not hear the jump"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'JumpsOut(asked.Player) ? Refusal.None : Refusal.NothingThere'
+new = 'Refusal.NothingThere'
+
+[[break]]
+name = "a friend jumps for them"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'one.Value.Player == Player && Boss.IsLeftByJumping(one.Key)'
+new = 'Boss.IsLeftByJumping(one.Key)'
+
+[[break]]
+name = "on their PC everybody can jump"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'one.Value.Player == Player && Boss.IsLeftByJumping(one.Key)'
+new = 'one.Value.Player == Player'
+
+[[break]]
+name = "they wait for the Host"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''            foreach (int boss in left)
+                snares.Remove(boss);
+'''
+new = ''
+
+[[break]]
+name = "the Host is not told"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''            Ask(MessageKind.Pull, player, writer => Messages.Write(writer, ThreadEnd.OnPlayer(Player)));
+            return true;'''
+new = '            return true;'
+
+[[break]]
+name = "whoever hangs is drawn too"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = '!hangs && Breathes(time)'
+new = 'Breathes(time)'
+
+[[break]]
+name = "who jumps out holds a thread for the Host"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''                EndThread(asked.Player, asked.Guest);
+                Finish(asked, JumpsOut'''
+new = '                Finish(asked, JumpsOut'
+
+[[break]]
+name = "who jumps out holds a thread on their PC"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''            HoldNothing();
+            Ask(MessageKind.Pull'''
+new = '            Ask(MessageKind.Pull'

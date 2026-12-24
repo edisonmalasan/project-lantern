@@ -4,52 +4,61 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    /// <summary>What a look at the fight found, to be shown to the players and done by the Host.</summary>
-    public enum HushNews
+    /// <summary>What a look at a fight with a boss found, to be shown to the players and done by the Host.</summary>
+    public enum BossNews
     {
         None,
-        /// <summary>Nobody stands in his place any more: he will heal.</summary>
+        /// <summary>Nobody stands in its place any more: it will heal.</summary>
         Leaving,
         /// <summary>Somebody came back in time, or came in for the first time: then the next look says Joined.</summary>
         CameBack,
-        /// <summary>The fight is over, and he is whole.</summary>
+        /// <summary>The fight is over, and it is whole.</summary>
         Healed,
         /// <summary>One more fights: see Grown.</summary>
         Joined,
         Lost,
-        /// <summary>After a loss: he can be woken again.</summary>
-        HangsAgain
+        /// <summary>After a loss: it can be woken again.</summary>
+        CanBeWoken
     }
 
     /// <summary>
-    /// When a fight with Old Hush begins, is left, lost or won. The Host's; now is its time in seconds. It does not count
-    /// his health, but says for how many players it is.
+    /// When a fight with a boss begins, is left, lost or won. The Host's; now is its time in seconds. It does not count its
+    /// health, but says for how many players it is.
     /// </summary>
-    public sealed class HushFight
+    public sealed class BossFight
     {
-        /// <summary>So long he waits for somebody who left, and so long everybody waits after a loss.</summary>
-        public const float HealsAfter = 3, AgainAfterLoss = 3;
+        /// <summary>So long everybody waits after a loss.</summary>
+        public const float AgainAfterLoss = 3;
 
-        private readonly HushHall hall;
+        private readonly Predicate<Body> isInItsPlace;
+        private readonly float healsAfter;
         private readonly HashSet<int> fighters = new HashSet<int>();
         private double leftAt, lostAt;
         private bool isLeft;
 
-        public HushFight(HushHall hall) => this.hall = hall;
+        /// <summary>
+        /// isInItsPlace: whether somebody there is in the fight, such as in Old Hush's hall or near Great-Uncle Gulp.
+        /// healsAfter: so many seconds it waits when nobody is.
+        /// </summary>
+        public BossFight(Predicate<Body> isInItsPlace, float healsAfter)
+        {
+            this.isInItsPlace = isInItsPlace;
+            this.healsAfter = healsAfter;
+        }
 
         public BossPhase Phase { get; private set; } = BossPhase.Waiting;
 
-        /// <summary>His health is for this many: everybody who has stood in his place in this fight, each once.</summary>
+        /// <summary>Its health is for this many: everybody who has stood in its place in this fight, each once.</summary>
         public int Players { get; private set; } = 1;
 
         /// <summary>
-        /// Whether this player has stood in his place in this fight. After a loss these wake at the lamp by his door. A
+        /// Whether this player has stood in its place in this fight. After a loss these wake at the lamp by its door. A
         /// player who leaves the game and comes back must have the same number.
         /// </summary>
         public bool IsIn(int player) => fighters.Contains(player);
 
-        /// <summary>Somebody hit the Clapper. True if the fight begins now, for those who stand in his place.</summary>
-        public bool Strike(IReadOnlyList<BossPlayer> players)
+        /// <summary>Somebody woke it. True if the fight begins now, for those who stand in its place.</summary>
+        public bool Begin(IReadOnlyList<BossPlayer> players)
         {
             if (Phase != BossPhase.Waiting)
                 return false;
@@ -64,44 +73,44 @@ namespace Lantern.Rules
         }
 
         /// <summary>The Host looks often. players are all in the World.</summary>
-        public HushNews Look(double now, IReadOnlyList<BossPlayer> players)
+        public BossNews Look(double now, IReadOnlyList<BossPlayer> players)
         {
             if (Phase == BossPhase.Lost && now - lostAt >= AgainAfterLoss)
             {
                 Phase = BossPhase.Waiting;
-                return HushNews.HangsAgain;
+                return BossNews.CanBeWoken;
             }
             if (Phase != BossPhase.Fighting)
-                return HushNews.None;
+                return BossNews.None;
 
             Join(players);
             if (players.Any(player => IsIn(player.Id)) && players.All(player => player.IsDown || !IsIn(player.Id)))
             {
                 lostAt = now;
                 Phase = BossPhase.Lost;
-                return HushNews.Lost;
+                return BossNews.Lost;
             }
             if (!players.Any(StandsInside))
                 return Leave(now);
             if (isLeft)
             {
                 isLeft = false;
-                return HushNews.CameBack;
+                return BossNews.CameBack;
             }
             if (Fighting == Players)
-                return HushNews.None;
+                return BossNews.None;
             Players = Fighting;
-            return HushNews.Joined;
+            return BossNews.Joined;
         }
 
         /// <summary>
-        /// His health, or the Clapper's, when more players fight: the same share of the new full health as of the old, and
-        /// never less than before.
+        /// Its health, or that of a Boss Part, when more players fight: the same share of the new full health as of the old,
+        /// and never less than before.
         /// </summary>
         public static int Grown(int health, int fullBefore, int fullNow) =>
             (int)(((long)health * fullNow + fullBefore - 1) / fullBefore);
 
-        /// <summary>His health is gone. True if that ends a fight: then he leaves something for everybody.</summary>
+        /// <summary>Its health is gone. True if that ends a fight: then it leaves something for everybody.</summary>
         public bool Beat()
         {
             if (Phase != BossPhase.Fighting)
@@ -110,7 +119,7 @@ namespace Lantern.Rules
             return true;
         }
 
-        /// <summary>Lamp oil was given: he hangs whole again. False if he is not beaten.</summary>
+        /// <summary>What wakes it was given: it is there again, whole. False if it is not beaten.</summary>
         public bool WakeAgain()
         {
             if (Phase != BossPhase.Beaten)
@@ -119,25 +128,25 @@ namespace Lantern.Rules
             return true;
         }
 
-        private int Fighting => Math.Min(fighters.Count, Hush.MostPlayers);
+        private int Fighting => Math.Min(fighters.Count, Boss.MostPlayers);
 
-        private HushNews Leave(double now)
+        private BossNews Leave(double now)
         {
             if (!isLeft)
             {
                 isLeft = true;
                 leftAt = now;
-                return HushNews.Leaving;
+                return BossNews.Leaving;
             }
-            if (now - leftAt < HealsAfter)
-                return HushNews.None;
+            if (now - leftAt < healsAfter)
+                return BossNews.None;
             Phase = BossPhase.Waiting;
-            return HushNews.Healed;
+            return BossNews.Healed;
         }
 
         private void Join(IReadOnlyList<BossPlayer> players) =>
             fighters.UnionWith(players.Where(StandsInside).Select(player => player.Id));
 
-        private bool StandsInside(BossPlayer player) => !player.IsDown && hall.Holds(player.Body);
+        private bool StandsInside(BossPlayer player) => !player.IsDown && isInItsPlace(player.Body);
     }
 }

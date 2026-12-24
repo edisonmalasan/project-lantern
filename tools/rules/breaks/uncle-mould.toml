@@ -219,8 +219,8 @@ new = 'if (false)'
 [[break]]
 name = "two thirds are enough"
 file = "game/Assets/Lantern/Rules/UncleMould.cs"
-old = '3 * free >= 2'
-new = '3 * free > 2'
+old = '3 * water.Count >= 2'
+new = '3 * water.Count > 2'
 
 [[break]]
 name = "a notch is a Block that was put in"
