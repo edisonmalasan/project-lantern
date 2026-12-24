@@ -28,7 +28,7 @@ namespace Lantern.Tests.Rules
             truth[new Spot(40, 70)] = new Block(BlockKind.Stone);
             Assert.IsFalse(arrived.Has(new Chunk(1, 2)));
 
-            Assert.AreEqual(new Chunk(1, 2), arrived.Receive(truth.Pack(new Chunk(1, 2))));
+            Arrive(new Chunk(1, 2));
 
             Assert.IsTrue(arrived.Has(new Chunk(1, 2)));
             Assert.AreEqual(truth[new Spot(40, 70)], mine[new Spot(40, 70)]);
@@ -68,12 +68,80 @@ namespace Lantern.Tests.Rules
             byte[] ofAnotherWorld = new World(64, 64).Pack(new Chunk(0, 0));
             mine[new Spot(6, 6)] = new Block(BlockKind.Timber);
 
-            Assert.Throws<InvalidDataException>(() => arrived.Receive(damaged));
-            Assert.Throws<InvalidDataException>(() => arrived.Receive(ofAnotherWorld));
+            Assert.Throws<InvalidDataException>(() => arrived.Receive(new Chunk(0, 0), damaged));
+            Assert.Throws<InvalidDataException>(() => arrived.Receive(new Chunk(0, 0), ofAnotherWorld));
 
             Assert.IsFalse(arrived.Has(new Chunk(0, 0)));
             Assert.AreEqual(BlockKind.None, mine[new Spot(5, 5)].Kind);
             Assert.AreEqual(BlockKind.Timber, mine[new Spot(6, 6)].Kind);
+        }
+
+        [Test]
+        public void BytesOfAnotherChunkThanAnnouncedAreRefused()
+        {
+            truth[new Spot(40, 70)] = new Block(BlockKind.Stone);
+            mine[new Spot(41, 70)] = new Block(BlockKind.Timber);
+
+            Assert.Throws<InvalidDataException>(() => arrived.Receive(new Chunk(0, 0), truth.Pack(new Chunk(1, 2))));
+
+            Assert.IsFalse(arrived.Has(new Chunk(0, 0)));
+            Assert.IsFalse(arrived.Has(new Chunk(1, 2)));
+            Assert.AreEqual(BlockKind.None, mine[new Spot(40, 70)].Kind);
+            Assert.AreEqual(BlockKind.Timber, mine[new Spot(41, 70)].Kind);
+        }
+
+        // Between asking again and the new copy the Host sends no changes of that Chunk, because they are in the copy.
+        // A Guest who did not take a Chunk that it has already would lose them for good.
+        [Test]
+        public void AChunkThatComesAgainBringsWhatChangedMeanwhile()
+        {
+            var sender = new ChunkSender(truth);
+            var guest = new Body(48, 48, 0.8f, 0.8f);
+            byte[] first = sender.Next(guest, 0, out Chunk chunk);
+            arrived.Receive(chunk, first);
+            Assert.IsTrue(sender.AskAgain(chunk));
+
+            var spot = new Spot(40, 40);
+            truth[spot] = new Block(BlockKind.Stone);
+            Assert.IsFalse(sender.HasSent(spot), "so the change is not sent by itself");
+            byte[] second = sender.Next(guest, 1, out Chunk again);
+            arrived.Receive(again, second);
+
+            Assert.AreEqual(chunk, again);
+            Assert.AreEqual(truth[spot], mine[spot]);
+        }
+
+        // A dig that has no answer yet, in a Chunk that comes a second time: packed before or after the Host decided,
+        // and so arriving before or after the answer. The Host says yes, or no because somebody changed the Block.
+        [Test]
+        public void ADigStillOpenInAChunkThatComesAgainEndsAsTheHostSays([Values] bool packedBefore, [Values] bool refused)
+        {
+            var spot = new Spot(40, 40);
+            var chunk = new Chunk(1, 1);
+            var player = new Body(38.5f, 40.5f, 0.8f, 0.8f);
+            truth[spot] = new Block(BlockKind.Stone);
+            Arrive(chunk);
+            var host = new BlockHost(truth);
+            var guess = new BlockGuess(mine, arrived.IsUnknown);
+            Assert.AreEqual(Refusal.None, guess.Dig(spot, 1, player, out BlockRequest request));
+            if (refused)
+                truth[spot] = new Block(BlockKind.Timber);
+
+            byte[] before = truth.Pack(chunk);
+            BlockAnswer answer = host.Decide(1, request, player, Nobody);
+            if (packedBefore)
+            {
+                arrived.Receive(chunk, before);
+                guess.Hear(answer);
+            }
+            else
+            {
+                guess.Hear(answer);
+                Arrive(chunk);
+            }
+
+            Assert.AreEqual(refused ? Refusal.Changed : Refusal.None, answer.Refusal);
+            Assert.AreEqual(truth[spot], mine[spot]);
         }
 
         [Test]
@@ -330,6 +398,6 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0.8f, body.Height);
         }
 
-        private void Arrive(Chunk chunk) => arrived.Receive(truth.Pack(chunk));
+        private void Arrive(Chunk chunk) => arrived.Receive(chunk, truth.Pack(chunk));
     }
 }

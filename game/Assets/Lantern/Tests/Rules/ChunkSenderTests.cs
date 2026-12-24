@@ -26,7 +26,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheChunkTheGuestStandsInGoesFirst()
         {
-            Assert.AreEqual(new Chunk(4, 4), ChunkOf(sender.Next(Guest, now)));
+            Assert.AreEqual(new Chunk(4, 4), ChunkOf(sender.Next(Guest, now, out _)));
         }
 
         [Test]
@@ -63,7 +63,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AGuestCarriedFarAwayGetsTheNewSurroundingsFirst()
         {
-            sender.Next(Guest, now);
+            sender.Next(Guest, now, out _);
 
             Assert.AreEqual(new Chunk(8, 1), ChunkOf(Wait(At(270, 40))));
         }
@@ -73,7 +73,7 @@ namespace Lantern.Tests.Rules
         {
             Assert.IsFalse(sender.HasSent(new Spot(140, 140)));
 
-            sender.Next(Guest, now);
+            sender.Next(Guest, now, out _);
 
             Assert.IsTrue(sender.HasSent(new Chunk(4, 4)));
             Assert.IsTrue(sender.HasSent(new Spot(140, 140)));
@@ -109,7 +109,7 @@ namespace Lantern.Tests.Rules
             var sent = new List<(double When, int Bytes)>();
             // Sixty times a second, as the game would ask it once a picture.
             for (int picture = 0; picture < 600; picture++)
-                for (byte[] packed; (packed = sender.Next(Guest, picture / 60.0)) != null;)
+                for (byte[] packed; (packed = sender.Next(Guest, picture / 60.0, out _)) != null;)
                     sent.Add((picture / 60.0, packed.Length));
 
             Assert.AreEqual(25, sent.Count);
@@ -133,7 +133,7 @@ namespace Lantern.Tests.Rules
 
             now += 1000;
             int bytes = 0;
-            for (byte[] packed; (packed = sender.Next(At(236, 140), now)) != null;)
+            for (byte[] packed; (packed = sender.Next(At(236, 140), now, out _)) != null;)
                 bytes += packed.Length;
 
             Assert.LessOrEqual(bytes, Saved);
@@ -145,7 +145,7 @@ namespace Lantern.Tests.Rules
         {
             SendTwoFullOnesAndReachAThird(out Body guest);
 
-            Assert.IsNull(sender.Next(guest, now), "an empty Chunk, further away, would fit");
+            Assert.IsNull(sender.Next(guest, now, out _), "an empty Chunk, further away, would fit");
             Assert.AreEqual(new Chunk(4, 3), ChunkOf(Wait(guest)));
         }
 
@@ -153,7 +153,7 @@ namespace Lantern.Tests.Rules
         public void AChunkIsPackedAsItIsSentNotAsItStartsToWait()
         {
             SendTwoFullOnesAndReachAThird(out Body guest);
-            Assert.IsNull(sender.Next(guest, now));
+            Assert.IsNull(sender.Next(guest, now, out _));
 
             var spot = new Spot(130, 100);
             world[spot] = new Block(BlockKind.ColdIronOre, BlockShape.Half);
@@ -168,8 +168,8 @@ namespace Lantern.Tests.Rules
         {
             SendWhatMayGoOfAFullSquareAt(100);
 
-            Assert.IsNull(sender.Next(Guest, 90));
-            Assert.IsNotNull(sender.Next(Guest, 90.25), "a quarter of a second after the step back");
+            Assert.IsNull(sender.Next(Guest, 90, out _));
+            Assert.IsNotNull(sender.Next(Guest, 90.25, out _), "a quarter of a second after the step back");
         }
 
         [Test]
@@ -178,28 +178,93 @@ namespace Lantern.Tests.Rules
         {
             SendWhatMayGoOfAFullSquareAt(100);
 
-            Assert.IsNull(sender.Next(Guest, wrong));
-            Assert.IsNull(sender.Next(Guest, 100), "no time has passed since");
-            Assert.IsNotNull(sender.Next(Guest, 100.25), "a quarter of a second later");
+            Assert.IsNull(sender.Next(Guest, wrong, out _));
+            Assert.IsNull(sender.Next(Guest, 100, out _), "no time has passed since");
+            Assert.IsNotNull(sender.Next(Guest, 100.25, out _), "a quarter of a second later");
         }
 
         private void SendWhatMayGoOfAFullSquareAt(double time)
         {
             foreach (Chunk chunk in Square(2, 2, 6, 6))
                 Fill(chunk);
-            for (int sent = 0; sender.Next(Guest, time) != null; sent++)
+            for (int sent = 0; sender.Next(Guest, time, out _) != null; sent++)
                 Assert.Less(sent, 10, "it never stops sending");
+        }
+
+        [Test]
+        public void TheHostIsToldWhichChunkTheBytesAre()
+        {
+            byte[] packed = sender.Next(At(270, 40), now, out Chunk chunk);
+
+            Assert.AreEqual(ChunkOf(packed), chunk);
+        }
+
+        [Test]
+        public void AChunkIsSentAgainWhenAskedThreeTimesAndNoMore()
+        {
+            var own = new Chunk(4, 4);
+            sender.Next(Guest, now, out _);
+            for (int time = 1; time <= 3; time++)
+            {
+                Assert.IsTrue(sender.AskAgain(own), $"time {time}");
+                Assert.IsFalse(sender.HasSent(own));
+                Assert.IsFalse(sender.AskAgain(own), "it is to be sent already, so this counts for nothing");
+                Assert.AreEqual(own, ChunkOf(Wait(Guest)), "nearest first");
+                Assert.IsTrue(sender.HasSent(own));
+            }
+
+            Assert.IsFalse(sender.AskAgain(own));
+            Assert.IsTrue(sender.HasSent(own));
+            // Each Chunk is counted by itself.
+            Chunk other = ChunkOf(Wait(Guest));
+            Assert.AreNotEqual(own, other);
+            Assert.IsTrue(sender.AskAgain(other));
+        }
+
+        [Test]
+        public void OnlyAChunkThatWasSentCanBeAskedForAgain()
+        {
+            sender.Next(Guest, now, out _);
+
+            foreach (Chunk never in new[] { new Chunk(5, 4), new Chunk(-1, 0), new Chunk(10, 10), new Chunk(int.MaxValue, int.MinValue) })
+            {
+                Assert.IsFalse(sender.AskAgain(never), never.ToString());
+                Assert.IsFalse(sender.HasSent(never), never.ToString());
+            }
+        }
+
+        [Test]
+        public void WhatIsAskedForAgainWaitsForTheRateLikeTheRest()
+        {
+            SendTwoFullOnesAndReachAThird(out Body guest);
+
+            Assert.IsTrue(sender.AskAgain(new Chunk(4, 4)));
+
+            Assert.IsNull(sender.Next(guest, now, out _), "too little is left for it");
+            Assert.AreEqual(new Chunk(4, 4), ChunkOf(Wait(guest)));
+        }
+
+        [Test]
+        public void TheCopySentAgainIsPackedAnewWhateverBecameOfTheFirst()
+        {
+            byte[] first = sender.Next(Guest, now, out Chunk chunk);
+            first[first.Length / 2]++;
+
+            sender.AskAgain(chunk);
+
+            // Unpacking a damaged copy throws.
+            Assert.AreEqual(chunk, ChunkOf(Wait(Guest)));
         }
 
         [Test]
         public void AskingInVainMakesNoGarbage()
         {
             SendTwoFullOnesAndReachAThird(out Body guest);
-            Assert.AreEqual(0, GarbageOf(() => sender.Next(guest, now)), "while a Chunk waits");
+            Assert.AreEqual(0, GarbageOf(() => sender.Next(guest, now, out _)), "while a Chunk waits");
 
             SendAll(guest);
 
-            Assert.AreEqual(0, GarbageOf(() => sender.Next(guest, now)), "when all is sent");
+            Assert.AreEqual(0, GarbageOf(() => sender.Next(guest, now, out _)), "when all is sent");
         }
 
         /// <summary>
@@ -227,8 +292,8 @@ namespace Lantern.Tests.Rules
             Fill(new Chunk(4, 4));
             Fill(new Chunk(3, 4));
             Fill(new Chunk(4, 3));
-            Assert.AreEqual(new Chunk(4, 4), ChunkOf(sender.Next(guest, now)));
-            Assert.AreEqual(new Chunk(3, 4), ChunkOf(sender.Next(guest, now)));
+            Assert.AreEqual(new Chunk(4, 4), ChunkOf(sender.Next(guest, now, out _)));
+            Assert.AreEqual(new Chunk(3, 4), ChunkOf(sender.Next(guest, now, out _)));
         }
 
         /// <summary>Every Spot something else, which squeezes as badly as a Chunk can.</summary>
@@ -250,7 +315,7 @@ namespace Lantern.Tests.Rules
         private static Body At(float x, float y) => new Body(x, y, 0.8f, 0.8f);
 
         /// <summary>The next Chunk after a second, so that there is surely enough to send it.</summary>
-        private byte[] Wait(Body guest) => sender.Next(guest, now += 1);
+        private byte[] Wait(Body guest) => sender.Next(guest, now += 1, out _);
 
         /// <summary>Asks until there is nothing left to send.</summary>
         private List<Chunk> SendAll(Body guest)

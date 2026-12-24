@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -38,10 +39,11 @@ namespace Lantern.Tests.Rules
                 now = tick * 0.25;
                 Assert.Less(now, 10, "they never all arrive");
                 line.Deliver(now);
-                for (byte[] packed; (packed = sender.Next(guest, now + OneWay)) != null;)
+                for (byte[] packed; (packed = sender.Next(guest, now + OneWay, out Chunk chunk)) != null;)
                 {
+                    Chunk announced = chunk;
                     byte[] sent = packed;
-                    line.Send(now + OneWay + OneWay, () => arrived.Receive(sent));
+                    line.Send(now + OneWay + OneWay, () => arrived.Receive(announced, sent));
                 }
             }
 
@@ -49,7 +51,8 @@ namespace Lantern.Tests.Rules
         }
 
         // Everybody digs and places all the time while the World is being sent, the World changes by itself, Guests
-        // dash about, are carried far away, leave and come back, and some ask for Spots they have not got.
+        // dash about, are carried far away, leave and come back, and some ask for Spots they have not got. Some copies
+        // arrive damaged and are asked for again, and now and then a Guest asks again for a Chunk that it has.
         [Test]
         public void EverySpotInEveryArrivedChunkEndsUpTheSame([Range(1, 12)] int seed)
         {
@@ -70,6 +73,9 @@ namespace Lantern.Tests.Rules
             Assert.Greater(game.StoppedAtAnEdge, 0, $"seed {seed}: moves stopped at an edge");
             Assert.Greater(game.HeldStill, 0, $"seed {seed}: moves held still");
             Assert.Greater(game.TimesLeft, 0, $"seed {seed}: times a Guest left");
+            Assert.Greater(game.CopiesRefused, 0, $"seed {seed}: damaged copies");
+            Assert.Greater(game.SentAgain, 0, $"seed {seed}: Chunks to be sent again");
+            Assert.Greater(game.AskedAgainForOneTheyHave, 0, $"seed {seed}: asked again for a Chunk they have");
         }
 
         private sealed class Game
@@ -78,7 +84,10 @@ namespace Lantern.Tests.Rules
             private static readonly BlockKind[] Kinds = { BlockKind.Stone, BlockKind.Timber, BlockKind.Rubble };
 
             public int ChunksSent, ChangesSent, ChangesLeftForTheirChunk, RefusedForUnknownGround,
-                AskedForWhatTheyHaveNotGot, StoppedAtAnEdge, HeldStill, TimesLeft;
+                AskedForWhatTheyHaveNotGot, StoppedAtAnEdge, HeldStill, TimesLeft, CopiesRefused, SentAgain,
+                AskedAgainForOneTheyHave;
+
+            private bool quiet;
 
             private readonly int seed;
             private readonly Random random;
@@ -97,6 +106,8 @@ namespace Lantern.Tests.Rules
                 public BlockGuess Guess;
                 public ChunkSender Sender;
                 public Line ToHost, ToGuest;
+                // Chunks of which a damaged copy came, and Chunks they had when they asked again.
+                public HashSet<Chunk> Spoiled, AskedThoughHeld;
                 // Where they are on their own PC, where the Host thinks they are, and how fast they go.
                 public Body At, Seen;
                 public float Across, Up;
@@ -127,6 +138,8 @@ namespace Lantern.Tests.Rules
                 guest.Sender = new ChunkSender(truth);
                 guest.ToHost = new Line();
                 guest.ToGuest = new Line();
+                guest.Spoiled = new HashSet<Chunk>();
+                guest.AskedThoughHeld = new HashSet<Chunk>();
                 guest.At = guest.Seen = Somewhere();
                 host.Forget(guest.Number);
             }
@@ -147,6 +160,7 @@ namespace Lantern.Tests.Rules
                     Walk(guest);
                     DigOrPlace(guest);
                     AskForWhatIsNotThere(guest);
+                    AskAgainForOneTheyHave(guest);
                 }
                 Send();
             }
@@ -154,6 +168,7 @@ namespace Lantern.Tests.Rules
             /// <summary>Nobody does anything more, and what is on its way arrives.</summary>
             public void Settle()
             {
+                quiet = true;
                 Deliver();
                 Send();
             }
@@ -164,9 +179,14 @@ namespace Lantern.Tests.Rules
                 {
                     foreach (Chunk chunk in truth.Chunks)
                     {
-                        Assert.AreEqual(guest.Sender.HasSent(chunk), guest.Arrived.Has(chunk), $"seed {seed}, Guest {guest.Number}, {chunk}");
-                        if (!guest.Arrived.Has(chunk))
+                        string which = $"seed {seed}, Guest {guest.Number}, {chunk}";
+                        // One they had and asked for again is out of date only until they come near it.
+                        if (!guest.Sender.HasSent(chunk))
+                        {
+                            Assert.IsTrue(!guest.Arrived.Has(chunk) || guest.AskedThoughHeld.Contains(chunk), which);
                             continue;
+                        }
+                        Assert.IsTrue(guest.Arrived.Has(chunk), $"{which} was sent and never arrived");
                         for (int x = chunk.Corner.X; x < chunk.Corner.X + Chunk.Size; x++)
                             for (int y = chunk.Corner.Y; y < chunk.Corner.Y + Chunk.Size; y++)
                                 if (truth[new Spot(x, y)] != guest.Mine[new Spot(x, y)])
@@ -190,13 +210,51 @@ namespace Lantern.Tests.Rules
             private void Send()
             {
                 foreach (Guest guest in guests)
-                    for (byte[] packed; (packed = guest.Sender.Next(guest.Seen, now)) != null;)
+                    for (byte[] packed; (packed = guest.Sender.Next(guest.Seen, now, out Chunk chunk)) != null;)
                     {
                         ChunksSent++;
-                        ArrivedChunks arrived = guest.Arrived;
-                        byte[] sent = packed;
-                        ToGuest(guest, () => arrived.Receive(sent));
+                        var sent = (byte[])packed.Clone();
+                        if (!quiet && random.Next(20) == 0)
+                            sent[sent.Length / 2]++;
+                        Take(guest, chunk, sent);
                     }
+            }
+
+            private void Take(Guest guest, Chunk announced, byte[] sent)
+            {
+                ArrivedChunks arrived = guest.Arrived;
+                ChunkSender sender = guest.Sender;
+                HashSet<Chunk> spoiled = guest.Spoiled;
+                ToGuest(guest, () =>
+                {
+                    try
+                    {
+                        arrived.Receive(announced, sent);
+                    }
+                    catch (InvalidDataException)
+                    {
+                        CopiesRefused++;
+                        spoiled.Add(announced);
+                        guest.ToHost.Send(Later(), () => AskAgain(sender, announced));
+                    }
+                });
+            }
+
+            private void AskAgain(ChunkSender sender, Chunk chunk)
+            {
+                if (sender.AskAgain(chunk))
+                    SentAgain++;
+            }
+
+            private void AskAgainForOneTheyHave(Guest guest)
+            {
+                Chunk chunk = Chunk.Of(Near(guest.At, 40));
+                if (random.Next(50) != 0 || !guest.Arrived.Has(chunk))
+                    return;
+                AskedAgainForOneTheyHave++;
+                guest.AskedThoughHeld.Add(chunk);
+                ChunkSender sender = guest.Sender;
+                guest.ToHost.Send(Later(), () => AskAgain(sender, chunk));
             }
 
             private void Walk(Guest guest)
@@ -321,9 +379,11 @@ namespace Lantern.Tests.Rules
                     ChangesSent++;
                     ArrivedChunks arrived = guest.Arrived;
                     BlockGuess guess = guest.Guess;
+                    HashSet<Chunk> spoiled = guest.Spoiled;
                     ToGuest(guest, () =>
                     {
-                        Assert.IsTrue(arrived.Has(Chunk.Of(spot)), $"seed {seed}: the change at {spot} came before its Chunk");
+                        Assert.IsTrue(arrived.Has(Chunk.Of(spot)) || spoiled.Contains(Chunk.Of(spot)),
+                            $"seed {seed}: the change at {spot} came before its Chunk");
                         guess.Hear(spot, now);
                     });
                 }
