@@ -183,6 +183,19 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(note.Strikes(Dummy(15.5f, 1f)));
         }
 
+        // A small Mob low on the first half of a slope: the line runs on the slope itself, not above it.
+        [TestCase(BlockShape.RisesRight, 11.5f, 1f, 13.2f)]
+        [TestCase(BlockShape.RisesLeft, 15.5f, -1f, 13.8f)]
+        public void TheFloorRunStrikesWhatStandsLowOnASlope(BlockShape slope, float from, float way, float x)
+        {
+            Put(13, 1, slope);
+
+            NoteLine note = Strike(from, 1.4f, way);
+
+            Assert.IsTrue(note.InFloor);
+            Assert.IsTrue(note.Strikes(new Body(x, 1.3f, 0.2f, 0.2f)));
+        }
+
         [TestCase(true)]
         [TestCase(false)]
         public void AGapOrAHigherStepEndsTheFloorRun(bool gap)

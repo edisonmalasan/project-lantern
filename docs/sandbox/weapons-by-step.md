@@ -281,7 +281,7 @@ The *Sapling Popgun* is a tool: 3 seeds a second, 20 far, no harm to anybody.
 | – | **Cold Breath** | Spark 4 | 0.1 | flies | 0.56 | 1.5 | 40 | 5 | 6, a cone | Cold. Hold, 3 Light: ice up to 10 Blocks long for 8 s, two lines at a time. It never closes a friend in |
 | – | **Shovel Men** | Flock 4 | 0.4 | 0.2 | 0.74 | 2 × 0.75 | 17 | 0 | throw 6 | They clear loose ground 2 high in front of you, 4 Blocks a second, and it goes into your bag |
 | – | **Coffee Grinder** | Shot 5 | 0 | flies | 0.12 | 9 | 8 | 0 | 12 | Starts at 4 a second, 9 after 1.5 s; the spread grows from 5 to 25 degrees. After letting go one more second |
-| – | **Grand Entrance** | Steel 6 | 0.5 | 0.2 | 0.96 | 0.6 | 250 | 10 | falls from 8 above the target, 3 wide | Its shadow lies there from the first moment. Hold: it hangs as a hook for 5 s, and the next hit on the rope drops it. Plays one chord |
+| – | **Grand Entrance** | Steel 6 | 0.5 | 0.2 | 0.96 | 0.6 | 250 | 10 | falls from 8 above the target, 3 wide | Its shadow lies there from the first moment. Hold: it hangs as a hook for 5 s, and the next hit on the rope drops it. It rings once |
 
 ### Step 7
 
@@ -371,9 +371,9 @@ From the last bosses, the great nights, the towers and the Night Desk:
 | – | **Third Wish** | Spark 8 | 0.1 | flies | 0.4 | 2 | 100 | 24 | 10 | Two small wishes free, the third great, also free, within 2 s. See below |
 | – | **Full House** | Flock 8 | 0.2 | 0.1 | 1.7 | 4 × 0.5 | 50 | 0 | 10 | One key, four small ones: hits · shoots 10 far · shines 4 wide, Faint for Mobs · fetches what lies within 12, and bites |
 | – | **Bouquet** | Shot 8 | 0.12 | flies | 1.12 | 5 × 0.8 | 48 | 0 | 12 | Roses stick for 6 s, fifteen at most. Who walks through: 25, once a second. Not in the way of players |
-| – | **Everything Must Go** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 90 | 10 | 9 | A label a hit, 10 s, ten at most. Hold, 3 Light, "Sale": all small ones and loose things fly to where you point, 450 there, 3 wide |
+| – | **Everything Must Go** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 90 | 10 | 9 | A feather a hit, 10 s, ten at most. Hold, 3 Light: all small ones and loose things fly to where you point, 450 there, 3 wide |
 | – | **Rule of Thumb** | Shot 8 | 0.4 | flies | 0.6 | 1 | 198 | 0 | 24, along your line | The line is straight and stays until you draw another. Through Mobs and up to 6 Blocks of wall |
-| – | **Front Seat** | Flock 7 | 0.4 | 0.2 | 1.4 | 0.5 | 140 | 0 | rolls 12 along | Carries two at 12 a second, over 2 high. Steer by leaning |
+| – | **Front Seat** | Flock 7 | 0.4 | 0.2 | 1.4 | 0.5 | 140 | 0 | goes 12 along | Carries two at 12 a second, over 2 high. Steer by leaning |
 | – | **Spring Heels** | Steel 7 | 0.06 | 0.1 | 0.18 | 3 | 72 | 8 | 1.8 | Up: you jump 2 higher once in the air. Down: you bounce off a Mob 5 up |
 | – | **Good Old Blade** | Steel 7 | 0.12 | 0.12 | 0.16 | 2.5 | 78 | 20 | 2.4; the copy 12 | The beat is that of the Stray Hand. The copy: 47, through everything small |
 | – | **Same Old Bow** | Shot 7 | 0.5 | flies | 0.76 | 0.8 | 117 | 50 | 20 | The second starts when the first has hit, from where you stood, for half. Hits nobody: no second |

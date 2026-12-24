@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Lantern.Rules
@@ -23,7 +24,7 @@ namespace Lantern.Rules
 
         public Burst(World world, Spot at, BurstShape shape)
         {
-            this.shape = shape;
+            this.shape = shape ?? throw new ArgumentNullException(nameof(shape));
             bed = at;
             high = new int[shape.Wide];
             int far = (int)shape.Far;

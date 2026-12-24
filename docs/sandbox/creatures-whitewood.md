@@ -1,6 +1,6 @@
 # The creatures of the Whitewood
 
-Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). No numbers yet; nothing drawn or played; new names are not searched.
+Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). **The first six in numbers:** [here](first-lands-mobs.md). Nothing drawn or played; new names are not searched.
 
 **What holds the Whitewood together: the cold keeps things.** Nothing is lost here; it is only frozen where it was: a skating pond, last summer, somebody's warm room behind a window. So **every creature here has something warm, small and living in the middle of all the ice,** and that is mostly its weak place too.
 
@@ -13,8 +13,8 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Frost Gulp** | It has swallowed a skating pond, and the skater goes on skating | day | hop, then slides | yes |
 | **Seven Coats** | A snowdrift with ears, and on it somebody in so many coats that nobody has ever seen who | day | walk and rush | yes |
 | **Still Coming** | An avalanche that has not noticed that the mountain is over | night | walk | yes |
-| **Warm-Hearted** | A snowman who was so cold that he put a stove in his belly | night | walk | yes |
-| **Open Window** | A window that has flown away from its house; you see its panes on the snow | night | fly, swoop | later |
+| **Warm-Hearted** | A snowman who was so cold that he put a stove in his belly | night | walk | later |
+| **Nine Breaths** | Nine small clouds of breath rise from the snow side by side, and it is one animal | night | digs, bursts | yes |
 | **Icicle Bat** | An icicle that opens like an umbrella | below | hang, drop, fly | yes |
 | **The Snorer** | A snowball rolls through the ice halls, and somebody is asleep in it | below | roll | later |
 | **Saw Pike** | You see no fish, only a cut that runs round you through the ice | below | swim | with water |
@@ -64,15 +64,15 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** at night you see the glow from far off, and friends take it for a camp fire. *Hurt,* the hole gets larger. *Beaten,* he is only the stove, still warm. **It stays for a minute as a fire where you heal faster.**
 - **Joke:** he keeps his hands behind him so that they do not melt, and holds a cup there.
 
-### Open Window
+### Nine Breaths
 
-*(Was: Snow Owl. There is no owl in it any more.)*
+*(Was: Snow Owl.)* **The one to be afraid of.**
 
-- **Made of** a double window that flew out of its house one stormy night: two wooden casements for wings, with real panes and frost flowers on them, the frame for a body, a torn curtain for a tail, two bent hinges for feet. **Outline:** two gridded wings and a cloth.
-- **Shows its fight:** it has no eyes at all, and gives no light. **You see its panes on the snow: moonlight falls through them, a bright grid that glides.** Where the grid gets sharp, there it will come down. *Hurts:* the edge of the casement, when it slams. *Weak:* the panes. With one broken it flies in a curve to that side. *Use:* shut it. A pull with the thread at the curtain, and both casements bang together, and it drops like a board.
-- **By itself** the frost flowers grow and wither while it glides, and the hinges creak: that is all you hear.
-- **Changes:** pane after pane falls and rings. At last it is only the frame, and the wind whistles in it. Left alone, new ice closes the panes.
-- **Joke:** through the panes you do not see the sky but a dark room with a table laid for supper. On one pane somebody has drawn a face with a finger.
+- **Made of** white hide, muscle and patience: a hunting animal 6 long and flat as a plank, with six broad digging paws. **It breathes through its back:** nine nostrils in a row along the spine. No eyes. **Outline:** under the snow, nine puffs in a line. Above it, a long low back with a comb of steam.
+- **Shows its fight:** it lies under the snow and finds the warmest thing near: you, a friend, a lamp. The row of breaths glides towards it. **When all nine stop at once, it is under you:** 0.9 s. *Hurts:* it bursts up, 3 high and 4 wide. *Weak:* the nostrils, while it lies on top and catches its breath. *Use:* put a lamp or a fire down and step away from it: that is warmer than you. It digs only through snow and loose ground.
+- **By itself** the breaths come one after the other, from back to front, like a wave. In the cold air they hang for a while after it has gone.
+- **Changes:** *hurt,* one breath after another is missing from the row, and it must come up sooner. *Beaten,* it breathes out once, very long, and a warm mist lies over the snow for a minute.
+- **For whoever looks closely:** beside some of them run nine quite tiny breaths.
 
 ### Icicle Bat
 
@@ -90,13 +90,13 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Shows its fight:** *hurts:* all of it, when it comes. **You hear it snore, louder the nearer it is.** *Weak:* where the feet stick out. *Use:* it grows with every length it rolls and shrinks with every hit; it hops off walls. Stop it softly, against snow, and it sleeps on and does nothing.
 - **By itself** the scarf flutters behind and gets wound up.
 - **Changes:** *woken* by a hard wall it bursts, and there stands a very small, very wide-awake marmot of ice fluff with a pillow, and that is worse. *Beaten,* it falls asleep on the spot.
-- **Joke:** it talks in its sleep. Sometimes it says where a chest is, and it is true.
+- **By the way,** it talks in its sleep. Sometimes it says where a chest is, and it is true.
 
 ### Saw Pike
 
 *(Was: Under-Ice Pike.)*
 
-- **Made of** black water and grey ice; along its back it has a saw as long as a boat. **Outline:** you never see it whole: a dark long shadow under the ice, and a row of teeth above it.
+- **Made of** old dark fish as long as a barge, with ice grown into its scales. **From its back stands a fin of bone with teeth like a saw.** A pale eye as large as a plate looks up through the ice. **Outline:** you never see it whole: a dark long shadow under the ice, and a row of teeth above it.
 - **Shows its fight:** **a white cut runs round you through the ice, faster and faster, and closes.** *Hurts:* the saw, and then the cold water. *Weak:* when the saw sticks: in stone, or in ice more than 2 thick. *Use:* the disc it cut out floats, with you on it.
 - **By itself** the ice sings long before it comes.
 - **Changes:** *hurt,* it loses teeth, and the cut gets ragged and slow. *Beaten,* it drifts to the top, belly up, and the saw stays in the ice like a fence.
@@ -175,7 +175,7 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 
 | Painted | Kept | Another body |
 |---|---|---|
-| **Pane Owl** (out) | The pattern on the snow | A real window. The owl is gone |
+| **Pane Owl** (out) | Nothing. A real window was my second draft; it was one more thing that got up and flew | Nine Breaths, an animal that nature forgot to make |
 | **Drift Ape** (change) | The snow fists with a sledge in them | All of it is avalanche. No ape, no fire; one penguin instead of a party |
 | **Hare Rider** (change) | The lance, the empty dark opening | A drift with ears; seven coats |
 | **Antler Choir** (out) | The wood, and icicles that ring | The wood walks by itself. The stag is gone |
@@ -188,7 +188,7 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 | Snow Hare Rider | 1, 3 | Drift with ears; seven coats |
 | Drift Ape | 1, 2, 6 | An avalanche with everything it took along |
 | Snow Guard | 1, 4: a snowman in armour | Stove in the belly |
-| Snow Owl | 1, 2, 3 | A flown window and its light on the snow |
+| Snow Owl | 1, 2, 3 | Nine Breaths |
 | Icicle Bat | 1, 7 | Umbrella; a hook while it sticks |
 | Rolling Marmot | 1, 2, 6 | A sleeper in a snowball |
 | Under-Ice Pike | 1, 5 | The saw, the circle |
@@ -196,6 +196,16 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 | Northern Light | 5, 7 | It writes your name |
 | Thaw Mammoth | passes; made clearer | Only feet and trunk are free |
 | Slow Winter | 3: wood on a back, for the third time | A mountain that moves house |
+
+## The row of kinds
+
+By [never one theme again](creatures.md#never-one-theme-again). The table over all lands: [kinds by land](creatures-other-lands.md#kinds-by-land).
+
+**Slime 1 (Frost Gulp) · people 1 (Seven Coats) · elemental 2 (Still Coming, Northern Light) · beast 4 (Nine Breaths, Icicle Bat, The Snorer, Thaw Mammoth) · fish 1 (Saw Pike) · insect 1 (Summer Beetle) · thing 1 (Warm-Hearted).**
+
+- **To be afraid or in awe of:** Nine Breaths, Saw Pike, Still Coming.
+- **Mainly a joke:** The Snorer, Warm-Hearted.
+- **Mini boss and boss:** the Ringing Wood a plant, Slow Winter a giant.
 
 ## For the programmers
 
@@ -205,9 +215,9 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 | Seven Coats | the Trundler's rush | falls apart when it stops |
 | Still Coming | walk, throw | its balls grow with the way; a thrown one is a step |
 | Warm-Hearted | walk, a fan of shots (**the Moth Lamp's**) | patches himself from snow Blocks near him |
-| Open Window | the Owlet's circle and swoop | a hit pane bends its flight |
+| Nine Breaths | **all of the Silt Diver,** in snow | goes to the warmest thing, not to noise |
 | Icicle Bat | – | falls, sticks, is a hook, flies |
 | The Snorer | – | rolling: the first roller, others follow it |
 | Summer Beetle | **Button Thief's running away,** on walls | climbing |
 
-**Hop, fly, climb:** the three new ways of moving of the first World are enough for its six.
+**Hop, fly, climb:** the three new ways of moving of the first World are enough for its six; Nine Breaths is mostly the Silt Diver's rule with other numbers.

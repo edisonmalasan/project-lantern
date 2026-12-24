@@ -97,8 +97,8 @@ new = '9 - moth.Gone'
 [[break]]
 name = "a rush lasts until it is over"
 file = "game/Assets/Lantern/Rules/AttackShape.cs"
-old = 'base(far, speed, float.PositiveInfinity)'
-new = 'base(far, speed, 0)'
+old = ', float.PositiveInfinity)'
+new = ', 0)'
 
 [[break]]
 name = "only a danger can be over"
@@ -175,8 +175,8 @@ new = 'gone += 0;'
 [[break]]
 name = "to the left it looks left"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'way > 0 ? side : side - 1'
-new = 'side'
+old = ': (int)Math.Ceiling(nose - CellCast.Hair) - 1;'
+new = ': (int)Math.Floor(nose + CellCast.Hair);'
 
 [[break]]
 name = "a long step is taken Block by Block"
@@ -193,7 +193,7 @@ new = 'gone += 0;'
 [[break]]
 name = "it falls in the middle of the gap"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'x = middle;'
+old = 'RunTo(middle);'
 new = ';'
 
 [[break]]
@@ -227,39 +227,79 @@ old = 'y < lowest + Rows'
 new = 'y < lowest + 1'
 
 [[break]]
-name = "standing still it hurts nobody"
-file = "game/Assets/Lantern/Rules/Rush.cs"
-old = '''
-x != wasX
-'''
-new = '''
-true
-'''
-
-[[break]]
 name = "each player once"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = '&& hurt.Add(player);'
-new = ';'
+old = 'return hurt.Add(player);'
+new = 'return true;'
 
 [[break]]
 name = "hurts along the way it came, rightwards"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'Math.Min(x, wasX) - width / 2'
-new = 'x - width / 2'
+old = 'Math.Min(from, to) - width / 2'
+new = 'to - width / 2'
 
 [[break]]
 name = "hurts along the way it came, leftwards"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = 'Math.Max(x, wasX) + width / 2'
-new = 'x + width / 2'
+old = 'Math.Max(from, to) + width / 2'
+new = 'to + width / 2'
 
 [[break]]
 name = "after the wall it hurts nobody"
 file = "game/Assets/Lantern/Rules/Rush.cs"
-old = '''
-wasX = x;
-'''
-new = '''
-;
-'''
+old = 'swept.Clear();'
+new = ';'
+
+[[break]]
+name = "a nose that is already in a column meets it"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'if (!TryGoOn(world, ahead))'
+new = 'if (Math.Abs(nose - (float)Math.Round(nose)) < CellCast.Hair && !TryGoOn(world, ahead))'
+
+[[break]]
+name = "it runs down a step of 1"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'row--;'
+new = ';'
+
+[[break]]
+name = "a drop of 2 ends it"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '!IsCarried(world, middle, row - 1)'
+new = '!IsCarried(world, middle, row - 2)'
+
+[[break]]
+name = "a step up or down does not move what it passed before"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'if (last >= 0 && swept[last].Row == row)'
+new = 'if (last >= 0)'
+
+[[break]]
+name = "no rest means ready at once"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'if (rest <= 0)'
+new = 'if (false)'
+
+[[break]]
+name = "a shape refuses a 0"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = 'value > 0 ? value :'
+new = 'true ? value :'
+
+[[break]]
+name = "a fan refuses degrees below 0"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = 'degrees >= 0 ? degrees'
+new = 'true ? degrees'
+
+[[break]]
+name = "no burst without a shape"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'shape ?? throw new ArgumentNullException(nameof(shape));'
+new = 'shape;'
+
+[[break]]
+name = "no fan without a shape"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'shape ?? throw new ArgumentNullException(nameof(shape));'
+new = 'shape;'

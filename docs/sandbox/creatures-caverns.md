@@ -1,6 +1,6 @@
 # The creatures of the Caverns
 
-Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). No numbers yet; nothing drawn or played; new names are not searched.
+Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). **The first six in numbers:** [here](first-lands-mobs.md). Nothing drawn or played; new names are not searched.
 
 **What holds the Caverns together: down here everything has had time.** Drop by drop, year by year, it has turned into stone, or into habit. The creatures are patient, odd and mostly polite; they were here long before you and do not understand your hurry. The Caverns lie under every land, so **these are the creatures you will meet most,** and none may get on your nerves the tenth time. That is why most of them are useful to somebody who knows them.
 
@@ -17,13 +17,13 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Stone Beard** | A miner who has been digging so long that he has turned to dripstone | below | walk, dig |
 | **Layer Worm** | A worm of rings, each of the rock it has just eaten | below | worm |
 | **Geode Crab** | A dull stone that opens, and is all amethyst and bad temper | below | walk |
-| **Sunk Chandelier** | It hangs in the lake, and its candles burn under water | below, water | float |
+| **Night Water** | You swim among small lights as if between stars, and it is one single animal | below, water | float |
 | **All Ears** | A fish that is one large ear | below, water | swim |
 | **Nine Hundred Years** | A dripstone that has been taking aim for nine hundred years | below | climb, fall |
-| **Bottle Newt** | A newt of glass: you see what it has been drinking, and that is what it spits | below | climb |
+| **Glass Newt** | A newt so clear that you see what it has been drinking, and that is what it spits | below | climb |
 | **Loose Fossil** | A shell in the rock that swims on through the wall as if it were still the sea | below | in the wall, roll |
 | **The Lodger** | A real chest, and somebody has moved in | rare | walk |
-| **The Conductor** | A tailcoat of stone with nobody in it, and all that drips, falls and flies keeps its time | rare | stays |
+| **Slow Heart** | It hangs from the roof and beats, and everything in the cave lives by its beat | rare | stays |
 | **Bow of Himself** | A skeleton that bends itself into a bow and shoots its own arm | after | walk |
 | **Holds the Roof** | The pillar goes for a walk, and the roof was resting on it | after | walk |
 | **Go Away** | A door stands in the cave, and somebody behind it wants to be left alone | after, rare | – |
@@ -80,15 +80,15 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** crystals break out and lie there shining. Beaten, both halves lie side by side like bowls, a lamp put into them sparkles on every wall. You may keep them.
 - **Joke:** it polishes itself when it thinks it is alone.
 
-### Sunk Chandelier
+### Night Water
 
-*(Was: Glass Jelly. Needs water.)*
+*(Was: Glass Jelly. Needs water.)* **The one to be in awe of.**
 
-- **Made of** glass drops on long chains round a pale bell, **and on it twelve candles that burn under water.** **Outline:** a bell with a fringe of drops, lit.
-- **Before you see it:** a ballroom's light deep down.
-- **Shows its fight:** *hurts:* when the water moves, the drops ring together and give a shock, all round. *Weak:* the ring at the top on which it hangs. *Use:* **swim slowly, and nothing rings.** Throw something in elsewhere, and it rings there.
-- **Changes:** with each hit candles go out; the last one gives the strongest shock. Beaten, it sinks and lights the bottom for a while.
-- **Joke:** if several are together, they dance. In three-four time.
+- **Made of** jelly so clear that it is not there. All you see are its lights, hundreds, pale and quite still, from one shore of the lake to the other. **Outline:** a night sky under water.
+- **Before you see it:** a lake that shines a little. And you are in it already.
+- **Shows its fight:** *hurts:* when the water moves, the nearest lights go out, and where it is dark, it stings, in a ring that runs outwards. *Weak:* one light that is a little warmer than all others. It is always the farthest. *Use:* **swim slowly, and nothing goes out.** Throw something in elsewhere, and it is dark there.
+- **Changes:** hurt, whole pieces stay dark, and you can see from that where it can no longer sting. Beaten, all lights rise to the surface, drift there for a night, and light the cave.
+- **For whoever looks closely:** the lights form pictures. The same ones as in the sky above.
 
 ### All Ears
 
@@ -110,14 +110,14 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** when it has missed, it lies there and stares at the roof. Beaten, it stands upside down in its ring, as if it had always been a pillar.
 - **Joke:** if it has never been set off and you come back much later, a small new ring lies beside the old one. It is learning.
 
-### Bottle Newt
+### Glass Newt
 
 *(Was: Spitting Newt.)*
 
-- **Made of** clear glass skin, a cork for a nose. **You see what it is full of, and up to where:** lake water, shining moss juice, lamp oil, molten rock. **Outline:** a bottle with four feet and a tail, on the wall.
+- **Made of** soft skin without any colour, thin bones like threads, wide round toes. **You see what it is full of, and up to where:** lake water, shining moss juice, lamp oil, molten rock. **Outline:** a drop with four feet and a tail, on the wall.
 - **Before you see it:** a coloured glimmer that walks.
 - **Shows its fight:** *hurts:* it spits round corners, and **what it does depends on what it drank:** wet, glowing, slippery, burning. *Weak:* empty, it is thin and has to go and drink. *Use:* pour something else into its pool.
-- **Changes:** it empties with each shot. Hit when it is full, and it leaks. Beaten, it corks itself up, and a filled bottle lies there for you.
+- **Changes:** it empties with each shot. Hit when it is full, and it leaks. Beaten, it runs away empty, and what it had drunk last lies there as a drop you can carry.
 - **Joke:** full of lamp oil it hiccups, and each hiccup is a small flame.
 
 ### Loose Fossil
@@ -140,15 +140,15 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** caught, it carries out its suitcase, gives you the key and looks for another. **What is in the chest is yours; what fell out are real pieces of furniture.**
 - **Joke:** on the plate by the bell are several names, all crossed out but one.
 
-### The Conductor
+### Slow Heart
 
-*(Was: Crowned Bat. Rare. There is no bat in it any more.)*
+*(Was: Crowned Bat. Rare.)*
 
-- **Made of** flowstone: water has hung it from the roof fold by fold, thin enough for light to shine through, until it was **a tailcoat with nobody in it.** Two long sleeves move. In one cuff sticks a splinter of crystal. **Outline:** a coat on no hook, with a stick.
-- **Before you see it:** you notice that the cave has a rhythm. Drops, stones, wings, everything falls on the beat.
-- **Shows its fight:** it does nothing itself. *Hurts:* all others near it, exactly in time. *Weak:* the cuff with the baton. *Use:* **on its beat you always know when.** Knock the baton away, and everybody runs into everybody.
-- **Changes:** disturbed, it taps its baton on a stone and begins again from the beginning. Beaten, it bows, the baton falls to you, and the cave applauds with drops.
-- **Joke:** strike on the beat ten times in a row, and one sleeve waves you in for a solo.
+- **Made of** something very old, soft and pale, as large as a cart, that hangs from the roof on its own thick veins like a root. You see through its skin, and in it a dark heart that beats once in a second and a half. No face, no limbs. **It does nothing to anybody.** **Outline:** a hanging drop with roots.
+- **Before you see it:** you notice that the cave has a rhythm. Drops, stones, wings, everything falls on the beat. Then you hear it.
+- **Shows its fight:** *hurts:* all others near it, exactly on its beat. **So you always know when.** *Weak:* it would be easy to hurt. *Use:* light or noise wakes it, and its heart goes faster, and with it everything that lives in the cave. In the dark and quiet it slows down, until the others hardly move.
+- **Changes:** *frightened,* it races, and the whole cave with it. *Beaten,* it stops, and for a while nothing in the cave moves at all. You get little for it. **Leave it alone and sit under it for ten beats, and a find drops out of its roots, for each of you.**
+- **For whoever looks closely:** your own flame has begun to beat with it.
 
 ### Bow of Himself
 
@@ -189,7 +189,7 @@ One in the deep Caverns of each World. You think at first it is the find of your
 
 | | |
 |---|---|
-| **Made of** | Ore that has never been solid: a bright line, 20 long, branched like a river seen from above. It lives **inside** the rock, as flat as a drawing. The head is where most branches meet |
+| **Made of** | A blind serpent that has eaten ore for so long that it shines through its skin: a bright line, 20 long, branched like a river seen from above, warm to the hand, with a slow pulse in it. It lives **inside** the rock, as flat as a drawing. The head is where most branches meet |
 | **Outline** | Lightning that moves slowly. Out of the wall: a long dragon of nuggets and crystals |
 | **Entrance** | You strike the vein with your pick, and it pulls itself out of the way |
 | **Its own move** | **It calls all ore out of the walls.** From every side pieces fly to it, through whatever stands there, and it wears them. 1.2 s of warning: every ore in the room begins to glow |
@@ -205,7 +205,7 @@ One in the deep Caverns of each World. You think at first it is the find of your
 
 *Two who came down here before you, and have been playing this game for a hundred years.*
 
-The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stage-7--now-a-main-boss): they do everything that you do. They dig, build, swing, pull each other out, pass each other things. No last blow: you win them over.
+The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stage-7--11000-health): they do everything that you do. They dig, build, swing, pull each other out, pass each other things. No last blow: you win them over.
 
 | | |
 |---|---|
@@ -229,17 +229,27 @@ The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stag
 | Old Miner | 1, 2: everybody's skeleton with a pick | Turned to dripstone |
 | Stone Worm | 1, 4 | Rings you can read, and choose from |
 | Snapping Crayfish | 1, 2, 3 | Geode |
-| Glass Jelly | 1, 5 | Chandelier |
+| Glass Jelly | 1, 5 | Night Water: a sky that stings |
 | Blind Fish | 1, 3 | An ear |
 | Dripstone | 6: it had no character | It has been taking aim; the ring |
 | Spitting Newt | 1, 4 | You see what it will spit |
 | Shell Roller | 1, 2 | Swims in the wall |
 | The Lodger | passes | Doorbell, slippers |
-| Crowned Bat | 1, 2: a bat with a crown on | A coat of flowstone that beats time |
+| Crowned Bat | 1, 2: a bat with a crown on | Slow Heart: everything lives by its beat |
 | Bone Archer | 1: everybody's | Is its own bow |
 | Boulder Giant | 1, 4 | The roof rests on it |
 | Hermit Wizard | 1, 3 | A door |
 | The Other Two | 3, 5: only two people | Their luggage, their museum, their machine |
+
+## The row of kinds
+
+By [never one theme again](creatures.md#never-one-theme-again). The table over all lands: [kinds by land](creatures-other-lands.md#kinds-by-land).
+
+**Slime 1 (Cave Gulp) · beast 4 (Scatter Stone, Glass Newt, The Lodger, Slow Heart) · undead 2 (Stone Beard, Bow of Himself) · worm 1 (Layer Worm) · fish and sea creatures 4 (Geode Crab, Night Water, All Ears, Loose Fossil) · elemental 1 (Nine Hundred Years) · giant 1 (Holds the Roof) · people 1 (Go Away).**
+
+- **To be afraid or in awe of:** Night Water, Slow Heart, Layer Worm.
+- **Mainly a joke:** The Lodger, Go Away.
+- **Mini boss and boss:** the Mother Lode a serpent, The Other Two people.
 
 ## For the programmers
 
@@ -249,10 +259,10 @@ The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stag
 | Scatter Stone | fly | rock and swarm by turns: **one body in the rules, forty only in the picture** |
 | Stone Beard | walk | digs straight through natural stone, slowly |
 | Nine Hundred Years | – | falls, climbs back |
-| Bottle Newt | climb, spit | what it drank |
+| Glass Newt | climb, spit | what it drank |
 | Geode Crab | walk; **the Wick Snipper's** snap at threads | holds the thread instead of cutting it |
 | Loose Fossil | roll (the Snorer's) | in the back wall it cannot be hit |
 | The Lodger | **the Button Thief's running away** | the bell |
 | Mother Lode, Layer Worm | – | worm: many parts through ground, the dearest way of moving |
 
-**First ones, if the Caverns shall have Mobs in the first World:** Cave Gulp, Nine Hundred Years, Stone Beard, The Lodger. None of them needs water, wings or a worm.
+**The first six:** Cave Gulp, Nine Hundred Years, Stone Beard, The Lodger, Scatter Stone, Geode Crab. None of them needs water or a worm. [Their numbers](first-lands-mobs.md#the-caverns).

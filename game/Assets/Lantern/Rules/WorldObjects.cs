@@ -17,9 +17,11 @@ namespace Lantern.Rules
 
         /// <summary>The Street Lamps that stand. They are in no file and in no Chunk's bytes.</summary>
         public PlantedLamps Lamps { get; } = new PlantedLamps();
+        /// <summary>The Grumpy Boxes that stand. They too are in no file.</summary>
+        public GrumpyBoxes Boxes { get; } = new GrumpyBoxes();
 
-        /// <summary>For a planted Street Lamp: nothing of this list stands there.</summary>
-        public bool IsFree(Spot spot) => this[spot] == null;
+        /// <summary>For a Street Lamp and a Grumpy Box: nothing stands there, neither of this list nor one of them.</summary>
+        public bool IsFree(Spot spot) => this[spot] == null && !Lamps.Takes(spot) && !Boxes.Takes(spot);
 
         public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
@@ -105,7 +107,7 @@ namespace Lantern.Rules
                 return Refusal.TooFar;
             if (!spots.All(world.Contains))
                 return Refusal.Protected;
-            if (spots.Any(one => world[one].Kind != BlockKind.None || bySpot.ContainsKey(one) || Lamps.Takes(one)))
+            if (spots.Any(one => world[one].Kind != BlockKind.None || bySpot.ContainsKey(one) || Lamps.Takes(one) || Boxes.Takes(one)))
                 return Refusal.Taken;
             if (!IsHeld(type, spot, type.Height))
                 return Refusal.NothingToHoldOn;
@@ -123,7 +125,7 @@ namespace Lantern.Rules
         public bool IsProtected(Spot spot)
         {
             if (world[spot].Kind == BlockKind.None)
-                return Lamps.Takes(spot)
+                return Lamps.Takes(spot) || Boxes.Takes(spot)
                     || bySpot.TryGetValue(spot, out WorldObject there) && there.Kind != ObjectKind.PipeMouth;
             return Beside(spot).Any(it => (it.IsOfTheWorld || it.Chest != null) && Carries(it, spot));
         }

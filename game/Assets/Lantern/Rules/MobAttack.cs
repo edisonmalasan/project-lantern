@@ -73,6 +73,8 @@ namespace Lantern.Rules
                 return;
             ends = since;
             resting = rest;
+            if (rest <= 0)
+                begun = false;
         }
 
         /// <summary>Ready again, whatever it was doing.</summary>

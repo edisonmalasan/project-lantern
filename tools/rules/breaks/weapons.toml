@@ -122,7 +122,7 @@ name = "letting go before the glow ends the hold"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
             held = sticky = false;
-            glowAt = callAt = double.PositiveInfinity;
+            glowAt = callAt = orderAt = double.PositiveInfinity;
 '''
 new = '''
             held = false;
@@ -149,8 +149,11 @@ name = "a dash breaks a start off"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
             BreakOff();
-            return Heard();'''
-new = '            return Heard();'
+            orderAt = double.PositiveInfinity;
+'''
+new = '''
+            orderAt = double.PositiveInfinity;
+'''
 
 [[break]]
 name = "a knockback puts out the glow"

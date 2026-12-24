@@ -18,13 +18,14 @@ Written 2026-12-23 by the Game Designer for ticket #32 (map #17). Paper only: no
 |---|---|---|---|---|---|
 | 1 First evening | Scrap | Heaps in the Lamp Streets, Trundlers | – | Nothing | – |
 | 2 First metal | Brass | Firm ground, Roofline and Under-streets | 1 | Forge 2 | 20 stone, 8 Scrap, 3 lamp oil |
-| 3 Cold ground | Cold iron | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porters | 3 (Old Hush) | Forge 3 | 10 bell bronze, 10 brass bars |
-| 4 Black water | Blue copper | Hard ground of the Wheelhouse and Cisterns | 3 | Forge 4 | 10 ratchet steel, 10 cold iron bars |
-| 5 The turn | Singing nickel | Deep ground, bottom of the Deep Halls | 5 (The Little Minute) | Forge 5 | 10 minute scale, 10 blue copper bars |
-| 6 High wind | Thunder tin | Tight springs from the Hurry and from Humming Tops | any | Forge 6 | 10 gate iron, 10 singing nickel bars |
-| 7 The Heartworks | Clock silver | Hardest ground of the Heartworks and the Foundry | 7 (Brass Contrary) | Forge 7 | 10 vane brass, 10 thunder tin bars, 1 pattern card, 1 type metal, 1 talking wire |
-| 8 Midnight | Dawn metal | Star gears from the Star Machine, whose door needs Late Bloomer's ring key | any | Forge 8 | 10 frayed thread, 10 clock silver bars |
+| 3 Cold ground | Cold iron | Hard ground deep in the Caverns; most of it in the ice of the Whitewood | 3 (Old Hush) | Forge 3 | 10 bell bronze, 10 brass bars |
+| 4 Black water | Blue copper | Hard ground of the Caverns and under the Big Green | 3 | Forge 4 | 10 bitten iron (the evil's boss), 10 cold iron bars |
+| 5 The turn | Singing nickel | Deep ground, at the bottom of the Caverns | 5 (Put Together Wrong) | Forge 5 | 10 wired bone, 10 blue copper bars |
+| 6 High wind | Thunder tin | Tight springs from the Hurry and from Humming Tops | any | Forge 6 | 10 brand iron (The Long Herd), 10 singing nickel bars |
+| 7 The Heartworks | Clock silver | Hardest ground, in the Low Fires and beside them | 7 (any of the three machines) | Forge 7 | 10 machine steel, 10 thunder tin bars, 1 pattern card, 1 type metal, 1 talking wire |
+| 8 Midnight | Dawn metal | Star gears from the Black Above | any | Forge 8 | 10 patient stone (Long Patience), 10 clock silver bars |
 
+- **Which bosses** and why in this order: [the line](bosses-and-their-weapons.md#1-the-line). Both evils' bosses give bitten iron, so it does not matter which one your World has. Each of the three machines gives machine steel; the card, the type and the wire make sure that you have beaten all three.
 - **Why a boss locks a metal:** the forge step needs 10 pieces of the last main boss. **Once for each forge, not for each player.** A height, a wall or luck never locks anything.
 - **A first win gives each player 25 pieces.** That is enough alone for the forge step (10), the pick (12) and three upgrades. Later wins give 8.
 - **Two ore make one bar.** In a Small World each mined metal has about 350 bars in the ground. Four players who make everything of one stage need about 270 (calculated: 68 each for three pieces of Armour, two upgraded weapons, a pick and the forge step). So a small group never strips a World bare.
@@ -643,7 +644,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 **Stage 4**
 
-- *Forge 4:* **Kitemaker lamp cage** (10 blue copper, 10 stamps); **Kitemaker coat** (10 blue copper, 10 paper wings); **Kitemaker boots** (10 blue copper, 40 riveted plates); **Clock-hand statue (you can climb it)** (10 hour metal, 4 blue copper); **An upgrade without bars (here to stage 4)** (4 hour metal, 1 ratchet steel).
+- *Forge 4:* **Kitemaker lamp cage** (10 blue copper, 10 stamps); **Kitemaker coat** (10 blue copper, 10 paper wings); **Kitemaker boots** (10 blue copper, 40 riveted plates); **Clock-hand statue (you can climb it)** (10 hour metal, 4 blue copper); **An upgrade without bars (here to stage 4)** (4 hour metal, 1 bitten iron).
 - *Clock Bench:* **Good Catch** (3 catch teeth, 4 blue copper); **Teleport lamps (a pair)** (4 gems, 6 blue copper, 6 glass); **Great key (starts the Parade, never used up)** (8 cogs, 4 lead pipes).
 - *Workbench:* **See-through tank Blocks** → 10 (2 riveted plates, 10 stone); **Living wood furniture** (4 living wood); **Never-empty bucket (water)** (1 bucket, 8 water pearls); **Big Popper** → 2 (1 blue copper, 3 lamp oil); **Street cannon** (10 blue copper, 6 cogs, 6 riveted plates).
 - *By hand:* **Drowned watch (wakes The Little Minute)** (4 riveted plates, 2 cogs).
@@ -666,11 +667,10 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 **Stage 5**
 
-- *Forge 4:* **Scale pick** (12 minute scales, 4 blue copper).
+- *Forge 4:* **Bone pick** (12 wired bone, 4 blue copper).
 - *Forge 5:* **Glassblower lamp cage** (10 singing nickel, 10 Hush glass or green bronze); **Glassblower coat** (10 singing nickel, 10 sea glass); **Glassblower boots** (10 singing nickel, 10 kite cloth); **Weather Jar** (8 water pearls, 20 glass, 8 singing nickel).
 - *Clock Bench:* **Small Fry** (3 bright keys, 4 singing nickel); **Shot Box (one special shot, never runs out)** (10 singing nickel, 10 buttons).
 - *Workbench:* **Crackle shot** → 10 (1 magnet iron, 1 singing nickel); **Library furniture (each piece)** (1 index card, 6 timber); **Rope Blocks** → 20 (1 long string); **Glider** (12 kite cloth, 4 long strings, 4 singing nickel).
-- *By hand:* **Go-Home Note (wakes Long Patience)** (1 ratchet steel, 1 minute scale).
 - *Later, step 6, Clock Bench:* **Hand bellows** (8 singing nickel, 6 felt, 2 lead pipes); **Long Sleeve (an Accessory)** (6 singing nickel, 6 felt, 4 springs); **Quick Thimble (an Accessory)** (6 singing nickel, 6 cogs, 4 buttons).
 - *Later, step 8, Stove:* **Pillow Buns** → 2 (2 glowbuds, 1 gale poppy); **Cherry Tart** → 2 (1 gale poppy, 2 rootfruit); **Wrong Cake** → 2 (2 lampcaps, 1 gale poppy).
 - *Later, step 7, Forge 5:* **Glassblower cage, Steel** (10 singing nickel, 10 magnet iron); **Glassblower cage, Shot** (10 singing nickel, 10 long strings); **Glassblower cage, Flock** (10 singing nickel, 10 kite cloth).
@@ -700,7 +700,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 **Stage 7**
 
-- *Forge 6:* **Vane pick** (12 vane brass, 4 thunder tin).
+- *Forge 6:* **Machine pick** (12 machine steel, 4 thunder tin).
 - *Forge 7:* **Two Halves lamp cage** (10 clock silver, 60 white slag); **Two Halves coat** (10 clock silver, 10 pale springs); **Two Halves boots** (10 clock silver, 10 grease paint).
 - *Clock Bench:* **Tail Feather** (3 tail plates, 4 clock silver).
 - *Sewing Table:* **Stage Outfit** (6 grease paint, 6 felt).
@@ -708,7 +708,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Workbench:* **White slag Blocks** → 20 (2 white slag, 20 stone); **Never-empty bucket (brass)** (1 bucket, 20 white slag, 4 clock silver).
 - *Later, step 7, Workbench:* **Long Popper** → 2 (1 thunder tin, 1 tight spring, 3 lamp oil).
 - *Later, step 7, Workbench:* **Ink lamp** (4 night ink, 1 lamp); **Night shelf** (2 night ink, 6 timber).
-- *Later, step 7, Forge 7:* **An upgrade without clock silver** (20 night ink, 1 vane brass).
+- *Later, step 7, Forge 7:* **An upgrade without clock silver** (20 night ink, 1 machine steel).
 - *Later, step 8, Sewing Table:* **Brass-proof wrap (an Accessory)** (20 white slag, 6 felt, 2 clock silver).
 - *Later, step 8, Stove:* **Toffee Pear** → 2 (2 rootfruit, 1 cinderwort); **Baked Chestnuts** → 2 (2 seeds, 1 cinderwort); **Spice Biscuits** → 2 (1 glowbud, 1 cinderwort); **Thick Chocolate** → 2 (3 lampcaps, 1 cinderwort).
 - *Later, step 8, Forge 7:* **Works pick** (8 clock silver, 4 pattern cards, 4 type metal, 4 talking wire); **Clock silver drill** (12 clock silver, 4 wheel parts, 6 magnet iron); **Works drill** (12 clock silver, 4 pattern cards, 4 type metal, 4 talking wire, 6 magnet iron); **Two Halves cage, Steel** (10 clock silver, 60 white slag); **Two Halves cage, Shot** (10 clock silver, 10 grease paint); **Two Halves cage, Spark** (10 clock silver, 10 pale springs); **Two Halves cage, Flock** (10 clock silver, 10 pale springs, 2 music boxes); **Good Old Blade (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Stray Hand); **Same Old Bow (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Springbow); **Everlasting Candle (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Pocket Candle); **The Kettle's Mother (upgraded to stage 7)** (1 whole hour, 10 clock silver, 1 Walking Kettle).
@@ -720,7 +720,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 **Stage 8**
 
-- *Forge 8:* **Five Minutes of Morning** (1 bell bronze, 1 ratchet steel, 1 minute scale, 1 gate iron, 1 vane brass, 1 frayed thread, 1 mainspring steel).
+- *Forge 8:* **Five Minutes of Morning** (1 bell bronze, 1 bitten iron, 1 wired bone, 1 brand iron, 1 machine steel, 1 patient stone, 1 frayed thread, 1 mainspring steel).
 - *Clock Bench:* **Good Knot** (3 knots, 4 dawn metal); **Spare Crank** (3 old cranks, 4 dawn metal).
 - *Workbench:* **The Keeper's chair** (5 mainspring steel, 4 dawn metal).
 - *Later, step 8, Clock Bench:* **Wind organ** (1 hand bellows, 5 mainspring steel, 10 dawn metal, 10 storm cloth, 20 lead pipes); **Empty cartridge** → 5 (1 star gear, 5 glass).
@@ -794,11 +794,11 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Falling light | 3 | Night of falling lights; step 6 | Spare wick from falling lights, Falling-light shot |
 | Old cart part | 3 | Old carts in the Salt Galleries; step 6. Crumb swaps it 1 for 1 with a wheel part | Hanging cart |
 | Rock salt | 3 | Pillars of the Salt Galleries, hardness 3; step 6 | Salt lamp, Salt crock, Rock salt Blocks and 3 more |
-| Blue copper ore | 4 | Wheelhouse and Cisterns, hard ground | Blue copper, Kite Blue dye |
+| Blue copper ore | 4 | Caverns and under the Big Green, hard ground | Blue copper, Kite Blue dye |
 | Catch tooth | 4 | Neverback | Good Catch |
 | Hour metal | 4 | Fallen Clock Hand; a Falling Hour | Clock-hand statue, An upgrade without bars |
 | Living wood | 4 | Angry Gardener; Wild Glasshouse | Living wood furniture, Gardener's sickle, Garden boots |
-| Ratchet steel | 4 | Neverback | Forge 4, A weapon or piece upgraded to stage 4, Five Minutes of Morning and 2 more |
+| Bitten iron | 4 | The evil's boss | Forge 4, A weapon or piece upgraded to stage 4, Five Minutes of Morning and 1 more |
 | Riveted plate | 4 | Tin Snapper | Kitemaker boots, See-through tank Blocks, Street cannon and 8 more |
 | Rootfruit | 4 | Wild Glasshouse | Heat potion, Root pie, Poppy cake and 10 more |
 | Water pearl | 4 | Cisterns | Weather Jar, Never-empty bucket, Kitemaker cage, Spark and 6 more |
@@ -807,24 +807,25 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Index card | 5 | Overdue | Library furniture |
 | Kite cloth | 5 | Kite Warden | Glassblower boots, Glider, Kite and 2 more |
 | Long string | 5 | Kite Warden | Rope Blocks, Glider, Kite and 2 more |
-| Minute scale | 5 | The Little Minute | Forge 5, A weapon or piece upgraded to stage 5, Scale pick and 2 more |
-| Singing nickel ore | 5 | bottom of the Deep Halls, deep ground | Singing nickel |
+| Wired bone | 5 | Put Together Wrong | Forge 5, A weapon or piece upgraded to stage 5, Bone pick and 1 more |
+| Singing nickel ore | 5 | bottom of the Caverns, deep ground | Singing nickel |
 | Vane feather | 5 | Windy Roofs | Storm Rooster, Toymaker cage, Spark and 2 more |
-| Gate iron | 6 | Long Patience | Forge 6, A weapon or piece upgraded to stage 6, Five Minutes of Morning |
-| Hose rubber | 6 | Long Patience | Air Hose |
+| Brand iron | 6 | The Long Herd | Forge 6, A weapon or piece upgraded to stage 6, Five Minutes of Morning |
+| Hose rubber | 6 | Puddle Jack | Air Hose |
 | Snuff tin | 6 | Tall Goodnight | Night lamp |
 | Storm cloth | 6 | Gale Coat | Storm Rooster, Wind machine, Wind organ and 2 more |
 | Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard and 5 more |
 | Quick drop | 6 | Any Mob in the Hurry below the Under-streets, after the Turning Point; step 7. Crumb swaps 2 for 1 slow drop | Quick lamp, Hurry bottle |
 | Slow drop | 6 | The same in the Hush or the Crumble; step 7 | Slow lamp |
 | Cinderwort | 7 | Foundry | Time potion, Cinder soup, Toffee Pear and 4 more |
-| Clock silver ore | 7 | Heartworks and the Foundry, the hardest ground | Clock silver |
+| Clock silver ore | 7 | in the Low Fires and beside them, the hardest ground | Clock silver |
 | Grease paint | 7 | Stand-in | Two Halves boots, Stage Outfit, Two Halves cage, Shot |
 | Pale spring | 7 | Latecomer | Two Halves coat, Time potion, Carried Flame and 2 more |
 | Tail plate | 7 | Brass Contrary | Tail Feather |
-| Vane brass | 7 | Brass Contrary | Forge 7, A weapon or piece upgraded to stage 7, Vane pick and 2 more |
+| Machine steel | 7 | Each of the three machines | Forge 7, A weapon or piece upgraded to stage 7, Machine pick and 2 more |
 | White slag | 7 | Furnace Cook | Two Halves lamp cage, White slag Blocks, Never-empty bucket and 3 more |
-| Frayed thread | 8 | The Two Who Went Up | Forge 8, A weapon or piece upgraded to stage 8, Five Minutes of Morning |
+| Frayed thread | 8 | The Two Who Went Up | Five Minutes of Morning |
+| Patient stone | 8 | Long Patience | Forge 8, A weapon or piece upgraded to stage 8, Five Minutes of Morning |
 | Knot | 8 | The Two Who Went Up | Good Knot |
 | Mainspring steel | 8 | The Keeper | Five Minutes of Morning, The Keeper's chair, Wind organ |
 | Old crank | 8 | The Keeper | Spare Crank |

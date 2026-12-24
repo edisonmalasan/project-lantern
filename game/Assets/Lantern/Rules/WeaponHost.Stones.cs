@@ -148,8 +148,8 @@ namespace Lantern.Rules
 
             int light = one.Struck[flight].Count == 0 ? 1 : 0;
             one.Struck[flight].Add(enemy);
-            return new HitAnswer(HitRefusal.None, SkipStone.Damage(Math.Min(stone.At(world, passed).Skips, stone.At(world, time).Skips)),
-                light);
+            int damage = SkipStone.Damage(Math.Min(stone.At(world, passed).Skips, stone.At(world, time).Skips));
+            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, damage, now), light);
         }
 
         /// <summary>A player's PC says that a note of theirs struck. The strength is the Host's own, from its Blocks.</summary>
@@ -171,7 +171,7 @@ namespace Lantern.Rules
 
             int light = made.Struck.Count == 0 ? 1 : 0;
             made.Struck.Add(enemy);
-            return new HitAnswer(HitRefusal.None, line.DamageOn(world, target, boss), light);
+            return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, line.DamageOn(world, target, boss), now), light);
         }
 
         // From the target to the line: where it runs in the Host's World, and straight on as far as a note ever gets,
@@ -207,7 +207,11 @@ namespace Lantern.Rules
         public PlantedLamps Lamps { get; }
 
         /// <summary>lamps: the World's (WorldObjects.Lamps), or null where there is no World with objects.</summary>
-        public WeaponHost(PlantedLamps lamps = null) => Lamps = lamps ?? new PlantedLamps();
+        public WeaponHost(PlantedLamps lamps = null, GrumpyBoxes boxes = null)
+        {
+            Lamps = lamps ?? new PlantedLamps();
+            Boxes = boxes ?? new GrumpyBoxes();
+        }
 
         // A swing only with the lamp in the hand; a pull-out only beside your own.
         private HitRefusal JudgeLamp(Blow said)

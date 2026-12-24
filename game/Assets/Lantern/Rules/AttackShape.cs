@@ -1,3 +1,5 @@
+using System;
+
 namespace Lantern.Rules
 {
     /// <summary>
@@ -18,10 +20,14 @@ namespace Lantern.Rules
 
         private protected AttackShape(float far, float speed, float lasts)
         {
-            Far = far;
+            Far = Above0(far, nameof(far));
             Speed = speed;
             LastsFor = lasts;
         }
+
+        // A number that no Mob could use is a slip in the table: it says so there and not in play.
+        private protected static float Above0(float value, string name) =>
+            value > 0 ? value : throw new ArgumentOutOfRangeException(name, value, "Must be more than 0.");
     }
 
     /// <summary>Up out of the ground all at once, so many columns wide and so high: Burst.</summary>
@@ -29,7 +35,8 @@ namespace Lantern.Rules
     {
         public readonly int Wide;
 
-        public BurstShape(int wide, float high, float lasts) : base(high, 0, lasts) => Wide = wide;
+        public BurstShape(int wide, float high, float lasts) : base(high, 0, Above0(lasts, nameof(lasts))) =>
+            Wide = (int)Above0(wide, nameof(wide));
     }
 
     /// <summary>Shots fanned out, flying straight: MothFan.</summary>
@@ -39,18 +46,19 @@ namespace Lantern.Rules
         /// <summary>How wide the fan opens, and how large each shot is.</summary>
         public readonly float Degrees, Across;
 
-        public FanShape(int shots, float degrees, float speed, float far, float across) : base(far, speed, 0)
+        public FanShape(int shots, float degrees, float speed, float far, float across)
+            : base(far, Above0(speed, nameof(speed)), 0)
         {
-            Shots = shots;
-            Degrees = degrees;
-            Across = across;
+            Shots = (int)Above0(shots, nameof(shots));
+            Degrees = degrees >= 0 ? degrees : throw new ArgumentOutOfRangeException(nameof(degrees));
+            Across = Above0(across, nameof(across));
         }
     }
 
     /// <summary>A run along the ground that cannot stop: Rush.</summary>
     public sealed class RushShape : AttackShape
     {
-        public RushShape(float far, float speed) : base(far, speed, float.PositiveInfinity) { }
+        public RushShape(float far, float speed) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity) { }
     }
 
     /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>

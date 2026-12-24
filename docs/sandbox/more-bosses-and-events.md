@@ -196,7 +196,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 
 **The sea has gone down, and the drowned Works of the city start their morning shift, some hundred years late.** Three great machines, each in its own hall, each main, **in any order.** Each keeps one part of what the city needs: *a pattern, a stamp, a line.*
 
-- **Together they open the next metal.** Forge 7 (clock silver) asks for 10 vane brass and 10 thunder tin as before, and now also **one Works part of each of the three.** So there are four bosses in stage 6, and only your pick decides which Works you reach first.
+- **Together they open the next metal.** Each gives machine steel. Forge 7 (clock silver) asks for 10 of it, 10 thunder tin and **one part of each of the three.** Which of them you fight first is yours to choose.
 - Beat the first, and the whistles of the other two sound across the World. Beat all three, and the **Works whistle** blows once every Bright from then on: the great sleeping buds in the Wild Glasshouse hear it.
 - **They are not the old bosses in metal.** Each is a machine that does honest work, and you happen to stand in it.
 - **How they are woken:** each hall has a time clock at the door. **Stamp your card.** No thing needed, and it is free again after a loss.
@@ -289,7 +289,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **How it is woken:** once all three Works are beaten, a bud stands in the Glasshouse, and a new one every day. Hang three lit lamps around it.
 - **A first win opens:**
   - **Fast spreading ends.** Its pollen carried the Hush, the Crumble and the Hurry through the World. From now on they creep half as fast, for good.
-  - The **ring key**, which had grown into its heart: the door of the Star Machine.
+  - The **ring key**, which had grown into its heart: it opens the Toad Court, and Long Patience in it.
   - **The Locked Library's night shift:** the deep shelves open, with [four new Mobs](mob-numbers.md#step-7-high-wind-and-the-library-at-night) and the things of stage 7.
   - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still. In numbers: hang on a thread for 1 s, slower than 1 Block a second, and a step 3 wide grows under your feet. It holds you alone and stays 10 s, or until you have left it for 2 s. One at a time; the next needs 3 s. Not where no Block may be placed.
 - **Weapons:**
@@ -315,7 +315,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **How you win:** the moons are hooks. **Pull one, and it runs faster or slower on its ring.** Get three to stand in one line, and there is an eclipse: the sun goes dark for 8 seconds, feels ignored, and can be hit from everywhere.
 - **Building:** a Block gives shade for 3 seconds, then it melts. Enough for the step from one shadow to the next. **Digging:** the rings are star brass. Dig a gap in one, and its moon stops there. That is a trick for good diggers.
 - **With friends:** each takes one moon. Alone, a moon you have stopped stays for 5 seconds.
-- **How it is woken:** the seventh moon is missing. Put a Brass Moon back (the Mobs of the Star Machine drop them, and they never run out). The door opens with the ring key.
+- **How it is woken:** the seventh moon is missing. Put a Brass Moon back (the Mobs of the Star Machine drop them, and they never run out). No key is needed.
 - **A first win opens:** the star brass can be dug and built with; [The Inspection](#the-inspection) may come to a World; and the porter at the Locked Library puts his lamp out.
 - *Limelight*, an Accessory: whoever stands in your shadow or behind you takes a fifth less.
 - **Weapons:**
@@ -528,7 +528,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 
 | Play | From | Acts | The star of the evening | You get |
 |---|---|---|---|---|
-| **A Comedy** | Old Hush beaten | 3 | **The Spare Part** | Cue's first shelf: props to take home as helpers that stay in one place |
+| **A Comedy** | Old Hush beaten | 3 | **Quick Study** | Cue's first shelf: props to take home as helpers that stay in one place |
 | **A Tragedy** | the Turning Point | 5 | **The Heavy** | The second shelf; props of a second size |
 | **The Grand Opera** | All About Me beaten | 7 | first both, then **The Diva** | The third shelf, four weapons' worth of stage things, a box seat for your Base |
 
@@ -545,7 +545,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Its idea** | **The ships are houses, and whoever wins one keeps it.** The spray rises along the streets, and on it sail wardrobes, bathtubs and garden sheds with crews of **Deck Hands** (deck chairs that got up), **Boarders** (with umbrellas, they float over your wall) and **Gunners** (they fire crockery) |
 | **What you do** | Do not wait on your wall. Swing across, clear the crew of a ship, and take the wheel. A ship you have taken runs aground where you steer it, and **stays in the World as a little house of real Blocks, with what is in it** |
 | **Goal** | 100 of the crew, or all five ships |
-| **End** | The flagship: **The Upright** |
+| **End** | The flagship: **The Broadside** |
 | **Reward** | The ships. **Mizzen** moves in, a captain who has never seen the sea from the outside (a Resident; sells ship's things). Sea furniture, a cannon for crockery |
 | **Alone** | Three ships, one after another. The next one waits politely until the last is decided |
 
@@ -561,7 +561,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Warning** | Somebody has put chairs out. The sky goes the brown of old photographs, although it is noon |
 | **Its idea** | **Mobs of different Biomes come visiting, in pairs that have never met, and they get on terribly well.** Two always help each other: a Downpipe holds the Moth Lamp up; an Oiler greases the way for a Trundler; a Kite Warden lends its string to a Button Thief. Twelve such pairs |
 | **What you do** | Take the pair apart. The thread is best: pull one, and both stand there and look for each other |
-| **Goal** | 120 visitors until the Dim |
+| **Goal** | 120 visitors until the Dim. With the last pair comes **the Green Mother** |
 | **Reward** | **Half an hour:** a half of a clock face, 1 in 20 from a pair beaten within 3 seconds of each other. **Two of them make an hour, and an hour is in every one of the best weapons of the game** |
 | **Alone** | Pairs come one after the other, never more than two pairs at once |
 
@@ -573,7 +573,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 |---|---|
 | **Starts** | After Late Bloomer. Nail up a **poster** (hand press, 10 half tickets; these fall from the Mobs of the Dim). Only at the beginning of a Dim |
 | **Its idea** | **The fair does not pay for beating. It pays for how.** 15 waves in 9 minutes, and the next begins as soon as the last has enough points. The same blow again and again is worth less and less; a new trick pays well: dropped from high up, by its own weapon, by a trap, two at once, by a friend's thread, off a swing |
-| **Who comes** | Tin Ducks (they come in rows and flip over), Coconuts (throw themselves), Mirror People (wide, tall, or upside down), and from wave 5 **Test Your Strength,** from wave 10 **The Big Wheel**, at the end two of each |
+| **Who comes** | Tin Ducks (they come in rows and flip over), Coconuts (throw themselves), Mirror People (wide, tall, or upside down), and from wave 5 **Give and Take,** from wave 10 **Cartwheel**, at the end two of each |
 | **End** | Dawn, or wave 15. After that it goes on with wave 15, for the score |
 | **Reward** | Prizes by points, at a stall at the end: you choose. The big one on the top shelf needs wave 15 |
 | **Score** | A board in your Base keeps the best nights, and who was there |
@@ -588,7 +588,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Starts** | After Late Bloomer. Hang a **SALE sign** on a door that leads nowhere (5 storm cloth, 1 type metal). At the beginning of a Dim |
 | **Its idea** | **Behind the door is a department store with 20 floors, and every wave is a floor.** Kitchen, beds, garden, toys, hats, lamps… each floor's goods are what attacks, and each floor's shelves are what you defend yourself with |
 | **Between two floors** | 10 seconds in the lift. **Each player takes one thing off the shelf** for this night: a pan (you stop one blow), a mattress (soft landing), a garden hose, a very good hat. So every night becomes another |
-| **Who comes** | The goods themselves: Saucepans, Pillows, Rakes, Teddies, Shoes in pairs, Standing Lamps. Floor 7 **The Grand Wardrobe,** floor 13 **Out of His Box,** floor 20 **The Manageress** |
+| **Who comes** | The goods themselves: Saucepans, Pillows, Rakes, Teddies, Shoes in pairs, Standing Lamps. Floor 7 **Between the Wings,** floor 13 **One Note Less,** floor 20 **What's Yours** |
 | **End** | Dawn, or the roof. The store shuts its door, politely, and there is a brick wall again |
 | **Reward** | By floors. What the three carry, furniture of every department, and the *Loyalty Card*: one shelf thing of your choice stays with you for good |
 | **Score** | Floors, then time |
@@ -604,8 +604,8 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Warning** | It blows a whistle, and every door in the neighbourhood gets a small yellow label |
 | **Its idea** | **They measure everything, and where a tape lies, something happens.** Inspectors walk in twos with a tape between them. Whatever is between the two is hit on the next beat. Cut the tape, and both fall over |
 | **Who comes** | Tape Men (in twos), Plumb Bobs (hang above you and drop), Folding Rules (long, thin, fast in one line), Stampers (with a small shield of forms) |
-| **Goal** | 130 of them, or **The Long Ruler** |
-| **Reward** | Two building tools with a longer reach, the *Long Drill* and the *Long Trowel*: both reach 11 instead of 5. The Long Ruler drops them, 1 in 5 each, certain at the 10th ([tools](gear-and-growing.md#pick-or-drill)). For every player at a won Inspection: the *Spirit Level*, 1 in 4, certain at the 8th, an Accessory: a platform stays under you for a second after you walked off it; and the *Paper Airship*, 1 in 20, certain at the 40th. And your Base gets a certificate, with a mark. It is never quite the best |
+| **Goal** | 130 of them, or **Long Division** |
+| **Reward** | Two building tools with a longer reach, the *Long Drill* and the *Long Trowel*: both reach 11 instead of 5. Long Division drops them, 1 in 5 each, certain at the 10th ([tools](gear-and-growing.md#pick-or-drill)). For every player at a won Inspection: the *Spirit Level*, 1 in 4, certain at the 8th, an Accessory: a platform stays under you for a second after you walked off it; and the *Paper Airship*, 1 in 20, certain at the 40th. And your Base gets a certificate, with a mark. It is never quite the best |
 | **Alone** | Twos come one after the other, and the thread cuts a tape as you swing through it |
 
 ### The Quarters
@@ -664,78 +664,52 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 
 **What a mini boss is:** one large Mob with a name and one idea, a third of its stage's boss health, no frame, no memory lamp. It comes with its Event or its place, again and again. If you leave, it goes. Everything has a warning, as with all Mobs.
 
-**Those we have:** the Night Cart, the Head Gardener, the Shrine Guard. **Ten new ones, one for each job in the user's list:**
+**On the ground, away from Events:** one in each land and the Night Cart ([list](creatures-other-lands.md#kinds-by-land)), and the Shrine Guard.
 
-| Its job there | Ours, and where | Health | What you see, and its one idea | Drops |
-|---|---|---|---|---|
-| The defence, first star | **The Spare Part** · A Comedy | 350 | A thin puppet in a costume three sizes too big. **It plays the part of whichever Critic you sent home last**, with that one's move. So choose whom you send home last | *Quick Change*: your Outfit's second set on one key |
-| The defence, second star | **The Heavy** · A Tragedy | 2,200 | A huge tenor in armour of tin foil. **He holds one long note that pushes everything away, and he can hit only while he breathes in.** So count his breath | *Deep Breath*: you hold on under water and against wind |
-| The defence, last star | **The Diva** · The Grand Opera | 6,100 | She flies above the stage on six ropes, throwing roses with thorns and one whole chandelier. **Every rope you cut takes a direction from her.** With none left she sings on the ground, much louder | *Bouquet* (Shot): roses that stick in the ground and make a hedge |
-| The sea raid's flagship | **The Upright** · All Aboard | 2,500 | A piano as a warship, under full sail. **Its keys are the cannons, and it plays a tune:** left keys fire low and slow, right ones high and quick. Whoever knows the tune knows the salvo | *Grand Entrance* (Steel): a piano on a rope. You drop it. |
-| First great night, first | **Test Your Strength** · The Fair | 3,650 | The hammer and bell machine, walking. **It hits you as hard as you hit it:** its bell shows how high your last blow went, and that comes back. Many small ones are wiser than a big one | *Gold Star*: your fifth blow counts double if you take your time |
-| First great night, second | **The Big Wheel** · The Fair | 3,650 | It rolls through the night with eight gondolas, in each a Mob. **Whoever is at the top gets out next.** Ride up yourself, and it carries you round behind itself | *Front Seat* (Flock): a gondola that two may sit in and which hits what it rolls over |
-| Second great night, first | **The Grand Wardrobe** · floor 7 | 3,650 | It opens its doors, breathes in, and whoever is inside comes out **in somebody else's clothes:** for 10 seconds you have a random jump, dash and speed. It is the one that is in a bad temper about it | *Winter Coat*: Cold does nothing to you |
-| Second great night, second | **Out of His Box** · floor 13 | 3,650 | A box with a crank that turns by itself, playing a tune that everybody knows. **He jumps out on the last note, and each time somebody has left out one more note.** | *Spring Heels* (Steel): boots that box |
-| Second great night, last | **The Manageress** · floor 20 | 6,200 | She sticks price labels on everything. **What has a label belongs to her:** a labelled Block turns against you, a labelled friend cannot hurt her. Pull the labels off each other, or stick one on her | *Everything Must Go* (Spark): labels things; when you say "Sale", all fly to one spot |
-| The late raid's machine | **The Long Ruler** · The Inspection | 6,100 | A folding rule as long as the street, flying, with a glass eye in the last joint. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also close. With you in it | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
+**In the Events: eleven. New bodies on 2026-12-25.** Until then nearly all were things from a shop, a stage or a fairground: a wardrobe, a piano, a folding rule. Now each is a living creature. **What each one does in the fight, its health, its odds and its drops stay.** Names not searched, nothing drawn.
 
-**Cost:** The Heavy, Test Your Strength, The Big Wheel, The Upright: small, one body with few moves. The Spare Part, The Grand Wardrobe, Out of His Box, The Long Ruler: small to middle. The Diva and The Manageress: middle, almost bosses.
+| Its job in Terraria | Ours, and where | Health | What you see, and its one idea | Shows its fight, and how it changes | Drops |
+|---|---|---|---|---|---|
+| The defence, first star | **Quick Study** · A Comedy | 350 | A thin lizard on long legs, in a skin three sizes too large. It pulls the folds tight, and is **whichever Critic you sent home last**, with that one's move. So choose whom you send home last | *Weak:* it treads on its own skin and falls. Hurt, it mixes two of them up. In the end it steps out of the skin, small, and bows | *Quick Change*: your Outfit's second set on one key |
+| The defence, second star | **The Heavy** · A Tragedy | 2,200 | A grey animal like a hill, all chest, no neck, a beard of stiff bristles. **It holds one long note that pushes everything away, and it can hit only while it breathes in.** So count its breath | *Weak:* the chest, wide open while it breathes in. Hurt, it is hoarse, and the note gets shorter. In the end only a whisper comes, and that is beautiful | *Deep Breath*: you hold on under water and against wind |
+| The defence, last star | **The Diva** · The Grand Opera | 6,100 | A white bird as tall as the stage. Six tail feathers, long as ropes, hold on to the beams, and on them she swings. She throws thorny roses, and once the whole chandelier. **Every feather you cut takes a direction from her** | *Weak:* where a feather grows. With none left she sings on the ground, much louder. In the end she takes one of the roses and gives it to the puppet | *Bouquet* (Shot): roses that stick in the ground and make a hedge |
+| The sea raid's flagship | **The Broadside** · All Aboard | 2,500 | An old whale, scarred, with barnacles as big as buckets, and the raiders ride on it. It has not one blow hole but a row of twelve, from head to tail. **They are the cannons, and it plays a tune on them:** the rear ones fire low and slow, the front ones high and quick. Whoever knows the tune knows the salvo | *Weak:* the hole that has just fired. Hurt, some only drip, and the tune has gaps where you are safe. In the end it shakes off its riders and dives, much lighter | *Grand Entrance* (Steel): an anchor on a rope. You drop it |
+| First great night, first | **Give and Take** · The Fair | 3,650 | A bull-necked beast with a bone plate for a forehead, and up its neck twelve pale rings. **It hits you as hard as you hit it:** so many rings light up as your last blow was strong, and that comes back. Many small ones are wiser than a big one | *Weak:* the neck, when all rings are dark. Hurt, rings stay dark for good. In the end it lays its forehead against yours, very gently | *Gold Star*: your fifth blow counts double if you take your time |
+| First great night, second | **Cartwheel** · The Fair | 3,650 | A sea star 10 high has come up for the night and walks on its eight arms, one after the other, over and over. In the tip of each arm it carries a Mob, curled up. **Whoever is at the top gets out next.** Ride up yourself, and it carries you round behind itself | *Weak:* the middle, when it stands on two arms. Hurt, it walks on fewer arms and limps. In the end it lies down flat, and one arm crawls off to become another | *Front Seat* (Flock): a young one that two may ride and that turns over whatever is in its way |
+| Second great night, first | **Between the Wings** · floor 7 | 3,650 | A bat as large as a barn door hangs from the ceiling, wrapped in itself. It opens its wings and breathes in. On their inside hang all the skins it has ever shed, and whoever was drawn in comes out **in one of them:** for 10 seconds you have a random jump, dash and speed | *Weak:* the breast, while the wings are open. Hurt, the wings tear and light falls through. In the end it wraps itself up again and sleeps | *Winter Coat*: Cold does nothing to you |
+| Second great night, second | **One Note Less** · floor 13 | 3,650 | Something in a hole sings a tune that everybody knows. **It jumps out on the last note, and each time it leaves out one more.** Then you see it: a round, soft night bird without a neck, on two legs three times as long as itself | *Weak:* the moment it has to fold its legs again. Hurt, it sings out of tune. In the end it sings the tune whole, once, and stays in its hole | *Spring Heels* (Steel): boots that kick |
+| Second great night, last | **What's Yours** · floor 20 | 6,200 | A black and white bird as tall as the hall, with a very straight look. She sticks one of her feathers into everything. **What has a feather belongs to her:** such a Block jumps at you, such a friend cannot hurt her. Pull them off each other, or stick one on her | *Weak:* the bare patch each feather leaves. Hurt, she has fewer and guards them. In the end she stands there plucked, and you may give her one back | *Everything Must Go* (Spark): sticks feathers on things; let go, and they all fly to one spot |
+| The late raid | **Long Division** · The Inspection | 6,100 | A stick insect from the Black Above, as long as a street and no thicker than a lamp post, folded up like a bundle of twigs. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also fold up. With you in it | *Weak:* the joints, while it lies still. Hurt, it loses its last joint and is shorter by it. In the end only the head is left with two legs, and it runs | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
+| The day of many Mobs | **The Green Mother** · Visiting Day, with the last pair | 2,530 | A slow animal, heavy as a cow and made of moss and root; its whole back is a garden bed. **It never hits you. It plants:** it shakes itself, and what grows there snaps, reaches or rolls. Pull a plant out in its first 2 s, and it is yours to throw ([its attacks](mob-numbers.md#the-three-from-before)) | *Weak:* the bare soil, after it has sown. Hurt, the bed withers in patches. In the end it lies down, and by the next day a small round garden stands there | *Green Hat* (Outfit), 1 in 10; 10 living wood, 3 seeds |
+
+**All eleven are living creatures.** With those of the lands and the bosses that makes 49 of 67.
+
+**Cost:** The Heavy, Give and Take, The Broadside: small, one body with few moves. Quick Study, Between the Wings, One Note Less, the Green Mother: small to middle. Cartwheel and Long Division need many joints that move: middle. The Diva and What's Yours: middle, almost bosses.
+
+**What stays from the shop and the stage** are the Events themselves: a theatre, a fair, a department store, measurers. They are a night's visit, and there it is right.
 
 ## 5. The order of everything
 
-**Bold** is main: something on the way to the ending waits for it. All others are optional and lock nothing that you need. "Stage" is how far the player is. "Step" is when we build it.
+**The bosses:** [the line](bosses-and-their-weapons.md#1-the-line), new with the lands. **When each Event is built:** [the roadmap](roadmap.md#the-steps). Here is only what each Event waits for. "Stage" is how far the player is, "step" is when we build it.
 
-| Stage | Boss or Event | Needs first | Opens | Step |
+| Stage | Event | Needs first | Opens | Step |
 |---|---|---|---|---|
-| 1 | Nobody Home | nothing | A first Resident's house | 2 |
-| 2 | **Old Hush** | nothing | Hard ground, Reel, all World Events | 0, 1 |
-| 2 | Drip Night, then The Big Drip | Old Hush | *Soft Landing*; from step 6 liquid wax and moulds | 5 |
-| 2 | The Long Dim | Old Hush | Fish of the late Biomes, early | 5 |
-| 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5 |
-| any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5 |
-| 3 | Night of Lost Things, then Lost Property | Old Hush | Luggage Ticket (from step 4) | 2 |
-| 3 | Hold Still, or Going Down | the evil of this World | Clearing chalk | 5, 6 |
-| 3 | Toy March | Old Hush, 140 health | Tam | 5 |
-| 3 | **Neverback** | Old Hush | Machines, 4th Accessory slot | 3 |
-| 4 | **The Little Minute** | Old Hush | Skim, deep ground | 4 |
-| 4 | Special Delivery | nothing | Cold Box | 6 |
-| 5 | Overdue | deep ground | The Library | 6 |
-| 5 | **Long Patience** | Neverback, The Little Minute | **The Turning Point**, 5th slot, Forge 6 | 6 |
-| 6 | All Aboard, with The Upright | Long Patience | Mizzen, houses that sailed in | 6 |
-| 6 | Once Around | Long Patience | Riding through the air | 7 |
-| 6 to 8 | The One That Got Away | Long Patience | Things of the last stage | 7 |
-| 6 | **Brass Contrary** | Long Patience | Tailwind, the hardest ground | 7 |
-| 6 | **Follow the Pattern, Stop Press, Wrong Number**, any order | Long Patience | With Brass Contrary: **Forge 7**. All three: the buds | 7 |
-| 6 | Tall Goodnight | Long Patience | A safe square | 7 |
-| 6 | Opening Night, A Tragedy | Long Patience | Larger props | 7 |
-| 7 | Visiting Day | one of the three Works | Half an hour | 7 |
-| 7 | **Late Bloomer** | all three Works | Spreading halved, ring key, the Library's night shift | 7 |
-| 7 | **The Two Who Went Up** | hardest ground | Lift, Forge 8, two Residents | 8 |
-| 7 | The Fair Has Come; Last Shopping Night | Late Bloomer | Scores, prizes | 8 |
-| 6 on, in winter | Snowed Under | Long Patience | Old Year | 8 |
-| 8 | **All About Me** | Late Bloomer | Star brass, The Inspection | 8 |
-| 8 | Shall We?, and the Matinee | Late Bloomer | The Encore | 8 |
-| 8 | The Inspection; The Grand Opera | All About Me | Building tools; Cue's last shelf | 8 |
-| 8 | **House Rules** | All About Me, The Two Who Went Up | Night Desk, The Quarters | 8 |
-| 8 | **The Quarters** | House Rules | The hand can be held | 8 |
-| 8 | **The Keeper** | The Quarters | The ending, harder bosses | 8 |
-| 8 | Almost Midnight | The Quarters | A banner, the best odds | 8 |
-| hidden | All Hands | the seed Midnight Sharp | Its own last page | 8 |
+| any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5b |
+| 2 | Drip Night | Old Hush | From step 6 liquid wax and moulds | 5b |
+| 2 | The Long Dim | Old Hush | Fish of the late lands, early | 5b |
+| 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5b |
+| 3 | Night of Lost Things | Old Hush | From step 4a Lost Property at its end | 2 |
+| 3 | Toy March | Old Hush, 140 health | Tam | 5b |
+| 6 | All Aboard, with The Broadside | The Turning Point | Mizzen, houses that sailed in | 6 |
+| 6 | Opening Night, A Tragedy | The Turning Point | Larger props | 7a |
+| 6 on, in winter | Snowed Under | The Turning Point | Old Year | 8b |
+| 7 | Visiting Day | one of the three machines | Half an hour | 7b |
+| 7 | The Fair Has Come; Last Shopping Night | Late Bloomer | Scores, prizes | 8b |
+| 8 | The Inspection; The Grand Opera | All About Me | Building tools; Cue's last shelf | 8a, 8b |
+| 8 | **The Quarters** | House Rules | The hand can be held | 8a |
+| 8 | Almost Midnight | The Quarters | A banner, the best odds | 8a |
 
-**In one line, the way to the ending:** Old Hush → Neverback and The Little Minute → Long Patience → Brass Contrary and the three Works → Late Bloomer and The Two Who Went Up → All About Me → House Rules → The Quarters → The Keeper.
-
-**I walked every lock on paper:** each "needs first" is a main boss or something every World has; no main line needs an optional one; no waking thing is used up on a loss.
-
-**Counted:** 11 bosses before and 14 new make **25** (the user's list has 18 and one hidden). In one World you meet 23, because it has either Hold Still or Going Down, and All Hands needs its seed. 12 new Events with 10 mini bosses.
-
-**Steps 1 to 4 do not grow.** Two foundations they need anyway: a boss may ask "how much did anybody move" (Host), and an Event has one number for the bar. New work by step:
-
-| Step | New bosses | New Events and mini bosses | My guess |
-|---|---|---|---|
-| 5 | The Big Drip, Hold Still | Drip Night, The Long Dim, Toy March, One Lamp Too Many, A Comedy with The Spare Part | A full step now. It had no boss before |
-| 6 | Going Down, Special Delivery | All Aboard with The Upright | Fits |
-| 7 | Once Around, the three Works, Late Bloomer, The One That Got Away | A Tragedy with The Heavy, Visiting Day | **Too large. Cut in two:** 7a up to Forge 7, 7b from Late Bloomer |
-| 8 | All About Me, Shall We?, House Rules, All Hands | The Fair, Last Shopping Night, The Inspection, The Quarters, The Grand Opera, Snowed Under, and seven mini bosses | **Too large. Cut in two:** 8a up to The Keeper, 8b the optional rest |
+**I walked every lock on paper:** no main boss needs an optional one, and nothing that wakes a boss is used up on a loss. `python tools/recipe_check.py` checks the pieces and the metals.
 
 ## 6. For the others
 
@@ -764,7 +738,7 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 1. [living-world.md](living-world.md), section 3: creeping is halved after **Late Bloomer**, no longer after Brass Contrary.
 2. [events-and-places.md](events-and-places.md): **Almost Midnight** after The Quarters, no longer after The Two Who Went Up.
 3. [bosses-and-their-weapons.md](bosses-and-their-weapons.md): **The Keeper** can be fought once The Quarters have sounded. The lift alone is no longer enough. Tall Goodnight's row says stage 6 without a lock; it needs the Turning Point.
-4. [crafting-and-home.md](crafting-and-home.md): **Forge 7** also asks for 1 pattern card, 1 type metal and 1 talking wire. The Star Machine needs the ring key, so **star gears** come after Late Bloomer.
+4. [crafting-and-home.md](crafting-and-home.md): **Forge 7** also asks for 1 pattern card, 1 type metal and 1 talking wire. 
 5. [roadmap.md](roadmap.md): steps 7 and 8 each in two halves.
 
 ### New materials for `tools/recipes.json`
@@ -782,7 +756,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 | Type metal | Stop Press | Forge 7, its weapons, hand press, SALE sign | 7 |
 | Talking wire | Wrong Number | Forge 7, its weapons, pair of telephones | 7 |
 | Late petal | Late Bloomer | its weapons | 7 |
-| Ring key (a key, one for each player) | Late Bloomer | The Star Machine's door | 7 |
+| Ring key (a key, one for each player) | Late Bloomer | The Toad Court and its highest bowl | 7 |
 | Old line | The One That Got Away | its weapons | 7 |
 | Medal brass | All About Me | its weapons | 8 |
 | Star brass | dug in the Star Machine after All About Me | building; gear | 8 |
