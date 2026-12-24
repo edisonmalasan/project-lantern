@@ -26,6 +26,14 @@ namespace Lantern.Rules
         /// <summary>Only an empty chest can be taken away.</summary>
         NotEmpty = 11,
         /// <summary>What should be placed is not in that place of the bag.</summary>
-        NotInTheBag = 12
+        NotInTheBag = 12,
+        /// <summary>More was asked for than a person can do in that time. Ask again.</summary>
+        TooFast = 13,
+        /// <summary>Whoever threw it cannot pick it up at once.</summary>
+        NotYet = 14,
+        /// <summary>The bag is full.</summary>
+        NoRoom = 15,
+        /// <summary>No thread can be tied to it: loose ground, a Platform, something in the way, or a friend who hangs from them.</summary>
+        HoldsNoThread = 16
     }
 }

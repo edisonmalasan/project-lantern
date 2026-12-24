@@ -55,9 +55,18 @@ namespace Lantern.Rules
         public readonly float Lift;
         /// <summary>A Mob of the dark: it never comes on the lit surface.</summary>
         public readonly bool IsOfTheDark;
+        /// <summary>A thread can be tied to it, while it is neither in the ground nor in a pipe.</summary>
+        public readonly bool HoldsThread;
 
-        /// <summary>Whether it may come to a Spot that is such a place.</summary>
-        public bool MayComeIn(MobPlace place) => !(IsOfTheDark && place == MobPlace.LitSurface);
+        // From when on the surface in the Dim is dark enough for a Mob of the dark, in WorldClock.Dimness.
+        private const float DarkOnesFrom = 0.5f;
+
+        /// <summary>
+        /// Whether it may come to a Spot that is such a place. For a Spot on the surface, dimness is
+        /// WorldClock.Dimness: as the Dim falls, a Mob of the dark waits until it is half dark.
+        /// </summary>
+        public bool MayComeIn(MobPlace place, float dimness = 1) => !(IsOfTheDark
+            && (place == MobPlace.LitSurface || place == MobPlace.DimOrUnderground && dimness < DarkOnesFrom));
 
         /// <summary>How far it sees a player here.</summary>
         public float SightIn(bool dark) => dark ? Sight * DarkSight : Sight;
@@ -89,12 +98,13 @@ namespace Lantern.Rules
             float speed, float warning, float rest, float restAfterWall, float attackFar, float attackSpeed,
             float shotWidth, float sight, float threadSight, int coins, ItemKind material, ItemKind second,
             ItemKind special, MobMoves moves = MobMoves.Walks, int heavyHit = 0,
-            float lift = 0, bool dark = false)
+            float lift = 0, bool dark = false, bool holdsThread = true)
         {
             Moves = moves;
             HeavyHit = heavyHit;
             Lift = lift;
             IsOfTheDark = dark;
+            HoldsThread = holdsThread;
             Kind = kind;
             Name = name;
             Stage = stage;
@@ -132,7 +142,7 @@ namespace Lantern.Rules
             new Mob(MobKind.Downpipe, "Downpipe", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1,
                 speed: 5, warning: 0.7f, rest: 1.8f, restAfterWall: 1.8f, attackFar: 12, attackSpeed: 6, shotWidth: 1,
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.LeadPipe, second: ItemKind.LeadPipe,
-                special: ItemKind.SpareFuse, moves: MobMoves.Pipes),
+                special: ItemKind.SpareFuse, moves: MobMoves.Pipes, holdsThread: false),
             new Mob(MobKind.SiltDiver, "Silt Diver", stage: 2, health: 40, hits: 3, hit: 26, width: 1.2f, height: 1,
                 speed: 5, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f, attackFar: 4, attackSpeed: 0, shotWidth: 0,
                 sight: 8, threadSight: 0, coins: 6, material: ItemKind.SiltPearl, second: ItemKind.SiltPearl,

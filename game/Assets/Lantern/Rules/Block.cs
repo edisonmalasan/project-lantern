@@ -4,7 +4,7 @@ namespace Lantern.Rules
 {
     /// <summary>
     /// What a Block is made of. The numbers are in saved Worlds: never change one, and never use one again for
-    /// another kind. Add new kinds at the end, and let Block.NewestKind follow.
+    /// another kind. Add new kinds at the end, here and in the table in BlockType.
     /// </summary>
     public enum BlockKind : ushort
     {
@@ -67,7 +67,6 @@ namespace Lantern.Rules
     /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
     public readonly struct Block : IEquatable<Block>
     {
-        internal const BlockKind NewestKind = BlockKind.Glass;
         internal const WallKind NewestWall = WallKind.Stone;
         internal const BlockShape NewestShape = BlockShape.Platform;
         internal const Sickness NewestSickness = Sickness.Hurry;

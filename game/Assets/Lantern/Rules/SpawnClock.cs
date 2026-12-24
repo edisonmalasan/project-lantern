@@ -27,7 +27,7 @@ namespace Lantern.Rules
                 return false;
             }
             waited += seconds;
-            if (waited < (noPlace ? TryAgainAfter : Every(players[player].Place)))
+            if (waited < (noPlace ? TryAgainAfter : Every(players[player])))
                 return false;
             waited = 0;
             noPlace = false;
@@ -37,7 +37,12 @@ namespace Lantern.Rules
         /// <summary>The try found no Spot.</summary>
         public void FoundNoPlace() => noPlace = true;
 
-        private static double Every(MobPlace place) =>
-            place == MobPlace.LitSurface ? LitEvery : place == MobPlace.DimOrUnderground ? DimEvery : DeepEvery;
+        // On the surface the wait grows shorter evenly as the Dim falls.
+        private static double Every(PlayerThere player) => player.Place switch
+        {
+            MobPlace.LitSurface => LitEvery,
+            MobPlace.DimOrUnderground => LitEvery + (DimEvery - LitEvery) * player.Dimness,
+            _ => DeepEvery
+        };
     }
 }

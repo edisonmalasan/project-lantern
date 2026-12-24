@@ -1,0 +1,441 @@
+# What everybody hears of Mobs (#63). Written by the Lead Programmer (AI).
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "nothing is said of Mobs"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                TellMobs(guest);
+'''
+new = ''
+
+[[break]]
+name = "a Guest hears of Mobs further off"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'IsNear(seen, MobsThere[mob], 0)'
+new = 'IsNear(seen, MobsThere[mob], FurtherOff)'
+
+[[break]]
+name = "a Mob at the edge comes and goes"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '!IsNear(seen, MobsThere[mob], FurtherOff)'
+new = '!IsNear(seen, MobsThere[mob], 0)'
+
+[[break]]
+name = "a Mob that is far off stays"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '!IsNear(seen, MobsThere[mob], FurtherOff)'
+new = '!IsNear(seen, MobsThere[mob], 99)'
+
+[[break]]
+name = "a Mob that went far is still known to the Host"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                guest.Mobs.Remove(mob);
+                guest.Send(Gone(mob, MobEnd.OutOfReach));'''
+new = '                guest.Send(Gone(mob, MobEnd.OutOfReach));'
+
+[[break]]
+name = "a Mob above counts as near by the width"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'Math.Abs(mob.Y - player.Y) <= MobSpawning.NearUp'
+new = 'Math.Abs(mob.Y - player.Y) <= MobSpawning.NearAcross'
+
+[[break]]
+name = "a Mob beside counts as near by the height"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'Math.Abs(mob.X - player.X) <= MobSpawning.NearAcross'
+new = 'Math.Abs(mob.X - player.X) <= MobSpawning.NearUp'
+
+[[break]]
+name = "where Mobs are is said at every step"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'guest.IsOfTheHost || clock >= guest.MobsNext'
+new = 'true'
+
+[[break]]
+name = "where Mobs are is said five times a second"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'MobsEvery = 0.1'
+new = 'MobsEvery = 0.2'
+
+[[break]]
+name = "Mobs that stand still are told of"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'else if (isTime && !MobsThere[mob].IsWhere(told))'
+new = 'else if (isTime)'
+
+[[break]]
+name = "what a Mob does is not said at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                    TellMob(guest, mob);
+        }
+
+        // All of it.'''
+new = '''
+                    guest.Mobs[mob] = default;
+        }
+
+        // All of it.'''
+
+[[break]]
+name = "all hear what a Mob far off does"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                if (guest.Mobs.ContainsKey(mob))
+'''
+new = ''
+
+[[break]]
+name = "the Host forgets that it told of a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            guest.Mobs[mob] = it;
+'''
+new = ''
+
+[[break]]
+name = "where it was told to be is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'MobState it = guest.Mobs[mob] = MobsThere[mob];'
+new = 'MobState it = MobsThere[mob];'
+
+[[break]]
+name = "a beaten Mob stays"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            Remove(mob, MobEnd.Beaten);
+'''
+new = ''
+
+[[break]]
+name = "a beaten Mob was taken away"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'Remove(mob, MobEnd.Beaten)'
+new = 'Remove(mob, MobEnd.TakenAway)'
+
+[[break]]
+name = "a Mob that is taken away was beaten"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'Remove(mob, MobEnd.TakenAway)'
+new = 'Remove(mob, MobEnd.Beaten)'
+
+[[break]]
+name = "nobody hears that a Mob is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                    guest.Send(Gone(mob, how));
+'''
+new = '''
+                    guest.MobsNext = 0;
+'''
+
+[[break]]
+name = "who takes part twice gets twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'takingPart.Distinct().ToList()'
+new = 'takingPart.ToList()'
+
+[[break]]
+name = "no coins from a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                guest.Who.Coins += loot.Coins;
+'''
+new = ''
+
+[[break]]
+name = "what has no room is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '                        guest.Who.Owed.Add(rest);'
+new = '                        guest.MobsNext = 0;'
+
+[[break]]
+name = "nobody hears what they got"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                TellCharacter(guest);
+                guest.Send(Messages.Write(MessageKind.Got'''
+new = '                guest.Send(Messages.Write(MessageKind.Got'
+
+[[break]]
+name = "bad luck does not count for a Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'guest.Who.Finds.BadLuck'
+new = 'new BadLuck()'
+
+[[break]]
+name = "the player's Luck does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'rolls, luck(player))'
+new = 'rolls, 0)'
+
+[[break]]
+name = "a beaten thief keeps it"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            GiveBack(mob);
+            foreach'''
+new = '            foreach'
+
+[[break]]
+name = "a thief that is taken away keeps it"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            GiveBack(mob);
+            Remove(mob, MobEnd.TakenAway);'''
+new = '            Remove(mob, MobEnd.TakenAway);'
+
+[[break]]
+name = "who was robbed does not hear it"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+                return false;
+            TellCharacter(guest);'''
+new = '                return false;'
+
+[[break]]
+name = "a thief does not show that it carries something"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            MobsThere.Change(mob, thief.Holding(true));
+'''
+new = ''
+
+[[break]]
+name = "who gets it back does not hear it"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            TellCharacter(owner);
+            TellLoose();'''
+new = '            TellLoose();'
+
+[[break]]
+name = "a thief still carries what it gave back"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            TellLoose();
+            MobsThere.Change(mob, MobsThere[mob].Holding(false));'''
+new = '            TellLoose();'
+
+[[break]]
+name = "a thief carries on when its owner leaves"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            EmptyHanded(thief);
+'''
+new = ''
+
+[[break]]
+name = "a thief lets it fall however far the owner is"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'Thefts.GiveUp(mob, isNear,'
+new = 'Thefts.GiveUp(mob, true,'
+
+[[break]]
+name = "a thief never lets it fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'Thefts.GiveUp(mob, isNear,'
+new = 'Thefts.GiveUp(mob, false,'
+
+[[break]]
+name = "it falls at the owner's feet"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'isNear, loose, its, feet'
+new = 'isNear, loose, feet, feet'
+
+[[break]]
+name = "it falls below the thief's feet"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'thief.Y - Mob.Of(thief.Kind).Height / 2'
+new = 'thief.Y - Mob.Of(thief.Kind).Height'
+
+[[break]]
+name = "whoever moves a thief empties its hands"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'mob.Holding(all[id].Carries)'
+new = 'mob'
+
+[[break]]
+name = "an act is told later"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '''
+            if (isNew)
+'''
+new = '''
+            if (isNew && id < 0)
+'''
+
+[[break]]
+name = "a new warning of the same kind is not told"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = ' && Since == before.Since'
+new = ''
+
+[[break]]
+name = "a new aim across is not told"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'AimX == before.AimX && '
+new = ''
+
+[[break]]
+name = "a Mob's hurt is not told"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = ' && Health == before.Health'
+new = ''
+
+[[break]]
+name = "which way it looks is not told"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = ' && FacesRight == before.FacesRight'
+new = ''
+
+[[break]]
+name = "a move up is not told"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'X == before.X && Y == before.Y'
+new = 'X == before.X'
+
+[[break]]
+name = "a number is given twice"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '''
+all.Add(++last, mob);
+            return last;'''
+new = '''
+last = all.Count + 1;
+            all.Add(last, mob);
+            return last;'''
+
+[[break]]
+name = "a Mob nowhere is taken"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '!float.IsFinite(mob.X) || '
+new = ''
+
+[[break]]
+name = "a Mob at no height is taken"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '!float.IsFinite(mob.Y) || '
+new = ''
+
+[[break]]
+name = "an aim at nowhere is taken"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '!float.IsFinite(mob.AimX) || '
+new = ''
+
+[[break]]
+name = "an aim at no height is taken"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = ' || !float.IsFinite(mob.AimY)'
+new = ''
+
+[[break]]
+name = "an act at no time is taken"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '!double.IsFinite(mob.Since) || '
+new = ''
+
+[[break]]
+name = "health below nothing is taken"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'mob.Health < 0 || '
+new = ''
+
+[[break]]
+name = "more health than can be sent is taken"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = ' || mob.Health > ushort.MaxValue'
+new = ''
+
+[[break]]
+name = "a Mob of no kind is taken"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '''
+            Mob.Of(mob.Kind);
+'''
+new = ''
+
+[[break]]
+name = "a new Mob is not looked at"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '''
+            Check(mob);
+            all.Add'''
+new = '            all.Add'
+
+[[break]]
+name = "a Guest takes a Mob of no kind"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'Mob.Of((MobKind)reader.ReadByte()).Kind'
+new = '(MobKind)reader.ReadByte()'
+
+[[break]]
+name = "a Guest takes an act that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.Hidden)'
+new = '(MobAct)reader.ReadByte()'
+
+[[break]]
+name = "a Guest takes a place that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'float.IsFinite(read) ? read : throw new InvalidDataException("That is no number.")'
+new = 'read'
+
+[[break]]
+name = "a Guest takes a time that is none"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (!double.IsFinite(since))'
+new = 'if (double.IsNaN(since))'
+
+[[break]]
+name = "a Guest does not hear where a Mob is"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = 'before.At(x, y, facesRight).With(health)'
+new = 'before.With(health)'
+
+[[break]]
+name = "a Guest does not hear how a Mob is hurt"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = 'before.At(x, y, facesRight).With(health)'
+new = 'before.At(x, y, facesRight)'
+
+[[break]]
+name = "a Guest keeps a Mob that is gone"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = 'mobs.Remove(id, out MobState last)'
+new = 'mobs.TryGetValue(id, out MobState last)'
+
+[[break]]
+name = "a Guest does not say that a Mob is gone"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = '                        MobGone?.Invoke(id, last, how);'
+new = '                        last.With(0);'
+
+[[break]]
+name = "a Guest does not say what they got"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = '''
+                    Got?.Invoke(id, coins, things);
+'''
+new = ''
+
+[[break]]
+name = "it may fall into the ground by a hair"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'Mob.Of(thief.Kind).Height / 2 + Body.Touch'
+new = 'Mob.Of(thief.Kind).Height / 2'
+
+[[break]]
+name = "a Mob is gone for no reason"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = 'if (how == 0)'
+new = 'if (how < 0)'
+
+[[break]]
+name = "a Mob gives less than nothing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Mobs.cs"
+old = 'if (money < 0)'
+new = 'if (money < -9)'

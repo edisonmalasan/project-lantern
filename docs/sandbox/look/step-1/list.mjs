@@ -26,7 +26,10 @@ export const drawings = [
   whole('frame', 'Old wall, which nobody can dig: large cut stones with iron clamps', 16, '38, 50', 'New look. Not in the brief, but the Belfry and the World\'s edge are made of it. Repeats every 8'),
   whole('timber', 'Natural timber: the crushed beams of a sunk house', 16, '38', 'Chosen look, drawn again at 80. The first World has none: its houses show `built-timber`'),
   whole('wall', 'Natural back wall: folds, no joints, no pale line', 16, '38', 'New as a drawing'),
-  whole('wall-built', 'Built back wall: plain boards that lie flat, darker and softer than the Blocks in front', 16, '38, 46', 'For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet')
+  whole('wall-built', 'Built back wall: plain boards that lie flat, darker and softer than the Blocks in front', 16, '38, 46', 'For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet'),
+  whole('wall-stone', 'Built back wall of stone: large smooth slabs, cool and quiet', 16, '59', 'Repeats every 8. Its joints lie on the grid, so one Block alone looks finished. No edge sheet'),
+  whole('wall-brick', 'Built back wall of brick: small bricks in half-steps, nearly one tone', 16, '59', 'As above. The smallest pattern of the four'),
+  whole('wall-glass', 'Built back wall of glass, a window: seen through, a thin lead frame for each Block, two tall panes', 16, '59', 'As above. Keep how clear each pixel is: see *How the window takes light*')
 ];
 const EDGES = [['stone', 'cornered, chips, unbroken pale line on tops'], ['silt', 'round, crumbs, broken pale line'], ['rubble', 'round stones stick out, broken pale line'],
   ['hard', 'straight, long facets, unbroken pale line'], ['ore', 'the dark socket round any ore, unbroken pale line on tops'], ['frame', 'dead straight, unbroken pale line'], ['wall', 'torn edge of the back wall, no pale line'],

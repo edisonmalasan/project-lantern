@@ -12,24 +12,24 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
 | Mob | Shared body | When | Health (hits) | Hit | Wide × high | Speed | Warning, s | Rest, s | Sees you | Its attack |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Wobble** | Wobble | day and night | 30 (3) | 20 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
-| **Lucky Wobble** | Wobble | 1 in 100 Wobbles | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
-| **Butting Ram** | Four legs, large | day | 40 (4) | 20 | 1.6 × 1.3 | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
+| **Gulp** | Gulp | day and night | 30 (3) | 20 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
+| **Lucky Gulp** | Gulp | 1 in 100 Gulps | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
+| **Butting Ram** | Four legs, heavy | day | 40 (4) | 20 | 1.6 × 1.3 | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
 | **Scarecrow** | Walking undead | night | 30 (3) | 20 | 1 × 1.8 | 5, only unlit | 0.8 | 1.5 | 12 | Swings its pole 2 far |
 | **Lantern Owlet** | Bird | night | 20 (2) | 20 | 1 × 0.9 | 6 | 0.7 | 1.5 | 14 | Swoops along a curve at 14 |
 | **Tunnel Mole** | Digger | below | 30 (3) | 40, heavy | 1.2 × 1 | 4, in soil | 0.8 | 1.8 | 6, hears digging 15 | Bursts 3 up, 2 wide |
 
 **All of them but the Scarecrow go through a tunnel 2 high without trouble; the Scarecrow just fits.**
 
-**Who comes, out of 100:** by day Wobble 65, Butting Ram 35. At night Wobble 30, Scarecrow 35, Lantern Owlet 35. In the soil and the burrows below: Tunnel Mole 60, Wobble 40.
+**Who comes, out of 100:** by day Gulp 65, Butting Ram 35. At night Gulp 30, Scarecrow 35, Lantern Owlet 35. In the soil and the burrows below: Tunnel Mole 60, Gulp 40.
 
-## Wobble
+## Gulp
 
 *A lump of clear jelly the size of a washtub, with two eyes that never look at the same thing. You can see what it has eaten.*
 
 | Question | Answer |
 |---|---|
-| **Calm** | By day a Wobble does nothing until somebody hits it. Then only that one is cross, with everybody. It is calm again when it has lost interest (8 s without a way to you). At night, and below ground, each is cross from the start |
+| **Calm** | By day a Gulp does nothing until somebody hits it. Then only that one is cross, with everybody. It is calm again when it has lost interest (8 s without a way to you). At night, and below ground, each is cross from the start |
 | How it hops | One hop every 0.8 s, 2 far and 1.5 high; higher, up to 2, when a step is in its way. A gap of 2 it hops over, 3 stops it, as for a Mob on feet |
 | **The warning** | It flattens like a pancake, its edge glows in the danger colour, and it squeaks: 0.6 s |
 | **The leap** | To where you stood when it left the ground. **It hurts only on the way down** and in the moment of landing, as wide as its body. On the way up you may walk under it |
@@ -47,10 +47,10 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 | A glowbug | 10 | Shines, 4 Blocks. At night you see it from afar | 1 glowbud |
 | Somebody's lost thing | 10 | It is shy: it never gets cross and hops away from you | One roll from the pots of the Meadow |
 
-- **The stone Wobble is the lesson of the whole family:** look first, then hit. In every other land something else is in it.
+- **The stone Gulp is the lesson of the whole family:** look first, then hit. In every other land something else is in it.
 - **Version 2:** an empty one eats the first loose thing it hops onto, one thing only, and gives it back when beaten. That needs the rules by which nothing is lost ([the Button Thief's](mob-numbers.md#the-silt-diver-the-moth-lamp-and-the-button-thief-in-detail)).
 
-**Lucky Wobble:** golden, no larger than a hat, with a coin in it. It sees you, squeaks and hops away at 8; you run 9. After 15 s it sinks into the ground, and for the last 3 s you see it sinking. Beaten: as many coins as 20 Mobs of its stage, and Bouncing Boots surely.
+**Lucky Gulp:** golden, no larger than a hat, with a coin in it. It sees you, squeaks and hops away at 8; you run 9. After 15 s it sinks into the ground, and for the last 3 s you see it sinking. Beaten: as many coins as 20 Mobs of its stage, and Bouncing Boots surely.
 
 ## Butting Ram
 
@@ -122,7 +122,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
 | Mob | Two players |
 |---|---|
-| Wobble | One is leapt at, the other stands where it comes down |
+| Gulp | One is leapt at, the other stands where it comes down |
 | Butting Ram | One stands before the tree and jumps, the other picks up the ram |
 | Scarecrow | **One holds the light, one hits.** Back to back, two of you see everything |
 | Lantern Owlet | It circles one of you. The other hits it when it comes up on their side |
@@ -132,20 +132,20 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
 | Mob | Uses what is built | New |
 |---|---|---|
-| Wobble | Attack times, sight, patience, drops | **Hopping;** calm until hit; what is inside it |
+| Gulp | Attack times, sight, patience, drops | **Hopping;** calm until hit; what is inside it |
 | Butting Ram | Everything of the Trundler | Calm at first; acorns from a tree |
 | Tunnel Mole | Everything of the Silt Diver | Soil as ground it digs in; longer rest in the light |
 | Scarecrow | Walking, and "lit" from the Button Thief | Moves only unlit; at most two; turns from a thing into a Mob |
 | Lantern Owlet | Sight, attack times | **Flying:** the circle and the curve |
 
-**In this order:** Butting Ram and Tunnel Mole are nearly only numbers, but the Wobble comes first all the same: it is the first thing anybody sees, and nine others hop like it.
+**In this order:** Butting Ram and Tunnel Mole are nearly only numbers, but the Gulp comes first all the same: it is the first thing anybody sees, and nine others hop like it.
 
-**On two PCs:** the Host decides when a leap, a run or a swoop begins and where it goes, and sends beginning, end and time. So every PC draws the same curve, and your own PC sees whether it hit you, as with all Mobs.
+**On two PCs:** the Host decides when a leap, a run or a swoop begins and where it goes, and sends beginning, end and time. So every PC draws the same curve. Who was hit is settled as for all Mobs: [the Host decides damage](../adr/0001-players-own-their-movement.md).
 
 **Tests worth writing first:**
 
-1. A calm Wobble stays calm for 60 s beside a player; one hit makes that one cross and no other.
-2. A Wobble's leap does not hurt whoever stands under it while it rises.
+1. A calm Gulp stays calm for 60 s beside a player; one hit makes that one cross and no other.
+2. A Gulp's leap does not hurt whoever stands under it while it rises.
 3. A ram before a tree: 2 to 4 acorns, and none from the same tree on the same day.
 4. A lit Scarecrow does not move, not even in the middle of its warning. A third never comes near a player.
 5. A swoop hurts once, and never through a Block.
@@ -154,6 +154,6 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 ## Still open
 
 - **New things without a use yet:** jelly, wool, horn, straw, turnip, owl feather, velvet, acorn, and the five special things. Their recipes come with the user's yes; until then they are not in `tools/recipes.json`.
-- **Is a calm meadow dull?** Only playing shows it. If so, the Wobbles with a stone are cross by day too.
+- **Is a calm meadow dull?** Only playing shows it. If so, the Gulps with a stone are cross by day too.
 - **Bouncing Boots and other things that move you** must keep [the six rules](weapons-and-rarity.md#moving-accessories).
 - **Names** are working names.

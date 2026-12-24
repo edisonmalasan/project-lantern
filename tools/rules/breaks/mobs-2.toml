@@ -38,12 +38,6 @@ old = 'special: ItemKind.ButtonMice, dark: true)'
 new = 'special: ItemKind.ButtonMice, dark: false)'
 
 [[break]]
-name = "Mobs of the dark stay off the lit surface"
-file = "game/Assets/Lantern/Rules/Mob.cs"
-old = '!(IsOfTheDark && place == MobPlace.LitSurface)'
-new = 'true'
-
-[[break]]
 name = "in the dark they see further"
 file = "game/Assets/Lantern/Rules/Mob.cs"
 old = 'dark ? Sight * DarkSight : Sight'
@@ -510,8 +504,8 @@ new = 'new[] { 1, 0 }'
 [[break]]
 name = "the coins come back"
 file = "game/Assets/Lantern/Rules/Thefts.cs"
-old = 'owner.Coins += theft.Coins;'
-new = 'owner.Coins += 0;'
+old = 'owner.Coins = Owed.Sum(owner.Coins, theft.Coins);'
+new = ''
 
 [[break]]
 name = "the things come back"

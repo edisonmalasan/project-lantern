@@ -16,8 +16,8 @@ new = 'speed: 3, warning: 0.5f'
 [[break]]
 name = "the Downpipe does not walk"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = ', moves: MobMoves.Pipes)'
-new = ')'
+old = ', moves: MobMoves.Pipes,'
+new = ','
 
 [[break]]
 name = "a body is as wide as the Mob, not as its Spots"
@@ -177,12 +177,6 @@ name = "3 on the lit surface"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
 old = 'MobPlace.LitSurface => 3,'
 new = 'MobPlace.LitSurface => 4,'
-
-[[break]]
-name = "5 in the Dim or underground"
-file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'MobPlace.DimOrUnderground => 5,'
-new = 'MobPlace.DimOrUnderground => 4,'
 
 [[break]]
 name = "7 deep down"

@@ -60,15 +60,45 @@ namespace Lantern.Tests.Rules
             return stock;
         }
 
+        /// <summary>
+        /// What docs/sandbox/first-world-maker.md, "Enough for four players", asks of the poorest World. Beds and flat
+        /// stones are for each player once, and lampcaps grow again.
+        /// </summary>
+        private static readonly Dictionary<string, int> ForFour = new Dictionary<string, int>
+        {
+            ["timber"] = 177, ["brass ore"] = 160, ["beds"] = 8, ["flat stones"] = 30, ["lampcaps"] = 28
+        };
+
+        private static Dictionary<string, int> LyingIn(MadeWorld made, Dictionary<ItemKind, int> stock)
+        {
+            int Many(FindKind kind) => made.Plan.Finds.Count(find => find.Kind == kind);
+            return new Dictionary<string, int>
+            {
+                ["timber"] = made.Plan.Finds.Where(find => find.Kind == FindKind.Tree).Sum(find => find.Size),
+                ["brass ore"] = stock.GetValueOrDefault(ItemKind.BrassOre), ["beds"] = Many(FindKind.Bed),
+                ["flat stones"] = Many(FindKind.FlatStone), ["lampcaps"] = Many(FindKind.Lampcap)
+            };
+        }
+
         [Test]
-        public void EachOfAHundredWorldsHasWhatTwoFriendsNeed()
+        public void TheNumbersForFourAreTheSheets()
+        {
+            string asked = string.Join(", ", ForFour.Take(4).Select(one => $"{one.Value} {one.Key}")) + $" and {ForFour["lampcaps"]} lampcaps";
+            StringAssert.Contains($"does the poorest World hold {asked}?", Sheets.Read("docs/sandbox/first-world-maker.md"));
+        }
+
+        [Test]
+        public void EachOfAHundredWorldsHasWhatTwoFriendsNeedAndWhatFourDo()
         {
             Dictionary<ItemKind, int> needed = Needed();
             CollectionAssert.IsSubsetOf(FromMobs, needed.Keys, "The sheet needs all of these.");
             var fewest = needed.Keys.Except(FromMobs).ToDictionary(kind => kind, kind => int.MaxValue);
             for (int seed = 1; seed <= Seeds; seed++)
             {
-                Dictionary<ItemKind, int> stock = In(WorldMaker.Make((ulong)seed, WorldRecipe.First), seed);
+                MadeWorld made = WorldMaker.Make((ulong)seed, WorldRecipe.First);
+                Dictionary<ItemKind, int> stock = In(made, seed);
+                foreach (KeyValuePair<string, int> there in LyingIn(made, stock))
+                    Assert.GreaterOrEqual(there.Value, ForFour[there.Key], $"{there.Key} for four in the World of seed {seed}");
                 foreach (ItemKind kind in fewest.Keys.ToArray())
                 {
                     int there = stock.GetValueOrDefault(kind);
