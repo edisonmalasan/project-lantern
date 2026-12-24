@@ -176,6 +176,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoHasNoRoomOnAShortStretchSlidesFromTheirOwnPlace()
+        {
+            // Only 256 pixels of the top are free: room for two. All three belong a little left of the middle.
+            var keptFree = new[] { new ScreenArea(0, 0, 700, 200), new ScreenArea(1220, 0, 700, 200) };
+            EdgeMarks marks = Marks(keptFree, Friend(96.667f, 80, player: 1), Friend(96.667f, 80, player: 2), Friend(96.667f, 80, player: 3));
+            IsAt(832, 60, marks.Arrows[0]);
+            IsAt(1084, 60, marks.Arrows[1]);
+            IsAt(60, 248, marks.Arrows[2]);
+        }
+
+        [Test]
         public void TwoInTheSameDirectionStandBesideEachOther()
         {
             EdgeMarks marks = Marks(null, Friend(140, 50, player: 1), Friend(160, 50, player: 2));

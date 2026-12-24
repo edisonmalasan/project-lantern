@@ -141,6 +141,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ListingMakesNoLockOfItsOwn()
+        {
+            var first = new PretendDisk();
+            var wren = new SavedCharacter(Id(1), "Wren", new Bag());
+            var saves = new Saves(first);
+            saves.Save(wren, Now);
+            saves.Close(wren);
+            string lockFile = Id(1).ToString("N") + ".character.lock";
+            first.Files.Remove(lockFile);
+
+            Assert.IsNull(new Saves(first.OtherProgram()).ListCharacters().Single().Refusal);
+            Assert.IsFalse(first.Files.ContainsKey(lockFile));
+        }
+
+        [Test]
         public void ListingLeavesNothingHeld()
         {
             var first = new PretendDisk();

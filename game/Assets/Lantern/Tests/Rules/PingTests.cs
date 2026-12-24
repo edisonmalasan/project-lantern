@@ -298,6 +298,47 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatLiesWhereYouStandIsNotTakenWhenTheStickPointsAway()
+        {
+            // Its middle is a little to your left and below yours.
+            sights.ThingsThere[4] = new Body(20.2f, 10.75f, 0.5f, 0.5f);
+            Assert.AreEqual(PingOn.Thing, Stick(0, -1).On, "Toward it.");
+            Assert.AreEqual(PingOn.Mob, Stick(0.1f, 10).On);
+            sights.MobsThere.Clear();
+            objects = new WorldObjects(world);
+            world[new Spot(28, 11)] = new Block(BlockKind.Stone);
+            PingRequest wall = Stick(0.1f, 10);
+            Assert.AreEqual(PingOn.Place, wall.On);
+            Assert.AreEqual(28f, wall.X, 0.02f);
+            world[new Spot(28, 11)] = default;
+            PingRequest alone = Stick(0.1f, 10);
+            Assert.AreEqual(PingOn.Thing, alone.On, "With nothing else that way it may.");
+            Assert.AreEqual(4, alone.Id);
+        }
+
+        [Test]
+        public void NorIsAChestThatYouStandAt()
+        {
+            objects.Put(new WorldObject(ObjectKind.Chest, new Spot(20, 10)));
+            sights.ThingsThere.Clear();
+            Assert.AreEqual(PingOn.Mob, Stick(0.1f, 10).On);
+            sights.MobsThere.Clear();
+            objects = new WorldObjects(world);
+            objects.Put(new WorldObject(ObjectKind.Chest, new Spot(20, 10)));
+            PingRequest alone = Stick(1, 0);
+            Assert.AreEqual(PingOn.Chest, alone.On);
+            Assert.AreEqual(20.5f, alone.X, 0.001f);
+        }
+
+        [Test]
+        public void AMobThatTouchesYouIsTakenWhereverYouPoint()
+        {
+            sights.MobsThere[9] = new Body(20.2f, 11, 1, 1);
+            PingRequest mob = Stick(0.1f, 10);
+            Assert.AreEqual(9, mob.Id);
+        }
+
+        [Test]
         public void TheStickTakesNothingBeyondThePicture()
         {
             sights.MobsThere.Clear();

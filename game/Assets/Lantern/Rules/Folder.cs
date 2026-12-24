@@ -81,6 +81,8 @@ namespace Lantern.Rules
             }
         }
 
+        public bool IsHeld(string name) => throw new NotImplementedException();
+
         public void LetGo(string name)
         {
             if (held.Remove(name, out FileStream file))
