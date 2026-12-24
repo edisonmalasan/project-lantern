@@ -33,8 +33,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(HitRefusal.None, Use(Anna, ItemKind.NineSkips, 2f));
         }
 
-        private HitRefusal Use(int player, ItemKind weapon, float x, float y = 2f) =>
-            host.Use(new Blow(player, ++uses, weapon, weapon, x, y, 1, 0, now), bag, new Body(x, y, 0.8f, 1.8f), now, out _);
+        private HitRefusal Use(int player, ItemKind weapon, float x, float y = 2f, float dirX = 1f) =>
+            host.Use(new Blow(player, ++uses, weapon, weapon, x, y, dirX, 0, now), bag, new Body(x, y, 0.8f, 1.8f), now, out _);
 
         private SkipStone Stone => host.StoneOf(Anna, 1);
 
@@ -56,10 +56,10 @@ namespace Lantern.Tests.Rules
             return uses;
         }
 
-        private HitAnswer HitStone(int player, int flight, int enemy = Dummy, float aside = 0f, double? at = null)
+        private HitAnswer HitStone(int player, int flight, int enemy = Dummy, float above = 0f, double? at = null)
         {
             StoneState state = Stone.At(world, at ?? now);
-            return host.HitStone(player, Anna, 1, flight, enemy, new Body(state.X + aside, state.Y, 0.8f, 1.8f), at ?? now,
+            return host.HitStone(player, Anna, 1, flight, enemy, new Body(state.X, state.Y + above, 0.8f, 1.8f), at ?? now,
                 world, now);
         }
 
@@ -144,8 +144,8 @@ namespace Lantern.Tests.Rules
         public void AShotBatsFromFarOff()
         {
             now += 0.4;
-            // From 6 Blocks to the left of the stone, flying right: it comes past.
-            Assert.AreEqual(HitRefusal.None, Use(Ben, ItemKind.Springbow, Now.X - 6, Now.Y));
+            // From 6 Blocks ahead of the stone, shot back at it.
+            Assert.AreEqual(HitRefusal.None, Use(Ben, ItemKind.Springbow, Now.X + 6, Now.Y, dirX: -1));
             int shot = uses;
             now += 0.2;
 
@@ -247,8 +247,8 @@ namespace Lantern.Tests.Rules
             now += 0.5;
 
             // Its side is 2.75 from the line of flight at the most: the stone's 0.25 and 2.5 besides.
-            Assert.AreEqual(HitRefusal.None, HitStone(Anna, 0, aside: 3.1f).Refusal);
-            Assert.AreEqual(HitRefusal.TooFar, HitStone(Anna, 0, Dummy + 1, aside: 3.3f).Refusal);
+            Assert.AreEqual(HitRefusal.None, HitStone(Anna, 0, above: 3.4f).Refusal);
+            Assert.AreEqual(HitRefusal.TooFar, HitStone(Anna, 0, Dummy + 1, above: 3.9f).Refusal);
         }
 
         // Anna is the Host's own player, so nothing of theirs is late. Ben is a Guest: 75 ms each way, and one message in

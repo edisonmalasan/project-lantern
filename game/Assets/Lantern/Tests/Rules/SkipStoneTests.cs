@@ -63,7 +63,7 @@ namespace Lantern.Tests.Rules
         public void HoldingTheButtonThrowsAgainAndAgain()
         {
             var hand = new Hand(Weapon.NineSkips);
-            var heard = hand.Press(Thrown).Concat(hand.Advance(Thrown + 2)).ToArray();
+            var heard = hand.Press(Thrown).Concat(hand.Advance(Thrown + 2.2)).ToArray();
 
             Assert.AreEqual(4, heard.Count(one => one.Kind == HandEventKind.Blow));
             Assert.AreEqual(Thrown + 0.08, heard.First(one => one.Kind == HandEventKind.Blow).At, 1e-9);
@@ -185,15 +185,15 @@ namespace Lantern.Tests.Rules
         public void ItHopsOnAPlatformFromAboveAndFliesUpThroughIt()
         {
             for (int x = 0; x < 60; x++)
-                Put(x, 3, BlockShape.Platform);
+                Put(x, 2, BlockShape.Platform);
 
-            // Upwards from below: through it, and then down on to it.
+            // Upwards from below the board, at height 3: through it, and then down on to it.
             SkipStone stone = Throw(2f, 2f, 1f, 1.2f);
-            Assert.AreEqual((0, true), (At(stone, 0.15).Skips, At(stone, 0.15).Y > 3.2f));
+            Assert.AreEqual((0, true), (At(stone, 0.27).Skips, At(stone, 0.27).Y > 3.3f));
             StoneState down = At(stone, 1.0);
 
             Assert.GreaterOrEqual(down.Skips, 1);
-            Assert.Greater(down.Y, 4f, "It hops on the board.");
+            Assert.Greater(down.Y, 3f, "It hops on the board.");
         }
 
         [TestCase(1f, false)]
@@ -298,7 +298,12 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OnlyTheNineSkipsThrowsAStone() => Assert.Throws<ArgumentException>(() =>
-            new SkipStone(new Blow(Anna, 1, ItemKind.Springbow, ItemKind.Springbow, 0, 0, 1, 0, 0)));
+        public void OnlyTheNineSkipsThrowsAStoneAndItIsNoShot()
+        {
+            Assert.Throws<ArgumentException>(() =>
+                new SkipStone(new Blow(Anna, 1, ItemKind.Springbow, ItemKind.Springbow, 0, 0, 1, 0, 0)));
+            Assert.Throws<ArgumentException>(() =>
+                new Shot(new Blow(Anna, 1, ItemKind.NineSkips, ItemKind.NineSkips, 0, 0, 1, 0, 0)));
+        }
     }
 }

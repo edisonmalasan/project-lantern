@@ -101,6 +101,8 @@ namespace Lantern.Rules
             {
                 accepted = AsFarAsPossible(attacker, said, now);
                 attacker.Time = accepted.Time;
+                if (accepted.Weapon == ItemKind.NineSkips)
+                    Throw(accepted, now);
             }
             attacker.Uses.Add(new Made { Blow = accepted, Arrived = now, Refusal = refusal });
             return refusal;
@@ -127,6 +129,9 @@ namespace Lantern.Rules
                 return new HitAnswer(made.Refusal);
 
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
+            // A stone's hits are told with their flight: HitStone.
+            if (weapon.Style == HandStyle.Throw)
+                return new HitAnswer(HitRefusal.UnknownUse);
             bool shot = weapon.Style != HandStyle.Swing;
             if (made.Struck.Contains(enemy) || shot && (made.Struck.Count > 0 || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
@@ -169,7 +174,11 @@ namespace Lantern.Rules
         }
 
         /// <summary>The player has left. If they come back, their uses are counted from the start again.</summary>
-        public void Forget(int player) => attackers.Remove(player);
+        public void Forget(int player)
+        {
+            attackers.Remove(player);
+            ForgetStones(player);
+        }
 
         private Made Find(int player, int use) =>
             attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;

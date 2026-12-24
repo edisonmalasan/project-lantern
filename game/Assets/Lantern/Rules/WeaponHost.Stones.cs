@@ -1,21 +1,134 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
     public sealed partial class WeaponHost
     {
+        // No stone is in the air this long after it last left: nine skips with three seconds each.
+        private const double LongestFlight = 30;
+        // How far the batter may say the stone was from where the Host has it.
+        private const float BatSlack = 2.5f;
+
+        private sealed class InAir
+        {
+            internal SkipStone Stone;
+            // Whom each flight has hit, and which uses have batted it.
+            internal readonly List<HashSet<int>> Struck = new List<HashSet<int>> { new HashSet<int>() };
+            internal readonly HashSet<(int Player, int Use)> Batted = new HashSet<(int, int)>();
+        }
+
+        private readonly Dictionary<(int Thrower, int Use), InAir> stones = new Dictionary<(int, int), InAir>();
+
         /// <summary>The Host's copy of a stone that is, or was until a moment ago, in the air; null if it knows none.</summary>
-        public SkipStone StoneOf(int thrower, int throwUse) => throw new NotImplementedException();
+        public SkipStone StoneOf(int thrower, int throwUse) =>
+            stones.TryGetValue((thrower, throwUse), out InAir one) ? one.Stone : null;
 
         /// <summary>
         /// A player's PC says that the use `use` of theirs batted a stone. x, y: where it was held; leaves: when it flew
         /// on; skips: how many their PC counted.
         /// </summary>
         public HitRefusal Bat(int player, int use, int thrower, int throwUse, int flight, float x, float y, float dirX,
-            float dirY, bool facesLeft, double leaves, int skips, World world, double now) => throw new NotImplementedException();
+            float dirY, bool facesLeft, double leaves, int skips, World world, double now)
+        {
+            if (!stones.TryGetValue((thrower, throwUse), out InAir one))
+                return HitRefusal.NothingThere;
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return HitRefusal.UnknownUse;
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+            Weapon weapon = Weapon.Find(made.Blow.Weapon);
+            // A stone bats no stone.
+            if (weapon.Style == HandStyle.Throw)
+                return HitRefusal.UnknownUse;
+            if (one.Batted.Contains((player, use)))
+                return HitRefusal.AlreadyHit;
+
+            SkipStone stone = one.Stone;
+            if (flight != stone.Flight)
+                return flight >= 0 && flight < stone.Flight ? HitRefusal.TooLate : HitRefusal.UnknownUse;
+            if (double.IsNaN(leaves) || ShotPath.Way(dirX, dirY) == (0f, 0f))
+                return HitRefusal.UnknownUse;
+            if (!(now - leaves <= Late))
+                return HitRefusal.TooLate;
+            double touched = Math.Max(stone.LeftAt(flight), Math.Min(now + Ahead, leaves) - SkipStone.Held);
+            StoneState state = stone.At(world, touched);
+            if (touched > stone.EndsAt + Ahead)
+                return HitRefusal.NothingThere;
+            if (player == stone.Owner && !state.Turned)
+                return HitRefusal.NotTurned;
+
+            // The batter's weapon can get there, and the batter's PC means the same stone's place.
+            var there = new Body(state.X, state.Y, 2 * Shot.Radius, 2 * Shot.Radius);
+            Power power = weapon.Of(made.Blow.Strength);
+            bool shot = weapon.Style != HandStyle.Swing;
+            float distance = shot ? FromFlight(made.Blow, power, there, now) : Gap(there, made.Blow.X, made.Blow.Y);
+            float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
+            float across = x - state.X, upwards = y - state.Y;
+            if (!(distance <= most && across * across + upwards * upwards <= BatSlack * BatSlack))
+                return HitRefusal.TooFar;
+
+            // A count of skips that is nearly the Host's own stands.
+            int counted = skips >= 0 && Math.Abs((long)skips - state.Skips) <= 1 ? skips : state.Skips;
+            stone.Bat(world, player, x, y, dirX, dirY, facesLeft, touched + SkipStone.Held, counted);
+            one.Batted.Add((player, use));
+            one.Struck.Add(new HashSet<int>());
+            return HitRefusal.None;
+        }
 
         /// <summary>A player's PC says that a stone of theirs hit, in this flight, at this time.</summary>
         public HitAnswer HitStone(int player, int thrower, int throwUse, int flight, int enemy, Body target, double time,
-            World world, double now) => throw new NotImplementedException();
+            World world, double now)
+        {
+            if (!stones.TryGetValue((thrower, throwUse), out InAir one) || flight < 0 || flight > one.Stone.Flight
+                || one.Stone.OwnerOf(flight) != player || double.IsNaN(time))
+                return new HitAnswer(HitRefusal.UnknownUse);
+            SkipStone stone = one.Stone;
+            if (!(now - time <= Late))
+                return new HitAnswer(HitRefusal.TooLate);
+            time = Math.Max(stone.LeftAt(flight), Math.Min(now + Ahead, time));
+            // A flight that a bat ended hits nothing after it.
+            double over = flight < stone.Flight ? stone.TouchedAt(flight + 1) : double.PositiveInfinity;
+            if (time > over)
+                return new HitAnswer(HitRefusal.TooLate);
+            if (one.Struck[flight].Contains(enemy))
+                return new HitAnswer(HitRefusal.AlreadyHit);
+
+            float nearest = float.PositiveInfinity;
+            double last = Math.Min(over, time + Ahead);
+            for (double at = stone.LeftAt(flight); ; at = Math.Min(last, at + FlightStep))
+            {
+                StoneState state = stone.At(world, at);
+                nearest = Math.Min(nearest, Gap(target, state.X, state.Y));
+                if (at >= last)
+                    break;
+            }
+            if (!(nearest <= TargetRadius + Beyond))
+                return new HitAnswer(HitRefusal.TooFar);
+
+            int light = one.Struck[flight].Count == 0 ? 1 : 0;
+            one.Struck[flight].Add(enemy);
+            return new HitAnswer(HitRefusal.None, SkipStone.Damage(stone.At(world, time).Skips), light);
+        }
+
+        private void Throw(Blow blow, double now)
+        {
+            foreach ((int, int) gone in stones
+                .Where(pair => now - pair.Value.Stone.LeftAt(pair.Value.Stone.Flight) > LongestFlight
+                    || now - pair.Value.Stone.EndsAt > Keep)
+                .Select(pair => pair.Key).ToArray())
+                stones.Remove(gone);
+            stones[(blow.Player, blow.Use)] = new InAir { Stone = new SkipStone(blow) };
+        }
+
+        private void ForgetStones(int player)
+        {
+            foreach ((int, int) gone in stones.Keys.Where(key => key.Thrower == player).ToArray())
+                stones.Remove(gone);
+            foreach (InAir one in stones.Values)
+                one.Batted.RemoveWhere(bat => bat.Player == player);
+        }
     }
 }
