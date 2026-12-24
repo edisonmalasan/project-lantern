@@ -240,7 +240,7 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 | Dark Square | a bare hook | a spare wick | World |
 | Stopped Shrine | the figure's hand | its tool | World |
 | Candle Works | wax-sealed crate | *Oven Mitts* | second road |
-| Moth Loft | moth-proof press | *Rain Hat*; *Held Breath* 1 in 40, as the gear sheet says | second road; gear |
+| Moth Loft | moth-proof press | *Newspaper Hat*; *Held Breath* 1 in 40, as the gear sheet says | second road; gear |
 | Lampcap Cellar | lampcap basket | *Chalk Bag* | second road |
 | Glass Cave | crystal case | a Gem Lamp, the shape by seed | second road |
 | Bank Vault | deposit box | *Small Change* | second road |

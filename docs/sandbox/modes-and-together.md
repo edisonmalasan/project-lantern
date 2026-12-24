@@ -2,7 +2,7 @@
 
 Ticket [#35](https://github.com/edisonmalasan/project-lantern/issues/35), map #17. Written 2026-12-23 by the Game Director. On paper: **nothing here is built or tried unless it says so, and every new number is a guess.** Names of modes, places and Mobs follow [our words](words-and-story.md); new ones here have been checked. It builds on [the design](../design.md), [weapons and numbers](weapons-and-rarity.md), [the bosses](bosses-and-their-weapons.md) and [screens and controls](screens-and-controls.md).
 
-**Added on 2026-12-24:** *Empty Hands* (everything falls, step 7) and *The Last Minute* (hidden, above Very Hard, step 8), both in [gear and growing](gear-and-growing.md), section 8.
+**Added on 2026-12-24:** *Empty Hands* (everything falls, step 7) and *Hardest* (hidden, above Very Hard, step 8), both in [gear and growing](gear-and-growing.md), section 8.
 
 **The short version**
 
