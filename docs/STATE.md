@@ -37,7 +37,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 ### Next, in this order
 
 1. Falling and getting up in a dug World (#47): Gameplay Programmer, after #51.
-2. The rules of the Walking Kettle (#56).
+2. The rules of the Walking Kettle (#56), and enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
 3. After #61: the same messages for Mobs, the thread, weapons and Old Hush.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
