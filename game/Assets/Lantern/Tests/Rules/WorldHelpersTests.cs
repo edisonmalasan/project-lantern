@@ -281,6 +281,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoeverKicksAFriendsKettleHasHelpedAndSharesInWhatItBeats([Values] bool isTheHosts)
+        {
+            Pc reed = Owner(), friend = isTheHosts ? JoinedHere(3, 163.5f, Armed()) : Joined(2, 163.5f, Armed());
+            Helper kettle = Boil(reed);
+            var owners = GotBy(reed);
+            var friends = GotBy(friend);
+            // Only the flight hits it.
+            int dummy = Dummy(kettle.X + 5, health: 27);
+            Blow blow = Swing(friend);
+            friend.Guest.Kick(blow.Use, reed.Player, friend.Body);
+            Fight(1.5);
+            Assert.IsFalse(Mobs.Has(dummy), "the flight beats it");
+            Assert.AreEqual((1, 1), (owners.Count, friends.Count));
+        }
+
+        [Test]
         public void AKickAtWhereItWasAMomentAgoCounts()
         {
             Pc reed = Owner(), friend = Joined(2, 164.5f, Armed());

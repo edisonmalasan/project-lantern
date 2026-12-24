@@ -206,6 +206,7 @@ namespace Lantern.Rules
             threadsOnBlocks.Forget(player);
             Weapons.Forget(player);
             TakingPart.Forget(player);
+            helperTrails.Remove(player);
             if (guest.Who == null)
                 return;
             EndThread(player, guest);

@@ -86,9 +86,12 @@ namespace Lantern.Rules
             Helper helper = Weapons.Helpers.Of(owner);
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
                 : Weapons.Kick(asked.Player, use, owner, world, clock, helper?.IsOut == true ? RoomOf(helper) : (Body?)null);
+            if (IsRefused(asked, WeaponAsk.Kick, use, refusal))
+                return;
+            // Whoever kicks a friend's Kettle has helped them, and shares in what it beats (TakingPart).
+            TakingPart.Helped(asked.Player, owner, clock);
             // The blow of a pull-out took the lamp out of the ground.
-            if (!IsRefused(asked, WeaponAsk.Kick, use, refusal))
-                TellWhatStands();
+            TellWhatStands();
         }
     }
 }

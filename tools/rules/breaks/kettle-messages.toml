@@ -185,3 +185,9 @@ name = "too many orders are refused"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
 old = "asked.IsTooFast ? HitRefusal.TooOften : Weapons.Order("
 new = "false ? HitRefusal.TooOften : Weapons.Order("
+
+[[break]]
+name = "a kick of a friend's is help"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "TakingPart.Helped(asked.Player, owner, clock);"
+new = ""
