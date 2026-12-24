@@ -144,7 +144,12 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 - **A ball:** 4 to 6 wide and 4 to 6 deep, not exactly as deep as wide.
 - **A notch** is only a Block that a player put into the hole. A corner never dug out is none, nor Blocks that only line the hole, nor a Platform. A whole row of Blocks on the bottom changes the size instead.
 - **Three little ones:** the nearest hole decides. Only if it alone would make a hill, and two more of at least 2 × 2 lie near (12 columns from the first edge to the last), he comes out as three. A tower with two small holes behind it stays a tower.
-- **The ball rolls over a hole less than 4 wide.** You can sit in one, 2 deep. The next *Pour* finds you there.
+- ***Rolls:*** 5 × 5 on the grass, towards the nearest player; the warning shows the whole way. Placed Blocks break and do not stop him. He ends at a garden wall, or when his middle is over the edge of a hole at least 4 wide and 2 deep, his own bed too: he drops in and is dizzy there. Then he climbs out and is still a ball. **In a hole less than 4 wide and at least 2 deep you are safe;** in one 1 deep he hits you. The next *Pour* finds you there.
+- **With a notch** the ball limps: 3.5 a second, dizzy for 3 s. The pancake has a step 1 high in the middle of his back, to jump from.
+- ***Little flop:*** an arc of 0.3 s. The three take turns, the one nearest to a player first, one every 1.6 s. The last one left waits until its 1.0 s Open is over.
+- ***Bite:*** the 5 columns right in front of his edge, on the side of the nearest player, 5 deep, as near to a garden wall as it lets him. It hurts there up to 5 above the grass, for a moment at the end of the warning. If there is a hole already, he takes what is left of the 5 × 5. The ground he eats gives nothing; placed Blocks come back as things on the ground. Cart, boat and tree sink down with the ground and stay whole; in a hole they count as free.
+- **Whom he means:** *Pips* go to everybody in turn, with three or four players to two at once. All else goes to the nearest who stands.
+- **When the 20 s run out in the middle of an attack,** he ends it first, with the time he is Open or dizzy.
 - **Setting takes 2 s,** 3 s if somebody holds a thread on him meanwhile.
 - **Time:** 2.3 minutes alone, 1.5 with friends ([the balance](balance.md)); somebody still learning 3.8.
 
