@@ -1,12 +1,14 @@
-# User's Terraria Feature List — Coverage Audit (Round 6)
+# User's Terraria Feature List — Coverage Audit (Round 7)
 
-**Round 6, 2026-12-24,** by the Assistant Producer, against `d61d63e` (decisions up to 54). **Of 127 lines: `85` `covered` · `37` `partly` · `0` `MISSING` · `5` `user`.**
+**Round 7, 2026-12-24,** by the Assistant Producer, against `7e4e48c` (decisions up to 59). **Of 127 lines: `112` `covered` · `10` `partly` · `0` `MISSING` · `5` `user`.**
 
-- **Every line has now been read again** in round 5 or 6. Round 6 read the last 67 `covered` lines: **48 held, 19 fell.** Each of the 67 says "round 6".
-- **The 19 are small.** No feature is missing. A recipe, a source, a list or a number is. Three of the 19 only repeat a gap of another line, so 16 gaps are new: 15 for the Game Designer, 1 for the Level Designer.
-- **One of them holds up step 1:** what a pot and a chest hold (#51).
-- **Not counted yet:** the Game Designer's work on `docs/last-gaps` (`ab143d2`), which came to GitHub while this was written and is not merged. By a search it holds the numbers of the Hanging Rain, so that line can go back to `covered` once it is merged. It fills none of the other new gaps. Its answers to the lines of round 5 were not checked here.
-- Paper only: this says that a rule is written down, not that it is built or fun. One reader read these lines, so a second one may still find more.
+- **Read again:** the 37 lines that were `partly`, and faults 7 and 14 to 22. Each of the 37 says "round 7". The other 85 `covered` lines were not read again.
+- **27 of the 37 are closed.** Eight stay `partly` (in one of them, Character Customization, only the Artist's half is left). In two the old gap is closed, but the answer opened a new one: casting in a mould, and the lamps of *The Lamps' Favour*.
+- **Nine of the ten can be closed on paper. One cannot before Unity runs:** Medium and Large Worlds. [What waits for whom](#what-waits-for-whom).
+- **All of faults 14 to 22 are gone.** Six new ones were found, 23 to 28. Number 23 matters most, because a saved World is never made again.
+- Paper only: this says that a rule is written down, not that it is built or fun.
+
+**Round 6, 2026-12-24,** by the Assistant Producer, against `d61d63e`: 85, 37, 0 and 5. It read the last 67 `covered` lines: 48 held, 19 fell.
 
 **Round 5, 2026-12-24,** by the Assistant Producer, against `01fe005`: 104, 18, 0 and 5. It read all 45 lines that were `partly`, QA's 13 contradictions, and ten `covered` lines drawn by chance. Eight of the ten held and keep their old text: portrait styles and switches, *Empty Hands*, the 14 small Biomes, Milestone 5, All About Me, All Hands, chutes, great lamps.
 
@@ -18,7 +20,7 @@
 - **`MISSING`** — no buildable rule exists (or a Terraria item was skipped without an equivalent); states in one sentence what is missing and which role owns it.
 - **`user`** — ONLY the five items in [filling-gaps.md](filling-gaps.md) §12 that belong to the user alone (consoles/phones/Mac crossplay, public server list for strangers, rented servers, public Workshop & code mods, joint IP crossovers).
 
-**Summary (127 rows across 10 sections), round 6:** **`85` `covered`** · **`37` `partly`** · **`0` `MISSING`** · **`5` `user`** *(exact 5 items of [filling-gaps.md](filling-gaps.md) §12)*. Round 4 had 77, 45, 0 and 5; round 5 had 104, 18, 0 and 5.
+**Summary (127 rows across 10 sections), round 7:** **`112` `covered`** · **`10` `partly`** · **`0` `MISSING`** · **`5` `user`** *(exact 5 items of [filling-gaps.md](filling-gaps.md) §12)*. Round 4 had 77, 45, 0 and 5; round 5 had 104, 18, 0 and 5; round 6 had 85, 37, 0 and 5.
 
 ### Decision 33 counts (counted directly in the sheets)
 
@@ -56,7 +58,7 @@
 | World Difficulties: Classic / Expert / Master (scaling stats, AI, Treasure Bags/exclusive drops, prestige loot) | **Gentle / Normal / Hard / Very Hard** + private **Steady Hand**; per-player boss loot, Hard new rule + 2nd Accessory/unlock rule for all 25 bosses, Very Hard joined-attack pairs + safe answers + walking pose trophies, earlier 6th/7th Accessory slots ([modes-and-together.md](modes-and-together.md) §1, [gear-and-growing.md](gear-and-growing.md) §§4, 6, [filling-gaps.md](filling-gaps.md) §8) | Step 1 (Normal), 4 (Gentle), 7a (Hard), 8b (Very Hard) | `covered` (round 6) |
 | World Difficulty: Legendary (hidden tier from Master + *For the Worthy* / *Get Fixed Boi*, harsh rules & boss AI overhauls) | **Hardest** (called *The Last Minute* in [filling-gaps.md](filling-gaps.md) §8): unlocked via *Iron Hour* + *Very Hard*, 2/3-flame hits, +50% boss health, 1-in-8 Great Mobs, max 5 attackers, 1 revive/player (+1 s), lamps 8 not 12, all 24 non-*All Hands* bosses borrow an earlier boss's attack in last third, black trophies + midnight save clock ([gear-and-growing.md](gear-and-growing.md) §8, [filling-gaps.md](filling-gaps.md) §8) | Step 8b | `covered` (round 6) |
 | 9 Special World Seeds + World Seed Menu + multi-seed blending | **9 Special Seeds** (*Both Troubles, Wax Works, Iron Hour, Birthday City, Hungry Dark, Harmless Walk, Upside Clock, One Roof, Midnight Sharp* + *All Hands*) ([living-world.md](living-world.md) §7), **Special and secret seeds** UI & clash checks ([screens-two.md](screens-two.md) §5, [places-two.md](places-two.md) §5) | Step 8b | `covered` (round 5): [seeds.md](seeds.md) §1 has numbers, places and checks for the seven that were headlines. |
-| 38 Secret World Seeds (unlockable & blendable modifiers) | **38 Secret Seeds** (#1 *High Water* through #38 *Far Homes*), unlocked from in-world plaques and blended freely with clash rules ([living-world.md](living-world.md) §7, [screens-two.md](screens-two.md) §5, [places-two.md](places-two.md) §5) | Step 8b | `covered` (round 7): #4 has its numbers in [world.md](world.md) §3, #12 its second tower in [seeds.md](seeds.md) §3. |
+| 38 Secret World Seeds (unlockable & blendable modifiers) | **38 Secret Seeds** (#1 *High Water* through #38 *Far Homes*), unlocked from in-world plaques and blended freely with clash rules ([living-world.md](living-world.md) §7, [screens-two.md](screens-two.md) §5, [places-two.md](places-two.md) §5) | Step 8b | `covered` (round 7): #4 has its numbers in [world.md](world.md) §3, #12 its second tower in [seeds.md](seeds.md) §2. |
 | Crossplay Phase One (1.4.6): local Wi-Fi/wired cross-platform play (Windows, Mac, Xbox, PlayStation, Switch, Android, iOS) | Windows on Steam + same-network PC play; messages kept platform-free ([design.md](../design.md), [filling-gaps.md](filling-gaps.md) §12 #1, Decision 34) | – | `user` — Consoles, phones, Mac, and cross-platform play require user contracts, devices, and fees ([filling-gaps.md](filling-gaps.md) §12 #1). |
 | Dedicated Server support (PC standalone; Xbox/PlayStation; rented) | **The Old Lamp Room**: free headless PC server program for invited friends ([filling-gaps.md](filling-gaps.md) §7, [screens-two.md](screens-two.md) §6) | Step 8b (if approved) | `partly` (round 7): unchanged. Nobody has answered [screens-two.md](screens-two.md) §6, questions 7 to 12 (Lead Programmer; on paper). Rented and console servers are `user`. |
 | Rented / managed servers | None ([filling-gaps.md](filling-gaps.md) §12 #3) | – | `user` — Paying for hosted/rented servers is a user decision ([filling-gaps.md](filling-gaps.md) §12 #3). |
@@ -110,7 +112,7 @@
 | Eye of Cthulhu (Pre-HM; Suspicious Looking Eye or 200+ HP night spawn; ore & dash shield) | **Old Hush** (main, stage 2; Belfry; opens hard ground, Reel, Events) + **Nobody Home** (stage 1, opt.; comes uninvited at 120+ HP 1 Dim in 3; opens first Resident house) ([bosses-and-their-weapons.md](bosses-and-their-weapons.md) §3, [filling-gaps.md](filling-gaps.md) §§8–9) | Steps 0–2 (uninvited house Step 5a) | `covered` (round 6) |
 | Eater of Worlds / Brain of Cthulhu (Pre-HM; smash 3 Orbs/Hearts or craft summon; Evil scales/pick/armour) | **Hold Still** (Hush, stage 3, 2,100 HP; 3 *Stopped Hours*; opens clearing chalk & *Lens Cap*) and **Going Down** (Crumble, stage 3, 2,100 HP; 3 *Tired Chains*; opens clearing chalk & *Handrail*) ([more-bosses-and-events.md](more-bosses-and-events.md) §2, [filling-gaps.md](filling-gaps.md) §8) | Step 5b (*Hold Still*), Step 6 (*Going Down*) | `covered` (round 6) |
 | Queen Bee (Pre-HM opt.; break Larva in Hive; Bee gear & Witch Doctor) | **The Big Drip** (Candle Works) + **Neverback** (Wheelhouse, 4th slot) + **Lost Property** (stage 3, opt., *Luggage Ticket*) ([bosses-and-their-weapons.md](bosses-and-their-weapons.md) §3, [more-bosses-and-events.md](more-bosses-and-events.md) §2, [filling-gaps.md](filling-gaps.md) §8) | Steps 2, 3, 5b | `covered` (round 6) |
-| Skeletron (Pre-HM; speak to Old Man at Dungeon at night; safe Dungeon & Clothier) | **Overdue** (stage 5, opt., Locked Library; unlocks Library shelves & *Library Card*) ([bosses-and-their-weapons.md](bosses-and-their-weapons.md) §3, [places-two.md](places-two.md) §1, [filling-gaps.md](filling-gaps.md) §8) | Step 6 | `covered` (round 7): one rule for all plans, with prices ([bosses-and-their-weapons.md](bosses-and-their-weapons.md) §3). |
+| Skeletron (Pre-HM; speak to Old Man at Dungeon at night; safe Dungeon & Clothier) | **Overdue** (stage 5, opt., Locked Library; unlocks Library shelves & *Library Card*) ([bosses-and-their-weapons.md](bosses-and-their-weapons.md) §3, [places-two.md](places-two.md) §1, [filling-gaps.md](filling-gaps.md) §8) | Step 6 | `covered` (round 7): one rule for all plans, with prices ([bosses-and-their-weapons.md](bosses-and-their-weapons.md) §4). |
 | Deerclops (Pre-HM opt., Don't Starve crossover; Snow boss, persistent wounds, Chester storage) | **Special Delivery** (stage 4, opt., 4,000 HP; ring loading-ramp bell in Frost Yard; crosses World, wounds persist, opens *Cold Box* portable storage & warm socks) ([more-bosses-and-events.md](more-bosses-and-events.md) §2, [filling-gaps.md](filling-gaps.md) §8) | Step 6 | `covered` (round 6) *(Don't Starve IP crossover itself is `user` per [filling-gaps.md](filling-gaps.md) §12 #5; see Section 10)* |
 | Wall of Flesh (Pre-HM Finale; Underworld summon; triggers Hardmode, Pwnhammer, Class Emblems) | **Long Patience** (stage 5, main; Sea Gate; triggers **Turning Point**, 5th slot, Forge 6, *Class Pins*, old mains) ([bosses-and-their-weapons.md](bosses-and-their-weapons.md) §3, [gear-and-growing.md](gear-and-growing.md) §4, [filling-gaps.md](filling-gaps.md) §8) | Step 6 | `covered` (round 6) |
 | Queen Slime (HM opt.; UG Hallow summon; early flying mount) | **Once Around** (stage 6, opt., Hurry fairground; opens flying carousel mounts & *Season Ticket*) ([more-bosses-and-events.md](more-bosses-and-events.md) §2, [places-two.md](places-two.md) §1, [filling-gaps.md](filling-gaps.md) §8) | Step 7a | `covered` (round 7): runs 12, glides 14, sinks 1 a second ([more-bosses-and-events.md](more-bosses-and-events.md) §2). |
@@ -258,7 +260,7 @@
 | 4 | *The Last Minute* or *Hardest* | Gone from the sheets. [Decision 37](../decisions.md) keeps the old name, as a record of its day |
 | 5 | Laying a thread with Tether or use | Gone: use ([machines-and-building.md](machines-and-building.md) §1) |
 | 6 | Dry City with Wax Works | Gone: both sheets let them join |
-| 7 | What sick ground can turn | **Left in part.** Salt and ice are in all lists now. But [places-two.md](places-two.md) §2 says frost stone, root soil and shell sand can turn as well, "so every surface Biome can fall sick". In [living-world.md](living-world.md) §3 the Hush does not turn frost stone, and the Crumble and the Hurry turn neither root soil nor sand (Game Designer) |
+| 7 | What sick ground can turn | Gone in round 7: one list for all three evils ([living-world.md](living-world.md) §3). Only the water is left: see 27 |
 | 8 | Two or three fishing Mobs, and the rod | Gone: three, and a bait |
 | 9 | Size of the Great Clock's room | Gone: 40 × 24 everywhere |
 | 10 | Which vault takes what does not fit | Gone: *Bag without a Bottom* |
@@ -266,7 +268,7 @@
 | 12 | Tuning kept when joining | Gone: the first one's stays |
 | 13 | The Popper that digs a tunnel | Gone: it is the *Long Popper* ([gear-and-growing.md](gear-and-growing.md) §2) |
 
-**New in round 5:**
+**New in round 5. All five are gone in round 7:** the sheets now agree.
 
 14. **Season bags:** [events-and-places.md](events-and-places.md) says no Season changes "what Mobs drop". [filling-gaps.md](filling-gaps.md) §9 lets every Mob drop a season bag, 1 in 30 (Game Designer).
 15. **Runaway Broom:** [gear-and-growing.md](gear-and-growing.md) §4 gives it for 200 points at The Fair. In [mob-numbers.md](mob-numbers.md) §3 the lowest shelf begins at 500, and the broom is on none (Game Designer).
@@ -274,78 +276,63 @@
 17. **Paint sketch:** [screens-two.md](screens-two.md) §4 shows "7 deep: Moss" and White, Grey, Black. In [machines-and-building.md](machines-and-building.md) §5 the deep one of 7 is Duck Green, and the three are Chalk, Ash, Soot (UI/UX Designer).
 18. **Statues:** [machines-and-building.md](machines-and-building.md) §9 says "found only" and leaves the count open. [seeds.md](seeds.md) §4 has the count, and Click and Nibble sell them in old Worlds (Game Designer).
 
-**New in round 6:**
+**New in round 6. All four are gone in round 7:** the sketch is right, and the rest has numbers and sources.
 
 19. **Felt on a sketch:** [screens-two.md](screens-two.md) shows "Felt: 2 in 3" and "Felt Soles: 1 in 50" for the Trundler. By [weapons-and-rarity.md](weapons-and-rarity.md) §6 a second material is 1 in 3, and by [mobs.md](mobs.md) *Felt Soles* are Ticking, so 1 in 10 (UI/UX Designer).
 20. **Soot fog:** a kind of weather in [world.md](world.md) §5 and in [words-and-story.md](words-and-story.md). [living-world.md](living-world.md) §5, which has all the others, does not know it: no odds, no step, no number (Game Designer).
 21. **The moon dial:** "More Spray", "Machines run faster, ore glints more" and "the Night of Lost Things is likelier" in [world.md](world.md) §5 have no numbers. Not a contradiction, but no line of this list shows it (Game Designer).
-22. **Two mounts without a source:** *Bath on Feet* and *Newspaper Heron* say "as it is" in [gear-and-growing.md](gear-and-growing.md) §4, and no other sheet says how you get them. This belongs to the Mobility Tree, which is `partly` already (Game Designer).
+22. **Two mounts without a source:** *Bath on Feet* and *Newspaper Heron* said "as it is" in [gear-and-growing.md](gear-and-growing.md) §4. Both have a recipe now (Game Designer).
+
+**New in round 7:**
+
+23. **Twelve spare flames, but not in every World.** [finds.md](finds.md) §4 and [places-two.md](places-two.md) §3 give a Small World 12 from step 3 on. But number 10 stands in the High Spray and 11 and 12 in the Low Fires, and step 15 of the World maker lays only three layers at first. Number 4 stands in the Salt Galleries, which come in step 6. So a World made in step 3 has 8 or 9, a player needs 10 for full health, and a saved World is never made again. Check C57, also of step 3, cannot pass. Put all the needed ones into the three layers of step 3, or say what an old World does (Level Designer, with the Game Designer).
+24. **Two rules under the wrong heading:** in [world.md](world.md) §3 the last three points of "Falling in the High Spray" (no gap may need the 5.25; the seed; undo water "gives the same for 3 s") belong to the Hanging Rain. As it stands, a programmer gives undo water the wrong numbers (Game Designer).
+25. **One map, two prices:** in [crafting-and-home.md](crafting-and-home.md) §4 Dot sells a map to a chest nobody has opened for 90 coins, and Sill the same for 190 (Game Designer).
+26. **What M means:** the same section says M follows the stage of **the thing**. In the table for steps 5 to 8 some prices follow the step of **the seller**: a Light potion (stage 2) costs 200 at Presto, while Dab's potions cost 30; 5 spray spores (stage 2) cost 140; the hand bell (stage 3) costs 560. The *Folding Wheel* beside them follows the thing. One rule, please (Game Designer).
+27. **The Hush and water:** [world.md](world.md) §4 and [liquids.md](liquids.md) say the Hush spreads into water. The new list in [living-world.md](living-world.md) §3 has no water (Game Designer).
+28. **Names:** *Family portrait* is a picture at Auntie's and *Family Portrait* a weapon, as the Game Designer noted too. *Shell* is a find from Wave's Foot and also what Oops sells for the Street Cannon. And these new names are not in the Writer's sheets yet: *Long Trowel, Pipe lamp, Tank lamp, Trouble lamp, Slag lamp, casting wick, Goose whistle, Lamp for Sharing* (Writer).
 
 ---
 
-## Everything not `covered`, by owner (round 6)
+## Everything not `covered`, by owner (round 7)
 
 A line with two owners stands under both.
 
-### Game Designer (29 lines, all small)
+### What waits for whom
 
-**New in round 6 (18 lines, 15 gaps), the same kind together:**
+| Line | Owner | Can it be closed on paper? |
+|---|---|---|
+| The Big Drip, moulds (§3) | Game Designer | **Yes** |
+| *One Lamp Too Many* (§8) | Game Designer | **Yes** |
+| Furniture (§9) | Game Designer, Artist | The sizes: **yes.** The two trial themes can be drawn without Unity; whether they work in the game is seen only in Unity |
+| Character Customization (§1) | Artist | **Yes** |
+| A server of its own (§1) | Lead Programmer | **Yes,** as a decision. How much memory it needs: only in Unity |
+| Finding a game (§1) | Lead Programmer | **Yes,** as a decision. The proof of questions 4 and 6 needs Unity and a real Steam connection |
+| Watching a friend (§1) | Lead Programmer | **Yes,** as a decision. A fifth place needs the measurement of #26 |
+| Packs (§10) | Lead Programmer | **Yes** |
+| Rule packs (§10) | Lead Programmer | **Yes** |
+| Medium and Large Worlds (§1) | Lead Programmer, then Level Designer | **No. Not before Unity has measured a Small World** |
 
-**A. A thing without a recipe, price or source**
+The five `user` lines wait for the user alone, and none of them holds up the Windows game.
 
-1. **Pots and chests (§2, Milestone 1). First, because step 1 needs it (#51):** a table of what each holds in each layer: which things, how many, at what odds, and how many coins.
-2. **Pocket instruments (§5, Accessories):** a source for *Moon Glass, Small Vane, Compass Pin, Head Count, Float Bell, Damage Dial, Ore Whistle*.
-3. **Things that stop an effect (same line):** the Mob for each of *Oven Mitts, Newspaper Hat, Chalk Bag, Good Match, Door Hook*. And the number of Bob's Quest for *Tackle Tin* and *Float Cap*.
-4. **The three Works (§3), and Stations (§6):** recipe or "the first win gives it" for the *punched card*, the *hand press* and the *pair of telephones*.
-5. **The Big Drip (§3):** how moulds work, and what they cost.
-6. **Overdue (§3):** which plans for rare gear.
-7. **A place of remembrance (§2):** recipe for the memorial lamp.
-8. **What Residents sell (§7):** a price or a recipe for each. Weapons need none, because the rule of 60 Mobs' worth covers them.
-   - **Trim:** a new look. **Giddy:** saddles, colours, the stable. **Cork:** practice targets, still and moving. **Tam:** which parts of machines.
-   - **Shoo:** the whistle, hats, props that follow. **Moss:** Lampcap soil, spores, bouncing furniture, the plant swap.
-   - **Presto:** the lamp that keeps 10 Light, crystal rings, the hat. **Auntie:** the family portrait. **Mizzen:** the ship's things.
-   - **Oops:** shells for the cannon. **Sill:** maps to finds. **Smudge:** wallpaper, pictures of Biomes. **Old Year:** looks of the Season.
+### Game Designer (3 lines)
 
-**B. A rule that needs a list**
+1. **Sizes of furniture (§9, and moulds in §3):** width and height of each of the 16 pieces. Six stand in ticket #59, none in a sheet. The other stations need theirs as well. A chair, a chest and a lamp are 1 × 1 there, and a mould starts at 2 Spots, so those three could never be cast.
+2. **Moulds (§3):** the step. Casting is promised for step 5, liquid wax comes in step 6.
+3. ***The Lamps' Favour* (§8):** what you get back when you take up a lamp that it has changed. The simplest answer: the lamp you put down.
 
-9. **The right lamp (§8 One Lamp Too Many, §10 Luck):** which lamp belongs to which Biome.
-10. **One Lamp Too Many (§8):** damage, warning, speed and time between two lamps; "a little brighter" and "a bit of Luck" as numbers.
+### Level Designer (1 line)
 
-**C. A number that is only promised.** Two of these lines may take a single answer: how gravity changes in the High Spray and in the Hanging Rain.
+1. **Medium and Large Worlds (§1):** their tables of places. **Waits for the measurement in Unity.** Beside the list: fault 23.
 
-11. **High Spray (§2)**, and **the Hanging Rain (§6)**, the latter being the same gap as line 11 of round 5 below: how slowly you fall.
-12. **Weather (§8, three lines):** the wind in a Blizzard, the longer swing in a Gale, the push of a Salt storm.
-13. ***Carousel Swan* (§3):** speed on the ground and in the air, and how it sinks.
-14. ***Green Thumb* (§3):** how long you hang still, how far it grows, how long it stays.
-15. ***Good Leap* (§3):** how far up.
-
-**From round 5 (11 lines), being filled on `docs/last-gaps`:**
-
-1. **Mobility Tree (§5):** recipe or price for the *Padded Cart* and for buffer, station, sprung and switch rails; price of the *Grease Book*.
-2. **Party & Lantern Night (§8):** prices or recipes for what Jolly sells, first of all the hand bell.
-3. **Wiring Tools (§9):** what a machine's thread is made of, what it costs, and whether the four channels are four things.
-4. **Snowed Under (§8):** how often it comes, its warning, and what calls it.
-5. **The Inspection (§8):** the building tools it gives (name, reach, odds), and the odds of the *Spirit Level*.
-6. **Seasonal Events (§8):** what a paper mask and the wrapping paper are made of.
-7. **Kites (§10):** odds or prices for the eight that Turf does not sell; *Moon Slice* in Perhaps's list.
-8. **Paint & Coatings (§9):** recipe or price for *Swapped* and for the *Finding lamp*.
-9. **Critters (§10):** recipe or price for the cage.
-10. **Character Customization (§1):** where the 4 found lamp metals and the 4 gem-cut glasses come from.
-11. **Secret seeds (§1):** how high you jump and how slowly you fall in #4, and in the Hanging Rain.
-
-### Level Designer (3 lines)
-
-1. **Medium and Large Worlds (§1):** their tables of places. **Waits for the measurement in Unity.**
-2. **Secret seeds (§1):** a place for the second Library in #12.
-3. **Liquids (§4), new in round 6:** how many veins of Ember ore, and which step of the World maker sets them.
-
-### Lead Programmer (5 lines)
+### Lead Programmer (6 lines)
 
 1. **Finding a game (§1):** [screens-two.md](screens-two.md) §6, questions 3 to 6, and the plain address in `StartScreen.cs:33`.
 2. **Watching a friend (§1):** questions 1 and 2.
 3. **A server of its own (§1):** questions 7 to 12.
-4. **Packs (§10):** whether, when, and how the folder is built.
+4. **Packs (§10):** whether, when, how the folder is built, and how sizes are checked.
 5. **Rule packs (§10):** whether, when, the form of the table, and how it is sent.
+6. **Medium and Large Worlds (§1):** the measurement, once Unity runs.
 
 ### Artist (2 lines)
 
@@ -354,7 +341,7 @@ A line with two owners stands under both.
 
 ### Writer
 
-Nothing is open.
+No line. Fault 28: two names used twice, eight not checked.
 
 ### User (`user` — 5 items matching [filling-gaps.md](filling-gaps.md) §12 verbatim)
 
@@ -368,7 +355,7 @@ Nothing is open.
 
 ## What could not be judged by reading
 
-**Added in rounds 5 and 6:** whether any of the new numbers is right (`tools/balance.py` checks that they fit each other, nobody has played one); whether a hundred weapons feel different; and whether a World can be made from each seed. From round 4:
+**Added in rounds 5 to 7:** whether any of the new numbers is right (`tools/balance.py` checks that they fit each other, nobody has played one); whether a hundred weapons feel different; and whether a World can be made from each seed. From round 4:
 
 1. **Runtime memory & CPU on 8 GB:** Whether Small (`2000×600`), Medium (`3500×900`), or Large (`5000×1200`) Worlds, 4 players in 4 Biomes with up to 24 Helpers (`gear-and-growing.md` §5), 4,000 wired parts, world-wide creeping (`living-world.md` §3), *All Hands* (3 bosses at once), or *The Old Lamp Room* beside a client fit in 8 GB RAM and 50 Hz physics.
 2. **Playtest fairness & feel of paper numbers:** All 24 Very Hard joined-attack pairs and 24 Hardest borrowed attacks (`filling-gaps.md` §8: 0–1 s offsets untried), *Hold Still* 150 ms stop-lag online, *Give Way* / *Long Patience* players standing on moving Host-owned ground, *Sliding slopes* at 22 Blocks/s, *Biome Block thresholds* (`90–240`), and *Fishing* timings.
