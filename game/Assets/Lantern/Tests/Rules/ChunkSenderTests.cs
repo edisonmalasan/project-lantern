@@ -150,6 +150,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AGuestWhoIsCarriedOffWhileAChunkWaitsGetsNoBytesOfThatOne()
+        {
+            Fill(new Chunk(8, 1));
+            SendTwoFullOnesAndReachAThird(out Body guest);
+            Assert.IsNull(sender.Next(guest, now, out _));
+            // Changed as often as each other, so only their places tell the two apart.
+            Assert.AreEqual(world.VersionOf(new Chunk(4, 3)), world.VersionOf(new Chunk(8, 1)));
+
+            byte[] packed = sender.Next(At(270, 40), now += 1, out Chunk chunk);
+
+            Assert.AreEqual(new Chunk(8, 1), chunk);
+            Assert.AreEqual(chunk, ChunkOf(packed));
+        }
+
+        [Test]
         public void AChunkIsPackedAsItIsSentNotAsItStartsToWait()
         {
             SendTwoFullOnesAndReachAThird(out Body guest);
