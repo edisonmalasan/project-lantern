@@ -558,6 +558,8 @@ The number that `TheSameSeedGivesTheSameWorldForEver` expects changes, because w
 
 ## 11. The larger World of step 2: 800 × 240
 
+**Changed by [#72](ticket-meadow.md) (the middle) and [the lands recipe](ticket-lands-maker.md) (the sides, Peg's slot, Cellars, entrances): where they differ from this section, they win.**
+
 Added 2026-12-24 by the Level Designer for [step 2](step-2.md) (Q1). **Nothing is built, made or played;** every number is a choice on paper. **Everything in sections 0 to 3 and 10 holds, with the numbers below in place of theirs.** It is a second recipe for the same maker, not a second maker. The first recipe stays, for the tests and for the Worlds that have it.
 
 **Who gets it:** every new World from step 2. A World of step 1 opens as before, gets the Dim, and has none of these places (the Producer).
