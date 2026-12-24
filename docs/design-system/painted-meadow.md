@@ -1,6 +1,6 @@
 # What the Long Meadow needs as paintings
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** The trial starts when check 5 of [the Hill Ram](test-hill-ram.md) has passed. The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** The first of them, the master, has its PASS. The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
 
 **The rule behind the list:** code decides the shape, painting gives the surface. We never ask for a finished piece of ground or a finished view, only for things that a script lays out. Then nothing has to fit without a seam but the two fillings.
 
@@ -66,11 +66,25 @@ At least 1536 x 1024. Asked for on the first day; the other two wait until it ha
 
 **It passes when** the edge of the ground is found at once, also without colour; the drawn Wick, Reed, Glim and Tallow laid into it at true size are all seen at once; no larger patch is within 8 of a danger's colour (OKLab x 100); and the ram in it could be the ram we have.
 
+#### PASS: the first try
+
+![The master of the Long Meadow with the four players laid in](pictures/meadow-master-players.png)
+
+[The painting itself](meadow-master.png), [its words](meadow-words.txt). The players are ours, laid in at true size (88 pixels for a Block).
+
+- **The edge of the ground** is found at once, also without colour: its light line is the lightest thing near the ground.
+- **All four players** are seen at once, also Tallow before the pale hills and Glim before the sky.
+- **Danger colours:** no pixel within 8; nearest 8.3, Snare.
+- **The ram** is the ram we have. It is 14.5% of the width and not 12.5%: does not matter, its own size sets the scale.
+
+**What the next two do differently:** the strokes in the earth all run one way, which would show in a filling that repeats; the grass hangs down as evenly as a fringe on a lamp shade; the flowers stand in a row, but code sets those.
+
 ### 2. Earth
 
 Square, at least 1024 x 1024, larger if the tool can. It stands for 16 x 16 Blocks.
 
 > The inside of the ground from the attached meadow, nothing else: warm brown earth that fills the whole square from edge to edge, seen straight from the side. Soft large shapes, lumps and thin layers of slightly lighter and darker brown, painted with a broad brush. About #7a5a3e in the middle.
+> The brush strokes run in all directions, short and mixed, never all one way.
 > Equally bright everywhere: no light side, no dark corners, no gradient, no horizon. Quiet: nothing in it that one would find again, no stones, roots, holes, plants or bones. No outlines, no cracks, no grid.
 
 **It passes when** a script can close it at all four sides and three repeats side by side show neither seam nor pattern at true size. If only the seam fails, the script is at fault and not the painting.
@@ -81,6 +95,7 @@ At least 1536 x 1024, flat magenta `#ff00ff`. 320 pixels are one Block.
 
 > Twelve separate tufts of short meadow grass from the attached picture, in three rows of four, on a flat pure magenta background, at least 40 pixels apart. Each is a piece of turf seen exactly from the side: a thin mat of grass, blades standing up from it by at most 90 pixels, and grass hanging down from it by at most 150 pixels in uneven strands.
 > First row: four for level ground, about 160, 260, 360 and 460 pixels wide. Second row: four that lie on a slope rising to the right at 45 degrees. Third row: two that end at the left, where the grass falls over a corner, and two that end at the right.
+> No two alike, and none even like a fringe: strands in bunches, some long, some hardly there, a gap now and then.
 > Both ends of each tuft run out thin and ragged, so that tufts can overlap. Fresh green about #6fae43, with a lighter edge along the top of the mat. Thin uneven dark green outline, no black. No earth, no flowers, no ground, no shadow, no writing.
 
 **It passes when** all twelve are whole and apart; none stands higher than 0.3 of a Block; and a row of twenty, laid by a script, shows no beginning and no end of a tuft.
