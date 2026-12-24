@@ -81,7 +81,7 @@ new = 'false'
 [[break]]
 name = "a fourth little one"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = ' || !IsUpTo(attack.Details[4], Uncle.LittleOnes - 1)'
+old = '!IsUpTo(said[4], Uncle.LittleOnes - 1) || '
 new = ''
 
 [[break]]

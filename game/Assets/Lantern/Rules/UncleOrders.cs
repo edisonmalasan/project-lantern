@@ -68,19 +68,19 @@ namespace Lantern.Rules
         {
             IReadOnlyList<float> said = attack.Details;
             if (said.Count < BeforeTargets || !IsUpTo(said[1], (int)UncleShape.Three) || !IsUpTo(said[3], Uncle.Hill.Length - 1)
-                || !IsUpTo(said[5], ushort.MaxValue) || !IsUpTo(said[6], ushort.MaxValue))
+                || !IsUpTo(said[4], Uncle.LittleOnes - 1) || !IsUpTo(said[5], ushort.MaxValue) || !IsUpTo(said[6], ushort.MaxValue))
                 return null;
             var shape = (UncleShape)said[1];
             return UncleForm.IsRooted(shape) == said[6] >= UncleHole.Least ? new UncleForm(shape, said[2] != 0, (int)said[3], ((int)said[5], (int)said[6])) : (UncleForm?)null;
         }
 
-        /// <summary>Which of the three little ones it is. Only for an order of his.</summary>
+        /// <summary>Which of the three little ones it is. Only for an order that has a Form.</summary>
         public static int Body(BossAttack attack) => (int)attack.Details[4];
 
         /// <summary>Null if it is no order of his, or none with a shape. things: what lies on the green.</summary>
         public static BossStrike Strike(BossAttack attack, World world, UncleGreen green, IReadOnlyList<UncleProp> things = null)
         {
-            if (!(Form(attack) is UncleForm form) || !IsUpTo(attack.Details[4], Uncle.LittleOnes - 1))
+            if (!(Form(attack) is UncleForm form))
                 return null;
             bool right = attack.Details[0] != 0;
             (int wide, int high) = form.Box;
