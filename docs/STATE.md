@@ -37,7 +37,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### Waiting for the user's choice: a new head for the players
 
-**No lantern or lamp as a head,** said the user on 2026-12-24. Four directions are drawn: [new heads](concepts/heads/README.md). When one is chosen, the Art Director and the Artist make it, and design.md, the design system and the words follow. The rules do not change.
+**No lantern or lamp as a head,** said the user on 2026-12-24. The newest wish: the mood of *Witch Hat Atelier*, and hands that are easy to see. A first sketch of that and four earlier directions are drawn: [new heads](concepts/heads/README.md). When the user says yes to one, the Art Director and the Artist make it, and design.md, the design system and the words follow. The rules do not change.
 
 ### Next, in this order
 
