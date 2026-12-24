@@ -655,7 +655,7 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 |---|---|---|
 | 1 | **Fixed place** | The player's Spot is inside one. If two overlap, the smaller one |
 | 2 | **Height** | The Low Fires below their line. 48 rows or more above the lowest dry ground: open sky, and from the row where the islands begin the High Islands, then the Black Above |
-| 3 | **Evil:** Bad Orchard, Throat, Hurry | 150 Blocks with its mark, whatever Blocks they are. On snow or sand it is both lands at once |
+| 3 | **Evil:** Bad Orchard, Throat, Hurry | 150 Blocks with [its mark](#which-mobs-come-there), whatever Blocks they are, but no Platforms. On snow or sand it is both lands at once |
 | 4 | **Small land** or Lampcaps | Reaches its number |
 | 5 | **Whitewood, Singing Dunes, Big Green, Two Shores** | Reaches its number |
 | 6 | **Long Meadow** | At or above the lowest dry ground: always. Below it: 200 meadow soil |
@@ -717,6 +717,61 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 | In the Sunk City, 500 snow placed | Sunk City |
 | On a tree 30 above the snow | Whitewood |
 
+### Which Mobs come there
+
+For [#66](https://github.com/edisonmalasan/project-lantern/issues/66), 2026-12-24, by the Game Designer. First guesses, not played. How many, how often and how far off is in [where and when a new Mob comes](mob-numbers.md#where-and-when-a-new-mob-comes).
+
+**One try, in this order:**
+
+1. Take a Spot. Its land is counted round **it.** The list is *below* if the Spot is under the lowest dry ground, at any hour. At or above it: *day* in the Bright, *night* in the Dim.
+2. Rare or not: **1 in 100** a rare one, if that land has one for this list. It goes by the Luck of the player the Mob comes for. Never two rare ones near the same player.
+3. Otherwise draw from the list by its shares.
+4. If the Mob drawn cannot come there (no loose ground, no pipe mouth, not dark enough yet, no room), the try fails. The next one, 1 s later, begins at 1 again.
+
+A share is a weight. Only its size against the others in the list counts, so a list need not make 100. **A land without a list has no Mobs.**
+
+| Land | List | Mobs and their shares |
+|---|---|---|
+| Sunk City | day | Trundler 60, Wick Snipper 25, Downpipe 15 |
+| Sunk City | night | Trundler 30, Wick Snipper 20, Downpipe 10, Moth Lamp 25, Button Thief 15 |
+| Sunk City | below | Trundler 25, Wick Snipper 20, Downpipe 10, Silt Diver 20, Moth Lamp 15, Button Thief 10 |
+| Long Meadow | day | Gulp 65, Butting Ram 35 |
+| Long Meadow | night | Gulp 30, Scarecrow 35, Lantern Owlet 35 |
+| Long Meadow | below | Tunnel Mole 60, Gulp 40 |
+| Long Meadow | rare | Lucky Gulp: day, night, below |
+
+The Sunk City has no rare one of its own yet. Its lists for day and night are for old Worlds and the Belfry. By day the Trundler comes most, because it is the only one of stage 1.
+
+**Weather** joins, it does not replace. While it lasts, its Mobs are added to the *day* and *night* lists of their land with their own share. Never below ground.
+
+| Land | Weather | Joins with its share |
+|---|---|---|
+| Long Meadow | rain | Puddle Frog 40 |
+| Sunk City | Soot fog | Moth Lamp 25 |
+
+So a Soot fog brings Moth Lamps by day too, and twice as many at night.
+
+**An evil on top of a land.** Its marks in the Blocks: **Hush is the Throat, Crumble is the Bad Orchard, Hurry is the Hurry.** A Platform counts for no evil, marked or not.
+
+| The land under it (lines 4 to 7) | Which list |
+|---|---|
+| Long Meadow, Caverns | Only the evil's |
+| Any other | Half and half: first an even choice between the two, then a draw from that one, with its own rare one and its own weather |
+
+If one of the two has nothing for this time, the other is taken alone. So until an evil has Mobs, those of the land come. In the Meadow and the Caverns the evil stands alone because they are the ordinary ground: otherwise every second Mob in the Throat would be a friendly ram.
+
+**No evil in a fixed place, in the open sky, on the High Islands, in the Black Above or in the Low Fires:** the first line that fits decides. So an old World never becomes an evil land. Marked Blocks there still spread and still act as their marks say.
+
+| Test | Answer |
+|---|---|
+| Old World, surface, the Bright | Trundler, Wick Snipper, Downpipe |
+| Old World, surface, 5 s into the Dim, Moth Lamp drawn | The try fails, the next is 1 s later |
+| Long Meadow, a Spot below ground at noon | The *below* list |
+| Whitewood with the Bad Orchard, both with lists | Half from each |
+| Long Meadow with the Bad Orchard, the Orchard with a list | Only the Orchard's |
+| Long Meadow with the Bad Orchard, the Orchard without one | The Meadow's |
+| 200 marked Blocks in the Sunk City | Sunk City, no evil |
+
 ## 8. What the others are asked
 
 - **The user:** is this the variety you meant? Is a land missing, or one too many?
@@ -728,6 +783,7 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 ## 9. What I doubt
 
 - **The amount.** About 170 Mobs are what "as Terraria" means. It is years of drawing by hand if nothing is shared. Bodies must be built from parts that several Mobs use, and the slimes, bats, fish and skeletons are families.
+- **Six kinds in one list** (the Sunk City, below) make each of them rare. The hunting times in the weapons sheet count on 4 of one kind a minute; at 8 s for each Mob the commonest here comes about twice a minute. So collecting may take twice as long as planned. To be seen in play.
 - **The Throat** may be too disgusting for some players. It comes only in Worlds whose evil it is, as in Terraria.
 - **The name Gulp** is not spotless: Spyro has a boss of that name (from memory), and Terraria may use it as the first name of a pet slime (not looked up).
 

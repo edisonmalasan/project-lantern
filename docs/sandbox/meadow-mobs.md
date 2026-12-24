@@ -13,7 +13,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 | Mob | Shared body | When | Health (hits) | Hit | Wide × high | Speed | Warning, s | Rest, s | Sees you | Its attack |
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Gulp** | Gulp | day and night | 30 (3) | 20 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
-| **Lucky Gulp** | Gulp | 1 in 100 Gulps | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
+| **Lucky Gulp** | Gulp | rare | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
 | **Butting Ram** | Four legs, heavy | day | 40 (4) | 20 | 1.6 × 1.3 | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
 | **Scarecrow** | Walking undead | night | 30 (3) | 20 | 1 × 1.8 | 5, only unlit | 0.8 | 1.5 | 12 | Swings its pole 2 far |
 | **Lantern Owlet** | Bird | night | 20 (2) | 20 | 1 × 0.9 | 6 | 0.7 | 1.5 | 14 | Swoops along a curve at 14 |
@@ -21,7 +21,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
 **All of them but the Scarecrow go through a tunnel 2 high without trouble; the Scarecrow just fits.**
 
-**Who comes, out of 100:** by day Gulp 65, Butting Ram 35. At night Gulp 30, Scarecrow 35, Lantern Owlet 35. In the soil and the burrows below: Tunnel Mole 60, Gulp 40.
+**Who comes, and how often:** the lists are in [the lands](lands.md#which-mobs-come-there). The Lucky Gulp is the rare one of the Meadow.
 
 ## Gulp
 
