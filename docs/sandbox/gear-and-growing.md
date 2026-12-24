@@ -64,7 +64,7 @@ So each point of Luck makes a chance one hundredth larger **than it was**: +50 t
 
 | Source | Luck | How long | Step |
 |---|---|---|---|
-| **The right lamp:** a lit lamp of this Biome's own kind within 12 Blocks | +5 | while near | 5 |
+| **The right lamp:** a lit lamp of this Biome's own kind within 12 Blocks ([which one](#the-right-lamp-for-each-biome)) | +5 | while near | 5 |
 | **Doorstep Sitter:** a small stone figure with a pipe, found under 1 felled tree in 60. Put it down facing you as you come home | +5, only one counts | within 40 Blocks | 5 |
 | **A beetle on your sleeve:** stand still near a wind-up beetle for 3 seconds, and it climbs on | +10 | 8 minutes | 5 |
 | **A celebration** in your Base, for all who were there | +10 | until the next Dim | 5 |
@@ -87,6 +87,31 @@ All together would be 95, so nobody needs all. Time runs only while you play, an
 **We say it openly.** On the Gear page beside Armour: *Luck +17*. Choose it, and it lists where each part comes from and how long it lasts. The notebook gives both odds: *"1 in 25. With your Luck today, 1 in 21."* (`100 × b ÷ (a × (100 + Luck))`, rounded.) A player who does not want to think about it switches the line off for themselves.
 
 **This changes** the weapons sheet, section 10, "No hidden luck": there is Luck now, and it is not hidden.
+
+### The right lamp for each Biome
+
+By the Game Designer, 2026-12-24. **The rule: a lamp made of the place.** Which Biome you are in, the [Block window](living-world.md#1-biomes-by-counting-blocks) says.
+
+| Biome | Its lamp | Step |
+|---|---|---|
+| Lamp Streets, plain Roofline | Lamp post | 1 |
+| Sunk Streets, plain Under-streets | Pearl lamp | 1 |
+| Open sky of the High Spray | Paper lantern | 1 |
+| Lampcap ground | Spore lamp | 5 |
+| Wheelhouse, plain Deep Halls | **Pipe lamp** (1 lamp, 1 lead pipe, 2 oil) | 5 |
+| Cisterns | **Tank lamp** (1 lamp, 2 riveted plates) | 5 |
+| Wave's Foot | Shell and sea glass lamp | 6 |
+| Salt Flats, Salt Galleries | Salt lamp | 6 |
+| Frost Yard · Locked Library | The lamp of Ice furniture · of Library furniture | 6 |
+| Hush, Crumble | **Trouble lamp** (1 lamp, 4 Hush glass or 4 green bronze) | 6 |
+| Hurry | Quick lamp | 7 |
+| Wild Glasshouse · Windy Roofs | The lamp of Living wood furniture · of Roof furniture | 7 |
+| Foundry, plain Low Fires | **Slag lamp** (1 lamp, 2 white slag) | 8 |
+| Heartworks · Star Machine | The lamp of Cog furniture · of Planet furniture | 8 |
+
+- **On sick ground** the lamp of the sickness and the lamp of the Biome are both right.
+- Only one counts, however many burn. A lamp that is out, or that a machine has switched off, does not.
+- **For the Artist:** four new lamps. Of the six furniture themes named here, **the lamp is drawn first**, also if the rest of the theme never comes.
 
 ## 2. Tools
 

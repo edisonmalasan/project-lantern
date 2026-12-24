@@ -182,7 +182,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Building:** a Block you put down races backwards with the street, **straight into the carousel.** So you throw walls behind you. **Digging:** a hole makes it stumble, and it shows its organ.
 - **Thread:** from saddle to saddle. Tap a friend who has fallen off, and they land behind you, and one steers while the other hits.
 - **How it is woken:** put 5 tight springs (Humming Tops) into its ticket box and ride once around.
-- **A first win opens:** the **Carousel Swan**, the first animal that carries you through the air: it runs, takes off, and glides up to 40 Blocks. Not up, only far. And *Season Ticket*, an Accessory: you get on and off any ride without losing speed.
+- **A first win opens:** the **Carousel Swan**, the first animal that carries you through the air: it runs, takes off, and glides up to 40 Blocks. Not up, only far. In numbers: it runs 12 a second; press jump, and it hops 3 Blocks up and glides 14 a second, sinking 1 a second. So after 40 Blocks (2.9 s) it is back at the height where it began. Then it folds its wings, and you fall as ever. It can take off again after 1 s on the ground. And *Season Ticket*, an Accessory: you get on and off any ride without losing speed.
 - **Weapons:**
   - Steel, **Wild Horse:** a pole with a small horse on it. The longer you turn on the spot, the wider the horse gallops.
   - Shot, **Ring Toss:** throws brass rings that lie round a Mob. Every later ring slides down the same Mob and rings all the others.
@@ -291,7 +291,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
   - **Fast spreading ends.** Its pollen carried the Hush, the Crumble and the Hurry through the World. From now on they creep half as fast, for good.
   - The **ring key**, which had grown into its heart: the door of the Star Machine.
   - **The Locked Library's night shift:** the deep shelves open, with [four new Mobs](mob-numbers.md#step-7-high-wind-and-the-library-at-night) and the things of stage 7.
-  - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still.
+  - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still. In numbers: hang on a thread for 1 s, slower than 1 Block a second, and a step 3 wide grows under your feet. It holds you alone and stays 10 s, or until you have left it for 2 s. One at a time; the next needs 3 s. Not where no Block may be placed.
 - **Weapons:**
   - Steel, **Pruning Hour:** shears as long as you are. What you cut falls off and lies there as a weapon for once: a Mob's own claw, wheel, or umbrella.
   - Shot, **Seed Catalogue:** every shot plants a seed in what it hits. It grows for 5 seconds. Hit it again early for a little, or wait for a lot.
@@ -344,7 +344,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Building:** posts on the shore. Let the line run round one, and it brakes. Two or three in a row, and you have a plan. **Digging:** a channel leads it into shallow water, where it cannot dive.
 - **With friends:** all on one line, one behind the other. If the first lets go, the second has it.
 - **How it is woken:** fish at the Wave's Foot with a **Loose Minute**: a tiny bright thing that swims in the Cisterns' black water in the Dim, and is caught with the thread or a bucket. There are always more.
-- **A first win opens:** nothing on the way to the ending. But its things are as good as those of the last stage: *Good Leap*, an Accessory that lets you glide 60 Blocks after leaping out of water, and up a little; and a tall tale for every Resident.
+- **A first win opens:** nothing on the way to the ending. But its things are as good as those of the last stage: *Good Leap*, an Accessory that lets you glide 60 Blocks after leaping out of water, and up a little (leave the water at 8 a second or more and hold jump: 5 Blocks up, then 16 a second, sinking 1 a second; after 60 Blocks, or when you let go, you fall as ever); and a tall tale for every Resident.
 - **Weapons:**
   - Steel, **Tail End:** a tail fin as a blade. Each blow pushes a wave ahead of it; three waves in a row stand up as one.
   - Shot, **Old Hooks:** shoots hooks on lines. When five are in, pull, and all come out together.
@@ -496,8 +496,21 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Its idea** | **Your lamps come back on one by one, in the order in which you put them down, and each throws its flame at you.** So you, and only you, know what comes next. If you put them up in a neat row, the attack is a neat row |
 | **Goal** | Stay standing until the hundredth has burned, about 90 seconds. Each does little harm. Nobody loses a lamp |
 | **End** | They all bow again |
-| **Reward** | **The Lamps' Favour,** for good: a choice in your bag, on or off. While on, every lamp you put down becomes the right lamp for its Biome by itself, and a little brighter. Also a bit of Luck in Biomes lit with their own lamps |
+| **Reward** | **The Lamps' Favour,** for good: a choice in your bag, on or off. While on, every lamp you put down becomes [the right lamp](gear-and-growing.md#the-right-lamp-for-each-biome) for its Biome by itself, and a little brighter: its light reaches a quarter further. So also a bit of Luck in Biomes lit with their own lamps: the +5 of the right lamp, not more |
 | **Alone** | Always alone. Friends may watch and shout |
+
+**In numbers** (Game Designer, 2026-12-24, first guesses):
+
+| | |
+|---|---|
+| **A lamp's warning** | It lights up, swells and leans towards you: 0.8 s |
+| **Its flame** | Flies straight at where you were at the end of the warning, 9 Blocks a second, half a Block wide. Gone after 30 Blocks or at the first Block or wall |
+| **Harm** | A twentieth of your full health, whatever you wear. No effect, no push |
+| **Time between two lamps** | 1.2 s for the first 20, 0.9 s for the next 60, 0.6 s for the last 20: 90 s together |
+| **So** | Whoever stands still falls after 20 flames. Healing is allowed |
+| **Friends** | Nothing touches them, and they cannot stop a flame |
+| **If you fall, or go more than 60 Blocks away** | It ends, and all lamps burn as before. Ask again with a hundredth lamp in the next Dim |
+| **Which 100** | Of more than 100 lamps the 100 put down last. Those of friends and of the World count too: for lamps nobody put down, the nearest first |
 
 ### Opening Night
 
