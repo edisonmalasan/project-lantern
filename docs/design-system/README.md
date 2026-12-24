@@ -14,22 +14,26 @@ Lantern Spirits are small people in dark metal masks with a living flame burning
 
 ## Our own, not a copy
 
-The aim is the feel of *Hollow Knight: Silksong*: quick, exact, hand-drawn, dark and a little sad. Its things stay out of our game: no insects, pale horned masks, needles, silk, red cloaks or lace. If a drawing would make someone name that game, or any other, before ours, change it. So the blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points.
+From *Hollow Knight: Silksong* we take only the quality: quick, exact, drawn by hand, every movement finished. The moods are our own and differ from land to land. **What stays out:** people that are insects, pale or horned masks, needles, silk, red cloaks, lace, white eyes in a dark floating shape. Ordinary wasps, ants, beetles and moths may live in our lands, as animals and never as knights. From *Terraria* we take the amount of variety, never a creature, name or picture.
+
+If a drawing would make someone name another game or a cartoon before ours, change it. So the blade is a broad bronze clock hand, never thin, silver or with an eye, and coats have clean cut hems, never torn points.
 
 ## The players: mask, flame and hands
 
 Approved by the user on 2026-12-24 ([the drawings](../concepts/heads/README.md)): the dark mask made of clock parts, the living flame behind it, four of each, and simple glowing hands without fingers. What follows is how we draw them. The rest of the figure stays: coats, weapons, the four colours, the poses, the hit box.
 
-| | Mask | Flame | Highest point at rest and full health, above the feet |
-|---|---|---|---|
-| **Wick** | Round brow with hour marks | Wild, swept back, one tongue higher than the others | 1.5 |
-| **Reed** | Long and narrow, a point above and below | One tall spire, a smaller one beside it | 1.9 |
-| **Tallow** | A notched wheel, wider than high | A mane all round, short and broad | 1.15 |
-| **Glim** | Half a mask that sweeps back | One long comet tail to the back, two short tongues under it | 1.3, and 0.9 back from the middle |
+| | Mask | Flame | Highest point at rest and full health, above the feet | Of that, flame above the mask |
+|---|---|---|---|---|
+| **Wick** | Round brow with hour marks | Wild, swept back, one tongue higher than the others | 1.5 | 0.52 |
+| **Reed** | Long and narrow, a point above and below | One tall spire, a smaller one beside it | 1.9 | 0.65 |
+| **Tallow** | A notched wheel, wider than high | A mane all round, short and broad | 1.15 | 0.3 |
+| **Glim** | Half a mask that sweeps back | One long comet tail to the back, two short tongues; the lowest shows between mask and coat | 1.3, and 0.8 back from the middle | 0.31 |
+
+**Every mask must go with every flame.** When making a character both are chosen freely. So all flames grow from the same three points behind the mask (the middle of the brow and the two temples), and the height of body and coat belongs to the mask. The four above are the ones we show. Heights are in Blocks, measured in sheet 1 (standing, full health, without sparks: they do not count and may be cut off by a roof).
 
 **The mask**
 - Dark metal, lightness 0.48 at most in OKLab, like the coats. Never pale. One bright edge in the player's colour, 1.5 pixels at game size.
-- Never horned: seen as a black shape without its flame, nothing stands up in a pair, and no point is longer than a quarter of the mask. Reed's has one point in the middle. Glim's tail runs back and down, not up.
+- Never horned: seen as a black shape without its flame, nothing stands up in a pair, and no point is longer than a quarter of the mask. Reed's has one point in the middle, Glim's one short tip that points straight back. The fire keeps to it too: no two points left and right of the middle, also at the last flame.
 - At game size only the outline, the edge and the eyes are left. So the four differ in outline, and at most three marks lie inside, none of them near the eyes.
 - **The eyes** are the brightest thing in the mask: nearly white, at least 5 pixels high and 3 wide at game size, with dark metal of at least 2 pixels all round. They sit at the same place in the mask in every pose and are never stretched with the flame.
 
@@ -43,10 +47,11 @@ Approved by the user on 2026-12-24 ([the drawings](../concepts/heads/README.md))
 **The hands**
 - One small pointed shape, in the player's colour, with an `ink` outline, on a slim dark arm that turns to fire. Three shapes are enough: open, holding, and pinching the thread. No fingers and no glove.
 - The hand is drawn over the coat and over the weapon's grip, so it is always seen. The thread has its dark edge everywhere, also as the small loose end in a hand: without it, it vanishes in front of snow.
+- **Your own thread begins at the hand** (`Hand`). A friend's thread takes hold of you at the chest, as today (`Heart`). A Ghost's begins at its ember.
 
 **What the flame may cover**
 - **Nothing that matters.** It is drawn behind Blocks, Mobs, bosses, warnings, attacks, hooks, signs, and behind the masks, hands and weapons of all players. In front of it are only the back walls and what is behind them. It never counts as something that can be hit.
-- **Low roofs:** the flame ducks. It shortens to the free height above the mask, down to 45% of its length, and leans back. What is still too long disappears behind the rock. A doorway of 2 Blocks fits everybody at full height.
+- **Low roofs:** the flame ducks. It shortens to the free height above the mask, down to 45% of its length, and leans back. It ducks fast and comes up slowly. Only solid Blocks are a roof, a Platform is not. What is still too long disappears behind the rock. A doorway of 2 Blocks fits everybody at full height.
 - **A gap 1 Block high** is lower than some of the figures, as it was with the lamp heads. There the figure bends forward with its face in front and the flame trails flat behind it, so that mask and eyes are always seen. This is a pose of its own.
 - **The top of the screen** may cut off flame and sparks. It is no reason to move the camera.
 - The white arrow of your own figure stands still, just above the full height of your flame. It does not ride up and down with it. Under a low roof it is drawn over the rock.
@@ -64,9 +69,9 @@ Approved by the user on 2026-12-24 ([the drawings](../concepts/heads/README.md))
 - Flame colour and flame outline are never changed by anything that is worn.
 
 **What moves by itself in the game, for a weak PC**
-- At most **four tongues** for each player, each a dark outline picture and a coloured one: 8 pictures. They turn and stretch at the root and follow late, as the lamp and the ring do today. All outlines lie behind all coloured ones, so the tongues become one fire.
+- At most **four tongues** for each player, each a dark outline picture and a coloured one: 8 pictures, cut close, with little empty space round them. **It must still look right with three:** the fourth is the first tongue to go if a weak PC needs it, after the sparks and the glow. They turn and stretch at the root and follow late, as the lamp and the ring do today. All outlines lie behind all coloured ones, so the tongues become one fire.
 - At most **four sparks** alive for each player, and none below two fifths of health. Mask 1, brow plate 1, eyes 1 of five, hands 2, each 1 of three.
-- One picture sheet and one material for each player, no separate light for each tongue, and nothing is redrawn while playing. The Lead Programmer may set lower numbers.
+- One picture sheet and one material for each player, no separate light for each tongue, and nothing is redrawn while playing. The Lead Programmer agreed to these numbers on 2026-12-24; nothing is measured yet.
 
 ## Colours and what they mean
 

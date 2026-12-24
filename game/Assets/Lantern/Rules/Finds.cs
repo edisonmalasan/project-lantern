@@ -170,6 +170,7 @@ namespace Lantern.Rules
 
         /// <summary>What each character takes from one of these, once (WorldFinds.TakeOnce). No Luck, no roll.</summary>
         public static readonly Stack ScrapHeap = new Stack(ItemKind.Scrap, 4), OldBed = new Stack(ItemKind.BedSpring, 1),
+            FlatStone = new Stack(ItemKind.FlatStone, 1),
             StreetLamp = new Stack(ItemKind.StreetLamp, 1);
 
         /// <summary>Full health, what one spare flame adds, and how many a character can use (CharacterFinds).</summary>

@@ -133,14 +133,6 @@ old = 'if ((long)most - least >= int.MaxValue)'
 new = 'if (most == -7)'
 
 [[break]]
-name = "air gives nothing"
-file = "game/Assets/Lantern/Rules/Item.cs"
-old = '''if (kind != BlockKind.None)
-'''
-new = '''if (true)
-'''
-
-[[break]]
 name = "stage tells things apart"
 file = "game/Assets/Lantern/Rules/Thing.cs"
 old = ' && Stage == other.Stage'

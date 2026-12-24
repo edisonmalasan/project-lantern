@@ -258,7 +258,7 @@ new = 'saved -= waiting.Length;'
 [[break]]
 name = "files say version 3"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 4;'
+old = 'Version = 5;'
 new = 'Version = 3;'
 
 [[break]]
@@ -566,13 +566,6 @@ old = 'version == 0 || version > Version'
 new = 'version > Version'
 
 # Platforms
-
-[[break]]
-name = "a platform gives Timber"
-file = "game/Assets/Lantern/Rules/Item.cs"
-old = '''
-                        && (item.Shape == BlockShape.Platform) == (block.Shape == BlockShape.Platform))'''
-new = ')'
 
 [[break]]
 name = "nobody hears that it was a platform"

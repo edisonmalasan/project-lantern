@@ -10,6 +10,7 @@
 //   node docs/sandbox/look/step-1/show.mjs small     group (g), where they are used and without colour
 //   node docs/sandbox/look/step-1/show.mjs timber    natural timber, beside silt, stone and what is built from it
 //   node docs/sandbox/look/step-1/show.mjs view-day  the view behind the World on one whole screen; view-dim: the same in the Dim; view-clock: high up; view-cave: through a hole
+//   node docs/sandbox/look/step-1/show.mjs walls     the four back walls that players build: by day, in the dark and without colour
 //   node docs/sandbox/look/step-1/show.mjs again     what was returned and is shown again
 //   node docs/sandbox/look/step-1/show.mjs sight     what must be found quickly, for colour-blind eyes
 //   node docs/sandbox/look/step-1/show.mjs edges     tops, slopes, steps and holes of each kind
@@ -85,6 +86,20 @@ const sheets = {
     s.piece('stands', 'lamp', 4.5, 12, { brown: true }); s.piece('stands', 'lamp-light', 4.5, 12, { own: true }); s.soft(4.5, 11.3, 1.2, light('#ffe6b8'), 0.12); s.soft(12.6, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.6, 12, 1); mobs()(s, 'wick-snipper', 'usual', 16, 12); for (const [x, y] of [[7, 8], [17.6, 8]]) for (let k = 0; k < 4; k++) s.piece('ground', 'platform-' + ['left', 'middle', 'middle', 'right'][k], x + k, y, { brown: true }); mobs()(s, 'wick-snipper', 'usual', 19.4, 7); s.soft(8.7, 6, 1, light(token.reed), 0.06); s.figure('reed', 8.7, 7, 1); whole(s); finish('view-cave', []);
   },
   'view-day'() { street('view-day', false); }, 'view-dim'() { street('view-dim', true); },
+  walls() {
+    const city = behind([200, 85]), DAY = 440, DARK = 400, STRIP = 120, inside = '~;;;;;,,,,,:::::"""""""~', KIND = ['stone', 'timber', 'brick', 'glass'];
+    const house = (rows, floor, more) => {
+      const s = new Scene(rows, more), put = (k, x, y, n, top) => { s.piece('ground', `built-${k}-${n}`, x, y + 1, { brown: k === 'timber' }); if (top) s.piece('ground', 'cap-' + k, x, y + 1); };
+      KIND.forEach((k, n) => { const x = 1 + n * 5; for (let y = 1; y < floor; y++) put(k, x, y, 1 + (y + n) % 3); }); for (let y = 1; y < floor; y++) put('stone', 22, y, 1 + y % 3);
+      for (let x = 1; x < 23; x++) put(KIND[Math.min(3, Math.floor((x - 1) / 5))], x, 0, 1 + x % 3, true); return s;
+    };
+    const day = house([inside, inside, inside, inside, inside, '#'.repeat(24)], 5, { city: true, view: (x, y, c) => city(x - 5, y + 7, c) }), dark = house(['..', '.;', '".', '.:'].map(([a, b]) => a + inside.slice(1, -1) + b).concat('#'.repeat(24)), 4, { view: deep([180, 48]), lamps: [lamp(12.5, 2.6)] });
+    for (const [s, floor, x] of [[day, 5, 8.3], [dark, 4, 12.5]]) { s.piece('stands', 'lamp', x, floor, { brown: true }); s.piece('stands', 'lamp-light', x, floor, { own: true }); s.soft(x, floor - 0.7, 1.2, light('#ffe6b8'), 0.12); }
+    for (const [s, floor, who, x, way] of [[day, 5, 'reed', 4, 1], [day, 5, 'wick', 13.6, 1], [day, 5, 'reed', 19.5, -1], [dark, 4, 'reed', 4, 1], [dark, 4, 'wick', 14.4, -1], [dark, 4, 'reed', 19.5, -1]]) { s.soft(x, floor - 0.9, 1.3, light(token[who]), 0.07); s.figure(who, x, floor, way); }
+    onto(day, 0, 0); onto(dark, 0, DAY); const grey = (from, to) => { for (let y = 0; y < STRIP; y++) for (let x = 0; x < W; x++) { const i = ((from + y) * W + x) * 3, v = 0.2126 * page[i] + 0.7152 * page[i + 1] + 0.0722 * page[i + 2]; page.fill(v, ((to + y) * W + x) * 3, ((to + y) * W + x) * 3 + 3); } };
+    grey(280, DAY + DARK); grey(DAY + 200, DAY + DARK + STRIP);
+    finish('walls', [...['Stone', 'Timber (as it was)', 'Brick', 'Glass, before the city'].map((t, n) => [170 + n * 400, 92, t, 14, '#efe8d8']), [1372, 532, 'Glass, before the far cave', 14, '#efe8d8'], [90, 532, 'In the dark, one lamp', 14, '#efe8d8'], [1846, 497, 'one alone', 13, '#efe8d8'], [6, 577, 'one alone', 13, '#efe8d8'], [90, 846, 'By day, without colour', 14, '#efe8d8'], [90, 966, 'In the dark, without colour', 14, '#efe8d8']]);
+  },
   ground() {
     const rows = ['########sssshhhhhhhhffff', '###...............hhhhff', '##........   .......hhff', '#........     ......hhff', '.........     .......hff', '.........    .........hf', '..,,,,,................f', '..,,,,,................f', '..,,,,,...ddd..........f', 'ssssssssdddddd###......f', 'sssss####dbbd####......f', 'ss######bbbb#####......f', '######bb#####hhhiihhhhhf'];
     const s = new Scene(rows, { inside: 4.5, lamps: [lamp(4.5, 7.4), spirit(11.4, 6.9)] }), put = (n, x, y, more) => s.piece('ground', n, x, y, more), mark = (n, x, y, more) => s.piece('marks', n, x, y, more);

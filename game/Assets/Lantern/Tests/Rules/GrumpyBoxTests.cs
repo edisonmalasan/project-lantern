@@ -119,6 +119,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Stand(20), "A lamp.");
             Assert.IsTrue(Stand(25, owner: Ben));
             Assert.IsFalse(Stand(25), "Another box.");
+            Assert.IsFalse(boxes.CanStand(world, new Spot(25, 1), Anna, null), "Another box, also where no room is told.");
 
             Assert.IsTrue(Stand(15));
         }

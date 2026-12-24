@@ -1,0 +1,761 @@
+# Falling: the last lamp, Ghost or lamp, where a Ghost may be and where it gets up (#47). How this works: tools/break_rules.py
+
+# LastLamps
+
+[[break]]
+name = "LastLamps: a Lampcap is a lamp"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = '''            ObjectKind.Lampcap => false,
+'''
+new = ''
+
+[[break]]
+name = "LastLamps: a bed does not count"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'ObjectKind.Bed => true'
+new = 'ObjectKind.Bed => false'
+
+[[break]]
+name = "LastLamps: everything counts"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'it.Type.Shines > 0 && world'
+new = 'world'
+
+[[break]]
+name = "LastLamps: a buried Street Lamp counts"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = ' && world[it.Spot].Kind == BlockKind.None'
+new = ''
+
+[[break]]
+name = "LastLamps: what does not count is remembered"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = '''            if (!Counts(world, it))
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "LastLamps: the same lamp is there twice"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = '''            lamps.Remove(it.Spot);
+'''
+new = ''
+
+[[break]]
+name = "LastLamps: the newest is last"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'lamps.Insert(0, it.Spot);'
+new = 'lamps.Add(it.Spot);'
+
+[[break]]
+name = "LastLamps: more than sixteen"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = '''            if (lamps.Count > Most)
+                lamps.RemoveAt(Most);
+'''
+new = ''
+
+[[break]]
+name = "LastLamps: the newest is forgotten"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'lamps.RemoveAt(Most);'
+new = 'lamps.RemoveAt(0);'
+
+[[break]]
+name = "LastLamps: fifteen are remembered"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'Most = 16'
+new = 'Most = 15'
+
+[[break]]
+name = "LastLamps: only one lamp has to be in the World"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'lamps.All(world.Contains)'
+new = 'lamps.Any(world.Contains)'
+
+[[break]]
+name = "LastLamps: only one character has to be in the World"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'touched.Values.All('
+new = 'touched.Values.Any('
+
+[[break]]
+name = "LastLamps: characters are written in any order"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'touched.Keys.OrderBy(id => id)'
+new = 'touched.Keys.OrderByDescending(id => id)'
+
+[[break]]
+name = "LastLamps: somebody without a lamp is read"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'count < 1 || count > Most'
+new = 'count > Most'
+
+[[break]]
+name = "LastLamps: seventeen are read"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'count < 1 || count > Most'
+new = 'count < 1'
+
+[[break]]
+name = "LastLamps: the same lamp twice is read"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = 'if (lamps.Contains(spot))'
+new = 'if (false)'
+
+[[break]]
+name = "LastLamps: any order is read"
+file = "game/Assets/Lantern/Rules/LastLamps.cs"
+old = '''                last = character;
+'''
+new = ''
+
+# SaveFile
+
+[[break]]
+name = "SaveFile: the last lamps are not in the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'WritePart(writer, world.Lamps.Pack());'
+new = 'WritePart(writer, new LastLamps().Pack());'
+
+[[break]]
+name = "SaveFile: the last lamps are not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'saved.Lamps.Unpack(ReadPart(reader));'
+new = 'ReadPart(reader);'
+
+[[break]]
+name = "SaveFile: a lamp outside the World is read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (!saved.Lamps.AreIn(world))'
+new = 'if (false)'
+
+[[break]]
+name = "SaveFile: a World of version 4 is read as a new one"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (version >= 5)'
+new = 'if (version >= 4)'
+
+# Footing
+
+[[break]]
+name = "Footing: four Blocks deep is not too deep"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'DeepestDrop = 3'
+new = 'DeepestDrop = 4'
+
+[[break]]
+name = "Footing: three Blocks deep is too deep"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'DeepestDrop = 3'
+new = 'DeepestDrop = 2'
+
+[[break]]
+name = "Footing: any size"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'if (!(width > 0 && width < 3 && height > 0 && height < 5))'
+new = 'if (false)'
+
+[[break]]
+name = "Footing: no width"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'width > 0 && '
+new = ''
+
+[[break]]
+name = "Footing: any width"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = ' && width < 3'
+new = ''
+
+[[break]]
+name = "Footing: no height"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = ' && height > 0'
+new = ''
+
+[[break]]
+name = "Footing: any height"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = ' && height < 5'
+new = ''
+
+[[break]]
+name = "Footing: only the feet need room"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'for (int y = feet.Y; y <= top; y++)'
+new = 'for (int y = feet.Y; y <= feet.Y; y++)'
+
+[[break]]
+name = "Footing: ground that has not arrived is room"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'IsUnknown(spot) || IsShut(spot)'
+new = 'IsShut(spot)'
+
+[[break]]
+name = "Footing: a shut door is room"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'IsUnknown(spot) || IsShut(spot)'
+new = 'IsUnknown(spot)'
+
+[[break]]
+name = "Footing: a Block is room"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = '|| world[spot].IsSolid && body.IsIn(spot, world[spot].Shape))'
+new = ')'
+
+[[break]]
+name = "Footing: nobody fits beside a Platform"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'world[spot].IsSolid && body.IsIn(spot, world[spot].Shape)'
+new = 'world[spot].CarriesFeet'
+
+[[break]]
+name = "Footing: a good place needs no room"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'Fits(feet) && HasGround(feet) && CanGoOn(feet)'
+new = 'HasGround(feet) && CanGoOn(feet)'
+
+[[break]]
+name = "Footing: a good place needs no ground"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'Fits(feet) && HasGround(feet) && CanGoOn(feet)'
+new = 'Fits(feet) && CanGoOn(feet)'
+
+[[break]]
+name = "Footing: a good place may be a grave"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'Fits(feet) && HasGround(feet) && CanGoOn(feet)'
+new = 'Fits(feet) && HasGround(feet)'
+
+[[break]]
+name = "Footing: ground that has not arrived carries"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'if (IsUnknown(below))'
+new = 'if (false)'
+
+[[break]]
+name = "Footing: nobody can dig"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'Fits(beside) || world[beside].IsSolid && world[beside].Kind != BlockKind.Frame'
+new = 'Fits(beside)'
+
+[[break]]
+name = "Footing: nobody can walk"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'Fits(beside) || world[beside]'
+new = 'world[beside]'
+
+[[break]]
+name = "Footing: Frame can be dug"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = ' && world[beside].Kind != BlockKind.Frame'
+new = ''
+
+[[break]]
+name = "Footing: the first ring is enough"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'ring <= furthest && (long)ring * ring < bestAway'
+new = 'ring <= furthest && best == null'
+
+[[break]]
+name = "Footing: not to the end of the World"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'int furthest = Math.Max(Math.Max(to.X, world.Width - 1 - to.X), Math.Max(to.Y, world.Height - 1 - to.Y));'
+new = 'int furthest = 100;'
+
+[[break]]
+name = "Footing: through a shut door"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = '=> !IsShut(spot) && !world'
+new = '=> !world'
+
+[[break]]
+name = "Footing: through a floor"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = '!IsShut(spot) && !world[spot].IsSolid'
+new = '!IsShut(spot)'
+
+[[break]]
+name = "Footing: an open door is shut"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = ' && !there.IsOpen'
+new = ''
+
+[[break]]
+name = "Footing: everything is a shut door"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'there.Kind == ObjectKind.Door && '
+new = ''
+
+[[break]]
+name = "Footing: the last in a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'away >= bestAway || !IsGood'
+new = '!IsGood'
+
+[[break]]
+name = "Footing: only the lower row of a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'new[] { to.Y - ring, to.Y + ring }'
+new = 'new[] { to.Y - ring }'
+
+[[break]]
+name = "Footing: only the upper row of a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'new[] { to.Y - ring, to.Y + ring }'
+new = 'new[] { to.Y + ring }'
+
+[[break]]
+name = "Footing: only the left column of a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'new[] { to.X - ring, to.X + ring }'
+new = 'new[] { to.X - ring }'
+
+[[break]]
+name = "Footing: only the right column of a ring"
+file = "game/Assets/Lantern/Rules/Footing.cs"
+old = 'new[] { to.X - ring, to.X + ring }'
+new = 'new[] { to.X + ring }'
+
+# Waking
+
+[[break]]
+name = "Waking: a lamp is where another object is"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'it.Spot == lamp && '
+new = ''
+
+[[break]]
+name = "Waking: a chair is a lamp"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'LastLamps.Counts(world, it) && '
+new = ''
+
+[[break]]
+name = "Waking: nobody wakes at their own lamp"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'foreach (Spot lamp in lamps)'
+new = 'foreach (Spot lamp in new Spot[0])'
+
+[[break]]
+name = "Waking: the oldest first"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'foreach (Spot lamp in lamps)'
+new = 'foreach (Spot lamp in lamps.Reverse())'
+
+[[break]]
+name = "Waking: nobody wakes at the first lamp"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = '''if (first != null && BesideIt(footing, first) is Spot there)
+                return footing.At(there);
+'''
+new = ''
+
+[[break]]
+name = "Waking: not in the nearest room"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'footing.At(footing.Nearest(from) ?? from)'
+new = 'footing.At(from)'
+
+[[break]]
+name = "Waking: a lamp of a player is the first"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'it.IsOfTheWorld && (it.Kind'
+new = '(it.Kind'
+
+[[break]]
+name = "Waking: any lamp is the first"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'start == null ? 0 : '
+new = 'start != null ? 0 : '
+
+[[break]]
+name = "Waking: of two as near, the one that was set first"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = '.ThenBy(it => it.Spot.X)'
+new = ''
+
+[[break]]
+name = "Waking: without a lamp they wake at the top"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'new Spot(world.Width / 2, world.Height - 1)'
+new = 'new Spot(0, 0)'
+
+[[break]]
+name = "Waking: only at its right"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'it.Spot.X + it.Type.Width, it.Spot.X - 1 }'
+new = 'it.Spot.X + it.Type.Width }'
+
+[[break]]
+name = "Waking: a bed is one wide"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'it.Spot.X + it.Type.Width, it'
+new = 'it.Spot.X + 1, it'
+
+[[break]]
+name = "Waking: never in front of it"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = '''            columns.AddRange(Enumerable.Range(it.Spot.X, it.Type.Width));
+'''
+new = ''
+
+[[break]]
+name = "Waking: only at its own height"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = 'down <= Footing.DeepestDrop'
+new = 'down <= 0'
+
+[[break]]
+name = "Waking: through a floor, down to another room"
+file = "game/Assets/Lantern/Rules/Waking.cs"
+old = '''                    if (!footing.IsOpen(feet))
+                        break;
+'''
+new = ''
+
+# GettingUp
+
+[[break]]
+name = "GettingUp: further than twelve"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'Within = 12f'
+new = 'Within = 13f'
+
+[[break]]
+name = "GettingUp: less far than twelve"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'Within = 12f'
+new = 'Within = 11f'
+
+[[break]]
+name = "GettingUp: a friend on half a Block hangs"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = '!world[own].IsSolid && !footing'
+new = '!footing'
+
+[[break]]
+name = "GettingUp: a friend never hangs"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'bool hangs = '
+new = 'bool hangs = false && '
+
+[[break]]
+name = "GettingUp: the last safe ground is not taken itself"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = '''            if (hangs && footing.IsGood(from))
+                return footing.At(from);
+'''
+new = ''
+
+[[break]]
+name = "GettingUp: the friend is stood in"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'if (hangs && footing.IsGood(from))'
+new = 'if (footing.IsGood(from))'
+
+[[break]]
+name = "GettingUp: through walls"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = ' || !footing.Fits(spot))'
+new = ')'
+
+[[break]]
+name = "GettingUp: over a drop"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = '!footing.IsGood(spot) || best'
+new = 'best'
+
+[[break]]
+name = "GettingUp: the last place found"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = ' || best != null && away >= bestAway'
+new = ''
+
+[[break]]
+name = "GettingUp: the first place found"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'best != null && away >= bestAway'
+new = 'best != null'
+
+[[break]]
+name = "GettingUp: as high as the middle of the friend"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'friend.Y - friend.Height / 2f + height / 2f'
+new = 'friend.Y'
+
+[[break]]
+name = "GettingUp: all ground has arrived"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'width, height, isUnknown);'
+new = 'width, height);'
+
+# Falling
+
+[[break]]
+name = "Falling: a friend further away makes a Ghost"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'FriendWithin = 60f'
+new = 'FriendWithin = 60.5f'
+
+[[break]]
+name = "Falling: a friend as far as that makes none"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'FriendWithin = 60f'
+new = 'FriendWithin = 59f'
+
+[[break]]
+name = "Falling: the fight does not count"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'friend.IsInTheSameFight || friend'
+new = 'friend'
+
+[[break]]
+name = "Falling: the distance does not count"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'friend.IsInTheSameFight || friend.Body.IsWithin(FriendWithin, fallen.X, fallen.Y)'
+new = 'friend.IsInTheSameFight'
+
+[[break]]
+name = "Falling: all have to be near"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'standing.Any('
+new = 'standing.All('
+
+[[break]]
+name = "Falling: a Ghost leaves a fight"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = '!isInAFight && '
+new = ''
+
+[[break]]
+name = "Falling: a Ghost always leaves"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = ' && !BecomesGhost(ghost, standing)'
+new = ''
+
+[[break]]
+name = "Falling: nobody waits for three seconds"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'since >= WakesAfter || '
+new = ''
+
+[[break]]
+name = "Falling: Jump skips nothing"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = ' || pressesJump && since >= MaySkipAfter'
+new = ''
+
+[[break]]
+name = "Falling: everybody skips"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'pressesJump && '
+new = ''
+
+[[break]]
+name = "Falling: Jump skips at once"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = ' && since >= MaySkipAfter'
+new = ''
+
+[[break]]
+name = "Falling: later than three"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'WakesAfter = 3,'
+new = 'WakesAfter = 3.1,'
+
+[[break]]
+name = "Falling: sooner than three"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'WakesAfter = 3,'
+new = 'WakesAfter = 2.9,'
+
+[[break]]
+name = "Falling: skipped later"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'MaySkipAfter = 1;'
+new = 'MaySkipAfter = 1.1;'
+
+[[break]]
+name = "Falling: skipped sooner"
+file = "game/Assets/Lantern/Rules/Falling.cs"
+old = 'MaySkipAfter = 1;'
+new = 'MaySkipAfter = 0.9;'
+
+# GhostFloat
+
+[[break]]
+name = "GhostFloat: further from the friend"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'StaysWithin = 20f'
+new = 'StaysWithin = 21f'
+
+[[break]]
+name = "GhostFloat: faster"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'DrawnAt = 30f'
+new = 'DrawnAt = 31f'
+
+[[break]]
+name = "GhostFloat: no place to go to is one"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '!IsPlace(toX, toY) || '
+new = ''
+
+[[break]]
+name = "GhostFloat: a friend at no place is at one"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = ' || friend is Body one && !IsPlace(one.X, one.Y)'
+new = ''
+
+[[break]]
+name = "GhostFloat: no time is a time"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '!float.IsFinite(seconds) || '
+new = ''
+
+[[break]]
+name = "GhostFloat: time goes back"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = ' || seconds < 0'
+new = ''
+
+[[break]]
+name = "GhostFloat: only across counts"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'float.IsFinite(x) && float.IsFinite(y)'
+new = 'float.IsFinite(x)'
+
+[[break]]
+name = "GhostFloat: only up counts"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'float.IsFinite(x) && float.IsFinite(y)'
+new = 'float.IsFinite(y)'
+
+[[break]]
+name = "GhostFloat: far away is no place"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'double across = (double)toX - fromX, up = (double)toY - fromY, away = Math.Sqrt(across * across + up * up)'
+new = 'float across = toX - fromX, up = toY - fromY, away = MathF.Sqrt(across * across + up * up)'
+
+[[break]]
+name = "GhostFloat: a floor is a wall"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'ghost.Height / 2f - LittleInFrame'
+new = 'ghost.Height / 2f'
+
+[[break]]
+name = "GhostFloat: it stays a little in a wall"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'float x = Beside(world, ghost.X, ghost.Width / 2f, ghost.Y, ghost.Height / 2f - LittleInFrame, across: true)'
+new = 'float x = ghost.X'
+
+[[break]]
+name = "GhostFloat: it stays a little in a floor"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'float y = Beside(world, ghost.Y, ghost.Height / 2f, x, ghost.Width / 2f, across: false)'
+new = 'float y = ghost.Y'
+
+[[break]]
+name = "GhostFloat: it is put out at the left of any wall"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'return at + 1 + half;'
+new = 'return at - half;'
+
+[[break]]
+name = "GhostFloat: it is put out at the right of any wall"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '''                    return at - half;
+            return from;'''
+new = '''                    return at + 1 + half;
+            return from;'''
+
+[[break]]
+name = "GhostFloat: from deep in Frame it is put beside it"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '''            if (IsFrameAt(world, middle, side, sideHalf, across))
+                return from;
+'''
+new = ''
+
+[[break]]
+name = "GhostFloat: deep in Frame it goes on"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '''            if (IsFrameAt(world, Cell(front), side, sideHalf, across))
+                return from;
+'''
+new = ''
+
+[[break]]
+name = "GhostFloat: only its lower edge meets Frame"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'int last = Cell(side + sideHalf - Body.Touch)'
+new = 'int last = Cell(side - sideHalf + Body.Touch)'
+
+[[break]]
+name = "GhostFloat: only its upper edge meets Frame"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'int beside = Cell(side - sideHalf + Body.Touch)'
+new = 'int beside = last'
+
+[[break]]
+name = "GhostFloat: a friend does not matter"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'if (friend is Body near)'
+new = 'if (friend is Body near && false)'
+
+[[break]]
+name = "GhostFloat: it jumps to the friend"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'friend.IsWithin(StaysWithin, ghost.X, ghost.Y) ? (x, y) : Towards(ghost.X, ghost.Y, x, y, DrawnAt * seconds)'
+new = '(x, y)'
+
+[[break]]
+name = "GhostFloat: it glides though it is near"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'friend.IsWithin(StaysWithin, ghost.X, ghost.Y) ? (x, y) : Towards'
+new = 'Towards'
+
+[[break]]
+name = "GhostFloat: further than there"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'away <= atMost ? (toX, toY) : '
+new = ''
+
+[[break]]
+name = "GhostFloat: up from where it was across"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'y = Furthest(world, y, toY, ghost.Height / 2f, x,'
+new = 'y = Furthest(world, y, toY, ghost.Height / 2f, ghost.X,'
+
+[[break]]
+name = "GhostFloat: Frame is jumped over"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'for (int at = Cell(front) + way; (end - at) * way >= 0; at += way)'
+new = 'for (int at = end; at != Cell(front); at = Cell(front))'
+
+[[break]]
+name = "GhostFloat: Block stops it"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'world[spot].Kind == BlockKind.Frame'
+new = 'world[spot].Kind != BlockKind.None'
+
+[[break]]
+name = "GhostFloat: Frame does not stop it"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'world[spot].Kind == BlockKind.Frame'
+new = 'false'
+
+[[break]]
+name = "GhostFloat: it stops in the Frame at its left"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = 'way > 0 ? at : at + 1'
+new = 'at'
+
+[[break]]
+name = "GhostFloat: it stops inside the Frame"
+file = "game/Assets/Lantern/Rules/GhostFloat.cs"
+old = '(way > 0 ? at : at + 1) - way * half'
+new = '(way > 0 ? at : at + 1)'

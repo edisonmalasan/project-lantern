@@ -1,0 +1,153 @@
+# Enough for four players: what grows again, and what is there for each player (#62). How this works: tools/break_rules.py
+
+[[break]]
+name = "Regrowth: every half minute"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = 'Every = 60'
+new = 'Every = 30'
+
+[[break]]
+name = "Regrowth: nothing grows"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = 'objects.Put(it);'
+new = ''
+
+[[break]]
+name = "Regrowth: nobody hears of it"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = 'grown.Add(it);'
+new = 'if (grown.Count == 0) grown.Add(it);'
+
+[[break]]
+name = "Regrowth: no lampcaps"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = '(FindKind.Lampcap, ObjectKind.Lampcap), '
+new = ''
+
+[[break]]
+name = "Regrowth: no glowbuds"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = ', (FindKind.Glowbud, ObjectKind.Glowbud)'
+new = ''
+
+[[break]]
+name = "Regrowth: anywhere"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = 'find.Kind == kind.Find'
+new = 'true'
+
+[[break]]
+name = "Regrowth: no time is a time"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = '!double.IsFinite(seconds) || '
+new = ''
+
+[[break]]
+name = "Regrowth: time goes back"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = ' || seconds <= 0'
+new = ''
+
+[[break]]
+name = "Regrowth: always the first"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = 'rolls.OneOf(Array.ConvertAll(free, spot => 1))'
+new = '0'
+
+[[break]]
+name = "Regrowth: one kind is enough"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = '                        continue;'
+new = '                        break;'
+
+[[break]]
+name = "Regrowth: one a call"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = 'for (; waited >= Every && grown.Count > before; waited -= Every)'
+new = 'if (waited >= Every)'
+
+[[break]]
+name = "Regrowth: minutes that gave nothing are kept"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = '''            waited %= Every;
+'''
+new = ''
+
+[[break]]
+name = "Regrowth: each minute begins at nothing"
+file = "game/Assets/Lantern/Rules/Regrowth.cs"
+old = 'waited %= Every;'
+new = 'waited = 0;'
+
+[[break]]
+name = "WorldObjects: a plant grows in a Block"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
+            && IsHeld'''
+new = '''IsFree(spot) && !Lamps.Takes(spot)
+            && IsHeld'''
+
+[[break]]
+name = "WorldObjects: a plant grows in an object"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
+            && IsHeld'''
+new = '''world[spot].Kind == BlockKind.None && !Lamps.Takes(spot)
+            && IsHeld'''
+
+[[break]]
+name = "WorldObjects: a plant grows in a planted lamp"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
+            && IsHeld'''
+new = '''world[spot].Kind == BlockKind.None && IsFree(spot)
+            && IsHeld'''
+
+[[break]]
+name = "WorldObjects: a plant needs no ground"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '&& IsHeld(ObjectType.Of(plant), spot, 1) && !standing'
+new = '&& !standing'
+
+[[break]]
+name = "WorldObjects: a plant grows in somebody"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && !standing.Any(body => IsIn(body, new[] { spot }))'
+new = ''
+
+[[break]]
+name = "ObjectType: ScrapHeap: the first takes it from the others"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.ScrapHeap, 1, 1, Hold.Ground, isForEach: true'
+new = 'ObjectKind.ScrapHeap, 1, 1, Hold.Ground, isUsedUp: true'
+
+[[break]]
+name = "ObjectType: OldBed: the first takes it from the others"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.OldBed, 1, 1, Hold.Ground, isForEach: true'
+new = 'ObjectKind.OldBed, 1, 1, Hold.Ground, isUsedUp: true'
+
+[[break]]
+name = "ObjectType: FlatStone: the first takes it from the others"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.FlatStone, 1, 1, Hold.Ground, isForEach: true'
+new = 'ObjectKind.FlatStone, 1, 1, Hold.Ground, isUsedUp: true'
+
+[[break]]
+name = "Finds: two flat stones"
+file = "game/Assets/Lantern/Rules/Finds.cs"
+old = 'ItemKind.FlatStone, 1'
+new = 'ItemKind.FlatStone, 2'
+
+[[break]]
+name = "Thefts: what waited goes on waiting"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = '''            owner.TakeOwed();
+'''
+new = ''
+
+[[break]]
+name = "Thefts: more coins than a number holds"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'Owed.Sum(owner.Coins, theft.Coins)'
+new = 'owner.Coins + theft.Coins'

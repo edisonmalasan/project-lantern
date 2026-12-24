@@ -150,12 +150,6 @@ old = 'bool open = !block.IsSolid;'
 new = 'bool open = !block.CarriesFeet;'
 
 [[break]]
-name = "what glows takes what air takes"
-file = "game/Assets/Lantern/Rules/Light.cs"
-old = '|| glows > 0 ? Air : Solid'
-new = '? Air : Solid'
-
-[[break]]
 name = "daylight is born only in open air"
 file = "game/Assets/Lantern/Rules/Light.cs"
 old = 'daylight = open && block.Wall'

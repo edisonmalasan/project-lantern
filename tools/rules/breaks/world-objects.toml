@@ -411,24 +411,6 @@ old = ' && world[top].Kind == BlockKind.None'
 new = ''
 
 [[break]]
-name = "house timber is built with"
-file = "game/Assets/Lantern/Rules/Placing.cs"
-old = ' || kind == BlockKind.HouseTimber'
-new = ''
-
-[[break]]
-name = "a house wall gives nothing"
-file = "game/Assets/Lantern/Rules/Item.cs"
-old = 'block.Kind == BlockKind.HouseTimber ? BlockKind.Timber : block.Kind'
-new = 'block.Kind'
-
-[[break]]
-name = "glass takes light like stone"
-file = "game/Assets/Lantern/Rules/Light.cs"
-old = ' || block.Kind == BlockKind.Glass'
-new = ''
-
-[[break]]
 name = "daylight is born in glass"
 file = "game/Assets/Lantern/Rules/Light.cs"
 old = 'daylight = open && block.Wall'
@@ -445,42 +427,6 @@ name = "brick places nothing"
 file = "game/Assets/Lantern/Rules/Item.cs"
 old = 'Many, BlockKind.Brick)'
 new = 'Many)'
-
-[[break]]
-name = "no thread holds on a house"
-file = "game/Assets/Lantern/Rules/Digging.cs"
-old = 'BlockKind.HouseTimber => Ground.Firm'
-new = 'BlockKind.HouseTimber => Ground.Loose'
-
-[[break]]
-name = "no thread holds on brick"
-file = "game/Assets/Lantern/Rules/Digging.cs"
-old = 'BlockKind.Brick => Ground.Firm'
-new = 'BlockKind.Brick => Ground.Loose'
-
-[[break]]
-name = "no thread holds on glass"
-file = "game/Assets/Lantern/Rules/Digging.cs"
-old = 'BlockKind.Glass => Ground.Firm'
-new = 'BlockKind.Glass => Ground.Loose'
-
-[[break]]
-name = "a house is hard"
-file = "game/Assets/Lantern/Rules/Digging.cs"
-old = 'BlockKind.HouseTimber => 1'
-new = 'BlockKind.HouseTimber => 3'
-
-[[break]]
-name = "brick is hard"
-file = "game/Assets/Lantern/Rules/Digging.cs"
-old = 'BlockKind.Brick => 1'
-new = 'BlockKind.Brick => 3'
-
-[[break]]
-name = "glass is hard"
-file = "game/Assets/Lantern/Rules/Digging.cs"
-old = 'BlockKind.Glass => 1'
-new = 'BlockKind.Glass => 3'
 
 [[break]]
 name = "a house is made of common Timber"

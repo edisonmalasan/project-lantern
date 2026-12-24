@@ -15,10 +15,7 @@ namespace Lantern.Rules
         {
             if (others == null)
                 throw new ArgumentNullException(nameof(others));
-            if (kind <= BlockKind.Frame || kind == BlockKind.HouseTimber || kind > Block.NewestKind || shape > Block.NewestShape)
-                return Refusal.CannotBePlaced;
-            // Platforms are made of Timber; no other kind has such an Item.
-            if (shape == BlockShape.Platform && kind != BlockKind.Timber)
+            if (!BlockType.IsKnown(kind) || shape > Block.NewestShape || !BlockType.Of(kind).IsBuiltWith(shape))
                 return Refusal.CannotBePlaced;
             if (!player.Reaches(spot))
                 return Refusal.TooFar;

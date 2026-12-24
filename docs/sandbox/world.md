@@ -211,6 +211,13 @@ The World starts with one patch of its evil. The Hurry appears after the great t
 
 The final ending lets midnight strike.
 
+**How it changes** ([#67](https://github.com/edisonmalasan/project-lantern/issues/67), Game Designer, 2026-12-24, not played):
+
+- **The change takes 30 seconds and lies at the start of the new part:** the first 30 seconds of the Dim get dark, the first 30 of the Bright get light. It is even, and daylight reaches from 10 to 3 Blocks one Block at a time.
+- **On the surface, Mobs come little by little** as it gets dark, and all at once by the rules of day when the Bright begins ([in numbers](mob-numbers.md#as-the-dim-falls)).
+- **A new World begins at the start of a Bright, already light.** So does an old World without a clock when it is first opened.
+- **While all players lie in beds, only the World's clock runs 5 times as fast.** Darkness and the numbers of Mobs follow the hour, so there the change takes 6 seconds. How often a Mob comes, healing, potions and every other timer keep their pace.
+
 ### The moon dial
 
 A painted disc on the Great Clock moves one notch each time the Keeper drags the hand back, so one round is four days (about 96 minutes). You see it in the sky. It changes odds, never what you own.

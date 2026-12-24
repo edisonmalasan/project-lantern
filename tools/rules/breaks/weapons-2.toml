@@ -940,3 +940,9 @@ name = "of equal passes the one at the time told"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
 old = ' || gap == nearest && Math.Abs(at - time) < Math.Abs(passed - time)'
 new = ''
+
+[[break]]
+name = "a slope that rises to the left is followed too"
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'BlockShape.RisesLeft => 1f - within,'
+new = 'BlockShape.RisesLeft => 1f,'

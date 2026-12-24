@@ -588,7 +588,7 @@ A find gives something you do not have yet, from the stage of its layer, as long
 
 **Own loot**
 
-1. Everybody who took part gets their own drops, visible only to them. **Taking part** means: you hit it, or within the last 10 seconds you healed, freed, pulled or passed Light to somebody who did. A Ghost counts.
+1. Everybody who took part gets their own drops, visible only to them. **Taking part** means: you hit it, pulled it with the thread or held it for 1 second, or within the last 10 seconds you healed, freed, pulled or passed Light to somebody who did. A Ghost counts.
 2. The Host rolls for each player separately. Nobody can take somebody else's.
 3. You may give anything away: throw it, and it is anybody's.
 4. **Blocks and ore are shared**, as they come out of the ground: whoever picks them up has them.

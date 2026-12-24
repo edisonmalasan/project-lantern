@@ -1,0 +1,810 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// The Host's end of everything that is said about the World. It hears what Guests ask, decides it by the rules, and
+    /// tells everybody what they must know. The bytes it hands out go to that Guest on one reliable way that keeps the
+    /// order. Nothing a Guest sends is believed, and nothing they send makes it throw.
+    /// Use it from one thread.
+    /// </summary>
+    public sealed partial class WorldHost
+    {
+        /// <summary>The longest message a Guest may send. A character with a full bag is far shorter.</summary>
+        public const int MostBytes = 65_536;
+
+        // One swing cuts a column of 2 Blocks, and with better picks of 3 (docs/sandbox/world.md, section 1).
+        private const int MostInASwing = 3;
+
+        /// <summary>
+        /// The most that anything ever makes digging faster, in percent (gear-and-growing.md, section 2). The Host does
+        /// not look at what they wear and drank: whoever cheats gains no more than an honest player can have.
+        /// </summary>
+        private const int MostFaster = 75;
+
+        /// <summary>
+        /// So many seconds of asking are saved up, for what was asked in good time and comes all at once after the line
+        /// stood still. So long the Host remembers where they were, too: they have walked on since.
+        /// </summary>
+        private const double SavedUp = 1.5;
+
+        // How often a person can ask in a second: to dig, place and pick up, which goes on while a button is held, and
+        // for all else, which is a press each time.
+        private const double QuickASecond = 45, PressesASecond = 15;
+
+        private sealed class Guest
+        {
+            /// <summary>The Host's own player. Their World, objects and bag are the true ones, so they are told of none.</summary>
+            public bool IsOfTheHost;
+            public Guid Visit;
+            public bool KnowsVisitIsSaved;
+            // The loose Items they were told of.
+            public readonly HashSet<int> Loose = new HashSet<int>();
+            // What is saved up: seconds of digging, quick requests and presses. And when that was counted last.
+            public double Digging = SavedUp, Quick = SavedUp * QuickASecond, Presses = SavedUp * PressesASecond, Counted;
+            public Action<byte[]> Send;
+            // Told apart from every other stay, so that what is still on its way from the last one is not taken for this.
+            public ushort Stay;
+            public bool WasRefused;
+            // Null until they were let in.
+            public SavedCharacter Who;
+            public ChunkSender Chunks;
+            // Where the Host has seen them, and from when on. Oldest first.
+            private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
+            public int LastRequest;
+            // The Version of their bag that they were told of.
+            public int BagTold;
+            // The Mobs they know, as they were told of them last, and when they may hear again where those are.
+            public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
+            public double MobsNext;
+            // What their thread is tied to, and by which request.
+            public ThreadEnd Thread;
+            public int ThreadNumber;
+            // From when on they may tie one again after a cut, from when on a thread may be tied to them, and until when
+            // they are pulled at the longest.
+            public double HoldsAgainFrom, HeldAgainFrom, PulledUntil;
+
+            /// <summary>Whether they have this Chunk, or will have it before anything sent from now on arrives.</summary>
+            public bool Has(Chunk chunk) => !IsOfTheHost && Chunks.HasSent(chunk);
+
+            /// <summary>Where the Host sees them. Null until the game has said so.</summary>
+            public Body? Seen => seen.Count == 0 ? (Body?)null : seen[seen.Count - 1].Body;
+
+            public void See(Body body, double now)
+            {
+                if (seen.Count > 0 && seen[seen.Count - 1].From == now)
+                    seen.RemoveAt(seen.Count - 1);
+                seen.Add((now, body));
+                ForgetWhereTheyWere(now);
+            }
+
+            /// <summary>
+            /// Of all places where the Host saw them a moment ago, the nearest to this one. Before it has seen them at
+            /// all they are nowhere, which is too far from everything.
+            /// </summary>
+            public Body SeenNear(float x, float y, double now)
+            {
+                ForgetWhereTheyWere(now);
+                return seen.Select(one => one.Body).OrderBy(body => (body.X - x) * (body.X - x) + (body.Y - y) * (body.Y - y))
+                    .DefaultIfEmpty(new Body(float.NaN, float.NaN, 0, 0)).First();
+            }
+
+            // They were at each place until they were at the next.
+            private void ForgetWhereTheyWere(double now)
+            {
+                while (seen.Count > 1 && seen[1].From < now - SavedUp)
+                    seen.RemoveAt(0);
+            }
+
+            public void SaveUp(double now)
+            {
+                double passed = Math.Max(0, now - Counted);
+                Counted = now;
+                Digging = Math.Min(SavedUp, Digging + passed);
+                Quick = Math.Min(SavedUp * QuickASecond, Quick + passed * QuickASecond);
+                Presses = Math.Min(SavedUp * PressesASecond, Presses + passed * PressesASecond);
+            }
+        }
+
+        private readonly World world;
+        private readonly WorldObjects objects;
+        private readonly LooseItems loose;
+        private readonly Visits visits;
+        private readonly BlockHost blocks;
+        private readonly ObjectHost things;
+        private readonly Dictionary<int, Guest> guests = new Dictionary<int, Guest>();
+        private ushort stays;
+        private double clock;
+
+        public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null)
+        {
+            this.world = world ?? throw new ArgumentNullException(nameof(world));
+            this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
+            this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
+            this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
+            blocks = new BlockHost(world, objects, loose);
+            things = new ObjectHost(objects, loose);
+            threadTuning = threads ?? new ThreadTuning();
+            threadsOnBlocks = new ThreadHost(world, threadTuning);
+            MobsThere = new MobsThere(MobActs);
+        }
+
+        /// <summary>
+        /// Somebody's PC is there. player is a number of the caller's choice, and send takes the bytes to that PC. They
+        /// are in the World only after their Hello.
+        /// </summary>
+        public void Connect(int player, Action<byte[]> send)
+        {
+            if (send == null)
+                throw new ArgumentNullException(nameof(send));
+            guests.Add(player, new Guest { Send = send, Stay = ++stays, Counted = clock });
+        }
+
+        /// <summary>
+        /// Lets the Host's own player in, who stands there, and gives the end through which they ask, as every Guest does.
+        /// Null if that character is here already.
+        /// </summary>
+        public WorldGuest JoinHere(int player, SavedCharacter character, Body there)
+        {
+            if (guests.ContainsKey(player))
+                throw new ArgumentException("Somebody has that number.", nameof(player));
+            var visit = Guid.NewGuid();
+            if (visits.Enter(character, visit) == Entered.AlreadyHere)
+                return null;
+            var guest = new Guest { IsOfTheHost = true, Who = character, Visit = visit, Stay = ++stays, Counted = clock };
+            WorldGuest end = WorldGuest.OfTheHost(player, character, world, objects, guest.Stay, message => Hear(player, message));
+            guest.Send = end.Hear;
+            // They have all the ground at once, so they may ask at once.
+            guest.See(there, clock);
+            guests.Add(player, guest);
+            TellLoose();
+            foreach (int id in loose.Ids)
+                if (guest.Loose.Add(id))
+                    guest.Send(About(id));
+            TellAllThreads(guest);
+            CameIn?.Invoke(player);
+            return end;
+        }
+
+        /// <summary>Somebody was let in. Save the World at once: before that their PC may not save their character.</summary>
+        public event Action<int> CameIn;
+
+        /// <summary>
+        /// This player threw what is loose under this id now, towards a place. Let it fly there, and say with
+        /// LooseItems.MoveTo where it comes to rest.
+        /// </summary>
+        public event Action<int, int, float, float> Thrown;
+
+        /// <summary>They left, or the connection broke. The World keeps their bag, and forgets all else.</summary>
+        public void Disconnect(int player)
+        {
+            if (!guests.TryGetValue(player, out Guest guest))
+                return;
+            guests.Remove(player);
+            blocks.Forget(player);
+            things.Forget(player);
+            threadsOnBlocks.Forget(player);
+            if (guest.Who == null)
+                return;
+            EndThread(player, guest);
+            EndThreadsOn(ThreadEnd.OnPlayer(player));
+            int? thief = Thefts.ThiefOf(guest.Who.Id);
+            visits.Leave(guest.Who.Id);
+            EmptyHanded(thief);
+        }
+
+        /// <summary>Whether they were let in.</summary>
+        public bool IsIn(int player) => guests.TryGetValue(player, out Guest guest) && guest.Who != null;
+
+        /// <summary>Their character as the Host has it, which is the true one. Null if they were not let in.</summary>
+        public SavedCharacter WhoIs(int player) => guests.TryGetValue(player, out Guest guest) ? guest.Who : null;
+
+        /// <summary>Every Mob, so that nobody is built in. Looked through anew each time it is needed.</summary>
+        public IEnumerable<Body> Mobs { get; set; } = Array.Empty<Body>();
+
+        /// <summary>Where the Host sees this player now. Their own movement says it, not these messages.</summary>
+        public void See(int player, Body body)
+        {
+            if (guests.TryGetValue(player, out Guest guest))
+                guest.See(body, clock);
+        }
+
+        /// <summary>
+        /// Something of this character changed that is not in the bag, such as coins or what a boss gave. Say so at once.
+        /// </summary>
+        public void CharacterChanged(int player)
+        {
+            if (guests.TryGetValue(player, out Guest guest) && guest.Who != null)
+                TellCharacter(guest);
+        }
+
+        /// <summary>Sends the Chunks whose turn it is, and what has changed of bags, loose Items and Mobs. Call it several times a second. now is the Host's clock in seconds.</summary>
+        public void Tick(double now)
+        {
+            if (now > clock)
+                clock = now;
+            // Before the Chunks: so whatever comes after one is newer than it.
+            TellLoose();
+            EndThreadsOnWhatIsGone();
+            foreach (Guest guest in Everybody())
+            {
+                TellBag(guest);
+                TellMobs(guest);
+                // Saver and Saves say so to the character that entered.
+                if (!guest.IsOfTheHost && !guest.KnowsVisitIsSaved && guest.Who.Visit == guest.Visit)
+                {
+                    guest.KnowsVisitIsSaved = true;
+                    guest.Send(Messages.Write(MessageKind.VisitSaved, writer => writer.Write(guest.Visit.ToByteArray())));
+                }
+                if (!guest.IsOfTheHost && guest.Seen is Body seen)
+                    for (byte[] packed; (packed = guest.Chunks.Next(seen, now, out Chunk chunk)) != null;)
+                    {
+                        guest.Send(Messages.Write(MessageKind.Chunk, writer =>
+                        {
+                            Messages.Write(writer, chunk);
+                            writer.Write(packed);
+                        }));
+                        foreach (int id in loose.IdsIn(chunk))
+                        {
+                            guest.Loose.Add(id);
+                            guest.Send(About(id));
+                        }
+                    }
+            }
+        }
+
+        /// <summary>Something else than a request changed this Spot, such as an evil. Say so at once, each time.</summary>
+        public void Changed(Spot spot) => TellChanged(spot, null);
+
+        /// <summary>What this player's PC sent. A message that cannot be is dropped.</summary>
+        public void Hear(int player, byte[] message)
+        {
+            if (!guests.TryGetValue(player, out Guest guest) || message == null || message.Length == 0 || message.Length > MostBytes)
+                return;
+            try
+            {
+                using BinaryReader reader = Messages.Open(message);
+                Hear(player, guest, (MessageKind)message[0], reader);
+            }
+            catch (InvalidDataException)
+            {
+                // It changed nothing. The game goes on.
+            }
+        }
+
+        private void Hear(int player, Guest guest, MessageKind kind, BinaryReader reader)
+        {
+            if (kind == MessageKind.Hello && guest.Who == null && !guest.WasRefused)
+                LetIn(player, guest, reader);
+            else if (guest.Who == null)
+                return;
+            else if (kind == MessageKind.ChunkAgain && !guest.IsOfTheHost)
+                guest.Chunks.AskAgain(Messages.ReadAll(reader, Messages.ReadChunk));
+            else
+                Decide(player, guest, kind, reader);
+        }
+
+        // ---- Joining
+
+        private void LetIn(int player, Guest guest, BinaryReader reader)
+        {
+            // Another version may have written everything behind this number in another way.
+            ushort version;
+            try
+            {
+                version = reader.ReadUInt16();
+            }
+            catch (EndOfStreamException)
+            {
+                return;
+            }
+            if (version != Messages.Version)
+            {
+                Refuse(guest, JoinRefusal.OtherVersion);
+                return;
+            }
+
+            SavedCharacter character;
+            try
+            {
+                character = SavedCharacter.Visitor(Messages.ReadRest(reader));
+            }
+            catch (SaveRefusedException)
+            {
+                Refuse(guest, JoinRefusal.CharacterUnreadable);
+                return;
+            }
+            var visit = Guid.NewGuid();
+            if (visits.Enter(character, visit) == Entered.AlreadyHere)
+            {
+                Refuse(guest, JoinRefusal.AlreadyHere);
+                return;
+            }
+
+            guest.Who = character;
+            guest.Visit = visit;
+            guest.Chunks = new ChunkSender(world, objects);
+            guest.BagTold = character.Bag.Version;
+            guest.Send(Messages.Write(MessageKind.Welcome, writer =>
+            {
+                writer.Write(guest.Stay);
+                writer.Write(player);
+                writer.Write(visit.ToByteArray());
+                PackedRecord.WritePart(writer, world.PackFacts());
+                PackedRecord.WritePart(writer, character.Pack());
+            }));
+            TellAllThreads(guest);
+            CameIn?.Invoke(player);
+        }
+
+        private static void Refuse(Guest guest, JoinRefusal why)
+        {
+            guest.WasRefused = true;
+            guest.Send(Messages.Write(MessageKind.Refused, writer =>
+            {
+                writer.Write((byte)why);
+                writer.Write(Messages.Version);
+            }));
+        }
+
+        // ---- What they ask for
+
+        // One rising number for all that a player asks, so each thing is done once, and in the order they did it.
+        private void Decide(int player, Guest guest, MessageKind kind, BinaryReader reader)
+        {
+            // The whole message is read before anything is done, also before its number counts.
+            (ushort stay, int number, float x, float y, Action<Asked> does) = Messages.ReadAll(reader, r =>
+                (r.ReadUInt16(), r.ReadInt32(), r.ReadSingle(), r.ReadSingle(), ReadWish(kind, r)));
+            if (stay != guest.Stay || number <= guest.LastRequest)
+                return;
+            guest.LastRequest = number;
+            guest.SaveUp(clock);
+            bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
+            // Whoever lets go must always be able to.
+            bool isFree = kind == MessageKind.LetGo || kind == MessageKind.ShakeOff;
+            bool isTooFast = !isFree && (isQuick ? guest.Quick : guest.Presses) < 1;
+            if (!isTooFast && isQuick)
+                guest.Quick--;
+            else if (!isTooFast && !isFree)
+                guest.Presses--;
+            var asked = new Asked(player, guest, number, guest.SeenNear(x, y, clock), x, y, isTooFast);
+            // To a Block belongs what is truly there, and a new thread ends the old one: those say no themselves.
+            if (isTooFast && !isBlock && kind != MessageKind.Hold && kind != MessageKind.Pull)
+                Finish(asked, Refusal.TooFast);
+            else
+                does(asked);
+            TellLoose();
+        }
+
+        /// <summary>Who asks, under which number, and from where.</summary>
+        private readonly struct Asked
+        {
+            public readonly int Player, Number;
+            public readonly Guest Guest;
+            /// <summary>Where the Host saw them when they asked, and where they were on their own PC.</summary>
+            public readonly Body Seen, There;
+            public readonly bool IsTooFast;
+
+            public Bag Bag => Guest.Who.Bag;
+            public bool IsFarFromThere => !Seen.IsWithin(BlockHost.Behind, There.X, There.Y);
+
+            public Asked(int player, Guest guest, int number, Body seen, float x, float y, bool isTooFast)
+            {
+                Player = player;
+                Guest = guest;
+                Number = number;
+                Seen = seen;
+                IsTooFast = isTooFast;
+                There = new Body(x, y, seen.Width, seen.Height);
+            }
+        }
+
+        // What the rest of the message asks for. A new kind of request needs a line here and what it does.
+        private Action<Asked> ReadWish(MessageKind kind, BinaryReader r)
+        {
+            switch (kind)
+            {
+                case MessageKind.Dig:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    Block saw = Messages.ReadBlock(r);
+                    return asked => Dig(asked, spot, saw);
+                }
+                case MessageKind.Place:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    var shape = (BlockShape)Messages.ReadUpTo(r, (int)Block.NewestShape);
+                    int place = r.ReadByte();
+                    Thing thing = Messages.ReadThing(r);
+                    return asked => Place(asked, spot, shape, place, thing);
+                }
+                case MessageKind.PutObject:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    int place = r.ReadByte();
+                    Thing thing = Messages.ReadThing(r);
+                    return asked => UseObject(asked, ObjectRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, place, thing));
+                }
+                case MessageKind.TakeObject:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    var saw = (ObjectKind)r.ReadByte();
+                    return asked => UseObject(asked, ObjectRequest.Take(asked.Number, spot, asked.There.X, asked.There.Y, saw));
+                }
+                case MessageKind.UseDoor:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    bool open = PackedRecord.ReadYesOrNo(r);
+                    return asked => UseObject(asked, ObjectRequest.UseDoor(asked.Number, spot, asked.There.X, asked.There.Y, open));
+                }
+                case MessageKind.MoveInChest:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    Place from = Messages.ReadPlace(r), to = Messages.ReadPlace(r);
+                    Thing saw = Messages.ReadSeen(r), sawThere = Messages.ReadSeen(r);
+                    bool half = PackedRecord.ReadYesOrNo(r);
+                    return asked => UseChest(asked, spot, chest => half
+                        ? chest.MoveHalf(asked.Bag, from, saw, to, sawThere)
+                        : chest.Move(asked.Bag, from, saw, to, sawThere));
+                }
+                case MessageKind.SendToOtherSide:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    Place from = Messages.ReadPlace(r);
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => UseChest(asked, spot, chest => chest.Send(asked.Bag, from, saw));
+                }
+                case MessageKind.WholeChest:
+                {
+                    Spot spot = Messages.ReadSpot(r);
+                    var wish = (ChestWish)Messages.ReadUpTo(r, (int)ChestWish.ForCrafting);
+                    return asked => UseChest(asked, spot, chest => Do(chest, wish, asked.Bag));
+                }
+                case MessageKind.MoveInBag:
+                {
+                    int from = r.ReadByte(), to = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    bool half = PackedRecord.ReadYesOrNo(r);
+                    return asked => UseBag(asked, half ? asked.Bag.MoveHalf(from, to, saw) : asked.Bag.Move(from, to, saw));
+                }
+                case MessageKind.Mark:
+                {
+                    int place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    bool favourite = PackedRecord.ReadYesOrNo(r);
+                    return asked => UseBag(asked, asked.Bag.Mark(place, saw, favourite));
+                }
+                case MessageKind.Wear:
+                {
+                    int place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => UseBag(asked, asked.Bag.Wear(place, saw));
+                }
+                case MessageKind.SortBag:
+                    return asked =>
+                    {
+                        asked.Bag.Sort();
+                        UseBag(asked, true);
+                    };
+                case MessageKind.Make:
+                {
+                    int recipe = r.ReadUInt16();
+                    return asked => Craft(asked, chests => Crafting.Make(recipe, asked.Bag, chests, objects.StationsNear(asked.Seen)));
+                }
+                case MessageKind.Upgrade:
+                {
+                    int recipe = r.ReadUInt16(), place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    return asked => Craft(asked, chests => Crafting.Upgrade(recipe, place, saw, asked.Bag, chests, objects.StationsNear(asked.Seen)));
+                }
+                case MessageKind.Throw:
+                {
+                    int place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    int count = r.ReadUInt16();
+                    float toX = r.ReadSingle(), toY = r.ReadSingle();
+                    if (!float.IsFinite(toX) || !float.IsFinite(toY))
+                        throw new InvalidDataException("Nobody throws there.");
+                    return asked => Throw(asked, place, saw, count, toX, toY);
+                }
+                case MessageKind.PickUp:
+                {
+                    int id = r.ReadInt32();
+                    return asked => PickUp(asked, id);
+                }
+                case MessageKind.Hold:
+                {
+                    ThreadEnd end = Messages.ReadThreadEnd(r);
+                    if (end.IsNothing)
+                        throw new InvalidDataException("A thread on nothing is none.");
+                    return asked => Hold(asked, end);
+                }
+                case MessageKind.LetGo:
+                    return LetGo;
+                case MessageKind.Pull:
+                {
+                    ThreadEnd end = Messages.ReadPulled(r);
+                    return asked => Pull(asked, end);
+                }
+                case MessageKind.ShakeOff:
+                    return ShakeOff;
+                default:
+                    throw new InvalidDataException("There is no such request.");
+            }
+        }
+
+        // ---- Blocks
+
+        private void Dig(Asked asked, Spot spot, Block saw)
+        {
+            // The message does not say which pick: the Host knows which one they wear.
+            int pick = asked.Bag.PowerOf(Tool.Pick);
+            // Null if it cannot be dug at all: then the rules say why.
+            double takes = (Digging.SecondsFor(world[spot], pick, MostFaster) ?? 0) / MostInASwing;
+            BlockAnswer answer = asked.IsTooFast || takes > asked.Guest.Digging
+                ? new BlockAnswer(asked.Number, spot, Refusal.TooFast, world[spot])
+                : blocks.Decide(asked.Player, BlockRequest.Dig(asked.Number, spot, asked.There.X, asked.There.Y, pick, saw),
+                    asked.Seen, OthersThan(asked.Guest));
+            if (answer.Refusal == Refusal.None)
+                asked.Guest.Digging -= takes;
+            Tell(asked.Guest, answer);
+            // The first is the Block itself, the others are objects that lost their hold.
+            foreach (Chunk chunk in answer.Drops.Skip(1).Select(drop => Chunk.Of(drop.Spot)).Distinct())
+                TellObjects(chunk);
+        }
+
+        private void Place(Asked asked, Spot spot, BlockShape shape, int place, Thing thing)
+        {
+            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayUse(asked.Bag, place, thing, shape);
+            BlockAnswer answer = refusal == Refusal.None
+                ? blocks.Decide(asked.Player, BlockRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, Item.Of(thing.Kind).Block, shape),
+                    asked.Seen, OthersThan(asked.Guest))
+                : new BlockAnswer(asked.Number, spot, refusal, world[spot]);
+            // In the same step, so the Block is never in both and never in neither.
+            if (answer.Refusal == Refusal.None)
+                asked.Bag.Use(place, thing);
+            TellBag(asked.Guest, answer.Refusal);
+            Tell(asked.Guest, answer);
+        }
+
+        /// <summary>Whether this lies in that place of the bag, and is a Block that can have this shape.</summary>
+        internal static Refusal MayUse(Bag bag, int place, Thing thing, BlockShape shape)
+        {
+            if (!Bag.CanHold(place) || thing == null || bag[place].Thing != thing)
+                return Refusal.NotInTheBag;
+            Item item = Item.Of(thing.Kind);
+            // That it is a Block at all is Placing's to say.
+            return (item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)
+                ? Refusal.CannotBePlaced
+                : Refusal.None;
+        }
+
+        private IEnumerable<Body> OthersThan(Guest guest) =>
+            Everybody().Where(other => other != guest && other.Seen != null).Select(other => other.Seen.Value).Concat(Mobs);
+
+        // ---- Objects, chests, the bag and crafting: their PC shows nothing of it before the Host has said so
+
+        private void UseObject(Asked asked, ObjectRequest request)
+        {
+            // Of a door or a wide thing they may have named any Spot. It belongs to the Chunk of its lowest left one.
+            Spot spot = objects[request.Spot]?.Spot ?? request.Spot;
+            ObjectAnswer answer = things.Decide(asked.Player, request, asked.Seen, OthersThan(asked.Guest), asked.Bag, asked.Guest.Who.Id);
+            if (answer.Refusal == Refusal.None)
+                TellObjects(Chunk.Of(spot));
+            Finish(asked, answer.Refusal);
+        }
+
+        private void UseChest(Asked asked, Spot spot, Func<Chest, bool> use)
+        {
+            WorldObject it = objects[spot];
+            Refusal refusal = it?.Chest == null ? Refusal.NothingThere
+                : asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach) ? Refusal.TooFar
+                : Refusal.None;
+            if (refusal == Refusal.None)
+            {
+                int before = it.Chest.Version;
+                if (!use(it.Chest))
+                    refusal = Refusal.Changed;
+                if (it.Chest.Version != before)
+                    TellObjects(Chunk.Of(it.Spot));
+            }
+            Finish(asked, refusal);
+        }
+
+        private static bool Do(Chest chest, ChestWish wish, Bag bag)
+        {
+            switch (wish)
+            {
+                case ChestWish.AddToWhatIsHere: return chest.AddToWhatIsHere(bag) > 0;
+                case ChestWish.PutAllIn: return chest.PutAllIn(bag) > 0;
+                case ChestWish.TakeAll: return chest.TakeAll(bag) > 0;
+                case ChestWish.Sort:
+                    chest.Sort();
+                    return true;
+                case ChestWish.NotForCrafting: return chest.SetNotForCrafting(true);
+                case ChestWish.ForCrafting: return chest.SetNotForCrafting(false);
+                default: return false;
+            }
+        }
+
+        private void UseBag(Asked asked, bool done) => Finish(asked, done ? Refusal.None : Refusal.Changed);
+
+        private void Craft(Asked asked, Func<IEnumerable<Chest>, CraftAnswer> craft)
+        {
+            // Which chests are near says the Host, from where it sees them.
+            List<Chest> near = objects.ChestsNear(asked.Seen).ToList();
+            int[] before = near.Select(chest => chest.Version).ToArray();
+            bool done = craft(near).Yes;
+            List<Chest> changed = near.Where((chest, i) => chest.Version != before[i]).ToList();
+            if (changed.Count > 0)
+                foreach (Chunk chunk in objects.All.Where(it => changed.Contains(it.Chest)).Select(it => Chunk.Of(it.Spot)).Distinct().ToList())
+                    TellObjects(chunk);
+            Finish(asked, done ? Refusal.None : Refusal.Changed);
+        }
+
+        // ---- What lies loose
+
+        private void Throw(Asked asked, int place, Thing saw, int count, float toX, float toY)
+        {
+            if (asked.IsFarFromThere)
+            {
+                Finish(asked, Refusal.TooFar);
+                return;
+            }
+            var from = new Spot(Math.Max(0, Math.Min(world.Width - 1, (int)asked.There.X)), Math.Max(0, Math.Min(world.Height - 1, (int)asked.There.Y)));
+            int id = loose.Throw(asked.Bag, place, saw, count, asked.Player, clock, from);
+            Finish(asked, id == 0 ? Refusal.Changed : Refusal.None);
+            if (id != 0)
+                Thrown?.Invoke(asked.Player, id, toX, toY);
+        }
+
+        // Where it lies is where it last came to rest. Whoever touches it while it still flies asks again.
+        private void PickUp(Asked asked, int id)
+        {
+            Refusal refusal = Refusal.None;
+            if (loose[id].IsNothing)
+                refusal = Refusal.NothingThere;
+            else if (asked.IsFarFromThere || !asked.There.Reaches(loose.At(id)))
+                refusal = Refusal.TooFar;
+            else if (!loose.MayPickUp(id, asked.Player, clock))
+                refusal = Refusal.NotYet;
+            else if (loose.PickUp(id, asked.Bag, asked.Player, clock) == 0)
+                refusal = Refusal.NoRoom;
+            Finish(asked, refusal);
+        }
+
+        // Everybody hears of what lies in a Chunk they have. What has gone from there is gone for them: into a bag, or
+        // into a Chunk with which it will come again.
+        private void TellLoose()
+        {
+            IReadOnlyList<int> changed = loose.TakeChanged();
+            if (changed.Count == 0)
+                return;
+            List<Guest> everybody = Everybody();
+            foreach (int id in changed)
+            {
+                bool lies = !loose[id].IsNothing;
+                Chunk chunk = lies ? Chunk.Of(loose.At(id)) : default;
+                foreach (Guest guest in everybody)
+                    if (lies && (guest.IsOfTheHost || guest.Has(chunk)))
+                    {
+                        guest.Loose.Add(id);
+                        guest.Send(About(id));
+                    }
+                    else if (guest.Loose.Remove(id))
+                        guest.Send(Gone(id));
+            }
+        }
+
+        // Its id, how many, where, and what it is.
+        private byte[] About(int id) => Messages.Write(MessageKind.Loose, writer =>
+        {
+            writer.Write(id);
+            writer.Write((ushort)loose[id].Count);
+            Messages.Write(writer, loose.At(id));
+            PackedBag.Write(writer, loose[id].Thing);
+        });
+
+        private static byte[] Gone(int id) => Messages.Write(MessageKind.Loose, writer =>
+        {
+            writer.Write(id);
+            writer.Write((ushort)0);
+        });
+
+        private static void Finish(Asked asked, Refusal refusal)
+        {
+            TellBag(asked.Guest, refusal);
+            asked.Guest.Send(Messages.Write(MessageKind.Done, writer =>
+            {
+                writer.Write(asked.Number);
+                writer.Write((byte)refusal);
+            }));
+        }
+
+        // ---- What they must know
+
+        private void Tell(Guest guest, BlockAnswer answer)
+        {
+            guest.Send(Messages.Write(MessageKind.BlockAnswer, writer =>
+            {
+                writer.Write(answer.Number);
+                Messages.Write(writer, answer.Spot);
+                writer.Write((byte)answer.Refusal);
+                Messages.Write(writer, answer.Truth);
+                writer.Write((ushort)answer.CameOut);
+                writer.Write((byte)answer.CameOutShape);
+            }));
+            if (answer.Refusal == Refusal.None)
+                TellChanged(answer.Spot, guest);
+        }
+
+        // refusal is what is said to the request that this comes with.
+        private static void TellBag(Guest guest, Refusal refusal = Refusal.None)
+        {
+            bool gotWhatIsOwed = guest.Who.TakeOwed();
+            if (guest.IsOfTheHost)
+                return;
+            if (gotWhatIsOwed)
+            {
+                TellCharacter(guest);
+                return;
+            }
+            // What they saw in their bag may not have been so.
+            if (refusal == Refusal.NotInTheBag || refusal == Refusal.Changed)
+                guest.BagTold = 0;
+            Bag bag = guest.Who.Bag;
+            if (guest.BagTold == bag.Version)
+                return;
+            guest.BagTold = bag.Version;
+            guest.Send(Messages.Write(MessageKind.Bag, writer => writer.Write(bag.Pack())));
+        }
+
+        // All of it, in one piece: so nothing is in two places on their PC, or in none.
+        private static void TellCharacter(Guest guest)
+        {
+            if (guest.IsOfTheHost)
+                return;
+            guest.BagTold = guest.Who.Bag.Version;
+            guest.Send(Messages.Write(MessageKind.Character, writer => writer.Write(guest.Who.Pack())));
+        }
+
+        // ---- What everybody must know
+
+        /// <summary>
+        /// Something else than a request changed an object of this Chunk, put one there or took one away: a tree that
+        /// fell, a pot that broke. Say so at once, each time.
+        /// </summary>
+        public void ObjectsChanged(Chunk chunk) => TellObjects(chunk);
+
+        private void TellObjects(Chunk chunk)
+        {
+            byte[] message = null;
+            foreach (Guest guest in Everybody())
+                if (guest.Has(chunk))
+                    guest.Send(message ??= Messages.Write(MessageKind.Objects, writer =>
+                    {
+                        Messages.Write(writer, chunk);
+                        writer.Write(objects.Pack(chunk));
+                    }));
+        }
+
+        // Whoever does not have the Chunk gets the change inside it.
+        private void TellChanged(Spot spot, Guest knows)
+        {
+            byte[] message = null;
+            foreach (Guest guest in Everybody())
+                if (guest != knows && guest.Has(Chunk.Of(spot)))
+                    guest.Send(message ??= Messages.Write(MessageKind.Changed, writer =>
+                    {
+                        Messages.Write(writer, spot);
+                        Messages.Write(writer, world[spot]);
+                    }));
+        }
+
+        // A list of its own, for somebody may be lost while it is sent to them.
+        private List<Guest> Everybody() => guests.Values.Where(guest => guest.Who != null).ToList();
+    }
+}

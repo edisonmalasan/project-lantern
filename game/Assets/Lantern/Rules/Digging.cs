@@ -25,40 +25,10 @@ namespace Lantern.Rules
         // From this hardness on, a Block is slower to dig until the pick is stronger than the Block.
         private const int Hard = 3;
 
-        public static Ground GroundOf(BlockKind kind) => kind switch
-        {
-            BlockKind.None => Ground.Air,
-            BlockKind.Frame => Ground.Shell,
-            BlockKind.Stone => Ground.Firm,
-            BlockKind.Rubble => Ground.Loose,
-            BlockKind.Silt => Ground.Loose,
-            BlockKind.Timber => Ground.Firm,
-            BlockKind.BrassOre => Ground.Firm,
-            BlockKind.HardStone => Ground.Firm,
-            BlockKind.ColdIronOre => Ground.Firm,
-            BlockKind.HouseTimber => Ground.Firm,
-            BlockKind.Brick => Ground.Firm,
-            BlockKind.Glass => Ground.Firm,
-            _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "This Block has no place in the table.")
-        };
+        public static Ground GroundOf(BlockKind kind) => BlockType.Of(kind).Ground;
 
         /// <summary>The power a pick needs for a natural Block of this kind, or null if no pick opens it.</summary>
-        public static int? HardnessOf(BlockKind kind) => kind switch
-        {
-            BlockKind.None => null,
-            BlockKind.Frame => null,
-            BlockKind.Stone => 1,
-            BlockKind.Rubble => 1,
-            BlockKind.Silt => 1,
-            BlockKind.Timber => 1,
-            BlockKind.BrassOre => 1,
-            BlockKind.HardStone => 3,
-            BlockKind.ColdIronOre => 3,
-            BlockKind.HouseTimber => 1,
-            BlockKind.Brick => 1,
-            BlockKind.Glass => 1,
-            _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "This Block has no hardness.")
-        };
+        public static int? HardnessOf(BlockKind kind) => BlockType.Of(kind).Hardness;
 
         /// <summary>
         /// How long a pick of this power works on one Block, or null if it never gets through. One swing cuts a whole
