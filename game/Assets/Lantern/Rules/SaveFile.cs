@@ -19,12 +19,14 @@ namespace Lantern.Rules
     /// Version 2 has the visits: in a World everybody who was there, in a character the last one.
     /// Version 3 has, in a World, the row where the sky begins, all its objects with what is in the chests,
     /// and the World maker's Plan.
+    /// Version 4 has, in a character, the spare flames and the bad luck, what bosses gave, what is owed and the coins, and
+    /// in a World what each character has found.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 3;
+        private const byte Version = 4;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         /// <summary>
@@ -117,6 +119,10 @@ namespace Lantern.Rules
             WritePart(writer, character.Bag.Pack());
             // Nobody writes the coming one into a character's file before the World is on the disk: Saves sees to that.
             writer.Write(character.Latest.ToByteArray());
+            WritePart(writer, character.Finds.Pack());
+            WritePart(writer, character.Gifts.Pack());
+            WritePart(writer, character.Owed.Pack());
+            writer.Write(character.Coins);
             return bytes.ToArray();
         }
 
@@ -135,8 +141,8 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// All of a World but its Blocks, as it is now: the visits, the sky, the objects and the Plan. It must be of the same
-        /// moment as the Blocks, or something could be both in a chest and in a bag.
+        /// All of a World but its Blocks, as it is now: the visits, the sky, the objects, the Plan, the finds and what lies loose. It must be
+        /// of the same moment as the Blocks, or something could be both on the ground and in a bag.
         /// </summary>
         public static byte[] RestOf(SavedWorld world)
         {
@@ -148,6 +154,8 @@ namespace Lantern.Rules
             // 1 is the way in which this Plan is written. Another way gets another number.
             writer.Write((byte)(world.Plan == null ? 0 : 1));
             world.Plan?.Write(writer);
+            WritePart(writer, world.Finds.Pack());
+            WritePart(writer, world.Loose.Pack());
             return bytes.ToArray();
         }
 
@@ -222,7 +230,15 @@ namespace Lantern.Rules
                 var bag = new Bag();
                 bag.Unpack(ReadPart(reader));
                 Guid visit = version < 2 ? Guid.Empty : new Guid(reader.ReadBytes(16));
-                return new SavedCharacter(Id, name, bag, seconds) { Visit = visit };
+                var character = new SavedCharacter(Id, name, bag, seconds) { Visit = visit };
+                if (version >= 4)
+                {
+                    character.Finds.Unpack(ReadPart(reader));
+                    character.Gifts.Unpack(ReadPart(reader));
+                    character.Owed.Unpack(ReadPart(reader));
+                    character.Coins = reader.ReadInt32();
+                }
+                return character;
             }
 
             (int width, int height) = ReadSize(reader);
@@ -246,6 +262,13 @@ namespace Lantern.Rules
                     throw new InvalidDataException($"The Plan is written in a way this game does not know: {plan}.");
                 if (plan == 1)
                     saved.Plan = WorldPlan.Read(reader, width);
+            }
+            if (version >= 4)
+            {
+                saved.Finds.Unpack(ReadPart(reader));
+                if (!saved.Finds.AreIn(world))
+                    throw new InvalidDataException("Somebody has found something outside this World.");
+                saved.Loose.Unpack(ReadPart(reader), world);
             }
             return saved;
         }
