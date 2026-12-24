@@ -57,6 +57,8 @@ namespace Lantern.Rules
             return strikes;
         }
 
+        public void Over(double rest) => throw new System.NotImplementedException();
+
         /// <summary>Ready again, whatever it was doing.</summary>
         public void Stop() => begun = false;
     }

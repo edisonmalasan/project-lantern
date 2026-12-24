@@ -40,6 +40,7 @@ namespace Lantern.Rules
         /// <summary>In the dark it sees a player's Light from this many times as far.</summary>
         public const float DarkSight = 1.5f;
 
+        public AttackShape Attack => null;
         public readonly MobKind Kind;
         public readonly string Name;
         public readonly int Stage, Health, Hits, Hit;

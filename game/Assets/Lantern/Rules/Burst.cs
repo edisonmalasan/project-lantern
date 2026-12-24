@@ -16,6 +16,8 @@ namespace Lantern.Rules
         private readonly HashSet<int> hurt = new HashSet<int>();
         private double age;
 
+        public Burst(World world, Spot at, BurstShape shape) : this(world, at) { }
+
         public Burst(World world, Spot at)
         {
             bed = at;

@@ -18,6 +18,8 @@ namespace Lantern.Rules
         private readonly Moth[] moths = new Moth[MothLamp.Moths];
         private readonly HashSet<int> hurt = new HashSet<int>();
 
+        public MothFan(float fromX, float fromY, float toX, float toY, FanShape shape) : this(fromX, fromY, toX, toY) { }
+
         public MothFan(float fromX, float fromY, float toX, float toY)
         {
             double toward = Math.Atan2(toY - fromY, toX - fromX);
