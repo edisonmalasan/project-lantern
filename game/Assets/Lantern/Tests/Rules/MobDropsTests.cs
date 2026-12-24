@@ -115,6 +115,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { ItemKind.None, ItemKind.Button, ItemKind.ButtonMice },
                 MobDrops.LinesOf(MobKind.ButtonThief).Select(line => line.Item));
             Assert.AreEqual(Counter.Mob(mob.Special), MobDrops.LinesOf(MobKind.ButtonThief)[2].Counter);
+            Assert.AreEqual(Odds.OfSpecial(Rarity.Ticking), MobDrops.LinesOf(MobKind.ButtonThief)[2].Odds);
         }
 
         private static bool Has(Loot loot, ItemKind item) => loot.Things.Any(stack => stack.Kind == item);

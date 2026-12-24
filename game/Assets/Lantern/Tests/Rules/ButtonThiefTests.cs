@@ -154,6 +154,7 @@ namespace Lantern.Tests.Rules
             World world = Hall(20);
             Spot at = At;
             var players = new[] { On(7, 1).Body };
+            Assert.AreEqual(new Spot(10, 1), MobWalking.Away(world, Thief, new Spot(10, 5), players).Next, "It falls first.");
             for (int step = 0; step < 40; step++)
             {
                 MobWay way = MobWalking.Away(world, Thief, at, players);
@@ -169,7 +170,7 @@ namespace Lantern.Tests.Rules
         public void ItRunsFromTheNearestOfThem()
         {
             World world = Hall(40);
-            var players = new[] { On(2, 1).Body, On(14, 1).Body };
+            var players = new[] { On(14, 1).Body, On(2, 1).Body };
 
             Assert.AreEqual(new Spot(9, 1), MobWalking.Away(world, Thief, At, players).Next, "The nearest is to its right.");
         }

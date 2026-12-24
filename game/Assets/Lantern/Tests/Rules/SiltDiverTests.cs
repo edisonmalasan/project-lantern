@@ -101,6 +101,16 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(SiltDiver.Sees(world, Bed, On(9, 2), false));
         }
 
+        [Test]
+        public void UnderMoreSiltItStillLooksOutFromTheTop()
+        {
+            World world = Beach();
+            world[new Spot(2, 2)] = new Block(BlockKind.Silt);
+            world[new Spot(3, 2)] = new Block(BlockKind.Silt);
+
+            Assert.IsTrue(SiltDiver.Sees(world, Bed, On(9, 2), false));
+        }
+
         [TestCase(2, 2, true)]
         [TestCase(3, 2, true)]
         [TestCase(1, 2, false)]
@@ -121,6 +131,11 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(SiltDiver.BurstsAt(world, Bed, On(2, 3)), "A Platform hides nothing.");
             world[new Spot(3, 2)] = new Block(BlockKind.Stone);
             Assert.IsFalse(SiltDiver.BurstsAt(world, Bed, On(2, 3)), "No room over its right half.");
+
+            world = Beach();
+            world[new Spot(2, 3)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            world[new Spot(3, 3)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            Assert.IsTrue(SiltDiver.BurstsAt(world, Bed, On(2, 4)), "Nor do boards between.");
 
             world = Beach();
             world[new Spot(2, 3)] = new Block(BlockKind.Stone);
@@ -164,6 +179,9 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(burst.Covers(On(2, 5).Body), "Its left column goes on.");
             Assert.IsFalse(burst.Covers(On(3, 4).Body), "Its right one has ended under the stone.");
             Assert.IsTrue(burst.Covers(On(3, 1).Body));
+
+            world[new Spot(3, 2)] = new Block(BlockKind.Stone);
+            Assert.IsFalse(new Burst(world, Bed).Covers(new Body(3.5f, 2, 1, 1)), "A column with no room hurts nobody.");
         }
 
         [Test]
@@ -185,6 +203,14 @@ namespace Lantern.Tests.Rules
             ear.Dug(new Spot(40, 1), diver);
             ear.Passes(1);
             Assert.IsNull(ear.Following, "What it does not hear begins nothing.");
+        }
+
+        [Test]
+        public void OfThoseItSeesItSwimsToTheNearer()
+        {
+            var players = new[] { On(0, 2, id: 1), On(9, 2, id: 2) };
+
+            Assert.AreEqual(Bed, SiltDiver.Swim(Beach(), Bed, new DigHearing(), players, false));
         }
 
         [Test]

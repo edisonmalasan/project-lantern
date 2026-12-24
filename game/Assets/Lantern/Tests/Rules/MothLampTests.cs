@@ -77,7 +77,7 @@ namespace Lantern.Tests.Rules
         public void TheBrightestThingIsAHealingPlayerThenALampThenWhoHasTheMostLight()
         {
             World world = Hall();
-            var lamps = new[] { new Spot(28, 1), new Spot(25, 1) };
+            var lamps = new[] { new Spot(25, 1), new Spot(28, 1) };
             var players = new List<SeenPlayer>
             {
                 On(4, 1, id: 1, light: 80), On(15, 1, id: 2, light: 50), On(21, 1, id: 3, light: 5, healing: true)
@@ -98,6 +98,11 @@ namespace Lantern.Tests.Rules
 
             players[0] = On(4, 1, id: 1, light: 50);
             Assert.AreEqual(2, Brightest(world, players, NoLamps).Value.Player, "Equal Light: the nearer one.");
+            players[0] = On(8, 1, id: 1, light: 50);
+            Assert.AreEqual(1, Brightest(world, players, NoLamps).Value.Player, "Whoever comes first in the list.");
+
+            var healing = new[] { On(15, 1, id: 2, healing: true), On(21, 1, id: 3, healing: true) };
+            Assert.AreEqual(2, Brightest(world, healing, NoLamps).Value.Player, "Of two who heal, the nearer.");
         }
 
         [Test]
@@ -189,6 +194,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(4, Enumerable.Range(0, 5).Count(fan.IsFlying));
             Assert.IsTrue(fan.Hurts(2, body));
             Assert.IsFalse(fan.Hurts(3, new Body(20, 8, 1, 2)));
+            Assert.IsFalse(fan.Hurts(4, new Body(10.5f, 9.25f, 1, 2)), "A moth is 0.4 across: a quarter short.");
+            Assert.IsTrue(fan.Hurts(4, new Body(10.5f, 9.15f, 1, 2)));
         }
 
         [Test]

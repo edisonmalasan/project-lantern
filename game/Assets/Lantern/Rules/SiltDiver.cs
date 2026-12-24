@@ -75,8 +75,8 @@ namespace Lantern.Rules
                 var eye = new Spot(at.X + x, at.Y + 1);
                 while (IsLoose(world[eye]))
                     eye = new Spot(eye.X, eye.Y + 1);
-                if (!world[eye].IsSolid
-                    && MobSight.Sees(world, eye.X + 0.5f, eye.Y + 0.5f, player.Body, Diver.SightIn(inTheDark)))
+                // From inside something firm no line is free.
+                if (MobSight.Sees(world, eye.X + 0.5f, eye.Y + 0.5f, player.Body, Diver.SightIn(inTheDark)))
                     return true;
             }
             return false;
@@ -84,18 +84,21 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Whether it may begin its warning here: in loose ground, free Spots above it, and the player near enough
-        /// across and above, along a free line.
+        /// across and above, along a free line from over one of its Spots. Under the loose ground no line is free.
         /// </summary>
         public static bool BurstsAt(World world, Spot at, SeenPlayer player)
         {
             float middle = at.X + Diver.Columns / 2f, top = at.Y + 1;
             if (player.HasFallen || !IsIn(world, at) || Math.Abs(player.Body.X - middle) > BurstsAcross
-                || player.Body.Y < top || player.Body.Y > top + Diver.AttackFar)
+                || player.Body.Y > top + Diver.AttackFar)
                 return false;
             for (int x = 0; x < Diver.Columns; x++)
                 if (world[new Spot(at.X + x, at.Y + 1)].IsSolid)
                     return false;
-            return MobSight.IsClear(world, middle, top + 0.5f, player.Body.X, player.Body.Y);
+            for (int x = 0; x < Diver.Columns; x++)
+                if (MobSight.IsClear(world, at.X + x + 0.5f, top + 0.5f, player.Body.X, player.Body.Y))
+                    return true;
+            return false;
         }
     }
 }
