@@ -127,10 +127,13 @@ namespace Lantern.Rules
                 return new EdgeSpot(side, Math.Max(Low(side), Math.Min(High(side), along)));
             }
 
+            // Between the end of the top or bottom and the end of a side.
+            private const float Corner = FromTheSides - Inward;
+
             // Round the edge: the top to the right, the right side down, the bottom to the left, the left side up.
             private float Round(EdgeSpot at)
             {
-                float top = Length(Side.Top), right = Length(Side.Right);
+                float top = Length(Side.Top) + Corner, right = Length(Side.Right) + Corner;
                 switch (at.Side)
                 {
                     case Side.Top: return at.Along - Low(at.Side);
@@ -142,7 +145,7 @@ namespace Lantern.Rules
 
             private float Way(EdgeSpot from, EdgeSpot to)
             {
-                float whole = 2 * (Length(Side.Top) + Length(Side.Right));
+                float whole = 2 * (Length(Side.Top) + Length(Side.Right)) + 4 * Corner;
                 float one = Math.Abs(Round(from) - Round(to));
                 return Math.Min(one, whole - one);
             }

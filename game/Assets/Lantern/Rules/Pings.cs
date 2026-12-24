@@ -236,6 +236,9 @@ namespace Lantern.Rules
             float far = picture.Width + picture.Height;
 
             CellHit? wall = CellCast.First(world, you.X, you.Y, you.X + dx * far, you.Y + dy * far, 0, false);
+            // Where the World ends is no Block that one could point at.
+            if (wall is CellHit rim && (rim.Spot.X < 0 || rim.Spot.Y < 0 || rim.Spot.X >= world.Width || rim.Spot.Y >= world.Height))
+                wall = null;
             float nearest = float.MaxValue;
             if (wall is CellHit hit)
                 nearest = (float)Math.Sqrt((hit.X - you.X) * (hit.X - you.X) + (hit.Y - you.Y) * (hit.Y - you.Y));
