@@ -90,6 +90,145 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, guess.Place(new Spot(32, 9), BlockKind.Stone, BlockShape.Full, player, Nobody, out _));
         }
 
+        // The tests below have the Chunk (1, 1) from the start, which is Spots 32 to 63, and a small body in it.
+        private static Body At(float x, float y) => new Body(x, y, 0.8f, 0.8f);
+
+        [TestCase(80, 48, 63.6f, 48)]
+        [TestCase(10, 48, 32.4f, 48)]
+        [TestCase(48, 80, 48, 63.6f)]
+        [TestCase(48, 10, 48, 32.4f)]
+        public void ABodyStopsAtTheEdgeOfGroundThatHasNotArrived(float toX, float toY, float x, float y)
+        {
+            Arrive(new Chunk(1, 1));
+
+            AssertAt(x, y, arrived.Move(At(48, 48), toX, toY));
+        }
+
+        [Test]
+        public void WhereAllHasArrivedABodyMovesAsItLikes()
+        {
+            Arrive(new Chunk(1, 1));
+            Arrive(new Chunk(2, 1));
+
+            AssertAt(90, 40, arrived.Move(At(48, 48), 90, 40));
+            AssertAt(33, 63, arrived.Move(At(90, 40), 33, 63));
+        }
+
+        // Two Chunks with a missing one between them, in a row or in a column, gone through either way.
+        [TestCase(48, 48, 1, 0, 63.6f, 48)]
+        [TestCase(112, 48, -1, 0, 96.4f, 48)]
+        [TestCase(48, 48, 0, 1, 48, 63.6f)]
+        [TestCase(48, 112, 0, -1, 48, 96.4f)]
+        public void HoweverFastItGoesABodyNeverPassesThrough(float fromX, float fromY, int across, int up, float x, float y)
+        {
+            Arrive(new Chunk(1, 1));
+            Arrive(across != 0 ? new Chunk(3, 1) : new Chunk(1, 3));
+
+            // As far as a dash goes between two steps of the game, then far more than a Chunk at once.
+            foreach (float step in new[] { 22f / 50, 22f, 64f, 500f })
+            {
+                Body body = At(fromX, fromY);
+                for (int i = 0; i < 200; i++)
+                    body = arrived.Move(body, body.X + across * step, body.Y + up * step);
+
+                AssertAt(x, y, body);
+            }
+        }
+
+        [Test]
+        public void AlongTheEdgeABodyStillMovesAndFalls()
+        {
+            Arrive(new Chunk(1, 1));
+
+            AssertAt(63.6f, 40, arrived.Move(At(63.6f, 48), 70, 40));
+            AssertAt(40, 32.4f, arrived.Move(At(48, 32.4f), 40, 30));
+        }
+
+        [Test]
+        public void ACornerIsNotCut()
+        {
+            Arrive(new Chunk(1, 1));
+            Arrive(new Chunk(2, 1));
+            Arrive(new Chunk(1, 2));
+
+            AssertAt(70, 63.6f, arrived.Move(At(60, 60), 70, 70));
+        }
+
+        // A body on the line between two rows, or two columns, needs the ground of both.
+        [TestCase(2, 1, 80, 64, 63.6f, 64)]
+        [TestCase(2, 2, 80, 64, 63.6f, 64)]
+        [TestCase(1, 2, 64, 80, 64, 63.6f)]
+        [TestCase(2, 2, 64, 80, 64, 63.6f)]
+        public void EveryPartOfABodyCounts(int chunkX, int chunkY, float toX, float toY, float x, float y)
+        {
+            Arrive(new Chunk(1, 1));
+            Arrive(new Chunk(chunkX, chunkY));
+            bool across = toX == 80;
+            // The other Chunk under the body, so that it may stand where it starts.
+            Arrive(across ? new Chunk(1, 2) : new Chunk(2, 1));
+
+            AssertAt(x, y, arrived.Move(At(across ? 48 : 64, across ? 64 : 48), toX, toY));
+        }
+
+        [Test]
+        public void ABodyInGroundThatHasNotArrivedIsHeldStill()
+        {
+            Arrive(new Chunk(1, 1));
+            // All of it outside, and half of it.
+            foreach (Body body in new[] { At(16, 16), At(64, 48), At(48, 32) })
+            {
+                Assert.IsFalse(arrived.Has(body));
+                AssertAt(body.X, body.Y, arrived.Move(body, 48, 48));
+                AssertAt(body.X, body.Y, arrived.Move(body, body.X, body.Y - 10));
+            }
+
+            Arrive(new Chunk(2, 1));
+
+            Assert.IsTrue(arrived.Has(At(64, 48)));
+            AssertAt(70, 48, arrived.Move(At(64, 48), 70, 48));
+        }
+
+        // Somebody who stands on the edge is not in the ground beyond, though the numbers may say so by a hair.
+        [TestCase(63.61f, 48, 1, 0, 63.6f, 48)]
+        [TestCase(32.39f, 48, -1, 0, 32.4f, 48)]
+        [TestCase(48, 63.61f, 0, 1, 48, 63.6f)]
+        [TestCase(48, 32.39f, 0, -1, 48, 32.4f)]
+        public void AHairOverTheEdgeIsOnTheEdge(float fromX, float fromY, int across, int up, float x, float y)
+        {
+            Arrive(new Chunk(1, 1));
+            Body body = At(fromX, fromY);
+
+            Assert.IsTrue(arrived.Has(body));
+            // Further that way it is put back onto the edge, and along the edge it moves as it likes.
+            AssertAt(x, y, arrived.Move(body, fromX + across * 10, fromY + up * 10));
+            float alongX = fromX + Math.Abs(up) * 5, alongY = fromY + Math.Abs(across) * 5;
+            // It may come back by the hair.
+            AssertAt(alongX, alongY, arrived.Move(body, alongX, alongY), 0.011f);
+        }
+
+        [Test]
+        public void TheEdgeOfTheWorldHoldsNobody()
+        {
+            foreach (Chunk chunk in truth.Chunks)
+                Arrive(chunk);
+
+            // Against each side and past it: what stops a body there is the Frame, not this rule.
+            foreach (Body body in new[] { At(0.4f, 50), At(119.6f, 50), At(50, 0.4f), At(50, 99.6f), At(125, 105), At(-5, -5) })
+            {
+                Assert.IsTrue(arrived.Has(body), $"{body.X}, {body.Y}");
+                AssertAt(200, -100, arrived.Move(body, 200, -100));
+                AssertAt(-100, 200, arrived.Move(body, -100, 200));
+            }
+        }
+
+        private static void AssertAt(float x, float y, Body body, float within = 0.001f)
+        {
+            Assert.AreEqual(x, body.X, within, "across");
+            Assert.AreEqual(y, body.Y, within, "up");
+            Assert.AreEqual(0.8f, body.Width);
+            Assert.AreEqual(0.8f, body.Height);
+        }
+
         private void Arrive(Chunk chunk) => arrived.Receive(truth.Pack(chunk));
     }
 }
