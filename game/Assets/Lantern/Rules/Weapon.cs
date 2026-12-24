@@ -12,7 +12,9 @@ namespace Lantern.Rules
         /// <summary>A tap throws; holding on readies a second.</summary>
         Candle,
         /// <summary>A press throws; holding repeats. What is thrown flies by its own rules.</summary>
-        Throw
+        Throw,
+        /// <summary>One press, one use: holding is for something else.</summary>
+        Once
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -83,6 +85,9 @@ namespace Lantern.Rules
         public static readonly Weapon NineSkips = new Weapon(ItemKind.NineSkips, HandStyle.Throw, 0.08, 0, 0.58,
             new Power(4, 25f, 14f, 0f, 40f));
 
+        /// <summary>What it is in the floor and in the table; through ground and through air it is LowNote's to say.</summary>
+        public static readonly Weapon LowNote = new Weapon(ItemKind.LowNote, HandStyle.Once, 0.14, 0.20, 0.50, new Power(26, 5f));
+
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
         {
@@ -90,6 +95,7 @@ namespace Lantern.Rules
             ItemKind.Springbow => Springbow,
             ItemKind.PocketCandle => PocketCandle,
             ItemKind.NineSkips => NineSkips,
+            ItemKind.LowNote => LowNote,
             _ => null
         };
 

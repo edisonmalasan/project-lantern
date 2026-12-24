@@ -113,6 +113,10 @@ namespace Lantern.Rules
             return new HitAnswer(HitRefusal.None, SkipStone.Damage(stone.At(world, time).Skips), light);
         }
 
+        /// <summary>A player's PC says that a note of theirs struck.</summary>
+        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now) =>
+            throw new NotImplementedException();
+
         private void Throw(Blow blow, double now)
         {
             foreach ((int, int) gone in stones
