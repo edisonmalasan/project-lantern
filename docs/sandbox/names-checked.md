@@ -2,11 +2,13 @@
 
 By the Writer (AI), 2026-12-25, for [the lands](lands.md) and [their creatures](creatures.md). It lists only what was found. **Nothing is renamed by this sheet:** the Game Designer carries a change into the other sheets.
 
+**In short:** of about 300 names **three must change** (Spore Bat, Truffle, Moon Moth), one is your choice (the Cinder Grove), and six stand twice in our own sheets. Two of the first four lands are changed already.
+
 **How:** each bare name as an exact page title on 30 game wikis (Terraria, Silksong, Minecraft, Starbound, Don't Starve, Spyro, Mario, Pokémon, Zelda, World of Warcraft, Final Fantasy, Dungeons and Dragons and more), in the text of Terraria's wiki, and as the exact name of a game on Steam. As a test, *Zenith* went through each time and was found.
 
 **How strong:** **change** = the same kind of thing in a known game. **Your choice** = close, but not the same. **Stays** = an ordinary word, or something quite different.
 
-**What it cannot show:** a name that is only similar, a game without one of these wikis, other languages. No pictures were compared. It is no legal check.
+**What it cannot show:** a name that is only similar, a game without one of these wikis, other languages. No pictures were compared. It is no legal check. Where only an ordinary word was found, I did not read every page.
 
 ## The table
 
@@ -15,12 +17,55 @@ By the Writer (AI), 2026-12-25, for [the lands](lands.md) and [their creatures](
 | Long Meadow | **Gulp** | Spyro: one named boss, a large beast that somebody rides. Mario: a move of Yoshi's. Isaac: a pill. In Terraria a slime only says it as a sound | **Stays.** Nobody has it for a jelly creature, and it is an ordinary word | – |
 | Long Meadow | The Mower | Final Fantasy has a page of this name (I could not read what it is); Terraria has a Lawn Mower, a tool | Stays: an ordinary word | – |
 | Long Meadow | The Hedgehog | Many games have hedgehogs | Stays: the name of an animal | – |
-| Whitewood | **Icicle Bat** | Nobody by this name. But Terraria has the Ice Bat, a bat in its snow land | **Your choice.** One word away, same animal, same land. The body is our own | **Umbrella Bat:** open, it is an umbrella |
+| Whitewood | **Icicle Bat** | Nobody by this name. But Terraria has the Ice Bat, a bat in its snow land | One word away, same animal, same land. The body is our own | **Changed: Umbrella Bat** |
 | Whitewood | Northern Light | A lantern in Dungeons and Dragons; games on Steam | Stays: an ordinary word | – |
-| Singing Dunes | **Glassmaker** | Warframe: another name of Nihil, a boss who shuts people in glass. World of Warcraft: a creature | **Your choice.** Also glass, but a man and not a serpent, and it is a trade | **Pane Maker** |
+| Singing Dunes | **Glassmaker** | Warframe: another name of Nihil, a boss who shuts people in glass. World of Warcraft: a creature | Also glass, but a man and not a serpent | **Changed: Pane Maker** |
 | Singing Dunes | Dust Devil | World of Warcraft: a living whirlwind. Dungeons and Dragons: a spell that calls one. Games on Steam | Stays: it is the everyday word for a small whirlwind. The chair and the goat are ours | – |
 | Singing Dunes | Small Town, Loose End | Only parts of longer names of games | Stays | – |
 | Caverns | Mother Lode | World of Warcraft: a crashed airship | Stays: an ordinary word for a rich vein | – |
+
+| **Lampcaps** | **Spore Bat** | **Terraria: an enemy with exactly this name, in its mushroom land.** World of Warcraft: a kind of animal, the Sporebat | **Change.** Same name, same animal, same land | **Gill Bat:** it has gills under its wings |
+| **Lampcaps** | **Truffle** | **Terraria: the mushroom person who moves into the mushroom land.** Also a game on Steam | **Change.** Same name, same land | **Star Nose:** that is its nose |
+| **Black Above** | **Moon Moth** | **Don't Starve Together: a creature** | **Change.** Same name, same animal | **Crescent Moth** |
+| Small lands | The Cinder Grove | Slime Rancher: a spot on its map | **Your choice.** A place too, but a small one | The Whisper Grove |
+| Six own lands | Clash, The Sweeper, The Lump, The Nibble, Darner, The Tuner, Left and Right, Snail Street, Under the Weather | Pages in several games, none for a creature like ours | Stays. The Nibble: see the doubles | – |
+| Six own lands | Butter Side Down, Many Happy Returns, The Long Rest, Long Peel | Games on Steam, some only with a longer name | Stays: everyday phrases, and ours are creatures | – |
+| Six own lands | Picnic, Lightning Fields | Pokémon: two pages | Stays: ordinary words | – |
+| Shores, Big Green | Stage Fright, Small Island, Wild Rose, Potter's Wheel, Pan Pipes, Lost Explorer | Pages in several games; two games on Steam | Stays: ordinary words | – |
+| Bad Orchard, Throat, Hurry | Old Friend, House Hunter, Fit to Burst, Follower, Hiccup, The Itch, Show-Off | Pages in several games; two games on Steam | Stays: ordinary words | – |
+| Lampcaps, Library | Hearsay, Freshman, Bookworm, The Index | Bookworm is a word game and a title in many others | Stays: ordinary words | – |
+| Low Fires, High Islands | The Cook, Smoke Break, Thundercloud | Cooks everywhere; a thing in Mario Kart; a game on Steam | Stays | – |
+| Small and mixed lands | Hanging Pot | Terraria: a piece of furniture. Ours is an ant | Stays | – |
+| Small and mixed lands | Chorus, Hopscotch, Mirage, The Lid, The Cough, The Gossip | A plant in Minecraft; townspeople; two games on Steam | Stays: ordinary words | – |
+| Events | The Heavy, The Diva, The Broadside, Critic, Cartwheel, Long Division, Give and Take | Many pages, none for a mini boss like ours | Stays: ordinary words | – |
+| Fish | Whisker | Pages in three games | Stays | – |
+
+## Twice in our own sheets
+
+One name must mean one thing: a player will say it aloud to a friend. The first six I found on the way, the last three QA found.
+
+| Name | Is both | Keeps it | The other becomes |
+|---|---|---|---|
+| **Lights Out** | A World Event · a fish of the Lampcaps | The Event | **One by One:** the lights go out one after another |
+| **Held Breath** | An Accessory · a plant of the Lampcaps | The Accessory | **Full Cheeks** |
+| **Both Ends** | A First · a worm of the Bad Orchard | The First | **Two Minds:** its two heads never agree |
+| **Nibble** | A Resident · a Mob of the Picnic (The Nibble) | The Resident | **Bite by Bite:** the bites are all you see |
+| **Bundle** | What you drop when you fall · a spider of the Webs | What you drop | **Grey Parcel** |
+| **Gone Already** | The boss of the Hurry · its fish (Already Gone) | The boss | **Too Early:** you catch it before it bites |
+| Long String | A material · an Accessory · a bow | The material | **Done:** the Game Designer has *Knee Thread* and *Harp Shot*. Both searched, found nowhere |
+| Iron Sand | A Block · a gun | The Block | **Done:** *All Back.* Searched, found nowhere |
+| Bog Oak | A material · a heavy weapon | The material | **Done:** *Soaked Log.* Searched, found nowhere |
+
+## Great-Uncle Gulp's four weapons
+
+They have [a body of jelly](boss-fights.md#8-waking-him-and-what-he-gives) now. All four names were searched and found nowhere.
+
+| Was | Now | Why |
+|---|---|---|
+| Soft Hammer | **Pond on a Stick** | That is what it is |
+| Seal Gun | **Stay There** | What you say to a Mob on the wall |
+| Ten Wicks | **Ten Drops** | Ten, each to its own target |
+| Moulded Friend | **Little Uncle** | He is related |
 
 ## Found nowhere
 
@@ -31,5 +76,15 @@ By the Writer (AI), 2026-12-25, for [the lands](lands.md) and [their creatures](
 **Singing Dunes:** Sand Gulp, Kind Shade, Nobody's Tracks, Pantomime Camel, Dry Well, Wall Picture, Which End?, Four-Hump, Creased One, Everybody's Bones, Old Sandglass.
 
 **Caverns:** Cave Gulp, Scatter Stone, Stone Beard, Layer Worm, Geode Crab, Night Water, All Ears, Nine Hundred Years, Glass Newt, Loose Fossil, The Lodger, Slow Heart, Bow of Himself, Holds the Roof, Go Away.
+
+**Our six own lands:** Leaf Carp, Peeping Burr, Smoke Fox, Walking Larder, The Last Green Leaf, Three Hundred Feet, Full Antlers, Old Rustle, Jam Bomber, The Last Olive, Only a Sparrow, Not Quite Salad, Triple Decker, Upside Heron, Pond Bearer, Fog Knitter, Not a Raft, Old Stopper, Squeeze Ox, Cello Hopper, Pipe Choir, The Tune in Your Head, Sleeve, Hole Moth, Snap Pin, Key Jelly, Five Fingers, High Jumper, Both Sides of the Zip, Iron Fleece, Weather Hen, Curious Ball, Thunder Strider, Strike Glass, Needle Beetle, Everything Sticks, Leaf Deep, Loose Fen, Loud Range, Lost Coat, and the bosses Wrong Way Up, Off It Goes, The Big Finish, Dropped Stitch, After the Flash.
+
+**Shores, Big Green, Bad Orchard, Throat, Hurry, Lampcaps, Library:** Mostly Claw, Long Swallow, Evening Grass, Loose Reef, Bone Sailor, Sea Raiders, Nice and Warm, Out Goes the Tide, Leaf Gulp, Second Taste, Three Arms, Ripe Swarm, Forty Eyes, Five in a Pod, Branch Fish, Borrowed Legs, The Hollow Fig, Cider Wasp, Wool Gatherer, Rotten Gulp, Hollow Sleeper, Prize Pumpkin, Pearl Mother, The Grafter, Jaw Bird, Floor Tongue, Walking Belly, Leaning Hair, Pale Cells, Lamp Sucker, Milk Tooth, Lifelong Colt, Quicker Than You, Soap Gulp, Moon Snail, Watching Tail, Same Again, Shy Wish, Last One In, Button Boys, Garden Beetle, Old Cap, Thirteen in a Ring, Candle Wizard, Biting Book, Over Your Shoulder, Ink Gulp, Hush-Hush, Professor of Fire, Four Lessons, Straight Line, Suit of Armour, Behind the Paper.
+
+**Toad Court, Low Fires, High Islands, Black Above, the small and the mixed lands:** Pike Toad, Drummer Toad, Water Ox, Spout Snake, Window Fish, Kept Dragonfly, Tadpole Prince, The Yoke, Real Firefly, Hot Gulp, Two-Mouthed Imp, Slag Serpent, Ring-Horn, Supper Imps, Always Cold, Signed Skin, Looks Like a Sheep, Kite and Warden, Never Lands, Loose Laundry, Falling Dusk, Island Tick, Flight of One, Hollow Serpent, Little Visitor, Legs from Above, Wrong Shadow, Star Jelly, Slow Orbit, Somebody Else's Tree, Comet Dog, The Shape of a Beast, Honey Ant, Hard to Please, Pillar Man, Lace Maker, Star Crumb, Wasp Block, Dried String, Hot Heap, Chatter Jaw, Gum Vine, Ice Pair, Striped Light, Minute Flower, Year Ring, Walking Step, Sand Butler, Long Drink, Creeping Rug, Blot, The Kneeler, Dust Dancer, The Draught, Spare Blanket, Still Drop, Backwards Bird, Stubborn Stone, Moss Hound, Chimney Cat, Charcoal Stub, Slow Ember, Little Pull, The House Oak, The Tucked-In Tomb, The Shared Water, The Glow Rugs, The Stopped Shrine, Somebody's Cabin.
+
+**The Events' mini bosses:** Quick Study, Between the Wings, One Note Less, What's Yours, The Green Mother, Tin Duck, Mirror People, Night Cart, Shrine Guard, Head Gardener. **Fish:** Ditch Perch, Slow Char, Mud Sleeper, Coin Ray, Leaping Tetra, Tipsy Roach, Pale Gulper, Lamp Carp, Ink Eel, Court Carp, Slag Pike, Cloud Trout, Moon Bream, Copper Tench, Humming Char, Lint Fish, Crackle Eel.
+
+**The new names above:** Umbrella Bat, Pane Maker, Gill Bat, Crescent Moth, Full Cheeks, Two Minds, Bite by Bite, Grey Parcel, The Whisper Grove. *Star Nose* is a small game for two in WarioWare; *One by One* has a page in World of Warcraft's wiki and is a game on Steam; *Too Early* only stands in ordinary sentences. All three can be used.
 
 **Searched on 2026-12-24 already** ([the result](lands.md#names-that-changed)): the names of these four lands, and their bosses Tall Goodnight, Nobody Home, Slow Winter, Neverback and The Other Two.

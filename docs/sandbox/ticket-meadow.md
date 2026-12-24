@@ -98,6 +98,7 @@ Three drawings, the cottages, and the crooked house at its new column.
 **True of every World:**
 - the pond green as above: the 48 with its walls, the basin, two hooks, nothing in columns 16 to 40 of the green, no stone in rows 183 to 190;
 - the mill on its hill and the dead tree in its wood, whole and overlapping nothing;
+- **two signposts,** one within 8 columns of each border (208 and 591), on solid ground, overlapping nothing, passed without digging; each knows which land lies beyond it (the words are the Writer's; [why](first-two-hours.md));
 - 4 cottages with 8 or more beds; the crooked house whole, both doors passable without digging;
 - every find in them can be reached and left without digging;
 - anyone in the basin can walk out.

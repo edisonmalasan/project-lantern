@@ -148,7 +148,7 @@ Four players with helpers could hide every warning. So:
 | – | **Buzz Button** | It hums on one spot in front of you: the hit in three thirds |
 | – | **Coat Hanger** | Out 5 Blocks and back, half each way. Nothing to catch |
 | – | **Letter Opener** | One quick stab. No second material from it |
-| – | **Soft Hammer** | From above, always as if of stone: heavy, a wide push |
+| – | **Pond on a Stick** | From above, always as if of stone: heavy, a wide push |
 | – | **Left Hanging** | A cut across. It does not stay in the air |
 | – | **Falling Short** | The stab, and all its pieces fly out in a fan, 3 Blocks |
 | – | **Ice Tongs** | They snap shut: Cold. Nobody is carried |

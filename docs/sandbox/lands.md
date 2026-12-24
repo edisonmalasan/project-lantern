@@ -91,7 +91,7 @@ Terraria has none of these. Each has **one thing you do there with your feet or 
 |---|---|---|---|
 | **Butter Side Down** | day | hop | The heel of a loaf that snaps like a jaw, with butter for a tongue. **It always lands on the buttered side,** slides on, and lies there helpless. Everybody sees it coming, it too |
 | **Jam Bomber** | day | fly | A wasp so full of jam that it is a flying jar: you see the jam slop from side to side, and it flies as the jam goes. Where it is hit, everything sticks, wasp and all |
-| **The Nibble** | night | walk | You see no creature, only the bites: one after another out of the ground, in a row towards you, with crumbs hanging in the air where its whiskers are. Throw flour or sugar, and there it is, very fat and very ashamed |
+| **Bite by Bite** | night | walk | You see no creature, only the bites: one after another out of the ground, in a row towards you, with crumbs hanging in the air where its whiskers are. Throw flour or sugar, and there it is, very fat and very ashamed |
 | **Many Happy Returns** | night | walk | A small cake with one lit candle tiptoes after you. When the candle has burned down, it goes off. Blow it out first, and you have a wish: a coin, a heal, or another cake |
 | **Long Peel** | below | climb | An apple peel in one long spiral, without an apple. It draws itself in and shoots out like a spring. Hold one end with the thread, and it is a spring for you |
 | **The Last Olive** | rare | roll | Everybody wants it, also the other creatures. It rolls off every fork. If you get it, they all applaud |
@@ -164,7 +164,7 @@ Terraria has none of these. Each has **one thing you do there with your feet or 
 | | Afraid or in awe of | Mainly a joke |
 |---|---|---|
 | Leaf Deep | Three Hundred Feet, The Sweeper; Full Antlers (awe) | Leaf Carp |
-| Picnic | Only a Sparrow, The Nibble; Not Quite Salad (awe) | Butter Side Down, The Last Olive |
+| Picnic | Only a Sparrow, Bite by Bite; Not Quite Salad (awe) | Butter Side Down, The Last Olive |
 | Loose Fen | Upside Heron, Left and Right, Not a Raft; Snail Street (awe) | – |
 | Loud Range | The Long Rest; Cello Hopper (awe) | Clash |
 | Lost Coat | The Lump, High Jumper; Hole Moth (awe) | Five Fingers |
@@ -195,11 +195,11 @@ Every small land of Terraria has ours, each with a rule of its own. Those with a
 | **The Hanging Rain** | The Aether | one, far to one side | Rain that stopped in mid-air under a sky with too many moons, over a pool without a bottom | **The drops are steps.** What you throw into the pool comes back as something else that is worth the same | **Still Drop:** one of the drops has a fish in it, and swims off, drop and all. **Backwards Bird:** it flies tail first, and its lost feathers come back to it. What it did last, it takes back, hits too | 3 |
 | **Old Bones** † | Graveyard | 6 memorial lamps | Mist, crooked stones, crows | **Nothing here harms who walks.** Run, and you are taken for something to chase | **Stubborn Stone:** a memorial stone that keeps turning so that you can read it, and so stands in every way. The line on it is about you. **Moss Hound:** one of the green mounds gets up. A long low animal with ears that lie on the ground to both sides; it hears with them who comes. Moss has grown over it, so long has it lain here, and tears softly as it rises. Hold out your thread: it takes the end in its mouth and leads you to your last lamp. Run, and it runs too, and so do all the other mounds. Hurt, it lies down among them, and which one was it? | 5 |
 | **A Town of Ours** † | Town | 3 Residents near each other | Bunting between the roofs, smoke, lit windows, somebody humming | **No Mob crosses the line of the lamps** ([a town](living-world.md#a-town-step-5)) | Both are kind. **The Gossip:** a flock of folded notes that flutters from house to house. Catch one, and you know what somebody wishes for. **Chimney Cat:** a cat of smoke on every chimney where somebody is at home | 5 |
-| **The Cinder Grove** | Ash Forest | Low Fires, at both ends | Grey trees with leaves of ash, very quiet. A breath, and a tree is gone | **What you touch falls to dust,** once. Each way through can be used by one | **Charcoal Stub:** a burnt tree stump on its roots, worn to a point like a pencil. Where it walks it draws a line, and a line burns when it is finished. Rub out a piece. **Slow Ember:** a flower that opens when somebody whispers, and shoots when somebody shouts | 6 |
+| **The Whisper Grove** | Ash Forest | Low Fires, at both ends | Grey trees with leaves of ash, very quiet. A breath, and a tree is gone | **What you touch falls to dust,** once. Each way through can be used by one | **Charcoal Stub:** a burnt tree stump on its roots, worn to a point like a pencil. Where it walks it draws a line, and a line burns when it is finished. Rub out a piece. **Slow Ember:** a flower that opens when somebody whispers, and shoots when somebody shouts | 6 |
 | **Honeypot Nest** | Bee Hive | Big Green, below | Golden halls. Ants with bellies full of honey hang from the roof like lamps | Honey holds you, and heals you while it does | Honey Ant, Hanging Pot | 4a |
 | **The White Stage** | Marble Cave | Caverns | White halls and broken columns, a theatre of statues | **The curtain:** it falls every minute, and when it rises the scene has changed | Chorus, Hard to Please | 5 |
 | **The Black Steps** | Granite Cave | Caverns | Six-sided pillars of black basalt with blue sparks between them | Pillars sink under you and lift their neighbour | Pillar Man, Hopscotch | 5 |
-| **The Webs** | Spider Nest | Caverns | Grey curtains of web, wrapped bundles, eggs | Threads hold you, and yours holds on theirs | Lace Maker, Bundle | 3 |
+| **The Webs** | Spider Nest | Caverns | Grey curtains of web, wrapped bundles, eggs | Threads hold you, and yours holds on theirs | Lace Maker, Grey Parcel | 3 |
 | **Star Crater** | Meteorite | wherever it fell | A smoking hole, glassy ground, stones that hum | **Everything loose circles the middle** | Star Crumb. **Little Pull:** a tiny star with a great pull. Spoons, pebbles, coins and you go round it. Feed it something large, and it is full | 5 |
 
 ### Terraria's list, line by line
@@ -220,7 +220,7 @@ Held against section 2 of [the user's list](../research/terraria-features.md), 2
 | Infected and hallowed deserts and ice | [The mixed lands](#the-mixed-lands), and the jungle on top |
 | Dungeon, Jungle Temple | The Locked Library, The Toad Court |
 | Glowing Mushroom, also made by players | The Lampcaps |
-| Underworld with Ruined Houses, Ash Forest | The Low Fires, The Cinder Grove |
+| Underworld with Ruined Houses, Ash Forest | The Low Fires, The Whisper Grove |
 | Living Trees, Pyramids, Oasis, Bee Hives, Marble, Granite, Spider Nests, Moss, Sword Shrines, Cabins, Meteorites, Aether | [The small lands](#the-small-lands-inside-the-others), one for each |
 | Town, Graveyard | A Town of Ours, Old Bones |
 | Lands built by players | [They count like natural ones](#which-land-a-place-is). Our own six too, but for the Loose Fen, whose rafts are no Blocks |
@@ -387,7 +387,7 @@ The page of sketches the user saw has the old names.
 | **Hollow Sleeper** | below | plant or fungus | walk | Mould grew round a sleeping deer. The deer got up one day and went. The mould got up too | new |
 | **Prize Pumpkin** | rare | plant or fungus | root | Enormous, perfect, and it wants to be carried to the scales | new |
 | **Pearl Mother** | after | insect | fly | A fly as large as a sheep carries her eggs on her back, clear as pearls, and in each one something turns round and looks at you | new |
-| **Both Ends** | after, below | worm | worm | A worm with a head at each end, and they are not of one mind | new |
+| **Two Minds** | after, below | worm | worm | A worm with a head at each end, and they are not of one mind | new |
 
 ### The Throat
 
@@ -429,12 +429,12 @@ All of it comes after the Turning Point.
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
 | **Button Boys** | day | plant or fungus | walk | One runs away from you; ten climb on each other's shoulders and are somebody | new |
-| **Held Breath** | day | plant or fungus | root | It holds its breath when you come, and cannot do that for long | new |
+| **Full Cheeks** | day | plant or fungus | root | It holds its breath when you come, and cannot do that for long | new |
 | **Garden Beetle** | night | insect | walk | A beetle that keeps a garden: shining caps on its back, and it feeds them | new |
-| **Spore Bat** | night | beast | fly | Under its wings it has gills like a mushroom, and out of them it snows | new |
+| **Gill Bat** | night | beast | fly | Under its wings it has gills like a mushroom, and out of them it snows | new |
 | **Hearsay** | below | plant or fungus | climb | White threads run along every wall, and what one of them has felt, all know | 2 |
-| **Lights Out** | below (water) | fish | swim | The lake is full of soft lights. One after another goes out, towards you | new |
-| **Truffle** | rare | beast | walk | It looks for what is buried, because it was born down there | new |
+| **One by One** | below (water) | fish | swim | The lake is full of soft lights. One after another goes out, towards you | new |
+| **Star Nose** | rare | beast | walk | It looks for what is buried, because it was born down there | new |
 | **Old Cap** | after | giant | walk | He is as large as a hill, and a village lives on his hat | new |
 
 ### The Locked Library
@@ -513,7 +513,7 @@ There is no day or night in it. "Later" is after Late Bloomer, when the night sh
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **Moon Moth** | below | insect | fly | It eats light, and on its wings you see the moon it has just eaten | 5 |
+| **Crescent Moth** | below | insect | fly | It eats light, and on its wings you see the moon it has just eaten | 5 |
 | **Wrong Shadow** | day | from elsewhere | walk | On the pale ground walks a shadow, and there is nothing that throws it | new |
 | **Star Jelly** | night | sea creature | float | A bell as large as a house, with a day in it | new |
 | **Slow Orbit** | night | from elsewhere | float | Five smooth black stones go round a point in which there is nothing | new |
@@ -555,7 +555,7 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 | **Pillar Man** | Black Steps | elemental | walk | Folds into a pillar when hit | new |
 | **Hopscotch** | Black Steps | elemental | float | A spark plays from pillar to pillar, and never steps on the lines | new |
 | **Lace Maker** | The Webs | insect | climb | She works at a web like lace, and you are standing in the pattern | new |
-| **Bundle** | The Webs | insect | mouth | One of the wrapped bundles moves | new |
+| **Grey Parcel** | The Webs | insect | mouth | One of the wrapped bundles moves | new |
 | **Star Crumb** | Star Crater | from elsewhere | fly | Flies straight through the ground to where you stand | new |
 
 ### The Sunk City
@@ -690,7 +690,7 @@ Three for each, 2026-12-25. Rules only: no numbers, names not searched, no recip
 | 2 | Wick Snipper | Stays in the city. Rule also in Hearsay and the Geode Crab |
 | 3 | Downpipe | Stays in the city. Rule also in Which End? and the Window Fish |
 | 4 | Silt Diver | Stays in the city. Rule also in the Chimney Mole and All Ears |
-| 5 | Moth Lamp | Stays in the city. Rule also in the Moon Moth |
+| 5 | Moth Lamp | Stays in the city. Rule also in the Crescent Moth |
 | 6 | Button Thief | Stays in the city. Rule also in the Cutlery Magpie |
 | 7 | Lost Postman | Stays in the city. Rule also in the Lost Explorer |
 | 8 | Salvage Crane | Stays in the city's water. Rule also in the Bone Sailor |
@@ -757,7 +757,7 @@ Three for each, 2026-12-25. Rules only: no numbers, names not searched, no recip
 
 | Boss now | Its weapons in our sheets | What becomes of them |
 |---|---|---|
-| Great-Uncle Gulp | Soft Hammer, Seal Gun, Ten Wicks, Moulded Friend | New bodies, of jelly. Ten Wicks becomes ten drops |
+| Great-Uncle Gulp | Soft Hammer, Seal Gun, Ten Wicks, Moulded Friend | Done: *Pond on a Stick, Stay There, Ten Drops, Little Uncle,* all of jelly |
 | The Raw Nerve | Left Hanging, Flash Pan, Negative, Familiar Wings | New bodies: they were made for a camera |
 | The Last Bite | Falling Short, Rivet Gun, Weak Spot, Lift Boy | New bodies: they were made for a lift |
 | Slow Winter | Ice Tongs, Fragile, Cold Breath, Shovel Men | Cold Breath stays. The others get new bodies: rope, crates, snow and ice |
@@ -817,17 +817,17 @@ The Hush and the Crumble are gone as names of sick ground, and the Hurry is now 
 | Way of moving | Exists? | Who uses it, of those written anew | Of the other lands, for example |
 |---|---|---|---|
 | **Walk,** rush, leap | yes | Hill Ram, Crowcoat, Potted Guard, Moon Wolf; Seven Coats, Still Coming, Warm-Hearted, Thaw Mammoth; Kind Shade, Small Town, Nobody's Tracks, Pantomime Camel, Loose End, Four-Hump, Everybody's Bones; Stone Beard, Geode Crab, Bow of Himself, Holds the Roof | Mostly Claw, Fit to Burst, Ring-Horn, Same Again; Everything Sticks |
-| **Runs away** (the Button Thief's) | yes | The Lodger; Summer Beetle, on walls | Truffle |
+| **Runs away** (the Button Thief's) | yes | The Lodger; Summer Beetle, on walls | Star Nose |
 | **Float** | yes | The Mower, Northern Light, Dust Devil, Creased One, Night Water | Evening Grass, Star Jelly, Slow Orbit |
 | **Dig** | yes | Chimney Mole, Nine Breaths | Island Tick |
-| **Mouths** | yes | Which End? | Window Fish, Bundle |
+| **Mouths** | yes | Which End? | Window Fish, Grey Parcel |
 | **Hop** | new | all Gulps, Standing Puddle | Walking Belly, Pike Toad |
 | **Fly** and swoop | new | Dandelion Owlet, Cutlery Magpie, Umbrella Bat, Kind Shade, Scatter Stone | Never Lands, Jaw Bird, Kept Dragonfly |
 | **Climb** | new | Summer Beetle, Wall Picture, Nine Hundred Years, Glass Newt | Forty Eyes, The Index |
 | **Root:** stays, reaches out | new | Dry Well, Slow Heart, Go Away | Second Taste, Floor Tongue, Somebody Else's Tree |
 | **Roll** | new, small | The Snorer, Loose Fossil; the boss Neverback | Potter's Wheel |
 | **Swim** | new, needs water | Saw Pike, All Ears | Loose Reef, Nice and Warm |
-| **Worm** | new, large | Pane Maker, Layer Worm; the Mother Lode | Both Ends, Slag Serpent |
+| **Worm** | new, large | Pane Maker, Layer Worm; the Mother Lode | Two Minds, Slag Serpent |
 
 **Eyes that shine in the dark mean "this one attacks"** (the Art Director). Small harmless animals never have them. Four of those written anew attack without them, on purpose: Nine Breaths, Nobody's Tracks, Still Coming and Nine Hundred Years.
 
@@ -930,7 +930,7 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 - **The Locked Library, the Toad Court, the Webs** (webs are no Blocks) and **the halls of bosses.**
 - **The natural Shores,** where the recipe has them: under deep water there is too little ground to count. A World without Shores has other lands at its edges.
 - **The Loose Fen,** because rafts are no Blocks. So players cannot build one.
-- **Small lands with a rectangle each:** the House Oak (the trunk inside, not the crown), the Tucked-In Tomb, the Shared Water (the pool and 12 to each side), the Stopped Shrine, Somebody's Cabin, the Hanging Rain, and the Cinder Grove at both ends of the Low Fires.
+- **Small lands with a rectangle each:** the House Oak (the trunk inside, not the crown), the Tucked-In Tomb, the Shared Water (the pool and 12 to each side), the Stopped Shrine, Somebody's Cabin, the Hanging Rain, and the Whisper Grove at both ends of the Low Fires.
 - **What lies high up or deep down** goes across the whole width, and a smaller place inside it wins. First guesses for the World of 600 rows, the Level Designer decides: **Low Fires** rows 0 to 69, **High Islands** 500 to 559, **Black Above** 560 and up. A lower World takes the same shares.
 - **An old World** is one single fixed place: the Sunk City.
 
