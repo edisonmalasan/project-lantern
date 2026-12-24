@@ -75,3 +75,13 @@ The list of the first World has 216 names now.
 - **Steam** asks us to state AI-made pictures in the game, and shows it on the store page ([what we found](../research/concept-competitors-and-name.md)). That concerns what is drawn already as well. How far such pictures can be protected as ours is not checked. Both are for the user to know before many are made.
 
 **The more important half is not the paint.** Of the seven questions, six are about the idea, the outline and how it moves. A strange creature drawn as code beats an ordinary one painted. So the new sheets of the Game Designer count in either case.
+
+## Can the PC carry it? (the Lead Programmer, 2026-12-25; on paper, nothing measured)
+
+**About 20 stiff parts for each creature: nothing against it, on three conditions.**
+
+- **Memory:** painted sheets are compressed (BC7), about 1 MB for each kind if its parts fit on 1024 x 1024; uncompressed, as our sheets are now, it is 4 MB. Kinds count, not Mobs: 30 of one kind share a sheet. Only the lands nearby are loaded. The Art Director looks at a compressed sheet, because soft edges can suffer.
+- **Drawing:** 30 Mobs with 20 parts are 600 sprites, which is not many. One sheet for each kind and one sorting group for each Mob.
+- **Moving them** costs more than drawing. Mobs off the screen are not moved, far ones may be simpler. **Measure 30 Mobs in a built game on the weakest PC before many are painted.**
+
+**Great-Uncle Gulp's skin that bends: reasonable,** a ticket of its own. A flat grid of about 12 x 6 fields with the painting on it, pulled by 8 to 12 points that our code moves, as the cloaks swing now. To try first: whether our 2D light falls on it as on a sprite. The skin is only a picture; what hurts and what can be hit stays a plain shape that the Host knows, and the drawing must cover it.

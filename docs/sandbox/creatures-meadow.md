@@ -316,4 +316,4 @@ Made on 2026-12-25 for the Producer, a proof and not yet judged by the user. **T
 | The Mower | float in a line | **yes, the Moth Lamp's floating** | – | cuts grass and grows by it |
 | The Hedgehog | walk, roll | rolling: no | – | the ring, the gate |
 
-The old draft of [families](lands.md#6-what-is-new-work) holds for how they move only.
+All ways of moving side by side: [lands.md, section 6](lands.md#6-what-is-new-work).
