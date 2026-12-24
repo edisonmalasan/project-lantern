@@ -72,7 +72,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(Says("Only through air: ([0-9]+), and ([0-9]+) Blocks far"),
                 new double[] { LowNote.InAir, LowNote.Air });
             CollectionAssert.AreEqual(Says("([0-9.]+) Blocks from the face of the first solid Block"), new double[] { LowNote.Through });
-            CollectionAssert.AreEqual(Says("along the note's line, up to ([0-9]+) Blocks"), new double[] { LowNote.Listens });
+            CollectionAssert.AreEqual(Says("up to ([0-9]+) Blocks away, the hollow answers"), new double[] { LowNote.Listens });
             CollectionAssert.AreEqual(Says("no further than ([0-9]+) Blocks from you"), new double[] { LowNote.Hears });
         }
 
