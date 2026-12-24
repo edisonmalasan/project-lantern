@@ -180,9 +180,8 @@ namespace Lantern.Tests.Rules
             Tap(Began);
             Tap(Began + 0.05);
             Tap(Began + Use + 0.02);
-            Advance(Began + 2);
             Tap(Began + Use + 0.02 + Use);
-            Advance(Began + 3);
+            Advance(Began + 2);
 
             CollectionAssert.AreEqual(new[] { 1, 1, 2 }, Swings());
         }
@@ -340,8 +339,8 @@ namespace Lantern.Tests.Rules
             Tap(Began + 0.30);
             Advance(Began + 2);
 
-            Assert.AreEqual(new[] { 0.15, 0.52 }.Sum(), heard.Where(one => one.Kind == HandEventKind.Blow).Sum(one => one.At - Began), 1e-9);
-            Assert.AreEqual(2, Swings().Length);
+            Assert.AreEqual("Started 1/1 0.00, Click 1/1 0.15, Blow 1/1 0.15, Over 1/1 0.15, Ready 1/1 0.37, " +
+                "Started 2/1 0.37, Click 2/1 0.52, Blow 2/1 0.52, Over 2/1 0.52, Ready 2/1 0.74", Said());
         }
 
         [Test]

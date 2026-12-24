@@ -70,6 +70,16 @@ namespace Lantern.Rules
         private int use, strength;
         private double blowAt, overAt, readyAt;
 
+        // A wound weapon between its start and its shot: when the winding began, the clicks heard, and whether the finger
+        // has left, so that the shot goes by itself at the first click.
+        private bool winding, released;
+        private double windFrom;
+        private int clicks;
+
+        // The candle: whether the finger has stayed since the press, when it will glow, and whether it does.
+        private bool sticky, glowing;
+        private double glowAt = double.PositiveInfinity;
+
         // The beat: the swings on it so far, the end of the last swing's rest, and the first press since it began.
         private int count;
         private double beatEnd = double.NegativeInfinity;
@@ -85,6 +95,8 @@ namespace Lantern.Rules
         public IReadOnlyList<HandEvent> Press(double at)
         {
             List<HandEvent> events = Run(at);
+            if (held)
+                return events;
             held = true;
             judged ??= now;
             if (!busy)
@@ -100,7 +112,26 @@ namespace Lantern.Rules
         public IReadOnlyList<HandEvent> Release(double at)
         {
             List<HandEvent> events = Run(at);
-            held = false;
+            held = sticky = false;
+            glowAt = double.PositiveInfinity;
+            if (winding)
+            {
+                if (clicks > 0)
+                    Shoot(now);
+                else
+                {
+                    // A tap: the shot is settled, and leaves at the first click.
+                    released = true;
+                    readyAt = windFrom + ClickStep + weapon.Hit + weapon.Rest;
+                }
+                Run(events);
+            }
+            else if (glowing)
+            {
+                glowing = false;
+                Throw(events);
+                Run(events);
+            }
             return events;
         }
 
@@ -113,19 +144,28 @@ namespace Lantern.Rules
         }
 
         /// <summary>A knockback breaks a start off as a dash does, and puts out the candle's glow.</summary>
-        public IReadOnlyList<HandEvent> Knockback(double at) => throw new NotImplementedException();
+        public IReadOnlyList<HandEvent> Knockback(double at)
+        {
+            List<HandEvent> events = Run(at);
+            BreakOff(events);
+            PutOut();
+            return events;
+        }
 
         /// <summary>A fall, a heal, a snare or the pause menu: it forgets the button and the beat as well.</summary>
         public IReadOnlyList<HandEvent> Break(double at)
         {
             List<HandEvent> events = Run(at);
             BreakOff(events);
+            PutOut();
             held = false;
             ForgetTheBeat();
             return events;
         }
 
         public IReadOnlyList<HandEvent> Advance(double now) => Run(now);
+
+        private double ClickStep => weapon.Start / weapon.Strengths;
 
         private List<HandEvent> Run(double at)
         {
@@ -137,28 +177,75 @@ namespace Lantern.Rules
 
         private void Run(List<HandEvent> events)
         {
-            while (busy)
-                if (!struck && blowAt <= now + Same)
+            while (true)
+                if (winding)
+                {
+                    double due = windFrom + (clicks + 1) * ClickStep;
+                    if (clicks == weapon.Strengths || due > now + Same)
+                        break;
+                    strength = ++clicks;
+                    Say(events, HandEventKind.Click, due);
+                    if (released)
+                        Shoot(due);
+                }
+                else if (busy && !struck && blowAt <= now + Same)
                 {
                     struck = true;
                     Say(events, HandEventKind.Blow, blowAt);
+                    if (weapon.Style == HandStyle.Candle && sticky)
+                        glowAt = blowAt + StickHold;
                 }
-                else if (!over && overAt <= now + Same)
+                else if (busy && struck && !over && overAt <= now + Same)
                 {
                     over = true;
                     Say(events, HandEventKind.Over, overAt);
                 }
-                else if (readyAt <= now + Same)
+                else if (busy && over && readyAt <= now + Same)
                 {
                     busy = false;
                     Say(events, HandEventKind.Ready, readyAt);
                     if (remembered)
                         Begin(readyAt, true, events);
-                    else if (held && weapon.Style == HandStyle.Swing)
+                    // Holding repeats a swing and winds a bow. The candle's holding is its trick.
+                    else if (held && weapon.Style != HandStyle.Candle)
                         Begin(readyAt, false, events);
+                }
+                else if (glowAt <= now + Same)
+                {
+                    glowing = true;
+                    Say(events, HandEventKind.Glow, glowAt);
+                    glowAt = double.PositiveInfinity;
                 }
                 else
                     break;
+        }
+
+        // The wound weapon lets fly, as tight as it was heard to be.
+        private void Shoot(double at)
+        {
+            winding = false;
+            blowAt = at;
+            overAt = blowAt + weapon.Hit;
+            readyAt = overAt + weapon.Rest;
+        }
+
+        // The candle's second flame: a use of its own that flies at once.
+        private void Throw(List<HandEvent> events)
+        {
+            strength = 2;
+            use = nextUse();
+            busy = true;
+            struck = over = remembered = false;
+            blowAt = now;
+            overAt = blowAt + weapon.Hit;
+            readyAt = overAt + weapon.Rest;
+            Say(events, HandEventKind.Started, now);
+        }
+
+        private void PutOut()
+        {
+            sticky = glowing = false;
+            glowAt = double.PositiveInfinity;
         }
 
         private void Begin(double at, bool pressed, List<HandEvent> events)
@@ -177,9 +264,25 @@ namespace Lantern.Rules
             busy = true;
             struck = over = remembered = false;
             judged = null;
-            blowAt = at + weapon.Start;
-            overAt = blowAt + weapon.Hit;
-            readyAt = overAt + weapon.Rest;
+            sticky = held;
+            glowing = false;
+            glowAt = double.PositiveInfinity;
+            if (weapon.Style == HandStyle.Wound)
+            {
+                // When it shoots is not known before the finger leaves, unless it has left already.
+                winding = true;
+                windFrom = at;
+                clicks = 0;
+                released = !held;
+                blowAt = overAt = double.PositiveInfinity;
+                readyAt = released ? at + ClickStep + weapon.Hit + weapon.Rest : double.PositiveInfinity;
+            }
+            else
+            {
+                blowAt = at + weapon.Start;
+                overAt = blowAt + weapon.Hit;
+                readyAt = overAt + weapon.Rest;
+            }
             beatEnd = readyAt;
             Say(events, HandEventKind.Started, at);
         }
@@ -188,6 +291,7 @@ namespace Lantern.Rules
         {
             if (!busy || struck)
                 return;
+            winding = false;
             struck = over = true;
             readyAt = now + BrokenRest;
             ForgetTheBeat();
