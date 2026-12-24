@@ -60,6 +60,12 @@ new = 'public bool HasSent(Spot spot) => sent.Count > 0;'
 # How much, and when.
 
 [[break]]
+name = "the first asking has all that may be saved"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'private double saved = MostSaved,'
+new = 'private double saved = 0,'
+
+[[break]]
 name = "no more than 32,000 bytes a second"
 file = "game/Assets/Lantern/Rules/ChunkSender.cs"
 old = 'BytesASecond = 32_000;'
@@ -81,13 +87,37 @@ new = 'MostSaved = 20_000;'
 name = "unused time does not pile up"
 file = "game/Assets/Lantern/Rules/ChunkSender.cs"
 old = 'Math.Min(MostSaved, saved + (now - asked) * BytesASecond)'
-new = 'asked < 0 ? MostSaved : saved + (now - asked) * BytesASecond'
+new = 'saved + (now - asked) * BytesASecond'
 
 [[break]]
-name = "the same time counts once"
+name = "what the clock said is remembered"
 file = "game/Assets/Lantern/Rules/ChunkSender.cs"
-old = '            asked = now;'
+old = '''
+                asked = now;
+'''
 new = ''
+
+[[break]]
+name = "a clock that has gone back saves nothing up and takes nothing"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'if (now > asked)'
+new = 'if (now > asked || now < asked)'
+
+[[break]]
+name = "after a step back sending goes on from the new time"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = '''
+                asked = now;
+'''
+new = '''
+                if (!(asked > now)) asked = now;
+'''
+
+[[break]]
+name = "a time that is no number is not looked at"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'if (double.IsFinite(now))'
+new = 'if (true)'
 
 [[break]]
 name = "what goes is paid for"
@@ -98,16 +128,19 @@ new = ''
 [[break]]
 name = "a Chunk that does not fit waits"
 file = "game/Assets/Lantern/Rules/ChunkSender.cs"
-old = '''            if (waiting.Length > saved)
+old = '''
+            if (waiting.Length > saved)
                 return null;'''
 new = ''
 
 [[break]]
 name = "no smaller Chunk goes past one that waits"
 file = "game/Assets/Lantern/Rules/ChunkSender.cs"
-old = '''            if (waiting.Length > saved)
+old = '''
+            if (waiting.Length > saved)
                 return null;'''
-new = '''            if (waiting.Length > saved)
+new = '''
+            if (waiting.Length > saved)
             {
                 sent.Add(chunk);
                 byte[] further = Next(guest, now);
@@ -133,6 +166,62 @@ file = "game/Assets/Lantern/Rules/ChunkSender.cs"
 old = 'if (chunk != waitingChunk || world.VersionOf(chunk) != waitingVersion)'
 new = 'if (chunk != waitingChunk || world.VersionOf(chunk) != waitingVersion || waiting != null)'
 
+# Asking again for a Chunk that could not be used.
+
+[[break]]
+name = "a copy that went is not kept"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = '''
+            waitingVersion = 0;
+'''
+new = ''
+
+[[break]]
+name = "only what was sent can be asked for again"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = '|| !sent.Remove(chunk))'
+new = '|| !sent.Remove(chunk) && times < 0)'
+
+[[break]]
+name = "what is asked for again counts as not sent"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = '|| !sent.Remove(chunk))'
+new = '|| !sent.Contains(chunk))'
+
+[[break]]
+name = "asked for again no more than three times"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'MostAgain = 3;'
+new = 'MostAgain = 4;'
+
+[[break]]
+name = "asked for again three times"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'MostAgain = 3;'
+new = 'MostAgain = 2;'
+
+[[break]]
+name = "the askings are counted"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'askedAgain[chunk] = times + 1;'
+new = 'askedAgain[chunk] = times;'
+
+[[break]]
+name = "each Chunk is counted by itself"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = '''
+            askedAgain.TryGetValue(chunk, out int times);
+            if (times >= MostAgain || !sent.Remove(chunk))
+                return false;
+            askedAgain[chunk] = times + 1;
+'''
+new = '''
+            askedAgain.TryGetValue(default, out int times);
+            if (times >= MostAgain || !sent.Remove(chunk))
+                return false;
+            askedAgain[default] = times + 1;
+'''
+
 # What a Guest has.
 
 [[break]]
@@ -140,6 +229,12 @@ name = "what arrived is remembered"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
 old = '            arrived.Add(chunk);'
 new = ''
+
+[[break]]
+name = "bytes of another Chunk than announced are refused"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = 'chunk != wanted'
+new = 'false'
 
 [[break]]
 name = "a Chunk that has not arrived is not there"
@@ -161,35 +256,35 @@ new = '!Has(chunk)'
 
 [[break]]
 name = "a place left of or below the World is not in the first Chunk"
+file = "game/Assets/Lantern/Rules/Chunk.cs"
+old = 'place < 0f ? -1 : '
+new = ''
+
+[[break]]
+name = "no walk goes further than the World"
+file = "game/Assets/Lantern/Rules/Chunk.cs"
+old = 'place < spots ? (int)place / Size : (spots + Size - 1) / Size;'
+new = '(int)place / Size;'
+
+[[break]]
+name = "coming back from past the World a body stops at its edge"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = '(int)MathF.Floor(at)'
-new = '(int)at'
+old = 'Math.Min((at + 1) * Chunk.Size, spots)'
+new = '(at + 1) * Chunk.Size'
 
 # Which ground a body is in.
 
 [[break]]
-name = "a hair over the left edge is not in the ground beyond"
+name = "a hair over the left or bottom edge is not in the ground beyond"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'ChunkAt(body.X - body.Width / 2f + Body.Touch)'
-new = 'ChunkAt(body.X - body.Width / 2f)'
+old = 'Chunk.Along(middle - (half - Body.Touch), spots)'
+new = 'Chunk.Along(middle - half, spots)'
 
 [[break]]
-name = "a hair over the right edge is not in the ground beyond"
+name = "a hair over the right or top edge is not in the ground beyond"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'ChunkAt(body.X + body.Width / 2f - Body.Touch)'
-new = 'ChunkAt(body.X + body.Width / 2f)'
-
-[[break]]
-name = "a hair over the bottom edge is not in the ground beyond"
-file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'ChunkAt(body.Y - body.Height / 2f + Body.Touch)'
-new = 'ChunkAt(body.Y - body.Height / 2f)'
-
-[[break]]
-name = "a hair over the top edge is not in the ground beyond"
-file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'ChunkAt(body.Y + body.Height / 2f - Body.Touch)'
-new = 'ChunkAt(body.Y + body.Height / 2f)'
+old = 'Chunk.Along(middle + (half - Body.Touch), spots)'
+new = 'Chunk.Along(middle + half, spots)'
 
 [[break]]
 name = "a body is in every column it covers"
@@ -203,20 +298,73 @@ file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
 old = 'y <= top; y++'
 new = 'y <= bottom; y++'
 
+[[break]]
+name = "a body with next to no width is somewhere"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = 'Under(body.X, Half(body.Width), world.Width)'
+new = 'Under(body.X, body.Width / 2f, world.Width)'
+
+[[break]]
+name = "a body with next to no height is somewhere"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = 'Under(body.Y, Half(body.Height), world.Height)'
+new = 'Under(body.Y, body.Height / 2f, world.Height)'
+
+[[break]]
+name = "a thin body does not end in the ground beyond"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = 'float x = Furthest(body.X, toX, Half(body.Width),'
+new = 'float x = Furthest(body.X, toX, body.Width / 2f,'
+
+[[break]]
+name = "a body whose x is no number is nowhere"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '!float.IsFinite(body.X)'
+new = 'false'
+
+[[break]]
+name = "a body whose y is no number is nowhere"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '!float.IsFinite(body.Y)'
+new = 'false'
+
+[[break]]
+name = "a body whose width is no number is nowhere"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '!float.IsFinite(body.Width)'
+new = 'false'
+
+[[break]]
+name = "a body whose height is no number is nowhere"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '!float.IsFinite(body.Height)'
+new = 'false'
+
 # Where a body may go.
 
 [[break]]
 name = "a body in unknown ground is held still"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = '''            if (!Has(body))
-                return body;'''
+old = '|| !float.IsFinite(toY) || !Has(body))'
+new = '|| !float.IsFinite(toY))'
+
+[[break]]
+name = "a target that is no number across moves nothing"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '!float.IsFinite(toX) || '
+new = ''
+
+[[break]]
+name = "a target that is no number up moves nothing"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '|| !float.IsFinite(toY) '
 new = ''
 
 [[break]]
 name = "up and down is looked at from where the body got to across"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'body.Height / 2f, x, body.Width / 2f'
-new = 'body.Height / 2f, body.X, body.Width / 2f'
+old = 'Half(body.Height), x, Half(body.Width)'
+new = 'Half(body.Height), body.X, Half(body.Width)'
 
 [[break]]
 name = "left and down are looked at too"
@@ -227,26 +375,14 @@ new = 'int way = 1;'
 [[break]]
 name = "no Chunk on the way is jumped over"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'int at = ChunkAt(front - way * Body.Touch) + way;'
+old = 'int at = Chunk.Along(front - way * Body.Touch, spots) + way;'
 new = 'int at = end;'
 
 [[break]]
 name = "the edge right in front of a hair over it is not missed"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'ChunkAt(front - way * Body.Touch) + way'
-new = 'ChunkAt(front) + way'
-
-[[break]]
-name = "a body moving along an edge is not in the row below or left"
-file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'ChunkAt(side - sideHalf + Body.Touch)'
-new = 'ChunkAt(side - sideHalf)'
-
-[[break]]
-name = "a body moving along an edge is not in the row above or right"
-file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'ChunkAt(side + sideHalf - Body.Touch)'
-new = 'ChunkAt(side + sideHalf)'
+old = 'Chunk.Along(front - way * Body.Touch, spots) + way'
+new = 'Chunk.Along(front, spots) + way'
 
 [[break]]
 name = "every row or column of a moving body is looked at"
@@ -257,11 +393,11 @@ new = 'beside <= first; beside++'
 [[break]]
 name = "going left or down stops at the far side of the missing Chunk"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = '(way > 0 ? at : at + 1)'
-new = 'at'
+old = '(way > 0 ? at * Chunk.Size : Math.Min((at + 1) * Chunk.Size, spots))'
+new = 'at * Chunk.Size'
 
 [[break]]
 name = "the front stops at the edge, not the middle"
 file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
-old = 'Chunk.Size - way * half'
-new = 'Chunk.Size'
+old = 'Math.Min((at + 1) * Chunk.Size, spots)) - way * half;'
+new = 'Math.Min((at + 1) * Chunk.Size, spots));'
