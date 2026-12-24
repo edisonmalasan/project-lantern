@@ -167,7 +167,7 @@ namespace Lantern.Tests.Rules
                 Stone(x, 4);
             var leap = new Leap(Shape, GulpAt(20), 25, 1);
             float highest = 0;
-            while (!leap.IsOver)
+            for (int i = 0; i < 500 && !leap.IsOver; i++)
             {
                 leap.Passes(world, 0.01);
                 highest = Math.Max(highest, Feet(leap));
@@ -218,7 +218,7 @@ namespace Lantern.Tests.Rules
         {
             var leap = new Leap(Shape, GulpAt(20), 24, 1);
             int hurt = 0;
-            while (!leap.IsOver)
+            for (int i = 0; i < 500 && !leap.IsOver; i++)
             {
                 leap.Passes(world, 0.02);
                 if (leap.TryHit(1, Player(24)))
