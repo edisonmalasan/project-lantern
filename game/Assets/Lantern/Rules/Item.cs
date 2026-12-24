@@ -156,7 +156,7 @@ namespace Lantern.Rules
             new Item(ItemKind.StreetLamp, "Street Lamp", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.LowNote, "Low Note", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.GrumpyBox, "Grumpy Box", ItemGroup.Weapon, 2, Some),
-            // The Mobs' special things, all worn.
+            // The Mobs' special things, all Ticking: worn, but for the Porch Light and Button Mice, which are weapons.
             new Item(ItemKind.FeltSoles, "Felt Soles", ItemGroup.Other, 1, Some),
             new Item(ItemKind.SecondKnot, "Second Knot", ItemGroup.Other, 2, Some),
             new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some),

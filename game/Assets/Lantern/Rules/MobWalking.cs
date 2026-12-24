@@ -62,8 +62,9 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// What a walking Mob does next to get away: towards the place farthest from the nearest player, on its own side
-        /// of them, so that it never runs past. Reaches is false when it is cornered. It looks as far as Way does.
+        /// What a walking Mob does next to get away: towards the place farthest from the nearest player that it can get
+        /// to without any step on the other side of them, so that it never runs past. Reaches is false when it is
+        /// cornered. It looks as far as Way does.
         /// </summary>
         public static MobWay Away(World world, Mob mob, Spot from, IReadOnlyList<Body> players)
         {
@@ -79,11 +80,15 @@ namespace Lantern.Rules
             foreach (Body player in players)
                 if (Square(player, here) < Square(near, here))
                     near = player;
-            Spot next = WalkFrom(world, mob, from).TowardsNearest(place =>
+            // Where a step would be past them it does not look at all, so no way leads through there either.
+            int leftmost = 0, rightmost = world.Width - 1;
+            if (here.X > near.X)
+                leftmost = (int)Math.Ceiling(near.X - mob.Columns / 2f);
+            else if (here.X < near.X)
+                rightmost = (int)Math.Floor(near.X - mob.Columns / 2f) + mob.Columns - 1;
+            Spot next = WalkFrom(world, mob, from, leftmost, rightmost).TowardsNearest(place =>
             {
                 Body there = mob.BodyAt(place);
-                if ((there.X - near.X) * (here.X - near.X) < 0)
-                    return float.MaxValue;
                 float closest = float.MaxValue;
                 foreach (Body player in players)
                     closest = Math.Min(closest, Square(player, there));
@@ -114,11 +119,11 @@ namespace Lantern.Rules
             return new MobWay(false, walk.TowardsNearest(place => Square(mob.BodyAt(place), player)));
         }
 
-        // Everywhere it can get from here, no further than near.
-        private static Walk WalkFrom(World world, Mob mob, Spot from)
+        // Everywhere it can get from here, no further than near and within these columns.
+        private static Walk WalkFrom(World world, Mob mob, Spot from, int leftmost = 0, int rightmost = int.MaxValue)
         {
-            int left = Math.Max(0, from.X - (int)MobSpawning.NearAcross);
-            int right = Math.Min(world.Width - 1, from.X + (int)MobSpawning.NearAcross);
+            int left = Math.Max(Math.Max(0, leftmost), from.X - (int)MobSpawning.NearAcross);
+            int right = Math.Min(Math.Min(world.Width - 1, rightmost), from.X + (int)MobSpawning.NearAcross);
             // The lowest row looked at only shows that there is more below: nothing is found standing on it.
             int bottom = Math.Max(0, from.Y - (int)MobSpawning.NearUp - 1);
             int top = Math.Min(world.Height - 1, from.Y + (int)MobSpawning.NearUp);

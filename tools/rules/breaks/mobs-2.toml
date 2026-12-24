@@ -538,10 +538,16 @@ old = 'if (!rest.IsNothing)'
 new = 'if (!rest.IsNothing && lying.Count < 0)'
 
 [[break]]
-name = "it never runs past who it runs from"
+name = "it never runs past to the right"
 file = "game/Assets/Lantern/Rules/MobWalking.cs"
-old = 'if ((there.X - near.X) * (here.X - near.X) < 0)'
-new = 'if (there.X < -1)'
+old = 'rightmost = (int)Math.Floor(near.X - mob.Columns / 2f) + mob.Columns - 1;'
+new = 'rightmost = world.Width - 1;'
+
+[[break]]
+name = "it never runs past to the left"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'leftmost = (int)Math.Ceiling(near.X - mob.Columns / 2f);'
+new = 'leftmost = 0;'
 
 [[break]]
 name = "it runs away, not towards"

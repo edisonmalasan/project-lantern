@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 using static Lantern.Tests.Rules.Drawing;
@@ -164,6 +166,35 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Spot(19, 1), at);
             Assert.IsFalse(MobWalking.Away(world, Thief, at, players).Reaches, "Cornered.");
             Assert.AreEqual(at, MobWalking.Away(world, Thief, at, players).Next);
+        }
+
+        // A wall behind the Thief, stairs beyond the player and a floor over them both that leads over the wall. The
+        // far end of that floor is the farthest there is, and the way to it goes past the player.
+        [TestCase(false)]
+        [TestCase(true)]
+        public void NoStepOfItsWayIsPastThePlayer(bool mirrored)
+        {
+            string[] chamber =
+            {
+                "....................",
+                "....................",
+                "....................",
+                "....................",
+                "....################",
+                "...#........#.......",
+                "...#........#.......",
+                "..##........#.......",
+                "..##........#.......",
+                "####################"
+            };
+            int X(int x) => mirrored ? 19 - x : x;
+            World world = Drawing.Draw(mirrored
+                ? Array.ConvertAll(chamber, row => new string(row.Reverse().ToArray())) : chamber);
+            var players = new[] { On(X(8), 1).Body };
+            var at = new Spot(X(10), 1);
+
+            Assert.AreEqual(new Spot(X(11), 1), MobWalking.Away(world, Thief, at, players).Next, "To the wall.");
+            Assert.IsFalse(MobWalking.Away(world, Thief, new Spot(X(11), 1), players).Reaches, "Cornered.");
         }
 
         [Test]
