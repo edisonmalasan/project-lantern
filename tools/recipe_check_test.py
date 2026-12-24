@@ -81,7 +81,7 @@ BREAKS = [
      set_need("Drowned watch", {"Water pearl": 1})),
     ("a boss woken with a thing from a later stage", "cannot be woken: The Little Minute needs Kite", set_wake("The Little Minute", first={"Kite": 1})),
     ("a boss listed twice", "twice in the list: Old Hush", lambda data: data["wakes"].append(dict(wake(data, "Old Hush")))),
-    ("a material without a use", "no use: Claim ticket", set_need("Any Outfit piece at the stall", {"Felt": 5})),
+    ("a material without a use", "no use: Keepsake", set_need("Great lamp", {"Glass": 10})),
 ]
 
 
@@ -102,7 +102,7 @@ CRAFTING = [
 def sheets_with(change):
     """The real sheets with one word changed, compared with the same data."""
     with tempfile.TemporaryDirectory() as folder:
-        for name in ("mobs.md", "crafting-and-home.md", "bosses-and-their-weapons.md", "events-and-places.md",
+        for name in ("mobs.md", "mob-numbers.md", "crafting-and-home.md", "bosses-and-their-weapons.md", "events-and-places.md",
                      "more-bosses-and-events.md"):
             text = (check.SHEETS / name).read_text(encoding="utf-8")
             (pathlib.Path(folder) / name).write_text(change(name, text), encoding="utf-8")
@@ -140,6 +140,8 @@ def main():
 
     said = "\n".join(sheets_with(lambda name, text: text.replace("Scrap: first weapons", "Scrup: first weapons")))
     report("not in recipes.json: Scrup, dropped by Mob 1" in said, "a new drop in the Mob sheet", said)
+    said = "\n".join(sheets_with(lambda name, text: text.replace("| Chime Mite | Glass |", "| Chime Mite | Gloss |")))
+    report("not in recipes.json: Gloss, dropped by Chime Mite" in said, "a new drop in the sheet of numbers", said)
     said = "\n".join(sheets_with(lambda name, text: text.replace("Pocket Candle", "Pocket Torch") if name.startswith("craft") else text))
     report("not in crafting-and-home.md or more-bosses-and-events.md: Pocket Candle" in said, "a renamed thing in the crafting sheet", said)
 
@@ -159,7 +161,7 @@ def main():
     read = check.recipes_in_sheet((check.SHEETS / "crafting-and-home.md").read_text(encoding="utf-8"))
     report(len(read) > 140 and all(line[3] for line in read), f"{len(read)} recipes were read from the crafting sheet", read)
 
-    print(f"{wrong} went wrong." if wrong else f"All {len(BREAKS) + len(CRAFTING) + 8} faults were caught.")
+    print(f"{wrong} went wrong." if wrong else f"All {len(BREAKS) + len(CRAFTING) + 9} faults were caught.")
     return 1 if wrong else 0
 
 

@@ -203,6 +203,117 @@ def sheet_faults(data, sheets):
     return faults
 
 
+def rows_under(text, *heads):
+    """The rows of every table whose heading has all of these words, each as a dictionary."""
+    found, head = [], None
+    for line in text.splitlines():
+        if not line.startswith("|"):
+            head = None
+            continue
+        cells = [c.strip().replace("**", "") for c in line.strip().strip("|").split("|")]
+        if head is None:
+            head = cells
+        elif not set(cells[0]) <= set("-:") and all(h in head for h in heads):
+            found.append(dict(zip(head, cells)))
+    return found
+
+
+def weapon_faults(data, sheets):
+    """Each weapon in a table with a 'Trick, %' must do what its Class does in its stage, a tenth more or less."""
+    faults = []
+    for name, text in sheets.items():
+        for row in rows_under(text, "Weapon", "Trick, %"):
+            who = f"{name}: {row['Weapon']}"
+            kind, stage = row["Class, stage"].split()
+            bodies, _, uses = row["Uses a second"].rpartition(" × ")
+            uses, start, rest = float(uses), float(row["Start"]), float(row["Rest"])
+            whole = start + rest + (0 if row["Hit"] == "flies" else float(row["Hit"]))
+            if abs(whole - 1 / uses) > 0.021:
+                faults.append(f"{who}: start, hit and rest are {whole:.2f} s, but {uses} uses a second are {1 / uses:.2f}")
+            strength = data["helpers"]["strength"] if kind == "Flock" else data["classes"][kind]["strength"]
+            wanted = data["stages"][int(stage) - 1]["weapon"] * data["fight"]["uses_a_second"] * strength / 100
+            does = float(row["Damage"]) * int(bodies or 1) * uses * (1 + float(row["Trick, %"]) / 100)
+            if not 0.9 <= does / wanted <= 1.1:
+                faults.append(f"{who}: does {does:.1f} a second, its Class and stage {wanted:.1f}")
+    return faults
+
+
+SIZES = {"swarm": 0.25, "small": 0.5, "usual": 1, "large": 2}
+
+
+def attack_faults(who, stage, warning, damage):
+    """A blow is the stage's normal one, a heavy one twice that, or a small one of at most half. Each has its warning."""
+    hit, faults = stage["hit"], []
+    for said in re.findall(r"(heavy )?(\d+)", damage):
+        size, least = int(said[1]), 0.8 if said[0] else 0.5
+        if size != hit * 2 if said[0] else size != hit and size > hit / 2:
+            faults.append(f"{who}: a hit of {said[0]}{size}, but stage {stage['stage']} has {hit} and heavy {hit * 2}")
+        if max(map(float, re.findall(r"[\d.]+", warning) or [0])) < least:
+            faults.append(f"{who}: a warning of {warning} is too short, at least {least} s")
+    return faults
+
+
+def mob_faults(data, sheets):
+    faults = []
+    stage_of = {b["name"].lower(): b["stage"] for b in data["bosses"] + data["mini_bosses"]}
+    for name, text in sheets.items():
+        for row in rows_under(text, "Mob", "Size", "Health", "Hit", "Warning, s"):
+            who, stage = f"{name}: {row['Mob']}", data["stages"][int(row["Stage"]) - 1]
+            if row["Size"] not in SIZES:
+                faults.append(f"{who}: no such size: {row['Size']}")
+            elif number(row["Health"]) != int(stage["mob"] * SIZES[row["Size"]] + 0.5):
+                faults.append(f"{who}: {row['Health']} health, but {row['Size']} in stage {row['Stage']} is "
+                              f"{int(stage['mob'] * SIZES[row['Size']] + 0.5)}")
+            faults += attack_faults(who, stage, row["Warning, s"], row["Hit"])
+        for row in rows_under(text, "Boss", "Attack", "Warning, s", "Damage"):
+            who = f"{name}: {row['Boss']}, {row['Attack']}"
+            stage = stage_of.get(row["Boss"].lower())
+            faults += attack_faults(who, data["stages"][stage - 1], row["Warning, s"], row["Damage"]) if stage else [f"{who}: no such boss"]
+        for row in rows_under(text, "Trap", "To you", "To Mobs", "Warning, s"):
+            who, stage = f"{name}: {row['Trap']}", data["stages"][int(row["Stage"]) - 1]
+            faults += attack_faults(who, stage, row["Warning, s"], re.sub(r"(\d+).*", r"\1", row["To you"]))
+            if row["To Mobs"] != "none" and int(row["To Mobs"]) / stage["weapon"] not in (0.5, 1, 1.5, 2, 3, 4, 5):
+                faults.append(f"{who}: {row['To Mobs']} to Mobs is not so many blows of the stage's weapon ({stage['weapon']})")
+        for head in ("Of 100 catches", "Of 100 times"):
+            for table in re.findall(rf"^\| {head} \|.*\n\|[-|]+\n((?:\|.*\n)+)", text, re.M):
+                total = sum(int(line.split("|")[1]) for line in table.splitlines())
+                if total != 100:
+                    faults.append(f"{name}: '{head}' adds up to {total}")
+    return faults
+
+
+def pair_faults(data, sheets):
+    """Every boss has its attacks in numbers, and its pair for Very Hard is two of them, with times that add up."""
+    faults, warned, paired = [], {}, set()
+    for text in sheets.values():
+        for row in rows_under(text, "Boss", "Attack", "Warning, s", "Damage"):
+            warned[row["Boss"], row["Attack"]] = max(map(float, re.findall(r"[\d.]+", row["Warning, s"]) or [0]))
+    for name, text in sheets.items():
+        for row in rows_under(text, "Boss", "First", "Second", "Second begins after, s", "Hits at, s", "Where both miss you"):
+            boss, first, second = row["Boss"], row["First"], row["Second"]
+            who, after = f"{name}: the pair of {boss}", float(row["Second begins after, s"])
+            unknown = [a for a in (first, second) if (boss, a) not in warned]
+            if boss in paired:
+                faults.append(f"{who}: there are two")
+            paired.add(boss)
+            if unknown or first == second:
+                faults.append(f"{who}: not two of its attacks: {', '.join(unknown) or first}")
+                continue
+            if not 0 <= after <= max(1, warned[boss, first]):
+                faults.append(f"{who}: {after} s is too late for the second to begin")
+            hits = f"{warned[boss, first]:.1f} and {after + warned[boss, second]:.1f}"
+            if row["Hits at, s"] != hits:
+                faults.append(f"{who}: hits at {row['Hits at, s']}, but its warnings say {hits}")
+            if not row["Where both miss you"]:
+                faults.append(f"{who}: no place that is safe")
+    for boss in data["bosses"]:
+        if not any(name == boss["name"] for name, _ in warned):
+            faults.append(f"{boss['name']}: no table of its attacks")
+        if boss["name"] not in paired and not boss.get("no_pair"):
+            faults.append(f"{boss['name']}: no pair for Very Hard")
+    return faults
+
+
 def table(head, rows):
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
                      + ["| " + " | ".join(str(c) for c in row) + " |" for row in rows])
@@ -278,12 +389,17 @@ def main():
     if "--write" in sys.argv:
         SHEET.write_text(new, encoding="utf-8", newline="\n")
         text = new
-    faults = check(data) + sheet_faults(data, read_sheets())
+    sheets = read_sheets()
+    faults = check(data) + sheet_faults(data, sheets) + weapon_faults(data, sheets) + mob_faults(data, sheets) + pair_faults(data, sheets)
     if text != new:
         faults.append("balance.md: its tables are old. Run python tools/balance.py --write")
     for fault in faults:
         print(fault)
-    print(f"{len(data['bosses'])} bosses, {len(data['mini_bosses'])} mini bosses, {len(data['bonuses'])} bonuses: {len(faults)} problem(s)")
+    counted = [sum(len(rows_under(text, *heads)) for text in sheets.values())
+               for heads in (("Weapon", "Trick, %"), ("Mob", "Size", "Health"), ("Boss", "Attack", "Damage"), ("Trap", "To Mobs"))]
+    print(f"{len(data['bosses'])} bosses, {len(data['mini_bosses'])} mini bosses, {len(data['bonuses'])} bonuses, "
+          f"{counted[0]} weapons, {counted[1]} Mobs, {counted[2]} attacks of bosses, "
+          f"{counted[3]} traps: {len(faults)} problem(s)")
     return 1 if faults else 0
 
 

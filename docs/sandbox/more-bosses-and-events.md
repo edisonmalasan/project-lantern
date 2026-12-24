@@ -12,7 +12,7 @@ Written 2026-12-24 by the Game Designer (AI) after [decisions 30 and 33](../deci
 6. A frame around the place, Blocks that break in the fight and come back to your bag, health that grows with friends (a third more for two, twice for three, two and two thirds times for four: [balance](balance.md)): all as before.
 7. **Cost:** small (like Nobody Home), middle (like Neverback), large (like The Two Who Went Up).
 
-A weapon in a line is a promise, not a plan. Each gets its own section in the step in which it is built.
+A weapon in a line is a promise, not a plan. Its numbers are in [all weapons, step by step](weapons-by-step.md#5-the-numbers); each gets its own section in the step in which it is built.
 
 ## 2. The new bosses
 
@@ -59,7 +59,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Digging** counts as moving, but slowly. **Building** is thinking time turned into a wall.
 - **Thread:** hanging still on a thread is standing still. And if a friend who stands still pulls you, **nobody moves, and you travel across the whole room for nothing.** That is the moment of this fight. Alone, a hook does it: reel yourself in, and it counts half.
 - **With friends:** it moves as much as the one who moves most. So somebody has to say "Stop!"
-- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good (a Hush weapon, a spare part, oil). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
+- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
 - **A first win opens:** **clearing chalk** at Crumb's ([living World](living-world.md), section 3): throw it, and a patch of 5 × 5 sick ground is well again. And *Lens Cap*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
 - **Weapons:**
   - Steel, **Left Hanging:** every swing stays in the air for 3 seconds, where you made it. Mobs walk into it.
@@ -86,7 +86,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Digging:** the way through. A better pick means more time to hit. **Building:** a Block placed in the air falls along with you, so it stays where it is, until the next slab sweeps it away. A Block in the gate jams it for 3 seconds.
 - **Thread:** take the lift's cable, and you ride on its roof where nothing hits you, for as long as it takes to notice you.
 - **With friends:** one digs the hole, the others follow through it.
-- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it. **Each third one calls the lift.** They grow rusty again after a day.
+- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). **Each third one calls the lift.** They grow rusty again after a day.
 - **A first win opens:** the same clearing chalk, and *Handrail*, an Accessory: when ground gives way under you, your thread takes the nearest edge by itself, once in 10 seconds.
 - **Weapons:**
   - Steel, **Falling Short:** a short stabbing blade that loses a piece with every hit. Dash, and all the pieces fly back through whatever is in between.
@@ -94,6 +94,30 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Spark, **Weak Spot:** touch the ground, and it is gone for 2 seconds, and then it is back. Whoever stood on it is in the cellar.
   - Flock, **Lift Boy:** a small lift that goes up and down in one place, hits what it passes, and takes you with it if you step on.
 - **Friends will say:** "Which floor?" "All of them."
+
+### What lies in a Stopped Hour and under a Tired Chain
+
+Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 5, the Chain in step 6. **Each player near it has their own finds,** as with a chest. Odds and amounts are first guesses.
+
+| | Stopped Hour (Hush) | Tired Chain (Crumble) |
+|---|---|---|
+| **How it breaks** | 60 health, any weapon. The glass rings: Mobs within 20 hear it | 60 health, any weapon, or cut it with the pick. The weight falls: 0.9 s of warning, the hit of an [Hour weight](living-world.md#the-traps-in-numbers) |
+| **Always** | 4 Hush glass, 2 Hush dust, 10 Mobs' worth of coins | 4 green bronze, 2 patina, 10 Mobs' worth of coins |
+| **Your first one in a World** | Surely one of the four weapons below | The same |
+| **Each further one** | One roll in the table | The same |
+| **How many** | 6 in a Small World, at least 3 to be reached. **One new one each Bright** until there are 6 again, at least 40 Blocks from any placed Block | The same |
+
+| Of 100 times | You find |
+|---|---|
+| 25 | **One of four early weapons** that you do not have, one for each Class: *Plumb Bob* (Steel), *Bottle Rocket* (Shot), a *Gem Lamp* (Spark), *Back Stove* (Flock). If you have all four: two Tunings to choose from |
+| 10 | *Stopped Button* in the Hush, *Loose Button* in the Crumble. If you have it: 10 Mobs' worth of coins more |
+| 20 | 20 special shots of one kind: Chime, Splinter or Wax |
+| 20 | 3 lamp oil and 5 oil |
+| 15 | 2 Thin Smoke potions |
+| 10 | Spare parts: 4 cogs, 2 springs |
+
+- **Luck counts** for the first two lines. No count of misses: after the first sure one nothing here is the only road, for all four weapons can be made.
+- **The third one** wakes the boss at once, and what it holds lies there when the fight is over, won or lost. The count belongs to the World and starts again after each waking.
 
 ### Special Delivery · stage 4 · optional · 4,000 health · step 6 · cost: middle
 
@@ -245,7 +269,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **A first win opens:**
   - **Fast spreading ends.** Its pollen carried the Hush, the Crumble and the Hurry through the World. From now on they creep half as fast, for good.
   - The **ring key**, which had grown into its heart: the door of the Star Machine.
-  - **The Locked Library's night shift:** the deep shelves open, with new Mobs and the things of stage 7.
+  - **The Locked Library's night shift:** the deep shelves open, with [four new Mobs](mob-numbers.md#step-7-high-wind-and-the-library-at-night) and the things of stage 7.
   - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still.
 - **Weapons:**
   - Steel, **Pruning Hour:** shears as long as you are. What you cut falls off and lies there as a weapon for once: a Mob's own claw, wheel, or umbrella.
@@ -387,6 +411,8 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 
 The rules for all of [our World Events](events-and-places.md) hold here too: 60 seconds' warning, no placed Block broken, nothing taken, no Resident hurt, ignoring one costs nothing, never two at once, never during a boss.
 
+**Waves, Mobs, prices and prizes in numbers:** [Mobs in numbers](mob-numbers.md#3-new-ones-step-by-step).
+
 **New for all Events, old and new:**
 
 - **A bar at the top of the screen** with the Event's name and how far it is, in hours of a small clock face. For Events with waves, also the number of the wave.
@@ -418,9 +444,9 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Warning** | The World's clock stops with a loud *tock*. All water turns ink blue |
 | **Its idea** | **The night does not end by itself. You move the hand.** Each Mob you beat pushes the clock on by a bit. If nobody does anything, it limps on, at a third of its speed, and dawn still comes |
 | **What comes** | Every Mob of the place, three times as many, in a hurry, and they knock on doors (they never get in). Small animals are cross for one night, and peck |
-| **Fishing** | **What bites climbs out.** Two that come no other way: the **Sunday Suit** (a soaked suit without anybody in it, very stiff) and the **Bath Plug** (it pulls you down by its chain) |
+| **Fishing** | **What bites climbs out.** Three that come no other way: the **Sunday Suit** (a soaked suit without anybody in it, very stiff), the **Bath Plug** (it pulls you down by its chain) and the **Wet Blanket** (it lies down on the brightest light and puts it out) |
 | **End** | The hand reaches the Bright: 80 Mobs, or time. It strikes, and everything goes home, a bit ashamed |
-| **Reward** | Two times the chance for rare things. From the fished ones: a rod for the late Biomes' fish, and the *Night Badge* (you hurt more in the Dim) |
+| **Reward** | Two times the chance for rare things. From the fished ones: the **homesick worm**, a bait that brings the fish of the late Biomes to any water, and the *Night Badge* (you hurt more in the Dim) |
 | **Alone** | Behind a good door you may sleep it out. Or fish from your own window |
 
 ### Toy March
@@ -429,7 +455,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 
 | | |
 |---|---|
-| **Starts** | After Old Hush, once anybody has 140 health, 1 day in 8 until the first win, then 1 in 20. Or beat a **tin drum** (8 tin soldiers' buttons, dropped by the single scouts who walk about on the surface) |
+| **Starts** | After Old Hush, once anybody has 140 health, 1 day in 8 until the first win, then 1 in 20. Or beat a **tin drum** (8 tin soldiers' buttons, dropped by the single Flag Bearers who walk about on the surface) |
 | **Warning** | A drum, very far away, that gets nearer |
 | **Its idea** | **An army of 90 tin toy soldiers out of the shop windows marches to one drum.** They step, turn, stop and strike on its beat, all together. Beside the drum they are strong; where nobody hears it they walk into walls |
 | **Four kinds** | Riflemen (in rows), Lancers (on wooden horses), Cooks (throw hot soup, slow and wide), Sappers (bring a ladder and climb over your wall; they never break it) |
@@ -560,8 +586,8 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 
 | Quarter | Class | What the place is like | The tower's way | Three Mobs of its own |
 |---|---|---|---|---|
-| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Beadles with poles, Cannonball Dancers, Boxers on springs |
-| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Skeets, Weather Hens, Glass Riders |
+| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Pole Guards, Cannonball Dancers, Boxers on springs |
+| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Clay Birds, Weather Hens, Glass Riders |
 | **Third Quarter** | Spark | Dark, without lamps. Your Light fills twice as fast, and shines twice as far | With Light, or in the light of your lamp | Snuffers, Smoke Rings, Dim Bulbs |
 | **On the Hour** | Flock | You get 3 more helper keys. The Mobs go for your helpers first | By helpers, traps, props and friends' pulls | Dog Catchers, Magnets, Brass Nannies |
 
@@ -586,6 +612,8 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 Sledges without anybody come down every roof, in rows, with snow figures on them that wear **lost hats** (yours too, if you ever lost one). They want one thing: to be let in where it is warm, and there they melt all over the floor. 80 of them. Their idea: **they are fast downhill and helpless uphill,** so the shape of your street decides the fight. Knock off the hat, and it is only snow. At the end the last sledge brings **Old Year**, a very tired guest with much luggage, a Resident who lives with you as long as the season lasts, or for ever if the World's settings say so. What Old Year sells is for looks only, as with all seasons.
 
 ## 4. Mini bosses
+
+Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-mini-bosses-in-numbers).
 
 **What a mini boss is:** one large Mob with a name and one idea, a third of its stage's boss health, no frame, no memory lamp. It comes with its Event or its place, again and again. If you leave, it goes. Everything has a warning, as with all Mobs.
 
@@ -681,7 +709,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | The One That Got Away | The Wave's Foot | 140 × 50, sea and shore | No frame. It never goes further |
 | Shall We? | Ballroom in the Hurry | 44 × 24 | Made at the Turning Point; reserve it with the World |
 | House Rules | The Library's front steps | 40 × 20 | Walls that can be dug, for the signs |
-| All Hands | The Great Clock | 30 × 18, better 40 × 24 | Only in its seed |
+| All Hands | The Great Clock | 40 × 24 | Only in its seed |
 | The Quarters | Four towers | 60 × 40 each | Reserved with the World, seen as mist before |
 
 **Changes these make in other sheets.** Decided and made on 2026-12-24 ([decision 36](../decisions.md)):

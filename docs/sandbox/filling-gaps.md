@@ -220,8 +220,8 @@ The weapons sheet says: *a small Biome has one fixed thing of its own, always, s
 
 | Chest | First | Further ones, 1 in 5 | The first road, for comparison |
 |---|---|---|---|
-| Candle Works | *Oven Mitts* | Rain Hat, Winter Coat … round the circle | 1 in 50 from its Mob |
-| Moth Loft | *Rain Hat* | round the circle. **And *Held Breath*, in every Moth Loft: 1 in 8, certain at the 16th** | 1 in 50 |
+| Candle Works | *Oven Mitts* | Newspaper Hat, Winter Coat … round the circle | 1 in 50 from its Mob |
+| Moth Loft | *Newspaper Hat* | round the circle. **And *Held Breath*, in every Moth Loft: 1 in 8, certain at the 16th** | 1 in 50 |
 | Lampcap Cellar | *Chalk Bag* | round the circle | 1 in 50 |
 | Great Pipe | *Door Hook* | round the circle | 1 in 50 |
 | Salt Galleries | *Butter Dish* | round the circle | 1 in 50 |
@@ -424,14 +424,65 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 | What | When you make a character (step 4) | Later |
 |---|---|---|
 | **Lamp metal** | 8: brass, iron, tin, copper, white enamel, black enamel, moss green, slate blue | 4 that you find: star brass, clock silver, sea glass, salt |
-| **Coat** | 12 plain colours of the [paint list](machines-and-building.md#5-shaping-paint-and-coatings), and "like my flame" (standard) | All 27 at Trim's or with dye |
+| **Coat** | The 12 plain colours, [numbers 1 to 12 of the list](machines-and-building.md#the-27-colours), and "like my flame" (standard) | All 27 at Trim's or with dye |
 | **What is on top** | The same 12 | The same |
 | **Glass of the lamp** | Clear, frosted, ribbed | With a gem's cut, 4 |
 | **Pattern on the coat** | Plain, stripes, dots, checks | 8 more from Hem |
 
 - **Rule for all:** a colour here is always darker than your flame, so nobody can look like another player's colour. **None is a danger colour.**
-- **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats. Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
+- **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats ([names below](#names-of-the-looks)). Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
 - Nothing about looks costs more than an Outfit, and nothing changes the box that can be hit.
+
+#### Names of the looks
+
+By the Writer, 2026-12-24. The names are checked. **Where each is found is a proposal.** "Chest" means any chest that stands there, never one of the six locked Biome chests. A World has only a few chests in some of these places (the Old Tramway, the Salt Galleries), so **from a chest it is 1 in 4, certain at the 4th** ([decision 48](../decisions.md)); from a boss or an Event it stays 1 in 25, certain at the 50th. The count goes with the character.
+
+**Coat and top at the start (12 each):** Butter, Biscuit, Mustard, Pear, Sage, Fern, Mint, Pond, Sky, Kite Blue, Slate, Cocoa. Their colours are in the [colour list](machines-and-building.md#the-27-colours).
+
+| On top | You see | Found | Step |
+|---|---|---|---|
+| **Tiny Umbrella** | An open umbrella, far too small | Old Tramway, chest | 5a |
+| **Tin Key** | A key that turns slowly while you run | Toy March | 5b |
+| **Icicles** | Three hang from the rim and clink | Frost Porter | 6 |
+| **Quill Pen** | A long feather, with ink at its tip | Locked Library, chest | 6 |
+| **Paper Windmill** | It turns with the wind and with your speed | Windy Roofs, chest | 7a |
+| **Sleepy Snail** | It looks out when you stand still | Wild Glasshouse, chest | 7b |
+| **Small Planets** | Four little balls go round you | Star Machine, chest | 8a |
+| **Cuckoo** | It comes out when the Bright begins | Heartworks, chest | 8a |
+
+| Coat | You see | Found | Step |
+|---|---|---|---|
+| **Ticket Coat** | Sewn from old tram tickets | Old Tramway, chest | 5a |
+| **Curtain Cape** | Heavy cloth with a gold cord | Opening Night | 5b |
+| **Sail Coat** | Patched sailcloth. It fills when you fall | All Aboard | 6 |
+| **Salt Sack** | A sack with holes for the arms | Salt Galleries, chest | 6 |
+| **Front Page Coat** | Newsprint. The headline is about you | Stop Press | 7a |
+| **Petal Cape** | Big petals, one of them loose | Late Bloomer | 7b |
+| **Mirror Coat** | Small dull mirrors. It shows no light of its own | All About Me | 8a |
+| **Rivet Coat** | Plates and rivets. It squeaks | The Foundry, chest | 8a |
+
+The 8 lamps had names but no places. A proposal, so that the list is whole:
+
+| Lamp | Found | Step | Lamp | Found | Step |
+|---|---|---|---|---|---|
+| Mushroom | Lampcap Green, chest | 5a | Lighthouse | Wave's Foot, chest | 6 |
+| Paper boat with a candle | Cisterns, chest | 5a | Bicycle lamp | Special Delivery | 6 |
+| Theatre lamp | Opening Night | 5b | Tea light in a cup | Wild Glasshouse, chest | 7b |
+| Diving lamp | Long Patience | 6 | Miner's lamp | The Foundry, chest | 8a |
+
+| Pattern from Hem | You see | Hem sells it once you have been in |
+|---|---|---|
+| **Patchwork** | Squares, no two alike | Lamp Streets |
+| **Raindrops** | Slanting drops | Sunk Streets |
+| **Buttons** | Rows of big buttons | Wheelhouse |
+| **Leaves** | Large leaves | Lampcap Green |
+| **Windows** | Small windows, some of them lit | Locked Library |
+| **Feathers** | Feathers in rows, like tiles | Windy Roofs |
+| **Little Keys** | Keys, up and down in turn | Heartworks |
+| **Stars** | Points and thin lines | Star Machine |
+
+- A pattern is drawn in a lighter or darker shade of the coat's own colour. So it needs no second colour, and can never be a danger colour.
+- **24 found shapes are more than "two or three each step".** By this list it is 4 in step 5a, 3 in 5b, 7 in 6, 2 in 7a, 3 in 7b and 5 in 8a. The Artist may move some to a later step.
 
 ### Free Build's switches, finished (row 4, step 5a)
 
@@ -490,31 +541,79 @@ The rule for Hard is *one new rule for each boss*; for Very Hard *in the last th
 |---|---|---|---|
 | Nobody Home | *The windows show another Biome, and its weather comes in* | Slam and Gust: hang from the ceiling beam | The Big Drip: Drops |
 | Old Hush | *Its waves come back from the walls* | Slam and Toll: be in the air on a thread, not on the way down | Nobody Home: Gust |
-| The Big Drip | Wicks you pulled out light again after 15 s | Pour and Drops: hang, between two wicks | Old Hush: Toll |
+| The Big Drip | Wicks you pulled out light again after 15 s | Pour and Drops: hang, or on open ground jump, between two marks | Old Hush: Toll |
 | Lost Property | It eats two things at a time and is both | Heap and a burst of splinters: on a hook above it | Old Hush: Sweep |
 | Neverback | *Your brakes stay in its teeth, and it throws them.* The boss plan's "it turns round once a lap" falls away: one rule is enough | Lap and Shed: the hook between two marks | *Old Hush: Toll* |
 | Hold Still | A plate that has hung for 5 s goes on one step by itself | Plates and Flash: be pulled out of the cone; alone, reel yourself in | Neverback: Shed, and the spines too move only when you do |
 | Going Down | Two slabs, one close behind the other | Next Floor and Counterweight: let the weight break the slab, then go down through its hole | Neverback: Pounce |
-| The Little Minute | *Makes two shapes at once* | Hand and Rain: follow right behind the hand, no line falls there | *Neverback: Shed* |
+| The Little Minute | *Makes two shapes at once* | Hand and Rain: on the side where the hand starts, no line falls behind it | *Neverback: Shed* |
 | Special Delivery | Sleeps only every second Dim | Puts Something Down and Cold Breath: on top of the crate | The Little Minute: Net |
 | Overdue | Borrows from two players at once; alone, two weapons | Stamp and Shelves: climb, and let the mark stand still on a shelf | Special Delivery: Cold Breath |
 | Long Patience | *The water rises* | Palm and Steam: one strap further down | *The Little Minute: Rain* |
 | Once Around | Animals tire after 10 s, not 15 | Brass Rings and All Aboard: jump through the ring | Long Patience: Shrug |
-| Brass Contrary | *The air turns in mid-dive* | Gust and Plates: behind a post, on the side away from both | *Long Patience: Steam* |
-| Tall Goodnight | *You have no lamp to hide behind* | Reach and Big Breath: hang from a lamp you hold | Overdue: Stamp. It puts out what it marks |
+| Brass Contrary | *The air turns in mid-dive* | Gust and Plates: behind a post, or at the side wall behind it | *Long Patience: Steam* |
+| Tall Goodnight | *You have no lamp to hide behind* | Big Breath and Reach: hang from a lamp you hold | Overdue: Stamp. It puts out what it marks |
 | Follow the Pattern | A hole you punched closes again after 6 beats | Stitch and Running Stitch: stand on the thread it leaves, in a lane without a hole | *One of the last of the three* |
-| Stop Press | The plate comes down crooked by itself, lower on the side where most players stand | Edition and Ink Roller: beside a pillar on the high side | *the same* |
+| Stop Press | The plate comes down crooked by itself, lower on the side where most players stand | Edition and Ink Roller: beside a pillar on the high side; only when one stands there | *the same* |
 | Wrong Number | One mouth lies: it rings, and its twin is another | Putting You Through and Hold the Line: in front of the mouth without a cord | *the same* |
-| Late Bloomer | Grows to the two brightest lights at once | Shoot and Pollen: under the wood that the shoot has just grown | *Wrong Number: Hold the Line* |
+| Late Bloomer | Grows to the two brightest lights at once | Shoot and Pollen: under the new wood or under a roof | *Wrong Number: Hold the Line* |
 | The Two Who Went Up | *They use the weapons you left at home* | Tripwire and Sling: on a hook, close to the one who stands still | *Late Bloomer: Pollen* |
 | The One That Got Away | It swims back round your posts, and the line comes off | Leap and Sweep of the tail: let go at the top and stay in the air | Once Around: Brass Rings |
 | All About Me | A moon you pulled turns back after 5 s | Look at Me and Temper: go to the second shadow **before** the first moon flies | *The Two: Tripwire* |
 | Shall We? | The rehearsal shows only the first half | Waltz and Mirror: the gap on the true side | Follow the Pattern: Stitch, on the beat |
-| House Rules | A sign you moved is hung up again after 5 s, somewhere else | His stamp under NO JUMPING and KEEP LEFT: over the line, on the thread | *All About Me: Look at Me* |
+| House Rules | A sign you moved is hung up again after 5 s, somewhere else | His stamp under NO JUMPING and KEEP LEFT: left of the line, on the thread | *All About Me: Look at Me* |
 | The Keeper | *A friendly rematch, with both hands free* | Reel In and Hands: hang from a hook, or on a friend who does | *House Rules: NO STANDING* |
 | All Hands | Only in its own seed, which already has the harder bosses' moves | – | – |
 
-**For the Programmer:** a pair is a line in a table: attack, attack, 0 to 1 s between their beginnings, place that is safe. The Host never makes one up. **Each of these 24 pairs has to be tried by hand;** if the one answer does not hold, take another pair, not another answer.
+**For the Programmer:** a pair is a line in the table below: attack, attack, time between their beginnings, place that is safe. The Host never makes one up. **Each of these 24 pairs has to be tried by hand;** if the one answer does not hold, take another pair, not another answer.
+
+### The 24 pairs with their times
+
+Added on 2026-12-24, after all 25 bosses had [their attacks in numbers](bosses-and-their-weapons.md#11-the-attacks-of-steps-5-to-8-in-numbers). **Calculated on paper, none of it played.** `python tools/balance.py` checks that both attacks exist, that the times add up, and that no boss is left out.
+
+- **Second begins after:** 0 to 1 s, or longer if the first warning is longer, but never later than the end of that warning.
+- **Hits at:** counted from the beginning of the first. Each attack keeps its own full warning.
+- **"Corrected"** says what did not hold before; the line here wins over the table above.
+- **A hit protects you for 1 s,** so nobody loses to both halves of a pair within that time.
+- **In Gentle,** where a pair comes only through the seed Iron Hour, all times are a third longer, also the one between the two.
+
+| Boss | First | Second | Second begins after, s | Hits at, s | Where both miss you | Why it holds |
+|---|---|---|---|---|---|---|
+| Nobody Home | Slam | Gust | 0.4 | 1.0 and 1.2 | On a thread, from the ceiling beam | The Slam hurts only on the floor, the furniture is 2 high. You hang at 3 or higher |
+| Old Hush | Slam | Toll | 1.0 | 0.7 and 1.9 | On a thread from a hook, in a gap of the rings | **Corrected.** The gap normally points down, into the floor. In this pair the rings leave from where the Bell lies, 2 above the floor, and each ring has a gap to the left and one to the right, level, wherever that side has a hook 5 or more from the Bell. **One such side there always is.** If it is both, everybody stays on their own side. If it is one, whoever stands on the other has at most 10 Blocks past the Bell: 0.88 s with a dash, and the first ring leaves 0.9 s after its warning began. He lies there until the third ring has left. The Slam's wave is 0.5 high and runs below you, also when it comes back. After the Clapper is broken he strikes these rings with his rim |
+| The Big Drip | Pour | Drops | 0.6 | 1.0 and 1.3 | On a hook of the hall, between two marks. On open ground: a jump, between two marks | The wave is 1 high. Three Blocks are free between two drops, and no mark is laid under a hook. The jump: you are above 1 for 0.54 s, the wave needs 0.48 s to pass below you, and 0.3 s if you move towards it a little |
+| Lost Property | Heap | Splinters | 0.6 | 1.0 and 1.3 | On a hook or a roof, 6 or more above the ground | **Corrected.** The Heap is 5 high and the ring reaches 5.5, so the hook must be 8 up: a high lamp or a roof edge. If there is none within 10 Blocks, the pair does not come |
+| Neverback | Lap | Shed | 0.9 | 1.2 and 1.6 | On the hook, between two marks | It laps the walls, all three hooks are clear of it. The marks are laid so that each hook is in the middle of a free space of 3 |
+| Hold Still | Plates | Flash | 0.3 | 0.6 and 1.8 | Outside the cone, pulled there | Its clock stands still while a friend pulls you. Alone: 7 Blocks of reeling in are 0.2 s of its clock, and it needs 1.8 |
+| Going Down | Next Floor | Counterweight | 0.8 | 1.2 and 1.8 | In the hole that the weight has made | The weight meets the slab at 2.4 s, 5 above the floor, and leaves a hole 4 wide. The slab needs until 5.2 s to the ceiling: 2.8 s to go through |
+| The Little Minute | Hand | Rain | 0.8 | 1.2 and 1.6 | Behind the hand, on the side where it starts | **Corrected.** Nobody can run behind its tip (36 a second). So go to the side where it starts, at most 14 Blocks in 1.2 s, and jump it as it leaves. Lines fall only where the hand has not been yet |
+| Special Delivery | Puts Something Down | Cold Breath | 0.8 | 1.2 and 1.7 | On top of the crate | The crate lands at 1.2 s. Its rope pulls you up in 0.3 s, the cloud leaves his hands at 1.7 s and is 3 high, the crate 5 |
+| Overdue | Shelves | Stamp | 0.5 | 1.0 and 1.4 | Above the shelves, one handle beside the mark | The shelves are 6 high, the handles go on above. The mark stands still from 1.0 to 1.4 s: one handle further is 4 Blocks, the mark is 3 wide |
+| Long Patience | Palm | Steam | 0.3 | 1.0 and 1.1 | One strap further down | The Palm is 4 high, the next strap 4 lower, and behind a strap no steam ever comes |
+| Once Around | All Aboard | Brass Rings | 0.8 | 1.0 and 1.6 | In the air, through the ring | **Corrected.** The first ring took too long to reach riders far from the carousel. Here each rider has their own ring, and it is with them as the poles fall. The poles are 2 high, the ring's middle 3 |
+| Brass Contrary | Gust | Plates | 0.5 | 1.0 and 1.2 | Behind a post, on the side away from it, or at the side wall behind it | **Corrected.** Wind and plates could come from two sides. It stands upwind, 4 or more from the side wall, and the plates fly with the wind. So behind a post both miss you, and also at the side wall behind it, where the wind has not begun. One of the two is at most 10 Blocks away, and nobody has to cross a post |
+| Tall Goodnight | Big Breath | Reach | 0.6 | 1.2 and 1.4 | Hanging from a lamp you hold | **Corrected.** The push would have torn you off the thread. Whoever hangs from a lamp they hold is now neither pushed nor hurt. The pole is 1 high |
+| Follow the Pattern | Running Stitch | Stitch | 1.0 | 1.0 and 1.8 | On the new thread, in a free lane | The running needle passes, you jump it (it is 2 high and 2 wide) and land on its thread. The card has shown the free lane for 12 s |
+| Stop Press | Edition | Ink Roller | 2.4 | 3.0 and 3.3 | Beside a pillar, on the high side | **Corrected.** The pair comes only when a pillar that a player built stands on the high side as the bells begin. The roller begins late, starts in the middle and runs to the low end. Which side is low is settled when the bells begin, so nobody can turn it round by running. 3 s are 27 Blocks, the hall has 36 |
+| Wrong Number | Hold the Line | Putting You Through | 0.6 | 2.0 and 1.5 | In front of a mouth without a cord | An arm comes only out of a mouth that has one. Two have none, one in each half of the row, never side by side, so one is at most 16 Blocks away: 1.8 s of running, of 2.0. The lying mouth of the Hard rule always has a cord |
+| Late Bloomer | Shoot | Pollen | 1.0 | 1.0 and 2.0 | Under the new wood or under a roof | The wood leaves the bud 10 above the floor and is 2 thick, but only 6 long after its first second. So who stands further out goes under one of the two stone roofs: at most 14 Blocks, 1.6 s. The dust begins at 2.0 s and is on you at 3.7 s at the earliest. Not under a roof where the brightest lamp is: the thorns reach 4 |
+| The Two Who Went Up | Sling | Tripwire | 0.6 | 0.9 and 1.4 | On a hook, close to the one who stands | **Corrected.** The one who stands first goes under a hook, or the pair does not come. The Sling is empty up to 5 from them, the Tripwire is 1 above the floor |
+| The One That Got Away | Leap | Sweep of the tail | 0.8 | 1.2 and 2.3 | In the air, let go at the top | **Corrected, by the time.** You let go at 1.9 s, 14 up. The wave passes at 2.3 to 2.5 s and is 2 high; you are then still above 4 |
+| All About Me | Look at Me | Temper | 0.2 | 2.0 and 1.0 | In the second shadow | Your moon rattles at 0.2 s and flies at 1.0 s. The next shadow is at most 12 Blocks away, 1.3 s, and the light comes at 2.0 s. It throws only a moon that has such a neighbour |
+| Shall We? | Waltz | Mirror | 0.0 | 1.8 and 1.8 | In the gap, on the side of the true picture | **Corrected.** The gap turns 90 degrees in the three beats, so it is started such that all three places lie on the true side. From one to the next is 5 Blocks, 0.6 s |
+| House Rules | Sign | Stamp | 1.5 | 2.0 and 2.5 | On a thread, left of the line | **Corrected.** The signs are NO JUMPING and KEEP LEFT. "Over the line" broke the second one. Hanging is not jumping, and the Stamp is 3 high. He too keeps left, so he comes to you |
+| The Keeper | Hands | Reel In | 0.6 | 1.2 and 1.4 | On a hook, or on a friend who hangs there | The Hands never hurt somebody who hangs, and nobody on a thread is caught. Three hooks, and a friend is one too. **After the Crank is broken** hooks let go after 4 s, so the pair waits until none is resting, 4 s at most. From the moment it is chosen until its end, 2.7 s after it began, the time of every hook stands still: none lets go and none begins to rest |
+
+**In Hardest a boss borrows one attack, and its answer must be there too.** The borrowed one has its own warning, size and speed, and the damage of the stage of whoever uses it. Most answers need nothing but you, a post, a ledge or a hook. These need something in the room:
+
+| Boss | Borrows | What the room gives for it |
+|---|---|---|
+| Old Hush | Nobody Home: Gust | Loose crates of the belfry slide, 2 high. Jump them, or stand on one |
+| Once Around | Long Patience: Shrug | The animals buck. Hold on to a pole with the thread; whoever falls off loses the saddle, no health |
+| Late Bloomer | Wrong Number: Hold the Line | Three closed buds hang low in the hall. Under each, 3 Blocks wide, it is silent |
+| The Two Who Went Up | Late Bloomer: Pollen | The three ledges are roofs |
+| House Rules | All About Me: Look at Me | Each hanging sign throws a shadow 3 wide, and at least one hangs then |
+| Overdue | Special Delivery: Cold Breath | The cloud lies 3 high on the floor. Hang from a drawer |
 
 ### What the harder boss gives: a second rule
 
@@ -622,10 +721,10 @@ Once all three Works are beaten, **clock silver ore grows in the root soil of th
 | Water and brass | brass Block, as before | the same |
 | Water and wax | wax Block, as before | the same |
 | **Brass and wax** | **Candied brass:** a Hard Block, gold-brown, clear like toffee. It drips a little light, 3 Blocks | both gone |
-| **Undo water and any other** | **Mirror Block:** a Firm Block in which you see yourself from behind. Light falls on it and goes on in a straight line | nothing happened |
+| **Undo water and any other** | **Backwards Glass:** a Firm Block in which you see yourself from behind. Light falls on it and goes on in a straight line | nothing happened |
 
-- **They are still no source of metal.** But as Blocks they have uses: **10 candied brass → 4 oven tiles** (wall and floor for a stove room; dishes made there last a quarter longer), **6 mirror Blocks → a Standing mirror** (shows your Outfit, and lets you change it), brass and wax Blocks in moulds (*bosses* 2).
-- Undo water is not used up when a mirror Block forms at its face, and one Spot of it makes at most 4. So it cannot be multiplied.
+- **They are still no source of metal.** But as Blocks they have uses: **10 candied brass → 4 oven tiles** (wall and floor for a stove room; dishes made there last a quarter longer), **6 backwards glass → a Standing mirror** (shows your Outfit, and lets you change it), brass and wax Blocks in moulds (*bosses* 2).
+- Undo water is not used up when backwards glass forms at its face, and one Spot of it makes at most 4. So it cannot be multiplied.
 - **Ember ore** (the Low Fires, step 8a) is our form of ore that bites back: slag with brass inside. Its warning is a glow that breathes. **Dig it, and one full Block of molten brass runs out.** Stand on it, and it burns, unless you wear *Oven Soles*. It gives 2 white slag and 1 brass ore. Pick 7.
 
 ### Three Mobs of the weather that were only names
@@ -646,7 +745,32 @@ All three come only in their weather, so their special thing drops twice as ofte
 
 ### The seasons: bags, and one day more (row 93, step 8b)
 
-- **Season bags.** While one of the four Events runs, every Mob drops a small bag, 1 in 30, with Luck: *a pillow case, a paper cone, a mask box, a parcel*. In it: 1 of the season's 12 looks (8 in 20), one of its decorations (8 in 20), 5 dishes of the season (3 in 20), a joke (1 in 20: 1 coin, wrapped four times). All of it can also be made or bought, so nobody needs a bag.
+- **Season bags.** While one of the four Events runs, every Mob drops a small bag, 1 in 30, with Luck: *a pillow case, a paper cone, a mask box, a parcel*. In it: 1 of the season's 12 looks (8 in 20), one of its decorations (8 in 20), 5 dishes of the season (3 in 20), a joke (1 in 20: 1 coin, wrapped four times). All of it can also be made or bought, so nobody needs a bag: a look at the Sewing Table from 6 felt and 2 dyes, or from Hem for 35 Mobs' worth; a decoration at the Workbench from 10 timber, 2 felt and 1 dye, or from Peg for 10. Only while the season runs; what you have, you keep.
+- **The 20 dishes.** Each does **exactly what one of our eight does** ([cooking](crafting-and-home.md#cooking-let-go-when-the-pan-sings)), never more: a season gives no strength. One dish at a time, 10 minutes, two portions, three if the pan sings. You know the five recipes while the season runs; whoever has cooked one keeps it.
+
+| Dish | Made from | Works like |
+|---|---|---|
+| Pillow Buns | 2 glowbuds, 1 gale poppy | Poppy cake |
+| Egg in a Cup | 2 seeds, 1 lampcap | Fish on a stick |
+| Green Soup | 2 siltweed, 1 saltwort | Cellar stew |
+| Lemon Cake | 3 glowbuds, 1 rootfruit | Street toast |
+| Honey Tea | 2 glowbuds, 1 frost mint | Cinder soup |
+| Fruit Ice | 1 Ice Block, 2 rootfruit | Mint ice |
+| Picnic Pie | 2 rootfruit, 1 food fish, 1 saltwort | Root pie |
+| Cloudy Lemon | 2 glowbuds, 1 Ice Block | Street toast |
+| Cucumber Bread | 2 glowbuds, 1 siltweed | Fish on a stick |
+| Cherry Tart | 1 gale poppy, 2 rootfruit | Poppy cake |
+| Toffee Pear | 2 rootfruit, 1 cinderwort | Salt fish. For the first minute your mouth sticks, and you hum instead of calling |
+| Nut Loaf | 3 seeds, 1 lampcap | Cellar stew |
+| Lampcap Pie | 4 lampcaps, 1 saltwort | Root pie |
+| Wrong Cake | 2 lampcaps, 1 gale poppy | Any of the eight, another each time |
+| Baked Chestnuts | 2 seeds, 1 cinderwort | Cinder soup |
+| Spice Biscuits | 1 glowbud, 1 cinderwort | Street toast. Your footprints smell of it, and small animals come |
+| Thick Chocolate | 3 lampcaps, 1 cinderwort | Fish on a stick |
+| Baked Pudding | 2 lampcaps, 1 rootfruit | Salt fish |
+| Orange Slices | 1 rootfruit, 2 frost mint | Mint ice |
+| Leek Soup | 3 siltweed, 1 frost mint | Cellar stew |
+
 - **A season out of its time.** Reach wave 15 of The Fair Has Come, and *Wrong Faces* runs until the next Dim. Reach the 20th floor of Last Shopping Night, and *Warm Windows* does. The Host's switch in the World settings stays.
 
 ## 10. People, things and looks
@@ -679,7 +803,7 @@ All three come only in their weather, so their special thing drops twice as ofte
 
 | Always | Price | With the face | Price |
 |---|---|---|---|
-| 5 glow reeds, sticky or bouncy | 5 | **Lamp:** a lamp that shines round corners | 60 |
+| 5 glow reeds, waxed or hopping | 5 | **Lamp:** a lamp that shines round corners | 60 |
 | 20 Rope shots | 8 | **Drop:** a bottled echo: throw it, and Mobs go there for 8 s | 10 |
 | 2 Spools | 10 | **Gear:** a drill that lasts ten minutes: twice as fast as your best pick, the same power | 25 |
 | 5 Poppers, any temper | 12 | **Blank:** boots that make no sound (looks and *Felt Soles* in one) | 80 |
@@ -692,7 +816,7 @@ Ore instead of coins: 3 ore of your furthest metal for 1 Mob's worth.
 
 Off, as decided: nobody is ever unhappy. **Whoever makes a World may switch it on**, "Residents have moods":
 
-- Each Resident also dislikes one Biome and one neighbour (the Writer picks them; never somebody's looks, only habits: Peg cannot stand Pling's one wrong note at six in the morning).
+- Each Resident also dislikes one Biome and one neighbour ([the list](people-and-firsts.md#what-each-one-likes-and-what-each-cannot-stand); never somebody's looks, only habits: Peg cannot stand Tam's drum at six in the morning).
 - Disliked Biome: 5% dearer. Disliked neighbour within 25 Blocks: 5%. More than three within 25 Blocks: 5% for each further one, 15% at most. **So prices go from 20% off to 25% more.**
 - They still sell, stay and do their Quests. One grumpy line in place of a gift.
 - A great lamp needs a happy one, as before.
@@ -729,7 +853,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 
 ### Colours: dyes for everything (row 117)
 
-- **27 plain dyes,** the same colours and numbers as the paints (step 6; the two we have in step 4). Made from thread wax and what gives the colour, 1 and 1 for 2. Two plain dyes make a **two-coloured** one: first colour above, second below.
+- **27 plain dyes,** the same [colours, names and numbers](machines-and-building.md#the-27-colours) as the paints (step 6; the two we have in step 4). Made from thread wax and what gives the colour, 1 and 1 for 2. Two plain dyes make a **two-coloured** one: first colour above, second below.
 - **Odd plants:** one appears each day of the clock somewhere on the surface or just below. Hem gives one moving dye for each, **you choose from three.**
 - **Twelve moving dyes** (step 7b), each a picture that runs over the cloth. They stand still if "Moving pictures" is off:
 
@@ -768,9 +892,36 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | 7 | **Living wood** | living wood | Has a leaf that turns to the light |
 | 7 | **Roof** | roof slate, vane feathers | The wardrobe has a chimney |
 | 8 | **Cog** | cog brass, clock silver | Everything opens by itself, a bit late |
-| 8 | **Star** | star brass | The lamp has seven moons |
+| 8 | **Planet** | star brass | The lamp has seven moons |
 
-**Price of a piece:** 1 to 4 of the material as in the lines we have, and 6 timber where it says so. 16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
+**Price of a piece** (Game Designer, 2026-12-24). In one theme every piece costs the same, and some pieces need what makes them work, in every theme:
+
+| Theme | Each piece | Theme | Each piece |
+|---|---|---|---|
+| House, Movers', Library | 1 of their thing, 6 timber | Salt | 2 rock salt, 6 timber |
+| Pale | 1 bottled mist, 6 timber | Ship's | 6 wet planks, 1 snipper iron |
+| Toy | 2 tin buttons, 6 timber | Living wood | 4 living wood |
+| Wax | 4 candle wax | Roof | 4 roof slates, 1 vane feather |
+| Dance | 4 marble | Cog | 4 cog brass, 1 clock silver |
+| Lampcap | 2 cap skins, 6 timber | Planet | 4 star brass |
+| Ice | 4 Ice Blocks, 1 felt | | |
+
+| Piece | Comes on top, in every theme but Timber | In plain **Timber** |
+|---|---|---|
+| Door, table, chair, bed, chest, platform | – | the six we have |
+| **Shelf, bench** | – | 6 timber |
+| **Desk** | – | 10 timber |
+| **Wardrobe** | – | 14 timber |
+| **Lamp** | 1 lamp | 1 lamp, 4 timber |
+| **Candle** | 1 candle wax | 2 candle wax, makes 2 |
+| **Clock** | 3 cogs, 1 glass | 8 timber, 3 cogs, 1 glass |
+| **Bath** | 2 lead pipes | 10 timber, 2 lead pipes |
+| **Sink** | 1 lead pipe | 4 timber, 1 lead pipe |
+| **Piano** | 6 springs, 2 felt | 14 timber, 6 springs, 2 felt |
+
+Platforms come four at a time. The ten in **bold** are the new ones, step 5. For the Programmer: one recipe for each theme and one list of what comes on top, not 256 recipes.
+
+16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
 
 ## 11. The two questions
 
@@ -802,7 +953,7 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 | 5 | An uninvited house, second roads, joining prices, cap skin and spore, six furniture themes, Residents' throws, pets and lamps, iron box, Free Build's switches | Middle: the 16 furniture shapes |
 | 6 | Six mixes with their finds, Salt Rake, Riddle, Salt Galleries' things, falling lights, the porter, liquids that meet, Puddle Jack, Grit Whirl, 27 dyes, moods, captain's box, four themes | Middle: six skins on old Mobs, three new Mobs |
 | 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Head Gardener is not |
-| 8 | Silver that grows, ember ore, mirror Blocks, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
+| 8 | Silver that grows, ember ore, backwards glass, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
 
 ## 15. What I doubt
 
@@ -812,4 +963,4 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 4. **Pinch of Salt on friends' potions** before a boss could become a duty. If testers call it a chore, it works on Mobs only.
 5. **In Advance** is about 1,030 damage in three seconds at stage 7, a tenth of that boss ([balance](balance.md)). Paid back later, yes. But a boss near its end does not wait for that.
 6. **256 pieces of furniture** is the largest number in this sheet. It is only true if the Artist can really work with one shape and a skin. So two themes are tried first.
-7. **Names:** I looked for the new ones only in our own docs. The Writer's check on the 20 wikis is still to come. *Cold Storage, Riddle, Soap, Static* and *Tide* are plain words that others use as well.
+7. **Names:** the Writer has checked them ([the eighth round](words-and-story.md#found-and-what-i-did)). One was taken: the *Mirror Block* is now **Backwards Glass**. *Cold Storage, Riddle, Static* and *Tide* are plain words that others use for something else, and stay.

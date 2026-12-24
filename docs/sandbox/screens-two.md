@@ -279,8 +279,8 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 ```
 |          Worn   [Looks]   Strength                           |
 |--------------------------------------------------------------|
-|  Cage    seen [Party hat]   (eye) shown     colour [ 7 Sand] |
-|  Coat    seen [ = worn  ]   (eye) shown     colour [12 Fern] |
+|  Cage    seen [Cake hat ]   (eye) shown     colour [ 7 Mint] |
+|  Coat    seen [ = worn  ]   (eye) shown     colour [ 6 Fern] |
 |  Boots   seen [ nothing ]   (-)   hidden    colour [  --   ] |
 |  On you       [Scarf    ]   (eye) shown     colour [ 3 Bone] |
 |  Pet          [Dust Cat ]   (eye) shown     colour [ moving] |
@@ -550,7 +550,7 @@ The key says "kind" on its help line, for instance "[Z] Next colour".
 
 **Laying one thread:** aim at a part, use; aim at the next, use. A pale line follows your frame and turns into a broken one with a cross when it is too long (16) or the part takes no more.
 
-*For the Level Designer:* your sheet lays with a tap of the **Tether**. I ask for the **use** button instead. Everywhere else the hand decides what the main button does, and the Tether is only for holding and swinging; a lamp is both a hook and a part of a machine, so a tap there would mean two things.
+**Not the Tether** (decided, and the machines sheet says the same). Everywhere else the hand decides what the main button does, and the Tether is only for holding and swinging; a lamp is both a hook and a part of a machine, so a tap there would mean two things.
 
 ### The Spindle's boxes (step 7a)
 
@@ -780,13 +780,16 @@ These screens have no World behind them, so they use the whole width. Somebody w
 | Sick City, Turned Too Tight, Spotless: one of them | "The ground can be only one of these" |
 | Spotless with Both Troubles | "One wants no sick ground, the other both kinds" |
 | Wet Cellars with Dry City | "Wet or dry" |
+| Long Night with Bright Burns | "The sun never comes up" |
 | Orchard Streets with Bare Streets | "Many trees or none" |
-| No Sky, Only Roofs, Upside Clock, One Roof: one of them | "Each begins in another place" |
+| No Sky, Only Roofs, Upside Clock, One Roof: one of them | "They begin in different places" |
 | Crowded, Golden Day, Big Ones with Nobody Out | "There would be nobody to change" |
 | No Sky or Only Roofs with Midnight Sharp | "Midnight Sharp already begins somewhere of its own" |
+| Far Homes with One Roof, Upside Clock or Midnight Sharp | "They begin in different places" |
+| Far Homes in a World of 400 wide | "Needs a Small World or larger" |
 | Far Homes with fewer than two Teams | "Needs two Teams. Choose them after you start" (allowed) |
 
-**Five more that the seed sheet does not name** and that seem to clash. *For the Level Designer:* High Water with Dry City (sea or none). Long Night with Bright Burns (the Bright never comes). Bare Streets with One Roof (its only tree). Dry City with Wax Works (are pools of wax "water pools"? I drew it as a clash). No Sky with Bright Burns or Loud Sky (nobody is ever outdoors).
+**Decided by the Level Designer** ([places, part two](places-two.md#5-the-five-seed-pairs)): of five more pairs only one cannot join, and it is in the table. High Water with Dry City, Bare Streets with One Roof, Dry City with Wax Works, and No Sky with Bright Burns or Loud Sky **may all be ticked together.**
 
 ### The notebook (step 4, grows)
 
@@ -1123,7 +1126,7 @@ A World that runs without its Host's game has nobody sitting in front of it. So 
 | 6 | Set power on the right stick only with a weapon in hand; with a tool there was none | The gear sheet | LB and Y works always |
 | 7 | *Upside*: "press jump twice on the ground". The second press is already in the air, where it is a paper step | The gear sheet | Down and jump, on solid ground |
 | 8 | Hold E at undo water also puts things into chests | The gear sheet and mine | The thing before you comes first |
-| 9 | A tap of the Tether lays a thread, and a lamp is a hook as well | The machines sheet | Use lays it |
+| 9 | A tap of the Tether laid a thread, and a lamp is a hook as well | The machines sheet, changed since | Use lays it |
 
 **If somebody runs out of fingers:** LB and RB and the right stick together (the choice card) is the hardest grip in the game. It is only for choosing among many, never in a fight, and the setting "press once" makes LB stay open.
 
@@ -1170,7 +1173,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 - **Lead Programmer:** the twelve questions in section 6; the typed address in plain letters; watching.
 - **Game Director:** Teams outside the ring with a yes from everybody.
 - **Game Designer:** One Wick and Empty Hands together? Change 6, 7, 8. **"Spring" in the gear sheet:** the recipes know a *bed spring*, a *tight spring* and a *pale spring*, but no plain one. Without the right name "What is this for?" cannot answer.
-- **Level Designer:** use instead of the Tether to lay threads; five more seed pairs.
+- **Level Designer:** both answered: use lays threads, and one of the five seed pairs cannot join.
 - **Artist and Art Director:** four more lamps, six flame shapes, eight eyes, tops and coats; cages that fit round every lamp; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
 - **Writer:** every sentence in quotes; the 27 names of paints; the names of the switches; *Lamp, Whole, Plain, Gone*; *Next, Strength, Looks*.
 - **Sound Designer:** six tunes of three notes, the dial's bell, an hour of the Event bar.

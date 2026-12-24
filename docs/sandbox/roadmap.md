@@ -48,7 +48,7 @@ The user wants every feature of the [Terraria list](../research/terraria-feature
 
 [**Gear and growing**](gear-and-growing.md) has its own table in section 10. In short: step 1 gets three foundations (Luck in every roll, picks and Blocks as numbers, things that remember what was joined into them); 5a the tools, Poppers and carts; 5b Luck, sets, shelves of potions, flasks, Lines and new kinds of weapons; 6 the Class Pins and vaults; 7a and 7b the trees and wings; 8a the best of everything; 8b the trophies and the hidden difficulty.
 
-[**Balance**](balance.md) says how hard each Class hits at every stage and how long each boss takes. Whoever builds a boss takes its health from there.
+[**Balance**](balance.md) says how hard each Class hits at every stage and how long each boss takes. Whoever builds a boss takes its health from there. **Typing numbers in?** The attacks of all 25 bosses: [steps 2 to 4](bosses-and-their-weapons.md#10-the-attacks-of-steps-2-to-4-in-numbers) and [steps 5 to 8](bosses-and-their-weapons.md#11-the-attacks-of-steps-5-to-8-in-numbers); their [24 pairs](filling-gaps.md#the-24-pairs-with-their-times) for Very Hard. Weapons: [section 5 of the weapon plan](weapons-by-step.md#5-the-numbers). Mobs: [Mobs in numbers](mob-numbers.md). Attacks of the bosses of steps 2 to 4: [section 10 of the boss sheet](bosses-and-their-weapons.md#10-the-attacks-of-steps-2-to-4-in-numbers).
 
 [**Filling the gaps**](filling-gaps.md) has its own table in section 14. In short:
 
@@ -60,7 +60,7 @@ The user wants every feature of the [Terraria list](../research/terraria-feature
 | 6 | Six sick Mobs with their finds, Salt Rake, Salt Galleries, falling lights, liquids that meet, Puddle Jack, Grit Whirl, plain dyes, moods, captain's box |
 | 7a | Old mains, quick and slow drops, Loose Laundry, Hard for every boss, three mini bosses |
 | 7b | Five Biome weapons, **Give Way only when we know whether players can stand on ground that moves**; moving dyes, Perhaps |
-| 8a | Silver that grows, ember ore, mirror Blocks, Whoever, Very Hard for the main bosses |
+| 8a | Silver that grows, ember ore, backwards glass, Whoever, Very Hard for the main bosses |
 | 8b | Very Hard for the optional bosses, Hardest, season bags, packs, rule packs, a server of its own |
 
 **5a and 5b:** what is built, ridden or wired is 5a. What you fight with or against is 5b.
@@ -91,7 +91,7 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | 3.1 Tools | 1 | Three better picks: from Old Hush (1), The Little Minute (4) and Brass Contrary (7). Drill and chain saw 7 |
 | 3.2 Ores | 1 brass | 3 cold iron, 4 blue copper, 6 singing nickel, 7 thunder tin, 8 the last two |
 | 3.3 Stations | 1 workbench, Forge 2 | One forge step with each main boss |
-| 3.4 Recipes | 1: 29 of them | 184 so far |
+| 3.4 Recipes | 1: 29 of them | 439 so far |
 | 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4 growing and three dishes |
 | 3.6 Fishing | 4 | 5 more liquids and pets |
 | 4.1 Classes | 1: all four | |

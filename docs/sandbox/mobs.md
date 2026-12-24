@@ -51,7 +51,7 @@ Everybody who took part gets their own drop. Each player has their own count tow
 
 ## 2. Who lives where
 
-Numbers are the 20 below. Words are others, not yet designed. "After" means after the Turning Point, when every Mob of an earlier stage also gets one new move.
+Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has them step by step. How fast each moves, how far it reaches and how long it rests is there too. "After" means after the Turning Point, when every Mob of an earlier stage also gets one new move.
 
 | Biome (Layer) | Bright | Dark or Dim | World Event | After |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 | Salt Flats and Galleries | 1, 23 | 5 | Salt Storm: 26 | 15; on sick salt every second 5, 23 or 1 in its sick form |
 | Locked Library | Paper Clerks | 16 | Late Fees | 17 |
 | The Star Machine | Brass Moons | Brass Moons | Stars in Line | 16 |
-| Foundry (Low Fires) | 20 | 20 | Boil-Over | Overwound Cook |
+| Foundry (Low Fires) | 20 | 20 | Boil-Over | Hurried Cook |
 
 **Layers without a Biome:** plain Roofline 1, 2, 5; plain Under-streets 3, 4; plain Deep Halls 7, 9; Low Fires 20; open High Spray 14.
 
