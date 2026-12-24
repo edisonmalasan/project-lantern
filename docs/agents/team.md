@@ -31,8 +31,8 @@ Not a role: an extra pair of hands for one ticket, started by the Producer when 
 
 | Now | Branch |
 |---|---|
-| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity | `feat/find-rules` |
-| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs | `feat/mob-rules` |
+| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity (in review), then the rules of the first weapons, [#49](https://github.com/edisonmalasan/project-lantern/issues/49) | `feat/find-rules`, `feat/weapon-rules` |
+| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs (passed QA), then the thread on Blocks, [#40](https://github.com/edisonmalasan/project-lantern/issues/40) | `feat/mob-rules`, `feat/thread-on-blocks` |
 
 ## Workflow (SDD + Unity guardrails)
 
@@ -48,4 +48,5 @@ Use Matt Pocock's SDD flow with guardrails for Unity on an 8 GB PC:
    - **One Unity at a time:** only the Lead Programmer starts Unity, and only when [docs/goal.md](../goal.md) allows Unity runs. Never spin up raw parallel `/implement-spec` Unity worktrees.
    - **Keep active threads small:** run only the roles needed for the current step so the 8 GB PC keeps memory free.
    - **Push after every small step** so no work is lost if the PC restarts.
+   - **Helper scripts go in your own scratch folder,** never directly in the Windows temp folder: all agents share that one, and on 2026-12-24 one agent's script was replaced by another's with the same name and then run.
    - **Stop at playtest gates:** never say something "works" until it has run, and end every step at a gate that QA holds. The user plays the finished game ([decision 31](../decisions.md)).

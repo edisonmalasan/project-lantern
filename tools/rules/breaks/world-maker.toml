@@ -1,0 +1,653 @@
+# The World maker (#46): its random numbers and its steps. The walker and the checks are in world-check.toml, so that
+# both can run at the same time. How this works: tools/break_rules.py
+
+# Any change to the maker changes these numbers, so that they show nothing about a single rule.
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver"]
+
+[[break]]
+name = "step not in the start"
+file = "game/Assets/Lantern/Rules/Making/Chance.cs"
+old = ' ^ (ulong)step * Golden'
+new = ''
+
+[[break]]
+name = "attempt not in the start"
+file = "game/Assets/Lantern/Rules/Making/Chance.cs"
+old = ' ^ (ulong)attempt * 0x100000001B3'
+new = ''
+
+[[break]]
+name = "seed not in the start"
+file = "game/Assets/Lantern/Rules/Making/Chance.cs"
+old = 'state = seed ^'
+new = 'state = 1 ^'
+
+[[break]]
+name = "one shift wrong"
+file = "game/Assets/Lantern/Rules/Making/Chance.cs"
+old = 'mixed >> 27'
+new = 'mixed >> 28'
+
+[[break]]
+name = "last end left out"
+file = "game/Assets/Lantern/Rules/Making/Chance.cs"
+old = 'most - least + 1)'
+new = 'most - least + (most == least ? 1 : 0))'
+
+[[break]]
+name = "ends turned round allowed"
+file = "game/Assets/Lantern/Rules/Making/Chance.cs"
+old = 'if (most < least)'
+new = 'if (most < least - 1)'
+
+[[break]]
+name = "one in N is one in N+1"
+file = "game/Assets/Lantern/Rules/Making/Chance.cs"
+old = 'Range(1, times)'
+new = 'Range(1, times * 2)'
+
+[[break]]
+name = "empty text mixed"
+file = "game/Assets/Lantern/Rules/Making/Seed.cs"
+old = 'string.IsNullOrEmpty(text)'
+new = 'text == null'
+
+[[break]]
+name = "signs and spaces read as a number"
+file = "game/Assets/Lantern/Rules/Making/Seed.cs"
+old = 'NumberStyles.None'
+new = 'NumberStyles.Integer'
+
+[[break]]
+name = "thousands read as a number"
+file = "game/Assets/Lantern/Rules/Making/Seed.cs"
+old = 'NumberStyles.None'
+new = 'NumberStyles.AllowThousands'
+
+[[break]]
+name = "other mixing"
+file = "game/Assets/Lantern/Rules/Making/Seed.cs"
+old = '(mixed ^ one) * 0x100000001B3'
+new = '(mixed * 0x100000001B3) ^ one'
+
+[[break]]
+name = "text cut to ASCII"
+file = "game/Assets/Lantern/Rules/Making/Seed.cs"
+old = 'Encoding.UTF8'
+new = 'Encoding.ASCII'
+
+[[break]]
+name = "Belfry always left"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'belfryIsLeft = chance.Range(0, 1) == 0'
+new = 'belfryIsLeft = chance.Range(0, 1) < 2'
+
+[[break]]
+name = "lamp beside the Belfry side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'recipe.StartColumn + away * Pick'
+new = 'recipe.StartColumn - away * Pick'
+
+[[break]]
+name = "near entrance on the Belfry side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'ChooseEntrances(chance, away)'
+new = 'ChooseEntrances(chance, -away)'
+
+[[break]]
+name = "places closer together"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'area.ColumnsFrom(other) < recipe.PlacesApart'
+new = 'area.ColumnsFrom(other) < 1'
+
+[[break]]
+name = "houses may touch the start"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = '{ plan.Belfry, StartFlat }'
+new = '{ plan.Belfry }'
+
+[[break]]
+name = "small room under an entrance"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'if (!plan.Entrances.Exists(entrance => SlotOf(entrance.X) == slot))'
+new = 'if (slot >= 0)'
+
+[[break]]
+name = "cellar and room in one column"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'roomSlot = slots[1]'
+new = 'roomSlot = slots[0]'
+
+[[break]]
+name = "no flat beside the Belfry"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'plan.Belfry.X - recipe.BelfryFlat, plan.Belfry.Right + recipe.BelfryFlat'
+new = 'plan.Belfry.X, plan.Belfry.Right'
+
+[[break]]
+name = "no flat beside a house"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'house.X - recipe.HouseFlat, house.Right + recipe.HouseFlat'
+new = 'house.X, house.Right'
+
+[[break]]
+name = "no flat at an entrance"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'Flatten(entrance.X, entrance.Right, recipe.FlatRow);'
+new = '{ }'
+
+[[break]]
+name = "Mob stretch near the start"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'if (!isFar || '
+new = 'if ('
+
+[[break]]
+name = "Mob stretch over a place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'if (!isFar || flats.Exists(flat => flat.ColumnsFrom(stretch) < 1))'
+new = 'if (!isFar)'
+
+[[break]]
+name = "Mob stretch of any height"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'least = Math.Max(least, flat.Y - reach);'
+new = '{ }'
+
+[[break]]
+name = "next flat forgotten"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'most = Math.Min(most, isFixed[next] + recipe.SteepestStep * (next - x));'
+new = '{ }'
+
+[[break]]
+name = "steeper steps"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'most = Math.Min(most, before + recipe.SteepestStep)'
+new = 'most = Math.Min(most, before + 3)'
+
+[[break]]
+name = "hard band steeper"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'chance.Range(-1, 1), rows.Least'
+new = 'chance.Range(-2, 2), rows.Least'
+
+[[break]]
+name = "edge one thinner"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'y < recipe.Edge;'
+new = 'y < recipe.Edge - 1;'
+
+[[break]]
+name = "wall up to one row lower"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'wall: y <= plan.Surface[x]'
+new = 'wall: y < plan.Surface[x]'
+
+[[break]]
+name = "upper chambers one row lower than allowed"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'chance.Range(rows.Least, rows.Most - height + 1)'
+new = 'chance.Range(rows.Least - 3, rows.Most - height + 1)'
+
+[[break]]
+name = "chambers without margin"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'recipe.SlotMargin + (isSmall ? 1 : 0)'
+new = '0 * recipe.SlotMargin + (isSmall ? 1 : 0)'
+
+[[break]]
+name = "ledge under the ceiling"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'if (standing + 1 > inside.Top)'
+new = 'if (standing > inside.Top)'
+
+[[break]]
+name = "ledge out of reach"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'other.ColumnsFrom(ledge) <= recipe.LedgeReach'
+new = 'other.ColumnsFrom(ledge) <= 3 * recipe.LedgeReach'
+
+[[break]]
+name = "ledges may touch"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'other.ColumnsFrom(ledge) < 1'
+new = 'other.ColumnsFrom(ledge) < 0'
+
+[[break]]
+name = "hook inside a ledge"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'while (chamber.Ledges.Exists(ledge => ledge.Contains(hook)))'
+new = 'while (hook.Y < 0)'
+
+[[break]]
+name = "hook in every chamber"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'chamber.Inside.Width < recipe.HookFromWidth'
+new = 'chamber.Inside.Width < 5'
+
+[[break]]
+name = "platform laid over a hook"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'if (!plan.Finds.Exists(find => find.Kind == FindKind.Hook && find.Spot == spot))'
+new = 'if (x >= 0)'
+
+[[break]]
+name = "crossing through a small room"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'if (slot != cellarSlot && slot != roomSlot)'
+new = 'if (slot >= 0)'
+
+[[break]]
+name = "entrance not joined on the left"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'CutTunnel(entrance.X, inside.X - 1, chamber.Floor);'
+new = '{ }'
+
+[[break]]
+name = "entrance not joined on the right"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'CutTunnel(inside.Right + 1, entrance.Right, chamber.Floor);'
+new = '{ }'
+
+[[break]]
+name = "shaft without its top platform"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'LayPlatform(new Area(x, top, recipe.ShaftWidth, 1));'
+new = '{ }'
+
+[[break]]
+name = "shaft without platforms between"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'for (int y = floor + recipe.LedgeStep - 1; y < top;'
+new = 'for (int y = top; y < top;'
+
+[[break]]
+name = "neighbours not joined on the right"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'CutTunnel(shaft, to, right.Floor);'
+new = '{ }'
+
+[[break]]
+name = "notch over a notch"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = ' && world[new Spot(x, y - 1)].IsSolid)'
+new = ')'
+
+[[break]]
+name = "walls stay smooth"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'chance.OneIn(recipe.RoughenOneIn)'
+new = 'chance.OneIn(100)'
+
+[[break]]
+name = "house door one high"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'const int DoorHeight = 2;'
+new = 'const int DoorHeight = 1;'
+
+[[break]]
+name = "Belfry door shut higher up"
+file = "game/Assets/Lantern/Rules/Making/BelfryDrawing.cs"
+old = '"......----............----......"'
+new = '"==....----............----....=="'
+
+[[break]]
+name = "rubble over air"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'IsFreeStone(spot) && world[new Spot(spot.X, spot.Y - 1)].IsSolid'
+new = 'IsFreeStone(spot)'
+
+[[break]]
+name = "rubble above a chamber"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = ' && !IsAboveAChamber(spot)'
+new = ''
+
+[[break]]
+name = "ore in a reserved place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = ' && !IsReserved(spot) && !IsAbove'
+new = ' && !IsAbove'
+
+[[break]]
+name = "veins may touch"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'fits(spot) && !HasBeside(spot, ore)'
+new = 'fits(spot)'
+
+[[break]]
+name = "no veins near the start"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'i < recipe.BrassVeinsNear ?'
+new = 'i < 0 ?'
+
+[[break]]
+name = "brass in the depth"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'spot.Y >= recipe.BrassLowestRow && IsFree'
+new = 'IsFree'
+
+[[break]]
+name = "patch in pieces"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'if (patch.Count == size)'
+new = 'if (patch.Count > 0)'
+
+[[break]]
+name = "streams over silt"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = '!plan.SiltBeds.Exists(silt => silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0)'
+new = 'from > 0'
+
+[[break]]
+name = "streams too short for the stones"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'Sum(widths) < stones'
+new = 'Sum(widths) < 1'
+
+[[break]]
+name = "two things in one Spot"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'if (used.Contains(spot))'
+new = 'if (count < 0)'
+
+[[break]]
+name = "chests side by side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'recipe.ChestsApart && Math.Abs(find.Spot.Y'
+new = '1 && Math.Abs(find.Spot.Y'
+
+[[break]]
+name = "flame anywhere"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'FromStart(spot.X) >= recipe.FlameFromStart'
+new = 'spot.X > 0'
+
+[[break]]
+name = "trees close together"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'Math.Abs(tree - x) < recipe.TreesApart'
+new = 'Math.Abs(tree - x) < 2'
+
+[[break]]
+name = "trees beside the lamp"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = ' && Math.Abs(x - lampColumn) >= recipe.TreeFromStart'
+new = ''
+
+[[break]]
+name = "trees over an entrance"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = ' && !plan.Entrances.Exists(entrance => entrance.HasColumn(x))'
+new = ''
+
+[[break]]
+name = "no timber near the start"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'new[] { true, false }'
+new = 'new[] { false }'
+
+[[break]]
+name = "no glowbuds at the lamp"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'Math.Abs(spot.X - lampColumn) <= recipe.GlowbudFromLamp'
+new = 'spot.X > 0'
+
+[[break]]
+name = "no scrap near the start"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'open.FindAll(spot => FromStart(spot.X) <= recipe.NearColumns)'
+new = 'open.FindAll(spot => FromStart(spot.X) > recipe.NearColumns)'
+
+[[break]]
+name = "more than two beds"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'PlacesOn(new[] { rooms[i] })'
+new = 'PlacesOn(new[] { rooms[0] })'
+
+[[break]]
+name = "Street Lamp at any depth"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'plan.Surface[x] - Pick(chance, recipe.StreetLampDepth)'
+new = 'plan.Surface[x] - 12'
+
+[[break]]
+name = "pipes in the air"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'if (world[wall].IsSolid && '
+new = 'if ('
+
+[[break]]
+name = "corner: open two wide"
+file = "game/Assets/Lantern/Rules/Making/Slopes.cs"
+old = ' && !Solid(2 * side, 0)'
+new = ''
+
+[[break]]
+name = "corner: a single spike"
+file = "game/Assets/Lantern/Rules/Making/Slopes.cs"
+old = ' && !Solid(-side, down)'
+new = ''
+
+[[break]]
+name = "corner: no ceiling beside"
+file = "game/Assets/Lantern/Rules/Making/Slopes.cs"
+old = '&& Solid(side, -down) && '
+new = '&& '
+
+[[break]]
+name = "corner: sides turned round"
+file = "game/Assets/Lantern/Rules/Making/Slopes.cs"
+old = 'side > 0 ? BlockShape.CeilingRisesRight : BlockShape.CeilingRisesLeft'
+new = 'side > 0 ? BlockShape.CeilingRisesLeft : BlockShape.CeilingRisesRight'
+
+[[break]]
+name = "floors cut too"
+file = "game/Assets/Lantern/Rules/Making/Slopes.cs"
+old = 'if (cutFloors && '
+new = 'if ('
+
+[[break]]
+name = "handmade corners cut"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'Slopes.IsNatural(world[spot].Kind) && !IsReserved(spot)'
+new = 'Slopes.IsNatural(world[spot].Kind)'
+
+[[break]]
+name = "a World that fails is used"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'if (failed.Count == 0)'
+new = 'if (true)'
+
+[[break]]
+name = "the attempt is not remembered"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'Attempt = attempt }'
+new = 'Attempt = 0 }'
+
+[[break]]
+name = "every attempt is the same"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'new Chance(seed, attempt, step)'
+new = 'new Chance(seed, 0, step)'
+
+[[break]]
+name = "every step has the same numbers"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'new Chance(seed, attempt, step)'
+new = 'new Chance(seed, attempt, 0)'
+
+[[break]]
+name = "one attempt fewer"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'attempt < recipe.Attempts'
+new = 'attempt < recipe.Attempts - 1'
+
+[[break]]
+name = "check number without kinds"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'writer.Write((ushort)block.Kind);'
+new = ';'
+
+[[break]]
+name = "check number without walls"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'writer.Write((ushort)block.Wall);'
+new = ';'
+
+[[break]]
+name = "check number without shapes"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'writer.Write((byte)block.Shape);'
+new = ';'
+
+[[break]]
+name = "check number without marks"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'writer.Write(block.Marks);'
+new = ';'
+
+[[break]]
+name = "check number without the plan"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'Plan.Write(writer);'
+new = ';'
+
+[[break]]
+name = "stretch between flats too far apart in height"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'return rows.Least <= rows.Most;'
+new = 'return true;'
+
+[[break]]
+name = "an error in the maker ends the game"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'catch (Exception fault)'
+new = 'catch (InvalidCastException fault)'
+
+[[break]]
+name = "an error in the maker is not told"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'faults.Add(fault);'
+new = ';'
+
+[[break]]
+name = "stream beds too small for the stones"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'recipe.StreamWidth.Most < stones'
+new = 'recipe.StreamWidth.Most < 0'
+
+[[break]]
+name = "stream beds just large enough refused"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Matter.cs"
+old = 'recipe.StreamWidth.Most < stones'
+new = 'recipe.StreamWidth.Most <= stones'
+
+[[break]]
+name = "spaces at the ends count"
+file = "game/Assets/Lantern/Rules/Making/Seed.cs"
+old = "text = text?.Trim(' ');"
+new = ';'
+
+[[break]]
+name = "near entrance has a top platform"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'hasTop: i > 0'
+new = 'hasTop: true'
+
+[[break]]
+name = "no entrance has a top platform"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Caves.cs"
+old = 'hasTop: i > 0'
+new = 'hasTop: false'
+
+[[break]]
+name = "no glowbud at the near entrance"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'Spread(chance, FindKind.Glowbud, 1, new List<Spot> { OnTheGround(near.X - 1), OnTheGround(near.Right + 1) });'
+new = ';'
+
+[[break]]
+name = "a tree on that glowbud"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = '&& !used.Contains(OnTheGround(x))'
+new = ''
+
+[[break]]
+name = "that glowbud is one too many"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'recipe.GlowbudsAtLamp - 1, open'
+new = 'recipe.GlowbudsAtLamp, open'
+
+[[break]]
+name = "no first pots in the houses"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'Math.Min(recipe.PotsInAHouse, free.Count)'
+new = '0'
+
+[[break]]
+name = "a full house is a failed attempt"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'Math.Min(recipe.PotsInAHouse, free.Count)'
+new = 'recipe.PotsInAHouse'
+
+[[break]]
+name = "no pot at the near entrance"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'Spread(chance, FindKind.Pot, 1, PlacesOn(new[] { row }));'
+new = ';'
+
+[[break]]
+name = "that pot lies at the bottom"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'Area row = plan.Entrances[0];'
+new = 'Area row = new Area(plan.Entrances[0].X, 70, 4, 1);'
+
+[[break]]
+name = "no first pots in the chambers"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'recipe.PotsInAChamber, PlacesIn'
+new = '0, PlacesIn'
+
+[[break]]
+name = "the first pots come on top"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'wanted - (plan.Finds.Count - before)'
+new = 'wanted'
+
+[[break]]
+name = "no chest under the near entrance"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'PlacesIn(new[] { ChamberAt(SlotOf(plan.Entrances[0].X), true) })'
+new = 'PlacesWithoutChest(true)'
+
+[[break]]
+name = "one upper chest less, one lower more"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'new[] { true, true, false, false }'
+new = 'new[] { true, false, false, false }'
+
+[[break]]
+name = "two chests in a chamber"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'chambers.RemoveAll(chamber => plan.Finds.Exists(find => find.Kind == FindKind.Chest && chamber.Inside.Contains(find.Spot)));'
+new = ';'
+
+[[break]]
+name = "a chest without a place of its own fails"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'if (free.Count == 0)'
+new = 'if (free.Count < 0)'
+
+[[break]]
+name = "chest in the farthest house"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'far > least ||'
+new = 'least < int.MaxValue && far < least ||'
+
+[[break]]
+name = "a nearer house without room is not passed over"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Finds.cs"
+old = 'if (places.Count == 0 || far'
+new = 'if (far'

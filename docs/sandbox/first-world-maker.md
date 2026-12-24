@@ -47,6 +47,7 @@ Objects stand in an air cell and are never solid: `S` start, `L` lit lamp, `o` f
 | 9 Ores | Brass and cold iron veins | the World | ore | put ore in a reserved rectangle |
 | 10 Finds | Every object of section 2 | the World | finds | put two objects in one cell |
 | 11 Slopes | Marks slope shapes (a mark, not a new material) | the World | marks | change any cell |
+| 34 Holes (after #59, [section 10](#10-torn-holes-in-the-back-walls)) | Takes the back wall out of one torn hole in each large chamber | chambers, ledges, hooks | wall cells | – (it runs last, before the checks) |
 | 12 Check | All checks of section 3 | World and Plan | pass or fail | change anything |
 
 **Choice:** no water step and no buried Residents in the first World. [world.md](world.md) section 10 leaves both out.
@@ -69,7 +70,7 @@ Objects stand in an air cell and are never solid: `S` start, `L` lit lamp, `o` f
 | Mob stretches | 4 more flat stretches, each 12 to 20 long (shorter than drawn, never under 12, if the drawn length fits nowhere), any one height, wholly more than 40 from x 200, outside reserved rectangles |
 | Layer border, Roofline at and above it | 67 to 73 for each column, at most 1 step between neighbours |
 | Hard band `h` | from y 2 up to 10 to 14 for each column |
-| Back wall | every cell with y ≤ `surface[x]`, and inside handmade places |
+| Back wall | every cell with y ≤ `surface[x]`, and inside handmade places. After #59: except the [torn holes](#10-torn-holes-in-the-back-walls) |
 
 Fill the fixed flats first, then walk left and right from them, keeping each step within 2 and able to reach the next flat.
 
@@ -448,3 +449,79 @@ The maker's version number; a name and "built or not" for each kept rectangle; e
 | O4 | A player saved inside the rectangle stands at the start |
 | O5 | No cell outside the kept rectangles differs, except water in dry tanks and pools, and the new pots, chests and flame of a layer that woke |
 | O6 | None of those finds stands within 12 Blocks of a placed Block or thing, or of a Base, or in a kept rectangle; opening again adds none |
+
+## 10. Torn holes in the back walls
+
+Added 2026-12-24 ([decision 65](../decisions.md), [the view](look.md#through-a-hole-in-a-back-wall)). **To be built after [#59](https://github.com/edisonmalasan/project-lantern/issues/59); not asked of #46.** Numbers are chosen, not seen.
+
+**A hole is only missing back wall.** No Block, ledge, hook or find moves, and nothing about where a player can go changes. The far cave behind it is the picture's business.
+
+### Step 34
+
+- **When:** after step 11, before the checks. A number in a step's name picks its row of random numbers, so 34 moves nothing else in a World.
+- **For whom:** the 14 large chambers, in the order the Plan lists them. Not the Lampcap Cellar, the Lamplighter's Room, the houses or the Belfry.
+- **The chamber:** its inside is `W` wide and `H` high, lower left cell `(x0, y0)`; `y0` is the floor's standing row.
+
+For each chamber:
+
+1. Draw `w` = range(5, 9), then `h` = range(3, 5).
+2. A box of `w` × `h` with lower left `(x, y)` is **allowed** when all hold:
+   - 2 columns or more from each side of the inside: `x0+2 ≤ x` and `x+w-1 ≤ x0+W-3`;
+   - at least 2 above the floor and 1 below the ceiling: `y0+2 ≤ y` and `y+h-1 ≤ y0+H-2`;
+   - no cell of the box is a ledge's platform cell;
+   - no cell of the box is the hook's cell or one of the 8 round it.
+3. List the allowed boxes, by `y` and then `x`. Take number range(0, count - 1).
+4. **No room:** make `w` one smaller and try again; at `w` = 5 make `h` one smaller and start from the drawn `w` again. If not even 5 × 3 fits, this chamber has no hole. **That is not a failed attempt:** a World never fails over a picture.
+5. **The torn edge** ([below](#the-torn-edge)). It can be made for every box from 5 × 3 to 9 × 5, so it never fails and never asks for another box.
+
+The draws are taken in this order, chamber by chamber: `w`, `h`, the box, then the edge's.
+
+### The torn edge
+
+**No straight side of a hole, seen from the hole, is longer than 2 Blocks,** on any of its four sides (the Art Director: longer shows the grid).
+
+The hole is built **column by column**, each column one unbroken run of cells without back wall. There is no wall left inside. For a column, `top` is how many cells of the box stay walled above it, `bottom` how many below. So it opens rows `y + bottom` to `y + h - 1 - top`.
+
+1. **The two end columns.** Draw range(0, 1) for the left one, then for the right one, whatever `h` is.
+   - `h` 3 or 4: `top` 1, `bottom` 1 (the draw is not used).
+   - `h` 5: draw 0 gives `top` 2, `bottom` 1; draw 1 gives `top` 1, `bottom` 2.
+2. **`top` of the other columns,** from the second to the one before last. For each draw range(0, 1), **always, used or not,** and then:
+   - if the two columns to its left have the same `top`, take the other number (1 minus theirs);
+   - else, in the last but one column only, if the draw equals the right end column's `top` and the left neighbour has that too, take 1 minus the draw;
+   - else take the draw.
+3. **`bottom` of the other columns:** the same, with `bottom`.
+
+So no three columns in a row have the same `top` or the same `bottom`, which keeps level sides at 2. An end column is 1 or 2 cells high, which keeps the upright ends at 2. Neighbouring columns always share a row, so the hole is one piece; its 4 corners are always walled; and it is exactly `w` wide and `h` high.
+
+**Tried** with a small script, **every possible draw for all 15 sizes, 261,888 holes:** the longest straight side was 2 in every size, none was in two pieces, none had a corner open or was smaller than its box.
+
+| Box | 5 × 3 | 9 × 3 | 5 × 4 | 9 × 4 | 5 × 5 | 9 × 5 |
+|---|---|---|---|---|---|---|
+| Different shapes | 16 | 729 | 16 | 729 | 98 | 4,580 |
+| Cells without wall | 7 to 9 | 15 to 19 | 12 to 14 | 24 to 28 | 15 to 17 | 29 to 35 |
+
+So 5 × 3 stays the smallest size.
+
+I tried the placing 20,000 times on made-up chambers, with ledges laid roughly as the maker lays them: about 1 in 11 had to shrink, none was left without a hole. **The maker itself has not run it.**
+
+### What light and the rest must know
+
+- A missing back wall is **not open sky**. `Light` (read, not changed) lets daylight be born in any open Spot with no back wall at or above `skyFrom`, and `skyFrom` is **0** if nobody says otherwise: every hole would pour daylight into its cave. **Whoever makes the `Light` for a World must pass `skyFrom`,** and it must be above the highest hole: the lowest `surface[x]` of the World, plus 1. In the first World that is 77 or more; the highest chamber ends near row 64.
+- The same for anything later that asks "outdoors?" (weather, wind, where Mobs appear): a missing back wall alone never means outdoors.
+- A hole lights nothing and counts for nothing: no Biome, no room, no rule for Mobs.
+- The darkness is drawn over walls, Blocks and things, not over the view in a hole.
+
+### Check
+
+| No. | On | Question (yes passes) |
+|---|---|---|
+| C61 | full | In each large chamber with a hole: is the smallest box round its inside cells without back wall 5 to 9 wide and 3 to 5 high, clear of the sides, floor, ceiling, ledges and hook as in step 34? Is each of its columns one unbroken run, are the cells one piece with the box's 4 corners walled, and is **no straight side longer than 2 Blocks** (for each of the four directions: no 3 open cells in a line that all have wall on that same side)? And has a chamber without a hole truly no room for 5 × 3? |
+
+The number that `TheSameSeedGivesTheSameWorldForEver` expects changes, because walls are bytes of the World. No World drawn in section 5 has a large chamber.
+
+### Later Worlds
+
+- **Natural chambers and caves** under the ground, in every Biome: the same rule, one hole for each whose open part is 20 wide and 8 high or more. In a Small World **the step-3 maker cuts them,** since a World is never made again.
+- **Not** in the Locked Library, in any boss's kept rectangle, in a small Biome's built room, in a house, or in the High Spray (it has sky, not back walls). An arena's warnings stand against calm wall.
+- A hole keeps **6 Blocks or more** from the gap of a spare flame's or rare find's nook: both shine faintly, and only one should mean "come here".
+- Other Biomes show the same far cave until somebody draws them their own.
