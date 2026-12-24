@@ -165,15 +165,17 @@ namespace Lantern.Tests.Rules
         {
             Rolls rolls = Fair(3);
             var badLuck = new BadLuck();
-            int found = 0;
+            int found = 0, lines = 0;
             long many = 0;
             for (int i = 0; i < 100_000; i++)
             {
                 found += badLuck.Happens(new Odds(1, 10), null, rolls, 50) ? 1 : 0;
                 many += Loot.Roll(new[] { new LootLine(Scrap, 1, 3, Odds.Always) }, badLuck, rolls, 50).Things[0].Count;
+                lines += Loot.Roll(new[] { new LootLine(Felt, 1, 1, Odds.SecondThing) }, badLuck, rolls, 50).Things.Count;
             }
 
             Assert.AreEqual(0.15, found / 100_000.0, 0.005);
+            Assert.AreEqual(0.5, lines / 100_000.0, 0.007, "A line of 1 in 3, and half as much again.");
             // Half of the time a second draw, and the higher is kept: 2 + half of 4/9.
             Assert.AreEqual(2 + 2 / 9.0, many / 100_000.0, 0.01);
         }
