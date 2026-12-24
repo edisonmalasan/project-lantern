@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 17:35**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 17:37**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -28,17 +28,17 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 |---|---|---|---|
 | #49 Stray Hand, Springbow, Pocket Candle | Extra worker, weapons | `feat/weapon-rules` 9de16d0 | QA passed. Merge when run 51548528698 is counted and nothing is missed |
 | #52 Silt Diver, Moth Lamp, Button Thief | Extra worker, Mobs | `feat/mob-rules-2` f27e29f | QA passed. Merge when runs 51553783365, 51553788933 and 51553794808 are counted |
-| #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` | Being built |
+| #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 880c6c3 | Built. QA reviews; run 51555588397 to be counted |
 | #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` | Being built |
 | #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` | Being built. World and character files get version 4, once |
+| #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` | Being built |
 
 ### Next, in this order
 
 1. Falling and getting up in a dug World (#47): Gameplay Programmer, after #51.
 2. The rules of the Grumpy Box and the Doorknocker (#54), then the Walking Kettle (#56).
-3. The rules of finding each other: arrows and pings (#55).
-4. What Host and Guest send each other for all of this: facts of the World, Chunks, objects, Mobs, uses of weapons. Written so that a pretend slow connection can test it without Unity.
-5. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
+3. What Host and Guest tell each other about the World: joining, Blocks, objects, Items ([#61](https://github.com/edisonmalasan/project-lantern/issues/61)), tested over a pretend slow line. Then the same for Mobs, the thread, weapons and Old Hush.
+4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
 ## What only the user can do
 
