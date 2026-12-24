@@ -481,11 +481,13 @@ namespace Lantern.Tests.Rules
             Blow shot = Swing(reed, ItemKind.Springbow);
             Fight(0.2);
             reed.Body = new Body(165.5f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(1, reed.Body);
             Hit(reed, shot, HitTarget.Mob(mob));
             Fight(0.5);
             shot = Swing(reed, ItemKind.Springbow, dirX: -1);
             Fight(0.2);
             reed.Body = new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f);
+            host.See(1, reed.Body);
             Hit(reed, shot, HitTarget.Mob(mob));
             Fight(0.5);
             Hit(reed, new Blow(1, 9999, ItemKind.Springbow, ItemKind.Springbow, 160, Ground, 1, 0, now, 1), HitTarget.Mob(mob));
