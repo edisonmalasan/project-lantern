@@ -92,7 +92,7 @@ We left gravestones out so that nobody's Base fills with them. So:
 
 - **A World setting, "Remembrance"**, off unless the maker of the World turns it on. The Host may change it.
 - On: falling leaves a small **memorial lamp** where you fell. Never in a Base or a boss place (then at the nearest Spot outside). Anybody takes it away with one swing; nothing is lost with it.
-- Players can also **craft** memorial lamps, with the setting on or off. Both kinds count.
+- Players can also **craft** memorial lamps (Workbench, 4 stone and 1 lamp), with the setting on or off. Both kinds count, and so does the *Lantern for the late*. Each is a lamp like any other.
 - **6 or more in the Block window:** a low **mist**. Mobs of the Dim appear by day, and a Clock Bench there shows **mist recipes** (items: Game Designer). Below 5, it lifts.
 - The mist never covers a warning.
 

@@ -34,13 +34,34 @@ A weapon in a line is a promise, not a plan. Its numbers are in [all weapons, st
 - **Digging:** you make its mould. **Building:** a Block in the hole leaves a notch, and a candle with a notch breaks in two. **Light:** a flame close by keeps it soft for longer.
 - **Thread:** hold on to a burning wick and pull it out, like a splinter. Three wicks less, and it sets more slowly.
 - **How it is woken:** it ends Drip Night. Or light the great wick in any Candle Works with 5 lamp oil.
-- **A first win opens:** wax as a liquid to scoop and pour, **moulds** (furniture and statues cast in a hole of your own shape), and *Soft Landing*, an Accessory: once in each fall you land on a cushion of wax.
+- **A first win opens:** wax as a liquid to scoop and pour, **moulds** (furniture and statues cast in a hole of your own shape, [how](#casting-in-a-mould)), and *Soft Landing*, an Accessory: once in each fall you land on a cushion of wax.
 - **Weapons:**
   - Steel, **Soft Hammer:** its wax head takes the shape of the last thing it hit, and hits like it: stone is heavy, a spring bounces, a wheel rolls on.
   - Shot, **Seal Gun:** thick drops of sealing wax. A Mob that touches a wall stays there, with your seal on it.
   - Spark, **Ten Wicks:** ten flames in one throw, each to its own target. They light again one by one while you hang on a thread.
   - Flock, **Moulded Friend:** pour it into a hole, and a helper of that shape climbs out: a tall guard, a flat bridge, a rolling ball.
 - **Friends will say:** "Dig it narrower!"
+
+#### Casting in a mould
+
+By the Game Designer, 2026-12-24. First guesses. **What the boss does with your hole, you now do yourself.**
+
+1. **Dig a hole** in natural or placed Blocks: closed at the left, the right and below, open above. 2 to 64 free Spots that touch each other, at most 8 wide and 8 deep.
+2. **Fill it with liquid wax** to the brim, from a bucket.
+3. **Hang a casting wick in it** (5 for 1 great wick, at the Workbench). After 2 seconds the wax has set and stands beside the hole, on the side you stand on.
+
+| The hole is | You get |
+|---|---|
+| Exactly as wide and as high as a piece of Wax furniture | That piece. If several have this size, you choose |
+| Anything else | A **wax statue** of exactly that shape. You can stand on it, dye it, and pick it up with one swing. It counts as furniture, not as Blocks: no Biome, no wall of a room |
+
+| | |
+|---|---|
+| **Cost** | The wax in the hole and 1 casting wick. No candle wax, no timber |
+| **From the bosses** | 25 great wicks for the first win: 125 casts. 8 for each later one |
+| **If it does not work** | Not full, open at the side, too large or no room beside it: the wick goes back into the bag with a soft *no*, and the first faulty Spot blinks. The wax stays |
+| **Limits** | 40 statues for each player in a World. Not in a boss place |
+| **For the Programmer** | A statue is its width, its height and at most 64 yes or no: 8 bytes and the dye. The Host checks the hole and takes the wax in one step |
 
 ### Hold Still · stage 3 · optional · 2,100 health · step 5 · cost: middle
 
