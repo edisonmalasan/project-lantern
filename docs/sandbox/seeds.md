@@ -239,3 +239,35 @@ The maker sets **44 in a Small World**, in its **step 27** (after the small Biom
 - **Check C54:** 12, 16, 8 and 8, each reached with a round trip.
 
 **For the Game Designer:** a World made before step 7a has none, because a World is never made again. It needs a second road, for example Click sells Heart and Light statues and Nibble sells nests.
+
+## What the maker cannot do yet
+
+Read in `feat/world-maker` at `b3704c2`. It makes the first World; all of this is for later, so **nothing needs to change now.** When seeds come (step 8b), the recipe and the plan need:
+
+| Needed | For |
+|---|---|
+| Several starts or homes (today one `StartColumn` and one start flat) | Far Homes, Upside Clock, One Roof |
+| A list of seeds that change the recipe before step 1 | all |
+| A choice of what a pool is filled with | Wax Works |
+| Sickness, and two patches | Both Troubles, Already Turned |
+| Steps 27 to 30, after the steps they name | statues, seed places, reshaping, turning |
+| A ladder of platforms as a way of its own | Long Stair, Roof ladder, No Sky, Only Roofs, chime ropes |
+| The checks. I saw the walker and no checks yet | C01 on |
+
+**One thing to keep in mind now:** hooks alone do not help the test walker climb. It lands only on something to stand on, so every made way up needs a platform at least every third row.
+
+## What I doubt
+
+- **Only Roofs** may be far harder than it reads; bridges and ladders are guesses that only a made World can test.
+- **No Sky** adds 118 rows of rock. It may make a World that is slow to make and to walk.
+- **Hungry Dark:** 3 minutes of Light may be too tight for the first evening, or nothing once everybody carries lamps.
+- **Iron Hour** leaves health alone, so it may feel hard but not different.
+- **Far Homes** lays four strips of Lamp Streets into other Biomes. It will look patched unless the edges are drawn well.
+- The rectangles are checked; **no seed's World has been made or walked.**
+
+## For others
+
+- **Game Designer:** a second road to statues in old Worlds; whether Wax Works' weaker, sticky traps and Iron Hour's × 1.25 pass his balance.
+- **UI/UX Designer:** Far Homes now clashes with One Roof, Upside Clock and Midnight Sharp; its two "does not fit" sentences.
+- **Gameplay Programmer:** the table above.
+- **Writer:** the names Party Street, Start Cellar, Long Stair; the sentences in quotes.
