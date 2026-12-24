@@ -4,6 +4,7 @@
 
 A 2D action game in Unity for Windows on Steam, playable alone or with up to three invited friends. One player's own game acts as the server.
 
+- **Goal and state:** `docs/STATE.md` has the user's goal, what is in work and what comes next. Read it first when you lead or pick up work.
 - **Design:** `docs/design.md` is the approved design. Do not change a decision in it without asking the user.
 - **Words:** `GLOSSARY.md` defines the project's terms. Use them in code, issues and docs.
 - **Research:** `docs/research/`.
@@ -143,6 +144,15 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
+### Weapons
+
+The rules of the first three weapons (`docs/sandbox/first-weapons.md`) are in `Lantern/Rules`. Nothing in the game uses them yet; today's blade is another thing.
+
+- `Hand` reads the button and says when to strike. It knows no aim and no place; the caller makes a `Blow` from its event, and only a `Blow` says what happens then. A blow never asks what is in the hand.
+- `Weapon` has one set of numbers for each weapon, `ShotPath` the flight, `ShotsInTheAir` the shots on one PC, `Stride` the step of the third swing.
+- Only on the Host: `WeaponHost` answers a use, a hit and a stuck flame; it keeps the `StuckFlames`. Damage always comes from its own numbers.
+- A new weapon needs a test that a caller with no input and no weapon in hand starts its blow twice at the same moment and both hit.
+
 ### Objects in the World
 
 Everything that stands in a World and is no Block is a `WorldObject` in its `WorldObjects`: what the World maker set and what players put down. What is true for each kind is in the table in `ObjectType.cs`. The game does not show them yet.
@@ -166,12 +176,15 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 
 ### Mobs in the rules
 
-The first three Mobs, so far without a picture or an attack. The Host's, all in `Lantern/Rules`.
+The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`.
 
 - `Mob` holds the numbers of the sheets; a test reads them there.
 - `MobWalking.Way` looks 32 Blocks to each side and 20 up and down. Ask it when a Mob has finished a step, its player's Spot changed or a Chunk near it changed, never every frame; digging then counts at once. No chance and no clock in it.
 - `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe: take its mouths from `GroupsIn`, and while it leans out use `LeaningOut` for what can be hit and as one of the others in `Placing`.
 - `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
+- To look for players give a `SeenPlayer` for each. `MobAttack` times warning, danger and rest. Silt Diver: `SiltDiver.Swim` with a `DigHearing`, `BurstsAt`, then a `Burst`. Moth Lamp: `MothLamp.Brightest`, `MobFloating.Way`, `MayPour`, then a `MothFan`.
+- Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. `Thefts` is not saved: before a player leaves and before the World is closed, `GiveBack` all it holds.
+- A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
 
 ### The thread on Blocks
 

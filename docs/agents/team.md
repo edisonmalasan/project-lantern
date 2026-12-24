@@ -2,6 +2,7 @@
 
 Live roster and workflow for the Project Lantern agent team. Replaces the old role table in [docs/team-plan.md](../team-plan.md).
 
+- **Where we are and what is next:** [docs/STATE.md](../STATE.md). The Producer keeps it.
 - **Active branch:** `next-playtest` (`first-playable` stays untouched until the Producer merges a verified build).
 
 ## Roster

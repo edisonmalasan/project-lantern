@@ -1,0 +1,322 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lantern.Rules
+{
+    public enum HandEventKind : byte
+    {
+        /// <summary>A use begins.</summary>
+        Started,
+        /// <summary>It strikes, or the shot leaves.</summary>
+        Blow,
+        /// <summary>It can hurt no longer.</summary>
+        Over,
+        /// <summary>The rest has ended.</summary>
+        Ready,
+        /// <summary>A dash or a knockback broke off the start: there is no blow.</summary>
+        BrokenOff,
+        /// <summary>A wound weapon is tighter.</summary>
+        Click,
+        /// <summary>The candle is ready for a second flame.</summary>
+        Glow
+    }
+
+    public readonly struct HandEvent
+    {
+        public readonly HandEventKind Kind;
+        /// <summary>When it was due, which may be a little before now.</summary>
+        public readonly double At;
+        public readonly int Use, Strength;
+
+        public HandEvent(HandEventKind kind, double at, int use, int strength)
+        {
+            Kind = kind;
+            At = at;
+            Use = use;
+            Strength = strength;
+        }
+
+        public override string ToString() => $"{Kind} {Use}/{Strength} at {At}";
+    }
+
+    /// <summary>
+    /// The hand of a weapon: the button, the beat and the rest. It reads no aim and knows no place, and it does nothing
+    /// itself: it says when to strike. Time is in seconds, and every event carries the moment it was due, so that how
+    /// often it is asked changes nothing. A press, a release, a dash or a break first brings it up to that moment.
+    /// </summary>
+    public sealed class Hand
+    {
+        /// <summary>A press this long before the end of the rest is remembered.</summary>
+        public const double Remember = 0.15;
+        /// <summary>How long the candle is held after its first flame before a second is ready.</summary>
+        public const double StickHold = 0.40;
+        /// <summary>The rest after a start that was broken off.</summary>
+        public const double BrokenRest = 0.20;
+        /// <summary>A press this long before to this long after the end of the rest is on the beat.</summary>
+        public const double BeatEarly = 0.10, BeatLate = 0.12;
+
+        // Times are sums of broken numbers: this near is the same moment.
+        private const double Same = 1e-6;
+
+        private readonly Weapon weapon;
+        private readonly Func<int> nextUse;
+        private int ownUses;
+
+        // What has happened in the call that is running; null while nothing has, so that most steps make no list.
+        private List<HandEvent> said;
+
+        private double now = double.NegativeInfinity;
+        private bool held, remembered;
+
+        // The use in hand, from its start to the end of its rest.
+        private bool busy, struck, over;
+        private int use, strength;
+        private double blowAt, overAt, readyAt;
+
+        // A wound weapon between its start and its shot: when the winding began, the clicks heard, and whether the finger
+        // has left, so that the shot goes by itself at the first click.
+        private bool winding, released;
+        private double windFrom;
+        private int clicks;
+
+        // The candle: whether the finger has stayed since the press, when it will glow, and whether it does.
+        private bool sticky, glowing;
+        private double glowAt = double.PositiveInfinity;
+
+        // The beat: the swings on it so far, the end of the last swing's rest, and the first press since it began.
+        private int count;
+        private double beatEnd = double.NegativeInfinity;
+        private double? judged;
+
+        /// <summary>nextUse numbers the uses of one player, over all their weapons. They only grow.</summary>
+        public Hand(Weapon weapon, Func<int> nextUse = null)
+        {
+            this.weapon = weapon ?? throw new ArgumentNullException(nameof(weapon));
+            this.nextUse = nextUse ?? (() => ++ownUses);
+        }
+
+        public IReadOnlyList<HandEvent> Press(double at)
+        {
+            Run(at);
+            held = true;
+            judged ??= now;
+            if (!busy)
+            {
+                Begin(now);
+                Run();
+            }
+            else if (now >= readyAt - Remember - Same)
+                remembered = true;
+            return Heard();
+        }
+
+        public IReadOnlyList<HandEvent> Release(double at)
+        {
+            Run(at);
+            held = sticky = false;
+            glowAt = double.PositiveInfinity;
+            if (winding)
+            {
+                if (clicks > 0)
+                    Shoot(now);
+                else
+                {
+                    // A tap: the shot is settled, and leaves at the first click.
+                    released = true;
+                    readyAt = windFrom + ClickStep + weapon.Hit + weapon.Rest;
+                }
+                Run();
+            }
+            else if (glowing)
+            {
+                glowing = false;
+                Throw();
+                Run();
+            }
+            return Heard();
+        }
+
+        /// <summary>A dash breaks a start off. During hit and rest it changes nothing.</summary>
+        public IReadOnlyList<HandEvent> Dash(double at)
+        {
+            Run(at);
+            BreakOff();
+            return Heard();
+        }
+
+        /// <summary>A knockback breaks a start off as a dash does, and puts out the candle's glow.</summary>
+        public IReadOnlyList<HandEvent> Knockback(double at)
+        {
+            Run(at);
+            BreakOff();
+            PutOut();
+            return Heard();
+        }
+
+        /// <summary>A fall, a heal, a snare or the pause menu: it forgets the button and the beat as well.</summary>
+        public IReadOnlyList<HandEvent> Break(double at)
+        {
+            Run(at);
+            BreakOff();
+            PutOut();
+            held = false;
+            ForgetTheBeat();
+            return Heard();
+        }
+
+        public IReadOnlyList<HandEvent> Advance(double now)
+        {
+            Run(now);
+            return Heard();
+        }
+
+        private double ClickStep => weapon.Start / weapon.Strengths;
+
+        private IReadOnlyList<HandEvent> Heard()
+        {
+            IReadOnlyList<HandEvent> heard = (IReadOnlyList<HandEvent>)said ?? Array.Empty<HandEvent>();
+            said = null;
+            return heard;
+        }
+
+        private void Run(double at)
+        {
+            now = Math.Max(now, at);
+            Run();
+        }
+
+        private void Run()
+        {
+            while (true)
+                if (winding)
+                {
+                    double due = windFrom + (clicks + 1) * ClickStep;
+                    if (clicks == weapon.Strengths || due > now + Same)
+                        break;
+                    strength = ++clicks;
+                    Say(HandEventKind.Click, due);
+                    if (released)
+                        Shoot(due);
+                }
+                else if (busy && !struck && blowAt <= now + Same)
+                {
+                    struck = true;
+                    Say(HandEventKind.Blow, blowAt);
+                    if (weapon.Style == HandStyle.Candle && sticky)
+                        glowAt = blowAt + StickHold;
+                }
+                else if (busy && struck && !over && overAt <= now + Same)
+                {
+                    over = true;
+                    Say(HandEventKind.Over, overAt);
+                }
+                else if (busy && over && readyAt <= now + Same)
+                {
+                    busy = false;
+                    Say(HandEventKind.Ready, readyAt);
+                    // A remembered press, or a held button: holding repeats a swing and winds a bow. The candle's
+                    // holding is its trick.
+                    if (remembered || held && weapon.Style != HandStyle.Candle)
+                        Begin(readyAt);
+                }
+                else if (glowAt <= now + Same)
+                {
+                    glowing = true;
+                    Say(HandEventKind.Glow, glowAt);
+                    glowAt = double.PositiveInfinity;
+                }
+                else
+                    break;
+        }
+
+        // The wound weapon lets fly, as tight as it was heard to be.
+        private void Shoot(double at)
+        {
+            winding = false;
+            blowAt = at;
+            overAt = blowAt + weapon.Hit;
+            readyAt = overAt + weapon.Rest;
+        }
+
+        // The candle's second flame: a use of its own that flies at once.
+        private void Throw()
+        {
+            strength = 2;
+            use = nextUse();
+            busy = true;
+            struck = over = remembered = false;
+            blowAt = now;
+            overAt = blowAt + weapon.Hit;
+            readyAt = overAt + weapon.Rest;
+            Say(HandEventKind.Started, now);
+        }
+
+        private void PutOut()
+        {
+            sticky = glowing = false;
+            glowAt = double.PositiveInfinity;
+        }
+
+        private void Begin(double at)
+        {
+            strength = 1;
+            if (weapon.Style == HandStyle.Swing && weapon.Strengths > 1)
+            {
+                // A swing that only comes because the button is held is swing one: a press on the beat would have been
+                // remembered, so there is none here.
+                bool onBeat = judged >= beatEnd - BeatEarly - Same && judged <= beatEnd + BeatLate + Same;
+                count = onBeat ? count + 1 : 1;
+                strength = count;
+                if (count == weapon.Strengths)
+                    count = 0;
+            }
+            use = nextUse();
+            busy = true;
+            struck = over = remembered = false;
+            judged = null;
+            sticky = held;
+            glowing = false;
+            glowAt = double.PositiveInfinity;
+            if (weapon.Style == HandStyle.Wound)
+            {
+                // When it shoots is not known before the finger leaves, unless it has left already.
+                winding = true;
+                windFrom = at;
+                clicks = 0;
+                released = !held;
+                blowAt = overAt = double.PositiveInfinity;
+                readyAt = released ? at + ClickStep + weapon.Hit + weapon.Rest : double.PositiveInfinity;
+            }
+            else
+            {
+                blowAt = at + weapon.Start;
+                overAt = blowAt + weapon.Hit;
+                readyAt = overAt + weapon.Rest;
+            }
+            beatEnd = readyAt;
+            Say(HandEventKind.Started, at);
+        }
+
+        private void BreakOff()
+        {
+            if (!busy || struck)
+                return;
+            winding = false;
+            struck = over = true;
+            readyAt = now + BrokenRest;
+            ForgetTheBeat();
+            Say(HandEventKind.BrokenOff, now);
+        }
+
+        private void ForgetTheBeat()
+        {
+            remembered = false;
+            judged = null;
+            count = 0;
+            beatEnd = double.NegativeInfinity;
+        }
+
+        private void Say(HandEventKind kind, double at) =>
+            (said ?? (said = new List<HandEvent>())).Add(new HandEvent(kind, at, use, strength));
+    }
+}
