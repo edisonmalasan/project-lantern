@@ -27,9 +27,9 @@ Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md),
 | **The Windfall** (evil 1) | Corruption | sweet, sticky, rotten | An orchard gone bad: apples as big as houses, brown and soft, wasps' holes, white threads of mould | Soft ground gives way under you | The Last Bite | Pips, mould silk, vinegar | 3 |
 | **The Gullet** (evil 2) | Crimson | warm, wet, wrong | The ground is alive: gums, teeth, hairs, a slow heartbeat underfoot | The ground twitches where you run and is still where you walk | The Raw Nerve | Tooth, sinew, pale jelly | 4 |
 | **The Glimmer** (after) | The Hallow | bright, pretty, too fast | Glass trees, mother-of-pearl grass, a sky in many pale colours. Everything bounces | Everything goes faster, you too | Gone Already; Shall We? | Prism glass, mane hair, glimmer dust | 6 |
-| **The Lampcaps** | Glowing Mushroom | dreamy, soft, blue-green | A forest of glowing caps, on top and in the caves; spores that drift like snow | Caps throw you up | none of its own; Sixty of Us visits its lake | Lampcap, spore, threads | 3 |
+| **The Lampcaps** | Glowing Mushroom | dreamy, soft, blue-green | A forest of glowing caps in great caves, and on top only where players plant them; spores that drift like snow | Caps throw you up | none of its own; Sixty of Us visits its lake | Lampcap, spore, threads | 3 |
 | **The Locked Library** | Dungeon | grand, dusty, scholarly | A sunken university: shelves to the ceiling, reading lamps, skeletons who never stopped studying | Its walls cannot be dug before its boss is beaten | Put Together Wrong; House Rules | Bone, vellum, ink | 4, again 7 |
-| **The Toad Steps** | Jungle Temple | proud, hot, full of tricks | A stepped city of yellow stone in the jungle, water basins, carved toads. An old people lives there still | Traps everywhere, and all of them can be used against others | Long Patience | Sunstone, jade, bronze | 7 |
+| **The Toad Court** | Jungle Temple | proud, wet, full of tricks | A round city of smooth yellow stone: bowls within bowls, spouts, canals and terraces like lily pads. An old people of toads lives there still | Traps everywhere, and all of them can be used against others | Long Patience | Sunstone, green glaze, pond bronze | 7 |
 | **The Low Fires** | Underworld | roaring, huge, dangerous | Black rock, rivers of molten rock, roofless houses, a sky of smoke with no top | Molten ground; hot air carries you up | The Long Herd | Ember ore, horn, ash glass | 5 |
 | **The High Islands** | Sky, Floating Islands | airy, white, free | Green islands on clouds, waterfalls that end in the air, sun above and rain below | Wind: gusts push you, a thread holds you | Contrary | Feather, cloud, storm glass | 5, boss 7 |
 | **The Black Above** | Space | silent, cold, wide | Stars close enough to touch, broken moons, thin grey ground | You fall slowly and jump high | All About Me | Star iron, moon dust | 8 |
@@ -58,6 +58,8 @@ Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md),
 **How to read it.** *When:* day, night, below (ground), weather, rare, after (the Turning Point). *Moves:* how it gets about. **Walk, float, dig and mouth** (out of holes) are built as rules already. **Hop, fly, swim, climb, root and worm** are new. *Rule:* a number means that the idea of [an old Mob](mobs.md#3-the-first-twenty) lives on in this body, with its warning and answer; "new" means a new idea.
 
 ### The Long Meadow
+
+The first five in numbers, a draft: [the first Mobs of the meadow](meadow-mobs.md).
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
@@ -131,12 +133,12 @@ Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md),
 | **Howler** | day | animal | climb | A troop of monkeys that throw back whatever you throw | new |
 | **Painted Fruit Bat** | night | animal | fly | A swarm that goes for whoever carries food | new |
 | **Spotted Cat** | night | animal | walk | Two eyes on a branch. It pounces when you look away | new |
-| **Boggart** | night | people | walk | A little man in a leaf mask with a blowpipe. Runs when you come near, comes back when you go | new |
+| **Pod Popper** | night | plant | walk | A fat seed pod on root legs. Spits stinging seeds, runs when you come near, comes back when you go | new |
 | **Dart Wasp** | below | insect | fly | Hovers at a distance and shoots its sting; then it has to grow a new one | new |
 | **Biting Fish** | below (water) | fish | swim | Leaps out of the water. Hook it in the air and land it | 11 |
 | **Stone Tortoise** | below | animal | walk | Draws in its head, spins and flies. Dig a hole in its way | 1 |
 | **Seed Spitter** | below | plant | root | Sits in the wall and spits seeds that grow thorns where they land | 13 |
-| **Lost Explorer** | rare, night | undead | walk | A skeleton with a pith helmet and a map. The map is real | 7 |
+| **Lost Explorer** | rare, night | undead | walk | A skeleton with a torn umbrella and a map, still looking. The map is real | 7 |
 | **Creeping Orchid** | after | plant | climb | Walks on its roots over walls. Beautiful from behind | new |
 | **Emperor Moth** | after, below | insect | fly | The dust of its wings makes you see friends where there are none | new |
 
@@ -180,7 +182,7 @@ All of it comes after the Turning Point.
 | **Moon Snail** | night | animal | float | Drifts with its house on its back and shoots along straight lines that bounce off glass | new |
 | **Peacock Eye** | night | bird | walk | Opens its tail. Every eye in it looks at somebody, and shoots there | new |
 | **Echo** | below | magical being | walk | A bright copy that does your last move once more, against you | 17 |
-| **Mirror Chest** | below | monster | hop | A very pretty chest. The mirror shows its teeth | new |
+| **Show-Off** | below | monster | hop | A tall mirror on two feet. **It shows what stands behind you**, and once in a while something that is really there | new |
 | **Wishing Doe** | rare | magical animal | walk | Never fights. Come near without a weapon in hand, and she lets you choose one of three finds | new |
 
 ### The Lampcaps
@@ -215,18 +217,18 @@ There is no day or night in it. "Later" is after Late Bloomer, when the night sh
 | **Bone Marksman** | later | undead | walk | Lies on the top shelf. You see the line before the shot | new |
 | **Suit of Armour** | later | thing | walk | Throws its own head, and then looks for it | new |
 
-### The Toad Steps
+### The Toad Court
 
-The toad people are no monsters. They guard their home, trade once their guardian is beaten, and have a market in it.
+**The toad people are toads,** broad, wet and dignified, in what toads would make for themselves: lily leaves, reed, glaze, spawn beads. Nothing on them or their city comes from a real people. They are no monsters. They guard their home, trade once their guardian is beaten, and have a market in it.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **Spear Toad** | day | people | hop | Leaps high with a spear and comes down where you will be | new |
+| **Pike Toad** | day | people | hop | Leaps high with a long reed pike and comes down where you will be | new |
 | **Drummer Toad** | day | people | walk | Everybody near him hits on his beat. So can you | new |
-| **Water Priest** | night | people | walk | Raises the water in the room by one step with each song | new |
-| **Feather Snake** | below | serpent | fly | A bright snake with wings that goes through narrow gaps you cannot | new |
+| **Rain Singer** | night | people | walk | Raises the water in the room by one step with each song | new |
+| **Spout Snake** | below | serpent | fly | A snake of living water. Leaps out of one spout and into the next, through gaps you cannot use | new |
 | **Wall Face** | below | trap | mouth | A stone mouth that spits darts. Hold something in front of it, and it hits the others | 3 |
-| **Clay Jaguar** | below | statue | walk | Broken, it puts itself together again unless you take one piece away | new |
+| **Clay Newt** | below | statue | walk | Broken, it puts itself together again unless you take one piece away | new |
 | **Tadpole Prince** | rare | people | swim | Lost. Bring him home in a pail of water, and the whole hall stops fighting for a day | new |
 
 ### The Low Fires
@@ -285,7 +287,7 @@ They lie under every land, so their Mobs are the ones you meet most.
 | **Dripstone** | below | living stone | climb | Looks like the ceiling, falls like the ceiling | new |
 | **Spitting Newt** | below | animal | climb | Sits on a wall and spits round corners | new |
 | **Shell Roller** | below | animal | walk | A snail that rolls downhill and then has to walk up again, slowly | 19 |
-| **Chest That Is Not** | rare | monster | hop | You will learn | new |
+| **The Lodger** | rare | animal | walk | A real chest, and somebody moved in. It gets up and runs off with the chest on its back. Catch it, and the chest is yours, with all that is in it; the lodger looks for another | new |
 | **Crowned Bat** | rare | animal | fly | Steers all other bats with a small bell | new |
 | **Bone Archer** | after | undead | walk | Shoots in high arcs. Ceilings help | new |
 | **Boulder Giant** | after | giant | walk | A piece of the cave stands up and throws another piece | 12 |
@@ -332,7 +334,7 @@ They lie under every land, so their Mobs are the ones you meet most.
 | 10 The Destroyer | **Wrong Number** | digging machine | Caverns | drives through rock | Tunnels it digs | Its tunnel mouths belong together in pairs: what goes in at one comes out at the other (its old rule) | 7 |
 | 11 Skeletron Prime | **Follow the Pattern** | flying machine with eight arms | above the Meadow | flies in rows | Open sky and field by night | Its arms strike as the holes in its card say, and you can punch holes too (its old rule) | 7 |
 | 12 Plantera | **Late Bloomer** | giant flower | Big Green, below | grows, pulls itself along on shoots | A green hall that it changes | Grows towards the brightest light, and you carry the light (its old rule) | 7 |
-| 13 Golem | **Long Patience** | stone guardian | Toad Steps | sits, then stands up | The top of the stepped city | You climb it and fix steps to its body (its old rule) | 7 |
+| 13 Golem | **Long Patience** | stone guardian | Toad Court | sits, then stands up | The highest bowl of the city | You climb it and fix steps to its body (its old rule) | 7 |
 | 14 Duke Fishron | **The One That Got Away** | sea beast | Shores | swims, leaps, tows you | The open sea | The whole fight hangs on one fishing line (as designed) | 7 |
 | 15 Empress of Light | **Shall We?** | a crane made of light | Glimmer, at night | dances in the air | A mirror lake | Shows every dance once, and then you dance it (its old rule) | 8 |
 | 16 Lunatic Cultist | **House Rules** | an old wizard | Library steps | appears where he likes | The front steps | Hangs up rules that hold for everybody, also for him (its old rule) | 8 |
@@ -376,29 +378,29 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Short swords** | **Letter Opener** (Library: works while a thread pulls you) · *Icicle* (Whitewood: breaks off in the Mob, grows back in 2 s) · *Crab Claws* (Shores: left and right by turns; hold both and it does not let go) |
 | **Spears** | **Storm Rooster** (High Islands: calls lightning) · *Long Thorn* (Big Green: stays in a wall as a step) · *Ember Fork* (Low Fires: three holes that burn on) · *Colt's Horn* (Glimmer: the faster you run, the harder) |
 | **Flails** | *Conker* (Meadow: a chestnut on a string that winds round posts and hooks) · *Paperweight* (Library: pins paper, and wizards, to the floor) · *Hot Coal* (Low Fires: swing it and it glows; the longer, the hotter) |
-| **Boomerangs** | *Ice Skate* (Whitewood: slides along the ground and back) · *Thigh Bone* (Dunes: a Mob that catches it brings it back) · *Sun Disc* (Toad Steps: comes back by way of every Mob it hit) |
-| **Yo-yos** | **Buzz Button** (city) · *Eye Ball* (Gullet: rolls towards what you look at) · *Colour Wheel* (Glimmer: each colour does something else) |
+| **Boomerangs** | *Ice Skate* (Whitewood: slides along the ground and back) · *Thigh Bone* (Dunes: a Mob that catches it brings it back) · *Lily Plate* (Toad Court: comes back by way of every Mob it hit) |
+| **Yo-yos** | **Buzz Button** (city) · *Loose Tooth* (Gullet: a tooth on a string. It bites in and stays; pull, and it comes out with something) · *Colour Wheel* (Glimmer: each colour does something else) |
 | **Blades that shoot** | *Tooth Line* (Gullet: spits teeth that go on biting) · *Star Map* (Black Above: joins what you hit with lines that cut) · **Twelve at Once** (The Keeper) |
 | **Heavy ones and tools** | **Street Lamp, Doorknocker, Long Swing** (city) · *Honey Dipper* (Honeypot Nest: what it hits sticks to it) · **The Other Way** (High Islands) · **Great Shell** (Neverback: ride it) |
 | **Bows** | **Hazel Bow** (Meadow, the first one) · *Rib Bow* (Gullet: shoots its own ribs, which grow back) · *Cinder Bow* (Low Fires: the arrow lights others as it passes) · **Longest Bow** (High Islands) |
 | **Repeaters** | *Rattle* (Dunes: the longer you hold, the faster it rattles) · **Coffee Grinder** (city) · *Quill Case* (Library: writes; the same Mob hit in a row spells a word that hurts) |
 | **Guns** | *Pepper Pot* (Sea Raiders: six shots, the last one makes everybody sneeze) · *Blunderbuss* (Caverns: shoots whatever Block you put in) · **Small Change** (travelling seller: shoots coins) · **Before You Know It** (The Keeper) |
-| **Launchers** | *Snow Roller* (Whitewood: the ball grows as it rolls) · **Bottle Rocket** (Caverns) · *Stone Fist* (Toad Steps: flies out and pulls itself back) · *Can of Worms* (Windfall: bursts, and the worms go on by themselves) |
-| **Darts** | *Reed Pipe* (Big Green: from the Boggart; poison) · **Drinking Straw** (Meadow: shoots seeds) · *Porcupine* (Dunes: darts in all directions when somebody hits you) |
+| **Launchers** | *Snow Roller* (Whitewood: the ball grows as it rolls) · **Bottle Rocket** (Caverns) · *Stone Fist* (Toad Court: flies out and pulls itself back) · *Can of Worms* (Windfall: bursts, and the worms go on by themselves) |
+| **Darts** | *Pod Pipe* (Big Green: from the Pod Popper; its seeds go on stinging) · **Drinking Straw** (Meadow: shoots seeds) · *Porcupine* (Dunes: darts in all directions when somebody hits you) |
 | **Flame throwers** | *Bellows* (Low Fires: pull air in, blow fire out) · *Cider Spray* (Windfall: wets, and then one spark is enough) · *Spore Puffer* (Lampcaps: a cloud that makes them light, so they float off) |
 | **Things you throw** | **Nine Skips** (Meadow and Shores) · **Returned Post** (city) · *Bad Apple* (Windfall: the longer you keep it, the worse for them) · **The Borrowed Moon** (Black Above) |
 | **Special shots** | *Ice, honey, thorn, pip, tooth, prism and star* shots, each from its land. The old special shots keep their rules |
-| **Staves** | **Gem Lamps** (Caverns, four) · *Toad's Rain* (Toad Steps: three drops, each time from higher) · *Coral Branch* (Shores: grows where it hits) · *Thunderhead* (High Islands: put up a cloud) |
+| **Staves** | **Gem Lamps** (Caverns, four) · *Toad's Rain* (Toad Court: three drops, each time from higher) · *Coral Branch* (Shores: grows where it hits) · *Thunderhead* (High Islands: put up a cloud) |
 | **Spell books** | *Loose Pages* (Library: cut on the way out and on the way home) · *Pressed Flowers* (Late Bloomer: each page a flower, each flower another effect) · *Dance Card* (Shall We?: hits come in the order you wrote down) |
 | **Wands** | **Dandelion Clock** (Meadow, the first one: seeds of light that stick to walls) · *Sparkler* (Glimmer: write in the air, and it stays a moment) · **Whole Orchestra** (its baton; The Quarters) |
 | **Magic guns** | *Camel Spit* (Dunes: it knows no manners) · *Bubble Pipe* (Shores: puts small Mobs in bubbles) · *Hot Star* (Star Crater: free of Light for the first shot after you land) |
 | **Beams** | **Tall Light** (the lighthouse at the Shores) · *Prism* (Glimmer: point it at glass and it splits) · *Eel* (Shores: jumps on in water) |
 | **Songs and other magic** | **Low Note** (Caverns) · **Window Maker** (Glimmer) · **Wind Road** (High Islands) · **Deep End** (Shores) · **Change Places** (Glimmer) · *Little Herd* (The Long Herd: a stampede along the ground) · *Hold Your Breath* (Raw Nerve: whoever moves is hurt) |
 | **Minions** | **Walking Kettle** (cottages) · *White Fox* (Whitewood: brings back what it catches) · *Ant Line* (Honeypot Nest: carries small Mobs away) · *Fruit Flies* (Windfall: more the longer you fight) · *Button Boys* (Lampcaps) · *Fire Newt* (Low Fires) · **Floor Fish** (Sixty of Us) · **Kite Family** (High Islands) · *Little Planets* (Black Above) |
-| **Turrets** | **Grumpy Box** (city) · *Snap Pot* (Big Green: a biting plant in a pot; feed it) · *Toad Idol* (Toad Steps: opens its mouth on the beat) · *Parasol* (Shores: a jellyfish that is also a trampoline) · **Back Stove** (city: on your back) |
+| **Turrets** | **Grumpy Box** (city) · *Snap Pot* (Big Green: a biting plant in a pot; feed it) · *Toad Idol* (Toad Court: opens its mouth on the beat) · *Parasol* (Shores: a jellyfish that is also a trampoline) · **Back Stove** (city: on your back) |
 | **Whips** | *Scorpion Tail* (Dunes: helpers go for whom it stung) · *Liana* (Big Green: also a rope) · *Long Tongue* (Gullet: brings the Mob to you) · *Comet Leash* (Black Above: what it touches falls slowly) |
 
-**Whips are the one kind we did not have at all.** They need one new rule: a mark on the Mob that all helpers follow.
+**Whips are our [Lines](gear-and-growing.md#lines-whips-that-mark):** twelve are designed already, with their rule, a mark on the Mob that all helpers follow. The four above are new and come from lands; the twelve are in [section 5](#5-what-happens-to-what-we-have).
 
 **Tools and gear follow the same way:** each land gets one set of Armour in its material, one light, one set of furniture and one special thing that moves you. That comes with the rules, not here.
 
@@ -472,8 +474,32 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Stay as they are** (city) | Street Lamp, Doorknocker, Long Swing, Grumpy Box, Walking Kettle, Returned Post, Porch Light, Button Mice, Buzz Button, Coffee Grinder, Back Stove, One Second Late, Crossed Threads, The Other Boot, Bell Pull, Sleepy Bells, Under Glass, Night Watchman, Local Train, Whatever Shape, Lap Runner, One-Way Gate |
 | **Stay, in another land** | Nine Skips (streams and Shores), Low Note, Marble Run, Bottle Rocket and Gem Lamps (Caverns), Drinking Straw (Meadow), Letter Opener and In Advance (Library), Floor Fish and Long Way Round (Sixty of Us), Window Maker, Change Places and Shadow Show (Glimmer), Big Slosh, Deep End and Tall Light (Shores), Kite Family, Storm Rooster, Longest Bow, Wind Road, Weather Jar, Thin Air and The Other Way (High Islands), Runner Bean (Big Green), Cold Storage (Whitewood), Pinch of Salt (Dunes), Give Way (Windfall), The Borrowed Moon (Black Above), Small Change (seller) |
 | **Stay with the end of the game** | Twelve at Once, Before You Know It, Once More, The Whole Orchestra, Five Minutes of Morning, Not Done Yet, Hand-Me-Down, Call and Answer, Your Double, Backwards Key |
-| **New body, same rule** | Stray Hand → Hedge Blade. Springbow → Hazel Bow. Pocket Candle → Dandelion Clock. Runaway Gear → Great Shell. Plumb Bob → Conker. Stove Pipe → Bellows. Big Glove → a stone hand (Long Patience). Revolving Door → a temple door (Long Patience). Contrary Hen → a thunder goose (Contrary). Tiny Builders → small toads (Toad Steps). Coat Hanger → Thigh Bone, with a new trick |
+| **New body, same rule** | Stray Hand → Hedge Blade. Springbow → Hazel Bow. Pocket Candle → Dandelion Clock. Runaway Gear → Great Shell. Plumb Bob → Conker. Stove Pipe → Bellows. Big Glove → a stone hand (Long Patience). Revolving Door → a temple door (Long Patience). Contrary Hen → a thunder goose (Contrary). Tiny Builders → small toads (Toad Court). Coat Hanger → Thigh Bone, with a new trick |
 | **Later, if there is room** | Washing Line, House of Candles, Singing Tower, Waiting Fireworks, Thirsty Hose, This Side Up, Tall Order. They are good, but they are all things from a house or a street, and that shelf is full |
+
+**The weapons of the bosses follow their boss.** Four each, one for each Class. The rules stay; where the boss is no longer a thing from the city, so is the weapon, and it needs a new look and mostly a new name.
+
+| Boss now | Its weapons in our sheets | What becomes of them |
+|---|---|---|
+| Great-Uncle Wobble | Soft Hammer, Seal Gun, Ten Wicks, Moulded Friend | New bodies, of jelly. Ten Wicks becomes ten drops |
+| The Raw Nerve | Left Hanging, Flash Pan, Negative, Family Portrait | New bodies: they were made for a camera |
+| The Last Bite | Falling Short, Rivet Gun, Weak Spot, Lift Boy | New bodies: they were made for a lift |
+| Slow Winter | Ice Tongs, Fragile, Cold Breath, Shovel Men | Cold Breath stays. The others get new bodies: antler, snow and fur |
+| Gone Already | Wild Horse, Ring Toss, Barrel Organ, Wooden Herd | New bodies, of glass and light |
+| The three machines | Zip, Pattern Gun, Patchwork, Thimble Knights · Full Stop, Page One, Capital Letters, Folded Boy · Long Distance, Party Line, Hold Music, Switchboard Operator | Stay for now. Twelve things from a sewing room, a press and a telephone are many; as the machines get their new bodies, I look at each again |
+| Late Bloomer | Pruning Hour, Seed Catalogue, Follow the Light, Window Box | Stay |
+| The One That Got Away | Tail End, Old Hooks, Fish Story, School's Out | Stay |
+| All About Me | Second Fiddle, Seven Sisters, Bright Idea, Hangers-On | Stay |
+| Shall We? | Slipper, Fan, Three-Four Time, Back Row | Stay, as things of light and feather |
+| House Rules | Rubber Stamp, Fine Print, By Order, Queue Here | Stay |
+| The Quarters | Quarterstaff, Half a Chance, Third Wish, Full House | Stay |
+| All Hands | The Whole Clock, in four forms | Stays |
+| Bosses of the Events | Grand Entrance, Bouquet, Everything Must Go, Rule of Thumb, Front Seat, Spring Heels | Stay |
+| Made with an hour | Good Old Blade, Same Old Bow, Everlasting Candle, The Kettle's Mother, All My Yesterdays, Second Post, Long Exposure, Family Reunion | Stay. The first three follow the new looks of the first weapons |
+
+**Three new bosses have no set of four yet:** Her Heaviness, Put Together Wrong and The Long Herd. *Honey Dipper*, *Ant Line* and *Little Herd* are a beginning.
+
+**The twelve Lines:** String of Lamps, Bell Rope, Tape Measure, Fuse, Talking Cord, Curtain Rope and The Long Hand stay as they are. Float and Line goes to the Shores, Kite Tail to the High Islands, Cold Chain to the Whitewood, Skipping Rope to the Meadow. Washing Cord gets a new body: a bramble from the Meadow's hedges, so that the first whip is no household thing.
 
 **The first weapons are built as rules under their old names** (Stray Hand, Springbow, Pocket Candle). Only names, pictures and what they are made of change. Their numbers in saved files stay.
 
@@ -494,7 +520,26 @@ The Hush, the Crumble and the Hurry are gone as names of sick ground; their rule
 | **Root** (sits, reaches out) | plants, tongue | small |
 | **Worm** (many parts through ground) | sand eel, stone worm, Last Bite | large |
 
-Also new: weather and day for each land, a mark for whips, riding (already planned), and lands side by side in the World maker.
+**Families: a rule, not a wish** (the Producer). Every Mob belongs to one shared body: one skeleton of parts, one way of moving, one set of frames. A member changes the outline, the parts, the numbers and its one idea. The body is named when a Mob's rules are written.
+
+| Shared body | Members, for example |
+|---|---|
+| **Wobble** | all eight land Wobbles, the Lucky one, Great-Uncle Wobble's small ones |
+| **Bird** | Lantern Owlet, Snow Owl, Pocket Magpie, Hungry Vulture, Gulper Gull, Storm Crane, Moon Goose |
+| **Bat** | Icicle, Fruit, Spore, Cinder, Pebble and Crowned Bat, Night Glider, Tooth Bird |
+| **Fish** | Under-Ice Pike, Reef Shark, Biting Fish, Lure Fish, Glow Gudgeon, Blind Fish |
+| **Bell** (jellyfish) | Parasol, Glass and Star Jelly, Pale Cell |
+| **Walking undead** | Old Soldier, Frozen Traveller, Unwrapped One, Drowned Sailor, Lost Explorer, Freshman, Old Miner, Bone Archer, Bone Marksman; the Scarecrow |
+| **People** | Snow Hare Rider, Bandit, Sea Raider, Kite Warden; the toads have their own |
+| **Four legs, large** | Butting Ram, Moon Wolf, Dune Jackal, Mould Hog, Golden Camel, Glass Colt, Bull Demon |
+| **Roller** | Rolling Marmot, Stone Tortoise, Shell Roller |
+| **Digger** | Tunnel Mole, Root Rat, Funnel Digger |
+| **Worm** | Pip Maggot, Long Worm, Stone Worm, Sand Eel, Slag Serpent, Sky Serpent |
+| **Rooted plant** | Snap Lily, Seed Spitter, Puffball, Long Tongue |
+| **Climber** | Glass Beetle, Tomb Lizard, Spitting Newt, Curtain Spider, Honey Ant |
+| **Giant** | Drift Ape, Old Cap, Boulder Giant |
+
+Also new: weather and day for each land, riding (already planned), and lands side by side in the World maker.
 
 ## 7. The first playable World
 
@@ -526,12 +571,28 @@ Also new: weather and day for each land, a mark for whips, riding (already plann
 
 **New ways of moving for it: three** (hop, fly, climb). No water, no worm.
 
-**The 400 × 120 World of step 1** stays for the tests. If it is played at all, its top gets the meadow's grass, trees and sky, and its Mobs above ground become Wobble and Butting Ram.
+**The 400 × 120 World of step 1** stays for the tests. Friends are asked to play only the one with the lands (the Producer).
+
+### Where the lands lie
+
+By the Level Designer, 2026-12-24. **All sizes are guesses.**
+
+| In 800 × 240 | Columns | How deep |
+|---|---|---|
+| Whitewood and Dunes, one on each side; the seed picks which | 2 to 207 and 592 to 797 | Their upper two rows of chambers, to about row 120: 8 chambers each. Ice halls with one great hall; burrows with one tomb |
+| Long Meadow | 208 to 591, start at 400 | Ground and burrows, rows 157 to 196. On it the Belfry, the crooked house, the stall, the mill and 8 to 10 cottages |
+| Sunk City | under the Meadow | Rows 84 to 174: 16 places for chambers. **About as large as in step 1** |
+| Caverns | the whole width | The lower two rows of chambers, 32 of them, then solid ground |
+
+- **Two lands meet** in a ragged line that wanders up to 8 Blocks to either side; trees of both stand within 16. Every rule of the ground belongs to its Block, so nothing has to be mixed. Sky and music change over about one screen.
+- **The Belfry** stays as drawn. City stonework under it makes it the top of a sunken tower.
+- **New for the World maker:** lands as areas with their own ground, trees and finds (middle, the largest item); grass, sand, snow and ice as Blocks with their walls (small each); **falling sand** (middle: nothing falls in the rules yet, and sand may never be the only floor or roof of a way you need); landmarks, tomb and ice hall.
+- **The large World, 2000 × 600:** all lands fit, but only with the Lampcaps below ground. High Islands and Black Above share the upper 100 rows with the towers and the Great Clock; that is thin, and 660 rows would be better. To be measured first.
 
 ## 8. What the others are asked
 
 - **The user:** is this the variety you meant? Is a land missing, or one too many?
-- **Level Designer:** where the lands lie in 800 × 240 and in the large World. My wish: Meadow in the middle, City under it, Whitewood one side, Dunes the other. A World of step 3 must already hold the ground of every land ([decision 60](../decisions.md)).
+- **Level Designer:** has answered ([where they lie](#where-the-lands-lie)). The places and the steps of the World maker are written for the city's Biomes and must be written anew after the user's yes: a real job, not a change of names.
 - **Writer:** all names. And why the lands lie side by side. The story already says that the Keeper's pull shook the city like a box; perhaps it shook the whole world, and the lands slid together.
 - **Art Director:** the Low Fires and the Gullet, where our danger colours (red, pink, violet, orange) are the natural colours. My wish: black rock and pale yellow glow there, grey-white flesh here.
 - **Producer:** the new line of main bosses changes the order of building. [The roadmap](roadmap.md) and [step 2](step-2.md) must follow once the user has said yes.
@@ -560,7 +621,7 @@ Read on 2026-12-24 at terraria.wiki.gg: [Forest](https://terraria.wiki.gg/wiki/F
 | The Glimmer | Hallow | 5 | 5 | **8** |
 | The Lampcaps | Glowing Mushroom | 8 | 6 | **8** |
 | The Locked Library | Dungeon | 24 | 12 | **12** |
-| The Toad Steps | Jungle Temple | 2 | 2 | **7** |
+| The Toad Court | Jungle Temple | 2 | 2 | **7** |
 | The Low Fires | Underworld | 10 | 7 | **9** |
 | The High Islands | Floating Island, Space | 4 | 4 | **10** |
 | The Black Above | Space (counted above) | – | – | **6** |
