@@ -46,3 +46,15 @@ jobs:
             python3 "tools/$check.py" || status=1
           done
           exit $status
+
+  # Players have Windows, and some tests of real files run only there.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Tests of the game's rules, on Windows
+        run: python tools/rules.py
