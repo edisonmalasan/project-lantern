@@ -98,6 +98,9 @@ namespace Lantern.Rules
         /// </summary>
         public readonly LooseItems Loose = new LooseItems();
 
+        /// <summary>Where each character wakes: Waking.Place.</summary>
+        public readonly LastLamps Lamps = new LastLamps();
+
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
         public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
         {

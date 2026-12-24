@@ -397,9 +397,9 @@ new = '                Owed.Add(new Stack(weapon, 1));'
 name = "what lies loose is not in the World's file"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = '''            WritePart(writer, world.Loose.Pack());
-            return'''
+'''
 new = '''            WritePart(writer, new LooseItems().Pack());
-            return'''
+'''
 
 [[break]]
 name = "what lies loose is not read"
