@@ -94,10 +94,10 @@ new = 'Box(1)'
 [[break]]
 name = "only what holds a thread is taken"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = '''                if (!world[spot].HoldsThread)
-                    continue;'''
-new = '''                if (world[spot].Kind == BlockKind.None)
-                    continue;'''
+old = '''                    if (!block.HoldsThread)
+                        continue;'''
+new = '''                    if (block.Kind == BlockKind.None)
+                        continue;'''
 
 [[break]]
 name = "the thread reaches 6"
@@ -132,8 +132,8 @@ new = 'score'
 [[break]]
 name = "only what is in clear view is taken"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = 'if (IsInView(world, x, y, one.Face.Hold))'
-new = 'if (one.Score >= 0)'
+old = 'if (!IsInView(world, x, y, face.Hold))'
+new = 'if (score < 0)'
 
 [[break]]
 name = "a Platform hides nothing"
@@ -234,8 +234,8 @@ new = 'if (ahead is CellHit met && met.Along < 0)'
 [[break]]
 name = "what the aim meets out of reach is too far"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = 'return new ThreadChoice(ThreadRefusal.TooFar, met.Spot);'
-new = 'return new ThreadChoice(ThreadRefusal.Covered, met.Spot);'
+old = 'distance > tuning.Reach ? ThreadRefusal.TooFar : ThreadRefusal.Covered;'
+new = 'ThreadRefusal.Covered;'
 
 [[break]]
 name = "what a rough aim never takes is no reason"
@@ -266,6 +266,44 @@ name = "loose ground is called loose"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
 old = 'Ground.Loose ? ThreadRefusal.Loose : ThreadRefusal.DoesNotHold;'
 new = 'Ground.Loose ? ThreadRefusal.DoesNotHold : ThreadRefusal.DoesNotHold;'
+
+[[break]]
+name = "an aim that is no number takes nothing and refuses nothing"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'if (!float.IsFinite(look.AlongX + look.AlongY))'
+new = 'if (look.Widest < 0)'
+
+[[break]]
+name = "the choice leaves nothing for the collector"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = 'Area near = Around(world, x, y, tuning.Reach);'
+new = 'Area near = Around(world, x, y, tuning.Reach); GC.KeepAlive(new object());'
+
+[[break]]
+name = "asking about a hook needs the numbers"
+file = "game/Assets/Lantern/Rules/ThreadAim.cs"
+old = '''            if (tuning == null)
+                throw new ArgumentNullException(nameof(tuning));
+            return hook'''
+new = 'return hook'
+
+[[break]]
+name = "a graze counts on the left of the way that goes right"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'ax - step * reach - (step > 0 ? 1 : 0)'
+new = 'ax - step * reach'
+
+[[break]]
+name = "a graze counts where a way to the left ends"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'toX + step * reach - (step < 0 ? 1 : 0)'
+new = 'toX + step * reach'
+
+[[break]]
+name = "a circle has a real radius"
+file = "game/Assets/Lantern/Rules/CellCast.cs"
+old = 'radius >= 0 && radius <= float.MaxValue'
+new = 'radius >= 0'
 
 # The Host
 

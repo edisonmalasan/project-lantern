@@ -320,6 +320,9 @@ namespace Lantern.Tests.Rules
             Put(world, 18, 1);
 
             TakesNothing(Steer(world, 10.5f, 1.5f, 1, 0.01f));
+            // With the mouse it is the reason, where there is no floor to take instead.
+            world = Empty();
+            Put(world, 18, 1);
             Refuses(Point(world, 10.5f, 1.5f, 1, 0.01f), ThreadRefusal.TooFar, 18, 1);
         }
 
