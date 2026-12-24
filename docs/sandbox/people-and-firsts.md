@@ -361,12 +361,13 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 | Old Hush | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* |
 | The Ringing Wood, only until step 3 | *"There's a small wood in the snow. It rings. There's no wind."* | *"In the Whitewood, play back the wood's tune on its icicles."* |
 | Old Sandglass, only until step 3 | *"A hill flashes in the Dunes. Yesterday it flashed further left."* | *"Find Old Sandglass in the Dunes. Keep a wall beside it."* |
-| The Last Bite, in a World with the Bad Orchard | *"The apples in that orchard are bigger than my oven. And moving."* | *"Go to the Bad Orchard. Look inside the biggest apple of all."* |
-| The Raw Nerve, in a World with the Throat | *"A customer says the ground yawned at her. She yawned back."* | *"Go down into the Throat. When it looks for you, stand still."* |
+| The Last Bite, in a World with the Bad Orchard | *"The apples in that orchard are bigger than my oven. And moving."* | *"Bite into Good Apples in the Bad Orchard's caves. Three of them."* |
+| The Raw Nerve, in a World with the Throat | *"A customer says the ground yawned at her. She yawned back."* | *"In the Throat, pull Sore Teeth with your thread. Three of them."* |
 | Put Together Wrong | *"Somebody at the Library wants bones. I sent a ham bone."* | *"Ring at the Library's door in the Dim. Pick up loose bones."* |
 | The Long Herd | *"My cellar is warm. I have no oven in my cellar."* | *"In the Low Fires, open the gate at one end. Then run."* |
-| The first of the three machines | *"Something is walking, something drilling, something sewing. All before breakfast."* | *"Dunes by night, the Caverns, the sky over the Meadow. Choose one."* |
-| All three machines | *"It's still not quiet. My cups are dancing off the shelf."* | *"Beat all three machines. Your forge needs a part of each."* |
+| Stop Press | *"The newspaper says you fight a machine tonight. Nobody told you?"* | *"Catch the newspaper that blows over the Dunes in the Dim."* |
+| Wrong Number | *"Something is ringing in the Caverns. It's never for me."* | *"A telephone rings on a wall in the Caverns. Pick it up."* |
+| Follow the Pattern | *"There's a loose thread in the sky. Don't pull. Well. Do."* | *"In the Dim, pull the thread that hangs over the Meadow."* |
 | Late Bloomer | *"Something in the Big Green is about to flower. Something very big."* | *"Find the great bud. Hang three lit lamps around it."* |
 | Long Patience | *"The toads have a statue that's waiting. Nobody ever asked for what."* | *"Take the ring key to the Toad Court. The highest bowl."* |
 | House Rules | *"The Library has a night porter. He read me the rules. All."* | *"Ring at the Library's front door in the Dim."* |
@@ -377,7 +378,7 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 
 **The order is [the line of bosses](bosses-and-their-weapons.md#1-the-line).** Optional bosses are among the rumours. "Only until step 3": then the evil comes, and is the next step on the way ([why this order until then](first-two-hours.md)).
 
-**Look at these again** when it is decided how The Last Bite, The Raw Nerve and the three machines are woken. The plain words say only where they are.
+**The three machines** may be beaten in any order. Crumb names the first one in the table that is still there.
 
 **One short word before Old Hush, if you already fell three times:** *"It leans before it falls. Bread does that too."* After three losses each main boss has such a line; the Game Designer says what it should give away.
 
@@ -395,7 +396,7 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 | Neverback | Crumb | *"The old road in the Dunes is not where it was yesterday."* |
 | Tall Goodnight | Sill | *"Light the five dead lamps in the wood tonight. Someone will object."* |
 | The Carried Queen | Crumb | *"I need honey. The ants have a whole queen full of it."* |
-| Sixty of Us | Bob | *"That big fish in the lake? Count again. It's sixty small ones."* |
+| Sixty of Us | Bob | *"Fifty-nine fish in that lake. I counted. One of them is missing."* |
 | Slow Winter | Dot | *"It snowed on the Dunes this morning. The mountain must be moving."* |
 | Gone Already | Tam | *"You won't catch that hare on foot. Try a colt's back."* |
 | Crosswind | Cork | *"The wind turned round today. All four winds did. With one tail."* |
@@ -424,7 +425,7 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 | Almost Midnight | Sill | *"The wave leaned. I check every day. Today it leaned."* |
 | Snowed Under | Dab | *"They only want to be warm. That's rather the problem."* |
 
-**Sixty of Us** is one of the four bosses of the first full game, so Bob has plain words too, if you ask again: *"Make a drowned watch, and throw it into the Lampcaps' lake."* It stays beside the way and never holds up Crumb's next tip.
+**Sixty of Us** is one of the four bosses of the first full game, so Bob has plain words too, if you ask again: *"One fish sits alone beside the Lampcaps' lake. Dig it a way."* It stays beside the way and never holds up Crumb's next tip.
 
 **Gone with their bosses, since 2026-12-25:** the rumours of Hold Still, Going Down, Special Delivery, Once Around and Overdue.
 
