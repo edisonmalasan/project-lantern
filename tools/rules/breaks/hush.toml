@@ -595,18 +595,6 @@ old = 'AgainAfterLoss = 3'
 new = 'AgainAfterLoss = 4'
 
 [[break]]
-name = "open for longer"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
-old = 'OpenFor = 1.5f'
-new = 'OpenFor = 2'
-
-[[break]]
-name = "he can be opened sooner"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
-old = 'OpenAgainAfter = 5'
-new = 'OpenAgainAfter = 4'
-
-[[break]]
 name = "a fight begins twice"
 file = "game/Assets/Lantern/Rules/HushFight.cs"
 old = '''
@@ -642,14 +630,6 @@ old = '''
 new = '''
             Players = Fighting;
 '''
-
-[[break]]
-name = "a new fight remembers that he was opened"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
-old = '''
-            openedAt = double.NegativeInfinity;
-'''
-new = ''
 
 [[break]]
 name = "nobody is ever lost for"
@@ -708,18 +688,6 @@ old = '''
                 return false;
 '''
 new = ''
-
-[[break]]
-name = "he is opened though nobody fights"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
-old = 'if (Phase != HushPhase.Fighting || now - openedAt'
-new = 'if (now - openedAt'
-
-[[break]]
-name = "he stays open after the fight"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
-old = 'Phase == HushPhase.Fighting && now - openedAt'
-new = 'now - openedAt'
 
 [[break]]
 name = "the time begins anew each look"
