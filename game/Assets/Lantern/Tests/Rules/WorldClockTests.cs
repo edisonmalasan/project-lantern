@@ -110,6 +110,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, At(24).Dimness);
             Assert.AreEqual(0.5f, At(24, 15).Dimness);
             Assert.AreEqual(0, At(24, 30).Dimness);
+            Assert.AreEqual(0, At(30).Dimness, "And stays bright.");
             Assert.AreEqual(0.5f, At(39, 15).Dimness, "Every day, not only the first.");
         }
 

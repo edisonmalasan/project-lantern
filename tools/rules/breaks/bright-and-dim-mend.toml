@@ -1,0 +1,7 @@
+# The one entry of bright-and-dim.toml that no test noticed, alone for one run. How this works: tools/break_rules.py
+
+[[break]]
+name = "clock: no brighter than the Bright"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'Math.Max(0, 1 - IntoDay / ChangeLasts)'
+new = '(1 - IntoDay / ChangeLasts)'
