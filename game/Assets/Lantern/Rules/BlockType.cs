@@ -45,6 +45,9 @@ namespace Lantern.Rules
         /// <summary>It takes no more light than air does.</summary>
         public readonly bool LetsLightThrough;
 
+        /// <summary>It comes down when the Spot under it becomes empty (LooseGround).</summary>
+        public readonly bool Falls;
+
         /// <summary>The ground itself and what lies in it, whose corners the World maker cuts off.</summary>
         public readonly bool IsNatural;
 
