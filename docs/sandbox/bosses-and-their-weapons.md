@@ -462,3 +462,35 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | **Lost Property** | 2,100 health. It eats 10 Blocks' worth of one kind before the kind counts, and keeps it for 20 s; two kinds at once at most. Silt or rubble: a third slower, and its trail is Slipping. Something soft: asleep for 3 s, once in 20 s. Hat pulled off: it cannot see for 3 s, once in 15 s. **For each pair you did not bring together in the night,** it starts with one portion of umbrellas or boots, two kinds at most |
 | **Neverback** | 2,100 health, the Catch 525. A Firm Block in the track: 0.5 s of stumbling, then a tenth faster until the lap ends. Pulled down by the Catch: stunned for 3 s, once in 12 s. Catch broken: a fifth faster, and every third lap ends with 3 s of lying on its back |
 | **The Little Minute** | 3,200 health, the Key 800. A fish drops out for every 53 health. The shoal parts at a thread once in each attack and hangs still for 1.5 s, and 0.5 s more after a player alone lets go. Key broken: after every fourth attack all of it lies on the ground for 3 s |
+
+## 11. The attacks of steps 5 to 8 in numbers
+
+Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** The same form and the same general rules as in section 10: first attack 1.5 s after waking, 1 s of rest, 0.8 s below half health, never the same attack three times in a row, a Boss Part has a quarter of its boss's health. What each attack looks like stands with the boss: in sections 3 and 4, in [more bosses](more-bosses-and-events.md#2-the-new-bosses) and in [the boss plan](../plan-bosses.md#5-the-cards).
+
+- **Damage is for Normal,** and is the stage's normal hit, twice that (heavy), or at most half of it. "None" means that it only moves you or takes something.
+- **What the times were measured against:** you run 9 a second, jump 3.5 high and stay in the air for 0.64 s, a dash is 3.5 Blocks, a thread reaches 6 and pulls you at 18 a second. No answer needs a later movement ability or wings.
+- **Hooks:** a boss room whose attacks are answered by hanging has a hook at most 10 Blocks from every place, 5 or 6 above the floor. From anywhere you then hang on it within 1 s (calculated), 3 or more above the floor. The Level Designer's rooms have to be compared with this.
+
+### Step 5
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| The Big Drip | Flop | 0.8 | heavy 52 | Falls 8 forward, 4 high, in 0.4 s | 1.5 |
+| The Big Drip | Drops | 0.7 | 26 | Six in a row, 0.15 s apart, each mark 1 wide, 3 Blocks free between two | 0.8 |
+| The Big Drip | Pour | 1.0 | 26 | A wave 1 high and 3 long runs up to 14 far at 8 a second, and down into every tunnel | 2.0, while it sets |
+| The Big Drip | Topples, as a candle | 0.8 | heavy 52 | 10 long, 2 wide, to the side it leans to | 3.0, lying |
+| The Big Drip | Falls flat, as a slab | 1.0 | heavy 52 | 8 wide. Walks 3 a second | 2.0 |
+| The Big Drip | Rolls, as a ball | 0.7 | 26 | 5 high, 7 a second: slower than you run. Until it meets a hole or a wall | 2.0, dizzy |
+| The Big Drip | Little Flop, as three | 0.6 | 26 | Each 3 forward, 2 high. Never two at the same moment | 1.0 |
+| Hold Still | Plates | 0.6 | 34 | Eight, each 1 wide, 3 Blocks free between two, 9 a second | 1.5 |
+| Hold Still | Flash | 1.5 | heavy 68 | A cone 60 degrees wide, 14 long, through Blocks | 2.0 |
+| Hold Still | Three legs | 0.8 | heavy 68 | One foot 3 wide, a step of 6 Blocks | 1.2 |
+
+**What else each needs**
+
+| Boss | Number |
+|---|---|
+| **The Big Drip: the hole decides** | Candle: at most 3 wide, at least 5 deep. Slab: at least 7 wide, at most 3 deep. Ball: 4 to 6 wide and 4 to 6 deep. Three little ones: three holes within 12 Blocks, each at least 2 × 2. Anything else, or no hole: it stays a hill. It keeps a shape for 20 s, then Pours again |
+| **The Big Drip: the rest** | 1,050 health; as three, each has a third of what is left. Sets in 2 s; in 3 s with a flame within 4 Blocks, and in 3 s after three wicks were pulled out. It has 9 lit wicks, 1 s of holding pulls one out. A candle with a notch breaks and lies for 5 s. **The ball rolls over a hole less than 4 wide,** so you can sit in one 2 deep |
+| **Hold Still: its clock** | 2,100 health. All its times above are **seconds in which somebody moves.** Its clock runs as fast as the fastest player: running, jumping, falling and dashing 1; digging a quarter; reeling yourself in a half; standing, hanging still, hitting, placing a Block and being pulled 0. It never runs faster than 1 |
+| **Hold Still: the rest** | In front of each plate a pale outline 1.5 Blocks long shows how far it may still go after you stop (0.15 s on a bad connection). **If nobody has moved for 4 s, its black cloth falls over it and nothing hurts it until somebody has gone 3 Blocks.** Otherwise one Shot player could stand still and win |
