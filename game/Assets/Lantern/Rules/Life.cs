@@ -45,6 +45,34 @@ namespace Lantern.Rules
         internal HurtBy Whole => new HurtBy(Of, Number, Which, 0);
     }
 
+    /// <summary>A friend brings a Ghost back: who, when it will be done, and how long all of it takes at this pace.</summary>
+    public readonly struct Rescue
+    {
+        public readonly int By;
+        public readonly double At, Takes;
+
+        public Rescue(int by, double at, double takes)
+        {
+            if (!double.IsFinite(at) || !(takes > 0) || !double.IsFinite(takes))
+                throw new ArgumentOutOfRangeException(nameof(takes), takes, "Nobody gets up like that.");
+            By = by;
+            At = at;
+            Takes = takes;
+        }
+
+        /// <summary>How much of it is done, from 0 to 1.</summary>
+        public double DoneAt(double now) => Math.Clamp(1 - (At - now) / Takes, 0, 1);
+    }
+
+    /// <summary>Why somebody is somewhere else at once. The numbers are sent: never change one.</summary>
+    public enum MovedWhy : byte
+    {
+        /// <summary>They woke at a lamp.</summary>
+        Woke = 1,
+        /// <summary>A friend brought them back, and they are beside that friend.</summary>
+        GotUp = 2
+    }
+
     /// <summary>How a player is, as everybody hears it.</summary>
     public readonly struct LifeNow
     {
@@ -54,23 +82,28 @@ namespace Lantern.Rules
         public readonly double Since;
         /// <summary>When the heal under way will be done.</summary>
         public readonly double? HealsAt;
+        /// <summary>When the Light that they pass along their thread will be with the friend.</summary>
+        public readonly double? PassesAt;
+        /// <summary>Who brings this Ghost back at the moment.</summary>
+        public readonly Rescue? Rescue;
 
-        public LifeNow(LifeState state, int health, int most, int light, double since, double? healsAt)
+        public LifeNow(LifeState state, int health, int most, int light, double since, double? healsAt,
+            double? passesAt = null, Rescue? rescue = null)
         {
             if (state < LifeState.Stands || state > LifeState.Waits)
                 throw new ArgumentOutOfRangeException(nameof(state), state, "Nobody is like that.");
             if (most <= 0 || most > ushort.MaxValue || health < 0 || health > most || light < 0 || light > Vitals.MostLight)
                 throw new ArgumentOutOfRangeException(nameof(health), "Nobody has so much health or Light.");
+            if (rescue.HasValue && state != LifeState.Ghost || (healsAt.HasValue || passesAt.HasValue) && state != LifeState.Stands)
+                throw new ArgumentException("Only a Ghost is brought back, and only who stands heals and passes Light.");
             State = state;
             Health = health;
             Most = most;
             Light = light;
             Since = since;
             HealsAt = healsAt;
-        }
-
-        internal LifeNow(Vitals life) : this(life.State, life.Health, life.Most, life.Light, life.Since, life.HealsAt)
-        {
+            PassesAt = passesAt;
+            Rescue = rescue;
         }
     }
 }

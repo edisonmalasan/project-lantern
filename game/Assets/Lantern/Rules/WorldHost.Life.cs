@@ -20,7 +20,7 @@ namespace Lantern.Rules
         public Func<HurtBy, int> BossHurts { get; set; } = by => 0;
 
         /// <summary>How this player is. Null if they are not here.</summary>
-        public LifeNow? LifeOf(int player) => guests.TryGetValue(player, out Guest guest) && guest.Life != null ? new LifeNow(guest.Life) : (LifeNow?)null;
+        public LifeNow? LifeOf(int player) => guests.TryGetValue(player, out Guest guest) && guest.Life != null ? NowOf(guest) : (LifeNow?)null;
 
         /// <summary>
         /// The Host hurts this player by itself, such as when the time in a Snare is up. False if it does nothing, because
@@ -32,6 +32,7 @@ namespace Lantern.Rules
                 return false;
             // A heal that they began before they heard of it does not count.
             guest.HurtsByHost++;
+            StopsHelping(player);
             TellHurt(guest, HurtBy.Host, damage);
             FallsWithoutHealth(player, guest);
             TellLives();
@@ -56,6 +57,8 @@ namespace Lantern.Rules
             int damage = asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) ? 0 : DamageOf(by);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
+            if (hurts)
+                StopsHelping(asked.Player);
             // Whoever a bee has stung or not, it is over.
             if (by.Of == HurtOf.Bee)
                 BeeStung(by.Number);
@@ -71,6 +74,7 @@ namespace Lantern.Rules
         {
             if (guest.Life.Health > 0 || guest.Life.State != LifeState.Stands)
                 return;
+            guest.Fight = guest.Seen is Body there ? FightAt(there) : null;
             guest.Life.Falls(guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen)), clock);
             EndThreads(player);
             EndSnaresOn(player, SnareEnd.Over);
@@ -78,7 +82,7 @@ namespace Lantern.Rules
         }
 
         private IEnumerable<StandingFriend> StandingFriendsOf(int player, Body body) => guests
-            .Where(one => one.Key != player && one.Value.Life?.State == LifeState.Stands && one.Value.Seen != null)
+            .Where(one => one.Key != player && one.Value.Stands && one.Value.Seen != null)
             .Select(one => new StandingFriend(one.Value.Seen.Value, FightAt(body) is int fight && FightAt(one.Value.Seen.Value) == fight));
 
         // The boss who fights in whose place this body is.
@@ -172,6 +176,8 @@ namespace Lantern.Rules
         private void LeavesLife(int player, Guest guest)
         {
             guest.Life.StopHeal(clock);
+            // Nobody waits for them. When they come back they wake, but not sooner than if they had stayed.
+            guest.Life.GoesToItsLamp(clock);
             TellEverybody(Messages.Write(MessageKind.LifeGone, writer => writer.Write(player)));
         }
 
@@ -184,7 +190,7 @@ namespace Lantern.Rules
             {
                 if (one.Value.Life == null)
                     continue;
-                var now = new LifeNow(one.Value.Life);
+                var now = NowOf(one.Value);
                 if (now.Equals(one.Value.LifeTold))
                     continue;
                 one.Value.LifeTold = now;
@@ -192,10 +198,13 @@ namespace Lantern.Rules
             }
         }
 
+        private static LifeNow NowOf(Guest guest) => new LifeNow(guest.Life.State, guest.Life.Health, guest.Life.Most, guest.Life.Light,
+            guest.Life.Since, guest.Life.HealsAt, guest.PassesAt, guest.Rescue);
+
         private static byte[] AboutLife(int player, Guest guest) => Messages.Write(MessageKind.Life, writer =>
         {
             writer.Write(player);
-            Messages.Write(writer, new LifeNow(guest.Life));
+            Messages.Write(writer, NowOf(guest));
         });
 
         private static void TellHurt(Guest guest, HurtBy by, int damage) => guest.Send(Messages.Write(MessageKind.Hurt, writer =>

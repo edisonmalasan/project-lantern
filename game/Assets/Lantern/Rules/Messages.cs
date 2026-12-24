@@ -45,6 +45,11 @@ namespace Lantern.Rules
         BeHit = 32,
         Heal = 33,
         StopHeal = 34,
+        ToLamp = 35,
+        Shove = 36,
+        PassLight = 37,
+        StopPassing = 38,
+        Here = 39,
 
         // From the Host.
         Welcome = 64,
@@ -89,7 +94,10 @@ namespace Lantern.Rules
         Punch = 103,
         Life = 104,
         LifeGone = 105,
-        Hurt = 106
+        Hurt = 106,
+        Moved = 107,
+        Shoved = 108,
+        StartsAgain = 109
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -470,19 +478,48 @@ namespace Lantern.Rules
             writer.Write((ushort)life.Most);
             writer.Write((byte)life.Light);
             writer.Write(life.Since);
-            writer.Write(life.HealsAt.HasValue);
-            writer.Write(life.HealsAt ?? 0);
+            Write(writer, life.HealsAt);
+            Write(writer, life.PassesAt);
+            writer.Write(life.Rescue.HasValue);
+            if (life.Rescue is Rescue rescue)
+            {
+                writer.Write(rescue.By);
+                writer.Write(rescue.At);
+                writer.Write(rescue.Takes);
+            }
         }
+
+        private static void Write(BinaryWriter writer, double? time)
+        {
+            writer.Write(time.HasValue);
+            if (time.HasValue)
+                writer.Write(time.Value);
+        }
+
+        private static double? ReadTimeOrNone(BinaryReader reader) => PackedRecord.ReadYesOrNo(reader) ? ReadTime(reader) : (double?)null;
 
         public static LifeNow ReadLife(BinaryReader reader)
         {
             var state = (LifeState)reader.ReadByte();
             int health = reader.ReadUInt16(), most = reader.ReadUInt16(), light = reader.ReadByte();
             double since = ReadTime(reader);
-            bool heals = PackedRecord.ReadYesOrNo(reader);
-            double at = ReadTime(reader);
-            return new LifeNow(state, health, most, light, since, heals ? at : (double?)null);
+            double? healsAt = ReadTimeOrNone(reader), passesAt = ReadTimeOrNone(reader);
+            Rescue? rescue = PackedRecord.ReadYesOrNo(reader)
+                ? new Rescue(reader.ReadInt32(), reader.ReadDouble(), reader.ReadDouble())
+                : (Rescue?)null;
+            return new LifeNow(state, health, most, light, since, healsAt, passesAt, rescue);
         }
+
+        public static void Write(BinaryWriter writer, Body body)
+        {
+            writer.Write(body.X);
+            writer.Write(body.Y);
+            writer.Write(body.Width);
+            writer.Write(body.Height);
+        }
+
+        public static Body ReadBody(BinaryReader reader) =>
+            new Body(ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader));
 
         public static void Write(BinaryWriter writer, WeaponHit hit)
         {

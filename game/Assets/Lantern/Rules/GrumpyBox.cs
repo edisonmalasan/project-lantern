@@ -301,6 +301,9 @@ namespace Lantern.Rules
         /// <summary>Back to its owner. False if none stood.</summary>
         public bool Remove(int owner) => boxes.RemoveAll(one => one.Owner == owner) > 0;
 
+        /// <summary>This player starts again after a lost fight: their box does not sulk any longer.</summary>
+        internal void StopsSulking(int owner) => sulks.Remove(owner);
+
         /// <summary>A restart, and the World closing.</summary>
         public void Clear()
         {

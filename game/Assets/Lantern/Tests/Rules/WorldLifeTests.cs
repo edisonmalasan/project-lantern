@@ -206,7 +206,8 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             CollectionAssert.AreEqual(new[] { 2 }, friend.Guest.Lives.Keys);
             Play(3);
-            reed = Joined(4, character: who);
+            // Their PC opened the file again.
+            reed = Joined(4, character: new SavedCharacter(who.Id, "Reed", Bag.ToStartWith()));
             Assert.AreEqual((30, 5), (Life(4).Health, Life(4).Light));
             Assert.IsNull(Life(4).HealsAt);
             AssertTheSameLives(friend);
@@ -296,7 +297,7 @@ namespace Lantern.Tests.Rules
             {
                 (life, 5, new byte[] { 0 }), (life, 5, new byte[] { 4 }), (life, 6, new byte[] { 101, 0 }), (life, 8, new byte[] { 0, 0 }),
                 (life, 10, new byte[] { 10 }), (life, 11, BitConverter.GetBytes(double.NaN)), (life, 19, new byte[] { 2 }),
-                (life, 20, BitConverter.GetBytes(double.PositiveInfinity)), (hurt, 1, new byte[] { 0 }), (hurt, 1, new byte[] { 5 }),
+                (life, 20, new byte[] { 2 }), (life, 21, new byte[] { 2 }), (hurt, 1, new byte[] { 0 }), (hurt, 1, new byte[] { 5 }),
                 (hurt, 6, BitConverter.GetBytes(double.NaN)), (hurt, 15, BitConverter.GetBytes(-1))
             })
             {
@@ -326,6 +327,7 @@ namespace Lantern.Tests.Rules
                 here.Add(Joined(player, 157.5f + player * 2, seed: seed));
             here.Add(JoinedHere(4, 165.5f, With()));
             int mob = Dummy(162), heals = 0, hits = 0;
+            Play(1);
             foreach (Pc pc in here)
                 pc.Guest.WasHurt += (by, damage) => hits += damage > 0 ? 1 : 0;
             for (double end = now + 30; now < end;)

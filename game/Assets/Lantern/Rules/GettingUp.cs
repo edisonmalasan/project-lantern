@@ -6,6 +6,12 @@ namespace Lantern.Rules
     /// <summary>Where a Ghost gets up when a friend has brought it back.</summary>
     public static class GettingUp
     {
+        /// <summary>A friend this near brings a Ghost back, from middle to middle, in Blocks.</summary>
+        public const float Near = 1.5f;
+
+        /// <summary>So long it takes, in seconds: with the friend's thread on the Ghost it is quicker.</summary>
+        public const double Takes = 2.5, TakesOnThread = 1.5;
+
         /// <summary>No further from the friend, from middle to middle.</summary>
         public const float Within = 12f;
 

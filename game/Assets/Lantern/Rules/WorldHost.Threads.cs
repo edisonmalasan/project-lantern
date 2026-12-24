@@ -237,6 +237,7 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            guest.PassesAt = null;
             if (was.To == ThreadTo.Player && guests.TryGetValue(was.Id, out Guest friend))
                 friend.HeldAgainFrom = Math.Max(friend.HeldAgainFrom, clock + FreeSeconds);
             TellThread(player, guest, isCut);

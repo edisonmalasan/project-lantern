@@ -210,7 +210,7 @@ new = 'if (MobsThere[mob].Health == 0)'
 name = "a Mob without health goes on"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));'
-new = ''
+new = '{ }'
 
 [[break]]
 name = "two hits free"
@@ -454,8 +454,8 @@ new = 'Blows += passed * BlowsASecond;'
 [[break]]
 name = "a break-off can be too fast"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'kind == MessageKind.ShakeOff || kind == MessageKind.BreakOff'
-new = 'kind == MessageKind.ShakeOff'
+old = '|| kind == MessageKind.BreakOff'
+new = ''
 
 [[break]]
 name = "whose use it is says the message"

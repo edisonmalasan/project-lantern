@@ -22,6 +22,9 @@ namespace Lantern.Rules
         /// <summary>A heal gives back one part of so many of full health. Getting up gives this many parts.</summary>
         public const int HealParts = 5, GetsUpWith = 2;
         public const double HealTakes = 0.8;
+        /// <summary>Along the thread to a friend: so much Light at most, and so long until it is there.</summary>
+        public const int PassesAtMost = 3;
+        public const double PassingTakes = 0.8;
         /// <summary>So long nothing hurts after a hit, and after getting up.</summary>
         public const double SafeAfterHit = 1, SafeAfterGettingUp = 2;
 

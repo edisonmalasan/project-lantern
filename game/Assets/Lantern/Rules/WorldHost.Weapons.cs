@@ -404,7 +404,7 @@ namespace Lantern.Rules
                     TellEverybody(AboutTune(box));
                 if (!box.FiresBy(clock))
                     continue;
-                Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Seen.HasValue).Select(guest => guest.Seen.Value),
+                Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Stands && guest.Seen.HasValue).Select(guest => guest.Seen.Value),
                     near.Select(one => (one.Target.Enemy, one.Body)).ToList());
                 TellEverybody(Messages.Write(MessageKind.Punch, writer =>
                 {

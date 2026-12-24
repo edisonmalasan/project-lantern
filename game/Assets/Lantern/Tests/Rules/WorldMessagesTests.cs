@@ -44,7 +44,7 @@ namespace Lantern.Tests.Rules
             objects = harbour.Objects;
             visits = harbour.Visits;
             loose = harbour.Loose;
-            host = new WorldHost(truth, objects, loose, visits);
+            host = new WorldHost(truth, objects, loose, visits, lamps: harbour.Lamps);
         }
 
         private Pc Connect(int player, float x = 160.5f, SavedCharacter character = null, int seed = 1)
@@ -54,6 +54,7 @@ namespace Lantern.Tests.Rules
             pc.ToHost = new PretendLine(seed * 100 + player, bytes => host.Hear(player, bytes));
             pc.ToGuest = new PretendLine(seed * 100 + 50 + player, bytes => pc.Guest.Hear(bytes));
             pc.Guest = new WorldGuest(pc.Character, bytes => pc.ToHost.Send(now, bytes));
+            GoesWhereTheHostSays(pc);
             host.Connect(player, bytes => pc.ToGuest.Send(now, bytes));
             host.See(player, pc.Body);
             pcs.Add(pc);
@@ -822,7 +823,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), stranger = Connect(2);
             var before = truth.Chunks.ToDictionary(chunk => chunk, truth.VersionOf);
             var random = new Random(seed);
-            var kinds = Enumerable.Range(0, 36).Concat(Enumerable.Range(64, 44)).Append(255).Select(kind => (byte)kind).ToArray();
+            var kinds = Enumerable.Range(0, 41).Concat(Enumerable.Range(64, 47)).Append(255).Select(kind => (byte)kind).ToArray();
             for (int i = 0; i < 20_000; i++)
             {
                 var message = new byte[random.Next(1, 60)];
