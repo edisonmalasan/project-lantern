@@ -116,6 +116,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 | **Shovel Gloves** | 6 | A pair of iron gloves. Twice as fast as the pick, **reach 2** instead of 5. For shafts straight ahead | Salvage Crane, 1 in 50, or 60 magnet iron and 10 thunder tin | 7 |
 | **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron. The Works drill: 12 clock silver, 4 of each Works part, 6 magnet iron | 7, 8, 8 |
 | **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a wasp in a jar | The Long Ruler gives it, 1 in 5, certain at the 10th | 8 |
+| **Long Trowel** | – | The same for building: held, it places the Block beside it in your bag up to 11 away, and up to 3 in a row at once. **11 is 11:** no Accessory, potion or Armour adds to it or to the Long Drill | The Long Ruler, a roll of its own: 1 in 5, certain at the 10th | 8 |
 
 ### Pick or drill
 
@@ -365,6 +366,7 @@ Those that the trees need, and one for every job that nobody did yet.
 | *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's Quests | 5 |
 | *Gentle hands* | trade | Your swings and shots never hurt a small animal | Nibble, once your notebook has 10 kinds of them, 40 Mobs' worth | 5 |
 | *Long Sleeve, Quick Thimble, Thread spectacles, Finding glass, Paint Thumb* | trade | in the tree of building, above | there | 5, 6 |
+| *Spirit Level* | moving | Walk or run off an edge, and a platform 3 wide stays under you for 1 s. It counts as ground: a full jump, and the dash is ready again. Hold down to fall through. Once, until you touch real ground or a thread | [The Inspection](more-bosses-and-events.md#the-inspection), 1 in 4, certain at the 8th | 8 |
 | *Brass-proof wrap* | thread | Your thread does not burn: you can fish in molten brass | 20 white slag, 6 felt, 2 clock silver; Bob | 8 |
 
 ### Wings
@@ -395,7 +397,7 @@ One slot, key V. Blade yes, healing on foot, folded away when a boss wakes (exce
 | **Tin Hare** | jumping | Three jumps one after the other, each higher: 4, 6, 9 Blocks. Miss the beat, and begin again | Cart Race, 1 in 10 | 5 |
 | **Milk Float** | for all four | Slow (7 a second), four seats, a lamp in front, and it clinks | Peg, a great work | 5 |
 | **Paddle Duck** | on water | 16 a second on water and wax, dives for 3 s, then pops up 5 Blocks into the air | Bob's 20th Quest | 6 |
-| **Runaway Broom** | fast, ground | 18 a second, sweeps small things up into your bag, turns badly | The Fair, 200 points | 8 |
+| **Runaway Broom** | fast, ground | 18 a second, sweeps small things up into your bag, turns badly | The Fair, one of the prizes of the middle shelf: 1,200 points | 8 |
 | **Carousel Swan** | gliding | [Once Around](more-bosses-and-events.md) | Once Around | 7 |
 | **Newspaper Heron** | flying | 4 s up and down as you like, then it glides | as it is | 7 |
 | **Paper Airship** | flying, late | 12 s, 10 a second, two seats. Fills on the ground in 3 s | The Inspection, 1 in 20 | 8 |
@@ -419,10 +421,10 @@ You turn back only where there is room for you (one free Spot); if there is none
 | Thing | What it does | Step |
 |---|---|---|
 | **Cart** | As it is: 18 a second. Two can be hooked by the thread | 5 |
-| **Padded Cart** | Pushes Mobs off the rails and hits them with your weapon's damage | 5 |
+| **Padded Cart** | Pushes Mobs off the rails and hits them with your weapon's damage. 1 cart, 6 felt, 4 springs; or Click, 25 Mobs' worth | 5 |
 | **Express Cart** | 22 a second. 1 cart, 10 thunder tin | 7 |
-| **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works | 7 |
-| **Rails** | plain; **buffer** (sends you back); **station** (stops, press to go on); **sprung** (pushes to full speed); **switch** (by wire, or lean with up and down) | 5, switch 7 |
+| **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works, 60 Mobs' worth: 2,400 coins | 7 |
+| **Rails** | plain; **buffer** (sends you back); **station** (stops, press to go on); **sprung** (pushes to full speed); **switch** (by wire, or lean with up and down). For two: 2 rails and **1 spring** (buffer), **1 cog** (station), **2 springs and 1 cold iron** (sprung). A switch: 2 rails, 2 cogs, 1 cold iron. All at the Clock Bench; Click sells them too ([prices](crafting-and-home.md#who-sells-what-steps-5-to-8)) | 5, switch 7 |
 | **Off the end** | You fly on as you came, cart and all, and land on the next rail if one is there, up to 12 Blocks | 5 |
 
 ## 5. Potions, flasks, Lines, and weapons of new kinds

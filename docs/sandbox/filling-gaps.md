@@ -433,6 +433,23 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 - **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats ([names below](#names-of-the-looks)). Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
 - Nothing about looks costs more than an Outfit, and nothing changes the box that can be hit.
 
+#### Where the found metals and glasses come from
+
+By the Game Designer, 2026-12-24. First guesses. **Trim fits them** (step 5): bring the stuff once, and that look is yours for good. Every change that you keep costs 5 Mobs' worth, as with all looks.
+
+| Lamp metal | Bring Trim | Found | Step |
+|---|---|---|---|
+| **Sea glass** | 10 sea glass | Wave's Foot | 6 |
+| **Salt** | 10 rock salt | Salt Galleries | 6 |
+| **Clock silver** | 10 clock silver bars | Heartworks and the Foundry | 8 |
+| **Star brass** | 10 star brass | Star Machine, after All About Me | 8 |
+
+| Glass of the lamp | Bring Trim | Found | Step |
+|---|---|---|---|
+| **Round, drop, star, square cut** | 3 gems for each | Glass Cave. Trim cuts them: the same four cuts as the [Gem Lamps](gear-and-growing.md#5-potions-flasks-lines-and-weapons-of-new-kinds) | 5 |
+
+Sea glass and salt are pale, so the lamp of these two is drawn in a darker shade, like a pale coat. A cut changes only the edge of your light on the glass, never how far it shines.
+
 #### Names of the looks
 
 By the Writer, 2026-12-24. The names are checked. **Where each is found is a proposal.** "Chest" means any chest that stands there, never one of the six locked Biome chests. A World has only a few chests in some of these places (the Old Tramway, the Salt Galleries), so **from a chest it is 1 in 4, certain at the 4th** ([decision 48](../decisions.md)); from a boss or an Event it stays 1 in 25, certain at the 50th. The count goes with the character.
@@ -797,7 +814,7 @@ All three come only in their weather, so their special thing drops twice as ofte
 | **From far away** (10) | 20 of: ice Blocks, salt, shelf Blocks, roof slate, root soil, tank tile · 10 lampcap soil · 5 gems · 3 water pearls · 10 vane feathers. Only of a Biome that somebody here has been to | 15 to 40 |
 | **For the house** (10) | A globe that shows your World · a stuffed Trundler · a clock that goes backwards · a carpet of footprints · a very small door · a bath with feet · an umbrella tree · a window with another view · a record of somebody snoring · a mirror that is a second late | 20 to 60 |
 | **To wear, looks only** (8) | A coat with a hundred pockets · a hat with a smaller hat on it · odd socks · a false beard for lamps · ice cream (never melts) · a price label · a moustache for your pet · a sash that says SECOND | 100 |
-| **Toys** (6) | A tin fish on a string · soap bubbles · a whistle only friends hear · invisible ink for signs · a rubber duck · a box in a box in a box | 10 |
+| **Toys** (6) | A tin fish on a string · soap bubbles · a whistle only friends hear · invisible ink for signs · a rubber duck · *Moon Slice*, [a kite](machines-and-building.md#the-12-kites) | 10 |
 
 **Whoever** (8a): always the first list; from the second the one that belongs to the face of the moon dial.
 

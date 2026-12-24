@@ -85,11 +85,30 @@ Danger runs from 0 (safe) to 4.
 | Pin Cellar | Floors of pins | Cross by thread | An Accessory, on the far side | 3 |
 | Dark Square | Dead lamps in rows | Your light is short | A spare wick | 3 |
 | Fallen Clock Hand | A giant clock hand in a crater | Its length is a climbing beam | Hour metal: upgrades without bars, a statue | 3 |
-| Hanging Rain | Drops hanging in the air | You jump higher and fall slowly | Undo water, which unmakes a crafted thing (from step 8; the place itself stands from step 3) | 1 |
+| Hanging Rain | Drops hanging in the air | You jump higher and fall slowly ([numbers](#hanging-rain-in-numbers)) | Undo water, which unmakes a crafted thing (from step 8; the place itself stands from step 3) | 1 |
 | Drifting Roofs (High Spray) | Roofs held on spray | Long swings between them | Roof box: a movement item | 2 |
 | Lamplighter's Room | A small furnished cellar | None | A chest and a lamp | 0 |
 | Stopped Shrine | A clock figure holding a tool | None | That tool, if you wake the figure | 2 |
 | Great Pipe | A hollow pipe to walk inside | A long drop, hooks down its side | A chest at the bottom | 2 |
+
+#### Hanging Rain in numbers
+
+By the Game Designer, 2026-12-24. Worked out from today's movement, not played. The secret seed [*Raining Upwards*](living-world.md#the-38-secret-seeds) uses the same.
+
+| | Ordinary | Hanging Rain |
+|---|---|---|
+| **Gravity** | 1 | **two thirds** |
+| **Fastest fall** | 20 Blocks a second | **8** |
+| Speed at take-off | 19.4 | the same |
+| So a full jump is | 3.5 Blocks high | **5.25** |
+| Up, then down again to the same floor | 0.36 s + 0.28 s | 0.54 s + 0.72 s: twice as long in the air |
+
+- **Only the first two lines are new numbers;** the rest follows from them.
+- **As ever:** running, the dash, wings, paper steps, everything on a thread, and every Mob, shot and dropped thing.
+- **Where:** while your middle is among the hanging drops. Outside, the ordinary numbers are back at once.
+- **No gap may need the 5.25** but one inside the Hanging Rain.
+- **The seed:** the whole World, but **not in a boss's place, nor within 40 Blocks of a boss that is awake:** the answers to its attacks are timed with an ordinary jump. The same rule as in [Wax Works](seeds.md#wax-works).
+- **Undo water** (step 8): passing through it gives the same for 3 s.
 
 ## 4. Hush, Crumble and Hurry
 
@@ -100,7 +119,7 @@ The evil is the order that stopped the city, leaking. **A new World gets one of 
 | Looks | Pale, colourless, dust hanging still | Bright, humming, springs uncoiling |
 | Does | Your jump and fall are slowed; still figures wake as you pass | Ground bounces you; everything moves a quarter faster |
 | Only here | Hush glass | Tight springs |
-| Spreads into | Stone, soil, water | Stone, timber, brass |
+| Spreads into | Natural ground, vines, water | Natural ground, timber beams, brass ore |
 
 ### The Crumble, the other evil
 
@@ -111,7 +130,7 @@ Where the Hush holds everything still, **the Crumble lets go of everything.** Th
 | Looks | Dark blue-green crust, wet shine, flakes falling; it creaks and pings. Green is Reed's colour too: the Art Director must keep them apart |
 | Rule | A Firm Block turned green **gives way** 1.5 seconds after you hang from or stand on it, with a crack you hear. It grows back after 8 seconds |
 | Danger | The fall, not the blow. Keep moving, or bring your own footing |
-| Spreads into | Stone, timber, brass. Not loose ground |
+| Spreads into | Natural ground, timber beams, brass ore |
 | Only here | Green bronze (makes tuning bells and the Glassblower lamp cage, as Hush glass does) and patina: a dye, and a trap floor you can build |
 | Mobs | 21 Scaler and 22 Hinge Hound ([Mobs](mobs.md#the-crumble-pair)) |
 

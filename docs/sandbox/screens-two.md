@@ -282,10 +282,10 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 |  Cage    seen [Cake hat ]   (eye) shown     colour [ 7 Mint] |
 |  Coat    seen [ = worn  ]   (eye) shown     colour [ 6 Fern] |
 |  Boots   seen [ nothing ]   (-)   hidden    colour [  --   ] |
-|  On you       [Scarf    ]   (eye) shown     colour [ 3 Bone] |
+|  On you       [Scarf    ]   (eye) shown     colour [27 Soot] |
 |  Pet          [Dust Cat ]   (eye) shown     colour [ moving] |
-|  To ride      [Wheel    ]                   colour [ 1 Chalk]|
-|  Thread's end [Hook     ]                   colour [ 9 Moss] |
+|  To ride      [Wheel    ]                   colour [25 Chalk]|
+|  Thread's end [Hook     ]                   colour [ 9 Sky ] |
 |  Helpers      [all      ]                   colour [  --   ] |
 |--------------------------------------------------------------|
 |   (you, large, turning)      [How friends see you, small]    |
@@ -580,10 +580,10 @@ With **clips**, one box is enough. Blocks that may not have one get a small cros
    |        1    2    3    4    5    6    7   ...  12 |
    | plain [~~] [//] [..] [##] [||] [oo] [vv]  ... [ ]|
    | deep  [~~] [//] [..] [##] [||] [oo] [vv]  ... [ ]|
-   |        25 White    26 Grey    27 Black           |
+   |        25 Chalk    26 Ash     27 Soot            |
    | coat  [Glowing]   [Swapped]    [Unseen]  [none]  |
    |                                                  |
-   |  7 deep: Moss           you have used: 3, 7, 26  |
+   |  7 deep: Duck Green     you have used: 3, 7, 26  |
    +--------------------------------------------------+
 ```
 

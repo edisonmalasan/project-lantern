@@ -58,7 +58,7 @@
   {"what": "Last Shopping Night", "stage": 7, "first": {"Storm cloth": 5, "Type metal": 1}, "again": {"Storm cloth": 5, "Type metal": 1}},
   {"what": "The Inspection", "stage": 8, "first": "let a Surveyor get away with its notes", "again": "let a Surveyor get away with its notes"},
   {"what": "The Quarters", "stage": 8, "first": "starts when House Rules is beaten", "again": "leave a lamp on the clock's step for a night"},
-  {"what": "Snowed Under", "stage": 6, "first": "comes by itself in the season of Warm Windows", "again": "comes by itself in the season of Warm Windows"}
+  {"what": "Snowed Under", "stage": 6, "first": "comes by itself in the season of Warm Windows", "again": {"Ice Block": 10, "Felt": 2}}
  ],
  "materials": {
   "Timber": {"stage": 1, "step": 1, "from": "ground", "where": "beams and street trees", "pick": 1, "first_world": true},
@@ -618,6 +618,18 @@
   {"make": "Long Exposure", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Whole hour": 2, "Gem": 10, "Dawn metal": 10}, "note": "and any 4 Spark weapons"},
   {"make": "Family Reunion", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Whole hour": 2, "Cake": 1, "Dawn metal": 10}, "note": "and any 4 Flock weapons"},
   {"make": "Splash Can", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Glass": 2, "Brass bar": 4, "Undo water": 1}, "waits": "step 8"},
-  {"make": "Clockwork Mole", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Cog": 6, "Spring": 4, "Cold iron": 6}}
+  {"make": "Clockwork Mole", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Cog": 6, "Spring": 4, "Cold iron": 6}},
+  {"make": "Padded Cart", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Cart": 1, "Felt": 6, "Spring": 4}},
+  {"make": "Buffer rail", "count": 2, "at": "Clock Bench", "stage": 3, "needs": {"Rail": 2, "Spring": 1}, "waits": "step 5"},
+  {"make": "Station rail", "count": 2, "at": "Clock Bench", "stage": 3, "needs": {"Rail": 2, "Cog": 1}, "waits": "step 5"},
+  {"make": "Sprung rail", "count": 2, "at": "Clock Bench", "stage": 3, "needs": {"Rail": 2, "Spring": 2, "Cold iron": 1}, "waits": "step 5"},
+  {"make": "Switch rail", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Rail": 2, "Cog": 2, "Cold iron": 1}, "waits": "step 7"},
+  {"make": "Machine thread", "count": 20, "at": "Clock Bench", "stage": 3, "needs": {"Brass bar": 1, "Thread wax": 1}, "note": "one thing for all four channels"},
+  {"make": "Hand bell", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Brass bar": 4, "Clapper leather": 1, "Timber": 1}, "note": "for a party of your own"},
+  {"make": "Paper mask", "count": 1, "at": "Sewing Table", "stage": 2, "needs": {"Paper wing": 2, "Dye": 1}, "note": "of a Mob you have unmasked; any dye"},
+  {"make": "Wrapping paper", "count": 5, "at": "Sewing Table", "stage": 2, "needs": {"Paper wing": 1, "Dye": 1}, "note": "any dye"},
+  {"make": "Swapped coating", "count": 30, "at": "Workbench", "stage": 3, "needs": {"Oil": 1, "Spray spore": 2}, "waits": "step 5"},
+  {"make": "Finding lamp", "count": 1, "at": "Clock Bench", "stage": 4, "needs": {"Bottled mist": 5, "Lamp": 1, "Blue copper": 2}, "note": "in the mist"},
+  {"make": "Cage for a small animal", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Cold iron": 2, "Timber": 4}, "note": "holds three"}
  ]
 }
