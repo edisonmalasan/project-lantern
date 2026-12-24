@@ -595,11 +595,37 @@ new = ''
 [[break]]
 name = "whoever cannot dig is safe in loose ground"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = 'return digger.Moves == MobMoves.Digs'
-new = 'return true'
+old = '''
+if (digger.Moves != MobMoves.Digs)
+                return false;'''
+new = ''
 
 [[break]]
-name = "a digger is looked for one Spot too far left"
+name = "a digger that looks out on the right is safe"
 file = "game/Assets/Lantern/Rules/SiltDiver.cs"
-old = '(int)Math.Round(mob.X - digger.Columns / 2f)'
-new = '(int)Math.Round(mob.X - digger.Columns)'
+old = '(int)Math.Floor(mob.X + half)'
+new = '(int)Math.Floor(mob.X)'
+
+[[break]]
+name = "a digger that looks out on the left is safe"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '(int)Math.Floor(mob.X - half)'
+new = '(int)Math.Floor(mob.X)'
+
+[[break]]
+name = "a digger that comes up is safe"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '(int)Math.Floor(mob.Y + tall)'
+new = '(int)Math.Floor(mob.Y)'
+
+[[break]]
+name = "a digger over a hole is safe"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '(int)Math.Floor(mob.Y - tall)'
+new = '(int)Math.Floor(mob.Y)'
+
+[[break]]
+name = "a digger that only lies beside a hole is hit"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'digger.Height / 2 - Body.Touch'
+new = 'digger.Height / 2 + Body.Touch'

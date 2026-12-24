@@ -48,8 +48,16 @@ namespace Lantern.Rules
         public static bool IsBuried(World world, MobState mob)
         {
             Mob digger = Mob.Of(mob.Kind);
-            return digger.Moves == MobMoves.Digs
-                && IsIn(world, digger, new Spot((int)Math.Round(mob.X - digger.Columns / 2f), (int)Math.Floor(mob.Y)));
+            if (digger.Moves != MobMoves.Digs)
+                return false;
+            // Every Spot that its body is in, also between two places.
+            float half = digger.Width / 2 - Body.Touch, tall = digger.Height / 2 - Body.Touch;
+            int right = (int)Math.Floor(mob.X + half), top = (int)Math.Floor(mob.Y + tall);
+            for (int x = (int)Math.Floor(mob.X - half); x <= right; x++)
+                for (int y = (int)Math.Floor(mob.Y - tall); y <= top; y++)
+                    if (!DigsIn(digger, world[new Spot(x, y)]))
+                        return false;
+            return true;
         }
 
         /// <summary>
