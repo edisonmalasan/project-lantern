@@ -547,13 +547,19 @@ The Hush, the Crumble and the Hurry are gone as names of sick ground; their rule
 | **Bell** (jellyfish) | Parasol, Glass and Star Jelly, Pale Cell |
 | **Walking undead** | Old Soldier, Frozen Traveller, Unwrapped One, Drowned Sailor, Lost Explorer, Freshman, Old Miner, Bone Archer, Bone Marksman; the Scarecrow |
 | **People** | Snow Hare Rider, Bandit, Sea Raider, Kite Warden; the toads have their own |
-| **Four legs, large** | Butting Ram, Moon Wolf, Dune Jackal, Mould Hog, Golden Camel, Glass Colt, Bull Demon |
+| **Four legs, heavy** | Butting Ram, Mould Hog, Golden Camel, Bull Demon |
+| **Four legs, quick** | Moon Wolf, Dune Jackal, Glass Colt, the hare of the Snow Hare Rider |
 | **Roller** | Rolling Marmot, Stone Tortoise, Shell Roller |
-| **Digger** | Tunnel Mole, Root Rat, Funnel Digger |
+| **Digger** | Tunnel Mole, Root Rat |
 | **Worm** | Pip Maggot, Long Worm, Stone Worm, Sand Eel, Slag Serpent, Sky Serpent |
 | **Rooted plant** | Snap Lily, Seed Spitter, Puffball, Long Tongue |
-| **Climber** | Glass Beetle, Tomb Lizard, Spitting Newt, Curtain Spider, Honey Ant |
+| **Six legs** | Glass Beetle, Honey Ant, Funnel Digger |
+| **Four legs and a tail** | Tomb Lizard, Spitting Newt |
 | **Giant** | Drift Ape, Old Cap, Boulder Giant |
+
+The Curtain Spider has a body of its own; it shares only the climbing with the others. (The bodies are agreed with the Art Director, 2026-12-24.)
+
+**Eyes that shine in the dark mean "this one attacks"** (the Art Director). Small harmless animals never have them. Two attack without them, on purpose: the Snow Owl and the Dripstone.
 
 Also new: weather and day for each land, riding (already planned), and lands side by side in the World maker.
 
