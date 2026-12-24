@@ -20,24 +20,24 @@ As of **2026-12-24, 19:20**. The branch everybody works from is `next-playtest`.
 
 ### Rules that are done and merged
 
-Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55). All 213 pictures of the first World are drawn and passed.
+Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55), three more weapons (#53), saving finds, coins and gifts (#51). All 213 pictures of the first World are drawn and passed.
 
 ### In work
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
-| #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 2455cf9 (bd3bf14 and one line of a test) | QA passed. Merge when run 51560821809 is counted and nothing is missed |
-| #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | QA passed. Merge when its ten lists are counted. Still to finish: saves and object-files. Four entries were not noticed (visits, two in saved-finds, mobs-2); accepted, because the game is right in each, and #47 brings the mends. File version 4 |
-| #47 falling and getting up in a dug World | Gameplay Programmer | `feat/falling-rules` | QA passed it at 7b930c4 (second look). Waits for its rules run 51576165037 and its list 51576165142. File version 5, so after #51. Brings the mends of the four entries of #51 |
-| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Goes in after #53; run 51565419379 to be counted |
+| #47 falling and getting up in a dug World | Gameplay Programmer | `feat/falling-rules` | QA passed it at 7b930c4 (second look). Waits for its rules run 51576165037 and its list 51576165142. File version 5. Brings the mends of the four entries of #51 that were not noticed |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Also mends one test of #53 ("slopes are followed", 248 of 249 noticed; the game is right). Run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
-| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. Merge after #51, when run 51571262225 is green and 51571262160 (173 entries) is counted |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. Merge when its list 51571262160 (173 entries) is counted; the rules are green |
 | #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's notes on #61 |
 | Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | In work |
 
 ### In work, and first in line: variety as Terraria has it
 
 **The user's order of 2026-12-24:** no more one dark theme for everything. Every Biome is a land of its own with its own Mobs, boss and weapons. [The order, and who does what](sandbox/variety.md). The Game Designer leads. **The big table is drafted** ([19 lands, 172 Mobs, 27 bosses, every kind of weapon](sandbox/lands.md)) and was shown to the user on 2026-12-24 at 19:52 as [a page of pictures](concepts/lands/lands.html) (quick sketches by the Producer, not the look). **It waits for the user's yes.** The old line of bosses, the roadmap and step 2 change only after that. Until then nobody designs, draws or builds new Mobs, bosses, weapons or Biomes from the older lists. Rules that every land needs (digging, saving, messages, falling, light, day and night) go on as planned.
+
+**Two tickets that every land needs, whatever the user answers** (the Lead Programmer's advice): one table with a line for each Block, and which land a place belongs to, saved and sent. Both before the first land. Then the Long Meadow alone, all the way, before the snow and the desert.
 
 ### In work: the new head and hands
 
@@ -46,7 +46,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 ### Next, in this order
 
 1. QA's notes on #50 and #55 are merged. The full run of Old Hush's list, 51571202224, still has to be read.
-2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
+2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), can start).
 3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Open: only the Writer's Q17, which stops nothing. The GitHub tickets are opened one by one, when somebody can take them.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
