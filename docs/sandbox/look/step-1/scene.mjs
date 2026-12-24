@@ -13,7 +13,8 @@ export const KINDS = { d: 'rubble', s: 'silt', '#': 'stone', b: 'brass', h: 'har
 const INK = C.ink.map(v => v * 0.8), ABYSS = C.abyss;
 /** look.md, How bright a picture is shown. On the screen = the pixel in the file x this. d, l: how strong day and lamp light are there, 0 to 1. */
 export const FULL = { ground: 1.25, thing: 1.25, wall: 0.9 }, DAY = { bright: [0.79, 0.86, 0.92], dim: [0.3, 0.37, 0.46] }, LAMP = [1.21, 0.97, 0.73], NONE = { plain: [0.066, 0.116, 0.143], brown: [0.096, 0.102, 0.102] };
-export const shown = (k, full, none, day, d, l) => Math.max(none[k] + (full * day[k] - none[k]) * d * d, none[k] + (full * LAMP[k] - none[k]) * l * l);
+/** The two whole colours are blended, weighed by their green. The larger number of each colour by itself would turn things pink where lamp and day meet. */
+export const shown = (k, full, none, day, d, l) => { const by = q => [none[q] + (full * day[q] - none[q]) * d * d, none[q] + (full * LAMP[q] - none[q]) * l * l], [a, b] = by(1), w = b ** 4 / (a ** 4 + b ** 4), [x, y] = by(k); return x + (y - x) * w; };
 /** How strong light is in each Block of a map, 0 to 60, as Lantern/Rules/Light.cs walks it: ten less for each Block of air, fifty for one of ground, 7 for 5 on a slant. from: [[x, y, strength]]. */
 export function walk(wide, high, solid, from) {
   const level = new Int32Array(wide * high), take = Int32Array.from(level, (_, i) => solid(i % wide, Math.floor(i / wide)) ? 50 : 10), buckets = []; const put = (i, n) => { if (n > level[i]) { level[i] = n; (buckets[n] ??= []).push(i); } };

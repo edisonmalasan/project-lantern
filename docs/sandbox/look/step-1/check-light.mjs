@@ -8,7 +8,7 @@ import { DAY, FULL, LAMP, NONE, shown, walk } from './scene.mjs';
 
 let bad = 0; const verdict = ok => { if (!ok) bad++; return ok ? 'good' : 'BAD'; }, stone = readPng(join(here, 'ground-stone.png')), o = (300 * stone.width + 400) * 4, file = [...stone.data.subarray(o, o + 3)];
 console.log(`The example of look.md. The pixel in the file is ${file}: ${verdict(String(file) === '75,90,97')}`);
-for (const [name, day, d, l, want] of [['lamp, full', 'bright', 0, 1, [92, 99, 93]], ['lamp, half', 'bright', 0, 0.5, [48, 56, 56]], ['open sky, Bright', 'bright', 1, 0, [75, 93, 104]], ['open sky, Dim', 'dim', 1, 0, [45, 61, 74]], ['nothing', 'bright', 0, 0, [15, 28, 35]]]) {
+for (const [name, day, d, l, want] of [['lamp, full', 'bright', 0, 1, [92, 99, 93]], ['lamp, half', 'bright', 0, 0.5, [48, 56, 56]], ['open sky, Bright', 'bright', 1, 0, [75, 93, 104]], ['open sky, Dim', 'dim', 1, 0, [45, 61, 74]], ['nothing', 'bright', 0, 0, [15, 28, 35]], ['both, Bright', 'bright', 1, 1, [86, 97, 97]], ['both, Dim', 'dim', 1, 0.5, [46, 60, 69]]]) {
   const got = file.map((v, k) => Math.round(255 * fromLinear(Math.min(1, toLinear(v / 255) * shown(k, FULL.ground, NONE.plain, DAY[day], d, l))))); console.log(`  ${name.padEnd(17)} ${got}, wanted ${want}: ${verdict(got.every((v, k) => Math.abs(v - want[k]) <= 1))}`);
 }
 const line = walk(20, 1, () => false, [[0, 0, 130]]); console.log(`A lamp in open air is full out to ${line.lastIndexOf(60)} Blocks and gone at ${line.indexOf(0)}: ${verdict(line.lastIndexOf(60) === 7 && line.indexOf(0) === 13)}`);
