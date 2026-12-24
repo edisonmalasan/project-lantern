@@ -158,6 +158,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ALampPostIsHeldByItsTop()
+        {
+            objects.Put(new WorldObject(ItemKind.LampPost, OnLampPost.Spot));
+            Pc reed = Joined(1);
+            // 5.4 from its top and 7.3 from its foot.
+            reed.Body = new Body(160.5f, Ground + 7.5f, 0.8f, 0.8f);
+            host.See(1, reed.Body);
+            Holds(reed, OnLampPost);
+        }
+
+        [Test]
         public void ANewThreadEndsTheOldOneEvenIfItIsRefused()
         {
             ARoomToSwingIn();
@@ -797,6 +808,10 @@ namespace Lantern.Tests.Rules
             // Pulled is nothing, or a Block.
             reed.Guest.Hear(new byte[] { 80, 0, 1, 0, 0, 0 });
             reed.Guest.Hear(new byte[] { 80, 1, 161, 0, 154, 0, 2, 1, 0, 0, 0 });
+            // Their own thread, tied to what this game does not know: that is no ending.
+            byte[] unknown = about.Last(message => message[0] == 79).Take(11).ToArray();
+            (unknown[9], unknown[10]) = (5, 0);
+            reed.Guest.Hear(unknown);
             // A no to a request that nobody holds by.
             reed.Guest.Hear(new byte[] { 71, 0, 0, 0, 0, 1 });
             Assert.AreEqual(0, heard);
