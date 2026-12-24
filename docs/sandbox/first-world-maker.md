@@ -353,9 +353,9 @@ Outside a drawing counts as solid. In the first nothing is marked: a notch one w
 | Question | Whose | Assumed |
 |---|---|---|
 | Timber from one trunk cell | Game Designer | 1 |
-| Scrap from one heap, and for each player or shared | Game Designer | 4, each player once |
+| Scrap from one heap, and for each player or shared | Game Designer | 4, each player once: [confirmed](finds.md#4-the-other-finds) |
 | Do trees, glowbuds, lampcaps and heaps come back? | Game Designer | Not decided; the maker does not care |
-| What a pot or each of the 3 other chests holds | Game Designer | The Game's tables, rolled when opened |
+| What a pot or each of the 3 other chests holds | Game Designer | [Its tables](finds.md), rolled when opened |
 | Room each Mob needs (C20) | Mob numbers | As in section 3 |
 | Fall damage | Game Designer | None in the first World |
 | Do slopes and single steps move well? | #26 | Ceiling slopes on, floor slopes off |
