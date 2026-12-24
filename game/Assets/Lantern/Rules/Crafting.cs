@@ -25,19 +25,25 @@ namespace Lantern.Rules
         /// <summary>There is no such recipe, or this one does not do that to what is in that place.</summary>
         public readonly bool WrongThing;
 
-        public bool NoWeapon => false;
+        /// <summary>Only from Check, for an upgrade: no weapon in the bag can take it.</summary>
+        public readonly bool NoWeapon;
 
-        /// <summary>How often the things at hand are enough, whether or not the results would fit.</summary>
+        /// <summary>
+        /// How often the things at hand are enough, whether or not the results would fit. For an upgrade, which is one
+        /// press on one weapon, simply 1 if the answer is yes and 0 if not.
+        /// </summary>
         public readonly int Times;
 
-        internal CraftAnswer(ItemKind station, IReadOnlyList<ItemCount> missing, int times, bool noRoom = false)
+        internal CraftAnswer(ItemKind station, IReadOnlyList<ItemCount> missing, int times, bool noRoom = false,
+            bool noWeapon = false)
         {
             Station = station;
             this.missing = missing;
             Times = times;
             NoRoom = noRoom;
+            NoWeapon = noWeapon;
             WrongThing = false;
-            Yes = station == ItemKind.None && missing.Count == 0 && !noRoom;
+            Yes = station == ItemKind.None && missing.Count == 0 && !noRoom && !noWeapon;
         }
 
         private CraftAnswer(bool wrongThing)
@@ -46,6 +52,7 @@ namespace Lantern.Rules
             missing = null;
             Times = 0;
             NoRoom = false;
+            NoWeapon = false;
             WrongThing = wrongThing;
             Yes = false;
         }
@@ -61,14 +68,38 @@ namespace Lantern.Rules
     /// </summary>
     public static class Crafting
     {
-        public static CraftAnswer Check(int recipe, Bag bag, IEnumerable<Chest> chests, IEnumerable<ItemKind> stations) =>
-            Try(recipe, null, bag, chests, stations, false);
+        /// <summary>
+        /// Whether Make would work. For an upgrade: whether Upgrade would work for some weapon in the bag, and if not,
+        /// why not: no weapon can take it, or what CheckUpgrade says about the first that could.
+        /// </summary>
+        public static CraftAnswer Check(int recipe, Bag bag, IEnumerable<Chest> chests, IEnumerable<ItemKind> stations)
+        {
+            CraftAnswer answer = Try(recipe, null, bag, chests, stations, false);
+            if (answer.WrongThing || Recipe.All[recipe].UpgradesTo == 0)
+                return answer;
+
+            CraftAnswer? refusal = null;
+            for (int place = 1; place < Bag.Places; place++)
+            {
+                CraftAnswer one = CheckUpgrade(recipe, place, bag[place].Thing, bag, chests, stations);
+                if (one.Yes)
+                    return one;
+                if (!one.WrongThing)
+                    refusal ??= one;
+            }
+            return refusal ?? new CraftAnswer(answer.Station, answer.Missing, 0, noWeapon: true);
+        }
 
         public static CraftAnswer Make(int recipe, Bag bag, IEnumerable<Chest> chests, IEnumerable<ItemKind> stations) =>
             Try(recipe, null, bag, chests, stations, true);
 
+        /// <summary>
+        /// What Upgrade would answer for this place of the bag, and nothing changes: for greying out a weapon before it
+        /// is pressed.
+        /// </summary>
         public static CraftAnswer CheckUpgrade(int recipe, int place, Thing seen, Bag bag, IEnumerable<Chest> chests,
-            IEnumerable<ItemKind> stations) => CraftAnswer.Wrong;
+            IEnumerable<ItemKind> stations) =>
+            Try(recipe, (place, seen), bag, chests, stations, false);
 
         /// <summary>Makes the weapon stronger that the player saw in this place of the bag. One of them, if it is a stack.</summary>
         public static CraftAnswer Upgrade(int recipe, int place, Thing seen, Bag bag, IEnumerable<Chest> chests,
@@ -80,6 +111,8 @@ namespace Lantern.Rules
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
+            if (chests == null)
+                throw new ArgumentNullException(nameof(chests));
             if (stations == null)
                 throw new ArgumentNullException(nameof(stations));
             if (number < 0 || number >= Recipe.All.Count)
@@ -104,7 +137,8 @@ namespace Lantern.Rules
                 if (have < need.Count)
                     missing.Add(new ItemCount(need.Kind, need.Count - have));
             }
-            var answer = new CraftAnswer(station, missing, times);
+            int Often(bool yes) => upgrades ? (yes ? 1 : 0) : times;
+            var answer = new CraftAnswer(station, missing, Often(station == ItemKind.None && missing.Count == 0));
             if (!answer.Yes)
                 return answer;
 
@@ -113,10 +147,10 @@ namespace Lantern.Rules
             var fromChests = new List<ItemCount>();
             foreach (ItemCount need in recipe.Needs)
                 fromChests.Add(new ItemCount(need.Kind, need.Count - UseFromBag(after, need.Kind, need.Count)));
-            // Asking about an upgrade does not say which weapon: then nothing is added, and it fits.
+            // Check asks about an upgrade without a weapon first: then nothing is added, and it fits.
             bool fits = weapon is { } chosen ? Strengthen(after, chosen.Place, recipe.UpgradesTo) : AddResults(after, recipe);
             if (!fits)
-                return new CraftAnswer(station, missing, times, noRoom: true);
+                return new CraftAnswer(station, missing, Often(false), noRoom: true);
             if (!forGood)
                 return answer;
 

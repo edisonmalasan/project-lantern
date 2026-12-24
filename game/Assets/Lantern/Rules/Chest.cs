@@ -80,6 +80,7 @@ namespace Lantern.Rules
         /// </summary>
         public bool Send(Bag bag, Place from, Thing seen)
         {
+            Need(bag);
             if (IsGone || !from.CanHold || At(bag, from).Thing != seen)
                 return false;
             return (from.IsInChest ? Take(bag, from.Number) : Give(bag, from.Number)) > 0;
@@ -98,11 +99,17 @@ namespace Lantern.Rules
         public int PutAllIn(Bag bag) => GiveRows(bag, kind => true);
 
         /// <summary>Moves everything into the bag, as far as it fits. Gives how many things.</summary>
-        public int TakeAll(Bag bag) => Enumerable.Range(0, Places).Sum(place => Take(bag, place));
+        public int TakeAll(Bag bag)
+        {
+            Need(bag);
+            return IsGone ? 0 : Enumerable.Range(0, Places).Sum(place => Take(bag, place));
+        }
 
         /// <summary>Joins and orders everything, as a Bag does.</summary>
         public void Sort()
         {
+            if (IsGone)
+                return;
             // The rows of a bag are as many as a chest has places.
             var rows = new Bag();
             for (int place = 0; place < Places; place++)
@@ -167,8 +174,15 @@ namespace Lantern.Rules
             }
         }
 
+        private static void Need(Bag bag)
+        {
+            if (bag == null)
+                throw new ArgumentNullException(nameof(bag));
+        }
+
         private bool Move(Bag bag, Place from, Thing seen, Place to, Thing seenThere, bool half)
         {
+            Need(bag);
             // From the bag to the bag is the bag's own rule.
             if (IsGone || !from.CanHold || !to.CanHold || from.Equals(to) || !from.IsInChest && !to.IsInChest)
                 return false;
@@ -230,10 +244,14 @@ namespace Lantern.Rules
         }
 
         // The quick bar is what the player has at hand: it stays.
-        private int GiveRows(Bag bag, Func<ItemKind, bool> wanted) => IsGone
-            ? 0
-            : Enumerable.Range(Bag.QuickPlaces, Bag.Places - Bag.QuickPlaces)
-                .Where(place => wanted(bag[place].Kind)).Sum(place => Give(bag, place));
+        private int GiveRows(Bag bag, Func<ItemKind, bool> wanted)
+        {
+            Need(bag);
+            return IsGone
+                ? 0
+                : Enumerable.Range(Bag.QuickPlaces, Bag.Places - Bag.QuickPlaces)
+                    .Where(place => wanted(bag[place].Kind)).Sum(place => Give(bag, place));
+        }
 
         /// <summary>Fills started stacks first, then free places. Gives back what did not fit.</summary>
         private Stack Add(Stack stack)
