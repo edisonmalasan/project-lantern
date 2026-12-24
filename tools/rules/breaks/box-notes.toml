@@ -116,3 +116,17 @@ name = "no place and it says so"
 file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
 old = 'if (!Boxes.Stand(world, player, cell, room, now))'
 new = 'if (Boxes.Stand(world, player, cell, room, now) && false)'
+
+# Missed by the list of #53 (the Low Note); it goes back into weapons-2.
+
+[[break]]
+name = "slopes are followed"
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'BlockShape.RisesRight => within,'
+new = 'BlockShape.RisesRight => 1f,'
+
+[[break]]
+name = "a slope that rises to the left is followed too"
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'BlockShape.RisesLeft => 1f - within,'
+new = 'BlockShape.RisesLeft => 1f,'
