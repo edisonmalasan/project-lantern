@@ -31,6 +31,18 @@ namespace Lantern.Rules
         public readonly int Stage, Health, Hits, Hit;
         /// <summary>The room it takes up. For the Downpipe, while it is out of its pipe.</summary>
         public readonly float Width, Height;
+        /// <summary>It goes on its feet. The Downpipe goes through pipes.</summary>
+        public readonly bool Walks;
+
+        /// <summary>How many Spots it takes up, across and upwards.</summary>
+        public int Columns => (int)Math.Ceiling(Width);
+        public int Rows => (int)Math.Ceiling(Height);
+
+        /// <summary>
+        /// Its body there: at is the left one of the Spots it takes up, in the row of its feet, or the pipe mouth it
+        /// looks out of.
+        /// </summary>
+        public Body BodyAt(Spot at) => new Body(at.X + Columns / 2f, at.Y + Height / 2f, Width, Height);
         public readonly float Speed;
         /// <summary>How long it shows that an attack is coming, and how long it does nothing after one.</summary>
         public readonly float Warning, Rest, RestAfterWall;
@@ -47,8 +59,9 @@ namespace Lantern.Rules
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
             float speed, float warning, float rest, float restAfterWall, float attackFar, float attackSpeed,
             float shotWidth, float sight, float threadSight, int coins, ItemKind material, ItemKind second,
-            string special, int specialOneIn)
+            string special, int specialOneIn, bool walks = true)
         {
+            Walks = walks;
             Kind = kind;
             Name = name;
             Stage = stage;
@@ -87,7 +100,7 @@ namespace Lantern.Rules
             new Mob(MobKind.Downpipe, "Downpipe", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1,
                 speed: 5, warning: 0.7f, rest: 1.8f, restAfterWall: 1.8f, attackFar: 12, attackSpeed: 6, shotWidth: 1,
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.LeadPipe, second: ItemKind.LeadPipe,
-                special: "Spare Fuse", specialOneIn: 10)
+                special: "Spare Fuse", specialOneIn: 10, walks: false)
         };
 
         public static Mob Of(MobKind kind) => kind > MobKind.None && (int)kind <= All.Length
