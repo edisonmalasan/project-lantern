@@ -82,6 +82,49 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnotherRecipeCanAskForFlatterHills([Range(1, 5)] int seed)
+        {
+            WorldRecipe flat = WorldRecipe.First;
+            flat.SteepestStep = 1;
+
+            int[] surface = WorldMaker.Make((ulong)seed, flat).Plan.Surface;
+
+            Assert.LessOrEqual(Enumerable.Range(1, surface.Length - 1).Max(x => Math.Abs(surface[x] - surface[x - 1])), 1);
+        }
+
+        [Test]
+        public void HandmadePlacesKeepTheirCornersEvenWhereFloorsAreCut()
+        {
+            WorldRecipe cut = WorldRecipe.First;
+            cut.FloorSlopes = true;
+
+            foreach (int seed in Enumerable.Range(1, 10))
+            {
+                MadeWorld made = WorldMaker.Make((ulong)seed, cut);
+                foreach (Area place in made.Plan.Reserved)
+                    for (int x = place.X; x <= place.Right; x++)
+                        for (int y = place.Y; y <= place.Top; y++)
+                        {
+                            BlockShape shape = made.World[new Spot(x, y)].Shape;
+                            Assert.IsTrue(shape == BlockShape.Full || shape == BlockShape.Platform, $"seed {seed}, {x}, {y}");
+                        }
+            }
+        }
+
+        [Test]
+        public void AVeinThatCannotGrowToItsSizeIsNotMadeSmaller()
+        {
+            WorldRecipe large = WorldRecipe.First;
+            large.BrassVeinSize = new Amount(195, 195);
+            large.Attempts = 2;
+
+            IReadOnlyList<string> failures = WorldMaker.Make(1, large).Failures;
+
+            Assert.AreEqual(2, failures.Count);
+            Assert.IsTrue(failures.All(line => line.Contains("no room")), string.Join("; ", failures));
+        }
+
+        [Test]
         public void AfterTwentyAttemptsThereIsNoWorld()
         {
             WorldRecipe impossible = WorldRecipe.First;

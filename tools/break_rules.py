@@ -12,6 +12,11 @@ A list holds one [[break]] for each change:
   old = ' || favourites[place])'      # must be in the file exactly once; '''...''' may span lines
   new = ')'
 
+Some tests fail whatever is changed, such as one that compares a whole made World with a fixed number. They would
+make every rule look tested. Name them once, above the first [[break]], and they are left out:
+
+  does_not_count = ["TheSameSeedGivesTheSameWorldForEver"]
+
 Exit code 0: a test failed for every change. Not 0: a change went unnoticed, was not found exactly once, or did not
 compile, or the tests fail even without a change.
 """
@@ -47,7 +52,7 @@ def run_tests():
         return None
 
 
-def judge(said):
+def judge(said, does_not_count=()):
     """(noticed, by what)"""
     if said is None:
         return True, "the tests never end"
@@ -56,6 +61,10 @@ def judge(said):
         return False, "DOES NOT COMPILE: " + errors[0].strip()
     # With test cases, one name for all of them.
     failed = list(dict.fromkeys(re.sub(r"\(.*", "", name) for name in re.findall(r"^  Failed (.*?) \[", said, re.M)))
+    counted = [name for name in failed if name not in does_not_count]
+    if failed and not counted:
+        return False, "NOT NOTICED, only by " + ", ".join(failed)
+    failed = counted
     if failed:
         return True, ", ".join(failed[:3]) + (f" and {len(failed) - 3} more" if len(failed) > 3 else "")
     if "Test host process crashed" in said:
@@ -65,7 +74,7 @@ def judge(said):
     return False, "NO RESULT: " + said.strip()[-300:].replace("\n", " ")
 
 
-def try_one(change, root, run):
+def try_one(change, root, run, does_not_count):
     path = root / change["file"]
     if not path.is_file():
         return False, "NO SUCH FILE"
@@ -80,7 +89,7 @@ def try_one(change, root, run):
         return False, "CHANGES NOTHING"
     try:
         path.write_bytes(text.replace(change["old"], change["new"]).replace("\n", ends).encode("utf-8"))
-        return judge(run())
+        return judge(run(), does_not_count)
     finally:
         path.write_bytes(before)
 
@@ -91,7 +100,8 @@ def main(arguments=None, root=ROOT, run=run_tests):
     parser.add_argument("--part", default="1/1")
     options = parser.parse_args(arguments)
     part, parts = map(int, options.part.split("/"))
-    changes = tomllib.loads(options.list.read_text(encoding="utf-8"))["break"][part - 1::parts]
+    the_list = tomllib.loads(options.list.read_text(encoding="utf-8"))
+    changes = the_list["break"][part - 1::parts]
     if not changes:
         print("Nothing in this part.")
         return 0
@@ -109,7 +119,7 @@ def main(arguments=None, root=ROOT, run=run_tests):
     print(f"| Taken out ({options.list.stem}) | Noticed by |\n|---|---|", flush=True)
     missed = 0
     for change in changes:
-        noticed, by = try_one(change, root, run)
+        noticed, by = try_one(change, root, run, the_list.get("does_not_count", ()))
         missed += not noticed
         cells = [cell.replace("|", "\\|") for cell in (change["name"], by if noticed else f"**{by}**")]
         print(f"| {cells[0]} | {cells[1]} |", flush=True)

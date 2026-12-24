@@ -24,10 +24,10 @@ class Breaks(unittest.TestCase):
         subprocess.run("git init -q . && git add Rule.cs && git -c user.name=t -c user.email=t commit -qm t", shell=True,
                        cwd=self.root, check=True)
 
-    def run_list(self, *changes, answers=(FAILED,), part="1/1", first=PASSED):
+    def run_list(self, *changes, answers=(FAILED,), part="1/1", first=PASSED, top=""):
         """Gives the exit code, what was printed and what the file held during each run."""
         path = self.root / "list.toml"
-        path.write_text("\n".join(f"[[break]]\nname = \"{n}\"\nfile = \"Rule.cs\"\nold = '''{a}'''\nnew = '''{b}'''"
+        path.write_text(top + "\n".join(f"[[break]]\nname = \"{n}\"\nfile = \"Rule.cs\"\nold = '''{a}'''\nnew = '''{b}'''"
                                   for n, a, b in changes), encoding="utf-8")
         left, held = [first, *answers], []
 
@@ -56,6 +56,14 @@ class Breaks(unittest.TestCase):
         self.assertEqual(1, code)
         self.assertIn("| a | **NOT NOTICED** |", said)
         self.assertIn("1 of 2 noticed", said)
+
+    def test_a_test_that_does_not_count_notices_nothing(self):
+        only = "  Failed SortingWorks(1) [3 ms]\nFailed!  - Failed: 1\nexit 1"
+        code, said, _ = self.run_list(("a", "count < 1", "false"), ("b", "full", "true"), answers=(only, FAILED),
+                                      top='does_not_count = ["SortingWorks"]\n')
+        self.assertEqual(1, code)
+        self.assertIn("| a | **NOT NOTICED, only by SortingWorks** |", said)
+        self.assertIn("| b | Refused |", said)
 
     def test_a_change_that_cannot_be_judged_fails(self):
         for text, answer in [("DOES NOT COMPILE", "Bag.cs(3,1): error CS0103: no such name [x]\nexit 1"),
