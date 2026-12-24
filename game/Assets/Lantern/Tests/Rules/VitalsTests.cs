@@ -11,7 +11,7 @@ namespace Lantern.Tests.Rules
             var one = new Vitals(most);
             if (health < most)
                 Assert.IsTrue(one.Hurt(most - health, -100));
-            one.AddLight(light);
+            one.AddLight(light - one.Light);
             return one;
         }
 
@@ -23,10 +23,10 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OneBeginsWithFullHealthAndNoLight()
+        public void OneBeginsWithFullHealthAndLightForAHeal()
         {
             var one = new Vitals(120);
-            Assert.AreEqual((120, 120, 0, LifeState.Stands, false), (one.Health, one.Most, one.Light, one.State, one.IsHealing));
+            Assert.AreEqual((120, 120, 3, LifeState.Stands, false), (one.Health, one.Most, one.Light, one.State, one.IsHealing));
             Assert.Throws<ArgumentOutOfRangeException>(() => new Vitals(0));
         }
 
@@ -203,7 +203,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void LightStaysBetweenNoneAndNine()
         {
-            var one = new Vitals(100);
+            Vitals one = With(100);
             Assert.AreEqual(4, one.AddLight(4));
             Assert.AreEqual(5, one.AddLight(6), "what was taken of it");
             Assert.AreEqual(9, one.Light);

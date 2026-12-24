@@ -31,7 +31,10 @@ namespace Lantern.Rules
         private double safeUntil = double.NegativeInfinity;
         private double? healsAt;
 
-        /// <summary>most: full health, as CharacterFinds.Health says it.</summary>
+        /// <summary>
+        /// Coming into a World is like waking at a lamp: full health, and Light for one heal. most: full health, as
+        /// CharacterFinds.Health says it.
+        /// </summary>
         public Vitals(int most)
         {
             if (most <= 0)
@@ -41,7 +44,7 @@ namespace Lantern.Rules
 
         public int Health { get; private set; }
         public int Most { get; private set; }
-        public int Light { get; private set; }
+        public int Light { get; private set; } = HealCosts;
         public LifeState State { get; private set; } = LifeState.Stands;
         /// <summary>When they fell, got up or woke.</summary>
         public double Since { get; private set; } = double.NegativeInfinity;

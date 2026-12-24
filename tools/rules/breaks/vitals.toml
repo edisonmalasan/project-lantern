@@ -284,3 +284,9 @@ name = "nothing can have no full health"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
 old = 'if (most <= 0)'
 new = 'if (false)'
+
+[[break]]
+name = "one begins without Light"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = ' = HealCosts;'
+new = ' = 0;'
