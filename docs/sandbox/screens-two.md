@@ -67,6 +67,40 @@ It replaces the places in section 2 of the first sheet. Checked by a program: no
 
 Friends move down by 40, whether anything runs above them or not, so they never jump.
 
+### Arrows to friends, and pings at the edge (step 1)
+
+For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). An arrow is a disc of 72 with the friend's lamp in it, a point on its rim, and two lines of words: the name, and "84 Blocks". A ping looks the same but has a double ring, and its word stands where the name stands.
+
+```
+ left edge            right edge              top edge        bottom edge
+
+ .--.                              .--.         .^^.             Reed
+<|oo| Reed                 Reed    |oo|>        |oo|          84 Blocks
+ '--' 84 Blocks       84 Blocks    '--'         '--'             .--.
+                                                Reed             |oo|
+                                             84 Blocks           'vv'
+```
+
+| Question | Decided |
+|---|---|
+| **When** | It shows when no part of the friend is in the picture, and goes when any part is. *The screen, not the rule,* waits 0.3 seconds before it shows one, so nothing flickers at the edge |
+| **Where** | Draw a line from your Spirit to theirs. Where it leaves the picture is the place; then move the disc's middle inward until it is 60 from every edge. At the top and bottom it also stays 144 from the left and right edge, for its words. If you are not in the picture yourself, the line starts at the picture's middle |
+| **Where it points** | From you to your friend. Sliding aside never turns it |
+| **How far** | A straight line, middle to middle, to the nearest whole Block |
+| **Its box** | Left and right edge: 36 up and down, 36 outward, 288 inward. Top and bottom edge: 120 to each side, 36 outward, 112 inward. A longer name is cut with "..." |
+| **What it keeps free** | Every place of the table above that **shows at this moment**, with 12 between it and the box. Empty friends' rows count as free |
+| **Sliding** | Along the edge, the shorter way; both the same: right or down. If an edge is full, on round the nearest corner |
+| **Several one way** | Each keeps its own, in their order, spread about their true places. Middles are at least **96** apart at the left and right edge, and **252** at the top and bottom, where the words lie side by side. Exactly the same direction: the order of the friends' rows |
+| **Too full** | Friends are placed first, then pings, the newest first. A ping without room is left out, a friend never |
+| **Low, and a Ghost** | When it droops: [the Game Designer's rules](modes-and-together.md#arrows-and-pings-in-detail), two flames or fewer. A Ghost's shows an ember instead, and does not droop |
+| **During a boss** | The same size: letters never go below 27. Only a ping's ring *in* the picture is half as big, for whoever is in the boss's place |
+
+**There is room for all.** Three friends and four pings are seven marks. Beside everything step 1 can show at once, 15 fit; beside everything of step 4, bar, map and typed lines together, still 8. Reckoned, not seen.
+
+**The picture is 14 Blocks high, so one Block is 1080 / 14 = 77 pixels, both ways.** It is then 24.9 Blocks wide; the "25" elsewhere is rounded. On a squarer window the picture is less wide in Blocks, and our 1920 wide surface gets higher than 1080. So the rule is given the picture's size, in Blocks and in pixels, and each place counts from the edge it belongs to.
+
+**What a ping names,** also in the dark, is in [the Game Designer's rules](modes-and-together.md#arrows-and-pings-in-detail). With the right stick and nothing that way it says "Here" on the last Spot that is whole inside the picture, so you see your own ring. A ping that follows a Mob out of the picture goes to the edge like any other.
+
 ### The Event bar (step 3)
 
 **It is the boss bar's place and size**, because an Event never runs beside a boss. When the Event ends in one (Drip Night, Night of Lost Things), the clock face turns into the boss's bar.
@@ -680,6 +714,39 @@ These screens have no World behind them, so they use the whole width. Somebody w
 - **No two in one World have the same colour.** If a friend already has yours, you read *"Reed has green too. For this visit you are:"* with the free ones. Your own character does not change.
 - *For the Artist:* 24 lamp cages (Armour) times 8 lamps would be 192 drawings. I suggest a cage is a frame **around** the lamp, fitted by three sizes, so that the lamp's own outline stays. That also keeps the rule that your lamp says who you are.
 
+### Choosing a character and a World in step 1
+
+For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). The [first sheet](screens-and-controls.md#choosing-a-character-and-a-world) shows both lists as they will be. **What is not saved yet is left out of the row,** never shown as 0 or "--": health, Light, mode, bosses, lamps.
+
+```
++--------------------------------------------------------------------------------+
+|  WHERE TO?                                                                     |
+|--------------------------------------------------------------------------------|
+|  > Crooked Chimney                                                    Small    |
+|    9 hours, last played today                                                  |
+|    Salt Row                                                           Small    |
+|    less than an hour, last played 3 days ago                                   |
+|    Lamp End                                                           Small    |
+|    This World is already open in another game.                                 |
+|(?) This World is newer than your game.                                         |
+|    Update the game. Nothing was changed.                                       |
+|(?) This file is damaged, and no good copy is left.                             |
+|    We kept the file.                                                           |
+|    [ + New World ]                                                             |
++--------------------------------------------------------------------------------+
+```
+
+| Question | Decided |
+|---|---|
+| **Order** | What can be opened, last played first. Below it: open elsewhere, then newer, then damaged, each last played first. Where that is the same or not known: by name, then by the file's own number, so the order is always the same |
+| **Chosen already** | The first that can be opened. If there is none: "New World" or "New character" |
+| **What cannot be opened** | It can be reached with arrows or stick, but [Play] is grey. The reason stands in the row, not only after a press |
+| **No name to read** | **The reason stands where the name would be,** what to do is under it, and "?" stands in the picture's place. A "?" alone as a name would say nothing |
+| **While the list is open** | Rows never change places under your finger. Pressing [Play] looks again. If it cannot be opened now, the row says why and stays where it is |
+| **Hours** | Whole hours, rounded down. The rule gives the number, the screen the words: 0 "less than an hour", 1 "one hour", from 2 "{number} hours" |
+| **When** | By the calendar of this PC, not by 24 hours: today, yesterday, then "2 days ago" and so on. A date in the future counts as today |
+| **Size** | From the width: up to 2000 Blocks Small, up to 3500 Medium, wider Large. So the first Worlds of 400 and 800 are Small |
+
 ### How you play: four cards with a plain warning
 
 ```
@@ -1104,7 +1171,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 3. two places on the display (section 1) overlap;
 4. a sketch is wider or longer than its screen has room for at letters of 27.
 
-**Result on 2026-12-24:** 81 jobs, 565 buttons in 12 situations, 14 places, 26 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
+**Result on 2026-12-24:** 81 jobs, 565 buttons in 12 situations, 14 places, 28 sketches: **0 faults.** A longer combination always wins over its last key: LB and A rides and does not jump, Alt and Enter does not open the typing line.
 
 `python tools/screens_check_test.py` breaks each of these in a copy, 16 ways, and checks that it is found.
 
@@ -1181,6 +1248,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 - **Game Designer:** One Wick and Empty Hands together? Change 6, 7, 8. **"Spring" in the gear sheet:** the recipes know a *bed spring*, a *tight spring* and a *pale spring*, but no plain one. Without the right name "What is this for?" cannot answer.
 - **Level Designer:** both answered: use lays threads, and one of the five seed pairs cannot join.
 - **Artist and Art Director:** four more lamps, six flame shapes, eight eyes, tops and coats; cages that fit round every lamp; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
+- **Writer, for step 1 (#55):** three lines for hours, `played.less` "less than an hour", `played.one` "one hour", `played.many` "{number} hours", used by `who.line` and `where.line` in place of "{hours} hours"; a `who.line` without health and Light; `load.character_in_use` "This character is already open in another game."; `friend.arrow` in two lines, the name and "{number} Blocks", with a `.one`.
 - **Writer:** every sentence in quotes; the 27 names of paints; the names of the switches; *Lamp, Whole, Plain, Gone*; *Next, Strength, Looks*.
 - **Sound Designer:** six tunes of three notes, the dial's bell, an hour of the Event bar.
 - **QA:** the program and its test go into the usual checks. The table below says where each of your rows is answered.
