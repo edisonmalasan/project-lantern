@@ -132,6 +132,7 @@ python tools/rules.py WorldTests   # only those whose name contains this
 
 - What needs no engine lives in `Lantern/Rules` (assembly `Lantern.Rules`), its tests in `Lantern/Tests/Rules`. What belongs there and how a rule is written: `docs/adr/0002-rules-without-the-engine.md`. Write the test first and see it fail.
 - The numbers behind `BlockKind`, `WallKind`, `BlockShape`, `Sickness` and a Block's marks, and the bytes of a packed `Chunk`, are in saved Worlds. Never change one; add new kinds at the end.
+- Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
 ### Check without Unity
