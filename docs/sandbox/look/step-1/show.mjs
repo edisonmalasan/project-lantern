@@ -39,6 +39,9 @@ const EYES = { grey: [[0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722], [0.212
 /** Lays an icon on a round slot of the bag. */
 const iconOn = (picture, slot) => (part, x, y, size, grey) => { const r = size * 0.62; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (Math.hypot(i, j) <= r) for (let k = 0; k < 3; k++) page[(Math.round(y + j) * W + Math.round(x + i)) * 3 + k] = slot[k]; place(picture, part, { x, y, scale: size / 72 }, (i, c, a) => { if (grey) { const v = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; c = [v, v, v]; } for (let k = 0; k < 3; k++) page[i * 3 + k] += (c[k] - page[i * 3 + k]) * a; }, { B: 1, W, H }); };
 
+/** Puts a Mob together from its parts. */
+const mobs = () => { const poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')); return (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { turn: p.turn, sx: p.sx, brown: true, own: /lamp|danger|rivet|eye|ball/.test(p.name) }); }; };
+
 const sheets = {
   ground() {
     const rows = ['########sssshhhhhhhhffff', '###...............hhhhff', '##........   .......hhff', '#........     ......hhff', '.........     .......hff', '.........    .........hf', '..,,,,,................f', '..,,,,,................f', '..,,,,,...ddd..........f', 'ssssssssdddddd###......f', 'sssss####dbbd####......f', 'ss######bbbb#####......f', '######bb#####hhhiihhhhhf'];
@@ -111,17 +114,16 @@ const sheets = {
   },
   /** Group (d): every pose, lit and with no lamp near, and the three attacks side by side in the dark, as four kinds of eyes see them. */
   mobs() {
-    const words = [], poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')), own = /lamp|danger|rivet|eye|ball/, mob = (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { ...p, x: undefined, y: undefined, brown: true, own: own.test(p.name) }); }, pipe = (s, x, y) => s.piece('stands', 'pipe-mouth', x, y, { brown: true });
-    const down = (s, pose, x, y) => { pipe(s, x, y); mob(s, 'downpipe', pose, x, y); };
+    const words = [], mob = mobs(), down = (s, pose, x, y) => { s.piece('stands', 'pipe-mouth', x, y, { brown: true }); mob(s, 'downpipe', pose, x, y); };
     for (const bright of [true, false]) {
       const top = bright ? 0 : 440, tell = (t, x, y) => bright && words.push([x * B, y * B, t, 13, '#efe8d8']), wick = (s, x, y, f = 1) => { if (bright) s.soft(x, y - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', x, y, f); }, reed = (s, x, y, f = -1) => { s.soft(x, y - 1, 1, light(token.reed), 0.06); s.figure('reed', x, y, f); };
       const a = new Scene(['........................', '........................', '........................', '########################'], { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] }), F = 3;
       wick(a, 0.7, F); [['usual', 2.3], ['warning', 4.9], ['attack', 7.4], ['rest', 10.2], ['stunned', 12.6]].forEach(([p, x]) => mob(a, 'trundler', p, x, F)); reed(a, 14.6, F); [['usual', 16.1], ['warning', 18], ['attack', 20.3], ['rest', 22.6]].forEach(([p, x]) => mob(a, 'wick-snipper', p, x, F));
       const b = new Scene(['#.....#.....#.....#......', '#.....#.....#.....#......', '#.....#.....#.....#......', '#########################'].map(r => r.slice(0, 24)), { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] });
-      ['usual', 'warning', 'attack', 'rest'].forEach((p, k) => down(b, p, 1 + 6 * k, 1.2)); wick(b, 3, F, -1); reed(b, 10.7, F); [1, 2, 3].forEach(k => b.piece('mobs', 'water-splash-' + k, 19.6 + 1.2 * k, F - 0.6, { brown: true })); b.piece('mobs', 'water-ball-2', 16.7, 1.4, { own: true });
+      ['usual', 'warning', 'attack', 'rest'].forEach((p, k) => down(b, p, 1 + 6 * k, 1.2)); wick(b, 3, F, -1); reed(b, 10.7, F); [1, 2, 3].forEach(k => b.piece('mobs', 'water-splash-' + k, 19.8 + 1.15 * k, F, { brown: true })); b.piece('mobs', 'water-ball-2', 16.7, 1.4, { own: true });
       // 40 pixels of air above each row are left out.
       const cut = (s, y) => { for (let j = 0; j < 220; j++) for (let i = 0; i < W; i++) for (let k = 0; k < 3; k++) page[((y + j) * W + i) * 3 + k] = s.rgb[((j + 60) * s.wide + i) * 3 + k]; }; cut(a, top); cut(b, top + 220);
-      if (bright) for (const [t, x, y] of [['Trundler: usual', 1.6, 0.25], ['warning', 4.5, 0.25], ['attack', 7, 0.25], ['rest', 9.8, 0.25], ['stunned', 12.2, 0.25], ['Wick Snipper: usual', 15.3, 0.25], ['warning', 17.8, 0.25], ['attack', 20, 0.25], ['rest', 22.4, 0.25], ['Downpipe: usual', 1.2, 4], ['warning', 7.2, 4], ['attack', 13.2, 4], ['rest', 19.2, 4], ['its water breaks', 21.4, 3.7]]) tell(t, x, y);
+      if (bright) for (const [t, x, y] of [['Trundler: usual', 1.6, 0.25], ['warning', 4.5, 0.25], ['attack', 7, 0.25], ['rest', 9.8, 0.25], ['stunned', 12.2, 0.25], ['Wick Snipper: usual', 15.3, 0.25], ['warning', 17.8, 0.25], ['attack', 20, 0.25], ['rest', 22.4, 0.25], ['Downpipe: usual', 1.2, 4], ['warning', 7.2, 4], ['attack', 13.2, 4], ['rest', 19.2, 4], ['its water breaks', 21.4, 4.4]]) tell(t, x, y);
     }
     const s = new Scene(['.........', '.........', '.........', '#########'], { inside: 3 }); mob(s, 'trundler', 'attack', 1.1, 3); mob(s, 'wick-snipper', 'attack', 3.8, 3); mob(s, 'downpipe', 'attack', 4.6, 1.9);
     [['The three attacks, no lamp near', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { for (let y = 0; y < 200; y++) for (let x = 0; x < 636; x++) { const o = ((y + 70) * s.wide + x) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((880 + y) * W + n * 642 + x) * 3 + k] = q[k]; } words.push([n * 642 + 12, 890, name, 13, '#efe8d8']); });
@@ -129,15 +131,13 @@ const sheets = {
   },
   /** What was returned and is shown again, lit and with no lamp near, at true size and twice as large. */
   again() {
-    const list = JSON.parse(readFileSync(join(here, 'icons.json'), 'utf8')), lay = iconOn(readPng(join(here, 'icons.png')), light('#141d2a')), ink = light('#0b111b'), words = []; for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) page[i * 3 + k] = ink[k];
-    ['springbow', 'rope-shot', 'bell-bronze', 'brass-bar', 'grumpy-box', 'doorknocker', 'stray-hand', 'platform', 'table'].forEach((n, k) => { const p = list.parts.find(q => q.name === n), x = 120 + k * 208; lay(p, x, 120, 144); lay(p, x - 32, 260, 36); lay(p, x + 32, 260, 36, true); words.push([x - n.length * 3.4, 314, n, 13, '#efe8d8']); });
-    for (const bright of [true, false]) {
-      const s = new Scene(['............', '............', '############', '############', '############', '############', '############'], { inside: 3, lamps: bright ? [lamp(3, 0, 9, LAMP_LIGHT, 0.8), lamp(9, 0, 9, LAMP_LIGHT, 0.8)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
-      s.soft(3.4, 1.1, 1.3, light(token.wick), 0.08); s.figure('wick', 3.4, 2, 1); put('buried-lamp', 5, 3); put('buried-lamp-light', 5, 3, { own: true }); put('buried-lamp', 7, 3); const x0 = bright ? 0 : 960;
-      for (let y = 0; y < 330; y++) for (let x = 0; x < 960; x++) for (let k = 0; k < 3; k++) page[((345 + y) * W + x0 + x) * 3 + k] = s.rgb[(y * s.wide + x) * 3 + k];
-      for (let y = 0; y < 390; y++) for (let x = 0; x < 960; x++) for (let k = 0; k < 3; k++) page[((690 + y) * W + x0 + x) * 3 + k] = s.rgb[((120 + Math.floor(y / 3)) * s.wide + 370 + Math.floor(x / 3)) * 3 + k];
-    }
-    finish('again', [...words, [14, 364, 'Buried lamp with and without its light, lit, at true size, and below three times as large', 14, '#efe8d8'], [974, 364, 'No lamp near', 14, '#efe8d8']]);
+    const words = [], mob = mobs(), scenes = [true, false].map(bright => {
+      const s = new Scene(['.............#...#......', '.............#...#......', '.............#...#......', '########################'], { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] }), down = (pose, x) => { s.piece('stands', 'pipe-mouth', x, 1.2, { brown: true }); mob(s, 'downpipe', pose, x, 1.2); };
+      mob(s, 'trundler', 'warning', 1.1, 3); mob(s, 'trundler', 'attack', 3.8, 3); s.soft(6.1, 2.1, 1.3, light(token.wick), 0.08); s.figure('wick', 6.1, 3, 1); ['warning', 'attack', 'rest'].forEach((p, k) => mob(s, 'wick-snipper', p, 7.8 + 2.1 * k, 3)); down('warning', 14); down('rest', 18); [1, 2, 3].forEach(k => s.piece('mobs', 'water-splash-' + k, 19.4 + 1.3 * k, 3, { brown: true })); onto(s, 0, bright ? 0 : 320); return s;
+    });
+    // The two dangers: with no lamp near, in grey and for tritan, twice as large.
+    [['The dangers with no lamp near, twice as large', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { [[250, 0], [700, 220]].forEach(([from, y0]) => { for (let y = 0; y < 220; y++) for (let x = 0; x < 636; x++) { const o = (((y >> 1) + (y0 ? 90 : 135)) * W + from + (x >> 1)) * 3, c = [0, 1, 2].map(k => scenes[1].rgb[o + k]), v = m ? m.map(q => Math.max(0, q[0] * c[0] + q[1] * c[1] + q[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((640 + y0 + y) * W + n * 642 + x) * 3 + k] = v[k]; } }); words.push([n * 642 + 12, 1064, name, 14, '#efe8d8']); });
+    finish('again', [...words, [14, 304, 'Lit, at true size', 14, '#efe8d8'], [14, 624, 'No lamp near', 14, '#efe8d8']]);
   },
   /** What a player must find quickly, for eyes that see colours differently: as it is, without colour, and for three kinds of colour blindness. */
   sight() {
