@@ -17,6 +17,7 @@ namespace Lantern.Rules
         private readonly Action<byte[]> send;
         private bool hasAsked;
         private ushort stay;
+        private int lastNumber;
         private BlockGuess guess;
         // What was placed here and not answered yet, by the number of the request. It still lies in the bag.
         private readonly Dictionary<int, Thing> moving = new Dictionary<int, Thing>();
@@ -55,6 +56,8 @@ namespace Lantern.Rules
             }));
         }
 
+        // ---- What the player does
+
         /// <summary>Digs with the pick that is worn. None if it may: then it is dug here at once, and the Host is asked.</summary>
         public Refusal Dig(Spot spot, Body player)
         {
@@ -62,15 +65,11 @@ namespace Lantern.Rules
                 return Refusal.Protected;
             Refusal refusal = guess.Dig(spot, character.Bag.PowerOf(Tool.Pick), player, out BlockRequest request);
             if (refusal == Refusal.None)
-                send(Messages.Write(MessageKind.Dig, writer =>
+                Send(MessageKind.Dig, request.Number, player, writer =>
                 {
-                    writer.Write(stay);
-                    writer.Write(request.Number);
                     Messages.Write(writer, request.Spot);
-                    writer.Write(request.FromX);
-                    writer.Write(request.FromY);
                     Messages.Write(writer, request.Seen);
-                }));
+                });
             return refusal;
         }
 
@@ -82,46 +81,231 @@ namespace Lantern.Rules
         {
             if (!IsIn)
                 return Refusal.Protected;
-            Bag bag = character.Bag;
-            Thing thing = Bag.CanHold(bagPlace) ? bag[bagPlace].Thing : null;
-            Refusal refusal = WorldHost.MayUse(bag, bagPlace, thing, shape);
+            Thing thing = Seen(bagPlace);
+            Refusal refusal = WorldHost.MayUse(character.Bag, bagPlace, thing, shape);
             if (refusal != Refusal.None)
                 return refusal;
-            int have = Enumerable.Range(0, Bag.Places).Where(place => bag[place].Thing == thing).Sum(place => bag[place].Count);
-            if (moving.Values.Count(other => other == thing) >= have)
+            if (!IsLeft(thing))
                 return Refusal.NotInTheBag;
 
             refusal = guess.Place(spot, Item.Of(thing.Kind).Block, shape, player, others, out BlockRequest request);
             if (refusal != Refusal.None)
                 return refusal;
             moving.Add(request.Number, thing);
-            send(Messages.Write(MessageKind.Place, writer =>
+            Send(MessageKind.Place, request.Number, player, writer =>
             {
-                writer.Write(stay);
-                writer.Write(request.Number);
-                Messages.Write(writer, request.Spot);
-                writer.Write(request.FromX);
-                writer.Write(request.FromY);
-                writer.Write((byte)request.Shape);
+                Messages.Write(writer, spot);
+                writer.Write((byte)shape);
                 writer.Write((byte)bagPlace);
                 PackedBag.Write(writer, thing);
-            }));
+            });
             return Refusal.None;
         }
 
-        // Not written yet: the tests come first.
-        public Refusal PutObject(int bagPlace, Spot spot, Body player, IEnumerable<Body> others) => Refusal.PickTooWeak;
-        public Refusal TakeObject(Spot spot, Body player) => Refusal.PickTooWeak;
-        public Refusal UseDoor(Spot spot, bool open, Body player) => Refusal.PickTooWeak;
-        public Refusal MoveInChest(Spot spot, Place from, Place to, bool half, Body player) => Refusal.PickTooWeak;
-        public Refusal SendToOtherSide(Spot spot, Place from, Body player) => Refusal.PickTooWeak;
-        public Refusal UseWholeChest(Spot spot, ChestWish wish, Body player) => Refusal.PickTooWeak;
-        public Refusal MoveInBag(int from, int to, bool half, Body player) => Refusal.PickTooWeak;
-        public Refusal Mark(int bagPlace, bool favourite, Body player) => Refusal.PickTooWeak;
-        public Refusal Wear(int bagPlace, Body player) => Refusal.PickTooWeak;
-        public Refusal SortBag(Body player) => Refusal.PickTooWeak;
-        public Refusal Make(int recipe, Body player) => Refusal.PickTooWeak;
-        public Refusal Upgrade(int recipe, int bagPlace, Body player) => Refusal.PickTooWeak;
+        // Everything from here on touches a bag, a chest or something everybody uses. It changes when the Host has said
+        // so, and not before. None means that the Host was asked.
+
+        /// <summary>Puts an object down out of this place of the bag. spot is its lowest left one.</summary>
+        public Refusal PutObject(int bagPlace, Spot spot, Body player, IEnumerable<Body> others)
+        {
+            if (!IsIn || Ground.IsUnknown(spot))
+                return Refusal.Protected;
+            Thing thing = Seen(bagPlace);
+            if (thing == null || !IsLeft(thing))
+                return Refusal.NotInTheBag;
+            ObjectType type = ObjectType.Of(thing.Kind);
+            Refusal refusal = type == null ? Refusal.CannotBePlaced : Objects.MayPlace(type.Kind, spot, player, others);
+            if (refusal != Refusal.None)
+                return refusal;
+            int number = Ask(MessageKind.PutObject, player, writer =>
+            {
+                Messages.Write(writer, spot);
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            });
+            moving.Add(number, thing);
+            return Refusal.None;
+        }
+
+        /// <summary>Takes the object at this Spot away. It falls down as a thing.</summary>
+        public Refusal TakeObject(Spot spot, Body player)
+        {
+            WorldObject it = IsIn ? Objects[spot] : null;
+            if (it == null)
+                return Refusal.NothingThere;
+            Ask(MessageKind.TakeObject, player, writer =>
+            {
+                Messages.Write(writer, spot);
+                writer.Write((byte)it.Kind);
+            });
+            return Refusal.None;
+        }
+
+        public Refusal UseDoor(Spot spot, bool open, Body player)
+        {
+            if (!IsIn || Objects[spot]?.Kind != ObjectKind.Door)
+                return Refusal.NothingThere;
+            Ask(MessageKind.UseDoor, player, writer =>
+            {
+                Messages.Write(writer, spot);
+                writer.Write(open);
+            });
+            return Refusal.None;
+        }
+
+        /// <summary>Between the bag and the chest at this Spot, or within the chest: as Chest.Move and MoveHalf.</summary>
+        public Refusal MoveInChest(Spot spot, Place from, Place to, bool half, Body player)
+        {
+            if (!HasChest(spot))
+                return Refusal.NothingThere;
+            if (!from.CanHold || !to.CanHold || Seen(spot, from) == null)
+                return Refusal.Changed;
+            Ask(MessageKind.MoveInChest, player, writer =>
+            {
+                Messages.Write(writer, spot);
+                Messages.Write(writer, from);
+                Messages.Write(writer, to);
+                Messages.WriteSeen(writer, Seen(spot, from));
+                Messages.WriteSeen(writer, Seen(spot, to));
+                writer.Write(half);
+            });
+            return Refusal.None;
+        }
+
+        /// <summary>From the bag into the chest or back, wherever there is room: as Chest.Send.</summary>
+        public Refusal SendToOtherSide(Spot spot, Place from, Body player)
+        {
+            if (!HasChest(spot))
+                return Refusal.NothingThere;
+            if (!from.CanHold || Seen(spot, from) == null)
+                return Refusal.Changed;
+            Ask(MessageKind.SendToOtherSide, player, writer =>
+            {
+                Messages.Write(writer, spot);
+                Messages.Write(writer, from);
+                PackedBag.Write(writer, Seen(spot, from));
+            });
+            return Refusal.None;
+        }
+
+        public Refusal UseWholeChest(Spot spot, ChestWish wish, Body player)
+        {
+            if (!HasChest(spot))
+                return Refusal.NothingThere;
+            Ask(MessageKind.WholeChest, player, writer =>
+            {
+                Messages.Write(writer, spot);
+                writer.Write((byte)wish);
+            });
+            return Refusal.None;
+        }
+
+        /// <summary>As Bag.Move and MoveHalf.</summary>
+        public Refusal MoveInBag(int from, int to, bool half, Body player)
+        {
+            Thing thing = Seen(from);
+            if (!IsIn || thing == null || !Bag.CanHold(to))
+                return Refusal.Changed;
+            Ask(MessageKind.MoveInBag, player, writer =>
+            {
+                writer.Write((byte)from);
+                writer.Write((byte)to);
+                PackedBag.Write(writer, thing);
+                writer.Write(half);
+            });
+            return Refusal.None;
+        }
+
+        /// <summary>Makes what lies there a favourite, or no longer.</summary>
+        public Refusal Mark(int bagPlace, bool favourite, Body player)
+        {
+            Thing thing = Seen(bagPlace);
+            if (!IsIn || thing == null)
+                return Refusal.Changed;
+            Ask(MessageKind.Mark, player, writer =>
+            {
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+                writer.Write(favourite);
+            });
+            return Refusal.None;
+        }
+
+        /// <summary>Puts on the tool that lies there.</summary>
+        public Refusal Wear(int bagPlace, Body player)
+        {
+            Thing thing = Seen(bagPlace);
+            if (!IsIn || thing == null)
+                return Refusal.Changed;
+            Ask(MessageKind.Wear, player, writer =>
+            {
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            });
+            return Refusal.None;
+        }
+
+        public Refusal SortBag(Body player)
+        {
+            if (!IsIn)
+                return Refusal.Changed;
+            Ask(MessageKind.SortBag, player, writer => { });
+            return Refusal.None;
+        }
+
+        /// <summary>Makes something. What is missing for it says Crafting.Check, before this is pressed.</summary>
+        public Refusal Make(int recipe, Body player)
+        {
+            if (!IsIn || recipe < 0 || recipe >= Recipe.All.Count)
+                return Refusal.Changed;
+            Ask(MessageKind.Make, player, writer => writer.Write((ushort)recipe));
+            return Refusal.None;
+        }
+
+        /// <summary>Makes the weapon in this place of the bag stronger.</summary>
+        public Refusal Upgrade(int recipe, int bagPlace, Body player)
+        {
+            Thing thing = Seen(bagPlace);
+            if (!IsIn || recipe < 0 || recipe >= Recipe.All.Count || thing == null)
+                return Refusal.Changed;
+            Ask(MessageKind.Upgrade, player, writer =>
+            {
+                writer.Write((ushort)recipe);
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            });
+            return Refusal.None;
+        }
+
+        // What this PC shows in a place of the bag, or null.
+        private Thing Seen(int bagPlace) => Bag.CanHold(bagPlace) ? character.Bag[bagPlace].Thing : null;
+
+        private Thing Seen(Spot chest, Place place) => place.IsInChest ? Objects[chest].Chest[place.Number].Thing : Seen(place.Number);
+
+        private bool HasChest(Spot spot) => IsIn && Objects[spot]?.Chest != null;
+
+        // Whether there is one more of it than what is on its way into the World already.
+        private bool IsLeft(Thing thing)
+        {
+            Bag bag = character.Bag;
+            int have = Enumerable.Range(0, Bag.Places).Where(place => bag[place].Thing == thing).Sum(place => bag[place].Count);
+            return moving.Values.Count(other => other == thing) < have;
+        }
+
+        // One rising number for all that is asked.
+        private int NextNumber() => ++lastNumber;
+
+        private int Ask(MessageKind kind, Body player, Action<BinaryWriter> holds)
+        {
+            int number = NextNumber();
+            Send(kind, number, player, holds);
+            return number;
+        }
+
+        private void Send(MessageKind kind, int number, Body player, Action<BinaryWriter> holds) =>
+            send(Messages.WriteRequest(kind, stay, number, player.X, player.Y, holds));
+
+        // ---- What the Host says
 
         /// <summary>What the Host sent.</summary>
         public void Hear(byte[] message)
@@ -163,6 +347,10 @@ namespace Lantern.Rules
             }
             else if (kind == MessageKind.Bag)
                 character.Bag.Unpack(Messages.ReadRest(reader));
+            else if (kind == MessageKind.Objects)
+                TakeObjects(reader);
+            else if (kind == MessageKind.Done)
+                moving.Remove(Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NotInTheBag))).Item1);
         }
 
         private void ComeIn(BinaryReader reader)
@@ -183,7 +371,7 @@ namespace Lantern.Rules
             World = there;
             Objects = new WorldObjects(there);
             Ground = new ArrivedChunks(there, Objects);
-            guess = new BlockGuess(there, spot => Ground.IsUnknown(spot) || Objects.IsProtected(spot));
+            guess = new BlockGuess(there, spot => Ground.IsUnknown(spot) || Objects.IsProtected(spot), NextNumber);
         }
 
         // What another version of the game may say behind this is not looked at. A reason that this one does not know
@@ -207,9 +395,25 @@ namespace Lantern.Rules
             }
             catch (InvalidDataException)
             {
-                send(Messages.Write(MessageKind.ChunkAgain, writer => Messages.Write(writer, chunk)));
+                AskAgainFor(chunk);
             }
         }
+
+        private void TakeObjects(BinaryReader reader)
+        {
+            (Chunk chunk, byte[] packed) = Messages.ReadAll(reader, r => (Messages.ReadChunk(r), Messages.ReadRest(r)));
+            try
+            {
+                Ground.ReceiveObjects(chunk, packed);
+            }
+            catch (InvalidDataException)
+            {
+                AskAgainFor(chunk);
+            }
+        }
+
+        private void AskAgainFor(Chunk chunk) =>
+            send(Messages.Write(MessageKind.ChunkAgain, writer => Messages.Write(writer, chunk)));
 
         private static BlockAnswer ReadAnswer(BinaryReader reader)
         {

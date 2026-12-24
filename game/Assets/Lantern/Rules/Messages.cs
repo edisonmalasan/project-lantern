@@ -10,11 +10,23 @@ namespace Lantern.Rules
     /// </summary>
     internal enum MessageKind : byte
     {
-        // From a Guest.
+        // From a Guest. All from Dig on are requests, and begin as Messages.WriteRequest says.
         Hello = 1,
         ChunkAgain = 2,
         Dig = 3,
         Place = 4,
+        PutObject = 5,
+        TakeObject = 6,
+        UseDoor = 7,
+        MoveInChest = 8,
+        SendToOtherSide = 9,
+        WholeChest = 10,
+        MoveInBag = 11,
+        Mark = 12,
+        Wear = 13,
+        SortBag = 14,
+        Make = 15,
+        Upgrade = 16,
 
         // From the Host.
         Welcome = 64,
@@ -22,7 +34,9 @@ namespace Lantern.Rules
         Chunk = 66,
         Changed = 67,
         BlockAnswer = 68,
-        Bag = 69
+        Bag = 69,
+        Objects = 70,
+        Done = 71
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -100,6 +114,43 @@ namespace Lantern.Rules
             byte[] id = reader.ReadBytes(16);
             return id.Length == 16 ? new Guid(id) : throw new EndOfStreamException();
         }
+
+        /// <summary>What every request begins with: the stay, its number, and where the player was on their own PC.</summary>
+        public static byte[] WriteRequest(MessageKind kind, ushort stay, int number, float fromX, float fromY, Action<BinaryWriter> holds) =>
+            Write(kind, writer =>
+            {
+                writer.Write(stay);
+                writer.Write(number);
+                writer.Write(fromX);
+                writer.Write(fromY);
+                holds(writer);
+            });
+
+        /// <summary>One of the first so many. Everything else is another game's.</summary>
+        public static byte ReadUpTo(BinaryReader reader, int last)
+        {
+            byte read = reader.ReadByte();
+            return read <= last ? read : throw new InvalidDataException($"{read} is more than {last}.");
+        }
+
+        public static void Write(BinaryWriter writer, Place place)
+        {
+            writer.Write(place.IsInChest);
+            writer.Write((byte)place.Number);
+        }
+
+        public static Place ReadPlace(BinaryReader reader) =>
+            PackedRecord.ReadYesOrNo(reader) ? Place.InChest(reader.ReadByte()) : Place.InBag(reader.ReadByte());
+
+        /// <summary>A Thing, or null for an empty place.</summary>
+        public static void WriteSeen(BinaryWriter writer, Thing seen)
+        {
+            writer.Write(seen != null);
+            if (seen != null)
+                PackedBag.Write(writer, seen);
+        }
+
+        public static Thing ReadSeen(BinaryReader reader) => PackedRecord.ReadYesOrNo(reader) ? ReadThing(reader) : null;
 
         public static Thing ReadThing(BinaryReader reader)
         {

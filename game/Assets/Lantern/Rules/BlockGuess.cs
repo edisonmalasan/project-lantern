@@ -14,10 +14,16 @@ namespace Lantern.Rules
         private readonly Predicate<Spot> isProtected;
         // Asked and not answered yet, oldest first.
         private readonly List<BlockRequest> waiting = new List<BlockRequest>();
+        private readonly Func<int> nextNumber;
         private int lastNumber;
 
-        public BlockGuess(World world, Predicate<Spot> isProtected = null)
+        /// <summary>
+        /// nextNumber gives the number for each request, a higher one each time, if this player asks for other things
+        /// too. Without it they are counted here.
+        /// </summary>
+        public BlockGuess(World world, Predicate<Spot> isProtected = null, Func<int> nextNumber = null)
         {
+            this.nextNumber = nextNumber ?? (() => ++lastNumber);
             this.world = world;
             this.isProtected = isProtected;
         }
@@ -30,7 +36,7 @@ namespace Lantern.Rules
             if (refusal != Refusal.None)
                 return refusal;
 
-            request = BlockRequest.Dig(++lastNumber, spot, player.X, player.Y, pick, world[spot]);
+            request = BlockRequest.Dig(nextNumber(), spot, player.X, player.Y, pick, world[spot]);
             waiting.Add(request);
             world[spot] = world[spot].Dug();
             return Refusal.None;
@@ -44,7 +50,7 @@ namespace Lantern.Rules
             if (refusal != Refusal.None)
                 return refusal;
 
-            request = BlockRequest.Place(++lastNumber, spot, player.X, player.Y, kind, shape);
+            request = BlockRequest.Place(nextNumber(), spot, player.X, player.Y, kind, shape);
             waiting.Add(request);
             world[spot] = world[spot].Placed(kind, shape);
             return Refusal.None;
