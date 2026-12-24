@@ -189,20 +189,21 @@ namespace Lantern.Rules
             internal void Fill(Spot from, HashSet<Spot> air)
             {
                 var next = new Stack<Spot>();
-                void Look(Spot spot)
-                {
-                    if (IsAir(spot) && Hears(spot) && air.Add(spot))
-                        next.Push(spot);
-                }
-                Look(from);
+                Look(from, air, next);
                 while (next.Count > 0)
                 {
                     Spot spot = next.Pop();
-                    Look(new Spot(spot.X - 1, spot.Y));
-                    Look(new Spot(spot.X + 1, spot.Y));
-                    Look(new Spot(spot.X, spot.Y - 1));
-                    Look(new Spot(spot.X, spot.Y + 1));
+                    Look(new Spot(spot.X - 1, spot.Y), air, next);
+                    Look(new Spot(spot.X + 1, spot.Y), air, next);
+                    Look(new Spot(spot.X, spot.Y - 1), air, next);
+                    Look(new Spot(spot.X, spot.Y + 1), air, next);
                 }
+            }
+
+            private void Look(Spot spot, HashSet<Spot> air, Stack<Spot> next)
+            {
+                if (IsAir(spot) && Hears(spot) && air.Add(spot))
+                    next.Push(spot);
             }
         }
 
