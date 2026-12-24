@@ -80,17 +80,18 @@ function piece(kind, name) {
     else lay(paper.line(all(what === 'level' ? [[-0.1, 0], ...fine, [0.6, 0]] : fine), k.line), EDGE);
   }
   if (kind === 'hard' && what === 'outer') lay(paper.line(all(fine.slice(0, 6)), 0.02), EDGE, 0.35);
-  if (kind === 'silt') {
+  if (kind === 'silt') { // Only what one stands on has the pale line. Round a corner it ends at once.
+    const level = what === 'outer' ? fine.slice(fine.findIndex(p => p[1] < 0.17)) : fine;
     if (high && what !== 'side' && what !== 'inner') for (let i = 0, at = 0.02 + 0.06 * h(1); at < 0.98 && i < 9; i++) { const long = (whole ? 0.06 : 0.14) + 0.16 * h(170 + i), part = level.slice(Math.floor(at * level.length), Math.ceil(Math.min(0.99, at + long) * level.length)); if (part.length > 1) lay(paper.line(all(part.map(p => inwards(p, 0.022))), t => 0.042 * Math.sin(Math.PI * clamp(t, 0.06, 0.94)) ** 0.4), UMBER_PALE, 0.9); at += long + 0.05 + 0.1 * h(180 + i); }
     else if (what !== 'inner') for (let i = 0; i < (whole ? 9 : 4); i++) { if (h(190 + i) < (what === 'side' ? 0.6 : 0.25)) continue; const p = inwards(hold(fine, 0.1 + 0.8 * h(200 + i)), -0.015 - 0.055 * h(210 + i)), r = 0.012 + 0.024 * h(220 + i) ** 2; paper.lay(paper.dot(...to(p), r + 0.008), INK, 0.6).lay(paper.dot(...to(p), r), blend(UMBER_DARK, UMBER_PALE, 0.2 + 0.7 * h(230 + i))); }
   }
   if (kind === 'rubble' && what !== 'inner') {
-    // Round stones side by side, each of its own size. They reach the true top, so that nobody floats.
-    const total = whole ? Math.SQRT2 : what === 'outer' ? 0.95 : 0.5, many = whole ? 7 : what === 'outer' ? 5 : 2 + Math.round(h(240)), wide = Array.from({ length: many }, (_, i) => 0.5 + h(250 + i)), sum = wide.reduce((a, b) => a + b); let at = 0;
-    const stones = wide.map((w, i) => { const r = Math.min(0.15, w / sum * total / 2 * 1.04), t = (at + w / 2) / sum; at += w; const [x, y] = to(inwards(hold(fine, t), r * 0.72 - 0.03 + (what === 'level' ? -0.0 : 0.02) * h(260 + i))); return { x, y, r, n: Math.floor(h(270 + i) * 8) }; });
+    // One or two large stones that belong to the body, and small ones between them. All reach the true top, so that nobody floats.
+    const total = whole ? Math.SQRT2 : what === 'outer' ? 0.95 : 0.5, many = whole ? 8 : what === 'outer' ? 6 : 3 + Math.round(h(240) - 0.2), large = Math.floor(h(241) * 3), wide = Array.from({ length: many }, (_, i) => (i + large) % 3 === 0 ? 2.1 + 0.9 * h(250 + i) : 0.45 + 0.6 * h(250 + i) ** 1.5), sum = wide.reduce((a, b) => a + b); let at = 0;
+    const stones = wide.map((w, i) => { const r = Math.min(0.185, w / sum * total / 2 * 1.06), t = (at + w / 2) / sum; at += w; const [x, y] = to(inwards(hold(fine, t), r * 0.88 - 0.035 + (what === 'level' ? 0.01 : 0.03) * h(260 + i))); return { x, y, r, n: Math.floor(h(270 + i) * 8) }; });
     for (const s of stones.sort((a, b) => a.r - b.r)) { pebble(paper, s); if (high && what !== 'side' && s.r > 0.05) paper.lay(paper.line(Array.from({ length: 7 }, (_, i) => { const a = -Math.PI * (0.22 + 0.56 * i / 6); return [s.x + Math.cos(a) * s.r * 0.8, s.y + Math.sin(a) * s.r * 0.78]; }), t => 0.036 * Math.sin(Math.PI * clamp(t, 0.08, 0.92))), UMBER_PALE, 0.85); mask.lay(mask.dot(s.x, s.y, s.r * 0.8), WHITE); }
   }
-  if (kind === 'wall' && what !== 'inner') { lay(paper.line(all(fine.map(p => inwards(p, 0.03))), t => 0.06 + 0.03 * Math.sin(t * 7 + n)), ROCK_LIT, 0.55); lay(paper.line(all(fine.map(p => inwards(p, 0.09))), 0.03), INK, 0.22); }
+  if (kind === 'wall' && what !== 'inner') { lay(paper.line(all(fine.map(p => inwards(p, 0.035))), t => 0.07 + 0.03 * Math.sin(t * 7 + n)), ROCK_LIT, 0.32); lay(paper.line(all(fine.map(p => inwards(p, 0.09))), 0.03), INK, 0.22); }
   // To pixels. Red and green: how much is ground. Blue: the same without the dark rim.
   const data = Buffer.alloc(size * size * 4); for (let i = 0; i < size * size; i++) { data[i * 4] = data[i * 4 + 1] = Math.round(255 * mask.a[i]); data[i * 4 + 2] = Math.round(255 * Math.min(mask.a[i], k.crack ? firm.a[i] : 1)); data[i * 4 + 3] = 255; }
   // 0,0 is the middle of its Block, the same for all pieces.

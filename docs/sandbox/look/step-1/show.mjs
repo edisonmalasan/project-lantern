@@ -1,7 +1,8 @@
 // The contact sheets of step 1.
-//   node docs/sandbox/look/step-1/show.mjs kinds     the new grounds beside stone and brass, lit and unlit
+//   node docs/sandbox/look/step-1/show.mjs ground    all of group (a), put together
+//   node docs/sandbox/look/step-1/show.mjs edges     tops, slopes, steps and holes of each kind
 import { join } from 'node:path';
-import { rmSync, statSync } from 'node:fs';
+import { readFileSync, rmSync, statSync } from 'node:fs';
 import { readPng, toLinear } from '../../../design-system/tools/sheet.mjs';
 import { say, token } from '../cave.mjs';
 import { light } from '../brush.mjs';
@@ -26,6 +27,23 @@ export function measure(data) {
 }
 
 const sheets = {
+  ground() {
+    const rows = ['########sssshhhhhhhhffff', '###...............hhhhff', '##........   .......hhff', '#........     ......hhff', '.........     .......hff', '.........    .........hf', '..,,,,,................f', '..,,,,,................f', '..,,,,,...ddd..........f', 'ssssssssdddddd###......f', 'sssss####dbbd####......f', 'ss######bbbb#####......f', '######bb#####hhhiihhhhhf'];
+    const s = new Scene(rows, { inside: 4.5, lamps: [lamp(4.5, 7.4, 8.5), lamp(11.4, 6.9, 7.5, REED_LIGHT, 0.95)] }), put = (n, x, y, more) => s.piece('ground', n, x, y, more), mark = (n, x, y, more) => s.piece('marks', n, x, y, more);
+    // Large stones: only where all their Blocks are rubble.
+    for (const q of JSON.parse(readFileSync(join(here, 'stones.json'), 'utf8'))) for (const i of [0, 16]) { const x = q.x + i, y = q.y; if (Array.from({ length: 12 }, (_, k) => k * Math.PI / 6).every(a => s.at(Math.floor(x + Math.cos(a) * (q.r - 0.06)), Math.floor(y + Math.sin(a) * (q.r - (Math.sin(a) < 0 ? 0.01 : 0.06)))) === 'd')) put('stone-large-' + q.picture, x, y); }
+    // A house: roof of stone, one wall of timber with a window, one of brick over the open door.
+    const build = (k, x, y, n, top) => { put(`built-${k}-${n}`, x, y + 1, { brown: k === 'timber' }); if (top) put('cap-' + k, x, y + 1); };
+    for (let x = 1; x < 8; x++) build(['stone', 'stone', 'hard', 'stone', 'brick', 'brick', 'timber'][x - 1], x, 5, 1 + x % 3, true); build('timber', 1, 6, 1); build('glass', 1, 7, 1); build('timber', 1, 8, 2); build('brick', 7, 6, 1);
+    ['left', 'middle', 'middle', 'right'].forEach((n, k) => put('platform-' + n, 18 + k, 11, { brown: true })); put('platform-single', 19, 8, { brown: true });
+    [1, 2, 3].forEach(k => { put('crack-firm-' + k, 13 + k, 10); put('crack-loose-' + k, 1 + k, 10); mark('trickle-' + k, 7.6 + k, 1); });
+    for (const [n, x, y] of [[1, 0.5, 9], [2, 8.4, 9], [3, 14.5, 9], [4, 15.6, 9], [2, 16.4, 9]]) put('grass-' + n, x, y); for (const [n, x, y] of [[1, 4.4, 1], [2, 6.1, 1], [3, 3.4, 1], [1, 16.3, 1]]) put('root-' + n, x, y); for (const [n, x, y] of [[1, 17.4, 12], [2, 22.5, 12], [3, 9.6, 9]]) put('pebble-' + n, x, y);
+    for (const [x, y] of [[10.3, 11.4], [11.6, 10.4], [6.6, 12.4], [16.6, 12.4]]) mark('glint', x, y, { own: true });
+    for (let k = 1; k < 10; k++) mark('crumb-' + k, 13.7 + 0.32 * k, 7.9 - 0.35 * Math.sin(k), { turn: k * 40 });
+    s.soft(4.5, 8.1, 1.5, light(token.wick), 0.12); s.figure('wick', 4.5, 9, 1); s.soft(11.4, 7, 1, light(token.reed), 0.07); s.figure('reed', 11.4, 8, 1);
+    mark('aim', 16.5, 9.5, { own: true }); mark('aim-far', 20.5, 12.5, { own: true }); mark('aim-no', 22.5, 3.5, { own: true });
+    onto(s, 0, 0); finish('ground-group', [[20, 1050, 'Everything of group (a), put together only from its files, at true size. At the right no lamp is near.', 17], [240, 800, 'half dug: loose', 14, '#efe8d8'], [1130, 850, 'half dug: firm', 14, '#efe8d8'], [1125, 565, '9 crumbs', 14], [820, 330, 'torn back wall', 14, '#efe8d8'], [700, 145, 'about to fall', 14, '#efe8d8'], [1325, 690, 'aimed at', 14, '#efe8d8'], [1590, 942, 'too far', 14, '#efe8d8'], [1705, 270, 'refused', 14, '#efe8d8']]);
+  },
   edges() {
     // For each kind: a top, a slope up and down, a step, a hole of one Block, an underside, and a piece that hangs free.
     const at = (k, soft) => ['............', '............', `..${k}.........`, `.${k}${k}${k}....${k}${k}..`, `${k}${k}${k}${k}${k}.${k}${k}${k}${k}${k}.`, `${k}${k}.${k}${k}.${k}${k}${k}${soft}${k}${k}`], kinds = [['#', 's', 'Stone, with silt in it'], ['s', 'd', 'Silt, with rubble in it'], ['d', 'd', 'Rubble'], ['h', '#', 'Hard stone, with stone in it'], ['b', '#', 'Brass ore, with stone in it'], ['f', 'h', 'Old wall, with hard stone in it']], words = [];
@@ -36,14 +54,6 @@ const sheets = {
       onto(s, col * 960, row * 360 - 40 + 0); words.push([col * 960 + 14, row * 360 + 4, name, 17, '#efe8d8']);
     });
     finish('edges', words);
-  },
-  kinds() {
-    const rows = ['........................', '........................', 's#######hhhhhhhhhhffffff', 'ss##bb##hhhiiihhhhffffff', 'ss#bbb##hhhhiiihhhffffff', 'sss#b###hhhhhhihhhffffff'], tops = [0, 1].map(dark => {
-      const s = new Scene(rows, { inside: 6, lamps: dark ? [] : [lamp(1.8, 0.7, 7.5, WICK_LIGHT), lamp(8.4, 0.5, 8), lamp(15.4, 0.6, 8.5), lamp(21.6, 0.8, 7.5, REED_LIGHT)] });       s.soft(1.8, 1.12, 1.5, light(token.wick), 0.12); s.figure('wick', 1.8, 2, 1); s.soft(21.6, 1.05, 1, light(token.reed), 0.07); s.figure('reed', 21.6, 2, -1); return s;
-    });
-    tops.forEach((s, n) => onto(s, 0, 60 + n * 540));
-    const names = [[45, 'Silt'], [170, 'Stone'], [400, 'Brass ore in stone'], [720, 'Hard stone'], [1000, 'Cold iron ore in hard stone'], [1660, 'Old wall: nobody can dig it']];
-    finish('kinds', [0, 1].flatMap(n => [...names.map(([x, t]) => [x, 33 + n * 540, t, 18, '#efe8d8', true]), [20, 5 + n * 540, n ? 'The same with no lamp near' : 'In the light of four lamps, 80 pixels for a Block, as in the game at 1920 x 1080', 18]]));
   }
 };
 for (const name of process.argv.slice(2)) sheets[name]();

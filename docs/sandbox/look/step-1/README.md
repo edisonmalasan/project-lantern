@@ -1,6 +1,6 @@
 # The pictures of the first World: the list
 
-Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-tickets). **Nothing here is in the game yet.** What is drawn so far: the nine large drawings and the seven edges of (a). The look was decided in [How Blocks look](../../look.md); sizes in Spots are those of [#59](https://github.com/edisonmalasan/project-lantern/issues/59). What is drawn may be a little larger than its Spots.
+Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-tickets). **Nothing here is in the game yet.** What is drawn so far: all of group (a). The look was decided in [How Blocks look](../../look.md); sizes in Spots are those of [#59](https://github.com/edisonmalasan/project-lantern/issues/59). What is drawn may be a little larger than its Spots.
 
 **Change [list.mjs](list.mjs), not the tables here.** `node docs/sandbox/look/step-1/list.mjs` writes them again, and `--check` says what is not drawn yet or has the wrong size.
 
@@ -29,7 +29,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 - **Pixels for one Block:** ground **80**, things and Mobs **160**. The camera shows 77 at 1920 x 1080, 103 at 2560 x 1440. The pictures so far had 60, which would be a little soft, so I draw the three finished drawings again at 80.
 - **0,0**, the point a picture is placed by: *foot* is the middle of its lowest line, on the ground; *top* the middle of its upper line, where it hangs; *wall* the middle of the side at the wall; *corner* its lower left corner; *middle* its middle.
 - **Two layers.** *Lit* gets darker with the World. *Own light* is laid over it at full strength, also in the dark: flames, eyes, aim frames, and all that warns of danger. So one lamp is `lamp`, and lit it is `lamp` with `lamp-light` on it.
-- **How bright.** Everything *lit* is kept **twice as bright** as it is in light of strength 1, because a file has few dark steps. So the game shows: colour in the file (as real light, not sRGB) x 0.5 x the light at that place. In our pictures that light is 3.4 for ground and 2 for the back wall right beside a lamp, and about 0.13, 0.23, 0.29 (red, green, blue) where no lamp shines. *Own light* is kept as it is shown.
+- **How bright.** Everything *lit* is kept **twice as bright** as it is in light of strength 1, because a file has few dark steps. So the game shows: colour in the file (as real light, not sRGB) x 0.5 x the light at that place. In our pictures that light is 3.4 for ground and 2 for the back wall right beside a lamp, and about 0.13, 0.23, 0.29 (red, green, blue) where no lamp shines. **Brown things** (silt, brass, timber) would turn green in that blue-green dark, so for them it is a plain 0.19, 0.20, 0.20. *Own light* is kept as it is shown.
 - **Glows are not in the list:** a soft round light is one picture for all, which the game has.
 
 ## The scripts
@@ -38,6 +38,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 |---|---|
 | [ground.mjs](ground.mjs) | The large drawings: `node docs/sandbox/look/step-1/ground.mjs`, or with names for only some |
 | [edges.mjs](edges.mjs) | The edge sheets with their masks |
+| [pieces.mjs](pieces.mjs) | The single pieces: sheets `ground` and `marks`, and `stones.json` |
 | [show.mjs](show.mjs) | The contact sheets, with [scene.mjs](scene.mjs), which puts the pictures together as the game will |
 | [check.mjs](check.mjs) | Says whether the large drawings join themselves, and how large all files are |
 | [canvas.mjs](canvas.mjs) | The paper and pens all of them use |
@@ -62,7 +63,7 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `ground-wall-built` | Built back wall: plain boards that lie flat, darker and softer than the Blocks in front | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet |
 <!-- /drawings -->
 
-![The new grounds beside silt, stone and brass, lit and unlit](kinds.png)
+![All of group (a) put together](ground-group.png)
 
 **Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, stone, brass ore, hard stone, cold iron ore, old wall.
 
@@ -87,7 +88,7 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `edge-silt` | Edge of silt: round, crumbs, broken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-rubble` | Edge of rubble: round stones stick out, broken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-hard` | Edge of hard: straight, long facets, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
-| `edge-ore` | Edge of ore: the dark socket round any ore, no pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
+| `edge-ore` | Edge of ore: the dark socket round any ore, unbroken pale line on tops | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-frame` | Edge of frame: dead straight, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #50 |  |
 | `edge-wall` | Edge of wall: torn edge of the back wall, no pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 <!-- /edges -->
@@ -102,11 +103,17 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 4. **Lines** only for the case *against air*. So no pale line runs between two kinds.
 5. **The dark crack between two kinds is in the mask:** red (and green) says how much is ground, blue says the same without a dark rim. Where red is full and blue is not, darken the drawing by 0.8. Around ore the rim is broad: that is its socket. Whoever needs only the mask reads red.
 6. **Beside a slope there is no inner corner:** if the neighbour at the side, or above or below, is a slope, use nothing there.
-7. Which of the three looks: by the place of the Block, never by chance, so that all PCs show the same.
+7. The torn edge of the back wall works the same way, where a wall Block meets one without a wall.
+8. All seven sheets have the same places, so one list serves them all. Keep it so.
+9. All lines are drawn after all ground.
+10. The shadow on the back wall is how much ground lies round a place, blurred about a Block wide. Taking the distance to the nearest ground instead gives rays like a star.
+11. Which of the three looks: by the place of the Block, never by chance, so that all PCs show the same.
 
 ### Single pieces
 
-Those drawn at 160 pixels for a Block lie on the sheet `marks`, the others on `ground`.
+Those drawn at 160 pixels for a Block lie on the sheet `marks`, the others on `ground`. **For everything with 0,0 at the *corner*, that is the lower left corner of its Block**, also for a cap or a platform, which fill only the upper part of it.
+
+**`stones.json`** says where the large stones of rubble lie in 16 x 16 Blocks: `x` and `y` of the middle in Blocks from the upper left of the drawing, y down, `r` how large, `picture` which of the eight. A stone is shown as long as all Blocks it lies on are rubble (0.06 may stick out at the sides).
 
 <!-- pieces -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -373,4 +380,4 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** the look of Hard stone, Cold iron, Old wall and the back walls, which nobody has judged yet.
+**Art Director:** silt and rubble edges and brass after the second round, and the single pieces.

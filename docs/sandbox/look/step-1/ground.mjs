@@ -20,7 +20,7 @@ export function waves(x, y, fx, fy, s, size = 16) {
 }
 const INK = C.abyss.map(v => v * 0.8);
 /** Brass, a little yellower than in the pictures before step 1, away from the Snare's orange. Everything of brass in step 1 takes it from here. */
-export const BRASS = [OLD_BRASS[0] * 0.46, OLD_BRASS[1] * 0.7, OLD_BRASS[2] * 0.8], BRASS_LIT = light('#c8c298'), BRASS_DARK = [C['bronze-dark'][0] * 0.9, C['bronze-dark'][1] * 1.1, C['bronze-dark'][2]];
+export const BRASS = [OLD_BRASS[0] * 0.68, OLD_BRASS[1] * 0.9, OLD_BRASS[2] * 0.84], BRASS_LIT = light('#dacfa0'), BRASS_DARK = [C['bronze-dark'][0] * 0.9, C['bronze-dark'][1] * 1.1, C['bronze-dark'][2]];
 
 // ---------------------------------------------------------------- Hard stone: tall closed columns, as they stand in a cliff. Facets instead of joints
 const COLUMNS = 11, HARD = [light('#14181d'), light('#39424b'), light('#67737c')];

@@ -28,7 +28,7 @@ export const drawings = [
   whole('wall-built', 'Built back wall: plain boards that lie flat, darker and softer than the Blocks in front', 16, '38, 46', 'For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet')
 ];
 const EDGES = [['stone', 'cornered, chips, unbroken pale line on tops'], ['silt', 'round, crumbs, broken pale line'], ['rubble', 'round stones stick out, broken pale line'],
-  ['hard', 'straight, long facets, unbroken pale line'], ['ore', 'the dark socket round any ore, no pale line'], ['frame', 'dead straight, unbroken pale line'], ['wall', 'torn edge of the back wall, no pale line']];
+  ['hard', 'straight, long facets, unbroken pale line'], ['ore', 'the dark socket round any ore, unbroken pale line on tops'], ['frame', 'dead straight, unbroken pale line'], ['wall', 'torn edge of the back wall, no pale line']];
 /** One edge sheet: 4 quarters of a Block x 4 cases x 3 looks, and 4 slopes. The rules of the Lead Programmer for them are in the README. */
 export const QUARTERS = ['tl', 'tr', 'bl', 'br'], CASES = ['outer', 'inner', 'side', 'level'], LOOKS = 3, SLOPES = ['slope-tl', 'slope-tr', 'slope-bl', 'slope-br'];
 export const edgeNames = [...QUARTERS.flatMap(q => CASES.flatMap(c => [1, 2, 3].map(k => `${q}-${c}-${k}`))), ...SLOPES], EDGE_PIECES = edgeNames.length;
