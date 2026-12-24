@@ -540,7 +540,7 @@ The first two are in [modes and together](modes-and-together.md#what-it-gives). 
 | | **Night Cart** | **Head Gardener** | **Shrine Guard** |
 |---|---|---|---|
 | **Where** | Lamp Streets, Old Tramway, 1 Dim in 6 after Neverback | A walled bed in the Wild Glasshouse, one in each great hall | At every Stopped Shrine |
-| **Health** | 530 (stage 3), five carts of 106 | 1,970 (stage 6) | A third of its stage's boss |
+| **Health** | 670 (stage 3), five carts of 134 | 2,530 (stage 6) | A third of its stage's boss |
 | **You see** | Five Trundlers coupled together, one lamp in front, one behind | A Gardener as tall as three, a hat of glass, and the whole room is its bed | The clock figure's older brother, who sits in front of it and reads |
 | **Its one idea** | **Each cart you beat makes the rest faster.** So choose: from behind, one by one; or uncouple it in the middle with the thread, and two short slow trains look for each other | **It never hits you. It plants.** What it plants attacks: snapping, reaching, rolling. Pull a plant out in the first 2 s, and it is yours to throw | **It copies the tool in the figure's hand.** Pick: it digs you a pit. Hammer: it raises slopes. Bucket: water. So the fight shows what you will win |
 | **Attacks, warning** | *Rush* (leans back, 0.6 s) · *Whip:* the last cart swings out in a bend (couplings clatter, 0.8 s) | *Sow* (shakes the packet, 0.7 s) · *Water* (tips the can, 0.8 s): all plants in the arc hurry | *Tool* (lifts it, 0.8 s) · *Shh* (finger to the lips, 0.6 s): a push of 4 Blocks |
@@ -810,6 +810,6 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 2. **Give Way** and **Runner Bean** put players on things that the Host makes and moves. Give Way waits for the answer to Long Patience's "Blocks on a moving body".
 3. **Thin Air** makes hooks out of nothing. In a boss's place whose idea is "there are too few hooks" (Follow the Pattern, Dark Square) it may take away the fight. Then pins last 3 seconds there, for everybody, and the game says so.
 4. **Pinch of Salt on friends' potions** before a boss could become a duty. If testers call it a chore, it works on Mobs only.
-5. **In Advance** is about 1,030 damage in two seconds at stage 7, an eighth of that boss. Paid back later, yes. But a boss near its end does not wait for that.
+5. **In Advance** is about 1,030 damage in three seconds at stage 7, a tenth of that boss ([balance](balance.md)). Paid back later, yes. But a boss near its end does not wait for that.
 6. **256 pieces of furniture** is the largest number in this sheet. It is only true if the Artist can really work with one shape and a skin. So two themes are tried first.
 7. **Names:** I looked for the new ones only in our own docs. The Writer's check on the 20 wikis is still to come. *Cold Storage, Riddle, Soap, Static* and *Tide* are plain words that others use as well.

@@ -28,7 +28,7 @@ You are not locked in. Your class is simply what you hold and wear. Armour sets 
 - **Controls stay as they are.** Attack, hold attack, aim, Tether. One trick for each weapon, no extra buttons. A Big Spark is Heal held with attack, because Heal is the button that spends Light: to be tried, since a hurried healer might cast instead. All buttons are in [screens and controls](screens-and-controls.md).
 - **Shot never runs out.** Plain shots are free. Crafted *special shots* add an effect and are used up (section 10).
 - **Spark does not get a second bar.** Free casts earn Light when they hit, as the blade does now. A friend can pass you Light for one more Big Spark. That already works in our game.
-- **Flock:** a helper needs a *helper key*. You start with one, and find or wear more, up to four. You also hold a light baton that hits and points.
+- **Flock:** a helper needs a *helper key*. You start with one, and find or wear more, up to six. You also hold a light baton that hits and points.
 - **No hurting friends**, outside the duels both agreed to.
 
 ### What keeps a fight readable
@@ -38,7 +38,7 @@ Four players with helpers could hide every warning. So:
 1. **Nothing of ours is ever red, pink, violet or orange.** That includes fire and fireworks. Effects are pale, with the owner's own colour at the edge.
 2. **Warnings are always drawn on top** of weapons, helpers and light.
 3. **A friend's effects are drawn at half strength.** Yours are full.
-4. **Limits for each player:** 8 shots in the air, 4 helpers, 1 large placed thing. A shoal or a row of moths counts as one. The Programmer checks these against the slow-connection test (#21, #26).
+4. **Limits for each player:** 8 shots in the air, 6 helpers (to be measured before step 7), 1 large placed thing. A shoal or a row of moths counts as one. The Programmer checks these against the slow-connection test (#21, #26).
 5. **No weapon moves, stops or rewinds a boss.** Where a trick would, the boss takes a quarter more damage from that hit instead.
 6. **Plain shots stop at blocks.** The two weapons that go through ground do half damage to a boss that way, so a wall is not a safe place to win from.
 
@@ -506,19 +506,19 @@ Already ours: *Good Catch* (hold a wall for a second), *Tail Feather* (turn once
 | Stage | Boss at its end | Health | Armour | Normal hit, before armour | Same stage | One stage behind | Weapon damage | Normal mob: health (hits) | Boss health | Boss alone |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 First evening | none | 100 | 0 | 20 | 20% | 20% | 10 | 30 (3) | – | – |
-| 2 First metal | Old Hush | 120 | 10 | 26 | 20% | 26% | 14 | 40 (3) | 1,050 | 2.6 min |
-| 3 Cold ground | Neverback | 140 | 20 | 34 | 20% | 25% | 20 | 70 (4) | 1,600 | 2.8 |
-| 4 Black water | The Little Minute | 160 | 30 | 42 | 20% | 25% | 28 | 110 (4) | 2,500 | 3.1 |
-| 5 The turn | Long Patience | 200 | 50 | 60 | 20% | 29% | 40 | 160 (4) | 3,800 | 3.3 |
+| 2 First metal | Old Hush | 120 | 10 | 26 | 20% | 26% | 14 | 40 (3) | 1,050 | 2.3 min |
+| 3 Cold ground | Neverback | 140 | 20 | 34 | 20% | 25% | 20 | 70 (4) | 2,100 | 2.7 |
+| 4 Black water | The Little Minute | 160 | 30 | 42 | 20% | 25% | 28 | 110 (4) | 3,200 | 3.0 |
+| 5 The turn | Long Patience | 200 | 50 | 60 | 20% | 29% | 40 | 160 (4) | 4,900 | 3.1 |
 | **The World changes** | | | | | | | | | | |
-| 6 High wind | Brass Contrary | 240 | 70 | 82 | 20% | 27% | 56 | 250 (5) | 5,900 | 3.6 |
-| 7 The Heartworks | The Two Who Went Up | 270 | 85 | 100 | 20% | 24% | 78 | 390 (5) | 8,600 | 3.8 |
-| 8 Midnight | The Keeper | 300 | 100 | 120 | 20% | 24% | 110 | 550 (5) | 15,400 | 4.8 |
+| 6 High wind | Brass Contrary | 240 | 70 | 82 | 20% | 27% | 56 | 250 (5) | 7,600 | 3.2 |
+| 7 The Heartworks | The Two Who Went Up | 270 | 85 | 100 | 20% | 24% | 78 | 390 (5) | 11,000 | 3.4 |
+| 8 Midnight | The Keeper | 300 | 100 | 120 | 20% | 24% | 110 | 550 (5) | 18,500 | 4.0 |
 
 - **The boss names are places in a line.** Ticket #18 decides which bosses live on in the new game. The numbers hold for any boss in that place.
 - **Heavy hits do double.** In gear one stage old a heavy hit costs up to 58%, and two stages old up to 79%. So nothing from up to two stages ahead kills you from full health in one hit.
-- **Boss times** are for one player who has learned the fight. They rest on our Bell estimate: a practised player really lands about 16% of the swings they could make. First tries take longer. **This guess carries the whole column and needs the playtest.**
-- **More players:** each one adds a third to a boss's health, as our Bell does today (60 alone, 80 for two). Ordinary mobs do not grow.
+- **Boss times** are for one player who has learned the fight, with the usual Tuning, Pin and potion of that stage. All 25 bosses, one to four players and the strongest build are in [the balance](balance.md), which a script calculates. They rest on our Bell estimate: a practised player really lands about 16% of the swings they could make. First tries take longer. **This guess carries the whole column and needs the playtest.**
+- **More players:** a boss has a third more health for two, as our Bell does today (60 alone, 80 for two), twice as much for three, and two and two thirds times as much for four. So a group of any size needs two thirds of the time one player needs. Ordinary mobs and mini bosses do not grow.
 - **Health and Light grow by things you find** in the World, not by levels. Light goes from 9 to 15. A heal costs 3 and gives back a fifth of your full health.
 - **Harder modes** (feature 4.8) raise what mobs do and add new moves. They do not only raise health.
 
@@ -531,7 +531,9 @@ Already ours: *Good Catch* (hold a wall for a second), *Tail Feather* (turn once
 | Spark, free casts | 75% | 21% | 15.8 |
 | Flock | baton 70%, helpers 30% | baton 12% (by hand), helpers 27% | 16.5 |
 
-Spark's Big Sparks come on top, because the same Light would have healed you.
+Spark's Big Sparks come on top, because the same Light would have healed you. **How much on top:** a Big Spark does five times a free cast, takes as long as two and a half of them, and gives no Light by its own hit. It never costs less than 2 Light, whatever you wear and drink. That makes about 30% more.
+
+**More helpers, a little more strength:** the 30% are for one helper. Each further helper key adds a tenth of that to all of them together, shared evenly: six helpers do one and a half times what one does.
 
 ### Picks and ground
 
@@ -658,7 +660,7 @@ Nothing here uses needles, silk, masks or thin silver swords. The moths are fold
 - **Programmer (#21):** the limits in section 1. The hardest here are helpers on dug ground, Your Double and Backwards Key on a friend.
 - **Art Director (#22):** the six frames, half-strength friends, and 62 weapons that differ by outline.
 - **Writer (#23):** every name here. Done on 2026-12-23 ([our words](words-and-story.md)).
-- **Known weak points:** four players with four helpers each may still be too busy to read, and twelve Tunings on fifty-eight weapons cannot all be tested by hand. If something has to go, cut Tunings first and never a weapon's trick.
+- **Known weak points:** four players with six helpers each may still be too busy to read, and twelve Tunings on fifty-eight weapons cannot all be tested by hand. If something has to go, cut Tunings first and never a weapon's trick.
 
 ## 10. The finer rules of a fight
 
@@ -669,6 +671,7 @@ Added on 2026-12-23 after QA's [coverage check](coverage.md). Paper only, first 
 | Question | Our rule |
 |---|---|
 | **Critical hits** | **None by luck. Ours is earned: a Clean Hit.** Your first hit within 1 second after a Mob or boss attacked and did **not** hurt you does half as much again, with a bigger number, a ring and a clear *ting*. So good dodging is what makes you strong. Helpers never land one |
+| **Bonuses** | **All "more damage" is added up, never multiplied:** 8% and 8% are 16%. "Faster" is added up by itself, in the same way. **Luck never changes damage** |
 | **Random damage** | **Left out on purpose.** The same hit always does the same. Then a player can learn that a Trundler takes three |
 | **Numbers** | Your own hits only, and they can be switched off ([screens](screens-and-controls.md)) |
 | **Safe after a hit** | You cannot be hurt for **1 second**, as today. One exception: if something heavier hits you in that second, you lose **the difference**. So nobody can step on a small trap to walk through a boss's Slam |
@@ -678,9 +681,9 @@ Added on 2026-12-23 after QA's [coverage check](coverage.md). Paper only, first 
 | **Bosses** | Are never pushed |
 | **Armour that is pierced, or lowers damage by percent** | **Left out on purpose.** One Armour number that everybody understands is enough. What "opens" a Mob is the effect Open, below |
 
-**For the Programmer:** at the very worst, 4 players with 4 helpers each land about 60 hits a second on one boss (3 swings, and 3 for each helper). Bundle them: the Host needs a sum ten times a second, not sixty messages.
+**For the Programmer:** at the very worst, 4 players with 6 helpers each land about 84 hits a second on one boss (3 swings, and 3 for each helper). Bundle them: the Host needs a sum ten times a second, not sixty messages.
 
-**For the numbers in section 5:** Clean Hits make a careful player up to about a sixth faster against a boss (a guess: one Clean Hit for every second attack). Boss health stays as it is until the playtest measures it.
+**For the numbers in section 5:** Clean Hits make a careful player up to about a sixth faster against a boss (a guess). They are counted in [the balance](balance.md).
 
 ### Lasting effects
 
@@ -699,6 +702,7 @@ Seven, and no more. The same ones work on players, Mobs and bosses.
 - **No piling up.** The same effect again starts its time again, and only the stronger one counts. Otherwise four players with fire would win everything.
 - **You carry at most three**, and an effect never takes your last bit of health.
 - **A heal ends all of them.** The Resident who mends people ends them too.
+- **Open** cannot come again until 5 seconds after it came, whatever opens it: the Doorknocker, a flask or anything else.
 - **A boss** feels each for half the time. None of them stops it.
 - **On screen:** small round pictures beside your health, each with a ring that runs out. Never red, pink, violet or orange, not even for Burning.
 - **To resist:** *Oilskin*, an Accessory: Wet, Cold and Stuck last half as long on you. Nothing makes you immune to all.

@@ -48,6 +48,8 @@ The user wants every feature of the [Terraria list](../research/terraria-feature
 
 [**Gear and growing**](gear-and-growing.md) has its own table in section 10. In short: step 1 gets three foundations (Luck in every roll, picks and Blocks as numbers, things that remember what was joined into them); 5a the tools, Poppers and carts; 5b Luck, sets, shelves of potions, flasks, Lines and new kinds of weapons; 6 the Class Pins and vaults; 7a and 7b the trees and wings; 8a the best of everything; 8b the trophies and the hidden difficulty.
 
+[**Balance**](balance.md) says how hard each Class hits at every stage and how long each boss takes. Whoever builds a boss takes its health from there.
+
 [**Filling the gaps**](filling-gaps.md) has its own table in section 14. In short:
 
 | Step | What it adds |

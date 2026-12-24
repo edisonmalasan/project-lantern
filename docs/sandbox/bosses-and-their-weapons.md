@@ -137,7 +137,7 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 
 Each has an idea no other boss here has.
 
-### Nobody Home · stage 1 · the early surprise · 450 health
+### Nobody Home · stage 1 · the early surprise · 700 health
 
 - **What you see:** a crooked narrow house with a warm window and a sign, EMPTY. It is the first Dim, it is getting dark, and you have no home yet. You go in. The door shuts. **The house stands up.**
 - **Kind:** you fight it **from inside**. Through the windows you see the roofs go by. The room itself stays still in the game: only the picture outside moves, so nobody slides about over a slow connection.
@@ -154,7 +154,7 @@ Each has an idea no other boss here has.
 - **You get:** the house. It sits down for good, its walls become ordinary Blocks you own, and it is already a room that counts. So the first boss teaches the first rule of building without a word of text. Also *Latchkey*, an Accessory: hold Heal for 3 seconds to go to your own bed, whichever lamp you touched last. Falling does not change: you still wake at your last lamp ([modes](modes-and-together.md#how-long-until-you-play-again)).
 - **Friends will say:** "I put a chair in it and it stopped."
 
-### Lost Property · stage 3 · ends the Night of Lost Things · 1,600 health
+### Lost Property · stage 3 · ends the Night of Lost Things · 2,100 health
 
 - **What you see:** all night, lost things have walked through the streets: hats, gloves, umbrellas. Now they climb onto each other, and the heap opens a lost-property ticket window and looks at you.
 - **Kind:** it is **made of what it picks up**, and it changes with it.
@@ -174,7 +174,7 @@ Each has an idea no other boss here has.
 - **For Seasonal Events:** the same boss in other clothes. That makes it the cheapest themed boss we can have (decision 5).
 - **Friends will say:** "Who gave it the glass?"
 
-### Overdue · stage 5 · 3,800 health
+### Overdue · stage 5 · 4,900 health
 
 - **What you see:** a round reading room as high as three screens, all drawers. A desk, a small brass stamp on a long arm, and a notice: SILENCE.
 - **Kind:** the **room** is the boss. It has no body, only the arm and the drawers.
@@ -191,7 +191,7 @@ Each has an idea no other boss here has.
 - **You get:** plans for rare gear, and *Library Card*, an Accessory: change to another saved set once during a boss fight, where gear is otherwise fixed.
 - **Friends will say:** "It has my Street Lamp. **It has my Street Lamp!**"
 
-### Tall Goodnight · stage 6 · 5,900 health
+### Tall Goodnight · stage 6 · 7,600 health
 
 As in the boss plan, with these changes:
 

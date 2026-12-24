@@ -199,12 +199,12 @@ Until now each stage had a set for one Class. From now on **a stage has one coat
 | Stage, set | Steel | Shot | Spark | Flock |
 |---|---|---|---|---|
 | **1 Tin Pot** (any Class): the first hit after 20 quiet seconds costs you half, with a loud *bonk* | | | | |
-| **2 Lamplighter** (**any**: near a light you placed, a heal costs 2 Light) | After a heal, your next blow lets go a ring of light: half damage, 3 Blocks | A shot that flies through your lamp's light carries a spark on and lights where it lands for 5 s | In your lamp's light every fifth free cast gives 1 Light | In your lamp's light, helpers strike a fifth more often |
+| **2 Lamplighter** (**any**: near a light you placed, a heal costs 2 Light) | After a heal, your next blow lets go a ring of light: half damage, 3 Blocks | A shot that flies through your lamp's light carries a spark on and lights where it lands for 5 s | In your lamp's light every fifth free cast gives 1 Light | In your lamp's light, helpers strike a tenth more often |
 | **3 Boiler Suit** | **Your down-hit bounces higher, with a ring of steam that pushes small Mobs** | Stand still for a second and pressure builds: the next shot goes through one Mob more and pushes you back | A Big Spark leaves a cloud of steam for 3 s. Small thrown things get lost in it | A helper you call back whistles, and Mobs near it look at it for 2 s, not at you |
 | **4 Kitemaker** | Each hit in the air lifts you by half a Block, three times in a jump | **Shooting in the air holds you up for a moment, once in a jump** | In the air you hang still for as long as a cast takes, once in a jump | Helpers fly at your side as soon as you leave the ground. None stays behind |
 | **5 Glassblower** | A Clean Hit leaves a pane of glass behind you for 3 s. It stops one thrown thing | Every fourth shot is a marble. Shoot the marble, and it bursts into five | **Each Big Spark leaves a glass bead. A friend who touches it gets 1 Light** | A helper that is beaten breaks into pieces and stands up again at once, once in 10 s |
 | **6 Toymaker** | Ten hits tighten your spring. Then your next dash goes through small Mobs and hits them | Dash, and a tin copy of you stays for 2 s and fires your last shot again | On a thread or in the air, a Big Spark jumps on to a second target | **One more helper key; helpers ride on your thread when you swing** |
-| **7 Two Halves** (**any**: tethered to a friend, both have the better Armour; on a hook, the first hit pushes you less) | Hit something from the left and then from the right within 1 s, and the second counts as a Clean Hit | A shot that ends in a wall sends half of itself back to you, through whoever is between | Pass or spend 3 Light, and one comes back 3 s later | When a helper hits, the one furthest from it hits too, for a third |
+| **7 Two Halves** (**any**: tethered to a friend, both have the better Armour; on a hook, the first hit pushes you less) | Hit something from the left and then from the right within 1 s, and the second counts as a Clean Hit | A shot that ends in a wall sends half of itself back to you, through whoever is between | Pass or spend 3 Light, and one comes back 3 s later | When a helper hits, the one furthest from it hits too, for a fifth |
 | **8 The Quarters** | Your fourth blow rings, and within 3 Blocks of what you hit you lose a fifth less | A shot does 1% more for each Block it flew, up to 20 | Full Light turns over: each Light too many becomes a small moon, up to 3, that hits what comes near | Two more helper keys, and all helpers strike together on every second beat |
 
 ### What the new pieces are made of
@@ -433,10 +433,10 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | **Strong Hand** | F | 8% more damage | 2 siltweed, 1 spring | 5 |
 | **Good Ear** | F | A Clean Hit does three quarters more, not half | 1 glowbud, 1 cog | 5 |
 | **Slow Embers** | F | After 5 s without being hurt: 1% health every 2 s, up to half | 3 glowbuds, 1 water pearl | 5 |
-| **Quick Feet** | F | Run and swing (blades) a tenth faster | 2 glowbuds, 1 spring | 5 |
+| **Quick Feet** | F | Run, swing (blades) and shoot (Shot) a tenth faster | 2 glowbuds, 1 spring | 5 |
 | **Prickly** | F | Whoever touches you gets half of what it did | 2 snipper iron, 1 button | 5 |
 | **Company** | F | One more helper key | 1 music box, 2 lampcaps | 5 |
-| **Long Light** | F | Big Sparks cost 2 instead of 3. Heals still 3 | 2 gale poppies, 1 lamp oil | 7 |
+| **Long Light** | F | Big Sparks cost 2 instead of 3, and never less. Heals still 3 | 2 gale poppies, 1 lamp oil | 7 |
 | **Thin Smoke** | F | Mobs see you half as far | 1 patina or Hush dust, 2 siltweed | 5 |
 | **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls | 2 glowbuds, 1 gem | 5 |
 | **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 trip thread | 5 |
@@ -470,21 +470,21 @@ Shot has special shots, Spark has Light. **A flask coats your blade, your baton 
 
 ### Lines: whips that mark
 
-A **Line** is a Flock weapon in place of the baton: something long and soft that hits everything in a flat arc, 5 to 9 Blocks long. **Whatever its tip touched last is marked for 4 seconds:** all your helpers go there, and **each helper's hit on it does more.** You may change between two Lines, and **two different marks may be on one target**, no more.
+A **Line** is a Flock weapon in place of the baton: something long and soft that hits everything in a flat arc, 5 to 9 Blocks long. **Whatever its tip touched last is marked for 4 seconds:** all your helpers go there, and **each helper's hit on it does more.** You may change between two Lines, and **two different marks may be on one target**, no more, and together they give at most 25%. What the Fuse gives back counts as its mark.
 
 **Numbers:** a Line's blow does what a baton does (70% of the Class's damage), at 0.12 s start, 0.10 hit, 0.28 rest. The second target gets 70%, the third 50%, each further one 30%. "+15%" below means of the helper's own hit.
 
 | # | Line | Stage | Mark | Its trick | From | Step |
 |---|---|---|---|---|---|---|
 | 1 | **Washing Cord** | 2 | +15% | None. The first one, wet, and it cracks nicely | 2 moth thread, 4 timber | 5 |
-| 2 | **Skipping Rope** | 3 | +10% | Swing on the beat, and helpers strike 8% faster with each, up to 3 times | Cart Race, 1 in 10 | 5 |
+| 2 | **Skipping Rope** | 3 | +10% | Swing on the beat, and helpers strike 4% faster with each, up to 3 times | Cart Race, 1 in 10 | 5 |
 | 3 | **String of Lamps** | 3 | +10% | The marked one shines, even through walls, and is Burning | 6 paper lanterns, 8 cold iron | 5 |
 | 4 | **Bell Rope** | 4 | +12% | Every helper's hit on it rings: the nearest other Mob gets a third of it | Old Hush in Hard, or 10 bell bronze, 6 blue copper | 5 |
 | 5 | **Float and Line** | 5 | +15% | The tip pulls small Mobs to your nearest helper | Bob's 10th Quest | 6 |
 | 6 | **Kite Tail** | 5 | +12% | In the air it is twice as long. A marked small Mob floats up 2 Blocks | Kite Warden, 1 in 25 | 7 |
 | 7 | **Cold Chain** | 6 | +15% | Cold; on a Wet one, frozen | Special Delivery | 6 |
-| 8 | **Tape Measure** | 7 | +5% to +30% | The further away the tip hit, the higher the mark | Tape Men, 1 in 25 | 8 |
-| 9 | **Fuse** | 7 | – | The mark burns down for 4 s and gives back 40% of all that helpers did in that time, in one *bang* | Test Your Strength | 8 |
+| 8 | **Tape Measure** | 7 | +5% to +25% | The further away the tip hit, the higher the mark | Tape Men, 1 in 25 | 8 |
+| 9 | **Fuse** | 7 | – | The mark burns down for 4 s and gives back 20% of all that helpers did in that time, in one *bang* | Test Your Strength | 8 |
 | 10 | **Talking Cord** | 7 | +15% | Marks two at once; helpers' hits on one also count, for half, on the other | Wrong Number | 7 |
 | 11 | **Curtain Rope** | 8 | +20% | Every tenth blow drops a curtain: marked Mobs do not see you for 2 s | Cue's last shelf | 8 |
 | 12 | **The Long Hand** | 8 | +25% | Goes right round you like the hand of a clock, and helpers strike as it passes | 10 flock quarters, 6 dawn metal | 8 |
@@ -523,15 +523,15 @@ Furniture that helps. **Two kinds: those that work while you are near** (within 
 | 2 | **Lit Window** (hangs) | near | A heal gives a tenth more | 4 glass, 1 lamp, 4 glowbuds | 5 |
 | 3 | **Umbrella Stand** | near | 5% more Armour, at least 2 | 4 cold iron, 1 claim ticket | 5 |
 | 4 | **Sharp Wheel** | touch | Steel and Lines: every tenth hit counts as a Clean Hit | 20 stone, 4 cold iron | 5 |
-| 5 | **Button Tin** | touch | 1 special shot in 5 is not used up | 10 buttons, 4 cold iron | 5 |
-| 6 | **Reading Lamp** | touch | Every third Big Spark costs 1 Light less | 4 blue copper, 2 gems, 1 lamp | 5 |
+| 5 | **Button Tin** | touch | 1 special shot in 5 is not used up, and every tenth shot that hits counts as a Clean Hit | 10 buttons, 4 cold iron | 5 |
+| 6 | **Reading Lamp** | touch | Every third Big Spark costs 1 Light less, but never less than 2 | 4 blue copper, 2 gems, 1 lamp | 5 |
 | 7 | **Roll Call** (a board with hooks) | touch | One more helper key | 8 timber, 4 cogs, 2 stamps | 5 |
 | 8 | **Stage Plan** | touch | One more thing that stays in one place (box, tower, stove, prop) | Cue, first shelf | 5 |
 | 9 | **Street Fountain** | near (3 Blocks) | Stand in it: 3% health a second, until you are full. Then dry for you until the next Bright | 40 stone, 8 water pearls, 10 blue copper | 5 |
 | + | **Cake** | touch | 2 minutes: run and dig a fifth faster. 12 slices | 6 glowbuds, 4 lampcaps, 1 silt pearl | 5 |
 | + | **Sun Pot** | near | A quarter fewer Mobs, and you run 5% faster | 1 planter, 3 glowbuds | 5 |
 
-**Helper keys, all in one place:** 1 at the start, 1 found in stage 3, 1 in stage 5, and + 1 or + 2 (set), + 1 (Company), + 1 (Roll Call). **Cut to 6 for each player**, and to 8 in On the Hour. The weapons sheet planned four. Four players with six each is 24 helpers for the Host: measure that before step 7, and lower the cut if it is too much.
+**Helper keys, all in one place:** 1 at the start, 1 found in stage 3, 1 in stage 5, and + 1 or + 2 (set), + 1 (Company), + 1 (Roll Call). **Cut to 6 for each player**, and to 8 in On the Hour. **Each further helper adds a tenth of one helper's strength to all together**, shared evenly: more hands, a little more strength ([balance](balance.md)). The weapons sheet planned four. Four players with six each is 24 helpers for the Host: measure that before step 7, and lower the cut if it is too much.
 
 ## 6. Undo water
 
@@ -805,7 +805,7 @@ One "small" is a thing in the bag with one picture; "middle" has moves of its ow
 3. **17.5 Blocks of height** changes which places are out of reach. The Level Designer should know before step 8.
 4. **Upside** (you fall up) turns the whole movement round: camera, thread, slopes. It is one potion, and it may cost as much as a boss. A cheap answer: only in seed 4, "Raining Upwards".
 5. **All My Yesterdays** plays only blows ([decision 46](../decisions.md)). So each weapon's blow must be written so that something else can call it. That is one line for each Steel weapon, from the first on.
-6. **Eight more damage percent** (Pins, Strong Hand, Soot Feather, 8% each, with Biting) make about a third together. Boss health was not counted with that. It belongs into the numbers of step 6.
+6. **Four bonuses of 8%** (Pins, Strong Hand, Soot Feather, Biting) and two small ones make 38% together. This is counted now: they are added, never multiplied, and the bosses from stage 3 on got more health ([balance](balance.md)).
 7. **Slipping through Blocks** breaks "nothing passes through a Block". I made it one request to the Host with a known end, so it is a journey and not a movement.
 8. **Trust:** nobody has checked these names against other games. Good Ear, Company and Strong Hand are plain on purpose.
 
