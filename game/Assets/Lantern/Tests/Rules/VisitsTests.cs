@@ -262,7 +262,9 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(harbour, Evening);
             string name = harbour.Id.ToString("N") + ".world";
-            byte[] whole = disk.Files[name].Take(disk.Files[name].Length - 4).ToArray();
+            // Behind the visits: no objects, no Plan.
+            var end = new byte[4 + 1];
+            byte[] whole = disk.Files[name].Take(disk.Files[name].Length - 4 - end.Length).ToArray();
             // Two ids, how long the packed character is, and the character.
             byte[] entry = whole.Skip(whole.Length - 16 - 16 - 4 - visitor.Pack().Length).ToArray();
             int count = whole.Length - entry.Length - 2;
@@ -274,10 +276,10 @@ namespace Lantern.Tests.Rules
             broken[broken.Length - 20] ^= 1;
             foreach (byte[] bytes in new[] { twice, broken })
             {
-                disk.Files[name] = Closed(bytes);
+                disk.Files[name] = Closed(bytes.Concat(end).ToArray());
                 Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(harbour.Id));
             }
-            disk.Files[name] = Closed(whole);
+            disk.Files[name] = Closed(whole.Concat(end).ToArray());
             Assert.AreEqual(harbour.Id, new Saves(disk).OpenWorld(harbour.Id).It.Id);
         }
 
