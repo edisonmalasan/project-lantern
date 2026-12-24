@@ -510,8 +510,8 @@ new = 'new[] { 1, 0 }'
 [[break]]
 name = "the coins come back"
 file = "game/Assets/Lantern/Rules/Thefts.cs"
-old = 'owner.Coins += theft.Coins;'
-new = 'owner.Coins += 0;'
+old = 'owner.Coins = Owed.Sum(owner.Coins, theft.Coins);'
+new = ''
 
 [[break]]
 name = "the things come back"

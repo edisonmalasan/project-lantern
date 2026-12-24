@@ -128,11 +128,16 @@ namespace Lantern.Rules
             return Beside(spot).Any(it => (it.IsOfTheWorld || it.Chest != null) && Carries(it, spot));
         }
 
+        /// <summary>For Regrowth: whether a wild plant, one Spot large, has its place there.</summary>
+        internal bool MayGrow(ObjectKind plant, Spot spot, IEnumerable<Body> standing) =>
+            world[spot].Kind == BlockKind.None && !bySpot.ContainsKey(spot) && !Lamps.Takes(spot)
+            && IsHeld(ObjectType.Of(plant), spot, 1) && !standing.Any(body => IsIn(body, new[] { spot }));
+
         internal static bool IsIn(Body body, IEnumerable<Spot> spots) => spots.Any(spot => body.IsIn(spot, BlockShape.Full));
 
         /// <summary>
-        /// Takes away what the World maker set to be used up: a tree that is felled, a pot that breaks. True only the
-        /// first time, so that it gives what it has once. Its ground is not protected any longer.
+        /// Takes away what the World maker set to be used up: a tree that is felled, a pot that breaks. Not what
+        /// is there for each player. True only the first time, so that it gives what it has once. Its ground is not protected any longer.
         /// </summary>
         public bool UseUp(Spot spot, ObjectKind seen)
         {

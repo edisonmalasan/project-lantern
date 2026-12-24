@@ -39,8 +39,31 @@ namespace Lantern.Rules
         /// </summary>
         public IReadOnlyList<WorldObject> Continue(double seconds, IEnumerable<Body> standing, Rolls rolls)
         {
+            if (standing == null)
+                throw new ArgumentNullException(nameof(standing));
+            var grown = new List<WorldObject>();
+            if (!double.IsFinite(seconds) || seconds <= 0)
+                return grown;
             waited += seconds;
-            return waited > 0 && places.Length > 0 && objects != null ? Array.Empty<WorldObject>() : Array.Empty<WorldObject>();
+            Body[] bodies = standing.ToArray();
+            int before = -1;
+            // Once a minute gave nothing, the next ones give nothing either.
+            for (; waited >= Every && grown.Count > before; waited -= Every)
+            {
+                before = grown.Count;
+                for (int kind = 0; kind < Kinds.Length; kind++)
+                {
+                    ObjectKind plant = Kinds[kind].Plant;
+                    Spot[] free = Array.FindAll(places[kind], spot => objects.MayGrow(plant, spot, bodies));
+                    if (free.Length == 0)
+                        continue;
+                    var it = new WorldObject(plant, free[rolls.OneOf(Array.ConvertAll(free, spot => 1))]);
+                    objects.Put(it);
+                    grown.Add(it);
+                }
+            }
+            waited %= Every;
+            return grown;
         }
     }
 }

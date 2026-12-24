@@ -129,13 +129,15 @@ namespace Lantern.Rules
             SavedCharacter owner = theft.Owner;
             owner.Stolen = null;
             owner.Owed.Take(theft.Things, theft.Coins);
-            owner.Coins += theft.Coins;
+            owner.Coins = Owed.Sum(owner.Coins, theft.Coins);
             foreach (Stack stack in theft.Things)
             {
                 Stack rest = fall ? stack : owner.Bag.Add(stack);
                 if (!rest.IsNothing)
                     lying.Add(loose.Add(rest, feet));
             }
+            // What else was owed had to wait for the thief.
+            owner.TakeOwed();
             return lying;
         }
     }

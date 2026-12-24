@@ -164,6 +164,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - `new SavedWorld(id, name, made)` makes a new World with its objects and Plan.
 - A Guest gets the objects with their Chunk. After any change among them, also in a chest, send `WorldObjects.Pack(chunk)` to those who have that Chunk; their PC calls `ArrivedChunks.ReceiveObjects`.
 - The numbers behind `ObjectKind` and the bytes of `PackedObjects` are in saved Worlds: add new kinds at the end.
+- Lampcaps and glowbuds grow again: the Host keeps one `Regrowth` for the open World, calls `Continue` with the seconds played and everybody who stands in it, and sends the Chunks of what it gives. Heaps, old beds, flat stones and the Street Lamp in the stone are there for each player once (`ObjectType.IsForEach`): give what `Finds` says when `WorldFinds.TakeOnce` says yes. `UseUp` never takes them away.
 - A new character's bag comes from `Bag.ToStartWith()`. A better tool goes on by itself in `Bag.Add`.
 
 ### Light in the World
