@@ -307,14 +307,14 @@ new = 'mustSpit |= hasTurned;'
 [[break]]
 name = "he bites once in a fight"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'hasBitten = mustSpit = mayHop = false;'
-new = 'mustSpit = mayHop = false;'
+old = 'hasBitten = hasSlurped = mustSpit = mayHop = false;'
+new = 'hasSlurped = mustSpit = mayHop = false;'
 
 [[break]]
 name = "he remembers the corner in his next shape"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'hasBitten = mustSpit = mayHop = false;'
-new = 'hasBitten = mayHop = false;'
+old = 'hasBitten = hasSlurped = mustSpit = mayHop = false;'
+new = 'hasBitten = hasSlurped = mayHop = false;'
 
 [[break]]
 name = "he reaches from his middle"

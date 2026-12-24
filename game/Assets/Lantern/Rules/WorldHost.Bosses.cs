@@ -219,6 +219,15 @@ namespace Lantern.Rules
             }));
         }
 
+        // They jumped. Whether there was anything to jump out of.
+        private bool JumpsOut(int player)
+        {
+            List<int> left = bosses.Where(one => one.Value.Snare?.Player == player && Boss.IsLeftByJumping(one.Key)).Select(one => one.Key).ToList();
+            foreach (int boss in left)
+                EndSnare(boss, SnareEnd.Freed, player);
+            return left.Count > 0;
+        }
+
         private bool IsSnared(int player) => bosses.Values.Any(there => there.Snare?.Player == player);
 
         private void EndSnaresOn(int player, SnareEnd how, int? by = null)

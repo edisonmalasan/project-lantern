@@ -13,6 +13,12 @@ namespace Lantern.Rules
         /// <summary>It hurts so much less far than it looks, on every side, so that a near miss is a miss.</summary>
         public const float Margin = 0.15f;
 
+        /// <summary>
+        /// Whether whoever is held fast by this boss gets free by jumping: out of Great-Uncle Gulp, not out of Old Hush's
+        /// Snare.
+        /// </summary>
+        public static bool IsLeftByJumping(int boss) => boss == Uncle.Number;
+
         // A boss has 1, 1 1/3, 2 and 2 2/3 times its health for one to four players (decision 47). In thirds.
         private static readonly int[] Thirds = { 3, 4, 6, 8 };
 

@@ -405,6 +405,61 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoeverIsInsideGreatUncleGulpJumpsOutByThemselves([Values(false, true)] bool isOfTheHost)
+        {
+            Pc wick = Joined(2, 163.5f), reed = isOfTheHost ? JoinedHere(1, 160.5f, With()) : Joined(1);
+            host.SetBoss(new BossState(Uncle.Number, Green.Place, BossPhase.Fighting, now, 2, Uncle.Health, 0));
+            List<(int, int, SnareEnd, int?)> over = HearsOfSnares();
+            Assert.IsFalse(reed.Guest.JumpsOut(reed.Body), "They are in nobody.");
+            host.Snare(Uncle.Number, 1);
+            Play(0.3);
+            Assert.IsFalse(wick.Guest.JumpsOut(wick.Body), "Their friend is in him.");
+            // Somebody holds them, and they dash or are moved at once in there.
+            wick.Guest.Hold(ThreadEnd.OnPlayer(1), wick.Body);
+            Play(0.3);
+            reed.Guest.ShakeOff(reed.Body);
+            Play(0.3);
+            Assert.IsNotNull(host.SnareOf(Uncle.Number));
+
+            Assert.IsTrue(reed.Guest.JumpsOut(reed.Body));
+            Assert.IsEmpty(reed.Guest.Snares, "At once.");
+            Assert.IsFalse(reed.Guest.JumpsOut(reed.Body));
+            Play(0.3);
+            Assert.IsNull(host.SnareOf(Uncle.Number));
+            CollectionAssert.AreEquivalent(new[] { (0, 1, SnareEnd.Freed, (int?)1), (2, 1, SnareEnd.Freed, (int?)1) }, over);
+            Assert.IsEmpty(wick.Guest.Snares);
+        }
+
+        [Test]
+        public void WhoJumpsOutAsHeSpitsHearsOfItNoMore()
+        {
+            Pc wick = Joined(2, 163.5f), reed = Joined(1);
+            host.SetBoss(new BossState(Uncle.Number, Green.Place, BossPhase.Fighting, now, 2, Uncle.Health, 0));
+            host.Snare(Uncle.Number, 1);
+            Play(0.3);
+            List<(int, int, SnareEnd, int?)> over = HearsOfSnares();
+            Assert.IsTrue(reed.Guest.JumpsOut(reed.Body));
+            host.EndSnare(Uncle.Number, SnareEnd.TimeUp);
+            Play(0.5);
+            CollectionAssert.AreEquivalent(new[] { (0, 1, SnareEnd.TimeUp, (int?)null), (2, 1, SnareEnd.TimeUp, (int?)null) }, over);
+        }
+
+        [Test]
+        public void NobodyJumpsOutOfOldHushsSnare()
+        {
+            Pc reed = Joined(1);
+            HushFights();
+            host.Snare(Hush.Number, 1);
+            Play(0.3);
+            Assert.IsFalse(reed.Guest.JumpsOut(reed.Body));
+            Assert.AreEqual(1, reed.Guest.Snares.Count);
+            // Nor by a game that says so all the same.
+            reed.Guest.Pull(ThreadEnd.OnPlayer(1), reed.Body);
+            Play(0.3);
+            Assert.IsNotNull(host.SnareOf(Hush.Number));
+        }
+
+        [Test]
         public void ASnareEndsWhenTheHostSaysSoWhenTheFightIsOverAndWhenTheyLeave()
         {
             Pc reed = Joined(1), wick = Joined(2, 163.5f);

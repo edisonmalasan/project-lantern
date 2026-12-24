@@ -240,16 +240,17 @@ namespace Lantern.Tests.Rules
             var moves = new[]
             {
                 (UncleMove.Flop, UncleShape.Hill), (UncleMove.Pips, UncleShape.Hill), (UncleMove.Pour, UncleShape.Tower), (UncleMove.Topple, UncleShape.Tower),
-                (UncleMove.Clap, UncleShape.Pancake), (UncleMove.Roll, UncleShape.Ball), (UncleMove.LittleFlop, UncleShape.Three), (UncleMove.Bite, UncleShape.Hill)
+                (UncleMove.Clap, UncleShape.Pancake), (UncleMove.Roll, UncleShape.Ball), (UncleMove.LittleFlop, UncleShape.Three), (UncleMove.Bite, UncleShape.Hill),
+                (UncleMove.Slurp, UncleShape.Hill)
             };
             var random = new Random(1);
-            for (int i = 0; i < 32; i++)
+            for (int i = 0; i < 36; i++)
             {
                 (UncleMove move, UncleShape shape) = moves[i % moves.Length];
                 var spot = new Spot(145 + random.Next(38), Ground - 1 + random.Next(2));
                 truth[spot] = truth[spot].Kind == BlockKind.None ? truth[spot].Placed(BlockKind.Timber, BlockShape.Full) : default;
                 host.Changed(spot);
-                float[] targets = move == UncleMove.Pips ? new[] { 150.5f + random.Next(30), 150.5f }.Take(1 + i / 8 % 2).ToArray() : new float[0];
+                float[] targets = move == UncleMove.Pips ? new[] { 150.5f + random.Next(30), 150.5f }.Take(1 + i / moves.Length % 2).ToArray() : new float[0];
                 BossAttack order = host.BossAttacks(Uncle.Number, (int)move, 1, now, 150 + random.Next(25), Order(shape, i % 3 == 0, i % 2 == 0, i % 4, targets));
                 string here = Told(UncleOrders.Strike(order, truth, Green));
                 Play(0.3);
@@ -271,6 +272,7 @@ namespace Lantern.Tests.Rules
             AssertMade(UncleFall.Clap(truth, Green, 16, 164, right), UncleMove.Clap, Order(UncleShape.Pancake, right));
             AssertMade(UncleFlop.Little(truth, Green, 164, right), UncleMove.LittleFlop, Order(UncleShape.Three, right));
             AssertMade(new UncleBite(Green, 8, 164, right), UncleMove.Bite, Order(UncleShape.Hill, right, thingsOut: 3));
+            AssertMade(new UncleSlurp(Green, 8, 6, 164, right), UncleMove.Slurp, Order(UncleShape.Hill, right, thingsOut: 3));
             foreach (bool hasNotch in new[] { false, true })
             {
                 AssertMade(UncleFall.Topple(truth, Green, 163.5f, right, hasNotch), UncleMove.Topple, Order(UncleShape.Tower, right, hasNotch));
@@ -343,7 +345,7 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(MadeOf(UncleMove.Pips, 164, Order(UncleShape.Hill)), "At nobody.");
             Assert.IsNull(MadeOf(UncleMove.Pips, 164, Order(UncleShape.Hill, targets: new[] { 150f, 160, 170 })));
             Assert.IsNull(MadeOf(UncleMove.Flop, 164, Order(UncleShape.Hill, targets: 150)));
-            Assert.IsNull(MadeOf(UncleMove.Slurp, 164, Order(UncleShape.Hill)));
+            Assert.IsNull(MadeOf(UncleMove.Slurp, 164, Order(UncleShape.Tower)));
         }
     }
 }

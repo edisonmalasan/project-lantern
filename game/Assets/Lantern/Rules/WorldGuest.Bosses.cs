@@ -50,6 +50,21 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        /// <summary>
+        /// This player jumps while a boss holds them. False if that does not free them. True: they are free at once, and
+        /// SnareOver is not said for them any more. The Host hears that they have pulled themselves out.
+        /// </summary>
+        public bool JumpsOut(Body player)
+        {
+            List<int> left = snares.Where(one => one.Value.Player == Player && Boss.IsLeftByJumping(one.Key)).Select(one => one.Key).ToList();
+            if (!IsIn || left.Count == 0)
+                return false;
+            foreach (int boss in left)
+                snares.Remove(boss);
+            Ask(MessageKind.Pull, player, writer => Messages.Write(writer, ThreadEnd.OnPlayer(Player)));
+            return true;
+        }
+
         // Whether it was about bosses.
         private bool HearOfBosses(MessageKind kind, BinaryReader reader)
         {

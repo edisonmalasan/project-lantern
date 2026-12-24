@@ -40,7 +40,7 @@ namespace Lantern.Rules
 
     /// <summary>
     /// The Host's: what he does next, when, and to whom. He keeps each shape for a while and then pours himself out. From
-    /// half his health he bites a hole of his own first, and leaves everybody time to spoil it.
+    /// half his health he slurps and then bites a hole of his own first, and leaves everybody time to spoil it.
     /// </summary>
     public sealed class UncleChooser
     {
@@ -51,6 +51,8 @@ namespace Lantern.Rules
         // The last: when the last little flop is over, with its Open time.
         private double shapeSince, nextAt, littleIsOver;
         private bool hasPoured, hasBitten, mustSpit, mayHop;
+        // In this round, and in the last one.
+        private bool hasSlurped, slurpedLast;
         private UncleMove last;
         private (int Wide, int High) box;
 
@@ -67,7 +69,7 @@ namespace Lantern.Rules
         public void Begin(double now)
         {
             turns.Forget();
-            hasPoured = false;
+            hasPoured = slurpedLast = false;
             Becomes(new UncleForm(UncleShape.Hill, false, 0), now, isBelowHalf: false);
             nextAt = now + Boss.FirstAttack;
         }
@@ -78,7 +80,7 @@ namespace Lantern.Rules
             Shape = form.Shape;
             box = form.Box;
             shapeSince = now;
-            hasBitten = mustSpit = mayHop = false;
+            hasBitten = hasSlurped = mustSpit = mayHop = false;
             done.Clear();
             turns.ForgetMoves();
             nextAt = now + RestFor(isBelowHalf);
@@ -93,7 +95,7 @@ namespace Lantern.Rules
             nextAt = now + (last == UncleMove.Bite ? Uncle.AfterBite : RestFor(isBelowHalf));
             mustSpit = hasTurned;
             // After a bite he stays beside the hole that his wave is to find.
-            mayHop = last == UncleMove.Flop || last == UncleMove.Pips && Shape == UncleShape.Hill;
+            mayHop = last == UncleMove.Flop || last == UncleMove.Slurp || last == UncleMove.Pips && Shape == UncleShape.Hill;
         }
 
         /// <summary>For so many seconds from now he may hop, for UncleWalk.Hop: only the hill does, and only in his rests.</summary>
@@ -127,8 +129,9 @@ namespace Lantern.Rules
             {
                 // For that he is a hill again.
                 Shape = UncleShape.Hill;
-                hasBitten = true;
-                turn = AtTheNearest(UncleMove.Bite, bodies, near);
+                bool slurps = Slurps(near.Count == 1);
+                hasBitten = !slurps;
+                turn = AtTheNearest(slurps ? UncleMove.Slurp : UncleMove.Bite, bodies, near);
             }
             else
             {
@@ -140,6 +143,15 @@ namespace Lantern.Rules
             if (last != UncleMove.LittleFlop)
                 nextAt = double.PositiveInfinity;
             return turn;
+        }
+
+        // Once before each bite, and for whoever is alone every other time.
+        private bool Slurps(bool isAlone)
+        {
+            if (hasSlurped)
+                return false;
+            hasSlurped = true;
+            return slurpedLast = !isAlone || !slurpedLast;
         }
 
         private UncleTurn AsAHill(IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near)

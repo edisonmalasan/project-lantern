@@ -182,13 +182,16 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A blow of a player, on one of his bodies or on the bulge there. Tell it after Passes of the same step.
+        /// isFromInside: whoever strikes is inside him. However many reasons there are, it counts double and no more.
         /// </summary>
-        public UncleNews Hurt(int body, int damage, bool isOnBulge)
+        public UncleNews Hurt(int body, int damage, bool isOnBulge, bool isFromInside = false)
         {
             if (!left.ContainsKey(body))
                 return UncleNews.None;
             isOnBulge &= Bulge != UncleThing.None && body == holder;
-            if (doubleFor > 0 || isOnBulge && threads > 0)
+            if (isFromInside)
+                damage *= Uncle.BlowFromInside;
+            else if (doubleFor > 0 || isOnBulge && threads > 0)
                 damage *= Uncle.HeldBlow;
             left[body] -= damage;
             bool isGone = left[body] <= 0;

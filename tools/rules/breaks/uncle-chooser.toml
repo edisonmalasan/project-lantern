@@ -102,8 +102,8 @@ new = 'else if (isBelowHalf && !hasBitten)'
 [[break]]
 name = "he bites and bites"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = '                hasBitten = true;'
-new = ''
+old = 'hasBitten = !slurps;'
+new = 'hasBitten = false;'
 
 [[break]]
 name = "a new waking remembers whose turn it was"
@@ -138,8 +138,8 @@ new = ''
 [[break]]
 name = "a new waking remembers the last Pour"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = '            hasPoured = false;'
-new = ''
+old = 'hasPoured = slurpedLast = false;'
+new = 'slurpedLast = false;'
 
 [[break]]
 name = "as a hill he only flops"

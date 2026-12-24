@@ -46,6 +46,21 @@ namespace Lantern.Rules
 
         public const float LittleWarning = 0.6f, LittleFar = 3, LittleHigh = 2, LittleTakes = 0.3f, LittleOpen = 1;
 
+        /// <summary>He breathes in: how far in front of him, how fast that draws, for how long, and from how near one goes in.</summary>
+        public const float SlurpWarning = 1.2f, SlurpFar = 10, SlurpSpeed = 3, SlurpTakes = 1.5f, SlurpCatches = 1.5f;
+
+        /// <summary>How long he is Open after it, and if a friend has pulled somebody out of him.</summary>
+        public const float SlurpOpen = 1, SlurpOpenPulled = 2;
+
+        /// <summary>What going in costs, once. Whoever has no more than that is not swallowed.</summary>
+        public const int SlurpDamage = 26;
+
+        /// <summary>So long somebody is inside him, in a bubble so wide and high. Then he spits them out, so high.</summary>
+        public const float Inside = 3, BubbleWide = 6, BubbleHigh = 4, SpitsHigh = 10;
+
+        /// <summary>So much every blow from inside him counts.</summary>
+        public const int BlowFromInside = 2;
+
         public const int BiteSize = 5;
         public const float BiteWarning = 0.8f, BiteOpen = 1;
 

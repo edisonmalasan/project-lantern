@@ -269,6 +269,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlowFromInsideHimCountsDoubleAndNeverMore()
+        {
+            uncle.Hurt(0, 10, isOnBulge: false, isFromInside: true);
+            Assert.AreEqual(1030, uncle.Health);
+            ToTheCart();
+            Play(Step, threads: 1);
+            uncle.Hurt(0, 10, isOnBulge: true, isFromInside: true);
+            Assert.AreEqual(767, uncle.Health);
+        }
+
+        [Test]
         public void AloneEveryBlowCountsDoubleForTwoSecondsAfterwards()
         {
             ToTheCart();

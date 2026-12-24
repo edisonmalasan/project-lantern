@@ -137,21 +137,52 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void FromHalfHisHealthHeBitesThreeSecondsBefore()
+        public void FromHalfHisHealthHeSlurpsAndBitesThreeSecondsBefore()
         {
             List<UncleMove> first = Play(100, 122, true, Ann).Select(one => one.Turn.Move).ToList();
             Assert.AreEqual(UncleMove.Pour, first.Last());
             CollectionAssert.DoesNotContain(first, UncleMove.Bite, "The first Pour shows the rule.");
+            CollectionAssert.DoesNotContain(first, UncleMove.Slurp);
             for (int round = 0; round < 2; round++)
             {
                 double since = 200 + 100 * round;
                 Becomes(UncleShape.Tower, since, true);
-                List<(double At, UncleTurn Turn)> turns = Play(since, since + 27, true, Ann, Ben).Where(one => one.At >= since + 20).ToList();
-                CollectionAssert.AreEqual(new[] { UncleMove.Bite, UncleMove.Pour }, turns.Take(2).Select(one => one.Turn.Move));
-                CollectionAssert.AreEqual(new[] { 2 }, turns[0].Turn.Targets);
-                Assert.AreEqual(4, turns[1].At - turns[0].At, 0.11, "A second of biting and three to spoil it.");
+                List<(double At, UncleTurn Turn)> turns = Play(since, since + 30, true, Ann, Ben).Where(one => one.At >= since + 20).ToList();
+                CollectionAssert.AreEqual(new[] { UncleMove.Slurp, UncleMove.Bite, UncleMove.Pour }, turns.Take(3).Select(one => one.Turn.Move));
+                Assert.IsTrue(turns.All(one => one.Turn.Targets.Single() == 2), "All of it goes to the nearest.");
+                Assert.AreEqual(1.8, turns[1].At - turns[0].At, 0.11, "A second of slurping and a rest.");
+                Assert.AreEqual(4, turns[2].At - turns[1].At, 0.11, "A second of biting and three to spoil it.");
                 Assert.AreEqual(UncleShape.Hill, chooser.Shape, "For that he is a hill again.");
             }
+        }
+
+        // The moves of one round below half his health, from the end of his 20 seconds to his Pour.
+        private string Round(double since, params BossPlayer[] players)
+        {
+            Becomes(UncleShape.Tower, since, true);
+            List<UncleMove> moves = Play(since, since + 30, true, players).Where(one => one.At >= since + 20).Select(one => one.Turn.Move).ToList();
+            return string.Join(" ", moves.Take(moves.IndexOf(UncleMove.Pour) + 1));
+        }
+
+        [Test]
+        public void ForWhoeverIsAloneHeSlurpsHalfAsOften()
+        {
+            const string With = "Slurp Bite Pour", Without = "Bite Pour";
+            Play(100, 122, true, Ann);
+            BossPlayer benIsDown = At(2, 40, isDown: true);
+            CollectionAssert.AreEqual(new[] { With, Without, With, Without }, new[]
+            {
+                Round(200, Ann), Round(300, Ann, benIsDown), Round(400, Ann, benIsDown), Round(500, Ann)
+            });
+            // With a friend every time, and what he did then counts for whoever is alone after it.
+            CollectionAssert.AreEqual(new[] { With, With, Without, With }, new[]
+            {
+                Round(600, Ann, Ben), Round(700, Ann, Ben), Round(800, Ann), Round(900, Ann)
+            });
+            // He wakes anew.
+            chooser.Begin(1000);
+            Play(1000, 1022, true, Ann);
+            Assert.AreEqual(With, Round(1100, Ann));
         }
 
         [Test]
@@ -256,9 +287,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(UncleMove.Pour, Next(122, true, Ann).Value.Move);
             Becomes(UncleShape.Hill, 126, true);
             Assert.AreEqual(0, chooser.HopsFor(126), "He has just climbed out.");
-            Assert.AreEqual(UncleMove.Bite, Next(146, true, Ann).Value.Move);
+            Assert.AreEqual(UncleMove.Slurp, Next(146, true, Ann).Value.Move);
             chooser.Over(148, true);
-            Assert.AreEqual(0, chooser.HopsFor(148));
+            Assert.AreEqual(0.8f, chooser.HopsFor(148), 1e-5f, "A rest like any other.");
+            Assert.AreEqual(UncleMove.Bite, Next(149, true, Ann).Value.Move);
+            chooser.Over(151, true);
+            Assert.AreEqual(0, chooser.HopsFor(151));
         }
 
         [TestCase(UncleShape.Tower, 4, UncleMove.Topple, 17)]

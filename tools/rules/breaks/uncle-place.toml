@@ -213,13 +213,13 @@ new = 'Enumerable.Range(1, Uncle.Things)'
 [[break]]
 name = "he hops as soon as he stands"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'hasBitten = mustSpit = mayHop = false;'
-new = 'hasBitten = mustSpit = false;'
+old = 'hasBitten = hasSlurped = mustSpit = mayHop = false;'
+new = 'hasBitten = hasSlurped = mustSpit = false;'
 
 [[break]]
 name = "he hops away from his bite"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'mayHop = last == UncleMove.Flop || last == UncleMove.Pips && Shape == UncleShape.Hill;'
+old = 'mayHop = last == UncleMove.Flop || last == UncleMove.Slurp || last == UncleMove.Pips && Shape == UncleShape.Hill;'
 new = 'mayHop = Shape == UncleShape.Hill;'
 
 [[break]]
@@ -231,8 +231,8 @@ new = 'last == UncleMove.Pips'
 [[break]]
 name = "after Pips he stays"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'last == UncleMove.Flop || last == UncleMove.Pips && Shape == UncleShape.Hill'
-new = 'last == UncleMove.Flop'
+old = 'mayHop = last == UncleMove.Flop || last == UncleMove.Slurp || last == UncleMove.Pips && Shape == UncleShape.Hill;'
+new = 'mayHop = last == UncleMove.Flop || last == UncleMove.Slurp;'
 
 [[break]]
 name = "he hops while he attacks"

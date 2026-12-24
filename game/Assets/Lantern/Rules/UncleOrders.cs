@@ -107,6 +107,7 @@ namespace Lantern.Rules
                 (UncleMove.Clap, UncleShape.Pancake, 0) => UncleFall.Clap(world, green, wide, from, right),
                 (UncleMove.Roll, UncleShape.Ball, 0) => new UncleRoll(world, green, from, right, form.HasNotch),
                 (UncleMove.LittleFlop, UncleShape.Three, 0) => UncleFlop.Little(world, green, from, right),
+                (UncleMove.Slurp, UncleShape.Hill, 0) => new UncleSlurp(green, wide, high, from, right),
                 (UncleMove.Bite, UncleShape.Hill, 0) => new UncleBite(green, wide, from, right),
                 _ => null
             };

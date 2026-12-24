@@ -148,6 +148,12 @@ namespace Lantern.Rules
         // A tap: the thread flies out, ends, and what it touched comes to them.
         private void Pull(Asked asked, ThreadEnd end)
         {
+            if (end.Equals(ThreadEnd.OnPlayer(asked.Player)))
+            {
+                // On their PC it is over already, so nothing is asked but whether they were held.
+                Finish(asked, JumpsOut(asked.Player) ? Refusal.None : Refusal.NothingThere);
+                return;
+            }
             Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayPull(asked, end);
             Guest friend = end.To == ThreadTo.Player && refusal == Refusal.None ? guests[end.Id] : null;
             // It also is their letting go, whatever is said to the pull.
