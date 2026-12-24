@@ -213,7 +213,7 @@ The far city behind holes is there already (`Resources/Room`).
 
 ## (c) Icons
 
-Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity frames](../rarities.png). They are drawn anew and larger in their parts, not made smaller from the pictures above. The same icon lies on the ground as a dropped thing, 0.5 of a Block large, so there are no other pictures for that.
+Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity frames](../rarities.png). **All drawn:** [icons-group.png](icons-group.png). Script: [icons.mjs](icons.mjs). In the bag they are shown as they are in the file; lying on the ground the game lights them like everything *lit*. They are drawn anew and larger in their parts, not made smaller from the pictures above. The same icon lies on the ground as a dropped thing, 0.5 of a Block large, so there are no other pictures for that.
 
 <!-- icons -->
 | Name | In the code | Ticket | Name | In the code | Ticket |
@@ -252,7 +252,7 @@ Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity 
 
 ## (d) The first three Mobs
 
-Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheet shows all twelve poses put together, and a file `poses.json` says how each part lies in them. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
+Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheet, [mobs-group.png](mobs-group.png), shows all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
 
 <!-- mobs -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -261,10 +261,10 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | `trundler-wheel` | Wheel with felt | 0.6 x 0.6 | 96 x 96 | middle | 1 | lit | #48 | Two of them; the game turns them |
 | `trundler-lamp` | Its lamp eye: usual, narrow (warning, attack), swirl (stunned), half shut (rest) | 0.5 x 0.5 | 80 x 80 | middle | 4 | own light | #48 |  |
 | `trundler-danger` | The front that will hurt: red, 3 or 4 large teeth pointing forward | 0.6 x 1.1 | 96 x 176 | middle | 1 | own light | #48 |  |
-| `snipper-blade` | Wick Snipper: one blade with its foot. The other is this one turned round | 0.5 x 1.4 | 80 x 224 | middle | 1 | lit | #48 |  |
+| `snipper-blade` | Wick Snipper: one blade, with its point down. The other is its mirror picture | 0.5 x 1.4 | 80 x 224 | rivet hole | 1 | lit | #48 | 0,0 is the hole of the rivet, 0.4 from the top: the game turns it there |
 | `snipper-rivet` | The rivet, with its eye: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #48 |  |
 | `snipper-grip` | Handle ring | 0.5 x 0.6 | 80 x 96 | middle | 1 | lit | #48 |  |
-| `snipper-danger` | The cutting edge that will hurt: pink, one long smooth clock hand, point forward | 0.3 x 1 | 48 x 160 | middle | 1 | own light | #48 |  |
+| `snipper-danger` | The cutting edge that will hurt: pink, one long smooth clock hand, point forward | 0.3 x 1 | 48 x 160 | round end | 1 | own light | #48 | 0,0 is its round end, 0.12 from the top. It lies along the blade that cuts |
 | `downpipe-head` | Downpipe: the elbow with its mouth: usual, swollen (warning), spitting, dripping (rest) | 1 x 1 | 160 x 160 | middle | 4 | lit | #48 |  |
 | `downpipe-eye` | Its lamp eye: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #48 |  |
 | `downpipe-neck` | One piece of its neck | 0.6 x 0.5 | 96 x 80 | middle | 1 | lit | #48 | Repeated as far as it leans out |
@@ -388,4 +388,4 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** group (a) has its PASS, all of it. Of group (b) the way of painting, the chest, the workbench and the lamp have it too; all others are with them now.
+**Art Director:** group (a) has its PASS, all of it. So have 45 of the 46 names of group (b) and 49 of the 55 icons. With them now: `buried-lamp` with its light and six icons once more ([again.png](again.png)), and all of group (d). The sheets of groups (b) and (c) still show those seven as they were; they are painted again when all have their PASS.
