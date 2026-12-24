@@ -461,7 +461,7 @@ Pieces no Mob drops need 10, about 5 Mobs. All need the stage's metal as well.
 
 ### Accessories
 
-- **Three slots at first, five by the end.** The fourth comes from Neverback, the fifth when the World changes.
+- **Three slots at first, five by the end.** The fourth comes from the evil's boss, the fifth from The Long Herd, when the World changes ([all seven](gear-and-growing.md#slots-three-to-seven)).
 - **Kinds:** moving, thread, light, safety, finding. At most two of the same kind, so nobody fills all five with one thing.
 - **Joining:** two Accessories can be joined at the Clock Bench into one that does both and fills one slot. Only once, so no endless chains.
 - **Never allowed:** one that stops a boss's hit, one that removes a warning, one that makes the thread longer than the camera shows.
@@ -507,15 +507,15 @@ Already ours: *Good Catch* (hold a wall for a second), *Tail Feather* (turn once
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 First evening | none | 100 | 0 | 20 | 20% | 20% | 10 | 30 (3) | – | – |
 | 2 First metal | Old Hush | 120 | 10 | 26 | 20% | 26% | 14 | 40 (3) | 1,050 | 2.3 min |
-| 3 Cold ground | Neverback | 140 | 20 | 34 | 20% | 25% | 20 | 70 (4) | 2,100 | 2.7 |
-| 4 Black water | The Little Minute | 160 | 30 | 42 | 20% | 25% | 28 | 110 (4) | 3,200 | 3.0 |
-| 5 The turn | Long Patience | 200 | 50 | 60 | 20% | 29% | 40 | 160 (4) | 4,900 | 3.1 |
+| 3 Cold ground | The evil's boss | 140 | 20 | 34 | 20% | 25% | 20 | 70 (4) | 2,100 | 2.7 |
+| 4 Black water | Put Together Wrong | 160 | 30 | 42 | 20% | 25% | 28 | 110 (4) | 3,200 | 3.0 |
+| 5 The turn | The Long Herd | 200 | 50 | 60 | 20% | 29% | 40 | 160 (4) | 4,900 | 3.1 |
 | **The World changes** | | | | | | | | | | |
-| 6 High wind | Brass Contrary | 240 | 70 | 82 | 20% | 27% | 56 | 250 (5) | 7,600 | 3.2 |
-| 7 The Heartworks | The Two Who Went Up | 270 | 85 | 100 | 20% | 24% | 78 | 390 (5) | 11,000 | 3.4 |
+| 6 High wind | The three machines, each | 240 | 70 | 82 | 20% | 27% | 56 | 250 (5) | 7,600 | 3.2 |
+| 7 The Heartworks | Late Bloomer | 270 | 85 | 100 | 20% | 24% | 78 | 390 (5) | 11,000 | 3.4 |
 | 8 Midnight | The Keeper | 300 | 100 | 120 | 20% | 24% | 110 | 550 (5) | 18,500 | 4.0 |
 
-- **The boss names are places in a line.** Ticket #18 decides which bosses live on in the new game. The numbers hold for any boss in that place.
+- **The numbers hold for any boss in that place** of [the line](bosses-and-their-weapons.md#1-the-line). Long Patience too stands in stage 7 now: his 4,900 health are from his old place and rise to 11,000 when his new body is made (step 7).
 - **Heavy hits do double.** In gear one stage old a heavy hit costs up to 58%, and two stages old up to 79%. So nothing from up to two stages ahead kills you from full health in one hit.
 - **Boss times** are for one player who has learned the fight, with the usual Tuning, Pin and potion of that stage. All 25 bosses, one to four players and the strongest build are in [the balance](balance.md), which a script calculates. They rest on our Bell estimate: a practised player really lands about 16% of the swings they could make. First tries take longer. **This guess carries the whole column and needs the playtest.**
 - **More players:** a boss has a third more health for two, as our Bell does today (60 alone, 80 for two), twice as much for three, and two and two thirds times as much for four. So a group of any size needs two thirds of the time one player needs. Ordinary mobs and mini bosses do not grow.

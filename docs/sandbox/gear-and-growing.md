@@ -125,9 +125,9 @@ By the Game Designer, 2026-12-24. **The rule: a lamp made of the place.** Which 
 | 2 | **Brass pick** | 2 | 10 brass, 4 timber | 3.5 | 1.75 | – | 5 |
 | 3 | **Bell pick** | 3 | as it is | 4 | 2 | hard: dark granite, cold iron, blue copper | 1 |
 | 4 | **Blue pick** | 4 | 10 blue copper, 2 springs | 4.5 | 2.5 | – | 5 |
-| 5 | **Scale pick** | 5 | as it is | 5 | 3 | deep: singing nickel | 4 |
+| 5 | **Bone pick** | 5 | as it is | 5 | 3 | deep: singing nickel | 4 |
 | 6 | **Thunder pick** | 6 | 10 thunder tin, 10 magnet iron | 5.5 | 3.5 | – | 7 |
-| 7 | **Vane pick** | 7 | as it is | 6 | 4 | hardest: clock silver, slag brick, cog brass | 7 |
+| 7 | **Machine pick** | 7 | as it is | 6 | 4 | hardest: clock silver, slag brick, cog brass | 7 |
 | 8 | **Works pick**, fells trees too | 7 | 8 clock silver, 4 pattern cards, 4 type metal, 4 talking wire | 6.5 | 4.5 | – | 8 |
 | 9 | **Sun pick** | 8 | 10 medal brass, 8 dawn metal | 7 | 5 | star brass | 8 |
 | 10 | **Quarter picks**, four that look different and dig the same | 8 | 8 quarters of one kind, 6 dawn metal | 8 | 6 | – and reach +2 | 8 |
@@ -157,7 +157,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 
 **How speeds add up:** `speed × (100 + sum) ÷ 100`. The sum is Tuning *Snappy* 10, Miner's potion 25, Cellar stew 10, *Second Wrist* 15, Cellar set 15, so 75 at best. **Then cut to 8.5 Blocks a second,** because running is 9 and digging must never overtake it.
 
-**Tests:** Vane pick, sum 75, loose: 6 × 1.75 = 10.5, cut to 8.5. The same in clock silver: 4 × 1.75 × ⅔ = 4.67. Brass pick at dark granite: a *clack*, a spark, no damage to the Block, and the words "needs power 3".
+**Tests:** Machine pick, sum 75, loose: 6 × 1.75 = 10.5, cut to 8.5. The same in clock silver: 4 × 1.75 × ⅔ = 4.67. Brass pick at dark granite: a *clack*, a spark, no damage to the Block, and the words "needs power 3".
 
 ### Wood
 
@@ -294,8 +294,8 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | Slot | Opens with | Step |
 |---|---|---|
 | 1 to 3 | from the start | 3 |
-| 4 | Neverback | 3 |
-| 5 | Long Patience | 6 |
+| 4 | **The evil's boss** (The Last Bite or The Raw Nerve) | 3 |
+| 5 | **The Long Herd**, with the Turning Point | 6 |
 | 6 | **Late Bloomer** | 7 |
 | 7 | **The Keeper** | 8 |
 

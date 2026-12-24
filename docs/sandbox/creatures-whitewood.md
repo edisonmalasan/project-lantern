@@ -1,6 +1,6 @@
 # The creatures of the Whitewood
 
-Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). No numbers yet; nothing drawn or played; new names are not searched.
+Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). **The first six in numbers:** [here](first-lands-mobs.md). Nothing drawn or played; new names are not searched.
 
 **What holds the Whitewood together: the cold keeps things.** Nothing is lost here; it is only frozen where it was: a skating pond, last summer, somebody's warm room behind a window. So **every creature here has something warm, small and living in the middle of all the ice,** and that is mostly its weak place too.
 

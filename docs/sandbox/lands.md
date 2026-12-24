@@ -23,17 +23,17 @@ Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md),
 | **The Long Meadow** | Forest | sunny, friendly, windy | High grass, oaks, streams, cottages, a mill. Blue sky, big white clouds. At night fireflies and a wide starry sky | None: here you learn. Tall trees are the first hooks | Great-Uncle Gulp; Tall Goodnight; Nobody Home | Oak, moss wool, jelly, dandelion down | 2 |
 | **The Whitewood** | Snow, underground ice | crisp, quiet, sparkling | Snowy firs, frozen lakes, green lights in the night sky. Below: blue ice halls with things frozen in them | Ice: you slide and keep your speed | Slow Winter | Fir, ice, fur, cold iron | 2, boss 6 |
 | **The Singing Dunes** | Desert, underground desert | hot, wide, golden | Dunes, cactus, bones of giants, half a buried city of sandstone. Below: burrows and old tombs | Sand falls and slides; a sandstorm pushes you | Neverback | Sandstone, scale, bone, cactus | 2, boss 3 |
-| **The Two Shores** | Ocean | breezy, salty, playful | White beach, palms, rock pools, a striped lighthouse. Under water: coral, kelp, wrecks | You swim; the tide comes and goes | Lost Property; The One That Got Away | Coral, shell, driftwood, pearl | 3 |
-| **The Big Green** | Jungle, underground jungle | loud, wet, crowded | Giant trees, waterfalls, flowers as big as a door. Below: green caves full of roots | Vines to climb, thorns that hold the thread | The Carried Queen; Late Bloomer | Living wood, thorn, honey, nectar | 4 |
+| **The Two Shores** | Ocean | breezy, salty, playful | White beach, palms, rock pools, a striped lighthouse. Under water: coral, kelp, wrecks | You swim; the tide comes and goes | Lost Property; The One That Got Away | Coral, shell, driftwood, pearl | 4a |
+| **The Big Green** | Jungle, underground jungle | loud, wet, crowded | Giant trees, waterfalls, flowers as big as a door. Below: green caves full of roots | Vines to climb, thorns that hold the thread | The Carried Queen; Late Bloomer | Living wood, thorn, honey, nectar | 4a |
 | **The Bad Orchard** (evil 1) | Corruption | sweet, sticky, rotten | An orchard gone bad: apples as big as houses, brown and soft, wasps' holes, white threads of mould | Soft ground gives way under you | The Last Bite | Pips, mould silk, vinegar | 3 |
-| **The Throat** (evil 2) | Crimson | warm, wet, wrong | The ground is alive: gums, teeth, hairs, a slow heartbeat underfoot | The ground twitches where you run and is still where you walk | The Raw Nerve | Tooth, sinew, pale jelly | 4 |
+| **The Throat** (evil 2) | Crimson | warm, wet, wrong | The ground is alive: gums, teeth, hairs, a slow heartbeat underfoot | The ground twitches where you run and is still where you walk | The Raw Nerve | Tooth, sinew, pale jelly | 4b |
 | **The Hurry** (after) | The Hallow | bright, pretty, too fast | Glass trees, mother-of-pearl grass, a sky in many pale colours. Everything bounces | Everything goes faster, you too | Gone Already; Shall We? | Prism glass, mane hair, hurry dust | 6 |
 | **The Lampcaps** | Glowing Mushroom | dreamy, soft, blue-green | A forest of glowing caps in great caves, and on top only where players plant them; spores that drift like snow | Caps throw you up | Sixty of Us | Lampcap, spore, threads | 3 |
-| **The Locked Library** | Dungeon | grand, dusty, scholarly | A sunken university: shelves to the ceiling, reading lamps, skeletons who never stopped studying | Its walls cannot be dug before its boss is beaten | Put Together Wrong; House Rules | Bone, vellum, ink | 4, again 7 |
-| **The Toad Court** | Jungle Temple | proud, wet, full of tricks | A round city of smooth yellow stone: bowls within bowls, spouts, canals and terraces like lily pads. An old people of toads lives there still | Traps everywhere, and all of them can be used against others | Long Patience | Sunstone, green glaze, pond bronze | 7 |
-| **The Low Fires** | Underworld | roaring, huge, dangerous | Black rock, rivers of molten rock, roofless houses, a sky of smoke with no top | Molten ground; hot air carries you up | The Long Herd | Ember ore, horn, ash glass | 5 |
-| **The High Islands** | Sky, Floating Islands | airy, white, free | Green islands on clouds, waterfalls that end in the air, sun above and rain below | Wind: gusts push you, a thread holds you | Crosswind | Feather, cloud, storm glass | 5, boss 7 |
-| **The Black Above** | Space | silent, cold, wide | Stars close enough to touch, broken moons, thin grey ground | You fall slowly and jump high | All About Me | Star iron, moon dust | 8 |
+| **The Locked Library** | Dungeon | grand, dusty, scholarly | A sunken university: shelves to the ceiling, reading lamps, skeletons who never stopped studying | Its walls cannot be dug before its boss is beaten | Put Together Wrong; House Rules | Bone, vellum, ink | 4b, again 7b and 8a |
+| **The Toad Court** | Jungle Temple | proud, wet, full of tricks | A round city of smooth yellow stone: bowls within bowls, spouts, canals and terraces like lily pads. An old people of toads lives there still | Traps everywhere, and all of them can be used against others | Long Patience | Sunstone, green glaze, pond bronze | 7b |
+| **The Low Fires** | Underworld | roaring, huge, dangerous | Black rock, rivers of molten rock, roofless houses, a sky of smoke with no top | Molten ground; hot air carries you up | The Long Herd | Ember ore, horn, ash glass | 6 |
+| **The High Islands** | Sky, Floating Islands | airy, white, free | Green islands on clouds, waterfalls that end in the air, sun above and rain below | Wind: gusts push you, a thread holds you | Crosswind | Feather, cloud, storm glass | 5b, boss 7a |
+| **The Black Above** | Space | silent, cold, wide | Stars close enough to touch, broken moons, thin grey ground | You fall slowly and jump high | All About Me | Star iron, moon dust | 8a |
 | **The Caverns** | Cavern | deep, dark, curious | Ordinary caves everywhere under the lands: dripstone, underground lakes, old mine props, gems | Nothing special: dark, deep and full of finds | The Other Two | Stone, ores, gems | 2 |
 | **The Sunk City** | none: ours | odd, tender, a little sad | The drowned clockwork city under the meadow, with its lamps, pipes and one belfry that sticks out of the grass | Pipes, lifts and ledges move with the clock | Old Hush; it also built the three machines | Scrap, brass, cogs, oil | 1 |
 
@@ -178,8 +178,8 @@ Every small land of Terraria has ours, each with a rule of its own. Those with a
 | **The Hanging Rain** | The Aether | one, far to one side | Rain that stopped in mid-air under a sky with too many moons, over a pool without a bottom | **The drops are steps.** What you throw into the pool comes back as something else that is worth the same | **Still Drop:** one of the drops has a fish in it, and swims off, drop and all. **Backwards Bird:** it flies tail first, and its lost feathers come back to it. What it did last, it takes back, hits too | 3 |
 | **Old Bones** † | Graveyard | 6 memorial lamps | Mist, crooked stones, crows | **Nothing here harms who walks.** Run, and you are taken for something to chase | **Stubborn Stone:** a memorial stone that keeps turning so that you can read it, and so stands in every way. The line on it is about you. **Mist Dog:** a collar, a lead and a wagging in the mist. Take the lead, and it brings you to your last lamp | 5 |
 | **A Town of Ours** † | Town | 3 Residents near each other | Bunting between the roofs, smoke, lit windows, somebody humming | **No Mob crosses the line of the lamps** ([a town](living-world.md#a-town-step-5)) | Both are kind. **The Gossip:** a flock of folded notes that flutters from house to house. Catch one, and you know what somebody wishes for. **Chimney Cat:** a cat of smoke on every chimney where somebody is at home | 5 |
-| **The Cinder Grove** | Ash Forest | Low Fires, at both ends | Grey trees with leaves of ash, very quiet. A breath, and a tree is gone | **What you touch falls to dust,** once. Each way through can be used by one | **Charcoal Stub:** a burnt tree stump on its roots, worn to a point like a pencil. Where it walks it draws a line, and a line burns when it is finished. Rub out a piece. **Slow Ember:** a flower that opens when somebody whispers, and shoots when somebody shouts | 5 |
-| **Honeypot Nest** | Bee Hive | Big Green, below | Golden halls. Ants with bellies full of honey hang from the roof like lamps | Honey holds you, and heals you while it does | Honey Ant, Hanging Pot | 4 |
+| **The Cinder Grove** | Ash Forest | Low Fires, at both ends | Grey trees with leaves of ash, very quiet. A breath, and a tree is gone | **What you touch falls to dust,** once. Each way through can be used by one | **Charcoal Stub:** a burnt tree stump on its roots, worn to a point like a pencil. Where it walks it draws a line, and a line burns when it is finished. Rub out a piece. **Slow Ember:** a flower that opens when somebody whispers, and shoots when somebody shouts | 6 |
+| **Honeypot Nest** | Bee Hive | Big Green, below | Golden halls. Ants with bellies full of honey hang from the roof like lamps | Honey holds you, and heals you while it does | Honey Ant, Hanging Pot | 4a |
 | **The White Stage** | Marble Cave | Caverns | White halls and broken columns, a theatre of statues | **The curtain:** it falls every minute, and when it rises the scene has changed | Chorus, Lady Stone-Eye | 5 |
 | **The Black Steps** | Granite Cave | Caverns | Six-sided pillars of black basalt with blue sparks between them | Pillars sink under you and lift their neighbour | Pillar Man, Hopscotch | 5 |
 | **The Webs** | Spider Nest | Caverns | Grey curtains of web, wrapped bundles, eggs | Threads hold you, and yours holds on theirs | Lace Maker, Bundle | 3 |
@@ -221,7 +221,7 @@ Terraria's lands are always there, because the way to the ending goes through th
 
 - **The Small World is too narrow by a little** (all of it guesses). The Level Designer counted 1,940 columns with the Lampcaps on top; under ground they save 120. So 1,820, one land of ours 220, mixing strips about 110: **2,150 of 2,000.** For the Level Designer to solve: narrower lands, or 2200 columns.
 - **The seed can be asked for** when a World is made: "with the Picnic".
-- **Building order, my proposal:** the first playable World first. Then the **Leaf Deep,** the cheapest of the six and the most different picture, with step 3. Then the Lost Coat (4), the Picnic (5), the Lightning Fields (6), the Loud Range (7), the Loose Fen (8).
+- **When each is built:** [the roadmap](roadmap.md#the-steps). The Leaf Deep first, the Loose Fen last.
 
 ### Why they lie side by side
 
@@ -554,21 +554,21 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 | 1 King Slime | **Great-Uncle Gulp** | giant slime | Long Meadow | hops, flows | Open grass | Takes the shape of the hole you dug (from The Big Drip). You see what he has swallowed, and may get it out | 2 |
 | 2 Eye of Cthulhu | **Tall Goodnight** | giant owl | Long Meadow, at night | glides without a sound, swoops | The dark wood, with lamps you lit | Hunts whoever is not in a light, and blows out your lamps one by one (its old rule, new body) | 3 |
 | 3a Eater of Worlds | **The Last Bite** | a worm with a whole apple for a coat | Bad Orchard | eats its way through | Inside a rotten apple as big as a hall | It eats the floor, and all of you fall from one chamber to the next (from Going Down) | 3 |
-| 3b Brain of Cthulhu | **The Raw Nerve** | a nest of nerves, flesh | Throat | does not walk: it feels, and strikes from the walls | A living cave | Its dangers move only while somebody moves (from Hold Still) | 4 |
-| 4 Queen Bee | **The Carried Queen** | queen of honeypot ants | Honeypot Nest | too full of honey to walk: her workers carry her | A golden hall, floor and ceiling | Knock the carriers away on one side, and she tips over and rolls. New | 4 |
-| 5 Skeletron | **Put Together Wrong** | skeletons from the museum | Library door | first gallops, then flies, then swims | The museum hall | Each time it falls apart it builds itself up as another animal, from the bones you did not take away. New | 4 |
+| 3b Brain of Cthulhu | **The Raw Nerve** | a nest of nerves, flesh | Throat | does not walk: it feels, and strikes from the walls | A living cave | Its dangers move only while somebody moves (from Hold Still) | 4b |
+| 4 Queen Bee | **The Carried Queen** | queen of honeypot ants | Honeypot Nest | too full of honey to walk: her workers carry her | A golden hall, floor and ceiling | Knock the carriers away on one side, and she tips over and rolls. New | 4a |
+| 5 Skeletron | **Put Together Wrong** | skeletons from the museum | Library door | first gallops, then flies, then swims | The museum hall | Each time it falls apart it builds itself up as another animal, from the bones you did not take away. New | 4b |
 | 6 Deerclops | **Slow Winter** | a mountain that is moving house, with all of winter on its back | Whitewood | walks across the whole World in three days | Wherever it is | Its wounds never heal, and yours do; it sleeps at night (from Special Delivery) | 6 |
-| 7 Wall of Flesh | **The Long Herd** | a wall of burning cattle | Low Fires | runs, from one end to the other | The whole length of the Low Fires | A wall you cannot pass, only outrun. Beat the leader and another leads, with another way of running. It has run up and down since the shaking and keeps the held-back minutes penned in behind it. **Beaten, it lets them burst out: the Turning Point.** New | 5 |
+| 7 Wall of Flesh | **The Long Herd** | a wall of burning cattle | Low Fires | runs, from one end to the other | The whole length of the Low Fires | A wall you cannot pass, only outrun. Beat the leader and another leads, with another way of running. It has run up and down since the shaking and keeps the held-back minutes penned in behind it. **Beaten, it lets them burst out: the Turning Point.** New | 6 |
 | 8 Queen Slime | **Gone Already** | twelve after-images of a white hare | Hurry | runs and leaps, faster than anybody | A round valley | On foot you are too slow: catch one of the colts and fight from its back (from Once Around). Gives riding in the air | 6 |
-| 9 The Twins | **Stop Press** | walking machine | walks over the Dunes | strides on four legs, stamps | Open sand by night | Its hammer stops on the highest thing under it, and you decide what that is (its old rule) | 7 |
-| 10 The Destroyer | **Wrong Number** | digging machine | Caverns | drives through rock | Tunnels it digs | Its tunnel mouths belong together in pairs: what goes in at one comes out at the other (its old rule) | 7 |
-| 11 Skeletron Prime | **Follow the Pattern** | flying machine with eight arms | above the Meadow | flies in rows | Open sky and field by night | Its arms strike as the holes in its card say, and you can punch holes too (its old rule) | 7 |
-| 12 Plantera | **Late Bloomer** | giant flower | Big Green, below | grows, pulls itself along on shoots | A green hall that it changes | Grows towards the brightest light, and you carry the light (its old rule) | 7 |
-| 13 Golem | **Long Patience** | stone guardian | Toad Court | sits, then stands up | The highest bowl of the city | You climb it and fix steps to its body (its old rule) | 7 |
-| 14 Duke Fishron | **The One That Got Away** | sea beast | Shores | swims, leaps, tows you | The open sea | The whole fight hangs on one fishing line (as designed) | 7 |
-| 15 Empress of Light | **Shall We?** | a bird of light with a train as wide as the lake | Hurry, at night | dances in the air | A mirror lake | Shows every dance once, and then you dance it (its old rule) | 8 |
-| 16 Lunatic Cultist | **House Rules** | an old wizard | Library steps | appears where he likes | The front steps | Hangs up rules that hold for everybody, also for him (its old rule) | 8 |
-| 17 Moon Lord | **The Keeper** | a small person, grown as big as a god | above everything | stands behind the World; two hands and a face | Pieces of all lands | Puts everything back to how it was a minute ago (its old rule), and clutches another land in each part of the fight. Take it out of their hands, and they get smaller | 8 |
+| 9 The Twins | **Stop Press** | walking machine | walks over the Dunes | strides on four legs, stamps | Open sand by night | Its hammer stops on the highest thing under it, and you decide what that is (its old rule) | 7a |
+| 10 The Destroyer | **Wrong Number** | digging machine | Caverns | drives through rock | Tunnels it digs | Its tunnel mouths belong together in pairs: what goes in at one comes out at the other (its old rule) | 7a |
+| 11 Skeletron Prime | **Follow the Pattern** | flying machine with eight arms | above the Meadow | flies in rows | Open sky and field by night | Its arms strike as the holes in its card say, and you can punch holes too (its old rule) | 7a |
+| 12 Plantera | **Late Bloomer** | giant flower | Big Green, below | grows, pulls itself along on shoots | A green hall that it changes | Grows towards the brightest light, and you carry the light (its old rule) | 7b |
+| 13 Golem | **Long Patience** | stone guardian | Toad Court | sits, then stands up | The highest bowl of the city | You climb it and fix steps to its body (its old rule) | 7b |
+| 14 Duke Fishron | **The One That Got Away** | sea beast | Shores | swims, leaps, tows you | The open sea | The whole fight hangs on one fishing line (as designed) | 7b |
+| 15 Empress of Light | **Shall We?** | a bird of light with a train as wide as the lake | Hurry, at night | dances in the air | A mirror lake | Shows every dance once, and then you dance it (its old rule) | 8b |
+| 16 Lunatic Cultist | **House Rules** | an old wizard | Library steps | appears where he likes | The front steps | Hangs up rules that hold for everybody, also for him (its old rule) | 8a |
+| 17 Moon Lord | **The Keeper** | a small person, grown as big as a god | above everything | stands behind the World; two hands and a face | Pieces of all lands | Puts everything back to how it was a minute ago (its old rule), and clutches another land in each part of the fight. Take it out of their hands, and they get smaller | 8a |
 
 **How the 18 are counted:** Terraria's list has 17 lines, and the third holds two bosses, one for each evil. So ours are 18 as well: 3a and 3b, and one for each other line.
 
@@ -579,12 +579,12 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 | **Old Hush** | a bell | Sunk City, the Belfry | hangs and falls | **As built** | 1 |
 | **Nobody Home** | a monster that looks like a cottage | Long Meadow | sits, runs and shakes itself like a stray dog | You fight it from inside, or calm it by furnishing it (as designed) | 2 |
 | **Neverback** | a paved road, rolled up like a carpet | Singing Dunes | rolls round and round, one way only, up walls | You brake it with Blocks (its old rule) | 3 |
-| **Lost Property** | a giant crab in a landslide of lost things | Shores, end of its night | walks, rolls | Wears what it picks up, so it is as strong as what you left lying (its old rule) | 3 |
-| **Sixty of Us** | a shoal of glowing fish | the Lampcaps' lake | swims, also through ground | Sixty small ones that form one large thing (from The Little Minute) | 4 |
-| **Crosswind** | four winds with one tail | High Islands | flies on the wind | Turns the wind round. Gives Tailwind (from Brass Contrary) | 7 |
-| **The Other Two** | two people, treasure hunters | Caverns | exactly as you do | They play as you do: they dig, build and pull each other (from The Two Who Went Up) | 8 |
-| **All About Me** | a small vain star | Black Above | stands, with moons round it | Burns what it can see; only the shadow of a moon is safe (its old rule) | 8 |
-| **All Hands**, hidden seed | the three machines joined | – | – | The answer to Terraria's hidden boss | 8 |
+| **Lost Property** | a giant crab in a landslide of lost things | Shores, end of its night | walks, rolls | Wears what it picks up, so it is as strong as what you left lying (its old rule) | 4a |
+| **Sixty of Us** | a shoal of glowing fish | the Lampcaps' lake | swims, also through ground | Sixty small ones that form one large thing (from The Little Minute) | 4a |
+| **Crosswind** | four winds with one tail | High Islands | flies on the wind | Turns the wind round. Gives Tailwind (from Brass Contrary) | 7a |
+| **The Other Two** | two people, treasure hunters | Caverns | exactly as you do | They play as you do: they dig, build and pull each other (from The Two Who Went Up) | 8a |
+| **All About Me** | a small vain star | Black Above | stands, with moons round it | Burns what it can see; only the shadow of a moon is safe (its old rule) | 8a |
+| **All Hands**, hidden seed | the three machines joined | – | – | The answer to Terraria's hidden boss | 8b |
 
 **Clockwork and spooks together: four of 33** (Old Hush and the three machines). All Hands is the same three once more. **27 in all,** and [six more](#six-large-lands-of-our-own) in the lands of our own: 33. A Small World has 26: one evil of the two, one land of our own, not the hidden boss.
 
@@ -592,7 +592,7 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 
 Old Hush → **the evil's boss** → **Put Together Wrong** → **The Long Herd (Turning Point)** → **the three machines** → **Late Bloomer** → **Long Patience** → **House Rules** → The Quarters → **The Keeper.** The other bosses are optional.
 
-This is Terraria's order. It replaces our old line (Neverback, The Little Minute, Long Patience, Brass Contrary). **What must be looked at again:** which boss's piece opens which metal, and what gives Skim, Tailwind and the slots.
+This is Terraria's order. **What each one opens** (metals, picks, slots, the Reel, Skim, Tailwind): [the line of bosses](bosses-and-their-weapons.md#1-the-line).
 
 ### The bosses of the Events
 
@@ -813,7 +813,7 @@ Also new: weather and day for each land, riding (already planned), and lands sid
 | Small animal | Hare, butterfly | Lamp sparrow | Penguin | Jerboa |
 | Weather | Rain | – | Snowfall | Sandstorm |
 | Weapon | Hedge Blade, Hazel Bow, Dandelion Clock, Conker | Street Lamp, Doorknocker, Low Note, Grumpy Box | Icicle, Snow Roller, White Fox | Thigh Bone, Camel Spit, Scorpion Tail |
-| Boss | Great-Uncle Gulp, Nobody Home | Old Hush | later | Neverback, if there is time |
+| Boss | Great-Uncle Gulp, Nobody Home | Old Hush | later | later (Neverback, step 3) |
 
 **New ways of moving for it: three** (hop, fly, climb). No water, no worm.
 
@@ -932,6 +932,8 @@ A share is a weight. Only its size against the others in the list counts, so a l
 | Long Meadow | below | Chimney Mole 60, Gulp 40 |
 | Long Meadow | rare | Lucky Gulp: day, night, below |
 
+**The lists of the Whitewood, the Dunes and the Caverns** are ready in [their sheet](first-lands-mobs.md#which-come-and-how-often) and move here with their Mobs.
+
 The Sunk City has no rare one of its own yet. Its lists for day and night are for old Worlds and the Belfry. By day the Trundler comes most, because it is the only one of stage 1.
 
 **Weather** joins, it does not replace. While it lasts, its Mobs are added to the *day* and *night* lists of their land with their own share. Never below ground.
@@ -970,7 +972,7 @@ If one of the two has nothing for this time, the other is taken alone. So until 
 - **Level Designer:** has answered ([where they lie](#where-the-lands-lie)). The places and the steps of the World maker are written for the city's Biomes and must be written anew now: a real job, not a change of names.
 - **Writer:** has answered: [why the lands lie side by side](#why-they-lie-side-by-side), the Keeper, and [the names](#names-that-changed). Still to search: most Mobs and all weapons.
 - **Art Director:** the Low Fires and the Throat, where our danger colours (red, pink, violet, orange) are the natural colours. My wish: black rock and pale yellow glow there, grey-white flesh here.
-- **Producer:** the new line of main bosses changes the order of building. [The roadmap](roadmap.md) and [step 2](step-2.md) must follow now.
+- **Producer:** answered: [the roadmap](roadmap.md), [step 2](step-2.md) and [the line of bosses](bosses-and-their-weapons.md#1-the-line) follow the lands since 2026-12-25.
 
 ## 9. What I doubt
 

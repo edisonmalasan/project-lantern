@@ -196,7 +196,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 
 **The sea has gone down, and the drowned Works of the city start their morning shift, some hundred years late.** Three great machines, each in its own hall, each main, **in any order.** Each keeps one part of what the city needs: *a pattern, a stamp, a line.*
 
-- **Together they open the next metal.** Forge 7 (clock silver) asks for 10 vane brass and 10 thunder tin as before, and now also **one Works part of each of the three.** So there are four bosses in stage 6, and only your pick decides which Works you reach first.
+- **Together they open the next metal.** Each gives machine steel. Forge 7 (clock silver) asks for 10 of it, 10 thunder tin and **one part of each of the three.** Which of them you fight first is yours to choose.
 - Beat the first, and the whistles of the other two sound across the World. Beat all three, and the **Works whistle** blows once every Bright from then on: the great sleeping buds in the Wild Glasshouse hear it.
 - **They are not the old bosses in metal.** Each is a machine that does honest work, and you happen to stand in it.
 - **How they are woken:** each hall has a time clock at the door. **Stamp your card.** No thing needed, and it is free again after a loss.
@@ -289,7 +289,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **How it is woken:** once all three Works are beaten, a bud stands in the Glasshouse, and a new one every day. Hang three lit lamps around it.
 - **A first win opens:**
   - **Fast spreading ends.** Its pollen carried the Hush, the Crumble and the Hurry through the World. From now on they creep half as fast, for good.
-  - The **ring key**, which had grown into its heart: the door of the Star Machine.
+  - The **ring key**, which had grown into its heart: it opens the Toad Court, and Long Patience in it.
   - **The Locked Library's night shift:** the deep shelves open, with [four new Mobs](mob-numbers.md#step-7-high-wind-and-the-library-at-night) and the things of stage 7.
   - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still. In numbers: hang on a thread for 1 s, slower than 1 Block a second, and a step 3 wide grows under your feet. It holds you alone and stays 10 s, or until you have left it for 2 s. One at a time; the next needs 3 s. Not where no Block may be placed.
 - **Weapons:**
@@ -315,7 +315,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **How you win:** the moons are hooks. **Pull one, and it runs faster or slower on its ring.** Get three to stand in one line, and there is an eclipse: the sun goes dark for 8 seconds, feels ignored, and can be hit from everywhere.
 - **Building:** a Block gives shade for 3 seconds, then it melts. Enough for the step from one shadow to the next. **Digging:** the rings are star brass. Dig a gap in one, and its moon stops there. That is a trick for good diggers.
 - **With friends:** each takes one moon. Alone, a moon you have stopped stays for 5 seconds.
-- **How it is woken:** the seventh moon is missing. Put a Brass Moon back (the Mobs of the Star Machine drop them, and they never run out). The door opens with the ring key.
+- **How it is woken:** the seventh moon is missing. Put a Brass Moon back (the Mobs of the Star Machine drop them, and they never run out). No key is needed.
 - **A first win opens:** the star brass can be dug and built with; [The Inspection](#the-inspection) may come to a World; and the porter at the Locked Library puts his lamp out.
 - *Limelight*, an Accessory: whoever stands in your shadow or behind you takes a fifth less.
 - **Weapons:**
@@ -683,59 +683,26 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 
 ## 5. The order of everything
 
-**Bold** is main: something on the way to the ending waits for it. All others are optional and lock nothing that you need. "Stage" is how far the player is. "Step" is when we build it.
+**The bosses:** [the line](bosses-and-their-weapons.md#1-the-line), new with the lands. **When each Event is built:** [the roadmap](roadmap.md#the-steps). Here is only what each Event waits for. "Stage" is how far the player is, "step" is when we build it.
 
-| Stage | Boss or Event | Needs first | Opens | Step |
+| Stage | Event | Needs first | Opens | Step |
 |---|---|---|---|---|
-| 1 | Nobody Home | nothing | A first Resident's house | 2 |
-| 2 | **Old Hush** | nothing | Hard ground, Reel, all World Events | 0, 1 |
-| 2 | Drip Night, then The Big Drip | Old Hush | *Soft Landing*; from step 6 liquid wax and moulds | 5 |
-| 2 | The Long Dim | Old Hush | Fish of the late Biomes, early | 5 |
-| 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5 |
-| any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5 |
-| 3 | Night of Lost Things, then Lost Property | Old Hush | Luggage Ticket (from step 4) | 2 |
-| 3 | Hold Still, or Going Down | the evil of this World | Clearing chalk | 5, 6 |
-| 3 | Toy March | Old Hush, 140 health | Tam | 5 |
-| 3 | **Neverback** | Old Hush | Machines, 4th Accessory slot | 3 |
-| 4 | **The Little Minute** | Old Hush | Skim, deep ground | 4 |
-| 4 | Special Delivery | nothing | Cold Box | 6 |
-| 5 | Overdue | deep ground | The Library | 6 |
-| 5 | **Long Patience** | Neverback, The Little Minute | **The Turning Point**, 5th slot, Forge 6 | 6 |
-| 6 | All Aboard, with The Upright | Long Patience | Mizzen, houses that sailed in | 6 |
-| 6 | Once Around | Long Patience | Riding through the air | 7 |
-| 6 to 8 | The One That Got Away | Long Patience | Things of the last stage | 7 |
-| 6 | **Brass Contrary** | Long Patience | Tailwind, the hardest ground | 7 |
-| 6 | **Follow the Pattern, Stop Press, Wrong Number**, any order | Long Patience | With Brass Contrary: **Forge 7**. All three: the buds | 7 |
-| 6 | Tall Goodnight | Long Patience | A safe square | 7 |
-| 6 | Opening Night, A Tragedy | Long Patience | Larger props | 7 |
-| 7 | Visiting Day | one of the three Works | Half an hour | 7 |
-| 7 | **Late Bloomer** | all three Works | Spreading halved, ring key, the Library's night shift | 7 |
-| 7 | **The Two Who Went Up** | hardest ground | Lift, Forge 8, two Residents | 8 |
-| 7 | The Fair Has Come; Last Shopping Night | Late Bloomer | Scores, prizes | 8 |
-| 6 on, in winter | Snowed Under | Long Patience | Old Year | 8 |
-| 8 | **All About Me** | Late Bloomer | Star brass, The Inspection | 8 |
-| 8 | Shall We?, and the Matinee | Late Bloomer | The Encore | 8 |
-| 8 | The Inspection; The Grand Opera | All About Me | Building tools; Cue's last shelf | 8 |
-| 8 | **House Rules** | All About Me, The Two Who Went Up | Night Desk, The Quarters | 8 |
-| 8 | **The Quarters** | House Rules | The hand can be held | 8 |
-| 8 | **The Keeper** | The Quarters | The ending, harder bosses | 8 |
-| 8 | Almost Midnight | The Quarters | A banner, the best odds | 8 |
-| hidden | All Hands | the seed Midnight Sharp | Its own last page | 8 |
+| any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5b |
+| 2 | Drip Night | Old Hush | From step 6 liquid wax and moulds | 5b |
+| 2 | The Long Dim | Old Hush | Fish of the late lands, early | 5b |
+| 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5b |
+| 3 | Night of Lost Things | Old Hush | From step 4a Lost Property at its end | 2 |
+| 3 | Toy March | Old Hush, 140 health | Tam | 5b |
+| 6 | All Aboard, with The Upright | The Turning Point | Mizzen, houses that sailed in | 6 |
+| 6 | Opening Night, A Tragedy | The Turning Point | Larger props | 7a |
+| 6 on, in winter | Snowed Under | The Turning Point | Old Year | 8b |
+| 7 | Visiting Day | one of the three machines | Half an hour | 7b |
+| 7 | The Fair Has Come; Last Shopping Night | Late Bloomer | Scores, prizes | 8b |
+| 8 | The Inspection; The Grand Opera | All About Me | Building tools; Cue's last shelf | 8a, 8b |
+| 8 | **The Quarters** | House Rules | The hand can be held | 8a |
+| 8 | Almost Midnight | The Quarters | A banner, the best odds | 8a |
 
-**In one line, the way to the ending:** Old Hush → Neverback and The Little Minute → Long Patience → Brass Contrary and the three Works → Late Bloomer and The Two Who Went Up → All About Me → House Rules → The Quarters → The Keeper.
-
-**I walked every lock on paper:** each "needs first" is a main boss or something every World has; no main line needs an optional one; no waking thing is used up on a loss.
-
-**Counted:** 11 bosses before and 14 new make **25** (the user's list has 18 and one hidden). In one World you meet 23, because it has either Hold Still or Going Down, and All Hands needs its seed. 12 new Events with 10 mini bosses.
-
-**Steps 1 to 4 do not grow.** Two foundations they need anyway: a boss may ask "how much did anybody move" (Host), and an Event has one number for the bar. New work by step:
-
-| Step | New bosses | New Events and mini bosses | My guess |
-|---|---|---|---|
-| 5 | The Big Drip, Hold Still | Drip Night, The Long Dim, Toy March, One Lamp Too Many, A Comedy with The Spare Part | A full step now. It had no boss before |
-| 6 | Going Down, Special Delivery | All Aboard with The Upright | Fits |
-| 7 | Once Around, the three Works, Late Bloomer, The One That Got Away | A Tragedy with The Heavy, Visiting Day | **Too large. Cut in two:** 7a up to Forge 7, 7b from Late Bloomer |
-| 8 | All About Me, Shall We?, House Rules, All Hands | The Fair, Last Shopping Night, The Inspection, The Quarters, The Grand Opera, Snowed Under, and seven mini bosses | **Too large. Cut in two:** 8a up to The Keeper, 8b the optional rest |
+**I walked every lock on paper:** no main boss needs an optional one, and nothing that wakes a boss is used up on a loss. `python tools/recipe_check.py` checks the pieces and the metals.
 
 ## 6. For the others
 
@@ -764,7 +731,7 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 1. [living-world.md](living-world.md), section 3: creeping is halved after **Late Bloomer**, no longer after Brass Contrary.
 2. [events-and-places.md](events-and-places.md): **Almost Midnight** after The Quarters, no longer after The Two Who Went Up.
 3. [bosses-and-their-weapons.md](bosses-and-their-weapons.md): **The Keeper** can be fought once The Quarters have sounded. The lift alone is no longer enough. Tall Goodnight's row says stage 6 without a lock; it needs the Turning Point.
-4. [crafting-and-home.md](crafting-and-home.md): **Forge 7** also asks for 1 pattern card, 1 type metal and 1 talking wire. The Star Machine needs the ring key, so **star gears** come after Late Bloomer.
+4. [crafting-and-home.md](crafting-and-home.md): **Forge 7** also asks for 1 pattern card, 1 type metal and 1 talking wire. 
 5. [roadmap.md](roadmap.md): steps 7 and 8 each in two halves.
 
 ### New materials for `tools/recipes.json`
@@ -782,7 +749,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 | Type metal | Stop Press | Forge 7, its weapons, hand press, SALE sign | 7 |
 | Talking wire | Wrong Number | Forge 7, its weapons, pair of telephones | 7 |
 | Late petal | Late Bloomer | its weapons | 7 |
-| Ring key (a key, one for each player) | Late Bloomer | The Star Machine's door | 7 |
+| Ring key (a key, one for each player) | Late Bloomer | The Toad Court and its highest bowl | 7 |
 | Old line | The One That Got Away | its weapons | 7 |
 | Medal brass | All About Me | its weapons | 8 |
 | Star brass | dug in the Star Machine after All About Me | building; gear | 8 |

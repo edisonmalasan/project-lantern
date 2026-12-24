@@ -1,6 +1,6 @@
 # The creatures of the Caverns
 
-Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). No numbers yet; nothing drawn or played; new names are not searched.
+Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). **The first six in numbers:** [here](first-lands-mobs.md). Nothing drawn or played; new names are not searched.
 
 **What holds the Caverns together: down here everything has had time.** Drop by drop, year by year, it has turned into stone, or into habit. The creatures are patient, odd and mostly polite; they were here long before you and do not understand your hurry. The Caverns lie under every land, so **these are the creatures you will meet most,** and none may get on your nerves the tenth time. That is why most of them are useful to somebody who knows them.
 
@@ -205,7 +205,7 @@ One in the deep Caverns of each World. You think at first it is the find of your
 
 *Two who came down here before you, and have been playing this game for a hundred years.*
 
-The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stage-7--now-a-main-boss): they do everything that you do. They dig, build, swing, pull each other out, pass each other things. No last blow: you win them over.
+The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stage-7--11000-health): they do everything that you do. They dig, build, swing, pull each other out, pass each other things. No last blow: you win them over.
 
 | | |
 |---|---|
@@ -265,4 +265,4 @@ By [never one theme again](creatures.md#never-one-theme-again). The table over a
 | The Lodger | **the Button Thief's running away** | the bell |
 | Mother Lode, Layer Worm | – | worm: many parts through ground, the dearest way of moving |
 
-**First ones, if the Caverns shall have Mobs in the first World:** Cave Gulp, Nine Hundred Years, Stone Beard, The Lodger. None of them needs water, wings or a worm.
+**The first six:** Cave Gulp, Nine Hundred Years, Stone Beard, The Lodger, Scatter Stone, Geode Crab. None of them needs water or a worm. [Their numbers](first-lands-mobs.md#the-caverns).

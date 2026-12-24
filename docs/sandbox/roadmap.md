@@ -2,6 +2,8 @@
 
 Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #17. Written 2026-12-23 by the Producer (AI). It says **when** each part comes. What each part is stands in the other sheets.
 
+**Changed on 2026-12-25:** the order follows [the lands](lands.md) and [the new line of bosses](bosses-and-their-weapons.md#1-the-line). Where another sheet still names the old city Biomes or the old order, this one is right.
+
 ## Rules for every step
 
 1. **Two friends can play it online, and it is saved.** Nothing is built for one player first.
@@ -13,59 +15,51 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 
 ## The steps
 
-| Step | In one sentence | New places | Bosses | Ends with |
+**Bold** bosses are on the way to the ending. *Italic* lands are our own six.
+
+| Step | In one sentence | New lands | Bosses | Ends with |
 |---|---|---|---|---|
-| **0 The fight** | Today's game with its new look | The Belfry's room | Old Hush (the Bell) | Gate 1 |
-| **1 The first World** | Two friends dig, build and fight in one small World, and come back to it | Lamp Streets, Sunk Streets, 400 × 120 | Old Hush among Blocks | Gate 2 |
-| **2 A home** | Somebody moves in with you, and the first strange night comes | A fresh, larger World (800 × 240) with Bright and Dim | Nobody Home, Lost Property | A Resident lives in a room you built |
-| **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, Glass Cave, Sunk Ballroom, Great Pipe, the Hush | Neverback | Four friends can each go their own way |
-| **4 Black water** | Water that flows, and everything the smallest version promises | Cisterns | The Little Minute | Gate 3: **the smallest version that deserves the name** |
-| **5a Our city** | Machines, carts, towns, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | No boss: The Movers and The Parade | People show each other what they built |
-| **5b Wild nights** | Many more ways to fight and to get stronger, and five new nights to use them in | – | The Big Drip, Hold Still | You choose your evening: a raid, a play, a wild night |
-| **6 The Turning Point** | The first half of the story ends and the World changes for good | Frost Yard, Wave's Foot, Salt Flats, Locked Library, the Crumble, then the Hurry | Overdue, Special Delivery, Going Down, Long Patience | The water drops |
-| **7a High wind** | The second half: harder, faster, stranger | Windy Roofs, Drifting Roofs, the three Works | Once Around, Brass Contrary, Follow the Pattern, Stop Press, Wrong Number | The next metal, Forge 7 |
-| **7b The Glasshouse** | Something grows towards your lamp | Wild Glasshouse | Late Bloomer, The One That Got Away, Tall Goodnight | Spreading slows down for good |
-| **8a Midnight** | The deepest places, the best weapons and the ending | Heartworks, Foundry, Star Machine, the four towers, the Great Clock | The Two Who Went Up, All About Me, House Rules, The Keeper | The ending |
-| **8b After midnight** | Everything for those who stay | Mirror ballroom | Shall We?, All Hands, the last harder versions | Special seeds, secret seeds, the great nights |
+| **0 The fight** | Today's game with its new look | The Belfry's room | **Old Hush** | Gate 1 |
+| **1 The first World** | Two friends dig, build and fight in one small World, and come back to it | Sunk City, 400 × 120 | **Old Hush** among Blocks | Gate 2 |
+| **2 The first lands, and a home** | You walk from the meadow into the snow and into the sand, and somebody moves in with you | Long Meadow, Whitewood, Singing Dunes, Caverns; the World is 800 × 240 | Great-Uncle Gulp, Nobody Home | A Resident lives in a room you built, and you have been in all five lands |
+| **3 The long way down** | A full Small World, 2000 × 600, with a map, better metal and the first evil | Bad Orchard, Lampcaps, *Leaf Deep* | **The Last Bite,** Tall Goodnight, Neverback | Four friends can each go their own way |
+| **4a Water** | Water flows, and two lands are full of it | Two Shores, Big Green | Lost Property, The Carried Queen, Sixty of Us | You swim, dive and fish |
+| **4b The other evil** | Everything the smallest version promises | Throat, Locked Library, *Lost Coat* | **The Raw Nerve, Put Together Wrong** | Gate 3: **the smallest version that deserves the name** |
+| **5a Our city** | Machines, carts, towns, games against each other, building without limits | A town of ours | none | People show each other what they built |
+| **5b Wild nights** | Many more ways to fight, and five new nights to use them in | High Islands, *Picnic* | none new; the nights have their own | You choose your evening |
+| **6 The Turning Point** | The first half of the story ends, and the World changes for good | Low Fires, then the Hurry and the mixed lands, *Lightning Fields* | **The Long Herd,** Slow Winter, Gone Already | The held-back minutes burst out |
+| **7a The machines** | The second half: harder, faster, stranger | *Loud Range* | **Stop Press, Wrong Number, Follow the Pattern,** Crosswind | Forge 7 |
+| **7b The green and the stone** | Something grows towards your lamp | Toad Court | **Late Bloomer, Long Patience,** The One That Got Away | Spreading slows down for good; Forge 8 |
+| **8a Midnight** | The best weapons and the ending | Black Above | All About Me, The Other Two, **House Rules, The Quarters, The Keeper** | The ending |
+| **8b After midnight** | Everything for those who stay | *Loose Fen* | Shall We?, All Hands | Large Worlds, special seeds, the great nights |
 
-**Early Access is possible after step 4, not before.** Whether, when and at what price stays with the user.
+- **Our own six:** one in each of 3, 4b, 5b, 6, 7a and 8b, with its mini boss and its boss. Nothing on the way to the ending needs them, so whichever is late can wait. A Small World holds one, a Medium three, a Large all six ([decision 70](../decisions.md)).
+- **The small lands** come with the step in [their table](lands.md#the-small-lands-inside-the-others), never before the land they lie in.
+- **The Sunk City grows too:** the Wheelhouse with 3, the Cisterns with 4a, the Heartworks with 8a. It is one land with many halls, no longer the whole World.
+- **Every step brings** the weapons of its lands and bosses, for all four Classes and never fewer than four, and the Armour, light and furniture of its lands.
+- **Early Access is possible after step 4b, not before.** Whether, when and at what price stays with the user.
+- **4a, 4b and so on:** where a sheet names only the number, the table above says which half.
 
-## What was added on 2026-12-24
+## What comes beside the lands
 
-The user wants every feature of the [Terraria list](../research/terraria-features.md) ([decisions 30 and 33](../decisions.md)). **Where a sheet says 7 or 8, its own table says which half.** Each new sheet names the step of every single thing; this is the overview.
-
-| Step | From [the living World](living-world.md) | From [machines and building](machines-and-building.md) | From [more bosses and Events](more-bosses-and-events.md) |
-|---|---|---|---|
-| 1 | Counting Blocks for the Biome; marks for sick, off and placed | Half Blocks in the saved format | A boss may ask how much anybody moved |
-| 2 | – | Brush, roller, scraper | – |
-| 3 | The wind as a number, Spray, five traps, spreading before the Turning Point, the two halves of a World | – | The full bar for Events (its plain form, a face, a name and a count, comes in step 2 with the Night of Lost Things) |
-| 4 | – | – | – |
-| 5 | Towns, places of remembrance, six more traps | Threads, levers, pumps, lamps, coatings, decorating, the fishing number, small animals | Drip Night, The Long Dim, Toy March, One Lamp Too Many, Opening Night (A Comedy) |
-| 6 | The great stripe, storms, falling lights, chalk and bellows | Fishing in wax | All Aboard |
-| 7a, 7b | The push of a gale | Any Block switched, gates, statues, sliding slopes, golf, kites, Tune Jars, home lamps | A Tragedy, Visiting Day |
-| 8a | The last traps, the Wind organ | Fishing in molten brass | The Quarters, The Inspection |
-| 8b | 9 special and 38 secret seeds | – | The Fair, Last Shopping Night, The Grand Opera, Snowed Under |
-
-[**Gear and growing**](gear-and-growing.md) has its own table in section 10. In short: step 1 gets three foundations (Luck in every roll, picks and Blocks as numbers, things that remember what was joined into them); 5a the tools, Poppers and carts; 5b Luck, sets, shelves of potions, flasks, Lines and new kinds of weapons; 6 the Class Pins and vaults; 7a and 7b the trees and wings; 8a the best of everything; 8b the trophies and the hidden difficulty.
-
-[**Balance**](balance.md) says how hard each Class hits at every stage and how long each boss takes. Whoever builds a boss takes its health from there. **Typing numbers in?** The attacks of all 25 bosses: [steps 2 to 4](bosses-and-their-weapons.md#10-the-attacks-of-steps-2-to-4-in-numbers) and [steps 5 to 8](bosses-and-their-weapons.md#11-the-attacks-of-steps-5-to-8-in-numbers); their [24 pairs](filling-gaps.md#the-24-pairs-with-their-times) for Very Hard. Weapons: [section 5 of the weapon plan](weapons-by-step.md#5-the-numbers). Mobs: [Mobs in numbers](mob-numbers.md). Attacks of the bosses of steps 2 to 4: [section 10 of the boss sheet](bosses-and-their-weapons.md#10-the-attacks-of-steps-2-to-4-in-numbers).
-
-[**Filling the gaps**](filling-gaps.md) has its own table in section 14. In short:
-
-| Step | What it adds |
+| Step | Features |
 |---|---|
-| 4 | Colours of lamp metal, coat and glass; the first prizes of the notebook |
-| 5a | Joining prices, cap skins and spores, Free Build's switches, pets and lamps, iron box. **Furniture themes: Toy and Lampcap first; the rest is promised only when these two have worked** |
-| 5b | An uninvited house, the odds of second roads, Residents' throws |
-| 6 | Six sick Mobs with their finds, Salt Rake, Salt Galleries, falling lights, liquids that meet, Puddle Jack, Grit Whirl, plain dyes, moods, captain's box |
-| 7a | Old mains, quick and slow drops, Loose Laundry, Hard for every boss, three mini bosses |
-| 7b | Five Biome weapons, **Give Way only when we know whether players can stand on ground that moves**; moving dyes, Perhaps |
-| 8a | Silver that grows, ember ore, backwards glass, Whoever, Very Hard for the main bosses |
-| 8b | Very Hard for the optional bosses, Hardest, season bags, packs, rule packs, a server of its own |
+| 1 | Luck in every roll; marks for sick, off and placed; half Blocks in the saved format |
+| 2 | Bright and Dim, rooms, coins, paint, the hammer, the Reel, the Night of Lost Things, one weather for each new land |
+| 3 | The map, Accessories, potions, Quests, five traps, the full bar for Events, spreading |
+| 4a, 4b | Liquids, growing, fishing, Tunings, Skim, saved sets, dyes and lamp colours, the notebook, Gentle and the Steady Hand |
+| 5a | Threads and levers, pumps, coatings, decorating, towns, tools, Poppers, carts, riding, pets, Free Build, duels. **Furniture themes: two first, the rest only when these have worked.** The Movers, The Parade |
+| 5b | Sets, flasks, Lines, new kinds of weapons, an uninvited house. Drip Night, The Long Dim, Toy March, One Lamp Too Many, Opening Night |
+| 6 | Class Pins, vaults, storms, chalk and bellows, liquids that meet, moods, All Aboard |
+| 7a, 7b | Trees of joining, wings, Tailwind, gales, statues, golf, Hard for every boss, A Tragedy, Visiting Day |
+| 8a | The best of everything, the last traps, Very Hard for the main bosses, The Inspection |
+| 8b | Trophies, Hardest, 9 special and 38 secret seeds, packs, a server of its own, The Fair, Last Shopping Night, The Grand Opera, Snowed Under |
 
-**5a and 5b:** what is built, ridden or wired is 5a. What you fight with or against is 5b.
+Each thing in its own sheet, with its step: [living World](living-world.md), [machines and building](machines-and-building.md), [Events](more-bosses-and-events.md#5-the-order-of-everything), [gear](gear-and-growing.md), [filling the gaps](filling-gaps.md). **The user wants all of them** ([decisions 30 and 33](../decisions.md)).
 
-**If something must wait, 8b waits first:** nothing on the way to the ending depends on it.
+- **5a and 5b:** what is built, ridden or wired is 5a. What you fight with or against is 5b.
+- **If something must wait, 8b waits first:** nothing on the way to the ending depends on it.
+- **Typing numbers in?** Bosses: [the balance](balance.md) and [their attacks](bosses-and-their-weapons.md#10-the-attacks-of-steps-2-to-4-in-numbers). Mobs: [Mobs in numbers](mob-numbers.md), [Meadow](meadow-mobs.md), [Whitewood, Dunes and Caverns](first-lands-mobs.md). Weapons: [section 5 of the weapon plan](weapons-by-step.md#5-the-numbers).
 
 ## Where each feature begins
 
@@ -75,30 +69,30 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 
 | Feature | Begins | Grows |
 |---|---|---|
-| 1.1 World made by the computer | 1: one size, one seed | 2 larger, 3 Small, 6 choice of evil and Medium, 8 Large and special seeds |
+| 1.1 World made by the computer | 1: one size, one seed | 2 larger, with lands side by side, 3 Small, 4b choice of evil, 6 Medium, 8b Large and special seeds |
 | 1.2 Digging, trees, placing, back walls | 1 | 2 back walls, which the hammer takes down |
 | 1.3 Slopes, half-Blocks, platforms | 1 platforms, and slopes the World maker cuts, **if #26 shows that you can walk up them** | 2 **the hammer**, also for characters made before ([decision 45](../decisions.md)): slopes and half-Blocks you make yourself |
-| 1.4 Depth layers | 1: two | 3: the ground and ores of all five ([decision 60](../decisions.md)), and life in three; life in the High Spray 7, in the Low Fires 8 |
-| 1.5 Moving light | 1 | 3 glowing ores and Biomes |
-| 1.6 Liquids | 4 water | 5 buckets and pumps, 6 wax and the draining, 8 molten brass, undo water. The Hanging Rain stands from step 3 as a place; its drops become undo water in 8 |
-| 1.7 Biomes | 1: two | 3, 4, 6, 7, 8. Small ones a few in each step |
-| 1.8 Spreading places and cleaning | 3 the Hush | 6 the Crumble, and the Hurry wakes at the Turning Point; 7 its own places and Mobs |
-| 1.9 Time, weather, dangers | 2 Bright and Dim | 3 rain, traps, ground that falls and the moon dial, 6 storms, 7 wind |
+| 1.4 Depth layers | 1: two | 2 the Caverns, 3 the ground and ores of all five ([decision 60](../decisions.md)), 5b the sky, 6 the fires, 8a the stars |
+| 1.5 Moving light | 1 | 3 glowing ores and lands |
+| 1.6 Liquids | 4a water | 5a buckets and pumps, 6 molten rock and wax, 8a undo water. The Hanging Rain stands from step 3 as a place |
+| 1.7 Biomes: our lands | 1: one | 2 four more, then every step but 5a; small ones a few in each |
+| 1.8 Spreading places and cleaning | 3 the Bad Orchard | 4b the Throat, 6 the Hurry and the mixed lands |
+| 1.9 Time, weather, dangers | 2 Bright and Dim, rain, snowfall, sandstorm | 3 traps, ground that falls and the moon dial, 6 storms, 7a wind |
 | 2.1 Free building | 1 | 2 furniture and paint, 5 most of it |
 | 2.2 Rooms that count | 2 | |
 | 2.3 Residents, shops, coins, healing, Tunings, Quests | 2 Crumb, Peg, coins | 3 Dot and Quests, 4 Pling and Tunings, Dab and healing for coins, then two to five people in every step ([people and Firsts](people-and-firsts.md#who-comes-in-which-step)) |
 | 2.4 Happiness and great lamps | 3 | |
-| 3.1 Tools | 1 | Three better picks: from Old Hush (1), The Little Minute (4) and Brass Contrary (7). Drill and chain saw 7 |
-| 3.2 Ores | 1 brass | 3 cold iron, 4 blue copper, 6 singing nickel, 7 thunder tin, 8 the last two |
-| 3.3 Stations | 1 workbench, Forge 2 | One forge step with each main boss |
-| 3.4 Recipes | 1: 29 of them | 472 so far |
+| 3.1 Tools | 1 | Better picks from Old Hush (1), Put Together Wrong (4b) and the three machines (7a). Drill and chain saw 7a |
+| 3.2 Ores | 1 brass | 3 cold iron, 4b blue copper, 6 singing nickel, then thunder tin, 7a clock silver, 8a dawn metal |
+| 3.3 Stations | 1 workbench, Forge 2 | [One forge step with each stage](crafting-and-home.md#1-the-chain-stage-by-stage) |
+| 3.4 Recipes | 1: 29 of them | 471 so far, and those of the new lands |
 | 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4 growing and three dishes |
 | 3.6 Fishing | 4 | 5 more liquids and pets |
 | 4.1 Classes | 1: all four | |
 | 4.2 Armour, Accessories, looks | 2 first Armour | 3 Accessories, 4 saved sets and dyes, 6 joining two |
 | 4.3 Tunings | 4 | |
-| 4.4 Movement gear | 1 hooks you place | 2 the Reel, which Old Hush gives from then on, 4 Skim, 5 carts and riding, 7 Tailwind. Moving Accessories 3, 5, 6 and 7 |
-| 4.5 Growing for good | 1 a spare flame | 3 spare wicks |
+| 4.4 Movement gear | 1 hooks you place | 2 the Reel, which Old Hush gives from then on, 4a Skim (Sixty of Us), 5a carts and riding, 7a Tailwind (Crosswind). Moving Accessories 3, 5, 6 and 7 |
+| 4.5 Growing for good | 1 a spare flame | 3 spare wicks and the 4th slot, 6 the 5th, 7b the 6th, 8a the 7th |
 | 4.6 Boss progress and own loot | 1 | Every step |
 | 4.7 The World changes | 3 small changes after each boss | **6 the Turning Point** |
 | 4.8 Difficulty modes | 4 Gentle and the Steady Hand | 5 Free Build, 7 Hard, 8 Very Hard and One Wick |

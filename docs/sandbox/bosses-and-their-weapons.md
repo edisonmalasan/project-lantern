@@ -15,42 +15,66 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 
 ## 1. The line
 
-| Stage | Boss | Kind | Where | How you wake it | What a first win opens |
-|---|---|---|---|---|---|
-| 1, surprise | **Nobody Home** | A house you fight from inside | Lamp Streets | Be in the empty house with the lit window when the Dim falls. It waits until somebody is | A finished home for your first Resident |
-| 2 | **Old Hush** | Hangs and falls | The Belfry, Roofline | Hit the Clapper | The Reel; the pick for hard ground; World Events begin |
-| 3, World Event | **Lost Property** | Grows from what it picks up | Anywhere on the Roofline | It ends the Night of Lost Things | A small chest you reach from anywhere |
-| 3 | **Neverback** | Runs, one way only | Wheelhouse, Deep Halls | Get its four stopped wheels turning | Carts and machines run by themselves; a fourth Accessory slot |
-| 4 | **The Little Minute** | A swarm of sixty | Cisterns, Deep Halls | Turn the key of a drowned watch and drop it into the black water | Skim; the pick for deep ground |
-| 5, optional | **Overdue** | A room that borrows your weapons | The Locked Library | Take the book from the desk | The Library's walls can be dug; plans for rare gear |
-| 5 | **Long Patience** | A giant you climb and build on | The Sea Gate, at the Wave's Foot | Show it a Go-Home Note | **The Turning Point**; a fifth Accessory slot |
-| 6 | **Brass Contrary** | Flies on the wind | Windy Roofs, High Spray | Fly a kite from its rod | Tailwind; the pick for everything but shells |
-| 6, optional | **Tall Goodnight** | Hunts you in the dark | The Dark Square | Light every dead lamp in the square | The lamps stay lit, and a safe place to live there |
-| 7 | **The Two Who Went Up** | A pair who play as you do | Heartworks, its top | Hang a Carried Flame on the empty hook | The lift to the Great Clock. Both move in as Residents |
-| 8 | **The Keeper** | Fast, your own size | The Great Clock | Hold the clock's hand at one minute to midnight | The ending; harder versions of every boss |
+**New on 2026-12-25, with [the lands](lands.md#3-the-bosses).** Terraria's order, in our lands. It replaces the old line. Where a boss has a new name, the old one stands beside it, because this sheet and the numbers still use it.
+
+**The way to the ending.** Each opens the next.
+
+| Stage | Boss | Land | How you wake it | Its piece, and what that makes | What else a first win opens | Step |
+|---|---|---|---|---|---|---|
+| 2 | **Old Hush** | Sunk City, the Belfry | Hit the Clapper | Bell bronze: Forge 3, Bell pick (hard ground) | **The Reel.** World Events begin | 1 |
+| 3 | **The evil's boss**: The Last Bite in the Bad Orchard, The Raw Nerve in the Throat | the evil | Its own way in each | Bitten iron: Forge 4 | **4th Accessory slot** | 3, 4b |
+| 4 | **Put Together Wrong** | Locked Library, its door | Ring at the door in the Dim | Wired bone: Forge 5, Bone pick (deep ground) | The Library's walls can be dug | 4b |
+| 5 | **The Long Herd** | Low Fires | Open the gate at one end | Brand iron: Forge 6 | **The Turning Point. 5th slot,** Class Pins | 6 |
+| 6 | The three machines: Stop Press, Wrong Number, Follow the Pattern, in any order | over the Dunes, in the Caverns, above the Meadow | Each its own way, decided with their new bodies | Machine steel from each: Forge 7 (with one part of each), Machine pick (hardest ground) | All three: the buds in the Big Green | 7a |
+| 7 | Late Bloomer | Big Green, below | Three lit lamps round the bud | – | **The ring key: it opens the Toad Court. 6th slot.** Evils creep half as fast. The Library's night shift | 7b |
+| 7 | **Long Patience** | Toad Court, highest bowl | Set the ring key into the bowl | Patient stone: Forge 8 | House Rules stands on the Library's steps | 7b |
+| 8 | House Rules | Library, front steps | Ring in the Dim | – | The Quarters begin | 8a |
+| 8 | **The Keeper** | above everything | Hold the clock's hand, after The Quarters | Mainspring steel: the last weapons | The ending. **7th slot.** Harder versions of all bosses | 8a |
+
+**Beside the way.** Optional: whoever skips them misses something good, and nothing they need.
+
+| Stage | Boss | Land | What only it gives | Step |
+|---|---|---|---|---|
+| 1 | Great-Uncle Gulp (in our sheets The Big Drip) | Meadow | *Soft Landing;* the first weapons with a boss's name | 2 |
+| 1 | **Nobody Home** | Meadow | A finished home for your first Resident | 2 |
+| 3 | **Tall Goodnight** | Meadow, at night | Its lamps stay lit, and a safe place to live there | 3 |
+| 3 | **Neverback** | Dunes | *Great Shell* to ride, and its road stays: the fastest way in your World | 3 |
+| 3 | **Lost Property** | Shores, end of its night | *Luggage Ticket:* a small chest you reach from anywhere | 4a |
+| 4 | The Carried Queen | Big Green, Honeypot Nest | *Honey Dipper* and three more weapons | 4a |
+| 4 | **The Little Minute**, now Sixty of Us | Lampcaps, the lake | **Skim** | 4a |
+| 4 | Slow Winter (Special Delivery) | Whitewood | *Cold Box* | 6 |
+| 6 | Gone Already (Once Around) | the Hurry | Riding through the air | 6 |
+| 6 | **Brass Contrary**, now Crosswind | High Islands | **Tailwind** | 7a |
+| 8 | The One That Got Away | Shores, open sea | Things of the last stage, early | 7b |
+| 7 | **The Two Who Went Up**, now The Other Two | Caverns | Both move in with you | 8a |
+| 8 | All About Me | Black Above | Star brass, The Inspection | 8a |
+| 8 | Shall We? | the Hurry, at night | The Encore | 8b |
+| 5 | **Overdue** | – | **Goes** when Put Together Wrong is built; its Library furniture moves there | – |
+
+And [six in our own lands](lands.md#six-large-lands-of-our-own), each in the step of its land, and All Hands in its hidden seed.
 
 **Rules for the line**
 
-- **Nothing you need is behind an optional boss.**
-- Long Patience needs both Neverback and The Little Minute, because the Go-Home Note is made by hand from a piece of each. You may try those two in either order. Neverback is the easier one.
+- **Nothing you need is behind an optional boss.** Skim, Tailwind and riding in the air are joys; no way and no fight needs them. That is why they lie beside the way: they are reasons to go there.
 - **The next stage's metal needs a piece of the last main boss.** That is the lock. The way to a boss is never locked by height or by a movement ability.
+- **One evil in a World is enough.** The Last Bite and The Raw Nerve give the same bitten iron.
 - **Fight again:** a beaten boss leaves a small lamp in its place. Fill it with 5 lamp oil, and you fight it again as a memory. The World does not change back. Lost Property has no such lamp: it comes back with its night.
 - Every boss can be won alone.
+- **Machines and carts need no boss.** They come with step 5a, whoever you have beaten.
 
 ### What wakes them, and why it never runs out
 
-Seven of the eleven need no thing at all. For the others, and for every later fight, **each thing comes, in the end, from Mobs that keep coming back.** Nothing is used up when you lose.
+Most need no thing at all. For the others, and for every later fight, **each thing comes, in the end, from Mobs that keep coming back.** Nothing is used up when you lose.
 
 | Wakes | Thing | Made by hand from |
 |---|---|---|
 | The Little Minute | Drowned watch | 4 riveted plates (Tin Snappers, in the Cisterns) and 2 cogs (Stilt Wheels) |
-| Long Patience | Go-Home Note | 1 ratchet steel (Neverback) and 1 minute scale (The Little Minute) |
 | Brass Contrary | Kite | 4 kite cloth and 2 long strings (Kite Wardens) |
 | The Two Who Went Up | Carried Flame | 5 lamp oil and 2 pale springs (Latecomers) |
 | The Parade | Great key, never used up | 8 cogs and 4 lead pipes, at the Clock Bench |
 | Any beaten boss, again | 5 lamp oil in its memory lamp | Moth Lamps drop it, pots hold it, Crumb sells it |
 
-- **Why oil, and no longer the boss's own material:** a player who had spent all their ratchet steel could not have woken Neverback again, so could not have made the Go-Home Note, and that World would have been stuck before its Turning Point.
+- **Why oil, and not the boss's own material:** a player who had spent it all could not wake that boss again.
 - **Why a Carried Flame, and no longer a Spare Flame:** a spare flame is health for good, and a World holds only so many. Nobody should pay for a boss with health, or have none left.
 - **Checked** by `tools/recipe_check.py`: the first fight and every later one, for all bosses and World Events.
 
@@ -85,39 +109,39 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 - **The World after it:** the first hour strikes. Far lamps light up, and the city notices you: World Events can come.
 - **Material:** bell bronze. **Boss Part, the Clapper:** *Soft Collar*, an Accessory: a heavy hit pushes you half as far.
 
-### Neverback · stage 3
+### Neverback · stage 3 · 2,100 health
 
 - **New with Blocks:** its lap round floor, walls and ceiling is a track. **Put a Firm Block in the track and it breaks, but Neverback stumbles** for half a second. Only once each lap, and it comes a little faster afterwards. Brake at the right moment, and it stumbles right under your friend.
 - **Thread:** when it stops on the ceiling, hold its Catch and pull it down.
-- **The World after it:** pumps and wheels turn everywhere. Old tram lines run. Machines no longer need you to strike them.
-- **Material:** ratchet steel. **Boss Part, the Catch:** *Good Catch*, an Accessory: hold on to any Firm wall for one second before you slide.
+- **The World after it:** its road lies across the Dunes and stays.
+- **Boss Part, the Catch:** *Good Catch*, an Accessory: hold on to any Firm wall for one second before you slide.
 
-### The Little Minute · stage 4
+### The Little Minute · stage 4 · 3,200 health
 
 - **New with Blocks:** the fish swim **through** ground as if it were water. You see ripples on the wall first. So a tunnel is not a shelter: it is a place where they come from every side.
 - **Thread:** stretch it across their path. The shoal parts round it, and the Key fish hangs bare.
 - **The World after it:** the fish live in the fountains and pools of the World, and every stopped clock ticks.
-- **Material:** minute scales. **Boss Part, the Key:** *Small Fry*, an Accessory: one little fish brings you what you dropped or what fell, even through ground.
+- **Boss Part, the Key:** *Small Fry*, an Accessory: one little fish brings you what you dropped or what fell, even through ground.
 
-### Long Patience · stage 5 · the Turning Point
+### Long Patience · its numbers are still of stage 5 · 4,900 health
 
 - **New with Blocks: you may build on it.** Its suit counts as Firm. Fix platforms, hooks and lamps to it, as high as you like. Then its shoulders sink: **the Shrug throws off everything you built**, and you with it if you do not hold on. So you build only what you need for the next climb. It never attacks first. You can look at it for an hour.
 - **Thread:** hold a rivet during the Shrug, then pull open the latch of its face window.
-- **The World after it:** it locks the gate, says thank you and sits down. **The water drops in the whole World.** Drowned streets and old depths lie open, the Hurry wakes, harder Mobs and ores appear. It stays where it sits, and you can live on its knee.
-- **Material:** gate iron. **Boss Part, the Air Hose:** *Air Hose*, an Accessory: breathe under water.
+- **The World after it:** it stays where it sits down, and you can live on its knee. The Turning Point is The Long Herd's now.
+- **Material:** patient stone.
 - **This must be tried first in plain shapes**, online: a moving body that Blocks are fixed to is the riskiest thing in this sheet. **Fallback:** ready-made places on the suit where a platform can be clipped on, instead of free building.
 
-### Brass Contrary · stage 6
+### Brass Contrary · stage 6 · 7,600 health
 
 - **New with Blocks:** any wall you build stops the wind, until a Dive smashes it. The pieces fly in the wind, harmless to you.
 - **How you wake it:** it holds the wind so that nobody else may. A kite on its own rod is an insult.
 - **Thread:** hold its rod after a Dive and it carries you.
 - **The World after it:** the wind is back. Mills turn, and Gales are stronger and bring better things.
-- **Material:** vane brass. **Boss Part, the Tail:** *Tail Feather*, an Accessory: turn once in the middle of a dash.
+- **Boss Part, the Tail:** *Tail Feather*, an Accessory: turn once in the middle of a dash.
 
-### The Two Who Went Up · stage 7 · now a main boss
+### The Two Who Went Up · stage 7 · 11,000 health
 
-- **Why now main:** two lost Lantern Spirits, joined by a thread, are the idea of the game. And in a World like this they can do something no other boss does.
+- **Optional since the lands:** the way to the ending no longer passes them. Two joined by a thread are still the idea of the game, so nobody should miss them: they wave to you in the Caverns long before the fight.
 - **New with Blocks: they play the game as you do.** One digs the floor from under you. The other builds a wall to save their friend, or steps to reach you. At most 12 Blocks at once, each announced by a short glow, and all gone after the fight.
 - **Thread:** hold one of them away from the other, and both slow down.
 - **How it ends:** you relight them. No last blow.
