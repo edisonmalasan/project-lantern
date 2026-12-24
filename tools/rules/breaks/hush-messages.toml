@@ -30,21 +30,17 @@ old = '''
 new = ''
 
 [[break]]
-name = "a new boss is not said"
-file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'if (isNew || !now'
-new = 'if (!now'
-
-[[break]]
 name = "every change waits its turn"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'if (isNew || !now.IsOnlyHurtSince(there.Told))'
-new = 'if (isNew)'
+old = 'if (!now.IsOnlyHurtSince(there.Told))'
+new = 'if (there.ToldNext == 0)'
 
 [[break]]
 name = "every change is said at once"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'if (isNew || !now.IsOnlyHurtSince(there.Told))'
+old = '''
+            if (!now.IsOnlyHurtSince(there.Told))
+'''
 new = ''
 
 [[break]]

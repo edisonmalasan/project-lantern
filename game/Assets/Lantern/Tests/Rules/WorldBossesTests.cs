@@ -500,7 +500,10 @@ namespace Lantern.Tests.Rules
         public void ChoosingACardIsReadWholeOrNotAtAllAndCountsOnce()
         {
             Pc reed = Joined(1);
-            Assert.AreEqual(Refusal.NothingThere, Connect(2).Guest.ChooseCard(ItemKind.LowNote, reed.Body), "not in yet");
+            Pc outside = Connect(2);
+            outside.Character.Gifts.Offer(Two, kind => false);
+            Assert.AreEqual(Refusal.NothingThere, outside.Guest.ChooseCard(ItemKind.LowNote, outside.Body), "not in yet");
+            Assert.IsEmpty(outside.ToHost.Sent);
             Offer(reed);
             reed.Guest.ChooseCard(ItemKind.LowNote, reed.Body);
             byte[] request = reed.ToHost.Sent.Last();

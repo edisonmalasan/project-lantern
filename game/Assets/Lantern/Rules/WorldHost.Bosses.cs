@@ -41,8 +41,7 @@ namespace Lantern.Rules
         /// </summary>
         public void SetBoss(BossState now)
         {
-            bool isNew = !bosses.TryGetValue(now.Boss, out BossThere there);
-            if (isNew)
+            if (!bosses.TryGetValue(now.Boss, out BossThere there))
                 bosses.Add(now.Boss, there = new BossThere());
             there.Now = now;
             if (now.Phase != BossPhase.Fighting)
@@ -50,7 +49,8 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
             }
-            if (isNew || !now.IsOnlyHurtSince(there.Told))
+            // Of a new one nothing was told, which is another state than any.
+            if (!now.IsOnlyHurtSince(there.Told))
                 TellBoss(there);
         }
 
