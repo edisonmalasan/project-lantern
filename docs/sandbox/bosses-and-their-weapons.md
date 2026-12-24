@@ -429,9 +429,9 @@ I compared the bosses and weapons with QA's list of Terraria's bosses and loved 
 
 ## 10. The attacks of steps 2 to 4 in numbers
 
-Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Old Hush has his own numbers in `BellSettings.asset`; times 20 is the new scale. What each attack looks like and how you answer it stands in sections 3 and 4 and in [the boss plan](../plan-bosses.md#5-the-cards). `python tools/balance.py` checks that each hit is the stage's normal or heavy one and that its warning is long enough.
+Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Old Hush has his own numbers in `BellSettings.asset`, and those win; his four lines here are copied from it, in the damage of stage 2, so that his pair can be checked. What each attack looks like and how you answer it stands in sections 3 and 4 and in [the boss plan](../plan-bosses.md#5-the-cards). `python tools/balance.py` checks that each hit is the stage's normal or heavy one and that its warning is long enough.
 
-**The same for all four:**
+**The same for all:**
 
 - First attack 1.5 s after the boss wakes, 1 s of rest after each, as with Old Hush. Below half health the rest is 0.8 s. The same attack never comes three times in a row.
 - **A Boss Part has a quarter of its boss's health,** as the Clapper has, and grows with the number of players in the same way.
@@ -445,7 +445,7 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | Lost Property | Heap | 1.0 | heavy 68 | Rolls through everything at 10 a second, 5 high, to the edge of the place | 2.0, dizzy |
 | Lost Property | Drop, from its umbrellas | 0.8 | heavy 68 | Floats 8 up, follows you at 5 a second, falls. 5 wide | 1.5, stuck |
 | Lost Property | Stamp, from its boots | 0.6 | 34 | Four boots in a line, 0.3 s apart, each 2 wide | 1.0 |
-| Lost Property | Splinters, after glass | 0.7 | 34 | A ring 6 wide. Comes when it has lost 150 health within 3 s | 1.0 |
+| Lost Property | Splinters | 0.7 | 34 | After glass. A ring 6 wide. Comes when it has lost 150 health within 3 s | 1.0 |
 | Neverback | Lap | 1.2 | heavy 68 | Once round the room, about 90 Blocks, at 16 a second. 3 high | 1.0 |
 | Neverback | Shed | 0.7 | 34 | Six spines, each mark 1 wide, 3 Blocks free between two | 0.8 |
 | Neverback | Pounce | 0.8 | heavy 68 | 5 wide, falls 24 a second | 1.6 |
@@ -453,6 +453,10 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | The Little Minute | Wheel | 1.0 | heavy 84 | 7 high, rolls 11 a second. The gap in its rim is 3 wide | 1.2 |
 | The Little Minute | Net | 0.9 | 42 | A ring 8 wide that closes in 1.0 s. Gap 3, alone 5 | 1.0 |
 | The Little Minute | Rain | 0.8 | 42 | Seven lines, each 1 wide, 3.5 apart | 1.0 |
+| Old Hush | Slam | 0.7 | 26 | Falls in 0.15 s; a wave 0.5 high runs along the floor both ways at 11 a second | 1.2 |
+| Old Hush | Sweep | 0.6 | 26 | Across the room at 20 a second, 0.1 above the floor | 0.4 |
+| Old Hush | Toll | 0.9 | 26 | Three rings, 0.6 s apart, 8 a second, 18 far. The gap is 45 degrees | 0.8 |
+| Old Hush | Snare | 1.0 | heavy 52 | Holds one of you for 4 s, then hurts. Once in 20 s, never when alone | 0 |
 
 **What else each needs**
 
@@ -462,3 +466,140 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | **Lost Property** | 2,100 health. It eats 10 Blocks' worth of one kind before the kind counts, and keeps it for 20 s; two kinds at once at most. Silt or rubble: a third slower, and its trail is Slipping. Something soft: asleep for 3 s, once in 20 s. Hat pulled off: it cannot see for 3 s, once in 15 s. **For each pair you did not bring together in the night,** it starts with one portion of umbrellas or boots, two kinds at most |
 | **Neverback** | 2,100 health, the Catch 525. A Firm Block in the track: 0.5 s of stumbling, then a tenth faster until the lap ends. Pulled down by the Catch: stunned for 3 s, once in 12 s. Catch broken: a fifth faster, and every third lap ends with 3 s of lying on its back |
 | **The Little Minute** | 3,200 health, the Key 800. A fish drops out for every 53 health. The shoal parts at a thread once in each attack and hangs still for 1.5 s, and 0.5 s more after a player alone lets go. Key broken: after every fourth attack all of it lies on the ground for 3 s |
+
+## 11. The attacks of steps 5 to 8 in numbers
+
+Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** The same form and the same general rules as in section 10: first attack 1.5 s after waking, 1 s of rest, 0.8 s below half health, never the same attack three times in a row, a Boss Part has a quarter of its boss's health. What each attack looks like stands with the boss: in sections 3 and 4, in [more bosses](more-bosses-and-events.md#2-the-new-bosses) and in [the boss plan](../plan-bosses.md#5-the-cards).
+
+- **Damage is for Normal,** and is the stage's normal hit, twice that (heavy), or at most half of it. "None" means that it only moves you or takes something.
+- **What the times were measured against:** you run 9 a second, jump 3.5 high and stay in the air for 0.64 s, a dash is 3.5 Blocks, a thread reaches 6 and pulls you at 18 a second. No answer needs a later movement ability or wings.
+- **Hooks:** a boss room whose attacks are answered by hanging has a hook at most 10 Blocks from every place, 5 or 6 above the floor. From anywhere you then hang on it within 1 s (calculated), 3 or more above the floor. The Level Designer's rooms have to be compared with this.
+
+### Step 5
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| The Big Drip | Flop | 0.8 | heavy 52 | Falls 8 forward, 4 high, in 0.4 s | 1.5 |
+| The Big Drip | Drops | 0.7 | 26 | Six in a row, 0.15 s apart, each mark 1 wide, 3 Blocks free between two | 0.8 |
+| The Big Drip | Pour | 1.0 | 26 | A wave 1 high and 3 long runs up to 14 far at 8 a second, and down into every tunnel | 2.0, while it sets |
+| The Big Drip | Topples, as a candle | 0.8 | heavy 52 | 10 long, 2 wide, to the side it leans to | 3.0, lying |
+| The Big Drip | Falls flat, as a slab | 1.0 | heavy 52 | 8 wide. Walks 3 a second | 2.0 |
+| The Big Drip | Rolls, as a ball | 0.7 | 26 | 5 high, 7 a second: slower than you run. Until it meets a hole or a wall | 2.0, dizzy |
+| The Big Drip | Little Flop, as three | 0.6 | 26 | Each 3 forward, 2 high. Never two at the same moment | 1.0 |
+| Hold Still | Plates | 0.6 | 34 | Eight, each 1 wide, 3 Blocks free between two, 9 a second | 1.5 |
+| Hold Still | Flash | 1.5 | heavy 68 | A cone 60 degrees wide, 14 long, through Blocks | 2.0 |
+| Hold Still | Three legs | 0.8 | heavy 68 | One foot 3 wide, a step of 6 Blocks | 1.2 |
+
+**What else each needs**
+
+| Boss | Number |
+|---|---|
+| **The Big Drip: the hole decides** | Candle: at most 3 wide, at least 5 deep. Slab: at least 7 wide, at most 3 deep. Ball: 4 to 6 wide and 4 to 6 deep. Three little ones: three holes within 12 Blocks, each at least 2 × 2. Anything else, or no hole: it stays a hill. It keeps a shape for 20 s, then Pours again |
+| **The Big Drip: the rest** | 1,050 health; as three, each has a third of what is left. Sets in 2 s; in 3 s with a flame within 4 Blocks, and in 3 s after three wicks were pulled out. It has 9 lit wicks, 1 s of holding pulls one out. A candle with a notch breaks and lies for 5 s. **The ball rolls over a hole less than 4 wide,** so you can sit in one 2 deep |
+| **Hold Still: its clock** | 2,100 health. All its times above are **seconds in which somebody moves.** Its clock runs as fast as the fastest player: running, jumping, falling and dashing 1; digging a quarter; reeling yourself in a half; standing, hanging still, hitting, placing a Block and being pulled 0. It never runs faster than 1 |
+| **Hold Still: the rest** | In front of each plate a pale outline 1.5 Blocks long shows how far it may still go after you stop (0.15 s on a bad connection). **If nobody has moved for 4 s, its black cloth falls over it and nothing hurts it until somebody has gone 3 Blocks.** Otherwise one Shot player could stand still and win |
+
+### Step 6
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| Going Down | Next Floor | 1.2 | heavy 68 | A slab 2 thick, 24 wide, rises 4 a second. It lifts you; only being pressed against the ceiling hurts | 2.0, after it has passed |
+| Going Down | Doors | 0.6 | 34 | Snaps 5 out to one side, 3 high, 0.2 s | 1.2 |
+| Going Down | Counterweight | 1.0 | heavy 68 | 4 wide, falls 20 a second, breaks every Block and the slab | 1.5 |
+| Special Delivery | Step | 0.8 | heavy 84 | One foot, 3 wide | 1.0 |
+| Special Delivery | Puts Something Down | 1.2 | heavy 84 | A crate 7 wide and 5 high, falls 20 a second. A rope on top is a hook | 1.5 |
+| Special Delivery | Cold Breath | 0.9 | 21 | Cold. A cloud 3 high rolls along the ground at 6 a second, 16 far, round corners, and lies there for 4 s | 1.0 |
+| Overdue | Stamp | 0.9 | 60 | 3 wide. The mark follows you at 6 a second and stands still for the last 0.4 s | 1.5, the arm lies there |
+| Overdue | Shelves | 1.0 | heavy 120 | Both walls, 6 high, meet in the middle within 1.5 s | 1.0 |
+| Overdue | Reading Aloud | 0.8 | 60 | From one drawer, one blow or shot of your weapon every 2 s | 2.0, the drawer |
+| Long Patience | Palm | 1.0 | heavy 120 | 4 high, 12 wide, at your height. Presses for 0.5 s | 1.2 |
+| Long Patience | Steam | 0.8 | 60 | Four jets, each 6 long and 2 high, for 1.5 s. Never behind a strap | 1.0 |
+| Long Patience | Shrug | 1.5 | none | Throws off all who do not hold on, and all that was built on the suit | 2.0, for whoever held on |
+
+**What else each needs**
+
+| Boss | Number |
+|---|---|
+| **Going Down** | 2,100 health. A Next Floor at least every 12 s. Every second slab has a gap 3 wide; the others have none. The slabs are Firm: with the Bell pick a hole for one player takes 1 s, with the Scrap pick 1.3 s, and the slab needs 4 s from the floor to the ceiling. A Block in the gate: jammed for 3 s, once in 10 s. On its roof it notices you after 4 s, then Doors opens upwards |
+| **Special Delivery** | 4,000 health, never healing. One step of 6 Blocks every 10 s: 1,650 Blocks take 46 minutes, three Brights. A pit counts from 6 deep and 6 wide: 10 s, once in 30 s. Four frozen knots on his back, 1 s of holding each. Asleep in the Dim he takes blows as awake; the first blow wakes him for 60 s |
+| **Overdue** | 4,900 health. The arm and the open drawers take the blows. A borrowed weapon comes back after 20 s, or after 1 s of holding its drawer; then the first hit counts double. It borrows one weapon at a time, also your only one: then pull the drawer. Reading Aloud comes only while it has one. Drawer handles are hooks, 4 Blocks apart |
+| **Long Patience** | 4,900 health, the Air Hose 1,225. Straps are 4 Blocks apart. **Three visits:** of each third (1,633) the first 1,133 can be taken anywhere on the suit, the last 500 only at the face window. Its latch stays open while a friend holds it, 8 s at most; alone 4 s after your pull. A Shrug ends each visit. No blow, no attack: it begins 1.5 s after the first hit and stops when nobody has hit it for 20 s. Hose broken: no more Steam on one side, and Palm rests 0.6 s, not 1 |
+
+### Step 7
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| Once Around | Roof | 1.2 | heavy 164 | The saw, 6 wide and 5 high, comes 12 forward at 8 a second | 1.5 |
+| Once Around | Brass Rings | 0.8 | 41 | Three, 1.2 s apart, 14 a second, the hole 3 wide and its middle 3 above the street. Only the rim hurts | 1.0 |
+| Once Around | All Aboard | 1.0 | 82 | Eight poles, 16 far, 2 high, 3 Blocks free between two, for 0.3 s, through every Block | 1.2 |
+| Brass Contrary | Gust | 1.0 | none | Pushes at 6 a second for 3 s | 1.0 |
+| Brass Contrary | Dive | 0.8 | heavy 164 | A straight line 3 wide, 26 a second. Breaks what you built | 1.5 |
+| Brass Contrary | Plates | 0.7 | 82 | Five in a fan 50 degrees wide, 18 a second. In the wall they are hooks for 8 s | 0.8 |
+| Follow the Pattern | Stitch | 0.8 | 82 | In every lane with a hole, the needle 2 wide, for 0.2 s | 6.0, only a bent needle |
+| Follow the Pattern | Running Stitch | 1.0 | 82 | 2 high, 2 wide, across the hall at 14 a second. Its thread stays for 6 s, 2 above the floor | 1.0 |
+| Follow the Pattern | Change of Card | 1.0 | none | No needle falls for 4 s | 4.0 |
+| Stop Press | Edition | 3.0 | heavy 164 | The whole ceiling, 6 a second, rests for 2 s. Every 15 s | 1.0; 8.0 when the roller jams |
+| Stop Press | Ink Roller | 0.9 | 82 | 2 high, 10 a second along the floor. As ink in a hole: Slow for 3 s | 1.0 |
+| Stop Press | Extra! Extra! | 0.6 | 41 | Six sheets, 0.3 s apart, by turns 1 and 3 above the floor, 14 a second | 0.8 |
+| Wrong Number | Putting You Through | 0.9 | heavy 164 | An arm 3 wide comes 10 far out of the twin mouth in 0.3 s | 1.2, the arm |
+| Wrong Number | Hold the Line | 2.0 | 82 | The whole room, through every Block, for 0.5 s | 1.5 |
+| Wrong Number | Crossed Lines | 0.8 | 41 | Only for whoever is halfway through a mouth | 1.0 |
+| Tall Goodnight | Cone | 1.0 | 82 | 3 wide. The shadow follows at 6 a second and stands still for the last 0.4 s | 1.5 |
+| Tall Goodnight | Reach | 0.8 | 82 | The pole, 14 long and 1 high, in 0.4 s | 1.0 |
+| Tall Goodnight | Big Breath | 1.2 | 41 | 16 far. Puts out lamps and pushes you 8 Blocks | 1.5 |
+| Late Bloomer | Shoot | 1.0 | 100 | Grows 6 a second, 2 thick, at most 40 long; thorns 4 around its tip for 1.5 s | 6.0, the flower |
+| Late Bloomer | Pollen | 1.0 | none | Slow for 4 s. Falls 6 a second in the whole hall, for 3 s | 1.0 |
+| Late Bloomer | Roots | 0.8 | 50 | Three, each comes up 3 high and 1 wide, then drinks | 1.0 |
+| The One That Got Away | Run | 0.8 | 120 | 16 a second between wrecks. A way 4 wide, one turn every 1.2 s | 0; hit it on the way |
+| The One That Got Away | Leap | 1.2 | heavy 240 | Rises 14 in 0.7 s and falls on its back, 14 wide | 2.0, lying |
+| The One That Got Away | Dive | 1.0 | none | Straight down at 12 a second, 30 deep | 0 |
+| The One That Got Away | Sweep of the tail | 1.5 | heavy 240 | 2 high and 3 long, 40 far over water and shore at 14 a second, through every Block | 1.0 |
+
+**What else each needs**
+
+| Boss | Number |
+|---|---|
+| **Once Around** | 5,000 health. The street runs 12 a second, so on foot you fall back by 3. A fresh animal gains 2 a second for 15 s, a tired one loses 2. Six animals run loose, never fewer than one for each player and one more; one jump takes you into a saddle. A wall you leave behind: 56, once a second. A hole 3 wide and 2 deep: it stumbles for 3 s, once in 10 s. Fallen off the edge of the screen: 41, and a friend's saddle or a fresh snail |
+| **Brass Contrary** | 7,600 health, the Tail 1,900. Three posts, 2 wide and 4 high, 10 Blocks apart. Holding its rod: it flies at two thirds of its speed. Alone it lands after 4 s of that, for 3 s. Tail broken: every second Dive ends stuck in the wall for 3 s |
+| **Follow the Pattern** | 7,600 health. One beat is 1.2 s, so ten beats are 12 s. Holes in a row: 2 on the first card, 3 on the second, 4 on the third, **and a free lane is never more than two lanes away** (8 Blocks, 0.9 s). A needle bends on a Firm Block: 6 s in reach, alone 9 s. Your blows go on bent needles and on the reader, 56 for each hole you punch |
+| **Stop Press** | 7,600 health. A Block under the plate breaks after 3 s, a Hard one after 9 s. The plate is crooked when one side of what carries it is 3 higher: the works are open for 8 s, and 1 s more for each further Block, 12 s at most. A pull at the upper edge: 2 s more. The floor has filled in 2 s after the plate went up |
+| **Wrong Number** | 7,600 health. Eight mouths, **always three cords, so two mouths have none,** and these two are never beside each other. Crossed Lines at least every 14 s. A slap from its own arm takes 380 (a twentieth) and stuns it for 4 s. A plug you carried stays for 10 s, alone until the next Crossed Lines |
+| **Tall Goodnight** | 7,600 health, the Cone 1,900. Walks 4 a second, 7 when all lamps are out, and then only after one player. A lamp you light: stunned for 3 s, each lamp once in 15 s. Alone a lamp stays lit for 6 s without you. Held in the Cone: 3 s, or three blows of a friend; alone it never holds you. **Whoever hangs from a lamp they hold is neither pushed nor hurt by the Big Breath** |
+| **Late Bloomer** | 11,000 health. At most 3 shoots at once. The flower opens at the lamp and stays 6 s. A root: 390 health, or one cut with the pick; while it drinks, the bloom heals 10 a second for each root; it grows again after 30 s. A lamp counts by its circle of light, your own Light too |
+| **The One That Got Away** | 22,000 health. Taut: more than 5 of the line out, and you pull away from it; then blows count double. Slack: it heals 40 a second. A post on the shore slows it by a third for 4 s, then the post breaks. Below 20 deep there is 10 s of air. No weapon is lost in the water |
+
+### Step 8
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| The Two Who Went Up | Tripwire | 0.8 | 100 | Their thread, 14 long, 1 above the floor, 12 a second across the room | 1.0 |
+| The Two Who Went Up | Sling | 0.9 | heavy 200 | One circles the other twice, each round 0.8 s, 5 to 8 away from the one who stands | 1.5, dizzy |
+| The Two Who Went Up | Catch | 0.6 | 100 | A line 12 long, 26 a second. Never when you are alone | 1.2 |
+| All About Me | Shine | 0.5 | 30 | Each second in its light. No second of safety after it, as with Burning | – |
+| All About Me | Look at Me | 2.0 | heavy 240 | Everywhere but in a moon's shadow, for 0.5 s | 1.5 |
+| All About Me | Temper | 0.8 | 120 | A moon 4 wide, straight, 20 a second. It is back on its ring after 4 s | 1.0 |
+| Shall We? | Waltz | 1.8 | 120 | Three rings, one on each beat, 12 a second. The gap is 45 degrees and goes 45 further each time | 1.2 |
+| Shall We? | Mirror | 1.8 | 120 | Nine splinters from the side of the picture that throws, 3 Blocks free between two, 16 a second, as far as the middle | 1.2 |
+| Shall We? | Ladies' Choice | 0.8 | heavy 240 | Three jumps on three beats, each 0.2 s early or late at most. Only a miss hurts | 2.0 |
+| Shall We? | Finale | 1.8 | 120 | Waltz and Mirror at once | 2.0 |
+| House Rules | Stamp | 1.0 | 120 | 5 wide in front of him, 3 high. Under NO SHOUTING 60 | 1.5 |
+| House Rules | Stamp for a broken rule | 0.8 | heavy 240 | 3 wide, on the place where you broke it, through any wall. Once a second at most | 1.0 |
+| House Rules | Sign | 2.0 | none | He reads it out. It hangs for 12 s at most | 2.0, while he reads |
+| The Keeper | Three Turns | 0.6 | 120 | Three blows, 3 far, one click of 0.6 s before each | 1.2 |
+| The Keeper | Reel In | 0.8 | 120 | A line 16 long and 1 wide, 30 a second, pulls you to them | 1.2 |
+| The Keeper | Hands | 1.2 | heavy 240 | Two hands, each 18 long and 1.5 wide, half a round in 2 s | 1.0 |
+| The Keeper | Once More | 1.0 | 120 | The places of their last three attacks, 0.8 s apart | 2.0 |
+| All Hands | Great hand | 1.2 | heavy 240 | Old Hush falls where it points, 6 wide | 1.2 |
+| All Hands | Small hand | 1.0 | 120 | Neverback runs past there along the rim, 3 high, 18 a second | 0.8 |
+| All Hands | Hands meet | 2.0 | heavy 240 | All three strike the half of the clock the hands point to | 2.5 |
+
+**What else each needs**
+
+| Boss | Number |
+|---|---|
+| **The Two Who Went Up** | 11,000 health together, the Knot 2,750. A Block they dig or place glows for 0.6 s first; 12 at once. Knot broken: the Tripwire is 8 long. One held away from the other: both a third slower, 5 s at most, once in 10 s. Alone only one of them attacks at a time |
+| **All About Me** | 15,500 health. Six moons, and the Brass Moon you bring is the seventh. Each shadow is 5 wide. **The next shadow is never more than 12 Blocks away.** Three moons within 10 degrees: eclipse, 8 s, once in 20 s. A placed Block gives shade for 3 s, but not from Look at Me. Outside the eclipse it can be hit from any shadow |
+| **Shall We?** | 15,000 health. One beat is 0.6 s; a dance is shown for 3 s, then comes its warning of three beats. In the Matinee the warning is half a beat shorter, 1.5 s. Jumps on the beat are judged by your own PC against its own music. A mirror broken out (110) throws nothing for the rest of the fight; at most half of them |
+| **House Rules** | 16,500 health. One sign above two thirds of his health, two above one third, then three. A sign pulled down: off for 10 s. His own stamp takes 1,650 from him (a tenth), then he sits for 5 s; once in 15 s. Alone he looks up only 3 s after you moved a sign. ONE AT A TIME changes the turn every 4 s; alone it never hangs |
+| **The Keeper** | 18,500 health, the Crank 4,625. The room goes back at two thirds and at one third of the health; the outlines show for 3 s before. Crank broken: no Three Turns, and Hands take 1.5 s for half a round. **On a thread nobody is caught by Reel In.** At 1 health they stop, and you hold out the thread |
+| **All Hands** | 19,500 health, three times 6,500. A hand held: 3 s alone, 1.5 s more for each friend; the strike then takes 650 from one of the others. **Each that is gone leaves one move,** with the damage of stage 8 (120): Old Hush his Toll, Neverback its Shed, the fish their Rain. Sizes as in section 10 and in `BellSettings.asset` |

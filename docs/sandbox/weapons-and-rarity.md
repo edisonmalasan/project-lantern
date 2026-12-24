@@ -358,7 +358,7 @@ Weapons without a number stand in [gear](gear-and-growing.md#weapons-of-kinds-th
 - **Thread or friend:** friends who attack on the beat join in and count too.
 - **Show a friend because** the four of you are the music.
 
-**In which step each one is built, and four more (59 to 62): [all weapons, step by step](weapons-by-step.md).**
+**In which step each one is built, four more (59 to 62), and the numbers of all of them: [all weapons, step by step](weapons-by-step.md#5-the-numbers).**
 
 ### What a new weapon must pass
 
@@ -676,7 +676,8 @@ Added on 2026-12-23 after QA's [coverage check](coverage.md). Paper only, first 
 | **Numbers** | Your own hits only, and they can be switched off ([screens](screens-and-controls.md)) |
 | **Safe after a hit** | You cannot be hurt for **1 second**, as today. One exception: if something heavier hits you in that second, you lose **the difference**. So nobody can step on a small trap to walk through a boss's Slam |
 | **Mobs and bosses** | **Never safe.** Each swing or shot counts once for each target, whoever else is hitting. Four players and all their helpers never take hits from each other |
-| **Weapons that hit many times** | The weapon says how often: at most 5 times a second for one target. Shots that split share their strength |
+| **Weapons that hit many times** | The weapon says how often: at most 5 times a second for one target, if it touches all the time (hose, flame, light). Shots that fly one by one count one by one. Shots that split share their strength |
+| **Stopping a Mob** | Whatever makes a Mob stand still, wait or skip its attack: afterwards **nothing can stop it again for 3 seconds**, whoever does it. Each weapon's own longer time holds as well. So four friends cannot freeze a fight |
 | **Being pushed** | A hit pushes you, as today. Holding a thread, you swing instead of flying off. *Stubborn* and *Soft Collar* make it less. **Nothing removes it completely**, because then standing still would be an answer |
 | **Bosses** | Are never pushed |
 | **Armour that is pierced, or lowers damage by percent** | **Left out on purpose.** One Armour number that everybody understands is enough. What "opens" a Mob is the effect Open, below |

@@ -89,7 +89,7 @@
   {"name": "All About Me", "stage": 8, "health": 15500, "main": true, "was": 13000},
   {"name": "House Rules", "stage": 8, "health": 16500, "main": true, "was": 14000},
   {"name": "The Keeper", "stage": 8, "health": 18500, "main": true, "was": 15400},
-  {"name": "All Hands", "stage": 8, "health": 19500, "was": 24000}
+  {"name": "All Hands", "stage": 8, "health": 19500, "was": 24000, "no_pair": true}
  ],
  "mini_bosses": [
   {"name": "Night Cart", "stage": 3, "health": 670, "was": 530},

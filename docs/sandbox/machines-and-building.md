@@ -209,6 +209,21 @@ Named and measured by the Writer on 2026-12-24. **The Artist has not looked at t
 - **A coat is always drawn darker than your flame** ([decision 48](../decisions.md)). As a paint, Butter, Pear, Mint, Sky and Chalk are lighter than the green flame, and 10 of the 27 are as light as the blue one or lighter. So on a coat and on top, a colour that is too light is drawn in a darker shade of itself; the colour in this table is the one for Blocks. How much darker is for the Artist.
 - **The two dyes of step 4** (a proposal): the *Dye* made with siltweed is **Fern**, the *Dark green dye* made with patina is **Bottle Green**.
 
+#### What gives each colour
+
+By the Game Designer, 2026-12-24. **A plain dye:** 1 thread wax and 1 of the thing in the table, makes 2. **A deep one is its plain one, made dark:** 2 plain dyes and 1 oil, makes 2. So a player learns 15 things and one rule. **Paint:** 1 dye and 2 silt fill a pot for 30 Blocks. All from step 6; Fern and Bottle Green from step 4.
+
+| Plain | From | Deep, with oil | | Plain | From | Deep, with oil |
+|---|---|---|---|---|---|---|
+| Butter | Glowbud | Honey | | Pond | Sea glass | Lagoon |
+| Biscuit | Timber | Rope | | Sky | Ice Block | Harbour |
+| Mustard | Lamp oil | Old Brass | | Kite Blue | Blue copper ore | Night Blue |
+| Pear | Seed | Olive | | Slate | Stone | Storm |
+| Sage | Saltwort | Forest | | Cocoa | Brick | Coffee |
+| Fern | Siltweed | Bottle Green; in the Crumble also from patina | | Chalk | Rock salt | – |
+| Mint | Frost mint | Duck Green | | Ash | Rubble | – |
+| | | | | Soot | Oil | – |
+
 | Coating | Does |
 |---|---|
 | **Glowing** | Drawn at full brightness in the dark. **It gives no light**, so Mobs are not kept away |
@@ -308,7 +323,41 @@ This is [The Long Dim](more-bosses-and-events.md#the-long-dim) of the boss sheet
 | In | Needs | Catches | Step |
 |---|---|---|---|
 | Wax | nothing | wax fish, candle things | 6 |
-| Molten brass | a **brass-proof wrap** (worn) | brass fish, furnace things | 8 |
+| Molten brass | a **brass-proof wrap** (an Accessory, kind thread: your thread does not burn in brass and white slag) | brass fish, furnace things | 8 |
+
+### What bites where
+
+By the Game Designer, 2026-12-24, first guesses. The Cisterns have [their own table](crafting-and-home.md#fishing-your-thread-is-the-line); from step 5 on their 8 siltweed are 1 ink eel. As there, the drowned box and Bob's odd fish come besides. **M** is one Mob's worth of coins in the stage you have reached; the number after each water is its step.
+
+| Of 100 catches | Sunk Streets, any other water · 5 | Lampcap pools · 5 | Wave's Foot, the sea · 6 | Frost Yard, through the ice · 6 | Wild Glasshouse · 7 |
+|---|---|---|---|---|---|
+| 45 | 1 food fish | 1 food fish | 1 food fish | 1 food fish | 1 food fish |
+| 15 | 2 food fish | 2 food fish | 3 food fish | 2 food fish | 2 food fish |
+| 12 | 2 siltweed | 2 lampcaps | 2 sea glass | 2 frost mint | 2 rootfruit |
+| 9 | 3 fishing bait | 2 spray spores | 2 shells | 2 Ice Blocks | 2 seeds of any plant |
+| 8 | 1 moon bream | 1 lamp carp | 1 moon bream | 1 ink eel | 1 lamp carp |
+| 6 | Boot with 1 M | Boot with 1 M | Bottle with a letter: a map to a chest | Boot with 1 M, frozen | Boot with 1 M, a plant in it |
+| 4 | 1 keepsake | 2 cap skins | 1 water pearl | 1 keepsake | 2 living wood |
+| 1 | A piece of House furniture | A piece of Lampcap furniture | A piece of Ship's furniture | A piece of Ice furniture | A piece of Living wood furniture |
+
+| Of 100 catches | Wax · 6 | Molten brass · 8 |
+|---|---|---|
+| 45 | 1 wax fish: 1 food fish, or 3 candle wax | 1 brass fish: 2 food fish for Cinder soup, or 6 brass bars |
+| 20 | 4 candle wax | 4 white slag |
+| 15 | 2 lamp oil | 2 cinderwort |
+| 10 | 3 candles, lit | 4 clock silver ore |
+| 6 | Boot with 1 M, stuck | Boot with 2 M, hot |
+| 3 | 5 Wax shots | 2 thunder tin |
+| 1 | A piece of Wax furniture | 1 star gear |
+
+| Bait | In `F` | Else |
+|---|---|---|
+| Fishing bait | +10 | Food fish from the boot and from the line of 12 |
+| A small animal | +15 | Golden: +30 |
+| **Homesick worm** | +20 | You choose the table: any here whose step this World has reached, in any water. In wax and brass it does not swim |
+| **Fish crumbs,** thrown | +10 for all who fish within 20 of the spot, 3 minutes | On top of bait, twice at most. That is our bucket of chum |
+
+`F` still ends at 100. Bait is used up by a catch, not by a miss.
 
 ### Plants
 
@@ -339,6 +388,25 @@ The **gardener's sickle** (step 7) cuts 3 in a row, plants each again from the h
 - **Cooked:** silt shrimp, pool crab and slag lizard go in the stove with the fish.
 - **Golden ones:** 1 in 400 of any kind is gilt, with a glint and a soft chime. Gives a golden jar, or the best bait (+30).
 - **Gentle hands** (worn): your swings and shots never hurt a small animal.
+
+## 9. What it all costs, and where it is from
+
+By the Game Designer, 2026-12-24. **Amounts stand in [the crafting sheet](crafting-and-home.md#6-everything-else-you-can-make)** and in `tools/recipes.json`, which the machine checks; prices in [who sells what](crafting-and-home.md#who-sells-what-steps-5-to-8). Here only where to look, and what has no recipe.
+
+| Thing | Where from |
+|---|---|
+| Lever, **walker plate** (there: pressure plate), shutter Block, ticker, trip thread, pin, pump, teleport lamps, Clasp, Turncoat, wind machine | Recipes we had |
+| Push button, bell chest, Thread spectacles, handful of silt | New recipes, step 5 |
+| Paw, weight and shot plate, the three eyes, float, plunger, Gem Keyhole, switch clips, home lamps, Fork, Slack clasp, Odd one, Twins, three beads, The Spindle, Tune Jar, polished and sprung slopes, Tall tonic, gardener's sickle, clubs, balls, tees, buttonholes | New recipes, step 7. **All at the Clock Bench,** if they do something when touched |
+| **Silent Jar** | A Tune Jar held for 3 s where no music plays |
+| **Polished flat** | The hammer turns a polished slope into it. One Block, two shapes |
+| **Trapped versions** (popper mine on a plunger and so on) | The trap, dug up whole |
+| Litter bag, scraper, brush, roller | Perhaps; the other three from Peg with the first pot, free |
+| **Gentle hands** | Nibble. An Accessory, kind trade |
+| **Master Thimble** | [Joined in three steps](gear-and-growing.md#joining-in-several-steps) |
+| Statues | Found only. How many lie in a World is for the Level Designer |
+
+A gate costs the same whichever it is, so nobody builds a worse machine to save metal.
 
 ## What I doubt
 

@@ -138,7 +138,8 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 | Lamps, trenches, tuning bell | As in world.md | 3, 6 |
 | **Clearing chalk** (thrown) | Cleans a 5 × 5 patch. Bought by the handful | 6 |
 | **Hand bellows** (held) | A puff 12 long, 3 wide, that cleans, or with another bottle turns ground Hush, Crumble or Hurry. Uses bottles | 6 |
-| **Wind organ** (after the Keeper) | A jet 30 long, 9 wide, that reshapes **Biomes**: with a Biome's cartridge it turns stone, soil and their kin into that Biome's Blocks. Never a placed room, boss place or ore | 8 |
+| **Bottles** | One holds 10 puffs. *Clearing bottle* (step 6), *sick bottle* with your World's own evil (6), *Hurry bottle* (7): [recipes](crafting-and-home.md#6-everything-else-you-can-make), later also from Bellow. Sick ground made on purpose is never within 12 of a lit lamp or in anybody's Base | 6, 7 |
+| **Wind organ** (after the Keeper) | A jet 30 long, 9 wide, that reshapes **Biomes**: with a Biome's cartridge it turns stone, soil and their kin into that Biome's Blocks. Never a placed room, boss place or ore. It is made at the Clock Bench from the hand bellows and the Keeper's steel. **A cartridge:** an empty one, filled with 40 Blocks of the Biome from your bag; it lasts for 20 jets | 8 |
 
 **Tests:** a sick Spot beside healthy stone and a lamp 12 away: never turns. A 3-wide gap: never crosses. With the chance set to 1 in 1, one tick turns exactly one Spot for each sick Spot that has one in reach.
 

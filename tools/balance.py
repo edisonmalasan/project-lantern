@@ -282,6 +282,38 @@ def mob_faults(data, sheets):
     return faults
 
 
+def pair_faults(data, sheets):
+    """Every boss has its attacks in numbers, and its pair for Very Hard is two of them, with times that add up."""
+    faults, warned, paired = [], {}, set()
+    for text in sheets.values():
+        for row in rows_under(text, "Boss", "Attack", "Warning, s", "Damage"):
+            warned[row["Boss"], row["Attack"]] = max(map(float, re.findall(r"[\d.]+", row["Warning, s"]) or [0]))
+    for name, text in sheets.items():
+        for row in rows_under(text, "Boss", "First", "Second", "Second begins after, s", "Hits at, s", "Where both miss you"):
+            boss, first, second = row["Boss"], row["First"], row["Second"]
+            who, after = f"{name}: the pair of {boss}", float(row["Second begins after, s"])
+            unknown = [a for a in (first, second) if (boss, a) not in warned]
+            if boss in paired:
+                faults.append(f"{who}: there are two")
+            paired.add(boss)
+            if unknown or first == second:
+                faults.append(f"{who}: not two of its attacks: {', '.join(unknown) or first}")
+                continue
+            if not 0 <= after <= max(1, warned[boss, first]):
+                faults.append(f"{who}: {after} s is too late for the second to begin")
+            hits = f"{warned[boss, first]:.1f} and {after + warned[boss, second]:.1f}"
+            if row["Hits at, s"] != hits:
+                faults.append(f"{who}: hits at {row['Hits at, s']}, but its warnings say {hits}")
+            if not row["Where both miss you"]:
+                faults.append(f"{who}: no place that is safe")
+    for boss in data["bosses"]:
+        if not any(name == boss["name"] for name, _ in warned):
+            faults.append(f"{boss['name']}: no table of its attacks")
+        if boss["name"] not in paired and not boss.get("no_pair"):
+            faults.append(f"{boss['name']}: no pair for Very Hard")
+    return faults
+
+
 def table(head, rows):
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
                      + ["| " + " | ".join(str(c) for c in row) + " |" for row in rows])
@@ -358,7 +390,7 @@ def main():
         SHEET.write_text(new, encoding="utf-8", newline="\n")
         text = new
     sheets = read_sheets()
-    faults = check(data) + sheet_faults(data, sheets) + weapon_faults(data, sheets) + mob_faults(data, sheets)
+    faults = check(data) + sheet_faults(data, sheets) + weapon_faults(data, sheets) + mob_faults(data, sheets) + pair_faults(data, sheets)
     if text != new:
         faults.append("balance.md: its tables are old. Run python tools/balance.py --write")
     for fault in faults:

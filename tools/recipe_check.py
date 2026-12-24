@@ -305,7 +305,7 @@ def amounts(text):
         number = re.match(r"\s*(\d[\d,]*) (.+)", part)
         if not number:
             return None
-        names = choices(number[2].replace("teeth", "tooth"))
+        names = choices(number[2].replace("teeth", "tooth").replace("poppies", "poppy").replace("boxes", "box"))
         found[tuple(sorted(plain(name) for name in names))] = int(number[1])
     return found
 
