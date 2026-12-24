@@ -152,3 +152,45 @@ Throwaway code, plain shapes, 400 × 120, two players, 150 ms round trip, 2% of 
 7. Liquids, after the first step.
 
 **For the Producer to decide:** whether the Host deciding every Block becomes a decision record of its own (0002 is taken by [the rules without Unity](../adr/0002-rules-without-the-engine.md)). I recommend yes, once #26 has passed.
+
+## 11. The server program: The Old Lamp Room (step 8b)
+
+Written 2026-12-24 by the Lead Programmer (AI), on paper. **Nothing is built or tried.** "Valve" links to the page that says it. *To prove* means that no page says it.
+
+### What it is
+
+**The same game, started a second time without a picture** (Unity's [`-batchmode -nographics`](https://docs.unity3d.com/6000.3/Documentation/Manual/PlayerCommandLineArguments.html)). Mobs, bosses and the network need Unity, so a small program of our own cannot do it. Our tests already run a Host this way (known).
+
+- **A separate server build** ([Unity's Dedicated Server](https://docs.unity3d.com/6000.3/Documentation/Manual/dedicated-server-introduction.html)) leaves out sound and pictures and needs less memory. But it is a second game to build, test and send out. Only if the memory below is too much.
+- **Memory:** 0.3 to 0.5 GB (guess: the whole game took 0.55 GB on an empty start screen). The World itself is small: 7 to 36 MB (section 1).
+- **What must change first (known, from our code):** the Host always has a player today. `GameSession` joins its own game, `SpiritIdentity` and `LanternSpirit` colour "the Host's" figure, `RoomDoor` lets the Host in by a key, and `Saver` wants the Host's character. And FishySteamworks chooses Steam's way for servers **when it is compiled** (`#if UNITY_SERVER`); in one program for both, that must be chosen at the start. The server must also listen to Steam and to its own PC at once; today a game uses one or the other.
+- **Measure first, in this order:** (1) a Host without a player, Small World, three Guests, one boss: does all of it run? (2) its memory, and the memory left on an 8 GB PC with the game beside it; (3) its share of the processor at 60 steps a second, busy and asleep; (4) the game's frame times beside it. **Good if** under 0.5 GB, under half of one processor core, and no frame over 16 ms because of it. If (1) or (2) fails, there is no Lamp Room, as decided.
+
+### Starting, stopping, and one World opened twice
+
+- **Start:** on the World's card, "Let it run without me". The game starts the second program with this World and shows its window of text. The keeper may then close the game.
+- **Playing in it:** the keeper joins like every Guest, over their own PC, without Steam. The server writes a secret into the keeper's own folder; whoever can read it is the keeper. Their bag is safe by the same rule as every visitor's ([0002](../adr/0002-rules-without-the-engine.md)).
+- **Stop:** [Put to sleep] in the game, or close the window. Both save first. If Windows ends it by force, at most the time since the last save is lost (5 minutes).
+- **After the PC restarts:** nothing runs, unless the keeper ticked "Start with Windows". Then it starts when they **sign in** to Windows, not before. Running without anybody signed in would need administrator rights; we do not ask for them.
+- **A PC that sleeps cannot be reached.** A second tick, "Keep this PC awake while it runs", is off until chosen: it costs electricity.
+- **The same World in the game at the same time: refused at once.** Whoever has a World open holds a lock file. Windows lets go of it when the program ends, also after a crash. The game then says *"The Old Lamp Room has it open"*, with [Join it] and [Put it to sleep and open]. **Today this is missing:** two copies of the game can open the same World, and the second learns only when it saves that it may not (`SavedElsewhere`). That can cost an evening, so the lock comes now, with saving ([#42](https://github.com/edisonmalasan/project-lantern/issues/42)), and does not wait for the server.
+
+### How a server is found when the keeper is not playing
+
+| Question | Answer | Source |
+|---|---|---|
+| Can a server sign in to Steam without a player? | Yes. It has its own sign-in and its own number, and needs no player's account | [Valve](https://partner.steamgames.com/doc/sdk/api#steam_game_servers), [Valve](https://partner.steamgames.com/doc/api/ISteamGameServer#LogOnAnonymous) |
+| Does its number stay the same? | **Only with a token** ("persistent game server account"). Without one it signs in to "a generic, anonymous account". I expect another number after each start: *to prove* | [Valve](https://partner.steamgames.com/doc/api/ISteamGameServer#LogOn) |
+| What does a token need? | The keeper makes it on Valve's page: a Steam account with a phone number that **owns the game**. It is secret, and runs out if it is not used for long. So our game must be on Steam first | [Valve](https://steamcommunity.com/dev/managegameservers) |
+| Can it open a lobby? | No. Lobbies are not among the parts of Steam that a server may use. A player's lobby can name a server | [Valve](https://partner.steamgames.com/doc/sdk/api#steam_game_servers), [Valve](https://partner.steamgames.com/doc/api/ISteamMatchmaking#SetLobbyGameServer) |
+| Can friends find it? | Through a player who is on it: their game can tell friends the number, or invite with it. Not through the server itself. Valve has a public list of servers; we stay off it (`eServerModeNoAuthentication`) | [Valve](https://partner.steamgames.com/doc/api/ISteamFriends#InviteUserToGame), [Valve](https://partner.steamgames.com/doc/api/steam_gameserver#EServerMode) |
+| Does the relay work for it? | Yes, the same calls as between players. Far from Valve's relays it may be slower. If the server loses Steam, nobody new gets in. **Anybody on Steam who has the number may knock**, so the door must check | [Valve](https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay) |
+| Does its address stay hidden? | **Not sure.** The direct way must be switched off in the server too. And Valve has a lookup from a server's number to its address, for anybody with a web key. Whether it answers for a server that is on no list: *to prove* | [Valve](https://partner.steamgames.com/doc/webapi/IGameServersService#GetServerIPsBySteamID) |
+
+**The best form without any registration of the keeper's.** The server stays signed in while its World sleeps. It tells its number to everybody who plays there, and their games keep it, with a star or not. So a friend can come back days later, with the keeper away, and joining wakes the World (*to prove*, also after the server has lost Steam for a moment). After the server program has started again, the number they hold is probably dead. They get the new one from a friend who is on it, from the keeper's game when it is open, or on the same network.
+
+**So [Wake] goes.** The game asks each server it knows and shows what is true: [Join] if it answers, asleep or not, else *"not found: ask Reed"*. It cannot tell a sleeping PC from a new number.
+
+**With a token** the number stays, and friends find the server after every start. I would offer it as one line for keepers who want it, "A number that stays", and never ask for it.
+
+**This part is the user's:** the game needs its own place on Steam before any of this can be tried properly. That is Valve's agreement and [100 US dollars for each game](https://partner.steamgames.com/doc/gettingstarted/appfee), which publishing on Steam needs anyway. We need no list, server or account of our own.
