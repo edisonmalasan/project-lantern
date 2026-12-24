@@ -164,6 +164,7 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | 31 | **3 (was: with the Low Fires)** | **Ember ore** ([below](#ember-ore-and-the-twelve-spare-flames)) | 20 | has it | new |
 | 32 | 3 | **Spare flames** of a Small World: 12 in the Roofline, Under-streets and Deep Halls; a 13th and a 14th in Worlds made once the High Spray and the Low Fires have their content | 17 | keeps its 12, and gets 13 and 14 with that layer's finds | #46 has 1, in the first World |
 | 33 | 3 | **Rare finds, 10, and the second spare wick** ([below](#the-rare-finds)) | 32 | has them | new |
+| 34 | 3 | **Torn holes** in the back walls of natural chambers and caves ([the rule](first-world-maker.md#10-torn-holes-in-the-back-walls)) | 33 | keeps the walls it has | after #59 |
 
 **Built with its boss, so never missing:** every place in section 1's rectangle table. **Only in a new World:** small Biomes of steps after 3 (Drifting Roofs, Buried Pavilion, Courtyard Fountain and the others of later steps), the Tramway, old mains. Nothing on the main road is among them. Their fixed things still turn up, in chests you have not opened: [what an old World lacks](finds.md#what-an-old-world-lacks).
 
