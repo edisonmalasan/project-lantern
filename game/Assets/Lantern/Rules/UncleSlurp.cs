@@ -44,8 +44,12 @@ namespace Lantern.Rules
         /// <summary>Where he spits them to, over the longer side of the green.</summary>
         public float SpitsTo { get; }
 
-        /// <summary>How fast this draws a player who stands, to the right if it is more than 0.</summary>
-        public float Draws(float time, Body player) => Breathes(time) && Air.Meets(player) ? -side * Uncle.SlurpSpeed : 0;
+        /// <summary>
+        /// How fast this draws a player who is no Ghost, to the right if it is more than 0. hangs: on a hook, by their thread.
+        /// That holds, and a push would make it let go.
+        /// </summary>
+        public float Draws(float time, Body player, bool hangs) =>
+            !hangs && Breathes(time) && Air.Meets(player) ? -side * Uncle.SlurpSpeed : 0;
 
         internal bool Catches(float time, Body player) => Breathes(time) && mouth.Meets(player);
 

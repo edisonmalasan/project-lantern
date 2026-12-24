@@ -277,6 +277,10 @@ namespace Lantern.Tests.Rules
             Play(Step, threads: 1);
             uncle.Hurt(0, 10, isOnBulge: true, isFromInside: true);
             Assert.AreEqual(767, uncle.Health);
+            // It comes out, and whoever is alone counts double anyway.
+            Assert.AreEqual(UncleNews.CameOut, Play(4, threads: 1, players: Alone).News);
+            uncle.Hurt(0, 10, isOnBulge: true, isFromInside: true);
+            Assert.AreEqual(747, uncle.Health);
         }
 
         [Test]

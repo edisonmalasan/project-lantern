@@ -336,3 +336,9 @@ file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
 old = '''            Ask(MessageKind.Pull, player, writer => Messages.Write(writer, ThreadEnd.OnPlayer(Player)));
             return true;'''
 new = '            return true;'
+
+[[break]]
+name = "whoever hangs is drawn too"
+file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
+old = '!hangs && Breathes(time)'
+new = 'Breathes(time)'

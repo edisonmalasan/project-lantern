@@ -41,6 +41,10 @@ namespace Lantern.Tests.Rules
             StringAssert.Contains($"never somebody with less than {Uncle.SlurpDamage + 1} health", text);
             StringAssert.Contains($"spits you out, {Uncle.SpitsHigh} high", text);
             StringAssert.Contains("**From inside every blow counts double.**", text);
+            StringAssert.Contains(Say($"**The bubble** is {Uncle.BubbleWide} wide and {Uncle.BubbleHigh} high and stands on the grass."), text);
+            StringAssert.Contains(Say($"from the middle of his box to {Uncle.SlurpCatches} beyond his edge"), text);
+            StringAssert.Contains(Say($"**What draws:** {Uncle.SlurpFar} columns in front of his edge, as high as his box, from the grass up."), text);
+            StringAssert.Contains(Say($"**Climbing out of a hole** takes {Uncle.Climbs} s."), text);
             Assert.AreEqual(2, Uncle.BlowFromInside);
         }
 
@@ -52,7 +56,7 @@ namespace Lantern.Tests.Rules
         [TestCase(2.71f, false)]
         public void HeBreathesAfterTheWarning(float time, bool breathes)
         {
-            Assert.AreEqual(breathes ? -3 : 0, Slurp.Draws(time, Standing(40, 20)));
+            Assert.AreEqual(breathes ? -3 : 0, Slurp.Draws(time, Standing(40, 20), false));
             Assert.AreEqual(breathes ? 1 : (int?)null, belly.Swallows(100 + time, new[] { At(1, 34) }));
         }
 
@@ -69,7 +73,7 @@ namespace Lantern.Tests.Rules
             {
                 var slurp = new UncleSlurp(Green, 8, 6, 30, right);
                 float at = right ? x : 60 - x;
-                Assert.AreEqual(!isDrawn ? 0 : right ? -3 : 3, slurp.Draws(Breathing, Standing(at, 20)));
+                Assert.AreEqual(!isDrawn ? 0 : right ? -3 : 3, slurp.Draws(Breathing, Standing(at, 20), false));
                 Assert.AreEqual(goesIn ? 1 : (int?)null, new UncleBelly(slurp, 100).Swallows(100 + Breathing, new[] { At(1, at) }));
             }
         }
@@ -77,7 +81,14 @@ namespace Lantern.Tests.Rules
         [Test]
         public void InAHoleAndAboveHisBoxNothingDraws()
         {
-            Assert.AreEqual((0f, -3f, 0f), (Slurp.Draws(Breathing, Standing(40, 19)), Slurp.Draws(Breathing, Standing(40, 25.9f)), Slurp.Draws(Breathing, Standing(40, 26.1f))));
+            Assert.AreEqual((0f, -3f, 0f), (Slurp.Draws(Breathing, Standing(40, 19), false), Slurp.Draws(Breathing, Standing(40, 25.9f), false), Slurp.Draws(Breathing, Standing(40, 26.1f), false)));
+        }
+
+        [Test]
+        public void WhoHangsByTheirThreadIsNotDrawnButGoesInFromHisMouth()
+        {
+            Assert.AreEqual(0, Slurp.Draws(Breathing, Standing(40, 22), hangs: true));
+            Assert.AreEqual(1, belly.Swallows(100 + Breathing, new[] { (new BossPlayer(1, Standing(35, 23)), 100) }));
         }
 
         [Test]
