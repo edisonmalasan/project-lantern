@@ -263,6 +263,28 @@ Courses at the World's start: none. It is what players build.
 | **Prize** | A flight of 1, 3 and 10 minutes over a World's life each gives a thing from the greenkeeper |
 | **Luck** | While it flies, +5 [Luck](gear-and-growing.md#1-luck) for you |
 
+#### The 12 kites
+
+Names by the Writer, 2026-12-24, checked. **Where each comes from is a proposal.**
+
+| Kite | You see | From |
+|---|---|---|
+| **Brown Paper** | The first kite of everybody: paper, string, a bow in its tail | Turf |
+| **Tea Towel** | Checked, and still a little wet | Turf |
+| **Big Button** | Round, with four holes. It hums | Turf, after a round of button golf |
+| **Long Ribbon** | Almost only tail | Turf, once you have flown three others |
+| **Long Sock** | One sock, very long. The other is missing | Loose Laundry |
+| **Flying Trousers** | They walk on the wind | Loose Laundry |
+| **Paper Goose** | It flaps, and honks once at the top | Shoo |
+| **Flat Teapot** | A teapot, seen from the side. Steam for a tail | Auntie |
+| **Lost Letter** | An envelope. The stamp says "Return" | Lost Postman |
+| **Broken Umbrella** | Inside out, and better so | Kite Warden |
+| **Moon Slice** | A thin moon that shines a little | Perhaps |
+| **Little House** | A house with one lit window | Nobody Home |
+
+- Any kite but *Moon Slice* can be painted, with the [colours marked A](#the-27-colours).
+- The *Roof Kite* of the Kite Weeks is a decoration and does not count among the twelve.
+
 ## 8. Fishing, plants and small animals
 
 ### The fishing number (step 5)
