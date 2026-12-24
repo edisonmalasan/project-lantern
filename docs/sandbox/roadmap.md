@@ -78,7 +78,7 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | 1.1 World made by the computer | 1: one size, one seed | 2 larger, 3 Small, 6 choice of evil and Medium, 8 Large and special seeds |
 | 1.2 Digging, trees, placing, back walls | 1 | 2 back walls, which the hammer takes down |
 | 1.3 Slopes, half-Blocks, platforms | 1 platforms, and slopes the World maker cuts, **if #26 shows that you can walk up them** | 2 **the hammer**, also for characters made before ([decision 45](../decisions.md)): slopes and half-Blocks you make yourself |
-| 1.4 Depth layers | 1: two | 3 three, 7 High Spray, 8 Low Fires |
+| 1.4 Depth layers | 1: two | 3: the ground and ores of all five ([decision 60](../decisions.md)), and life in three; life in the High Spray 7, in the Low Fires 8 |
 | 1.5 Moving light | 1 | 3 glowing ores and Biomes |
 | 1.6 Liquids | 4 water | 5 buckets and pumps, 6 wax and the draining, 8 molten brass, undo water. The Hanging Rain stands from step 3 as a place; its drops become undo water in 8 |
 | 1.7 Biomes | 1: two | 3, 4, 6, 7, 8. Small ones a few in each step |

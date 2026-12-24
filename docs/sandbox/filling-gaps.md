@@ -429,7 +429,7 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 | **Glass of the lamp** | Clear, frosted, ribbed | With a gem's cut, 4 |
 | **Pattern on the coat** | Plain, stripes, dots, checks | 8 more from Hem |
 
-- **Rule for all:** a colour here is always darker than your flame, so nobody can look like another player's colour. **None is a danger colour.**
+- **Rule for all:** a colour here is always darker than any flame, so nobody can look like another player's colour ([how much, and the sum](machines-and-building.md#how-dark-a-coat-is-drawn)). **None is a danger colour.**
 - **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats ([names below](#names-of-the-looks)). Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
 - Nothing about looks costs more than an Outfit, and nothing changes the box that can be hit.
 
@@ -498,7 +498,7 @@ The 8 lamps had names but no places. A proposal, so that the list is whole:
 | **Little Keys** | Keys, up and down in turn | Heartworks |
 | **Stars** | Points and thin lines | Star Machine |
 
-- A pattern is drawn in a lighter or darker shade of the coat's own colour. So it needs no second colour, and can never be a danger colour.
+- A pattern is drawn in a darker shade of the coat's own colour, never a lighter one ([why](machines-and-building.md#how-dark-a-coat-is-drawn)). So it needs no second colour, and can never be a danger colour.
 - **24 found shapes are more than "two or three each step".** By this list it is 4 in step 5a, 3 in 5b, 7 in 6, 2 in 7a, 3 in 7b and 5 in 8a. The Artist may move some to a later step.
 
 ### Free Build's switches, finished (row 4, step 5a)
@@ -542,9 +542,11 @@ A folder with files and one page of text that says what it is. In the settings y
 
 ### Rule packs (row 119, step 8b)
 
-**Numbers and lists, no programs.** Our recipes, Mobs' health, drops, weapons' numbers, prices and World rules lie in tables. A rule pack is a changed or longer table.
+**Numbers and lists, no programs.** Our recipes, Mobs' health, drops, weapons' numbers, prices and World rules lie in tables. A rule pack changes numbers in them, and may add recipes.
 
-- With it people can make a new weapon out of the tricks that exist, a new recipe, a harder Mob, a World with another beginning.
+- With it people can make a weapon stronger or quicker, a harder Mob, a new recipe, a World with another beginning.
+- **It adds nothing new:** no Item, weapon, Mob or Block, and it changes no stack size. A new thing would need a number to be saved under, a name and a picture, and a rule for what happens to it outside this World. That may come later; it is not promised.
+- **One rule pack for each World,** chosen when the World is made. It can be taken out later, and then the World goes on with our numbers. No other one can take its place.
 - **It belongs to the World.** The World's card says so in plain words, and a friend sees it before joining and gets the table from the Host. As a table cannot run anything, it cannot harm a PC.
 - **No Firsts** in such a World, and its characters stay in it, as with Free Build.
 - **Never in a table:** the rules for warnings (0.5 and 0.8 seconds), the danger colours, the 90% limit for one hit.
@@ -559,8 +561,8 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)). First guesses, not
 - **The page of text** is `pack.json`: kind (looks or rules), name, who made it, its version, the game's version it was made for, one sentence. Without it the folder is not a pack.
 - **Looks:** pictures as PNG, sounds and music as OGG, words as one text file per language. **A file has the name by which the game asks for the thing,** such as `block/cobble.png`. A name we do not have is skipped and listed. The names are written out for makers from the game itself, so the list is never old.
 - **Sizes are checked before anything is shown:** a picture must have exactly our width and height. A sound may be at most 10 seconds, music 10 minutes. One pack has at most 5,000 files and 500 MB. What does not fit is skipped, ours is used, and the list says which and why.
-- **Rules:** tables as JSON with the same columns as ours, and **only the rows that differ**: a row with a known name changes ours, a new name adds one. Each number has a lowest and a highest value, the same check that our own tables pass. One wrong row and the whole pack is refused with the file, the row and the reason: half a set of rules would be worse than none.
-- **How a friend gets the rules:** the Host sends the rows that differ, packed, at most 1 MB, before the first piece of the World. The friend's game checks them just as strictly as a file, uses them for this visit only, and forgets them on leaving. If they are refused, the visit ends before it begins, and the game says why. Next time the Host first sends the pack's fingerprint, and nothing more if the friend's game still holds it in this session.
+- **Rules:** tables as JSON with the same columns as ours, and **only the rows that differ**: a row with a known name changes ours. A new name is allowed only in the table of recipes, and such a recipe uses and makes only things we have. Otherwise it is refused. Each number has a lowest and a highest value, the same check that our own tables pass. One wrong row and the whole pack is refused with the file, the row and the reason: half a set of rules would be worse than none.
+- **How a friend gets the rules:** the Host sends the rows that differ, packed, at most 1 MB, before the first piece of the World. The friend's game checks them just as strictly as a file, uses them for this visit only, and forgets them on leaving. *What it costs us:* today our tables are fixed in the code; they must then belong to a World. That is a real rebuild and the first job of this feature. If they are refused, the visit ends before it begins, and the game says why. Next time the Host first sends the pack's fingerprint, and nothing more if the friend's game still holds it in this session.
 - **The World's file holds a copy of its rules,** so a World never breaks because a folder was thrown away.
 
 ## 8. Harder bosses, all 25

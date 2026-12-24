@@ -309,7 +309,7 @@ The rule: **never a screen with nothing that glints.** An explorer passes about 
 | 1 minute | An ore vein, 6 to 15 blocks | 1 per 3000 |
 | 3 minutes | A chest | 1 per 10,000 (about 120 in a Small World) |
 | 5 minutes | A small biome or handmade room | 1 per 15,000 |
-| 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000. **Spare wicks: two in a Small World,** one of them in the Dark Square. A World of step 3 has a few more, about 1 per 33,000: [how many of each](finds.md#the-rare-find-how-many) |
+| 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000. **Spare wicks: two in a Small World,** one of them in the Dark Square. [How many of each](finds.md#the-rare-find-how-many) |
 | 30 to 60 minutes | A boss place | By hand |
 
 Each player gets their own chest contents. What rarity a find has is the Game Designer's (#19).

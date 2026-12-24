@@ -851,7 +851,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 - **Decided by the Producer** ([decision 22](../decisions.md)): boss pieces stay out of the bundle that falls ([modes](modes-and-together.md), section 2), as gear and Quest things do: a player who lost ten bell bronze could not grow the forge.
 - **Level Designer** (now in the World sheet):
-  - Ores: cold iron in the hard ground at the bottom of the Under-streets, below the Sunk Streets, and more of it in the Frost Yard. **Until the Frost Yard is built, all 350 bars of a Small World lie under the Sunk Streets;** afterwards about a third. Blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (two old names in the World sheet both meant this one).
+  - Ores: cold iron in the hard ground at the bottom of the Under-streets, below the Sunk Streets, and more of it in the Frost Yard. Of the 350 bars of a Small World a third lie under the Sunk Streets and two thirds in the Frost Yard, whose ground is there [from step 3 on](places-two.md#steps). Blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (two old names in the World sheet both meant this one).
   - Bed springs in old beds and flat stones in dry stream beds, so that the first World has them without water.
   - Spare wicks need a quota: I suggest two in a Small World, one of them in the Dark Square.
   - Hour metal is one thing now, from the Fallen Clock Hand and from the Falling Hour.
