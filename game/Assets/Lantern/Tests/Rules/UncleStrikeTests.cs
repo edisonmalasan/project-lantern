@@ -139,6 +139,10 @@ namespace Lantern.Tests.Rules
 
             Assert.IsFalse(EverHurts(flop, X(30)), "Under him when he leaps.");
             Assert.IsFalse(Hurts(flop, 1.0f, X(42)), "He is right over them, 4 high.");
+            // On his way down his middle is at 39, and he is 3.75 high.
+            Assert.IsFalse(Hurts(flop, 1.05f, X(42)), "He is still over them.");
+            Assert.IsTrue(Hurts(flop, 1.05f, X(42), 25));
+            Assert.IsFalse(Hurts(flop, 1.05f, X(48), 25), "There he comes only later.");
             Assert.IsTrue(Hurts(flop, 1.2f, X(42)));
             Assert.IsTrue(Hurts(flop, 1.24f, X(36)));
             Assert.IsTrue(Hurts(flop, 1.24f, X(48)));
@@ -320,6 +324,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(UncleShape.Three, pour.Mould.Shape);
             Assert.AreEqual((34f, 48f), Ends(pour.Warned));
             Assert.AreEqual(1 + 4 / 8f, pour.Arrives, Close);
+            Assert.AreEqual(48, pour.EndsAt);
+            Assert.AreEqual(1 + 14 / 8f, pour.Stops, Close);
+            Assert.IsTrue(EverHurts(pour, 45), "On the grass between them too.");
         }
 
         [Test]
@@ -385,6 +392,8 @@ namespace Lantern.Tests.Rules
             var pour = new UnclePour(world, Green, 14, 34, true);
             Assert.IsTrue(EverHurts(pour, 40.5f, 23));
             Assert.IsTrue(EverHurts(pour, 42.5f));
+            // One put into its way after the warning began.
+            world.Placed(44, 20);
             Assert.IsEmpty(pour.Shattered(world, 0, pour.Length));
         }
 
