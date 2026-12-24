@@ -167,7 +167,7 @@ The first Spark weapon. It fights **and** lights the caves you dig, so it is the
 | **Trick: stick** | Keep holding for 0.40 s after the first flame and the candle glows. Let go: a second flame flies the same way and **sticks to the first Block it meets**. If it meets a Mob first, it hits as usual |
 | **The stuck flame** | A light 5 Blocks round. Three for each player; a fourth puts out the oldest. Goes out after 120 s, or when its Block is dug |
 | **Hit it later** | Any hit by any player: it leaps at 16 a second to the nearest Mob within 8 Blocks in clear view, for 8 damage and **Burning** (6 more over 4 s). No Mob near: it only flickers and stays |
-| **Big Spark** | Hold Heal and press attack: 3 Light, start 0.20, 40 damage and Burning, 14 a second, 12 Blocks. As big as you are. It goes through Mobs and stops at Blocks. Rest 0.40. **The heal that was starting ends, and costs nothing** |
+| **Big Spark** | Hold Heal and press attack: 3 Light, start 0.30, 40 damage and Burning, 14 a second, 12 Blocks. As big as you are. It goes through Mobs and stops at Blocks. Rest 0.60. It gives no Light by its own hit. **The heal that was starting ends, and costs nothing** |
 | **Thread** | A flame runs to the other end. A hook: it leaps on to a Mob within 3 Blocks. A Mob: it hits. **A friend: it leaps from them to the nearest Mob within 5 Blocks,** so a friend beside the boss is your longer arm |
 | **Friend, 150 ms later** | The flame as a shot. The stuck flame appears for you at once, for friends when the Host has said yes. If two hit it together, the first to reach the Host has it |
 | **Blocks** | The Host keeps the list of stuck flames by cell and side. Each PC treats them as lamps when it works out the light, so **light itself is still never sent** |
@@ -237,7 +237,7 @@ The best toy for two in this list, and the one most in danger from a slow connec
 
 ## 8. Low Note
 
-The only weapon that is better **because** there are Blocks. Version 1 needs Blocks from the first day, so it cannot be tried in today's arena.
+The only weapon that is better **because** there are Blocks. Version 1 needs Blocks from the first day, so it cannot be tried in today's arena. It lies in a chest in the Under-streets, and in step 1 Old Hush offers it as the second of his two cards.
 
 | | |
 |---|---|
@@ -286,7 +286,7 @@ The only weapon that is better **because** there are Blocks. Version 1 needs Blo
 
 ## 10. Doorknocker
 
-Old Hush's own weapon. Nobody can make it, so nobody has it before winning.
+Old Hush's own weapon. Nobody can make it, so nobody has it before winning. **In step 1 each player chooses between this and a Low Note** ([decision 45](../decisions.md)); the other one comes with the next win.
 
 | | |
 |---|---|

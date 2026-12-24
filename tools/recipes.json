@@ -154,7 +154,14 @@
   "Tail plate": {"stage": 7, "step": 7, "from": "boss", "where": "Brass Contrary", "pick": 0},
   "Knot": {"stage": 8, "step": 8, "from": "boss", "where": "The Two Who Went Up", "pick": 0},
   "Old crank": {"stage": 8, "step": 8, "from": "boss", "where": "The Keeper", "pick": 0},
-  "Music box": {"stage": 3, "step": 3, "from": "find", "where": "Sunk Ballroom; Humming Top", "pick": 0, "endless": true}
+  "Music box": {"stage": 3, "step": 3, "from": "find", "where": "Sunk Ballroom; Humming Top", "pick": 0, "endless": true},
+  "Cap skin": {"stage": 2, "step": 5, "from": "plant", "where": "giant caps on the Lampcap Green", "pick": 0},
+  "Spray spore": {"stage": 2, "step": 5, "from": "plant", "where": "Lampcap Green, in the Spray", "pick": 0},
+  "Rock salt": {"stage": 3, "step": 6, "from": "ground", "where": "Salt Galleries", "pick": 3},
+  "Old cart part": {"stage": 3, "step": 6, "from": "find", "where": "old carts in the Salt Galleries", "pick": 0},
+  "Falling light": {"stage": 3, "step": 6, "from": "event", "where": "night of falling lights", "pick": 0},
+  "Quick drop": {"stage": 6, "step": 7, "from": "mob", "where": "any Mob in deep Hurry", "pick": 0},
+  "Slow drop": {"stage": 6, "step": 7, "from": "mob", "where": "any Mob in deep Hush or Crumble", "pick": 0}
  },
  "recipes": [
   {"make": "Workbench", "count": 1, "at": "By hand", "stage": 1, "needs": {"Timber": 10}, "first_world": true},
@@ -329,6 +336,17 @@
   {"make": "Great key", "count": 1, "at": "Clock Bench", "stage": 4, "needs": {"Cog": 8, "Lead pipe": 4}, "note": "starts the Parade, never used up"},
   {"make": "Go-Home Note", "count": 1, "at": "By hand", "stage": 5, "needs": {"Ratchet steel": 1, "Minute scale": 1}, "note": "wakes Long Patience"},
   {"make": "Kite", "count": 1, "at": "By hand", "stage": 6, "needs": {"Kite cloth": 4, "Long string": 2}, "note": "wakes Brass Contrary"},
-  {"make": "Carried Flame", "count": 1, "at": "By hand", "stage": 7, "needs": {"Lamp oil": 5, "Pale spring": 2}, "note": "wakes The Two Who Went Up"}
+  {"make": "Carried Flame", "count": 1, "at": "By hand", "stage": 7, "needs": {"Lamp oil": 5, "Pale spring": 2}, "note": "wakes The Two Who Went Up"},
+  {"make": "Cap cushion", "count": 4, "at": "Workbench", "stage": 2, "needs": {"Cap skin": 2, "Timber": 2}, "waits": "step 5"},
+  {"make": "Spore lamp", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Spray spore": 3, "Glass": 1}, "waits": "step 5"},
+  {"make": "Glowing coating", "count": 30, "at": "Workbench", "stage": 2, "needs": {"Spray spore": 2, "Thread wax": 1}, "waits": "step 5"},
+  {"make": "Salt lamp", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Rock salt": 6, "Lamp": 1}, "waits": "Salt Galleries"},
+  {"make": "Salt crock", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Rock salt": 4, "Brick": 4}, "waits": "Salt Galleries"},
+  {"make": "Rock salt Blocks", "count": 10, "at": "Workbench", "stage": 3, "needs": {"Rock salt": 2, "Stone": 10}, "waits": "Salt Galleries"},
+  {"make": "Hanging cart", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Cart": 1, "Old cart part": 4}, "waits": "Salt Galleries"},
+  {"make": "Spare wick from falling lights", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Falling light": 10, "Moth thread": 2}, "waits": "night of falling lights"},
+  {"make": "Falling-light shot", "count": 50, "at": "Workbench", "stage": 6, "needs": {"Falling light": 1, "Glass": 1}},
+  {"make": "Quick lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Quick drop": 4}},
+  {"make": "Slow lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Slow drop": 4}}
  ]
 }
