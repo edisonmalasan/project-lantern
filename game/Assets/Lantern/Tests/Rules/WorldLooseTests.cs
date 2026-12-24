@@ -41,12 +41,12 @@ namespace Lantern.Tests.Rules
         public void TwoWhoPickUpTheSameThingDoNotBothGetIt()
         {
             Pc reed = Joined(1), wick = Joined(2, 163.5f);
-            int id = loose.Add(new Stack(ItemKind.BellPick, 1), new Spot(162, Ground));
+            int id = loose.Add(new Stack(ItemKind.Felt, 1), new Spot(162, Ground));
             Play(1);
             Assert.AreEqual(Refusal.None, reed.Guest.PickUp(id, reed.Body));
             Assert.AreEqual(Refusal.None, wick.Guest.PickUp(id, wick.Body));
             Play(1);
-            Assert.AreEqual(1, HostsBag(reed).CountOf(ItemKind.BellPick) + HostsBag(wick).CountOf(ItemKind.BellPick));
+            Assert.AreEqual(1, HostsBag(reed).CountOf(ItemKind.Felt) + HostsBag(wick).CountOf(ItemKind.Felt));
             AssertTheSame(reed);
             AssertTheSame(wick);
         }
@@ -368,6 +368,31 @@ namespace Lantern.Tests.Rules
             {
                 reed.Body = new Body(x, row + 0.4f, 0.8f, 0.8f);
                 host.See(1, reed.Body);
+            }
+        }
+
+        [Test]
+        public void WhatWasAskedBeforeTheLineStoodStillIsJudgedFromWhereTheyWereThen()
+        {
+            Pc reed = Joined(1);
+            byte[] soon = DugButNotSent(Under), late = DugButNotSent(new Spot(160, Ground - 1));
+            host.See(1, new Body(190.5f, Ground + 0.4f, 0.8f, 0.8f));
+
+            Play(1.4);
+            host.Hear(1, soon);
+            Assert.AreEqual(BlockKind.None, truth[Under].Kind);
+
+            Play(0.2);
+            host.Hear(1, late);
+            Assert.AreEqual(BlockKind.Stone, truth[new Spot(160, Ground - 1)].Kind, "longer than anything waits");
+            Play(1);
+            AssertTheSame(reed);
+
+            byte[] DugButNotSent(Spot spot)
+            {
+                Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
+                reed.ToHost.Cut();
+                return reed.ToHost.Sent.Last();
             }
         }
 

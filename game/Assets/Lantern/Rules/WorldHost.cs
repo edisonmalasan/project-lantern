@@ -27,7 +27,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// So many seconds of asking are saved up, for what was asked in good time and comes all at once after the line
-        /// stood still.
+        /// stood still. So long the Host remembers where they were, too: they have walked on since.
         /// </summary>
         private const double SavedUp = 1.5;
 
@@ -52,14 +52,39 @@ namespace Lantern.Rules
             // Null until they were let in.
             public SavedCharacter Who;
             public ChunkSender Chunks;
-            // Where the Host sees them. Null until the game has said so.
-            public Body? Seen;
+            // Where the Host has seen them, and from when on. Oldest first.
+            private readonly List<(double From, Body Body)> seen = new List<(double, Body)>();
             public int LastRequest;
             // The Version of their bag that they were told of.
             public int BagTold;
 
             /// <summary>Whether they have this Chunk, or will have it before anything sent from now on arrives.</summary>
             public bool Has(Chunk chunk) => !IsOfTheHost && Chunks.HasSent(chunk);
+
+            /// <summary>Where the Host sees them. Null until the game has said so.</summary>
+            public Body? Seen => seen.Count == 0 ? (Body?)null : seen[seen.Count - 1].Body;
+
+            public void See(Body body, double now)
+            {
+                if (seen.Count > 0 && seen[seen.Count - 1].From == now)
+                    seen.RemoveAt(seen.Count - 1);
+                seen.Add((now, body));
+                ForgetWhereTheyWere(now);
+            }
+
+            /// <summary>Of all places where the Host saw them a moment ago, the nearest to this one.</summary>
+            public Body SeenNear(float x, float y, double now)
+            {
+                ForgetWhereTheyWere(now);
+                return seen.Select(one => one.Body).OrderBy(body => (body.X - x) * (body.X - x) + (body.Y - y) * (body.Y - y)).First();
+            }
+
+            // They were at each place until they were at the next.
+            private void ForgetWhereTheyWere(double now)
+            {
+                while (seen.Count > 1 && seen[1].From < now - SavedUp)
+                    seen.RemoveAt(0);
+            }
 
             public void SaveUp(double now)
             {
@@ -159,7 +184,7 @@ namespace Lantern.Rules
         public void See(int player, Body body)
         {
             if (guests.TryGetValue(player, out Guest guest))
-                guest.Seen = body;
+                guest.See(body, clock);
         }
 
         /// <summary>
@@ -304,7 +329,7 @@ namespace Lantern.Rules
             // The whole message is read before anything is done, also before its number counts.
             (ushort stay, int number, float x, float y, Action<Asked> does) = Messages.ReadAll(reader, r =>
                 (r.ReadUInt16(), r.ReadInt32(), r.ReadSingle(), r.ReadSingle(), ReadWish(kind, r)));
-            if (!(guest.Seen is Body seen) || stay != guest.Stay || number <= guest.LastRequest)
+            if (guest.Seen == null || stay != guest.Stay || number <= guest.LastRequest)
                 return;
             guest.LastRequest = number;
             guest.SaveUp(clock);
@@ -314,7 +339,7 @@ namespace Lantern.Rules
                 guest.Quick--;
             else if (!isTooFast)
                 guest.Presses--;
-            var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
+            var asked = new Asked(player, guest, number, guest.SeenNear(x, y, clock), x, y, isTooFast);
             // To a Block belongs what is truly there, so those two say no themselves.
             if (isTooFast && !isBlock)
                 Finish(asked, Refusal.TooFast);
@@ -328,7 +353,7 @@ namespace Lantern.Rules
         {
             public readonly int Player, Number;
             public readonly Guest Guest;
-            /// <summary>Where the Host sees them, and where they were on their own PC.</summary>
+            /// <summary>Where the Host saw them when they asked, and where they were on their own PC.</summary>
             public readonly Body Seen, There;
             public readonly bool IsTooFast;
 

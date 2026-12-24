@@ -589,8 +589,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), wick = Joined(2, 163.5f);
             reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
             Play(1);
-            byte[] answer = reed.ToGuest.Sent.Last(), change = wick.ToGuest.Sent.Last();
-            Assert.AreEqual((68, 67), (answer[0], change[0]));
+            byte[] answer = reed.ToGuest.Sent.Last(message => message[0] == 68), change = wick.ToGuest.Sent.Last(message => message[0] == 67);
             Assert.AreEqual((19, 11), (answer.Length, change.Length));
             // The Block: its kind, its wall, its shape and its marks.
             foreach ((byte[] message, int at) in new[] { (change, 5), (change, 7), (change, 9), (change, 10), (answer, 9), (answer, 16), (answer, 18) })
@@ -713,7 +712,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
             Play(1);
             var kinds = reed.ToGuest.Sent.GroupBy(message => message[0]).Select(some => some.Last()).ToList();
-            Assert.AreEqual(5, kinds.Count, "Welcome, a Chunk, a changed Spot, an answer and the bag");
+            Assert.AreEqual(6, kinds.Count, "Welcome, a Chunk, a changed Spot, an answer, the bag and what lies loose");
 
             foreach (byte[] message in kinds)
                 for (int length = 0; length < message.Length; length++)

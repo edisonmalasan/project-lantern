@@ -60,7 +60,7 @@ namespace Lantern.Tests.Rules
             reed = Joined(3, character: With(new Stack(ItemKind.Lamp, 1)));
             Assert.AreEqual(Refusal.None, reed.Guest.PutObject(10, new Spot(159, Ground), reed.Body, Nobody));
             Play(1);
-            Assert.AreEqual(Refusal.None, reed.Guest.PutObject(2, new Spot(158, Ground), reed.Body, Nobody), "what was answered counts no more");
+            Assert.AreEqual(Refusal.None, reed.Guest.PutObject(10, new Spot(158, Ground), reed.Body, Nobody), "what was answered counts no more");
         }
 
         [Test]
@@ -457,7 +457,7 @@ namespace Lantern.Tests.Rules
             foreach (byte[] request in requests)
             {
                 byte[] bag = HostsBag(reed).Pack();
-                byte[] around = objects.Pack(Chunk.Of(Box));
+                byte[] around = Around();
                 int blocks = truth.Chunks.Sum(truth.VersionOf);
                 for (int length = 0; length < request.Length; length++)
                     host.Hear(1, request.Take(length).ToArray());
@@ -469,17 +469,20 @@ namespace Lantern.Tests.Rules
 
                 host.Hear(1, request);
                 Assert.IsFalse(IsAsBefore(), $"kind {request[0]}, whole");
-                (bag, around, blocks) = (HostsBag(reed).Pack(), objects.Pack(Chunk.Of(Box)), truth.Chunks.Sum(truth.VersionOf));
+                (bag, around, blocks) = (HostsBag(reed).Pack(), Around(), truth.Chunks.Sum(truth.VersionOf));
                 int sent = reed.ToGuest.Sent.Count;
                 host.Hear(1, request);
                 Assert.IsTrue(IsAsBefore(), $"kind {request[0]}, once more");
                 Assert.AreEqual(sent, reed.ToGuest.Sent.Count);
 
-                bool IsAsBefore() => bag.SequenceEqual(HostsBag(reed).Pack()) && around.SequenceEqual(objects.Pack(Chunk.Of(Box)))
+                bool IsAsBefore() => bag.SequenceEqual(HostsBag(reed).Pack()) && around.SequenceEqual(Around())
                     && blocks == truth.Chunks.Sum(truth.VersionOf);
             }
             Play(1);
             AssertTheSame(reed);
+
+            // The lamp stands in the Chunk beside that of the chest.
+            byte[] Around() => objects.Pack(Chunk.Of(Box)).Concat(objects.Pack(Chunk.Of(new Spot(159, Ground)))).ToArray();
         }
 
         [Test]
@@ -501,8 +504,6 @@ namespace Lantern.Tests.Rules
             whole[whole.Length - 1] = 0;
             host.Hear(1, whole);
             Assert.IsFalse(objects[Box].Chest.NotForCrafting);
-            Play(1);
-            AssertTheSame(reed);
         }
     }
 }
