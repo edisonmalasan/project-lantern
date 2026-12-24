@@ -2,7 +2,7 @@
 
 **Round 5, 2026-12-24,** by the Assistant Producer, who wrote none of the sheets, against `01fe005` (decisions up to 54). **Of 127 lines: `104` `covered` · `18` `partly` · `0` `MISSING` · `5` `user`.**
 
-- **Read again:** all 45 lines that were `partly`, QA's 13 contradictions, and ten of the 77 `covered` lines, drawn by chance (Python, seed 20261224). A line that was read has "round 5" in its state.
+- **Read again:** all 45 lines that were `partly`, QA's 13 contradictions, and ten of the 77 `covered` lines, drawn by chance (Python, seed 20261224). A line whose state was written anew says "round 5"; the eight drawn lines that held are named below and keep their old text.
 - **29 of the 45 are now `covered`.** 16 stay `partly`. For 8 of these 16, all that is missing is a few recipes, prices, odds or one number.
 - **Two of the ten did not hold:** the Mobility Tree, and Party & Lantern Night. Both name things without a recipe or price. The eight that held: portrait styles and switches, *Empty Hands*, the 14 small Biomes, Milestone 5, All About Me, All Hands, chutes, great lamps.
 - **So the other 67 `covered` lines have to be read again.** Until then 104 is the most it can be, not a proven number.
