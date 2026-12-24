@@ -16,6 +16,10 @@ _Avoid_: Client, visitor
 One saved playthrough owned by a **Host**: its **Blocks**, its **Base** and how far it has changed. The computer makes each one new.
 _Avoid_: Server, map, save
 
+**Visit**:
+The time from when a character enters a **World** until they leave it or the connection breaks. Playing in one's own **World** is one too.
+_Avoid_: Session
+
 **Layer**:
 One of the bands that divide a **World** by depth, from the sky to the bottom.
 _Avoid_: Level, floor

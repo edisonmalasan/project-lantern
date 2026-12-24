@@ -154,7 +154,10 @@ namespace Lantern.Tests.Rules
         public void TheListTellsWhatAPlayerChoosesBy()
         {
             var disk = new PretendDisk();
-            new Saves(disk).Save(Character(59), SmallWorld(), Evening);
+            SavedCharacter wren = Character(59);
+            SavedWorld harbour = SmallWorld();
+            harbour.Visits.Enter(wren, Other);
+            new Saves(disk).Save(wren, harbour, Evening);
 
             SaveInfo world = new Saves(disk).ListWorlds().Single(), character = new Saves(disk).ListCharacters().Single();
 
@@ -187,7 +190,7 @@ namespace Lantern.Tests.Rules
             }
 
             byte[] backup = disk.Files[Main + ".bak"];
-            disk.Files[Main + ".bak"] = FromVersion(backup, 2);
+            disk.Files[Main + ".bak"] = FromVersion(backup, 3);
             Assert.AreEqual(SaveRefusal.NewerGame, Listed().Refusal);
 
             foreach (string name in disk.Files.Keys.ToArray())
@@ -491,14 +494,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheCharacterIsSavedBeforeTheWorld()
+        public void TheWorldIsSavedBeforeTheCharacter()
         {
             var disk = new PretendDisk();
-            new Saves(disk).Save(Character(), SmallWorld(), Evening);
+            SavedCharacter wren = Character();
+            SavedWorld harbour = SmallWorld();
+            harbour.Visits.Enter(wren, Other);
+            new Saves(disk).Save(wren, harbour, Evening);
 
-            int character = disk.Steps.FindLastIndex(step => step.Contains(".character")), world = disk.Steps.FindIndex(step => step.Contains(".world"));
-            Assert.That(character, Is.GreaterThanOrEqualTo(0));
-            Assert.That(world, Is.GreaterThan(character));
+            int world = disk.Steps.FindLastIndex(step => step.Contains(".world")), character = disk.Steps.FindIndex(step => step.Contains(".character"));
+            Assert.That(world, Is.GreaterThanOrEqualTo(0));
+            Assert.That(character, Is.GreaterThan(world));
         }
 
         // The power goes
@@ -680,7 +686,7 @@ namespace Lantern.Tests.Rules
                 var saves = new Saves(disk);
                 SavedCharacter mine = saves.OpenCharacter(Id).It;
                 // Something is behind what this version knows, as rule 6 says.
-                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 2, 1, 2, 3);
+                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 3, 1, 2, 3);
                 int steps = disk.Steps.Count;
 
                 Refused(SaveRefusal.NewerGame, () => saves.OpenCharacter(Id), ending);
@@ -774,7 +780,8 @@ namespace Lantern.Tests.Rules
             byte[] next = SavedOften(4).Files[Main];
             foreach (byte[] broken in new[]
             {
-                FromVersion(next, 1, 7), FromVersion(next, 0), WithUnreadableBag(next, 4),
+                // Version 0 with nothing else wrong: it ends with the bag, as version 1 did.
+                FromVersion(next, 2, 7), FromVersion(Convert.FromBase64String(FirstCharacter), 0), WithUnreadableBag(next, 4),
                 AsNumber(next, 4, bytes => BitConverter.GetBytes((ushort)0).CopyTo(bytes, KnownAt)),
                 AsNumber(next, 0), AsNumber(next, -5), AsNumber(next, long.MaxValue), AsNumber(next, long.MinValue),
             })
@@ -904,9 +911,9 @@ namespace Lantern.Tests.Rules
                 Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(Closed(time)), "a time before or after all times");
             }
 
-            // The bag is last, and before it is written how long it is.
+            // Before the bag is written how long it is, and after it comes the visit.
             byte[] huge = character.Take(character.Length - 4).ToArray();
-            BitConverter.GetBytes(500_000_000).CopyTo(huge, huge.Length - new Bag().Pack().Length - 4);
+            BitConverter.GetBytes(500_000_000).CopyTo(huge, huge.Length - 16 - new Bag().Pack().Length - 4);
             huge = Closed(huge);
             long before = GC.GetAllocatedBytesForCurrentThread();
             Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(huge), "a bag longer than the file");
@@ -922,11 +929,12 @@ namespace Lantern.Tests.Rules
             string name = Id.ToString("N") + ".world";
             byte[][] parts = saved.World.Chunks.Select(chunk => saved.World.Pack(chunk)).Select(part => BitConverter.GetBytes(part.Length).Concat(part).ToArray()).ToArray();
             byte[] file = disk.Files[name];
-            IEnumerable<byte> start = file.Take(file.Length - 4 - parts.Sum(part => part.Length));
-            Assert.AreEqual(file, Closed(start.Concat(parts.SelectMany(part => part)).ToArray()), "This is how a World is written.");
+            byte[] noVisits = { 0, 0 };
+            IEnumerable<byte> start = file.Take(file.Length - 4 - noVisits.Length - parts.Sum(part => part.Length));
+            Assert.AreEqual(file, Closed(start.Concat(parts.SelectMany(part => part)).Concat(noVisits).ToArray()), "This is how a World is written.");
 
             parts[2] = parts[1];
-            disk.Files[name] = Closed(start.Concat(parts.SelectMany(part => part)).ToArray());
+            disk.Files[name] = Closed(start.Concat(parts.SelectMany(part => part)).Concat(noVisits).ToArray());
 
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id));
         }
@@ -953,6 +961,33 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((new Stack(ItemKind.Stone, 12), true), (character.It.Bag[3], character.It.Bag.IsFavourite(3)));
             Assert.AreEqual(("Old Harbour", 3661L, OpenedAs.Fine, Evening), (world.It.Name, world.It.SecondsPlayed, world.As, world.SavedAt));
             AssertSame(SmallWorld().World, world.It.World);
+            Assert.AreEqual(Guid.Empty, character.It.Visit);
+            Assert.AreEqual(Entered.AsBrought, world.It.Visits.Enter(character.It, Other), "Nobody visited it.");
+        }
+
+        // The same with version 2: Wren is in the World, and Other was their visit.
+        private const string SecondCharacter = "TE5UTgICAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAARAAAAQgEBAwEMAAEAAQAAAOMeQ3d5Zp58JXTeQJRL4H/B+Qrnt64nLw==";
+        private const string SecondWorld = "TE5UTgECAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91ck0OAAAAAAAAKAAjAFAAAAABKAAjAAAAAABiYhgFoyEwGgKjITAaAqMhMBoCIy0EGEeah0f9OxoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCgI3AEAAAZIlVeWsAAAABKAAjAAEAAABigAAWRhwAIs3AgEOacVQeEgKj4YM9BCChM5p+sIcO46DJP7B4GqVHQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQEhn0IMA17H456cDQERkNgNARGQ2A0BEZDADB4CAAAhUNX+1MAAAABKAAjAAAAAQBioDFgHAWjITAaAoM2BGic/UeNHw2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGwAQwAAp9e6F2QAAAABKAAjAAEAAQBigAJGHAAqzYBDmhEqz4pLflR8NARGQ2DwhgA0/45SoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjIUAoBDgIKRiVHw2B0RAAbPCFAACTx5n1AQB5Zp58JXTeQJRL4H/B+QrnAAAAAAAAAAAAAAAAAAAAAF4AAABMTlROAgIBAFutjw/L2Z9GoWVwhncolQ4AAAAAAAAAAAAAAAAAAAAABFdyZW47AAAAAAAAABEAAABCAQEDAQwAAQABAAAA4x5Dd3lmnnwldN5AlEvgf8H5CufnJYJGSnxtqQ==";
+
+        [Test]
+        public void FilesOfTheSecondVersionStillOpen()
+        {
+            var disk = new PretendDisk(new Dictionary<string, byte[]>
+            {
+                [Main] = Convert.FromBase64String(SecondCharacter),
+                [Id.ToString("N") + ".world"] = Convert.FromBase64String(SecondWorld),
+            });
+
+            SavedCharacter character = new Saves(disk).OpenCharacter(Id).It;
+            SavedWorld world = new Saves(disk).OpenWorld(Id).It;
+
+            Assert.AreEqual(("Wren", 59L, Other), (character.Name, character.SecondsPlayed, character.Visit));
+            Assert.AreEqual((new Stack(ItemKind.Stone, 12), true), (character.Bag[3], character.Bag.IsFavourite(3)));
+            Assert.AreEqual(("Old Harbour", 3661L), (world.Name, world.SecondsPlayed));
+            AssertSame(SmallWorld().World, world.World);
+            character.Bag.Put(3, default);
+            Assert.AreEqual(Entered.AsKept, world.Visits.Enter(character, Guid.NewGuid()));
+            Assert.AreEqual(new Stack(ItemKind.Stone, 12), character.Bag[3]);
         }
 
         // Host and Guest

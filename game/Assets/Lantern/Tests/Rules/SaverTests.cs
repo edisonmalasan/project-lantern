@@ -30,6 +30,7 @@ namespace Lantern.Tests.Rules
             for (int y = 0; y < 40; y++)
                 for (int x = 0; x < 100; x++)
                     world.World[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            world.Visits.Enter(character, Guid.NewGuid());
             saver = new Saver(saves, character, world);
         }
 
@@ -134,7 +135,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void BothFilesAreMadeBeforeTheFirstIsWrittenAndTheCharacterGoesFirst()
+        public void NothingIsWrittenBeforeAllIsCopiedAndTheWorldGoesFirst()
         {
             saver.Ask();
             while (true)
@@ -146,10 +147,10 @@ namespace Lantern.Tests.Rules
             }
             saver.Finish(Evening);
 
-            int lastOfCharacter = disk.Steps.FindLastIndex(step => step.Contains(".character"));
-            int firstOfWorld = disk.Steps.FindIndex(step => step.Contains(".world"));
-            Assert.That(lastOfCharacter, Is.GreaterThanOrEqualTo(0));
-            Assert.That(firstOfWorld, Is.GreaterThan(lastOfCharacter));
+            int lastOfWorld = disk.Steps.FindLastIndex(step => step.Contains(".world"));
+            int firstOfCharacter = disk.Steps.FindIndex(step => step.Contains(".character"));
+            Assert.That(lastOfWorld, Is.GreaterThanOrEqualTo(0));
+            Assert.That(firstOfCharacter, Is.GreaterThan(lastOfWorld));
         }
 
         // Little at a time
@@ -215,6 +216,7 @@ namespace Lantern.Tests.Rules
             saves = new Saves(disk);
             character = saves.OpenCharacter(Id).It;
             world = saves.OpenWorld(Id).It;
+            world.Visits.Enter(character, Guid.NewGuid());
             saver = new Saver(saves, character, world);
             world.World[new Spot(50, 50)] = new Block(BlockKind.Timber);
             string moment = Now;
@@ -246,7 +248,15 @@ namespace Lantern.Tests.Rules
         public void TheFilesAreTheSameAsWithoutTheSaver()
         {
             var plain = new PretendDisk();
-            new Saves(plain).Save(new SavedCharacter(Id, "Wren", new Bag()), new SavedWorld(Id, "Old Harbour", world.World), Evening);
+            var visit = Guid.NewGuid();
+            var wren = new SavedCharacter(Id, "Wren", new Bag());
+            var harbour = new SavedWorld(Id, "Old Harbour", world.World);
+            harbour.Visits.Enter(wren, visit);
+            new Saves(plain).Save(wren, harbour, Evening);
+            character = new SavedCharacter(Id, "Wren", new Bag());
+            world = new SavedWorld(Id, "Old Harbour", world.World);
+            world.Visits.Enter(character, visit);
+            saver = new Saver(saves, character, world);
 
             saver.Ask();
             saver.Finish(Evening);
@@ -364,6 +374,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AGuestHasOnlyTheirCharacterToSave()
         {
+            character = new SavedCharacter(Id, "Wren", new Bag());
             character.Bag.Add(new Stack(ItemKind.Stone, 5));
             saver = new Saver(saves, character);
             saver.Ask();
@@ -382,12 +393,17 @@ namespace Lantern.Tests.Rules
             saver.Continue(Evening, 1);
             int steps = disk.Steps.Count;
 
-            Assert.Throws<InvalidOperationException>(() => saves.Save(world, Evening));
-            Assert.Throws<InvalidOperationException>(() => saves.Save(character, Evening));
-            var second = new Saver(saves, character, world);
+            // Other Saves, or it would be them that refuse.
+            var others = new Saves(disk);
+            Assert.Throws<InvalidOperationException>(() => others.Save(world, Evening));
+            Assert.Throws<InvalidOperationException>(() => others.Save(character, Evening));
+            var second = new Saver(others, character, world);
             second.Ask();
             Assert.Throws<InvalidOperationException>(() => second.Continue(Evening, 1));
-            var sameWorld = new Saver(saves, new SavedCharacter(Guid.NewGuid(), "Reed", new Bag()), new SavedWorld(Guid.NewGuid(), "Copy", world.World));
+            var reed = new SavedCharacter(Guid.NewGuid(), "Reed", new Bag());
+            var copy = new SavedWorld(Guid.NewGuid(), "Copy", world.World);
+            copy.Visits.Enter(reed, Guid.NewGuid());
+            var sameWorld = new Saver(others, reed, copy);
             sameWorld.Ask();
             Assert.Throws<InvalidOperationException>(() => sameWorld.Continue(Evening, 1));
             Assert.AreEqual(steps, disk.Steps.Count);
@@ -395,6 +411,41 @@ namespace Lantern.Tests.Rules
             saver.Finish(Evening);
             saves.Save(character, world, Evening);
             Assert.AreEqual(Now, OnDisk());
+        }
+
+        [Test]
+        public void WhileItWorksNobodyElseUsesTheSameSaves()
+        {
+            var reed = new SavedCharacter(Guid.NewGuid(), "Reed", new Bag());
+            saves.Save(reed, Evening);
+            saver.Ask();
+            saver.Continue(Evening, 1);
+            int steps = disk.Steps.Count;
+
+            Assert.Throws<InvalidOperationException>(() => saves.ListWorlds());
+            Assert.Throws<InvalidOperationException>(() => saves.ListCharacters());
+            Assert.Throws<InvalidOperationException>(() => saves.OpenWorld(Id));
+            Assert.Throws<InvalidOperationException>(() => saves.OpenCharacter(reed.Id));
+            Assert.Throws<InvalidOperationException>(() => saves.Save(reed, Evening));
+            var other = new Saver(saves, reed);
+            Saving waits = other.Ask();
+            Assert.Throws<InvalidOperationException>(() => other.Continue(Evening));
+            Assert.AreEqual(steps, disk.Steps.Count);
+
+            saver.Finish(Evening);
+            other.Finish(Evening);
+            Assert.IsTrue(waits.IsOver && waits.Wrong == null);
+            Assert.AreEqual(2, saves.ListCharacters().Count);
+        }
+
+        [Test]
+        public void HowOftenItWasSavedIsNotInAPackedCharacter()
+        {
+            // The other thread counts it up while the game may be packing.
+            var reed = new SavedCharacter(Guid.NewGuid(), "Reed", new Bag());
+            byte[] before = reed.Pack();
+            saves.Save(reed, Evening);
+            CollectionAssert.AreEqual(before, reed.Pack());
         }
 
         [Test]
@@ -406,8 +457,9 @@ namespace Lantern.Tests.Rules
             saver.Continue(Evening, 100);
             Assert.AreEqual(0, saver.ChunksLeft, "The World itself is free again.");
             var reed = new SavedCharacter(Guid.NewGuid(), "Reed", new Bag());
+            world.Visits.Enter(reed, Guid.NewGuid());
 
-            foreach (Saver other in new[] { new Saver(saves, character), new Saver(saves, reed, world) })
+            foreach (Saver other in new[] { new Saver(new Saves(disk), character), new Saver(new Saves(disk), reed, world) })
             {
                 other.Ask();
                 Assert.Throws<InvalidOperationException>(() => other.Continue(Evening));
@@ -423,7 +475,8 @@ namespace Lantern.Tests.Rules
         {
             Assert.Throws<ArgumentNullException>(() => new Saver(null, character));
             Assert.Throws<ArgumentNullException>(() => new Saver(saves, null, world));
-            Assert.AreEqual(SaveRefusal.Visitor, Assert.Throws<SaveRefusedException>(() => new Saver(saves, SavedCharacter.Visitor(character.Pack()), world)).Why);
+            Assert.AreEqual(SaveRefusal.Visitor, Assert.Throws<SaveRefusedException>(() => new Saver(saves, SavedCharacter.Visitor(new SavedCharacter(Id, "Wren", new Bag()).Pack()), world)).Why);
+            Assert.Throws<ArgumentException>(() => new Saver(saves, new SavedCharacter(Guid.NewGuid(), "Reed", new Bag()), world), "never entered");
             Assert.Throws<ArgumentException>(() => saver.Continue(Evening.ToLocalTime()));
             Assert.Throws<ArgumentException>(() => saver.Finish(Evening.ToLocalTime()));
             Assert.Throws<ArgumentOutOfRangeException>(() => saver.Continue(Evening, 0));
