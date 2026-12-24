@@ -22,10 +22,10 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 | Stage | Boss | Land | How you wake it | Its piece, and what that makes | What else a first win opens | Step |
 |---|---|---|---|---|---|---|
 | 2 | **Old Hush** | Sunk City, the Belfry | Hit the Clapper | Bell bronze: Forge 3, Bell pick (hard ground) | **The Reel.** World Events begin | 1 |
-| 3 | **The evil's boss**: The Last Bite in the Bad Orchard, The Raw Nerve in the Throat | the evil | Its own way in each | Bitten iron: Forge 4 | **4th Accessory slot** | 3, 4b |
+| 3 | **The evil's boss**: The Last Bite in the Bad Orchard, The Raw Nerve in the Throat | the evil | The third Good Apple bitten, or the third Sore Tooth pulled: [how](#how-the-evils-and-the-machines-are-woken) | Bitten iron: Forge 4 | **4th Accessory slot** | 3, 4b |
 | 4 | **Put Together Wrong** | Locked Library, its door | Ring at the door in the Dim | Wired bone: Forge 5, Bone pick (deep ground) | The Library's walls can be dug | 4b |
 | 5 | **The Long Herd** | Low Fires | Open the gate at one end | Brand iron: Forge 6 | **The Turning Point. 5th slot,** Class Pins | 6 |
-| 6 | The three machines: Stop Press, Wrong Number, Follow the Pattern, in any order | over the Dunes, in the Caverns, above the Meadow | Each its own way, decided with their new bodies | Machine steel from each: Forge 7 (with one part of each), Machine pick (hardest ground) | All three: the buds in the Big Green | 7a |
+| 6 | The three machines: Stop Press, Wrong Number, Follow the Pattern, in any order | over the Dunes, in the Caverns, above the Meadow | Catch the newspaper; pick up the telephone; pull the thread that hangs from the sky: [how](#how-the-evils-and-the-machines-are-woken) | Machine steel from each: Forge 7 (with one part of each), Machine pick (hardest ground) | All three: the buds in the Big Green | 7a |
 | 7 | Late Bloomer | Big Green, below | Three lit lamps round the bud | – | **The ring key: it opens the Toad Court. 6th slot.** Evils creep half as fast. The Library's night shift | 7b |
 | 7 | **Long Patience** | Toad Court, highest bowl | Set the ring key into the bowl | Patient stone: Forge 8 | House Rules stands on the Library's steps | 7b |
 | 8 | House Rules | Library, front steps | Ring in the Dim | – | The Quarters begin | 8a |
@@ -77,6 +77,22 @@ Most need no thing at all. For the others, and for every later fight, **each thi
 - **Why oil, and not the boss's own material:** a player who had spent it all could not wake that boss again.
 - **Why a Carried Flame, and no longer a Spare Flame:** a spare flame is health for good, and a World holds only so many. Nobody should pay for a boss with health, or have none left.
 - **Checked** by `tools/recipe_check.py`: the first fight and every later one, for all bosses and World Events.
+
+### How the evils and the machines are woken
+
+New on 2026-12-25, for their new bodies. None of them needs a thing from your bag. First guesses, not played.
+
+| Boss | How you wake it |
+|---|---|
+| **The Last Bite** | In the caves of the Bad Orchard hang **Good Apples,** red and shiny, the only sound ones there, each with something useful in it. Bite into one. **The third bite wakes it:** that one was its own |
+| **The Raw Nerve** | In the walls of the Throat stand **Sore Teeth,** each as tall as you, with something useful under it. Tie your thread to one and pull. **The third one you pull wakes it:** there was a nerve on it |
+| **Stop Press** | In the Dim a newspaper blows over the Dunes. The front page says that you fight a big machine tonight. **Catch it,** with the thread or by hand, and the machine comes to make it true |
+| **Wrong Number** | On a wall in the Caverns hangs an old telephone, and it rings when somebody comes near. **Pick it up.** It is for you |
+| **Follow the Pattern** | In the Dim a single thread hangs down from the sky over the Meadow, to just above the grass. **Tie yours to it and pull,** until the sky comes undone |
+
+- **Apples and teeth** take the place of the Stopped Hours and Tired Chains: the same finds, the same count for the whole World, one new one each Bright ([the list](more-bosses-and-events.md#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). After the second, all the others tremble, so nobody wakes a boss without a warning. **New: after a lost fight one is enough,** until the boss is beaten.
+- **The machines** come only after the Turning Point, in any order, one at a time. Paper, telephone and thread are there again right after a loss; the paper and the thread only while it is Dim. Whoever leaves them alone is left alone.
+- **Alone** each of them works too. The thread reaches 6, so the one from the sky ends 3 above the grass.
 
 ## 2. Digging and building, boss by boss
 
