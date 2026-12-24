@@ -98,8 +98,8 @@ They take from every chest within 16 Blocks. The later ones stand well together,
 | Practice dummy | Workbench | 6 timber, 2 felt | Shows your damage |
 | Forge 2 | Workbench | 20 stone, 8 Scrap, 3 lamp oil | Melts brass |
 | Brass bar | Forge 2 | 2 brass ore | The metal |
-| Glass | Forge 2 | 2 silt | Windows and bottles |
-| Brick × 2 | Forge 2 | 2 rubble | A nicer wall |
+| Glass | Forge 2 | 2 silt | Windows and bottles. As a Block like Stone, but light and daylight pass through it. Digging it gives it back: nothing breaks |
+| Brick × 2 | Forge 2 | 2 rubble | A nicer wall. As a Block in every way like Stone |
 | Hook × 2 | Workbench | 1 brass bar | Your thread holds it |
 | Lamp post | Workbench | 2 lead pipes, 1 lamp oil, 1 brass bar | Light **and** hook |
 | Paper lantern × 2 | Workbench | 2 paper wings, 1 lamp oil | Soft light, hangs from ceilings |
