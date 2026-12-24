@@ -3,7 +3,7 @@
 // x goes from the middle of the Spots the thing stands on, y from its floor, up is less than 0 (what hangs: from the ceiling, down).
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { blend, clamp, curve, hash, light, noise } from '../brush.mjs';
+import { blend, clamp, curve, hash, light, mix, noise } from '../brush.mjs';
 import { C, PALE, UMBER, UMBER_PALE, say } from '../cave.mjs';
 import { Canvas, sheet } from './canvas.mjs';
 import { BRASS, BRASS_DARK, BRASS_LIT } from './ground.mjs';
@@ -75,22 +75,23 @@ function table(p) {
   for (const x of [-0.8, 0.8]) turnedLeg(p, x, -0.74); put(p, box(-0.86, -0.74, 0.86, -0.6), DARK_WOOD, { skin: grain(2) }); put(p, box(-0.24, -0.72, 0.24, -0.6), times(WOOD, 0.85), { o: 0.018, skin: grain(3) }); knob(p, 0, -0.655, 0.032);
   put(p, soft(-0.965, -0.85, 0.965, -0.74, 0.04), WOOD, { skin: grain(5) }); for (const x of [-0.5, 0.31]) seam(p, [[x, -0.84], [x, -0.75]], INK, 0.016, 0.5);
 }
-function chair(p) { // A round back like a clock without a face.
-  for (const x of [-0.2, 0.2]) bar(p, [[x, -0.46], [x * 0.95, -0.72]], 0.05, DARK_WOOD); const y = -0.88; put(p, oval(0, y, 0.255), DARK_WOOD, { holes: [oval(0, y, 0.18)], skin: grain(1) }); p.lay(p.line([...oval(0, y, 0.18), [0.18, y]], 0.02), INK); for (const a of [-0.42, 0, 0.42]) bar(p, [[a * 0.32, y - 0.17], [a * 0.36, y + 0.18]], 0.032, WOOD, { o: 0.018 });
-  for (const [x, u] of [[-0.24, -0.29], [0.24, 0.29]]) bar(p, [[x, -0.44], [u, -0.02]], 0.055, DARK_WOOD); bar(p, [[-0.25, -0.2], [0.25, -0.2]], 0.035, DARK_WOOD); put(p, soft(-0.33, -0.52, 0.33, -0.42, 0.035), WOOD, { skin: grain(2) }); put(p, curve([[-0.27, -0.52], [-0.24, -0.575], [0, -0.59], [0.24, -0.575], [0.27, -0.52]], 4), times(CANVAS, 1.05), { o: 0.022 });
+function chair(p) { // A high back that ends in a point, like a narrow window.
+  const back = q => curve([[-0.2 * q, -0.5], [-0.215 * q, -0.8], [-0.14 * q, -0.86 - 0.17 * q], [0, -0.9 - 0.26 * q], [0.14 * q, -0.86 - 0.17 * q], [0.215 * q, -0.8], [0.2 * q, -0.5]], 5);
+  put(p, back(1), DARK_WOOD, { holes: [back(0.74)], skin: grain(1, true), rim: 0.7 }); for (const x of [-0.075, 0, 0.075]) bar(p, [[x, -0.5], [x * 1.05, x ? -0.99 : -1.06]], 0.022, WOOD, { rim: 0.3 });
+  for (const [x, u] of [[-0.22, -0.28], [0.22, 0.28]]) bar(p, [[x, -0.44], [u, -0.02]], t => 0.05 - 0.018 * t, DARK_WOOD); bar(p, [[-0.24, -0.19], [0.24, -0.19]], 0.026, DARK_WOOD); put(p, soft(-0.31, -0.5, 0.31, -0.425, 0.03), WOOD, { skin: grain(2) }); put(p, curve([[-0.25, -0.5], [-0.22, -0.545], [0, -0.555], [0.22, -0.545], [0.25, -0.5]], 4), times(CLAY, 0.8), { skin: rough(1) });
 }
 function bed(p, h) { // Iron ends with a ring in each, a thin mattress and a blanket of patches.
-  const end = (x, top, r) => { bar(p, [[x, -0.02], [x, top]], 0.055, IRON); p.lay(p.dot(x, top, 0.062), INK); knob(p, x, top - 0.01, 0.04); };
+  const end = (x, top, r) => { bar(p, [[x, -0.02], [x, top + 0.1]], 0.045, IRON); put(p, both([[0.004, top - 0.045], [0.022, top + 0.03], [0.036, top + 0.06], [0.02, top + 0.1], [0.034, top + 0.12]], x), IRON, { rim: 0.7 }); };
   end(-0.96, -0.98); end(0.96, -0.68); put(p, box(-0.95, -0.3, 0.95, -0.22), IRON); for (const x of [-0.7, -0.35, 0, 0.35, 0.7]) seam(p, curve([[x - 0.06, -0.21], [x + 0.03, -0.17], [x - 0.03, -0.14], [x + 0.06, -0.1]], 3), SLATE, 0.018, 0);
   put(p, soft(-0.92, -0.45, 0.92, -0.28, 0.06), LINEN, { skin: rough(1) }); for (let k = 0; k < 6; k++) seam(p, [[-0.84 + k * 0.07, -0.43], [-0.84 + k * 0.07, -0.3]], SLATE, 0.02, 0.4);
   put(p, curve([[-0.9, -0.45], [-0.91, -0.57], [-0.8, -0.64], [-0.55, -0.62], [-0.44, -0.54], [-0.45, -0.45]], 5), blend(LINEN, C.fog, 0.35), { skin: rough(2) }); seam(p, curve([[-0.84, -0.5], [-0.72, -0.53], [-0.6, -0.5]], 4), INK, 0.016, 0.45);
   const top = x => -0.5 - 0.07 * Math.sin(clamp((x + 0.5) / 1.4) * Math.PI) - 0.018 * Math.sin(x * 9), low = x => -0.17 + 0.02 * Math.sin(x * 11 + 1), xs = Array.from({ length: 25 }, (_, k) => -0.5 + k * 1.43 / 24), all = p.area([...xs.map(x => [x, top(x)]), ...xs.slice().reverse().map(x => [x, low(x)])]);
-  put(p, [...xs.map(x => [x, top(x)]), ...xs.slice().reverse().map(x => [x, low(x)])], CANVAS, { skin: rough(3) });
-  const colours = [CANVAS, times(CLAY, 0.9), SLATE, times(blend(LINEN, UMBER, 0.4), 0.85), blend(CANVAS, C.verdigris, 0.35), times(CLAY, 0.68), SLATE, times(UMBER_PALE, 0.8)];
-  for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) { const a = -0.5 + k * 0.245 - r * 0.09, b = a + 0.235, t = r ? -0.355 : -0.6, w = r ? -0.14 : -0.365, c = colours[(k * 3 + r * 5) % 8]; p.lay(p.area(box(a, t, b, w)), (x, y) => times(c, (0.95 - 0.5 * (y + 0.36)) * rough(k)(x, y)), 1, all); seam(p, [[a - 0.005, t], [a - 0.005, w]], INK, 0.016, 0.5); }
+  put(p, [...xs.map(x => [x, top(x)]), ...xs.slice().reverse().map(x => [x, low(x)])], times(SLATE, 0.8), { skin: rough(3) });
+  const colours = [times(SLATE, 0.8), times(CLAY, 0.9), SLATE, times(blend(LINEN, UMBER, 0.4), 0.85), times(CLAY, 0.6), times(SLATE, 0.65), times(CLAY, 0.75), times(UMBER_PALE, 0.6)];
+  for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) { const a = -0.5 + k * 0.245 - r * 0.09, b = a + 0.235, t = r ? -0.355 : -0.6, w = r ? -0.14 : -0.365, c = colours[(k * 3 + r * 5) % 8]; p.lay(p.area(box(a, t, b, w)), (x, y) => times(c, (0.95 - 0.5 * (y + 0.36)) * rough(k)(x, y)), 1, all); p.lay(p.line([[a - 0.005, t], [a - 0.005, w]], 0.014), INK, 0.55, all); }
   p.lay(p.line(xs.map(x => [x, -0.36]), 0.016), INK, 0.5, all); for (const k of [1, 3, 4]) stitches(p, [[-0.47 + k * 0.245, -0.345], [-0.3 + k * 0.245, -0.345]], 4, LINEN); stitches(p, [[0.25, -0.52], [0.25, -0.38]], 3, LINEN);
-  p.lay(p.line(xs.map(x => [x, top(x) + 0.016]), 0.03), blend(CANVAS, PALE, 0.6), 0.4, all).lay(p.line(xs.map(x => [x, low(x) - 0.02]), 0.05), INK, 0.35, all); put(p, [...xs.slice(0, 4).map(x => [x, top(x) - 0.004]), ...xs.slice(0, 4).reverse().map(x => [x - 0.01, -0.2])], LINEN, { o: 0.018 }); // The turned over edge.
-  bar(p, [[-0.96, -0.86], [-0.96, -0.3]], 0.055, IRON);
+  p.lay(p.line(xs.map(x => [x, top(x) + 0.016]), 0.03), blend(SLATE, PALE, 0.6), 0.4, all).lay(p.line(xs.map(x => [x, low(x) - 0.02]), 0.05), INK, 0.35, all); put(p, [...xs.slice(0, 4).map(x => [x, top(x) - 0.004]), ...xs.slice(0, 4).reverse().map(x => [x - 0.01, -0.2])], LINEN, { o: 0.018 }); // The turned over edge.
+  bar(p, [[-0.96, -0.86], [-0.96, -0.3]], 0.045, IRON);
 }
 function doorShut(p) { // From its edge. It fills the way, so it is as solid as a wall; a little of its face shows how thick it is.
   put(p, box(-0.24, -2, 0.24, -1.9), DARK_WOOD, { skin: grain(1) }); put(p, box(-0.24, -0.07, 0.24, 0), DARK_WOOD, { skin: grain(2) });
@@ -98,12 +99,13 @@ function doorShut(p) { // From its edge. It fills the way, so it is as solid as 
   for (const y of [-1.55, -0.42]) { put(p, box(-0.15, y - 0.07, 0.11, y + 0.07), IRON, { o: 0.022 }); put(p, [[0.1, y - 0.065], [0.2, y - 0.055], [0.2, y + 0.055], [0.1, y + 0.065]], times(IRON, 0.7), { o: 0.014, rim: 0 }); for (const x of [-0.08, 0.04]) p.lay(p.dot(x, y, 0.024), INK).lay(p.dot(x - 0.003, y - 0.004, 0.015), SLATE); }
   for (const s of [-1, 1]) { bar(p, [[s * 0.12, -0.95], [s * 0.21, -0.95]], 0.035, BRASS_DARK, { rim: 0 }); knob(p, s * 0.235, -0.95, 0.046); }
 }
-function doorOpen(p) { // Turned against the back wall: its whole face, flat and quieter than the ground, so that nobody takes it for a wall.
-  const wood = times(WOOD, 0.7); put(p, box(-0.5, -1.96, 0.5, -0.04), wood, { o: 0.028, rim: 0.2, skin: grain(1, true) }); for (let k = 1; k < 5; k++) { const x = -0.5 + k * 0.2; seam(p, [[x, -1.95], [x, -0.05]], INK, 0.022, 0.75); }
-  for (let k = 0; k < 5; k++) p.lay(p.area(box(-0.49 + k * 0.2, -1.95, -0.31 + k * 0.2, -0.05)), k % 2 ? INK : UMBER_PALE, 0.06 + 0.05 * hash(k, 3, 748));
-  for (const y of [-0.42, -1.62]) { put(p, [[-0.52, y - 0.055], [0.3, y - 0.04], [0.38, y], [0.3, y + 0.04], [-0.52, y + 0.055]], times(IRON, 0.85), { o: 0.02, rim: 0.3 }); for (const x of [-0.4, -0.1, 0.2]) p.lay(p.dot(x, y, 0.024), INK).lay(p.dot(x - 0.003, y - 0.004, 0.014), SLATE); }
-  put(p, oval(0, -1.22, 0.2), times(IRON, 0.85), { o: 0.024, rim: 0.3 }); p.lay(p.area(oval(0, -1.22, 0.145)), INK).lay(p.area(oval(0, -1.22, 0.13)), times(GLASS, 0.35)).lay(p.line([[-0.09, -1.18], [0.03, -1.32]], 0.03), GLASS, 0.4); for (const l of [[[0, -1.36], [0, -1.08]], [[-0.14, -1.22], [0.14, -1.22]]]) p.lay(p.line(l, 0.034), INK).lay(p.line(l, 0.016), IRON);
-  knob(p, 0.4, -0.95, 0.05); p.lay(p.line(arc(0.4, -0.88, 0.055, 0.06, 0, 0.99, 14), 0.045), INK).lay(p.line(arc(0.4, -0.88, 0.055, 0.06, 0, 0.99, 14), 0.024), BRASS);
+function doorOpen(p) { // Swung towards us: narrow, its near edge taller than the one at the hinges, and darker than the shut one.
+  const L = -0.3, R = 0.2, at = (u, v) => [mix(L, R, u), mix(mix(-1.8, -1.985, u), mix(-0.12, -0.015, u), v)], quad = (a, b, t, w) => [at(a, t), at(b, t), at(b, w), at(a, w)], wood = times(WOOD, 0.55);
+  put(p, box(L - 0.075, -1.88, L + 0.005, -0.06), times(DARK_WOOD, 0.8), { skin: grain(6, true), rim: 0.3 });
+  put(p, [at(1, 0), [R + 0.065, -1.955], [R + 0.065, -0.03], at(1, 1)], WOOD, { skin: grain(4, true), rim: 0.6 }); put(p, quad(0, 1, 0, 1), wood, { rim: 0.35, skin: grain(1, true) }); for (const u of [0.22, 0.45, 0.7]) seam(p, [at(u, 0.005), at(u, 0.995)], INK, 0.022, 0.8);
+  for (const v of [0.2, 0.8]) { put(p, [at(-0.03, v - 0.03), at(0.72, v - 0.024), at(0.86, v), at(0.72, v + 0.024), at(-0.03, v + 0.03)], times(IRON, 0.75), { rim: 0.4 }); for (const u of [0.12, 0.36, 0.6]) p.lay(p.dot(...at(u, v), 0.012), SLATE); }
+  const [x, y] = at(0.5, 0.4); put(p, oval(x, y, 0.095, 0.16), times(IRON, 0.75), { rim: 0.45 }); p.lay(p.area(oval(x, y, 0.066, 0.122)), times(GLASS, 0.24)).lay(p.line([[x - 0.035, y + 0.04], [x + 0.02, y - 0.08]], 0.018), GLASS, 0.4); for (const l of [[[x, y - 0.12], [x, y + 0.12]], [[x - 0.066, y], [x + 0.066, y]]]) p.lay(p.line(l, 0.016), times(IRON, 0.7));
+  const [a, b] = at(0.88, 0.53); p.lay(p.line(arc(a, b + 0.05, 0.022, 0.05, 0, 0.99, 12), 0.016), times(BRASS, 0.8)); knob(p, a, b, 0.026);
 }
 
 // ---------------------------------------------------------------- Lamps. The lit picture lies over the one that is out: only what shines
@@ -137,7 +139,7 @@ function paper(p) { // Ribbed paper with a mended tear. It hangs from a thread a
 function paperLight(p) { const a = p.area(PAPERS); p.lay(a, light('#f0cf8f'), 0.8).lay(p.halo(0, 0.5, 0.36), CORE, 0.95, a); ribs(p, light('#a98a55'), 0.016, 0.45); p.lay(p.area(turned(box(0.06, 0.38, 0.17, 0.48), 0.25, 0.11, 0.43)), light('#d9b87c'), 0.6); p.cut(p.area(box(-0.16, 0.17, 0.16, 0.255)), 1).cut(p.area(box(-0.15, 0.69, 0.15, 0.77)), 1); }
 const FAN = (s, r) => curve(Array.from({ length: 11 }, (_, k) => { const a = Math.PI * (1.02 + 0.96 * k / 10), q = r * (k % 2 ? 1 : 0.93); return [Math.cos(a) * q * 0.95 + s, -0.42 + Math.sin(a) * q]; }), 4), SHELL = [...FAN(0, 0.36), [0.12, -0.34], [-0.12, -0.34]];
 function pearl(p) { // A shell of glass that stands open, and the pearl in it.
-  put(p, both([[0.06, -0.35], [0.045, -0.2], [0.075, -0.17], [0.045, -0.13], [0.2, -0.05], [0.24, 0]]), BRASS); p.lay(p.line([...SHELL, SHELL[0]], 0.06), INK).lay(p.area(SHELL), (x, y) => times(GLASS, 0.62 + 0.5 * clamp(-y - 0.42))); for (let k = 1; k < 10; k += 2) { const a = Math.PI * (1.02 + 0.96 * (k + 1) / 10); if (k < 9) p.lay(p.line([[Math.cos(a) * 0.09, -0.38 + Math.sin(a) * 0.05], [Math.cos(a) * 0.31, -0.42 + Math.sin(a) * 0.33]], 0.02), INK, 0.4); } p.lay(p.line(FAN(0, 0.345), 0.024), PALE, 0.7);
+  put(p, both([[0.06, -0.35], [0.045, -0.2], [0.075, -0.17], [0.045, -0.13], [0.2, -0.05], [0.24, 0]]), BRASS); p.lay(p.area(SHELL), (x, y) => times(GLASS, 0.62 + 0.5 * clamp(-y - 0.42))); for (let k = 1; k < 10; k += 2) { const a = Math.PI * (1.02 + 0.96 * (k + 1) / 10); if (k < 9) p.lay(p.line([[Math.cos(a) * 0.09, -0.38 + Math.sin(a) * 0.05], [Math.cos(a) * 0.31, -0.42 + Math.sin(a) * 0.33]], 0.016), INK, 0.45); } p.lay(p.line(FAN(0, 0.35), 0.014), PALE, 0.8);
   put(p, [...arc(0, -0.4, 0.3, 0.12, 0, 0.5, 14)], times(GLASS, 0.8), { rim: 0.2 }); p.lay(p.line([[-0.31, -0.405], [0.31, -0.405]], 0.026), PALE, 0.55); put(p, oval(0, -0.48, 0.1), blend(LINEN, C.fog, 0.5), { o: 0.024, deep: 0.5 }); p.lay(p.dot(-0.03, -0.515, 0.022), PALE);
 }
 function pearlLight(p) { const a = p.area(SHELL); p.lay(a, light('#cfd8cc'), 0.42).lay(p.halo(0, -0.48, 0.42), COOL, 0.62); p.lay(p.area(oval(0, -0.48, 0.1)), COOL).lay(p.dot(0, -0.48, 0.06), [1, 1, 1]); p.lay(p.line(FAN(0, 0.345), 0.02), COOL, 0.6); }
@@ -146,7 +148,7 @@ function pearlLight(p) { const a = p.area(SHELL); p.lay(a, light('#cfd8cc'), 0.4
 function arm(p, h, k) {
   if (k === 0) { put(p, soft(-0.2, -0.5, 0.2, -0.43, 0.015), IRON); for (const x of [-0.13, 0.13]) p.lay(p.dot(x, -0.465, 0.017), INK, 0.9); bar(p, [[0, -0.44], [0, -0.31]], 0.05, IRON); }
   if (k === 1) { put(p, soft(-0.55, -0.44, -0.42, 0.16, 0.02), IRON); for (const y of [-0.37, 0.09]) p.lay(p.dot(-0.46, y, 0.02), INK, 0.9).lay(p.dot(-0.463, y - 0.004, 0.011), SLATE); bar(p, curve([[-0.43, 0.02], [-0.34, -0.1], [-0.28, -0.26], [-0.12, -0.36]], 6), 0.04, IRON); bar(p, [[-0.43, -0.37], [0.02, -0.37]], 0.055, IRON); bar(p, [[0, -0.37], [0, -0.3]], 0.04, IRON, { rim: 0 }); }
-  if (k === 2) { const plate = oval(0, 0, 0.44, 0.44, 8).map(([x, y]) => [x, y]); put(p, turned(plate, Math.PI / 8), times(IRON, 0.72), { rim: 0.25, skin: rough(1) }); for (let q = 0; q < 4; q++) { const a = Math.PI / 4 + q * Math.PI / 2; p.lay(p.dot(Math.cos(a) * 0.36, Math.sin(a) * 0.36, 0.034), INK).lay(p.dot(Math.cos(a) * 0.36 - 0.004, Math.sin(a) * 0.36 - 0.005, 0.021), SLATE); } p.lay(p.area(oval(0, 0, 0.29)), INK, 0.35); bar(p, [[0, -0.4], [0, -0.31]], 0.05, IRON); }
+  if (k === 2) { const plate = oval(0, 0, 0.22, 0.27, 8); put(p, plate, times(IRON, 0.72), { rim: 0.25, skin: rough(1) }); for (let q = 0; q < 4; q++) { const a = Math.PI / 4 + q * Math.PI / 2; p.lay(p.dot(Math.cos(a) * 0.175, Math.sin(a) * 0.21, 0.014), SLATE); } bar(p, [[0, -0.36], [0, -0.22]], 0.036, IRON); }
 }
 
 // ---------------------------------------------------------------- Pots and their pieces. Grey clay, never red clay
@@ -163,25 +165,24 @@ function pot(p, h, k) {
 const shard = (p, h, k) => { const l = [[[-0.1, -0.05], [-0.01, -0.1], [0.1, -0.06], [0.05, 0.07], [-0.05, 0.05]], [[-0.09, 0.06], [-0.04, -0.09], [0.09, 0.04]], [[-0.11, -0.02], [0.02, -0.07], [0.11, 0.02], [0, 0.04]], [[-0.07, -0.08], [0.06, -0.07], [0.09, 0.03], [-0.03, 0.09]]][k]; put(p, l, [CLAY, SLATE, times(CLAY, 0.8), LINEN][k], { o: 0.02, rim: 0.6, skin: rough(k) }); };
 
 // ---------------------------------------------------------------- To play with
-function dummy(p, h, k) { // A rag doll on a pole, with two buttons for eyes. Hit: it bends away and loses straw.
+const RAG = times(blend(CLAY, SLATE, 0.45), 0.75);
+function dummy(p, h, k) { // A rag doll on a pole, with two buttons for eyes. Hit: it bends away. No lines for the blow: the game has its own sparks.
   const lean = k ? 0.2 : 0, at = pts => turned(pts, lean, 0, -0.3), sack = blend(LINEN, UMBER, 0.45);
   put(p, both([[0.06, -0.12], [0.2, -0.06], [0.3, 0]]), DARK_WOOD); bar(p, at([[0, -0.1], [0, -0.5]]).map(([x, y], i) => i ? [x, y] : [0, -0.1]), 0.07, WOOD);
-  bar(p, at([[-0.32, k ? -0.6 : -0.74], [k ? 0.2 : 0.32, k ? -0.86 : -0.74]]), 0.05, WOOD); for (const s of [-1, 1]) { const y = -0.74 + (k ? s * -0.11 : 0), at = pts => turned(pts.map(([u, v]) => [k && s > 0 ? 0.17 + (u - 0.17) * 0.35 : u, v]), lean, 0, -0.3); put(p, at(curve([[s * 0.17, y - 0.07], [s * 0.33, y - 0.055], [s * 0.36, y + 0.03], [s * 0.17, y + 0.08]], 4)), CANVAS, { o: 0.024 }); for (const q of [-0.03, 0, 0.03]) p.lay(p.line(at([[s * 0.35, y + q * 0.6], [s * 0.42, y + q * 1.6]]), 0.018), UMBER_PALE); }
-  put(p, at(both(curve([[0.13, -0.88], [0.2, -0.78], [0.23, -0.52], [0.15, -0.36], [0.05, -0.32]], 5))), CANVAS, { skin: rough(1) }); p.lay(p.area(at(oval(0, -0.6, 0.125))), LINEN, 0.9).lay(p.area(at(oval(0, -0.6, 0.082))), CANVAS).lay(p.area(at(oval(0, -0.6, 0.04))), LINEN, 0.9); stitches(p, at([[-0.17, -0.42], [0.16, -0.42]]), 5, LINEN);
-  put(p, at(curve([[0, -0.88], [-0.15, -0.94], [-0.18, -1.08], [-0.1, -1.2], [0.02, -1.23], [0.13, -1.18], [0.18, -1.05], [0.14, -0.93]], 5, true)), sack, { skin: rough(2) }); p.lay(p.line(at([[-0.12, -0.885], [0.12, -0.885]]), 0.045), INK).lay(p.line(at([[-0.12, -0.885], [0.12, -0.885]]), 0.024), WOOD);
-  for (const [x, r] of [[-0.07, 0.04], [0.075, 0.032]]) { const [u, v] = at([[x, -1.07]])[0]; p.lay(p.dot(u, v, r + 0.014), INK).lay(p.dot(u, v, r), k ? LINEN : times(BRASS, 1)); for (const s of [-1, 1]) p.lay(p.dot(u + s * 0.011, v, 0.008), INK); } p.lay(p.line(at(k ? oval(0, -0.965, 0.03, 0.026, 10) : [[-0.05, -0.97], [0, -0.96], [0.06, -0.975]]), 0.02), INK, 0.85); stitches(p, at([[0.05, -1.2], [0.13, -1.13]]), 3, INK);
-  if (k) for (let n = 0; n < 6; n++) { const a = -3.0 + n * 0.3, r = 0.27 + 0.07 * h(n); p.lay(p.line([[-0.02 + Math.cos(a) * r, -0.72 + Math.sin(a) * r], [-0.02 + Math.cos(a + 0.1) * (r + 0.09), -0.72 + Math.sin(a + 0.1) * (r + 0.09)]], 0.034), INK, 0.8).lay(p.line([[-0.02 + Math.cos(a) * r, -0.72 + Math.sin(a) * r], [-0.02 + Math.cos(a + 0.1) * (r + 0.09), -0.72 + Math.sin(a + 0.1) * (r + 0.09)]], 0.018), LINEN); }
+  bar(p, at([[-0.32, k ? -0.6 : -0.74], [k ? 0.2 : 0.32, k ? -0.86 : -0.74]]), 0.05, WOOD); for (const s of [-1, 1]) { const y = -0.74 + (k ? s * -0.11 : 0), at = pts => turned(pts.map(([u, v]) => [k && s > 0 ? 0.17 + (u - 0.17) * 0.35 : u, v]), lean, 0, -0.3); put(p, at(curve([[s * 0.17, y - 0.07], [s * 0.33, y - 0.055], [s * 0.36, y + 0.03], [s * 0.17, y + 0.08]], 4)), RAG, { o: 0.024 }); for (const q of [-0.03, 0, 0.03]) p.lay(p.line(at([[s * 0.35, y + q * 0.6], [s * 0.42, y + q * 1.6]]), 0.018), UMBER_PALE); }
+  put(p, at(both(curve([[0.13, -0.88], [0.2, -0.78], [0.23, -0.52], [0.15, -0.36], [0.05, -0.32]], 5))), RAG, { skin: rough(1) }); for (const [q, c] of [[0.115, LINEN], [0.09, RAG], [0.036, LINEN]]) p.lay(p.area(at(oval(0, -0.6, q))), c, 0.9); stitches(p, at([[-0.17, -0.42], [0.16, -0.42]]), 5, LINEN);
+  put(p, at(curve([[0, -0.88], [-0.15, -0.94], [-0.18, -1.08], [-0.1, -1.2], [0.02, -1.23], [0.13, -1.18], [0.18, -1.05], [0.14, -0.93]], 5, true)), sack, { skin: rough(2) }); p.lay(p.line(at([[-0.12, -0.885], [0.12, -0.885]]), 0.024), WOOD);
+  for (const [x, r] of [[-0.07, 0.04], [0.075, 0.032]]) { const [u, v] = at([[x, -1.07]])[0]; p.lay(p.dot(u, v, r + 0.006), INK).lay(p.dot(u, v, r * 0.9), times(BRASS, 0.8)).lay(p.dot(u - r * 0.25, v - r * 0.3, r * 0.3), BRASS_LIT, 0.6); for (const s of [-1, 1]) p.lay(p.dot(u + s * 0.011, v, 0.008), INK); } p.lay(p.line(at(k ? oval(0, -0.965, 0.03, 0.026, 10) : [[-0.05, -0.97], [0, -0.96], [0.06, -0.975]]), 0.02), INK, 0.85); stitches(p, at([[0.05, -1.2], [0.13, -1.13]]), 3, INK);
 }
 function dinnerBell(p, h, k) { // A flat bent bar, open at one corner. Nothing about it is a bell with a clapper.
   for (const s of [-1, 1]) bar(p, [[s * 0.28, 0], [s * 0.28, -1.0]], 0.05, DARK_WOOD); bar(p, [[-0.36, -1.0], [0.36, -1.0]], 0.065, WOOD); for (const s of [-1, 1]) put(p, box(s * 0.28 - 0.09, -0.05, s * 0.28 + 0.09, 0), DARK_WOOD);
   const a = k ? 0.3 : 0, at = pts => turned(pts, a, 0, -0.96); bar(p, at([[0, -0.97], [0, -0.82]]), 0.016, LINEN, { o: 0.012, rim: 0 }); bar(p, at([[0.07, -0.42], [0.185, -0.42], [0, -0.8], [-0.185, -0.42], [-0.03, -0.42]]), 0.052, SLATE); 
   const b = k ? [[0.1, -0.68], [0.3, -0.58]] : [[0.2, -0.93], [0.17, -0.68]]; bar(p, b, 0.032, IRON); if (!k) p.lay(p.dot(0.2, -0.94, 0.02), INK);
-  if (k) for (const [x, y, d] of [[-0.02, -0.18, 0], [-0.17, -0.22, 0.5], [0.13, -0.2, -0.45]]) p.lay(p.line([[x, y], [x - Math.sin(d) * 0.09, y + Math.cos(d) * 0.09]], 0.05), INK, 0.8).lay(p.line([[x, y], [x - Math.sin(d) * 0.09, y + Math.cos(d) * 0.09]], 0.026), LINEN);
 }
 const FUSE = curve([[-0.12, -0.42], [-0.14, -0.51], [-0.05, -0.56], [0.04, -0.5], [0.12, -0.54]], 8);
 function popper(p) { // A squat tin with a paper label: a toy that bangs.
   bar(p, FUSE, 0.026, LINEN, { o: 0.016, rim: 0 }); put(p, soft(-0.225, -0.38, 0.225, 0, 0.03), SLATE, { deep: 0.6 }); p.lay(p.area(box(-0.22, -0.3, 0.22, -0.09)), times(LINEN, 0.95)).lay(p.area(box(0.09, -0.3, 0.22, -0.09)), INK, 0.22); put(p, soft(-0.25, -0.42, 0.25, -0.35, 0.02), IRON); put(p, soft(-0.24, -0.045, 0.24, 0, 0.015), IRON, { o: 0.018 }); knob(p, -0.12, -0.43, 0.04);
-  for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; p.lay(p.line([[-0.02 + Math.cos(a) * 0.035, -0.195 + Math.sin(a) * 0.035], [-0.02 + Math.cos(a) * (k % 2 ? 0.065 : 0.09), -0.195 + Math.sin(a) * (k % 2 ? 0.065 : 0.09)]], 0.024), CANVAS); }
+  for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; p.lay(p.line([[-0.02 + Math.cos(a) * 0.035, -0.195 + Math.sin(a) * 0.035], [-0.02 + Math.cos(a) * (k % 2 ? 0.065 : 0.09), -0.195 + Math.sin(a) * (k % 2 ? 0.065 : 0.09)]], 0.02), IRON); }
 }
 function popperLight(p, h, k) { const n = [FUSE.length - 1, Math.round(FUSE.length * 0.6), Math.round(FUSE.length * 0.25)][k], [x, y] = FUSE[n]; if (k) p.lay(p.line(FUSE.slice(n), 0.034), INK, 0.9); p.lay(p.halo(x, y, 0.17), light('#ffe6b8'), 0.55); for (let q = 0; q < 6; q++) { const a = q / 6 * TAU + k * 0.5, r = q % 2 ? 0.085 : 0.13; p.lay(p.line([[x, y], [x + Math.cos(a) * r, y + Math.sin(a) * r]], t => 0.036 * (1 - t) + 0.006), CORE); } p.lay(p.dot(x, y, 0.036), [1, 1, 1]); }
 
@@ -191,7 +192,7 @@ const TONE = 0.7, DIMMER = { 'paper-lantern': 0.62, 'pearl-lamp': 0.68, 'door-op
 const draw = { chest, 'chest-light': chestLight, workbench, 'forge-2': forge, 'forge-2-light': forgeLight, table, chair, bed, 'door-shut': doorShut, 'door-open': doorOpen, lamp: oilLamp, 'lamp-light': oilLight, 'lamp-mine': mine, 'lamp-post': post, 'lamp-post-light': postLight, 'paper-lantern': paper, 'paper-lantern-light': paperLight, 'pearl-lamp': pearl, 'pearl-lamp-light': pearlLight, 'hook-arm': arm, pot, shard, 'practice-dummy': dummy, 'dinner-bell': dinnerBell, popper, 'popper-light': popperLight, ...street };
 const ORIGIN = { corner: () => [0, 0], middle: q => [q.w / 2, q.h / 2], foot: q => [q.w / 2, q.h], top: q => [q.w / 2, 0], wall: q => [0, q.h / 2] };
 const all = stands.filter(q => draw[q.name]).flatMap(q => Array.from({ length: q.frames }, (_, k) => {
-  const [x, y] = ORIGIN[q.at](q), wide = Math.round(q.w * q.per / 4) * 4, high = Math.round(q.h * q.per / 4) * 4, canvas = new Canvas(wide, high, q.per, { x, y }), n = stands.indexOf(q); draw[q.name](canvas, v => hash(n * 20 + k, v, 749), k); if (!q.own) canvas.rgb.forEach((v, i, all) => { all[i] = v * TONE * (DIMMER[q.name] ?? 1); }), contour(canvas);
+  const [x, y] = ORIGIN[q.at](q), wide = Math.round(q.w * q.per / 4) * 4, high = Math.round(q.h * q.per / 4) * 4, canvas = new Canvas(wide, high, q.per, { x, y }), n = stands.indexOf(q); draw[q.name](canvas, v => hash(n * 20 + k, v, 749), k); if (!q.own) canvas.rgb.forEach((v, i, all) => { all[i] = v * TONE * (DIMMER[q.name] ?? 1); }); if (!q.own && q.name !== 'buried-lamp') contour(canvas);
   return { name: q.frames > 1 ? `${q.name}-${k + 1}` : q.name, canvas, lift: q.own ? 1 : 2, hinge: q.at === 'corner' ? [0, q.per] : [x * q.per, y * q.per] };
 }));
 writeFileSync(join(here, 'stands.json'), JSON.stringify(sheet(join(here, 'stands'), 'stands', 160, all, { wide: 1600 })) + '\n'); say(`${all.length} pictures`);

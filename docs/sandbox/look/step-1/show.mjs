@@ -1,6 +1,9 @@
 // The contact sheets of step 1.
 //   node docs/sandbox/look/step-1/show.mjs ground    all of group (a), put together
 //   node docs/sandbox/look/step-1/show.mjs stands    group (b), first half, lit and unlit
+//   node docs/sandbox/look/step-1/show.mjs street    group (b), second half
+//   node docs/sandbox/look/step-1/show.mjs three     the chest, the workbench and the lamp, large
+//   node docs/sandbox/look/step-1/show.mjs sight     what must be found quickly, for colour-blind eyes
 //   node docs/sandbox/look/step-1/show.mjs edges     tops, slopes, steps and holes of each kind
 import { join } from 'node:path';
 import { readFileSync, rmSync, statSync } from 'node:fs';
@@ -70,6 +73,34 @@ const sheets = {
       onto(s, 0, bright ? 0 : 7 * B);
     }
     finish('stands-group', [...words, [20, 540, 'Group (b), first half, in full light and with every lamp lit. Below: no lamp near and every lamp out. The hook is the one of the game.', 15, '#efe8d8']]);
+  },
+  /** Group (b), second half: a street with a house, lit, and below with no lamp near. */
+  street() {
+    const words = [], rows = ['........................', '......ooooooooooo.......', '........T,,,,,T.......#.', '........T,,,,,T...######', '........T,,,,,..........', '........T,,,,,..........', '########################'].map(r => r.replaceAll(/[oT]/g, '.')), solid = [];
+    for (let x = 6; x <= 16; x++) solid.push(['stone', x, 1, true]); for (let y = 2; y < 6; y++) { solid.push(['timber', 8, y]); if (y < 4) solid.push(['timber', 14, y]); }
+    for (const bright of [true, false]) {
+      const s = new Scene(rows, { inside: 3, lamps: bright ? [lamp(2.5, 2.5, 9, LAMP_LIGHT, 0.75), lamp(10.6, 3.2, 8, LAMP_LIGHT, 0.95), lamp(17, 3.5, 8, LAMP_LIGHT, 0.7), lamp(21, 1.2, 7, LAMP_LIGHT, 0.75), lamp(21.5, 5, 7, LAMP_LIGHT, 0.65)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), say = (text, x, y) => bright && words.push([x * B, y * B, text, 13, '#efe8d8']);
+      const tree = (x, foot, trunks, crown) => { trunks.forEach((k, i) => put('tree-trunk-' + k, x, foot - 1 - i)); put('tree-foot', x, foot); put('tree-crown-' + crown, x, foot - 1 - trunks.length); }; tree(1.8, 6, [1, 2], 1); put('tree-branch-1', 0.95, 3.7); tree(5, 6, [3], 2); put('tree-branch-2', 5.85, 4.3, { sx: -1 });
+      put('house-window', 10.4, 3.4); if (bright) { own('house-window-light', 10.4, 3.4); s.soft(10.4, 3.4, 1.8, light('#ffe6b8'), 0.08); }
+      solid.forEach(([k, x, y, top], i) => { s.piece('ground', `built-${k}-${1 + (i * 2) % 3}`, x, y + 1, { brown: k === 'timber' }); if (top) s.piece('ground', 'cap-' + k, x, y + 1); }); put('house-door-frame', 14.5, 6); ['1', '2'].forEach((k, i) => put('house-eaves-' + k, 6.5 + i, 2)); ['2', '3'].forEach((k, i) => put('house-eaves-' + k, 15.5 + i, 2));
+      put('old-bed-1', 9.8, 6); put('old-bed-2', 11.2, 6); own('spare-flame-1', 12.7, 6); s.soft(12.7, 5.5, 1.5, light('#ffe6b8'), 0.1);
+      put('scrap-heap-1', 16.7, 6); put('scrap-heap-2', 18.1, 6); [1, 2, 3].forEach(k => { put('lampcap-' + k, 18.5 + k, 6); own('lampcap-light-' + k, 18.5 + k, 6); s.soft(18.5 + k, 5.6, 1, light('#dcebd6'), 0.05); }); put('glowbud-1', 22.5, 6); put('glowbud-2', 23.3, 6);
+      put('sign-quiet', 18.9, 1.6); put('flat-stone-1', 18.6, 3); put('flat-stone-2', 19.6, 3); own('spare-flame-3', 20.5, 3); own('spare-flame-taken', 21.4, 3); put('pipe-mouth', 23, 2.5); put('buried-lamp', 20, 4); own('buried-lamp-light', 20, 4); s.soft(20.5, 3.5, 0.9, light('#ffe6b8'), 0.08);
+      if (bright) s.soft(3.4, 5.1, 1.5, light(token.wick), 0.1); s.figure('wick', 3.4, 6, 1); s.soft(14.5, 5, 1, light(token.reed), 0.06); s.figure('reed', 14.5, 6, -1);
+      for (const [t, x, y] of [['Street tree', 2.9, 3.5], ['House: window, eaves, door frame', 9.3, 2.4], ['Old bed, and taken', 9.6, 4.75], ['Spare flame', 12, 4.8], ['Scrap heap, and taken', 16.3, 4.75], ['Lampcaps', 20, 4.75], ['Glowbud', 22.4, 4.75], ['The sign, without words', 18.2, 0.75], ['Flat stones', 18.5, 2.5], ['Spare flame, and taken', 20, 1.75], ['Drain pipe', 22.9, 1.75], ['Buried lamp', 20, 4.25]]) say(t, x, y);
+      onto(s, 0, bright ? 0 : 7 * B);
+    }
+    finish('street-group', [...words, [20, 540, 'Group (b), second half, lit. Below: no lamp near.', 15, '#efe8d8']]);
+  },
+  /** What a player must find quickly, for eyes that see colours differently: as it is, without colour, and for three kinds of colour blindness. */
+  sight() {
+    const words = [], ways = [['As it is', null], ['Without colour', [[0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722]]], ['Without red (protan)', [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]]], ['Without green (deutan)', [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]]], ['Without blue (tritan)', [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]]]];
+    for (const bright of [true, false]) {
+      const s = new Scene(['............', '............', '............'].map((r, i) => i === 2 ? '############' : r), { lamps: bright ? [lamp(3, 0.5, 9), lamp(9, 0.5, 9)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
+      [1, 2, 3].forEach(k => { put('popper', 0.2 + k * 0.9, 2); put('popper-light-' + k, 0.2 + k * 0.9, 2, { own: true }); }); put('lamp', 4, 2); put('lamp-light', 4, 2, { own: true }); put('lamp-mine', 4, 0.6, { own: true }); put('bed', 5.8, 2); put('lamp-mine', 5.8, 0.6, { own: true }); put('hook-arm-1', 7.5, 0.5); s.lay('Drawn/signs', 'hook', { x: 7.5, y: 0.5, size: 0.62 }); put('hook-arm-3', 8.6, 0.9); s.lay('Drawn/signs', 'hook', { x: 8.6, y: 0.9, size: 0.62 }); s.figure('wick', 10, 2, 1); s.figure('reed', 11.2, 2, -1);
+      ways.forEach(([name, m], n) => { const y0 = n * 216; for (let y = 0; y < 208; y++) for (let x = 0; x < 960; x++) { const o = (Math.min(s.high - 1, y) * s.wide + x) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((y0 + y) * W + x + (bright ? 0 : 960)) * 3 + k] = q[k]; } if (bright) words.push([12, y0 + 200, name, 14, '#efe8d8']); });
+    }
+    finish('sight', words);
   },
   edges() {
     // For each kind: a top, a slope up and down, a step, a hole of one Block, an underside, and a piece that hangs free.

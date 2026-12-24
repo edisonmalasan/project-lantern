@@ -152,7 +152,8 @@ The far city behind holes is there already (`Resources/Room`).
 
 ## (b) What stands in the World
 
-- **Being drawn again.** [stands-group.png](stands-group.png) and the sheet `stands` show the first round, whose lines were too thick and whose wood was too clean. [three.png](three.png) shows the new way on three things. The rest follows once these have their PASS.
+- **All drawn.** [stands-group.png](stands-group.png) and [street-group.png](street-group.png) show them lit and with no lamp near, [three.png](three.png) three of them large, [sight.png](sight.png) what must be found quickly, for colour-blind eyes.
+- **Teal is for the chest alone,** no stronger than now: it is the one thing a player should find first.
 - **A picture whose name ends in `-light` lies over the plain one** at the same place and shines by itself. It holds only what shines, so the plain picture stays under it.
 - **In the dark they have no colour of their own,** like silt and timber: the plain dark, not the blue-green one, or wood turns green.
 - **A lamp that is out looks out,** also when another lamp shines on it.
@@ -387,4 +388,4 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** group (a) has its PASS, all of it. Of group (b): the new way of painting, on the chest, the workbench and the lamp.
+**Art Director:** group (a) has its PASS, all of it. Of group (b) the way of painting, the chest, the workbench and the lamp have it too; all others are with them now.
