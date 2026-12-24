@@ -1,0 +1,398 @@
+# What stands in the World (#59). How this works: tools/break_rules.py
+
+# Where it may stand
+
+[[break]]
+name = "an object that has no Item is placed"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' || ObjectType.Of(kind).Item == ItemKind.None'
+new = ''
+
+[[break]]
+name = "out of reach"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (!spots.Any(player.Reaches))'
+new = 'if (false)'
+
+[[break]]
+name = "all of it in reach"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (!spots.Any(player.Reaches))'
+new = 'if (!spots.All(player.Reaches))'
+
+[[break]]
+name = "over the edge of the World"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (!spots.All(world.Contains))'
+new = 'if (!world.Contains(spot))'
+
+[[break]]
+name = "into a Block"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'world[one].Kind != BlockKind.None || bySpot.ContainsKey(one)'
+new = 'bySpot.ContainsKey(one)'
+
+[[break]]
+name = "into another object"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'world[one].Kind != BlockKind.None || bySpot.ContainsKey(one)'
+new = 'world[one].Kind != BlockKind.None'
+
+[[break]]
+name = "nothing holds it"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (!IsHeld(type, spot, type.Height))'
+new = 'if (false)'
+
+[[break]]
+name = "a door onto somebody"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (kind == ObjectKind.Door && others'
+new = 'if (false && others'
+
+[[break]]
+name = "nothing onto somebody"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (kind == ObjectKind.Door && others'
+new = 'if (others'
+
+[[break]]
+name = "a door onto the player"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'others.Append(player).Any(body => IsIn(body, spots))'
+new = 'others.Any(body => IsIn(body, spots))'
+
+[[break]]
+name = "ground under one Spot is enough"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'Hold.Ground => below.All(IsGround),'
+new = 'Hold.Ground => below.Any(IsGround),'
+
+[[break]]
+name = "a lantern hangs from anything"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'Hold.Above => above.All(IsSolid),'
+new = 'Hold.Above => above.All(IsGround),'
+
+[[break]]
+name = "a door without a Block above"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'below.All(IsGround) && above.All(IsSolid)'
+new = 'below.All(IsGround)'
+
+[[break]]
+name = "a door without ground"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'below.All(IsGround) && above.All(IsSolid)'
+new = 'above.All(IsSolid)'
+
+[[break]]
+name = "a hook without a back wall"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'HasWall(spot) || Around(spot).Any(IsSolid)'
+new = 'Around(spot).Any(IsSolid)'
+
+[[break]]
+name = "a hook only on a back wall"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'HasWall(spot) || Around(spot).Any(IsSolid)'
+new = 'HasWall(spot)'
+
+[[break]]
+name = "a platform is no ground"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'private bool IsGround(Spot spot) => world[spot].Kind != BlockKind.None;'
+new = 'private bool IsGround(Spot spot) => world[spot].IsSolid;'
+
+[[break]]
+name = "put where there is no room"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''            if (!HasRoomFor(it))
+                throw'''
+new = '''            if (false)
+                throw'''
+
+[[break]]
+name = "a Popper hangs"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ObjectKind.Popper, 1, 1, Hold.Ground'
+new = 'ObjectKind.Popper, 1, 1, Hold.Above'
+
+[[break]]
+name = "a high tree fills the memory"
+file = "game/Assets/Lantern/Rules/WorldObject.cs"
+old = 'height > HighestTree || '
+new = ''
+
+[[break]]
+name = "a pot has a height"
+file = "game/Assets/Lantern/Rules/WorldObject.cs"
+old = ' || kind != ObjectKind.Tree && height != 1'
+new = ''
+
+[[break]]
+name = "a tree is one high"
+file = "game/Assets/Lantern/Rules/WorldObject.cs"
+old = 'Height = kind == ObjectKind.Tree ? height : type.Height;'
+new = 'Height = type.Height;'
+
+# What it protects
+
+[[break]]
+name = "Blocks go into objects"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '                return bySpot.ContainsKey(spot);'
+new = '                return false;'
+
+[[break]]
+name = "all protects its ground"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '(it.IsOfTheWorld || it.Chest != null) && Carries'
+new = 'Carries'
+
+[[break]]
+name = "a chest protects nothing"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '(it.IsOfTheWorld || it.Chest != null) && Carries'
+new = 'it.IsOfTheWorld && Carries'
+
+[[break]]
+name = "what the World set protects nothing"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '(it.IsOfTheWorld || it.Chest != null) && Carries'
+new = 'it.Chest != null && Carries'
+
+[[break]]
+name = "the sides are protected too"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && Carries(it, spot));'
+new = ');'
+
+[[break]]
+name = "a hook on a wall protects Blocks"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '!HasWall(it.Spot) && IsSolid(block)'
+new = 'IsSolid(block)'
+
+[[break]]
+name = "a hook protects a platform"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '!HasWall(it.Spot) && IsSolid(block)'
+new = '!HasWall(it.Spot)'
+
+[[break]]
+name = "a pipe protects its floor"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '!isBelow && !isAbove && IsSolid(block)'
+new = 'IsSolid(block)'
+
+[[break]]
+name = "a pipe protects a platform"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '!isBelow && !isAbove && IsSolid(block)'
+new = '!isBelow && !isAbove'
+
+[[break]]
+name = "the Block of a Street Lamp is protected"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it != null && it != this[spot]'
+new = 'it != null'
+
+# Placing, taking and falling
+
+[[break]]
+name = "a request counts twice"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = ' && request.Number <= last'
+new = ' && false'
+
+[[break]]
+name = "from anywhere"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'if (!seen.IsWithin(BlockHost.Behind, request.FromX, request.FromY))'
+new = 'if (false)'
+
+[[break]]
+name = "placed and still in the bag"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'if (!bag.Use(request.BagPlace, request.Thing))'
+new = 'if (false)'
+
+[[break]]
+name = "gone from the bag though refused"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = '''            if (refusal != Refusal.None)
+                return refusal;
+            if (!bag'''
+new = '''            if (refusal != Refusal.None && !bag.Use(request.BagPlace, request.Thing))
+                return refusal;
+            if (refusal != Refusal.None)
+                return refusal;
+            if (!bag'''
+
+[[break]]
+name = "nobody placed the chest"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'request.Thing, request.Spot, character)'
+new = 'request.Thing, request.Spot)'
+
+[[break]]
+name = "a lamp says who placed it"
+file = "game/Assets/Lantern/Rules/WorldObject.cs"
+old = '''                Chest = new Chest();
+                PlacedBy = placedBy;
+            }'''
+new = '''                Chest = new Chest();
+            }
+            PlacedBy = placedBy;'''
+
+[[break]]
+name = "used from afar"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'if (!objects.Reaches(player, it, Body.Reach))'
+new = 'if (false)'
+
+[[break]]
+name = "another object than they saw"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'if (it.Kind != request.Seen)'
+new = 'if (false)'
+
+[[break]]
+name = "what the World set is taken"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = '''return it.IsOfTheWorld ? Refusal.Protected
+                    : it'''
+new = 'return it'
+
+[[break]]
+name = "a chest that is not empty is taken"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'it.Chest != null && !it.Chest.TakeAway() ? Refusal.NotEmpty'
+new = 'false ? Refusal.NotEmpty'
+
+[[break]]
+name = "shut on somebody"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = '!open && it.IsOpen && others'
+new = 'false && others'
+
+[[break]]
+name = "open onto somebody is refused"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = '!open && it.IsOpen && others'
+new = 'others'
+
+[[break]]
+name = "shut on the player"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'others.Append(player).Any(body => WorldObjects.IsIn(body, it.Spots))'
+new = 'others.Any(body => WorldObjects.IsIn(body, it.Spots))'
+
+[[break]]
+name = "a door stays as it is"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = '''            it.IsOpen = open;
+'''
+new = ''
+
+[[break]]
+name = "who comes back is not heard"
+file = "game/Assets/Lantern/Rules/ObjectHost.cs"
+old = 'answered.Remove(player)'
+new = 'answered.ContainsKey(player)'
+
+[[break]]
+name = "it stays in the World"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''            Remove(it);
+            return new Drop'''
+new = '            return new Drop'
+
+[[break]]
+name = "a chest falls"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '!it.IsOfTheWorld && it.Chest == null && !IsHeld'
+new = '!it.IsOfTheWorld && !IsHeld'
+
+[[break]]
+name = "all falls that touches it"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && it.Chest == null && !IsHeld(it.Type, it.Spot, it.Height))'
+new = ' && it.Chest == null)'
+
+[[break]]
+name = "nothing falls"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = '''            drops.AddRange(objects.LetGo(spot, loose));
+'''
+new = ''
+
+[[break]]
+name = "used up though another kind"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'there.Kind != seen || '
+new = ''
+
+[[break]]
+name = "a hook is used up"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' || !there.Type.IsUsedUp'
+new = ''
+
+[[break]]
+name = "used up again and again"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''            Remove(there);
+            return true;'''
+new = '            return true;'
+
+# Near a player, and light
+
+[[break]]
+name = "stations from afar"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Type.IsStation && Reaches(player, it, Near)'
+new = 'it.Type.IsStation'
+
+[[break]]
+name = "a table is a station"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Type.IsStation && Reaches(player, it, Near)'
+new = 'it.Type.Item != ItemKind.None && Reaches(player, it, Near)'
+
+[[break]]
+name = "each station twice"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '.Select(it => it.Type.Item).Distinct()'
+new = '.Select(it => it.Type.Item)'
+
+[[break]]
+name = "chests from afar"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Chest != null && Reaches(player, it, Near)'
+new = 'it.Chest != null'
+
+[[break]]
+name = "chests in any order"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '.OrderBy(it => Distance(player, it)).ThenBy'
+new = '.OrderBy(it => 0).ThenBy'
+
+[[break]]
+name = "not quite so near"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'Near = 16f;'
+new = 'Near = 15f;'
+
+[[break]]
+name = "it shines from its foot"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'Up(it.Spot, it.Height - 1)'
+new = 'it.Spot'
+
+[[break]]
+name = "a buried Street Lamp shines"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && world[top].Kind == BlockKind.None'
+new = ''
