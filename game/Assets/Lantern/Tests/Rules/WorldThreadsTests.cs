@@ -486,6 +486,36 @@ namespace Lantern.Tests.Rules
                 AssertTheSameThreads(pc);
         }
 
+        [Test]
+        public void WhoeverLetsGoOfAPulledFriendDoesNotMakeThemFreeSooner()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f), glim = Joined(3, 162.5f);
+            Holds(glim, ThreadEnd.OnPlayer(2));
+            reed.Guest.Pull(ThreadEnd.OnPlayer(2), reed.Body);
+            glim.Guest.LetGo(glim.Body);
+            Play(0.7);
+            HoldsNot(reed, ThreadEnd.OnPlayer(2), Refusal.NotYet);
+            // Nobody else was pulled.
+            int sent = glim.ToHost.Sent.Count;
+            glim.Guest.ShakeOff(glim.Body);
+            Assert.AreEqual(sent, glim.ToHost.Sent.Count);
+        }
+
+        [Test]
+        public void NobodyLosesTheirThreadByTheEndOfAnothers()
+        {
+            ARoomToSwingIn();
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            // The first request of each, so both have the same number.
+            Holds(reed, OnCeiling);
+            Holds(wick, OnHook);
+            List<ThreadLoss> losses = Losses(reed);
+            wick.Guest.LetGo(wick.Body);
+            Play(0.3);
+            Assert.IsEmpty(losses);
+            AssertTheSameThreads(reed);
+        }
+
         // ---- Mobs
 
         [Test]

@@ -164,6 +164,7 @@ namespace Lantern.Rules
             foreach (int id in loose.Ids)
                 if (guest.Loose.Add(id))
                     guest.Send(About(id));
+            TellAllThreads(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -188,6 +189,8 @@ namespace Lantern.Rules
             threadsOnBlocks.Forget(player);
             if (guest.Who == null)
                 return;
+            EndThread(player, guest);
+            EndThreadsOn(ThreadEnd.OnPlayer(player));
             int? thief = Thefts.ThiefOf(guest.Who.Id);
             visits.Leave(guest.Who.Id);
             EmptyHanded(thief);
@@ -225,6 +228,7 @@ namespace Lantern.Rules
                 clock = now;
             // Before the Chunks: so whatever comes after one is newer than it.
             TellLoose();
+            EndThreadsOnWhatIsGone();
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
@@ -332,6 +336,7 @@ namespace Lantern.Rules
                 PackedRecord.WritePart(writer, world.PackFacts());
                 PackedRecord.WritePart(writer, character.Pack());
             }));
+            TellAllThreads(guest);
             CameIn?.Invoke(player);
         }
 
@@ -358,14 +363,16 @@ namespace Lantern.Rules
             guest.LastRequest = number;
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
-            bool isTooFast = (isQuick ? guest.Quick : guest.Presses) < 1;
+            // Whoever lets go must always be able to.
+            bool isFree = kind == MessageKind.LetGo || kind == MessageKind.ShakeOff;
+            bool isTooFast = !isFree && (isQuick ? guest.Quick : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
-            else if (!isTooFast)
+            else if (!isTooFast && !isFree)
                 guest.Presses--;
             var asked = new Asked(player, guest, number, guest.SeenNear(x, y, clock), x, y, isTooFast);
-            // To a Block belongs what is truly there, so those two say no themselves.
-            if (isTooFast && !isBlock)
+            // To a Block belongs what is truly there, and a new thread ends the old one: those say no themselves.
+            if (isTooFast && !isBlock && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
@@ -508,6 +515,22 @@ namespace Lantern.Rules
                     int id = r.ReadInt32();
                     return asked => PickUp(asked, id);
                 }
+                case MessageKind.Hold:
+                {
+                    ThreadEnd end = Messages.ReadThreadEnd(r);
+                    if (end.IsNothing)
+                        throw new InvalidDataException("A thread on nothing is none.");
+                    return asked => Hold(asked, end);
+                }
+                case MessageKind.LetGo:
+                    return LetGo;
+                case MessageKind.Pull:
+                {
+                    ThreadEnd end = Messages.ReadPulled(r);
+                    return asked => Pull(asked, end);
+                }
+                case MessageKind.ShakeOff:
+                    return ShakeOff;
                 default:
                     throw new InvalidDataException("There is no such request.");
             }
