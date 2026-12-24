@@ -37,6 +37,16 @@ namespace Lantern.Rules
             return new List<int>(all);
         }
 
+        /// <summary>
+        /// A player left: their hits and their help are gone, and so is the help they got. Whoever is given their number
+        /// next starts with nothing.
+        /// </summary>
+        public void Forget(int player)
+        {
+            hits.RemoveWhere(hit => hit.Player == player);
+            helps.RemoveAll(help => help.Helper == player || help.Helped == player);
+        }
+
         /// <summary>The Mob is beaten or taken away.</summary>
         public void Gone(int mob) => hits.RemoveWhere(hit => hit.Mob == mob);
     }

@@ -70,8 +70,6 @@ namespace Lantern.Rules
             height = area.Height;
             isSolid = new bool[width * height];
             isAir = new bool[width * height];
-            holdsThread = new bool[width * height];
-            opens = new bool[width * height];
             for (int y = 0; y < height; y++)
                 for (int x = 0; x < width; x++)
                 {

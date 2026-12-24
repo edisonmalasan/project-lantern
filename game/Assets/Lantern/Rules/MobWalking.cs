@@ -42,13 +42,19 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The way from where it is to the player: to stand under or right beside them, on the ground they stand on or
-        /// would land on. It is looked for no further than near: MobSpawning.NearAcross to each side and NearUp up,
-        /// and down as far as the player is. Without a way it goes as near as it can without getting stuck there.
+        /// would land on. It is looked for no further than near: MobSpawning.NearAcross to each side and NearUp up and
+        /// down, so one call looks at 65 by 42 Spots at the most, however far off the player is. Without a way it goes
+        /// as near as it can without getting stuck there. From a place outside the World there is no way.
+        ///
+        /// When to ask: when a Mob has finished a step, when its player's Spot changed or when a Chunk near it changed.
+        /// Never every frame.
         /// </summary>
         public static MobWay Way(World world, Mob mob, Spot from, Body player)
         {
             if (!mob.Walks)
                 throw new ArgumentException("It does not walk.", nameof(mob));
+            if (!world.Contains(from))
+                return new MobWay(false, from);
             // Nothing carries it: it falls first, and that is where it goes next.
             Spot stands = from;
             while (!IsCarried(world, mob, stands) && HasRoom(world, mob, new Spot(stands.X, stands.Y - 1)))
@@ -65,7 +71,7 @@ namespace Lantern.Rules
             int left = Math.Max(0, from.X - (int)MobSpawning.NearAcross);
             int right = Math.Min(world.Width - 1, from.X + (int)MobSpawning.NearAcross);
             // The lowest row looked at only shows that there is more below: nothing is found standing on it.
-            int bottom = Math.Max(0, Math.Min(from.Y - (int)MobSpawning.NearUp, row) - 1);
+            int bottom = Math.Max(0, from.Y - (int)MobSpawning.NearUp - 1);
             int top = Math.Min(world.Height - 1, from.Y + (int)MobSpawning.NearUp);
             var area = new Area(left, bottom, right - left + 1, top - bottom + 1);
 

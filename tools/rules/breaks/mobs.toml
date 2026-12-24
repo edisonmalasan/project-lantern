@@ -86,10 +86,22 @@ old = 'y < 0 ? bottom > 0 :'
 new = 'y < 0 ? false :'
 
 [[break]]
-name = "the search begins one row under the player"
+name = "the search begins one row under the lowest a Mob may stand"
 file = "game/Assets/Lantern/Rules/MobWalking.cs"
-old = 'from.Y - (int)MobSpawning.NearUp, row) - 1);'
-new = 'from.Y - (int)MobSpawning.NearUp, row));'
+old = 'from.Y - (int)MobSpawning.NearUp - 1);'
+new = 'from.Y - (int)MobSpawning.NearUp);'
+
+[[break]]
+name = "a way is looked for no further down than near"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'Math.Max(0, from.Y - (int)MobSpawning.NearUp - 1);'
+new = 'Math.Max(0, Math.Min(from.Y - (int)MobSpawning.NearUp, row) - 1);'
+
+[[break]]
+name = "no way from outside the World"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'if (!world.Contains(from))'
+new = 'if (from.X < -10000)'
 
 [[break]]
 name = "a Mob that nothing carries falls first"
@@ -514,3 +526,21 @@ name = "a Mob that is gone is forgotten"
 file = "game/Assets/Lantern/Rules/TakingPart.cs"
 old = 'hit => hit.Mob == mob)'
 new = 'hit => hit.Mob < 0)'
+
+[[break]]
+name = "the hits of one who left are gone"
+file = "game/Assets/Lantern/Rules/TakingPart.cs"
+old = 'hits.RemoveWhere(hit => hit.Player == player);'
+new = ''
+
+[[break]]
+name = "the help of one who left is gone"
+file = "game/Assets/Lantern/Rules/TakingPart.cs"
+old = 'help.Helper == player || '
+new = ''
+
+[[break]]
+name = "help for one who left is gone"
+file = "game/Assets/Lantern/Rules/TakingPart.cs"
+old = ' || help.Helped == player'
+new = ''
