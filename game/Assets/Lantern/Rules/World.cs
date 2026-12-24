@@ -42,6 +42,10 @@ namespace Lantern.Rules
             Array.Fill(versions, 1);
         }
 
+        /// <summary>Whether the constructor would take this size.</summary>
+        internal static bool CanBe(int width, int height) => width >= 1 && width <= ushort.MaxValue
+            && height >= 1 && height <= ushort.MaxValue && (long)width * height <= MostBlocks;
+
         public bool Contains(Spot spot) => spot.X >= 0 && spot.X < Width && spot.Y >= 0 && spot.Y < Height;
 
         /// <summary>

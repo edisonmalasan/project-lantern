@@ -151,9 +151,8 @@ namespace Lantern.Rules
                 long seconds = reader.ReadInt64();
                 if (!Saved.IsName(name) || seconds < 0)
                     return null;
-                return kind == SavedKind.World
-                    ? new SaveInfo(Id, name, seconds, SavedAt, reader.ReadUInt16(), reader.ReadUInt16())
-                    : new SaveInfo(Id, name, seconds, SavedAt, 0, 0);
+                (int width, int height) = kind == SavedKind.World ? ReadSize(reader) : (0, 0);
+                return new SaveInfo(Id, name, seconds, SavedAt, width, height);
             }
             catch (Exception wrong) when (wrong is IOException or FormatException or ArgumentException)
             {
@@ -200,11 +199,7 @@ namespace Lantern.Rules
                 return new SavedCharacter(Id, name, bag, seconds);
             }
 
-            int width = reader.ReadUInt16(), height = reader.ReadUInt16();
-            // Asked before the World takes its memory: can so many Chunks be in what is left?
-            long chunks = (long)((width + Chunk.Size - 1) / Chunk.Size) * ((height + Chunk.Size - 1) / Chunk.Size);
-            if (chunks * (4 + PackedChunk.FewestBytes) > reader.BaseStream.Length - reader.BaseStream.Position)
-                throw new EndOfStreamException("The World is larger than the file.");
+            (int width, int height) = ReadSize(reader);
             var world = new World(width, height);
             var saved = new SavedWorld(Id, name, world, seconds);
             for (int i = 0; i < world.ChunkCount; i++)
@@ -215,6 +210,16 @@ namespace Lantern.Rules
                 saved.Packed.Remember(i, world.VersionAt(i), part);
             }
             return saved;
+        }
+
+        // Asked before a World takes its memory: can it be, and can so many Chunks be in what is left?
+        private static (int Width, int Height) ReadSize(BinaryReader reader)
+        {
+            int width = reader.ReadUInt16(), height = reader.ReadUInt16();
+            long chunks = (long)((width + Chunk.Size - 1) / Chunk.Size) * ((height + Chunk.Size - 1) / Chunk.Size);
+            if (!World.CanBe(width, height) || chunks * (4 + PackedChunk.FewestBytes) > reader.BaseStream.Length - reader.BaseStream.Position)
+                throw new EndOfStreamException($"No World of {width} x {height} is in this file.");
+            return (width, height);
         }
 
         private static void WritePart(BinaryWriter writer, byte[] part)

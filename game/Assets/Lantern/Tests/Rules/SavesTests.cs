@@ -141,6 +141,7 @@ namespace Lantern.Tests.Rules
             saves.Save(wren, Evening);
             disk.Files["notes.txt"] = new byte[3];
             disk.Files["x.world"] = new byte[3];
+            disk.Files[Guid.Empty.ToString("N") + ".world"] = new byte[3];
             disk.Files[Other.ToString("N") + ".worldly"] = new byte[3];
             disk.Files[Other.ToString("N") + ".world.done"] = new byte[1];
             disk.Files.Remove(Main);
@@ -195,6 +196,31 @@ namespace Lantern.Tests.Rules
             foreach (string name in disk.Files.Keys.ToArray())
                 disk.Files[name] = new byte[50];
             Assert.AreEqual(SaveRefusal.Damaged, Listed().Refusal);
+        }
+
+        [Test]
+        public void AWorldOfASizeThatCannotBeDoesNotHideItsBackupInTheList()
+        {
+            var disk = new PretendDisk();
+            var saves = new Saves(disk);
+            SavedWorld harbour = SmallWorld();
+            saves.Save(harbour, Evening);
+            saves.Save(harbour, Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] main = disk.Files[name];
+            foreach ((ushort width, ushort height) in new (ushort, ushort)[] { (0, 0), (0, 35), (40, 0), (65535, 65535), (65535, 610), (400, 350) })
+            {
+                disk.Files[name] = AsNumber(main, 9, bytes =>
+                {
+                    int at = NameAt + 1 + "Old Harbour".Length + 8;
+                    BitConverter.GetBytes(width).CopyTo(bytes, at);
+                    BitConverter.GetBytes(height).CopyTo(bytes, at + 2);
+                });
+
+                SaveInfo listed = new Saves(disk).ListWorlds().Single();
+                Assert.AreEqual(((SaveRefusal?)null, 40, 35), (listed.Refusal, listed.Width, listed.Height), $"{width} x {height}");
+                Assert.AreEqual(OpenedAs.OlderCopy, new Saves(disk).OpenWorld(Id).As, $"{width} x {height}");
+            }
         }
 
         [Test]
@@ -698,7 +724,8 @@ namespace Lantern.Tests.Rules
                 + "stages 8; "
                 + "parts 6 8 32; "
                 + "places 48; "
-                + "name 32",
+                + "name 32; "
+                + "World 40000000",
         };
 
         [Test]
@@ -713,7 +740,8 @@ namespace Lantern.Tests.Rules
                 "stages " + Internal(typeof(Thing), "LastStage"),
                 $"parts {Internal(typeof(Thing), "MostParts")} {Internal(typeof(Thing), "MostJoins")} {Internal(typeof(Thing), "MostPartsInAll")}",
                 "places " + Bag.Places,
-                "name " + Saved.LongestName);
+                "name " + Saved.LongestName,
+                "World " + Internal(typeof(World), "MostBlocks"));
 
             Assert.AreEqual(Known.Length - 1, Saves.KnownKinds);
             Assert.AreEqual(Known[Saves.KnownKinds], now);

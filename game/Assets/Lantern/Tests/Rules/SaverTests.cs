@@ -375,6 +375,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NorDoesAnotherSaverWhileTheFilesAreWritten()
+        {
+            using var written = new ManualResetEventSlim();
+            disk.Before = _ => Assert.IsTrue(written.Wait(10_000));
+            Saving saving = saver.Ask();
+            saver.Continue(Evening, 100);
+            Assert.AreEqual(0, saver.ChunksLeft, "The World itself is free again.");
+            var reed = new SavedCharacter(Guid.NewGuid(), "Reed", new Bag());
+
+            foreach (Saver other in new[] { new Saver(saves, character), new Saver(saves, reed, world) })
+            {
+                other.Ask();
+                Assert.Throws<InvalidOperationException>(() => other.Continue(Evening));
+            }
+
+            written.Set();
+            Until(saving);
+            Assert.IsNull(saving.Wrong);
+        }
+
+        [Test]
         public void WhatMakesNoSenseIsRefusedAtOnce()
         {
             Assert.Throws<ArgumentNullException>(() => new Saver(null, character));

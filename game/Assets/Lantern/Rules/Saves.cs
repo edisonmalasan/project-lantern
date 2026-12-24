@@ -339,7 +339,7 @@ namespace Lantern.Rules
         {
             var ids = new HashSet<Guid>();
             foreach (string file in disk.Names)
-                if (file.Length >= 32 && Guid.TryParseExact(file.Substring(0, 32), "N", out Guid id))
+                if (file.Length >= 32 && Guid.TryParseExact(file.Substring(0, 32), "N", out Guid id) && id != Guid.Empty)
                     foreach (string ending in Copies)
                         if (file == NameOf(id, kind) + ending)
                             ids.Add(id);
