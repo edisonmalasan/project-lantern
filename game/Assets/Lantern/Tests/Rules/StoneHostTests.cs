@@ -257,11 +257,12 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AStoneThatHasEndedHitsNothingMore()
         {
-            // Untouched for 3 seconds, it is gone by now + 3.
-            now += 2.9;
-            Assert.AreEqual(HitRefusal.None, HitStone(Anna, 0).Refusal);
+            // It breaks at its ninth skip, about 1.8 s after the throw.
+            Stone.FlyTo(world, now + 10);
             double ends = Stone.EndsAt;
-            Assert.Less(ends, now + 1);
+            Assert.Less(ends, now + 2);
+            now = ends;
+            Assert.AreEqual(HitRefusal.None, HitStone(Anna, 0).Refusal, "As it breaks.");
 
             now = ends + 0.5;
             Assert.AreEqual(HitRefusal.TooLate, HitStone(Anna, 0, Dummy + 1, at: now).Refusal);
