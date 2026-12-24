@@ -427,6 +427,18 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(50, light[new Spot(42, 30)], "the lamp's light goes through it as through air");
         }
 
+        [Test]
+        public void AGlowingBlockThatIsSwitchedOffUnderTheSkyStillGlows()
+        {
+            var world = new World(80, 60);
+            world[Middle] = new Block(BlockKind.Timber).Switched(true);
+            var light = new Light(world, skyFrom: 60, glowOf: kind => kind == BlockKind.Timber ? 3 : 0);
+
+            light.Update(new Spot(0, 0), 80, 60, new LightSource[0], 0);
+
+            Assert.AreEqual(10, light[new Spot(43, 30)]);
+        }
+
         /// <summary>Ground up to row 29 with a back wall behind it, and the open sky above.</summary>
         private static World Surface()
         {
