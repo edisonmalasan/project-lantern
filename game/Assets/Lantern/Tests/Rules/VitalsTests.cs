@@ -94,6 +94,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AHealThatBeganWithTheLastHealthGoneEndsWithTheFall([Values] bool asGhost)
+        {
+            var one = new Vitals(100);
+            one.AddLight(Vitals.MostLight);
+            Assert.IsTrue(one.Hurt(100, 10));
+            one.StartHeal(10);
+            Assert.IsTrue(one.Falls(asGhost, 10));
+            Assert.IsFalse(one.IsHealing);
+            Assert.IsNull(one.HealsAt);
+            one.Tend(20);
+            Assert.AreEqual((0, Vitals.MostLight), (one.Health, one.Light));
+        }
+
+        [Test]
         public void AGhostMayGoToItsLampAfterAll()
         {
             Vitals one = Fallen(true);
