@@ -54,14 +54,13 @@ namespace Lantern.Rules
             }
         }
 
-        /// <summary>What of these lies between two heights.</summary>
+        /// <summary>What of these lies between two heights. Each must reach into them.</summary>
         internal static IEnumerable<DangerStrip> Between(IEnumerable<DangerStrip> strips, float bottom, float top)
         {
             foreach (DangerStrip strip in strips)
-                if (Math.Max(strip.TopLeft, strip.TopRight) > bottom && Math.Min(strip.BottomLeft, strip.BottomRight) < top)
-                    yield return new DangerStrip(strip.Left, strip.Right,
-                        Math.Min(top, Math.Max(bottom, strip.BottomLeft)), Math.Min(top, Math.Max(bottom, strip.BottomRight)),
-                        Math.Max(bottom, Math.Min(top, strip.TopLeft)), Math.Max(bottom, Math.Min(top, strip.TopRight)));
+                yield return new DangerStrip(strip.Left, strip.Right,
+                    Math.Min(top, Math.Max(bottom, strip.BottomLeft)), Math.Min(top, Math.Max(bottom, strip.BottomRight)),
+                    Math.Max(bottom, Math.Min(top, strip.TopLeft)), Math.Max(bottom, Math.Min(top, strip.TopRight)));
         }
 
         private float At(float x, float left, float right) =>

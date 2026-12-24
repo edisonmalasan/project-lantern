@@ -41,12 +41,9 @@ namespace Lantern.Rules
         /// <summary>So long he waits for somebody who left, and so long everybody waits after a loss.</summary>
         public const float HealsAfter = 3, AgainAfterLoss = 3;
 
-        /// <summary>How long the effect Open lasts on him, whatever gives it, and how long from then until he can be opened again.</summary>
-        public const float OpenFor = 1.5f, OpenAgainAfter = 5;
-
         private readonly HushHall hall;
         private readonly HashSet<int> fighters = new HashSet<int>();
-        private double leftAt, lostAt, openedAt;
+        private double leftAt, lostAt;
         private bool isLeft;
 
         public HushFight(HushHall hall) => this.hall = hall;
@@ -73,7 +70,6 @@ namespace Lantern.Rules
                 return false;
             Players = Fighting;
             isLeft = false;
-            openedAt = double.NegativeInfinity;
             Phase = HushPhase.Fighting;
             return true;
         }
@@ -133,17 +129,6 @@ namespace Lantern.Rules
             Phase = HushPhase.Waiting;
             return true;
         }
-
-        /// <summary>Something opens him, as a third knock does. True if it can.</summary>
-        public bool TryOpen(double now)
-        {
-            if (Phase != HushPhase.Fighting || now - openedAt < OpenAgainAfter)
-                return false;
-            openedAt = now;
-            return true;
-        }
-
-        public bool IsOpen(double now) => Phase == HushPhase.Fighting && now - openedAt < OpenFor;
 
         private int Fighting => Math.Min(fighters.Count, Hush.MostPlayers);
 

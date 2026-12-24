@@ -216,46 +216,12 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(HushPhase.Lost, fight.Phase);
         }
 
-        // ---- He is opened
-
-        [Test]
-        public void HeIsOpenForASecondAndAHalfAndNotAgainForFive()
-        {
-            Assert.IsFalse(fight.TryOpen(0));
-            Begin(At(1, Inside));
-            Assert.IsFalse(fight.IsOpen(10));
-
-            Assert.IsTrue(fight.TryOpen(10));
-
-            Assert.IsTrue(fight.IsOpen(11.4));
-            Assert.IsFalse(fight.IsOpen(11.5));
-            Assert.IsFalse(fight.TryOpen(14.9));
-            Assert.IsFalse(fight.IsOpen(14.9), "a refused one opens nothing");
-            Assert.IsTrue(fight.TryOpen(15), "and does not begin the time anew");
-        }
-
-        [Test]
-        public void InANewFightHeCanBeOpenedAtOnce()
-        {
-            Begin(At(1, Inside));
-            fight.TryOpen(10);
-            fight.Look(10.1, new[] { At(1, Inside, isDown: true) });
-            Assert.IsFalse(fight.IsOpen(10.2));
-            fight.Look(13.2, new[] { At(1, Outside) });
-            Begin(At(1, Inside));
-
-            Assert.IsTrue(fight.TryOpen(14));
-        }
-
         [Test]
         public void TheTimesAreThoseOfTheSheets()
         {
             string sheet = Sheets.Read("docs/sandbox/bosses-and-their-weapons.md");
             StringAssert.Contains($"When no standing player has been in it for {HushFight.HealsAfter} s, he heals", sheet);
             StringAssert.Contains($"After {HushFight.AgainAfterLoss} s those who fell wake at the lamp by the door", sheet);
-            StringAssert.Contains($"**{HushFight.OpenAgainAfter} s until he can be opened again**", sheet);
-            StringAssert.Contains($"A boss {HushFight.OpenFor.ToString(System.Globalization.CultureInfo.InvariantCulture)} s. It cannot be opened again until 5 s",
-                Sheets.Read("docs/sandbox/first-weapons.md"));
         }
 
         private void Begin(params BossPlayer[] players) => Assert.IsTrue(fight.Strike(players));
