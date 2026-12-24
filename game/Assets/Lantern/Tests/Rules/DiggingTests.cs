@@ -34,7 +34,17 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(loose, Speed(new Block(BlockKind.Silt), power), 0.001);
             Assert.AreEqual(firm, Speed(new Block(BlockKind.Stone), power), 0.001);
-            Assert.AreEqual(power < 3 ? 0 : firm * 2 / 3, Speed(new Block(BlockKind.HardStone), power), 0.001, "hard");
+        }
+
+        // Hard stone has hardness 3. Only the pick that just opens it is slowed (docs/decisions.md, 41).
+        [TestCase(2, 0.0)]
+        [TestCase(3, 1.333)]
+        [TestCase(4, 2.5)]
+        [TestCase(7, 4.0)]
+        [TestCase(10, 6.0)]
+        public void HardGroundSlowsAPickOnlyUntilThereIsAStrongerOne(int power, double expected)
+        {
+            Assert.AreEqual(expected, Speed(new Block(BlockKind.HardStone), power), 0.001);
         }
 
         [Test]
@@ -47,10 +57,21 @@ namespace Lantern.Tests.Rules
         [TestCase(BlockKind.Silt, 7, 0, 6.0)]
         [TestCase(BlockKind.Silt, 7, 25, 7.5)]
         [TestCase(BlockKind.Silt, 7, 75, 8.5, TestName = "DiggingNeverOvertakesRunning")]
-        [TestCase(BlockKind.HardStone, 7, 75, 4.667)]
+        [TestCase(BlockKind.HardStone, 3, 75, 2.333)]
+        [TestCase(BlockKind.HardStone, 4, 75, 4.375)]
         public void WhatMakesDiggingFasterAddsUp(BlockKind kind, int power, int faster, double expected)
         {
             Assert.AreEqual(expected, Speed(new Block(kind), power, faster), 0.001);
+        }
+
+        // The sum is a whole number that anybody may add up wrongly.
+        [TestCase(-50, 2.0)]
+        [TestCase(-100, 2.0)]
+        [TestCase(int.MinValue, 2.0)]
+        [TestCase(int.MaxValue, 8.5)]
+        public void ASumBelowNothingCountsAsNothingAndAHugeOneOnlyReachesTheLimit(int faster, double expected)
+        {
+            Assert.AreEqual(expected, Speed(new Block(BlockKind.Stone), 3, faster), 0.001);
         }
 
         [TestCase(BlockKind.None, null)]
@@ -65,12 +86,18 @@ namespace Lantern.Tests.Rules
         public void EveryKindHasItsHardness(BlockKind kind, int? hardness) => Assert.AreEqual(hardness, Digging.HardnessOf(kind));
 
         [Test]
-        public void WhatAPlayerPlacedOpensToAnyPick([Range(1, 10)] int power)
+        public void WhatAPlayerPlacedIsDugLikeFirmGroundByAnyPick([Range(1, 10)] int power)
         {
-            double firm = FirmSpeeds[power - 1];
+            Assert.AreEqual(FirmSpeeds[power - 1], Speed(default(Block).Placed(BlockKind.Stone), power), 0.001);
+        }
 
-            Assert.AreEqual(firm * 2 / 3, Speed(default(Block).Placed(BlockKind.HardStone), power), 0.001);
-            Assert.AreEqual(firm, Speed(default(Block).Placed(BlockKind.Stone), power), 0.001);
+        [TestCase(1, 1.0)]
+        [TestCase(2, 1.167)]
+        [TestCase(3, 1.333)]
+        [TestCase(4, 2.5)]
+        public void PlacedHardStoneOpensToAnyPickAndSlowsTheWeakOnes(int power, double expected)
+        {
+            Assert.AreEqual(expected, Speed(default(Block).Placed(BlockKind.HardStone), power), 0.001);
         }
 
         [Test]

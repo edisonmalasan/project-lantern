@@ -198,6 +198,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NotSayingWhoIsNearIsAnErrorForADigAndAPlacingAndCountsForNothing()
+        {
+            Assert.Throws<ArgumentNullException>(() => host.Decide(Wick, Dig(1), Player, null));
+            Assert.Throws<ArgumentNullException>(() => host.Decide(Wick, Place(1), Player, null));
+
+            Assert.AreEqual(Refusal.None, host.Decide(Wick, Dig(1), Player, Nobody).Refusal);
+        }
+
+        [Test]
         public void SomebodyElseInTheSpotStopsAPlacing()
         {
             var there = new Body(12.5f, 10.4f, 0.8f, 0.8f);

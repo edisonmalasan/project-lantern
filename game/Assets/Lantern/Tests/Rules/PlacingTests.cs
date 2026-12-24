@@ -87,6 +87,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NotSayingWhoIsNearIsAnErrorBecauseSomebodyCouldBeTrapped()
+        {
+            Assert.Throws<ArgumentNullException>(() =>
+                Placing.MayPlace(Floor(), OnTheFloor, BlockKind.Stone, BlockShape.Full, Player, null));
+            // Also when the answer would have been no before anybody is looked at.
+            Assert.Throws<ArgumentNullException>(() =>
+                Placing.MayPlace(Floor(), new Spot(16, 10), BlockKind.Stone, BlockShape.Full, Player, null));
+        }
+
+        [Test]
         public void ABlockIsNeverPutIntoThePlayerOrAnybodyElse()
         {
             Assert.AreEqual(Refusal.SomebodyThere, Place(Floor(), new Spot(10, 10)));

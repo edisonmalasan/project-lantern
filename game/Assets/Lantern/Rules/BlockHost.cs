@@ -29,10 +29,13 @@ namespace Lantern.Rules
 
         /// <summary>
         /// player is a number of the caller's choice. seen is where the Host sees that player, and others is everybody
-        /// else near by, Mobs too.
+        /// else near by, Mobs too, and never null.
         /// </summary>
         public BlockAnswer Decide(int player, BlockRequest request, Body seen, IEnumerable<Body> others)
         {
+            if (others == null)
+                throw new ArgumentNullException(nameof(others));
+
             Refusal refusal = Judge(player, request, seen, others);
             Block before = world[request.Spot];
             if (refusal != Refusal.None)

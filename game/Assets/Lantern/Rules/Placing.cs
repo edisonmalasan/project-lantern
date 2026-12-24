@@ -7,12 +7,14 @@ namespace Lantern.Rules
     public static class Placing
     {
         /// <summary>
-        /// Whether this player may place that there. others are all other players and Mobs near by; the player is
-        /// looked at anyway. Whether they have such a Block is a question for the bag.
+        /// Whether this player may place that there. others are all other players and Mobs near by, never null;
+        /// the player is looked at anyway. Whether they have such a Block is a question for the bag.
         /// </summary>
         public static Refusal MayPlace(World world, Spot spot, BlockKind kind, BlockShape shape, Body player,
             IEnumerable<Body> others, Predicate<Spot> isProtected = null)
         {
+            if (others == null)
+                throw new ArgumentNullException(nameof(others));
             if (kind <= BlockKind.Frame || kind > Block.NewestKind || shape > Block.NewestShape)
                 return Refusal.CannotBePlaced;
             if (!player.Reaches(spot))

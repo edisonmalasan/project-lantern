@@ -22,7 +22,7 @@ namespace Lantern.Rules
         private static readonly float[] FirmSpeeds = { 1.5f, 1.75f, 2f, 2.5f, 3f, 3.5f, 4f, 4.5f, 5f, 6f };
         // Running is 9, and digging must never overtake it.
         private const float FastestDigging = 8.5f;
-        // From this hardness on, a Block takes half as long again.
+        // From this hardness on, a Block is slower to dig until the pick is stronger than the Block.
         private const int Hard = 3;
 
         public static Ground GroundOf(BlockKind kind) => kind switch
@@ -57,15 +57,15 @@ namespace Lantern.Rules
         /// <summary>
         /// How long a pick of this power works on one Block, or null if it never gets through. One swing cuts a whole
         /// column, so a tunnel grows by one Block in this time. faster is the sum of everything that makes digging
-        /// faster, in percent.
+        /// faster, in percent; less than nothing counts as nothing.
         /// </summary>
         public static float? SecondsFor(Block block, int pick, int faster = 0)
         {
             if (!Opens(block, pick))
                 return null;
             float[] speeds = GroundOf(block.Kind) == Ground.Loose ? LooseSpeeds : FirmSpeeds;
-            float speed = speeds[Math.Min(pick, speeds.Length) - 1] * (100 + faster) / 100f;
-            if (HardnessOf(block.Kind) >= Hard)
+            float speed = speeds[Math.Min(pick, speeds.Length) - 1] * (100f + Math.Max(faster, 0)) / 100f;
+            if (HardnessOf(block.Kind) is int hardness && hardness >= Hard && pick <= hardness)
                 speed *= 2f / 3f;
             return 1f / Math.Min(speed, FastestDigging);
         }
