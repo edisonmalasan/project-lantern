@@ -573,3 +573,33 @@ name = "a fist does not say where it came from"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = 'Damage, from.X)'
 new = 'Damage, null)'
+
+[[break]]
+name = "a weapon hits what is hidden"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver'
+new = 'mob.Act == MobAct.Thing || SiltDiver'
+
+[[break]]
+name = "a weapon hits a coat on its pole"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver'
+new = 'mob.Act == MobAct.Hidden || SiltDiver'
+
+[[break]]
+name = "a weapon hits a digger in its ground"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ' || SiltDiver.IsBuried(world, mob)'
+new = ''
+
+[[break]]
+name = "whoever cannot dig is safe in loose ground"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'return digger.Moves == MobMoves.Digs'
+new = 'return true'
+
+[[break]]
+name = "a digger is looked for one Spot too far left"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '(int)Math.Round(mob.X - digger.Columns / 2f)'
+new = '(int)Math.Round(mob.X - digger.Columns)'

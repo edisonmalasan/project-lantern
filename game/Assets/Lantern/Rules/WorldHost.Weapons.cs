@@ -260,7 +260,10 @@ namespace Lantern.Rules
             }
         }
 
-        private static Body BodyOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
+        // Null where nothing of it can be hit: hidden, a thing of the landscape, or in the ground it digs in.
+        private Body? BodyOf(MobState mob) => mob.Act == MobAct.Hidden || mob.Act == MobAct.Thing || SiltDiver.IsBuried(world, mob)
+            ? (Body?)null
+            : new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
 
         // Gives the damage that it did. from: the column it came from, for a Mob with a weak back.
         private int Hurt(HitTarget target, int player, int damage, float? from)
@@ -394,7 +397,8 @@ namespace Lantern.Rules
             if (Weapons.Boxes.All.Count == 0)
                 return;
             // A box waits for no boss that sleeps.
-            List<(HitTarget Target, Body Body)> near = MobsThere.Ids.Select(mob => (HitTarget.Mob(mob), BodyOf(MobsThere[mob])))
+            List<(HitTarget Target, Body Body)> near = MobsThere.Ids.Select(mob => (Target: HitTarget.Mob(mob), Body: BodyOf(MobsThere[mob])))
+                .Where(one => one.Body.HasValue).Select(one => (one.Target, one.Body.Value))
                 .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
                     .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value))).ToList();
             foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())

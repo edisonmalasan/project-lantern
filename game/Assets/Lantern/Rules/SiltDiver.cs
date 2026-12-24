@@ -44,6 +44,14 @@ namespace Lantern.Rules
             return true;
         }
 
+        /// <summary>Whether this Mob digs, and its whole body is in ground that it digs in: no weapon reaches it there.</summary>
+        public static bool IsBuried(World world, MobState mob)
+        {
+            Mob digger = Mob.Of(mob.Kind);
+            return digger.Moves == MobMoves.Digs
+                && IsIn(world, digger, new Spot((int)Math.Round(mob.X - digger.Columns / 2f), (int)Math.Floor(mob.Y)));
+        }
+
         /// <summary>
         /// Where the chimney of a digger sticks out: the free Spot over the half of it with less ground on top, or null
         /// where none shows. Every PC finds it from its own Blocks and the Mob's place.
