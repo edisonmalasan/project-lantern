@@ -65,7 +65,7 @@ namespace Lantern.Tests.Rules
             StringAssert.Contains($"The window is **{2 * LandTable.Across + 1} wide and {2 * LandTable.Up + 1} high**", sheet);
             StringAssert.Contains($"never higher than {LandTable.HighestMiddle} rows above the lowest dry ground", sheet);
             StringAssert.Contains($"{LandTable.SkyFrom} rows or more above the lowest dry ground: open sky", sheet);
-            StringAssert.Contains($"{LandTable.EvilNeeded} Blocks with its mark", sheet);
+            StringAssert.Contains($"| {LandTable.EvilNeeded} Blocks with [its mark]", sheet);
             StringAssert.Contains("| Long Meadow, below ground | meadow soil | 200 |", sheet);
         }
 

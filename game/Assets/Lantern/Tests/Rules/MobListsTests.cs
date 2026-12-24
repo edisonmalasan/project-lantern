@@ -102,6 +102,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(day.Append(MobKind.MothLamp).Append(MobKind.ButtonThief), Come(city, MobTime.Night));
             Assert.AreEqual(Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1), Come(city, MobTime.Below));
             Assert.AreEqual(day.Append(MobKind.MothLamp), Come(city, MobTime.Day, Weather.SootFog));
+            Assert.AreEqual(day, Come(city, MobTime.Day, (Weather)99), "another weather");
         }
 
         [Test]

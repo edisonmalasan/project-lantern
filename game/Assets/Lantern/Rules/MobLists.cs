@@ -113,8 +113,6 @@ namespace Lantern.Rules
         {
             if (near == null)
                 throw new ArgumentNullException(nameof(near));
-            if (luck > int.MinValue)
-                return MobKind.None;
             MobList list = Choose(here, time, weather, rolls);
             MobKind[] rare = list.Rare.Where(one => one.Times.Contains(time)).Select(one => one.Kind).ToArray();
             if (rare.Length > 0 && !near.Any(IsRare) && rolls.Happens(1, RareOdds, luck))

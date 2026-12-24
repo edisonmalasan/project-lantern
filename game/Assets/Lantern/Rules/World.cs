@@ -78,8 +78,6 @@ namespace Lantern.Rules
         /// <summary>For the World maker. Throws if it is not wholly in the World, or its land is not known.</summary>
         public void Fix(LandKind land, Area area)
         {
-            if (Width > 0)
-                return;
             if (!LandTable.Real.Has(land))
                 throw new ArgumentOutOfRangeException(nameof(land), land, "There is no such land.");
             if (area.Width < 1 || area.Height < 1 || area.X < 0 || area.Y < 0
@@ -112,8 +110,6 @@ namespace Lantern.Rules
         /// <summary>LowestGround and the fixed places, the same for a file and for a Guest.</summary>
         internal void WriteLands(BinaryWriter writer)
         {
-            if (Width > 0)
-                return;
             writer.Write((ushort)LowestGround);
             writer.Write((byte)fixedPlaces.Count);
             foreach (FixedPlace place in fixedPlaces)
@@ -129,8 +125,6 @@ namespace Lantern.Rules
         /// <summary>Into a new World. What Fix refuses is refused here too, with an ArgumentException.</summary>
         internal void ReadLands(BinaryReader reader)
         {
-            if (Width > 0)
-                return;
             LowestGround = reader.ReadUInt16();
             for (int left = reader.ReadByte(); left > 0; left--)
                 Fix((LandKind)reader.ReadByte(), new Area(reader.ReadUInt16(), reader.ReadUInt16(), reader.ReadUInt16(), reader.ReadUInt16()));
@@ -162,10 +156,7 @@ namespace Lantern.Rules
             using var reader = new BinaryReader(new MemoryStream(facts));
             try
             {
-                int width = reader.ReadUInt16(), height = reader.ReadUInt16(), sky = reader.ReadUInt16();
-                if (!CanBe(width, height))
-                    throw new InvalidDataException($"There is no World of {width} x {height}.");
-                var world = new World(width, height) { SkyFrom = sky };
+                var world = new World(reader.ReadUInt16(), reader.ReadUInt16()) { SkyFrom = reader.ReadUInt16() };
                 world.ReadLands(reader);
                 if (reader.BaseStream.Position != facts.Length)
                     throw new InvalidDataException("There is more behind the facts about a World.");

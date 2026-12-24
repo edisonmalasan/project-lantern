@@ -67,7 +67,7 @@ namespace Lantern.Rules
 
         /// <summary>What the land at this Spot is, with no memory. objects are those of this World.</summary>
         public LandHere At(World world, WorldObjects objects, Spot spot) =>
-            default;
+            WithoutCounting(world, spot) ?? Decide(Count(world, objects, spot), IsSurface(world, spot), null);
 
         /// <summary>At or above the lowest dry ground.</summary>
         public static bool IsSurface(World world, Spot spot) => spot.Y >= world.LowestGround;

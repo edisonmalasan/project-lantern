@@ -32,8 +32,6 @@ namespace Lantern.Rules
         /// <summary>The player is at this Spot. While ground around has not arrived, what was shown stays.</summary>
         public LandHere? Look(Spot player)
         {
-            if (player.X > int.MinValue)
-                return null;
             if (LandTable.WithoutCounting(world, player) is LandHere sure)
                 Now = sure;
             else if (arrived == null || arrived.Has(LandTable.Window(world, player)))
