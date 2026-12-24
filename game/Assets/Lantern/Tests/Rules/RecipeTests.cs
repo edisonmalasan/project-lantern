@@ -117,10 +117,10 @@ namespace Lantern.Tests.Rules
         public void TheBagSortsTheNewThingsOntoTheirPages()
         {
             CollectionAssert.AreEquivalent(
-                new[] { "Stray Hand", "Springbow", "Pocket Candle", "Walking Kettle", "Nine Skips" },
+                new[] { "Stray Hand", "Springbow", "Pocket Candle", "Walking Kettle", "Nine Skips", "Street Lamp", "Low Note", "Grumpy Box" },
                 Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
             CollectionAssert.AreEquivalent(
-                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper" },
+                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Felt Soles", "Second Knot", "Spare Fuse" },
                 Items().Where(item => item.Group == ItemGroup.Other).Select(item => item.Name));
             foreach (string material in ((Dictionary<string, object>)Sheet()["materials"]).Keys)
                 foreach (Item item in Items().Where(item => item.Name == material && item.Block == BlockKind.None))

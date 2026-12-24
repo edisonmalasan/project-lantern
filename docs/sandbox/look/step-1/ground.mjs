@@ -161,7 +161,7 @@ function boards(x, y) {
 }
 
 // ---------------------------------------------------------------- To the files
-const ways = { stone: GROUNDS.stone, silt: GROUNDS.silt, hard, frame, wall, 'wall-built': boards }, painted = { rubble: [rubble, 16], brass: [brass, 8], 'cold-iron': [coldIron, 8] };
+const ways = { stone: GROUNDS.stone, silt: GROUNDS.silt, timber: GROUNDS.timber, hard, frame, wall, 'wall-built': boards }, painted = { rubble: [rubble, 16], brass: [brass, 8], 'cold-iron': [coldIron, 8] };
 export function draw(name) {
   let paper;
   if (ways[name]) paper = new Canvas(SIDE, SIDE, GROUND).cover(ways[name]);
