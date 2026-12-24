@@ -82,15 +82,15 @@ new = 'waited = 0;'
 [[break]]
 name = "WorldObjects: a plant grows in a Block"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = '''world[spot].Kind == BlockKind.None && !bySpot.ContainsKey(spot) && !Lamps.Takes(spot)
+old = '''world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld'''
-new = '''!bySpot.ContainsKey(spot) && !Lamps.Takes(spot)
+new = '''IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld'''
 
 [[break]]
 name = "WorldObjects: a plant grows in an object"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = '''world[spot].Kind == BlockKind.None && !bySpot.ContainsKey(spot) && !Lamps.Takes(spot)
+old = '''world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld'''
 new = '''world[spot].Kind == BlockKind.None && !Lamps.Takes(spot)
             && IsHeld'''
@@ -98,9 +98,9 @@ new = '''world[spot].Kind == BlockKind.None && !Lamps.Takes(spot)
 [[break]]
 name = "WorldObjects: a plant grows in a planted lamp"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = '''world[spot].Kind == BlockKind.None && !bySpot.ContainsKey(spot) && !Lamps.Takes(spot)
+old = '''world[spot].Kind == BlockKind.None && IsFree(spot) && !Lamps.Takes(spot)
             && IsHeld'''
-new = '''world[spot].Kind == BlockKind.None && !bySpot.ContainsKey(spot)
+new = '''world[spot].Kind == BlockKind.None && IsFree(spot)
             && IsHeld'''
 
 [[break]]

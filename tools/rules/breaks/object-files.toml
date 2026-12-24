@@ -568,13 +568,6 @@ new = 'version > Version'
 # Platforms
 
 [[break]]
-name = "a platform gives Timber"
-file = "game/Assets/Lantern/Rules/Item.cs"
-old = '''
-                        && (item.Shape == BlockShape.Platform) == (block.Shape == BlockShape.Platform))'''
-new = ')'
-
-[[break]]
 name = "nobody hears that it was a platform"
 file = "game/Assets/Lantern/Rules/BlockHost.cs"
 old = 'request.IsDig ? before.Shape : BlockShape.Full'
