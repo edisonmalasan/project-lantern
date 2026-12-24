@@ -1,0 +1,639 @@
+# What everybody hears of Old Hush (#63). Written by the Lead Programmer (AI).
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "his health is told twice as often"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'BossHealthEvery = 0.1;'
+new = 'BossHealthEvery = 0.05;'
+
+[[break]]
+name = "his health is told half as often"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'BossHealthEvery = 0.1;'
+new = 'BossHealthEvery = 0.2;'
+
+[[break]]
+name = "a boss that rests does not end its attack"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                EndAttack(there);
+'''
+new = ''
+
+[[break]]
+name = "a boss that rests keeps who is snared"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                EndSnare(now.Boss, SnareEnd.Over);
+'''
+new = ''
+
+[[break]]
+name = "a new boss is not said"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'if (isNew || !now'
+new = 'if (!now'
+
+[[break]]
+name = "every change waits its turn"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'if (isNew || !now.IsOnlyHurtSince(there.Told))'
+new = 'if (isNew)'
+
+[[break]]
+name = "every change is said at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'if (isNew || !now.IsOnlyHurtSince(there.Told))'
+new = ''
+
+[[break]]
+name = "every attack has the same number"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            lastAttack++;
+'''
+new = ''
+
+[[break]]
+name = "a refused attack takes a number"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'new BossAttack(lastAttack + 1, move'
+new = 'new BossAttack(++lastAttack, move'
+
+[[break]]
+name = "the waves of the next attack are gone too"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            there.GoneParts.Clear();
+'''
+new = ''
+
+[[break]]
+name = "the attack is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            there.Attack = attack;
+'''
+new = ''
+
+[[break]]
+name = "a part has no upper end"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'part < 0 || part > byte.MaxValue'
+new = 'part < 0'
+
+[[break]]
+name = "a part may be less than none"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'part < 0 || part > byte.MaxValue'
+new = 'part > byte.MaxValue'
+
+[[break]]
+name = "a wave of an old attack is shoved"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'there.Attack?.Number != attack || '
+new = ''
+
+[[break]]
+name = "a wave is shoved twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = ' || !there.GoneParts.Add(part)'
+new = ''
+
+[[break]]
+name = "two are snared at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'there.Snare != null || !IsIn(player)'
+new = '!IsIn(player)'
+
+[[break]]
+name = "somebody who is not here is snared"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'there.Snare != null || !IsIn(player)'
+new = 'there.Snare != null'
+
+[[break]]
+name = "nobody hears who is snared"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            TellEverybody(AboutSnare(boss, there.Snare.Value));
+'''
+new = ''
+
+[[break]]
+name = "the Snare is not over for the Host"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            there.Snare = null;
+'''
+new = ''
+
+[[break]]
+name = "nobody hears who freed them"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'writer.Write(by.HasValue);'
+new = 'writer.Write(false);'
+
+[[break]]
+name = "the wrong one freed them"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'writer.Write(by ?? 0);'
+new = 'writer.Write(was.Player);'
+
+[[break]]
+name = "the Host's own code does not hear of the end"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            SnareOver?.Invoke(boss, was.Player, how, by);
+'''
+new = ''
+
+[[break]]
+name = "a boss that rests attacks"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = ' && there.Now.Phase == BossPhase.Fighting'
+new = ''
+
+[[break]]
+name = "an attack is broken off twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            there.Attack = null;
+'''
+new = ''
+
+[[break]]
+name = "everybody is free when one is"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '.Where(one => one.Value.Snare?.Player == player)'
+new = ''
+
+[[break]]
+name = "a weapon without room is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                    asked.Guest.Who.Owed.Add(rest);
+'''
+new = '''
+                    asked.Bag.Sort();
+'''
+
+[[break]]
+name = "they do not hear of the weapon they chose"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                TellCharacter(asked.Guest);
+'''
+new = ''
+
+[[break]]
+name = "a card that does not lie open is a yes"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'weapon == ItemKind.None ? Refusal.NothingThere : Refusal.None'
+new = 'Refusal.None'
+
+[[break]]
+name = "the told state is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            there.Told = there.Now;
+'''
+new = ''
+
+[[break]]
+name = "there is no pause between two tellings"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            there.ToldNext = clock + BossHealthEvery;
+'''
+new = ''
+
+[[break]]
+name = "his health is told again though it is the same"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = ' && !there.Now.Equals(there.Told)'
+new = ''
+
+[[break]]
+name = "whoever comes in does not see him"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                guest.Send(AboutBoss(one.Value.Now));
+'''
+new = ''
+
+[[break]]
+name = "whoever comes in does not see who is snared"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+                    guest.Send(AboutSnare(one.Key, snare));
+'''
+new = '''
+                    AboutSnare(one.Key, snare);
+'''
+
+[[break]]
+name = "the Host's own player does not see him"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            TellAllBosses(guest);
+            CameIn?.Invoke(player);
+            return end;'''
+new = '''
+            CameIn?.Invoke(player);
+            return end;'''
+
+[[break]]
+name = "a Guest who comes in does not see him"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            TellAllBosses(guest);
+            CameIn?.Invoke(player);
+        }'''
+new = '''
+            CameIn?.Invoke(player);
+        }'''
+
+[[break]]
+name = "whoever leaves stays snared"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            EndSnaresOn(player, SnareEnd.Over);
+'''
+new = ''
+
+[[break]]
+name = "the health is never told by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            TellBossesHealth();
+'''
+new = ''
+
+[[break]]
+name = "a tap frees nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+                    EndSnaresOn(end.Id, SnareEnd.Freed, asked.Player);
+'''
+new = '''
+                    { }
+'''
+
+[[break]]
+name = "a tap frees whoever pulls"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'EndSnaresOn(end.Id, SnareEnd.Freed, asked.Player)'
+new = 'EndSnaresOn(asked.Player, SnareEnd.Freed, asked.Player)'
+
+[[break]]
+name = "a tap says that the snared one did it"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'SnareEnd.Freed, asked.Player)'
+new = 'SnareEnd.Freed, end.Id)'
+
+[[break]]
+name = "every card is asked for"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = ' || !character.Gifts.Cards.Contains(card)'
+new = ''
+
+[[break]]
+name = "they choose before they are in"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '!IsIn || !character.Gifts'
+new = '!character.Gifts'
+
+[[break]]
+name = "an attack is heard without the ground"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = ' || !HasGroundOf(there.Place)'
+new = ''
+
+[[break]]
+name = "an attack is not remembered"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''
+                    attacks[boss] = attack;
+'''
+new = ''
+
+[[break]]
+name = "another attack is broken off"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''
+attacks.TryGetValue(boss, out BossAttack attack) && attack.Number == number)
+                    {'''
+new = '''
+attacks.TryGetValue(boss, out BossAttack attack))
+                    {'''
+
+[[break]]
+name = "an attack that is over stays"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''
+                        attacks.Remove(boss);
+'''
+new = ''
+
+[[break]]
+name = "a wave of another attack goes"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''
+attack.Number == number)
+                        BossPartGone'''
+new = '''
+attack.Number != 0)
+                        BossPartGone'''
+
+[[break]]
+name = "nobody is remembered as snared"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''
+                    snares[boss] = snare;
+'''
+new = ''
+
+[[break]]
+name = "the end of no Snare is heard"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'if (snares.Remove(boss))'
+new = 'snares.Remove(boss);'
+
+[[break]]
+name = "an end without a why is heard"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''
+            if (how == 0)
+                throw new InvalidDataException("It is over, and not why.");
+'''
+new = ''
+
+[[break]]
+name = "a fourth end is known"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '(int)SnareEnd.Over)'
+new = '(int)SnareEnd.Over + 1)'
+
+[[break]]
+name = "whoever freed them is never known"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'isFreed ? by : (int?)null'
+new = '(int?)null'
+
+[[break]]
+name = "somebody always freed them"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'isFreed ? by : (int?)null'
+new = 'by'
+
+[[break]]
+name = "only the lowest left Chunk counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'last = Chunk.Of(new Spot(place.Right, place.Top))'
+new = 'last = first'
+
+[[break]]
+name = "only the lower Chunks count"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'new Spot(place.Right, place.Top)'
+new = 'new Spot(place.Right, place.Y)'
+
+[[break]]
+name = "only the left Chunks count"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'new Spot(place.Right, place.Top)'
+new = 'new Spot(place.X, place.Top)'
+
+[[break]]
+name = "the Host's own player hears of no attack"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''
+            if (Ground == null)
+                return true;'''
+new = '''
+            if (Ground == null)
+                return false;'''
+
+[[break]]
+name = "a time may be no number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'return double.IsFinite(read) ? read :'
+new = 'return !double.IsInfinity(read) ? read :'
+
+[[break]]
+name = "a boss of the wrong number"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'boss < 0 || boss > ushort.MaxValue'
+new = 'boss < 0'
+
+[[break]]
+name = "a boss below nothing"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'boss < 0 || boss > ushort.MaxValue'
+new = 'boss > ushort.MaxValue'
+
+[[break]]
+name = "a boss for nobody"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'players < 1 || '
+new = 'players < 0 || '
+
+[[break]]
+name = "a boss for too many"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = ' || players > byte.MaxValue'
+new = ''
+
+[[break]]
+name = "a place left of the World"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'place.X < 0 || '
+new = ''
+
+[[break]]
+name = "a place below the World"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'place.Y < 0 || '
+new = ''
+
+[[break]]
+name = "a place without width"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'place.Width < 1'
+new = 'place.Width < 0'
+
+[[break]]
+name = "a place without height"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'place.Height < 1'
+new = 'place.Height < 0'
+
+[[break]]
+name = "a place too far right"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'place.Right > ushort.MaxValue || '
+new = ''
+
+[[break]]
+name = "a place too high"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = ' || place.Top > ushort.MaxValue'
+new = ''
+
+[[break]]
+name = "a fifth phase"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'phase > BossPhase.Beaten || '
+new = ''
+
+[[break]]
+name = "a phase that began never"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = ' || !double.IsFinite(since)'
+new = ''
+
+[[break]]
+name = "less than no health"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'health < 0 || partHealth < 0'
+new = 'partHealth < 0'
+
+[[break]]
+name = "a part with less than no health"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'health < 0 || partHealth < 0'
+new = 'health < 0'
+
+[[break]]
+name = "a broken part waits its turn"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = '(PartHealth == 0) == (told.PartHealth == 0) && '
+new = ''
+
+[[break]]
+name = "any other change waits its turn"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = ' && With(0, 0).Equals(told.With(0, 0))'
+new = ''
+
+[[break]]
+name = "a move below nothing"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'move < 0 || '
+new = ''
+
+[[break]]
+name = "a move of two bytes"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = ' || move > byte.MaxValue'
+new = ''
+
+[[break]]
+name = "an attack that never begins"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = '!double.IsFinite(begins) || '
+new = ''
+
+[[break]]
+name = "an attack from nowhere"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = '!float.IsFinite(fromX) || '
+new = ''
+
+[[break]]
+name = "an attack with a detail that is no number"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = ' || !details.All(float.IsFinite)'
+new = ''
+
+[[break]]
+name = "seventeen details"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'MostDetails = 16;'
+new = 'MostDetails = 17;'
+
+[[break]]
+name = "only fifteen details"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'MostDetails = 16;'
+new = 'MostDetails = 15;'
+
+[[break]]
+name = "fewer hits than none"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'hitsLeft < 0 || '
+new = ''
+
+[[break]]
+name = "a deed done less than never"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'count < 0 || '
+new = ''
+
+[[break]]
+name = "a deed below nothing"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'deed < 0 || '
+new = ''
+
+[[break]]
+name = "a deed of two bytes"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'deed > byte.MaxValue || '
+new = ''
+
+[[break]]
+name = "a loss with less than no health"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'healthShareLeft >= 0 && '
+new = ''
+
+[[break]]
+name = "a loss with more than all health"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'healthShareLeft >= 0 && healthShareLeft <= 1'
+new = 'healthShareLeft >= 0'
+
+[[break]]
+name = "a Sweep goes the other way"
+file = "game/Assets/Lantern/Rules/HushOrders.cs"
+old = 'toTheRight ? 1f : 0'
+new = 'toTheRight ? 0 : 1f'
+
+[[break]]
+name = "a Sweep forgets the Clapper"
+file = "game/Assets/Lantern/Rules/HushOrders.cs"
+old = 'withoutClapper ? 1f : 0'
+new = '0f'
+
+[[break]]
+name = "he starts outside the walls"
+file = "game/Assets/Lantern/Rules/HushOrders.cs"
+old = 'hall.AtMost(attack.FromX)'
+new = 'attack.FromX'
+
+[[break]]
+name = "a Slam with two aims"
+file = "game/Assets/Lantern/Rules/HushOrders.cs"
+old = '(HushMove.Slam, 1) =>'
+new = '(HushMove.Slam, _) =>'
+
+[[break]]
+name = "a Sweep with half its order"
+file = "game/Assets/Lantern/Rules/HushOrders.cs"
+old = '(HushMove.Sweep, 2) =>'
+new = '(HushMove.Sweep, _) =>'
+
+[[break]]
+name = "a Toll without rings"
+file = "game/Assets/Lantern/Rules/HushOrders.cs"
+old = ' && attack.Details.Count > 0'
+new = ''
+
+[[break]]
+name = "everything rings"
+file = "game/Assets/Lantern/Rules/HushOrders.cs"
+old = '(HushMove)attack.Move == HushMove.Toll && '
+new = ''

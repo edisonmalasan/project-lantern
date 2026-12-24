@@ -11,7 +11,7 @@ namespace Lantern.Tests.Rules
     {
         private static readonly Area HushStands = new Area(145, Ground - 2, 32, 17);
         private static readonly HushHall Hall = new HushHall(HushStands);
-        private static readonly ItemKind[] Two = { ItemKind.Doorknocker, ItemKind.LowNote };
+        private static readonly ItemKind[] Two = { ItemKind.StreetLamp, ItemKind.LowNote };
 
         private BossState Hanging => new BossState(Hush.Number, HushStands, BossPhase.Waiting, now, 1, Hush.HealthFor(1), Hush.ClapperFor(1));
 
@@ -440,9 +440,9 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(Refusal.NothingThere, pc.Guest.ChooseCard(ItemKind.Brick, pc.Body), "on no card");
                 Assert.AreEqual(Refusal.None, pc.Guest.ChooseCard(ItemKind.LowNote, pc.Body));
                 // They press again, on the other one, before the answer is there.
-                pc.Guest.ChooseCard(ItemKind.Doorknocker, pc.Body);
+                pc.Guest.ChooseCard(ItemKind.StreetLamp, pc.Body);
                 Play(0.3);
-                Assert.AreEqual((1, 0), (pc.Character.Bag.CountOf(ItemKind.LowNote), pc.Character.Bag.CountOf(ItemKind.Doorknocker)));
+                Assert.AreEqual((1, 0), (pc.Character.Bag.CountOf(ItemKind.LowNote), pc.Character.Bag.CountOf(ItemKind.StreetLamp)));
                 Assert.IsEmpty(pc.Character.Gifts.Cards);
                 CollectionAssert.AreEqual(new[] { ItemKind.LowNote }, pc.Character.Gifts.Given);
                 CollectionAssert.AreEqual(host.WhoIs(pc.Player).Gifts.Pack(), pc.Character.Gifts.Pack());
@@ -458,10 +458,10 @@ namespace Lantern.Tests.Rules
                 full.Put(place, new Stack(ItemKind.StrayHand, 1));
             Pc reed = Joined(1, character: new SavedCharacter(Guid.NewGuid(), "Reed", full));
             Offer(reed);
-            reed.Guest.ChooseCard(ItemKind.Doorknocker, reed.Body);
+            reed.Guest.ChooseCard(ItemKind.StreetLamp, reed.Body);
             Play(0.3);
-            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Doorknocker, 1) }, reed.Character.Owed.Things);
-            Assert.AreEqual(0, reed.Character.Bag.CountOf(ItemKind.Doorknocker));
+            CollectionAssert.AreEqual(new[] { new Stack(ItemKind.StreetLamp, 1) }, reed.Character.Owed.Things);
+            Assert.AreEqual(0, reed.Character.Bag.CountOf(ItemKind.StreetLamp));
             AssertTheSameCharacter(reed);
         }
 
@@ -486,17 +486,17 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(answers, reed.ToGuest.Sent.Count);
 
             // A game that was changed asks for what lies on no card.
-            host.Hear(1, Naming(ItemKind.StreetLamp, 0));
+            host.Hear(1, Naming(ItemKind.NineSkips, 0));
             Assert.AreEqual((byte)Refusal.NothingThere, reed.ToGuest.Sent.Last().Last());
-            Assert.IsFalse(host.WhoIs(1).Has(ItemKind.StreetLamp));
+            Assert.IsFalse(host.WhoIs(1).Has(ItemKind.NineSkips));
             Assert.AreEqual(2, host.WhoIs(1).Gifts.Cards.Count);
             byte[] good = Naming(ItemKind.LowNote, 1);
             host.Hear(1, good);
             host.Hear(1, good);
             host.Hear(1, Naming(ItemKind.LowNote, 2));
-            host.Hear(1, Naming(ItemKind.Doorknocker, 3));
+            host.Hear(1, Naming(ItemKind.StreetLamp, 3));
             Play(0.3);
-            Assert.AreEqual((1, 0), (HostsBag(reed).CountOf(ItemKind.LowNote), HostsBag(reed).CountOf(ItemKind.Doorknocker)));
+            Assert.AreEqual((1, 0), (HostsBag(reed).CountOf(ItemKind.LowNote), HostsBag(reed).CountOf(ItemKind.StreetLamp)));
             AssertTheSameCharacter(reed);
 
             byte[] Naming(ItemKind card, int more)
@@ -603,6 +603,9 @@ namespace Lantern.Tests.Rules
             Refused(() => new BossState(1, HushStands, BossPhase.Waiting, 0, 256, 1, 1));
             Refused(() => new BossState(1, new Area(-1, 0, 5, 5), BossPhase.Waiting, 0, 1, 1, 1));
             Refused(() => new BossState(1, new Area(0, -1, 5, 5), BossPhase.Waiting, 0, 1, 1, 1));
+            Refused(() => new BossState(1, new Area(5, 5, 0, 5), BossPhase.Waiting, 0, 1, 1, 1));
+            Refused(() => new BossState(1, new Area(5, 5, 5, 0), BossPhase.Waiting, 0, 1, 1, 1));
+            Refused(() => new BossState(1, new Area(5, 65535, 5, 2), BossPhase.Waiting, 0, 1, 1, 1));
             Refused(() => new BossAttack(1, -1, 1, 0, 0, new float[0]));
             Refused(() => new BossAttack(1, 256, 1, 0, 0, new float[0]));
             Refused(() => new BossLoss(1, 0.5f, 256, 0, 0, 0));
