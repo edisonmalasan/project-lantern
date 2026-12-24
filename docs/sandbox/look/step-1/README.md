@@ -213,7 +213,7 @@ The far city behind holes is there already (`Resources/Room`).
 
 ## (c) Icons
 
-Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity frames](../rarities.png). They are drawn anew and larger in their parts, not made smaller from the pictures above. The same icon lies on the ground as a dropped thing, 0.5 of a Block large, so there are no other pictures for that.
+Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity frames](../rarities.png). **All drawn:** [icons-group.png](icons-group.png). Script: [icons.mjs](icons.mjs). In the bag they are shown as they are in the file; lying on the ground the game lights them like everything *lit*. They are drawn anew and larger in their parts, not made smaller from the pictures above. The same icon lies on the ground as a dropped thing, 0.5 of a Block large, so there are no other pictures for that.
 
 <!-- icons -->
 | Name | In the code | Ticket | Name | In the code | Ticket |
@@ -388,4 +388,4 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** group (a) has its PASS, all of it. Of group (b) the way of painting, the chest, the workbench and the lamp have it too; all others are with them now.
+**Art Director:** group (a) has its PASS, all of it. So have 43 of the 46 names of group (b). With them now: `lampcap-light`, `buried-lamp-light` and `spare-flame-taken` once more ([again.png](again.png)), and the icons.

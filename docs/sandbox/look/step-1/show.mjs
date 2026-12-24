@@ -3,16 +3,18 @@
 //   node docs/sandbox/look/step-1/show.mjs stands    group (b), first half, lit and unlit
 //   node docs/sandbox/look/step-1/show.mjs street    group (b), second half
 //   node docs/sandbox/look/step-1/show.mjs three     the chest, the workbench and the lamp, large
+//   node docs/sandbox/look/step-1/show.mjs icons     group (c)
+//   node docs/sandbox/look/step-1/show.mjs again     what was returned and is shown again
 //   node docs/sandbox/look/step-1/show.mjs sight     what must be found quickly, for colour-blind eyes
 //   node docs/sandbox/look/step-1/show.mjs edges     tops, slopes, steps and holes of each kind
 import { join } from 'node:path';
 import { readFileSync, rmSync, statSync } from 'node:fs';
 import { readPng, toLinear } from '../../../design-system/tools/sheet.mjs';
 import { say, token } from '../cave.mjs';
-import { light } from '../brush.mjs';
+import { light, place } from '../brush.mjs';
 import { write } from '../words.mjs';
 import { screen, writePng } from './canvas.mjs';
-import { GROUND as B, here } from './list.mjs';
+import { GROUND as B, here, icons } from './list.mjs';
 import { LAMP_LIGHT, REED_LIGHT, Scene, WICK_LIGHT, lamp } from './scene.mjs';
 
 const W = 1920, H = 1080, page = new Float32Array(W * H * 3);
@@ -91,6 +93,23 @@ const sheets = {
       onto(s, 0, bright ? 0 : 7 * B);
     }
     finish('street-group', [...words, [20, 540, 'Group (b), second half, lit. Below: no lamp near.', 15, '#efe8d8']]);
+  },
+  /** Group (c): all Items, larger, at the size of the bag in colour and in grey, and lying on the ground. */
+  icons() {
+    const list = JSON.parse(readFileSync(join(here, 'icons.json'), 'utf8')), picture = readPng(join(here, 'icons.png')), ink = light('#0b111b'), slot = light('#141d2a'), words = [], names = icons.map(q => list.parts.find(p => p.name === q.name)); for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) page[i * 3 + k] = ink[k];
+    const lay = (part, x, y, size, grey) => { const r = size * 0.62; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (Math.hypot(i, j) <= r) for (let k = 0; k < 3; k++) page[(Math.round(y + j) * W + Math.round(x + i)) * 3 + k] = slot[k]; place(picture, part, { x, y, scale: size / 72 }, (i, c, a) => { if (grey) { const v = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; c = [v, v, v]; } for (let k = 0; k < 3; k++) page[i * 3 + k] += (c[k] - page[i * 3 + k]) * a; }, { B: 1, W, H }); };
+    names.forEach((p, n) => { const x = 68 + (n % 14) * 137, y = 56 + Math.floor(n / 14) * 128; lay(p, x, y, 84); words.push([x - p.name.length * 3, y + 60, p.name, 11, '#efe8d8']); lay(p, 28 + (n % 20) * 47, 560 + Math.floor(n / 20) * 48, 36); lay(p, 988 + (n % 20) * 47, 560 + Math.floor(n / 20) * 48, 36, true); });
+    for (const bright of [true, false]) { const s = new Scene(['............', '............', '............', 'ssssss######', '############'], { inside: 3, lamps: bright ? [lamp(3, 0.5, 9), lamp(9, 0.5, 9)] : [] }); s.soft(6, 2.1, 1.3, light(token.wick), 0.08); s.figure('wick', 6, 3, 1); names.slice(0, 40).forEach((p, n) => { const x = 0.3 + (n % 20) * 0.6; if (n < 20 && Math.abs(x - 6) < 0.5) return; s.piece('icons', p.name, x, n < 20 ? 2.75 : 1.2, { size: 0.5, brown: true }); }); onto(s, bright ? 0 : 960, 712); }
+    finish('icons-group', [...words, [14, 528, 'As large as in the bag (36), in colour and in grey', 13, '#efe8d8'], [14, 734, 'Lying in the World, half a Block large (the upper row floats only here), lit and with no lamp near', 13, '#efe8d8']]);
+  },
+  /** What was returned and is shown again, lit and with no lamp near, at true size and twice as large. */
+  again() {
+    for (const bright of [true, false]) {
+      const s = new Scene(['............', '............', '############', '############', '############', '############', '############'], { inside: 3, lamps: bright ? [lamp(3, 0, 9, LAMP_LIGHT, 0.8), lamp(9, 0, 9, LAMP_LIGHT, 0.8)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true });
+      [1, 2, 3].forEach(k => { put('lampcap-' + k, 0.2 + k, 2); own('lampcap-light-' + k, 0.2 + k, 2); }); s.soft(4.6, 1.1, 1.3, light(token.wick), 0.08); s.figure('wick', 4.6, 2, 1); own('spare-flame-1', 6.2, 2); own('spare-flame-taken', 7.2, 2); put('scrap-heap-1', 10.6, 2); put('buried-lamp', 8, 3); own('buried-lamp-light', 8, 3); onto(s, bright ? 0 : 960, 0);
+    }
+    for (const [n, y0] of [[0, 290], [960, 690]]) for (let y = 0; y < 390; y++) for (let x = 0; x < W; x++) for (let k = 0; k < 3; k++) page[((y0 + y) * W + x) * 3 + k] = page[((60 + (y >> 1)) * W + n + (x >> 1)) * 3 + k];
+    finish('again', [[14, 280, 'Lit, at true size, and below twice as large', 14, '#efe8d8'], [974, 280, 'No lamp near', 14, '#efe8d8']]);
   },
   /** What a player must find quickly, for eyes that see colours differently: as it is, without colour, and for three kinds of colour blindness. */
   sight() {
