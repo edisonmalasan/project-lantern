@@ -140,15 +140,56 @@ namespace Lantern.Rules
             return new HitAnswer(HitRefusal.None, line.DamageOn(world, target, boss), light);
         }
 
-        /// <summary>The Street Lamps that stand, as the Host has them.</summary>
+        // How far a Guest's late picture may put them from their post, and their planting from where they swung.
+        private const float PullSlack = 0.5f, PlantSlack = 1f;
+
+        /// <summary>
+        /// The Street Lamps that stand, as the Host has them. It takes away: Remove for who has fallen, Clear at a
+        /// restart and when the World closes, Unheld after digging.
+        /// </summary>
         public PlantedLamps Lamps { get; } = new PlantedLamps();
 
+        // A swing only with the lamp in the hand; a pull-out only beside your own.
+        private HitRefusal JudgeLamp(Blow said)
+        {
+            PlantedLamp? lamp = Lamps.Of(said.Player);
+            if (said.Strength < 2)
+                return lamp == null ? HitRefusal.None : HitRefusal.NotCarried;
+            if (lamp == null)
+                return HitRefusal.NothingThere;
+            return lamp.Value.Distance(said.X, said.Y) <= StreetLamp.Near + PullSlack ? HitRefusal.None : HitRefusal.TooFar;
+        }
+
         /// <summary>A player's PC says that the swing of a use left the lamp standing there.</summary>
-        public HitRefusal Plant(int player, int use, World world, Spot foot, ILampRoom room, double now) =>
-            throw new NotImplementedException();
+        public HitRefusal Plant(int player, int use, World world, Spot foot, ILampRoom room, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return HitRefusal.UnknownUse;
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+            // Only the swing plants, and only once.
+            if (made.Blow.Weapon != ItemKind.StreetLamp || made.Blow.Strength != 1 || made.Planted)
+                return HitRefusal.UnknownUse;
+            float feet = made.Blow.Y - LowNote.HalfBody;
+            if (!(Math.Abs(foot.X + 0.5f - made.Blow.X) <= StreetLamp.Ahead + 0.5f + PlantSlack
+                && Math.Abs(foot.Y - feet) <= 1f + PlantSlack))
+                return HitRefusal.TooFar;
+            if (!Lamps.Stand(world, player, foot, room))
+                return HitRefusal.NothingThere;
+            made.Planted = true;
+            return HitRefusal.None;
+        }
 
         /// <summary>A player's PC says that it has called its lamp back.</summary>
-        public HitRefusal Recall(int player, Bag bag) => throw new NotImplementedException();
+        public HitRefusal Recall(int player, Bag bag)
+        {
+            if (bag == null)
+                throw new ArgumentNullException(nameof(bag));
+            if (!Carries(bag, ItemKind.StreetLamp, ItemKind.StreetLamp))
+                return HitRefusal.NotCarried;
+            return Lamps.Remove(player) ? HitRefusal.None : HitRefusal.NothingThere;
+        }
 
         private void Throw(Blow blow, double now)
         {

@@ -97,6 +97,10 @@ namespace Lantern.Rules
         private bool sticky, glowing;
         private double glowAt = double.PositiveInfinity;
 
+        // The Street Lamp: the use in hand pulls it out, and when a call of the far one is long enough.
+        private bool pulling, waits;
+        private double callAt = double.PositiveInfinity;
+
         // The beat: the swings on it so far, the end of the last swing's rest, and the first press since it began.
         private int count;
         private double beatEnd = double.NegativeInfinity;
@@ -134,7 +138,7 @@ namespace Lantern.Rules
         {
             Run(at);
             held = sticky = false;
-            glowAt = double.PositiveInfinity;
+            glowAt = callAt = double.PositiveInfinity;
             if (winding)
             {
                 if (clicks > 0)
@@ -207,7 +211,9 @@ namespace Lantern.Rules
 
         private void Run()
         {
-            while (true)
+            // After a Plant or a Recall the caller says what became of the lamp, before anything further.
+            waits = false;
+            while (!waits)
                 if (winding)
                 {
                     double due = windFrom + (clicks + 1) * ClickStep;
@@ -229,6 +235,13 @@ namespace Lantern.Rules
                 {
                     over = true;
                     Say(HandEventKind.Over, overAt);
+                    // Still holding when the swing is over: it stays in the ground.
+                    if (weapon.Style == HandStyle.Lamp && !pulling && sticky)
+                    {
+                        sticky = false;
+                        Say(HandEventKind.Plant, overAt);
+                        waits = true;
+                    }
                 }
                 else if (busy && over && readyAt <= now + Same)
                 {
@@ -236,8 +249,16 @@ namespace Lantern.Rules
                     Say(HandEventKind.Ready, readyAt);
                     // A remembered press, or a held button: holding repeats a swing and winds a bow. The candle's
                     // holding is its trick.
-                    if (remembered || held && weapon.Style != HandStyle.Candle && weapon.Style != HandStyle.Once)
+                    if (remembered || held && weapon.Style != HandStyle.Candle && weapon.Style != HandStyle.Once
+                        && weapon.Style != HandStyle.Lamp)
                         Begin(readyAt);
+                }
+                else if (!busy && callAt <= now + Same)
+                {
+                    use = 0;
+                    Say(HandEventKind.Recall, callAt);
+                    callAt = double.PositiveInfinity;
+                    waits = true;
                 }
                 else if (glowAt <= now + Same)
                 {
@@ -274,12 +295,21 @@ namespace Lantern.Rules
         private void PutOut()
         {
             sticky = glowing = false;
-            glowAt = double.PositiveInfinity;
+            glowAt = callAt = double.PositiveInfinity;
         }
 
         private void Begin(double at)
         {
-            strength = 1;
+            // A far lamp is called, not swung: that takes a finger that stays.
+            if (weapon.Style == HandStyle.Lamp && Lamp == LampAt.Far)
+            {
+                remembered = false;
+                if (held)
+                    callAt = at + StreetLamp.CallHold;
+                return;
+            }
+            pulling = weapon.Style == HandStyle.Lamp && Lamp == LampAt.Near;
+            strength = pulling ? 2 : 1;
             if (weapon.Style == HandStyle.Swing && weapon.Strengths > 1)
             {
                 // A swing that only comes because the button is held is swing one: a press on the beat would have been
@@ -309,9 +339,9 @@ namespace Lantern.Rules
             }
             else
             {
-                blowAt = at + weapon.Start;
-                overAt = blowAt + weapon.Hit;
-                readyAt = overAt + weapon.Rest;
+                blowAt = at + (pulling ? StreetLamp.PullStart : weapon.Start);
+                overAt = blowAt + (pulling ? StreetLamp.PullSwing : weapon.Hit);
+                readyAt = overAt + (pulling ? StreetLamp.PullRest : weapon.Rest);
             }
             beatEnd = readyAt;
             Say(HandEventKind.Started, at);

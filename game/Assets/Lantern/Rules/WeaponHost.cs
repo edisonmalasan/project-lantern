@@ -65,7 +65,7 @@ namespace Lantern.Rules
             public Blow Blow;
             public double Arrived;
             public HitRefusal Refusal;
-            public bool Stopped, Stuck;
+            public bool Stopped, Stuck, Planted;
             public readonly HashSet<int> Struck = new HashSet<int>();
         }
 
@@ -97,8 +97,13 @@ namespace Lantern.Rules
             attacker.LastUse = said.Use;
 
             HitRefusal refusal = Judge(attacker, said, bag, seen, now);
+            if (refusal == HitRefusal.None && said.Weapon == ItemKind.StreetLamp)
+                refusal = JudgeLamp(said);
             if (refusal == HitRefusal.None)
             {
+                // Pulled out: it is in the hand again.
+                if (said.Weapon == ItemKind.StreetLamp && said.Strength >= 2)
+                    Lamps.Remove(said.Player);
                 accepted = AsFarAsPossible(attacker, said, now);
                 attacker.Time = accepted.Time;
                 if (accepted.Weapon == ItemKind.NineSkips)
@@ -178,6 +183,7 @@ namespace Lantern.Rules
         {
             attackers.Remove(player);
             ForgetStones(player);
+            Lamps.Remove(player);
         }
 
         private Made Find(int player, int use) =>
