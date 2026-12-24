@@ -76,13 +76,15 @@ namespace Lantern.Rules
         /// <summary>Of a World, in Blocks. 0 for a character.</summary>
         public readonly int Width, Height;
 
-        internal SaveInfo(Guid id, SaveRefusal refusal)
+        public SaveInfo Refused(SaveRefusal why) => throw new System.NotImplementedException();
+
+        public SaveInfo(Guid id, SaveRefusal refusal)
         {
             Id = id;
             Refusal = refusal;
         }
 
-        internal SaveInfo(Guid id, string name, long secondsPlayed, DateTime savedAt, int width, int height)
+        public SaveInfo(Guid id, string name, long secondsPlayed, DateTime savedAt, int width, int height)
         {
             Id = id;
             Name = name;
