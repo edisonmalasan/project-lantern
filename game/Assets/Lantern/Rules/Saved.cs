@@ -23,6 +23,9 @@ namespace Lantern.Rules
         /// <summary>Whether Saves has kept a copy of how it was before this session.</summary>
         internal bool StartKept;
 
+        /// <summary>A Saver is at work on it.</summary>
+        internal bool IsBeingSaved;
+
         private long secondsPlayed;
 
         private protected Saved(Guid id, string name, long secondsPlayed)
@@ -69,9 +72,13 @@ namespace Lantern.Rules
     public sealed class SavedWorld : Saved
     {
         public readonly World World;
+        internal readonly PackedWorld Packed;
 
-        public SavedWorld(Guid id, string name, World world, long secondsPlayed = 0) : base(id, name, secondsPlayed) =>
+        public SavedWorld(Guid id, string name, World world, long secondsPlayed = 0) : base(id, name, secondsPlayed)
+        {
             World = world ?? throw new ArgumentNullException(nameof(world));
+            Packed = new PackedWorld(world);
+        }
     }
 
     /// <summary>
@@ -89,7 +96,7 @@ namespace Lantern.Rules
             Bag = bag ?? throw new ArgumentNullException(nameof(bag));
 
         /// <summary>The character as bytes, for the Host of the World they are going to.</summary>
-        public byte[] Pack() => SaveFile.Write(this, Number, default);
+        public byte[] Pack() => SaveFile.Write(this, SaveFile.BodyOf(this), Number, default);
 
         /// <summary>
         /// A Guest's character, from what their PC sent. Throws SaveRefusedException if the bytes are damaged or from

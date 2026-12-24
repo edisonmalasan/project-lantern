@@ -1,0 +1,254 @@
+# Saving one moment without stopping the game (#42). How this works: tools/break_rules.py
+
+[[break]]
+name = "World: a Chunk is copied before it changes"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''                moment?.Keep(chunk);
+'''
+new = ''
+
+[[break]]
+name = "World: before it changes, not after"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''                moment?.Keep(chunk);
+                blocks[index] = value;
+'''
+new = '''                blocks[index] = value;
+                moment?.Keep(chunk);
+'''
+
+[[break]]
+name = "World: one save at a time copies a World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'if (by != null && moment != null)'
+new = 'if (false)'
+
+[[break]]
+name = "World: outside the World is Frame"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'if (wide < Chunk.Size || high < Chunk.Size)'
+new = 'if (false)'
+
+[[break]]
+name = "PackedWorld: a Chunk is copied once"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = '''            if (!isMissing[chunk])
+                return;
+'''
+new = ''
+
+[[break]]
+name = "PackedWorld: each picture copies only so many"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = 'most > 0 && Left > 0'
+new = 'Left > 0'
+
+[[break]]
+name = "PackedWorld: only what changed"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = 'if (packed.IsOld(i))'
+new = 'if (true)'
+
+[[break]]
+name = "PackedWorld: the World is let go when all is copied"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = '''                packed.World.Hold(null);
+'''
+new = '''                { }
+'''
+
+[[break]]
+name = "PackedWorld: what was packed is remembered"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = '''            versions[chunk] = version;
+'''
+new = ''
+
+[[break]]
+name = "PackedWorld: the version of the moment"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = 'copies.Add((chunk, packed.World.VersionAt(chunk), blocks))'
+new = 'copies.Add((chunk, packed.World.VersionAt(chunk) + 1, blocks))'
+
+[[break]]
+name = "PackedWorld: a save without the Saver renews only what is old"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = 'if (IsOld(i))'
+new = 'if (chunks[i] == null)'
+
+[[break]]
+name = "SaveFile: a save without the Saver has the changes"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''                world.Packed.Renew();
+'''
+new = '''                if (world.Packed.Chunks[0] == null) world.Packed.Renew();
+'''
+
+[[break]]
+name = "SaveFile: the Chunks of a file are remembered"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''                saved.Packed.Remember(i, world.VersionAt(i), part);
+'''
+new = ''
+
+[[break]]
+name = "Saver: the bag is of the moment"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'saves.WriteDown(character, bag, moment)'
+new = 'saves.WriteDown(character, SaveFile.BodyOf(character), moment)'
+
+[[break]]
+name = "Saver: the time played is of the moment"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'SaveFile.BodyOf(start, blocks.Pack())'
+new = 'SaveFile.BodyOf(SaveFile.StartOf(world), blocks.Pack())'
+
+[[break]]
+name = "Saver: the time in the file is of the moment"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''            moment = now;
+'''
+new = '''            moment = now.AddSeconds(1);
+'''
+
+[[break]]
+name = "Saver: both are made before the first is written"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''                saves.WriteDown(character, bag, moment);
+                if (world != null)
+                    saves.WriteDown(world, body, moment);'''
+new = '''                if (world != null)
+                    saves.WriteDown(world, body, moment);
+                saves.WriteDown(character, bag, moment);'''
+
+[[break]]
+name = "Saver: nothing is written before all is copied"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''if (ChunksLeft == 0)
+'''
+new = '''if (ChunksLeft <= 1)
+'''
+
+[[break]]
+name = "PackedWorld: memory is used again"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = '''                packed.GiveBack(blocks);
+'''
+new = ''
+
+[[break]]
+name = "Saver: who asks before it has begun gets the same"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'waiting ??= new Saving()'
+new = 'waiting = new Saving()'
+
+[[break]]
+name = "Saver: who asks while one runs gets the next"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'waiting ??= new Saving()'
+new = 'running ?? (waiting ??= new Saving())'
+
+[[break]]
+name = "Saver: an error is told"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'running.Wrong = writing.Result;'
+new = 'running.Wrong = null;'
+
+[[break]]
+name = "Saver: its end is told"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''            running.IsOver = true;
+'''
+new = ''
+
+[[break]]
+name = "Saver: it does not begin the next in the same picture"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''                    End();
+                return;'''
+new = '''                    End();
+                else return;'''
+
+[[break]]
+name = "Saver: leaving goes on to the one that waits"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'while (running != null || waiting != null)'
+new = 'while (running != null)'
+
+[[break]]
+name = "Saver: leaving ends the one that runs"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'while (running != null || waiting != null)'
+new = 'while (waiting != null)'
+
+[[break]]
+name = "Saver: it lets go of the character"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''            character.IsBeingSaved = false;
+'''
+new = ''
+
+[[break]]
+name = "Saver: it lets go of the World"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''                world.IsBeingSaved = false;
+'''
+new = '''                { }
+'''
+
+[[break]]
+name = "Saver: the character is held"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''            character.IsBeingSaved = true;
+'''
+new = ''
+
+[[break]]
+name = "Saver: the World is held"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''                world.IsBeingSaved = true;
+'''
+new = ''
+
+[[break]]
+name = "Saver: another Saver may not save the same character"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'if (character.IsBeingSaved || '
+new = 'if ('
+
+[[break]]
+name = "Saver: another Saver may not save the same World"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = ' || world != null && world.IsBeingSaved'
+new = ''
+
+[[break]]
+name = "Saves: nobody saves past the Saver"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (it.IsBeingSaved)'
+new = 'if (false)'
+
+[[break]]
+name = "Saver: a visitor"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''            Saves.RefuseVisitor(character);
+'''
+new = ''
+
+[[break]]
+name = "Saver: a picture that copies nothing"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'if (chunks < 1)'
+new = 'if (false)'
+
+[[break]]
+name = "Saver: Saves is needed"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = ' ?? throw new ArgumentNullException(nameof(saves))'
+new = ''
+
+[[break]]
+name = "Saver: a character is needed"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = ' ?? throw new ArgumentNullException(nameof(character))'
+new = ''

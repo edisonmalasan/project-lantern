@@ -141,6 +141,7 @@ namespace Lantern.Tests.Rules
             saves.Save(wren, Evening);
             disk.Files["notes.txt"] = new byte[3];
             disk.Files["x.world"] = new byte[3];
+            disk.Files[Guid.Empty.ToString("N") + ".world"] = new byte[3];
             disk.Files[Other.ToString("N") + ".worldly"] = new byte[3];
             disk.Files[Other.ToString("N") + ".world.done"] = new byte[1];
             disk.Files.Remove(Main);
@@ -195,6 +196,33 @@ namespace Lantern.Tests.Rules
             foreach (string name in disk.Files.Keys.ToArray())
                 disk.Files[name] = new byte[50];
             Assert.AreEqual(SaveRefusal.Damaged, Listed().Refusal);
+        }
+
+        [Test]
+        public void AWorldOfASizeThatCannotBeDoesNotHideItsBackupInTheList()
+        {
+            var disk = new PretendDisk();
+            var saves = new Saves(disk);
+            SavedWorld harbour = SmallWorld();
+            saves.Save(harbour, Evening);
+            saves.Save(harbour, Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] main = disk.Files[name];
+            // Long enough for all the Chunks of 8000 x 6000, which is still more than a World can have.
+            byte[] large = main.Concat(new byte[1_000_000]).ToArray();
+            foreach ((ushort width, ushort height) in new (ushort, ushort)[] { (0, 0), (0, 35), (40, 0), (65535, 65535), (65535, 610), (400, 350), (8000, 6000) })
+            {
+                disk.Files[name] = AsNumber(width == 8000 ? large : main, 9, bytes =>
+                {
+                    int at = NameAt + 1 + "Old Harbour".Length + 8;
+                    BitConverter.GetBytes(width).CopyTo(bytes, at);
+                    BitConverter.GetBytes(height).CopyTo(bytes, at + 2);
+                });
+
+                SaveInfo listed = new Saves(disk).ListWorlds().Single();
+                Assert.AreEqual(((SaveRefusal?)null, 40, 35), (listed.Refusal, listed.Width, listed.Height), $"{width} x {height}");
+                Assert.AreEqual(OpenedAs.OlderCopy, new Saves(disk).OpenWorld(Id).As, $"{width} x {height}");
+            }
         }
 
         [Test]
@@ -698,15 +726,16 @@ namespace Lantern.Tests.Rules
                 + "stages 8; "
                 + "parts 6 8 32; "
                 + "places 48; "
-                + "name 32",
+                + "name 32; "
+                + "World 40000000",
             "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999 ColdIronOre:3:999"
                 + " FlatStone:1:999 CandleWax:1:999 BedSpring:1:999 LampOil:1:999 Lampcap:1:999 Scrap:1:999"
                 + " SnipperIron:2:999 LeadPipe:2:999 SiltPearl:2:999 PaperWing:2:999 Button:2:999 Felt:1:999"
-                + " ThreadWax:2:999 BellBronze:3:999 Workbench:1:999 Platform:1:999 Springbow:1:99"
-                + " PocketCandle:1:99 WalkingKettle:1:99 NineSkips:1:99 Chest:1:999 Door:1:999 Table:1:999"
-                + " Chair:1:999 Bed:2:999 PracticeDummy:1:999 Forge2:1:999 BrassBar:2:999 Glass:1:999 Brick:1:999"
-                + " Hook:2:999 LampPost:2:999 PaperLantern:2:999 PearlLamp:2:999 SnipperAxe:2:99"
-                + " SnipperHammer:2:99 RopeShot:2:99 BellPick:3:99 Popper:2:99 DinnerBell:2:999; "
+                + " ThreadWax:2:999 BellBronze:3:999 Workbench:1:99 Platform:1:999 Springbow:1:99"
+                + " PocketCandle:1:99 WalkingKettle:1:99 NineSkips:1:99 Chest:1:99 Door:1:99 Table:1:99"
+                + " Chair:1:99 Bed:2:99 PracticeDummy:1:99 Forge2:1:99 BrassBar:2:999 Glass:1:999 Brick:1:999"
+                + " Hook:2:99 LampPost:2:99 PaperLantern:2:99 PearlLamp:2:99 SnipperAxe:2:99"
+                + " SnipperHammer:2:99 RopeShot:2:999 BellPick:3:99 Popper:2:99 DinnerBell:2:99; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre; "
                 + "WallKind None Stone; "
@@ -716,16 +745,17 @@ namespace Lantern.Tests.Rules
                 + "stages 8; "
                 + "parts 6 8 32; "
                 + "places 48; "
-                + "name 32",
+                + "name 32; "
+                + "World 40000000",
             // The same Items, and platforms: two branches had each called their own list 2.
             "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999 ColdIronOre:3:999"
                 + " FlatStone:1:999 CandleWax:1:999 BedSpring:1:999 LampOil:1:999 Lampcap:1:999 Scrap:1:999"
                 + " SnipperIron:2:999 LeadPipe:2:999 SiltPearl:2:999 PaperWing:2:999 Button:2:999 Felt:1:999"
-                + " ThreadWax:2:999 BellBronze:3:999 Workbench:1:999 Platform:1:999 Springbow:1:99"
-                + " PocketCandle:1:99 WalkingKettle:1:99 NineSkips:1:99 Chest:1:999 Door:1:999 Table:1:999"
-                + " Chair:1:999 Bed:2:999 PracticeDummy:1:999 Forge2:1:999 BrassBar:2:999 Glass:1:999 Brick:1:999"
-                + " Hook:2:999 LampPost:2:999 PaperLantern:2:999 PearlLamp:2:999 SnipperAxe:2:99"
-                + " SnipperHammer:2:99 RopeShot:2:99 BellPick:3:99 Popper:2:99 DinnerBell:2:999; "
+                + " ThreadWax:2:999 BellBronze:3:999 Workbench:1:99 Platform:1:999 Springbow:1:99"
+                + " PocketCandle:1:99 WalkingKettle:1:99 NineSkips:1:99 Chest:1:99 Door:1:99 Table:1:99"
+                + " Chair:1:99 Bed:2:99 PracticeDummy:1:99 Forge2:1:99 BrassBar:2:999 Glass:1:999 Brick:1:999"
+                + " Hook:2:99 LampPost:2:99 PaperLantern:2:99 PearlLamp:2:99 SnipperAxe:2:99"
+                + " SnipperHammer:2:99 RopeShot:2:999 BellPick:3:99 Popper:2:99 DinnerBell:2:99; "
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre; "
                 + "WallKind None Stone; "
@@ -735,7 +765,8 @@ namespace Lantern.Tests.Rules
                 + "stages 8; "
                 + "parts 6 8 32; "
                 + "places 48; "
-                + "name 32",
+                + "name 32; "
+                + "World 40000000",
         };
 
         [Test]
@@ -750,7 +781,8 @@ namespace Lantern.Tests.Rules
                 "stages " + Internal(typeof(Thing), "LastStage"),
                 $"parts {Internal(typeof(Thing), "MostParts")} {Internal(typeof(Thing), "MostJoins")} {Internal(typeof(Thing), "MostPartsInAll")}",
                 "places " + Bag.Places,
-                "name " + Saved.LongestName);
+                "name " + Saved.LongestName,
+                "World " + Internal(typeof(World), "MostBlocks"));
 
             Assert.AreEqual(Known.Length - 1, Saves.KnownKinds);
             Assert.AreEqual(Known[Saves.KnownKinds], now);
@@ -862,6 +894,10 @@ namespace Lantern.Tests.Rules
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenCharacter(Other), "another character's file");
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id), "a character is not a World");
             Assert.AreEqual(SaveRefusal.Damaged, new Saves(disk).ListWorlds().Single().Refusal, "nor is it listed as one");
+            var worlds = new PretendDisk();
+            new Saves(worlds).Save(SmallWorld(), Evening);
+            worlds.Files[Main] = worlds.Files[Id.ToString("N") + ".world"];
+            Assert.AreEqual(SaveRefusal.Damaged, new Saves(worlds).ListCharacters().Single().Refusal, "a World is not a character");
 
             // Nor does it hide a copy of the right one, though it was saved more often.
             PretendDisk often = SavedOften(5);

@@ -25,6 +25,8 @@ namespace Lantern.Rules
         /// <summary>There is no such recipe, or this one does not do that to what is in that place.</summary>
         public readonly bool WrongThing;
 
+        public bool NoWeapon => false;
+
         /// <summary>How often the things at hand are enough, whether or not the results would fit.</summary>
         public readonly int Times;
 
@@ -64,6 +66,9 @@ namespace Lantern.Rules
 
         public static CraftAnswer Make(int recipe, Bag bag, IEnumerable<Chest> chests, IEnumerable<ItemKind> stations) =>
             Try(recipe, null, bag, chests, stations, true);
+
+        public static CraftAnswer CheckUpgrade(int recipe, int place, Thing seen, Bag bag, IEnumerable<Chest> chests,
+            IEnumerable<ItemKind> stations) => CraftAnswer.Wrong;
 
         /// <summary>Makes the weapon stronger that the player saw in this place of the bag. One of them, if it is a stack.</summary>
         public static CraftAnswer Upgrade(int recipe, int place, Thing seen, Bag bag, IEnumerable<Chest> chests,

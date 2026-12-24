@@ -639,7 +639,7 @@
   {"make": "Damage Dial", "count": 1, "at": "Workbench", "stage": 4, "needs": {"Blue copper": 2, "Cog": 2, "Spring": 1}, "note": "your damage a second"},
   {"make": "Float Bell", "count": 1, "at": "Workbench", "stage": 4, "needs": {"Blue copper": 2, "Fishing bait": 5}, "note": "your fishing number"},
   {"make": "Ore Whistle", "count": 1, "at": "Workbench", "stage": 5, "needs": {"Singing nickel": 2, "Gem": 1}, "note": "the best ore within a screen"},
-  {"make": "Casting wick", "count": 5, "at": "Workbench", "stage": 2, "needs": {"Great wick": 1}, "note": "one for each cast", "waits": "step 5"},
+  {"make": "Casting wick", "count": 5, "at": "Workbench", "stage": 2, "needs": {"Great wick": 1}, "note": "one for each cast", "waits": "step 6"},
   {"make": "Memorial lamp", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Stone": 4, "Lamp": 1}},
   {"make": "Pipe lamp", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Lamp": 1, "Lead pipe": 1, "Oil": 2}},
   {"make": "Tank lamp", "count": 1, "at": "Workbench", "stage": 4, "needs": {"Lamp": 1, "Riveted plate": 2}},

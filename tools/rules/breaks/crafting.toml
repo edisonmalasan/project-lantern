@@ -31,10 +31,10 @@ old = 'new Recipe(Forge, 2, 2,'
 new = 'new Recipe(Forge, 2, 3,'
 
 [[break]]
-name = "the Snipper line makes the hammer too"
+name = "nothing gives the hammer yet"
 file = "game/Assets/Lantern/Rules/Recipe.cs"
-old = ', new ItemCount(ItemKind.SnipperHammer, 1)'
-new = ''
+old = 'Make(Forge, 2, ItemKind.SnipperAxe, 1,'
+new = 'Make(Forge, 2, ItemKind.SnipperHammer, 1,'
 
 [[break]]
 name = "no recipe of the sheet is left out"
@@ -68,8 +68,8 @@ new = 'recipes[number].Number = 0;'
 [[break]]
 name = "a chest is a thing of its own"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = '"Chest", ItemGroup.Block, 1, Many, placesObject: true'
-new = '"Chest", ItemGroup.Block, 1, Many'
+old = '"Chest", ItemGroup.Block, 1, Some, placesObject: true'
+new = '"Chest", ItemGroup.Block, 1, Some'
 
 [[break]]
 name = "a platform is not"
@@ -82,6 +82,18 @@ name = "a lamp is a thing of its own"
 file = "game/Assets/Lantern/Rules/Item.cs"
 old = '"Lamp", ItemGroup.Block, 1, Many, placesObject: true'
 new = '"Lamp", ItemGroup.Block, 1, Many'
+
+[[break]]
+name = "special shots go 999 to a place"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Rope shot", ItemGroup.Other, 2, Many'
+new = '"Rope shot", ItemGroup.Other, 2, Some'
+
+[[break]]
+name = "what is no Block, material or shot goes 99 to a place"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Door", ItemGroup.Block, 1, Some'
+new = '"Door", ItemGroup.Block, 1, Many'
 
 [[break]]
 name = "materials go 999 to a place"
@@ -497,12 +509,6 @@ name = "no room, no making"
 file = "game/Assets/Lantern/Rules/Crafting.cs"
 old = 'if (!fits)'
 new = 'if (false)'
-
-[[break]]
-name = "every result must fit"
-file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = 'recipe.Makes.All('
-new = 'recipe.Makes.Take(1).All('
 
 [[break]]
 name = "what a chest gives leaves it"

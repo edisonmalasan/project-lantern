@@ -211,18 +211,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheSecondOfTwoThingsMustFitToo()
+        public void TheSnipperRecipeGivesTheAxeAlone()
         {
-            int tools = Number(ItemKind.SnipperAxe);
-            // The bars empty one place. The iron does not.
-            Bag bag = FullBagWith((9, ItemKind.SnipperIron, 7), (10, Bar, 4));
+            Bag bag = FullBagWith((9, ItemKind.SnipperIron, 6), (10, Bar, 4));
 
-            Assert.IsTrue(Crafting.Make(tools, bag, NoChests, Forge).NoRoom);
-            Assert.AreEqual(4, bag.CountOf(Bar));
+            Assert.IsTrue(Crafting.Make(Number(ItemKind.SnipperAxe), bag, NoChests, Forge).Yes);
 
-            bag.Put(9, Of(ItemKind.SnipperIron, 6));
-            Assert.IsTrue(Crafting.Make(tools, bag, NoChests, Forge).Yes);
-            Assert.AreEqual((1, 1, 0, 0), (bag.CountOf(ItemKind.SnipperAxe), bag.CountOf(ItemKind.SnipperHammer),
+            Assert.AreEqual((1, 0, 0, 0), (bag.CountOf(ItemKind.SnipperAxe), bag.CountOf(ItemKind.SnipperHammer),
                 bag.CountOf(Bar), bag.CountOf(ItemKind.SnipperIron)));
         }
 
@@ -366,6 +361,100 @@ namespace Lantern.Tests.Rules
             }
             Assert.IsTrue(Crafting.Make(Upgrading, bag, NoChests, Forge).WrongThing, "Upgrading names the weapon.");
             Assert.AreEqual(before, (Holds(bag), bag.Version));
+        }
+
+        [Test]
+        public void CanUpgradeSaysNoWithoutAWeaponThatCanBe()
+        {
+            var stronger = BagWith((9, Bar, 8));
+            stronger.Put(4, new Stack(new Thing(Hand, 2), 1));
+            foreach (Bag bag in new[] { BagWith((9, Bar, 8)), BagWith((9, Bar, 8), (10, Timber, 1)), stronger })
+            {
+                CraftAnswer answer = Crafting.Check(Upgrading, bag, NoChests, Forge);
+
+                Assert.IsFalse(answer.Yes);
+                Assert.IsTrue(answer.NoWeapon);
+                Assert.IsFalse(answer.NoRoom || answer.WrongThing);
+                Assert.AreEqual(0, answer.Times);
+            }
+        }
+
+        [Test]
+        public void WithoutAWeaponCanUpgradeStillSaysWhatElseIsMissing()
+        {
+            CraftAnswer answer = Crafting.Check(Upgrading, BagWith((9, Bar, 5)), NoChests, Bench);
+
+            Assert.IsTrue(answer.NoWeapon);
+            Assert.AreEqual(ItemKind.Forge2, answer.Station);
+            Assert.AreEqual("3 Brass bar", Names(answer.Missing));
+        }
+
+        [Test]
+        public void CanUpgradeSaysNoWhenTheStrongerOneWouldNotFit()
+        {
+            Bag bag = FullBagWith((4, Hand, 2), (9, Bar, 9));
+
+            CraftAnswer answer = Crafting.Check(Upgrading, bag, NoChests, Forge);
+
+            Assert.IsFalse(answer.Yes);
+            Assert.IsTrue(answer.NoRoom);
+            Assert.IsFalse(answer.NoWeapon);
+            Assert.AreEqual(0, answer.Times);
+        }
+
+        [Test]
+        public void OneWeaponThatCanBeUpgradedIsEnoughAndItIsDoneOnceAPress()
+        {
+            // The stack in place 4 has no room for its stronger one. The single one stays where it is.
+            Bag bag = FullBagWith((4, Hand, 2), (5, Hand, 1), (9, Bar, 9));
+            Chest chest = ChestWith((0, Bar, 30));
+            var before = (Holds(bag), Holds(chest), bag.Version, chest.Version);
+
+            CraftAnswer answer = Crafting.Check(Upgrading, bag, new[] { chest }, Forge);
+
+            Assert.IsTrue(answer.Yes);
+            Assert.IsFalse(answer.NoWeapon || answer.NoRoom);
+            // Three weapons and bars for four: still 1.
+            Assert.AreEqual(1, answer.Times);
+            Assert.AreEqual(before, (Holds(bag), Holds(chest), bag.Version, chest.Version));
+        }
+
+        [Test]
+        public void OneChosenPlaceCanBeAskedAboutBeforeItIsPressed()
+        {
+            Bag bag = FullBagWith((4, Hand, 2), (5, Hand, 1), (9, Bar, 9));
+            var before = (Holds(bag), bag.Version);
+
+            CraftAnswer fits = Crafting.CheckUpgrade(Upgrading, 5, Hand, bag, NoChests, Forge);
+
+            Assert.IsTrue(fits.Yes);
+            Assert.AreEqual(1, fits.Times);
+            Assert.IsTrue(Crafting.CheckUpgrade(Upgrading, 4, Hand, bag, NoChests, Forge).NoRoom);
+            Assert.IsTrue(Crafting.CheckUpgrade(Upgrading, 5, Bow, bag, NoChests, Forge).WrongThing);
+            Assert.IsTrue(Crafting.CheckUpgrade(Number(Lamp), 5, Hand, bag, NoChests, Forge).WrongThing);
+            Assert.AreEqual(ItemKind.Forge2, Crafting.CheckUpgrade(Upgrading, 5, Hand, bag, NoChests, Bench).Station);
+            Assert.AreEqual(before, (Holds(bag), bag.Version));
+        }
+
+        [Test]
+        public void NothingIsAskedWithoutABagChestsAndStations()
+        {
+            var requests = new (Bag Bag, Chest[] Chests, ItemKind[] Stations, string Missing)[]
+            {
+                (null, NoChests, Nothing, "bag"),
+                (new Bag(), null, Nothing, "chests"),
+                (new Bag(), NoChests, null, "stations"),
+            };
+            foreach (int recipe in new[] { -1, Number(Lamp), Upgrading })
+                foreach ((Bag bag, Chest[] chests, ItemKind[] stations, string missing) in requests)
+                    foreach (TestDelegate request in new TestDelegate[]
+                    {
+                        () => Crafting.Check(recipe, bag, chests, stations),
+                        () => Crafting.Make(recipe, bag, chests, stations),
+                        () => Crafting.Upgrade(recipe, 1, Hand, bag, chests, stations),
+                        () => Crafting.CheckUpgrade(recipe, 1, Hand, bag, chests, stations),
+                    })
+                        Assert.AreEqual(missing, Assert.Throws<ArgumentNullException>(request).ParamName, $"recipe {recipe}");
         }
     }
 }

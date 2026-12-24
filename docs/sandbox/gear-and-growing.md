@@ -463,7 +463,7 @@ You turn back only where there is room for you (one free Spot); if there is none
 | **Cart** | As it is: 18 a second. Two can be hooked by the thread | 5 |
 | **Padded Cart** | Pushes Mobs off the rails and hits them with your weapon's damage. 1 cart, 6 felt, 4 springs; or Click, 25 Mobs' worth | 5 |
 | **Express Cart** | 22 a second. 1 cart, 10 thunder tin | 7 |
-| **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works, 60 Mobs' worth: 2,400 coins | 7 |
+| **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works, 60 Mobs' worth: 1,680 coins | 7 |
 | **Rails** | plain; **buffer** (sends you back); **station** (stops, press to go on); **sprung** (pushes to full speed); **switch** (by wire, or lean with up and down). For two: 2 rails and **1 spring** (buffer), **1 cog** (station), **2 springs and 1 cold iron** (sprung). A switch: 2 rails, 2 cogs, 1 cold iron. All at the Clock Bench; Click sells them too ([prices](crafting-and-home.md#who-sells-what-steps-5-to-8)) | 5, switch 7 |
 | **Off the end** | You fly on as you came, cart and all, and land on the next rail if one is there, up to 12 Blocks | 5 |
 

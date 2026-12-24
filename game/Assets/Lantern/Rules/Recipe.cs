@@ -27,7 +27,10 @@ namespace Lantern.Rules
         /// <summary>Its place in All, by which it is asked for. Sent, so never change one: add new ones at the end.</summary>
         public int Number { get; private set; }
 
-        /// <summary>The station that must be near, or None if it is made by hand.</summary>
+        /// <summary>
+        /// The station that must be near, or None if it is made by hand. A later Forge does all that an earlier one
+        /// does, so whoever adds one must let it count here. A Forge never replaces another kind of station.
+        /// </summary>
         public readonly ItemKind Station;
 
         /// <summary>The stage from which it can be made.</summary>
@@ -73,9 +76,9 @@ namespace Lantern.Rules
             Make(Bench, 2, ItemKind.LampPost, 1, (ItemKind.LeadPipe, 2), (ItemKind.LampOil, 1), (ItemKind.BrassBar, 1)),
             Make(Bench, 2, ItemKind.PaperLantern, 2, (ItemKind.PaperWing, 2), (ItemKind.LampOil, 1)),
             Make(Bench, 2, ItemKind.PearlLamp, 1, (ItemKind.SiltPearl, 4), (ItemKind.Glass, 2), (ItemKind.BrassBar, 1)),
-            // One line of the sheet, two things.
-            new Recipe(Forge, 2, 0, new[] { new ItemCount(ItemKind.SnipperAxe, 1), new ItemCount(ItemKind.SnipperHammer, 1) },
-                Counts((ItemKind.SnipperIron, 6), (ItemKind.BrassBar, 4))),
+            // The sheet's "Snipper axe and hammer". In step 1 it gives the axe only. The hammer comes in step 2, also for
+            // those who made the axe before (decision 45).
+            Make(Forge, 2, ItemKind.SnipperAxe, 1, (ItemKind.SnipperIron, 6), (ItemKind.BrassBar, 4)),
             Make(Bench, 2, ItemKind.RopeShot, 10, (ItemKind.ThreadWax, 1), (ItemKind.Scrap, 2)),
             new Recipe(Forge, 2, 2, new ItemCount[0], Counts((ItemKind.BrassBar, 8))),
             Make(Forge, 3, ItemKind.BellPick, 1, (ItemKind.BellBronze, 12), (ItemKind.BrassBar, 4)),

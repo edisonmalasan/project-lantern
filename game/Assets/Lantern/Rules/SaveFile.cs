@@ -81,7 +81,8 @@ namespace Lantern.Rules
             IsWhole = true;
         }
 
-        public static byte[] Write(Saved it, long number, DateTime now)
+        /// <summary>The whole file. body is what BodyOf gave for the moment that is saved.</summary>
+        public static byte[] Write(Saved it, byte[] body, long number, DateTime now)
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes, Encoding.UTF8);
@@ -92,18 +93,46 @@ namespace Lantern.Rules
             writer.Write(it.Id.ToByteArray());
             writer.Write(number);
             writer.Write(now.Ticks);
+            writer.Write(body);
+            writer.Write(CheckNumber(bytes.GetBuffer(), (int)bytes.Length));
+            return bytes.ToArray();
+        }
+
+        /// <summary>What comes after the first 40 bytes, as it is now.</summary>
+        public static byte[] BodyOf(Saved it)
+        {
+            if (it is SavedWorld world)
+            {
+                world.Packed.Renew();
+                return BodyOf(StartOf(world), world.Packed);
+            }
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes, Encoding.UTF8);
+            writer.Write(StartOf(it));
+            WritePart(writer, ((SavedCharacter)it).Bag.Pack());
+            return bytes.ToArray();
+        }
+
+        /// <summary>The same for a World whose Chunks are packed already. On any thread.</summary>
+        public static byte[] BodyOf(byte[] start, PackedWorld packed)
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes, Encoding.UTF8);
+            writer.Write(start);
+            writer.Write((ushort)packed.World.Width);
+            writer.Write((ushort)packed.World.Height);
+            foreach (byte[] chunk in packed.Chunks)
+                WritePart(writer, chunk);
+            return bytes.ToArray();
+        }
+
+        /// <summary>Its name and the time played, as they are now.</summary>
+        public static byte[] StartOf(Saved it)
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes, Encoding.UTF8);
             writer.Write(it.Name);
             writer.Write(it.SecondsPlayed);
-            if (it is SavedWorld { World: var world })
-            {
-                writer.Write((ushort)world.Width);
-                writer.Write((ushort)world.Height);
-                foreach (Chunk chunk in world.Chunks)
-                    WritePart(writer, world.Pack(chunk));
-            }
-            else
-                WritePart(writer, ((SavedCharacter)it).Bag.Pack());
-            writer.Write(CheckNumber(bytes.GetBuffer(), (int)bytes.Length));
             return bytes.ToArray();
         }
 
@@ -122,9 +151,8 @@ namespace Lantern.Rules
                 long seconds = reader.ReadInt64();
                 if (!Saved.IsName(name) || seconds < 0)
                     return null;
-                return kind == SavedKind.World
-                    ? new SaveInfo(Id, name, seconds, SavedAt, reader.ReadUInt16(), reader.ReadUInt16())
-                    : new SaveInfo(Id, name, seconds, SavedAt, 0, 0);
+                (int width, int height) = kind == SavedKind.World ? ReadSize(reader) : (0, 0);
+                return new SaveInfo(Id, name, seconds, SavedAt, width, height);
             }
             catch (Exception wrong) when (wrong is IOException or FormatException or ArgumentException)
             {
@@ -171,16 +199,27 @@ namespace Lantern.Rules
                 return new SavedCharacter(Id, name, bag, seconds);
             }
 
-            int width = reader.ReadUInt16(), height = reader.ReadUInt16();
-            // Asked before the World takes its memory: can so many Chunks be in what is left?
-            long chunks = (long)((width + Chunk.Size - 1) / Chunk.Size) * ((height + Chunk.Size - 1) / Chunk.Size);
-            if (chunks * (4 + PackedChunk.FewestBytes) > reader.BaseStream.Length - reader.BaseStream.Position)
-                throw new EndOfStreamException("The World is larger than the file.");
+            (int width, int height) = ReadSize(reader);
             var world = new World(width, height);
-            foreach (Chunk chunk in world.Chunks)
-                if (world.Unpack(ReadPart(reader)) != chunk)
-                    throw new InvalidDataException($"{chunk} is not where it should be.");
-            return new SavedWorld(Id, name, world, seconds);
+            var saved = new SavedWorld(Id, name, world, seconds);
+            for (int i = 0; i < world.ChunkCount; i++)
+            {
+                byte[] part = ReadPart(reader);
+                if (world.Unpack(part) != world.ChunkAt(i))
+                    throw new InvalidDataException($"{world.ChunkAt(i)} is not where it should be.");
+                saved.Packed.Remember(i, world.VersionAt(i), part);
+            }
+            return saved;
+        }
+
+        // Asked before a World takes its memory: can it be, and can so many Chunks be in what is left?
+        private static (int Width, int Height) ReadSize(BinaryReader reader)
+        {
+            int width = reader.ReadUInt16(), height = reader.ReadUInt16();
+            long chunks = (long)((width + Chunk.Size - 1) / Chunk.Size) * ((height + Chunk.Size - 1) / Chunk.Size);
+            if (!World.CanBe(width, height) || chunks * (4 + PackedChunk.FewestBytes) > reader.BaseStream.Length - reader.BaseStream.Position)
+                throw new EndOfStreamException($"No World of {width} x {height} is in this file.");
+            return (width, height);
         }
 
         private static void WritePart(BinaryWriter writer, byte[] part)

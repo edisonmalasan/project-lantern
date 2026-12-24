@@ -74,6 +74,8 @@ namespace Lantern.Rules
     /// <summary>What is true for every thing of one kind.</summary>
     public sealed class Item
     {
+        // How many go to a place: Blocks, materials and special shots Many, for they are used up by the hundred. A lamp
+        // lies with the Blocks. Everything else that is the same in every way Some.
         private const int Many = 999, Some = 99;
 
         // In the order of the numbers in ItemKind.
@@ -103,32 +105,32 @@ namespace Lantern.Rules
             new Item(ItemKind.Felt, "Felt", ItemGroup.Material, 1, Many),
             new Item(ItemKind.ThreadWax, "Thread wax", ItemGroup.Material, 2, Many),
             new Item(ItemKind.BellBronze, "Bell bronze", ItemGroup.Material, 3, Many),
-            new Item(ItemKind.Workbench, "Workbench", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.Workbench, "Workbench", ItemGroup.Block, 1, Some, placesObject: true),
             new Item(ItemKind.Platform, "Platform", ItemGroup.Block, 1, Many),
             new Item(ItemKind.Springbow, "Springbow", ItemGroup.Weapon, 1, Some),
             new Item(ItemKind.PocketCandle, "Pocket Candle", ItemGroup.Weapon, 1, Some),
             new Item(ItemKind.WalkingKettle, "Walking Kettle", ItemGroup.Weapon, 1, Some),
             new Item(ItemKind.NineSkips, "Nine Skips", ItemGroup.Weapon, 1, Some),
-            new Item(ItemKind.Chest, "Chest", ItemGroup.Block, 1, Many, placesObject: true),
-            new Item(ItemKind.Door, "Door", ItemGroup.Block, 1, Many, placesObject: true),
-            new Item(ItemKind.Table, "Table", ItemGroup.Block, 1, Many, placesObject: true),
-            new Item(ItemKind.Chair, "Chair", ItemGroup.Block, 1, Many, placesObject: true),
-            new Item(ItemKind.Bed, "Bed", ItemGroup.Block, 2, Many, placesObject: true),
-            new Item(ItemKind.PracticeDummy, "Practice dummy", ItemGroup.Block, 1, Many, placesObject: true),
-            new Item(ItemKind.Forge2, "Forge 2", ItemGroup.Block, 1, Many, placesObject: true),
+            new Item(ItemKind.Chest, "Chest", ItemGroup.Block, 1, Some, placesObject: true),
+            new Item(ItemKind.Door, "Door", ItemGroup.Block, 1, Some, placesObject: true),
+            new Item(ItemKind.Table, "Table", ItemGroup.Block, 1, Some, placesObject: true),
+            new Item(ItemKind.Chair, "Chair", ItemGroup.Block, 1, Some, placesObject: true),
+            new Item(ItemKind.Bed, "Bed", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.PracticeDummy, "Practice dummy", ItemGroup.Block, 1, Some, placesObject: true),
+            new Item(ItemKind.Forge2, "Forge 2", ItemGroup.Block, 1, Some, placesObject: true),
             new Item(ItemKind.BrassBar, "Brass bar", ItemGroup.Material, 2, Many),
             new Item(ItemKind.Glass, "Glass", ItemGroup.Block, 1, Many),
             new Item(ItemKind.Brick, "Brick", ItemGroup.Block, 1, Many),
-            new Item(ItemKind.Hook, "Hook", ItemGroup.Block, 2, Many, placesObject: true),
-            new Item(ItemKind.LampPost, "Lamp post", ItemGroup.Block, 2, Many, placesObject: true),
-            new Item(ItemKind.PaperLantern, "Paper lantern", ItemGroup.Block, 2, Many, placesObject: true),
-            new Item(ItemKind.PearlLamp, "Pearl lamp", ItemGroup.Block, 2, Many, placesObject: true),
+            new Item(ItemKind.Hook, "Hook", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.LampPost, "Lamp post", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.PaperLantern, "Paper lantern", ItemGroup.Block, 2, Some, placesObject: true),
+            new Item(ItemKind.PearlLamp, "Pearl lamp", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.SnipperAxe, "Snipper axe", ItemGroup.Other, 2, Some),
             new Item(ItemKind.SnipperHammer, "Snipper hammer", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.RopeShot, "Rope shot", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.RopeShot, "Rope shot", ItemGroup.Other, 2, Many),
             new Item(ItemKind.BellPick, "Bell pick", ItemGroup.Other, 3, Some),
             new Item(ItemKind.Popper, "Popper", ItemGroup.Other, 2, Some, placesObject: true),
-            new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Many, placesObject: true)
+            new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Some, placesObject: true)
         };
 
         public readonly ItemKind Kind;

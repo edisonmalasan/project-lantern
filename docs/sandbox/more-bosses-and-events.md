@@ -34,7 +34,7 @@ A weapon in a line is a promise, not a plan. Its numbers are in [all weapons, st
 - **Digging:** you make its mould. **Building:** a Block in the hole leaves a notch, and a candle with a notch breaks in two. **Light:** a flame close by keeps it soft for longer.
 - **Thread:** hold on to a burning wick and pull it out, like a splinter. Three wicks less, and it sets more slowly.
 - **How it is woken:** it ends Drip Night. Or light the great wick in any Candle Works with 5 lamp oil.
-- **A first win opens:** wax as a liquid to scoop and pour, **moulds** (furniture and statues cast in a hole of your own shape, [how](#casting-in-a-mould)), and *Soft Landing*, an Accessory: once in each fall you land on a cushion of wax.
+- **A first win opens:** *Soft Landing*, an Accessory: once in each fall you land on a cushion of wax. **From step 6 on, when liquid wax comes,** also scooping and pouring it, and **moulds**: furniture and statues cast in a hole of your own shape ([how](#casting-in-a-mould)). Whoever won before has it from then on.
 - **Weapons:**
   - Steel, **Soft Hammer:** its wax head takes the shape of the last thing it hit, and hits like it: stone is heavy, a spring bounces, a wheel rolls on.
   - Shot, **Seal Gun:** thick drops of sealing wax. A Mob that touches a wall stays there, with your seal on it.
@@ -44,15 +44,15 @@ A weapon in a line is a promise, not a plan. Its numbers are in [all weapons, st
 
 #### Casting in a mould
 
-By the Game Designer, 2026-12-24. First guesses. **What the boss does with your hole, you now do yourself.**
+By the Game Designer, 2026-12-24. First guesses. **What the boss does with your hole, you now do yourself.** Step 6: liquid wax comes then, one step after the boss. The great wicks of an earlier win wait in your bag.
 
-1. **Dig a hole** in natural or placed Blocks: closed at the left, the right and below, open above. 2 to 64 free Spots that touch each other, at most 8 wide and 8 deep.
+1. **Dig a hole** in natural or placed Blocks: closed at the left, the right and below, open above. 1 to 64 free Spots that touch each other, at most 8 wide and 8 deep.
 2. **Fill it with liquid wax** to the brim, from a bucket.
 3. **Hang a casting wick in it** (5 for 1 great wick, at the Workbench). After 2 seconds the wax has set and stands beside the hole, on the side you stand on.
 
 | The hole is | You get |
 |---|---|
-| Exactly as wide and as high as a piece of Wax furniture | That piece. If several have this size, you choose |
+| Exactly as wide and as high as a [piece of furniture](filling-gaps.md#how-large-everything-is) | That piece in the Wax theme, or a statue: you choose. If several pieces have this size, among them. What a piece [needs on top](filling-gaps.md#furniture-in-themes-row-95) (a clock its cogs, a lamp its lamp) you still bring |
 | Anything else | A **wax statue** of exactly that shape. You can stand on it, dye it, and pick it up with one swing. It counts as furniture, not as Blocks: no Biome, no wall of a room |
 
 | | |
@@ -496,7 +496,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Its idea** | **Your lamps come back on one by one, in the order in which you put them down, and each throws its flame at you.** So you, and only you, know what comes next. If you put them up in a neat row, the attack is a neat row |
 | **Goal** | Stay standing until the hundredth has burned, about 90 seconds. Each does little harm. Nobody loses a lamp |
 | **End** | They all bow again |
-| **Reward** | **The Lamps' Favour,** for good: a choice in your bag, on or off. While on, every lamp you put down becomes [the right lamp](gear-and-growing.md#the-right-lamp-for-each-biome) for its Biome by itself, and a little brighter: its light reaches a quarter further. So also a bit of Luck in Biomes lit with their own lamps: the +5 of the right lamp, not more |
+| **Reward** | **The Lamps' Favour,** for good: a choice in your bag, on or off. While on, every lamp you put down **looks and shines** like [the right lamp](gear-and-growing.md#the-right-lamp-for-each-biome) of its Biome, in its own size, and counts as it for Luck. Its light reaches a quarter further. **It stays the lamp it is:** it keeps what it can do, gains nothing that the other lamp can do, and whoever takes it up gets back the lamp that was put down. So also a bit of Luck in Biomes lit with their own lamps: the +5 of the right lamp, not more |
 | **Alone** | Always alone. Friends may watch and shout |
 
 **In numbers** (Game Designer, 2026-12-24, first guesses):
@@ -689,7 +689,7 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 |---|---|---|---|---|
 | 1 | Nobody Home | nothing | A first Resident's house | 2 |
 | 2 | **Old Hush** | nothing | Hard ground, Reel, all World Events | 0, 1 |
-| 2 | Drip Night, then The Big Drip | Old Hush | Wax, moulds | 5 |
+| 2 | Drip Night, then The Big Drip | Old Hush | *Soft Landing*; from step 6 liquid wax and moulds | 5 |
 | 2 | The Long Dim | Old Hush | Fish of the late Biomes, early | 5 |
 | 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5 |
 | any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5 |
@@ -773,7 +773,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 
 | Material | From | Used for (so far) | Step |
 |---|---|---|---|
-| Great wick | The Big Drip | its weapons, moulds | 5 |
+| Great wick | The Big Drip | its weapons; moulds from step 6 | 5 |
 | Silver plate | Hold Still | its weapons | 5 |
 | Lift cable | Going Down | its weapons. Crumb swaps it 1 for 1 with silver plate | 6 |
 | Parcel string | Special Delivery | its weapons | 6 |

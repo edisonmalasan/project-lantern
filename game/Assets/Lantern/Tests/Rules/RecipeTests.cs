@@ -12,8 +12,10 @@ namespace Lantern.Tests.Rules
 {
     public sealed class RecipeTests
     {
-        // Two lines of the sheet are no single thing.
-        private const string SnipperTools = "Snipper axe and hammer", Upgrade = "A weapon upgraded to stage 2";
+        // The one named exception to "a line of the sheet names what it makes": "Snipper axe and hammer" gives only the
+        // axe in step 1, because a hammer would do nothing before step 2 (decision 45). The hammer comes then, also for
+        // those who made the axe before.
+        private const string SnipperLine = "Snipper axe and hammer";
 
         [Test]
         public void TheRecipesOfTheGameAndOfTheSheetAreTheSame()
@@ -42,11 +44,15 @@ namespace Lantern.Tests.Rules
                 Assert.IsEmpty(recipe.Makes, "An upgrade makes nothing new.");
                 return $"A weapon upgraded to stage {recipe.UpgradesTo}";
             }
-            if (recipe.Makes.Count == 1)
-                return Item.Of(recipe.Makes[0].Kind).Name;
-            CollectionAssert.AreEqual(new[] { "1 Snipper axe", "1 Snipper hammer" },
-                recipe.Makes.Select(made => $"{made.Count} {Item.Of(made.Kind).Name}"), "Only this line makes two things.");
-            return SnipperTools;
+            Assert.AreEqual(1, recipe.Makes.Count, "A recipe makes one kind of thing.");
+            ItemKind made = recipe.Makes[0].Kind;
+            return made == ItemKind.SnipperAxe ? SnipperLine : Item.Of(made).Name;
+        }
+
+        [Test]
+        public void NothingGivesTheHammerYet()
+        {
+            Assert.IsFalse(Recipe.All.Any(recipe => recipe.Makes.Any(made => made.Kind == ItemKind.SnipperHammer)));
         }
 
         [Test]
@@ -123,10 +129,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void BlocksAndMaterialsGo999ToAPlaceAndAllElse99()
+        public void BlocksMaterialsAndShotsGo999ToAPlaceAndAllElse99()
         {
+            // Platform, brick and glass are Blocks without a BlockKind yet. A lamp has always lain with the Blocks.
+            // A special shot is used up by the hundred.
+            var alsoMany = new[] { "Platform", "Brick", "Glass", "Lamp", "Rope shot" };
             foreach (Item item in Items())
-                Assert.AreEqual(item.Group == ItemGroup.Block || item.Group == ItemGroup.Material ? 999 : 99, item.Largest, item.Name);
+            {
+                bool many = item.Group == ItemGroup.Material || item.Block != BlockKind.None || alsoMany.Contains(item.Name);
+                Assert.AreEqual(many ? 999 : 99, item.Largest, item.Name);
+            }
         }
 
         private static IEnumerable<Item> Items() =>
