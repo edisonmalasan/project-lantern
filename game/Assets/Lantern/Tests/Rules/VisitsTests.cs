@@ -357,37 +357,62 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheHostsOwnBagAlwaysFitsTheWorldWhereverThePowerGoes()
+        public void TheHostsOwnBagAlwaysFitsTheWorldWhereverThePowerGoes([Values] bool withSaver)
         {
             var disk = new PretendDisk();
             SavedCharacter host = NewCharacter("Wren", 0);
             SavedWorld own = NewWorld("Own");
             new Saves(disk).Save(host, Evening);
             new Saves(disk).Save(own, Evening);
+            // How often the World was new already and the character's file still old, after digging and after placing.
+            var between = new int[2];
             for (int session = 0; session < 3; session++)
             {
                 var saves = new Saves(disk);
                 host = saves.OpenCharacter(host.Id).It;
                 own = saves.OpenWorld(own.Id).It;
                 own.Visits.Enter(host, Guid.NewGuid());
-                for (int save = 0; save < 3; save++)
+                var saver = new Saver(saves, host, own);
+                for (int save = 0; save < 4; save++)
                 {
-                    var spot = new Spot(session, save);
-                    host.Bag.Add(Item.Dug(own.World[spot]));
-                    own.World[spot] = own.World[spot].Dug();
+                    // Dig two, place one, dig one.
+                    bool places = save == 2;
+                    int before = Stones(host);
+                    var spot = places ? new Spot(session, 20) : new Spot(session, save);
+                    if (places)
+                    {
+                        int place = Enumerable.Range(1, Bag.Places - 1).First(i => host.Bag[i].Kind == ItemKind.Stone);
+                        Assert.IsTrue(host.Bag.Use(place, host.Bag[place].Thing));
+                        own.World[spot] = own.World[spot].Placed(BlockKind.Stone);
+                    }
+                    else
+                    {
+                        host.Bag.Add(Item.Dug(own.World[spot]));
+                        own.World[spot] = own.World[spot].Dug();
+                    }
                     disk.AfterPowerCut.Clear();
-                    saves.Save(host, own, Evening);
+                    if (withSaver)
+                    {
+                        Saving saving = saver.Ask();
+                        saver.Finish(Evening);
+                        Assert.IsNull(saving.Wrong);
+                    }
+                    else
+                        saves.Save(host, own, Evening);
                     foreach (Dictionary<string, byte[]> cut in disk.AfterPowerCut)
                     {
                         var after = new Saves(new PretendDisk(cut));
                         SavedCharacter character = after.OpenCharacter(host.Id).It;
                         SavedWorld world = after.OpenWorld(own.Id).It;
+                        if (Stones(character) == before && Stones(world) != 400 - before)
+                            between[places ? 1 : 0]++;
                         world.Visits.Enter(character, Guid.NewGuid());
                         Assert.AreEqual(400, Stones(character) + Stones(world), $"session {session}, save {save}");
                     }
                 }
                 own.Visits.Leave(host.Id);
             }
+            Assert.That(between, Is.All.GreaterThan(0), "The power never went between the two files.");
         }
 
         [Test]
@@ -419,6 +444,7 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentException>(() => other.StartVisit(Guid.NewGuid(), visitor.Pack()), "somebody else's");
             Assert.Throws<ArgumentException>(() => other.StartVisit(Guid.Empty, other.Pack()));
             Assert.Throws<InvalidOperationException>(() => visitor.StartVisit(Guid.NewGuid(), visitor.Pack()), "Only on their own PC.");
+            Assert.Throws<InvalidOperationException>(() => SavedCharacter.Visitor(other.Pack()).StartVisit(Guid.NewGuid(), other.Pack()), "Before they enter, too.");
         }
 
         // Whoever crashes

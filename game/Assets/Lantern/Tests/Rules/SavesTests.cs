@@ -761,7 +761,8 @@ namespace Lantern.Tests.Rules
             byte[] next = SavedOften(4).Files[Main];
             foreach (byte[] broken in new[]
             {
-                FromVersion(next, 1, 7), FromVersion(next, 0), WithUnreadableBag(next, 4),
+                // Version 0 with nothing else wrong: it ends with the bag, as version 1 did.
+                FromVersion(next, 2, 7), FromVersion(Convert.FromBase64String(FirstCharacter), 0), WithUnreadableBag(next, 4),
                 AsNumber(next, 4, bytes => BitConverter.GetBytes((ushort)0).CopyTo(bytes, KnownAt)),
                 AsNumber(next, 0), AsNumber(next, -5), AsNumber(next, long.MaxValue), AsNumber(next, long.MinValue),
             })
