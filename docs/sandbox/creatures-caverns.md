@@ -185,7 +185,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *A vein of gold that swims through the rock like a dragon.*
 
-One in the deep Caverns of each World. You think at first it is the find of your life.
+[The whole fight](boss-fights-caverns.md). One in the deep Caverns of each World. You think at first it is the find of your life.
 
 | | |
 |---|---|
@@ -205,7 +205,7 @@ One in the deep Caverns of each World. You think at first it is the find of your
 
 *Two who came down here before you, and have been playing this game for a hundred years.*
 
-The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stage-7--11000-health): they do everything that you do. They dig, build, swing, pull each other out, pass each other things. No last blow: you win them over.
+[What is new in it](boss-fights-caverns.md). The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stage-7--11000-health): they do everything that you do. They dig, build, swing, pull each other out, pass each other things. No last blow: you win them over.
 
 | | |
 |---|---|

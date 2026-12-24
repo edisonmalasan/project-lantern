@@ -93,6 +93,9 @@
  ],
  "mini_bosses": [
   {"name": "The Hedgehog", "stage": 1, "health": 230},
+  {"name": "The Ringing Wood", "stage": 2, "health": 350},
+  {"name": "Old Sandglass", "stage": 2, "health": 350},
+  {"name": "The Mother Lode", "stage": 3, "health": 700},
   {"name": "Night Cart", "stage": 3, "health": 670, "was": 530},
   {"name": "Quick Study", "stage": 2, "health": 350},
   {"name": "The Heavy", "stage": 6, "health": 2200, "was": 1700},

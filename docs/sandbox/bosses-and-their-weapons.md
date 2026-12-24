@@ -87,7 +87,7 @@ These add to the [World sheet](world.md)'s seven rules (section 9): the frame ca
 | Nobody Home | A light, a table and a chair in your bag | Its Slam: every wall shakes | You are inside it |
 | Old Hush | Platforms to reach the Clapper | Toll | It heals if nobody stands in its frame |
 | Lost Property | Junk to throw at it, chosen by you | Heap: it rolls over everything | It comes for the nearest player, and loose ground just feeds it |
-| Neverback | Firm Blocks as brakes on its track | Shed: spines fall through platforms | It climbs any wall and any roof |
+| Neverback | Holes: 2 wide to hide in, 3 wide to stop him | Shed: milestones fall through platforms | At most two Laps in a row: then Shed or Pounce find you in your hole |
 | The Little Minute | Low ledges over the water | Hand: to these fish, ground is water | The shoal swims through your wall |
 | Overdue | Different weapons in your bag | Stamp | The shelves are its walls, and they move |
 | Long Patience | Steps fixed **to its body** | Steam fills any hole | You win only by climbing |
@@ -111,9 +111,10 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 
 ### Neverback · stage 3 · 2,100 health
 
-- **New with Blocks:** its lap round floor, walls and ceiling is a track. **Put a Firm Block in the track and it breaks, but Neverback stumbles** for half a second. Only once each lap, and it comes a little faster afterwards. Brake at the right moment, and it stumbles right under your friend.
-- **Thread:** when it stops on the ceiling, hold its Catch and pull it down.
-- **The World after it:** its road lies across the Dunes and stays.
+- **New: he runs in the open Dunes,** a road rolled up into a wheel, one way only, straight at you. [The whole fight](boss-fights-dunes.md#neverback-new-in-the-open). He no longer runs round a closed room.
+- **New with Blocks:** a hole 2 wide hides you, one 3 wide stops him, and so does a wall of 2 Firm Blocks. One brake counts in each Lap, and it makes him a tenth faster until that Lap ends.
+- **Thread:** when he hangs on the edge of the cliff, hold his Catch and pull him down.
+- **The World after it:** his road lies across the Dunes and stays.
 - **Boss Part, the Catch:** *Good Catch*, an Accessory: hold on to any Firm wall for one second before you slide.
 
 ### The Little Minute · stage 4 · 3,200 health
@@ -480,9 +481,10 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | Lost Property | Drop, from its umbrellas | 0.8 | heavy 68 | Floats 8 up, follows you at 5 a second, falls. 5 wide | 1.5, stuck |
 | Lost Property | Stamp, from its boots | 0.6 | 34 | Four boots in a line, 0.3 s apart, each 2 wide | 1.0 |
 | Lost Property | Splinters | 0.7 | 34 | After glass. A ring 6 wide. Comes when it has lost 150 health within 3 s | 1.0 |
-| Neverback | Lap | 1.2 | heavy 68 | Once round the room, about 82 Blocks, at 16 a second. 3 high | 1.0 |
+| Neverback | Lap | 1.2 | heavy 68 | From left to right through the whole place, 60 Blocks. 6 high at 16 a second, then 5 at 19, then 4 at 22 | 1.0; 3.0 after a brake |
 | Neverback | Shed | 0.7 | 34 | Six spines, each mark 1 wide, 3 Blocks free between two | 0.8 |
 | Neverback | Pounce | 0.8 | heavy 68 | 5 wide, falls 24 a second | 1.6 |
+| Neverback | Unrolls | 1.0 | heavy 68 | 30 long, 1 high, in 0.5 s. Only in front of him | 3.0, he is dizzy |
 | The Little Minute | Hand | 1.2, three ticks | heavy 84 | 14 long, half a circle in 1.2 s | 1.0 |
 | The Little Minute | Wheel | 1.0 | heavy 84 | 7 high, rolls 11 a second. The gap in its rim is 3 wide | 1.2 |
 | The Little Minute | Net | 0.9 | 42 | A ring 8 wide that closes in 1.0 s. Gap 3, alone 5 | 1.0 |
@@ -499,7 +501,7 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | **Old Hush** | His numbers are in `BellSettings.asset`. **Doorways** ([decision 53](../decisions.md)): while somebody stands in one, his next attack is the Toll, as often as it takes. Its rings go 18 far, a doorway ends 16 from the middle; dash through them. **Once the Clapper is broken he has no Toll, with two exceptions:** while somebody stands in a doorway, and in his pair for Very Hard. What you see and hear then: the place of the Clapper stays empty, he swings over and strikes his own rim against the frame, and it sounds dull and cracked. Warning, rings and damage are the same |
 | **Nobody Home** | 700 health. Light, table and chair: each that has stood for 10 s takes 234, once each. A Gust knocks over what nobody stands within 2 Blocks of, and its 10 s begin again. A thread on the stove door keeps it open for 2 s more |
 | **Lost Property** | 2,100 health. It eats 10 Blocks' worth of one kind before the kind counts, and keeps it for 20 s; two kinds at once at most. Silt or rubble: a third slower, and its trail is Slipping. Something soft: asleep for 3 s, once in 20 s. Hat pulled off: it cannot see for 3 s, once in 15 s. **For each pair you did not bring together in the night,** it starts with one portion of umbrellas or boots, two kinds at most |
-| **Neverback** | 2,100 health, the Catch 525. A Firm Block in the track: 0.5 s of stumbling, then a tenth faster until the lap ends. Pulled down by the Catch: stunned for 3 s, once in 12 s. Catch broken: a fifth faster, and every third lap ends with 3 s of lying on its back |
+| **Neverback** | 2,100 health, the Catch 525. A brake (a hole 3 wide and 2 deep, or 2 Firm Blocks): on his side for 3 s, once in a Lap, then a tenth faster until it ends. Pulled down by the Catch: stunned for 3 s, once in 12 s. Catch broken: every third Lap ends with 3 s of lying on his side. A Lap every 8 s, below half every 2 to 8 s |
 | **The Little Minute** | 3,200 health, the Key 800. A fish drops out for every 53 health. The shoal parts at a thread once in each attack and hangs still for 1.5 s, and 0.5 s more after a player alone lets go. Key broken: after every fourth attack all of it lies on the ground for 3 s |
 
 **For the Programmer: what Old Hush's code of today does not do yet**

@@ -122,7 +122,7 @@ No small event breaks a placed Block.
 |---|---|---|---|
 | Nobody Home | A crooked house | 16 × 8 | One always, 30 to 60 blocks from the start |
 | Old Hush | Belfry | 28 × 13 | With the World, Roofline |
-| Neverback | Wheel pit, four stopped wheels | 30 × 16 | With the World, Wheelhouse |
+| Neverback | The Old Road, open Dunes | 60 × 18 | With the World, Singing Dunes |
 | The Little Minute | Flooded tank | 35 × 16 | With the World, Cisterns |
 | Lost Property | The stall | 30 × 14 of open air | On the night |
 | Overdue | Reading room | 24 × 42 | With the World, Locked Library |
@@ -132,7 +132,7 @@ No small event breaks a placed Block.
 | The Two Who Went Up | Tower room | 36 × 22 | With the World, Heartworks top |
 | The Keeper | The Great Clock | 40 × 24 | With the World |
 
-**What stands inside each room**, compared with the attacks: [boss rooms](boss-rooms.md). Where the two differ, that sheet wins (Neverback's pit is 11 high inside).
+**What stands inside each room**, compared with the attacks: [boss rooms](boss-rooms.md). Where the two differ, that sheet wins.
 
 ### The four new ones
 

@@ -1,12 +1,12 @@
 # The boss fights of the first lands
 
-Written 2026-12-25 by the Game Designer (AI), because the user asked for more effort on bosses and mini bosses. Long Meadow, Whitewood, Singing Dunes, Caverns. **First guesses; nothing here is built or played.** How each looks stands in the sheets of the creatures; here is how you fight it. Here are the table of all, the rules that are the same for all, and Great-Uncle Gulp, who is built first. **The others of the Meadow:** [the Hedgehog, Nobody Home, Tall Goodnight](boss-fights-meadow.md). The Whitewood, the Dunes and the Caverns follow, land by land.
+Written 2026-12-25 by the Game Designer (AI), because the user asked for more effort on bosses and mini bosses. Long Meadow, Whitewood, Singing Dunes, Caverns. **First guesses; nothing here is built or played.** How each looks stands in the sheets of the creatures; here is how you fight it. Here are the table of all, the rules that are the same for all, and Great-Uncle Gulp, who is built first. **The others:** [the Long Meadow](boss-fights-meadow.md), [the Whitewood](boss-fights-whitewood.md), [the Singing Dunes](boss-fights-dunes.md), [the Caverns](boss-fights-caverns.md).
 
 **The same for all:** first attack 1.5 s after the boss wakes, 1 s of rest after each, 0.8 s below half health, never the same attack three times in a row. *Open* is how long you can hit it safely afterwards. Health for 1, 2, 3 and 4 players: once, 1⅓, 2 and 2⅔ times.
 
 ## All of them side by side
 
-**No two may share their main idea, and each needs something that only our game can do.** Those marked *later* still get their sheet; the idea stands.
+**No two may share their main idea, and each needs something that only our game can do.**
 
 | Boss | Health | Its main idea, in one line | Only here |
 |---|---|---|---|
@@ -14,14 +14,14 @@ Written 2026-12-25 by the Game Designer (AI), because the user asked for more ef
 | **Nobody Home,** Meadow | 700 | You are inside it, and beat it by moving in | **Building:** a lamp, a table, a chair |
 | **Great-Uncle Gulp,** Meadow | 1,050 | He takes the shape of the hole you dug | **Digging** gives your enemy his body |
 | **Tall Goodnight,** Meadow | 2,100 | Its health is your light: each flame you knock off lights a lamp | **Light;** and it wears a Ghost |
-| **The Ringing Wood,** Whitewood, mini, stage 2, *later* | 350 | It plays you a tune, and you play it back | **The Ghost** rings without being hurt |
-| **Slow Winter,** Whitewood, *later* | 4,000 | He crosses the World for three days and never heals: a journey, no arena | Pits and walls in his way, a **lamp** to warm his hands |
-| **Old Sandglass,** Dunes, mini, stage 2, *later* | 350 | It turns over, and down is up | The **thread** holds you to the ground, a roof catches you |
-| **Neverback,** Dunes, *later* | 2,100 | It can go only one way, and gets shorter as it unrolls | **Blocks** in its track are your brakes |
-| **The Mother Lode,** Caverns, mini, stage 3, *later* | 700 | It swims in rock, and you take the rock away | **Digging** is how you drain its sea |
-| **The Other Two,** Caverns, *later* | 11,000 | They do all that you do | They dig, build and hold **a thread** of their own |
+| **The Ringing Wood,** Whitewood, mini, stage 2 | 350 | It plays you a tune, and you play it back | **The Ghost** rings without being hurt |
+| **Slow Winter,** Whitewood | 4,000 | He crosses the World for three days and never heals: a journey, no arena | Pits and walls in his way, a **lamp** to warm his hands |
+| **Old Sandglass,** Dunes, mini, stage 2 | 350 | It turns over, and down is up | The **thread** holds you to the ground, a roof catches you |
+| **Neverback,** Dunes | 2,100 | **Big, fast, frightening, in the open.** It only goes one way: get down, get up, or be run over | **Digging:** a hole of 2 hides you, one of 3 stops it |
+| **The Mother Lode,** Caverns, mini, stage 3 | 700 | It swims in rock, and you take the rock away | **Digging** is how you drain its sea |
+| **The Other Two,** Caverns | 11,000 | They do all that you do | They dig, build and hold **a thread** of their own |
 
-Two are about digging. In one the hole you make is a mould, in the other what you leave standing is all that counts.
+Three use the spade, each for something else: for Gulp a hole is a mould, for Neverback a shelter or a trap, and with the Mother Lode what you leave standing is all that counts.
 
 ### Great-Uncle Gulp · stage 2 · optional · 1,050 health
 
