@@ -159,14 +159,14 @@ A Popper has a **size** and a **temper.** All of them keep the rules we have: th
 
 | Temper | What it changes | Add to any Popper (Workbench) | Step |
 |---|---|---|---|
-| **Sticky** | Stays where it hits, on walls, ceilings, Mobs | 1 thread wax | 5 |
-| **Bouncy** | Bounces 5 times, each jump two thirds as high | 1 spring for 3 | 5 |
+| **Waxed** | Stays where it hits, on walls, ceilings, Mobs | 1 thread wax | 5 |
+| **Hopping** | Bounces 5 times, each jump two thirds as high | 1 spring for 3 | 5 |
 | **Frost** | Clears nothing: turns water in its square to ice, freezes Wet Mobs | 1 Ice Block | 6 |
 | **Stuffed** | Clears nothing: **fills** its square with silt, only free Spots, never on somebody | 10 silt | 5 |
 | **Thirsty** | Clears nothing: drinks all liquid in its square | 3 felt | 6 |
 | **Quiet** | For Mobs only: ground stays whole, damage as usual | 1 felt | 5 |
 
-**The Long Popper is thrown, not put down.** It flies 14 Blocks at most, sticks where it hits, and 1.5 s later goes off **the way it was flying**, turned to the nearest of eight directions. Each Block it clears must be soft enough: at the first that is too hard, a placed Block, a chest or liquid, the tunnel ends. Whoever stands in the tunnel is pushed along it, 12 a second, and not hurt. Mobs in it are hit like by a Big Popper. *Bouncy* and *Sticky* do nothing for it; the other tempers fill, freeze or drink the same 3 × 12.
+**The Long Popper is thrown, not put down.** It flies 14 Blocks at most, sticks where it hits, and 1.5 s later goes off **the way it was flying**, turned to the nearest of eight directions. Each Block it clears must be soft enough: at the first that is too hard, a placed Block, a chest or liquid, the tunnel ends. Whoever stands in the tunnel is pushed along it, 12 a second, and not hurt. Mobs in it are hit like by a Big Popper. *Hopping* and *Waxed* do nothing for it; the other tempers fill, freeze or drink the same 3 × 12.
 
 One temper for each Popper. **Bottle Rocket** (section 5) and the Street Cannon shoot all of them, so "breaks the ground" or "leaves it whole" is chosen by what you load.
 
@@ -175,7 +175,7 @@ One temper for each Popper. **Bottle Rocket** (section 5) and the Street Cannon 
 | Thing | What it does | Made from | Step |
 |---|---|---|---|
 | **Glow reed** → 6 | Throw it: light 8 Blocks wide for 5 minutes, also under water. Pick it up again | 1 glowbud, 1 glass | 5 |
-| **Sticky, bouncy, finding glow reed** | Sticks. Bounces. Ore, chests, pots and spare flames within 10 Blocks glint through the wall while it glows | + 1 thread wax; + 1 spring for 6; + 1 gem for 6 | 5 |
+| **Waxed, hopping, finding glow reed** | Sticks. Bounces. Ore, chests, pots and spare flames within 10 Blocks glint through the wall while it glows | + 1 thread wax; + 1 spring for 6; + 1 gem for 6 | 5 |
 | **Folding Yard** | While you hold it, the grid of Spots lies over the World, with the width and height from where you pressed | 4 timber, 1 brass | 5 |
 | **Your thread measures too** | With the Yard in the bag, the thread shows its length in Blocks | – | 5 |
 | **Pocket instruments** | Twelve of them, see section 4, third tree | – | 4 to 7 |

@@ -803,7 +803,7 @@ All three come only in their weather, so their special thing drops twice as ofte
 
 | Always | Price | With the face | Price |
 |---|---|---|---|
-| 5 glow reeds, sticky or bouncy | 5 | **Lamp:** a lamp that shines round corners | 60 |
+| 5 glow reeds, waxed or hopping | 5 | **Lamp:** a lamp that shines round corners | 60 |
 | 20 Rope shots | 8 | **Drop:** a bottled echo: throw it, and Mobs go there for 8 s | 10 |
 | 2 Spools | 10 | **Gear:** a drill that lasts ten minutes: twice as fast as your best pick, the same power | 25 |
 | 5 Poppers, any temper | 12 | **Blank:** boots that make no sound (looks and *Felt Soles* in one) | 80 |
