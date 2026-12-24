@@ -276,7 +276,7 @@ The maker sets **44 in a Small World**, in its **step 27** (after the small Biom
 | **Heart** | 8 | 4 in the Under-streets, 4 in the Deep Halls | – |
 | **Light** | 8 | the same | – |
 
-- On solid floor, **30 or more apart,** none within 40 of the start, none in a reserved rectangle.
+- Its [whole size](filling-gaps.md#how-large-everything-is) free (Heart and Light 1 × 2, Mob statues 2 × 2), on solid floor, **30 or more apart,** none within 40 of the start, none in a reserved rectangle.
 - A statue can be picked up and carried home. So what is found is all there is in that World.
 - **Check C54:** 12, 16, 8 and 8, each reached with a round trip.
 

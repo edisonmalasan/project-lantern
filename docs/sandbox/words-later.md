@@ -15,6 +15,7 @@ For [when a newer game opens an older World](first-world-maker.md#9-when-a-newer
 | `world.built.crates` | What stood there is in crates at the start lamp. | Only if there was something |
 | `world.older` | This World is older than some places: | The names stand below it, one to a line |
 | `world.older.only_new` | You find them only in a new World. | Under the names |
+| `world.older.elsewhere` | What they hold turns up in other chests. | Under that |
 | `world.older.enough` | Nothing you need is missing here. | Under that, always |
 | `world.moved_you` | Something was built where you stood. | A player who stood or logged out there |
 | `world.moved_you.do` | You are at the start lamp now. | |
