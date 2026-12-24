@@ -1,0 +1,5 @@
+# New heads for the players
+
+**The user does not want a lantern or a lamp for a head** (2026-12-24, 19:10). Everything else about the character is open to keep: body, coats, moves, the four outlines and colours, the hit box.
+
+[ideas.html](ideas.html) shows four directions, each with all four players, their black outlines and five moves: living flames, night animals, wind-up toys, hooded wanderers. Sketches by the Producer (AI), drawn with the game's own body from `docs/design-system/art/lantern-art.js`; `heads.js` holds only the heads. **The user has not chosen yet.** Until then nobody draws new pictures of a player, and nothing in the game changes.

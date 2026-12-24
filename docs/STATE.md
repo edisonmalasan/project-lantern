@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 19:10**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 19:20**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -29,17 +29,21 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 2455cf9 (bd3bf14 and one line of a test) | QA passed. Merge when run 51560821809 is counted and nothing is missed |
 | #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | QA passed. Merge when its ten lists are counted. Two entries were not noticed (visits, saved-finds); neither changes the game, and #47 mends both. File version 4 |
 | #47 falling and getting up in a dug World | Gameplay Programmer | `feat/falling-rules` | QA failed it at 227e35e: a Ghost can pass through a wall or leave the World, one search is too slow in a tall World. Being mended. File version 5, so after #51. Brings the mends of two entries of #51 that were not noticed |
-| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. The mend, `fix/box-notes`, starts at 20:32: the worker's account is at its limit. Goes in after #53; run 51565419379 to be counted |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended on `fix/box-notes`. Goes in after #53; run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/weapon-rules-4` | After the mend of #54 |
 | #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed the code; the comparison with the ticket's text follows after 19:30. Merge after #51, when run 51571262225 is green and 51571262160 (173 entries) is counted |
 | #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's three small notes on #61 |
 | Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | After `fix/find-each-other-notes` |
 
+### Waiting for the user's choice: a new head for the players
+
+**No lantern or lamp as a head,** said the user on 2026-12-24. Four directions are drawn: [new heads](concepts/heads/README.md). When one is chosen, the Art Director and the Artist make it, and design.md, the design system and the words follow. The rules do not change.
+
 ### Next, in this order
 
 1. The three small notes of QA on #55 (`fix/find-each-other-notes`). Those on #50 are in; the full run of its list, 51571202224, still has to be read.
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
-3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Its open questions are with the Game Designer (from 20:32) and the Writer (Q17); GitHub tickets are opened when they are answered.
+3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Open: the Writer's Q17, and the Lead Programmer's look at the Reel. Then the GitHub tickets are opened.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
 ## What only the user can do
