@@ -23,6 +23,8 @@ namespace Lantern.Rules
     /// any height. A place is named by the left one of the Spots it takes up, in the row of its feet. A slope or a
     /// half fills its Spot.
     ///
+    /// One that hops goes the same ways in hops: over ground as far as its HopShape says, up and over gaps as the others.
+    ///
     /// It reads the World as it is at every call and remembers nothing, so what was dug or placed counts at once. No
     /// chance and no clock: the same Blocks and the same bodies give the same answer on every PC.
     /// </summary>
@@ -52,8 +54,8 @@ namespace Lantern.Rules
         /// </summary>
         public static MobWay Way(World world, Mob mob, Spot from, Body player)
         {
-            if (!mob.Walks)
-                throw new ArgumentException("It does not walk.", nameof(mob));
+            if (!mob.Walks && mob.Hop == null)
+                throw new ArgumentException("It neither walks nor hops.", nameof(mob));
             if (!world.Contains(from))
                 return new MobWay(false, from);
             Spot stands = WhereItLands(world, mob, from);
@@ -68,8 +70,8 @@ namespace Lantern.Rules
         /// </summary>
         public static MobWay Away(World world, Mob mob, Spot from, IReadOnlyList<Body> players)
         {
-            if (!mob.Walks)
-                throw new ArgumentException("It does not walk.", nameof(mob));
+            if (!mob.Walks && mob.Hop == null)
+                throw new ArgumentException("It neither walks nor hops.", nameof(mob));
             if (!world.Contains(from) || players.Count == 0)
                 return new MobWay(false, from);
             Spot stands = WhereItLands(world, mob, from);
@@ -134,6 +136,15 @@ namespace Lantern.Rules
             {
                 JumpUp = JumpUp, JumpAcross = 1, DashAcross = JumpOver + 2 - mob.Columns, FarOnlyOverGaps = true
             };
+            if (mob.Hop != null)
+            {
+                // The widest gap in places: one Mob two wide stands on either side of a gap of 2, with one place between.
+                int gaps = JumpOver + 1 - mob.Columns;
+                gait = new Walker.Gait
+                {
+                    JumpUp = JumpUp, JumpAcross = 1, DashAcross = Math.Max(mob.Hop.Far, gaps + 1), GapsAcross = gaps, FarthestFirst = true
+                };
+            }
             return new Walker(world, area, mob.Columns, gait).From(from, digs: false);
         }
 
@@ -144,6 +155,15 @@ namespace Lantern.Rules
             while (row > 0 && !world[new Spot(column, row - 1)].CarriesFeet)
                 row--;
             return row;
+        }
+
+        /// <summary>Whether it has room at every place from this one's column to that one, so many rows higher.</summary>
+        internal static bool HasRoom(World world, Mob mob, Spot from, int toColumn, int higher)
+        {
+            for (int x = Math.Min(from.X, toColumn); x <= Math.Max(from.X, toColumn); x++)
+                if (!HasRoom(world, mob, new Spot(x, from.Y + higher)))
+                    return false;
+            return true;
         }
 
         internal static bool HasRoom(World world, Mob mob, Spot at)

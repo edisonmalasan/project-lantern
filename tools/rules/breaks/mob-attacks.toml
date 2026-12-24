@@ -97,8 +97,8 @@ new = '9 - moth.Gone'
 [[break]]
 name = "a rush lasts until it is over"
 file = "game/Assets/Lantern/Rules/AttackShape.cs"
-old = ', float.PositiveInfinity)'
-new = ', 0)'
+old = 'base(far, Above0(speed, nameof(speed)), float.PositiveInfinity)'
+new = 'base(far, Above0(speed, nameof(speed)), 0)'
 
 [[break]]
 name = "only a danger can be over"
