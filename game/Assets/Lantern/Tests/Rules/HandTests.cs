@@ -204,7 +204,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { 1, 2, 3, 1, 2, 3, 1, 2, 3 }, Beating(Enumerable.Repeat(-0.05, 8).ToArray()));
 
         [Test]
-        public void AKnockbackForgetsThePressTheHoldAndTheBeat()
+        public void AFallForgetsThePressTheHoldAndTheBeat()
         {
             Tap(Began);
             Press(Began + Use);
@@ -241,7 +241,8 @@ namespace Lantern.Tests.Rules
         {
             hand = new Hand(Slow);
             Press(Began);
-            heard.AddRange(hand.Break(Began + 0.1));
+            heard.AddRange(hand.Knockback(Began + 0.1));
+            Release(Began + 0.11);
             Advance(Began + 2);
 
             Assert.AreEqual("Started 1/1 0.00, BrokenOff 1/1 0.10, Ready 1/1 0.30", Said());
@@ -283,6 +284,192 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(41, first.Press(Began)[0].Use);
             Assert.AreEqual(42, second.Press(Began)[0].Use);
+        }
+
+        private void Bow() => hand = new Hand(Weapon.Springbow);
+        private void Candle() => hand = new Hand(Weapon.PocketCandle);
+        private void Dash(double at) => heard.AddRange(hand.Dash(at));
+        private void Knockback(double at) => heard.AddRange(hand.Knockback(at));
+
+        [Test]
+        public void TheBowClicksThreeTimesAndStaysTight()
+        {
+            Bow();
+            Press(Began);
+            Advance(Began + 10);
+
+            Assert.AreEqual("Started 1/1 0.00, Click 1/1 0.15, Click 1/2 0.30, Click 1/3 0.45", Said());
+        }
+
+        // On the step before and after each click.
+        [TestCase(0.14, 1, 0.15)]
+        [TestCase(0.16, 1, 0.16)]
+        [TestCase(0.28, 1, 0.28)]
+        [TestCase(0.30, 2, 0.30)]
+        [TestCase(0.44, 2, 0.44)]
+        [TestCase(0.46, 3, 0.46)]
+        [TestCase(3.0, 3, 3.0)]
+        public void TheShotIsAsStrongAsTheClicksHeard(double let, int strength, double left)
+        {
+            Bow();
+            Press(Began);
+            Release(Began + let);
+            Advance(Began + 5);
+
+            HandEvent shot = heard.Single(one => one.Kind == HandEventKind.Blow);
+            Assert.AreEqual(strength, shot.Strength);
+            Assert.AreEqual(Began + left, shot.At, 1e-9);
+            Assert.AreEqual(Began + left + 0.22, heard.Single(one => one.Kind == HandEventKind.Ready).At, 1e-9);
+        }
+
+        [Test]
+        public void ATapShootsByItselfAtTheFirstClick()
+        {
+            Bow();
+            Tap(Began);
+            Advance(Began + 2);
+
+            Assert.AreEqual("Started 1/1 0.00, Click 1/1 0.15, Blow 1/1 0.15, Over 1/1 0.15, Ready 1/1 0.37", Said());
+        }
+
+        [Test]
+        public void ARememberedTapShootsAfterTheRest()
+        {
+            Bow();
+            Tap(Began);
+            Tap(Began + 0.30);
+            Advance(Began + 2);
+
+            Assert.AreEqual(new[] { 0.15, 0.52 }.Sum(), heard.Where(one => one.Kind == HandEventKind.Blow).Sum(one => one.At - Began), 1e-9);
+            Assert.AreEqual(2, Swings().Length);
+        }
+
+        [Test]
+        public void AButtonHeldThroughTheRestWindsAgain()
+        {
+            Bow();
+            Tap(Began);
+            // Too early to be remembered, but holding is how a bow is wound.
+            Press(Began + 0.17);
+            Advance(Began + 0.53);
+
+            Assert.AreEqual(Began + 0.37, heard.Last(one => one.Kind == HandEventKind.Started).At, 1e-9);
+            Assert.AreEqual(Began + 0.52, heard.Last(one => one.Kind == HandEventKind.Click).At, 1e-9);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ADashOrAKnockbackLetsTheSpringGoAndAHeldButtonWindsFromTheBeginning(bool knocked)
+        {
+            Bow();
+            Press(Began);
+            if (knocked)
+                Knockback(Began + 0.35);
+            else
+                Dash(Began + 0.35);
+            Advance(Began + 0.75);
+
+            Assert.AreEqual("Started 1/1 0.00, Click 1/1 0.15, Click 1/2 0.30, BrokenOff 1/1 0.35, " +
+                "Ready 1/1 0.55, Started 2/1 0.55, Click 2/1 0.70", Said());
+        }
+
+        [Test]
+        public void AFallLetsTheSpringGoForGood()
+        {
+            Bow();
+            Press(Began);
+            heard.AddRange(hand.Break(Began + 0.35));
+            Release(Began + 1);
+            Advance(Began + 2);
+
+            CollectionAssert.IsEmpty(Swings());
+            Assert.AreEqual(1, heard.Count(one => one.Kind == HandEventKind.Started));
+        }
+
+        [Test]
+        public void ATapOfTheCandleThrowsOneFlame()
+        {
+            Candle();
+            Tap(Began);
+            Advance(Began + 5);
+
+            Assert.AreEqual("Started 1/1 0.00, Blow 1/1 0.04, Over 1/1 0.04, Ready 1/1 0.36", Said());
+        }
+
+        [Test]
+        public void HoldingTheCandleMakesItGlowAndLettingGoThrowsTheSecondFlameAtOnce()
+        {
+            Candle();
+            Press(Began);
+            Advance(Began + 5);
+            Release(Began + 5);
+            Advance(Began + 7);
+
+            Assert.AreEqual("Started 1/1 0.00, Blow 1/1 0.04, Over 1/1 0.04, Ready 1/1 0.36, Glow 1/1 0.44, " +
+                "Started 2/2 5.00, Blow 2/2 5.00, Over 2/2 5.00, Ready 2/2 5.32", Said());
+        }
+
+        [TestCase(0.43, 1)]
+        [TestCase(0.44, 2)]
+        public void TheCandleMustBeHeld040AfterTheFirstFlame(double let, int flames)
+        {
+            Candle();
+            Press(Began);
+            Release(Began + let);
+            Advance(Began + 2);
+
+            Assert.AreEqual(flames, Swings().Length);
+        }
+
+        [Test]
+        public void AFingerThatLeftTheCandleStartsTheHoldAgain()
+        {
+            Candle();
+            Press(Began);
+            Release(Began + 0.3);
+            Press(Began + 0.4);
+            Release(Began + 0.6);
+            Advance(Began + 2);
+
+            CollectionAssert.AreEqual(new[] { 1, 1 }, Swings());
+        }
+
+        [Test]
+        public void ADashDoesNotEndTheGlow()
+        {
+            Candle();
+            Press(Began);
+            Dash(Began + 0.2);
+            Dash(Began + 0.6);
+            Release(Began + 1);
+
+            CollectionAssert.AreEqual(new[] { 1, 2 }, Swings());
+        }
+
+        [TestCase(0.2)]
+        [TestCase(0.6)]
+        public void AKnockbackEndsTheGlowAndNoSecondFlameFlies(double at)
+        {
+            Candle();
+            Press(Began);
+            Knockback(Began + at);
+            Release(Began + 1);
+            Advance(Began + 2);
+
+            CollectionAssert.AreEqual(new[] { 1 }, Swings());
+        }
+
+        [Test]
+        public void ADashInTheCandlesStartLeavesNothing()
+        {
+            Candle();
+            Press(Began);
+            Dash(Began + 0.02);
+            Advance(Began + 1);
+            Release(Began + 1);
+
+            CollectionAssert.IsEmpty(Swings());
+            CollectionAssert.DoesNotContain(heard.Select(one => one.Kind), HandEventKind.Glow);
         }
 
         [Test]

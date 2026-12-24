@@ -14,7 +14,11 @@ namespace Lantern.Rules
         /// <summary>The rest has ended.</summary>
         Ready,
         /// <summary>A dash or a knockback broke off the start: there is no blow.</summary>
-        BrokenOff
+        BrokenOff,
+        /// <summary>A wound weapon is tighter.</summary>
+        Click,
+        /// <summary>The candle is ready for a second flame.</summary>
+        Glow
     }
 
     public readonly struct HandEvent
@@ -108,7 +112,10 @@ namespace Lantern.Rules
             return events;
         }
 
-        /// <summary>A knockback, a fall, a heal, a snare or the pause menu: it forgets the button and the beat as well.</summary>
+        /// <summary>A knockback breaks a start off as a dash does, and puts out the candle's glow.</summary>
+        public IReadOnlyList<HandEvent> Knockback(double at) => throw new NotImplementedException();
+
+        /// <summary>A fall, a heal, a snare or the pause menu: it forgets the button and the beat as well.</summary>
         public IReadOnlyList<HandEvent> Break(double at)
         {
             List<HandEvent> events = Run(at);
