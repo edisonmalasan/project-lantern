@@ -1065,7 +1065,8 @@ namespace Lantern.Tests.Rules
             Dictionary<byte, byte[]> good = OneOfEachWithWeapons(reed, mob).ToDictionary(request => request[0]);
             reed.ToHost.Cut();
             int answers = reed.ToGuest.Sent.Count;
-            wick.Guest.WeaponUsed += blow => Assert.Fail("a use that cannot be");
+            int uses = 0;
+            wick.Guest.WeaponUsed += blow => uses++;
             // Behind kind, stay, number and place, which are 15 bytes.
             byte[] nan = BitConverter.GetBytes(float.NaN), never = BitConverter.GetBytes(double.PositiveInfinity);
             Bad(24, 4, 255, 255);
@@ -1093,9 +1094,11 @@ namespace Lantern.Tests.Rules
             host.Hear(1, good[26].Take(15).Append((byte)0).ToArray());
             host.Hear(1, good[26].Take(15).Append((byte)33).Concat(Enumerable.Range(0, 33).SelectMany(i => good[26].Skip(16))).ToArray());
             Assert.AreEqual(answers, reed.ToGuest.Sent.Count);
+            Assert.AreEqual(0, uses, "a use that cannot be");
             // Each was dropped for that alone.
             foreach (byte kind in new byte[] { 24, 26, 27, 28, 31 })
                 host.Hear(1, good[kind]);
+            Assert.AreEqual(1, uses);
             Assert.Greater(reed.ToGuest.Sent.Count, answers);
 
             void Bad(byte kind, int at, params byte[] what)
@@ -1209,8 +1212,14 @@ namespace Lantern.Tests.Rules
             }
             here[3].Guest.MobGone += (mob, last, how) => beaten += how == MobEnd.Beaten ? 1 : 0;
             var lately = new Dictionary<int, Blow>();
+            var later = new List<(double Time, Action Do)>();
             Fight(40, () =>
             {
+                foreach ((double Time, Action Do) due in later.Where(one => one.Time <= now).ToList())
+                {
+                    later.Remove(due);
+                    due.Do();
+                }
                 while (Mobs.Ids.Count() < 4)
                     Dummy(158 + random.Next(10), 60);
                 host.SeeBoss(Hush.Number, new Body(155 + random.Next(12), Ground + 3, 2.4f, 3.2f), null);
@@ -1236,6 +1245,7 @@ namespace Lantern.Tests.Rules
                             pc.Guest.Bat(blow.Use, 1 + random.Next(4), lastUse - random.Next(4), random.Next(2),
                                 new StoneBat(0, pc.Body.X, pc.Body.Y, 1, 0, false, now, 0), pc.Body);
                             break;
+                        case 13: LeaveAsOneShould(pc, (LeftThing)(1 + random.Next(3))); break;
                     }
                 }
                 if (random.Next(100) == 0)
@@ -1262,6 +1272,25 @@ namespace Lantern.Tests.Rules
                 AssertTheSameStands(pc);
                 AssertTheSameMobs(pc);
                 AssertTheSameCharacter(pc);
+            }
+
+            // By chance alone nobody gets the second flame, or the right weapon at the right time.
+            void LeaveAsOneShould(Pc pc, LeftThing what)
+            {
+                int way = random.Next(2) * 2 - 1;
+                var floor = new Spot((int)Math.Floor(pc.Body.X) + way * (1 + random.Next(2)), Ground - 1);
+                if (what == LeftThing.Flame)
+                {
+                    Swing(pc, ItemKind.PocketCandle, 1, way);
+                    later.Add((now + 0.5, () =>
+                    {
+                        int use = Swing(pc, ItemKind.PocketCandle, 2, way).Use;
+                        later.Add((now + 0.3, () => pc.Guest.Leave(what, use, floor, pc.Body, CellSide.Top)));
+                    }));
+                    return;
+                }
+                int one = Swing(pc, what == LeftThing.Lamp ? ItemKind.StreetLamp : ItemKind.GrumpyBox, 1, way).Use;
+                later.Add((now + 0.4, () => pc.Guest.Leave(what, one, new Spot(floor.X, Ground), pc.Body)));
             }
         }
     }
