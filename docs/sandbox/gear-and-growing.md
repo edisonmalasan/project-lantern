@@ -107,7 +107,7 @@ All together would be 95, so nobody needs all. Time runs only while you play, an
 | 9 | **Sun pick** | 8 | 10 medal brass, 8 dawn metal | 7 | 5 | star brass | 8 |
 | 10 | **Quarter picks**, four that look different and dig the same | 8 | 8 quarters of one kind, 6 dawn metal | 8 | 6 | – and reach +2 | 8 |
 
-Speeds are Blocks a second, as in the weapons sheet. Ground of the pick's own hardness from 3 up goes at **two thirds of Firm.** Never opened by any pick: boss frames, and star brass before All About Me. (In that fight, the rings count as hardness 7.)
+Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or more goes at **two thirds of Firm** while the pick's power is not above that hardness; a stronger pick digs it at the full Firm speed ([decision 41](../decisions.md)). Never opened by any pick: boss frames, and star brass before All About Me. (In that fight, the rings count as hardness 7.)
 
 **In the same power, other shapes**
 
@@ -436,7 +436,7 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 7 |
 | **Dry Socks** | W | Walk on water and wax | 1 water pearl, 1 siltweed | 5 |
 | **Box Tide** | W | Drowned boxes come a third sooner | 1 riveted plate, 1 fishing bait, 1 siltweed | 6 |
-| **Upside** | W | **You fall up.** Press jump twice on the ground to turn it round and back. Lasts 2 minutes | 1 undo water, 2 gale poppies | 8 |
+| **Upside** | W | **You fall up.** Down and jump on solid ground turns it round and back. Lasts 2 minutes | 1 undo water, 2 gale poppies | 8 |
 | **Light potion** | – | 4 Light at once, then none for 45 s | 2 glowbuds, 1 lamp oil | 5 |
 | **Rest potion, strong** | – | 40% instead of 30, same wait. From stage 6 | 2 rootfruit, 1 gale poppy | 7 |
 | **Home potion** | – | To your bed, after 1 s. Not while a boss is awake | 1 lampcap, 1 stamp | 5 |
@@ -736,7 +736,7 @@ The others borrow from the boss of the same stage. Those pairs belong to the tic
 
 | Gap | Rule | Step |
 |---|---|---|
-| Saved sets with one press | F1, F2, F3; on a controller hold View and D-pad. Outside a fight | 4 |
+| Saved sets with one press | F1, F2, F3; on a controller hold LB and D-pad ([keys](screens-two.md)). Outside a fight | 4 |
 | A sign for every 100 beaten | A drawer in the notebook. Take as many as you have earned, at 50 more each time another one. Nothing lies in the bag until you ask | 4 |
 | Brewing saves something | At a **Brewing Shelf with a lamp and a chair** beside it: each ingredient is saved 1 in 3 (with Luck) | 5 |
 | Chute and sorting arm | Chute: 4 lead pipes, 1 cog. Draws in what lies within 2 Blocks above its mouth and puts it into the chest below. Sorting arm: 2 cogs, 2 springs, 2 cold iron | 5 |

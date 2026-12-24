@@ -38,7 +38,7 @@ The user wants every feature of the [Terraria list](../research/terraria-feature
 |---|---|---|---|
 | 1 | Counting Blocks for the Biome; marks for sick, off and placed | Half Blocks in the saved format | A boss may ask how much anybody moved |
 | 2 | – | Brush, roller, scraper | – |
-| 3 | The wind as a number, Spray, five traps, spreading before the Turning Point, the two halves of a World | – | The bar for Events |
+| 3 | The wind as a number, Spray, five traps, spreading before the Turning Point, the two halves of a World | – | The full bar for Events (its plain form, a face, a name and a count, comes in step 2 with the Night of Lost Things) |
 | 4 | – | – | – |
 | 5 | Towns, places of remembrance, six more traps | Threads, levers, pumps, lamps, coatings, decorating, the fishing number, small animals | Drip Night, The Long Dim, The Wrong Drum, One Lamp Too Many, Opening Night (A Comedy) |
 | 6 | The great stripe, storms, falling lights, chalk and bellows | Fishing in wax | All Aboard |

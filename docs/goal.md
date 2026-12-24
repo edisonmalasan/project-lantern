@@ -4,7 +4,7 @@
 
 ## In the user's own words
 
-Set by the user on 2026-12-23, 23:48:
+Set by the user on 2026-12-23, 23:48, and again in the same words on 2026-12-24, 08:10:
 
 > Okay then continue leading (as you are the Producer/Lead) this game project with the "docs\agents\team.md" and here is the full feature terraria has "docs\research\terraria-features.md" that i want to fully adapt in our game. I also approve in using Unity's cloud if its free and possible. Follow mattpocock workflow (SDD, TDD and more) and ill leave the decisions to you since i trust you. We can also remove the part where it would be tested by my friends. I will be testing it myself if its fully done. For now QA Test agent is enough for testing. Don't make mistakes and mega swarm it. Save this goal in "\docs\goal.md" so that we can retrieve whenever it will be lost
 
@@ -40,13 +40,13 @@ While Unity cannot run, the team writes rules that can be checked without it, te
 
 ## A machine for Unity
 
-The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running. Any **one** of these is enough:
+The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running, and again at 00:47 on 2026-12-24 during a long loop of rule tests. Those loops now run on GitHub's machines ([decision 42](decisions.md)). Any **one** of these is enough:
 
 1. **This PC, repaired:** its memory tested or replaced ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash.
 2. **Unity's own cloud, Build Automation:** it runs the tests and makes the Windows build on Unity's machines. The price list seems to give about 200 free Windows minutes a month, enough for two or three full runs. **The user has agreed to it if it is free.** Checked on 2026-12-24: Unity answers that the free share is used up, although we never used it. Most likely the free plan must first be switched on for the account, which only the user can do (cloud.unity.com, Build Automation). If it asks for a card: stop. The steps after that are in [#15](https://github.com/edisonmalasan/project-lantern/issues/15).
 3. **Another Windows PC,** borrowed. Unity may run on only one PC at a time for each person.
 
-**Not used:** GitHub's machines with the free Unity licence. Unity's manual does not support activating it that way, and Unity's own workflow file asks for a paid serial number.
+**Not used for Unity:** GitHub's machines with the free Unity licence. Unity's manual does not support activating it that way, and Unity's own workflow file asks for a paid serial number.
 
 **The Game Director's quality bar**, checked in the running game:
 
