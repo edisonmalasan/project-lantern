@@ -149,7 +149,7 @@ By the Art Director, 2026-12-24. **On paper and in one test picture; nothing her
 
 ### The layers, from far to near
 
-**Follows** says how much a layer goes along with the camera, as in `RoomLook`: 1 stays with it, as if endlessly far away; 0 stays in the World. It counts sideways and up and down. *G* is the height of the street, 80 in the first World.
+**Follows** says how much a layer goes along with the camera, as in `RoomLook`: 1 stays with it, as if endlessly far away; 0 stays in the World. It counts sideways and up and down. *G* is the height of the street, 80 in the first World. **"Seen from the street" means: with the camera's middle at G + 5.** At any other height each layer has moved by its share.
 
 | Layer | Shows | Follows | Its place, seen from the street | Comes again after |
 |---|---|---|---|---|
@@ -162,14 +162,14 @@ By the Art Director, 2026-12-24. **On paper and in one test picture; nothing her
 | Ground and back wall | | 0 | | |
 
 - **`mist`,** one soft strip, lies before `city-far`, before `city` and before and over `roofs`, and moves with the layer behind which it stands. So it is palest just where the players are, and the foot of a tower is never seen.
-- **The clock's own rule:** it stands `6 x (camera - middle) / (half the World's width)` Blocks to the other side of the screen's middle. At the west end it is on the right, at the east end on the left, at the start in the middle. So in a World of any width it is always on the screen, and always points the way home. Up and down it follows by 0.95.
+- **The clock's own rule:** it stands `6 x (camera - middle) / (half the World's width)` Blocks to the other side of the screen's middle. *Middle* is the middle of the World's width, which is also where players start. Should a World ever start elsewhere, its start column counts instead, and the clock never goes further out than 6. At the west end it is on the right, at the east end on the left, at the start in the middle. So in a World of any width it is always on the screen, and always points the way home. Up and down it follows by 0.95.
 - **The hands are pictures of their own.** In step 1 they stand at one minute to midnight. When time comes, they turn, and the moon dial gets its place on the clock.
 - Each PC does this for its own camera. Nothing is sent.
 
 ### How it repeats without a seam
 
 - A layer is drawn so that its right end runs on in its left end. What reaches over one end is drawn at the other end too.
-- **Every layer is wider than a screen** (25 Blocks), so nothing is seen twice at once. The same towers come back after 160 Blocks of walking, the roofs after 116, `city-far` after 267, and never all together. That is enough for 400 Blocks, and for 2,000, where each Biome brings a view of its own.
+- **Every layer is wider than a 16 : 9 screen** (25 Blocks), so nothing is seen twice at once. No screen shows more than that ([decision 66](../decisions.md)): a wider one gets dark bars. The cave is only seen through holes, which are much narrower than its 32. Sky and mist are stretched to any width. The same towers come back after 160 Blocks of walking, the roofs after 116, `city-far` after 267, and never all together. That is enough for 400 Blocks, and for 2,000, where each Biome brings a view of its own.
 - In Unity: one flat shape for each layer, two repeats wide, the picture set to repeat sideways, and moved on by a whole repeat when it runs out. Two pictures laid side by side can show a hair-thin line.
 
 **Today's five pictures were made for one room.** Measured, as the step from the right end to the left end, beside the steps between neighbours inside the picture (0 to 255):
@@ -187,7 +187,7 @@ By the Art Director, 2026-12-24. **On paper and in one test picture; nothing her
 ### Above and below
 
 - The first World ends at 120, so the camera gets to 113, 33 above the street. Going up, the roofs sink out of the picture first, then the city, until its tops are at the lower edge of the screen. **The wave and the clock stay.** So nothing more is needed above the city, and the High Spray (from step 7) works with the same layers. Near the real Great Clock the far one fades out.
-- **The World's height decides city or cave,** not the camera: at 72 and above it is the city, at 66 and below the far cave, and between them one fades into the other. That is where the Roofline ends (67 to 73). For other Worlds: 8 and 14 below G.
+- **The World's height decides city or cave,** not the camera: **the city begins at the row where daylight may come in,** one above the lowest ground surface of that World (`skyFrom` in the rules of light). Six rows lower and below it is the far cave, and between them one fades into the other. If the lowest surface is 76: city from 77, cave up to 71. One row for both, so a hole that shows the whole city also lets in its light. (Changed on 2026-12-24 with the Lead Programmer; before it was 72 and 66.)
 
 ### The Bright and the Dim
 
@@ -203,7 +203,7 @@ Ground is ink, 0.18, and the pale line on tops 0.91. **So the view is always lig
 
 ### Through a hole in a back wall
 
-- **You see the far cave:** two layers of old arches, `cave-far` (follows 0.85) and `cave-near` (0.6), with mist between them. Each arch is pointed above and below and grows out of the one under it, so they repeat **up and down** as well, every 16 Blocks, for any depth.
+- **You see the far cave:** two layers of old arches, `cave-far` (follows 0.85) and `cave-near` (0.6), with mist between them. Each arch is pointed above and below and grows out of the one under it, so they repeat **up and down** as well, every 16 Blocks, for any depth. They are placed from row G / 2, 40 in the first World.
 - No clock, no windows, no wave. A lit window down there would look like somebody to visit.
 - **The hole shines by itself, faintly,** also where no lamp is lit. It is not a light: it lights no ground and no wall and does not count for Mobs or for the rules of light. So the darkness is laid over ground, back walls and things, but not over the view. A Mob in front of a hole is seen as a dark shape, and that is welcome.
 - **The first World has no such holes yet:** its maker puts a back wall in every cell below the street, and nobody can take one down before step 2. My wish to the Level Designer: **one torn hole in each of the 14 large chambers,** 5 to 9 wide and 3 to 5 high, at least 2 above the floor, not behind a ledge or a hook. Without them the far cave need not be drawn for step 1.
