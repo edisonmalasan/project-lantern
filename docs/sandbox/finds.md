@@ -142,7 +142,7 @@ So a fifth to a half of M.
 | **Beyond 300** | From step 8 on a further one goes into your bag, for [undo water](gear-and-growing.md#seven-upgrades-for-good). Before that it stays where it is |
 | **In the first World** | 1, surely, in a lower chamber: 120 health, as stage 2 expects |
 | **In a Small World** | **12 from step 3 on,** all in the layers and places that exist then and reached with that step's tools, because a World is never made again: Roofline 2, Under-streets 4, Deep Halls 6. That is 2 more than anybody needs. [Where each stands](places-two.md#ember-ore-and-the-twelve-spare-flames) is the Level Designer's |
-| **On top, in Worlds made later** | 1 in the High Spray (from step 7), 1 in the Low Fires (from step 8): 14 together. Nobody needs them for health; they are for undo water. An older World has none of these and loses nothing: it [makes a new one](gear-and-growing.md#seven-upgrades-for-good) at a Falling Hour once your health is full |
+| **On top, later** | 1 in the High Spray (from step 7), 1 in the Low Fires (from step 8): 14 together. Nobody needs them for health; they are for undo water. [An older World gets them too](#the-two-layers-that-wake-later), when that layer gets its finds. More of them: [make a new one](gear-and-growing.md#seven-upgrades-for-good) at a Falling Hour once your health is full |
 | **Luck** | Never touches it |
 
 ### The rare find: how many
@@ -152,16 +152,58 @@ So a fifth to a half of M.
 | | Rare finds | Wicks | Flames | Together | One in about |
 |---|---|---|---|---|---|
 | World of step 3 (all five layers, about 1,200,000 Blocks) | 10 | 2 | 12 | 24 | 50,000 Blocks |
-| Small World made from step 8 on (as large) | 10 | 2 | 14 | 26 | 46,000 Blocks |
+| Any Small World from step 8 on (as large) | 10 | 2 | 14 | 26 | 46,000 Blocks |
 
-Both are about what the "15 minutes" row in [Reward per minute](world.md#8-reward-per-minute) says. A World of step 3 has the ground of all five layers ([why](places-two.md#steps)), but in the High Spray and the Low Fires no finds yet: whoever climbs or digs there early finds ground and ore.
+Both are about what the "15 minutes" row in [Reward per minute](world.md#8-reward-per-minute) says. A World of step 3 has the ground of all five layers ([why](places-two.md#steps)), but in the High Spray and the Low Fires no finds yet: whoever climbs or digs there early finds ground and ore. [They come later](#the-two-layers-that-wake-later).
+
+### What an old World lacks
+
+By the Game Designer, 2026-12-24, first guesses. Places of a later step that are not on the main road stand [only in a new World](places-two.md#steps), and some things come from nowhere else. **So a World that lacks the place gives the thing from other chests.** The list, in this order:
+
+| Thing | Its own place | From step |
+|---|---|---|
+| *Crossed Threads* | Old Tramway, signal box | 5a |
+| *Buffers* | Old Tramway, from its Tram Riders | 5a |
+| *Second Step* | Pin Cellar | 6 |
+| *Butter Dish* | Candle Works, from its Wax Dippers; the carrier's chest of the Salt Galleries | 6 |
+| *Door Hook* | Bank Vault, from its Strongbox Walkers; the grating box of a Great Pipe | 6 |
+| *Folding Wings* | Drifting Roofs, roof box | 7a |
+| *Held Breath* | Moth Loft | 7b |
+| The looks *Tiny Umbrella*, then *Ticket Coat* | Old Tramway, chests | 5a |
+
+| Rule | |
+|---|---|
+| **What is on your list** | Each thing above that you do not own and that this game version has, if this World has **none** of its places, or if you had opened its chest here before the game had the thing |
+| **Where** | In any ordinary chest of a place of **stage 3 or more** that **you** open for the first time. What friends have opened does not matter, because each player has their own contents. Also in every chest from an Event |
+| **How likely** | **1 in 3, with Luck, certain at the 3rd.** After 2 misses do not roll, it is yes. The count goes with the character |
+| **What you get** | The topmost thing of your list, **on top of** all that the chest holds anyway. Then the count begins again |
+| **If no chest is left** | The [drowned box](crafting-and-home.md#fishing-your-thread-is-the-line) counts the list too, in any water, and Events bring new chests. So it never runs dry |
+| **When your list is empty** | Nothing more happens. A new World, with all its places, has no list at all |
+
+- **How long it takes:** 2.1 chests for each thing on average (calculated), so about 19 for all nine and at most 27. The High Spray and the Low Fires alone bring about 40 (below).
+- **Everything else in those places' chests has a first road** in every World: made, sold, or from a Mob that lives elsewhere ([the odds table](filling-gaps.md#3-odds-of-the-second-roads)). It needs no rule.
+- **Moth thread** comes only from the Moth Loft, and rugs, two potions and two weapons need it. So **Hem sells it** from step 3 on, in every World ([prices](crafting-and-home.md#who-sells-what-steps-2-to-4)).
+- **Tests:** a World without a Tramway, chests of stage 3 opened one after the other with the worst rolls: *Crossed Threads* in the 3rd, *Buffers* in the 6th. The same in a World with a Tramway: never. A chest that a friend has emptied still counts for you.
+
+### The two layers that wake later
+
+The ground of the High Spray and the Low Fires lies in every Small World from step 3 on, without finds. **The version that brings a layer's life lays its finds too, once, also in an old World:** the High Spray in step 7, the Low Fires in step 8.
+
+| Rule | |
+|---|---|
+| **What** | Pots and ordinary chests, as close together as in a new World of that version (chests 1 in 10,000 Blocks, so about 20 in each of the two layers), and the layer's spare flame, no. 13 or 14 |
+| **Where** | Only in free Spots, on firm natural ground that is there already. **No ground is changed for it** |
+| **Never** | Within 12 Blocks of a Block or thing that a player has placed, or of a Base. In a kept rectangle |
+| **A tunnel somebody dug** | Counts as a cave. The save knows what was **placed**, but not what was **dug**, so "only where nobody has changed the ground" cannot be asked. It does no harm: something new simply lies in an old tunnel |
+| **If there is no room** | That find is left out, and nothing takes its place elsewhere |
+| **When** | With the other work on an older World, on the Host, before anyone is in. Marked as done, so it never happens twice |
 
 ## 5. What Luck changes
 
 | Luck changes | Luck does not change |
 |---|---|
 | **How many:** every "least to most" in pots and chests, coins too | **Which** row of "one of these" comes, and which kind, Mob or Rarity |
-| Something special (1 in 3), the look (1 in 4), *Bent Farthing* (1 in 40), the second road (1 in 5) | Fixed things, "sure at the …", spare flames, wicks, heaps, beds |
+| Something special (1 in 3), the look (1 in 4), *Bent Farthing* (1 in 40), the second road (1 in 5), what an old World lacks (1 in 3) | Fixed things, "sure at the …", spare flames, wicks, heaps, beds |
 
 Luck begins in step 5. **In step 1 it is always 0.**
 
@@ -207,6 +249,6 @@ What this shows (minutes are guesses, resting on [the gathering table](crafting-
 | Who | What |
 |---|---|
 | Level Designer | 12 spare flames in the three layers of step 3, and 2 more later. [Rare finds](#the-rare-find-how-many): 10 in every Small World, all in the same three layers. 8 chests in the first World, 6 of them ordinary. |
-| Programmer | The tables between the marks can be read as they are. Two counts of bad luck for each character: "special, 5th" and "look, 4th" for each place |
+| Programmer | The tables between the marks can be read as they are. Three counts of bad luck for each character: "special, 5th", "look, 4th" for each place, and "old World, 3rd". A World must know which places it has, and which finds of a later layer are laid |
 | UI | The pale outline of a spare flame that you have taken |
 

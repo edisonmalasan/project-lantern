@@ -87,7 +87,7 @@
   "Rootfruit": {"stage": 4, "step": 7, "from": "plant", "where": "Wild Glasshouse", "pick": 0},
   "Gale poppy": {"stage": 5, "step": 7, "from": "plant", "where": "Windy Roofs", "pick": 0},
   "Cinderwort": {"stage": 7, "step": 8, "from": "plant", "where": "Foundry", "pick": 0},
-  "Moth thread": {"stage": 2, "step": 3, "from": "find", "where": "Moth Loft", "pick": 0},
+  "Moth thread": {"stage": 2, "step": 3, "from": "find", "where": "Moth Loft; Hem sells it", "pick": 0},
   "Keepsake": {"stage": 2, "step": 1, "from": "find", "where": "Sunk Streets", "pick": 0},
   "Water pearl": {"stage": 4, "step": 4, "from": "find", "where": "Cisterns", "pick": 0},
   "Vane feather": {"stage": 5, "step": 7, "from": "find", "where": "Windy Roofs", "pick": 0},
