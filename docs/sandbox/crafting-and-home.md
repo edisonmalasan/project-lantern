@@ -251,7 +251,18 @@ In an hour of mixed play (guess): 90 Mobs, 10 chests at 10 Mobs' worth each, 60 
 
 ### Who sells what, steps 2 to 4
 
-Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's worth in the stage of the thing: 4, 6, 9 and 13 coins in stages 1 to 4. Coins are rounded up. Later people follow the same line.
+Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's worth. Coins are rounded up.
+
+**Which stage counts, for every price here and below:**
+
+1. **A thing that has a stage** (a weapon, a material, a special shot, whatever has [a recipe](#6-everything-else-you-can-make)) costs by **its own**, whoever sells it: 4, 6, 9, 13, 19, 28, 40 or 58 coins for one M in stages 1 to 8.
+2. **Everything else** (looks, maps, pictures, services) goes by **the step in which that Resident comes**, or in which they first sell it, if that is later:
+
+| Step | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| One M in coins | 6 | 9 | 13 | 13 | 19 | 28 | 40 |
+
+3. Where a row says "by the stage you have reached", that counts.
 
 | Who, step | Thing | M | Coins |
 |---|---|---|---|
@@ -265,9 +276,9 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 | | Pot of paint for 30 Blocks | 2 | 12 |
 | | **Washing Line** | 60 | 360 |
 | **Dot**, 3 | Notice board | 10 | 90 |
-| | A letter: a map to a chest nobody has opened | 10 | 90 |
+| | A letter: a map to a chest nobody has opened. *Sill's costs 190: 10 M at both, each by their own step, on purpose* | 10 | 90 |
 | **Hem**, 3 | A plain dye | 5 | 30 |
-| | Mirror | 10 | 60 |
+| | Mirror | 10 | 90 |
 | | One Outfit piece, three on show, others every day | 35 | 315 |
 | **Pling**, 4 | Another Tuning, the price of the thing's stage | 40 | 160, 240, 360, 520 |
 | | 10 Chime shots | 2.5 | 15 |
@@ -283,7 +294,7 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 
 ### Who sells what, steps 5 to 8
 
-Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 28, 40 and 58 coins in stages 5 to 8. Whatever has a recipe can also be made ([section 6](#6-everything-else-you-can-make)).
+Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which stage counts](#who-sells-what-steps-2-to-4) stands above. Whatever has a recipe can also be made ([section 6](#6-everything-else-you-can-make)).
 
 | Who, step | Thing | M | Coins |
 |---|---|---|---|
@@ -291,42 +302,42 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | | Thread spectacles | 20 | 180 |
 | | 20 [machine thread](machines-and-building.md#what-a-machines-thread-is) | 2 | 18 |
 | | A cart; a Padded Cart | 15; 25 | 135; 225 |
-| | 20 rails; 4 buffer, station or sprung rails | 5; 4 | 45; 36 |
-| | From step 7: 2 switch rails | 3 | 84 |
-| | From step 7, once all three Works are beaten: *Grease Book* | 60 | 2,400 |
+| | 20 rails; 4 turn-back, station or push rails | 5; 4 | 45; 36 |
+| | From step 7: 2 switch rails | 3 | 27 |
+| | From step 7, once all three Works are beaten: *Grease Book* | 60 | 1,680 |
 | | From step 7: any plate, eye, gate or 4 clips | 3 | 84 |
 | | The Spindle | 60 | 1,680 |
 | | From step 7a, **only in a World made before it:** Heart statue; Light statue | 40; 40 | 1,120; 1,120 |
 | | The same: a Mob statue, of an ordinary Mob whose notebook page is full | 40 | 1,120 |
-| **Trim**, 5 | Any change of your looks that you keep, by [the list of what Trim does](filling-gaps.md#how-you-look-the-colours-and-what-you-find-later-rows-1-117) | 5 | 45 |
-| **Tam**, 5 | 5 loose parts of one kind: cogs, springs or oil; from step 6 magnet iron; from step 7 tight springs at 28 coins each. Finished machines are Click's | 5 | 45 |
+| **Trim**, 5 | Any change of your looks that you keep, by [the list of what Trim does](filling-gaps.md#how-you-look-the-colours-and-what-you-find-later-rows-1-117) | 5 | 65 |
+| **Tam**, 5 | 5 loose parts of one kind: cogs, springs or oil; from step 6 magnet iron; from step 7 tight springs. Finished machines are Click's | 5 | 45; 30; 140 |
 | | 1 wheel part | 3 | 27 |
-| **Nibble**, 5 | Jar; cage for a small animal | 1; 4 | 9; 36 |
-| | *Gentle hands*, once your notebook has 10 kinds of small animals | 40 | 360 |
+| **Nibble**, 5 | Jar; cage for a small animal | 1; 4 | 6; 36 |
+| | *Gentle hands*, once your notebook has 10 kinds of small animals | 40 | 520 |
 | | From step 7a, **only in a World made before it:** a Nest, of any small animal in your notebook | 10 | 280 |
 | **Bob**, 5 | 3 fish crumbs | 4 | 24 |
 | | From step 8: *Brass-proof wrap* | 60 | 2,400 |
 | **Crumb**, 6 | 5 clearing chalk | 5 | 95 |
 | **Smudge**, 6 | Pot of paint for 30 Blocks, any of the 27 | 2 | 12 |
-| | 30 of a coating: Glowing, Swapped or Unseen | 4 | 76 |
+| | 30 of a coating: Glowing; Swapped or Unseen | 4 | 24; 36 |
 | | *Paint Thumb* | 40 | 760 |
 | | Wallpaper for 30 Blocks of wall, in 12 patterns, any of the 27 colours | 2 | 38 |
 | | A picture of a Biome you have been to, 3 × 2 | 10 | 190 |
-| **Mizzen**, 6 | A piece of Ship's furniture | 10 | 190 |
+| **Mizzen**, 6 | A piece of Ship's furniture | 10 | 60 |
 | | Ship's things, for looks: a steering wheel that turns, a bell, an anchor for the wall, a flag, a ship in a bottle | 10 | 190 |
-| **Sill**, 6 | A map to a chest nobody has opened | 10 | 190 |
+| **Sill**, 6 | A map to a chest nobody has opened. *Dot's costs 90: 10 M at both, each by their own step, on purpose* | 10 | 190 |
 | | A map to a small Biome you have not been in | 15 | 285 |
 | | A map to a rare find, a spare flame or a spare wick you have not taken. One a day | 30 | 570 |
 | **Oops**, 6 | 3 Poppers; 2 Big Poppers | 2; 3 | 12; 39 |
 | | A popper mine: a Popper on its own plate | 3 | 18 |
 | | From step 7: a plunger | 5 | 140 |
-| | After Late Bloomer: 5 shells for the Street Cannon | 10 | 280 |
+| | After Late Bloomer: 5 Cannon Poppers | 10 | 280 |
 | **Bellow**, 7a | 2 clearing bottles, or 2 of any sick ground | 5 | 140 |
-| | 20 clearing chalk | 15 | 420 |
+| | 20 clearing chalk | 12 | 336 |
 | | Wind machine; pair of home lamps | 30; 60 | 840; 1,680 |
 | **Turf**, 7a | Three clubs | 20 | 560 |
-| | 3 balls; 3 tees | 1; 1 | 28; 28 |
-| | Buttonhole and flag; kite peg | 3; 3 | 84; 84 |
+| | 3 balls; 3 tees | 1; 1 | 9; 9 |
+| | Buttonhole and flag; kite peg | 3; 3 | 27; 84 |
 | | One of Turf's four kites | 10 | 280 |
 | **Cork**, 7a | 100 special shots whose recipe you know, by the shot's stage | 20 | from 120 |
 | | Practice target: still; one that runs along 8 Blocks | 3; 10 | 84; 280 |
@@ -341,22 +352,22 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | | A prop from Cue's shelves that follows you | 15 | 420 |
 | | Goose whistle | 20 | 560 |
 | **Moss**, 7b | 20 lampcap soil | 2 | 56 |
-| | 5 spray spores | 5 | 140 |
-| | 4 cap cushions; a piece of Lampcap furniture | 3; 10 | 84; 280 |
+| | 5 spray spores | 5 | 30 |
+| | 4 cap cushions; a piece of Lampcap furniture | 3; 10 | 18; 60 |
 | | Swaps plants one for one, of the same stage, 20 a day | 0 | 0 |
-| **Jolly**, 7b | Hand bell | 20 | 560 |
-| | 5 paper hats; 10 handfuls of confetti | 2; 1 | 56; 28 |
+| **Jolly**, 7b | Hand bell | 20 | 180 |
+| | 5 paper hats; 10 handfuls of party paper | 2; 1 | 56; 28 |
 | | A string of 8 paper lanterns | 3 | 84 |
 | | A piece of party furniture | 10 | 280 |
 | | 3 fireworks in the shape of a boss | 5 | 140 |
-| **Presto**, 8a | Light potion | 5 | 200 |
+| **Presto**, 8a | Light potion | 5 | 30 |
 | | Plain crystal ring, for looks, in 7 stones | 10 | 400 |
 | | The hat | 20 | 800 |
 | | Lamp for Sharing | 30 | 1,200 |
 | **Auntie**, 8b | *Flat Teapot*, a kite | 10 | 400 |
-| | Family portrait, 4 × 3 | 10 | 400 |
-| **Old Year**, 8b | 5 wrapping paper | 2 | 80 |
-| | One of the 12 looks of any season, three on show, others every day | 35 | 1,400 |
+| | Group picture, 4 × 3 | 10 | 400 |
+| **Old Year**, 8b | 5 wrapping paper | 2 | 12 |
+| | One of the 12 looks of any season, three on show, others every day | 35 | 315 |
 | | A decoration of any season | 5 | 200 |
 
 **One line for all weapons in a window** (Cork, Shoo, Presto): 60 Mobs' worth of the weapon's stage, as everywhere. **One line for all furniture:** 10 Mobs' worth a piece.
@@ -365,14 +376,14 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 
 | Thing | Rule |
 |---|---|
-| **Shell** (Oops) | Only the Street Cannon shoots it. Flies twice as far as anything else from it, clears 5 × 5 of natural ground up to hardness 5, and hits Mobs twice as hard as a Steel weapon of its stage. Never breaks what somebody built, pushes players and does not hurt them |
+| **Cannon Popper** (Oops) | Only the Street Cannon shoots it. Flies twice as far as anything else from it, clears 5 × 5 of natural ground up to hardness 5, and hits Mobs twice as hard as a Steel weapon of its stage. Never breaks what somebody built, pushes players and does not hurt them |
 | **Practice target** (Cork) | Hangs on a wall or stands. A hit rings, higher the nearer to the middle, and shows the distance. The running one needs 8 free Blocks and moves 4 a second. No drops, no Light |
 | **The stable** (Giddy) | A door 3 wide and 3 high for your Base. Use it: all you ride stands in a row, and you choose. Every player sees their own. It holds no more than your bag does, it is only a nicer way to choose |
 | **Goose whistle** (Shoo) | Aim and use: all your Helpers go to that Spot, at most 20 away, and fight there for 10 s or until you whistle again. Rest 3 s |
 | **A prop that follows** (Shoo) | A tree in a costume, a moon on a stick, a paper wave: walks 2 Blocks behind you. Looks only; takes the place of the pet on show |
 | **Lamp for Sharing** (Presto) | A lamp that holds 10 Light. Hold heal at it to put yours in, use it to take what you lack. Everybody may. It never fills by itself, and gives none while a boss is awake. One for each player in a World |
 | **The hat** (Presto) | Stands in a room. Once a day something else climbs out: a paper rabbit, a string of flags, a dove, a very long scarf. It goes back in after a minute |
-| **Family portrait** (Auntie) | Everybody who is in the World right now stands together, in their Outfits, with names below. It never changes. *The weapon of the same name is another thing: a word for the Writer* |
+| **Group picture** (Auntie) | Everybody who is in the World right now stands together, in their Outfits, with names below. It never changes. |
 | **Map** (Sill) | Marks the place on your map until you have been there. If there is none left, Sill says so and takes no coins |
 
 **The statues** are sold only where the World's maker set none ([seeds](seeds.md#4-statues-step-7a)), and never more than a new Small World has: 8 Heart, 8 Light, 16 Mob statues and 12 Nests for the whole World, one of each kind a Bright. The World counts what was sold. They sell back for a fifth, as everything.
@@ -556,13 +567,13 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 5, Stove:* **Cake (12 slices)** (6 glowbuds, 4 lampcaps, 1 silt pearl).
 - *Later, step 8, Sewing Table:* **Paper mask (of a Mob you have unmasked; any dye)** (2 paper wings, 1 dye); **Wrapping paper (any dye)** → 5 (1 paper wing, 1 dye).
 - *Later, step 2, Workbench:* **Compass Pin (left or right of the start, and how far)** (2 brass bars, 1 snipper iron).
-- *Later, step 5, Workbench:* **Casting wick (one for each cast)** → 5 (1 great wick).
+- *Later, step 6, Workbench:* **Shape wick (one for each shape)** → 5 (1 great wick).
 - *Later, step 6, Workbench:* **Trouble lamp** (1 lamp, 4 Hush glass or green bronze).
 
 **Stage 3**
 
 - *Forge 3:* **Boiler Suit lamp cage** (10 cold iron, 10 cogs); **Boiler Suit coat** (10 cold iron, 10 lead pipes); **Boiler Suit boots** (10 cold iron, 40 oil); **House of Candles** (20 candle wax, 8 cold iron, 3 gems).
-- *Workbench:* **Singing Tower** (1 music box, 6 cold iron, 10 lampcaps); **Clock Bench** (10 timber, 4 cogs, 4 cold iron); **Slick shot** → 10 (1 oil); **Frost shot** → 10 (1 Ice Block); **Wax shot** → 10 (2 candle wax); **Splinter shot** → 10 (3 glass); **Notice board** (4 stamps, 6 timber); **Great lamp** (3 keepsakes, 10 glass, 6 cold iron); **Rails** → 20 (10 rails, 5 timber); **Movers' furniture (each piece)** (1 Movers' paper, 6 timber); **Games Post** (10 timber, 2 stamps, 2 paper wings); **Gem window** (2 gems, 6 glass); **Ribbon gauge (speed)** (2 cold iron, 2 paper wings); **Chalk Marks (how many you beat)** (2 cold iron, 4 buttons).
+- *Workbench:* **Singing Tower** (1 music box, 6 cold iron, 10 lampcaps); **Clock Bench** (10 timber, 4 cogs, 4 cold iron); **Slick shot** → 10 (1 oil); **Frost shot** → 10 (1 Ice Block); **Wax shot** → 10 (2 candle wax); **Splinter shot** → 10 (3 glass); **Notice board** (4 stamps, 6 timber); **Great lamp** (3 keepsakes, 10 glass, 6 cold iron); **Rails** → 20 (10 old rails, 5 timber); **Movers' furniture (each piece)** (1 Movers' paper, 6 timber); **Games Post** (10 timber, 2 stamps, 2 paper wings); **Gem window** (2 gems, 6 glass); **Ribbon gauge (speed)** (2 cold iron, 2 paper wings); **Chalk Marks (how many you beat)** (2 cold iron, 4 buttons).
 - *Clock Bench:* **Soft Collar** (3 clapper leather, 4 cold iron); **Lever, pressure plate or shutter Block** → 2 (1 cog, 1 cold iron); **Brass pin (turns a wire)** → 4 (1 brass bar); **Ticker, spring plate or trip thread** (2 cogs, 1 spring, 1 cold iron); **Pin organ or steam valve** (4 lead pipes, 2 cogs); **Pump and pipes** (6 lead pipes, 4 cogs, 1 oil); **Cart** (4 wheel parts, 6 cold iron); **Hush trap (holds what steps on it for a moment)** (3 Hush dust, 2 cogs); **Weak floor (gives way under whoever stands on it, grows back)** → 4 (1 patina, 1 cog, 1 brass bar); **Drop magnet (pulls finds to you)** (12 magnet iron, 6 cold iron); **Unmaking basin** (4 undo water, 10 stone); **Oilskin** (10 oil, 6 felt, 4 cold iron); **Spring trap** (2 springs, 1 cog).
 - *Sewing Table:* **Outfit piece** (1 odd glove, 6 felt).
 - *The stall:* **Any Outfit piece at the stall** (5 claim tickets).
@@ -586,8 +597,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 5, Clock Bench:* **Bottled mist (in the mist)** → 5 (1 glass); **Unseen coating (in the mist)** → 30 (1 bottled mist, 2 silt pearls); **Old photograph (in the mist)** (1 bottled mist, 1 paper wing); **Pale furniture (in the mist, each piece)** (1 bottled mist, 6 timber); **Stopped pocket watch (in the mist)** (1 bottled mist, 3 cogs); **Lantern for the late (in the mist)** (3 bottled mist, 1 lamp).
 - *Later, step 8, Workbench:* **Splash Can** (2 glass, 4 brass bars, 1 undo water).
 - *Later, step 5, Clock Bench:* **Clockwork Mole** (6 cogs, 4 springs, 6 cold iron).
-- *Later, step 5, Clock Bench:* **Padded Cart** (1 cart, 6 felt, 4 springs); **Buffer rail** → 2 (2 rails, 1 spring); **Station rail** → 2 (2 rails, 1 cog); **Sprung rail** → 2 (2 rails, 2 springs, 1 cold iron); **Machine thread (one thing for all four channels)** → 20 (1 brass bar, 1 thread wax).
-- *Later, step 7, Clock Bench:* **Switch rail** (2 rails, 2 cogs, 1 cold iron); **Hand bell (for a party of your own)** (4 brass bars, 1 clapper leather, 1 timber).
+- *Later, step 5, Clock Bench:* **Padded Cart** (1 cart, 6 felt, 4 springs); **Turn-back rail** → 2 (2 old rails, 1 spring); **Station rail** → 2 (2 old rails, 1 cog); **Push rail** → 2 (2 old rails, 2 springs, 1 cold iron); **Machine thread (one thing for all four channels)** → 20 (1 brass bar, 1 thread wax).
+- *Later, step 7, Clock Bench:* **Switch rail** (2 old rails, 2 cogs, 1 cold iron); **Hand bell (for a party of your own)** (4 brass bars, 1 clapper leather, 1 timber).
 - *Later, step 5, Workbench:* **Swapped coating** → 30 (1 oil, 2 spray spores); **Cage for a small animal (holds three)** (2 cold iron, 4 timber).
 - *Later, step 3, Workbench:* **Moon Glass (the moon dial's face)** (2 cold iron, 2 glass); **Small Vane (wind and weather)** (2 cold iron, 1 paper wing, 1 spring).
 - *Later, step 5, Workbench:* **Pipe lamp** (1 lamp, 1 lead pipe, 2 oil).
@@ -612,7 +623,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 5, Clock Bench:* **Finding glass (in the mist)** (5 bottled mist, 4 glass, 4 blue copper).
 - *Later, step 5, Clock Bench:* **Finding lamp (in the mist)** (5 bottled mist, 1 lamp, 2 blue copper).
 - *Later, step 4, Workbench:* **Head Count (Mobs near you)** (2 blue copper, 2 stamps); **Damage Dial (your damage a second)** (2 blue copper, 2 cogs, 1 spring).
-- *Later, step 5, Workbench:* **Float Bell (your fishing number)** (2 blue copper, 5 fishing bait); **Tank lamp** (1 lamp, 2 riveted plates).
+- *Later, step 5, Workbench:* **Float Bell (your fishing number)** (2 blue copper, 5 fishing bait); **Cistern lamp** (1 lamp, 2 riveted plates).
 - *Later, step 5, Clock Bench:* **Bath on Feet** (1 bath, 6 riveted plates, 4 springs).
 
 **Stage 5**
@@ -643,7 +654,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 - *Later, Workbench:* **Falling-light shot** → 50 (1 falling light, 1 glass), step 6: falls from the sky where you aim; **Quick lamp** (1 lamp, 4 quick drops), step 7: near it plants and pots are twice as fast; **Slow lamp** (1 lamp, 4 slow drops), step 7: small thrown things of Mobs fly half as fast near it.
 - *Later, step 7, Clock Bench:* **Paw, weight or shot plate** → 2 (1 thunder tin, 1 spring); **Day, night or watching eye** (1 thunder tin, 2 glass, 1 cog); **Plunger** (1 thunder tin, 4 timber, 1 spring); **Switch clip** → 4 (1 thunder tin, 1 cog); **Fork, slack clasp, odd one or twins** (1 thunder tin, 2 cogs); **Flicker bead** → 2 (1 glass, 1 tight spring); **The Spindle** (8 thunder tin, 4 long strings, 6 cogs); **Home lamps (a pair)** (1 teleport lamps, 8 thunder tin, 2 Loose Minutes); **Gardener's sickle** (8 thunder tin, 4 living wood); **Golf clubs (all three)** (2 thunder tin, 4 timber).
-- *Later, step 7, Workbench:* **Tune Jar (a Silent Jar is one that heard nothing)** (1 thunder tin, 4 glass, 1 paper wing); **Sprung slope** → 2 (2 polished iron, 1 tight spring).
+- *Later, step 7, Workbench:* **Tune Jar (a Silent Jar is one that heard nothing)** (1 thunder tin, 4 glass, 1 paper wing); **Push slope** → 2 (2 polished iron, 1 tight spring).
 - *Later, step 7, Brewing Shelf:* **Hurry bottle (for the bellows)** → 2 (2 glass, 3 quick drops).
 - *Later, step 7, Forge 6:* **Thunder pick** (10 thunder tin, 10 magnet iron); **Shovel Gloves** (60 magnet iron, 10 thunder tin); **Toymaker cage, Steel** (10 thunder tin, 40 tight springs); **Toymaker cage, Shot** (10 thunder tin, 10 storm cloth); **Toymaker cage, Spark** (10 thunder tin, 10 vane feathers); **Stove Pipe** (10 thunder tin, 10 lead pipes, 4 oil).
 - *Later, step 7, Sewing Table:* **Kite Wings** (1 Glider, 10 storm cloth, 10 tight springs).
@@ -666,7 +677,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 8, Workbench:* **Great Popper** (1 thunder tin, 2 cinderwort, 3 lamp oil); **Cog furniture (each piece)** (4 cog brass, 1 clock silver).
 - *Later, step 8, Clock Bench:* **Works Wings** (10 clock silver, 4 pattern cards, 4 type metal, 4 talking wire).
 - *Later, step 8, By hand:* **Whole hour** (2 half an hour).
-- *Later, step 8, Workbench:* **Slag lamp** (1 lamp, 2 white slag).
+- *Later, step 8, Workbench:* **Foundry lamp** (1 lamp, 2 white slag).
 - *Later, step 7, Clock Bench:* **Punched card** → 2 (1 pattern card, 1 thunder tin); **Hand press** (4 type metal, 10 thunder tin).
 
 **Stage 8**
@@ -734,7 +745,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Music box | 3 | Sunk Ballroom; Humming Top | Singing Tower, Two Halves cage, Flock and 1 more |
 | Odd glove | 3 | Lost Property | Outfit piece |
 | Oil | 3 | Oiler | Boiler Suit boots, Slick shot, Pump and pipes and 19 more |
-| Rail | 3 | Old Tramway | Rails, Buffer rail, Station rail and 2 more |
+| Old rail | 3 | Old Tramway | Rails, Turn-back rail, Station rail and 2 more |
 | Salt crystal | 3 | Salt Flats | Salt fish |
 | Saltwort | 3 | Salt Flats | Steady potion, Root pie, Clearing bottle and 4 more |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
@@ -796,7 +807,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Spark quarter | 8 | The Quarters, Third tower; step 8 | The Quarters cage, Spark, The Quarters coat, The Quarters boots and 3 more |
 | Flock quarter | 8 | The Quarters, Hour tower; step 8 | The Quarters cage, Flock, The Quarters coat, The Quarters boots and 4 more |
 | Golden snail | 2 | 1 small animal in 400 is golden; step 5 | Luck potion, large |
-| Great wick | 2 | The Big Drip; step 5 | Casting wick |
+| Great wick | 2 | The Big Drip; step 5 | Shape wick |
 
 **What wakes a boss or a World Event** never comes only from finds, ground or that boss itself, so it cannot run out: see [the boss sheet](bosses-and-their-weapons.md#what-wakes-them-and-why-it-never-runs-out).
 
@@ -840,7 +851,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 
 - **Decided by the Producer** ([decision 22](../decisions.md)): boss pieces stay out of the bundle that falls ([modes](modes-and-together.md), section 2), as gear and Quest things do: a player who lost ten bell bronze could not grow the forge.
 - **Level Designer** (now in the World sheet):
-  - Ores: cold iron in the hard ground at the bottom of the Under-streets, below the Sunk Streets, and more of it in the Frost Yard. **Until the Frost Yard is built, all 350 bars of a Small World lie under the Sunk Streets;** afterwards about a third. Blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (two old names in the World sheet both meant this one).
+  - Ores: cold iron in the hard ground at the bottom of the Under-streets, below the Sunk Streets, and more of it in the Frost Yard. Of the 350 bars of a Small World a third lie under the Sunk Streets and two thirds in the Frost Yard, whose ground is there [from step 3 on](places-two.md#steps). Blue copper in the hard ground of the Wheelhouse and the Cisterns; singing nickel in deep ground at the bottom of the Deep Halls; clock silver in the hardest ground of the Heartworks and the Foundry (two old names in the World sheet both meant this one).
   - Bed springs in old beds and flat stones in dry stream beds, so that the first World has them without water.
   - Spare wicks need a quota: I suggest two in a Small World, one of them in the Dark Square.
   - Hour metal is one thing now, from the Fallen Clock Hand and from the Falling Hour.

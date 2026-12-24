@@ -121,7 +121,7 @@ The right stick would be a worse place: with a tool in the hand it already opens
 ### Riding and throwing
 
 - **Riding** is never urgent: what you ride folds away when a boss wakes. So it may sit behind the ring. In build mode the ring's A and X keep their building jobs. You also get off with your thread, as the modes sheet says.
-- **Throwing** refuses favourites. With a friend on your thread, the thing runs down into their bag. If their bag is full it stays with you, and it says so.
+- **Throwing** from the hand works with a favourite too: you chose it. Only throwing *away* refuses favourites. With a friend on your thread, the thing runs down into their bag. If their bag is full it stays with you, and it says so.
 
 ### Two clashes in the other sheets, and what I suggest
 

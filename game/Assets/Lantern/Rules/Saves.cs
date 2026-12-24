@@ -16,6 +16,11 @@ namespace Lantern.Rules
         SavedElsewhere,
         /// <summary>A Guest's character. Only their own PC writes it.</summary>
         Visitor,
+        /// <summary>
+        /// The Host's World with this visit in it is not on the disk yet. Until then the character's file stays as it
+        /// was before the visit, so that the two fit together.
+        /// </summary>
+        VisitNotSaved,
     }
 
     /// <summary>A World or character was not opened or not saved, for a reason the player must be told.</summary>
@@ -103,6 +108,9 @@ namespace Lantern.Rules
 
         private readonly IDisk disk;
 
+        /// <summary>A Saver is at work with them, partly on another thread. Until it is done they refuse everybody else.</summary>
+        internal bool AreInUse;
+
         // Files that were read to their end, or were written here. Reading a large World takes most of a second.
         private readonly HashSet<(Guid, long, uint, int)> readable = new HashSet<(Guid, long, uint, int)>();
 
@@ -112,6 +120,8 @@ namespace Lantern.Rules
         /// It is in every file, so that an older game leaves alone what it cannot know. Raise it by one whenever a
         /// file may hold something that it could not hold before: a new Item, Block, wall, shape, mark or Tuning, or a
         /// larger stack. A test says so if you forget.
+        /// 2 is shared: the Items of the first World (#45) and what the World maker brings (#46) both made it 2, and no
+        /// player ever had either. Whoever is merged second keeps 2 and joins the lists in SavesTests.
         /// </summary>
         public const ushort KnownKinds = 2;
 
@@ -130,29 +140,75 @@ namespace Lantern.Rules
         public Opened<SavedCharacter> OpenCharacter(Guid id) => Open<SavedCharacter>(id, SavedKind.Character);
 
         /// <summary>
-        /// For the Host. The character goes first: if the power goes between the two, something may be there twice,
-        /// but nothing is lost.
+        /// For the Host, whose character has entered the World. The World goes first, with the character's bag in it. If
+        /// the power goes between the two, that bag counts when they come back, so nothing is lost or there twice.
         /// </summary>
         public void Save(SavedCharacter character, SavedWorld world, DateTime now)
         {
             if (world == null)
                 throw new ArgumentNullException(nameof(world));
-            Save(character, now);
+            RefuseToSave(character, now);
+            RefuseStranger(character, world);
             Save(world, now);
+            Save(character, now);
         }
 
         /// <summary>
         /// Writes it, and comes back when it is on the disk. Throws SaveRefusedException, and touches nothing, if it is
-        /// a visitor, if a newer game has been here, or if another copy of the game saved it since it was opened.
+        /// a visitor, or on a visit that its Host has not saved yet, if a newer game has been here, or if another copy of
+        /// the game saved it since it was opened.
         /// </summary>
         public void Save(Saved it, DateTime now)
         {
+            RefuseToSave(it, now);
+            if (it is SavedCharacter character && character.Coming != Guid.Empty)
+                throw TooEarly();
+            WriteDown(it, SaveFile.BodyOf(it), now);
+            if (it is SavedWorld world)
+                world.Visits.WereSaved(world.Visits.Ids());
+        }
+
+        private void RefuseToSave(Saved it, DateTime now)
+        {
+            RefuseWhileInUse();
             if (it == null)
                 throw new ArgumentNullException(nameof(it));
+            RefuseLocalTime(now);
+            RefuseVisitor(it);
+            if (it.IsBeingSaved)
+                throw new InvalidOperationException("A Saver is at work on it: ask that one.");
+        }
+
+        internal void RefuseWhileInUse()
+        {
+            if (AreInUse)
+                throw new InvalidOperationException("A Saver is at work with these Saves: wait until its Saving is over.");
+        }
+
+        internal static void RefuseLocalTime(DateTime now)
+        {
             if (now.Kind != DateTimeKind.Utc)
                 throw new ArgumentException("Files keep universal time: use DateTime.UtcNow.", nameof(now));
+        }
+
+        internal static void RefuseVisitor(Saved it)
+        {
             if (it is SavedCharacter { IsVisitor: true })
                 throw new SaveRefusedException(SaveRefusal.Visitor, "A Guest's character is saved on their own PC.");
+        }
+
+        internal static SaveRefusedException TooEarly() =>
+            new SaveRefusedException(SaveRefusal.VisitNotSaved, "The World of this visit is not saved yet.");
+
+        internal static void RefuseStranger(SavedCharacter character, SavedWorld world)
+        {
+            if (!world.Visits.Holds(character))
+                throw new ArgumentException("This character has not entered this World.", nameof(character));
+        }
+
+        /// <summary>Writes the moment that body holds. It does not look at the World or the bag, so any thread may call it.</summary>
+        internal void WriteDown(Saved it, byte[] body, DateTime now)
+        {
             SavedKind kind = SaveFile.KindOf(it);
             string name = NameOf(it.Id, kind);
 
@@ -177,7 +233,7 @@ namespace Lantern.Rules
                 KeepStart(name, found, found[best]);
             it.StartKept = true;
 
-            byte[] bytes = SaveFile.Write(it, it.Number + 1, now);
+            byte[] bytes = SaveFile.Write(it, body, it.Number + 1, now);
             it.Unfinished = bytes;
             disk.Write(name + New, bytes);
             if (!Same(bytes, disk.Read(name + New)))
@@ -214,6 +270,7 @@ namespace Lantern.Rules
 
         private Opened<T> Open<T>(Guid id, SavedKind kind) where T : Saved
         {
+            RefuseWhileInUse();
             Dictionary<string, SaveFile> found = Look(NameOf(id, kind), id, kind);
             if (found.Count == 0)
                 throw new SaveRefusedException(SaveRefusal.NotThere, "There is no such file.");
@@ -296,6 +353,7 @@ namespace Lantern.Rules
 
         private IReadOnlyList<SaveInfo> List(SavedKind kind)
         {
+            RefuseWhileInUse();
             var list = new List<SaveInfo>();
             foreach (Guid id in Ids(kind))
                 list.Add(InfoOf(id, kind));
@@ -321,7 +379,7 @@ namespace Lantern.Rules
         {
             var ids = new HashSet<Guid>();
             foreach (string file in disk.Names)
-                if (file.Length >= 32 && Guid.TryParseExact(file.Substring(0, 32), "N", out Guid id))
+                if (file.Length >= 32 && Guid.TryParseExact(file.Substring(0, 32), "N", out Guid id) && id != Guid.Empty)
                     foreach (string ending in Copies)
                         if (file == NameOf(id, kind) + ending)
                             ids.Add(id);

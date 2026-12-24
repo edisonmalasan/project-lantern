@@ -22,7 +22,7 @@ namespace Lantern.Rules
         public bool Reaches(Spot spot) => IsWithin(Reach, spot.X + 0.5f, spot.Y + 0.5f);
 
         // Somebody who stands on a Block or leans on it is not in it, though their numbers may say so by a hair.
-        private const float Touch = 0.02f;
+        internal const float Touch = 0.02f;
 
         /// <summary>Whether a Block of this shape there would be inside this body. A slope counts as a full Block, and
         /// everybody passes through a Platform.</summary>

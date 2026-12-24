@@ -23,6 +23,9 @@ namespace Lantern.Rules
         /// <summary>Whether Saves has kept a copy of how it was before this session.</summary>
         internal bool StartKept;
 
+        /// <summary>A Saver is at work on it.</summary>
+        internal bool IsBeingSaved;
+
         private long secondsPlayed;
 
         private protected Saved(Guid id, string name, long secondsPlayed)
@@ -69,9 +72,14 @@ namespace Lantern.Rules
     public sealed class SavedWorld : Saved
     {
         public readonly World World;
+        internal readonly PackedWorld Packed;
+        public readonly Visits Visits = new Visits();
 
-        public SavedWorld(Guid id, string name, World world, long secondsPlayed = 0) : base(id, name, secondsPlayed) =>
+        public SavedWorld(Guid id, string name, World world, long secondsPlayed = 0) : base(id, name, secondsPlayed)
+        {
             World = world ?? throw new ArgumentNullException(nameof(world));
+            Packed = new PackedWorld(world);
+        }
     }
 
     /// <summary>
@@ -88,8 +96,57 @@ namespace Lantern.Rules
         public SavedCharacter(Guid id, string name, Bag bag, long secondsPlayed = 0) : base(id, name, secondsPlayed) =>
             Bag = bag ?? throw new ArgumentNullException(nameof(bag));
 
+        /// <summary>
+        /// The last visit to any World that is on that World's disk, or empty. It is in the character's file, and tells
+        /// a World whether they come straight back: see Visits.
+        /// </summary>
+        public Guid Visit { get; internal set; }
+
+        /// <summary>The visit that has begun but is not on the World's disk yet, or empty.</summary>
+        internal Guid Coming;
+
+        /// <summary>
+        /// On a Guest's PC, when the Host has let them in: takes over the bag that counts there. From now on it cannot
+        /// be saved here until VisitIsSaved.
+        /// </summary>
+        public void StartVisit(Guid visit, byte[] asTheHostHasIt)
+        {
+            if (IsVisitor || Coming != Guid.Empty)
+                throw new InvalidOperationException("Only the player's own PC begins a visit, and one at a time.");
+            if (visit == Guid.Empty)
+                throw new ArgumentException("Every visit needs a new id.", nameof(visit));
+            SavedCharacter there = Visitor(asTheHostHasIt);
+            if (there.Id != Id)
+                throw new ArgumentException("That is another character.", nameof(asTheHostHasIt));
+            Bag.Unpack(there.Bag.Pack());
+            Learn(there);
+            Coming = visit;
+        }
+
+        /// <summary>
+        /// The Host said that this visit is on their disk (Saving.VisitsSaved). News of another visit changes nothing:
+        /// it came late.
+        /// </summary>
+        public void VisitIsSaved(Guid visit)
+        {
+            if (visit != Coming || visit == Guid.Empty)
+                return;
+            Visit = Coming;
+            Coming = Guid.Empty;
+        }
+
+        /// <summary>What a player has learned is never taken back, whichever bag counts: each time the larger of both.</summary>
+        internal void Learn(SavedCharacter other) => SecondsPlayed = Math.Max(SecondsPlayed, other.SecondsPlayed);
+
         /// <summary>The character as bytes, for the Host of the World they are going to.</summary>
-        public byte[] Pack() => SaveFile.Write(this, Number, default);
+        public byte[] Pack() => IsVisitor || Coming == Guid.Empty
+            ? PackAsItIs()
+            : throw new InvalidOperationException("It is still on a visit. Open its file again before the next one.");
+
+        /// <summary>
+        /// Without the number of the save. Nobody needs it away from its own file, and the thread that writes counts it up.
+        /// </summary>
+        internal byte[] PackAsItIs() => SaveFile.Write(this, SaveFile.BodyOf(this), 0, default);
 
         /// <summary>
         /// A Guest's character, from what their PC sent. Throws SaveRefusedException if the bytes are damaged or from

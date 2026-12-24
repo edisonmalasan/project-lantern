@@ -429,7 +429,7 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 | **Glass of the lamp** | Clear, frosted, ribbed | With a gem's cut, 4 |
 | **Pattern on the coat** | Plain, stripes, dots, checks | 8 more from Hem |
 
-- **Rule for all:** a colour here is always darker than your flame, so nobody can look like another player's colour. **None is a danger colour.**
+- **Rule for all:** a colour here is always darker than any flame, so nobody can look like another player's colour ([how much, and the sum](machines-and-building.md#how-dark-a-coat-is-drawn)). **None is a danger colour.**
 - **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats ([names below](#names-of-the-looks)). Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
 - Nothing about looks costs more than an Outfit, and nothing changes the box that can be hit.
 
@@ -498,7 +498,7 @@ The 8 lamps had names but no places. A proposal, so that the list is whole:
 | **Little Keys** | Keys, up and down in turn | Heartworks |
 | **Stars** | Points and thin lines | Star Machine |
 
-- A pattern is drawn in a lighter or darker shade of the coat's own colour. So it needs no second colour, and can never be a danger colour.
+- A pattern is drawn in a darker shade of the coat's own colour, never a lighter one ([why](machines-and-building.md#how-dark-a-coat-is-drawn)). So it needs no second colour, and can never be a danger colour.
 - **24 found shapes are more than "two or three each step".** By this list it is 4 in step 5a, 3 in 5b, 7 in 6, 2 in 7a, 3 in 7b and 5 in 8a. The Artist may move some to a later step.
 
 ### Free Build's switches, finished (row 4, step 5a)
@@ -517,12 +517,12 @@ The 8 lamps had names but no places. A proposal, so that the list is whole:
 
 ### A server of its own (row 10)
 
-**The Old Lamp Room:** a second small program that comes with the game, step 8b. It runs one World without a player and without a picture, on the PC of somebody you know. For free, and only for people who were invited.
+**The Old Lamp Room:** the same game started a second time, without a picture, step 8b ([how](technical-plan.md#11-the-server-program-the-old-lamp-room-step-8b)). It runs one World without a player, on the PC of somebody you know. For free, and only for people who were invited.
 
 - **It is a Host without a player.** All that the Host decides, it decides. The screens are in *screens* 6.
 - **Asleep when empty:** nobody inside for 60 seconds, and it saves and stops the World. The first who joins wakes it.
 - **At most 4 players,** as everywhere. It needs one PC that stays on. On this PC with 8 GB it can run beside the game only in a Small World, if at all: to be measured.
-- **The design still lists this as open.** So this is a form to say yes or no to, not a decision. The Lead Programmer says whether it can be done.
+- **Decided ([61](../decisions.md)):** yes, as the last thing of step 8b, once a trial has shown that it runs. [How it is found, who decides, who is kept out](screens-two.md#decided-how-playing-together-works).
 
 ### Packs: own pictures, music and words (row 118, step 8b)
 
@@ -542,13 +542,29 @@ A folder with files and one page of text that says what it is. In the settings y
 
 ### Rule packs (row 119, step 8b)
 
-**Numbers and lists, no programs.** Our recipes, Mobs' health, drops, weapons' numbers, prices and World rules lie in tables. A rule pack is a changed or longer table.
+**Numbers and lists, no programs.** Our recipes, Mobs' health, drops, weapons' numbers, prices and World rules lie in tables. A rule pack changes numbers in them, and may add recipes.
 
-- With it people can make a new weapon out of the tricks that exist, a new recipe, a harder Mob, a World with another beginning.
+- With it people can make a weapon stronger or quicker, a harder Mob, a new recipe, a World with another beginning.
+- **It adds nothing new:** no Item, weapon, Mob or Block, and it changes no stack size. A new thing would need a number to be saved under, a name and a picture, and a rule for what happens to it outside this World. That may come later; it is not promised.
+- **One rule pack for each World,** chosen when the World is made. It can be taken out later, and then the World goes on with our numbers. No other one can take its place.
 - **It belongs to the World.** The World's card says so in plain words, and a friend sees it before joining and gets the table from the Host. As a table cannot run anything, it cannot harm a PC.
 - **No Firsts** in such a World, and its characters stay in it, as with Free Build.
 - **Never in a table:** the rules for warnings (0.5 and 0.8 seconds), the danger colours, the 90% limit for one hit.
 - **Mods with program code,** and a public place where strangers share them, are another matter: safety, support for years, and what others put in. Section 12.
+
+### How both kinds of packs are built (step 8b)
+
+By the Producer, 2026-12-24 ([decision 61](../decisions.md)). First guesses, nothing tried.
+
+- **When:** after the ending works, before the server of its own.
+- **Where:** a folder `Packs` beside the saves; a button in the settings opens it. One folder is one pack, and nothing is read from outside it.
+- **The page of text** is `pack.json`: kind (looks or rules), name, who made it, its version, the game's version it was made for, one sentence. Without it the folder is not a pack.
+- **Looks:** pictures as PNG, sounds and music as OGG, words as one text file per language. **A file has the name by which the game asks for the thing,** such as `block/cobble.png`. A name we do not have is skipped and listed. The names are written out for makers from the game itself, so the list is never old.
+- **Sizes are checked before anything is shown:** a picture must have exactly our width and height. A sound may be at most 10 seconds, music 10 minutes. One pack has at most 5,000 files and 500 MB. What does not fit is skipped, ours is used, and the list says which and why.
+- **Rules:** tables as JSON with the same columns as ours, and **only the rows that differ**: a row with a known name changes ours. A new name is allowed only in the table of recipes, and such a recipe uses and makes only things we have. Otherwise it is refused. Each number has a lowest and a highest value, the same check that our own tables pass. One wrong row and the whole pack is refused with the file, the row and the reason: half a set of rules would be worse than none.
+- **How a friend gets the rules:** the Host sends the rows that differ, packed, at most 1 MB, before the first piece of the World. The friend's game checks them just as strictly as a file, uses them for this visit only, and forgets them on leaving. *What it costs us:* today our tables are fixed in the code; they must then belong to a World. That is a real rebuild and the first job of this feature. If they are refused, the visit ends before it begins, and the game says why. Next time the Host first sends the pack's fingerprint, and nothing more if the friend's game still holds it in this session.
+- **What the game says** when it refuses: [the words of the later steps](words-later.md#5-rule-packs-step-8b).
+- **The World's file holds a copy of its rules,** so a World never breaks because a folder was thrown away.
 
 ## 8. Harder bosses, all 25
 
@@ -898,7 +914,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | 2 | **House** | house nail, timber | Every piece has a sign: EMPTY |
 | 5 | **Movers'** | Movers' paper, timber | Labels: THIS WAY UP, upside down |
 | 5 | **Toy** | tin buttons, timber | Has a key in its back |
-| 5 | **Wax** | candle wax, moulds | Bends a bit in the middle |
+| 5 | **Wax** | candle wax; from step 6 also [cast](more-bosses-and-events.md#casting-in-a-mould) | Bends a bit in the middle |
 | 5 | **Dance** | marble of the Sunk Ballroom | The chairs bow |
 | 5 | **Lampcap** | cap skins, timber | Bounces you off gently |
 | 5 | **Pale** | bottled mist, timber | You see through it |
@@ -938,6 +954,23 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 
 Platforms come four at a time. The ten in **bold** are the new ones, step 5. For the Programmer: one recipe for each theme and one list of what comes on top, not 256 recipes.
 
+#### How large everything is
+
+By the Game Designer, 2026-12-24, first guesses. In Blocks, wide × high, the same in every theme. Those marked ★ are decided in [#59](https://github.com/edisonmalasan/project-lantern/issues/59).
+
+| Size | The 16 pieces | Stations | Other placed things |
+|---|---|---|---|
+| **1 × 1** | chair ★, chest ★, lamp ★, candle, sink, platform (a Block's shape, not an object) | – | practice dummy ★, dinner bell ★, paper lantern ★, hook ★, every lamp but the lamp post, jar, planter |
+| **2 × 1** | table ★, bed ★, bench, shelf, desk, bath | Workbench ★, Sewing Table, Brewing Shelf, Dipping Tray, Joining Bench, Night Desk | notice board |
+| **1 × 2** | door ★, clock | Stove | mirror, Games Post |
+| **2 × 2** | wardrobe, piano | Forge 2 ★ and all later forges, Clock Bench, hand press | cage for small animals |
+| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, group picture 4 × 3, wax statue up to 8 × 8 |
+
+- **Whatever has no size here or in its own sheet is 1 × 1.**
+- **All stand on the ground under their whole width,** but: shelf, notice board, mirror and pictures hang on a back wall; a paper lantern hangs from a Block; a hook and a door as in #59.
+- **From step 5 on** a lamp, a candle and a jar may also stand on a table, a desk or a shelf.
+- **You walk past all of it.** Nothing but a shut door stops you. A drawing may be a little larger than its Spots, as yours is.
+
 16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
 
 ## 11. The two questions
@@ -953,8 +986,8 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 | # | Question | Why only the user | What is there without it |
 |---|---|---|---|
 | 1 | **Consoles, phones, Mac, and playing between them** (row 9) | Contracts, devices, fees | Windows. Messages are kept free of Windows-only parts, so the way stays open |
-| 2 | **A public list of games or servers for strangers** (row 11) | It is public: rules, reports, somebody who looks after it | A list of friends' games, invitations, three words for a server |
-| 3 | **Rented servers** (row 10) | Money | The Old Lamp Room on a friend's PC, if the Lead Programmer says it can be done |
+| 2 | **A public list of games or servers for strangers** (row 11) | It is public: rules, reports, somebody who looks after it | A list of friends' games, invitations, and servers where a friend is or you have been |
+| 3 | **Rented servers** (row 10) | Money | The Old Lamp Room on a friend's PC, step 8b |
 | 4 | **A public place for packs and mods, such as Steam's Workshop, and mods with program code** (row 119) | Public, legal (what others upload), and work for years | Packs and rule packs as folders that friends give each other |
 | 5 | **Joint things with other games** (rows 31, 46, 87, 113 to 116) | Contracts with their owners | The same uses in things of our own |
 

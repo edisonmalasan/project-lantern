@@ -141,24 +141,31 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 
 ### Steps
 
-| No. | Game step | Does | After |
-|---|---|---|---|
-| 13 | 2 | Day surface: the recipe for 800 × 240; a plot kept flat for Lost Property; a Resident's buried knock | 7 |
-| 14 | 3 | Choose the sides (mirror or not) and lay the Biome columns of section 1 | 1 |
-| 15 | 3 | Three layers, then five as they are built | 2 |
-| 16 | 3 | Reserve every rectangle of section 1 whose boss exists in this version, **and every one of a later step too,** empty, so an old World can still get its later bosses | 3 |
-| 17 | 3 | Small Biomes, by their counts | 5 |
-| 18 | 3 | Traps | 10 |
-| 19 | 3 | One starting patch of the World's sickness, 60 or more from the start | 10 |
-| 20 | 3 | Ores of each Biome and depth | 8 |
-| 21 | 4 | Water: tanks, pools; sea water carries its mark | 7 |
-| 22 | 5 | Tramway with its signal box; Candle hall floor; Stopped Hours or Tired Chains | 17 |
-| 23 | 6 | Frost Yard's ramp, Library shell with **the slot for returned books, half a Block high, and four ordinary chests in the first room behind it**, Salt Galleries | 17 |
-| 24 | 7 | Works halls, Glass hall, Drifting Roofs, fairground; **old mains**: 6 in a Small World, 9 in Medium, 12 in Large, in the Deep Halls and Low Fires, never within 30 of a reserved rectangle | 17 |
-| 25 | 8 | Star Machine, towers' mist, Great Clock; **twelve veins of silver roots**, 3 Blocks each, in the Wild Glasshouse, 8 or more apart, each with 40 Blocks of root soil round it | 17 |
-| 26 | 8 | Special and secret seeds change the recipe **before** step 1 | – |
-| 31 | when the Low Fires are first made | **Ember ore** ([below](#ember-ore-and-the-twelve-spare-flames)) | 20 |
-| 32 | 3 | **Spare flames** of a Small World | 17 |
+**The rule** (the Producer's, 2026-12-24): **an old World never lacks anything the main road needs.** So the step-3 maker lays all ground, ores and tanks of the finished game, in all five layers. No Mob, plant or material of a later step appears early because its ground is there. A place with a kept rectangle is built when its version arrives, [in an old World too](first-world-maker.md#9-when-a-newer-game-opens-an-older-world). "Older World" below means a Small World made before the row's thing existed.
+
+**#46** (the first World, 400 × 120) makes brass, cold iron and its own few places. **Nothing here changes it now,** and nothing here is asked for yet.
+
+| No. | Laid from game step | Does | After | An older Small World | Differs from #46 |
+|---|---|---|---|---|---|
+| 13 | 2 | Day surface: the recipe for 800 × 240; a plot kept flat for Lost Property; a Resident's buried knock | 7 | – | new |
+| 14 | 3 | Choose the sides (mirror or not) and lay the Biome columns of section 1 | 1 | has them | new |
+| 15 | **3 (was: as built)** | **All five layers' ground:** Roofline, Under-streets, Deep Halls, and also the Low Fires (with the Foundry's ground) and the High Spray (the Windy Roofs' buildings), with every Biome's own ground and caves: Frost Yard, Salt Flats and Galleries, Wave's Foot, Wild Glasshouse, Cisterns, Wheelhouse, Heartworks, Lampcap Green | 2 | has all of it; Mobs and plants start when their version comes | #46 has two layers and one chalk and stone mix |
+| 16 | 3 | Keep **every rectangle of section 1**, filled with the ground or air of its place: no ore, find, tank or small Biome inside; a tunnel cut up to its door | 3 | has them | #46 keeps only the Belfry, the start and the houses, and saves no name for a rectangle |
+| 17 | 3 | Small Biomes of step 3, by their counts | 5 | keeps what it has; later small Biomes are **only in a new World** | new |
+| 18 | 3 | Traps | 10 | has them; later kinds only in a new World | new |
+| 19 | 3 | One starting patch of the World's sickness, 60 or more from the start | 10 | has it | new |
+| 20 | 3 | **All ores, each in its Biome and depth:** brass, cold iron, blue copper, singing nickel, **clock silver (all of it in the Heartworks until there is a Foundry)**; **700 Blocks of each mined metal** (350 bars). Cold iron: a third under the Sunk Streets, two thirds in the Frost Yard, from the start | 8 | has all of it | #46 lays brass (160 to 192) and cold iron (40 to 55) in one hard band |
+| 21 | **3 (was: 4)** | **All tanks and pool basins, dry,** written in the Plan with the height to fill; sea water's basins marked | 7 | the water version fills them once; what a player built in one stays | #46 has no water or tanks |
+| 22 | 5 | Tramway with its signal box; Stopped Hours or Tired Chains (three to begin with) | 17 | no Tramway; the Hours and Chains come anyway, one a day. The Candle hall's floor is now built with its place | new |
+| 23 | **ground 3; places 6** | Salt Galleries, Frost Yard ramp: ground, so step 3. Library shell with **the slot for returned books, half a Block high, and four ordinary chests in the first room behind it**: built with Overdue | 17 | ground is there; the Library is built into its rectangle | new |
+| 24 | 7 | Works halls, Glass hall, fairground (all kept rectangles); Drifting Roofs; **old mains**: 6 in a Small World, 9 in Medium, 12 in Large, in the Deep Halls and Low Fires, never within 30 of a kept rectangle | 17 | halls and fairground are built into their rectangles; **Drifting Roofs and old mains only in a new World** | new |
+| 25 | **roots 3; places 8** | Star Machine, towers' mist, Great Clock: kept rectangles. **Twelve veins of silver roots**, 3 Blocks each, in the Wild Glasshouse, 8 or more apart, each with 40 Blocks of root soil round it: an ore, so step 3 | 17 | places are built into their rectangles; the roots are there | new |
+| 26 | 8 | Special and secret seeds change the recipe **before** step 1 | – | a new World by nature | new |
+| 31 | **3 (was: with the Low Fires)** | **Ember ore** ([below](#ember-ore-and-the-twelve-spare-flames)) | 20 | has it | new |
+| 32 | 3 | **Spare flames** of a Small World: 12 in the Roofline, Under-streets and Deep Halls; a 13th and a 14th in Worlds made once the High Spray and the Low Fires have their content | 17 | keeps its 12 | #46 has 1, in the first World |
+| 33 | 3 | **Rare finds, 10, and the second spare wick** ([below](#the-rare-finds)) | 32 | has them | new |
+
+**Built with its boss, so never missing:** every place in section 1's rectangle table. **Only in a new World:** small Biomes of steps after 3 (Drifting Roofs, Buried Pavilion, Courtyard Fountain and the others of later steps), the Tramway, old mains. Nothing on the main road is among them. Their fixed things still turn up in chests nobody has opened ([finds](finds.md)).
 
 **What is made during play** is not the maker's: the stripe of the Turning Point, Hurry patches, new ores after bosses, spare flames at a Falling Hour. Each has its own test.
 
@@ -169,10 +176,10 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C25 | 2 | Is there a flat open spot of 30 × 14, 40 or more from the start, for the stall? |
 | C26 | 3 | Are the Biome columns in the order of section 1, or its mirror? |
 | C27 | 3 | Is every reserved rectangle where the table says, and does nothing but its own stamp stand in it? |
-| C28 | 3 | From the start, can the **digging** walker reach each boss place's door and come back, with the pick of that boss's stage, through nothing harder than it digs? |
+| C28 | 3 | From the start, can the **digging** walker reach the door of each boss's kept rectangle and come back, with the pick of that boss's stage, through nothing harder than it digs? |
 | C29 | 3 | Is every small Biome there in its count, each with its chest, and reached with a round trip? |
 | C30 | 3 | Is no sick Spot within 60 of the start, and no trap within 40 of it? |
-| C31 | 3 | Is each ore only in its Biome and depth, in at least the recipe's amount? |
+| C31 | 3 | Is each ore only in its Biome and depth, at least 700 Blocks of each mined metal? |
 | C32 | 3 | Does surface travel pass every reserved rectangle: a street over it, or a door on each side? |
 | C33 | 4 | After the water has settled, does no pool stand in a doorway or on the way of C04 and C28? |
 | C34 | 4 | Does every pool deeper than 3 have a way out? |
@@ -185,31 +192,72 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C41 | 8 | For each seed pair allowed by section 5 and seeds 1 to 100, do all checks pass within 20 attempts, or is the mix listed as failing? |
 | C42 | 6 | Is the slot the only way into the Library before Overdue, and do the four chests stand behind it? |
 | C43 | 7 | Does each old main have room for one swing round it, and is there free ground for its 8 veins, 30 or more from the start? |
-| C44 | 8 | Has each vein of silver roots its 40 Blocks of root soil? |
+| C44 | 3 | Has each vein of silver roots its 40 Blocks of root soil? |
 | C55 | 4 | Is Dab's ice hollow there, under the Sunk Streets, reached with a round trip? (C45 to C54 are the [seeds'](seeds.md)) |
 
-| C56 | with 31 | Are there 30 veins of Ember ore, all in the Low Fires, none within 8 of a reserved rectangle, at least 6 in each quarter of the columns? |
-| C57 | 3 | Do the spare flames stand as the table says, each reached as it says? |
+| C56 | 3 | Are there 30 veins of Ember ore, all in the Low Fires, none within 8 of a reserved rectangle, at least 6 in each quarter of the columns? |
+| C57 | 3 | Do flames 1 to 12 stand as the table says, all between y 100 and 499, each reached as it says with nothing that a World of step 3 lacks? Are 13 and 14 there exactly when their layer has its content? |
+| C59 | 3 | Do the 10 rare finds and the second wick stand as their table says, each in its nook and its distances? (C58 is the seeds') |
+| C60 | 3 | Does the World hold the ground and ore of every row of [the main road's needs](#what-the-main-road-needs-from-an-old-world), in amounts that C31 and the Biome counting accept? |
+
+C36, C37, C39 and C42 are asked when the place is built, in a new or an old World.
 
 ### Ember ore, and the twelve spare flames
 
 **Ember ore.** A Small World has **30 veins of 4 to 6** (about 150 Blocks, so about 300 white slag: two players need about 180 for their gear, and Furnace Cooks drop it too). Rows 8 to 92, veins 8 or more apart, at least 6 in each quarter (500 columns). It is laid in every new World from the day the Low Fires exist, though nobody can dig it before the pick of stage 7: a saved World is never made again.
 
-**Spare flames: 12** ([the finds sheet](finds.md) asks for them; 10 can be used). Columns are those of the table in section 1 and mirror with the World.
+**Spare flames: 12, and 2 more later** ([the finds sheet](finds.md); 10 can be used). Flames 1 to 12 stand in the Roofline, the Under-streets and the Deep Halls, which every World has from step 3, so no World is ever short: a saved World is never made again. Columns are those of the table in section 1 and mirror with the World.
 
-| No. | Layer | Columns | Rows | Reached |
+| No. | Layer | Columns | Rows | Reached, with what step 3 has |
 |---|---|---|---|---|
 | 1 | Roofline, a cellar under the Lamp Streets | 660–850 | 425–445 | without digging |
-| 2 | Under-streets, below the Candle Works | 340–620 | 290–400 | without digging |
-| 3 | Under-streets, the Sunk Streets | 1240–1359 | 290–400 | without digging |
-| 4 | Under-streets, the Salt Galleries | 1440–1600 | 290–400 | without digging |
-| 5 to 9 | Deep Halls, one in each | 170–420, 480–740, 800–1100, 1240–1560, 1700–1850 | 110–270 | digging with a pick of stage 3 or lower |
-| 10 | High Spray, on the Windy Roofs | 300–659 | 505–570 | with the thread, from a roof |
-| 11, 12 | Low Fires, west and east | 200–900, 1100–1800 | 10–90 | digging with that layer's pick |
+| 2 | Roofline, a cellar under the Lamp Streets and Lampcap Green | 1150–1350 | 425–445 | without digging |
+| 3 to 6 | Under-streets, one in each | 340–620, 760–960, 1240–1359, 1440–1600 | 290–400 | without digging |
+| 7 to 12 | Deep Halls, one in each | 170–380, 480–660, 740–940, 1040–1200, 1300–1560, 1720–1850 | 110–270 | digging with a pick of stage 3 or lower |
+| 13 | High Spray, from when it is made | 300–659 | 505–570 | with the thread, from a roof |
+| 14 | Low Fires, from when they are made | 200–1800 | 10–90 | digging with that layer's pick |
+
+Flames 13 and 14 are extra: from step 8 on they go into the bag, for undo water.
 
 - Each stands on firm ground in a **nook open on one side to a cave or a street**, so that its light is seen before it is reached.
 - Not in a reserved rectangle nor within 20 of one; any two are 150 or more columns, or 80 or more rows, apart.
 - **Medium and Large Worlds** get their counts with the rest of their tables, after the measurement in Unity.
+
+### The rare finds
+
+**10 in every Small World** ([how many](finds.md#the-rare-find-how-many)), flames and wicks counted apart: Roofline 2, Under-streets 4, Deep Halls 4. The **second spare wick** (the first is the Dark Square's) is placed with them. Columns mirror with the World.
+
+| No. | Layer | Columns | Rows | Reached, with what step 3 has |
+|---|---|---|---|---|
+| R1 | Roofline, a cellar under the Frost Yard | 360–640 | 425–445 | without digging |
+| R2 | Roofline, a cellar under the Salt Flats and Glasshouse | 1500–1850 | 425–445 | without digging |
+| R3 to R6 | Under-streets, one in each | 340–700, 900–1150, 1240–1450, 1700–1850 | 290–400 | without digging |
+| R7 to R10 | Deep Halls, one in each | 300–480, 760–980, 1100–1300, 1440–1650 | 110–270 | digging with a pick of stage 3 or lower |
+| Wick | Deep Halls, under the Wave's Foot | 1860–1990 | 110–270 | digging with a pick of stage 3 or lower |
+
+- A chest on firm ground in a **nook open on one side**, so that it shines through the gap before it is reached.
+- Not in a kept rectangle nor within 20 of one.
+- Any two rare finds (the wick too) are **150 or more columns, or 60 or more rows, apart**; from any flame, **60 or more columns, or 40 or more rows**.
+- A script of mine placed flames 1 to 12 and then these 11 by these rules, 2,000 times at random, and never got stuck. **It saw only the kept rectangles, not caves;** whether a nook is there to be had is for the maker's own check.
+
+### What the main road needs from an old World
+
+Checked 2026-12-24 from [recipes.json](../../tools/recipes.json): forges 2 to 8, the picks, one weapon upgrade a stage, and what wakes each main boss. **With the table above, nothing is missing.** It holds only as long as each row below is kept.
+
+| Needed | From | An old step-3 World has it because |
+|---|---|---|
+| Timber, stone, brass, cold iron, blue copper, singing nickel, clock silver ore | ground | steps 15 and 20 |
+| Magnet iron (Salvage Crane) | Wave's Foot | its ground, step 15 |
+| Cogs, springs (Stilt Wheel) | Wheelhouse | its ground |
+| Riveted plate (Tin Snapper), black water for the drowned watch | Cisterns, the Tank | ground, dry tanks (step 21) that the water version fills; the Tank is built with its boss |
+| Kite cloth, long string (Kite Warden); the Windy rods | Windy Roofs, High Spray | the High Spray's ground, step 15; **today's sheets would not have laid it before step 7** |
+| Pale spring (Latecomer) | Heartworks | its ground |
+| Tight spring (Humming Top) | the Hurry | patches made during play, at the Turning Point |
+| Brass Moons, star gears | Star Machine | built into its rectangle |
+| Lamp oil, scrap | pots; Moth Lamps and Trundlers without end | finds, and Mobs of the Roofline |
+| The places of the main bosses that come after step 3: the Tank, the Sea Gate, the Windy rods, the three Works halls, the Glass hall, the Tower room, the Star Machine, the Library's front and the Great Clock | made with the World | built into their rectangles |
+
+Nothing on the main road comes from the Low Fires. They are laid because the rule says all ground and ores.
 
 **For the Lead Programmer:** C28, C32 and C41 on 2000 × 600 are slow with a walker that tries every cell. Walk chunk by chunk and stop when the target is met. Measure before promising 20 seconds.
 

@@ -253,7 +253,7 @@ It never builds, never throws Poppers and never uses a friend.
 
 **A health test:** over seeds 1 to 1000, at least 950 pass at attempt 0. If not, a number here is wrong; do not raise the limit of 20.
 
-**Old Worlds never change:** a World is saved as its cells and Plan, with the maker's version number. Loading never runs the maker.
+**The maker never runs on an old World:** a World is saved as its cells and Plan, with the maker's version number. What a newer game does add is in [section 9](#9-when-a-newer-game-opens-an-older-world).
 
 ## 5. The first test data
 
@@ -361,7 +361,7 @@ Outside a drawing counts as solid. In the first nothing is marked: a notch one w
 | The Hush or the Crumble | A step between 10 and 11 that turns one patch, chosen by the recipe. The first World's recipe has none |
 | Special and secret seeds | Each is a change to the recipe (water level, share of Firm ground, start depth), picked by name before step 1. Secret words are matched against the typed text before it is hashed. Checks C04 to C06 and C09 stay on |
 | Water, Residents, weather | New steps with their own numbers, so their randomness does not move the old steps |
-| A better maker | The version number goes up; saved Worlds are never remade |
+| A better maker | The version number goes up; saved Worlds are never remade ([section 9](#9-when-a-newer-game-opens-an-older-world)) |
 
 ## 7. Not mine, so here is my assumption
 
@@ -394,3 +394,55 @@ Added 2026-12-24, after the maker was written and 1,000 seeds were made. **The a
 **Unchanged:** every check. C03 reads the recipe, and the three drawn Worlds keep 1 chest each. The 30 between chests stays.
 
 **For the pot sheet:** today's code puts about 3 of 100 pots on the Roofline (only the houses lie above the layer border, 67 to 73). The sheet guessed a fifth. With change 3 it is **10 to 14 pots, about a tenth**.
+
+## 9. When a newer game opens an older World
+
+Added 2026-12-24. The Producer's rule: **an old World never lacks anything the main road needs.** Nothing here is built, and **none of it is asked of #46 yet.** It starts with Small Worlds from step 3; the 400 × 120 and 800 × 240 Worlds of steps 1 and 2 stay as they are and never reach the ending (**my assumption**).
+
+**What each step lays, and what an older World gets:** [the steps table](places-two.md#steps).
+
+### The order, once, on the Host, before anyone is in
+
+1. Keep a copy of the save as it was.
+2. **Places:** for each place of this version whose kept rectangle is not yet built: pack what players put there (below), then build the place into the rectangle, and its soft floor. Nothing outside the rectangle changes. A tower first takes another free 64 × 44, as [before](places-two.md#how-the-awkward-ones-work); only if there is none does it use its own rectangle this way, so it never waits for ever.
+3. **Water** (from the version that has it): fill the dry tanks and pools that the Plan lists. Water goes only into empty cells; what a player built there stays.
+4. Mark each as done in the Plan, so it happens once. Save.
+
+### Where players' things go
+
+**Moving crates beside the start lamp.** A crate has no size limit, cannot be broken while it holds anything, never disappears, and anyone of the World may open it, as anyone could open the chest or break the Block before. It goes when it is empty.
+
+| What was in the rectangle | Goes |
+|---|---|
+| A chest a player placed | one crate for each chest, holding exactly its contents and the chest, labelled with the name of the character who placed it (the game must note that when a chest is placed) |
+| Placed Blocks, walls, furniture, machine parts, lamps, things lying on the ground | one more crate for the place |
+| Ground nobody placed | nowhere: the place replaces it. No ore or find is ever in a kept rectangle |
+| A player standing there, or who logged out there | stands at the start |
+| A player's wake lamp there | that player wakes at the start lamp, and is told |
+| A Resident's room there | the Resident looks for another, as when a wall is broken |
+| A machine or wire cut by the border | the part outside stays |
+
+**If the player is not there,** nothing differs: the crate waits at the start lamp with their name on it. A character's own bag is never in a World and is not touched.
+
+### What the game says
+
+Shown when a newer game first opens the World, and kept on the World's card in the list:
+
+- For each place built: "New here: **The Sea Gate**", then once: "What stood there is in crates at the start lamp." (Only if there was something.)
+- If it lacks optional places: "This World is older than some places: **the Tramway, the Buried Pavilion.** You find them only in a new World. Nothing you need is missing here." The names are those whose first version is later than the World's maker version.
+
+The keys: [the words of the later steps](words-later.md#1-an-older-world-in-a-newer-game-step-3). Making a new World is always free. Nothing is asked before the old one opens.
+
+### What the save must hold, beyond today
+
+The maker's version number; a name and "built or not" for each kept rectangle; each dry tank's fill height; who placed each chest. #46's Plan keeps a list of reserved rectangles without names, and I found no version number in it.
+
+### Test questions
+
+| No. | Passes when |
+|---|---|
+| O1 | A World saved by the version before, with a house and a filled chest inside a kept rectangle, opens: the place stands, and the crates hold exactly what was there |
+| O2 | Opening it a second time changes nothing |
+| O3 | The same with its owner not connected |
+| O4 | A player saved inside the rectangle stands at the start |
+| O5 | No cell outside the kept rectangles differs, except water in dry tanks and pools |

@@ -154,15 +154,15 @@ Terraria players found a trick in a fault. Ours is a rule, said out loud, and **
 |---|---|
 | **Polished slope** (polished iron) | Touching it, you slide **downhill**, gaining 40 Blocks a second each second, up to 22 |
 | **Polished flat** | Keeps the speed you have |
-| **Sprung slope** (a slope with a spring clip) | Touching it, you are carried **along the way it rises**, at 18 a second. A thread into the clip turns it on; with none, it is always on |
+| **Push slope** (a slope with a spring clip) | Touching it, you are carried **along the way it rises**, at 18 a second. A thread into the clip turns it on; with none, it is always on |
 
 - It carries players, Mobs, small animals and dropped items.
 - **Jump or dash leaves it** at any moment, keeping the speed.
 - If a Block is in the way you stop against it. No damage.
-- A wall of sprung slopes, left and right in turn, is a lift. A long polished track is a ride home, or a way to drag a Mob into a trap.
+- A wall of push slopes, left and right in turn, is a lift. A long polished track is a ride home, or a way to drag a Mob into a trap.
 - 22 is the dash's speed, which collision must already bear. **Do not raise it without a trial.**
 
-**Tests:** on a 10-long polished slope from rest, the speed at the end is at most 22; a sprung slope under a ceiling stops you below the ceiling; a jump on it leaves it in that tick.
+**Tests:** on a 10-long polished slope from rest, the speed at the end is at most 22; a push slope under a ceiling stops you below the ceiling; a jump on it leaves it in that tick.
 
 ## 5. Shaping, paint and coatings
 
@@ -182,7 +182,7 @@ The **hammer** steps a Block round: full → half (bottom) → slope rising righ
 
 #### The 27 colours
 
-Named and measured by the Writer on 2026-12-24. **The Artist has not looked at them yet.** One list for paint, for plain dyes, for the coat and for what is on top. **The 12 plain ones are the colours a new character may choose from.** The number is what a Spot, a coat or a dye saves (0 means none): never change one. The key is `colour.` and the name in small letters, such as `colour.old_brass`.
+Named and measured by the Writer on 2026-12-24, looked at by the Artist the same day: one changed, Chalk ([why](#how-dark-a-coat-is-drawn)). One list for paint, for plain dyes, for the coat and for what is on top. **The 12 plain ones are the colours a new character may choose from.** The number is what a Spot, a coat or a dye saves (0 means none): never change one. The key is `colour.` and the name in small letters, such as `colour.old_brass`.
 
 | No. | Name | You see | Kind | Colour | Red, green, blue | Danger | Worst sight | Where |
 |---|---|---|---|---|---|---|---|---|
@@ -210,18 +210,50 @@ Named and measured by the Writer on 2026-12-24. **The Artist has not looked at t
 | 22 | **Night Blue** | very dark blue | Deep of Kite Blue | `#22426e` | 34, 66, 110 | 37 (Sweep) | 19 (Sweep) | A |
 | 23 | **Storm** | dark grey with blue | Deep of Slate | `#434f63` | 67, 79, 99 | 32 (Slam) | 15 (Slam) | A |
 | 24 | **Coffee** | very dark brown | Deep of Cocoa | `#4b3524` | 75, 53, 36 | 34 (Slam) | 20 (Slam) | A |
-| 25 | **Chalk** | white | – | `#cbd4d8` | 203, 212, 216 | 20 (Toll) | 13 (Toll) | A |
+| 25 | **Chalk** | white | – | `#d1cdc3` | 209, 205, 195 | 20 (Toll) | 12 (Toll) | A, but not on a thread's end |
 | 26 | **Ash** | grey | – | `#a1a6a6` | 161, 166, 166 | 17 (Toll) | 5 (Toll) | **B** |
 | 27 | **Soot** | black | – | `#23272b` | 35, 39, 43 | 43 (Slam) | 27 (Slam) | A |
 
 - **Danger** is how far the nearest danger colour is for most eyes, and which one. **Worst sight** is the same for the three kinds of colour blindness, the worst of them. Measured as in [`check-colours.mjs`](../design-system/tools/check-colours.mjs), against its four danger colours. There, less than 8 counts as the same colour.
 - **For most eyes all 27 are clear of every danger:** the nearest is 13 away. Any two of the 27 are at least 6 apart.
 - **A: anywhere** that paint or dye may go.
-- **B: only on things that stand still or that you wear.** For some colour-blind players these 11 look like a danger's colour. So: Blocks, walls, furniture, cage, coat, boots and what is on top. **Not** on a thread's end, Helpers, pets, rides, carts, kites or balls, because a small thing that moves is read by its colour first. A dye of this kind says so: *"Too close to a warning for this."*
+- **B: in its bright form only on things that stand still.** For some colour-blind players these 11 look like a danger's colour, and a small thing that moves is read by its colour first. So as paint: Blocks, walls, furniture. **As a dye** it is drawn [in its dark shade](#how-dark-a-coat-is-drawn), which is clear of every danger, and may go on everything but a thread's end. There it says: *"Too close to a warning for this."* Carts, kites and balls that are painted, not dyed, take only A.
 - **No warning trusts its colour alone:** each has a dark edge, a pale line and its own shape, and is drawn above paint.
 - **Shades count too.** Light and shadow change a colour. The Artist checks finished pictures, not only this table.
-- **A coat is always drawn darker than your flame** ([decision 48](../decisions.md)). As a paint, Butter, Pear, Mint, Sky and Chalk are lighter than the green flame, and 10 of the 27 are as light as the blue one or lighter. So on a coat and on top, a colour that is too light is drawn in a darker shade of itself; the colour in this table is the one for Blocks. How much darker is for the Artist.
+- **A coat is always drawn darker than any flame** ([decision 62](../decisions.md)). The colour in this table is the one for Blocks; a coat has [its own shade of it](#how-dark-a-coat-is-drawn).
 - **The two dyes of step 4** (a proposal): the *Dye* made with siltweed is **Fern**, the *Dark green dye* made with patina is **Bottle Green**.
+
+#### How dark a coat is drawn
+
+By the Artist, 2026-12-24. **On paper and in one picture, not yet in the game.** Every colour beside every flame, in a dark cave and in daylight: [coats.png](look/coats.png). The script [coats.py](look/coats.py) paints it and measures everything below. The figures in it are plain stand-ins, and its daylight is a guess.
+
+**The rule:** `drawn = 0.10 + 0.44 × L`, never above **0.48**, where L is the lightness of the colour in OKLab, from 0 (black) to 1 (white).
+
+- **It is the same for all four flames.** The darkest flame, the blue one, has L 0.61, so every coat is at least **0.13 darker than any flame**. A coat also keeps its shade when you are lent another flame for a visit.
+- **"Darker than your own flame" alone is not enough.** The flames differ too much: gold 0.87, green 0.75, white 0.95, blue 0.61. Even at 0.35 under your own flame, a Kite Blue coat beside a gold or white flame is the blue friend's colour to some colour-blind eyes (3 apart; less than 8 counts as the same).
+- **Hue stays, and colour fades with the light:** multiply red, green and blue, **as amounts of light (linear), not as the 0 to 255 numbers,** by `(drawn ÷ L)³`. That is the same cloth in less light. No other sum is needed, and no colour can come out broken.
+- **All 27 go through it, not only the light ones.** If only the light ones were cut off at 0.48, Chalk and Ash would be the same coat, and the 12 you start with would all be equally light. This way light stays lighter than dark. The two coats most alike are Olive and Forest, 3 apart.
+- **The result is the lightest tone of the cloth.** Its middle tone is 0.74 of that lightness and its shadow 0.48. A pattern uses the darker tones only, and a moving dye never goes above 0.48.
+- **The line at the collar and the hem keeps the flame's colour,** as in today's drawings. The sheet shows it thicker and at full strength; today the hem has it thin and at about half. With dyed coats I would draw it as in the sheet. No dye, pattern or found coat may cover it. In the picture this line and the lamp tell friends apart, because the coat no longer does.
+- **What is on top of the lamp follows the same rule and gets the same shade.** It sits right above the flame, so it never glows and has no line in another flame's colour. The found ones too, such as the four Small Planets.
+- **Pale lamp metals** (white enamel, sea glass, salt, clock silver) go through the same rule.
+
+| Measured over all 27 coats | Smallest distance | Least allowed |
+|---|---|---|
+| To any flame, for all four kinds of sight | 19 (Chalk and blue) | 8 |
+| To any danger, for all four kinds of sight | 8.3 (Pear and Slam) | 8 |
+| To the thread, for all four kinds of sight | 38 | 8 |
+| Two flames to each other | 10 (gold and green) | 8 |
+
+**So as a coat, every one of the 27 is clear of the dangers,** also the 11 marked B. **So everything you dye has this same shade** (cage, boots, Accessories, pet, ride, Helpers), and any of the 27 may go there. **Only a thread's end keeps the bright colour,** because it must be seen in the dark: there B and Chalk stay forbidden ([decision 62](../decisions.md)).
+
+**Chalk was `#cbd4d8`.** For one kind of colour blindness it was 5 from the thread's cyan, which always means "you can use this"; now it is 8, a slightly warmer white. A white cannot get to 10, which is what we ask of players and dangers, without turning cream like Butter. So Chalk stays off a thread's end. The other 26 stay: Sky is the next closest to the thread, at 9.5.
+
+**What I doubt**
+
+- **Far away, flame and coat run together.** With the same coat on both, gold and green can come as close as 4 in a rough sum. There the glow and the shape of the lamp must tell friends apart. Look at this in the running game.
+- **The deep colours are nearly black in a cave:** Old Brass, Olive, Forest and Coffee are hard to tell apart there. In daylight they are fine.
+- **Today's four coats do not pass this rule.** Their lightest tone lies between 0.55 and 0.68. Reed's is 6 from the blue flame and Tallow's 7 from the green one, each for one kind of colour blindness. It is only the top third of the coat. Making it darker changes finished figures, so that is for the Art Director. Until then "like my flame" stays as it is drawn.
 
 #### What gives each colour
 
@@ -273,7 +305,7 @@ By the Game Designer, 2026-12-24. **A plain dye:** 1 thread wax and 1 of the thi
 |---|---|
 | **The ball** | A brass button. Set it on a **tee** |
 | **The stroke** | Your blade is the club. Aim for the angle; hold for strength, up to 1 second. Three clubs: **tapper** (rolls), **driver** (far, low), **lifter** (high) |
-| **The ball's path** | Worked out by the Host at 50 steps a second; a bounce keeps half the speed; silt stops it; sprung and polished slopes work on it |
+| **The ball's path** | Worked out by the Host at 50 steps a second; a bounce keeps half the speed; silt stops it; push and polished slopes work on it |
 | **Buttonhole and flag** | The ball must arrive slower than 8 to drop |
 | **Out** | Into liquid or out of the World: back where you struck, 1 stroke more |
 | **Course** | Up to 9 holes, numbered tees and buttonholes; the builder sets each par |
@@ -415,7 +447,7 @@ By the Game Designer, 2026-12-24. **Amounts stand in [the crafting sheet](crafti
 |---|---|
 | Lever, **walker plate** (there: pressure plate), shutter Block, ticker, trip thread, pin, pump, teleport lamps, Clasp, Turncoat, wind machine | Recipes we had |
 | Machine thread, push button, bell chest, Thread spectacles, handful of silt, cage for a small animal, Swapped coating, Finding lamp | New recipes, step 5 |
-| Paw, weight and shot plate, the three eyes, float, plunger, Gem Keyhole, switch clips, home lamps, Fork, Slack clasp, Odd one, Twins, three beads, The Spindle, Tune Jar, polished and sprung slopes, Tall tonic, gardener's sickle, clubs, balls, tees, buttonholes | New recipes, step 7. **All at the Clock Bench,** if they do something when touched |
+| Paw, weight and shot plate, the three eyes, float, plunger, Gem Keyhole, switch clips, home lamps, Fork, Slack clasp, Odd one, Twins, three beads, The Spindle, Tune Jar, polished and push slopes, Tall tonic, gardener's sickle, clubs, balls, tees, buttonholes | New recipes, step 7. **All at the Clock Bench,** if they do something when touched |
 | **Silent Jar** | A Tune Jar held for 3 s where no music plays |
 | **Polished flat** | The hammer turns a polished slope into it. One Block, two shapes |
 | **Trapped versions** (popper mine on a plunger and so on) | The trap, dug up whole |

@@ -488,6 +488,23 @@ Only *Mirror Block* had ever stood in a sheet. The others were changed before th
 
 **Same job as in Terraria, but our own name:** Long Sleeve (Extendo Grip), Quick Thimble (Portable Cement Mixer), Stuffed Popper (Dirt Bomb), Thirsty Popper (Dry Bomb). **Our pictures must look like nothing of theirs.**
 
+**The tenth round: the things that came with the [last answers](coverage-user-list.md)**, 84 names with my own ideas for new ones, on the 20 wikis, in the text of Terraria's wiki and nearly all on Steam:
+
+| Name | Taken by, or why | Now |
+|---|---|---|
+| Confetti (Jolly) | Terraria: its Party Girl sells Confetti too | **Party paper** |
+| Folding chair (party furniture) | Starbound: a piece of furniture | **Wobbly chair** |
+| Family portrait (Auntie, and in the list of furniture) | Our own weapon *Family Portrait*, which keeps its name | **Group picture** |
+| Shell (Oops) | Our own find from Wave's Foot, which keeps its name | **Cannon Popper** |
+| Rail (the find) | One letter away from *Rails*, which you make from it | **Old rail** |
+| Buffer rail | A hard word, and *Buffers* is an Accessory | **Turn-back rail** |
+| Sprung rail, Sprung slope | A hard word | **Push rail**, **Push slope** |
+| Casting wick | *Cast* is also said of magic and of fishing | **Shape wick**: you get the shape of your hole |
+| Tank lamp | Also a war machine. *Tank* went out of our other names for that reason | **Cistern lamp**, after its Biome |
+| Slag lamp | A hard word, and rude slang in Britain | **Foundry lamp**, after its Biome |
+
+*Kept, and found nowhere:* Long Trowel, machine thread, Station rail, Switch rail, Hanging cart, Padded Cart, Express Cart, Grease Book, Hand bell, Paper hats, long table, paper chain, bunch of balloons (Terraria's *Bundle of Balloons* is something you wear to jump), Memorial lamp, Pipe lamp, Trouble lamp, Lamp for Sharing, Goose whistle, wax statue, moving crate. *COME IN* is an everyday sentence; a game on Steam has it as its name. *Shell* is an everyday word that five of the wikis have a page for. **Jolly does the same job as Terraria's Party Girl,** so the picture must be our own.
+
 **Common words that others use too, and I keep:** Finders Keepers, Full House (now a weapon), Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Tall Order, This Side Up, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
 **The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
@@ -562,7 +579,7 @@ For anybody who reads an old issue or note. Anything not here kept its name.
 | Resident | Fuse → **Oops** |
 | Where liquids meet | Mirror Block → **Backwards Glass** |
 | Machines and building | Music box (the one that records) → **Tune Jar** · Silent box → **Silent Jar** · Negative (the coating) → **Swapped** · Gem lock → **Gem Keyhole** · Golf cup → **Buttonhole** · Silt ball → **Handful of silt** · Critter plate → **Paw plate** · Long lamps → **Home lamps** |
-| Gear | Mole Mitts → **Shovel Gloves** · Tally → **Chalk Marks** · Grindstone → **Sharp Wheel** · Rain Hat → **Newspaper Hat** · Confetti → **Paper Snow** · Warm Window → **Lit Window** · Sticky, Bouncy → **Waxed**, **Hopping** · Party hat → **Cake hat** · Star furniture → **Planet furniture** |
+| Gear | Mole Mitts → **Shovel Gloves** · Tally → **Chalk Marks** · Grindstone → **Sharp Wheel** · Rain Hat → **Newspaper Hat** · Confetti → **Paper Snow** · Warm Window → **Lit Window** · Sticky, Bouncy → **Waxed**, **Hopping** · Party hat → **Cake hat** · Star furniture → **Planet furniture** · Confetti (thrown) → **Party paper** · Folding chair → **Wobbly chair** · Family portrait (picture) → **Group picture** · Shell (Street Cannon) → **Cannon Popper** · Rail (the find) → **Old rail** · Buffer rail → **Turn-back rail** · Sprung rail, slope → **Push rail, slope** · Casting wick → **Shape wick** · Tank lamp → **Cistern lamp** · Slag lamp → **Foundry lamp** |
 | Mobs of the later steps | Overwound Cook → **Hurried Cook** · Beadle → **Pole Guard** · Skeet → **Clay Bird** · Scout → **Flag Bearer** |
 | Difficulty | The Last Minute → **Hardest** |
 | Chests | Sky chest → **Roof box** · mushroom basket → **lampcap basket** |
