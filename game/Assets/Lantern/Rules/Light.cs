@@ -6,12 +6,16 @@ namespace Lantern.Rules
     public sealed class Light
     {
         public const int Full = 60;
+        public const int DaylightInTheBright = 10, DaylightInTheDim = 3;
+        /// <summary>The farthest anything can be said to reach, in Blocks.</summary>
+        public const int MostReach = 32;
 
         /// <summary>What light loses as it leaves a Spot of air, or a Block, to the one beside it.</summary>
         internal const int Air = 10;
         private const int Solid = 5 * Air;
 
         private readonly World world;
+        private readonly int skyFrom;
 
         // The rectangle the caller named.
         private Spot corner;
@@ -24,7 +28,11 @@ namespace Lantern.Rules
         private int[] level;
         private List<int>[] buckets;
 
-        public Light(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
+        public Light(World world, int skyFrom = 0)
+        {
+            this.world = world ?? throw new ArgumentNullException(nameof(world));
+            this.skyFrom = skyFrom;
+        }
 
         public void Update(Spot corner, int width, int height, IEnumerable<LightSource> sources, int daylight)
         {
@@ -34,8 +42,11 @@ namespace Lantern.Rules
                 throw new ArgumentOutOfRangeException(nameof(height), height, "A rectangle is at least one Spot high.");
             if (sources == null)
                 throw new ArgumentNullException(nameof(sources));
+            if (daylight < 0 || daylight > MostReach)
+                throw new ArgumentOutOfRangeException(nameof(daylight), daylight, "Daylight reaches 0 to 32 Blocks.");
             var shining = new List<LightSource>(sources);
-            int most = 0;
+            int sky = daylight == 0 ? 0 : (daylight + 1) * Air;
+            int most = sky;
             foreach (LightSource source in shining)
                 most = Math.Max(most, source.Strength);
 
@@ -52,7 +63,14 @@ namespace Lantern.Rules
             take = new int[across * up];
             level = new int[across * up];
             for (int i = 0; i < take.Length; i++)
-                take[i] = TakeOf(world[new Spot(left + i % across, bottom + i / across)]);
+            {
+                var spot = new Spot(left + i % across, bottom + i / across);
+                Block block = world[spot];
+                take[i] = TakeOf(block);
+                // Daylight is born in open air: nothing in front, no back wall behind.
+                if (take[i] == Air && block.Wall == WallKind.None && spot.Y >= skyFrom)
+                    level[i] = sky;
+            }
             foreach (LightSource source in shining)
                 if (Holds(source.At))
                     level[IndexOf(source.At)] = Math.Max(level[IndexOf(source.At)], source.Strength);

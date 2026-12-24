@@ -196,6 +196,109 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentNullException>(() => new Light(null));
         }
 
+        // docs/sandbox/first-world-maker.md: there is a back wall at and below the ground line. Daylight is born in air
+        // with neither a Block nor a back wall.
+        [Test]
+        public void InTheBrightTheSurfaceIsLitAndTwoBlocksOfGroundShow()
+        {
+            Light light = Worked(Surface(), Light.DaylightInTheBright);
+
+            Assert.AreEqual(60, light[new Spot(40, 59)]);
+            Assert.AreEqual(new[] { 60, 60, 50, 0 }, Down(light, 40, from: 30, to: 27));
+        }
+
+        [Test]
+        public void InTheDimTheSurfaceIsDimAndOnlyTheTopBlockShows()
+        {
+            Light light = Worked(Surface(), Light.DaylightInTheDim);
+
+            Assert.AreEqual(new[] { 40, 30, 0 }, Down(light, 40, from: 30, to: 28));
+        }
+
+        [Test]
+        public void WithoutDaylightTheSurfaceIsBlack()
+        {
+            Assert.AreEqual(0, Worked(Surface(), 0)[new Spot(40, 30)]);
+        }
+
+        // The ticket: "a dug hole lets light in at once". The back wall stays, so daylight comes from above.
+        [Test]
+        public void ADugShaftLetsDaylightDownTenBlocks()
+        {
+            World world = Surface();
+            Assert.AreEqual(0, Worked(world, Light.DaylightInTheBright)[new Spot(40, 24)]);
+
+            for (int y = 29; y >= 10; y--)
+                world[new Spot(40, y)] = world[new Spot(40, y)].Dug();
+            Light light = Worked(world, Light.DaylightInTheBright);
+
+            Assert.AreEqual(50, light[new Spot(40, 24)]);
+            Assert.AreEqual(10, light[new Spot(40, 20)]);
+            Assert.AreEqual(0, light[new Spot(40, 19)]);
+        }
+
+        // Somebody who hammers a back wall away far below must not let the sky in there.
+        [Test]
+        public void BelowTheRowTheCallerNamesAMissingBackWallLetsNoDaylightIn()
+        {
+            World world = Surface();
+            world[new Spot(40, 10)] = default;
+            world[new Spot(20, 25)] = default;
+
+            var light = new Light(world, skyFrom: 25);
+            light.Update(new Spot(0, 0), 80, 60, new LightSource[0], Light.DaylightInTheBright);
+
+            Assert.AreEqual(0, light[new Spot(40, 10)]);
+            Assert.AreEqual(60, light[new Spot(20, 25)]);
+        }
+
+        [Test]
+        public void ABlockThatIsSwitchedOffUnderTheOpenSkyHasDaylightInIt()
+        {
+            var world = new World(80, 60);
+            for (int y = 0; y < 60; y++)
+                for (int x = 0; x < 80; x++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            world[new Spot(40, 30)] = new Block(BlockKind.Stone).Switched(true);
+
+            Assert.AreEqual(60, Worked(world, Light.DaylightInTheBright)[new Spot(40, 30)]);
+        }
+
+        [Test]
+        public void DaylightFromOutsideTheNamedRectangleComesIn()
+        {
+            var light = new Light(Surface());
+
+            light.Update(new Spot(40, 25), 1, 1, new LightSource[0], Light.DaylightInTheBright);
+
+            // Four Blocks below the top of the ground: nothing. But with a shaft there, what the open air gives.
+            Assert.AreEqual(0, light[new Spot(40, 25)]);
+            World world = Surface();
+            for (int y = 29; y >= 25; y--)
+                world[new Spot(40, y)] = world[new Spot(40, y)].Dug();
+            var shaft = new Light(world);
+            shaft.Update(new Spot(40, 25), 1, 1, new LightSource[0], Light.DaylightInTheBright);
+            Assert.AreEqual(60, shaft[new Spot(40, 25)]);
+        }
+
+        [Test]
+        public void DaylightHasALimit([Values(-1, 33)] int wrong)
+        {
+            var light = new Light(new World(80, 60));
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => light.Update(Middle, 10, 10, new LightSource[0], wrong));
+        }
+
+        /// <summary>Ground up to row 29 with a back wall behind it, and the open sky above.</summary>
+        private static World Surface()
+        {
+            var world = new World(80, 60);
+            for (int y = 0; y <= 29; y++)
+                for (int x = 0; x < 80; x++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            return world;
+        }
+
         /// <summary>Stone from the bottom up to this row.</summary>
         private static World GroundUpTo(int top)
         {
