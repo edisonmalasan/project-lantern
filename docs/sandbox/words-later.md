@@ -64,7 +64,7 @@ For [finding a game](screens-two.md#finding-a-game-friends-and-servers-friends-s
 | `away.done` | You sent {name} away. | |
 | `away.list` | Not let in | The list, by name |
 | `away.list.empty` | Nobody. | |
-| `away.let_in` | Let in again | **My assumption:** the sheet keeps a list, but does not say that a Host can take somebody off it |
+| `away.let_in` | Let in again | On the list, beside each name |
 | `end.sent_away` | {name} sent you out of this game. | The one who has to go. The name is the Host's |
 | `end.sent_away.do` | What you carry is safe with you. | |
 | `join.not_let_in` | You cannot join this World. | They try again |
