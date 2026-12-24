@@ -1,0 +1,494 @@
+# Hopping, the leap, the temper and what is in a Gulp (#69). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a hop rises as its pull says"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'high - pull * (since - Rises)'
+new = 'high - 1.1 * pull * (since - Rises)'
+
+[[break]]
+name = "a hop is half a Block over a step"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'OverAStep = 0.5;'
+new = 'OverAStep = 0.1;'
+
+[[break]]
+name = "a hop is lower under a roof"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'High = Math.Min(Math.Max(shape.High, over + OverAStep), roof);'
+new = 'High = Math.Max(shape.High, over + OverAStep);'
+
+[[break]]
+name = "straight down it does not rise first"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'if (from.X != to.X || to.Y > from.Y)'
+new = 'if (true)'
+
+[[break]]
+name = "it goes across only while it is high enough"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'double across = arc.IsOver(over);'
+new = 'double across = arc.Rises;'
+
+[[break]]
+name = "it looks for a row that is free all along"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'while (over < MobWalking.JumpUp && !IsFree(world, mob, from, to, over))'
+new = 'while (false)'
+
+[[break]]
+name = "in the air it is not ready"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'IsReady => Now == null && rests <= 0;'
+new = 'IsReady => rests <= 0;'
+
+[[break]]
+name = "it rests after a hop"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'IsReady => Now == null && rests <= 0;'
+new = 'IsReady => Now == null;'
+
+[[break]]
+name = "no hop to where it is"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'if (!IsReady || to == At)'
+new = 'if (!IsReady)'
+
+[[break]]
+name = "a thread holds it back"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = '(isHeld ? mob.Hop.Every : 0)'
+new = '0'
+
+[[break]]
+name = "what is left of the time counts for its rest"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = ' - (until - Now.Seconds)));'
+new = '));'
+
+[[break]]
+name = "a Block in its way stops it"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'if (!IsFree(world, Body))'
+new = 'if (false)'
+
+[[break]]
+name = "it is stopped where there is room"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'if (away >= nearest || !MobWalking.HasRoom(world, mob, at))'
+new = 'if (away >= nearest)'
+
+[[break]]
+name = "a push ends at a wall"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = '''if (!MobWalking.HasRoom(world, mob, next))
+                    break;'''
+new = '''if (false)
+                    break;'''
+
+[[break]]
+name = "over nothing it falls at once"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'MobWalking.CanStand(world, mob, at) ? rest : 0;'
+new = 'rest;'
+
+[[break]]
+name = "also where the ground is gone when it lands"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'RestAt(world, Now.To, mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds))'
+new = 'mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds)'
+
+[[break]]
+name = "hops go over no wider gap"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'int gaps = JumpOver + 1 - mob.Columns;'
+new = 'int gaps = JumpOver + 2 - mob.Columns;'
+
+[[break]]
+name = "hops go over a gap of 2"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'int gaps = JumpOver + 1 - mob.Columns;'
+new = 'int gaps = JumpOver - mob.Columns;'
+
+[[break]]
+name = "it hops as far as its shape says"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'DashAcross = Math.Max(mob.Hop.Far, gaps + 1)'
+new = 'DashAcross = gaps + 1'
+
+[[break]]
+name = "the longest hop first"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (walker.gait.FarthestFirst)'
+new = 'if (false)'
+
+[[break]]
+name = "a leap is no further than it goes"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'float there = Math.Max(mob.X - shape.Far, Math.Min(mob.X + shape.Far, player.X));'
+new = 'float there = player.X;'
+
+[[break]]
+name = "no leap from too far"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'Math.Abs(player.X - mob.X) <= shape.Far'
+new = 'Math.Abs(player.X - mob.X) <= shape.Far + 1'
+
+[[break]]
+name = "no leap at somebody high above"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = '&& player.Y - player.Height / 2 <= mob.Y - mob.Height / 2 + MostAbove + Body.Touch'
+new = ''
+
+[[break]]
+name = "no leap through a wall"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = '&& MobSight.IsClear(world, mob.X, mob.Y, player.X, player.Y)'
+new = ''
+
+[[break]]
+name = "no leap where the ground is too deep"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'return row >= own - MostBelow - Body.Touch && '
+new = 'return '
+
+[[break]]
+name = "no leap when they climbed too high meanwhile"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = ' && row <= own + MostAbove + Body.Touch ?'
+new = ' ?'
+
+[[break]]
+name = "going up it hurts nobody"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'if (up < 0)'
+new = 'if (true)'
+
+[[break]]
+name = "a leap hurts a player once"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'return hurt.Add(player);'
+new = 'return true;'
+
+[[break]]
+name = "after it has landed it hurts nobody"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'danger.Clear();'
+new = 'if (!IsOver) danger.Clear();'
+
+[[break]]
+name = "a wall stops a leap"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'if (IsFree(world, column, feet))'
+new = 'if (true)'
+
+[[break]]
+name = "after a wall it falls straight"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = '            across = 0;'
+new = ''
+
+[[break]]
+name = "a roof stops a leap"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'if (!IsFree(world, column, to))'
+new = 'if (false)'
+
+[[break]]
+name = "it does not go past its aim"
+file = "game/Assets/Lantern/Rules/Leap.cs"
+old = 'x = across > 0 ? Math.Min(x + across * Step, toX) : Math.Max(x + across * Step, toX);'
+new = 'x += 1.1 * across * Step;'
+
+[[break]]
+name = "a hit makes it cross"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = 'public void Hit() => Rouse();'
+new = 'public void Hit() { }'
+
+[[break]]
+name = "in the dark it is cross from the start"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = 'public Temper(bool inTheDark) => IsCross = inTheDark;'
+new = 'public Temper(bool inTheDark) { }'
+
+[[break]]
+name = "a way to somebody starts the count again"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = 'noWay = hasAWay ? 0 : noWay + seconds;'
+new = 'noWay += seconds;'
+
+[[break]]
+name = "a hit starts the count again"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = '            noWay = 0;'
+new = ''
+
+[[break]]
+name = "by day it is not cross by itself"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = 'else if (inTheDark && sees && hasAWay)'
+new = 'else if (sees && hasAWay)'
+
+[[break]]
+name = "in the dark it must see somebody"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = 'else if (inTheDark && sees && hasAWay)'
+new = 'else if (inTheDark && hasAWay)'
+
+[[break]]
+name = "and have a way to them"
+file = "game/Assets/Lantern/Rules/Temper.cs"
+old = 'else if (inTheDark && sees && hasAWay)'
+new = 'else if (inTheDark && sees)'
+
+[[break]]
+name = "the gate takes its time"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = 'if (turning < TurnsIn)'
+new = 'if (false)'
+
+[[break]]
+name = "a gate that turned back begins anew"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = '''                turning = 0;
+                return;'''
+new = '                return;'
+
+[[break]]
+name = "after a turn it begins anew"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = '''            GuardsRight = !GuardsRight;
+            turning = 0;'''
+new = '            GuardsRight = !GuardsRight;'
+
+[[break]]
+name = "from above a hit counts"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = '&& from.Y - from.Height / 2 < gulp.Y + gulp.Height / 2 - Body.Touch'
+new = ''
+
+[[break]]
+name = "from below a hit counts"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = '&& from.Y + from.Height / 2 > gulp.Y - gulp.Height / 2 + Body.Touch'
+new = ''
+
+[[break]]
+name = "the stone one leaps only 3"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = 'leap: new LeapShape(far: 3,'
+new = 'leap: new LeapShape(far: 5,'
+
+[[break]]
+name = "the bees leave one after the other"
+file = "game/Assets/Lantern/Rules/Bee.cs"
+old = 'leaves = Warning + number * Apart;'
+new = 'leaves = Warning;'
+
+[[break]]
+name = "a bee stings only whom it is after"
+file = "game/Assets/Lantern/Rules/Bee.cs"
+old = 'IsFlying && player == Player && '
+new = 'IsFlying && '
+
+[[break]]
+name = "a bee without anybody to go after is over"
+file = "game/Assets/Lantern/Rules/Bee.cs"
+old = 'goes && player == null || '
+new = 'goes && player == null && IsOver || '
+
+[[break]]
+name = "a flame sends a bee back"
+file = "game/Assets/Lantern/Rules/Bee.cs"
+old = '|| IsNearOne(flames))'
+new = ')'
+
+[[break]]
+name = "a Lucky one waits until it sees somebody"
+file = "game/Assets/Lantern/Rules/LuckyRun.cs"
+old = 'hasSeen |= seesSomebody;'
+new = 'hasSeen = true;'
+
+[[break]]
+name = "sinking it leaves no coin"
+file = "game/Assets/Lantern/Rules/LuckyRun.cs"
+old = 'Phase != LuckyPhase.Hops || '
+new = ''
+
+[[break]]
+name = "at most 24 coins"
+file = "game/Assets/Lantern/Rules/LuckyRun.cs"
+old = ' || CoinsLeft == MostCoins)'
+new = ')'
+
+[[break]]
+name = "its trail comes off what it gives"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'Math.Max(0, loot.Coins - trail)'
+new = 'loot.Coins'
+
+[[break]]
+name = "a Lucky one's boots are sure"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = '''if (kind == MobKind.LuckyGulp)
+                lines'''
+new = '''if (false)
+                lines'''
+
+[[break]]
+name = "what it ate lies there"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'loot.Things.Add(GulpInside.Of(inside).Gives);'
+new = '{ }'
+
+[[break]]
+name = "an act begins where the Mob is"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'goesOn ? FromX : X, goesOn ? FromY : Y);'
+new = 'FromX, FromY);'
+
+[[break]]
+name = "the same act keeps its beginning"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = 'bool goesOn = act == Act && since == Since && aimX == AimX && aimY == AimY;'
+new = 'bool goesOn = false;'
+
+[[break]]
+name = "a Gulp is never empty"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = 'MobKind.Gulp => All.Any(one => one.What == what),'
+new = 'MobKind.Gulp => true,'
+
+[[break]]
+name = "a new stone Gulp has its own health"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = 'kind == MobKind.Gulp && MayBeIn(kind, what) ? Of(what).Health : Mob.Of(kind).Health;'
+new = 'Mob.Of(kind).Health;'
+
+[[break]]
+name = "no message brings a Mob with what it cannot have swallowed"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (!GulpInside.MayBeIn(kind, inside))'
+new = 'if (false)'
+
+[[break]]
+name = "only a beehive has bees"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'if (MobsThere[mob].Inside != Swallowed.Beehive)'
+new = 'if (false)'
+
+[[break]]
+name = "bees are told to whoever knows the Mob"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'if (guest.Mobs.ContainsKey(mob))'
+new = 'if (true)'
+
+[[break]]
+name = "everybody hears where a bee flies to"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'if (guest.Bees.Contains(one.Key))'
+new = 'if (false)'
+
+[[break]]
+name = "a bee on its way is where its times say"
+file = "game/Assets/Lantern/Rules/BeeState.cs"
+old = 'Math.Min(Bee.Flight.Far, Bee.Flight.Speed * (when - Leaves))'
+new = '(Bee.Flight.Speed * (when - Leaves))'
+
+[[break]]
+name = "at most a hundred coins lie there"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'while (coins.Count > MostCoinsThere)'
+new = 'while (false)'
+
+[[break]]
+name = "old coins go"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'TakeOldCoins();'
+new = ''
+
+[[break]]
+name = "a coin is taken once"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'if (!coins.Remove(coin))'
+new = 'if (!coins.ContainsKey(coin))'
+
+[[break]]
+name = "whoever touches a coin has it"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'guest.Who.Coins = Owed.Sum(guest.Who.Coins, touched.Length);'
+new = ''
+
+[[break]]
+name = "and their PC hears so"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'TellCharacter(guest);'
+new = ''
+
+[[break]]
+name = "coins are told of only near by"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = '&& IsNear(seen, coin.Value.X, coin.Value.Y, 0)'
+new = ''
+
+[[break]]
+name = "a coin that nobody has is nobody's"
+file = "game/Assets/Lantern/Rules/WorldGuest.Gulps.cs"
+old = 'isTaken ? player : (int?)null'
+new = 'player'
+
+[[break]]
+name = "the Host counts the trail"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'MobDrops.Roll(it.Kind, it.Inside, trail,'
+new = 'MobDrops.Roll(it.Kind, it.Inside, 0,'
+
+[[break]]
+name = "another aim is another act, also in the same moment"
+file = "game/Assets/Lantern/Rules/MobsThere.cs"
+old = '&& aimX == AimX && aimY == AimY;'
+new = ';'
+
+[[break]]
+name = "a bee that leaves from where they are flies on for everybody"
+file = "game/Assets/Lantern/Rules/BeeState.cs"
+old = 'if (!Flies || when <= Leaves)'
+new = 'if (!Flies || when <= Leaves || ToX == FromX && ToY == FromY)'
+
+[[break]]
+name = "right over it the gate does not turn"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = 'player.X == gulp.X || '
+new = ''
+
+[[break]]
+name = "bees come out at a place"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = '''nameof(mob));
+            ThrowIfNoPlace(x, y);'''
+new = 'nameof(mob));'
+
+[[break]]
+name = "a trail is never less than none"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'if (trail < 0)'
+new = 'if (false)'
+
+[[break]]
+name = "nobody has more coins than a number holds"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'Owed.Sum(guest.Who.Coins, touched.Length)'
+new = 'guest.Who.Coins + touched.Length'
+
+[[break]]
+name = "a leap rises"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = 'High = Above0(high, nameof(high))'
+new = 'High = high'
+
+[[break]]
+name = "a leap takes time"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = 'far / Above0(takes, nameof(takes))'
+new = 'far / takes'

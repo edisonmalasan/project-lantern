@@ -82,6 +82,14 @@ namespace Lantern.Rules
                     (MobKind.MothLamp, 15), (MobKind.ButtonThief, 10)
                 },
                 InWeather = new (Weather, MobShare)[] { (Weather.SootFog, (MobKind.MothLamp, 25)) }
+            },
+            // The others of its sheet join when they are made.
+            [LandKind.LongMeadow] = new MobList
+            {
+                Day = new MobShare[] { (MobKind.Gulp, 65) },
+                Night = new MobShare[] { (MobKind.Gulp, 30) },
+                Below = new MobShare[] { (MobKind.Gulp, 40) },
+                Rare = new[] { (MobKind.LuckyGulp, new[] { MobTime.Day, MobTime.Night, MobTime.Below }) }
             }
         }, new Dictionary<Sickness, MobList>());
 

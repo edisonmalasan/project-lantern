@@ -24,6 +24,10 @@ namespace Lantern.Rules
             public int ThreadLength, SwingAcross;
             /// <summary>A leap further than JumpAcross is only taken over a gap, never over ground.</summary>
             public bool FarOnlyOverGaps;
+            /// <summary>Over no more places in a row without ground than this.</summary>
+            public int GapsAcross = int.MaxValue;
+            /// <summary>Of two ways with as many moves, the one that begins with the longer move.</summary>
+            public bool FarthestFirst;
         }
 
         private static readonly Gait Player = new Gait { JumpAcross = 5, DashAcross = 9, JumpUp = 3, ThreadLength = 6, SwingAcross = 5 };
@@ -182,15 +186,21 @@ namespace Lantern.Rules
                 }
                 if (digs)
                     Dig(x, y);
+                if (walker.gait.FarthestFirst)
+                    found.Reverse();
                 return found;
             }
 
             private void Along(int x, int y, int up, int side, int swing)
             {
                 int farthest = Math.Max(swing, up <= JumpUp ? DashAcross : -1);
+                int gap = 0;
                 for (int across = 0; across <= farthest; across++)
                 {
                     int to = x + side * across;
+                    gap = walker.IsAir(to, y - 1) ? gap + 1 : 0;
+                    if (gap > walker.gait.GapsAcross)
+                        return;
                     if (walker.IsSolid(to, y + up) || walker.IsSolid(to, y + up + 1))
                         return;
                     // A dash jump leads no higher than it began. Neither do the others lead higher than a jump.
