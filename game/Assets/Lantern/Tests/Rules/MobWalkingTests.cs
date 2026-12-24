@@ -341,6 +341,21 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Way(scene, Mob.Of(kind)).Reaches);
         }
 
+        // A body rests a hair above the floor. The Platform it stands in is not what it stands on.
+        [TestCaseSource(nameof(Walkers))]
+        public void APlayerAHairAboveTheFloorStandsOnItAndNotOnAPlatformThere(MobKind kind)
+        {
+            Scene scene = Draw(
+                "..........",
+                "..........",
+                "m.....-...",
+                "##########");
+            scene.Player = new Body(6.5f, 2.01f, 1, 2);
+
+            Assert.IsTrue(Way(scene, Mob.Of(kind)).Reaches);
+            Assert.AreEqual(1, Follow(scene, Mob.Of(kind)).Last().Y);
+        }
+
         [TestCaseSource(nameof(Walkers))]
         public void APlayerWhoStandsOnAHalfCanBeReached(MobKind kind)
         {

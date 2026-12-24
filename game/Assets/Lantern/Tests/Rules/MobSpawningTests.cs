@@ -145,6 +145,20 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(MayAppear(Mob(220, 100), players, Around(218, most)));
         }
 
+        // Who counts as near, for Mobs and for friends: from middle to middle, on all four sides.
+        [TestCase(232f, 100f, true)]
+        [TestCase(232.5f, 100f, false)]
+        [TestCase(168f, 100f, true)]
+        [TestCase(167.5f, 100f, false)]
+        [TestCase(200f, 120f, true)]
+        [TestCase(200f, 120.5f, false)]
+        [TestCase(200f, 80f, true)]
+        [TestCase(200f, 79.5f, false)]
+        public void NearIs32AcrossAnd20UpOrDown(float x, float y, bool near)
+        {
+            Assert.AreEqual(near, MobSpawning.IsNear(new Body(200, 100, 1, 2), Mob(x, y)));
+        }
+
         [Test]
         public void MobsThatAreNotNearDoNotCount()
         {
