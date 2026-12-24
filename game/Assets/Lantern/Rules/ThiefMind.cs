@@ -69,7 +69,8 @@ namespace Lantern.Rules
             else if (IsLuggage && (unlit += seconds) >= GetsUpAfter)
                 IsLuggage = false;
 
-            if (Phase == ThiefPhase.Warns && since >= Mob.Of(MobKind.ButtonThief).Warning)
+            // As a float, or 0.8 s would fall short of the warning by a hair.
+            if (Phase == ThiefPhase.Warns && (float)since >= Mob.Of(MobKind.ButtonThief).Warning)
             {
                 Turn(ThiefPhase.RunsOff);
                 return ThiefDoes.Grabs;
