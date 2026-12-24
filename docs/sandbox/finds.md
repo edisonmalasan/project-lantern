@@ -151,10 +151,10 @@ So a fifth to a half of M.
 
 | | Rare finds | Wicks | Flames | Together | One in about |
 |---|---|---|---|---|---|
-| World of step 3 (about 800,000 Blocks) | 10 | 2 | 12 | 24 | 33,000 Blocks |
-| Full Small World (about 1,200,000 Blocks) | 10 | 2 | 14 | 26 | 46,000 Blocks |
+| World of step 3 (all five layers, about 1,200,000 Blocks) | 10 | 2 | 12 | 24 | 50,000 Blocks |
+| Small World made from step 8 on (as large) | 10 | 2 | 14 | 26 | 46,000 Blocks |
 
-So a World of step 3 is a little richer than the "15 minutes" row in [Reward per minute](world.md#8-reward-per-minute), and a full one is as that row says.
+Both are about what the "15 minutes" row in [Reward per minute](world.md#8-reward-per-minute) says. A World of step 3 has the ground of all five layers ([why](places-two.md#steps)), but in the High Spray and the Low Fires no finds yet: whoever climbs or digs there early finds ground and ore.
 
 ## 5. What Luck changes
 
