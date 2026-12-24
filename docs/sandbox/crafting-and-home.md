@@ -249,6 +249,80 @@ In an hour of mixed play (guess): 90 Mobs, 10 chests at 10 Mobs' worth each, 60 
 
 **Selling** gives a fifth of the price.
 
+### Who sells what, steps 2 to 4
+
+Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's worth in the stage of the thing: 4, 6, 9 and 13 coins in stages 1 to 4. Coins are rounded up. Later people follow the same line.
+
+| Who, step | Thing | M | Coins |
+|---|---|---|---|
+| **Crumb**, 2 | Lamp oil | 1 | 4 |
+| | A seed you have grown or picked once; fishing bait (from step 4) | 1 | 4; 6 |
+| | 10 Rope shots | 2.5 | 15 |
+| | Rest potion, 5 for each player and day | 5 | 30 |
+| | The dish of the day | 4 | 24 |
+| **Peg**, 2 | Door | 3 | 12 |
+| | A piece of furniture | 10 | 40, 60 or 90 by its stage |
+| | Pot of paint for 30 Blocks | 2 | 12 |
+| | **Washing Line** | 60 | 360 |
+| **Dot**, 3 | Notice board | 10 | 90 |
+| | A letter: a map to a chest nobody has opened | 10 | 90 |
+| **Hem**, 3 | A plain dye | 5 | 30 |
+| | Mirror | 10 | 60 |
+| | One Outfit piece, three on show, others every day | 35 | 315 |
+| **Pling**, 4 | Another Tuning, the price of the thing's stage | 40 | 160, 240, 360, 520 |
+| | 10 Chime shots | 2.5 | 15 |
+| | Tuning bell | 15 | 90 |
+| | *Stopped Button* for *Loose Button*, or back | 10 | 60 |
+| **Dab**, 4 | Full health, by the stage you have reached | 8 | 32, 48, 72, 104 |
+| | All lasting effects ended | 3 | 12, 18, 27, 39 |
+| | Rest, Calm, Glow or Air potion | 5 | 30 |
+| **Bob**, 4 | Fishing bait | 1 | 6 |
+| | He pays for the odd fish of the day | 15 | 195 |
+
+**What Crumb pays for one:** a Mob's or a found material half an M, ore, bars and plants a third, ground nothing. In stage 2 that is 3 and 2 coins. Everything else a fifth of its price. Boss pieces, hour metal and things of a Quest cannot be sold.
+
+### Quests, steps 2 to 4
+
+**The first Quest of each** finishes what they were in the middle of. It has no time limit, everybody in the World may help, and every player who did gets the whole reward, once in each World.
+
+| Who | What you do | Done when | You get |
+|---|---|---|---|
+| **Crumb** | Hand on the bun: carry it to Peg | Peg has it. If it is cold (after 5 minutes), Crumb gives you another | 2 Rest potions, 10 M |
+| **Peg** | Hang the door | A door stands in the frame that Peg marks in Peg's own room | 3 pots of paint, 10 M |
+| **Dot** | Deliver the last letter | You stand at the door it names, 150 Blocks or more away, in another Biome | Notice board, 10 M |
+| **Hem** | The second sleeve | 6 felt and 1 thread wax brought | One Outfit piece of your choice |
+| **Pling** | The rest of the song | You strike five glass chimes in the Belfry in the order Pling hums them. A wrong one starts again | One change of Tuning, free |
+| **Dab** | Sew up the bear | 3 buttons, 2 felt and 1 thread wax brought | 5 Rest potions; the bear sits in Dab's room |
+| **Bob** | Wait with him | You catch 5 things within 8 Blocks of Bob | 10 fishing bait, 10 M |
+
+**Dot's Quests** begin after the last letter. One at a time for a World, a new one each Bright, never the same twice in a row. It waits for you: there is no time limit. **Every fifth one gives an Outfit piece besides.**
+
+| Quest | Goal | M | Step |
+|---|---|---|---|
+| Light the street, always the first | 5 dead street lamps lit in the Lamp Streets | 20 | 3 |
+| Right address | 3 letters of the Lost Postman brought to their doors | 25 | 3 |
+| Somebody complains | 15 of one Mob that lives where you have been | 20 | 3 |
+| For the window box | 10 of one plant | 15 | 3 |
+| What does it say? | Read 2 signposts you have not read | 20 | 3 |
+| Lost and found | 5 pairs in one Night of Lost Things; only offered on the day before one | 30 | 3 |
+| Three lids | Open 3 chests in one Biome | 25 | 3 |
+| Mind the floor | Cross a Sunk Ballroom from door to door on its chandeliers | 25 | 3 |
+| Friday's fish | 5 food fish | 20 | 4 |
+| Bring it dry | 1 letter through a flooded tank of the Cisterns. It is wet after 20 s under water, and you fetch another | 30 | 4 |
+
+M is that of the furthest stage the World has reached. **Night Watchman** (step 5) is the eleventh: it comes after ten Quests done.
+
+### The first two great works (step 4)
+
+Each has five parts of 100 M, 6,500 coins together in stage 4. Everybody pays in what they like, coins and materials apart, and after each part you see it.
+
+| | **The fountain** | **A row of street lamps** |
+|---|---|---|
+| **Materials for each part** | 20 stone, 10 bricks, 3 lead pipe, 2 glass | 6 lamp posts |
+| **You see, part by part** | Basin · column · bowl · water · a figure of whoever paid in most, and they may choose another | 6 more posts each time, 10 Blocks apart, away from your Base, on the ground as it lies. After five parts 300 Blocks are lit |
+| **What it does** | 30 Blocks of water, 10 wide and 3 deep: you can fish in it | Lamps like all others: no Mob appears within 12 Blocks. **Each has a hook** |
+| **Where** | You choose a flat place 12 wide in your Base | You choose the side |
+
 ### Why nobody ends with useless piles
 
 - **The great works.** The city is broken, and Peg has a list: a fountain (30 Blocks of water, so you can fish in it), the tram line in new paint, a theatre that plays on some evenings, clock faces that show the time, a row of street lamps to the horizon. Each costs about 500 Mobs' worth, everybody in the World puts in what they like, and **you see it grow**. The last ones are very dear, on purpose.
@@ -329,7 +403,23 @@ Every dish also gives 5% more health. **The fun:** ten minutes at the stove feed
 
 - **Bait** chooses what comes: bigger, or more of one kind. Without bait it works too.
 - About two catches a minute (guess): food fish, sometimes a pet, a wearable or a piece of furniture. Water, undo water and molten brass each have their own.
-- **Big Slosh** comes from the Cisterns: 1 in 50, certain at the 100th.
+- **Big Slosh** comes from the Cisterns: 1 in 50, certain at the 100th (from step 6 on).
+
+**What bites in the Cisterns, step 4.** The drowned box comes besides, and not out of these hundred. The odd fish of the day too: 1 in 8 while Bob asks for it, certain at the 15th catch. Where fewer than 30 Blocks of water hang together, nothing bites.
+
+| Of 100 catches | You get |
+|---|---|
+| 45 | 1 food fish |
+| 15 | 2 food fish |
+| 9 | 1 water pearl |
+| 8 | 1 keepsake |
+| 8 | 2 siltweed |
+| 6 | 1 riveted plate |
+| 5 | An old boot with 1 M of coins in it |
+| 3 | 3 fishing bait |
+| 1 | *Diving Cap*, an Outfit piece; if you have it, 5 M |
+
+With bait: food fish from boots and siltweed (13 of the 100 move). The other waters, from step 5 on: [machines and building](machines-and-building.md#8-fishing-plants-and-small-animals).
 
 **The second way for the unlucky: the drowned box.** About every fifteenth catch. It holds coins and metal, and **1 in 3 has a special thing**, certain in the fourth box. It is always something you do **not** have, that a Mob or chest of this Biome could have given you, up to Striking. If you have hunted something for a long time, it comes first. On average that takes about 18 minutes (calculated from two catches a minute): slower than good luck, faster than bad. **Three kinds** ([what each holds](filling-gaps.md#three-kinds-of-drowned-box-row-104)): the tin box (step 4), with bait of 15 or more 1 in 4 is an iron box (5), and after the Turning Point 1 in 10 is a captain's box (6).
 
@@ -395,6 +485,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Sewing Table:* **Stage Outfit** (6 grease paint, 6 felt).
 - *By hand:* **Carried Flame (wakes The Two Who Went Up)** (5 lamp oil, 2 pale springs).
 - *Workbench:* **White slag Blocks** → 20 (2 white slag, 20 stone); **Never-empty bucket (brass)** (1 bucket, 20 white slag, 4 clock silver).
+- *Later, step 7, Workbench:* **Long Popper** → 2 (1 thunder tin, 1 tight spring, 3 lamp oil).
 
 **Stage 8**
 
@@ -413,7 +504,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Felt | 1 | Trundler | Bed, Practice dummy, Outfit piece and 3 more |
 | Flat stone | 1 | Sunk Streets, in old stream beds; any shore | Nine Skips |
 | Glowbud | 1 | Lamp Streets, near lit lamps | Rest potion, Glow potion, Calm potion and 1 more |
-| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 8 more |
+| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 9 more |
 | Lampcap | 1 | Lampcap Cellar | Candle wax, Pocket Candle, Singing Tower and 4 more |
 | Rubble | 1 | everywhere | Brick, Planter |
 | Scrap | 1 | Trundler; heaps in the Lamp Streets | Lamp, Stray Hand, Springbow and 5 more |
@@ -487,7 +578,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Hose rubber | 6 | Long Patience | Air Hose |
 | Snuff tin | 6 | Tall Goodnight | Night lamp |
 | Storm cloth | 6 | Gale Coat | Storm Rooster, Wind machine |
-| Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard |
+| Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard and 1 more |
 | Quick drop | 6 | Any Mob in the Hurry below the Under-streets, after the Turning Point; step 7. Crumb swaps 2 for 1 slow drop | Quick lamp |
 | Slow drop | 6 | The same in the Hush or the Crumble; step 7 | Slow lamp |
 | Cinderwort | 7 | Foundry | Time potion, Cinder soup |

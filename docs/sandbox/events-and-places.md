@@ -130,7 +130,7 @@ No small event breaks a placed Block.
 | Brass Contrary | Rooftops round a rod | 40 × 22, open sky | With the World, Windy Roofs |
 | Tall Goodnight | Dark Square | 50 × 18 | With the World |
 | The Two Who Went Up | Tower room | 36 × 22 | With the World, Heartworks top |
-| The Keeper | The Great Clock | 30 × 18 | With the World |
+| The Keeper | The Great Clock | 40 × 24 | With the World |
 
 ### The four new ones
 

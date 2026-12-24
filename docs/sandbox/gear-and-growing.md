@@ -155,6 +155,7 @@ A Popper has a **size** and a **temper.** All of them keep the rules we have: th
 | **Popper** | 3 × 3 | 1 | 3 for 1 lead pipe, 1 lamp oil | 2 | 1 |
 | **Big Popper** | 5 × 5 | 3 | 2 for 1 blue copper, 3 lamp oil | 4 | 4 |
 | **Great Popper** | 9 × 9, 4 s of fuse | 7 | 1 for 1 thunder tin, 2 cinderwort, 3 lamp oil | 7 | 8 |
+| **Long Popper** | A tunnel 3 high, 12 long | 5 | 2 for 1 thunder tin, 1 tight spring, 3 lamp oil. Oops sells it after Late Bloomer, 2 Mobs' worth each | 7 | 7 |
 
 | Temper | What it changes | Add to any Popper (Workbench) | Step |
 |---|---|---|---|
@@ -164,6 +165,8 @@ A Popper has a **size** and a **temper.** All of them keep the rules we have: th
 | **Stuffed** | Clears nothing: **fills** its square with silt, only free Spots, never on somebody | 10 silt | 5 |
 | **Thirsty** | Clears nothing: drinks all liquid in its square | 3 felt | 6 |
 | **Quiet** | For Mobs only: ground stays whole, damage as usual | 1 felt | 5 |
+
+**The Long Popper is thrown, not put down.** It flies 14 Blocks at most, sticks where it hits, and 1.5 s later goes off **the way it was flying**, turned to the nearest of eight directions. Each Block it clears must be soft enough: at the first that is too hard, a placed Block, a chest or liquid, the tunnel ends. Whoever stands in the tunnel is pushed along it, 12 a second, and not hurt. Mobs in it are hit like by a Big Popper. *Bouncy* and *Sticky* do nothing for it; the other tempers fill, freeze or drink the same 3 × 12.
 
 One temper for each Popper. **Bottle Rocket** (section 5) and the Street Cannon shoot all of them, so "breaks the ground" or "leaves it whole" is chosen by what you load.
 
@@ -782,7 +785,7 @@ One "small" is a thing in the bag with one picture; "middle" has moves of its ow
 | Things | How many | Each | Together |
 |---|---|---|---|
 | Picks, drills, axes and other tools | 17 | small, held in the hand | small |
-| Poppers | 1 new size, 6 tempers as bands of cloth | small | very small |
+| Poppers | 2 new sizes, 6 tempers as bands of cloth | small | very small |
 | Lamp cages | 24 new | small: only the cage changes | **middle** |
 | Coats and boots | Tin Pot, The Quarters, 4 work sets | large, they move with the figure | **large** |
 | Set powers | 6 and 4 | small effects | middle |

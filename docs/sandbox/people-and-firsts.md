@@ -72,7 +72,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Was in the middle of:** saying "Three, two".
 - **Says:** *"It's perfectly safe. Stand over there. Further."* · *"One. I was going to say one."*
 - **Comes when:** any player has set off 20 Poppers of any kind.
-- **Does:** Poppers, Big Poppers, popper mines and plungers. After Late Bloomer a second shelf: shells for the Street Cannon, and a Popper that digs a tunnel in the direction you throw it.
+- **Does:** Poppers, Big Poppers, popper mines and plungers. After Late Bloomer a second shelf: shells for the Street Cannon, and the [Long Popper](gear-and-growing.md#everything-that-goes-bang), which digs a tunnel in the direction you throw it.
 - **Likes:** The Foundry · Bob, who never says "What was that?" **Throws:** a Popper that goes *pfft*. **Second look:** snow white and wrapped in cotton wool.
 
 ### Smudge · step 6 · painting

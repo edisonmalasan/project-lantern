@@ -220,8 +220,8 @@ The weapons sheet says: *a small Biome has one fixed thing of its own, always, s
 
 | Chest | First | Further ones, 1 in 5 | The first road, for comparison |
 |---|---|---|---|
-| Candle Works | *Oven Mitts* | Rain Hat, Winter Coat … round the circle | 1 in 50 from its Mob |
-| Moth Loft | *Rain Hat* | round the circle. **And *Held Breath*, in every Moth Loft: 1 in 8, certain at the 16th** | 1 in 50 |
+| Candle Works | *Oven Mitts* | Newspaper Hat, Winter Coat … round the circle | 1 in 50 from its Mob |
+| Moth Loft | *Newspaper Hat* | round the circle. **And *Held Breath*, in every Moth Loft: 1 in 8, certain at the 16th** | 1 in 50 |
 | Lampcap Cellar | *Chalk Bag* | round the circle | 1 in 50 |
 | Great Pipe | *Door Hook* | round the circle | 1 in 50 |
 | Salt Galleries | *Butter Dish* | round the circle | 1 in 50 |

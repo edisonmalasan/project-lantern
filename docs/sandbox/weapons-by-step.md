@@ -177,7 +177,54 @@ Same rules as for the others: how hard a weapon hits comes from its stage, what 
 
 **Is it ours?** Checked **from memory only**. Targets that share damage, falling heavy things and fighting with furniture exist in other games; a trousered stilt that grows with each kick and a friend's blows sent down a thread I do not know from any. The Writer searched for the names on 2026-12-23, and all four stay ([what was checked](words-and-story.md#found-and-what-i-did)).
 
-## 5. For others
+## 5. The numbers
+
+Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the first nine weapons](first-weapons.md#1-in-one-table); its [rules](first-weapons.md#2-rules-for-all-nine) hold for all of these. **First guesses, nobody has played one.** What is calculated: each line fits the strength of its Class and stage, and `python tools/balance.py` checks it again at every push.
+
+- **Start, Hit, Rest** in seconds; together they are one full use. *flies:* a shot of its own. **3 × 0.5** means three bodies, each once in 2 seconds.
+- **Damage** is that of one plain hit in the weapon's own stage. **Trick, %** is what its trick adds on average when it is used as meant. Both together must come to 90 to 110% of what its Class does in that stage: Steel 3 hits a second of the stage's weapon, Shot 60% of that, Spark 75%, one helper 30%.
+- **The baton** in a Flock player's hand always does 70% of the stage's weapon, 3 times a second, 1.4 far: 10, 14, 20, 28, 39, 55 and 77 from stage 2 to 8.
+- **Big Spark:** 5 times a free hit for 3 Light. Where a line names another price or effect, that holds.
+- **A helper stays until you call it back.** One helper key each, unless the line says otherwise. Further keys share by [the rule in the weapons sheet](weapons-and-rarity.md#5-numbers-from-start-to-end).
+- **"One at a time":** a second one makes the first go out.
+- **Reach** in Blocks from your middle. A lasting thing knows its owner, and only the Host counts its hits.
+
+### Step 2
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 13 | **Washing Line** | Shot 2 | 0.1 | flies | 0.56 | 1.5 | 14 | 20 | 8 to each side | Pegs fly 24 a second and hold in any Block. The line hangs 10 s, one at a time. Whoever runs into it: 10 damage, and a small Mob lies for 1 s, the same one once in 3 s. It carries players and bounces them 3 Blocks. Hit it: everybody on it goes up 5 |
+| 23 | **Porch Light** | Spark 2 | 0.04 | flies | 0.36 | 2.5 | 11 | 16 | 8 | A tap sends one moth. Hold: hang the lamp, one at a time, free. It gathers a moth a second, 8 at most; a click off sends them all, 5 damage each. Big Spark, 3 Light: eight moths at once, 7 each. A friend as the light: moths stop 3 small thrown things |
+| 33 | **Button Mice** | Flock 2 | 0.2 | 0.1 | 0.7 | 3 × 1 | 4 | 0 | run 8, jump 3 | Three mice, one helper key. Every 8th bite on one Mob, all mice counted: one more of its material, once for each Mob. Fetch what lies within 10. On your thread they run 14 and carry one stack |
+| 41 | **Under Glass** | Shot 2 | 0.16 | flies | 0.84 | 1 | 21 | 20 | 10, in an arc | One jar at a time. A small Mob is caught for 6 s or until the jar has had 5 hits; each hit rings: 4 damage to all within 3 Blocks. On a big one or a boss it sits for 6 s and rings the same. You drag it at 6 a second |
+| 42 | **Bell Pull** | Spark 2 | 0.3 | 0.1 | 0.44 | 1.2 | 26 | 0 | 6, a ring of 1.5 round the target | Big Spark, 3 Light: every lit lamp in view, 8 at most, strikes what stands within 2.5 Blocks of it for 65, a target once. A friend who pulls within 0.5 s makes them flash twice, the second time for half |
+| 43 | **Sleepy Bells** | Flock 2 | 0.4 | 0.1 | 1.5 | 3 × 0.5 | 8 | 0 | any ceiling up to 12 above | Three bells, one helper key. Each sees what passes within 1.5 to the side, falls 20 a second and is back up after 1.4 s. No ceiling: they hop beside you, 5 damage. Ring one from a thread and all drop at once |
+
+### Step 3
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | **Runaway Gear** | Steel 3 | 0.2 | 0.2 | 0.6 | 1 | 52 | 15 | 2.2, then it rolls 12 | Rolls 10 a second, and what it still touches loses 10 every 0.5 s. Ride it: 14 a second for up to 4 s, up walls too, then it tips over and is back after 2 s. It eats loose ground 2 high |
+| 14 | **Marble Run** | Shot 3 | 0.12 | flies | 0.88 | 1 | 24 | 50 | rolls up to 40 | Starts at 8 a second, 20 at most. 2 more damage for each Block it has rolled **down**, 48 more at most. Three marbles at a time; each breaks after 6 s or its third Mob. Batted back up it keeps its count |
+| 15 | **Returned Post** | Shot 3 | 0.06 | flies | 0.34 | 2.5 | 14 | 0 | 18 | 20 a second. The first hit writes the address for 5 s, and each further hit writes it again. Until then your shots, and your friends', turn to it round corners by the way a flying Mob would take, 24 Blocks at most. Not through Blocks |
+| 24 | **House of Candles** | Spark 3 | 0.04 | flies | 0.36 | 2.5 | 18 | 0 | 7 | A tap: one flame. Hold: the chandelier, 2 candles for each Light, 8 at most, for 20 s, one at a time. Its fall: 15 for each candle, 4 Blocks wide. It carries two players as a hook |
+| 34 | **Singing Tower** | Flock 3 | 0.3 | 0.1 | 0.6 | 1 | 18 | 0 | 6, and 1.5 more for each further figure | One figure for each helper key, 6 at most. **The keys share the strength as with all helpers** (section 5 of the weapons sheet). Two towers within 8 Blocks: both reach 3 further |
+| 44 | **Lap Runner** | Shot 3 | 0.3 | flies | 0.7 | 1 | 24 | 50 | one lap, 60 Blocks at most | 16 a second along floor, wall and ceiling. Each lap a quarter more, up to twice as much. Catch it within 1.5 Blocks by doing nothing. Two out at a time. A gap wider than 2 ends its run |
+| 45 | **One-Way Gate** | Spark 3 | 0.04 | flies | 0.42 | 2.2 | 19 | 8 | 7 | A tap: one pale spark. Hold and draw, 2 Light: a gate up to 4 high for 20 s, two at a time. A click does 6, and 2 more for each click before it, 40 at most. The same Mob once in 1 s. A boss pays 40 once and the gate breaks. Friends come out at 14 a second |
+| 62 | **The Other Boot** | Steel 3 | 0 | 0.1 | 0.24 | 3 | 10 | 100 | 1.4 | As in section 4: 0.6 s after the last kick the boot drops, 16 for each kick, 128 at most. Two Blocks wide with one kick, 5 with eight |
+
+### Step 4
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | **Long Swing** | Steel 4 | 0.3 | 0.2 | 0.3 | 1.25 | 56 | 19 | 3, then 4.5, then 7 | Three swings: 56, 66, 78. The next press must come in the last 0.16 s of a swing, and the air hums louder then. A miss starts again at the first. On a thread each pass that hits goes 1 Block higher, 4 at most |
+| 25 | **Shadow Show** | Spark 4 | 0.2 | 0.2 | 0.4 | 1.25 | 50 | 0 | 10 | By the free way to the wall behind the target: up to 3 Blocks a dog, 40 damage, 2 wide; up to 8 a bear, 50, 4 wide; further a whale, 65, 7 wide. No wall within 16: a dog. A friend in the beam, 3 Light: 8 s long their shadow repeats each of their hits for a third |
+| 26 | **Window Maker** | Spark 4 | 0.04 | flies | 0.46 | 2 | 28 | 12 | 8 | A tap: one splinter. Hold and draw, 2 Light: a pane up to 4 long for 15 s, two at a time. A shot through it becomes three of 40% each. The first small thrown thing breaks it: five splinters of 14 fall |
+| 36 | **Floor Fish** | Flock 4 | 0.4 | 0.1 | 1 | 3 × 0.67 | 12 | 0 | swim 9, leap 4 high | Three fish, one helper key. They need ground at least 1 thick; over a gap they jump 5. In water and in a Deep End twice as fast. They leap at what the friend on your thread hits |
+| 47 | **Whatever Shape** | Steel 4 | 0.08 | 0.1 | 0.32 | 2 | 38 | 10 | spear 3.2; saw 1.4 round you; block 2.5 wide | Standing or slower than 2 a second: spear. Faster: saw. Falling faster than 8: block. The first hit after a change does a quarter more. With a friend on your thread: the thread cuts for 14, twice a second at most |
+| 48 | **Long Way Round** | Shot 4 | 0.6 | flies | 0.64 | 0.8 | 60 | 0 | the line you drew, 14 long at most | Ten darts of 6 along the line, 18 a second. A line of 14 gives all 60, one of 2 or less gives 30, in between in proportion. Drawing takes as long as your hand, 1 s at most. The line hangs for 2 s, and a friend may draw 14 more from its end |
+
+## 6. For others
 
 - **Producer:** done, *The Other Boot* is in.
 - **Lead Programmer, what is hard here:** This Side Up takes placed furniture out of the World and puts it back (the Host decides, like planting the Street Lamp). Tall Order lifts the player's body off the ground, so movement has to look for the ground 2 to 6 Blocks further down. Crossed Threads needs a guard against going in circles: one hop, never two.
