@@ -16,7 +16,11 @@ namespace Lantern.Rules
         TooOften = 4,
         TooFar = 5,
         /// <summary>A flame cannot stick there, as the Host sees the World.</summary>
-        NothingThere = 6
+        NothingThere = 6,
+        /// <summary>A bat that came too long after its time, or after another had the stone.</summary>
+        TooLate = 7,
+        /// <summary>Your own stone, which no wall or ceiling has turned since.</summary>
+        NotTurned = 8
     }
 
     public readonly struct HitAnswer
@@ -37,7 +41,7 @@ namespace Lantern.Rules
     /// what"). The attacker's PC decides that it hit; the Host asks whether that can be, and takes the damage from its
     /// own numbers.
     /// </summary>
-    public sealed class WeaponHost
+    public sealed partial class WeaponHost
     {
         /// <summary>A hit may be this much further than the weapon reaches: the Host sees a late picture.</summary>
         public const float Beyond = 2.5f;
@@ -204,7 +208,8 @@ namespace Lantern.Rules
             // Nothing makes a blow larger than it is yet.
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
             (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
-            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size);
+            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
+                said.FacesLeft);
         }
 
         private static int Possible(Attacker attacker, Weapon weapon, int strength, double time)

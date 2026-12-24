@@ -10,7 +10,9 @@ namespace Lantern.Rules
         /// <summary>Holding winds, letting go shoots.</summary>
         Wound,
         /// <summary>A tap throws; holding on readies a second.</summary>
-        Candle
+        Candle,
+        /// <summary>A press throws; holding repeats. What is thrown flies by its own rules.</summary>
+        Throw
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -77,12 +79,17 @@ namespace Lantern.Rules
         public static readonly Weapon PocketCandle = new Weapon(ItemKind.PocketCandle, HandStyle.Candle, 0.04, 0, 0.32,
             new Power(8, 7f, 11f, 7f / 11f), new Power(8, 7f, 11f, 7f / 11f));
 
+        /// <summary>Speed and what it falls are the stone's; what each skip adds is SkipStone's.</summary>
+        public static readonly Weapon NineSkips = new Weapon(ItemKind.NineSkips, HandStyle.Throw, 0.08, 0, 0.58,
+            new Power(4, 25f, 14f, 0f, 40f));
+
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
         {
             ItemKind.StrayHand => StrayHand,
             ItemKind.Springbow => Springbow,
             ItemKind.PocketCandle => PocketCandle,
+            ItemKind.NineSkips => NineSkips,
             _ => null
         };
 
