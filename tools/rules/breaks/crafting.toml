@@ -1,0 +1,758 @@
+# The recipes of the first World, chests and crafting (#45). How this works: tools/break_rules.py
+
+[[break]]
+name = "an amount is the sheet's"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'ItemKind.Workbench, 1, (ItemKind.Timber, 10)'
+new = 'ItemKind.Workbench, 1, (ItemKind.Timber, 9)'
+
+[[break]]
+name = "a count is the sheet's"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'ItemKind.Lamp, 2,'
+new = 'ItemKind.Lamp, 1,'
+
+[[break]]
+name = "a station is the sheet's"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 1, ItemKind.StrayHand'
+new = 'Make(Hand, 1, ItemKind.StrayHand'
+
+[[break]]
+name = "a stage is the sheet's"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 2, ItemKind.Bed'
+new = 'Make(Bench, 1, ItemKind.Bed'
+
+[[break]]
+name = "upgrading goes to stage 2"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'new Recipe(Forge, 2, 2,'
+new = 'new Recipe(Forge, 2, 3,'
+
+[[break]]
+name = "the Snipper line makes the hammer too"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = ', new ItemCount(ItemKind.SnipperHammer, 1)'
+new = ''
+
+[[break]]
+name = "no recipe of the sheet is left out"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = ''',
+            Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'''
+new = ');'
+
+[[break]]
+name = "no recipe that the sheet does not have"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'
+new = 'Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)), Make(Bench, 2, ItemKind.DinnerBell, 2, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));'
+
+[[break]]
+name = "the numbers of the recipes stay"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = '''            Make(Bench, 1, ItemKind.Door, 1, (ItemKind.Timber, 6)),
+            Make(Bench, 1, ItemKind.Table, 1, (ItemKind.Timber, 8)),
+'''
+new = '''            Make(Bench, 1, ItemKind.Table, 1, (ItemKind.Timber, 8)),
+            Make(Bench, 1, ItemKind.Door, 1, (ItemKind.Timber, 6)),
+'''
+
+[[break]]
+name = "a recipe knows its number"
+file = "game/Assets/Lantern/Rules/Recipe.cs"
+old = 'recipes[number].Number = number;'
+new = 'recipes[number].Number = 0;'
+
+[[break]]
+name = "a chest is a thing of its own"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Chest", ItemGroup.Block, 1, Many, placesObject: true'
+new = '"Chest", ItemGroup.Block, 1, Many'
+
+[[break]]
+name = "a platform is not"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Platform", ItemGroup.Block, 1, Many'
+new = '"Platform", ItemGroup.Block, 1, Many, placesObject: true'
+
+[[break]]
+name = "a lamp is a thing of its own"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Lamp", ItemGroup.Block, 1, Many, placesObject: true'
+new = '"Lamp", ItemGroup.Block, 1, Many'
+
+[[break]]
+name = "materials go 999 to a place"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Scrap", ItemGroup.Material, 1, Many'
+new = '"Scrap", ItemGroup.Material, 1, Some'
+
+[[break]]
+name = "a weapon is on the weapons' page"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Springbow", ItemGroup.Weapon'
+new = '"Springbow", ItemGroup.Other'
+
+[[break]]
+name = "a material is on the materials' page"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Scrap", ItemGroup.Material'
+new = '"Scrap", ItemGroup.Other'
+
+[[break]]
+name = "a material has its stage"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Bell bronze", ItemGroup.Material, 3'
+new = '"Bell bronze", ItemGroup.Material, 2'
+
+[[break]]
+name = "a chest has 40 places"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''place >= 0 && place < Places
+                ? place'''
+new = '''true
+                ? place'''
+
+[[break]]
+name = "no chest place below 0"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'Number >= 0 && Number < Chest.Places'
+new = 'Number < Chest.Places'
+
+[[break]]
+name = "no chest place past the last"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'Number >= 0 && Number < Chest.Places'
+new = 'Number >= 0'
+
+[[break]]
+name = "the tools' place takes nothing"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'where == In.Bag && Bag.CanHold(Number)'
+new = 'where == In.Bag && Number >= 0 && Number < Bag.Places'
+
+[[break]]
+name = "a place nobody filled in is none"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'where == In.Chest && Number'
+new = 'where != In.Bag && Number'
+
+[[break]]
+name = "not from a place onto itself"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'from.Equals(to) || '
+new = ''
+
+[[break]]
+name = "from bag to bag is not the chest's"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ' || !from.IsInChest && !to.IsInChest'
+new = ''
+
+[[break]]
+name = "nothing moves in a chest that is gone"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'if (IsGone || !from.CanHold || !to.CanHold'
+new = 'if (!from.CanHold || !to.CanHold'
+
+[[break]]
+name = "the source must exist"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '!from.CanHold || !to.CanHold'
+new = '!to.CanHold'
+
+[[break]]
+name = "the target must exist"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ' || !to.CanHold'
+new = ''
+
+[[break]]
+name = "nothing is not moved"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'source.IsNothing || '
+new = ''
+
+[[break]]
+name = "the Thing seen at the source"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ' || source.Thing != seen'
+new = ''
+
+[[break]]
+name = "the Thing seen at the target"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ' || target.Thing != seenThere'
+new = ''
+
+[[break]]
+name = "a favourite is not moved into a chest"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''if (to.IsInChest && !from.IsInChest && bag.IsFavourite(from.Number))
+                return false;'''
+new = ''
+
+[[break]]
+name = "nor swapped into it"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ' || from.IsInChest && !to.IsInChest && bag.IsFavourite(to.Number)'
+new = ''
+
+[[break]]
+name = "half never swaps"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'if (half || from.IsInChest'
+new = 'if (from.IsInChest'
+
+[[break]]
+name = "only as many as fit"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ', room);'
+new = ', int.MaxValue);'
+
+[[break]]
+name = "moving none is a no"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''if (moved == 0)
+                    return false;'''
+new = ''
+
+[[break]]
+name = "half is rounded up"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '(source.Count + 1) / 2'
+new = 'source.Count / 2'
+
+[[break]]
+name = "a swap puts the other one back"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'Set(bag, from, target);'
+new = ''
+
+[[break]]
+name = "a bag place keeps its mark"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'bag.Put(place.Number, stack, bag.IsFavourite(place.Number));'
+new = 'bag.Put(place.Number, stack);'
+
+[[break]]
+name = "nothing is sent to or from a chest that is gone"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'if (IsGone || !from.CanHold || At'
+new = 'if (!from.CanHold || At'
+
+[[break]]
+name = "sending needs a place that exists"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '!from.CanHold || At(bag, from).Thing != seen'
+new = 'At(bag, from).Thing != seen'
+
+[[break]]
+name = "sending needs the Thing seen"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ' || At(bag, from).Thing != seen'
+new = ''
+
+[[break]]
+name = "add to what is here: only those kinds"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'return GiveRows(bag, here.Contains);'
+new = 'return GiveRows(bag, kind => true);'
+
+[[break]]
+name = "the quick bar stays"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''Enumerable.Range(Bag.QuickPlaces, Bag.Places - Bag.QuickPlaces)
+                .Where'''
+new = '''Enumerable.Range(1, Bag.Places - 1)
+                .Where'''
+
+[[break]]
+name = "a favourite is not sent"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''if (bag.IsFavourite(place))
+                return 0;'''
+new = ''
+
+[[break]]
+name = "nothing goes from the rows into a chest that is gone"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'private int GiveRows(Bag bag, Func<ItemKind, bool> wanted) => IsGone'
+new = 'private int GiveRows(Bag bag, Func<ItemKind, bool> wanted) => false'
+
+[[break]]
+name = "what does not fit stays in the bag"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'bag.Put(place, rest);'
+new = 'bag.Put(place, default);'
+
+[[break]]
+name = "what does not fit stays in the chest"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''Stack rest = bag.Add(stack);
+            if (rest.Count != stack.Count)
+                Put(place, rest);'''
+new = '''Stack rest = bag.Add(stack);
+            if (rest.Count != stack.Count)
+                Put(place, default);'''
+
+[[break]]
+name = "started stacks are filled first"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''for (int place = 0; place < Places; place++)
+                Stack.Pour('''
+new = '''for (int place = Places; place < Places; place++)
+                Stack.Pour('''
+
+[[break]]
+name = "no new version if nothing fitted"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''if (stack.Count != before)
+                Version++;'''
+new = 'Version++;'
+
+[[break]]
+name = "a change gives a new version"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''= stack;
+            Version++;'''
+new = '= stack;'
+
+[[break]]
+name = "sorting what is in order changes nothing"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''if (sorted.SequenceEqual(stacks))
+                return;'''
+new = ''
+
+[[break]]
+name = "sorting sorts"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'stacks = sorted;'
+new = ''
+
+[[break]]
+name = "marking what is marked is a no"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ' || NotForCrafting == mark'
+new = ''
+
+[[break]]
+name = "a chest that is gone is not marked"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'if (IsGone || NotForCrafting'
+new = 'if (NotForCrafting'
+
+[[break]]
+name = "the mark gives a new version"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''NotForCrafting = mark;
+            Version++;'''
+new = 'NotForCrafting = mark;'
+
+[[break]]
+name = "only an empty chest is taken away"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = ' || !IsEmpty'
+new = ''
+
+[[break]]
+name = "and only once"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'if (IsGone || !IsEmpty)'
+new = 'if (!IsEmpty)'
+
+[[break]]
+name = "taking it away gives a new version"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''IsGone = true;
+            Version++;'''
+new = 'IsGone = true;'
+
+[[break]]
+name = "opening gives a new version"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''NotForCrafting = read.NotForCrafting;
+            Version++;'''
+new = 'NotForCrafting = read.NotForCrafting;'
+
+[[break]]
+name = "opening takes the mark"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'NotForCrafting = read.NotForCrafting;'
+new = ''
+
+[[break]]
+name = "a chest is used from its end"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'for (int place = Places - 1; place >= 0 && count > 0; place--)'
+new = 'for (int place = 0; place < Places && count > 0; place++)'
+
+[[break]]
+name = "a chest gives no more than asked"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'count -= used;'
+new = ''
+
+[[break]]
+name = "there must be a bag"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '''if (bag == null)
+                throw new ArgumentNullException(nameof(bag));'''
+new = ''
+
+[[break]]
+name = "the Host says which stations"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '''if (stations == null)
+                throw new ArgumentNullException(nameof(stations));'''
+new = ''
+
+[[break]]
+name = "no recipe below 0"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'number < 0 || '
+new = ''
+
+[[break]]
+name = "no recipe past the last"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ' || number >= Recipe.All.Count'
+new = ''
+
+[[break]]
+name = "Make does not upgrade"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'upgrades != weapon.HasValue'
+new = '!upgrades && weapon.HasValue'
+
+[[break]]
+name = "Upgrade does not make"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'upgrades != weapon.HasValue'
+new = 'upgrades && !weapon.HasValue'
+
+[[break]]
+name = "the station must be near"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '|| stations.Contains(recipe.Station)'
+new = '|| stations.Any()'
+
+[[break]]
+name = "a chest that is gone is left alone"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ' && !chest.IsGone'
+new = ''
+
+[[break]]
+name = "a chest not for crafting is left alone"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ' && !chest.NotForCrafting'
+new = ''
+
+[[break]]
+name = "no chest may be missing from the list"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'chest != null && '
+new = ''
+
+[[break]]
+name = "a chest named twice counts once"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '.Distinct()'
+new = ''
+
+[[break]]
+name = "a favourite is not counted"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ''' && !bag.IsFavourite(place))
+                .Sum'''
+new = ''')
+                .Sum'''
+
+[[break]]
+name = "a favourite is not used"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'if (bag[place].Kind != kind || bag.IsFavourite(place))'
+new = 'if (bag[place].Kind != kind)'
+
+[[break]]
+name = "times: the scarcest need counts"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'times = Math.Min(times, have / need.Count);'
+new = 'times = have / need.Count;'
+
+[[break]]
+name = "with something missing nothing happens"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '''if (!answer.Yes)
+                return answer;'''
+new = ''
+
+[[break]]
+name = "asking changes nothing"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '''if (!forGood)
+                return answer;'''
+new = ''
+
+[[break]]
+name = "no room, no making"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'if (!fits)'
+new = 'if (false)'
+
+[[break]]
+name = "every result must fit"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'recipe.Makes.All('
+new = 'recipe.Makes.Take(1).All('
+
+[[break]]
+name = "what a chest gives leaves it"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'chest.Use(rest.Kind, used);'
+new = ''
+
+[[break]]
+name = "the next chest gives only the rest"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '''chest.Use(rest.Kind, used);
+                    left -= used;'''
+new = 'chest.Use(rest.Kind, used);'
+
+[[break]]
+name = "the bag is used first"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'need.Count - UseFromBag(after, need.Kind, need.Count)'
+new = 'need.Count'
+
+[[break]]
+name = "the rows before the quick bar"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'for (int place = Bag.Places - 1; place > Bag.ToolPlace && left > 0; place--)'
+new = 'for (int place = 1; place < Bag.Places && left > 0; place++)'
+
+[[break]]
+name = "the bag gives no more than needed"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'int used = Math.Min(left, bag[place].Count);'
+new = 'int used = bag[place].Count;'
+
+[[break]]
+name = "the copy keeps favourites"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'copy.Put(place, bag[place], bag.IsFavourite(place));'
+new = 'copy.Put(place, bag[place]);'
+
+[[break]]
+name = "and so does the copy back"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'bag.Put(place, after[place], after.IsFavourite(place));'
+new = 'bag.Put(place, after[place]);'
+
+[[break]]
+name = "upgrading: a place of the bag"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'Bag.CanHold(place) && '
+new = ''
+
+[[break]]
+name = "upgrading: something is there"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ' && !bag[place].IsNothing'
+new = ''
+
+[[break]]
+name = "upgrading: what was seen"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ' && bag[place].Thing == seen'
+new = ''
+
+[[break]]
+name = "only a weapon is upgraded"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'Item.Of(seen.Kind).Group == ItemGroup.Weapon && '
+new = ''
+
+[[break]]
+name = "not one that is that strong already"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ' && seen.Stage < recipe.UpgradesTo'
+new = ''
+
+[[break]]
+name = "it keeps its Tuning"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'weapon.Tuning, '
+new = 'Tuning.None, '
+
+[[break]]
+name = "it keeps its colour"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'weapon.Colour, weapon.Parts'
+new = '0, weapon.Parts'
+
+[[break]]
+name = "it keeps its parts"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ', weapon.Parts.ToArray()'
+new = ''
+
+[[break]]
+name = "a single one keeps its mark"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'bag.Put(place, new Stack(stronger, 1), favourite);'
+new = 'bag.Put(place, new Stack(stronger, 1));'
+
+[[break]]
+name = "the rest of a stack keeps its mark"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'bag.Put(place, stack.With(stack.Count - 1), favourite);'
+new = 'bag.Put(place, stack.With(stack.Count - 1));'
+
+[[break]]
+name = "one is taken out of a stack"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'stack.With(stack.Count - 1)'
+new = 'stack'
+
+[[break]]
+name = "it joins others like it"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'for (int free = 0; free <= 1; free++)'
+new = 'for (int free = 1; free <= 1; free++)'
+
+[[break]]
+name = "but not a full stack"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ' && bag[to].Count < largest'
+new = ''
+
+[[break]]
+name = "it takes its mark along"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'favourite || bag.IsFavourite(to)'
+new = 'bag.IsFavourite(to)'
+
+[[break]]
+name = "what it joins stays a favourite"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'favourite || bag.IsFavourite(to)'
+new = 'favourite'
+
+[[break]]
+name = "with no place for it, no"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '''return false;
+        }
+
+        private static Bag Copy'''
+new = '''return true;
+        }
+
+        private static Bag Copy'''
+
+[[break]]
+name = "missing is never null"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'missing ?? nothing'
+new = 'missing'
+
+[[break]]
+name = "without the station it is a no"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'Yes = station == ItemKind.None && '
+new = 'Yes = '
+
+[[break]]
+name = "with something missing it is a no"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '&& missing.Count == 0 '
+new = ''
+
+[[break]]
+name = "without room it is a no"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = ' && !noRoom'
+new = ''
+
+[[break]]
+name = "there must be bytes"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'if (packed == null)'
+new = 'if (false)'
+
+[[break]]
+name = "damage is found"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'BitConverter.ToUInt32(packed, length) != PackedBag.CheckNumber(packed, length)'
+new = 'false'
+
+[[break]]
+name = "it is a chest"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'if (reader.ReadByte() != Mark)'
+new = 'if (reader.ReadByte() == 0)'
+
+[[break]]
+name = "it is version 1"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'if (version != Version)'
+new = 'if (false)'
+
+[[break]]
+name = "an unknown mark is refused"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'if (notForCrafting > 1)'
+new = 'if (false)'
+
+[[break]]
+name = "the mark is written"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'chest.NotForCrafting ? 1 : 0'
+new = '0'
+
+[[break]]
+name = "the mark is read"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'chest.SetNotForCrafting(notForCrafting == 1);'
+new = ''
+
+[[break]]
+name = "places come in order"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'if (place <= last)'
+new = 'if (place == last)'
+
+[[break]]
+name = "no place twice"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'if (place <= last)'
+new = 'if (place < last)'
+
+[[break]]
+name = "nothing is left over"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'if (reader.BaseStream.Position != length)'
+new = 'if (false)'
+
+[[break]]
+name = "what cannot be is refused as not a chest"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'wrong is ArgumentException or EndOfStreamException'
+new = 'wrong is EndOfStreamException'
+
+[[break]]
+name = "and so is a chest that ends too soon"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'wrong is ArgumentException or EndOfStreamException'
+new = 'wrong is ArgumentException'
+
+[[break]]
+name = "parts are counted before memory is taken"
+file = "game/Assets/Lantern/Rules/PackedChest.cs"
+old = 'int partsLeft = Thing.MostPartsInAll;'
+new = 'int partsLeft = int.MaxValue;'

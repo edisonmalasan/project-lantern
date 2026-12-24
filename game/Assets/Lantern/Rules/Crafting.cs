@@ -75,8 +75,6 @@ namespace Lantern.Rules
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
-            if (chests == null)
-                throw new ArgumentNullException(nameof(chests));
             if (stations == null)
                 throw new ArgumentNullException(nameof(stations));
             if (number < 0 || number >= Recipe.All.Count)

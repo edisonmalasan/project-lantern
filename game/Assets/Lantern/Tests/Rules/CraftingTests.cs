@@ -132,12 +132,12 @@ namespace Lantern.Tests.Rules
         [Test]
         public void WhatOneChestLacksTheNextOneGivesAndEveryNeedCounts()
         {
-            Chest near = ChestWith((0, Scrap, 1), (1, Oil, 5)), far = ChestWith((0, Scrap, 9));
+            Chest near = ChestWith((0, Scrap, 1), (1, Oil, 6)), far = ChestWith((0, Scrap, 9));
 
-            Assert.AreEqual(5, Crafting.Check(Number(Lamp), new Bag(), new[] { near, far }, Nothing).Times, "The oil is enough five times.");
+            Assert.AreEqual(5, Crafting.Check(Number(Lamp), new Bag(), new[] { near, far }, Nothing).Times, "The scrap is enough five times, the oil six.");
             Assert.IsTrue(Crafting.Make(Number(Lamp), new Bag(), new[] { near, far }, Nothing).Yes);
 
-            Assert.AreEqual(("1=4 LampOil", "0=8 Scrap"), (Holds(near), Holds(far)));
+            Assert.AreEqual(("1=5 LampOil", "0=8 Scrap"), (Holds(near), Holds(far)));
         }
 
         [Test]

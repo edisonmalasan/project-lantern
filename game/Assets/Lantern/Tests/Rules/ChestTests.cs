@@ -128,6 +128,7 @@ namespace Lantern.Tests.Rules
                 (InChest(int.MinValue), Stone, InBag(20), null, "no such place"),
                 (InBag(int.MaxValue), Stone, InChest(2), null, "no such place"),
                 (default, Stone, InChest(2), null, "a request with nothing in it"),
+                (InChest(0), Timber, default, null, "onto a place nobody filled in"),
             };
             foreach ((Place from, Thing seen, Place to, Thing there, string why) in requests)
             {
@@ -178,9 +179,9 @@ namespace Lantern.Tests.Rules
                 full.Put(place, Of(Stone, place == 7 ? 990 : 999));
             Assert.IsTrue(full.Send(bag, InBag(1), Stone));
             Assert.AreEqual(392, bag.CountOf(Stone));
-            int version = bag.Version;
+            var before = (bag.Version, full.Version);
             Assert.IsFalse(full.Send(bag, InBag(1), Stone), "There is no room at all.");
-            Assert.AreEqual(version, bag.Version);
+            Assert.AreEqual(before, (bag.Version, full.Version));
         }
 
         [Test]
@@ -275,8 +276,10 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(chest.TakeAway());
             Assert.IsFalse(chest.IsGone);
             chest.Move(bag, InChest(7), Stone, InBag(9), null);
+            int before = chest.Version;
 
             Assert.IsTrue(chest.TakeAway());
+            Assert.AreNotEqual(before, chest.Version, "Or the friends would not hear of it.");
             Assert.IsTrue(chest.IsGone);
             Assert.IsFalse(chest.TakeAway(), "Or it would be given back twice.");
         }
