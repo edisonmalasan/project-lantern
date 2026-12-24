@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -44,6 +45,9 @@ namespace Lantern.Rules
                 return true;
             return draw(100 * b) < (long)a * (100 + Luck(luck));
         }
+
+        /// <summary>Which of these, each as often as its weight says. Luck does not choose.</summary>
+        public int OneOf(IReadOnlyList<int> weights) => throw new NotImplementedException();
 
         /// <summary>
         /// How many, from least to most. Good Luck sometimes draws again and keeps the higher, bad Luck the lower.
