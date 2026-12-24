@@ -1,6 +1,6 @@
 # How the first five lands look
 
-By the Art Director, 2026-12-24, for [the order of variety](variety.md) (decision 68, [#64](https://github.com/edisonmalasan/project-lantern/issues/64)) and [the table of lands](lands.md), which the user has not answered yet. **Nothing of it is built.** Four of the five are in [one picture](look/lands/four-lands.png), made to judge the direction: by day only, and its creatures and plants are sketches, not parts for the game. The Caverns and every night are still only words, and their colours only calculated. The rules for all lands are in [the design system](../design-system/README.md).
+By the Art Director, 2026-12-24, for [the order of variety](variety.md) (decision 68, [#64](https://github.com/edisonmalasan/project-lantern/issues/64)) and [the table of lands](lands.md), approved by the user on 2026-12-25 with [the picture of four lands](look/lands/four-lands.png). **Its creatures were not: too plain** ([the order](creatures.md), decision 69). **Nothing of it is built.** The picture shows four of the five, by day only, and its plants are sketches, not parts for the game. The Caverns and every night are still only words, and their colours only calculated. The rules for all lands are in [the design system](../design-system/README.md).
 
 **In short**
 
@@ -61,7 +61,7 @@ Told apart three times over: by the outline of the far view, by the edge you wal
 - **Rain:** thin slanting lines, pale, at most a third as strong as the thread; the green gets deeper, not greyer.
 - **Night:** fireflies are small, pale green-yellow and blink. They are the only thing here that shines and is neither a player nor a lamp; they stay behind the play.
 
-**Its creatures** are round, well fed, of wool, straw and feathers. No thorns, no teeth to be seen.
+**Its creatures** are half countryside and half somebody's belongings: turf, roots, garden gates, old coats ([their sheet](creatures-meadow.md)). No teeth to be seen.
 
 ## 2. The Whitewood
 
@@ -82,7 +82,7 @@ Told apart three times over: by the outline of the far view, by the edge you wal
 - **Snowfall:** round flakes, slow and in front of everything but players, Mobs and warnings; at most 60 in view. No white-out: a storm takes away the far view, never the edge you stand on.
 - **Icicles that fall** are a danger only if a Mob or a trap drops them, and then they get a warning like every other.
 
-**Its creatures** are of fur and ice: a thick, soft outline above, thin quick legs below. White ones need a blue shadow side at least 15 darker than the snow (lightness x 100), or they vanish without meaning to.
+**Its creatures** are built of snow, ice, firs and what the cold has kept. Their own sheet is still to come. White ones need a blue shadow side at least 15 darker than the snow (lightness x 100), or they vanish without meaning to.
 
 ## 3. The Singing Dunes
 
@@ -105,7 +105,7 @@ Told apart three times over: by the outline of the far view, by the edge you wal
 - **Sandstorm:** the far view fades to `#ecce8c`, and streaks run with the wind. Players, Mobs, warnings and edges stay clear.
 - **Below:** burrows with round walls, old tombs with straight ones. Light falls through cracks in thin beams.
 
-**Its creatures** are lean, long-legged and long-necked, or flat and armoured. Many wear something: a cloth, a jar, a bandage.
+**Its creatures** are built of what was buried and dug up again: ruins, cloth, bone, glass, sand. Their own sheet is still to come.
 
 ## 4. The Caverns
 
@@ -126,7 +126,7 @@ Told apart three times over: by the outline of the far view, by the edge you wal
 - **Light:** a player's own, lamps, gems and glowing moss in small spots. The glow of a find is still; what a warning does, it never does: grow, blink or point.
 - **Seen through a hole:** a far lake with a beam of daylight, instead of the city's arches.
 
-**Its creatures** are pale, smooth or of stone: large ears, small eyes or none, long feelers. The Old Miner is the one who carries a light, and that is how you see him first.
+**Its creatures** are of stone that has had time: dripstone, ore, gems, old mine props. Their own sheet is still to come. The Old Miner is the one who carries a light, and that is how you see him first.
 
 ## 5. The Sunk City
 
@@ -136,54 +136,34 @@ Told apart three times over: by the outline of the far view, by the edge you wal
 - Its haze is now what tells it apart: no other land has teal air. The new drawings of the others keep away from it.
 - **Its creatures** are things that got up and walk: brass, iron, wood, one yellow round eye with a slit. **This eye belongs to the city alone.**
 
-## The creatures: families that share a body
+## The creatures: they may share how they move, never how they look
 
-About 170 Mobs can only be drawn if they share. **A family shares three things: the body's parts, how they are joined, and most of its movements.** What makes it belong to its land is drawn new each time.
+**Changed on 2026-12-25 by decision 69.** What a creature is and looks like is now in a sheet for each land, first [the Meadow](creatures-meadow.md), and every one has to pass [the seven questions](creatures.md). My older table of families, with one body dressed differently in each land, is gone: it made them plain.
 
-**The test for every member of a family:** put it beside its relatives as black shapes. At least a third of its outline must be different, and nobody may have to look at the colour. A body with another colour is not a new Mob.
-
-| Three things change | For example |
-|---|---|
-| **What it is made of** | jelly, ice, sand, stone; wool, fur, straw, bandage |
-| **What it wears or carries on top** | a tuft, a heap of snow, a jar, antlers, a helmet |
-| **One move of its own** | slides on, falls apart, drops from the ceiling |
+- **Shared:** the way of moving (hop, walk, rush, fly, dig) and its rules in code, and its timing where it fits.
+- **Not shared:** outline, body, face, material, what it carries, and how it changes when hurt. Each creature has its own parts, drawn for it.
+- **The test:** as black shapes side by side, no two may be taken for relatives of one body. Another colour, another hat or another material on the same shape is not a new creature.
+- **The exception is a family that is meant to be seen as one,** the Gulps. All are drops of jelly, and what they have swallowed gives each its outline.
+- **What it costs:** I had hoped that a second member of a family would take a third to a half of the first one's work. That saving is gone, except for the code of its movement.
 
 ### Eyes: who is dangerous
 
-- **Mobs that attack** have eyes that catch the light and are seen in the dark, in pale yellow or white. How many and what shape belongs to the family. **Small harmless animals** have plain dark eyes and never shine. So in the dark you know what looks at you.
+- **Mobs that attack** have eyes that catch the light and are seen in the dark, in pale yellow or white. How many and what shape is each creature's own. **Small harmless animals** have plain dark eyes and never shine. So in the dark you know what looks at you.
 - The table of lands has two exceptions, and they are the point of those Mobs: the Snow Owl, seen by its shadow, and the Dripstone.
 - **No Mob has white oval eyes in a dark mask.** That is the players' face. No evil brows, no grins, no lolling tongues.
 
-### The families
+### What holds for all of them
 
-The bodies are those of [the table of lands, section 6](lands.md#6-what-is-new-work), with two changes, because one set of parts cannot make both:
-
-- **"Four legs, large" becomes two.** Heavy: Butting Ram, Golden Camel, Mould Hog, Bull Demon. Quick: Dune Jackal, Moon Wolf, Glass Colt, the rider's hare.
-- **"Climber" becomes two.** Six legs: Glass Beetle, Honey Ant, and the Funnel Digger, which is an insect and no mole. Four legs and a tail: Tomb Lizard, Spitting Newt. The Curtain Spider with eight legs shares only the movement of the first.
-
-| Family | The shared body | Meadow | Whitewood | Dunes | Caverns |
-|---|---|---|---|---|---|
-| **Slimes** (Gulps) | A soft heap with a flat foot; hops by squashing | **Gulp:** clear green, round. What it ate lies inside and can be seen | **Frost Gulp:** low and wide, with flat cut sides like a melting ice cube, snow on top; slides | **Sand Gulp:** a small pointed heap that trickles all the time; falls apart and heaps up again | **Cave Gulp:** hangs as a long drop, with lumps of ore in it |
-| **Birds** | A body like a pear, two-part wings, neck and head set on | **Lantern Owlet:** almost all head, two great round eyes, tiny feet. **Pocket Magpie:** long tail, a bag | **Snow Owl:** broad, flat, silent wings | **Hungry Vulture:** bare bent neck, collar of feathers, trouser legs | none |
-| **Bats** | Two large wings, a body like a nut | none | **Icicle Bat:** folded up it is an icicle, long and pointed | none | **Pebble Bat:** round as a pebble, large ears, comes in flocks. **Crowned Bat:** twice as large, with a bell |
-| **Walking undead,** and the Snow Guard | A slim walking figure, about 1.6 Blocks high; loose joints, slow start | **Scarecrow:** arms straight out, straw at every end. **Old Soldier:** grass on the shoulders, bows first | **Snow Guard:** a snowman in a thick coat of clear ice. Two snowballs sit on the family's legs, its arms are bare twigs; when the coat breaks it jumps out, slimmer and quick. Never a person in the ice | **Unwrapped One:** all bandage, one long loose end behind it | **Old Miner:** bent, broad helmet with a lamp, pick |
-| **Four legs, heavy** | Strong legs, high shoulders, head low | **Butting Ram:** a ball of wool on short legs, coiled horns that lie flat at the side | *later:* Thaw Mammoth | **Golden Camel:** the same trunk on long legs, chest between two humps | none |
-| **Four legs, quick** | Long body, thin legs, deep chest | *later:* **Moon Wolf** | the **hare** of the Snow Hare Rider: long ears, long hind legs | **Dune Jackal:** huge ears, thin as a line | none |
-| **Giants** | Shoulders above all, small head, walks on its fists | none | **Drift Ape:** a hill of fur with a dark face, snow on the back | none | *later:* **Boulder Giant** |
-| **Rollers** | Walks slowly, shuts to a ball | none | **Rolling Marmot:** fat, with a flat tail | none | **Shell Roller:** a snail |
-| **Diggers** | A rounded wedge with broad front paws | **Tunnel Mole:** velvet, pale pink nose | none | none | none |
-| **Six legs** | Three parts, thin bent legs, feelers | none | **Glass Beetle:** clear wing covers, a gem on its back | **Funnel Digger:** flat, two long pincers | none |
-| **Small people** | A short figure, large hood or hat, face in shadow, hands to be seen | none | the **Rider:** furs, a round hood | **Bandit:** a wide cloth, a rope | *later:* **Hermit Wizard** |
-
-- **Slimes are not drops with a face.** No pointed top, no mouth, no smile: others have made that one famous. Ours is a heap whose two dark eyes swim about inside it, never quite level, and look at what they want to eat.
+- **Gulps are not drops with a face.** No pointed top, no mouth, no smile: others have made that one famous. Two dark eyes swim about inside, never quite level, and what it swallowed sticks out at the top.
+- **No angry brows.** They give every creature the same face. How it stands says that it is cross.
 - **Nobody here has drowned, frozen or burned.** The dead are old and busy; no drawing shows how they died.
 - **Undead here are polite, tired or busy,** not cruel: no blood, no grinning skulls. If a skull is seen, it is small and has a hat.
 - **How large it may be drawn:** no more than 0.2 of a Block over its body on each side ([numbers of the Mobs](mob-numbers.md)). Horns, ears, tails and wings do not count, as arms and legs do not.
-- **New bodies that no family gives** and that must be drawn from nothing: Stone Worm, Snapping Crayfish, Glass Jelly, Dripstone, and **The Lodger**, a chest on many small legs with somebody shy inside. Its chest is teal like every chest, because it is a real one. No teeth, no tongue: a chest that bites belongs to other games.
+- **The Lodger,** a chest on many small legs with somebody shy inside, is teal like every chest, because it is a real one. No teeth, no tongue: a chest that bites belongs to other games.
 
-### What to draw first for the first World
+### What to draw first
 
-Four slimes, two birds, three undead, then the heavy animals: **each family's first member is drawn and moved to the end before the second is begun.** Only then do we know what sharing really saves. My guess, not measured: a second member costs a third to a half of the first.
+One creature to the end, before a second is begun: [the Hill Ram, as a test of painted creatures](../design-system/test-hill-ram.md). How they are made is decided after it ([painted or drawn](../design-system/painted.md)).
 
 ## Before a land gets its PASS
 
