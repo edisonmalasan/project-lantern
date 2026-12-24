@@ -105,9 +105,11 @@ namespace Lantern.Tests.Rules
             string second = row[3].StartsWith("Water shot:") ? Found(row[3], "Until then a second (.+)$") : row[3].Split(':')[0];
             Assert.AreEqual(second.ToLowerInvariant(), Item.Of(mob.Second).Name.ToLowerInvariant());
             string[] special = row[4].Split(new[] { ", " }, StringSplitOptions.None);
-            Assert.AreEqual(special[0], mob.Special);
+            Assert.AreEqual(special[0], Item.Of(mob.Special).Name);
+            Assert.AreEqual(special[1], Item.Of(mob.Special).Rarity.ToString());
+            Assert.AreEqual(mob.Stage, Item.Of(mob.Special).Stage);
             string[] odds = Row("sandbox/weapons-and-rarity.md", "## 6. ", $@"^\| {special[1]} \|");
-            Assert.AreEqual(Number(Found(odds[1], @"^1 in (\d+)$")), mob.SpecialOneIn);
+            Assert.AreEqual(Number(Found(odds[1], @"^1 in (\d+)$")), Odds.OfSpecial(Item.Of(mob.Special).Rarity).B);
         }
 
         [Test]
@@ -116,7 +118,7 @@ namespace Lantern.Tests.Rules
             StringAssert.Contains("Always: coins and 1 to 3 of the material. Often: 1 in 3 of the second thing.", Text("sandbox/mobs.md"));
             Assert.AreEqual(1, Mob.LeastMaterial);
             Assert.AreEqual(3, Mob.MostMaterial);
-            Assert.AreEqual(3, Mob.SecondOneIn);
+            Assert.AreEqual((1, 3), (Odds.SecondThing.A, Odds.SecondThing.B));
         }
 
         [Test]

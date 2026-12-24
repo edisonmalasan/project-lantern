@@ -20,8 +20,8 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class Mob
     {
-        /// <summary>Every usual Mob drops 1 to 3 of its material, and its second thing 1 time in 3.</summary>
-        public const int LeastMaterial = 1, MostMaterial = 3, SecondOneIn = 3;
+        /// <summary>Every usual Mob drops 1 to 3 of its material.</summary>
+        public const int LeastMaterial = 1, MostMaterial = 3;
 
         /// <summary>In the dark it sees a player's Light from this many times as far.</summary>
         public const float DarkSight = 1.5f;
@@ -51,15 +51,13 @@ namespace Lantern.Rules
         /// <summary>How far it sees a player, and how far a taut thread; 0 if it does not care.</summary>
         public readonly float Sight, ThreadSight;
         public readonly int Coins;
-        public readonly ItemKind Material, Second;
-        /// <summary>Its special thing and the chance of it, 1 in this. There is no such item yet.</summary>
-        public readonly string Special;
-        public readonly int SpecialOneIn;
+        /// <summary>What it drops: always its material, sometimes its second thing, and rarely its special thing.</summary>
+        public readonly ItemKind Material, Second, Special;
 
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
             float speed, float warning, float rest, float restAfterWall, float attackFar, float attackSpeed,
             float shotWidth, float sight, float threadSight, int coins, ItemKind material, ItemKind second,
-            string special, int specialOneIn, bool walks = true)
+            ItemKind special, bool walks = true)
         {
             Walks = walks;
             Kind = kind;
@@ -83,7 +81,6 @@ namespace Lantern.Rules
             Material = material;
             Second = second;
             Special = special;
-            SpecialOneIn = specialOneIn;
         }
 
         // In the order of their numbers.
@@ -92,15 +89,15 @@ namespace Lantern.Rules
             new Mob(MobKind.Trundler, "Trundler", stage: 1, health: 30, hits: 3, hit: 20, width: 1.6f, height: 1.2f,
                 speed: 2, warning: 0.6f, rest: 1.2f, restAfterWall: 2.4f, attackFar: 8, attackSpeed: 12, shotWidth: 0,
                 sight: 10, threadSight: 0, coins: 4, material: ItemKind.Scrap, second: ItemKind.Felt,
-                special: "Felt Soles", specialOneIn: 10),
+                special: ItemKind.FeltSoles),
             new Mob(MobKind.WickSnipper, "Wick Snipper", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1.6f,
                 speed: 4, warning: 0.5f, rest: 1, restAfterWall: 1, attackFar: 3, attackSpeed: 14, shotWidth: 0,
                 sight: 9, threadSight: 14, coins: 6, material: ItemKind.SnipperIron, second: ItemKind.ThreadWax,
-                special: "Second Knot", specialOneIn: 10),
+                special: ItemKind.SecondKnot),
             new Mob(MobKind.Downpipe, "Downpipe", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1,
                 speed: 5, warning: 0.7f, rest: 1.8f, restAfterWall: 1.8f, attackFar: 12, attackSpeed: 6, shotWidth: 1,
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.LeadPipe, second: ItemKind.LeadPipe,
-                special: "Spare Fuse", specialOneIn: 10, walks: false)
+                special: ItemKind.SpareFuse, walks: false)
         };
 
         public static Mob Of(MobKind kind) => kind > MobKind.None && (int)kind <= All.Length

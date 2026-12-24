@@ -48,10 +48,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AWeaponHasTheRarityOfItsSheetAndEverythingElseIsQuiet()
+        public void AWeaponOrAMobsSpecialThingHasTheRarityOfItsSheetAndEverythingElseIsQuiet()
         {
             var weapons = Regex.Matches(Weapons, @"^\*\*\d+\. (.+?)\*\* · (.+?) · stage", RegexOptions.Multiline)
                 .Cast<Match>().ToDictionary(match => match.Groups[1].Value, match => Named(match.Groups[2].Value));
+            // And the last column of the Mobs' drops: "Felt Soles, Ticking".
+            foreach (string[] row in Sheets.Table(Sheets.Read("docs/sandbox/mobs.md"), "## 5. Drops"))
+            {
+                Match special = Regex.Match(row[4], @"^([^,(]+), (Ticking|Chiming|Striking|Midnight)");
+                if (special.Success && !weapons.ContainsKey(special.Groups[1].Value))
+                    weapons.Add(special.Groups[1].Value, Named(special.Groups[2].Value));
+            }
             Item[] items = Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Select(Item.Of).ToArray();
 
             foreach (Item item in items)
