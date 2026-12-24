@@ -1,0 +1,130 @@
+using System;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// Everything that stands in a World and is no Block. The numbers are in saved Worlds: never change one, and never
+    /// use one again for another kind. Add new kinds at the end, here and in the table in ObjectType.
+    /// </summary>
+    public enum ObjectKind : byte
+    {
+        None = 0,
+        /// <summary>Where players appear. Nobody sees it, and nothing can be built there.</summary>
+        Start = 1,
+        Tree = 2,
+        ScrapHeap = 3,
+        Glowbud = 4,
+        /// <summary>From an empty house, for its springs. Nobody sleeps in it.</summary>
+        OldBed = 5,
+        Lampcap = 6,
+        FlatStone = 7,
+        Pot = 8,
+        SpareFlame = 9,
+        /// <summary>Lies inside a Block until somebody digs it out.</summary>
+        StreetLamp = 10,
+        PipeMouth = 11,
+        Chest = 12,
+        Lamp = 13,
+        Hook = 14,
+        Workbench = 15,
+        Forge2 = 16,
+        Door = 17,
+        Table = 18,
+        Chair = 19,
+        Bed = 20,
+        PracticeDummy = 21,
+        LampPost = 22,
+        PaperLantern = 23,
+        PearlLamp = 24,
+        DinnerBell = 25
+    }
+
+    /// <summary>What an object holds on to. Without it a player's object falls.</summary>
+    public enum Hold
+    {
+        /// <summary>Blocks or platforms under its whole width.</summary>
+        Ground,
+        /// <summary>Hangs from a Block above.</summary>
+        Above,
+        /// <summary>Ground, and a Block above.</summary>
+        GroundAndAbove,
+        /// <summary>One Block beside, below or above, or the back wall.</summary>
+        Anything,
+        /// <summary>One Block at its left or right.</summary>
+        Beside
+    }
+
+    /// <summary>What is true for every object of one kind.</summary>
+    public sealed class ObjectType
+    {
+        // In the order of the numbers in ObjectKind.
+        private static readonly ObjectType[] all =
+        {
+            null,
+            new ObjectType(ObjectKind.Start, 1, 2, Hold.Ground),
+            // As high as the World maker made it.
+            new ObjectType(ObjectKind.Tree, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.ScrapHeap, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.Glowbud, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.OldBed, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.Lampcap, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.FlatStone, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.Pot, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground),
+            new ObjectType(ObjectKind.PipeMouth, 1, 1, Hold.Beside),
+            new ObjectType(ObjectKind.Chest, 1, 1, Hold.Ground, ItemKind.Chest),
+            new ObjectType(ObjectKind.Lamp, 1, 1, Hold.Ground, ItemKind.Lamp),
+            new ObjectType(ObjectKind.Hook, 1, 1, Hold.Anything, ItemKind.Hook),
+            new ObjectType(ObjectKind.Workbench, 2, 1, Hold.Ground, ItemKind.Workbench, isStation: true),
+            new ObjectType(ObjectKind.Forge2, 2, 2, Hold.Ground, ItemKind.Forge2, isStation: true),
+            new ObjectType(ObjectKind.Door, 1, 2, Hold.GroundAndAbove, ItemKind.Door),
+            new ObjectType(ObjectKind.Table, 2, 1, Hold.Ground, ItemKind.Table),
+            new ObjectType(ObjectKind.Chair, 1, 1, Hold.Ground, ItemKind.Chair),
+            new ObjectType(ObjectKind.Bed, 2, 1, Hold.Ground, ItemKind.Bed),
+            new ObjectType(ObjectKind.PracticeDummy, 1, 1, Hold.Ground, ItemKind.PracticeDummy),
+            new ObjectType(ObjectKind.LampPost, 1, 3, Hold.Ground, ItemKind.LampPost),
+            new ObjectType(ObjectKind.PaperLantern, 1, 1, Hold.Above, ItemKind.PaperLantern),
+            new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp),
+            new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell)
+        };
+
+        public readonly ObjectKind Kind;
+
+        /// <summary>In Blocks. A tree has a height of its own.</summary>
+        public readonly int Width, Height;
+        public readonly Hold Hold;
+
+        /// <summary>The Item a player places it from and gets back. None if only the World maker sets it.</summary>
+        public readonly ItemKind Item;
+
+        /// <summary>Recipes ask for it, by its Item.</summary>
+        public readonly bool IsStation;
+
+        /// <summary>The World maker sets it for players to take or break, once.</summary>
+        public readonly bool IsUsedUp;
+
+        private ObjectType(ObjectKind kind, int width, int height, Hold hold, ItemKind item = ItemKind.None,
+            bool isStation = false, bool isUsedUp = false)
+        {
+            Kind = kind;
+            Width = width;
+            Height = height;
+            Hold = hold;
+            Item = item;
+            IsStation = isStation;
+            IsUsedUp = isUsedUp;
+        }
+
+        internal static bool IsKnown(ObjectKind kind) => kind != ObjectKind.None && (int)kind < all.Length;
+
+        /// <summary>Throws for None and for a kind this game does not know.</summary>
+        public static ObjectType Of(ObjectKind kind) => IsKnown(kind)
+            ? all[(int)kind]
+            : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such object.");
+
+        /// <summary>What a player puts down with this Item in the hand, or null.</summary>
+        public static ObjectType Of(ItemKind item) =>
+            item == ItemKind.None ? null : Array.Find(all, type => type != null && type.Item == item);
+    }
+}
