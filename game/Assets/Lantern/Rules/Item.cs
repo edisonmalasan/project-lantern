@@ -61,7 +61,10 @@ namespace Lantern.Rules
         // 50 and 51 are the worn tools (#59).
         StreetLamp = 52,
         LowNote = 53,
-        GrumpyBox = 54
+        GrumpyBox = 54,
+        FeltSoles = 55,
+        SecondKnot = 56,
+        SpareFuse = 57
     }
 
     /// <summary>The pages of the bag, in the order in which sorting puts them.</summary>
@@ -140,7 +143,11 @@ namespace Lantern.Rules
             null,
             new Item(ItemKind.StreetLamp, "Street Lamp", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.LowNote, "Low Note", ItemGroup.Weapon, 2, Some),
-            new Item(ItemKind.GrumpyBox, "Grumpy Box", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.GrumpyBox, "Grumpy Box", ItemGroup.Weapon, 2, Some),
+            // The Mobs' special things, all worn.
+            new Item(ItemKind.FeltSoles, "Felt Soles", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.SecondKnot, "Second Knot", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
@@ -151,7 +158,8 @@ namespace Lantern.Rules
         /// <summary>Quiet, unless a sheet gives it another.</summary>
         public Rarity Rarity => Kind switch
         {
-            ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox => Rarity.Ticking,
+            ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
+                or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse => Rarity.Ticking,
             _ => Rarity.Quiet
         };
 
