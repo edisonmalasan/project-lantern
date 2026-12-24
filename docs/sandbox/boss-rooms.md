@@ -89,7 +89,9 @@ Stage 1, before the Reel. **Fits, with two hooks on the beam** (the beam had no 
 .........cc......cc.........
 ```
 
-### The Big Drip
+### Great-Uncle Gulp
+
+**His first place is the village green now** ([his fight](boss-fights.md#1-his-place)). This hall is only for a Candle Works, should one come.
 
 **Inside:** 40 × 16 · **Hang:** yes, in 1.0 s
 
@@ -894,7 +896,7 @@ The same Great Clock, in its seed. **Fits:** Old Hush falls 6 wide, Neverback ru
 | Stop Press | The pair needs a pillar on the high side, and only players build pillars | The pair comes only when one stands there |
 | Wrong Number | "Two have no cord, never side by side" does not keep one within 18 | One without a cord in each half of the row |
 | Late Bloomer | After 1 s the new wood is 6 long: players further from the bud cannot get under it in time | The pair's answer is "under the new wood or a roof" |
-| The Big Drip | On Drip Night's open ground there is no hook for "hang, between two wicks" | There, the pair's answer is a jump, or it does not come |
+| Great-Uncle Gulp | On Drip Night's open ground there is no hook for "hang, between two wicks" | There, the pair's answer is a jump, or it does not come |
 | Brass Contrary | Behind the first post there is no shelter from one side | The side walls shelter like posts |
 | Neverback | A lap is now about 82 Blocks | Nothing, or set the number to 82 |
 

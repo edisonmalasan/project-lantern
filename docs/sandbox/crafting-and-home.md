@@ -846,7 +846,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Spark quarter | 8 | The Quarters, Third tower; step 8 | The Quarters cage, Spark, The Quarters coat, The Quarters boots and 3 more |
 | Flock quarter | 8 | The Quarters, Hour tower; step 8 | The Quarters cage, Flock, The Quarters coat, The Quarters boots and 4 more |
 | Golden snail | 2 | 1 small animal in 400 is golden; step 5 | Luck potion, large |
-| Great wick | 2 | The Big Drip; step 5 | Shape wick |
+| Great wick | 2 | Great-Uncle Gulp; step 5 | Shape wick |
 
 **What wakes a boss or a World Event** never comes only from finds, ground or that boss itself, so it cannot run out: see [the boss sheet](bosses-and-their-weapons.md#what-wakes-them-and-why-it-never-runs-out).
 

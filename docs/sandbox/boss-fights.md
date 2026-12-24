@@ -1,0 +1,148 @@
+# The boss fights of the first lands
+
+Written 2026-12-25 by the Game Designer (AI), because the user asked for more effort on bosses and mini bosses. Long Meadow, Whitewood, Singing Dunes, Caverns. **First guesses; nothing here is built or played.** How each looks stands in the sheets of the creatures; here is how you fight it. **So far only Great-Uncle Gulp:** he is built first, and the others follow when the Producer has seen him.
+
+**The same for all:** first attack 1.5 s after the boss wakes, 1 s of rest after each, 0.8 s below half health, never the same attack three times in a row. *Open* is how long you can hit it safely afterwards. Health for 1, 2, 3 and 4 players: once, 1⅓, 2 and 2⅔ times.
+
+### Great-Uncle Gulp · stage 2 · optional · 1,050 health
+
+**His body, his entrance and his end: [the creatures of the Meadow](creatures-meadow.md#boss-great-uncle-gulp).** He is the village pond, 14 wide and 9 high, and in him hang a hay cart, a boat, an apple tree, a cottage and a sleeping cow.
+
+**The fight in one sentence:** he is water, so he takes the shape of the hole you dug for him, and while he is stuck in it you pull the village out of him.
+
+**His main idea belongs to him alone:** you choose the shape of your enemy, with a pick.
+
+## 1. His place
+
+**The village green,** 48 wide and 18 high, open sky, in the Long Meadow. Three soft layers: grass, soil 8 deep without a stone, then rock. The World maker sets it with the World.
+
+| Where, columns | What | What for |
+|---|---|---|
+| 0 and 47 | Low garden walls, 2 high | They end the place. He never goes past them |
+| 1 to 14 | **The pond,** 14 wide, 3 deep | He stands up out of it, and leaves it **empty.** That is the first hole, and nobody dug it |
+| 6 and 42 | An old lime tree on each side, a hook at 6 high | Hang here from a wave |
+| 16 to 40 | The green. Nothing on it | **Your digging ground** |
+
+- **You may dig and build here before the fight,** as long as you like. Clever friends come with a plan. In the fight a soft hole takes 2 to 5 s at three strokes a second.
+- **The place teaches:** his first *Pour* always runs back into his own empty bed, and he climbs out flat as a pancake. Now everybody has seen the rule, without one word.
+- **When he wakes again,** and after a lost fight, the ground is whole. What you had placed is back in your bag. The frogs sit on the wall and watch.
+- **If nobody who stands is within 40 for 10 s,** he goes back into his bed, with full health.
+
+## 2. What he does
+
+| Attack | You see before | What happens | The answer |
+|---|---|---|---|
+| **Flop** | He swells; the weathercock on his top turns and points to where | Falls 8 forward. Goes over a wall 3 high | Run under him to the other side, or away |
+| **Pips** | His cheek fills with apple pips and pebbles | Six in a row fall along the green | Stand between two |
+| **Pour** | He sinks and trembles; everything in him slides to one side | Runs along the ground as a wave, down into every hole and tunnel. **After 2 s he climbs out in the shape of the largest hole on his way** | Jump, or hang. Be behind the hole you want him in: he runs towards the nearest of you |
+| **Shape** | See below | One attack for each shape | |
+| **Slurp,** from half health | He opens up, right down to the grass. Hats and leaves fly in | Breathes in for 1.5 s. Whoever is drawn in is **inside him for 3 s** | Run; you are three times as fast. Or let him |
+
+**The shapes.** He keeps one for 20 s, then he *Pours* again.
+
+| The hole | He is | His attack | What is good about it |
+|---|---|---|---|
+| At most 3 wide, at least 5 deep | **A tower** | Leans, and topples | Lies longest. And he is so thin that things stick out of him: pulling takes half the time |
+| At least 7 wide, at most 3 deep | **A pancake** | Rears up at one edge and claps down | Slow. You can stand on his back, and see everything below you like under ice |
+| 4 to 6 wide and as deep | **A ball** | Rolls | Quick and dangerous, but he rolls into the next hole or wall by himself, and then he is dizzy |
+| Three, each at least 2 × 2, within 12 | **Three little uncles** | Small flops, one after the other | Weak ones, but only one of them has the thing you want |
+| Anything else | A hill, as before | Flop | – |
+
+**A Block in the hole is a notch.** The tower breaks at it and lies for 5 s, the ball limps, the pancake has a step.
+
+## 3. The village comes out
+
+At three quarters, half and a quarter of his health a thing bulges out of his side. **Hold the thread on it for 1.5 s and pull, and it is out.** Whoever strikes the bulge while the thread is tight does double. After 8 s he sucks it in again and has 40 health back; then it comes again 10 s later, but gives him nothing more.
+
+| At | Out comes | From then on |
+|---|---|---|
+| 75% | **The hay cart** | A step 2 high on the empty green; you can jump from it over a *Flop* |
+| 50% | **The boat,** it lands upside down | A roof for two against the *Pips* |
+| 25% | **The apple tree** | A hook in the middle, and four apples that heal 10 each |
+| 0 | **The cottage and the cow** | The end |
+
+**With each thing he is smaller and quicker:** 14 × 9, then 12 × 8, 10 × 7, 8 × 6; on his way he hops 2.5, 3, 3.5, 4 a second.
+
+**If you pull nothing out,** he can be beaten too. He stays large and slow, and it takes longer. Nobody is stuck without a thread.
+
+## 4. What changes at half his health
+
+**He stops waiting for your hole. He takes a bite out of the green,** 5 × 5, and his next *Pour* goes there: a ball, on his own terms. So now you dig against him:
+
+- spoil his hole: one Block in it, or two strokes at the edge, and it is another shape;
+- or have a better one ready: a hole of yours that lies nearer on his way wins.
+
+And from now on he *Slurps*.
+
+## 5. The moment everybody will talk about
+
+**"I was inside him, with the cow."**
+
+Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s long. The World outside is green and wobbles, your friends are small and shout without a sound. The cow opens one eye. **From inside every blow counts double.** Then he hiccups and spits you out, 10 high, over the whole green.
+
+- **A friend can pull you out** with the thread before that. Then you both land on your feet, and he is Open for 2 s, coughing.
+- Only one player at a time, at most once in 20 s, never a Ghost, never somebody with less than 27 health. You can move and strike in the bubble, nothing else can hurt you in there. Jump, and you leave at once.
+- It is a danger and an offer. Some will run from it, and some will run in.
+
+## 6. Together, and alone
+
+| Players | |
+|---|---|
+| **Two** | One is the bait: he runs to whoever is nearer. So one stands behind the hole while the other digs. Then one pulls, one strikes the bulge |
+| **Three and four** | One digs the next hole while the last one still holds. *Pips* come in two rows then, towards two of you. Two threads on one thing: 0.8 s instead of 1.5 |
+| **Alone** | You are always the bait, so you always know where he goes. Pulling takes 3 s, because he shakes you, and the double blows are yours for 2 s after it is out. A bulge that you hit five times falls out too. He *Slurps* half as often. *Dig two holes before you wake him, and the fight is yours* |
+
+**What one cannot do:** keep him in one place and dig in another; and hold the thread and strike at the same time.
+
+## 7. His numbers
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| Great-Uncle Gulp | Flop | 0.8 | heavy 52 | Falls 8 forward, 4 high, in 0.4 s | 1.5 |
+| Great-Uncle Gulp | Pips | 0.7 | 26 | Six in a row, 0.15 s apart, each mark 1 wide, 3 Blocks free between two | 0.8 |
+| Great-Uncle Gulp | Pour | 1.0 | 26 | A wave 1 high and 3 long, up to 14 far at 8 a second, and down into every tunnel | 2.0, while he sets |
+| Great-Uncle Gulp | Topples, as a tower | 0.8 | heavy 52 | 10 long, 2 wide, to the side he leans to | 3.0, lying; 5.0 with a notch |
+| Great-Uncle Gulp | Claps down, as a pancake | 1.0 | heavy 52 | 8 wide. Walks 3 a second | 2.0 |
+| Great-Uncle Gulp | Rolls, as a ball | 0.7 | 26 | 5 high, 7 a second, slower than you run. Until he meets a hole or a wall | 2.0, dizzy |
+| Great-Uncle Gulp | Little flop, as three | 0.6 | 26 | Each 3 forward, 2 high. Never two at the same moment | 1.0 |
+| Great-Uncle Gulp | Bite, below half | 0.8 | 26 | Takes 5 × 5 out of the ground in front of him | 1.0 |
+| Great-Uncle Gulp | Slurp, below half | 1.2 | 26 | Draws in from 10 in front at 3 a second, for 1.5 s. Caught within 1.5 of him | 1.0; 2.0 if somebody is pulled out |
+
+- **As three** each has a third of the health that is left, and what they lose he has lost. When 20 s are over, those that are left run together.
+- **A hole counts** if at least two thirds of it are free of Blocks. It need not be neat: what decides is its widest and its deepest place.
+- **The ball rolls over a hole less than 4 wide.** You can sit in one, 2 deep. The next *Pour* finds you there.
+- **Setting takes 2 s,** 3 s if somebody holds a thread on him meanwhile.
+- **Time:** 2.3 minutes alone, 1.5 with friends ([the balance](balance.md)); somebody still learning 3.8.
+
+**Harder modes:** *Hard:* what you have pulled out he swallows again if nobody stands within 4 of it for 20 s. *Very Hard:* *Pour* and *Pips* at once; the place where both miss you is a jump, or a lime tree, between two marks. *Hardest:* he borrows Old Hush's Toll.
+
+## 8. Waking him, and what he gives
+
+- **Wake him:** throw three different things into the pond on one day. He likes to be fed. Again: the same, on another day.
+- **A first win:** *Soft Landing*, an Accessory: once in each fall you land on a cushion of jelly. The boat, the tree and the cottage stay in the World, the cottage with a free room for a Resident.
+- **Always:** 20 jelly for each player. **One of his four weapons to choose.** They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now; the names are for the Writer:
+
+| Was | Class | Now |
+|---|---|---|
+| Soft Hammer | Steel | A lump of pond on a stick. It takes the shape of the last thing it hit, and hits like it |
+| Seal Gun | Shot | Spits jelly. A Mob that touches a wall sticks there |
+| Ten Wicks | Spark | Ten bright drops in one throw, each to its own target |
+| Moulded Friend | Flock | A small uncle. Pour him into a hole, and he climbs out in its shape |
+
+## 9. For the programmers
+
+- **The hole decides, and the Host reads it.** From the Blocks at the moment the wave arrives: widest place, deepest place, free Spots. A pure rule without Unity, and the first to build.
+- **His body** is always a box, or three; the picture may bend, the box does not. The bulge is a Boss Part, 2 × 2, with a thread's target on it.
+- **Inside him** is a state of the player (time, who, which way out), like the Snare, and no other place. The Host decides it; leaving by Jump is decided on the player's own PC.
+- **Digging in a fight** goes through the same requests as always. His *Bite* and the whole ground afterwards are changes by the Host.
+- **Smallest version:** hill, tower and pancake, *Flop, Pour, Pips*, the hay cart and the tree. Then the ball, then *Slurp*, and the three little ones last.
+
+**Tests:** each line of the shapes' table at its edges (3 and 4 wide, 5 and 4 deep); two holes on the way, the larger one wins, and below half the nearer one; a hole with one Block in it; nobody inside when he dies (they stand on the grass); two players drawn in at the same moment, one goes in; a Guest at 150 ms who jumps out as he spits.
+
+## 10. What I doubt
+
+- **Is 20 s for one shape too long, or too short?** The first thing to try, in grey boxes.
+- **Digging under pressure** may be a chore for whoever does it. Then his place gets two half-dug holes from the start.
+- **Below half, "nearer wins"** where above it "larger wins" is one rule too many, perhaps. If players do not get it, nearer wins always.
+- **The three little ones** may be the best shape for everybody and make the others idle. If so, a third of the health each becomes a half.
+- **The skin that bends** is new work in painting and code; the Art Director wants it tried first ([painted creatures](../design-system/painted.md)).

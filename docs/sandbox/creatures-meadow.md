@@ -197,7 +197,7 @@ You have walked past it three times: a thick old hedge across the meadow, 12 lon
 
 *The village pond, which has swallowed the village green.*
 
-The fight is that of [The Big Drip](more-bosses-and-events.md#the-big-drip--stage-2--optional--1050-health--step-5--cost-middle) with its numbers: **he takes the shape of the hole you dug.** What is new is the body, and that the thread pulls out things instead of wicks.
+**His whole fight, with his place and all numbers: [the boss fights of the first lands](boss-fights.md).** He takes the shape of the hole you dug, and the thread pulls out of him what he has eaten.
 
 | | |
 |---|---|

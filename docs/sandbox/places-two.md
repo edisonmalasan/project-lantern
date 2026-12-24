@@ -44,7 +44,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Half tower | Shot | 718 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
 | Third tower | Spark | 1218 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
 | Hour tower | Flock | 1718 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
-| Candle hall | The Big Drip | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
+| Candle hall | Great-Uncle Gulp | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
 | Dark Square | Tall Goodnight | 720 | 330 | 54 | 22 | Under | – | 50×18 | 0 | tunnel |
 | Stitch hall | Follow the Pattern | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
 | Ice hollow | Dab | 1290 | 330 | 10 | 6 | Under | – | 10×6 open | 0 | tunnel from the Sunk Streets; Dab lies in ice in it |
