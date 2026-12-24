@@ -72,6 +72,10 @@ namespace Lantern.Rules
 
         public ObjectType Type => ObjectType.Of(Kind);
 
+        /// <summary>Where a thread is tied to it: the middle of its highest Spot.</summary>
+        public float ThreadX => Spot.X + Type.Width / 2f;
+        public float ThreadY => Spot.Y + Height - 0.5f;
+
         /// <summary>The World maker set it.</summary>
         public bool IsOfTheWorld => Thing == null;
 
