@@ -22,12 +22,13 @@ namespace Lantern.Rules
     /// Version 4 has, in a character, the spare flames and the bad luck, what bosses gave, what is owed and the coins, and
     /// in a World what each character has found and what lies loose.
     /// Version 5 has, in a World, the lamps that each character touched last.
+    /// Version 6 has, in a World, its lowest ground and its fixed places. Older ones are the Sunk City everywhere.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 5;
+        private const byte Version = 6;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         /// <summary>
@@ -142,9 +143,9 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// All of a World but its Blocks, as it is now: the visits, the sky, the objects, the Plan, the finds, what lies loose and the last
-        /// lamps. It must be
-        /// of the same moment as the Blocks, or something could be both on the ground and in a bag.
+        /// All of a World but its Blocks, as it is now: the visits, the sky, the objects, the Plan, the finds, what lies
+        /// loose, the last lamps and the lands. It must be of the same moment as the Blocks, or something could be both on
+        /// the ground and in a bag.
         /// </summary>
         public static byte[] RestOf(SavedWorld world)
         {
@@ -159,6 +160,7 @@ namespace Lantern.Rules
             WritePart(writer, world.Finds.Pack());
             WritePart(writer, world.Loose.Pack());
             WritePart(writer, world.Lamps.Pack());
+            world.World.WriteLands(writer);
             return bytes.ToArray();
         }
 
@@ -279,6 +281,10 @@ namespace Lantern.Rules
                 if (!saved.Lamps.AreIn(world))
                     throw new InvalidDataException("Somebody has touched a lamp outside this World.");
             }
+            if (version >= 6)
+                world.ReadLands(reader);
+            else
+                world.MakeAllSunkCity();
             return saved;
         }
 
