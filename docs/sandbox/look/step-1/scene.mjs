@@ -100,10 +100,10 @@ export class Scene {
       if (body > 0) { const deep = smooth(0.5, this.inside, this.far(p, v)), none = this.shown(p, v, FULL.ground, soft[i] ? NONE.brown : NONE.plain, l); for (let k = 0; k < 3; k++) rgb[i * 3 + k] += mix(paint[i * 3 + k] / body * LIFT * none[k], INK[k], deep) * body; }
     }
   }
-  /** Lays a picture from a sheet down, 0,0 at x, y in Blocks. own: it shines by itself. */
-  piece(sheet, name, x, y, { own = false, much = 1, turn = 0, sx = 1, sy = 1, size = 1, brown = false } = {}) {
+  /** Lays a picture from a sheet down, 0,0 at x, y in Blocks. own: it shines by itself, or somebody holds it. tint: a colour to multiply with. */
+  piece(sheet, name, x, y, { own = false, much = 1, turn = 0, sx = 1, sy = 1, size = 1, brown = false, tint } = {}) {
     const s = pieceSheet(sheet), part = s.parts[name]; if (!part) throw new Error('No picture ' + sheet + '/' + name); const l = [0, 0, 0], none = brown ? NONE.brown : NONE.plain;
-    place(s.picture, part, { x, y, turn, sx, sy, scale: size / s.per }, (i, c, a) => { if (!own) { this.shown((i % this.wide + 0.5) / B, (Math.floor(i / this.wide) + 0.5) / B, FULL.thing, none, l); c = c.map((v, k) => Math.min(1, v * l[k])); } this.put(i, c, a * much); }, this.paper);
+    place(s.picture, part, { x, y, turn, sx, sy, scale: size / s.per }, (i, c, a) => { if (!own) { this.shown((i % this.wide + 0.5) / B, (Math.floor(i / this.wide) + 0.5) / B, FULL.thing, none, l); c = c.map((v, k) => Math.min(1, v * l[k])); } if (tint) c = c.map((v, k) => v * tint[k]); this.put(i, c, a * much); }, this.paper);
   }
 }
 /** reach in Blocks: a lamp 12, a Lantern Spirit full of Light 8. */

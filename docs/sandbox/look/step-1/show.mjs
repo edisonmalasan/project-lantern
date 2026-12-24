@@ -6,6 +6,7 @@
 //   node docs/sandbox/look/step-1/show.mjs icons     group (c)
 //   node docs/sandbox/look/step-1/show.mjs mobs-52   the Mobs of #52 in every pose
 //   node docs/sandbox/look/step-1/show.mjs mobs      group (d), in every pose, and how their dangers look to colour-blind eyes
+//   node docs/sandbox/look/step-1/show.mjs hand      group (f), held, in a blow and in use
 //   node docs/sandbox/look/step-1/show.mjs view-day  the view behind the World on one whole screen; view-dim: the same in the Dim; view-clock: high up; view-cave: through a hole
 //   node docs/sandbox/look/step-1/show.mjs again     what was returned and is shown again
 //   node docs/sandbox/look/step-1/show.mjs sight     what must be found quickly, for colour-blind eyes
@@ -44,6 +45,18 @@ const iconOn = (picture, slot) => (part, x, y, size, grey) => { const r = size *
 
 /** Puts a Mob together from its parts. */
 const mobs = () => { const poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')); return (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { turn: p.turn, sx: p.sx, brown: true, own: /lamp|danger|rivet|eye|ball|light/.test(p.name) }); }; };
+
+/** A Lantern Spirit with something in its hand. What is held is shown as its file is, wherever it is: whoever holds it shines on it. */
+const armed = () => {
+  const holds = JSON.parse(readFileSync(join(here, 'holds.json'), 'utf8')), RAD = Math.PI / 180;
+  return (s, who, x, foot, face, item, { act, time = 0.05, frame = '', angle, swing = 0, pose, bare = false } = {}) => {
+    const how = holds[item], held = (hx, hy, turn) => {
+      const a = how.carry === null ? 0 : angle !== undefined ? 90 - angle : act ? turn : 90 - how.carry; if (item !== 'nine-skips-stone') s.piece('hand', item + frame, hx, hy, { own: true, turn: face * a, sx: face }); else s.piece('hand', item + (frame || '-1'), hx + face * 0.06, hy - 0.05, { own: true });
+      if (!bare) for (const [name, u, v, hangs] of how.parts ?? []) s.piece('hand', name + (name.startsWith('candle') ? '-1' : ''), hx + face * (u * Math.cos(a * RAD) - v * Math.sin(a * RAD)), hy + u * Math.sin(a * RAD) + v * Math.cos(a * RAD), { own: true, turn: hangs ? face * swing : 0, sx: face, tint: name.includes('edge') ? light(token[who]) : undefined });
+    };
+    s.soft(x, foot - 0.9, who === 'wick' ? 1.4 : 1, light(token[who]), who === 'wick' ? 0.1 : 0.06); s.figure(who, x, foot, face, act, time, undefined, { held, pose });
+  };
+};
 
 /** A picture of a scene in another size: 80 pixels a Block become 76.8, as on a screen 25 Blocks wide. */
 function whole(s) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = (x + 0.5) * s.wide / W - 0.5, v = (y + 0.5) * s.wide / W - 0.5, x0 = Math.max(0, Math.min(s.wide - 2, Math.floor(u))), y0 = Math.max(0, Math.min(s.high - 2, Math.floor(v))), a = u - x0, b = v - y0; for (let k = 0; k < 3; k++) { const o = (y0 * s.wide + x0) * 3 + k; page[(y * W + x) * 3 + k] = (s.rgb[o] * (1 - a) + s.rgb[o + 3] * a) * (1 - b) + (s.rgb[o + s.wide * 3] * (1 - a) + s.rgb[o + s.wide * 3 + 3] * a) * b; } } }
@@ -168,6 +181,32 @@ const sheets = {
     const [a] = page2[2], [b] = page2[3];
     [['The three attacks, no lamp near', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { for (const [s, x0, wide, to, y0] of [[a, 6.95, 2.1, 0, 65], [a, 17.4, 2.2, 170, 65], [b, 9.4, 3.2, 356, 145]]) for (let y = 0; y < 190; y++) for (let x = 0; x < wide * B && to + x < 636; x++) { const o = ((y + y0) * s.wide + Math.round(x0 * B) + x) * 3, c = [0, 1, 2].map(k => s.rgb[o + k]), v = m ? m.map(q => Math.max(0, q[0] * c[0] + q[1] * c[1] + q[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((884 + y) * W + n * 642 + to + x) * 3 + k] = v[k]; } words.push([n * 642 + 12, 888, name, 13, '#efe8d8']); });
     finish('mobs-52', words);
+  },
+  /** Group (f): carried, in the blow, in use, and with no lamp near. */
+  hand() {
+    const words = [], hold = armed(), mob = mobs(), F = 4, HIGH = 270, map = ['........................', '........................', '........................', '........................', '########################'], scenes = [];
+    const band = (n, bright, paint) => { const s = new Scene(map, { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 1.2)) : [] }), say = (x, t) => words.push([x * B, n * HIGH + 6, t, 13, '#efe8d8']); paint(s, say); for (let y = 0; y < HIGH; y++) for (let x = 0; x < W * 3; x++) page[(n * HIGH + y) * W * 3 + x] = s.rgb[(y + 78) * s.wide * 3 + x]; scenes.push(s); };
+    const flame = (s, who, x, y, k = 1, big = false, turn = 0) => { const n = big ? 'candle-big' : 'candle-flame'; s.piece('hand', `${n}-edge-${k}`, x, y, { own: true, turn, tint: light(token[who]) }); s.piece('hand', `${n}-${k}`, x, y, { own: true, turn }); };
+    band(0, true, (s, say) => [['hand-stray-hand', 'Stray Hand'], ['hand-springbow', 'Springbow'], ['hand-pocket-candle', 'Pocket Candle'], ['hand-street-lamp', 'Street Lamp'], ['nine-skips-stone', 'Nine Skips'], ['hand-low-note', 'Low Note'], ['hand-baton', 'Baton of Flock'], ['hand-doorknocker', 'Doorknocker']].forEach(([item, t], n) => { hold(s, n % 2 ? 'reed' : 'wick', 1.5 + n * 2.95 + (n === 3 ? 0.5 : 0), F, 1, item, { frame: item === 'hand-springbow' ? '-1' : '' }); say(0.9 + n * 2.95, t); }));
+    band(1, true, (s, say) => {
+      hold(s, 'wick', 1.1, F, 1, 'hand-stray-hand', { act: 'attack' }); say(0.3, 'A blow'); s.piece('hand', 'stray-hand-outline', 5.05, F - 0.92, { own: true }); hold(s, 'wick', 4, F, 1, 'hand-stray-hand', { act: 'attack', time: 0.1 }); say(3.4, 'The third');
+      [2, 3, 4].forEach((k, n) => hold(s, n % 2 ? 'wick' : 'reed', 7.6 + n * 1.75, F, 1, 'hand-springbow', { angle: 95, act: 'attack', time: 0.05, frame: '-' + k })); s.piece('hand', 'bolt', 13.1, F - 1.05, { own: true }); s.piece('hand', 'bolt-rope', 13.1, F - 1.6, { own: true, turn: -8 }); say(7, 'Three clicks, a bolt, a rope shot');
+      hold(s, 'reed', 15, F, 1, 'hand-street-lamp', { act: 'attack', swing: 38 }); say(14.4, 'Its lamp swings late'); hold(s, 'wick', 19.3, F, 1, 'hand-low-note', { act: 'attack' }); s.piece('hand', 'low-note-dust-1', 21, F, { brown: true }); s.piece('hand', 'low-note-dust-2', 21.7, F, { brown: true }); s.piece('hand', 'low-note-dust-3', 22.4, F, { brown: true }); say(18.9, 'Low Note, its dust');
+    });
+    band(2, true, (s, say) => {
+      s.piece('hand', 'hand-street-lamp', 1, F - 0.48, { turn: -90, brown: true }); s.piece('hand', 'hand-street-lamp-head', 1.42, F - 2.67, { brown: true }); s.piece('hand', 'hand-street-lamp-light', 1.42, F - 2.67, { own: true }); say(1.9, 'Planted');
+      hold(s, 'wick', 3.4, F, 1, 'hand-pocket-candle'); flame(s, 'wick', 4.7, F - 0.9, 2); flame(s, 'wick', 5.5, F - 0.95, 3); flame(s, 'wick', 6.3, F, 1); flame(s, 'reed', 6.75, F, 2); say(3, 'Flames: thrown, stuck'); flame(s, 'wick', 7.8, F - 0.8, 1, true); flame(s, 'reed', 9.2, F - 0.8, 2, true); say(7.3, 'Big Spark of each');
+      const box = (x, k, up) => { if (k === 2 && up) { for (let n = 0; n < 3; n++) s.piece('hand', 'grumpy-box-spring', x, F - 0.95 - n * 0.3, { turn: -90, brown: true }); s.piece('hand', 'grumpy-box-fist', x, F - 1.74, { turn: -90, brown: true }); } if (up === 0) { for (let n = 0; n < 4; n++) s.piece('hand', 'grumpy-box-spring', x + 0.6 + n * 0.3, F - 0.5, { brown: true }); s.piece('hand', 'grumpy-box-fist', x + 1.7, F - 0.5, { brown: true }); } s.piece('hand', 'grumpy-box-crank', x + 0.47, F - 0.45, { brown: true }); s.piece('hand', 'grumpy-box-stand-' + k, x, F, { brown: true }); };
+      box(11, 1); box(12.7, 3); box(14.4, 2, true); box(16, 1, 0); mob(s, 'wick-snipper', 'rest', 18.8, F); say(10.6, 'Grumpy Box: waits, sulks, throws, hits');
+      const pot = (x, k, turn) => { for (const [u, a] of [[-0.12, turn], [0.12, -turn]]) s.piece('hand', 'kettle-leg', x + u, F - 0.29, { turn: a, brown: true }); s.piece('hand', 'kettle-' + k, x, F - 0.66, { brown: true, turn: k === 1 ? 4 : -4 }); }; pot(20.6, 1, 16); pot(21.8, 2, -12); say(20.2, 'Walking Kettle');
+      [1, 2, 3, 4].forEach((k, n) => s.piece('hand', 'nine-skips-stone-' + k, 22.85 + (n % 2) * 0.6, F - 2 + n * 0.42, { own: true })); say(22.5, 'The stone');
+    });
+    band(3, false, (s, say) => {
+      [['hand-scrap-pick', 'Scrap pick'], ['hand-bell-pick', 'Bell pick'], ['hand-axe', 'Axe'], ['hand-snipper-axe', 'Snipper axe'], ['hand-snipper-hammer', 'Snipper hammer']].forEach(([item, t], n) => { hold(s, n % 2 ? 'wick' : 'reed', 0.8 + n * 1.95, F, 1, item); say(0.35 + n * 1.95, t); });
+      hold(s, 'wick', 10.6, F, 1, 'hand-bell-pick', { act: 'attack' }); mob(s, 'trundler', 'rest', 14.8, F); s.piece('hand', 'door-of-light', 14.3, F - 0.75, { own: true }); hold(s, 'reed', 13, F, 1, 'hand-doorknocker', { act: 'attack', swing: -80 }); say(12.6, 'Three knocks: its door');
+      hold(s, 'wick', 17.3, F, 1, 'hand-stray-hand'); hold(s, 'reed', 19.8, F, 1, 'hand-pocket-candle'); hold(s, 'wick', 22, F, 1, 'hand-street-lamp', { act: 'run', time: 0.1, angle: 250, swing: -14 }); say(17, 'No lamp near');
+    });
+    finish('hand-group', words);
   },
   /** What was returned and is shown again, lit and with no lamp near, at true size and twice as large. */
   again() {
