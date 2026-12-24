@@ -101,6 +101,74 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Reaches(false, OverAPit(rows)));
         }
 
+        [TestCase(10, true)]
+        [TestCase(11, false)]
+        public void AThreadCarriesFivePastTheHookToEitherSide(int across, bool expected)
+        {
+            string[] rows = OverAPit(
+                "...............",
+                "...............",
+                ".....o.........",
+                "...............",
+                "...............",
+                "S" + Row(across, 'X').Substring(1),
+                "#" + Row(across, '#').Substring(1));
+            Assert.AreEqual(expected, Reaches(false, rows), "to the right");
+            Assert.AreEqual(expected, Reaches(false, rows.Select(row => string.Concat(row.Reverse())).ToArray()), "to the left");
+        }
+
+        [Test]
+        public void AThreadDoesNotGoThroughStone()
+        {
+            Assert.IsFalse(Reaches(false, OverAPit(
+                "...s...........",
+                "...s...........",
+                "...s.o.........",
+                "...s...........",
+                "...............",
+                "S.........X....",
+                "#.........#....")));
+        }
+
+        [Test]
+        public void AGapOneHighIsTooLow()
+        {
+            Assert.IsFalse(Reaches(false,
+                "EEEEEEE",
+                "E..E..E",
+                "ES...XE",
+                "EEEEEEE"));
+        }
+
+        [Test]
+        public void DiggingUpNeedsRoomOverTheOwnHead()
+        {
+            Assert.IsFalse(Reaches(true,
+                "EEEE",
+                "E=.E",
+                "E.XE",
+                "EShE",
+                "EEEE"));
+            Assert.IsTrue(Reaches(true,
+                "EEEE",
+                "E#.E",
+                "E.XE",
+                "EShE",
+                "EEEE"));
+        }
+
+        [Test]
+        public void WhoDigsThroughAWallFallsBehindIt()
+        {
+            Assert.IsFalse(Reaches(true,
+                "EEEEEEE",
+                "E..#..E",
+                "ES.#X.E",
+                "E###..E",
+                "E###..E",
+                "EEEEEEE"));
+        }
+
         [TestCase("#", true)]
         [TestCase("t", true)]
         [TestCase("h", true)]

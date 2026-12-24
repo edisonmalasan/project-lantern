@@ -87,7 +87,6 @@ namespace Lantern.Rules
         private bool IsSolid(int x, int y) => x < 0 || x >= width || y < 0 || y >= height || isSolid[y * width + x];
         private bool Opens(int x, int y) => x >= 0 && x < width && y >= 0 && y < height && opens[y * width + x];
         private bool IsAir(int x, int y) => x >= 0 && x < width && y >= 0 && y < height && isAir[y * width + x];
-        private bool IsStanding(int x, int y) => !IsSolid(x, y) && !IsSolid(x, y + 1) && !IsAir(x, y - 1);
 
         /// <summary>Everywhere one move leads, each place once.</summary>
         private sealed class Moves
@@ -114,7 +113,8 @@ namespace Lantern.Rules
                 int x = place % walker.width, y = place / walker.width;
                 Swing(x, y);
                 // Up the column, then along a row, then down a column: every cell and the one above it must be free.
-                for (int up = 0; up < ThreadLength && !walker.IsSolid(x, y + up) && !walker.IsSolid(x, y + up + 1); up++)
+                // Along looks at the one above, in this column too.
+                for (int up = 0; up < ThreadLength && !walker.IsSolid(x, y + up); up++)
                 {
                     Along(x, y, up, 1, swingRight[up]);
                     Along(x, y, up, -1, swingLeft[up]);
@@ -136,7 +136,7 @@ namespace Lantern.Rules
                     int highest = across <= swing || across <= JumpAcross && up <= JumpUp ? y + JumpUp
                         : up <= JumpUp ? y : -1;
                     for (int row = y + up; !walker.IsSolid(to, row); row--)
-                        if (row <= highest && walker.IsStanding(to, row))
+                        if (row <= highest && !walker.IsAir(to, row - 1))
                             Find(to, row);
                 }
             }
@@ -167,14 +167,13 @@ namespace Lantern.Rules
                 foreach (int side in new[] { 1, -1 })
                 {
                     int to = x + side;
-                    bool below = walker.Opens(to, y - 1), level = walker.Opens(to, y);
-                    bool head = walker.Opens(to, y + 1), above = walker.Opens(to, y + 2);
-                    if (level && head)
+                    if (!walker.Opens(to, y + 1))
+                        continue;
+                    // The sheet's move "one over and one down" is this one, and then straight down.
+                    if (walker.Opens(to, y))
                         Land(to, y);
-                    if (head && above && walker.Opens(x, y + 2))
+                    if (walker.Opens(to, y + 2) && walker.Opens(x, y + 2))
                         Land(to, y + 1);
-                    if (below && level && head)
-                        Land(to, y - 1);
                 }
                 if (walker.IsSolid(x, y - 1) && walker.Opens(x, y - 1))
                     Land(x, y - 1);

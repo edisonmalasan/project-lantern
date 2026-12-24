@@ -466,6 +466,18 @@ old = 'Slopes.IsNatural(world[spot].Kind) && !IsReserved(spot)'
 new = 'Slopes.IsNatural(world[spot].Kind)'
 
 [[break]]
+name = "stands on air"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = ' && !walker.IsAir(to, row - 1)'
+new = ''
+
+[[break]]
+name = "digs along without room for the head"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (!walker.Opens(to, y + 1))'
+new = 'if (false)'
+
+[[break]]
 name = "jumps four up"
 file = "game/Assets/Lantern/Rules/Making/Walker.cs"
 old = 'JumpUp = 3'
@@ -532,28 +544,10 @@ old = 'FirstPick = 1'
 new = 'FirstPick = 9'
 
 [[break]]
-name = "no head going up"
-file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = ' && !walker.IsSolid(x, y + up + 1); up++'
-new = '; up++'
-
-[[break]]
 name = "no head going along"
 file = "game/Assets/Lantern/Rules/Making/Walker.cs"
 old = 'walker.IsSolid(to, y + up) || walker.IsSolid(to, y + up + 1)'
 new = 'walker.IsSolid(to, y + up)'
-
-[[break]]
-name = "no head where it stands"
-file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = '!IsSolid(x, y) && !IsSolid(x, y + 1) && !IsAir'
-new = '!IsSolid(x, y) && !IsAir'
-
-[[break]]
-name = "stands on air"
-file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = ' && !IsAir(x, y - 1);'
-new = ';'
 
 [[break]]
 name = "a dash also leads up"
@@ -600,30 +594,20 @@ new = 'if (true)'
 [[break]]
 name = "no digging along"
 file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = '''
-if (level && head)
-'''
-new = '''
-if (false)
-'''
+old = 'if (walker.Opens(to, y))'
+new = 'if (false)'
 
 [[break]]
 name = "no digging up"
 file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = 'if (head && above && walker.Opens(x, y + 2))'
+old = 'if (walker.Opens(to, y + 2) && walker.Opens(x, y + 2))'
 new = 'if (false)'
 
 [[break]]
 name = "digs up without room over the head"
 file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = 'head && above && walker.Opens(x, y + 2)'
-new = 'head && above'
-
-[[break]]
-name = "no digging down a step"
-file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = 'if (below && level && head)'
-new = 'if (false)'
+old = 'if (walker.Opens(to, y + 2) && walker.Opens(x, y + 2))'
+new = 'if (walker.Opens(to, y + 2))'
 
 [[break]]
 name = "no digging straight down"

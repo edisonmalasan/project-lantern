@@ -52,12 +52,21 @@ namespace Lantern.Tests.Rules
             MadeWorld one = WorldMaker.Make(7, WorldRecipe.First), other = WorldMaker.Make(7, WorldRecipe.First);
             Assert.AreEqual(one.CheckNumber(), other.CheckNumber());
 
-            other.World[new Spot(50, 50)] = other.World[new Spot(50, 50)].Switched(true).Placed(BlockKind.Timber);
-            ulong changed = other.CheckNumber();
-            Assert.AreNotEqual(one.CheckNumber(), changed);
+            Block before = other.World[new Spot(4, 40)];
+            foreach (Block changed in new[]
+            {
+                new Block(BlockKind.Frame, before.Shape, before.Wall), before.Walled(WallKind.None),
+                before.Shaped(BlockShape.Platform), before.Switched(true)
+            })
+            {
+                other.World[new Spot(4, 40)] = changed;
+                Assert.AreNotEqual(before, changed);
+                Assert.AreNotEqual(one.CheckNumber(), other.CheckNumber(), changed.ToString());
+            }
 
+            other.World[new Spot(4, 40)] = before;
             other.Plan.Finds.RemoveAt(3);
-            Assert.AreNotEqual(changed, other.CheckNumber());
+            Assert.AreNotEqual(one.CheckNumber(), other.CheckNumber());
         }
 
         [Test]
@@ -101,6 +110,7 @@ namespace Lantern.Tests.Rules
             foreach (int seed in Enumerable.Range(1, 10))
             {
                 MadeWorld made = WorldMaker.Make((ulong)seed, cut);
+                Assert.IsEmpty(made.Failures, $"seed {seed}");
                 foreach (Area place in made.Plan.Reserved)
                     for (int x = place.X; x <= place.Right; x++)
                         for (int y = place.Y; y <= place.Top; y++)
@@ -137,11 +147,125 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(20, made.Failures.Count);
         }
 
+        // A step that works badly is hidden by the next attempt, but not if one is needed too often.
         [Test]
-        public void ADoorOfTheBelfryThatIsShutFailsC04AndC12()
+        public void HardlyAnySeedNeedsASecondAttempt()
+        {
+            string[] failures = Enumerable.Range(1, 100).SelectMany(seed => WorldMaker.Make((ulong)seed, WorldRecipe.First).Failures).ToArray();
+            Assert.LessOrEqual(failures.Length, 2, string.Join("; ", failures.Take(5)));
+        }
+
+        [Test]
+        public void NobodyCanStandInAStoneSoC02Fails()
+        {
+            Put(plan.Start.X, plan.Start.Y, BlockKind.Stone);
+            AssertFails("C02");
+        }
+
+        [Test]
+        public void APotInAPitFailsC05EvenThoughTheWayDownIsOpen()
+        {
+            for (int x = 202; x <= 203; x++)
+                for (int y = 72; y <= 80; y++)
+                    Put(x, y, BlockKind.None);
+            Assert.IsFalse(Failures().Any(line => line.StartsWith("C05")), "The pit alone.");
+
+            plan.Finds.Add(new Find(FindKind.Pot, new Spot(202, 72)));
+            AssertFails("C05");
+        }
+
+        [Test]
+        public void AGroundThatIsTooHighFailsC10()
+        {
+            Array.Fill(plan.Surface, 90);
+            AssertFails("C10");
+        }
+
+        [Test]
+        public void AStartThatIsNotFlatFailsC11()
+        {
+            plan.Surface[190] = 79;
+            AssertFails("C11");
+        }
+
+        [Test]
+        public void ABelfryInTheWrongPlaceFailsC12()
+        {
+            WorldRecipe farther = WorldRecipe.First, higher = WorldRecipe.First;
+            farther.BelfryFromStart = new Amount(150, 160);
+            higher.FlatRow = 81;
+            AssertFails("C12", farther);
+            AssertFails("C12", higher);
+        }
+
+        [Test]
+        public void AChamberOutOfItsPlaceFailsC15([Values("low", "high", "left", "right", "flat")] string how)
+        {
+            Chamber chamber = plan.Chambers.First(one => !one.IsSmallRoom && one.IsUpper);
+            Area old = chamber.Inside;
+            int slot = 8 + 48 * chamber.Slot;
+            Area moved = how switch
+            {
+                "low" => new Area(old.X, 45, old.Width, 8),
+                "high" => new Area(old.X, 58, old.Width, 8),
+                "left" => new Area(slot + 2, old.Y, 20, old.Height),
+                "right" => new Area(slot + 26, old.Y, 20, old.Height),
+                _ => new Area(old.X, old.Y, old.Width, 7)
+            };
+            plan.Chambers[plan.Chambers.IndexOf(chamber)] = new Chamber(moved, chamber.Slot, true, false);
+            AssertFails("C15");
+        }
+
+        [Test]
+        public void AStoneOnTheFloorOfAChamberFailsC16()
+        {
+            Chamber chamber = plan.Chambers.First(one => !one.IsSmallRoom);
+            int x = Enumerable.Range(chamber.Inside.X, chamber.Inside.Width).First(column => !chamber.Ledges.Exists(ledge => ledge.HasColumn(column)));
+            Put(x, chamber.Floor, BlockKind.Stone);
+            AssertFails("C16");
+        }
+
+        [Test]
+        public void GlowbudsOutOfReachFailC18()
+        {
+            for (int i = 0; i < plan.Finds.Count; i++)
+                if (plan.Finds[i].Kind == FindKind.Glowbud)
+                    plan.Finds[i] = new Find(FindKind.Glowbud, new Spot(plan.Finds[i].Spot.X, 115));
+            AssertFails("C18");
+        }
+
+        [Test]
+        public void RoomForMobsMustBeOfTheRightKindOrC20Fails([Range(0, 4)] int what)
+        {
+            WorldRecipe asksMore = WorldRecipe.First;
+            if (what == 0)
+                asksMore.MobStretchFromStart = 190;
+            else if (what == 1)
+                asksMore.MobStretchWidth = new Amount(100, 100);
+            else if (what == 2)
+                asksMore.SiltWidth = new Amount(100, 100);
+            else if (what == 3)
+                asksMore.PipeChambers = new Amount(100, 100);
+            else
+                foreach (Area bed in plan.SiltBeds)
+                    Put(bed.X, bed.Y, BlockKind.Stone);
+            AssertFails("C20", asksMore);
+        }
+
+        [Test]
+        public void ACornerCutInAHandmadePlaceFailsC21()
+        {
+            Spot corner = (from x in Enumerable.Range(0, 400) from y in Enumerable.Range(0, 100) select new Spot(x, y))
+                .First(spot => world[spot].Shape == BlockShape.CeilingRisesLeft);
+            plan.Reserved.Add(new Area(corner.X, corner.Y, 1, 1));
+            AssertFails("C21");
+        }
+
+        [Test]
+        public void ADoorOfTheBelfryThatIsShutFailsC04AndC12([Values] bool right)
         {
             for (int y = 81; y <= 83; y++)
-                Put(plan.Belfry.X, y, BlockKind.Frame);
+                Put(right ? plan.Belfry.Right : plan.Belfry.X, y, BlockKind.Frame);
 
             AssertFails("C04");
             AssertFails("C12");
