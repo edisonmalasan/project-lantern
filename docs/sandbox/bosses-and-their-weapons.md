@@ -137,7 +137,7 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 
 Each has an idea no other boss here has.
 
-### Nobody Home · stage 1 · the early surprise · 450 health
+### Nobody Home · stage 1 · the early surprise · 700 health
 
 - **What you see:** a crooked narrow house with a warm window and a sign, EMPTY. It is the first Dim, it is getting dark, and you have no home yet. You go in. The door shuts. **The house stands up.**
 - **Kind:** you fight it **from inside**. Through the windows you see the roofs go by. The room itself stays still in the game: only the picture outside moves, so nobody slides about over a slow connection.
@@ -154,7 +154,7 @@ Each has an idea no other boss here has.
 - **You get:** the house. It sits down for good, its walls become ordinary Blocks you own, and it is already a room that counts. So the first boss teaches the first rule of building without a word of text. Also *Latchkey*, an Accessory: hold Heal for 3 seconds to go to your own bed, whichever lamp you touched last. Falling does not change: you still wake at your last lamp ([modes](modes-and-together.md#how-long-until-you-play-again)).
 - **Friends will say:** "I put a chair in it and it stopped."
 
-### Lost Property · stage 3 · ends the Night of Lost Things · 1,600 health
+### Lost Property · stage 3 · ends the Night of Lost Things · 2,100 health
 
 - **What you see:** all night, lost things have walked through the streets: hats, gloves, umbrellas. Now they climb onto each other, and the heap opens a lost-property ticket window and looks at you.
 - **Kind:** it is **made of what it picks up**, and it changes with it.
@@ -174,7 +174,7 @@ Each has an idea no other boss here has.
 - **For Seasonal Events:** the same boss in other clothes. That makes it the cheapest themed boss we can have (decision 5).
 - **Friends will say:** "Who gave it the glass?"
 
-### Overdue · stage 5 · 3,800 health
+### Overdue · stage 5 · 4,900 health
 
 - **What you see:** a round reading room as high as three screens, all drawers. A desk, a small brass stamp on a long arm, and a notice: SILENCE.
 - **Kind:** the **room** is the boss. It has no body, only the arm and the drawers.
@@ -191,7 +191,7 @@ Each has an idea no other boss here has.
 - **You get:** plans for rare gear, and *Library Card*, an Accessory: change to another saved set once during a boss fight, where gear is otherwise fixed.
 - **Friends will say:** "It has my Street Lamp. **It has my Street Lamp!**"
 
-### Tall Goodnight · stage 6 · 5,900 health
+### Tall Goodnight · stage 6 · 7,600 health
 
 As in the boss plan, with these changes:
 
@@ -204,15 +204,9 @@ As in the boss plan, with these changes:
 
 ### Harder versions
 
-They open after the ending, and in the harder modes from the start (4.8). **One changed rule each**, as decided. Those that change because of Blocks:
+They open after the ending, and in the harder modes from the start (4.8). **One changed rule each**, as decided. For all 25 bosses, with the pairs of attacks for Very Hard and what each borrows in Hardest: [harder bosses, all 25](filling-gaps.md#8-harder-bosses-all-25). That table wins over the boss plan.
 
-| Boss | The one new rule |
-|---|---|
-| Nobody Home | It really walks: the windows show another Biome, and its weather comes in |
-| Neverback | Your brakes stay in its teeth, and it throws them |
-| Long Patience | The water rises, so whatever you build below is lost |
-| The Two Who Went Up | They use the weapons **you** left at home |
-| The others | As in the boss plan |
+**Order:** Hard for every boss. **Very Hard for the thirteen main bosses first,** the optional ones after them ([decision 46](../decisions.md)). Until its pair is there, an optional boss in Very Hard has its Hard rule and the numbers of the mode.
 
 ## 5. The eighteen weapons
 
@@ -368,7 +362,7 @@ Steel has the fewest and Spark the most, so three of the [four newest](weapons-b
 
 ## 6. What a boss gives, in one place
 
-1. **A weapon:** you choose between two you do not have yet. Four wins give you all four.
+1. **A weapon:** you choose between two you do not have yet. Four wins give you all four. **In step 1,** when only the Doorknocker is built, Old Hush offers the Doorknocker or a Low Note ([decision 45](../decisions.md)); from step 2 on his own four. Whoever owns one of the two sees one card, whoever owns both gets 8 bell bronze more. (From step 4 on: two Tunings to choose from.)
 2. **Its material:** makes one piece of Armour of the next stage, or upgrades one weapon or piece to it.
 3. **Its Boss Part, if you broke it:** the material for its Accessory (section 3).
 4. **The first time:** what the last column of section 1 says, the same for everybody present. A friend who joins later gets it from the memory lamp.

@@ -180,7 +180,7 @@ A day is one round of the clock, 24 minutes. Weather is the Host's, the same for
 | **Blizzard** | Spray, seen from the Frost Yard | as the Spray | You see 14 Blocks, gale push, twice the Frost Porters | Howl and white edge, 30 s | 6 |
 | **Thunderstorm** | A Spray while the wind is 25 or more. 1 Spray in 4 raises it to 30 | as the Spray | Dark sky, lightning, Residents and pets **go indoors** (they still sell at the door) | See below | 6 |
 | **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | You see 12 Blocks, strong push, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
-| **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up (use: Game Designer); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
+| **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up ([four uses](filling-gaps.md#what-falls-from-the-sky-rows-22-and-81-step-6)); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
 
 **Lightning:** every 6 to 14 seconds, near one player outdoors, on the highest solid Spot of a column within 20. **1.2 seconds before:** a crackle, your flame leans, and a violet ring and thin line mark the Spot. It takes a quarter of full health within 1.5, never the last of it, breaks nothing and never falls in a Base. A **lamp post** takes every strike within 12: a lightning rod you can build. A falling light takes a tenth, on the same terms.
 
