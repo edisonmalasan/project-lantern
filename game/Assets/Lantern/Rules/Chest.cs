@@ -80,10 +80,7 @@ namespace Lantern.Rules
         /// </summary>
         public bool Send(Bag bag, Place from, Thing seen)
         {
-            if (IsGone || !from.CanHold)
-                return false;
-            Stack stack = At(bag, from);
-            if (stack.IsNothing || stack.Thing != seen)
+            if (IsGone || !from.CanHold || At(bag, from).Thing != seen)
                 return false;
             return (from.IsInChest ? Take(bag, from.Number) : Give(bag, from.Number)) > 0;
         }
@@ -101,7 +98,7 @@ namespace Lantern.Rules
         public int PutAllIn(Bag bag) => GiveRows(bag, kind => true);
 
         /// <summary>Moves everything into the bag, as far as it fits. Gives how many things.</summary>
-        public int TakeAll(Bag bag) => IsGone ? 0 : Enumerable.Range(0, Places).Sum(place => Take(bag, place));
+        public int TakeAll(Bag bag) => Enumerable.Range(0, Places).Sum(place => Take(bag, place));
 
         /// <summary>Joins and orders everything, as a Bag does.</summary>
         public void Sort()
@@ -212,7 +209,7 @@ namespace Lantern.Rules
         private int Give(Bag bag, int place)
         {
             Stack stack = bag[place];
-            if (stack.IsNothing || bag.IsFavourite(place))
+            if (bag.IsFavourite(place))
                 return 0;
             Stack rest = Add(stack);
             if (rest.Count != stack.Count)
@@ -224,8 +221,6 @@ namespace Lantern.Rules
         private int Take(Bag bag, int place)
         {
             Stack stack = stacks[place];
-            if (stack.IsNothing)
-                return 0;
             Stack rest = bag.Add(stack);
             if (rest.Count != stack.Count)
                 Put(place, rest);
@@ -236,7 +231,7 @@ namespace Lantern.Rules
         private int GiveRows(Bag bag, Func<ItemKind, bool> wanted) => IsGone
             ? 0
             : Enumerable.Range(Bag.QuickPlaces, Bag.Places - Bag.QuickPlaces)
-                .Where(place => !bag[place].IsNothing && wanted(bag[place].Kind)).Sum(place => Give(bag, place));
+                .Where(place => wanted(bag[place].Kind)).Sum(place => Give(bag, place));
 
         /// <summary>Fills started stacks first, then free places. Gives back what did not fit.</summary>
         private Stack Add(Stack stack)
@@ -244,7 +239,7 @@ namespace Lantern.Rules
             int before = stack.Count;
             for (int place = 0; place < Places; place++)
                 Stack.Pour(ref stack, ref stacks[place]);
-            int free = stack.IsNothing ? -1 : Array.FindIndex(stacks, one => one.IsNothing);
+            int free = Array.FindIndex(stacks, one => one.IsNothing);
             if (free >= 0)
             {
                 stacks[free] = stack;

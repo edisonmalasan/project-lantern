@@ -107,6 +107,28 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        [Test]
+        public void TheBagSortsTheNewThingsOntoTheirPages()
+        {
+            CollectionAssert.AreEquivalent(
+                new[] { "Stray Hand", "Springbow", "Pocket Candle", "Walking Kettle", "Nine Skips" },
+                Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
+            CollectionAssert.AreEquivalent(
+                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper" },
+                Items().Where(item => item.Group == ItemGroup.Other).Select(item => item.Name));
+            foreach (string material in ((Dictionary<string, object>)Sheet()["materials"]).Keys)
+                foreach (Item item in Items().Where(item => item.Name == material && item.Block == BlockKind.None))
+                    Assert.AreEqual(ItemGroup.Material, item.Group, material);
+            Assert.AreEqual(ItemGroup.Material, Item.Of(ItemKind.BrassBar).Group);
+        }
+
+        [Test]
+        public void BlocksAndMaterialsGo999ToAPlaceAndAllElse99()
+        {
+            foreach (Item item in Items())
+                Assert.AreEqual(item.Group == ItemGroup.Block || item.Group == ItemGroup.Material ? 999 : 99, item.Largest, item.Name);
+        }
+
         private static IEnumerable<Item> Items() =>
             Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Select(Item.Of);
 

@@ -130,6 +130,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatOneChestLacksTheNextOneGivesAndEveryNeedCounts()
+        {
+            Chest near = ChestWith((0, Scrap, 1), (1, Oil, 5)), far = ChestWith((0, Scrap, 9));
+
+            Assert.AreEqual(5, Crafting.Check(Number(Lamp), new Bag(), new[] { near, far }, Nothing).Times, "The oil is enough five times.");
+            Assert.IsTrue(Crafting.Make(Number(Lamp), new Bag(), new[] { near, far }, Nothing).Yes);
+
+            Assert.AreEqual(("1=4 LampOil", "0=8 Scrap"), (Holds(near), Holds(far)));
+        }
+
+        [Test]
         public void TheRowsAreEmptiedBeforeTheQuickBarAndAChestFromItsEnd()
         {
             Bag bag = BagWith((2, Timber, 4), (9, Timber, 4), (30, Timber, 4));
@@ -281,6 +292,19 @@ namespace Lantern.Tests.Rules
             // The next one joins it.
             Assert.IsTrue(Crafting.Upgrade(Upgrading, 4, Hand, bag, NoChests, Forge).Yes);
             Assert.AreEqual("1=2 StrayHand*; 4=1 StrayHand*; 9=8 BrassBar", Holds(bag));
+        }
+
+        [Test]
+        public void TheStrongerOneJoinsAFavouriteWhichStaysOneButNeverAFullStack()
+        {
+            var bag = BagWith((4, Hand, 3), (9, Bar, 16));
+            bag.Put(20, new Stack(new Thing(Hand, 2), 98), true);
+
+            Assert.IsTrue(Crafting.Upgrade(Upgrading, 4, Hand, bag, NoChests, Forge).Yes);
+            Assert.AreEqual("4=2 StrayHand; 9=8 BrassBar; 20=99 StrayHand*", Holds(bag));
+
+            Assert.IsTrue(Crafting.Upgrade(Upgrading, 4, Hand, bag, NoChests, Forge).Yes);
+            Assert.AreEqual("1=1 StrayHand; 4=1 StrayHand; 20=99 StrayHand*", Holds(bag));
         }
 
         [Test]

@@ -113,6 +113,7 @@ namespace Lantern.Tests.Rules
                 (InChest(0), Stone, InBag(20), null, "another Thing is there now"),
                 (InChest(2), Timber, InBag(20), null, "the place is empty now"),
                 (InChest(2), null, InBag(20), null, "nothing to move"),
+                (InChest(2), null, InChest(0), Timber, "nothing to move, or the other one would move backwards"),
                 (InBag(9), Stone, InChest(1), null, "a friend put something where it was to go"),
                 (InBag(9), Stone, InChest(2), Silt, "a friend took what was to be swapped"),
                 (InBag(9), Stone, InChest(0), Silt, "the target holds another Thing than seen"),

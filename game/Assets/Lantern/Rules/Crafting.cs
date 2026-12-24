@@ -102,8 +102,7 @@ namespace Lantern.Rules
                     missing.Add(new ItemCount(need.Kind, need.Count - have));
             }
             var answer = new CraftAnswer(station, missing, times);
-            // Asking about an upgrade does not say which weapon: then only station and things are looked at.
-            if (!answer.Yes || upgrades && !forGood)
+            if (!answer.Yes)
                 return answer;
 
             // Everything happens to a copy of the bag first. What leaves it may make room for what comes.
@@ -111,6 +110,7 @@ namespace Lantern.Rules
             var fromChests = new List<ItemCount>();
             foreach (ItemCount need in recipe.Needs)
                 fromChests.Add(new ItemCount(need.Kind, need.Count - UseFromBag(after, need.Kind, need.Count)));
+            // Asking about an upgrade does not say which weapon: then nothing is added, and it fits.
             bool fits = weapon is { } chosen ? Strengthen(after, chosen.Place, recipe.UpgradesTo) : AddResults(after, recipe);
             if (!fits)
                 return new CraftAnswer(station, missing, times, noRoom: true);
@@ -128,13 +128,13 @@ namespace Lantern.Rules
                 }
             }
             for (int place = 1; place < Bag.Places; place++)
-                if (after[place] != bag[place] || after.IsFavourite(place) != bag.IsFavourite(place))
+                if (after[place] != bag[place])
                     bag.Put(place, after[place], after.IsFavourite(place));
             return answer;
         }
 
         private static bool CanUpgrade(Recipe recipe, Bag bag, int place, Thing seen) =>
-            recipe.UpgradesTo > 0 && Bag.CanHold(place) && !bag[place].IsNothing && bag[place].Thing == seen
+            Bag.CanHold(place) && !bag[place].IsNothing && bag[place].Thing == seen
             && Item.Of(seen.Kind).Group == ItemGroup.Weapon && seen.Stage < recipe.UpgradesTo;
 
         private static bool AddResults(Bag bag, Recipe recipe) =>
