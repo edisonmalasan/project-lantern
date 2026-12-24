@@ -205,6 +205,23 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(new[] { Scrap(5), new Stack(ItemKind.Felt, 2) }, ann.Owed.Things);
             Assert.AreEqual((10, 7), (ann.Bag.CountOf(ItemKind.Scrap), ann.Owed.Coins));
+            Assert.IsTrue(ann.TakeOwed(), "Nobody holds anything of theirs any more.");
+            Assert.AreEqual((15, 7), (ann.Bag.CountOf(ItemKind.Scrap), ann.Coins));
+            Assert.IsTrue(thefts.Grab(2, ann, First), "So another may take something.");
+        }
+
+        [Test]
+        public void OfMoreThanAFullPlaceOnlyWhatWasStolenIsOwedNoLonger()
+        {
+            var thefts = new Thefts();
+            SavedCharacter ann = Player(With(Scrap(10)));
+            ann.Owed.Add(Scrap(999));
+            ann.Owed.Add(Scrap(5));
+            thefts.Grab(1, ann, First);
+
+            thefts.GiveBack(1, new LooseItems(), AtOwner);
+
+            Assert.AreEqual(new[] { Scrap(999), Scrap(5) }, ann.Owed.Things);
         }
 
         [Test]

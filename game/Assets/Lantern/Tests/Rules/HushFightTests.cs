@@ -107,6 +107,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoComesInForAnotherIsCountedAtTheNextLook()
+        {
+            Begin(At(1, Inside));
+            fight.Look(10, new[] { At(1, Outside), At(2, Outside) });
+
+            Assert.AreEqual(HushNews.CameBack, fight.Look(11, new[] { At(1, Outside), At(2, Inside) }));
+            Assert.AreEqual(HushNews.Joined, fight.Look(11.02, new[] { At(1, Outside), At(2, Inside) }));
+            Assert.AreEqual(2, fight.Players);
+        }
+
+        [Test]
         public void ANewFightDoesNotRememberThatTheLastWasLeft()
         {
             Begin(At(1, Inside));

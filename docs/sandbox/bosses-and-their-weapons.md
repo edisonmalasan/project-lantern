@@ -151,7 +151,7 @@ Each has an idea no other boss here has.
 - **Its own idea: you can win in two ways, or a mix.** Hit the stove. Or **make it a home**: put down a light, a table and a chair while you dodge. Each one that has stood for 10 seconds takes a third of its anger. The Gust knocks it over unless somebody stands beside it, so three quick clicks are not a win. All it ever wanted was somebody to live there.
 - **Thread:** hold the stove door open.
 - **Friend:** one furnishes, one holds the door.
-- **You get:** the house. It sits down for good, its walls become ordinary Blocks you own, and it is already a room that counts. So the first boss teaches the first rule of building without a word of text. Also *Latchkey*, an Accessory: hold Heal for 3 seconds to go to your own bed, whichever lamp you touched last. Falling does not change: you still wake at your last lamp ([modes](modes-and-together.md#how-long-until-you-play-again)).
+- **You get:** the house. It sits down for good, its walls become ordinary Blocks you own, and it is already a room that counts. So the first boss teaches the first rule of building without a word of text. Also *Latchkey*, an Accessory (in step 2, before there are places for Accessories, it works from the bag): hold Heal for 3 seconds to go to your own bed, whichever lamp you touched last. Falling does not change: you still wake at your last lamp ([modes](modes-and-together.md#how-long-until-you-play-again)).
 - **Friends will say:** "I put a chair in it and it stopped."
 
 ### Lost Property · stage 3 · ends the Night of Lost Things · 2,100 health
@@ -170,7 +170,7 @@ Each has an idea no other boss here has.
 - **Its own idea: you feed it, so you choose the fight.** It takes only what is loose on the ground, never what you built and never gear. Everything it ate lies there when it falls apart.
 - **Thread:** pull the top hat off the heap and it cannot see.
 - **Friend:** one throws, one hits.
-- **You get:** *Luggage Ticket*: your own small chest, opened from anywhere. And an Outfit piece each time, of the hundred it wears.
+- **You get:** *Luggage Ticket*: your own small chest, opened from anywhere (from step 4; whoever has won before gets it with the next win). And an Outfit piece each time, of the hundred it wears. **In step 2,** before there are Outfits, 5 claim tickets instead: that is the price of one piece at the stall.
 - **For Seasonal Events:** the same boss in other clothes. That makes it the cheapest themed boss we can have (decision 5).
 - **Friends will say:** "Who gave it the glass?"
 

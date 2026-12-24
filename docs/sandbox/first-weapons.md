@@ -379,6 +379,21 @@ Ticket R, last. **We do not build path-finding.** The Kettle is allowed to be si
 | **Version 1** | Walking, headbutt, steam. Then boil and your own kick |
 | **Version 2** | The friend's kick, the thread, steam that hides you |
 
+**In detail.** By the Game Designer, 2026-12-24, for [#56](https://github.com/edisonmalasan/project-lantern/issues/56). First guesses, not played.
+
+- **It comes out** at your first baton swing with the Kettle in hand, and uses one helper key. It stays when you hold something else. **It goes** when you no longer carry it, when its helper key is given to another Helper, when you leave or drop out, at a restart and when the World closes. No button calls it back in step 1.
+- **The order** (hold the baton 0.30 s): a Spot within 10 Blocks of you in clear view. It runs there, fights what comes within 4 Blocks of the Spot and goes back to it. The order ends after 10 s, when the Kettle turns to steam, with a new order, or when you hit a Mob with the baton: **the newest wish wins.**
+- **The marked Mob** is its target until that Mob is gone or more than 15 Blocks from you. It need not be in clear view.
+- **Trotting:** to 1.5 behind your back, and it stands still while it is within 2.5 of you. Otherwise it would run round you each time you turn.
+- **Stuck** means: it wants to go somewhere and has moved less than half a Block in 1 s. Standing, leaning back, headbutting and resting are never stuck.
+- **After steam because it was stuck,** it leaves that Mob alone for 3 s, marked or not. Otherwise a Mob behind a wall would make it steam every second. Hit the Mob again with the baton, and it tries at once.
+- **Steam takes no time.** It appears in the first free cell of these: behind you, in front of you, your own; at your height. In the air it falls from there. Count and whistle go on.
+- **Boil:** five headbutts that hit. A kicked flight counts for none. While it whistles it still trots after you, does not fight, and remembers a Mob you mark. Only then can it be kicked. After 8 s without a kick, or after a flight, the count is 0 and it fights at once.
+- **The flight** is straight and does not fall. Each Mob is hit once. The first Block stops it, and it drops where it is. Its hits give no Light, as those of all Helpers.
+- **You fall:** it sits down where it is, waits and does not fight; no trotting after a Ghost and no steam. The count stays, a whistle runs on, and it can still be kicked. When you are up again, the ordinary rules bring it back. At a restart it comes back to you with the count at 0.
+
+**For every Helper that walks:** when it comes and goes, what it does when you fall, and "the newest wish wins". The numbers and the steam are the Kettle's own.
+
 **Fun if** somebody says "well done" to it.
 
 ## 12. If it gets too much

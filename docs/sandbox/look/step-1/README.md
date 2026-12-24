@@ -7,7 +7,7 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 <!-- count -->
 | Group | Names | Pictures with all frames |
 |---|---|---|
-| (a) Large drawings | 10 | 10 |
+| (a) Large drawings | 13 | 13 |
 | (a) Edge sheets | 8 | 416 |
 | (a) Single pieces of ground | 26 | 64 |
 | (b) What stands in the World | 46 | 78 |
@@ -15,7 +15,7 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | (d) Six Mobs | 30 | 54 |
 | (f) Weapons and tools in the hand | 32 | 49 |
 | (g) Small signs | 6 | 14 |
-| **All** | **213** | **740** |
+| **All** | **216** | **743** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -64,9 +64,24 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `ground-timber` | Natural timber: the crushed beams of a sunk house | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look, drawn again at 80. The first World has none: its houses show `built-timber` |
 | `ground-wall` | Natural back wall: folds, no joints, no pale line | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | New as a drawing |
 | `ground-wall-built` | Built back wall: plain boards that lie flat, darker and softer than the Blocks in front | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet |
+| `ground-wall-stone` | Built back wall of stone: large smooth slabs, cool and quiet | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #59 | Repeats every 8. Its joints lie on the grid, so one Block alone looks finished. No edge sheet |
+| `ground-wall-brick` | Built back wall of brick: small bricks in half-steps, nearly one tone | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #59 | As above. The smallest pattern of the four |
+| `ground-wall-glass` | Built back wall of glass, a window: seen through, a thin lead frame for each Block, two tall panes | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #59 | As above. Keep how clear each pixel is: see *How the window takes light* |
 <!-- /drawings -->
 
 ![All of group (a) put together](ground-group.png)
+
+![The four back walls that players build](walls.png)
+
+### How the window takes light
+
+A proposal for the Lead Programmer; tried only in the sheet above. `ground-wall-glass` is the one large drawing with clear pixels: about 0.1 in a pane, 0.9 to 1 in the lead.
+
+1. Draw the view behind the World first, as through a torn hole: light in the World does not change it.
+2. Lay the picture over it by its own clearness. Its colour takes light like every back wall (0.9), so without a lamp the lead and the shine go dark by themselves and nothing glows.
+3. No soft shadow of the ground on the view, only on the lead and the tint.
+4. For the rules of light, a Spot with this wall is a Spot without a wall: where the city is seen, daylight comes in there. For a room it is a wall.
+5. Beside a torn hole the glass counts as a wall, so the torn edge belongs to its natural neighbour. The glass itself is never torn.
 
 **Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, timber, stone, brass ore, hard stone, cold iron ore, old wall.
 
@@ -421,6 +436,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** every name on the list has its PASS, all 213. The last ones are in [again.png](again.png) and [timber-group.png](timber-group.png). They were judged as still pictures; none has been seen in the running game yet.
+**Art Director:** all 213 names of step 1 have their PASS. The three built back walls of stone, brick and glass (#59) are new, in [walls.png](walls.png), and wait for theirs. The last ones are in [again.png](again.png) and [timber-group.png](timber-group.png). They were judged as still pictures; none has been seen in the running game yet.
 
 **Next:** nothing. Every name on the list is drawn; what comes back is drawn again.

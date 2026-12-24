@@ -146,11 +146,14 @@ python tools/rules.py WorldTests   # only those whose name contains this
 
 ### Weapons
 
-The rules of the first three weapons (`docs/sandbox/first-weapons.md`) are in `Lantern/Rules`. Nothing in the game uses them yet; today's blade is another thing.
+The rules of the Stray Hand, Springbow, Pocket Candle, Street Lamp, Nine Skips and Low Note (`docs/sandbox/first-weapons.md`) are in `Lantern/Rules`. Nothing in the game uses them yet; today's blade is another thing.
 
 - `Hand` reads the button and says when to strike. It knows no aim and no place; the caller makes a `Blow` from its event, and only a `Blow` says what happens then. A blow never asks what is in the hand.
 - `Weapon` has one set of numbers for each weapon, `ShotPath` the flight, `ShotsInTheAir` the shots on one PC, `Stride` the step of the third swing.
 - Only on the Host: `WeaponHost` answers a use, a hit and a stuck flame; it keeps the `StuckFlames`. Damage always comes from its own numbers.
+- A Nine Skips stone: every PC has its `SkipStone` and works it out from its own Blocks. A bat and a hit go to the Host with the flight's number (`Bat`, `HitStone`); `Use` alone puts the stone in the Host's air.
+- `LowNote.Strike` and `LowNote.Listen` need only the Blow and the Blocks, so nothing extra is sent. A hit goes to `HitNote`, never to `Hit`.
+- Street Lamp: tell its `Hand` where the lamp is (`Lamp`), and after a `Plant` or `Recall` event say what became of it before the next `Advance`. The Host answers `Plant`, `Recall` and `Pull` (the blow of a pull-out: the lamp leaves the ground then); its `Lamps` are the World's (`WorldObjects.Lamps`, given to `WeaponHost`). After digging call `Lamps.Unheld`, at a fall `Lamps.Remove`, at a restart `Lamps.Clear`. They are never saved.
 - A new weapon needs a test that a caller with no input and no weapon in hand starts its blow twice at the same moment and both hit.
 
 ### Objects in the World
@@ -174,6 +177,13 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - Where Mobs may appear goes by the distance to lit lamps, not by brightness.
 - How to time it: the top of `LightSpeedTests`.
 
+### The Bright and the Dim
+
+A World's hour is a `WorldClock` (`Lantern/Rules`). The game does not use it yet, and it is not saved or sent yet.
+
+- The Host's clock counts: `Passes` in every picture, with the seconds times `WorldClock.Speed` (faster while all lie in beds). A Guest's PC makes its own from the Host's `Time` and lets it pass. `Time` is all there is to save or send.
+- `Daylight` goes to `Light.Update`, `Dimness` to the picture's colour of day (`docs/sandbox/look.md`). For whoever stands on the surface give `SurfacePlace` and `Dimness` to `PlayerThere`, and both to `Mob.MayComeIn` for a Spot on the surface: the Dim's Mobs come little by little. Who is underground or deep is still the caller's to say; leave `Dimness` out there.
+
 ### Mobs in the rules
 
 The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`.
@@ -186,6 +196,16 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. What a thief holds is in its owner's `Owed`, so it is saved, and `Leave` gives it back by itself: after that `Thefts.Holds` says no, and the thief's `ThiefMind` needs `GaveBack`.
 - A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
 
+### Falling in a World of Blocks
+
+The rules of [falling](docs/sandbox/modes-and-together.md#2-falling) in `Lantern.Rules`, for the Host. The game does not use them yet; Falling and getting up, above, is what it does today.
+
+- When somebody touches a lamp or bed, call `SavedWorld.Lamps.Touch`; it says no if it does not count. It is saved with the World. `Waking.Place` with `Lamps.Of(character)` says where they wake.
+- `Falling.BecomesGhost` when somebody falls, `Falling.GhostGoesToItsLamp` while they are a Ghost, `Falling.PlaysAgain` for the wait and Jump.
+- `GhostFloat.Move` in every step on the Ghost's own PC, with the nearest friend who stands.
+- `GettingUp.Place` needs the friend's last safe ground. On a Guest's PC give it `ArrivedChunks.IsUnknown`.
+- Both places come from `Footing`: room for the body, no drop deeper than 3 Blocks, and a way on by walking or digging.
+
 ### The thread on Blocks
 
 Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.md`, Which Block it takes). The game does not use it yet: the swing, the messages and the look are still to be written. Hooks, friends and Boss Parts are as above.
@@ -195,6 +215,16 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - The Host answers a `ThreadRequest` with `ThreadHost.Decide`, for its own player too.
 - A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
 - `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
+
+### Find each other
+
+Arrows to friends, pings, and the lists of characters and Worlds, so far without a screen. All in `Lantern/Rules`; the numbers are in the sheets (`screens-two.md`, `modes-and-together.md`).
+
+- `EdgeMarks.Place` says where the arrows and the pings out of view stand. Ask it in every picture with the `Picture` this PC draws and the areas of the display that show now. The screen waits 0.3 s before showing a new arrow.
+- `Pings` is the Host's: `Ask(player, body, request)` with the player from the connection, `Passes(seconds)`, `Leave`. Only `TooMany` has a line. A Guest's PC draws what the Host sends.
+- `PingAim.At` (mouse) and `PingAim.Toward` (right stick) make the request. Both sides need an `IPingSights`: the Mobs, the things on the ground and what light falls on. In the dark a chest or a thing is only "Here".
+- A ping's ring in the picture is half as big in the place of a boss that is awake; that is the drawing's.
+- `Chooser.Rows` makes the rows of either list from what `Saves` lists. It gives numbers and reasons, never words. Make it once when the screen opens; pressing Play looks again.
 
 ### Check without Unity
 

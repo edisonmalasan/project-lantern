@@ -555,3 +555,162 @@ The number that `TheSameSeedGivesTheSameWorldForEver` expects changes, because w
 - **Not** in the Locked Library, in any boss's kept rectangle, in a small Biome's built room, in a house, or in the High Spray (it has sky, not back walls). An arena's warnings stand against calm wall.
 - A hole keeps **6 Blocks or more** from the gap of a spare flame's or rare find's nook: both shine faintly, and only one should mean "come here".
 - Other Biomes show the same far cave until somebody draws them their own.
+
+## 11. The larger World of step 2: 800 × 240
+
+Added 2026-12-24 by the Level Designer for [step 2](step-2.md) (Q1). **Nothing is built, made or played;** every number is a choice on paper. **Everything in sections 0 to 3 and 10 holds, with the numbers below in place of theirs.** It is a second recipe for the same maker, not a second maker. The first recipe stays, for the tests and for the Worlds that have it.
+
+**Who gets it:** every new World from step 2. A World of step 1 opens as before, gets the Dim, and has none of these places (the Producer).
+
+### How it grows into the Small World
+
+Places are given from **the start's column (400)** and **the flat ground row (190)**. In the [Small World](places-two.md#a-small-world-west-to-east) the start is at 1000 and the ground at 450, so **Small = here + 600 columns, + 260 rows.** The Small World of step 3 adds columns at both ends, layers below and above, and places; the streets, the Belfry, the crooked house, Crumb and Peg stand by the same rules. A saved 800 × 240 World is never made larger.
+
+| Thing | 400 × 120 | **800 × 240** | Small, step 3 |
+|---|---|---|---|
+| Edge `E` | 2 | 2: columns 0, 1, 798, 799, rows 0, 1 | 2 |
+| `surface[x]`, the flat row | 76 to 86, 80 | **186 to 196, 190** | 450 |
+| Layer border, Roofline at and above | 67 to 73 | **157 to 163** | 420 |
+| Hard band `h`, from y 2 up to | 10 to 14 | **30 to 38** | its Deep Halls |
+| Start zone, flat | 180 to 219 | **380 to 419** | |
+
+The rows below the hard band and under the lowest chambers are solid ground: ore, and room for what step 3 puts there.
+
+### The places
+
+**The seed picks a side,** as in step 3 of the first World: the Belfry and the crooked house stand on it, the plot for the stall and the near entrance on the other. The columns below are for the Belfry **to the right**. For the left, a place at column `x`, `w` wide, stands at `800 − x − w`. The start and Crumb do not move.
+
+| Place | Columns | Rows | From the start |
+|---|---|---|---|
+| **Start** | 394 to 406 | 190 to 205 | `S` at (400, 191), the lamp 3 to 6 to the other side |
+| **Crumb's pocket** | 397 to 403 | 180 to 186 | straight under `S` |
+| **Crooked house** | 440 to 459 | 189 to 200 | 40 |
+| **Belfry** | 490 to 521 | 189 to 205 | 90 |
+| **Plot for the stall** | 311 to 340 | 190 floor, 191 to 204 air | 60, on the other side |
+| **Peg's cellar** | [below](#pegs-cellar) | 143 to 150 | 145 or more |
+| **Houses** | 8 to 12 wide | 190 to 195 | **10 to 14 of them** |
+
+Flat at 190: the start zone, 4 columns round the Belfry and the crooked house, 2 round each house and the plot. The crooked house and the Belfry are 30 columns apart.
+
+**The Belfry** is as drawn in section 2.
+
+**The crooked house,** 20 × 12, is Nobody Home's [room](boss-rooms.md#nobody-home): inside 16 × 8, a frame 2 thick, a door 3 high in each side wall, two hooks. Bottom line is row 189. The stove, the table and the chairs belong to the fight, not to the maker. After the win the game turns the frame into timber.
+
+```nobody-home
+====================
+====================
+==................==
+==................==
+==....o......o....==
+==................==
+==................==
+....................
+....................
+....................
+====================
+====================
+```
+
+**Crumb** (`C`, an object) is at (400, 182), in a pocket **1 wide and 2 high** (rows 182, 183). Everything round it is natural ground: the first pick digs straight down to them, 7 Blocks. No cave, way, ore or rubble comes into the reserved rectangle.
+
+#### Peg's cellar
+
+Under one of the chambers of the highest row, 12 × 8 outer, inside 10 × 6, rows 144 to 149 inside. Walls of natural stone; **the door that fell** is 2 cells of timber in one side wall. Peg (`Q`) stands on its floor, row 144. This is the drawing with the door on the left; the other is its mirror.
+
+```peg
+############
+#..........#
+#..........#
+#..........#
+#..........#
+t..........#
+t.....Q....#
+############
+```
+
+- **Which chamber:** step 13 draws one of slot columns 3, 4, 11, 12, 13 whose top-row slot holds no Lampcap Cellar. There are three Cellars, so two are always left.
+- **The shaft:** let `m` be that chamber's middle column. A shaft in columns `m−1` to `m+2`, from the chamber's floor down to row 144, platforms as in every shaft. If `m` ≤ the slot's first column + 23, the cellar is **right** of the shaft, outer columns `m+3` to `m+14`, door in column `m+3`. Else **left**, outer columns `m−13` to `m−2`, door in column `m−2`. Both lie inside the slot.
+- No way from the upper row to the next one down is cut in this slot column.
+- Peg is 38 rows and 145 columns or more from Crumb, so the two knocks are never heard at once.
+
+### Chambers and ways
+
+| Thing | Number |
+|---|---|
+| Slot columns | **16** of 48, slot `k` covers `16+48k` to `63+48k` |
+| Rows of slots, inside fits | **four:** 48 to 68, 84 to 104, 120 to 140, 156 to 174 |
+| Special rooms | **3 Lampcap Cellars** in the upper two rows, **1 Lamplighter's Room** in the lower two. None in a slot column with an entrance |
+| Chambers | **60** (64 slots less 4), sizes, ledges, hooks as in section 2 |
+| Side by side | 15 ways in each row |
+| Row to row | between each pair of neighbouring rows, in **6 to 10** slot columns, as "Upper to lower"; the tunnel's floor is 5 rows under the upper row: **151, 115, 79** |
+| Entrances | **5**, into the top row: one 15 to 40 from the start on the side away from the Belfry, and into slot columns 1, 5, 10 and 14 |
+
+**The way down stays short at first:** an entrance falls 16 to 34 rows to the first floor, as in the first World.
+
+### Loose ground, ores and finds
+
+| Thing | 400 × 120 | **800 × 240** |
+|---|---|---|
+| Mob stretches | 4 | **8** |
+| Rubble patches | 20 to 30 | **80 to 120** |
+| Silt beds, in chambers of the lower two rows | 4 to 6 | **16 to 24** |
+| Stream beds, the same rows | 3 to 5 | **12 to 20** |
+| Brass veins (10 to 12 each), at y 42 and higher | 16 | **64**, 640 to 768 Blocks; 3 or more within 60 of the start |
+| Cold iron veins (8 to 11), in the hard band | 5 | **20**, 160 to 220 Blocks |
+| `T` trees | 40 to 46 | **80 to 92** |
+| `H` Scrap heaps | 30 to 36 | **60 to 72** |
+| `g` glowbuds | 16 to 20 | **32 to 40**, 4 at the lamp, 1 at the near entrance |
+| `B` old beds | 8 to 10 | **16 to 20** |
+| `m` lampcaps | 28 to 34, one Cellar | **28 to 34 in each of three** |
+| `f` flat stones | 30 to 36 | **90 to 110** |
+| `p` pots | 130 to 145 | **520 to 580**, strewn in the same order |
+| `c` chests | 8 | **20:** 2 with a fixed thing, 18 ordinary |
+| `F` spare flames | 1 | **2**, in the lower two rows, 150 or more columns apart |
+| `W` Street Lamp | 1 | 1 |
+| `P` pipe mouths | 12 to 18 | **48 to 72**, 3 in each of 16 to 24 chambers |
+| `L` lit lamps | 2 | 2 |
+
+**The twenty chests,** in this order: 1 the Lamplighter's Room (*Grumpy Box*); 2 a chamber of the lower two rows (*Low Note*); 3 the chamber under the near entrance; 4 to 11 chambers of the upper two rows; 12 to 19 of the lower two; 20 the nearest house. The 30 between chests and "one in a chamber" stay. **Confirmed by the Game Designer:** 20 chests, 2 flames, and the bars of the ordinary row in [finds](finds.md). 20 chests in 192,000 Blocks is the usual 1 in 10,000.
+
+### When the new things are made
+
+Step 3 reserves the crooked house, the pocket and the plot with the Belfry; step 7 stamps them; step 10 sets `C`. **Step 13** (its own row of random numbers) runs after step 4 and before step 5: it picks Peg's slot, stamps the cellar, cuts its shaft and sets `Q`. Step 34 makes a hole in all 60 chambers, and `skyFrom` is the lowest `surface[x]` plus 1.
+
+### Checks
+
+C01 to C24 and C61 are asked with this recipe's numbers (C07 stays 24 brass within 60; C13 is y ≤ 38; C15 is 60 chambers; C20 is 8 stretches, 16 beds, 48 mouths in 16 chambers). New:
+
+| No. | Question (yes passes) |
+|---|---|
+| C25 | Is the plot where the table says, 30 wide, flat at 190, with rows 191 to 204 empty: no Block, object, tree or shaft? |
+| C62 | Are the Belfry and the crooked house on the same side, at their columns, cell for cell as drawn? From the start, **without digging**, can the walker pass both doors of each and come back? |
+| C63 | Is there exactly one `C`, at (400, 182), in its 1 × 2 pocket? **Without digging the walker cannot reach them; digging, they can, and get back to the start** |
+| C64 | Is there exactly one `Q`, in a cellar as drawn? Without digging, can the walker stand outside the door and come back, and **not** reach Peg? Digging, can they reach Peg and come back? |
+| C65 | Does the World hold, for four players: 510 brass ore, 177 tree cells, 65 lampcaps, 8 beds, 30 flat stones? |
+
+"Reach" is section 3's: standing at most one column away, in the row or the one below.
+
+**Over many seeds:** 1 to 100 all succeed within 20 attempts; of 1 to 1000, 950 or more pass at attempt 0. So **no World a player is given lacks Crumb, Peg, the house, the Belfry or the plot, or hides one out of reach:** a World that would is thrown away. What players build afterwards is not the maker's.
+
+### Enough for four players
+
+By [the rule](#enough-for-four-players), with step 2's one large new need, **brass for Armour:** the [Lamplighter set](crafting-and-home.md) is 30 bars, 60 ore, for each player.
+
+| Material | Two need | Four need | At least, two · four | The poorest possible World | Enough? |
+|---|---|---|---|---|---|
+| Brass ore | 80 + 120 = 200 | 168 + 240 = 408 | 300 · 510 | 640 | Yes, and chests hold bars |
+| Timber | 105 | 141 | 158 · 177 | 320 (80 trees of 4) | Yes, for doors and chairs on top |
+| Lampcap | 26 | 52 | 39 · 65 | 84 | Yes, and they grow again |
+| Bed spring, beds for each player once | 3 each | 3 each | | 16 beds | Yes |
+| Flat stone, for each player once | 9 each | 9 each | | 90 | Yes |
+| Silt | 20 | 40 | 30 · 50 | over 400 | Yes |
+
+The other things step 2's recipes ask (silt pearls, paper wings, snipper iron, lamp oil) come from Mobs without end. **Coins cannot leave anybody stuck** ([why](crafting-and-home.md#who-sells-what-steps-2-to-4)). **Back walls** take 1 Block for 4: a room 10 × 5 is 13 stone. **What grows again:** a larger World gives back a thirtieth of its plants each minute (section 6), here 2 or 3 lampcaps.
+
+### What the code needs, and what I doubt
+
+- **The recipe** gets: the rows of slots as a list (today two, "upper" and "lower"), the Belfry's distance fixed at 90, several Cellars, and the new places. Entrance slots, counts and rows are in it already.
+- **New:** the crooked house's drawing, the pocket, the cellar with its shaft, two finds (`C`, `Q`), the plot, and checks C25 and C62 to C65.
+- **The Host has 8 GB.** 192,000 Blocks are little; the **walker** is the doubt, four times the ground of today's and several ways through it. Time C24 before promising 20 seconds.
+- **Not made or drawn:** no seed has run. Whether 60 chambers feel full or samey, and whether 30 solid rows at the bottom feel like a floor, needs eyes.
+- **A test of my own** tried every side and every cellar slot for overlaps, on paper only: none.

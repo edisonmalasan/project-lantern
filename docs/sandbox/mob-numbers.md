@@ -115,8 +115,33 @@ For every Mob that comes by itself. Those of a World Event follow that Event's o
 | **Potions and towns** | Calm: half the number (rounded up) and twice the time. Loud: twice the number, still at most 12, and half the time. [A town](living-world.md#a-town-step-5) of 3 Residents: three times the time |
 | **Stood still** | For 120 s never more than **2 Blocks** from the place where the count began. Whoever gets further away, by themselves or pushed, begins a new count there. Hitting, digging and building do not end it. It counts for each player alone: a friend who walks about still meets Mobs |
 
+- **From step 2 on nothing new comes in front of a back wall that a player built,** lit or not ([back walls](crafting-and-home.md#back-walls-step-2)). In front of a natural one the table holds.
 - **"Stood still" is one rule for two things:** also for [Mobs beaten by traps or helpers](weapons-and-rarity.md#6-drops) that drop only coins. That is when **all** players near the Mob have stood still.
 - **Why 8 s:** the hunting times in the weapons sheet count on 4 of one kind a minute. At 8 s about 7 come in a minute, of two or three kinds.
+
+### The thread on a Mob
+
+By the Game Designer, 2026-12-24, for [#63](https://github.com/edisonmalasan/project-lantern/issues/63). First guesses, not played. It holds for every Mob, unless its own line says otherwise. The parts of bosses have their own rules.
+
+| Question | Answer |
+|---|---|
+| **Which** | Every Mob that can be hit now, up to 6 away with a free line. **Never:** the Downpipe, also while it leans out, and whatever is rooted. It counts as taking part in the fight if you hold one for 1 s or pull it |
+| **Choosing it** | As with a friend: a hook or a Block goes first, unless you point at the Mob with the mouse or right stick (10 degrees). Without that a Mob is taken only if there is nothing else. So a Mob never steals your swing |
+| **What it does to you** | You swing from one that floats or flies and is at least 1 wide and 1.5 high: the Moth Lamp, for example. A smaller one, or one on the ground, does not move you |
+| **What holding does** | It walks, floats and hops **at half speed.** While it wants to flee it stays where it is. Its attacks stay as they are: a rush is as fast and as far as its warning says. Mini bosses are not slowed |
+| **How long** | As long as you like, to 9 away. It also ends when the Mob goes into the ground or into a pipe, or is beaten; and whenever a thread ends otherwise: knockback, falling, healing |
+| **Two hold the same one** | Allowed. The slowing does not add up |
+| **A tap** | Pulls it straight towards you in 0.3 s: **4 Blocks; a large one (1.6 wide or more) 2;** mini bosses and bosses not at all. It stops at a solid Block and 1.2 before you. Then it falls, if there is nothing under it: into a pit, or onto your ledge |
+| **A tap in its warning** | Breaks the warning off, if that warning is 1.0 s or shorter. A longer one goes on while it is pulled |
+| **A tap in its attack** | Does nothing |
+| **After a pull** | It stands for 0.5 s. **If a warning was broken off, it then begins a new one at once,** without its rest, if it still has somebody to attack |
+| **How often** | One pull every 2 s for each Mob, whoever pulls, counted from the start of the pull. A tap that did nothing does not count |
+
+**Nobody can keep a Mob helpless:** pull 0.3, standing 0.5 and a warning of at most 1.0 make 1.8 s, so its attack always begins before the next pull.
+
+- **Silt Diver, and every Mob that digs:** a tap while it sits above the ground after its burst drags it out. It is pulled as usual, and then **lies there for 3 s** and can neither dig nor attack. Further pulls move it but do not begin the 3 s again; only after its next burst can it be dragged out anew. On firm ground it stays helpless after that too, as [its own sheet](#the-silt-diver-the-moth-lamp-and-the-button-thief-in-detail) says. Holding alone does not keep it up: it dives, and the thread ends.
+- **Button Thief:** held, it cannot run. Its 12 s go on, so it gives up in the end. A pull does not make it drop anything. Frozen as luggage it can be pulled too, and stays frozen.
+- **Wick Snipper:** at the first moment of its snap, every **held** thread that crosses the 3 Blocks of the snap is cut, whatever it holds: hook, Block, friend or Mob. The thread ends at once, and that player's thread takes hold of nothing for 1 s. **Whoever is in the air gets their dash back,** so that nobody is left without an answer. Let go during its warning, and nothing happens. Pulls are too short to be cut.
 
 ### Pipe mouths
 
@@ -167,7 +192,35 @@ By the Game Designer, 2026-12-24, for [#52](https://github.com/edisonmalasan/pro
 | Taken away, the owner leaves, the World closes | Straight back to the owner |
 | After giving up | Rests 10 s, then it may steal again |
 | Drops | Coins, 1 to 3 buttons, Button Mice 1 in 10. No second thing |
-| The thread | Once the thread can hold a Mob, a Thief that is held cannot run |
+| The thread | A Thief that is held [cannot run](#the-thread-on-a-mob) |
+
+#### As the Dim falls
+
+On the surface only; underground nothing changes. Seconds are counted from the start of the Dim, on the World's clock.
+
+| When | At most near one player | One comes every | Mobs of the dark |
+|---|---|---|---|
+| second 0 | 3 | 15 s | no |
+| second 10 | 4 | 12.7 s | no |
+| second 15 | 4 | 11.5 s | **from now** |
+| second 20 | 5 | 10.3 s | yes |
+| second 30 | 5 | 8 s | yes |
+
+The time between two shrinks evenly. Whoever is waiting for the next one never waits longer than the time that counts now. **At the first moment of the Bright** all numbers of the lit surface count at once. Nobody disappears: those above 3 stay until they are beaten or left behind, and no new one comes before there are fewer than 3.
+
+#### As the Dim falls
+
+On the surface only; underground nothing changes. Seconds are counted from the start of the Dim, on the World's clock.
+
+| When | At most near one player | One comes every | Mobs of the dark |
+|---|---|---|---|
+| second 0 | 3 | 15 s | no |
+| second 10 | 4 | 12.7 s | no |
+| second 15 | 4 | 11.5 s | **from now** |
+| second 20 | 5 | 10.3 s | yes |
+| second 30 | 5 | 8 s | yes |
+
+The time between two shrinks evenly. Whoever is waiting for the next one never waits longer than the time that counts now. **At the first moment of the Bright** all numbers of the lit surface count at once. Nobody disappears: those above 3 stay until they are beaten or left behind, and no new one comes before there are fewer than 3.
 
 **Mobs of the dark** (Moth Lamp and Button Thief) never come on the lit surface: only underground, and on the surface in the Dim or, once there is weather, in a Soot fog. One that is already there when it gets light stays until it is taken away as any other.
 
@@ -195,7 +248,7 @@ The lost things are **not Mobs until they are cross.** Calm ones cannot be hurt:
 | A pair counts | When the two touch, or stand within 1 Block for 0.5 s |
 | Tickets | 1 for each player for a pair, 2 when two players brought the twins |
 | The Other Boot | From a Cross Boot, 2 in 25, certain at the 25th |
-| At the stall | One Outfit piece 5 tickets · The Other Boot 10 · *Odd Glove*, the pet, 15. Open until dawn, also after Lost Property |
+| At the stall | One Outfit piece 5 tickets · The Other Boot 10 · *Odd Glove*, the pet, 15. Open until dawn, also after Lost Property. **In step 2 only The Other Boot is on sale:** Outfit pieces come in step 3, the pet in 4. Both hang there already with a card, "soon", and tickets keep for good |
 
 ### Step 3: the Glass Cave and the Sunk Ballroom
 

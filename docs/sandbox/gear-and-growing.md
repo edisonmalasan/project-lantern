@@ -349,7 +349,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | Who | *Chalk Marks* (this Mob, beaten), *Head Count* (Mobs near), *Peep Glass* (a rare Mob or golden animal near) | **Guest List** |
 | What | *Float Bell* (fishing number), *Damage Dial* (damage a second), *Ore Whistle* (the best ore within [a screen](world.md#what-a-screen-is-in-blocks)) | **Toolbox Lid** |
 
-**Where the twelve come from:** eleven are made at the Workbench, two metals and one small thing each, so you can have most of them long before the tree ([recipes](crafting-and-home.md#6-everything-else-you-can-make)): *Hour hand, Plumb line, Compass Pin* in step 2, *Ribbon gauge, Chalk Marks, Moon Glass, Small Vane* 3, *Head Count, Damage Dial* 4, *Float Bell* 5, *Ore Whistle* 6. The *Peep Glass* is the notebook's prize for 40%.
+**Where the twelve come from:** eleven are made at the Workbench, two metals and one small thing each, so you can have most of them long before the tree ([recipes](crafting-and-home.md#6-everything-else-you-can-make)): the first nine in step 4, together with the lines that show them (*Hour hand, Plumb line, Compass Pin, Ribbon gauge, Chalk Marks, Moon Glass, Small Vane, Head Count, Damage Dial*), *Float Bell* 5, *Ore Whistle* 6. The *Peep Glass* is the notebook's prize for 40%.
 
 | Step | Name | From | New in it |
 |---|---|---|---|

@@ -179,12 +179,6 @@ old = 'MobPlace.LitSurface => 3,'
 new = 'MobPlace.LitSurface => 4,'
 
 [[break]]
-name = "5 in the Dim or underground"
-file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'MobPlace.DimOrUnderground => 5,'
-new = 'MobPlace.DimOrUnderground => 4,'
-
-[[break]]
 name = "7 deep down"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
 old = 'MobPlace.Deep => 7,'

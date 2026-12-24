@@ -58,8 +58,15 @@ namespace Lantern.Rules
         /// <summary>A thread can be tied to it, while it is neither in the ground nor in a pipe.</summary>
         public readonly bool HoldsThread;
 
-        /// <summary>Whether it may come to a Spot that is such a place.</summary>
-        public bool MayComeIn(MobPlace place) => !(IsOfTheDark && place == MobPlace.LitSurface);
+        // From when on the surface in the Dim is dark enough for a Mob of the dark, in WorldClock.Dimness.
+        private const float DarkOnesFrom = 0.5f;
+
+        /// <summary>
+        /// Whether it may come to a Spot that is such a place. For a Spot on the surface, dimness is
+        /// WorldClock.Dimness: as the Dim falls, a Mob of the dark waits until it is half dark.
+        /// </summary>
+        public bool MayComeIn(MobPlace place, float dimness = 1) => !(IsOfTheDark
+            && (place == MobPlace.LitSurface || place == MobPlace.DimOrUnderground && dimness < DarkOnesFrom));
 
         /// <summary>How far it sees a player here.</summary>
         public float SightIn(bool dark) => dark ? Sight * DarkSight : Sight;

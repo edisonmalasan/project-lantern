@@ -178,6 +178,8 @@ The **hammer** steps a Block round: full → half (bottom) → slope rising righ
 | Roller | 3 × 3 |
 | Scraper | Takes paint and coating off, and returns nothing |
 
+**What Peg sells from step 2:** 15 colours, the 12 plain ones (1 to 12) with Chalk, Ash and Soot. Brush, roller and scraper come free with the first pot. The 12 deep ones are Smudge's, from step 6.
+
 **Colours:** 12 hues, each plain and deep, with white, grey and black: **27**. **None is a danger colour** (red, pink, violet, orange keep to warnings; our hues leave them free).
 
 #### The 27 colours
