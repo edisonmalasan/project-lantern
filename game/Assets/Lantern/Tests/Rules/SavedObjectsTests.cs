@@ -298,6 +298,21 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(opened.Plan, "Nobody made it.");
         }
 
+        [Test]
+        public void APipeMouthWithABlockInItIsSavedWithBoth()
+        {
+            var saved = new SavedWorld(Id, "Old Harbour", new World(60, 50));
+            var mouth = new Spot(21, 5);
+            saved.World[new Spot(20, 5)] = new Block(BlockKind.Stone);
+            saved.Objects.Put(new WorldObject(ObjectKind.PipeMouth, mouth));
+            saved.World[mouth] = default(Block).Placed(BlockKind.Stone);
+
+            SavedWorld opened = Reopened(saved);
+
+            Assert.AreEqual(saved.World[mouth], opened.World[mouth]);
+            Assert.AreEqual(ObjectKind.PipeMouth, opened.Objects[mouth].Kind);
+        }
+
         private static MadeWorld made;
 
         // Its seed is easy to find in a file.
@@ -395,6 +410,50 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(17, opened.World.SkyFrom);
         }
 
+        private static void IsDamaged(byte[] file, string what)
+        {
+            var disk = new PretendDisk(new Dictionary<string, byte[]> { [Name] = file });
+            Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id), what).Why, what);
+        }
+
+        private static byte[] FileOf(SavedWorld world)
+        {
+            var disk = new PretendDisk();
+            new Saves(disk).Save(world, Evening);
+            return disk.Files[Name];
+        }
+
+        [Test]
+        public void APlanWithFewerThanNoneOfSomethingIsDamage()
+        {
+            SavedWorld world = Third();
+            foreach (IList list in new IList[] { world.Plan.Houses, world.Plan.Reserved, world.Plan.Entrances, world.Plan.MobStretches,
+                world.Plan.SiltBeds, world.Plan.StreamBeds, world.Plan.Chambers, world.Plan.Ways, world.Plan.Finds })
+                list.Clear();
+            byte[] file = FileOf(world);
+
+            // Nine empty lists, two Spots and the check number are the end of it.
+            for (int list = 1; list <= 9; list++)
+            {
+                int at = file.Length - 4 - 16 - 4 * list;
+                Assert.AreEqual(0, BitConverter.ToInt32(file, at));
+                IsDamaged(Changed(file, bytes => BitConverter.GetBytes(-1).CopyTo(bytes, at)), $"list {list} from the end");
+            }
+        }
+
+        [Test]
+        public void YesAndNoInAPlanAreOneAndNothingAndAllElseIsDamage()
+        {
+            byte[] file = FileOf(Third());
+            // Before the end: the find with its count, the way, their count, the ledge with its count, the chamber's two.
+            int shaft = file.Length - 4 - 16 - 17 - 1, small = shaft - 16 - 4 - 20 - 1, upper = small - 1;
+            Assert.AreEqual((1, 0, 1), ((int)file[shaft], (int)file[small], (int)file[upper]));
+
+            foreach (int at in new[] { shaft, small, upper })
+                foreach (byte wrong in new byte[] { 2, 255 })
+                    IsDamaged(Changed(file, bytes => bytes[at] = wrong), $"{wrong} at {at}");
+        }
+
         [Test]
         public void ObjectsOfOneChunkTwiceOrNotInOrderAreDamage()
         {
@@ -427,6 +486,10 @@ namespace Lantern.Tests.Rules
             // The first Chunk twice, though there is room for both pots.
             disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(Part(First)).Concat(FirstPart(Written(1, Pot, 5, 1, 1, 0))).Append((byte)0));
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "twice");
+            IsDamaged(Closed(start.Concat(End(-1))), "fewer than none");
+            // Though nothing stands there.
+            foreach (Chunk outside in new[] { new Chunk(2, 0), new Chunk(0, 2) })
+                IsDamaged(Closed(start.Concat(End(1, outside))), $"{outside} is not in this World");
             // Nothing follows this number, so nothing else can be wrong.
             disk.Files[Name] = Closed(start.Concat(End(1, Above).SkipLast(1)).Append((byte)2));
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "a Plan of another kind");

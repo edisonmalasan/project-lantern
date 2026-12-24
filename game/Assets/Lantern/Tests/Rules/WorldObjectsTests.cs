@@ -265,6 +265,32 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlockMayBePutIntoAPipeMouthButNoFurniture()
+        {
+            Draw("....", "#...", "####");
+            var mouth = new Spot(1, 1);
+            objects.Put(new WorldObject(ObjectKind.PipeMouth, mouth));
+            Assert.IsFalse(objects.IsProtected(mouth));
+            Assert.AreEqual(Refusal.Taken, MayPlace(ObjectKind.Chair, 1, 1));
+
+            world[mouth] = new Block(BlockKind.Stone);
+            Assert.IsFalse(objects.IsProtected(mouth), "The Block may be dug out again.");
+            Assert.IsTrue(objects.IsProtected(new Spot(0, 1)), "the wall that carries it");
+            Assert.AreEqual(ObjectKind.PipeMouth, objects[mouth].Kind);
+        }
+
+        [Test]
+        public void WhatIsSwitchedOffIsNoGround()
+        {
+            Draw("....", "....", "####");
+            world[new Spot(1, 0)] = world[new Spot(1, 0)].Switched(true);
+
+            Assert.AreEqual(Refusal.NothingToHoldOn, MayPlace(ObjectKind.Chair, 1, 1));
+            world[new Spot(1, 0)] = world[new Spot(1, 0)].Switched(false);
+            Assert.AreEqual(Refusal.None, MayPlace(ObjectKind.Chair, 1, 1));
+        }
+
+        [Test]
         public void TheStreetLampIsDugOutOfItsBlockAndThenKeepsItsPlace()
         {
             Draw("###", "###", "###");

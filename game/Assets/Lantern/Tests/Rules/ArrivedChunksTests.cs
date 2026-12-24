@@ -39,6 +39,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AGuestWhoComesLateGetsAPipeMouthWithTheBlockInIt()
+        {
+            var mouth = new Spot(40, 70);
+            truth[new Spot(39, 70)] = new Block(BlockKind.Stone);
+            trueObjects.Put(new WorldObject(ObjectKind.PipeMouth, mouth));
+            truth[mouth] = default(Block).Placed(BlockKind.Stone);
+
+            Arrive(new Chunk(1, 2));
+
+            Assert.AreEqual(truth[mouth], mine[mouth]);
+            Assert.AreEqual(ObjectKind.PipeMouth, myObjects[mouth].Kind);
+        }
+
+        [Test]
         public void GroundThatHasNotArrivedIsUnknownNotAir()
         {
             var there = new Spot(40, 70);

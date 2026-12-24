@@ -269,6 +269,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void APipeMouthIsShutWithABlockAndThereAgainWhenItIsDugOut()
+        {
+            var wall = new Spot(13, 10);
+            world[wall] = new Block(BlockKind.Stone);
+            var objects = new WorldObjects(world);
+            objects.Put(new WorldObject(ObjectKind.PipeMouth, Free));
+            var loose = new LooseItems();
+            host = new BlockHost(world, objects, loose);
+
+            Assert.AreEqual(Refusal.None, host.Decide(Wick, Place(1), Player, Nobody).Refusal);
+            Assert.IsTrue(PipeMouths.IsShut(world, Free));
+            Assert.AreEqual(Refusal.Protected, host.Decide(Wick, BlockRequest.Dig(2, wall, Player.X, Player.Y, 1, world[wall]), Player, Nobody).Refusal);
+
+            Assert.AreEqual(Refusal.None, host.Decide(Wick, BlockRequest.Dig(3, Free, Player.X, Player.Y, 1, world[Free]), Player, Nobody).Refusal);
+            Assert.IsFalse(PipeMouths.IsShut(world, Free));
+            Assert.AreEqual(ObjectKind.PipeMouth, objects[Free].Kind);
+            Assert.AreEqual(new Stack(ItemKind.Stone, 1), loose[loose.Ids.Single()], "only the Block");
+        }
+
+        [Test]
         public void SomebodyElseInTheSpotStopsAPlacing()
         {
             var there = new Body(12.5f, 10.4f, 0.8f, 0.8f);
