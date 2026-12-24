@@ -289,6 +289,102 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentOutOfRangeException>(() => light.Update(Middle, 10, 10, new LightSource[0], wrong));
         }
 
+        // The ticket: "your own circle grows with your Light". A Lantern Spirit holds 9 today.
+        [Test]
+        public void ASpiritsCircleReachesFourBlocksWithoutLightAndEightWithAllOfIt()
+        {
+            Light none = Worked(new World(80, 60), LightSource.Spirit(Middle, light: 0, mostLight: 9));
+            Light full = Worked(new World(80, 60), LightSource.Spirit(Middle, light: 9, mostLight: 9));
+
+            Assert.Greater(none[new Spot(44, 30)], 0);
+            Assert.AreEqual(0, none[new Spot(45, 30)]);
+            Assert.Greater(full[new Spot(48, 30)], 0);
+            Assert.AreEqual(0, full[new Spot(49, 30)]);
+        }
+
+        [Test]
+        public void EveryBitOfLightMakesTheCircleBrighterAtItsRim()
+        {
+            var atFour = new List<int>();
+            for (int light = 0; light <= 9; light++)
+                atFour.Add(Worked(new World(80, 60), LightSource.Spirit(Middle, light, 9))[new Spot(44, 30)]);
+
+            Assert.AreEqual(new[] { 10, 14, 18, 23, 27, 32, 36, 41, 45, 50 }, atFour);
+        }
+
+        [TestCase(-5, 9, 10)]
+        [TestCase(20, 9, 50)]
+        [TestCase(int.MaxValue, int.MaxValue, 50)]
+        public void LightBelowNothingOrAboveTheMostCountsAsThese(int light, int most, int expected)
+        {
+            Assert.AreEqual(expected, Worked(new World(80, 60), LightSource.Spirit(Middle, light, most))[new Spot(44, 30)]);
+        }
+
+        [Test]
+        public void ASpiritHoldsSomeLightAtMost([Values(0, -1)] int wrong)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => LightSource.Spirit(Middle, 0, wrong));
+        }
+
+        [Test]
+        public void ALampcapReachesThreeBlocks()
+        {
+            Light light = Worked(new World(80, 60), LightSource.Lampcap(Middle));
+
+            Assert.AreEqual(10, light[new Spot(43, 30)]);
+            Assert.AreEqual(0, light[new Spot(44, 30)]);
+        }
+
+        [TestCase(0)]
+        [TestCase(8)]
+        [TestCase(32)]
+        public void AnythingElseReachesAsFarAsItSays(int blocks)
+        {
+            Light light = Worked(new World(80, 60), LightSource.Round(Middle, blocks));
+
+            Assert.AreEqual(10, light[new Spot(40 + blocks, 30)]);
+            Assert.AreEqual(0, light[new Spot(41 + blocks, 30)]);
+        }
+
+        [Test]
+        public void NothingReachesLessThanNothingOrFurtherThanTheLimit([Values(-1, 33)] int wrong)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => LightSource.Round(Middle, wrong));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new Light(new World(80, 60), glowOf: kind => wrong));
+        }
+
+        [Test]
+        public void NoBlockOfTheGameGlowsYet()
+        {
+            foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
+            {
+                var world = new World(80, 60);
+                world[Middle] = new Block(kind);
+
+                Light light = Worked(world);
+
+                Assert.AreEqual(0, light[Middle], kind.ToString());
+                Assert.AreEqual(0, light[new Spot(41, 30)], kind.ToString());
+            }
+        }
+
+        // With a table of its own, as the game has no glowing Block yet: here timber glows 3 Blocks far.
+        [Test]
+        public void AGlowingBlockShinesAsFarAsItsKindSaysAndTakesWhatAirTakes()
+        {
+            var world = new World(80, 60);
+            world[Middle] = new Block(BlockKind.Timber);
+            var light = new Light(world, glowOf: kind => kind == BlockKind.Timber ? 3 : 0);
+
+            light.Update(new Spot(43, 30), 3, 1, new LightSource[0], 0);
+
+            Assert.AreEqual(10, light[new Spot(43, 30)]);
+            Assert.AreEqual(0, light[new Spot(44, 30)]);
+
+            light.Update(new Spot(40, 30), 8, 1, new[] { LightSource.Lamp(new Spot(34, 30)) }, 0);
+            Assert.AreEqual(50, light[new Spot(42, 30)], "the lamp's light goes through it as through air");
+        }
+
         /// <summary>Ground up to row 29 with a back wall behind it, and the open sky above.</summary>
         private static World Surface()
         {

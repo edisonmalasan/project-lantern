@@ -16,6 +16,9 @@ namespace Lantern.Rules
 
         private readonly World world;
         private readonly int skyFrom;
+        // For each kind of Block, how strong it shines by itself, and the strongest of these.
+        private readonly int[] glow;
+        private readonly int mostGlow;
 
         // The rectangle the caller named.
         private Spot corner;
@@ -28,10 +31,24 @@ namespace Lantern.Rules
         private int[] level;
         private List<int>[] buckets;
 
-        public Light(World world, int skyFrom = 0)
+        /// <summary>
+        /// skyFrom is the lowest row that daylight is born in, so that a back wall missing deep down lets no sky in.
+        /// glowOf says how far each kind of Block shines by itself; none of the game's does yet.
+        /// </summary>
+        public Light(World world, int skyFrom = 0, Func<BlockKind, int> glowOf = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.skyFrom = skyFrom;
+            var kinds = (BlockKind[])Enum.GetValues(typeof(BlockKind));
+            glow = new int[kinds.Length];
+            foreach (BlockKind kind in kinds)
+            {
+                int reach = kind == BlockKind.None || glowOf == null ? 0 : glowOf(kind);
+                if (reach < 0 || reach > MostReach)
+                    throw new ArgumentOutOfRangeException(nameof(glowOf), reach, "Light reaches 0 to 32 Blocks.");
+                glow[(int)kind] = reach == 0 ? 0 : (reach + 1) * Air;
+                mostGlow = Math.Max(mostGlow, glow[(int)kind]);
+            }
         }
 
         public void Update(Spot corner, int width, int height, IEnumerable<LightSource> sources, int daylight)
@@ -46,7 +63,7 @@ namespace Lantern.Rules
                 throw new ArgumentOutOfRangeException(nameof(daylight), daylight, "Daylight reaches 0 to 32 Blocks.");
             var shining = new List<LightSource>(sources);
             int sky = daylight == 0 ? 0 : (daylight + 1) * Air;
-            int most = sky;
+            int most = Math.Max(sky, mostGlow);
             foreach (LightSource source in shining)
                 most = Math.Max(most, source.Strength);
 
@@ -66,10 +83,13 @@ namespace Lantern.Rules
             {
                 var spot = new Spot(left + i % across, bottom + i / across);
                 Block block = world[spot];
-                take[i] = TakeOf(block);
+                int shines = glow[(int)block.Kind];
+                // What glows takes what air takes, or it would be in its own way.
+                take[i] = shines > 0 ? Air : TakeOf(block);
+                level[i] = shines;
                 // Daylight is born in open air: nothing in front, no back wall behind.
-                if (take[i] == Air && block.Wall == WallKind.None && spot.Y >= skyFrom)
-                    level[i] = sky;
+                if (TakeOf(block) == Air && block.Wall == WallKind.None && spot.Y >= skyFrom)
+                    level[i] = Math.Max(level[i], sky);
             }
             foreach (LightSource source in shining)
                 if (Holds(source.At))
