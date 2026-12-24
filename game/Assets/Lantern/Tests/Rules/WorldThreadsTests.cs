@@ -98,6 +98,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.Hold(ThreadEnd.OnObject(new Spot(158, Ground + 2)), reed.Body);
             Play(0.3);
             Assert.AreEqual(OnLampPost, host.ThreadOf(1));
+            AssertTheSameThreads(reed);
         }
 
         [Test]
@@ -108,6 +109,8 @@ namespace Lantern.Tests.Rules
             truth[new Spot(163, Ceiling - 1)] = new Block(BlockKind.Stone);
             objects.Put(new WorldObject(ItemKind.Lamp, new Spot(162, Ground)));
             objects.Put(new WorldObject(ItemKind.Hook, new Spot(166, Ceiling - 1)));
+            // Behind that stone.
+            objects.Put(new WorldObject(ItemKind.Hook, new Spot(164, Ceiling - 1)));
             Connect(3);
             Pc reed = Joined(1);
             Joined(2, 180.7f);
@@ -123,6 +126,7 @@ namespace Lantern.Tests.Rules
                 (ThreadEnd.OnObject(new Spot(161, Ground)), Refusal.NothingThere),
                 (ThreadEnd.OnObject(new Spot(162, Ground)), Refusal.HoldsNoThread),
                 (ThreadEnd.OnObject(new Spot(166, Ceiling - 1)), Refusal.TooFar),
+                (ThreadEnd.OnObject(new Spot(164, Ceiling - 1)), Refusal.HoldsNoThread),
                 (ThreadEnd.OnPlayer(1), Refusal.NothingThere),
                 (ThreadEnd.OnPlayer(3), Refusal.NothingThere),
                 (ThreadEnd.OnPlayer(9), Refusal.NothingThere),
@@ -144,6 +148,8 @@ namespace Lantern.Tests.Rules
             ARoomToSwingIn();
             // 5.9 from the middle of the hook, 19.8 from the friend, 9.8 from the Mob.
             objects.Put(new WorldObject(ItemKind.Hook, new Spot(165, Ceiling - 1)));
+            // A thread goes through a Platform.
+            truth[new Spot(164, Ground + 2)] = new Block(BlockKind.Timber, BlockShape.Platform);
             Pc reed = Joined(1);
             Joined(2, 180.3f);
             Holds(reed, ThreadEnd.OnObject(new Spot(165, Ceiling - 1)));
@@ -258,6 +264,25 @@ namespace Lantern.Tests.Rules
                 Assert.IsTrue(host.ThreadOf(1).IsNothing, end.ToString());
                 foreach (Pc pc in pcs)
                     AssertTheSameThreads(pc);
+            }
+        }
+
+        [Test]
+        public void AThreadOnAMobEndsBeforeTheMobIsGone()
+        {
+            Pc reed = Joined(1);
+            int moth = Moth(161), diver = Mobs.Add(new MobState(MobKind.SiltDiver, 161, Ground + 0.5f, true));
+            foreach ((int mob, Action goes) in new (int, Action)[]
+            {
+                (moth, () => host.MobTakenAway(moth)), (diver, () => Mobs.Set(diver, Mobs[diver].Doing(MobAct.Hidden, now)))
+            })
+            {
+                Holds(reed, ThreadEnd.OnMob(mob));
+                int sent = reed.ToGuest.Sent.Count;
+                goes();
+                Assert.IsTrue(host.ThreadOf(1).IsNothing, "at once, for whoever comes in now");
+                Assert.AreEqual(79, reed.ToGuest.Sent[sent][0], "the thread first, then the news of the Mob");
+                Assert.AreEqual(2, reed.ToGuest.Sent.Count - sent);
             }
         }
 
@@ -378,6 +403,43 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { ThreadLoss.Ended }, wicks);
             foreach (Pc pc in pcs)
                 AssertTheSameThreads(pc);
+        }
+
+        [Test]
+        public void OfTwoWhoPullEachOtherAtOnceOnlyTheFirstDoes()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            int pulls = 0;
+            host.Pulled += (end, by) => pulls++;
+            for (int i = 1; i <= 10; i++)
+            {
+                reed.Guest.Pull(ThreadEnd.OnPlayer(2), reed.Body);
+                wick.Guest.Pull(ThreadEnd.OnPlayer(1), wick.Body);
+                Play(0.4);
+                Assert.AreEqual(i, pulls);
+                CollectionAssert.AreEquivalent(new[] { Refusal.None, Refusal.NotYet }, new[] { LastAnswer(reed), LastAnswer(wick) });
+                Play(1.6);
+            }
+        }
+
+        [Test]
+        public void WhoIsPulledPullsNobodyUntilItIsOver()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            Joined(3, 162.5f);
+            int moth = Moth(161);
+            reed.Guest.Pull(ThreadEnd.OnPlayer(2), reed.Body);
+            Play(0.2);
+            foreach (ThreadEnd end in new[] { ThreadEnd.OnPlayer(3), ThreadEnd.OnMob(moth) })
+            {
+                wick.Guest.Pull(end, wick.Body);
+                Play(0.2);
+                Assert.AreEqual(Refusal.NotYet, LastAnswer(wick), end.ToString());
+            }
+            wick.Guest.ShakeOff(wick.Body);
+            wick.Guest.Pull(ThreadEnd.OnPlayer(3), wick.Body);
+            Play(0.2);
+            Assert.AreEqual(Refusal.None, LastAnswer(wick));
         }
 
         [Test]
@@ -585,6 +647,44 @@ namespace Lantern.Tests.Rules
             Holds(reed, OnHook);
         }
 
+        [Test]
+        public void ACutIsKnownAsOneThoughTheyTookHoldOfAnotherMeanwhile()
+        {
+            ARoomToSwingIn();
+            Pc reed = Joined(1);
+            Holds(reed, OnCeiling);
+            List<ThreadLoss> losses = Losses(reed);
+            host.CutThread(1);
+            reed.Guest.Hold(OnHook, reed.Body);
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { ThreadLoss.Cut }, losses);
+            AssertTheSameThreads(reed);
+            HoldsNot(reed, OnHook, Refusal.NotYet);
+
+            // Their line stands still until they may hold again: so it holds, and the cut is forgotten.
+            Play(2);
+            Holds(reed, OnCeiling);
+            losses.Clear();
+            host.CutThread(1);
+            reed.ToHost.StandStillUntil(now + 1.1);
+            reed.Guest.Hold(OnHook, reed.Body);
+            Play(1.4);
+            Assert.IsEmpty(losses);
+            AssertTheSameThreads(reed);
+            Assert.AreEqual(OnHook, reed.Guest.Held);
+            HoldsNot(reed, ThreadEnd.OnMob(99), Refusal.NothingThere);
+
+            // They let go before they heard of it: what is refused later has nothing to do with the cut.
+            Play(2);
+            Holds(reed, OnCeiling);
+            host.CutThread(1);
+            reed.Guest.Hold(OnHook, reed.Body);
+            Play(0.1);
+            reed.Guest.LetGo(reed.Body);
+            Play(0.3);
+            HoldsNot(reed, OnHook, Refusal.NotYet);
+        }
+
         // ---- What cannot be
 
         [Test]
@@ -777,7 +877,7 @@ namespace Lantern.Tests.Rules
             {
                 0 => ThreadEnd.OnBlock(new Spot(156 + random.Next(11), Ceiling), CellSide.Bottom),
                 1 => OnHook,
-                2 => OnLampPost,
+                2 => ThreadEnd.OnObject(new Spot(OnLampPost.Spot.X, Ground + random.Next(3))),
                 3 => ThreadEnd.OnPlayer(1 + random.Next(4)),
                 _ => ThreadEnd.OnMob(Mobs.Ids.First())
             };
