@@ -2,9 +2,42 @@ using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
+    /// <summary>When the Host tries to let a Mob come for one player. One for each player.</summary>
     public sealed class SpawnClock
     {
-        public bool Passes(double seconds, int player, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs) => false;
-        public void FoundNoPlace() { }
+        /// <summary>Seconds between two, on the lit surface, in the Dim or underground, and deep down.</summary>
+        public const double LitEvery = 15, DimEvery = 8, DeepEvery = 6;
+
+        /// <summary>Where no place was found, the next try is this much later.</summary>
+        public const double TryAgainAfter = 1;
+
+        private double waited;
+        private bool noPlace;
+
+        /// <summary>
+        /// So many seconds have passed. True: try now for players[player]. The wait counts only while they are below
+        /// their number and have not stood still, and starts over when that is not so.
+        /// </summary>
+        public bool Passes(double seconds, int player, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs)
+        {
+            if (players[player].HasStoodStill || !MobSpawning.HasRoom(player, players, mobs))
+            {
+                waited = 0;
+                noPlace = false;
+                return false;
+            }
+            waited += seconds;
+            if (waited < (noPlace ? TryAgainAfter : Every(players[player].Place)))
+                return false;
+            waited = 0;
+            noPlace = false;
+            return true;
+        }
+
+        /// <summary>The try found no Spot.</summary>
+        public void FoundNoPlace() => noPlace = true;
+
+        private static double Every(MobPlace place) =>
+            place == MobPlace.LitSurface ? LitEvery : place == MobPlace.DimOrUnderground ? DimEvery : DeepEvery;
     }
 }
