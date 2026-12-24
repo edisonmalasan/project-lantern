@@ -574,7 +574,7 @@ These are the rules the Level Designer builds the mobs on (#29).
 
 **Things you can only hunt now and then:** a Mob that comes only in one kind of weather or World Event drops its special thing **twice as often** as its Rarity says, and the thing **also has a recipe** from what that Mob always drops, at half the usual amount. The first is the Storm Rooster: 1 in 25, certain at the 50th, or 30 storm cloth and 10 vane feathers. That is about 15 Gale Coats, by which time nearly half of all players will have been lucky anyway (calculated: 46%). The count and the cloth both last from one Gale to the next.
 
-**What a find holds** (for the quotas in the World sheet)
+**What a find holds** (for the quotas in the World sheet). Every amount and odd: [what a pot and a chest hold](finds.md)
 
 | Find | About every | Holds |
 |---|---|---|

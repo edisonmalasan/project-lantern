@@ -108,7 +108,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Was in the middle of:** getting off.
 - **Says:** *"Is it still turning, or is it me?"* · *"Hold on tight. That's all I know."*
 - **Comes when:** Once Around is beaten. Giddy steps down from the roof and walks home in a curve.
-- **Does:** saddles and colours for everything you ride and for carts. Sells the Folding Wheel's plan to whoever has none. Keeps your rides: whistle at the stable door, and see them all.
+- **Does:** saddles and colours for everything you ride and for carts. Sells the Folding Wheel to whoever has none. Keeps your rides: whistle at the stable door, and see them all. [Prices](crafting-and-home.md#who-sells-what-steps-5-to-8).
 - **Likes:** the Wheelhouse, "it feels right" · Tam. **Throws:** a horseshoe, in a curve. **Second look:** striped like a barley-sugar pole.
 
 ### Bellow · step 7a · steam and cleaning
