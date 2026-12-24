@@ -64,9 +64,13 @@ namespace Lantern.Rules
 
         public BossState For(int players) => new BossState(Boss, Place, Phase, Since, players, Health, PartHealth);
 
-        /// <summary>Whether at most the numbers of its health differ, which may wait a moment.</summary>
+        /// <summary>
+        /// Whether at most the numbers of its health differ, which may wait a moment. told may also be a state that nobody
+        /// can make, all zeros.
+        /// </summary>
         internal bool IsOnlyHurtSince(BossState told) =>
-            (PartHealth == 0) == (told.PartHealth == 0) && With(0, 0).Equals(told.With(0, 0));
+            (PartHealth == 0) == (told.PartHealth == 0) && Place.Equals(told.Place)
+            && (Phase, Since, Players) == (told.Phase, told.Since, told.Players);
     }
 
     /// <summary>

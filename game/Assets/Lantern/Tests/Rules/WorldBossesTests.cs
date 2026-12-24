@@ -51,7 +51,8 @@ namespace Lantern.Tests.Rules
             foreach (BossState next in new[]
             {
                 Now.In(BossPhase.Fighting, now + 1), Now.For(2).With(1400, 350), Now.With(1399, 0), Now.In(BossPhase.Lost, now + 2),
-                Now.In(BossPhase.Beaten, now + 3), Now.In(BossPhase.Beaten, now + 4), Now.In(BossPhase.Waiting, now + 5)
+                Now.In(BossPhase.Beaten, now + 3), Now.In(BossPhase.Beaten, now + 4), Now.In(BossPhase.Waiting, now + 5),
+                new BossState(Hush.Number, new Area(145, Ground - 2, 32, 18), BossPhase.Waiting, now + 5, 1, 1050, 262)
             })
             {
                 host.SetBoss(next);
@@ -69,14 +70,15 @@ namespace Lantern.Tests.Rules
 
         // As one that was beaten before the World was closed, or that has no Boss Part at all.
         [Test]
-        public void ANewBossWithoutAPartIsToldAtOnceToo([Values(0, 1, 65535)] int number)
+        public void ANewBossWithoutAPartIsToldAtOnceToo([Values(0, 1, 65535)] int number,
+            [Values(BossPhase.Waiting, BossPhase.Beaten)] BossPhase phase)
         {
             Pc reed = Joined(1), wick = JoinedHere(2, 163.5f, With());
-            var beaten = new BossState(number, HushStands, BossPhase.Beaten, now, 1, 0, 0);
-            host.SetBoss(beaten);
-            Assert.AreEqual(beaten, wick.Guest.Bosses[number]);
-            PlayOneWay();
-            Assert.AreEqual(beaten, reed.Guest.Bosses[number]);
+            var one = new BossState(number, HushStands, phase, now, 1, phase == BossPhase.Beaten ? 0 : 900, 0);
+            host.SetBoss(one);
+            Assert.AreEqual(one, wick.Guest.Bosses[number]);
+            Play(0.5);
+            Assert.AreEqual(one, reed.Guest.Bosses[number]);
             Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == 82), "once");
         }
 

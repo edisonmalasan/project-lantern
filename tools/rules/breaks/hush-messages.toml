@@ -32,14 +32,14 @@ new = ''
 [[break]]
 name = "every change waits its turn"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'if (!(there.Told is BossState told && now.IsOnlyHurtSince(told)))'
-new = 'if (there.Told == null)'
+old = 'if (!now.IsOnlyHurtSince(there.Told))'
+new = 'if (there.ToldNext == 0)'
 
 [[break]]
 name = "every change is said at once"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
 old = '''
-            if (!(there.Told is BossState told && now.IsOnlyHurtSince(told)))
+            if (!now.IsOnlyHurtSince(there.Told))
 '''
 new = ''
 
@@ -519,8 +519,22 @@ new = ''
 [[break]]
 name = "any other change waits its turn"
 file = "game/Assets/Lantern/Rules/BossState.cs"
-old = ' && With(0, 0).Equals(told.With(0, 0))'
+old = '''
+
+            && (Phase, Since, Players) == (told.Phase, told.Since, told.Players)'''
 new = ''
+
+[[break]]
+name = "another place waits its turn"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = ' && Place.Equals(told.Place)'
+new = ''
+
+[[break]]
+name = "a state is made of nothing told"
+file = "game/Assets/Lantern/Rules/BossState.cs"
+old = 'Place.Equals(told.Place)'
+new = 'With(0, 0).Equals(told.With(0, 0))'
 
 [[break]]
 name = "a move below nothing"
