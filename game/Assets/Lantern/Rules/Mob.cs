@@ -10,7 +10,22 @@ namespace Lantern.Rules
         None = 0,
         Trundler = 1,
         WickSnipper = 2,
-        Downpipe = 3
+        Downpipe = 3,
+        SiltDiver = 4,
+        MothLamp = 5,
+        ButtonThief = 6
+    }
+
+    /// <summary>How a Mob gets about.</summary>
+    public enum MobMoves
+    {
+        Walks,
+        /// <summary>Through pipes, from mouth to mouth.</summary>
+        Pipes,
+        /// <summary>Through loose ground.</summary>
+        Digs,
+        /// <summary>Through the air.</summary>
+        Floats
     }
 
     /// <summary>
@@ -30,8 +45,11 @@ namespace Lantern.Rules
         public readonly int Stage, Health, Hits, Hit;
         /// <summary>The room it takes up. For the Downpipe, while it is out of its pipe.</summary>
         public readonly float Width, Height;
-        /// <summary>It goes on its feet. The Downpipe goes through pipes.</summary>
-        public readonly bool Walks;
+        public readonly MobMoves Moves;
+        /// <summary>It goes on its feet.</summary>
+        public bool Walks => Moves == MobMoves.Walks;
+        /// <summary>What its heavy hit takes; 0 if it has none.</summary>
+        public readonly int HeavyHit;
 
         /// <summary>How many Spots it takes up, across and upwards.</summary>
         public int Columns => (int)Math.Ceiling(Width);
@@ -56,9 +74,10 @@ namespace Lantern.Rules
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
             float speed, float warning, float rest, float restAfterWall, float attackFar, float attackSpeed,
             float shotWidth, float sight, float threadSight, int coins, ItemKind material, ItemKind second,
-            ItemKind special, bool walks = true)
+            ItemKind special, MobMoves moves = MobMoves.Walks, int heavyHit = 0)
         {
-            Walks = walks;
+            Moves = moves;
+            HeavyHit = heavyHit;
             Kind = kind;
             Name = name;
             Stage = stage;
@@ -96,7 +115,7 @@ namespace Lantern.Rules
             new Mob(MobKind.Downpipe, "Downpipe", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1,
                 speed: 5, warning: 0.7f, rest: 1.8f, restAfterWall: 1.8f, attackFar: 12, attackSpeed: 6, shotWidth: 1,
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.LeadPipe, second: ItemKind.LeadPipe,
-                special: ItemKind.SpareFuse, walks: false)
+                special: ItemKind.SpareFuse)
         };
 
         public static Mob Of(MobKind kind) => kind > MobKind.None && (int)kind <= All.Length

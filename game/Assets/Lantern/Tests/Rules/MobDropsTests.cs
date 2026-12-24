@@ -8,7 +8,9 @@ namespace Lantern.Tests.Rules
 {
     public sealed class MobDropsTests
     {
-        private static readonly MobKind[] Kinds = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
+        // All that have a second thing of their own.
+        private static readonly MobKind[] Kinds =
+            { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe, MobKind.SiltDiver, MobKind.MothLamp };
 
         [TestCaseSource(nameof(Kinds))]
         public void AMobGivesCoinsMaterialSecondThingAndSpecialThing(MobKind kind)
@@ -102,6 +104,17 @@ namespace Lantern.Tests.Rules
             Loot loot = Loot.Roll(MobDrops.LinesOf(MobKind.Downpipe), new BadLuck(), new Rolls(n => 0), 0);
 
             Assert.AreEqual(2, loot.Things.Count(stack => stack.Kind == ItemKind.LeadPipe));
+        }
+
+        // Its second thing is what it stole, and that is not rolled.
+        [Test]
+        public void TheButtonThiefGivesCoinsMaterialAndSpecialThing()
+        {
+            Mob mob = Mob.Of(MobKind.ButtonThief);
+
+            CollectionAssert.AreEqual(new[] { ItemKind.None, ItemKind.Button, ItemKind.ButtonMice },
+                MobDrops.LinesOf(MobKind.ButtonThief).Select(line => line.Item));
+            Assert.AreEqual(Counter.Mob(mob.Special), MobDrops.LinesOf(MobKind.ButtonThief)[2].Counter);
         }
 
         private static bool Has(Loot loot, ItemKind item) => loot.Things.Any(stack => stack.Kind == item);

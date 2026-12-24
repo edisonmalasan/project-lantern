@@ -64,7 +64,10 @@ namespace Lantern.Rules
         GrumpyBox = 54,
         FeltSoles = 55,
         SecondKnot = 56,
-        SpareFuse = 57
+        SpareFuse = 57,
+        PorchLight = 58,
+        ButtonMice = 59,
+        LamplighterCage = 60
     }
 
     /// <summary>The pages of the bag, in the order in which sorting puts them.</summary>

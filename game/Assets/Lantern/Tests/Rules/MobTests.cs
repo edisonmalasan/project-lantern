@@ -13,17 +13,19 @@ namespace Lantern.Tests.Rules
     /// <summary>The Mobs' numbers, read from the very tables of the sheets, so that neither can change alone.</summary>
     public sealed class MobTests
     {
-        private static readonly MobKind[] Kinds = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
+        private static readonly MobKind[] First = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
+        private static readonly MobKind[] Kinds = First
+            .Concat(new[] { MobKind.SiltDiver, MobKind.MothLamp, MobKind.ButtonThief }).ToArray();
 
         [Test]
-        public void ThereAreTheThreeMobsOfThisStepAndTheirNumbersNeverChange()
+        public void ThereAreTheSixMobsOfThisStepAndTheirNumbersNeverChange()
         {
-            CollectionAssert.AreEqual(new[] { 1, 2, 3 }, Kinds.Select(kind => (int)kind));
+            CollectionAssert.AreEqual(new[] { 1, 2, 3, 4, 5, 6 }, Kinds.Select(kind => (int)kind));
             CollectionAssert.AreEquivalent(Kinds, Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Where(kind => kind != MobKind.None));
             foreach (MobKind kind in Kinds)
                 Assert.AreEqual(kind, Mob.Of(kind).Kind);
             Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of(MobKind.None));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of((MobKind)4));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of((MobKind)7));
         }
 
         // "### ★ 1. Trundler · stage 1 · 30 (3 hits) · 20": the number there is the number here.
@@ -32,7 +34,7 @@ namespace Lantern.Tests.Rules
         {
             Mob mob = Mob.Of(kind);
             string[] entry = Entry((int)kind);
-            Match head = Regex.Match(entry[0], @"\d+\. (.+?) · stage (\d+) · (\d+) \((\d+)(?: hits)?\) · (\d+)$");
+            Match head = Regex.Match(entry[0], @"\d+\. (.+?) · stage (\d+) · (\d+) \((\d+)(?: hits)?\) · (\d+)(?:, heavy (\d+))?$");
             Assert.IsTrue(head.Success, entry[0]);
 
             Assert.AreEqual(head.Groups[1].Value, mob.Name);
@@ -40,8 +42,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Number(head.Groups[3].Value), mob.Health);
             Assert.AreEqual(Number(head.Groups[4].Value), mob.Hits);
             Assert.AreEqual(Number(head.Groups[5].Value), mob.Hit);
+            Assert.AreEqual(head.Groups[6].Success ? Number(head.Groups[6].Value) : 0f, mob.HeavyHit);
             string moves = entry.Single(line => line.StartsWith("- **Moves and attacks:**"));
-            Assert.AreEqual(Number(Found(moves, @"\((\d+\.\d+) s\)")), mob.Warning);
+            Assert.AreEqual(Number(Found(moves, @"(?:\(|, )(\d+\.\d+) s\)")), mob.Warning);
         }
 
         [Test]
@@ -55,7 +58,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void HowItMovesAttacksRestsAndSeesIsAsInTheTable([ValueSource(nameof(Kinds))] MobKind kind)
+        public void HowItMovesAttacksRestsAndSeesIsAsInTheTable([ValueSource(nameof(First))] MobKind kind)
         {
             Mob mob = Mob.Of(kind);
             string[] row = Row("sandbox/mob-numbers.md", "## 2. ", $@"^\| {(int)kind} \|");
@@ -87,6 +90,76 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheSiltDiversLineOfTheTable()
+        {
+            Mob mob = Mob.Of(MobKind.SiltDiver);
+            string[] row = Line(mob);
+
+            Assert.AreEqual(Number(Found(row[2], @"^([\d.]+), under silt$")), mob.Speed);
+            Match burst = Matched(row[3], @"^Bursts up (\d+) high, (\d+) wide$");
+            Assert.AreEqual((Number(burst.Groups[1].Value), Number(burst.Groups[2].Value)), (mob.AttackFar, SiltDiver.BurstWide));
+            Assert.AreEqual(Number(Found(row[4], @"^([\d.]+), above the silt$")), mob.Rest);
+            Match sees = Matched(row[5], @"^(\d+), hears digging (\d+)$");
+            Assert.AreEqual((Number(sees.Groups[1].Value), Number(sees.Groups[2].Value)), (mob.Sight, SiltDiver.DiggingHeard));
+            Assert.AreEqual((0f, 0f, mob.Rest, 0f), (mob.AttackSpeed, mob.ShotWidth, mob.RestAfterWall, mob.ThreadSight));
+        }
+
+        [Test]
+        public void TheMothLampsLineOfTheTable()
+        {
+            Mob mob = Mob.Of(MobKind.MothLamp);
+            string[] row = Line(mob);
+
+            Assert.AreEqual(Number(Found(row[2], @"^([\d.]+), floating$")), mob.Speed);
+            Match fan = Matched(row[3], @"^(\d+) moths, (\d+) degrees wide, at (\d+), (\d+) far$");
+            Assert.AreEqual((Number(fan.Groups[1].Value), Number(fan.Groups[2].Value), Number(fan.Groups[3].Value), Number(fan.Groups[4].Value)),
+                ((float)MothLamp.Moths, MothLamp.FanDegrees, mob.AttackSpeed, mob.AttackFar));
+            Assert.AreEqual(Number(Found(row[4], @"^([\d.]+)$")), mob.Rest);
+            Match sees = Matched(row[5], @"^(\d+), a lamp (\d+)$");
+            Assert.AreEqual((Number(sees.Groups[1].Value), Number(sees.Groups[2].Value)), (mob.Sight, MothLamp.LampSight));
+            Assert.AreEqual((mob.Rest, 0f), (mob.RestAfterWall, mob.ThreadSight));
+        }
+
+        [Test]
+        public void TheButtonThiefsLineOfTheTable()
+        {
+            Mob mob = Mob.Of(MobKind.ButtonThief);
+            string[] row = Line(mob);
+
+            Match speed = Matched(row[2], @"^(\d+); runs away at (\d+)$");
+            Assert.AreEqual((Number(speed.Groups[1].Value), Number(speed.Groups[2].Value)), (mob.Speed, ButtonThief.FleeSpeed));
+            Match grab = Matched(row[3], @"^Grabs within ([\d.]+): (\d+) of one material or (\d+) Mobs' worth of coins, never the last of anything$");
+            Assert.AreEqual((Number(grab.Groups[1].Value), Number(grab.Groups[2].Value), Number(grab.Groups[3].Value)),
+                (mob.AttackFar, (float)ButtonThief.MaterialTaken, (float)ButtonThief.MobsWorthOfCoins));
+            Assert.AreEqual(Number(Found(row[4], @"^gives up after (\d+) s and drops it$")), ButtonThief.GivesUpAfter);
+            Assert.AreEqual(Number(Found(row[5], @"^(\d+)$")), mob.Sight);
+            Assert.AreEqual((0f, 0f, 0f), (mob.AttackSpeed, mob.ShotWidth, mob.ThreadSight));
+        }
+
+        private static string[] Line(Mob mob)
+        {
+            string[] row = Row("sandbox/mob-numbers.md", "## 2. ", $@"^\| {(int)mob.Kind} \|");
+            Assert.AreEqual(mob.Name, row[1]);
+            return row;
+        }
+
+        private static Match Matched(string text, string pattern)
+        {
+            Match match = Regex.Match(text, pattern);
+            Assert.IsTrue(match.Success, $"No {pattern} in: {text}");
+            return match;
+        }
+
+        [Test]
+        public void TheyGetAboutInFourWays()
+        {
+            CollectionAssert.AreEqual(
+                new[] { MobMoves.Walks, MobMoves.Walks, MobMoves.Pipes, MobMoves.Digs, MobMoves.Floats, MobMoves.Walks },
+                Kinds.Select(kind => Mob.Of(kind).Moves));
+            Assert.IsTrue(Kinds.All(kind => Mob.Of(kind).Walks == (Mob.Of(kind).Moves == MobMoves.Walks)));
+        }
+
+        [Test]
         public void InTheDarkItSeesHalfAsFarAgain()
         {
             StringAssert.Contains("In the dark it sees your Light from half as far again", Text("sandbox/mob-numbers.md"));
@@ -101,9 +174,18 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(mob.Name, row[1].Replace(" ★", ""));
             Assert.AreEqual(row[2].Split(':')[0], Item.Of(mob.Material).Name);
-            // Until there is water, the Downpipe's Water shot is a second lead pipe.
-            string second = row[3].StartsWith("Water shot:") ? Found(row[3], "Until then a second (.+)$") : row[3].Split(':')[0];
-            Assert.AreEqual(second.ToLowerInvariant(), Item.Of(mob.Second).Name.ToLowerInvariant());
+            // Until there is water, the Downpipe's and the Silt Diver's second thing is a second of their material. The
+            // Button Thief has none of its own: it is what it stole.
+            if (kind == MobKind.ButtonThief)
+            {
+                Assert.AreEqual(("Its stolen coins", ItemKind.None), (row[3], mob.Second));
+            }
+            else
+            {
+                string second = row[3].Contains("Until ")
+                    ? Found(row[3], "Until (?:then|there is any,) a second (.+)$") : row[3].Split(':')[0];
+                Assert.AreEqual(second.ToLowerInvariant(), Item.Of(mob.Second).Name.ToLowerInvariant());
+            }
             string[] special = row[4].Split(new[] { ", " }, StringSplitOptions.None);
             Assert.AreEqual(special[0], Item.Of(mob.Special).Name);
             Assert.AreEqual(special[1], Item.Of(mob.Special).Rarity.ToString());
