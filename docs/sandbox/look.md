@@ -78,10 +78,17 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 
 **On the screen = file x M,** for red, green and blue each, as amounts of light (linear), cut off at 1. The game already works in linear light, so its shader reads the file that way by itself.
 
-**M = the larger of these two:**
+**First two colours,** each with a red, a green and a blue:
 
-- by day: `None + (Full x Day - None) x d x d`
-- by lamp: `None + (Full x Lamp - None) x l x l`
+- `day = None + (Full x Day - None) x d x d`
+- `lamp = None + (Full x Lamp - None) x l x l`
+
+**Then M, one blend of the two whole colours,** weighed by their green:
+
+- `w = lamp.green^4 / (day.green^4 + lamp.green^4)`
+- `M = day + (lamp - day) x w`
+
+So the stronger light wins, softly. (My first rule took the larger number for red, green and blue separately. Where a lamp and the day met, that took red from one and blue from the other, and all turned pink. The Artist found it and this cure.)
 
 | What it is | Full |
 |---|---|
@@ -112,10 +119,12 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 | Open sky in the Bright (d = 1, l = 0) | 75, 93, 104 |
 | Open sky in the Dim (d = 1, l = 0) | 45, 61, 74 |
 | Nothing | 15, 28, 35 |
+| Lamp and open sky together, in the Bright (d = 1, l = 1) | 86, 97, 97 |
+| Half lamp and open sky together, in the Dim (d = 1, l = 0.5) | 46, 60, 69 |
 
 A test may be off by 1. If the picture is repainted, work the example out again.
 
-**The sheets I passed were painted with other numbers. This formula counts.** They had light that fell off right beside each lamp: up to about 1.8 times the file at the lamp, less further away. What no light reaches is the same here as there. Seen by me on the test street in the Bright without lamps and in the Dim beside lamps; the PASSes stand. Not yet seen in the game.
+**The sheets I passed were painted with other numbers. This formula counts.** They had light that fell off right beside each lamp: up to about 1.8 times the file at the lamp, less further away. What no light reaches is the same here as there. Seen by me on the test street, in the Bright and in the Dim, with a street lamp; the PASSes stand. Checked by the Artist against the files. Not yet seen in the game.
 
 ### Warnings on every ground
 
