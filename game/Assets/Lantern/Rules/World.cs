@@ -104,6 +104,9 @@ namespace Lantern.Rules
         /// </summary>
         public Chunk Unpack(byte[] packed) => PackedChunk.Read(this, packed);
 
+        /// <summary>The same, and refused in the same way too if the bytes are of another Chunk than this.</summary>
+        public void Unpack(byte[] packed, Chunk chunk) => PackedChunk.Read(this, packed, chunk);
+
         internal int ChunkCount => versions.Length;
         internal int VersionAt(int chunk) => versions[chunk];
         internal Chunk ChunkAt(int chunk) => new Chunk(chunk % chunksWide, chunk / chunksWide);
