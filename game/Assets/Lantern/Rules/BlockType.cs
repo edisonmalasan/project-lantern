@@ -1,0 +1,84 @@
+using System;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// What is true for every Block of one kind. A new Block needs its number in BlockKind and one line here; every
+    /// rule reads it from here. Its letter needs a colour in tools/world.py.
+    /// </summary>
+    public sealed class BlockType
+    {
+        // In the order of the numbers in BlockKind.
+        private static readonly BlockType[] all =
+        {
+            new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true),
+            new BlockType(BlockKind.Frame, 'E', Ground.Shell, null),
+            new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true),
+            new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true),
+            new BlockType(BlockKind.Silt, 's', Ground.Loose, 1, ItemKind.Silt, isNatural: true),
+            new BlockType(BlockKind.Timber, 't', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform),
+            new BlockType(BlockKind.BrassOre, 'v', Ground.Firm, 1, ItemKind.BrassOre, isNatural: true),
+            new BlockType(BlockKind.HardStone, 'h', Ground.Firm, 3, ItemKind.HardStone, isNatural: true),
+            new BlockType(BlockKind.ColdIronOre, 'i', Ground.Firm, 3, ItemKind.ColdIronOre, isNatural: true),
+            new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform),
+            new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Brick),
+            new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass, letsLightThrough: true)
+        };
+
+        public readonly BlockKind Kind;
+
+        /// <summary>In a drawing of a World (WorldText).</summary>
+        public readonly char Letter;
+
+        /// <summary>How firm it is: how fast it is dug, and whether the thread holds.</summary>
+        public readonly Ground Ground;
+
+        /// <summary>The power a pick needs where it is natural. Null if no pick opens it.</summary>
+        public readonly int? Hardness;
+
+        /// <summary>What it gives when it is dug, whatever its shape. None if nothing.</summary>
+        public readonly ItemKind Gives;
+
+        /// <summary>What it gives as a platform. None if there are no platforms of it.</summary>
+        public readonly ItemKind GivesAsPlatform;
+
+        /// <summary>It takes no more light than air does.</summary>
+        public readonly bool LetsLightThrough;
+
+        /// <summary>The ground itself and what lies in it, whose corners the World maker cuts off.</summary>
+        public readonly bool IsNatural;
+
+        private BlockType(BlockKind kind, char letter, Ground ground, int? hardness, ItemKind gives = ItemKind.None,
+            ItemKind givesAsPlatform = ItemKind.None, bool letsLightThrough = false, bool isNatural = false)
+        {
+            Kind = kind;
+            Letter = letter;
+            Ground = ground;
+            Hardness = hardness;
+            Gives = gives;
+            GivesAsPlatform = givesAsPlatform;
+            LetsLightThrough = letsLightThrough;
+            IsNatural = isNatural;
+        }
+
+        internal static bool IsKnown(BlockKind kind) => (int)kind < all.Length;
+
+        /// <summary>Throws for a kind this game does not know. Air has a line too.</summary>
+        public static BlockType Of(BlockKind kind) => IsKnown(kind)
+            ? all[(int)kind]
+            : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such Block.");
+
+        /// <summary>What one Block of this shape gives when it is dug. None if nothing.</summary>
+        internal ItemKind GivesAs(BlockShape shape) => shape == BlockShape.Platform ? GivesAsPlatform : Gives;
+
+        /// <summary>
+        /// Whether players build with it in this shape: if the Item it gives places it again. The wall of a house gives
+        /// Timber, which places Timber and never another house.
+        /// </summary>
+        internal bool IsBuiltWith(BlockShape shape)
+        {
+            ItemKind item = GivesAs(shape);
+            return item != ItemKind.None && Item.Of(item).Block == Kind;
+        }
+    }
+}

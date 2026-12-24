@@ -25,8 +25,8 @@ namespace Lantern.Tests.Rules
             "HardStone: Firm, pick 3 in 0.75, pick 1 in 1.00 placed, gives HardStone, as a platform nothing, thread, built with, dark, natural, h",
             "ColdIronOre: Firm, pick 3 in 0.75, pick 1 in 1.00 placed, gives ColdIronOre, as a platform nothing, thread, built with, dark, natural, i",
             "HouseTimber: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Timber, as a platform Platform, thread, not built with, dark, not natural, w",
-            "Brick: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Brick, as a platform nothing, thread, built with, dark, not natural",
-            "Glass: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Glass, as a platform nothing, thread, built with, open to light, not natural"
+            "Brick: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Brick, as a platform nothing, thread, built with, dark, not natural, b",
+            "Glass: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Glass, as a platform nothing, thread, built with, open to light, not natural, G"
         };
 
         [Test]
@@ -39,15 +39,13 @@ namespace Lantern.Tests.Rules
 
         private static string Told(BlockKind kind)
         {
-            string letter = LetterOf(kind);
             bool isBuiltWith = MayPlace(kind, BlockShape.Full), isPlatform = MayPlace(kind, BlockShape.Platform);
             return $"{kind}: {Digging.GroundOf(kind)}, {Dug(new Block(kind))}, {Dug(default(Block).Placed(kind))} placed, "
                 + $"gives {Given(kind, BlockShape.Full)}, as a platform {Given(kind, BlockShape.Platform)}, "
                 + (new Block(kind).HoldsThread ? "thread, " : "no thread, ")
                 + (isBuiltWith ? "built with" : "not built with") + (isPlatform ? " also as a platform, " : ", ")
                 + (LetsLightThrough(kind) ? "open to light, " : "dark, ")
-                + (Slopes.IsNatural(kind) ? "natural" : "not natural")
-                + (letter == null ? "" : ", " + letter);
+                + (Slopes.IsNatural(kind) ? "natural" : "not natural") + ", " + LetterOf(kind);
         }
 
         private static string Dug(Block block)
@@ -88,13 +86,66 @@ namespace Lantern.Tests.Rules
             return Behind(kind) == Behind(BlockKind.None);
         }
 
-        // In the drawing of a World. The World maker sets no Brick and no Glass yet.
-        private static string LetterOf(BlockKind kind)
+        // In the drawing of a World.
+        private static char LetterOf(BlockKind kind)
         {
             var world = new World(20, 20);
             world[new Spot(0, 19)] = new Block(kind);
-            string letter = WorldText.Draw(world, new WorldPlan()).Substring(0, 1);
-            return letter == "?" ? null : letter;
+            return WorldText.Draw(world, new WorldPlan())[0];
+        }
+
+        [Test]
+        public void EveryBlockHasItsOwnLine()
+        {
+            foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
+                Assert.AreEqual(kind, BlockType.Of(kind).Kind);
+        }
+
+        [Test]
+        public void TheFirstNumberWithoutABlockIsUnknownEverywhere()
+        {
+            BlockKind next = Enum.GetValues(typeof(BlockKind)).Cast<BlockKind>().Max() + 1;
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => BlockType.Of(next));
+            Assert.IsFalse(MayPlace(next, BlockShape.Full));
+        }
+
+        // Or digging would turn one thing into another, or lose it.
+        [Test]
+        public void WhatAPlayerPlacesComesBack()
+        {
+            foreach (ItemKind kind in Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1))
+            {
+                Item item = Item.Of(kind);
+                if (item.Block == BlockKind.None)
+                    continue;
+                Assert.AreEqual(new Stack(kind, 1), Item.Dug(default(Block).Placed(item.Block, item.Shape)), kind.ToString());
+                Assert.IsTrue(MayPlace(item.Block, item.Shape), kind.ToString());
+            }
+        }
+
+        [Test]
+        public void InADrawingEveryThingHasALetterOfItsOwn()
+        {
+            var plan = new WorldPlan();
+            FindKind[] finds = Enum.GetValues(typeof(FindKind)).Cast<FindKind>().ToArray();
+            for (int i = 0; i < finds.Length; i++)
+                plan.Finds.Add(new Find(finds[i], new Spot(i, 19)));
+            string letters = WorldText.Draw(new World(finds.Length, 20), plan).Substring(0, finds.Length)
+                + string.Concat(Enum.GetValues(typeof(BlockKind)).Cast<BlockKind>().Select(LetterOf)) + "=-?";
+
+            CollectionAssert.AllItemsAreUnique(letters.ToCharArray(), letters);
+        }
+
+        [Test]
+        public void TheShellOfTheBelfryIsDrawnUnlikeTheEdge()
+        {
+            var world = new World(20, 20);
+            world[new Spot(0, 19)] = new Block(BlockKind.Frame);
+            world[new Spot(1, 19)] = new Block(BlockKind.Frame);
+            world[new Spot(2, 19)] = new Block(BlockKind.Stone);
+
+            StringAssert.StartsWith("E=#.", WorldText.Draw(world, new WorldPlan { Belfry = new Area(1, 10, 5, 10) }));
         }
     }
 }

@@ -218,19 +218,13 @@ namespace Lantern.Rules
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such item.");
 
         /// <summary>
-        /// What a Block gives when it is dug, whatever its shape and marks. Only a platform is another thing than its
-        /// Block, and the wall of a house gives Timber. Air and Frame give nothing.
+        /// What a Block gives when it is dug, whatever its marks: what its line in BlockType says.
         /// Only the Host asks, after it has said yes to the dig.
         /// </summary>
         public static Stack Dug(Block block)
         {
-            BlockKind kind = block.Kind == BlockKind.HouseTimber ? BlockKind.Timber : block.Kind;
-            if (kind != BlockKind.None)
-                foreach (Item item in all)
-                    if (item != null && item.Block == kind
-                        && (item.Shape == BlockShape.Platform) == (block.Shape == BlockShape.Platform))
-                        return new Stack(item.Kind, 1);
-            return default;
+            ItemKind gives = BlockType.Of(block.Kind).GivesAs(block.Shape);
+            return gives == ItemKind.None ? default : new Stack(gives, 1);
         }
     }
 }

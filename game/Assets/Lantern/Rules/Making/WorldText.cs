@@ -30,20 +30,8 @@ namespace Lantern.Rules
             Block block = world[spot];
             if (block.Shape == BlockShape.Platform)
                 return '-';
-            return block.Kind switch
-            {
-                BlockKind.None => '.',
-                BlockKind.Frame => plan.Belfry.Contains(spot) ? '=' : 'E',
-                BlockKind.Stone => '#',
-                BlockKind.Timber => 't',
-                BlockKind.HouseTimber => 'w',
-                BlockKind.BrassOre => 'v',
-                BlockKind.Rubble => 'r',
-                BlockKind.Silt => 's',
-                BlockKind.HardStone => 'h',
-                BlockKind.ColdIronOre => 'i',
-                _ => '?'
-            };
+            // The shell of the Belfry looks different from the edge of the World.
+            return block.Kind == BlockKind.Frame && plan.Belfry.Contains(spot) ? '=' : BlockType.Of(block.Kind).Letter;
         }
 
         private static char LetterOf(FindKind kind) => kind switch

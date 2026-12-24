@@ -50,6 +50,8 @@ namespace Lantern.Rules
         // For each kind of Block, how strong it shines by itself, and the strongest of these.
         private readonly int[] glow;
         private readonly int mostGlow;
+        // For each kind of Block, what it takes from the light that goes through it.
+        private readonly int[] solidTakes;
 
         // The rectangle the caller named. Nothing yet: a width of 0.
         private Spot corner;
@@ -88,6 +90,7 @@ namespace Lantern.Rules
             var kinds = (BlockKind[])Enum.GetValues(typeof(BlockKind));
             // By the kind's number: as long as the highest one, which GetValues puts last, so that a gap does no harm.
             glow = new int[(int)kinds[kinds.Length - 1] + 1];
+            solidTakes = new int[glow.Length];
             foreach (BlockKind kind in kinds)
             {
                 int reach = glowOf == null ? 0 : glowOf(kind);
@@ -95,6 +98,8 @@ namespace Lantern.Rules
                     throw new ArgumentOutOfRangeException(nameof(glowOf), reach, "Light reaches 0 to 32 Blocks.");
                 glow[(int)kind] = reach == 0 ? 0 : (reach + 1) * Air;
                 mostGlow = Math.Max(mostGlow, glow[(int)kind]);
+                // What glows takes what air takes, or it would be in its own way.
+                solidTakes[(int)kind] = BlockType.Of(kind).LetsLightThrough || reach > 0 ? Air : Solid;
             }
             for (int i = 0; i < buckets.Length; i++)
                 buckets[i] = new List<int>();
@@ -245,11 +250,10 @@ namespace Lantern.Rules
         private void Read(Spot spot, out int takes, out int glows, out int daylight)
         {
             Block block = world[spot];
-            // A Block takes the same whatever its shape. A Platform, Glass or one that is switched off lets light through.
+            // A Block takes the same whatever its shape. A Platform or one that is switched off lets light through.
             bool open = !block.IsSolid;
             glows = glow[(int)block.Kind];
-            // What glows takes what air takes, or it would be in its own way.
-            takes = open || block.Kind == BlockKind.Glass || glows > 0 ? Air : Solid;
+            takes = open ? Air : solidTakes[(int)block.Kind];
             // Daylight is born in open air: nothing in front, no back wall behind.
             daylight = open && block.Wall == WallKind.None && spot.Y >= skyFrom ? sky : 0;
         }

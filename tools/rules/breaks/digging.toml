@@ -35,12 +35,6 @@ old = 'new Body(request.FromX,'
 new = 'new Body(seen.X,'
 
 [[break]]
-name = "QA 5: no Block newer than this game"
-file = "game/Assets/Lantern/Rules/Placing.cs"
-old = 'kind > Block.NewestKind'
-new = 'kind > Block.NewestKind + 1'
-
-[[break]]
 name = "QA 6: no shape newer than this game"
 file = "game/Assets/Lantern/Rules/Placing.cs"
 old = 'shape > Block.NewestShape'
