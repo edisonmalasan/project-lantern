@@ -17,6 +17,8 @@ namespace Lantern.Rules
     public sealed class MobAttack
     {
         private readonly double warning, danger, rest;
+        // When the danger of this attack ends, and how long the rest after it is.
+        private double ends, resting;
         private double since;
         private bool begun;
 
@@ -27,13 +29,15 @@ namespace Lantern.Rules
             this.rest = rest;
         }
 
-        /// <summary>For the Silt Diver or the Moth Lamp. What the Moth Lamp pours flies on by itself.</summary>
-        public static MobAttack Of(Mob mob) =>
-            new MobAttack(mob.Warning, mob.Moves == MobMoves.Digs ? Burst.LastsFor : 0, mob.Rest);
+        /// <summary>
+        /// With the times of this Mob and of the shape of its attack. What a fan of shots pours flies on by itself; a
+        /// rush lasts until Over.
+        /// </summary>
+        public static MobAttack Of(Mob mob) => new MobAttack(mob.Warning, mob.Attack?.LastsFor ?? 0, mob.Rest);
 
         public AttackPhase Phase => !begun ? AttackPhase.Ready
             : since < warning ? AttackPhase.Warning
-            : since < warning + danger ? AttackPhase.Danger : AttackPhase.Rest;
+            : since < ends ? AttackPhase.Danger : AttackPhase.Rest;
 
         /// <summary>Begins the warning, if it is ready.</summary>
         public bool Start()
@@ -42,6 +46,8 @@ namespace Lantern.Rules
                 return false;
             begun = true;
             since = 0;
+            ends = warning + danger;
+            resting = rest;
             return true;
         }
 
@@ -52,9 +58,23 @@ namespace Lantern.Rules
                 return false;
             bool strikes = since < warning && since + seconds >= warning;
             since += seconds;
-            if (since >= warning + danger + rest)
+            if (since >= ends + resting)
                 begun = false;
             return strikes;
+        }
+
+        /// <summary>
+        /// The danger is over, as when a rush ends: now the Mob rests so long, which after a wall is longer. Nothing
+        /// happens when there is no danger.
+        /// </summary>
+        public void Over(double rest)
+        {
+            if (Phase != AttackPhase.Danger)
+                return;
+            ends = since;
+            resting = rest;
+            if (rest <= 0)
+                begun = false;
         }
 
         /// <summary>Ready again, whatever it was doing.</summary>

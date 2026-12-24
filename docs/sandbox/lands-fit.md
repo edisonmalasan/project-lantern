@@ -44,7 +44,24 @@ The seed may mirror the whole line. **The start is in the Meadow,** not at colum
 | Our own, 250 or 268 each above Small | 220 (one) | 850 (three: 283 each) | 1,606 (six: 268 each) |
 | **Sum** | **2,000** | **3,500** | **5,000** |
 
-Medium has its three lands of our own and Large all six, each at least as wide as Small's one. Order for those: one or two between Big Green and the eastern Shore, then one between Library and evil, then between the evil and the Whitewood. **Never beside the Meadow:** nothing on the way to the ending may lie behind them except a Shore or the Library.
+Medium has its three lands of our own and Large all six, each at least as wide as Small's one. **Never beside the Meadow,** and nothing on the way to the ending behind them but a Shore or the Library: so they lie between a Shore and the Library, and between the Big Green and the other Shore.
+
+**The Large World, west to east** (the seed may mirror it and draws which own land lies where):
+
+| Columns | Land |
+|---|---|
+| 2–241 | Shore |
+| 242–1045 | three of our own (268 each) |
+| 1046–1285 | Locked Library |
+| 1286–1665 | evil |
+| 1666–2115 | Whitewood |
+| 2116–2915 | Long Meadow, start near 2516 |
+| 2916–3395 | Singing Dunes |
+| 3396–3995 | Big Green |
+| 3996–4797 | three of our own (267, 267, 268) |
+| 4798–4997 | Shore |
+
+The start lies near the middle of the World. From it to the evil is some 850 Blocks, to either sea about 2,300. Medium takes the same order, with two of its own on the west and one on the east.
 
 ### Depth
 
