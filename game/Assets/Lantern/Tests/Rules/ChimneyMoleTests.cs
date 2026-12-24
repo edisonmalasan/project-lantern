@@ -79,6 +79,32 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItDigsMeadowSoilToo()
+        {
+            StringAssert.Contains("Soil, and all loose ground", Sheet);
+            World world = Hall(20, 8);
+            foreach (int x in new[] { 4, 5 })
+                world[new Spot(x, 1)] = world[new Spot(x, 2)] = new Block(BlockKind.MeadowSoil);
+            Assert.IsTrue(SiltDiver.IsIn(world, Mole, new Spot(4, 1)));
+            Assert.IsFalse(SiltDiver.IsIn(world, Diver, new Spot(4, 1)), "Firm ground to that one.");
+            Assert.IsTrue(SiltDiver.Sees(world, Mole, new Spot(4, 1), On(8, 3), inTheDark: false), "From over its soil.");
+
+            Place(world, 4, 1, BlockKind.MeadowSoil);
+            Assert.IsFalse(SiltDiver.IsIn(world, Mole, new Spot(4, 1)), "Somebody built that.");
+        }
+
+        [Test]
+        public void ItDoesNotLookThroughAFloorThatSomebodyBuilt()
+        {
+            World world = Field();
+            Place(world, 2, 3, BlockKind.Silt);
+            Place(world, 3, 3, BlockKind.Silt);
+
+            Assert.IsFalse(SiltDiver.Sees(world, Mole, new Spot(2, 1), On(8, 3), inTheDark: false));
+            Assert.IsTrue(SiltDiver.Sees(world, Diver, new Spot(2, 1), On(8, 3), inTheDark: false), "That one does not mind.");
+        }
+
+        [Test]
         public void ItComesToTheSoundOfDiggingAsTheSiltDiverDoes()
         {
             World world = Field();
@@ -215,6 +241,18 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(drag.Tapped());
             Assert.IsTrue(drag.IsLying);
             StringAssert.Contains($"**lies there for {DragOut.LiesFor} s**", Sheets.Read("docs/sandbox/mob-numbers.md"));
+        }
+
+        [Test]
+        public void WhatATapDragsOutAfterABurstIsNotKeptUpBesides()
+        {
+            var drag = new DragOut(Mole);
+            drag.Burst();
+            Assert.IsTrue(drag.Tapped());
+            Assert.IsFalse(drag.KeptUp(0.1, isHeld: true), "It lies instead.");
+
+            drag.Burst();
+            Assert.IsTrue(drag.KeptUp(0.1, isHeld: true));
         }
 
         [Test]

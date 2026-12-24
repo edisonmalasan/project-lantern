@@ -34,8 +34,16 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(FormattableString.Invariant($"{Coat.Sight}"), row[9]);
             Assert.AreEqual(FormattableString.Invariant($"Swings its hayfork {swing.Far} far"), row[10]);
             Assert.AreEqual(MobMoves.Walks, Coat.Moves);
-            Assert.IsFalse(Coat.IsOfTheDark, "Its list says when it comes.");
+            Assert.IsTrue(Coat.IsOfTheDark, "It comes when it is really dark, as the others of the dark.");
             Assert.IsTrue(Coat.HoldsThread);
+        }
+
+        [Test]
+        public void ItComesOnlyWhenItIsReallyDark()
+        {
+            Assert.IsFalse(Coat.MayComeIn(MobPlace.DimOrUnderground, 0.49f));
+            Assert.IsTrue(Coat.MayComeIn(MobPlace.DimOrUnderground, 0.5f));
+            Assert.IsFalse(Coat.MayComeIn(MobPlace.LitSurface));
         }
 
         [Test]

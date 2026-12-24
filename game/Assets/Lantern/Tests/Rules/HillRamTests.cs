@@ -77,6 +77,31 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(end, rush.Passes(world, 2));
         }
 
+        [TestCase(4, false)]
+        [TestCase(5, true)]
+        public void ItsWayLeadsOnlyWhereItsOakFits(int roof, bool reaches)
+        {
+            World world = Hall(40, 12);
+            for (int x = 12; x < 30; x++)
+                world[new Spot(x, roof)] = new Block(BlockKind.Stone);
+            MobWay way = MobWalking.Way(world, Ram, new Spot(5, 1), new Body(20.5f, 2, 1, 2));
+
+            Assert.AreEqual(reaches, way.Reaches);
+            Assert.IsTrue(MobWalking.CanStand(world, Ram, way.Next), "It goes nowhere it cannot be.");
+        }
+
+        [Test]
+        public void AMobOneHighStillNeedsTwoFreeRowsToGoThrough()
+        {
+            // Its hop needs the room above it.
+            World world = Hall(40, 12);
+            for (int x = 12; x < 20; x++)
+                for (int y = 2; y < 12; y++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+
+            Assert.IsFalse(MobWalking.Way(world, Mob.Of(MobKind.Gulp), new Spot(5, 1), new Body(25.5f, 2, 1, 2)).Reaches);
+        }
+
         // ---- After the rush
 
         [Test]
@@ -135,6 +160,19 @@ namespace Lantern.Tests.Rules
             Sees(temper, 0.6);
 
             Assert.IsTrue(temper.IsCross);
+        }
+
+        [Test]
+        public void WhenTheDarkFallsWhileItStampsItStampsNoMore()
+        {
+            Temper temper = Calm();
+            Sees(temper, 0.1);
+            temper.Passes(0.5, sees: false, hasAWay: true, inTheDark: true);
+            Assert.AreEqual((false, false), (temper.IsCross, temper.IsStamping), "It sees nobody.");
+
+            Sees(temper, 0.1);
+            temper.Passes(0.5, sees: true, hasAWay: false, inTheDark: true);
+            Assert.AreEqual((false, false), (temper.IsCross, temper.IsStamping), "It cannot get there.");
         }
 
         [Test]
