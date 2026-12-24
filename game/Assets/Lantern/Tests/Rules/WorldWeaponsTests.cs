@@ -1168,7 +1168,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void NothingIsAskedBeforeTheyAreIn()
+        public void NoWeaponIsToldOfBeforeTheyAreIn()
         {
             Pc reed = Connect(1, character: Armed());
             Blow blow = Swing(reed);
