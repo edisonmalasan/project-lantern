@@ -38,7 +38,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 | # | The question | Whose |
 |---|---|---|
-| **Q17** | **After Old Hush, Crumb's tip points to Neverback,** who comes in step 3. It may point to Great-Uncle Gulp and into the two new lands now. What does Crumb say at the end of step 2? | Writer |
+| **Q17** | **Crumb's words.** What Crumb points to is decided ([the first two hours](first-two-hours.md)): after a room, brass and a Forge 2; then Old Hush; then, until step 3, the ringing wood and the flashing hill in the Dunes. And a rumour of its own for Great-Uncle Gulp, who likes to be fed. How does Crumb say it, in 12 words each? | Writer |
 
 **Answered.** The rule stands in the linked sheet.
 

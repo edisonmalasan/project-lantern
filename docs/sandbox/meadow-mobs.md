@@ -121,6 +121,8 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
 ## Chimney Mole
 
+**Not before the World's first Dim** (clock under 900 s): [why](first-two-hours.md).
+
 *A molehill with a stove in it, and the chimney drives through the grass like a shark's fin.*
 
 | Question | Answer |

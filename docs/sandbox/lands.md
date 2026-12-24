@@ -993,6 +993,8 @@ A share is a weight. Only its size against the others in the list counts, so a l
 
 **The lists of the Whitewood, the Dunes and the Caverns** are ready in [their sheet](first-lands-mobs.md#which-come-and-how-often) and move here with their Mobs.
 
+**No Chimney Mole before the World's first Dim** (clock under 900 s): if one is drawn earlier, that try fails, as when there is no loose ground. A heavy hit out of the ground is no greeting ([why](first-two-hours.md)).
+
 The Sunk City has no rare one of its own yet. Its lists for day and night are for old Worlds and the Belfry. By day the Trundler comes most, because it is the only one of stage 1.
 
 **Weather** joins, it does not replace. While it lasts, its Mobs are added to the *day* and *night* lists of their land with their own share. Never below ground.
