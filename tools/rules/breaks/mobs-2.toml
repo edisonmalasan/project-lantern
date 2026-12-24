@@ -1,0 +1,576 @@
+# The Silt Diver, the Moth Lamp and the Button Thief, the part without Unity (#52).
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "the Silt Diver swims as fast as the sheet says"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 5, warning: 0.8f'
+new = 'speed: 4, warning: 0.8f'
+
+[[break]]
+name = "the burst is the heavy hit"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'heavyHit: 52'
+new = 'heavyHit: 26'
+
+[[break]]
+name = "the Moth Lamp rests as long as the sheet says"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'rest: 2, restAfterWall: 2,'
+new = 'rest: 1, restAfterWall: 2,'
+
+[[break]]
+name = "the Moth Lamp hangs over the ground"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'lift: 0.1f, dark: true'
+new = 'lift: 0f, dark: true'
+
+[[break]]
+name = "the Moth Lamp is of the dark"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'lift: 0.1f, dark: true'
+new = 'lift: 0.1f, dark: false'
+
+[[break]]
+name = "the Button Thief is of the dark"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'special: ItemKind.ButtonMice, dark: true)'
+new = 'special: ItemKind.ButtonMice, dark: false)'
+
+[[break]]
+name = "Mobs of the dark stay off the lit surface"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = '!(IsOfTheDark && place == MobPlace.LitSurface)'
+new = 'true'
+
+[[break]]
+name = "in the dark they see further"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'dark ? Sight * DarkSight : Sight'
+new = 'Sight'
+
+[[break]]
+name = "no second thing means no line for one"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'if (mob.Second != ItemKind.None)'
+new = 'if (true)'
+
+[[break]]
+name = "the Porch Light is Ticking"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'or ItemKind.PorchLight or'
+new = 'or'
+
+[[break]]
+name = "Button Mice are Ticking"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'or ItemKind.ButtonMice or'
+new = 'or'
+
+[[break]]
+name = "the Silt Diver appears in loose ground"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobMoves.Digs => SiltDiver.IsIn(world, at),'
+new = 'MobMoves.Digs => true,'
+
+[[break]]
+name = "the Moth Lamp appears where it fits"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobMoves.Floats => MobFloating.HasRoom(world, mob, at),'
+new = 'MobMoves.Floats => true,'
+
+[[break]]
+name = "it swims in loose ground only"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'block.IsSolid && Digging.GroundOf(block.Kind) == Ground.Loose'
+new = 'block.IsSolid'
+
+[[break]]
+name = "it swims with its whole body"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '''            for (int x = 0; x < Diver.Columns; x++)
+                if (!IsLoose('''
+new = '''            for (int x = 0; x < 1; x++)
+                if (!IsLoose('''
+
+[[break]]
+name = "sound goes before sight"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'if (ear.Following is Spot dug)'
+new = 'if (ear.Following is Spot dug && players.Count < 0)'
+
+[[break]]
+name = "of those it sees it swims to the nearer"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'x * x + y * y >= best || '
+new = ''
+
+[[break]]
+name = "a fallen player is not seen by the Diver"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '''if (player.HasFallen)
+'''
+new = '''if (player.Id < 0)
+'''
+
+[[break]]
+name = "it looks out from over its silt"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'while (IsLoose(world[eye]))'
+new = 'while (IsLoose(world[eye]) && eye.Y < 0)'
+
+[[break]]
+name = "the Diver sees further in the dark"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'Diver.SightIn(inTheDark)'
+new = 'Diver.SightIn(false)'
+
+[[break]]
+name = "it bursts under nobody who has fallen"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'player.HasFallen || !IsIn(world, at)'
+new = 'player.Id < 0 || !IsIn(world, at)'
+
+[[break]]
+name = "it bursts only from loose ground"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'player.HasFallen || !IsIn(world, at) ||'
+new = 'player.HasFallen ||'
+
+[[break]]
+name = "it bursts within one across"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = '> BurstsAcross'
+new = '> BurstsAcross + 1'
+
+[[break]]
+name = "it bursts no higher than four"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'top + Diver.AttackFar)'
+new = 'top + Diver.AttackFar + 1)'
+
+[[break]]
+name = "both Spots above it must be free"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'if (world[new Spot(at.X + x, at.Y + 1)].IsSolid)'
+new = 'if (world[new Spot(at.X + x, at.Y + 1)].IsSolid && x < 0)'
+
+[[break]]
+name = "it bursts along a free line only"
+file = "game/Assets/Lantern/Rules/SiltDiver.cs"
+old = 'if (MobSight.IsClear('
+new = 'if (x >= 0 || MobSight.IsClear('
+
+[[break]]
+name = "the burst is four high"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'high[x] < far &&'
+new = 'high[x] < far - 1 &&'
+
+[[break]]
+name = "a solid Block ends a column of the burst"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = '!world[new Spot(at.X + x, at.Y + 1 + high[x])].IsSolid'
+new = 'world.Height > 0'
+
+[[break]]
+name = "a column with no room hurts nobody"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'high[x] > 0 && '
+new = ''
+
+[[break]]
+name = "the burst hurts for 0.3 s"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = '!IsOver && Covers(body)'
+new = 'Covers(body)'
+
+[[break]]
+name = "the burst hurts each player once"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'hurt.Add(player);'
+new = '(hurt.Add(player) || true);'
+
+[[break]]
+name = "what it hears it follows for 8 s"
+file = "game/Assets/Lantern/Rules/DigHearing.cs"
+old = 'LastsFor = 8'
+new = 'LastsFor = 7'
+
+[[break]]
+name = "it hears no further than 15"
+file = "game/Assets/Lantern/Rules/DigHearing.cs"
+old = '!diver.IsWithin(SiltDiver.DiggingHeard, at.X + 0.5f, at.Y + 0.5f)'
+new = 'diver.Width < 0'
+
+[[break]]
+name = "each new Block begins the time again"
+file = "game/Assets/Lantern/Rules/DigHearing.cs"
+old = 'left = LastsFor;'
+new = 'left = left > 0 ? left : LastsFor;'
+
+[[break]]
+name = "an attack strikes once"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'since < warning && since + seconds >= warning'
+new = 'since + seconds >= warning'
+
+[[break]]
+name = "after the danger comes the rest"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'if (since >= warning + danger + rest)'
+new = 'if (since >= warning + danger)'
+
+[[break]]
+name = "an attack that has begun is not begun again"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = '''            if (begun)
+                return false;'''
+new = '''            if (begun && since < 0)
+                return false;'''
+
+[[break]]
+name = "the Diver's attack has its danger"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'mob.Moves == MobMoves.Digs ? Burst.LastsFor : 0'
+new = '0'
+
+[[break]]
+name = "it swims and floats round what does not fit it"
+file = "game/Assets/Lantern/Rules/FreeWay.cs"
+old = '|| !fits(to))'
+new = '|| to.Y < 0)'
+
+[[break]]
+name = "the Moth Lamp stops before a lamp"
+file = "game/Assets/Lantern/Rules/MobFloating.cs"
+old = 'keepOff * keepOff'
+new = '0'
+
+[[break]]
+name = "a healing player is the brightest thing"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'player.IsHealing && away < healingAway'
+new = 'player.Id < 0'
+
+[[break]]
+name = "of two who heal, the nearer"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'player.IsHealing && away < healingAway'
+new = 'player.IsHealing'
+
+[[break]]
+name = "a lamp is brighter than a player's Light"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'if (lamp != null)'
+new = 'if (lamp != null && brightest == null)'
+
+[[break]]
+name = "a lamp counts within 20"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'float lampAway = LampSight * LampSight;'
+new = 'float lampAway = LampSight * LampSight * 4;'
+
+[[break]]
+name = "of the lamps the nearest"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'away > lampAway ||'
+new = 'away > LampSight * LampSight ||'
+
+[[break]]
+name = "a lamp behind a wall does not count"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = '!MobSight.IsClear(world, moth.X, moth.Y, x, y)'
+new = 'x < 0'
+
+[[break]]
+name = "a fallen player's Light does not draw it"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'player.HasFallen || !MobSight.Sees'
+new = '!MobSight.Sees'
+
+[[break]]
+name = "the most Light draws it"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'player.Light < best.Light'
+new = 'player.Light > best.Light'
+
+[[break]]
+name = "with equal Light the nearer"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'away >= brightestAway'
+new = 'away < 0'
+
+[[break]]
+name = "it does not pour at the fallen"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = '!player.HasFallen && MobSight.Sees'
+new = 'MobSight.Sees'
+
+[[break]]
+name = "it pours at who is within 9"
+file = "game/Assets/Lantern/Rules/MothLamp.cs"
+old = 'Moth.AttackFar))'
+new = 'Moth.Sight))'
+
+[[break]]
+name = "the fan is even about its aim"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = '(i - (MothLamp.Moths - 1) / 2.0)'
+new = '(i - 2.5)'
+
+[[break]]
+name = "a moth is 0.4 across"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'ShotWidth / 2;'
+new = 'ShotWidth;'
+
+[[break]]
+name = "a moth goes 9 far"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'moth.Flies = moth.Gone < lamp.AttackFar - CellCast.Hair;'
+new = 'moth.Flies = true;'
+
+[[break]]
+name = "a moth ends at a solid Block"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'platformsStop: false) != null)'
+new = 'platformsStop: false) != null && world.Height < 0)'
+
+[[break]]
+name = "a Platform lets a moth through"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'platformsStop: false'
+new = 'platformsStop: true'
+
+[[break]]
+name = "one fan hurts a player once"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'if (hurt.Contains(player))'
+new = 'if (hurt.Contains(-1))'
+
+[[break]]
+name = "a moth that is gone is not cleared again"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'moths[i].Flies && area.Touches'
+new = 'area.Touches'
+
+[[break]]
+name = "a Platform hides nothing from a Mob"
+file = "game/Assets/Lantern/Rules/SeenPlayer.cs"
+old = 'platformsStop: false) == null'
+new = 'platformsStop: true) == null'
+
+[[break]]
+name = "a Mob sees so far and no further"
+file = "game/Assets/Lantern/Rules/SeenPlayer.cs"
+old = '<= far * far'
+new = '<= far * far * 4'
+
+[[break]]
+name = "only the side you face is in your Light"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = '(player.FacesRight ? thief.X < player.Body.X : thief.X > player.Body.X)'
+new = 'thief.X < 0'
+
+[[break]]
+name = "a fallen player's Light does not freeze it"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = 'if (player.HasFallen || ('
+new = 'if (player.Id < 0 || ('
+
+[[break]]
+name = "the circle ends where your Light does"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = 'thief, reach))'
+new = 'thief, reach + 1))'
+
+[[break]]
+name = "more Light reaches further"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = 'player.Light, player.MostLight'
+new = '0, player.MostLight'
+
+[[break]]
+name = "the Thief does not see the fallen"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = '!player.HasFallen && MobSight.Sees(world, thief.X'
+new = 'MobSight.Sees(world, thief.X'
+
+[[break]]
+name = "as luggage only its lower part can be hit"
+file = "game/Assets/Lantern/Rules/ButtonThief.cs"
+old = 'return isLuggage ?'
+new = 'return isLuggage && whole.Width < 0 ?'
+
+[[break]]
+name = "luggage does not grab"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'Phase != ThiefPhase.Sneaks || IsLuggage'
+new = 'Phase != ThiefPhase.Sneaks'
+
+[[break]]
+name = "while it holds something no Light stops it"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'if (Phase == ThiefPhase.Flees)'
+new = 'if (Phase == ThiefPhase.Flees && !isLit)'
+
+[[break]]
+name = "the Light coming back starts the half second again"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'unlit = 0;'
+new = 'unlit += 0;'
+
+[[break]]
+name = "lit during its warning the grab is off"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = '''if (Phase == ThiefPhase.Warns)
+'''
+new = '''if (Phase == ThiefPhase.Rests && since < 0)
+'''
+
+[[break]]
+name = "it gets up after half a second"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'GetsUpAfter = 0.5'
+new = 'GetsUpAfter = 0.4'
+
+[[break]]
+name = "it runs off for 3 s"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'RunsOffFor = 3'
+new = 'RunsOffFor = 4'
+
+[[break]]
+name = "it rests 10 s"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'RestsFor = 10'
+new = 'RestsFor = 9'
+
+[[break]]
+name = "with something taken it flees"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'if (tookSomething)'
+new = 'if (true || tookSomething)'
+
+[[break]]
+name = "made to give back it rests"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'GaveBack() => Turn(ThiefPhase.Rests)'
+new = 'GaveBack() => Turn(ThiefPhase.Sneaks)'
+
+[[break]]
+name = "it gives up after 12 s"
+file = "game/Assets/Lantern/Rules/ThiefMind.cs"
+old = 'since < ButtonThief.GivesUpAfter'
+new = 'since < 100'
+
+[[break]]
+name = "one Thief at a time robs a player"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'Holds(thief) || owner.Stolen != null'
+new = 'Holds(thief)'
+
+[[break]]
+name = "a favourite is not counted as free"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'bag.IsFavourite(place) || Item.Of'
+new = 'Item.Of'
+
+[[break]]
+name = "a favourite is not taken"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'bag[place].Kind != kind || bag.IsFavourite(place)'
+new = 'bag[place].Kind != kind'
+
+[[break]]
+name = "only materials are taken"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = '!= ItemGroup.Material)'
+new = '== ItemGroup.Potion)'
+
+[[break]]
+name = "never the last of a material"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'bag.CountOf(kind.Key) - 1'
+new = 'bag.CountOf(kind.Key)'
+
+[[break]]
+name = "never the last coin"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'owner.Coins - 1)'
+new = 'owner.Coins)'
+
+[[break]]
+name = "coins or a material, an even chance"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'new[] { 1, 1 }'
+new = 'new[] { 1, 0 }'
+
+[[break]]
+name = "the coins come back"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'owner.Coins += theft.Coins;'
+new = 'owner.Coins += 0;'
+
+[[break]]
+name = "the things come back"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'fall ? stack : owner.Bag.Add(stack)'
+new = 'fall ? stack : default'
+
+[[break]]
+name = "near their owner they fall at its feet"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'fall ? stack : owner.Bag.Add(stack)'
+new = 'fall && false ? stack : owner.Bag.Add(stack)'
+
+[[break]]
+name = "what is given back is held no more"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'owner.Stolen = null;'
+new = '{ }'
+
+[[break]]
+name = "what has no room lies in the World"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'if (!rest.IsNothing)'
+new = 'if (!rest.IsNothing && lying.Count < 0)'
+
+[[break]]
+name = "it never runs past to the right"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'rightmost = (int)Math.Floor(near.X - mob.Columns / 2f) + mob.Columns - 1;'
+new = 'rightmost = world.Width - 1;'
+
+[[break]]
+name = "it never runs past to the left"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'leftmost = (int)Math.Ceiling(near.X - mob.Columns / 2f);'
+new = 'leftmost = 0;'
+
+[[break]]
+name = "it runs away, not towards"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'return -closest;'
+new = 'return closest;'
+
+[[break]]
+name = "it runs from the nearest"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'Square(player, here) < Square(near, here)'
+new = 'Square(player, here) > Square(near, here)'
+
+[[break]]
+name = "it keeps away from all of them"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'closest = Math.Min(closest, Square(player, there));'
+new = 'closest = Square(player, there);'
+
+[[break]]
+name = "fleeing, a Mob that nothing carries falls first"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = '''if (stands != from)
+                return new MobWay(true, stands);'''
+new = '''if (stands != from && stands.Y < 0)
+                return new MobWay(true, stands);'''

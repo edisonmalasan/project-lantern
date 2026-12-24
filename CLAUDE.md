@@ -137,12 +137,21 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - `Saves` writes and opens Worlds and characters; nothing else touches those files. While playing, save through a `Saver`: `Ask()` when something should be saved, `Continue(DateTime.UtcNow)` in every picture, `Finish(DateTime.UtcNow)` before leaving. A Guest's PC gives it no World. What is opened is locked for other copies of the game (`SaveRefusal.OpenElsewhere`) until `Saves.Close`, called after the last save, or until the program ends, also by a crash. Whoever plays in a World must enter it first: `world.Visits.Enter(character, Guid.NewGuid())`, the Host's own character too, and `Leave` when they go or their connection breaks. For a Guest the Host then sends the id and the packed character (the Guest's PC calls `StartVisit`), calls `Ask()` at once, and passes on `Saving.VisitsSaved` (the Guest's PC calls `VisitIsSaved`); before that the Guest's PC cannot save. Why: `docs/adr/0002`, How a visit ends. The bytes of `SaveFile` never change their meaning: a new part goes to the end under the next version, and one file of each version stays in `SavesTests`. After adding an Item, Block, wall, shape, mark or Tuning, raise `Saves.KnownKinds` as the failing test says.
 - Every chance goes through `Rolls`, with the player's Luck. Things move between bags and the World only through `LooseItems`, so that none is copied or lost. A World has one, `SavedWorld.Loose`, saved with it: give that one to `BlockHost` and `ObjectHost`. Whoever adds or throws says the Spot, and calls `MoveTo` when the thing comes to rest elsewhere. Its ids are good only while the World is open. `TakeChanged` is for one caller, who tells the Guests.
 - What pots, chests and other finds give is in `Finds` (`docs/sandbox/finds.md`), and a test compares every row. Drops of every kind are rolled by `Loot` with the character's `BadLuck`, once for each player. `SavedWorld.Finds` holds each character's own contents of found chests.
-- With a `SavedCharacter` go the bag, `Coins`, `Finds` (bad luck, spare flames), `Gifts` (what bosses gave, and open cards) and `Owed`: what belongs to them but is not in the bag, because a thief holds it or there was no room. Whatever leaves the bag that way goes into `Owed` in the same step, never anywhere else, so that no crash loses or doubles it. The Host calls `TakeOwed()` when the bag has changed, but not while a thief holds something of theirs; `Enter` and `Leave` do it by themselves. After any change of these the Host sends `character.Pack()`, and the Guest's PC calls `Follow`.
+- With a `SavedCharacter` go the bag, `Coins`, `Finds` (bad luck, spare flames), `Gifts` (what bosses gave, and open cards) and `Owed`: what belongs to them but is not in the bag, because a thief holds it or there was no room. Whatever leaves the bag that way goes into `Owed` in the same step, never anywhere else, so that no crash loses or doubles it. The Host calls `TakeOwed()` when the bag has changed; it does nothing while a thief holds something of theirs. `Enter` and `Leave` do it by themselves. After any change of these the Host sends `character.Pack()`, and the Guest's PC calls `Follow`.
 - `WorldMaker` (`Rules/Making`) makes a World from a seed. Its numbers are in `WorldRecipe`, its random numbers come only from `Chance`, and a new step gets a new step number. `python tools/world.py SEED` draws a World as a PNG in the current folder. If a change is meant to change Worlds, put the new check numbers into `MadeWorldTests`.
 - **For now, do not run the rule tests on this PC** ([decision 56](docs/decisions.md)): push, and GitHub runs them.
 - Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
 - To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
+
+### Weapons
+
+The rules of the first three weapons (`docs/sandbox/first-weapons.md`) are in `Lantern/Rules`. Nothing in the game uses them yet; today's blade is another thing.
+
+- `Hand` reads the button and says when to strike. It knows no aim and no place; the caller makes a `Blow` from its event, and only a `Blow` says what happens then. A blow never asks what is in the hand.
+- `Weapon` has one set of numbers for each weapon, `ShotPath` the flight, `ShotsInTheAir` the shots on one PC, `Stride` the step of the third swing.
+- Only on the Host: `WeaponHost` answers a use, a hit and a stuck flame; it keeps the `StuckFlames`. Damage always comes from its own numbers.
+- A new weapon needs a test that a caller with no input and no weapon in hand starts its blow twice at the same moment and both hit.
 
 ### Objects in the World
 
@@ -167,12 +176,15 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 
 ### Mobs in the rules
 
-The first three Mobs, so far without a picture or an attack. The Host's, all in `Lantern/Rules`.
+The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`.
 
 - `Mob` holds the numbers of the sheets; a test reads them there.
 - `MobWalking.Way` looks 32 Blocks to each side and 20 up and down. Ask it when a Mob has finished a step, its player's Spot changed or a Chunk near it changed, never every frame; digging then counts at once. No chance and no clock in it.
 - `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe: take its mouths from `GroupsIn`, and while it leans out use `LeaningOut` for what can be hit and as one of the others in `Placing`.
 - `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
+- To look for players give a `SeenPlayer` for each. `MobAttack` times warning, danger and rest. Silt Diver: `SiltDiver.Swim` with a `DigHearing`, `BurstsAt`, then a `Burst`. Moth Lamp: `MothLamp.Brightest`, `MobFloating.Way`, `MayPour`, then a `MothFan`.
+- Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. What a thief holds is in its owner's `Owed`, so it is saved, and `Leave` gives it back by itself: after that `Thefts.Holds` says no, and the thief's `ThiefMind` needs `GaveBack`.
+- A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
 
 ### The thread on Blocks
 

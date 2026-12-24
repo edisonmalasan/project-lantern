@@ -620,6 +620,7 @@ namespace Lantern.Tests.Rules
             private SavedWorld harbour;
             private SavedCharacter host, visitor, guest;
             private Saver saver;
+            private Thefts thefts;
 
             // How many stones the Guest moved between what is there now and what is in the Host's file, in the Guest's
             // file, and in what the Guest's PC last heard: at most.
@@ -730,6 +731,7 @@ namespace Lantern.Tests.Rules
                 Assert.AreNotEqual(Entered.AlreadyHere, harbour.Visits.Enter(host, Guid.NewGuid()));
                 saver = new Saver(saves, host, harbour);
                 visitor = null;
+                thefts = new Thefts();
                 // The World went back to its file, and the bag that it kept too.
                 fromGuestsFile += fromHostsFile;
                 fromHostsFile = 0;
@@ -787,17 +789,19 @@ namespace Lantern.Tests.Rules
                 {
                     case 0:
                     case 1:
-                        // A thief, who has free hands only while nothing is owed.
-                        int place = Enumerable.Range(1, Bag.Places - 1).First(i => to.Bag[i].Kind == ItemKind.SnipperIron);
-                        if (!to.Owed.IsNothing)
-                            break;
-                        to.Bag.Put(place, new Stack(ItemKind.SnipperIron, to.Bag[place].Count - 3));
-                        to.Owed.Add(new Stack(ItemKind.SnipperIron, 3));
-                        to.Coins -= 30;
-                        to.Owed.AddCoins(30);
+                        thefts.Grab(random.Next(1, 4), to, new Rolls(random.Next));
                         break;
                     case 2:
-                        to.TakeOwed();
+                        int thief = random.Next(1, 4);
+                        if (random.Next(3) == 0)
+                            to.TakeOwed();
+                        else if (thefts.Holds(thief))
+                        {
+                            SavedCharacter owner = thefts.OwnerOf(thief) == hostId ? host : visitor;
+                            // Whatever falls at its feet, its owner picks up at once: all else here counts on that.
+                            foreach (int id in thefts.GiveUp(thief, random.Next(2) == 0, harbour.Loose, new Spot(1, 34), new Spot(2, 34)))
+                                Assert.AreEqual(3, harbour.Loose.PickUp(id, owner.Bag, 1, 0));
+                        }
                         break;
                     case 3:
                         to.Finds.TakeFlame(harbourId, Flames[random.Next(Flames.Length)]);

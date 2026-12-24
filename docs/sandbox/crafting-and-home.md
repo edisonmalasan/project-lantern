@@ -138,6 +138,8 @@ The World sheet's quotas give about 16 veins, so 168 brass ore, and about 137 po
 | Silt | 20 | 1 min |
 | **All** | brass ore: 80 of 168 | **38 min** |
 
+**For four players,** and what grows again: [enough for four](first-world-maker.md#enough-for-four-players).
+
 | Part | Two friends (guess) |
 |---|---|
 | Gathering all of the above | about 19 minutes together |

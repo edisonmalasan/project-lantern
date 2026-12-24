@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -122,6 +123,9 @@ namespace Lantern.Rules
         /// <summary>What is theirs and not in the bag now.</summary>
         public readonly Owed Owed = new Owed();
 
+        /// <summary>What Thefts knows of the thief that holds something of theirs now, or null. All of it is in Owed too.</summary>
+        internal object Stolen;
+
         private int coins;
 
         public int Coins
@@ -213,17 +217,22 @@ namespace Lantern.Rules
         /// </summary>
         internal void Settle()
         {
-            ItemKind weapon = Gifts.Settle(kind => Bag.CountOf(kind) > 0);
+            // Whatever a thief held is only owed from now on.
+            Stolen = null;
+            ItemKind weapon = Gifts.Settle(Has);
             if (weapon != ItemKind.None)
                 Owed.Add(new Stack(weapon, 1));
             TakeOwed();
         }
 
+        /// <summary>Whether such a thing is theirs, in the bag or owed. For BossGifts.Offer.</summary>
+        public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Owed.Things.Any(stack => stack.Kind == kind);
+
         /// <summary>
         /// Puts into the bag what they are owed, as far as there is room. The Host asks this when somebody has come in and
-        /// when their bag has changed, but not while a thief holds it. True if something moved.
+        /// when their bag has changed. Nothing moves while a thief holds something of theirs. True if something moved.
         /// </summary>
-        public bool TakeOwed() => !Owed.IsNothing && Owed.GiveTo(Bag, ref coins);
+        public bool TakeOwed() => Stolen == null && !Owed.IsNothing && Owed.GiveTo(Bag, ref coins);
 
         /// <summary>What a player has learned is never taken back, whichever bag counts: the longer time played, and the
         /// spare flames of both.</summary>

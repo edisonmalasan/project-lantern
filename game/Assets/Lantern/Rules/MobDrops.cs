@@ -8,17 +8,19 @@ namespace Lantern.Rules
     /// </summary>
     public static class MobDrops
     {
-        /// <summary>Coins, its material, its second thing and its special thing, in this order.</summary>
+        /// <summary>Coins, its material, its second thing if it has one, and its special thing, in this order.</summary>
         public static IReadOnlyList<LootLine> LinesOf(MobKind kind)
         {
             Mob mob = Mob.Of(kind);
-            return new[]
+            var lines = new List<LootLine>
             {
                 LootLine.Coins(mob.Coins, mob.Coins),
-                new LootLine(mob.Material, Mob.LeastMaterial, Mob.MostMaterial, Odds.Always),
-                new LootLine(mob.Second, 1, 1, Odds.SecondThing),
-                new LootLine(mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity), Counter.Mob(mob.Special))
+                new LootLine(mob.Material, Mob.LeastMaterial, Mob.MostMaterial, Odds.Always)
             };
+            if (mob.Second != ItemKind.None)
+                lines.Add(new LootLine(mob.Second, 1, 1, Odds.SecondThing));
+            lines.Add(new LootLine(mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity), Counter.Mob(mob.Special)));
+            return lines;
         }
     }
 }

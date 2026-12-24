@@ -568,6 +568,23 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AWeaponThatIsOwedIsNotGivenASecondTime()
+        {
+            SavedWorld world = World();
+            SavedCharacter reed = Character();
+            world.Visits.Enter(reed, Guid.NewGuid());
+            Fill(reed.Bag);
+            // Found somewhere, so no boss knows of it, and there was no room.
+            reed.Owed.Add(new Stack(Bow, 1));
+            Assert.AreEqual((true, false, true), (reed.Has(Bow), reed.Has(Note), reed.Has(ItemKind.Stone)));
+            reed.Gifts.Offer(Both, kind => false);
+
+            world.Visits.Leave(Reed);
+
+            Assert.AreEqual(new[] { new Stack(Bow, 1), new Stack(Note, 1) }, reed.Owed.Things);
+        }
+
+        [Test]
         public void WhatIsOwedIsInTheBagOfWhoLeaves()
         {
             SavedWorld world = World();

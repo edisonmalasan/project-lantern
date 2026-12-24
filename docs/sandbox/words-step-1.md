@@ -301,7 +301,8 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `who.name` | Name |
 | `who.surprise` | Surprise me |
 | `who.done` | Done |
-| `who.line` | Health {health}   Light {light}   {hours} hours |
+| `who.line` | Played: {played} |
+| `who.line.health` | Health {health}   Light {light} |
 | `who.first` | You have no character yet. Make one. It takes a minute. |
 | `who.name_empty` | Type a name first, or take this one. |
 | `who.name_taken` | You already have a character with this name. |
@@ -324,12 +325,18 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `where.making` | Making your World. This takes about 20 seconds. |
 | `where.made_failed` | This World did not work out. |
 | `where.made_failed.do` | Try again, or choose another seed. |
-| `where.line` | {hours} hours, last played {when} |
+| `where.line` | {played}, last played {when} |
+| `where.small` | Small |
+| `where.medium` | Medium |
+| `where.large` | Large |
 | `where.beaten` | Beaten: {boss} |
 | `where.lamps` | Lamps lit: {number} |
 | `where.first` | You have no World yet. Make one. |
 | `where.play` | Play |
 | `where.play_invite` | Play and invite |
+| `played.less` | less than an hour |
+| `played.one` | one hour |
+| `played.many` | {number} hours |
 | `when.today` | today |
 | `when.yesterday` | yesterday |
 | `when.days` | {number} days ago |
@@ -337,6 +344,13 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `delete.kept` | Deleted. You can get it back for 30 days. |
 | `delete.list` | Deleted not long ago |
 | `delete.back` | Get it back |
+
+**The two lists in step 1** ([how they look](screens-two.md#choosing-a-character-and-a-world-in-step-1)):
+
+- `{played}` is one of the three `played` lines, `{when}` one of the three `when` lines.
+- `who.line.health` waits until health and Light are saved. Until then it is left out.
+- `where.beaten` and `where.lamps` wait in the same way.
+- Why something cannot be opened: the `load` lines in section 12. If the name can be read, the reason stands under it in place of `who.line` or `where.line`. If not, the reason stands where the name would be, with its `.do` under it.
 
 **Names the game suggests.** Characters: *Wick, Reed, Tallow, Glim, Moss, Fern, Tinder, Pip, Ember, Clove, Bramble, Dusk*. Worlds: *Crooked Chimney, Button Row, Lamp End, Odd Street, Kettle Lane, Long Stairs, Tin Roof Hill, Candle Corner, Left Shoe Lane, Nine Doors, Slow Street, Sleepy Square*. They are names, not texts: no keys.
 
@@ -358,6 +372,8 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `load.none_good` | This file is damaged, and no good copy is left. |
 | `load.none_good.do` | We kept the file. |
 | `load.in_use` | This World is already open in another game. |
+| `load.character_in_use` | This character is already open in another game. |
+| `load.in_use.do` | Close it there, then try again. |
 | `join.joining` | Going to your friend... |
 | `join.arriving` | The World is coming. One moment. |
 | `join.newer` | Your friend has a newer game than you. |
@@ -397,10 +413,12 @@ The pause menu and the settings keep their words of today. Three of them, about 
 |---|---|---|
 | `friend.joined` | {name} is here. | Everybody |
 | `friend.left` | {name} has left. | Everybody |
-| `friend.arrow` | {name}, {number} Blocks away | At the screen's edge |
+| `friend.arrow` | {name} | At the screen's edge, first line. For a ping, its word stands here |
+| `friend.arrow.far` | {number} Blocks | Second line, for a friend and for a ping |
+| `friend.arrow.far.one` | 1 Block | |
 | `friend.fell` | {name} fell. | Everybody |
 | `friend.up` | {name} is up again. | Everybody |
-| `ping.here` | Here | A Block, or nothing |
+| `ping.here` | Here | A Block, nothing, a friend, a lamp, a door or a station; also a chest or a thing in the dark |
 | `ping.chest` | A chest | A chest |
 | `ping.mob` | {mob} | A Mob: its name |
 | `ping.item` | {item} | A thing on the ground |

@@ -369,8 +369,20 @@ new = '                { }'
 [[break]]
 name = "a weapon they have is given"
 file = "game/Assets/Lantern/Rules/Saved.cs"
-old = 'Gifts.Settle(kind => Bag.CountOf(kind) > 0)'
+old = 'Gifts.Settle(Has)'
 new = 'Gifts.Settle(kind => false)'
+
+[[break]]
+name = "what is owed is not theirs"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = ' || Owed.Things.Any(stack => stack.Kind == kind)'
+new = ''
+
+[[break]]
+name = "what is in the bag is not theirs"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Bag.CountOf(kind) > 0 || Owed'
+new = 'Owed'
 
 [[break]]
 name = "what is owed waits though there is room"
@@ -592,3 +604,77 @@ name = "an object falls elsewhere"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = 'loose.Add(new Stack(it.Thing, 1), it.Spot)'
 new = 'loose.Add(new Stack(it.Thing, 1), default)'
+
+# What a thief holds
+
+[[break]]
+name = "what a thief takes is not owed"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = '''                    owner.Owed.Add(taken);
+'''
+new = ''
+
+[[break]]
+name = "the coins it takes are not owed"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = '''                owner.Owed.AddCoins(money);
+'''
+new = ''
+
+[[break]]
+name = "what comes back is still owed"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'owner.Owed.Take(theft.Things, theft.Coins);'
+new = 'owner.Owed.Take(theft.Things.Take(0), theft.Coins);'
+
+[[break]]
+name = "the coins that come back are still owed"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'owner.Owed.Take(theft.Things, theft.Coins);'
+new = 'owner.Owed.Take(theft.Things, 0);'
+
+[[break]]
+name = "a thief still holds what was given back at leaving"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = ' && theft.Owner.Stolen == theft'
+new = ''
+
+[[break]]
+name = "it falls at the owner's feet though they are near"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'ownerIsNear ? itsFeet : ownersFeet'
+new = 'ownersFeet'
+
+[[break]]
+name = "it falls at its feet though they are far"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'ownerIsNear ? itsFeet : ownersFeet'
+new = 'itsFeet'
+
+[[break]]
+name = "leaving takes nothing from the thief"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Stolen = null;
+'''
+new = ''
+
+[[break]]
+name = "what a thief holds can be taken"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Stolen == null && !Owed.IsNothing'
+new = '!Owed.IsNothing'
+
+[[break]]
+name = "other things are taken instead"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''                    if (things[i].Thing != stack.Thing)
+                        continue;
+'''
+new = ''
+
+[[break]]
+name = "too many are taken"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''                    left -= many;
+'''
+new = ''

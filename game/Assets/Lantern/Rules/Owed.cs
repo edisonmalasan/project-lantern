@@ -36,6 +36,28 @@ namespace Lantern.Rules
         public void AddCoins(int coins) => Coins = Sum(Coins, coins);
 
         /// <summary>
+        /// Out of here again, for Thefts, which puts it into the bag or the World in the same step. All of it must be here.
+        /// </summary>
+        internal void Take(IEnumerable<Stack> taken, int coins)
+        {
+            foreach (Stack stack in taken)
+            {
+                int left = stack.Count;
+                for (int i = things.Count - 1; i >= 0 && left > 0; i--)
+                {
+                    if (things[i].Thing != stack.Thing)
+                        continue;
+                    int many = Math.Min(left, things[i].Count);
+                    left -= many;
+                    things[i] = things[i].With(things[i].Count - many);
+                    if (things[i].IsNothing)
+                        things.RemoveAt(i);
+                }
+            }
+            Coins -= coins;
+        }
+
+        /// <summary>
         /// The coins go into the purse, and into the bag what has room there. The rest stays here. True if something moved.
         /// </summary>
         internal bool GiveTo(Bag bag, ref int purse)
