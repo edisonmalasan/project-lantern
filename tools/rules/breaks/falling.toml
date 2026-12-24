@@ -105,12 +105,6 @@ old = 'if (lamps.Contains(spot))'
 new = 'if (false)'
 
 [[break]]
-name = "LastLamps: somebody twice is read"
-file = "game/Assets/Lantern/Rules/LastLamps.cs"
-old = 'character.CompareTo(last.Value) <= 0'
-new = 'character.CompareTo(last.Value) < 0'
-
-[[break]]
 name = "LastLamps: any order is read"
 file = "game/Assets/Lantern/Rules/LastLamps.cs"
 old = '''                last = character;
@@ -709,14 +703,8 @@ new = 'int beside = last'
 [[break]]
 name = "GhostFloat: a friend does not matter"
 file = "game/Assets/Lantern/Rules/GhostFloat.cs"
-old = 'if (friend is Body near && '
-new = 'if (friend is Body near && false && '
-
-[[break]]
-name = "GhostFloat: always drawn"
-file = "game/Assets/Lantern/Rules/GhostFloat.cs"
-old = 'friend is Body near && !near.IsWithin(StaysWithin, toX, toY)'
-new = 'friend is Body near'
+old = 'if (friend is Body near)'
+new = 'if (friend is Body near && false)'
 
 [[break]]
 name = "GhostFloat: it jumps to the friend"

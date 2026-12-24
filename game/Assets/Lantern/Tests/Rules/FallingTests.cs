@@ -134,6 +134,7 @@ namespace Lantern.Tests.Rules
 
             IsAt(13, 30, GhostFloat.Move(world, Ghost(10, 30), 10, 30, friend, 0.1f));
             IsAt(40, 30, GhostFloat.Move(world, Ghost(39, 30), 39, 30, friend, 0.1f));
+            IsAt(13, 30, GhostFloat.Move(world, Ghost(10, 30), 50, 30, friend, 0.1f));
 
             Places.Fill(world, 20, 0, 20, 59, Frame);
             Body ghost = Ghost(10, 30);

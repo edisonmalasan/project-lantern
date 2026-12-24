@@ -117,6 +117,7 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(Places.Standing(9, 1), Up(world, friend, isUnknown: spot => spot.X > 10));
             Assert.AreEqual(Places.Standing(9, 1), Up(world, friend, isUnknown: spot => spot.X > 10 && spot.Y == 0), "nor above such ground");
+            Assert.AreEqual(Places.Standing(9, 1), Up(world, friend, isUnknown: spot => spot.X > 10 && spot.Y > 0), "nor in it, above ground that has");
         }
 
         [Test]

@@ -92,14 +92,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void UnderALampThatHangsButNotUnderAFloor()
+        public void UnderALampThatHangsButNotUnderAFloorOrAShutDoor()
         {
             Build((10, 6));
             Spot lantern = Put(ObjectKind.PaperLantern, 10, 5);
             WakesAt(11, 4, lantern);
 
-            Build((11, 5));
+            Put(ObjectKind.Door, 11, 5);
             WakesAt(9, 4, lantern);
+
+            Build((9, 5));
+            WakesAt(10, 4, lantern);
         }
 
         [Test]

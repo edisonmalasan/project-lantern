@@ -21,7 +21,7 @@ namespace Lantern.Rules
             if (!IsPlace(toX, toY) || !IsPlace(ghost.X, ghost.Y) || friend is Body one && !IsPlace(one.X, one.Y)
                 || !float.IsFinite(seconds) || seconds < 0)
                 return ghost;
-            if (friend is Body near && !near.IsWithin(StaysWithin, toX, toY))
+            if (friend is Body near)
                 (toX, toY) = Drawn(ghost, toX, toY, near, seconds);
             // The floor or ceiling that it is a little in is no wall, so its feet and head are left out the first time.
             float x = Beside(world, ghost.X, ghost.Width / 2f, ghost.Y, ghost.Height / 2f - LittleInFrame, across: true);
@@ -39,7 +39,7 @@ namespace Lantern.Rules
         {
             // The nearest point to where it wants to go that is near enough.
             (float x, float y) = Towards(friend.X, friend.Y, toX, toY, StaysWithin);
-            // It glides there, and no faster, unless it was that near already.
+            // One that is further away glides there, and no faster.
             return friend.IsWithin(StaysWithin, ghost.X, ghost.Y) ? (x, y) : Towards(ghost.X, ghost.Y, x, y, DrawnAt * seconds);
         }
 
