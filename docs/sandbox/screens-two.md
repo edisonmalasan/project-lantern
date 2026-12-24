@@ -382,7 +382,7 @@ A set is a list of *which* things, never a copy and never a place of its own.
 
 **Tests for the Programmer:** change 1, 2, 1 with the same boots in both: worn all the time, one pair in all. Upgrade them in set 1, change to 2: the upgraded ones. Sell them: both sets show "Not with you". Change sets with a full bag: nothing falls to the ground, because each thing takes the place of the one that comes out.
 
-*Quick Change*, the prize of The Spare Part, swaps only your looks: **F4**, or LB and D-pad down.
+*Quick Change*, the prize of Quick Study, swaps only your looks: **F4**, or LB and D-pad down.
 
 ### Four vaults (steps 4, 6, 7b)
 

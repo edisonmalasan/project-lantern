@@ -507,7 +507,7 @@ Only *Mirror Block* had ever stood in a sheet. The others were changed before th
 
 **Common words that others use too, and I keep:** Finders Keepers, Full House (now a weapon), Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Tall Order, This Side Up, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
-**The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
+**The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is no longer a dancing girl, and since 2026-12-25 no tin top either, but the governor of a lost clock. The Mob sheet and the weapons sheet describe it that way now.
 
 ### All 62 weapons
 

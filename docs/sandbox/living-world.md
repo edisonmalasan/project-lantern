@@ -4,6 +4,8 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 
 ## 1. Biomes by counting Blocks
 
+**Replaced by [Which land a place is](lands.md#which-land-a-place-is).** What follows is the old counting, kept for its history.
+
 **Step 1 builds the counting** (a foundation, decision 33). Each Biome's own Blocks arrive with the Biome.
 
 ### The window
@@ -167,6 +169,8 @@ The seed picks which side of the start is the **cold half**. The other is the **
 **Test on any full World:** every Biome in the first two columns has its whole region on its own side of the start.
 
 ## 5. Weather and the sky
+
+**Where, land by land, since 2026-12-25: [all lands in one table](lands-table.md).** The places named here are the city's old Biomes; the numbers hold.
 
 ### The wind, always there
 

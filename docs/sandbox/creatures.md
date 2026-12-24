@@ -41,6 +41,8 @@ Added on 2026-12-25 after the first draft of all lands. Each idea was good, but 
 4. **Moods within a land:** at least two Mobs you are really afraid of or in awe of, and at most two that are mainly a joke. Question 5's tiny joke is allowed, no longer asked for. A game in which everything winks is not exciting.
 5. **Mini bosses and bosses:** at least two in three are living creatures: something you would tell a friend about because it was huge, fast or terrible, and then perhaps also funny.
 
+**What counts as living:** beast, bird, insect or spider, fish or sea creature, serpent or worm, plant or fungus, **slime** (it eats, moves and grows), people, demon and giant. Not undead, elementals, magical beings, machines and things come alive. A kind goes by who in the creature lives and decides, not by what grows on it or what it wears.
+
 **The test:** write the kinds of a land's Mobs in one row. If somebody could guess from the row which land it is, and no two rows look alike, it is right.
 
 ## Mini bosses and bosses

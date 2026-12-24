@@ -353,6 +353,8 @@ Names by the Writer, 2026-12-24, checked. Odds and prices by the Game Designer, 
 
 ## 8. Fishing, plants and small animals
 
+**Where, land by land, since 2026-12-25: [all lands in one table](lands-table.md).** The places named here are the city's old Biomes; the numbers hold.
+
 ### The fishing number (step 5)
 
 `F` = 20 + bait (0 to 30) + worn things (0 to 30) + Bite potion 15 + Drop moon 10 + Spray 10 + the Dim 5 − 20 in water under 100 Spots; then kept between 0 and 100. It is shown when you throw.
