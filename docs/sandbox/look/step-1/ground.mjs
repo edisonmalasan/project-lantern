@@ -160,8 +160,37 @@ function boards(x, y) {
   return blend(BOARD.map(v => v * tone), C.abyss, Math.max(joint, 0.45 * nail));
 }
 
+/** Built by players: every joint lies on the grid, so that one Block of wall alone looks finished too. Large smooth slabs, 1 or 2 Blocks high. */
+const SLAB = light('#39444a'), COURSE = [0, 2, 3, 5, 6, 8], CUT = [[0, 3, 5], [2, 4, 7], [1, 3, 6], [2, 5, 7], [1, 4, 6]];
+function slabs(x, y) {
+  x = mod(x, 8); y = mod(y, 8); let r = 0; while (y >= COURSE[r + 1]) r++; const js = CUT[r]; let k = js.length - 1; js.forEach((j, n) => { if (x >= j) k = n; }); if (x < js[0]) k = js.length - 1;
+  const l = mod(x - js[k], 8), e = mod(js[(k + 1) % js.length] - x, 8), t = y - COURSE[r], b = COURSE[r + 1] - y, d = Math.min(l, e, t, b);
+  const tone = 0.92 + 0.16 * (hash(r, k, 610) - 0.5) + 0.05 * waves(x, y, 0.5, 0.75, 611, 8) + 0.025 * waves(x, y, 5, 5, 612, 8) - 0.09 * smooth(0.16, 0.03, Math.min(e, b)); // Its lower and right side turn away a little.
+  return blend(SLAB.map(v => v * tone), C.abyss, 0.62 * smooth(0.032, 0.012, d));
+}
+/** Small bricks, half a brick to the side in each second course, as in the Block of brick. Nearly one tone, or it flickers behind the play. */
+const BRICK = light('#40322e');
+function bricks(x, y) {
+  x = mod(x, 8); y = mod(y, 8); const row = Math.floor(y * 4), u = mod(x * 2 + (row % 2) * 0.5, 16), n = Math.floor(u), t = (y * 4 - row) / 4, l = (u - n) / 2, d = Math.min(l, 0.5 - l, t, 0.25 - t);
+  const tone = 0.95 + 0.13 * (hash(row, n, 620) - 0.5) + 0.05 * waves(x, y, 0.4, 0.4, 621, 8) - 0.05 * smooth(0.06, 0.02, 0.25 - t);
+  return blend(BRICK.map(v => v * tone), C.abyss, 0.38 * smooth(0.026, 0.01, d));
+}
+/** A window: seen through. A thin lead frame for each Block with one bar down its middle: two tall panes, where the Block of glass has four square ones. */
+const LEAD = light('#20262a'), PANE = light('#46545a'), SHINE = light('#8b969a');
+function panes(paper) {
+  const box = (l, t, r, b) => [[l, t], [r, t], [r, b], [l, b]];
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 16; x++) { const l = x / 2, h = hash(x, y, 630); paper.lay(paper.area(box(l, y, l + 0.5, y + 1)), PANE, 0.07 + 0.07 * h); }
+  // Two slanting bands of shine, each over a few panes. In a pane the band is a little to the side, as no two panes lie quite flat.
+  for (const [x0, y0, wide, long] of [[2.9, 0.4, 0.34, 2.5], [7.1, 4.3, 0.26, 2.9]]) for (let y = Math.floor(y0); y < y0 + long; y++) for (let x = Math.floor(x0 * 2 - long); x <= x0 * 2 + 1; x++) {
+    const l = x / 2, pane = paper.area(box(l + 0.02, y + 0.03, l + 0.48, y + 0.97)), off = 0.09 * (hash(mod(x, 16), y, 631) - 0.5), at = v => x0 + off - (v - y0) * 0.42, a = Math.max(y, y0), b = Math.min(y + 1, y0 + long), much = 0.6 + 0.4 * Math.sin(Math.PI * ((a + b) / 2 - y0) / long); if (b <= a) continue; // Fainter at both ends.
+    paper.lay(paper.area([[at(a), a], [at(a) + wide, a], [at(b) + wide, b], [at(b), b]]), SHINE, 0.14 * much, pane).lay(paper.area([[at(a) + wide + 0.09, a], [at(a) + wide + 0.17, a], [at(b) + wide + 0.17, b], [at(b) + wide + 0.09, b]]), SHINE, 0.1 * much, pane);
+  }
+  for (let k = 0; k < 8; k++) { paper.lay(paper.area(box(k + 0.485, 0, k + 0.515, 8)), LEAD, 0.9); }
+  for (let k = 0; k < 8; k++) for (const [l, t, r, b] of [[k, 0, k + 0.025, 8], [k + 0.975, 0, k + 1, 8], [0, k, 8, k + 0.025], [0, k + 0.975, 8, k + 1]]) paper.lay(paper.area(box(l, t, r, b)), LEAD);
+}
+
 // ---------------------------------------------------------------- To the files
-const ways = { stone: GROUNDS.stone, silt: GROUNDS.silt, timber: GROUNDS.timber, hard, frame, wall, 'wall-built': boards }, painted = { rubble: [rubble, 16], brass: [brass, 8], 'cold-iron': [coldIron, 8] };
+const ways = { stone: GROUNDS.stone, silt: GROUNDS.silt, timber: GROUNDS.timber, hard, frame, wall, 'wall-built': boards, 'wall-stone': slabs, 'wall-brick': bricks }, painted = { 'wall-glass': [panes, 8], rubble: [rubble, 16], brass: [brass, 8], 'cold-iron': [coldIron, 8] };
 export function draw(name) {
   let paper;
   if (ways[name]) paper = new Canvas(SIDE, SIDE, GROUND).cover(ways[name]);
