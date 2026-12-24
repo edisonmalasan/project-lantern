@@ -158,7 +158,15 @@ namespace Lantern.Rules
         /// An apple or other food gives them health, never more than they may have. Nothing to somebody who has fallen. How
         /// much it was. A heal under way goes on; if nothing is left for it to heal, it costs no Light.
         /// </summary>
-        public int AddHealth(int many) => 0;
+        public int AddHealth(int many)
+        {
+            // Whoever has fallen has no health.
+            if (Health == 0 || many <= 0)
+                return 0;
+            int eaten = Math.Min(many, Most - Health);
+            Health += eaten;
+            return eaten;
+        }
 
         /// <summary>A spare flame was found: full health is more now, and they have what is new of it.</summary>
         public void Grow(int most)

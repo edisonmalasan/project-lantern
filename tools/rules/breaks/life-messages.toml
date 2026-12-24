@@ -1074,3 +1074,23 @@ old = '''
             guest.Life.GoesToItsLamp(clock);'''
 new = '''
             guest.Life.GoesToItsLamp(clock);'''
+
+[[break]]
+name = "nobody hears who ate at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            int health = guest.Life.AddHealth(many);
+            TellLives();'''
+new = '            int health = guest.Life.AddHealth(many);'
+
+[[break]]
+name = "whoever is not in yet eats"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            if (!guests.TryGetValue(player, out Guest guest) || guest.Life == null)
+                return 0;
+            int health'''
+new = '''
+            if (!guests.TryGetValue(player, out Guest guest))
+                return 0;
+            int health'''

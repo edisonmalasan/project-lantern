@@ -60,6 +60,8 @@ namespace Lantern.Tests.Rules
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, With()) : Joined(1), friend = Joined(2, 163.5f);
             host.Hurt(1, 15);
             Assert.AreEqual(Uncle.AppleHeals, host.GiveHealth(1, Uncle.AppleHeals));
+            if (isTheHosts)
+                Assert.AreEqual(95, reed.Guest.Lives[1].Health, "at once");
             Play(0.3);
             Assert.AreEqual(95, friend.Guest.Lives[1].Health);
             AssertTheSameLives(reed);
