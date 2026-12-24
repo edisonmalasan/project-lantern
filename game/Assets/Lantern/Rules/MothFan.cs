@@ -25,7 +25,7 @@ namespace Lantern.Rules
 
         public MothFan(float fromX, float fromY, float toX, float toY, FanShape shape)
         {
-            this.shape = shape;
+            this.shape = shape ?? throw new ArgumentNullException(nameof(shape));
             moths = new Moth[shape.Shots];
             double apart = shape.Shots > 1 ? shape.Degrees / (shape.Shots - 1) : 0;
             double toward = Math.Atan2(toY - fromY, toX - fromX);
