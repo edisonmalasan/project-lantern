@@ -325,18 +325,19 @@ namespace Lantern.Tests.Rules
 
         // ---- Where and when it comes
 
-        private static bool MayAppear(World world, Mob digger) => MobSpawning.MayAppear(world, digger, new Spot(20, 1),
-            new[] { new PlayerThere(new Body(2, 2, 1, 2), MobPlace.DimOrUnderground) }, new Body[0], new Spot[0]);
+        // The Spot is off the player's screen and near enough that somebody meets what comes there.
+        private static bool MayAppear(World world, Mob digger) => MobSpawning.MayAppear(world, digger, new Spot(39, 1),
+            new[] { new PlayerThere(new Body(20, 2, 1, 2), MobPlace.DimOrUnderground) }, new Body[0], new Spot[0]);
 
         [Test]
         public void ItComesOnlyIntoGroundItCanDigIn()
         {
             World world = Hall(60, 10);
-            foreach (int x in new[] { 20, 21 })
+            foreach (int x in new[] { 39, 40 })
                 world[new Spot(x, 1)] = default(Block).Placed(BlockKind.Silt);
             Assert.IsFalse(MayAppear(world, Mole));
             Assert.IsTrue(MayAppear(world, Diver));
-            foreach (int x in new[] { 20, 21 })
+            foreach (int x in new[] { 39, 40 })
                 world[new Spot(x, 1)] = new Block(BlockKind.Silt);
             Assert.IsTrue(MayAppear(world, Mole));
         }
