@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -53,9 +54,7 @@ namespace Lantern.Rules
             foreach (var one in Ordered(chests.Keys))
             {
                 PackedRecord.Write(writer, one.Item1, one.Item2);
-                byte[] chest = PackedChest.Write(chests[one]);
-                writer.Write(chest.Length);
-                writer.Write(chest);
+                PackedRecord.WritePart(writer, PackedChest.Write(chests[one]));
             }
             writer.Write(taken.Count);
             foreach (var one in Ordered(taken))
@@ -66,14 +65,16 @@ namespace Lantern.Rules
         public void Unpack(byte[] packed) => (chests, taken) = PackedRecord.Read(packed, Mark, reader =>
         {
             var opened = new Dictionary<(Guid, Spot), Chest>();
-            for (int left = reader.ReadInt32(); left > 0; left--)
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
                 (Guid, Spot) place = PackedRecord.ReadPlace(reader);
-                opened.Add(place, PackedChest.Read(reader.ReadBytes(reader.ReadInt32())));
+                // Add throws if a chest is there twice.
+                opened.Add(place, PackedChest.Read(PackedRecord.ReadPart(reader)));
             }
             var once = new HashSet<(Guid, Spot)>();
-            for (int left = reader.ReadInt32(); left > 0; left--)
-                once.Add(PackedRecord.ReadPlace(reader));
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                if (!once.Add(PackedRecord.ReadPlace(reader)))
+                    throw new InvalidDataException("A find is taken twice.");
             return (opened, once);
         });
 

@@ -61,7 +61,7 @@ namespace Lantern.Rules
                 var counter = new Counter(reader.ReadByte(), reader.ReadUInt16());
                 int missed = reader.ReadUInt16();
                 // A count that is there twice is refused by Add.
-                if (counter.What < 1 || counter.What > Counter.Kinds || missed == 0)
+                if (!counter.Exists || missed == 0)
                     throw new InvalidDataException($"There is no such count: {counter}, {missed} misses.");
                 read.Add(counter, missed);
             }

@@ -32,9 +32,7 @@ namespace Lantern.Rules
 
         public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {
-            byte[] counts = BadLuck.Pack();
-            writer.Write(counts.Length);
-            writer.Write(counts);
+            PackedRecord.WritePart(writer, BadLuck.Pack());
             writer.Write((byte)flames.Count);
             foreach (var one in flames.OrderBy(one => one.Item1).ThenBy(one => one.Item2.Y).ThenBy(one => one.Item2.X))
                 PackedRecord.Write(writer, one.Item1, one.Item2);
@@ -44,13 +42,14 @@ namespace Lantern.Rules
         public void Unpack(byte[] packed) => (BadLuck, flames) = PackedRecord.Read(packed, Mark, reader =>
         {
             var counts = new BadLuck();
-            counts.Unpack(reader.ReadBytes(reader.ReadInt32()));
+            counts.Unpack(PackedRecord.ReadPart(reader));
             int many = reader.ReadByte();
             if (many > Finds.MostFlames)
                 throw new InvalidDataException($"Nobody uses {many} spare flames.");
             var taken = new HashSet<(Guid, Spot)>();
             for (; many > 0; many--)
-                taken.Add(PackedRecord.ReadPlace(reader));
+                if (!taken.Add(PackedRecord.ReadPlace(reader)))
+                    throw new InvalidDataException("A spare flame is taken twice.");
             return (counts, taken);
         });
     }

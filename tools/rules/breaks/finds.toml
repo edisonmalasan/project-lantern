@@ -350,12 +350,6 @@ old = 'flames.Add((world, flame))'
 new = 'flames.Add((Guid.Empty, flame))'
 
 [[break]]
-name = "bad luck is kept with the flames"
-file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
-old = 'counts.Unpack(reader.ReadBytes(reader.ReadInt32()));'
-new = 'reader.ReadBytes(reader.ReadInt32());'
-
-[[break]]
 name = "more than ten flames are refused"
 file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
 old = 'if (many > Finds.MostFlames)'
@@ -390,3 +384,45 @@ name = "more than the record says is refused"
 file = "game/Assets/Lantern/Rules/PackedRecord.cs"
 old = 'if (reader.BaseStream.Position != length)'
 new = 'if (reader.BaseStream.Position > length)'
+
+[[break]]
+name = "bad luck is kept with the flames"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = '''counts.Unpack(PackedRecord.ReadPart(reader));'''
+new = '''PackedRecord.ReadPart(reader);'''
+
+[[break]]
+name = "a length longer than what is there is refused first"
+file = "game/Assets/Lantern/Rules/PackedRecord.cs"
+old = ''' || length > reader.BaseStream.Length - reader.BaseStream.Position)'''
+new = ''')'''
+
+[[break]]
+name = "a count is never below nothing"
+file = "game/Assets/Lantern/Rules/PackedRecord.cs"
+old = '''return count >= 0 ? count'''
+new = '''return count >= int.MinValue ? count'''
+
+[[break]]
+name = "a find taken twice is damage"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = '''if (!once.Add(PackedRecord.ReadPlace(reader)))'''
+new = '''if (!once.Add(PackedRecord.ReadPlace(reader)) && once.Count < 0)'''
+
+[[break]]
+name = "a flame taken twice is damage"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = '''if (!taken.Add(PackedRecord.ReadPlace(reader)))'''
+new = '''if (!taken.Add(PackedRecord.ReadPlace(reader)) && taken.Count < 0)'''
+
+[[break]]
+name = "the count of chest misses names nothing"
+file = "game/Assets/Lantern/Rules/Odds.cs"
+old = '''What != ChestSpecial.What && '''
+new = ''''''
+
+[[break]]
+name = "the count of Bent Farthing names nothing"
+file = "game/Assets/Lantern/Rules/Odds.cs"
+old = ''' && What != BentFarthing.What'''
+new = ''''''

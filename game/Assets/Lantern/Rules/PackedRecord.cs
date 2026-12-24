@@ -52,6 +52,30 @@ namespace Lantern.Rules
             return read;
         }
 
+        /// <summary>Bytes of their own inside something: how many, and they.</summary>
+        public static void WritePart(BinaryWriter writer, byte[] part)
+        {
+            writer.Write(part.Length);
+            writer.Write(part);
+        }
+
+        /// <summary>Every length that was read from bytes is asked about here before anything is made of it.</summary>
+        public static byte[] ReadPart(BinaryReader reader)
+        {
+            int length = reader.ReadInt32();
+            // Asked first, or a forged character could fill the memory of the Host.
+            if (length < 0 || length > reader.BaseStream.Length - reader.BaseStream.Position)
+                throw new EndOfStreamException("A part of it is longer than what is there.");
+            return reader.ReadBytes(length);
+        }
+
+        /// <summary>How many of something follow. Never fewer than none.</summary>
+        public static int ReadCount(BinaryReader reader)
+        {
+            int count = reader.ReadInt32();
+            return count >= 0 ? count : throw new InvalidDataException($"There cannot be {count} of them.");
+        }
+
         /// <summary>Somebody, or some World, and a Spot.</summary>
         public static void Write(BinaryWriter writer, Guid id, Spot spot)
         {
