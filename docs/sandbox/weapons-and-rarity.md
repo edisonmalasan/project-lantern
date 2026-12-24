@@ -519,7 +519,7 @@ Already ours: *Good Catch* (hold a wall for a second), *Tail Feather* (turn once
 - **Heavy hits do double.** In gear one stage old a heavy hit costs up to 58%, and two stages old up to 79%. So nothing from up to two stages ahead kills you from full health in one hit.
 - **Boss times** are for one player who has learned the fight, with the usual Tuning, Pin and potion of that stage. All 25 bosses, one to four players and the strongest build are in [the balance](balance.md), which a script calculates. They rest on our Bell estimate: a practised player really lands about 16% of the swings they could make. First tries take longer. **This guess carries the whole column and needs the playtest.**
 - **More players:** a boss has a third more health for two, as our Bell does today (60 alone, 80 for two), twice as much for three, and two and two thirds times as much for four. So a group of any size needs two thirds of the time one player needs. Ordinary mobs and mini bosses do not grow.
-- **Health and Light grow by things you find** in the World, not by levels. Light goes from 9 to 15. A heal costs 3 and gives back a fifth of your full health.
+- **Health and Light grow by things you find** in the World, not by levels. Light goes from 9 to 15. A heal costs 3 and gives back a fifth of your full health. You come into a World with 3, and Light is not saved: [the rule](modes-and-together.md#how-long-until-you-play-again).
 - **Harder modes** (feature 4.8) raise what mobs do and add new moves. They do not only raise health.
 
 **Fair between the classes.** Standing further away is safer, so those weapons hit for less. Everything ends up about equal (calculated: 15.75 to 16.5).
