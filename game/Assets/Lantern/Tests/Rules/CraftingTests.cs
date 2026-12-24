@@ -211,18 +211,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheSecondOfTwoThingsMustFitToo()
+        public void TheSnipperRecipeGivesTheAxeAlone()
         {
-            int tools = Number(ItemKind.SnipperAxe);
-            // The bars empty one place. The iron does not.
-            Bag bag = FullBagWith((9, ItemKind.SnipperIron, 7), (10, Bar, 4));
+            Bag bag = FullBagWith((9, ItemKind.SnipperIron, 6), (10, Bar, 4));
 
-            Assert.IsTrue(Crafting.Make(tools, bag, NoChests, Forge).NoRoom);
-            Assert.AreEqual(4, bag.CountOf(Bar));
+            Assert.IsTrue(Crafting.Make(Number(ItemKind.SnipperAxe), bag, NoChests, Forge).Yes);
 
-            bag.Put(9, Of(ItemKind.SnipperIron, 6));
-            Assert.IsTrue(Crafting.Make(tools, bag, NoChests, Forge).Yes);
-            Assert.AreEqual((1, 1, 0, 0), (bag.CountOf(ItemKind.SnipperAxe), bag.CountOf(ItemKind.SnipperHammer),
+            Assert.AreEqual((1, 0, 0, 0), (bag.CountOf(ItemKind.SnipperAxe), bag.CountOf(ItemKind.SnipperHammer),
                 bag.CountOf(Bar), bag.CountOf(ItemKind.SnipperIron)));
         }
 
