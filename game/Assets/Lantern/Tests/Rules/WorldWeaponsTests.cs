@@ -518,6 +518,49 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { HitRefusal.Guarded, HitRefusal.None, HitRefusal.UnknownUse }, Whys(answers));
         }
 
+        // Its bare back is weak: Mob.WeakBack.
+        private int Ram(float x, bool facesRight)
+        {
+            Mob ram = Mob.Of(MobKind.HillRam);
+            return Mobs.Add(new MobState(ram.Kind, x, Ground + ram.Height / 2, facesRight).With(60_000));
+        }
+
+        [Test]
+        public void ABlowOnTheBareBackOfAHillRamHurtsItHalfAsMuchAgain([Values] bool fromBehind)
+        {
+            Pc reed = Joined(1, character: Armed());
+            int ram = Ram(162, facesRight: fromBehind);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(ram));
+            Fight(0.5);
+            int takes = fromBehind ? 15 : 10;
+            Assert.AreEqual(60_000 - takes, Mobs[ram].Health);
+            Assert.AreEqual((HitRefusal.None, takes), (answers.Single().Answer.Refusal, answers.Single().Answer.Damage), "they are told the same");
+        }
+
+        [Test]
+        public void AShotIsFromBehindWhereItWasShotAndNotWhereTheAttackerIsNow()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.Springbow));
+            int ram = Ram(163, facesRight: true);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            foreach ((int dirX, float to) in new[] { (1, 165.5f), (-1, 160.5f) })
+            {
+                Blow shot = Swing(reed, ItemKind.Springbow, dirX: dirX);
+                Fight(0.2);
+                reed.Body = new Body(to, Ground + 0.4f, 0.8f, 0.8f);
+                host.See(1, reed.Body);
+                Hit(reed, shot, HitTarget.Mob(ram));
+                Fight(0.5);
+            }
+            CollectionAssert.AreEqual(new[] { HitRefusal.None, HitRefusal.None }, Whys(answers));
+            int inItsFace = answers[1].Answer.Damage;
+            Assert.AreEqual(Mob.Of(MobKind.HillRam).DamageFrom(inItsFace, fromBehind: true), answers[0].Answer.Damage);
+            Assert.Greater(answers[0].Answer.Damage, inItsFace);
+        }
+
         [Test]
         public void ABossDecidesItselfWhatABlowDoesAndOneBlowIsOnHimOrHisPart()
         {
@@ -1036,6 +1079,18 @@ namespace Lantern.Tests.Rules
             Fight(3);
             Assert.AreEqual(4, struck.Count, "a gate is in the way");
             Assert.IsNull(reed.Guest.Objects.Boxes.Of(1).TuneFrom, "it sulks there too");
+        }
+
+        [Test]
+        public void AFistInTheBackOfAHillRamHurtsItHalfAsMuchAgain([Values] bool fromBehind)
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox));
+            PutBox(reed, new Spot(162, Ground));
+            var struck = new List<int>();
+            host.MobStruck += (which, player, damage) => struck.Add(damage);
+            Ram(164.2f, facesRight: fromBehind);
+            Fight(1);
+            CollectionAssert.AreEqual(new[] { fromBehind ? 57 : 38 }, struck);
         }
 
         [Test]
