@@ -218,7 +218,7 @@ namespace Lantern.Rules
 
             /// <summary>
             /// Those that would stand on each other on one free stretch share it: in their order, spread about their
-            /// true places.
+            /// true places. Whom a short stretch has no room for stays at their own place.
             /// </summary>
             public void Spread(EdgeSpot[] places, float[] order, IReadOnlyList<ScreenArea> keptFree)
             {
@@ -266,8 +266,9 @@ namespace Lantern.Rules
 
                     int next = 0;
                     foreach ((float _, int count, float start) in groups)
-                        for (int k = 0; k < count; k++)
-                            places[line[next++]].Along = start + k * apart;
+                        for (int k = 0; k < count; k++, next++)
+                            if (start + k * apart <= to + Close)
+                                places[line[next]].Along = start + k * apart;
                 }
             }
         }

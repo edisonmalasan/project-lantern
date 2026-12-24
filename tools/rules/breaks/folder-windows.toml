@@ -77,3 +77,47 @@ name = "Folder: moving waits for a moment"
 file = "game/Assets/Lantern/Rules/Folder.cs"
 old = '''string to) => Patiently('''
 new = '''string to) => new Func<Func<bool>, bool>(once => once())('''
+
+[[break]]
+name = "Folder: asking makes no file"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''FileMode.Open, FileAccess.Read, FileShare.Read);'''
+new = '''FileMode.OpenOrCreate, FileAccess.Read, FileShare.Read);'''
+
+[[break]]
+name = "Folder: asking sees who holds it"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''FileAccess.Read, FileShare.Read);'''
+new = '''FileAccess.Read, FileShare.ReadWrite);'''
+
+[[break]]
+name = "Folder: asking waits for nothing"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''using var file = new FileStream(At(name), FileMode.Open, FileAccess.Read, FileShare.Read);'''
+new = '''using var file = Patiently(() => new FileStream(At(name), FileMode.Open, FileAccess.Read, FileShare.Read));'''
+
+[[break]]
+name = "Folder: asking, held is an answer"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''when ((theirs.HResult & 0xFFFF) == SharingViolation)'''
+new = '''when (false)'''
+
+[[break]]
+name = "Folder: asking of no file is an answer"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''            catch (FileNotFoundException)
+            {
+                return false;
+'''
+new = '''            catch (OverflowException)
+            {
+                return false;
+'''
+
+[[break]]
+name = "Folder: one's own lock is not another's"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''            if (held.ContainsKey(name))
+                return false;
+'''
+new = ''''''
