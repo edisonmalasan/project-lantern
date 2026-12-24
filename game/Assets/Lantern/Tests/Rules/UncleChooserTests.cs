@@ -224,7 +224,7 @@ namespace Lantern.Tests.Rules
         public void LittleOnesTakeTurnsTheNearestFirst()
         {
             ThreeOfThem();
-            List<(double At, UncleTurn Turn)> turns = Play(200, 210, false, At(1, 25), At(2, 40));
+            List<(double At, UncleTurn Turn)> turns = Play(200, 210, false, At(1, 25), At(2, 38));
             CollectionAssert.AreEqual(new[] { 1, 0, 2, 1, 0, 2 }, turns.Select(one => one.Turn.Body));
             CollectionAssert.AreEqual(new[] { 1, 1, 2, 1, 1, 2 }, turns.Select(one => one.Turn.Targets.Single()));
             Assert.IsTrue(turns.All(one => one.Turn.Move == UncleMove.LittleFlop));
