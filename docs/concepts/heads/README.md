@@ -1,7 +1,18 @@
 # New heads for the players
 
-**The user does not want a lantern or a lamp for a head** (2026-12-24, 19:10). Everything else about the character is open to keep: body, coats, moves, the four outlines and colours, the hit box.
+**The user chose living flames** (2026-12-24, 19:26): no lantern or lamp, "make the head even cooler" and "adjust the hand". The hand should be simple, like that of the hero of *Silksong*, not a drawn hand with fingers.
 
-**The user's newest wish** (19:20): take *Witch Hat Atelier* as a reference, and make the hands easy to see. [hats.html](hats.html) is a first sketch of that: soft hats, human faces, capes, a tassel of glowing thread on the hat that burns down with health, and real hands (closed round the weapon, finger and thumb on the thread, open to a friend). We take the mood, not that story's characters, clothes, signs or spells. It waits for the user's yes.
+[flames.html](flames.html) is the sketch to follow. **The user has seen it but not yet said yes to this version.** Until then nobody draws the final pictures of a player, and nothing in the game changes.
 
-The first round: [ideas.html](ideas.html) shows four directions, each with all four players, their black outlines and five moves: living flames, night animals, wind-up toys, hooded wanderers. Sketches by the Producer (AI), drawn with the game's own body from `docs/design-system/art/lantern-art.js`; `heads.js` holds only the heads. **The user has not chosen yet.** Until then nobody draws new pictures of a player, and nothing in the game changes.
+- **The fire is the hair, the mood and the health.** Four outlines: Wick wild and swept back, Reed a tall spire, Tallow a burning mane, Glim a comet tail. It leans with the movement, shrinks as health goes, and small sparks leave its tip.
+- **The face** is dark, with two bright eyes. No mask, no horns.
+- **The hands** are one small pointed shape without fingers, on a slim dark arm that turns to fire. They glow in the player's colour, so they are always seen. One holds the weapon, the other is for the Tether.
+- We take only the simplicity from *Silksong*: no needle, no red cloak, no pale mask. The rules in `docs/design-system/README.md` stay.
+- Body, coats, weapons, colours and the hit box stay as they are.
+
+## Not chosen
+
+- [ideas.html](ideas.html): the first round, with night animals, wind-up toys and hooded wanderers (`heads.js` holds only the heads).
+- [hats.html](hats.html): hats and human faces in the mood of *Witch Hat Atelier*. The user did not like it.
+
+All are sketches by the Producer (AI), drawn with the game's own body from `docs/design-system/art/lantern-art.js`.

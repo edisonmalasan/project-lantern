@@ -35,9 +35,9 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's three small notes on #61 |
 | Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | After `fix/find-each-other-notes` |
 
-### Waiting for the user's choice: a new head for the players
+### Waiting for the user's yes: the new head and hands
 
-**No lantern or lamp as a head,** said the user on 2026-12-24. The newest wish: the mood of *Witch Hat Atelier*, and hands that are easy to see. A first sketch of that and four earlier directions are drawn: [new heads](concepts/heads/README.md). When the user says yes to one, the Art Director and the Artist make it, and design.md, the design system and the words follow. The rules do not change.
+**The user chose living flames** on 2026-12-24: no lantern or lamp, a cooler flame, and simple hands without fingers. The sketch: [new heads](concepts/heads/README.md). After the user's yes to it, the Art Director and the Artist make it (the Ghost too), and design.md, the design system and the words follow. The rules do not change.
 
 ### Next, in this order
 
