@@ -454,6 +454,23 @@ To see that the check works, I put in names I knew were taken (*Zenith*, *Lanter
 
 *Kept, though a wiki has the name for something else:* Night Light, Moon Glass, Fuse, Hot Wax, Slippery, Prickly, Company, Family Reunion, Quiet Now, Bell Rope, Coffee Grinder, Plumb Bob, Quick Change, Head Count, Remembrance, The Burrower. I compared what they do from memory where I had not read the page. The other names have no page of their own on any of the 20 wikis.
 
+**The eighth round: [filling the gaps](filling-gaps.md), the 11 newest recipes, and the last missing names** (looks, kites, Seasons), about 220 names, on the 20 wikis and in the text of Terraria's wiki. Only the 83 names that already stood in the sheets were looked for on Steam as well.
+
+| Name | Taken by, or why | Now |
+|---|---|---|
+| Mirror Block | Starbound: a Block with this name | **Backwards Glass** |
+| Giant Bow (a look) | Terraria: a big bow to wear, and Starbound | **Bow on Your Back** |
+| Straw Hat (a look) | Don't Starve, Stardew Valley and two more: a hat | **Haystack Hat** |
+| Snow Lamp (decoration) | Terraria: one of its lamps | **Snowball Lamp** |
+| Deck Chair (decoration) | Starbound: a piece of furniture | **Striped Chair** |
+| Swim Ring (a look) | Zelda: a thing with this name | **Rubber Ring** |
+| Tiny Planets (a look) | Isaac: *Tiny Planet* | **Small Planets** |
+| Lemonade, Toffee Apple, Onion Soup, Hot Chocolate (dishes) | Terraria, Starbound, Don't Starve, Core Keeper: the same food | **Cloudy Lemon**, **Toffee Pear**, **Leek Soup**, **Thick Chocolate** |
+
+Only *Mirror Block* had ever stood in a sheet. The others were changed before they were written down.
+
+*Kept, though somebody has the name for something else:* Cold Storage (a skill in Borderlands), Hold the Line, Clockwork, Star Chart, Drizzle, Second Hand, Tide, Riddle, Lamplight, Salty, Iron Box, Icicles, Cuckoo, Patchwork, Rock Salt. Except for Cold Storage I compared what they do from memory. Games on Steam called *Hold the Line, Coupling, Drizzle, Candlelight, Star Chart, The Static* and *Lamplight* exist too: fine inside our game, not as a title.
+
 **Common words that others use too, and I keep:** Finders Keepers, Full House (now a weapon), Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Tall Order, This Side Up, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
 **The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
@@ -526,6 +543,7 @@ For anybody who reads an old issue or note. Anything not here kept its name.
 | Bosses, mini boss | To Let → **Nobody Home** · Cross Stitch → **Follow the Pattern** · The Understudy → **The Spare Part** |
 | Weapons of the later bosses | Hem → **Zip** (Hem is the tailor) · Bad News → **Page One** · Paper Boy → **Folded Boy** · Whopper → **Fish Story** · The Works → **The Whole Clock** · Corps de Ballet → **Back Row** · Snow Shovellers → **Shovel Men** · Merry-Go-Mace → **Wild Horse** |
 | Resident | Fuse → **Oops** |
+| Where liquids meet | Mirror Block → **Backwards Glass** |
 | Machines and building | Music box (the one that records) → **Tune Jar** · Silent box → **Silent Jar** · Negative (the coating) → **Swapped** · Gem lock → **Gem Keyhole** · Golf cup → **Buttonhole** · Silt ball → **Handful of silt** · Critter plate → **Paw plate** · Long lamps → **Home lamps** |
 | Gear | Mole Mitts → **Shovel Gloves** · Tally → **Chalk Marks** · Grindstone → **Sharp Wheel** · Rain Hat → **Newspaper Hat** · Confetti → **Paper Snow** · Warm Window → **Lit Window** |
 | Difficulty | The Last Minute → **Hardest** |

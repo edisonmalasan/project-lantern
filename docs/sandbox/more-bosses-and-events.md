@@ -9,14 +9,14 @@ Written 2026-12-24 by the Game Designer (AI) after [decisions 30 and 33](../deci
 3. **What wakes a boss never runs out.** Most need no thing at all. What is made by hand comes from Mobs or a shop. After a first win the memory lamp works as for all others (5 lamp oil).
 4. **Hiding never wins.** Each boss has one thing that finds you behind Blocks.
 5. **Nothing you need is behind an optional boss.** "Main" means that something on the way to the ending waits for it.
-6. A frame around the place, Blocks that break in the fight and come back to your bag, health that grows by a third for each friend: all as before.
+6. A frame around the place, Blocks that break in the fight and come back to your bag, health that grows with friends (a third more for two, twice for three, two and two thirds times for four: [balance](balance.md)): all as before.
 7. **Cost:** small (like Nobody Home), middle (like Neverback), large (like The Two Who Went Up).
 
 A weapon in a line is a promise, not a plan. Each gets its own section in the step in which it is built.
 
 ## 2. The new bosses
 
-### The Big Drip · stage 2 · optional · 900 health · step 5 · cost: middle
+### The Big Drip · stage 2 · optional · 1,050 health · step 5 · cost: middle
 
 **Two jobs:** the early boss of the Candle Works, and the end of [Drip Night](#drip-night).
 
@@ -42,7 +42,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Moulded Friend:** pour it into a hole, and a helper of that shape climbs out: a tall guard, a flat bridge, a rolling ball.
 - **Friends will say:** "Dig it narrower!"
 
-### Hold Still · stage 3 · optional · 1,600 health · step 5 · cost: middle
+### Hold Still · stage 3 · optional · 2,100 health · step 5 · cost: middle
 
 **Job:** the boss of the Hush. A World with the Crumble has Going Down instead; both stand for the same place in the line and give the same amount.
 
@@ -59,7 +59,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Digging** counts as moving, but slowly. **Building** is thinking time turned into a wall.
 - **Thread:** hanging still on a thread is standing still. And if a friend who stands still pulls you, **nobody moves, and you travel across the whole room for nothing.** That is the moment of this fight. Alone, a hook does it: reel yourself in, and it counts half.
 - **With friends:** it moves as much as the one who moves most. So somebody has to say "Stop!"
-- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good (a Hush weapon, a spare part, oil). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
+- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
 - **A first win opens:** **clearing chalk** at Crumb's ([living World](living-world.md), section 3): throw it, and a patch of 5 × 5 sick ground is well again. And *Lens Cap*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
 - **Weapons:**
   - Steel, **Left Hanging:** every swing stays in the air for 3 seconds, where you made it. Mobs walk into it.
@@ -70,7 +70,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 
 **Online:** the Host adds up how much anybody moved and moves the plates by it. Your own PC decides whether one touches you. On a bad connection the plates go on for about 0.15 s after you stop; that must be tried first.
 
-### Going Down · stage 3 · optional · 1,600 health · step 6 · cost: middle
+### Going Down · stage 3 · optional · 2,100 health · step 6 · cost: middle
 
 **Job:** the boss of the Crumble.
 
@@ -86,7 +86,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Digging:** the way through. A better pick means more time to hit. **Building:** a Block placed in the air falls along with you, so it stays where it is, until the next slab sweeps it away. A Block in the gate jams it for 3 seconds.
 - **Thread:** take the lift's cable, and you ride on its roof where nothing hits you, for as long as it takes to notice you.
 - **With friends:** one digs the hole, the others follow through it.
-- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it. **Each third one calls the lift.** They grow rusty again after a day.
+- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). **Each third one calls the lift.** They grow rusty again after a day.
 - **A first win opens:** the same clearing chalk, and *Handrail*, an Accessory: when ground gives way under you, your thread takes the nearest edge by itself, once in 10 seconds.
 - **Weapons:**
   - Steel, **Falling Short:** a short stabbing blade that loses a piece with every hit. Dash, and all the pieces fly back through whatever is in between.
@@ -95,7 +95,31 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Lift Boy:** a small lift that goes up and down in one place, hits what it passes, and takes you with it if you step on.
 - **Friends will say:** "Which floor?" "All of them."
 
-### Special Delivery · stage 4 · optional · 3,500 health · step 6 · cost: middle
+### What lies in a Stopped Hour and under a Tired Chain
+
+Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 5, the Chain in step 6. **Each player near it has their own finds,** as with a chest. Odds and amounts are first guesses.
+
+| | Stopped Hour (Hush) | Tired Chain (Crumble) |
+|---|---|---|
+| **How it breaks** | 60 health, any weapon. The glass rings: Mobs within 20 hear it | 60 health, any weapon, or cut it with the pick. The weight falls: 0.9 s of warning, the hit of an [Hour weight](living-world.md#the-traps-in-numbers) |
+| **Always** | 4 Hush glass, 2 Hush dust, 10 Mobs' worth of coins | 4 green bronze, 2 patina, 10 Mobs' worth of coins |
+| **Your first one in a World** | Surely one of the four weapons below | The same |
+| **Each further one** | One roll in the table | The same |
+| **How many** | 6 in a Small World, at least 3 to be reached. **One new one each Bright** until there are 6 again, at least 40 Blocks from any placed Block | The same |
+
+| Of 100 times | You find |
+|---|---|
+| 25 | **One of four early weapons** that you do not have, one for each Class: *Plumb Bob* (Steel), *Bottle Rocket* (Shot), a *Gem Lamp* (Spark), *Back Stove* (Flock). If you have all four: two Tunings to choose from |
+| 10 | *Stopped Button* in the Hush, *Loose Button* in the Crumble. If you have it: 10 Mobs' worth of coins more |
+| 20 | 20 special shots of one kind: Chime, Splinter or Wax |
+| 20 | 3 lamp oil and 5 oil |
+| 15 | 2 Thin Smoke potions |
+| 10 | Spare parts: 4 cogs, 2 springs |
+
+- **Luck counts** for the first two lines. No count of misses: after the first sure one nothing here is the only road, for all four weapons can be made.
+- **The third one** wakes the boss at once, and what it holds lies there when the fight is over, won or lost. The count belongs to the World and starts again after each waking.
+
+### Special Delivery · stage 4 · optional · 4,000 health · step 6 · cost: middle
 
 **Job:** the boss of the Frost Yard, and the one whose wounds stay when you fall.
 
@@ -156,7 +180,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **They are not the old bosses in metal.** Each is a machine that does honest work, and you happen to stand in it.
 - **How they are woken:** each hall has a time clock at the door. **Stamp your card.** No thing needed, and it is free again after a loss.
 
-### Follow the Pattern · stage 6 · main · 5,900 health · step 7 · cost: middle
+### Follow the Pattern · stage 6 · main · 7,600 health · step 7 · cost: middle
 
 - **What you see:** an embroidery machine as wide as the hall. Eight needles, each taller than you, hang in a row. Above them a great punched card creeps through a brass reader. It stitches a very long flower, and you are in its way.
 - **Its one idea: its attacks stand on the card, and you can dig holes in the card.** The card has eight lanes, one for each needle, and moves down one row at every beat. Where the row has a hole, that needle comes down. So everybody can read the next ten beats. And everybody can change them.
@@ -178,7 +202,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Thimble Knights:** three thimbles on legs who stand in front of you, side by side, and let nothing small through.
 - **Friends will say:** "Lane four! No, my four!"
 
-### Stop Press · stage 6 · main · 5,900 health · step 7 · cost: middle
+### Stop Press · stage 6 · main · 7,600 health · step 7 · cost: middle
 
 - **What you see:** the printing house of the city's newspaper. The room is empty and rather low. Then you notice that the ceiling has a front page on it, in mirror writing, and that it is coming down.
 - **Its one idea: the whole ceiling comes down, and it stops on the highest thing in the room.** What stands highest carries it, and you decide what that is.
@@ -201,7 +225,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Folded Boy:** a small folded boy runs from Mob to Mob and shouts. Whoever has heard the news takes more from everybody.
 - **Friends will say:** "Higher! No, only on MY side!"
 
-### Wrong Number · stage 6 · main · 5,900 health · step 7 · cost: large
+### Wrong Number · stage 6 · main · 7,600 health · step 7 · cost: large
 
 - **What you see:** the city's telephone exchange. A wall of brass mouths, each as big as a door, and in the middle a switchboard with twelve arms and a headset, that connects everybody with the wrong people, politely, without a pause.
 - **Its one idea: the room has eight mouths, and cords join them in pairs. Whatever goes in at one comes out at the other.** You, your arrows, your Blocks, its own arms. It changes the cords all the time. **And so can you.**
@@ -225,7 +249,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 
 **Online:** the Host owns the cords. Whoever walks into a mouth is moved by their own PC, after the Host has said where it leads, so a step through costs one round trip; the ringing hides it. Try this before anything else in this boss.
 
-### Late Bloomer · stage 7 · main · 8,600 health · step 7 · cost: large
+### Late Bloomer · stage 7 · main · 11,000 health · step 7 · cost: large
 
 **Three jobs:** the boss of the Wild Glasshouse, the end of fast spreading, and the key to the Star Machine.
 
@@ -254,7 +278,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Window Box:** a box of flowers that turns to whoever you point at. Water it, and it gets one more flower, up to five.
 - **Friends will say:** "Who left their lamp on?"
 
-### All About Me · stage 8 · main · 13,000 health · step 8 · cost: middle
+### All About Me · stage 8 · main · 15,500 health · step 8 · cost: middle
 
 **Job:** the boss of the Star Machine.
 
@@ -280,7 +304,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Hangers-On:** small moons go round **whoever you point at**, friend or Mob. A friend they shield, a Mob they hit.
 - **Friends will say:** "Don't look at it. It likes that."
 
-### The One That Got Away · any stage from 6 · optional · 12,500 health · step 7 · cost: middle
+### The One That Got Away · any stage from 6 · optional · 22,000 health · step 7 · cost: middle
 
 **Job:** the sea boss that is worth beating early. It is made for stage 8, hits like stage 8, and can be hooked right after the Turning Point.
 
@@ -307,7 +331,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **School's Out:** thirty tiny fish that swim through the air behind you, and become one large one for a second whenever you leap.
 - **Friends will say:** "It was THIS big."
 
-### Shall We? · stage 8 · optional · 11,000 health · step 8 · cost: middle
+### Shall We? · stage 8 · optional · 15,000 health · step 8 · cost: middle
 
 **Two jobs:** the late boss of the Hurry, and the prestige fight.
 
@@ -337,7 +361,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 
 **Colour:** the rehearsal is white and thin, the real dance violet and thick, so nobody mistakes one for the other. Both have their own sound.
 
-### House Rules · stage 8 · main · 14,000 health · step 8 · cost: middle
+### House Rules · stage 8 · main · 16,500 health · step 8 · cost: middle
 
 **Job:** the one before the ending. Beating it starts [The Quarters](#the-quarters).
 
@@ -367,7 +391,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Flock, **Queue Here:** a rope between two brass posts. Mobs line up at it, one behind the other, and that is exactly how you want them.
 - **Friends will say:** "You jumped." "I did NOT ju—"
 
-### All Hands · hidden · only in the seed Midnight Sharp · 24,000 health · step 8 · cost: middle
+### All Hands · hidden · only in the seed Midnight Sharp · 19,500 health · step 8 · cost: middle
 
 **Job:** the last boss of the joined special seed ([living World](living-world.md), section 7).
 
@@ -418,9 +442,9 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Warning** | The World's clock stops with a loud *tock*. All water turns ink blue |
 | **Its idea** | **The night does not end by itself. You move the hand.** Each Mob you beat pushes the clock on by a bit. If nobody does anything, it limps on, at a third of its speed, and dawn still comes |
 | **What comes** | Every Mob of the place, three times as many, in a hurry, and they knock on doors (they never get in). Small animals are cross for one night, and peck |
-| **Fishing** | **What bites climbs out.** Two that come no other way: the **Sunday Suit** (a soaked suit without anybody in it, very stiff) and the **Bath Plug** (it pulls you down by its chain) |
+| **Fishing** | **What bites climbs out.** Three that come no other way: the **Sunday Suit** (a soaked suit without anybody in it, very stiff), the **Bath Plug** (it pulls you down by its chain) and the **Wet Blanket** (it lies down on the brightest light and puts it out) |
 | **End** | The hand reaches the Bright: 80 Mobs, or time. It strikes, and everything goes home, a bit ashamed |
-| **Reward** | Two times the chance for rare things. From the fished ones: a rod for the late Biomes' fish, and the *Night Badge* (you hurt more in the Dim) |
+| **Reward** | Two times the chance for rare things. From the fished ones: the **homesick worm**, a bait that brings the fish of the late Biomes to any water, and the *Night Badge* (you hurt more in the Dim) |
 | **Alone** | Behind a good door you may sleep it out. Or fish from your own window |
 
 ### Toy March
@@ -594,15 +618,15 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | Its job there | Ours, and where | Health | What you see, and its one idea | Drops |
 |---|---|---|---|---|
 | The defence, first star | **The Spare Part** · A Comedy | 350 | A thin puppet in a costume three sizes too big. **It plays the part of whichever Critic you sent home last**, with that one's move. So choose whom you send home last | *Quick Change*: your Outfit's second set on one key |
-| The defence, second star | **The Heavy** · A Tragedy | 1,700 | A huge tenor in armour of tin foil. **He holds one long note that pushes everything away, and he can hit only while he breathes in.** So count his breath | *Deep Breath*: you hold on under water and against wind |
-| The defence, last star | **The Diva** · The Grand Opera | 5,000 | She flies above the stage on six ropes, throwing roses with thorns and one whole chandelier. **Every rope you cut takes a direction from her.** With none left she sings on the ground, much louder | *Bouquet* (Shot): roses that stick in the ground and make a hedge |
-| The sea raid's flagship | **The Upright** · All Aboard | 2,000 | A piano as a warship, under full sail. **Its keys are the cannons, and it plays a tune:** left keys fire low and slow, right ones high and quick. Whoever knows the tune knows the salvo | *Grand Entrance* (Steel): a piano on a rope. You drop it. |
-| First great night, first | **Test Your Strength** · The Fair | 2,900 | The hammer and bell machine, walking. **It hits you as hard as you hit it:** its bell shows how high your last blow went, and that comes back. Many small ones are wiser than a big one | *Gold Star*: your fifth blow counts double if you take your time |
-| First great night, second | **The Big Wheel** · The Fair | 2,900 | It rolls through the night with eight gondolas, in each a Mob. **Whoever is at the top gets out next.** Ride up yourself, and it carries you round behind itself | *Front Seat* (Flock): a gondola that two may sit in and which hits what it rolls over |
-| Second great night, first | **The Grand Wardrobe** · floor 7 | 2,900 | It opens its doors, breathes in, and whoever is inside comes out **in somebody else's clothes:** for 10 seconds you have a random jump, dash and speed. It is the one that is in a bad temper about it | *Winter Coat*: Cold does nothing to you |
-| Second great night, second | **Out of His Box** · floor 13 | 2,900 | A box with a crank that turns by itself, playing a tune that everybody knows. **He jumps out on the last note, and each time somebody has left out one more note.** | *Spring Heels* (Steel): boots that box |
-| Second great night, last | **The Manageress** · floor 20 | 5,100 | She sticks price labels on everything. **What has a label belongs to her:** a labelled Block turns against you, a labelled friend cannot hurt her. Pull the labels off each other, or stick one on her | *Everything Must Go* (Spark): labels things; when you say "Sale", all fly to one spot |
-| The late raid's machine | **The Long Ruler** · The Inspection | 5,000 | A folding rule as long as the street, flying, with a glass eye in the last joint. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also close. With you in it | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
+| The defence, second star | **The Heavy** · A Tragedy | 2,200 | A huge tenor in armour of tin foil. **He holds one long note that pushes everything away, and he can hit only while he breathes in.** So count his breath | *Deep Breath*: you hold on under water and against wind |
+| The defence, last star | **The Diva** · The Grand Opera | 6,100 | She flies above the stage on six ropes, throwing roses with thorns and one whole chandelier. **Every rope you cut takes a direction from her.** With none left she sings on the ground, much louder | *Bouquet* (Shot): roses that stick in the ground and make a hedge |
+| The sea raid's flagship | **The Upright** · All Aboard | 2,500 | A piano as a warship, under full sail. **Its keys are the cannons, and it plays a tune:** left keys fire low and slow, right ones high and quick. Whoever knows the tune knows the salvo | *Grand Entrance* (Steel): a piano on a rope. You drop it. |
+| First great night, first | **Test Your Strength** · The Fair | 3,650 | The hammer and bell machine, walking. **It hits you as hard as you hit it:** its bell shows how high your last blow went, and that comes back. Many small ones are wiser than a big one | *Gold Star*: your fifth blow counts double if you take your time |
+| First great night, second | **The Big Wheel** · The Fair | 3,650 | It rolls through the night with eight gondolas, in each a Mob. **Whoever is at the top gets out next.** Ride up yourself, and it carries you round behind itself | *Front Seat* (Flock): a gondola that two may sit in and which hits what it rolls over |
+| Second great night, first | **The Grand Wardrobe** · floor 7 | 3,650 | It opens its doors, breathes in, and whoever is inside comes out **in somebody else's clothes:** for 10 seconds you have a random jump, dash and speed. It is the one that is in a bad temper about it | *Winter Coat*: Cold does nothing to you |
+| Second great night, second | **Out of His Box** · floor 13 | 3,650 | A box with a crank that turns by itself, playing a tune that everybody knows. **He jumps out on the last note, and each time somebody has left out one more note.** | *Spring Heels* (Steel): boots that box |
+| Second great night, last | **The Manageress** · floor 20 | 6,200 | She sticks price labels on everything. **What has a label belongs to her:** a labelled Block turns against you, a labelled friend cannot hurt her. Pull the labels off each other, or stick one on her | *Everything Must Go* (Spark): labels things; when you say "Sale", all fly to one spot |
+| The late raid's machine | **The Long Ruler** · The Inspection | 6,100 | A folding rule as long as the street, flying, with a glass eye in the last joint. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also close. With you in it | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
 
 **Cost:** The Heavy, Test Your Strength, The Big Wheel, The Upright: small, one body with few moves. The Spare Part, The Grand Wardrobe, Out of His Box, The Long Ruler: small to middle. The Diva and The Manageress: middle, almost bosses.
 
@@ -681,7 +705,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | The One That Got Away | The Wave's Foot | 140 × 50, sea and shore | No frame. It never goes further |
 | Shall We? | Ballroom in the Hurry | 44 × 24 | Made at the Turning Point; reserve it with the World |
 | House Rules | The Library's front steps | 40 × 20 | Walls that can be dug, for the signs |
-| All Hands | The Great Clock | 30 × 18, better 40 × 24 | Only in its seed |
+| All Hands | The Great Clock | 40 × 24 | Only in its seed |
 | The Quarters | Four towers | 60 × 40 each | Reserved with the World, seen as mist before |
 
 **Changes these make in other sheets.** Decided and made on 2026-12-24 ([decision 36](../decisions.md)):

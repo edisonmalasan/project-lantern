@@ -130,7 +130,7 @@ No small event breaks a placed Block.
 | Brass Contrary | Rooftops round a rod | 40 × 22, open sky | With the World, Windy Roofs |
 | Tall Goodnight | Dark Square | 50 × 18 | With the World |
 | The Two Who Went Up | Tower room | 36 × 22 | With the World, Heartworks top |
-| The Keeper | The Great Clock | 30 × 18 | With the World |
+| The Keeper | The Great Clock | 40 × 24 | With the World |
 
 ### The four new ones
 
@@ -244,6 +244,23 @@ Written by the Writer. **The clock stands still, but somewhere outside a real ye
 | **Kite Weeks** (20 June to 4 July) | Paper kites over every roof, drifting slowly | **Each kite is a hook that moves.** Swing from one to the next, far out over the streets | Recipes: a kite for your roof in your flame's colour, a hat with a tail | A hundred kites, and it nearly takes off |
 | **Wrong Faces** (20 October to 3 November) | Everybody wears a paper mask. A Trundler comes as a Moth Lamp | Tap a mask with your thread and it comes off. The Mob is so embarrassed that it bows and leaves. **Masks change the face only:** size, moves, sounds and warnings stay true | Recipes: a paper mask of every Mob you have unmasked, a wall to hang them on | Masks of you and your friends |
 | **Warm Windows** (18 December to 1 January) | Empty houses in the dark have one lit window, and a small parcel on the sill | **Take one, leave one.** Any thing you own can be wrapped. A friend finds yours by its ribbon. Alone, the Residents answer | Recipes: wrapping paper, a window that glows from inside, a scarf long enough for two | Wrapping paper. It rustles, so you hear it coming |
+
+#### What each Season brings: the names
+
+By the Writer, 2026-12-24, checked. **Bold** was already promised in the table above. For the [seasons' bags](filling-gaps.md#the-seasons-bags-and-one-day-more-row-93-step-8b).
+
+| Season | 12 looks | 6 decorations | 5 dishes |
+|---|---|---|---|
+| **Big Airing** | **Quilt Coat**, Pillow Hat, Sheet Cape, Peg Necklace, Slipper Boots, Duster Scarf, Rug Cloak, Feather Collar, Bubble Hat, Basket Hat, Striped Socks, Button Apron | **Patchwork Rug**, **Your Own Washing**, Feather Bed, Window Box, Pillow Pile, Carpet Beater | Pillow Buns, Egg in a Cup, Green Soup, Lemon Cake, Honey Tea |
+| **Kite Weeks** | **Hat with a Tail**, Ribbon Boots, Wind Goggles, Cardboard Wings, Kite Cape, Belt of String, Haystack Hat, Rubber Ring, Cloud Collar, Windsock Hat, Spinning Bow Tie, Short Trousers | **Roof Kite**, Ribbon Line, Striped Chair, Garden Spinner, Wind Chime, Picnic Blanket | Fruit Ice, Picnic Pie, Cloudy Lemon, Cucumber Bread, Cherry Tart |
+| **Wrong Faces** | Somebody Else's Hat, Backwards Coat, Inside Out Coat, False Nose, Big Paper Ears, Two-Faced Mask, Tall Shoulders, Curtain Dress, Moustache Mask, Wrong Shoes, Sack Suit, Egg Mask | **Wall of Masks**, Painted Stranger, Grinning Lamp, Cardboard Friend, Coat in a Coat, Mirror with a Face | Toffee Pear, Nut Loaf, Lampcap Pie, Wrong Cake, Baked Chestnuts |
+| **Warm Windows** | **Scarf for Two**, Wrapping Paper Coat, Bow on Your Back, Bobble Hat, Thick Mittens, Ear Warmers, Parcel Hat, Blanket Boots, Lamp Cosy, String and Label, Window Cape, Woolly Jumper | **Glowing Window**, Paper Stars, Stack of Parcels, Snowball Lamp, Candle Row, Fireside Rug | Spice Biscuits, Thick Chocolate, Baked Pudding, Orange Slices, Leek Soup |
+
+- **Looks are looks:** they change no number. What the dishes do and cost is for the Game Designer.
+- **The paper masks** of Mobs you have unmasked (*Wrong Faces*) and the wrapping paper (*Warm Windows*) come on top and are not counted.
+- *Wrong Cake* looks like a pie. *Cardboard Friend* waves when you turn your back. *Mirror with a Face* is a painting. *Lamp Cosy* is a tea cosy for your head, and your flame always shines through.
+- No look covers the flame or the white arrow over your head. The colours come from [the 27](machines-and-building.md#the-27-colours).
+- No brand, no real holiday, no religion. **Six decorations** is my number: no sheet gave one.
 
 **Fair to a friend's things:** a parcel shows who wrapped it, and only a player you play with now, or a Resident, can open it. If nobody has after a day of the clock, it comes back to you.
 

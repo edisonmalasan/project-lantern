@@ -1,0 +1,121 @@
+"""Takes each rule out once and shows which test notices.
+
+  python tools/break_rules.py tools/rules/breaks/bag.toml             all of the list
+  python tools/break_rules.py tools/rules/breaks/bag.toml --part 2/6  every sixth of it, beginning with the second
+
+Long lists belong on GitHub's machines, which do this for every list in a push: see .github/workflows/breaks.yml.
+A list holds one [[break]] for each change:
+
+  [[break]]
+  name = "a favourite is not thrown"
+  file = "game/Assets/Lantern/Rules/Bag.cs"
+  old = ' || favourites[place])'      # must be in the file exactly once; '''...''' may span lines
+  new = ')'
+
+Exit code 0: a test failed for every change. Not 0: a change went unnoticed, was not found exactly once, or did not
+compile, or the tests fail even without a change.
+"""
+import argparse
+import os
+import pathlib
+import re
+import signal
+import subprocess
+import sys
+import tomllib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TOO_LONG = 180
+
+
+def run_tests():
+    """What rules.py says, or None if it does not end."""
+    settings = {**os.environ, "TreatWarningsAsErrors": "false"}  # A change may leave unused code behind.
+    run = subprocess.Popen([sys.executable, ROOT / "tools/rules.py"], env=settings, text=True, encoding="utf-8",
+                           errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           start_new_session=os.name != "nt")
+    try:
+        said = run.communicate(timeout=TOO_LONG)[0]
+        return said + f"\nexit {run.returncode}"
+    except subprocess.TimeoutExpired:
+        # Its .NET too, or it would go on for ever.
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(run.pid)], capture_output=True)
+        else:
+            os.killpg(run.pid, signal.SIGKILL)
+        run.communicate()
+        return None
+
+
+def judge(said):
+    """(noticed, by what)"""
+    if said is None:
+        return True, "the tests never end"
+    errors = re.findall(r"error (?:CS|MSB|NU)\d+[^\[\n]*", said)
+    if errors:
+        return False, "DOES NOT COMPILE: " + errors[0].strip()
+    # With test cases, one name for all of them.
+    failed = list(dict.fromkeys(re.sub(r"\(.*", "", name) for name in re.findall(r"^  Failed (.*?) \[", said, re.M)))
+    if failed:
+        return True, ", ".join(failed[:3]) + (f" and {len(failed) - 3} more" if len(failed) > 3 else "")
+    if "Test host process crashed" in said:
+        return True, "the test run crashes"
+    if re.search(r"^Passed!", said, re.M) and said.endswith("exit 0"):
+        return False, "NOT NOTICED"
+    return False, "NO RESULT: " + said.strip()[-300:].replace("\n", " ")
+
+
+def try_one(change, root, run):
+    path = root / change["file"]
+    if not path.is_file():
+        return False, "NO SUCH FILE"
+    before = path.read_bytes()
+    text = before.decode("utf-8")
+    ends = "\r\n" if "\r\n" in text else "\n"
+    text = text.replace("\r\n", "\n")
+    found = text.count(change["old"])
+    if found != 1:
+        return False, f"OLD TEXT FOUND {found} TIMES"
+    if change["old"] == change["new"]:
+        return False, "CHANGES NOTHING"
+    try:
+        path.write_bytes(text.replace(change["old"], change["new"]).replace("\n", ends).encode("utf-8"))
+        return judge(run())
+    finally:
+        path.write_bytes(before)
+
+
+def main(arguments=None, root=ROOT, run=run_tests):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("list", type=pathlib.Path)
+    parser.add_argument("--part", default="1/1")
+    options = parser.parse_args(arguments)
+    part, parts = map(int, options.part.split("/"))
+    changes = tomllib.loads(options.list.read_text(encoding="utf-8"))["break"][part - 1::parts]
+    if not changes:
+        print("Nothing in this part.")
+        return 0
+
+    # If the PC goes down in the middle, a file stays changed. Then `git checkout` must be able to bring it back.
+    files = sorted({change["file"] for change in changes})
+    if subprocess.run(["git", "status", "--porcelain", "--", *files], cwd=root, capture_output=True, text=True).stdout:
+        print("Commit first: these files have changes that could be lost.", *files, sep="\n  ")
+        return 2
+    said = run()
+    if judge(said) != (False, "NOT NOTICED"):
+        print("The tests do not pass even without a change:", said, sep="\n")
+        return 2
+
+    print(f"| Taken out ({options.list.stem}) | Noticed by |\n|---|---|", flush=True)
+    missed = 0
+    for change in changes:
+        noticed, by = try_one(change, root, run)
+        missed += not noticed
+        cells = [cell.replace("|", "\\|") for cell in (change["name"], by if noticed else f"**{by}**")]
+        print(f"| {cells[0]} | {cells[1]} |", flush=True)
+    print(f"\n{len(changes) - missed} of {len(changes)} noticed.")
+    return 1 if missed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

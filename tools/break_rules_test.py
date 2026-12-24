@@ -1,0 +1,96 @@
+"""Checks break_rules.py with pretended test runs: python tools/break_rules_test.py  (a second, no .NET)"""
+import contextlib
+import io
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import break_rules
+
+PASSED = "Passed!  - Failed:     0, Passed:     9\nexit 0"
+FAILED = "  Failed SortingWorks [3 ms]\n  Failed Refused(1,\"a [b]\") [1 ms]\n  Failed Refused(2) [< 1 ms]\nFailed!  - Failed: 3\nexit 1"
+
+
+class Breaks(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(folder.cleanup)
+        self.root = pathlib.Path(folder.name)
+        self.rule = self.root / "Rule.cs"
+        self.rule.write_bytes("if (count < 1)\r\n    return;\r\nif (full)\r\n    return;\r\n".encode())
+        subprocess.run("git init -q . && git add Rule.cs && git -c user.name=t -c user.email=t commit -qm t", shell=True,
+                       cwd=self.root, check=True)
+
+    def run_list(self, *changes, answers=(FAILED,), part="1/1", first=PASSED):
+        """Gives the exit code, what was printed and what the file held during each run."""
+        path = self.root / "list.toml"
+        path.write_text("\n".join(f"[[break]]\nname = \"{n}\"\nfile = \"Rule.cs\"\nold = '''{a}'''\nnew = '''{b}'''"
+                                  for n, a, b in changes), encoding="utf-8")
+        left, held = [first, *answers], []
+
+        def run():
+            held.append(self.rule.read_bytes().decode())
+            return left.pop(0)
+        said, before = io.StringIO(), self.rule.read_bytes()
+        with contextlib.redirect_stdout(said):
+            code = break_rules.main([str(path), "--part", part], root=self.root, run=run)
+        self.assertEqual(before, self.rule.read_bytes(), "Put back.")
+        return code, said.getvalue(), held
+
+    def test_a_change_that_a_test_notices(self):
+        code, said, held = self.run_list(("at least one", "count < 1", "false"))
+        self.assertEqual(0, code)
+        self.assertIn("| at least one | SortingWorks, Refused |", said)
+        self.assertIn("if (false)\r\n", held[1])
+
+    def test_a_change_over_two_lines(self):
+        code, _, held = self.run_list(("full", "if (full)\n    return;", ""))
+        self.assertEqual(0, code)
+        self.assertNotIn("full", held[1])
+
+    def test_what_is_not_noticed_fails(self):
+        code, said, _ = self.run_list(("a", "count < 1", "false"), ("b", "full", "true"), answers=(PASSED, FAILED))
+        self.assertEqual(1, code)
+        self.assertIn("| a | **NOT NOTICED** |", said)
+        self.assertIn("1 of 2 noticed", said)
+
+    def test_a_change_that_cannot_be_judged_fails(self):
+        for text, answer in [("DOES NOT COMPILE", "Bag.cs(3,1): error CS0103: no such name [x]\nexit 1"),
+                             ("NO RESULT", "No .NET kit\nexit 1"), ("NO RESULT", "Passed!  - Failed: 0\nexit 1")]:
+            code, said, _ = self.run_list(("a", "count < 1", "x"), answers=(answer,))
+            self.assertEqual(1, code)
+            self.assertIn(text, said)
+
+    def test_the_old_text_must_be_there_exactly_once(self):
+        for old, times in [("return;", 2), ("nowhere", 0)]:
+            code, said, held = self.run_list(("a", old, "x"))
+            self.assertEqual((1, 1), (code, len(held)))
+            self.assertIn(f"FOUND {times} TIMES", said)
+        self.assertEqual(1, self.run_list(("a", "full", "full"))[0])
+
+    def test_a_run_that_crashes_or_never_ends_is_noticed(self):
+        self.assertEqual(0, self.run_list(("a", "full", "x"), answers=(None,))[0])
+        self.assertEqual(0, self.run_list(("a", "full", "x"), answers=("Test host process crashed : Stack overflow.\nexit 1",))[0])
+
+    def test_nothing_is_tried_if_the_tests_fail_already(self):
+        code, _, held = self.run_list(("a", "full", "x"), first=FAILED)
+        self.assertEqual((2, 1), (code, len(held)))
+
+    def test_nothing_is_tried_on_a_file_with_changes(self):
+        self.rule.write_bytes(self.rule.read_bytes() + b"// mine")
+        code, _, held = self.run_list(("a", "full", "x"))
+        self.assertEqual((2, 0), (code, len(held)))
+
+    def test_the_parts_together_are_the_whole_list(self):
+        changes = [(name, "full", name) for name in "abcde"]
+        said = [self.run_list(*changes, part=f"{part}/3", answers=(FAILED,) * 5)[1] for part in (1, 2, 3)]
+        for name, *_ in changes:
+            self.assertEqual(1, sum(f"| {name} |" in one for one in said), name)
+        self.assertEqual(0, self.run_list(("a", "full", "x"), part="2/3")[0], "An empty part is no fault.")
+
+
+if __name__ == "__main__":
+    unittest.main()

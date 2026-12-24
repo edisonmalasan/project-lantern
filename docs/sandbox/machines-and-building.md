@@ -43,7 +43,7 @@ A circuit runs only while all of it is near a player. Asleep, it keeps its level
 
 ### Laying and seeing
 
-- **One thread:** aim at a part, tap the Tether, tap the next.
+- **One thread:** hold the thread, aim at a part, **use** (left mouse, RT); aim at the next, use. The Tether lays no threads: a lamp is a hook as well, and a tap there would mean two things ([screens](screens-two.md)).
 - **The Spindle** (step 7): drag a box round senders, then one round receivers. It joins them **in order** (first to first, by `y` then `x`) or **one to all**, in the chosen channel, taking a thread from your bag for each. It can also take threads away, and fit or remove switch clips in a box.
 - **Showing:** threads are drawn only while you hold a thread tool or wear **Thread spectacles**. Each player may hide each channel. A trap's own body and warning are **always** drawn.
 
@@ -166,6 +166,49 @@ The **hammer** steps a Block round: full → half (bottom) → slope rising righ
 
 **Colours:** 12 hues, each plain and deep, with white, grey and black: **27**. **None is a danger colour** (red, pink, violet, orange keep to warnings; our hues leave them free).
 
+#### The 27 colours
+
+Named and measured by the Writer on 2026-12-24. **The Artist has not looked at them yet.** One list for paint, for plain dyes, for the coat and for what is on top. **The 12 plain ones are the colours a new character may choose from.** The number is what a Spot, a coat or a dye saves (0 means none): never change one. The key is `colour.` and the name in small letters, such as `colour.old_brass`.
+
+| No. | Name | You see | Kind | Colour | Red, green, blue | Danger | Worst sight | Where |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **Butter** | pale yellow | Plain | `#cfbd7c` | 207, 189, 124 | 15 (Snare) | 8 (Toll) | **B** |
+| 2 | **Biscuit** | light brown | Plain | `#bfa27c` | 191, 162, 124 | 13 (Snare) | 5 (Toll) | **B** |
+| 3 | **Mustard** | dark yellow | Plain | `#b39530` | 179, 149, 48 | 13 (Snare) | 1 (Snare) | **B** |
+| 4 | **Pear** | yellow-green | Plain | `#b1c55c` | 177, 197, 92 | 19 (Snare) | 6 (Snare) | **B** |
+| 5 | **Sage** | soft grey-green | Plain | `#74a375` | 116, 163, 117 | 22 (Snare) | 7 (Slam) | **B** |
+| 6 | **Fern** | fresh green | Plain | `#3f9460` | 63, 148, 96 | 27 (Snare) | 7 (Snare) | **B** |
+| 7 | **Mint** | pale grey-green | Plain | `#9cbdad` | 156, 189, 173 | 20 (Toll) | 8 (Toll) | A |
+| 8 | **Pond** | blue-green | Plain | `#3c8e8a` | 60, 142, 138 | 26 (Toll) | 8 (Sweep) | A |
+| 9 | **Sky** | light blue | Plain | `#84b9d1` | 132, 185, 209 | 16 (Toll) | 8 (Sweep) | A |
+| 10 | **Kite Blue** | clear blue | Plain | `#3c94c5` | 60, 148, 197 | 19 (Toll) | 8 (Sweep) | A |
+| 11 | **Slate** | grey-blue | Plain | `#728287` | 114, 130, 135 | 22 (Toll) | 8 (Sweep) | A |
+| 12 | **Cocoa** | warm brown | Plain | `#8b6a4b` | 139, 106, 75 | 19 (Slam) | 2 (Slam) | **B** |
+| 13 | **Honey** | old gold | Deep of Butter | `#877817` | 135, 120, 23 | 21 (Snare) | 5 (Slam) | **B** |
+| 14 | **Rope** | grey-brown | Deep of Biscuit | `#685c46` | 104, 92, 70 | 25 (Slam) | 7 (Slam) | **B** |
+| 15 | **Old Brass** | dark yellow-brown | Deep of Mustard | `#665010` | 102, 80, 16 | 27 (Slam) | 11 (Slam) | A |
+| 16 | **Olive** | dark yellow-green | Deep of Pear | `#5f6a14` | 95, 106, 20 | 28 (Slam) | 4 (Slam) | **B** |
+| 17 | **Forest** | dark leaf green | Deep of Sage | `#3d5e17` | 61, 94, 23 | 33 (Slam) | 8 (Slam) | A |
+| 18 | **Bottle Green** | very dark green | Deep of Fern | `#1a5535` | 26, 85, 53 | 36 (Slam) | 11 (Slam) | A |
+| 19 | **Duck Green** | dark blue-green | Deep of Mint | `#2c7575` | 44, 117, 117 | 30 (Toll) | 8 (Slam) | A |
+| 20 | **Lagoon** | very dark blue-green | Deep of Pond | `#105a5c` | 16, 90, 92 | 35 (Slam) | 12 (Slam) | A |
+| 21 | **Harbour** | dark grey-blue | Deep of Sky | `#2f6480` | 47, 100, 128 | 31 (Toll) | 10 (Sweep) | A |
+| 22 | **Night Blue** | very dark blue | Deep of Kite Blue | `#22426e` | 34, 66, 110 | 37 (Sweep) | 19 (Sweep) | A |
+| 23 | **Storm** | dark grey with blue | Deep of Slate | `#434f63` | 67, 79, 99 | 32 (Slam) | 15 (Slam) | A |
+| 24 | **Coffee** | very dark brown | Deep of Cocoa | `#4b3524` | 75, 53, 36 | 34 (Slam) | 20 (Slam) | A |
+| 25 | **Chalk** | white | – | `#cbd4d8` | 203, 212, 216 | 20 (Toll) | 13 (Toll) | A |
+| 26 | **Ash** | grey | – | `#a1a6a6` | 161, 166, 166 | 17 (Toll) | 5 (Toll) | **B** |
+| 27 | **Soot** | black | – | `#23272b` | 35, 39, 43 | 43 (Slam) | 27 (Slam) | A |
+
+- **Danger** is how far the nearest danger colour is for most eyes, and which one. **Worst sight** is the same for the three kinds of colour blindness, the worst of them. Measured as in [`check-colours.mjs`](../design-system/tools/check-colours.mjs), against its four danger colours. There, less than 8 counts as the same colour.
+- **For most eyes all 27 are clear of every danger:** the nearest is 13 away. Any two of the 27 are at least 6 apart.
+- **A: anywhere** that paint or dye may go.
+- **B: only on things that stand still or that you wear.** For some colour-blind players these 11 look like a danger's colour. So: Blocks, walls, furniture, cage, coat, boots and what is on top. **Not** on a thread's end, Helpers, pets, rides, carts, kites or balls, because a small thing that moves is read by its colour first. A dye of this kind says so: *"Too close to a warning for this."*
+- **No warning trusts its colour alone:** each has a dark edge, a pale line and its own shape, and is drawn above paint.
+- **Shades count too.** Light and shadow change a colour. The Artist checks finished pictures, not only this table.
+- **A coat is always drawn darker than your flame** ([decision 48](../decisions.md)). As a paint, Butter, Pear, Mint, Sky and Chalk are lighter than the green flame, and 10 of the 27 are as light as the blue one or lighter. So on a coat and on top, a colour that is too light is drawn in a darker shade of itself; the colour in this table is the one for Blocks. How much darker is for the Artist.
+- **The two dyes of step 4** (a proposal): the *Dye* made with siltweed is **Fern**, the *Dark green dye* made with patina is **Bottle Green**.
+
 | Coating | Does |
 |---|---|
 | **Glowing** | Drawn at full brightness in the dark. **It gives no light**, so Mobs are not kept away |
@@ -220,6 +263,28 @@ Courses at the World's start: none. It is what players build.
 | **Prize** | A flight of 1, 3 and 10 minutes over a World's life each gives a thing from the greenkeeper |
 | **Luck** | While it flies, +5 [Luck](gear-and-growing.md#1-luck) for you |
 
+#### The 12 kites
+
+Names by the Writer, 2026-12-24, checked. **Where each comes from is a proposal.**
+
+| Kite | You see | From |
+|---|---|---|
+| **Brown Paper** | The first kite of everybody: paper, string, a bow in its tail | Turf |
+| **Tea Towel** | Checked, and still a little wet | Turf |
+| **Big Button** | Round, with four holes. It hums | Turf, after a round of button golf |
+| **Long Ribbon** | Almost only tail | Turf, once you have flown three others |
+| **Long Sock** | One sock, very long. The other is missing | Loose Laundry |
+| **Flying Trousers** | They walk on the wind | Loose Laundry |
+| **Paper Goose** | It flaps, and honks once at the top | Shoo |
+| **Flat Teapot** | A teapot, seen from the side. Steam for a tail | Auntie |
+| **Lost Letter** | An envelope. The stamp says "Return" | Lost Postman |
+| **Broken Umbrella** | Inside out, and better so | Kite Warden |
+| **Moon Slice** | A thin moon that shines a little | Perhaps |
+| **Little House** | A house with one lit window | Nobody Home |
+
+- Any kite but *Moon Slice* can be painted, with the [colours marked A](#the-27-colours).
+- The *Roof Kite* of the Kite Weeks is a decoration and does not count among the twelve.
+
 ## 8. Fishing, plants and small animals
 
 ### The fishing number (step 5)
@@ -236,7 +301,7 @@ Courses at the World's start: none. It is what players build.
 
 ### The wild night (step 5)
 
-This is [The Long Dim](more-bosses-and-events.md#the-long-dim) of the boss sheet, and its rules hold. Added from here: a fishing line brings up **a Mob** in 1 catch of 5, after a 1-second warning (the thread jerks and hums). There are three kinds, only then, with their own finds. They never enter a Base.
+This is [The Long Dim](more-bosses-and-events.md#the-long-dim) of the boss sheet, and its rules hold. Added from here: a fishing line brings up **a Mob** in 1 catch of 5, after a 1-second warning (the thread jerks and hums). There are three kinds, only then, with their own finds: **Sunday Suit, Bath Plug** and **Wet Blanket**. They never enter a Base.
 
 ### Other liquids
 

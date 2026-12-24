@@ -29,7 +29,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 |---|---|---|---|---|---|---|---|---|---|---|
 | Shore | The One That Got Away | 4 | 425 | 140 | 50 | Roofline | – | 140×50 open | 0 | walk west; fish from the shore |
 | Sea Gate | Long Patience | 1930 | 430 | 34 | 46 | Roofline | – | 30×42 | 0 | walk east |
-| Library | the whole tower | 180 | 250 | 80 | 230 | Deep to Roofline | – | shell | 0 | front door at street level, west of the steps |
+| Library | the whole tower | 180 | 250 | 80 | 230 | Deep to Roofline | – | shell | 0 | front door at street level, west of the steps; beside it the slot for returned books |
 | Reading room | Overdue | 206 | 270 | 28 | 46 | Deep to Under | Library | 24×42 | 0 | down through the Library |
 | Front steps | House Rules | 268 | 448 | 44 | 24 | Roofline | – | 40×20 | 0 | street; open until woken |
 | Loading ramp | Special Delivery | 330 | 448 | 24 | 10 | Roofline | – | 24×10 open | 0 | street |
@@ -47,6 +47,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Candle hall | The Big Drip | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
 | Dark Square | Tall Goodnight | 720 | 330 | 54 | 22 | Under | – | 50×18 | 0 | tunnel |
 | Stitch hall | Follow the Pattern | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
+| Ice hollow | Dab | 1290 | 330 | 10 | 6 | Under | – | 10×6 open | 0 | tunnel from the Sunk Streets; Dab lies in ice in it |
 | Ballroom | Shall We? | 1150 | 300 | 48 | 28 | Under | – | 44×24 | 0 | tunnel |
 | Glass hall | Late Bloomer | 1640 | 370 | 54 | 48 | Under | – | 50×36 | 8 | down from the Glasshouse |
 | Wheel pit | Neverback | 500 | 200 | 34 | 20 | Deep | – | 30×16 | 0 | tunnel from the Wheelhouse |
@@ -71,7 +72,7 @@ Not reserved, because they stand where the player or the sickness is.
 
 ### How the awkward ones work
 
-- **Towers.** The default rectangles are kept empty by the maker and hold mist. If somebody has built there, or a Base is within 100, the Host takes another free 64 × 44 in the same quarter of the High Spray; if there is none, the tower waits and says why. **Chime rope:** hooks every 5 Blocks from the tower down to 6 above the ground, so no wings are needed.
+- **Towers.** The default rectangles are kept empty by the maker and hold mist. If somebody has built there, or a Base is within 100, the Host takes another free 64 × 44 in the same quarter of the High Spray; if there is none, the tower waits and says why. **Chime rope:** from the tower down to 6 above the ground, a small platform every third row and a hook every 5, so no wings are needed and the test walker can climb it.
 - **The porter** walks from the ramp to the far edge, about 1,650 Blocks. As the boss sheet says, he stands still while nobody is near (150 Blocks), so he costs the Host nothing then.
 - **Hurry places** (Fairground, Ballroom): the Hurry's patches at the Turning Point start **in these two rectangles first**, unless a Base is within 60; then the boss can be woken there without the sickness.
 
@@ -100,16 +101,18 @@ A city park where the lampcaps got out, on the surface between the Lamp Streets 
 
 ### Sick Salt Flats and Frost Yard (with each sickness)
 
-**Salt crust, ice, frost stone, root soil and shell sand can turn,** besides stone, timber and brass. So every surface Biome can fall sick, and 150 sick Spots mix them as before. One sick look for an old Mob and one find each; the Game Designer sets them.
+**Salt crust, ice, frost stone, root soil and shell sand can turn,** besides stone, timber and brass. So every surface Biome can fall sick, and 150 sick Spots mix them as before. Each mix has one old Mob in a sick form and one find:
 
-| Mix | What changes |
-|---|---|
-| Hush on ice | You no longer slide: everything holds still, also your speed |
-| Crumble on ice | A sheet cracks 1.5 s after you stand on it, and water below shows |
-| Hurry on ice | You slide faster |
-| Hush on salt | Falling salt hangs in the air for 3 s before it drops |
-| Crumble on salt | Salt falls without being undercut, after the usual dust |
-| Hurry on salt | Salt heaps bounce you |
+| Mix | What changes | Sick Mob | Find |
+|---|---|---|---|
+| Hush on ice | You no longer slide: everything holds still, also your speed | Posed Porter | *Small Winter* |
+| Crumble on ice | A sheet cracks 1.5 s after you stand on it, and water below shows | Ice Snapper | *Light Step* |
+| Hurry on ice | You slide faster | Skating Thief | *One Skate* |
+| Hush on salt | Falling salt hangs in the air for 3 s before it drops | Still Lamp | *Paper Mobile* |
+| Crumble on salt | Salt falls without being undercut, after the usual dust | Loose Rake | *Riddle* |
+| Hurry on salt | Salt heaps bounce you | Bouncing Cart | *Salty* |
+
+What each does, its warning and its odds: [six mixes](filling-gaps.md#2-six-mixes-a-sick-mob-and-a-find-for-each).
 
 ### Four more small Biomes
 
@@ -150,9 +153,9 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | 20 | 3 | Ores of each Biome and depth | 8 |
 | 21 | 4 | Water: tanks, pools; sea water carries its mark | 7 |
 | 22 | 5 | Tramway with its signal box; Candle hall floor; Stopped Hours or Tired Chains | 17 |
-| 23 | 6 | Frost Yard's ramp, Library shell, Salt Galleries | 17 |
-| 24 | 7 | Works halls, Glass hall, Drifting Roofs, fairground | 17 |
-| 25 | 8 | Star Machine, towers' mist, Great Clock | 17 |
+| 23 | 6 | Frost Yard's ramp, Library shell with **the slot for returned books, half a Block high, and four ordinary chests in the first room behind it**, Salt Galleries | 17 |
+| 24 | 7 | Works halls, Glass hall, Drifting Roofs, fairground; **old mains**: 6 in a Small World, 9 in Medium, 12 in Large, in the Deep Halls and Low Fires, never within 30 of a reserved rectangle | 17 |
+| 25 | 8 | Star Machine, towers' mist, Great Clock; **twelve veins of silver roots**, 3 Blocks each, in the Wild Glasshouse, 8 or more apart, each with 40 Blocks of root soil round it | 17 |
 | 26 | 8 | Special and secret seeds change the recipe **before** step 1 | – |
 
 **What is made during play** is not the maker's: the stripe of the Turning Point, Hurry patches, new ores after bosses, spare flames at a Falling Hour. Each has its own test.
@@ -178,6 +181,10 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C39 | 8 | Has each tower a chime rope unbroken to 6 above the ground? |
 | C40 | 8 | Can every main boss be reached **alone**, with no friend, wings or Accessory? |
 | C41 | 8 | For each seed pair allowed by section 5 and seeds 1 to 100, do all checks pass within 20 attempts, or is the mix listed as failing? |
+| C42 | 6 | Is the slot the only way into the Library before Overdue, and do the four chests stand behind it? |
+| C43 | 7 | Does each old main have room for one swing round it, and is there free ground for its 8 veins, 30 or more from the start? |
+| C44 | 8 | Has each vein of silver roots its 40 Blocks of root soil? |
+| C55 | 4 | Is Dab's ice hollow there, under the Sunk Streets, reached with a round trip? (C45 to C54 are the [seeds'](seeds.md)) |
 
 **For the Lead Programmer:** C28, C32 and C41 on 2000 × 600 are slow with a walker that tries every cell. Walk chunk by chunk and stop when the target is met. Measure before promising 20 seconds.
 
@@ -222,7 +229,7 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 **Two things these showed:**
 
 - **Bare Streets + One Roof relies on tree seeds** (felled trees drop them, step 5). Seed choices come in step 8, so they will be there.
-- **No Sky breaks the sky places.** With the ground 8 below the top there is no High Spray. The maker must then cut Brass Contrary's arena, the Great Clock and the four towers as **hollows underground** at their `x`, with their tops at the ground. Checks C39 and C40 cover it.
+- **No Sky keeps every place where it is:** the street becomes a gallery, and the high places become hollows in the rock ([seeds](seeds.md#no-sky)).
 
 ## 6. Finds: what lies where
 
@@ -230,7 +237,14 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 
 ### One fixed thing in each small Biome's chest
 
-| Small Biome | Its chest | Always holds | Source |
+| Rule | |
+|---|---|
+| **First chest** of a kind that you open in a World | **Surely** the thing in the table below. If you own it already: the next in its circle ([undo water](gear-and-growing.md#6-undo-water)) that you do not own, or two Tunings to choose from |
+| **Each further one** of that kind, for a "second road" | 1 in 5, with Luck, for the next in the circle, or what [the odds table](filling-gaps.md#3-odds-of-the-second-roads) names. Otherwise an ordinary chest of its layer |
+| **Not before its step** | A World made earlier gives the thing from the chests that nobody has opened yet |
+| **Each player** | has their own contents and their own count |
+
+| Small Biome | Its chest | The first one holds | Source |
 |---|---|---|---|
 | Lamplighter's Room | tin trunk | *Grumpy Box* | weapons |
 | Sunk Ballroom | music chest | *Shadow Show* | weapons |
@@ -240,7 +254,7 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 | Dark Square | a bare hook | a spare wick | World |
 | Stopped Shrine | the figure's hand | its tool | World |
 | Candle Works | wax-sealed crate | *Oven Mitts* | second road |
-| Moth Loft | moth-proof press | *Newspaper Hat*; *Held Breath* 1 in 40, as the gear sheet says | second road; gear |
+| Moth Loft | moth-proof press | *Newspaper Hat*; *Held Breath* 1 in 8, certain at the 16th | second road; gear |
 | Lampcap Cellar | lampcap basket | *Chalk Bag* | second road |
 | Glass Cave | crystal case | a Gem Lamp, the shape by seed | second road |
 | Bank Vault | deposit box | *Small Change* | second road |
@@ -257,7 +271,7 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 
 | Chest | Holds |
 |---|---|
-| Any ordinary chest | *Bent Farthing*, 1 in 40 |
+| Any ordinary chest | *Bent Farthing*, 1 in 40, certain at the 80th |
 | Under-streets | *Low Note* |
 | Deep Halls | *Marble Run* |
 | Banded, Wheelhouse and Cisterns | *Long Swing*; in the Deep Halls also *Second Wrist* |
@@ -266,18 +280,18 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 
 ### Locked chests late in the game: six Biome chests
 
-They stand in the Locked Library's deep shelves, which open with Late Bloomer. Each holds **one weapon that is found nowhere else** (the Game Designer names six, Midnight Rarity).
+They stand in the Locked Library's deep shelves, which open with Late Bloomer. Each holds **one weapon that is found nowhere else**, Midnight Rarity, stage 7 ([all six](filling-gaps.md#1-the-six-biome-chest-weapons)). It gives it surely, to each player once in each World; a second time, two Tunings for it.
 
-| Chest | Key from any Mob in |
-|---|---|
-| Glasshouse | the Wild Glasshouse |
-| Frost | the Frost Yard |
-| Salt | the Salt Flats or Galleries |
-| Hush | a Hush |
-| Crumble | a Crumble |
-| Hurry | a Hurry |
+| Chest | Key from any Mob in | Holds |
+|---|---|---|
+| Glasshouse | the Wild Glasshouse | *Runner Bean* |
+| Frost | the Frost Yard | *Cold Storage* |
+| Salt | the Salt Flats or Galleries | *Pinch of Salt* |
+| Hush | a Hush | *Thin Air* |
+| Crumble | a Crumble | *Give Way* |
+| Hurry | a Hurry | *In Advance* |
 
-- **The key:** 1 in 500 from each Mob there, certain at the 1,000th, only after Late Bloomer. Luck counts.
+- **The key:** 1 in 300 from each Mob there, certain at the 600th, only after Late Bloomer. Luck counts, and the count of misses goes with you ([decision 46](../decisions.md)).
 - As all our keys: yours for good, no bag place, never used up, opens that chest in any World.
 - A World has one evil. **For the other evil's key, play in a World that has it,** or in one with Both Troubles. The key then works at home.
 
@@ -286,7 +300,7 @@ They stand in the Locked Library's deep shelves, which open with Late Bloomer. E
 - The layout is paper. Only the rectangles are checked; whether the walker reaches them in a made World is not.
 - Reserving later bosses' rectangles in early Worlds costs cave space, about 3% of a Small World.
 - The exchange under the street and the two open places on the street may look like holes or lots. The Art Director should see them.
-- The six keys are a long hunt; 1 in 500 is a guess.
+- The six keys are a long hunt, about an hour each; 1 in 300 is a guess.
 - Medium and Large Worlds have no rectangle table yet. The same order, spread wider, should work, but nobody has checked.
 
 ## For others

@@ -129,7 +129,7 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 
 **What stops it:** a lit lamp's 12, a Base, a gap of **3 or more** empty Spots, or a wall of placed Blocks **3 or more** thick. **Choice:** 3, where world.md says a 4 wide trench or a brass wall.
 
-**What turns:** Hush: stone, silt, salt, ice, root soil, sand, vines. Crumble: stone, timber, brass ore, frost stone. Hurry: the Crumble's list and silt. Never back walls, never furniture.
+**What turns:** Hush: stone, silt, salt, ice, root soil, sand, vines. Crumble: stone, timber, brass ore, frost stone, salt, ice. Hurry: the Crumble's list and silt. Never back walls, never furniture.
 
 ### Ways to clean
 
@@ -180,7 +180,7 @@ A day is one round of the clock, 24 minutes. Weather is the Host's, the same for
 | **Blizzard** | Spray, seen from the Frost Yard | as the Spray | You see 14 Blocks, gale push, twice the Frost Porters | Howl and white edge, 30 s | 6 |
 | **Thunderstorm** | A Spray while the wind is 25 or more. 1 Spray in 4 raises it to 30 | as the Spray | Dark sky, lightning, Residents and pets **go indoors** (they still sell at the door) | See below | 6 |
 | **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | You see 12 Blocks, strong push, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
-| **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up (use: Game Designer); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
+| **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up ([four uses](filling-gaps.md#what-falls-from-the-sky-rows-22-and-81-step-6)); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
 
 **Lightning:** every 6 to 14 seconds, near one player outdoors, on the highest solid Spot of a column within 20. **1.2 seconds before:** a crackle, your flame leans, and a violet ring and thin line mark the Spot. It takes a quarter of full health within 1.5, never the last of it, breaks nothing and never falls in a Base. A **lamp post** takes every strike within 12: a lightning rod you can build. A falling light takes a tenth, on the same terms.
 
@@ -194,7 +194,7 @@ A day is one round of the clock, 24 minutes. Weather is the Host's, the same for
 | Boulder | **Hour weight** | Its chain | Deep Halls | 3 |
 | Geyser | **Steam valve** | A brass nozzle, wisps | Wheelhouse | 3 |
 | Trigger | **Trip thread**, **Spring plate** | The thread; raised brass | Anywhere | 3 |
-| Explosives | **Popper mine** | A fuse sticking out | Foundry | 3 |
+| Explosives | **Popper mine** | A fuse sticking out | Deep Halls; from step 8 on also the Foundry | 3 |
 | Bouncing boulder | **Rubber drum** | Stripes, it wobbles | Heartworks | 8 |
 | Life boulder | **Paste flame**: looks like a spare flame, rolls | It does not flicker | Deep Halls | 5 |
 | Upside boulder | **Balloon weight**: falls **up** | A taut rope to the floor | Star Machine | 8 |
@@ -207,9 +207,44 @@ A day is one round of the clock, 24 minutes. Weather is the Host's, the same for
 | Cracked brick | **Cracked shelf**: breaks under you after 0.5 s | The crack, falling dust | Locked Library | 6 |
 | Rigged chest | **Ticking chest**: 1 s of ticking after the lid; step away | A thin red thread at the hinge. A friend can hold it shut with the Tether | Any, 1 chest in 30 | 5 |
 
+### The traps in numbers
+
+Added on 2026-12-24 by the Game Designer (AI). First guesses, not played. `python tools/balance.py` checks each line against its stage.
+
+| Trap | Stage | To you | To Mobs | Warning, s | How far, how fast | What else it does | Again after |
+|---|---|---|---|---|---|---|---|
+| **Pin organ** | 2 | 26 | 21 | 0.6, the key turns | 5 pins, 12 far at 16, a stripe 1 high | – | 2 s |
+| **Hour weight** | 3 | heavy 68 | 80 | 0.9, the chain rattles | 3 wide, falls at 20, then rolls downhill at 10 until a wall | Breaks no Block | once; it lies there |
+| **Steam valve** | 3 | 34 | 30 | 0.7, it whistles | A jet 1 wide, 6 long, for 1.5 s | Pushes you 6 Blocks along the jet; Wet | 4 s |
+| **Trip thread** | 3 | none | none | none of its own | Up to 16 long | Sets off what it is tied to, and that gives its own warning | 1 s |
+| **Spring plate** | 3 | none | none | 0.5, it clicks | Throws 8 up, or 10 to the side | Small Mobs lie for 1 s where they land | 2 s |
+| **Popper mine** | 3 | heavy 68 | 80 | 0.9, the fuse | 2.5 around it | Clears 3 × 3 of natural ground up to hardness 2 | once; gone |
+| **Paste flame** | 4 | 42 | 56 | 0.7, it stops burning | Rolls towards you, 12 far at 7 | Bursts at the first thing it touches | once; gone |
+| **Paint drum** | 3 | 34 | 40 | 0.7, the lid pops | Rolls 16 at 8 | Its paint is in the danger colours and costs 10 a second for 3 s | once; it lies there empty |
+| **Glue pot** | 2 | 13 | 7 | 0.6, it gurgles | Rolls 10 at 5, a puddle 4 wide for 6 s | Stuck | once; it lies there |
+| **Soot bellows** | 2 | 13 each second in it | 7 | 0.8, it breathes in | A cloud 4 around it, for 3 s | Faint. Mobs in it lose you for 4 s | 8 s |
+| **Oil barrel** | 3 | heavy 68 | 100 | 3.0, the label burns | 4 around it | Burning. Clears natural ground up to hardness 2, 3 around it. Sets off the next barrel after 0.5 s | once; gone |
+| **Ticking chest** | 3 | heavy 68 | 60 | 1.0, it ticks | 3 around it | What lies in it is never hurt. Held shut with the thread for 1 s: nothing happens at all | once; then a plain chest |
+| **Cracked shelf** | 5 | none | none | 0.5, it cracks | The Block under you and its neighbours, 3 wide | You fall. It is whole again when nobody stands in it | 8 s |
+| **Bramble wheel** | 4 | 42 | 42 | 0.8, the thorns shiver | Rolls 20 at 9, faster downhill, 14 at most | Three hits of any weapon break it | once; it lies there |
+| **Rubber drum** | 7 | 100 | 156 | 0.7, it wobbles | Bounces 5 high at 9, eight times | Hit it, and it flies the way you hit | once; it lies there |
+| **Coal drum** | 7 | 100 | 156 | 0.8, it hisses | Rolls 16 at 9 | A trail that is Burning, for 5 s | once; it goes out and lies there |
+| **Balloon weight** | 8 | heavy 240 | 440 | 0.9, the rope snaps | 3 wide, falls **up** at 14 | Hold on, and it takes you along. It is slower with you: 8 | once; it hangs under the ceiling |
+
+- **Stage** is that of the place where the World sets it first. Deeper, the same trap has the hit of that place's stage: small, normal or heavy as here.
+- **Never from full health to nothing:** all that one setting-off does to one player together stops at **60% of their full health**, in every mode. After it the usual second in which nothing hurts you begins.
+- **Set off by** a player, a Mob, a thing that is thrown, or a thread, within its plate, thread or 2 Blocks. A Ghost and a small animal set off nothing.
+- **For Mobs** the number grows with the furthest stage the World has reached, so an old trap in your wall stays useful. Bosses take a quarter of it, and the same boss at most once in 2 s from all traps together. A Mob beaten by a trap drops as usual, under [the rule for standing still](weapons-and-rarity.md#6-drops).
+- **One you built** hurts friends and you as a natural one does. It never hurts a Resident, a house pet or what is placed.
+- **Picked up** with the hammer from the side that does not hurt, or once it has gone off. *Once* means: a natural one is then a thing for your bag, except where it says gone. Machine traps (those with seconds in the last column) go on by themselves.
+- **At most 12** may be in motion within one screen. The next waits until one lies still.
+- **Good Eyes** shows them within 20 Blocks; without it the glint reaches 10.
+
+**Test:** a player with 100 health and no Armour, in stage 1 things, walks into each of the seventeen at full health and is still standing, also with two barrels side by side.
+
 ## 7. Seeds (step 8)
 
-They replace the list in [events-and-places.md](events-and-places.md) section 5. A seed changes the recipe or one World rule; the maker's checks run on every mix, and a mix that fails 20 attempts says so.
+They replace the list in [events-and-places.md](events-and-places.md) section 5. **Their exact numbers, and the seeds that change the World's shape: [seeds](seeds.md).** A seed changes the recipe or one World rule; the maker's checks run on every mix, and a mix that fails 20 attempts says so.
 
 ### The nine special seeds
 

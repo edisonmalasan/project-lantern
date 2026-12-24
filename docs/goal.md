@@ -22,8 +22,8 @@ Set by the user on 2026-12-23, 23:48, and again in the same words on 2026-12-24,
 
 | # | Must be true | Now |
 |---|---|---|
-| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | Seven new sheets are in since 2026-12-24. The Game Designer closes what is left (`filling-gaps.md`), then QA checks the whole list again |
-| 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets, and its rules are being written and tested without Unity (#58, #41) |
+| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | **Checked by QA on 2026-12-24,** [line by line](sandbox/coverage-user-list.md): of 127 lines, 77 are covered, 45 partly (mostly missing numbers and names), 0 missing, 5 are questions for the user. The 45 are being filled |
+| 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets, and its rules are being written and tested without Unity: digging and the bag are done (#41, #44); saving, the World maker, light and crafting are being written (#42, #46, #43, #45) |
 | 3 | Every ticket was reviewed by a role that did not write it, against the spec and our standards | Every ticket |
 | 4 | QA passed every step in the running game: 0 serious faults | Waits for Unity |
 | 5 | One zip of the finished game starts and can be played alone and by a Host with Guests | Waits for 2 |
