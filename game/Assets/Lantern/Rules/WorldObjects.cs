@@ -10,10 +10,16 @@ namespace Lantern.Rules
     /// one; a Guest has a copy. It knows what is where and what holds it. Who may change it is ObjectHost's to say.
     /// Use it from one thread.
     /// </summary>
-    public sealed class WorldObjects
+    public sealed class WorldObjects : ILampRoom
     {
         private readonly World world;
         private readonly Dictionary<Spot, WorldObject> bySpot = new Dictionary<Spot, WorldObject>();
+
+        /// <summary>The Street Lamps that stand. They are in no file and in no Chunk's bytes.</summary>
+        public PlantedLamps Lamps { get; } = new PlantedLamps();
+
+        /// <summary>For a planted Street Lamp: nothing of this list stands there.</summary>
+        public bool IsFree(Spot spot) => this[spot] == null;
 
         public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
@@ -99,7 +105,7 @@ namespace Lantern.Rules
                 return Refusal.TooFar;
             if (!spots.All(world.Contains))
                 return Refusal.Protected;
-            if (spots.Any(one => world[one].Kind != BlockKind.None || bySpot.ContainsKey(one)))
+            if (spots.Any(one => world[one].Kind != BlockKind.None || bySpot.ContainsKey(one) || Lamps.Takes(one)))
                 return Refusal.Taken;
             if (!IsHeld(type, spot, type.Height))
                 return Refusal.NothingToHoldOn;
@@ -111,12 +117,14 @@ namespace Lantern.Rules
 
         /// <summary>
         /// For BlockHost and BlockGuess: no Block goes into an object, except into a pipe mouth, which that shuts. And
-        /// what carries a chest or anything the World maker set is not dug. The Block a Street Lamp lies in may be.
+        /// what carries a chest or anything the World maker set is not dug. The Block a Street Lamp lies in may be, and
+        /// the one a planted Street Lamp stands on.
         /// </summary>
         public bool IsProtected(Spot spot)
         {
             if (world[spot].Kind == BlockKind.None)
-                return bySpot.TryGetValue(spot, out WorldObject there) && there.Kind != ObjectKind.PipeMouth;
+                return Lamps.Takes(spot)
+                    || bySpot.TryGetValue(spot, out WorldObject there) && there.Kind != ObjectKind.PipeMouth;
             return Beside(spot).Any(it => (it.IsOfTheWorld || it.Chest != null) && Carries(it, spot));
         }
 
@@ -154,12 +162,14 @@ namespace Lantern.Rules
             return across * across + up * up;
         }
 
-        /// <summary>For Light: all that shine. The Street Lamp only once it is dug out.</summary>
+        /// <summary>For Light: all that shine, planted Street Lamps too. A Street Lamp of the World maker's only once it
+        /// is dug out.</summary>
         public IEnumerable<LightSource> Lights =>
-            from it in All
-            let top = Up(it.Spot, it.Height - 1)
-            where it.Type.Shines > 0 && world[top].Kind == BlockKind.None
-            select LightSource.Round(top, it.Type.Shines);
+            (from it in All
+                let top = Up(it.Spot, it.Height - 1)
+                where it.Type.Shines > 0 && world[top].Kind == BlockKind.None
+                select LightSource.Round(top, it.Type.Shines))
+            .Concat(Lamps.All.Select(lamp => lamp.Light));
 
         internal bool Reaches(Body player, WorldObject it, float distance) =>
             it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));
@@ -182,7 +192,7 @@ namespace Lantern.Rules
         internal Drop Fall(WorldObject it, LooseItems loose)
         {
             Remove(it);
-            return new Drop(loose.Add(new Stack(it.Thing, 1)), it.Spot);
+            return new Drop(loose.Add(new Stack(it.Thing, 1), it.Spot), it.Spot);
         }
 
         /// <summary>

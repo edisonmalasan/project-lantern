@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -88,6 +89,15 @@ namespace Lantern.Rules
             Objects = new WorldObjects(world);
         }
 
+        /// <summary>What each character has found in it.</summary>
+        public readonly WorldFinds Finds = new WorldFinds();
+
+        /// <summary>
+        /// All that lies in it for anybody to pick up. It is saved in the same moment as the bags that the World keeps, so
+        /// after a crash a thing is on the ground or in a bag, never both and never neither. There is only this one list.
+        /// </summary>
+        public readonly LooseItems Loose = new LooseItems();
+
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
         public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
         {
@@ -103,6 +113,28 @@ namespace Lantern.Rules
     public sealed class SavedCharacter : Saved
     {
         public readonly Bag Bag;
+
+        /// <summary>Their spare flames and their bad luck.</summary>
+        public readonly CharacterFinds Finds = new CharacterFinds();
+
+        /// <summary>The weapons that bosses gave them, and the cards that lie open.</summary>
+        public readonly BossGifts Gifts = new BossGifts();
+
+        /// <summary>What is theirs and not in the bag now.</summary>
+        public readonly Owed Owed = new Owed();
+
+        /// <summary>What Thefts knows of the thief that holds something of theirs now, or null. All of it is in Owed too.</summary>
+        internal object Stolen;
+
+        private int coins;
+
+        public int Coins
+        {
+            get => coins;
+            set => coins = value >= 0
+                ? value
+                : throw new ArgumentOutOfRangeException(nameof(value), value, "Nobody has less than nothing.");
+        }
 
         /// <summary>A Guest's character on the Host's PC. It is never written there.</summary>
         public bool IsVisitor { get; private set; }
@@ -135,11 +167,7 @@ namespace Lantern.Rules
                 throw new InvalidOperationException("Only the player's own PC begins a visit, and one at a time.");
             if (visit == Guid.Empty)
                 throw new ArgumentException("Every visit needs a new id.", nameof(visit));
-            SavedCharacter there = Visitor(asTheHostHasIt);
-            if (there.Id != Id)
-                throw new ArgumentException("That is another character.", nameof(asTheHostHasIt));
-            Bag.Unpack(there.Bag.Pack());
-            Learn(there);
+            Follow(asTheHostHasIt);
             Coming = visit;
         }
 
@@ -155,8 +183,64 @@ namespace Lantern.Rules
             Coming = Guid.Empty;
         }
 
-        /// <summary>What a player has learned is never taken back, whichever bag counts: each time the larger of both.</summary>
-        internal void Learn(SavedCharacter other) => SecondsPlayed = Math.Max(SecondsPlayed, other.SecondsPlayed);
+        /// <summary>
+        /// On a Guest's PC during a visit: all that counts there, as the Host has it now (Pack on the Host's PC). Send it
+        /// whenever something of it changed. It comes in one piece, so that nothing is in two places here or in none.
+        /// </summary>
+        public void Follow(byte[] asTheHostHasIt)
+        {
+            if (IsVisitor)
+                throw new InvalidOperationException("Only the player's own PC follows the Host.");
+            SavedCharacter there = Visitor(asTheHostHasIt);
+            if (there.Id != Id)
+                throw new ArgumentException("That is another character.", nameof(asTheHostHasIt));
+            TakeOver(there);
+            Learn(there);
+        }
+
+        /// <summary>
+        /// The other copy of this character counts: everything that must fit together is as it is there. The bag, what is
+        /// owed, the coins, what bosses gave and the bad luck.
+        /// </summary>
+        internal void TakeOver(SavedCharacter other)
+        {
+            Bag.Unpack(other.Bag.Pack());
+            Owed.Unpack(other.Owed.Pack());
+            Coins = other.Coins;
+            Gifts.Unpack(other.Gifts.Pack());
+            Finds.BadLuck.Unpack(other.Finds.BadLuck.Pack());
+        }
+
+        /// <summary>
+        /// For coming into a World and for leaving it: of the cards that lie open the first is given, and nothing is owed
+        /// any longer that has room in the bag.
+        /// </summary>
+        internal void Settle()
+        {
+            // Whatever a thief held is only owed from now on.
+            Stolen = null;
+            ItemKind weapon = Gifts.Settle(Has);
+            if (weapon != ItemKind.None)
+                Owed.Add(new Stack(weapon, 1));
+            TakeOwed();
+        }
+
+        /// <summary>Whether such a thing is theirs, in the bag or owed. For BossGifts.Offer.</summary>
+        public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Owed.Things.Any(stack => stack.Kind == kind);
+
+        /// <summary>
+        /// Puts into the bag what they are owed, as far as there is room. The Host asks this when somebody has come in and
+        /// when their bag has changed. Nothing moves while a thief holds something of theirs. True if something moved.
+        /// </summary>
+        public bool TakeOwed() => Stolen == null && !Owed.IsNothing && Owed.GiveTo(Bag, ref coins);
+
+        /// <summary>What a player has learned is never taken back, whichever bag counts: the longer time played, and the
+        /// spare flames of both.</summary>
+        internal void Learn(SavedCharacter other)
+        {
+            SecondsPlayed = Math.Max(SecondsPlayed, other.SecondsPlayed);
+            Finds.Join(other.Finds);
+        }
 
         /// <summary>The character as bytes, for the Host of the World they are going to.</summary>
         public byte[] Pack() => IsVisitor || Coming == Guid.Empty

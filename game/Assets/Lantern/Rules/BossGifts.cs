@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -30,7 +31,10 @@ namespace Lantern.Rules
         /// <summary>For who has every weapon the boss offers.</summary>
         public const int MaterialInstead = 8;
 
-        private readonly HashSet<ItemKind> given;
+        private const char Mark = 'G';
+        private const int MostCards = 2;
+
+        private HashSet<ItemKind> given;
         private ItemKind[] cards;
 
         public BossGifts() : this(new ItemKind[0], new ItemKind[0]) { }
@@ -66,6 +70,44 @@ namespace Lantern.Rules
             cards = new ItemKind[0];
             given.Add(weapon);
             return weapon;
+        }
+
+        /// <summary>
+        /// A PackedRecord with the letter G: how many weapons were given, and those by their numbers; how many cards lie
+        /// open, and those in their order.
+        /// </summary>
+        public byte[] Pack() => PackedRecord.Write(Mark, writer =>
+        {
+            foreach (ItemKind[] kinds in new[] { given.OrderBy(kind => kind).ToArray(), cards })
+            {
+                writer.Write((byte)kinds.Length);
+                foreach (ItemKind kind in kinds)
+                    writer.Write((ushort)kind);
+            }
+        });
+
+        /// <summary>Throws InvalidDataException, and changes nothing, if the bytes are not what Pack writes.</summary>
+        public void Unpack(byte[] packed) => (given, cards) = PackedRecord.Read(packed, Mark, reader =>
+        {
+            ItemKind[] gave = ReadKinds(reader), open = ReadKinds(reader);
+            for (int i = 1; i < gave.Length; i++)
+                if (gave[i] <= gave[i - 1])
+                    throw new InvalidDataException("What was given is there twice or not in order.");
+            if (open.Length > MostCards || open.Distinct().Count() != open.Length || open.Intersect(gave).Any())
+                throw new InvalidDataException("Such cards never lie open.");
+            return (new HashSet<ItemKind>(gave), open);
+        });
+
+        private static ItemKind[] ReadKinds(BinaryReader reader)
+        {
+            var kinds = new ItemKind[reader.ReadByte()];
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                kinds[i] = (ItemKind)reader.ReadUInt16();
+                // Throws for None and for what this game does not know.
+                Item.Of(kinds[i]);
+            }
+            return kinds;
         }
 
         /// <summary>

@@ -1,0 +1,680 @@
+# What is saved with a character and a World besides bag, Blocks and objects (#51). How this works: tools/break_rules.py
+
+# What somebody is owed
+
+[[break]]
+name = "nothing is owed though coins are"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = 'things.Count == 0 && Coins == 0'
+new = 'things.Count == 0'
+
+[[break]]
+name = "nothing is owed though things are"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = 'things.Count == 0 && Coins == 0'
+new = 'Coins == 0'
+
+[[break]]
+name = "the same things lie apart"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''                Stack.Pour(ref stack, ref there);
+'''
+new = ''
+
+[[break]]
+name = "what was poured is lost"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''                things[i] = there;
+'''
+new = ''
+
+[[break]]
+name = "only the first of a kind is kept"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''            if (!stack.IsNothing)
+                things.Add(stack);'''
+new = '''            if (things.Count == 0 && !stack.IsNothing)
+                things.Add(stack);'''
+
+[[break]]
+name = "nothing is kept as something"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''            if (!stack.IsNothing)
+                things.Add(stack);'''
+new = '            things.Add(stack);'
+
+[[break]]
+name = "coins do not reach the purse"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''            purse = Sum(purse, Coins);
+'''
+new = ''
+
+[[break]]
+name = "coins are given again and again"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''            Coins = 0;
+'''
+new = ''
+
+[[break]]
+name = "what has no room is lost"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '                    left.Add(rest);'
+new = '                    { }'
+
+[[break]]
+name = "a thing is given and still owed"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''                Stack rest = bag.Add(stack);
+                moved |= rest != stack;'''
+new = '''                Stack rest = stack;
+                moved |= bag.Add(stack) != stack;'''
+
+[[break]]
+name = "coins alone count as nothing"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = 'bool moved = Coins > 0;'
+new = 'bool moved = false;'
+
+[[break]]
+name = "things alone count as nothing"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''                moved |= rest != stack;
+'''
+new = ''
+
+[[break]]
+name = "something always moves"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = 'moved |= rest != stack;'
+new = 'moved = true;'
+
+[[break]]
+name = "coins run over"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = 'Math.Min((long)coins + more, int.MaxValue)'
+new = '((long)coins + more)'
+
+[[break]]
+name = "somebody is owed less than nothing"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''=> more >= 0
+'''
+new = '''=> more >= int.MinValue
+'''
+
+[[break]]
+name = "coins below nothing in the bytes"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = 'int coins = PackedRecord.ReadCount(reader);'
+new = 'int coins = reader.ReadInt32();'
+
+[[break]]
+name = "fewer things than none in the bytes"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = 'left = PackedRecord.ReadCount(reader)'
+new = 'left = reader.ReadInt32()'
+
+[[break]]
+name = "another record is taken for what is owed"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''Mark = 'S''''
+new = '''Mark = 'G''''
+
+[[break]]
+name = "a purse below nothing"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'set => coins = value >= 0'
+new = 'set => coins = value >= int.MinValue'
+
+# What bosses gave
+
+[[break]]
+name = "gifts in any order"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'given.OrderBy(kind => kind).ToArray()'
+new = 'given.OrderByDescending(kind => kind).ToArray()'
+
+[[break]]
+name = "cards lose their order"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'ToArray(), cards })'
+new = 'ToArray(), cards.OrderBy(kind => kind).ToArray() })'
+
+[[break]]
+name = "given twice in the bytes"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'gave[i] <= gave[i - 1]'
+new = 'gave[i] < gave[i - 1]'
+
+[[break]]
+name = "given in any order in the bytes"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'gave[i] <= gave[i - 1]'
+new = 'gave[i] == gave[i - 1]'
+
+[[break]]
+name = "three cards"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'open.Length > MostCards || '
+new = ''
+
+[[break]]
+name = "a card twice"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'open.Distinct().Count() != open.Length || '
+new = ''
+
+[[break]]
+name = "a card with what was given"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = ' || open.Intersect(gave).Any()'
+new = ''
+
+[[break]]
+name = "gifts of a newer game"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = '''                Item.Of(kinds[i]);
+'''
+new = ''
+
+# The files
+
+[[break]]
+name = "flames and bad luck are not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'WritePart(writer, character.Finds.Pack());'
+new = 'WritePart(writer, new CharacterFinds().Pack());'
+
+[[break]]
+name = "gifts are not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'WritePart(writer, character.Gifts.Pack());'
+new = 'WritePart(writer, new BossGifts().Pack());'
+
+[[break]]
+name = "what is owed is not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'WritePart(writer, character.Owed.Pack());'
+new = 'WritePart(writer, new Owed().Pack());'
+
+[[break]]
+name = "coins are not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'writer.Write(character.Coins);'
+new = 'writer.Write(0);'
+
+[[break]]
+name = "finds are not written"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'WritePart(writer, world.Finds.Pack());'
+new = 'WritePart(writer, new WorldFinds().Pack());'
+
+[[break]]
+name = "flames and bad luck are not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'character.Finds.Unpack(ReadPart(reader));'
+new = 'ReadPart(reader);'
+
+[[break]]
+name = "gifts are not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'character.Gifts.Unpack(ReadPart(reader));'
+new = 'ReadPart(reader);'
+
+[[break]]
+name = "what is owed is not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'character.Owed.Unpack(ReadPart(reader));'
+new = 'ReadPart(reader);'
+
+[[break]]
+name = "coins are not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'character.Coins = reader.ReadInt32();'
+new = 'reader.ReadInt32();'
+
+[[break]]
+name = "finds are not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'saved.Finds.Unpack(ReadPart(reader));'
+new = 'ReadPart(reader);'
+
+[[break]]
+name = "older characters are read as new ones"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''if (version >= 4)
+                {
+                    character'''
+new = '''if (version >= 2)
+                {
+                    character'''
+
+[[break]]
+name = "older Worlds are read as new ones"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''if (version >= 4)
+            {
+                saved'''
+new = '''if (version >= 3)
+            {
+                saved'''
+
+[[break]]
+name = "finds outside the World"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (!saved.Finds.AreIn(world))'
+new = 'if (false)'
+
+[[break]]
+name = "only chests are looked at"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = 'chests.Keys.Concat(taken).All'
+new = 'chests.Keys.All'
+
+[[break]]
+name = "only what was taken is looked at"
+file = "game/Assets/Lantern/Rules/WorldFinds.cs"
+old = 'chests.Keys.Concat(taken).All'
+new = 'taken.All'
+
+# Which copy counts
+
+[[break]]
+name = "the own debt stays"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Owed.Unpack(other.Owed.Pack());
+'''
+new = ''
+
+[[break]]
+name = "the own coins stay"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Coins = other.Coins;
+'''
+new = ''
+
+[[break]]
+name = "the own gifts stay"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Gifts.Unpack(other.Gifts.Pack());
+'''
+new = ''
+
+[[break]]
+name = "the own bad luck stays"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Finds.BadLuck.Unpack(other.Finds.BadLuck.Pack());
+'''
+new = ''
+
+[[break]]
+name = "the bag stays"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Bag.Unpack(other.Bag.Pack());
+'''
+new = ''
+
+[[break]]
+name = "flames are not joined"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Finds.Join(other.Finds);
+'''
+new = ''
+
+[[break]]
+name = "flames of the other copy replace the own"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = '            foreach ((Guid world, Spot flame) in other.flames)'
+new = '''            flames.Clear();
+            foreach ((Guid world, Spot flame) in other.flames)'''
+
+[[break]]
+name = "more than ten flames together"
+file = "game/Assets/Lantern/Rules/CharacterFinds.cs"
+old = '                TakeFlame(world, flame);'
+new = '                flames.Add((world, flame));'
+
+[[break]]
+name = "a visitor follows"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            if (IsVisitor)
+                throw new InvalidOperationException("Only the player's own PC follows'''
+new = '''            if (false)
+                throw new InvalidOperationException("Only the player's own PC follows'''
+
+# Coming and leaving
+
+[[break]]
+name = "nothing is settled at coming"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = '''            character.Settle();
+'''
+new = ''
+
+[[break]]
+name = "nothing is settled at leaving"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = '''            stay.Who.Settle();
+'''
+new = ''
+
+[[break]]
+name = "a settled weapon is lost"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '                Owed.Add(new Stack(weapon, 1));'
+new = '                { }'
+
+[[break]]
+name = "a weapon they have is given"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Gifts.Settle(Has)'
+new = 'Gifts.Settle(kind => false)'
+
+[[break]]
+name = "what is owed is not theirs"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = ' || Owed.Things.Any(stack => stack.Kind == kind)'
+new = ''
+
+[[break]]
+name = "what is in the bag is not theirs"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Bag.CountOf(kind) > 0 || Owed'
+new = 'Owed'
+
+[[break]]
+name = "what is owed waits though there is room"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''                Owed.Add(new Stack(weapon, 1));
+            TakeOwed();'''
+new = '                Owed.Add(new Stack(weapon, 1));'
+
+# What lies loose
+
+[[break]]
+name = "what lies loose is not in the World's file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''            WritePart(writer, world.Loose.Pack());
+            return'''
+new = '''            WritePart(writer, new LooseItems().Pack());
+            return'''
+
+[[break]]
+name = "what lies loose is not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'saved.Loose.Unpack(ReadPart(reader), world);'
+new = 'ReadPart(reader);'
+
+[[break]]
+name = "a thing lies nowhere"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'new Loose { Stack = stack, Spot = spot }'
+new = 'new Loose { Stack = stack }'
+
+[[break]]
+name = "what is thrown lies nowhere"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'Spot = from, '
+new = ''
+
+[[break]]
+name = "where something gone lies is told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '            : throw new ArgumentException($"{id} does not lie in the World.", nameof(id));'
+new = '            : default;'
+
+[[break]]
+name = "a Chunk gives everything"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'Chunk.Of(one.Value.Spot) == chunk'
+new = 'true'
+
+[[break]]
+name = "nothing moves"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            loose.Spot = spot;
+'''
+new = ''
+
+[[break]]
+name = "something gone is moved"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '!all.TryGetValue(id, out Loose loose) || loose.Spot == spot'
+new = 'all.TryGetValue(id, out Loose loose) && loose.Spot == spot'
+
+[[break]]
+name = "to where it lies is a change"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' || loose.Spot == spot'
+new = ''
+
+[[break]]
+name = "a move is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            loose.Spot = spot;
+            Remember(id);'''
+new = '            loose.Spot = spot;'
+
+[[break]]
+name = "the first call gives nothing"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'changed ?? all.Keys.ToList()'
+new = 'changed ?? new List<int>()'
+
+[[break]]
+name = "the same is told again and again"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            changed = new List<int>();
+            isChanged'''
+new = '''            changed = taken;
+            isChanged'''
+
+[[break]]
+name = "told once and never again"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            isChanged = new HashSet<int>();
+'''
+new = '''            isChanged ??= new HashSet<int>();
+'''
+
+[[break]]
+name = "a change is told twice"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'changed != null && isChanged.Add(id)'
+new = 'changed != null'
+
+[[break]]
+name = "something new is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            Remember(lastId);
+'''
+new = ''
+
+[[break]]
+name = "the oldest Block that goes is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''                if (all.Remove(oldest))
+                    Remember(oldest);'''
+new = '                all.Remove(oldest);'
+
+[[break]]
+name = "no Block went and it is told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''                if (all.Remove(oldest))
+'''
+new = '''                all.Remove(oldest);
+'''
+
+[[break]]
+name = "what is picked up is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''                all[id].Stack = rest;
+            Remember(id);'''
+new = '                all[id].Stack = rest;'
+
+[[break]]
+name = "no room is told as a change"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            if (rest == before)
+                return 0;
+'''
+new = ''
+
+[[break]]
+name = "what grew by joining is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            Remember(into);
+'''
+new = ''
+
+[[break]]
+name = "nothing joined and it is told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            if (!Stack.Pour(ref from.Stack, ref onto.Stack))
+                return false;
+'''
+new = '''            Stack.Pour(ref from.Stack, ref onto.Stack);
+'''
+
+[[break]]
+name = "another letter"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''Mark = 'L''''
+new = '''Mark = 'F''''
+
+[[break]]
+name = "the Spot is not written"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'writer.Write(loose.Spot.X);'
+new = 'writer.Write(0);'
+
+[[break]]
+name = "a thing outside stays there"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '!world.Contains(loose.Spot) || world[loose.Spot].IsSolid'
+new = 'world.Contains(loose.Spot) && world[loose.Spot].IsSolid'
+
+[[break]]
+name = "a thing stays in a Block"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' || world[loose.Spot].IsSolid'
+new = ''
+
+[[break]]
+name = "a Platform pushes things away"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'world[loose.Spot].IsSolid'
+new = 'world[loose.Spot].Kind != BlockKind.None'
+
+[[break]]
+name = "the search begins at some free ones only"
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = 'isFree && HasSolidBeside(SpotAt(i))'
+new = 'isFree && next.Count == 0'
+
+
+[[break]]
+name = "no room anywhere"
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = 'free == -1 ? inside : SpotAt(free)'
+new = 'SpotAt(free)'
+
+[[break]]
+name = "not taken inside from the side"
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = 'Math.Clamp(spot.X, 0, world.Width - 1)'
+new = 'Math.Clamp(spot.X, 0, world.Width - 2)'
+
+[[break]]
+name = "not taken inside from above"
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = 'Math.Clamp(spot.Y, 0, world.Height - 1)'
+new = 'Math.Clamp(spot.Y, 0, world.Height - 2)'
+
+[[break]]
+name = "a dug Block lies elsewhere"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'loose.Add(Item.Dug(dug), spot)'
+new = 'loose.Add(Item.Dug(dug), default)'
+
+[[break]]
+name = "an object falls elsewhere"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'loose.Add(new Stack(it.Thing, 1), it.Spot)'
+new = 'loose.Add(new Stack(it.Thing, 1), default)'
+
+# What a thief holds
+
+[[break]]
+name = "what a thief takes is not owed"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = '''                    owner.Owed.Add(taken);
+'''
+new = ''
+
+[[break]]
+name = "the coins it takes are not owed"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = '''                owner.Owed.AddCoins(money);
+'''
+new = ''
+
+[[break]]
+name = "what comes back is still owed"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'owner.Owed.Take(theft.Things, theft.Coins);'
+new = 'owner.Owed.Take(theft.Things.Take(0), theft.Coins);'
+
+[[break]]
+name = "the coins that come back are still owed"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'owner.Owed.Take(theft.Things, theft.Coins);'
+new = 'owner.Owed.Take(theft.Things, 0);'
+
+[[break]]
+name = "a thief still holds what was given back at leaving"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = ' && theft.Owner.Stolen == theft'
+new = ''
+
+[[break]]
+name = "it falls at the owner's feet though they are near"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'ownerIsNear ? itsFeet : ownersFeet'
+new = 'ownersFeet'
+
+[[break]]
+name = "it falls at its feet though they are far"
+file = "game/Assets/Lantern/Rules/Thefts.cs"
+old = 'ownerIsNear ? itsFeet : ownersFeet'
+new = 'itsFeet'
+
+[[break]]
+name = "leaving takes nothing from the thief"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Stolen = null;
+'''
+new = ''
+
+[[break]]
+name = "what a thief holds can be taken"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Stolen == null && !Owed.IsNothing'
+new = '!Owed.IsNothing'
+
+[[break]]
+name = "other things are taken instead"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''                    if (things[i].Thing != stack.Thing)
+                        continue;
+'''
+new = ''
+
+[[break]]
+name = "too many are taken"
+file = "game/Assets/Lantern/Rules/Owed.cs"
+old = '''                    left -= many;
+'''
+new = ''

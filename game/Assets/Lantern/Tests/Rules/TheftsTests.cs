@@ -8,7 +8,8 @@ namespace Lantern.Tests.Rules
 {
     public sealed class TheftsTests
     {
-        private static readonly Guid Ann = Guid.NewGuid(), Ben = Guid.NewGuid();
+        private static readonly DateTime Evening = new DateTime(2026, 12, 24, 20, 30, 0, DateTimeKind.Utc);
+        private static readonly Spot AtThief = new Spot(3, 3), AtOwner = new Spot(30, 3);
 
         // Draws the first of everything: coins before material, the first kind.
         private static Rolls First => new Rolls(below => 0);
@@ -20,6 +21,9 @@ namespace Lantern.Tests.Rules
                 bag.Put(i + 1, stacks[i]);
             return bag;
         }
+
+        private static SavedCharacter Player(Bag bag, int coins = 0, Guid? id = null) =>
+            new SavedCharacter(id ?? Guid.NewGuid(), "Reed", bag) { Coins = coins };
 
         private static Stack Scrap(int count) => new Stack(ItemKind.Scrap, count);
 
@@ -38,31 +42,31 @@ namespace Lantern.Tests.Rules
         public void ItTakesThreeOfAMaterialAndLeavesOne(int held, int taken)
         {
             var thefts = new Thefts();
-            Bag bag = With(Scrap(held));
-            int coins = 0;
+            SavedCharacter ann = Player(With(Scrap(held)));
 
-            Assert.IsTrue(thefts.Grab(1, Ann, bag, ref coins, First));
-            Assert.AreEqual(held - taken, bag.CountOf(ItemKind.Scrap));
+            Assert.IsTrue(thefts.Grab(1, ann, First));
+            Assert.AreEqual(held - taken, ann.Bag.CountOf(ItemKind.Scrap));
             CollectionAssert.AreEqual(new[] { Scrap(taken) }, thefts.ThingsOf(1));
-            Assert.AreEqual((Ann, 0, 0), (thefts.OwnerOf(1), thefts.CoinsOf(1), coins));
+            Assert.AreEqual((ann.Id, 0, 0), (thefts.OwnerOf(1), thefts.CoinsOf(1), ann.Coins));
+            CollectionAssert.AreEqual(new[] { Scrap(taken) }, ann.Owed.Things, "It is theirs all the while.");
         }
 
         [Test]
         public void ItNeverTakesAFavouriteOrTheLastOfAnythingOrWhatIsNoMaterial()
         {
             var thefts = new Thefts();
-            int coins = 1;
-            var bag = With(Scrap(1), new Stack(ItemKind.Stone, 50), new Stack(ItemKind.Springbow, 1));
+            Bag bag = With(Scrap(1), new Stack(ItemKind.Stone, 50), new Stack(ItemKind.Springbow, 1));
             bag.Put(4, new Stack(ItemKind.Felt, 20), favourite: true);
+            SavedCharacter ann = Player(bag, 1);
 
-            Assert.IsFalse(thefts.Grab(1, Ann, bag, ref coins, First));
+            Assert.IsFalse(thefts.Grab(1, ann, First));
             Assert.IsFalse(thefts.Holds(1));
             Assert.AreEqual((1, 50, 20, 1),
-                (bag.CountOf(ItemKind.Scrap), bag.CountOf(ItemKind.Stone), bag.CountOf(ItemKind.Felt), coins));
+                (bag.CountOf(ItemKind.Scrap), bag.CountOf(ItemKind.Stone), bag.CountOf(ItemKind.Felt), ann.Coins));
 
             // The favourite stays in the bag, so all the others of its kind may go.
             bag.Put(5, new Stack(ItemKind.Felt, 2));
-            Assert.IsTrue(thefts.Grab(1, Ann, bag, ref coins, First));
+            Assert.IsTrue(thefts.Grab(1, ann, First));
             CollectionAssert.AreEqual(new[] { new Stack(ItemKind.Felt, 2) }, thefts.ThingsOf(1));
             Assert.AreEqual(new Stack(ItemKind.Felt, 20), bag[4]);
             Assert.IsTrue(bag.IsFavourite(4));
@@ -72,12 +76,14 @@ namespace Lantern.Tests.Rules
         public void TheThreeMayLieInTwoPlaces()
         {
             var thefts = new Thefts();
-            var bag = With(Scrap(2), new Stack(ItemKind.Stone, 5), Scrap(2));
-            int coins = 0;
+            SavedCharacter ann = Player(With(Scrap(2), new Stack(ItemKind.Stone, 5), Scrap(2)));
 
-            Assert.IsTrue(thefts.Grab(1, Ann, bag, ref coins, First));
-            Assert.AreEqual(1, bag.CountOf(ItemKind.Scrap));
+            Assert.IsTrue(thefts.Grab(1, ann, First));
+            Assert.AreEqual(1, ann.Bag.CountOf(ItemKind.Scrap));
             Assert.AreEqual(3, thefts.ThingsOf(1).Sum(stack => stack.Count));
+
+            thefts.GiveBack(1, new LooseItems(), AtOwner);
+            Assert.AreEqual((4, true), (ann.Bag.CountOf(ItemKind.Scrap), ann.Owed.IsNothing));
         }
 
         [TestCase(100, 30)]
@@ -87,10 +93,10 @@ namespace Lantern.Tests.Rules
         public void OrItTakesTheCoinsOfFiveMobsButNeverTheLast(int purse, int taken)
         {
             var thefts = new Thefts();
-            int coins = purse;
+            SavedCharacter ann = Player(new Bag(), purse);
 
-            Assert.IsTrue(thefts.Grab(1, Ann, new Bag(), ref coins, First));
-            Assert.AreEqual((purse - taken, taken), (coins, thefts.CoinsOf(1)));
+            Assert.IsTrue(thefts.Grab(1, ann, First));
+            Assert.AreEqual((purse - taken, taken, taken), (ann.Coins, thefts.CoinsOf(1), ann.Owed.Coins));
             Assert.IsEmpty(thefts.ThingsOf(1));
         }
 
@@ -98,12 +104,11 @@ namespace Lantern.Tests.Rules
         public void CoinsOrAMaterialAreAnEvenChance()
         {
             var thefts = new Thefts();
-            int coins = 100;
-            Bag bag = With(Scrap(10), new Stack(ItemKind.Felt, 10));
+            SavedCharacter ann = Player(With(Scrap(10), new Stack(ItemKind.Felt, 10)), 100);
             var asked = new List<int>();
 
-            thefts.Grab(1, Ann, bag, ref coins, new Rolls(below => { asked.Add(below); return below - 1; }));
-            Assert.AreEqual(100, coins, "The other side of the chance is a material.");
+            thefts.Grab(1, ann, new Rolls(below => { asked.Add(below); return below - 1; }));
+            Assert.AreEqual(100, ann.Coins, "The other side of the chance is a material.");
             CollectionAssert.AreEqual(new[] { 2, 2 }, asked, "Coins or material, then which of the two kinds.");
             Assert.AreEqual(3, thefts.ThingsOf(1).Single().Count);
         }
@@ -112,15 +117,15 @@ namespace Lantern.Tests.Rules
         public void WhileOneThiefHoldsSomethingOfYoursNoOtherGrabsFromYou()
         {
             var thefts = new Thefts();
-            int anns = 100, bens = 100;
+            SavedCharacter ann = Player(new Bag(), 100), ben = Player(new Bag(), 100);
 
-            Assert.IsTrue(thefts.Grab(1, Ann, new Bag(), ref anns, First));
-            Assert.IsFalse(thefts.Grab(2, Ann, new Bag(), ref anns, First));
-            Assert.IsFalse(thefts.Grab(1, Ben, new Bag(), ref bens, First), "Its hands are full.");
-            Assert.AreEqual((70, 100), (anns, bens));
-            Assert.AreEqual(1, thefts.ThiefOf(Ann));
-            Assert.IsNull(thefts.ThiefOf(Ben));
-            Assert.IsTrue(thefts.Grab(2, Ben, new Bag(), ref bens, First));
+            Assert.IsTrue(thefts.Grab(1, ann, First));
+            Assert.IsFalse(thefts.Grab(2, ann, First));
+            Assert.IsFalse(thefts.Grab(1, ben, First), "Its hands are full.");
+            Assert.AreEqual((70, 100), (ann.Coins, ben.Coins));
+            Assert.AreEqual(1, thefts.ThiefOf(ann.Id));
+            Assert.IsNull(thefts.ThiefOf(ben.Id));
+            Assert.IsTrue(thefts.Grab(2, ben, First));
             CollectionAssert.AreEquivalent(new[] { 1, 2 }, thefts.Thieves);
         }
 
@@ -129,34 +134,35 @@ namespace Lantern.Tests.Rules
         {
             var thefts = new Thefts();
             var loose = new LooseItems();
-            Bag bag = With(Scrap(10));
-            int coins = 0;
-            thefts.Grab(1, Ann, bag, ref coins, First);
+            SavedCharacter ann = Player(With(Scrap(10)));
+            thefts.Grab(1, ann, First);
 
-            Assert.IsEmpty(thefts.GiveBack(1, bag, ref coins, loose));
-            Assert.AreEqual(10, bag.CountOf(ItemKind.Scrap));
+            Assert.IsEmpty(thefts.GiveBack(1, loose, AtOwner));
+            Assert.AreEqual((10, true), (ann.Bag.CountOf(ItemKind.Scrap), ann.Owed.IsNothing));
             Assert.IsFalse(thefts.Holds(1));
-            Assert.IsNull(thefts.ThiefOf(Ann));
-            Assert.IsEmpty(thefts.GiveBack(1, bag, ref coins, loose), "A second time gives nothing.");
-            Assert.AreEqual(10, bag.CountOf(ItemKind.Scrap));
+            Assert.IsNull(thefts.ThiefOf(ann.Id));
+            Assert.IsEmpty(thefts.GiveBack(1, loose, AtOwner), "A second time gives nothing.");
+            Assert.AreEqual(10, ann.Bag.CountOf(ItemKind.Scrap));
 
-            coins = 50;
-            thefts.Grab(1, Ann, new Bag(), ref coins, First);
-            thefts.GiveBack(1, bag, ref coins, loose);
-            Assert.AreEqual(50, coins);
+            SavedCharacter ben = Player(new Bag(), 50);
+            thefts.Grab(1, ben, First);
+            thefts.GiveBack(1, loose, AtOwner);
+            Assert.AreEqual((50, 0), (ben.Coins, ben.Owed.Coins));
         }
 
         [Test]
-        public void WithNoRoomInTheBagItLiesAtTheirFeet()
+        public void WithNoRoomInTheBagItLiesAtTheirFeet([Values] bool givesUpFarAway)
         {
             var thefts = new Thefts();
             var loose = new LooseItems();
-            int coins = 0;
-            thefts.Grab(1, Ann, With(Scrap(10)), ref coins, First);
+            SavedCharacter ann = Player(With(Scrap(10)));
+            thefts.Grab(1, ann, First);
+            ann.Bag.Unpack(Full().Pack());
 
-            int id = thefts.GiveBack(1, Full(), ref coins, loose).Single();
-            Assert.AreEqual(Scrap(3), loose[id]);
+            int id = (givesUpFarAway ? thefts.GiveUp(1, false, loose, AtThief, AtOwner) : thefts.GiveBack(1, loose, AtOwner)).Single();
+            Assert.AreEqual((Scrap(3), AtOwner), (loose[id], loose.At(id)));
             Assert.IsFalse(thefts.Holds(1));
+            Assert.IsTrue(ann.Owed.IsNothing, "It is there only once.");
         }
 
         [Test]
@@ -164,87 +170,123 @@ namespace Lantern.Tests.Rules
         {
             var thefts = new Thefts();
             var loose = new LooseItems();
-            Bag bag = With(Scrap(10));
-            int coins = 0;
-            thefts.Grab(1, Ann, bag, ref coins, First);
+            SavedCharacter ann = Player(With(Scrap(10)));
+            thefts.Grab(1, ann, First);
 
-            int id = thefts.GiveUp(1, bag, ref coins, ownerIsNear: true, loose).Single();
-            Assert.AreEqual(Scrap(3), loose[id]);
-            Assert.AreEqual(7, bag.CountOf(ItemKind.Scrap));
+            int id = thefts.GiveUp(1, ownerIsNear: true, loose, AtThief, AtOwner).Single();
+            Assert.AreEqual((Scrap(3), AtThief), (loose[id], loose.At(id)));
+            Assert.AreEqual((7, true), (ann.Bag.CountOf(ItemKind.Scrap), ann.Owed.IsNothing));
             Assert.IsTrue(loose.MayPickUp(id, player: 2, now: 0), "Anybody may pick it up.");
 
-            thefts.Grab(1, Ann, bag, ref coins, First);
-            Assert.IsEmpty(thefts.GiveUp(1, bag, ref coins, ownerIsNear: false, loose));
-            Assert.AreEqual(7, bag.CountOf(ItemKind.Scrap), "Too far to search: straight back.");
+            thefts.Grab(1, ann, First);
+            Assert.IsEmpty(thefts.GiveUp(1, ownerIsNear: false, loose, AtThief, AtOwner));
+            Assert.AreEqual(7, ann.Bag.CountOf(ItemKind.Scrap), "Too far to search: straight back.");
 
-            coins = 50;
-            thefts.Grab(1, Ann, new Bag(), ref coins, First);
-            Assert.IsEmpty(thefts.GiveUp(1, bag, ref coins, true, loose));
-            Assert.AreEqual(50, coins);
+            SavedCharacter ben = Player(new Bag(), 50);
+            thefts.Grab(1, ben, First);
+            Assert.IsEmpty(thefts.GiveUp(1, true, loose, AtThief, AtOwner));
+            Assert.AreEqual((50, 0), (ben.Coins, ben.Owed.Coins));
         }
 
-        private sealed class Player
-        {
-            public readonly Guid Id = Guid.NewGuid();
-            public Bag Bag = new Bag();
-            public int Coins;
-            /// <summary>Their bag while they are gone.</summary>
-            public byte[] Away;
+        // What it holds is owed
 
-            public Bag Held
-            {
-                get
-                {
-                    if (Away == null)
-                        return Bag;
-                    var bag = new Bag();
-                    bag.Unpack(Away);
-                    return bag;
-                }
-            }
+        [Test]
+        public void WhatWasOwedBeforeStaysOwedWhenTheThiefGivesBack()
+        {
+            var thefts = new Thefts();
+            SavedCharacter ann = Player(With(Scrap(10)));
+            ann.Owed.Add(Scrap(5));
+            ann.Owed.Add(new Stack(ItemKind.Felt, 2));
+            ann.Owed.AddCoins(7);
+            thefts.Grab(1, ann, First);
+            Assert.AreEqual(new[] { Scrap(8), new Stack(ItemKind.Felt, 2) }, ann.Owed.Things);
+
+            thefts.GiveBack(1, new LooseItems(), AtOwner);
+
+            Assert.AreEqual(new[] { Scrap(5), new Stack(ItemKind.Felt, 2) }, ann.Owed.Things);
+            Assert.AreEqual((10, 7), (ann.Bag.CountOf(ItemKind.Scrap), ann.Owed.Coins));
+        }
+
+        [Test]
+        public void NobodyTakesWhatAThiefHolds()
+        {
+            var thefts = new Thefts();
+            SavedCharacter ann = Player(With(Scrap(10)));
+            thefts.Grab(1, ann, First);
+
+            Assert.IsFalse(ann.TakeOwed());
+
+            Assert.AreEqual((7, 3), (ann.Bag.CountOf(ItemKind.Scrap), thefts.ThingsOf(1).Single().Count));
+        }
+
+        [Test]
+        public void WhoLeavesHasItBackAndTheThiefHasEmptyHands()
+        {
+            var thefts = new Thefts();
+            var loose = new LooseItems();
+            var visits = new SavedWorld(Guid.NewGuid(), "Old Harbour", new World(40, 35)).Visits;
+            SavedCharacter ann = Player(With(Scrap(10))), ben = Player(new Bag(), 100);
+            visits.Enter(ann, Guid.NewGuid());
+            thefts.Grab(1, ann, First);
+
+            visits.Leave(ann.Id);
+
+            Assert.AreEqual((10, true), (ann.Bag.CountOf(ItemKind.Scrap), ann.Owed.IsNothing));
+            Assert.IsFalse(thefts.Holds(1));
+            Assert.IsEmpty(thefts.Thieves);
+            Assert.IsNull(thefts.ThiefOf(ann.Id));
+            Assert.AreEqual((0, 0), (thefts.ThingsOf(1).Count, thefts.CoinsOf(1)));
+            Assert.IsEmpty(thefts.GiveUp(1, true, loose, AtThief, AtOwner));
+            Assert.IsEmpty(loose.Ids);
+            Assert.AreEqual(10, ann.Bag.CountOf(ItemKind.Scrap));
+            Assert.IsTrue(thefts.Grab(1, ben, First), "Its hands are free.");
         }
 
         private static readonly ItemKind[] Kinds =
             { ItemKind.Scrap, ItemKind.Felt, ItemKind.Button, ItemKind.LeadPipe, ItemKind.Stone };
 
-        private static long[] Count(IEnumerable<Player> players, Thefts thefts, LooseItems loose) => Kinds.Select(kind =>
-            players.Sum(player => (long)player.Held.CountOf(kind))
-            + thefts.Thieves.SelectMany(thefts.ThingsOf).Where(stack => stack.Kind == kind).Sum(stack => (long)stack.Count)
+        // What a thief holds is in what is owed, so it is not counted again.
+        private static long[] Count(IEnumerable<SavedCharacter> players, LooseItems loose) => Kinds.Select(kind =>
+            players.Sum(player => (long)player.Bag.CountOf(kind) + player.Owed.Things.Where(stack => stack.Kind == kind).Sum(stack => (long)stack.Count))
             + loose.Ids.Select(id => loose[id]).Where(stack => stack.Kind == kind).Sum(stack => (long)stack.Count)).ToArray();
 
-        // Thieves grab, are beaten, give up, are taken away; players play on, leave and come back; the World is saved.
-        // Every Item and every coin is counted after each step.
+        // Thieves grab, are beaten, give up, are taken away; players play on, leave and come back; the World is saved, and
+        // the PC crashes right after. Every Item and every coin is counted after each step.
         [Test]
         public void WhateverHappensNothingStolenIsEverLostOrDoubled([Range(1, 40)] int seed)
         {
             var random = new Random(seed);
             var rolls = new Rolls(random.Next);
             var thefts = new Thefts();
-            var loose = new LooseItems();
-            Player[] players = Enumerable.Range(0, 3).Select(_ => new Player { Coins = random.Next(120) }).ToArray();
-            foreach (Player player in players)
+            var harbour = new SavedWorld(Guid.NewGuid(), "Old Harbour", new World(40, 35));
+            SavedCharacter[] players = Enumerable.Range(0, 3).Select(_ => Player(new Bag(), random.Next(120))).ToArray();
+            foreach (SavedCharacter player in players)
+            {
                 for (int i = random.Next(2, 12); i > 0; i--)
                 {
                     int place = random.Next(1, Bag.Places);
                     player.Bag.Put(place, new Stack(Kinds[random.Next(Kinds.Length)], random.Next(1, 9)), random.Next(4) == 0);
                 }
-            long[] things = Count(players, thefts, loose);
-            long coins = players.Sum(player => player.Coins);
-            int grabs = 0;
+                harbour.Visits.Enter(player, Guid.NewGuid());
+            }
+            long[] things = Count(players, harbour.Loose);
+            long coins = players.Sum(player => (long)player.Coins);
+            int grabs = 0, crashesWithAThief = 0;
 
-            void Back(int thief)
+            // As from a file that knows of no visit yet: the World's copy counts.
+            void ComesBack(int i)
             {
-                Player owner = players.Single(player => player.Id == thefts.OwnerOf(thief));
-                Assert.IsNull(owner.Away, "Nothing is held of somebody who is gone.");
-                thefts.GiveBack(thief, owner.Bag, ref owner.Coins, loose);
+                SavedCharacter back = Player(new Bag(), 0, players[i].Id);
+                Assert.AreEqual(Entered.AsKept, harbour.Visits.Enter(back, Guid.NewGuid()));
+                players[i] = back;
             }
 
             for (int step = 0; step < 1500; step++)
             {
-                int thief = random.Next(1, 5);
-                Player player = players[random.Next(players.Length)];
-                bool present = player.Away == null;
-                switch (random.Next(8))
+                int thief = random.Next(1, 5), who = random.Next(players.Length);
+                SavedCharacter player = players[who];
+                bool present = harbour.Visits.IsHere(player.Id);
+                switch (random.Next(9))
                 {
                     case 0:
                     case 1:
@@ -253,7 +295,7 @@ namespace Lantern.Tests.Rules
                         var favourites = Enumerable.Range(1, Bag.Places - 1).Where(player.Bag.IsFavourite)
                             .Select(place => (place, player.Bag[place])).ToList();
                         long had = player.Coins;
-                        if (!thefts.Grab(thief, player.Id, player.Bag, ref player.Coins, rolls))
+                        if (!thefts.Grab(thief, player, rolls))
                             break;
                         grabs++;
                         foreach ((int place, Stack stack) in favourites)
@@ -263,42 +305,28 @@ namespace Lantern.Tests.Rules
                             Assert.GreaterOrEqual(player.Bag.CountOf(stolen.Kind), 1, "Never the last of anything.");
                         break;
                     case 2:
-                        if (thefts.Holds(thief))
-                            Back(thief);
+                        thefts.GiveBack(thief, harbour.Loose, AtOwner);
                         break;
                     case 3:
-                        if (!thefts.Holds(thief))
-                            break;
-                        Player robbed = players.Single(one => one.Id == thefts.OwnerOf(thief));
-                        thefts.GiveUp(thief, robbed.Bag, ref robbed.Coins, random.Next(2) == 0, loose);
+                        thefts.GiveUp(thief, random.Next(2) == 0, harbour.Loose, AtThief, AtOwner);
                         break;
                     case 4:
                         if (present)
-                        {
-                            if (thefts.ThiefOf(player.Id) is int theirs)
-                                Back(theirs);
-                            player.Away = player.Bag.Pack();
-                            player.Bag = null;
-                        }
+                            harbour.Visits.Leave(player.Id);
                         else
-                        {
-                            player.Bag = player.Held;
-                            player.Away = null;
-                        }
+                            ComesBack(who);
                         break;
                     case 5:
-                        // The World is closed with a save.
-                        if (random.Next(10) != 0)
+                        // A save, and then the Host's PC crashes, whatever the thieves hold.
+                        if (random.Next(5) != 0)
                             break;
-                        foreach (int one in thefts.Thieves.ToList())
-                            Back(one);
-                        foreach (Player one in players.Where(one => one.Away == null))
-                        {
-                            byte[] packed = one.Bag.Pack();
-                            one.Bag = new Bag();
-                            one.Bag.Unpack(packed);
-                        }
-                        Assert.IsEmpty(thefts.Thieves);
+                        crashesWithAThief += thefts.Thieves.Any() ? 1 : 0;
+                        var disk = new PretendDisk();
+                        new Saves(disk).Save(harbour, Evening);
+                        harbour = new Saves(new PretendDisk(disk.Files)).OpenWorld(harbour.Id).It;
+                        thefts = new Thefts();
+                        for (int i = 0; i < players.Length; i++)
+                            ComesBack(i);
                         break;
                     case 6:
                         if (!present)
@@ -316,15 +344,27 @@ namespace Lantern.Tests.Rules
                         }
                         break;
                     case 7:
-                        if (present && loose.Ids.Any())
-                            loose.PickUp(loose.Ids.First(), player.Bag, player: 1, now: step);
+                        if (present && harbour.Loose.Ids.Any())
+                            harbour.Loose.PickUp(harbour.Loose.Ids.First(), player.Bag, player: 1, now: step);
+                        break;
+                    case 8:
+                        if (present)
+                            player.TakeOwed();
                         break;
                 }
-                CollectionAssert.AreEqual(things, Count(players, thefts, loose), $"Step {step}.");
-                Assert.AreEqual(coins,
-                    players.Sum(one => (long)one.Coins) + thefts.Thieves.Sum(one => (long)thefts.CoinsOf(one)), $"Step {step}.");
+                CollectionAssert.AreEqual(things, Count(players, harbour.Loose), $"Step {step}.");
+                Assert.AreEqual(coins, players.Sum(one => (long)one.Coins + one.Owed.Coins), $"Step {step}.");
+                foreach (int one in thefts.Thieves)
+                {
+                    SavedCharacter owner = players.Single(each => each.Id == thefts.OwnerOf(one));
+                    Assert.IsTrue(harbour.Visits.IsHere(owner.Id), "Nothing is held of somebody who is gone.");
+                    Assert.GreaterOrEqual(owner.Owed.Coins, thefts.CoinsOf(one));
+                    foreach (Stack stolen in thefts.ThingsOf(one))
+                        Assert.IsTrue(owner.Owed.Things.Any(stack => stack.Thing == stolen.Thing), "It is owed all the while.");
+                }
             }
             Assert.Greater(grabs, 20, "The run stole too little to prove anything.");
+            Assert.Greater(crashesWithAThief, 0, "No crash while a thief held something.");
         }
     }
 }
