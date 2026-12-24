@@ -149,7 +149,11 @@ namespace Lantern.Rules
         public readonly int Stage;
 
         /// <summary>Quiet, unless a sheet gives it another.</summary>
-        public Rarity Rarity => Kind == ItemKind.NineSkips ? Rarity.Ticking : Rarity.Quiet;
+        public Rarity Rarity => Kind switch
+        {
+            ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox => Rarity.Ticking,
+            _ => Rarity.Quiet
+        };
 
         /// <summary>How many fit in one place.</summary>
         public readonly int Largest;

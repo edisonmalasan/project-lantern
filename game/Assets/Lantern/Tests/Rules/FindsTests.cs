@@ -321,7 +321,7 @@ namespace Lantern.Tests.Rules
                 var picked = new Dictionary<string, int>();
                 for (int i = 0; i < Rounds; i++)
                 {
-                    Assert.IsTrue(Finds.TryPickSpecial(list, Of, owned.Contains, rolls, out string one));
+                    Assert.IsTrue(Finds.TryPickSpecial(list, Of, name => owned.Contains(name), rolls, out string one));
                     picked[one] = picked.TryGetValue(one, out int often) ? often + 1 : 1;
                 }
                 return picked;

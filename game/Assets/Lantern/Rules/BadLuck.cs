@@ -11,8 +11,7 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class BadLuck
     {
-        private const byte Mark = (byte)'M', Version = 1;
-        private const int CheckBytes = 4;
+        private const char Mark = 'M';
 
         private Dictionary<Counter, int> misses = new Dictionary<Counter, int>();
 
@@ -41,13 +40,9 @@ namespace Lantern.Rules
         /// <summary>The thing came from somewhere else: its count ends.</summary>
         public void Forget(Counter counter) => misses.Remove(counter);
 
-        /// <summary>The letter M, version 1, how many counts, those counts, and a check number.</summary>
-        public byte[] Pack()
+        /// <summary>A PackedRecord with the letter M: how many counts, and those counts.</summary>
+        public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {
-            using var packed = new MemoryStream();
-            using var writer = new BinaryWriter(packed);
-            writer.Write(Mark);
-            writer.Write(Version);
             writer.Write((ushort)misses.Count);
             foreach (KeyValuePair<Counter, int> one in misses.OrderBy(one => Order(one.Key)))
             {
@@ -55,45 +50,25 @@ namespace Lantern.Rules
                 writer.Write(one.Key.Which);
                 writer.Write((ushort)one.Value);
             }
-            writer.Write(PackedBag.CheckNumber(packed.ToArray(), (int)packed.Length));
-            return packed.ToArray();
-        }
+        });
 
         /// <summary>Throws InvalidDataException, and changes nothing, if the bytes are not what Pack writes.</summary>
-        public void Unpack(byte[] packed)
+        public void Unpack(byte[] packed) => misses = PackedRecord.Read(packed, Mark, reader =>
         {
-            if (packed == null)
-                throw new ArgumentNullException(nameof(packed));
-            int length = packed.Length - CheckBytes;
-            if (length < 0 || BitConverter.ToUInt32(packed, length) != PackedBag.CheckNumber(packed, length))
-                throw new InvalidDataException("These counts are damaged.");
-
-            using var reader = new BinaryReader(new MemoryStream(packed, 0, length));
             var read = new Dictionary<Counter, int>();
-            try
+            int last = -1;
+            for (int left = reader.ReadUInt16(); left > 0; left--)
             {
-                if (reader.ReadByte() != Mark || reader.ReadByte() != Version)
-                    throw new InvalidDataException("These are no counts of bad luck that this game reads.");
-                int last = -1;
-                for (int left = reader.ReadUInt16(); left > 0; left--)
-                {
-                    var counter = new Counter(reader.ReadByte(), reader.ReadUInt16());
-                    int missed = reader.ReadUInt16();
-                    // Each once, in order.
-                    if (counter.What < 1 || counter.What > Counter.Kinds || Order(counter) <= last || missed == 0)
-                        throw new InvalidDataException($"There is no such count: {counter}, {missed} misses.");
-                    last = Order(counter);
-                    read.Add(counter, missed);
-                }
+                var counter = new Counter(reader.ReadByte(), reader.ReadUInt16());
+                int missed = reader.ReadUInt16();
+                // Each once, in order.
+                if (counter.What < 1 || counter.What > Counter.Kinds || Order(counter) <= last || missed == 0)
+                    throw new InvalidDataException($"There is no such count: {counter}, {missed} misses.");
+                last = Order(counter);
+                read.Add(counter, missed);
             }
-            catch (EndOfStreamException wrong)
-            {
-                throw new InvalidDataException("These counts end too soon.", wrong);
-            }
-            if (reader.BaseStream.Position != length)
-                throw new InvalidDataException("There is more in these counts than they say.");
-            misses = read;
-        }
+            return read;
+        });
 
         private static int Order(Counter counter) => counter.What << 16 | counter.Which;
     }
