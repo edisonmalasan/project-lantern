@@ -80,7 +80,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(worked.Corner.Y + worked.Height > 30 && worked.Corner.Y + worked.Height <= 60, worked.ToString());
         }
 
-        // 4800 Spots with three numbers each are under 60,000 bytes.
+        // 4800 Spots with five numbers each are under 100,000 bytes.
         [Test]
         public void AHugeRectangleTakesNoMoreMemoryThanTheWorldNeeds()
         {
@@ -89,7 +89,7 @@ namespace Lantern.Tests.Rules
             long before = GC.GetAllocatedBytesForCurrentThread();
             light.Update(new Spot(-100, -100), int.MaxValue, int.MaxValue, Nothing, Light.DaylightInTheBright);
 
-            Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 150_000);
+            Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 190_000);
         }
 
         // At the edge less is worked on, and it differs from step to step. No step may throw the grid away for that.
