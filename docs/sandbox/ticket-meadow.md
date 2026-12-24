@@ -67,6 +67,62 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 - Soil for 8 rows (183 to 190) **without one stone,** then rock.
 - **No burrow, way or shaft in these 60 columns above row 177.**
 
+### The mill, the dead tree and the small things
+
+Drawings, bottom row last. `w` house timber, `-` a Platform of house timber, `o` a hook, `p` a pot (one of the World's pots), `.` air, `!` picture only, nothing there to the rules.
+
+**Mill hill,** 30 columns: the surface, counted above row 190, is 0 0, then 1 2 3 4 5 6 (columns 2 to 7), 6 up to column 21, 5 4 3 2 1 0 (columns 22 to 27), 0 0. Meadow soil. The mill stands on the top, columns 8 to 21, with the stone back wall of a house inside. Its sails are picture only; moving hooks come later.
+
+```text
+....wwwwww....
+...wwwwwwww...
+..w........w..
+..w........w..
+..w.p......w..
+..w------..w..
+..w........w..
+o.w........w.o
+..w..------w..
+..w........w..
+..w........w..
+..w------..w..
+..............
+........p.....
+```
+
+**Dead tree,** columns 10 to 19 of the dark wood, on the flat. Nothing in it is solid; the trunk and boughs are picture, the three branches Platforms. No other trunk in columns 8 to 21; six or more ordinary trees, 6 to 8 high, in the rest of the piece. When it wakes (step 3) the picture, branches and hooks go.
+
+```text
+!........!
+.!......!.
+o.!....!.o
+...!..!...
+....!!....
+----!!....
+....!!....
+....!!....
+....!!----
+....!!....
+....!!....
+----!!....
+....!!....
+....!!..p.
+```
+
+**The cottage** is the first World's house: 8 wide, 6 high with the floor row, house timber, a doorway 2 high in each side, 2 beds, the stone back wall.
+
+**Small things,** each a new object, 1 wide, **nothing solid,** never taken or used up:
+
+| Thing | High | Where |
+|---|---|---|
+| Doorstep | 1 | column 1 of the plot |
+| Note | 1 | column 2 |
+| Chimney | 2 | column 6 |
+| Unlit lamp | 1 | the free column between plot and garden wall; shines nothing until touched |
+| Signpost | 2 | by each border, as the checks of slice 3 say |
+
+The plot's columns are 0 to 7, counted from the outer end of the pond piece. These objects protect only their own cells and floor: **the whole plot and its floor row are refused to digging and building** until the cottage stands, so the maker notes that rectangle in the Plan.
+
 ## The slices
 
 Build them in this order. Each takes a recipe, so a test can make the Meadow without the City, which is much faster.
