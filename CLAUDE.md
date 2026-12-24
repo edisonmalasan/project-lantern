@@ -177,6 +177,13 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - Where Mobs may appear goes by the distance to lit lamps, not by brightness.
 - How to time it: the top of `LightSpeedTests`.
 
+### The Bright and the Dim
+
+A World's hour is a `WorldClock` (`Lantern/Rules`). The game does not use it yet, and it is not saved or sent yet.
+
+- The Host's clock counts: `Passes` in every picture, with the seconds times `WorldClock.Speed` (faster while all lie in beds). A Guest's PC makes its own from the Host's `Time` and lets it pass. `Time` is all there is to save or send.
+- `Daylight` goes to `Light.Update`, `Dimness` to the picture's colour of day (`docs/sandbox/look.md`), `SurfacePlace` to `PlayerThere` for whoever stands on the surface, and to `Mob.MayComeIn`. Who is underground or deep is still the caller's to say.
+
 ### Mobs in the rules
 
 The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`.
