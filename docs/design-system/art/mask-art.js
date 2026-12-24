@@ -30,11 +30,11 @@
       { spine: [FRONT, [20.5, -39], [15, -54], [25, -69]], w: 13, l: 0.9, r: 1.05 },
       { spine: [BACK, [-25, -15], [-36, -11], [-52, -20]], w: 11.5, l: 0.8, r: 1.1 }
     ],
-    // One tall spire and a smaller one. Two short ones are blown back; nothing hangs.
+    // One tall spire and a smaller one behind it. The one in front hugs the spire: two points left and right of it would be horns. Nothing hangs.
     reed: [
       { spine: [BROW, [9, -60], [1, -84], [8, -110], [-2, -139]], w: 15, l: 1.05, r: 0.95, fork: [[0.44, 1, 34, 24, 11]], sparks: [[-6, -150, 4.2, -10], [3, -158, 2.6, 8]] },
       { spine: [BACK, [-19, -49], [-14, -70], [-27, -95]], w: 14, l: 1.05, r: 0.85, sparks: [[-33, -105, 3.2, -24]] },
-      { spine: [FRONT, [25, -33], [23, -47], [33, -62]], w: 12, l: 0.9, r: 1.05 },
+      { spine: [FRONT, [17, -31], [18, -43], [12.5, -58]], w: 10.5, l: 0.9, r: 0.95 },
       { spine: [BACK, [-23, -24], [-29, -34], [-44, -39]], w: 11, l: 0.85, r: 1.1 }
     ],
     // A mane: longest above and behind, short in front, never the same length twice.
@@ -48,7 +48,7 @@
     glim: [
       { spine: [BROW, [-15, -53], [-41, -56], [-63, -73], [-84, -69], [-102, -77]], w: 17, l: 0.95, r: 1, fork: [[0.14, 1, 30, 34, 12], [0.36, 1, 27, 30, 10.5], [0.54, -1, 25, 26, 9.5]], sparks: [[-112, -81, 4.2, -70], [-107, -69, 2.8, -100], [-121, -77, 2.4, -80]] },
       { spine: [BACK, [-30, -31], [-43, -30], [-62, -41]], w: 13, l: 0.9, r: 1.05 },
-      { spine: [BACK, [-27, -12], [-36, -8], [-50, -13]], w: 9.5, l: 0.85, r: 1.1 }
+      { spine: [BACK, [-24, -9], [-35, -7], [-50, -14]], w: 12.5, l: 0.9, r: 1.1 }
     ]
   };
   /** A smooth line through points, at 0 to 1. Gives the place and the way it runs. */
@@ -97,8 +97,8 @@
     // Long and narrow, a point above and below.
     reed: { d: 'M-12.6 -27C-12 -38 -4 -46 2.9 -59C9.4 -46 16.8 -38 17.2 -27C17.6 -14 10 1 2.9 14C-4 1 -13 -14 -12.6 -27Z', marks: c => line('M2.9 -47V-33', c, 2.4) + line('M2.9 -1.5V5', c, 2.2) },
     tallow: { d: cog, marks: c => line('M-8.5 -31C-3 -33 8 -33 13.5 -31', c, 2.2) },
-    // Half a mask: it covers brow and eyes and sweeps back past the temple, down and not up. Below it the face is dark.
-    glim: { d: 'M-12 -4.6C-24 -4 -37 -9 -49 -21C-37 -20.4 -27.6 -23.6 -20 -30.4C-13 -37 -5 -40.4 4 -40.2C14 -39.6 21.6 -33 21.4 -22C21.2 -12.6 18.4 -5 12.4 -3.6C8 -2.8 5 -4.6 3 -8.6C0.4 -4.4 -5 -3.6 -12 -4.6Z', marks: c => line('M-31 -15.6C-23 -15.6 -16 -21.4 -10.6 -28', c, 2.2) }
+    // Half a mask: it covers brow and eyes and runs out in a short tip, straight back. Under the tip the fire shows, or it would be a hood. Below it the face is dark.
+    glim: { d: 'M-11 -5.4C-15.4 -6.6 -17.6 -11.4 -21 -13.6C-24 -15.4 -27.4 -16.4 -31 -17C-25.4 -19.4 -21.4 -23 -18 -28.4C-13 -36.4 -5 -40.4 4 -40.2C14 -39.6 21.6 -33 21.4 -22C21.2 -12.6 18.4 -5 12.4 -3.6C8 -2.8 5 -4.6 3 -8.6C0.4 -4.4 -5 -3.6 -11 -5.4Z', marks: c => line('M-6.4 -33.6L-4.4 -29.4', c, 2.4) + line('M4 -35.8V-31', c, 2.4) }
   };
   const EYE = 'M-3 0.6C-3 -3 -1.2 -5.6 1.4 -8.4C2.8 -5 3.5 -2.4 3.3 0.8C3.1 4 1.8 5.6 0 5.6C-1.9 5.6 -3 3.8 -3 0.6Z', EYES = { y: -14.6, x: [-3.9, 9.7] };
   const face = 'M-10.5 -17C-9 -4 -2 3.4 3.4 5C9.4 3.4 14 -4 15.6 -17Z';
