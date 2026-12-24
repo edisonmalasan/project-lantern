@@ -238,7 +238,7 @@ The maker sets **44 in a Small World**, in its **step 27** (after the small Biom
 - A statue can be picked up and carried home. So what is found is all there is in that World.
 - **Check C54:** 12, 16, 8 and 8, each reached with a round trip.
 
-**For the Game Designer:** a World made before step 7a has none, because a World is never made again. It needs a second road, for example Click sells Heart and Light statues and Nibble sells nests.
+**In a World made before step 7a** there are none, because a World is never made again. There Click sells Heart and Light statues and Nibble sells nests ([decision 50](../decisions.md)); the prices are the Game Designer's.
 
 ## What the maker cannot do yet
 
@@ -267,7 +267,6 @@ Read in `feat/world-maker` at `b3704c2`. It makes the first World; all of this i
 
 ## For others
 
-- **Game Designer:** a second road to statues in old Worlds; whether Wax Works' weaker, sticky traps and Iron Hour's × 1.25 pass his balance.
-- **UI/UX Designer:** Far Homes now clashes with One Roof, Upside Clock and Midnight Sharp; its two "does not fit" sentences.
+- **Game Designer:** prices for the statues that Click and Nibble sell in old Worlds; whether Wax Works' weaker, sticky traps and Iron Hour's × 1.25 pass his balance.
 - **Gameplay Programmer:** the table above.
 - **Writer:** the names Party Street, Start Cellar, Long Stair; the sentences in quotes.
