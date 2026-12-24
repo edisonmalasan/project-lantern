@@ -208,9 +208,11 @@ namespace Lantern.Tests.Rules
             saves.Save(harbour, Evening);
             string name = Id.ToString("N") + ".world";
             byte[] main = disk.Files[name];
-            foreach ((ushort width, ushort height) in new (ushort, ushort)[] { (0, 0), (0, 35), (40, 0), (65535, 65535), (65535, 610), (400, 350) })
+            // Long enough for all the Chunks of 8000 x 6000, which is still more than a World can have.
+            byte[] large = main.Concat(new byte[1_000_000]).ToArray();
+            foreach ((ushort width, ushort height) in new (ushort, ushort)[] { (0, 0), (0, 35), (40, 0), (65535, 65535), (65535, 610), (400, 350), (8000, 6000) })
             {
-                disk.Files[name] = AsNumber(main, 9, bytes =>
+                disk.Files[name] = AsNumber(width == 8000 ? large : main, 9, bytes =>
                 {
                     int at = NameAt + 1 + "Old Harbour".Length + 8;
                     BitConverter.GetBytes(width).CopyTo(bytes, at);
@@ -853,6 +855,10 @@ namespace Lantern.Tests.Rules
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenCharacter(Other), "another character's file");
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id), "a character is not a World");
             Assert.AreEqual(SaveRefusal.Damaged, new Saves(disk).ListWorlds().Single().Refusal, "nor is it listed as one");
+            var worlds = new PretendDisk();
+            new Saves(worlds).Save(SmallWorld(), Evening);
+            worlds.Files[Main] = worlds.Files[Id.ToString("N") + ".world"];
+            Assert.AreEqual(SaveRefusal.Damaged, new Saves(worlds).ListCharacters().Single().Refusal, "a World is not a character");
 
             // Nor does it hide a copy of the right one, though it was saved more often.
             PretendDisk often = SavedOften(5);
