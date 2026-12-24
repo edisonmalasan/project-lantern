@@ -98,21 +98,7 @@ It is one ending, and it works alone: the Residents take hold of the thread with
 6. **When you light a lamp, the street finishes one small thing:** a door closes, a kettle whistles, someone's shutter goes up. Then the street's name shows for two seconds.
 7. **A late friend needs one sentence:** "The clock is stopped. We are starting it."
 
-**On screen after a boss**, one line, then gone:
-
-| Boss | Line |
-|---|---|
-| Nobody Home | *Somebody lives here now.* |
-| Old Hush | *One o'clock, says the bell. It is wrong, but it is trying.* |
-| Lost Property | *All items returned. Thank you for waiting.* |
-| Neverback | *Something under the street starts to turn.* |
-| The Little Minute | *Every clock ticks. None of them moves on.* |
-| Overdue | *The library is open.* |
-| Long Patience | *The water is going down.* |
-| Brass Contrary | *The wind is back.* |
-| Tall Goodnight | *These lamps may stay up late.* |
-| The Two Who Went Up | *Two more lights in the window.* |
-| The Keeper | *One minute past midnight.* |
+**On screen after a boss**, one line, then gone: [all of them](people-and-firsts.md#7-one-line-after-each-boss).
 
 **Things you find, and their one line**
 

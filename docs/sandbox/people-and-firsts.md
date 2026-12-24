@@ -426,26 +426,40 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 
 **Gone with their bosses, since 2026-12-25:** the rumours of Hold Still, Going Down, Special Delivery, Once Around and Overdue.
 
-## 7. One line after each new boss
+## 7. One line after each boss
 
-As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, then gone.
+On the screen, then gone. At most 12 words. **All of them stand here,** also those of the first eleven.
 
 | Boss | Line |
 |---|---|
-| Great-Uncle Gulp | *It was very sorry about the carpet.* |
-| Hold Still | *Got it. That one goes on the wall.* |
-| Going Down | *Ground floor. Mind the ground.* |
-| Special Delivery | *Signed for. The socks are for you.* |
-| Once Around | *You may get off now. Everybody may.* |
-| Follow the Pattern | *The flower is finished. It is a very long flower.* |
+| **Step 2, and Old Hush** | |
+| The Hedgehog | *The gate is open. Please do not slam it.* |
+| Nobody Home | *Somebody lives here now.* |
+| Great-Uncle Gulp | *The cow has gone home. She would rather not talk about it.* |
+| Old Hush | *One o'clock, says the bell. It is wrong, but it is trying.* |
+| The Ringing Wood | *Good night. It still rings a little when the wind blows.* |
+| Old Sandglass | *Down is down again. Something small is eating sand.* |
+| The Mother Lode | *It has stopped running. Bring a pick, and say thank you.* |
+| **The way to the ending, after Old Hush** | |
 | Stop Press | *LANTERN WINS. See page two for the hole.* |
 | Wrong Number | *Thank you for calling. Please never call again.* |
+| Follow the Pattern | *The flower is finished. It is a very long flower.* |
 | Late Bloomer | *It flowered. That was all it wanted.* |
-| All About Me | *It still thinks you came for the autograph.* |
-| The One That Got Away | *Nobody will believe you.* |
-| Shall We? | *She has not danced so well in an hour.* |
+| Long Patience | *It may sit down now. There is room on its knee.* |
 | House Rules | *He holds the door. After you.* |
+| The Keeper | *One minute past midnight.* |
+| **Beside the way, later** | |
+| Tall Goodnight | *These lamps may stay up late.* |
+| Neverback | *The road lies still now. It goes all the way across.* |
+| Lost Property | *All items returned. Thank you for waiting.* |
+| Slow Winter | *He has put winter down. The socks are for you.* |
+| The One That Got Away | *Nobody will believe you.* |
+| The Other Two | *Two more lights in the window.* |
+| All About Me | *It still thinks you came for the autograph.* |
+| Shall We? | *She has not danced so well in an hour.* |
 | All Hands | *It was one clock. It always was.* |
+
+**No line yet,** because the fight is not written: The Last Bite, The Raw Nerve, Put Together Wrong, The Long Herd, The Carried Queen, Sixty of Us, Gone Already, Crosswind, and the six bosses of our own lands. **Look again** at those of the three machines when they have their new bodies.
 
 ## 8. Firsts
 
