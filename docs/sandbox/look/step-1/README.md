@@ -252,7 +252,7 @@ Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity 
 
 ## (d) The six Mobs of step 1
 
-Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheets, [mobs-group.png](mobs-group.png) for the first three (PASS) and [mobs-52.png](mobs-52.png) for the second three (11 of 16 parts PASS; the teeth of the Diver, the coat of the Moth Lamp and the body, eyes and legs of the Thief are drawn anew and with the Art Director, [again.png](again.png)), show all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
+Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheets, [mobs-group.png](mobs-group.png) for the first three (PASS) and [mobs-52.png](mobs-52.png) for the second three (PASS; after it the Moth Lamp was made a tenth smaller, so that it fits through a tunnel 2 high). `node check-mobs.mjs` tests that no Mob is drawn more than 0.2 beyond its body in [mob-numbers.md](../../mob-numbers.md), show all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
 
 <!-- mobs -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -276,7 +276,7 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | `diver-eye` | Its front window with the eye: usual, narrow, half shut | 0.5 x 0.5 | 80 x 80 | middle | 3 | own light | #52 |  |
 | `diver-bubble` | Bubbles that break through the silt | 0.6 x 0.4 | 96 x 64 | foot | 3 | lit | #52 |  |
 | `diver-danger` | The spot where it bursts up: red, five teeth out of the ground, as wide as it hurts | 2.2 x 1.1 | 352 x 176 | foot | 1 | own light | #52 | In the attack it rises with the Diver, round its collar |
-| `moth-body` | Moth Lamp: its long coat | 0.7 x 1.7 | 112 x 272 | foot | 1 | lit | #52 | It floats 0.2 over the ground, its shoes hang |
+| `moth-body` | Moth Lamp: its long coat | 0.7 x 1.7 | 112 x 272 | foot | 1 | lit | #52 | It floats 0.1 over the ground, its shoes hang |
 | `moth-shade` | Its fringed lampshade | 1.2 x 0.8 | 192 x 128 | middle | 1 | lit | #52 |  |
 | `moth-shade-light` | The eye under its shade: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #52 |  |
 | `moth` | One paper moth, two beats of its wings | 0.4 x 0.4 | 64 x 64 | middle | 2 | lit | #52 |  |
@@ -416,6 +416,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. With them now: the five parts of #52 that came back, and group (f).
+**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. With them now: group (f), and the smaller Moth Lamp.
 
 **Next:** small signs, then natural timber.

@@ -8,7 +8,7 @@ import { C, PALE, UMBER, say, token } from '../cave.mjs';
 import { Canvas, sheet } from './canvas.mjs';
 import { BRASS, BRASS_DARK } from './ground.mjs';
 import { here, mobs } from './list.mjs';
-import { second } from './mobs-52.mjs';
+import { SMALL, second } from './mobs-52.mjs';
 import { DARK_WOOD, INK, IRON, LINEN, SLATE, TAU, WOOD, arc, bar, contour, grain, knob, oval, put, rough, seam, soft, stitches, times } from './things.mjs';
 
 const EYE = light('#ffcf5c'), DEEP = times(light('#8a6326'), 0.35), FELT = light('#6a5f57'), closed = l => [...l, l[0]];
@@ -127,7 +127,7 @@ export const POSED = {
 const TONE = 0.85, draw = { ...more.draw, 'trundler-body': cart, 'trundler-wheel': wheel, 'trundler-lamp': cartLamp, 'trundler-danger': cartDanger, 'snipper-blade': blade, 'snipper-rivet': rivet, 'snipper-grip': grip, 'snipper-danger': bladeDanger, 'downpipe-head': pipeHead, 'downpipe-eye': pipeEye, 'downpipe-neck': pipeNeck, 'downpipe-danger': pipeDanger, 'water-ball': ball, 'water-splash': splash };
 const ORIGIN = { foot: q => [q.w / 2, q.h], middle: q => [q.w / 2, q.h / 2], 'rivet hole': q => [q.w / 2, 0.4], 'round end': q => [q.w / 2, 0.12] };
 const all = mobs.flatMap((q, n) => Array.from({ length: q.frames }, (_, k) => {
-  const [x, y] = ORIGIN[q.at](q), canvas = new Canvas(Math.round(q.w * q.per), Math.round(q.h * q.per), q.per, { x, y }); draw[q.name](canvas, v => hash(n * 20 + k, v, 773), k); if (!q.own) { canvas.rgb.forEach((v, i, all) => { all[i] = v * TONE; }); contour(canvas); }
+  const [x, y] = ORIGIN[q.at](q), by = /^moth-(body|shade)/.test(q.name) ? SMALL : 1, canvas = new Canvas(Math.round(q.w * q.per), Math.round(q.h * q.per), q.per * by, { x: x / by, y: y / by }); draw[q.name](canvas, v => hash(n * 20 + k, v, 773), k); if (!q.own) { canvas.rgb.forEach((v, i, all) => { all[i] = v * TONE; }); contour(canvas); }
   return { name: q.frames > 1 ? `${q.name}-${k + 1}` : q.name, canvas, lift: q.own ? 1 : 2, hinge: [x * q.per, y * q.per] };
 }));
 writeFileSync(join(here, 'mobs.json'), JSON.stringify(sheet(join(here, 'mobs'), 'mobs', 160, all, { wide: 1024 })) + '\n'); writeFileSync(join(here, 'poses.json'), JSON.stringify(POSED, null, 1) + '\n'); say(`${all.length} pictures`);
