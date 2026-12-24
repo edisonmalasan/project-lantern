@@ -91,7 +91,7 @@ def change(sheet, old, new):
 
 SHEETS = [
     ("Neverback: a sheet says", change("bosses-and-their-weapons.md", "### Neverback · stage 3 · 2,100 health", "### Neverback · stage 3 · 2,000 health")),
-    ("minutes alone", change("weapons-and-rarity.md", "| 2,100 | 2.7 |", "| 2,100 | 2.8 |")),
+    ("minutes alone", change("weapons-and-rarity.md", "| 1,050 | 2.3 min |", "| 1,050 | 2.4 min |")),
     ("stage 3 has other numbers", change("weapons-and-rarity.md", "| 70 (4) |", "| 80 (4) |")),
     ("Shall We?: a sheet says", change("more-bosses-and-events.md", "15,000 health", "11,000 health")),
     ("Shall We?: no sheet", change("more-bosses-and-events.md", "15,000 health", "a lot")),

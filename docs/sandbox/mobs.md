@@ -254,12 +254,12 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 
 ### 19. Humming Top · stage 6 · 250 (5) · 82
 
-- **Look:** a tin spinning top with a frilled skirt, and a key in its back.
+- **Look:** the governor of a great clock that is gone: a steel spindle on one point, three arms with brass balls that rise as it turns, a key low on the spindle ([its body](creatures-other-lands.md#the-humming-top)).
 - **Moves and attacks:** bounces off walls, turning faster; a rising whirr (0.6 s) before each pounce.
 - **Answer:** dash under; wait for the spin to tire.
 - **Its own idea:** **hold its key with the thread** to slow it. Once it has run down, it is harmless and plays a tune that fills Light.
 - **With a friend:** one bounces it, one catches the key.
-- **Special:** Toymaker coat (its skirt, with the hole for the key).
+- **Special:** Toymaker coat (with the hole for the key).
 
 ### 20. Furnace Cook · stage 7 · 390 (5) · 100, heavy 200
 

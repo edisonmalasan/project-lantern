@@ -10,14 +10,14 @@ The rules for every Mob hold here too: [three signs before an attack, touching d
 
 All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
-| Mob | Shared body | When | Health (hits) | Hit | Wide × high | Speed | Warning, s | Rest, s | Sees you | Its attack |
+| Mob | Kind | When | Health (hits) | Hit | Wide × high | Speed | Warning, s | Rest, s | Sees you | Its attack |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Gulp** | Gulp | day and night | 30 (3) | 20 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
-| **Lucky Gulp** | Gulp | rare | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
-| **Hill Ram** | Four legs, heavy | day | 40 (4) | 20 | 2.4 × 2, its oak 1.5 more | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
-| **Crowcoat** | Walking undead | night | 30 (3) | 20 | 1 × 1.8 | 5, only unlit | 0.8 | 1.5 | 12 | Swings its pole 2 far |
-| **Dandelion Owlet** | Bird | night | 20 (2) | 20 | 1 × 0.9 | 6 | 0.7 | 1.5 | 14 | Swoops along a curve at 14 |
-| **Chimney Mole** | Digger | below | 30 (3) | 40, heavy | 1.2 × 1 | 4, in soil | 0.8 | 1.8 | 6, hears digging 15 | Bursts 3 up, 2 wide |
+| **Gulp** | slime | day and night | 30 (3) | 20 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
+| **Lucky Gulp** | slime | rare | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
+| **Hill Ram** | beast | day | 40 (4) | 20 | 2.4 × 2, its oak 1.5 more | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
+| **Crowcoat** | undead | night | 30 (3) | 20 | 1 × 1.8 | 5, only unlit | 0.8 | 1.5 | 12 | Swings its hayfork 2 far |
+| **Dandelion Owlet** | bird | night | 20 (2) | 20 | 1 × 0.9 | 6 | 0.7 | 1.5 | 14 | Swoops along a curve at 14 |
+| **Chimney Mole** | beast | below | 30 (3) | 40, heavy | 1.2 × 1 | 4, in soil | 0.8 | 1.8 | 6, hears digging 15 | Bursts 3 up, 2 wide |
 
 **Their numbers between PCs and in saves, which never change** (1 to 26 are [the first twenty-six](mobs.md)): Gulp 27, Lucky Gulp 28, Hill Ram 29, Crowcoat 30, Chimney Mole 31, Dandelion Owlet 32.
 

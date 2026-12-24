@@ -87,7 +87,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **2g** | Six of the Whitewood | Put a lamp down in the snow and step aside | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-whitewood); **climbing** (Summer Beetle) | After 2c for the Gulp |
 | **2h** | Six of the Dunes | Run after a flag, stand on three planks, lead a caravan to its water | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-singing-dunes) | The two walkers after #68 |
 | **2i** | Six of the Caverns | Nobody is safe under a round polished ring | 2c, 2f, 2g | [Their numbers](first-lands-mobs.md#the-caverns) | Stone Beard after #68 |
-| **2j** | What the lands give | Icicle, Snow Roller, White Fox, Thigh Bone, Camel Spit, Scorpion Tail and Conker; one light and one thing to wear for each land | 2g, 2h, #49, #54 | Seven weapons, their materials and recipes | After Q22 |
+| **2j** | What the lands give | Icicle, Snow Roller, Cold Nose, Thigh Bone, Camel Spit, Scorpion Tail and Conker; one light and one thing to wear for each land | 2g, 2h, #49, #54 | Seven weapons, their materials and recipes | After Q22 |
 | **2k** | Great-Uncle Gulp | Dig the shape you want to fight | 2c, #41 | His attacks and times, the four shapes from the hole, health for more players | **Yes** |
 
 **Sky, music, the view behind and the weather of each land** hang on `LandShown` (#66) and need Unity; they come with 2b.

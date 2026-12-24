@@ -189,7 +189,7 @@ One in the deep Caverns of each World. You think at first it is the find of your
 
 | | |
 |---|---|
-| **Made of** | Ore that has never been solid: a bright line, 20 long, branched like a river seen from above. It lives **inside** the rock, as flat as a drawing. The head is where most branches meet |
+| **Made of** | A blind serpent that has eaten ore for so long that it shines through its skin: a bright line, 20 long, branched like a river seen from above, warm to the hand, with a slow pulse in it. It lives **inside** the rock, as flat as a drawing. The head is where most branches meet |
 | **Outline** | Lightning that moves slowly. Out of the wall: a long dragon of nuggets and crystals |
 | **Entrance** | You strike the vein with your pick, and it pulls itself out of the way |
 | **Its own move** | **It calls all ore out of the walls.** From every side pieces fly to it, through whatever stands there, and it wears them. 1.2 s of warning: every ore in the room begins to glow |
