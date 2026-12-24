@@ -73,22 +73,21 @@ namespace Lantern.Rules
             SpecialOneIn = specialOneIn;
         }
 
-        // In the order of their numbers. No sheet has the size of the Wick Snipper or of the Downpipe: these are the
-        // proposals asked about on #48.
+        // In the order of their numbers.
         private static readonly Mob[] All =
         {
-            new Mob(MobKind.Trundler, "", stage: 0, health: 0, hits: 0, hit: 0, width: 0, height: 0,
-                speed: 0, warning: 0, rest: 0, restAfterWall: 0, attackFar: 0, attackSpeed: 0, shotWidth: 0,
-                sight: 0, threadSight: 0, coins: 0, material: ItemKind.Scrap, second: ItemKind.Scrap,
-                special: "", specialOneIn: 0),
-            new Mob(MobKind.WickSnipper, "", stage: 0, health: 0, hits: 0, hit: 0, width: 0, height: 0,
-                speed: 0, warning: 0, rest: 0, restAfterWall: 0, attackFar: 0, attackSpeed: 0, shotWidth: 0,
-                sight: 0, threadSight: 0, coins: 0, material: ItemKind.Scrap, second: ItemKind.Scrap,
-                special: "", specialOneIn: 0),
-            new Mob(MobKind.Downpipe, "", stage: 0, health: 0, hits: 0, hit: 0, width: 0, height: 0,
-                speed: 0, warning: 0, rest: 0, restAfterWall: 0, attackFar: 0, attackSpeed: 0, shotWidth: 0,
-                sight: 0, threadSight: 0, coins: 0, material: ItemKind.Scrap, second: ItemKind.Scrap,
-                special: "", specialOneIn: 0)
+            new Mob(MobKind.Trundler, "Trundler", stage: 1, health: 30, hits: 3, hit: 20, width: 1.6f, height: 1.2f,
+                speed: 2, warning: 0.6f, rest: 1.2f, restAfterWall: 2.4f, attackFar: 8, attackSpeed: 12, shotWidth: 0,
+                sight: 10, threadSight: 0, coins: 4, material: ItemKind.Scrap, second: ItemKind.Felt,
+                special: "Felt Soles", specialOneIn: 10),
+            new Mob(MobKind.WickSnipper, "Wick Snipper", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1.6f,
+                speed: 4, warning: 0.5f, rest: 1, restAfterWall: 1, attackFar: 3, attackSpeed: 14, shotWidth: 0,
+                sight: 9, threadSight: 14, coins: 6, material: ItemKind.SnipperIron, second: ItemKind.ThreadWax,
+                special: "Second Knot", specialOneIn: 10),
+            new Mob(MobKind.Downpipe, "Downpipe", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1,
+                speed: 5, warning: 0.7f, rest: 1.8f, restAfterWall: 1.8f, attackFar: 12, attackSpeed: 6, shotWidth: 1,
+                sight: 12, threadSight: 0, coins: 6, material: ItemKind.LeadPipe, second: ItemKind.LeadPipe,
+                special: "Spare Fuse", specialOneIn: 10)
         };
 
         public static Mob Of(MobKind kind) => kind > MobKind.None && (int)kind <= All.Length

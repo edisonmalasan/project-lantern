@@ -123,29 +123,19 @@ namespace Lantern.Tests.Rules
         public void ItDropsAsManyCoinsAsAMobOfItsStage([ValueSource(nameof(Kinds))] MobKind kind)
         {
             Mob mob = Mob.Of(kind);
-            string[] row = Row("sandbox/crafting-and-home.md", "## 4. Coins", $@"^\| {mob.Stage} \|");
+            string[] row = Row("sandbox/crafting-and-home.md", "### What comes in", $@"^\| {mob.Stage} \|");
 
             Assert.AreEqual(Number(row[1]), mob.Coins);
         }
 
         [Test]
-        public void TheTrundlerIsAsBigAsItWasDesigned()
+        public void ItIsAsLargeAsTheTableSays([ValueSource(nameof(Kinds))] MobKind kind)
         {
-            string[] row = Row("first-area-rules.md", "## The Trundler", @"^\| Size, hits to beat \|");
-            Match size = Regex.Match(row[1], @"^([\d.]+) wide, ([\d.]+) high");
-            Assert.IsTrue(size.Success, row[1]);
+            Mob mob = Mob.Of(kind);
+            string[] row = Row("sandbox/mob-numbers.md", "### How large each is", $@"^\| {(int)kind} \|");
 
-            Assert.AreEqual(Number(size.Groups[1].Value), Mob.Of(MobKind.Trundler).Width);
-            Assert.AreEqual(Number(size.Groups[2].Value), Mob.Of(MobKind.Trundler).Height);
-        }
-
-        // No sheet has these two yet: asked on #48. These are the proposals there.
-        [TestCase(MobKind.WickSnipper, 1f, 1.6f)]
-        [TestCase(MobKind.Downpipe, 1f, 1f)]
-        public void TheOtherTwoHaveTheProposedSizes(MobKind kind, float width, float height)
-        {
-            Assert.AreEqual(width, Mob.Of(kind).Width);
-            Assert.AreEqual(height, Mob.Of(kind).Height);
+            Assert.AreEqual(Number(row[2]), mob.Width);
+            Assert.AreEqual(Number(row[3]), mob.Height);
         }
 
         private static float Number(string text) => float.Parse(text.Replace(",", ""), CultureInfo.InvariantCulture);
@@ -172,7 +162,7 @@ namespace Lantern.Tests.Rules
             string[] lines = Lines(sheet);
             int first = Array.FindIndex(lines, line => line.StartsWith(heading));
             Assert.GreaterOrEqual(first, 0, $"No {heading} in {sheet}.");
-            List<string> rows = lines.Skip(first + 1).TakeWhile(line => !line.StartsWith("## "))
+            List<string> rows = lines.Skip(first + 1).TakeWhile(line => !line.StartsWith("##"))
                 .Where(line => Regex.IsMatch(line, pattern)).ToList();
             Assert.AreEqual(1, rows.Count, $"Rows like {pattern} under {heading} in {sheet}.");
             string[] cells = rows[0].Split('|');
