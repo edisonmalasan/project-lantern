@@ -55,7 +55,7 @@ namespace Lantern.Rules
         {
             if (world == null)
                 throw new ArgumentNullException(nameof(world));
-            if (!(radius >= 0))
+            if (!(radius >= 0 && radius <= float.MaxValue))
                 throw new ArgumentOutOfRangeException(nameof(radius), radius, "A circle has a radius of 0 or more.");
 
             double ax = fromX, ay = fromY, dx = toX - ax, dy = toY - ay;
@@ -66,7 +66,9 @@ namespace Lantern.Rules
 
             double reach = Math.Max(radius, Hair);
             int step = dx < 0 ? -1 : 1;
-            int first = Cell(ax - step * reach, world.Width), last = Cell(toX + step * reach, world.Width);
+            // A cell reaches 1 further than its number, so on the lower side the column before counts too.
+            int first = Cell(ax - step * reach - (step > 0 ? 1 : 0), world.Width);
+            int last = Cell(toX + step * reach - (step < 0 ? 1 : 0), world.Width);
             double best = double.MaxValue;
             Spot spot = default;
             CellSide side = default;
