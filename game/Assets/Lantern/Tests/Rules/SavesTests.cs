@@ -190,6 +190,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(SaveRefusal.NewerGame, Listed().Refusal);
 
             foreach (string name in disk.Files.Keys.ToArray())
+                disk.Files[name] = backup.Take(backup.Length - 1).Append((byte)(backup[backup.Length - 1] ^ 1)).ToArray();
+            Assert.AreEqual(SaveRefusal.Damaged, Listed().Refusal, "Its name can be read, but it is not to be trusted.");
+            foreach (string name in disk.Files.Keys.ToArray())
                 disk.Files[name] = new byte[50];
             Assert.AreEqual(SaveRefusal.Damaged, Listed().Refusal);
         }
@@ -387,6 +390,28 @@ namespace Lantern.Tests.Rules
             SaveNext(disk, 50);
 
             Refused(SaveRefusal.SavedElsewhere, () => saves.Save(mine, Evening));
+        }
+
+        [Test]
+        public void WhoOpenedMyUnfinishedSaveCannotSaveOverTheNextOne()
+        {
+            PretendDisk disk = SavedOften(2);
+            Saves saves = new Saves(disk), others = new Saves(disk);
+            SavedCharacter mine = saves.OpenCharacter(Id).It;
+            disk.Before = step =>
+            {
+                if (step.StartsWith($"move {Main} "))
+                    throw new IOException("Held by another program.");
+            };
+            Assert.Throws<IOException>(() => saves.Save(mine, Evening));
+            disk.Before = _ => { };
+            SavedCharacter theirs = others.OpenCharacter(Id).It;
+            mine.SecondsPlayed = 8;
+            saves.Save(mine, Evening);
+
+            Refused(SaveRefusal.SavedElsewhere, () => others.Save(theirs, Evening));
+
+            Assert.AreEqual(8, new Saves(disk).OpenCharacter(Id).It.SecondsPlayed);
         }
 
         [Test]
@@ -799,6 +824,7 @@ namespace Lantern.Tests.Rules
 
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenCharacter(Other), "another character's file");
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id), "a character is not a World");
+            Assert.AreEqual(SaveRefusal.Damaged, new Saves(disk).ListWorlds().Single().Refusal, "nor is it listed as one");
 
             // Nor does it hide a copy of the right one, though it was saved more often.
             PretendDisk often = SavedOften(5);
