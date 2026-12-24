@@ -52,8 +52,8 @@ Each is drawn once and mirrored with its side. Columns are for `L`; for `R`, a p
 |---|---|---|---|
 | **Frozen waterfall** | 20 wide, 16 above the ground, ice | Whitewood surface, columns 60 to 79 | A cliff with a passage 3 high behind it, so nobody needs to climb or dig to reach the edge |
 | **Ribs of a giant** | 24 wide, 14 high, five arches | Dunes surface, columns 60 to 83 | You walk between them; a hook under two arches. Bone Block if 2a has one, else raw sandstone |
-| **Ice hall** | 40 × 14 outside, shell of 2, ice | one of the 8 Whitewood chambers, instead of it | two doors, one ordinary chest |
-| **Tomb** | 24 × 10, cut sandstone, shell of 2 | one of the 8 Dunes chambers, instead of it; a burrow leads to it | one door, one ordinary chest |
+| **Ice hall** | 40 × 14 outside, shell of 2, ice | one of the 4 Whitewood chambers of row 156, instead of it | two doors, one ordinary chest |
+| **Tomb** | 24 × 10, cut sandstone, shell of 2 | one of the 4 Dunes chambers of row 156, instead of it; a burrow leads to it | one door, one ordinary chest |
 
 Their two chests are two of the 18 ordinary ones, not extra.
 
