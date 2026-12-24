@@ -22,7 +22,12 @@ namespace Lantern.Rules
         /// <summary>Hard ground: its hardness is 3.</summary>
         HardStone = 7,
         /// <summary>Lies in hard ground, and is as hard.</summary>
-        ColdIronOre = 8
+        ColdIronOre = 8,
+        /// <summary>The walls and roofs of the houses that the World maker sets: Timber in all but its picture.</summary>
+        HouseTimber = 9,
+        Brick = 10,
+        /// <summary>Light goes through it.</summary>
+        Glass = 11
     }
 
     /// <summary>What is behind a Spot, seen when no Block is in front of it. The numbers are saved, as above.</summary>

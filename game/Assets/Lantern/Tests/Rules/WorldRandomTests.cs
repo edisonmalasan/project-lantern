@@ -25,7 +25,7 @@ namespace Lantern.Tests.Rules
             var saved = new SavedWorld(Id, "Old Harbour", new World(Width, Height));
             World world = saved.World;
             WorldObjects objects = saved.Objects;
-            BlockKind[] ground = { BlockKind.Stone, BlockKind.Timber, BlockKind.Rubble, BlockKind.BrassOre, BlockKind.Silt };
+            BlockKind[] ground = { BlockKind.Stone, BlockKind.Timber, BlockKind.Rubble, BlockKind.BrassOre, BlockKind.Silt, BlockKind.HouseTimber };
             for (int x = 0; x < Width; x++)
             {
                 for (int y = 0; y < 4; y++)
@@ -141,7 +141,7 @@ namespace Lantern.Tests.Rules
                         if (dug.Refusal != Refusal.None)
                             break;
                         bool isPlatform = before.Shape == BlockShape.Platform;
-                        Book(isPlatform ? ItemKind.Platform : (ItemKind)Enum.Parse(typeof(ItemKind), before.Kind.ToString()), 1);
+                        Book(isPlatform ? ItemKind.Platform : before.Kind == BlockKind.HouseTimber ? ItemKind.Timber : (ItemKind)Enum.Parse(typeof(ItemKind), before.Kind.ToString()), 1);
                         Did(isPlatform ? "dug a platform" : "dug", true);
                         Did("something fell", dug.Drops.Count > 1);
                         break;

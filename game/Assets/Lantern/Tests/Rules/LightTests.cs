@@ -96,6 +96,31 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void GlassTakesWhatAirTakesAndBrickWhatStoneTakes()
+        {
+            Assert.AreEqual(60, Worked(WithWall(46, new Block(BlockKind.Glass)), LightSource.Lamp(Middle))[new Spot(47, 30)]);
+            Assert.AreEqual(20, Worked(WithWall(46, new Block(BlockKind.Brick)), LightSource.Lamp(Middle))[new Spot(47, 30)]);
+        }
+
+        [Test]
+        public void DaylightComesThroughAWindowButIsNotBornInIt()
+        {
+            var world = new World(80, 60);
+            for (int x = 0; x < 80; x++)
+                for (int y = 0; y < 60; y++)
+                    world[new Spot(x, y)] = new Block(BlockKind.None, wall: WallKind.Stone);
+            world[Middle] = new Block(BlockKind.Glass);
+            var light = new Light(world);
+
+            light.Update(new Spot(0, 0), 80, 60, new LightSource[0], Light.DaylightInTheBright);
+            Assert.AreEqual(0, light[Middle]);
+
+            world[new Spot(Middle.X - 1, Middle.Y)] = default;
+            light.Update(new Spot(0, 0), 80, 60, new LightSource[0], Light.DaylightInTheBright);
+            Assert.That(light[new Spot(Middle.X + 1, Middle.Y)], Is.GreaterThan(0).And.LessThan(light[new Spot(Middle.X - 1, Middle.Y)]));
+        }
+
+        [Test]
         public void ABackWallTakesNothingSoALampReachesAsFarInACellar()
         {
             var world = new World(80, 60);

@@ -30,12 +30,19 @@ namespace Lantern.Tests.Rules
         {
             foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
             {
-                if (kind == BlockKind.None || kind == BlockKind.Frame)
+                if (kind == BlockKind.None || kind == BlockKind.Frame || kind == BlockKind.HouseTimber)
                     continue;
                 Stack given = Item.Dug(new Block(kind));
                 Assert.AreEqual(1, given.Count, kind.ToString());
                 Assert.AreEqual(kind, Item.Of(given.Kind).Block);
             }
+        }
+
+        [Test]
+        public void TheWallOfAHouseGivesTimber()
+        {
+            Assert.AreEqual(new Stack(ItemKind.Timber, 1), Item.Dug(new Block(BlockKind.HouseTimber)));
+            Assert.AreEqual(new Stack(ItemKind.Timber, 1), Item.Dug(new Block(BlockKind.HouseTimber).Turned(Sickness.Crumble)));
         }
 
         [Test]
