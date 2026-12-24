@@ -24,6 +24,8 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### In work
 
+**Paused until 23:30 on 2026-12-24:** the account of the Lead Programmer, the Gameplay Programmer and both extra workers is at its limit. GitHub counts their lists meanwhile. The Producer wakes them then. To settle: #62 "Regrowth: one kind is enough", the Block table (#65, `feat/block-table` ee99212, rules green) "None: dark", and the two named at #63.
+
 | Ticket | Who | Branch | State |
 |---|---|---|---|
 | #62 enough for four players | Gameplay Programmer | `feat/four-players` e909ce2 | QA passed, rules green. List 51581491274: 59 of the first 60 noticed; "Regrowth: one kind is enough" was not. To be settled, then merged. Once #54 is in too: `WorldObjects.MayGrow` should use `IsFree`, so that nothing grows into a Grumpy Box |
