@@ -98,6 +98,98 @@ namespace Lantern.Tests.Rules
             Assert.DoesNotThrow(() => Wait(new Body(-1e30f, 1e30f, 0.8f, 0.8f)));
         }
 
+        // What the sender may do, in bytes: so much a second, and so much saved up from a time when nothing went.
+        private const int ASecond = 32_000, Saved = 8_192;
+
+        [Test]
+        public void NoMoreThan32KBASecondAndNotMuchLess()
+        {
+            foreach (Chunk chunk in Square(2, 2, 6, 6))
+                Fill(chunk);
+            var sent = new List<(double When, int Bytes)>();
+            // Sixty times a second, as the game would ask it once a picture.
+            for (int picture = 0; picture < 600; picture++)
+                for (byte[] packed; (packed = sender.Next(Guest, picture / 60.0)) != null;)
+                    sent.Add((picture / 60.0, packed.Length));
+
+            Assert.AreEqual(25, sent.Count);
+            for (int from = 0; from < sent.Count; from++)
+                for (int to = from, bytes = 0; to < sent.Count; to++)
+                {
+                    bytes += sent[to].Bytes;
+                    Assert.LessOrEqual(bytes, Saved + ASecond * (sent[to].When - sent[from].When) + 1, $"Chunks {from} to {to}");
+                }
+            int all = sent.Sum(one => one.Bytes);
+            Assert.Greater(all, 70_000, "Chunks too small to show anything");
+            Assert.Less(sent[sent.Count - 1].When, (all - Saved) / (double)ASecond + 0.2, "slower than it may be");
+        }
+
+        [Test]
+        public void NothingPilesUpWhileNothingIsSent()
+        {
+            foreach (Chunk chunk in Square(2, 2, 9, 6))
+                Fill(chunk);
+            SendAll(Guest);
+
+            now += 1000;
+            int bytes = 0;
+            for (byte[] packed; (packed = sender.Next(At(236, 140), now)) != null;)
+                bytes += packed.Length;
+
+            Assert.LessOrEqual(bytes, Saved);
+            Assert.Greater(bytes, 0);
+        }
+
+        [Test]
+        public void AChunkThatDoesNotFitWaitsAndNoSmallerOneGoesPastIt()
+        {
+            SendTwoFullOnesAndReachAThird(out Body guest);
+
+            Assert.IsNull(sender.Next(guest, now), "an empty Chunk, further away, would fit");
+            Assert.AreEqual(new Chunk(4, 3), ChunkOf(Wait(guest)));
+        }
+
+        [Test]
+        public void AChunkIsPackedAsItIsSentNotAsItStartsToWait()
+        {
+            SendTwoFullOnesAndReachAThird(out Body guest);
+            Assert.IsNull(sender.Next(guest, now));
+
+            var spot = new Spot(130, 100);
+            world[spot] = new Block(BlockKind.ColdIronOre, BlockShape.Half);
+            var copy = new World(320, 320);
+            copy.Unpack(Wait(guest));
+
+            Assert.AreEqual(world[spot], copy[spot]);
+        }
+
+        // The three nearest are full and the rest are empty and tiny. Two full ones leave too little for the third.
+        private void SendTwoFullOnesAndReachAThird(out Body guest)
+        {
+            guest = At(139, 140);
+            Fill(new Chunk(4, 4));
+            Fill(new Chunk(3, 4));
+            Fill(new Chunk(4, 3));
+            Assert.AreEqual(new Chunk(4, 4), ChunkOf(sender.Next(guest, now)));
+            Assert.AreEqual(new Chunk(3, 4), ChunkOf(sender.Next(guest, now)));
+        }
+
+        /// <summary>Every Spot something else, which squeezes as badly as a Chunk can.</summary>
+        private void Fill(Chunk chunk)
+        {
+            var random = new Random(chunk.X * 100 + chunk.Y);
+            for (int x = 0; x < Chunk.Size; x++)
+                for (int y = 0; y < Chunk.Size; y++)
+                {
+                    Block wall = default(Block).Walled((WallKind)random.Next(2));
+                    var kind = (BlockKind)random.Next(1, 9);
+                    var shape = (BlockShape)random.Next(6);
+                    Block block = random.Next(2) == 0 ? wall.Placed(kind, shape) : new Block(kind, shape, wall.Wall);
+                    world[new Spot(chunk.Corner.X + x, chunk.Corner.Y + y)] =
+                        block.Turned((Sickness)random.Next(4)).Switched(random.Next(2) == 0);
+                }
+        }
+
         private static Body At(float x, float y) => new Body(x, y, 0.8f, 0.8f);
 
         /// <summary>The next Chunk after a second, so that there is surely enough to send it.</summary>

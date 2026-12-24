@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Lantern.Rules
@@ -11,6 +12,16 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class ChunkSender
     {
+        /// <summary>docs/sandbox/technical-plan.md: at most 32 KB a second for each Guest.</summary>
+        private const int BytesASecond = 32_000;
+
+        /// <summary>
+        /// The most that is saved up while nothing is sent, so that no burst follows a pause. A quarter of a second of
+        /// sending: whoever asks four times a second gets the whole rate. It must stay above the largest packed Chunk,
+        /// at most about 6,200 bytes now, or that Chunk would never go. In no second do more than 40,192 bytes leave.
+        /// </summary>
+        private const int MostSaved = 8_192;
+
         /// <summary>How many Chunks each way round the Guest's own are sent: 5 x 5 in all.</summary>
         private const int Around = 2;
 
@@ -19,15 +30,38 @@ namespace Lantern.Rules
         // changed Spots, sending it again a few thousand bytes.
         private readonly HashSet<Chunk> sent = new HashSet<Chunk>();
 
+        // Bytes that may go now, and when that was last worked out. Before the first time all of MostSaved is there.
+        private double saved, asked = double.NegativeInfinity;
+
+        // The Chunk that did not fit, packed, so that it is not packed again each time it is asked for.
+        private byte[] waiting;
+        private Chunk waitingChunk;
+        private int waitingVersion;
+
         public ChunkSender(World world) => this.world = world;
 
-        /// <summary>The next Chunk for this Guest, packed, or null.</summary>
+        /// <summary>
+        /// The next Chunk for this Guest, packed, or null if there is none or it is too soon. Ask until it gives
+        /// null, now and then. now is the Host's clock in seconds.
+        /// </summary>
         public byte[] Next(Body guest, double now)
         {
+            saved = Math.Min(MostSaved, saved + (now - asked) * BytesASecond);
+            asked = now;
             if (!Nearest(guest, out Chunk chunk))
                 return null;
+            // What goes out is the Chunk as it is now, however long it has waited.
+            if (chunk != waitingChunk || world.VersionOf(chunk) != waitingVersion)
+            {
+                waiting = world.Pack(chunk);
+                waitingChunk = chunk;
+                waitingVersion = world.VersionOf(chunk);
+            }
+            if (waiting.Length > saved)
+                return null;
+            saved -= waiting.Length;
             sent.Add(chunk);
-            return world.Pack(chunk);
+            return waiting;
         }
 
         /// <summary>Whether the Guest has this Chunk, or will have it before anything sent from now on arrives.</summary>
