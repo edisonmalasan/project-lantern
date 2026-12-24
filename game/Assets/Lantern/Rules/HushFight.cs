@@ -21,7 +21,7 @@ namespace Lantern.Rules
         None,
         /// <summary>Nobody stands in his place any more: he will heal.</summary>
         Leaving,
-        /// <summary>Somebody came back in time.</summary>
+        /// <summary>Somebody came back in time, or came in for the first time: then the next look says Joined.</summary>
         CameBack,
         /// <summary>The fight is over, and he is whole.</summary>
         Healed,
