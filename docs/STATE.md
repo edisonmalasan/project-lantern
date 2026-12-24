@@ -20,7 +20,7 @@ As of **2026-12-24, 20:55**. The branch everybody works from is `next-playtest`.
 
 ### Rules that are done and merged
 
-Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55), three more weapons (#53), saving finds, coins and gifts (#51), falling and getting up in a dug World (#47; the World's file is now version 5), the Bright and the Dim (#67; its hour is saved and sent after #61, and the reader must refuse a time so large that it overflows). All 213 pictures of the first World are drawn and passed.
+Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55), three more weapons (#53), saving finds, coins and gifts (#51), falling and getting up in a dug World (#47; the World's file is now version 5), the Bright and the Dim (#67; at nightfall its Mobs come little by little; its hour is saved and sent after #61, and the reader must refuse a time so large that it overflows). All 213 pictures of the first World are drawn and passed.
 
 ### In work
 
@@ -31,7 +31,6 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
 | #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. **Not alone:** its list 51571262160 missed 9 of the first 109. The Lead Programmer went through them: the game is right in each, eight tests are added, two entries changed. It goes in together with `feat/fight-messages` |
 | #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` 26190bf | QA passed it, rules green. Lists so far: digging 26 of 26; small (51583707242) 35 of 36, "a no that is cut off counts" was not noticed; Mobs (51582400659) 31 of 32, "whoever moves a thief empties its hands" was not. When both are settled and the rest is counted, merge with #61. Never merge `check/messages-again`. The thread is written on `feat/thread-messages`; weapons and Old Hush follow |
-| #67, a small addition: the Dim's Mobs come little by little | Extra worker, Mobs | `feat/dim-little-by-little` 59dff5f | Rules green, list 15 of 15. With QA; merge after their PASS |
 | #68 attacks that any Mob can use | Extra worker, Mobs | `feat/mob-attacks` | After that; the first new Mobs wait for the user's yes on the lands |
 
 ### In work, and first in line: variety as Terraria has it
