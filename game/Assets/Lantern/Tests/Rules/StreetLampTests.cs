@@ -273,7 +273,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(lamps.Takes(new Spot(12, 6)) || lamps.Takes(new Spot(12, 2)) || lamps.Takes(new Spot(11, 3)));
             Assert.IsFalse(lamps.CanStand(world, new Spot(12, 3), room));
             Assert.AreEqual(new Spot(12, 5), lamp.Top);
-            Assert.AreEqual((lamp.Top, LightSource.Round(lamp.Top, 8).Strength), (lamp.Light.At, lamp.Light.Strength));
+            Assert.AreEqual(LightSource.Round(lamp.Top, 8), lamp.Light);
             Assert.AreEqual((12.5f, 5.6f), lamp.Hook);
             Assert.AreEqual(2f, lamp.Distance(10.5f, 4f), 1e-6f);
             Assert.AreEqual(5f, lamp.Distance(9.5f, 10f), 1e-6f);
