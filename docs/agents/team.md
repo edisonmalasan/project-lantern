@@ -31,7 +31,6 @@ Not a role: an extra pair of hands for one ticket, started by the Producer when 
 
 | Now | Branch |
 |---|---|
-| [#43](https://github.com/edisonmalasan/project-lantern/issues/43) light | `feat/light-rules` |
 | [#45](https://github.com/edisonmalasan/project-lantern/issues/45) crafting and chests | `feat/craft-rules` |
 | [#39](https://github.com/edisonmalasan/project-lantern/issues/39) sending the World to a friend | `feat/send-world` |
 
