@@ -179,3 +179,15 @@ name = "mirrored, west to east again"
 file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
 old = 'Parts.Reverse()'
 new = 'Parts'
+
+[[break]]
+name = "no gap between the stall and the Belfry"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = ': area == Middle && plan.StallBesideBelfry'
+new = ': area == 9'
+
+[[break]]
+name = "nothing drawn after the stall there"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'Fits &= !StallBesideBelfry || Need[FirstGap[East] - 1] == 0;'
+new = '_ = StallBesideBelfry;'

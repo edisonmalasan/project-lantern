@@ -187,6 +187,8 @@ namespace Lantern.Rules
             public readonly int WayLow, WayHigh;
             /// <summary>Where the pond is among the west's things, or -1; and how much extra it may have before it.</summary>
             public readonly int PondAt = -1, PondRoom;
+            /// <summary>The stall plot is between the start and the Belfry: it touches the Belfry, with no gap after it.</summary>
+            public readonly bool StallBesideBelfry;
             public readonly bool Fits;
 
             public Plan(Arrangement arrangement, int code)
@@ -219,6 +221,8 @@ namespace Lantern.Rules
                 // The fixed stretch holds one cottage at the most, and then the gap before it none.
                 int inFixed = CottagesIn(Fixed);
                 Fits &= inFixed == 0 || inFixed == 1 && CottagesIn(FirstGap[Middle] - 1) == 0;
+                StallBesideBelfry = arrangement.Areas[Middle].LastOrDefault() == MeadowKind.StallPlot;
+                Fits &= !StallBesideBelfry || Need[FirstGap[East] - 1] == 0;
 
                 // Where the things stand with no extra before them.
                 int At(int thing) => WestFrom + west.Take(thing).Sum(WidthOf) + Need.Take(thing + 1).Sum();
@@ -284,7 +288,10 @@ namespace Lantern.Rules
                     parts.Add(new MeadowPart(MeadowKind.WayDown, FarFrom, EastFrom - FarFrom, shaftX: FarFrom + 1));
                 }
 
-                int[] extra = area == West ? WestExtra(chance, plan) : Spread(chance, plan.Extra[area], plan.Things[area].Length + 1);
+                int[] extra = area == West ? WestExtra(chance, plan)
+                    : area == Middle && plan.StallBesideBelfry
+                        ? Spread(chance, plan.Extra[area], plan.Things[area].Length).Append(0).ToArray()
+                        : Spread(chance, plan.Extra[area], plan.Things[area].Length + 1);
                 int x = AreaFrom[area];
                 for (int i = 0; i <= plan.Things[area].Length; i++)
                 {
