@@ -7,6 +7,7 @@ SHEET = Path(__file__).resolve().parent.parent / "docs/sandbox/places-two.md"
 SEEDS = SHEET.with_name("seeds.md")
 WIDE, HIGH, GAP, SHELL = 2000, 600, 8, 2
 HOMES, HOMES_APART = 4, 360
+SUNK = (1240, 1359)
 LAYERS = {"Low Fires": (0, 99), "Deep": (100, 279), "Under": (280, 419),
           "Roofline": (420, 499), "High Spray": (500, 599)}
 
@@ -64,7 +65,16 @@ def check(places):
                       for p in places if p["name"].endswith("tower"))
     if quarters != [(q, q) for q in range(4)]:
         faults.append("towers: not one in each quarter")
+    dab = [p for p in places if p["boss"] == "Dab"]
+    if not dab or dab[0]["layer"] != "Under":
+        faults.append("Dab: no place under the streets")
     return faults
+
+
+def under_sunk_streets(places):
+    """Only the sheet as written: a mirrored World moves the Sunk Streets with it."""
+    return [f"{p['name']}: not under the Sunk Streets" for p in places
+            if p["boss"] == "Dab" and not (p["x"] >= SUNK[0] and p["x"] + p["w"] - 1 <= SUNK[1])]
 
 
 def read_seeds(text):
@@ -115,7 +125,7 @@ def mirrored(places):
 
 def main():
     places = read(SHEET.read_text(encoding="utf-8"))
-    faults = check(places) + [f"mirrored: {f}" for f in check(mirrored(places))]
+    faults = check(places) + under_sunk_streets(places) + [f"mirrored: {f}" for f in check(mirrored(places))]
     rects = read_seeds(SEEDS.read_text(encoding="utf-8"))
     faults += check_seeds(rects, places)
     faults += [f"mirrored: {f}" for f in check_seeds(mirrored(rects), mirrored(places))]

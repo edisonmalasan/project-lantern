@@ -47,6 +47,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Candle hall | The Big Drip | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
 | Dark Square | Tall Goodnight | 720 | 330 | 54 | 22 | Under | – | 50×18 | 0 | tunnel |
 | Stitch hall | Follow the Pattern | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
+| Ice hollow | Dab | 1290 | 330 | 10 | 6 | Under | – | 10×6 open | 0 | tunnel from the Sunk Streets; Dab lies in ice in it |
 | Ballroom | Shall We? | 1150 | 300 | 48 | 28 | Under | – | 44×24 | 0 | tunnel |
 | Glass hall | Late Bloomer | 1640 | 370 | 54 | 48 | Under | – | 50×36 | 8 | down from the Glasshouse |
 | Wheel pit | Neverback | 500 | 200 | 34 | 20 | Deep | – | 30×16 | 0 | tunnel from the Wheelhouse |
@@ -183,6 +184,7 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C42 | 6 | Is the slot the only way into the Library before Overdue, and do the four chests stand behind it? |
 | C43 | 7 | Does each old main have room for one swing round it, and is there free ground for its 8 veins, 30 or more from the start? |
 | C44 | 8 | Has each vein of silver roots its 40 Blocks of root soil? |
+| C55 | 4 | Is Dab's ice hollow there, under the Sunk Streets, reached with a round trip? (C45 to C54 are the [seeds'](seeds.md)) |
 
 **For the Lead Programmer:** C28, C32 and C41 on 2000 × 600 are slow with a walker that tries every cell. Walk chunk by chunk and stop when the target is met. Measure before promising 20 seconds.
 
