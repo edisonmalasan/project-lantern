@@ -132,6 +132,8 @@ No small event breaks a placed Block.
 | The Two Who Went Up | Tower room | 36 × 22 | With the World, Heartworks top |
 | The Keeper | The Great Clock | 40 × 24 | With the World |
 
+**What stands inside each room**, compared with the attacks: [boss rooms](boss-rooms.md). Where the two differ, that sheet wins (Neverback's pit is 11 high inside).
+
 ### The four new ones
 
 One character is about 2 blocks across.
