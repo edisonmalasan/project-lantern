@@ -290,6 +290,8 @@ namespace Lantern.Tests.Rules
             Open(45, 46);
             Assert.AreEqual(46, Out(Form(UncleShape.Three), 45, 50));
             Assert.AreEqual(50, Out(Form(UncleShape.Hill), 55, 50), "No hole there: where he lies, as the wall lets him.");
+            world[new Spot(32, 19)] = new Block(BlockKind.Silt);
+            Assert.AreEqual(32.5f, Out(Form(UncleShape.Ball), 32, 50), "Its mouth is closed.");
         }
 
         [Test]
@@ -300,6 +302,9 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(47.5f, Ball(51, 56));
             Open(15, 18);
             Assert.AreEqual(21.5f, Ball(16, 12));
+            // What is open under the wall and beyond it is no part of the hole: 3 wide, it carries him.
+            Open(9, 13);
+            Assert.AreEqual(13.5f, Ball(12, 50));
             // A hole from wall to wall.
             Open(11, 56);
             Assert.AreEqual(34, Ball(30, 12));
@@ -310,6 +315,8 @@ namespace Lantern.Tests.Rules
         {
             Open(30, 40, 3);
             Assert.AreEqual(35.5f, UncleWalk.OutOf(world, Green, 30, new UncleForm(UncleShape.Pancake, false, 0, (30, 11, 30)), 50));
+            Open(41, 50, 3);
+            Assert.AreEqual(35.5f, UncleWalk.OutOf(world, Green, 30, new UncleForm(UncleShape.Pancake, false, 0, (30, 11, 30)), 50), "Dug wider since.");
         }
 
         [Test]
