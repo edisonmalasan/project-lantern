@@ -76,15 +76,15 @@ namespace Lantern.Rules
         BouncingBoots = 65,
         Glowbud = 66,
         // The Hill Ram's, the Crowcoat's and the Chimney Mole's things, and acorns.
-        MossWool = 67,
-        RootHorn = 68,
-        HardHead = 69,
-        PatchCloth = 70,
-        TurnipLantern = 71,
-        TurnipGrin = 72,
-        Velvet = 73,
-        DirtyFingernails = 74,
-        Acorn = 75
+        MossWool = 68,
+        RootHorn = 69,
+        HardHead = 70,
+        PatchCloth = 71,
+        TurnipLantern = 72,
+        TurnipGrin = 73,
+        Velvet = 74,
+        DirtyFingernails = 75,
+        Acorn = 76
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -185,6 +185,8 @@ namespace Lantern.Rules
             new Item(ItemKind.Honey, "Honey", ItemGroup.Material, 1, Many),
             new Item(ItemKind.BouncingBoots, "Bouncing Boots", ItemGroup.Other, 1, Some),
             new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many),
+            // 67 is the meadow's soil, which comes with its Block (#73).
+            null,
             new Item(ItemKind.MossWool, "Moss wool", ItemGroup.Material, 1, Many),
             new Item(ItemKind.RootHorn, "Root horn", ItemGroup.Material, 1, Many),
             new Item(ItemKind.HardHead, "Hard Head", ItemGroup.Other, 1, Some),
