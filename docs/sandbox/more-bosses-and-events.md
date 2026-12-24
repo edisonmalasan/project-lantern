@@ -12,7 +12,7 @@ Written 2026-12-24 by the Game Designer (AI) after [decisions 30 and 33](../deci
 6. A frame around the place, Blocks that break in the fight and come back to your bag, health that grows with friends (a third more for two, twice for three, two and two thirds times for four: [balance](balance.md)): all as before.
 7. **Cost:** small (like Nobody Home), middle (like Neverback), large (like The Two Who Went Up).
 
-A weapon in a line is a promise, not a plan. Each gets its own section in the step in which it is built.
+A weapon in a line is a promise, not a plan. Its numbers are in [all weapons, step by step](weapons-by-step.md#5-the-numbers); each gets its own section in the step in which it is built.
 
 ## 2. The new bosses
 

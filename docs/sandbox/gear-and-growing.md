@@ -498,7 +498,7 @@ A **Line** is a Flock weapon in place of the baton: something long and soft that
 
 ### Weapons of kinds that we left out
 
-The weapons sheet left some out because others have them. The kind comes; the thing is ours. Each gets its full section in its step. Damage by Class and stage, as always.
+The weapons sheet left some out because others have them. The kind comes; the thing is ours. Each gets its full section in its step. Damage by Class and stage, as always; [the numbers](weapons-by-step.md#5-the-numbers) stand with all the others.
 
 | Kind | Ours | Class, stage | What you see, and its trick | From | Step |
 |---|---|---|---|---|---|
