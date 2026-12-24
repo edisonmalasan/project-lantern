@@ -12,12 +12,12 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | (a) Single pieces of ground | 26 | 64 |
 | (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
-| (d) Three Mobs | 14 | 27 |
+| (d) Three Mobs | 14 | 28 |
 | Later: Mobs of #52 | 16 | 25 |
 | Later: weapons and tools in the hand | 26 | 38 |
 | Later: small signs | 6 | 13 |
 | Later: natural timber | 2 | 53 |
-| **All** | **207** | **726** |
+| **All** | **207** | **727** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -213,7 +213,7 @@ The far city behind holes is there already (`Resources/Room`).
 
 ## (c) Icons
 
-Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity frames](../rarities.png). They are drawn anew and larger in their parts, not made smaller from the pictures above. The same icon lies on the ground as a dropped thing, 0.5 of a Block large, so there are no other pictures for that.
+Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity frames](../rarities.png). **All drawn:** [icons-group.png](icons-group.png). Script: [icons.mjs](icons.mjs). In the bag they are shown as they are in the file; lying on the ground the game lights them like everything *lit*. They are drawn anew and larger in their parts, not made smaller from the pictures above. The same icon lies on the ground as a dropped thing, 0.5 of a Block large, so there are no other pictures for that.
 
 <!-- icons -->
 | Name | In the code | Ticket | Name | In the code | Ticket |
@@ -252,7 +252,7 @@ Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity 
 
 ## (d) The first three Mobs
 
-Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheet shows all twelve poses put together, and a file `poses.json` says how each part lies in them. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
+Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheet, [mobs-group.png](mobs-group.png), shows all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
 
 <!-- mobs -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -260,17 +260,17 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | `trundler-body` | Trundler: the cart, with its handles as arms | 1.7 x 1.1 | 272 x 176 | middle | 1 | lit | #48 |  |
 | `trundler-wheel` | Wheel with felt | 0.6 x 0.6 | 96 x 96 | middle | 1 | lit | #48 | Two of them; the game turns them |
 | `trundler-lamp` | Its lamp eye: usual, narrow (warning, attack), swirl (stunned), half shut (rest) | 0.5 x 0.5 | 80 x 80 | middle | 4 | own light | #48 |  |
-| `trundler-danger` | The front that will hurt: red, 3 or 4 large teeth pointing forward | 0.6 x 1.1 | 96 x 176 | middle | 1 | own light | #48 |  |
-| `snipper-blade` | Wick Snipper: one blade with its foot. The other is this one turned round | 0.5 x 1.4 | 80 x 224 | middle | 1 | lit | #48 |  |
+| `trundler-danger` | The front that will hurt: red, three long bent teeth on a bar | 0.9 x 1.1 | 144 x 176 | middle | 1 | own light | #48 | It lies on the cart and behind its lamp |
+| `snipper-blade` | Wick Snipper: one blade, with its point down. The other is its mirror picture | 0.5 x 1.4 | 80 x 224 | rivet hole | 1 | lit | #48 | 0,0 is the hole of the rivet, 0.4 from the top: the game turns it there |
 | `snipper-rivet` | The rivet, with its eye: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #48 |  |
 | `snipper-grip` | Handle ring | 0.5 x 0.6 | 80 x 96 | middle | 1 | lit | #48 |  |
-| `snipper-danger` | The cutting edge that will hurt: pink, one long smooth clock hand, point forward | 0.3 x 1 | 48 x 160 | middle | 1 | own light | #48 |  |
+| `snipper-danger` | The cutting edge that will hurt: pink, one long smooth clock hand, point forward | 0.3 x 1 | 48 x 160 | round end | 1 | own light | #48 | 0,0 is its round end, 0.12 from the top. It lies along the blade that cuts |
 | `downpipe-head` | Downpipe: the elbow with its mouth: usual, swollen (warning), spitting, dripping (rest) | 1 x 1 | 160 x 160 | middle | 4 | lit | #48 |  |
 | `downpipe-eye` | Its lamp eye: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #48 |  |
-| `downpipe-neck` | One piece of its neck | 0.6 x 0.5 | 96 x 80 | middle | 1 | lit | #48 | Repeated as far as it leans out |
+| `downpipe-neck` | One piece of its neck, and the last one, which comes out of the dark | 0.6 x 0.5 | 96 x 80 | middle | 2 | lit | #48 | The first is repeated as far as it leans out, the last is there once, at the wall |
 | `downpipe-danger` | The rim that will hurt: violet, closed, with short minute marks | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #48 |  |
 | `water-ball` | The ball it spits: violet closed rim with minute marks, dark violet inside | 1 x 1 | 160 x 160 | middle | 2 | own light | #48 |  |
-| `water-splash` | The ball breaks | 1.4 x 0.8 | 224 x 128 | middle | 3 | lit | #48 |  |
+| `water-splash` | The ball breaks | 1.4 x 0.8 | 224 x 128 | foot | 3 | lit | #48 | 0,0 lies on what it hit |
 <!-- /mobs -->
 
 <!-- poses -->
@@ -293,6 +293,23 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 - All keep the dark edge and the pale line, in own light. They show only from the start of the warning to the end of the attack, never at rest or stunned.
 - Eyes have the colour of the Bell's eyes, small, with a hard edge and no wide glow. Never cyan or a danger colour.
 - The contact sheet also shows all three attacking side by side, unlit, at 77 pixels a Block: in colour, in grey, and as somebody with tritan sees them.
+
+## (e) The view behind the World
+
+By [look.md, The view behind](../../look.md#the-view-behind), for #60. `node view.mjs` paints all of it and writes [view.json](view.json): how much each layer follows, how wide and high it is, how many pixels a Block has, and `below`, how many Blocks of the picture lie under the height of the street. `node check-view.mjs` measures the seams, level edges, lightness and reserved colours. The sheets: [view-day.png](view-day.png), the Bright, and [view-dim.png](view-dim.png), the Dim, on one whole screen; [view-clock.png](view-clock.png), the clock behind a platform, high up; [view-cave.png](view-cave.png), the far cave through two torn holes.
+
+**Open with the Art Director:** in the Dim the clock's face keeps 0.36 of its light here. look.md says all of it, but then the pale line on tops (0.65) is no lighter than the face (`node check-view.mjs 1` shows it). Step 1 has only the Bright.
+
+| Picture | Shows | State |
+|---|---|---|
+| `view-sky` | A colour run, dark above | PASS |
+| `view-mist` | A soft strip, clear above, full below. The game lays it four times: 4.5, 4, 3.5 and 1.9 above the street, with a strength of 0.5, 0.45, 0.5 and 0.6 | PASS |
+| `view-city-far` | Thin pale towers | PASS |
+| `view-city` | Towers in groups, with low gaps between them for the clock and the wave | PASS |
+| `view-city-lights` | Its lit windows, alone. Never dimmed | PASS |
+| `view-roofs` | Houses close by: gables, steep roofs, turrets, chimneys | PASS |
+| `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave. The hands turn round the middle of the face, 7.5 above the street; `parts` in view.json says where each hand's own turning point is | with the Art Director |
+| `view-cave-far`, `view-cave-near` | Old arches going down, seen through holes. They join themselves sideways and up and down, and are laid from row 40 | with the Art Director |
 
 ## Later, after the four groups
 
@@ -388,4 +405,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** group (a) has its PASS, all of it. Of group (b) the way of painting, the chest, the workbench and the lamp have it too; all others are with them now.
+**Art Director:** all four groups have their PASS. Of group (e) the sky, the city, the roofs and the mist have it too. With them now: the clock, the wave and the cave.
+
+**Next:** the Mobs of #52, then what is held in the hand.

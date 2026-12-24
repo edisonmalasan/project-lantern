@@ -10,7 +10,7 @@ export const LIFT = 2;
 const LINEAR = Float32Array.from({ length: 256 }, (_, i) => toLinear(i / 255));
 
 export class Canvas {
-  /** wide, high in pixels. per: pixels for a Block. x, y: where 0,0 lies, in Blocks from the upper left. wrap: what leaves on one side comes in on the other. */
+  /** wide, high in pixels. per: pixels for a Block. x, y: where 0,0 lies, in Blocks from the upper left. wrap: what leaves on one side comes in on the other; 'x': only sideways. */
   constructor(wide, high, per, { x = 0, y = 0, wrap = false } = {}) {
     Object.assign(this, { wide, high, per, ox: x * per, oy: y * per, wrap, rgb: new Float32Array(wide * high * 3), a: new Float32Array(wide * high) });
   }
@@ -58,7 +58,7 @@ export class Canvas {
   #each(stamp, use) {
     for (let j = 0; j < stamp.h; j++) for (let i = 0; i < stamp.w; i++) {
       const a = stamp.a[j * stamp.w + i]; if (a <= 0) continue;
-      const x = stamp.x + i, y = stamp.y + j, u = this.wrap ? ((x % this.wide) + this.wide) % this.wide : x, v = this.wrap ? ((y % this.high) + this.high) % this.high : y;
+      const x = stamp.x + i, y = stamp.y + j; if (this.wrap === 'x' && (y < 0 || y >= this.high)) continue; const u = this.wrap ? ((x % this.wide) + this.wide) % this.wide : x, v = this.wrap ? ((y % this.high) + this.high) % this.high : y;
       use(v * this.wide + u, Math.min(1, a), x, y);
     }
   }
@@ -78,6 +78,15 @@ export class Canvas {
   glow(stamp, colour, much = 1) { this.#each(stamp, (i, a) => { for (let k = 0; k < 3; k++) this.rgb[i * 3 + k] += colour[k] * a * much; }); return this; }
   /** Takes away what lies under a stamp. */
   cut(stamp, much = 1) { this.#each(stamp, (i, a) => { const left = 1 - a * much; this.a[i] *= left; for (let k = 0; k < 3; k++) this.rgb[i * 3 + k] *= left; }); return this; }
+  /** Makes all of it softer. by: in pixels. */
+  blur(by) {
+    const { wide, high, rgb, a, wrap } = this, r = Math.ceil(by * 2.6), w = Array.from({ length: 2 * r + 1 }, (_, k) => Math.exp(-((k - r) ** 2) / (2 * by * by))), sum = w.reduce((p, q) => p + q);
+    for (const [data, n] of [[rgb, 3], [a, 1]]) for (const down of [false, true]) {
+      const long = down ? high : wide, many = down ? wide : high, round = down ? wrap === true : wrap, step = (down ? wide : 1) * n, side = (down ? 1 : wide) * n, line = new Float32Array(long);
+      for (let q = 0; q < many; q++) for (let c = 0; c < n; c++) { const o = q * side + c; for (let i = 0; i < long; i++) line[i] = data[o + i * step]; for (let i = 0; i < long; i++) { let v = 0; for (let k = -r; k <= r; k++) { let j = i + k; if (round) j = (j + long) % long; else j = j < 0 ? 0 : j >= long ? long - 1 : j; v += line[j] * w[k + r]; } data[o + i * step] = v / sum; } }
+    }
+    return this;
+  }
   /** A colour for every pixel, looked at in 4 places so that lines are smooth. */
   cover(use) {
     const { wide, high, per, rgb, a } = this;
@@ -108,7 +117,8 @@ export class Canvas {
 }
 
 /** Writes a PNG, smaller than sheet.mjs does: for each row the filter that packs best, and no clearness where nothing is clear. */
-export function writePng(file, { width, height, data }) {
+/** level: how hard it is packed. 9 takes 4 seconds for a page with grain. */
+export function writePng(file, { width, height, data }, level = 9) {
   let solid = true; for (let i = 3; i < data.length; i += 4) if (data[i] !== 255) { solid = false; break; }
   const each = solid ? 3 : 4, row = width * each, raw = Buffer.alloc((row + 1) * height); let before = Buffer.alloc(row), now = Buffer.alloc(row); const tries = Array.from({ length: 5 }, () => Buffer.alloc(row));
   for (let y = 0; y < height; y++) {
@@ -123,7 +133,7 @@ export function writePng(file, { width, height, data }) {
   }
   const chunk = (name, body) => { const all = Buffer.alloc(body.length + 12); all.writeUInt32BE(body.length); all.write(name, 4, 'latin1'); body.copy(all, 8); all.writeUInt32BE(crc32(all.subarray(4, body.length + 8)), body.length + 8); return all; }, head = Buffer.alloc(13);
   head.writeUInt32BE(width, 0); head.writeUInt32BE(height, 4); head[8] = 8; head[9] = solid ? 2 : 6;
-  writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(raw, { level: 9, memLevel: 9 })), chunk('IEND', Buffer.alloc(0))]));
+  writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(raw, { level, memLevel: 9 })), chunk('IEND', Buffer.alloc(0))]));
 }
 
 /** Puts many small pictures on one sheet with a list, in the form the game reads (PictureSheet). all: [{ name, canvas, hinge: [x, y] in pixels, lift, picture: its pixels, if they are ready }]. solid: no clear pixels between them. */
