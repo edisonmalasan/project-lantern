@@ -251,7 +251,18 @@ In an hour of mixed play (guess): 90 Mobs, 10 chests at 10 Mobs' worth each, 60 
 
 ### Who sells what, steps 2 to 4
 
-Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's worth in the stage of the thing: 4, 6, 9 and 13 coins in stages 1 to 4. Coins are rounded up. Later people follow the same line.
+Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's worth. Coins are rounded up.
+
+**Which stage counts, for every price here and below:**
+
+1. **A thing that has a stage** (a weapon, a material, a special shot, whatever has [a recipe](#6-everything-else-you-can-make)) costs by **its own**, whoever sells it: 4, 6, 9, 13, 19, 28, 40 or 58 coins for one M in stages 1 to 8.
+2. **Everything else** (looks, maps, pictures, services) goes by **the step in which that Resident comes**, or in which they first sell it, if that is later:
+
+| Step | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| One M in coins | 6 | 9 | 13 | 13 | 19 | 28 | 40 |
+
+3. Where a row says "by the stage you have reached", that counts.
 
 | Who, step | Thing | M | Coins |
 |---|---|---|---|
@@ -265,9 +276,9 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 | | Pot of paint for 30 Blocks | 2 | 12 |
 | | **Washing Line** | 60 | 360 |
 | **Dot**, 3 | Notice board | 10 | 90 |
-| | A letter: a map to a chest nobody has opened | 10 | 90 |
+| | A letter: a map to a chest nobody has opened. *Sill's costs 190: 10 M at both, each by their own step, on purpose* | 10 | 90 |
 | **Hem**, 3 | A plain dye | 5 | 30 |
-| | Mirror | 10 | 60 |
+| | Mirror | 10 | 90 |
 | | One Outfit piece, three on show, others every day | 35 | 315 |
 | **Pling**, 4 | Another Tuning, the price of the thing's stage | 40 | 160, 240, 360, 520 |
 | | 10 Chime shots | 2.5 | 15 |
@@ -283,7 +294,7 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 
 ### Who sells what, steps 5 to 8
 
-Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 28, 40 and 58 coins in stages 5 to 8. Whatever has a recipe can also be made ([section 6](#6-everything-else-you-can-make)).
+Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which stage counts](#who-sells-what-steps-2-to-4) stands above. Whatever has a recipe can also be made ([section 6](#6-everything-else-you-can-make)).
 
 | Who, step | Thing | M | Coins |
 |---|---|---|---|
@@ -292,29 +303,29 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | | 20 [machine thread](machines-and-building.md#what-a-machines-thread-is) | 2 | 18 |
 | | A cart; a Padded Cart | 15; 25 | 135; 225 |
 | | 20 rails; 4 buffer, station or sprung rails | 5; 4 | 45; 36 |
-| | From step 7: 2 switch rails | 3 | 84 |
-| | From step 7, once all three Works are beaten: *Grease Book* | 60 | 2,400 |
+| | From step 7: 2 switch rails | 3 | 27 |
+| | From step 7, once all three Works are beaten: *Grease Book* | 60 | 1,680 |
 | | From step 7: any plate, eye, gate or 4 clips | 3 | 84 |
 | | The Spindle | 60 | 1,680 |
 | | From step 7a, **only in a World made before it:** Heart statue; Light statue | 40; 40 | 1,120; 1,120 |
 | | The same: a Mob statue, of an ordinary Mob whose notebook page is full | 40 | 1,120 |
-| **Trim**, 5 | Any change of your looks that you keep, by [the list of what Trim does](filling-gaps.md#how-you-look-the-colours-and-what-you-find-later-rows-1-117) | 5 | 45 |
-| **Tam**, 5 | 5 loose parts of one kind: cogs, springs or oil; from step 6 magnet iron; from step 7 tight springs at 28 coins each. Finished machines are Click's | 5 | 45 |
+| **Trim**, 5 | Any change of your looks that you keep, by [the list of what Trim does](filling-gaps.md#how-you-look-the-colours-and-what-you-find-later-rows-1-117) | 5 | 65 |
+| **Tam**, 5 | 5 loose parts of one kind: cogs, springs or oil; from step 6 magnet iron; from step 7 tight springs. Finished machines are Click's | 5 | 45; 30; 140 |
 | | 1 wheel part | 3 | 27 |
-| **Nibble**, 5 | Jar; cage for a small animal | 1; 4 | 9; 36 |
-| | *Gentle hands*, once your notebook has 10 kinds of small animals | 40 | 360 |
+| **Nibble**, 5 | Jar; cage for a small animal | 1; 4 | 6; 36 |
+| | *Gentle hands*, once your notebook has 10 kinds of small animals | 40 | 520 |
 | | From step 7a, **only in a World made before it:** a Nest, of any small animal in your notebook | 10 | 280 |
 | **Bob**, 5 | 3 fish crumbs | 4 | 24 |
 | | From step 8: *Brass-proof wrap* | 60 | 2,400 |
 | **Crumb**, 6 | 5 clearing chalk | 5 | 95 |
 | **Smudge**, 6 | Pot of paint for 30 Blocks, any of the 27 | 2 | 12 |
-| | 30 of a coating: Glowing, Swapped or Unseen | 4 | 76 |
+| | 30 of a coating: Glowing; Swapped or Unseen | 4 | 24; 36 |
 | | *Paint Thumb* | 40 | 760 |
 | | Wallpaper for 30 Blocks of wall, in 12 patterns, any of the 27 colours | 2 | 38 |
 | | A picture of a Biome you have been to, 3 × 2 | 10 | 190 |
-| **Mizzen**, 6 | A piece of Ship's furniture | 10 | 190 |
+| **Mizzen**, 6 | A piece of Ship's furniture | 10 | 60 |
 | | Ship's things, for looks: a steering wheel that turns, a bell, an anchor for the wall, a flag, a ship in a bottle | 10 | 190 |
-| **Sill**, 6 | A map to a chest nobody has opened | 10 | 190 |
+| **Sill**, 6 | A map to a chest nobody has opened. *Dot's costs 90: 10 M at both, each by their own step, on purpose* | 10 | 190 |
 | | A map to a small Biome you have not been in | 15 | 285 |
 | | A map to a rare find, a spare flame or a spare wick you have not taken. One a day | 30 | 570 |
 | **Oops**, 6 | 3 Poppers; 2 Big Poppers | 2; 3 | 12; 39 |
@@ -322,11 +333,11 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | | From step 7: a plunger | 5 | 140 |
 | | After Late Bloomer: 5 shells for the Street Cannon | 10 | 280 |
 | **Bellow**, 7a | 2 clearing bottles, or 2 of any sick ground | 5 | 140 |
-| | 20 clearing chalk | 15 | 420 |
+| | 20 clearing chalk | 12 | 336 |
 | | Wind machine; pair of home lamps | 30; 60 | 840; 1,680 |
 | **Turf**, 7a | Three clubs | 20 | 560 |
-| | 3 balls; 3 tees | 1; 1 | 28; 28 |
-| | Buttonhole and flag; kite peg | 3; 3 | 84; 84 |
+| | 3 balls; 3 tees | 1; 1 | 9; 9 |
+| | Buttonhole and flag; kite peg | 3; 3 | 27; 84 |
 | | One of Turf's four kites | 10 | 280 |
 | **Cork**, 7a | 100 special shots whose recipe you know, by the shot's stage | 20 | from 120 |
 | | Practice target: still; one that runs along 8 Blocks | 3; 10 | 84; 280 |
@@ -341,22 +352,22 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 2
 | | A prop from Cue's shelves that follows you | 15 | 420 |
 | | Goose whistle | 20 | 560 |
 | **Moss**, 7b | 20 lampcap soil | 2 | 56 |
-| | 5 spray spores | 5 | 140 |
-| | 4 cap cushions; a piece of Lampcap furniture | 3; 10 | 84; 280 |
+| | 5 spray spores | 5 | 30 |
+| | 4 cap cushions; a piece of Lampcap furniture | 3; 10 | 18; 60 |
 | | Swaps plants one for one, of the same stage, 20 a day | 0 | 0 |
-| **Jolly**, 7b | Hand bell | 20 | 560 |
+| **Jolly**, 7b | Hand bell | 20 | 180 |
 | | 5 paper hats; 10 handfuls of confetti | 2; 1 | 56; 28 |
 | | A string of 8 paper lanterns | 3 | 84 |
 | | A piece of party furniture | 10 | 280 |
 | | 3 fireworks in the shape of a boss | 5 | 140 |
-| **Presto**, 8a | Light potion | 5 | 200 |
+| **Presto**, 8a | Light potion | 5 | 30 |
 | | Plain crystal ring, for looks, in 7 stones | 10 | 400 |
 | | The hat | 20 | 800 |
 | | Lamp for Sharing | 30 | 1,200 |
 | **Auntie**, 8b | *Flat Teapot*, a kite | 10 | 400 |
 | | Family portrait, 4 × 3 | 10 | 400 |
-| **Old Year**, 8b | 5 wrapping paper | 2 | 80 |
-| | One of the 12 looks of any season, three on show, others every day | 35 | 1,400 |
+| **Old Year**, 8b | 5 wrapping paper | 2 | 12 |
+| | One of the 12 looks of any season, three on show, others every day | 35 | 315 |
 | | A decoration of any season | 5 | 200 |
 
 **One line for all weapons in a window** (Cork, Shoo, Presto): 60 Mobs' worth of the weapon's stage, as everywhere. **One line for all furniture:** 10 Mobs' worth a piece.
@@ -556,7 +567,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 5, Stove:* **Cake (12 slices)** (6 glowbuds, 4 lampcaps, 1 silt pearl).
 - *Later, step 8, Sewing Table:* **Paper mask (of a Mob you have unmasked; any dye)** (2 paper wings, 1 dye); **Wrapping paper (any dye)** → 5 (1 paper wing, 1 dye).
 - *Later, step 2, Workbench:* **Compass Pin (left or right of the start, and how far)** (2 brass bars, 1 snipper iron).
-- *Later, step 5, Workbench:* **Casting wick (one for each cast)** → 5 (1 great wick).
+- *Later, step 6, Workbench:* **Casting wick (one for each cast)** → 5 (1 great wick).
 - *Later, step 6, Workbench:* **Trouble lamp** (1 lamp, 4 Hush glass or green bronze).
 
 **Stage 3**
