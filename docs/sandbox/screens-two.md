@@ -360,7 +360,7 @@ One screen for all four: the chest's screen, with 40 places, its own picture at 
 | [x] What does not fit in my bag goes here                    |
 | [x] Drink, load and read from here                           |
 |--------------------------------------------------------------|
-| [Rest ][Glow ][Rope ][Tally][     ][     ][     ][     ]     |
+| [Rest ][Glow ][Rope ][Chalk][     ][     ][     ][     ]     |
 | [     ][     ][     ][     ][     ][     ][     ][     ]     |
 | (three more rows)                                            |
 |--------------------------------------------------------------|
@@ -448,9 +448,9 @@ You hold a thing and touch the water. A small card asks. **Nothing ever happens 
 
 ```
 +--------------------------------------------------------------+
-|  UNDO WATER                      in your hand: Rain Hat      |
+|  UNDO WATER                      in your hand: Newspaper Hat |
 |--------------------------------------------------------------|
-|  > Swap        Oven Mitts > [Rain Hat] > Winter Coat > ...   |
+|  > Swap        Oven Mitts > [Newspaper Hat] > Winter Coat .. |
 |                you get: Winter Coat. The Tuning stays        |
 |    Take apart  4 felt, 1 glass come back                     |
 |--------------------------------------------------------------|
@@ -721,7 +721,7 @@ These screens have no World behind them, so they use the whole width. Somebody w
 | **Let it choose** | "The Hush or the Crumble. You will find out" |
 | **The Hush** | "Things go pale and stop" |
 | **The Crumble** (step 6) | "Metal gives way under you" |
-| **Difficulty** | Five, in the words of the first sheet. *The Last Minute* only for those who have seen it |
+| **Difficulty** | Five, in the words of the first sheet. *Hardest* only for those who have seen it |
 
 **World settings** (step 5a). Each is one line with a tick and one sentence, and at the end "All as usual".
 

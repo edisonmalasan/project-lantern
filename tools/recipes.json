@@ -317,7 +317,7 @@
   {"make": "Hour hand", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Brass bar": 2, "Glass": 1}, "note": "time"},
   {"make": "Plumb line", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Lead pipe": 1, "Thread wax": 1}, "note": "depth"},
   {"make": "Ribbon gauge", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Cold iron": 2, "Paper wing": 2}, "note": "speed"},
-  {"make": "Tally", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Cold iron": 2, "Button": 4}, "note": "how many you beat"},
+  {"make": "Chalk Marks", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Cold iron": 2, "Button": 4}, "note": "how many you beat"},
   {"make": "Dinner bell", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Brass bar": 6, "Snipper iron": 4}, "first_world": true},
   {"make": "Big Popper", "count": 2, "at": "Workbench", "stage": 4, "needs": {"Blue copper": 1, "Lamp oil": 3}},
   {"make": "Street cannon", "count": 1, "at": "Workbench", "stage": 4, "needs": {"Blue copper": 10, "Cog": 6, "Riveted plate": 6}},
