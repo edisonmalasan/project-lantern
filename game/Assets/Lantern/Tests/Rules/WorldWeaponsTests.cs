@@ -590,8 +590,10 @@ namespace Lantern.Tests.Rules
             PutBox(reed, new Spot(162, Ground));
             int mob = Dummy(164);
             Mobs.Set(mob, Mobs[mob].Doing(act, now));
+            int tunes = 0;
+            reed.Guest.TunePlays += (owner, from) => tunes++;
             Fight(2);
-            Assert.IsNull(objects.Boxes.Of(1).TuneFrom);
+            Assert.AreEqual((0, 60_000), (tunes, Mobs[mob].Health));
             Mobs.Set(mob, Mobs[mob].Doing(MobAct.Goes, now));
             Fight(1);
             Assert.AreEqual(60_000 - 38, Mobs[mob].Health);
