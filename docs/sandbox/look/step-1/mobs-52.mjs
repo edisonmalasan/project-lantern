@@ -5,6 +5,8 @@ import { BRASS, BRASS_DARK } from './ground.mjs';
 import { CANVAS, DARK_WOOD, INK, IRON, LINEN, SLATE, TAU, WOOD, arc, bar, grain, knob, oval, put, rough, seam, stitches, times } from './things.mjs';
 
 const closed = l => [...l, l[0]], DIVE = blend(BRASS_DARK, UMBER, 0.45), COAT = times(blend(CANVAS, UMBER, 0.45), 0.8), SHADE = times(blend(LINEN, UMBER, 0.5), 0.8), SACK = times(blend(LINEN, UMBER, 0.55), 0.72), FELT = light('#6a5f57'), PAPER = blend(LINEN, C.fog, 0.35), CLOTH = (s, k = 46) => (x, y) => (1 + 0.1 * noise(x * 5 + s, y * 5, 780)) * (1 + 0.07 * Math.sin(x * k + y * 9) * Math.sin(y * k - x * 9));
+/** How much smaller the Moth Lamp is than it was drawn: its coat, its shade and its eye, not its moths. */
+export const SMALL = 0.9;
 /** t: what mobs.mjs shares: eye, rim, pale, minutes, DANGER, part, at. */
 export function second({ eye, rim, pale, minutes, DANGER, part, at }) {
   // ---------------------------------------------------------------- Silt Diver: a round old helmet that swims in silt with two spades for hands
@@ -107,14 +109,16 @@ export function second({ eye, rim, pale, minutes, DANGER, part, at }) {
 
   // ---------------------------------------------------------------- Their poses, from the spot on the ground under the middle
   const dive = (o, tilt, eyeFrame, hands) => [...hands.map(([s, turn]) => part('diver-hand', at(o, tilt, [s * 0.4, 0.4]), tilt + s * turn, s < 0 ? { sx: -1 } : {})), part('diver-helmet', o, tilt), part('diver-eye-' + eyeFrame, at(o, tilt, [0.14, -0.05]), tilt * 0.5)];
-  const lampPose = (tilt, eyeFrame, moths, back = 0) => { const top = [back, -1.84], o = at(top, tilt, [0, -0.13]); return [part('moth-body', [0, -0.2]), part('moth-shade', o, tilt), part('moth-shade-light-' + eyeFrame, at(o, tilt, [0.04, 0.235]), tilt * 0.4), ...moths]; };
+  /** Drawn at first with its shoes 0.2 over the ground; made a tenth smaller it floats at 0.1, so that it fits under a ceiling 2 high. */
+  const small = y => +(-0.1 + SMALL * (y + 0.2)).toFixed(3);
+  const lampPose = (tilt, eyeFrame, moths, back = 0) => { const top = [back, small(-1.84)], o = at(top, tilt, [0, -0.13 * SMALL]); return [part('moth-body', [0, -0.1]), part('moth-shade', o, tilt), part('moth-shade-light-' + eyeFrame, at(o, tilt, [0.04 * SMALL, 0.235 * SMALL]), tilt * 0.4), ...moths]; };
   const thief = (o, tilt, eyeFrame, legs, turn, danger) => { const hip = x => at(o, tilt, [x, 0.42]), hand = at(o, tilt, [0.22, 0.12]); return [...legs.map((a, k) => part('thief-leg', hip(k ? 0.14 : -0.2), a)), part('thief-body', o, tilt), part('thief-eye-' + eyeFrame, at(o, tilt, [0.19, -0.04]), tilt), part('thief-arm', hand, turn), ...(danger ? [part('thief-danger', at(hand, turn, [0, 0.4]), turn)] : [])]; };
-  const fly = (n, x, y, turn = 0) => part('moth-' + n, [x, y], turn), fan = (n, a, r) => part('moth-danger-' + n, [0.45 + Math.cos(a) * r, -1.5 + Math.sin(a) * r]);
+  const fly = (n, x, y, turn = 0) => part('moth-' + n, [x, y], turn), fan = (n, a, r) => part('moth-danger-' + n, [0.45 * SMALL + Math.cos(a) * r, small(-1.5) + Math.sin(a) * r]);
   return {
     draw: { 'diver-helmet': helmet, 'diver-hand': spade, 'diver-eye': diverEye, 'diver-bubble': bubbles, 'diver-danger': diverDanger, 'moth-body': coat, 'moth-shade': shade, 'moth-shade-light': shadeLight, moth: paperMoth, 'moth-danger': mothDanger, 'thief-body': sack, 'thief-leg': leg, 'thief-arm': arm, 'thief-eye': thiefEye, 'thief-luggage': luggage, 'thief-danger': grabDanger },
     posed: {
       'silt-diver': { usual: [part('diver-bubble-1', [-0.75, 0]), part('diver-bubble-2', [-0.1, 0]), part('diver-bubble-3', [0.6, 0])], warning: [part('diver-danger', [0, 0])], attack: (([a, b, ...rest]) => [a, b, part('diver-danger', [0, -0.62]), ...rest])(dive([0, -1.12], -4, 2, [[-1, -38], [1, -58]])), rest: dive([0, -0.58], 13, 3, [[-1, -60], [1, -99]]) },
-      'moth-lamp': { usual: lampPose(0, 1, [fly(1, -0.72, -1.95, -15), fly(2, 0.72, -2.1, 12), fly(1, 0.62, -1.3, 20)]), warning: lampPose(-24, 2, [fly(2, -0.66, -2.05, -10), fly(1, -0.2, -2.45, 8), fan(1, 0.45, 0.2)]), attack: lampPose(-40, 2, [fan(1, -0.35, 1.0), fan(2, 0.02, 1.35), fan(1, 0.4, 1.05), fan(2, 0.78, 1.4), fan(1, 1.15, 1.0)]), rest: lampPose(10, 3, []) },
+      'moth-lamp': { usual: lampPose(0, 1, [fly(1, -0.72 * SMALL, small(-1.95), -15), fly(2, 0.72 * SMALL, small(-2.1), 12), fly(1, 0.62 * SMALL, small(-1.3), 20)]), warning: lampPose(-24, 2, [fly(2, -0.66 * SMALL, small(-2.05), -10), fly(1, -0.2 * SMALL, small(-2.45), 8), fan(1, 0.45, 0.2)]), attack: lampPose(-40, 2, [fan(1, -0.35, 1.0), fan(2, 0.02, 1.35), fan(1, 0.4, 1.05), fan(2, 0.78, 1.4), fan(1, 1.15, 1.0)]), rest: lampPose(10, 3, []) },
       'button-thief': { usual: thief([0, -0.98], 4, 1, [16, -14], 10), warning: thief([-0.02, -1.01], -8, 2, [10, -6], -118, true), attack: thief([0.05, -0.965], 16, 2, [38, -20], -84, true), rest: thief([0, -0.99], 14, 1, [62, -40], 40), frozen: [part('thief-luggage', [0, 0])] }
     }
   };

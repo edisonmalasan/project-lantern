@@ -13,10 +13,10 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
 | (d) Six Mobs | 30 | 54 |
-| Later: weapons and tools in the hand | 26 | 38 |
+| (f) Weapons and tools in the hand | 31 | 48 |
 | Later: small signs | 6 | 13 |
 | Later: natural timber | 2 | 53 |
-| **All** | **207** | **728** |
+| **All** | **181** | **690** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -252,7 +252,7 @@ Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity 
 
 ## (d) The six Mobs of step 1
 
-Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheets, [mobs-group.png](mobs-group.png) for the first three (PASS) and [mobs-52.png](mobs-52.png) for the second three (11 of 16 parts PASS; the teeth of the Diver, the coat of the Moth Lamp and the body, eyes and legs of the Thief are drawn anew and with the Art Director, [again.png](again.png)), show all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
+Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheets, [mobs-group.png](mobs-group.png) for the first three (PASS) and [mobs-52.png](mobs-52.png) for the second three (PASS; after it the Moth Lamp was made a tenth smaller, so that it fits through a tunnel 2 high), show all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head. `node check-mobs.mjs` tests that no Mob is drawn more than 0.2 beyond its body in [mob-numbers.md](../../mob-numbers.md), while it stands or walks. The Silt Diver and the Downpipe hide then, so they are measured at rest.
 
 <!-- mobs -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -276,7 +276,7 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | `diver-eye` | Its front window with the eye: usual, narrow, half shut | 0.5 x 0.5 | 80 x 80 | middle | 3 | own light | #52 |  |
 | `diver-bubble` | Bubbles that break through the silt | 0.6 x 0.4 | 96 x 64 | foot | 3 | lit | #52 |  |
 | `diver-danger` | The spot where it bursts up: red, five teeth out of the ground, as wide as it hurts | 2.2 x 1.1 | 352 x 176 | foot | 1 | own light | #52 | In the attack it rises with the Diver, round its collar |
-| `moth-body` | Moth Lamp: its long coat | 0.7 x 1.7 | 112 x 272 | foot | 1 | lit | #52 | It floats 0.2 over the ground, its shoes hang |
+| `moth-body` | Moth Lamp: its long coat | 0.7 x 1.7 | 112 x 272 | foot | 1 | lit | #52 | It floats 0.1 over the ground, its shoes hang |
 | `moth-shade` | Its fringed lampshade | 1.2 x 0.8 | 192 x 128 | middle | 1 | lit | #52 |  |
 | `moth-shade-light` | The eye under its shade: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #52 |  |
 | `moth` | One paper moth, two beats of its wings | 0.4 x 0.4 | 64 x 64 | middle | 2 | lit | #52 |  |
@@ -330,42 +330,57 @@ In the Dim the clock's face keeps 0.36 of its light, as look.md says; `node chec
 | `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave. The hands turn round the middle of the face, 7.5 above the street; `parts` in view.json says where each hand's own turning point is | PASS |
 | `view-cave-far`, `view-cave-near` | Older halls under the city, seen through holes: slim pillars through the whole height, pointed arches at uneven heights, some broken. They join themselves sideways and up and down, and are laid from row 40 | PASS |
 
+## (f) Weapons and tools in the hand
+
+For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **25 of 31 names PASS; the Big Spark with its edge, the open Grumpy Box, the Walking Kettle with its leg and the rope shot are drawn anew and with the Art Director, [again.png](again.png). Not in the game.**
+
+- **How a held thing lies:** as today's blade: it points to the right, 0,0 is the hand, the edge that hits first is below. The game puts it where the blade is now, and the figures' moves turn it. What stays upright (candle, door knocker) is only moved, not turned.
+- **`holds.json`** says how each thing is carried while nobody strikes, and which parts belong to it. The angles count as `weapon` does in `lantern-motion.js`: 0 down, 90 ahead, 180 up. Today's 58 would push the long ones into the ground.
+- **Length comes from the reach** in [first-weapons.md](../../first-weapons.md), measured from the body; the hand is about 0.4 before it. A Stray Hand is 1.15 long from the hand, a Street Lamp 2.35. What is seen is never longer than what hits.
+- **How bright:** what is held, thrown or shot by a player is shown as its file is, wherever it is, because whoever holds it shines on it. What stands in the World by itself (planted Street Lamp, Grumpy Box, Walking Kettle, dust) takes the light of its place, as all other things do.
+- **Flames** are two pictures: behind, `...-edge`, white, which the game multiplies with the player's colour; before it the pale flame. So no flame ever gets a danger's colour.
+- **The Street Lamp's lamp** hangs by its ring and swings late. Planted, its bent end is 2.8 high; the glowing hook that all hooks have goes at 2.6.
+- **The Grumpy Box** stands before its spring and fist. While its tune plays the game turns the crank and shakes the box.
+
+<!-- hand -->
+| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
+|---|---|---|---|---|---|---|---|---|
+| `hand-scrap-pick` | Scrap pick | 1.1 x 1 | 176 x 160 | hand | 1 | lit | #41 | 0,0 is 0.24 from the left, 0.5 from the top |
+| `hand-bell-pick` | Bell pick | 1.1 x 1 | 176 x 160 | hand | 1 | lit | #41 #51 | 0,0 is 0.24 from the left, 0.5 from the top |
+| `hand-axe` | Axe | 1.2 x 0.7 | 192 x 112 | hand | 1 | lit | #41 | 0,0 is 0.24 from the left, 0.24 from the top |
+| `hand-snipper-axe` | Snipper axe | 1.2 x 0.9 | 192 x 144 | hand | 1 | lit | #51 | 0,0 is 0.24 from the left, 0.4 from the top |
+| `hand-snipper-hammer` | Snipper hammer | 1.1 x 0.8 | 176 x 128 | hand | 1 | lit | #51 | 0,0 is 0.24 from the left, 0.4 from the top |
+| `hand-stray-hand` | Stray Hand: the hand of a large clock | 1.55 x 0.4 | 248 x 64 | hand | 1 | lit | #49 | 0,0 is 0.34 from the left, 0.2 from the top |
+| `stray-hand-outline` | The pale outline on the third hit | 1.55 x 0.4 | 248 x 64 | hand | 1 | own light | #49 | 0,0 is 0.34 from the left, 0.2 from the top |
+| `hand-springbow` | Springbow: loose, then after each of its three clicks | 1.05 x 1.1 | 168 x 176 | hand | 4 | lit | #49 | 0,0 is 0.33 from the left, 0.55 from the top |
+| `bolt` | Its bolt | 0.7 x 0.25 | 112 x 40 | middle | 1 | lit | #49 | Points to the right. Also stuck in a Block for 3 s |
+| `bolt-rope` | Rope shot | 0.8 x 0.6 | 128 x 96 | middle | 1 | lit | #49 #51 |  |
+| `hand-pocket-candle` | Pocket Candle, without its flame | 0.7 x 0.5 | 112 x 80 | hand | 1 | lit | #49 | 0,0 is 0.14 from the left, 0.34 from the top. Stays upright |
+| `candle-flame` | Its flame: on the candle, in the air, on a Block | 0.3 x 0.45 | 48 x 72 | foot | 3 | own light | #49 |  |
+| `candle-flame-edge` | Its edge | 0.3 x 0.45 | 48 x 72 | foot | 3 | own light | #49 | Lies behind its pale one, in the player's colour: the game multiplies |
+| `candle-big` | Its Big Spark, as big as you are | 1.2 x 1.5 | 192 x 240 | middle | 2 | own light | #49 |  |
+| `candle-big-edge` | Its edge | 1.2 x 1.5 | 192 x 240 | middle | 2 | own light | #49 | Lies behind its pale one, in the player's colour: the game multiplies |
+| `hand-street-lamp` | Street Lamp: the post, also as it stands in the ground | 3.1 x 0.7 | 496 x 112 | hand | 1 | lit | #53 | 0,0 is 0.65 from the left, 0.2 from the top. Planted: turned a quarter to the left, its foot 0.1 in the ground |
+| `hand-street-lamp-head` | Its lamp, which hangs from the bent end and swings late | 0.5 x 0.65 | 80 x 104 | top | 1 | lit | #53 | 0,0 is the ring it hangs by, 0.06 from the top |
+| `hand-street-lamp-light` | The light in it | 0.5 x 0.65 | 80 x 104 | top | 1 | own light | #53 |  |
+| `nine-skips-stone` | Nine Skips: the stone, with 0, 1, 2 and 3 rings | 0.55 x 0.4 | 88 x 64 | middle | 4 | lit | #53 | One ring more after skip 3, 6 and 9; the number stands beside it |
+| `hand-low-note` | Low Note: tuning fork | 1.45 x 0.4 | 232 x 64 | hand | 1 | lit | #53 | 0,0 is 0.3 from the left, 0.2 from the top |
+| `low-note-dust` | Dust that jumps along its line | 0.5 x 0.45 | 80 x 72 | foot | 3 | lit | #53 |  |
+| `hand-baton` | The baton of Flock | 0.95 x 0.2 | 152 x 32 | hand | 1 | lit | #54 | 0,0 is 0.16 from the left, 0.1 from the top |
+| `grumpy-box-stand` | Grumpy Box: waits, open, sulks | 1.1 x 1.5 | 176 x 240 | foot | 3 | lit | #54 | Its lid is 1 high: that is where you stand |
+| `grumpy-box-crank` | Its crank: it turns while the tune plays | 0.4 x 0.4 | 64 x 64 | middle | 1 | lit | #54 | On its right side, 0.45 high |
+| `grumpy-box-fist` | Its fist, to the right | 0.6 x 0.6 | 96 x 96 | wrist | 1 | lit | #54 | 0,0 is the wrist, 0.08 from the left. Fist and spring lie behind the box |
+| `grumpy-box-spring` | One piece of its spring | 0.3 x 0.3 | 48 x 48 | middle | 1 | lit | #54 | Repeated; pressed together or pulled apart by its length |
+| `hand-doorknocker` | Doorknocker: the face, on the fist | 0.45 x 0.6 | 72 x 96 | hand | 1 | lit | #54 | 0,0 is 0.12 from the left, 0.32 from the top. Stays upright |
+| `hand-doorknocker-ring` | Its ring: hangs, and flies forward with each knock | 0.5 x 0.55 | 80 x 88 | top | 1 | lit | #54 | 0,0 is its joint in the mouth, 0.07 from the top |
+| `door-of-light` | The door it opens in its target | 0.5 x 1 | 80 x 160 | middle | 1 | own light | #54 |  |
+| `kettle` | Walking Kettle: usual, whistling | 1 x 1 | 160 x 160 | middle | 2 | lit | #56 |  |
+| `kettle-leg` | One leg | 0.3 x 0.45 | 48 x 72 | top | 1 | lit | #56 | 0,0 is the hip, 0.05 from the top |
+<!-- /hand -->
+
 ## Later, after the four groups
 
 Needed in step 1 too, and drawn after (d), in this order. Sizes are a first guess.
-
-### Weapons and tools in the hand
-
-<!-- later-hand -->
-| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
-|---|---|---|---|---|---|---|---|---|
-| `hand-scrap-pick` | Scrap pick | 0.9 x 0.9 | 144 x 144 | middle | 1 | lit | #41 |  |
-| `hand-bell-pick` | Bell pick | 0.9 x 0.9 | 144 x 144 | middle | 1 | lit | #41 #51 |  |
-| `hand-axe` | Axe | 0.8 x 0.9 | 128 x 144 | middle | 1 | lit | #41 |  |
-| `hand-snipper-axe` | Snipper axe | 0.8 x 0.9 | 128 x 144 | middle | 1 | lit | #51 |  |
-| `hand-snipper-hammer` | Snipper hammer | 0.7 x 0.9 | 112 x 144 | middle | 1 | lit | #51 |  |
-| `hand-stray-hand` | Stray Hand | 0.4 x 1.7 | 64 x 272 | middle | 1 | lit | #49 |  |
-| `stray-hand-outline` | The pale outline on the third hit | 0.4 x 1.7 | 64 x 272 | middle | 1 | own light | #49 |  |
-| `hand-springbow` | Springbow, its spring in three steps | 0.9 x 0.8 | 144 x 128 | middle | 3 | lit | #49 |  |
-| `bolt` | Its bolt | 0.6 x 0.15 | 96 x 24 | middle | 1 | lit | #49 |  |
-| `bolt-rope` | Rope shot | 0.7 x 0.2 | 112 x 32 | middle | 1 | lit | #49 #51 |  |
-| `hand-pocket-candle` | Pocket Candle | 0.5 x 0.6 | 80 x 96 | middle | 1 | lit | #49 |  |
-| `candle-flame` | Its flame. The game adds the player's colour | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #49 |  |
-| `candle-big` | Its Big Spark | 0.8 x 0.8 | 128 x 128 | middle | 2 | own light | #49 |  |
-| `hand-street-lamp` | Street Lamp, also as it stands in the ground | 0.8 x 3 | 128 x 480 | middle | 1 | lit | #53 |  |
-| `hand-street-lamp-light` | Its light | 0.8 x 3 | 128 x 480 | middle | 1 | own light | #53 |  |
-| `nine-skips-stone` | Nine Skips: the stone, with 0, 3, 6 and 9 rings | 0.5 x 0.3 | 80 x 48 | middle | 4 | lit | #53 |  |
-| `hand-low-note` | Low Note: tuning fork | 0.4 x 1.4 | 64 x 224 | middle | 1 | lit | #53 |  |
-| `low-note-dust` | Dust that jumps along its line | 0.5 x 0.4 | 80 x 64 | middle | 3 | lit | #53 |  |
-| `hand-baton` | The baton of Flock | 0.7 x 0.2 | 112 x 32 | middle | 1 | lit | #54 |  |
-| `grumpy-box-stand` | Grumpy Box: shut, open | 1 x 1 | 160 x 160 | middle | 2 | lit | #54 |  |
-| `grumpy-box-fist` | Its fist | 0.6 x 0.6 | 96 x 96 | middle | 1 | lit | #54 |  |
-| `grumpy-box-spring` | One piece of its spring | 0.4 x 0.3 | 64 x 48 | middle | 1 | lit | #54 |  |
-| `hand-doorknocker` | Doorknocker | 0.6 x 0.6 | 96 x 96 | middle | 1 | lit | #54 |  |
-| `door-of-light` | The door it opens in its target | 0.4 x 0.9 | 64 x 144 | middle | 1 | own light | #54 |  |
-| `kettle` | Walking Kettle: usual, whistling | 0.9 x 0.8 | 144 x 128 | middle | 2 | lit | #56 |  |
-| `kettle-leg` | One leg | 0.2 x 0.4 | 32 x 64 | middle | 1 | lit | #56 |  |
-<!-- /later-hand -->
 
 ### Small signs
 
@@ -401,6 +416,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. With them now: the Mobs of #52.
+**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. Of group (f) 25 of 31. With them now: the other six.
 
-**Next:** what is held in the hand.
+**Next:** small signs, then natural timber.
