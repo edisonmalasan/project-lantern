@@ -41,14 +41,17 @@ namespace Lantern.Rules
         // The rectangle the caller named. Nothing yet: a width of 0.
         private Spot corner;
         private int width, height;
+        // What of it is in the World, up to but without inRight and inTop. Empty when one of these is not past the other.
+        private int inLeft, inBottom, inRight, inTop;
 
-        // The Spots worked on: the named rectangle and all round it from where light could come, but only in the World.
+        // The Spots worked on: that, and all round it from where light could come, but only in the World.
         private int left, bottom, across, up;
         // How far round, and how strong the daylight was.
         private int margin, sky;
         // For each of these Spots: what light loses as it leaves it, what the World itself shines there, and how
-        // bright it is there.
-        private int[] take, own, level;
+        // bright it is there. The arrays only grow: beyond the first count places they hold what is left of before.
+        private int count;
+        private int[] take = new int[0], own = new int[0], level = new int[0];
         // The caller's sources, kept from one call to the next so that a frame makes no garbage.
         private readonly List<LightSource> shining = new List<LightSource>();
         // What they shine, by Spot.
@@ -70,7 +73,8 @@ namespace Lantern.Rules
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.skyFrom = skyFrom;
             var kinds = (BlockKind[])Enum.GetValues(typeof(BlockKind));
-            glow = new int[kinds.Length];
+            // By the kind's number: as long as the highest one, which GetValues puts last, so that a gap does no harm.
+            glow = new int[(int)kinds[kinds.Length - 1] + 1];
             foreach (BlockKind kind in kinds)
             {
                 int reach = glowOf == null ? 0 : glowOf(kind);
@@ -101,10 +105,18 @@ namespace Lantern.Rules
 
             shining.Clear();
             shining.AddRange(sources); // Throws if there are none at all.
+            // The one place where the named rectangle is cut to the World. Its far end can be more than an int holds,
+            // so it is found in long; what is left is small, and nothing after this can overflow.
+            int fromLeft = Math.Max(corner.X, 0), fromBottom = Math.Max(corner.Y, 0);
+            int toRight = (int)Math.Min((long)corner.X + width, world.Width);
+            int toTop = (int)Math.Min((long)corner.Y + height, world.Height);
+            (inLeft, inBottom, inRight, inTop) = (fromLeft, fromBottom, toRight, toTop);
+
             int skyNow = daylight == 0 ? 0 : (daylight + 1) * Air;
             int most = Math.Max(skyNow, mostGlow);
             foreach (LightSource source in shining)
-                most = Math.Max(most, source.Strength);
+                if (Reaches(source))
+                    most = Math.Max(most, source.Strength);
             // No light goes further than one Spot for each ten of its strength. Never look less far round than a
             // lamp needs, or the first one placed would have everything worked out again.
             int needed = Math.Max(most, LightSource.LampStrength) / Air;
@@ -134,8 +146,8 @@ namespace Lantern.Rules
                 return default;
             WorkOut(fromX, fromY, toX, toY);
             // Only what of it is in the named rectangle.
-            int x = Math.Max(left + fromX, corner.X), y = Math.Max(bottom + fromY, corner.Y);
-            int wide = Math.Min(left + toX + 1, corner.X + width) - x, high = Math.Min(bottom + toY + 1, corner.Y + height) - y;
+            int x = Math.Max(left + fromX, inLeft), y = Math.Max(bottom + fromY, inBottom);
+            int wide = Math.Min(left + toX + 1, inRight) - x, high = Math.Min(bottom + toY + 1, inTop) - y;
             return wide > 0 && high > 0 ? (new Spot(x, y), wide, high) : default;
         }
 
@@ -147,10 +159,22 @@ namespace Lantern.Rules
         {
             get
             {
-                if (spot.X < corner.X || spot.X >= corner.X + width || spot.Y < corner.Y || spot.Y >= corner.Y + height)
+                long x = (long)spot.X - corner.X, y = (long)spot.Y - corner.Y;
+                if (x < 0 || x >= width || y < 0 || y >= height)
                     throw new ArgumentOutOfRangeException(nameof(spot), spot, "Not worked out: it is outside the named rectangle.");
-                return Holds(spot) ? Math.Min(level[IndexOf(spot)], Full) : 0;
+                return world.Contains(spot) ? Math.Min(level[IndexOf(spot)], Full) : 0;
             }
+        }
+
+        // Whether it can shine as far as what is in the World of the named rectangle. Outside the World it shines
+        // nowhere, and then it need not be looked for.
+        private bool Reaches(LightSource source)
+        {
+            if (!world.Contains(source.At))
+                return false;
+            int x = Math.Max(Math.Max(inLeft - source.At.X, source.At.X - (inRight - 1)), 0);
+            int y = Math.Max(Math.Max(inBottom - source.At.Y, source.At.Y - (inTop - 1)), 0);
+            return Math.Max(x, y) <= (source.Strength - 1) / Air;
         }
 
         private bool Holds(Spot spot) => spot.X >= left && spot.X < left + across && spot.Y >= bottom && spot.Y < bottom + up;
@@ -159,21 +183,27 @@ namespace Lantern.Rules
 
         private void ReadEverything()
         {
-            left = Math.Max(corner.X - margin, 0);
-            bottom = Math.Max(corner.Y - margin, 0);
-            across = Math.Max(Math.Min(corner.X + width + margin, world.Width) - left, 0);
-            up = Math.Max(Math.Min(corner.Y + height + margin, world.Height) - bottom, 0);
-            if (take == null || take.Length != across * up)
+            left = bottom = across = up = 0;
+            // Nothing of the named rectangle in the World: nothing to read, whatever lies round it.
+            if (inRight > inLeft && inTop > inBottom)
             {
-                take = new int[across * up];
-                own = new int[across * up];
-                level = new int[across * up];
+                left = Math.Max(inLeft - margin, 0);
+                bottom = Math.Max(inBottom - margin, 0);
+                across = Math.Min(inRight + margin, world.Width) - left;
+                up = Math.Min(inTop + margin, world.Height) - bottom;
             }
-            for (int i = 0; i < take.Length; i++)
+            count = across * up;
+            if (take.Length < count)
+            {
+                take = new int[count];
+                own = new int[count];
+                level = new int[count];
+            }
+            for (int i = 0; i < count; i++)
                 Read(new Spot(left + i % across, bottom + i / across), out take[i], out own[i]);
 
             seen.Clear();
-            if (take.Length == 0)
+            if (count == 0)
                 return;
             Chunk first = Chunk.Of(new Spot(left, bottom)), last = Chunk.Of(new Spot(left + across - 1, bottom + up - 1));
             for (int y = first.Y; y <= last.Y; y++)
