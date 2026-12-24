@@ -435,7 +435,7 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 
 #### Names of the looks
 
-By the Writer, 2026-12-24. The names are checked. **Where each is found is a proposal.** "Chest" means the Biome's own chest.
+By the Writer, 2026-12-24. The names are checked. **Where each is found is a proposal.** "Chest" means any chest that stands there, never one of the six locked Biome chests. A World has only a few chests in some of these places (the Old Tramway, the Salt Galleries), so "certain at the 50th" is too far away for a chest: the Game Designer sets that number.
 
 **Coat and top at the start (12 each):** Butter, Biscuit, Mustard, Pear, Sage, Fern, Mint, Pond, Sky, Kite Blue, Slate, Cocoa. Their colours are in the [colour list](machines-and-building.md#the-27-colours).
 
