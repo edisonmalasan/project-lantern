@@ -429,9 +429,9 @@ I compared the bosses and weapons with QA's list of Terraria's bosses and loved 
 
 ## 10. The attacks of steps 2 to 4 in numbers
 
-Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Old Hush has his own numbers in `BellSettings.asset`; times 20 is the new scale. What each attack looks like and how you answer it stands in sections 3 and 4 and in [the boss plan](../plan-bosses.md#5-the-cards). `python tools/balance.py` checks that each hit is the stage's normal or heavy one and that its warning is long enough.
+Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Old Hush has his own numbers in `BellSettings.asset`, and those win; his four lines here are copied from it, in the damage of stage 2, so that his pair can be checked. What each attack looks like and how you answer it stands in sections 3 and 4 and in [the boss plan](../plan-bosses.md#5-the-cards). `python tools/balance.py` checks that each hit is the stage's normal or heavy one and that its warning is long enough.
 
-**The same for all four:**
+**The same for all:**
 
 - First attack 1.5 s after the boss wakes, 1 s of rest after each, as with Old Hush. Below half health the rest is 0.8 s. The same attack never comes three times in a row.
 - **A Boss Part has a quarter of its boss's health,** as the Clapper has, and grows with the number of players in the same way.
@@ -445,7 +445,7 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | Lost Property | Heap | 1.0 | heavy 68 | Rolls through everything at 10 a second, 5 high, to the edge of the place | 2.0, dizzy |
 | Lost Property | Drop, from its umbrellas | 0.8 | heavy 68 | Floats 8 up, follows you at 5 a second, falls. 5 wide | 1.5, stuck |
 | Lost Property | Stamp, from its boots | 0.6 | 34 | Four boots in a line, 0.3 s apart, each 2 wide | 1.0 |
-| Lost Property | Splinters, after glass | 0.7 | 34 | A ring 6 wide. Comes when it has lost 150 health within 3 s | 1.0 |
+| Lost Property | Splinters | 0.7 | 34 | After glass. A ring 6 wide. Comes when it has lost 150 health within 3 s | 1.0 |
 | Neverback | Lap | 1.2 | heavy 68 | Once round the room, about 90 Blocks, at 16 a second. 3 high | 1.0 |
 | Neverback | Shed | 0.7 | 34 | Six spines, each mark 1 wide, 3 Blocks free between two | 0.8 |
 | Neverback | Pounce | 0.8 | heavy 68 | 5 wide, falls 24 a second | 1.6 |
@@ -453,6 +453,10 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | The Little Minute | Wheel | 1.0 | heavy 84 | 7 high, rolls 11 a second. The gap in its rim is 3 wide | 1.2 |
 | The Little Minute | Net | 0.9 | 42 | A ring 8 wide that closes in 1.0 s. Gap 3, alone 5 | 1.0 |
 | The Little Minute | Rain | 0.8 | 42 | Seven lines, each 1 wide, 3.5 apart | 1.0 |
+| Old Hush | Slam | 0.7 | 26 | Falls in 0.15 s; a wave 0.5 high runs along the floor both ways at 11 a second | 1.2 |
+| Old Hush | Sweep | 0.6 | 26 | Across the room at 20 a second, 0.1 above the floor | 0.4 |
+| Old Hush | Toll | 0.9 | 26 | Three rings, 0.6 s apart, 8 a second, 18 far. The gap is 45 degrees | 0.8 |
+| Old Hush | Snare | 1.0 | heavy 52 | Holds one of you for 4 s, then hurts. Once in 20 s, never when alone | 0 |
 
 **What else each needs**
 
