@@ -15,7 +15,9 @@ namespace Lantern.Rules
         Timber = 4,
         BrassOre = 5,
         Lamp = 6,
-        StrayHand = 7
+        StrayHand = 7,
+        HardStone = 8,
+        ColdIronOre = 9
     }
 
     /// <summary>The pages of the bag, in the order in which sorting puts them.</summary>
@@ -44,7 +46,9 @@ namespace Lantern.Rules
             new Item(ItemKind.Timber, "Timber", ItemGroup.Block, 1, Many, BlockKind.Timber),
             new Item(ItemKind.BrassOre, "Brass ore", ItemGroup.Material, 2, Many, BlockKind.BrassOre),
             new Item(ItemKind.Lamp, "Lamp", ItemGroup.Block, 1, Many),
-            new Item(ItemKind.StrayHand, "Stray Hand", ItemGroup.Weapon, 1, Some)
+            new Item(ItemKind.StrayHand, "Stray Hand", ItemGroup.Weapon, 1, Some),
+            new Item(ItemKind.HardStone, "Hard stone", ItemGroup.Block, 1, Many, BlockKind.HardStone),
+            new Item(ItemKind.ColdIronOre, "Cold iron ore", ItemGroup.Material, 3, Many, BlockKind.ColdIronOre)
         };
 
         public readonly ItemKind Kind;

@@ -22,7 +22,7 @@ Set by the user on 2026-12-23, 23:48, and again in the same words on 2026-12-24,
 
 | # | Must be true | Now |
 |---|---|---|
-| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | Seven new sheets are in since 2026-12-24. The Game Designer closes what is left (`filling-gaps.md`), then QA checks the whole list again |
+| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | Written: the last gaps are closed in [filling the gaps](sandbox/filling-gaps.md). **Not yet confirmed:** QA checks the whole list again |
 | 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets, and its rules are being written and tested without Unity (#58, #41) |
 | 3 | Every ticket was reviewed by a role that did not write it, against the spec and our standards | Every ticket |
 | 4 | QA passed every step in the running game: 0 serious faults | Waits for Unity |

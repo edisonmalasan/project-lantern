@@ -1,0 +1,27 @@
+namespace Lantern.Rules
+{
+    /// <summary>Why a Block may not be dug or placed. The numbers are sent: never change one.</summary>
+    public enum Refusal : byte
+    {
+        /// <summary>It may.</summary>
+        None = 0,
+        TooFar = 1,
+        /// <summary>The edge of the World, the shell of a handmade place, or a Spot the game keeps as it is.</summary>
+        Protected = 2,
+        /// <summary>There is no Block to dig.</summary>
+        NothingThere = 3,
+        PickTooWeak = 4,
+        /// <summary>A Block is there already.</summary>
+        Taken = 5,
+        /// <summary>No Block beside it and no wall behind it.</summary>
+        NothingToHoldOn = 6,
+        /// <summary>A player or Mob stands where the Block would be.</summary>
+        SomebodyThere = 7,
+        /// <summary>Air, a Frame, or something this game does not know.</summary>
+        CannotBePlaced = 8,
+        /// <summary>Another Block is there now than the one the player saw.</summary>
+        Changed = 9,
+        /// <summary>This request, or a later one of the same player, was answered before.</summary>
+        AlreadyAnswered = 10
+    }
+}

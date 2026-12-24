@@ -11,7 +11,8 @@ namespace Lantern.Tests.Rules
         public void TheNumbersInSavedBagsNeverChange()
         {
             Assert.AreEqual(
-                new[] { "None=0", "Stone=1", "Rubble=2", "Silt=3", "Timber=4", "BrassOre=5", "Lamp=6", "StrayHand=7" },
+                new[] { "None=0", "Stone=1", "Rubble=2", "Silt=3", "Timber=4", "BrassOre=5", "Lamp=6", "StrayHand=7",
+                    "HardStone=8", "ColdIronOre=9" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 

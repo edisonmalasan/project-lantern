@@ -1,0 +1,70 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// Only on the Host: decides, one after the other, every request to dig or place, also those of the Host's own
+    /// player, and changes the World.
+    /// </summary>
+    public sealed class BlockHost
+    {
+        private readonly World world;
+        private readonly Predicate<Spot> isProtected;
+        // The last request of each player that was answered.
+        private readonly Dictionary<int, int> answered = new Dictionary<int, int>();
+
+        /// <summary>
+        /// How far a player may be from where the Host sees them. What the Host sees is older, by the way the message
+        /// took and by the smoothing of the picture.
+        /// </summary>
+        private const float Behind = 3f;
+
+        /// <summary>isProtected names Spots that must stay as they are, such as those under a chest.</summary>
+        public BlockHost(World world, Predicate<Spot> isProtected = null)
+        {
+            this.world = world;
+            this.isProtected = isProtected;
+        }
+
+        /// <summary>
+        /// player is a number of the caller's choice. seen is where the Host sees that player, and others is everybody
+        /// else near by, Mobs too, and never null.
+        /// </summary>
+        public BlockAnswer Decide(int player, BlockRequest request, Body seen, IEnumerable<Body> others)
+        {
+            if (others == null)
+                throw new ArgumentNullException(nameof(others));
+
+            Refusal refusal = Judge(player, request, seen, others);
+            Block before = world[request.Spot];
+            if (refusal != Refusal.None)
+                return new BlockAnswer(request.Number, request.Spot, refusal, before);
+
+            world[request.Spot] = request.IsDig ? before.Dug() : before.Placed(request.Kind, request.Shape);
+            return new BlockAnswer(request.Number, request.Spot, Refusal.None, world[request.Spot], before.Kind);
+        }
+
+        private Refusal Judge(int player, BlockRequest request, Body seen, IEnumerable<Body> others)
+        {
+            if (answered.TryGetValue(player, out int last) && request.Number <= last)
+                return Refusal.AlreadyAnswered;
+            answered[player] = request.Number;
+
+            if (!seen.IsWithin(Behind, request.FromX, request.FromY))
+                return Refusal.TooFar;
+            var there = new Body(request.FromX, request.FromY, seen.Width, seen.Height);
+            if (!request.IsDig)
+                return Placing.MayPlace(world, request.Spot, request.Kind, request.Shape, there, others, isProtected);
+
+            Refusal refusal = Digging.MayDig(world, request.Spot, request.Pick, there, isProtected);
+            return refusal == Refusal.None && !IsSame(world[request.Spot], request.Seen) ? Refusal.Changed : refusal;
+        }
+
+        // A Block that an evil or a machine changed meanwhile is still the one the player saw.
+        private static bool IsSame(Block a, Block b) => a.Kind == b.Kind && a.Shape == b.Shape && a.IsPlaced == b.IsPlaced;
+
+        /// <summary>The player has left. If they come back, their requests are counted from the start again.</summary>
+        public void Forget(int player) => answered.Remove(player);
+    }
+}

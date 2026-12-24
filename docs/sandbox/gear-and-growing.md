@@ -113,7 +113,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 
 | Tool | Power | What is different | Made from, or where | Step |
 |---|---|---|---|---|
-| **Mole Mitts** | 6 | A pair of iron gloves. Twice as fast as the pick, **reach 2** instead of 5. For shafts straight ahead | Salvage Crane, 1 in 50, or 60 magnet iron and 10 thunder tin | 7 |
+| **Shovel Gloves** | 6 | A pair of iron gloves. Twice as fast as the pick, **reach 2** instead of 5. For shafts straight ahead | Salvage Crane, 1 in 50, or 60 magnet iron and 10 thunder tin | 7 |
 | **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron | 7, 8, 8 |
 | **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a wasp in a jar | The Long Ruler gives it, 1 in 5, certain at the 10th | 8 |
 
@@ -296,8 +296,8 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 
 | Step | Name | From | New in it |
 |---|---|---|---|
-| 0 | seven small things, each against one effect | *Oven Mitts* (Burning), *Rain Hat* (Wet), *Winter Coat* (Cold), *Butter Dish* (Stuck), *Chalk Bag* (Slipping), *Good Match* (Faint), *Door Hook* (Open) | That effect does nothing to you |
-| 1 | **Rainy Day** | Rain Hat + Winter Coat | – |
+| 0 | seven small things, each against one effect | *Oven Mitts* (Burning), *Newspaper Hat* (Wet), *Winter Coat* (Cold), *Butter Dish* (Stuck), *Chalk Bag* (Slipping), *Good Match* (Faint), *Door Hook* (Open) | That effect does nothing to you |
+| 1 | **Rainy Day** | Newspaper Hat + Winter Coat | – |
 | 1 | **Kitchen Drawer** | Oven Mitts + Butter Dish | – |
 | 1 | **Front Door** | Good Match + Door Hook + Chalk Bag | – |
 | 2 | **Weather House** | Rainy Day + Kitchen Drawer + Front Door | All seven. **From a boss, half as long instead of nothing** |
@@ -309,7 +309,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 |---|---|---|
 | When | *Hour hand* (time), *Moon Glass* (the dial's face), *Small Vane* (wind, weather) | **Almanac** |
 | Where | *Plumb line* (depth), *Compass Pin* (left and right of the start), *Ribbon gauge* (speed) | **Street Plan** |
-| Who | *Tally* (this Mob, beaten), *Head Count* (Mobs near), *Peep Glass* (a rare Mob or golden animal near) | **Guest List** |
+| Who | *Chalk Marks* (this Mob, beaten), *Head Count* (Mobs near), *Peep Glass* (a rare Mob or golden animal near) | **Guest List** |
 | What | *Float Bell* (fishing number), *Damage Dial* (damage a second), *Ore Whistle* (the best ore within a screen) | **Toolbox Lid** |
 
 | Step | Name | From | New in it |
@@ -328,7 +328,7 @@ Those that the trees need, and one for every job that nobody did yet.
 |---|---|---|---|---|
 | *Duckboards* | moving | above | Silt Rises trunks, 1 in 25 | 5 |
 | *Oven Soles* | moving | above | Furnace Cook, 1 in 25 | 8 |
-| *Oven Mitts, Rain Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50. *Winter Coat*: The Grand Wardrobe, or Frost Porter 1 in 100 | 6, 7 |
+| *Oven Mitts, Newspaper Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50. *Winter Coat*: The Grand Wardrobe, or Frost Porter 1 in 100 | 6, 7 |
 | *Class Pins*, four | trade | 8% more damage with your Class, and its Tether move is ready a third sooner | Long Patience: each player chooses one. The others by undo water | 6 |
 | *Full Row* | trade | All four Pins joined: 8% for whatever you hold | Joining Bench | 8 |
 | *Second Wrist* | trade | Dig and place 15% faster | Locked chests of the Deep Halls | 5 |
@@ -458,7 +458,7 @@ Shot has special shots, Spark has Light. **A flask coats your blade, your baton 
 | **Rust** | Open | 2 patina, or 2 Hush dust |
 | **Puddle** | Wet | 1 lead pipe, 1 siltweed |
 | **Jingle** | Mobs drop a fifth more coins | 2 buttons, 1 claim ticket |
-| **Confetti** | Confetti. Everybody should have it once | 1 paper wing, 1 felt |
+| **Paper Snow** | A cloud of small paper bits. Everybody should have it once | 1 paper wing, 1 felt |
 
 ### Lines: whips that mark
 
@@ -512,9 +512,9 @@ Furniture that helps. **Two kinds: those that work while you are near** (within 
 | # | Thing | Kind | What it does | Made from | Step |
 |---|---|---|---|---|---|
 | 1 | **Street Fire** | near | 1% health every 4 s. Not within 5 s after a hit | 6 timber, 2 Scrap, 1 lamp oil | 5 |
-| 2 | **Warm Window** (hangs) | near | A heal gives a tenth more | 4 glass, 1 lamp, 4 glowbuds | 5 |
+| 2 | **Lit Window** (hangs) | near | A heal gives a tenth more | 4 glass, 1 lamp, 4 glowbuds | 5 |
 | 3 | **Umbrella Stand** | near | 5% more Armour, at least 2 | 4 cold iron, 1 claim ticket | 5 |
-| 4 | **Grindstone** | touch | Steel and Lines: every tenth hit counts as a Clean Hit | 20 stone, 4 cold iron | 5 |
+| 4 | **Sharp Wheel** | touch | Steel and Lines: every tenth hit counts as a Clean Hit | 20 stone, 4 cold iron | 5 |
 | 5 | **Button Tin** | touch | 1 special shot in 5 is not used up | 10 buttons, 4 cold iron | 5 |
 | 6 | **Reading Lamp** | touch | Every third Big Spark costs 1 Light less | 4 blue copper, 2 gems, 1 lamp | 5 |
 | 7 | **Roll Call** (a board with hooks) | touch | One more helper key | 8 timber, 4 cogs, 2 stamps | 5 |
@@ -537,7 +537,7 @@ It hangs in the air like a mirror, and **what it touches goes back.** Taking a t
 |---|---|
 | Buttons | Stopped Button → Loose Button (Pling does that too) |
 | Class Pins | Steel → Shot → Spark → Flock |
-| Against effects | Oven Mitts → Rain Hat → Winter Coat → Butter Dish → Chalk Bag → Good Match → Door Hook |
+| Against effects | Oven Mitts → Newspaper Hat → Winter Coat → Butter Dish → Chalk Bag → Good Match → Door Hook |
 | Luck | Bent Farthing → Soot Feather |
 | Instruments | the three of each trio |
 | Gem Lamps | round → drop → star → square |
@@ -573,7 +573,7 @@ If you did not know and used up all your spare flames: a World makes one new spa
 
 ### Residents, visitors, animals
 
-- A Resident who steps in comes out in **the other coat:** the same person, another look, a second set of lines about how fresh it is in there. No other change. Again, and they are back.
+- A Resident who steps in comes out in **the other coat:** the same person, another look, and the same lines ([decision 43](../decisions.md)). No other change. Again, and they are back.
 - With the **Splash Can** (2 glass, 4 brass, filled with undo water, never used up) you do it from 8 Blocks away. It works on visitors, pets and statues too, and on friends: they get wet and laugh.
 - A small animal becomes a **glass animal**, to put on a shelf. It is alive, it just does not need anything any more.
 
@@ -701,7 +701,7 @@ So the four weapons with which everybody began on the first evening are there ag
 
 **Test:** fall with 40 things in two Worlds one after the other: two bundles, nothing double, nothing lost, also after closing the game between the two.
 
-### The Last Minute
+### Hardest
 
 *The hidden difficulty above Very Hard.* A mode of the World. Step 8.
 
@@ -719,7 +719,7 @@ So the four weapons with which everybody began on the first evening are there ag
 | **Odds** | As in Very Hard. It gives nothing that makes you stronger |
 | **Prize** | The boss's trophy in black, and a clock on your save with the hand at midnight |
 
-- **Not changed later:** a World in The Last Minute may be set down to Very Hard, never up again.
+- **Not changed later:** a Hardest World may be set down to Very Hard, never up again.
 - **Fair:** every pair "boss and borrowed attack" is chosen and tried by hand, one move answers both. If a pair cannot be made fair, the boss borrows from the one before that.
 
 | Boss | Borrows | Boss | Borrows |
@@ -753,10 +753,10 @@ The others borrow from the boss of the same stage. Those pairs belong to the tic
 |---|---|
 | 5 | Luck and most of its sources · Brass and Blue pick · Come-Back Axe, tree seeds, Sapling Popgun, Clockwork Mole · four tempers, glow reeds, Folding Yard · Tin Pot, cages of stages 2 to 4, set power, Cellar, Pier and Scaffold set · Joining Bench, first trios · Tin Hare, Milk Float, Button, carts · the shelves, 16 potions, Luck potion, flasks · 4 Lines · 9 weapons of new kinds · all placed helpers · mist |
 | 6 | Class Pins, 5th slot, first effect-stoppers · Paddle Duck, Minnow · Frost and Thirsty Popper · Coffee Grinder, 2 Lines · Cold Box, Bag without a Bottom · colours |
-| 7a | Thunder pick, first drill, Mole Mitts · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
+| 7a | Thunder pick, first drill, Shovel Gloves · cages of stages 5 and 6 · Stove Pipe, 2 Lines · Kite Wings · Hand press |
 | 7b | 6th slot, Paper Stairs, Held Breath · Swan, Heron, Paper Moth · Garden set · Costume Trunk · Empty Hands |
 | 8a | Works, Sun and Quarter picks · Great Popper · cages of stage 7, The Quarters · trees of moving and staying alive to their ends · Night Desk, everything with an hour, 4 Lines · the seven upgrades, swapping, slipping |
-| 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · The Last Minute |
+| 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · Hardest |
 
 **Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.
 
@@ -773,7 +773,7 @@ I have not touched them.
 | [liquids](liquids.md) | A never-empty bucket of undo water, after The Keeper |
 | [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. The wild night is one Event, The Long Dim ([decision 39](../decisions.md)): its own rule (you move the hand), with the fishing chance from there (1 catch in 5, 1 second of warning) and the three kinds |
 | [screens](screens-and-controls.md) | Key C, F1 to F3, seven slots, five shelves, Luck line, seven rings |
-| [modes](modes-and-together.md) | Empty Hands, The Last Minute |
+| [modes](modes-and-together.md) | Empty Hands, Hardest |
 
 ## 12. What it costs to draw
 
@@ -796,7 +796,7 @@ One "small" is a thing in the bag with one picture; "middle" has moves of its ow
 | Placed helpers | 11 | small, with one small move | middle |
 | Vaults, benches | 6 | small | small |
 
-**Cheapest joy:** Tin Pot, Coat Hanger, Cake, Confetti, the Button. **Do without first:** Milk Float, Paper Airship, walking trophies, three of the Gem Lamps, two of the Quarter picks' looks.
+**Cheapest joy:** Tin Pot, Coat Hanger, Cake, Paper Snow, the Button. **Do without first:** Milk Float, Paper Airship, walking trophies, three of the Gem Lamps, two of the Quarter picks' looks.
 
 ## 13. What I doubt
 

@@ -1,0 +1,168 @@
+# Digging and placing Blocks (#41). QA marks the changes that QA found; 1 to 22 are the Gameplay Programmer's list.
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "QA 1: only the one who left is forgotten"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'answered.Remove(player)'
+new = 'answered.Clear()'
+
+[[break]]
+name = "QA 2: a repeated request does not count as the last one"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = '                return Refusal.AlreadyAnswered;'
+new = '''            {
+                answered[player] = request.Number;
+                return Refusal.AlreadyAnswered;
+            }'''
+
+[[break]]
+name = "QA 3a: a body reaches up by its height"
+file = "game/Assets/Lantern/Rules/Body.cs"
+old = 'Y + Height / 2f'
+new = 'Y + Width / 2f'
+
+[[break]]
+name = "QA 3b: a body reaches down by its height"
+file = "game/Assets/Lantern/Rules/Body.cs"
+old = 'Y - Height / 2f'
+new = 'Y - Width / 2f'
+
+[[break]]
+name = "QA 4: reach is from where the player says they are"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'new Body(request.FromX,'
+new = 'new Body(seen.X,'
+
+[[break]]
+name = "QA 5: no Block newer than this game"
+file = "game/Assets/Lantern/Rules/Placing.cs"
+old = 'kind > Block.NewestKind'
+new = 'kind > Block.NewestKind + 1'
+
+[[break]]
+name = "QA 6: no shape newer than this game"
+file = "game/Assets/Lantern/Rules/Placing.cs"
+old = 'shape > Block.NewestShape'
+new = 'shape > Block.NewestShape + 1'
+
+[[break]]
+name = "QA 7: my placing shows its shape"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = '.Placed(kind, shape)'
+new = '.Placed(kind)'
+
+[[break]]
+name = "QA 8: an answer belongs to its own request"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = 'waiting.RemoveAll(request => request.Number == answer.Number);'
+new = 'if (waiting.Count > 0) waiting.RemoveAt(0);'
+
+[[break]]
+name = "QA 9: touching from the right is not inside"
+file = "game/Assets/Lantern/Rules/Body.cs"
+old = 'spot.X + 1f - Touch'
+new = 'spot.X + 1f'
+
+[[break]]
+name = "QA 10: touching with the head is not inside"
+file = "game/Assets/Lantern/Rules/Body.cs"
+old = '> spot.Y + Touch'
+new = '> spot.Y'
+
+[[break]]
+name = "QA 11: the Host believes 3 Blocks"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'Behind = 3f'
+new = 'Behind = 3.8f'
+
+[[break]]
+name = "QA 12: the limit is for the speed at the end"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = '''            if (HardnessOf(block.Kind) is int hardness && hardness >= Hard && pick <= hardness)
+                speed *= 2f / 3f;
+            return 1f / Math.Min(speed, FastestDigging);'''
+new = '''            speed = Math.Min(speed, FastestDigging);
+            if (HardnessOf(block.Kind) is int hardness && hardness >= Hard && pick <= hardness)
+                speed *= 2f / 3f;
+            return 1f / speed;'''
+
+[[break]]
+name = "QA 13: protected before air"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = '''            : world[spot].Kind == BlockKind.Frame || isProtected != null && isProtected(spot) ? Refusal.Protected
+            : world[spot].Kind == BlockKind.None ? Refusal.NothingThere'''
+new = '''            : world[spot].Kind == BlockKind.None ? Refusal.NothingThere
+            : world[spot].Kind == BlockKind.Frame || isProtected != null && isProtected(spot) ? Refusal.Protected'''
+
+[[break]]
+name = "14: the size is not turned"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'seen.Width, seen.Height'
+new = 'seen.Height, seen.Width'
+
+[[break]]
+name = "15: the same request is not taken twice"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'request.Number <= last'
+new = 'request.Number < last'
+
+[[break]]
+name = "16: a repeated or late request is not taken"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'return Refusal.AlreadyAnswered;'
+new = '{ }'
+
+[[break]]
+name = "17: slowed at its own hardness too"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = 'pick <= hardness'
+new = 'pick < hardness'
+
+[[break]]
+name = "18: a stronger pick is not slowed"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = ' && pick <= hardness'
+new = ''
+
+[[break]]
+name = "19: less than nothing does not slow"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = 'Math.Max(faster, 0)'
+new = 'faster'
+
+[[break]]
+name = "20: a huge sum does not overflow"
+file = "game/Assets/Lantern/Rules/Digging.cs"
+old = '100f + Math'
+new = '100 + Math'
+
+[[break]]
+name = "21: Placing must be told who is near"
+file = "game/Assets/Lantern/Rules/Placing.cs"
+old = 'if (others == null)'
+new = 'if (others == null && kind == BlockKind.None)'
+
+[[break]]
+name = "22: the Host must be told who is near, for a dig too"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'if (others == null)'
+new = 'if (others == null && !request.IsDig)'
+
+[[break]]
+name = "QA 23: a dig says where from, X and Y"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = 'BlockRequest.Dig(++lastNumber, spot, player.X, player.Y,'
+new = 'BlockRequest.Dig(++lastNumber, spot, player.Y, player.X,'
+
+[[break]]
+name = "QA 23: a placing says where from, X and Y"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = 'BlockRequest.Place(++lastNumber, spot, player.X, player.Y,'
+new = 'BlockRequest.Place(++lastNumber, spot, player.Y, player.X,'
+
+[[break]]
+name = "QA 24: a dig says how strong the pick is"
+file = "game/Assets/Lantern/Rules/BlockGuess.cs"
+old = 'player.Y, pick, world[spot]'
+new = 'player.Y, 1, world[spot]'

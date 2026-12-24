@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: breaks-${{ github.ref }}
+  group: breaks-${{ github.ref }}-${{ inputs.list }}
   cancel-in-progress: true
 
 jobs:
