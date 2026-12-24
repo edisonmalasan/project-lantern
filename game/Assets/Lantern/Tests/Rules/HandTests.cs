@@ -369,8 +369,8 @@ namespace Lantern.Tests.Rules
                 Dash(Began + 0.35);
             Advance(Began + 0.75);
 
-            Assert.AreEqual("Started 1/1 0.00, Click 1/1 0.15, Click 1/2 0.30, BrokenOff 1/1 0.35, " +
-                "Ready 1/1 0.55, Started 2/1 0.55, Click 2/1 0.70", Said());
+            Assert.AreEqual("Started 1/1 0.00, Click 1/1 0.15, Click 1/2 0.30, BrokenOff 1/2 0.35, " +
+                "Ready 1/2 0.55, Started 2/1 0.55, Click 2/1 0.70", Said());
         }
 
         [Test]
