@@ -247,12 +247,18 @@ namespace Lantern.Tests.Rules
         public void TheDownpipeNeedsAMouthThatIsNotShutAndNoGround()
         {
             World world = Floor();
-            var mouth = new Spot(218, 105);
-            Assert.IsTrue(Appears(world, MobKind.Downpipe, mouth));
-            Assert.IsFalse(Appears(world, MobKind.Trundler, mouth));
+            var mouth = new PipeMouth(new Spot(218, 105), looksRight: true);
+            bool Comes() => MobSpawning.MayAppear(world, mouth, new[] { Player(200, 101) }, NoMobs, NoLamps);
+            Assert.IsTrue(Comes());
+            // It comes by a mouth and never by a bare Spot, and nothing that walks comes by one.
+            Assert.IsFalse(Appears(world, MobKind.Trundler, mouth.At));
+            Assert.IsFalse(Appears(world, MobKind.Downpipe, mouth.At));
 
-            world[mouth] = new Block(BlockKind.Stone);
-            Assert.IsFalse(Appears(world, MobKind.Downpipe, mouth));
+            world[mouth.At] = new Block(BlockKind.Stone);
+            Assert.IsFalse(Comes());
+            world[mouth.At] = default;
+            world[mouth.Front] = new Block(BlockKind.Stone);
+            Assert.IsFalse(Comes());
         }
 
         [Test]

@@ -76,8 +76,10 @@ namespace Lantern.Rules
         /// </summary>
         public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
             IEnumerable<Body> mobs, IEnumerable<Spot> lamps) =>
-            (mob.Walks ? MobWalking.CanStand(world, mob, at) : !PipeMouths.IsShut(world, at))
-            && MayComeAt(world, mob.BodyAt(at), players, mobs, lamps);
+            mob.Walks && MobWalking.CanStand(world, mob, at) && MayComeAt(world, mob.BodyAt(at), players, mobs, lamps);
+
+        public static bool MayAppear(World world, PipeMouth mouth, IReadOnlyList<PlayerThere> players,
+            IEnumerable<Body> mobs, IEnumerable<Spot> lamps) => false;
 
         /// <summary>
         /// Whether, as far as players, lamps and other Mobs go, a new one may appear with this body. mobs are all
