@@ -4,17 +4,6 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    public enum HushPhase
-    {
-        /// <summary>He hangs whole and still until somebody hits the Clapper.</summary>
-        Waiting,
-        Fighting,
-        /// <summary>Everybody in the fight fell. They wake at his door, and he hangs whole again.</summary>
-        Lost,
-        /// <summary>He is beaten until somebody wakes him again.</summary>
-        Beaten
-    }
-
     /// <summary>What a look at the fight found, to be shown to the players and done by the Host.</summary>
     public enum HushNews
     {
@@ -48,7 +37,7 @@ namespace Lantern.Rules
 
         public HushFight(HushHall hall) => this.hall = hall;
 
-        public HushPhase Phase { get; private set; } = HushPhase.Waiting;
+        public BossPhase Phase { get; private set; } = BossPhase.Waiting;
 
         /// <summary>His health is for this many: everybody who has stood in his place in this fight, each once.</summary>
         public int Players { get; private set; } = 1;
@@ -62,7 +51,7 @@ namespace Lantern.Rules
         /// <summary>Somebody hit the Clapper. True if the fight begins now, for those who stand in his place.</summary>
         public bool Strike(IReadOnlyList<BossPlayer> players)
         {
-            if (Phase != HushPhase.Waiting)
+            if (Phase != BossPhase.Waiting)
                 return false;
             fighters.Clear();
             Join(players);
@@ -70,26 +59,26 @@ namespace Lantern.Rules
                 return false;
             Players = Fighting;
             isLeft = false;
-            Phase = HushPhase.Fighting;
+            Phase = BossPhase.Fighting;
             return true;
         }
 
         /// <summary>The Host looks often. players are all in the World.</summary>
         public HushNews Look(double now, IReadOnlyList<BossPlayer> players)
         {
-            if (Phase == HushPhase.Lost && now - lostAt >= AgainAfterLoss)
+            if (Phase == BossPhase.Lost && now - lostAt >= AgainAfterLoss)
             {
-                Phase = HushPhase.Waiting;
+                Phase = BossPhase.Waiting;
                 return HushNews.HangsAgain;
             }
-            if (Phase != HushPhase.Fighting)
+            if (Phase != BossPhase.Fighting)
                 return HushNews.None;
 
             Join(players);
             if (players.Any(player => IsIn(player.Id)) && players.All(player => player.IsDown || !IsIn(player.Id)))
             {
                 lostAt = now;
-                Phase = HushPhase.Lost;
+                Phase = BossPhase.Lost;
                 return HushNews.Lost;
             }
             if (!players.Any(StandsInside))
@@ -115,18 +104,18 @@ namespace Lantern.Rules
         /// <summary>His health is gone. True if that ends a fight: then he leaves something for everybody.</summary>
         public bool Beat()
         {
-            if (Phase != HushPhase.Fighting)
+            if (Phase != BossPhase.Fighting)
                 return false;
-            Phase = HushPhase.Beaten;
+            Phase = BossPhase.Beaten;
             return true;
         }
 
         /// <summary>Lamp oil was given: he hangs whole again. False if he is not beaten.</summary>
         public bool WakeAgain()
         {
-            if (Phase != HushPhase.Beaten)
+            if (Phase != BossPhase.Beaten)
                 return false;
-            Phase = HushPhase.Waiting;
+            Phase = BossPhase.Waiting;
             return true;
         }
 
@@ -142,7 +131,7 @@ namespace Lantern.Rules
             }
             if (now - leftAt < HealsAfter)
                 return HushNews.None;
-            Phase = HushPhase.Waiting;
+            Phase = BossPhase.Waiting;
             return HushNews.Healed;
         }
 
