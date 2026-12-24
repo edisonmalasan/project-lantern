@@ -202,6 +202,16 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
 - `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
 
+### Find each other
+
+Arrows to friends, pings, and the lists of characters and Worlds, so far without a screen. All in `Lantern/Rules`; the numbers are in the sheets (`screens-two.md`, `modes-and-together.md`).
+
+- `EdgeMarks.Place` says where the arrows and the pings out of view stand. Ask it in every picture with the `Picture` this PC draws and the areas of the display that show now. The screen waits 0.3 s before showing a new arrow.
+- `Pings` is the Host's: `Ask(player, body, request)` with the player from the connection, `Passes(seconds)`, `Leave`. Only `TooMany` has a line. A Guest's PC draws what the Host sends.
+- `PingAim.At` (mouse) and `PingAim.Toward` (right stick) make the request. Both sides need an `IPingSights`: the Mobs, the things on the ground and what light falls on. In the dark a chest or a thing is only "Here".
+- A ping's ring in the picture is half as big in the place of a boss that is awake; that is the drawing's.
+- `Chooser.Rows` makes the rows of either list from what `Saves` lists. It gives numbers and reasons, never words. Make it once when the screen opens; pressing Play looks again.
+
 ### Check without Unity
 
 ```powershell

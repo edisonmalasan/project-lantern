@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 19:00**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 19:20**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -20,28 +20,35 @@ As of **2026-12-24, 19:00**. The branch everybody works from is `next-playtest`.
 
 ### Rules that are done and merged
 
-Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50). All 213 pictures of the first World are drawn and passed.
+Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55). All 213 pictures of the first World are drawn and passed.
 
 ### In work
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
 | #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 2455cf9 (bd3bf14 and one line of a test) | QA passed. Merge when run 51560821809 is counted and nothing is missed |
-| #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | QA passed. Merge when its ten lists are counted and nothing is missed. File version 4 |
-| #47 falling and getting up in a dug World | Gameplay Programmer | | Just started |
-| #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` 1d93122 | QA passed. Merge when run 51561394850 is counted and nothing is missed |
-| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. The mend, `fix/box-notes`, starts at 20:32: the worker's account is at its limit. Goes in after #53; run 51565419379 to be counted |
+| #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | QA passed. Merge when its ten lists are counted. Still to finish: saves and object-files. Four entries were not noticed (visits, two in saved-finds, mobs-2); accepted, because the game is right in each, and #47 brings the mends. File version 4 |
+| #47 falling and getting up in a dug World | Gameplay Programmer | `feat/falling-rules` | QA passed it at 7b930c4 (second look). Waits for its rules run 51576165037 and its list 51576165142. File version 5, so after #51. Brings the mends of the four entries of #51 |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended on `fix/box-notes`. Goes in after #53; run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/weapon-rules-4` | After the mend of #54 |
-| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` | Tests written, code half in |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed the code; the comparison with the ticket's text follows after 19:30. Merge after #51, when run 51571262225 is green and 51571262160 (173 entries) is counted |
+| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's three small notes on #61 |
 | Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | After `fix/find-each-other-notes` |
+
+### In work, and first in line: variety as Terraria has it
+
+**The user's order of 2026-12-24:** no more one dark theme for everything. Every Biome is a land of its own with its own Mobs, boss and weapons. [The order, and who does what](sandbox/variety.md). The Game Designer leads and makes the big table; the user sees it, with one picture of several lands, before anything is drawn in number. Until then nobody designs, draws or builds new Mobs, bosses, weapons or Biomes from the older lists. Rules that every land needs (digging, saving, messages, falling, light, day and night) go on as planned.
+
+### In work: the new head and hands
+
+**The user approved them** on 2026-12-24: a dark metal mask with a living flame behind it, and simple glowing hands ([new heads](concepts/heads/README.md), number 1). The Art Director leads: rules and sheets first, then the Artist draws the four players, their Ghosts and every small picture that shows a player. Names, words and rules do not change.
 
 ### Next, in this order
 
-1. The three small notes of QA on #50, and those on #55, each in a branch of its own (`fix/hush-notes`, `fix/find-each-other-notes`).
+1. The three small notes of QA on #55 (`fix/find-each-other-notes`). Those on #50 are in; the full run of its list, 51571202224, still has to be read.
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
-3. After #61: the same messages for Mobs, the thread, weapons and Old Hush ([#63](https://github.com/edisonmalasan/project-lantern/issues/63)).
-4. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Its open questions are with the Game Designer (from 20:32) and the Writer (Q17); GitHub tickets are opened when they are answered.
-5. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
+3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Open: only the Writer's Q17, which stops nothing. The GitHub tickets are opened one by one, when somebody can take them.
+4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
 ## What only the user can do
 
@@ -56,4 +63,5 @@ Until then: **no Unity and no `dotnet` on this PC.** All rule tests run on GitHu
 
 - The Producer changes it with every merge, and when a ticket starts or a decision moves the order. Only what is so now: the past is in the tickets and in Git.
 - A branch is merged when the rules are green, somebody who did not write it has passed it, and its lists of planted mistakes are counted with nothing missed.
+- **GitHub answers us 5000 times an hour, all of us together.** A command that waits for a run asks every 3 minutes, not faster, and only one waits for each run. A log is read once, into a file. At "API rate limit exceeded", wait for the reset; `git` still works.
 - The repository is public: nothing private in here.

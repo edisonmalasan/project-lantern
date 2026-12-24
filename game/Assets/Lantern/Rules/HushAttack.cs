@@ -89,7 +89,8 @@ namespace Lantern.Rules
             LandsOn = column.Select(strip => Math.Max(strip.BottomLeft, strip.BottomRight)).DefaultIfEmpty(hall.Floor).Max();
             stuck = LandsOn + Hush.SlamStuckHeight;
 
-            bool IsGone(Spot spot) => world[spot].IsPlaced && column.Exists(strip => strip.Meets(spot));
+            // His waves start when he lands: what he has broken by then does not stop them.
+            IReadOnlyCollection<Spot> broken = Shattered(world, 0, Lands);
             for (int side = 0; side < 2; side++)
             {
                 float start = WaveMiddle(side, Lands) - Way(side) * Hush.WaveWidth / 2f;
@@ -97,7 +98,7 @@ namespace Lantern.Rules
                     .Select(strip => strip.BottomAt(start)).DefaultIfEmpty(LandsOn).First();
                 // Close to a wall there is no room for a wave on that side.
                 ways[side] = IsInside(WaveMiddle(side, Lands))
-                    ? GroundLine.Run(world, start, side == 0 ? hall.LeftWall : hall.RightWall, level, hall.Inside.Top, Hush.WaveHeight, IsGone)
+                    ? GroundLine.Run(world, start, side == 0 ? hall.LeftWall : hall.RightWall, level, hall.Inside.Top, Hush.WaveHeight, broken.Contains)
                     : new List<DangerStrip>();
             }
             Warned = column.Concat(ways[0]).Concat(ways[1]).ToList();
