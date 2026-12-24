@@ -325,6 +325,35 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(80 - Mob.Of(kind).Columns, Follow(scene, Mob.Of(kind)).Last().X);
         }
 
+        // The player's ledge is far below, over nothing: the lowest row looked at is that ledge's, and nobody may walk
+        // there on a floor that is only the end of the search.
+        [TestCaseSource(nameof(Walkers))]
+        public void NoFloorIsImaginedWhereTheSearchEnds(MobKind kind)
+        {
+            var world = new World(40, 60);
+            for (int x = 0; x < 10; x++)
+                world[new Spot(x, 39)] = new Block(BlockKind.Stone);
+            for (int x = 20; x < 30; x++)
+                world[new Spot(x, 9)] = new Block(BlockKind.Stone);
+            var scene = new Scene { World = world, Mob = new Spot(2, 40), Player = PlayerOn(25, 10) };
+
+            Assert.IsFalse(Way(scene, Mob.Of(kind)).Reaches);
+        }
+
+        [TestCaseSource(nameof(Walkers))]
+        public void APlayerWhoStandsOnAHalfCanBeReached(MobKind kind)
+        {
+            Scene scene = Draw(
+                "............",
+                "............",
+                "m.......__..",
+                "############");
+            // Their feet are half a Block up in the Spot of the half.
+            scene.Player = new Body(8.5f, 2.5f, 1, 2);
+
+            Assert.IsTrue(Way(scene, Mob.Of(kind)).Reaches);
+        }
+
         [Test]
         public void TheDownpipeDoesNotWalk()
         {
@@ -356,6 +385,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Spot(3, 5), MobWalking.PlaceOf(Trundler, new Body(4.4f, 5.59f, 1.6f, 1.2f)));
             Assert.AreEqual(new Spot(4, 5), MobWalking.PlaceOf(Trundler, new Body(4.6f, 5.6f, 1.6f, 1.2f)));
             Assert.AreEqual(new Spot(3, 6), MobWalking.PlaceOf(Snipper, new Body(3.5f, 6.3f, 1, 1.6f)));
+            // A hair above its row, as physics leaves it.
+            Assert.AreEqual(new Spot(3, 5), MobWalking.PlaceOf(Trundler, new Body(4f, 5.61f, 1.6f, 1.2f)));
         }
 
         [TestCaseSource(nameof(Walkers))]
