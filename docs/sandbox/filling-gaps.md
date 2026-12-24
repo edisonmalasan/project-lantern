@@ -898,7 +898,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | 2 | **House** | house nail, timber | Every piece has a sign: EMPTY |
 | 5 | **Movers'** | Movers' paper, timber | Labels: THIS WAY UP, upside down |
 | 5 | **Toy** | tin buttons, timber | Has a key in its back |
-| 5 | **Wax** | candle wax, moulds | Bends a bit in the middle |
+| 5 | **Wax** | candle wax; from step 6 also [cast](more-bosses-and-events.md#casting-in-a-mould) | Bends a bit in the middle |
 | 5 | **Dance** | marble of the Sunk Ballroom | The chairs bow |
 | 5 | **Lampcap** | cap skins, timber | Bounces you off gently |
 | 5 | **Pale** | bottled mist, timber | You see through it |
@@ -937,6 +937,23 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | **Piano** | 6 springs, 2 felt | 14 timber, 6 springs, 2 felt |
 
 Platforms come four at a time. The ten in **bold** are the new ones, step 5. For the Programmer: one recipe for each theme and one list of what comes on top, not 256 recipes.
+
+#### How large everything is
+
+By the Game Designer, 2026-12-24, first guesses. In Blocks, wide × high, the same in every theme. Those marked ★ are decided in [#59](https://github.com/edisonmalasan/project-lantern/issues/59).
+
+| Size | The 16 pieces | Stations | Other placed things |
+|---|---|---|---|
+| **1 × 1** | chair ★, chest ★, lamp ★, candle, sink, platform (a Block's shape, not an object) | – | practice dummy ★, dinner bell ★, paper lantern ★, hook ★, every lamp but the lamp post, jar, planter |
+| **2 × 1** | table ★, bed ★, bench, shelf, desk, bath | Workbench ★, Sewing Table, Brewing Shelf, Dipping Tray, Joining Bench, Night Desk | notice board |
+| **1 × 2** | door ★, clock | Stove | mirror, Games Post |
+| **2 × 2** | wardrobe, piano | Forge 2 ★ and all later forges, Clock Bench, hand press | cage for small animals |
+| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, family portrait 4 × 3, wax statue up to 8 × 8 |
+
+- **Whatever has no size here or in its own sheet is 1 × 1.**
+- **All stand on the ground under their whole width,** but: shelf, notice board, mirror and pictures hang on a back wall; a paper lantern hangs from a Block; a hook and a door as in #59.
+- **From step 5 on** a lamp, a candle and a jar may also stand on a table, a desk or a shelf.
+- **You walk past all of it.** Nothing but a shut door stops you. A drawing may be a little larger than its Spots, as yours is.
 
 16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
 

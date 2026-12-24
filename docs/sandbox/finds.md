@@ -141,10 +141,20 @@ So a fifth to a half of M.
 | **How many you can use** | 10, from 100 to 300. That is the health of [stage 8](weapons-and-rarity.md#5-numbers-from-start-to-end) |
 | **Beyond 300** | From step 8 on a further one goes into your bag, for [undo water](gear-and-growing.md#seven-upgrades-for-good). Before that it stays where it is |
 | **In the first World** | 1, surely, in a lower chamber: 120 health, as stage 2 expects |
-| **In a Small World** | **12** (a proposal for the Level Designer): Roofline 1, Under-streets 3, Deep Halls 5, High Spray 1, Low Fires 2. That is 2 more than anybody needs, so nobody has to find the last one |
+| **In a Small World** | **12 from step 3 on,** all in the layers and places that exist then and reached with that step's tools, because a World is never made again: Roofline 2, Under-streets 4, Deep Halls 6. That is 2 more than anybody needs. [Where each stands](places-two.md#ember-ore-and-the-twelve-spare-flames) is the Level Designer's |
+| **On top, in Worlds made later** | 1 in the High Spray (from step 7), 1 in the Low Fires (from step 8): 14 together. Nobody needs them for health; they are for undo water. An older World has none of these and loses nothing: it [makes a new one](gear-and-growing.md#seven-upgrades-for-good) at a Falling Hour once your health is full |
 | **Luck** | Never touches it |
 
-With 2 wicks and 12 flames, 13 of the about 27 "15 minutes" places of a Small World are left for the rare find.
+### The rare find: how many
+
+**Every Small World has 10, counted apart from the flames and the wicks.** All 10 stand in the three layers of step 3 (Roofline, Under-streets, Deep Halls), for the same reason as the 12 flames: a World is never made again. A World with five layers may have more in the other two, but never needs to. The number is a first guess, not played; the Level Designer agrees with it.
+
+| | Rare finds | Wicks | Flames | Together | One in about |
+|---|---|---|---|---|---|
+| World of step 3 (about 800,000 Blocks) | 10 | 2 | 12 | 24 | 33,000 Blocks |
+| Full Small World (about 1,200,000 Blocks) | 10 | 2 | 14 | 26 | 46,000 Blocks |
+
+So a World of step 3 is a little richer than the "15 minutes" row in [Reward per minute](world.md#8-reward-per-minute), and a full one is as that row says.
 
 ## 5. What Luck changes
 
@@ -196,7 +206,7 @@ What this shows (minutes are guesses, resting on [the gathering table](crafting-
 
 | Who | What |
 |---|---|
-| Level Designer | 12 spare flames in a Small World, and where. 8 chests in the first World, 6 of them ordinary. |
+| Level Designer | 12 spare flames in the three layers of step 3, and 2 more later. [Rare finds](#the-rare-find-how-many): 10 in every Small World, all in the same three layers. 8 chests in the first World, 6 of them ordinary. |
 | Programmer | The tables between the marks can be read as they are. Two counts of bad luck for each character: "special, 5th" and "look, 4th" for each place |
 | UI | The pale outline of a spare flame that you have taken |
 

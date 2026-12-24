@@ -115,6 +115,14 @@ By the Game Designer, 2026-12-24. Worked out from today's movement, not played. 
 - **Only the first two lines are new numbers;** the rest follows from them.
 - **As ever:** running, the dash, wings, paper steps, everything on a thread, and every Mob, shot and dropped thing.
 - **Where:** while your middle is among the hanging drops. Outside, the ordinary numbers are back at once.
+- **No gap may need the 5.25** but one inside the Hanging Rain.
+- **The secret seed:** the whole World, but **not in a boss's place, nor within 40 Blocks of a boss that is awake:** the answers to its attacks are timed with an ordinary jump. The same rule as in [Wax Works](seeds.md#wax-works).
+
+**Undo water** (step 8) uses the same two numbers, not those of the High Spray:
+
+- **While you are in it, and for 3 s after you have left it:** gravity two thirds, fastest fall 8.
+- **Touching it again** starts the 3 s again; they never add up.
+- **Not in a boss's place,** for the same reason as the seed.
 
 #### Falling in the High Spray
 
@@ -128,9 +136,6 @@ By the Game Designer, 2026-12-24. Not the Hanging Rain's numbers: there you shou
 
 - **Only under open sky:** no back wall behind you. In rooms, in the towers, in the Great Clock and in every boss place the ordinary numbers count, so no fight there changes.
 - For players only. Glider and wings sink more slowly than this anyway and keep their numbers.
-- **No gap may need the 5.25** but one inside the Hanging Rain.
-- **The seed:** the whole World, but **not in a boss's place, nor within 40 Blocks of a boss that is awake:** the answers to its attacks are timed with an ordinary jump. The same rule as in [Wax Works](seeds.md#wax-works).
-- **Undo water** (step 8): passing through it gives the same for 3 s.
 
 ## 4. Hush, Crumble and Hurry
 
@@ -304,7 +309,7 @@ The rule: **never a screen with nothing that glints.** An explorer passes about 
 | 1 minute | An ore vein, 6 to 15 blocks | 1 per 3000 |
 | 3 minutes | A chest | 1 per 10,000 (about 120 in a Small World) |
 | 5 minutes | A small biome or handmade room | 1 per 15,000 |
-| 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000. **Spare wicks: two in a Small World,** one of them in the Dark Square |
+| 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000. **Spare wicks: two in a Small World,** one of them in the Dark Square. A World of step 3 has a few more, about 1 per 33,000: [how many of each](finds.md#the-rare-find-how-many) |
 | 30 to 60 minutes | A boss place | By hand |
 
 Each player gets their own chest contents. What rarity a find has is the Game Designer's (#19).

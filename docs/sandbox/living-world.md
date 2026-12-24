@@ -135,9 +135,10 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 |---|---|---|---|
 | Stone, cobble, silt, salt and salt crust, ice, frost stone, root soil, sand, shell sand | yes | yes | yes |
 | Vines | yes | – | – |
+| Water, natural or poured (not wax, brass or undo water) | yes | – | – |
 | Timber beams, brass ore | – | yes | yes |
 
-Never back walls, never furniture, never a placed Block.
+Never back walls, never furniture, never a placed Block. **Water is no Block:** a Spot of it stays sick while water stands in it, and you move a third slower there. If it runs off, the sickness is gone. Water in a Base or within 12 of a lit lamp never turns, as everything there.
 
 ### Ways to clean
 
