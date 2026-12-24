@@ -67,7 +67,7 @@ Four more come from step 5 on, for new kinds of things: [gear and growing](gear-
 | **Sewing Table** | Outfits, dyes, rugs and flags |
 | **Stove** | Food |
 | **Brewing Shelf** | Potions |
-| **Clock Bench** | Machines, Accessories from Boss Parts, and joining two Accessories into one |
+| **Clock Bench** | Machines, Accessories from Boss Parts, and joining two Accessories into one, without coins. (Tam does it for coins) |
 
 They take from every chest within 16 Blocks. The later ones stand well together, so a workshop becomes a room you enjoy building.
 
@@ -183,12 +183,12 @@ Names, jobs and what each was in the middle of are the Writer's. Finishing that 
 | **2** | **Peg**, carpenter | Under-streets, behind a door that fell | Doors, furniture, paint, the Washing Line. Keeps the list of great works. **Quest** for the Tiny Builders after the Turning Point | Windy Roofs | Click |
 | **3** | **Dot**, post | Roofline, under a heap of letters | **Quests**, first "light five street lamps", later the Night Watchman. The notice board | Sunk Streets | Crumb |
 | 4 | **Pling**, tuner | In the Belfry, once Old Hush is quiet | Shows three Tunings. Sells Chime shots and the tuning bell. Swaps the two buttons | Wheelhouse | Nobody: likes to be alone |
-| 5 | **Dab**, mender | Frost Yard, in a block of ice | Heals for coins, ends lasting effects, sells potions | Cisterns | Crumb |
+| 5 | **Dab**, mender | In a block of ice, in the cold ground under the Sunk Streets | Heals for coins, ends lasting effects, sells potions | Cisterns | Crumb |
 | 6 | **Hem**, tailor | The stall, after the first Lost Property | Dyes, Outfits, mirrors | Sunk Ballroom | Thumb |
 | 7 | **Click**, switch-maker | Wheelhouse, after Neverback | Machines, brass pins, carts, rails, the drill's plans | Wheelhouse | Peg |
 | 8 | **Bob**, fisher | Cisterns, on the end of a pier | Bait, asks for one odd fish a day | Wave's Foot | Crumb |
 | 9 | **Thumb**, gardener | Wild Glasshouse | Seeds, planters, living wood | Wild Glasshouse | Hem |
-| 10 | **Sill**, at the window | Locked Library, after Overdue | Warns of World Events a day before, sells maps to finds, gives the notebook's prizes | Windy Roofs | Pling, who does not mind |
+| 10 | **Sill**, at the window | Locked Library, after Overdue | Warns of World Events a day before, sells maps to finds, gives the notebook's prizes, and for a full notebook the great lamp that works anywhere | Windy Roofs | Pling, who does not mind |
 | 11, 12 | **The Two Who Went Up** | After their fight | One teaches: harder practice against yourself. One keeps your memory lamps | Together, anywhere | Each other |
 | 13 | **The Keeper** | After the ending | Asks for a spare room | Any | Anybody |
 
@@ -211,6 +211,7 @@ Four small wishes, each shown by a mark on their door:
 - One in each Biome. It costs keepsakes, glass and cold iron.
 - It burns when **a happy Resident lives within 60 Blocks of it, or any two do**. So five Residents can already light four lamps.
 - From one burning great lamp you travel to any other, on the map, free. Not while a boss is awake, and not while something has just hit you.
+- **For a full notebook, Sill gives a great lamp that works anywhere:** it needs no Biome of its own and no Resident near it.
 - The only other fast way is [the Long Thread](modes-and-together.md#the-long-thread) to a friend.
 - **What it does for the game:** a reason to build a second and third home in other Biomes.
 
@@ -453,7 +454,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
 | Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap |
 | Stamp | 3 | Lost Postman | Kitemaker lamp cage, Notice board, Games Post |
-| Undo water | 3 | Hanging Rain | Unmaking basin |
+| Undo water | 3 | Hanging Rain (the place stands from step 3, its drops become undo water in step 8) | Unmaking basin |
 | Wheel part | 3 | Wheelhouse | Drill, Cart |
 | Blue copper ore | 4 | Wheelhouse and Cisterns, hard ground | Blue copper |
 | Catch tooth | 4 | Neverback | Good Catch |
@@ -501,7 +502,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Forge | Step 2 | Steps 3 and 4 | 5 to 8 |
 | Stations | Workbench, forge | + sewing table, stove, brewing shelf, clock bench | – |
 | Armour | – | Lamplighter, Boiler Suit, Kitemaker | The other three |
-| Residents | None. Cheap to add: Crumb's knock under the start | Crumb, Peg, Dot. Pling as soon as Tunings are in | The rest, one at a time |
+| Residents | None. Cheap to add: Crumb's knock under the start | Crumb, Peg, Dot, and Dab, who heals for coins. Pling as soon as Tunings are in | The rest, one at a time |
 | Great lamps | – | Yes: four Biomes | – |
 | Coins | – | Yes, with **two** great works | More |
 | Growing | Wild plants only | Glowbud, Lampcap, Siltweed | Five plants |

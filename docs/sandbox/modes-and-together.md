@@ -226,13 +226,15 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 | What | What it is for |
 |---|---|
 | **Notebook** | To know what you met, and to laugh about it. Each Mob's page has a picture, drops and odds, and one line in the voice of somebody who met it. Counts and rewards are in the [weapons sheet](weapons-and-rarity.md#beating-many-of-one-mob). Bosses, small animals and places have pages too. **A Biome's pages together make a painted picture for your wall** |
-| **Firsts** (achievements) | To tell you what to try next, and to remember evenings. About 40 |
+| **Firsts** (achievements) | To tell you what to try next, and to remember evenings. [100 in all](people-and-firsts.md#8-firsts) |
 | **Pets** | Company. They never fight, never get hurt and are never needed |
 | **Small animals** | Life in the World and in your garden |
 | **Creatures to ride** | One new way to move each |
 | **Carts and rails** | Your own railway, and the fastest way through a World you know |
 
 ### Firsts
+
+**All 100, step by step, are in [people and Firsts](people-and-firsts.md#8-firsts).** That list counts; here are only the rules and the first seven with their gifts.
 
 **Twelve are signposts.** One at a time is shown on the notebook's first page: *"Somebody might live here, if there were a chair."* It can be hidden. **The rest are stories,** and stay a secret until they happen.
 
@@ -244,7 +246,7 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 | **Right Address** | Bring the Lost Postman's letter to its door | A letter box. Now and then there is something in it |
 | **It Has My Street Lamp** | Beat Overdue after your own weapon hit you | A library stamp for your forehead |
 | **No Floor Today** | Cross three chambers without touching the ground | Shoes that leave tiny footprints on ceilings |
-| **Full House** | Four friends asleep in one Base | A blanket big enough for four |
+| **Room for Four** | Four friends asleep in one Base | A blanket big enough for four |
 
 **Rules against chores:** none asks for more than one good evening. None depends on luck. None can be missed for ever. Those that need a friend say so, and none counts to a thousand.
 
@@ -267,7 +269,7 @@ Leaving the ring for 5 seconds is giving up. No game starts during a boss fight 
 | When | What |
 |---|---|
 | **First World that can be dug** (400 × 120) | Falling: Ghosts in dug ground, the last lamp, the door lamp of the Belfry, quick tries. Arrow and ping. Only Normal |
-| **Smallest version** | Gentle and the Steady Hand. The bundle. Map, pins, the Long Thread, handing over, typed words. The notebook with Mob pages. Twelve signposts and eight stories. One pet (Odd Glove) and three small animals. *If time allows:* The Floor Is Brass |
+| **Smallest version** | Gentle and the Steady Hand. The bundle. Map, pins, the Long Thread, handing over, typed words. The notebook with Mob pages. The [42 Firsts of steps 1 to 4](people-and-firsts.md#8-firsts), seven of them signposts. One pet (Odd Glove) and three small animals. *If time allows:* The Floor Is Brass |
 | **Next** | Free Build. The Games Post with all three games, races, duels. Gestures. Carts and rails, with Neverback's gift. The Folding Wheel |
 | **After the Turning Point is built** | Hard, Very Hard, One Wick, the other pets and creatures to ride |
 

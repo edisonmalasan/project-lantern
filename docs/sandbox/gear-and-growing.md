@@ -276,7 +276,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 
 ### Joining in several steps
 
-**The rule "only once" ends.** The Clock Bench joins two simple Accessories, as before. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
+**The rule "only once" ends.** The Clock Bench joins two simple Accessories without coins, as before; Tam does the same for coins, without a bench. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
 
 - A joined thing does **all** that its parts did. The same number from two parts counts once, the larger.
 - Each join costs 4 bars of the furthest stage among its parts, and 10 Mobs' worth of coins for each part.
@@ -713,7 +713,7 @@ So the four weapons with which everybody began on the first evening are there ag
 | **A normal hit costs** | Two flames, a heavy one three. One hit never takes more than 90%, as always |
 | **Boss health** | Half as much again |
 | **What one boss knows, the next has learned** | In the last third, each boss uses **one attack of the boss before it** in the line, in its own body, with that attack's own warning. Before that, two joined attacks from half of its health on |
-| **Mobs** | 1 in 8 is a Winding one. At most 5 attack at once |
+| **Mobs** | 1 in 8 is a Great one. At most 5 attack at once |
 | **Reviving** | Once for each player in a fight, and the Ghost must stay close for a second longer |
 | **Lamps** | Keep Mobs away from 8 Blocks, not 12 |
 | **Odds** | As in Very Hard. It gives nothing that makes you stronger |
@@ -728,7 +728,7 @@ So the four weapons with which everybody began on the first evening are there ag
 | The Little Minute | Neverback: Shed | The Two Who Went Up | Late Bloomer: Pollen |
 | Long Patience | The Little Minute: Rain | All About Me | The Two: Tripwire |
 | Brass Contrary | Long Patience: Steam | House Rules | All About Me: Look at Me |
-| Cross Stitch, Stop Press, Wrong Number | One from the last of the three you beat | The Keeper | House Rules: one sign, NO STANDING |
+| Follow the Pattern, Stop Press, Wrong Number | One from the last of the three you beat | The Keeper | House Rules: one sign, NO STANDING |
 
 The others borrow from the boss of the same stage. Those pairs belong to the ticket.
 
@@ -771,7 +771,7 @@ I have not touched them.
 | [weapons](weapons-and-rarity.md) | Section 4: joining more than once; 5 slots become 7; cages for each Class; immune to effects at the end of a tree. Section 10: Luck exists. "Left out": the kinds in section 5 here |
 | [crafting](crafting-and-home.md) | Two potions become five shelves; six stations and four more; swapping is no longer only Crumb's |
 | [liquids](liquids.md) | A never-empty bucket of undo water, after The Keeper |
-| [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. **Sleepless Night there and The Long Dim in my boss sheet are the same Event, written twice on the same day:** I suggest The Long Dim's rule (you move the hand), and their fishing chance (1 catch in 5, 1 second of warning) and their three kinds |
+| [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. The wild night is one Event, The Long Dim ([decision 39](../decisions.md)): its own rule (you move the hand), with the fishing chance from there (1 catch in 5, 1 second of warning) and the three kinds |
 | [screens](screens-and-controls.md) | Key C, F1 to F3, seven slots, five shelves, Luck line, seven rings |
 | [modes](modes-and-together.md) | Empty Hands, The Last Minute |
 
