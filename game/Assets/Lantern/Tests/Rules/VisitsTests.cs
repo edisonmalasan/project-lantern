@@ -474,6 +474,8 @@ namespace Lantern.Tests.Rules
             saver.Finish(Evening);
             Assert.AreEqual(Entered.AsBrought, elsewhere.Visits.Enter(host, Guid.NewGuid()));
             Assert.Throws<ArgumentException>(() => saves.Save(host, harbour, Evening), "They belong to the other World now.");
+            saver.Ask();
+            Assert.Throws<ArgumentException>(() => saver.Finish(Evening), "Nor through the Saver that still waits for the old one.");
             saves.Save(host, elsewhere, Evening);
             saves.Save(harbour, Evening);
             Assert.Throws<InvalidOperationException>(() => harbour.Visits.Enter(host, Guid.NewGuid()), "That save says nothing of where they are now.");
