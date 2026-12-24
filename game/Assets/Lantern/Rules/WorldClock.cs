@@ -14,6 +14,10 @@ namespace Lantern.Rules
         /// <summary>How long the one takes to look like the other. It lies at the start of the new one.</summary>
         public const double ChangeLasts = 30;
 
+        public const double InBedFaster = 0;
+
+        public static double Speed(int players, int lying, bool eventOrBoss) => throw new NotImplementedException();
+
         /// <summary>Seconds since the World's first Bright began. All that there is to save or send.</summary>
         public double Time { get; private set; }
 

@@ -20,6 +20,20 @@ namespace Lantern.Tests.Rules
                 WorldClock.ChangeLasts);
         }
 
+        [Test]
+        public void TheSheetSaysHowFastABedMakesTheNightPass() =>
+            Assert.AreEqual(Number(Sheets.Read("docs/sandbox/step-2.md"), @"the clock runs (\d+) times as fast"),
+                WorldClock.InBedFaster);
+
+        [TestCase(1, 1, false, 5)]
+        [TestCase(4, 4, false, 5)]
+        [TestCase(4, 3, false, 1)]
+        [TestCase(1, 0, false, 1)]
+        [TestCase(0, 0, false, 1)]
+        [TestCase(2, 2, true, 1)]
+        public void TheClockRunsFasterOnlyWhileAllLieInBedsAndNothingGoesOn(int players, int lying, bool eventOrBoss,
+            double speed) => Assert.AreEqual(speed, WorldClock.Speed(players, lying, eventOrBoss));
+
         private static double Minutes(string[] row, string name)
         {
             Assert.AreEqual(name, row[0]);
