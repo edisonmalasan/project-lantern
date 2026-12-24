@@ -145,21 +145,40 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AForgedChestCannotFillTheMemory()
         {
-            // One Stray Hand with 6 parts, each of 6 parts, and so on.
-            var bytes = new List<byte> { (byte)'C', 1, 0, 1, 3, 1, 0 };
-            void Tree(int depth)
+            // One Stray Hand, count 1, and then its parts.
+            byte[] Forge(Action<List<byte>> parts)
+            {
+                var bytes = new List<byte> { (byte)'C', 1, 0, 1, 3, 1, 0 };
+                parts(bytes);
+                return Closed(bytes.ToArray());
+            }
+            // 6 parts, each of 6 parts, and so on.
+            void Tree(List<byte> bytes, int depth)
             {
                 bytes.AddRange(new byte[] { 7, 0, 1, 0, 0, (byte)(depth == 0 ? 0 : 6) });
                 for (int i = 0; depth > 0 && i < 6; i++)
-                    Tree(depth - 1);
+                    Tree(bytes, depth - 1);
             }
-            Tree(6);
-            byte[] forged = Closed(bytes.ToArray());
-            var chest = new Chest();
+            byte[] deep = Forge(bytes => Tree(bytes, 6));
+            // 255 parts, each of them small enough by itself.
+            byte[] wide = Forge(bytes =>
+            {
+                bytes.AddRange(new byte[] { 7, 0, 1, 0, 0, 255 });
+                for (int i = 0; i < 255; i++)
+                {
+                    bytes.AddRange(new byte[] { 7, 0, 1, 0, 0, 4 });
+                    for (int j = 0; j < 4; j++)
+                        Tree(bytes, 1);
+                }
+            });
 
-            long before = GC.GetAllocatedBytesForCurrentThread();
-            Assert.Throws<InvalidDataException>(() => chest.Unpack(forged));
-            Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 50_000);
+            foreach (byte[] packed in new[] { deep, wide })
+            {
+                var chest = new Chest();
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                Assert.Throws<InvalidDataException>(() => chest.Unpack(packed));
+                Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 50_000);
+            }
         }
 
         [Test]

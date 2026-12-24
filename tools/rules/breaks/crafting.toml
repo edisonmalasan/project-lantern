@@ -425,14 +425,8 @@ new = ''
 [[break]]
 name = "Make does not upgrade"
 file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = 'upgrades != weapon.HasValue'
-new = '!upgrades && weapon.HasValue'
-
-[[break]]
-name = "Upgrade does not make"
-file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = 'upgrades != weapon.HasValue'
-new = 'upgrades && !weapon.HasValue'
+old = 'upgrades && !weapon.HasValue'
+new = 'false'
 
 [[break]]
 name = "the station must be near"

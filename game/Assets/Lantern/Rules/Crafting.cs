@@ -82,8 +82,8 @@ namespace Lantern.Rules
 
             Recipe recipe = Recipe.All[number];
             bool upgrades = recipe.UpgradesTo > 0;
-            // Making and upgrading are asked for in different ways. Asking whether it can be done is the same for both.
-            if (forGood && upgrades != weapon.HasValue
+            // Make does not upgrade. Upgrade does not make: such a recipe upgrades to stage 0, which nothing is below.
+            if (forGood && upgrades && !weapon.HasValue
                 || weapon is { } named && !CanUpgrade(recipe, bag, named.Place, named.Seen))
                 return CraftAnswer.Wrong;
 
