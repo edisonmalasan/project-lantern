@@ -6,12 +6,15 @@ namespace Lantern.Rules
     /// </summary>
     public static class Uncle
     {
+        /// <summary>By this Guests know him from other bosses. It is sent: never change it.</summary>
+        public const int Number = 2;
+
         /// <summary>Alone, in Normal.</summary>
         public const int Health = 1050;
 
         /// <summary>His box, wide and high. The hill gets smaller with each thing that is pulled out of him.</summary>
         public static readonly (int Wide, int High)[] Hill = { (14, 9), (12, 8), (10, 7), (8, 6) };
-        public const int TowerWide = 2, TowerHigh = 10, PancakeWide = 8, PancakeHigh = 2, BallSize = 5, LittleSize = 3;
+        public const int TowerWide = 2, TowerHigh = 10, PancakeWide = 8, PancakeHigh = 2, BallSize = 5, LittleSize = 3, LittleOnes = 3;
 
         /// <summary>So long what fell still hurts once it is down.</summary>
         public const float Impact = 0.05f;
