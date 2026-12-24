@@ -21,7 +21,7 @@ new = 'if (true)'
 [[break]]
 name = "Visits: the World gives its bag back"
 file = "game/Assets/Lantern/Rules/Visits.cs"
-old = '''                    character.Bag.Unpack(kept.Bag.Pack());
+old = '''                    character.TakeOver(kept);
 '''
 new = ''
 
@@ -154,7 +154,7 @@ new = 'if (false)'
 [[break]]
 name = "Saved: the bag of the Host counts"
 file = "game/Assets/Lantern/Rules/Saved.cs"
-old = '''            Bag.Unpack(there.Bag.Pack());
+old = '''            TakeOver(there);
 '''
 new = ''
 
@@ -214,9 +214,9 @@ new = '''true
 '''
 
 [[break]]
-name = "SaveFile: the version is 3"
+name = "SaveFile: the version is 4"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 3;'
+old = 'Version = 4;'
 new = 'Version = 1;'
 
 [[break]]

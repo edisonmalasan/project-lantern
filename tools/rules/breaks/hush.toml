@@ -1,0 +1,794 @@
+# Old Hush among Blocks, the rules (#50).
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "one more health"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = 'Health = 1050'
+new = 'Health = 1051'
+
+[[break]]
+name = "three players 1 2/3 times, as before"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = '{ 3, 4, 6, 8 }'
+new = '{ 3, 4, 5, 6 }'
+
+[[break]]
+name = "the Clapper is not rounded up"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = 'ThirdsFor(players) + 6)'
+new = 'ThirdsFor(players))'
+
+[[break]]
+name = "five players"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = 'players <= MostPlayers'
+new = 'players <= MostPlayers + 1'
+
+[[break]]
+name = "a smaller wave"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = 'WaveHeight = 0.5f'
+new = 'WaveHeight = 0.4f'
+
+[[break]]
+name = "he hurts as far as he looks"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = 'Margin = 0.15f'
+new = 'Margin = 0'
+
+[[break]]
+name = "he crushes longer"
+file = "game/Assets/Lantern/Rules/Hush.cs"
+old = 'SlamImpact = 0.05f'
+new = 'SlamImpact = 0.1f'
+
+[[break]]
+name = "a thinner frame"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = 'Frame = 2,'
+new = 'Frame = 1,'
+
+[[break]]
+name = "higher doorways"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = 'DoorHeight = 3'
+new = 'DoorHeight = 4'
+
+[[break]]
+name = "he strikes closer to the left wall"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = 'Math.Max(LeftWall + Hush.Width / 2f'
+new = 'Math.Max(LeftWall'
+
+[[break]]
+name = "he strikes closer to the right wall"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = 'RightWall - Hush.Width / 2f'
+new = 'RightWall'
+
+[[break]]
+name = "the whole hall is a doorway"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = '(body.X < LeftWall || body.X >= RightWall)'
+new = '(body.X < LeftWall || body.X >= LeftWall)'
+
+[[break]]
+name = "the ground in the doorway counts"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = '&& body.Y >= Floor && body.Y'
+new = '&& body.Y'
+
+[[break]]
+name = "his place has no roof"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = '&& body.Y >= belfry.Y && body.Y < belfry.Top + 1'
+new = '&& body.Y >= belfry.Y'
+
+[[break]]
+name = "his place has no floor"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = '&& body.Y >= belfry.Y && body.Y <'
+new = '&& body.Y <'
+
+[[break]]
+name = "the two platforms can be dug"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = '''
+('=' or '-')'''
+new = '''
+'=''''
+
+[[break]]
+name = "frame is asked for outside too"
+file = "game/Assets/Lantern/Rules/HushHall.cs"
+old = '''
+belfry.Contains(spot)
+            &&'''
+new = '''
+belfry.Around(1).Contains(spot)
+            &&'''
+
+[[break]]
+name = "who stands on it is touched"
+file = "game/Assets/Lantern/Rules/DangerStrip.cs"
+old = 'Math.Max(TopAt(from), TopAt(to)) >'
+new = 'Math.Max(TopAt(from), TopAt(to)) + 0.2f >'
+
+[[break]]
+name = "who is over the bottom of a slant is touched"
+file = "game/Assets/Lantern/Rules/DangerStrip.cs"
+old = 'Math.Min(BottomAt(from), BottomAt(to)) <'
+new = 'float.NegativeInfinity <'
+
+[[break]]
+name = "a hair is enough to break a Block"
+file = "game/Assets/Lantern/Rules/DangerStrip.cs"
+old = '1 - 2 * Body.Touch, 1 - 2 * Body.Touch'
+new = '1.2f, 1.2f'
+
+[[break]]
+name = "a shove does not look up or down"
+file = "game/Assets/Lantern/Rules/DangerStrip.cs"
+old = 'across * across + up * up'
+new = 'across * across'
+
+[[break]]
+name = "a shove does not look to the side"
+file = "game/Assets/Lantern/Rules/DangerStrip.cs"
+old = 'across * across + up * up'
+new = 'up * up'
+
+[[break]]
+name = "a slant is cut as if it were level"
+file = "game/Assets/Lantern/Rules/DangerStrip.cs"
+old = 'strip.BottomAt(left), strip.BottomAt(right), strip.TopAt'
+new = 'strip.BottomLeft, strip.BottomRight, strip.TopAt'
+
+[[break]]
+name = "the top of a slant is cut as if it were level"
+file = "game/Assets/Lantern/Rules/DangerStrip.cs"
+old = 'strip.TopAt(left), strip.TopAt(right));'
+new = 'strip.TopLeft, strip.TopRight);'
+
+[[break]]
+name = "a slant does not slant"
+file = "game/Assets/Lantern/Rules/DangerStrip.cs"
+old = 'left == right ? left :'
+new = 'true ? left :'
+
+[[break]]
+name = "a danger stops at placed Blocks"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = 'world[spot].IsSolid && !world[spot].IsPlaced'
+new = 'world[spot].IsSolid'
+
+[[break]]
+name = "a wave runs through what will be broken"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = 'world[spot].IsSolid && !isGone(spot)'
+new = 'world[spot].IsSolid'
+
+[[break]]
+name = "a wave jumps over holes"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = 'while (!IsGround(new Spot(x, row)))'
+new = 'while (!IsGround(new Spot(x, row)) && row >= (int)start)'
+
+[[break]]
+name = "a wave does not climb"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = 'while (row <= highest && IsGround(new Spot(x, row + 1)))'
+new = 'while (false)'
+
+[[break]]
+name = "a wave goes on behind a closed wall"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = '                    break;'
+new = '                    continue;'
+
+[[break]]
+name = "one row under the ceiling is closed too"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = 'row >= highest'
+new = 'row >= highest - 1'
+
+[[break]]
+name = "the left wave takes the wrong side of a slope"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = 'step > 0 ? atRight : atLeft'
+new = 'atRight'
+
+[[break]]
+name = "the left wave begins one column off"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = '(int)Math.Ceiling(from) - 1'
+new = '(int)Math.Ceiling(from) - 2'
+
+[[break]]
+name = "slopes to the right are turned"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = 'BlockShape.RisesRight => (row, row + 1)'
+new = 'BlockShape.RisesRight => (row + 1, row)'
+
+[[break]]
+name = "slopes to the left are full"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = 'BlockShape.RisesLeft => (row + 1, row)'
+new = 'BlockShape.RisesLeft => (row + 1, row + 1)'
+
+[[break]]
+name = "a half Block is a whole one"
+file = "game/Assets/Lantern/Rules/GroundLine.cs"
+old = '(row + 0.5f, row + 0.5f)'
+new = '(row + 1, row + 1)'
+
+[[break]]
+name = "he breaks the World's own Blocks"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'world[new Spot(x, y)].IsPlaced && strip'
+new = 'world[new Spot(x, y)].Kind != BlockKind.None && strip'
+
+[[break]]
+name = "he breaks what is near"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'IsPlaced && strip.Meets(new Spot(x, y))'
+new = 'IsPlaced'
+
+[[break]]
+name = "he breaks nothing on his way"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'Crushing(time).Append(BodyAt(time))'
+new = 'Crushing(time)'
+
+[[break]]
+name = "he breaks nothing in a hole"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'Crushing(time).Append(BodyAt(time))'
+new = 'new[] { BodyAt(time) }'
+
+[[break]]
+name = "the Host looks too seldom"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'Look = 1f / 120'
+new = 'Look = 1f / 8'
+
+[[break]]
+name = "the last moment is not looked at"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'if (time >= now)'
+new = 'if (time + Look >= now)'
+
+[[break]]
+name = "he does not fall over the target"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'toX = hall.AtMost(targetX)'
+new = 'toX = hall.AtMost(fromX)'
+
+[[break]]
+name = "he rises less"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'Hush.HangHeight + Hush.SlamRaise;'
+new = 'Hush.HangHeight;'
+
+[[break]]
+name = "he lands on the lowest ground"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = '.DefaultIfEmpty(hall.Floor).Max()'
+new = '.DefaultIfEmpty(hall.Floor).Min()'
+
+[[break]]
+name = "he lies flat on the ground"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'LandsOn + Hush.SlamStuckHeight'
+new = 'LandsOn'
+
+[[break]]
+name = "a wave at the wall"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = '''
+IsInside(WaveMiddle(side, Lands))
+'''
+new = '''
+true
+'''
+
+[[break]]
+name = "the waves are not warned"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'column.Concat(ways[0]).Concat(ways[1]).ToList()'
+new = 'column.ToList()'
+
+[[break]]
+name = "the left wave is not warned"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'column.Concat(ways[0]).Concat(ways[1])'
+new = 'column.Concat(ways[1])'
+
+[[break]]
+name = "a Slam ends before its waves"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'Lands + furthest / Hush.WaveSpeed'
+new = '0'
+
+[[break]]
+name = "a Slam ends while he is stuck"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'Lands + Hush.SlamStuck + Hush.SlamRise'
+new = '0'
+
+[[break]]
+name = "waves before he lands"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'return time < Lands || !IsInside(middle)'
+new = 'return !IsInside(middle)'
+
+[[break]]
+name = "waves behind the walls"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'return time < Lands || !IsInside(middle)'
+new = 'return time < Lands'
+
+[[break]]
+name = "a shove before the wave is there"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = '''
+            if (now < Lands)
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "a shove looks only at the last moment"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'WaveMiddle(side, Math.Max(since, Lands)), to'
+new = 'WaveMiddle(side, now), to'
+
+[[break]]
+name = "a Slam hurts without its waves"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'Crushing(time).Concat(Wave(0, time)).Concat(Wave(1, time))'
+new = 'Crushing(time)'
+
+[[break]]
+name = "he crushes while he is stuck"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = '|| time >= Lands + Hush.SlamImpact'
+new = ''
+
+[[break]]
+name = "he crushes during the warning"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'time < Hush.SlamWarning || time >= Lands'
+new = 'time >= Lands'
+
+[[break]]
+name = "a hole under him is safe"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'time < Lands ? rim + Hush.Margin : float.NegativeInfinity'
+new = 'rim + Hush.Margin'
+
+[[break]]
+name = "the ground is hurt before he is there"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'time < Lands ? rim + Hush.Margin : float.NegativeInfinity'
+new = 'float.NegativeInfinity'
+
+[[break]]
+name = "he falls evenly"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'fallen * fallen'
+new = 'fallen'
+
+[[break]]
+name = "a wave starts under his middle"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = '(Hush.Width / 2f + Hush.WaveSpeed * (time - Lands))'
+new = '(Hush.WaveSpeed * (time - Lands))'
+
+[[break]]
+name = "a Sweep goes the other way"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'toTheRight ? (left, right) : (right, left)'
+new = 'toTheRight ? (right, left) : (left, right)'
+
+[[break]]
+name = "a Sweep is never faster"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'withoutClapper ? Hush.SweepFasterWithoutClapper : 1'
+new = '1'
+
+[[break]]
+name = "a Sweep is higher than he is"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'hall.Floor + Hush.SweepHeight + Hush.Height - Hush.Margin'
+new = 'hall.Floor + Hush.SweepHeight + Hush.Height + 1'
+
+[[break]]
+name = "a Sweep hurts during the warning"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'time < Warning || time >= Warning + seconds'
+new = 'time >= Warning + seconds'
+
+[[break]]
+name = "a Sweep hurts at its end"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'time < Warning || time >= Warning + seconds'
+new = 'time < Warning'
+
+[[break]]
+name = "a Sweep hurts everywhere at once"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'return DangerStrip.Cut(path, middle - half, middle + half)'
+new = 'return path'
+
+[[break]]
+name = "he rises for a Sweep at once"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'Smooth(share * 2 - 1)'
+new = 'Smooth(share)'
+
+[[break]]
+name = "rings from his lower edge"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = 'Hush.HangHeight + Hush.Height / 2f'
+new = 'Hush.HangHeight'
+
+[[break]]
+name = "all rings at once"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = ' - ring * Hush.RingSpacing'
+new = ''
+
+[[break]]
+name = "rings without end"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = 'radius >= 0 && radius <= Hush.RingReach'
+new = 'radius >= 0'
+
+[[break]]
+name = "rings before their time"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = 'radius >= 0 && radius <='
+new = 'radius <='
+
+[[break]]
+name = "the last ring is not waited for"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = '(Rings - 1) * Hush.RingSpacing + '
+new = ''
+
+[[break]]
+name = "a gap does not go round the circle"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = 'Math.IEEERemainder(degrees - gaps[ring], 360)'
+new = '(degrees - gaps[ring])'
+
+[[break]]
+name = "a gap twice as wide"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = '<= Hush.GapDegrees / 2'
+new = '<= Hush.GapDegrees'
+
+[[break]]
+name = "a ring hurts in its gap"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = '                && !IsInGap(ring, (float)(Math.Atan2(up, across) * 180 / Math.PI))'
+new = ''
+
+[[break]]
+name = "a ring hurts all it holds"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = '&& furthest >= radius - Hush.RingThickness / 2'
+new = ''
+
+[[break]]
+name = "a ring hurts all before it"
+file = "game/Assets/Lantern/Rules/HushToll.cs"
+old = 'nearest <= radius + Hush.RingThickness / 2 && '
+new = ''
+
+[[break]]
+name = "no first wait for the Snare"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = 'snareFrom = now + Hush.FirstSnare'
+new = 'snareFrom = now'
+
+[[break]]
+name = "no wait between two Snares"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = '                snareFrom = now + Hush.SnareAgainAfter'
+new = '                snareFrom = now'
+
+[[break]]
+name = "the doorway is safe"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = 'standing.Exists(player => hall.IsInDoorway(player.Body))'
+new = 'false'
+
+[[break]]
+name = "a Ghost in a doorway counts"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = 'standing.Exists(player => hall'
+new = 'players.Any(player => hall'
+
+[[break]]
+name = "a Snare alone"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = 'standing.Count >= 2 && '
+new = ''
+
+[[break]]
+name = "a Snare while a friend is down"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = ' && standing.Count == players.Count'
+new = ''
+
+[[break]]
+name = "a doorway Toll is not remembered"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = '''
+            last = move;
+'''
+new = '''
+            last = standing.Exists(player => hall.IsInDoorway(player.Body)) ? null : move;
+'''
+
+[[break]]
+name = "a new fight remembers the last moves"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = '''
+            last = beforeLast = null;
+'''
+new = ''
+
+[[break]]
+name = "a new fight remembers whose turn it was"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = '''
+            lastTarget = int.MinValue;
+'''
+new = ''
+
+[[break]]
+name = "three times the same"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = 'if (last == beforeLast && last is HushMove twice)'
+new = 'if (false && last is HushMove twice)'
+
+[[break]]
+name = "never twice the same"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = 'last == beforeLast && last is'
+new = 'last is'
+
+[[break]]
+name = "a Toll without the Clapper"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = 'if (!isClapperBroken)'
+new = 'if (true)'
+
+[[break]]
+name = "always the same target"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = 'player.Id > lastTarget'
+new = 'true'
+
+[[break]]
+name = "turns by the order they are told in"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = '''
+            standing.Sort((one, other) => one.Id.CompareTo(other.Id));
+'''
+new = ''
+
+[[break]]
+name = "he waits longer"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = 'HealsAfter = 3'
+new = 'HealsAfter = 4'
+
+[[break]]
+name = "the next try waits longer"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = 'AgainAfterLoss = 3'
+new = 'AgainAfterLoss = 4'
+
+[[break]]
+name = "a fight begins twice"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+            if (Phase != HushPhase.Waiting)
+                return false;
+            fighters'''
+new = '            fighters'
+
+[[break]]
+name = "a new fight counts the last one's players"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+            fighters.Clear();
+'''
+new = ''
+
+[[break]]
+name = "he is woken from outside"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+            if (fighters.Count == 0)
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "a new fight remembers that he was left"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+            Players = Fighting;
+            isLeft = false;
+'''
+new = '''
+            Players = Fighting;
+'''
+
+[[break]]
+name = "nobody is ever lost for"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = 'players.Any(player => IsIn(player.Id)) && players'
+new = 'false && players'
+
+[[break]]
+name = "lost though none of them is there"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = 'players.Any(player => IsIn(player.Id)) && players'
+new = 'players'
+
+[[break]]
+name = "a friend far away keeps the fight"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = 'player.IsDown || !IsIn(player.Id)'
+new = 'player.IsDown'
+
+[[break]]
+name = "coming back does not count"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+                isLeft = false;
+                return HushNews.CameBack;'''
+new = '                return HushNews.CameBack;'
+
+[[break]]
+name = "who joins is not counted"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+            Players = Fighting;
+            return HushNews.Joined;'''
+new = '            return HushNews.Joined;'
+
+[[break]]
+name = "a share is rounded down"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = 'fullNow + fullBefore - 1'
+new = 'fullNow'
+
+[[break]]
+name = "a lost fight is won"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+            if (Phase != HushPhase.Fighting)
+                return false;
+            Phase = HushPhase.Beaten'''
+new = '            Phase = HushPhase.Beaten'
+
+[[break]]
+name = "he wakes though he was not beaten"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+            if (Phase != HushPhase.Beaten)
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "the time begins anew each look"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '''
+            if (!isLeft)
+'''
+new = '''
+            if (true)
+'''
+
+[[break]]
+name = "more than four count"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = 'Math.Min(fighters.Count, Hush.MostPlayers)'
+new = 'fighters.Count'
+
+[[break]]
+name = "a Ghost holds him"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '!player.IsDown && hall.Holds'
+new = 'hall.Holds'
+
+[[break]]
+name = "everybody in the World is in his place"
+file = "game/Assets/Lantern/Rules/HushFight.cs"
+old = '!player.IsDown && hall.Holds(player.Body)'
+new = '!player.IsDown'
+
+[[break]]
+name = "less material"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'MaterialInstead = 8'
+new = 'MaterialInstead = 7'
+
+[[break]]
+name = "what he gave is offered again"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = '!given.Contains(weapon) && !has(weapon)'
+new = '!has(weapon)'
+
+[[break]]
+name = "what they have is offered"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = '!given.Contains(weapon) && !has(weapon)'
+new = '!given.Contains(weapon)'
+
+[[break]]
+name = "material beside the cards"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'cards.Length == 0 ? MaterialInstead : 0'
+new = 'MaterialInstead'
+
+[[break]]
+name = "a win is lost when he falls again"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'ItemKind settled = Settle(has)'
+new = 'ItemKind settled = ItemKind.None'
+
+[[break]]
+name = "anything can be chosen"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'if (!cards.Contains(weapon))'
+new = 'if (cards.Length == 0)'
+
+[[break]]
+name = "a card can be chosen twice"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = '''
+            cards = new ItemKind[0];
+            given'''
+new = '            given'
+
+[[break]]
+name = "he forgets what he gave"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = '''
+            given.Add(weapon);
+'''
+new = ''
+
+[[break]]
+name = "the first card though they have it"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'cards.Where(card => !has(card)).Append(cards[0]).First()'
+new = 'cards[0]'
+
+[[break]]
+name = "nothing for who found all since"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'cards.Where(card => !has(card)).Append(cards[0]).First()'
+new = 'cards.Where(card => !has(card)).FirstOrDefault()'
+
+[[break]]
+name = "what was given is not read again"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'new HashSet<ItemKind>(given)'
+new = 'new HashSet<ItemKind>()'
+
+[[break]]
+name = "open cards are not read again"
+file = "game/Assets/Lantern/Rules/BossGifts.cs"
+old = 'this.cards = cards.ToArray()'
+new = 'this.cards = new ItemKind[0]'

@@ -7,7 +7,7 @@ namespace Lantern.Rules
 {
     /// <summary>
     /// What each character has found in one World: their own contents of every found chest they opened, and the heaps,
-    /// beds and Street Lamps they took from. It belongs in the World's file, saved with the World and with the bags the
+    /// beds and Street Lamps they took from. It is in the World's file, saved with the World and with the bags the
     /// World keeps for visitors, so that a thing is never in a chest and in a bag after a crash. Only the Host asks.
     /// </summary>
     public sealed class WorldFinds
@@ -47,6 +47,9 @@ namespace Lantern.Rules
         public bool TakeOnce(Guid character, Spot find) => taken.Add((character, find));
 
         public bool HasTaken(Guid character, Spot find) => taken.Contains((character, find));
+
+        /// <summary>Whether everything was found at a Spot of this World.</summary>
+        internal bool AreIn(World world) => chests.Keys.Concat(taken).All(one => world.Contains(one.Item2));
 
         public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {

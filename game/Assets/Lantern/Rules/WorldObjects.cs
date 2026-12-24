@@ -182,7 +182,7 @@ namespace Lantern.Rules
         internal Drop Fall(WorldObject it, LooseItems loose)
         {
             Remove(it);
-            return new Drop(loose.Add(new Stack(it.Thing, 1)), it.Spot);
+            return new Drop(loose.Add(new Stack(it.Thing, 1), it.Spot), it.Spot);
         }
 
         /// <summary>

@@ -121,7 +121,7 @@ namespace Lantern.Tests.Rules
                         // Doors and chests more often: they do more than stand.
                         Thing lucky = random.Next(5) == 0 ? AnyOf(special) : AnyOf(found);
                         int many = random.Next(1, Item.Of(lucky.Kind).PlacesObject || Item.Of(lucky.Kind).Tool != Tool.None ? 3 : 30);
-                        loose.Add(new Stack(lucky, many));
+                        loose.Add(new Stack(lucky, many), default);
                         Book(lucky, many);
                         break;
                     case 1:
@@ -230,7 +230,7 @@ namespace Lantern.Tests.Rules
                         if (random.Next(2) == 0)
                             Did("put on", bag.Wear(place, Seen(place)));
                         else if (!isCrowded)
-                            Did("thrown", loose.Throw(bag, place = random.Next(1, Bag.Places), Seen(place), random.Next(1, 50), player, now) != 0);
+                            Did("thrown", loose.Throw(bag, place = random.Next(1, Bag.Places), Seen(place), random.Next(1, 50), player, now, default) != 0);
                         break;
                     }
                 }

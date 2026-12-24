@@ -49,6 +49,7 @@ namespace Lantern.Tests.Rules
         {
             int count = world.Objects.All.Where(it => it.Chest != null)
                 .SelectMany(it => Enumerable.Range(0, Chest.Places).Select(place => it.Chest[place]))
+                .Concat(world.Loose.Ids.Select(id => world.Loose[id]))
                 .Where(stack => stack.Kind == ItemKind.Stone).Sum(stack => stack.Count);
             for (int y = 0; y < 35; y++)
                 for (int x = 0; x < 40; x++)
@@ -264,8 +265,9 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(harbour, Evening);
             string name = harbour.Id.ToString("N") + ".world";
-            // Behind the visits: the sky from row 0, no objects, no Plan.
-            var end = new byte[2 + 4 + 1];
+            // Behind the visits: the sky from row 0, no objects, no Plan, no finds and nothing loose, both with their length.
+            byte[] end = new byte[2 + 4 + 1].Concat(new[] { new WorldFinds().Pack(), new LooseItems().Pack() }
+                .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part))).ToArray();
             byte[] whole = disk.Files[name].Take(disk.Files[name].Length - 4 - end.Length).ToArray();
             // Two ids, how long the packed character is, and the character.
             byte[] entry = whole.Skip(whole.Length - 16 - 16 - 4 - visitor.Pack().Length).ToArray();
@@ -597,8 +599,9 @@ namespace Lantern.Tests.Rules
         public void WhoPlaysElsewhereAfterACrashGainsOrLosesAtMostWhatWasNotSaved([Range(1, 40)] int seed) => new Evenings(seed, true).Play();
 
         /// <summary>
-        /// A Host and a Guest who dig, place, share a chest, save, leave and crash at any moment, and always come back. Everything
-        /// either PC knows after a crash comes from its disk.
+        /// A Host and a Guest who dig, place, share a chest, empty their own found ones, are robbed, take flames, win
+        /// weapons, save, leave and crash at any moment, and always come back. Everything either PC knows after a crash
+        /// comes from its disk.
         /// </summary>
         private sealed class Evenings
         {
@@ -606,6 +609,10 @@ namespace Lantern.Tests.Rules
             private readonly bool maybeElsewhere;
             private readonly Guid harbourId, hostId, guestId, ownId;
             private readonly int stones;
+
+            // Iron and coins only go between a character and what they are owed. So, whatever happens, each has always this many.
+            private const int Iron = 20, Coins = 100;
+            private static readonly ItemKind[] Weapons = { ItemKind.Springbow, ItemKind.LowNote };
 
             private Dictionary<string, byte[]> hostsFiles, guestsFiles;
 
@@ -628,6 +635,11 @@ namespace Lantern.Tests.Rules
                 SavedCharacter wren = NewCharacter("Wren", 3), reed = NewCharacter("Reed", 5);
                 foreach (SavedWorld one in new[] { world, own })
                     one.Objects.Put(new WorldObject(ObjectKind.Chest, new Spot(20, 20)));
+                foreach (SavedCharacter one in new[] { wren, reed })
+                {
+                    one.Bag.Add(new Stack(ItemKind.SnipperIron, Iron));
+                    one.Coins = Coins;
+                }
                 (harbourId, hostId, guestId, ownId) = (world.Id, wren.Id, reed.Id, own.Id);
                 hostsDisk = new PretendDisk();
                 new Saves(hostsDisk).Save(world, Evening);
@@ -646,6 +658,8 @@ namespace Lantern.Tests.Rules
                 Join();
                 for (int i = 0; i < 80; i++)
                 {
+                    if (random.Next(3) == 0)
+                        SomethingElseHappens(random.Next(3) == 0 ? host : visitor);
                     switch (random.Next(17))
                     {
                         case 0:
@@ -654,7 +668,7 @@ namespace Lantern.Tests.Rules
                             break;
                         case 2:
                         case 3:
-                            guest.Bag.Unpack(visitor.Bag.Pack());
+                            guest.Follow(visitor.Pack());
                             fromHeard = 0;
                             break;
                         case 4:
@@ -728,6 +742,7 @@ namespace Lantern.Tests.Rules
                     PlayInTheirOwnWorld();
                 guestsDisk = new PretendDisk(guestsFiles);
                 guest = new Saves(guestsDisk).OpenCharacter(guestId).It;
+                Spot[] flames = Flames.Where(flame => guest.Finds.HasTaken(harbourId, flame)).ToArray();
                 visitor = SavedCharacter.Visitor(guest.Pack());
                 var visit = Guid.NewGuid();
                 Entered entered = harbour.Visits.Enter(visitor, visit);
@@ -737,6 +752,7 @@ namespace Lantern.Tests.Rules
                 guest.StartVisit(visit, visitor.Pack());
                 fromHeard = 0;
                 Count();
+                Assert.IsTrue(flames.All(flame => visitor.Finds.HasTaken(harbourId, flame) && guest.Finds.HasTaken(harbourId, flame)), "Flames are never taken back.");
 
                 // The Host saves at once. That, too, may be cut off, or the Guest never hears of it.
                 Save(told: random.Next(4) > 0);
@@ -745,8 +761,61 @@ namespace Lantern.Tests.Rules
             private void Count()
             {
                 SavedWorld own = new Saves(new PretendDisk(guestsFiles)).OpenWorld(ownId).It;
-                int now = Stones(harbour) + Stones(own) + Stones(host) + Stones(visitor);
+                int now = Stones(harbour) + Stones(own) + Found(harbour) + Found(own) + Stones(host) + Stones(visitor);
                 Assert.That(Math.Abs(now - stones), Is.LessThanOrEqualTo(mayBeWrong));
+                foreach (SavedCharacter one in new[] { host, visitor, guest })
+                {
+                    int iron = one.Bag.CountOf(ItemKind.SnipperIron) + one.Owed.Things.Where(stack => stack.Kind == ItemKind.SnipperIron).Sum(stack => stack.Count);
+                    Assert.AreEqual((Iron, Coins), (iron, one.Coins + one.Owed.Coins), one.Name);
+                    foreach (ItemKind weapon in Weapons)
+                        Assert.AreEqual(one.Gifts.Given.Contains(weapon) ? 1 : 0, one.Bag.CountOf(weapon), $"{weapon} of {one.Name}");
+                }
+                Assert.IsEmpty(visitor.Gifts.Cards);
+            }
+
+            private static readonly Spot FoundChest = new Spot(30, 20);
+            private static readonly Spot[] Flames = Enumerable.Range(0, 8).Select(x => new Spot(x, 12)).ToArray();
+
+            /// <summary>The stones in the found chest, in everybody's own of it.</summary>
+            private int Found(SavedWorld world) => new[] { hostId, guestId }.Where(id => world.Finds.HasOpened(id, FoundChest))
+                .Select(id => world.Finds.Open(id, FoundChest, null, out _))
+                .Sum(chest => Enumerable.Range(0, Chest.Places).Where(place => chest[place].Kind == ItemKind.Stone).Sum(place => chest[place].Count));
+
+            private void SomethingElseHappens(SavedCharacter to)
+            {
+                switch (random.Next(6))
+                {
+                    case 0:
+                    case 1:
+                        // A thief, who has free hands only while nothing is owed.
+                        int place = Enumerable.Range(1, Bag.Places - 1).First(i => to.Bag[i].Kind == ItemKind.SnipperIron);
+                        if (!to.Owed.IsNothing)
+                            break;
+                        to.Bag.Put(place, new Stack(ItemKind.SnipperIron, to.Bag[place].Count - 3));
+                        to.Owed.Add(new Stack(ItemKind.SnipperIron, 3));
+                        to.Coins -= 30;
+                        to.Owed.AddCoins(30);
+                        break;
+                    case 2:
+                        to.TakeOwed();
+                        break;
+                    case 3:
+                        to.Finds.TakeFlame(harbourId, Flames[random.Next(Flames.Length)]);
+                        break;
+                    case 4:
+                        // A boss falls. If cards still lay open, the first of them comes now.
+                        Give(to, to.Gifts.Offer(Weapons, kind => to.Bag.CountOf(kind) > 0).Settled);
+                        break;
+                    default:
+                        Give(to, to.Gifts.Choose(Weapons[random.Next(2)]));
+                        break;
+                }
+            }
+
+            private static void Give(SavedCharacter to, ItemKind weapon)
+            {
+                if (weapon != ItemKind.None)
+                    to.Bag.Add(new Stack(weapon, 1));
             }
 
             private void PlayInTheirOwnWorld()
@@ -769,7 +838,7 @@ namespace Lantern.Tests.Rules
             {
                 harbour.Visits.Leave(guestId);
                 Save(told: true);
-                guest.Bag.Unpack(visitor.Bag.Pack());
+                guest.Follow(visitor.Pack());
                 fromHeard = 0;
                 GuestSaves();
                 Assert.AreEqual(0, fromGuestsFile);
@@ -867,7 +936,11 @@ namespace Lantern.Tests.Rules
             {
                 int before = Stones(character);
                 if (random.Next(3) == 0)
-                    UseTheChest(character.Bag, world.Objects[new Spot(20, 20)].Chest);
+                    UseTheChest(character.Bag, random.Next(2) == 0
+                        ? world.Objects[new Spot(20, 20)].Chest
+                        : world.Finds.Open(character.Id, FoundChest, () => new Loot(), out _));
+                else if (random.Next(3) == 0)
+                    ThrowOrPickUp(character.Bag, world.Loose);
                 else
                     DigOrPlace(character, world.World);
                 if (character == visitor)
@@ -877,6 +950,20 @@ namespace Lantern.Tests.Rules
                     fromGuestsFile += moved;
                     fromHeard += moved;
                 }
+            }
+
+            private void ThrowOrPickUp(Bag bag, LooseItems loose)
+            {
+                int[] ids = loose.Ids.ToArray();
+                if (ids.Length > 0 && random.Next(2) == 0)
+                {
+                    Assert.Greater(loose.PickUp(ids[random.Next(ids.Length)], bag, 1, 0), 0);
+                    return;
+                }
+                int place = Enumerable.Range(1, Bag.Places - 1).FirstOrDefault(i => bag[i].Kind == ItemKind.Stone);
+                if (place > 0)
+                    // The next evening nobody remembers who threw it.
+                    Assert.AreNotEqual(0, loose.Throw(bag, place, bag[place].Thing, random.Next(1, 30), 2, 0, new Spot(random.Next(40), 34)));
             }
 
             /// <summary>A whole stack or half of one, into the chest or out of it.</summary>
