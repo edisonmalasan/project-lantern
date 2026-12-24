@@ -19,9 +19,7 @@ namespace Lantern.Rules
             return BlockShape.Full;
         }
 
-        public static bool IsNatural(BlockKind kind) =>
-            kind == BlockKind.Stone || kind == BlockKind.HardStone || kind == BlockKind.Rubble || kind == BlockKind.Silt
-            || kind == BlockKind.BrassOre || kind == BlockKind.ColdIronOre;
+        public static bool IsNatural(BlockKind kind) => BlockType.Of(kind).IsNatural;
 
         // A step of exactly one, with open space of two or more beside it. down is the side of the open space.
         private static bool IsCorner(World world, Spot spot, int side, int down)

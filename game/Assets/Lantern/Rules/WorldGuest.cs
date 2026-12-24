@@ -548,7 +548,7 @@ namespace Lantern.Rules
             Block truth = Messages.ReadBlock(reader);
             var cameOut = (BlockKind)reader.ReadUInt16();
             var shape = (BlockShape)reader.ReadByte();
-            if (refusal > Refusal.NoRoom || cameOut > Block.NewestKind || shape > Block.NewestShape)
+            if (refusal > Refusal.NoRoom || !BlockType.IsKnown(cameOut) || shape > Block.NewestShape)
                 throw new InvalidDataException("There is no such answer.");
             return new BlockAnswer(number, spot, refusal, truth, cameOut, cameOutShape: shape);
         }

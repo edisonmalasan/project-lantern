@@ -267,7 +267,7 @@ namespace Lantern.Rules
             var wall = (WallKind)reader.ReadUInt16();
             var shape = (BlockShape)reader.ReadByte();
             byte marks = reader.ReadByte();
-            if (kind > Block.NewestKind || wall > Block.NewestWall || shape > Block.NewestShape || marks > Block.EveryMark)
+            if (!BlockType.IsKnown(kind) || wall > Block.NewestWall || shape > Block.NewestShape || marks > Block.EveryMark)
                 throw new InvalidDataException("There is no such Block.");
             return new Block(kind, shape, wall, marks);
         }

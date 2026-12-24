@@ -100,7 +100,7 @@ namespace Lantern.Rules
                 var wall = (WallKind)(plain[i + Spots * 2] | plain[i + Spots * 3] << 8);
                 var shape = (BlockShape)plain[i + Spots * 4];
                 byte marks = plain[i + Spots * 5];
-                if (kind > Block.NewestKind || wall > Block.NewestWall || shape > Block.NewestShape || marks > Block.EveryMark)
+                if (!BlockType.IsKnown(kind) || wall > Block.NewestWall || shape > Block.NewestShape || marks > Block.EveryMark)
                     throw new InvalidDataException($"This Chunk has a Block this game does not know: {kind} {shape}, wall {wall}, marks {marks}.");
                 blocks[i] = new Block(kind, shape, wall, marks);
             }
