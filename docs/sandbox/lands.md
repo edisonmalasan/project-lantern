@@ -1,6 +1,6 @@
 # The lands: every Biome a land of its own
 
-Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md), decision 68, ticket [#64](https://github.com/edisonmalasan/project-lantern/issues/64); widened on 2026-12-25 for [the second one](creatures.md), decision 69. **The user has said yes to the lands** (2026-12-25), **and no to the first creatures: too plain.** So the tables of [section 2](#2-who-lives-there) say what a creature does and are replaced land by land by a sheet that says what it *is*: the Long Meadow first. Nothing is built and there are no numbers yet. All names are working names; the Writer has checked those of the first lands and bosses, not those of 2026-12-25. Facts about Terraria come from its wiki, read on 2026-12-24 ([the list](#facts-about-terraria)).
+Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md), decision 68, ticket [#64](https://github.com/edisonmalasan/project-lantern/issues/64); widened on 2026-12-25 for [the second one](creatures.md), decision 69. **The user has said yes to the lands** (2026-12-25), **and no to the first creatures: too plain.** So the tables of [section 2](#2-who-lives-there) say what a creature does and are replaced land by land by a sheet that says what it *is*: [the Long Meadow](creatures-meadow.md) first. Nothing is built and there are no numbers yet. All names are working names; the Writer has checked those of the first lands and bosses, not those of 2026-12-25. Facts about Terraria come from its wiki, read on 2026-12-24 ([the list](#facts-about-terraria)).
 
 **The short version**
 
@@ -20,7 +20,7 @@ Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md),
 
 | Land (working name) | Terraria's | Mood | What you see | Its own rule of the ground | Boss | Materials | Step |
 |---|---|---|---|---|---|---|---|
-| **The Long Meadow** | Forest | sunny, friendly, windy | High grass, oaks, streams, cottages, a mill. Blue sky, big white clouds. At night fireflies and a wide starry sky | None: here you learn. Tall trees are the first hooks | Great-Uncle Gulp; Tall Goodnight; Nobody Home | Oak, wool, jelly, owl feather | 2 |
+| **The Long Meadow** | Forest | sunny, friendly, windy | High grass, oaks, streams, cottages, a mill. Blue sky, big white clouds. At night fireflies and a wide starry sky | None: here you learn. Tall trees are the first hooks | Great-Uncle Gulp; Tall Goodnight; Nobody Home | Oak, moss wool, jelly, dandelion down | 2 |
 | **The Whitewood** | Snow, underground ice | crisp, quiet, sparkling | Snowy firs, frozen lakes, green lights in the night sky. Below: blue ice halls with things frozen in them | Ice: you slide and keep your speed | Slow Winter | Fir, ice, fur, cold iron | 2, boss 6 |
 | **The Singing Dunes** | Desert, underground desert | hot, wide, golden | Dunes, cactus, bones of giants, half a buried city of sandstone. Below: burrows and old tombs | Sand falls and slides; a sandstorm pushes you | Neverback | Sandstone, scale, bone, cactus | 2, boss 3 |
 | **The Two Shores** | Ocean | breezy, salty, playful | White beach, palms, rock pools, a striped lighthouse. Under water: coral, kelp, wrecks | You swim; the tide comes and goes | Lost Property; The One That Got Away | Coral, shell, driftwood, pearl | 3 |
@@ -261,21 +261,21 @@ The page of sketches the user saw has the old names.
 
 ### The Long Meadow
 
-The first five in numbers, a draft: [the first Mobs of the meadow](meadow-mobs.md).
+**What each of them is: [the creatures of the Long Meadow](creatures-meadow.md).** The first six in numbers: [the first Mobs of the meadow](meadow-mobs.md). The Hedgehog, a mini boss, lies here too.
 
-| Mob | When | Kind | Moves | What it does | Rule |
+| Mob | When | Kind | Moves | What it is and does | Rule |
 |---|---|---|---|---|---|
-| **Gulp** | day | slime | hop | A cheerful lump of jelly. **It is what it ate:** a stone inside makes it heavy, a flower makes it puff pollen. You see it, and you get it out. Leaves you alone by day until you hit it | new |
-| **Butting Ram** | day | animal | walk | Lowers its head, runs, and cannot stop. Make it hit a tree and acorns fall | 1 |
-| **Scarecrow** | night | walking dead, of straw | walk | Stands in the field all day. At night it climbs down. Your lamp makes it stop and pretend | 18 |
-| **Lantern Owlet** | night | bird | fly | Two round eyes in the dark; circles, then swoops along a curve | new |
-| **Old Soldier** | night | undead | walk | Rises from the grass, very polite, and comes in a line with others. Knock the first over and all fall | new |
-| **Tunnel Mole** | below | animal | dig | Follows the sound of your digging and bursts out of the floor | 4 |
-| **Pocket Magpie** | day | bird | fly | Steals something shiny and flies to its nest. Follow it: the nest is full | 6 |
-| **Puddle Frog** | weather: rain | animal | mouth | Jumps out of the nearest puddle, tongue first | 24 |
-| **Lucky Gulp** | rare | slime | hop | Very small, very fast, full of coins | new |
-| **Moon Wolf** | after, full moon | animal | walk | A big wolf that runs you round in a circle, always towards its pack | new |
-| **The Mower** | after, night | spook | float | Mows the high grass in long straight lines. You see the grass fall, never the spook | new |
+| **Gulp** | day | slime | hop | A drop of jelly that has swallowed a piece of somebody's garden. **What it ate decides what it does.** Leaves you alone by day until you hit it | new |
+| **Hill Ram** | day | piece of the land | walk | A piece of the hill with an oak on it. Runs, cannot stop, and its own acorns fall | 1 |
+| **Crowcoat** | night | five crows, a coat | walk | Your lamp makes it stop and pretend | 18 |
+| **Dandelion Owlet** | night | bird and flower | fly | Circles, then swoops along a curve. Wind blows its face off | new |
+| **Potted Guard** | night | thing and flower | walk | Armour full of sunflowers, in a row; goes for the brightest light. Knock the first over and all fall | new |
+| **Chimney Mole** | below | animal and house | dig | Comes to the sound of your digging; you see its chimney coming | 4 |
+| **Cutlery Magpie** | day | bird, all stolen | fly | Steals something shiny and wears it. Knock it off again | 6 |
+| **Standing Puddle** | weather: rain | water | hop | The puddle stands up. Dry ground makes it smaller | 24 |
+| **Lucky Gulp** | rare | slime | hop | Has swallowed a wishing well, and loses a coin at every hop | new |
+| **Moon Wolf** | after, full moon | piece of the night | walk | Runs you round in a circle; the moon on its flank wanes | new |
+| **The Mower** | after, night | spook | float | Mows in long straight lines and puts on the hay, until it is a giant | new |
 
 ### The Whitewood
 
@@ -549,7 +549,7 @@ They lie under every land, so their Mobs are the ones you meet most.
 | Boss | Kind | Land | How it moves | Its idea | Step |
 |---|---|---|---|---|---|
 | **Old Hush** | a bell | Sunk City, the Belfry | hangs and falls | **As built** | 1 |
-| **Nobody Home** | a monster that looks like a cottage | Long Meadow | sits, then gets up on two bird's legs | You fight it from inside, or calm it by furnishing it (as designed) | 2 |
+| **Nobody Home** | a monster that looks like a cottage | Long Meadow | sits, runs and shakes itself like a stray dog | You fight it from inside, or calm it by furnishing it (as designed) | 2 |
 | **Neverback** | giant armadillo | Singing Dunes | rolls round and round, one way only, up walls | You brake it with Blocks (its old rule) | 3 |
 | **Lost Property** | giant hermit crab | Shores, end of its night | walks, rolls | Wears what it picks up, so it is as strong as what you left lying (its old rule) | 3 |
 | **Sixty of Us** | a shoal of glowing fish | the Lampcaps' lake | swims, also through ground | Sixty small ones that form one large thing (from The Little Minute) | 4 |
@@ -612,12 +612,12 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 
 | # | Mob | What becomes of it |
 |---|---|---|
-| 1 | Trundler | Stays in the city. Its rule also lives in the Butting Ram, Stone Tortoise, Glass Colt and Bull Demon |
+| 1 | Trundler | Stays in the city. Its rule also lives in the Hill Ram, Stone Tortoise, Glass Colt and Bull Demon |
 | 2 | Wick Snipper | Stays in the city. Rule also in the Threadwalker and the Snapping Crayfish |
 | 3 | Downpipe | Stays in the city. Rule also in the Snake Pot and the Wall Face |
-| 4 | Silt Diver | Stays in the city. Rule also in the Tunnel Mole and the Blind Fish |
+| 4 | Silt Diver | Stays in the city. Rule also in the Chimney Mole and the Blind Fish |
 | 5 | Moth Lamp | Stays in the city. Rule also in the Moon Moth |
-| 6 | Button Thief | Stays in the city. Rule also in the Pocket Magpie |
+| 6 | Button Thief | Stays in the city. Rule also in the Cutlery Magpie |
 | 7 | Lost Postman | Stays in the city. Rule also in the Lost Explorer |
 | 8 | Salvage Crane | Stays in the city's water. Rule also in the Bone Sailor |
 | 9 | Oiler | Stays in the city |
@@ -629,13 +629,13 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | 15 | Gale Coat | New body: Thundercloud |
 | 16 | Latecomer | Stays in the city |
 | 17 | Stand-in | New body: Echo |
-| 18 | Hush Figure | New body: Scarecrow, Follower, Chorus Statue |
+| 18 | Hush Figure | New body: Crowcoat, Follower, Chorus Statue |
 | 19 | Humming Top | Stays in the city. Rule also in the Rolling Marmot and the Shell Roller |
 | 20 | Furnace Cook | New body: Ladle Demon |
 | 21 | Scaler | New body: Woolly Bug |
 | 22 | Hinge Hound | New body: Mould Hog |
 | 23 | Salt Rake | New body: Rake Scorpion |
-| 24 | Puddle Jack | New body: Puddle Frog |
+| 24 | Puddle Jack | New body: Standing Puddle |
 | 25 | Loose Laundry | Moves to the High Islands |
 | 26 | Grit Whirl | New body: Dust Devil |
 | – | Paper Clerk, Brass Moon | Move to the Library and the Black Above |
@@ -743,16 +743,16 @@ The Hush and the Crumble are gone as names of sick ground, and the Hurry is now 
 | Shared body | Members, for example |
 |---|---|
 | **Gulp** | all eight land Gulps, the Lucky one, Great-Uncle Gulp's small ones |
-| **Bird** | Lantern Owlet, Snow Owl, Pocket Magpie, Hungry Vulture, Bucket Gull, Storm Crane, Moon Goose |
+| **Bird** | Dandelion Owlet, Snow Owl, Cutlery Magpie, Hungry Vulture, Bucket Gull, Storm Crane, Moon Goose |
 | **Bat** | Icicle, Fruit, Spore, Cinder, Pebble and Crowned Bat, Night Glider, Tooth Bird |
 | **Fish** | Under-Ice Pike, Reef Shark, Biting Fish, Lure Fish, Glow Gudgeon, Blind Fish |
 | **Bell** (jellyfish) | Parasol, Glass and Star Jelly, Pale Cell |
-| **Walking undead** | Old Soldier, Snow Guard, Unwrapped One, Bone Sailor, Lost Explorer, Freshman, Old Miner, Bone Archer, Bone Marksman; the Scarecrow |
+| **Walking undead** | Potted Guard, Snow Guard, Unwrapped One, Bone Sailor, Lost Explorer, Freshman, Old Miner, Bone Archer, Bone Marksman; the Crowcoat |
 | **People** | Snow Hare Rider, Bandit, Sea Raider, Kite Warden; the toads have their own |
-| **Four legs, heavy** | Butting Ram, Mould Hog, Golden Camel, Bull Demon |
+| **Four legs, heavy** | Hill Ram, Mould Hog, Golden Camel, Bull Demon |
 | **Four legs, quick** | Moon Wolf, Dune Jackal, Glass Colt, the hare of the Snow Hare Rider |
 | **Roller** | Rolling Marmot, Stone Tortoise, Shell Roller |
-| **Digger** | Tunnel Mole, Root Rat |
+| **Digger** | Chimney Mole, Root Rat |
 | **Worm** | Pip Maggot, Long Worm, Stone Worm, Sand Eel, Slag Serpent, Sky Serpent |
 | **Rooted plant** | Snap Lily, Seed Spitter, Puffball, Long Tongue |
 | **Six legs** | Glass Beetle, Honey Ant, Funnel Digger |
@@ -787,7 +787,7 @@ Also new: weather and day for each land, riding (already planned), and lands sid
 |---|---|---|---|---|
 | Seen from far | The mill | The Belfry | A frozen waterfall | The ribs of a giant |
 | Rule of the ground | none | pipes, silt | sliding | falling sand |
-| Mobs to begin with | Gulp, Butting Ram, Scarecrow, Lantern Owlet, Tunnel Mole, Lucky Gulp | the six that are built | Frost Gulp, Snow Hare Rider, Drift Ape, Snow Guard, Icicle Bat, Glass Beetle | Sand Gulp, Hungry Vulture, Dune Jackal, Bandit, Unwrapped One, Golden Camel |
+| Mobs to begin with | Gulp, Hill Ram, Crowcoat, Dandelion Owlet, Chimney Mole, Lucky Gulp | the six that are built | Frost Gulp, Snow Hare Rider, Drift Ape, Snow Guard, Icicle Bat, Glass Beetle | Sand Gulp, Hungry Vulture, Dune Jackal, Bandit, Unwrapped One, Golden Camel |
 | Small animal | Hare, butterfly | Lamp sparrow | Penguin | Jerboa |
 | Weather | Rain | – | Snowfall | Sandstorm |
 | Weapon | Hedge Blade, Hazel Bow, Dandelion Clock, Conker | Street Lamp, Doorknocker, Low Note, Grumpy Box | Icicle, Snow Roller, White Fox | Thigh Bone, Camel Spit, Scorpion Tail |
@@ -905,9 +905,9 @@ A share is a weight. Only its size against the others in the list counts, so a l
 | Sunk City | day | Trundler 60, Wick Snipper 25, Downpipe 15 |
 | Sunk City | night | Trundler 30, Wick Snipper 20, Downpipe 10, Moth Lamp 25, Button Thief 15 |
 | Sunk City | below | Trundler 25, Wick Snipper 20, Downpipe 10, Silt Diver 20, Moth Lamp 15, Button Thief 10 |
-| Long Meadow | day | Gulp 65, Butting Ram 35 |
-| Long Meadow | night | Gulp 30, Scarecrow 35, Lantern Owlet 35 |
-| Long Meadow | below | Tunnel Mole 60, Gulp 40 |
+| Long Meadow | day | Gulp 65, Hill Ram 35 |
+| Long Meadow | night | Gulp 30, Crowcoat 35, Dandelion Owlet 35 |
+| Long Meadow | below | Chimney Mole 60, Gulp 40 |
 | Long Meadow | rare | Lucky Gulp: day, night, below |
 
 The Sunk City has no rare one of its own yet. Its lists for day and night are for old Worlds and the Belfry. By day the Trundler comes most, because it is the only one of stage 1.
@@ -916,7 +916,7 @@ The Sunk City has no rare one of its own yet. Its lists for day and night are fo
 
 | Land | Weather | Joins with its share |
 |---|---|---|
-| Long Meadow | rain | Puddle Frog 40 |
+| Long Meadow | rain | Standing Puddle 40 |
 | Sunk City | Soot fog | Moth Lamp 25 |
 
 So a Soot fog brings Moth Lamps by day too, and twice as many at night.
