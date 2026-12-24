@@ -238,7 +238,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(LifeState.Ghost, Life(1).State);
             Play(0.5);
             AssertStands(1, 40, 4);
-            AssertAt(161.5f, reed.Body);
+            AssertAt(162.5f, reed.Body); // The friend is in the Spot from 161 to 162.
             CollectionAssert.AreEqual(new[] { (1, 2) }, back);
             CollectionAssert.AreEqual(new[] { (1, MovedWhy.GotUp) }, moves);
             Assert.IsTrue(friend.Guest.Held.IsNothing);
