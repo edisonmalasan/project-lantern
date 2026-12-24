@@ -307,6 +307,88 @@ old = 'withNames: true'
 new = 'withNames: false'
 
 [[break]]
+name = "fewer Chunks of objects than none"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'int left = PackedRecord.ReadCount(reader);'
+new = 'int left = reader.ReadInt32();'
+
+[[break]]
+name = "a Chunk of objects outside the World"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (!world.Contains(chunk.Corner))'
+new = 'if (false)'
+
+[[break]]
+name = "a shut pipe mouth has no room when it is opened"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Spots.All(spot => world.Contains(spot) && !bySpot.ContainsKey(spot));'
+new = 'it.Spots.All(spot => world.Contains(spot) && !bySpot.ContainsKey(spot)) && (it.Kind != ObjectKind.PipeMouth || !IsSolid(it.Spot));'
+
+[[break]]
+name = "fewer areas in a Plan than none"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = '''
+                for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                    areas'''
+new = '''
+                for (int left = reader.ReadInt32(); left > 0; left--)
+                    areas'''
+
+[[break]]
+name = "fewer chambers than none"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = '''
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                var chamber'''
+new = '''
+            for (int left = reader.ReadInt32(); left > 0; left--)
+            {
+                var chamber'''
+
+[[break]]
+name = "fewer ways than none"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = '''
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                plan.Ways'''
+new = '''
+            for (int left = reader.ReadInt32(); left > 0; left--)
+                plan.Ways'''
+
+[[break]]
+name = "fewer finds than none"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = '''
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                var kind'''
+new = '''
+            for (int left = reader.ReadInt32(); left > 0; left--)
+            {
+                var kind'''
+
+[[break]]
+name = "any byte is a yes: the upper part"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'reader.ReadInt32(), PackedRecord.ReadYesOrNo(reader), '
+new = 'reader.ReadInt32(), reader.ReadBoolean(), '
+
+[[break]]
+name = "any byte is a yes: a small room"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = ''', PackedRecord.ReadYesOrNo(reader));
+                ReadAreas'''
+new = ''', reader.ReadBoolean());
+                ReadAreas'''
+
+[[break]]
+name = "any byte is a yes: a shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'ReadArea(), PackedRecord.ReadYesOrNo(reader)'
+new = 'ReadArea(), reader.ReadBoolean()'
+
+[[break]]
 name = "a Plan of another width"
 file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
 old = 'if (reader.ReadInt32() != columns)'

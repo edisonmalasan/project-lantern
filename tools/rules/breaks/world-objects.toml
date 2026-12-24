@@ -101,7 +101,7 @@ new = 'HasWall(spot)'
 [[break]]
 name = "a platform is no ground"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = 'private bool IsGround(Spot spot) => world[spot].Kind != BlockKind.None;'
+old = 'private bool IsGround(Spot spot) => world[spot].CarriesFeet;'
 new = 'private bool IsGround(Spot spot) => world[spot].IsSolid;'
 
 [[break]]
@@ -141,8 +141,26 @@ new = 'Height = type.Height;'
 [[break]]
 name = "Blocks go into objects"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = '                return bySpot.ContainsKey(spot);'
-new = '                return false;'
+old = 'return bySpot.TryGetValue(spot, out WorldObject there) && there.Kind != ObjectKind.PipeMouth;'
+new = 'return false;'
+
+[[break]]
+name = "no Block goes into a pipe mouth"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = ' && there.Kind != ObjectKind.PipeMouth;'
+new = ';'
+
+[[break]]
+name = "the wall of a shut pipe mouth may be dug"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'return Beside(spot).Any(it => (it.IsOfTheWorld'
+new = 'return Beside(spot).Any(it => world[it.Spot].Kind == BlockKind.None && (it.IsOfTheWorld'
+
+[[break]]
+name = "what is switched off is ground"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'IsGround(Spot spot) => world[spot].CarriesFeet;'
+new = 'IsGround(Spot spot) => world[spot].Kind != BlockKind.None;'
 
 [[break]]
 name = "all protects its ground"

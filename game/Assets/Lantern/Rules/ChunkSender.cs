@@ -83,6 +83,8 @@ namespace Lantern.Rules
                 waitingChunk = chunk;
                 waitingVersion = world.VersionOf(chunk);
             }
+            // A chest that was filled meanwhile makes it longer than this says. That does no harm: what goes out is
+            // counted in full below, and what was too much is paid back before the next one.
             if (waitingLength > saved && saved < MostSaved)
                 return null;
             byte[] joined = SentChunk.Join(waiting, objects.Pack(chunk));

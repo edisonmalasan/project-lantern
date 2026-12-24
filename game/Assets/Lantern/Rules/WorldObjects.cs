@@ -110,13 +110,13 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// For BlockHost and BlockGuess: no Block goes into an object, and what carries a chest or anything the World
-        /// maker set is not dug. The Block a Street Lamp lies in may be.
+        /// For BlockHost and BlockGuess: no Block goes into an object, except into a pipe mouth, which that shuts. And
+        /// what carries a chest or anything the World maker set is not dug. The Block a Street Lamp lies in may be.
         /// </summary>
         public bool IsProtected(Spot spot)
         {
             if (world[spot].Kind == BlockKind.None)
-                return bySpot.ContainsKey(spot);
+                return bySpot.TryGetValue(spot, out WorldObject there) && there.Kind != ObjectKind.PipeMouth;
             return Beside(spot).Any(it => (it.IsOfTheWorld || it.Chest != null) && Carries(it, spot));
         }
 
@@ -250,13 +250,16 @@ namespace Lantern.Rules
         internal void ReadAll(BinaryReader reader)
         {
             (int Y, int X) last = (-1, -1);
-            for (int left = reader.ReadInt32(); left > 0; left--)
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
                 int x = reader.ReadUInt16(), y = reader.ReadUInt16();
                 // Each Chunk once, in order.
                 if ((y, x).CompareTo(last) <= 0)
                     throw new InvalidDataException($"The objects of Chunk ({x}, {y}) come too late.");
-                foreach (WorldObject it in PackedObjects.Read(new Chunk(x, y), SaveFile.ReadPart(reader)))
+                var chunk = new Chunk(x, y);
+                if (!world.Contains(chunk.Corner))
+                    throw new InvalidDataException($"Chunk ({x}, {y}) is not in this World.");
+                foreach (WorldObject it in PackedObjects.Read(chunk, SaveFile.ReadPart(reader)))
                     Put(it);
                 last = (y, x);
             }
@@ -301,7 +304,7 @@ namespace Lantern.Rules
         }
 
         private bool HasWall(Spot spot) => world[spot].Wall != WallKind.None;
-        private bool IsGround(Spot spot) => world[spot].Kind != BlockKind.None;
+        private bool IsGround(Spot spot) => world[spot].CarriesFeet;
         private bool IsSolid(Spot spot) => world[spot].IsSolid;
     }
 }

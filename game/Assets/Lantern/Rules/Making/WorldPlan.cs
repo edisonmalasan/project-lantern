@@ -187,7 +187,7 @@ namespace Lantern.Rules
             Area ReadArea() => new Area(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
             void ReadAreas(List<Area> areas)
             {
-                for (int left = reader.ReadInt32(); left > 0; left--)
+                for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
                     areas.Add(ReadArea());
             }
             int[] ReadRows()
@@ -212,15 +212,15 @@ namespace Lantern.Rules
             ReadAreas(plan.MobStretches);
             ReadAreas(plan.SiltBeds);
             ReadAreas(plan.StreamBeds);
-            for (int left = reader.ReadInt32(); left > 0; left--)
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
-                var chamber = new Chamber(ReadArea(), reader.ReadInt32(), reader.ReadBoolean(), reader.ReadBoolean());
+                var chamber = new Chamber(ReadArea(), reader.ReadInt32(), PackedRecord.ReadYesOrNo(reader), PackedRecord.ReadYesOrNo(reader));
                 ReadAreas(chamber.Ledges);
                 plan.Chambers.Add(chamber);
             }
-            for (int left = reader.ReadInt32(); left > 0; left--)
-                plan.Ways.Add(new Way(ReadArea(), reader.ReadBoolean()));
-            for (int left = reader.ReadInt32(); left > 0; left--)
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                plan.Ways.Add(new Way(ReadArea(), PackedRecord.ReadYesOrNo(reader)));
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
             {
                 var kind = (FindKind)reader.ReadByte();
                 if (kind > FindKind.PipeMouth)
