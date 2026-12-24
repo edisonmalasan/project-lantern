@@ -123,7 +123,7 @@ A *place* keeps 8 from every boss place; a *way* only must not cut into one.
 
 | Seed | Place | x | y | Wide | High | Kind | Inside |
 |---|---|---|---|---|---|---|---|
-| Birthday City | Party Street | 900 | 449 | 80 | 8 | place | – |
+| Birthday City | Party Street | 900 | 450 | 80 | 8 | place | – |
 | Upside Clock | Start Cellar | 950 | 40 | 120 | 30 | place | – |
 | Upside Clock | Long Stair | 1064 | 70 | 4 | 378 | way | – |
 | One Roof | Sky roof | 860 | 530 | 40 | 20 | place | – |
@@ -225,10 +225,10 @@ Secret seed 12. The second tower stands as far from the east edge as the first f
 
 | Seed | Place | x | y | Wide | High | Kind | Inside |
 |---|---|---|---|---|---|---|---|
-| Far Homes | Home 1 | 370 | 448 | 21 | 13 | place | – |
-| Far Homes | Home 2 | 770 | 448 | 21 | 13 | place | – |
-| Far Homes | Home 3 | 1170 | 448 | 21 | 13 | place | – |
-| Far Homes | Home 4 | 1570 | 448 | 21 | 13 | place | – |
+| Far Homes | Home 1 | 370 | 450 | 21 | 13 | place | – |
+| Far Homes | Home 2 | 770 | 450 | 21 | 13 | place | – |
+| Far Homes | Home 3 | 1170 | 450 | 21 | 13 | place | – |
+| Far Homes | Home 4 | 1570 | 450 | 21 | 13 | place | – |
 
 - **Smallest distance between two homes: 360 columns,** middle to middle. The table has 400. The maker may move a home by up to 20 to find flat ground.
 - The ordinary start at 1000 stays. Everybody wakes there until a second Team exists.

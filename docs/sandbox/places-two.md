@@ -6,7 +6,7 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 
 ### A Small World, west to east
 
-`x` 0 to 1999 west to east, `y` 0 to 599 bottom to top. Layers: Low Fires 0 to 99, Deep Halls 100 to 279, Under-streets 280 to 419, Roofline 420 to 499, High Spray 500 to 599. Ground in the flat places is at `y` 450.
+`x` 0 to 1999 west to east, `y` 0 to 599 bottom to top. Layers: Low Fires 0 to 99, Deep Halls 100 to 279, Under-streets 280 to 419, Roofline 420 to 499, High Spray 500 to 599. Ground in the flat places is at `y` 450: that row is the ground itself, and a player stands in 451. So on the street a place with a shell has `y` 449 (its floor is rows 449 and 450), and an open place or a house has `y` 450.
 
 | Columns | Surface Biome | Below it |
 |---|---|---|
@@ -31,13 +31,13 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Sea Gate | Long Patience | 1930 | 430 | 34 | 46 | Roofline | – | 30×42 | 0 | walk east |
 | Library | the whole tower | 180 | 250 | 80 | 230 | Deep to Roofline | – | shell | 0 | front door at street level, west of the steps; beside it the slot for returned books |
 | Reading room | Overdue | 206 | 270 | 28 | 46 | Deep to Under | Library | 24×42 | 0 | down through the Library |
-| Front steps | House Rules | 268 | 448 | 44 | 24 | Roofline | – | 40×20 | 0 | street; open until woken |
-| Loading ramp | Special Delivery | 330 | 448 | 24 | 10 | Roofline | – | 24×10 open | 0 | street |
-| Start | the start | 990 | 448 | 21 | 13 | Roofline | – | 21×13 open | 0 | – |
+| Front steps | House Rules | 268 | 449 | 44 | 24 | Roofline | – | 40×20 | 0 | street; open until woken |
+| Loading ramp | Special Delivery | 330 | 450 | 24 | 10 | Roofline | – | 24×10 open | 0 | street |
+| Start | the start | 990 | 450 | 21 | 13 | Roofline | – | 21×13 open | 0 | – |
 | Crooked house | Nobody Home | 1040 | 449 | 20 | 12 | Roofline | – | 16×8 | 0 | street, two doors |
 | Belfry | Old Hush | 1090 | 449 | 32 | 17 | Roofline | – | 28×13 | 0 | street, two doors |
-| Exchange | Wrong Number | 700 | 424 | 40 | 26 | Roofline | – | 36×22 | 0 | stairs down from the street; its roof is the street |
-| Fairground | Once Around | 1450 | 448 | 54 | 20 | Roofline | – | 50×16 | 0 | street; open until woken |
+| Exchange | Wrong Number | 700 | 425 | 40 | 26 | Roofline | – | 36×22 | 0 | stairs down from the street; its roof is the street |
+| Fairground | Once Around | 1450 | 449 | 54 | 20 | Roofline | – | 50×16 | 0 | street; open until woken |
 | Windy rods | Brass Contrary | 460 | 500 | 44 | 26 | High Spray | – | 40×22 | 0 | up the Windy Roofs |
 | Great Clock | The Keeper, All Hands | 978 | 560 | 44 | 28 | High Spray | – | 40×24 | 0 | the lift |
 | First tower | Steel | 218 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
