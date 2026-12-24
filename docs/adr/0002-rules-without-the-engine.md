@@ -49,7 +49,9 @@ Two PCs hold a copy of a visiting character, and either may crash. The rule: **t
 - The World's file keeps the bag of everybody who ever entered it, the Host's own too. So bags and Blocks are always of the same moment.
 - Every time somebody enters a World, their own too, is a **visit** with a new id. A character's file carries the last one. If the World knows it, they come straight back, and get the World's bag. If not, their own counts.
 - The character's file gets the new id only when the World with that visit is on the Host's disk. Therefore the Host saves at once when somebody joins, and the Guest's PC saves nothing before it hears of it. For the same reason the Host's World is saved before the Host's character. Until then the file carries the visit before, so the World remembers both.
-- What a character has learned is never taken back: the larger of both counts, whichever bag it is. Until now that is only the time played.
+- What a character has learned is never taken back: whichever bag it is: the longer time played, and the spare flames of both copies, ten at most.
+- **Everything else goes with the bag:** coins, bad luck, the weapons bosses gave, open cards, and what is owed. So a weapon and the choice it came from are always of the same moment.
+- What a thief holds, or what found no room, is **owed** (`Owed`) and part of the character, not of the World. Whichever copy counts, a thing is in the bag or owed, never both and never neither. Coming in and leaving puts it into the bag, as far as there is room; the rest stays owed. Open cards give the first weapon then.
 
 **What it cannot do:** after a crash a player can go to another World with their own file, instead of coming back. Then what they moved since that file was saved may be there twice or not at all. A player who wants to cheat with their own files still can: this protects friends from crashes, not from each other.
 

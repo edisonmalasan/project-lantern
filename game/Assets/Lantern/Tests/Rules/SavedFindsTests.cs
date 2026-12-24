@@ -580,6 +580,50 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((20, 30, true), (reed.Bag.CountOf(Iron), reed.Coins, reed.Owed.IsNothing));
         }
 
+        // Files written by version 4, by a GitHub run. Never make them again: they stand for what players already have.
+        private const string FourthCharacter = "";
+        private const string FourthWorld = "";
+
+        /// <summary>What is in those files. Reed has been in the World with a full bag, so that they are still owed things.</summary>
+        private static (SavedCharacter, SavedWorld) Fourth()
+        {
+            SavedWorld world = World();
+            SavedCharacter reed = Rich();
+            Fill(reed.Bag);
+            world.Finds.Open(Reed, new Spot(12, 7), () => new Loot(), out _).Put(4, new Stack(Iron, 6));
+            world.Finds.TakeOnce(Reed, new Spot(39, 34));
+            world.Visits.Enter(reed, Harbour);
+            // A boss has just fallen, and a thief holds something.
+            reed.Gifts.Offer(new[] { Bow }, kind => false);
+            reed.Owed.Add(new Stack(Iron, 3));
+            reed.Owed.AddCoins(5);
+            return (reed, world);
+        }
+
+        [Test]
+        public void FilesOfTheFourthVersionStillOpen()
+        {
+            (SavedCharacter reed, SavedWorld world) = Fourth();
+            if (FourthCharacter == "")
+            {
+                // The World first: before that this character cannot be saved.
+                string worlds = Convert.ToBase64String(FileOf(world));
+                Assert.Fail($"WORLD {worlds} CHARACTER {Convert.ToBase64String(FileOf(reed))} END");
+            }
+
+            SavedCharacter opened = OpenCharacter(Convert.FromBase64String(FourthCharacter));
+            SavedWorld openedWorld = OpenWorld(Convert.FromBase64String(FourthWorld));
+
+            Assert.AreEqual(Text(reed), Text(opened));
+            Assert.AreEqual((1, 2, 5), (opened.Gifts.Cards.Count, opened.Owed.Things.Count, opened.Owed.Coins));
+            Assert.IsTrue(opened.Finds.HasTaken(Harbour, new Spot(300, 90)));
+            Assert.AreEqual(world.Finds.Pack(), openedWorld.Finds.Pack());
+            Assert.AreEqual(new Stack(Iron, 6), openedWorld.Finds.Open(Reed, new Spot(12, 7), null, out _)[4]);
+            opened.Coins = 0;
+            Assert.AreEqual(Entered.AsKept, openedWorld.Visits.Enter(opened, Guid.NewGuid()));
+            Assert.AreEqual(1275, opened.Coins, "as the World kept them, and what was owed");
+        }
+
         // On the Guest's PC
 
         [Test]
