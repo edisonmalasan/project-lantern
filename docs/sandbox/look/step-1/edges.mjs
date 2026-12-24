@@ -6,12 +6,12 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { statSync, writeFileSync } from 'node:fs';
 import { clamp, mix, blend, curve, hash } from '../brush.mjs';
-import { C, EDGE as WHITE_EDGE, PALE, STONE, UMBER_DARK, UMBER_PALE, grey, say } from '../cave.mjs';
+import { C, EDGE as WHITE_EDGE, PALE, STONE, UMBER_DARK, UMBER_PALE, say } from '../cave.mjs';
 import { Canvas, sheet } from './canvas.mjs';
 import { pebble } from './ground.mjs';
 import { CASES, GROUND as B, LOOKS, QUARTERS, SLOPES, edges, here } from './list.mjs';
 
-const OVER = 2 / B, INK = C.abyss.map(v => v * 0.8), EDGE = WHITE_EDGE.map(v => v * 0.62), ROCK_LIT = grey(blend(C.mid, C.far, 0.34), 0.72);
+const OVER = 2 / B, INK = C.abyss.map(v => v * 0.8), EDGE = WHITE_EDGE.map(v => v * 0.62);
 // top, side: how far the edge may wander inwards. rest: where it stands at its ends on a side. corner: how much of a corner is gone. fill: how much of an inner corner is filled. soft: round, not chipped.
 // line: how thick the pale line on tops is. crack: how broad the dark rim is where it lies on softer ground.
 const KIND = {
@@ -21,7 +21,7 @@ const KIND = {
   hard: { top: 0.012, side: 0.045, rest: 0.012, corner: 0.07, fill: 0, long: true, line: 0.05, crack: 0.045 },
   ore: { top: 0.03, side: 0.07, rest: 0.02, corner: 0.12, fill: 0.05, line: 0.058, crack: 0.085 },
   frame: { top: 0, side: 0, rest: 0, corner: 0.025, fill: 0, line: 0.05, crack: 0.04 },
-  wall: { top: 0.09, side: 0.1, rest: 0.03, corner: 0.22, fill: 0.1, crack: 0 }
+  wall: { rest: 0.24, soft: true, crack: 0 } // Nobody stands on it, so it need not be exact: see torn().
 };
 /** An edge from 0 to long: how far inwards it lies along the way. It rests at both ends. */
 function wander(kind, long, rest, most, h) {
@@ -31,8 +31,21 @@ function wander(kind, long, rest, most, h) {
   } else { const many = Math.max(2, Math.round(long * (k.soft ? 6 : 10))); for (let n = 1; n < many; n++) all.push([long * (n + 0.6 * (h(n) - 0.5)) / many, rest + most * (k.soft ? h(n + 20) : h(n + 20) ** 1.6)]); }
   all.push([long, rest]); return k.soft ? curve(all, 5) : all;
 }
+/**
+ * The torn edge of the back wall. It always lies on the wall's side of the grid, 0.06 to 0.33 deep, so a hole only gets larger, and every corner is round.
+ * Only one look in three is torn, never a row of small dents: that would be teeth.
+ */
+function torn(what, h, look) {
+  const r = KIND.wall.rest, // Look 1 is nearly straight, look 2 one broad swell, look 3 one long slanted tear.
+    run = q => look === 1 ? curve([[0, r], [0.25, r + 0.03 * (q(1) - 0.4)], [0.5, r]], 8) : look === 2 ? curve([[0, r], [0.13, r + 0.05], [0.27 + 0.05 * q(1), r + 0.085], [0.42, r + 0.03], [0.5, r]], 6) : [...curve([[0, r], [0.12, r - 0.03], [0.24 + 0.08 * q(1), 0.09 + 0.05 * q(2)]], 6), ...curve([[0.3 + 0.08 * q(1), r + 0.05], [0.42, r + 0.02], [0.5, r]], 6)], arc = (x, y, far) => Array.from({ length: 9 }, (_, n) => { const a = n / 8 * Math.PI / 2; return [x + far * Math.cos(a), y + far * Math.sin(a)]; });
+  if (what === 'level') return run(h); if (what === 'side') return run(h).map(([t, d]) => [d, 0.5 - t]);
+  if (what === 'outer') return arc(0.5, 0.5, 0.5 - r).map(([x, y]) => [1 - x, y]).map(([x, y]) => [x, 1 - y]);
+  if (what === 'inner') return arc(0, 0, r).reverse();
+  const s = Math.SQRT1_2; return curve(Array.from({ length: 6 }, (_, n) => [n / 5 * Math.SQRT2, n % 5 ? 0.04 + 0.2 * h(n) : 0]), 6).map(([t, d]) => [t * s - d * s, t * s + d * s]);
+}
 /** The edge of one piece as a line, with the ground on its right hand, in the frame of the upper left quarter. */
-function border(kind, what, h) {
+function border(kind, what, h, look) {
+  if (kind === 'wall') return torn(what, h, look);
   const k = KIND[kind];
   if (what === 'level') return wander(kind, 0.5, 0, k.top, h).map(([t, d]) => [t, d]);
   if (what === 'side') return wander(kind, 0.5, k.rest, k.side, h).map(([t, d]) => [d, 0.5 - t]);
@@ -55,10 +68,11 @@ function piece(kind, name) {
   // A slope is drawn with its ground at the lower left, a quarter with its air at the upper left.
   const flipX = whole ? q[1] === 'r' : q[1] === 'r', flipY = whole ? q[0] === 't' : q[0] === 'b', size = whole ? 120 : 80, x0 = whole ? 0.25 : flipX ? -0.25 : 0.25, y0 = whole ? 0.25 : flipY ? -0.25 : 0.25;
   const to = ([x, y]) => [flipX ? 1 - x : x, flipY ? 1 - y : y], all = pts => pts.map(to), high = !flipY; // high: this edge looks up.
-  const paper = new Canvas(size, size, B, { x: x0, y: y0 }), mask = new Canvas(size, size, B, { x: x0, y: y0 }), firm = new Canvas(size, size, B, { x: x0, y: y0 }), line = border(kind, what, h), WHITE = [1, 1, 1];
+  const paper = new Canvas(size, size, B, { x: x0, y: y0 }), mask = new Canvas(size, size, B, { x: x0, y: y0 }), firm = new Canvas(size, size, B, { x: x0, y: y0 }), line = border(kind, what, h, +look), WHITE = [1, 1, 1];
   const [first, last] = [line[0], line[line.length - 1]], O = OVER, box = (l, t, r, b) => [[l, t], [r, t], [r, b], [l, b]];
   const body = { level: [[-O, first[1]], ...line, [0.5 + O, last[1]], [0.5 + O, 0.5 + O], [-O, 0.5 + O]], side: [[first[0], 0.5 + O], ...line, [last[0], -O], [0.5 + O, -O], [0.5 + O, 0.5 + O]], outer: [[first[0], 0.5 + O], ...line, [0.5 + O, last[1]], [0.5 + O, 0.5 + O]],
     inner: k.fill ? [[-k.fill, O], ...line, [O, -k.fill], [O, -O], [0.5 + O, -O], [0.5 + O, 0.5 + O], [-O, 0.5 + O], [-O, O]] : [[-O, 0], [0, 0], [0, -O], [0.5 + O, -O], [0.5 + O, 0.5 + O], [-O, 0.5 + O]], slope: [[-O, -O], ...line, [1 + O, 1 + O], [-O, 1 + O]] }[what];
+  if (kind === 'wall' && what === 'inner') body.splice(0, body.length, [-O, KIND.wall.rest], ...line, [KIND.wall.rest, -O], [0.5 + O, -O], [0.5 + O, 0.5 + O], [-O, 0.5 + O]);
   mask.lay(mask.area(all(body)), WHITE); firm.lay(firm.area(all(body)), WHITE);
   // Where the ground goes on, lines end exactly where the quarter ends; towards air they may stick out.
   const inside = paper.area(all(what === 'level' ? box(0, -0.25, 0.5, 0.5) : what === 'side' ? box(-0.25, 0, 0.5, 0.5) : what === 'outer' ? box(-0.25, -0.25, 0.5, 0.5) : box(-0.25, -0.25, 1.25, 1.25))), on = paper.area(all(body));
@@ -91,7 +105,12 @@ function piece(kind, name) {
     const stones = wide.map((w, i) => { const r = Math.min(0.185, w / sum * total / 2 * 1.06), t = (at + w / 2) / sum; at += w; const [x, y] = to(inwards(hold(fine, t), r * 0.88 - 0.035 + (what === 'level' ? 0.01 : 0.03) * h(260 + i))); return { x, y, r, n: Math.floor(h(270 + i) * 8) }; });
     for (const s of stones.sort((a, b) => a.r - b.r)) { pebble(paper, s); if (high && what !== 'side' && s.r > 0.05) paper.lay(paper.line(Array.from({ length: 7 }, (_, i) => { const a = -Math.PI * (0.22 + 0.56 * i / 6); return [s.x + Math.cos(a) * s.r * 0.8, s.y + Math.sin(a) * s.r * 0.78]; }), t => 0.036 * Math.sin(Math.PI * clamp(t, 0.08, 0.92))), UMBER_PALE, 0.85); mask.lay(mask.dot(s.x, s.y, s.r * 0.8), WHITE); }
   }
-  if (kind === 'wall' && what !== 'inner') { lay(paper.line(all(fine.map(p => inwards(p, 0.035))), t => 0.07 + 0.03 * Math.sin(t * 7 + n)), ROCK_LIT, 0.32); lay(paper.line(all(fine.map(p => inwards(p, 0.09))), 0.03), INK, 0.22); }
+  if (kind === 'wall') { // A thin dark line, a little shadow, and now and then a crack that runs on. Never a pale lip: that would say "stand here".
+    // The shadow stays in its own quarter, or it is laid twice where two meet, which looks like stitches.
+    const own = whole ? on : { ...on, a: on.a.map((a, i) => { const u = i % on.w + on.x - inside.x, v = Math.floor(i / on.w) + on.y - inside.y, x = (i % on.w + on.x + 0.5 - paper.ox) / B, y = (Math.floor(i / on.w) + on.y + 0.5 - paper.oy) / B; return u < 0 || v < 0 || u >= inside.w || v >= inside.h || (flipX ? x < 0.5 : x > 0.5) || (flipY ? y < 0.5 : y > 0.5) ? 0 : a * inside.a[v * inside.w + u]; }) };
+    for (const [wide, much] of [[0.3, 0.1], [0.2, 0.12], [0.1, 0.14]]) paper.lay(paper.line(all(fine), wide), INK, much, own); paper.lay(paper.line(all(fine), 0.03), INK, 0.6, own);
+    if (look === '2' && (what === 'level' || what === 'side')) { const p = hold(fine, 0.35 + 0.2 * h(7)), q = [inwards(p, 0.07), inwards([p[0] + 0.03, p[1] + 0.02], 0.15), inwards(p, 0.24)]; paper.lay(paper.line(all([p, ...q]), t => 0.03 * (1 - t) + 0.004), INK, 0.55, own); }
+  }
   // To pixels. Red and green: how much is ground. Blue: the same without the dark rim.
   const data = Buffer.alloc(size * size * 4); for (let i = 0; i < size * size; i++) { data[i * 4] = data[i * 4 + 1] = Math.round(255 * mask.a[i]); data[i * 4 + 2] = Math.round(255 * Math.min(mask.a[i], k.crack ? firm.a[i] : 1)); data[i * 4 + 3] = 255; }
   // 0,0 is the middle of its Block, the same for all pieces.

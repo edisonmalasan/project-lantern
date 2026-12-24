@@ -26,10 +26,9 @@ const built = {
       p.lay(p.area(box(0.025, t + 0.025, 0.975, t + 0.475)), grain).lay(p.line([[0.04, t + 0.045], [0.96, t + 0.045]], 0.024), light('#b5a88c'), 0.45);
       for (const x of [0.11, 0.89]) p.lay(p.dot(x, t + 0.25, 0.042), INK, 0.8).lay(p.dot(x, t + 0.255, 0.028), times(COLOUR.timber, 0.55)); if (h(4 + n) > 0.55) { const x = 0.3 + 0.4 * h(6 + n), y = t + 0.17 + 0.16 * h(8 + n); p.lay(p.line([[x - 0.05, y], [x + 0.05, y]], 0.05), times(COLOUR.timber, 0.4), 0.8); } }
   },
-  hard(p, h) { // One polished slab with broad slanted sides.
-    const c = times(COLOUR.hard, 0.72 + 0.16 * h(0)), m = 0.17; p.lay(p.area(box(0, 0, 1, 1)), INK).lay(p.area(box(0.03, 0.03, 0.97, 0.97)), c);
-    for (const [l, k] of [[[[0.03, 0.03], [0.97, 0.03], [1 - m, m], [m, m]], 1.5], [[[0.03, 0.03], [m, m], [m, 1 - m], [0.03, 0.97]], 1.15], [[[0.97, 0.03], [0.97, 0.97], [1 - m, 1 - m], [1 - m, m]], 0.62], [[[0.03, 0.97], [m, 1 - m], [1 - m, 1 - m], [0.97, 0.97]], 0.45]]) p.lay(p.area(l), times(c, k));
-    p.lay(p.area([[m, m + 0.45 + 0.1 * h(1)], [m + 0.45 + 0.1 * h(1), m], [m + 0.62 + 0.04 * h(2), m], [m, m + 0.62 + 0.04 * h(2)]]), times(c, 1.25), 0.5).lay(p.line([[m, 1 - m], [m, m], [1 - m, m]], 0.016), PALE, 0.35);
+  hard(p, h) { // Two or three upright facets of the column it was cut from, between straight joints. No bevel and no shine, or it is glass.
+    const many = h(0) > 0.45 ? 3 : 2, cuts = [0.03, ...(many === 3 ? [0.26 + 0.12 * h(1), 0.62 + 0.14 * h(2)] : [0.4 + 0.24 * h(1)]), 0.97], tone = many === 3 ? [1.2, 0.86, 0.56] : [1.05, 0.62]; p.lay(p.area(box(0, 0, 1, 1)), INK);
+    for (let k = 0; k < many; k++) { const c = times(COLOUR.hard, tone[k] * (0.92 + 0.16 * h(5 + k))); p.lay(p.area(box(cuts[k], 0.03, cuts[k + 1], 0.97)), (x, y) => times(c, 1 + 0.09 * noise(x * 17 + 40 * h(3), y * 0.9, 705) + 0.05 * noise(x * 5, y * 2.5 + 9 * h(4), 706))); if (k) p.lay(p.line([[cuts[k], 0.03], [cuts[k], 0.97]], 0.022), k === 1 ? PALE : INK, k === 1 ? 0.22 : 0.4); }
   },
   brick(p, h) { // Four courses, half a brick to the side in each second one. It joins itself.
     p.lay(p.area(box(0, 0, 1, 1)), times(UMBER_DARK, 0.6));
@@ -56,7 +55,7 @@ function platform(left, right) {
     const l = left ? 0.02 : 0, r = right ? 0.98 : 1; p.lay(p.area(box(l, 0, r, 0.29)), INK);
     for (const [a, b, n] of [[l + (left ? 0.025 : 0), 0.52, 1], [0.55, r - (right ? 0.025 : 0), 2]]) p.lay(p.area(box(a, 0.03, b, 0.255)), (x, y) => times(wood, 1.05 + 0.12 * noise(x * 1.5 + n * 9, y * 22, 704) - 1.1 * (y - 0.13)));
     for (const x of [0.46, 0.61]) p.lay(p.dot(x, 0.14, 0.026), INK, 0.8).lay(p.dot(x, 0.135, 0.017), C.steel, 0.6);
-    p.lay(p.line([[left ? 0.04 : -0.1, 0.022], [right ? 0.96 : 1.1, 0.022]], 0.052), EDGE);
+    p.lay(p.line([[left ? 0.035 : -0.1, 0.029], [right ? 0.965 : 1.1, 0.029]], 0.058), EDGE);
   };
 }
 
