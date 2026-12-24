@@ -92,14 +92,14 @@ For [#55](https://github.com/edisonmalasan/project-lantern/issues/55). An arrow 
 | **Sliding** | Along the edge, the shorter way; both the same: right or down. If an edge is full, on round the nearest corner |
 | **Several one way** | Each keeps its own, in their order, spread about their true places. Middles are at least **96** apart at the left and right edge, and **252** at the top and bottom, where the words lie side by side. Exactly the same direction: the order of the friends' rows |
 | **Too full** | Friends are placed first, then pings, the newest first. A ping without room is left out, a friend never |
-| **Low, and a Ghost** | It droops at one flame or less (a fifth of their health). A Ghost's shows an ember instead, and does not droop |
-| **During a boss** | The same size: letters never go below 27. Only a ping's ring *in* the picture is half as big |
+| **Low, and a Ghost** | When it droops: [the Game Designer's rules](modes-and-together.md#arrows-and-pings-in-detail), two flames or fewer. A Ghost's shows an ember instead, and does not droop |
+| **During a boss** | The same size: letters never go below 27. Only a ping's ring *in* the picture is half as big, for whoever is in the boss's place |
 
 **There is room for all.** Three friends and four pings are seven marks. Beside everything step 1 can show at once, 15 fit; beside everything of step 4, bar, map and typed lines together, still 8. Reckoned, not seen.
 
 **The picture is 14 Blocks high, so one Block is 1080 / 14 = 77 pixels, both ways.** It is then 24.9 Blocks wide; the "25" elsewhere is rounded. On a squarer window the picture is less wide in Blocks, and our 1920 wide surface gets higher than 1080. So the rule is given the picture's size, in Blocks and in pixels, and each place counts from the edge it belongs to.
 
-**A ping with the right stick** goes to the first thing that way **that you can see**: a Mob, a chest, a thing on the ground, a Block. Something in full dark is passed over, or a ping would find hidden Mobs. With nothing that way it says "Here" on the last Spot that is whole inside the picture, so you see your own ring.
+**What a ping names,** also in the dark, is in [the Game Designer's rules](modes-and-together.md#arrows-and-pings-in-detail). With the right stick and nothing that way it says "Here" on the last Spot that is whole inside the picture, so you see your own ring. A ping that follows a Mob out of the picture goes to the edge like any other.
 
 ### The Event bar (step 3)
 
