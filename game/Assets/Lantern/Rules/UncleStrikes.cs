@@ -71,56 +71,56 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// The tower topples, or the pancake rears up and claps down: something long falls flat on the ground beside him.
+    /// The tower topples, or the pancake rears up and claps down: something long falls flat on the ground beside him. He
+    /// stays rooted in his hole, and afterwards he stands there again.
     /// </summary>
     public sealed class UncleFall : BossStrike
     {
         private readonly float floor, takes, tall, high;
         private readonly Body stands, lies;
-        private readonly bool staysThere;
         private readonly List<DangerStrip> landing;
 
-        private UncleFall(World world, UncleGreen green, Body stands, float left, float right, float tall, float high,
-            bool staysThere, float warning, float takes, float open)
+        // long: from his edge on. isStretched: he lies there with all of him.
+        private UncleFall(World world, UncleGreen green, Body stands, bool right, float far, float high, bool isStretched,
+            float warning, float takes, float open)
         {
             floor = green.Floor;
             this.takes = takes;
             this.high = high;
             this.stands = stands;
-            this.staysThere = staysThere;
-            this.tall = tall;
-            lies = new Body((left + right) / 2, floor + high / 2, right - left, high);
-            landing = GroundLine.Fill(world, left + Boss.Margin, right - Boss.Margin, floor + high - Boss.Margin);
+            tall = far;
+
+            float left = stands.X - stands.Width / 2, end = stands.X + stands.Width / 2;
+            float atLeft = Math.Min(far, left - green.LeftWall), atRight = Math.Min(far, green.RightWall - end);
+            if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)
+                right = !right;
+            (float from, float to) = right ? (end, end + atRight) : (left - atLeft, left);
+            landing = GroundLine.Fill(world, from + Boss.Margin, to - Boss.Margin, floor + high - Boss.Margin);
+            if (isStretched)
+                (from, to) = (Math.Min(from, left), Math.Max(to, end));
+            lies = new Body((from + to) / 2, floor + high / 2, to - from, high);
             Warning = warning;
             Length = warning + takes + open;
         }
 
-        /// <summary>x is the middle of his foot.</summary>
-        public static UncleFall Topple(World world, UncleGreen green, float x, bool right, bool hasNotch)
-        {
-            float foot = x + (right ? Uncle.TowerWide : -Uncle.TowerWide) / 2f;
-            float end = Math.Max(green.LeftWall, Math.Min(green.RightWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong)));
-            return new UncleFall(world, green, new Body(x, green.Floor + Uncle.TowerHigh / 2f, Uncle.TowerWide, Uncle.TowerHigh),
-                Math.Min(foot, end), Math.Max(foot, end), Uncle.TowerHigh, Uncle.ToppleHigh, false, Uncle.ToppleWarning, Uncle.ToppleTakes,
-                hasNotch ? Uncle.ToppleOpenWithNotch : Uncle.ToppleOpen);
-        }
+        /// <summary>x is his middle.</summary>
+        public static UncleFall Topple(World world, UncleGreen green, float x, bool right, bool hasNotch) => new UncleFall(world, green,
+            new Body(x, green.Floor + Uncle.TowerHigh / 2f, Uncle.TowerWide, Uncle.TowerHigh), right, Uncle.ToppleLong, Uncle.ToppleHigh, false,
+            Uncle.ToppleWarning, Uncle.ToppleTakes, hasNotch ? Uncle.ToppleOpenWithNotch : Uncle.ToppleOpen);
 
-        /// <summary>x is his middle. He turns over, so afterwards he lies where he clapped down.</summary>
-        public static UncleFall Clap(World world, UncleGreen green, float x, bool right)
-        {
-            float to = green.AtMost(x + (right ? Uncle.ClapLong : -Uncle.ClapLong), Uncle.ClapLong);
-            return new UncleFall(world, green, new Body(x, green.Floor + Uncle.PancakeHigh / 2f, Uncle.PancakeWide, Uncle.PancakeHigh),
-                to - Uncle.ClapLong / 2, to + Uncle.ClapLong / 2, Uncle.ClapLong, Uncle.ClapHigh, true, Uncle.ClapWarning, Uncle.ClapTakes, Uncle.ClapOpen);
-        }
+        /// <summary>x is his middle, and wide his box. On his back one is safe.</summary>
+        public static UncleFall Clap(World world, UncleGreen green, int wide, float x, bool right) => new UncleFall(world, green,
+            new Body(x, green.Floor + Uncle.PancakeHigh / 2f, wide, Uncle.PancakeHigh), right, Uncle.ClapLong, Uncle.ClapHigh, true,
+            Uncle.ClapWarning, Uncle.ClapTakes, Uncle.ClapOpen);
 
         public override IReadOnlyList<DangerStrip> Warned => landing;
 
         public float Lands => Warning + takes;
 
         /// <summary>
-        /// His box: as he stood until he is down, then as he lies. At the end a tower stands on his foot again.
+        /// His box: as he stood until he is down, then as he lies while he is Open. At the end he stands again.
         /// </summary>
-        public Body BodyAt(float time) => time >= Lands && (staysThere || time < Length) ? lies : stands;
+        public Body BodyAt(float time) => time >= Lands && time < Length ? lies : stands;
 
         public override IEnumerable<DangerStrip> Hurting(float time)
         {
@@ -147,6 +147,7 @@ namespace Lantern.Rules
         /// <summary>wide and high are his box, fromX its middle, and targets where the players stand: one, or two.</summary>
         public UnclePips(World world, UncleGreen green, int wide, int high, float fromX, IReadOnlyList<float> targets)
         {
+            high = Math.Min(high, Uncle.PipsHighest);
             // The rows keep step with each other, so that the room between two pips stays.
             int first = (int)Math.Floor(targets[0]);
             foreach (float target in targets)
@@ -205,13 +206,16 @@ namespace Lantern.Rules
         // What of a hole lies back under where he came from, and how far he has run when he comes in there.
         private readonly List<(DangerStrip Strip, float MouthX, float Gone)> back = new List<(DangerStrip, float, float)>();
 
-        /// <summary>wide is his box, and fromX its middle: the wave begins there and runs so far beyond his edge.</summary>
-        public UnclePour(World world, UncleGreen green, int wide, float fromX, bool right)
+        /// <summary>
+        /// wide is his box, and fromX its middle: the wave begins there and runs so far beyond his edge. leaves: the first
+        /// column and the width of the hole he stood in, which does not count this time.
+        /// </summary>
+        public UnclePour(World world, UncleGreen green, int wide, float fromX, bool right, (int X, int Wide) leaves = default)
         {
             start = fromX;
             way = right ? 1 : -1;
             int first = right ? (int)Math.Floor(fromX) : (int)Math.Ceiling(fromX) - 1;
-            Mould = Shape(world, green, wide, fromX, right);
+            Mould = Shape(world, green, wide, fromX, right, leaves);
 
             float end = right ? Math.Min(green.RightWall, first + Far(wide)) : Math.Max(green.LeftWall, first + 1 - Far(wide));
             if (Mould.Holes.Count > 0)
@@ -228,6 +232,7 @@ namespace Lantern.Rules
             Warning = Uncle.PourWarning;
             Arrives = Warning + (Mould.Holes.Count > 0 ? GoneAt(MouthOf(Mould.Holes[0])) : gone) / Uncle.PourSpeed;
             Stops = Warning + gone / Uncle.PourSpeed;
+            EndsAt = end;
             float over = back.Select(one => one.Gone + (one.MouthX - (way > 0 ? one.Strip.Left : one.Strip.Right)) * way)
                 .Concat(run.Select(one => ((way > 0 ? one.Right : one.Left) - start) * way)).Max() + Uncle.WaveLong;
             Length = Math.Max(Stops + Uncle.Sets, Warning + over / Uncle.PourSpeed);
@@ -236,8 +241,8 @@ namespace Lantern.Rules
         /// <summary>
         /// What the holes in his way make of him now. The Host asks again when the wave Arrives, and that counts.
         /// </summary>
-        public static UncleMould Shape(World world, UncleGreen green, int wide, float fromX, bool right) => UncleMould.Of(world,
-            green.Inside, green.Grass, right ? (int)Math.Floor(fromX) : (int)Math.Ceiling(fromX) - 1, right, Far(wide));
+        public static UncleMould Shape(World world, UncleGreen green, int wide, float fromX, bool right, (int X, int Wide) leaves = default) =>
+            UncleMould.Of(world, green.Inside, green.Grass, right ? (int)Math.Floor(fromX) : (int)Math.Ceiling(fromX) - 1, right, Far(wide), leaves);
 
         private static int Far(int wide) => wide / 2 + Uncle.PourFar;
 
@@ -247,6 +252,8 @@ namespace Lantern.Rules
         /// <summary>When the wave is at the first hole, or at its end without one; and when he begins to set.</summary>
         public float Arrives { get; }
         public float Stops { get; }
+        /// <summary>Where its front stops: for UncleMould.Heaps.</summary>
+        public float EndsAt { get; }
 
         public override IReadOnlyList<DangerStrip> Warned { get; }
 

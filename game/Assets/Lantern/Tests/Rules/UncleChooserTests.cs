@@ -24,6 +24,9 @@ namespace Lantern.Tests.Rules
 
         private static BossPlayer At(int id, float x, bool isDown = false) => new BossPlayer(id, HushPlace.Standing(x, 20), isDown);
 
+        private void Becomes(UncleShape shape, double now, bool isBelowHalf, int hole = 4) =>
+            chooser.Becomes(new UncleForm(shape, false, 0, shape == UncleShape.Tower || shape == UncleShape.Pancake ? (30, hole) : default), now, isBelowHalf);
+
         private UncleTurn? Next(double now, bool isBelowHalf, params BossPlayer[] players) => chooser.Next(now, isBelowHalf, bodies, players);
 
         // His turns one after the other, each a second long.
@@ -99,7 +102,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(turns.Take(2).All(turn => turn.Targets.Single() == 2));
 
             Assert.AreEqual(2, Play(106, 110, false, Ann, Ben).Count(one => one.Turn.Move == UncleMove.Flop));
-            chooser.Becomes(UncleShape.Hill, 111, false);
+            Becomes(UncleShape.Hill, 111, false);
             Assert.AreEqual(UncleMove.Flop, Next(112, false, Ann, Ben).Value.Move);
         }
 
@@ -108,7 +111,7 @@ namespace Lantern.Tests.Rules
         [TestCase(UncleShape.Ball, UncleMove.Roll)]
         public void InAShapeHeDoesOnlyItsOwnAttack(UncleShape shape, UncleMove move)
         {
-            chooser.Becomes(shape, 200, false);
+            Becomes(shape, 200, false);
             Assert.AreEqual(shape, chooser.Shape);
             List<(double At, UncleTurn Turn)> turns = Play(200, 220, false, Ann, Ben);
             Assert.AreEqual(201, turns[0].At);
@@ -125,7 +128,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(turns.Where(one => one.At < 120).All(one => one.Turn.Move != UncleMove.Pour));
             Assert.IsEmpty(pour.Targets);
 
-            chooser.Becomes(UncleShape.Pancake, 130, false);
+            Becomes(UncleShape.Pancake, 130, false);
             (_, pour) = Play(130, 152, false, Ann, Ben).Last();
             Assert.AreEqual(UncleMove.Pour, pour.Move);
             CollectionAssert.AreEqual(new[] { 2 }, pour.Targets, "To the nearest from now on.");
@@ -140,7 +143,7 @@ namespace Lantern.Tests.Rules
             for (int round = 0; round < 2; round++)
             {
                 double since = 200 + 100 * round;
-                chooser.Becomes(UncleShape.Tower, since, true);
+                Becomes(UncleShape.Tower, since, true);
                 List<(double At, UncleTurn Turn)> turns = Play(since, since + 27, true, Ann, Ben).Where(one => one.At >= since + 20).ToList();
                 CollectionAssert.AreEqual(new[] { UncleMove.Bite, UncleMove.Pour }, turns.Take(2).Select(one => one.Turn.Move));
                 CollectionAssert.AreEqual(new[] { 2 }, turns[0].Turn.Targets);
@@ -152,7 +155,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void HeEndsAnAttackFirst()
         {
-            chooser.Becomes(UncleShape.Tower, 200, false);
+            Becomes(UncleShape.Tower, 200, false);
             Assert.IsNotNull(Next(219, false, Ann));
             Assert.IsNull(Next(222, false, Ann));
             chooser.Over(223, false);
@@ -163,7 +166,7 @@ namespace Lantern.Tests.Rules
         public void ANewWakingForgetsTheLast()
         {
             Play(100, 124, false, Ann);
-            chooser.Becomes(UncleShape.Tower, 130, false);
+            Becomes(UncleShape.Tower, 130, false);
             chooser.Begin(300);
             Assert.AreEqual(UncleShape.Hill, chooser.Shape);
             Assert.IsNull(Next(301.4, false, Ann));
@@ -193,7 +196,7 @@ namespace Lantern.Tests.Rules
                 var targets = new List<int[]>();
                 for (int i = 0; i < 40; i++)
                 {
-                    chooser.Becomes(UncleShape.Hill, 200, false);
+                    Becomes(UncleShape.Hill, 200, false);
                     if (Next(201, false, players) is UncleTurn { Move: UncleMove.Pips } turn)
                         targets.Add(turn.Targets.ToArray());
                 }
@@ -206,10 +209,26 @@ namespace Lantern.Tests.Rules
         [Test]
         public void HeMeansNobodyWhoIsDownOrFarAway()
         {
-            chooser.Becomes(UncleShape.Tower, 200, false);
+            Becomes(UncleShape.Tower, 200, false);
             Assert.IsNull(Next(201, false, At(1, 34, isDown: true)));
             Assert.IsNull(Next(201, false, At(1, 74.5f), At(2, -6.5f)));
             Assert.AreEqual(3, Next(201, false, At(1, 34, isDown: true), At(2, 74.5f), At(3, 73.5f)).Value.Targets.Single());
+        }
+
+        [TestCase(UncleShape.Tower, 4, UncleMove.Topple, 17)]
+        [TestCase(UncleShape.Pancake, 7, UncleMove.Clap, 18)]
+        [TestCase(UncleShape.Pancake, 20, UncleMove.Clap, 20)]
+        public void WhereHeReachesNobodyHeSpits(UncleShape shape, int hole, UncleMove move, float reach)
+        {
+            UncleTurn Turn(params BossPlayer[] players)
+            {
+                Becomes(shape, 200, false, hole);
+                return Next(201, false, players).Value;
+            }
+            Assert.AreEqual(move, Turn(At(1, 34 + reach)).Move);
+            Assert.AreEqual(move, Turn(At(1, 34 - reach), At(2, 70)).Move);
+            Assert.AreEqual(UncleMove.Pips, Turn(At(1, 34.1f + reach)).Move);
+            Assert.AreEqual(UncleMove.Pips, Turn(At(1, 34, isDown: true), At(2, 33.9f - reach)).Move);
         }
 
         // ---- Three little ones
@@ -217,7 +236,7 @@ namespace Lantern.Tests.Rules
         private void ThreeOfThem()
         {
             bodies = new Dictionary<int, float> { [0] = 20, [1] = 26, [2] = 32 };
-            chooser.Becomes(UncleShape.Three, 200, false);
+            Becomes(UncleShape.Three, 200, false);
         }
 
         [Test]
@@ -232,7 +251,7 @@ namespace Lantern.Tests.Rules
 
             // The next time he comes in three nobody has had a turn yet.
             Play(210, 212, false, At(1, 25));
-            chooser.Becomes(UncleShape.Three, 230, false);
+            Becomes(UncleShape.Three, 230, false);
             Assert.AreEqual(1, Next(231, false, At(1, 25)).Value.Body);
         }
 

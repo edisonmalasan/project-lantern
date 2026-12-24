@@ -31,12 +31,6 @@ old = 'UncleShape.Tower => (Uncle.TowerWide, Uncle.TowerHigh),'
 new = 'UncleShape.Tower => Uncle.Hill[ThingsOut],'
 
 [[break]]
-name = "the pancake is a hill's box"
-file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'UncleShape.Pancake => (Uncle.PancakeWide, Uncle.PancakeHigh),'
-new = 'UncleShape.Pancake => Uncle.Hill[ThingsOut],'
-
-[[break]]
 name = "the ball is a hill's box"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
 old = 'UncleShape.Ball => (Uncle.BallSize, Uncle.BallSize),'
@@ -67,40 +61,16 @@ old = 'form.HasNotch ? 1f : 0'
 new = '0f'
 
 [[break]]
-name = "the size is not told"
-file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'form.ThingsOut, body }'
-new = '0, body }'
-
-[[break]]
-name = "which of them is not told"
-file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'form.ThingsOut, body }'
-new = 'form.ThingsOut, 0 }'
-
-[[break]]
 name = "the targets are not told"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
 old = '.Concat(targets).ToArray()'
 new = '.ToArray()'
 
 [[break]]
-name = "too short an order"
-file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'said.Count >= BeforeTargets'
-new = 'said.Count >= BeforeTargets - 1'
-
-[[break]]
 name = "any shape in an order"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
 old = 'IsUpTo(said[1], (int)UncleShape.Three)'
 new = 'said[1] >= 0'
-
-[[break]]
-name = "any size in an order"
-file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = ' && IsUpTo(said[3], Uncle.Hill.Length - 1)'
-new = ''
 
 [[break]]
 name = "the notch is not read"
@@ -121,12 +91,6 @@ old = 'attack.Details[0] != 0'
 new = 'attack.Details[0] == 0'
 
 [[break]]
-name = "he may be out of his place"
-file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'green.AtMost(attack.FromX, wide)'
-new = 'attack.FromX'
-
-[[break]]
 name = "a player may be out of his place"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
 old = 'Select(x => green.AtMost(x, 1))'
@@ -143,18 +107,6 @@ name = "a flop at somebody"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
 old = '(UncleMove.Flop, UncleShape.Hill, 0)'
 new = '(UncleMove.Flop, UncleShape.Hill, _)'
-
-[[break]]
-name = "any shape spits"
-file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = '(UncleMove.Pips, UncleShape.Hill, 1)'
-new = '(UncleMove.Pips, _, 1)'
-
-[[break]]
-name = "three rows"
-file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = '(UncleMove.Pips, UncleShape.Hill, 2)'
-new = '(UncleMove.Pips, UncleShape.Hill, _)'
 
 [[break]]
 name = "any shape topples"

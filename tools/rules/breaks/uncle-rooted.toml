@@ -1,0 +1,421 @@
+# Great-Uncle Gulp's tower and pancake stay in their hole, the hole he leaves, his heap, and Pips where he reaches nobody (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "it falls to one side only"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '(float from, float to) = right ? (end, end + atRight) : (left - atLeft, left);'
+new = '(float from, float to) = (end, end + atRight);'
+
+[[break]]
+name = "it falls on himself"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '(end, end + atRight) : (left - atLeft, left);'
+new = '(left, end + atRight) : (left - atLeft, end);'
+
+[[break]]
+name = "it ends at the left wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Min(far, left - green.LeftWall)'
+new = 'far'
+
+[[break]]
+name = "it ends at the right wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Min(far, green.RightWall - end)'
+new = 'far'
+
+[[break]]
+name = "he falls against a wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)
+                right = !right;'''
+new = ''
+
+[[break]]
+name = "he turns round for a wall that is far enough"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)'
+new = 'if (right ? atRight <= Uncle.LeastRoom && atLeft > atRight : atLeft <= Uncle.LeastRoom && atRight > atLeft)'
+
+[[break]]
+name = "he turns round though there is less room"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)'
+new = 'if (right ? atRight < Uncle.LeastRoom : atLeft < Uncle.LeastRoom)'
+
+[[break]]
+name = "he only turns from the right wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)'
+new = 'if (right && atRight < Uncle.LeastRoom && atLeft > atRight)'
+
+[[break]]
+name = "only the landing lies there as a pancake"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '(from, to) = (Math.Min(from, left), Math.Max(to, end));'
+new = '{ }'
+
+[[break]]
+name = "a tower lies stretched too"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''            if (isStretched)
+                (from'''
+new = '            (from'
+
+[[break]]
+name = "he never stands up again"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'time >= Lands && time < Length ? lies : stands'
+new = 'time >= Lands ? lies : stands'
+
+[[break]]
+name = "he stands though he fell"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'time >= Lands && time < Length ? lies : stands'
+new = 'time >= Lands + 1 && time < Length ? lies : stands'
+
+[[break]]
+name = "what falls is higher"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'to - Boss.Margin, floor + high - Boss.Margin);'
+new = 'to - Boss.Margin, floor + high + 1);'
+
+[[break]]
+name = "it falls from lower"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'tall = far;'
+new = 'tall = high;'
+
+[[break]]
+name = "any wide pancake is 16 wide"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'green.Floor + Uncle.PancakeHigh / 2f, wide, Uncle.PancakeHigh'
+new = 'green.Floor + Uncle.PancakeHigh / 2f, Uncle.PancakeWide, Uncle.PancakeHigh'
+
+[[break]]
+name = "Pips fall from the tower's top"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'high = Math.Min(high, Uncle.PipsHighest);'
+new = ''
+
+[[break]]
+name = "the hole he leaves holds him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Mould = Shape(world, green, wide, fromX, right, leaves);'
+new = 'Mould = Shape(world, green, wide, fromX, right);'
+
+[[break]]
+name = "the Host forgets which hole he leaves"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'right, Far(wide), leaves);'
+new = 'right, Far(wide));'
+
+[[break]]
+name = "nobody says where the wave ends"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'EndsAt = end;'
+new = 'EndsAt = start;'
+
+[[break]]
+name = "only the first column of the hole he leaves"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'x < leaves.X + leaves.Wide; x++)'
+new = 'x < leaves.X + 1; x++)'
+
+[[break]]
+name = "no hole he leaves"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '''HoleAt(world, place, new Spot(x, grass), seen);
+'''
+new = ''';
+'''
+
+[[break]]
+name = "the hole beside it is left out too"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'x < leaves.X + leaves.Wide; x++)'
+new = 'x < leaves.X + leaves.Wide + 9; x++)'
+
+[[break]]
+name = "no heap without a hole"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '''if (Holes.Count == 0)
+                return new[] { Heap(stoppedAt, Uncle.HeapLeast) };'''
+new = ''
+
+[[break]]
+name = "three large heaps"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'Shape == UncleShape.Three ? Uncle.LittleSize : Math.Max'
+new = 'Math.Max'
+
+[[break]]
+name = "a narrow heap over a narrow hole"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'Math.Max(Uncle.HeapLeast, hole.Area.Width + Uncle.HeapWider)'
+new = 'hole.Area.Width + Uncle.HeapWider'
+
+[[break]]
+name = "a heap as wide as the hole"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'hole.Area.Width + Uncle.HeapWider)'
+new = 'hole.Area.Width)'
+
+[[break]]
+name = "a heap in the wall"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'new Body(green.AtMost(x, wide), green.Floor'
+new = 'new Body(x, green.Floor'
+
+[[break]]
+name = "a heap in the ground"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'green.Floor + Uncle.HeapHigh / 2f'
+new = 'green.Floor'
+
+[[break]]
+name = "a heap beside the hole"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'Heap(hole.Area.X + hole.Area.Width / 2f,'
+new = 'Heap(hole.Area.X,'
+
+[[break]]
+name = "a tower without a hole"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'if (IsRooted(shape) != hole.Wide >= UncleHole.Least || hole.X < 0)'
+new = 'if (hole.X < 0)'
+
+[[break]]
+name = "a hole left of the World"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' || hole.X < 0)'
+new = ')'
+
+[[break]]
+name = "a pancake is no wider than 16"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(Math.Max(Uncle.PancakeWide, Hole.Wide), Uncle.PancakeHigh)'
+new = '(Uncle.PancakeWide, Uncle.PancakeHigh)'
+
+[[break]]
+name = "the tower walks about"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'green.AtMost(Hole.Wide > 0 ? Hole.X + Hole.Wide / 2f : x, Box.Wide)'
+new = 'green.AtMost(x, Box.Wide)'
+
+[[break]]
+name = "nobody moves him aside for a wall"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'green.AtMost(Hole.Wide > 0 ? Hole.X + Hole.Wide / 2f : x, Box.Wide)'
+new = '(Hole.Wide > 0 ? Hole.X + Hole.Wide / 2f : x)'
+
+[[break]]
+name = "he comes out without his notch"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'mould.HasNotch, thingsOut,'
+new = 'false, thingsOut,'
+
+[[break]]
+name = "he comes out as large as ever"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'mould.HasNotch, thingsOut,'
+new = 'mould.HasNotch, 0,'
+
+[[break]]
+name = "the ball stays rooted"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'IsRooted(mould.Shape) ? (mould'
+new = 'mould.Holes.Count > 0 ? (mould'
+
+[[break]]
+name = "only a tower is rooted"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'shape == UncleShape.Tower || shape == UncleShape.Pancake;'
+new = 'shape == UncleShape.Tower;'
+
+[[break]]
+name = "his hole is not told"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'form.Hole.X, form.Hole.Wide }'
+new = '0, form.Hole.Wide }'
+
+[[break]]
+name = "a hole left of the World in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '!IsUpTo(said[5], ushort.MaxValue) || '
+new = ''
+
+[[break]]
+name = "too wide a hole in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' || !IsUpTo(said[6], ushort.MaxValue)'
+new = ''
+
+[[break]]
+name = "a tower without a hole in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'return UncleForm.IsRooted(shape) == said[6] >= UncleHole.Least ? new'
+new = 'return true ? new'
+
+[[break]]
+name = "an order for him out of his place"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'form.Middle(green, attack.FromX)'
+new = 'attack.FromX'
+
+[[break]]
+name = "the ball spits"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(UncleMove.Pips, UncleShape.Hill or UncleShape.Tower or UncleShape.Pancake, 1 or 2)'
+new = '(UncleMove.Pips, _, 1 or 2)'
+
+[[break]]
+name = "the tower does not spit"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'UncleShape.Hill or UncleShape.Tower or'
+new = 'UncleShape.Hill or'
+
+[[break]]
+name = "the pancake does not spit"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' or UncleShape.Pancake, 1 or 2)'
+new = ', 1 or 2)'
+
+[[break]]
+name = "three rows of Pips"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '1 or 2)'
+new = '1 or 2 or 3)'
+
+[[break]]
+name = "never two rows"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '1 or 2)'
+new = '1)'
+
+[[break]]
+name = "in an order the hole he leaves holds him"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'new UnclePour(world, green, wide, from, right, form.Hole)'
+new = 'new UnclePour(world, green, wide, from, right)'
+
+[[break]]
+name = "he falls though nobody is there"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'Nearest(bodies, near).Away <= wide / 2 + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near)'
+new = 'AtTheNearest(move, bodies, near)'
+
+[[break]]
+name = "he reaches from his middle"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '<= wide / 2 + reach'
+new = '<= reach'
+
+[[break]]
+name = "he does not reach quite so far"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '<= wide / 2 + reach'
+new = '< wide / 2 + reach'
+
+[[break]]
+name = "he is as wide as before"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'wide = form.Box.Wide;'
+new = 'wide = 4;'
+
+[[break]]
+name = "anybody builds into his hole"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'places.Select(place => new Body(place.X + place.Width / 2f, place.Y + place.Height / 2f, place.Width, place.Height)).ToArray();'
+new = 'new Body[0];'
+
+[[break]]
+name = "only the first column of it is taken"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'place.Y + place.Height / 2f, place.Width, place.Height)'
+new = 'place.Y + place.Height / 2f, 0.1f, place.Height)'
+
+[[break]]
+name = "it stays taken after the fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'there.Fills = new Body[0];'
+new = ''
+
+[[break]]
+name = "the Host does not ask what he fills"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                .Concat(bosses.Values.SelectMany(boss => boss.Fills));'''
+new = ';'
+
+[[break]]
+name = "the tower as before"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'TowerWide = 4, TowerHigh = 13'
+new = 'TowerWide = 2, TowerHigh = 10'
+
+[[break]]
+name = "the pancake as before"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'PancakeWide = 16, PancakeHigh = 3'
+new = 'PancakeWide = 8, PancakeHigh = 2'
+
+[[break]]
+name = "it falls shorter"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'ToppleLong = 13'
+new = 'ToppleLong = 10'
+
+[[break]]
+name = "the tower claps"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'Rooted(UncleMove.Topple,'
+new = 'Rooted(UncleMove.Clap,'
+
+[[break]]
+name = "the pancake topples"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'Rooted(UncleMove.Clap,'
+new = 'Rooted(UncleMove.Topple,'
+
+[[break]]
+name = "a new waking keeps the shape"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'Becomes(new UncleForm(UncleShape.Hill, false, 0), now, isBelowHalf: false);'
+new = 'shapeSince = now;'
+
+[[break]]
+name = "a flop at whoever's turn it is"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'move == UncleMove.Flop ? AtTheNearest(move, bodies, near)'
+new = 'move == UncleMove.Flop ? new UncleTurn(move, 0, turns.Next(near.Select(player => player.Id)))'
+
+[[break]]
+name = "the pancake is a hill's box"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '(Math.Max(Uncle.PancakeWide, Hole.Wide), Uncle.PancakeHigh)'
+new = 'Uncle.Hill[ThingsOut]'
+
+[[break]]
+name = "the size is not told"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'form.ThingsOut, body, form'
+new = '0, body, form'
+
+[[break]]
+name = "which of them is not told"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'form.ThingsOut, body, form'
+new = 'form.ThingsOut, 0, form'
+
+[[break]]
+name = "too short an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'said.Count < BeforeTargets'
+new = 'said.Count < BeforeTargets - 1'
+
+[[break]]
+name = "any size in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' || !IsUpTo(said[3], Uncle.Hill.Length - 1)'
+new = ''

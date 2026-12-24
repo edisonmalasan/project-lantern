@@ -48,6 +48,7 @@ namespace Lantern.Rules
         private double shapeSince, nextAt, littleIsOver;
         private bool hasPoured, hasBitten;
         private UncleMove last;
+        private float wide;
 
         public UncleShape Shape { get; private set; }
 
@@ -59,14 +60,15 @@ namespace Lantern.Rules
         {
             turns.Forget();
             hasPoured = false;
-            Becomes(UncleShape.Hill, now, isBelowHalf: false);
+            Becomes(new UncleForm(UncleShape.Hill, false, 0), now, isBelowHalf: false);
             nextAt = now + Boss.FirstAttack;
         }
 
         /// <summary>He has climbed out of his hole like this.</summary>
-        public void Becomes(UncleShape shape, double now, bool isBelowHalf)
+        public void Becomes(UncleForm form, double now, bool isBelowHalf)
         {
-            Shape = shape;
+            Shape = form.Shape;
+            wide = form.Box.Wide;
             shapeSince = now;
             hasBitten = false;
             done.Clear();
@@ -93,8 +95,8 @@ namespace Lantern.Rules
             if (now - shapeSince < Uncle.KeepsShape)
                 turn = Shape switch
                 {
-                    UncleShape.Tower => AtTheNearest(UncleMove.Topple, bodies, near),
-                    UncleShape.Pancake => AtTheNearest(UncleMove.Clap, bodies, near),
+                    UncleShape.Tower => Rooted(UncleMove.Topple, Uncle.ToppleNear, bodies, near),
+                    UncleShape.Pancake => Rooted(UncleMove.Clap, Uncle.ClapNear, bodies, near),
                     UncleShape.Ball => AtTheNearest(UncleMove.Roll, bodies, near),
                     UncleShape.Three => LittleFlop(now, bodies, near),
                     _ => AsAHill(bodies, near)
@@ -123,12 +125,19 @@ namespace Lantern.Rules
         {
             var move = (UncleMove)turns.Any((int)UncleMove.Flop, (int)UncleMove.Pips);
             turns.Did((int)move);
-            if (move == UncleMove.Flop)
-                return AtTheNearest(move, bodies, near);
+            return move == UncleMove.Flop ? AtTheNearest(move, bodies, near) : Pips(bodies, near);
+        }
+
+        // Tower and pancake cannot follow anybody.
+        private UncleTurn Rooted(UncleMove move, float reach, IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near) =>
+            Nearest(bodies, near).Away <= wide / 2 + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near);
+
+        private UncleTurn Pips(IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near)
+        {
             int first = turns.Next(near.Select(player => player.Id));
             return near.Count < Uncle.TwoRowsFrom
-                ? new UncleTurn(move, bodies.Keys.First(), first)
-                : new UncleTurn(move, bodies.Keys.First(), first, turns.Next(near.Select(player => player.Id)));
+                ? new UncleTurn(UncleMove.Pips, bodies.Keys.First(), first)
+                : new UncleTurn(UncleMove.Pips, bodies.Keys.First(), first, turns.Next(near.Select(player => player.Id)));
         }
 
         private static UncleTurn AtTheNearest(UncleMove move, IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near)

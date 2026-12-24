@@ -4,27 +4,44 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    /// <summary>What he looks like: his shape, whether it has a notch, and how many things are out of him already.</summary>
+    /// <summary>
+    /// What he looks like: his shape, whether it has a notch, how many things are out of him already, and as a tower or a
+    /// pancake the hole he stays rooted in until his next Pour.
+    /// </summary>
     public readonly struct UncleForm
     {
         public readonly UncleShape Shape;
         public readonly bool HasNotch;
         public readonly int ThingsOut;
+        /// <summary>The first column of that hole and its width; 0 if he has none.</summary>
+        public readonly (int X, int Wide) Hole;
 
-        public UncleForm(UncleShape shape, bool hasNotch, int thingsOut)
+        public UncleForm(UncleShape shape, bool hasNotch, int thingsOut, (int X, int Wide) hole = default)
         {
             if (shape > UncleShape.Three || thingsOut < 0 || thingsOut >= Uncle.Hill.Length)
                 throw new ArgumentOutOfRangeException(nameof(shape), "He never looks like that.");
+            if (IsRooted(shape) != hole.Wide >= UncleHole.Least || hole.X < 0)
+                throw new ArgumentOutOfRangeException(nameof(hole), "A tower and a pancake stand in a hole, and nobody else.");
             Shape = shape;
             HasNotch = hasNotch;
             ThingsOut = thingsOut;
+            Hole = hole;
         }
+
+        /// <summary>As he comes out of what his wave found.</summary>
+        public static UncleForm Of(UncleMould mould, int thingsOut) => new UncleForm(mould.Shape, mould.HasNotch, thingsOut,
+            IsRooted(mould.Shape) ? (mould.Holes[0].Area.X, mould.Holes[0].Area.Width) : default);
+
+        internal static bool IsRooted(UncleShape shape) => shape == UncleShape.Tower || shape == UncleShape.Pancake;
+
+        /// <summary>The middle of his box: over his hole, or else at x; moved aside only as far as a garden wall asks.</summary>
+        public float Middle(UncleGreen green, float x) => green.AtMost(Hole.Wide > 0 ? Hole.X + Hole.Wide / 2f : x, Box.Wide);
 
         /// <summary>His box, or that of each little one.</summary>
         public (int Wide, int High) Box => Shape switch
         {
             UncleShape.Tower => (Uncle.TowerWide, Uncle.TowerHigh),
-            UncleShape.Pancake => (Uncle.PancakeWide, Uncle.PancakeHigh),
+            UncleShape.Pancake => (Math.Max(Uncle.PancakeWide, Hole.Wide), Uncle.PancakeHigh),
             UncleShape.Ball => (Uncle.BallSize, Uncle.BallSize),
             UncleShape.Three => (Uncle.LittleSize, Uncle.LittleSize),
             _ => Uncle.Hill[ThingsOut]
@@ -37,22 +54,24 @@ namespace Lantern.Rules
     /// </summary>
     public static class UncleOrders
     {
-        // Which way, his form, which of his bodies; then the targets.
-        private const int BeforeTargets = 5;
+        // Which way, his shape, notch and size, which of his bodies, his hole; then the targets.
+        private const int BeforeTargets = 7;
 
         /// <summary>
         /// body: which of the three, else 0. targets: only for Pips, where the one or two players stand.
         /// </summary>
         public static float[] Details(bool right, UncleForm form, int body, params float[] targets) =>
-            new[] { right ? 1f : 0, (float)form.Shape, form.HasNotch ? 1f : 0, form.ThingsOut, body }.Concat(targets).ToArray();
+            new[] { right ? 1f : 0, (float)form.Shape, form.HasNotch ? 1f : 0, form.ThingsOut, body, form.Hole.X, form.Hole.Wide }.Concat(targets).ToArray();
 
         /// <summary>How he looks when this attack begins, so that whoever came in late sees it too. Null if it is no order of his.</summary>
         public static UncleForm? Form(BossAttack attack)
         {
             IReadOnlyList<float> said = attack.Details;
-            return said.Count >= BeforeTargets && IsUpTo(said[1], (int)UncleShape.Three) && IsUpTo(said[3], Uncle.Hill.Length - 1)
-                ? new UncleForm((UncleShape)said[1], said[2] != 0, (int)said[3])
-                : (UncleForm?)null;
+            if (said.Count < BeforeTargets || !IsUpTo(said[1], (int)UncleShape.Three) || !IsUpTo(said[3], Uncle.Hill.Length - 1)
+                || !IsUpTo(said[5], ushort.MaxValue) || !IsUpTo(said[6], ushort.MaxValue))
+                return null;
+            var shape = (UncleShape)said[1];
+            return UncleForm.IsRooted(shape) == said[6] >= UncleHole.Least ? new UncleForm(shape, said[2] != 0, (int)said[3], ((int)said[5], (int)said[6])) : (UncleForm?)null;
         }
 
         /// <summary>Which of the three little ones it is. Only for an order of his.</summary>
@@ -66,16 +85,15 @@ namespace Lantern.Rules
             bool right = attack.Details[0] != 0;
             (int wide, int high) = form.Box;
             // He is never further out than the walls let him, nor is a player.
-            float from = green.AtMost(attack.FromX, wide);
+            float from = form.Middle(green, attack.FromX);
             float[] targets = attack.Details.Skip(BeforeTargets).Select(x => green.AtMost(x, 1)).ToArray();
             return ((UncleMove)attack.Move, form.Shape, targets.Length) switch
             {
                 (UncleMove.Flop, UncleShape.Hill, 0) => new UncleFlop(world, green, wide, high, from, right),
-                (UncleMove.Pips, UncleShape.Hill, 1) => new UnclePips(world, green, wide, high, from, targets),
-                (UncleMove.Pips, UncleShape.Hill, 2) => new UnclePips(world, green, wide, high, from, targets),
-                (UncleMove.Pour, _, 0) => new UnclePour(world, green, wide, from, right),
+                (UncleMove.Pips, UncleShape.Hill or UncleShape.Tower or UncleShape.Pancake, 1 or 2) => new UnclePips(world, green, wide, high, from, targets),
+                (UncleMove.Pour, _, 0) => new UnclePour(world, green, wide, from, right, form.Hole),
                 (UncleMove.Topple, UncleShape.Tower, 0) => UncleFall.Topple(world, green, from, right, form.HasNotch),
-                (UncleMove.Clap, UncleShape.Pancake, 0) => UncleFall.Clap(world, green, from, right),
+                (UncleMove.Clap, UncleShape.Pancake, 0) => UncleFall.Clap(world, green, wide, from, right),
                 (UncleMove.Roll, UncleShape.Ball, 0) => new UncleRoll(world, green, from, right, form.HasNotch),
                 (UncleMove.LittleFlop, UncleShape.Three, 0) => UncleFlop.Little(world, green, from, right),
                 (UncleMove.Bite, UncleShape.Hill, 0) => new UncleBite(green, wide, from, right),

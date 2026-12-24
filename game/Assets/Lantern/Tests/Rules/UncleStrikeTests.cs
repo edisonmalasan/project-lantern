@@ -74,7 +74,7 @@ namespace Lantern.Tests.Rules
                 Say($"{Uncle.Sets:0.0}, while he sets"));
             Says("Topples, as a tower", Uncle.ToppleWarning, Say($"{Uncle.ToppleLong} long, {Uncle.ToppleHigh} high"),
                 Say($"{Uncle.ToppleOpen:0.0}, lying; {Uncle.ToppleOpenWithNotch:0.0} with a notch"));
-            Says("Claps down, as a pancake", Uncle.ClapWarning, Say($"{Uncle.ClapLong} long, {Uncle.ClapHigh} high. Walks {Uncle.PancakeSpeed} a second"), Say($"{Uncle.ClapOpen:0.0}"));
+            Says("Claps down, as a pancake", Uncle.ClapWarning, Say($"{Uncle.ClapLong} long, {Uncle.ClapHigh} high, beside him"), Say($"{Uncle.ClapOpen:0.0}"));
 
             Says("Rolls, as a ball", Uncle.RollWarning, Say($"{Uncle.BallSize} high, {Uncle.RollSpeed} a second"), Say($"{Uncle.Dizzy:0.0}, dizzy"));
             Says("Little flop, as three", Uncle.LittleWarning, Say($"Each {Uncle.LittleFar} forward, {Uncle.LittleHigh} high."), Say($"{Uncle.LittleOpen:0.0}"));
@@ -89,8 +89,12 @@ namespace Lantern.Tests.Rules
             StringAssert.Contains($"hill {hill}; tower {Uncle.TowerWide} × {Uncle.TowerHigh}; pancake {Uncle.PancakeWide} × {Uncle.PancakeHigh};", text);
             StringAssert.Contains(Say($"**Setting takes {Uncle.Sets} s,** {Uncle.SetsHeld} s if somebody holds"), text);
             StringAssert.Contains(Say($"the others {Uncle.PipEvery} columns apart, each in {Uncle.PipFalls} s"), text);
-            StringAssert.Contains(Say($"{Uncle.ToppleHigh} high, in {Uncle.ToppleTakes} s. **Claps down:**"), text);
-            StringAssert.Contains(Say($"{Uncle.ClapHigh} high, in {Uncle.ClapTakes} s. Both can be jumped."), text);
+            StringAssert.Contains(Say($"from his edge, {Uncle.ToppleHigh} high, in {Uncle.ToppleTakes} s. Then he lies there, {Uncle.ToppleLong} × {Uncle.ToppleHigh},"), text);
+            StringAssert.Contains(Say($"the {Uncle.ClapLong} columns beyond his edge, on the side of the nearest player, {Uncle.ClapHigh} high, in {Uncle.ClapTakes} s."), text);
+            StringAssert.Contains(Say($"{Uncle.PancakeWide + Uncle.ClapLong} × {Uncle.ClapHigh} in all; then he draws back to {Uncle.PancakeWide} × {Uncle.PancakeHigh}."), text);
+            StringAssert.Contains(Say($"within {Uncle.ToppleNear} of the tower's edge, or {Uncle.ClapNear} of the pancake's."), text);
+            StringAssert.Contains(Say($"they fall from {Uncle.PipsHighest} high at most."), text);
+            StringAssert.Contains(Say($"the hole's width and {Uncle.HeapWider} more, at least {Uncle.HeapLeast}, and {Uncle.HeapHigh} high; as three little ones three heaps, each {Uncle.LittleSize} × {Uncle.HeapHigh}."), text);
         }
 
         // ---- What is warned is what hurts
@@ -113,7 +117,7 @@ namespace Lantern.Tests.Rules
             foreach (BossStrike strike in new BossStrike[]
             {
                 new UncleFlop(world, Green, 14, 9, at, right), new UncleFlop(world, Green, 8, 6, at, right),
-                UncleFall.Topple(world, Green, at, right, false), UncleFall.Clap(world, Green, at, right),
+                UncleFall.Topple(world, Green, at, right, false), UncleFall.Clap(world, Green, 16, at, right),
                 new UnclePips(world, Green, 14, 9, at, new[] { 11 + 46 * (float)random.NextDouble() }),
                 new UnclePour(world, Green, 14, at, right), new UncleRoll(world, Green, at, right, false),
                 UncleFlop.Little(world, Green, at, right), new UncleBite(Green, 14, at, right)
@@ -385,6 +389,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheHoleHeLeavesDoesNotCountThisTime()
+        {
+            Dig(33, 35, 15);
+            Assert.AreEqual(UncleShape.Hill, UnclePour.Shape(world, Green, 4, 34.5f, true, (33, 3)).Shape, "There is no other.");
+            Dig(45, 47, 18);
+            var pour = new UnclePour(world, Green, 4, 34.5f, true, (33, 3));
+            Assert.AreEqual(new Area(45, 18, 3, 2), pour.Mould.Holes.Single().Area);
+            Assert.AreEqual((34.5f, 48f), (Ends(pour.Warned).Item1, pour.EndsAt));
+            Assert.AreEqual(UncleShape.Tower, UnclePour.Shape(world, Green, 14, 25, true).Shape, "Another time it does.");
+        }
+
+        [Test]
+        public void FromHighUpThePipsFallNoLonger()
+        {
+            float Top(int high) => new UnclePips(world, Green, 4, high, 20, new[] { 40.5f }).Warned.Max(strip => strip.TopLeft);
+            Assert.AreEqual((29f, 29f, 23f), (Top(9), Top(13), Top(3)));
+        }
+
+        [Test]
         public void WhatIsDugAfterTheWarningChangesHisShapeAndNotTheWarning()
         {
             var pour = new UnclePour(world, Green, 14, 34, true);
@@ -402,7 +425,7 @@ namespace Lantern.Tests.Rules
             float X(float x) => right ? x : 68 - x;
             UncleFall topple = UncleFall.Topple(world, Green, 34, right, hasNotch: false);
 
-            Assert.AreEqual(right ? (35.15f, 44.85f) : (23.15f, 32.85f), Ends(topple.Warned));
+            Assert.AreEqual(right ? (36.15f, 48.85f) : (19.15f, 31.85f), Ends(topple.Warned));
             Assert.IsTrue(topple.Warned.All(strip => strip.BottomLeft == 20 && Math.Abs(strip.TopLeft - 21.85f) < Close));
             Assert.AreEqual((0.8f, 1.1f, 4.1f), (topple.Warning, (float)Math.Round(topple.Lands, 3), (float)Math.Round(topple.Length, 3)));
             Assert.AreEqual(6.1f, UncleFall.Topple(world, Green, 34, right, hasNotch: true).Length, Close);
@@ -415,34 +438,50 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(EverHurts(topple, X(34)));
             Assert.IsFalse(EverHurts(topple, X(28)));
 
-            AssertIs(34, 2, 10, topple.BodyAt(1.05f));
-            AssertIs(X(40), 10, 2, topple.BodyAt(1.11f));
-            AssertIs(X(40), 10, 2, topple.BodyAt(4.0f));
-            AssertIs(34, 2, 10, topple.BodyAt(topple.Length));
+            AssertIs(34, 4, 13, topple.BodyAt(1.05f));
+            AssertIs(X(42.5f), 13, 2, topple.BodyAt(1.11f));
+            AssertIs(X(42.5f), 13, 2, topple.BodyAt(4.0f));
+            AssertIs(34, 4, 13, topple.BodyAt(topple.Length));
         }
 
         [Test]
         public void AtTheWallThereIsLessOfHim()
         {
-            Assert.AreEqual((51.15f, 56.85f), Ends(UncleFall.Topple(world, Green, 50, true, false).Warned));
-            Assert.AreEqual((11.15f, 16.85f), Ends(UncleFall.Topple(world, Green, 18, false, false).Warned));
+            Assert.AreEqual((52.15f, 56.85f), Ends(UncleFall.Topple(world, Green, 50, true, false).Warned));
+            Assert.AreEqual((11.15f, 15.85f), Ends(UncleFall.Topple(world, Green, 18, false, false).Warned));
+            UncleFall clap = UncleFall.Clap(world, Green, 16, 44, true);
+            Assert.AreEqual((52.15f, 56.85f), Ends(clap.Warned));
+            AssertIs(46.5f, 21, 2, clap.BodyAt(1.31f));
         }
 
         [Test]
-        public void APancakeTurnsOver([Values] bool right)
+        public void WithoutRoomThereHeFallsToTheOtherSide()
+        {
+            Assert.AreEqual((53.15f, 56.85f), Ends(UncleFall.Topple(world, Green, 51, true, false).Warned));
+            Assert.AreEqual((36.65f, 49.35f), Ends(UncleFall.Topple(world, Green, 51.5f, true, false).Warned));
+            Assert.AreEqual((18.65f, 31.35f), Ends(UncleFall.Topple(world, Green, 16.5f, false, false).Warned));
+            Assert.AreEqual((33.15f, 40.85f), Ends(UncleFall.Clap(world, Green, 16, 49, true).Warned));
+            // With 2 columns at his left and 3 at his right he takes the 3.
+            Assert.AreEqual((54.15f, 56.85f), Ends(UncleFall.Clap(world, Green, 41, 33.5f, true).Warned));
+            Assert.AreEqual((54.15f, 56.85f), Ends(UncleFall.Clap(world, Green, 41, 33.5f, false).Warned));
+        }
+
+        [Test]
+        public void APancakeClapsBesideHimAndDrawsBack([Values] bool right)
         {
             float X(float x) => right ? x : 68 - x;
-            UncleFall clap = UncleFall.Clap(world, Green, 34, right);
+            UncleFall clap = UncleFall.Clap(world, Green, 16, 34, right);
 
-            Assert.AreEqual(right ? (38.15f, 45.85f) : (22.15f, 29.85f), Ends(clap.Warned));
+            Assert.AreEqual(right ? (42.15f, 49.85f) : (18.15f, 25.85f), Ends(clap.Warned));
             Assert.AreEqual((1f, 1.3f, 3.3f), (clap.Warning, (float)Math.Round(clap.Lands, 3), (float)Math.Round(clap.Length, 3)));
-            Assert.IsTrue(Hurts(clap, 1.3f, X(42)));
-            Assert.IsFalse(EverHurts(clap, X(42), 22));
+            Assert.IsTrue(Hurts(clap, 1.3f, X(46)));
+            Assert.IsFalse(EverHurts(clap, X(46), 22));
+            Assert.IsFalse(EverHurts(clap, X(41.5f), 23), "On his back.");
             Assert.IsFalse(EverHurts(clap, X(34)));
-            AssertIs(34, 8, 2, clap.BodyAt(1.2f));
-            AssertIs(X(42), 8, 2, clap.BodyAt(1.31f));
-            AssertIs(X(42), 8, 2, clap.BodyAt(clap.Length));
-            Assert.AreEqual((49.15f, 56.85f), Ends(UncleFall.Clap(world, Green, 50, true).Warned));
+            AssertIs(34, 16, 3, clap.BodyAt(1.2f));
+            AssertIs(X(38), 24, 2, clap.BodyAt(1.31f));
+            AssertIs(X(38), 24, 2, clap.BodyAt(3.29f));
+            AssertIs(34, 16, 3, clap.BodyAt(clap.Length));
         }
 
         [Test]
@@ -450,7 +489,7 @@ namespace Lantern.Tests.Rules
         {
             world.Placed(40, 20).Placed(40, 23).Placed(30, 20).Natural(41, 20);
             CollectionAssert.AreEqual(new[] { new Spot(40, 20) }, UncleFall.Topple(world, Green, 34, true, false).Shattered(world, 0, 4));
-            CollectionAssert.AreEqual(new[] { new Spot(40, 20) }, UncleFall.Clap(world, Green, 34, true).Shattered(world, 0, 4));
+            CollectionAssert.AreEqual(new[] { new Spot(40, 20) }, UncleFall.Clap(world, Green, 16, 30, true).Shattered(world, 0, 4));
         }
 
         // ---- Ball

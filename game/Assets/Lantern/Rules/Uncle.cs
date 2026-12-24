@@ -14,7 +14,7 @@ namespace Lantern.Rules
 
         /// <summary>His box, wide and high. The hill gets smaller with each thing that is pulled out of him.</summary>
         public static readonly (int Wide, int High)[] Hill = { (14, 9), (12, 8), (10, 7), (8, 6) };
-        public const int TowerWide = 2, TowerHigh = 10, PancakeWide = 8, PancakeHigh = 2, BallSize = 5, LittleSize = 3, LittleOnes = 3;
+        public const int TowerWide = 4, TowerHigh = 13, PancakeWide = 16, PancakeHigh = 3, BallSize = 5, LittleSize = 3, LittleOnes = 3;
 
         /// <summary>So long what fell still hurts once it is down.</summary>
         public const float Impact = 0.05f;
@@ -29,9 +29,16 @@ namespace Lantern.Rules
 
         /// <summary>How long he sets in his hole; longer while a thread holds him.</summary>
         public const float Sets = 2, SetsHeld = 3;
+        /// <summary>The heap he is meanwhile: so much wider than the hole, but at least so wide; and so high.</summary>
+        public const int HeapWider = 2, HeapLeast = 5, HeapHigh = 2;
 
-        public const float ToppleWarning = 0.8f, ToppleLong = 10, ToppleHigh = 2, ToppleTakes = 0.3f, ToppleOpen = 3, ToppleOpenWithNotch = 5;
-        public const float ClapWarning = 1, ClapLong = 8, ClapHigh = 2, ClapTakes = 0.3f, ClapOpen = 2, PancakeSpeed = 3;
+        public const float ToppleWarning = 0.8f, ToppleLong = 13, ToppleHigh = 2, ToppleTakes = 0.3f, ToppleOpen = 3, ToppleOpenWithNotch = 5;
+        public const float ClapWarning = 1, ClapLong = 8, ClapHigh = 2, ClapTakes = 0.3f, ClapOpen = 2;
+        /// <summary>With less room than this up to a garden wall he falls to his other side.</summary>
+        public const float LeastRoom = 4;
+        /// <summary>If nobody stands so near to his edge, tower and pancake spit Pips instead. These fall from so high at most.</summary>
+        public const float ToppleNear = 15, ClapNear = 10;
+        public const int PipsHighest = 9;
 
         public const float RollWarning = 0.7f, RollSpeed = 7, Dizzy = 2, LimpSpeed = 3.5f, DizzyWithNotch = 3;
         /// <summary>A hole so deep hides a player from the ball, unless it is so wide: then he drops into it.</summary>

@@ -597,7 +597,8 @@ namespace Lantern.Rules
         }
 
         private IEnumerable<Body> OthersThan(Guest guest) =>
-            Everybody().Where(other => other != guest && other.Seen != null).Select(other => other.Seen.Value).Concat(Mobs);
+            Everybody().Where(other => other != guest && other.Seen != null).Select(other => other.Seen.Value).Concat(Mobs)
+                .Concat(bosses.Values.SelectMany(boss => boss.Fills));
 
         // ---- Objects, chests, the bag and crafting: their PC shows nothing of it before the Host has said so
 
