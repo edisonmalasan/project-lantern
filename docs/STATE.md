@@ -28,7 +28,8 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 |---|---|---|---|
 | #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 2455cf9 (bd3bf14 and one line of a test) | QA passed. Merge when run 51560821809 is counted and nothing is missed |
 | #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` 2aab3de | QA passed. Merge when run 51559135722 is counted and nothing is missed |
-| #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` c00d657 | QA passed, with one note to mend (what is owed must count as had). After #50 is in: Thefts, then QA for those two. File version 4 |
+| #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | Built, rules green. QA takes its second look; its ten lists to be counted. Goes in after #50. File version 4 |
+| #47 falling and getting up in a dug World | Gameplay Programmer | | Just started |
 | #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` 1d93122 | QA passed. Merge when run 51561394850 is counted and nothing is missed |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | Built, at QA. Goes in after #53; run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/weapon-rules-4` | Just started |
@@ -36,7 +37,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### Next, in this order
 
-1. Falling and getting up in a dug World (#47): Gameplay Programmer, after #51.
+1. The three small notes of QA on #50, and those on #55, each in a branch of its own.
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
 3. After #61: the same messages for Mobs, the thread, weapons and Old Hush.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
