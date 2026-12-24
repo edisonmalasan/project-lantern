@@ -16,7 +16,7 @@ Rows: the flat is 190, the surface stays between 186 and 196.
 |---|---|---|
 | 208–343 | **West area:** pieces, a way down 8 wide, drawn stretches | drawn |
 | 344–359 | a drawn stretch | drawn |
-| 360–385 | the near way down (shaft 15 to 40 from the start) | fixed |
+| 360–379 | the near way down (shaft 15 to 40 from the start) | fixed |
 | 380–419 | the start's flat | fixed |
 | 420–485 | **Middle area:** pieces and drawn stretches | drawn |
 | 486–525 | the Belfry | fixed |
@@ -98,6 +98,7 @@ Three drawings, the cottages, and the crooked house at its new column.
 **True of every World:**
 - the pond green as above: the 48 with its walls, the basin, two hooks, nothing in columns 16 to 40 of the green, no stone in rows 183 to 190;
 - the mill on its hill and the dead tree in its wood, whole and overlapping nothing;
+- **two signposts,** one within 8 columns of each border (208 and 591), on solid ground, overlapping nothing, passed without digging; each knows which land lies beyond it (the words are the Writer's; [why](first-two-hours.md));
 - 4 cottages with 8 or more beds; the crooked house whole, both doors passable without digging;
 - every find in them can be reached and left without digging;
 - anyone in the basin can walk out.

@@ -1,0 +1,193 @@
+# Which pieces and stretches the Long Meadow has: slice 1 of #72.
+
+[[break]]
+name = "the pond is 60 wide"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'kind == MeadowKind.Pond ? 60'
+new = 'kind == MeadowKind.Pond ? 58'
+
+[[break]]
+name = "the stall plot is 34 wide"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = ': kind == MeadowKind.StallPlot ? 34'
+new = ': kind == MeadowKind.StallPlot ? 32'
+
+[[break]]
+name = "the crooked house is 28 wide"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = ': kind == MeadowKind.CrookedHouse ? 28'
+new = ': kind == MeadowKind.CrookedHouse ? 30'
+
+[[break]]
+name = "the far way down is in column 527"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'shaftX: FarFrom + 1'
+new = 'shaftX: FarFrom + 2'
+
+[[break]]
+name = "the near shaft ends before the start"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'chance.Range(NearFrom, StartFrom - ShaftWidth)'
+new = 'chance.Range(NearFrom, StartFrom)'
+
+[[break]]
+name = "the near shaft is anywhere there"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'chance.Range(NearFrom, StartFrom - ShaftWidth)'
+new = 'NearFrom + chance.Range(0, 1)'
+
+[[break]]
+name = "no pond between start and Belfry"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'areas[Middle].Contains(MeadowKind.Pond) || '
+new = ''
+
+[[break]]
+name = "no dark wood there either"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = ' || areas[Middle].Contains(MeadowKind.DarkWood)'
+new = ''
+
+[[break]]
+name = "the stall only beside the Belfry"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'middle.Last() != MeadowKind.StallPlot'
+new = 'false'
+
+[[break]]
+name = "the pond begins by 261"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'PondMost = 261'
+new = 'PondMost = 280'
+
+[[break]]
+name = "the west shaft is from 258"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'WayLeast = 256'
+new = 'WayLeast = 252'
+
+[[break]]
+name = "the west shaft is up to 303"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'WayMost = 298'
+new = 'WayMost = 304'
+
+[[break]]
+name = "the way's shaft is in its middle"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'shaftX: x + (WayWidth - ShaftWidth) / 2'
+new = 'shaftX: x'
+
+[[break]]
+name = "no stretch under 12"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'if (forms.Count == 0 && width < StretchLeast)'
+new = 'if (forms.Count == 0 && width < 6)'
+
+[[break]]
+name = "a grove is 20 wide"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'GroveLeast = 20'
+new = 'GroveLeast = 16'
+
+[[break]]
+name = "an open stretch is a grove only if wide"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = '&& (form != MeadowForm.OakGrove || part.Width >= GroveLeast)'
+new = ''
+
+[[break]]
+name = "three cottages"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'new[] { code >> 8 & 15, code >> 12 & 15, code >> 16 & 15 }'
+new = 'new[] { code >> 8 & 15, code >> 12 & 15 }'
+
+[[break]]
+name = "there is a grove"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'forms.Insert(chance.Range(0, forms.Count), MeadowForm.OakGrove);'
+new = ';'
+
+[[break]]
+name = "cottages side by side are parted"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'forms.Add(grove && i == 1 ? MeadowForm.OakGrove : MeadowForm.None);'
+new = 'if (grove && i == 1) forms.Add(MeadowForm.OakGrove);'
+
+[[break]]
+name = "no cottage beside the fixed one"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = ' && CottagesIn(FirstGap[Middle] - 1) == 0'
+new = ''
+
+[[break]]
+name = "unlike the one on the left"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'form != left && '
+new = ''
+
+[[break]]
+name = "unlike the one on the right"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'form != right && '
+new = ''
+
+[[break]]
+name = "the sharing is drawn first"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'Arrangement[] orders = Sharings.Value[chance.Range(0, Sharings.Value.Length - 1)];'
+new = 'Arrangement[] orders = Sharings.Value.SelectMany(all => all).ToArray();'
+
+[[break]]
+name = "any order of the sharing"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'orders[chance.Range(0, orders.Length - 1)]'
+new = 'orders[0]'
+
+[[break]]
+name = "every attempt its own"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'new Chance(seed, attempt, Step)'
+new = 'new Chance(seed, 0, Step)'
+
+[[break]]
+name = "a piece may be mirrored"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'bool Flip() => chance.OneIn(2);'
+new = 'bool Flip() => false;'
+
+[[break]]
+name = "mirrored, the columns turn round"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'WorldWidth - part.X - part.Width'
+new = 'part.X'
+
+[[break]]
+name = "mirrored, so does the shaft"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'WorldWidth - part.ShaftX - ShaftWidth'
+new = 'part.ShaftX'
+
+[[break]]
+name = "mirrored, so does each drawing"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = '!part.Flipped))'
+new = 'part.Flipped))'
+
+[[break]]
+name = "mirrored, west to east again"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'Parts.Reverse()'
+new = 'Parts'
+
+[[break]]
+name = "no gap between the stall and the Belfry"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = ': area == Middle && plan.StallBesideBelfry'
+new = ': area == 9'
+
+[[break]]
+name = "nothing drawn after the stall there"
+file = "game/Assets/Lantern/Rules/Making/MeadowLayout.cs"
+old = 'Fits &= !StallBesideBelfry || Need[FirstGap[East] - 1] == 0;'
+new = '_ = StallBesideBelfry;'

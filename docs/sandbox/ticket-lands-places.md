@@ -26,7 +26,7 @@ Columns are for side `L` (2 to 207); on side `R` a place at `x`, `w` wide, stand
 
 | Piece | Wide | What it is | What you find |
 |---|---|---|---|
-| **White Stair** | 36 | A hill of frozen soil and ice up to row 222, steps of 3 at most, two hooks; a passage 4 high through its foot | A hut on top with **a chest** |
+| **White Stair** | 36 | A hill of frozen soil and ice up to row 222, steps of 3 at most, hooks up one face no more than 6 apart ([the Reel](world.md#the-reel-step-2) climbs it); a passage 4 high through its foot | A hut on top with **a chest** |
 | **Frozen fall and Ringing field** | 64 | The waterfall, 16 high, with its passage; beside it **the Ringing Wood's ground,** on either side of the fall (seed) | a niche of clear ice behind the fall; a small wood, 12 wide, that is not what it looks |
 | **Frozen lake** | 36 | Level ice 3 deep over a bed, one island with a fir. You slide | a boat frozen in, two pots |
 | **Old fir wood** | 28 | Firs 6 to 12 high with hooks, 7 to 9 apart, deep snow under them (Nine Breaths) | a fallen fir with a pot, heaps |
@@ -39,7 +39,7 @@ The other 22 columns are **a drawn stretch** of 12 or more: snow field, drifts (
 
 | Piece | Wide | What it is | What you find |
 |---|---|---|---|
-| **Neverback's run** (step 3, laid now) | 72 | 60 level, open sky 18 high, sand 4 deep that holds (raw sandstone until packed sand exists), **frame below.** At each end a cliff 6 wide, 8 high or more, with a cleft right through at the ground. Four signposts with a hook at 8 above ground, 7, 22, 37 and 52 columns into the 60. An old paved road leads to it | the road, the signs |
+| **Neverback's run** (step 3, laid now) | 72 | 60 level, open sky 18 high, **packed sand** 4 deep, **frame below.** At each end a cliff 6 wide, 8 high or more, with a cleft right through at the ground. Four signposts with a hook at 8 above ground, 7, 22, 37 and 52 columns into the 60. An old paved road leads to it | the road, the signs |
 | **Old Sandglass's ground, with the oasis** | 50 | Open sand on a gentle slope, 20 high of clear sky, 2 to 4 of loose sand on sandstone, 2 or 3 single rocks, a dry basin with palms. **No roof, house or tall ruin** | where [Four-Hump](creatures-dunes.md) walks to; you may dig and build |
 | **Leaning Tower** | 24 | Cut sandstone up to row 220, stairs inside, hooks outside | **a chest** at the top |
 | **Ribs** | 24 | Five arches, 14 high, two hooks | a pot under each end |
@@ -118,13 +118,13 @@ Nothing needed lies behind any of them.
 | **The Ringing Wood** (step 2) | 40 × 16, above | the Whitewood, beside the fall |
 | **Old Sandglass** (step 2) | 50 × 20, above | the Dunes, nearer the Meadow |
 | **Neverback** (step 3) | 72 × 18, laid now | the Dunes, outer half |
-| **The Mother Lode** (step 2) | **36 × 20** of natural stone and cave in a frame 2 thick: a pillar in the middle, walls 5 or more, floor 5, a cave of about 20 × 9, 20 to 30 ore Blocks in the walls, no water | rows 8 to 31, under one slot column the seed picks, not under the Old Mine's lift. A shaft with platforms from a row-48 chamber is the one door |
+| **The Mother Lode** (step 2) | **36 × 20** of **ordinary stone** (never hard stone: every pick digs it at the usual speed; the brittle rock is its warmth) and cave, in a frame 2 thick: a pillar in the middle, walls 5 or more, floor 5, a cave of about 20 × 9, 20 to 30 brass ore in the walls, no water | rows 8 to 31, under one slot column the seed picks, not under the Old Mine's lift. A shaft with platforms from a row-48 chamber is the one door |
 | **Slow Winter** (step 6), **The Other Two** (8a) | nothing now | nothing reserved |
 
 ## What I doubt
 
 - A hill 32 high may be slow to climb twice; the passage through its foot is there for that.
 - The Dunes are full: two boss grounds take 122 of 186 columns. A third landmark on top would not fit.
-- The Mother Lode's ground is in the hard band: getting in needs the shaft, and digging there a better pick.
+- Packed sand is a new Block: loose (dug as fast as soil), holds its shape, gives sand, counts for the Dunes. Raw sandstone would be firm: 4 Blocks take 2.7 s with the first pick, against a warning of 1.2 s. Packed sand takes 1.3 s with the first pick and 1.0 s with a pick of power 3.
 - The road below may feel like a corridor. It should show the chambers it crosses, not run in a tube.
 - Chamber kinds are only as different as their drawings; without the Art Director's walls and props they are shapes.
