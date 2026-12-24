@@ -173,10 +173,10 @@ name = "a refused use bats nothing"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
 old = '''
 return made.Refusal;
-            Weapon weapon = Weapon.Find(made.Blow.Weapon);'''
+            Weapon weapon = find(made.Blow.Weapon);'''
 new = '''
 { }
-            Weapon weapon = Weapon.Find(made.Blow.Weapon);'''
+            Weapon weapon = find(made.Blow.Weapon);'''
 
 [[break]]
 name = "one use bats once"
@@ -469,14 +469,14 @@ new = 'middle = new Spot(middle.X, middle.Y);'
 [[break]]
 name = "only a note is told as one"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'if (Weapon.Find(made.Blow.Weapon).Style != HandStyle.Once)'
+old = 'if (find(made.Blow.Weapon).Style != HandStyle.Once)'
 new = 'if (false)'
 
 [[break]]
 name = "a note hits each once"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
 old = '''
-if (made.Struck.Contains(enemy))
+if (made.Struck.Contains((0, enemy)))
                 return new HitAnswer(HitRefusal.AlreadyHit);'''
 new = ''
 
@@ -785,7 +785,7 @@ new = 'Lamps = new PlantedLamps();'
 [[break]]
 name = "a lamp swing hits everything it touches"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;'
+old = 'bool shot = attack.Kind == AttackKind.Flies;'
 new = 'bool shot = weapon.Style != HandStyle.Swing;'
 
 [[break]]

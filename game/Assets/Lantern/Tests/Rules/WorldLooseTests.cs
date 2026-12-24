@@ -174,6 +174,7 @@ namespace Lantern.Tests.Rules
             loose.MoveTo(id, new Spot(10, 10));
             Play(1);
             Assert.IsEmpty(reed.Guest.Loose);
+            Assert.AreEqual(1 + 4 + 2, reed.ToGuest.Sent.Last(message => message[0] == 72).Length, "that it is gone, and not where to");
             AssertTheSame(reed);
 
             host.See(1, new Body(10, 10, 0.8f, 0.8f));
@@ -255,6 +256,7 @@ namespace Lantern.Tests.Rules
         {
             var pc = new Pc { Player = player, Body = new Body(x, Ground + 0.4f, 0.8f, 0.8f), Character = character };
             pc.Guest = host.JoinHere(player, character, pc.Body);
+            GoesWhereTheHostSays(pc);
             pcs.Add(pc);
             return pc;
         }

@@ -149,6 +149,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// What goes back to how it was after each fight: the whole place, down to the rock. For WorldHost.BossFightsOn.
+        /// It is the Place of his BossState too: so whoever falls in a hole is in his fight.
         /// </summary>
         public Area Ground => new Area(Place.X, Floor - Uncle.SoilDeep, Place.Width, Place.Top - Floor + 1 + Uncle.SoilDeep);
 

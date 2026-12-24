@@ -1,0 +1,57 @@
+# Where falling and the weapons meet Great-Uncle Gulp (#74, #47, #63). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a fallen player is swallowed"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'there.Snare != null || !guests.TryGetValue(player, out Guest guest) || !guest.Stands'
+new = 'there.Snare != null || !IsIn(player)'
+
+[[break]]
+name = "his ground waits for a Ghost"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'guest => guest.Stands && guest.Seen != null'
+new = 'guest => guest.Seen != null'
+
+[[break]]
+name = "everybody is safe while somebody is inside"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'snare.Player == player && when >= snare.Since && Boss.IsLeftByJumping(one.Key)'
+new = 'when >= snare.Since && Boss.IsLeftByJumping(one.Key)'
+
+[[break]]
+name = "late news of a hit counts for nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'snare.Player == player && when >= snare.Since && Boss.IsLeftByJumping(one.Key)'
+new = 'snare.Player == player && Boss.IsLeftByJumping(one.Key)'
+
+[[break]]
+name = "Old Hush's Snare protects"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'snare.Player == player && when >= snare.Since && Boss.IsLeftByJumping(one.Key)'
+new = 'snare.Player == player && when >= snare.Since'
+
+[[break]]
+name = "they are hurt inside him"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = ' || IsInside(asked.Player, struck)'
+new = ''
+
+[[break]]
+name = "blows get them out"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ' && !Boss.IsLeftByJumping(target.Number)'
+new = ''
+
+[[break]]
+name = "a lamp stands in his pond"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
+'''
+new = ''
+
+[[break]]
+name = "no flame sticks to the edge of his pond"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'what != LeftThing.Flame && IsKept(spot)'
+new = 'IsKept(spot)'

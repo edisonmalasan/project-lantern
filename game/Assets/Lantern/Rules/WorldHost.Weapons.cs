@@ -1,0 +1,447 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    // What everybody does with weapons: docs/sandbox/first-weapons.md, "Who decides what". WeaponHost says whether a use
+    // and a hit can be. Here it is asked, a hit reaches what it is on, and the others hear of it.
+    public sealed partial class WorldHost
+    {
+        /// <summary>So many hits by friends free whoever is snared.</summary>
+        private const int HitsToFree = 3;
+
+        // An attacker sees a Mob where it was so long ago at most: the news of it, and that of the hit, were both on
+        // their way. A hit counts wherever it has been since.
+        private const double SeenBehind = 0.5;
+
+        // Where something was a moment ago.
+        private sealed class Trail
+        {
+            private readonly List<(double From, Body Body)> places = new List<(double, Body)>();
+
+            public void Add(Body body, double now)
+            {
+                places.Add((now, body));
+                while (places.Count > 1 && places[1].From < now - SeenBehind)
+                    places.RemoveAt(0);
+            }
+
+            /// <summary>All the room it was in, as one box.</summary>
+            public Body Room()
+            {
+                float left = places.Min(one => one.Body.X - one.Body.Width / 2), right = places.Max(one => one.Body.X + one.Body.Width / 2);
+                float bottom = places.Min(one => one.Body.Y - one.Body.Height / 2), top = places.Max(one => one.Body.Y + one.Body.Height / 2);
+                return new Body((left + right) / 2, (bottom + top) / 2, right - left, top - bottom);
+            }
+        }
+
+        private readonly Dictionary<(HitOn, int), Trail> trails = new Dictionary<(HitOn, int), Trail>();
+        // Where each boss and its Boss Part can be hit now.
+        private readonly Dictionary<int, (Body? Body, Body? Part)> bossBodies = new Dictionary<int, (Body?, Body?)>();
+
+        // What of all that stands was told last.
+        private PlantedLamp[] lampsTold = Array.Empty<PlantedLamp>();
+        private (int Owner, Spot Cell)[] boxesTold = Array.Empty<(int, Spot)>();
+        private StuckFlame[] flamesTold = Array.Empty<StuckFlame>();
+
+        /// <summary>
+        /// The rules of the weapons, with all that stands: lamps, boxes, flames. Change those lists as you like, such as at
+        /// a restart or a fall; everybody hears of it with the next Tick. That also takes away what has lost its Block or its
+        /// owner's item, and plays the boxes.
+        /// </summary>
+        public WeaponHost Weapons { get; }
+
+        /// <summary>Who gets drops. Say Helped here.</summary>
+        public TakingPart TakingPart { get; } = new TakingPart();
+
+        /// <summary>For what a beaten Mob drops, and each player's Luck.</summary>
+        public Rolls Rolls { get; set; } = new Rolls(new Random().Next);
+        public Func<int, int> Luck { get; set; } = player => 0;
+
+        /// <summary>How many coins this Lucky Gulp has left behind (LuckyRun). It gives so many fewer when it is beaten.</summary>
+        public Func<int, int> CoinsBehind { get; set; } = mob => 0;
+
+        /// <summary>
+        /// Whether something that this Mob carries stops a blow that began there, such as the gate in a Gulp (GardenGate).
+        /// </summary>
+        public Func<int, Body, bool> IsGuarded { get; set; } = (mob, from) => false;
+
+        /// <summary>
+        /// This player hurt that Mob so much. Its health is less already; if it is 0, it is beaten right after this.
+        /// </summary>
+        public event Action<int, int, int> MobStruck;
+
+        /// <summary>
+        /// This player struck a boss or its Boss Part, with so much damage. The boss's own code decides what that does, says so
+        /// with SetBoss, and gives back the damage it took, for the number on the screen. It also hears of what wakes it.
+        /// </summary>
+        public Func<HitTarget, int, int, int> BossStruck { get; set; } = (target, player, damage) => 0;
+
+        /// <summary>This player has earned so much Light: once for each use that hits.</summary>
+        public event Action<int, int> LightWon;
+
+        /// <summary>
+        /// Where the Host has this boss and its Boss Part now. Null for what cannot be hit. Call it as often as it moves.
+        /// </summary>
+        public void SeeBoss(int boss, Body? body, Body? part)
+        {
+            if (!bosses.ContainsKey(boss))
+                throw new InvalidOperationException("There is no such boss.");
+            bossBodies[boss] = (body, part);
+        }
+
+        // ---- What they ask for
+
+        private void Use(Asked asked, Blow said)
+        {
+            Blow accepted = said;
+            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Use(said, asked.Bag, asked.Seen, clock, out accepted);
+            if (IsRefused(asked, WeaponAsk.Use, said.Use, refusal))
+                return;
+            TellOthers(asked.Guest, Messages.Write(MessageKind.Used, writer =>
+            {
+                writer.Write(asked.Player);
+                Messages.Write(writer, accepted);
+            }));
+        }
+
+        private void BreakOff(Asked asked, int use)
+        {
+            if (Weapons.Stopped(asked.Player, use))
+                TellOthers(asked.Guest, Messages.Write(MessageKind.BrokenOff, writer =>
+                {
+                    writer.Write(asked.Player);
+                    writer.Write(use);
+                }));
+        }
+
+        private void Hits(Asked asked, WeaponHit[] hits)
+        {
+            // One after the other, for the first may beat what the second is on.
+            var answers = new HitAnswer[hits.Length];
+            for (int i = 0; i < hits.Length; i++)
+                answers[i] = asked.IsTooFast ? new HitAnswer(HitRefusal.TooOften) : Strike(asked, hits[i]);
+            asked.Guest.Send(Messages.Write(MessageKind.HitAnswers, writer =>
+            {
+                writer.Write((byte)hits.Length);
+                for (int i = 0; i < hits.Length; i++)
+                {
+                    Messages.Write(writer, hits[i]);
+                    Messages.Write(writer, answers[i]);
+                }
+            }));
+        }
+
+        private void Bat(Asked asked, int use, int thrower, int throwUse, int flight, StoneBat said)
+        {
+            StoneBat accepted = said;
+            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Bat(asked.Player, use, thrower, throwUse, flight,
+                said.X, said.Y, said.DirX, said.DirY, said.FacesLeft, said.Leaves, said.Skips, world, clock, out accepted);
+            if (IsRefused(asked, WeaponAsk.Turn, use, refusal))
+                return;
+            TellOthers(asked.Guest, Messages.Write(MessageKind.Turned, writer =>
+            {
+                writer.Write(thrower);
+                writer.Write(throwUse);
+                writer.Write(asked.Player);
+                Messages.Write(writer, accepted);
+            }));
+        }
+
+        private void Leave(Asked asked, LeftThing what, int use, Spot spot, CellSide side)
+        {
+            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
+                : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
+                : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
+                : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
+                : Weapons.PlaceBox(asked.Player, use, world, spot, objects, asked.Seen, clock);
+            if (!IsRefused(asked, WeaponAsk.Leave, use, refusal))
+                TellWhatStands();
+        }
+
+        private void PullOut(Asked asked, int use)
+        {
+            if (!IsRefused(asked, WeaponAsk.PullOut, use, asked.IsTooFast ? HitRefusal.TooOften : Weapons.Pull(asked.Player, use, clock)))
+                TellWhatStands();
+        }
+
+        private void CallBack(Asked asked)
+        {
+            if (!IsRefused(asked, WeaponAsk.CallBack, 0, asked.IsTooFast ? HitRefusal.TooOften : Weapons.Recall(asked.Player, asked.Bag)))
+                TellWhatStands();
+        }
+
+        private void StartTune(Asked asked, int owner, double at)
+        {
+            GrumpyBox box = Weapons.Boxes.Of(owner);
+            double? before = box?.TuneFrom;
+            IsRefused(asked, WeaponAsk.Tune, owner,
+                asked.IsTooFast ? HitRefusal.TooOften : Weapons.StartBox(owner, at, asked.Seen, clock));
+            if (box?.TuneFrom == null)
+                return;
+            if (box.TuneFrom != before)
+                TellEverybody(AboutTune(box));
+            else
+                // Their PC fell silent at a no, or began at another time. It plays for somebody else all the same.
+                asked.Guest.Send(AboutTune(box));
+        }
+
+        // Whether it was refused. Then they hear so: their PC has shown it already.
+        private static bool IsRefused(Asked asked, WeaponAsk what, int number, HitRefusal refusal)
+        {
+            if (refusal == HitRefusal.None)
+                return false;
+            asked.Guest.Send(Messages.Write(MessageKind.WeaponRefused, writer =>
+            {
+                writer.Write((byte)what);
+                writer.Write(number);
+                writer.Write((byte)refusal);
+            }));
+            return true;
+        }
+
+        // ---- Hits
+
+        private HitAnswer Strike(Asked asked, WeaponHit hit)
+        {
+            HitTarget target = hit.Target;
+            if (!(RoomOf(target, asked.Player) is Body room))
+                return new HitAnswer(HitRefusal.NothingThere);
+            if (target.On == HitOn.Mob && IsBehindAGuard(asked, hit))
+                return new HitAnswer(HitRefusal.Guarded);
+            HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock);
+            if (answer.Refusal != HitRefusal.None)
+                return answer;
+            if (answer.Opens)
+                TellOpened(target);
+            int damage = Hurt(target, asked.Player, answer.Damage);
+            if (answer.Light > 0)
+            {
+                GiveLight(asked.Player, answer.Light);
+                LightWon?.Invoke(asked.Player, answer.Light);
+            }
+            return new HitAnswer(HitRefusal.None, damage, answer.Light, answer.Opens);
+        }
+
+        // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such later.
+        private bool IsBehindAGuard(Asked asked, WeaponHit hit) => Weapons.CameFrom(asked.Player, hit, world) is (float x, float y)
+            && IsGuarded(hit.Target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height));
+
+        // Where a hit may be on it: wherever it was a moment ago. Null if there is nothing to hit.
+        private Body? RoomOf(HitTarget target, int attacker)
+        {
+            if (!(BodyOf(target, attacker) is Body body))
+                return null;
+            if (!trails.TryGetValue((target.On, target.Number), out Trail trail))
+                return body;
+            trail.Add(body, clock);
+            return trail.Room();
+        }
+
+        private Body? BodyOf(HitTarget target, int attacker)
+        {
+            switch (target.On)
+            {
+                case HitOn.Mob:
+                    return MobsThere.Has(target.Number) ? BodyOf(MobsThere[target.Number]) : (Body?)null;
+                case HitOn.Snare:
+                    // Nobody frees themselves, and no blow gets anybody out of Great-Uncle Gulp.
+                    return SnareOf(target.Number) is BossSnare snare && !Boss.IsLeftByJumping(target.Number) && snare.Player != attacker && guests.TryGetValue(snare.Player, out Guest friend)
+                        ? friend.Seen
+                        : null;
+                default:
+                    if (!bossBodies.TryGetValue(target.Number, out (Body? Body, Body? Part) there) || !(BossNow(target.Number) is BossState boss)
+                        || boss.Phase == BossPhase.Lost || boss.Phase == BossPhase.Beaten)
+                        return null;
+                    if (target.On == HitOn.BossPart)
+                        return boss.PartHealth > 0 ? there.Part : null;
+                    // While it waits only its part wakes it, if it has one: a blow on the rest is not used up.
+                    return boss.Phase == BossPhase.Waiting && boss.PartHealth > 0 ? null : there.Body;
+            }
+        }
+
+        private static Body BodyOf(MobState mob) => new Body(mob.X, mob.Y, Mob.Of(mob.Kind).Width, Mob.Of(mob.Kind).Height);
+
+        // Gives the damage that it did.
+        private int Hurt(HitTarget target, int player, int damage)
+        {
+            switch (target.On)
+            {
+                case HitOn.Mob:
+                    int mob = target.Number;
+                    MobState it = MobsThere[mob];
+                    MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));
+                    TakingPart.Hit(mob, player);
+                    MobStruck?.Invoke(mob, player, damage);
+                    if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
+                        MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));
+                    return damage;
+                case HitOn.Snare:
+                    if (++bosses[target.Number].SnareHits >= HitsToFree)
+                        EndSnare(target.Number, SnareEnd.Freed, player);
+                    return 0;
+                default:
+                    return BossStruck(target, player, damage);
+            }
+        }
+
+        private void FollowTargets()
+        {
+            foreach (int mob in MobsThere.Ids)
+                Follow(HitTarget.Mob(mob), BodyOf(MobsThere[mob]));
+            foreach (KeyValuePair<int, (Body? Body, Body? Part)> one in bossBodies)
+            {
+                Follow(HitTarget.Boss(one.Key), one.Value.Body);
+                Follow(HitTarget.BossPart(one.Key), one.Value.Part);
+            }
+        }
+
+        private void Follow(HitTarget target, Body? body)
+        {
+            var key = (target.On, target.Number);
+            if (!(body is Body there))
+                trails.Remove(key);
+            else if (trails.TryGetValue(key, out Trail trail))
+                trail.Add(there, clock);
+            else
+            {
+                trails.Add(key, trail = new Trail());
+                trail.Add(there, clock);
+            }
+        }
+
+        // The Mob is no longer there.
+        private void ForgetTarget(int mob)
+        {
+            trails.Remove((HitOn.Mob, mob));
+            TakingPart.Gone(mob);
+            Weapons.Doors.Gone(HitTarget.Mob(mob).Enemy);
+        }
+
+        // ---- What stands
+
+        // Takes away what cannot stand any longer.
+        private void TendWhatStands()
+        {
+            Weapons.Lamps.Unheld(world);
+            foreach (PlantedLamp lamp in Weapons.Lamps.All.ToArray())
+                if (WhoIs(lamp.Player) is SavedCharacter owner)
+                    Weapons.CheckLamp(lamp.Player, owner.Bag);
+            Weapons.Boxes.Settle(world, objects, clock);
+            foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())
+                if (WhoIs(box.Owner) is SavedCharacter owner)
+                    Weapons.CheckBox(box.Owner, owner.Bag);
+            Weapons.Flames.Prune(world, clock);
+        }
+
+        // The whole list of a kind, if anything of it changed. They are short.
+        private void TellWhatStands()
+        {
+            PlantedLamp[] lamps = Weapons.Lamps.All.ToArray();
+            if (!lamps.SequenceEqual(lampsTold))
+            {
+                PlantedLamp[] gone = lampsTold.Except(lamps).ToArray();
+                lampsTold = lamps;
+                // First, so that no PC has a thread on a lamp that it does not know.
+                foreach (PlantedLamp lamp in gone)
+                    EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                TellEverybody(AboutLamps());
+            }
+            (int, Spot)[] boxes = Weapons.Boxes.All.Select(box => (box.Owner, box.Cell)).ToArray();
+            if (!boxes.SequenceEqual(boxesTold))
+            {
+                boxesTold = boxes;
+                TellEverybody(AboutBoxes());
+            }
+            StuckFlame[] flames = Weapons.Flames.All.ToArray();
+            if (!flames.SequenceEqual(flamesTold))
+            {
+                flamesTold = flames;
+                TellEverybody(AboutFlames());
+            }
+        }
+
+        // For whoever comes in. What of it is not told yet to the others comes with the next Tick for all.
+        private void TellAllThatStands(Guest guest)
+        {
+            guest.Send(AboutLamps());
+            guest.Send(AboutBoxes());
+            guest.Send(AboutFlames());
+            foreach (GrumpyBox box in Weapons.Boxes.All)
+                if (box.TuneFrom != null)
+                    guest.Send(AboutTune(box));
+        }
+
+        private byte[] AboutLamps() => Messages.Write(MessageKind.Lamps, writer => writer.Write(Weapons.Lamps.Pack()));
+
+        private byte[] AboutBoxes() => Messages.Write(MessageKind.Boxes, writer =>
+        {
+            writer.Write(clock);
+            writer.Write(Weapons.Boxes.Pack());
+        });
+
+        private byte[] AboutFlames() => Messages.Write(MessageKind.Flames, writer =>
+        {
+            writer.Write(clock);
+            writer.Write(Weapons.Flames.Pack(clock));
+        });
+
+        // ---- The boxes play
+
+        private void PlayBoxes()
+        {
+            if (Weapons.Boxes.All.Count == 0)
+                return;
+            // A box waits for no boss that sleeps.
+            List<(HitTarget Target, Body Body)> near = MobsThere.Ids.Select(mob => (HitTarget.Mob(mob), BodyOf(MobsThere[mob])))
+                .Concat(bossBodies.Where(one => one.Value.Body.HasValue && bosses[one.Key].Now.Phase == BossPhase.Fighting)
+                    .Select(one => (HitTarget.Boss(one.Key), one.Value.Body.Value))).ToList();
+            foreach (GrumpyBox box in Weapons.Boxes.All.ToArray())
+            {
+                // Whoever steps on a lid says so from their own PC.
+                if (box.TuneFrom == null && near.Any(one => box.Wakes(world, one.Body, 0)) && box.Start(clock))
+                    TellEverybody(AboutTune(box));
+                if (!box.FiresBy(clock))
+                    continue;
+                Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Stands && guest.Seen.HasValue).Select(guest => guest.Seen.Value),
+                    near.Select(one => (one.Target.Enemy, one.Body)).ToList());
+                TellEverybody(Messages.Write(MessageKind.Punch, writer =>
+                {
+                    writer.Write(box.Owner);
+                    writer.Write(clock);
+                    writer.Write(punch.Up);
+                    writer.Write((sbyte)punch.Side);
+                }));
+                var from = new Body(box.Cell.X + 0.5f, box.Cell.Y + 0.5f, 1, 1);
+                foreach (int enemy in punch.Mobs)
+                {
+                    HitTarget target = near.Find(one => one.Target.Enemy == enemy).Target;
+                    // An earlier fist may have beaten it.
+                    if (BodyOf(target, box.Owner) != null && !(target.On == HitOn.Mob && IsGuarded(target.Number, from)))
+                        Hurt(target, box.Owner, Weapons.BoxHit(enemy, clock).Damage);
+                }
+            }
+        }
+
+        private static byte[] AboutTune(GrumpyBox box) => Messages.Write(MessageKind.Tune, writer =>
+        {
+            writer.Write(box.Owner);
+            writer.Write(box.TuneFrom.Value);
+        });
+
+        private void TellOpened(HitTarget target) => TellEverybody(Messages.Write(MessageKind.Opened, writer =>
+        {
+            Messages.Write(writer, target);
+            writer.Write(clock + (target.IsBoss ? OpenDoors.BossOpen : OpenDoors.Open));
+        }));
+
+        private void TellOthers(Guest than, byte[] message)
+        {
+            foreach (Guest guest in Everybody())
+                if (guest != than)
+                    guest.Send(message);
+        }
+    }
+}

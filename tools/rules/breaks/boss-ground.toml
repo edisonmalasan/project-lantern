@@ -200,7 +200,7 @@ new = '.Select(guest => guest.Seen.Value));'
 [[break]]
 name = "a player is buried"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'GoesBack(there, Everybody().Where(guest => guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));'
+old = 'GoesBack(there, Everybody().Where(guest => guest.Stands && guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));'
 new = 'GoesBack(there, Mobs);'
 
 [[break]]

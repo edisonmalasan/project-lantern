@@ -1,0 +1,289 @@
+# One player's health and Light, on the Host (#47). See tools/break_rules.py.
+
+[[break]]
+name = "a heal goes on after a hit"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+            healsAt = null;
+            // Whoever has fallen has no health.
+            if (Health == 0'''
+new = '''
+            // Whoever has fallen has no health.
+            if (Health == 0'''
+
+[[break]]
+name = "a hit from the old place counts"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (struck < Since)'
+new = 'if (false)'
+
+[[break]]
+name = "one without health, fallen or about to, is hurt"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (Health == 0 || damage'
+new = 'if (damage'
+
+[[break]]
+name = "a hit without damage makes safe"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = ' || damage <= 0 ||'
+new = ' || damage < 0 ||'
+
+[[break]]
+name = "a hit gives health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = ' || damage <= 0 ||'
+new = ' || damage == 0 ||'
+
+[[break]]
+name = "nobody is safe after a hit or after getting up"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = ' || now < safeUntil)'
+new = ')'
+
+[[break]]
+name = "there is less than no health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Health = Math.Max(0, Health - damage);'
+new = 'Health -= damage;'
+
+[[break]]
+name = "the next hit may not come a little early"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'now + SafeAfterHit - Early'
+new = 'now + SafeAfterHit'
+
+[[break]]
+name = "the next hit may come much too early"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Early = 0.1'
+new = 'Early = 0.3'
+
+[[break]]
+name = "one falls with health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (Health > 0 || State'
+new = 'if (State'
+
+[[break]]
+name = "one falls twice"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (Health > 0 || State != LifeState.Stands)'
+new = 'if (Health > 0)'
+
+[[break]]
+name = "all become Ghosts"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'asGhost ? LifeState.Ghost : LifeState.Waits'
+new = 'LifeState.Ghost'
+
+[[break]]
+name = "nobody becomes a Ghost"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'asGhost ? LifeState.Ghost : LifeState.Waits'
+new = 'LifeState.Waits'
+
+[[break]]
+name = "whoever stands goes to a lamp"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+            if (State != LifeState.Ghost)
+                return false;
+            Become(LifeState.Waits, now);'''
+new = '            Become(LifeState.Waits, now);'
+
+[[break]]
+name = "a friend brings back whoever waits for a lamp"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+            if (State != LifeState.Ghost)
+                return false;
+            Health = '''
+new = '''
+            if (State == LifeState.Stands)
+                return false;
+            Health = '''
+
+[[break]]
+name = "one gets up with a third"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'GetsUpWith = 2'
+new = 'GetsUpWith = 1'
+
+[[break]]
+name = "one gets up without health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Math.Max(1, Most * GetsUpWith / HealParts)'
+new = 'Most * GetsUpWith / HealParts'
+
+[[break]]
+name = "one is safe for only a second after getting up"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'SafeAfterGettingUp = 2;'
+new = 'SafeAfterGettingUp = 1;'
+
+[[break]]
+name = "a Ghost wakes at a lamp without going there"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (State != LifeState.Waits)'
+new = 'if (State == LifeState.Stands)'
+
+[[break]]
+name = "a lamp gives no health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+            Health = Most;
+            Light'''
+new = '            Light'
+
+[[break]]
+name = "a lamp gives no Light"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Light = Math.Max(Light, HealCosts);'
+new = ''
+
+[[break]]
+name = "a lamp takes Light"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Light = Math.Max(Light, HealCosts);'
+new = 'Light = HealCosts;'
+
+[[break]]
+name = "a second heal waits for the first"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+if (healsAt <= now + Early)
+                Heal();'''
+new = '{ }'
+
+[[break]]
+name = "a heal begins anew when asked for again"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (healsAt.HasValue || !CanHeal)'
+new = 'if (!CanHeal)'
+
+[[break]]
+name = "one heals without Light"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'State == LifeState.Stands && Light >= HealCosts &&'
+new = 'State == LifeState.Stands &&'
+
+[[break]]
+name = "one heals with full health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = ' && Health < Most;'
+new = ';'
+
+[[break]]
+name = "a fallen one heals"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'CanHeal => State == LifeState.Stands && '
+new = 'CanHeal => '
+
+[[break]]
+name = "letting go does not end a heal"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+        public void StopHeal(double now)
+        {
+            Tend(now);
+            healsAt = null;'''
+new = '''
+        public void StopHeal(double now)
+        {
+            Tend(now);'''
+
+[[break]]
+name = "a heal that was done is lost by letting go"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+        public void StopHeal(double now)
+        {
+            Tend(now);'''
+new = '''
+        public void StopHeal(double now)
+        {'''
+
+[[break]]
+name = "a heal is done at once"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (!(healsAt <= now))'
+new = 'if (healsAt == null)'
+
+[[break]]
+name = "there is more Light than nine"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Math.Clamp((long)Light + many, 0, MostLight)'
+new = 'Math.Max((long)Light + many, 0)'
+
+[[break]]
+name = "much Light turns into none"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '(long)Light + many'
+new = 'Light + many'
+
+[[break]]
+name = "nobody hears how much Light it was"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'return Light - before;'
+new = 'return many;'
+
+[[break]]
+name = "full health gets less"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+if (most <= Most)
+                return;'''
+new = ''
+
+[[break]]
+name = "a new flame is empty"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Health += most - Most;'
+new = '{ }'
+
+[[break]]
+name = "a new flame gives a Ghost health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (State == LifeState.Stands && Health > 0)'
+new = 'if (true)'
+
+[[break]]
+name = "a heal costs nothing"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Light -= HealCosts;'
+new = ''
+
+[[break]]
+name = "a heal gives more than full"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'Math.Min(Most, Health + Most / HealParts)'
+new = 'Health + Most / HealParts'
+
+[[break]]
+name = "nobody knows since when"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+            Since = now;
+'''
+new = ''
+
+[[break]]
+name = "a heal goes on in a fall"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = '''
+            Since = now;
+            healsAt = null;'''
+new = '            Since = now;'
+
+[[break]]
+name = "nothing can have no full health"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = 'if (most <= 0)'
+new = 'if (false)'
+
+[[break]]
+name = "one begins without Light"
+file = "game/Assets/Lantern/Rules/Vitals.cs"
+old = ' = HealCosts;'
+new = ' = 0;'

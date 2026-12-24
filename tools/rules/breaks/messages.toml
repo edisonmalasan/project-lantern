@@ -491,8 +491,8 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             if (guest.Who == null)
                 return;
-            EndThread(player'''
-new = '            EndThread(player'
+            LeavesLife(player'''
+new = '            LeavesLife(player'
 
 [[break]]
 name = "the Host names another Chunk"
@@ -639,8 +639,8 @@ new = 'false'
 [[break]]
 name = "one is in their own way"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'other != guest && other.Seen != null'
-new = 'other.Seen != null'
+old = 'other != guest && other.Stands'
+new = 'other.Stands'
 
 [[break]]
 name = "who is not seen yet counts"
@@ -993,7 +993,7 @@ new = '''
 [[break]]
 name = "a press too fast is served"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'if (isTooFast && !isBlock && kind != MessageKind.Hold && kind != MessageKind.Pull)'
+old = 'if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Hold && kind != MessageKind.Pull)'
 new = 'if (false)'
 
 [[break]]
@@ -1093,10 +1093,12 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
                 if (guest.Loose.Add(id))
                     guest.Send(About(id));
-            TellAllThreads'''
+            TellAllThatStands(guest);
+'''
 new = '''
                 guest.Send(Gone(id));
-            TellAllThreads'''
+            TellAllThatStands(guest);
+'''
 
 [[break]]
 name = "two have one number"
@@ -1131,14 +1133,18 @@ name = "nobody hears that a Guest came in"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             }));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
 '''
 new = '''
             }));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
 '''
 
 [[break]]

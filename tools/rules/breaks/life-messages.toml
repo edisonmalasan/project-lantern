@@ -1,0 +1,1076 @@
+# What Host and Guest say about health, Light, falling and getting up (#47, #63). See tools/break_rules.py.
+
+[[break]]
+name = "a fallen one is hurt by the Host"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '|| !guest.Life.Hurt(damage, clock))'
+new = '|| !guest.Life.Hurt(damage, clock) && damage < 0)'
+
+[[break]]
+name = "a hurt by the Host is not counted"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            guest.HurtsByHost++;
+'''
+new = ''
+
+[[break]]
+name = "the Host's hurt is not told to them"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            TellHurt(guest, HurtBy.Host, damage);
+'''
+new = ''
+
+[[break]]
+name = "the Host's hurt lets nobody fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            FallsWithoutHealth(player, guest);
+            TellLives();
+            return true;'''
+new = '''
+            TellLives();
+            return true;'''
+
+[[break]]
+name = "the Host's hurt does not break a rescue off"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            guest.HurtsByHost++;
+            StopsHelping(player);'''
+new = '            guest.HurtsByHost++;'
+
+[[break]]
+name = "a fallen one finds Light"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+|| guest.Life == null || guest.Life.State != LifeState.Stands)
+                return 0;'''
+new = '''
+|| guest.Life == null)
+                return 0;'''
+
+[[break]]
+name = "one attack hurts twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) || IsInside(asked.Player, struck) ? 0'
+new = 'asked.IsTooFast || IsInside(asked.Player, struck) ? 0'
+
+[[break]]
+name = "hits may come as fast as they like"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'asked.IsTooFast || !asked.Guest.HurtBefore'
+new = '!asked.Guest.HurtBefore'
+
+[[break]]
+name = "when it struck does not matter"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'life.Hurt(damage, clock, Math.Min(clock, struck))'
+new = 'life.Hurt(damage, clock)'
+
+[[break]]
+name = "a bee that stung flies on"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'BeeStung(by.Number);'
+new = '{ }'
+
+[[break]]
+name = "they are told more than it took"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'TellHurt(asked.Guest, by, hurts ? damage : 0);'
+new = 'TellHurt(asked.Guest, by, damage);'
+
+[[break]]
+name = "nobody falls by a hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            FallsWithoutHealth(asked.Player, asked.Guest);
+'''
+new = ''
+
+[[break]]
+name = "a hit does not break a rescue off"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '                StopsHelping(asked.Player);'
+new = '                { }'
+
+[[break]]
+name = "what never struck hurts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+                return 0;
+            return by.Of switch'''
+new = '''
+                danger = (Mob.Of(MobKind.Trundler), null, clock);
+            return by.Of switch'''
+
+[[break]]
+name = "a heavy hit takes no more"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0'
+new = 'by.Part <= 1'
+
+[[break]]
+name = "a boss is not asked what it takes"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtOf.Boss => BossHurts(by)'
+new = 'HurtOf.Boss => 15'
+
+[[break]]
+name = "a bee takes nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtOf.Bee => Bee.Hurt'
+new = 'HurtOf.Bee => 0'
+
+[[break]]
+name = "each part of an attack must have been there"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'dangers.TryGetValue(by.Whole,'
+new = 'dangers.TryGetValue(by,'
+
+[[break]]
+name = "only a strike that is under way hurts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtsBehind = 3'
+new = 'HurtsBehind = 2'
+
+[[break]]
+name = "an old strike still hurts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'HurtsBehind = 3'
+new = 'HurtsBehind = 9'
+
+[[break]]
+name = "a hop hurts nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'it.Act == MobAct.Strikes || it.Act == MobAct.Hops'
+new = 'it.Act == MobAct.Strikes'
+
+[[break]]
+name = "a Mob that stands about hurts"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+if (it.Act == MobAct.Strikes || it.Act == MobAct.Hops)
+'''
+new = ''
+
+[[break]]
+name = "a boss's attack is no danger"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'if (one.Value.Attack is BossAttack attack)'
+new = 'if (one.Value.Attack is BossAttack attack && attack.Number < 0)'
+
+[[break]]
+name = "what hit them is forgotten too soon"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '!dangers.ContainsKey(by.Whole)'
+new = 'true'
+
+[[break]]
+name = "nobody becomes a Ghost"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen))'
+new = 'false'
+
+[[break]]
+name = "everybody becomes a Ghost"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen))'
+new = 'true'
+
+[[break]]
+name = "threads outlast a fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            EndThreads(player);
+            EndSnaresOn'''
+new = '            EndSnaresOn'
+
+[[break]]
+name = "a Snare outlasts a fall"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            EndSnaresOn(player, SnareEnd.Over);
+'''
+new = ''
+
+[[break]]
+name = "nobody hears of a fall on the Host"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'Fell?.Invoke(player);'
+new = ''
+
+[[break]]
+name = "they fall again and again"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.Life.Health > 0 || guest.Life.State != LifeState.Stands'
+new = 'guest.Life.Health > 0'
+
+[[break]]
+name = "one is one's own friend"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'one.Key != player && one.Value.Stands'
+new = 'one.Value.Stands'
+
+[[break]]
+name = "a Ghost is a standing friend"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'one.Key != player && one.Value.Stands &&'
+new = 'one.Key != player &&'
+
+[[break]]
+name = "a boss who waits is a fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'one.Value.Now.Phase == BossPhase.Fighting && one.Value'
+new = 'one.Value'
+
+[[break]]
+name = "a fight has no edge"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = ' && one.Value.Now.Place.Contains(middle)'
+new = ''
+
+[[break]]
+name = "the fight they fell in is forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.Fight = guest.Seen is Body there ? FightAt(there) : null;'
+new = ''
+
+[[break]]
+name = "a heal counts though they were hurt meanwhile"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'hurtsHeard == asked.Guest.HurtsByHost && '
+new = ''
+
+[[break]]
+name = "a heal may come too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '!asked.IsTooFast && hurtsHeard'
+new = 'hurtsHeard'
+
+[[break]]
+name = "a refused heal is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+                asked.Guest.Send(AboutLife(asked.Player, asked.Guest));
+        }
+
+        private void StopHeal'''
+new = '''
+                { }
+        }
+
+        private void StopHeal'''
+
+[[break]]
+name = "a heal cannot be let go of"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            asked.Guest.Life.StopHeal(clock);
+'''
+new = ''
+
+[[break]]
+name = "no heal ends by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+                guest.Life.Tend(clock);
+'''
+new = ''
+
+[[break]]
+name = "a spare flame does nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+                guest.Life.Grow(guest.Who.Finds.Health);
+'''
+new = ''
+
+[[break]]
+name = "whoever comes back is as new"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'if (!lives.TryGetValue(guest.Who.Id, out Vitals life))'
+new = '''
+Vitals life;
+            lives.Remove(guest.Who.Id);'''
+
+[[break]]
+name = "whoever comes in hears of nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+                    guest.Send(AboutLife(one.Key, one.Value));
+            TellLives();'''
+new = '''
+                    { }
+            TellLives();'''
+
+[[break]]
+name = "a heal goes on without them"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            guest.Life.StopHeal(clock);
+            // Nobody'''
+new = '            // Nobody'
+
+[[break]]
+name = "a Ghost comes back as a Ghost"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+            guest.Life.GoesToItsLamp(clock);
+            TellEverybody'''
+new = '            TellEverybody'
+
+[[break]]
+name = "nobody hears that they went"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'TellEverybody(Messages.Write(MessageKind.LifeGone, writer => writer.Write(player)));'
+new = ''
+
+[[break]]
+name = "the same is told again and again"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+if (now.Equals(one.Value.LifeTold))
+                    continue;'''
+new = ''
+
+[[break]]
+name = "what was told is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '''
+                one.Value.LifeTold = now;
+'''
+new = ''
+
+[[break]]
+name = "passing is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.Life.HealsAt, guest.PassesAt, guest.Rescue)'
+new = 'guest.Life.HealsAt, null, guest.Rescue)'
+
+[[break]]
+name = "a rescue is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'guest.PassesAt, guest.Rescue)'
+new = 'guest.PassesAt, null)'
+
+[[break]]
+name = "a hit wins no Light"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                GiveLight(asked.Player, answer.Light);
+'''
+new = ''
+
+[[break]]
+name = "an attack is no danger until the next Tick"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = '''
+            KeepDangers();
+'''
+new = ''
+
+[[break]]
+name = "Jump skips at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'clock - life.Since + EarlyAsk, true)'
+new = 'clock - life.Since + 9, true)'
+
+[[break]]
+name = "Jump skips nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'clock - life.Since + EarlyAsk, true)'
+new = 'clock - life.Since, false)'
+
+[[break]]
+name = "Jump must not come a little early"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'clock - life.Since + EarlyAsk, true)'
+new = 'clock - life.Since, true)'
+
+[[break]]
+name = "a Ghost leaves a boss fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'life.State == LifeState.Ghost ? !IsInAFight(asked.Guest)'
+new = 'life.State == LifeState.Ghost ? true'
+
+[[break]]
+name = "a Ghost may never go"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'life.State == LifeState.Ghost ? !IsInAFight(asked.Guest)'
+new = 'life.State == LifeState.Ghost ? false'
+
+[[break]]
+name = "who stands goes to the lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'life.State == LifeState.Waits && Falling'
+new = 'Falling'
+
+[[break]]
+name = "they are told yes in place of no"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+Finish(asked, may ? Refusal.None : Refusal.NotYet);
+        }
+
+        private void Shove'''
+new = '''
+Finish(asked, Refusal.None);
+        }
+
+        private void Shove'''
+
+[[break]]
+name = "nobody wakes by themselves"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'if (Falling.PlaysAgain(clock - one.Value.Life.Since, false))'
+new = 'if (Falling.PlaysAgain(clock - one.Value.Life.Since, false) && clock < 0)'
+
+[[break]]
+name = "they wake at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+if (Falling.PlaysAgain(clock - one.Value.Life.Since, false))
+'''
+new = ''
+
+[[break]]
+name = "a Ghost never goes by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'else if (Falling.GhostGoesToItsLamp('
+new = 'else if (clock < 0 && Falling.GhostGoesToItsLamp('
+
+[[break]]
+name = "a Ghost in a fight goes by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'GhostGoesToItsLamp(seen, IsInAFight(one.Value),'
+new = 'GhostGoesToItsLamp(seen, false,'
+
+[[break]]
+name = "a fight that is over holds a Ghost"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = ' && there.Now.Phase == BossPhase.Fighting;'
+new = ' && there != null;'
+
+[[break]]
+name = "a rescue goes on at the lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            guest.Life.GoesToItsLamp(clock);
+            guest.Rescue = null;'''
+new = '            guest.Life.GoesToItsLamp(clock);'
+
+[[break]]
+name = "the door lamp does not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'newest.Add(lamp);'
+new = '{ }'
+
+[[break]]
+name = "their own lamps do not count"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            newest.AddRange(lamps.Of(guest.Who.Id));
+'''
+new = ''
+
+[[break]]
+name = "the door lamp counts for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            guest.WakesAt = null;
+'''
+new = ''
+
+[[break]]
+name = "no lamp is touched"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'lamps.Touch(guest.Who.Id, world, touches);'
+new = '{ }'
+
+[[break]]
+name = "two lamps take turns"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+if (touched.Count > 0 && touched[0] == it.Spot)
+                            return;'''
+new = ''
+
+[[break]]
+name = "anything is a lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+is WorldObject it && LastLamps.Counts(world, it))
+'''
+new = '''
+is WorldObject it)
+'''
+
+[[break]]
+name = "only the feet touch"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'y <= Cell(seen.Y + seen.Height / 2 - Body.Touch)'
+new = 'y <= Cell(seen.Y - seen.Height / 2 + Body.Touch)'
+
+[[break]]
+name = "only the left side touches"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'x <= Cell(seen.X + seen.Width / 2 - Body.Touch)'
+new = 'x <= Cell(seen.X - seen.Width / 2 + Body.Touch)'
+
+[[break]]
+name = "the lamps are not the World's"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'this.lamps = lamps ?? new LastLamps();'
+new = 'this.lamps = new LastLamps();'
+
+[[break]]
+name = "the Host does not wait for them"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'SentTo = number;'
+new = ''
+
+[[break]]
+name = "they are never there"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '                asked.Guest.SentTo = 0;'
+new = '                { }'
+
+[[break]]
+name = "any answer will do"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+if (place == asked.Guest.SentTo)
+'''
+new = ''
+
+[[break]]
+name = "the old place still counts"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                seen.Clear();
+'''
+new = ''
+
+[[break]]
+name = "the Host does not know where they are now"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                See(body, now);
+                SafeGround'''
+new = '                SafeGround'
+
+[[break]]
+name = "their old place is still heard"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'out Guest guest) && guest.SentTo == 0)'
+new = 'out Guest guest))'
+
+[[break]]
+name = "all orders have one number"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '++lastPlace'
+new = 'lastPlace = 1'
+
+[[break]]
+name = "nobody hears where they are"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '            TellEverybody(Messages.Write(MessageKind.Moved,'
+new = '            guest.Send(Messages.Write(MessageKind.Moved,'
+
+[[break]]
+name = "the Host's game does not hear of it"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+Moved?.Invoke(player, place, why);
+        }
+
+        // Walking'''
+new = '''
+}
+
+        // Walking'''
+
+[[break]]
+name = "threads outlast the way"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            guest.PulledUntil = 0;
+            EndThreads(player);'''
+new = '            guest.PulledUntil = 0;'
+
+[[break]]
+name = "their PC does not answer"
+file = "game/Assets/Lantern/Rules/WorldGuest.Falling.cs"
+old = '''
+if (player == Player)
+                        Ask(MessageKind.Here, place, writer => writer.Write(number));'''
+new = ''
+
+[[break]]
+name = "their PC answers for everybody"
+file = "game/Assets/Lantern/Rules/WorldGuest.Falling.cs"
+old = '''
+if (player == Player)
+                        Ask'''
+new = 'Ask'
+
+[[break]]
+name = "their PC answers before it was done"
+file = "game/Assets/Lantern/Rules/WorldGuest.Falling.cs"
+old = '''
+                    Moved?.Invoke(player, place, (MovedWhy)why);
+                    if (player == Player)
+                        Ask(MessageKind.Here, place, writer => writer.Write(number));'''
+new = '''
+                    if (player == Player)
+                        Ask(MessageKind.Here, place, writer => writer.Write(number));
+                    if (player != Player || Ground != null)
+                        Moved?.Invoke(player, place, (MovedWhy)why);'''
+
+[[break]]
+name = "a friend further off brings them back"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'Near = 1.5f'
+new = 'Near = 4f'
+
+[[break]]
+name = "a friend beside them is too far"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'Near = 1.5f'
+new = 'Near = 1.2f'
+
+[[break]]
+name = "it takes longer"
+file = "game/Assets/Lantern/Rules/GettingUp.cs"
+old = 'Takes = 2.5, '
+new = 'Takes = 2.9, '
+
+[[break]]
+name = "the thread makes it no quicker"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '? GettingUp.TakesOnThread : GettingUp.Takes'
+new = '? GettingUp.Takes : GettingUp.Takes'
+
+[[break]]
+name = "a fallen friend brings them back"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '!one.Value.Stands || !(one.Value.Seen is Body near)'
+new = '!(one.Value.Seen is Body near)'
+
+[[break]]
+name = "the slower friend counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'if (itTakes < takes ||'
+new = 'if (itTakes > takes || double.IsPositiveInfinity(takes) ||'
+
+[[break]]
+name = "the friend changes without a reason"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = ' || itTakes == takes && one.Key == ghost.Rescue?.By'
+new = ''
+
+[[break]]
+name = "it goes on without a friend"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                ghost.Rescue = null;
+                return;'''
+new = '                return;'
+
+[[break]]
+name = "a change of pace begins again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '(was.At - clock) / was.Takes : 1'
+new = '1 : 1'
+
+[[break]]
+name = "a new friend is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'same.By == friend && '
+new = ''
+
+[[break]]
+name = "a new pace is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = ' && same.Takes == takes'
+new = ''
+
+[[break]]
+name = "they get up where they float"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'GettingUp.Place(world, objects, beside, guests[friend].SafeGround ?? beside, seen.Width, seen.Height)'
+new = 'seen'
+
+[[break]]
+name = "they get up over the hole"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'guests[friend].SafeGround ?? beside'
+new = 'beside'
+
+[[break]]
+name = "safe ground is anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+if (world[new Spot(feet.X, feet.Y - 1)].CarriesFeet)
+'''
+new = ''
+
+[[break]]
+name = "nobody hears who brought them back"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'BroughtBack?.Invoke(player, friend);'
+new = ''
+
+[[break]]
+name = "they stand and are Ghosts"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            ghost.Life.GetsUp(clock);
+'''
+new = ''
+
+[[break]]
+name = "everybody begins again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'if (guest.Rescue?.By == player)'
+new = 'if (guest.Rescue.HasValue)'
+
+[[break]]
+name = "who stands shoves"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'asked.Guest.Life.State == LifeState.Ghost && clock >='
+new = 'clock >='
+
+[[break]]
+name = "shoves come as they like"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = ' && clock >= asked.Guest.ShovesFrom;'
+new = ';'
+
+[[break]]
+name = "a shove must not come a little early"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'GhostFloat.ShovesEvery - EarlyAsk'
+new = 'GhostFloat.ShovesEvery + EarlyAsk'
+
+[[break]]
+name = "nobody sees a shove"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'TellOthers(asked.Guest, Messages.Write(MessageKind.Shoved, writer => writer.Write(asked.Player)));'
+new = ''
+
+[[break]]
+name = "they see their own shove twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'TellOthers(asked.Guest, Messages.Write(MessageKind.Shoved,'
+new = 'TellEverybody(Messages.Write(MessageKind.Shoved,'
+
+[[break]]
+name = "a shove comes from where they say"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'asked.IsFarFromThere ? asked.Seen : asked.There'
+new = 'asked.There'
+
+[[break]]
+name = "a fallen one may ask for everything"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            isTooFast |= !guest.Stands && !MayBeAskedFallen(kind);
+'''
+new = ''
+
+[[break]]
+name = "what they struck before is lost"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'kind == MessageKind.BeHit || kind == MessageKind.Hits ||'
+new = 'kind == MessageKind.BeHit ||'
+
+[[break]]
+name = "a Ghost may not tidy its bag"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag'
+new = 'kind == MessageKind.ChooseCard'
+
+[[break]]
+name = "a Ghost is in the way"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'other != guest && other.Stands &&'
+new = 'other != guest &&'
+
+[[break]]
+name = "a Ghost keeps a lid down"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'guest.Stands && guest.Seen.HasValue'
+new = 'guest.Seen.HasValue'
+
+[[break]]
+name = "those who stand start again too"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'guest.Life != null && !guest.Stands)'
+new = 'guest.Life != null)'
+
+[[break]]
+name = "Ghosts stay Ghosts after a lost fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                GoToLamp(player, guests[player]);
+'''
+new = ''
+
+[[break]]
+name = "the door lamp is not said"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                guests[player].WakesAt = lamp;
+'''
+new = ''
+
+[[break]]
+name = "their weapons stay where they are"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+                Weapons.StartAgain(player);
+'''
+new = ''
+
+[[break]]
+name = "a box goes on sulking on the Host"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+            Boxes.StopsSulking(player);
+'''
+new = ''
+
+[[break]]
+name = "a box goes on sulking on a Guest's PC"
+file = "game/Assets/Lantern/Rules/WorldGuest.Falling.cs"
+old = '                            Objects.Boxes.StopsSulking(player);'
+new = '                            { }'
+
+[[break]]
+name = "nobody hears that they start again"
+file = "game/Assets/Lantern/Rules/WorldGuest.Falling.cs"
+old = 'StartsAgain?.Invoke(players);'
+new = ''
+
+[[break]]
+name = "it is told though nobody has fallen"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            if (fallen.Length == 0)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "passing may come twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'asked.Guest.PassesAt == null && '
+new = ''
+
+[[break]]
+name = "with nothing to pass it begins"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = ' && LightToPass(asked.Guest) > 0)'
+new = ')'
+
+[[break]]
+name = "a refused passing is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '                asked.Guest.Send(AboutLife(asked.Player, asked.Guest));'
+new = '                { }'
+
+[[break]]
+name = "Light is there at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'clock + Vitals.PassingTakes'
+new = 'clock'
+
+[[break]]
+name = "it cannot be let go of"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            asked.Guest.PassesAt = null;
+            TellLives();'''
+new = '            TellLives();'
+
+[[break]]
+name = "Light goes on without the thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            guest.PassesAt = null;
+'''
+new = ''
+
+[[break]]
+name = "more than there is goes along"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'Math.Min(Math.Min(Vitals.PassesAtMost, giver.Life.Light),'
+new = 'Math.Min(Vitals.PassesAtMost,'
+
+[[break]]
+name = "more than there is room for goes along"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'Math.Min(Math.Min(Vitals.PassesAtMost, giver.Life.Light), Vitals.MostLight - friend.Life.Light)'
+new = 'Math.Min(Vitals.PassesAtMost, giver.Life.Light)'
+
+[[break]]
+name = "it passes again and again"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            giver.PassesAt = null;
+            if (many'''
+new = '            if (many'
+
+[[break]]
+name = "the giver keeps it"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            giver.Life.AddLight(-many);
+'''
+new = ''
+
+[[break]]
+name = "the friend gets nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            guests[friend].Life.AddLight(many);
+'''
+new = ''
+
+[[break]]
+name = "nobody hears of passed Light"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = 'LightPassed?.Invoke(player, friend, many);'
+new = ''
+
+[[break]]
+name = "who stands can be brought back"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'rescue.HasValue && state != LifeState.Ghost || '
+new = ''
+
+[[break]]
+name = "a Ghost heals and passes Light"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'rescue.HasValue && state != LifeState.Ghost || (healsAt.HasValue || passesAt.HasValue) && state != LifeState.Stands'
+new = 'rescue.HasValue && state != LifeState.Ghost'
+
+[[break]]
+name = "a rescue takes no time"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = '!double.IsFinite(at) || !(takes > 0) ||'
+new = '!double.IsFinite(at) ||'
+
+[[break]]
+name = "a rescue ends at no time"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = '!double.IsFinite(at) || !(takes'
+new = '!(takes'
+
+[[break]]
+name = "a rescue takes for ever"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = ' || !double.IsFinite(takes))'
+new = ')'
+
+[[break]]
+name = "a rescue is done backwards"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = '1 - (At - now) / Takes'
+new = '(At - now) / Takes'
+
+[[break]]
+name = "nobody is like that"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'state < LifeState.Stands || state > LifeState.Waits'
+new = 'state > LifeState.Waits'
+
+[[break]]
+name = "more health than there is"
+file = "game/Assets/Lantern/Rules/Life.cs"
+old = 'health < 0 || health > most ||'
+new = 'health < 0 ||'
+
+[[break]]
+name = "a reason that is none"
+file = "game/Assets/Lantern/Rules/WorldGuest.Falling.cs"
+old = '''
+                    if (why == 0)
+                        throw new InvalidDataException("Nobody is moved for nothing.");
+'''
+new = ''
+
+[[break]]
+name = "a place that is no number"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'new Body(ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader))'
+new = 'new Body(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle())'
+
+[[break]]
+name = "a hit gives health"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = '''
+                    if (damage < 0)
+                        throw new InvalidDataException("No hit gives health.");
+'''
+new = ''
+
+[[break]]
+name = "a Guest does not count the Host's hurts"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = '                        hurtsByHost++;'
+new = '                        { }'
+
+[[break]]
+name = "whoever left still has health"
+file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
+old = 'lives.Remove(Messages.ReadAll(reader, r => r.ReadInt32()));'
+new = 'Messages.ReadAll(reader, r => r.ReadInt32());'
+
+[[break]]
+name = "a bee hurts whoever says so"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '|| (danger.Only ?? player) != player)'
+new = ')'
+
+[[break]]
+name = "anybody ends a friend's bee"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'out Bee bee) && bee.Player == asked.Player)'
+new = 'out Bee bee))'
+
+[[break]]
+name = "a Ghost ends a bee"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '!asked.IsTooFast && life.State == LifeState.Stands'
+new = '!asked.IsTooFast'
+
+[[break]]
+name = "a sting that came too fast ends the bee"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Of == HurtOf.Bee && !asked.IsTooFast &&'
+new = 'by.Of == HurtOf.Bee &&'
+
+[[break]]
+name = "a Mob has 256 hits"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Part == 0 ? danger.Mob.Hit : 0,'
+new = 'danger.Mob.Hit,'
+
+[[break]]
+name = "whoever waits is held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'friend.Life?.State == LifeState.Waits'
+new = 'false'
+
+[[break]]
+name = "a thread stays on a Ghost that goes to its lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            EndThreads(player);
+            guest.Life.GoesToItsLamp(clock);'''
+new = '''
+            guest.Life.GoesToItsLamp(clock);'''

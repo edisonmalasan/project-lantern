@@ -1,0 +1,8 @@
+# The one of helpers.toml that no test noticed at first (#56), so that it can be counted alone. How: the top of
+# tools/break_rules.py.
+
+[[break]]
+name = "only its own baton sends it"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'made.Blow.Weapon != helper.Kind.Weapon || '
+new = ''

@@ -26,6 +26,8 @@ namespace Lantern.Rules
             public Body[] Fills = { };
             public Area[] Keeps = { };
             public BossGround Ground;
+            // How often friends have hit it.
+            public int SnareHits;
         }
 
         private readonly Dictionary<int, BossThere> bosses = new Dictionary<int, BossThere>();
@@ -57,6 +59,7 @@ namespace Lantern.Rules
                 there.Fills = new Body[0];
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
+                Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
             }
             if (!now.IsOnlyHurtSince(there.Told))
                 TellBoss(there);
@@ -73,6 +76,7 @@ namespace Lantern.Rules
             lastAttack++;
             there.Attack = attack;
             there.GoneParts.Clear();
+            KeepDangers();
             TellEverybody(Messages.Write(MessageKind.BossAttack, writer =>
             {
                 writer.Write((ushort)boss);
@@ -134,15 +138,16 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// This player is held fast from now on, until a friend taps the thread on them, or EndSnare. False if they are not
-        /// here, or this boss holds somebody already.
+        /// This player is held fast from now on, until a friend taps the thread on them, they fall, or EndSnare. False if they
+        /// do not stand here, or this boss holds somebody already.
         /// </summary>
         public bool Snare(int boss, int player)
         {
             BossThere there = Fighting(boss);
-            if (there.Snare != null || !IsIn(player))
+            if (there.Snare != null || !guests.TryGetValue(player, out Guest guest) || !guest.Stands)
                 return false;
             there.Snare = new BossSnare(player, clock);
+            there.SnareHits = 0;
             TellEverybody(AboutSnare(boss, there.Snare.Value));
             return true;
         }
@@ -182,7 +187,7 @@ namespace Lantern.Rules
                 return;
             groundNext = clock + GroundEvery;
             foreach (BossThere there in bosses.Values.Where(there => there.Now.Phase != BossPhase.Fighting))
-                GoesBack(there, Everybody().Where(guest => guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));
+                GoesBack(there, Everybody().Where(guest => guest.Stands && guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));
         }
 
         private void GoesBack(BossThere there, IEnumerable<Body> bodies, bool isClosing = false)
@@ -228,6 +233,10 @@ namespace Lantern.Rules
                 EndSnare(boss, SnareEnd.Freed, player);
             return left.Count > 0;
         }
+
+        // Inside Great-Uncle Gulp nothing else reaches them.
+        private bool IsInside(int player, double when) =>
+            bosses.Any(one => one.Value.Snare is BossSnare snare && snare.Player == player && when >= snare.Since && Boss.IsLeftByJumping(one.Key));
 
         private bool IsSnared(int player) => bosses.Values.Any(there => there.Snare?.Player == player);
 

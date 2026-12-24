@@ -100,14 +100,14 @@ new = ''
 [[break]]
 name = "two are snared at once"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'there.Snare != null || !IsIn(player)'
-new = '!IsIn(player)'
+old = 'there.Snare != null || !guests.TryGetValue(player, out Guest guest) || !guest.Stands'
+new = '!guests.TryGetValue(player, out Guest guest) || !guest.Stands'
 
 [[break]]
 name = "somebody who is not here is snared"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'there.Snare != null || !IsIn(player)'
-new = 'there.Snare != null'
+old = 'there.Snare != null || !guests.TryGetValue(player, out Guest guest) || !guest.Stands'
+new = 'there.Snare != null || guests.TryGetValue(player, out Guest guest) && !guest.Stands'
 
 [[break]]
 name = "nobody hears who is snared"
@@ -234,9 +234,11 @@ name = "the Host's own player does not see him"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;'''
 new = '''
+            ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;'''
 
@@ -245,9 +247,11 @@ name = "a Guest who comes in does not see him"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
         }'''
 new = '''
+            ComesToLife(guest);
             CameIn?.Invoke(player);
         }'''
 

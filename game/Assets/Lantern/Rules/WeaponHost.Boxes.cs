@@ -32,6 +32,7 @@ namespace Lantern.Rules
             if (!Boxes.Stand(world, player, cell, room, now))
                 return HitRefusal.NothingThere;
             made.Planted = true;
+            Helpers.Remove(player);
             return HitRefusal.None;
         }
 
@@ -57,6 +58,10 @@ namespace Lantern.Rules
         /// <summary>What the fist of a box does to one Mob that its Punch names. It gives no Light.</summary>
         public HitAnswer BoxHit(int enemy, double now) =>
             new HitAnswer(HitRefusal.None, Doors.Raised(enemy, GrumpyBox.Damage, now));
+
+        /// <summary>The same for the lamp that stands: else the item could be handed on, and a second one planted.</summary>
+        public bool CheckLamp(int player, Bag bag) =>
+            !Carries(bag, ItemKind.StreetLamp, ItemKind.StreetLamp) && Lamps.Remove(player);
 
         /// <summary>After a bag changed: takes the box away if its owner carries none. True if it did.</summary>
         public bool CheckBox(int player, Bag bag) =>
