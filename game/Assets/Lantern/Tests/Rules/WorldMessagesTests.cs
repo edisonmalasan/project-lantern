@@ -867,33 +867,33 @@ namespace Lantern.Tests.Rules
             Assert.Greater(placed, 50, "otherwise it was too tame");
             Assert.Greater(asked, 50, "otherwise it was too tame");
 
-            Dictionary<ItemKind, int> all = swept;
+            Dictionary<ItemKind, int> counted = swept;
             foreach (Pc pc in here)
             {
-                CountBag(all, HostsBag(pc));
+                CountBag(counted, HostsBag(pc));
                 foreach (Stack stack in host.WhoIs(pc.Player).Owed.Things)
-                    Count(all, stack.Kind, stack.Count);
+                    Count(counted, stack.Kind, stack.Count);
             }
             for (int place = 0; place < Chest.Places; place++)
-                Count(all, chest[place].Kind, chest[place].Count);
+                Count(counted, chest[place].Kind, chest[place].Count);
             foreach (int id in loose.Ids)
-                Count(all, loose[id].Kind, loose[id].Count);
+                Count(counted, loose[id].Kind, loose[id].Count);
             foreach (WorldObject it in objects.All.Where(it => it.Chest != chest))
-                Count(all, it.Type.Item, 1);
+                Count(counted, it.Type.Item, 1);
             foreach (Block block in Blocks().Where(block => block.IsPlaced))
-                Count(all, Item.Dug(block).Kind, 1);
+                Count(counted, Item.Dug(block).Kind, 1);
 
-            Assert.Greater(all.GetValueOrDefault(ItemKind.Platform) + all.GetValueOrDefault(ItemKind.Workbench), 0, "something was made");
+            Assert.Greater(counted.GetValueOrDefault(ItemKind.Platform) + counted.GetValueOrDefault(ItemKind.Workbench), 0, "something was made");
             // What was made counts as the Timber in it: 4 Platforms are one, and a Workbench is 10.
-            int quarters = all.GetValueOrDefault(ItemKind.Timber) * 4 + all.GetValueOrDefault(ItemKind.Platform) + all.GetValueOrDefault(ItemKind.Workbench) * 40;
+            int quarters = counted.GetValueOrDefault(ItemKind.Timber) * 4 + counted.GetValueOrDefault(ItemKind.Platform) + counted.GetValueOrDefault(ItemKind.Workbench) * 40;
             foreach (ItemKind made in new[] { ItemKind.Timber, ItemKind.Platform, ItemKind.Workbench })
-                all.Remove(made);
+                counted.Remove(made);
             Assert.AreEqual(60 * 4, quarters, "Timber and what was made of it");
             var atFirst = new Dictionary<ItemKind, int> { [ItemKind.Brick] = 30 + 4 * 80, [ItemKind.Lamp] = 20 };
             for (int i = 0; i < 4; i++)
                 CountBag(atFirst, Bag.ToStartWith());
             Count(atFirst, ItemKind.Stone, naturalAtFirst + putBack - Natural());
-            CollectionAssert.AreEquivalent(atFirst, all, "every Item is there exactly once");
+            CollectionAssert.AreEquivalent(atFirst, counted, "every Item is there exactly once");
 
             IEnumerable<Block> Blocks() => Enumerable.Range(0, truth.Width * truth.Height).Select(i => truth[new Spot(i % truth.Width, i / truth.Width)]);
             int Natural() => Blocks().Count(block => block.Kind == BlockKind.Stone && !block.IsPlaced);
