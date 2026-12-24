@@ -491,8 +491,8 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             if (guest.Who == null)
                 return;
-            EndThread(player'''
-new = '            EndThread(player'
+            LeavesLife(player'''
+new = '            LeavesLife(player'
 
 [[break]]
 name = "the Host names another Chunk"
@@ -639,8 +639,8 @@ new = 'false'
 [[break]]
 name = "one is in their own way"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'other != guest && other.Seen != null'
-new = 'other.Seen != null'
+old = 'other != guest && other.Stands'
+new = 'other.Stands'
 
 [[break]]
 name = "who is not seen yet counts"
@@ -1136,6 +1136,7 @@ old = '''
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
 '''
 new = '''
@@ -1143,6 +1144,7 @@ new = '''
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
 '''
 
 [[break]]

@@ -14,9 +14,6 @@ namespace Lantern.Rules
         private readonly Dictionary<int, (Helper Helper, byte Steams, Trail Trail)> helperTrails =
             new Dictionary<int, (Helper, byte, Trail)>();
 
-        // Who has fallen is what the Host will know with falling (#47). Until then nobody has.
-        private static bool HasFallen(Guest guest) => false;
-
         // What a Helper can go for and hit. None of them waits for a boss that sleeps.
         private List<(HitTarget Target, Body Body)> WhatHelpersSee() =>
             MobsThere.Ids.Select(mob => (HitTarget.Mob(mob), BodyOf(MobsThere[mob])))
@@ -31,7 +28,7 @@ namespace Lantern.Rules
                 if (dt <= 0 || !guests.TryGetValue(helper.Owner, out Guest guest) || !(guest.Seen is Body seen))
                     continue;
                 List<(HitTarget Target, Body Body)> near = WhatHelpersSee();
-                HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, HasFallen(guest)),
+                HelperStep step = helper.Step(world, new HelperOwner(seen, guest.FacesLeft, !guest.Stands),
                     near.Select(one => (one.Target.Enemy, one.Body)).ToList(), clock, dt);
                 RoomOf(helper);
                 foreach ((int enemy, int damage) in step.Hits)

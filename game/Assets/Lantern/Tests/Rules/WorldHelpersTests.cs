@@ -219,6 +219,72 @@ namespace Lantern.Tests.Rules
             CollectionAssert.IsEmpty(friend.Guest.Helpers);
         }
 
+        // ---- Its player falls
+
+        [Test]
+        public void AGhostsKettleSitsUntilItsPlayerIsUpAgain([Values] bool isTheHosts)
+        {
+            Pc reed = Owner(isTheHosts), friend = Joined(2, 163.5f);
+            Helper kettle = CallKettle(reed);
+            var refused = RefusedOf(reed);
+            Blow blow = Swing(reed, ItemKind.WalkingKettle);
+            reed.Guest.Order(blow.Use, new Spot(163, Ground), reed.Body);
+            Fight(2);
+            Assert.AreEqual(163.5f, kettle.X, 0.2, "it stands where it was sent");
+            CollectionAssert.IsEmpty(refused);
+
+            host.Hurt(reed.Player, 100);
+            Assert.AreEqual(LifeState.Ghost, Life(reed.Player).State);
+            // A Ghost sends it nowhere, and kicks nobody's.
+            reed.Guest.Order(blow.Use, new Spot(162, Ground), reed.Body);
+            reed.Guest.Kick(blow.Use, reed.Player, reed.Body);
+            // Farther than it would let its player go.
+            Move(reed, 185.5f);
+            int dummy = Dummy(164.5f);
+            Fight(2);
+            CollectionAssert.AreEqual(new[] { (WeaponAsk.Order, blow.Use, HitRefusal.TooOften), (WeaponAsk.Kick, blow.Use, HitRefusal.TooOften) }, refused);
+            Assert.AreEqual((HelperMood.Sits, (Spot?)null, (byte)1), (kettle.Mood, kettle.SentTo, kettle.Steams));
+            Assert.AreEqual(163.5f, kettle.X, 0.2);
+            Assert.AreEqual(60_000, Mobs[dummy].Health, "it does not fight");
+            foreach (Pc pc in pcs)
+                AssertTheSameKettle(pc, reed);
+            host.MobTakenAway(dummy);
+
+            WalkTo(friend, 184.4f);
+            Fight(4);
+            Assert.AreEqual(LifeState.Stands, Life(reed.Player).State);
+            Assert.AreEqual((HelperMood.Walks, (byte)2), (kettle.Mood, kettle.Steams), "it came as steam");
+            Assert.AreEqual(reed.Body.X, kettle.X, 2.6);
+            foreach (Pc pc in pcs)
+                AssertTheSameKettle(pc, reed);
+        }
+
+        [Test]
+        public void ItGoesWithALostFightAndTheNextSwingCallsItWithNothingCounted([Values] bool isTheHosts)
+        {
+            LampAt(150);
+            Pc reed = Owner(isTheHosts), friend = Joined(2, 163.5f);
+            Helper kettle = Boil(reed);
+            foreach (Pc pc in pcs)
+                host.Hurt(pc.Player, 100);
+            Fight(0.5);
+            Assert.AreSame(kettle, host.Weapons.Helpers.Of(reed.Player), "it waits for them");
+            host.StartAgain(new[] { reed.Player, 2 }, new Spot(150, Ground));
+            Fight(0.5);
+            Assert.IsNull(host.Weapons.Helpers.Of(reed.Player));
+            foreach (Pc pc in pcs)
+                CollectionAssert.IsEmpty(pc.Guest.Helpers);
+            Fight(3);
+            Assert.AreEqual(LifeState.Stands, Life(reed.Player).State);
+            CollectionAssert.IsEmpty(friend.Guest.Helpers, "not before they swing");
+            Helper next = CallKettle(reed);
+            Assert.AreNotSame(kettle, next);
+            Assert.AreNotEqual(HelperMood.Whistles, next.Mood);
+            Assert.AreEqual(151.5f, next.X, 2.6);
+            foreach (Pc pc in pcs)
+                AssertTheSameKettle(pc, reed);
+        }
+
         // ---- The order
 
         [Test]

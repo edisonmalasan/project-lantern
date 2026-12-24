@@ -387,6 +387,13 @@ namespace Lantern.Tests.Rules
             reed.Guest.Hit(new WeaponHit(1, 3000, HitTarget.Mob(1), now), now + 2000, reed.Body);
             Fight(0.5);
             CollectionAssert.AreEqual(new[] { HitRefusal.UnknownUse }, Whys(answers));
+            // Nor does a break-off cost anything.
+            refused.Clear();
+            for (int i = 0; i < 100; i++)
+                reed.Guest.BreakOff(blow.Use, reed.Body);
+            Swing(reed);
+            Fight(0.5);
+            Assert.IsEmpty(refused);
         }
 
         // ---- What a hit does
@@ -602,7 +609,7 @@ namespace Lantern.Tests.Rules
                 for (int hit = 1; hit <= 3; hit++)
                 {
                     Assert.IsNotNull(host.SnareOf(Hush.Number), $"round {round}, before hit {hit}");
-                    Hit(reed, Swing(reed), snare);
+                    Hit(reed, Swing(reed, weapon), snare);
                     Fight(0.5);
                 }
                 Assert.IsNull(host.SnareOf(Hush.Number));
@@ -610,14 +617,54 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual((2, SnareEnd.Freed, (int?)1), over.Last());
                 // Two of a snare that ends otherwise do not count for the next.
                 Assert.IsTrue(host.Snare(Hush.Number, 2));
-                Hit(reed, Swing(reed), snare);
+                Hit(reed, Swing(reed, weapon), snare);
                 Fight(0.5);
-                Hit(reed, Swing(reed), snare);
+                Hit(reed, Swing(reed, weapon), snare);
                 Fight(0.5);
                 host.EndSnare(Hush.Number, SnareEnd.TimeUp);
                 Fight(0.5);
                 over.RemoveAll(one => one.Item2 == SnareEnd.TimeUp);
             }
+        }
+
+        [Test]
+        public void ABossIsHitWhereHeWasAMomentAgo([Values] bool onHisPart)
+        {
+            Pc reed = Joined(1, character: Armed());
+            HushFights();
+            Body near = new Body(162, Ground + 1, 1, 1), far = new Body(180, Ground + 1, 1, 1);
+            host.SeeBoss(Hush.Number, onHisPart ? far : near, onHisPart ? near : far);
+            host.BossStruck = (target, player, damage) => damage;
+            Fight(1);
+            var answers = AnswersOf(reed);
+            HitTarget target = onHisPart ? HitTarget.BossPart(Hush.Number) : HitTarget.Boss(Hush.Number);
+            host.SeeBoss(Hush.Number, far, far);
+            // Their PC still shows him near.
+            Hit(reed, Swing(reed), target);
+            Fight(1);
+            Hit(reed, Swing(reed), target);
+            Fight(0.5);
+            CollectionAssert.AreEqual(new[] { HitRefusal.None, HitRefusal.TooFar }, Whys(answers));
+        }
+
+        [Test]
+        public void OneSwingIsOnTheSnareAndOnTheBossBehindIt()
+        {
+            Pc reed = Joined(1, character: Armed());
+            JoinedHere(2, 162, Armed());
+            HushFights();
+            host.SeeBoss(Hush.Number, new Body(162, Ground + 2, 2.4f, 3.2f), null);
+            host.BossStruck = (target, player, damage) => damage;
+            Assert.IsTrue(host.Snare(Hush.Number, 2));
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Blow swing = Swing(reed);
+            Hit(reed, swing, HitTarget.Snare(Hush.Number));
+            Hit(reed, swing, HitTarget.Boss(Hush.Number));
+            Hit(reed, swing, HitTarget.Snare(Hush.Number));
+            Fight(0.5);
+            CollectionAssert.AreEqual(new[] { (HitRefusal.None, 0), (HitRefusal.None, 10), (HitRefusal.AlreadyHit, 0) },
+                answers.Select(one => (one.Answer.Refusal, one.Answer.Damage)));
         }
 
         [Test]
@@ -770,8 +817,11 @@ namespace Lantern.Tests.Rules
             // It is no longer the thrower's.
             var theirs = AnswersOf(reed);
             reed.Guest.Hit(hit, now, reed.Body);
+            // And these flights never were.
+            foreach (int flight in new[] { -1, 2, 99 })
+                reed.Guest.Hit(new WeaponHit(1, thrown.Use, HitTarget.Mob(mob), now, flight: flight), now, reed.Body);
             Fight(0.5);
-            CollectionAssert.AreEqual(new[] { HitRefusal.UnknownUse }, Whys(theirs));
+            CollectionAssert.AreEqual(Enumerable.Repeat(HitRefusal.UnknownUse, 4), Whys(theirs));
         }
 
         // ---- What stands
@@ -879,11 +929,13 @@ namespace Lantern.Tests.Rules
                 friend.Guest.Dig(new Spot(162, Ground - 1), friend.Body);
             else if (end == 4)
             {
+                int sent = friend.ToGuest.Sent.Count;
                 if (isTheHosts)
                     host.Disconnect(player);
                 else
                     Leave(reed);
                 pcs.Remove(reed);
+                Assert.IsTrue(friend.ToGuest.Sent.Skip(sent).Any(message => message[0] == 99), "at once");
             }
             else if (end == 5)
                 HostsBag(reed).Put(10, new Stack(ItemKind.Brick, 1));
@@ -1211,11 +1263,34 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ARequestThatThisGameDoesNotKnowIsNotAnsweredAndDoesNotCount()
+        {
+            Pc reed = Joined(1, character: Armed()), wick = JoinedHere(2, 158.5f, With());
+            int uses = 0;
+            wick.Guest.WeaponUsed += blow => uses++;
+            Swing(reed);
+            byte[] good = reed.ToHost.Sent.Last();
+            reed.ToHost.Cut();
+            int answers = reed.ToGuest.Sent.Count;
+            foreach (byte kind in new byte[] { 0, 63, 255 })
+            {
+                // No more than who asks, the number and the place.
+                byte[] unknown = good.Take(15).ToArray();
+                unknown[0] = kind;
+                host.Hear(1, unknown);
+            }
+            Assert.AreEqual((0, answers), (uses, reed.ToGuest.Sent.Count));
+            host.Hear(1, good);
+            Assert.AreEqual(1, uses, "its number is still free");
+        }
+
+        [Test]
         public void ARequestThatNamesWhatIsNotIsDropped()
         {
             Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox)), wick = JoinedHere(2, 158.5f, With());
             PutBox(reed, new Spot(162, Ground));
-            int mob = Dummy(163);
+            // Too far to start the box, which would refuse the tune while it sulks.
+            int mob = Dummy(168);
             Fight(1);
             Dictionary<byte, byte[]> good = OneOfEachWithWeapons(reed, mob).ToDictionary(request => request[0]);
             reed.ToHost.Cut();
@@ -1290,7 +1365,7 @@ namespace Lantern.Tests.Rules
             Hit(reed, thrown, HitTarget.Mob(mob));
             reed.Guest.CallBack(reed.Body);
             Fight(1.5);
-            Dictionary<byte, byte[]> all = reed.ToGuest.Sent.Skip(from).Where(message => message[0] >= 93).GroupBy(message => message[0])
+            Dictionary<byte, byte[]> all = reed.ToGuest.Sent.Skip(from).Where(message => message[0] >= 93 && message[0] <= 103).GroupBy(message => message[0])
                 .ToDictionary(group => group.Key, group => group.Last());
             CollectionAssert.AreEquivalent(Enumerable.Range(93, 11), all.Keys.Select(kind => (int)kind), "otherwise it was too tame");
 

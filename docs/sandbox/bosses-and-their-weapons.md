@@ -22,10 +22,10 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 | Stage | Boss | Land | How you wake it | Its piece, and what that makes | What else a first win opens | Step |
 |---|---|---|---|---|---|---|
 | 2 | **Old Hush** | Sunk City, the Belfry | Hit the Clapper | Bell bronze: Forge 3, Bell pick (hard ground) | **The Reel.** World Events begin | 1 |
-| 3 | **The evil's boss**: The Last Bite in the Bad Orchard, The Raw Nerve in the Throat | the evil | Its own way in each | Bitten iron: Forge 4 | **4th Accessory slot** | 3, 4b |
+| 3 | **The evil's boss**: The Last Bite in the Bad Orchard, The Raw Nerve in the Throat | the evil | The third Good Apple bitten, or the third Sore Tooth pulled: [how](#how-the-evils-and-the-machines-are-woken) | Bitten iron: Forge 4 | **4th Accessory slot** | 3, 4b |
 | 4 | **Put Together Wrong** | Locked Library, its door | Ring at the door in the Dim | Wired bone: Forge 5, Bone pick (deep ground) | The Library's walls can be dug | 4b |
 | 5 | **The Long Herd** | Low Fires | Open the gate at one end | Brand iron: Forge 6 | **The Turning Point. 5th slot,** Class Pins | 6 |
-| 6 | The three machines: Stop Press, Wrong Number, Follow the Pattern, in any order | over the Dunes, in the Caverns, above the Meadow | Each its own way, decided with their new bodies | Machine steel from each: Forge 7 (with one part of each), Machine pick (hardest ground) | All three: the buds in the Big Green | 7a |
+| 6 | The three machines: Stop Press, Wrong Number, Follow the Pattern, in any order | over the Dunes, in the Caverns, above the Meadow | Catch the newspaper; pick up the telephone; pull the thread that hangs from the sky: [how](#how-the-evils-and-the-machines-are-woken) | Machine steel from each: Forge 7 (with one part of each), Machine pick (hardest ground) | All three: the buds in the Big Green | 7a |
 | 7 | Late Bloomer | Big Green, below | Three lit lamps round the bud | – | **The ring key: it opens the Toad Court. 6th slot.** Evils creep half as fast. The Library's night shift | 7b |
 | 7 | **Long Patience** | Toad Court, highest bowl | Set the ring key into the bowl | Patient stone: Forge 8 | House Rules stands on the Library's steps | 7b |
 | 8 | House Rules | Library, front steps | Ring in the Dim | – | The Quarters begin | 8a |
@@ -40,7 +40,7 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 | 3 | **Tall Goodnight** | Meadow, at night | Its lamps stay lit, and a safe place to live there | 3 |
 | 3 | **Neverback** | Dunes | *Great Shell* to ride, and its road stays: the fastest way in your World | 3 |
 | 3 | **Lost Property** | Shores, end of its night | *Luggage Ticket:* a small chest you reach from anywhere | 4a |
-| 4 | The Carried Queen | Big Green, Honeypot Nest | *Honey Dipper* and three more weapons | 4a |
+| 4 | The Carried Queen | Big Green, Honeypot Nest | *Sticky End* and three more weapons | 4a |
 | 4 | **The Little Minute**, now Sixty of Us | Lampcaps, the lake | **Skim** | 4a |
 | 4 | Slow Winter (Special Delivery) | Whitewood | *Cold Box* | 6 |
 | 6 | Gone Already (Once Around) | the Hurry | Riding through the air | 6 |
@@ -68,7 +68,6 @@ Most need no thing at all. For the others, and for every later fight, **each thi
 
 | Wakes | Thing | Made by hand from |
 |---|---|---|
-| The Little Minute | Drowned watch | 4 riveted plates (Tin Snappers, in the Cisterns) and 2 cogs (Stilt Wheels) |
 | Brass Contrary | Kite | 4 kite cloth and 2 long strings (Kite Wardens) |
 | The Two Who Went Up | Carried Flame | 5 lamp oil and 2 pale springs (Latecomers) |
 | The Parade | Great key, never used up | 8 cogs and 4 lead pipes, at the Clock Bench |
@@ -77,6 +76,23 @@ Most need no thing at all. For the others, and for every later fight, **each thi
 - **Why oil, and not the boss's own material:** a player who had spent it all could not wake that boss again.
 - **Why a Carried Flame, and no longer a Spare Flame:** a spare flame is health for good, and a World holds only so many. Nobody should pay for a boss with health, or have none left.
 - **Checked** by `tools/recipe_check.py`: the first fight and every later one, for all bosses and World Events.
+
+### How the evils and the machines are woken
+
+New on 2026-12-25, for their new bodies. None of them needs a thing from your bag. First guesses, not played.
+
+| Boss | How you wake it |
+|---|---|
+| **The Last Bite** | In the caves of the Bad Orchard hang **Good Apples,** red and shiny, the only sound ones there, each with something useful in it. Bite into one. **The third bite wakes it:** that one was its own |
+| **The Raw Nerve** | In the walls of the Throat stand **Sore Teeth,** each as tall as you, with something useful under it. Tie your thread to one and pull. **The third one you pull wakes it:** there was a nerve on it |
+| **Stop Press** | In the Dim a newspaper blows over the Dunes. The front page says that you fight a big machine tonight. **Catch it,** with the thread or by hand, and the machine comes to make it true |
+| **Wrong Number** | On a wall in the Caverns hangs an old telephone, and it rings when somebody comes near. **Pick it up.** It is for you |
+| **Follow the Pattern** | In the Dim a single thread hangs down from the sky over the Meadow, to just above the grass. **Tie yours to it and pull,** until the sky comes undone |
+
+- **Sixty of Us** in the Lampcaps' lake is woken without a thing too, and no longer by a drowned watch: that belonged to its old body, the clock scales. **Fifty-nine fish circle in the lake. The sixtieth sits in a small pool beside it, behind a few Blocks of stone, and swims against the wall. Dig it a way through,** and they are sixty. Alone it cannot swim through ground; only all of them together can. After a lost fight it sits in its pool again at once.
+- **Apples and teeth** take the place of the Stopped Hours and Tired Chains: the same finds, the same count for the whole World, one new one each Bright ([the list](more-bosses-and-events.md#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). After the second, all the others tremble, so nobody wakes a boss without a warning. **New: after a lost fight one is enough,** until the boss is beaten.
+- **The machines** come only after the Turning Point, in any order, one at a time. Paper, telephone and thread are there again right after a loss; the paper and the thread only while it is Dim. Whoever leaves them alone is left alone.
+- **Alone** each of them works too. The thread reaches 6, so the one from the sky ends 3 above the grass.
 
 ## 2. Digging and building, boss by boss
 
@@ -121,7 +137,7 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 
 - **New with Blocks:** the fish swim **through** ground as if it were water. You see ripples on the wall first. So a tunnel is not a shelter: it is a place where they come from every side.
 - **Thread:** stretch it across their path. The shoal parts round it, and the Key fish hangs bare.
-- **The World after it:** the fish live in the fountains and pools of the World, and every stopped clock ticks.
+- **The World after it:** the sixty go home, each to another cave, and from then on a small light swims in sixty dark pools below ground. Only a picture, no rule.
 - **Boss Part, the Key:** *Small Fry*, an Accessory: one little fish brings you what you dropped or what fell, even through ground.
 
 ### Long Patience · its numbers are still of stage 5 · 4,900 health
@@ -455,7 +471,7 @@ I compared the bosses and weapons with QA's list of Terraria's bosses and loved 
 ## 9. For others
 
 - **For the Producer to decide** (the sheet is written as if yes): The Two Who Went Up become a main boss, and Nobody Home joins the smallest version.
-- **Changed in the other sheets with this ticket:** the World changes **after** stage 5, when Long Patience is beaten, as the design says. My table had it before. So the Humming Top, who needs the Hurry, moves to stage 6 and wears the **Toymaker** coat instead of the Glassblower one. The key in its back fits it better.
+- **Changed in the other sheets with this ticket:** the World changes **after** stage 5, when Long Patience is beaten, as the design says. *(Since the lands, 2026-12-25: when the Long Herd is beaten, [the order](lands.md).)* My table had it before. So the Humming Top, who needs the Hurry, moves to stage 6 and wears the **Toymaker** coat instead of the Glassblower one. The key in its back fits it better.
 - **Level Designer:** a place for each boss in the World sheet's section 9: the Sea Gate (about 30 × 42), the house (about 16 × 8 inside), the reading room (about 24 × 42), the Dark Square. How often such houses appear near the start: I suggest one, always.
 - **Programmer:** Blocks that break in a boss's place come back to the player who placed them. The room of the Keeper is saved every few seconds, so that it can go back.
 - **Art Director:** Under Glass, Window Maker and Deep End must not hide a warning behind glass or green light. Lost Property's pieces are Outfits we draw anyway.

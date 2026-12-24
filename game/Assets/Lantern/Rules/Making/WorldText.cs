@@ -50,6 +50,7 @@ namespace Lantern.Rules
             FindKind.SpareFlame => 'F',
             FindKind.StreetLamp => 'W',
             FindKind.PipeMouth => 'P',
+            FindKind.Crumb => 'C',
             _ => '?'
         };
     }

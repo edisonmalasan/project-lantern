@@ -10,3 +10,66 @@ On the right ledge a single broad old oak in full leaf, gnarled low spreading cr
 
 Behind it three calm, pale layers of broad simple shapes, each lighter and simpler with distance. A line of soft hedges and round trees, rolling meadow hills with one small white windmill on a middle hill, far hills #9fce9c and paler dissolving in haze. Keep the backdrop light and low contrast behind the ram and the walking line so small dark figures would be instantly readable. No outlines, flowers, individual grass blades or busy textures anywhere behind. Clear blue sky #7cc0e8 fading to #f1f4d8 at the horizon, a few big soft white clouds. Sunny, soft neutral noon light from upper left, no strong shadows, no visible sun. No red, pink, violet or bright orange anywhere. No other creatures, people, writing, frame or game interface.
 
+
+Try 1  meadow-earth-1.png
+Built-in image_gen, opaque square
+Image 1  meadow-master-1.png
+Image 2  hill-ram-master.png
+
+Make a single square 2048 × 2048 seamless hand-painted brown soil texture for a 2D side-view game. Repaint just the interior of the warm brown earth from image 1 so the soil alone fills every pixel of the entire square. Image 2 guides the hand, the soft tapered broken edges of opaque brushwork only. A vertical cut through the middle of the dirt seen straight from the side, spanning 16 game Blocks. No visible surface, boundary, sky or landscape.
+
+Quiet warm umber earth, middle colour #7a5a3e. Very close tones of the same brown. Soft large irregular patches of packed soil and hints of short thin layers dissolving into each other. Work with a broad brush making short, mixed marks in ALL directions, horizontal, vertical, both diagonals, turning the brush constantly. Keep the rich painterly touch but lose the repeated diagonal slant in the meadow. Nothing that catches the eye, no contrast accents. Flat even illumination with exactly the same average colour, brightness and amount of detail throughout, including all four corners. No gradient, vignette, spotlight or cast shadow. Seamless repeat in both axes, each edge continuing at its opposite, no mirrored or rhythmic patterns, no borders.
+
+Only brown paint. No stones, roots, holes, plants, grass, fossils, bones, cracks, outlines, hard facets, grid, writing, people, animals, red, pink, violet or bright orange.
+
+Try 2  meadow-earth-2.png
+Built-in image_gen, opaque square
+Image 1  meadow-master-1.png
+Image 2  hill-ram-master.png
+
+Square seamless repeat texture, 2048 x 2048. Paint only quiet muted milk-chocolate brown soil #7a5a3e edge to edge. Use a broad, stubby, round-ended brush. DAB, lift, turn, dab. Scatter short irregular overlapping earthy daubs as wide as they are long. Nest the daubs in soft, broad, slightly lighter and darker cloudy shapes of packed dirt with a few short thin layers of brown. There is absolutely NO directional grain or flow. Equal amounts of short upright, crosswise, left-leaning and right-leaning marks mixed together in every small area. Avoid wavy combed lines, slanted streaks, fur or wood grain. Very low contrast. No spots, isolated marks, repeating motifs or recognizable shapes.
+
+Adapt the inside of the earth from image 1 as a plain game material seen straight from the side over a 16 Block span. Discard its directional strokes, lighting and all scenery. Keep the hand-painted opaque touch of image 2. Warm neutral umber browns only, a little less saturated than the reference. Uniform ambient colour and light from corner to corner. Each side wraps smoothly onto its opposite. No horizon, edges, gradient, dark corners, shadows, patterns, outlines, grid, cracks, stones, holes, roots, bones, plants, figures, animals, text or borders. No red, pink, violet or bright orange.
+
+Try 1  meadow-grass-1.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master-1.png
+Image 2  hill-ram-master.png
+
+Paint a landscape 1536 × 1024 game sprite sheet on a perfectly flat solid pure magenta #ff00ff background. Repaint ONLY the thin strip of short green grass along the walkable edge of the meadow in image 1, in twelve separate variations. Use the overlapping opaque tapered brushwork of image 2. Side view, strictly orthographic. No scenery. Exactly 12 separate pieces in THREE horizontal rows of FOUR. Leave at least 40 pixels of clear magenta around the entire sheet and between all silhouettes. Every tip inside the frame. No visible grid, marks or labels.
+
+Top row: 4 level strips, growing in width left to right, approximately 160, 260, 360 and 460 pixels wide. A thin level light green line of turf runs through each from end to end.
+Middle row: 4 straight steep uphill strips. Each is a clean 45 degree slope from lower LEFT to upper RIGHT, like / / / / . Rise equals run on each one. Blades grow upward, overhangs fall downward.
+Bottom row: 4 distinct horizontal ledge ends. First and second wrap and tumble down over a sharp LEFT corner, with flat turf trailing off to the right. Third and fourth wrap and tumble down at the RIGHT corner, flat turf trailing off to the left. Show the turn using grass alone.
+
+Each piece consists solely of a very thin connected mat of grass with a few short blades poking up and irregular hanging bunches of tapered grass below. At 320 pixels per Block, upright blades shorter than 90 pixels, hanging strands shorter than 150 pixels. Vary every silhouette. Alternate little gaps, almost bare stretches and off-centre clusters of much longer, uneven, curving blades below. Never an even fringe. Ends taper away to scattered ragged fine points for overlapping seamlessly, no squared or rounded caps. Fresh leaf green #6fae43 with a fine sunlit lighter green edge following the top of the mat, thin uneven dark green outline. No black, pale rim, shadow, glow, soil, rocks, brown, roots, flowers, bushes, ground, characters, animals, writing, red, pink, violet or bright orange in the artwork. Only green grass on pure key magenta.
+
+Try 2  meadow-grass-2.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master-1.png
+Image 2  hill-ram-master.png
+
+Landscape 1536 × 1024 sprite sheet. Adapt only the short grass along the top of the earth in reference 1. Paint it with the confident opaque tapered brushwork of reference 2. Exactly twelve separate, complete side-view grass strips in THREE rows of FOUR. Entire background must be solid digital chroma key magenta RGB(255,0,255), perfectly flat. Leave at least 55 pixels of magenta between silhouettes and 40 around the page. No text, guides, frame or grid.
+
+Think of four little brushfuls of living green turf in each row. On each, a very thin continuous mat, a fine light green sunlit crest, short upright blades, some ribbon-like green grass spilling down in uneven pointed bunches. Leave stretches almost bare with just tiny tips. Vary where the bunches fall dramatically. A long bunch near one end, then a quiet gap, a few tiny blades, another little bunch. No regular fringe. Slim ragged wisps at both ends to blend into the next piece. Use a fresh rich meadow GREEN #6fae43, grass green rather than yellow. Thin uneven dark green outline. At a scale of 320 pixels per Block keep upward blades under 90 px, hanging blades under 150 px. No perspective.
+
+ROW ONE: four horizontal straight strips. From left to right 160, 260, 360, 460 pixels wide. First has one little curl hanging at left. Second has two drooping bunches near opposite ends, bare middle. Third has very little hanging, interrupted by one long strand at the first quarter. Fourth has three unequal tufts, longest near the right end. Keep the mat perfectly level.
+ROW TWO: FOUR parallel straight 45-degree grassy ramps rising steeply to the right, like / / / / . Fit each into an invisible SQUARE box, exactly as tall as wide. Their bottom left tips and top right tips touch opposite corners of their own square. Each rises 265 px in 265 px of run. Short blades stand up and a few long tufts fall down. Four different silhouettes.
+ROW THREE: four level pieces with grass cascading over a corner. First two turn down at the LEFT end only, then two turn down at the RIGHT end only. Vary overhang lengths, thin and short then fuller and longer on each side.
+
+Only grass. No earth, roots, rocks, flowers, ground, shadows, glow, pale rim, black, people, animals, words. No red, pink, violet or bright orange in the art. Pure #ff00ff everywhere outside the twelve grass pieces.
+
+Try 3  meadow-grass-3.png
+Built-in image_gen, opaque landscape
+Image 1  meadow-master-1.png
+Image 2  hill-ram-master.png
+
+Paint a 1536 × 1024 landscape sprite atlas for a strictly side-view game. Use image 1 for the short grass lip of the Long Meadow, image 2 for the layered hand-painted tapered brushwork. Extract that grass lip into twelve different little brush paintings of grass alone. Flat solid pure magenta #ff00ff key background. EXACTLY THREE ROWS OF FOUR isolated green turf pieces. Space them generously, clear magenta gutters of 65 pixels or more between all pieces, margin of 45 pixels all around. Never crop a tip. Nothing else on the page.
+
+Each piece is connected by a slim sunlit light green ridge on a very thin turf mat. Fresh meadow green #6fae43 with an irregular fine dark green contour. A few short blades stand up from the line. Below it, uneven bunches of soft tapering grass droop down like the meadow lip, some long and curved, some hardly there. A gap now and then, never an even fringe. Keep BOTH tips of the strips extremely THIN, feathered and ragged for seamless overlaps. NO large clump or cap at either tip of a straight strip. No two rhythms alike. Scale 320 pixels per Block, blades rise less than 90 pixels and hang down less than 150 pixels.
+
+FIRST ROW. Four perfectly horizontal strips. Small to large, about 160, 260, 360 and 460 pixels wide, separated by broad magenta air. Vary the silhouettes. A tiny tuft, a sparse strip with one droop a third of the way along, a pair of unequal hanging bunches, then a longer grassy piece with an almost bare middle and a few generous locks of grass partway along.
+SECOND ROW. Four parallel uphill slopes / / / / . Precisely 45 degrees upwards toward the right. Each fits within its own 265 by 265 pixel square, from the very bottom left corner to the very top right corner. Equal width and height. Vary the tufts and keep the slopes straight.
+THIRD ROW. Four separate horizontal corner pieces. Two pieces bending down around their LEFT corner only, then two bending down around their RIGHT corner only. Let a small cascade spill over each corner, the opposite tip trailing off thinly. Vary the length of the cascades.
+
+Grass only on perfectly uniform #ff00ff. No dirt, flowers, roots, ground, creatures, people, lettering, visible boxes, marks, shadows, glow, pale rim or black. No red, pink, violet or bright orange in the painted grass.

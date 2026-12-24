@@ -74,7 +74,8 @@ namespace Lantern.Rules
         FlowerSeed = 63,
         Honey = 64,
         BouncingBoots = 65,
-        Glowbud = 66
+        Glowbud = 66,
+        MeadowSoil = 67
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -174,7 +175,8 @@ namespace Lantern.Rules
             new Item(ItemKind.FlowerSeed, "Flower seed", ItemGroup.Material, 1, Many),
             new Item(ItemKind.Honey, "Honey", ItemGroup.Material, 1, Many),
             new Item(ItemKind.BouncingBoots, "Bouncing Boots", ItemGroup.Other, 1, Some),
-            new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many)
+            new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.MeadowSoil, "Meadow soil", ItemGroup.Block, 1, Many, BlockKind.MeadowSoil)
         };
 
         public readonly ItemKind Kind;

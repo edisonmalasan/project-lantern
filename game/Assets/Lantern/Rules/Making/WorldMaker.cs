@@ -43,7 +43,9 @@ namespace Lantern.Rules
                 try
                 {
                     maker.RunSteps();
-                    IReadOnlyList<string> failed = WorldCheck.Failures(maker.world, maker.plan, recipe);
+                    // The checks know the first World only. Those of a larger one come with what they check (#73).
+                    IReadOnlyList<string> failed = recipe.Areas.Length > 0 ? Array.Empty<string>()
+                        : WorldCheck.Failures(maker.world, maker.plan, recipe);
                     if (failed.Count == 0)
                         return new MadeWorld(maker.world, maker.plan, failures, faults);
                     failures.Add($"attempt {attempt}: {string.Join("; ", failed)}");
@@ -66,6 +68,11 @@ namespace Lantern.Rules
         // The places come first, though they are step 3: the ground must be flat under them.
         private void RunSteps()
         {
+            if (recipe.Areas.Length > 0)
+            {
+                RunLargerSteps();
+                return;
+            }
             ChoosePlaces(ChanceOf(3));
             LaySurface(ChanceOf(1));
             FillGround(ChanceOf(2));

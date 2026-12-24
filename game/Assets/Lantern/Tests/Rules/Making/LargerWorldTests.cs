@@ -1,0 +1,168 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    /// <summary>
+    /// The 800 x 240 World so far: slice 2b-1 of docs/sandbox/ticket-lands-maker.md, its size, its areas and the places
+    /// that stand whatever is built in it later. The numbers are those of first-world-maker.md, section 11.
+    /// </summary>
+    public sealed class LargerWorldTests
+    {
+        private static readonly DateTime Evening = new DateTime(2026, 12, 25, 20, 30, 0, DateTimeKind.Utc);
+        private static readonly Guid Harbour = new Guid("0f8fad5b-d9cb-469f-a165-70867728950e");
+
+        private static readonly Area Pocket = new Area(397, 180, 7, 7), StartZone = new Area(394, 190, 13, 16);
+        private static readonly Spot Crumb = new Spot(400, 182), Above = new Spot(400, 183);
+
+        private static MadeWorld Make(int seed) => WorldMaker.Make((ulong)seed, WorldRecipe.Larger);
+
+        private static IEnumerable<Spot> SpotsOf(Area area)
+        {
+            for (int x = area.X; x <= area.Right; x++)
+                for (int y = area.Y; y <= area.Top; y++)
+                    yield return new Spot(x, y);
+        }
+
+        private static Spot Only(WorldPlan plan, FindKind kind) => plan.Finds.Single(find => find.Kind == kind).Spot;
+
+        // What every one of them must be. Returns whether its Belfry is to the left.
+        private static bool Check(int seed)
+        {
+            MadeWorld made = Make(seed);
+            string of = $"seed {seed}";
+            CollectionAssert.IsEmpty(made.Faults, of);
+            CollectionAssert.IsEmpty(made.Failures, of);
+            World world = made.World;
+            WorldPlan plan = made.Plan;
+            Assert.AreEqual("800 x 240", $"{world.Width} x {world.Height}", of);
+
+            // For the Belfry to the left a place at x, w wide, stands at 800 - x - w.
+            bool left = plan.Belfry.X < 400;
+            Assert.AreEqual(new Area(left ? 278 : 490, 189, 32, 17).ToString(), plan.Belfry.ToString(), of);
+            Assert.AreEqual(new Spot(plan.Belfry.X + 16, 191), plan.BelfryFloor, of);
+
+            Assert.AreEqual(new Spot(400, 191), plan.Start, of);
+            Assert.AreEqual(plan.Start, Only(plan, FindKind.Start), of);
+            Spot lamp = Only(plan, FindKind.Lamp);
+            Assert.AreEqual(191, lamp.Y, of);
+            // To the other side than the Belfry.
+            Assert.That((lamp.X - 400) * (left ? 1 : -1), Is.InRange(3, 6), of);
+
+            Assert.AreEqual(Crumb, Only(plan, FindKind.Crumb), of);
+            foreach (Area area in new[] { plan.Belfry, StartZone, Pocket })
+                CollectionAssert.Contains(plan.Reserved.Select(one => one.ToString()), area.ToString(), of);
+
+            // Nothing else stands in it yet: the sides are free for their lands, and the Long Meadow has its ground only.
+            var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook };
+            foreach (Find find in plan.Finds)
+            {
+                CollectionAssert.Contains(kinds, find.Kind, of);
+                if (find.Kind == FindKind.Hook)
+                    Assert.IsTrue(plan.Belfry.Contains(find.Spot), $"{of}: {find}");
+            }
+
+            CheckGround(world, plan, of);
+
+            // The lowest dry ground, a ditch of the Meadow where it has one.
+            Assert.AreEqual(plan.Surface.Min() + 1, world.SkyFrom, of);
+            Assert.AreEqual(plan.Surface.Min() + 1, world.LowestGround, of);
+            Assert.AreEqual($"SunkCity (208, 80) to (591, 176); SunkCity {plan.Belfry}", string.Join("; ", world.FixedPlaces), of);
+            return left;
+        }
+
+        private static void CheckGround(World world, WorldPlan plan, string of)
+        {
+            Assert.IsTrue(Enumerable.Range(0, 800).All(x => x >= 208 && x <= 591 || plan.Surface[x] == 190), of);
+            Assert.IsTrue(plan.LayerBorder.All(row => row >= 157 && row <= 163), of);
+            string wrong = null;
+            foreach (Spot spot in SpotsOf(new Area(0, 0, 800, 240)))
+            {
+                // The ground of the Meadow is MeadowGroundTests', but for Crumb's pocket.
+                bool isMeadow = spot.X >= 208 && spot.X <= 591 && spot.Y >= 177;
+                if (plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot))
+                    continue;
+                Block block = world[spot];
+                bool isEdge = spot.X < 2 || spot.X >= 798 || spot.Y < 2;
+                bool fits = isEdge ? block.Kind == BlockKind.Frame
+                    : spot.Y > 190 ? block.Kind == BlockKind.None && block.Wall == WallKind.None
+                    : block.Wall == WallKind.Stone && (spot.Equals(Crumb) || spot.Equals(Above) ? block.Kind == BlockKind.None
+                        : Pocket.Contains(spot) ? block.Kind == BlockKind.MeadowSoil
+                        // The hard band is 30 to 38, column by column.
+                        : spot.Y <= 30 ? block.Kind == BlockKind.HardStone
+                        : spot.Y > 38 ? block.Kind == BlockKind.Stone
+                        : block.Kind == BlockKind.HardStone || block.Kind == BlockKind.Stone);
+                if (!fits || block.Shape != BlockShape.Full)
+                {
+                    wrong = $"{of}: {block.Kind}, wall {block.Wall}, {block.Shape} at {spot}";
+                    break;
+                }
+            }
+            Assert.IsNull(wrong);
+        }
+
+        [Test]
+        public void SeedsOneToAHundredHaveTheirPlacesWhereTheSheetSays()
+        {
+            int left = Enumerable.Range(1, 100).Count(Check);
+            // The seed draws the side.
+            Assert.That(left, Is.InRange(25, 75));
+        }
+
+        [Test]
+        public void TheBelfryIsTheSameAsInTheFirstWorld()
+        {
+            MadeWorld first = WorldMaker.Make(1, WorldRecipe.First), larger = Make(1);
+            string Drawn(MadeWorld made)
+            {
+                Area belfry = made.Plan.Belfry;
+                return string.Join(" ", SpotsOf(belfry).Select(spot =>
+                {
+                    bool isHook = made.Plan.Finds.Any(find => find.Kind == FindKind.Hook && find.Spot.Equals(spot));
+                    return $"{made.World[spot].Kind}{made.World[spot].Shape}{(isHook ? " hook" : "")}";
+                }));
+            }
+
+            Assert.AreEqual(Drawn(first), Drawn(larger));
+        }
+
+        [Test]
+        public void TheSameSeedGivesTheSameWorld() => Assert.AreEqual(Make(7).CheckNumber(), Make(7).CheckNumber());
+
+        [Test]
+        public void TheMeadowTheCityAndTheBelfryAreTheLandsOfTheSheet()
+        {
+            MadeWorld made = Make(1);
+            var objects = WorldObjects.Of(made.World, made.Plan);
+            LandHere At(Spot spot) => LandTable.Real.At(made.World, objects, spot);
+
+            Assert.AreEqual(new LandHere(LandKind.LongMeadow), At(made.Plan.Start));
+            // Below the ground it takes the meadow soil to be one.
+            Assert.AreEqual(new LandHere(LandKind.LongMeadow), At(Crumb));
+            Assert.AreEqual(new LandHere(LandKind.SunkCity), At(new Spot(400, 176)));
+            Assert.AreEqual(new LandHere(LandKind.SunkCity), At(made.Plan.BelfryFloor));
+        }
+
+        [Test]
+        public void ItsFactsAndCrumbSurviveSavingAndOpening()
+        {
+            MadeWorld made = Make(1);
+            var disk = new PretendDisk();
+            new Saves(disk).Save(new SavedWorld(Harbour, "Old Harbour", made), Evening);
+            SavedWorld opened = new Saves(disk).OpenWorld(Harbour).It;
+
+            string Facts(World world) => $"{world.Width} x {world.Height}, {world.SkyFrom}, {world.LowestGround}: {string.Join("; ", world.FixedPlaces)}";
+            int ground = made.Plan.Surface.Min() + 1;
+            Assert.AreEqual($"800 x 240, {ground}, {ground}: SunkCity (208, 80) to (591, 176); SunkCity {made.Plan.Belfry}", Facts(opened.World));
+            Assert.AreEqual(Facts(opened.World), Facts(World.FromFacts(opened.World.PackFacts())));
+            Assert.AreEqual(Crumb, Only(opened.Plan, FindKind.Crumb));
+            Assert.AreEqual(ObjectKind.Crumb, opened.Objects[Crumb]?.Kind);
+            Assert.AreSame(opened.Objects[Crumb], opened.Objects[Above], "Crumb is two high.");
+            Assert.IsTrue(opened.Objects.IsProtected(new Spot(400, 181)), "Nobody digs the ground from under Crumb.");
+        }
+    }
+}

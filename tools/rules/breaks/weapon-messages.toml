@@ -95,9 +95,7 @@ new = ''
 [[break]]
 name = "Light is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = '''
-if (answer.Light > 0)
-                LightWon?.Invoke(asked.Player, answer.Light);'''
+old = 'LightWon?.Invoke(asked.Player, answer.Light);'
 new = ''
 
 [[break]]
@@ -212,7 +210,7 @@ new = 'if (MobsThere[mob].Health == 0)'
 name = "a Mob without health goes on"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob), byHelper);'
-new = ''
+new = '{ }'
 
 [[break]]
 name = "two hits free"
@@ -456,8 +454,8 @@ new = 'Blows += passed * BlowsASecond;'
 [[break]]
 name = "a break-off can be too fast"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = ' || kind == MessageKind.BreakOff;'
-new = ';'
+old = '|| kind == MessageKind.BreakOff'
+new = ''
 
 [[break]]
 name = "whose use it is says the message"
@@ -678,8 +676,8 @@ new = 'count == 0'
 [[break]]
 name = "whether they faced left is not told"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'strength, ReadNumber(reader), PackedRecord.ReadYesOrNo(reader));'
-new = 'strength, ReadNumber(reader), !PackedRecord.ReadYesOrNo(reader));'
+old = 'writer.Write(blow.FacesLeft);'
+new = 'writer.Write(false);'
 
 [[break]]
 name = "a kind of no that this game does not know"

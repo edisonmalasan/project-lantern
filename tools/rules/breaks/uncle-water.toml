@@ -1,0 +1,8 @@
+# The one of uncle-mould.toml that no test noticed at first (#74), so that it could be counted alone. How: the top of
+# tools/break_rules.py.
+
+[[break]]
+name = "water runs through what is not solid"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '!world[spot].IsSolid'
+new = 'world[spot].Kind == BlockKind.None'

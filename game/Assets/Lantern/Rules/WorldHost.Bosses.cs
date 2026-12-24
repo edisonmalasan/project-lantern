@@ -68,6 +68,7 @@ namespace Lantern.Rules
             lastAttack++;
             there.Attack = attack;
             there.GoneParts.Clear();
+            KeepDangers();
             TellEverybody(Messages.Write(MessageKind.BossAttack, writer =>
             {
                 writer.Write((ushort)boss);

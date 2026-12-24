@@ -234,9 +234,11 @@ name = "the Host's own player does not see him"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;'''
 new = '''
+            ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;'''
 
@@ -245,9 +247,11 @@ name = "a Guest who comes in does not see him"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
         }'''
 new = '''
+            ComesToLife(guest);
             CameIn?.Invoke(player);
         }'''
 

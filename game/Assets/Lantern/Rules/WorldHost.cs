@@ -72,6 +72,23 @@ namespace Lantern.Rules
             public double MobsNext;
             // The bees and coins they know.
             public readonly HashSet<int> Bees = new HashSet<int>(), Coins = new HashSet<int>();
+            // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
+            public Vitals Life;
+            public LifeNow LifeTold;
+            public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
+            // How often the Host hurt them by itself.
+            public int HurtsByHost;
+            // See WorldHost.Falling: the Light on its way to a friend, who brings them back, the boss in whose fight they
+            // fell, the lamp they wake at whatever they touched last, and from when on they may shove again.
+            public double? PassesAt;
+            public Rescue? Rescue;
+            public int? Fight;
+            public Spot? WakesAt;
+            public double ShovesFrom;
+            // Where they stood on the ground last.
+            public Body? SafeGround;
+            // The place they were sent to, until their PC says that they are there. 0 if there is none.
+            public int SentTo;
             // What their thread is tied to, and by which request.
             public ThreadEnd Thread;
             public int ThreadNumber;
@@ -82,6 +99,8 @@ namespace Lantern.Rules
             /// <summary>Whether they have this Chunk, or will have it before anything sent from now on arrives.</summary>
             public bool Has(Chunk chunk) => !IsOfTheHost && Chunks.HasSent(chunk);
 
+            public bool Stands => Life?.State == LifeState.Stands;
+
             /// <summary>Where the Host sees them. Null until the game has said so.</summary>
             public Body? Seen => seen.Count == 0 ? (Body?)null : seen[seen.Count - 1].Body;
 
@@ -91,6 +110,15 @@ namespace Lantern.Rules
                     seen.RemoveAt(seen.Count - 1);
                 seen.Add((now, body));
                 ForgetWhereTheyWere(now);
+            }
+
+            /// <summary>They are somewhere else at once, and were nowhere before: nobody asks from the old place.</summary>
+            public void Put(Body body, double now, int number)
+            {
+                seen.Clear();
+                See(body, now);
+                SafeGround = body;
+                SentTo = number;
             }
 
             /// <summary>
@@ -133,12 +161,13 @@ namespace Lantern.Rules
         private double clock;
 
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
-            Func<ItemKind, Weapon> weapons = null)
+            Func<ItemKind, Weapon> weapons = null, LastLamps lamps = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
             this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
+            this.lamps = lamps ?? new LastLamps();
             blocks = new BlockHost(world, objects, loose);
             things = new ObjectHost(objects, loose);
             threadTuning = threads ?? new ThreadTuning();
@@ -182,6 +211,7 @@ namespace Lantern.Rules
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -209,6 +239,7 @@ namespace Lantern.Rules
             helperTrails.Remove(player);
             if (guest.Who == null)
                 return;
+            LeavesLife(player, guest);
             EndThread(player, guest);
             EndThreadsOn(ThreadEnd.OnPlayer(player));
             EndSnaresOn(player, SnareEnd.Over);
@@ -229,10 +260,11 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Where the Host sees this player now, and which way they look. Their own movement says it, not these messages.
+        /// Whoever was sent to a lamp or beside a friend is there already, until their PC has heard of it.
         /// </summary>
         public void See(int player, Body body, bool facesLeft = false)
         {
-            if (!guests.TryGetValue(player, out Guest guest))
+            if (!guests.TryGetValue(player, out Guest guest) || guest.SentTo != 0)
                 return;
             guest.See(body, clock);
             guest.FacesLeft = facesLeft;
@@ -271,6 +303,8 @@ namespace Lantern.Rules
             StepHelpers(passed);
             TellWhatStands();
             PlayBoxes();
+            LetThemLive();
+            LetThemGetUp();
             TellBossesHealth();
             foreach (Guest guest in Everybody())
             {
@@ -384,6 +418,7 @@ namespace Lantern.Rules
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
         }
 
@@ -410,10 +445,9 @@ namespace Lantern.Rules
             guest.LastRequest = number;
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
-            // Whoever lets go must always be able to.
-            bool isFree = kind == MessageKind.LetGo || kind == MessageKind.ShakeOff || kind == MessageKind.BreakOff;
-            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StartTune || kind == MessageKind.Order
-                || kind == MessageKind.Kick;
+            bool isFree = IsFree(kind);
+            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal || kind == MessageKind.PassLight || kind == MessageKind.StopPassing
+                || kind == MessageKind.Order || kind == MessageKind.Kick;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
@@ -421,6 +455,8 @@ namespace Lantern.Rules
                 guest.Blows--;
             else if (!isTooFast && !isFree)
                 guest.Presses--;
+            // Every request knows how to say no to one that comes too fast. Whoever has fallen gets the same no.
+            isTooFast |= !guest.Stands && !MayBeAskedFallen(kind);
             var asked = new Asked(player, guest, number, guest.SeenNear(x, y, clock), x, y, isTooFast);
             // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
             // those say no themselves.
@@ -431,6 +467,15 @@ namespace Lantern.Rules
             TellLoose();
         }
 
+        // Whoever lets go must always be able to.
+        private static bool IsFree(MessageKind kind) => kind == MessageKind.LetGo || kind == MessageKind.ShakeOff
+            || kind == MessageKind.BreakOff || kind == MessageKind.StopHeal || kind == MessageKind.StopPassing || kind == MessageKind.Here;
+
+        // A Ghost may tidy its bag and choose a card. What it shot before it fell still hits.
+        private static bool MayBeAskedFallen(MessageKind kind) => IsFree(kind) || kind == MessageKind.ToLamp || kind == MessageKind.Shove
+            || kind == MessageKind.BeHit || kind == MessageKind.Hits || kind == MessageKind.ChooseCard || kind == MessageKind.MoveInBag
+            || kind == MessageKind.Mark || kind == MessageKind.Wear || kind == MessageKind.SortBag;
+
         /// <summary>Who asks, under which number, and from where.</summary>
         private readonly struct Asked
         {
@@ -438,6 +483,7 @@ namespace Lantern.Rules
             public readonly Guest Guest;
             /// <summary>Where the Host saw them when they asked, and where they were on their own PC.</summary>
             public readonly Body Seen, There;
+            /// <summary>Or they have fallen, and may not ask for this.</summary>
             public readonly bool IsTooFast;
 
             public Bag Bag => Guest.Who.Bag;
@@ -472,6 +518,32 @@ namespace Lantern.Rules
                     int place = r.ReadByte();
                     Thing thing = Messages.ReadThing(r);
                     return asked => Place(asked, spot, shape, place, thing);
+                }
+                case MessageKind.BeHit:
+                {
+                    HurtBy by = Messages.ReadHurtBy(r);
+                    double struck = Messages.ReadTime(r);
+                    return asked => BeHit(asked, by, struck);
+                }
+                case MessageKind.Heal:
+                {
+                    int hurtsHeard = r.ReadInt32();
+                    return asked => Heal(asked, hurtsHeard);
+                }
+                case MessageKind.StopHeal:
+                    return StopHeal;
+                case MessageKind.ToLamp:
+                    return ToLamp;
+                case MessageKind.Shove:
+                    return Shove;
+                case MessageKind.PassLight:
+                    return PassLight;
+                case MessageKind.StopPassing:
+                    return StopPassing;
+                case MessageKind.Here:
+                {
+                    int place = r.ReadInt32();
+                    return asked => IsThere(asked, place);
                 }
                 case MessageKind.PutObject:
                 {
@@ -697,7 +769,8 @@ namespace Lantern.Rules
         }
 
         private IEnumerable<Body> OthersThan(Guest guest) =>
-            Everybody().Where(other => other != guest && other.Seen != null).Select(other => other.Seen.Value).Concat(Mobs);
+            // A Ghost is in nobody's way.
+            Everybody().Where(other => other != guest && other.Stands && other.Seen != null).Select(other => other.Seen.Value).Concat(Mobs);
 
         // ---- Objects, chests, the bag and crafting: their PC shows nothing of it before the Host has said so
 

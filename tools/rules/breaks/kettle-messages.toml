@@ -111,14 +111,14 @@ new = "writer.Write(0d);"
 [[break]]
 name = "orders count as blows"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = "|| kind == MessageKind.Order\n"
-new = "\n"
+old = "|| kind == MessageKind.Order || kind"
+new = "|| kind"
 
 [[break]]
 name = "kicks count as blows"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = "\n                || kind == MessageKind.Kick;"
-new = ";"
+old = "MessageKind.Order || kind == MessageKind.Kick;"
+new = "MessageKind.Order;"
 
 [[break]]
 name = "too many kicks are refused"
@@ -191,3 +191,21 @@ name = "a kick of a friend's is help"
 file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
 old = "TakingPart.Helped(asked.Player, owner, clock);"
 new = ""
+
+[[break]]
+name = "a Ghost's Helper goes on as if nothing was"
+file = "game/Assets/Lantern/Rules/WorldHost.Helpers.cs"
+old = "guest.FacesLeft, !guest.Stands)"
+new = "guest.FacesLeft, false)"
+
+[[break]]
+name = "a Ghost sends its Helper somewhere"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "kind == MessageKind.ToLamp || kind == MessageKind.Shove"
+new = "kind == MessageKind.ToLamp || kind == MessageKind.Order || kind == MessageKind.Shove"
+
+[[break]]
+name = "a Ghost kicks a Helper"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = "kind == MessageKind.ToLamp || kind == MessageKind.Shove"
+new = "kind == MessageKind.ToLamp || kind == MessageKind.Kick || kind == MessageKind.Shove"

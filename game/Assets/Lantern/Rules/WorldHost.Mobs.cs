@@ -155,6 +155,7 @@ namespace Lantern.Rules
         // What it does has changed. Whoever knows it hears so at once.
         private void MobActs(int mob)
         {
+            MobStrikes(mob);
             if (!CanBeHeld(mob))
                 EndThreadsOn(ThreadEnd.OnMob(mob));
             foreach (Guest guest in Everybody())

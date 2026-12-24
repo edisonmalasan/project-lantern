@@ -11,6 +11,49 @@ namespace Lantern.Rules
         /// <summary>The first World, 400 x 120.</summary>
         public static WorldRecipe First => new WorldRecipe();
 
+        /// <summary>
+        /// The World of step 2, 800 x 240: docs/sandbox/first-world-maker.md, section 11, with the lands of
+        /// ticket-lands-maker.md. So far only its size, its areas and the places that stand whatever is built in it
+        /// later (slice 2b-1): the numbers that are not set here are not read for it yet.
+        /// </summary>
+        public static WorldRecipe Larger => new WorldRecipe
+        {
+            Width = 800, Height = 240,
+            SurfaceRows = new Amount(186, 196), FlatRow = 190,
+            StartColumn = 400, StartFlat = new Amount(380, 419),
+            LayerBorderRows = new Amount(157, 163), HardBandRows = new Amount(30, 38),
+            BelfryFromStart = new Amount(90, 90),
+            SlotColumns = 16, FirstSlot = 16,
+            SlotRows = new[] { new Amount(48, 68), new Amount(84, 104), new Amount(120, 140), new Amount(156, 174) },
+            // The side lands are plain stone until they are built (slice 2b-3).
+            Areas = new[]
+            {
+                new LandArea(new Amount(2, 207), BlockKind.Stone),
+                new LandArea(new Amount(208, 591), BlockKind.MeadowSoil, 177),
+                new LandArea(new Amount(592, 797), BlockKind.Stone)
+            },
+            SunkCity = new Area(208, 80, 384, 97),
+            CrumbPocket = new Area(397, 180, 7, 7), Crumb = new Spot(400, 182)
+        };
+
+        /// <summary>
+        /// The lands from west to east, as for a World with its Belfry to the right. None in the first World, which has
+        /// its own steps and its own checks.
+        /// </summary>
+        public LandArea[] Areas = System.Array.Empty<LandArea>();
+        /// <summary>The rows of chambers of a larger World, from the lowest: a chamber's inside fits between them.</summary>
+        public Amount[] SlotRows;
+        /// <summary>The fixed place under the Meadow. The Belfry is one too.</summary>
+        public Area SunkCity;
+        /// <summary>How high the Meadow's rolling hills are, and the hill of its mill.</summary>
+        public Amount HillHigh = new Amount(4, 6);
+        public int MillHigh = 6;
+        /// <summary>The stone in the Meadow's soil: never more than one Block in five.</summary>
+        public Amount StonePatches = new Amount(30, 40), StonePatchWidth = new Amount(3, 6), StonePatchHeight = new Amount(1, 3);
+        /// <summary>Nothing is cut or strewn in the pocket. Crumb waits in it, one Block wide and two high.</summary>
+        public Area CrumbPocket;
+        public Spot Crumb;
+
         public int Width = 400, Height = 120, Edge = 2;
         /// <summary>A drawn World of the tests has no chambers, no Belfry of full size and no surface line.</summary>
         public bool IsFull = true;
@@ -105,5 +148,21 @@ namespace Lantern.Rules
         public bool FloorSlopes = false;
 
         public int Attempts = 20;
+    }
+
+    /// <summary>One land of a larger World: its columns, and what its ground is made of from the surface down to a row.</summary>
+    public readonly struct LandArea
+    {
+        public readonly Amount Columns;
+        public readonly BlockKind Ground;
+        /// <summary>The lowest row of its own ground. Below lies stone, as everywhere.</summary>
+        public readonly int Down;
+
+        public LandArea(Amount columns, BlockKind ground, int down = 0)
+        {
+            Columns = columns;
+            Ground = ground;
+            Down = down;
+        }
     }
 }

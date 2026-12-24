@@ -6,7 +6,7 @@ By the Level Designer (AI), 2026-12-25. **On GitHub: [#72](https://github.com/ed
 
 **Needs:** [#46](https://github.com/edisonmalasan/project-lantern/issues/46) and the 800 × 240 recipe (step 2, ticket 2b), from slice 2 on. **Not in it:** the side lands, the counting of lands, Great-Uncle Gulp's fight, water, the mill's moving sails.
 
-**It changes section 11:** the columns here are for the Belfry to the right, and **the seed may mirror the whole World** as before (Producer): a place at `x`, `w` wide, then stands at `800 − x − w`; 4 cottages instead of 10 to 14 houses (8 beds, enough by [the rule](first-world-maker.md#enough-for-four-players)); the second and third Meadow ways down are where this ticket says, not in slot columns 5 and 10 as written there.
+**It changes section 11:** the columns here are for the Belfry to the right, and **the seed may mirror the whole World** as before (Producer): a place at `x`, `w` wide, then stands at `800 − x − w`; 3 cottages at the start and a fourth after Great-Uncle Gulp, instead of 10 to 14 houses (6 beds, then 8; enough by [the rule](first-world-maker.md#enough-for-four-players)); the second and third Meadow ways down are where this ticket says, not in slot columns 5 and 10 as written there.
 
 ## The layout
 
@@ -39,7 +39,7 @@ In the west, the way down has its shaft between columns 258 and 303, at a joint 
 
 ### Drawn stretches
 
-What is left in an area is cut into drawn stretches of 12 or more (less is level grass). Forms: **flat green, rolling hill, oak grove (20 wide or more), stream hollow, bank with a burrow, fallen trunk, cottage garden.** No form twice side by side. **In every World:** 3 cottages in drawn stretches (the fourth is the pond's) and at least 1 oak grove.
+What is left in an area is cut into drawn stretches of 12 or more (less is level grass). Forms: **flat green, rolling hill, oak grove (20 wide or more), stream hollow, bank with a burrow, fallen trunk, cottage garden.** No form twice side by side. **In every World:** 3 cottages in drawn stretches (the fourth is the pond's, and is [not there yet](#the-pond-green)) and at least 1 oak grove.
 
 ### How Meadows are counted
 
@@ -51,7 +51,11 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 
 ### The pond green
 
-60 columns: a cottage (8 wide, 1 free each side), then **the green of [Great-Uncle Gulp's place](boss-fights.md), 48 wide,** then 2 of grass; the whole piece mirrored or not. That sheet wins where anything here differs. Counted from the cottage end of the green:
+60 columns: a cottage's plot (8 wide, 1 free each side), then **the green of [Great-Uncle Gulp's place](boss-fights.md), 48 wide,** then 2 of grass; the whole piece mirrored or not. That sheet wins where anything here differs. Counted from the plot's end of the green:
+
+**He has swallowed the cottage.** Until the World's first win the plot is empty, with a doorstep, a chimney and a note, *Back soon,* and nobody can dig or build on it. The maker keeps the finished cottage as a stamp and notes the plot in the Plan; the Host sets it there after the win, with a free room, once nobody stands on the plot.
+
+**His lamp,** unlit, stands in the free column between the plot and the garden wall. Whoever falls in the fight wakes beside it, so there is room to stand there while the plot is empty.
 
 | Columns of the green | What |
 |---|---|
@@ -62,6 +66,62 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 
 - Soil for 8 rows (183 to 190) **without one stone,** then rock.
 - **No burrow, way or shaft in these 60 columns above row 177.**
+
+### The mill, the dead tree and the small things
+
+Drawings, bottom row last. `w` house timber, `-` a Platform of house timber, `o` a hook, `p` a pot (one of the World's pots), `.` air, `!` picture only, nothing there to the rules.
+
+**Mill hill,** 30 columns: the surface, counted above row 190, is 0 0, then 1 2 3 4 5 6 (columns 2 to 7), 6 up to column 21, 5 4 3 2 1 0 (columns 22 to 27), 0 0. Meadow soil. The mill stands on the top, columns 8 to 21, with the stone back wall of a house inside. Its sails are picture only; moving hooks come later.
+
+```text
+....wwwwww....
+...wwwwwwww...
+..w........w..
+..w........w..
+..w.p......w..
+..w------..w..
+..w........w..
+o.w........w.o
+..w..------w..
+..w........w..
+..w........w..
+..w------..w..
+..............
+........p.....
+```
+
+**Dead tree,** columns 10 to 19 of the dark wood, on the flat. Nothing in it is solid; the trunk and boughs are picture, the three branches Platforms. No other trunk in columns 8 to 21; six or more ordinary trees, 6 to 8 high, in the rest of the piece. When it wakes (step 3) the picture, branches and hooks go.
+
+```text
+!........!
+.!......!.
+o.!....!.o
+...!..!...
+....!!....
+----!!....
+....!!....
+....!!....
+....!!----
+....!!....
+....!!....
+----!!....
+....!!....
+....!!..p.
+```
+
+**The cottage** is the first World's house: 8 wide, 6 high with the floor row, house timber, a doorway 2 high in each side, 2 beds, the stone back wall.
+
+**Small things,** each a new object, 1 wide, **nothing solid,** never taken or used up:
+
+| Thing | High | Where |
+|---|---|---|
+| Doorstep | 1 | column 1 of the plot |
+| Note | 1 | column 2 |
+| Chimney | 2 | column 6 |
+| Unlit lamp | 1 | the free column between plot and garden wall; shines nothing until touched |
+| Signpost | 2 | by each border, as the checks of slice 3 say |
+
+The plot's columns are 0 to 7, counted from the outer end of the pond piece. These objects protect only their own cells and floor: **the whole plot and its floor row are refused to digging and building** until the cottage stands, so the maker notes that rectangle in the Plan.
 
 ## The slices
 
@@ -99,7 +159,9 @@ Three drawings, the cottages, and the crooked house at its new column.
 - the pond green as above: the 48 with its walls, the basin, two hooks, nothing in columns 16 to 40 of the green, no stone in rows 183 to 190;
 - the mill on its hill and the dead tree in its wood, whole and overlapping nothing;
 - **two signposts,** one within 8 columns of each border (208 and 591), on solid ground, overlapping nothing, passed without digging; each knows which land lies beyond it (the words are the Writer's; [why](first-two-hours.md));
-- 4 cottages with 8 or more beds; the crooked house whole, both doors passable without digging;
+- 3 cottages with 6 or more beds; the pond's plot empty but for the doorstep, chimney and note, flat, and closed to digging and building; the cottage kept as a stamp that fits the plot;
+- his lamp, unlit, beside the plot, with room to stand next to it;
+- the crooked house whole, both doors passable without digging;
 - every find in them can be reached and left without digging;
 - anyone in the basin can walk out.
 

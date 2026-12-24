@@ -58,7 +58,7 @@ By the Game Designer, 2026-12-24. First guesses. **What the boss does with your 
 - **Digging** counts as moving, but slowly. **Building** is thinking time turned into a wall.
 - **Thread:** hanging still on a thread is standing still. And if a friend who stands still pulls you, **nobody moves, and you travel across the whole room for nothing.** That is the moment of this fight. Alone, a hook does it: reel yourself in, and it counts half.
 - **With friends:** it moves as much as the one who moves most. So somebody has to say "Stop!"
-- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
+- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one. *(Since the lands: The Raw Nerve, by pulling Sore Teeth, [how](bosses-and-their-weapons.md#how-the-evils-and-the-machines-are-woken).)*
 - **A first win opens:** **clearing chalk** at Crumb's ([living World](living-world.md), section 3): throw it, and a patch of 5 × 5 sick ground is well again. And *Lens Cap*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
 - **Weapons:**
   - Steel, **Left Hanging:** every swing stays in the air for 3 seconds, where you made it. Mobs walk into it.
@@ -85,7 +85,7 @@ By the Game Designer, 2026-12-24. First guesses. **What the boss does with your 
 - **Digging:** the way through. A better pick means more time to hit. **Building:** a Block placed in the air falls along with you, so it stays where it is, until the next slab sweeps it away. A Block in the gate jams it for 3 seconds.
 - **Thread:** take the lift's cable, and you ride on its roof where nothing hits you, for as long as it takes to notice you.
 - **With friends:** one digs the hole, the others follow through it.
-- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). **Each third one calls the lift.** They grow rusty again after a day.
+- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). **Each third one calls the lift.** They grow rusty again after a day. *(Since the lands: The Last Bite, by biting Good Apples, [how](bosses-and-their-weapons.md#how-the-evils-and-the-machines-are-woken).)*
 - **A first win opens:** the same clearing chalk, and *Handrail*, an Accessory: when ground gives way under you, your thread takes the nearest edge by itself, once in 10 seconds.
 - **Weapons:**
   - Steel, **Falling Short:** a short stabbing blade that loses a piece with every hit. Dash, and all the pieces fly back through whatever is in between.
@@ -177,7 +177,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Together they open the next metal.** Each gives machine steel. Forge 7 (clock silver) asks for 10 of it, 10 thunder tin and **one part of each of the three.** Which of them you fight first is yours to choose.
 - Beat the first, and the whistles of the other two sound across the World. Beat all three, and the **Works whistle** blows once every Bright from then on: the great sleeping buds in the Wild Glasshouse hear it.
 - **They are not the old bosses in metal.** Each is a machine that does honest work, and you happen to stand in it.
-- **How they are woken:** each hall has a time clock at the door. **Stamp your card.** No thing needed, and it is free again after a loss.
+- **How they are woken:** each hall has a time clock at the door. **Stamp your card.** No thing needed, and it is free again after a loss. *(Since the lands: each its own way, [how](bosses-and-their-weapons.md#how-the-evils-and-the-machines-are-woken).)*
 
 ### Follow the Pattern · stage 6 · main · 7,600 health · step 7 · cost: middle
 

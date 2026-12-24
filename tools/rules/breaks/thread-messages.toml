@@ -210,8 +210,8 @@ new = '!guests'
 [[break]]
 name = "somebody who is not in yet is held"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = ' || friend.Who == null)'
-new = ')'
+old = ' || friend.Who == null'
+new = ''
 
 [[break]]
 name = "a friend has no free time"
