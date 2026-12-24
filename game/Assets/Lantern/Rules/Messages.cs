@@ -14,13 +14,15 @@ namespace Lantern.Rules
         Hello = 1,
         ChunkAgain = 2,
         Dig = 3,
+        Place = 4,
 
         // From the Host.
         Welcome = 64,
         Refused = 65,
         Chunk = 66,
         Changed = 67,
-        BlockAnswer = 68
+        BlockAnswer = 68,
+        Bag = 69
     }
 
     /// <summary>Why a Guest may not come in. The numbers are sent: never change one.</summary>
@@ -69,6 +71,10 @@ namespace Lantern.Rules
             {
                 throw new InvalidDataException("This message is cut off.", wrong);
             }
+            catch (ArgumentException wrong)
+            {
+                throw new InvalidDataException("This message names something this game does not know.", wrong);
+            }
             if (reader.BaseStream.Position != reader.BaseStream.Length)
                 throw new InvalidDataException("There is more in this message than belongs to it.");
             return read;
@@ -82,6 +88,12 @@ namespace Lantern.Rules
         {
             byte[] id = reader.ReadBytes(16);
             return id.Length == 16 ? new Guid(id) : throw new EndOfStreamException();
+        }
+
+        public static Thing ReadThing(BinaryReader reader)
+        {
+            int partsLeft = Thing.MostPartsInAll;
+            return PackedBag.ReadThing(reader, ref partsLeft);
         }
 
         // A World is at most 65535 wide and high.

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -17,6 +18,8 @@ namespace Lantern.Rules
         private bool hasAsked;
         private ushort stay;
         private BlockGuess guess;
+        // What was placed here and not answered yet, by the number of the request. It still lies in the bag.
+        private readonly Dictionary<int, Thing> moving = new Dictionary<int, Thing>();
 
         /// <summary>send takes the bytes to the Host, on one reliable way that keeps the order.</summary>
         public WorldGuest(SavedCharacter character, Action<byte[]> send)
@@ -71,8 +74,40 @@ namespace Lantern.Rules
             return refusal;
         }
 
-        // Not written yet: the tests come first.
-        public Refusal Place(int bagPlace, Spot spot, BlockShape shape, Body player, IEnumerable<Body> others) => Refusal.PickTooWeak;
+        /// <summary>
+        /// Places a Block out of this place of the bag. None if it may: then it is there at once, and the Host is asked.
+        /// It leaves the bag when the Host has said so. others are all other players and Mobs near by.
+        /// </summary>
+        public Refusal Place(int bagPlace, Spot spot, BlockShape shape, Body player, IEnumerable<Body> others)
+        {
+            if (!IsIn)
+                return Refusal.Protected;
+            Bag bag = character.Bag;
+            Thing thing = Bag.CanHold(bagPlace) ? bag[bagPlace].Thing : null;
+            Refusal refusal = WorldHost.MayUse(bag, bagPlace, thing, shape);
+            if (refusal != Refusal.None)
+                return refusal;
+            int have = Enumerable.Range(0, Bag.Places).Where(place => bag[place].Thing == thing).Sum(place => bag[place].Count);
+            if (moving.Values.Count(other => other == thing) >= have)
+                return Refusal.NotInTheBag;
+
+            refusal = guess.Place(spot, Item.Of(thing.Kind).Block, shape, player, others, out BlockRequest request);
+            if (refusal != Refusal.None)
+                return refusal;
+            moving.Add(request.Number, thing);
+            send(Messages.Write(MessageKind.Place, writer =>
+            {
+                writer.Write(stay);
+                writer.Write(request.Number);
+                Messages.Write(writer, request.Spot);
+                writer.Write(request.FromX);
+                writer.Write(request.FromY);
+                writer.Write((byte)request.Shape);
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            }));
+            return Refusal.None;
+        }
 
         /// <summary>What the Host sent.</summary>
         public void Hear(byte[] message)
@@ -107,7 +142,13 @@ namespace Lantern.Rules
                 guess.Hear(spot, truth);
             }
             else if (kind == MessageKind.BlockAnswer)
-                guess.Hear(Messages.ReadAll(reader, ReadAnswer));
+            {
+                BlockAnswer answer = Messages.ReadAll(reader, ReadAnswer);
+                moving.Remove(answer.Number);
+                guess.Hear(answer);
+            }
+            else if (kind == MessageKind.Bag)
+                character.Bag.Unpack(Messages.ReadRest(reader));
         }
 
         private void ComeIn(BinaryReader reader)

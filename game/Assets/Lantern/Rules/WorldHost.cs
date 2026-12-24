@@ -28,6 +28,8 @@ namespace Lantern.Rules
             // Where the Host sees them. Null until the game has said so.
             public Body? Seen;
             public int LastRequest;
+            // The Version of their bag that they were told of.
+            public int BagTold;
         }
 
         private readonly World world;
@@ -70,9 +72,11 @@ namespace Lantern.Rules
         /// <summary>Whether they were let in.</summary>
         public bool IsIn(int player) => guests.TryGetValue(player, out Guest guest) && guest.Who != null;
 
+        /// <summary>Their character as the Host has it, which is the true one. Null if they were not let in.</summary>
         public SavedCharacter WhoIs(int player) => guests.TryGetValue(player, out Guest guest) ? guest.Who : null;
 
-        public IEnumerable<Body> Mobs { get; set; }
+        /// <summary>Every Mob, so that nobody is built in. Looked through anew each time it is needed.</summary>
+        public IEnumerable<Body> Mobs { get; set; } = Array.Empty<Body>();
 
         /// <summary>Where the Host sees this player now. Their own movement says it, not these messages.</summary>
         public void See(int player, Body body)
@@ -81,10 +85,12 @@ namespace Lantern.Rules
                 guest.Seen = body;
         }
 
-        /// <summary>Sends the Chunks whose turn it is. Call it several times a second. now is the Host's clock in seconds.</summary>
+        /// <summary>Sends the Chunks whose turn it is, and a bag that has changed. Call it several times a second. now is the Host's clock in seconds.</summary>
         public void Tick(double now)
         {
             foreach (Guest guest in Everybody())
+            {
+                TellBag(guest);
                 if (guest.Seen is Body seen)
                     for (byte[] packed; (packed = guest.Chunks.Next(seen, now, out Chunk chunk)) != null;)
                         guest.Send(Messages.Write(MessageKind.Chunk, writer =>
@@ -92,6 +98,7 @@ namespace Lantern.Rules
                             Messages.Write(writer, chunk);
                             writer.Write(packed);
                         }));
+            }
         }
 
         /// <summary>Something else than a request changed this Spot, such as an evil. Say so at once, each time.</summary>
@@ -123,6 +130,8 @@ namespace Lantern.Rules
                 guest.Chunks.AskAgain(Messages.ReadAll(reader, Messages.ReadChunk));
             else if (kind == MessageKind.Dig)
                 Dig(player, guest, reader);
+            else if (kind == MessageKind.Place)
+                Place(player, guest, reader);
         }
 
         // ---- Joining
@@ -164,6 +173,7 @@ namespace Lantern.Rules
 
             guest.Who = character;
             guest.Chunks = new ChunkSender(world, objects);
+            guest.BagTold = character.Bag.Version;
             guest.Send(Messages.Write(MessageKind.Welcome, writer =>
             {
                 writer.Write(guest.Stay);
@@ -194,7 +204,47 @@ namespace Lantern.Rules
             if (!(guest.Seen is Body seen) || !IsNew(guest, stay, request.Number))
                 return;
 
-            BlockAnswer answer = blocks.Decide(player, request, seen, Array.Empty<Body>());
+            Tell(guest, blocks.Decide(player, request, seen, OthersThan(guest)));
+        }
+
+        private void Place(int player, Guest guest, BinaryReader reader)
+        {
+            (ushort stay, int number, Spot spot, float x, float y, BlockShape shape, int place, Thing thing) = Messages.ReadAll(reader, r =>
+                (r.ReadUInt16(), r.ReadInt32(), Messages.ReadSpot(r), r.ReadSingle(), r.ReadSingle(), (BlockShape)r.ReadByte(), (int)r.ReadByte(), Messages.ReadThing(r)));
+            if (!(guest.Seen is Body seen) || !IsNew(guest, stay, number))
+                return;
+
+            Bag bag = guest.Who.Bag;
+            Refusal refusal = MayUse(bag, place, thing, shape);
+            BlockAnswer answer = refusal == Refusal.None
+                ? blocks.Decide(player, BlockRequest.Place(number, spot, x, y, Item.Of(thing.Kind).Block, shape), seen, OthersThan(guest))
+                : new BlockAnswer(number, spot, refusal, world[spot]);
+            // In the same step, so the Block is never in both and never in neither.
+            if (answer.Refusal == Refusal.None)
+                bag.Use(place, thing);
+            // What they saw in their bag was not so.
+            if (answer.Refusal == Refusal.NotInTheBag)
+                guest.BagTold = 0;
+            TellBag(guest);
+            Tell(guest, answer);
+        }
+
+        /// <summary>Whether this lies in that place of the bag, and is a Block that can have this shape.</summary>
+        internal static Refusal MayUse(Bag bag, int place, Thing thing, BlockShape shape)
+        {
+            if (!Bag.CanHold(place) || thing == null || bag[place].Thing != thing)
+                return Refusal.NotInTheBag;
+            Item item = Item.Of(thing.Kind);
+            return item.Block == BlockKind.None || (item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)
+                ? Refusal.CannotBePlaced
+                : Refusal.None;
+        }
+
+        private IEnumerable<Body> OthersThan(Guest guest) =>
+            Everybody().Where(other => other != guest && other.Seen != null).Select(other => other.Seen.Value).Concat(Mobs);
+
+        private void Tell(Guest guest, BlockAnswer answer)
+        {
             guest.Send(Messages.Write(MessageKind.BlockAnswer, writer =>
             {
                 writer.Write(answer.Number);
@@ -218,6 +268,15 @@ namespace Lantern.Rules
         }
 
         // ---- What everybody must know
+
+        private static void TellBag(Guest guest)
+        {
+            Bag bag = guest.Who.Bag;
+            if (guest.BagTold == bag.Version)
+                return;
+            guest.BagTold = bag.Version;
+            guest.Send(Messages.Write(MessageKind.Bag, writer => writer.Write(bag.Pack())));
+        }
 
         // Whoever does not have the Chunk gets the change inside it.
         private void TellChanged(Spot spot, Guest knows)

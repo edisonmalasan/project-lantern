@@ -438,7 +438,7 @@ namespace Lantern.Tests.Rules
             // Behind the kind, the stay, the number, the Spot and where they stood come the shape and the place in the bag.
             const int numberAt = 1 + 2, shapeAt = numberAt + 4 + 4 + 8, bagAt = shapeAt + 1;
             byte number = place[numberAt];
-            foreach ((int at, byte wrong) in new[] { (shapeAt, (byte)BlockShape.Platform), (shapeAt, (byte)99), (bagAt, (byte)0), (bagAt, (byte)11), (bagAt, (byte)255) })
+            foreach ((int at, byte wrong) in new[] { (shapeAt, (byte)BlockShape.Platform), (shapeAt, (byte)99), (bagAt, (byte)0), (bagAt, (byte)11), (bagAt, (byte)255), (bagAt + 2, (byte)255) })
             {
                 var changed = (byte[])place.Clone();
                 changed[at] = wrong;
@@ -486,7 +486,129 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(told, reed.ToGuest.Sent.Count, "once is enough");
         }
 
+        [Test]
+        public void EveryKindOfThingIsCountedForItself()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 1), new Stack(ItemKind.Timber, 1)));
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, reed.Body, Nobody));
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(11, new Spot(163, Ground), BlockShape.Full, reed.Body, Nobody));
+            Play(1);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void OneMayBuildWhereTheHostStillSeesOneself()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 1)));
+            var stepped = new Body(162.5f, reed.Body.Y, 0.8f, 0.8f);
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(160, Ground), BlockShape.Full, stepped, Nobody));
+            Play(1);
+            Assert.AreEqual(BlockKind.Brick, truth[new Spot(160, Ground)].Kind);
+        }
+
+        [Test]
+        public void SomebodyTheHostDoesNotSeeYetIsInNobodysWay()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 1)));
+            var wick = new WorldGuest(NewCharacter("Wick"), bytes => host.Hear(2, bytes));
+            host.Connect(2, wick.Hear);
+            wick.Join();
+            Assert.IsTrue(wick.IsIn);
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, reed.Body, Nobody));
+            Play(1);
+            Assert.AreEqual(BlockKind.Brick, truth[new Spot(162, Ground)].Kind);
+        }
+
+        [Test]
+        public void ANoIsToldOnlyToWhoAsked()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            truth[new Spot(161, Ground - 1)] = new Block(BlockKind.HardStone);
+            int before = wick.ToGuest.Sent.Count;
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body));
+            Play(1);
+            Assert.AreEqual(BlockKind.HardStone, reed.Guest.World[new Spot(161, Ground - 1)].Kind);
+            Assert.AreEqual(before, wick.ToGuest.Sent.Count);
+        }
+
+        [Test]
+        public void WhatStandsOnABlockProtectsItOnTheGuestsPcToo()
+        {
+            objects.Put(new WorldObject(ItemKind.Chest, new Spot(161, Ground)));
+            Pc reed = Joined(1);
+            int sent = reed.ToHost.Sent.Count;
+            Assert.AreEqual(Refusal.Protected, reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body));
+            Assert.AreEqual(sent, reed.ToHost.Sent.Count);
+        }
+
         // ---- Nothing is believed
+
+        [Test]
+        public void ASecondHelloOfSomebodyWhoIsInIsNotEvenAnswered()
+        {
+            Pc reed = Joined(1);
+            int sent = reed.ToGuest.Sent.Count;
+            host.Hear(1, reed.ToHost.Sent.First());
+            Assert.AreEqual(sent, reed.ToGuest.Sent.Count);
+            Assert.IsFalse(reed.ToGuest.Sent.Any(message => message[0] == 69), "the bag came with the Welcome, and once is enough");
+        }
+
+        [Test]
+        public void WhoNeverAskedIsNeitherLetInNorRefused()
+        {
+            Pc reed = Joined(1);
+            var other = new WorldGuest(new SavedCharacter(reed.Character.Id, "Reed", new Bag()), bytes => { });
+            other.Hear(reed.ToGuest.Sent.First());
+            other.Hear(new byte[] { 65, 2, 1, 0 });
+            Assert.IsFalse(other.IsIn);
+            Assert.AreEqual(JoinRefusal.None, other.Refused);
+
+            other.Join();
+            other.Hear(new byte[] { 65 });
+            other.Hear(new byte[] { 65, 0 });
+            Assert.AreEqual(JoinRefusal.None, other.Refused, "a no without a reason");
+            other.Hear(new byte[] { 65, 2, 1, 0 });
+            Assert.AreEqual(JoinRefusal.AlreadyHere, other.Refused);
+            other.Hear(reed.ToGuest.Sent.First());
+            Assert.IsFalse(other.IsIn, "after a no");
+        }
+
+        [Test]
+        public void BlocksAndAnswersThatThisGameDoesNotKnowChangeNothing()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
+            Play(1);
+            byte[] answer = reed.ToGuest.Sent.Last(), change = wick.ToGuest.Sent.Last();
+            Assert.AreEqual((68, 67), (answer[0], change[0]));
+            Assert.AreEqual((19, 11), (answer.Length, change.Length));
+            // The Block: its kind, its wall, its shape and its marks.
+            foreach ((byte[] message, int at) in new[] { (change, 5), (change, 7), (change, 9), (change, 10), (answer, 9), (answer, 16), (answer, 18) })
+            {
+                var wrong = (byte[])message.Clone();
+                // Otherwise it would be air, which has neither shape nor marks.
+                int block = message == change ? 5 : 10;
+                wrong[block] = (byte)BlockKind.Brick;
+                wrong[at] = 99;
+                reed.Guest.Hear(wrong);
+                Assert.AreEqual(truth[new Spot(161, Ground - 1)], reed.Guest.World[new Spot(161, Ground - 1)], $"byte {at} of {message[0]}");
+            }
+            var known = (byte[])change.Clone();
+            known[5] = (byte)BlockKind.Brick;
+            reed.Guest.Hear(known);
+            Assert.AreEqual(BlockKind.Brick, reed.Guest.World[new Spot(161, Ground - 1)].Kind, "the same with nothing wrong is heard");
+        }
+
+        [Test]
+        public void AChunkOutsideTheWorldIsNotAskedForAgain()
+        {
+            Pc reed = Joined(1);
+            int sent = reed.ToHost.Sent.Count;
+            reed.Guest.Hear(new byte[] { 66, 44, 1, 0, 0, 9, 9, 9 });
+            Assert.AreEqual(sent, reed.ToHost.Sent.Count);
+            reed.Guest.Hear(new byte[] { 66, 5, 0, 4, 0, 9, 9, 9 });
+            Assert.AreEqual(sent + 1, reed.ToHost.Sent.Count);
+        }
 
         [Test]
         public void ADamagedChunkIsAskedForAgain()
