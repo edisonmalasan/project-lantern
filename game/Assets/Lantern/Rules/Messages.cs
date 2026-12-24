@@ -25,6 +25,17 @@ namespace Lantern.Rules
         Bag = 69
     }
 
+    /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
+    public enum ChestWish : byte
+    {
+        AddToWhatIsHere = 1,
+        PutAllIn = 2,
+        TakeAll = 3,
+        Sort = 4,
+        NotForCrafting = 5,
+        ForCrafting = 6
+    }
+
     /// <summary>Why a Guest may not come in. The numbers are sent: never change one.</summary>
     public enum JoinRefusal : byte
     {

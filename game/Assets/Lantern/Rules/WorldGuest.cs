@@ -109,6 +109,20 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        // Not written yet: the tests come first.
+        public Refusal PutObject(int bagPlace, Spot spot, Body player, IEnumerable<Body> others) => Refusal.PickTooWeak;
+        public Refusal TakeObject(Spot spot, Body player) => Refusal.PickTooWeak;
+        public Refusal UseDoor(Spot spot, bool open, Body player) => Refusal.PickTooWeak;
+        public Refusal MoveInChest(Spot spot, Place from, Place to, bool half, Body player) => Refusal.PickTooWeak;
+        public Refusal SendToOtherSide(Spot spot, Place from, Body player) => Refusal.PickTooWeak;
+        public Refusal UseWholeChest(Spot spot, ChestWish wish, Body player) => Refusal.PickTooWeak;
+        public Refusal MoveInBag(int from, int to, bool half, Body player) => Refusal.PickTooWeak;
+        public Refusal Mark(int bagPlace, bool favourite, Body player) => Refusal.PickTooWeak;
+        public Refusal Wear(int bagPlace, Body player) => Refusal.PickTooWeak;
+        public Refusal SortBag(Body player) => Refusal.PickTooWeak;
+        public Refusal Make(int recipe, Body player) => Refusal.PickTooWeak;
+        public Refusal Upgrade(int recipe, int bagPlace, Body player) => Refusal.PickTooWeak;
+
         /// <summary>What the Host sent.</summary>
         public void Hear(byte[] message)
         {

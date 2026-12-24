@@ -104,6 +104,8 @@ namespace Lantern.Rules
         /// <summary>Something else than a request changed this Spot, such as an evil. Say so at once, each time.</summary>
         public void Changed(Spot spot) => TellChanged(spot, null);
 
+        public void ObjectsChanged(Chunk chunk) { }
+
         /// <summary>What this player's PC sent. A message that cannot be is dropped.</summary>
         public void Hear(int player, byte[] message)
         {

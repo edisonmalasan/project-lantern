@@ -7,13 +7,14 @@ using NUnit.Framework;
 namespace Lantern.Tests.Rules
 {
     /// <summary>WorldHost and WorldGuest together, over pretend lines with 150 ms there and back and 2% lost (#61).</summary>
-    public sealed class WorldMessagesTests
+    public sealed partial class WorldMessagesTests
     {
         private const double Tick = 0.02;
         private const int Ground = 150;
 
         private World truth;
         private WorldObjects objects;
+        private LooseItems loose;
         private Visits visits;
         private WorldHost host;
         private double now;
@@ -40,7 +41,8 @@ namespace Lantern.Tests.Rules
                     truth[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
             objects = new WorldObjects(truth);
             visits = new Visits();
-            host = new WorldHost(truth, objects, new LooseItems(), visits);
+            loose = new LooseItems();
+            host = new WorldHost(truth, objects, loose, visits);
         }
 
         private Pc Connect(int player, float x = 160.5f, SavedCharacter character = null, int seed = 1)
@@ -727,7 +729,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), stranger = Connect(2);
             var before = truth.Chunks.ToDictionary(chunk => chunk, truth.VersionOf);
             var random = new Random(seed);
-            var kinds = new byte[] { 1, 2, 3, 4, 64, 65, 66, 67, 68, 69, 0, 255 };
+            var kinds = Enumerable.Range(0, 18).Concat(Enumerable.Range(64, 9)).Append(255).Select(kind => (byte)kind).ToArray();
             for (int i = 0; i < 20_000; i++)
             {
                 var message = new byte[random.Next(1, 60)];
@@ -753,7 +755,9 @@ namespace Lantern.Tests.Rules
         {
             var random = new Random(seed);
             var here = new List<Pc>();
-            int dug = 0, placed = 0;
+            int dug = 0, placed = 0, asked = 0;
+            var swept = new Bag();
+            Chest chest = ChestWith(new Stack(ItemKind.Brick, 30), new Stack(ItemKind.Timber, 60), new Stack(ItemKind.Lamp, 20));
             for (int player = 1; player <= 3; player++)
             {
                 Pc pc = Connect(player, 158.5f + player, With(new Stack(ItemKind.Brick, 40), new Stack(ItemKind.Brick, 40)), seed);
@@ -768,23 +772,37 @@ namespace Lantern.Tests.Rules
                             new Spot((int)pc.Body.X + random.Next(-4, 5), Ground - random.Next(1, 5)), pc.Body) == Refusal.None)
                         dug++;
                 foreach (Pc pc in here)
-                    if (random.Next(8) == 0 && pc.Guest.Place(10 + random.Next(2),
+                    if (random.Next(8) == 0 && pc.Guest.Place(Enumerable.Range(1, Bag.Places - 1).FirstOrDefault(place => pc.Character.Bag[place].Kind == ItemKind.Brick),
                             new Spot((int)pc.Body.X + random.Next(-4, 5), Ground + random.Next(-4, 3)),
                             (BlockShape)random.Next(6), pc.Body, Nobody) == Refusal.None)
                         placed++;
+                foreach (Pc pc in here)
+                    if (random.Next(10) == 0 && AskForSomething(pc, random) == Refusal.None)
+                        asked++;
+                // Somebody picks everything up, or the oldest would go after 400.
+                foreach (int id in loose.Ids.ToList())
+                {
+                    ItemKind kind = loose[id].Kind;
+                    int got = loose.PickUp(id, new Bag(), 99, now);
+                    if (kind == ItemKind.Brick)
+                        swept.Add(new Stack(kind, got));
+                }
                 if (random.Next(300) == 0)
                 {
                     int who = random.Next(here.Count);
                     Pc gone = here[who];
                     Leave(gone);
-                    here[who] = Connect(gone.Player, gone.Body.X, new SavedCharacter(gone.Character.Id, "Reed", new Bag()), seed + tick);
+                    here[who] = Connect(gone.Player, gone.Body.X, new SavedCharacter(gone.Character.Id, "Reed", gone.Guest.IsIn ? new Bag() : gone.Character.Bag), seed + tick);
                     here[who].Guest.Join();
                 }
                 if (random.Next(10) == 0)
                 {
                     var spot = new Spot(155 + random.Next(12), Ground - random.Next(1, 5));
-                    truth[spot] = new Block(BlockKind.Stone, wall: WallKind.Stone);
-                    host.Changed(spot);
+                    if (truth[spot].Kind == BlockKind.None && objects[spot] == null)
+                    {
+                        truth[spot] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+                        host.Changed(spot);
+                    }
                 }
             }
             Play(5);
@@ -794,6 +812,39 @@ namespace Lantern.Tests.Rules
                 AssertTheSame(pc);
             Assert.Greater(dug, 50, "otherwise it was too tame");
             Assert.Greater(placed, 50, "otherwise it was too tame");
+            Assert.Greater(asked, 50, "otherwise it was too tame");
+            int bricks = Enumerable.Range(0, Chest.Places).Select(place => chest[place]).Where(stack => stack.Kind == ItemKind.Brick).Sum(stack => stack.Count);
+            foreach (Chunk chunk in truth.Chunks)
+                for (int i = 0; i < Chunk.Size * Chunk.Size; i++)
+                    if (truth[new Spot(chunk.Corner.X + i % Chunk.Size, chunk.Corner.Y + i / Chunk.Size)].Kind == BlockKind.Brick)
+                        bricks++;
+            bricks += here.Sum(pc => HostsBag(pc).CountOf(ItemKind.Brick)) + swept.CountOf(ItemKind.Brick)
+                + loose.Ids.Where(id => loose[id].Kind == ItemKind.Brick).Sum(id => loose[id].Count);
+            Assert.AreEqual(3 * 80 + 30, bricks, "every brick is there exactly once");
+        }
+
+        private static Refusal AskForSomething(Pc pc, Random random)
+        {
+            WorldGuest guest = pc.Guest;
+            var spot = new Spot((int)pc.Body.X + random.Next(-4, 5), Ground + random.Next(0, 3));
+            Place inBag = Place.InBag(random.Next(1, Bag.Places)), inChest = Place.InChest(random.Next(6));
+            switch (random.Next(12))
+            {
+                case 0:
+                case 1:
+                    int lamp = Enumerable.Range(1, Bag.Places - 1).FirstOrDefault(place => pc.Character.Bag[place].Kind == ItemKind.Lamp);
+                    return guest.PutObject(lamp, spot, pc.Body, Nobody);
+                case 2: return guest.IsIn && guest.Objects[spot]?.Kind == ObjectKind.Lamp ? guest.TakeObject(spot, pc.Body) : Refusal.NothingThere;
+                case 3: return guest.MoveInChest(Box, inBag, inChest, random.Next(2) == 0, pc.Body);
+                case 4: return guest.MoveInChest(Box, inChest, inBag, random.Next(2) == 0, pc.Body);
+                case 5: return guest.SendToOtherSide(Box, inChest, pc.Body);
+                case 6: return guest.UseWholeChest(Box, (ChestWish)random.Next(1, 7), pc.Body);
+                case 7: return guest.MoveInBag(random.Next(8, 14), random.Next(1, Bag.Places), random.Next(2) == 0, pc.Body);
+                case 8: return guest.SortBag(pc.Body);
+                case 9: return guest.Make(random.Next(3), pc.Body);
+                case 10: return guest.Mark(random.Next(8, 14), random.Next(2) == 0, pc.Body);
+                default: return guest.Wear(random.Next(1, 14), pc.Body);
+            }
         }
     }
 }
