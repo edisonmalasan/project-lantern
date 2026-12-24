@@ -248,6 +248,93 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(HitRefusal.None, host.Kick(Ben, stone, Anna, world, now + 1.3));
         }
 
+        // Her swing with the Street Lamp has left it standing in column 12.
+        private void Planted()
+        {
+            bag.Put(4, new Stack(ItemKind.StreetLamp, 1));
+            Assert.AreEqual(HitRefusal.None, host.Plant(Anna, Use(90, ItemKind.StreetLamp), world, new Spot(12, 1), null, Seen(), 90.2));
+        }
+
+        private int PullOut(double now)
+        {
+            Assert.AreEqual(HitRefusal.None, host.Use(
+                new Blow(Anna, ++uses, ItemKind.StreetLamp, ItemKind.StreetLamp, 10.5f, 1.4f, 1, 0, now, 2), bag, Seen(), now, out _));
+            return uses;
+        }
+
+        [Test]
+        public void APullOutThatKicksItTakesTheLampUp()
+        {
+            Planted();
+            double now = Whistling();
+
+            Assert.AreEqual(HitRefusal.None, host.Kick(Anna, PullOut(now), Anna, world, now + 0.05));
+
+            Assert.AreEqual(HelperMood.Flies, Kettle.Mood);
+            Assert.IsNull(host.Lamps.Of(Anna));
+            Assert.AreEqual(HitRefusal.None, host.Pull(Anna, uses, now + 0.1), "It is up already: the same blow.");
+        }
+
+        [Test]
+        public void APullOutWithoutItsLampKicksNothing()
+        {
+            Planted();
+            double now = Whistling();
+            int use = PullOut(now);
+            Assert.AreEqual(HitRefusal.None, host.Recall(Anna, bag));
+
+            Assert.AreEqual(HitRefusal.NothingThere, host.Kick(Anna, use, Anna, world, now + 0.05));
+
+            Assert.AreEqual(HelperMood.Whistles, Kettle.Mood);
+        }
+
+        [Test]
+        public void AKickThatIsRefusedLeavesTheLampStanding()
+        {
+            Planted();
+            Out();
+
+            Assert.AreEqual(HitRefusal.NothingThere, host.Kick(Anna, PullOut(101), Anna, world, 101.05), "It does not whistle.");
+
+            Assert.IsNotNull(host.Lamps.Of(Anna));
+        }
+
+        [Test]
+        public void AStoneThatIsGoneKicksNothing()
+        {
+            double now = Whistling();
+            // Between two walls it has broken within a second, right by the Kettle.
+            for (int y = 1; y <= 3; y++)
+                world[new Spot(7, y)] = world[new Spot(11, y)] = new Block(BlockKind.Stone);
+            int stone = Friends(now, ItemKind.NineSkips);
+
+            Assert.AreEqual(HitRefusal.TooFar, host.Kick(Ben, stone, Anna, world, now + 4));
+        }
+
+        [Test]
+        public void AStoneThatAnotherHasBattedKicksNothingForItsThrower()
+        {
+            double now = Whistling();
+            // Thrown from beyond it and on, away from it; then she bats it back past it.
+            int stone = Friends(now, ItemKind.NineSkips, x: 14.5f);
+            int bat = Use(now + 0.1, ItemKind.StrayHand, x: 17f);
+            Assert.AreEqual(HitRefusal.None, host.Bat(Anna, bat, Ben, stone, 0, 17f, 1.6f, -1f, 0f, true, now + 0.2, 0,
+                world, now + 0.2, out _));
+
+            Assert.AreEqual(HitRefusal.TooFar, host.Kick(Ben, stone, Anna, world, now + 0.7));
+        }
+
+        [Test]
+        public void OnlyTheBatonInYourHandSendsIt()
+        {
+            bag.Put(4, new Stack(new Thing(ItemKind.StrayHand, 0, Tuning.None, 0, ItemKind.WalkingKettle), 1));
+            Out();
+            Assert.AreEqual(HitRefusal.None, host.Use(new Blow(Anna, ++uses, ItemKind.StrayHand, ItemKind.WalkingKettle,
+                10.5f, 1.4f, 1, 0, 101), bag, Seen(), 101, out _));
+
+            Assert.AreEqual(HitRefusal.UnknownUse, host.Order(Anna, uses, world, new Spot(15, 1), Seen(), 101.3));
+        }
+
         [Test]
         public void ItsHitsGiveNoLightAndTakeMoreOfAnOpenTarget()
         {

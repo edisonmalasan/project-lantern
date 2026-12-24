@@ -174,6 +174,8 @@ namespace Lantern.Rules
         public float X { get; private set; }
         public float Y { get; private set; }
         public bool FacesLeft { get; private set; }
+        /// <summary>Whether it has come out. Until then it is nowhere, and nobody is shown it.</summary>
+        public bool IsOut => placed;
         public Body Body => new Body(X, Y, Kind.Width, Kind.Height);
 
         public HelperMood Mood =>

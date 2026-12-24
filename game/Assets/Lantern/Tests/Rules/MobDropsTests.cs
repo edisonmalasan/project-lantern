@@ -109,6 +109,10 @@ namespace Lantern.Tests.Rules
             int all = MobDrops.LinesOf(MobKind.Trundler).Count;
 
             Assert.AreEqual(1, Lines(true, Player(101f, true), Player(110f, true)));
+            // With nobody near at all it is coins only too: nobody earns a World's finds while away.
+            Assert.AreEqual(1, Lines(true));
+            Assert.AreEqual(1, Lines(true, Player(400f, false)));
+            Assert.AreEqual(all, Lines(false));
             Assert.AreEqual(ItemKind.None, MobDrops.LinesOf(MobKind.Trundler, true, mob, new[] { Player(101f, true) })[0].Item);
             Assert.AreEqual(all, Lines(false, Player(101f, true)), "A player's own blow leaves all of it.");
             Assert.AreEqual(all, Lines(true, Player(101f, true), Player(110f, false)), "One near moved.");

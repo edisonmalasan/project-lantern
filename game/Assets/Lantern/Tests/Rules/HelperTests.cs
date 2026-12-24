@@ -866,6 +866,62 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlockPutWhereItSitsDoesNotSteamItAfterAGhost()
+        {
+            Called();
+            fallen = true;
+            owner = At(50.5f, 8f);
+            Put(19, 1);
+
+            Run(1);
+
+            Assert.IsEmpty(steams);
+            AssertAt(19.5f);
+
+            // Up again it comes out by the ordinary rules.
+            fallen = false;
+            owner = At(20.5f);
+            Step();
+            Assert.AreEqual(1, steams.Count);
+            AssertAt(21.5f);
+        }
+
+        [Test]
+        public void YouFallBeforeItIsOutAndItComesWhenYouAreUp()
+        {
+            kettle = helpers.Call(Anna, HelperKind.WalkingKettle);
+            fallen = true;
+
+            Run(1);
+
+            Assert.IsEmpty(steams);
+            Assert.IsFalse(kettle.IsOut);
+
+            fallen = false;
+            Step();
+            Assert.IsTrue(kettle.IsOut);
+            AssertAt(19.5f);
+        }
+
+        [Test]
+        public void YouFallWhileItFliesAndItsOrderEnds()
+        {
+            Called();
+            Boil();
+            mobs.Clear();
+            kettle.Order(new Spot(27, 1), now);
+            Assert.IsTrue(kettle.Kick(1f, 0f, now));
+
+            // Down and up again before it lands.
+            fallen = true;
+            Step();
+            fallen = false;
+            Run(4);
+
+            AssertAt(19f);
+        }
+
+        [Test]
         public void ABlockPutWhereItIsAndItComesOut()
         {
             Called();
