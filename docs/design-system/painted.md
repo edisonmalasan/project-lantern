@@ -1,0 +1,77 @@
+# How a painted creature becomes game art
+
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A plan. Nothing of it has been tried;** the first try is [the Hill Ram](test-hill-ram.md).
+
+**My recommendation: mixed.** Creatures, bosses and far views painted. Players, warnings, signs and the display stay drawn as code. Ground and furniture stay for now. **Only if the Hill Ram passes its test.** If it fails, creatures are drawn as code from the same new ideas.
+
+## (a) What the painter delivers
+
+One picture of the whole creature is not enough: it cannot move. For each creature:
+
+| | Rule |
+|---|---|
+| **1. The master** | The whole creature from the side, facing **right**, standing at rest, nothing cut off. It decides how everything looks |
+| **2. The parts** | Every part that moves alone, apart from all others, with a gap of at least 40 pixels. Turned as in the master |
+| **Joints** | The hidden end of a part is painted too, as a round end that reaches past the joint by half the part's width. Where something lies over the body, **the body underneath is finished** |
+| **Clear ground** | Real transparency if the tool gives it. Otherwise flat magenta `#ff00ff`, with no shadow, glow or floor. Nothing in the creature may be magenta, so what is left of it can be found by a script |
+| **Light** | From the upper left and in front, soft, neutral daylight. No light from below or behind, no shadow of one part on another, no shadow on the ground |
+| **Turning** | A part that turns far (leg, horn) gets weak shading, or its light turns with it. A creature that turns round is mirrored, so its light changes sides. With soft light I expect nobody to notice; the test shows it |
+| **Outline** | Dark `#0b111b` all round, uneven like a brush, 3 to 5 pixels in the finished file. Inner lines thinner. Never a pale line or a glow outside |
+| **Size** | One unit is one Block is 100 in the drawings. **The finished file has 160 pixels for a Block,** like our other Mobs, because a 2560 screen shows 103. Painted at least twice as large. Bosses higher than 6 Blocks: 100 pixels for a Block |
+| **Brightness** | As it should look at noon. The game makes it dark by itself. What shines (eyes, windows) is a part of its own |
+| **Never painted** | The danger: glowing horns, teeth, waves. That is code, so that every warning keeps its exact colour and size |
+
+**Then our side:** cut out, clean the edge, scale, lay on a sheet with its list (`PictureSheet`), set the joints, write the attitudes, check. `poses.json` already does this for six Mobs, with 1 to 6 parts each.
+
+**What stiff parts cannot do well:** jelly, water and cloth. They need more than turning:
+
+- **Gulp:** the whole drop is squashed by code; what it swallowed is a part inside that lags behind. Should work.
+- **Coats and bandages:** three to five overlapping strips that swing, as the players' coats do.
+- **Great-Uncle Gulp:** a pond that heaves needs a skin that bends. That is new work for the Lead Programmer, and I would not promise it before it is tried.
+
+## (b) How it stays the same creature
+
+1. **The master is law.** It goes along with every request as a picture, not as words. No part is asked for without it.
+2. **As few pictures as possible.** Parts that touch each other come on one sheet, in one go.
+3. **Far legs and the second horn are the near ones,** made darker by code. What is not painted twice cannot differ.
+4. **We set size and place.** An image tool does not keep exact measures. Each part is scaled to fit the master laid underneath.
+5. **Hurt and beaten** are pieces that fall off or lie on top, not a second painting of the whole.
+6. **What does not match is painted again alone,** at most three times. After that the part is made simpler or drawn by us.
+7. **One sheet of samples for each land** (its earth, leaf, stone, wood, eye) comes first and goes along with each request, so that its creatures belong together.
+
+**Honest:** points 1 to 4 are how I would do it. Whether the tool obeys well enough is exactly what we do not know.
+
+## (c) What is drawn already
+
+The list of the first World has 216 names now.
+
+| What | Names | Beside paintings |
+|---|---|---|
+| **The four players** | – | **Stay code.** The two paintings from the user's art audition show nearly the same figures: dark outline, flat dark coat, living flame. Flame height, health, weapons and every attitude depend on the code. They get finer brush texture at most |
+| **Warnings, attacks, thread, hooks** | – | **Never painted.** They must be exact and plain, and louder than all else |
+| **Weapons in the hand, small signs, display** | 38 and the display | **Stay code.** They must match the players and be read at once |
+| **Icons** | 55 | Stay. Small and clear beats painted |
+| **Ground, edges, pieces** | 47 | **Stay for now.** They must join themselves without a seam in every direction, which image tools do badly. Then perhaps more brush texture by code |
+| **What stands in the World** | 46 | Stay for the first World. A few large ones (tree, forge) may be painted later if they look poor beside creatures |
+| **The six Mobs of the city** | 30 | **To be painted again, last.** They work and can be played as they are. The Meadow first |
+| **The Bell** | – | Stays until the first painted boss is in. Then compare |
+| **Far views** | – | **Best use of painting,** new lands first: they hardly move and have no joints. Only their left and right ends must meet |
+
+**The danger of mixing** is that creatures look pasted onto the ground. What holds them together: the same dark outline, the same light from the upper left, the same grey values, and the game's own light over everything. The test looks for it.
+
+## (d) The price
+
+| | Painted | Drawn as code | Mixed |
+|---|---|---|---|
+| **How it looks** | Richest: fur, bark, leaves | Clear, but flatter. The user has just called my sketches plain; I think that was more the ideas than the paint | Rich where one looks, clear where one must |
+| **For one Mob** | A master and about 4 sheets, about 20 parts to cut and check | One script, any number of parts, no cutting | As painted |
+| **A change later** | Paint again, cut again, check again | Change a number | Depends on the thing |
+| **Made again from nothing** | No: the same words give another picture. **Masters and cut parts must be kept in the repo** | Always | Partly |
+| **What is thrown away** | Nearly all of 216 names, and the players | The four concept pictures | The six city Mobs, later |
+| **Risk** | The same creature looks different; moving parts tear | A little dull | The join between both |
+
+- **How long:** I do not know, and will not guess. The Hill Ram counts the tries and the hands' work for one Mob. Multiply that by the list before anybody promises a date.
+- **Fewer, better creatures** is the likely price. With about 20 parts each instead of 5, a land will not get all its creatures at once.
+- **Steam** asks us to state AI-made pictures in the game, and shows it on the store page ([what we found](../research/concept-competitors-and-name.md)). That concerns what is drawn already as well. How far such pictures can be protected as ours is not checked. Both are for the user to know before many are made.
+
+**The more important half is not the paint.** Of the seven questions, six are about the idea, the outline and how it moves. A strange creature drawn as code beats an ordinary one painted. So the new sheets of the Game Designer count in either case.

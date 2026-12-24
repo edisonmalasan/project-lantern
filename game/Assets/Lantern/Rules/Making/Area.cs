@@ -23,7 +23,10 @@ namespace Lantern.Rules
         public int ColumnsFrom(Area other) => other.X > X ? other.X - Right - 1 : X - other.Right - 1;
 
         /// <summary>The same, larger by this many Spots on every side.</summary>
-        public Area Around(int spots) => new Area(X - spots, Y - spots, Width + 2 * spots, Height + 2 * spots);
+        public Area Around(int spots) => Around(spots, spots);
+
+        /// <summary>The same, larger by so many Spots to each side, and up and down.</summary>
+        public Area Around(int across, int up) => new Area(X - across, Y - up, Width + 2 * across, Height + 2 * up);
 
         public override string ToString() => $"({X}, {Y}) to ({Right}, {Top})";
     }

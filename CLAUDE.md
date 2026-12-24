@@ -198,6 +198,16 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. What a thief holds is in its owner's `Owed`, so it is saved, and `Leave` gives it back by itself: after that `Thefts.Holds` says no, and the thief's `ThiefMind` needs `GaveBack`.
 - A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
 
+### Which land a place is
+
+`docs/sandbox/lands.md`, "Which land a place is" and "Which Mobs come there". All in `Lantern/Rules`; the game does not use it yet.
+
+- A new land is a number at the end of `LandKind`, a line in `LandTable.Real` (its line, how many are needed, which Blocks and objects count) and, for its Mobs, a list in `MobLists.Real`. No code. The numbers of `LandKind` are saved and sent: never change one.
+- No land is ever sent. `LandTable.Real.At(world, objects, spot)` counts it afresh, for whatever the Host decides: a Mob by the Spot where it appears, a fish by the float. For picture, sky and music each PC has one `LandShown` for its player: call `Look` every `LandShown.Every` seconds; null means that the picture waits. On a Guest's PC give it `WorldGuest.Ground`.
+- An evil lies on top of a land: `LandHere` has both.
+- The World maker sets `World.LowestGround` and the fixed places (`World.Fix`) before anybody comes in; a Guest hears them only then. What lies high up or deep down, such as islands, is a fixed place across the whole width; a smaller one inside it wins. Today's Worlds and all older files are the Sunk City everywhere.
+- At each try of `SpawnClock`: take a Spot, `MobLists.Real.Draw(...)` with its land and `MobLists.TimeAt`, then `Mob.MayComeIn` and `MobSpawning.MayAppear` for the Mob that was drawn. If it cannot come, call `FoundNoPlace`; the next try draws anew.
+
 ### Falling in a World of Blocks
 
 The rules of [falling](docs/sandbox/modes-and-together.md#2-falling) in `Lantern.Rules`, for the Host. The game does not use them yet; Falling and getting up, above, is what it does today.
