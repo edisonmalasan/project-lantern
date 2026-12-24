@@ -34,11 +34,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 
 ## 2. Open questions
 
-**Open**
-
-| # | The question | Whose |
-|---|---|---|
-| **Q17** | **Crumb's words.** What Crumb points to is decided ([the first two hours](first-two-hours.md)): after a room, brass and a Forge 2; then Old Hush; then, until step 3, the ringing wood and the flashing hill in the Dunes. And a rumour of its own for Great-Uncle Gulp, who likes to be fed. How does Crumb say it, in 12 words each? | Writer |
+**Open:** none.
 
 **Answered.** The rule stands in the linked sheet.
 
@@ -59,6 +55,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | Q20 | [The lands recipe](ticket-lands-maker.md): five lands in 800 × 240, in five slices |
 | Q21 | [Sand and rubble fall](ticket-lands-maker.md#ticket-2d-rules-sand-and-rubble-fall-q21) straight down, a column at a time. The Lead Programmer checks the messages and saving when 2d starts |
 | Q16 | An old World opens, and its time runs. Crumb, Peg, the crooked house and the lands do not come to it. New Worlds are only 800 × 240 |
+| Q17 | Crumb's words are written: [the way](people-and-firsts.md#the-way-to-the-ending), with Great-Uncle Gulp among [the rumours](people-and-firsts.md#rumours-everything-beside-the-way), and [the two signposts](words-step-1.md#the-signposts-at-the-borders-of-the-long-meadow-step-2) |
 | Q18 | Which recipes of stage 2 wait: [the table](crafting-and-home.md#6-everything-else-you-can-make) |
 | Q19 | One version of the saved file for each ticket that adds to it, its number given when it is merged |
 
