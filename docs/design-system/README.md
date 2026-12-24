@@ -24,16 +24,16 @@ Approved by the user on 2026-12-24 ([the drawings](../concepts/heads/README.md))
 
 | | Mask | Flame | Highest point at rest and full health, above the feet | Of that, flame above the mask |
 |---|---|---|---|---|
-| **Wick** | Round brow with hour marks | Wild, swept back, one tongue higher than the others | 1.5 | 0.55 |
+| **Wick** | Round brow with hour marks | Wild, swept back, one tongue higher than the others | 1.5 | 0.52 |
 | **Reed** | Long and narrow, a point above and below | One tall spire, a smaller one beside it | 1.9 | 0.65 |
 | **Tallow** | A notched wheel, wider than high | A mane all round, short and broad | 1.15 | 0.3 |
-| **Glim** | Half a mask that sweeps back | One long comet tail to the back, two short tongues under it | 1.3, and 0.9 back from the middle | 0.35 |
+| **Glim** | Half a mask that sweeps back | One long comet tail to the back, two short tongues; the lowest shows between mask and coat | 1.3, and 0.8 back from the middle | 0.31 |
 
-**Every mask must go with every flame.** When making a character both are chosen freely. So all flames grow from the same three points behind the mask (the middle of the brow and the two temples), and the height of body and coat belongs to the mask. The four above are the ones we show. All heights are targets in Blocks, until they are measured in the finished drawing.
+**Every mask must go with every flame.** When making a character both are chosen freely. So all flames grow from the same three points behind the mask (the middle of the brow and the two temples), and the height of body and coat belongs to the mask. The four above are the ones we show. Heights are in Blocks, measured in sheet 1 (standing, full health, without sparks: they do not count and may be cut off by a roof).
 
 **The mask**
 - Dark metal, lightness 0.48 at most in OKLab, like the coats. Never pale. One bright edge in the player's colour, 1.5 pixels at game size.
-- Never horned: seen as a black shape without its flame, nothing stands up in a pair, and no point is longer than a quarter of the mask. Reed's has one point in the middle. Glim's tail runs back and down, not up.
+- Never horned: seen as a black shape without its flame, nothing stands up in a pair, and no point is longer than a quarter of the mask. Reed's has one point in the middle, Glim's one short tip that points straight back. The fire keeps to it too: no two points left and right of the middle, also at the last flame.
 - At game size only the outline, the edge and the eyes are left. So the four differ in outline, and at most three marks lie inside, none of them near the eyes.
 - **The eyes** are the brightest thing in the mask: nearly white, at least 5 pixels high and 3 wide at game size, with dark metal of at least 2 pixels all round. They sit at the same place in the mask in every pose and are never stretched with the flame.
 

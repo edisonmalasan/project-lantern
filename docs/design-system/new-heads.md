@@ -6,6 +6,8 @@ For the Artist, by the Art Director, 2026-12-24. The rules are in [README.md](RE
 
 ## Sheet 1: the four, standing
 
+**PASS by the Art Director, 2026-12-24:** `pictures/heads-1.png`, branch `art/masks-sheet-1`, 65e6e77. **Now it waits for the user's look;** sheet 2 does not begin before that. What follows is the brief it was drawn from.
+
 One picture of 1920 x 1080. All at game size: 77 pixels for a Block, the figure at 0.8.
 
 1. **Black shapes:** the four with flame at full health; the four at the last flame; the four masks alone without flame.
@@ -35,6 +37,7 @@ I looked at it at game size on all six grounds. The players are seen on every on
 - The other nine poses, and a new one: **bent forward in a gap 1 Block high.**
 - The flame at five, three and one flames of health; ducking under a roof 2 Blocks and 1.5 Blocks high.
 - The four Ghosts: floating, and half revived.
+- Eyes at rest are a little stern already, so "fierce" must be clearly another shape. The hand's distance from the middle of the body, measured in the leaning poses (standing: 0.44).
 - Two masks with each other's flame, to prove that they can be chosen freely.
 - One brow plate in its three widths on the four masks, and one hat, to prove the rule about what is worn. More are not drawn now.
 
