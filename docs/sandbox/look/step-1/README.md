@@ -7,15 +7,14 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 <!-- count -->
 | Group | Names | Pictures with all frames |
 |---|---|---|
-| (a) Large drawings | 9 | 9 |
-| (a) Edge sheets | 7 | 364 |
+| (a) Large drawings | 10 | 10 |
+| (a) Edge sheets | 8 | 416 |
 | (a) Single pieces of ground | 26 | 64 |
 | (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
 | (d) Six Mobs | 30 | 54 |
 | (f) Weapons and tools in the hand | 31 | 48 |
 | (g) Small signs | 6 | 14 |
-| Later: natural timber | 2 | 53 |
 | **All** | **212** | **739** |
 <!-- /count -->
 
@@ -62,13 +61,18 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `ground-brass` | Brass ore: bent scraps, packed | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #51 | Looks like today's vein. Repeats every 8 Blocks, so it is there twice each way |
 | `ground-cold-iron` | Cold iron ore: straight needles, pale and dull | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | New look. Told from brass by shape. Repeats every 8 |
 | `ground-frame` | Old wall, which nobody can dig: large cut stones with iron clamps | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #50 | New look. Not in the brief, but the Belfry and the World's edge are made of it. Repeats every 8 |
+| `ground-timber` | Natural timber: the crushed beams of a sunk house | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look, drawn again at 80. The first World has none: its houses show `built-timber` |
 | `ground-wall` | Natural back wall: folds, no joints, no pale line | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | New as a drawing |
 | `ground-wall-built` | Built back wall: plain boards that lie flat, darker and softer than the Blocks in front | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet |
 <!-- /drawings -->
 
 ![All of group (a) put together](ground-group.png)
 
-**Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, stone, brass ore, hard stone, cold iron ore, old wall.
+**Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, timber, stone, brass ore, hard stone, cold iron ore, old wall.
+
+![Natural timber beside silt, stone and what players build from it, lit and with no lamp near](timber-group.png)
+
+**Natural timber** is not in the first World. A side of it is the ends of beams: straight, one of them standing back, and at some looks a single splinter. Never a row of points, which is the sign of a Slam. Built timber has pegs and even joints.
 
 ### The edges
 
@@ -94,6 +98,7 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `edge-ore` | Edge of ore: the dark socket round any ore, unbroken pale line on tops | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-frame` | Edge of frame: dead straight, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #50 |  |
 | `edge-wall` | Edge of wall: torn edge of the back wall, no pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
+| `edge-timber` | Edge of timber: straight, ends of beams stand back in steps, a splinter here and there, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 <!-- /edges -->
 
 ![Tops, slopes, steps and holes of each kind](edges.png)
@@ -107,7 +112,7 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 5. **The dark crack between two kinds is in the mask:** red (and green) says how much is ground, blue says the same without a dark rim. Where red is full and blue is not, darken the drawing by 0.8. Around ore the rim is broad: that is its socket. Whoever needs only the mask reads red.
 6. **Beside a slope there is no inner corner:** if the neighbour at the side, or above or below, is a slope, use nothing there.
 7. The torn edge of the back wall works the same way, where a wall Block meets one without a wall.
-8. All seven sheets have the same places, so one list serves them all. Keep it so.
+8. All eight sheets have the same places, so one list serves them all. Keep it so.
 9. All lines are drawn after all ground.
 10. The shadow on the back wall is how much ground lies round a place, blurred about a Block wide. Taking the distance to the nearest ground instead gives rays like a star.
 11. Which of the three looks: by the place of the Block, never by chance, so that all PCs show the same.
@@ -401,18 +406,7 @@ Made by [small.mjs](small.mjs), sheet `small`. All shine by themselves, so that 
 | `rarity-mark` | On a dropped thing, where the frame is too small: Ticking, Chiming, Striking, Midnight, Thirteenth | 0.3 x 0.3 | 48 x 48 | middle | 5 | own light | #51 | Still has none: it just lies there |
 <!-- /signs -->
 
-## Later, after the four groups
-
-Needed in step 1 too, and drawn after (d), in this order. Sizes are a first guess.
-
-### Natural timber
-
-<!-- later-ground -->
-| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
-|---|---|---|---|---|---|---|---|---|
-| `ground-timber` | Natural timber: crushed beams | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look. The first World has none: its houses show `built-timber` |
-| `edge-timber` | Its edge: cornered, splinters, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 |  |
-<!-- /later-ground -->
+## Not in this list
 
 Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. Tallow and Glim, the other two of the four lamps, are drawn in the design system but have no parts in the game yet.
 
@@ -426,6 +420,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. Of group (f) 25 of 31. With them now: the other six, and group (g).
+**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. Of group (f) 25 of 31. With them now: the other six, group (g), and natural timber.
 
-**Next:** natural timber.
+**Next:** nothing. Every name on the list is drawn; what comes back is drawn again.

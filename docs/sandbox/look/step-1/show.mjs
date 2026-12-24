@@ -8,6 +8,7 @@
 //   node docs/sandbox/look/step-1/show.mjs mobs      group (d), in every pose, and how their dangers look to colour-blind eyes
 //   node docs/sandbox/look/step-1/show.mjs hand      group (f), held, in a blow and in use
 //   node docs/sandbox/look/step-1/show.mjs small     group (g), where they are used and without colour
+//   node docs/sandbox/look/step-1/show.mjs timber    natural timber, beside silt, stone and what is built from it
 //   node docs/sandbox/look/step-1/show.mjs view-day  the view behind the World on one whole screen; view-dim: the same in the Dim; view-clock: high up; view-cave: through a hole
 //   node docs/sandbox/look/step-1/show.mjs again     what was returned and is shown again
 //   node docs/sandbox/look/step-1/show.mjs sight     what must be found quickly, for colour-blind eyes
@@ -224,6 +225,18 @@ const sheets = {
     copy(lit, 200, 130, 300, 135, 0, 664, 2); copy(lit, 480, 150, 540, 120, 600, 664, 2); copy(lit, 1030, 170, 490, 70, 0, 938, 2); copy(lit, 1545, 72, 375, 70, 1000, 938, 2);
     for (const [t, x, y] of [['Lit. The thread holds a Mob', 1.6, 0.15], ['Pings: here, Come, Wait, Help, Look; half as large in a boss fight', 6, 0.15], ['Dropped things: Still, Ticking, Chiming, Striking, Midnight, Thirteenth', 13, 0.15], ['Burning, Open', 19.4, 0.15], ['To a friend', 21.9, 0.15], ['No lamp near', 0.2, 2.9], ['Without colour', 0.2, 5.65], ['Twice as large', 0.2, 8.4]]) words.push([x * B, y * B, t, 12, '#efe8d8']);
     finish('small-group', words);
+  },
+  /** Natural timber: tops, slopes, steps, holes and undersides, where it meets silt and stone, and beside what players build from it. Lit, then with no lamp near. */
+  timber() {
+    const rows = ['ttttt..........tttt######', 'tttt............ttt######', '.tt..............tt.#####', '....................#####', '..........tt.............', '...................t.....', 'tttt..............ttt....', 'ttttt...tt.......ttttt...', 'ttttttttt.tttttttttttsss', 'sttttttttttttt.ttttttsss', 'ssstttt##ttttttttsstt####', 'sssss####tttttssssss#####', 'ssss######ttsssssss######'].map(r => r.slice(0, 24)), cut = 540, words = [];
+    for (const bright of [true, false]) {
+      const s = new Scene(rows, { inside: 4.5, slopes: [[4, 7, 'bl'], [17, 7, 'br'], [21, 7, 'bl']], lamps: bright ? [lamp(5, 3), lamp(13, 6), lamp(21, 4)] : [] });
+      for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) { s.piece('ground', `built-timber-${1 + (x + 2 * y) % 3}`, 12 + x, 8 - y, { brown: true }); if (y === 2) s.piece('ground', 'cap-timber', 12 + x, 6, { brown: true }); }
+      s.soft(6.4, 7.2, 1.4, light(token.wick), 0.1); s.figure('wick', 6.4, 8, 1); s.figure('reed', 11, 8, 1);
+      for (let y = 0; y < cut; y++) for (let x = 0; x < W * 3; x++) page[((bright ? 0 : cut) + y) * W * 3 + x] = s.rgb[(y + 300) * s.wide * 3 + x];
+    }
+    for (const [t, x, y] of [['Natural timber', 0.4, 0.3], ['Built from it', 12.6, 0.85], ['No lamp near', 0.4, 7.05]]) words.push([x * B, y * B, t, 14, '#efe8d8']);
+    finish('timber-group', words);
   },
   /** What was returned and is shown again, lit and with no lamp near, at true size and twice as large. */
   again() {

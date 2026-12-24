@@ -24,11 +24,13 @@ export const drawings = [
   whole('brass', 'Brass ore: bent scraps, packed', 16, '38, 51', 'Looks like today\'s vein. Repeats every 8 Blocks, so it is there twice each way'),
   whole('cold-iron', 'Cold iron ore: straight needles, pale and dull', 16, '38, 46', 'New look. Told from brass by shape. Repeats every 8'),
   whole('frame', 'Old wall, which nobody can dig: large cut stones with iron clamps', 16, '38, 50', 'New look. Not in the brief, but the Belfry and the World\'s edge are made of it. Repeats every 8'),
+  whole('timber', 'Natural timber: the crushed beams of a sunk house', 16, '38', 'Chosen look, drawn again at 80. The first World has none: its houses show `built-timber`'),
   whole('wall', 'Natural back wall: folds, no joints, no pale line', 16, '38', 'New as a drawing'),
   whole('wall-built', 'Built back wall: plain boards that lie flat, darker and softer than the Blocks in front', 16, '38, 46', 'For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet')
 ];
 const EDGES = [['stone', 'cornered, chips, unbroken pale line on tops'], ['silt', 'round, crumbs, broken pale line'], ['rubble', 'round stones stick out, broken pale line'],
-  ['hard', 'straight, long facets, unbroken pale line'], ['ore', 'the dark socket round any ore, unbroken pale line on tops'], ['frame', 'dead straight, unbroken pale line'], ['wall', 'torn edge of the back wall, no pale line']];
+  ['hard', 'straight, long facets, unbroken pale line'], ['ore', 'the dark socket round any ore, unbroken pale line on tops'], ['frame', 'dead straight, unbroken pale line'], ['wall', 'torn edge of the back wall, no pale line'],
+  ['timber', 'straight, ends of beams stand back in steps, a splinter here and there, unbroken pale line']];
 /** One edge sheet: 4 quarters of a Block x 4 cases x 3 looks, and 4 slopes. The rules of the Lead Programmer for them are in the README. */
 export const QUARTERS = ['tl', 'tr', 'bl', 'br'], CASES = ['outer', 'inner', 'side', 'level'], LOOKS = 3, SLOPES = ['slope-tl', 'slope-tr', 'slope-bl', 'slope-br'];
 export const edgeNames = [...QUARTERS.flatMap(q => CASES.flatMap(c => [1, 2, 3].map(k => `${q}-${c}-${k}`))), ...SLOPES], EDGE_PIECES = edgeNames.length;
@@ -148,10 +150,6 @@ export const hand = [
   h('hand-doorknocker', 'Doorknocker: the face, on the fist', 0.45, 0.6, [0.12, 0.32], '54', { note: UP }), p('hand-doorknocker-ring', 'Its ring: hangs, and flies forward with each knock', 0.5, 0.55, HANG, '54', { note: '0,0 is its joint in the mouth, 0.07 from the top' }), l('door-of-light', 'The door it opens in its target', 0.5, 1, '54', { own }),
   l('kettle', 'Walking Kettle: usual, whistling', 1, 1, '56', { frames: 2 }), p('kettle-leg', 'One leg', 0.3, 0.45, HANG, '56', { note: '0,0 is the hip, 0.05 from the top' })
 ];
-export const laterGround = [
-  whole('timber', 'Natural timber: crushed beams', 16, '38', 'Chosen look. The first World has none: its houses show `built-timber`'),
-  p('edge-timber', 'Its edge: cornered, splinters, unbroken pale line', 1, 1, MIDDLE, '38', { ...G, frames: EDGE_PIECES })
-];
 const DISC = 'White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game\'s, in the free rim';
 export const signs = [
   l('sign-burning', 'Burning: a flame with two tongues', 0.5, 0.5, '49', { own, note: DISC }), l('sign-open', 'Open: a small open door', 0.5, 0.5, '54', { own, note: DISC }), l('thread-on-mob', 'Where the thread holds a Mob: a knot of it', 0.5, 0.5, '48', { own, note: 'In the thread\'s own colour. It turns with the thread, which comes from the left' }),
@@ -160,12 +158,11 @@ export const signs = [
 
 // ---------------------------------------------------------------- To the README
 const many = list => list.reduce((n, q) => n + (q.frames ?? 1), 0), px = (q, v) => q.name.startsWith('edge-') ? 80 : Math.round(v * q.per / 4) * 4;
-const later = [...laterGround];
 const row = q => `| \`${q.name}\` | ${q.shows} | ${q.spots ? q.spots + ' | ' : ''}${q.w} x ${q.h} | ${px(q, q.w)} x ${px(q, q.h)} | ${q.at} | ${q.frames} | ${q.own ? 'own light' : 'lit'} | ${q.tickets.split(', ').map(t => '#' + t).join(' ')} | ${q.note} |`;
 const table = (list, spots) => [`| Name | Shows | ${spots ? 'Spots | ' : ''}Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |`, `|---|---|${spots ? '---|' : ''}---|---|---|---|---|---|---|`, ...list.map(row)].join('\n');
 export const tables = () => ({
-  count: ['| Group | Names | Pictures with all frames |', '|---|---|---|', ...[['(a) Large drawings', drawings], ['(a) Edge sheets', edges], ['(a) Single pieces of ground', pieces], ['(b) What stands in the World', stands], ['(c) Icons', icons], ['(d) Six Mobs', mobs], ['(f) Weapons and tools in the hand', hand], ['(g) Small signs', signs], ['Later: natural timber', laterGround]].map(([n, l]) => `| ${n} | ${l.length} | ${many(l)} |`), `| **All** | **${[drawings, edges, pieces, stands, icons, mobs, hand, signs, later].reduce((n, l) => n + l.length, 0)}** | **${[drawings, edges, pieces, stands, icons, mobs, hand, signs, later].reduce((n, l) => n + many(l), 0)}** |`].join('\n'),
-  drawings: table(drawings), edges: table(edges), pieces: table(pieces), stands: table(stands, true), mobs: table(mobs), hand: table(hand), signs: table(signs), 'later-ground': table(laterGround),
+  count: ['| Group | Names | Pictures with all frames |', '|---|---|---|', ...[['(a) Large drawings', drawings], ['(a) Edge sheets', edges], ['(a) Single pieces of ground', pieces], ['(b) What stands in the World', stands], ['(c) Icons', icons], ['(d) Six Mobs', mobs], ['(f) Weapons and tools in the hand', hand], ['(g) Small signs', signs]].map(([n, l]) => `| ${n} | ${l.length} | ${many(l)} |`), `| **All** | **${[drawings, edges, pieces, stands, icons, mobs, hand, signs].reduce((n, l) => n + l.length, 0)}** | **${[drawings, edges, pieces, stands, icons, mobs, hand, signs].reduce((n, l) => n + many(l), 0)}** |`].join('\n'),
+  drawings: table(drawings), edges: table(edges), pieces: table(pieces), stands: table(stands, true), mobs: table(mobs), hand: table(hand), signs: table(signs),
   icons: ['| Name | In the code | Ticket | Name | In the code | Ticket |', '|---|---|---|---|---|---|', ...Array.from({ length: Math.ceil(icons.length / 2) }, (_, i) => [icons[i], icons[i + Math.ceil(icons.length / 2)]].map(q => q ? `| \`${q.name}\` | ${q.code} | ${q.tickets.split(', ').map(t => '#' + t).join(' ')} ` : '| | | ').join('') + '|')].join('\n'),
   poses: ['| Mob | Usual | Warning | Attack | Rest |', '|---|---|---|---|---|', ...POSES.map(q => `| ${q.join(' | ')} |`)].join('\n')
 });
@@ -177,7 +174,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     text = text.replace(found, (_, a, b) => a + body + '\n' + b);
   }
   writeFileSync(file, text);
-  const all = [...drawings, ...edges, ...pieces, ...stands, ...icons, ...mobs, ...hand, ...signs, ...later], twice = all.map(q => q.name).filter((n, i, l) => icons.every(k => k.name !== n) && l.indexOf(n) !== i);
+  const all = [...drawings, ...edges, ...pieces, ...stands, ...icons, ...mobs, ...hand, ...signs], twice = all.map(q => q.name).filter((n, i, l) => icons.every(k => k.name !== n) && l.indexOf(n) !== i);
   if (twice.length) throw new Error('Twice in the list: ' + twice);
   console.log(`${all.length} names, written into README.md`);
   if (process.argv.includes('--check')) {
