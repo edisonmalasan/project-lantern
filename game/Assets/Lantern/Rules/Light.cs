@@ -3,16 +3,34 @@ using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
+    /// <summary>
+    /// How bright each Spot of one rectangle of a World is, as whole numbers. It is what you see, not the Light a
+    /// Lantern Spirit spends. Every PC works it out for itself and gets the same: it is never sent.
+    ///
+    /// Light walks from Spot to Spot, also on a slant and round corners, and a Spot has the brightest of what reaches
+    /// it, never the sum. A Block takes five times what air takes as the light leaves it, so the first Block of ground
+    /// is lit like the air beside it and what is behind sinks into the dark. A back wall takes nothing; it only stops
+    /// daylight from being born there.
+    ///
+    /// It remembers what it worked out, and the next Update works out again only what can have changed. Use one for
+    /// each rectangle that is looked at, from one thread.
+    /// </summary>
     public sealed class Light
     {
+        /// <summary>As bright as it gets: six Blocks' worth, so the outer six Blocks of a light fade.</summary>
         public const int Full = 60;
+
+        /// <summary>How far daylight reaches into ground and under roofs. Guesses.</summary>
         public const int DaylightInTheBright = 10, DaylightInTheDim = 3;
+
         /// <summary>The farthest anything can be said to reach, in Blocks.</summary>
         public const int MostReach = 32;
 
-        /// <summary>What light loses as it leaves a Spot of air, or a Block, to the one beside it.</summary>
+        /// <summary>What light loses as it leaves a Spot of air, or a Block, for the one beside it.</summary>
         internal const int Air = 10;
         private const int Solid = 5 * Air;
+
+        private const int MostStrength = (MostReach + 1) * Air;
 
         private readonly World world;
         private readonly int skyFrom;
@@ -20,16 +38,26 @@ namespace Lantern.Rules
         private readonly int[] glow;
         private readonly int mostGlow;
 
-        // The rectangle the caller named.
+        // The rectangle the caller named. Nothing yet: a width of 0.
         private Spot corner;
         private int width, height;
 
         // The Spots worked on: the named rectangle and all round it from where light could come, but only in the World.
         private int left, bottom, across, up;
-        // What light loses as it leaves each Spot.
-        private int[] take;
-        private int[] level;
-        private List<int>[] buckets;
+        // How far round, and how strong the daylight was.
+        private int margin, sky;
+        // For each of these Spots: what light loses as it leaves it, what the World itself shines there, and how
+        // bright it is there.
+        private int[] take, own, level;
+        // What the caller's sources shine, by Spot.
+        private Dictionary<int, int> lit = new Dictionary<int, int>(), before = new Dictionary<int, int>();
+        // The versions of the World's Chunks under these Spots, when they were last read.
+        private readonly List<(Chunk Chunk, int Version)> seen = new List<(Chunk, int)>();
+        // Spots waiting to pass their light on, by how bright they are.
+        private readonly List<int>[] buckets = new List<int>[MostStrength + 1];
+
+        // The part to work out again: empty while fromX > toX.
+        private int fromX, fromY, toX, toY;
 
         /// <summary>
         /// skyFrom is the lowest row that daylight is born in, so that a back wall missing deep down lets no sky in.
@@ -49,9 +77,18 @@ namespace Lantern.Rules
                 glow[(int)kind] = reach == 0 ? 0 : (reach + 1) * Air;
                 mostGlow = Math.Max(mostGlow, glow[(int)kind]);
             }
+            for (int i = 0; i < buckets.Length; i++)
+                buckets[i] = new List<int>();
         }
 
-        public void Update(Spot corner, int width, int height, IEnumerable<LightSource> sources, int daylight)
+        /// <summary>
+        /// Brings the light up to date: what has been dug or placed since last time, the sources as they are now, and
+        /// how far daylight reaches. corner is the lowest Spot on the left of the rectangle to know about. Name only
+        /// what is looked at, such as the screen and 16 Spots round it; what shines from outside it is seen all the
+        /// same. Returns a rectangle outside which nothing has changed, empty when nothing has.
+        /// </summary>
+        public (Spot Corner, int Width, int Height) Update(Spot corner, int width, int height,
+            IEnumerable<LightSource> sources, int daylight)
         {
             if (width < 1)
                 throw new ArgumentOutOfRangeException(nameof(width), width, "A rectangle is at least one Spot wide.");
@@ -61,43 +98,49 @@ namespace Lantern.Rules
                 throw new ArgumentNullException(nameof(sources));
             if (daylight < 0 || daylight > MostReach)
                 throw new ArgumentOutOfRangeException(nameof(daylight), daylight, "Daylight reaches 0 to 32 Blocks.");
+
             var shining = new List<LightSource>(sources);
-            int sky = daylight == 0 ? 0 : (daylight + 1) * Air;
-            int most = Math.Max(sky, mostGlow);
+            int skyNow = daylight == 0 ? 0 : (daylight + 1) * Air;
+            int most = Math.Max(skyNow, mostGlow);
             foreach (LightSource source in shining)
                 most = Math.Max(most, source.Strength);
-
-            this.corner = corner;
-            this.width = width;
-            this.height = height;
             // No light goes further than one Spot for each ten of its strength.
-            int margin = most / Air;
-            left = Math.Max(corner.X - margin, 0);
-            bottom = Math.Max(corner.Y - margin, 0);
-            across = Math.Max(Math.Min(corner.X + width + margin, world.Width) - left, 0);
-            up = Math.Max(Math.Min(corner.Y + height + margin, world.Height) - bottom, 0);
+            int needed = most / Air;
 
-            take = new int[across * up];
-            level = new int[across * up];
-            for (int i = 0; i < take.Length; i++)
+            bool anew = corner != this.corner || width != this.width || height != this.height || skyNow != sky || needed > margin;
+            if (anew)
             {
-                var spot = new Spot(left + i % across, bottom + i / across);
-                Block block = world[spot];
-                int shines = glow[(int)block.Kind];
-                // What glows takes what air takes, or it would be in its own way.
-                take[i] = shines > 0 ? Air : TakeOf(block);
-                level[i] = shines;
-                // Daylight is born in open air: nothing in front, no back wall behind.
-                if (TakeOf(block) == Air && block.Wall == WallKind.None && spot.Y >= skyFrom)
-                    level[i] = Math.Max(level[i], sky);
+                this.corner = corner;
+                this.width = width;
+                this.height = height;
+                margin = needed;
+                sky = skyNow;
+                ReadEverything();
             }
-            foreach (LightSource source in shining)
-                if (Holds(source.At))
-                    level[IndexOf(source.At)] = Math.Max(level[IndexOf(source.At)], source.Strength);
-            Spread(most);
+            fromX = fromY = int.MaxValue;
+            toX = toY = int.MinValue;
+            if (!anew)
+                ReadWhatChanged();
+            Take(shining, anew);
+
+            if (anew)
+            {
+                WorkOut(0, 0, across - 1, up - 1);
+                return (corner, width, height);
+            }
+            if (fromX > toX)
+                return default;
+            WorkOut(fromX, fromY, toX, toY);
+            // Only what of it is in the named rectangle.
+            int x = Math.Max(left + fromX, corner.X), y = Math.Max(bottom + fromY, corner.Y);
+            int wide = Math.Min(left + toX + 1, corner.X + width) - x, high = Math.Min(bottom + toY + 1, corner.Y + height) - y;
+            return wide > 0 && high > 0 ? (new Spot(x, y), wide, high) : default;
         }
 
-        /// <summary>0 is black and Full is as bright as it gets. Outside the World it is black.</summary>
+        /// <summary>
+        /// 0 is black and Full is as bright as it gets. Outside the World it is black; outside the named rectangle it
+        /// is an error, so that nobody takes what was never worked out for darkness. As of the last Update.
+        /// </summary>
         public int this[Spot spot]
         {
             get
@@ -112,49 +155,159 @@ namespace Lantern.Rules
 
         private int IndexOf(Spot spot) => (spot.Y - bottom) * across + spot.X - left;
 
-        // Brightest first, so that each Spot is passed on only once.
-        private void Spread(int most)
+        private void ReadEverything()
         {
-            buckets = new List<int>[most + 1];
-            for (int i = 0; i < level.Length; i++)
-                if (level[i] > 0)
-                    Put(i);
-            for (int now = most; now > 0; now--)
+            left = Math.Max(corner.X - margin, 0);
+            bottom = Math.Max(corner.Y - margin, 0);
+            across = Math.Max(Math.Min(corner.X + width + margin, world.Width) - left, 0);
+            up = Math.Max(Math.Min(corner.Y + height + margin, world.Height) - bottom, 0);
+            take = new int[across * up];
+            own = new int[across * up];
+            level = new int[across * up];
+            for (int i = 0; i < take.Length; i++)
+                Read(new Spot(left + i % across, bottom + i / across), out take[i], out own[i]);
+
+            seen.Clear();
+            if (take.Length == 0)
+                return;
+            Chunk first = Chunk.Of(new Spot(left, bottom)), last = Chunk.Of(new Spot(left + across - 1, bottom + up - 1));
+            for (int y = first.Y; y <= last.Y; y++)
+                for (int x = first.X; x <= last.X; x++)
+                    seen.Add((new Chunk(x, y), world.VersionOf(new Chunk(x, y))));
+        }
+
+        // What light needs to know of one Spot.
+        private void Read(Spot spot, out int takes, out int shines)
+        {
+            Block block = world[spot];
+            // A Block takes the same whatever its shape. Switched off, it is see-through.
+            bool open = block.Kind == BlockKind.None || block.IsOff;
+            shines = glow[(int)block.Kind];
+            // What glows takes what air takes, or it would be in its own way.
+            takes = open || shines > 0 ? Air : Solid;
+            // Daylight is born in open air: nothing in front, no back wall behind.
+            if (open && block.Wall == WallKind.None && spot.Y >= skyFrom)
+                shines = Math.Max(shines, sky);
+        }
+
+        private void ReadWhatChanged()
+        {
+            for (int c = 0; c < seen.Count; c++)
             {
-                List<int> bucket = buckets[now];
-                if (bucket == null)
+                (Chunk chunk, int version) = seen[c];
+                int now = world.VersionOf(chunk);
+                if (now == version)
                     continue;
-                foreach (int i in bucket)
-                    if (level[i] == now)
-                        PassOn(i);
+                seen[c] = (chunk, now);
+                Spot start = chunk.Corner;
+                for (int y = Math.Max(start.Y, bottom); y < Math.Min(start.Y + Chunk.Size, bottom + up); y++)
+                    for (int x = Math.Max(start.X, left); x < Math.Min(start.X + Chunk.Size, left + across); x++)
+                    {
+                        int i = IndexOf(new Spot(x, y));
+                        Read(new Spot(x, y), out int takes, out int shines);
+                        if (takes == take[i] && shines == own[i])
+                            continue;
+                        take[i] = takes;
+                        own[i] = shines;
+                        Mark(i, shines);
+                    }
             }
         }
 
-        private void PassOn(int from)
+        // The sources as they are now. Two on one Spot shine as the stronger of them, whatever their order.
+        private void Take(List<LightSource> shining, bool anew)
+        {
+            (lit, before) = (before, lit);
+            lit.Clear();
+            foreach (LightSource source in shining)
+                // One further off than the margin cannot reach the named rectangle.
+                if (Holds(source.At))
+                {
+                    int i = IndexOf(source.At);
+                    lit[i] = lit.TryGetValue(i, out int other) ? Math.Max(other, source.Strength) : source.Strength;
+                }
+            if (anew)
+                return;
+            foreach (KeyValuePair<int, int> spot in lit)
+                if (!before.TryGetValue(spot.Key, out int was) || was != spot.Value)
+                    Mark(spot.Key, spot.Value);
+            foreach (KeyValuePair<int, int> spot in before)
+                if (!lit.ContainsKey(spot.Key))
+                    Mark(spot.Key, 0);
+        }
+
+        // Something changed at a Spot. All marks are made before anything is worked out again, so level still holds
+        // the old light: any light that came past here before, or can now, is no stronger than the brightest old one
+        // on this Spot and the eight round it, or what newly shines here. So much light goes only so far.
+        private void Mark(int i, int shines)
+        {
+            int x = i % across, y = i / across, most = shines;
+            for (int b = Math.Max(y - 1, 0); b <= Math.Min(y + 1, up - 1); b++)
+                for (int a = Math.Max(x - 1, 0); a <= Math.Min(x + 1, across - 1); a++)
+                    most = Math.Max(most, level[b * across + a]);
+            if (most == 0)
+                return;
+            // One further, for light that starts beside this Spot and goes slantwise past it.
+            int far = (most - 1) / Air + 1;
+            fromX = Math.Min(fromX, Math.Max(x - far, 0));
+            fromY = Math.Min(fromY, Math.Max(y - far, 0));
+            toX = Math.Max(toX, Math.Min(x + far, across - 1));
+            toY = Math.Max(toY, Math.Min(y + far, up - 1));
+        }
+
+        // Works out a part of the Spots again, from what shines in it and what stays as it is all round it.
+        private void WorkOut(int x0, int y0, int x1, int y1)
+        {
+            for (int y = y0; y <= y1; y++)
+                for (int x = x0; x <= x1; x++)
+                    level[y * across + x] = own[y * across + x];
+            foreach (KeyValuePair<int, int> spot in lit)
+            {
+                int x = spot.Key % across, y = spot.Key / across;
+                if (x >= x0 && x <= x1 && y >= y0 && y <= y1)
+                    level[spot.Key] = Math.Max(level[spot.Key], spot.Value);
+            }
+
+            // The part itself, and the ring of Spots just outside it, whose light comes in.
+            for (int y = Math.Max(y0 - 1, 0); y <= Math.Min(y1 + 1, up - 1); y++)
+                for (int x = Math.Max(x0 - 1, 0); x <= Math.Min(x1 + 1, across - 1); x++)
+                    Put(y * across + x);
+
+            // Brightest first, so that each Spot is passed on only once.
+            for (int now = MostStrength; now > 0; now--)
+            {
+                foreach (int i in buckets[now])
+                    if (level[i] == now)
+                        PassOn(i, x0, y0, x1, y1);
+                buckets[now].Clear();
+            }
+        }
+
+        private void PassOn(int from, int x0, int y0, int x1, int y1)
         {
             int x = from % across, y = from / across;
             for (int upBy = -1; upBy <= 1; upBy++)
                 for (int acrossBy = -1; acrossBy <= 1; acrossBy++)
                 {
-                    int toX = x + acrossBy, toY = y + upBy;
-                    if (toX < 0 || toY < 0 || toX >= across || toY >= up)
+                    int a = x + acrossBy, b = y + upBy;
+                    if (a < x0 || b < y0 || a > x1 || b > y1)
                         continue;
-                    int to = toY * across + toX;
+                    int to = b * across + a;
                     int lost = take[from];
                     // On a slant the way is longer, 7 for 5. Between two Blocks it is as hard as through one.
                     if (acrossBy != 0 && upBy != 0)
                         lost = Math.Max(lost, Math.Min(take[from + acrossBy], take[to - acrossBy])) * 7 / 5;
-                    int now = level[from] - lost;
-                    if (now <= level[to])
+                    if (level[from] - lost <= level[to])
                         continue;
-                    level[to] = now;
+                    level[to] = level[from] - lost;
                     Put(to);
                 }
         }
 
-        // A Block takes the same whatever its shape. Switched off, it is see-through.
-        private static int TakeOf(Block block) => block.Kind == BlockKind.None || block.IsOff ? Air : Solid;
-
-        private void Put(int i) => (buckets[level[i]] ??= new List<int>()).Add(i);
+        private void Put(int i)
+        {
+            if (level[i] > 0)
+                buckets[level[i]].Add(i);
+        }
     }
 }
