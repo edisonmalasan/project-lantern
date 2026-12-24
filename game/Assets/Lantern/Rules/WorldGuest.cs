@@ -441,6 +441,8 @@ namespace Lantern.Rules
                 character.VisitIsSaved(Messages.ReadAll(reader, Messages.ReadId));
             else if (kind == MessageKind.Character)
                 Follow(Messages.ReadRest(reader));
+            else
+                HearOfMobs(kind, reader);
         }
 
         private void ComeIn(BinaryReader reader)

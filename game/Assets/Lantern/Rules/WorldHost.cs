@@ -57,6 +57,9 @@ namespace Lantern.Rules
             public int LastRequest;
             // The Version of their bag that they were told of.
             public int BagTold;
+            // The Mobs they know, as they were told of them last, and when they may hear again where those are.
+            public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
+            public double MobsNext;
 
             /// <summary>Whether they have this Chunk, or will have it before anything sent from now on arrives.</summary>
             public bool Has(Chunk chunk) => !IsOfTheHost && Chunks.HasSent(chunk);
@@ -118,6 +121,7 @@ namespace Lantern.Rules
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             blocks = new BlockHost(world, objects, loose);
             things = new ObjectHost(objects, loose);
+            MobsThere = new MobsThere(MobActs);
         }
 
         /// <summary>
@@ -173,8 +177,11 @@ namespace Lantern.Rules
             guests.Remove(player);
             blocks.Forget(player);
             things.Forget(player);
-            if (guest.Who != null)
-                visits.Leave(guest.Who.Id);
+            if (guest.Who == null)
+                return;
+            int? thief = Thefts.ThiefOf(guest.Who.Id);
+            visits.Leave(guest.Who.Id);
+            EmptyHanded(thief);
         }
 
         /// <summary>Whether they were let in.</summary>
@@ -202,7 +209,7 @@ namespace Lantern.Rules
                 TellCharacter(guest);
         }
 
-        /// <summary>Sends the Chunks whose turn it is, and what has changed of bags and loose Items. Call it several times a second. now is the Host's clock in seconds.</summary>
+        /// <summary>Sends the Chunks whose turn it is, and what has changed of bags, loose Items and Mobs. Call it several times a second. now is the Host's clock in seconds.</summary>
         public void Tick(double now)
         {
             if (now > clock)
@@ -212,6 +219,7 @@ namespace Lantern.Rules
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
+                TellMobs(guest);
                 // Saver and Saves say so to the character that entered.
                 if (!guest.IsOfTheHost && !guest.KnowsVisitIsSaved && guest.Who.Visit == guest.Visit)
                 {

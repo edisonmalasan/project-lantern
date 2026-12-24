@@ -41,7 +41,11 @@ namespace Lantern.Rules
         Done = 71,
         Loose = 72,
         VisitSaved = 73,
-        Character = 74
+        Character = 74,
+        Mob = 75,
+        MobsMoved = 76,
+        MobGone = 77,
+        Got = 78
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -73,7 +77,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 1;
+        public const ushort Version = 2;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -186,6 +190,41 @@ namespace Lantern.Rules
             writer.Write((ushort)block.Wall);
             writer.Write((byte)block.Shape);
             writer.Write(block.Marks);
+        }
+
+        /// <summary>A number that is one.</summary>
+        public static float ReadNumber(BinaryReader reader)
+        {
+            float read = reader.ReadSingle();
+            return float.IsFinite(read) ? read : throw new InvalidDataException("That is no number.");
+        }
+
+        public static void Write(BinaryWriter writer, MobState mob)
+        {
+            writer.Write((byte)mob.Kind);
+            writer.Write(mob.X);
+            writer.Write(mob.Y);
+            writer.Write(mob.FacesRight);
+            writer.Write((byte)mob.Act);
+            writer.Write(mob.Since);
+            writer.Write(mob.AimX);
+            writer.Write(mob.AimY);
+            writer.Write((ushort)mob.Health);
+            writer.Write(mob.Carries);
+        }
+
+        public static MobState ReadMob(BinaryReader reader)
+        {
+            // Throws if there is no such Mob.
+            MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
+            float x = ReadNumber(reader), y = ReadNumber(reader);
+            bool facesRight = PackedRecord.ReadYesOrNo(reader);
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Hidden);
+            double since = reader.ReadDouble();
+            if (!double.IsFinite(since))
+                throw new InvalidDataException("That is no time.");
+            return new MobState(kind, x, y, facesRight, act, since, ReadNumber(reader), ReadNumber(reader), reader.ReadUInt16(),
+                PackedRecord.ReadYesOrNo(reader));
         }
 
         public static Block ReadBlock(BinaryReader reader)
