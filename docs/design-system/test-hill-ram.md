@@ -115,7 +115,7 @@ I laid the parts of the second and third try over the master, roughly cut, at re
 
 Upper left the master. Beside it the whole ram from its parts, roughly cut and with the colour step; then without sods, with the head lowered by 34 degrees, and with bent legs. The small ones are at game size.
 
-- **It reads as one painting.** The spread of lightness is within 4 of the master's in every part that takes the colour step. The step itself stays small: 6.3 at most in A, C and D.
+- **It reads as one painting.** The spread of lightness is within 4 of the master's in every part that takes the colour step. The step itself stays small: 4.5 in lightness at most in A, C and D.
 - **What the painter named as different does not matter** at game size: rounder leg stones, fuller leaves, smoother trunk, birds without feet, the harder edge of the sods.
 - **One real fault, and it is mended in the cutting:** the dark outline of collar and sods runs across the hill. The collar becomes a lion's mane, and the hill is gone. See step 2 below.
 - **A few single pixels** come within 8 of a Snare (nest 10, legs 9, trunk 2, at the painter's size, after my rough cut). Measure again in the finished parts.
@@ -145,8 +145,9 @@ Upper left the master. Beside it the whole ram from its parts, roughly cut and w
 | `nest` | D | 594, 470, 725, 562 | 0.78 | 428, 455 |
 | `bench` | D | 945, 449, 1094, 575 | 0.75 | 410, 617 |
 | `daisy` | D | 1312, 455, 1372, 565 | 0.7 | 516, 629 |
-| `up` | D | 927, 745, 1016, 821 | 0.7 | 0, 0 |
-| `down` | D | 1268, 766, 1359, 838 | 0.7 | 0, 0 |
+| `bird-sits` | D | about 600, 765, 700, 825 | 0.7 | beside the nest, not in the master |
+| `bird-wings-up` | D | 927, 745, 1016, 821 | 0.7 | – |
+| `bird-wings-down` | D | 1268, 766, 1359, 838 | 0.7 | – |
 
 The sheets are `hill-ram-sheet-a.png` to `-d.png` beside this page. Joints I used, in the master: neck 735, 880; hips at height 1035, knees at 1102, near legs at 205 and 555, far legs at 378 and 757. Far legs at 0.6 of the light.
 
