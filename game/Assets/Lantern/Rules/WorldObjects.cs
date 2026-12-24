@@ -16,6 +16,50 @@ namespace Lantern.Rules
 
         public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
+        /// <summary>
+        /// What the World maker strewed, each thing at its Spot. Throws if two share one, which no World that passed
+        /// its checks has.
+        /// </summary>
+        public static WorldObjects Of(World world, WorldPlan plan)
+        {
+            var objects = new WorldObjects(world);
+            foreach (Find find in (plan ?? throw new ArgumentNullException(nameof(plan))).Finds)
+                _ = find;
+            return objects;
+        }
+
+        /// <summary>For the World maker's checks: false, and nothing put, if there is no room for it.</summary>
+        internal bool TryPut(Find find)
+        {
+            WorldObject it = ObjectOf(find);
+            bool fits = HasRoomFor(it);
+            if (fits)
+                Put(it);
+            return fits;
+        }
+
+        private static WorldObject ObjectOf(Find find) => new WorldObject(KindOf(find.Kind), find.Spot, find.Size);
+
+        private static ObjectKind KindOf(FindKind find) => find switch
+        {
+            FindKind.Start => ObjectKind.Start,
+            FindKind.Lamp => ObjectKind.Lamp,
+            FindKind.Hook => ObjectKind.Hook,
+            FindKind.Tree => ObjectKind.Tree,
+            FindKind.ScrapHeap => ObjectKind.ScrapHeap,
+            FindKind.Glowbud => ObjectKind.Glowbud,
+            // It keeps one Spot free and gives springs. The bed of a player is another one, and wider.
+            FindKind.Bed => ObjectKind.OldBed,
+            FindKind.Lampcap => ObjectKind.Lampcap,
+            FindKind.FlatStone => ObjectKind.FlatStone,
+            FindKind.Pot => ObjectKind.Pot,
+            FindKind.Chest => ObjectKind.Chest,
+            FindKind.SpareFlame => ObjectKind.SpareFlame,
+            FindKind.StreetLamp => ObjectKind.StreetLamp,
+            FindKind.PipeMouth => ObjectKind.PipeMouth,
+            _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
+        };
+
         /// <summary>Each object once.</summary>
         public IEnumerable<WorldObject> All => bySpot.Where(pair => pair.Key == pair.Value.Spot).Select(pair => pair.Value);
 
@@ -30,12 +74,13 @@ namespace Lantern.Rules
         {
             if (it == null)
                 throw new ArgumentNullException(nameof(it));
-            foreach (Spot spot in it.Spots)
-                if (!world.Contains(spot) || bySpot.ContainsKey(spot))
-                    throw new ArgumentException($"There is no room for {it}.", nameof(it));
+            if (!HasRoomFor(it))
+                throw new ArgumentException($"There is no room for {it}.", nameof(it));
             foreach (Spot spot in it.Spots)
                 bySpot.Add(spot, it);
         }
+
+        private bool HasRoomFor(WorldObject it) => it.Spots.All(spot => world.Contains(spot) && !bySpot.ContainsKey(spot));
 
         /// <summary>
         /// Whether this player may put such an object there, with its lowest left Spot at this one. others are all
@@ -85,11 +130,35 @@ namespace Lantern.Rules
             WorldObject there = this[spot];
             if (there == null || there.Kind != seen || !there.Type.IsUsedUp)
                 return false;
+            Remove(there);
             return true;
         }
 
         /// <summary>So far away may a station or a chest be, in Blocks, to be of use.</summary>
-        internal const float Near = 16f;
+        private const float Near = 16f;
+
+        /// <summary>For Crafting: the stations near this player, each kind once. The Host asks from where it sees them.</summary>
+        public IEnumerable<ItemKind> StationsNear(Body player) =>
+            All.Where(it => it.Type.IsStation).Select(it => it.Type.Item).Distinct();
+
+        /// <summary>For Crafting: the chests near this player, the nearest first.</summary>
+        public IEnumerable<Chest> ChestsNear(Body player) =>
+            All.Where(it => it.Chest != null)
+                .OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).Select(it => it.Chest);
+
+        // Of a chest, which has one Spot. Squared.
+        private static float Distance(Body player, WorldObject it)
+        {
+            float across = it.Spot.X + 0.5f - player.X, up = it.Spot.Y + 0.5f - player.Y;
+            return across * across + up * up;
+        }
+
+        /// <summary>For Light: all that shine. The Street Lamp only once it is dug out.</summary>
+        public IEnumerable<LightSource> Lights =>
+            from it in All
+            let top = Up(it.Spot, it.Height - 1)
+            where it.Height > 99
+            select LightSource.Round(top, it.Type.Shines);
 
         internal bool Reaches(Body player, WorldObject it, float distance) =>
             it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));

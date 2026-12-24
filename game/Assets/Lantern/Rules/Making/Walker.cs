@@ -16,7 +16,8 @@ namespace Lantern.Rules
         private readonly int width, height;
         private readonly bool[] isSolid, isAir, holdsThread, opens;
 
-        public Walker(World world, IEnumerable<Find> finds)
+        /// <summary>isProtected names Spots that nobody digs.</summary>
+        public Walker(World world, IEnumerable<Find> finds, Predicate<Spot> isProtected = null)
         {
             width = world.Width;
             height = world.Height;
@@ -27,7 +28,8 @@ namespace Lantern.Rules
             for (int y = 0; y < height; y++)
                 for (int x = 0; x < width; x++)
                 {
-                    Block block = world[new Spot(x, y)];
+                    var spot = new Spot(x, y);
+                    Block block = world[spot];
                     int at = y * width + x;
                     isSolid[at] = block.IsSolid;
                     isAir[at] = block.Kind == BlockKind.None;

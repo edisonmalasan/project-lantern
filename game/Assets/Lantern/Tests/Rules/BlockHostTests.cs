@@ -270,7 +270,8 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(
                 new[] { "None=0", "TooFar=1", "Protected=2", "NothingThere=3", "PickTooWeak=4", "Taken=5", "NothingToHoldOn=6",
-                    "SomebodyThere=7", "CannotBePlaced=8", "Changed=9", "AlreadyAnswered=10" },
+                    "SomebodyThere=7", "CannotBePlaced=8", "Changed=9", "AlreadyAnswered=10",
+                    "NotEmpty=11", "NotInTheBag=12" },
                 Enum.GetValues(typeof(Refusal)).Cast<Refusal>().Select(value => $"{value}={(int)value}").ToArray());
         }
 

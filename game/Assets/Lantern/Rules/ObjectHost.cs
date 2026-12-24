@@ -33,7 +33,7 @@ namespace Lantern.Rules
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
 
-            Refusal refusal = Refusal.TooFar;
+            Refusal refusal = Judge(player, request, seen, others, bag);
             if (refusal == Refusal.None && request.What == ObjectRequest.Wish.Take)
             {
                 // In front of the player lies its Item, as after digging. So a full bag loses nothing.

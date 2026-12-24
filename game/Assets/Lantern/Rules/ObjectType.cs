@@ -67,14 +67,14 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.ScrapHeap, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.Glowbud, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.OldBed, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.Lampcap, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.Lampcap, 1, 1, Hold.Ground, isUsedUp: true, shines: 3),
             new ObjectType(ObjectKind.FlatStone, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.Pot, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground),
+            new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground, shines: 12),
             new ObjectType(ObjectKind.PipeMouth, 1, 1, Hold.Beside),
             new ObjectType(ObjectKind.Chest, 1, 1, Hold.Ground, ItemKind.Chest),
-            new ObjectType(ObjectKind.Lamp, 1, 1, Hold.Ground, ItemKind.Lamp),
+            new ObjectType(ObjectKind.Lamp, 1, 1, Hold.Ground, ItemKind.Lamp, shines: 12),
             new ObjectType(ObjectKind.Hook, 1, 1, Hold.Anything, ItemKind.Hook),
             new ObjectType(ObjectKind.Workbench, 2, 1, Hold.Ground, ItemKind.Workbench, isStation: true),
             new ObjectType(ObjectKind.Forge2, 2, 2, Hold.Ground, ItemKind.Forge2, isStation: true),
@@ -83,9 +83,9 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Chair, 1, 1, Hold.Ground, ItemKind.Chair),
             new ObjectType(ObjectKind.Bed, 2, 1, Hold.Ground, ItemKind.Bed),
             new ObjectType(ObjectKind.PracticeDummy, 1, 1, Hold.Ground, ItemKind.PracticeDummy),
-            new ObjectType(ObjectKind.LampPost, 1, 3, Hold.Ground, ItemKind.LampPost),
-            new ObjectType(ObjectKind.PaperLantern, 1, 1, Hold.Above, ItemKind.PaperLantern),
-            new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp),
+            new ObjectType(ObjectKind.LampPost, 1, 3, Hold.Ground, ItemKind.LampPost, shines: 12),
+            new ObjectType(ObjectKind.PaperLantern, 1, 1, Hold.Above, ItemKind.PaperLantern, shines: 8),
+            new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp, shines: 18),
             new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell)
         };
 
@@ -104,8 +104,11 @@ namespace Lantern.Rules
         /// <summary>The World maker sets it for players to take or break, once.</summary>
         public readonly bool IsUsedUp;
 
+        /// <summary>How far it shines, in Blocks, from the highest of its Spots. 0 if it does not.</summary>
+        public readonly int Shines;
+
         private ObjectType(ObjectKind kind, int width, int height, Hold hold, ItemKind item = ItemKind.None,
-            bool isStation = false, bool isUsedUp = false)
+            bool isStation = false, bool isUsedUp = false, int shines = 0)
         {
             Kind = kind;
             Width = width;
@@ -114,6 +117,7 @@ namespace Lantern.Rules
             Item = item;
             IsStation = isStation;
             IsUsedUp = isUsedUp;
+            Shines = shines;
         }
 
         internal static bool IsKnown(ObjectKind kind) => kind != ObjectKind.None && (int)kind < all.Length;

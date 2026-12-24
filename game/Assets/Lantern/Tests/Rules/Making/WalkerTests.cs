@@ -265,6 +265,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItDoesNotDigWhatIsProtected()
+        {
+            var drawn = new DrawnWorld(
+                "EEEEEEE",
+                "E..#..E",
+                "ES.#X.E",
+                "EEEEEEE");
+            Walk Walk(System.Predicate<Spot> isProtected) => new Walker(drawn.World, drawn.Plan.Finds, isProtected).From(drawn.Plan.Start, digs: true);
+
+            Assert.IsTrue(Walk(spot => spot.X == 5).Reaches(new Spot(4, 1)));
+            Assert.IsFalse(Walk(spot => spot.X == 3).Reaches(new Spot(4, 1)));
+        }
+
+        [Test]
         public void ItDigsDownAndClimbsOutAgain()
         {
             string[] rows =

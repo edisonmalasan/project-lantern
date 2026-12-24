@@ -173,6 +173,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TwoThingsInOneSpotFailC03()
+        {
+            Find pot = plan.Finds.First(find => find.Kind == FindKind.Pot);
+            Remove(FindKind.Pot, find => find.Spot == plan.Finds.Last(one => one.Kind == FindKind.Pot).Spot);
+            plan.Finds.Add(pot);
+            AssertFails("C03");
+        }
+
+        [Test]
         public void APotInAPitFailsC05EvenThoughTheWayDownIsOpen()
         {
             for (int x = 202; x <= 203; x++)

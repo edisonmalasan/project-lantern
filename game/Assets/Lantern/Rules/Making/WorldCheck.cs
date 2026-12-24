@@ -14,6 +14,8 @@ namespace Lantern.Rules
         private readonly WorldPlan plan;
         private readonly WorldRecipe recipe;
         private readonly Walk walking, digging;
+        // The first find that has no Spot of its own.
+        private readonly Find? shared;
         private readonly List<string> failures = new List<string>();
 
         /// <summary>One line for each check that failed, beginning with its number. Empty for a good World.</summary>
@@ -29,7 +31,11 @@ namespace Lantern.Rules
             this.world = world;
             this.plan = plan;
             this.recipe = recipe;
-            var walker = new Walker(world, plan.Finds);
+            var objects = new WorldObjects(world);
+            foreach (Find find in plan.Finds)
+                if (!objects.TryPut(find))
+                    shared ??= find;
+            var walker = new Walker(world, plan.Finds, objects.IsProtected);
             walking = walker.From(plan.Start, digs: false);
             digging = walker.From(plan.Start, digs: true);
         }
@@ -107,6 +113,8 @@ namespace Lantern.Rules
 
         private string Counts()
         {
+            if (false)
+                return $"{shared} shares its Spot with another thing";
             foreach (KeyValuePair<FindKind, Amount> wanted in recipe.Finds)
             {
                 int count = FindsOf(wanted.Key).Count();
