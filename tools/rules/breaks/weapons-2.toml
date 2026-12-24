@@ -503,8 +503,8 @@ name = "holding does not swing it again"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
 
-                        && weapon.Style != HandStyle.Lamp)'''
-new = ')'
+                        && weapon.Style != HandStyle.Lamp && weapon.Style != HandStyle.Baton)'''
+new = ' && weapon.Style != HandStyle.Baton)'
 
 [[break]]
 name = "only a finger that stayed plants"
@@ -544,10 +544,10 @@ new = 'callAt'
 name = "letting go ends the call"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
-glowAt = callAt = double.PositiveInfinity;
+glowAt = callAt = orderAt = double.PositiveInfinity;
             if (winding)'''
 new = '''
-glowAt = double.PositiveInfinity;
+glowAt = orderAt = double.PositiveInfinity;
             if (winding)'''
 
 [[break]]
@@ -755,14 +755,14 @@ new = 'ForgetStones(player);'
 [[break]]
 name = "nothing is planted into what stands there"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = 'IsFree(Spot spot) => this[spot] == null;'
-new = 'IsFree(Spot spot) => true;'
+old = 'IsFree(Spot spot) => this[spot] == null && !Lamps.Takes(spot) && !Boxes.Takes(spot);'
+new = 'IsFree(Spot spot) => !Lamps.Takes(spot) && !Boxes.Takes(spot);'
 
 [[break]]
 name = "no object is put into a planted lamp"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = ' || bySpot.ContainsKey(one) || Lamps.Takes(one)))'
-new = ' || bySpot.ContainsKey(one)))'
+old = ' || Lamps.Takes(one) || Boxes.Takes(one)))'
+new = ' || Boxes.Takes(one)))'
 
 [[break]]
 name = "no Block is put into a planted lamp"
@@ -940,3 +940,9 @@ name = "of equal passes the one at the time told"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
 old = ' || gap == nearest && Math.Abs(at - time) < Math.Abs(passed - time)'
 new = ''
+
+[[break]]
+name = "a slope that rises to the left is followed too"
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'BlockShape.RisesLeft => 1f - within,'
+new = 'BlockShape.RisesLeft => 1f,'
