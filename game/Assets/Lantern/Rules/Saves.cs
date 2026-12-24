@@ -137,8 +137,9 @@ namespace Lantern.Rules
         /// player ever had either. Whoever is merged second keeps 2 and joins the lists in SavesTests.
         /// 3 is shared: the Doorknocker (#54) and the lands of fixed places (#66) both made it 3, and no player had had a
         /// game with either.
+        /// 4: meadow soil, and Crumb of the larger World (#73).
         /// </summary>
-        public const ushort KnownKinds = 3;
+        public const ushort KnownKinds = 4;
 
         /// <summary>
         /// For the screen where a player chooses: every World on this disk, those of which only a copy is left too.

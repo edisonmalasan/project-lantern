@@ -140,6 +140,17 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 - Only one player at a time, at most once in 20 s, never a Ghost, never somebody with less than 27 health. You can move and strike in the bubble, nothing else can hurt you in there. Jump, and you leave at once.
 - It is a danger and an offer. Some will run from it, and some will run in.
 
+***Slurp,* exactly:**
+
+- **What draws:** 10 columns in front of his edge, as high as his box, from the grass up. Behind his middle nothing draws. Blocks do not shorten it. **In a hole you are safe, and so is whoever hangs on a hook by their thread,** as long as they do not swing into his mouth.
+- **His mouth:** from the middle of his box to 1.5 beyond his edge, on that side. Whoever is walking through his front half goes in too.
+- **Two at once:** the one nearer to his middle goes in. Nothing happens to the other.
+- **The bubble** is 6 wide and 4 high and stands on the grass. It fits into the smallest hill.
+- **Spat out,** you fly over the longer side of the green and come down halfway between his edge and that garden wall. That fall never hurts.
+- **Open:** 1 s after spitting, and also after you jumped out; 2 s only if a friend pulled you out. A dash does not get you out.
+- **Alone,** by the count of that moment, he *Slurps* before every other *Bite,* the first one included.
+- **Between *Slurp* and *Bite*** he rests 0.8 s and may hop, as in his other rests.
+
 ## 6. Together, and alone
 
 | Players | |
@@ -165,6 +176,8 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 | Great-Uncle Gulp | Slurp, below half | 1.2 | 26 | Draws in from 10 in front at 3 a second, for 1.5 s. Caught within 1.5 of him | 1.0; 2.0 if somebody is pulled out |
 
 - **As three** each has a third of the health that is left, and what they lose he has lost. One swing or shot that goes through two of them hurts both, and gives 1 Light as always. When 20 s are over, those that are left run together.
+- **Never more than double:** from inside him, on a held bulge, or in the 2 s of whoever is alone, a blow counts twice, also if two of these are true at once.
+- **Climbing out of a hole** takes 0.5 s.
 - **His body and his bulge** never count both for one blow: if it touches the bulge, it counts there.
 - **Touching him never hurts,** nor does he hurt while he passes over you.
 - ***Flop:*** only where he lands, his whole box, also down into the holes under it, from the top of his arc until he is down. The warning shows that place. Placed Blocks there break; at a garden wall he lands as near as it lets him.
