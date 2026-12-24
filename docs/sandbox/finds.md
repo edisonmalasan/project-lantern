@@ -1,0 +1,203 @@
+# What a pot and a chest hold
+
+By the Game Designer, 2026-12-24, for [#51](https://github.com/edisonmalasan/project-lantern/issues/51). It closes the first gap of [round 6](coverage-user-list.md). **All numbers are first guesses; nobody has played them.** `python tools/finds_check.py` reads the tables between the hidden marks, adds them up and fails if they no longer fit the sheets below.
+
+It follows what was decided: own contents for each player and "1 in 3, sure in every fifth chest" ([drops](weapons-and-rarity.md#6-drops)), Luck ([the roll](gear-and-growing.md#1-luck)), **about 1 Mob's worth for a pot and 10 for a chest** ([coins](crafting-and-home.md#4-coins)), looks 1 in 4 and certain at the 4th ([decision 48](../decisions.md)).
+
+**M** is the coins of one Mob of a place's stage: 4, 6, 9, 13, 19, 28, 40, 58 for stages 1 to 8.
+
+## 1. The stage of a place
+
+A find has the stage of the place where it stands, not of the player. So a chest under the start is as good as it always was, and going deeper pays.
+
+<!-- places -->
+| Place | Stage | Column in the pot table |
+|---|---|---|
+| Roofline: Lamp Streets, Lampcap Green | 1 | Roofline |
+| Under-streets: Sunk Streets | 2 | Under-streets |
+| Deep Halls: plain, Wheelhouse | 3 | Deep |
+| Frost Yard, Salt Flats, Salt Galleries, Wave's Foot | 3 | Deep |
+| Cisterns, Wild Glasshouse | 4 | Deep |
+| Bottom of the Deep Halls, Locked Library | 5 | Deep |
+| High Spray: Windy Roofs, Drifting Roofs | 5 | High and low |
+| Heartworks, Low Fires, Foundry | 7 | High and low |
+| Star Machine | 8 | High and low |
+<!-- /places -->
+
+A small Biome has the stage of the place round it.
+
+## 2. A pot
+
+**Who gets something:** whoever breaks it, and every friend within 20 Blocks, each with a roll of their own. Broken is broken: a World never makes a pot again.
+
+**What comes out:**
+
+1. **Coins, always, from step 2 on.** In step 1 there are no coins ([crafting](crafting-and-home.md)).
+2. **One of these, always.** A row counts from its step on. Its chance is its weight in the column, divided by the sum of the weights that count.
+
+<!-- pot coins -->
+| Stage | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Least | 1 | 1 | 2 | 3 | 4 | 6 | 8 | 12 |
+| Most | 2 | 3 | 4 | 6 | 9 | 14 | 20 | 29 |
+<!-- /pot coins -->
+
+So a fifth to a half of M.
+
+<!-- pots -->
+| One of these | Least | Most | Step | Roofline | Under-streets | Deep | High and low |
+|---|---|---|---|---|---|---|---|
+| Lamp oil | 1 | 2 | 1 | 30 | 30 | 20 | 20 |
+| Candle wax | 1 | 2 | 1 | 15 | 15 | 10 | 10 |
+| Scrap | 1 | 3 | 1 | 20 | 10 | 0 | 0 |
+| Lamp | 1 | 1 | 1 | 10 | 10 | 15 | 15 |
+| Special shots | 2 | 4 | 1 | 10 | 15 | 25 | 25 |
+| Light | 2 | 3 | 1 | 15 | 20 | 20 | 20 |
+| Popper | 1 | 1 | 1 | 0 | 0 | 10 | 10 |
+<!-- /pots -->
+
+- **Light** goes into your lamp at once. If your Light is already full when the pot breaks, you get 1 to 2 lamp oil instead.
+- **Special shots:** one kind, each with an equal chance, of all whose ["from stage"](weapons-and-rarity.md#special-shots) is at most the place's stage (at least 2) and that this step has. **In step 1 that is Rope alone.**
+- **Never something special,** never a potion, never a key.
+
+## 3. An ordinary chest
+
+**It is rolled when you first open it,** once for each character in each World, and saved. What you do not take waits for you there. A friend who comes a year later rolls their own.
+
+**In this order.** Each line is rolled by itself, so several can come together.
+
+<!-- chests -->
+| Slot | Thing | Least | Most | Chance | Step |
+|---|---|---|---|---|---|
+| 1 | Coins | 3 M | 5 M | always | 2 |
+| 2 | Metal | 2 | 3 | always | 1 |
+| 3 | Material | 3 | 5 | always | 1 |
+| 4 | Special shots | 10 | 15 | weight 25 | 1 |
+| 4 | Popper | 2 | 4 | weight 20 | 1 |
+| 4 | Lamp | 3 | 5 | weight 20 | 1 |
+| 4 | Hook | 2 | 4 | weight 20 | 1 |
+| 4 | Paper lantern | 2 | 3 | weight 15 | 1 |
+| 4 | Rest potion | 1 | 1 | weight 20 | 3 |
+| 4 | Another potion | 1 | 1 | weight 15 | 3 |
+| 5 | Something special | 1 | 1 | 1 in 3, sure at the 5th | 1 |
+| 6 | The look of this place | 1 | 1 | 1 in 4, sure at the 4th | 5 |
+| 7 | *Bent Farthing* | 1 | 1 | 1 in 40, sure at the 80th | 5 |
+<!-- /chests -->
+
+| Word | Means |
+|---|---|
+| **M** | Of the place's stage. So 12 to 20 coins on the Roofline, 27 to 45 in the Deep Halls, 174 to 290 in the Star Machine |
+| **Metal** | Bars of the place's stage, but **never of a stage whose forge does not stand in this World yet:** then of the furthest one that does. In stages 1 and 2 always brass bars, also before Forge 2 |
+| **Material** | The [first material](mobs.md) of one Mob that lives in this place, by day or in the Dim. Each such Mob has an equal chance. Only Mobs that this step has |
+| **Another potion** | One that can be brewed with materials of this stage or lower, each with an equal chance. Never a Luck potion |
+| **Popper** | From stage 4 on it is a Big Popper |
+| **The look of this place** | Only where [the list](filling-gaps.md#names-of-the-looks) names one, and from its own step on. If you have it, this line is skipped |
+
+**Material in step 1,** worked out from that rule:
+
+| Place | One of these, 3 to 5 of it |
+|---|---|
+| Roofline | Scrap · snipper iron · lead pipe · paper wing · button |
+| Under-streets | Silt pearl · lead pipe · paper wing · button |
+
+### Something special
+
+1. **Rarity:** 7 in 10 Ticking, 3 in 10 Chiming. No Luck in this draw.
+2. **Which:** the special thing of a Mob that lives in this place, of that Rarity, which you do **not** have. On the Roofline and in the Under-streets *Nine Skips* counts too. Each has an equal chance. Weapon, Accessory, Armour piece or pet, from its own step on.
+3. **None left?** The other Rarity. **Still none?** From step 4 two Tunings to choose from; before that 6 bars, as in slot 2.
+4. Your count of bad luck at the Mob itself ends when you own the thing, whoever gave it.
+
+**In step 1 there is one thing on this list: *Nine Skips*,** Ticking, a second road beside making it. Whoever has it gets the 6 brass bars. With 3 ordinary chests, 7 in 10 players find it in the first World (calculated).
+
+**For the programmer: two counts are not "twice the odds".** "Sure at the 5th" and "sure at the 4th" are rules of their own: after 4 (or 3) misses do not roll, it is yes. Only *Bent Farthing* fits `Rolls.Happens` with its misses as it is. **Which chests count:** ordinary ones only, and the count goes with the character.
+
+## 4. The other finds
+
+| Find | Holds | Step |
+|---|---|---|
+| **A chest with a fixed thing,** in step 1 the two with *Grumpy Box* and *Low Note* | The fixed thing, surely, and one roll of slot 4. Nothing else, and it does not count for "sure at the 5th". If you own the thing already, in step 1: slots 1 to 4 | 1 |
+| **The first ordinary chest you open in the Under-streets** of a World from step 3 on; **in the Deep Halls** | *Low Note*; *Marble Run*, on top of its slots, if you do not own it | 3 |
+| **A small Biome's chest** | [Its fixed thing](places-two.md#one-fixed-thing-in-each-small-biomes-chest), or what that sheet gives you if you own it, and slots 1 to 4. A further one of its kind: 1 in 5 for [the second road](filling-gaps.md#3-odds-of-the-second-roads) with slots 1 to 4, otherwise an ordinary chest | with its place |
+| **Banded chest, Hour chest** (locked) | Its fixed thing, and slots 1 to 4 twice | with its place |
+| **Biome chests** (locked) | [The weapon alone](filling-gaps.md#1-the-six-biome-chest-weapons) | with the chests |
+| **Ticking chest** | An ordinary chest | with its place |
+| **A chest from an Event** (Silt Rises, Low Tide) | An ordinary chest of its place, slots 1 to 4 | with the Event |
+| **The rare find** | A chest that shines through its gap. Slots 1 to 4, and surely something special: 6 in 10 Chiming, 4 in 10 Striking | with the Small World |
+| **Scrap heap** | 4 Scrap, surely, for each player once | 1 |
+| **Old bed** | 1 bed spring, surely, for each player once | 1 |
+| **Street Lamp** in the stone | The weapon, for each player once | 1 |
+| **Spare flame** | See below | 1 |
+| **Spare wick** | Light +3 for good. Two in a Small World, so 9 becomes 15 | with the Small World |
+
+**The chest of step 1 is small:** 5 in the first World, 3 of them ordinary.
+
+### The spare flame
+
+| | |
+|---|---|
+| **Gives** | Full health +20 for good, and your health is full. At once: it takes no place in the bag |
+| **For whom** | Each character takes it once. It stands there for the others and is a pale outline for you |
+| **How many you can use** | 10, from 100 to 300. That is the health of [stage 8](weapons-and-rarity.md#5-numbers-from-start-to-end) |
+| **Beyond 300** | From step 8 on a further one goes into your bag, for [undo water](gear-and-growing.md#seven-upgrades-for-good). Before that it stays where it is |
+| **In the first World** | 1, surely, in a lower chamber: 120 health, as stage 2 expects |
+| **In a Small World** | **12** (a proposal for the Level Designer): Roofline 1, Under-streets 3, Deep Halls 5, High Spray 1, Low Fires 2. That is 2 more than anybody needs, so nobody has to find the last one |
+| **Luck** | Never touches it |
+
+With 2 wicks and 12 flames, 13 of the about 27 "15 minutes" places of a Small World are left for the rare find.
+
+## 5. What Luck changes
+
+| Luck changes | Luck does not change |
+|---|---|
+| **How many:** every "least to most" in pots and chests, coins too | **Which** row of "one of these" comes, and which kind, Mob or Rarity |
+| Something special (1 in 3), the look (1 in 4), *Bent Farthing* (1 in 40), the second road (1 in 5) | Fixed things, "sure at the …", spare flames, wicks, heaps, beds |
+
+Luck begins in step 5. **In step 1 it is always 0.**
+
+## 6. What it is worth
+
+To compare unlike things I count: a coin of the stage as it is · a material ½ M · a bar, ore or plant ⅓ M (both are what Crumb pays) · a special shot ¼ M · Light ¼ M · a lamp 0.4 M · a Popper ⅓ M · a hook ¼ M · a paper lantern ½ M · a potion 5 M.
+
+<!-- worth -->
+| Find | Step 1, without coins | From step 3 on | Wanted |
+|---|---|---|---|
+| Pot, on average | 0.7 M | 1.0 M | 1 M |
+| Ordinary chest, on average, without slots 5 to 7 | 4.5 M | 9.3 M | 10 M |
+<!-- /worth -->
+
+## 7. Step 1: what two players carry home
+
+The first World has 130 to 145 pots, here 137, and 5 chests. **Apart:** each pot is broken with nobody near, so one roll. **Together:** always within 20 Blocks, so two rolls. The truth lies between. Chests give both players their own.
+
+<!-- step 1 -->
+| Thing | Two friends who make everything need | Pots, apart | Pots, together | Chests |
+|---|---|---|---|---|
+| Lamp oil | 28 | 62 | 123 | 0 |
+| Candle wax | 6 | 31 | 62 | 0 |
+| Scrap | 100 | 33 | 66 | 0 |
+| Lamp | 30 | 14 | 27 | 8 |
+| Brass bar | 40 | 0 | 0 | 15 |
+| Special shots | – | 58 | 115 | 31 |
+| Popper | – | 0 | 0 | 6 |
+| Hook | – | 0 | 0 | 6 |
+| Paper lantern | – | 0 | 0 | 4 |
+| Light | – | 65 | 130 | 0 |
+<!-- /step 1 -->
+
+What this shows (minutes are guesses, resting on [the gathering table](crafting-and-home.md#is-there-enough-and-how-long-does-it-take)):
+
+- **The 80 minutes hold.** Two friends need 28 lamp oil. That is about 62 pots alone or 31 together, so not half of the World's pots. On the way these pots and the chests also give about 14 lamps, 15 Scrap and 15 of the 40 brass bars. That takes about 5 of the 38 minutes of gathering away, so 2 to 3 for two friends: **75 to 80 minutes.**
+- **Emptying the whole World** means about 75 pots more than they need: about 6 minutes for two. So **about 85 minutes.**
+- **Nothing runs short, and nothing is given away:** more than half the bars still have to be dug and most of the Scrap comes from Trundlers and heaps (30 to 36 heaps, 4 each, for both players).
+- **Rope shots may be too many** (about 90 to 145). If a trial shows full bags, lower that weight and raise Scrap.
+
+**A doubt.** The weapons sheet wants a chest about every 3 minutes. The first World has 5 in 80 minutes: one in 16. By area that is right, but a small World is searched more closely. So my wish to the Level Designer: **8 chests in the first World, 6 of them ordinary.** Then the bars from chests rise from 15 to 30 of 40, which is too many, so slot 2 would become 1 to 2 there. Until somebody decides, 5 stands.
+
+## 8. For others
+
+| Who | What |
+|---|---|
+| Level Designer | 12 spare flames in a Small World, and where. 5 or 8 chests in the first World. Pots counted for each layer, so that section 7 need not guess that a fifth of them stand on the Roofline |
+| Programmer | The tables between the marks can be read as they are. Two counts of bad luck for each character: "special, 5th" and "look, 4th" for each place |
+| UI | The pale outline of a spare flame that you have taken |
+
