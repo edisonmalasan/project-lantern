@@ -150,6 +150,10 @@ namespace Lantern.Rules
         public static readonly Weapon GrumpyBox = new Weapon(ItemKind.GrumpyBox, HandStyle.Baton, 0, 0.10, 0.23,
             new Power(10, 1.4f));
 
+        /// <summary>The numbers of its baton. The Kettle's own are HelperKind's.</summary>
+        public static readonly Weapon WalkingKettle = new Weapon(ItemKind.WalkingKettle, HandStyle.Baton, 0, 0.10, 0.23,
+            new Power(7, 1.4f));
+
         public static readonly Weapon Doorknocker = new Weapon(ItemKind.Doorknocker, HandStyle.Swing, 0.04, 0.08, 0.12,
             new Power(9, 1.2f));
 
@@ -164,6 +168,7 @@ namespace Lantern.Rules
             ItemKind.StreetLamp => StreetLamp,
             ItemKind.GrumpyBox => GrumpyBox,
             ItemKind.Doorknocker => Doorknocker,
+            ItemKind.WalkingKettle => WalkingKettle,
             _ => null
         };
 

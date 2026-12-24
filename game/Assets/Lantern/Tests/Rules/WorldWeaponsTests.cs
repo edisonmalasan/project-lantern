@@ -421,6 +421,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ALuckyGulpGivesNoCoinTwice()
+        {
+            Pc reed = Joined(1, character: Armed());
+            int lucky = Mobs.Add(new MobState(MobKind.LuckyGulp, 162, Ground + 0.3f, true, Swallowed.WishingWell));
+            host.Rolls = new Rolls(below => below - 1);
+            host.CoinsBehind = mob => mob == lucky ? 24 : 1000;
+            for (int i = 0; i < 40 && Mobs.Has(lucky); i++)
+            {
+                Hit(reed, Swing(reed), HitTarget.Mob(lucky));
+                Fight(0.4);
+            }
+            Assert.IsFalse(Mobs.Has(lucky));
+            Assert.AreEqual(56, host.WhoIs(1).Coins);
+        }
+
+        [Test]
         public void WhoeverHearsOfAHitMayTakeTheMobAway()
         {
             Pc reed = JoinedHere(1, 160.5f, Armed());

@@ -1,0 +1,645 @@
+# The rules of a Helper that walks, shown by the Walking Kettle (#56).
+
+[[break]]
+name = "behind you comes first"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'float behind = column + back + 0.5f, ahead = column - back + 0.5f;'
+new = 'float ahead = column + back + 0.5f, behind = column - back + 0.5f;'
+
+[[break]]
+name = "no room behind, in front"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '? behind : !Overlaps(world, ahead, height) ? ahead : owner.Body.X;'
+new = '? behind : owner.Body.X;'
+
+[[break]]
+name = "no room at all, where you are"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+: owner.Body.X;
+'''
+new = '''
+: ahead;
+'''
+
+[[break]]
+name = "at your height"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'float height = owner.Body.Y - owner.Body.Height / 2f + Kind.Height / 2f;'
+new = 'float height = (float)Math.Floor(owner.Body.Y) + Kind.Height / 2f;'
+
+[[break]]
+name = "a Block put where it is, it comes out"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (!placed || Overlaps(world, X, Y))'
+new = 'if (!placed)'
+
+[[break]]
+name = "too far, it steams at once"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'else if (Away(owner.Body) > Kind.Leash)'
+new = 'else if (Away(owner.Body) > 1000f)'
+
+[[break]]
+name = "it jumps what is in the way"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'upSpeed = gravity * (float)TimeToApex;'
+new = 'upSpeed = 0f;'
+
+[[break]]
+name = "it jumps only from the ground"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (!Across(world, across) && grounded)'
+new = 'if (!Across(world, across))'
+
+[[break]]
+name = "half Blocks carry at half"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'float top = y + (block.Shape == BlockShape.Half ? 0.5f : 1f);'
+new = 'float top = y + 1f;'
+
+[[break]]
+name = "platforms carry it"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (block.CarriesFeet && top'
+new = 'if (block.IsSolid && top'
+
+[[break]]
+name = "it falls where nothing carries it"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (upSpeed <= 0f && Floor(world, feet, feet - Body.Touch) != null)'
+new = 'if (upSpeed <= 0f)'
+
+[[break]]
+name = "it falls faster than it rises"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '(upSpeed > 0f ? 1f : (float)FallFaster)'
+new = '1f'
+
+[[break]]
+name = "no faster than the most"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = ', -(float)MostFall);'
+new = ', -1000f);'
+
+[[break]]
+name = "up against the Block"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'X = against;'
+new = 'X += 0f;'
+
+[[break]]
+name = "stuck, it steams"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'else if (now - since >= Kind.StuckAfter - Same)'
+new = 'else if (now - since >= 1000)'
+
+[[break]]
+name = "standing is never stuck"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (!wants || Math.Abs'
+new = 'if (Math.Abs'
+
+[[break]]
+name = "falling is not stuck"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '|| Y <= fromY - GetsOn)'
+new = ')'
+
+[[break]]
+name = "stuck, that Mob is left alone"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'leftAlone[behind.Mob] = now + Kind.LeftAlone;'
+new = 'leftAlone[behind.Mob] = now;'
+
+[[break]]
+name = "a marked one is left alone too"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'marked is int wished && !Leaves(wished)'
+new = 'marked is int wished'
+
+[[break]]
+name = "an unmarked one is left alone"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+&& !Leaves(mob.Mob)
+'''
+new = '''
+
+'''
+
+[[break]]
+name = "a baton hit tries at once"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'leftAlone.Remove(mob);'
+new = 'leftAlone.Remove(-1);'
+
+[[break]]
+name = "the marked Mob comes first"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'marked is int wished && !Leaves(wished)'
+new = 'marked is int wished && Leaves(wished)'
+
+[[break]]
+name = "a baton hit ends the order"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+order = null;
+            leftAlone.Remove'''
+new = 'leftAlone.Remove'
+
+[[break]]
+name = "an order forgets the mark"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+marked = null;
+        }
+
+        /// <summary>A hit'''
+new = '''
+}
+
+        /// <summary>A hit'''
+
+[[break]]
+name = "an order ends in time"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (order?.Until <= now + Same)'
+new = 'if (order?.Until <= -1)'
+
+[[break]]
+name = "steam ends the order"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+placed = true;
+            order = null;'''
+new = 'placed = true;'
+
+[[break]]
+name = "steam ends the headbutt"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+order = null;
+            buttsFrom = null;
+            fliesUntil = null;'''
+new = '''
+order = null;
+            fliesUntil = null;'''
+
+[[break]]
+name = "steam ends the flight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+fliesUntil = null;
+            GotOn(now);'''
+new = 'GotOn(now);'
+
+[[break]]
+name = "the mark goes beyond 15"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'Find(mobs, gone) is Body still && Away(owner.Body, still.X, still.Y) <= Kind.Leash'
+new = 'Find(mobs, gone) is Body still'
+
+[[break]]
+name = "trotting is behind your back"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '(owner.FacesLeft ? 1 : -1) * Kind.TrotsBehind'
+new = '(owner.FacesLeft ? -1 : 1) * Kind.TrotsBehind'
+
+[[break]]
+name = "near you it stands"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (away > Kind.StandsWithin)'
+new = 'if (away > 0f)'
+
+[[break]]
+name = "it trots all the way"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'else if (Math.Abs(goal - X) <= There)'
+new = 'else'
+
+[[break]]
+name = "it sees 10 and no more"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'Kind.Guards : Kind.Sight)'
+new = 'Kind.Guards : Kind.Leash)'
+
+[[break]]
+name = "by the Spot it fights 4 round it"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'Kind.Guards : Kind.Sight)'
+new = 'Kind.Sight : Kind.Sight)'
+
+[[break]]
+name = "the nearest one"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (away < best && away'
+new = 'if (away'
+
+[[break]]
+name = "only what you see"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '&& (order != null || CellCast.First(world, owner.X, owner.Y, mob.Body.X, mob.Body.Y, 0f, false) == null))'
+new = ')'
+
+[[break]]
+name = "sent, it needs no view of yours"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '(order != null || CellCast'
+new = '(CellCast'
+
+[[break]]
+name = "sent, the nearest to the Spot"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '? Away(mob.Body, sent.X, sent.Y)'
+new = '? Away(owner, mob.Body.X, mob.Body.Y)'
+
+[[break]]
+name = "it leans back first"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'now >= from + Kind.Start - Same'
+new = 'now >= from - Same'
+
+[[break]]
+name = "one headbutt hits once"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+hasButted = true;
+'''
+new = '''
+
+'''
+
+[[break]]
+name = "it rests"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'Kind.Start + Kind.Hit + Kind.Rest - Same'
+new = 'Kind.Start - Same'
+
+[[break]]
+name = "stepped out of reach, it misses"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (!(Find(mobs, butting) is Body mob && InReach(world, mob)))'
+new = 'if (!(Find(mobs, butting) is Body mob))'
+
+[[break]]
+name = "no headbutt through a Block"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '<= Kind.Reach && CellCast.First(world, X, Y, mob.X, mob.Y, 0f, false) == null;'
+new = '<= Kind.Reach;'
+
+[[break]]
+name = "it boils after five"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '++hitCount >= Kind.HitsToBoil'
+new = '++hitCount > Kind.HitsToBoil'
+
+[[break]]
+name = "one that never boils"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'Kind.HitsToBoil > 0 && '
+new = ''
+
+[[break]]
+name = "boiling it does not fight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'whistlesUntil == null ? Choose(world, owner.Body, mobs, now) : null;'
+new = 'Choose(world, owner.Body, mobs, now);'
+
+[[break]]
+name = "not kicked, it cools down"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (whistlesUntil <= now + Same)'
+new = 'if (whistlesUntil <= -1)'
+
+[[break]]
+name = "cooled, it counts from nothing"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+whistlesUntil = null;
+                hitCount = 0;'''
+new = 'whistlesUntil = null;'
+
+[[break]]
+name = "only a whistling one is kicked"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (whistlesUntil == null || (wayX'
+new = 'if ((wayX'
+
+[[break]]
+name = "no way, no kick"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '|| (wayX, wayY) == (0f, 0f))'
+new = ')'
+
+[[break]]
+name = "it flies at the kick's speed"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'flightX = wayX * Kind.KickSpeed;'
+new = 'flightX = wayX * Kind.Speed;'
+
+[[break]]
+name = "it flies so long"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'fliesUntil = now + Kind.KickTime;'
+new = 'fliesUntil = now + 2 * Kind.KickTime;'
+
+[[break]]
+name = "after a flight the count is nothing"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+hitCount = 0;
+            flownThrough.Clear();'''
+new = 'flownThrough.Clear();'
+
+[[break]]
+name = "after a flight it fights at once"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+whistlesUntil = null;
+            buttsFrom = null;
+            // After'''
+new = '''
+whistlesUntil = null;
+            // After'''
+
+[[break]]
+name = "each Mob once in a flight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '&& flownThrough.Add(one.Mob))'
+new = ')'
+
+[[break]]
+name = "a new flight hits them again"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'flownThrough.Clear();'
+new = 'flownThrough.Remove(-1);'
+
+[[break]]
+name = "a wall stops the flight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'stopped = !Across(world, flightX * step);'
+new = 'Across(world, flightX * step);'
+
+[[break]]
+name = "a ceiling stops the flight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'stopped |= !Up(world, flightY * step);'
+new = 'Up(world, flightY * step);'
+
+[[break]]
+name = "the flight ends"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (stopped || now >= fliesUntil - Same)'
+new = 'if (stopped)'
+
+[[break]]
+name = "a Ghost's one sits"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'else if (owner.Fallen)'
+new = 'else if (owner.Fallen && !sits)'
+
+[[break]]
+name = "it shows that it sits"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'sits = owner.Fallen;'
+new = 'sits = false;'
+
+[[break]]
+name = "called again it is the same"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'if (helper?.Kind == kind)'
+new = 'if (false)'
+
+[[break]]
+name = "one for a player"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''
+Remove(owner);
+            helper = new'''
+new = 'helper = new'
+
+[[break]]
+name = "only in the hand it comes out"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'blow.Held != blow.Weapon || '
+new = ''
+
+[[break]]
+name = "the Kettle brings the box back"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = '''
+Boxes.Remove(blow.Player);
+'''
+new = '''
+
+'''
+
+[[break]]
+name = "the box sends the Kettle back"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'Helpers.Remove(player);'
+new = ''
+
+[[break]]
+name = "only its own baton sends it"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'made.Blow.Weapon != helper.Kind.Weapon || '
+new = ''
+
+[[break]]
+name = "a swing sends it once"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = '|| made.Planted)'
+new = ')'
+
+[[break]]
+name = "sent within 10 of you"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'helper.Kind.OrderFar + OrderSlack'
+new = 'helper.Kind.Leash + OrderSlack'
+
+[[break]]
+name = "sent only where you see"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = '|| CellCast.First(world, seen.X, seen.Y, x, y, 0f, false) != null)'
+new = ')'
+
+[[break]]
+name = "the order is given"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'helper.Order(spot, now);'
+new = ''
+
+[[break]]
+name = "a spent shot kicks nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'if (shot && (made.Struck.Count > 0 || made.Stuck))'
+new = 'if (shot && made.Struck.Count > 99)'
+
+[[break]]
+name = "a shot that kicked is spent"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'made.Stuck |= shot;'
+new = ''
+
+[[break]]
+name = "a kick must reach it"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'if (!CanReach(player, made, helper.Body, world, now))'
+new = 'if (made == null)'
+
+[[break]]
+name = "a shot must fly near"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'return FromFlight(made.Blow, power, target, now) <= TargetRadius + Beyond;'
+new = 'return true;'
+
+[[break]]
+name = "a note must reach along its line"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'return FromLine(made.Blow, LowNote.Strike(world, made.Blow), target) <= Beyond;'
+new = 'return true;'
+
+[[break]]
+name = "a stone must pass near"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'if (Gap(target, state.X, state.Y) <= TargetRadius + Beyond)'
+new = 'if (state.X > -1000f)'
+
+[[break]]
+name = "a swing must be near"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'return Gap(target, made.Blow.X, made.Blow.Y) <= power.Reach * made.Blow.Size + Beyond;'
+new = 'return true;'
+
+[[break]]
+name = "a second kick is too late"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'helper.Mood == HelperMood.Flies ? HitRefusal.TooLate : HitRefusal.NothingThere'
+new = 'HitRefusal.NothingThere'
+
+[[break]]
+name = "an open target takes more"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'Doors.Raised(enemy, damage, now)'
+new = 'damage'
+
+[[break]]
+name = "put away, it goes"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = '!Carries(bag, helper.Kind.Weapon, helper.Kind.Weapon)'
+new = 'Carries(bag, helper.Kind.Weapon, helper.Kind.Weapon)'
+
+[[break]]
+name = "the swing calls it"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'CallHelper(accepted);'
+new = ''
+
+[[break]]
+name = "the baton marks the Mob"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Helpers.Mark(player, enemy);'
+new = ';'
+
+[[break]]
+name = "any Flock baton marks, no other weapon"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+if (weapon.Style == HandStyle.Baton)
+                Helpers.Mark'''
+new = '''
+if (made.Blow.Weapon == ItemKind.WalkingKettle)
+                Helpers.Mark'''
+
+[[break]]
+name = "who leaves takes their Helper"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+Helpers.Remove(player);
+'''
+new = '''
+
+'''
+
+[[break]]
+name = "a Helper's kill leaves only coins"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'return left ? new[] { lines[0] } : lines;'
+new = 'return lines;'
+
+[[break]]
+name = "only when nobody near moves"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = '.All(one => one.HasStoodStill);'
+new = '.Any(one => one.HasStoodStill);'
+
+[[break]]
+name = "it never steams to a Ghost"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'else if (!placed || Overlaps(world, X, Y))'
+new = 'if (!placed || Overlaps(world, X, Y))'
+
+[[break]]
+name = "one not out yet waits until you are up"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''if (!placed)
+                    return new HelperStep(false, hits);'''
+new = '''if (!placed)
+                    Steam(world, owner, now);'''
+
+[[break]]
+name = "a fall ends the order, also in flight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''// An order ends when you fall, also one it is flying away from.
+                order = null;'''
+new = ';'
+
+[[break]]
+name = "it says whether it is out"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'public bool IsOut => placed;'
+new = 'public bool IsOut => true;'
+
+[[break]]
+name = "a kick with a pull-out takes the lamp up"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))'
+new = 'if (false)'
+
+[[break]]
+name = "a refused kick takes no lamp up"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'if (helper.Mood != HelperMood.Whistles)'
+new = 'if (helper.Mood == HelperMood.Flies)'
+
+[[break]]
+name = "a stone that has ended kicks nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'double last = Math.Min(now, stone.EndsAt);'
+new = 'double last = now;'
+
+[[break]]
+name = "the stone is flown as far as now first"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'stone.FlyTo(world, now);'
+new = ';'
+
+[[break]]
+name = "a stone that another batted kicks nothing for its thrower"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'last = Math.Min(last, stone.TouchedAt(flight));'
+new = ';'
+
+[[break]]
+name = "only the baton in your hand sends it"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = '|| made.Blow.Held != helper.Kind.Weapon'
+new = ''
+
+[[break]]
+name = "with nobody near it is coins only"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = '.All(one => one.HasStoodStill);'
+new = '.DefaultIfEmpty().All(one => one.HasStoodStill);'

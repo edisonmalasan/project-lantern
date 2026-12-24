@@ -69,7 +69,10 @@ namespace Lantern.Rules
         Snared = 86,
         SnareOver = 87,
         BossLost = 88,
-        // 89 to 92 are the Gulp's.
+        Bee = 89,
+        BeeOver = 90,
+        Coin = 91,
+        CoinGone = 92,
         Used = 93,
         BrokenOff = 94,
         Turned = 95,
@@ -112,7 +115,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 6;
+        public const ushort Version = 7;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -262,6 +265,28 @@ namespace Lantern.Rules
             return float.IsFinite(read) ? read : throw new InvalidDataException("That is no number.");
         }
 
+        /// <summary>By the Host's clock.</summary>
+        public static double ReadTime(BinaryReader reader)
+        {
+            double read = reader.ReadDouble();
+            return double.IsFinite(read) ? read : throw new InvalidDataException("That is no time.");
+        }
+
+        public static void Write(BinaryWriter writer, BeeState bee)
+        {
+            writer.Write(bee.Mob);
+            writer.Write(bee.Player);
+            writer.Write(bee.FromX);
+            writer.Write(bee.FromY);
+            writer.Write(bee.ToX);
+            writer.Write(bee.ToY);
+            writer.Write(bee.Leaves);
+            writer.Write(bee.Flies);
+        }
+
+        public static BeeState ReadBee(BinaryReader reader) => new BeeState(reader.ReadInt32(), reader.ReadInt32(),
+            ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadNumber(reader), ReadTime(reader), PackedRecord.ReadYesOrNo(reader));
+
         public static void Write(BinaryWriter writer, MobState mob)
         {
             writer.Write((byte)mob.Kind);
@@ -274,6 +299,9 @@ namespace Lantern.Rules
             writer.Write(mob.AimY);
             writer.Write((ushort)mob.Health);
             writer.Write(mob.Carries);
+            writer.Write((byte)mob.Inside);
+            writer.Write(mob.FromX);
+            writer.Write(mob.FromY);
         }
 
         public static MobState ReadMob(BinaryReader reader)
@@ -282,16 +310,15 @@ namespace Lantern.Rules
             MobKind kind = Mob.Of((MobKind)reader.ReadByte()).Kind;
             float x = ReadNumber(reader), y = ReadNumber(reader);
             bool facesRight = PackedRecord.ReadYesOrNo(reader);
-            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Hidden);
-            return new MobState(kind, x, y, facesRight, act, ReadTime(reader), ReadNumber(reader), ReadNumber(reader), reader.ReadUInt16(),
-                PackedRecord.ReadYesOrNo(reader));
-        }
-
-        /// <summary>A moment on the Host's clock.</summary>
-        public static double ReadTime(BinaryReader reader)
-        {
-            double read = reader.ReadDouble();
-            return double.IsFinite(read) ? read : throw new InvalidDataException("That is no time.");
+            var act = (MobAct)ReadUpTo(reader, (int)MobAct.Hops);
+            double since = ReadTime(reader);
+            float aimX = ReadNumber(reader), aimY = ReadNumber(reader);
+            int health = reader.ReadUInt16();
+            bool carries = PackedRecord.ReadYesOrNo(reader);
+            var inside = (Swallowed)ReadUpTo(reader, (int)Swallowed.WishingWell);
+            if (!GulpInside.MayBeIn(kind, inside))
+                throw new InvalidDataException("That Mob cannot have swallowed that.");
+            return new MobState(kind, x, y, facesRight, act, since, aimX, aimY, health, carries, inside, ReadNumber(reader), ReadNumber(reader));
         }
 
         public static void Write(BinaryWriter writer, BossState boss)

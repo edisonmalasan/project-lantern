@@ -211,7 +211,7 @@ new = 'if (MobsThere[mob].Health == 0)'
 [[break]]
 name = "a Mob without health goes on"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck);'
+old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));'
 new = ''
 
 [[break]]
@@ -692,6 +692,12 @@ name = "a thread holds a lamp that is none"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = 'objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere'
 new = 'Refusal.None'
+
+[[break]]
+name = "a Lucky Gulp gives its coins twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Rolls, Luck, CoinsBehind(mob))'
+new = 'Rolls, Luck)'
 
 [[break]]
 name = "a no to a tune is told to all"

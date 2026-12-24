@@ -32,6 +32,7 @@ namespace Lantern.Rules
             if (!Boxes.Stand(world, player, cell, room, now))
                 return HitRefusal.NothingThere;
             made.Planted = true;
+            Helpers.Remove(player);
             return HitRefusal.None;
         }
 

@@ -60,8 +60,11 @@ namespace Lantern.Rules
         public Rolls Rolls { get; set; } = new Rolls(new Random().Next);
         public Func<int, int> Luck { get; set; } = player => 0;
 
+        /// <summary>How many coins this Lucky Gulp has left behind (LuckyRun). It gives so many fewer when it is beaten.</summary>
+        public Func<int, int> CoinsBehind { get; set; } = mob => 0;
+
         /// <summary>
-        /// Whether something that this Mob carries stops a blow that began there, such as the gate in a Great-Uncle's belly.
+        /// Whether something that this Mob carries stops a blow that began there, such as the gate in a Gulp (GardenGate).
         /// </summary>
         public Func<int, Body, bool> IsGuarded { get; set; } = (mob, from) => false;
 
@@ -269,7 +272,7 @@ namespace Lantern.Rules
                     TakingPart.Hit(mob, player);
                     MobStruck?.Invoke(mob, player, damage);
                     if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)
-                        MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck);
+                        MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));
                     return damage;
                 case HitOn.Snare:
                     if (++bosses[target.Number].SnareHits >= HitsToFree)

@@ -12,20 +12,20 @@ new = ''
 [[break]]
 name = "a Guest hears of Mobs further off"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'IsNear(seen, MobsThere[mob], 0)'
-new = 'IsNear(seen, MobsThere[mob], FurtherOff)'
+old = 'IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, 0)'
+new = 'IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, FurtherOff)'
 
 [[break]]
 name = "a Mob at the edge comes and goes"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = '!IsNear(seen, MobsThere[mob], FurtherOff)'
-new = '!IsNear(seen, MobsThere[mob], 0)'
+old = '!IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, FurtherOff)'
+new = '!IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, 0)'
 
 [[break]]
 name = "a Mob that is far off stays"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = '!IsNear(seen, MobsThere[mob], FurtherOff)'
-new = '!IsNear(seen, MobsThere[mob], 99)'
+old = '!IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, FurtherOff)'
+new = '!IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, 99)'
 
 [[break]]
 name = "a Mob that went far is still known to the Host"
@@ -38,14 +38,14 @@ new = '                guest.Send(Gone(mob, MobEnd.OutOfReach));'
 [[break]]
 name = "a Mob above counts as near by the width"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'Math.Abs(mob.Y - player.Y) <= MobSpawning.NearUp'
-new = 'Math.Abs(mob.Y - player.Y) <= MobSpawning.NearAcross'
+old = 'Math.Abs(y - player.Y) <= MobSpawning.NearUp'
+new = 'Math.Abs(y - player.Y) <= MobSpawning.NearAcross'
 
 [[break]]
 name = "a Mob beside counts as near by the height"
 file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
-old = 'Math.Abs(mob.X - player.X) <= MobSpawning.NearAcross'
-new = 'Math.Abs(mob.X - player.X) <= MobSpawning.NearUp'
+old = 'Math.Abs(x - player.X) <= MobSpawning.NearAcross'
+new = 'Math.Abs(x - player.X) <= MobSpawning.NearUp'
 
 [[break]]
 name = "where Mobs are is said at every step"
@@ -375,7 +375,7 @@ new = '(MobKind)reader.ReadByte()'
 [[break]]
 name = "a Guest takes an act that is none"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = '(MobAct)ReadUpTo(reader, (int)MobAct.Hidden)'
+old = '(MobAct)ReadUpTo(reader, (int)MobAct.Hops)'
 new = '(MobAct)reader.ReadByte()'
 
 [[break]]
@@ -387,8 +387,8 @@ new = 'read'
 [[break]]
 name = "a Guest takes a time that is none"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'return double.IsFinite(read) ? read :'
-new = 'return !double.IsNaN(read) ? read :'
+old = 'double.IsFinite(read) ? read : throw new InvalidDataException("That is no time.")'
+new = '!double.IsNaN(read) ? read : throw new InvalidDataException("That is no time.")'
 
 [[break]]
 name = "a Guest does not hear where a Mob is"

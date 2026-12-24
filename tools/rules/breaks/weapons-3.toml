@@ -125,8 +125,8 @@ name = "who leaves takes their box"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = '''
 Boxes.Remove(player);
-        }'''
-new = '}'
+            Helpers.Remove(player);'''
+new = 'Helpers.Remove(player);'
 
 [[break]]
 name = "only a box baton places a box"
@@ -516,8 +516,8 @@ new = ')'
 [[break]]
 name = "the Doorknocker is Ticking"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = 'or ItemKind.SpareFuse or ItemKind.Doorknocker => Rarity.Ticking,'
-new = 'or ItemKind.SpareFuse => Rarity.Ticking,'
+old = 'or ItemKind.SpareFuse or ItemKind.Doorknocker'
+new = 'or ItemKind.SpareFuse'
 
 [[break]]
 name = "no tune from before it stood there"

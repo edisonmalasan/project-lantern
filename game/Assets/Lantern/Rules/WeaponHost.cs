@@ -113,6 +113,7 @@ namespace Lantern.Rules
                 attacker.Time = accepted.Time;
                 if (accepted.Weapon == ItemKind.NineSkips)
                     Throw(accepted);
+                CallHelper(accepted);
             }
             attacker.Uses.Add(new Made { Blow = accepted, Arrived = now, Refusal = refusal });
             return refusal;
@@ -206,6 +207,9 @@ namespace Lantern.Rules
 
             int light = made.Struck.Count == 0 ? 1 : 0;
             made.Struck.Add((piece, enemy));
+            // The baton of any Flock weapon points all your Helpers at a Mob.
+            if (weapon.Style == HandStyle.Baton)
+                Helpers.Mark(player, enemy);
             // Raised first: the knock that opens is not raised itself.
             int damage = Doors.Raised(enemy, power.Damage, now);
             bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
@@ -247,6 +251,7 @@ namespace Lantern.Rules
             ForgetStones(player);
             Lamps.Remove(player);
             Boxes.Remove(player);
+            Helpers.Remove(player);
         }
 
         private Made Find(int player, int use) =>
@@ -318,7 +323,7 @@ namespace Lantern.Rules
         }
 
         // From the target to the nearest side of its box.
-        private static float Gap(Body box, float x, float y)
+        internal static float Gap(Body box, float x, float y)
         {
             float across = Math.Max(Math.Abs(x - box.X) - box.Width / 2f, 0f);
             float up = Math.Max(Math.Abs(y - box.Y) - box.Height / 2f, 0f);

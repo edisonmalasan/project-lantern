@@ -4,8 +4,8 @@
 [[break]]
 name = "the Trundler has 30 health"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'health: 30, hits: 3, hit: 20'
-new = 'health: 31, hits: 3, hit: 20'
+old = 'health: 30, hits: 3, hit: 20, width: 1.6f'
+new = 'health: 31, hits: 3, hit: 20, width: 1.6f'
 
 [[break]]
 name = "the Wick Snipper is as fast as the sheet says"
@@ -288,7 +288,7 @@ new = '                near++;'
 [[break]]
 name = "a walking Mob appears on ground"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'MobMoves.Walks => MobWalking.CanStand(world, mob, at),'
+old = 'MobMoves.Walks or MobMoves.Hops => MobWalking.CanStand(world, mob, at),'
 new = 'MobMoves.Walks => true,'
 
 [[break]]
