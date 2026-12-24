@@ -51,12 +51,17 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 
 ### The pond green
 
-60 columns: a cottage (8 wide, 1 free each side), a garden wall, **48 of green**, a garden wall; mirrored or not. The walls are 1 wide and 3 high (guess). On the green ([Great-Uncle Gulp's fight](boss-fights.md) wins where it differs from this):
+60 columns: a cottage (8 wide, 1 free each side), then **the green of [Great-Uncle Gulp's place](boss-fights.md), 48 wide,** then 2 of grass; the whole piece mirrored or not. That sheet wins where anything here differs. Counted from the cottage end of the green:
 
-- the pond: a basin **14 wide, 3 deep, at one end** of the green, dry, its water a picture until step 4;
-- a lime tree on each side, each with a hook 6 above the ground; **nothing else on the green,** because players dig there;
-- soil for 8 rows (183 to 190) **without one stone,** then rock;
-- **no burrow, way or shaft in these 60 columns above row 177.**
+| Columns of the green | What |
+|---|---|
+| 0 and 47 | a low garden wall, 2 high |
+| 1 to 14 | **the pond,** 14 wide, 3 deep, dry; its water is a picture until step 4 |
+| 6 and 42 | an old lime tree, a hook 6 above the ground. The first stands in the pond |
+| 16 to 40 | **nothing:** players dig here |
+
+- Soil for 8 rows (183 to 190) **without one stone,** then rock.
+- **No burrow, way or shaft in these 60 columns above row 177.**
 
 ## The slices
 
@@ -91,7 +96,7 @@ The surface line and the soil. Adds the meadow soil Block (at the end of `BlockK
 Three drawings, the cottages, and the crooked house at its new column.
 
 **True of every World:**
-- the pond green cell for cell as above: 48 between the walls, the basin, two hooks, nothing else, no stone in rows 183 to 190;
+- the pond green as above: the 48 with its walls, the basin, two hooks, nothing in columns 16 to 40 of the green, no stone in rows 183 to 190;
 - the mill on its hill and the dead tree in its wood, whole and overlapping nothing;
 - 4 cottages with 8 or more beds; the crooked house whole, both doors passable without digging;
 - every find in them can be reached and left without digging;
