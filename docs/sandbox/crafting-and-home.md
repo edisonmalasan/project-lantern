@@ -52,7 +52,7 @@ A World has the Hush **or** the Crumble, so nothing may need the one you do not 
 |---|---|---|
 | **Pick** | 1, 3, 5, 7 | Speeds are in the weapons sheet, section 5. You start with a Scrap one |
 | **Axe** | 1, Snipper from 2 | Fells timber. A cut tree falls as one, away from you |
-| **Hammer** | 1, Snipper from 2; **built in step 2** | Shapes Blocks into slopes and halves, takes down back walls |
+| **Hammer** | 1, Snipper from 2; **built in step 2** | Shapes Blocks into slopes and halves, takes down [back walls](#back-walls-step-2). **Everybody has one from step 2 on, free,** like pick and axe: it is worn, takes no place in the bag and has no recipe. Whoever made the Snipper axe has the Snipper hammer, without paying again |
 | **Drill** | 6 | A third faster than your pick, but **loud**: Mobs within a screen come to look. Never faster than running |
 | **Chain saw** | 6 | A tree in one go. Just as loud |
 
@@ -165,6 +165,26 @@ So after the first hour there is still something to come back for: that is what 
 
 **The door tells you.** Press E on it, and small pictures show what is there and what is missing. No tool, no menu. One Resident for each room. Mobs never come in, except in a World Event that says so.
 
+### Back walls (step 2)
+
+By the Game Designer, 2026-12-24, for ticket 2C. First guesses, not played.
+
+| Back wall | From | Good for |
+|---|---|---|
+| **Stone back wall** × 4 | 1 stone | Cheap: a room 10 wide and 5 high takes 13 stone |
+| **Timber back wall** × 4 | 1 timber | Warm |
+| **Brick back wall** × 4 | 1 brick | Neat |
+| **Glass back wall** × 4 | 1 glass | **A window.** You see the city or the far cave behind it, and daylight comes in as if no wall were there. For a room it counts as a wall |
+
+- **Made by hand, and mostly by itself:** with one of these Blocks in your hand, X changes to its back wall. If you have none left, one Block becomes four at that moment.
+- **Put up** in any Spot in reach that has no back wall and no Block in it, beside a Block or another back wall. Another kind over an old one: take the old one down first.
+- **Taken down with the hammer,** X for the back: only where no Block stands before it. One swing takes a column 2 high, three swings a second; the Snipper hammer twice as fast.
+- **What you built gives itself back. A natural wall gives nothing:** otherwise every view you open fills your bag. So a natural wall that is gone can only be closed with a built one.
+- **No Mob appears in front of a built back wall,** of any kind, also without a lamp and before the room is finished. In front of a natural one the usual rules hold.
+- **Never** in a boss's place while it is one, nor at the World's edge.
+- What hangs on a wall drops when the wall goes, as when ground is dug away.
+- **A wall taken down under the ground is a view, not a way out:** no daylight, no rain, no wind. Above the ground it is open air.
+
 ### Somebody is knocking: how they arrive
 
 1. **You hear them.** Each is a stopped clock figure, buried or shut in. Three soft knocks and a pause, louder as you dig nearer. You hear it from about 40 Blocks, left or right as it is. **Your flame also leans that way with each knock**, so it works without sound.
@@ -197,6 +217,8 @@ Names, jobs and what each was in the middle of are the Writer's. Finishing that 
 **Why these three first:** Crumb tells you what your finds are for, Peg makes your room worth your coins, and Dot gives you something to do tomorrow. The house from Nobody Home is the first room, so somebody can move in on the first evening.
 
 ### Happy Residents
+
+**From step 3 on.** In step 2 prices are the plain ones: nobody whom Crumb or Peg likes has come yet.
 
 Four small wishes, each shown by a mark on their door:
 
@@ -269,17 +291,17 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 | Who, step | Thing | M | Coins |
 |---|---|---|---|
 | **Crumb**, 2 | Lamp oil | 1 | 4 |
-| | A seed you have grown or picked once; fishing bait (from step 4) | 1 | 4; 6 |
+| | A seed you have grown or picked once; fishing bait (both from step 4) | 1 | 4; 6 |
 | | 10 Rope shots | 2.5 | 15 |
-| | Rest potion, 5 for each player and day | 5 | 30 |
-| | The dish of the day | 4 | 24 |
+| | Rest potion, 5 for each player and day. **The only potion of step 2:** it cannot be brewed before step 3 | 5 | 30 |
+| | The dish of the day (from step 4) | 4 | 24 |
 | **Peg**, 2 | Door | 3 | 12 |
 | | A piece of furniture | 10 | 40, 60 or 90 by its stage |
-| | Pot of paint for 30 Blocks | 2 | 12 |
+| | Pot of paint for 30 Blocks, in [15 colours](machines-and-building.md#paint-step-2-coatings-step-5) | 2 | 12 |
 | | **Washing Line** | 60 | 360 |
 | **Dot**, 3 | Notice board | 10 | 90 |
 | | A letter: a map to a chest nobody has opened. *Sill's costs 190: 10 M at both, each by their own step, on purpose* | 10 | 90 |
-| **Hem**, 3 | A plain dye; from step 6 by its stage | 5 | 30; 30, 45 or 65 |
+| **Hem**, 3 | A plain dye (from step 4); from step 6 by its stage | 5 | 30; 30, 45 or 65 |
 | | 5 moth thread | 5 | 30 |
 | | Mirror | 10 | 90 |
 | | One Outfit piece, three on show, others every day | 35 | 315 |
@@ -294,6 +316,8 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 | | He pays for the odd fish of the day | 15 | 195 |
 
 **What Crumb pays for one:** a Mob's or a found material half an M, ore, bars and plants a third, ground nothing. In stage 2 that is 3 and 2 coins. Everything else a fifth of its price. Boss pieces, hour metal and things of a Quest cannot be sold.
+
+**Can coins leave anybody stuck in step 2? No.** Nothing that you need to go on is only for sale: doors, furniture and lamp oil can all be made or found, and Mobs drop coins without end. Only paint, the Rest potion and the Washing Line cost coins and nothing else. The dearest, the Washing Line, is 60 Mobs' worth, about 12 minutes of mixed play by the guess above.
 
 ### Who sells what, steps 5 to 8
 
@@ -541,8 +565,19 @@ With bait: food fish from boots and siltweed (13 of the 100 move). The other wat
 
 Stage by stage. `→` shows how many you get when it is more than one. Every line has been through the check.
 
+**A stage is not a step.** These things of stages 1 and 2 name no step in their line. We build them in:
+
+| Step | What |
+|---|---|
+| 2 | The four back walls, House furniture, the Lamplighter set |
+| 3 | Sewing Table; rug, curtain or flag; Brewing Shelf and with it the Rest potion you brew yourself; Tuning bell |
+| 4 | Stove, planter, jar, Chime shot, Water shot, the first two dyes, Spool, Hour hand, Plumb line, Compass Pin |
+| 5 | Bucket |
+| 6 | Trapdoor, shell and sea glass lamp |
+
 **Stage 1**
 
+- *By hand:* **Stone back wall** → 4 (1 stone); **Timber back wall** → 4 (1 timber); **Brick back wall** → 4 (1 brick); **Glass back wall** → 4 (1 glass).
 - *Workbench:* **Planter** (4 timber, 1 seed, 2 rubble).
 - *Later, step 5, By hand:* **Handful of silt** (1 silt).
 - *Later, step 5, Workbench:* **Shelf** (6 timber); **Bench (to sit on)** (6 timber); **Desk** (10 timber); **Wardrobe** (14 timber); **Candle** → 2 (2 candle wax); **Timber lamp** (1 lamp, 4 timber); **Wax furniture (each piece)** (4 candle wax).
@@ -569,7 +604,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 5, Brewing Shelf:* **Full Lamp potion** → 2 (2 glass, 3 lampcaps, 1 silt pearl); **Prickly potion** → 2 (2 glass, 2 snipper iron, 1 button); **Thin Smoke potion** → 2 (2 glass, 1 Hush dust or patina, 2 siltweed); **Good Eyes potion** → 2 (2 glass, 1 glowbud, 1 moth thread); **Builder's potion** → 2 (2 glass, 1 lampcap, 1 brick, 1 thread wax); **Light potion** → 2 (2 glass, 2 glowbuds, 1 lamp oil).
 - *Later, step 5, Stove:* **Cake (12 slices)** (6 glowbuds, 4 lampcaps, 1 silt pearl).
 - *Later, step 8, Sewing Table:* **Paper mask (of a Mob you have unmasked; any dye)** (2 paper wings, 1 dye); **Wrapping paper (any dye)** → 5 (1 paper wing, 1 dye).
-- *Later, step 2, Workbench:* **Compass Pin (left or right of the start, and how far)** (2 brass bars, 1 snipper iron).
+- *Later, step 4, Workbench:* **Compass Pin (left or right of the start, and how far)** (2 brass bars, 1 snipper iron).
 - *Later, step 6, Workbench:* **Shape wick (one for each shape)** → 5 (1 great wick).
 - *Later, step 6, Workbench:* **Trouble lamp** (1 lamp, 4 Hush glass or green bronze).
 
@@ -711,8 +746,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Scrap | 1 | Trundler; heaps in the Lamp Streets | Lamp, Stray Hand, Springbow and 10 more |
 | Seed | 1 | any ripe plant; Angry Gardener | Planter, Pear dye, Egg in a Cup and 3 more |
 | Silt | 1 | Sunk Streets | Glass, Handful of silt, Pot of paint and 1 more |
-| Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 8 more |
-| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 48 more |
+| Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 9 more |
+| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 49 more |
 | Brass ore | 2 | Roofline and Under-streets | Brass bar |
 | Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 9 more |
 | Fishing bait | 2 | Salvage Crane; sold | Bite potion, Fish crumbs, Box Tide potion and 1 more |

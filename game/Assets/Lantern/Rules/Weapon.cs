@@ -10,7 +10,13 @@ namespace Lantern.Rules
         /// <summary>Holding winds, letting go shoots.</summary>
         Wound,
         /// <summary>A tap throws; holding on readies a second.</summary>
-        Candle
+        Candle,
+        /// <summary>A press throws; holding repeats. What is thrown flies by its own rules.</summary>
+        Throw,
+        /// <summary>One press, one use: holding is for something else.</summary>
+        Once,
+        /// <summary>A heavy swing; holding on leaves it standing in the ground, and LampAt says what a press does.</summary>
+        Lamp
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -77,12 +83,26 @@ namespace Lantern.Rules
         public static readonly Weapon PocketCandle = new Weapon(ItemKind.PocketCandle, HandStyle.Candle, 0.04, 0, 0.32,
             new Power(8, 7f, 11f, 7f / 11f), new Power(8, 7f, 11f, 7f / 11f));
 
+        /// <summary>Speed and what it falls are the stone's; what each skip adds is SkipStone's.</summary>
+        public static readonly Weapon NineSkips = new Weapon(ItemKind.NineSkips, HandStyle.Throw, 0.08, 0, 0.58,
+            new Power(4, 25f, 14f, 0f, 40f));
+
+        /// <summary>What it is in the floor and in the table; through ground and through air it is LowNote's to say.</summary>
+        public static readonly Weapon LowNote = new Weapon(ItemKind.LowNote, HandStyle.Once, 0.14, 0.20, 0.50, new Power(26, 5f));
+
+        /// <summary>Strength 1 is the swing, strength 2 the pull-out.</summary>
+        public static readonly Weapon StreetLamp = new Weapon(ItemKind.StreetLamp, HandStyle.Lamp, 0.24, 0.14, 0.46,
+            new Power(35, 2.8f), new Power(52, 2.8f));
+
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
         {
             ItemKind.StrayHand => StrayHand,
             ItemKind.Springbow => Springbow,
             ItemKind.PocketCandle => PocketCandle,
+            ItemKind.NineSkips => NineSkips,
+            ItemKind.LowNote => LowNote,
+            ItemKind.StreetLamp => StreetLamp,
             _ => null
         };
 

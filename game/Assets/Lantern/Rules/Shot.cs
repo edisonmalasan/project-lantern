@@ -67,7 +67,7 @@ namespace Lantern.Rules
         private static Power PowerOf(Blow blow)
         {
             Weapon weapon = Weapon.Find(blow.Weapon);
-            if (weapon == null || weapon.Style == HandStyle.Swing)
+            if (weapon == null || weapon.Style != HandStyle.Wound && weapon.Style != HandStyle.Candle)
                 throw new ArgumentException($"{blow.Weapon} shoots nothing.");
             return weapon.Of(blow.Strength);
         }

@@ -69,6 +69,8 @@ namespace Lantern.Tests.Rules
             return true;
         }
 
+        public bool IsHeld(string name) => holders.TryGetValue(name, out PretendDisk holder) && holder != this;
+
         public void LetGo(string name)
         {
             if (holders.TryGetValue(name, out PretendDisk holder) && holder == this)

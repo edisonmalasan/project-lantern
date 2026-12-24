@@ -33,6 +33,11 @@ namespace Lantern.Rules
         /// </summary>
         bool Hold(string name);
 
+        /// <summary>
+        /// Whether another one holds it now. One look: it waits for nothing, makes no file and holds nothing.
+        /// </summary>
+        bool IsHeld(string name);
+
         /// <summary>Does nothing if this program does not hold it.</summary>
         void LetGo(string name);
     }

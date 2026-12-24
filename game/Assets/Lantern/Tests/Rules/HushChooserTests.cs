@@ -93,6 +93,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoSteppedOutOfHisPlaceIsNoTargetAndNoHelp()
+        {
+            BossPlayer benOutside = Outside(2);
+
+            CollectionAssert.AreEqual(new[] { 1, 3, 1 }, Targets(3, Ann, benOutside, Cat));
+            CollectionAssert.DoesNotContain(Moves(200, 200, false, Ann, benOutside), HushMove.Snare);
+            CollectionAssert.Contains(Moves(200, 200, false, Ann, benOutside, Cat), HushMove.Snare);
+            Assert.IsNull(chooser.Next(200, false, new[] { Outside(1), benOutside }));
+        }
+
+        [Test]
         public void WithNobodyStandingThereIsNoAttack()
         {
             Assert.IsNull(chooser.Next(200, false, new[] { new BossPlayer(1, Ann.Body, isDown: true) }));
@@ -120,6 +131,8 @@ namespace Lantern.Tests.Rules
         }
 
         private static BossPlayer In(int id) => new BossPlayer(id, HushPlace.Standing(25 + id, 11));
+
+        private static BossPlayer Outside(int id) => new BossPlayer(id, HushPlace.Standing(10, 11));
 
         private List<HushMove> Moves(int count, double now, bool isClapperBroken, params BossPlayer[] players) =>
             Enumerable.Range(0, count).Select(_ => chooser.Next(now, isClapperBroken, players).Value.Move).ToList();

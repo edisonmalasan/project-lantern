@@ -1,0 +1,595 @@
+# Arrows to friends, pings and the two lists (#55). How this works: tools/break_rules.py
+
+[[break]]
+name = "arrows: a friend in the picture has none"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'friends.Where(friend => !picture.Shows(friend.Body))'
+new = 'friends.Where(friend => true)'
+
+[[break]]
+name = "arrows: a ping in the picture has no mark at the edge"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'pings.Where(ping => !picture.Shows(ping.X, ping.Y))'
+new = 'pings.Where(ping => true)'
+
+[[break]]
+name = "picture: a part of a body across shows it"
+file = "game/Assets/Lantern/Rules/Picture.cs"
+old = '(Width + body.Width) / 2'
+new = 'Width / 2'
+
+[[break]]
+name = "picture: a part of a body up shows it"
+file = "game/Assets/Lantern/Rules/Picture.cs"
+old = '(Height + body.Height) / 2'
+new = 'Height / 2'
+
+[[break]]
+name = "picture: pixels count from the top"
+file = "game/Assets/Lantern/Rules/Picture.cs"
+old = 'PixelsUp / 2 - (y - Y)'
+new = 'PixelsUp / 2 + (y - Y)'
+
+[[break]]
+name = "edge: a middle is 60 inside"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'Inward = 60,'
+new = 'Inward = 50,'
+
+[[break]]
+name = "edge: at the top and bottom 144 from the sides"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'FromTheSides = 144;'
+new = 'FromTheSides = 60;'
+
+[[break]]
+name = "edge: from outside the picture the line starts in its middle"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'bool youShow = picture.Shows(you.X, you.Y);'
+new = 'bool youShow = true;'
+
+[[break]]
+name = "arrows: the angle is from 0 to 360"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'degrees < 0 ? degrees + 360 : degrees'
+new = 'degrees'
+
+[[break]]
+name = "arrows: the distance is rounded to the nearest Block"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = '''(int)Math.Round(Math.Sqrt((x - from.X) * (double)(x - from.X) + (y - from.Y) * (double)(y - from.Y)),
+                MidpointRounding.AwayFromZero);'''
+new = '(int)Math.Sqrt((x - from.X) * (double)(x - from.X) + (y - from.Y) * (double)(y - from.Y));'
+
+[[break]]
+name = "arrows: it droops at two fifths, not only below"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'friend.Health * 5 <= friend.FullHealth * 2'
+new = 'friend.Health * 5 < friend.FullHealth * 2'
+
+[[break]]
+name = "arrows: a Ghost does not droop"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = '!friend.IsGhost && '
+new = ''
+
+[[break]]
+name = "arrows: a Ghost shows an ember"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'IsEmber = friend.IsGhost'
+new = 'IsEmber = false'
+
+[[break]]
+name = "spread: friends are spread"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'edge.Spread(wanted, order, keptFree);'
+new = ''
+
+[[break]]
+name = "spread: the order of the true places holds after sliding"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = '.ThenBy(i => order[i])'
+new = ''
+
+[[break]]
+name = "spread: a group stays on its free stretch"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'Math.Max(from, Math.Min(to - (count - 1) * apart, sum / count))'
+new = 'sum / count'
+
+[[break]]
+name = "spread: groups that meet become one"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'if (groups.Count == 0 || '
+new = 'if (true || '
+
+[[break]]
+name = "spread: a group stands about its true places"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'sum = before.Sum + sum - count * before.Count * apart;'
+new = 'sum = before.Sum + sum;'
+
+[[break]]
+name = "spread: 96 apart at the sides"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'ApartAtSides = 96,'
+new = 'ApartAtSides = 80,'
+
+[[break]]
+name = "spread: 252 apart at the top"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'ApartAtTop = 252;'
+new = 'ApartAtTop = 240;'
+
+[[break]]
+name = "kept free: 12 between it and the box"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'FromKeptFree = 12;'
+new = 'FromKeptFree = 0;'
+
+[[break]]
+name = "box: 36 round the disc"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'Disc = 36,'
+new = 'Disc = 30,'
+
+[[break]]
+name = "box: 288 inward at the sides"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'InwardAtSides = 288,'
+new = 'InwardAtSides = 200,'
+
+[[break]]
+name = "box: 120 to each side at the top"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'HalfAtTop = 120,'
+new = 'HalfAtTop = 100,'
+
+[[break]]
+name = "box: 112 inward at the top"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'InwardAtTop = 112;'
+new = 'InwardAtTop = 100;'
+
+[[break]]
+name = "box: at the bottom the words are above"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'y - InwardAtTop, 2 * HalfAtTop'
+new = 'y - Disc, 2 * HalfAtTop'
+
+[[break]]
+name = "round the edge: the corners have a length"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'Corner = FromTheSides - Inward;'
+new = 'Corner = 0;'
+
+[[break]]
+name = "round the edge: of two ways as far the one right or down"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'X(at) + Y(at) > X(best.Value) + Y(best.Value)'
+new = 'X(at) + Y(at) < X(best.Value) + Y(best.Value)'
+
+[[break]]
+name = "round the edge: the shorter way"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'return Math.Min(one, whole - one);'
+new = 'return one;'
+
+[[break]]
+name = "marks: from another side they do not overlap either"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'Keep(Box(mark), 0);'
+new = ';'
+
+[[break]]
+name = "marks: a friend is never left out"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'edge.Nearest(wanted[i], keptFree, marks) ?? wanted[i]'
+new = 'edge.Nearest(wanted[i], keptFree, marks).Value'
+
+[[break]]
+name = "marks: a ping without room is left out"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = '''if (free == null)
+                    continue;'''
+new = '''if (free == null)
+                    free = Toward(ping.X, ping.Y);'''
+
+[[break]]
+name = "marks: the newest ping chooses first"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = '.OrderByDescending(ping => ping.Left)'
+new = '.OrderBy(ping => ping.Left)'
+
+[[break]]
+name = "marks: a ping keeps clear of the pings before it"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = '''marks.Add(at);
+                shown.Add'''
+new = 'shown.Add'
+
+[[break]]
+name = "ping: a word that does not exist is refused"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'request.Word > PingWord.Look || '
+new = ''
+
+[[break]]
+name = "ping: a kind of target that does not exist is refused"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'request.On > PingOn.Thing || '
+new = ''
+
+[[break]]
+name = "ping: outside the World is refused"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '!IsInWorld(request.X, request.Y)'
+new = 'float.IsNaN(request.X)'
+
+[[break]]
+name = "ping: a chest in the dark is only here"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'if (!sights.IsLit(aimed))'
+new = 'if (false)'
+
+[[break]]
+name = "ping: a chest must be there"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'else if (objects[aimed]?.Chest == null)'
+new = 'else if (false)'
+
+[[break]]
+name = "ping: on a chest it stands at its middle"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '(x, y) = (aimed.X + 0.5f, aimed.Y + 0.5f);'
+new = ';'
+
+[[break]]
+name = "ping: a Mob or a thing must be there"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''if (there == null)
+                        return PingAnswer.NotThere;'''
+new = '''if (there == null)
+                        there = body;'''
+
+[[break]]
+name = "ping: a thing in the dark is only here"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'on == PingOn.Thing && !sights.IsLit('
+new = 'on == PingOn.Place && !sights.IsLit('
+
+[[break]]
+name = "ping: it stands where the Host has its Mob"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '(x, y) = (there.Value.X, there.Value.Y);'
+new = ';'
+
+[[break]]
+name = "ping: no further than 32 across"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '> MobSpawning.NearAcross'
+new = '> 99'
+
+[[break]]
+name = "ping: no further than 20 up or down"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '> MobSpawning.NearUp'
+new = '> 99'
+
+[[break]]
+name = "ping: three at the most"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'times.Count >= MostWithin'
+new = 'times.Count > MostWithin'
+
+[[break]]
+name = "ping: within 5 seconds"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '>= Within - 0.001'
+new = '>= 2'
+
+[[break]]
+name = "ping: a refused one does not count"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''if (times.Count >= MostWithin)
+                return PingAnswer.TooMany;'''
+new = '''if (times.Count >= MostWithin)
+            {
+                times.Enqueue(now);
+                return PingAnswer.TooMany;
+            }'''
+
+[[break]]
+name = "ping: each player has their own count"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''asked.TryGetValue(player, out Queue<double> times))
+                asked.Add(player, times'''
+new = '''asked.TryGetValue(0, out Queue<double> times))
+                asked.Add(0, times'''
+
+[[break]]
+name = "ping: only a Mob or a thing keeps an id"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '? request.Id : 0;'
+new = '? request.Id : request.Id;'
+
+[[break]]
+name = "ping: who leaves takes it along"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''pings.Remove(player);
+            asked.Remove(player);'''
+new = 'asked.Remove(player);'
+
+[[break]]
+name = "ping: who leaves takes their count along"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'asked.Remove(player);'
+new = ''
+
+[[break]]
+name = "ping: its time runs"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'ping.Left -= seconds;'
+new = ''
+
+[[break]]
+name = "ping: it ends after its time"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'bool isThere = ping.Left > 0;'
+new = 'bool isThere = true;'
+
+[[break]]
+name = "ping: it ends with its chest"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'isThere &= objects[SpotOf(ping.X, ping.Y)]?.Chest != null;'
+new = ';'
+
+[[break]]
+name = "ping: it ends with its Mob or thing"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'isThere = false;'
+new = ';'
+
+[[break]]
+name = "ping: it follows"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '(ping.X, ping.Y) = (there.Value.X, there.Value.Y);'
+new = ';'
+
+[[break]]
+name = "ping: what has ended is gone"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''foreach (int player in ended)
+                pings.Remove(player);'''
+new = '''foreach (int player in ended)
+                ;'''
+
+[[break]]
+name = "aim: a small thing is not hard to point at"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'Least = 1;'
+new = 'Least = 0;'
+
+[[break]]
+name = "aim: the mouse takes a Mob"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'Holds(mob))'
+new = 'Holds(mob) && false)'
+
+[[break]]
+name = "aim: the mouse takes no thing in the dark"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'Holds(thing) && IsLit(sights, thing)'
+new = 'Holds(thing)'
+
+[[break]]
+name = "aim: the mouse takes no chest in the dark"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'objects[spot]?.Chest != null && sights.IsLit(spot);'
+new = 'objects[spot]?.Chest != null;'
+
+[[break]]
+name = "aim: the World's rim is no Block"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'wall = null;'
+new = ';'
+
+[[break]]
+name = "aim: the stick takes what is first"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '|| along >= nearest'
+new = ''
+
+[[break]]
+name = "aim: the stick takes nothing beyond the picture"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''
+                    || !picture.Shows(you.X + dx * along, you.Y + dy * along))'''
+new = ')'
+
+[[break]]
+name = "aim: the stick takes a Mob"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'Meet(mob, PingOn.Mob, id);'
+new = ';'
+
+[[break]]
+name = "aim: the stick takes no thing in the dark"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''sights.Thing(id) is Body thing && IsLit(sights, thing))
+                    Meet'''
+new = '''sights.Thing(id) is Body thing)
+                    Meet'''
+
+[[break]]
+name = "aim: the stick takes no chest in the dark"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'it.Chest != null && sights.IsLit(it.Spot)'
+new = 'it.Chest != null'
+
+[[break]]
+name = "aim: the stick takes a Block"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'wall is CellHit met && picture.Shows(met.X, met.Y)'
+new = 'wall is CellHit met && false'
+
+[[break]]
+name = "aim: with nothing there, a Spot that is whole in the picture"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'picture.Shows(atX, atY) && picture.Shows(atX + 1, atY + 1)'
+new = 'picture.Shows(atX + 0.5f, atY + 0.5f)'
+
+[[break]]
+name = "aim: and in the World"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'atX < world.Width && atY < world.Height'
+new = 'true'
+
+[[break]]
+name = "lists: what can be opened first"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = '.OrderBy(info => Group(info.Refusal))'
+new = '.OrderBy(info => 0)'
+
+[[break]]
+name = "lists: open elsewhere above newer and damaged"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'SaveRefusal.OpenElsewhere => 1,'
+new = 'SaveRefusal.OpenElsewhere => 4,'
+
+[[break]]
+name = "lists: newer above damaged"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'SaveRefusal.NewerGame => 2,'
+new = 'SaveRefusal.NewerGame => 4,'
+
+[[break]]
+name = "lists: the last played first"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = '.ThenByDescending(info => info.SavedAt)'
+new = '.ThenBy(info => info.SavedAt)'
+
+[[break]]
+name = "lists: then by name"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = '.ThenBy(info => info.Name, StringComparer.OrdinalIgnoreCase)'
+new = ''
+
+[[break]]
+name = "lists: then by the number"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = '.ThenBy(info => info.Id)'
+new = ''
+
+[[break]]
+name = "lists: nothing is chosen that cannot be opened"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = ' && rows[0].CanChoose'
+new = ''
+
+[[break]]
+name = "lists: what cannot be read has no facts"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'if (info.Name == null)'
+new = 'if (false)'
+
+[[break]]
+name = "lists: whole hours"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = '/ SecondsOfAnHour'
+new = '/ 60'
+
+[[break]]
+name = "lists: no days backwards"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'Math.Max(0, '
+new = 'Math.Min(99999, '
+
+[[break]]
+name = "lists: the day of the save on this calendar"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'TimeZoneInfo.ConvertTimeFromUtc(info.SavedAt, zone).Date'
+new = 'info.SavedAt.Date'
+
+[[break]]
+name = "lists: today on this calendar"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'TimeZoneInfo.ConvertTimeFromUtc(now, zone).Date'
+new = 'now.Date'
+
+[[break]]
+name = "lists: Small up to 2000"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'WidestSmall = 2000,'
+new = 'WidestSmall = 1999,'
+
+[[break]]
+name = "lists: Medium up to 3500"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'WidestMedium = 3500;'
+new = 'WidestMedium = 3499;'
+
+[[break]]
+name = "lists: a character has no size"
+file = "game/Assets/Lantern/Rules/Chooser.cs"
+old = 'if (info.Width > 0)'
+new = 'if (true)'
+
+[[break]]
+name = "saves: the list says what is open elsewhere"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'info.Refusal == null && disk.IsHeld('
+new = 'false && disk.IsHeld('
+
+[[break]]
+name = "saves: a damaged one stays damaged"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'info.Refusal == null && disk.IsHeld('
+new = 'disk.IsHeld('
+
+[[break]]
+name = "saves: listing takes no lock"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'disk.IsHeld(NameOf(id, kind) + Lock)'
+new = '!disk.Hold(NameOf(id, kind) + Lock)'
+
+[[break]]
+name = "pings: what lies under you is not taken when the stick points away"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'on != PingOn.Mob && along <= 0'
+new = 'false && along <= 0'
+
+[[break]]
+name = "pings: toward it, what lies under you is taken"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = ' && (body.X - you.X) * dx + (body.Y - you.Y) * dy <= 0)'
+new = ')'
+
+[[break]]
+name = "pings: a Mob at you is taken wherever you point"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = 'on != PingOn.Mob && along <= 0'
+new = 'along <= 0'
+
+[[break]]
+name = "pings: with nothing else, what lies under you"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''if (behind.HasValue)
+                return behind.Value;'''
+new = ''
+
+[[break]]
+name = "pings: a wall that way beats what lies under you"
+file = "game/Assets/Lantern/Rules/Pings.cs"
+old = '''if (found.HasValue)
+                return found.Value;'''
+new = '''if (found.HasValue)
+                return found.Value;
+            if (behind.HasValue)
+                return behind.Value;'''
+
+[[break]]
+name = "spread: who has no room stays at their own place"
+file = "game/Assets/Lantern/Rules/EdgeMarks.cs"
+old = 'if (start + k * apart <= to + Close)'
+new = 'if (true)'

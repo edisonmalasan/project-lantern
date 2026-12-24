@@ -81,6 +81,27 @@ namespace Lantern.Rules
             }
         }
 
+        // Without Patiently: a list asks this of one file after another. Opening to read is refused by whoever holds it
+        // to write, and by nobody who only reads it, such as a backup program.
+        public bool IsHeld(string name)
+        {
+            if (held.ContainsKey(name))
+                return false;
+            try
+            {
+                using var file = new FileStream(At(name), FileMode.Open, FileAccess.Read, FileShare.Read);
+                return false;
+            }
+            catch (FileNotFoundException)
+            {
+                return false;
+            }
+            catch (IOException theirs) when ((theirs.HResult & 0xFFFF) == SharingViolation)
+            {
+                return true;
+            }
+        }
+
         public void LetGo(string name)
         {
             if (held.Remove(name, out FileStream file))

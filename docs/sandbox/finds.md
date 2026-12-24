@@ -133,6 +133,8 @@ So a fifth to a half of M.
 
 **The first World has 8 chests, 6 of them ordinary.** They stand closer than elsewhere, because a small World is searched closely, and hold fewer bars. So the [maker's sheet](first-world-maker.md) says too.
 
+**The World of step 2 (800 × 240) has 20 chests, 18 of them ordinary,** with the ordinary row of metal: 36 to 54 brass bars for each player who opens them all.
+
 ### The spare flame
 
 | | |
@@ -142,6 +144,7 @@ So a fifth to a half of M.
 | **How many you can use** | 10, from 100 to 300. That is the health of [stage 8](weapons-and-rarity.md#5-numbers-from-start-to-end) |
 | **Beyond 300** | From step 8 on a further one goes into your bag, for [undo water](gear-and-growing.md#seven-upgrades-for-good). Before that it stays where it is |
 | **In the first World** | 1, surely, in a lower chamber: 120 health, as stage 2 expects |
+| **In the World of step 2** (800 × 240) | 2: 140 health, as stage 3 and Lost Property expect |
 | **In a Small World** | **12 from step 3 on,** all in the layers and places that exist then and reached with that step's tools, because a World is never made again: Roofline 2, Under-streets 4, Deep Halls 6. That is 2 more than anybody needs. [Where each stands](places-two.md#ember-ore-and-the-twelve-spare-flames) is the Level Designer's |
 | **On top, later** | 1 in the High Spray (from step 7), 1 in the Low Fires (from step 8): 14 together. Nobody needs them for health; they are for undo water. [An older World gets them too](#the-two-layers-that-wake-later), when that layer gets its finds. More of them: [make a new one](gear-and-growing.md#seven-upgrades-for-good) at a Falling Hour once your health is full |
 | **Luck** | Never touches it |

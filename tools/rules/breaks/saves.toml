@@ -617,8 +617,12 @@ new = ''
 name = "Folder: a file that is not there"
 file = "game/Assets/Lantern/Rules/Folder.cs"
 old = '''            catch (FileNotFoundException)
+            {
+                return null;
 '''
 new = '''            catch (OverflowException)
+            {
+                return null;
 '''
 
 [[break]]
