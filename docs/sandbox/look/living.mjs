@@ -10,9 +10,10 @@ const load = createRequire(import.meta.url), sheets = new Map();
 const sheet = name => { if (!sheets.has(name)) { const list = JSON.parse(readFileSync(join(resources, name + '.json'), 'utf8')); sheets.set(name, { picture: readPng(join(resources, name + '.png')), parts: Object.fromEntries(list.parts.map(p => [p.name, p])), per: list.pixelsPerUnit }); } return sheets.get(name); };
 export const partOf = (name, part) => sheet(name).parts[part];
 const Rig = load(join(root, 'docs/design-system/art/lantern-rig.js')), { Puppet } = load(join(root, 'docs/design-system/art/lantern-motion.js'));
-export function layOn(out) {
+/** paper: { B, W, H } if it is not the paper of brush.mjs. */
+export function layOn(out, paper) {
   /** at: x, y in Blocks, turn in degrees, sx, sy, size. clear: how strong it is, or a function that says it for each strength in the drawing. tint: a colour to multiply with. only: which pixels may change. trace: gathers where it lies. */
-  const lay = (name, part, at, clear = 1, tint, only, trace) => { const s = sheet(name); place(s.picture, s.parts[part], { ...at, scale: (at.size ?? 1) / s.per }, (i, c, a) => { if (only && !only(i)) return; const much = typeof clear === 'function' ? clear(a) : a * clear; if (trace) trace[i] = Math.max(trace[i], much); out.put(i, tint ? c.map((v, k) => v * tint[k]) : c, much); }); };
+  const lay = (name, part, at, clear = 1, tint, only, trace) => { const s = sheet(name); place(s.picture, s.parts[part], { ...at, scale: (at.size ?? 1) / s.per }, (i, c, a) => { if (only && !only(i)) return; const much = typeof clear === 'function' ? clear(a) : a * clear; if (trace) trace[i] = Math.max(trace[i], much); out.put(i, tint ? c.map((v, k) => v * tint[k]) : c, much); }, paper); };
   function figure(who, x, foot, face, act, time, trace) {
     const puppet = new Puppet(); for (let k = 0; k < 90; k++) puppet.update(1 / 60, 0, 0);
     if (act) { puppet.act(act); for (let k = 0; k < Math.round(time * 60); k++) puppet.update(1 / 60, 0, 0); }
