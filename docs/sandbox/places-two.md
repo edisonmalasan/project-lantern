@@ -309,6 +309,8 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 
 ## 6. Finds: what lies where
 
+**Where, land by land, since 2026-12-25: [all lands in one table](lands-table.md).** The places named here are the city's old Biomes; the numbers hold.
+
 **The sheet that names a thing's source stays right.** Where the [gear sheet](gear-and-growing.md) makes a thing by hand or drops it from a Mob, a chest here is a **second road**, from the thing's own step on. Odds are the Game Designer's.
 
 ### One fixed thing in each small Biome's chest

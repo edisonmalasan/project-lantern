@@ -449,22 +449,22 @@ They have left the Sunk City and work in other lands. The fights stay as designe
 | The Low Fires | 1 | – | 1 | – | 1 | – | 1 | – | – | 5 | – | – | – | – | – | 9 |
 | The High Islands | 1 | 2 | 1 | – | 1 | – | – | – | 1 | – | – | 2 | 1 | – | 1 | 10 |
 | The Black Above | 1 | – | 1 | 1 | – | 1 | – | – | – | – | – | – | 2 | – | – | 6 |
-| The Leaf Deep | 1 | – | – | 1 | – | 2 | – | – | – | – | 1 | 1 | – | – | – | 6 |
-| The Picnic | 1 | – | 1 | – | – | – | – | – | – | – | – | – | – | – | 4 | 6 |
+| The Leaf Deep | 2 | – | 1 | 1 | – | 2 | – | – | – | – | 1 | 1 | – | – | – | 8 |
+| The Picnic | 2 | 1 | 1 | – | – | – | – | – | – | – | – | – | – | – | 4 | 8 |
 | The Loose Fen | 2 | 1 | 1 | 1 | 1 | – | – | – | – | – | – | – | – | – | – | 6 |
 | The Loud Range | 2 | 1 | 1 | – | – | – | – | – | – | – | – | 1 | 1 | – | – | 6 |
-| The Lost Coat | – | – | 2 | – | – | – | – | – | – | – | – | – | – | – | 4 | 6 |
+| The Lost Coat | 1 | – | 3 | – | – | – | – | – | – | – | – | – | – | – | 4 | 8 |
 | The Lightning Fields | 1 | 1 | 1 | – | – | 1 | – | – | – | – | – | 2 | – | – | – | 6 |
 | The Sunk City | – | – | – | – | – | – | – | – | 1 | – | – | – | – | 11 | – | 12 |
 | The mixed lands (9) | – | – | 1 | – | – | 4 | – | – | – | – | – | 3 | – | – | 1 | 9 |
 | The small lands (15) | 1 | 2 | 5 | 1 | – | 4 | – | 1 | – | – | – | 7 | 3 | – | 6 | 30 |
-| **All** | **42** | **14** | **28** | **17** | **8** | **21** | **11** | **10** | **13** | **5** | **3** | **23** | **8** | **11** | **24** | **238** |
+| **All** | **45** | **15** | **30** | **17** | **8** | **21** | **11** | **10** | **13** | **5** | **3** | **23** | **8** | **11** | **24** | **244** |
 
 **Held against the five rules**
 
 | Rule | Result |
 |---|---|
-| Things come alive, at most one in six of all (39) | **24.** With the city's machines 35 |
+| Things come alive, at most one in six of all (40) | **24.** With the city's machines 35 |
 | At most two in a land, but for the Sunk City, the Meadow, the Lost Coat and the Picnic | Kept |
 | At least five kinds in each large land | Kept, but for the Sunk City (machines), the Picnic (food) and the Lost Coat (clothes). A thing come alive is never counted as one of the five |
 | Living creatures the majority | Kept, but for the same three. **Living** is beast, bird, insect, sea creature, serpent, plant, slime, people, demon and giant ([the rule](creatures.md#never-one-theme-again)) |

@@ -75,7 +75,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 |---|---|
 | Calm | It lies there and is a hill. It looks up when you are within 8, stamps for 1 s, and is cross if you are still within 8 then. So you can walk round it |
 | The warning | Two birds fly up out of its oak; it lowers its head, scratches the ground and snorts; the horns glow: 0.7 s |
-| **It cannot stop** | It runs straight, 10 far at 13, and jumps over nothing. Falls into any gap wider than itself. **The Trundler's rule** |
+| **It cannot stop** | It runs straight, 10 far at 13, and jumps over nothing. Runs up and down steps of 1; falls into any gap wider than itself and at least 2 deep. **The Trundler's rule** |
 | Into something solid | Stunned for 2.4 s instead of 1.2 |
 | **Its own oak** | Each run into something solid shakes 2 to 4 acorns out of the oak on its back, the first two times |
 | Two rams | Their horns meet, both are stunned. Lead one into the other |

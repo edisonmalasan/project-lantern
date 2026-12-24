@@ -528,7 +528,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 
 | Play | From | Acts | The star of the evening | You get |
 |---|---|---|---|---|
-| **A Comedy** | Old Hush beaten | 3 | **The Spare Part** | Cue's first shelf: props to take home as helpers that stay in one place |
+| **A Comedy** | Old Hush beaten | 3 | **Quick Study** | Cue's first shelf: props to take home as helpers that stay in one place |
 | **A Tragedy** | the Turning Point | 5 | **The Heavy** | The second shelf; props of a second size |
 | **The Grand Opera** | All About Me beaten | 7 | first both, then **The Diva** | The third shelf, four weapons' worth of stage things, a box seat for your Base |
 
@@ -545,7 +545,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Its idea** | **The ships are houses, and whoever wins one keeps it.** The spray rises along the streets, and on it sail wardrobes, bathtubs and garden sheds with crews of **Deck Hands** (deck chairs that got up), **Boarders** (with umbrellas, they float over your wall) and **Gunners** (they fire crockery) |
 | **What you do** | Do not wait on your wall. Swing across, clear the crew of a ship, and take the wheel. A ship you have taken runs aground where you steer it, and **stays in the World as a little house of real Blocks, with what is in it** |
 | **Goal** | 100 of the crew, or all five ships |
-| **End** | The flagship: **The Upright** |
+| **End** | The flagship: **The Broadside** |
 | **Reward** | The ships. **Mizzen** moves in, a captain who has never seen the sea from the outside (a Resident; sells ship's things). Sea furniture, a cannon for crockery |
 | **Alone** | Three ships, one after another. The next one waits politely until the last is decided |
 
@@ -561,7 +561,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Warning** | Somebody has put chairs out. The sky goes the brown of old photographs, although it is noon |
 | **Its idea** | **Mobs of different Biomes come visiting, in pairs that have never met, and they get on terribly well.** Two always help each other: a Downpipe holds the Moth Lamp up; an Oiler greases the way for a Trundler; a Kite Warden lends its string to a Button Thief. Twelve such pairs |
 | **What you do** | Take the pair apart. The thread is best: pull one, and both stand there and look for each other |
-| **Goal** | 120 visitors until the Dim |
+| **Goal** | 120 visitors until the Dim. With the last pair comes **the Green Mother** |
 | **Reward** | **Half an hour:** a half of a clock face, 1 in 20 from a pair beaten within 3 seconds of each other. **Two of them make an hour, and an hour is in every one of the best weapons of the game** |
 | **Alone** | Pairs come one after the other, never more than two pairs at once |
 
@@ -573,7 +573,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 |---|---|
 | **Starts** | After Late Bloomer. Nail up a **poster** (hand press, 10 half tickets; these fall from the Mobs of the Dim). Only at the beginning of a Dim |
 | **Its idea** | **The fair does not pay for beating. It pays for how.** 15 waves in 9 minutes, and the next begins as soon as the last has enough points. The same blow again and again is worth less and less; a new trick pays well: dropped from high up, by its own weapon, by a trap, two at once, by a friend's thread, off a swing |
-| **Who comes** | Tin Ducks (they come in rows and flip over), Coconuts (throw themselves), Mirror People (wide, tall, or upside down), and from wave 5 **Test Your Strength,** from wave 10 **The Big Wheel**, at the end two of each |
+| **Who comes** | Tin Ducks (they come in rows and flip over), Coconuts (throw themselves), Mirror People (wide, tall, or upside down), and from wave 5 **Give and Take,** from wave 10 **Cartwheel**, at the end two of each |
 | **End** | Dawn, or wave 15. After that it goes on with wave 15, for the score |
 | **Reward** | Prizes by points, at a stall at the end: you choose. The big one on the top shelf needs wave 15 |
 | **Score** | A board in your Base keeps the best nights, and who was there |
@@ -588,7 +588,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Starts** | After Late Bloomer. Hang a **SALE sign** on a door that leads nowhere (5 storm cloth, 1 type metal). At the beginning of a Dim |
 | **Its idea** | **Behind the door is a department store with 20 floors, and every wave is a floor.** Kitchen, beds, garden, toys, hats, lamps… each floor's goods are what attacks, and each floor's shelves are what you defend yourself with |
 | **Between two floors** | 10 seconds in the lift. **Each player takes one thing off the shelf** for this night: a pan (you stop one blow), a mattress (soft landing), a garden hose, a very good hat. So every night becomes another |
-| **Who comes** | The goods themselves: Saucepans, Pillows, Rakes, Teddies, Shoes in pairs, Standing Lamps. Floor 7 **The Grand Wardrobe,** floor 13 **Out of His Box,** floor 20 **The Manageress** |
+| **Who comes** | The goods themselves: Saucepans, Pillows, Rakes, Teddies, Shoes in pairs, Standing Lamps. Floor 7 **Between the Wings,** floor 13 **One Note Less,** floor 20 **What's Yours** |
 | **End** | Dawn, or the roof. The store shuts its door, politely, and there is a brick wall again |
 | **Reward** | By floors. What the three carry, furniture of every department, and the *Loyalty Card*: one shelf thing of your choice stays with you for good |
 | **Score** | Floors, then time |
@@ -604,8 +604,8 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Warning** | It blows a whistle, and every door in the neighbourhood gets a small yellow label |
 | **Its idea** | **They measure everything, and where a tape lies, something happens.** Inspectors walk in twos with a tape between them. Whatever is between the two is hit on the next beat. Cut the tape, and both fall over |
 | **Who comes** | Tape Men (in twos), Plumb Bobs (hang above you and drop), Folding Rules (long, thin, fast in one line), Stampers (with a small shield of forms) |
-| **Goal** | 130 of them, or **The Long Ruler** |
-| **Reward** | Two building tools with a longer reach, the *Long Drill* and the *Long Trowel*: both reach 11 instead of 5. The Long Ruler drops them, 1 in 5 each, certain at the 10th ([tools](gear-and-growing.md#pick-or-drill)). For every player at a won Inspection: the *Spirit Level*, 1 in 4, certain at the 8th, an Accessory: a platform stays under you for a second after you walked off it; and the *Paper Airship*, 1 in 20, certain at the 40th. And your Base gets a certificate, with a mark. It is never quite the best |
+| **Goal** | 130 of them, or **Long Division** |
+| **Reward** | Two building tools with a longer reach, the *Long Drill* and the *Long Trowel*: both reach 11 instead of 5. Long Division drops them, 1 in 5 each, certain at the 10th ([tools](gear-and-growing.md#pick-or-drill)). For every player at a won Inspection: the *Spirit Level*, 1 in 4, certain at the 8th, an Accessory: a platform stays under you for a second after you walked off it; and the *Paper Airship*, 1 in 20, certain at the 40th. And your Base gets a certificate, with a mark. It is never quite the best |
 | **Alone** | Twos come one after the other, and the thread cuts a tape as you swing through it |
 
 ### The Quarters
@@ -664,22 +664,29 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 
 **What a mini boss is:** one large Mob with a name and one idea, a third of its stage's boss health, no frame, no memory lamp. It comes with its Event or its place, again and again. If you leave, it goes. Everything has a warning, as with all Mobs.
 
-**Those we have:** the Night Cart, the Head Gardener, the Shrine Guard. **Ten new ones, one for each job in the user's list:**
+**On the ground, away from Events:** one in each land and the Night Cart ([list](creatures-other-lands.md#kinds-by-land)), and the Shrine Guard.
 
-| Its job there | Ours, and where | Health | What you see, and its one idea | Drops |
-|---|---|---|---|---|
-| The defence, first star | **The Spare Part** · A Comedy | 350 | A thin puppet in a costume three sizes too big. **It plays the part of whichever Critic you sent home last**, with that one's move. So choose whom you send home last | *Quick Change*: your Outfit's second set on one key |
-| The defence, second star | **The Heavy** · A Tragedy | 2,200 | A huge tenor in armour of tin foil. **He holds one long note that pushes everything away, and he can hit only while he breathes in.** So count his breath | *Deep Breath*: you hold on under water and against wind |
-| The defence, last star | **The Diva** · The Grand Opera | 6,100 | She flies above the stage on six ropes, throwing roses with thorns and one whole chandelier. **Every rope you cut takes a direction from her.** With none left she sings on the ground, much louder | *Bouquet* (Shot): roses that stick in the ground and make a hedge |
-| The sea raid's flagship | **The Upright** · All Aboard | 2,500 | A piano as a warship, under full sail. **Its keys are the cannons, and it plays a tune:** left keys fire low and slow, right ones high and quick. Whoever knows the tune knows the salvo | *Grand Entrance* (Steel): a piano on a rope. You drop it. |
-| First great night, first | **Test Your Strength** · The Fair | 3,650 | The hammer and bell machine, walking. **It hits you as hard as you hit it:** its bell shows how high your last blow went, and that comes back. Many small ones are wiser than a big one | *Gold Star*: your fifth blow counts double if you take your time |
-| First great night, second | **The Big Wheel** · The Fair | 3,650 | It rolls through the night with eight gondolas, in each a Mob. **Whoever is at the top gets out next.** Ride up yourself, and it carries you round behind itself | *Front Seat* (Flock): a gondola that two may sit in and which hits what it rolls over |
-| Second great night, first | **The Grand Wardrobe** · floor 7 | 3,650 | It opens its doors, breathes in, and whoever is inside comes out **in somebody else's clothes:** for 10 seconds you have a random jump, dash and speed. It is the one that is in a bad temper about it | *Winter Coat*: Cold does nothing to you |
-| Second great night, second | **Out of His Box** · floor 13 | 3,650 | A box with a crank that turns by itself, playing a tune that everybody knows. **He jumps out on the last note, and each time somebody has left out one more note.** | *Spring Heels* (Steel): boots that box |
-| Second great night, last | **The Manageress** · floor 20 | 6,200 | She sticks price labels on everything. **What has a label belongs to her:** a labelled Block turns against you, a labelled friend cannot hurt her. Pull the labels off each other, or stick one on her | *Everything Must Go* (Spark): labels things; when you say "Sale", all fly to one spot |
-| The late raid's machine | **The Long Ruler** · The Inspection | 6,100 | A folding rule as long as the street, flying, with a glass eye in the last joint. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also close. With you in it | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
+**In the Events: eleven. New bodies on 2026-12-25.** Until then nearly all were things from a shop, a stage or a fairground: a wardrobe, a piano, a folding rule. Now each is a living creature. **What each one does in the fight, its health, its odds and its drops stay.** Names not searched, nothing drawn.
 
-**Cost:** The Heavy, Test Your Strength, The Big Wheel, The Upright: small, one body with few moves. The Spare Part, The Grand Wardrobe, Out of His Box, The Long Ruler: small to middle. The Diva and The Manageress: middle, almost bosses.
+| Its job in Terraria | Ours, and where | Health | What you see, and its one idea | Shows its fight, and how it changes | Drops |
+|---|---|---|---|---|---|
+| The defence, first star | **Quick Study** · A Comedy | 350 | A thin lizard on long legs, in a skin three sizes too large. It pulls the folds tight, and is **whichever Critic you sent home last**, with that one's move. So choose whom you send home last | *Weak:* it treads on its own skin and falls. Hurt, it mixes two of them up. In the end it steps out of the skin, small, and bows | *Quick Change*: your Outfit's second set on one key |
+| The defence, second star | **The Heavy** · A Tragedy | 2,200 | A grey animal like a hill, all chest, no neck, a beard of stiff bristles. **It holds one long note that pushes everything away, and it can hit only while it breathes in.** So count its breath | *Weak:* the chest, wide open while it breathes in. Hurt, it is hoarse, and the note gets shorter. In the end only a whisper comes, and that is beautiful | *Deep Breath*: you hold on under water and against wind |
+| The defence, last star | **The Diva** · The Grand Opera | 6,100 | A white bird as tall as the stage. Six tail feathers, long as ropes, hold on to the beams, and on them she swings. She throws thorny roses, and once the whole chandelier. **Every feather you cut takes a direction from her** | *Weak:* where a feather grows. With none left she sings on the ground, much louder. In the end she takes one of the roses and gives it to the puppet | *Bouquet* (Shot): roses that stick in the ground and make a hedge |
+| The sea raid's flagship | **The Broadside** · All Aboard | 2,500 | An old whale, scarred, with barnacles as big as buckets, and the raiders ride on it. It has not one blow hole but a row of twelve, from head to tail. **They are the cannons, and it plays a tune on them:** the rear ones fire low and slow, the front ones high and quick. Whoever knows the tune knows the salvo | *Weak:* the hole that has just fired. Hurt, some only drip, and the tune has gaps where you are safe. In the end it shakes off its riders and dives, much lighter | *Grand Entrance* (Steel): an anchor on a rope. You drop it |
+| First great night, first | **Give and Take** · The Fair | 3,650 | A bull-necked beast with a bone plate for a forehead, and up its neck twelve pale rings. **It hits you as hard as you hit it:** so many rings light up as your last blow was strong, and that comes back. Many small ones are wiser than a big one | *Weak:* the neck, when all rings are dark. Hurt, rings stay dark for good. In the end it lays its forehead against yours, very gently | *Gold Star*: your fifth blow counts double if you take your time |
+| First great night, second | **Cartwheel** · The Fair | 3,650 | A sea star 10 high has come up for the night and walks on its eight arms, one after the other, over and over. In the tip of each arm it carries a Mob, curled up. **Whoever is at the top gets out next.** Ride up yourself, and it carries you round behind itself | *Weak:* the middle, when it stands on two arms. Hurt, it walks on fewer arms and limps. In the end it lies down flat, and one arm crawls off to become another | *Front Seat* (Flock): a young one that two may ride and that turns over whatever is in its way |
+| Second great night, first | **Between the Wings** · floor 7 | 3,650 | A bat as large as a barn door hangs from the ceiling, wrapped in itself. It opens its wings and breathes in. On their inside hang all the skins it has ever shed, and whoever was drawn in comes out **in one of them:** for 10 seconds you have a random jump, dash and speed | *Weak:* the breast, while the wings are open. Hurt, the wings tear and light falls through. In the end it wraps itself up again and sleeps | *Winter Coat*: Cold does nothing to you |
+| Second great night, second | **One Note Less** · floor 13 | 3,650 | Something in a hole sings a tune that everybody knows. **It jumps out on the last note, and each time it leaves out one more.** Then you see it: a round, soft night bird without a neck, on two legs three times as long as itself | *Weak:* the moment it has to fold its legs again. Hurt, it sings out of tune. In the end it sings the tune whole, once, and stays in its hole | *Spring Heels* (Steel): boots that kick |
+| Second great night, last | **What's Yours** · floor 20 | 6,200 | A black and white bird as tall as the hall, with a very straight look. She sticks one of her feathers into everything. **What has a feather belongs to her:** such a Block jumps at you, such a friend cannot hurt her. Pull them off each other, or stick one on her | *Weak:* the bare patch each feather leaves. Hurt, she has fewer and guards them. In the end she stands there plucked, and you may give her one back | *Everything Must Go* (Spark): sticks feathers on things; let go, and they all fly to one spot |
+| The late raid | **Long Division** · The Inspection | 6,100 | A stick insect from the Black Above, as long as a street and no thicker than a lamp post, folded up like a bundle of twigs. **It unfolds to an angle, and you see the angle first:** then the whole length falls along that line. It can also fold up. With you in it | *Weak:* the joints, while it lies still. Hurt, it loses its last joint and is shorter by it. In the end only the head is left with two legs, and it runs | *Rule of Thumb* (Shot): draw a straight line; each shot flies along it, whatever is in the way |
+| The day of many Mobs | **The Green Mother** · Visiting Day, with the last pair | 2,530 | A slow animal, heavy as a cow and made of moss and root; its whole back is a garden bed. **It never hits you. It plants:** it shakes itself, and what grows there snaps, reaches or rolls. Pull a plant out in its first 2 s, and it is yours to throw ([its attacks](mob-numbers.md#the-three-from-before)) | *Weak:* the bare soil, after it has sown. Hurt, the bed withers in patches. In the end it lies down, and by the next day a small round garden stands there | *Green Hat* (Outfit), 1 in 10; 10 living wood, 3 seeds |
+
+**All eleven are living creatures.** With those of the lands and the bosses that makes 49 of 67.
+
+**Cost:** The Heavy, Give and Take, The Broadside: small, one body with few moves. Quick Study, Between the Wings, One Note Less, the Green Mother: small to middle. Cartwheel and Long Division need many joints that move: middle. The Diva and What's Yours: middle, almost bosses.
+
+**What stays from the shop and the stage** are the Events themselves: a theatre, a fair, a department store, measurers. They are a night's visit, and there it is right.
 
 ## 5. The order of everything
 
@@ -693,7 +700,7 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 | 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5b |
 | 3 | Night of Lost Things | Old Hush | From step 4a Lost Property at its end | 2 |
 | 3 | Toy March | Old Hush, 140 health | Tam | 5b |
-| 6 | All Aboard, with The Upright | The Turning Point | Mizzen, houses that sailed in | 6 |
+| 6 | All Aboard, with The Broadside | The Turning Point | Mizzen, houses that sailed in | 6 |
 | 6 | Opening Night, A Tragedy | The Turning Point | Larger props | 7a |
 | 6 on, in winter | Snowed Under | The Turning Point | Old Year | 8b |
 | 7 | Visiting Day | one of the three machines | Half an hour | 7b |

@@ -669,11 +669,11 @@ The first two are in [modes and together](modes-and-together.md#what-it-gives). 
 
 ### Three mini bosses with one line each
 
-| | **Night Cart** | **Head Gardener** | **Shrine Guard** |
+| | **Night Cart** | **Green Mother** | **Shrine Guard** |
 |---|---|---|---|
 | **Where** | Lamp Streets, Old Tramway, 1 Dim in 6 after Neverback | A walled bed in the Wild Glasshouse, one in each great hall | At every Stopped Shrine |
 | **Health** | 670 (stage 3), five carts of 134 | 2,530 (stage 6) | A third of its stage's boss |
-| **You see** | Five Trundlers coupled together, one lamp in front, one behind | A Gardener as tall as three, a hat of glass, and the whole room is its bed | The clock figure's older brother, who sits in front of it and reads |
+| **You see** | Five Trundlers coupled together, one lamp in front, one behind | [New body](more-bosses-and-events.md#4-mini-bosses): a slow animal of moss and root, its back is the bed | The clock figure's older brother, who sits in front of it and reads |
 | **Its one idea** | **Each cart you beat makes the rest faster.** So choose: from behind, one by one; or uncouple it in the middle with the thread, and two short slow trains look for each other | **It never hits you. It plants.** What it plants attacks: snapping, reaching, rolling. Pull a plant out in the first 2 s, and it is yours to throw | **It copies the tool in the figure's hand.** Pick: it digs you a pit. Hammer: it raises slopes. Bucket: water. So the fight shows what you will win |
 | **Attacks, warning** | *Rush* (leans back, 0.6 s) · *Whip:* the last cart swings out in a bend (couplings clatter, 0.8 s) | *Sow* (shakes the packet, 0.7 s) · *Water* (tips the can, 0.8 s): all plants in the arc hurry | *Tool* (lifts it, 0.8 s) · *Shh* (finger to the lips, 0.6 s): a push of 4 Blocks |
 | **Thread** | Uncouple | Pull the plants | Take the tool out of its hand for 3 s |
@@ -1023,7 +1023,7 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 | 1 to 4 | Only: pictures, sounds and sentences asked for by name (1); colours of lamp metal, coat and glass (4); prizes of the notebook as far as it goes (4) | Very small |
 | 5 | An uninvited house, second roads, joining prices, cap skin and spore, six furniture themes, Residents' throws, pets and lamps, iron box, Free Build's switches | Middle: the 16 furniture shapes |
 | 6 | Six mixes with their finds, Salt Rake, Riddle, Salt Galleries' things, falling lights, the porter, liquids that meet, Puddle Jack, Grit Whirl, 27 dyes, moods, captain's box, four themes | Middle: six skins on old Mobs, three new Mobs |
-| 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Head Gardener is not |
+| 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Green Mother is not |
 | 8 | Silver that grows, ember ore, backwards glass, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
 
 ## 15. What I doubt

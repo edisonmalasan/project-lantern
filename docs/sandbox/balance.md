@@ -123,17 +123,17 @@ Mini bosses do not grow with friends. The Shrine Guard always has a third of its
 | Mini boss | Stage | Health before | Health now | Normal build, alone |
 |---|---|---|---|---|
 | Night Cart | 3 | 530 | 670 | 52 s |
-| The Spare Part | 2 | – | 350 | 45 s |
+| Quick Study | 2 | – | 350 | 45 s |
 | The Heavy | 6 | 1,700 | 2,200 | 56 s |
-| The Upright | 6 | 2,000 | 2,500 | 64 s |
-| Head Gardener | 6 | 1,970 | 2,530 | 65 s |
-| Test Your Strength | 7 | 2,900 | 3,650 | 67 s |
-| The Big Wheel | 7 | 2,900 | 3,650 | 67 s |
-| The Grand Wardrobe | 7 | 2,900 | 3,650 | 67 s |
-| Out of His Box | 7 | 2,900 | 3,650 | 67 s |
+| The Broadside | 6 | 2,000 | 2,500 | 64 s |
+| Green Mother | 6 | 1,970 | 2,530 | 65 s |
+| Give and Take | 7 | 2,900 | 3,650 | 67 s |
+| Cartwheel | 7 | 2,900 | 3,650 | 67 s |
+| Between the Wings | 7 | 2,900 | 3,650 | 67 s |
+| One Note Less | 7 | 2,900 | 3,650 | 67 s |
 | The Diva | 8 | 5,000 | 6,100 | 80 s |
-| The Manageress | 8 | 5,100 | 6,200 | 81 s |
-| The Long Ruler | 8 | 5,000 | 6,100 | 80 s |
+| What's Yours | 8 | 5,100 | 6,200 | 81 s |
+| Long Division | 8 | 5,000 | 6,100 | 80 s |
 <!-- /mini -->
 
 **Hits until an ordinary Mob is beaten:**

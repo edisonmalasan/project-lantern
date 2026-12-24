@@ -163,7 +163,7 @@ Four players with helpers could hide every warning. So:
 | – | **Rubber Stamp** | From above. DENIED: a small Mob leaves out its next attack |
 | – | **Whole Clock, as a great hand** | The hand strikes the hour: a ring, 3 Blocks wide |
 | – | **Quarterstaff** | The fourth blow: both ends at once, and the ring |
-| – | **Grand Entrance** | The piano from above, with its chord. It is gone when the chord ends |
+| – | **Grand Entrance** | The anchor from above, with its ring. It is gone when the ring ends |
 | – | **Spring Heels** | One punch upwards. Small Mobs fly 3 Blocks high |
 | – | **Good Old Blade** | The copy that flies off, 12 Blocks far |
 | – | **Cold Storage** | The hook from above: Cold. Nobody stays standing as ice |

@@ -319,7 +319,7 @@ On sick ice or sick salt every second one of the old Mob appears like this: same
 | **Gilded** versions | 1 in 200 of any Mob: brighter, faster, runs more, drops its special thing **surely** |
 | **Great** versions | 1 in 50: bigger, one extra move, double materials |
 | Mini boss: Night Cart | A Trundler train of five, 670 health. Each cart beaten makes the rest faster; uncouple it with the thread |
-| Mini boss: Head Gardener | A great Angry Gardener, 2,530 health, whose bed is the whole room. It never hits you: what it plants does |
+| Mini boss: Green Mother | A slow animal of moss and root, 2,530 health, whose back is a garden bed. It comes on [Visiting Day](more-bosses-and-events.md#4-mini-bosses). It never hits you: what it plants does |
 | Mini boss: Shrine Guard | A third of its stage's boss. It copies the tool in the figure's hand; beaten without hurting the figure, it gives that tool ([all three](filling-gaps.md#three-mini-bosses-with-one-line-each)) |
 | Thief | 6, and the Magpie Kite that steals a dropped find |
 | Cowards | 6, and the Tin Porter, who runs to friends for help |

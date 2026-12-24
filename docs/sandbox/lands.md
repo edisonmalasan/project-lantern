@@ -79,6 +79,8 @@ Terraria has none of these. Each has **one thing you do there with your feet or 
 | **Smoke Fox** | night | run | A fox of bonfire smoke round one glowing ember. Wind tears it to rags, and it needs three seconds to become a fox again. Then the ember is bare |
 | **Walking Larder** | below | walk | A dormouse as big as a cart, and round as one, has all its winter in its cheeks. It would rather sleep. Each thing it spits at you does something else: one is slippery, one sticky, one sweet, one ferments and burns. With empty cheeks it is thin, quick and beside itself |
 | **The Last Green Leaf** | rare | fly | It never touches the ground. Follow it on the wind; where it comes down, one tree has spring for a minute, and in it hangs a find |
+| **Three Hundred Feet** | after, night | walk | What you took for wind in the leaves is a flat brown animal, as long as a street, every plate of its back shaped like a leaf. **It hears running.** Then the ripple comes straight at you, and the front end up out of the leaves. Stand still and sink, and it goes by over your head, all of it |
+| **Full Antlers** | after, day | walk | A stag as old as the wood, and so many crows live in its antlers that you see no bone. It steps slowly and pays you no heed. Come too near, and it tosses its head: they all fly at you, and on its head there is, for a moment, a great bare tree with hooks for your thread |
 | **Old Rustle** (mini boss) | – | under the leaves | You only ever see the parts that come up: one antler, a hand like a rake, a back with a bench on it. **Its own move: it lifts the whole floor of leaves like a blanket and shakes it.** To see all of it, stand still, sink, and look at it from below |
 
 **The boss, Wrong Way Up.** An oak that walks on its branches. Its roots stand in the sky like hair, and in them hangs the cellar it tore out of the ground, with the lamp still burning. *First* it walks softly, in boots of leaves. Hit the boots, and the leaves fly off: *then* it stands on bare points, fast and sharp. *Last* it is so bare that you can climb to the cellar. One player works the cellar door with the thread, the other puts the stove out. **The end:** it turns a slow somersault, lands with its roots in the ground, the right way up for the first time in its life, and comes into leaf. The tree stays, with a room in it.
@@ -93,6 +95,8 @@ Terraria has none of these. Each has **one thing you do there with your feet or 
 | **Many Happy Returns** | night | walk | A small cake with one lit candle tiptoes after you. When the candle has burned down, it goes off. Blow it out first, and you have a wish: a coin, a heal, or another cake |
 | **Long Peel** | below | climb | An apple peel in one long spiral, without an apple. It draws itself in and shoots out like a spring. Hold one end with the thread, and it is a spring for you |
 | **The Last Olive** | rare | roll | Everybody wants it, also the other creatures. It rolls off every fork. If you get it, they all applaud |
+| **Only a Sparrow** | after, day | hop | A sparrow comes down. From here it is as high as a house. The ground jumps when it hops; it turns its head and looks at you with one eye. It pecks where crumbs lie, and that is all it wants. Throw crumbs where you would like it to peck. Weak is the foot |
+| **Not Quite Salad** | after, below | walk | A slug as broad as a boat has bitten through the lettuce and now wears it. Its trail is slippery for you and a road for it. It is slow, and nothing stops it, walls neither. It gives way to one thing only: salt |
 | **Triple Decker** (mini boss) | – | walk | A sandwich three floors high. **Its own move: it changes the order of its layers,** and with it how it fights: lettuce on the outside makes it light, cheese stretchy, bread hard. At the end two slices are left and only clap |
 
 **The boss, Off It Goes.** The blanket lifts. Ten thousand beetles, ants and snails have decided to carry the picnic off, and you are still on it. **The boss is the ground:** it tilts, the cake hill rolls, the lemonade comes over the edge, the salt cellar falls. The place stays still in the game; what tilts are the things on it, and the picture outside goes by. Under each of the four corners is a crew. One player holds the corner up with the thread, the other goes under it and tickles. With each corner that sinks, the slope is another one. **The end:** the last corner comes down, there is a silence, and ten thousand small voices say sorry. Then they carry you home.
@@ -135,6 +139,8 @@ Terraria has none of these. Each has **one thing you do there with your feet or 
 | **Snap Pin** | night | walk | A safety pin as long as a crocodile, and it opens and shuts like one. Open it is a point on a spring; shut it is safe, and looks relieved. The thread can close it |
 | **Key Jelly** | below (pockets) | float | A ring floats in the dark, and forty keys hang from it and jingle. Each key stings differently. One fits the chest you passed |
 | **Five Fingers** | rare | walk | A glove runs on them and is looking for the other one. Take it along; there is another in some pocket, and they fall into each other's arms |
+| **The Lump** | after, below | under the cloth | Something lives between coat and lining. You see only a bulge that wanders, stops, and comes back. It lifts the ground under you and drops it. **Pull the button, and the cloth goes tight: it is caught.** Cut the seam, and it comes out, long, pale, blind and soft, and feels for you with its nose |
+| **High Jumper** | after, day | hop | A flea as big as a calf, brown and flat like a shield on edge. It jumps from hill to hill, so far that you see it come for two seconds, and its shadow before. It comes for whoever has the most health. Where it lands on slack cloth it sinks in and has to climb out: that is your moment |
 | **Both Sides of the Zip** (mini boss) | – | run | The slider of the great zip, with a brass mouth and two long ribbons for reins. **Its own move: it runs, and the land opens behind it; it runs back, and the land shuts.** Be on the right side, or on its back |
 
 **The boss, Dropped Stitch.** A knitted bull as large as a house. **Its pattern is its warning:** stripes run over its flank, and it charges; dots, and it hops; a cable, and it throws its horns like a rope. One loose end drags behind it. Hold the end while a friend makes it run, and row after row comes undone. *It changes:* it gets smaller, thinner and faster, and knits itself new rows out of the hill you stand on. **The end:** a ball of wool rolls to a stop. Out of it climbs a knitted calf the size of a cat, and it would like to be picked up.
@@ -152,6 +158,17 @@ Terraria has none of these. Each has **one thing you do there with your feet or 
 | **Everything Sticks** (mini boss) | – | walk | An animal like a mole, as big as a cart, whose blood is lodestone. All the iron of the land hangs on its hide: ploughs, chains, a gate. You see two broad digging hands and a wet nose, and the rest is scrap. **Its own move: it turns the charge of all the ground at once,** and what held you throws you. Knock pieces off, and it has less to throw; bare, it is velvet black and digs itself in |
 
 **The boss, After the Flash.** A hound of lightning, as tall as the screen. **It is only there at the moment it strikes.** Then it is gone, and where it stood remains its picture in glass, in full leap, with its claws exactly where they were. So each strike leaves a statue: to climb on, to hide behind, and to read, for the next pose follows from the last like the pages of a flip book. It can only come down where iron stands in the ground. One player plants the iron, and so decides where the hound must stand; the other waits there. *It changes:* the valley fills with its own statues, until it has no more room to leap. **The end:** it strikes once more, small, and there sits a glass puppy. It wags. Somebody has to polish it.
+
+**After the Turning Point** the Leaf Deep, the Picnic and the Lost Coat get two more each, marked *after*. The Loud Range, the Lightning Fields and the Loose Fen are built after it, so all of theirs are made for that time.
+
+| | Afraid or in awe of | Mainly a joke |
+|---|---|---|
+| Leaf Deep | Three Hundred Feet, The Sweeper; Full Antlers (awe) | Leaf Carp |
+| Picnic | Only a Sparrow, The Nibble; Not Quite Salad (awe) | Butter Side Down, The Last Olive |
+| Loose Fen | Upside Heron, Left and Right, Not a Raft; Snail Street (awe) | – |
+| Loud Range | The Long Rest; Cello Hopper (awe) | Clash |
+| Lost Coat | The Lump, High Jumper; Hole Moth (awe) | Five Fingers |
+| Lightning Fields | Thunder Strider; Strike Glass (awe) | Weather Hen |
 
 ### The mixed lands
 
@@ -600,7 +617,7 @@ This is Terraria's order. **What each one opens** (metals, picks, slots, the Ree
 
 ### The bosses of the Events
 
-They stay in their number and get kinds of their own too: the theatre's three (a puppet, a tenor, a singer), the raid's flagship at the Shores, the fair and the department store in the Sunk City, the late raid from the Black Above. **The Night Cart** stays in the city, **the Shrine Guard** in the Stopped Shrines. **The Head Gardener** has a new body, the Green Mother, and an Event: [the mini bosses of the Events](more-bosses-and-events.md#4-mini-bosses).
+They stay in their number, and since 2026-12-25 all eleven are living creatures: [the mini bosses of the Events](more-bosses-and-events.md#4-mini-bosses). **The Night Cart** stays in the city, **the Shrine Guard** in the Stopped Shrines. **The Head Gardener** became the Green Mother and comes on Visiting Day.
 
 ## 4. The weapons
 
@@ -637,6 +654,31 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 **Whips are our [Lines](gear-and-growing.md#lines-whips-that-mark):** twelve are designed already, with their rule, a mark on the Mob that all helpers follow. The four above are new and come from lands; the twelve are in [section 5](#5-what-happens-to-what-we-have).
 
 **Tools and gear follow the same way:** each land gets one set of Armour in its material, one light, one set of furniture and one special thing that moves you. That comes with the rules, not here.
+
+### The weapons of our own six lands
+
+Three for each, 2026-12-25. Rules only: no numbers, names not searched, no recipes yet. Each is made from the materials of its land, or lies in its chest.
+
+| Land | Weapon | Kind, Class | What it does that no other does |
+|---|---|---|---|
+| **Leaf Deep** | *Copper Edge* | sword, Steel | Every hit lets leaves fall. Ten hits in one place make a heap, and you can sink into it and are not seen |
+| | *Two Burrs* | thrown, Shot | The first burr sticks to a Mob. Every one after it flies to the first by itself |
+| | *Smoulder* | magic, Spark | You lay an ember in the ground. It creeps along unseen, a thin smoke over it, and comes up under the next Mob |
+| **Picnic** | *Spiral* | whip, Flock | Shoots out like a spring. If what it holds is lighter, it comes to you; if heavier, you go to it |
+| | *Melon Mouth* | repeater, Shot | Spits seeds. Every tenth one takes root: a melon, a step for you and a stumbling block for them |
+| | *Busy Friends* | minion, Flock | Three ants. They bring you what has dropped, and small Mobs too, held up high and kicking |
+| **Lost Coat** | *Sewn Together* | short sword, Steel | Goes through a Mob and into the next: what hurts one hurts the other by a third, until the thread tears |
+| | *Popped Button* | launcher, Shot | Hold, and the thread strains; let go, and the button flies, and bounces once more for each second you held |
+| | *Moth Holes* | minion, Flock | Little moths eat holes in what a Mob has for armour. A blow into a hole always counts as a clean hit |
+| **Lightning Fields** | *Two Poles* | sword, Steel | Its strokes carry rings and stripes by turns. Two Mobs with different marks fly together with a clap |
+| | *Iron Sand* | gun, Shot | Every grain you have shot lies there. Let go of the button, and all of them come back to you, through whoever stands between |
+| | *Next One Here* | staff, Spark | You decide where the lightning goes: to the last piece of iron you set or shot. Three pieces, and it runs along all three |
+| **Loud Range** | *Downbeat* | heavy, Steel | Anywhere it has a beat of its own. A blow on every third beat reaches twice as far, and you hear and see it come |
+| | *Long String* | bow, Shot | You stretch a string from you to a wall, or to a friend. Whatever is shot through it, by anybody, leaves as three |
+| | *In Canon* | song, Spark | What you sing is sung once more a bar later, from where you stood. If a friend stands there, it comes out twice as loud |
+| **Loose Fen** | *Bog Oak* | heavy, Steel | Heavier the longer it is wet. Quite soaked, a blow drives the Mob into the ground up to its neck for 2 s |
+| | *Reed Breath* | darts, Shot | Shoots through water without a sound. From below the surface nobody knows where it came from, and does not turn to you |
+| | *False Light* | turret, Flock | A small light on the water. Small Mobs go after it, wherever you tow it with the thread |
 
 ## 5. What happens to what we have
 
@@ -706,7 +748,7 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | What becomes of it | Which |
 |---|---|
 | **Stay as they are** (city) | Street Lamp, Doorknocker, Long Swing, Grumpy Box, Walking Kettle, Returned Post, Porch Light, Button Mice, Buzz Button, Coffee Grinder, Back Stove, One Second Late, Crossed Threads, The Other Boot, Bell Pull, Sleepy Bells, Under Glass, Night Watchman, Local Train, Whatever Shape, Lap Runner, One-Way Gate |
-| **Stay, in another land** | Nine Skips (streams and Shores), Low Note, Marble Run, Bottle Rocket and Gem Lamps (Caverns), Drinking Straw (Meadow), Letter Opener and In Advance (Library), Floor Fish and Long Way Round (Sixty of Us), Window Maker, Change Places and Shadow Show (Hurry), Big Slosh, Deep End and Tall Light (Shores), Kite Family, Storm Rooster, Longest Bow, Wind Road, Weather Jar, Thin Air and The Other Way (High Islands), Runner Bean (Big Green), Cold Storage (Whitewood), Pinch of Salt (Dunes), Give Way (Bad Orchard), The Borrowed Moon (Black Above), Small Change (seller) |
+| **Stay, in another land** | Nine Skips (streams and Shores), Low Note, Marble Run, Bottle Rocket and Gem Lamps (Caverns), Drinking Straw (Meadow), Letter Opener (Library), In Advance (key from the Hurry), Floor Fish and Long Way Round (Sixty of Us), Window Maker, Change Places and Shadow Show (Hurry), Big Slosh, Deep End and Tall Light (Shores), Kite Family, Storm Rooster, Longest Bow, Wind Road, Weather Jar and The Other Way (High Islands), Thin Air (key from the Throat), Runner Bean (Big Green), Cold Storage (Whitewood), Pinch of Salt (Dunes), Give Way (Bad Orchard), The Borrowed Moon (Black Above), Small Change (seller) |
 | **Stay with the end of the game** | Twelve at Once, Before You Know It, Once More, The Whole Orchestra, Five Minutes of Morning, Not Done Yet, Hand-Me-Down, Call and Answer, Your Double, Backwards Key |
 | **New body, same rule** | Stray Hand → Hedge Blade. Springbow → Hazel Bow. Pocket Candle → Dandelion Clock. Runaway Gear → Great Shell. Plumb Bob → Conker. Stove Pipe → Firefly Belly. Big Glove → a stone hand (Long Patience). Revolving Door → a stone door (Long Patience). Contrary Hen → a thunder goose (Crosswind). Tiny Builders → small toads (Toad Court). Coat Hanger → Thigh Bone, with a new trick |
 | **Later, if there is room** | Washing Line, House of Candles, Singing Tower, Waiting Fireworks, Thirsty Hose, This Side Up, Tall Order. They are good, but they are all things from a house or a street, and that shelf is full |
@@ -852,8 +894,8 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 | 1 | **Fixed place** | The player's Spot is inside one. If two overlap, the smaller one |
 | 2 | **Height** | The Low Fires below their line. 48 rows or more above the lowest dry ground: open sky, and from the row where the islands begin the High Islands, then the Black Above |
 | 3 | **Evil:** Bad Orchard, Throat, Hurry | 150 Blocks with [its mark](#which-mobs-come-there), whatever Blocks they are, but no Platforms. On snow or sand it is both lands at once |
-| 4 | **Small land** or Lampcaps | Reaches its number |
-| 5 | **Whitewood, Singing Dunes, Big Green, Two Shores** | Reaches its number |
+| 4 | **Small land** or Lampcaps | Reaches its number. Glow Rugs belong here too |
+| 5 | **Whitewood, Singing Dunes, Big Green, Two Shores,** and of our own Leaf Deep, Picnic, Loud Range, Lost Coat, Lightning Fields | Reaches its number |
 | 6 | **Long Meadow** | At or above the lowest dry ground: always. Below it: 200 meadow soil |
 | 7 | **Caverns** | Everything else |
 
@@ -873,6 +915,12 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 | Singing Dunes | sand, raw sandstone | 300 |
 | Big Green | root soil, green stone | 300 |
 | Two Shores, built by players | shell sand, raw coral | 300 |
+| Leaf Deep | deep leaves, leaf soil | 300 |
+| Picnic | crumb ground, sponge, rind, butter, jam | 300 |
+| Loud Range | drum skin, pipe rock | 300 |
+| Lost Coat | tweed, corduroy | 300 |
+| Lightning Fields | ring stone, stripe stone, iron sand | 300 |
+| Glow Rugs | glow moss, all colours together | 40 |
 | Long Meadow, below ground | meadow soil | 200 |
 
 **Fixed places** are rectangles. The World maker sets them; they are saved and sent. Nothing dug or built there changes their land:
@@ -881,7 +929,14 @@ A land is counted from the Blocks around, as in Terraria. The window is **49 wid
 - **The Lampcap Cellar** in the City: Lampcaps.
 - **The Locked Library, the Toad Court, the Webs** (webs are no Blocks) and **the halls of bosses.**
 - **The natural Shores,** where the recipe has them: under deep water there is too little ground to count. A World without Shores has other lands at its edges.
+- **The Loose Fen,** because rafts are no Blocks. So players cannot build one.
+- **Small lands with a rectangle each:** the House Oak (the trunk inside, not the crown), the Tucked-In Tomb, the Shared Water (the pool and 12 to each side), the Stopped Shrine, Somebody's Cabin, the Hanging Rain, and the Cinder Grove at both ends of the Low Fires.
+- **What lies high up or deep down** goes across the whole width, and a smaller place inside it wins. First guesses for the World of 600 rows, the Level Designer decides: **Low Fires** rows 0 to 69, **High Islands** 500 to 559, **Black Above** 560 and up. A lower World takes the same shares.
 - **An old World** is one single fixed place: the Sunk City.
+
+**A Town of Ours lies on top of a land, as an evil does.** It is there while 3 Residents have their homes in the window. It changes the music and keeps Mobs outside the line of the lamps; picture, weather, herbs and fish stay those of the land. The Gossip and the Chimney Cat come to it. A town in the Whitewood is a town in the snow.
+
+**Iron sand is not sand,** and counts for no Dunes. **All these numbers go into the table of the rules when the land is built,** not before. Glow moss needs so few because it lies one Block thin.
 
 **High up.** Twelve above flat ground the window would hold too little ground, and a tree top in the Whitewood would be Meadow. So the middle of the window is **never higher than 3 rows above the lowest dry ground.** This is for counting only; line 2 looks at where the player really is. The lowest dry ground is a **new number of each World,** saved and sent. `SkyFrom` cannot be used: one sea bed would pull it down for the whole World. On flat ground the Whitewood then begins 1 to 6 columns before the snow. From 48 rows up only the height decides, because a Guest is sure of no more than 64 Blocks below. **Open sky** has a picture of its own, the Meadow's music and no Mobs yet.
 
@@ -972,6 +1027,7 @@ If one of the two has nothing for this time, the other is taken alone. So until 
 
 ## 8. What the others are asked
 
+- **Everybody:** weather, herbs, fish, small animals and chests of all lands are in [one table](lands-table.md).
 - **The user:** has said yes to the lands on 2026-12-25. Next: the pictures of the first new creatures.
 - **Level Designer:** has answered ([where they lie](#where-the-lands-lie)). The places and the steps of the World maker are written for the city's Biomes and must be written anew now: a real job, not a change of names.
 - **Writer:** has answered: [why the lands lie side by side](#why-they-lie-side-by-side), the Keeper, and [the names](#names-that-changed). Still to search: most Mobs and all weapons.
@@ -1010,7 +1066,7 @@ Read on 2026-12-24 at terraria.wiki.gg: [Forest](https://terraria.wiki.gg/wiki/F
 | The Caverns | Cavern | 35 | 15 | **15** |
 | The small lands | Marble, Granite, Spider Nest, Bee Hive, Meteorite | 10 | – | **9** |
 | The Sunk City | none | – | – | **12** |
-| Our own six | none | – | – | **36**, and 6 mini bosses |
+| Our own six | none | – | – | **42**, and 6 mini bosses |
 | Small lands, added on 2026-12-25 | Living Tree, Pyramid, Oasis, Moss, Shrine, Cabin, Aether, Graveyard, Town, Ash Forest; one more for Meteorite | – | – | **21** |
 | Mixed lands | Ice, desert (and jungle) with an evil or the Hallow | – | – | **9** |
-| **All** | | | | **238** |
+| **All** | | | | **244** |
