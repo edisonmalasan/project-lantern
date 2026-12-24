@@ -124,6 +124,10 @@ def measure(listed, flames, dangers, thread):
         worst = near(c, {'thread': thread})
         if worst[0] < 10:
             print(f'  {n}: {say(worst)}')
+    must('any colour of the list from the thread, all four kinds of sight', min(near(c, {'thread': thread})[0] for c in listed.values()), SAME)
+    must('any colour of the list from any danger, most eyes', min(near(c, dangers, ['most eyes'])[0] for c in listed.values()), SAME)
+    a, b = min(combinations(listed, 2), key=lambda p: apart(listed[p[0]], listed[p[1]]))
+    print(f'     the two colours of the list most alike: {a} and {b}, {apart(listed[a], listed[b]):.1f}')
     return failed
 
 
