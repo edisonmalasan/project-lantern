@@ -157,6 +157,7 @@ The rules of the first three weapons (`docs/sandbox/first-weapons.md`) are in `L
 
 - Every PC works it out for itself; it is never sent. Keep one `Light` for each rectangle looked at and call `Update` with the rectangle, every `LightSource` and how far daylight reaches (`Light.DaylightInTheBright` or `DaylightInTheDim`). It sees what was dug or placed by itself, and returns the rectangle to draw again.
 - Give it `skyFrom`, the lowest row of open sky, or a back wall missing deep down lets daylight in.
+- For drawing, take lamps and daylight apart: `LampsAt` and `DaylightAt`, the second divided by `OpenSky` when that is not 0. How the two become one colour is in `docs/sandbox/look.md`, "How bright a picture is shown". `light[spot]` is the stronger of the two, for rules.
 - How far things shine is in `LightSource` and `Light`. A lamp's 12 Blocks is decided, and it is the same in the Dim; the rest are guesses until somebody sees them on a screen.
 - Where Mobs may appear goes by the distance to lit lamps, not by brightness.
 - How to time it: the top of `LightSpeedTests`.
@@ -169,6 +170,16 @@ The first three Mobs, so far without a picture or an attack. The Host's, all in 
 - `MobWalking.Way` looks 32 Blocks to each side and 20 up and down. Ask it when a Mob has finished a step, its player's Spot changed or a Chunk near it changed, never every frame; digging then counts at once. No chance and no clock in it.
 - `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe.
 - `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
+
+### The thread on Blocks
+
+Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.md`, Which Block it takes). The game does not use it yet: the swing, the messages and the look are still to be written. Hooks, friends and Boss Parts are as above.
+
+- On the owner's PC ask `ThreadAim.Choose` in every picture, and give it what is chosen or tied now so that the choice does not flicker. It gives a hold (cell, side, the point to hang from, a score) or why none. Its numbers are `ThreadTuning`; a test holds them to `Tether.asset` and the sheet.
+- Against a hook or lamp post, compare the two scores with `ThreadAim.HookWins`. A friend the player points at beats both, which is the caller's to see to.
+- The Host answers a `ThreadRequest` with `ThreadHost.Decide`, for its own player too.
+- A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
+- `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
 
 ### Check without Unity
 

@@ -60,6 +60,18 @@ namespace Lantern.Tests.Rules
             Measure($"A wide open cave with {sources.Count} lamps", world, sources);
         }
 
+        // The start of the first World: half street and sky, half ground. The Block that is dug is one of the street.
+        [Test]
+        public void TimesForTheStreetOfTheFirstWorld()
+        {
+            MadeWorld made = WorldMaker.Make(1, WorldRecipe.First);
+            var sources = new List<LightSource>();
+            for (int i = 0; i < 6; i++)
+                sources.Add(LightSource.Lamp(new Spot(180 + 9 * i, 83)));
+
+            Measure("The street of the first World", made.World, sources, WorldRecipe.First.FlatRow, WorldRecipe.First.FlatRow + 2, WorldRecipe.First.FlatRow + 1);
+        }
+
         private static World Ground(int top)
         {
             var world = new World(400, 120);
@@ -69,16 +81,16 @@ namespace Lantern.Tests.Rules
             return world;
         }
 
-        private static void Measure(string where, World world, List<LightSource> sources)
+        private static void Measure(string where, World world, List<LightSource> sources, int dugRow = 73, int lampRow = 75, int playerRow = 72)
         {
             int player = sources.Count;
             for (int i = 0; i < 4; i++)
-                sources.Add(LightSource.Spirit(new Spot(200 + 2 * i, 72), 9, 9));
+                sources.Add(LightSource.Spirit(new Spot(200 + 2 * i, playerRow), 9, 9));
             var light = new Light(world);
             void Update(Spot at) => light.Update(at, Width, Height, sources, Light.DaylightInTheBright);
             var beside = new Spot(Corner.X + 1, Corner.Y);
-            var dug = new Spot(205, 73);
-            var lamp = LightSource.Lamp(new Spot(196, 75));
+            var dug = new Spot(205, dugRow);
+            var lamp = LightSource.Lamp(new Spot(196, lampRow));
             Block there = world[dug];
 
             // Every other run undoes the one before, so each measured run has something to do.
@@ -100,7 +112,7 @@ namespace Lantern.Tests.Rules
                 }),
                 Time("a player one Spot further", run =>
                 {
-                    sources[player] = LightSource.Spirit(new Spot(200 + run % 2, 72), 9, 9);
+                    sources[player] = LightSource.Spirit(new Spot(200 + run % 2, playerRow), 9, 9);
                     Update(Corner);
                 }),
                 // Its time holds the writing of the 341 Blocks too.

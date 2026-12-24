@@ -31,8 +31,8 @@ Not a role: an extra pair of hands for one ticket, started by the Producer when 
 
 | Now | Branch |
 |---|---|
-| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity (merged; saving them waits for #59), then the rules of the first weapons, [#49](https://github.com/edisonmalasan/project-lantern/issues/49) | `feat/find-rules`, `feat/weapon-rules` |
-| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs (merged), then the thread on Blocks, [#40](https://github.com/edisonmalasan/project-lantern/issues/40) | `feat/mob-rules`, `feat/thread-on-blocks` |
+| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity (merged; saving them waits for #59), the rules of the first weapons, [#49](https://github.com/edisonmalasan/project-lantern/issues/49) (with QA), now those of the next three, [#53](https://github.com/edisonmalasan/project-lantern/issues/53) | `feat/weapon-rules`, `feat/weapon-rules-2` |
+| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs (merged), the thread on Blocks, [#40](https://github.com/edisonmalasan/project-lantern/issues/40) (merged), now where a Downpipe can be hit and the rules of the next three Mobs, [#52](https://github.com/edisonmalasan/project-lantern/issues/52) | `feat/downpipe-body`, `feat/mob-rules-2` |
 
 ## Workflow (SDD + Unity guardrails)
 
@@ -49,4 +49,5 @@ Use Matt Pocock's SDD flow with guardrails for Unity on an 8 GB PC:
    - **Keep active threads small:** run only the roles needed for the current step so the 8 GB PC keeps memory free.
    - **Push after every small step** so no work is lost if the PC restarts.
    - **Helper scripts go in your own scratch folder,** never directly in the Windows temp folder: all agents share that one, and on 2026-12-24 one agent's script was replaced by another's with the same name and then run.
+   - **Never cut the history:** all worktrees share one repository, so no `git fetch --depth` in any of them. Try a workflow's script in a fresh clone in your scratch folder. On 2026-12-24 this cut off everybody's history for more than an hour; every merge of that time was checked again and was right.
    - **Stop at playtest gates:** never say something "works" until it has run, and end every step at a gate that QA holds. The user plays the finished game ([decision 31](../decisions.md)).

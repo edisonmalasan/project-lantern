@@ -76,10 +76,11 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The middle of the great clock. It stands to the other side of the screen's middle than the camera is of the
-        /// World's, so it always points the way home, and never leaves the screen.
+        /// World's, so it always points the way home, and never leaves the screen, not even
+        /// for a camera that is outside the World for a moment.
         /// </summary>
         public (double X, double Y) ClockAt(double cameraX, double cameraY) =>
-            (cameraX - ClockMostAside * (cameraX - middle) / middle,
+            (cameraX - ClockMostAside * Math.Max(-1, Math.Min(1, (cameraX - middle) / middle)),
                 street + ClockAboveStreet + AboveUsual(cameraY) * ClockFollowsUp);
 
         /// <summary>
