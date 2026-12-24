@@ -12,29 +12,67 @@ namespace Lantern.Rules
         private const int Solid = 5 * Air;
 
         private readonly World world;
-        private int[] level;
+
+        // The rectangle the caller named.
+        private Spot corner;
+        private int width, height;
+
+        // The Spots worked on: the named rectangle and all round it from where light could come, but only in the World.
+        private int left, bottom, across, up;
         // What light loses as it leaves each Spot.
         private int[] take;
+        private int[] level;
         private List<int>[] buckets;
 
-        public Light(World world) => this.world = world;
+        public Light(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
         public void Update(Spot corner, int width, int height, IEnumerable<LightSource> sources, int daylight)
         {
-            level = new int[world.Width * world.Height];
-            take = new int[level.Length];
-            for (int i = 0; i < take.Length; i++)
-                take[i] = TakeOf(world[new Spot(i % world.Width, i / world.Width)]);
+            if (width < 1)
+                throw new ArgumentOutOfRangeException(nameof(width), width, "A rectangle is at least one Spot wide.");
+            if (height < 1)
+                throw new ArgumentOutOfRangeException(nameof(height), height, "A rectangle is at least one Spot high.");
+            if (sources == null)
+                throw new ArgumentNullException(nameof(sources));
+            var shining = new List<LightSource>(sources);
             int most = 0;
-            foreach (LightSource source in sources)
-            {
-                level[source.At.Y * world.Width + source.At.X] = source.Strength;
+            foreach (LightSource source in shining)
                 most = Math.Max(most, source.Strength);
-            }
+
+            this.corner = corner;
+            this.width = width;
+            this.height = height;
+            // No light goes further than one Spot for each ten of its strength.
+            int margin = most / Air;
+            left = Math.Max(corner.X - margin, 0);
+            bottom = Math.Max(corner.Y - margin, 0);
+            across = Math.Max(Math.Min(corner.X + width + margin, world.Width) - left, 0);
+            up = Math.Max(Math.Min(corner.Y + height + margin, world.Height) - bottom, 0);
+
+            take = new int[across * up];
+            level = new int[across * up];
+            for (int i = 0; i < take.Length; i++)
+                take[i] = TakeOf(world[new Spot(left + i % across, bottom + i / across)]);
+            foreach (LightSource source in shining)
+                if (Holds(source.At))
+                    level[IndexOf(source.At)] = Math.Max(level[IndexOf(source.At)], source.Strength);
             Spread(most);
         }
 
-        public int this[Spot spot] => Math.Min(level[spot.Y * world.Width + spot.X], Full);
+        /// <summary>0 is black and Full is as bright as it gets. Outside the World it is black.</summary>
+        public int this[Spot spot]
+        {
+            get
+            {
+                if (spot.X < corner.X || spot.X >= corner.X + width || spot.Y < corner.Y || spot.Y >= corner.Y + height)
+                    throw new ArgumentOutOfRangeException(nameof(spot), spot, "Not worked out: it is outside the named rectangle.");
+                return Holds(spot) ? Math.Min(level[IndexOf(spot)], Full) : 0;
+            }
+        }
+
+        private bool Holds(Spot spot) => spot.X >= left && spot.X < left + across && spot.Y >= bottom && spot.Y < bottom + up;
+
+        private int IndexOf(Spot spot) => (spot.Y - bottom) * across + spot.X - left;
 
         // Brightest first, so that each Spot is passed on only once.
         private void Spread(int most)
@@ -56,22 +94,22 @@ namespace Lantern.Rules
 
         private void PassOn(int from)
         {
-            int x = from % world.Width, y = from / world.Width;
+            int x = from % across, y = from / across;
             for (int upBy = -1; upBy <= 1; upBy++)
                 for (int acrossBy = -1; acrossBy <= 1; acrossBy++)
                 {
                     int toX = x + acrossBy, toY = y + upBy;
-                    if (toX < 0 || toY < 0 || toX >= world.Width || toY >= world.Height)
+                    if (toX < 0 || toY < 0 || toX >= across || toY >= up)
                         continue;
-                    int to = toY * world.Width + toX;
+                    int to = toY * across + toX;
                     int lost = take[from];
                     // On a slant the way is longer, 7 for 5. Between two Blocks it is as hard as through one.
                     if (acrossBy != 0 && upBy != 0)
                         lost = Math.Max(lost, Math.Min(take[from + acrossBy], take[to - acrossBy])) * 7 / 5;
-                    int left = level[from] - lost;
-                    if (left <= level[to])
+                    int now = level[from] - lost;
+                    if (now <= level[to])
                         continue;
-                    level[to] = left;
+                    level[to] = now;
                     Put(to);
                 }
         }

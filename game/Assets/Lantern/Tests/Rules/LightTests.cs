@@ -114,6 +114,88 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(36, Worked(world, LightSource.Lamp(Middle))[new Spot(49, 31)], "with one corner open");
         }
 
+        [Test]
+        public void TwoLampsOnOneSpotOrNearItGiveTheBrighterOfThemNeverTheSumAndInAnyOrder()
+        {
+            var world = new World(80, 60);
+            var near = LightSource.Lamp(new Spot(30, 30));
+            var far = LightSource.Lamp(new Spot(48, 30));
+
+            Light one = Worked(world, near, far, far);
+            Light other = Worked(world, far, near);
+
+            // 9 from one and 9 from the other: 40 either way, not 80.
+            Assert.AreEqual(40, one[new Spot(39, 30)]);
+            for (int x = 0; x < 80; x++)
+                Assert.AreEqual(one[new Spot(x, 30)], other[new Spot(x, 30)], $"at {x}");
+        }
+
+        [Test]
+        public void ALampOutsideTheNamedRectangleStillLightsIt()
+        {
+            var light = new Light(new World(80, 60));
+
+            light.Update(new Spot(45, 25), 10, 10, new[] { LightSource.Lamp(Middle) }, 0);
+
+            Assert.AreEqual(60, light[new Spot(45, 30)]);
+            Assert.AreEqual(10, light[new Spot(52, 30)]);
+        }
+
+        [TestCase(44, 30)]
+        [TestCase(55, 30)]
+        [TestCase(45, 24)]
+        [TestCase(45, 35)]
+        public void AskingOutsideTheNamedRectangleIsAnErrorNotDarkness(int x, int y)
+        {
+            var light = new Light(new World(80, 60));
+            light.Update(new Spot(45, 25), 10, 10, new LightSource[0], 0);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = light[new Spot(x, y)]);
+            Assert.AreEqual(0, light[new Spot(54, 34)]);
+        }
+
+        [Test]
+        public void BeforeTheFirstUpdateThereIsNothingToAskFor()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => _ = new Light(new World(80, 60))[new Spot(0, 0)]);
+        }
+
+        [Test]
+        public void TheRectangleMayReachOverTheEdgeOfTheWorldWhereAllIsDark()
+        {
+            var light = new Light(new World(80, 60));
+
+            light.Update(new Spot(-16, -16), 57, 46, new[] { LightSource.Lamp(new Spot(0, 0)) }, 0);
+
+            Assert.AreEqual(60, light[new Spot(0, 0)]);
+            Assert.AreEqual(0, light[new Spot(-1, 0)]);
+            Assert.AreEqual(0, light[new Spot(0, -1)]);
+            Assert.AreEqual(0, light[new Spot(-16, -16)]);
+        }
+
+        [Test]
+        public void ALampOutsideTheWorldShinesNowhere()
+        {
+            var light = new Light(new World(80, 60));
+
+            light.Update(new Spot(0, 0), 80, 60, new[] { LightSource.Lamp(new Spot(-1, 30)), LightSource.Lamp(new Spot(80, 30)) }, 0);
+
+            Assert.AreEqual(0, light[new Spot(0, 30)]);
+            Assert.AreEqual(0, light[new Spot(79, 30)]);
+            Assert.AreEqual(0, light[new Spot(79, 29)]);
+        }
+
+        [Test]
+        public void ARectangleWithoutASizeOrSourcesThatAreNullAreErrors([Values(0, -1)] int wrong)
+        {
+            var light = new Light(new World(80, 60));
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => light.Update(Middle, wrong, 10, new LightSource[0], 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => light.Update(Middle, 10, wrong, new LightSource[0], 0));
+            Assert.Throws<ArgumentNullException>(() => light.Update(Middle, 10, 10, null, 0));
+            Assert.Throws<ArgumentNullException>(() => new Light(null));
+        }
+
         /// <summary>Stone from the bottom up to this row.</summary>
         private static World GroundUpTo(int top)
         {
