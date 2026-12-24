@@ -283,7 +283,7 @@ The only weapon that is better **because** there are Blocks. Version 1 needs Blo
 - **Forward, with your feet on ground:** in the floor, with full strength. It follows slopes and steps of one Block, up and down. A gap or a higher step ends it. It strikes what has its feet within 1 Block above that floor. **If a step higher than one Block stands within 1.5 of you, it goes into that wall instead.**
 - **A Platform is not ground:** on one, forward goes through air.
 - **"Between you and a boss":** no clear line from your middle to any part of its body.
-- **Listening:** along the note's line, up to 10 Blocks, it looks for an empty cell behind a solid Block whose air is **not joined to yours**. One that is joined is passed over, and it looks on behind it. The hollow is all the air joined to that cell, no further than 20 Blocks from you; air that is joined to yours only further out counts as not joined. Its size sets how low it answers.
+- **Listening:** along the middle line of your body, the way you strike, **also when the note itself runs in the floor:** a hollow in the floor's own row is nearly always open to the air above it. Up to 10 Blocks away it looks for an empty cell behind a solid Block whose air is **not joined to yours**. One that is joined is passed over, and it looks on behind it. The hollow is all the air joined to that cell, no further than 20 Blocks from you; air that is joined to yours only further out counts as not joined. Its size sets how low it answers.
 
 **Fun if** somebody strikes the ground every ten steps although there is no Mob.
 
