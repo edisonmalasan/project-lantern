@@ -1,0 +1,55 @@
+# Takes each rule of a list out once and shows which test notices (tools/break_rules.py). It runs
+# - when the last commit of a push changes a list in tools/rules/breaks, for the lists it changed;
+# - by hand, for one list:  gh workflow run breaks.yml --ref <branch> -f list=bag
+name: breaks
+
+on:
+  push:
+    paths:
+      - "tools/rules/breaks/**"
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "Name of a list in tools/rules/breaks, without .toml"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: breaks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  breaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Take each rule out once
+        shell: bash
+        env:
+          # Never written into the script itself, so that no text can become a command.
+          LIST: ${{ inputs.list }}
+          PART: ${{ matrix.part }}
+        run: |
+          if [ -n "$LIST" ]; then
+            [[ "$LIST" =~ ^[a-z0-9-]+$ ]] || { echo "A name has only a to z, 0 to 9 and -."; exit 2; }
+            lists="tools/rules/breaks/$LIST.toml"
+          else
+            lists=$(git diff --name-only --diff-filter=d HEAD~1 HEAD -- tools/rules/breaks)
+          fi
+          status=0
+          for list in $lists; do
+            python3 tools/break_rules.py "$list" --part "$PART/8" | tee -a "$GITHUB_STEP_SUMMARY" || status=1
+          done
+          exit $status

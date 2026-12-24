@@ -1,0 +1,702 @@
+# The bag, things, loose items and chance (#44). M1 to M14 are QA's.
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "M1: HowMany cuts Luck to its limits"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = '''            luck = Luck(luck);
+'''
+new = ''
+
+[[break]]
+name = "M2: Rolls needs a source"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = ' ?? throw new ArgumentNullException(nameof(draw))'
+new = ''
+
+[[break]]
+name = "M3: certain at twice the odds, with very many misses"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = '(misses + 1L) * a >= 2L * b'
+new = 'unchecked((misses + 1) * a >= 2 * b)'
+
+[[break]]
+name = "M4: a Lamp stacks to 999"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '"Lamp", ItemGroup.Block, 1, Many'
+new = '"Lamp", ItemGroup.Block, 1, Some'
+
+[[break]]
+name = "M5: the deepest part counts"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'Joins = Math.Max(Joins, 1 + part.Joins);'
+new = 'Joins = Math.Max(Joins, 1 + this.parts[0].Joins);'
+
+[[break]]
+name = "M6: the same Things have the same hash"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'HashCode.Combine(Kind, Stage, Tuning, Colour, parts.Length)'
+new = 'HashCode.Combine(Kind, Stage, Tuning, Colour, parts)'
+
+[[break]]
+name = "M7: the first started stack is filled first"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''for (int place = 0; place < Places; place++)
+                Stack.Pour('''
+new = '''for (int place = Places - 1; place >= 0; place--)
+                Stack.Pour('''
+
+[[break]]
+name = "M8: no new version if nothing fitted"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''if (stack.Count != before)
+                Version++;'''
+new = 'Version++;'
+
+[[break]]
+name = "M9: a favourite moved to a free place stays one"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Set(to, stacks[from], favourites[from]);'
+new = 'Set(to, stacks[from], favourites[from] && !stacks[to].IsNothing);'
+
+[[break]]
+name = "M10: a favourite of which one is used stays one"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '            Set(place, rest, favourite);'
+new = '            Set(place, rest, favourite && next >= 0);'
+
+[[break]]
+name = "M11: Sort joins what does not lie side by side"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'for (int i = 0; i < used; i++)'
+new = 'for (int i = Math.Max(0, used - 1); i < used; i++)'
+
+[[break]]
+name = "M12: a throw gives a new version"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''taken.Count);
+            Version++;'''
+new = 'taken.Count);'
+
+[[break]]
+name = "M13: places come in order"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'place <= last || '
+new = 'place == last || '
+
+[[break]]
+name = "M14: loose things are oldest first"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'private readonly SortedDictionary<int, Loose> all = new SortedDictionary<int, Loose>();'
+new = 'private readonly Dictionary<int, Loose> all = new Dictionary<int, Loose>();'
+
+[[break]]
+name = "parts counted while reading"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (partsLeft < 0)'
+new = 'if (partsLeft == int.MinValue)'
+
+[[break]]
+name = "limit in memory"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = ' || PartsInAll > MostPartsInAll'
+new = ''
+
+[[break]]
+name = "parts null"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'if (parts == null)'
+new = 'if (kind == ItemKind.None)'
+
+[[break]]
+name = "misses below 0"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'if (misses < 0)'
+new = 'if (misses < -5)'
+
+[[break]]
+name = "chance of 0"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'if (a == 0)'
+new = 'if (a == -1)'
+
+[[break]]
+name = "huge sources"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'sources.Sum(source => (long)source)'
+new = '(long)sources.Sum()'
+
+[[break]]
+name = "HowMany too wide"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'if ((long)most - least >= int.MaxValue)'
+new = 'if (most == -7)'
+
+[[break]]
+name = "air gives nothing"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '''if (block.Kind != BlockKind.None)
+'''
+new = '''if (true)
+'''
+
+[[break]]
+name = "stage tells things apart"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = ' && Stage == other.Stage'
+new = ''
+
+[[break]]
+name = "Tuning tells things apart"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = '&& Tuning == other.Tuning'
+new = ''
+
+[[break]]
+name = "colour tells things apart"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = ' && Colour == other.Colour'
+new = ''
+
+[[break]]
+name = "parts tell things apart"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = ' && parts.SequenceEqual(other.parts)'
+new = ''
+
+[[break]]
+name = "the list of parts is a copy"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = '(Thing[])parts.Clone()'
+new = 'parts'
+
+[[break]]
+name = "no stage below the first"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'stage < first || '
+new = ''
+
+[[break]]
+name = "no stage above 8"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = ' || stage > LastStage'
+new = ''
+
+[[break]]
+name = "unknown Tuning"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'if (tuning > NewestTuning)'
+new = 'if (false)'
+
+[[break]]
+name = "at most 6 parts (Thing)"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'parts.Length > MostParts || '
+new = ''
+
+[[break]]
+name = "no missing part"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = ' || parts.Contains(null)'
+new = ''
+
+[[break]]
+name = "at most 8 joins (Thing)"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'Joins > MostJoins || '
+new = ''
+
+[[break]]
+name = "no empty stack"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'count < 1 || '
+new = ''
+
+[[break]]
+name = "largest stack"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = ' || count > largest'
+new = ''
+
+[[break]]
+name = "only the same Thing joins"
+file = "game/Assets/Lantern/Rules/Thing.cs"
+old = 'from.IsNothing || from.Thing != onto.Thing'
+new = 'from.IsNothing || onto.IsNothing'
+
+[[break]]
+name = "Put: only real places"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''if (!CanHold(place))
+                throw'''
+new = '''if (false)
+                throw'''
+
+[[break]]
+name = "Add: started stacks first"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Stack.Pour(ref stack, ref stacks[place]);'
+new = '{ }'
+
+[[break]]
+name = "Add: materials to the rows"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'forTheHand ? FreePlace(1, Places) : FreePlace(QuickPlaces, Places)'
+new = 'FreePlace(1, Places)'
+
+[[break]]
+name = "Add: Blocks to the quick bar"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'forTheHand ? FreePlace(1, Places) : FreePlace(QuickPlaces, Places)'
+new = 'FreePlace(QuickPlaces, Places)'
+
+[[break]]
+name = "Add: rows full, then the quick bar"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''                if (free < 0)
+                    free = FreePlace(1, Places);
+'''
+new = ''
+
+[[break]]
+name = "Add: never the tools' place"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'forTheHand ? FreePlace(1, Places)'
+new = 'forTheHand ? FreePlace(0, Places)'
+
+[[break]]
+name = "Add: new version"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'if (stack.Count != before)'
+new = 'if (false)'
+
+[[break]]
+name = "Move: only to real places"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '!CanHold(to) || from == to'
+new = 'from == to'
+
+[[break]]
+name = "Move: not onto itself"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '!CanHold(to) || from == to)'
+new = '!CanHold(to))'
+
+[[break]]
+name = "Move: the same adds up"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'if (stacks[to].Thing == seen)'
+new = 'if (false)'
+
+[[break]]
+name = "Move: another is exchanged"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Set(from, other, otherFavourite);'
+new = 'Set(from, default, false);'
+
+[[break]]
+name = "Move: the mark goes along"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Set(from, other, otherFavourite);'
+new = 'Set(from, other, favourites[from]);'
+
+[[break]]
+name = "Half: not onto another Thing"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '(stacks[to].IsNothing || stacks[to].Thing == seen)'
+new = 'true'
+
+[[break]]
+name = "Half: not onto itself"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '&& from != to && ('
+new = '&& ('
+
+[[break]]
+name = "Half: only to real places"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Holds(from, seen) && CanHold(to) &&'
+new = 'Holds(from, seen) &&'
+
+[[break]]
+name = "Half: rounded up"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '(stacks[from].Count + 1) / 2'
+new = 'stacks[from].Count / 2'
+
+[[break]]
+name = "pouring stops at the largest stack"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Math.Min(count, room)'
+new = 'count'
+
+[[break]]
+name = "joined: a favourite came"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'favourite || favourites[to]);'
+new = 'favourites[to]);'
+
+[[break]]
+name = "joined: it came to a favourite"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'favourite || favourites[to]);'
+new = 'favourite);'
+
+[[break]]
+name = "both halves are favourites"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'source.Count - moved), favourite);'
+new = 'source.Count - moved), false);'
+
+[[break]]
+name = "Mark: no change, no version"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = ' || favourites[place] == favourite)'
+new = ')'
+
+[[break]]
+name = "Use: the next stack follows"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'rest.IsNothing ? Array.FindIndex(stacks, stack => stack.Thing == seen) : -1'
+new = '-1'
+
+[[break]]
+name = "Use: the place stays a favourite"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'favourite |= favourites[next];'
+new = 'favourite = favourites[next];'
+
+[[break]]
+name = "Use: the next keeps its mark"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'favourite |= favourites[next];'
+new = ''
+
+[[break]]
+name = "Sort: favourites stay"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '.Where(place => !favourites[place])'
+new = ''
+
+[[break]]
+name = "Sort: not the quick bar"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Enumerable.Range(QuickPlaces, Places - QuickPlaces)'
+new = 'Enumerable.Range(1, Places - 1)'
+
+[[break]]
+name = "Sort: by group"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '.OrderBy(stack => Item.Of(stack.Kind).Group)'
+new = '.OrderBy(stack => 0)'
+
+[[break]]
+name = "Sort: by stage"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '.ThenBy(stack => stack.Thing.Stage)'
+new = ''
+
+[[break]]
+name = "Sort: by name"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '.ThenBy(stack => Item.Of(stack.Kind).Name, StringComparer.Ordinal)'
+new = ''
+
+[[break]]
+name = "Sort: by Tuning and colour"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '.ThenBy(stack => stack.Thing.Tuning).ThenBy(stack => stack.Thing.Colour)'
+new = ''
+
+[[break]]
+name = "Sort: joins"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Stack.Pour(ref stack, ref stacks[places[i]]);'
+new = '{ }'
+
+[[break]]
+name = "Sort: sorted already"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'if (!before.SequenceEqual(places.Select(place => stacks[place])))'
+new = 'if (true)'
+
+[[break]]
+name = "Throw: at least one"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'count < 1 || !Holds'
+new = '!Holds'
+
+[[break]]
+name = "Throw: no favourite"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = ''' || favourites[place])
+                return default'''
+new = ''')
+                return default'''
+
+[[break]]
+name = "Throw: at most what is there"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Math.Min(count, stacks[place].Count)'
+new = 'count'
+
+[[break]]
+name = "every request: the Thing they saw"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = ' && stacks[place].Thing == seen;'
+new = ';'
+
+[[break]]
+name = "every request: not an empty place"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'CanHold(place) && !stacks[place].IsNothing &&'
+new = 'CanHold(place) &&'
+
+[[break]]
+name = "every request: a real place"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Holds(int place, Thing seen) => CanHold(place) &&'
+new = 'Holds(int place, Thing seen) =>'
+
+[[break]]
+name = "an empty place is no favourite"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'favourite && !stack.IsNothing'
+new = 'favourite'
+
+[[break]]
+name = "damage"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'BitConverter.ToUInt32(packed, length) != CheckNumber(packed, length)'
+new = 'false'
+
+[[break]]
+name = "not a bag"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (reader.ReadByte() != Mark)'
+new = 'if (reader.ReadByte() == 0)'
+
+[[break]]
+name = "other format"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (version != Version)'
+new = 'if (false)'
+
+[[break]]
+name = "a place twice"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'place <= last || '
+new = ''
+
+[[break]]
+name = "unknown mark"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = ' || favourite > 1'
+new = ''
+
+[[break]]
+name = "bytes left over"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (reader.BaseStream.Position != length)'
+new = 'if (false)'
+
+[[break]]
+name = "what cannot be is refused as a bag"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'wrong is ArgumentException or EndOfStreamException'
+new = 'wrong is EndOfStreamException'
+
+[[break]]
+name = "too short is refused as a bag"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'wrong is ArgumentException or EndOfStreamException'
+new = 'wrong is ArgumentException'
+
+[[break]]
+name = "joined too often (reading)"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (joins > Thing.MostJoins)'
+new = 'if (false)'
+
+[[break]]
+name = "stage 0"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (stage == 0)'
+new = 'if (false)'
+
+[[break]]
+name = "null"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (packed == null)'
+new = 'if (false)'
+
+[[break]]
+name = "a friend can at once"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'loose.Thrower != player || '
+new = ''
+
+[[break]]
+name = "the thrower waits"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '(loose.Thrower != player || now >= loose.ThrowerMayAt)'
+new = 'true'
+
+[[break]]
+name = "what does not fit stays"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            Leave(id, rest);
+            return before'''
+new = '''            all.Remove(id);
+            return before'''
+
+[[break]]
+name = "what is picked up is gone"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            Leave(id, rest);
+            return before'''
+new = '            return before'
+
+[[break]]
+name = "Join: not onto itself"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'id == into || '
+new = ''
+
+[[break]]
+name = "Join: the first was just thrown"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' || now < from.ThrowerMayAt'
+new = ''
+
+[[break]]
+name = "Join: the second was just thrown"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' || now < onto.ThrowerMayAt'
+new = ''
+
+[[break]]
+name = "nothing cannot lie there"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'if (loose.Stack.IsNothing)'
+new = 'if (false)'
+
+[[break]]
+name = "the limit"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'all.Count > Most'
+new = 'false'
+
+[[break]]
+name = "the limit itself is allowed"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'all.Count > Most'
+new = 'all.Count >= Most'
+
+[[break]]
+name = "the newest stays"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'one.Key != lastId && '
+new = ''
+
+[[break]]
+name = "ore never goes"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'Item.Of(kind).Group == ItemGroup.Block && '
+new = ''
+
+[[break]]
+name = "a lamp never goes"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' && Item.Of(kind).Block != BlockKind.None'
+new = ''
+
+[[break]]
+name = "sure things are not drawn"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'a >= b || '
+new = ''
+
+[[break]]
+name = "certain at twice the odds"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = ' || (misses + 1L) * a >= 2L * b'
+new = ''
+
+[[break]]
+name = "Luck changes the chance"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = '(100 + Luck(luck))'
+new = '100'
+
+[[break]]
+name = "Luck has limits in a roll"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = '(100 + Luck(luck))'
+new = '(100 + luck)'
+
+[[break]]
+name = "no overflow"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = '(long)a * (100'
+new = 'a * (100'
+
+[[break]]
+name = "odds too large"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'b < 1 || b > LargestOdds'
+new = 'b < 1'
+
+[[break]]
+name = "something in 0"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'b < 1 || b > LargestOdds'
+new = 'b > LargestOdds'
+
+[[break]]
+name = "below 0"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'if (a < 0)'
+new = 'if (false)'
+
+[[break]]
+name = "most below least"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'if (most < least)'
+new = 'if (false)'
+
+[[break]]
+name = "how many: nothing to draw"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'if (most == least)'
+new = 'if (false)'
+
+[[break]]
+name = "how many: Luck only sometimes"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = '!Happens(Math.Abs(luck), 100, 0)'
+new = 'false'
+
+[[break]]
+name = "how many: the higher"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'Math.Max(first, second)'
+new = 'second'
+
+[[break]]
+name = "how many: the lower"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'Math.Min(first, second)'
+new = 'second'
+
+[[break]]
+name = "Luck at most 50"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'Math.Min(BestLuck, sources.Sum(source => (long)source))'
+new = 'sources.Sum(source => (long)source)'
+
+[[break]]
+name = "Luck at least -20"
+file = "game/Assets/Lantern/Rules/Rolls.cs"
+old = 'Math.Max(WorstLuck, Math.Min(BestLuck, sources.Sum(source => (long)source)))'
+new = 'Math.Min(BestLuck, sources.Sum(source => (long)source))'
