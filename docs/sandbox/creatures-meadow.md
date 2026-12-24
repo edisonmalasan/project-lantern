@@ -167,7 +167,7 @@ In other lands other gardens are in it: a frozen pond, a cactus bed, a shelf of 
 
 *At first only grass falling in a line; it puts on what it mows, until a giant of hay stands there.*
 
-- **Made of** nothing, to begin with: a scythe of moonlight, low over the ground. Everything it cuts flies onto it: a skirt of hay, arms, a hat like a haystack, poppies for buttons. **Outline:** first a sickle, then a figure that grows from 1 to 4 high.
+- **Made of** nothing, to begin with: a scythe of moonlight, low over the ground. Everything it cuts flies onto it: a skirt of hay, arms, a hat like a haystack, daisies for buttons. **Outline:** first a sickle, then a figure that grows from 1 to 4 high.
 - **Shows its fight:** *hurts:* the scythe, along its line. *Weak:* the hay. It burns, and wind takes it. *Use:* **bare ground.** Where nothing grows it finds nothing to wear. Dig up the turf round you.
 - **By itself** hay floats after it, and it hums while it works.
 - **Changes:** each hit takes clothes off it; what is left shrinks and gets quicker. Beaten, a heap of hay lies there, which you may keep, and the scythe goes home alone.
