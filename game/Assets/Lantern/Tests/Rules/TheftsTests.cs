@@ -191,7 +191,7 @@ namespace Lantern.Tests.Rules
         // What it holds is owed
 
         [Test]
-        public void WhatWasOwedBeforeStaysOwedWhenTheThiefGivesBack()
+        public void WhatWasOwedBeforeComesTooWhenTheThiefGivesBack()
         {
             var thefts = new Thefts();
             SavedCharacter ann = Player(With(Scrap(10)));
@@ -203,8 +203,53 @@ namespace Lantern.Tests.Rules
 
             thefts.GiveBack(1, new LooseItems(), AtOwner);
 
-            Assert.AreEqual(new[] { Scrap(5), new Stack(ItemKind.Felt, 2) }, ann.Owed.Things);
-            Assert.AreEqual((10, 7), (ann.Bag.CountOf(ItemKind.Scrap), ann.Owed.Coins));
+            // Nobody holds anything of theirs any more, so what waited goes into the bag too.
+            Assert.IsTrue(ann.Owed.IsNothing);
+            Assert.AreEqual((15, 2, 7), (ann.Bag.CountOf(ItemKind.Scrap), ann.Bag.CountOf(ItemKind.Felt), ann.Coins));
+            Assert.IsTrue(thefts.Grab(2, ann, First), "So another may take something.");
+        }
+
+        [Test]
+        public void OfMoreThanAFullPlaceNothingIsLostOrDoubled()
+        {
+            var thefts = new Thefts();
+            SavedCharacter ann = Player(With(Scrap(10)));
+            ann.Owed.Add(Scrap(999));
+            ann.Owed.Add(Scrap(5));
+            thefts.Grab(1, ann, First);
+
+            thefts.GiveBack(1, new LooseItems(), AtOwner);
+
+            Assert.AreEqual((1014, true), (ann.Bag.CountOf(ItemKind.Scrap), ann.Owed.IsNothing));
+        }
+
+        [Test]
+        public void WhatWaitedComesAlsoWhenTheMaterialFallsAtTheThief()
+        {
+            var thefts = new Thefts();
+            SavedCharacter ann = Player(With(Scrap(10)));
+            thefts.Grab(1, ann, First);
+            ann.Owed.Add(new Stack(ItemKind.Felt, 2));
+            var loose = new LooseItems();
+
+            int id = thefts.GiveUp(1, true, loose, AtThief, AtOwner).Single();
+
+            Assert.AreEqual(Scrap(3), loose[id]);
+            Assert.AreEqual((7, 2, true), (ann.Bag.CountOf(ItemKind.Scrap), ann.Bag.CountOf(ItemKind.Felt), ann.Owed.IsNothing));
+        }
+
+        [Test]
+        public void NobodyGetsMoreCoinsThanANumberHolds()
+        {
+            var thefts = new Thefts();
+            SavedCharacter ann = Player(new Bag(), int.MaxValue);
+            thefts.Grab(1, ann, First);
+            Assert.Greater(thefts.CoinsOf(1), 0);
+            ann.Coins = int.MaxValue;
+
+            thefts.GiveBack(1, new LooseItems(), AtOwner);
+
+            Assert.AreEqual(int.MaxValue, ann.Coins);
         }
 
         [Test]

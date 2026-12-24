@@ -145,6 +145,8 @@ namespace Lantern.Tests.Rules
             StringAssert.StartsWith("The weapon", finds["Street Lamp in the stone"]);
             Assert.AreEqual(new Stack(ItemKind.Scrap, 4), Finds.ScrapHeap);
             Assert.AreEqual(new Stack(ItemKind.BedSpring, 1), Finds.OldBed);
+            StringAssert.StartsWith("1 flat stone, surely, for each player once", finds["Flat stone"]);
+            Assert.AreEqual(new Stack(ItemKind.FlatStone, 1), Finds.FlatStone);
             Assert.AreEqual(new Stack(ItemKind.StreetLamp, 1), Finds.StreetLamp);
 
             Dictionary<string, string> flame = Table("### The spare flame").ToDictionary(row => row[0], row => row[1]);

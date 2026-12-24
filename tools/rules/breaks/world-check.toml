@@ -580,12 +580,6 @@ old = 'new Area(find.Spot.X, find.Spot.Y, 1, find.Size)'
 new = 'new Area(find.Spot.X, find.Spot.Y, 1, 1)'
 
 [[break]]
-name = "anything becomes a platform"
-file = "game/Assets/Lantern/Rules/Placing.cs"
-old = 'shape == BlockShape.Platform && kind != BlockKind.Timber'
-new = 'shape == BlockShape.Platform && kind == BlockKind.None'
-
-[[break]]
 name = "a platform needs an empty Spot"
 file = "game/Assets/Lantern/Rules/Body.cs"
 old = 'if (shape == BlockShape.Platform)'

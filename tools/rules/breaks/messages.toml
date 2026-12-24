@@ -1,0 +1,1477 @@
+# What Host and Guest say to each other about the World (#61). Written by the Lead Programmer (AI).
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "a cut off message throws"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'catch (EndOfStreamException wrong)'
+new = 'catch (FormatException wrong)'
+
+[[break]]
+name = "a message may hold more"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'if (reader.BaseStream.Position != reader.BaseStream.Length)'
+new = 'if (reader.BaseStream.Position > reader.BaseStream.Length)'
+
+[[break]]
+name = "a Block of an unknown kind is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '!BlockType.IsKnown(kind) || '
+new = ''
+
+[[break]]
+name = "a Block with an unknown wall is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = ' || wall > Block.NewestWall'
+new = ''
+
+[[break]]
+name = "a Block of an unknown shape is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = ' || shape > Block.NewestShape'
+new = ''
+
+[[break]]
+name = "a Block with unknown marks is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = ' || marks > Block.EveryMark'
+new = ''
+
+[[break]]
+name = "a thing nobody knows throws"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'catch (ArgumentException wrong)'
+new = 'catch (FormatException wrong)'
+
+[[break]]
+name = "more than there may be is read"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'return read <= last ? read : throw'
+new = 'return read <= 255 ? read : throw'
+
+[[break]]
+name = "a Guest joins twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+if (hasAsked)
+'''
+new = '''
+if (false)
+'''
+
+[[break]]
+name = "nothing at all is read by the Guest"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'message == null || message.Length == 0'
+new = 'message.Length == 0'
+
+[[break]]
+name = "an empty message is read by the Guest"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'message == null || message.Length == 0'
+new = 'message == null'
+
+[[break]]
+name = "who never asked is let in"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (hasAsked && Refused == JoinRefusal.None && kind == MessageKind.Welcome)'
+new = 'if (kind == MessageKind.Welcome)'
+
+[[break]]
+name = "who never asked is refused"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'else if (hasAsked && kind == MessageKind.Refused)'
+new = 'else if (kind == MessageKind.Refused)'
+
+[[break]]
+name = "a no is not heard"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Refused = ReadRefused(reader);'
+new = 'ReadRefused(reader);'
+
+[[break]]
+name = "one digs in unknown ground"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Ground.IsUnknown(spot) || '
+new = ''
+
+[[break]]
+name = "one digs what is protected"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Ground.IsUnknown(spot) || Objects.IsProtected(spot)'
+new = 'Ground.IsUnknown(spot)'
+
+[[break]]
+name = "a no that is cut off counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (why <= 0)'
+new = 'if (why < -1)'
+
+[[break]]
+name = "a reason that is cut off counts as one"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (why <= 0)'
+new = 'if (why == 0)'
+
+[[break]]
+name = "a reason nobody knows is given on"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'why <= (int)JoinRefusal.CharacterUnreadable ? (JoinRefusal)why : JoinRefusal.OtherVersion'
+new = '(JoinRefusal)why'
+
+[[break]]
+name = "a Chunk outside the World is read"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            if (!World.Contains(chunk.Corner))
+                return;
+'''
+new = ''
+
+[[break]]
+name = "all that moves counts for every thing"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'moving.Values.Count(other => other.Used == thing)'
+new = 'moving.Count'
+
+[[break]]
+name = "only this stack counts"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '.Where(place => bag[place].Thing == thing)'
+new = '.Where(place => bag[place].Thing == thing).Take(1)'
+
+[[break]]
+name = "what is answered still moves"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+                moving.Remove(answer.Number);
+'''
+new = ''
+
+[[break]]
+name = "the bag is not heard"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'character.Bag.Unpack(Messages.ReadRest(reader))'
+new = 'Messages.ReadRest(reader)'
+
+[[break]]
+name = "the Host is not asked"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+if (refusal == Refusal.None)
+                Send'''
+new = '''
+if (refusal == Refusal.TooFar)
+                Send'''
+
+[[break]]
+name = "the Host is asked after a no"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+if (refusal == Refusal.None)
+                Send'''
+new = '''
+if (refusal != Refusal.Changed)
+                Send'''
+
+[[break]]
+name = "a damaged Chunk is not asked for again"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+Ground.Receive(chunk, packed);
+            }
+            catch (InvalidDataException)
+            {
+                AskAgainFor(chunk);'''
+new = '''
+Ground.Receive(chunk, packed);
+            }
+            catch (InvalidDataException)
+            {'''
+
+[[break]]
+name = "one places before one is in"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+                return Refusal.Protected;
+            Thing thing = Seen(bagPlace);
+            Refusal refusal'''
+new = '''
+                { }
+            Thing thing = Seen(bagPlace);
+            Refusal refusal'''
+
+[[break]]
+name = "a place outside the bag is looked at by the Guest"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Bag.CanHold(bagPlace) ? character.Bag[bagPlace].Thing : null'
+new = 'character.Bag[bagPlace].Thing'
+
+[[break]]
+name = "one places more than one has"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            if (!IsLeft(thing))
+                return Refusal.NotInTheBag;
+'''
+new = ''
+
+[[break]]
+name = "one more than one has"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '== thing) < have'
+new = '== thing) <= have'
+
+[[break]]
+name = "one puts down more than one has"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (thing == null || !IsLeft(thing))'
+new = 'if (thing == null)'
+
+[[break]]
+name = "any object is a door"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (!IsIn || Objects[spot]?.Kind != ObjectKind.Door)'
+new = 'if (!IsIn)'
+
+[[break]]
+name = "a chest place that is none is sent"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (!from.CanHold || !to.CanHold || Seen(spot, from) == null)'
+new = 'if (!from.CanHold || Seen(spot, from) == null)'
+
+[[break]]
+name = "an empty chest place is moved"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (!from.CanHold || !to.CanHold || Seen(spot, from) == null)'
+new = 'if (!from.CanHold || !to.CanHold)'
+
+[[break]]
+name = "an empty chest place is sent over"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (!from.CanHold || Seen(spot, from) == null)'
+new = 'if (!from.CanHold)'
+
+[[break]]
+name = "a bag place that is none is sent"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (!IsIn || thing == null || !Bag.CanHold(to))'
+new = 'if (!IsIn || thing == null)'
+
+[[break]]
+name = "any recipe is asked for"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+if (!IsIn || recipe < 0 || recipe >= Recipe.All.Count)
+'''
+new = '''
+if (!IsIn)
+'''
+
+[[break]]
+name = "any recipe is asked for by an upgrade"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'if (!IsIn || recipe < 0 || recipe >= Recipe.All.Count || thing == null)'
+new = 'if (!IsIn || thing == null)'
+
+[[break]]
+name = "two requests have one number"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'NextNumber() => ++lastNumber'
+new = 'NextNumber() => lastNumber++ / 2 + 1'
+
+[[break]]
+name = "damaged objects are not asked for again"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+Ground.ReceiveObjects(chunk, packed);
+            }
+            catch (InvalidDataException)
+            {
+                AskAgainFor(chunk);'''
+new = '''
+Ground.ReceiveObjects(chunk, packed);
+            }
+            catch (InvalidDataException)
+            {'''
+
+[[break]]
+name = "objects are not heard"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+                Ground.ReceiveObjects(chunk, packed);
+'''
+new = ''
+
+[[break]]
+name = "the Host waits for its ground"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Ground != null && WorldObject'
+new = 'WorldObject'
+
+[[break]]
+name = "one puts an object into unknown ground"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Ground != null && WorldObject.SpotsOf(spot, type.Width, type.Height).Any(Ground.IsUnknown)'
+new = 'false'
+
+[[break]]
+name = "the Host digs without asking the rules"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'refusal = Digging.MayDig(World, spot, pick, player, Objects.IsProtected);'
+new = 'refusal = Refusal.None;'
+
+[[break]]
+name = "a put object moves too late"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            if (moves != null)
+                moving.Add(number, moves);
+            Send(kind, number, player, holds);
+'''
+new = '''
+            Send(kind, number, player, holds);
+            if (moves != null)
+                moving.Add(number, moves);
+'''
+
+[[break]]
+name = "a placed Block does not move"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+                writer.Write((byte)shape);
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            }, Used(thing, bagPlace));'''
+new = '''
+                writer.Write((byte)shape);
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            }, null);'''
+
+[[break]]
+name = "what is done still moves"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            moving.Remove(number);
+'''
+new = ''
+
+[[break]]
+name = "one picks up twice"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            if (IsPickingUp(id))
+                return Refusal.NotYet;
+'''
+new = ''
+
+[[break]]
+name = "a full bag asks all the time"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            if (character.Bag.Copy().Add(it.Stack) == it.Stack)
+                return Refusal.NoRoom;
+'''
+new = ''
+
+[[break]]
+name = "a favourite is thrown"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'count < 1 || character.Bag.IsFavourite(bagPlace)'
+new = 'count < 1'
+
+[[break]]
+name = "none of it is thrown"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'count < 1 || character.Bag.IsFavourite(bagPlace)'
+new = 'character.Bag.IsFavourite(bagPlace)'
+
+[[break]]
+name = "more is thrown than there is"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '(ushort)Math.Min(count, character.Bag[bagPlace].Count)'
+new = '(ushort)Math.Min(count, 3)'
+
+[[break]]
+name = "what goes stays"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+                loose.Remove(id);
+'''
+new = '''
+                loose.Remove(~id);
+'''
+
+[[break]]
+name = "a saved visit is not heard"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'character.VisitIsSaved(Messages.ReadAll(reader, Messages.ReadId));'
+new = 'Messages.ReadAll(reader, Messages.ReadId);'
+
+[[break]]
+name = "somebody else throws"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            catch (Exception wrong) when (wrong is ArgumentException or SaveRefusedException)
+            {
+                throw new InvalidDataException("That is not'''
+new = '''
+            catch (Exception wrong) when (wrong is SaveRefusedException)
+            {
+                throw new InvalidDataException("That is not'''
+
+[[break]]
+name = "a damaged character throws"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            catch (Exception wrong) when (wrong is ArgumentException or SaveRefusedException)
+            {
+                throw new InvalidDataException("That is not'''
+new = '''
+            catch (Exception wrong) when (wrong is ArgumentException)
+            {
+                throw new InvalidDataException("That is not'''
+
+[[break]]
+name = "a reason of no that nobody knows is an answer"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'refusal > Refusal.NoRoom || '
+new = ''
+
+[[break]]
+name = "one digs before one is in"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+                return Refusal.Protected;
+            int pick'''
+new = '''
+                { }
+            int pick'''
+
+[[break]]
+name = "a Welcome for somebody else throws"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            catch (Exception wrong) when (wrong is ArgumentException or SaveRefusedException)
+            {
+                throw new InvalidDataException("The Host let'''
+new = '''
+            catch (Exception wrong) when (wrong is SaveRefusedException)
+            {
+                throw new InvalidDataException("The Host let'''
+
+[[break]]
+name = "who leaves is still counted as asking"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            blocks.Forget(player);
+'''
+new = ''
+
+[[break]]
+name = "who leaves is still counted as asking for objects"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            things.Forget(player);
+'''
+new = ''
+
+[[break]]
+name = "who leaves stays in the World"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            visits.Leave(guest.Who.Id);
+'''
+new = ''
+
+[[break]]
+name = "who was never in leaves too"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (guest.Who == null)
+                return;
+            EndThread(player'''
+new = '            EndThread(player'
+
+[[break]]
+name = "the Host names another Chunk"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+Messages.Write(writer, chunk);
+                            writer.Write(packed)'''
+new = '''
+Messages.Write(writer, new Chunk(0, 0));
+                            writer.Write(packed)'''
+
+[[break]]
+name = "a message may be as long as it likes"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || message.Length > MostBytes'
+new = ''
+
+[[break]]
+name = "an empty message is read"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || message.Length == 0 || message.Length > MostBytes'
+new = ' || message.Length > MostBytes'
+
+[[break]]
+name = "nothing at all is read by the Host"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || message == null || message.Length == 0'
+new = ' || message.Length == 0'
+
+[[break]]
+name = "a refused one may ask again"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' && !guest.WasRefused'
+new = ''
+
+[[break]]
+name = "who is not in may ask"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            else if (guest.Who == null)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "a second Hello is taken"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'guest.Who == null && !guest.WasRefused'
+new = '!guest.WasRefused'
+
+[[break]]
+name = "a Chunk is not sent again"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'guest.Chunks.AskAgain(Messages.ReadAll(reader, Messages.ReadChunk));'
+new = 'Messages.ReadAll(reader, Messages.ReadChunk);'
+
+[[break]]
+name = "another version is let in"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (version != Messages.Version)'
+new = 'if (version == 0)'
+
+[[break]]
+name = "a version that is cut off throws"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'catch (EndOfStreamException)'
+new = 'catch (FormatException)'
+
+[[break]]
+name = "an unreadable character is called another version"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Refuse(guest, JoinRefusal.CharacterUnreadable)'
+new = 'Refuse(guest, JoinRefusal.OtherVersion)'
+
+[[break]]
+name = "an old stay counts"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'stay != guest.Stay || '
+new = ''
+
+[[break]]
+name = "a request counts twice"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || number <= guest.LastRequest'
+new = ''
+
+[[break]]
+name = "the last request is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            guest.LastRequest = number;
+'''
+new = ''
+
+[[break]]
+name = "the others do not hear of a dug Block"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (answer.Refusal == Refusal.None)
+                TellChanged(answer.Spot, guest);
+'''
+new = ''
+
+[[break]]
+name = "the others hear of a no"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+if (answer.Refusal == Refusal.None)
+                TellChanged'''
+new = '''
+if (answer.Refusal != Refusal.AlreadyAnswered)
+                TellChanged'''
+
+[[break]]
+name = "who asked hears it twice"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'guest != knows && '
+new = ''
+
+[[break]]
+name = "a place outside the bag is looked at"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '!Bag.CanHold(place) || '
+new = ''
+
+[[break]]
+name = "nothing is a thing in the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || thing == null || '
+new = ' || '
+
+[[break]]
+name = "the bag need not hold it"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || bag[place].Thing != thing'
+new = ''
+
+[[break]]
+name = "a platform has every shape"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '(item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)'
+new = 'false'
+
+[[break]]
+name = "one is in their own way"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'other != guest && other.Seen != null'
+new = 'other.Seen != null'
+
+[[break]]
+name = "who is not seen yet counts"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' && other.Seen != null'
+new = ''
+
+[[break]]
+name = "Mobs are built in"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '.Concat(Mobs)'
+new = ''
+
+[[break]]
+name = "a bag is told all the time"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (guest.BagTold == bag.Version)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "the first bag is told twice"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            guest.BagTold = character.Bag.Version;
+'''
+new = ''
+
+[[break]]
+name = "the pick is as strong as it can be"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'int pick = asked.Bag.PowerOf(Tool.Pick);'
+new = 'int pick = 9;'
+
+[[break]]
+name = "a placed Block stays in the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                asked.Bag.Use(place, thing);
+            TellBag'''
+new = '''
+                asked.Bag.CountOf(thing.Kind);
+            TellBag'''
+
+[[break]]
+name = "a refused Block leaves the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (answer.Refusal == Refusal.None)
+                asked.Bag.Use'''
+new = '''
+            if (answer.Refusal != Refusal.TooFar)
+                asked.Bag.Use'''
+
+[[break]]
+name = "a wrong bag is not put right"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (refusal == Refusal.NotInTheBag || refusal == Refusal.Changed)'
+new = 'if (refusal == Refusal.Changed)'
+
+[[break]]
+name = "a wrong bag is not put right after a change"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (refusal == Refusal.NotInTheBag || refusal == Refusal.Changed)'
+new = 'if (refusal == Refusal.NotInTheBag)'
+
+[[break]]
+name = "objects do not fall for the others"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'answer.Drops.Skip(1)'
+new = 'answer.Drops.Skip(99)'
+
+[[break]]
+name = "an object belongs where they pointed"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'objects[request.Spot]?.Spot ?? request.Spot'
+new = 'request.Spot'
+
+[[break]]
+name = "a changed object is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (answer.Refusal == Refusal.None)
+                TellObjects(Chunk.Of(spot));
+'''
+new = ''
+
+[[break]]
+name = "a chest from far away"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'asked.IsFarFromThere || !objects.Reaches(asked.There, it, Body.Reach)'
+new = 'asked.IsFarFromThere'
+
+[[break]]
+name = "a chest by saying that one is near"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'asked.IsFarFromThere || !objects'
+new = '!objects'
+
+[[break]]
+name = "a chest that did not change is told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (it.Chest.Version != before)'
+new = 'if (true)'
+
+[[break]]
+name = "a changed chest is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (it.Chest.Version != before)'
+new = 'if (false)'
+
+[[break]]
+name = "a chest does not say no"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                    refusal = Refusal.Changed;
+                if (it'''
+new = '''
+                    refusal = Refusal.None;
+                if (it'''
+
+[[break]]
+name = "half is all in a chest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+chest => half
+'''
+new = '''
+chest => !half
+'''
+
+[[break]]
+name = "half is all in the bag"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'half ? asked.Bag.MoveHalf(from, to, saw) : asked.Bag.Move(from, to, saw)'
+new = 'asked.Bag.Move(from, to, saw)'
+
+[[break]]
+name = "putting all in adds only to what is there"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'return chest.PutAllIn(bag) > 0'
+new = 'return chest.AddToWhatIsHere(bag) > 0'
+
+[[break]]
+name = "adding puts all in"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'return chest.AddToWhatIsHere(bag) > 0'
+new = 'return chest.PutAllIn(bag) > 0'
+
+[[break]]
+name = "a chest is not sorted"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                    chest.Sort();
+'''
+new = ''
+
+[[break]]
+name = "a mark on a chest stays"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'SetNotForCrafting(false)'
+new = 'SetNotForCrafting(true)'
+
+[[break]]
+name = "the bag is not sorted"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                        asked.Bag.Sort();
+'''
+new = ''
+
+[[break]]
+name = "a favourite stays one"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'asked.Bag.Mark(place, saw, favourite)'
+new = 'asked.Bag.Mark(place, saw, true)'
+
+[[break]]
+name = "a chest that crafting used is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (changed.Count > 0)'
+new = 'if (changed.Count > 99)'
+
+[[break]]
+name = "crafting tells of every chest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'near.Where((chest, i) => chest.Version != before[i]).ToList()'
+new = 'near'
+
+[[break]]
+name = "a request nobody knows is a sorting"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'throw new InvalidDataException("There is no such request.");'
+new = 'return asked => UseBag(asked, true);'
+
+[[break]]
+name = "what changed by itself is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'public void ObjectsChanged(Chunk chunk) => TellObjects(chunk);'
+new = 'public void ObjectsChanged(Chunk chunk) { }'
+
+[[break]]
+name = "a change goes to who has not got the Chunk"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' && guest.Has(Chunk.Of(spot))'
+new = ' && !guest.IsOfTheHost'
+
+[[break]]
+name = "objects go to who has not got the Chunk"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+if (guest.Has(chunk))
+'''
+new = '''
+if (!guest.IsOfTheHost)
+'''
+
+[[break]]
+name = "no Chunk is sent"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (!guest.IsOfTheHost && guest.Seen is Body seen)'
+new = 'if (!guest.IsOfTheHost && guest.Seen is Body seen && now < 0)'
+
+[[break]]
+name = "the bag is told before it is changed by what is owed"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'bool gotWhatIsOwed = guest.Who.TakeOwed();'
+new = 'bool gotWhatIsOwed = false;'
+
+[[break]]
+name = "what was owed comes without the rest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (gotWhatIsOwed)
+'''
+new = '''
+            if (false)
+'''
+
+[[break]]
+name = "the Host is told of its own coins"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (guest.IsOfTheHost)
+                return;
+            guest.BagTold'''
+new = '            guest.BagTold'
+
+[[break]]
+name = "the Host is told of its own bag"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (guest.IsOfTheHost)
+                return;
+            if (gotWhatIsOwed)'''
+new = '            if (gotWhatIsOwed)'
+
+[[break]]
+name = "digging costs no time"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                asked.Guest.Digging -= takes;
+'''
+new = '''
+                asked.Guest.Digging -= 0;
+'''
+
+[[break]]
+name = "one Block at a time is all that is honest"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'MostInASwing = 3'
+new = 'MostInASwing = 2'
+
+[[break]]
+name = "nothing makes digging faster"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'MostFaster = 75'
+new = 'MostFaster = 60'
+
+[[break]]
+name = "nothing is saved up"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'SavedUp = 1.5'
+new = 'SavedUp = 1'
+
+[[break]]
+name = "too much is saved up"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'SavedUp = 1.5'
+new = 'SavedUp = 2'
+
+[[break]]
+name = "quick is quicker"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'QuickASecond = 45'
+new = 'QuickASecond = 60'
+
+[[break]]
+name = "presses are quicker"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'PressesASecond = 15'
+new = 'PressesASecond = 20'
+
+[[break]]
+name = "time for digging does not come back"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Digging = Math.Min(SavedUp, Digging + passed);'
+new = 'Digging = Math.Min(SavedUp, Digging);'
+
+[[break]]
+name = "time for digging grows without end"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Digging = Math.Min(SavedUp, Digging + passed);'
+new = 'Digging = Digging + passed;'
+
+[[break]]
+name = "presses do not come back"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Presses = Math.Min(SavedUp * PressesASecond, Presses + passed * PressesASecond);'
+new = 'Presses = Math.Min(SavedUp * PressesASecond, Presses);'
+
+[[break]]
+name = "presses grow without end"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Presses = Math.Min(SavedUp * PressesASecond, Presses + passed * PressesASecond);'
+new = 'Presses = Presses + passed * PressesASecond;'
+
+[[break]]
+name = "quick requests cost nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                guest.Quick--;
+'''
+new = '''
+                guest.Quick -= 0;
+'''
+
+[[break]]
+name = "presses cost nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                guest.Presses--;
+'''
+new = '''
+                guest.Presses -= 0;
+'''
+
+[[break]]
+name = "a press too fast is served"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (isTooFast && !isBlock && kind != MessageKind.Hold && kind != MessageKind.Pull)'
+new = 'if (false)'
+
+[[break]]
+name = "a dig too fast is served"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'asked.IsTooFast || takes > asked.Guest.Digging'
+new = 'takes > asked.Guest.Digging'
+
+[[break]]
+name = "a hard dig too fast is served"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'asked.IsTooFast || takes > asked.Guest.Digging'
+new = 'asked.IsTooFast'
+
+[[break]]
+name = "a request does not tell what lies loose"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                does(asked);
+            TellLoose();
+'''
+new = '''
+                does(asked);
+'''
+
+[[break]]
+name = "what changed by itself is not told of what lies loose"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            TellLoose();
+            EndThreadsOnWhatIsGone();'''
+new = '            EndThreadsOnWhatIsGone();'
+
+[[break]]
+name = "a Chunk comes without what lies in it"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                        foreach (int id in loose.IdsIn(chunk))
+'''
+new = '''
+                        foreach (int id in loose.IdsIn(new Chunk(-1, -1)))
+'''
+
+[[break]]
+name = "what came with a Chunk is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                            guest.Loose.Add(id);
+                            guest.Send'''
+new = '                            guest.Send'
+
+[[break]]
+name = "what was told is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                        guest.Loose.Add(id);
+                        guest.Send'''
+new = '                        guest.Send'
+
+[[break]]
+name = "things go to who has not got the Chunk"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'lies && (guest.IsOfTheHost || guest.Has(chunk))'
+new = 'lies'
+
+[[break]]
+name = "the Host does not hear what lies loose"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'lies && (guest.IsOfTheHost || guest.Has(chunk))'
+new = 'lies && guest.Has(chunk)'
+
+[[break]]
+name = "what goes is told to everybody"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'else if (guest.Loose.Remove(id))'
+new = 'else if (guest.Loose.Remove(id) || !guest.IsOfTheHost)'
+
+[[break]]
+name = "what goes is told to nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'else if (guest.Loose.Remove(id))'
+new = 'else if (guest.Loose.Remove(id) && false)'
+
+[[break]]
+name = "the Host does not see what lay there before"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            foreach (int id in loose.Ids)
+                if (guest.Loose.Add(id))
+                    guest.Send(About(id));
+'''
+new = ''
+
+[[break]]
+name = "the Host sees twice what lay there"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                if (guest.Loose.Add(id))
+                    guest.Send(About(id));
+            TellAllThreads'''
+new = '''
+                guest.Send(Gone(id));
+            TellAllThreads'''
+
+[[break]]
+name = "two have one number"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (guests.ContainsKey(player))
+                throw new ArgumentException("Somebody has that number.", nameof(player));
+'''
+new = ''
+
+[[break]]
+name = "the character of the Host comes in twice"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (visits.Enter(character, visit) == Entered.AlreadyHere)
+                return null;
+            var guest'''
+new = '''
+            visits.Enter(character, visit);
+            var guest'''
+
+[[break]]
+name = "nobody hears that the Host came in"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            CameIn?.Invoke(player);
+            return end;'''
+new = '            return end;'
+
+[[break]]
+name = "nobody hears that a Guest came in"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            }));
+            TellAllThreads(guest);
+            CameIn?.Invoke(player);
+'''
+new = '''
+            }));
+            TellAllThreads(guest);
+'''
+
+[[break]]
+name = "a saved visit is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'guest.Who.Visit == guest.Visit)'
+new = 'guest.Who.Visit == guest.Visit && false)'
+
+[[break]]
+name = "a visit is told as saved at once"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' && guest.Who.Visit == guest.Visit)'
+new = ')'
+
+[[break]]
+name = "a saved visit is told all the time"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                    guest.KnowsVisitIsSaved = true;
+'''
+new = ''
+
+[[break]]
+name = "one throws from far away"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (asked.IsFarFromThere)
+            {
+                Finish(asked, Refusal.TooFar);
+                return;
+            }
+'''
+new = ''
+
+[[break]]
+name = "one throws to no place"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                    if (!float.IsFinite(toX) || !float.IsFinite(toY))
+                        throw new InvalidDataException("Nobody throws there.");
+'''
+new = ''
+
+[[break]]
+name = "one throws to no height"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || !float.IsFinite(toY)'
+new = ''
+
+[[break]]
+name = "one throws out of the World to the left"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Math.Max(0, Math.Min(world.Width - 1, (int)asked.There.X))'
+new = 'Math.Min(world.Width - 1, (int)Math.Floor(asked.There.X))'
+
+[[break]]
+name = "one throws out of the World above"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Math.Min(world.Height - 1, (int)asked.There.Y)'
+new = '(int)asked.There.Y'
+
+[[break]]
+name = "nobody lets it fly"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (id != 0)
+                Thrown?.Invoke(asked.Player, id, toX, toY);
+'''
+new = ''
+
+[[break]]
+name = "nothing flies"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (id != 0)
+                Thrown'''
+new = '''
+            if (id >= 0)
+                Thrown'''
+
+[[break]]
+name = "one picks up from far away"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'asked.IsFarFromThere || !asked.There.Reaches(loose.At(id))'
+new = 'asked.IsFarFromThere'
+
+[[break]]
+name = "one picks up by saying that one is near"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'asked.IsFarFromThere || !asked.There.Reaches(loose.At(id))'
+new = '!asked.There.Reaches(loose.At(id))'
+
+[[break]]
+name = "what is gone is picked up"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            if (loose[id].IsNothing)
+                refusal = Refusal.NothingThere;
+            else if'''
+new = '            if'
+
+[[break]]
+name = "a stay is the same as the last"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Send = send, Stay = ++stays'
+new = 'Send = send, Stay = stays'
+
+[[break]]
+name = "the same character comes in twice"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+if (visits.Enter(character, visit) == Entered.AlreadyHere)
+            {'''
+new = '''
+if (visits.Enter(character, visit) == (Entered)99)
+            {'''
+
+[[break]]
+name = "a bag that changes by itself is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                TellBag(guest);
+                TellMobs(guest);'''
+new = '                TellMobs(guest);'
+
+[[break]]
+name = "only where they are now counts"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'guest.SeenNear(x, y, clock)'
+new = 'guest.Seen.Value'
+
+[[break]]
+name = "where they were is never forgotten"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'seen.Count > 1 && seen[1].From < now - SavedUp'
+new = 'false'
+
+[[break]]
+name = "where they were is forgotten from when they came there"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'seen[1].From < now - SavedUp'
+new = 'seen[0].From < now - SavedUp'
+
+[[break]]
+name = "only the lowest Spot of an object must be known"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Ground != null && WorldObject.SpotsOf(spot, type.Width, type.Height).Any(Ground.IsUnknown)'
+new = 'Ground != null && Ground.IsUnknown(spot)'
+
+[[break]]
+name = "things lie in a Chunk that arrived damaged"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = ' && (Ground == null || Ground.Has(Chunk.Of(lies.Spot)))'
+new = ''
+
+[[break]]
+name = "the Host's own player sees nothing that lies loose"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '(Ground == null || Ground.Has(Chunk.Of(lies.Spot)))'
+new = 'Ground != null && Ground.Has(Chunk.Of(lies.Spot))'
+
+[[break]]
+name = "the Host's own player waits to be seen"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'guest.See(there, clock);'
+new = ''
+
+[[break]]
+name = "nothing shows as moving in the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Changes(Lantern.Rules.Place.InBag(bagPlace))'
+new = 'false'
+
+[[break]]
+name = "every chest shows as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Chest == chest && one.Changes'
+new = 'one.Changes'
+
+[[break]]
+name = "nothing shows as moving in a chest"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Changes(Lantern.Rules.Place.InChest(place))'
+new = 'false'
+
+[[break]]
+name = "what is asked for does not show as picked up"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Loose == id'
+new = 'false'
+
+[[break]]
+name = "no recipe shows as being made"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Recipe == recipe'
+new = 'false'
+
+[[break]]
+name = "every place of the bag shows as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = '!place.IsInChest && places.Contains(place.Number)'
+new = '!place.IsInChest'
+
+[[break]]
+name = "every place shows as moving with a chest open"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'place => places.Contains(place) }'
+new = 'place => true }'
+
+[[break]]
+name = "a mark shows as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = '''
+                    return null;
+'''
+new = '''
+                    return new Moving { Chest = chest, Changes = place => true };
+'''
+
+[[break]]
+name = "sorting a chest shows the bag as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'Changes = place => place.IsInChest };'
+new = 'Changes = place => true };'
+
+[[break]]
+name = "a wish for all shows only the chest as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'return new Moving { Chest = chest, Changes = place => true };'
+new = 'return new Moving { Chest = chest, Changes = place => place.IsInChest };'
+
+[[break]]
+name = "a thing between bag and chest does not show as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '            }, Moving.Between(spot, from, to));'
+new = '            });'
+
+[[break]]
+name = "a thing sent across does not show as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '            }, Moving.Between(spot, from));'
+new = '            });'
+
+[[break]]
+name = "a wish for the whole chest does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '            }, MovedBy(wish, spot));'
+new = '            });'
+
+[[break]]
+name = "a move in the bag does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '            }, Moving.InBag(from, to));'
+new = '            });'
+
+[[break]]
+name = "only one end of a move in the bag shows"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Moving.InBag(from, to)'
+new = 'Moving.InBag(from)'
+
+[[break]]
+name = "sorting the bag does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = ', new Moving { Changes = place => !place.IsInChest });'
+new = ');'
+
+[[break]]
+name = "making does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = ', new Moving { Recipe = recipe });'
+new = ');'
+
+[[break]]
+name = "an upgrade does not show at its recipe"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            moves.Recipe = recipe;
+'''
+new = ''
+
+[[break]]
+name = "an upgrade does not show in the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            Moving moves = Moving.InBag(bagPlace);
+            moves.Recipe'''
+new = '''
+            var moves = new Moving();
+            moves.Recipe'''
+
+[[break]]
+name = "a throw does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+                writer.Write(toY);
+            }, Moving.InBag(bagPlace));'''
+new = '''
+                writer.Write(toY);
+            });'''
+
+[[break]]
+name = "putting a tool on does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            Ask(MessageKind.Wear, player, writer =>
+            {
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            }, Moving.InBag(bagPlace));'''
+new = '''
+            Ask(MessageKind.Wear, player, writer =>
+            {
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            });'''
+
+[[break]]
+name = "what is placed does not show in the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            Moving moves = Moving.InBag(bagPlace);
+            moves.Used'''
+new = '''
+            var moves = new Moving();
+            moves.Used'''
+
+[[break]]
+name = "who was never seen gets no answer"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (stay != guest.Stay'
+new = 'if (guest.Seen == null || stay != guest.Stay'
+
+[[break]]
+name = "who was never seen may reach all"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'new Body(float.NaN, float.NaN, 0, 0)'
+new = 'new Body(x, y, 0, 0)'

@@ -37,9 +37,14 @@ namespace Lantern.Tests.Rules
             return bytes.Concat(BitConverter.GetBytes(number)).ToArray();
         }
 
-        /// <summary>The file with another record at its end, where what lies loose is.</summary>
+        private static IEnumerable<byte> Part(byte[] record) => BitConverter.GetBytes(record.Length).Concat(record);
+
+        /// <summary>Behind what lies loose: nobody touched a lamp.</summary>
+        private static readonly byte[] NoLamps = Part(new LastLamps().Pack()).ToArray();
+
+        /// <summary>The file with another record where what lies loose is.</summary>
         private static byte[] With(byte[] file, byte[] loose) =>
-            Closed(file.Take(file.Length - 4 - 4 - new LooseItems().Pack().Length).Concat(BitConverter.GetBytes(loose.Length)).Concat(loose));
+            Closed(file.Take(file.Length - 4 - NoLamps.Length - 4 - new LooseItems().Pack().Length).Concat(Part(loose)).Concat(NoLamps));
 
         private static byte[] Record(char mark, int count, params byte[][] things) =>
             Closed(new[] { (byte)mark, (byte)1 }.Concat(BitConverter.GetBytes(count)).Concat(things.SelectMany(thing => thing)));
@@ -131,6 +136,10 @@ namespace Lantern.Tests.Rules
             world.Loose.Add(new Stack(Hand, 1), new Spot(5, 99));
             LooseItems opened = Open(FileOf(world)).Loose;
             Assert.AreEqual((spot, new Spot(5, 34)), (opened.At(1), opened.At(2)));
+
+            // Now the only room is where a Platform is.
+            world.World[spot] = new Block(BlockKind.Timber, BlockShape.Platform);
+            Assert.AreEqual(spot, Open(FileOf(world)).Loose.At(2));
         }
 
         /// <summary>A file that somebody made to stop the game: the largest World, one free Spot, and things far from it.</summary>
@@ -158,7 +167,7 @@ namespace Lantern.Tests.Rules
         public void AnOlderWorldHasNothingLying()
         {
             byte[] file = FileOf(World());
-            int added = 4 + new WorldFinds().Pack().Length + 4 + new LooseItems().Pack().Length;
+            int added = 4 + new WorldFinds().Pack().Length + 4 + new LooseItems().Pack().Length + NoLamps.Length;
             byte[] third = file.Take(file.Length - 4 - added).ToArray();
             third[5] = 3;
 

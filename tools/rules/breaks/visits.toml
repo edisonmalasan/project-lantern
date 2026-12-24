@@ -124,18 +124,10 @@ old = 'stays.Add(SavedCharacter.Visitor(stay.Left).Id, stay);'
 new = 'stays[SavedCharacter.Visitor(stay.Left).Id] = stay;'
 
 [[break]]
-name = "Saved: a visitor does not begin a visit"
-file = "game/Assets/Lantern/Rules/Saved.cs"
-old = '''IsVisitor || Coming != Guid.Empty)
-                throw'''
-new = '''Coming != Guid.Empty)
-                throw'''
-
-[[break]]
 name = "Saved: one visit at a time"
 file = "game/Assets/Lantern/Rules/Saved.cs"
-old = 'if (IsVisitor || Coming != Guid.Empty)'
-new = 'if (IsVisitor)'
+old = 'if (Coming != Guid.Empty)'
+new = 'if (false)'
 
 [[break]]
 name = "Saved: a visit that begins has an id"
@@ -214,9 +206,9 @@ new = '''true
 '''
 
 [[break]]
-name = "SaveFile: the version is 4"
+name = "SaveFile: the version is 5"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 4;'
+old = 'Version = 5;'
 new = 'Version = 1;'
 
 [[break]]

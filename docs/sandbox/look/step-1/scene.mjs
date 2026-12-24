@@ -10,6 +10,8 @@ import { GROUND as B, QUARTERS, here } from './list.mjs';
 
 /** Letters of the maps here, and which kind lies over which where two meet: the later one over the earlier. */
 export const KINDS = { d: 'rubble', s: 'silt', t: 'timber', '#': 'stone', b: 'brass', h: 'hard', i: 'cold-iron', f: 'frame' }, ORDER = Object.values(KINDS);
+/** Letters of the back walls that somebody built. */
+const WALLS = { ',': 'wall-built', ';': 'wall-stone', ':': 'wall-brick', '"': 'wall-glass' }, GLASS = '"';
 const INK = C.ink.map(v => v * 0.8), ABYSS = C.abyss;
 /** look.md, How bright a picture is shown. On the screen = the pixel in the file x this. d, l: how strong day and lamp light are there, 0 to 1. */
 export const FULL = { ground: 1.25, thing: 1.25, wall: 0.9 }, DAY = { bright: [0.79, 0.86, 0.92], dim: [0.3, 0.37, 0.46] }, LAMP = [1.21, 0.97, 0.73], NONE = { plain: [0.066, 0.116, 0.143], brown: [0.096, 0.102, 0.102] };
@@ -33,14 +35,14 @@ const FAR = [light('#2d4d56'), light('#3a626b')]; // The far cave behind a hole,
 const sheets = new Map(), edgeSheet = kind => { if (!sheets.has(kind)) { const file = join(here, 'edge-' + kind); sheets.set(kind, { lines: open(file + '.png'), mask: readPng(file + '-mask.png'), parts: Object.fromEntries(JSON.parse(readFileSync(file + '.json', 'utf8')).parts.map(p => [p.name, p])) }); } return sheets.get(kind); };
 
 export class Scene {
-  /** rows: a map, one letter for a Block, '.' the back wall, ',' boards of a house, ' ' a torn hole, '~' the open sky. view: what is seen there, a function of the place that fills a colour. day: 'bright' or 'dim', for the light that comes in from the open sky. lamps: [{ at: [x, y], reach }], reach in Blocks. slopes: [[x, y, corner that is solid]]. */
-  constructor(rows, { lamps = [], inside = 3.2, slopes = [], view = null, day = 'bright' } = {}) {
+  /** rows: a map, one letter for a Block, '.' the back wall, ',' boards of a house, ';' ':' and '"' built of stone, brick and glass, ' ' a torn hole, '~' the open sky. view: what is seen there, a function of the place that fills a colour. day: 'bright' or 'dim', for the light that comes in from the open sky. lamps: [{ at: [x, y], reach }], reach in Blocks. slopes: [[x, y, corner that is solid]]. city: the glass looks at the city, so daylight comes in there. */
+  constructor(rows, { lamps = [], inside = 3.2, slopes = [], view = null, day = 'bright', city = false } = {}) {
     const wide = rows[0].length * B, high = rows.length * B;
     Object.assign(this, { rows, lamps, inside, slopes, view, day, wide, high, rgb: new Float32Array(wide * high * 3), paper: { B, W: wide, H: high } });
     const at = (x, y) => rows[clamp(y, 0, rows.length - 1)][clamp(x, 0, rows[0].length - 1)]; this.at = at;
     Object.assign(this, layOn(this, this.paper));
     this.soft = (x, y, r, c, a) => { for (let j = Math.max(0, Math.floor((y - r) * B)); j < Math.min(high, (y + r) * B); j++) for (let i = Math.max(0, Math.floor((x - r) * B)); i < Math.min(wide, (x + r) * B); i++) { const d = Math.hypot((i + 0.5) / B - x, (j + 0.5) / B - y) / r; if (d < 1) this.add(j * wide + i, c, (1 - d) ** 2 * (1 + d) * a); } };
-    const w = rows[0].length, h = rows.length, solid = (x, y) => !!KINDS[rows[y][x].toLowerCase()], born = day === 'dim' ? 40 : 110, sky = []; rows.forEach((row, y) => [...row].forEach((q, x) => { if (q === '~') sky.push([x, y, born]); }));
+    const w = rows[0].length, h = rows.length, solid = (x, y) => !!KINDS[rows[y][x].toLowerCase()], born = day === 'dim' ? 40 : 110, sky = []; rows.forEach((row, y) => [...row].forEach((q, x) => { if (q === '~' || q === GLASS && city) sky.push([x, y, born]); }));
     this.levels = [[walk(w, h, solid, sky), Math.min(60, born)], [walk(w, h, solid, lamps.map(q => [Math.floor(q.at[0]), Math.floor(q.at[1]), q.reach * 10 + 10])), 60]]; this.colour = DAY[day];
     this.#ground();
   }
@@ -86,7 +88,7 @@ export class Scene {
     for (const [kind, name, x, y] of lines) stampBlock(kind, name, x, y, (i, px, py, sx, sy, e) => { e.lines.at(sx, sy, u); over(i, u, u[3]); });
     const shadow = this.#shadow(much), hole = new Float32Array(wide * high).fill(1); let torn = false;
     // Where the back wall is torn open (a space on the map), its own edge pieces cut it.
-    this.rows.forEach((row, y) => [...row].forEach((letter, x) => { if (letter !== ' ') return; torn = true; for (let j = 0; j < B; j++) hole.fill(0, (y * B + j) * wide + x * B, (y * B + j) * wide + (x + 1) * B); }));
+    this.rows.forEach((row, y) => [...row].forEach((letter, x) => { if (letter === GLASS) torn = true; if (letter !== ' ') return; torn = true; for (let j = 0; j < B; j++) hole.fill(0, (y * B + j) * wide + x * B, (y * B + j) * wide + (x + 1) * B); }));
     const wallLines = []; if (torn) this.rows.forEach((row, y) => [...row].forEach((letter, x) => { if (letter === ' ') return; QUARTERS.forEach((q, n) => {
       const dx = q[1] === 'l' ? -1 : 1, dy = q[0] === 't' ? -1 : 1, [a, b, d] = [[dx, 0], [0, dy], [dx, dy]].map(([i, j]) => this.at(x + i, y + j) !== ' '), w = !a ? b ? 'side' : 'outer' : !b ? 'level' : !d ? 'inner' : null; if (!w) return;
       const x0 = x * B + (n % 2) * B / 2, y0 = y * B + (n >> 1) * B / 2, name = `${q}-${w}-${1 + Math.floor(3 * hash(x * 4 + n, y, 671))}`; for (let j = 0; j < B / 2; j++) hole.fill(0, (y0 + j) * wide + x0, (y0 + j) * wide + x0 + B / 2); wallLines.push([name, x, y]);
@@ -96,7 +98,7 @@ export class Scene {
     for (let y = 0; y < high; y++) for (let x = 0; x < wide; x++) {
       const i = y * wide + x, p = (x + 0.5) / B, v = (y + 0.5) / B, behind = this.at(Math.floor(p), Math.floor(v)), body = much[i]; 
       if (behind === '~') { if (body < 1 && this.view) { this.view(p, v, c); for (let k = 0; k < 3; k++) rgb[i * 3 + k] = c[k] * (1 - body); } } else if (torn && body < 1 && this.view) { this.view(p, v, c); for (let k = 0; k < 3; k++) rgb[i * 3 + k] = c[k] * (1 - body); } else if (torn && body < 1) for (let k = 0; k < 3; k++) rgb[i * 3 + k] = mix(FAR[0][k], FAR[1][k], smooth(1, 7, v)) * (1 - body);
-      if (behind !== '~' && hole[i] > 0 && body < 1) { drawing(behind === ',' ? 'wall-built' : 'wall').at(x % side, y % side, c); this.shown(p, v, FULL.wall, behind === ',' ? NONE.brown : NONE.plain, l); const shade = mix(1, 0.26, smooth(0.02, 0.52, shadow(x, y))); const t = trim.length ? trim[i * 4 + 3] : 0; for (let k = 0; k < 3; k++) { if (t) c[k] = mix(c[k], trim[i * 4 + k] / t, t); rgb[i * 3 + k] = mix(rgb[i * 3 + k], c[k] * LIFT * shade * l[k] * (1 - body), hole[i]); } }
+      if (behind !== '~' && hole[i] > 0 && body < 1) { drawing(WALLS[behind] ?? 'wall').at(x % side, y % side, c); const clear = c[3]; this.shown(p, v, FULL.wall, behind === ',' || behind === ':' ? NONE.brown : NONE.plain, l); const shade = mix(1, 0.26, smooth(0.02, 0.52, shadow(x, y))); const t = trim.length ? trim[i * 4 + 3] : 0; for (let k = 0; k < 3; k++) { if (t) c[k] = mix(c[k], trim[i * 4 + k] / t, t); rgb[i * 3 + k] = mix(rgb[i * 3 + k], c[k] * LIFT * shade * l[k] * (1 - body), hole[i] * clear); } }
       if (body > 0) { const deep = smooth(0.5, this.inside, this.far(p, v)), none = this.shown(p, v, FULL.ground, soft[i] ? NONE.brown : NONE.plain, l); for (let k = 0; k < 3; k++) rgb[i * 3 + k] += mix(paint[i * 3 + k] / body * LIFT * none[k], INK[k], deep) * body; }
     }
   }

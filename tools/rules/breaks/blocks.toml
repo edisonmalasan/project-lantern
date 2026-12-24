@@ -1,0 +1,254 @@
+# The one table of what each Block is, and the rules that read it (#65). How this works: tools/break_rules.py
+# Not here: that air lets light through. Light knows an open Spot without the table, so no player could notice.
+
+[[break]]
+name = "None: firm"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true)'''
+new = '''new BlockType(BlockKind.None, '.', Ground.Firm, null, letsLightThrough: true)'''
+
+[[break]]
+name = "None: can be dug"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true)'''
+new = '''new BlockType(BlockKind.None, '.', Ground.Air, 1, letsLightThrough: true)'''
+
+[[break]]
+name = "Frame: firm only"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Frame, 'E', Ground.Shell, null)'''
+new = '''new BlockType(BlockKind.Frame, 'E', Ground.Firm, null)'''
+
+[[break]]
+name = "Frame: can be dug"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Frame, 'E', Ground.Shell, null)'''
+new = '''new BlockType(BlockKind.Frame, 'E', Ground.Shell, 1)'''
+
+[[break]]
+name = "Stone: loose"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true)'''
+new = '''new BlockType(BlockKind.Stone, '#', Ground.Loose, 1, ItemKind.Stone, isNatural: true)'''
+
+[[break]]
+name = "Stone: hard"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true)'''
+new = '''new BlockType(BlockKind.Stone, '#', Ground.Firm, 3, ItemKind.Stone, isNatural: true)'''
+
+[[break]]
+name = "Stone: gives Rubble"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true)'''
+new = '''new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Rubble, isNatural: true)'''
+
+[[break]]
+name = "Stone: not natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true)'''
+new = '''new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone)'''
+
+[[break]]
+name = "Stone: another letter"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true)'''
+new = '''new BlockType(BlockKind.Stone, '?', Ground.Firm, 1, ItemKind.Stone, isNatural: true)'''
+
+[[break]]
+name = "Rubble: firm"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true)'''
+new = '''new BlockType(BlockKind.Rubble, 'r', Ground.Firm, 1, ItemKind.Rubble, isNatural: true)'''
+
+[[break]]
+name = "Rubble: not natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true)'''
+new = '''new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble)'''
+
+[[break]]
+name = "Silt: firm"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Silt, 's', Ground.Loose, 1, ItemKind.Silt, isNatural: true)'''
+new = '''new BlockType(BlockKind.Silt, 's', Ground.Firm, 1, ItemKind.Silt, isNatural: true)'''
+
+[[break]]
+name = "Silt: not natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Silt, 's', Ground.Loose, 1, ItemKind.Silt, isNatural: true)'''
+new = '''new BlockType(BlockKind.Silt, 's', Ground.Loose, 1, ItemKind.Silt)'''
+
+[[break]]
+name = "Timber: no platforms"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Timber, 't', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform)'''
+new = '''new BlockType(BlockKind.Timber, 't', Ground.Firm, 1, ItemKind.Timber)'''
+
+[[break]]
+name = "Timber: natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Timber, 't', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform)'''
+new = '''new BlockType(BlockKind.Timber, 't', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform, isNatural: true)'''
+
+[[break]]
+name = "BrassOre: not natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.BrassOre, 'v', Ground.Firm, 1, ItemKind.BrassOre, isNatural: true)'''
+new = '''new BlockType(BlockKind.BrassOre, 'v', Ground.Firm, 1, ItemKind.BrassOre)'''
+
+[[break]]
+name = "BrassOre: gives cold iron"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.BrassOre, 'v', Ground.Firm, 1, ItemKind.BrassOre, isNatural: true)'''
+new = '''new BlockType(BlockKind.BrassOre, 'v', Ground.Firm, 1, ItemKind.ColdIronOre, isNatural: true)'''
+
+[[break]]
+name = "HardStone: soft"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.HardStone, 'h', Ground.Firm, 3, ItemKind.HardStone, isNatural: true)'''
+new = '''new BlockType(BlockKind.HardStone, 'h', Ground.Firm, 1, ItemKind.HardStone, isNatural: true)'''
+
+[[break]]
+name = "HardStone: not natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.HardStone, 'h', Ground.Firm, 3, ItemKind.HardStone, isNatural: true)'''
+new = '''new BlockType(BlockKind.HardStone, 'h', Ground.Firm, 3, ItemKind.HardStone)'''
+
+[[break]]
+name = "ColdIronOre: soft"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.ColdIronOre, 'i', Ground.Firm, 3, ItemKind.ColdIronOre, isNatural: true)'''
+new = '''new BlockType(BlockKind.ColdIronOre, 'i', Ground.Firm, 1, ItemKind.ColdIronOre, isNatural: true)'''
+
+[[break]]
+name = "ColdIronOre: not natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.ColdIronOre, 'i', Ground.Firm, 3, ItemKind.ColdIronOre, isNatural: true)'''
+new = '''new BlockType(BlockKind.ColdIronOre, 'i', Ground.Firm, 3, ItemKind.ColdIronOre)'''
+
+[[break]]
+name = "HouseTimber: loose"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform)'''
+new = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Loose, 1, ItemKind.Timber, ItemKind.Platform)'''
+
+[[break]]
+name = "HouseTimber: hard"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform)'''
+new = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 3, ItemKind.Timber, ItemKind.Platform)'''
+
+[[break]]
+name = "HouseTimber: gives nothing"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform)'''
+new = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.None, ItemKind.Platform)'''
+
+[[break]]
+name = "HouseTimber: the letter of Timber"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform)'''
+new = '''new BlockType(BlockKind.HouseTimber, 't', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform)'''
+
+[[break]]
+name = "Brick: loose"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Brick)'''
+new = '''new BlockType(BlockKind.Brick, 'b', Ground.Loose, 1, ItemKind.Brick)'''
+
+[[break]]
+name = "Brick: hard"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Brick)'''
+new = '''new BlockType(BlockKind.Brick, 'b', Ground.Firm, 3, ItemKind.Brick)'''
+
+[[break]]
+name = "Brick: gives Glass"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Brick)'''
+new = '''new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Glass)'''
+
+[[break]]
+name = "Glass: loose"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass, letsLightThrough: true)'''
+new = '''new BlockType(BlockKind.Glass, 'G', Ground.Loose, 1, ItemKind.Glass, letsLightThrough: true)'''
+
+[[break]]
+name = "Glass: hard"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass, letsLightThrough: true)'''
+new = '''new BlockType(BlockKind.Glass, 'G', Ground.Firm, 3, ItemKind.Glass, letsLightThrough: true)'''
+
+[[break]]
+name = "Glass: dark"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '''new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass, letsLightThrough: true)'''
+new = '''new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass)'''
+
+[[break]]
+name = "a number after the last is known"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = '(int)kind < all.Length'
+new = '(int)kind <= all.Length'
+
+[[break]]
+name = "a platform gives the whole Block"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'shape == BlockShape.Platform ? GivesAsPlatform : Gives'
+new = 'Gives'
+
+[[break]]
+name = "every Block that gives something is built with"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = ' && Item.Of(item).Block == Kind'
+new = ''
+
+[[break]]
+name = "placing: a Block nobody knows"
+file = "game/Assets/Lantern/Rules/Placing.cs"
+old = '!BlockType.IsKnown(kind) || '
+new = ''
+
+[[break]]
+name = "placing: whatever the table says"
+file = "game/Assets/Lantern/Rules/Placing.cs"
+old = ' || !BlockType.Of(kind).IsBuiltWith(shape)'
+new = ''
+
+[[break]]
+name = "a Chunk with a Block nobody knows"
+file = "game/Assets/Lantern/Rules/PackedChunk.cs"
+old = '!BlockType.IsKnown(kind) || '
+new = ''
+
+[[break]]
+name = "what gives nothing gives one of nothing"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'gives == ItemKind.None ? default : new Stack(gives, 1)'
+new = 'new Stack(gives, 1)'
+
+[[break]]
+name = "light: whatever the table says"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'BlockType.Of(kind).LetsLightThrough || '
+new = ''
+
+[[break]]
+name = "light: what glows is in its own way"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' || reach > 0 ? Air'
+new = ' ? Air'
+
+[[break]]
+name = "light: an open Block takes like a solid one"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'takes = open ? Air : solidTakes'
+new = 'takes = solidTakes'
+
+[[break]]
+name = "the Belfry is drawn like the edge"
+file = "game/Assets/Lantern/Rules/Making/WorldText.cs"
+old = '''block.Kind == BlockKind.Frame && plan.Belfry.Contains(spot) ? '=' : '''
+new = ''

@@ -133,7 +133,7 @@ python tools/rules.py WorldTests   # only those whose name contains this
 
 - What needs no engine lives in `Lantern/Rules` (assembly `Lantern.Rules`), its tests in `Lantern/Tests/Rules`. What belongs there and how a rule is written: `docs/adr/0002-rules-without-the-engine.md`. Write the test first and see it fail.
 - The numbers behind `BlockKind`, `WallKind`, `BlockShape`, `Sickness` and a Block's marks, and the bytes of a packed `Chunk`, are in saved Worlds. Never change one; add new kinds at the end.
-- The same holds for `ItemKind`, `Tuning` and the bytes of a packed `Bag`. A new `BlockKind` that can be dug needs an item in the table in `Item.cs`; a test says so.
+- The same holds for `ItemKind`, `Tuning` and the bytes of a packed `Bag`. What is true for each `BlockKind` (firm, hard, what it gives, light, natural, its letter) is one line in the table in `BlockType.cs`, and every rule reads it there; a new Block needs that line, and an item in `Item.cs` if it gives one of its own.
 - `Saves` writes and opens Worlds and characters; nothing else touches those files. While playing, save through a `Saver`: `Ask()` when something should be saved, `Continue(DateTime.UtcNow)` in every picture, `Finish(DateTime.UtcNow)` before leaving. A Guest's PC gives it no World. What is opened is locked for other copies of the game (`SaveRefusal.OpenElsewhere`) until `Saves.Close`, called after the last save, or until the program ends, also by a crash. Whoever plays in a World must enter it first: `world.Visits.Enter(character, Guid.NewGuid())`, the Host's own character too, and `Leave` when they go or their connection breaks. For a Guest the Host then sends the id and the packed character (the Guest's PC calls `StartVisit`), calls `Ask()` at once, and passes on `Saving.VisitsSaved` (the Guest's PC calls `VisitIsSaved`); before that the Guest's PC cannot save. Why: `docs/adr/0002`, How a visit ends. The bytes of `SaveFile` never change their meaning: a new part goes to the end under the next version, and one file of each version stays in `SavesTests`. After adding an Item, Block, wall, shape, mark or Tuning, raise `Saves.KnownKinds` as the failing test says.
 - Every chance goes through `Rolls`, with the player's Luck. Things move between bags and the World only through `LooseItems`, so that none is copied or lost. A World has one, `SavedWorld.Loose`, saved with it: give that one to `BlockHost` and `ObjectHost`. Whoever adds or throws says the Spot, and calls `MoveTo` when the thing comes to rest elsewhere. Its ids are good only while the World is open. `TakeChanged` is for one caller, who tells the Guests.
 - What pots, chests and other finds give is in `Finds` (`docs/sandbox/finds.md`), and a test compares every row. Drops of every kind are rolled by `Loot` with the character's `BadLuck`, once for each player. `SavedWorld.Finds` holds each character's own contents of found chests.
@@ -164,6 +164,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 - `new SavedWorld(id, name, made)` makes a new World with its objects and Plan.
 - A Guest gets the objects with their Chunk. After any change among them, also in a chest, send `WorldObjects.Pack(chunk)` to those who have that Chunk; their PC calls `ArrivedChunks.ReceiveObjects`.
 - The numbers behind `ObjectKind` and the bytes of `PackedObjects` are in saved Worlds: add new kinds at the end.
+- Lampcaps and glowbuds grow again: the Host keeps one `Regrowth` for the open World, calls `Continue` with the seconds played and everybody who stands in it, and sends the Chunks of what it gives. Heaps, old beds, flat stones and the Street Lamp in the stone are there for each player once (`ObjectType.IsForEach`): give what `Finds` says when `WorldFinds.TakeOnce` says yes. `UseUp` never takes them away.
 - A new character's bag comes from `Bag.ToStartWith()`. A better tool goes on by itself in `Bag.Add`.
 
 ### Light in the World
@@ -182,7 +183,7 @@ Everything that stands in a World and is no Block is a `WorldObject` in its `Wor
 A World's hour is a `WorldClock` (`Lantern/Rules`). The game does not use it yet, and it is not saved or sent yet.
 
 - The Host's clock counts: `Passes` in every picture, with the seconds times `WorldClock.Speed` (faster while all lie in beds). A Guest's PC makes its own from the Host's `Time` and lets it pass. `Time` is all there is to save or send.
-- `Daylight` goes to `Light.Update`, `Dimness` to the picture's colour of day (`docs/sandbox/look.md`), `SurfacePlace` to `PlayerThere` for whoever stands on the surface, and to `Mob.MayComeIn`. Who is underground or deep is still the caller's to say.
+- `Daylight` goes to `Light.Update`, `Dimness` to the picture's colour of day (`docs/sandbox/look.md`). For whoever stands on the surface give `SurfacePlace` and `Dimness` to `PlayerThere`, and both to `Mob.MayComeIn` for a Spot on the surface: the Dim's Mobs come little by little. Who is underground or deep is still the caller's to say; leave `Dimness` out there.
 
 ### Mobs in the rules
 
@@ -196,6 +197,16 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - An attack is a shape with numbers (`AttackShape`), named in the Mob's line: `BurstShape` (`Burst`), `FanShape` (`MothFan`) and `RushShape` (`Rush`). `MobAttack.Of` takes its times from both. A `Rush` lasts until it ends: then call `MobAttack.Over` with `Rest`, or `RestAfterWall` unless it ran its whole way. One shot and reach are not built.
 - Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. What a thief holds is in its owner's `Owed`, so it is saved, and `Leave` gives it back by itself: after that `Thefts.Holds` says no, and the thief's `ThiefMind` needs `GaveBack`.
 - A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
+
+### Falling in a World of Blocks
+
+The rules of [falling](docs/sandbox/modes-and-together.md#2-falling) in `Lantern.Rules`, for the Host. The game does not use them yet; Falling and getting up, above, is what it does today.
+
+- When somebody touches a lamp or bed, call `SavedWorld.Lamps.Touch`; it says no if it does not count. It is saved with the World. `Waking.Place` with `Lamps.Of(character)` says where they wake.
+- `Falling.BecomesGhost` when somebody falls, `Falling.GhostGoesToItsLamp` while they are a Ghost, `Falling.PlaysAgain` for the wait and Jump.
+- `GhostFloat.Move` in every step on the Ghost's own PC, with the nearest friend who stands.
+- `GettingUp.Place` needs the friend's last safe ground. On a Guest's PC give it `ArrivedChunks.IsUnknown`.
+- Both places come from `Footing`: room for the body, no drop deeper than 3 Blocks, and a way on by walking or digging.
 
 ### The thread on Blocks
 
