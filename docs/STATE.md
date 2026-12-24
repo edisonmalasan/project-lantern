@@ -31,16 +31,16 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #47 falling and getting up in a dug World | Gameplay Programmer | `feat/falling-rules` | QA failed it at 227e35e: a Ghost can pass through a wall or leave the World, one search is too slow in a tall World. Being mended. File version 5, so after #51. Brings the mends of two entries of #51 that were not noticed |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. The mend, `fix/box-notes`, starts at 20:32: the worker's account is at its limit. Goes in after #53; run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/weapon-rules-4` | After the mend of #54 |
-| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` | Tests written, code half in |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed the code; the comparison with the ticket's text follows after 19:30. Merge after #51, when run 51571262225 is green and 51571262160 (173 entries) is counted |
+| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's three small notes on #61 |
 | Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | After `fix/find-each-other-notes` |
 
 ### Next, in this order
 
 1. The three small notes of QA on #55 (`fix/find-each-other-notes`). Those on #50 are in; the full run of its list, 51571202224, still has to be read.
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
-3. After #61: the same messages for Mobs, the thread, weapons and Old Hush ([#63](https://github.com/edisonmalasan/project-lantern/issues/63)).
-4. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Its open questions are with the Game Designer (from 20:32) and the Writer (Q17); GitHub tickets are opened when they are answered.
-5. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
+3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Its open questions are with the Game Designer (from 20:32) and the Writer (Q17); GitHub tickets are opened when they are answered.
+4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
 ## What only the user can do
 
