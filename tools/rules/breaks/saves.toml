@@ -235,12 +235,12 @@ old = '''            if (world == null)
 new = ''
 
 [[break]]
-name = "Saves: the character goes first"
+name = "Saves: the World goes first"
 file = "game/Assets/Lantern/Rules/Saves.cs"
-old = '''            Save(character, now);
-            Save(world, now);'''
-new = '''            Save(world, now);
+old = '''            Save(world, now);
             Save(character, now);'''
+new = '''            Save(character, now);
+            Save(world, now);'''
 
 [[break]]
 name = "Saves: a disk is needed"
@@ -456,7 +456,7 @@ new = 'new SaveRefusedException(SaveRefusal.NewerGame, "It cannot be read'
 [[break]]
 name = "SaveFile: every way in which reading fails"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'when (wrong is ArgumentException or IOException or InvalidDataException or FormatException)'
+old = 'when (wrong is ArgumentException or IOException or InvalidDataException or FormatException or SaveRefusedException)'
 new = 'when (wrong is FormatException)'
 
 [[break]]

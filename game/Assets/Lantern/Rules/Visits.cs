@@ -45,7 +45,7 @@ namespace Lantern.Rules
         {
             if (character == null)
                 throw new ArgumentNullException(nameof(character));
-            if (visit == Guid.Empty || stays.Values.Any(other => other.Visit == visit || other.Before == visit))
+            if (visit == Guid.Empty || stays.Values.Any(other => other.Visit == visit))
                 throw new ArgumentException("Every visit needs a new id.", nameof(visit));
 
             var entered = Entered.AsBrought;
@@ -91,17 +91,17 @@ namespace Lantern.Rules
                     stay.Here?.VisitIsSaved(visit);
         }
 
-        /// <summary>As it is now, always in the same order.</summary>
+        /// <summary>As it is now.</summary>
         internal byte[] Pack()
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes);
             writer.Write((ushort)stays.Count);
-            foreach (KeyValuePair<Guid, Stay> one in stays.OrderBy(one => one.Key))
+            foreach (Stay stay in stays.Values)
             {
-                writer.Write(one.Value.Visit.ToByteArray());
-                writer.Write(one.Value.Before.ToByteArray());
-                SaveFile.WritePart(writer, one.Value.Here?.PackAsItIs() ?? one.Value.Left);
+                writer.Write(stay.Visit.ToByteArray());
+                writer.Write(stay.Before.ToByteArray());
+                SaveFile.WritePart(writer, stay.Here?.PackAsItIs() ?? stay.Left);
             }
             return bytes.ToArray();
         }

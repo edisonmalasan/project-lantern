@@ -945,6 +945,31 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Entered.AsBrought, world.It.Visits.Enter(character.It, Other), "Nobody visited it.");
         }
 
+        // The same with version 2: Wren is in the World, and Other was their visit.
+        private const string SecondCharacter = "TE5UTgICAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAARAAAAQgEBAwEMAAEAAQAAAOMeQ3d5Zp58JXTeQJRL4H/B+Qrnt64nLw==";
+        private const string SecondWorld = "TE5UTgECAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91ck0OAAAAAAAAKAAjAFAAAAABKAAjAAAAAABiYhgFoyEwGgKjITAaAqMhMBoCIy0EGEeah0f9OxoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCgI3AEAAAZIlVeWsAAAABKAAjAAEAAABigAAWRhwAIs3AgEOacVQeEgKj4YM9BCChM5p+sIcO46DJP7B4GqVHQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQEhn0IMA17H456cDQERkNgNARGQ2A0BEZDADB4CAAAhUNX+1MAAAABKAAjAAAAAQBioDFgHAWjITAaAoM2BGic/UeNHw2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGwAQwAAp9e6F2QAAAABKAAjAAEAAQBigAJGHAAqzYBDmhEqz4pLflR8NARGQ2DwhgA0/45SoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjIUAoBDgIKRiVHw2B0RAAbPCFAACTx5n1AQB5Zp58JXTeQJRL4H/B+QrnAAAAAAAAAAAAAAAAAAAAAF4AAABMTlROAgIBAFutjw/L2Z9GoWVwhncolQ4AAAAAAAAAAAAAAAAAAAAABFdyZW47AAAAAAAAABEAAABCAQEDAQwAAQABAAAA4x5Dd3lmnnwldN5AlEvgf8H5CufnJYJGSnxtqQ==";
+
+        [Test]
+        public void FilesOfTheSecondVersionStillOpen()
+        {
+            var disk = new PretendDisk(new Dictionary<string, byte[]>
+            {
+                [Main] = Convert.FromBase64String(SecondCharacter),
+                [Id.ToString("N") + ".world"] = Convert.FromBase64String(SecondWorld),
+            });
+
+            SavedCharacter character = new Saves(disk).OpenCharacter(Id).It;
+            SavedWorld world = new Saves(disk).OpenWorld(Id).It;
+
+            Assert.AreEqual(("Wren", 59L, Other), (character.Name, character.SecondsPlayed, character.Visit));
+            Assert.AreEqual((new Stack(ItemKind.Stone, 12), true), (character.Bag[3], character.Bag.IsFavourite(3)));
+            Assert.AreEqual(("Old Harbour", 3661L), (world.Name, world.SecondsPlayed));
+            AssertSame(SmallWorld().World, world.World);
+            character.Bag.Put(3, default);
+            Assert.AreEqual(Entered.AsKept, world.Visits.Enter(character, Guid.NewGuid()));
+            Assert.AreEqual(new Stack(ItemKind.Stone, 12), character.Bag[3]);
+        }
+
         // Host and Guest
 
         [Test]

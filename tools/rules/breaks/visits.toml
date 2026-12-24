@@ -1,0 +1,336 @@
+# How a visit ends: whose bag counts when somebody comes back (#42, decision 58). How this works: tools/break_rules.py
+
+[[break]]
+name = "Visits: who comes straight back is known by the last visit"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'character.Visit == last.Visit || '
+new = ''
+
+[[break]]
+name = "Visits: and by the one before"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = ' || character.Visit == last.Before'
+new = ''
+
+[[break]]
+name = "Visits: who was elsewhere is not"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'if (character.Visit == last.Visit || character.Visit == last.Before)'
+new = 'if (true)'
+
+[[break]]
+name = "Visits: the World gives its bag back"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = '''                    character.Bag.Unpack(kept.Bag.Pack());
+'''
+new = ''
+
+[[break]]
+name = "Visits: what was learned here is kept"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = '''                character.Learn(kept);
+'''
+new = ''
+
+[[break]]
+name = "Visits: what was learned here is kept whoever counts"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = '''                character.Learn(kept);
+                if (character.Visit == last.Visit || character.Visit == last.Before)
+                {
+'''
+new = '''                if (character.Visit == last.Visit || character.Visit == last.Before)
+                {
+                    character.Learn(kept);
+'''
+
+[[break]]
+name = "Visits: nobody is here twice"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'if (last.Here != null)'
+new = 'if (false)'
+
+[[break]]
+name = "Visits: the visit before is remembered"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'Before = character.Visit, Here'
+new = 'Before = visit, Here'
+
+[[break]]
+name = "Visits: the character is on this visit"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = '''            character.Coming = visit;
+'''
+new = ''
+
+[[break]]
+name = "Visits: a visit has an id"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'visit == Guid.Empty || '
+new = ''
+
+[[break]]
+name = "Visits: of its own"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = ' || stays.Values.Any(other => other.Visit == visit)'
+new = ''
+
+[[break]]
+name = "Visits: who left is not here"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = '''            stay.Here = null;
+'''
+new = ''
+
+[[break]]
+name = "Visits: only who is here can leave"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'if (!IsHere(character))'
+new = 'if (false)'
+
+[[break]]
+name = "Visits: they stay as they were when they left"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'stay.Left = stay.Here.PackAsItIs();'
+new = 'stay.Left ??= new SavedCharacter(character, "Nobody", new Bag()).PackAsItIs();'
+
+[[break]]
+name = "Visits: the very one, not a copy"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'stay.Here == character'
+new = 'stay.Here != null'
+
+[[break]]
+name = "Visits: everybody here hears that they are saved"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'stay.Here?.VisitIsSaved(visit);'
+new = '{ }'
+
+[[break]]
+name = "Visits: the visit is in the file"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = '{ Visit = new Guid(reader.ReadBytes(16)),'
+new = '{ Visit = new Guid(reader.ReadBytes(16)) == Guid.Empty ? Guid.Empty : new Guid(1, 0, 0, new byte[8]),'
+
+[[break]]
+name = "Visits: the one before is in the file"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'Before = new Guid(reader.ReadBytes(16)),'
+new = 'Before = new Guid(reader.ReadBytes(16)) == Guid.Empty ? Guid.Empty : new Guid(1, 0, 0, new byte[8]),'
+
+[[break]]
+name = "Visits: nobody is in a file twice"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'stays.Add(SavedCharacter.Visitor(stay.Left).Id, stay);'
+new = 'stays[SavedCharacter.Visitor(stay.Left).Id] = stay;'
+
+[[break]]
+name = "Saved: a visitor does not begin a visit"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''IsVisitor || Coming != Guid.Empty)
+                throw'''
+new = '''Coming != Guid.Empty)
+                throw'''
+
+[[break]]
+name = "Saved: one visit at a time"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'if (IsVisitor || Coming != Guid.Empty)'
+new = 'if (IsVisitor)'
+
+[[break]]
+name = "Saved: a visit that begins has an id"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''if (visit == Guid.Empty)
+                throw'''
+new = '''if (false)
+                throw'''
+
+[[break]]
+name = "Saved: nobody becomes somebody else"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'if (there.Id != Id)'
+new = 'if (false)'
+
+[[break]]
+name = "Saved: the bag of the Host counts"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Bag.Unpack(there.Bag.Pack());
+'''
+new = ''
+
+[[break]]
+name = "Saved: what the World knew is learned here too"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Learn(there);
+'''
+new = ''
+
+[[break]]
+name = "Saved: nothing is saved before the Host has"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Coming = visit;
+'''
+new = '''            Visit = visit;
+'''
+
+[[break]]
+name = "Saved: late news of another visit"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'if (visit != Coming || visit == Guid.Empty)'
+new = 'if (Coming == Guid.Empty)'
+
+[[break]]
+name = "Saved: news of no visit"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'if (visit != Coming || visit == Guid.Empty)'
+new = 'if (visit != Coming)'
+
+[[break]]
+name = "Saved: the saved visit is the last one"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Visit = Coming;
+'''
+new = ''
+
+[[break]]
+name = "Saved: a saved visit is over"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Coming = Guid.Empty;
+'''
+new = ''
+
+[[break]]
+name = "Saved: the larger of both counts"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Math.Max(SecondsPlayed, other.SecondsPlayed)'
+new = 'other.SecondsPlayed'
+
+[[break]]
+name = "Saved: nobody goes on from half a visit"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''IsVisitor || Coming == Guid.Empty
+'''
+new = '''true
+'''
+
+[[break]]
+name = "SaveFile: the version is 2"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Version = 2;'
+new = 'Version = 1;'
+
+[[break]]
+name = "SaveFile: a character is written with the visit that comes"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '(character.Coming != Guid.Empty ? character.Coming : character.Visit)'
+new = 'character.Visit'
+
+[[break]]
+name = "SaveFile: or with the last one"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '(character.Coming != Guid.Empty ? character.Coming : character.Visit)'
+new = 'character.Coming'
+
+[[break]]
+name = "SaveFile: a character of version 1 has no visit"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'version < 2 ? Guid.Empty : new Guid(reader.ReadBytes(16))'
+new = 'new Guid(reader.ReadBytes(16))'
+
+[[break]]
+name = "SaveFile: a World of version 1 has no visits"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (version >= 2)'
+new = 'if (true)'
+
+[[break]]
+name = "SaveFile: the visit is read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '{ Visit = visit }'
+new = '{ }'
+
+[[break]]
+name = "SaveFile: a broken character breaks the World"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = ' or FormatException or SaveRefusedException)'
+new = ' or FormatException)'
+
+[[break]]
+name = "Saves: the character is asked first"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            RefuseToSave(character, now);
+'''
+new = ''
+
+[[break]]
+name = "Saves: only with who is in the World"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            RefuseStranger(character, world);
+'''
+new = ''
+
+[[break]]
+name = "Saves: a character waits for the World"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (it is SavedCharacter character && character.Coming != Guid.Empty)'
+new = 'if (false)'
+
+[[break]]
+name = "Saves: a saved World tells its visits"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '                world.Visits.WereSaved(world.Visits.Ids());'
+new = '                return;'
+
+[[break]]
+name = "Saver: only with who is in the World"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''            if (world != null)
+                Saves.RefuseStranger(character, world);
+'''
+new = ''
+
+[[break]]
+name = "Saver: and still is when the save begins"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''                Saves.RefuseStranger(character, world);
+                visits'''
+new = '                visits'
+
+[[break]]
+name = "Saver: the bags are of the moment"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'blocks.Pack(), visits)'
+new = 'blocks.Pack(), world.Visits.Pack())'
+
+[[break]]
+name = "Saver: the visits are of the moment"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '                running.VisitsSaved = ids;'
+new = '                running.VisitsSaved = world.Visits.Ids();'
+
+[[break]]
+name = "Saver: who is here hears of it"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''                world.Visits.WereSaved(ids);
+'''
+new = ''
+
+[[break]]
+name = "Saver: a World that failed tells nobody"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '            if (worldIsSaved)'
+new = '            if (world != null)'
+
+[[break]]
+name = "Saver: also after one that went well"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''            worldIsSaved = false;
+'''
+new = ''
+
+[[break]]
+name = "Saver: a Guest waits for the Host"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '                if (tooEarly)'
+new = '                if (false)'

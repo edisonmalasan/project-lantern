@@ -95,6 +95,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Guid.Empty, guest.Visit, "The file does not carry it yet.");
             guest.VisitIsSaved(visit);
             Assert.AreEqual(visit, guest.Visit);
+            guest.VisitIsSaved(Guid.Empty);
+            Assert.AreEqual(visit, guest.Visit);
         }
 
         [Test]
@@ -340,12 +342,18 @@ namespace Lantern.Tests.Rules
             Assert.IsInstanceOf<IOException>(half.Wrong);
             CollectionAssert.AreEqual(new[] { own }, half.VisitsSaved, "The World is saved, but without the one who came late.");
             Assert.AreEqual(own, host.Visit);
+            Assert.AreEqual(Entered.AsBrought, saves.OpenWorld(harbour.Id).It.Visits.Enter(SameCharacter(guest), Guid.NewGuid()), "Nor is their bag in it.");
 
             disk.Before = _ => { };
             Saving all = saver.Ask();
             saver.Finish(Evening);
             Assert.IsNull(all.Wrong);
             CollectionAssert.AreEquivalent(new[] { own, late }, all.VisitsSaved);
+
+            disk.Before = _ => throw new IOException("The disk is full.");
+            failed = saver.Ask();
+            saver.Finish(Evening);
+            CollectionAssert.IsEmpty(failed.VisitsSaved, "Nothing of the save before is left.");
         }
 
         [Test]
@@ -399,6 +407,13 @@ namespace Lantern.Tests.Rules
             Assert.Throws<InvalidOperationException>(() => guest.StartVisit(Guid.NewGuid(), visitor.Pack()));
             harbour.Visits.Leave(guest.Id);
             Assert.Throws<ArgumentException>(() => harbour.Visits.Leave(guest.Id), "left already");
+
+            SavedCharacter host = NewCharacter("Wren", 0);
+            harbour.Visits.Enter(host, Guid.NewGuid());
+            var saver = new Saver(saves, host, harbour);
+            harbour.Visits.Leave(host.Id);
+            saver.Ask();
+            Assert.Throws<ArgumentException>(() => saver.Continue(Evening), "left before the save began");
 
             SavedCharacter other = NewCharacter("Wren", 0);
             Assert.Throws<ArgumentException>(() => other.StartVisit(Guid.NewGuid(), visitor.Pack()), "somebody else's");
