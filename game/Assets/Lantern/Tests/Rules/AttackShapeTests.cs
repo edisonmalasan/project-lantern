@@ -70,6 +70,28 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(14, fan.At(0).X, 0.01, "It ends after its way, not after the whole step.");
         }
 
+        [Test]
+        public void ShapesRefuseWhatNoMobCouldDo()
+        {
+            foreach (TestDelegate nonsense in new TestDelegate[]
+            {
+                () => new BurstShape(wide: 0, high: 4, lasts: 0.3f),
+                () => new BurstShape(wide: 2, high: 0, lasts: 0.3f),
+                () => new BurstShape(wide: 2, high: 4, lasts: 0),
+                () => new FanShape(shots: 0, degrees: 60, speed: 6, far: 9, across: 0.4f),
+                () => new FanShape(shots: 5, degrees: -1, speed: 6, far: 9, across: 0.4f),
+                () => new FanShape(shots: 5, degrees: 60, speed: 0, far: 9, across: 0.4f),
+                () => new FanShape(shots: 5, degrees: 60, speed: 6, far: 0, across: 0.4f),
+                () => new FanShape(shots: 5, degrees: 60, speed: 6, far: 9, across: 0),
+                () => new RushShape(far: 0, speed: 12),
+                () => new RushShape(far: 8, speed: 0),
+                () => new RushShape(far: float.NaN, speed: 12)
+            })
+                Assert.Throws<ArgumentOutOfRangeException>(nonsense);
+            Assert.Throws<ArgumentNullException>(() => new Burst(Hall(40, 20), new Spot(10, 1), null));
+            Assert.Throws<ArgumentNullException>(() => new MothFan(10, 8, 30, 8, null));
+        }
+
         private static MobAttack Rushing()
         {
             var attack = MobAttack.Of(Mob.Of(MobKind.Trundler));
