@@ -136,6 +136,7 @@ namespace Lantern.Rules
             MobsThere.Remove(mob);
             mobPulledAt.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
+            ForgetTarget(mob);
             foreach (Guest guest in Everybody())
                 if (guest.Mobs.Remove(mob))
                     guest.Send(Gone(mob, how));

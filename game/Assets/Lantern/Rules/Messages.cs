@@ -34,6 +34,14 @@ namespace Lantern.Rules
         Pull = 21,
         ShakeOff = 22,
         ChooseCard = 23,
+        Use = 24,
+        BreakOff = 25,
+        Hits = 26,
+        Bat = 27,
+        Leave = 28,
+        PullOut = 29,
+        CallBack = 30,
+        StartTune = 31,
 
         // From the Host.
         Welcome = 64,
@@ -64,7 +72,18 @@ namespace Lantern.Rules
         Bee = 89,
         BeeOver = 90,
         Coin = 91,
-        CoinGone = 92
+        CoinGone = 92,
+        Used = 93,
+        BrokenOff = 94,
+        Turned = 95,
+        HitAnswers = 96,
+        WeaponRefused = 97,
+        Flames = 98,
+        Lamps = 99,
+        Boxes = 100,
+        Opened = 101,
+        Tune = 102,
+        Punch = 103
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -96,7 +115,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class Messages
     {
-        public const ushort Version = 6;
+        public const ushort Version = 7;
 
         public static byte[] Write(MessageKind kind, Action<BinaryWriter> holds)
         {
@@ -218,16 +237,17 @@ namespace Lantern.Rules
                 Write(writer, end.Spot);
             if (end.To == ThreadTo.Block)
                 writer.Write((byte)end.Side);
-            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob)
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob || end.To == ThreadTo.Lamp)
                 writer.Write(end.Id);
         }
 
-        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.Mob) switch
+        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.Lamp) switch
         {
             ThreadTo.Block => ThreadEnd.OnBlock(ReadSpot(reader), (CellSide)ReadUpTo(reader, (int)CellSide.Slope)),
             ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
             ThreadTo.Player => ThreadEnd.OnPlayer(reader.ReadInt32()),
             ThreadTo.Mob => ThreadEnd.OnMob(reader.ReadInt32()),
+            ThreadTo.Lamp => ThreadEnd.OnLamp(reader.ReadInt32()),
             _ => default
         };
 
@@ -355,6 +375,113 @@ namespace Lantern.Rules
 
         public static BossLoss ReadBossLoss(BinaryReader reader) => new BossLoss(reader.ReadInt32(), reader.ReadSingle(),
             reader.ReadByte(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+
+        /// <summary>All of a blow but its player, who is told before it or is the one who asks.</summary>
+        public static void Write(BinaryWriter writer, Blow blow)
+        {
+            writer.Write(blow.Use);
+            writer.Write((ushort)blow.Held);
+            writer.Write((ushort)blow.Weapon);
+            writer.Write(blow.X);
+            writer.Write(blow.Y);
+            writer.Write(blow.DirX);
+            writer.Write(blow.DirY);
+            writer.Write(blow.Time);
+            writer.Write((byte)blow.Strength);
+            writer.Write(blow.Size);
+            writer.Write(blow.FacesLeft);
+        }
+
+        public static Blow ReadBlow(BinaryReader reader, int player)
+        {
+            int use = reader.ReadInt32();
+            // Throws for what this game does not know.
+            ItemKind held = Item.Of((ItemKind)reader.ReadUInt16()).Kind, weapon = Item.Of((ItemKind)reader.ReadUInt16()).Kind;
+            float x = ReadNumber(reader), y = ReadNumber(reader);
+            (float dirX, float dirY) = ReadWay(reader);
+            double time = ReadTime(reader);
+            int strength = reader.ReadByte();
+            return new Blow(player, use, held, weapon, x, y, dirX, dirY, time, strength, ReadNumber(reader), PackedRecord.ReadYesOrNo(reader));
+        }
+
+        // Whoever makes a flight of it needs one that leads somewhere.
+        private static (float X, float Y) ReadWay(BinaryReader reader)
+        {
+            float x = ReadNumber(reader), y = ReadNumber(reader);
+            return ShotPath.Way(x, y) != (0f, 0f) ? (x, y) : throw new InvalidDataException("That leads nowhere.");
+        }
+
+        /// <summary>All of a bat but its player.</summary>
+        public static void Write(BinaryWriter writer, StoneBat bat)
+        {
+            writer.Write(bat.X);
+            writer.Write(bat.Y);
+            writer.Write(bat.DirX);
+            writer.Write(bat.DirY);
+            writer.Write(bat.FacesLeft);
+            writer.Write(bat.Leaves);
+            writer.Write(bat.Skips);
+        }
+
+        public static StoneBat ReadBat(BinaryReader reader, int player)
+        {
+            float x = ReadNumber(reader), y = ReadNumber(reader);
+            (float dirX, float dirY) = ReadWay(reader);
+            return new StoneBat(player, x, y, dirX, dirY, PackedRecord.ReadYesOrNo(reader), ReadTime(reader), reader.ReadInt32());
+        }
+
+        public static void Write(BinaryWriter writer, HitTarget target)
+        {
+            writer.Write((byte)target.On);
+            writer.Write(target.Number);
+        }
+
+        public static HitTarget ReadTarget(BinaryReader reader)
+        {
+            byte on = ReadUpTo(reader, (int)HitOn.Snare);
+            return on > 0 ? new HitTarget((HitOn)on, reader.ReadInt32()) : throw new InvalidDataException("A hit is on something.");
+        }
+
+        public static void Write(BinaryWriter writer, WeaponHit hit)
+        {
+            writer.Write(hit.Player);
+            writer.Write(hit.Use);
+            writer.Write((byte)hit.Piece);
+            writer.Write(hit.Flight);
+            Write(writer, hit.Target);
+            writer.Write(hit.Time);
+        }
+
+        public static WeaponHit ReadHit(BinaryReader reader)
+        {
+            int player = reader.ReadInt32(), use = reader.ReadInt32(), piece = reader.ReadByte(), flight = reader.ReadInt32();
+            return new WeaponHit(player, use, ReadTarget(reader), ReadTime(reader), piece, flight);
+        }
+
+        public static void Write(BinaryWriter writer, HitAnswer answer)
+        {
+            writer.Write((byte)answer.Refusal);
+            writer.Write(answer.Damage);
+            writer.Write((byte)answer.Light);
+            writer.Write(answer.Opens);
+        }
+
+        public static HitAnswer ReadHitAnswer(BinaryReader reader) =>
+            new HitAnswer(ReadHitRefusal(reader), reader.ReadInt32(), reader.ReadByte(), PackedRecord.ReadYesOrNo(reader));
+
+        public static HitRefusal ReadHitRefusal(BinaryReader reader) => (HitRefusal)ReadUpTo(reader, (int)HitRefusal.Guarded);
+
+        /// <summary>One or more, and never more than a list may have.</summary>
+        public static T[] ReadHits<T>(BinaryReader reader, Func<BinaryReader, T> one)
+        {
+            int count = reader.ReadByte();
+            if (count == 0 || count > WorldGuest.MostHits)
+                throw new InvalidDataException("There is no such list of hits.");
+            var all = new T[count];
+            for (int i = 0; i < count; i++)
+                all[i] = one(reader);
+            return all;
+        }
 
         public static Block ReadBlock(BinaryReader reader)
         {

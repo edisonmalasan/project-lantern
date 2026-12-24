@@ -20,7 +20,9 @@ namespace Lantern.Rules
         /// <summary>A bat that came too long after its time, or after another had the stone.</summary>
         TooLate = 7,
         /// <summary>Your own stone, which no wall or ceiling has turned since.</summary>
-        NotTurned = 8
+        NotTurned = 8,
+        /// <summary>Something that it carries is in the way, such as a gate.</summary>
+        Guarded = 9
     }
 
     public readonly struct HitAnswer
@@ -69,7 +71,9 @@ namespace Lantern.Rules
             public double Arrived;
             public HitRefusal Refusal;
             public bool Stopped, Stuck, Planted, Pulled;
-            public readonly HashSet<int> Struck = new HashSet<int>();
+            // Which piece of it has hit whom.
+            public readonly HashSet<(int Piece, int Enemy)> Struck = new HashSet<(int, int)>();
+            public NoteLine Line;
         }
 
         private sealed class Attacker
@@ -115,19 +119,65 @@ namespace Lantern.Rules
             return refusal;
         }
 
-        /// <summary>A dash or a knockback broke the start off: nothing of this use hits.</summary>
-        public void Stopped(int player, int use)
+        /// <summary>
+        /// A dash or a knockback broke the start off: nothing of this use hits. False if there is no such use that counted,
+        /// or it is broken off already, or it is a stone that somebody has batted: that one has long left the hand.
+        /// </summary>
+        public bool Stopped(int player, int use)
         {
             Made made = Find(player, use);
-            if (made != null)
-                made.Stopped = true;
+            if (made == null || made.Stopped || made.Refusal != HitRefusal.None)
+                return false;
+            if (StoneOf(player, use) is SkipStone stone)
+            {
+                if (stone.Flight > 0)
+                    return false;
+                stones.Remove((player, use));
+            }
+            made.Stopped = true;
+            return true;
+        }
+
+        /// <summary>
+        /// A player's PC tells of a hit, of whatever kind. target is where the Host has what it is on. The answer is that
+        /// of the rule for this kind of attack.
+        /// </summary>
+        public HitAnswer Hit(int player, WeaponHit hit, Body target, World world, double now)
+        {
+            int enemy = hit.Target.Enemy;
+            if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) != null)
+                return HitStone(player, hit.Player, hit.Use, hit.Flight, enemy, target, hit.Time, world, now);
+            // Only a stone can be turned, or be somebody else's.
+            if (hit.Player != player || hit.Flight != 0)
+                return new HitAnswer(HitRefusal.UnknownUse);
+            return hit.Piece == 0 && Find(player, hit.Use) is Made made && find(made.Blow.Weapon)?.Style == HandStyle.Once
+                ? HitNote(player, hit.Use, enemy, target, hit.Target.IsBoss, world, now)
+                : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare);
+        }
+
+        /// <summary>
+        /// Where the attack of this hit began: the use, or for a stone the throw or the bat of that flight. The player may
+        /// be elsewhere when it hits. Null if there is no such use.
+        /// </summary>
+        internal (float X, float Y)? CameFrom(int player, WeaponHit hit, World world)
+        {
+            if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) is SkipStone stone)
+            {
+                if (hit.Flight < 0 || hit.Flight > stone.Flight)
+                    return null;
+                StoneState there = stone.At(world, stone.LeftAt(hit.Flight));
+                return (there.X, there.Y);
+            }
+            return Find(player, hit.Use) is Made made ? (made.Blow.X, made.Blow.Y) : ((float, float)?)null;
         }
 
         /// <summary>
         /// A player's PC says that a use hit. enemy is a number of the caller's choice, the same for a boss and its Boss
         /// Part; target is where the Host has it. boss: whether it is one, for how long a Doorknocker opens it.
+        /// piece: which of the things the use brought forth. hasDoor: whether a Doorknocker can open it.
         /// </summary>
-        public HitAnswer Hit(int player, int use, int enemy, Body target, double now, bool boss = false)
+        public HitAnswer Hit(int player, int use, int enemy, Body target, double now, bool boss = false, int piece = 0,
+            bool hasDoor = true)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -135,16 +185,18 @@ namespace Lantern.Rules
             if (made.Refusal != HitRefusal.None)
                 return new HitAnswer(made.Refusal);
 
-            Weapon weapon = Weapon.Find(made.Blow.Weapon);
+            Weapon weapon = find(made.Blow.Weapon);
             // A stone's hits are told with their flight, HitStone; a note's strength depends on the Blocks, HitNote.
-            if (weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once)
+            if (piece < 0 || piece >= weapon.Pieces
+                || piece == 0 && (weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once))
                 return new HitAnswer(HitRefusal.UnknownUse);
             // A shot has one target. A swing, a light or a heavy one, hits everything it touches.
-            bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;
-            if (made.Struck.Contains(enemy) || shot && (made.Struck.Count > 0 || made.Stuck))
+            AttackPiece attack = weapon.Piece(piece, made.Blow.Strength);
+            bool shot = attack.Kind == AttackKind.Flies;
+            if (made.Struck.Contains((piece, enemy)) || shot && (made.Struck.Any(one => one.Piece == piece) || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
-            Power power = weapon.Of(made.Blow.Strength);
+            Power power = attack.Power;
             float distance = shot ? FromFlight(made.Blow, power, target, now) : Gap(target, made.Blow.X, made.Blow.Y);
             float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
             if (!(distance <= most))
@@ -154,13 +206,13 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.NothingThere);
 
             int light = made.Struck.Count == 0 ? 1 : 0;
-            made.Struck.Add(enemy);
+            made.Struck.Add((piece, enemy));
             // The baton of any Flock weapon points all your Helpers at a Mob.
             if (weapon.Style == HandStyle.Baton)
                 Helpers.Mark(player, enemy);
             // Raised first: the knock that opens is not raised itself.
             int damage = Doors.Raised(enemy, power.Damage, now);
-            bool opens = made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
+            bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
             return new HitAnswer(HitRefusal.None, damage, light, opens);
         }
 
@@ -205,10 +257,10 @@ namespace Lantern.Rules
         private Made Find(int player, int use) =>
             attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;
 
-        private static HitRefusal Judge(Attacker attacker, Blow said, Bag bag, Body seen, double now)
+        private HitRefusal Judge(Attacker attacker, Blow said, Bag bag, Body seen, double now)
         {
-            Weapon held = Weapon.Find(said.Held);
-            if (held == null || Weapon.Find(said.Weapon) == null || ShotPath.Way(said.DirX, said.DirY) == (0f, 0f))
+            Weapon held = find(said.Held);
+            if (held == null || find(said.Weapon) == null || ShotPath.Way(said.DirX, said.DirY) == (0f, 0f))
                 return HitRefusal.UnknownUse;
             if (!Carries(bag, said.Held, said.Weapon))
                 return HitRefusal.NotCarried;
@@ -227,9 +279,9 @@ namespace Lantern.Rules
             .Any(thing => thing != null && thing.Kind == held && (weapon == held || thing.Parts.Any(part => part.Kind == weapon)));
 
         // The strength, the time and the size, limited to what can be.
-        private static Blow AsFarAsPossible(Attacker attacker, Blow said, double now)
+        private Blow AsFarAsPossible(Attacker attacker, Blow said, double now)
         {
-            Weapon weapon = Weapon.Find(said.Weapon);
+            Weapon weapon = find(said.Weapon);
             double told = double.IsNaN(said.Time) ? now : said.Time;
             double time = Math.Max(Math.Max(attacker.Time, now - Late), Math.Min(now + Ahead, told));
             int strength = Math.Max(1, Math.Min(weapon.Strengths, said.Strength));

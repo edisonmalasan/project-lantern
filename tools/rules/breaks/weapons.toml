@@ -492,20 +492,20 @@ new = 'return new HitAnswer(HitRefusal.UnknownUse);'
 [[break]]
 name = "one hit for each target"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'made.Struck.Contains(enemy) || '
+old = 'made.Struck.Contains((piece, enemy)) || '
 new = ''
 
 [[break]]
 name = "a shot hits one target"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'shot && (made.Struck.Count > 0 || made.Stuck)'
+old = 'shot && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
 new = 'shot && made.Stuck'
 
 [[break]]
 name = "a stuck flame hits nothing"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'shot && (made.Struck.Count > 0 || made.Stuck)'
-new = 'shot && made.Struck.Count > 0'
+old = 'shot && (made.Struck.Any(one => one.Piece == piece) || made.Stuck)'
+new = 'shot && made.Struck.Any(one => one.Piece == piece)'
 
 [[break]]
 name = "reach plus 2.5"

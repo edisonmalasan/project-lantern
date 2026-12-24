@@ -165,6 +165,14 @@ namespace Lantern.Rules
             return read;
         }
 
+        /// <summary>On a Guest's PC: these stand now, as the Host says.</summary>
+        internal void Follow(byte[] packed)
+        {
+            PlantedLamps read = Unpack(packed);
+            lamps.Clear();
+            lamps.AddRange(read.lamps);
+        }
+
         private static InvalidDataException Damaged() => new InvalidDataException("This list of lamps is damaged.");
     }
 

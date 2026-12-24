@@ -10,7 +10,9 @@ namespace Lantern.Rules
         /// <summary>A hook, a lamp post: whatever ObjectType.HoldsThread says.</summary>
         Object = 2,
         Player = 3,
-        Mob = 4
+        Mob = 4,
+        /// <summary>A Street Lamp that a player has planted.</summary>
+        Lamp = 5
     }
 
     /// <summary>The other end of a player's thread, so that every PC finds the same one.</summary>
@@ -21,7 +23,7 @@ namespace Lantern.Rules
         public readonly Spot Spot;
         /// <summary>Of a Block.</summary>
         public readonly CellSide Side;
-        /// <summary>The number of a player or a Mob.</summary>
+        /// <summary>The number of a player, also of a lamp's owner, or of a Mob.</summary>
         public readonly int Id;
 
         private ThreadEnd(ThreadTo to, Spot spot, CellSide side, int id)
@@ -39,6 +41,8 @@ namespace Lantern.Rules
         public static ThreadEnd OnPlayer(int player) => new ThreadEnd(ThreadTo.Player, default, default, player);
 
         public static ThreadEnd OnMob(int mob) => new ThreadEnd(ThreadTo.Mob, default, default, mob);
+
+        public static ThreadEnd OnLamp(int player) => new ThreadEnd(ThreadTo.Lamp, default, default, player);
 
         public bool IsNothing => To == ThreadTo.Nothing;
 

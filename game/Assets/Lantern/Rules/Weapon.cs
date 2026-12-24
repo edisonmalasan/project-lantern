@@ -42,6 +42,33 @@ namespace Lantern.Rules
         }
     }
 
+    /// <summary>
+    /// The few kinds of attack behind the many weapons. How each is checked is written once, in WeaponHost. What a use
+    /// leaves standing in the World is LeftThing.
+    /// </summary>
+    public enum AttackKind : byte
+    {
+        /// <summary>Everything near the hand, each once.</summary>
+        Reaches,
+        /// <summary>Along a path that every PC works out by itself. It hits one, unless its own rules say otherwise.</summary>
+        Flies,
+        /// <summary>Along a line through the World, at once.</summary>
+        Runs
+    }
+
+    /// <summary>One of the things that a use brings forth.</summary>
+    public readonly struct AttackPiece
+    {
+        public readonly AttackKind Kind;
+        public readonly Power Power;
+
+        public AttackPiece(AttackKind kind, Power power)
+        {
+            Kind = kind;
+            Power = power;
+        }
+    }
+
     /// <summary>One weapon's numbers: docs/sandbox/first-weapons.md. Times are seconds.</summary>
     public sealed class Weapon
     {
@@ -50,6 +77,7 @@ namespace Lantern.Rules
         public readonly double Start, Hit, Rest;
 
         private readonly Power[] powers;
+        private AttackPiece[] further = Array.Empty<AttackPiece>();
 
         public Weapon(ItemKind kind, HandStyle style, double start, double hit, double rest, params Power[] powers)
         {
@@ -72,6 +100,28 @@ namespace Lantern.Rules
         public Power Of(int strength) => strength >= 1 && strength <= Strengths
             ? powers[strength - 1]
             : throw new ArgumentOutOfRangeException(nameof(strength), strength, $"{Kind} has strengths 1 to {Strengths}.");
+
+        /// <summary>The same weapon, whose every use also brings forth these, whatever its strength.</summary>
+        public Weapon And(params AttackPiece[] pieces)
+        {
+            // The only line there is, the Low Note's, has rules of its own.
+            if (Array.Exists(pieces, piece => piece.Kind == AttackKind.Runs))
+                throw new ArgumentException("There is no rule yet for a further piece that runs.", nameof(pieces));
+            var both = (Weapon)MemberwiseClone();
+            both.further = (AttackPiece[])pieces.Clone();
+            return both;
+        }
+
+        /// <summary>How many things one use brings forth.</summary>
+        public int Pieces => 1 + further.Length;
+
+        /// <summary>The first is what Style says, with the strength of the blow.</summary>
+        public AttackPiece Piece(int number, int strength) => number > 0 ? further[number - 1] : new AttackPiece(Style switch
+        {
+            HandStyle.Wound or HandStyle.Candle or HandStyle.Throw => AttackKind.Flies,
+            HandStyle.Once => AttackKind.Runs,
+            _ => AttackKind.Reaches
+        }, Of(strength));
 
         /// <summary>Its strengths are the swings of the beat: the first, the second and the third.</summary>
         public static readonly Weapon StrayHand = new Weapon(ItemKind.StrayHand, HandStyle.Swing, 0, 0.10, 0.23,

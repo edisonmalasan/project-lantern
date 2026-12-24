@@ -35,6 +35,10 @@ namespace Lantern.Rules
         // for all else, which is a press each time.
         private const double QuickASecond = 45, PressesASecond = 15;
 
+        // The same for weapons, apart from the rest: whoever fights may dig at the same time. The quickest weapon asks
+        // four times a second, and its hits go ten times a second at most. WeaponHost knows each weapon's own pace.
+        private const double BlowsASecond = 30;
+
         private sealed class Guest
         {
             /// <summary>The Host's own player. Their World, objects and bag are the true ones, so they are told of none.</summary>
@@ -44,7 +48,8 @@ namespace Lantern.Rules
             // The loose Items they were told of.
             public readonly HashSet<int> Loose = new HashSet<int>();
             // What is saved up: seconds of digging, quick requests and presses. And when that was counted last.
-            public double Digging = SavedUp, Quick = SavedUp * QuickASecond, Presses = SavedUp * PressesASecond, Counted;
+            public double Digging = SavedUp, Quick = SavedUp * QuickASecond, Presses = SavedUp * PressesASecond,
+                Blows = SavedUp * BlowsASecond, Counted;
             public Action<byte[]> Send;
             // Told apart from every other stay, so that what is still on its way from the last one is not taken for this.
             public ushort Stay;
@@ -108,6 +113,7 @@ namespace Lantern.Rules
                 Digging = Math.Min(SavedUp, Digging + passed);
                 Quick = Math.Min(SavedUp * QuickASecond, Quick + passed * QuickASecond);
                 Presses = Math.Min(SavedUp * PressesASecond, Presses + passed * PressesASecond);
+                Blows = Math.Min(SavedUp * BlowsASecond, Blows + passed * BlowsASecond);
             }
         }
 
@@ -121,7 +127,8 @@ namespace Lantern.Rules
         private ushort stays;
         private double clock;
 
-        public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null)
+        public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null,
+            Func<ItemKind, Weapon> weapons = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -132,6 +139,7 @@ namespace Lantern.Rules
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
+            Weapons = new WeaponHost(objects.Lamps, objects.Boxes, weapons);
         }
 
         /// <summary>
@@ -166,6 +174,7 @@ namespace Lantern.Rules
             foreach (int id in loose.Ids)
                 if (guest.Loose.Add(id))
                     guest.Send(About(id));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
             CameIn?.Invoke(player);
@@ -190,6 +199,8 @@ namespace Lantern.Rules
             blocks.Forget(player);
             things.Forget(player);
             threadsOnBlocks.Forget(player);
+            Weapons.Forget(player);
+            TakingPart.Forget(player);
             if (guest.Who == null)
                 return;
             EndThread(player, guest);
@@ -198,6 +209,7 @@ namespace Lantern.Rules
             int? thief = Thefts.ThiefOf(guest.Who.Id);
             visits.Leave(guest.Who.Id);
             EmptyHanded(thief);
+            TellWhatStands();
         }
 
         /// <summary>Whether they were let in.</summary>
@@ -234,6 +246,10 @@ namespace Lantern.Rules
             TellLoose();
             EndThreadsOnWhatIsGone();
             TakeOldCoins();
+            FollowTargets();
+            TendWhatStands();
+            TellWhatStands();
+            PlayBoxes();
             TellBossesHealth();
             foreach (Guest guest in Everybody())
             {
@@ -343,6 +359,7 @@ namespace Lantern.Rules
                 PackedRecord.WritePart(writer, world.PackFacts());
                 PackedRecord.WritePart(writer, character.Pack());
             }));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
             CameIn?.Invoke(player);
@@ -372,15 +389,19 @@ namespace Lantern.Rules
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             // Whoever lets go must always be able to.
-            bool isFree = kind == MessageKind.LetGo || kind == MessageKind.ShakeOff;
-            bool isTooFast = !isFree && (isQuick ? guest.Quick : guest.Presses) < 1;
+            bool isFree = kind == MessageKind.LetGo || kind == MessageKind.ShakeOff || kind == MessageKind.BreakOff;
+            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StartTune;
+            bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
+            else if (!isTooFast && !isFree && isBlow)
+                guest.Blows--;
             else if (!isTooFast && !isFree)
                 guest.Presses--;
             var asked = new Asked(player, guest, number, guest.SeenNear(x, y, clock), x, y, isTooFast);
-            // To a Block belongs what is truly there, and a new thread ends the old one: those say no themselves.
-            if (isTooFast && !isBlock && kind != MessageKind.Hold && kind != MessageKind.Pull)
+            // To a Block belongs what is truly there, a new thread ends the old one, and weapons have answers of their own:
+            // those say no themselves.
+            if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
@@ -544,6 +565,51 @@ namespace Lantern.Rules
                     // Throws for what this game does not know.
                     ItemKind card = Item.Of((ItemKind)r.ReadUInt16()).Kind;
                     return asked => ChooseCard(asked, card);
+                }
+                case MessageKind.Use:
+                {
+                    // Whose it is says who asks.
+                    Blow blow = Messages.ReadBlow(r, 0);
+                    return asked => Use(asked, blow.By(asked.Player));
+                }
+                case MessageKind.BreakOff:
+                {
+                    int use = r.ReadInt32();
+                    return asked => BreakOff(asked, use);
+                }
+                case MessageKind.Hits:
+                {
+                    WeaponHit[] hits = Messages.ReadHits(r, Messages.ReadHit);
+                    return asked => Hits(asked, hits);
+                }
+                case MessageKind.Bat:
+                {
+                    int use = r.ReadInt32(), thrower = r.ReadInt32(), throwUse = r.ReadInt32(), flight = r.ReadInt32();
+                    StoneBat bat = Messages.ReadBat(r, 0);
+                    return asked => Bat(asked, use, thrower, throwUse, flight, bat);
+                }
+                case MessageKind.Leave:
+                {
+                    var what = (LeftThing)Messages.ReadUpTo(r, (int)LeftThing.Box);
+                    if (what == 0)
+                        throw new InvalidDataException("Nothing cannot be left.");
+                    int use = r.ReadInt32();
+                    Spot spot = Messages.ReadSpot(r);
+                    var side = (CellSide)Messages.ReadUpTo(r, (int)CellSide.Slope);
+                    return asked => Leave(asked, what, use, spot, side);
+                }
+                case MessageKind.PullOut:
+                {
+                    int use = r.ReadInt32();
+                    return asked => PullOut(asked, use);
+                }
+                case MessageKind.CallBack:
+                    return CallBack;
+                case MessageKind.StartTune:
+                {
+                    int owner = r.ReadInt32();
+                    double at = Messages.ReadTime(r);
+                    return asked => StartTune(asked, owner, at);
                 }
                 default:
                     throw new InvalidDataException("There is no such request.");

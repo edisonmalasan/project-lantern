@@ -186,8 +186,8 @@ new = '''
 [[break]]
 name = "a hook holds from anywhere"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'threadTuning.Reach + Hair, it.ThreadX'
-new = 'threadTuning.Reach + 9, it.ThreadX'
+old = 'threadTuning.Reach + Hair, x, y'
+new = 'threadTuning.Reach + 9, x, y'
 
 [[break]]
 name = "friends may hang in a ring"
@@ -397,10 +397,12 @@ name = "whoever comes in is told of no thread"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             }));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
 '''
 new = '''
             }));
+            TellAllThatStands(guest);
 '''
 
 [[break]]
@@ -408,10 +410,12 @@ name = "the Host's own player is told of no thread"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
                     guest.Send(About(id));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
 '''
 new = '''
                     guest.Send(About(id));
+            TellAllThatStands(guest);
 '''
 
 [[break]]
@@ -498,9 +502,9 @@ old = '(int)CellSide.Slope'
 new = '99'
 
 [[break]]
-name = "there is a sixth thing to hold"
+name = "there is one more thing to hold"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'ReadUpTo(reader, (int)ThreadTo.Mob)'
+old = 'ReadUpTo(reader, (int)ThreadTo.Lamp)'
 new = 'ReadUpTo(reader, 99)'
 
 [[break]]
@@ -666,14 +670,14 @@ new = 'if (true)'
 [[break]]
 name = "a hook is held through a wall"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'CellCast.First(world, asked.There.X, asked.There.Y, it.ThreadX, it.ThreadY, 0, platformsStop: false) == null'
+old = 'CellCast.First(world, asked.There.X, asked.There.Y, x, y, 0, platformsStop: false) == null'
 new = 'true'
 
 [[break]]
 name = "a Platform hides a hook"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
-old = 'it.ThreadY, 0, platformsStop: false'
-new = 'it.ThreadY, 0, platformsStop: true'
+old = 'x, y, 0, platformsStop: false'
+new = 'x, y, 0, platformsStop: true'
 
 [[break]]
 name = "their own thread is where they named it"

@@ -750,7 +750,7 @@ namespace Lantern.Tests.Rules
                 host.Hear(1, request.Append((byte)0).ToArray());
                 // Tied to nothing, or to what this game does not know.
                 if (request[0] == 19 || request[0] == 21)
-                    foreach (byte to in new byte[] { 0, 5, 255 })
+                    foreach (byte to in new byte[] { 0, 6, 255 })
                     {
                         var wrong = (byte[])request.Clone();
                         wrong[15] = to;

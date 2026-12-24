@@ -101,9 +101,9 @@ namespace Lantern.Rules
                     WorldObject it = objects[end.Spot];
                     return it == null ? Refusal.NothingThere
                         : !it.Type.HoldsThread ? Refusal.HoldsNoThread
-                        : !asked.There.IsWithin(threadTuning.Reach + Hair, it.ThreadX, it.ThreadY) ? Refusal.TooFar
-                        : CellCast.First(world, asked.There.X, asked.There.Y, it.ThreadX, it.ThreadY, 0, platformsStop: false) == null ? Refusal.None
-                        : Refusal.HoldsNoThread;
+                        : MayReachHook(asked, it.ThreadX, it.ThreadY);
+                case ThreadTo.Lamp:
+                    return objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere;
                 case ThreadTo.Mob:
                     return MayReachMob(asked, end.Id);
                 default:
@@ -111,6 +111,11 @@ namespace Lantern.Rules
                     return friend == Refusal.None && WouldCloseARing(asked.Player, end.Id) ? Refusal.HoldsNoThread : friend;
             }
         }
+
+        private Refusal MayReachHook(Asked asked, float x, float y) =>
+            !asked.There.IsWithin(threadTuning.Reach + Hair, x, y) ? Refusal.TooFar
+            : CellCast.First(world, asked.There.X, asked.There.Y, x, y, 0, platformsStop: false) == null ? Refusal.None
+            : Refusal.HoldsNoThread;
 
         private Refusal MayReachFriend(Asked asked, int player)
         {
@@ -237,8 +242,8 @@ namespace Lantern.Rules
             TellThread(player, guest, isCut);
         }
 
-        // A thread is only as good as what it is tied to. Those on players and Mobs end at once: see Disconnect, Remove
-        // and MobActs.
+        // A thread is only as good as what it is tied to. Those on players, Mobs and lamps end at once: see
+        // Disconnect, Remove, MobActs and TellWhatStands.
         private void EndThreadsOnWhatIsGone()
         {
             foreach (KeyValuePair<int, Guest> one in guests.ToList())
