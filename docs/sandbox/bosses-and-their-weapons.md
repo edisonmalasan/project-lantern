@@ -563,3 +563,39 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 | **Tall Goodnight** | 7,600 health, the Cone 1,900. Walks 4 a second, 7 when all lamps are out, and then only after one player. A lamp you light: stunned for 3 s, each lamp once in 15 s. Alone a lamp stays lit for 6 s without you. Held in the Cone: 3 s, or three blows of a friend; alone it never holds you. **Whoever hangs from a lamp they hold is neither pushed nor hurt by the Big Breath** |
 | **Late Bloomer** | 11,000 health. At most 3 shoots at once. The flower opens at the lamp and stays 6 s. A root: 390 health, or one cut with the pick; while it drinks, the bloom heals 10 a second for each root; it grows again after 30 s. A lamp counts by its circle of light, your own Light too |
 | **The One That Got Away** | 22,000 health. Taut: more than 5 of the line out, and you pull away from it; then blows count double. Slack: it heals 40 a second. A post on the shore slows it by a third for 4 s, then the post breaks. Below 20 deep there is 10 s of air. No weapon is lost in the water |
+
+### Step 8
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| The Two Who Went Up | Tripwire | 0.8 | 100 | Their thread, 14 long, 1 above the floor, 12 a second across the room | 1.0 |
+| The Two Who Went Up | Sling | 0.9 | heavy 200 | One circles the other twice, each round 0.8 s, 5 to 8 away from the one who stands | 1.5, dizzy |
+| The Two Who Went Up | Catch | 0.6 | 100 | A line 12 long, 26 a second. Never when you are alone | 1.2 |
+| All About Me | Shine | 0.5 | 30 | Each second in its light. No second of safety after it, as with Burning | – |
+| All About Me | Look at Me | 2.0 | heavy 240 | Everywhere but in a moon's shadow, for 0.5 s | 1.5 |
+| All About Me | Temper | 0.8 | 120 | A moon 4 wide, straight, 20 a second. It is back on its ring after 4 s | 1.0 |
+| Shall We? | Waltz | 1.8 | 120 | Three rings, one on each beat, 12 a second. The gap is 45 degrees and goes 45 further each time | 1.2 |
+| Shall We? | Mirror | 1.8 | 120 | Nine splinters from the side of the picture that throws, 3 Blocks free between two, 16 a second, as far as the middle | 1.2 |
+| Shall We? | Ladies' Choice | 0.8 | heavy 240 | Three jumps on three beats, each 0.2 s early or late at most. Only a miss hurts | 2.0 |
+| Shall We? | Finale | 1.8 | 120 | Waltz and Mirror at once | 2.0 |
+| House Rules | Stamp | 1.0 | 120 | 5 wide in front of him, 3 high. Under NO SHOUTING 60 | 1.5 |
+| House Rules | Stamp for a broken rule | 0.8 | heavy 240 | 3 wide, on the place where you broke it, through any wall. Once a second at most | 1.0 |
+| House Rules | Sign | 2.0 | none | He reads it out. It hangs for 12 s at most | 2.0, while he reads |
+| The Keeper | Three Turns | 0.6 | 120 | Three blows, 3 far, one click of 0.6 s before each | 1.2 |
+| The Keeper | Reel In | 0.8 | 120 | A line 16 long and 1 wide, 30 a second, pulls you to them | 1.2 |
+| The Keeper | Hands | 1.2 | heavy 240 | Two hands, each 18 long and 1.5 wide, half a round in 2 s | 1.0 |
+| The Keeper | Once More | 1.0 | 120 | The places of their last three attacks, 0.8 s apart | 2.0 |
+| All Hands | Great hand | 1.2 | heavy 240 | Old Hush falls where it points, 6 wide | 1.2 |
+| All Hands | Small hand | 1.0 | 120 | Neverback runs past there along the rim, 3 high, 18 a second | 0.8 |
+| All Hands | Hands meet | 2.0 | heavy 240 | All three strike the half of the clock the hands point to | 2.5 |
+
+**What else each needs**
+
+| Boss | Number |
+|---|---|
+| **The Two Who Went Up** | 11,000 health together, the Knot 2,750. A Block they dig or place glows for 0.6 s first; 12 at once. Knot broken: the Tripwire is 8 long. One held away from the other: both a third slower, 5 s at most, once in 10 s. Alone only one of them attacks at a time |
+| **All About Me** | 15,500 health. Six moons, and the Brass Moon you bring is the seventh. Each shadow is 5 wide. **The next shadow is never more than 12 Blocks away.** Three moons within 10 degrees: eclipse, 8 s, once in 20 s. A placed Block gives shade for 3 s, but not from Look at Me. Outside the eclipse it can be hit from any shadow |
+| **Shall We?** | 15,000 health. One beat is 0.6 s; a dance is shown for 3 s, then comes its warning of three beats. In the Matinee the warning is half a beat shorter, 1.5 s. Jumps on the beat are judged by your own PC against its own music. A mirror broken out (110) throws nothing for the rest of the fight; at most half of them |
+| **House Rules** | 16,500 health. One sign above two thirds of his health, two above one third, then three. A sign pulled down: off for 10 s. His own stamp takes 1,650 from him (a tenth), then he sits for 5 s; once in 15 s. Alone he looks up only 3 s after you moved a sign. ONE AT A TIME changes the turn every 4 s; alone it never hangs |
+| **The Keeper** | 18,500 health, the Crank 4,625. The room goes back at two thirds and at one third of the health; the outlines show for 3 s before. Crank broken: no Three Turns, and Hands take 1.5 s for half a round. **On a thread nobody is caught by Reel In.** At 1 health they stop, and you hold out the thread |
+| **All Hands** | 19,500 health, three times 6,500. A hand held: 3 s alone, 1.5 s more for each friend; the strike then takes 650 from one of the others. **Each that is gone leaves one move,** with the damage of stage 8 (120): Old Hush his Toll, Neverback its Shed, the fish their Rain. Sizes as in section 10 and in `BellSettings.asset` |
