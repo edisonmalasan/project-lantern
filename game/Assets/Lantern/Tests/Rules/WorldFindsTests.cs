@@ -183,6 +183,7 @@ namespace Lantern.Tests.Rules
             foreach (byte[] bad in Damaged(good))
                 Refused(() => read.Unpack(bad));
             Refused(() => read.Unpack(Version(good, 2)));
+            Refused(() => read.Unpack(Changed(good, body => { body[0] = (byte)'x'; return body; })));
             Refused(() => read.Unpack(Changed(good, body => body.Concat(new byte[1]).ToArray())));
             Refused(() => read.Unpack(Changed(good, body => body.Take(body.Length - 1).ToArray())));
             // A count of chests that the bytes cannot hold.
@@ -235,6 +236,15 @@ namespace Lantern.Tests.Rules
             Refused(() => other.Unpack(Changed(good, body => body.Concat(new byte[1]).ToArray())));
             Refused(() => other.Unpack(Changed(good, body => body.Take(body.Length - 1).ToArray())));
             Assert.Throws<ArgumentNullException>(() => other.Unpack(null));
+            // An eleventh flame, as a changed game could write it: the count of flames follows the bad luck.
+            for (int x = 0; x < 8; x++)
+                anna.TakeFlame(Town, new Spot(x, 0));
+            byte[] ten = anna.Pack();
+            Refused(() => other.Unpack(Changed(ten, body =>
+            {
+                body[6 + BitConverter.ToInt32(body, 2)]++;
+                return body.Concat(Town.ToByteArray()).Concat(new byte[8]).ToArray();
+            })));
             CollectionAssert.AreEqual(before, other.Pack());
         }
     }

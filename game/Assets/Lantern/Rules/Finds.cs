@@ -190,7 +190,7 @@ namespace Lantern.Rules
                 loot.Coins = rolls.HowMany(PotCoinsLeast[place.Stage - 1], PotCoinsMost[place.Stage - 1], luck);
 
             int column = (int)place.Column;
-            PotRow[] rows = PotRows.Where(one => one.Step <= step && one.Weights[column] > 0).ToArray();
+            PotRow[] rows = PotRows.Where(one => one.Step <= step).ToArray();
             PotRow row = rows[rolls.OneOf(rows.Select(one => one.Weights[column]).ToArray())];
             if (row.What == FindThing.Light && lightIsFull)
             {

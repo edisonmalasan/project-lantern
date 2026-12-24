@@ -226,7 +226,7 @@ namespace Lantern.Tests.Rules
         public void AHundredThousandChestsGiveWhatTheSheetSays()
         {
             foreach ((FindPlace place, int step, bool firstWorld) in new[]
-                { (Finds.Roofline, 1, true), (Finds.UnderStreets, 1, true), (Finds.Roofline, 2, false) })
+                { (Finds.Roofline, 1, true), (Finds.UnderStreets, 1, true), (Finds.Roofline, 2, false), (Finds.UnderStreets, 2, false) })
             {
                 Rolls rolls = Fair(23 + step);
                 var chests = new List<(int Bars, Stack Material, Stack Fourth, bool Special)>(Rounds);
@@ -263,6 +263,14 @@ namespace Lantern.Tests.Rules
                     Average(amounts, row.Least, row.Most, $"{where}: {kind}");
                 }
             }
+        }
+
+        [Test]
+        public void BeforeStep2OnlyTheFirstWorldHasMetalInItsChests()
+        {
+            Loot loot = Finds.Chest(Finds.Roofline, 1, false, kind => true, new BadLuck(), new Rolls(below => below - 1), 0);
+
+            Assert.IsFalse(loot.Things.Any(stack => stack.Thing.Kind == ItemKind.BrassBar));
         }
 
         [Test]
@@ -385,6 +393,40 @@ namespace Lantern.Tests.Rules
             Near(oil, Rounds, 0.3, "Which row comes is not Luck.");
             // 2 on average, and with half the draws the higher of two: 2 + 0.5 * (22/9 - 2).
             Assert.AreEqual(2 + 0.5 * 4 / 9, scrap / (double)scrapPots, 0.03);
+        }
+
+        [Test]
+        public void GoodLuckGivesMoreOfEverythingInAChest()
+        {
+            Rolls rolls = Fair(19);
+            var chests = Enumerable.Range(0, Rounds)
+                .Select(_ => Finds.Chest(Finds.Roofline, 2, true, OwnsNothing, new BadLuck(), rolls, 50))
+                .Select(loot => (loot.Coins, Sorted: Sorted(loot, Finds.Roofline))).ToArray();
+            double Lamps() => chests.Where(chest => chest.Sorted.Fourth.Thing.Kind == ItemKind.Lamp).Average(chest => chest.Sorted.Fourth.Count);
+
+            // Half the draws take the higher of two, so the middle moves up by half of what that gains.
+            Assert.AreEqual(16 + 0.5 * (444.0 / 81 - 4), chests.Average(chest => chest.Coins), 0.05, "12 to 20 coins");
+            Assert.AreEqual(1.5 + 0.5 * 0.25, chests.Average(chest => chest.Sorted.Bars), 0.01, "1 to 2 bars");
+            Assert.AreEqual(4 + 0.5 * 4 / 9, chests.Average(chest => chest.Sorted.Material.Count), 0.02, "3 to 5");
+            Assert.AreEqual(4 + 0.5 * 4 / 9, Lamps(), 0.03, "3 to 5 lamps");
+
+            var pots = Enumerable.Range(0, Rounds).Select(_ => Finds.Pot(Finds.Roofline, 2, true, rolls, 50)).ToArray();
+            Assert.AreEqual(1.5 + 0.5 * 0.25, pots.Average(pot => pot.Coins), 0.01, "1 to 2 coins");
+            Assert.AreEqual(1.5 + 0.5 * 0.25, pots.Where(pot => pot.Things.Count == 1 && pot.Things[0].Thing.Kind == ItemKind.CandleWax)
+                .Average(pot => pot.Things[0].Count), 0.02, "1 to 2 candle wax");
+        }
+
+        [Test]
+        public void ARowIsChosenByItsWeight()
+        {
+            int[] drawn = new int[3];
+            for (int at = 0; at < 6; at++)
+                drawn[new Rolls(below => at % below).OneOf(new[] { 2, 0, 4 })]++;
+
+            CollectionAssert.AreEqual(new[] { 2, 0, 4 }, drawn);
+            Assert.Throws<ArgumentNullException>(() => Lucky.OneOf(null));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Lucky.OneOf(new[] { 3, -1 }));
+            Assert.Throws<ArgumentException>(() => Lucky.OneOf(new[] { 0, 0 }));
         }
 
         [Test]

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -74,8 +73,7 @@ namespace Lantern.Rules
             }
             var once = new HashSet<(Guid, Spot)>();
             for (int left = reader.ReadInt32(); left > 0; left--)
-                if (!once.Add(PackedRecord.ReadPlace(reader)))
-                    throw new InvalidDataException("A find is taken twice.");
+                once.Add(PackedRecord.ReadPlace(reader));
             return (opened, once);
         });
 

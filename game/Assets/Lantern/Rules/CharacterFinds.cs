@@ -50,8 +50,7 @@ namespace Lantern.Rules
                 throw new InvalidDataException($"Nobody uses {many} spare flames.");
             var taken = new HashSet<(Guid, Spot)>();
             for (; many > 0; many--)
-                if (!taken.Add(PackedRecord.ReadPlace(reader)))
-                    throw new InvalidDataException("A spare flame is taken twice.");
+                taken.Add(PackedRecord.ReadPlace(reader));
             return (counts, taken);
         });
     }
