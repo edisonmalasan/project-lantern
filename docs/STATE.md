@@ -32,12 +32,14 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` | Being built |
 | #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` | Being built. World and character files get version 4, once |
 | #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` | Being built |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | Being built |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` | Just started; #50 goes first |
 
 ### Next, in this order
 
 1. Falling and getting up in a dug World (#47): Gameplay Programmer, after #51.
-2. The rules of the Grumpy Box and the Doorknocker (#54), then the Walking Kettle (#56).
-3. What Host and Guest tell each other about the World: joining, Blocks, objects, Items ([#61](https://github.com/edisonmalasan/project-lantern/issues/61)), tested over a pretend slow line. Then the same for Mobs, the thread, weapons and Old Hush.
+2. The rules of the Walking Kettle (#56).
+3. After #61: the same messages for Mobs, the thread, weapons and Old Hush.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
 ## What only the user can do
