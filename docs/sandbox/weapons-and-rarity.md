@@ -715,5 +715,5 @@ The limit of 12 on one screen, and 3 attacking at once, holds always.
 
 - **Practice dummy:** hangs in your Base and shows the last hit, the damage for each second and the best ten seconds. It never drops anything and gives no Light.
 - **After a boss**, one line for each player, and never only damage: most Clean Hits, most Light given, most friends caught, longest swing.
-- **Pocket instruments** are not Accessories and take no slot. Keep them in the bag, and choose up to three to show: *Hour hand* (how long until midnight), *Plumb line* (depth), *Ribbon gauge* (speed), *Tally* (how many of this Mob).
+- **Pocket instruments** are not Accessories and take no slot. Keep them in the bag, and choose up to three to show: *Hour hand* (how long until midnight), *Plumb line* (depth), *Ribbon gauge* (speed), *Chalk Marks* (how many of this Mob).
 - **Your own small chest** opens from any cave with the *Luggage Ticket* (from Lost Property). Not while a boss is awake.

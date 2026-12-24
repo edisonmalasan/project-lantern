@@ -440,6 +440,20 @@ To see that the check works, I put in names I knew were taken (*Zenith*, *Lanter
 
 *Buried Pavilion, Courtyard Fountain, Dial Paint Caves, Salt Galleries, Lampcap Green*, the other chests and the six Biome chests have no page of that name on any of the 20 wikis.
 
+**The seventh round: [gear and growing](gear-and-growing.md) and [the second screens sheet](screens-two.md)**, 204 names, on the 20 wikis, in the text of Terraria's wiki and on Steam:
+
+| Name | Taken by, or why | Now |
+|---|---|---|
+| Mole Mitts | Zelda: an item with this name, also for digging | **Shovel Gloves** |
+| Tally | Terraria: the Tally Counter, which also counts beaten Mobs | **Chalk Marks** |
+| Grindstone | Terraria's Sharpening Station is found by it, also a placed helper. Also a Block in Minecraft | **Sharp Wheel** |
+| Rain Hat | Don't Starve: a hat against getting wet, just as ours. Also in Terraria | **Newspaper Hat** |
+| Confetti (the flask) | Terraria: a flask with the same joke, and an item of this name | **Paper Snow** |
+| Warm Window (placed helper) | One letter away from our season *Warm Windows* | **Lit Window** |
+| The Last Minute (difficulty) | Too close to our boss *The Little Minute*. We dropped it for a weapon once, for that reason | **Hardest** |
+
+*Kept, though a wiki has the name for something else:* Night Light, Moon Glass, Fuse, Hot Wax, Slippery, Prickly, Company, Family Reunion, Quiet Now, Bell Rope, Coffee Grinder, Plumb Bob, Quick Change, Head Count, Remembrance, The Burrower. I compared what they do from memory where I had not read the page. The other names have no page of their own on any of the 20 wikis.
+
 **Common words that others use too, and I keep:** Finders Keepers, Full House (now a weapon), Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Tall Order, This Side Up, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
 **The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
@@ -513,6 +527,8 @@ For anybody who reads an old issue or note. Anything not here kept its name.
 | Weapons of the later bosses | Hem → **Zip** (Hem is the tailor) · Bad News → **Page One** · Paper Boy → **Folded Boy** · Whopper → **Fish Story** · The Works → **The Whole Clock** · Corps de Ballet → **Back Row** · Snow Shovellers → **Shovel Men** · Merry-Go-Mace → **Wild Horse** |
 | Resident | Fuse → **Oops** |
 | Machines and building | Music box (the one that records) → **Tune Jar** · Silent box → **Silent Jar** · Negative (the coating) → **Swapped** · Gem lock → **Gem Keyhole** · Golf cup → **Buttonhole** · Silt ball → **Handful of silt** · Critter plate → **Paw plate** · Long lamps → **Home lamps** |
+| Gear | Mole Mitts → **Shovel Gloves** · Tally → **Chalk Marks** · Grindstone → **Sharp Wheel** · Rain Hat → **Newspaper Hat** · Confetti → **Paper Snow** · Warm Window → **Lit Window** |
+| Difficulty | The Last Minute → **Hardest** |
 | Chests | Sky chest → **Roof box** · mushroom basket → **lampcap basket** |
 | Summon | Relief Slip → **Go-Home Note** |
 | World Events | The Bailiffs → **The Movers** · A Falling Hour → **Falling Hour** · Spring Tide → **High Tide** · Rehearsal for Midnight → **Almost Midnight** · The Wrong Drum → **Toy March** · Sleepless Night → **The Long Dim** |
