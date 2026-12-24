@@ -26,7 +26,7 @@ Columns are for side `L` (2 to 207); on side `R` a place at `x`, `w` wide, stand
 
 | Piece | Wide | What it is | What you find |
 |---|---|---|---|
-| **White Stair** | 36 | A hill of frozen soil and ice up to row 222, steps of 3 at most, two hooks; a passage 4 high through its foot | A hut on top with **a chest** |
+| **White Stair** | 36 | A hill of frozen soil and ice up to row 222, steps of 3 at most, hooks up one face no more than 6 apart ([the Reel](world.md#the-reel-step-2) climbs it); a passage 4 high through its foot | A hut on top with **a chest** |
 | **Frozen fall and Ringing field** | 64 | The waterfall, 16 high, with its passage; beside it **the Ringing Wood's ground,** on either side of the fall (seed) | a niche of clear ice behind the fall; a small wood, 12 wide, that is not what it looks |
 | **Frozen lake** | 36 | Level ice 3 deep over a bed, one island with a fir. You slide | a boat frozen in, two pots |
 | **Old fir wood** | 28 | Firs 6 to 12 high with hooks, 7 to 9 apart, deep snow under them (Nine Breaths) | a fallen fir with a pot, heaps |
