@@ -10,6 +10,8 @@ namespace Lantern.Rules
         private const double LongestFlight = 30;
         // How far the batter may say the stone was from where the Host has it.
         private const float BatSlack = 2.5f;
+        // The furthest a note gets from where it starts.
+        private const float NoteReach = LowNote.Finds + LowNote.Through;
 
         private sealed class InAir
         {
@@ -63,9 +65,11 @@ namespace Lantern.Rules
             // The batter's weapon can get there, and the batter's PC means the same stone's place.
             var there = new Body(state.X, state.Y, 2 * Shot.Radius, 2 * Shot.Radius);
             Power power = weapon.Of(made.Blow.Strength);
-            bool shot = weapon.Style != HandStyle.Swing;
+            bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;
             float distance = shot ? FromFlight(made.Blow, power, there, now) : Gap(there, made.Blow.X, made.Blow.Y);
-            float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
+            // A note reaches as far as its line, a swing as far as its arm.
+            float reach = weapon.Style == HandStyle.Once ? NoteReach + LowNote.HalfBody : power.Reach * made.Blow.Size;
+            float most = (shot ? TargetRadius : reach) + Beyond;
             float across = x - state.X, upwards = y - state.Y;
             if (!(distance <= most && across * across + upwards * upwards <= BatSlack * BatSlack))
                 return HitRefusal.TooFar;
@@ -113,9 +117,28 @@ namespace Lantern.Rules
             return new HitAnswer(HitRefusal.None, SkipStone.Damage(stone.At(world, time).Skips), light);
         }
 
-        /// <summary>A player's PC says that a note of theirs struck.</summary>
-        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now) =>
-            throw new NotImplementedException();
+        /// <summary>A player's PC says that a note of theirs struck. The strength is the Host's own, from its Blocks.</summary>
+        public HitAnswer HitNote(int player, int use, int enemy, Body target, bool boss, World world, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return new HitAnswer(HitRefusal.UnknownUse);
+            if (made.Refusal != HitRefusal.None)
+                return new HitAnswer(made.Refusal);
+            if (Weapon.Find(made.Blow.Weapon).Style != HandStyle.Once)
+                return new HitAnswer(HitRefusal.UnknownUse);
+            if (made.Struck.Contains(enemy))
+                return new HitAnswer(HitRefusal.AlreadyHit);
+
+            NoteLine line = LowNote.Strike(world, made.Blow);
+            (float x, float y) = line.Path[0];
+            if (!(Gap(target, x, y) <= NoteReach + Beyond))
+                return new HitAnswer(HitRefusal.TooFar);
+
+            int light = made.Struck.Count == 0 ? 1 : 0;
+            made.Struck.Add(enemy);
+            return new HitAnswer(HitRefusal.None, line.DamageOn(world, target, boss), light);
+        }
 
         private void Throw(Blow blow, double now)
         {

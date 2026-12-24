@@ -216,7 +216,7 @@ namespace Lantern.Rules
                     Say(HandEventKind.Ready, readyAt);
                     // A remembered press, or a held button: holding repeats a swing and winds a bow. The candle's
                     // holding is its trick.
-                    if (remembered || held && weapon.Style != HandStyle.Candle)
+                    if (remembered || held && weapon.Style != HandStyle.Candle && weapon.Style != HandStyle.Once)
                         Begin(readyAt);
                 }
                 else if (glowAt <= now + Same)

@@ -129,8 +129,8 @@ namespace Lantern.Rules
                 return new HitAnswer(made.Refusal);
 
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
-            // A stone's hits are told with their flight: HitStone.
-            if (weapon.Style == HandStyle.Throw)
+            // A stone's hits are told with their flight, HitStone; a note's strength depends on the Blocks, HitNote.
+            if (weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once)
                 return new HitAnswer(HitRefusal.UnknownUse);
             bool shot = weapon.Style != HandStyle.Swing;
             if (made.Struck.Contains(enemy) || shot && (made.Struck.Count > 0 || made.Stuck))

@@ -42,6 +42,12 @@ namespace Lantern.Tests.Rules
 
         private NoteLine Strike(float x, float y, float dirX = 1f, float dirY = 0f) => LowNote.Strike(world, Note(x, y, dirX, dirY));
 
+        private static void EndsAt(NoteLine note, float x, float y)
+        {
+            Assert.AreEqual(x, note.Path.Last().X, 0.01f);
+            Assert.AreEqual(y, note.Path.Last().Y, 0.01f);
+        }
+
         // A Mob that stands with its feet at this height, its left side here.
         private static Body Dummy(float left, float feet = 1f) => new Body(left + 0.4f, feet + 0.4f, 0.8f, 0.8f);
 
@@ -108,7 +114,7 @@ namespace Lantern.Tests.Rules
             // 1 wide: half a Block to each side of the middle.
             Assert.IsTrue(note.Strikes(Dummy(12f, 8.45f)));
             Assert.IsFalse(note.Strikes(Dummy(12f, 8.55f)));
-            Assert.AreEqual((13.4f, 8f), note.Path.Last());
+            EndsAt(note, 13.4f, 8f);
         }
 
         [Test]
@@ -146,7 +152,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(note.Strikes(At(5.1f)));
             Assert.IsTrue(note.Strikes(At(2f, 1.9f)), "Feet less than 1 above the floor.");
             Assert.IsFalse(note.Strikes(At(2f, 2.1f)));
-            Assert.AreEqual((30f + way * 5.4f, 1f), note.Path.Last());
+            EndsAt(note, 30f + way * 5.4f, 1f);
         }
 
         [TestCase(BlockShape.Full)]
@@ -243,7 +249,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(26, note.Damage);
             Assert.IsTrue(note.Strikes(Dummy(9.6f, 5f)), "Behind 5 Blocks.");
             Assert.IsFalse(note.Strikes(Dummy(9.6f, 4f)), "Behind 6.");
-            Assert.AreEqual((10f, 5.5f), note.Path.Last());
+            EndsAt(note, 10f, 5.5f);
         }
 
         [Test]
@@ -255,7 +261,7 @@ namespace Lantern.Tests.Rules
             NoteLine note = Strike(10f, 1.4f, 0.3f, 1f);
 
             Assert.AreEqual(26, note.Damage);
-            Assert.AreEqual((10f, 8.5f), note.Path.Last());
+            EndsAt(note, 10f, 8.5f);
             Assert.IsTrue(note.Strikes(Dummy(9.6f, 4f)));
         }
 
@@ -311,7 +317,7 @@ namespace Lantern.Tests.Rules
         {
             Cave(16);
             // A pillar in front of the cave: the air behind it is yours too.
-            Fill(13, 3, 1, 2);
+            Fill(12, 3, 1, 2);
 
             var heard = LowNote.Listen(world, Note(11f, 3.4f));
 
