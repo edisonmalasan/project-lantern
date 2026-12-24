@@ -108,7 +108,7 @@ So the stronger light wins, softly. (My first rule took the larger number for re
 - **They must be two numbers.** `Light` as it is gives only the stronger of both, and then nobody can tell cool day from warm lamp. Two of them, one without lamps and one with daylight 0, would do it. How it is built is the Lead Programmer's choice.
 - **Every lamp and every player's light has the one Lamp colour** for now. A player's own colour is only in the soft glow round them.
 - **After that, and not part of M:** the soft shadow of the ground on a back wall (down to x 0.26 right at the ground), and the ground sinking into ink from half a Block inside. That ink is the same in any light.
-- **M is 1 for what shines by itself** (layer *own light*), for Lantern Spirits and for warnings: shown as in the file. The view behind has its own three numbers for the Dim, [below](#the-bright-and-the-dim).
+- **M is 1 for what shines by itself** (layer *own light*), for Lantern Spirits, **for what a Lantern Spirit holds, throws or shoots,** and for warnings: shown as in the file, also in the dark. What has been put down takes the light of its place again: a planted Street Lamp's post, the Grumpy Box, the Walking Kettle, dust. The view behind has its own three numbers for the Dim, [below](#the-bright-and-the-dim).
 
 **One example to test against.** `look/step-1/ground-stone.png`, the pixel 400 from the left and 300 from the top, both counted from 0. In the file it is 75, 90, 97. As ground, not sunk into ink:
 
