@@ -1,0 +1,93 @@
+# The Dim's Mobs come little by little (#67). How this works: tools/break_rules.py
+
+[[break]]
+name = "dim falls: a fourth from second 10"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'dimness >= FourthFrom ? 4 : 3'
+new = '3'
+
+[[break]]
+name = "dim falls: not before second 10"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'FourthFrom = 1f / 3'
+new = 'FourthFrom = 0.3f'
+
+[[break]]
+name = "dim falls: at second 10 itself"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'dimness >= FourthFrom'
+new = 'dimness > FourthFrom'
+
+[[break]]
+name = "dim falls: a fifth from second 20"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'dimness >= FifthFrom ? 5 : '
+new = ''
+
+[[break]]
+name = "dim falls: not before second 20"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'FifthFrom = 2f / 3'
+new = 'FifthFrom = 0.65f'
+
+[[break]]
+name = "dim falls: at second 20 itself"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'dimness >= FifthFrom'
+new = 'dimness > FifthFrom'
+
+[[break]]
+name = "dim falls: a player brings how dark it is"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'Dimness = dimness;'
+new = 'Dimness = 1;'
+
+[[break]]
+name = "dim falls: the room asks how dark it is"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'friends, players[player].Dimness);'
+new = 'friends);'
+
+[[break]]
+name = "dim falls: the wait grows shorter"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = ' + (DimEvery - LitEvery) * player.Dimness'
+new = ''
+
+[[break]]
+name = "dim falls: not the whole way at once"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = '(DimEvery - LitEvery) * player.Dimness'
+new = '(DimEvery - LitEvery)'
+
+[[break]]
+name = "dim falls: the Mobs of the dark wait"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = ' || place == MobPlace.DimOrUnderground && dimness < DarkOnesFrom'
+new = ''
+
+[[break]]
+name = "dim falls: not before second 15"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'DarkOnesFrom = 0.5f'
+new = 'DarkOnesFrom = 0.45f'
+
+[[break]]
+name = "dim falls: at second 15 itself"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'dimness < DarkOnesFrom'
+new = 'dimness <= DarkOnesFrom'
+
+# These two stood in mobs-2.toml and mobs.toml, and their lines have changed.
+
+[[break]]
+name = "Mobs of the dark stay off the lit surface"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'place == MobPlace.LitSurface || '
+new = ''
+
+[[break]]
+name = "5 in the Dim or underground"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'dimness >= FifthFrom ? 5 :'
+new = 'dimness >= FifthFrom ? 4 :'

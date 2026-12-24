@@ -59,8 +59,8 @@ namespace Lantern.Rules
             MidpointRounding.AwayFromZero);
 
         /// <summary>
-        /// What the surface counts as, for how many Mobs come and which (Mob.MayComeIn). It does not wait for the
-        /// picture: the Dim's Mobs come from its first moment.
+        /// What the surface counts as, for how many Mobs come and which. Give Dimness with it, to PlayerThere and
+        /// Mob.MayComeIn: the Dim's Mobs come little by little as it gets dark, and the Bright's rules at once.
         /// </summary>
         public MobPlace SurfacePlace => IsDim ? MobPlace.DimOrUnderground : MobPlace.LitSurface;
 
