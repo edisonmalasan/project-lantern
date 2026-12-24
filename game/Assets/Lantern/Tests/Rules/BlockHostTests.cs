@@ -45,7 +45,7 @@ namespace Lantern.Tests.Rules
             BlockAnswer placed = host.Decide(Wick, Place(6, BlockKind.Timber, BlockShape.Half), Player, Nobody);
             Assert.AreEqual((Refusal.None, BlockKind.None, BlockShape.Full), (placed.Refusal, placed.CameOut, placed.CameOutShape));
 
-            BlockAnswer answer = host.Decide(Wick, Dig(7), Player, Nobody);
+            BlockAnswer answer = host.Decide(Wick, BlockRequest.Dig(7, Ground, Player.X, Player.Y, 1, world[Ground]), Player, Nobody);
             Assert.AreEqual((BlockKind.Timber, BlockShape.Platform), (answer.CameOut, answer.CameOutShape));
         }
 

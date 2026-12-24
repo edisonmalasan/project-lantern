@@ -141,6 +141,16 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
+### Objects in the World
+
+Everything that stands in a World and is no Block is a `WorldObject` in its `WorldObjects`: what the World maker set and what players put down. What is true for each kind is in the table in `ObjectType.cs`. The game does not show them yet.
+
+- Only the Host decides: `ObjectHost` for putting down, taking away and doors, `BlockHost` for digging. Give `BlockHost` the objects and the `LooseItems`, or nothing drops.
+- `new SavedWorld(id, name, made)` makes a new World with its objects and Plan.
+- A Guest gets the objects with their Chunk. After any change among them, also in a chest, send `WorldObjects.Pack(chunk)` to those who have that Chunk; their PC calls `ArrivedChunks.ReceiveObjects`.
+- The numbers behind `ObjectKind` and the bytes of `PackedObjects` are in saved Worlds: add new kinds at the end.
+- A new character's bag comes from `Bag.ToStartWith()`. A better tool goes on by itself in `Bag.Add`.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.

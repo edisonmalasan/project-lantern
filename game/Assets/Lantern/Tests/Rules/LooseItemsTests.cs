@@ -201,7 +201,11 @@ namespace Lantern.Tests.Rules
         }
 
         private static int Carried(Bag bag, Thing thing) =>
-            Enumerable.Range(0, Bag.Places).Where(place => !bag[place].IsNothing && bag[place].Thing == thing).Sum(place => bag[place].Count);
+            Enumerable.Range(0, Bag.Places).Where(place => !bag[place].IsNothing && bag[place].Thing == thing).Sum(place => bag[place].Count)
+                + WornBy(bag).Count(stack => stack.Thing == thing);
+
+        private static IEnumerable<Stack> WornBy(Bag bag) =>
+            new[] { Tool.Pick, Tool.Axe, Tool.Hammer }.Where(tool => bag.Worn(tool) != null).Select(tool => new Stack(bag.Worn(tool), 1));
 
         /// <summary>
         /// Four players do anything at all, with wrong numbers too, and after each step every item is counted.
@@ -286,7 +290,7 @@ namespace Lantern.Tests.Rules
                 }
 
                 Dictionary<Thing, long> found = things.ToDictionary(thing => thing, thing => 0L);
-                foreach (Stack stack in bags.SelectMany(b => Enumerable.Range(0, Bag.Places).Select(place => b[place])).Concat(loose.Ids.Select(i => loose[i])))
+                foreach (Stack stack in bags.SelectMany(b => Enumerable.Range(0, Bag.Places).Select(place => b[place]).Concat(WornBy(b))).Concat(loose.Ids.Select(i => loose[i])))
                     if (!stack.IsNothing)
                         found[stack.Thing] += stack.Count;
                 foreach (Thing each in things)

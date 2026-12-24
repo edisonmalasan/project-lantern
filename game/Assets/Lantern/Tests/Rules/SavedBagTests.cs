@@ -94,7 +94,7 @@ namespace Lantern.Tests.Rules
         [TestCase("51 50", ExpectedResult = false, Description = "not in order")]
         public bool EachToolIsWornOnceInOrder(string kinds)
         {
-            byte[] tools = kinds.Split(' ').SelectMany(kind => new byte[] { byte.Parse(kind), 0, 1, 0, 0, 0 }).ToArray();
+            byte[] tools = kinds.Split(' ').SelectMany(kind => new byte[] { byte.Parse(kind), 0, (byte)Item.Of((ItemKind)int.Parse(kind)).Stage, 0, 0, 0 }).ToArray();
             byte[] Bytes(int count) => Closed(new byte[] { (byte)'B', 2, 0, (byte)count }.Concat(tools).ToArray());
             AssertRefused(Bytes(tools.Length / 6 + 1), "one is missing");
             AssertRefused(Bytes(tools.Length / 6 - 1), "one too many");

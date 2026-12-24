@@ -12,7 +12,7 @@ namespace Lantern.Tests.Rules
     /// </summary>
     public sealed class WorldRandomTests
     {
-        private const int Players = 4, Width = 40, Height = 14, Steps = 4000;
+        private const int Players = 4, Width = 40, Height = 14, Steps = 20_000;
         private static readonly Guid Id = new Guid("0f8fad5b-d9cb-469f-a165-70867728950e");
         private static readonly Tool[] Tools = { Tool.Pick, Tool.Axe, Tool.Hammer };
 
@@ -30,12 +30,12 @@ namespace Lantern.Tests.Rules
             {
                 for (int y = 0; y < 4; y++)
                     world[new Spot(x, y)] = new Block(AnyOf(ground), wall: WallKind.Stone);
-                world[new Spot(x, 7)] = x % 8 < 5 ? new Block(BlockKind.Timber, BlockShape.Platform) : new Block(BlockKind.Stone);
+                world[new Spot(x, 6)] = x % 8 < 5 ? new Block(BlockKind.Timber, BlockShape.Platform) : new Block(BlockKind.Stone);
                 world[new Spot(x, 11)] = new Block(AnyOf(ground));
             }
             var ofTheWorld = new List<WorldObject>
             {
-                new WorldObject(ObjectKind.Tree, new Spot(3, 4), 3), new WorldObject(ObjectKind.Lamp, new Spot(9, 4)),
+                new WorldObject(ObjectKind.Tree, new Spot(3, 4), 2), new WorldObject(ObjectKind.Lamp, new Spot(9, 4)),
                 new WorldObject(ObjectKind.Chest, new Spot(14, 4)), new WorldObject(ObjectKind.Pot, new Spot(20, 4)),
                 new WorldObject(ObjectKind.Hook, new Spot(25, 9)), new WorldObject(ObjectKind.StreetLamp, new Spot(30, 1))
             };
@@ -175,10 +175,12 @@ namespace Lantern.Tests.Rules
                         WorldObject[] near = objects.All.Where(it => it.Spots.Any(at.Reaches)).ToArray();
                         if (near.Length == 0)
                             break;
-                        WorldObject it = AnyOf(near);
-                        if (random.Next(3) == 0)
+                        WorldObject door = Array.Find(near, one => one.Kind == ObjectKind.Door), it = AnyOf(near);
+                        if (door != null)
+                            Did("used a door", host.Decide(player, ObjectRequest.UseDoor(++number, door.Spot, at.X, at.Y, !door.IsOpen), at, new Body[0], bag, characters[player]).Refusal == Refusal.None);
+                        if (random.Next(5) == 0)
                         {
-                            Did("used a door", host.Decide(player, ObjectRequest.UseDoor(++number, it.Spot, at.X, at.Y, random.Next(2) == 0), at, new Body[0], bag, characters[player]).Refusal == Refusal.None);
+                            Did("asked another thing to be a door", host.Decide(player, ObjectRequest.UseDoor(++number, it.Spot, at.X, at.Y, random.Next(2) == 0), at, new Body[0], bag, characters[player]).Refusal == Refusal.None);
                             break;
                         }
                         Refusal taken = host.Decide(player, ObjectRequest.Take(++number, it.Spot, at.X, at.Y, it.Kind), at, new Body[0], bag, characters[player]).Refusal;

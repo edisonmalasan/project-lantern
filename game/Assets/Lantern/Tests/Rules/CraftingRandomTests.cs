@@ -263,7 +263,7 @@ namespace Lantern.Tests.Rules
                             Did("marked", bag.Mark(from, seen, random.Next(3) == 0));
                         else if (random.Next(8) == 0)
                             bag.Sort();
-                        else if (random.Next(6) == 0)
+                        else if (random.Next(3) == 0)
                         {
                             int[] inBag = Enumerable.Range(1, Bag.Places - 1).Where(place => !bag[place].IsNothing && Item.Of(bag[place].Kind).Tool != Tool.None).ToArray();
                             from = inBag.Length == 0 ? from : AnyOf(inBag);
