@@ -632,6 +632,40 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // Between two Spots as well: on its way up, down or aside. The middle of its body is that far from its place.
+        [TestCase(0, 0.45f, 161, 0)]
+        [TestCase(0, 0.45f, 162, 0)]
+        [TestCase(0, -0.45f, 161, -2)]
+        [TestCase(0.49f, 0, 163, -1)]
+        [TestCase(-0.49f, 0, 160, -1)]
+        public void ADiggerIsBuriedOnlyWithItsWholeBody(float aside, float up, int openX, int openRow)
+        {
+            for (int x = 159; x <= 164; x++)
+                for (int y = Ground - 3; y <= Ground + 1; y++)
+                    truth[new Spot(x, y)] = new Block(BlockKind.MeadowSoil);
+            Body place = Mob.Of(MobKind.ChimneyMole).BodyAt(new Spot(161, Ground - 1));
+            var still = new MobState(MobKind.ChimneyMole, place.X, place.Y, true);
+            MobState moves = still.At(place.X + aside, place.Y + up, true);
+            Assert.IsTrue(SiltDiver.IsBuried(truth, still));
+            Assert.IsTrue(SiltDiver.IsBuried(truth, moves));
+            truth[new Spot(openX, Ground + openRow)] = default;
+            Assert.IsTrue(SiltDiver.IsBuried(truth, still), "It only lies beside the hole.");
+            Assert.IsFalse(SiltDiver.IsBuried(truth, moves), "It looks out.");
+        }
+
+        [Test]
+        public void ADiggerHalfOutOfTheGroundIsHit()
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mole = Buried(MobKind.ChimneyMole, BlockKind.MeadowSoil);
+            Mobs.Set(mole, Mobs[mole].At(Mobs[mole].X, Mobs[mole].Y + 0.45f, true));
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(mole));
+            Fight(0.3);
+            CollectionAssert.AreEqual(new[] { HitRefusal.None }, Whys(answers));
+        }
+
         [Test]
         public void WhoeverCannotDigIsHitAlsoInLooseGround()
         {
