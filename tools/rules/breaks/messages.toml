@@ -131,7 +131,7 @@ new = ''
 [[break]]
 name = "all that moves counts for every thing"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = 'moving.Values.Count(other => other == thing)'
+old = 'moving.Values.Count(other => other.Used == thing)'
 new = 'moving.Count'
 
 [[break]]
@@ -325,39 +325,41 @@ new = 'refusal = Refusal.None;'
 name = "a put object moves too late"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
-            moving.Add(number, thing);
-            Send(MessageKind.PutObject'''
-new = '            Send(MessageKind.PutObject'
+            if (moves != null)
+                moving.Add(number, moves);
+            Send(kind, number, player, holds);
+'''
+new = '''
+            Send(kind, number, player, holds);
+            if (moves != null)
+                moving.Add(number, moves);
+'''
 
 [[break]]
 name = "a placed Block does not move"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
-            moving.Add(number, thing);
-            Send(MessageKind.Place,'''
-new = '            Send(MessageKind.Place,'
+                writer.Write((byte)shape);
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            }, Used(thing, bagPlace));'''
+new = '''
+                writer.Write((byte)shape);
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            }, null);'''
 
 [[break]]
 name = "what is done still moves"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = '''
-                moving.Remove(number);
-'''
-new = ''
-
-[[break]]
-name = "what was picked up is still asked for"
-file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = '''
-                pickingUp.Remove(number);
-'''
-new = ''
+old = 'moving.Remove(Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoRoom))).Item1);'
+new = 'Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoRoom)));'
 
 [[break]]
 name = "one picks up twice"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
-            if (pickingUp.ContainsValue(id))
+            if (IsPickingUp(id))
                 return Refusal.NotYet;
 '''
 new = ''
@@ -1298,3 +1300,175 @@ name = "the Host's own player waits to be seen"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = 'guest.See(there, clock);'
 new = ''
+
+[[break]]
+name = "nothing shows as moving in the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Changes(Lantern.Rules.Place.InBag(bagPlace))'
+new = 'false'
+
+[[break]]
+name = "every chest shows as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Chest == chest && one.Changes'
+new = 'one.Changes'
+
+[[break]]
+name = "nothing shows as moving in a chest"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Changes(Lantern.Rules.Place.InChest(place))'
+new = 'false'
+
+[[break]]
+name = "what is asked for does not show as picked up"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Loose == id'
+new = 'false'
+
+[[break]]
+name = "no recipe shows as being made"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'one.Recipe == recipe'
+new = 'false'
+
+[[break]]
+name = "every place of the bag shows as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = '!place.IsInChest && places.Contains(place.Number)'
+new = '!place.IsInChest'
+
+[[break]]
+name = "every place shows as moving with a chest open"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'place => places.Contains(place) }'
+new = 'place => true }'
+
+[[break]]
+name = "a mark shows as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = '''
+                    return null;
+'''
+new = '''
+                    return new Moving { Chest = chest, Changes = place => true };
+'''
+
+[[break]]
+name = "sorting a chest shows the bag as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'Changes = place => place.IsInChest };'
+new = 'Changes = place => true };'
+
+[[break]]
+name = "a wish for all shows only the chest as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.Moving.cs"
+old = 'return new Moving { Chest = chest, Changes = place => true };'
+new = 'return new Moving { Chest = chest, Changes = place => place.IsInChest };'
+
+[[break]]
+name = "a thing between bag and chest does not show as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '            }, Moving.Between(spot, from, to));'
+new = '            });'
+
+[[break]]
+name = "a thing sent across does not show as moving"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '            }, Moving.Between(spot, from));'
+new = '            });'
+
+[[break]]
+name = "a wish for the whole chest does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '            }, MovedBy(wish, spot));'
+new = '            });'
+
+[[break]]
+name = "a move in the bag does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '            }, Moving.InBag(from, to));'
+new = '            });'
+
+[[break]]
+name = "only one end of a move in the bag shows"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = 'Moving.InBag(from, to)'
+new = 'Moving.InBag(from)'
+
+[[break]]
+name = "sorting the bag does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = ', new Moving { Changes = place => !place.IsInChest });'
+new = ');'
+
+[[break]]
+name = "making does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = ', new Moving { Recipe = recipe });'
+new = ');'
+
+[[break]]
+name = "an upgrade does not show at its recipe"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            moves.Recipe = recipe;
+'''
+new = ''
+
+[[break]]
+name = "an upgrade does not show in the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            Moving moves = Moving.InBag(bagPlace);
+            moves.Recipe'''
+new = '''
+            var moves = new Moving();
+            moves.Recipe'''
+
+[[break]]
+name = "a throw does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+                writer.Write(toY);
+            }, Moving.InBag(bagPlace));'''
+new = '''
+                writer.Write(toY);
+            });'''
+
+[[break]]
+name = "putting a tool on does not show"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            Ask(MessageKind.Wear, player, writer =>
+            {
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            }, Moving.InBag(bagPlace));'''
+new = '''
+            Ask(MessageKind.Wear, player, writer =>
+            {
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+            });'''
+
+[[break]]
+name = "what is placed does not show in the bag"
+file = "game/Assets/Lantern/Rules/WorldGuest.cs"
+old = '''
+            Moving moves = Moving.InBag(bagPlace);
+            moves.Used'''
+new = '''
+            var moves = new Moving();
+            moves.Used'''
+
+[[break]]
+name = "who was never seen gets no answer"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'if (stay != guest.Stay'
+new = 'if (guest.Seen == null || stay != guest.Stay'
+
+[[break]]
+name = "who was never seen may reach all"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'new Body(float.NaN, float.NaN, 0, 0)'
+new = 'new Body(x, y, 0, 0)'

@@ -72,11 +72,15 @@ namespace Lantern.Rules
                 ForgetWhereTheyWere(now);
             }
 
-            /// <summary>Of all places where the Host saw them a moment ago, the nearest to this one.</summary>
+            /// <summary>
+            /// Of all places where the Host saw them a moment ago, the nearest to this one. Before it has seen them at
+            /// all they are nowhere, which is too far from everything.
+            /// </summary>
             public Body SeenNear(float x, float y, double now)
             {
                 ForgetWhereTheyWere(now);
-                return seen.Select(one => one.Body).OrderBy(body => (body.X - x) * (body.X - x) + (body.Y - y) * (body.Y - y)).First();
+                return seen.Select(one => one.Body).OrderBy(body => (body.X - x) * (body.X - x) + (body.Y - y) * (body.Y - y))
+                    .DefaultIfEmpty(new Body(float.NaN, float.NaN, 0, 0)).First();
             }
 
             // They were at each place until they were at the next.
@@ -331,7 +335,7 @@ namespace Lantern.Rules
             // The whole message is read before anything is done, also before its number counts.
             (ushort stay, int number, float x, float y, Action<Asked> does) = Messages.ReadAll(reader, r =>
                 (r.ReadUInt16(), r.ReadInt32(), r.ReadSingle(), r.ReadSingle(), ReadWish(kind, r)));
-            if (guest.Seen == null || stay != guest.Stay || number <= guest.LastRequest)
+            if (stay != guest.Stay || number <= guest.LastRequest)
                 return;
             guest.LastRequest = number;
             guest.SaveUp(clock);

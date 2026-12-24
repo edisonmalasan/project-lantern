@@ -33,11 +33,6 @@ namespace Lantern.Rules
         private ushort stay;
         private int lastNumber;
         private BlockGuess guess;
-        // What was placed here and not answered yet, by the number of the request. It still lies in the bag.
-        private readonly Dictionary<int, Thing> moving = new Dictionary<int, Thing>();
-
-        // What was asked to be picked up, by the number of the request.
-        private readonly Dictionary<int, int> pickingUp = new Dictionary<int, int>();
         private readonly Dictionary<int, LooseThing> loose = new Dictionary<int, LooseThing>();
 
         /// <summary>send takes the bytes to the Host, on one reliable way that keeps the order.</summary>
@@ -134,15 +129,13 @@ namespace Lantern.Rules
                 : Placing.MayPlace(World, spot, kind, shape, player, others, Objects.IsProtected);
             if (refusal != Refusal.None)
                 return refusal;
-            int number = guess != null ? request.Number : NextNumber();
-            moving.Add(number, thing);
-            Send(MessageKind.Place, number, player, writer =>
+            Ask(MessageKind.Place, guess != null ? request.Number : NextNumber(), player, writer =>
             {
                 Messages.Write(writer, spot);
                 writer.Write((byte)shape);
                 writer.Write((byte)bagPlace);
                 PackedBag.Write(writer, thing);
-            });
+            }, Used(thing, bagPlace));
             return Refusal.None;
         }
 
@@ -163,15 +156,12 @@ namespace Lantern.Rules
                 : Objects.MayPlace(type.Kind, spot, player, others);
             if (refusal != Refusal.None)
                 return refusal;
-            // First, for the Host's own player has the answer before Send is over.
-            int number = NextNumber();
-            moving.Add(number, thing);
-            Send(MessageKind.PutObject, number, player, writer =>
+            Ask(MessageKind.PutObject, player, writer =>
             {
                 Messages.Write(writer, spot);
                 writer.Write((byte)bagPlace);
                 PackedBag.Write(writer, thing);
-            });
+            }, Used(thing, bagPlace));
             return Refusal.None;
         }
 
@@ -216,7 +206,7 @@ namespace Lantern.Rules
                 Messages.WriteSeen(writer, Seen(spot, from));
                 Messages.WriteSeen(writer, Seen(spot, to));
                 writer.Write(half);
-            });
+            }, Moving.Between(spot, from, to));
             return Refusal.None;
         }
 
@@ -232,7 +222,7 @@ namespace Lantern.Rules
                 Messages.Write(writer, spot);
                 Messages.Write(writer, from);
                 PackedBag.Write(writer, Seen(spot, from));
-            });
+            }, Moving.Between(spot, from));
             return Refusal.None;
         }
 
@@ -244,7 +234,7 @@ namespace Lantern.Rules
             {
                 Messages.Write(writer, spot);
                 writer.Write((byte)wish);
-            });
+            }, MovedBy(wish, spot));
             return Refusal.None;
         }
 
@@ -260,7 +250,7 @@ namespace Lantern.Rules
                 writer.Write((byte)to);
                 PackedBag.Write(writer, thing);
                 writer.Write(half);
-            });
+            }, Moving.InBag(from, to));
             return Refusal.None;
         }
 
@@ -289,7 +279,7 @@ namespace Lantern.Rules
             {
                 writer.Write((byte)bagPlace);
                 PackedBag.Write(writer, thing);
-            });
+            }, Moving.InBag(bagPlace));
             return Refusal.None;
         }
 
@@ -297,7 +287,7 @@ namespace Lantern.Rules
         {
             if (!IsIn)
                 return Refusal.Changed;
-            Ask(MessageKind.SortBag, player, writer => { });
+            Ask(MessageKind.SortBag, player, writer => { }, new Moving { Changes = place => !place.IsInChest });
             return Refusal.None;
         }
 
@@ -306,7 +296,7 @@ namespace Lantern.Rules
         {
             if (!IsIn || recipe < 0 || recipe >= Recipe.All.Count)
                 return Refusal.Changed;
-            Ask(MessageKind.Make, player, writer => writer.Write((ushort)recipe));
+            Ask(MessageKind.Make, player, writer => writer.Write((ushort)recipe), new Moving { Recipe = recipe });
             return Refusal.None;
         }
 
@@ -316,12 +306,14 @@ namespace Lantern.Rules
             Thing thing = Seen(bagPlace);
             if (!IsIn || recipe < 0 || recipe >= Recipe.All.Count || thing == null)
                 return Refusal.Changed;
+            Moving moves = Moving.InBag(bagPlace);
+            moves.Recipe = recipe;
             Ask(MessageKind.Upgrade, player, writer =>
             {
                 writer.Write((ushort)recipe);
                 writer.Write((byte)bagPlace);
                 PackedBag.Write(writer, thing);
-            });
+            }, moves);
             return Refusal.None;
         }
 
@@ -338,7 +330,7 @@ namespace Lantern.Rules
                 writer.Write((ushort)Math.Min(count, character.Bag[bagPlace].Count));
                 writer.Write(toX);
                 writer.Write(toY);
-            });
+            }, Moving.InBag(bagPlace));
             return Refusal.None;
         }
 
@@ -350,13 +342,11 @@ namespace Lantern.Rules
         {
             if (!loose.TryGetValue(id, out LooseThing it))
                 return Refusal.NothingThere;
-            if (pickingUp.ContainsValue(id))
+            if (IsPickingUp(id))
                 return Refusal.NotYet;
             if (character.Bag.Copy().Add(it.Stack) == it.Stack)
                 return Refusal.NoRoom;
-            int number = NextNumber();
-            pickingUp.Add(number, id);
-            Send(MessageKind.PickUp, number, player, writer => writer.Write(id));
+            Ask(MessageKind.PickUp, player, writer => writer.Write(id), new Moving { Loose = id });
             return Refusal.None;
         }
 
@@ -372,13 +362,29 @@ namespace Lantern.Rules
         {
             Bag bag = character.Bag;
             int have = Enumerable.Range(0, Bag.Places).Where(place => bag[place].Thing == thing).Sum(place => bag[place].Count);
-            return moving.Values.Count(other => other == thing) < have;
+            return moving.Values.Count(other => other.Used == thing) < have;
         }
 
         // One rising number for all that is asked.
         private int NextNumber() => ++lastNumber;
 
-        private void Ask(MessageKind kind, Body player, Action<BinaryWriter> holds) => Send(kind, NextNumber(), player, holds);
+        private void Ask(MessageKind kind, Body player, Action<BinaryWriter> holds, Moving moves = null) =>
+            Ask(kind, NextNumber(), player, holds, moves);
+
+        private void Ask(MessageKind kind, int number, Body player, Action<BinaryWriter> holds, Moving moves)
+        {
+            // First, for the Host's own player has the answer before Send is over.
+            if (moves != null)
+                moving.Add(number, moves);
+            Send(kind, number, player, holds);
+        }
+
+        private static Moving Used(Thing thing, int bagPlace)
+        {
+            Moving moves = Moving.InBag(bagPlace);
+            moves.Used = thing;
+            return moves;
+        }
 
         private void Send(MessageKind kind, int number, Body player, Action<BinaryWriter> holds) =>
             send(Messages.WriteRequest(kind, stay, number, player.X, player.Y, holds));
@@ -428,11 +434,7 @@ namespace Lantern.Rules
             else if (kind == MessageKind.Objects)
                 TakeObjects(reader);
             else if (kind == MessageKind.Done)
-            {
-                int number = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoRoom))).Item1;
-                moving.Remove(number);
-                pickingUp.Remove(number);
-            }
+                moving.Remove(Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoRoom))).Item1);
             else if (kind == MessageKind.Loose)
                 HearOfLoose(reader);
             else if (kind == MessageKind.VisitSaved)
