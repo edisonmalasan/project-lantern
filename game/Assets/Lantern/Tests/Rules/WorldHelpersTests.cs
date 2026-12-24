@@ -274,8 +274,10 @@ namespace Lantern.Tests.Rules
             friend.Guest.Kick(blow.Use, reed.Player, friend.Body);
             Fight(0.5);
             Assert.AreEqual(HelperMood.Flies, friend.Guest.Helpers[reed.Player].Mood);
-            AssertTheSameKettle(friend, reed);
             CollectionAssert.AreEqual(new[] { (WeaponAsk.Kick, blow.Use, HitRefusal.TooLate) }, refused);
+            // In flight a friend sees it behind; once it stands again they see it there.
+            Fight(3);
+            AssertTheSameKettle(friend, reed);
         }
 
         [Test]
