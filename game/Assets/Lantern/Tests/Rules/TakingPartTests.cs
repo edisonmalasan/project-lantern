@@ -55,6 +55,45 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoLeftNoLongerTakesPartInAnyMobsFall()
+        {
+            var part = new TakingPart();
+            part.Hit(Cart, Ann);
+            part.Hit(Cart, Ben);
+            part.Hit(Shears, Ann);
+
+            part.Forget(Ann);
+
+            CollectionAssert.AreEqual(new[] { Ben }, part.Of(Cart, 0));
+            CollectionAssert.IsEmpty(part.Of(Shears, 0));
+        }
+
+        [Test]
+        public void NorDoesAHelperWhoLeft()
+        {
+            var part = new TakingPart();
+            part.Hit(Cart, Ann);
+            part.Helped(Ben, Ann, 0);
+
+            part.Forget(Ben);
+
+            CollectionAssert.AreEqual(new[] { Ann }, part.Of(Cart, 0));
+        }
+
+        // A number may be given out again: whoever gets it starts with nothing.
+        [Test]
+        public void HelpForWhoLeftDoesNotPassToTheNextWithTheirNumber()
+        {
+            var part = new TakingPart();
+            part.Helped(Cas, Ben, 0);
+
+            part.Forget(Ben);
+            part.Hit(Cart, Ben);
+
+            CollectionAssert.AreEqual(new[] { Ben }, part.Of(Cart, 0));
+        }
+
+        [Test]
         public void OnceTheMobIsGoneItsHitsAreForgotten()
         {
             var part = new TakingPart();

@@ -130,18 +130,42 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new Spot(6 - Mob.Of(kind).Columns, 1), Follow(scene, Mob.Of(kind)).Last());
         }
 
+        // It drops as deep as near reaches. A way is looked for no further down than that, however deep the player is.
         [TestCaseSource(nameof(Walkers))]
-        public void ItDropsAnyHeight(MobKind kind)
+        public void ItLooksAsFarDownAsNearAndNoFurther(MobKind kind)
         {
-            var world = new World(40, 80);
-            for (int x = 0; x < 40; x++)
-                world[new Spot(x, 0)] = new Block(BlockKind.Stone);
-            for (int x = 0; x < 10; x++)
-                world[new Spot(x, 60)] = new Block(BlockKind.Stone);
-            var scene = new Scene { World = world, Mob = new Spot(2, 61), Player = PlayerOn(20, 1) };
+            Assert.IsTrue(Way(Ledge(20), Mob.Of(kind)).Reaches);
+            Assert.AreEqual(20, Follow(Ledge(20), Mob.Of(kind)).Last().Y);
+            Assert.IsFalse(Way(Ledge(21), Mob.Of(kind)).Reaches);
+        }
 
-            Assert.IsTrue(Way(scene, Mob.Of(kind)).Reaches);
-            Assert.AreEqual(1, Follow(scene, Mob.Of(kind)).Last().Y);
+        // The Mob on a ledge, and the player so many Blocks lower.
+        private static Scene Ledge(int down)
+        {
+            var world = new World(10, 60);
+            for (int x = 0; x < 3; x++)
+                world[new Spot(x, 39)] = new Block(BlockKind.Stone);
+            for (int x = 0; x < world.Width; x++)
+                world[new Spot(x, 39 - down)] = new Block(BlockKind.Stone);
+            return new Scene { World = world, Mob = new Spot(0, 40), Player = PlayerOn(6, 40 - down) };
+        }
+
+        // Each of these lies outside a World of 20 by 10.
+        [TestCaseSource(nameof(Walkers))]
+        public void FromAPlaceOutsideTheWorldThereIsNoWay(MobKind kind)
+        {
+            var world = new World(20, 10);
+            for (int x = 0; x < world.Width; x++)
+                world[new Spot(x, 0)] = new Block(BlockKind.Stone);
+
+            foreach (Spot outside in new[] { new Spot(-1, 1), new Spot(20, 1), new Spot(5, -1), new Spot(5, 10),
+                new Spot(500, 500), new Spot(-500, -500) })
+            {
+                MobWay way = MobWalking.Way(world, Mob.Of(kind), outside, PlayerOn(outside.X < 10 ? 1 : 18, 1));
+
+                Assert.IsFalse(way.Reaches, $"from {outside.X}, {outside.Y}");
+                Assert.AreEqual(outside, way.Next, $"from {outside.X}, {outside.Y}");
+            }
         }
 
         // A level floor with a hole in it, and the Mob to the left of the hole.
