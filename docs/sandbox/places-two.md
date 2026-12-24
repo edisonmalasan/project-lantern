@@ -269,6 +269,8 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 
 ### Other chests
 
+What lies beside the thing in this table: [what a pot and a chest hold](finds.md).
+
 | Chest | Holds |
 |---|---|
 | Any ordinary chest | *Bent Farthing*, 1 in 40, certain at the 80th |

@@ -63,7 +63,7 @@ Four more come from step 5 on, for new kinds of things: [gear and growing](gear-
 | Station | For |
 |---|---|
 | **Workbench** | Things of timber and Scrap, special shots, furniture, buckets |
-| **Forge** | Metal, glass, picks, Armour, upgrades. The same forge grows from step 2 to step 8, and you see it grow |
+| **Forge** | Metal, glass, picks, Armour, upgrades. The same forge grows from step 2 to step 8, and you see it grow. A later Forge does all that an earlier one does, but never replaces another station |
 | **Sewing Table** | Outfits, dyes, rugs and flags |
 | **Stove** | Food |
 | **Brewing Shelf** | Potions |

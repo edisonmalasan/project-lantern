@@ -166,7 +166,7 @@ Step 1 has only Quiet and Ticking. The other four are here so that all six keys 
 | `card.trick` | Trick: |
 | `card.thread` | Thread: |
 | `card.power` | Power {number} |
-| `card.favourite` | Favourite: it is never used up, stored or thrown away. |
+| `card.favourite` | Favourite: it is never crafted with, stored or thrown away. |
 
 ## 8. Why something does not work
 
