@@ -3,31 +3,36 @@ using System.Collections.Generic;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// What the Silt Diver's burst hurts, from the moment it comes up. The place is the one the Diver was at when the
-    /// bubbles stopped. It takes Mob.HeavyHit.
+    /// What a burst out of the ground hurts, from the moment it comes up: a BurstShape, first the Silt Diver's. The place
+    /// is the one it was at when the warning ended. It takes Mob.HeavyHit.
     /// </summary>
     public sealed class Burst
     {
+        /// <summary>How long the Silt Diver's hurts.</summary>
         public const float LastsFor = 0.3f;
 
         private readonly Spot bed;
+        private readonly BurstShape shape;
         // How high each column goes: to the first solid Block, and no further than the burst does.
-        private readonly int[] high = new int[(int)SiltDiver.BurstWide];
+        private readonly int[] high;
         private readonly HashSet<int> hurt = new HashSet<int>();
         private double age;
 
-        public Burst(World world, Spot at, BurstShape shape) : this(world, at) { }
+        /// <summary>The Silt Diver's. at is the left one of its Spots.</summary>
+        public Burst(World world, Spot at) : this(world, at, (BurstShape)Mob.Of(MobKind.SiltDiver).Attack) { }
 
-        public Burst(World world, Spot at)
+        public Burst(World world, Spot at, BurstShape shape)
         {
+            this.shape = shape;
             bed = at;
-            int far = (int)Mob.Of(MobKind.SiltDiver).AttackFar;
+            high = new int[shape.Wide];
+            int far = (int)shape.Far;
             for (int x = 0; x < high.Length; x++)
                 while (high[x] < far && !world[new Spot(at.X + x, at.Y + 1 + high[x])].IsSolid)
                     high[x]++;
         }
 
-        public bool IsOver => age >= LastsFor;
+        public bool IsOver => age >= shape.LastsFor;
 
         public bool Covers(Body body)
         {

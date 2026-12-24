@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// The moths of one pour, flying straight from where they left towards what was brightest at that moment. The Host's.
-    /// How fast and how far they fly and how large each is are the Moth Lamp's numbers.
+    /// Shots fanned out, flying straight from where they left towards what was aimed at in that moment: a FanShape, first
+    /// the moths of one pour of the Moth Lamp. The Host's.
     /// </summary>
     public sealed class MothFan
     {
@@ -15,17 +15,23 @@ namespace Lantern.Rules
             public bool Flies;
         }
 
-        private readonly Moth[] moths = new Moth[MothLamp.Moths];
+        private readonly FanShape shape;
+        private readonly Moth[] moths;
         private readonly HashSet<int> hurt = new HashSet<int>();
 
-        public MothFan(float fromX, float fromY, float toX, float toY, FanShape shape) : this(fromX, fromY, toX, toY) { }
-
+        /// <summary>The Moth Lamp's.</summary>
         public MothFan(float fromX, float fromY, float toX, float toY)
+            : this(fromX, fromY, toX, toY, (FanShape)Mob.Of(MobKind.MothLamp).Attack) { }
+
+        public MothFan(float fromX, float fromY, float toX, float toY, FanShape shape)
         {
+            this.shape = shape;
+            moths = new Moth[shape.Shots];
+            double apart = shape.Shots > 1 ? shape.Degrees / (shape.Shots - 1) : 0;
             double toward = Math.Atan2(toY - fromY, toX - fromX);
             for (int i = 0; i < moths.Length; i++)
             {
-                double angle = toward + (i - (MothLamp.Moths - 1) / 2.0) * MothLamp.ApartDegrees * Math.PI / 180;
+                double angle = toward + (i - (shape.Shots - 1) / 2.0) * apart * Math.PI / 180;
                 moths[i] = new Moth
                 {
                     X = fromX, Y = fromY, Right = (float)Math.Cos(angle), Up = (float)Math.Sin(angle), Flies = true
@@ -50,18 +56,17 @@ namespace Lantern.Rules
             }
         }
 
-        private static float Radius => Mob.Of(MobKind.MothLamp).ShotWidth / 2;
+        private float Radius => shape.Across / 2;
 
         /// <summary>A moth ends at a solid Block and after its way; a Platform lets it through.</summary>
         public void Passes(World world, double seconds)
         {
-            Mob lamp = Mob.Of(MobKind.MothLamp);
             for (int i = 0; i < moths.Length; i++)
             {
                 ref Moth moth = ref moths[i];
                 if (!moth.Flies)
                     continue;
-                float go = (float)Math.Min(lamp.AttackSpeed * seconds, lamp.AttackFar - moth.Gone);
+                float go = (float)Math.Min(shape.Speed * seconds, shape.Far - moth.Gone);
                 float x = moth.X + moth.Right * go, y = moth.Y + moth.Up * go;
                 if (CellCast.First(world, moth.X, moth.Y, x, y, Radius, platformsStop: false) != null)
                 {
@@ -71,7 +76,7 @@ namespace Lantern.Rules
                 moth.X = x;
                 moth.Y = y;
                 moth.Gone += go;
-                moth.Flies = moth.Gone < lamp.AttackFar - CellCast.Hair;
+                moth.Flies = moth.Gone < shape.Far - CellCast.Hair;
             }
         }
 

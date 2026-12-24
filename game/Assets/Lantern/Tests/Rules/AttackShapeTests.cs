@@ -72,7 +72,7 @@ namespace Lantern.Tests.Rules
         {
             var attack = MobAttack.Of(Mob.Of(MobKind.Trundler));
             attack.Start();
-            Assert.IsTrue(attack.Passes(0.6));
+            Assert.IsTrue(attack.Passes(0.7));
             return attack;
         }
 

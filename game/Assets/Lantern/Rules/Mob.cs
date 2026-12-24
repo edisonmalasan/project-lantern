@@ -40,7 +40,8 @@ namespace Lantern.Rules
         /// <summary>In the dark it sees a player's Light from this many times as far.</summary>
         public const float DarkSight = 1.5f;
 
-        public AttackShape Attack => null;
+        /// <summary>The shape of its attack; null where none is built yet.</summary>
+        public readonly AttackShape Attack;
         public readonly MobKind Kind;
         public readonly string Name;
         public readonly int Stage, Health, Hits, Hit;
@@ -86,12 +87,14 @@ namespace Lantern.Rules
         /// </summary>
         public readonly ItemKind Material, Second, Special;
 
+        // A line with an attack shape says how far, how fast and how large there, and no more.
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
-            float speed, float warning, float rest, float restAfterWall, float attackFar, float attackSpeed,
-            float shotWidth, float sight, float threadSight, int coins, ItemKind material, ItemKind second,
-            ItemKind special, MobMoves moves = MobMoves.Walks, int heavyHit = 0,
+            float speed, float warning, float rest, float restAfterWall, float sight, float threadSight, int coins,
+            ItemKind material, ItemKind second, ItemKind special, AttackShape attack = null, float attackFar = 0,
+            float attackSpeed = 0, float shotWidth = 0, MobMoves moves = MobMoves.Walks, int heavyHit = 0,
             float lift = 0, bool dark = false)
         {
+            Attack = attack;
             Moves = moves;
             HeavyHit = heavyHit;
             Lift = lift;
@@ -108,9 +111,9 @@ namespace Lantern.Rules
             Warning = warning;
             Rest = rest;
             RestAfterWall = restAfterWall;
-            AttackFar = attackFar;
-            AttackSpeed = attackSpeed;
-            ShotWidth = shotWidth;
+            AttackFar = attack?.Far ?? attackFar;
+            AttackSpeed = attack?.Speed ?? attackSpeed;
+            ShotWidth = (attack as FanShape)?.Across ?? shotWidth;
             Sight = sight;
             ThreadSight = threadSight;
             Coins = coins;
@@ -123,7 +126,7 @@ namespace Lantern.Rules
         private static readonly Mob[] All =
         {
             new Mob(MobKind.Trundler, "Trundler", stage: 1, health: 30, hits: 3, hit: 20, width: 1.6f, height: 1.2f,
-                speed: 2, warning: 0.6f, rest: 1.2f, restAfterWall: 2.4f, attackFar: 8, attackSpeed: 12, shotWidth: 0,
+                speed: 2, warning: 0.6f, rest: 1.2f, restAfterWall: 2.4f, attack: new RushShape(far: 8, speed: 12),
                 sight: 10, threadSight: 0, coins: 4, material: ItemKind.Scrap, second: ItemKind.Felt,
                 special: ItemKind.FeltSoles),
             new Mob(MobKind.WickSnipper, "Wick Snipper", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1.6f,
@@ -135,11 +138,13 @@ namespace Lantern.Rules
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.LeadPipe, second: ItemKind.LeadPipe,
                 special: ItemKind.SpareFuse, moves: MobMoves.Pipes),
             new Mob(MobKind.SiltDiver, "Silt Diver", stage: 2, health: 40, hits: 3, hit: 26, width: 1.2f, height: 1,
-                speed: 5, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f, attackFar: 4, attackSpeed: 0, shotWidth: 0,
+                speed: 5, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f,
+                attack: new BurstShape(wide: (int)SiltDiver.BurstWide, high: 4, lasts: Burst.LastsFor),
                 sight: 8, threadSight: 0, coins: 6, material: ItemKind.SiltPearl, second: ItemKind.SiltPearl,
                 special: ItemKind.LamplighterCage, moves: MobMoves.Digs, heavyHit: 52),
             new Mob(MobKind.MothLamp, "Moth Lamp", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1.9f,
-                speed: 1.5f, warning: 0.6f, rest: 2, restAfterWall: 2, attackFar: 9, attackSpeed: 6, shotWidth: 0.4f,
+                speed: 1.5f, warning: 0.6f, rest: 2, restAfterWall: 2,
+                attack: new FanShape(MothLamp.Moths, MothLamp.FanDegrees, speed: 6, far: 9, across: 0.4f),
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.PaperWing, second: ItemKind.LampOil,
                 special: ItemKind.PorchLight, moves: MobMoves.Floats, lift: 0.1f, dark: true),
             // It rests only after giving up: see ButtonThief.
