@@ -12,20 +12,29 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// The bytes of one World or character file. Every version, for ever, begins with the same 38: LNTN, World or
-    /// character, version, id, save number, time of saving. And every version ends with a check number. So a game can
-    /// tell a newer file from a damaged one.
+    /// The bytes of one World or character file. Every version, for ever, begins with the same 40: LNTN, World or
+    /// character, version, known kinds, id, save number, time of saving. And every version ends with a check number.
+    /// So a game can tell a newer file from a damaged one without reading the rest.
     /// To add something, write it at the end under the next version and go on reading the older ones as "has none of it".
-    /// A new Block or Item needs no new version: an older game refuses it, and leaves the file alone.
+    /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
         private const byte Version = 1;
-        private const int HeadBytes = 38, CheckBytes = 4;
+        private const int HeadBytes = 40, CheckBytes = 4;
 
-        /// <summary>Whether it is all there. If not, nothing else here means anything.</summary>
-        public readonly bool IsWhole;
+        /// <summary>
+        /// The first save is 1. Nobody saves this often, and it leaves room above: a number that ran over would lose
+        /// to every older copy.
+        /// </summary>
+        public const long HighestNumber = 1L << 48;
+
+        /// <summary>
+        /// Whether it is all there and begins as it should. If not, nothing else here means anything. Open makes it
+        /// false if the rest cannot be read.
+        /// </summary>
+        public bool IsWhole { get; private set; }
         public readonly bool IsNewer;
         public readonly Guid Id;
         public readonly long Number;
@@ -36,11 +45,15 @@ namespace Lantern.Rules
 
         private readonly SavedKind kind;
 
+        /// <summary>Two files with the same key are the same.</summary>
+        public (Guid, long, uint, int) Key => (Id, Number, BitConverter.ToUInt32(Bytes, Bytes.Length - CheckBytes), Bytes.Length);
+
         /// <summary>
         /// Looks at the beginning and the check number. Open reads the rest. With an expected id, a file of another one
-        /// counts as damaged: somebody gave it a wrong name.
+        /// counts as damaged: somebody gave it a wrong name. Only a character on a visit may never have been saved and
+        /// have the number 0.
         /// </summary>
-        public SaveFile(byte[] bytes, SavedKind kind, Guid? expected = null)
+        public SaveFile(byte[] bytes, SavedKind kind, Guid? expected = null, long lowestNumber = 1)
         {
             Bytes = bytes;
             this.kind = kind;
@@ -52,12 +65,20 @@ namespace Lantern.Rules
             if (reader.ReadUInt32() != Mark || reader.ReadByte() != (byte)kind)
                 return;
             byte version = reader.ReadByte();
+            ushort kinds = reader.ReadUInt16();
             Id = new Guid(reader.ReadBytes(16));
             Number = reader.ReadInt64();
             long time = reader.ReadInt64();
-            IsNewer = version != Version || time < 0 || time > DateTime.MaxValue.Ticks;
-            SavedAt = IsNewer ? default : new DateTime(time, DateTimeKind.Utc);
-            IsWhole = expected == null || expected == Id;
+            if (version == 0 || kinds == 0 || expected != null && expected != Id)
+                return;
+            IsNewer = version > Version || kinds > Saves.KnownKinds;
+            if (!IsNewer)
+            {
+                if (Number < lowestNumber || Number > HighestNumber || time < 0 || time > DateTime.MaxValue.Ticks)
+                    return;
+                SavedAt = new DateTime(time, DateTimeKind.Utc);
+            }
+            IsWhole = true;
         }
 
         public static byte[] Write(Saved it, long number, DateTime now)
@@ -67,6 +88,7 @@ namespace Lantern.Rules
             writer.Write(Mark);
             writer.Write((byte)KindOf(it));
             writer.Write(Version);
+            writer.Write(Saves.KnownKinds);
             writer.Write(it.Id.ToByteArray());
             writer.Write(number);
             writer.Write(now.Ticks);
@@ -87,6 +109,32 @@ namespace Lantern.Rules
 
         public static SavedKind KindOf(Saved it) => it is SavedWorld ? SavedKind.World : SavedKind.Character;
 
+        /// <summary>
+        /// Name, time played and size, without the rest of the file. Null if they cannot be read; then neither can
+        /// the rest.
+        /// </summary>
+        public SaveInfo Summary()
+        {
+            try
+            {
+                using BinaryReader reader = Rest();
+                string name = reader.ReadString();
+                long seconds = reader.ReadInt64();
+                if (!Saved.IsName(name) || seconds < 0)
+                    return null;
+                return kind == SavedKind.World
+                    ? new SaveInfo(Id, name, seconds, SavedAt, reader.ReadUInt16(), reader.ReadUInt16())
+                    : new SaveInfo(Id, name, seconds, SavedAt, 0, 0);
+            }
+            catch (Exception wrong) when (wrong is IOException or FormatException or ArgumentException)
+            {
+                return null;
+            }
+        }
+
+        private BinaryReader Rest() =>
+            new BinaryReader(new MemoryStream(Bytes, HeadBytes, Bytes.Length - CheckBytes - HeadBytes), Encoding.UTF8);
+
         /// <summary>What was saved. Throws SaveRefusedException.</summary>
         public Saved Open()
         {
@@ -95,8 +143,7 @@ namespace Lantern.Rules
             if (IsNewer)
                 throw new SaveRefusedException(SaveRefusal.NewerGame, "It was made by a newer game.");
 
-            int length = Bytes.Length - CheckBytes;
-            using var reader = new BinaryReader(new MemoryStream(Bytes, HeadBytes, length - HeadBytes), Encoding.UTF8);
+            using BinaryReader reader = Rest();
             try
             {
                 Saved it = ReadRest(reader);
@@ -105,10 +152,11 @@ namespace Lantern.Rules
                 it.Number = Number;
                 return it;
             }
-            // It is whole, so it was written like this: by a game that knows more than this one.
+            // Its beginning says that this game can read it. So it is not newer, but broken.
             catch (Exception wrong) when (wrong is ArgumentException or IOException or InvalidDataException or FormatException)
             {
-                throw new SaveRefusedException(SaveRefusal.NewerGame, "It has something in it that this game does not know: " + wrong.Message, wrong);
+                IsWhole = false;
+                throw new SaveRefusedException(SaveRefusal.Damaged, "It cannot be read: " + wrong.Message, wrong);
             }
         }
 
@@ -123,7 +171,12 @@ namespace Lantern.Rules
                 return new SavedCharacter(Id, name, bag, seconds);
             }
 
-            var world = new World(reader.ReadUInt16(), reader.ReadUInt16());
+            int width = reader.ReadUInt16(), height = reader.ReadUInt16();
+            // Asked before the World takes its memory: can so many Chunks be in what is left?
+            long chunks = (long)((width + Chunk.Size - 1) / Chunk.Size) * ((height + Chunk.Size - 1) / Chunk.Size);
+            if (chunks * (4 + PackedChunk.FewestBytes) > reader.BaseStream.Length - reader.BaseStream.Position)
+                throw new EndOfStreamException("The World is larger than the file.");
+            var world = new World(width, height);
             foreach (Chunk chunk in world.Chunks)
                 if (world.Unpack(ReadPart(reader)) != chunk)
                     throw new InvalidDataException($"{chunk} is not where it should be.");

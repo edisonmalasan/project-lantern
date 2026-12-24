@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -49,7 +50,8 @@ namespace Lantern.Tests.Rules
         private static void SaveNext(PretendDisk disk, long seconds)
         {
             var saves = new Saves(disk);
-            SavedCharacter character = saves.Characters.Count == 0 ? Character() : saves.OpenCharacter(Id).It;
+            // The list says whether there is one, as it does for the player. If all that is there is damaged, begin anew.
+            SavedCharacter character = saves.ListCharacters().Any(info => info.Refusal == null) ? saves.OpenCharacter(Id).It : Character();
             character.SecondsPlayed = seconds;
             saves.Save(character, Evening.AddMinutes(seconds));
         }
@@ -68,6 +70,22 @@ namespace Lantern.Tests.Rules
             bytes[5] = version;
             return Closed(bytes);
         }
+
+        // Where things are in a file: mark 0, kind 4, version 5, known kinds 6, id 8, number 24, time 32, name 40.
+        private const int KnownAt = 6, NumberAt = 24, TimeAt = 32, NameAt = 40;
+
+        /// <summary>The same file with another save number, and perhaps something else changed.</summary>
+        private static byte[] AsNumber(byte[] file, long number, Action<byte[]> changed = null)
+        {
+            byte[] bytes = file.Take(file.Length - 4).ToArray();
+            BitConverter.GetBytes(number).CopyTo(bytes, NumberAt);
+            changed?.Invoke(bytes);
+            return Closed(bytes);
+        }
+
+        /// <summary>A whole file, but the length of its bag is less than nothing.</summary>
+        private static byte[] WithUnreadableBag(byte[] file, long number) => AsNumber(file, number, bytes =>
+            BitConverter.GetBytes(-1).CopyTo(bytes, NameAt + 1 + "Wren".Length + 8));
 
         private static byte[] Closed(byte[] bytes)
         {
@@ -127,8 +145,67 @@ namespace Lantern.Tests.Rules
             disk.Files[Other.ToString("N") + ".world.done"] = new byte[1];
             disk.Files.Remove(Main);
 
-            CollectionAssert.AreEqual(new[] { Id }, saves.Worlds);
-            CollectionAssert.AreEquivalent(new[] { Id, Other }, saves.Characters);
+            CollectionAssert.AreEqual(new[] { Id }, saves.ListWorlds().Select(info => info.Id));
+            CollectionAssert.AreEquivalent(new[] { Id, Other }, saves.ListCharacters().Select(info => info.Id));
+        }
+
+        [Test]
+        public void TheListTellsWhatAPlayerChoosesBy()
+        {
+            var disk = new PretendDisk();
+            new Saves(disk).Save(Character(59), SmallWorld(), Evening);
+
+            SaveInfo world = new Saves(disk).ListWorlds().Single(), character = new Saves(disk).ListCharacters().Single();
+
+            Assert.AreEqual((Id, (SaveRefusal?)null, "Old Harbour", 3661L, Evening, 40, 35),
+                (world.Id, world.Refusal, world.Name, world.SecondsPlayed, world.SavedAt, world.Width, world.Height));
+            Assert.AreEqual((Id, (SaveRefusal?)null, "Wren", 59L, Evening, 0, 0),
+                (character.Id, character.Refusal, character.Name, character.SecondsPlayed, character.SavedAt, character.Width, character.Height));
+            Assert.AreEqual(DateTimeKind.Utc, world.SavedAt.Kind);
+        }
+
+        [Test]
+        public void TheListSaysWhatCannotBeOpenedAndShowsTheNewestThatCan()
+        {
+            PretendDisk disk = SavedOften(3);
+            SaveInfo Listed() => new Saves(disk).ListCharacters().Single();
+
+            disk.Files[Main] = Broken(disk.Files[Main]);
+            Assert.AreEqual(((SaveRefusal?)null, 2L), (Listed().Refusal, Listed().SecondsPlayed), "the backup");
+
+            byte[] next = SavedOften(4).Files[Main];
+            foreach (Action<byte[]> wrong in new Action<byte[]>[]
+            {
+                bytes => bytes[NameAt] = 200, // longer than the file
+                bytes => bytes[NameAt + 1] = (byte)'\n',
+                bytes => bytes[NameAt + 1 + "Wren".Length + 7] = 0xFF, // played less than nothing
+            })
+            {
+                disk.Files[Main] = AsNumber(next, 4, wrong);
+                Assert.AreEqual(((SaveRefusal?)null, 2L), (Listed().Refusal, Listed().SecondsPlayed));
+            }
+
+            byte[] backup = disk.Files[Main + ".bak"];
+            disk.Files[Main + ".bak"] = FromVersion(backup, 2);
+            Assert.AreEqual(SaveRefusal.NewerGame, Listed().Refusal);
+
+            foreach (string name in disk.Files.Keys.ToArray())
+                disk.Files[name] = new byte[50];
+            Assert.AreEqual(SaveRefusal.Damaged, Listed().Refusal);
+        }
+
+        [Test]
+        public void TheListDoesNotUnpackTheWorlds()
+        {
+            var disk = new PretendDisk();
+            new Saves(disk).Save(new SavedWorld(Id, "Wide", new World(4000, 1000)), Evening);
+            var saves = new Saves(disk);
+            long before = GC.GetAllocatedBytesForCurrentThread();
+
+            Assert.AreEqual(4000, saves.ListWorlds().Single().Width);
+
+            // Its Blocks alone take 24 million.
+            Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 3_000_000);
         }
 
         [Test]
@@ -233,6 +310,86 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AfterAFullDiskTheSaveOfAnotherCopyIsStillNotOverwritten()
+        {
+            PretendDisk disk = SavedOften(2);
+            var saves = new Saves(disk);
+            SavedCharacter mine = saves.OpenCharacter(Id).It;
+            saves.Save(mine, Evening);
+            disk.Before = _ => throw new IOException("The disk is full.");
+            Assert.Throws<IOException>(() => saves.Save(mine, Evening));
+            Assert.Throws<IOException>(() => saves.Save(mine, Evening));
+            disk.Before = _ => { };
+            SaveNext(disk, 50);
+
+            Refused(SaveRefusal.SavedElsewhere, () => saves.Save(mine, Evening));
+
+            Assert.AreEqual(50, new Saves(disk).OpenCharacter(Id).It.SecondsPlayed);
+        }
+
+        [Test]
+        public void ASaveOfMyOwnThatWasNotFinishedIsKnownAgain()
+        {
+            foreach (string step in new[] { $"move {Main} to {Main}.bak", $"move {Main}.new to {Main}", $"write {Main}.done" })
+            {
+                PretendDisk disk = SavedOften(2);
+                var saves = new Saves(disk);
+                SavedCharacter mine = saves.OpenCharacter(Id).It;
+                mine.SecondsPlayed = 3;
+                disk.Before = now =>
+                {
+                    if (now == step)
+                        throw new IOException("Held by another program.");
+                };
+                Assert.Throws<IOException>(() => saves.Save(mine, Evening), step);
+                mine.SecondsPlayed = 4;
+                Assert.Throws<IOException>(() => saves.Save(mine, Evening), step + ", again");
+                disk.Before = _ => { };
+                mine.SecondsPlayed = 5;
+
+                saves.Save(mine, Evening);
+
+                Opened<SavedCharacter> opened = new Saves(disk).OpenCharacter(Id);
+                Assert.AreEqual((5L, OpenedAs.Fine), (opened.It.SecondsPlayed, opened.As), step);
+            }
+        }
+
+        [Test]
+        public void ASaveOfMyOwnThatCouldNotBeReadBackIsKnownAgain()
+        {
+            PretendDisk disk = SavedOften(2);
+            var saves = new Saves(disk);
+            SavedCharacter mine = saves.OpenCharacter(Id).It;
+            // It is whole on the disk, but reading it back failed.
+            disk.Reading = name => name == Main + ".new" ? new IOException("Not now.") : null;
+            Assert.Throws<IOException>(() => saves.Save(mine, Evening));
+            disk.Reading = _ => null;
+            mine.SecondsPlayed = 7;
+
+            saves.Save(mine, Evening);
+
+            Assert.AreEqual(7, new Saves(disk).OpenCharacter(Id).It.SecondsPlayed);
+        }
+
+        [Test]
+        public void ButWhatAnotherCopySavedOnTopOfItIsNotMine()
+        {
+            PretendDisk disk = SavedOften(2);
+            var saves = new Saves(disk);
+            SavedCharacter mine = saves.OpenCharacter(Id).It;
+            disk.Before = step =>
+            {
+                if (step.StartsWith($"move {Main} "))
+                    throw new IOException("Held by another program.");
+            };
+            Assert.Throws<IOException>(() => saves.Save(mine, Evening));
+            disk.Before = _ => { };
+            SaveNext(disk, 50);
+
+            Refused(SaveRefusal.SavedElsewhere, () => saves.Save(mine, Evening));
+        }
+
+        [Test]
         public void ADamagedFileIsPutAsideAndNeverMadeTheBackup()
         {
             PretendDisk disk = SavedOften(3);
@@ -297,7 +454,7 @@ namespace Lantern.Tests.Rules
         public void APowerCutAtAnyMomentCostsAtMostTheTimeSinceTheLastSave()
         {
             int looked = 0;
-            for (int saved = 1; saved <= 5; saved++)
+            for (int saved = 0; saved <= 5; saved++)
             {
                 PretendDisk disk = SavedOften(saved);
                 disk = new PretendDisk(disk.Files);
@@ -328,6 +485,9 @@ namespace Lantern.Tests.Rules
         private static long OpenAfterCut(Dictionary<string, byte[]> files, long before, long after)
         {
             var disk = new PretendDisk(files);
+            // 0: there was no save before, so there need not be one now.
+            if (before == 0 && new Saves(disk).ListCharacters().All(info => info.Refusal == SaveRefusal.Damaged))
+                return 0;
             Opened<SavedCharacter> opened = new Saves(disk).OpenCharacter(Id);
             Assert.That(opened.It.SecondsPlayed, Is.EqualTo(before).Or.EqualTo(after));
             Assert.AreNotEqual(OpenedAs.OlderCopy, opened.As);
@@ -477,17 +637,157 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AWholeFileWithSomethingUnknownInItIsFromANewerGameToo()
+        public void AFileThatNeedsNewerKindsIsFromANewerGameToo()
         {
-            // The same format, but there is something in it that this game cannot have written.
-            byte[] file = SavedOften(1).Files[Main];
-            foreach (byte[] unknown in new[] { FromVersion(file, 1, 7), FromVersion(file, 0) })
+            foreach (string ending in new[] { "", ".new", ".bak", ".old1", ".old2", ".old3" })
             {
-                var disk = new PretendDisk(new Dictionary<string, byte[]> { [Main] = unknown, [Main + ".bak"] = file });
-                Refused(SaveRefusal.NewerGame, () => new Saves(disk).OpenCharacter(Id));
-                Refused(SaveRefusal.NewerGame, () => SavedCharacter.Visitor(unknown));
-                Assert.AreEqual(0, disk.Steps.Count);
+                PretendDisk disk = SavedOften(6);
+                var saves = new Saves(disk);
+                SavedCharacter mine = saves.OpenCharacter(Id).It;
+                // The format is the same, but it says that it may hold an Item which this game does not have.
+                byte[] newer = AsNumber(disk.Files[Main], 1, bytes => BitConverter.GetBytes((ushort)(Saves.KnownKinds + 1)).CopyTo(bytes, KnownAt));
+                disk.Files[Main + ending] = newer;
+                int steps = disk.Steps.Count;
+
+                Refused(SaveRefusal.NewerGame, () => saves.OpenCharacter(Id), ending);
+                Refused(SaveRefusal.NewerGame, () => saves.Save(mine, Evening), ending);
+                Refused(SaveRefusal.NewerGame, () => SavedCharacter.Visitor(newer), ending);
+                Assert.AreEqual(steps, disk.Steps.Count, ending);
             }
+        }
+
+        /// <summary>
+        /// What each number of Saves.KnownKinds stands for: everything a file may hold. If this fails, you added
+        /// something. Raise the number by one and add a line here. Never change a line of a game that players have.
+        /// </summary>
+        private static readonly string[] Known =
+        {
+            null,
+            "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999 ColdIronOre:3:999; "
+                + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding Beaming Muffled Generous; "
+                + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre; "
+                + "WallKind None Stone; "
+                + "BlockShape Full RisesRight RisesLeft CeilingRisesRight CeilingRisesLeft Half; "
+                + "Sickness None Hush Crumble Hurry; "
+                + "marks 15; "
+                + "stages 8; "
+                + "parts 6 8 32; "
+                + "places 48; "
+                + "name 32",
+        };
+
+        [Test]
+        public void WhoAddsAKindAlsoRaisesTheNumber()
+        {
+            int Internal(Type type, string name) => Convert.ToInt32(type.GetField(name, BindingFlags.NonPublic | BindingFlags.Static).GetRawConstantValue());
+            string Names<T>() => typeof(T).Name + " " + string.Join(" ", Enum.GetValues(typeof(T)).Cast<T>());
+            string now = string.Join("; ",
+                "ItemKind " + string.Join(" ", Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Select(kind => $"{kind}:{Item.Of(kind).Stage}:{Item.Of(kind).Largest}")),
+                Names<Tuning>(), Names<BlockKind>(), Names<WallKind>(), Names<BlockShape>(), Names<Sickness>(),
+                "marks " + Internal(typeof(Block), "EveryMark"),
+                "stages " + Internal(typeof(Thing), "LastStage"),
+                $"parts {Internal(typeof(Thing), "MostParts")} {Internal(typeof(Thing), "MostJoins")} {Internal(typeof(Thing), "MostPartsInAll")}",
+                "places " + Bag.Places,
+                "name " + Saved.LongestName);
+
+            Assert.AreEqual(Known.Length - 1, Saves.KnownKinds);
+            Assert.AreEqual(Known[Saves.KnownKinds], now);
+        }
+
+        [Test]
+        public void AWholeFileThatCannotBeReadIsDamagedForOpeningAndForSaving()
+        {
+            byte[] next = SavedOften(4).Files[Main];
+            foreach (byte[] broken in new[]
+            {
+                FromVersion(next, 1, 7), FromVersion(next, 0), WithUnreadableBag(next, 4),
+                AsNumber(next, 4, bytes => BitConverter.GetBytes((ushort)0).CopyTo(bytes, KnownAt)),
+                AsNumber(next, 0), AsNumber(next, -5), AsNumber(next, long.MaxValue), AsNumber(next, long.MinValue),
+            })
+            {
+                Refused(SaveRefusal.Damaged, () => new Saves(new PretendDisk(new Dictionary<string, byte[]> { [Main] = broken })).OpenCharacter(Id));
+
+                PretendDisk disk = SavedOften(4);
+                byte[] backup = disk.Files[Main + ".bak"];
+                disk.Files[Main] = broken;
+                disk.Steps.Clear();
+                var saves = new Saves(disk);
+                Opened<SavedCharacter> opened = saves.OpenCharacter(Id);
+                Assert.AreEqual((3L, OpenedAs.OlderCopy), (opened.It.SecondsPlayed, opened.As));
+                Assert.AreEqual(0, disk.Steps.Count, "Opening only reads.");
+
+                opened.It.SecondsPlayed = 5;
+                saves.Save(opened.It, Evening);
+
+                Assert.AreEqual(broken, disk.Files[Main + ".damaged"]);
+                Assert.AreEqual(backup, disk.Files[Main + ".bak"]);
+                opened = new Saves(disk).OpenCharacter(Id);
+                Assert.AreEqual((5L, OpenedAs.Fine), (opened.It.SecondsPlayed, opened.As));
+            }
+        }
+
+        [Test]
+        public void AnUnreadableFileThatIsNotTheNewestIsNotMadeTheBackupEither()
+        {
+            PretendDisk disk = SavedOften(3);
+            byte[] backup = disk.Files[Main + ".bak"], broken = WithUnreadableBag(disk.Files[Main], 3);
+            disk.Files[Main + ".new"] = SavedOften(4).Files[Main];
+            disk.Files[Main] = broken;
+            disk.Before = step =>
+            {
+                if (step == "write " + Main + ".done")
+                    throw new IOException("Stop here.");
+            };
+
+            Assert.Throws<IOException>(() => SaveNext(disk, 5));
+
+            Assert.AreEqual(broken, disk.Files[Main + ".damaged"]);
+            Assert.AreEqual(backup, disk.Files[Main + ".bak"]);
+        }
+
+        [Test]
+        public void ANumberThatCannotGoHigherIsNotSavedOver()
+        {
+            const long highest = 1L << 48;
+            PretendDisk disk = SavedOften(2);
+            byte[] last = AsNumber(disk.Files[Main], highest);
+            disk.Files[Main] = last;
+            var saves = new Saves(disk);
+            SavedCharacter character = saves.OpenCharacter(Id).It;
+            int steps = disk.Steps.Count;
+
+            Refused(SaveRefusal.Damaged, () => saves.Save(character, Evening));
+
+            Assert.AreEqual(steps, disk.Steps.Count);
+            disk.Files[Main] = AsNumber(last, highest - 1);
+            character = saves.OpenCharacter(Id).It;
+            character.SecondsPlayed = 9;
+            saves.Save(character, Evening);
+            Assert.AreEqual(9, new Saves(disk).OpenCharacter(Id).It.SecondsPlayed);
+        }
+
+        [Test]
+        public void ACharacterThatWasNeverSavedMayVisit()
+        {
+            byte[] packed = Character().Pack();
+
+            Assert.AreEqual("Wren", SavedCharacter.Visitor(packed).Name);
+            Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(AsNumber(packed, -1)));
+        }
+
+        [Test]
+        public void AForgedSizeTakesNoMemory()
+        {
+            var disk = new PretendDisk();
+            new Saves(disk).Save(SmallWorld(), Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] forged = disk.Files[name].Take(NameAt + 1 + "Old Harbour".Length + 8).Concat(BitConverter.GetBytes((ushort)65535)).Concat(BitConverter.GetBytes((ushort)610)).ToArray();
+            disk.Files[name] = Closed(forged);
+            long before = GC.GetAllocatedBytesForCurrentThread();
+
+            Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id));
+
+            Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 1_000_000);
         }
 
         [Test]
@@ -521,8 +821,8 @@ namespace Lantern.Tests.Rules
             foreach (byte highest in new byte[] { 0xFF, 0x7F })
             {
                 byte[] time = character.Take(character.Length - 4).ToArray();
-                time[37] = highest;
-                Refused(SaveRefusal.NewerGame, () => SavedCharacter.Visitor(Closed(time)), "a time before or after all times");
+                time[TimeAt + 7] = highest;
+                Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(Closed(time)), "a time before or after all times");
             }
 
             // The bag is last, and before it is written how long it is.
@@ -530,7 +830,7 @@ namespace Lantern.Tests.Rules
             BitConverter.GetBytes(500_000_000).CopyTo(huge, huge.Length - new Bag().Pack().Length - 4);
             huge = Closed(huge);
             long before = GC.GetAllocatedBytesForCurrentThread();
-            Refused(SaveRefusal.NewerGame, () => SavedCharacter.Visitor(huge), "a bag longer than the file");
+            Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(huge), "a bag longer than the file");
             Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 1_000_000);
         }
 
@@ -549,14 +849,14 @@ namespace Lantern.Tests.Rules
             parts[2] = parts[1];
             disk.Files[name] = Closed(start.Concat(parts.SelectMany(part => part)).ToArray());
 
-            Refused(SaveRefusal.NewerGame, () => new Saves(disk).OpenWorld(Id));
+            Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id));
         }
 
         // Files written by the first version
 
         // Written down on 2026-12-24. Never make them again: they stand for what players already have.
-        private const string FirstCharacter = "TE5UTgIBW62PD8vZn0ahZXCGdyiVDgEAAAAAAAAAABSrrvxh3wgEV3JlbjsAAAAAAAAAEQAAAEIBAQMBDAABAAEAAADjHkN3RKPXgw==";
-        private const string FirstWorld = "TE5UTgEBW62PD8vZn0ahZXCGdyiVDgEAAAAAAAAAABSrrvxh3wgLT2xkIEhhcmJvdXJNDgAAAAAAACgAIwBQAAAAASgAIwAAAAAAYmIYBaMhMBoCoyEwGgKjITAaAiMtBBhHmodH/TsaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAoCNwBAAAGSJVXlrAAAAASgAIwABAAAAYoAAFkYcACLNwIBDmnFUHhICo+GDPQQgoTOafrCHDuOgyT+weBqlR0NgNARGQ2A0BEZDYDQERkNgNARGQ2A0BIZ9CDANex+OenA0BEZDYDQERkNgNARGQwAweAgAAIVDV/tTAAAAASgAIwAAAAEAYqAxYBwFoyEwGgKDNgRonP1HjR8NgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREABsAEMAAKfXuhdkAAAAASgAIwABAAEAYoACRhwAKs2AQ5oRKs+KS35UfDQERkNg8IYANP+OUqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyFAKAQ4CCkYlR8NgdEQAGzwhQAAk8eZ9aB34H8=";
+        private const string FirstCharacter = "TE5UTgIBAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCARXcmVuOwAAAAAAAAARAAAAQgEBAwEMAAEAAQAAAOMeQ3eNT23y";
+        private const string FirstWorld = "TE5UTgEBAQBbrY8Py9mfRqFlcIZ3KJUOAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91ck0OAAAAAAAAKAAjAFAAAAABKAAjAAAAAABiYhgFoyEwGgKjITAaAqMhMBoCIy0EGEeah0f9OxoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCgI3AEAAAZIlVeWsAAAABKAAjAAEAAABigAAWRhwAIs3AgEOacVQeEgKj4YM9BCChM5p+sIcO46DJP7B4GqVHQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQEhn0IMA17H456cDQERkNgNARGQ2A0BEZDADB4CAAAhUNX+1MAAAABKAAjAAAAAQBioDFgHAWjITAaAoM2BGic/UeNHw2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGwAQwAAp9e6F2QAAAABKAAjAAEAAQBigAJGHAAqzYBDmhEqz4pLflR8NARGQ2DwhgA0/45SoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjIUAoBDgIKRiVHw2B0RAAbPCFAACTx5n1mWaoCA==";
 
         [Test]
         public void FilesOfTheFirstVersionStillOpen()
