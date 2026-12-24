@@ -430,8 +430,59 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 | **Pattern on the coat** | Plain, stripes, dots, checks | 8 more from Hem |
 
 - **Rule for all:** a colour here is always darker than your flame, so nobody can look like another player's colour. **None is a danger colour.**
-- **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats. Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
+- **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats ([names below](#names-of-the-looks)). Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
 - Nothing about looks costs more than an Outfit, and nothing changes the box that can be hit.
+
+#### Names of the looks
+
+By the Writer, 2026-12-24. The names are checked. **Where each is found is a proposal.** "Chest" means the Biome's own chest.
+
+**Coat and top at the start (12 each):** Butter, Biscuit, Mustard, Pear, Sage, Fern, Mint, Pond, Sky, Kite Blue, Slate, Cocoa. Their colours are in the [colour list](machines-and-building.md#the-27-colours).
+
+| On top | You see | Found | Step |
+|---|---|---|---|
+| **Tiny Umbrella** | An open umbrella, far too small | Old Tramway, chest | 5a |
+| **Tin Key** | A key that turns slowly while you run | Toy March | 5b |
+| **Icicles** | Three hang from the rim and clink | Frost Porter | 6 |
+| **Quill Pen** | A long feather, with ink at its tip | Locked Library, chest | 6 |
+| **Paper Windmill** | It turns with the wind and with your speed | Windy Roofs, chest | 7a |
+| **Sleepy Snail** | It looks out when you stand still | Wild Glasshouse, chest | 7b |
+| **Small Planets** | Four little balls go round you | Star Machine, chest | 8a |
+| **Cuckoo** | It comes out when the Bright begins | Heartworks, chest | 8a |
+
+| Coat | You see | Found | Step |
+|---|---|---|---|
+| **Ticket Coat** | Sewn from old tram tickets | Old Tramway, chest | 5a |
+| **Curtain Cape** | Heavy cloth with a gold cord | Opening Night | 5b |
+| **Sail Coat** | Patched sailcloth. It fills when you fall | All Aboard | 6 |
+| **Salt Sack** | A sack with holes for the arms | Salt Galleries, chest | 6 |
+| **Front Page Coat** | Newsprint. The headline is about you | Stop Press | 7a |
+| **Petal Cape** | Big petals, one of them loose | Late Bloomer | 7b |
+| **Mirror Coat** | Small dull mirrors. It shows no light of its own | All About Me | 8a |
+| **Rivet Coat** | Plates and rivets. It squeaks | The Foundry, chest | 8a |
+
+The 8 lamps had names but no places. A proposal, so that the list is whole:
+
+| Lamp | Found | Step | Lamp | Found | Step |
+|---|---|---|---|---|---|
+| Mushroom | Lampcap Green, chest | 5a | Lighthouse | Wave's Foot, chest | 6 |
+| Paper boat with a candle | Cisterns, chest | 5a | Bicycle lamp | Special Delivery | 6 |
+| Theatre lamp | Opening Night | 5b | Tea light in a cup | Wild Glasshouse, chest | 7b |
+| Diving lamp | Long Patience | 6 | Miner's lamp | The Foundry, chest | 8a |
+
+| Pattern from Hem | You see | Hem sells it once you have been in |
+|---|---|---|
+| **Patchwork** | Squares, no two alike | Lamp Streets |
+| **Raindrops** | Slanting drops | Sunk Streets |
+| **Buttons** | Rows of big buttons | Wheelhouse |
+| **Leaves** | Large leaves | Lampcap Green |
+| **Windows** | Small windows, some of them lit | Locked Library |
+| **Feathers** | Feathers in rows, like tiles | Windy Roofs |
+| **Little Keys** | Keys, up and down in turn | Heartworks |
+| **Stars** | Points and thin lines | Star Machine |
+
+- A pattern is drawn in a lighter or darker shade of the coat's own colour. So it needs no second colour, and can never be a danger colour.
+- **24 found shapes are more than "two or three each step".** By this list it is 4 in step 5a, 3 in 5b, 7 in 6, 2 in 7a, 3 in 7b and 5 in 8a. The Artist may move some to a later step.
 
 ### Free Build's switches, finished (row 4, step 5a)
 
