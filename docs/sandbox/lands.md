@@ -381,10 +381,10 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Boomerangs** | *Ice Skate* (Whitewood: slides along the ground and back) · *Thigh Bone* (Dunes: a Mob that catches it brings it back) · *Lily Plate* (Toad Court: comes back by way of every Mob it hit) |
 | **Yo-yos** | **Buzz Button** (city) · *Loose Tooth* (Gullet: a tooth on a string. It bites in and stays; pull, and it comes out with something) · *Colour Wheel* (Glimmer: each colour does something else) |
 | **Blades that shoot** | *Tooth Line* (Gullet: spits teeth that go on biting) · *Star Map* (Black Above: joins what you hit with lines that cut) · **Twelve at Once** (The Keeper) |
-| **Heavy ones and tools** | **Street Lamp, Doorknocker, Long Swing** (city) · *Honey Dipper* (Honeypot Nest: what it hits sticks to it) · **The Other Way** (High Islands) · **Great Shell** (Neverback: ride it) |
-| **Bows** | **Hazel Bow** (Meadow, the first one) · *Rib Bow* (Gullet: shoots its own ribs, which grow back) · *Cinder Bow* (Low Fires: the arrow lights others as it passes) · **Longest Bow** (High Islands) |
+| **Heavy ones and tools** | **Street Lamp, Doorknocker, Long Swing** (city) · *Honey Dipper* (Her Heaviness: what it hits sticks to it) · **The Other Way** (High Islands) · **Great Shell** (Neverback: ride it) · *Spare Rib* (Put Together Wrong: grows a bone with every Mob) · *By the Horns* (The Long Herd: charge and push) |
+| **Bows** | **Hazel Bow** (Meadow, the first one) · *Rib Bow* (Gullet: shoots its own ribs, which grow back) · *Cinder Bow* (Low Fires: the arrow lights others as it passes) · **Longest Bow** (High Islands) · *Wrong End* (Put Together Wrong: shoots out of both ends) |
 | **Repeaters** | *Rattle* (Dunes: the longer you hold, the faster it rattles) · **Coffee Grinder** (city) · *Quill Case* (Library: writes; the same Mob hit in a row spells a word that hurts) |
-| **Guns** | *Pepper Pot* (Sea Raiders: six shots, the last one makes everybody sneeze) · *Blunderbuss* (Caverns: shoots whatever Block you put in) · **Small Change** (travelling seller: shoots coins) · **Before You Know It** (The Keeper) |
+| **Guns** | *Pepper Pot* (Sea Raiders: six shots, the last one makes everybody sneeze) · *Blunderbuss* (Caverns: shoots whatever Block you put in) · **Small Change** (travelling seller: shoots coins) · **Before You Know It** (The Keeper) · *Slow Pour* (Her Heaviness: threads of honey that stay) · *Never Look Back* (The Long Herd: shoots behind you) |
 | **Launchers** | *Snow Roller* (Whitewood: the ball grows as it rolls) · **Bottle Rocket** (Caverns) · *Stone Fist* (Toad Court: flies out and pulls itself back) · *Can of Worms* (Windfall: bursts, and the worms go on by themselves) |
 | **Darts** | *Pod Pipe* (Big Green: from the Pod Popper; its seeds go on stinging) · **Drinking Straw** (Meadow: shoots seeds) · *Porcupine* (Dunes: darts in all directions when somebody hits you) |
 | **Flame throwers** | *Bellows* (Low Fires: pull air in, blow fire out) · *Cider Spray* (Windfall: wets, and then one spark is enough) · *Spore Puffer* (Lampcaps: a cloud that makes them light, so they float off) |
@@ -395,8 +395,8 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Wands** | **Dandelion Clock** (Meadow, the first one: seeds of light that stick to walls) · *Sparkler* (Glimmer: write in the air, and it stays a moment) · **Whole Orchestra** (its baton; The Quarters) |
 | **Magic guns** | *Camel Spit* (Dunes: it knows no manners) · *Bubble Pipe* (Shores: puts small Mobs in bubbles) · *Hot Star* (Star Crater: free of Light for the first shot after you land) |
 | **Beams** | **Tall Light** (the lighthouse at the Shores) · *Prism* (Glimmer: point it at glass and it splits) · *Eel* (Shores: jumps on in water) |
-| **Songs and other magic** | **Low Note** (Caverns) · **Window Maker** (Glimmer) · **Wind Road** (High Islands) · **Deep End** (Shores) · **Change Places** (Glimmer) · *Little Herd* (The Long Herd: a stampede along the ground) · *Hold Your Breath* (Raw Nerve: whoever moves is hurt) |
-| **Minions** | **Walking Kettle** (cottages) · *White Fox* (Whitewood: brings back what it catches) · *Ant Line* (Honeypot Nest: carries small Mobs away) · *Fruit Flies* (Windfall: more the longer you fight) · *Button Boys* (Lampcaps) · *Fire Newt* (Low Fires) · **Floor Fish** (Sixty of Us) · **Kite Family** (High Islands) · *Little Planets* (Black Above) |
+| **Songs and other magic** | **Low Note** (Caverns) · **Window Maker** (Glimmer) · **Wind Road** (High Islands) · **Deep End** (Shores) · **Change Places** (Glimmer) · *Little Herd* (The Long Herd: a stampede along the ground) · *Hold Your Breath* (Raw Nerve: whoever moves is hurt) · *Sugar Glass* (Her Heaviness: a pane that catches shots) · *Wrong Label* (Put Together Wrong: the Mob believes it) |
+| **Minions** | **Walking Kettle** (cottages) · *White Fox* (Whitewood: brings back what it catches) · *Ant Line* (Her Heaviness: carries small Mobs away) · *Fruit Flies* (Windfall: more the longer you fight) · *Button Boys* (Lampcaps) · *Fire Newt* (Low Fires) · **Floor Fish** (Sixty of Us) · **Kite Family** (High Islands) · *Little Planets* (Black Above) · *Odds and Ends* (Put Together Wrong: another animal in each place) · *Last Calf* (The Long Herd: runs after you) |
 | **Turrets** | **Grumpy Box** (city) · *Snap Pot* (Big Green: a biting plant in a pot; feed it) · *Toad Idol* (Toad Court: opens its mouth on the beat) · *Parasol* (Shores: a jellyfish that is also a trampoline) · **Back Stove** (city: on your back) |
 | **Whips** | *Scorpion Tail* (Dunes: helpers go for whom it stung) · *Liana* (Big Green: also a rope) · *Long Tongue* (Gullet: brings the Mob to you) · *Comet Leash* (Black Above: what it touches falls slowly) |
 
@@ -497,7 +497,23 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | Bosses of the Events | Grand Entrance, Bouquet, Everything Must Go, Rule of Thumb, Front Seat, Spring Heels | Stay |
 | Made with an hour | Good Old Blade, Same Old Bow, Everlasting Candle, The Kettle's Mother, All My Yesterdays, Second Post, Long Exposure, Family Reunion | Stay. The first three follow the new looks of the first weapons |
 
-**Three new bosses have no set of four yet:** Her Heaviness, Put Together Wrong and The Long Herd. *Honey Dipper*, *Ant Line* and *Little Herd* are a beginning.
+**The three new bosses get a set of four each.** A draft: ideas only, no numbers before the user's yes.
+
+- **Her Heaviness**
+  - Steel, **Honey Dipper:** a dipper as tall as you. What it hits sticks to it, and the next blow hits with that Mob too.
+  - Shot, **Slow Pour:** shoots a thread of honey that stays hanging from you to where it hit. Whoever walks through it sticks. Cross two threads, and everybody on them is pulled to the crossing.
+  - Spark, **Sugar Glass:** puts up a pane of burnt sugar that catches shots. Break it yourself, and all it caught flies on with the pieces.
+  - Flock, **Ant Line:** a line of ants between two points you choose. They pick up small Mobs and carry them to the other end: over an edge, for example.
+- **Put Together Wrong**
+  - Steel, **Spare Rib:** each Mob you beat adds a bone to it, up to six. It gets longer and slower. Throw all six at once, and begin again with one.
+  - Shot, **Wrong End:** shoots out of both ends. The front shot flies straight; the back one goes over your head and comes down on the same place.
+  - Spark, **Wrong Label:** throws a label from the museum, and the Mob believes it. "Bird" flaps up and falls, "Fish" lies there and gasps, "Stone" stands still. On bosses it only hurts.
+  - Flock, **Odds and Ends:** a small skeleton that builds itself up anew for each place: it gallops on the ground, flies over a gap and swims in water, and hits differently each time.
+- **The Long Herd**
+  - Steel, **By the Horns:** hold two horns before you and charge. You push along whatever you meet, until a wall stops you all.
+  - Shot, **Never Look Back:** shoots behind you, and harder the faster you run away.
+  - Spark, **Little Herd:** a stampede along the ground. It jumps small gaps and turns round at a wall.
+  - Flock, **Last Calf:** a small burning calf runs after you, through everything you have just run past. Stand still, and it lies down.
 
 **The twelve Lines:** String of Lamps, Bell Rope, Tape Measure, Fuse, Talking Cord, Curtain Rope and The Long Hand stay as they are. Float and Line goes to the Shores, Kite Tail to the High Islands, Cold Chain to the Whitewood, Skipping Rope to the Meadow. Washing Cord gets a new body: a bramble from the Meadow's hedges, so that the first whip is no household thing.
 
@@ -588,6 +604,80 @@ By the Level Designer, 2026-12-24. **All sizes are guesses.**
 - **The Belfry** stays as drawn. City stonework under it makes it the top of a sunken tower.
 - **New for the World maker:** lands as areas with their own ground, trees and finds (middle, the largest item); grass, sand, snow and ice as Blocks with their walls (small each); **falling sand** (middle: nothing falls in the rules yet, and sand may never be the only floor or roof of a way you need); landmarks, tomb and ice hall.
 - **The large World, 2000 × 600:** all lands fit, but only with the Lampcaps below ground. High Islands and Black Above share the upper 100 rows with the towers and the Great Clock; that is thin, and 660 rows would be better. To be measured first.
+
+### Which land a place is
+
+For [#66](https://github.com/edisonmalasan/project-lantern/issues/66), 2026-12-24, by the Game Designer and the Level Designer; the way of counting is the Lead Programmer's. It takes the place of [the old counting](living-world.md#1-biomes-by-counting-blocks). **Worked out on paper; every number is a first guess, not played.**
+
+A land is counted from the Blocks around, as in Terraria. The window is **49 wide and 33 high** (1,617 Spots): 24 to each side, 16 up and down.
+
+**The first line that fits decides:**
+
+| Order | What | When |
+|---|---|---|
+| 1 | **Fixed place** | The player's Spot is inside one. If two overlap, the smaller one |
+| 2 | **Height** | The Low Fires below their line. 48 rows or more above the lowest dry ground: open sky, and from the row where the islands begin the High Islands, then the Black Above |
+| 3 | **Evil:** Windfall, Gullet, Glimmer | 150 Blocks with its mark, whatever Blocks they are. On snow or sand it is both lands at once |
+| 4 | **Small land** or Lampcaps | Reaches its number |
+| 5 | **Whitewood, Singing Dunes, Big Green, Two Shores** | Reaches its number |
+| 6 | **Long Meadow** | At or above the lowest dry ground: always. Below it: 200 meadow soil |
+| 7 | **Caverns** | Everything else |
+
+**Two lands reach their number:** the upper line wins. In the same line, the larger share of its number (`countA × neededB` against `countB × neededA`, whole numbers). If that is equal too, the one named first in the table below; for the evils: Glimmer, Windfall, Gullet.
+
+**What counts: raw ground, natural or placed. Never building material:** stone, timber, planks, brick, glass, ore and everything cut or polished count for no land. Nor do back walls, water, furniture and platforms.
+
+| Land | What counts | Needed |
+|---|---|---|
+| Honeypot Nest | nest wax | 100 |
+| White Court | raw marble | 150 |
+| Black Steps | raw basalt | 150 |
+| Star Crater | star stone | 75 |
+| Old Bones | memorial lamps (things, not Blocks) | 6 |
+| Lampcaps | lampcap soil | 90 |
+| Whitewood | snow, ice, frozen soil | 300 |
+| Singing Dunes | sand, raw sandstone | 300 |
+| Big Green | root soil, green stone | 300 |
+| Two Shores, built by players | shell sand, raw coral | 300 |
+| Long Meadow, below ground | meadow soil | 200 |
+
+**Fixed places** are rectangles. The World maker sets them; they are saved and sent. Nothing dug or built there changes their land:
+
+- **The Sunk City:** one rectangle under the Meadow, not one for each chamber, or it would flicker in every tunnel. In 800 × 240: columns 208 to 591, rows 80 to 176. Ten rows of the Meadow's burrows stay above it. **The Belfry** has a small one of its own. So have the Great Clock and the four towers, which would be sky by their height, and the Wheelhouse, the Cisterns and the Heartworks. Nobody Home stays Meadow.
+- **The Lampcap Cellar** in the City: Lampcaps.
+- **The Locked Library, the Toad Court, the Webs** (webs are no Blocks) and **the halls of bosses.**
+- **The natural Shores,** where the recipe has them: under deep water there is too little ground to count. A World without Shores has other lands at its edges.
+- **An old World** is one single fixed place: the Sunk City.
+
+**High up.** Twelve above flat ground the window would hold too little ground, and a tree top in the Whitewood would be Meadow. So the middle of the window is **never higher than 3 rows above the lowest dry ground.** This is for counting only; line 2 looks at where the player really is. The lowest dry ground is a **new number of each World,** saved and sent. `SkyFrom` cannot be used: one sea bed would pull it down for the whole World. On flat ground the Whitewood then begins 1 to 6 columns before the snow. From 48 rows up only the height decides, because a Guest is sure of no more than 64 Blocks below. **Open sky** has a picture of its own, the Meadow's music and no Mobs yet.
+
+**At the edge**
+
+- **Picture, sky and music** have a memory, on each PC for itself. The land you are in stays until its count is below nine tenths of its number, or until a land of the same line has a tenth more share. A land of an upper line takes over at its full number. Then a cross-fade of 1 second.
+- **Mobs, fishing and weather** go by the plain count without memory, on the Host only. A Mob belongs to the land **where it appears,** counted round that Spot and not round the player; a fish to the land of the float. So nothing of ice stands on grass.
+- **Rules of the ground** (sliding, falling sand) belong to the Block, never to the land.
+
+**Two cases the Producer asked about**
+
+- **A large house in the meadow** changes nothing: its stone and timber count for no land, and on the surface the Meadow needs no number. A large house in the Whitewood is different: when fewer than 300 Blocks of snow are left around it, it is Meadow inside. Terraria does the same. Below ground, a cellar that takes away nearly all the soil becomes Caverns.
+- **A Guest who has just joined** counts only when every Chunk the window touches has arrived. Until then their PC keeps the last land; at the very start the picture waits for those Chunks behind the loading screen.
+
+**What the World maker must keep:** at least 4 in 5 Blocks of a land's natural ground are its counting ones; a hall of cut stone inside a counted land is at most about 40 × 14 with a shell of 2. Then every standing Spot more than 32 columns inside a land has **400** counting Blocks around it, 100 to spare. The Level Designer adds a check for it.
+
+| Test | Answer |
+|---|---|
+| Surface, 299 snow | Long Meadow |
+| Surface, 300 snow | Whitewood |
+| The picture is Whitewood, snow falls to 270 | still Whitewood; Mobs: Long Meadow |
+| Then 269 | Long Meadow |
+| 310 snow and 320 sand, coming from the Meadow | Singing Dunes |
+| 300 snow and 300 sand, coming from the Meadow | Whitewood |
+| 400 snow and 90 lampcap soil | Lampcaps |
+| 400 snow, 150 of it with the Windfall's mark | Whitewood and Windfall |
+| Surface, a house of 1,200 stone and timber | Long Meadow |
+| Below ground, 199 meadow soil | Caverns |
+| In the Sunk City, 500 snow placed | Sunk City |
+| On a tree 30 above the snow | Whitewood |
 
 ## 8. What the others are asked
 
