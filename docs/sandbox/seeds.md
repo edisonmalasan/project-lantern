@@ -174,3 +174,51 @@ The old sheet said "ground line at y = top − 8". **The street stays where it i
 ### Far Homes
 
 See section 3. **C02** changes (one start and four home lamps); **C53** is new.
+
+## 3. Teams with Far Homes
+
+**The World is made before the Teams are chosen.** So step 28 always makes **four homes,** and Teams take them.
+
+### The four homes
+
+| Seed | Place | x | y | Wide | High | Kind | Inside |
+|---|---|---|---|---|---|---|---|
+| Far Homes | Home 1 | 370 | 448 | 21 | 13 | place | – |
+| Far Homes | Home 2 | 770 | 448 | 21 | 13 | place | – |
+| Far Homes | Home 3 | 1170 | 448 | 21 | 13 | place | – |
+| Far Homes | Home 4 | 1570 | 448 | 21 | 13 | place | – |
+
+- **Smallest distance between two homes: 360 columns,** middle to middle. The table has 400. The maker may move a home by up to 20 to find flat ground.
+- The ordinary start at 1000 stays. Everybody wakes there until a second Team exists.
+
+| Teams | Homes taken (Key, Hat, Boot, Teacup in this order) | Nearest two |
+|---|---|---|
+| 2 | 1 and 4 | 1,200 |
+| 3 | 1, 3 and 4 | 400 |
+| 4 | 1, 2, 3, 4 | 400 |
+
+### What a home must have near it
+
+| Thing | Number |
+|---|---|
+| The spot | 21 × 13, flat at the street, a lit lamp, a box |
+| Its Biome | the 81 columns round it are laid as **Lamp Streets**, also in the Frost Yard or the Salt Flats |
+| Within 40 columns, without digging | 24 tree Spots, 6 Scrap heaps, 4 glowbuds |
+| Within 60 | 24 brass |
+| Entrance to below | 15 to 40 columns away |
+| Kept away | no trap within 40, no sick Spot within 60 |
+| Knock | the Residents who knock stay at the ordinary start |
+
+**Shared:** Residents, bosses and their places, what has been beaten. **Each Team's own:** its lamp, its arrows and pins.
+
+### When it does not fit
+
+The maker tries 20 attempts. Then it says:
+
+> *"These do not make a World together: no room for the home of the **Hat**. Try another number, or leave out Far Homes."*
+
+- **On the first World (400 wide)** Far Homes is greyed out: *"Needs a Small World or larger."*
+- **Far Homes clashes** with One Roof, Upside Clock and Midnight Sharp (*"Each begins in another place"*). With No Sky and Only Roofs it joins: the homes are on the street.
+- **Check C53:** four homes 360 or more apart, each passes C07, C18, C19 and C30 measured from itself, and from each the round trip to the Belfry works.
+
+**For the Lead Programmer:** which lamp is whose changes when somebody changes Team: you wake at your Team's home, or at a lit lamp or bed that you touched later, as always.
