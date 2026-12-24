@@ -14,7 +14,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Wobble** | Wobble | day and night | 30 (3) | 20 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
 | **Lucky Wobble** | Wobble | 1 in 100 Wobbles | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
-| **Butting Ram** | Four legs, large | day | 40 (4) | 20 | 1.6 × 1.3 | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
+| **Butting Ram** | Four legs, heavy | day | 40 (4) | 20 | 1.6 × 1.3 | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
 | **Scarecrow** | Walking undead | night | 30 (3) | 20 | 1 × 1.8 | 5, only unlit | 0.8 | 1.5 | 12 | Swings its pole 2 far |
 | **Lantern Owlet** | Bird | night | 20 (2) | 20 | 1 × 0.9 | 6 | 0.7 | 1.5 | 14 | Swoops along a curve at 14 |
 | **Tunnel Mole** | Digger | below | 30 (3) | 40, heavy | 1.2 × 1 | 4, in soil | 0.8 | 1.8 | 6, hears digging 15 | Bursts 3 up, 2 wide |
