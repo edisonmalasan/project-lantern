@@ -172,6 +172,24 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(good.Min(spot => Places.Away(spot, from)), Places.Away(woke, from));
         }
 
+        /// <summary>Ring after ring over every row would be thousands of millions of looks here.</summary>
+        [TestCase(40, 60000)]
+        [TestCase(60000, 40)]
+        public void ARoomFarAwayInALongWorldIsFoundInTime(int width, int height)
+        {
+            Use(Places.Solid(width, height));
+            world[new Spot(20, 20)] = default;
+            Put(ObjectKind.Lamp, 20, 20);
+            int x = width - 5, y = height - 5;
+            Places.Fill(world, x, y, x, y + 1, default);
+
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            WakesAt(x, y);
+
+            // It takes far less than a second. Seconds are for a slow machine.
+            Assert.Less(watch.Elapsed.TotalSeconds, 10);
+        }
+
         [Test]
         public void NobodyIsPutWhereTheyCanNeitherGoNorDig()
         {

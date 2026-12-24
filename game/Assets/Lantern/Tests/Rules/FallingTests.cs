@@ -142,6 +142,70 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(19.6f, ghost.X, 0.001f, "Not even then over Frame.");
         }
 
+        /// <summary>Whoever falls while pressed into a wall by a hair is still at this side of it.</summary>
+        [TestCase(0.01f)]
+        [TestCase(0.03f)]
+        [TestCase(0.3f)]
+        public void AGhostThatIsALittleInFrameIsPutBesideItAndNotThroughIt(float into)
+        {
+            var world = new World(100, 60);
+            Places.Fill(world, 30, 0, 32, 59, Frame);
+            IsAt(29.6f, 20, GhostFloat.Move(world, Ghost(29.6f + into, 20), 70, 20, null, Second));
+            IsAt(33.4f, 20, GhostFloat.Move(world, Ghost(33.4f - into, 20), 2, 20, null, Second));
+            // Along the wall it is not thrown back, and it gets away from it.
+            IsAt(29.6f, 20.5f, GhostFloat.Move(world, Ghost(29.6f + into, 20), 29.6f + into, 20.5f, null, Second));
+            IsAt(20, 20, GhostFloat.Move(world, Ghost(29.6f + into, 20), 20, 20, null, Second));
+
+            Places.Fill(world, 40, 20, 60, 22, Frame);
+            IsAt(50, 19.1f, GhostFloat.Move(world, Ghost(50, 19.1f + into), 50, 50, null, Second));
+            IsAt(50, 23.9f, GhostFloat.Move(world, Ghost(50, 23.9f - into), 50, 2, null, Second));
+            IsAt(55, 23.9f, GhostFloat.Move(world, Ghost(50, 23.9f - into), 55, 23.9f - into, null, Second));
+        }
+
+        [Test]
+        public void AGhostInACornerOfTheWorldByAHairStaysInIt()
+        {
+            var world = new World(100, 60);
+
+            IsAt(0.4f, 0.9f, GhostFloat.Move(world, Ghost(0.37f, 0.87f), -50, -50, null, Second));
+            IsAt(99.6f, 59.1f, GhostFloat.Move(world, Ghost(99.63f, 59.13f), 1e30f, 1e30f, null, Second));
+            IsAt(5, 7, GhostFloat.Move(world, Ghost(0.37f, 0.87f), 5, 7, null, Second));
+        }
+
+        [Test]
+        public void AGhostDeepInFrameGoesNowhereThroughIt()
+        {
+            var world = new World(100, 60);
+            Places.Fill(world, 30, 0, 39, 59, Frame);
+
+            IsAt(35, 20, GhostFloat.Move(world, Ghost(35, 20), 70, 50, null, Second));
+            IsAt(-5, 20, GhostFloat.Move(world, Ghost(-5, 20), 70, 20, null, Second));
+        }
+
+        [Test]
+        public void AFarPlaceIsAsGoodAsANearOneWithAFriend()
+        {
+            var world = new World(100, 60);
+            Body friend = new Body(50, 30, 1, 4);
+
+            IsAt(70, 30, GhostFloat.Move(world, Ghost(60, 30), 1e30f, 30, friend, Second));
+            IsAt(30, 30, GhostFloat.Move(world, Ghost(60, 30), -float.MaxValue, 30, friend, Second));
+        }
+
+        [Test]
+        public void ATimeOrAFriendThatIsNoneMovesNobody()
+        {
+            var world = new World(100, 60);
+            Body friend = Ghost(60, 30);
+            foreach (float none in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity })
+            {
+                IsAt(10, 30, GhostFloat.Move(world, Ghost(10, 30), 10, 30, friend, none));
+                IsAt(10, 30, GhostFloat.Move(world, Ghost(10, 30), 12, 30, Ghost(none, 30), Second));
+                IsAt(10, 30, GhostFloat.Move(world, Ghost(10, 30), 12, 30, Ghost(60, none), Second));
+            }
+            IsAt(10, 30, GhostFloat.Move(world, Ghost(10, 30), 10, 30, friend, -1));
+        }
+
         [Test]
         public void APlaceThatIsNoneMovesNobody()
         {
