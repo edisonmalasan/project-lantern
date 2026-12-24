@@ -210,30 +210,34 @@ namespace Lantern.Tests.Rules
             HushFights();
             Slam();
             Pc late = Connect(1);
-            int heard = 0, missed = 0;
-            late.Guest.BossAttacks += (boss, attack) =>
-            {
-                heard++;
-                Assert.IsTrue(HasTheHall());
-            };
+            // What the Host says is handed over by hand, for this simple ground would come all at once.
+            late.ToGuest.StandStillUntil(1000);
+            int heard = 0, missed = 0, parts = 0;
+            late.Guest.BossAttacks += (boss, attack) => heard++;
             late.Guest.Join();
-            bool wasThere = false;
-            for (int tick = 0; tick < 300; tick++)
+            Play(3);
+            Assert.IsFalse(late.ToGuest.Sent.Exists(message => message[0] == 83), "that one began before they came");
+            Slam();
+            byte[] attacks = late.ToGuest.Sent.Last();
+            Assert.AreEqual(83, attacks[0]);
+            foreach (byte[] message in late.ToGuest.Sent.Where(message => message[0] != 83).ToList())
             {
-                PlayATick();
-                Assert.AreEqual(heard > 0, late.Guest.Attacks.ContainsKey(Hush.Number));
-                if (!late.Guest.IsIn)
+                late.Guest.Hear(message);
+                if (!late.Guest.Bosses.ContainsKey(Hush.Number))
+                {
+                    Assert.IsFalse(late.Guest.Ground?.Has(new Chunk(5, 4)) ?? false, "him they see before all ground");
                     continue;
-                Assert.IsTrue(late.Guest.Bosses.ContainsKey(Hush.Number), "him they see at once");
-                int before = heard;
-                late.Guest.Hear(late.ToGuest.Sent.LastOrDefault(message => message[0] == 83) ?? AnAttack());
-                Assert.AreEqual(HasTheHall(), heard > before);
-                missed += heard > before ? 0 : 1;
-                wasThere |= late.Guest.Ground.Has(new Chunk(5, 4)) != HasTheHall();
+                }
+                int before = heard, there = ItsChunks().Count(late.Guest.Ground.Has);
+                late.Guest.Hear(attacks);
+                Assert.AreEqual(there == 4, heard > before, $"{there} of 4 Chunks are there");
+                Assert.AreEqual(there == 4, late.Guest.Attacks.ContainsKey(Hush.Number));
+                missed += there == 4 ? 0 : 1;
+                parts += there > 0 && there < 4 ? 1 : 0;
             }
             Assert.Greater(missed, 0);
             Assert.Greater(heard, 0);
-            Assert.IsTrue(wasThere, "for a while only a part of it was there");
+            Assert.GreaterOrEqual(parts, 3, "for a while only a part of it was there");
 
             // The Host's own player has all ground from the start.
             Pc wick = JoinedHere(2, 163.5f, With());
@@ -241,12 +245,7 @@ namespace Lantern.Tests.Rules
             int number = Slam().Number;
             Assert.AreEqual(number, wick.Guest.Attacks[Hush.Number].Number);
 
-            bool HasTheHall() => new[] { new Chunk(4, 4), new Chunk(5, 4), new Chunk(4, 5), new Chunk(5, 5) }.All(late.Guest.Ground.Has);
-            byte[] AnAttack()
-            {
-                Slam();
-                return late.ToGuest.Sent.Last(message => message[0] == 83);
-            }
+            Chunk[] ItsChunks() => new[] { new Chunk(4, 4), new Chunk(5, 4), new Chunk(4, 5), new Chunk(5, 5) };
         }
 
         [Test]
