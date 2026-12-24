@@ -457,7 +457,7 @@ new = 'Slopes.IsNatural(world[spot].Kind)'
 [[break]]
 name = "a World that fails is used"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
-old = 'if (faults.Count == 0)'
+old = 'if (failed.Count == 0)'
 new = 'if (true)'
 
 [[break]]
