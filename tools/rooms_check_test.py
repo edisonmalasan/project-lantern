@@ -28,6 +28,7 @@ CASES = [
     ("a low room needs no hook", faults(GOOD.replace("**Hang:** yes, in 1.0 s", "**Hang:** no")
                                         .replace("| Hook | 21 | 5 |\n", "")), None),
     ("a boss without a room", faults(GOOD, ("A", "B")), "no room"),
+    ("a boss with no room on purpose", faults(GOOD + "### B\n**Inside:** none\n", ("A", "B")), None),
     ("a room without a boss", faults(GOOD, ()), "not a boss"),
     ("a sketch that lies", faults(GOOD + "```room\n....\n```\n"), "sketch"),
     ("a sketch that is true", faults(GOOD + "```room\n" + "\n".join(sketch(read(GOOD)[0])) + "\n```\n"), None),

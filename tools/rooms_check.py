@@ -25,7 +25,7 @@ def read(text):
     rooms = []
     for part in re.split(r"^### ", text, flags=re.M)[1:]:
         name = part.splitlines()[0].strip()
-        size = re.search(r"\*\*Inside:\*\* (\d+) × (\d+)", part)
+        size = re.search(r"\*\*Inside:\*\* (?:(\d+) × (\d+)|none)", part)
         if not size:
             continue
         hang = re.search(r"\*\*Hang:\*\* yes, in ([\d.]+) s(, without the Reel)?", part)
@@ -35,7 +35,7 @@ def read(text):
             if len(cells) >= 3 and cells[0].lower() in MARKS:
                 things.append((cells[0].lower(), span(cells[1]), span(cells[2])))
         drawn = re.search(r"^```room\n(.*?)\n```", part, flags=re.M | re.S)
-        rooms.append(dict(name=name, w=int(size[1]), h=int(size[2]), things=things,
+        rooms.append(dict(name=name, w=int(size[1] or 0), h=int(size[2] or 0), things=things,
                           seconds=float(hang[1]) if hang else None, reel=bool(hang) and not hang[2],
                           sketch=drawn[1].splitlines() if drawn else None))
     return rooms
