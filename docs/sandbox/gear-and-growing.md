@@ -107,7 +107,7 @@ All together would be 95, so nobody needs all. Time runs only while you play, an
 | 9 | **Sun pick** | 8 | 10 medal brass, 8 dawn metal | 7 | 5 | star brass | 8 |
 | 10 | **Quarter picks**, four that look different and dig the same | 8 | 8 quarters of one kind, 6 dawn metal | 8 | 6 | – and reach +2 | 8 |
 
-Speeds are Blocks a second, as in the weapons sheet. Ground of the pick's own hardness from 3 up goes at **two thirds of Firm.** Never opened by any pick: boss frames, and star brass before All About Me. (In that fight, the rings count as hardness 7.)
+Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or more goes at **two thirds of Firm** while the pick's power is not above that hardness; a stronger pick digs it at the full Firm speed ([decision 41](../decisions.md)). Never opened by any pick: boss frames, and star brass before All About Me. (In that fight, the rings count as hardness 7.)
 
 **In the same power, other shapes**
 
