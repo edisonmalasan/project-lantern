@@ -33,7 +33,7 @@ namespace Lantern.Rules
             return packed.ToArray();
         }
 
-        private static void Write(BinaryWriter writer, Thing thing)
+        internal static void Write(BinaryWriter writer, Thing thing)
         {
             writer.Write((ushort)thing.Kind);
             writer.Write((byte)thing.Stage);
@@ -84,7 +84,7 @@ namespace Lantern.Rules
             }
         }
 
-        private static Thing ReadThing(BinaryReader reader, ref int partsLeft)
+        internal static Thing ReadThing(BinaryReader reader, ref int partsLeft)
         {
             var kind = (ItemKind)reader.ReadUInt16();
             byte stage = reader.ReadByte();
@@ -103,7 +103,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>FNV-1a, as in PackedChunk. It finds damage, not cheating.</summary>
-        private static uint CheckNumber(byte[] bytes, int count)
+        internal static uint CheckNumber(byte[] bytes, int count)
         {
             uint number = 2166136261;
             for (int i = 0; i < count; i++)

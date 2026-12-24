@@ -138,6 +138,21 @@ namespace Lantern.Rules
             return true;
         }
 
+        /// <summary>The chest as bytes, for the Guests and for the World's file. Not where it stands.</summary>
+        public byte[] Pack() => PackedChest.Write(this);
+
+        /// <summary>
+        /// Makes this chest what the bytes say. Throws InvalidDataException, and changes nothing, if they are damaged,
+        /// no chest, or made by a newer game.
+        /// </summary>
+        public void Unpack(byte[] packed)
+        {
+            Chest read = PackedChest.Read(packed);
+            stacks = read.stacks;
+            NotForCrafting = read.NotForCrafting;
+            Version++;
+        }
+
         internal int CountOf(ItemKind kind) => stacks.Where(stack => stack.Kind == kind).Sum(stack => stack.Count);
 
         /// <summary>For Crafting: uses up so many of a kind, from the last place backwards. They are there.</summary>
