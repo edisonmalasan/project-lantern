@@ -57,7 +57,7 @@ namespace Lantern.Tests.Rules
             foreach (Area area in new[] { plan.Belfry, StartZone, Pocket })
                 CollectionAssert.Contains(plan.Reserved.Select(one => one.ToString()), area.ToString(), of);
 
-            // Nothing else stands in it yet: the middle is free for the Long Meadow (#72), and the sides for their lands.
+            // Nothing else stands in it yet: the sides are free for their lands, and the Long Meadow has its ground only.
             var kinds = new[] { FindKind.Start, FindKind.Lamp, FindKind.Crumb, FindKind.Hook };
             foreach (Find find in plan.Finds)
             {
@@ -68,28 +68,30 @@ namespace Lantern.Tests.Rules
 
             CheckGround(world, plan, of);
 
-            Assert.AreEqual(191, world.SkyFrom, of);
-            Assert.AreEqual(191, world.LowestGround, of);
+            // The lowest dry ground, a ditch of the Meadow where it has one.
+            Assert.AreEqual(plan.Surface.Min() + 1, world.SkyFrom, of);
+            Assert.AreEqual(plan.Surface.Min() + 1, world.LowestGround, of);
             Assert.AreEqual($"SunkCity (208, 80) to (591, 176); SunkCity {plan.Belfry}", string.Join("; ", world.FixedPlaces), of);
             return left;
         }
 
         private static void CheckGround(World world, WorldPlan plan, string of)
         {
-            Assert.IsTrue(plan.Surface.All(row => row == 190), of);
+            Assert.IsTrue(Enumerable.Range(0, 800).All(x => x >= 208 && x <= 591 || plan.Surface[x] == 190), of);
             Assert.IsTrue(plan.LayerBorder.All(row => row >= 157 && row <= 163), of);
             string wrong = null;
             foreach (Spot spot in SpotsOf(new Area(0, 0, 800, 240)))
             {
-                if (plan.Belfry.Contains(spot))
+                // The ground of the Meadow is MeadowGroundTests', but for Crumb's pocket.
+                bool isMeadow = spot.X >= 208 && spot.X <= 591 && spot.Y >= 177;
+                if (plan.Belfry.Contains(spot) || isMeadow && !Pocket.Contains(spot))
                     continue;
                 Block block = world[spot];
                 bool isEdge = spot.X < 2 || spot.X >= 798 || spot.Y < 2;
-                bool isMeadow = spot.X >= 208 && spot.X <= 591 && spot.Y >= 177;
                 bool fits = isEdge ? block.Kind == BlockKind.Frame
                     : spot.Y > 190 ? block.Kind == BlockKind.None && block.Wall == WallKind.None
                     : block.Wall == WallKind.Stone && (spot.Equals(Crumb) || spot.Equals(Above) ? block.Kind == BlockKind.None
-                        : isMeadow ? block.Kind == BlockKind.MeadowSoil
+                        : Pocket.Contains(spot) ? block.Kind == BlockKind.MeadowSoil
                         // The hard band is 30 to 38, column by column.
                         : spot.Y <= 30 ? block.Kind == BlockKind.HardStone
                         : spot.Y > 38 ? block.Kind == BlockKind.Stone
@@ -154,7 +156,8 @@ namespace Lantern.Tests.Rules
             SavedWorld opened = new Saves(disk).OpenWorld(Harbour).It;
 
             string Facts(World world) => $"{world.Width} x {world.Height}, {world.SkyFrom}, {world.LowestGround}: {string.Join("; ", world.FixedPlaces)}";
-            Assert.AreEqual($"800 x 240, 191, 191: SunkCity (208, 80) to (591, 176); SunkCity {made.Plan.Belfry}", Facts(opened.World));
+            int ground = made.Plan.Surface.Min() + 1;
+            Assert.AreEqual($"800 x 240, {ground}, {ground}: SunkCity (208, 80) to (591, 176); SunkCity {made.Plan.Belfry}", Facts(opened.World));
             Assert.AreEqual(Facts(opened.World), Facts(World.FromFacts(opened.World.PackFacts())));
             Assert.AreEqual(Crumb, Only(opened.Plan, FindKind.Crumb));
             Assert.AreEqual(ObjectKind.Crumb, opened.Objects[Crumb]?.Kind);
