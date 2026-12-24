@@ -13,10 +13,13 @@ namespace Lantern.Rules
         /// <summary>Network time, in seconds.</summary>
         public readonly double Time;
         public readonly int Strength;
+        /// <summary>Which way the player faced. It matters only where the direction is straight up or down.</summary>
+        public readonly bool FacesLeft;
 
         public Blow(int player, int use, ItemKind held, ItemKind weapon, float x, float y, float dirX, float dirY, double time,
-            int strength = 1, float size = 1f)
+            int strength = 1, float size = 1f, bool facesLeft = false)
         {
+            FacesLeft = facesLeft;
             Player = player;
             Use = use;
             Held = held;

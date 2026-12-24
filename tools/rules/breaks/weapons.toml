@@ -122,7 +122,7 @@ name = "letting go before the glow ends the hold"
 file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
             held = sticky = false;
-            glowAt = double.PositiveInfinity;
+            glowAt = callAt = double.PositiveInfinity;
 '''
 new = '''
             held = false;
@@ -299,8 +299,8 @@ new = 'x, y, Radius, true);'
 [[break]]
 name = "a swing is no shot"
 file = "game/Assets/Lantern/Rules/Shot.cs"
-old = ' || weapon.Style == HandStyle.Swing'
-new = ''
+old = 'weapon == null || weapon.Style != HandStyle.Wound && weapon.Style != HandStyle.Candle'
+new = 'weapon == null'
 
 [[break]]
 name = "at most eight"
@@ -577,8 +577,8 @@ new = 'power.Life'
 [[break]]
 name = "who left is forgotten"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'public void Forget(int player) => attackers.Remove(player);'
-new = 'public void Forget(int player) { }'
+old = 'attackers.Remove(player);'
+new = '_ = 0;'
 
 [[break]]
 name = "only the second flame sticks"

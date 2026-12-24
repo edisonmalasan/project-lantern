@@ -16,7 +16,11 @@ namespace Lantern.Rules
         TooOften = 4,
         TooFar = 5,
         /// <summary>A flame cannot stick there, as the Host sees the World.</summary>
-        NothingThere = 6
+        NothingThere = 6,
+        /// <summary>A bat that came too long after its time, or after another had the stone.</summary>
+        TooLate = 7,
+        /// <summary>Your own stone, which no wall or ceiling has turned since.</summary>
+        NotTurned = 8
     }
 
     public readonly struct HitAnswer
@@ -37,7 +41,7 @@ namespace Lantern.Rules
     /// what"). The attacker's PC decides that it hit; the Host asks whether that can be, and takes the damage from its
     /// own numbers.
     /// </summary>
-    public sealed class WeaponHost
+    public sealed partial class WeaponHost
     {
         /// <summary>A hit may be this much further than the weapon reaches: the Host sees a late picture.</summary>
         public const float Beyond = 2.5f;
@@ -61,7 +65,7 @@ namespace Lantern.Rules
             public Blow Blow;
             public double Arrived;
             public HitRefusal Refusal;
-            public bool Stopped, Stuck;
+            public bool Stopped, Stuck, Planted, Pulled;
             public readonly HashSet<int> Struck = new HashSet<int>();
         }
 
@@ -82,6 +86,7 @@ namespace Lantern.Rules
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
+            ClearStones(now);
             if (!attackers.TryGetValue(said.Player, out Attacker attacker))
                 attackers.Add(said.Player, attacker = new Attacker());
             attacker.Uses.RemoveAll(one => one.Arrived <= now - Keep);
@@ -93,10 +98,14 @@ namespace Lantern.Rules
             attacker.LastUse = said.Use;
 
             HitRefusal refusal = Judge(attacker, said, bag, seen, now);
+            if (refusal == HitRefusal.None && said.Weapon == ItemKind.StreetLamp)
+                refusal = JudgeLamp(said);
             if (refusal == HitRefusal.None)
             {
                 accepted = AsFarAsPossible(attacker, said, now);
                 attacker.Time = accepted.Time;
+                if (accepted.Weapon == ItemKind.NineSkips)
+                    Throw(accepted);
             }
             attacker.Uses.Add(new Made { Blow = accepted, Arrived = now, Refusal = refusal });
             return refusal;
@@ -123,7 +132,11 @@ namespace Lantern.Rules
                 return new HitAnswer(made.Refusal);
 
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
-            bool shot = weapon.Style != HandStyle.Swing;
+            // A stone's hits are told with their flight, HitStone; a note's strength depends on the Blocks, HitNote.
+            if (weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once)
+                return new HitAnswer(HitRefusal.UnknownUse);
+            // A shot has one target. A swing, a light or a heavy one, hits everything it touches.
+            bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;
             if (made.Struck.Contains(enemy) || shot && (made.Struck.Count > 0 || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
@@ -132,6 +145,9 @@ namespace Lantern.Rules
             float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
             if (!(distance <= most))
                 return new HitAnswer(HitRefusal.TooFar);
+            // A hit of a pull-out is its blow.
+            if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
+                return new HitAnswer(HitRefusal.NothingThere);
 
             int light = made.Struck.Count == 0 ? 1 : 0;
             made.Struck.Add(enemy);
@@ -165,7 +181,12 @@ namespace Lantern.Rules
         }
 
         /// <summary>The player has left. If they come back, their uses are counted from the start again.</summary>
-        public void Forget(int player) => attackers.Remove(player);
+        public void Forget(int player)
+        {
+            attackers.Remove(player);
+            ForgetStones(player);
+            Lamps.Remove(player);
+        }
 
         private Made Find(int player, int use) =>
             attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;
@@ -204,7 +225,8 @@ namespace Lantern.Rules
             // Nothing makes a blow larger than it is yet.
             float size = said.Size >= 0f && said.Size <= 1f ? said.Size : 1f;
             (float wayX, float wayY) = ShotPath.Way(said.DirX, said.DirY);
-            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size);
+            return new Blow(said.Player, said.Use, said.Held, said.Weapon, said.X, said.Y, wayX, wayY, time, strength, size,
+                said.FacesLeft);
         }
 
         private static int Possible(Attacker attacker, Weapon weapon, int strength, double time)

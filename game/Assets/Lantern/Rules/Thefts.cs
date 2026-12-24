@@ -1,20 +1,21 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
     /// <summary>
-    /// What the Button Thieves hold, and whose it is. Only the Host has this. A thing goes from a bag to here, and from
-    /// here back to the bag or into the World, in one step: it is never in two places and never in none. A thief is any
-    /// number that tells them apart; an owner is the character's id. The coins are the caller's, who keeps them.
-    ///
-    /// Nothing of this is saved. Before a player leaves and before the World is closed, GiveBack all of it.
+    /// What the Button Thieves hold, and whose it is. Only the Host has this, one for the World. What a thief holds is
+    /// owed to its owner all the while (SavedCharacter.Owed): it goes there in the step in which it leaves the bag, and
+    /// from there into the bag or the World in one step. So it is saved with them, and a crash loses and doubles nothing.
+    /// When the owner leaves or the World closes, Visits gives them everything back, and the thief holds nothing any more.
+    /// A thief is any number that tells them apart.
     /// </summary>
     public sealed class Thefts
     {
         private sealed class Theft
         {
-            public Guid Owner;
+            public SavedCharacter Owner;
             public int Coins;
             public readonly List<Stack> Things = new List<Stack>();
         }
@@ -22,26 +23,29 @@ namespace Lantern.Rules
         private readonly SortedDictionary<int, Theft> held = new SortedDictionary<int, Theft>();
 
         /// <summary>The thieves that hold something.</summary>
-        public IEnumerable<int> Thieves => held.Keys;
+        public IEnumerable<int> Thieves => held.Keys.Where(Holds);
 
-        public bool Holds(int thief) => held.ContainsKey(thief);
+        public bool Holds(int thief) => TheftOf(thief) != null;
+
+        // Null too if the owner has left since: then they have it back already.
+        private Theft TheftOf(int thief) => held.TryGetValue(thief, out Theft theft) && theft.Owner.Stolen == theft ? theft : null;
 
         /// <summary>The thief that holds something of theirs, or null. There is one at the most.</summary>
         public int? ThiefOf(Guid owner)
         {
-            foreach (KeyValuePair<int, Theft> theft in held)
-                if (theft.Value.Owner == owner)
-                    return theft.Key;
+            foreach (int thief in Thieves)
+                if (OwnerOf(thief) == owner)
+                    return thief;
             return null;
         }
 
         /// <summary>Whose things it holds. Ask only about a thief that holds something.</summary>
-        public Guid OwnerOf(int thief) => held[thief].Owner;
+        public Guid OwnerOf(int thief) => held[thief].Owner.Id;
 
         public IReadOnlyList<Stack> ThingsOf(int thief) =>
-            held.TryGetValue(thief, out Theft theft) ? theft.Things : (IReadOnlyList<Stack>)Array.Empty<Stack>();
+            TheftOf(thief)?.Things ?? (IReadOnlyList<Stack>)Array.Empty<Stack>();
 
-        public int CoinsOf(int thief) => held.TryGetValue(thief, out Theft theft) ? theft.Coins : 0;
+        public int CoinsOf(int thief) => TheftOf(thief)?.Coins ?? 0;
 
         /// <summary>
         /// Takes coins or a material, an even chance if both are there to take. Material: one kind, never from a
@@ -49,10 +53,11 @@ namespace Lantern.Rules
         /// never the last one. False, and nothing changes, if there is nothing to take, if this thief's hands are full
         /// or if another holds something of this owner's.
         /// </summary>
-        public bool Grab(int thief, Guid owner, Bag bag, ref int coins, Rolls rolls)
+        public bool Grab(int thief, SavedCharacter owner, Rolls rolls)
         {
-            if (Holds(thief) || ThiefOf(owner) != null)
+            if (Holds(thief) || owner.Stolen != null)
                 return false;
+            Bag bag = owner.Bag;
             var free = new SortedDictionary<ItemKind, int>();
             for (int place = 0; place < Bag.Places; place++)
             {
@@ -69,15 +74,16 @@ namespace Lantern.Rules
                 if (many > 0)
                     materials.Add((kind.Key, many));
             }
-            int money = Math.Min(ButtonThief.MobsWorthOfCoins * Mob.Of(MobKind.ButtonThief).Coins, coins - 1);
+            int money = Math.Min(ButtonThief.MobsWorthOfCoins * Mob.Of(MobKind.ButtonThief).Coins, owner.Coins - 1);
             if (materials.Count == 0 && money <= 0)
                 return false;
 
             var theft = new Theft { Owner = owner };
             if (money > 0 && (materials.Count == 0 || rolls.OneOf(new[] { 1, 1 }) == 0))
             {
-                coins -= money;
+                owner.Coins -= money;
                 theft.Coins = money;
+                owner.Owed.AddCoins(money);
             }
             else
             {
@@ -90,40 +96,45 @@ namespace Lantern.Rules
                         continue;
                     Stack taken = bag.Take(place, bag[place].Thing, left);
                     theft.Things.Add(taken);
+                    owner.Owed.Add(taken);
                     left -= taken.Count;
                 }
             }
-            held.Add(thief, theft);
+            owner.Stolen = theft;
+            held[thief] = theft;
             return true;
         }
 
         /// <summary>
-        /// Everything straight back to its owner: coins to their purse, things into their bag. What has no room lies in
-        /// the World; gives the ids, for the caller to put at the owner's feet. For a thief that is beaten or taken
-        /// away, an owner who leaves and a World that is closed. A thief that holds nothing gives nothing.
+        /// Everything straight back to its owner: coins to their purse, things into their bag, or to their feet if there is
+        /// no room. Gives the ids of what lies there. For a thief that is beaten or taken away. A thief that holds nothing
+        /// gives nothing.
         /// </summary>
-        public IReadOnlyList<int> GiveBack(int thief, Bag bag, ref int coins, LooseItems loose) =>
-            Return(thief, bag, ref coins, loose, fall: false);
+        public IReadOnlyList<int> GiveBack(int thief, LooseItems loose, Spot ownersFeet) => Return(thief, loose, ownersFeet, fall: false);
 
         /// <summary>
         /// Its time is up. The coins go straight back. The things fall at its feet, for anybody to pick up, if the owner
         /// is near (MobSpawning.IsNear); if not, they go straight back too. Gives the ids of what lies in the World.
         /// </summary>
-        public IReadOnlyList<int> GiveUp(int thief, Bag bag, ref int coins, bool ownerIsNear, LooseItems loose) =>
-            Return(thief, bag, ref coins, loose, fall: ownerIsNear);
+        public IReadOnlyList<int> GiveUp(int thief, bool ownerIsNear, LooseItems loose, Spot itsFeet, Spot ownersFeet) =>
+            Return(thief, loose, ownerIsNear ? itsFeet : ownersFeet, fall: ownerIsNear);
 
-        private IReadOnlyList<int> Return(int thief, Bag bag, ref int coins, LooseItems loose, bool fall)
+        private IReadOnlyList<int> Return(int thief, LooseItems loose, Spot feet, bool fall)
         {
             var lying = new List<int>();
-            if (!held.TryGetValue(thief, out Theft theft))
-                return lying;
+            Theft theft = TheftOf(thief);
             held.Remove(thief);
-            coins += theft.Coins;
+            if (theft == null)
+                return lying;
+            SavedCharacter owner = theft.Owner;
+            owner.Stolen = null;
+            owner.Owed.Take(theft.Things, theft.Coins);
+            owner.Coins += theft.Coins;
             foreach (Stack stack in theft.Things)
             {
-                Stack rest = fall ? stack : bag.Add(stack);
+                Stack rest = fall ? stack : owner.Bag.Add(stack);
                 if (!rest.IsNothing)
-                    lying.Add(loose.Add(rest));
+                    lying.Add(loose.Add(rest, feet));
             }
             return lying;
         }
