@@ -171,9 +171,11 @@ namespace Lantern.Tests.Rules
         {
             World world = Hall(40, 20);
             world[new Spot(13, 8)] = new Block(BlockKind.Timber, BlockShape.Platform);
-            var fan = new MothFan(10.5f, 8.5f, 30, 8.5f);
+            // Down through the board, which lies along the top of its Spot.
+            var fan = new MothFan(13.5f, 11, 13.5f, 0);
             fan.Passes(world, 1);
             Assert.IsTrue(fan.IsFlying(2));
+            Assert.AreEqual(5, fan.At(2).Y, 0.01);
 
             world[new Spot(13, 8)] = new Block(BlockKind.Stone);
             fan = new MothFan(10.5f, 8.5f, 30, 8.5f);

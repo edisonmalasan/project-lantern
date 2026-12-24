@@ -95,7 +95,7 @@ new = 'from.Y - (int)MobSpawning.NearUp);'
 name = "a way is looked for no further down than near"
 file = "game/Assets/Lantern/Rules/MobWalking.cs"
 old = 'Math.Max(0, from.Y - (int)MobSpawning.NearUp - 1);'
-new = 'Math.Max(0, Math.Min(from.Y - (int)MobSpawning.NearUp, row) - 1);'
+new = '0;'
 
 [[break]]
 name = "no way from outside the World"
