@@ -138,6 +138,8 @@ namespace Lantern.Rules
         public readonly ItemGroup Group;
         public readonly int Stage;
 
+        public Rarity Rarity => Rarity.Quiet;
+
         /// <summary>How many fit in one place.</summary>
         public readonly int Largest;
 
