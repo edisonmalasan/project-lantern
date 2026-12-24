@@ -459,6 +459,15 @@ A place's name shows for two seconds when you come in, never in a fight.
 
 `place.first` shows once, when a character stands in a World for the first time.
 
+### The signposts at the borders of the Long Meadow (step 2)
+
+One stands [near each border](ticket-meadow.md) and knows which land lies beyond it. It says something true about that land, and leaves the rest to you.
+
+| Key | Text | What is behind it |
+|---|---|---|
+| `sign.to_whitewood` | BRAKES WON'T HELP | On ice you keep your speed |
+| `sign.to_dunes` | HILLS MAY MOVE | Sand slides, and one of the hills is Old Sandglass |
+
 ### The Belfry: what Old Hush's place says
 
 | Key | Text | When |

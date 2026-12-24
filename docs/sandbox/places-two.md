@@ -50,7 +50,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Ice hollow | Dab | 1290 | 330 | 10 | 6 | Under | – | 10×6 open | 0 | tunnel from the Sunk Streets; Dab lies in ice in it |
 | Ballroom | Shall We? | 1150 | 300 | 48 | 28 | Under | – | 44×24 | 0 | tunnel |
 | Glass hall | Late Bloomer | 1640 | 370 | 54 | 48 | Under | – | 50×36 | 8 | down from the Glasshouse |
-| Wheel pit | Neverback | 500 | 200 | 34 | 20 | Deep | – | 30×16 | 0 | tunnel from the Wheelhouse |
+| Old Road | Neverback | outer half of the Dunes | surface | 72 | 22 | Singing Dunes | – | 60×18 open | 0 | an old road leads to it |
 | Tank | The Little Minute | 1400 | 190 | 39 | 20 | Deep | – | 35×16 | 0 | tunnel from the Cisterns |
 | Press hall | Stop Press | 660 | 150 | 40 | 24 | Deep | – | 36×14 | 6 | tunnel |
 | Tower room | The Two Who Went Up | 980 | 250 | 40 | 26 | Deep | – | 36×22 | 0 | up through the Heartworks |

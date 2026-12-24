@@ -1,12 +1,12 @@
 # The boss fights of the first lands
 
-Written 2026-12-25 by the Game Designer (AI), because the user asked for more effort on bosses and mini bosses. Long Meadow, Whitewood, Singing Dunes, Caverns. **First guesses; nothing here is built or played.** How each looks stands in the sheets of the creatures; here is how you fight it. Here are the table of all, the rules that are the same for all, and Great-Uncle Gulp, who is built first. **The others of the Meadow:** [the Hedgehog, Nobody Home, Tall Goodnight](boss-fights-meadow.md). The Whitewood, the Dunes and the Caverns follow, land by land.
+Written 2026-12-25 by the Game Designer (AI), because the user asked for more effort on bosses and mini bosses. Long Meadow, Whitewood, Singing Dunes, Caverns. **First guesses; nothing here is built or played.** How each looks stands in the sheets of the creatures; here is how you fight it. Here are the table of all, the rules that are the same for all, and Great-Uncle Gulp, who is built first. **The others:** [the Long Meadow](boss-fights-meadow.md), [the Whitewood](boss-fights-whitewood.md), [the Singing Dunes](boss-fights-dunes.md), [the Caverns](boss-fights-caverns.md).
 
 **The same for all:** first attack 1.5 s after the boss wakes, 1 s of rest after each, 0.8 s below half health, never the same attack three times in a row. *Open* is how long you can hit it safely afterwards. Health for 1, 2, 3 and 4 players: once, 1⅓, 2 and 2⅔ times.
 
 ## All of them side by side
 
-**No two may share their main idea, and each needs something that only our game can do.** Those marked *later* still get their sheet; the idea stands.
+**No two may share their main idea, and each needs something that only our game can do.**
 
 | Boss | Health | Its main idea, in one line | Only here |
 |---|---|---|---|
@@ -14,14 +14,14 @@ Written 2026-12-25 by the Game Designer (AI), because the user asked for more ef
 | **Nobody Home,** Meadow | 700 | You are inside it, and beat it by moving in | **Building:** a lamp, a table, a chair |
 | **Great-Uncle Gulp,** Meadow | 1,050 | He takes the shape of the hole you dug | **Digging** gives your enemy his body |
 | **Tall Goodnight,** Meadow | 2,100 | Its health is your light: each flame you knock off lights a lamp | **Light;** and it wears a Ghost |
-| **The Ringing Wood,** Whitewood, mini, stage 2, *later* | 350 | It plays you a tune, and you play it back | **The Ghost** rings without being hurt |
-| **Slow Winter,** Whitewood, *later* | 4,000 | He crosses the World for three days and never heals: a journey, no arena | Pits and walls in his way, a **lamp** to warm his hands |
-| **Old Sandglass,** Dunes, mini, stage 2, *later* | 350 | It turns over, and down is up | The **thread** holds you to the ground, a roof catches you |
-| **Neverback,** Dunes, *later* | 2,100 | It can go only one way, and gets shorter as it unrolls | **Blocks** in its track are your brakes |
-| **The Mother Lode,** Caverns, mini, stage 3, *later* | 700 | It swims in rock, and you take the rock away | **Digging** is how you drain its sea |
-| **The Other Two,** Caverns, *later* | 11,000 | They do all that you do | They dig, build and hold **a thread** of their own |
+| **The Ringing Wood,** Whitewood, mini, stage 2 | 350 | It plays you a tune, and you play it back | **The Ghost** rings without being hurt |
+| **Slow Winter,** Whitewood | 4,000 | He crosses the World for three days and never heals: a journey, no arena | Pits and walls in his way, a **lamp** to warm his hands |
+| **Old Sandglass,** Dunes, mini, stage 2 | 350 | It turns over, and down is up | The **thread** holds you to the ground, a roof catches you |
+| **Neverback,** Dunes | 2,100 | **Big, fast, frightening, in the open.** It only goes one way: get down, get up, or be run over | **Digging:** a hole of 2 hides you, one of 3 stops it |
+| **The Mother Lode,** Caverns, mini, stage 3 | 700 | It swims in rock, and you take the rock away | **Digging** is how you drain its sea |
+| **The Other Two,** Caverns | 11,000 | They do all that you do | They dig, build and hold **a thread** of their own |
 
-Two are about digging. In one the hole you make is a mould, in the other what you leave standing is all that counts.
+Three use the spade, each for something else: for Gulp a hole is a mould, for Neverback a shelter or a trap, and with the Mother Lode what you leave standing is all that counts.
 
 ### Great-Uncle Gulp · stage 2 · optional · 1,050 health
 
@@ -69,6 +69,8 @@ Two are about digging. In one the hole you make is a mould, in the other what yo
 
 **A Block in the hole is a notch.** The tower breaks at it and lies for 5 s, the ball limps, the pancake has a step.
 
+**In which order.** He keeps every shape for 20 s, the hill too. As a hill he does *Flop* and *Pips*; as a tower, pancake or ball only that shape's own attack, again and again (the rule of "never three times in a row" is not for these). Then he sinks together and *Pours*. **His first *Pour* comes 20 s after he wakes and goes to his bed,** wherever you are; every later one goes towards the nearest player who stands. From half his health there is a fixed row before each *Pour*: he is a hill again, *Slurps*, *Bites*, and 3 s after the bite the warning of the *Pour* begins. That is your time to spoil his hole.
+
 **The nearer hole wins, always.** One rule, from the first moment to the last. Smaller than 2 × 2 is no hole, he runs over it.
 
 ## 3. The village comes out
@@ -90,7 +92,7 @@ At three quarters, half and a quarter of his health a thing bulges out of his si
 
 **He stops waiting for your hole. He takes a bite out of the green,** 5 × 5, and his next *Pour* goes there: a ball, on his own terms. So now you dig against him:
 
-- spoil his hole: one Block in it, or two strokes at the edge, and it is another shape;
+- spoil his hole: one Block in it, and the ball limps; two strokes at the edge, so that it is 7 wide, and it is no ball any more;
 - or have one ready that is nearer to him.
 
 And from now on he *Slurps*.
@@ -122,15 +124,26 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 | Great-Uncle Gulp | Flop | 0.8 | heavy 52 | Falls 8 forward, 4 high, in 0.4 s | 1.5 |
 | Great-Uncle Gulp | Pips | 0.7 | 26 | Six in a row, 0.15 s apart, each mark 1 wide, 3 Blocks free between two | 0.8 |
 | Great-Uncle Gulp | Pour | 1.0 | 26 | A wave 1 high and 3 long, up to 14 far at 8 a second, and down into every tunnel | 2.0, while he sets |
-| Great-Uncle Gulp | Topples, as a tower | 0.8 | heavy 52 | 10 long, 2 wide, to the side he leans to | 3.0, lying; 5.0 with a notch |
-| Great-Uncle Gulp | Claps down, as a pancake | 1.0 | heavy 52 | 8 wide. Walks 3 a second | 2.0 |
+| Great-Uncle Gulp | Topples, as a tower | 0.8 | heavy 52 | 10 long, 2 high, to the side he leans to | 3.0, lying; 5.0 with a notch |
+| Great-Uncle Gulp | Claps down, as a pancake | 1.0 | heavy 52 | 8 long, 2 high. Walks 3 a second between two | 2.0 |
 | Great-Uncle Gulp | Rolls, as a ball | 0.7 | 26 | 5 high, 7 a second, slower than you run. Until he meets a hole or a wall | 2.0, dizzy |
 | Great-Uncle Gulp | Little flop, as three | 0.6 | 26 | Each 3 forward, 2 high. Never two at the same moment | 1.0 |
 | Great-Uncle Gulp | Bite, below half | 0.8 | 26 | Takes 5 × 5 out of the ground in front of him | 1.0 |
 | Great-Uncle Gulp | Slurp, below half | 1.2 | 26 | Draws in from 10 in front at 3 a second, for 1.5 s. Caught within 1.5 of him | 1.0; 2.0 if somebody is pulled out |
 
 - **As three** each has a third of the health that is left, and what they lose he has lost. When 20 s are over, those that are left run together.
-- **A hole counts** if at least two thirds of it are free of Blocks. It need not be neat: what decides is its widest and its deepest place.
+- **Touching him never hurts,** nor does he hurt while he passes over you.
+- ***Flop:*** only where he lands, his whole box, also down into the holes under it, from the top of his arc until he is down. The warning shows that place. Placed Blocks there break; at a garden wall he lands as near as it lets him.
+- ***Pips:*** the row runs from him towards one player. One falls where they stood when the warning began, the others 4 columns apart, each in 0.3 s. Ground, boat and cart stop a pip; a placed Block breaks.
+- ***Pour:*** the wave ends in the hole he stops at (for three little ones, in the third), else after 14. It also hurts in the hole's side tunnels, 1 high over each floor. It climbs over Blocks and breaks none. The warning shows the way as it is then; the shape is read anew when the wave arrives.
+- **His box, wide × high:** hill 14 × 9, 12 × 8, 10 × 7, 8 × 6; tower 2 × 10; pancake 8 × 2; ball 5 × 5; each little uncle 3 × 3. **Only the hill gets smaller** with what you pull out.
+- **Topples:** to the side of the nearest player, 2 high, in 0.3 s. **Claps down:** from his edge on the side of the nearest player, 2 high, in 0.3 s. Both can be jumped.
+- **As a hill he hops only in his rests,** towards the nearest player.
+- **How big a hole is:** the box round all that his water reaches from its mouth, at its widest and at its deepest. It is neat enough if two thirds of that box are free. **If not** (a long tunnel leads out of the tower, say), **he stops there all the same and comes out as a hill.** He never runs on to a farther hole.
+- **What is like nothing in the table** (4 × 3, say) makes a hill too.
+- **A ball:** 4 to 6 wide and 4 to 6 deep, not exactly as deep as wide.
+- **A notch** is only a Block that a player put into the hole. A corner never dug out is none, nor Blocks that only line the hole, nor a Platform. A whole row of Blocks on the bottom changes the size instead.
+- **Three little ones:** the nearest hole decides. Only if it alone would make a hill, and two more of at least 2 × 2 lie near (12 columns from the first edge to the last), he comes out as three. A tower with two small holes behind it stays a tower.
 - **The ball rolls over a hole less than 4 wide.** You can sit in one, 2 deep. The next *Pour* finds you there.
 - **Setting takes 2 s,** 3 s if somebody holds a thread on him meanwhile.
 - **Time:** 2.3 minutes alone, 1.5 with friends ([the balance](balance.md)); somebody still learning 3.8.
@@ -141,14 +154,14 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 
 - **Wake him:** throw three different things into the pond on one day. He likes to be fed. Again: the same, on another day.
 - **A first win:** *Soft Landing*, an Accessory: once in each fall you land on a cushion of jelly. The boat, the tree and the cottage stay in the World, the cottage with a free room for a Resident.
-- **Always:** 20 jelly for each player. **One of his four weapons to choose.** They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now; the names are for the Writer:
+- **Always:** 20 jelly for each player. **One of his four weapons to choose.** They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now:
 
-| Was | Class | Now |
+| Weapon | Class | What it is |
 |---|---|---|
-| Soft Hammer | Steel | A lump of pond on a stick. It takes the shape of the last thing it hit, and hits like it |
-| Seal Gun | Shot | Spits jelly. A Mob that touches a wall sticks there |
-| Ten Wicks | Spark | Ten bright drops in one throw, each to its own target |
-| Moulded Friend | Flock | A small uncle. Pour him into a hole, and he climbs out in its shape |
+| **Pond on a Stick** (was Soft Hammer) | Steel | A lump of pond on a stick. It takes the shape of the last thing it hit, and hits like it |
+| **Stay There** (was Seal Gun) | Shot | Spits jelly. A Mob that touches a wall sticks there |
+| **Ten Drops** (was Ten Wicks) | Spark | Ten bright drops in one throw, each to its own target |
+| **Little Uncle** (was Moulded Friend) | Flock | Pour him into a hole, and he climbs out in its shape |
 
 ## 9. For the programmers
 
