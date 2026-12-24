@@ -40,7 +40,7 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 | 3 | **Tall Goodnight** | Meadow, at night | Its lamps stay lit, and a safe place to live there | 3 |
 | 3 | **Neverback** | Dunes | *Great Shell* to ride, and its road stays: the fastest way in your World | 3 |
 | 3 | **Lost Property** | Shores, end of its night | *Luggage Ticket:* a small chest you reach from anywhere | 4a |
-| 4 | The Carried Queen | Big Green, Honeypot Nest | *Honey Dipper* and three more weapons | 4a |
+| 4 | The Carried Queen | Big Green, Honeypot Nest | *Sticky End* and three more weapons | 4a |
 | 4 | **The Little Minute**, now Sixty of Us | Lampcaps, the lake | **Skim** | 4a |
 | 4 | Slow Winter (Special Delivery) | Whitewood | *Cold Box* | 6 |
 | 6 | Gone Already (Once Around) | the Hurry | Riding through the air | 6 |
@@ -455,7 +455,7 @@ I compared the bosses and weapons with QA's list of Terraria's bosses and loved 
 ## 9. For others
 
 - **For the Producer to decide** (the sheet is written as if yes): The Two Who Went Up become a main boss, and Nobody Home joins the smallest version.
-- **Changed in the other sheets with this ticket:** the World changes **after** stage 5, when Long Patience is beaten, as the design says. My table had it before. So the Humming Top, who needs the Hurry, moves to stage 6 and wears the **Toymaker** coat instead of the Glassblower one. The key in its back fits it better.
+- **Changed in the other sheets with this ticket:** the World changes **after** stage 5, when Long Patience is beaten, as the design says. *(Since the lands, 2026-12-25: when the Long Herd is beaten, [the order](lands.md).)* My table had it before. So the Humming Top, who needs the Hurry, moves to stage 6 and wears the **Toymaker** coat instead of the Glassblower one. The key in its back fits it better.
 - **Level Designer:** a place for each boss in the World sheet's section 9: the Sea Gate (about 30 × 42), the house (about 16 × 8 inside), the reading room (about 24 × 42), the Dark Square. How often such houses appear near the start: I suggest one, always.
 - **Programmer:** Blocks that break in a boss's place come back to the player who placed them. The room of the Keeper is saved every few seconds, so that it can go back.
 - **Art Director:** Under Glass, Window Maker and Deep End must not hide a warning behind glass or green light. Lost Property's pieces are Outfits we draw anyway.

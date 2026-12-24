@@ -195,7 +195,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 |---|---|
 | **Made of** | A paved road, wound up like a carpet, twelve high as it rises. Then it pulls itself tight, until the road creaks: 6 high in the fight. On the outside worn paving stones with cart ruts and weeds in the cracks. **Milestones and signposts stick out like spines,** each still points somewhere |
 | **Outline** | A wheel with signposts. From the side you see the turns, like a snail's |
-| **Why never back** | A road leads away. It has never understood the other direction |
+| **Why never back** | One morning it ended at the border of the land. So it rolled itself up to look for the rest, and a road only knows forwards |
 | **Entrance** | You follow an old road through the dunes. It ends. Then the last stones lift, and it rolls up, from the far end towards you, with you on it |
 | **What moves** | Signs turn when it passes. Behind it dust and a little post coach that is trying to keep up |
 | **Shows its fight** | *Hurts:* the wheel itself, milestones it throws, the blow when it comes down from the cliff. *Weak:* the middle of the turns, from the side, when it lies. *Use:* **the signposts show which way it will take:** all arms turn there first. A hole or a Block in its track throws it on its side |
