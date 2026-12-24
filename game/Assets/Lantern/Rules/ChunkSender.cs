@@ -59,9 +59,9 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// The next Chunk for this Guest with its objects, for ArrivedChunks.Receive, or null if there is none or it is too soon. Ask until it gives
-        /// null, now and then. now is the Host's clock in seconds. chunk says which one the bytes are: send it beside
-        /// them, so that the Guest can name it even if they arrive damaged.
+        /// The next Chunk for this Guest with its objects, for ArrivedChunks.Receive, or null if there is none or it
+        /// is too soon. Ask until it gives null, now and then. now is the Host's clock in seconds. chunk says which one
+        /// the bytes are: send it beside them, so that the Guest can name it even if they arrive damaged.
         /// </summary>
         public byte[] Next(Body guest, double now, out Chunk chunk)
         {

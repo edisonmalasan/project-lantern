@@ -23,8 +23,8 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// player is a number of the caller's choice, bag is theirs and character the id of theirs. seen is where the Host sees that player, and
-        /// others is everybody else near by, Mobs too, and never null.
+        /// player is a number of the caller's choice, bag is theirs and character the id of theirs. seen is where the
+        /// Host sees that player, and others is everybody else near by, Mobs too, and never null.
         /// </summary>
         public ObjectAnswer Decide(int player, ObjectRequest request, Body seen, IEnumerable<Body> others, Bag bag, Guid character)
         {
