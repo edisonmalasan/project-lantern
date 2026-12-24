@@ -336,6 +336,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABlowOfAPartOfTheBatonDoesNotSendIt()
+        {
+            // The Kettle's baton with a Stray Hand joined to it, in your hand: the Stray Hand's blow is no order.
+            bag.Put(4, new Stack(new Thing(ItemKind.WalkingKettle, 0, Tuning.None, 0, ItemKind.StrayHand), 1));
+            Out();
+            Assert.AreEqual(HitRefusal.None, host.Use(new Blow(Anna, ++uses, ItemKind.WalkingKettle, ItemKind.StrayHand,
+                10.5f, 1.4f, 1, 0, 101), bag, Seen(), 101, out _));
+            Assert.AreEqual(HitRefusal.UnknownUse, host.Order(Anna, uses, world, new Spot(15, 1), Seen(), 101.3));
+
+            // The baton's own swing at the same place does send it.
+            Assert.AreEqual(HitRefusal.None, host.Order(Anna, Use(102), world, new Spot(15, 1), Seen(), 102.3));
+        }
+
+        [Test]
         public void ItsHitsGiveNoLightAndTakeMoreOfAnOpenTarget()
         {
             HitAnswer hit = host.HelperHit(Dummy, 9, 100);
