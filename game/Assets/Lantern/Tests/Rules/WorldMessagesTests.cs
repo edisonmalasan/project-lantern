@@ -391,7 +391,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, reed.Guest.Place(10, spot, BlockShape.Full, reed.Body, Nobody));
             Play(1);
             Assert.AreEqual(BlockKind.Silt, reed.Guest.World[spot].Kind);
-            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(161, Ground + 1), BlockShape.Full, reed.Body, Nobody), "it may be placed elsewhere");
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(159, Ground), BlockShape.Full, reed.Body, Nobody), "it may be placed elsewhere");
             Play(1);
             Assert.AreEqual(0, host.WhoIs(1).Bag.CountOf(ItemKind.Brick));
             AssertTheSame(reed);
@@ -436,12 +436,13 @@ namespace Lantern.Tests.Rules
             byte[] place = cheat.ToHost.Sent.Last();
             cheat.ToHost.Cut();
             // Behind the kind, the stay, the number, the Spot and where they stood come the shape and the place in the bag.
-            const int shapeAt = 1 + 2 + 4 + 4 + 8, bagAt = shapeAt + 1;
+            const int numberAt = 1 + 2, shapeAt = numberAt + 4 + 4 + 8, bagAt = shapeAt + 1;
+            byte number = place[numberAt];
             foreach ((int at, byte wrong) in new[] { (shapeAt, (byte)BlockShape.Platform), (shapeAt, (byte)99), (bagAt, (byte)0), (bagAt, (byte)11), (bagAt, (byte)255) })
             {
                 var changed = (byte[])place.Clone();
                 changed[at] = wrong;
-                changed[3] = (byte)(changed[3] + 1 + at * 2 + wrong % 7);
+                changed[numberAt] = ++number;
                 host.Hear(1, changed);
                 Assert.AreEqual(BlockKind.None, truth[spot].Kind, $"byte {at} is {wrong}");
             }
