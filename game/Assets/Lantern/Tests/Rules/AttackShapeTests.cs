@@ -113,6 +113,10 @@ namespace Lantern.Tests.Rules
             attack.Over(9);
             attack.Passes(0.6);
             Assert.AreEqual(AttackPhase.Ready, attack.Phase, "A rest does not begin again.");
+
+            attack = Rushing();
+            attack.Over(0);
+            Assert.AreEqual(AttackPhase.Ready, attack.Phase, "No rest: ready at once.");
         }
     }
 }

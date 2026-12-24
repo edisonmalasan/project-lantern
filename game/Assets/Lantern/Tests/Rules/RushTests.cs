@@ -4,11 +4,11 @@ using static Lantern.Tests.Rules.Drawing;
 
 namespace Lantern.Tests.Rules
 {
-    /// <summary>A rush along the ground, with the numbers of the Butting Ram (meadow-mobs.md): 10 far at 13.</summary>
+    /// <summary>A rush along the ground, with the numbers of the Hill Ram (meadow-mobs.md): 2.4 wide, 2 high, 10 far at 13.</summary>
     public sealed class RushTests
     {
         private static readonly RushShape Ram = new RushShape(far: 10, speed: 13);
-        private const float Wide = 1.6f, High = 1.3f;
+        private const float Wide = 2.4f, High = 2;
 
         private World world;
 
@@ -56,11 +56,47 @@ namespace Lantern.Tests.Rules
             }
             Rush rush = From(5);
             Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 2), "One long step does not carry it past.");
-            IsAt(11.2f, 1, rush);
+            IsAt(10.8f, 1, rush);
 
             rush = From(33, right: false);
             Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 2));
-            IsAt(26.8f, 1, rush);
+            IsAt(27.2f, 1, rush);
+        }
+
+        [Test]
+        public void ANoseThatLeansIntoAColumnStillMeetsIt()
+        {
+            for (int y = 1; y <= 3; y++)
+            {
+                Stone(12, y);
+                Stone(25, y);
+            }
+            Rush rush = From(10.81f);
+            Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 1));
+            IsAt(10.81f, 1, rush);
+
+            rush = From(27.19f, right: false);
+            Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 1));
+            IsAt(27.19f, 1, rush);
+        }
+
+        [Test]
+        public void WhatIsPutRightBeforeItsNoseStopsIt()
+        {
+            Rush rush = From(5);
+            rush.Passes(world, 5.81 / 13);
+            for (int y = 1; y <= 3; y++)
+                Stone(12, y);
+            Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 1));
+            IsAt(10.81f, 1, rush);
+        }
+
+        [Test]
+        public void TheEdgeOfTheWorldStopsItToo()
+        {
+            Rush rush = From(1.19f, right: false);
+            Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 1));
+            IsAt(1.19f, 1, rush);
         }
 
         [Test]
@@ -90,13 +126,14 @@ namespace Lantern.Tests.Rules
             Stone(roofColumn, 3);
             Rush rush = From(5);
             Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 2));
-            IsAt(11.2f, 1, rush);
+            IsAt(10.8f, 1, rush);
         }
 
         [Test]
         public void ItRollsOverAGapNarrowerThanItself()
         {
             Hole(12);
+            Hole(13);
             Rush rush = From(5);
             Assert.AreEqual(RushEnd.Far, rush.Passes(world, 2));
             IsAt(15, 1, rush);
@@ -108,9 +145,10 @@ namespace Lantern.Tests.Rules
         {
             Hole(12);
             Hole(13);
+            Hole(14);
             Rush rush = From(right ? 5 : 20, right);
             Assert.AreEqual(RushEnd.Gap, rush.Passes(world, 2));
-            IsAt(13, 1, rush);
+            IsAt(13.5f, 1, rush);
             Mob wide = Mob.Of(MobKind.Trundler);
             Assert.IsFalse(MobWalking.CanStand(world, wide, MobWalking.PlaceOf(wide, rush.Body)), "So it falls.");
         }
@@ -122,7 +160,7 @@ namespace Lantern.Tests.Rules
                 Hole(x);
             Rush rush = From(5);
             Assert.AreEqual(RushEnd.Gap, rush.Passes(world, 2));
-            Assert.That(rush.Body.X, Is.InRange(12.8f, 13.4f));
+            Assert.That(rush.Body.X, Is.InRange(13.2f, 13.8f));
         }
 
         [Test]
@@ -151,7 +189,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(rush.TryHit(1, Player(9)));
             Assert.IsFalse(rush.TryHit(1, Player(9)));
             Assert.IsTrue(rush.TryHit(2, Player(9)));
-            Assert.IsFalse(rush.TryHit(3, Player(9, feet: 2.4f)), "Who jumps over it.");
+            Assert.IsFalse(rush.TryHit(3, Player(9, feet: 3.2f)), "Who jumps over it.");
         }
 
         [Test]
@@ -167,6 +205,18 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AStepUpDoesNotLiftWhatItRanThroughBefore()
+        {
+            for (int x = 12; x < 40; x++)
+                Stone(x, 1);
+            Rush rush = From(5);
+            rush.Passes(world, 2);
+            Assert.IsFalse(rush.TryHit(1, Player(7, feet: 3.2f)), "It passed there before it went up.");
+            Assert.IsTrue(rush.TryHit(2, Player(14, feet: 3.5f)), "Up on the step it is higher.");
+            Assert.IsTrue(rush.TryHit(3, Player(5, feet: 1)));
+        }
+
+        [Test]
         public void WhatIsOverStaysOver()
         {
             for (int y = 1; y <= 3; y++)
@@ -176,7 +226,7 @@ namespace Lantern.Tests.Rules
             for (int y = 1; y <= 3; y++)
                 world[new Spot(12, y)] = default;
             Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 2), "Though the wall is gone.");
-            IsAt(11.2f, 1, rush);
+            IsAt(10.8f, 1, rush);
         }
 
         [Test]
