@@ -26,7 +26,7 @@ One Block is 1 unit ([the World](world.md)). A cell takes **6 bytes**: Block 2, 
 
 - **Only near players.** About 5 × 5 chunks round each player exist in Unity. The Host needs them round **every** player, because it moves the Mobs: at most 100 chunks for four players, far fewer when they stay together.
 - **Colliders:** solid cells are joined into large boxes, one [CustomCollider2D](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/customcollider2d/setcustomshapes) for each chunk, on the `Ground` layer. Unity's documentation says it reuses shapes that have not changed. The other choice, Unity's [Tilemap Collider](https://docs.unity.com/en-us/engine/6000.6/manual/unity2d/tilemaps/tilemap-collider-2d/reference), is less work for us but gives less control. #26 measures both.
-- **Pictures:** one Unity Tilemap for each chunk, plus one for back walls. Edges and corners are chosen from the neighbours, never saved or sent.
+- **Pictures:** one mesh for each chunk, plus one for back walls, with a small shader (changed on 2026-12-24, reasons on [#38](https://github.com/edisonmalasan/project-lantern/issues/38); it was one Tilemap). Edges and corners are chosen from the neighbours, never saved or sent.
 - **Slopes:** `LanternMovement` treats any slope steeper than 30 degrees as a wall, so a slope of one Block up for one across would stop you today (known). Slopes come after the first step, and the movement code needs a real change for them.
 
 ## 3. Digging and placing online

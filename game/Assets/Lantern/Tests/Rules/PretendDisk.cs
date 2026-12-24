@@ -33,11 +33,46 @@ namespace Lantern.Tests.Rules
         // What the disk was like after each move that could still be forgotten.
         private readonly List<Dictionary<string, byte[]>> unsure = new List<Dictionary<string, byte[]>>();
 
+        // Which program holds which file open.
+        private readonly Dictionary<string, PretendDisk> holders;
+
         public PretendDisk(Dictionary<string, byte[]> files = null)
+            : this(files == null ? new Dictionary<string, byte[]>() : new Dictionary<string, byte[]>(files), new Dictionary<string, PretendDisk>())
         {
-            Files = files == null ? new Dictionary<string, byte[]>() : new Dictionary<string, byte[]>(files);
+        }
+
+        private PretendDisk(Dictionary<string, byte[]> files, Dictionary<string, PretendDisk> holders)
+        {
+            Files = files;
+            this.holders = holders;
             unsure.Add(Copy());
             AfterPowerCut.Add(Copy());
+        }
+
+        /// <summary>The same disk, as a second copy of the game sees it.</summary>
+        public PretendDisk OtherProgram() => new PretendDisk(Files, holders);
+
+        /// <summary>The program ends without a word. Windows closes its files; they stay where they are.</summary>
+        public void Crash()
+        {
+            foreach (string name in holders.Keys.Where(name => holders[name] == this).ToArray())
+                holders.Remove(name);
+        }
+
+        public bool Hold(string name)
+        {
+            if (holders.TryGetValue(name, out PretendDisk holder))
+                return holder == this;
+            holders[name] = this;
+            // Windows makes the file. It may be gone or there after a power cut: nobody reads it.
+            Files.TryAdd(name, new byte[0]);
+            return true;
+        }
+
+        public void LetGo(string name)
+        {
+            if (holders.TryGetValue(name, out PretendDisk holder) && holder == this)
+                holders.Remove(name);
         }
 
         public IEnumerable<string> Names => Files.Keys.ToArray();

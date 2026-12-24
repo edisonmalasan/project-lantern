@@ -105,6 +105,12 @@ namespace Lantern.Rules
         /// <summary>The visit that has begun but is not on the World's disk yet, or empty.</summary>
         internal Guid Coming;
 
+        /// <summary>The visit that counts now, saved or not.</summary>
+        internal Guid Latest => Coming != Guid.Empty ? Coming : Visit;
+
+        /// <summary>The World they are in, or have left without a save of it since. Else null.</summary>
+        internal Visits In;
+
         /// <summary>
         /// On a Guest's PC, when the Host has let them in: takes over the bag that counts there. From now on it cannot
         /// be saved here until VisitIsSaved.
