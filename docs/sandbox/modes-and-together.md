@@ -156,6 +156,22 @@ Only outside boss fights, and only if nobody got you up:
 | **Few words** | Enter opens a line to type. Later, eight gestures: wave, bow, sit, laugh, shrug, clap, point, hug |
 | **Handing over** | Throw something while you hold a friend on your thread, and it runs down into their bag |
 
+### Arrows and pings in detail
+
+By the Game Designer, 2026-12-24, for [#55](https://github.com/edisonmalasan/project-lantern/issues/55). First guesses. The buttons are in [screens and controls](screens-and-controls.md#pings-is-the-left-stick-free-and-safe).
+
+| Question | Answer |
+|---|---|
+| **The arrow droops** | At two of the five flames or fewer: two fifths of full health, whatever that is |
+| **What a ping takes,** if several things are in one place | A Mob before a thing on the ground, before a chest, before a Block |
+| **In the dark** | It names a chest or a thing on the ground only if light falls on it; otherwise it says "Here". So nobody can feel for finds with the right stick. A Mob is always named: you see its eyes |
+| **Follows** | A Mob or a thing on the ground, until it is beaten, picked up or gone. If a Mob goes into its pipe, the ping stays at the mouth |
+| **Stays** | On a chest, until the chest is gone. On a Block or in the air for its 10 s, even if the Block is dug |
+| **"Here"** | Also for a friend, a lamp, a door or a station. It marks the place and follows nobody: a friend has their arrow |
+| **Three in 5 seconds** | In any 5 seconds, names and words together. A refused one does not count |
+| **The Host refuses without a word** | What is further from the sender than 32 across or 20 up or down, what is not there, and any place outside the World. Later the map and watchers get their own rule |
+| **Half as big** | For whoever is in the place of a boss that is awake, also as a Ghost. A friend who digs elsewhere sees it at full size |
+
 ### The Long Thread
 
 **Stand at any lit lamp, choose a friend on the map, and throw.** They see "Wick wants to come" and **hold G (or the left stick)**, where the first word now reads "Yes", or have "always yes" switched on. A thread runs off into the dark, and you fly along it to them.
