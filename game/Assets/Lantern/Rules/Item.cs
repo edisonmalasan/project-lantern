@@ -57,7 +57,11 @@ namespace Lantern.Rules
         RopeShot = 46,
         BellPick = 47,
         Popper = 48,
-        DinnerBell = 49
+        DinnerBell = 49,
+        // 50 and 51 are the worn tools (#59).
+        StreetLamp = 52,
+        LowNote = 53,
+        GrumpyBox = 54
     }
 
     /// <summary>The pages of the bag, in the order in which sorting puts them.</summary>
@@ -130,13 +134,26 @@ namespace Lantern.Rules
             new Item(ItemKind.RopeShot, "Rope shot", ItemGroup.Other, 2, Many),
             new Item(ItemKind.BellPick, "Bell pick", ItemGroup.Other, 3, Some),
             new Item(ItemKind.Popper, "Popper", ItemGroup.Other, 2, Some, placesObject: true),
-            new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Some, placesObject: true)
+            new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Some, placesObject: true),
+            // 50 and 51 are the worn tools (#59).
+            null,
+            null,
+            new Item(ItemKind.StreetLamp, "Street Lamp", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.LowNote, "Low Note", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.GrumpyBox, "Grumpy Box", ItemGroup.Weapon, 2, Some)
         };
 
         public readonly ItemKind Kind;
         public readonly string Name;
         public readonly ItemGroup Group;
         public readonly int Stage;
+
+        /// <summary>Quiet, unless a sheet gives it another.</summary>
+        public Rarity Rarity => Kind switch
+        {
+            ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox => Rarity.Ticking,
+            _ => Rarity.Quiet
+        };
 
         /// <summary>How many fit in one place.</summary>
         public readonly int Largest;
@@ -160,7 +177,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>Throws for None and for a kind this game does not know.</summary>
-        public static Item Of(ItemKind kind) => kind != ItemKind.None && (int)kind < all.Length
+        public static Item Of(ItemKind kind) => (int)kind < all.Length && all[(int)kind] != null
             ? all[(int)kind]
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such item.");
 
