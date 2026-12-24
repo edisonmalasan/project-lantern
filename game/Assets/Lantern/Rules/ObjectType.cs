@@ -107,6 +107,12 @@ namespace Lantern.Rules
         /// <summary>The World maker sets it for players to take or break, once.</summary>
         public readonly bool IsUsedUp;
 
+        /// <summary>
+        /// Every player takes what it gives, once (WorldFinds.TakeOnce), so it stays for the others: a friend can never
+        /// take the last one away.
+        /// </summary>
+        public readonly bool IsForEach;
+
         /// <summary>How far it shines, in Blocks, from the highest of its Spots. 0 if it does not.</summary>
         public readonly int Shines;
 
