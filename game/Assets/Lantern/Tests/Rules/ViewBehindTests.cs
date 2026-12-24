@@ -227,7 +227,8 @@ namespace Lantern.Tests.Rules
             for (int y = 5; y <= 14; y++)
                 world[new Spot(4, y)] = default;
             var light = new Light(world, plan.SkyFrom);
-            light.Update(new Spot(0, 0), 8, 30, new LightSource[0], Light.DaylightInTheBright);
+            // Just strong enough to be full where it is born, and less in the next Spot. The Bright's would stay full for five more.
+            light.Update(new Spot(0, 0), 8, 30, new LightSource[0], 5);
             var view = new ViewBehind(8, 13, plan.SkyFrom);
 
             for (int y = 5; y < 30; y++)
