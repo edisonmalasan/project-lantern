@@ -150,8 +150,8 @@ namespace Lantern.Rules
             return turn;
         }
 
-        private static (int Body, int Player, float Away) Nearest(IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near) =>
-            bodies.SelectMany(body => near.Select(player => (Body: body.Key, Player: player.Id, Away: Math.Abs(player.Body.X - body.Value))))
+        internal static (int Body, int Player, float Away) Nearest(IReadOnlyDictionary<int, float> bodies, List<BossPlayer> standing) =>
+            bodies.SelectMany(body => standing.Select(player => (Body: body.Key, Player: player.Id, Away: Math.Abs(player.Body.X - body.Value))))
                 .OrderBy(pair => pair.Away).First();
     }
 }

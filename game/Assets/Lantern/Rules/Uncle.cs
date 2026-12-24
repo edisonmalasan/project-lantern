@@ -11,7 +11,7 @@ namespace Lantern.Rules
 
         /// <summary>His box, wide and high. The hill gets smaller with each thing that is pulled out of him.</summary>
         public static readonly (int Wide, int High)[] Hill = { (14, 9), (12, 8), (10, 7), (8, 6) };
-        public const int TowerWide = 2, TowerHigh = 10, PancakeWide = 8, PancakeHigh = 2, BallSize = 5, LittleSize = 3;
+        public const int TowerWide = 2, TowerHigh = 10, PancakeWide = 8, PancakeHigh = 2, BallSize = 5, LittleSize = 3, LittleOnes = 3;
 
         /// <summary>So long what fell still hurts once it is down.</summary>
         public const float Impact = 0.05f;
@@ -45,6 +45,28 @@ namespace Lantern.Rules
         /// <summary>Whoever is further away is not in the fight; and from so many players on, Pips come in two rows.</summary>
         public const float Near = 40;
         public const int TwoRowsFrom = 3;
+
+        /// <summary>How fast the hill hops in his rests, by how many things are out of him.</summary>
+        public static readonly float[] HopSpeed = { 2.5f, 3, 3.5f, 4 };
+
+        /// <summary>So many things can be pulled out of him: one at each quarter of his health.</summary>
+        public const int Things = 3;
+
+        /// <summary>How long a thread must hold a bulge: one, two or more, and that of the only one who stands.</summary>
+        public const float Pull = 1.5f, PullByTwo = 0.8f, PullAlone = 3;
+
+        /// <summary>Of a tower everything comes out so much faster. And blows on a bulge that a thread holds count so much.</summary>
+        public const int TowerFaster = 2, HeldBlow = 2;
+
+        /// <summary>How long a thing bulges out, comes again after he sucked it in, and comes after the last one was out.</summary>
+        public const float Bulges = 8, BulgesAgain = 10, BulgesNext = 3;
+
+        /// <summary>The health he has back from sucking a thing in, against one player.</summary>
+        public const int SucksBack = 40;
+
+        /// <summary>For whoever is alone: so many hits bring a thing out too, and so long afterwards every blow counts double.</summary>
+        public const int HitsOut = 5;
+        public const float DoubleAlone = 2;
     }
 
     /// <summary>Great-Uncle Gulp's place in a World: the village green, between two low garden walls.</summary>
