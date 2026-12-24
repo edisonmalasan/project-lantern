@@ -1,83 +1,53 @@
-// What stands in the World, first half: furniture, lamps, hooks and pots. Writes the sheet stands. The second half is in stands2.mjs once it is drawn.
+// What stands in the World: furniture, lamps, hooks and pots. The street, plants and houses are in street.mjs. Writes the sheet stands.
 //   node docs/sandbox/look/step-1/stands.mjs
 // x goes from the middle of the Spots the thing stands on, y from its floor, up is less than 0 (what hangs: from the ceiling, down).
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { blend, clamp, curve, hash, light, mix, noise } from '../brush.mjs';
-import { C, PALE, UMBER, UMBER_PALE, bright, grey, say } from '../cave.mjs';
+import { blend, clamp, curve, hash, light, noise } from '../brush.mjs';
+import { C, PALE, UMBER, UMBER_PALE, say } from '../cave.mjs';
 import { Canvas, sheet } from './canvas.mjs';
 import { BRASS, BRASS_DARK, BRASS_LIT } from './ground.mjs';
 import { here, stands } from './list.mjs';
-
-const times = (c, k) => c.map(v => v * k), INK = times(C.abyss, 0.8), TAU = Math.PI * 2;
-export const WOOD = light('#7a6850'), DARK_WOOD = light('#574a3d'), IRON = light('#4c5960'), CANVAS = light('#475c60'), LINEN = light('#a59f8f'), CLAY = light('#83796b'), SLATE = light('#5d6b72'), GLASS = light('#93a5a4');
-const FLAME = light('#ffd98f'), CORE = light('#fff2cf'), COOL = light('#eef3ea');
-
-// ---------------------------------------------------------------- How everything is painted: a dark line round it, a face with light from the upper left, a pale rim
-export const box = (l, t, r, b) => [[l, t], [r, t], [r, b], [l, b]];
-export const arc = (x, y, rx, ry, a, b, many = 14) => Array.from({ length: many + 1 }, (_, k) => { const t = mix(a, b, k / many) * TAU; return [x + Math.cos(t) * rx, y + Math.sin(t) * ry]; });
-export const oval = (x, y, rx, ry = rx, many = 22) => arc(x, y, rx, ry, 0, 1, many).slice(0, -1);
-export const soft = (l, t, r, b, q) => [...arc(l + q, t + q, q, q, 0.5, 0.75, 4), ...arc(r - q, t + q, q, q, 0.75, 1, 4), ...arc(r - q, b - q, q, q, 0, 0.25, 4), ...arc(l + q, b - q, q, q, 0.25, 0.5, 4)];
-/** The same shape on the other side as well: points from top to bottom, x counted from the middle. */
-export const both = (pts, x = 0) => [...pts.map(([u, v]) => [x + u, v]), ...pts.slice().reverse().map(([u, v]) => [x - u, v])];
-export const turned = (pts, a, x = 0, y = 0) => pts.map(([u, v]) => [x + (u - x) * Math.cos(a) - (v - y) * Math.sin(a), y + (u - x) * Math.sin(a) + (v - y) * Math.cos(a)]);
-export const grain = (seed, up = false) => (x, y) => { const [u, v] = up ? [y, x] : [x, y]; return 1 + 0.13 * noise(u * 1.6 + seed * 9, v * 30 + seed, 740) + 0.1 * noise(u * 0.9, v * 11 + seed * 5, 741); };
-export const rough = seed => (x, y) => 1 + 0.1 * noise(x * 9 + seed * 7, y * 9, 742) + 0.06 * noise(x * 23, y * 23 + seed, 743);
-/** c: its colour. o: width of the dark line. rim: how clear the pale edge is. deep: how much darker its lower right is. skin: what its surface does to the colour. */
-export function put(p, loop, c, { o = 0.03, rim = 0.42, deep = 0.3, skin, holes = [] } = {}) {
-  const xs = loop.map(q => q[0]), ys = loop.map(q => q[1]), l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys), w = r - l || 1, h = b - t || 1;
-  if (o) p.lay(p.line([...loop, loop[0], loop[1]], o * 2), INK); const face = p.area(loop, ...holes);
-  p.lay(face, (x, y) => times(c, (1 + deep * (0.55 - 0.45 * (x - l) / w - 0.65 * (y - t) / h)) * (skin ? skin(x, y) : 1)));
-  const way = Math.sign(loop.reduce((s, [x, y], i) => { const [u, v] = loop[(i + 1) % loop.length]; return s + x * v - u * y; }, 0)), n = loop.length, facing = loop.map((q, i) => { const s = loop[(i + 1) % n], dx = s[0] - q[0], dy = s[1] - q[1], d = Math.hypot(dx, dy) || 1; return way * (dy * -0.5 - dx * -0.87) / d; });
-  // The longest runs of edges that look at the light, and those that look away from it.
-  for (const [is, colour, wide, much] of [[v => v > 0.3, blend(c, PALE, 0.62), 0.038, rim], [v => v < -0.3, INK, 0.05, rim ? 0.34 : 0]]) {
-    if (!much) continue; const start = facing.findIndex((v, i) => is(v) && !is(facing[(i + n - 1) % n])); if (start < 0) { if (is(facing[0])) p.lay(p.line([...loop, loop[0]], wide), colour, much, face); continue; }
-    for (let i = 0, run = []; i <= n; i++) { const k = (start + i) % n; if (i < n && is(facing[k])) { if (!run.length) run.push(loop[k]); run.push(loop[(k + 1) % n]); } else if (run.length) { p.lay(p.line(run, wide), colour, much, face); run = []; } }
-  }
-  return face;
-}
-/** A bar or a rope with a dark line round it. */
-export const bar = (p, pts, wide, c, { o = 0.028, rim = 0.4 } = {}) => { const w = typeof wide === 'function' ? wide : () => wide; p.lay(p.line(pts, t => w(t) + o * 2), INK).lay(p.line(pts, w), c); if (rim) p.lay(p.line(pts.map(([x, y]) => [x - 0.2 * w(0.5), y - 0.22 * w(0.5)]), t => w(t) * 0.34), blend(c, PALE, 0.6), rim); };
-export const knob = (p, x, y, r, c = BRASS) => { put(p, oval(x, y, r, r, 14), c, { o: 0.022, rim: 0, deep: 0.7 }); p.lay(p.dot(x - r * 0.3, y - r * 0.35, r * 0.28), BRASS_LIT, 0.8); };
-const seam = (p, pts, c = INK, w = 0.018, much = 0.6) => p.lay(p.line(pts, w), c, much);
-const stitches = (p, [a, b], many, c) => { for (let k = 0; k < many; k++) { const at = t => [mix(a[0], b[0], t), mix(a[1], b[1], t)]; p.lay(p.line([at((k + 0.2) / many), at((k + 0.7) / many)], 0.02), c, 0.75); } };
+import { street } from './street.mjs';
+import { CANVAS, CLAY, COOL, CORE, DARK_WOOD, FLAME, GLASS, INK, IRON, LINEN, SLATE, TAU, WOOD, arc, bar, both, box, contour, flame, grain, knob, oval, put, rough, seam, soft, stitches, times, turned } from './things.mjs';
 
 // ---------------------------------------------------------------- Furniture
 const LID = -0.44;
+/** An iron corner with a point that stands out a little. x, y: the corner; s, v: which way it reaches. */
+const claw = (p, x, y, s, v, far = 0.12) => { put(p, [[x + s * 0.018, y + v * -0.02], [x + s * -far, y], [x + s * -far * 0.62, y + v * 0.035], [x + s * -0.035, y + v * far * 0.55], [x, y + v * far * 1.1]], IRON, { rim: 0.6 }); p.lay(p.dot(x - s * 0.036, y + v * 0.034, 0.011), C.steel, 0.55); };
 function chest(p, h, k) { // A travelling trunk: canvas, wooden slats, iron corners and a round brass latch like a watch.
-  const slats = (t, b) => { for (const x of [-0.25, 0.25]) put(p, box(x - 0.045, t, x + 0.045, b), WOOD, { o: 0.018, rim: 0.3, skin: grain(x, true) }); };
-  if (k) { // The lid stands open behind. Its lining is quilted.
-    put(p, [[-0.44, LID + 0.02], [-0.46, -0.84], ...arc(0, -0.84, 0.46, 0.13, 0.5, 1, 12), [0.44, LID + 0.02]], DARK_WOOD, { skin: grain(2) }); put(p, [[-0.375, LID + 0.02], [-0.39, -0.81], ...arc(0, -0.81, 0.39, 0.09, 0.5, 1, 12), [0.375, LID + 0.02]], times(CLAY, 0.6), { o: 0.014, rim: 0.12 });
-    for (const [x, y] of [[-0.24, -0.76], [0, -0.79], [0.24, -0.76], [-0.12, -0.65], [0.12, -0.65]]) { for (const s of [-1, 1]) seam(p, [[x, y], [x + s * 0.12, y + 0.11]], INK, 0.014, 0.4); p.lay(p.dot(x, y, 0.018), INK, 0.8).lay(p.dot(x - 0.004, y - 0.004, 0.011), LINEN); }
-    p.lay(p.area(box(-0.42, -0.57, 0.42, LID)), INK);
-    if (k === 1) { put(p, curve([[-0.38, -0.44], [-0.33, -0.55], [-0.2, -0.6], [-0.07, -0.54], [-0.02, -0.44]], 5), LINEN, { o: 0.022, skin: rough(3) }); seam(p, curve([[-0.27, -0.45], [-0.2, -0.52], [-0.1, -0.55]], 4)); put(p, oval(0.1, -0.5, 0.1), BRASS, { o: 0.022, holes: [oval(0.1, -0.5, 0.042)] }); p.lay(p.area(oval(0.1, -0.5, 0.042)), INK); bar(p, [[0.24, -0.42], [0.34, -0.63]], 0.045, IRON); }
+  const slats = (t, b, n) => { for (const x of [-0.24, 0.24]) put(p, box(x - 0.034, t, x + 0.034, b), WOOD, { skin: grain(x + n, true) }); };
+  const lid = (y, tall, half) => curve([[-half, y], [-half + 0.015, y - tall * 0.5], [-half * 0.62, y - tall * 0.84], [0, y - tall], [half * 0.62, y - tall * 0.84], [half - 0.015, y - tall * 0.5], [half, y]], 5);
+  if (k) { // The lid stands open behind. Its lining is quilted and dark.
+    put(p, [[-0.42, LID + 0.02], ...lid(-0.72, 0.27, 0.45), [0.42, LID + 0.02]], DARK_WOOD, { skin: grain(2) }); put(p, [[-0.37, LID + 0.02], ...lid(-0.71, 0.205, 0.39), [0.37, LID + 0.02]], times(CLAY, 0.42), { rim: 0.12, skin: rough(1) });
+    for (const [x, y] of [[-0.22, -0.74], [0, -0.79], [0.22, -0.74], [-0.11, -0.63], [0.11, -0.63]]) { for (const s of [-1, 1]) seam(p, [[x, y], [x + s * 0.11, y + 0.11]], INK, 0.014, 0.5); p.lay(p.dot(x, y, 0.011), LINEN, 0.8); }
+    p.lay(p.area(box(-0.4, -0.56, 0.4, LID)), INK, 0.92);
+    if (k === 1) { put(p, curve([[-0.36, -0.42], [-0.32, -0.54], [-0.2, -0.6], [-0.08, -0.53], [-0.03, -0.42]], 5), times(LINEN, 0.85), { skin: rough(3) }); for (const l of [[[-0.28, -0.44], [-0.23, -0.52], [-0.17, -0.57]], [[-0.14, -0.44], [-0.13, -0.51]]]) seam(p, curve(l, 4), INK, 0.02, 0.55); put(p, oval(0.1, -0.49, 0.095), times(BRASS, 0.85), { holes: [oval(0.1, -0.49, 0.045)] }); bar(p, [[0.24, -0.42], [0.33, -0.65]], 0.036, IRON); }
   }
-  put(p, soft(-0.44, LID, 0.44, -0.035, 0.03), CANVAS, { skin: rough(1) }); slats(LID + 0.02, -0.055);
-  for (const x of [-0.36, 0.36]) put(p, box(x - 0.075, -0.05, x + 0.075, 0), IRON, { o: 0.02 });
-  for (const s of [-1, 1]) { put(p, [[s * 0.44, -0.17], [s * 0.44, -0.035], [s * 0.3, -0.035]], IRON, { o: 0.016 }); p.lay(p.dot(s * 0.4, -0.075, 0.014), INK, 0.8); }
-  if (!k) { // Shut: a low arched lid.
-    put(p, [[-0.46, LID], [-0.46, -0.58], ...arc(0, -0.58, 0.46, 0.15, 0.5, 1, 14), [0.46, LID]], CANVAS, { skin: rough(2) }); for (const x of [-0.25, 0.25]) put(p, box(x - 0.045, -0.7, x + 0.045, LID - 0.01), WOOD, { o: 0.018, rim: 0.3, skin: grain(x + 3, true) });
-    p.lay(p.area(box(-0.46, LID - 0.075, 0.46, LID - 0.012)), DARK_WOOD).lay(p.line([[-0.47, LID], [0.47, LID]], 0.034), INK);
-    put(p, oval(0, LID - 0.015, 0.108), BRASS, { o: 0.026 }); p.lay(p.area(oval(0, LID - 0.015, 0.066)), BRASS_DARK).lay(p.line([[0, LID - 0.05], [0, LID - 0.015], [0.03, LID + 0.01]], 0.022), BRASS_LIT);
-  } else { p.lay(p.area(box(-0.44, LID - 0.01, 0.44, LID + 0.045)), DARK_WOOD); put(p, soft(-0.055, LID - 0.01, 0.055, LID + 0.11, 0.03), BRASS, { o: 0.022 }); p.lay(p.dot(0, LID + 0.055, 0.022), INK); }
+  put(p, [[-0.42, LID], [0.42, LID], [0.4, -0.03], [-0.4, -0.03]], CANVAS, { skin: rough(1) }); slats(LID, -0.03, 0); seam(p, [[-0.4, -0.12], [0.4, -0.12]], INK, 0.014, 0.4);
+  for (const s of [-1, 1]) { claw(p, s * 0.405, -0.03, s, -1); put(p, [[s * 0.41, -0.05], [s * 0.26, -0.035], [s * 0.36, -0.018], [s * 0.45, 0]], times(IRON, 0.8), { rim: 0.2 }); }
+  if (!k) {
+    put(p, [...lid(LID - 0.04, 0.29, 0.435), [0.435, LID], [-0.435, LID]], CANVAS, { skin: rough(2) }); slats(-0.69, LID - 0.005, 3); put(p, [[-0.43, LID - 0.075], [0.43, LID - 0.075], [0.495, LID - 0.004], [0.42, LID - 0.012], [-0.42, LID - 0.012], [-0.495, LID - 0.004]], DARK_WOOD, { skin: grain(5) }); for (const s of [-1, 1]) claw(p, s * 0.43, LID - 0.012, s, -1, 0.1);
+    p.lay(p.line([[-0.43, LID], [0.43, LID]], 0.02), INK); put(p, oval(0, LID - 0.012, 0.1), times(BRASS, 0.9), { rim: 0.8 }); p.lay(p.area(oval(0, LID - 0.012, 0.072)), times(BRASS_DARK, 0.5)).lay(p.line([[0, LID - 0.062], [0, LID - 0.012], [0.034, LID + 0.012]], 0.016), BRASS_LIT); knob(p, 0, LID - 0.12, 0.018);
+  } else { put(p, [[-0.485, LID - 0.02], [-0.41, LID - 0.012], [0.41, LID - 0.012], [0.485, LID - 0.02], [0.42, LID + 0.036], [-0.42, LID + 0.036]], DARK_WOOD, { skin: grain(6), rim: 0.65 }); for (const s of [-1, 1]) claw(p, s * 0.42, LID, s, 1, 0.1); put(p, [[-0.045, LID], [0.045, LID], [0.04, LID + 0.07], [0, LID + 0.115], [-0.04, LID + 0.07]], times(BRASS, 0.9), { rim: 0.7 }); p.lay(p.dot(0, LID + 0.05, 0.015), INK); }
 }
 function chestLight(p) { // Out of the gap, over the lid and the front: a thin line, and soft light upwards.
-  const y = LID; for (const [x, far, much] of [[0, 0.6, 0.16], [-0.26, 0.36, 0.13], [0.26, 0.36, 0.13]]) p.lay(p.halo(x, y, far), light('#ffe6b8'), much); p.lay(p.line([[-0.45, y], [0.45, y]], 0.075), light('#ffe0a4'), 0.55).lay(p.line([[-0.45, y], [0.45, y]], 0.036), CORE);
-  p.cut(p.area(oval(0, y - 0.015, 0.128)), 1);
+  const y = LID; for (const [x, far, much] of [[0, 0.42, 0.07], [-0.26, 0.26, 0.07], [0.26, 0.26, 0.07]]) p.lay(p.halo(x, y - 0.06, far), light('#ffe6b8'), much); for (const [w, a] of [[0.17, 0.12], [0.1, 0.22]]) p.lay(p.line([[-0.43, y - 0.01], [0.43, y - 0.01]], q => w * Math.sin(Math.PI * clamp(q, 0.06, 0.94)) ** 0.5), light('#ffe0a4'), a); p.lay(p.line([[-0.44, y], [0.44, y]], q => 0.034 * Math.sin(Math.PI * clamp(q, 0.03, 0.97)) ** 0.4), CORE);
+  p.cut(p.area(oval(0, y - 0.012, 0.106)), 1);
 }
 const leg = (p, x, t, b, w = 0.12, c = DARK_WOOD) => put(p, box(x - w / 2, t, x + w / 2, b), c, { skin: grain(x + 5, true) });
 function workbench(p) {
-  for (const x of [-0.72, 0.72]) leg(p, x, -0.72, 0, 0.15); put(p, box(-0.86, -0.26, 0.86, -0.17), DARK_WOOD, { skin: grain(4) });
-  // On the shelf: a box and a tin. Behind: a board with holes for tools.
-  put(p, box(-0.56, -0.47, -0.2, -0.27), times(WOOD, 0.8), { skin: grain(6) }); seam(p, [[-0.44, -0.37], [-0.32, -0.37]], INK, 0.04, 0.9); put(p, soft(0.02, -0.43, 0.2, -0.27, 0.02), IRON); p.lay(p.area(box(0.025, -0.38, 0.195, -0.33)), LINEN, 0.55);
-  bar(p, [[-0.62, -0.7], [0.62, -0.7]], 0.05, DARK_WOOD, { rim: 0 });
-  put(p, soft(-0.98, -0.9, 0.98, -0.75, 0.02), WOOD, { skin: grain(1) }); for (const x of [-0.33, 0.4]) seam(p, [[x, -0.89], [x, -0.76]]); for (const [x, y, w] of [[-0.05, -0.86, 0.16], [0.6, -0.84, 0.1], [0.2, -0.88, 0.05]]) seam(p, [[x, y], [x + w, y + 0.012]], INK, 0.018, 0.5);
+  for (const s of [-1, 1]) put(p, [[s * 0.78, -0.78], [s * 0.66, -0.78], [s * 0.735, 0], [s * 0.82, 0]].sort((a, b) => a[1] - b[1] || (a[1] ? a[0] - b[0] : b[0] - a[0])), DARK_WOOD, { skin: grain(s + 5, true) }); bar(p, [[-0.7, -0.7], [0.7, -0.7]], 0.045, DARK_WOOD, { rim: 0 });
+  put(p, soft(-0.84, -0.235, 0.84, -0.165, 0.02), DARK_WOOD, { skin: grain(4) });
+  // On the shelf: a box and a tin.
+  put(p, soft(-0.55, -0.44, -0.22, -0.235, 0.012), times(WOOD, 0.8), { skin: grain(6) }); seam(p, [[-0.43, -0.35], [-0.34, -0.35]], INK, 0.03, 0.9); put(p, both([[0.075, -0.41], [0.08, -0.235]], 0.1), IRON); p.lay(p.area(box(0.022, -0.36, 0.178, -0.3)), LINEN, 0.4); put(p, box(0.012, -0.425, 0.188, -0.4), times(IRON, 1.1));
+  put(p, soft(-0.97, -0.88, 0.97, -0.77, 0.035), WOOD, { skin: grain(1), rim: 0.65 }); for (const x of [-0.33, 0.42]) seam(p, [[x, -0.875], [x, -0.775]], INK, 0.018, 0.75); for (const [x, y, w] of [[-0.05, -0.85, 0.16], [0.6, -0.84, 0.1], [0.2, -0.865, 0.06], [-0.75, -0.835, 0.08]]) seam(p, [[x, y], [x + w, y + 0.014]], INK, 0.016, 0.7);
   // The vice: two jaws, a screw between them and its handle.
-  put(p, [[-0.86, -0.9], [-0.86, -0.98], [-0.79, -1.03], [-0.79, -1.2], [-0.64, -1.2], [-0.64, -1.12], [-0.7, -1.06], [-0.7, -0.98], [-0.6, -0.95], [-0.6, -0.9]], IRON); bar(p, [[-0.7, -1.02], [-0.32, -1.02]], 0.055, SLATE); put(p, [[-0.5, -1.2], [-0.4, -1.2], [-0.37, -1.1], [-0.37, -0.93], [-0.47, -0.93], [-0.47, -1.08], [-0.5, -1.12]], IRON); bar(p, [[-0.33, -1.14], [-0.29, -0.93]], 0.035, SLATE); for (const [x, y] of [[-0.335, -1.15], [-0.285, -0.92]]) p.lay(p.dot(x, y, 0.036), INK).lay(p.dot(x, y, 0.022), SLATE);
+  bar(p, [[-0.7, -0.99], [-0.33, -0.99]], 0.04, SLATE); put(p, [[-0.84, -0.88], [-0.83, -0.94], [-0.775, -1.0], [-0.79, -1.19], [-0.62, -1.215], [-0.655, -1.12], [-0.7, -1.07], [-0.7, -0.95], [-0.61, -0.92], [-0.6, -0.88]], IRON, { skin: rough(1) }); put(p, [[-0.53, -1.215], [-0.42, -1.18], [-0.385, -1.06], [-0.4, -0.91], [-0.46, -0.91], [-0.475, -1.06], [-0.51, -1.12]], IRON, { skin: rough(2) }); bar(p, [[-0.35, -1.13], [-0.31, -0.91]], 0.022, SLATE); for (const [x, y] of [[-0.352, -1.14], [-0.307, -0.9]]) p.lay(p.dot(x, y, 0.02), SLATE);
   // A plane with a curl of wood, and a saw that hangs at the front.
-  put(p, [[0.1, -0.9], [0.1, -0.99], [0.2, -1.01], [0.34, -1.0], [0.4, -0.96], [0.42, -0.9]], WOOD, { skin: grain(7) }); put(p, curve([[0.32, -0.99], [0.32, -1.07], [0.38, -1.09], [0.4, -1.0]], 4), DARK_WOOD, { o: 0.02 }); bar(p, curve([[0.52, -0.92], [0.6, -0.92], [0.62, -0.99], [0.56, -1.01], [0.54, -0.96]], 4), 0.02, LINEN, { o: 0.014, rim: 0 });
-  const saw = pts => turned(pts, 0.12, 0.3, -0.62), teeth = Array.from({ length: 15 }, (_, k) => [0.58 - k * 0.0275, -0.43 + 0.0125 * (k / 14) * -6 + (k % 2 ? 0.022 : 0)]);
-  put(p, saw([[0.18, -0.6], [0.58, -0.62], ...teeth]), SLATE, { o: 0.022 }); put(p, saw(soft(0.54, -0.65, 0.76, -0.41, 0.07)), WOOD, { holes: [saw(oval(0.655, -0.53, 0.045, 0.058, 12))] }); p.lay(p.area(saw(oval(0.655, -0.53, 0.045, 0.058, 12))), INK); p.lay(p.dot(0.655, -0.72, 0.03), INK).lay(p.dot(0.655, -0.72, 0.017), SLATE);
+  put(p, [[0.08, -0.88], [0.1, -0.965], [0.22, -0.97], [0.36, -0.985], [0.43, -0.93], [0.44, -0.88]], WOOD, { skin: grain(7) }); put(p, curve([[0.32, -0.965], [0.3, -1.04], [0.37, -1.08], [0.4, -0.965]], 4), DARK_WOOD); put(p, [[0.2, -0.96], [0.25, -1.06], [0.28, -1.05], [0.25, -0.96]], SLATE); p.lay(p.line(curve([[0.53, -0.885], [0.6, -0.89], [0.62, -0.95], [0.57, -0.97], [0.55, -0.93]], 5), 0.014), LINEN);
+  const saw = pts => turned(pts, 0.16, 0.3, -0.62), teeth = Array.from({ length: 23 }, (_, k) => [0.58 - k * 0.0195, -0.455 - 0.0035 * k + (k % 2 ? 0.014 : 0)]);
+  p.lay(p.line([[0.65, -0.77], [0.65, -0.66]], 0.012), LINEN, 0.8); put(p, saw([[0.15, -0.6], [0.58, -0.62], ...teeth]), SLATE, { rim: 0.8 }); put(p, saw([[0.56, -0.645], [0.68, -0.665], [0.77, -0.64], [0.725, -0.56], [0.76, -0.46], [0.7, -0.42], [0.57, -0.44]]), WOOD, { skin: grain(9) }); p.lay(p.area(saw(oval(0.65, -0.54, 0.034, 0.055, 12))), INK, 0.9);
 }
 const MOUTH = [...arc(-0.24, -0.45, 0.33, 0.33, 0.5, 1, 16), [0.09, -0.16], [-0.57, -0.16]];
 function forge(p, h) { // A stone stove. The pot sits on it, the pipe goes up at the right.
@@ -137,15 +107,15 @@ function doorOpen(p) { // Turned against the back wall: its whole face, flat and
 }
 
 // ---------------------------------------------------------------- Lamps. The lit picture lies over the one that is out: only what shines
-const flame = (p, x, y, s, core = CORE, outer = FLAME) => { const f = q => curve([[x, y], [x - 0.075 * s * q, y - 0.06 * s], [x - 0.05 * s * q, y - 0.15 * s * q], [x + 0.012 * s, y - 0.29 * s * q], [x + 0.055 * s * q, y - 0.15 * s * q], [x + 0.075 * s * q, y - 0.06 * s]], 5, true); p.lay(p.area(f(1)), outer, 0.95).lay(p.area(f(0.62)), core); };
-const CHIMNEY = both([[0.045, -1.02], [0.055, -0.86], [0.13, -0.74], [0.145, -0.66], [0.09, -0.54], [0.085, -0.5]]);
-function oilLamp(p) { // An oil lamp for a table: a tall glass, a round belly, a wheel for the wick. No hat and no frame: those are Wick's.
-  p.lay(p.area(CHIMNEY), GLASS, 0.3).lay(p.line([...CHIMNEY, CHIMNEY[0]], 0.034), INK, 0.8).lay(p.line([...CHIMNEY, CHIMNEY[0]], 0.016), GLASS, 0.7).lay(p.line([[-0.035, -0.98], [-0.045, -0.86], [-0.1, -0.73], [-0.105, -0.66]], 0.022), PALE, 0.75); bar(p, [[0, -0.5], [0, -0.58]], 0.04, LINEN, { o: 0.014, rim: 0 });
-  put(p, both([[0.115, -0.51], [0.13, -0.46], [0.08, -0.42]]), BRASS, { o: 0.024 }); bar(p, [[0.1, -0.46], [0.19, -0.46]], 0.022, BRASS_DARK, { rim: 0 }); knob(p, 0.2, -0.46, 0.034);
-  put(p, both([[0.08, -0.42], [0.2, -0.36], [0.235, -0.28], [0.19, -0.2], [0.07, -0.16]]).map(q => q), SLATE, { deep: 0.6 }); p.lay(p.line(arc(0, -0.28, 0.17, 0.09, 0.52, 0.68, 6), 0.026), PALE, 0.6); put(p, both([[0.05, -0.16], [0.045, -0.11], [0.2, -0.05], [0.235, 0]]), BRASS); 
-  bar(p, curve([[-0.21, -0.33], [-0.32, -0.33], [-0.32, -0.2], [-0.2, -0.22]], 5), 0.028, BRASS_DARK);
+const CHIMNEY = both([[0.034, -1.05], [0.042, -0.88], [0.1, -0.76], [0.118, -0.68], [0.082, -0.57], [0.07, -0.52]]);
+function oilLamp(p) { // An oil lamp for a table: a tall glass, a drop for a belly, a wheel for the wick. No hat and no frame: those are Wick's.
+  p.lay(p.area(CHIMNEY), GLASS, 0.26).lay(p.line(CHIMNEY.slice(0, 6), 0.014), INK, 0.6).lay(p.line(CHIMNEY.slice(6), 0.014), PALE, 0.55).lay(p.line([[-0.022, -1.0], [-0.03, -0.88], [-0.074, -0.75], [-0.084, -0.68]], 0.014), PALE, 0.8); p.lay(p.line([[0, -0.52], [0, -0.585]], 0.026), LINEN, 0.9);
+  put(p, both([[0.085, -0.535], [0.105, -0.5], [0.05, -0.455]]), times(BRASS, 0.85), { rim: 0.7 }); bar(p, [[0.06, -0.485], [0.165, -0.485]], 0.014, BRASS_DARK, { rim: 0 }); knob(p, 0.175, -0.485, 0.026);
+  p.lay(p.line(curve([[-0.17, -0.36], [-0.275, -0.38], [-0.285, -0.25], [-0.12, -0.2]], 6), 0.022), times(BRASS, 0.6)).lay(p.line(curve([[-0.175, -0.365], [-0.28, -0.385], [-0.29, -0.25]], 6), 0.008), BRASS_LIT, 0.8);
+  put(p, both(curve([[0.04, -0.46], [0.13, -0.41], [0.205, -0.34], [0.17, -0.25], [0.04, -0.17]], 5)), times(SLATE, 0.8), { deep: 0.6, skin: rough(1) }); p.lay(p.line(arc(-0.01, -0.32, 0.145, 0.085, 0.54, 0.68, 6), 0.02), PALE, 0.75);
+  put(p, both(curve([[0.03, -0.18], [0.025, -0.13], [0.07, -0.075], [0.17, -0.035], [0.2, 0]], 5)), times(BRASS, 0.85), { rim: 0.7 });
 }
-function oilLight(p) { p.lay(p.area(CHIMNEY), light('#ffe0a4'), 0.62).lay(p.halo(0, -0.66, 0.34), light('#ffe6b8'), 0.55); flame(p, 0, -0.55, 0.78); p.lay(p.line([...CHIMNEY.slice(0, 6)], 0.018), CORE, 0.6).lay(p.line([...CHIMNEY.slice(6)], 0.018), CORE, 0.6); }
+function oilLight(p) { p.lay(p.area(CHIMNEY), light('#ffe0a4'), 0.6).lay(p.halo(0, -0.7, 0.32), light('#ffe6b8'), 0.55); flame(p, 0, -0.57, 0.74); for (const l of [CHIMNEY.slice(0, 6), CHIMNEY.slice(6)]) p.lay(p.line(l, 0.012), CORE, 0.7); }
 function mine(p) { // Morning: half a sun that comes up over a line. Nothing else in the game has this shape.
   const go = (o, c, a) => { p.lay(p.area([...arc(0, 0.09, 0.09 + o, 0.09 + o, 0.5, 1, 14)]), c, a).lay(p.line([[-0.19, 0.115], [0.19, 0.115]], 0.036 + o * 2), c, a); for (let k = 0; k < 5; k++) { const t = Math.PI * (1.1 + 0.2 * k), r = k % 2 ? 0.2 : 0.22; p.lay(p.line([[Math.cos(t) * 0.14, 0.08 + Math.sin(t) * 0.14], [Math.cos(t) * r, 0.08 + Math.sin(t) * r]], 0.034 + o * 2), c, a); } }; go(0.022, INK, 0.75); go(0, light('#f4e9cd'), 1);
 }
@@ -218,10 +188,10 @@ function popperLight(p, h, k) { const n = [FUSE.length - 1, Math.round(FUSE.leng
 // ---------------------------------------------------------------- To the sheet
 /** Nothing that stands about is brighter than a Lantern Spirit before it, and a lamp that is out must look out. */
 const TONE = 0.7, DIMMER = { 'paper-lantern': 0.62, 'pearl-lamp': 0.68, 'door-open': 0.85, popper: 0.85 };
-const draw = { chest, 'chest-light': chestLight, workbench, 'forge-2': forge, 'forge-2-light': forgeLight, table, chair, bed, 'door-shut': doorShut, 'door-open': doorOpen, lamp: oilLamp, 'lamp-light': oilLight, 'lamp-mine': mine, 'lamp-post': post, 'lamp-post-light': postLight, 'paper-lantern': paper, 'paper-lantern-light': paperLight, 'pearl-lamp': pearl, 'pearl-lamp-light': pearlLight, 'hook-arm': arm, pot, shard, 'practice-dummy': dummy, 'dinner-bell': dinnerBell, popper, 'popper-light': popperLight };
+const draw = { chest, 'chest-light': chestLight, workbench, 'forge-2': forge, 'forge-2-light': forgeLight, table, chair, bed, 'door-shut': doorShut, 'door-open': doorOpen, lamp: oilLamp, 'lamp-light': oilLight, 'lamp-mine': mine, 'lamp-post': post, 'lamp-post-light': postLight, 'paper-lantern': paper, 'paper-lantern-light': paperLight, 'pearl-lamp': pearl, 'pearl-lamp-light': pearlLight, 'hook-arm': arm, pot, shard, 'practice-dummy': dummy, 'dinner-bell': dinnerBell, popper, 'popper-light': popperLight, ...street };
 const ORIGIN = { corner: () => [0, 0], middle: q => [q.w / 2, q.h / 2], foot: q => [q.w / 2, q.h], top: q => [q.w / 2, 0], wall: q => [0, q.h / 2] };
 const all = stands.filter(q => draw[q.name]).flatMap(q => Array.from({ length: q.frames }, (_, k) => {
-  const [x, y] = ORIGIN[q.at](q), wide = Math.round(q.w * q.per / 4) * 4, high = Math.round(q.h * q.per / 4) * 4, canvas = new Canvas(wide, high, q.per, { x, y }), n = stands.indexOf(q); draw[q.name](canvas, v => hash(n * 20 + k, v, 749), k); if (!q.own) canvas.rgb.forEach((v, i, all) => { all[i] = v * TONE * (DIMMER[q.name] ?? 1); });
+  const [x, y] = ORIGIN[q.at](q), wide = Math.round(q.w * q.per / 4) * 4, high = Math.round(q.h * q.per / 4) * 4, canvas = new Canvas(wide, high, q.per, { x, y }), n = stands.indexOf(q); draw[q.name](canvas, v => hash(n * 20 + k, v, 749), k); if (!q.own) canvas.rgb.forEach((v, i, all) => { all[i] = v * TONE * (DIMMER[q.name] ?? 1); }), contour(canvas);
   return { name: q.frames > 1 ? `${q.name}-${k + 1}` : q.name, canvas, lift: q.own ? 1 : 2, hinge: q.at === 'corner' ? [0, q.per] : [x * q.per, y * q.per] };
 }));
 writeFileSync(join(here, 'stands.json'), JSON.stringify(sheet(join(here, 'stands'), 'stands', 160, all, { wide: 1600 })) + '\n'); say(`${all.length} pictures`);

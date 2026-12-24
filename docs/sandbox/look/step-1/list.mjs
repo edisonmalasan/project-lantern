@@ -84,7 +84,7 @@ export const stands = [
   s('tree-branch', 'Branches, to the left. Turned for the right', '-', 1.4, 0.9, MIDDLE, '46', { frames: 2 }),
   s('tree-crown', 'Bare crown, with a few last leaves', '1 x 1', 3, 2, FOOT, '46, 59', { frames: 2 }),
   s('scrap-heap', 'Scrap heap: whole, and taken', '1 x 1', 1.3, 0.9, FOOT, '46, 51, 59', { frames: 2 }),
-  s('old-bed', 'Old bed, its springs out: whole, and taken', '1 x 1', 1.5, 0.9, FOOT, '46, 51, 59', { frames: 2 }),
+  s('old-bed', 'Old bed, its springs out: whole, and taken', '1 x 1', 1.2, 0.9, FOOT, '46, 51, 59', { frames: 2 }),
   s('lampcap', 'Lampcap, three shapes', '1 x 1', 0.9, 1, FOOT, '46, 59', { frames: 3 }),
   s('lampcap-light', 'Their light', '1 x 1', 0.9, 1, FOOT, '43', { own: true, frames: 3 }),
   s('glowbud', 'Glowbud: shut, open', '1 x 1', 0.6, 0.8, FOOT, '46, 59', { frames: 2 }),

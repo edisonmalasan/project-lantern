@@ -45,6 +45,16 @@ const sheets = {
     mark('aim', 16.5, 9.5, { own: true }); mark('aim-far', 20.5, 12.5, { own: true }); mark('aim-no', 22.5, 3.5, { own: true });
     onto(s, 0, 0); finish('ground-group', [[20, 1050, 'Everything of group (a), put together only from its files, at true size. At the right no lamp is near.', 17], [240, 800, 'half dug: loose', 14, '#efe8d8'], [1130, 850, 'half dug: firm', 14, '#efe8d8'], [1125, 565, '9 crumbs', 14], [820, 330, 'torn back wall', 14, '#efe8d8'], [700, 145, 'about to fall', 14, '#efe8d8'], [1325, 690, 'aimed at', 14, '#efe8d8'], [1590, 942, 'too far', 14, '#efe8d8'], [1705, 270, 'refused', 14, '#efe8d8']]);
   },
+  /** The three things that show how everything of group (b) is painted. Left: lit, right: no lamp near. */
+  three() {
+    for (const bright of [true, false]) {
+      const s = new Scene([',,,,,.......', ',,,,,.......', ',,,,,.......', '############', '############', '############', '############'], { inside: 3, lamps: bright ? [lamp(3, 0.8, 9, LAMP_LIGHT, 0.8), lamp(8.5, 0.8, 9, LAMP_LIGHT, 0.8)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
+      put('workbench', 1.5, 3); s.soft(3.4, 2.1, 1.4, light(token.wick), 0.08); s.figure('wick', 3.4, 3, 1); put('lamp', 5, 3); put('lamp', 6, 3); if (bright) put('lamp-light', 6, 3, { own: true }); put('chest-1', 7.2, 3); put('chest-light', 7.2, 3, { own: true }); put('chest-1', 8.5, 3); put('chest-2', 9.8, 3); put('chest-3', 11.1, 3);
+      onto(s, bright ? 0 : 960, 0);
+    }
+    for (const [n, y0] of [[0, 400], [960, 740]]) for (let y = 0; y < 330; y++) for (let x = 0; x < W; x++) for (let k = 0; k < 3; k++) page[((y0 + y) * W + x) * 3 + k] = page[((88 + (y >> 1)) * W + n + (x >> 1)) * 3 + k];
+    finish('three', [[20, 380, 'Lit, at true size', 15, '#efe8d8'], [980, 380, 'No lamp near', 15, '#efe8d8'], [20, 424, 'Twice as large', 15, '#efe8d8']]);
+  },
   /** Group (b), first half: the same things in full light, with every lamp lit, and below with no lamp near and every lamp out. */
   stands() {
     const words = [], rows = [',,,,,,,,,,,,,,,,,.......', ',,,,,,,,,,,,,,,,,.......', ',,,,,,,,,,,,,,,,,.......', '########################', '....................#...', '....................#...', '########################'];

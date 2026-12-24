@@ -39,7 +39,8 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 | [ground.mjs](ground.mjs) | The large drawings: `node docs/sandbox/look/step-1/ground.mjs`, or with names for only some |
 | [edges.mjs](edges.mjs) | The edge sheets with their masks |
 | [pieces.mjs](pieces.mjs) | The single pieces: sheets `ground` and `marks`, and `stones.json` |
-| [stands.mjs](stands.mjs) | What stands in the World, first half: sheet `stands` |
+| [things.mjs](things.mjs) | How every single thing is painted: two tones, hair-thin lights, one uneven dark line round the whole |
+| [stands.mjs](stands.mjs) | What stands in the World: sheet `stands`. The street, plants and houses are in [street.mjs](street.mjs) |
 | [show.mjs](show.mjs) | The contact sheets, with [scene.mjs](scene.mjs), which puts the pictures together as the game will |
 | [check.mjs](check.mjs) | Says whether the large drawings join themselves, and how large all files are |
 | [canvas.mjs](canvas.mjs) | The paper and pens all of them use |
@@ -151,7 +152,7 @@ The far city behind holes is there already (`Resources/Room`).
 
 ## (b) What stands in the World
 
-- **First half drawn:** [stands-group.png](stands-group.png), lit and unlit. The hook in it is the game's own.
+- **Being drawn again.** [stands-group.png](stands-group.png) and the sheet `stands` show the first round, whose lines were too thick and whose wood was too clean. [three.png](three.png) shows the new way on three things. The rest follows once these have their PASS.
 - **A picture whose name ends in `-light` lies over the plain one** at the same place and shines by itself. It holds only what shines, so the plain picture stays under it.
 - **In the dark they have no colour of their own,** like silt and timber: the plain dark, not the blue-green one, or wood turns green.
 - **A lamp that is out looks out,** also when another lamp shines on it.
@@ -188,7 +189,7 @@ The far city behind holes is there already (`Resources/Room`).
 | `tree-branch` | Branches, to the left. Turned for the right | - | 1.4 x 0.9 | 224 x 144 | middle | 2 | lit | #46 |  |
 | `tree-crown` | Bare crown, with a few last leaves | 1 x 1 | 3 x 2 | 480 x 320 | foot | 2 | lit | #46 #59 |  |
 | `scrap-heap` | Scrap heap: whole, and taken | 1 x 1 | 1.3 x 0.9 | 208 x 144 | foot | 2 | lit | #46 #51 #59 |  |
-| `old-bed` | Old bed, its springs out: whole, and taken | 1 x 1 | 1.5 x 0.9 | 240 x 144 | foot | 2 | lit | #46 #51 #59 |  |
+| `old-bed` | Old bed, its springs out: whole, and taken | 1 x 1 | 1.2 x 0.9 | 192 x 144 | foot | 2 | lit | #46 #51 #59 |  |
 | `lampcap` | Lampcap, three shapes | 1 x 1 | 0.9 x 1 | 144 x 160 | foot | 3 | lit | #46 #59 |  |
 | `lampcap-light` | Their light | 1 x 1 | 0.9 x 1 | 144 x 160 | foot | 3 | own light | #43 |  |
 | `glowbud` | Glowbud: shut, open | 1 x 1 | 0.6 x 0.8 | 96 x 128 | foot | 2 | lit | #46 #59 |  |
@@ -386,4 +387,4 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** three corrections to group (a): the torn edge of the back wall, built hard stone and the platform's pale line. All else of group (a) has its PASS. And the first half of group (b).
+**Art Director:** group (a) has its PASS, all of it. Of group (b): the new way of painting, on the chest, the workbench and the lamp.
