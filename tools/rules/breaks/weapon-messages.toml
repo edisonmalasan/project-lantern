@@ -676,8 +676,8 @@ new = 'count == 0'
 [[break]]
 name = "whether they faced left is not told"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'strength, ReadNumber(reader), PackedRecord.ReadYesOrNo(reader));'
-new = 'strength, ReadNumber(reader), !PackedRecord.ReadYesOrNo(reader));'
+old = 'writer.Write(blow.FacesLeft);'
+new = 'writer.Write(false);'
 
 [[break]]
 name = "a kind of no that this game does not know"

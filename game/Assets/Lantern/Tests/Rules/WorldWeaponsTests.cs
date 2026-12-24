@@ -621,6 +621,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OneSwingIsOnTheSnareAndOnTheBossBehindIt()
+        {
+            Pc reed = Joined(1, character: Armed());
+            JoinedHere(2, 162, Armed());
+            HushFights();
+            host.SeeBoss(Hush.Number, new Body(162, Ground + 2, 2.4f, 3.2f), null);
+            host.BossStruck = (target, player, damage) => damage;
+            Assert.IsTrue(host.Snare(Hush.Number, 2));
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Blow swing = Swing(reed);
+            Hit(reed, swing, HitTarget.Snare(Hush.Number));
+            Hit(reed, swing, HitTarget.Boss(Hush.Number));
+            Hit(reed, swing, HitTarget.Snare(Hush.Number));
+            Fight(0.5);
+            CollectionAssert.AreEqual(new[] { (HitRefusal.None, 0), (HitRefusal.None, 10), (HitRefusal.AlreadyHit, 0) },
+                answers.Select(one => (one.Answer.Refusal, one.Answer.Damage)));
+        }
+
+        [Test]
         public void ThreeKnocksOfTwoFriendsOpenItForEverybody([Values] bool isABoss)
         {
             Pc reed = Joined(1, character: Armed(ItemKind.Doorknocker)), wick = JoinedHere(2, 163.5f, Armed(ItemKind.Doorknocker));
@@ -770,8 +790,11 @@ namespace Lantern.Tests.Rules
             // It is no longer the thrower's.
             var theirs = AnswersOf(reed);
             reed.Guest.Hit(hit, now, reed.Body);
+            // And these flights never were.
+            foreach (int flight in new[] { -1, 2, 99 })
+                reed.Guest.Hit(new WeaponHit(1, thrown.Use, HitTarget.Mob(mob), now, flight: flight), now, reed.Body);
             Fight(0.5);
-            CollectionAssert.AreEqual(new[] { HitRefusal.UnknownUse }, Whys(theirs));
+            CollectionAssert.AreEqual(Enumerable.Repeat(HitRefusal.UnknownUse, 4), Whys(theirs));
         }
 
         // ---- What stands
@@ -879,11 +902,13 @@ namespace Lantern.Tests.Rules
                 friend.Guest.Dig(new Spot(162, Ground - 1), friend.Body);
             else if (end == 4)
             {
+                int sent = friend.ToGuest.Sent.Count;
                 if (isTheHosts)
                     host.Disconnect(player);
                 else
                     Leave(reed);
                 pcs.Remove(reed);
+                Assert.IsTrue(friend.ToGuest.Sent.Skip(sent).Any(message => message[0] == 99), "at once");
             }
             else if (end == 5)
                 HostsBag(reed).Put(10, new Stack(ItemKind.Brick, 1));
@@ -1208,6 +1233,28 @@ namespace Lantern.Tests.Rules
                 host.Hear(1, request);
             }
             Assert.AreEqual((1, 60_000 - 10), (heard, Mobs[mob].Health), "each once");
+        }
+
+        [Test]
+        public void ARequestThatThisGameDoesNotKnowIsNotAnsweredAndDoesNotCount()
+        {
+            Pc reed = Joined(1, character: Armed()), wick = JoinedHere(2, 158.5f, With());
+            int uses = 0;
+            wick.Guest.WeaponUsed += blow => uses++;
+            Swing(reed);
+            byte[] good = reed.ToHost.Sent.Last();
+            reed.ToHost.Cut();
+            int answers = reed.ToGuest.Sent.Count;
+            foreach (byte kind in new byte[] { 0, 63, 255 })
+            {
+                // No more than who asks, the number and the place.
+                byte[] unknown = good.Take(15).ToArray();
+                unknown[0] = kind;
+                host.Hear(1, unknown);
+            }
+            Assert.AreEqual((0, answers), (uses, reed.ToGuest.Sent.Count));
+            host.Hear(1, good);
+            Assert.AreEqual(1, uses, "its number is still free");
         }
 
         [Test]
