@@ -464,7 +464,7 @@ You turn back only where there is room for you (one free Spot); if there is none
 | **Padded Cart** | Pushes Mobs off the rails and hits them with your weapon's damage. 1 cart, 6 felt, 4 springs; or Click, 25 Mobs' worth | 5 |
 | **Express Cart** | 22 a second. 1 cart, 10 thunder tin | 7 |
 | **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works, 60 Mobs' worth: 1,680 coins | 7 |
-| **Rails** | plain; **turn-back** (sends you back); **station** (stops, press to go on); **push** (pushes to full speed); **switch** (by wire, or lean with up and down). For two: 2 old rails and **1 spring** (turn-back), **1 cog** (station), **2 springs and 1 cold iron** (push). A switch: 2 old rails, 2 cogs, 1 cold iron. All at the Clock Bench; Click sells them too ([prices](crafting-and-home.md#who-sells-what-steps-5-to-8)) | 5, switch 7 |
+| **Rails** | plain; **turn-back** (sends you back); **station** (stops, press to go on); **push** (pushes to full speed); **switch** (by wire, or lean with up and down). For two: 2 plain rails and **1 spring** (turn-back), **1 cog** (station), **2 springs and 1 cold iron** (push). A switch: 2 plain rails, 2 cogs, 1 cold iron. All at the Clock Bench; Click sells them too ([prices](crafting-and-home.md#who-sells-what-steps-5-to-8)) | 5, switch 7 |
 | **Off the end** | You fly on as you came, cart and all, and land on the next rail if one is there, up to 12 Blocks | 5 |
 
 ## 5. Potions, flasks, Lines, and weapons of new kinds

@@ -18,7 +18,7 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 | **0 The fight** | Today's game with its new look | The Belfry's room | Old Hush (the Bell) | Gate 1 |
 | **1 The first World** | Two friends dig, build and fight in one small World, and come back to it | Lamp Streets, Sunk Streets, 400 × 120 | Old Hush among Blocks | Gate 2 |
 | **2 A home** | Somebody moves in with you, and the first strange night comes | A fresh, larger World (800 × 240) with Bright and Dim | Nobody Home, Lost Property | A Resident lives in a room you built |
-| **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, Glass Cave, Sunk Ballroom, the Hush | Neverback | Four friends can each go their own way |
+| **3 The long way down** | A full Small World with a map, better metal and a boss that runs | Small World 2000 × 600, Wheelhouse, Glass Cave, Sunk Ballroom, Great Pipe, the Hush | Neverback | Four friends can each go their own way |
 | **4 Black water** | Water that flows, and everything the smallest version promises | Cisterns | The Little Minute | Gate 3: **the smallest version that deserves the name** |
 | **5a Our city** | Machines, carts, towns, games against each other, building without limits, and somebody who comes to carry it all away | Old Tramway | No boss: The Movers and The Parade | People show each other what they built |
 | **5b Wild nights** | Many more ways to fight and to get stronger, and five new nights to use them in | – | The Big Drip, Hold Still | You choose your evening: a raid, a play, a wild night |
