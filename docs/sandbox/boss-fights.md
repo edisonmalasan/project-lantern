@@ -108,6 +108,7 @@ At three quarters, half and a quarter of his health a thing bulges out of his si
 
 - **Where:** it flies 0.4 s and hurts nobody. It lands right beside him (or beside the little one), on the side of the nearest player who stands, as near to a garden wall as that lets it. **Never in his bed:** if that side has no room on the green, on his other side; if neither has, on the nearest free place of the green.
 - **Never one on another:** the later one goes to the next free place away from him, or else on his other side.
+- **Nobody can pick them up, throw them or pull them.** Only the tree's hook takes a thread.
 - **He runs, flops and rolls through all of them,** and nothing breaks or moves them. Cart and boat stop pips and nothing else: under the boat a *Flop*, a wave or the ball hurts as anywhere.
 - **If the ground under one is dug or bitten away,** it sinks to the highest ground under its width and stays level. The apples each fall for themselves. None of them hides a hole: his water runs through.
 - **At the end:** all go, apples too, when the fight is lost or he goes back to his bed. After a first win boat and tree stay ([section 8](#8-waking-him-and-what-he-gives)); the cart goes. After a later win all go.
@@ -157,7 +158,8 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 | Great-Uncle Gulp | Bite, below half | 0.8 | 26 | Takes 5 × 5 out of the ground in front of him | 1.0 |
 | Great-Uncle Gulp | Slurp, below half | 1.2 | 26 | Draws in from 10 in front at 3 a second, for 1.5 s. Caught within 1.5 of him | 1.0; 2.0 if somebody is pulled out |
 
-- **As three** each has a third of the health that is left, and what they lose he has lost. When 20 s are over, those that are left run together.
+- **As three** each has a third of the health that is left, and what they lose he has lost. One swing or shot that goes through two of them hurts both, and gives 1 Light as always. When 20 s are over, those that are left run together.
+- **His body and his bulge** never count both for one blow: if it touches the bulge, it counts there.
 - **Touching him never hurts,** nor does he hurt while he passes over you.
 - ***Flop:*** only where he lands, his whole box, also down into the holes under it, from the top of his arc until he is down. The warning shows that place. Placed Blocks there break; at a garden wall he lands as near as it lets him.
 - ***Pips:*** the row runs from him towards one player. One falls where they stood when the warning began, the others 4 columns apart, each in 0.3 s. Ground, boat and cart stop a pip; a placed Block breaks.
@@ -168,6 +170,7 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
   - **Digging at the hole** changes nothing about him until the next *Pour*. **For that *Pour* the hole he leaves does not count,** however large it is by then; for every later one it does. So one hole alone cannot hold him for ever.
 - **Topples:** to the side of the nearest player, from his edge, 2 high, in 0.3 s. Then he lies there, 13 × 2, and stands up again on his root.
 - **Claps down:** the 8 columns beyond his edge, on the side of the nearest player, 2 high, in 0.3 s. While he is Open he lies stretched over them, 24 × 2 in all; then he draws back to 16 × 3. **On his back you are safe.** Both can be jumped, and both end at a garden wall.
+- **Beside a garden wall:** with less than 4 columns of room on the nearest player's side, tower and pancake fall to the other side, if there is more room. His next attack is then *Pips,* so that the corner is no safe place for ever.
 - **Too far away:** nobody who stands is within 15 of the tower's edge, or 10 of the pancake's. Then *Pips,* and they fall from 9 high at most.
 - **As a hill he hops only in his rests,** towards the nearest player.
 - **How big a hole is:** the box round all that his water reaches from its mouth, at its widest and at its deepest. It is neat enough if two thirds of that box are free. **If not** (a long tunnel leads out of the tower, say), **he stops there all the same and comes out as a hill.** He never runs on to a farther hole.
