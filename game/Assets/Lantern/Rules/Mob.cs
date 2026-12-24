@@ -10,7 +10,22 @@ namespace Lantern.Rules
         None = 0,
         Trundler = 1,
         WickSnipper = 2,
-        Downpipe = 3
+        Downpipe = 3,
+        SiltDiver = 4,
+        MothLamp = 5,
+        ButtonThief = 6
+    }
+
+    /// <summary>How a Mob gets about.</summary>
+    public enum MobMoves
+    {
+        Walks,
+        /// <summary>Through pipes, from mouth to mouth.</summary>
+        Pipes,
+        /// <summary>Through loose ground.</summary>
+        Digs,
+        /// <summary>Through the air.</summary>
+        Floats
     }
 
     /// <summary>
@@ -31,8 +46,21 @@ namespace Lantern.Rules
         /// <summary>The room it takes up. For the Downpipe, the room it needs; what can be hit while it leans out is
         /// PipeMouths.LeaningOut.</summary>
         public readonly float Width, Height;
-        /// <summary>It goes on its feet. The Downpipe goes through pipes.</summary>
-        public readonly bool Walks;
+        public readonly MobMoves Moves;
+        /// <summary>It goes on its feet.</summary>
+        public bool Walks => Moves == MobMoves.Walks;
+        /// <summary>What its heavy hit takes; 0 if it has none.</summary>
+        public readonly int HeavyHit;
+        /// <summary>How far over the ground it hangs.</summary>
+        public readonly float Lift;
+        /// <summary>A Mob of the dark: it never comes on the lit surface.</summary>
+        public readonly bool IsOfTheDark;
+
+        /// <summary>Whether it may come to a Spot that is such a place.</summary>
+        public bool MayComeIn(MobPlace place) => !(IsOfTheDark && place == MobPlace.LitSurface);
+
+        /// <summary>How far it sees a player here.</summary>
+        public float SightIn(bool dark) => dark ? Sight * DarkSight : Sight;
 
         /// <summary>How many Spots it takes up, across and upwards.</summary>
         public int Columns => (int)Math.Ceiling(Width);
@@ -42,7 +70,7 @@ namespace Lantern.Rules
         /// Its body there: at is the left one of the Spots it takes up, in the row of its feet, or the pipe mouth it
         /// looks out of.
         /// </summary>
-        public Body BodyAt(Spot at) => new Body(at.X + Columns / 2f, at.Y + Height / 2f, Width, Height);
+        public Body BodyAt(Spot at) => new Body(at.X + Columns / 2f, at.Y + Lift + Height / 2f, Width, Height);
         public readonly float Speed;
         /// <summary>How long it shows that an attack is coming, and how long it does nothing after one.</summary>
         public readonly float Warning, Rest, RestAfterWall;
@@ -51,15 +79,22 @@ namespace Lantern.Rules
         /// <summary>How far it sees a player, and how far a taut thread; 0 if it does not care.</summary>
         public readonly float Sight, ThreadSight;
         public readonly int Coins;
-        /// <summary>What it drops: always its material, sometimes its second thing, and rarely its special thing.</summary>
+        /// <summary>
+        /// What it drops: always its material, sometimes its second thing, and rarely its special thing. A second thing
+        /// of None is none: the Button Thief's is what it stole.
+        /// </summary>
         public readonly ItemKind Material, Second, Special;
 
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
             float speed, float warning, float rest, float restAfterWall, float attackFar, float attackSpeed,
             float shotWidth, float sight, float threadSight, int coins, ItemKind material, ItemKind second,
-            ItemKind special, bool walks = true)
+            ItemKind special, MobMoves moves = MobMoves.Walks, int heavyHit = 0,
+            float lift = 0, bool dark = false)
         {
-            Walks = walks;
+            Moves = moves;
+            HeavyHit = heavyHit;
+            Lift = lift;
+            IsOfTheDark = dark;
             Kind = kind;
             Name = name;
             Stage = stage;
@@ -97,7 +132,20 @@ namespace Lantern.Rules
             new Mob(MobKind.Downpipe, "Downpipe", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1,
                 speed: 5, warning: 0.7f, rest: 1.8f, restAfterWall: 1.8f, attackFar: 12, attackSpeed: 6, shotWidth: 1,
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.LeadPipe, second: ItemKind.LeadPipe,
-                special: ItemKind.SpareFuse, walks: false)
+                special: ItemKind.SpareFuse, moves: MobMoves.Pipes),
+            new Mob(MobKind.SiltDiver, "Silt Diver", stage: 2, health: 40, hits: 3, hit: 26, width: 1.2f, height: 1,
+                speed: 5, warning: 0.8f, rest: 1.5f, restAfterWall: 1.5f, attackFar: 4, attackSpeed: 0, shotWidth: 0,
+                sight: 8, threadSight: 0, coins: 6, material: ItemKind.SiltPearl, second: ItemKind.SiltPearl,
+                special: ItemKind.LamplighterCage, moves: MobMoves.Digs, heavyHit: 52),
+            new Mob(MobKind.MothLamp, "Moth Lamp", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1.9f,
+                speed: 1.5f, warning: 0.6f, rest: 2, restAfterWall: 2, attackFar: 9, attackSpeed: 6, shotWidth: 0.4f,
+                sight: 12, threadSight: 0, coins: 6, material: ItemKind.PaperWing, second: ItemKind.LampOil,
+                special: ItemKind.PorchLight, moves: MobMoves.Floats, lift: 0.1f, dark: true),
+            // It rests only after giving up: see ButtonThief.
+            new Mob(MobKind.ButtonThief, "Button Thief", stage: 2, health: 40, hits: 3, hit: 26, width: 1,
+                height: 1.5f, speed: 3, warning: 0.8f, rest: 0, restAfterWall: 0, attackFar: 1.5f, attackSpeed: 0,
+                shotWidth: 0, sight: 10, threadSight: 0, coins: 6, material: ItemKind.Button, second: ItemKind.None,
+                special: ItemKind.ButtonMice, dark: true)
         };
 
         public static Mob Of(MobKind kind) => kind > MobKind.None && (int)kind <= All.Length

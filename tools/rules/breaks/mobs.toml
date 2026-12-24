@@ -16,14 +16,14 @@ new = 'speed: 3, warning: 0.5f'
 [[break]]
 name = "the Downpipe does not walk"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = ', walks: false)'
+old = ', moves: MobMoves.Pipes)'
 new = ')'
 
 [[break]]
 name = "a body is as wide as the Mob, not as its Spots"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'at.Y + Height / 2f, Width, Height)'
-new = 'at.Y + Height / 2f, Columns, Height)'
+old = 'at.Y + Lift + Height / 2f, Width, Height)'
+new = 'at.Y + Lift + Height / 2f, Columns, Height)'
 
 [[break]]
 name = "in the dark it sees half as far again"
@@ -95,7 +95,7 @@ new = 'from.Y - (int)MobSpawning.NearUp);'
 name = "a way is looked for no further down than near"
 file = "game/Assets/Lantern/Rules/MobWalking.cs"
 old = 'Math.Max(0, from.Y - (int)MobSpawning.NearUp - 1);'
-new = 'Math.Max(0, Math.Min(from.Y - (int)MobSpawning.NearUp, row) - 1);'
+new = '0;'
 
 [[break]]
 name = "no way from outside the World"
@@ -106,8 +106,8 @@ new = 'if (from.X < -10000)'
 [[break]]
 name = "a Mob that nothing carries falls first"
 file = "game/Assets/Lantern/Rules/MobWalking.cs"
-old = 'while (!IsCarried(world, mob, stands) &&'
-new = 'while (stands.Y < 0 &&'
+old = 'while (!IsCarried(world, mob, from) &&'
+new = 'while (from.Y < 0 &&'
 
 [[break]]
 name = "a player in the air is met where they land"
@@ -294,8 +294,8 @@ new = '                near++;'
 [[break]]
 name = "a walking Mob appears on ground"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'MobWalking.CanStand(world, mob, at) &&'
-new = 'true &&'
+old = 'MobMoves.Walks => MobWalking.CanStand(world, mob, at),'
+new = 'MobMoves.Walks => true,'
 
 [[break]]
 name = "no Downpipe at a shut mouth"
@@ -577,7 +577,7 @@ old = '(mouth.At.X + mouth.Front.X + 1) / 2f'
 new = 'mouth.At.X + 0.5f'
 
 [[break]]
-name = "nothing that walks comes by a bare Spot"
+name = "a Downpipe never comes by a bare Spot"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'mob.Walks && MobWalking.CanStand(world, mob, at) &&'
-new = '(!mob.Walks || MobWalking.CanStand(world, mob, at)) &&'
+old = '_ => false'
+new = '_ => true'

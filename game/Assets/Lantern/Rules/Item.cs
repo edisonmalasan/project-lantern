@@ -66,6 +66,9 @@ namespace Lantern.Rules
         FeltSoles = 55,
         SecondKnot = 56,
         SpareFuse = 57,
+        PorchLight = 58,
+        ButtonMice = 59,
+        LamplighterCage = 60,
         Doorknocker = 61
     }
 
@@ -154,14 +157,13 @@ namespace Lantern.Rules
             new Item(ItemKind.StreetLamp, "Street Lamp", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.LowNote, "Low Note", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.GrumpyBox, "Grumpy Box", ItemGroup.Weapon, 2, Some),
-            // The Mobs' special things, all worn.
+            // The Mobs' special things, all Ticking: worn, but for the Porch Light and Button Mice, which are weapons.
             new Item(ItemKind.FeltSoles, "Felt Soles", ItemGroup.Other, 1, Some),
             new Item(ItemKind.SecondKnot, "Second Knot", ItemGroup.Other, 2, Some),
             new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some),
-            // 58 to 60 are the Mobs' (PorchLight, ButtonMice, LamplighterCage), which come with their rules.
-            null,
-            null,
-            null,
+            new Item(ItemKind.PorchLight, "Porch Light", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.ButtonMice, "Button Mice", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.LamplighterCage, "Lamplighter lamp cage", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Doorknocker, "Doorknocker", ItemGroup.Weapon, 2, Some)
         };
 
@@ -174,6 +176,7 @@ namespace Lantern.Rules
         public Rarity Rarity => Kind switch
         {
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
+                or ItemKind.PorchLight or ItemKind.ButtonMice or ItemKind.LamplighterCage
                 or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker => Rarity.Ticking,
             _ => Rarity.Quiet
         };
