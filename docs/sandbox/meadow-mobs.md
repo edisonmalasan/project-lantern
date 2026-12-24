@@ -140,7 +140,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
 **In this order:** Butting Ram and Tunnel Mole are nearly only numbers, but the Wobble comes first all the same: it is the first thing anybody sees, and nine others hop like it.
 
-**On two PCs:** the Host decides when a leap, a run or a swoop begins and where it goes, and sends beginning, end and time. So every PC draws the same curve, and your own PC sees whether it hit you, as with all Mobs.
+**On two PCs:** the Host decides when a leap, a run or a swoop begins and where it goes, and sends beginning, end and time. So every PC draws the same curve. Who was hit is settled as for all Mobs: [the Host decides damage](../adr/0001-players-own-their-movement.md).
 
 **Tests worth writing first:**
 
