@@ -6,8 +6,8 @@ using System.Linq;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// What goes with a character from World to World: their bad luck and the spare flames they took. It belongs in the
-    /// character's file, and a visit must carry it (decision 58). Neither is in the file yet.
+    /// What goes with a character from World to World: their bad luck and the spare flames they took. It is in the
+    /// character's file, and a visit carries it (decision 58).
     /// </summary>
     public sealed class CharacterFinds
     {
@@ -31,7 +31,11 @@ namespace Lantern.Rules
         public bool HasTaken(Guid world, Spot flame) => flames.Contains((world, flame));
 
         /// <summary>Spare flames are never taken back: those of both, each once, and ten at the most.</summary>
-        internal void Join(CharacterFinds other) => throw new NotImplementedException();
+        internal void Join(CharacterFinds other)
+        {
+            foreach ((Guid world, Spot flame) in other.flames)
+                TakeFlame(world, flame);
+        }
 
         public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {
