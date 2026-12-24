@@ -469,8 +469,7 @@ new = ''
 name = "who leaves stays in the World"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-            if (guest.Who != null)
-                visits.Leave(guest.Who.Id);
+            visits.Leave(guest.Who.Id);
 '''
 new = ''
 
@@ -478,9 +477,10 @@ new = ''
 name = "who was never in leaves too"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-            if (guest.Who != null)
-                visits.Leave'''
-new = '                visits.Leave'
+            if (guest.Who == null)
+                return;
+            int? thief'''
+new = '            int? thief'
 
 [[break]]
 name = "the Host names another Chunk"
@@ -1256,8 +1256,8 @@ name = "a bag that changes by itself is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
                 TellBag(guest);
-                // Saver'''
-new = '                // Saver'
+                TellMobs(guest);'''
+new = '                TellMobs(guest);'
 
 [[break]]
 name = "only where they are now counts"

@@ -29,22 +29,68 @@ namespace Lantern.Rules
         /// </summary>
         public void MobBeaten(int mob, IEnumerable<int> takingPart, Rolls rolls, Func<int, int> luck)
         {
+            if (takingPart == null)
+                throw new ArgumentNullException(nameof(takingPart));
+            if (luck == null)
+                throw new ArgumentNullException(nameof(luck));
+            MobKind kind = MobsThere[mob].Kind;
+            GiveBack(mob);
+            foreach (int player in takingPart.Distinct().ToList())
+            {
+                if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null)
+                    continue;
+                Loot loot = Loot.Roll(MobDrops.LinesOf(kind), guest.Who.Finds.BadLuck, rolls, luck(player));
+                guest.Who.Coins += loot.Coins;
+                foreach (Stack stack in loot.Things)
+                {
+                    Stack rest = guest.Who.Bag.Add(stack);
+                    if (!rest.IsNothing)
+                        guest.Who.Owed.Add(rest);
+                }
+                TellCharacter(guest);
+                guest.Send(Messages.Write(MessageKind.Got, writer =>
+                {
+                    writer.Write(mob);
+                    writer.Write(loot.Coins);
+                    writer.Write((byte)loot.Things.Count);
+                    foreach (Stack stack in loot.Things)
+                    {
+                        writer.Write((ushort)stack.Count);
+                        PackedBag.Write(writer, stack.Thing);
+                    }
+                }));
+            }
+            Remove(mob, MobEnd.Beaten);
         }
 
         /// <summary>It was off every screen for too long. What it had stolen goes back.</summary>
         public void MobTakenAway(int mob)
         {
+            GiveBack(mob);
+            Remove(mob, MobEnd.TakenAway);
         }
 
         /// <summary>This Button Thief grabs at this player. True if it got something: say so to its ThiefMind.</summary>
         public bool MobGrabs(int mob, int player, Rolls rolls)
         {
-            return false;
+            MobState thief = MobsThere[mob];
+            if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null || !Thefts.Grab(mob, guest.Who, rolls))
+                return false;
+            TellCharacter(guest);
+            MobsThere.Change(mob, thief.Holding(true));
+            return true;
         }
 
         /// <summary>This Button Thief has run long enough, and lets go of what it has.</summary>
         public void MobGivesUp(int mob)
         {
+            MobState thief = MobsThere[mob];
+            if (!(OwnerOf(mob) is Guest owner))
+                return;
+            Spot feet = FeetOf(owner), its = InTheWorld(thief.X, thief.Y - Mob.Of(thief.Kind).Height / 2);
+            bool isNear = owner.Seen is Body seen && MobSpawning.IsNear(seen, new Body(thief.X, thief.Y, 0, 0));
+            Thefts.GiveUp(mob, isNear, loose, its, feet);
+            IsGivenBack(mob, owner);
         }
 
         // Nothing if it holds nothing.
@@ -80,6 +126,8 @@ namespace Lantern.Rules
         // Whoever leaves has everything back already: see Visits.Leave.
         private void EmptyHanded(int? thief)
         {
+            if (thief is int mob && MobsThere.Has(mob))
+                MobsThere.Change(mob, MobsThere[mob].Holding(false));
         }
 
         private void Remove(int mob, MobEnd how)
@@ -99,6 +147,9 @@ namespace Lantern.Rules
         // What it does has changed. Whoever knows it hears so at once.
         private void MobActs(int mob)
         {
+            foreach (Guest guest in Everybody())
+                if (guest.Mobs.ContainsKey(mob))
+                    TellMob(guest, mob);
         }
 
         // All of it.
@@ -115,7 +166,40 @@ namespace Lantern.Rules
 
         private void TellMobs(Guest guest)
         {
-            guest.MobsNext = clock;
+            if (!(guest.Seen is Body seen))
+                return;
+            foreach (int mob in guest.Mobs.Keys.Where(mob => !IsNear(seen, MobsThere[mob], FurtherOff)).ToList())
+            {
+                guest.Mobs.Remove(mob);
+                guest.Send(Gone(mob, MobEnd.OutOfReach));
+            }
+            // The Host's own player has no line that could be too full.
+            bool isTime = guest.IsOfTheHost || clock >= guest.MobsNext;
+            var moved = new List<int>();
+            foreach (int mob in MobsThere.Ids)
+                if (!guest.Mobs.TryGetValue(mob, out MobState told))
+                {
+                    if (IsNear(seen, MobsThere[mob], 0))
+                        TellMob(guest, mob);
+                }
+                else if (isTime && !MobsThere[mob].IsWhere(told))
+                    moved.Add(mob);
+            if (moved.Count == 0)
+                return;
+            guest.MobsNext = clock + MobsEvery;
+            guest.Send(Messages.Write(MessageKind.MobsMoved, writer =>
+            {
+                writer.Write((ushort)moved.Count);
+                foreach (int mob in moved)
+                {
+                    MobState it = guest.Mobs[mob] = MobsThere[mob];
+                    writer.Write(mob);
+                    writer.Write(it.X);
+                    writer.Write(it.Y);
+                    writer.Write(it.FacesRight);
+                    writer.Write((ushort)it.Health);
+                }
+            }));
         }
 
         private static bool IsNear(Body player, MobState mob, float further) =>
