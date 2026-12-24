@@ -149,6 +149,11 @@ namespace Lantern.Rules
         /// </summary>
         public PlantedLamps Lamps { get; } = new PlantedLamps();
 
+        /// <summary>lamps: the World's, or null where there is no World with objects.</summary>
+        public WeaponHost(PlantedLamps lamps = null)
+        {
+        }
+
         // A swing only with the lamp in the hand; a pull-out only beside your own.
         private HitRefusal JudgeLamp(Blow said)
         {

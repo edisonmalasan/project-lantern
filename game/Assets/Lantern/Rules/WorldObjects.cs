@@ -15,6 +15,9 @@ namespace Lantern.Rules
         private readonly World world;
         private readonly Dictionary<Spot, WorldObject> bySpot = new Dictionary<Spot, WorldObject>();
 
+        /// <summary>The Street Lamps that stand. They are in no file and in no Chunk's bytes.</summary>
+        public PlantedLamps Lamps => throw new NotImplementedException();
+
         public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
 
         /// <summary>
