@@ -102,8 +102,10 @@ const layers = {
   },
   /** Both hands point up, each round its own middle: the minute hand at the left, the hour hand at the right. */
   'clock-hands'(q, p) { for (const [x, long, w] of [[-0.5, 0.88, 1], [0.5, 0.6, 1.25]]) { const l = long * FACE, k = 0.075 * FACE * w, half = s => curve([[x + s * 0.02 * FACE, 0.2 * FACE], [x + s * 0.014 * FACE, -l * 0.55], [x + s * k, -l * 0.72], [x + s * k * 0.5, -l * 0.86], [x, -l]], 7); p.lay(p.area([...half(-1), ...half(1).reverse().slice(1)]), times(C.clock, 0.8)); p.lay(p.dot(x, 0, 0.055 * FACE), times(C.clock, 0.8)); } return p; },
-  'cave-far': (q, p) => arches(p, q, { w: 3.2, h: 4, thick: 0.95, c: C.caveFar, seed: 100, rich: false }),
-  'cave-near': (q, p) => arches(p, q, { w: 6.4, h: 8, thick: 1.7, c: C.caveNear, seed: 300, rich: true }),
+  'cave-far': (q, p) => { const xs = [0.3, 2.1, 4.1, 5.8, 7.9, 9.7, 11.4, 13.5, 15.2, 17.2, 18.9, 21.0, 22.9, 24.6, 26.6, 28.3, 30.3]; return halls(p, q, { c: C.caveFar, thick: 0.27, rise: 1.5, seed: 100, pillars: xs.map((x, n) => [x, 0.36 + 0.14 * hash(n, 1, 808)]), spans: xs.map((_, n) => [[(1.4 + n * 5.3) % 16, n % 5 === 2 ? 'both' : 'whole'], [(8.6 + n * 5.3 + hash(n, 2, 808)) % 16, ['whole', 'left', 'whole', 'right'][n % 4]]]) }); },
+  'cave-near': (q, p) => halls(p, q, { c: C.caveNear, thick: 0.42, rise: 2.3, seed: 300,
+    pillars: [[0.5, 0.8], [3.5, 0.66], [6.3, 0.85], [9.6, 0.7], [12.4, 0.82], [15.6, 0.68], [18.3, 0.8], [21.5, 0.7], [24.2, 0.86], [27.2, 0.66], [29.6, 0.74]],
+    spans: [[[13.4, 'whole'], [5.2, 'both']], [[9.2, 'whole'], [1.2, 'left']], [[12.2, 'right'], [4.6, 'whole']], [[7.6, 'whole']], [[14.4, 'whole'], [5.9, 'left']], [[10.6, 'both'], [2.4, 'whole']], [[7.9, 'whole'], [15.6, 'right']], [[12.0, 'whole'], [3.6, 'right']], [[8.9, 'whole'], [0.9, 'left']], [[13.9, 'left'], [5.4, 'whole']], [[10.1, 'whole'], [2.0, 'both']]] }),
   sky(q) { const p = new Canvas(...q.size, 1); return p.cover((x, y) => { const t = y / q.size[1]; return blend(C.top, C.low, smooth(0, 0.8, t) * 0.6 + 0.4 * clamp(t / 0.8)); }); },
   mist(q) { const p = new Canvas(...q.size, 1); p.cover(() => C.mist); for (let i = 0; i < p.a.length; i++) { const k = smooth(0, 0.82, (Math.floor(i / 4) + 0.5) / q.size[1]); p.a[i] = k; for (let c = 0; c < 3; c++) p.rgb[i * 3 + c] *= k; } return p; },
   'city-far'(q, p) { const none = []; for (let k = 0; k < 25; k++) { const r = dice(900 + k), x = (k + 0.7 * r()) * q.wide / 25, group = 0.5 + 0.5 * Math.sin(x / q.wide * Math.PI * 6 + 1); tower(p, x, ['spire', 'spire', 'lantern', 'spire', 'belfry'][Math.floor(r() * 5)], 0.22 + 0.24 * r(), 3 + 4.6 * clamp(group * 0.75 + 0.35 * r() - 0.05), times(C.far, 0.95 + 0.1 * r()), 950 + k, none, k); } for (const w of none) if (!w.room) p.lay(p.area(lancet(w.x, w.y, w.w, w.h)), times(C.far, 0.84), 0.8); return foot(p, q, 0.9); },
@@ -111,20 +113,23 @@ const layers = {
   'city-lights'(q, p) { if (!windows.length) layers.city(VIEW.find(l => l.name === 'city'), paper('city')); for (const w of seen().filter(lit)) { p.lay(p.halo(w.x, w.y - w.h * 0.45, w.room ? 0.42 : 0.3), C.window, 0.2); p.lay(p.area(lancet(w.x, w.y, w.w * (w.room ? 0.8 : 1), w.h)), C.window, w.room ? 0.62 : 0.9); } return p.blur(0.6); },
   roofs(q, p) { const n = 28; for (const back of [0, 1]) for (let k = back; k < n; k += 2) roof(p, q, k, n); return foot(p, q, 0.5); }
 };
-/** Older halls under the city: arch grows out of arch, pointed above and below, so that nothing is level. It joins itself on all four sides: `w` and `h` go into 32 and 16 without a rest. */
-function arches(p, q, { w, h, thick, c, seed, rich }) {
-  const across = q.wide / w, down = q.high / h * 2, wave = (x, y) => 1 + 0.05 * Math.sin(x / q.wide * TAU * 5 + Math.sin(y / q.high * TAU * 2) * 1.6) + 0.04 * Math.sin(y / q.high * TAU * 3 + x / q.wide * TAU * 2); p.cover((x, y) => times(c, wave(x, y)));
-  const lens = (x, y, a, b, n) => { const s = (u, v) => [x + u * a, y + v * b], k = i => 1 + 0.05 * (hash(n, i, 801) - 0.5); return [...curve([s(0, -1), s(0.13, -0.88), s(0.42 * k(1), -0.66), s(0.76 * k(2), -0.36), s(0.96 * k(3), 0), s(1, 0.3), s(0.84 * k(4), 0.56), s(0.42 * k(5), 0.8), s(0.12, 0.93), s(0, 1)], 6), ...curve([s(0, 1), s(-0.12, 0.93), s(-0.42 * k(6), 0.8), s(-0.84 * k(7), 0.56), s(-1, 0.3), s(-0.96 * k(8), 0), s(-0.76 * k(9), -0.36), s(-0.42 * k(10), -0.66), s(-0.13, -0.88), s(0, -1)], 6)]; };
-  for (let j = 0; j < down; j++) for (let i = 0; i < across; i++) {
-    const n = seed + j * 20 + i, x = (i + (j % 2) / 2) * w, y = -j * h / 2, a = (w - thick) / 2 * (0.94 + 0.1 * hash(n, 9, 802)), b = h * 0.365 * (0.94 + 0.08 * hash(n, 10, 802)), hole = lens(x, y, a, b, n);
-    // Two ribs follow the opening, lit a little from the left.
-    for (const [k, wide, tone, much] of [[1.22, 0.05, 0.84, 0.8], [1.1, 0.07, 1.16, 0.7]]) { const l = lens(x, y, a * k, b * (1 + (k - 1) * 0.55), n); p.lay(p.line([...l, l[0]], wide * w / 5), times(c, tone), much); }
-    const seen = p.area(hole); p.cut(seen); p.lay(p.line([...hole, hole[0]], 0.05 * w / 5), blend(c, C.caveLow, 0.35), 0.5);
-    if (!rich) continue; const kind = Math.floor(hash(n, 11, 803) * 4), bar = (pts, t) => p.lay(p.line(pts, t), c, 1, seen); // What stands in the opening: tracery, some of it broken off.
-    const at = (u, v) => [x + u * a, y + v * b], half = (d, from, to) => curve([at(0, 0.16), at(d * 0.06, -0.08), at(d * 0.24, -0.3), at(d * 0.47, -0.46), at(d * 0.7, -0.3), at(d * 0.9, -0.08), at(d * 1, 0.16)], 6).slice(from, to); // Two small arches on one thin post.
-    if (kind < 3) { bar([at(0, 1.05), at(0, 0.5), at(0, kind === 2 ? 0.02 : 0.1)], t => 0.3 - 0.08 * t); if (kind !== 2) bar(half(1), 0.17); if (kind === 0) bar(half(-1), 0.17); if (kind === 1) bar(half(-1, 0, 13), t => 0.17 - 0.07 * t); if (kind === 2) { bar(half(1, 0, 9), t => 0.17 - 0.07 * t); bar(half(-1, 24), t => 0.09 + 0.08 * t); } }
-    else for (let k = 0; k < 5; k++) { const u = (hash(n, k, 804) - 0.5) * 1.1, v = -Math.sqrt(1 - Math.abs(u)) * 0.82, long = 0.6 + 1.9 * hash(n, k, 805); bar(curve([[x + u * a, y + v * b - 0.3], [x + u * a + 0.12, y + v * b + long * 0.5], [x + u * a - 0.08, y + v * b + long]], 6), t => 0.07 * (1 - 0.8 * t)); } // Old roots that hang down.
-  }
+/** Older halls under the city: slim pillars that run through the whole height, and pointed arches from one to the next at uneven heights, some of them broken. Nothing is level, and it joins itself on all four sides.
+ * pillars: [x, how wide]. spans: for each gap to the next pillar, a list of [height of the point, kind]: whole, left or right (only a stump of it is left there). */
+function halls(p, q, { pillars, spans, c, thick, rise, seed }) {
+  const wave = (x, y) => 1 + 0.05 * Math.sin(x / q.wide * TAU * 5 + Math.sin(y / q.high * TAU * 2) * 1.6) + 0.04 * Math.sin(y / q.high * TAU * 3 + x / q.wide * TAU * 2), paint = k => (x, y) => times(c, k * wave(x, y)), H = q.high;
+  const side = (x, w, n, s) => Array.from({ length: 65 }, (_, k) => { const t = k / 64 * TAU; return [x + s * w / 2 * (1 + 0.03 * Math.sin(t * 3 + n * 2.1 + s) + 0.025 * Math.sin(t * 7 + n * 1.3 - s)), -k / 64 * H]; });
+  // An arch: thin at its point, thicker where it grows out of a pillar. from and to: how much of it still stands, 0 at the left pillar, 1 at the right one.
+  const arch = (x0, x1, top, from, to, n) => {
+    const m = (x0 + x1) / 2, a = (x1 - x0) / 2, low = u => top + rise * (0.55 * Math.abs(u) ** 1.35 + 0.45 * Math.abs(u) ** 4), high = u => low(u) - thick * (0.8 + 0.75 * u * u), many = 36;
+    const us = Array.from({ length: many + 1 }, (_, k) => mix(from, to, k / many) * 2 - 1), on = f => us.map(u => [m + u * a, f(u)]), torn = (u, s) => [0.2, 0.45, 0.7].map((t, k) => [m + u * a + s * (0.08 + 0.14 * hash(n, k, 806)) * (k % 2 ? 1 : -0.4), mix(low(u), high(u), s > 0 ? t : 1 - t)]);
+    // Over it a steep thin gable with its point, and a post from the one to the other. A broken arch has lost both.
+    if (from === 0 && to === 1) { const tip = top - thick - rise * 0.62, g = s => [[m + s * a, top + rise * 0.12], [m + s * a * 0.55, top - rise * 0.2], [m + s * a * 0.16, tip + rise * 0.14], [m, tip - rise * 0.16]]; for (const s of [-1, 1]) p.lay(p.line(curve(g(s), 8), t => thick * (0.62 - 0.4 * t)), paint(s < 0 ? 1.04 : 0.95)); p.lay(p.line([[m, top - thick * 0.5], [m, tip]], thick * 0.36), paint(1)); }
+    const face = p.area([...on(low), ...(to < 1 ? torn(to * 2 - 1, 1) : []), ...on(high).reverse(), ...(from > 0 ? torn(from * 2 - 1, -1) : [])]); p.lay(face, paint(1)); p.lay(p.line(on(u => mix(low(u), high(u), 0.32)), thick * 0.12), times(c, 0.82), 0.7, face).lay(p.line(on(u => mix(low(u), high(u), 0.62)), thick * 0.2), times(c, 1.16), 0.6, face);
+  };
+  pillars.forEach(([x, w], n) => { const [x1] = n + 1 < pillars.length ? pillars[n + 1] : [pillars[0][0] + q.wide]; spans[n].forEach(([top, kind], k) => { const cut = 0.3 + 0.09 * hash(seed + n, k, 807), go = (f, t) => arch(x, x1, -top, f, t, seed + n * 5 + k); if (kind === 'whole') go(0, 1); if (kind === 'left' || kind === 'both') go(0, cut); if (kind === 'right' || kind === 'both') go(1 - cut * 0.8, 1); }); });
+  pillars.forEach(([x, w], n) => { const l = side(x, w, n, -1), r = side(x, w, n, 1), at = t => l.map(([u, y], k) => [mix(u, r[k][0], t), y]), strip = (a, b) => p.area([...at(a), ...at(b).reverse()]); p.lay(strip(0, 1), paint(1)); for (const [a, b, tone, much] of [[0.06, 0.2, 1.17, 0.6], [0.33, 0.39, 0.82, 0.7], [0.42, 0.55, 1.1, 0.5], [0.67, 0.73, 0.82, 0.7], [0.84, 1, 0.88, 0.6]]) p.lay(strip(a, b), times(c, tone), much); }); // A bundle of three thin ones.
+  // Where an arch grows out of a pillar the pillar has a capital: it widens upwards, and its edges slant.
+  pillars.forEach(([x, w], n) => { const before = spans[(n + spans.length - 1) % spans.length].filter(([, k]) => k !== 'left'), after = spans[n].filter(([, k]) => k !== 'right'); for (const [top] of [...before, ...after]) { const y = -top + rise * 0.98, e = w * 0.5; const f = p.area([[x - e * 1.42, y - rise * 0.2], [x, y - rise * 0.34], [x + e * 1.42, y - rise * 0.2], [x + e * 1.05, y + rise * 0.06], [x, y + rise * 0.24], [x - e * 1.05, y + rise * 0.06]]); p.lay(f, paint(1.05)); p.lay(p.line([[x - e * 1.42, y - rise * 0.2], [x, y - rise * 0.07], [x + e * 1.42, y - rise * 0.2]], thick * 0.16), times(c, 0.8), 0.75, f); } });
   return p;
 }
 /** Windows that no later tower hides. */
@@ -149,7 +154,7 @@ function roof(p, q, k, n) {
 }
 
 // ---------------------------------------------------------------- Put together from the files
-/** face: how much of its light the clock's face keeps in the Dim. look.md says all of it, 1; 0.36 is the Artist's proposal, because then the pale line on tops stays 0.15 lighter. Towards its rim it goes over into the tower.
+/** face: how much of its light the clock's face keeps in the Dim. look.md says 0.36: then the pale line on tops stays 0.15 lighter. Towards its rim it goes over into the tower.
  * The view as the game lays it: every layer goes along with the camera by its share. Gives a function of a place in Blocks, y down, counted from the upper left of the picture. */
 const opened = new Map(), once = name => { if (!opened.has(name)) opened.set(name, open(join(here, `view-${name}.png`), 1)); return opened.get(name); };
 export function behind([cx, cy], { dim = false, face = 0.36, middle = 200, street = 80, wide = 25, high = 14 } = {}) {

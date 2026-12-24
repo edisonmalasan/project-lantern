@@ -316,7 +316,7 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 
 By [look.md, The view behind](../../look.md#the-view-behind), for #60. `node view.mjs` paints all of it and writes [view.json](view.json): how much each layer follows, how wide and high it is, how many pixels a Block has, and `below`, how many Blocks of the picture lie under the height of the street. `node check-view.mjs` measures the seams, level edges, lightness and reserved colours. The sheets: [view-day.png](view-day.png), the Bright, and [view-dim.png](view-dim.png), the Dim, on one whole screen; [view-clock.png](view-clock.png), the clock behind a platform, high up; [view-cave.png](view-cave.png), the far cave through two torn holes.
 
-**Open with the Art Director:** in the Dim the clock's face keeps 0.36 of its light here. look.md says all of it, but then the pale line on tops (0.65) is no lighter than the face (`node check-view.mjs 1` shows it). Step 1 has only the Bright.
+In the Dim the clock's face keeps 0.36 of its light, as look.md says; `node check-view.mjs 1` shows what fails at full light.
 
 | Picture | Shows | State |
 |---|---|---|
@@ -326,8 +326,8 @@ By [look.md, The view behind](../../look.md#the-view-behind), for #60. `node vie
 | `view-city` | Towers in groups, with low gaps between them for the clock and the wave | PASS |
 | `view-city-lights` | Its lit windows, alone. Never dimmed | PASS |
 | `view-roofs` | Houses close by: gables, steep roofs, turrets, chimneys | PASS |
-| `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave. The hands turn round the middle of the face, 7.5 above the street; `parts` in view.json says where each hand's own turning point is | with the Art Director |
-| `view-cave-far`, `view-cave-near` | Old arches going down, seen through holes. They join themselves sideways and up and down, and are laid from row 40 | with the Art Director |
+| `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave. The hands turn round the middle of the face, 7.5 above the street; `parts` in view.json says where each hand's own turning point is | PASS |
+| `view-cave-far`, `view-cave-near` | Older halls under the city, seen through holes: slim pillars through the whole height, pointed arches at uneven heights, some broken. They join themselves sideways and up and down, and are laid from row 40 | drawn anew, with the Art Director |
 
 ## Later, after the four groups
 
@@ -400,6 +400,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) the sky, the city, the roofs and the mist have it too. With them now: the clock, the wave and the cave, and the Mobs of #52.
+**Art Director:** all four groups have their PASS. Of group (e) all but the cave have it too. With them now: the cave, drawn anew, and the Mobs of #52.
 
 **Next:** what is held in the hand.
