@@ -63,7 +63,7 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             if (made.Refusal != HitRefusal.None)
                 return made.Refusal;
-            Weapon weapon = Weapon.Find(made.Blow.Weapon);
+            Weapon weapon = find(made.Blow.Weapon);
             // A stone bats no stone.
             if (weapon.Style == HandStyle.Throw)
                 return HitRefusal.UnknownUse;
@@ -160,17 +160,18 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.UnknownUse);
             if (made.Refusal != HitRefusal.None)
                 return new HitAnswer(made.Refusal);
-            if (Weapon.Find(made.Blow.Weapon).Style != HandStyle.Once)
+            if (find(made.Blow.Weapon).Style != HandStyle.Once)
                 return new HitAnswer(HitRefusal.UnknownUse);
-            if (made.Struck.Contains(enemy))
+            if (made.Struck.Contains((0, enemy)))
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
-            NoteLine line = LowNote.Strike(world, made.Blow);
+            // Worked out once for a use, however many hits are told of it: it is a long look at the Blocks.
+            NoteLine line = made.Line ??= LowNote.Strike(world, made.Blow);
             if (!(FromLine(made.Blow, line, target) <= Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
 
             int light = made.Struck.Count == 0 ? 1 : 0;
-            made.Struck.Add(enemy);
+            made.Struck.Add((0, enemy));
             return new HitAnswer(HitRefusal.None, Doors.Raised(enemy, line.DamageOn(world, target, boss), now), light);
         }
 
@@ -206,9 +207,15 @@ namespace Lantern.Rules
         /// </summary>
         public PlantedLamps Lamps { get; }
 
-        /// <summary>lamps: the World's (WorldObjects.Lamps), or null where there is no World with objects.</summary>
-        public WeaponHost(PlantedLamps lamps = null, GrumpyBoxes boxes = null)
+        private readonly Func<ItemKind, Weapon> find;
+
+        /// <summary>
+        /// lamps and boxes: the World's (WorldObjects), or null where there is no World with objects. weapons: whose
+        /// numbers count, or null for the game's own, Weapon.Find.
+        /// </summary>
+        public WeaponHost(PlantedLamps lamps = null, GrumpyBoxes boxes = null, Func<ItemKind, Weapon> weapons = null)
         {
+            find = weapons ?? Weapon.Find;
             Lamps = lamps ?? new PlantedLamps();
             Boxes = boxes ?? new GrumpyBoxes();
         }

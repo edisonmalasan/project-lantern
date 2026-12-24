@@ -993,7 +993,7 @@ new = '''
 [[break]]
 name = "a press too fast is served"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'if (isTooFast && !isBlock && kind != MessageKind.Hold && kind != MessageKind.Pull)'
+old = 'if (isTooFast && !isBlock && !isBlow && kind != MessageKind.Hold && kind != MessageKind.Pull)'
 new = 'if (false)'
 
 [[break]]
@@ -1133,12 +1133,14 @@ old = '''
             }));
             TellAllThreads(guest);
             TellAllBosses(guest);
+            TellAllThatStands(guest);
             CameIn?.Invoke(player);
 '''
 new = '''
             }));
             TellAllThreads(guest);
             TellAllBosses(guest);
+            TellAllThatStands(guest);
 '''
 
 [[break]]

@@ -32,5 +32,7 @@ namespace Lantern.Rules
             Strength = strength;
             Size = size;
         }
+
+        internal Blow By(int player) => new Blow(player, Use, Held, Weapon, X, Y, DirX, DirY, Time, Strength, Size, FacesLeft);
     }
 }

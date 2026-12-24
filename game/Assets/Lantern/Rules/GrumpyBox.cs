@@ -87,6 +87,9 @@ namespace Lantern.Rules
             return true;
         }
 
+        // The Host did not agree to the tune.
+        internal void Silence() => TuneFrom = null;
+
         // Whether it already stood where it stands: news of a tune from before is about another place.
         internal bool StoodAt(double at) => at >= stoodFrom - Same;
 
@@ -336,6 +339,20 @@ namespace Lantern.Rules
                 read.boxes.Add(new GrumpyBox(owner, cell, double.NegativeInfinity, read.sulks));
             }
             return read;
+        }
+
+        /// <summary>
+        /// On a Guest's PC: these stand now, as the Host says at this time. One that stands where it stood keeps its tune.
+        /// </summary>
+        internal void Follow(byte[] packed, double at)
+        {
+            GrumpyBoxes read = Unpack(packed);
+            boxes.RemoveAll(one => read.Of(one.Owner) == null);
+            foreach (GrumpyBox one in read.boxes)
+                if (!(Of(one.Owner) is GrumpyBox mine))
+                    boxes.Add(new GrumpyBox(one.Owner, one.Cell, at, sulks));
+                else if (mine.Cell != one.Cell)
+                    mine.Move(one.Cell, at);
         }
 
         private static InvalidDataException Damaged() => new InvalidDataException("This list of boxes is damaged.");
