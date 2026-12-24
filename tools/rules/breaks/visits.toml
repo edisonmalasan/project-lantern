@@ -334,3 +334,67 @@ name = "Saver: a Guest waits for the Host"
 file = "game/Assets/Lantern/Rules/Saver.cs"
 old = '                if (tooEarly)'
 new = '                if (false)'
+
+[[break]]
+name = "Saves: nobody else while a Saver works"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '            if (AreInUse)'
+new = '            if (false)'
+
+[[break]]
+name = "Saves: no list then"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''List(SavedKind kind)
+        {
+            RefuseWhileInUse();
+'''
+new = '''List(SavedKind kind)
+        {
+'''
+
+[[break]]
+name = "Saves: no opening then"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''where T : Saved
+        {
+            RefuseWhileInUse();
+'''
+new = '''where T : Saved
+        {
+'''
+
+[[break]]
+name = "Saves: no saving then"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''RefuseToSave(Saved it, DateTime now)
+        {
+            RefuseWhileInUse();
+'''
+new = '''RefuseToSave(Saved it, DateTime now)
+        {
+'''
+
+[[break]]
+name = "Saver: one Saver at a time for the same Saves"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = '''            saves.RefuseWhileInUse();
+'''
+new = ''
+
+[[break]]
+name = "Saver: from the beginning"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'saves.AreInUse = true;'
+new = ''
+
+[[break]]
+name = "Saver: until the end"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = 'saves.AreInUse = false;'
+new = ''
+
+[[break]]
+name = "Saved: a packed character has no save number"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'SaveFile.BodyOf(this), 0, default)'
+new = 'SaveFile.BodyOf(this), Number, default)'

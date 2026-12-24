@@ -439,12 +439,13 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ACharacterThatIsPackedDuringASaveIsAsBefore()
+        public void HowOftenItWasSavedIsNotInAPackedCharacter()
         {
-            byte[] before = character.Pack();
-            saver.Ask();
-            saver.Finish(Evening);
-            CollectionAssert.AreEqual(before.Take(40), character.Pack().Take(40), "The number of the save, which the other thread counts up, is not in it.");
+            // The other thread counts it up while the game may be packing.
+            var reed = new SavedCharacter(Guid.NewGuid(), "Reed", new Bag());
+            byte[] before = reed.Pack();
+            saves.Save(reed, Evening);
+            CollectionAssert.AreEqual(before, reed.Pack());
         }
 
         [Test]

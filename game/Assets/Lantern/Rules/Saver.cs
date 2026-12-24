@@ -24,7 +24,7 @@ namespace Lantern.Rules
     /// changes meanwhile: the World is copied a little in each picture, and another thread packs and writes the copy.
     /// The first save of a brand new World is better made with Saves, behind the loading picture: here it would have to
     /// copy all of it, 36 MB for the largest.
-    /// Call it from the game's own thread. While it works, nobody else may use the same Saves.
+    /// Call it from the game's own thread. While it works, the same Saves refuse everybody else.
     /// </summary>
     public sealed class Saver
     {
@@ -107,6 +107,7 @@ namespace Lantern.Rules
 
         private void Begin(DateTime now)
         {
+            saves.RefuseWhileInUse();
             if (character.IsBeingSaved || world != null && world.IsBeingSaved)
                 throw new InvalidOperationException("Another Saver is saving the same.");
             if (world != null)
@@ -119,6 +120,7 @@ namespace Lantern.Rules
                 world.IsBeingSaved = true;
             }
             character.IsBeingSaved = true;
+            saves.AreInUse = true;
             bag = SaveFile.BodyOf(character);
             tooEarly = world == null && character.Coming != Guid.Empty;
             moment = now;
@@ -158,6 +160,7 @@ namespace Lantern.Rules
             }
             running.IsOver = true;
             character.IsBeingSaved = false;
+            saves.AreInUse = false;
             if (world != null)
                 world.IsBeingSaved = false;
             running = null;

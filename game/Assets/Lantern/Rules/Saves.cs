@@ -108,6 +108,9 @@ namespace Lantern.Rules
 
         private readonly IDisk disk;
 
+        /// <summary>A Saver is at work with them, partly on another thread. Until it is done they refuse everybody else.</summary>
+        internal bool AreInUse;
+
         // Files that were read to their end, or were written here. Reading a large World takes most of a second.
         private readonly HashSet<(Guid, long, uint, int)> readable = new HashSet<(Guid, long, uint, int)>();
 
@@ -163,14 +166,21 @@ namespace Lantern.Rules
                 world.Visits.WereSaved(world.Visits.Ids());
         }
 
-        private static void RefuseToSave(Saved it, DateTime now)
+        private void RefuseToSave(Saved it, DateTime now)
         {
+            RefuseWhileInUse();
             if (it == null)
                 throw new ArgumentNullException(nameof(it));
             RefuseLocalTime(now);
             RefuseVisitor(it);
             if (it.IsBeingSaved)
                 throw new InvalidOperationException("A Saver is at work on it: ask that one.");
+        }
+
+        internal void RefuseWhileInUse()
+        {
+            if (AreInUse)
+                throw new InvalidOperationException("A Saver is at work with these Saves: wait until its Saving is over.");
         }
 
         internal static void RefuseLocalTime(DateTime now)
@@ -258,6 +268,7 @@ namespace Lantern.Rules
 
         private Opened<T> Open<T>(Guid id, SavedKind kind) where T : Saved
         {
+            RefuseWhileInUse();
             Dictionary<string, SaveFile> found = Look(NameOf(id, kind), id, kind);
             if (found.Count == 0)
                 throw new SaveRefusedException(SaveRefusal.NotThere, "There is no such file.");
@@ -340,6 +351,7 @@ namespace Lantern.Rules
 
         private IReadOnlyList<SaveInfo> List(SavedKind kind)
         {
+            RefuseWhileInUse();
             var list = new List<SaveInfo>();
             foreach (Guid id in Ids(kind))
                 list.Add(InfoOf(id, kind));
