@@ -426,6 +426,15 @@ namespace Lantern.Tests.Rules
 
         // ---- How much is sent
 
+        // To a file, for a passing test's own words are not shown on GitHub.
+        private static void Measured(string what)
+        {
+            TestContext.Progress.WriteLine(what);
+            string file = Environment.GetEnvironmentVariable("LANTERN_MEASURED");
+            if (!string.IsNullOrEmpty(file))
+                System.IO.File.AppendAllText(file, what + "\n");
+        }
+
         // The Host's own player and three Guests dig side by side as fast as anybody ever will, and pick everything up.
         [Test]
         public void FourWhoDigQuicklyStayUnderWhatTheTicketAllows()
@@ -444,7 +453,7 @@ namespace Lantern.Tests.Rules
                 Play(1);
                 most = Math.Max(most, four.Select((pc, i) => pc.ToGuest.Bytes - before[i]).Max());
             }
-            TestContext.Progress.WriteLine($"MEASURED: while the ground loads, at most {most} bytes in a second to one Guest");
+            Measured($"while the ground loads, at most {most} bytes in a second to one Guest");
             Assert.Less(most, 42_000);
 
             four.Add(JoinedHere(4, 180.5f, With(new Stack(ItemKind.BellPick, 1))));
@@ -480,7 +489,7 @@ namespace Lantern.Tests.Rules
                     }
             }
             double[] each = four.Take(3).Select((pc, i) => (pc.ToGuest.Bytes - start[i]) / 10.0).ToArray();
-            TestContext.Progress.WriteLine($"MEASURED: {dug / 10.0} Blocks a second by four; bytes a second to each Guest: {string.Join(", ", each)}; to all: {each.Sum()}");
+            Measured($"{dug / 10.0} Blocks a second by four; bytes a second to each Guest: {string.Join(", ", each)}; to all: {each.Sum()}");
             Assert.Greater(dug, 250);
             Assert.Less(each.Max(), 10_000);
             Assert.Less(each.Sum(), 120_000);
@@ -496,7 +505,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.MoveInChest(Box, Place.InChest(0), Place.InBag(20), false, reed.Body);
             Play(1);
             int one = wick.ToGuest.Bytes - before;
-            TestContext.Progress.WriteLine($"MEASURED: one change in a full chest is {one} bytes for each Guest");
+            Measured($"one change in a full chest is {one} bytes for each Guest");
             Assert.Less(one, 1_000);
         }
     }

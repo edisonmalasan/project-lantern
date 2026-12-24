@@ -33,7 +33,12 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: Tests of the game's rules
+        env:
+          LANTERN_MEASURED: ${{ runner.temp }}/measured.txt
         run: python3 tools/rules.py
+      - name: What the tests measured
+        if: always()
+        run: cat "$RUNNER_TEMP/measured.txt" || echo "Nothing was measured."
       - name: A thousand Worlds, each made and checked
         if: always()
         run: python3 tools/world.py --check 1 1000
