@@ -76,6 +76,16 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(ground, slam.WayOf(0).Single(one => one.Left < x && one.Right > x).BottomAt(x), Close, $"at {x}");
         }
 
+        // The slope leads up onto the Block that hangs there, not under it.
+        [TestCase(0, 25, 24, BlockShape.RisesLeft)]
+        [TestCase(1, 34, 35, BlockShape.RisesRight)]
+        public void AWaveGoesOnFromTheUpperEndOfASlope(int side, int slope, int next, BlockShape shape)
+        {
+            HushSlam slam = SlamAt(HushPlace.Built().Natural(slope, 11, shape).Natural(next, 12), 30);
+
+            Assert.AreEqual(13, GroundAt(slam, side, next));
+        }
+
         [Test]
         public void AWaveRunsDownIntoAHoleAndOutAgain()
         {
@@ -348,6 +358,16 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(11, GroundAt(slam, 1, 31));
             Assert.AreEqual(12.5f, GroundAt(slam, 1, 32));
             Assert.AreEqual(11, GroundAt(slam, 1, 40));
+        }
+
+        // He reaches 0.01 into the one at 27.
+        [Test]
+        public void ABlockHeOnlyBrushesStays()
+        {
+            World world = HushPlace.Built().Placed(27, 11).Placed(28, 11);
+            HushSlam slam = SlamAt(world, 29.04f);
+
+            CollectionAssert.AreEqual(new[] { new Spot(28, 11) }, slam.Shattered(world, 0, slam.Length));
         }
 
         // They are none of the players', so they stay.

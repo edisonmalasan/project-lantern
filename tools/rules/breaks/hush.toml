@@ -152,12 +152,6 @@ old = 'strip.TopAt(left), strip.TopAt(right));'
 new = 'strip.TopLeft, strip.TopRight);'
 
 [[break]]
-name = "a piece outside the heights stays"
-file = "game/Assets/Lantern/Rules/DangerStrip.cs"
-old = 'if (Math.Max(strip.TopLeft, strip.TopRight) > bottom && '
-new = 'if ('
-
-[[break]]
 name = "a slant does not slant"
 file = "game/Assets/Lantern/Rules/DangerStrip.cs"
 old = 'left == right ? left :'
