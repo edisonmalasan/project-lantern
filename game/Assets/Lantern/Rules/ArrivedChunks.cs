@@ -29,12 +29,15 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Whether all the ground this body is in has arrived. Ask before somebody is put somewhere at once: joining,
-        /// waking at a lamp, the Long Thread.
+        /// waking at a lamp, the Long Thread. Never for a body whose place or size is no number.
         /// </summary>
         public bool Has(Body body)
         {
-            int left = ChunkAt(body.X - body.Width / 2f + Body.Touch), right = ChunkAt(body.X + body.Width / 2f - Body.Touch);
-            int bottom = ChunkAt(body.Y - body.Height / 2f + Body.Touch), top = ChunkAt(body.Y + body.Height / 2f - Body.Touch);
+            if (!float.IsFinite(body.X) || !float.IsFinite(body.Y)
+                || !float.IsFinite(body.Width) || !float.IsFinite(body.Height))
+                return false;
+            (int left, int right) = Under(body.X, Half(body.Width), world.Width);
+            (int bottom, int top) = Under(body.Y, Half(body.Height), world.Height);
             for (int x = left; x <= right; x++)
                 for (int y = bottom; y <= top; y++)
                     if (IsMissing(new Chunk(x, y)))
@@ -45,15 +48,15 @@ namespace Lantern.Rules
         /// <summary>
         /// Where a body gets to that wants to move so that its middle is at (toX, toY): first across, then up or down,
         /// each as far as the ground has arrived, however far it is. So it stops at the edge of unknown ground and
-        /// still slides along it. A body already in unknown ground is held where it is until that has arrived.
-        /// It says nothing about Blocks: what is solid is for the game's colliders.
+        /// still slides along it. It is held where it is while it is in unknown ground, and if it or the target is no
+        /// number. It says nothing about Blocks: what is solid is for the game's colliders.
         /// </summary>
         public Body Move(Body body, float toX, float toY)
         {
-            if (!Has(body))
+            if (!float.IsFinite(toX) || !float.IsFinite(toY) || !Has(body))
                 return body;
-            float x = Furthest(body.X, toX, body.Width / 2f, body.Y, body.Height / 2f, across: true);
-            float y = Furthest(body.Y, toY, body.Height / 2f, x, body.Width / 2f, across: false);
+            float x = Furthest(body.X, toX, Half(body.Width), body.Y, Half(body.Height), across: true);
+            float y = Furthest(body.Y, toY, Half(body.Height), x, Half(body.Width), across: false);
             return new Body(x, y, body.Width, body.Height);
         }
 
@@ -61,15 +64,17 @@ namespace Lantern.Rules
         // and sideHalf are its middle and half size the other way.
         private float Furthest(float from, float to, float half, float side, float sideHalf, bool across)
         {
-            int first = ChunkAt(side - sideHalf + Body.Touch), last = ChunkAt(side + sideHalf - Body.Touch);
+            int spots = across ? world.Width : world.Height;
+            (int first, int last) = Under(side, sideHalf, across ? world.Height : world.Width);
             int way = to < from ? -1 : 1;
             float front = from + way * half;
             // Every Chunk that the front of the body goes into, one after the other, so that none is jumped over.
-            int end = ChunkAt(front + (to - from));
-            for (int at = ChunkAt(front - way * Body.Touch) + way; (end - at) * way >= 0; at += way)
+            int end = Chunk.Along(front + (to - from), spots);
+            for (int at = Chunk.Along(front - way * Body.Touch, spots) + way; (end - at) * way >= 0; at += way)
                 for (int beside = first; beside <= last; beside++)
                     if (IsMissing(across ? new Chunk(at, beside) : new Chunk(beside, at)))
-                        return (way > 0 ? at : at + 1) * Chunk.Size - way * half;
+                        // Coming back from past the World, the edge is the World's and not the Chunk's.
+                        return (way > 0 ? at * Chunk.Size : Math.Min((at + 1) * Chunk.Size, spots)) - way * half;
             return to;
         }
 
@@ -82,6 +87,11 @@ namespace Lantern.Rules
         // A Chunk of the World that has not arrived. Past the World there is none to wait for.
         private bool IsMissing(Chunk chunk) => world.Contains(chunk.Corner) && !Has(chunk);
 
-        private static int ChunkAt(float at) => Chunk.Of(new Spot((int)MathF.Floor(at), 0)).X;
+        // Half of a body's size one way, as it counts here: never so thin that it has no ground under it.
+        private static float Half(float size) => Math.Max(size / 2f, Body.Touch);
+
+        // The first and last column or row of Chunks under a body, one way. A hair over an edge does not count.
+        private static (int First, int Last) Under(float middle, float half, int spots) =>
+            (Chunk.Along(middle - (half - Body.Touch), spots), Chunk.Along(middle + (half - Body.Touch), spots));
     }
 }

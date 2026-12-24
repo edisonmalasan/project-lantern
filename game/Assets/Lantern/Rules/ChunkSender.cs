@@ -6,9 +6,11 @@ namespace Lantern.Rules
     /// <summary>
     /// Only on the Host, one for each Guest: which Chunk of the World to send next. A new one for a Guest who joins
     /// again, so that they start from nothing.
-    /// What it gives must go to the Guest at once, on the same reliable and ordered way as the changed Spots. Send a
-    /// changed Spot only to a Guest who HasSent it, asked as the change happens: then no change arrives before its
-    /// Chunk, and a Guest without the Chunk gets the change inside it.
+    /// The Chunks it gives, the changed Spots and the BlockAnswers all go to the Guest on the same reliable, ordered
+    /// way, each handed to the network the moment it comes about and in that order, never collected first and sent
+    /// later. Ask HasSent(spot) for each changed Spot at the moment it changes, and send it only if so: then no change
+    /// arrives before its Chunk, a Guest without the Chunk gets the change inside it, and no older truth arrives after
+    /// a newer one.
     /// </summary>
     public sealed class ChunkSender
     {
@@ -30,8 +32,8 @@ namespace Lantern.Rules
         // changed Spots, sending it again a few thousand bytes.
         private readonly HashSet<Chunk> sent = new HashSet<Chunk>();
 
-        // Bytes that may go now, and when that was last worked out. Before the first time all of MostSaved is there.
-        private double saved, asked = double.NegativeInfinity;
+        // Bytes that may go now, and what the clock said at the last asking, which is no number before the first.
+        private double saved = MostSaved, asked = double.NaN;
 
         // The Chunk that did not fit, packed, so that it is not packed again each time it is asked for.
         private byte[] waiting;
@@ -46,8 +48,14 @@ namespace Lantern.Rules
         /// </summary>
         public byte[] Next(Body guest, double now)
         {
-            saved = Math.Min(MostSaved, saved + (now - asked) * BytesASecond);
-            asked = now;
+            // A time that is no number counts as no time passed, and is not remembered. Nor does a clock that has
+            // gone back save anything up: sending goes on from what it says now.
+            if (double.IsFinite(now))
+            {
+                if (now > asked)
+                    saved = Math.Min(MostSaved, saved + (now - asked) * BytesASecond);
+                asked = now;
+            }
             if (!Nearest(guest, out Chunk chunk))
                 return null;
             // What goes out is the Chunk as it is now, however long it has waited.
@@ -72,7 +80,7 @@ namespace Lantern.Rules
         // Looked for anew each time, so a Guest who is suddenly somewhere else is served there first.
         private bool Nearest(Body guest, out Chunk nearest)
         {
-            Chunk own = Chunk.Of(new Spot((int)guest.X, (int)guest.Y));
+            var own = new Chunk(Chunk.Along(guest.X, world.Width), Chunk.Along(guest.Y, world.Height));
             nearest = default;
             float least = float.PositiveInfinity;
             for (int y = own.Y - Around; y <= own.Y + Around; y++)
