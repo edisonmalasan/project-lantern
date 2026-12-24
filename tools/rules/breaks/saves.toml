@@ -250,12 +250,6 @@ old = 'IsNewer = version != Version || '
 new = 'IsNewer = '
 
 [[break]]
-name = "SaveFile: a number that cannot be"
-file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Number < 0 || '
-new = ''
-
-[[break]]
 name = "SaveFile: a time that cannot be"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
 old = 'time < 0 || time > DateTime.MaxValue.Ticks'
@@ -311,7 +305,7 @@ new = 'if (world.Unpack(ReadPart(reader)) == new Chunk(-1, -1))'
 [[break]]
 name = "SaveFile: a part longer than the file"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'length < 0 || length > reader.BaseStream.Length - reader.BaseStream.Position'
+old = 'length > reader.BaseStream.Length - reader.BaseStream.Position'
 new = 'false'
 
 [[break]]
