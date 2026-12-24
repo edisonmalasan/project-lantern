@@ -35,6 +35,7 @@ I looked at it at game size on all six grounds. The players are seen on every on
 - The other nine poses, and a new one: **bent forward in a gap 1 Block high.**
 - The flame at five, three and one flames of health; ducking under a roof 2 Blocks and 1.5 Blocks high.
 - The four Ghosts: floating, and half revived.
+- Two masks with each other's flame, to prove that they can be chosen freely.
 - One brow plate in its three widths on the four masks, and one hat, to prove the rule about what is worn. More are not drawn now.
 
 ## After that: everything that still shows a lamp head
@@ -44,7 +45,7 @@ I looked at it at game size on all six grounds. The players are seen on every on
 | Heads, flame, hands, arms, Ghost | `art/lantern-art.js` (`HEAD`, `HEART`, `flame`, `head`, `ghost`, the arm in `spirit`) |
 | Parts for Unity: tongues, mask, eyes, hands, embers instead of glass, front, hood and loose | `art/lantern-rig.js`, `tools/build-parts.mjs`; then `Resources/Figures`, all four players |
 | Movement: four tongues that follow late, sparks, ducking | `art/lantern-motion.js`. The C# side (`SpiritMotion.cs`, `SpiritRig.cs`, `SpiritFigure.cs`) is the Lead Programmer's, and `check-csharp.mjs` must agree again |
-| Where the thread begins: the hand, no longer the lamp | `heartOf`, `HEART`; `SpiritFigure` and `LanternTether` with the Lead Programmer |
+| Where your own thread begins: a new point `Hand`. `Heart` stays, for a friend's thread | `heartOf`, `HEART`, `SpiritFigure`; tell the Lead Programmer when `Hand` exists, and `LanternTether` follows. `SpiritRig.Most` (26 pictures) must go up |
 | Health display: the badge with the head, lit and as a Ghost | `art/hud.js`, `art/world-art.js` (`playerHud`), `tools/build-hud.mjs`, `Resources/Hud`. The five flames in cradles stay |
 | Arrow to a friend, sign on the map, sign over the head | `friend-arrow` in step 1's small signs: the mask with its flame as one filled shape, clear at 24 pixels |
 | Components and their texts | `components/`: Spirits, Moves, Ghost, PlayerDisplay, Fight, Tether, Weapons, Menu, Prompt, Cover, `bundle.js`, `index.html` |
