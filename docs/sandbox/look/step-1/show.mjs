@@ -5,6 +5,7 @@
 //   node docs/sandbox/look/step-1/show.mjs three     the chest, the workbench and the lamp, large
 //   node docs/sandbox/look/step-1/show.mjs icons     group (c)
 //   node docs/sandbox/look/step-1/show.mjs mobs      group (d), in every pose, and how their dangers look to colour-blind eyes
+//   node docs/sandbox/look/step-1/show.mjs view-day  the view behind the World on one whole screen; view-dim: the same in the Dim; view-clock: high up; view-cave: through a hole
 //   node docs/sandbox/look/step-1/show.mjs again     what was returned and is shown again
 //   node docs/sandbox/look/step-1/show.mjs sight     what must be found quickly, for colour-blind eyes
 //   node docs/sandbox/look/step-1/show.mjs edges     tops, slopes, steps and holes of each kind
@@ -15,6 +16,7 @@ import { say, token } from '../cave.mjs';
 import { light, place } from '../brush.mjs';
 import { write } from '../words.mjs';
 import { screen, writePng } from './canvas.mjs';
+import { behind, deep } from './view.mjs';
 import { GROUND as B, here, icons } from './list.mjs';
 import { LAMP_LIGHT, REED_LIGHT, Scene, WICK_LIGHT, lamp } from './scene.mjs';
 
@@ -42,7 +44,33 @@ const iconOn = (picture, slot) => (part, x, y, size, grey) => { const r = size *
 /** Puts a Mob together from its parts. */
 const mobs = () => { const poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')); return (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { turn: p.turn, sx: p.sx, brown: true, own: /lamp|danger|rivet|eye|ball/.test(p.name) }); }; };
 
+/** A picture of a scene in another size: 80 pixels a Block become 76.8, as on a screen 25 Blocks wide. */
+function whole(s) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = (x + 0.5) * s.wide / W - 0.5, v = (y + 0.5) * s.wide / W - 0.5, x0 = Math.max(0, Math.min(s.wide - 2, Math.floor(u))), y0 = Math.max(0, Math.min(s.high - 2, Math.floor(v))), a = u - x0, b = v - y0; for (let k = 0; k < 3; k++) { const o = (y0 * s.wide + x0) * 3 + k; page[(y * W + x) * 3 + k] = (s.rgb[o] * (1 - a) + s.rgb[o + 3] * a) * (1 - b) + (s.rgb[o + s.wide * 3] * (1 - a) + s.rgb[o + s.wide * 3 + 3] * a) * b; } } }
+/** Daylight by look.md: the painted colour times these. The files are painted twice as bright, and a little light is there without any lamp, so what is still missing is worked out here. */
+const DAY = Object.fromEntries(Object.entries({ bright: [0.79, 0.86, 0.92], dim: [0.3, 0.37, 0.46] }).map(([k, v]) => [k, v.map((n, i) => (n * 2 - [0.012, 0.021, 0.026][i] * 11) / 3.4)]));
+/** A street with a house, players and a Mob, before the view. */
+function street(name, dim) {
+  const rows = ['~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~####', '~~~~~,,,,~~~~~~~~~~######', '#########################', 'ssss#####################'];
+  const s = new Scene(rows, { inside: 3, view: behind([200, 85], { dim }), day: dim ? DAY.dim : DAY.bright, lamps: [lamp(6.9, 10.2, 5, LAMP_LIGHT, 0.7), lamp(17.5, 9.4, 7, LAMP_LIGHT, dim ? 0.75 : 0.45)] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), F = 12;
+  put('house-window', 6.9, 9.7); own('house-window-light', 6.9, 9.7); const solid = [[4, 7], [5, 7], [6, 7], [7, 7], [8, 7], [9, 7]].map(q => ['stone', ...q, true]); for (let y = 8; y < 12; y++) { solid.push(['timber', 4, y]); if (y < 10) solid.push(['timber', 9, y]); }
+  solid.forEach(([k, x, y, top], i) => { s.piece('ground', `built-${k}-${1 + (i * 2) % 3}`, x, y + 1, { brown: k === 'timber' }); if (top) s.piece('ground', 'cap-' + k, x, y + 1); }); put('house-door-frame', 9.5, F); put('house-eaves-1', 3.5, 8); put('house-eaves-3', 10.5, 8);
+  ['left', 'middle', 'right'].forEach((n, k) => s.piece('ground', 'platform-' + n, 13 + k, 9)); put('tree-foot', 1.6, F); put('tree-trunk-1', 1.6, F - 1); put('tree-crown-1', 1.6, F - 2); put('lamp-post', 17.5, F); own('lamp-post-light', 17.5, F); s.soft(17.5, 9.45, 1.7, light('#ffe6b8'), 0.12); s.lay('Drawn/signs', 'hook', { x: 17.9, y: 10.5, size: 0.62 });
+  for (const [n, x, y] of [[1, 11.2, F], [2, 16.4, F], [4, 20.2, 11], [3, 23, 10]]) s.piece('ground', 'grass-' + n, x, y); s.soft(12.5, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.5, F, 1); mobs()(s, 'trundler', 'usual', 15.2, F); s.soft(23, 9, 1, light(token.reed), 0.06); s.figure('reed', 23, 10, -1);
+  whole(s); finish(name, []);
+}
+
 const sheets = {
+  /** High over the street: the clock behind a platform. */
+  'view-clock'() {
+    const rows = Array.from({ length: 14 }, (_, y) => y === 7 ? '###~~~~~~~~~~~~~~~~~~~~~~' : y > 7 ? '####~~~~~~~~~~~~~~~~~~~~~' : '~~~~~~~~~~~~~~~~~~~~~~~~~'), s = new Scene(rows, { inside: 3, view: behind([200, 94]), day: DAY.bright }), plank = (x, y, n) => { for (let k = 0; k < n; k++) s.piece('ground', 'platform-' + (k === 0 ? 'left' : k === n - 1 ? 'right' : 'middle'), x + k, y); };
+    plank(6, 7, 4); plank(10.5, 6, 6); plank(19, 9, 5); s.soft(12, 4.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12, 5, 1); mobs()(s, 'wick-snipper', 'usual', 14.6, 5); s.soft(20.5, 7, 1, light(token.reed), 0.06); s.figure('reed', 20.5, 8, -1); s.lay('Drawn/signs', 'hook', { x: 8, y: 2.6, size: 0.62 }); whole(s); finish('view-clock', []);
+  },
+  /** A large chamber with a torn hole in its back wall. Left: lamps, right: none near. */
+  'view-cave'() {
+    const rows = ['#########################', '#####...............#####', '###...................###', '###....      .........###', '##....        ....  ...##', '##....        ...    ..##', '##.....      ....    ..##', '##........  ......   ..##', '##.....................##', '##.....................##', '##.....................##', '###....................##', '#########################', '#########################'], s = new Scene(rows, { inside: 3, view: deep([180, 48]), lamps: [lamp(4.5, 10.6, 8.5), lamp(12.6, 11, 6, WICK_LIGHT)] });
+    s.piece('stands', 'lamp', 4.5, 12, { brown: true }); s.piece('stands', 'lamp-light', 4.5, 12, { own: true }); s.soft(4.5, 11.3, 1.2, light('#ffe6b8'), 0.12); s.soft(12.6, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.6, 12, 1); mobs()(s, 'wick-snipper', 'usual', 16, 12); for (const [x, y] of [[7, 8], [17.6, 8]]) for (let k = 0; k < 4; k++) s.piece('ground', 'platform-' + ['left', 'middle', 'middle', 'right'][k], x + k, y); mobs()(s, 'wick-snipper', 'usual', 19.4, 7); s.soft(8.7, 6, 1, light(token.reed), 0.06); s.figure('reed', 8.7, 7, 1); whole(s); finish('view-cave', []);
+  },
+  'view-day'() { street('view-day', false); }, 'view-dim'() { street('view-dim', true); },
   ground() {
     const rows = ['########sssshhhhhhhhffff', '###...............hhhhff', '##........   .......hhff', '#........     ......hhff', '.........     .......hff', '.........    .........hf', '..,,,,,................f', '..,,,,,................f', '..,,,,,...ddd..........f', 'ssssssssdddddd###......f', 'sssss####dbbd####......f', 'ss######bbbb#####......f', '######bb#####hhhiihhhhhf'];
     const s = new Scene(rows, { inside: 4.5, lamps: [lamp(4.5, 7.4, 8.5), lamp(11.4, 6.9, 7.5, REED_LIGHT, 0.95)] }), put = (n, x, y, more) => s.piece('ground', n, x, y, more), mark = (n, x, y, more) => s.piece('marks', n, x, y, more);
