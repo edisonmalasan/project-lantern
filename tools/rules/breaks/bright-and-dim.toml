@@ -1,4 +1,4 @@
-# The World's clock (step 2, ticket 2A). How this works: tools/break_rules.py
+# The World's clock, and the beds that hurry it (step 2, ticket 2A). How this works: tools/break_rules.py
 
 [[break]]
 name = "clock: the Bright lasts 15 minutes"
@@ -122,3 +122,27 @@ name = "clock: in the Bright the street is lit"
 file = "game/Assets/Lantern/Rules/WorldClock.cs"
 old = 'IsDim ? MobPlace.DimOrUnderground : MobPlace.LitSurface'
 new = 'MobPlace.DimOrUnderground'
+
+[[break]]
+name = "beds: five times as fast"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'InBedFaster = 5;'
+new = 'InBedFaster = 4;'
+
+[[break]]
+name = "beds: all of them, not only some"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'lying >= players'
+new = 'lying > 0'
+
+[[break]]
+name = "beds: somebody must play"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'players > 0 && '
+new = ''
+
+[[break]]
+name = "beds: not in an Event or a boss fight"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = ' && !eventOrBoss'
+new = ''
