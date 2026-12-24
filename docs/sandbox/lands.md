@@ -632,11 +632,11 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Boomerangs** | *Ice Skate* (Whitewood: slides along the ground and back) · *Thigh Bone* (Dunes: a Mob that catches it brings it back) · *Lily Plate* (Toad Court: comes back by way of every Mob it hit) |
 | **Yo-yos** | **Buzz Button** (city) · *Loose Tooth* (Throat: a tooth on a string. It bites in and stays; pull, and it comes out with something) · *Colour Wheel* (Hurry: each colour does something else) |
 | **Blades that shoot** | *Tooth Line* (Throat: spits teeth that go on biting) · *Star Map* (Black Above: joins what you hit with lines that cut) · **Twelve at Once** (The Keeper) |
-| **Heavy ones and tools** | **Street Lamp, Doorknocker, Long Swing** (city) · *Honey Dipper* (The Carried Queen: what it hits sticks to it) · **The Other Way** (High Islands) · **Great Shell** (Neverback: ride it) · *Spare Rib* (Put Together Wrong: grows a bone with every Mob) · *By the Horns* (The Long Herd: charge and push) |
+| **Heavy ones and tools** | **Street Lamp, Doorknocker, Long Swing** (city) · *Sticky End* (The Carried Queen: what it hits sticks to it) · **The Other Way** (High Islands) · **Great Shell** (Neverback: ride it) · *Spare Rib* (Put Together Wrong: grows a bone with every Mob) · *By the Horns* (The Long Herd: charge and push) |
 | **Bows** | **Hazel Bow** (Meadow, the first one) · *Rib Bow* (Throat: shoots its own ribs, which grow back) · *Cinder Bow* (Low Fires: the arrow lights others as it passes) · **Longest Bow** (High Islands) · *Wrong End* (Put Together Wrong: shoots out of both ends) |
 | **Repeaters** | *Rattle* (Dunes: the longer you hold, the faster it rattles) · **Coffee Grinder** (city) · *Quill Case* (Library: writes; the same Mob hit in a row spells a word that hurts) |
 | **Guns** | *Puffer* (Sea Raiders: a round fish with six spines to shoot; then it lets out all its air and throws them back) · *Blunderbuss* (Caverns: shoots whatever Block you put in) · **Small Change** (travelling seller: shoots coins) · **Before You Know It** (The Keeper) · *Slow Pour* (The Carried Queen: threads of honey that stay) · *Never Look Back* (The Long Herd: shoots behind you) |
-| **Launchers** | *Snow Roller* (Whitewood: the ball grows as it rolls) · **Bottle Rocket** (Caverns) · *Stone Fist* (Toad Court: flies out and pulls itself back) · *Can of Worms* (Bad Orchard: bursts, and the worms go on by themselves) |
+| **Launchers** | *Snow Roller* (Whitewood: the ball grows as it rolls) · **Bottle Rocket** (Caverns) · *Stone Fist* (Toad Court: flies out and pulls itself back) · *Full of Worms* (Bad Orchard: bursts, and the worms go on by themselves) |
 | **Darts** | *Pod Pipe* (Big Green: from the Five in a Pod; its seeds go on stinging) · **Drinking Straw** (Meadow: shoots seeds) · *Dry Thistle* (Dunes: darts in all directions when somebody hits you) |
 | **Flame throwers** | *Firefly Belly* (Low Fires: pull air in, blow fire out) · *Cider Spray* (Bad Orchard: wets, and then one spark is enough) · *Spore Puffer* (Lampcaps: a cloud that makes them light, so they float off) |
 | **Things you throw** | **Nine Skips** (Meadow and Shores) · **Returned Post** (city) · *Bad Apple* (Bad Orchard: the longer you keep it, the worse for them) · **The Borrowed Moon** (Black Above) |
@@ -645,11 +645,11 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Spell books** | *Loose Pages* (Library: cut on the way out and on the way home) · *Pressed Flowers* (Late Bloomer: each page a flower, each flower another effect) · *Dance Card* (Shall We?: hits come in the order you wrote down) |
 | **Wands** | **Dandelion Clock** (Meadow, the first one: seeds of light that stick to walls) · *Sparkler* (Hurry: write in the air, and it stays a moment) · **Whole Orchestra** (its baton; The Quarters) |
 | **Magic guns** | *Camel Spit* (Dunes: it knows no manners) · *Bubble Pipe* (Shores: puts small Mobs in bubbles) · *Hot Star* (Star Crater: free of Light for the first shot after you land) |
-| **Beams** | **Tall Light** (the lighthouse at the Shores) · *Prism* (Hurry: point it at glass and it splits) · *Eel* (Shores: jumps on in water) |
+| **Beams** | **Tall Light** (the lighthouse at the Shores) · *Split Light* (Hurry: point it at glass and it splits) · *Eel* (Shores: jumps on in water) |
 | **Songs and other magic** | **Low Note** (Caverns) · **Window Maker** (Hurry) · **Wind Road** (High Islands) · **Deep End** (Shores) · **Change Places** (Hurry) · *Little Herd* (The Long Herd: a stampede along the ground) · *Hold Your Breath* (Raw Nerve: whoever moves is hurt) · *Sugar Glass* (The Carried Queen: a pane that catches shots) · *Wrong Label* (Put Together Wrong: the Mob believes it) |
 | **Minions** | **Walking Kettle** (cottages) · *Cold Nose* (Whitewood: a white animal of which you see only the nose when it stands still; brings back what it catches) · *Ant Line* (The Carried Queen: carries small Mobs away) · *Fruit Flies* (Bad Orchard: more the longer you fight) · *Cap on Cap* (Lampcaps: small caps that climb on each other's shoulders) · *Little Slag* (Low Fires: a slag serpent as long as your arm) · **Floor Fish** (Sixty of Us) · **Kite Family** (High Islands) · *Little Planets* (Black Above) · *Odds and Ends* (Put Together Wrong: another animal in each place) · *Last Calf* (The Long Herd: runs after you) |
 | **Turrets** | **Grumpy Box** (city) · *Third Taste* (Big Green: a fern that touches twice and then bites; feed it) · *Toad Spout* (Toad Court: opens its mouth on the beat) · *Trampoline Jelly* (Shores: shoots, and you can jump on it) · **Back Stove** (city: on your back) |
-| **Whips** | *Scorpion Tail* (Dunes: helpers go for whom it stung) · *Liana* (Big Green: also a rope) · *Long Lick* (Throat: brings the Mob to you) · *Comet Leash* (Black Above: what it touches falls slowly) |
+| **Whips** | *Long Sting* (Dunes: helpers go for whom it stung) · *Liana* (Big Green: also a rope) · *Long Lick* (Throat: brings the Mob to you) · *Comet Leash* (Black Above: what it touches falls slowly) |
 
 **Whips are our [Lines](gear-and-growing.md#lines-whips-that-mark):** twelve are designed already, with their rule, a mark on the Mob that all helpers follow. The four above are new and come from lands; the twelve are in [section 5](#5-what-happens-to-what-we-have).
 
@@ -776,7 +776,7 @@ Three for each, 2026-12-25. Rules only: no numbers, names not searched, no recip
 **The three new bosses get a set of four each.** A draft: ideas only, no numbers before the user's yes.
 
 - **The Carried Queen**
-  - Steel, **Honey Dipper:** a dipper as tall as you. What it hits sticks to it, and the next blow hits with that Mob too.
+  - Steel, **Sticky End:** a dipper as tall as you. What it hits sticks to it, and the next blow hits with that Mob too.
   - Shot, **Slow Pour:** shoots a thread of honey that stays hanging from you to where it hit. Whoever walks through it sticks. Cross two threads, and everybody on them is pulled to the crossing.
   - Spark, **Sugar Glass:** puts up a pane of burnt sugar that catches shots. Break it yourself, and all it caught flies on with the pieces.
   - Flock, **Ant Line:** a line of ants between two points you choose. They pick up small Mobs and carry them to the other end: over an edge, for example.
@@ -858,7 +858,7 @@ Also new: weather and day for each land, riding (already planned), and lands sid
 | Mobs to begin with | Gulp, Hill Ram, Crowcoat, Dandelion Owlet, Chimney Mole, Lucky Gulp | the six that are built | Frost Gulp, Seven Coats, Still Coming, Nine Breaths, Umbrella Bat, Summer Beetle | Sand Gulp, Kind Shade, Nobody's Tracks, Pantomime Camel, Loose End, Four-Hump |
 | Small animal | Hare, butterfly | Lamp sparrow | Penguin | Jerboa |
 | Weather | Rain | – | Snowfall | Sandstorm |
-| Weapon | Hedge Blade, Hazel Bow, Dandelion Clock, Conker | Street Lamp, Doorknocker, Low Note, Grumpy Box | Icicle, Snow Roller, Cold Nose | Thigh Bone, Camel Spit, Scorpion Tail |
+| Weapon | Hedge Blade, Hazel Bow, Dandelion Clock, Conker | Street Lamp, Doorknocker, Low Note, Grumpy Box | Icicle, Snow Roller, Cold Nose | Thigh Bone, Camel Spit, Long Sting |
 | Boss | Great-Uncle Gulp, Nobody Home | Old Hush | later | later (Neverback, step 3) |
 
 **New ways of moving for it: three** (hop, fly, climb). No water, no worm.
