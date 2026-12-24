@@ -4,6 +4,8 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 **What holds the Dunes together: everything has been buried once, and dug up again, mostly by itself.** Towns, jars, roads, whole theatres. The sand does not mind what it gives back or in which order. **So each creature here is a thing that people made, that came up again and has got up.** Nothing in it recalls a real people: no pyramids, no hieroglyphs, no turbans. The Dunes' own signs are pillows, jars, awnings and road signs.
 
+**The Art Director's test holds for all of them:** take the idea away. If an animal is left, it is not finished. ([The verdict](../concepts/creatures/verdict.md) on the first paintings.)
+
 ## In one look
 
 | Creature | In one sentence | When | Moves by | First World |
@@ -11,7 +13,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Sand Gulp** | It has swallowed a sandcastle, and falls down and builds itself up again somewhere else | day | hop | yes |
 | **Parasol Vulture** | A shut sunshade that waits until you need it | day | fly | yes |
 | **Small Town** | A scorpion that has a town on its back, and in the evening the lights go on | day | walk | later |
-| **Dune Jackal** | Three jackals hunt you, and only one leaves tracks | night | walk | yes |
+| **Nobody's Tracks** | Tracks come running over the sand, and nobody is making them | night | walk | yes |
 | **Pantomime Camel** | Two robbers in one camel, and they do not agree | night | walk | yes |
 | **Last Row** | The funnel in the sand is a buried theatre, and on the stage something takes a bow | below | stays | later |
 | **Jar Eel** | A row of old jars swims through the sand | below | worm | later |
@@ -22,7 +24,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Four-Hump** | One camel as long as a caravan, with a lit tent on each hump | rare | walk | yes |
 | **Creased One** | A spirit that has been folded up in its lamp for too long | after, below | float | later |
 | **Everybody's Bones** | A mouse rides a cat rides a dog rides a horse rides something larger, all of them bones | after, night | walk | later |
-| **Old Sandglass** (mini boss) | A toad with hourglasses on its back; it turns them over, and the sand falls up | – | hop | if there is time |
+| **Old Sandglass** (mini boss) | A walking hourglass as high as a house; when it has run out it turns over, and you with it | – | walk | if there is time |
 | **Neverback** (boss) | A whole buried road has rolled itself up and set off | – | rolls | step 3 |
 
 ## The Mobs
@@ -39,7 +41,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *(Was: Hungry Vulture.)*
 
-- **Made of** an old market awning, striped, patched, bleached; the ribs are bones, the neck is the crook of the handle, bald and wrinkled. **Outline:** *shut:* a furled sunshade standing on a bone. *Open:* a scalloped half circle with a hook.
+- **Made of** nothing but sunshade: bleached striped cloth, patched, over ribs that are bones; the crook of the handle is its neck and beak, the point its one leg. No feathers, no spectacles, no head besides. **Outline:** *shut:* a furled sunshade standing on a bone. *Open:* a scalloped half circle with a hook.
 - **Shows its fight:** **it opens only when you are hurt.** Its round shadow then follows you over the sand; when the shadow stands still, it comes down in it, shut and point first. *Weak:* the ribs, from below, while it is open. *Use:* a gust or a hit from below turns it inside out, and it tumbles away. And its shadow is shade: in the heat you are glad of it.
 - **By itself** it opens a little and shuts again, like somebody who clears their throat.
 - **Changes:** *hurt,* a rib sticks out and it flies leaning. *Beaten,* it stands upside down in the sand like a bowl.
@@ -51,17 +53,19 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 - **Made of** black horn plates under sand and **sandstone houses with flat roofs, stairs and washing lines,** none higher than your knee. The tail is the street with its lamps, bent up over the roofs, and at its end hangs the largest one: the sting. **Outline:** a skyline with claws.
 - **Shows its fight:** half buried, it is a pretty ruin that one would like to search. *Hurts:* the tail draws a line through the sand, and along the line the ground bursts. *Weak:* the town gate, in front between the claws. *Use:* its houses are steps. On the roofs the tail does not reach you.
-- **By itself** smoke rises, washing flaps, and at dusk one window after another is lit.
+- **By itself** smoke rises, washing flaps, and at dusk one window after another is lit. **The windows are its health: as it is hurt they go out, one by one.**
 - **Changes:** *angry:* all shutters bang shut at the same moment. *Hurt:* houses crumble, plates show. *Beaten:* it digs itself in up to the roofs and is a town, with an open gate and a find on the market square.
 - **Joke:** a town sign: name, and the number of inhabitants, crossed out several times.
 
-### Dune Jackal
+### Nobody's Tracks
 
-- **Made of** what wind makes of sand: long smooth curves, sharp ridges, no fur. Always three. **Outline:** long legs, enormous ears, a back like a dune crest.
-- **Shows its fight:** all three circle and leap, and two of them are only air. **Only one leaves tracks.** *Hurts:* its teeth. *Weak:* all over. *Use:* the ground. On sand you see the tracks, on stone nobody does; so choose where you stand. A lamp behind them: only one has a shadow.
-- **By itself** sand trickles off their ears, and when they stand still the wind begins to wear them away.
-- **Changes:** hit a false one, and it blows away laughing, and comes back after 4 s. Hit the real one, and the others flicker. *Beaten,* all three sink into ripples.
-- **Joke:** when nobody looks, the real one tries to teach the others to leave tracks.
+*(Was: Dune Jackal. There is no jackal to be seen any more.)*
+
+- **Made of** paw prints. They come running over the sand, one after another, each with a small puff of dust, **and nobody is in them.** Always three trails. **Outline:** a line of dots that turns towards you.
+- **Shows its fight:** one trail runs openly before you; two come round behind. **Before it leaps the sand flies up and shows it, for 0.6 s:** ears, long legs, teeth, all of sand. *Hurts:* the leap. *Weak:* only then, while it has a body. *Use:* **the ground.** On stone there are no tracks, and so there is nobody. Stand on stone, or lay a few Blocks, and they have to go round.
+- **By itself** the prints circle, sit down (you see two round hollows and the stroke of a tail) and scratch themselves.
+- **Changes:** *hurt,* it limps: one print in four is missing. *Alone,* its trail keeps farther away. *Beaten,* the sand falls down, and the trail walks off to the horizon and gets fainter.
+- **Joke:** now and then a fourth trail runs with them, much smaller, and always a little late.
 
 ### Pantomime Camel
 
@@ -77,8 +81,8 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *(Was: Funnel Digger.)*
 
-- **Made of** the funnel: **a round theatre, sunk in the sand up to its topmost row.** At the bottom, on the stage, two claws like curtains of horn and between them a very wide smile. **Outline:** the claws, open like a great bow tie.
-- **Shows its fight:** sand flows over the rows and takes you down with it. It throws sand up to fetch you. *Hurts:* the claws, on the stage only. *Weak:* the smile, while it bows. *Use:* **the stone seats stick out of the sand.** On them you do not slide.
+- **Made of** the funnel: **a round theatre, sunk in the sand up to its topmost row.** On the stage the curtain lives: two heavy folds of dark brown horn that open and snap shut, and from the prompter's box two eyes on stalks look over the edge. **Outline:** the curtain, half drawn, over rows of steps.
+- **Shows its fight:** sand flows over the rows and takes you down with it. It throws sand up to fetch you. *Hurts:* the curtain, on the stage only. *Weak:* the prompter's box, while the curtain bows. *Use:* **the stone seats stick out of the sand.** On them you do not slide.
 - **By itself** the sand plays over the steps; somewhere a gong.
 - **Changes:** *hurt,* it plays more and more dramatically. *Beaten,* it dies for a long time, gets up, bows, and dies again. The sand has run out, and a stairway leads down behind the stage.
 - **Joke:** in the last row sit a few skeletons that are quite happy. One claps, always a little late.
@@ -97,7 +101,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *(Was: Unwrapped One.)*
 
-- **Made of** one single endless bandage, wound into a figure **round nothing at all.** Through the gaps you see the wall behind it. In the head sits a small, very serious lizard and holds two ends like reins. **Outline:** a stooping figure with a flying tail of cloth, and holes in it.
+- **Made of** one single endless bandage, wound into a figure **round nothing at all,** with a full dark outline, or cream on sand is lost. Through the gaps you see the wall behind it. In the head sits a small, very serious lizard and holds two ends like reins. **Outline:** a stooping figure with a flying tail of cloth, and holes in it.
 - **Shows its fight:** *hurts:* an arm that unwinds and shoots out, 4 far. *Weak:* the lizard, when the head opens. *Use:* **the loose end that drags behind it.** Take it with the thread and pull, and it spins like a top and gets thinner.
 - **By itself** it comes undone somewhere all the time and the lizard tucks it in.
 - **Changes:** *hurt,* first an arm is missing, then the belly. *Unwound,* the lizard runs off with the end in its mouth, **and winds up something else:** a pillar, a jar, another Mob, for a moment you. *Beaten,* it sits in a heap of cloth, and shrugs.
@@ -135,7 +139,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *(Was: Golden Camel. Rare.)*
 
-- **Made of** one single camel with eight legs, long as a street, golden in the evening light. **On each hump stands a tent, lit from inside,** and you see shadows in them pour tea. **Outline:** four pointed waves on eight thin legs.
+- **Made of** a whole caravan that has grown into one animal: rolled carpets for a body, tent poles for eight legs, a neck of plaited rope with a lantern for a head. **The humps are the tents, lit from inside,** and you see shadows in them pour tea. Golden in the evening light. **Outline:** four pointed waves on eight thin legs.
 - **Shows its fight:** none. *Use:* it cannot be hurried and does not stop. Walk beside it to its water, about a minute, and keep off whatever would like to disturb it. Then it kneels, one tent opens, and in it stands a chest for each of you.
 - **By itself** little bells, in the rhythm of eight feet. The front has always arrived earlier than the back.
 - **Changes:** hit it, and all lamps go out, and there is only a dune.
@@ -163,22 +167,22 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 ## Mini boss: Old Sandglass
 
-*A toad with hourglasses on its back; it turns them over, and the sand falls up.*
+*A walking hourglass as high as a house; when it has run out it turns over, and you with it.*
 
-It sits at the edge of a water hole or in the first hall of the tomb, broad as a cart. **It is not one of the toad people and says so if anybody asks.**
+*(It was a toad with glasses on its back. Toads are the people of the Toad Court; the glass as the body is the Art Director's idea.)* It walks in a great circle through the open Dunes, and you see it from far away, flashing.
 
 | | |
 |---|---|
-| **Made of** | Warty sandstone. On its back instead of warts seven hourglasses, the smallest like a thumb, the largest like a barrel, in brass frames; pale gold sand runs in all of them |
-| **Outline** | A broad low heap with glass chimneys |
-| **Entrance** | You hear it: a trickling. It stops |
-| **Its own move** | **It arches its back, all glasses turn over with one click, and for 5 s everything loose falls up:** sand, coins, you. The ceiling is the floor now. 1.2 s of warning: the largest glass runs out before your eyes |
-| The other two | *Tongue:* 8 long; it takes a glass off you or puts you in its cheek. *Leap:* a small dune runs from where it lands |
-| **Shows its fight** | *Hurts:* tongue, leap. *Weak:* the glasses. *Use:* the turning: loose Blocks that you put down before fall up with it, against its belly |
-| **With a friend** | One stands above and one below when it turns: so somebody is always at its back |
-| **Changes** | With each broken glass the turned time is a second shorter, and the sand lies round it and makes it slow. The last glass is the smallest and ticks |
-| **End** | It looks at what is left, sighs and buries itself. The sand it lost stays, and is singing sand |
-| **Joke** | One of the glasses is an egg timer. It takes it seriously: now and then it looks after its eggs |
+| **Made of** | Two bellies of thick greenish desert glass, joined at a narrow waist. Pale gold sand runs in it. **At each end it has four short legs: four walk, four wave in the air.** In the sand lives something small and round that you see only as a shape; it always sinks to the bottom with the sand, and squeezes through the waist |
+| **Outline** | An eight on legs, with legs on top |
+| **Entrance** | A trickling, everywhere. Then it stops, and a hill that flashed turns head over heels towards you |
+| **Its own move** | **When the upper belly is empty, it turns over, and for 5 s everything loose within 12 falls up:** sand, coins, you. You see it come from afar: the last grains are the warning, never less than 1.2 s |
+| The other two | *Runs* faster the more sand is below, and treads on you. *Leaks:* tips, and pours a dune over you that stays |
+| **Shows its fight** | *Hurts:* the legs, the glass when it tips. *Weak:* the waist, and it is highest up; **it comes down to you just when it turns.** *Use:* **a wall beside it: then it has no room to turn over.** Empty and stuck, it stands quite still for 4 s |
+| **With a friend** | One stands above and one below when it turns: so somebody is always at the waist. And a friend with the thread can hold a leg, so that it stays half turned, and the sand stands still |
+| **Changes** | Cracks: sand runs out, each turning is shorter, and it gets quicker. What lives in it has less and less to hide in |
+| **End** | It breaks at the waist. The two halves lie there like bowls and fill with rain when it rains. A small round sand creature blinks at the sky, which it has never seen without glass before it, and digs itself in, very happily |
+| **Joke** | On one foot it wears a slipper, always the same one: half of the time it is on the top |
 | **Only it gives** | *Turned Glass,* to use: loose Blocks and loose things within 6 fall up for 5 s |
 
 ## Boss: Neverback
@@ -197,8 +201,19 @@ The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3): it r
 | **Shows its fight** | *Hurts:* the wheel itself, milestones it throws, the shake when it comes down from the ceiling. *Weak:* the middle of the turns, from the side, when it lies. *Use:* **the signposts show which way it will take:** all arms turn there first. Your Block in its track makes it stumble |
 | **How it changes** | **It gets smaller because it unrolls.** At two thirds and at one third a stretch of road comes off and stays on the ground: on it you run a third faster. The wheel is smaller now, and quicker |
 | **With a friend** | One holds a signpost with the thread as it passes, and swings along; the other brakes it below |
-| **End** | The last turn unrolls. In the middle a small armadillo is asleep, turns over and sleeps on. **The road lies there, across the whole of the Dunes, right to the next land,** and stays: the fastest way in your World |
+| **End** | The last turn unrolls. In the middle, on nothing but an old shell, a small armadillo is asleep. It looks up, leaves you the shell (*Great Shell,* the weapon you ride) and trots off, back, the way it came. **The road lies there, across the whole of the Dunes, right to the next land,** and stays: the fastest way in your World |
 | **Joke** | A signpost with only one word on it: *There* |
+
+## The first painting
+
+[`dunes-mobs.jpg`](../concepts/creatures/dunes-mobs.jpg). The Art Director's [verdict](../concepts/creatures/verdict.md) counts; this is what I made of it.
+
+| Painted | Kept | Changed |
+|---|---|---|
+| **Ruin Scorpion** (keep) | All of it: the town, the claws, the rake that lets sand run | It is *Small Town* here. The rake a little larger; windows go out as it is hurt |
+| **Unwrapped One** (keep) | All of it: bandage round nothing, the lizard | It is *Loose End* here. A full dark outline |
+| **Parasol Vulture** (change) | The striped cloth | All of it is sunshade. No spectacles, chain or watch |
+| **Hourglass Toad** (out) | Glass and sand | The glass walks by itself. The toad is gone |
 
 ## Held against the seven questions
 
@@ -207,7 +222,7 @@ The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3): it r
 | Sand Gulp | 1, 4 | A sandcastle; the flag shows where it comes up |
 | Hungry Vulture | 1, 2 | A sunshade (the Producer's idea) |
 | Rake Scorpion | 1, 3, 5 | A town on its back (the Producer's idea) |
-| Dune Jackal | 1, 2 | Wind-made; tracks tell the true one |
+| Dune Jackal | 1, 2 | Only the tracks are left of it |
 | Bandit | 1, 3, 5; and near a picture of a real people | Two in a camel |
 | Funnel Digger | 1, 5: known from nature | A buried theatre |
 | Sand Eel | 1, 2 | A chain of jars |
@@ -215,7 +230,7 @@ The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3): it r
 | Tomb Lizard | 1, 2 | The wall painting |
 | Snake Pot | 1, 6 | The shell game |
 | Dust Devil | 1, 5 | The goat |
-| Golden Camel | 1, 3: a gold camel | A whole caravan in one animal |
+| Golden Camel | 1, 2, 3: a gold camel | A caravan grown together: carpets, poles, tents |
 | Lamp Spirit | 1: everybody's spirit in a lamp | Creases |
 | Bone Rider | 1, 3 | A tower of five |
 | Neverback | 1, 2 | The road |
@@ -226,7 +241,7 @@ The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3): it r
 |---|---|---|
 | Sand Gulp | hop | falls apart, comes up elsewhere |
 | Parasol Vulture | fly, swoop | comes only to the hurt |
-| Dune Jackal | walk, leap | two false ones. **The Host knows which is real, and the Guests' PCs are told only by its tracks** |
+| Nobody's Tracks | walk, leap | only sand and loose ground carry it; can be hit only in the leap. **Nearly nothing to draw** |
 | Pantomime Camel | walk, the noose | the rope between two bodies; splits in two |
 | Loose End | walk | the thread unwinds it: **the pull on a Mob is decided** ([rules](mob-numbers.md#the-thread-on-a-mob)) |
 | Four-Hump | walk | walks to its water, a chest for each (**`WorldFinds` has that**) |

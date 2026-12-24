@@ -4,6 +4,8 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 **What holds the Caverns together: down here everything has had time.** Drop by drop, year by year, it has turned into stone, or into habit. The creatures are patient, odd and mostly polite; they were here long before you and do not understand your hurry. The Caverns lie under every land, so **these are the creatures you will meet most,** and none may get on your nerves the tenth time. That is why most of them are useful to somebody who knows them.
 
+**The Art Director's test holds for all of them:** take the idea away. If an animal is left, it is not finished. 
+
 **In the dark counts, too.** You see most of them first as a light, a sound or a movement at the edge. So each entry says how it shows itself *before* you see it.
 
 ## In one look
@@ -21,7 +23,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Bottle Newt** | A newt of glass: you see what it has been drinking, and that is what it spits | below | climb |
 | **Loose Fossil** | A shell in the rock that swims on through the wall as if it were still the sea | below | in the wall, roll |
 | **The Lodger** | A real chest, and somebody has moved in | rare | walk |
-| **The Conductor** | A bat in tails, and all that drips, falls and flies keeps his time | rare | fly |
+| **The Conductor** | A tailcoat of stone with nobody in it, and all that drips, falls and flies keeps its time | rare | stays |
 | **Bow of Himself** | A skeleton that bends itself into a bow and shoots its own arm | after | walk |
 | **Holds the Roof** | The pillar goes for a walk, and the roof was resting on it | after | walk |
 | **Go Away** | A door stands in the cave, and somebody behind it wants to be left alone | after, rare | – |
@@ -140,13 +142,13 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 ### The Conductor
 
-*(Was: Crowned Bat. Rare.)*
+*(Was: Crowned Bat. Rare. There is no bat in it any more.)*
 
-- **Made of** a thin old bat who hangs with his head down in his folded wings, **which are a tailcoat,** a splinter of crystal for a baton. **Outline:** an exclamation mark with a stick.
+- **Made of** flowstone: water has hung it from the roof fold by fold, thin enough for light to shine through, until it was **a tailcoat with nobody in it.** Two long sleeves move. In one cuff sticks a splinter of crystal. **Outline:** a coat on no hook, with a stick.
 - **Before you see it:** you notice that the cave has a rhythm. Drops, stones, wings, everything falls on the beat.
-- **Shows its fight:** he does nothing himself. *Hurts:* all others near him, exactly in time. *Weak:* he is offended by one hit. *Use:* **on his beat you always know when.** Knock the baton out of his hand, and everybody runs into everybody.
-- **Changes:** disturbed, he taps his baton and begins again from the beginning. Beaten, he bows to you, hands you the baton, and the cave applauds with drops.
-- **Joke:** if you strike on the beat ten times in a row, he nods to you to come in.
+- **Shows its fight:** it does nothing itself. *Hurts:* all others near it, exactly in time. *Weak:* the cuff with the baton. *Use:* **on its beat you always know when.** Knock the baton away, and everybody runs into everybody.
+- **Changes:** disturbed, it taps its baton on a stone and begins again from the beginning. Beaten, it bows, the baton falls to you, and the cave applauds with drops.
+- **Joke:** strike on the beat ten times in a row, and one sleeve waves you in for a solo.
 
 ### Bow of Himself
 
@@ -233,7 +235,7 @@ The fight is [as designed](bosses-and-their-weapons.md#the-two-who-went-up--stag
 | Spitting Newt | 1, 4 | You see what it will spit |
 | Shell Roller | 1, 2 | Swims in the wall |
 | The Lodger | passes | Doorbell, slippers |
-| Crowned Bat | 1: a bat with a crown on | Everything keeps his time |
+| Crowned Bat | 1, 2: a bat with a crown on | A coat of flowstone that beats time |
 | Bone Archer | 1: everybody's | Is its own bow |
 | Boulder Giant | 1, 4 | The roof rests on it |
 | Hermit Wizard | 1, 3 | A door |

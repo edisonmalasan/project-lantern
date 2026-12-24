@@ -4,29 +4,31 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 **What holds the Whitewood together: the cold keeps things.** Nothing is lost here; it is only frozen where it was: a skating pond, last summer, somebody's warm room behind a window. So **every creature here has something warm, small and living in the middle of all the ice,** and that is mostly its weak place too.
 
+**The Art Director's test holds for all of them:** take the idea away. If an animal is left, it is not finished. ([The verdict](../concepts/creatures/verdict.md) on the first paintings.)
+
 ## In one look
 
 | Creature | In one sentence | When | Moves by | First World |
 |---|---|---|---|---|
 | **Frost Gulp** | It has swallowed a skating pond, and the skater goes on skating | day | hop, then slides | yes |
 | **Seven Coats** | A snowdrift with ears, and on it somebody in so many coats that nobody has ever seen who | day | walk and rush | yes |
-| **Drift Ape** | An avalanche that walks on its hands and rolls its own fists | night | walk | yes |
+| **Still Coming** | An avalanche that has not noticed that the mountain is over | night | walk | yes |
 | **Warm-Hearted** | A snowman who was so cold that he put a stove in his belly | night | walk | yes |
-| **Window Owl** | An owl with frosted windows for wings; you see their pattern fall on the snow | night | fly, swoop | later |
+| **Open Window** | A window that has flown away from its house; you see its panes on the snow | night | fly, swoop | later |
 | **Icicle Bat** | An icicle that opens like an umbrella | below | hang, drop, fly | yes |
 | **The Snorer** | A snowball rolls through the ice halls, and somebody is asleep in it | below | roll | later |
 | **Saw Pike** | You see no fish, only a cut that runs round you through the ice | below | swim | with water |
 | **Summer Beetle** | It carries last summer in a glass case | rare | climb | yes |
 | **Northern Light** | The sky's handwriting, and it is writing your name | after, night | float | later |
 | **Thaw Mammoth** | A block of ice goes for a walk: only the feet and the trunk have thawed | after, below | walk | later |
-| **The High Wood** (mini boss) | A stag, and in his antlers stands a whole frozen wood with one lit hut | – | walk | if there is time |
+| **The Ringing Wood** (mini boss) | A whole small wood gets up on its roots, and under it hang a thousand icicles, in tune | – | walk | if there is time |
 | **Slow Winter** (boss) | A mountain that is moving house, and wherever it walks it snows | – | walks across the World | step 6 |
 
 ## The Mobs
 
 ### Frost Gulp
 
-- **Made of** milky ice jelly. Inside lies a small round pond, and on it a **skater no larger than a thumb** draws one circle after another. A bench and a bare tree stick out at the top. **Outline:** low, flat, with a little tree.
+- **Made of** milky ice jelly. Inside lies a small round pond, and on it a **skater no larger than a thumb** draws one circle after another. The bare tree from its bank sticks out at the top. **Outline:** low, flat, with one large crooked tree.
 - **Shows its fight:** *hurts* underneath, as every Gulp. It slides on after each hop. **The skater always leans towards where it will slide.** *Weak:* thawed: near a lamp it gets soft, and slides no more. *Use:* the strip of ice it leaves behind.
 - **By itself** snow falls inside, and never outside.
 - **Changes:** cracks run through the pond, the skater jumps over them. Beaten, the pond lies in the snow as a puddle of ice, and the skater bows.
@@ -42,13 +44,15 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** seven coats, each of another cloth, lie behind it in the snow like a trail. Under the last one is somebody the size of a mouse, with a mouse's lance and the bearing of a general, and goes on fighting. Beaten, it takes the smallest coat and leaves on foot. The hare comes back for it.
 - **Joke:** in one of the coats there is still another one, on its hanger.
 
-### Drift Ape
+### Still Coming
 
-- **Made of** hanging snow and icicles like a curtain over something dark and very broad. **Its fists are snowballs, and it walks on them, so they grow.** Whatever lies about sticks in them: a sledge, a fence, somebody's hat. **Outline:** a hill with two balls in front.
-- **Shows its fight:** *hurts:* the fists. **You see how hard it will hit by how far it has walked.** *Weak:* the stumps, once it has thrown its fists. *Use:* a thrown fist stays as a step for 10 s, and gives back what was stuck in it.
-- **By itself** three penguins sit round a small fire on its back. They do not take part. They hold on tightly in the curves.
-- **Changes:** *angry,* it claps its fists together until ice shows. *Hurt,* the curtain falls off in slabs. *Without fists* it looks at its wrists, ashamed, and rolls new ones. *Beaten,* it sinks into a heap; the penguins carry their fire to the next one.
-- **Joke:** one of the penguins is asleep through all of it.
+*(Was: Drift Ape. There is no ape in it any more.)*
+
+- **Made of** what an avalanche took along: packed snow, half a fence, the tops of firs, a door, a signpost, a sledge. It leans forward as if it were still going downhill. **In front it pushes two snowballs, and they grow with every step.** No face; between the boards you see its breath. **Outline:** a leaning heap with planks sticking out, on two balls.
+- **Shows its fight:** *hurts:* the balls. **You see how hard it will hit by how far it has walked.** *Weak:* the hollow between them, once it has thrown them. *Use:* a thrown ball stays as a step for 10 s, and gives back what was stuck in it.
+- **By itself** small snow slides run down it all the time, and it picks up whatever it passes: your torch, a bush.
+- **Changes:** *angry,* it knocks its balls together until ice shows. *Hurt,* it loses a board, a fir, the door, and is lower each time. *Without balls* it stops, puzzled, and begins to roll new ones, quite small. *Beaten,* it finally lies down at the bottom of something, with a long breath, and everything it took along lies there for you.
+- **Joke:** on the sledge in the middle of it sits a penguin who takes it for a ride.
 
 ### Warm-Hearted
 
@@ -60,15 +64,15 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** at night you see the glow from far off, and friends take it for a camp fire. *Hurt,* the hole gets larger. *Beaten,* he is only the stove, still warm. **It stays for a minute as a fire where you heal faster.**
 - **Joke:** he keeps his hands behind him so that they do not melt, and holds a cup there.
 
-### Window Owl
+### Open Window
 
-*(Was: Snow Owl.)*
+*(Was: Snow Owl. There is no owl in it any more.)*
 
-- **Made of** cold. **Its wings are window panes with frost flowers on them,** set in feathers like a frame. You hardly see it before the pale sky. **Outline:** two great fans made of many panes.
-- **Shows its fight:** no shining eyes, no call. **You see the pattern of its wings on the snow: moonlight falls through them.** Where the flowers are sharp, there it will come down. *Hurts:* the edges of the panes. *Weak:* the panes. With one broken it flies in a curve to that side. *Use:* a lamp held up thaws a round hole in the frost, and then you see all of it.
-- **By itself** the frost flowers grow and wither while it glides.
-- **Changes:** pane after pane falls and rings. At last it is only the frame, hops, and is very cross. New frost closes the panes if you leave it alone.
-- **Joke:** through the panes you do not see the sky but a warm room, with a table laid. On one pane somebody has drawn a face with a finger.
+- **Made of** a double window that flew out of its house one stormy night: two wooden casements for wings, with real panes and frost flowers on them, the frame for a body, a torn curtain for a tail, two bent hinges for feet. **Outline:** two gridded wings and a cloth.
+- **Shows its fight:** it has no eyes at all, and gives no light. **You see its panes on the snow: moonlight falls through them, a bright grid that glides.** Where the grid gets sharp, there it will come down. *Hurts:* the edge of the casement, when it slams. *Weak:* the panes. With one broken it flies in a curve to that side. *Use:* shut it. A pull with the thread at the curtain, and both casements bang together, and it drops like a board.
+- **By itself** the frost flowers grow and wither while it glides, and the hinges creak: that is all you hear.
+- **Changes:** pane after pane falls and rings. At last it is only the frame, and the wind whistles in it. Left alone, new ice closes the panes.
+- **Joke:** through the panes you do not see the sky but a dark room with a table laid for supper. On one pane somebody has drawn a face with a finger.
 
 ### Icicle Bat
 
@@ -127,31 +131,31 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** first the ears come free, and then it hears you.
 - **Joke:** in the ice beside it, just as old, is half a sandwich.
 
-## Mini boss: the High Wood
+## Mini boss: the Ringing Wood
 
-*A stag, and in his antlers stands a whole frozen wood with one lit hut.*
+*A whole small wood gets up on its roots, and under it hang a thousand icicles, in tune.*
 
-He comes down to the frozen waterfall, where the drinking place was. The [first painting](#the-first-painting) shows him almost right.
+It stands near the frozen waterfall and is a wood like any other. You may well have walked through it twice.
 
 | | |
 |---|---|
-| **Made of** | Legs like birch trunks, a mane of frozen spray. Antlers 9 wide, on them thirty small firs, snow, icicles, **and one hut with a light in the window. That is his heart** |
-| **Outline** | A thin tall body under far too much wood |
-| **Entrance** | A piece of the wood on the ridge begins to walk. Snow slides off, and he raises his head |
-| **Its own move** | **He lowers his antlers over you, and you stand in the middle of a wood.** Firs left and right, no way out at the sides, and all icicles begin to tremble. The way out is up: from fir to fir, to the hut |
-| The other two | *Stamps,* and a crack runs through the ice to you. *Shakes himself,* and it rains icicles where their shadows lie |
-| **Shows its fight** | *Hurts:* icicles, hooves. *Weak:* the hut. *Use:* the antlers are ground; the firs hold the thread |
-| **With a friend** | One stays below, so that he keeps his head down; the other climbs. Alone he lifts it again after 3 s |
-| **Changes** | Fir after fir falls out of the antlers and stands in the snow as a real one. At last there is only bare horn with one window |
-| **End** | He kneels, so that you can knock at the hut. Somebody puts the light out: good night. In spring colours, small and light, he walks away; the hut and its wood stay where he knelt |
-| **Joke** | In front of the hut stands an even smaller stag, tied to a post |
-| **Only he gives** | *First Frost,* boots: water you step on freezes for 3 s |
+| **Made of** | A plate of frozen ground, 12 wide, with thirty small firs on it **and one hut with a light in the window: that is its heart.** It walks on its roots, a dozen thick ones, one after the other. From its underside hang icicles of every length |
+| **Outline** | A table with a wood on it and a fringe below. No head, no antlers, no animal |
+| **Entrance** | You go in under the trees. It rings, although there is no wind. Then all snow falls off the branches at once, and the ground under the wood is gone from the ground |
+| **Its own move** | **It sits down over you.** Roots left and right like the bars of a cage, above you the icicles, and they begin to play: four notes. **They fall in the order of the tune.** The way out is up: a cellar hatch in the plate leads into the hut |
+| The other two | *Stamps* with one root, and a crack runs through the ice to you. *Shakes itself,* and firs come down point first and stay stuck |
+| **Shows its fight** | *Hurts:* icicles, roots. *Weak:* the hut, and each root while it carries. *Use:* the plate is ground; the firs hold the thread; firs that stuck are steps |
+| **With a friend** | One stays below and answers the tune by hitting the icicles in the same order; then it holds still and listens, and the other is at the hut. Alone it sits still for 3 s after each tune |
+| **Changes** | With the icicles it loses notes: the tune gets holes. Fir after fir stands in the snow as a real one. At last it is a hut on six roots with one long icicle, and plays its one note |
+| **End** | It lets itself down, very carefully. Somebody puts the light out: good night. **It stays there for good, a wood with a hut, a bed and a hatch,** and rings when it is windy |
+| **Joke** | In front of the hut stands a very small spruce in a pot, on roots of its own. It walks behind |
+| **Only it gives** | *First Frost,* boots: water you step on freezes for 3 s |
 
 ## Boss: Slow Winter
 
 *A mountain that is moving house, and wherever it walks it snows.*
 
-The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the whole World in three days, his wounds never heal, he sleeps at night, he walks round what you built. **His old body, a giant with a wood on his back, is gone:** the wood belongs to the stag now, and a hill with a tree to the Ram.
+The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the whole World in three days, his wounds never heal, he sleeps at night, he walks round what you built. **His old body, a giant with a wood on his back, is gone:** a wood that walks is the Ringing Wood now, and a hill with a tree is the Ram.
 
 | | |
 |---|---|
@@ -167,14 +171,14 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 
 ## The first painting
 
-`whitewood-mobs.png`, a proof of 2026-12-25, not yet judged by the user.
+[`whitewood-mobs.jpg`](../concepts/creatures/whitewood-mobs.jpg). The Art Director's [verdict](../concepts/creatures/verdict.md) counts; this is what I made of it.
 
-| Creature | Good, keep | Must be different |
+| Painted | Kept | Another body |
 |---|---|---|
-| **Window Owl** | Everything about the wings, above all **their pattern on the snow** | The eyes must not shine; and through the panes one should see the warm room |
-| **Drift Ape** | The fists with the sledge in them, the curtain of ice, the penguins | The face is an ordinary ape's. Better hidden behind the snow, with only its breath to be seen |
-| **Hare rider** | The lance | Both small and ordinary. A drift with ears and a heap of coats instead |
-| **The stag** | The antlers with their wood and icicles | The body is every noble stag's. Birch trunks for legs; and the lit hut is missing, his heart |
+| **Pane Owl** (out) | The pattern on the snow | A real window. The owl is gone |
+| **Drift Ape** (change) | The snow fists with a sledge in them | All of it is avalanche. No ape, no fire; one penguin instead of a party |
+| **Hare Rider** (change) | The lance, the empty dark opening | A drift with ears; seven coats |
+| **Antler Choir** (out) | The wood, and icicles that ring | The wood walks by itself. The stag is gone |
 
 ## Held against the seven questions
 
@@ -182,9 +186,9 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 |---|---|---|
 | Frost Gulp | 1, 2, 5: a Gulp in blue | A skating pond in it |
 | Snow Hare Rider | 1, 3 | Drift with ears; seven coats |
-| Drift Ape | 1, 6 | Fists that grow as it walks |
+| Drift Ape | 1, 2, 6 | An avalanche with everything it took along |
 | Snow Guard | 1, 4: a snowman in armour | Stove in the belly |
-| Snow Owl | 1, 3 | Window panes and their shadow |
+| Snow Owl | 1, 2, 3 | A flown window and its light on the snow |
 | Icicle Bat | 1, 7 | Umbrella; a hook while it sticks |
 | Rolling Marmot | 1, 2, 6 | A sleeper in a snowball |
 | Under-Ice Pike | 1, 5 | The saw, the circle |
@@ -199,9 +203,9 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 |---|---|---|
 | Frost Gulp | hop; sliding on ice | leaves a strip of ice |
 | Seven Coats | the Trundler's rush | falls apart when it stops |
-| Drift Ape | walk, throw | fists grow with the way; a thrown one is a step |
+| Still Coming | walk, throw | its balls grow with the way; a thrown one is a step |
 | Warm-Hearted | walk, a fan of shots (**the Moth Lamp's**) | patches himself from snow Blocks near him |
-| Window Owl | the Owlet's circle and swoop | a hit pane bends its flight |
+| Open Window | the Owlet's circle and swoop | a hit pane bends its flight |
 | Icicle Bat | – | falls, sticks, is a hook, flies |
 | The Snorer | – | rolling: the first roller, others follow it |
 | Summer Beetle | **Button Thief's running away,** on walls | climbing |
