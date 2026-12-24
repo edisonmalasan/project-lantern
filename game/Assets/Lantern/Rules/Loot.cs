@@ -36,7 +36,10 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class Loot
     {
-        public int Coins { get; private set; }
+        public int Coins { get; internal set; }
+
+        /// <summary>Light for the lamp. It is no thing and takes no place in the bag.</summary>
+        public int Light { get; internal set; }
         public readonly List<Stack> Things = new List<Stack>();
 
         /// <summary>

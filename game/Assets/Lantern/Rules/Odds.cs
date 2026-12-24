@@ -49,6 +49,9 @@ namespace Lantern.Rules
     public readonly struct Counter : IEquatable<Counter>
     {
         internal const byte Kinds = 4;
+
+        /// <summary>Some count one thing only, and name nothing: theirs is 0.</summary>
+        internal bool Exists => What >= 1 && What <= Kinds && (Which == 0 || What != ChestSpecial.What && What != BentFarthing.What);
         internal readonly byte What;
         internal readonly ushort Which;
 

@@ -165,17 +165,68 @@ namespace Lantern.Tests.Rules
         {
             Rolls rolls = Fair(3);
             var badLuck = new BadLuck();
-            int found = 0;
+            int found = 0, lines = 0;
             long many = 0;
             for (int i = 0; i < 100_000; i++)
             {
                 found += badLuck.Happens(new Odds(1, 10), null, rolls, 50) ? 1 : 0;
                 many += Loot.Roll(new[] { new LootLine(Scrap, 1, 3, Odds.Always) }, badLuck, rolls, 50).Things[0].Count;
+                lines += Loot.Roll(new[] { new LootLine(Felt, 1, 1, Odds.SecondThing) }, badLuck, rolls, 50).Things.Count;
             }
 
             Assert.AreEqual(0.15, found / 100_000.0, 0.005);
+            Assert.AreEqual(0.5, lines / 100_000.0, 0.007, "A line of 1 in 3, and half as much again.");
             // Half of the time a second draw, and the higher is kept: 2 + half of 4/9.
             Assert.AreEqual(2 + 2 / 9.0, many / 100_000.0, 0.01);
+        }
+
+        [Test]
+        public void BadLuckMakesTheChanceAndTheAmountSmaller()
+        {
+            Rolls rolls = Fair(5);
+            var badLuck = new BadLuck();
+            int lines = 0;
+            long many = 0;
+            for (int i = 0; i < 100_000; i++)
+            {
+                many += Loot.Roll(new[] { new LootLine(Scrap, 1, 3, Odds.Always) }, badLuck, rolls, -20).Things[0].Count;
+                lines += Loot.Roll(new[] { new LootLine(Felt, 1, 1, Odds.SecondThing) }, badLuck, rolls, -20).Things.Count;
+            }
+
+            // 1 in 3, less a fifth.
+            Assert.AreEqual(4.0 / 15, lines / 100_000.0, 0.007);
+            // A fifth of the time a second draw, and the lower is kept: 2 less a fifth of 4/9.
+            Assert.AreEqual(2 - 0.2 * 4 / 9, many / 100_000.0, 0.01);
+        }
+
+        [Test]
+        public void AChanceThatLuckLiftsAbove1IsSure()
+        {
+            var badLuck = new BadLuck();
+
+            // 9 in 10 and half as much again, with the worst draw there is.
+            Assert.IsTrue(badLuck.Happens(new Odds(9, 10, 18), Mob, Unlucky, 50));
+            Assert.IsFalse(badLuck.Happens(new Odds(9, 10, 18), Mob, Unlucky, 0));
+            Assert.AreEqual(1, badLuck.Misses(Mob));
+        }
+
+        [Test]
+        public void ACountOfOnlyOneKindNamesNothing()
+        {
+            foreach (Counter only in new[] { Chest, Farthing })
+            {
+                var badLuck = new BadLuck();
+                badLuck.Happens(new Odds(1, 10), only, Unlucky, 0);
+                byte[] body = badLuck.Pack();
+                // After the letter, the version and how many: what it counts, and which.
+                body[5] = 1;
+                uint number = 2166136261;
+                for (int i = 0; i < body.Length - 4; i++)
+                    number = unchecked((number ^ body[i]) * 16777619);
+                BitConverter.GetBytes(number).CopyTo(body, body.Length - 4);
+
+                Assert.Throws<InvalidDataException>(() => new BadLuck().Unpack(body), only.ToString());
+            }
         }
 
         [Test]

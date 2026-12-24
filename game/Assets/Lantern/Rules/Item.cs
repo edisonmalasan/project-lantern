@@ -58,7 +58,10 @@ namespace Lantern.Rules
         BellPick = 47,
         Popper = 48,
         DinnerBell = 49,
-        // 50 and 51 are the Things in the World (#59), 52 to 54 Rarity and finds (#51).
+        // 50 and 51 are the worn tools (#59).
+        StreetLamp = 52,
+        LowNote = 53,
+        GrumpyBox = 54,
         FeltSoles = 55,
         SecondKnot = 56,
         SpareFuse = 57
@@ -135,8 +138,12 @@ namespace Lantern.Rules
             new Item(ItemKind.BellPick, "Bell pick", ItemGroup.Other, 3, Some),
             new Item(ItemKind.Popper, "Popper", ItemGroup.Other, 2, Some, placesObject: true),
             new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Some, placesObject: true),
-            // 50 to 54, not here yet.
-            null, null, null, null, null,
+            // 50 and 51 are the worn tools (#59).
+            null,
+            null,
+            new Item(ItemKind.StreetLamp, "Street Lamp", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.LowNote, "Low Note", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.GrumpyBox, "Grumpy Box", ItemGroup.Weapon, 2, Some),
             // The Mobs' special things, all worn.
             new Item(ItemKind.FeltSoles, "Felt Soles", ItemGroup.Other, 1, Some),
             new Item(ItemKind.SecondKnot, "Second Knot", ItemGroup.Other, 2, Some),
@@ -151,7 +158,8 @@ namespace Lantern.Rules
         /// <summary>Quiet, unless a sheet gives it another.</summary>
         public Rarity Rarity => Kind switch
         {
-            ItemKind.NineSkips or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse => Rarity.Ticking,
+            ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
+                or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse => Rarity.Ticking,
             _ => Rarity.Quiet
         };
 
