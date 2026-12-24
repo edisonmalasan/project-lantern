@@ -1,0 +1,693 @@
+# The first three weapons (#49). How this works: tools/break_rules.py
+
+[[break]]
+name = "a press acts at once"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+            if (!busy)
+            {
+                Begin(now);
+                Run();
+            }
+            else if'''
+new = '''
+            if (!busy)
+                Begin(now);
+            else if'''
+
+[[break]]
+name = "only a late enough press is remembered"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'else if (now >= readyAt - Remember - Same)'
+new = 'else if (true)'
+
+[[break]]
+name = "a remembered press starts the next use"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'remembered || '
+new = ''
+
+[[break]]
+name = "holding repeats"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = ' || held && weapon.Style != HandStyle.Candle'
+new = ''
+
+[[break]]
+name = "holding the candle does not repeat"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'held && weapon.Style != HandStyle.Candle'
+new = 'held'
+
+[[break]]
+name = "too early a press is off the beat"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'judged >= beatEnd - BeatEarly - Same && '
+new = ''
+
+[[break]]
+name = "too late a press is off the beat"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = ' && judged <= beatEnd + BeatLate + Same'
+new = ''
+
+[[break]]
+name = "the first press is the judged one"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'judged ??= now;'
+new = 'judged = now;'
+
+[[break]]
+name = "after the third the count starts again"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+                if (count == weapon.Strengths)
+                    count = 0;
+'''
+new = ''
+
+[[break]]
+name = "a tap shoots at the first click"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+                    if (released)
+                        Shoot(due);
+'''
+new = ''
+
+[[break]]
+name = "a bow stays tight"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'clicks == weapon.Strengths || due > now + Same'
+new = 'due > now + Same'
+
+[[break]]
+name = "letting go after a click shoots"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+if (clicks > 0)
+                    Shoot(now);'''
+new = '''
+if (false)
+                    Shoot(now);'''
+
+[[break]]
+name = "a tap's rest is known before its shot"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+                    readyAt = windFrom + ClickStep + weapon.Hit + weapon.Rest;
+'''
+new = ''
+
+[[break]]
+name = "a remembered tap's rest is known before its shot"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'readyAt = released ? at + ClickStep + weapon.Hit + weapon.Rest : double.PositiveInfinity;'
+new = 'readyAt = double.PositiveInfinity;'
+
+[[break]]
+name = "a remembered tap stays a tap"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'released = !held;'
+new = 'released = false;'
+
+[[break]]
+name = "only a finger that stayed makes the candle glow"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'weapon.Style == HandStyle.Candle && sticky'
+new = 'weapon.Style == HandStyle.Candle'
+
+[[break]]
+name = "letting go before the glow ends the hold"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+            held = sticky = false;
+            glowAt = double.PositiveInfinity;
+'''
+new = '''
+            held = false;
+'''
+
+[[break]]
+name = "the second flame flies when the glowing candle is let go"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+                glowing = false;
+                Throw();'''
+new = '                glowing = false;'
+
+[[break]]
+name = "the second flame is a use of its own"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+            strength = 2;
+            use = nextUse();'''
+new = '            strength = 2;'
+
+[[break]]
+name = "a dash breaks a start off"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+            BreakOff();
+            return Heard();'''
+new = '            return Heard();'
+
+[[break]]
+name = "a knockback puts out the glow"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+            BreakOff();
+            PutOut();
+            return Heard();'''
+new = '''
+            BreakOff();
+            return Heard();'''
+
+[[break]]
+name = "a fall forgets the button"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+            held = false;
+            ForgetTheBeat();'''
+new = '            ForgetTheBeat();'
+
+[[break]]
+name = "a dash in hit or rest changes nothing"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'if (!busy || struck)'
+new = 'if (!busy)'
+
+[[break]]
+name = "a broken start rests 0.20"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'readyAt = now + BrokenRest;'
+new = 'readyAt = now;'
+
+[[break]]
+name = "a broken start forgets the beat"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+            readyAt = now + BrokenRest;
+            ForgetTheBeat();'''
+new = '            readyAt = now + BrokenRest;'
+
+[[break]]
+name = "a wall stops the step"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = 'if (IsWall(world, column, bottom, top))'
+new = 'if (false)'
+
+[[break]]
+name = "an edge stops the step"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = 'else if (grounded && !HasGround(world, column, bottom))'
+new = 'else if (false)'
+
+[[break]]
+name = "in the air there is no edge"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = 'else if (grounded && !HasGround'
+new = 'else if (!HasGround'
+
+[[break]]
+name = "it stops 0.1 before the edge"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = 'limit = Face(column, right) - way * BeforeAnEdge;'
+new = 'limit = Face(column, right);'
+
+[[break]]
+name = "the step is never backwards"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = '''
+            if ((goal - front) * way < 0)
+                goal = front;
+'''
+new = ''
+
+[[break]]
+name = "a half Block under the feet is no wall"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = ' && row + (block.Shape == BlockShape.Half ? 0.5f : 1f) > bottom + Body.Touch'
+new = ''
+
+[[break]]
+name = "a ramp down is no edge"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = 'return below.CarriesFeet && (below.Shape == BlockShape.RisesRight || below.Shape == BlockShape.RisesLeft);'
+new = 'return false;'
+
+[[break]]
+name = "a use takes time"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = '&& start + hit + rest > 0'
+new = ''
+
+[[break]]
+name = "a weapon has a strength"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'if (powers == null || powers.Length == 0)'
+new = 'if (powers == null)'
+
+[[break]]
+name = "the third reaches 2.6"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'new Power(10, 2.6f));'
+new = 'new Power(10, 1.6f));'
+
+[[break]]
+name = "a bow is let go at its first click for the pace"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'Style == HandStyle.Wound ? Start / Strengths : Start + Hit'
+new = 'Start + Hit'
+
+[[break]]
+name = "a shot without a way is refused"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = 'if (wayX == 0f && wayY == 0f)'
+new = 'if (false)'
+
+[[break]]
+name = "a shot falls"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = ' - Falls / 2.0 * seconds * seconds'
+new = ''
+
+[[break]]
+name = "a shot is flown in pieces"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'Math.Min(Age + Piece, end)'
+new = 'end'
+
+[[break]]
+name = "a shot ends with its life"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'double end = Math.Min(age, Power.Life);'
+new = 'double end = age;'
+
+[[break]]
+name = "Blocks stop a shot"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'Stuck = CellCast.First(world, X, Y, x, y, Radius, false);'
+new = 'Stuck = null;'
+
+[[break]]
+name = "a shot flies through a Platform"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'x, y, Radius, false);'
+new = 'x, y, Radius, true);'
+
+[[break]]
+name = "a swing is no shot"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = ' || weapon.Style == HandStyle.Swing'
+new = ''
+
+[[break]]
+name = "at most eight"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'if (count >= Most)'
+new = 'if (count > Most)'
+
+[[break]]
+name = "each player has their own eight"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'if (flying[i].Blow.Player == shot.Blow.Player)'
+new = 'if (flying[i] != null)'
+
+[[break]]
+name = "an ended shot leaves the air"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'flying.RemoveAll(shot => shot.Gone);'
+new = ''
+
+[[break]]
+name = "only the named shot is taken"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'shot.Blow.Player == player && shot.Blow.Use == use'
+new = 'shot.Blow.Use == use'
+
+[[break]]
+name = "only a Block holds a flame"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = ' && block.CarriesFeet'
+new = ''
+
+[[break]]
+name = "nothing sticks to a Platform"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '&& block.Shape != BlockShape.Platform'
+new = ''
+
+[[break]]
+name = "only a side the shape has"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '&& CellShape.Of(block.Shape).Sides.Any(edge => edge.Name == side)'
+new = ''
+
+[[break]]
+name = "a renewed flame stays its thrower's"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'player = flames[there].Player;'
+new = ''
+
+[[break]]
+name = "one flame for each side"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'flames.RemoveAt(there);'
+new = ''
+
+[[break]]
+name = "three for each player"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'else if (flames.Count(one => one.Player == player) >= EachPlayer)'
+new = 'else if (false)'
+
+[[break]]
+name = "one player's flames only"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'flames.RemoveAt(flames.FindIndex(one => one.Player == player));'
+new = 'flames.RemoveAt(0);'
+
+[[break]]
+name = "it goes out in time"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'now >= one.Until || '
+new = ''
+
+[[break]]
+name = "it goes with its Block"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = ' || !Holds(world, one.Spot, one.Side)'
+new = ''
+
+[[break]]
+name = "the light is in front of the side"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'CellSide.Left => new Spot(Spot.X - 1, Spot.Y),'
+new = 'CellSide.Left => Spot,'
+
+[[break]]
+name = "a burned out flame is not written"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '(float)(one.Until - now) > 0f'
+new = 'true'
+
+[[break]]
+name = "the time left is written, not the clock"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'writer.Write((float)Math.Min(Burns, one.Until - now));'
+new = 'writer.Write((float)one.Until);'
+
+[[break]]
+name = "the length fits the count"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = ' || bytes.Length - CountSize != (long)count * EntrySize'
+new = ''
+
+[[break]]
+name = "a side there is"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'side > CellSide.Slope || '
+new = ''
+
+[[break]]
+name = "a time it can have left"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '!(left > 0f && left <= Burns) || '
+new = ''
+
+[[break]]
+name = "no flame twice"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = ' || !sides.Add((spot, side))'
+new = ''
+
+[[break]]
+name = "a use number counts once"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'if (said.Use <= attacker.LastUse)'
+new = 'if (false)'
+
+[[break]]
+name = "a use needs a way"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ' || ShotPath.Way(said.DirX, said.DirY) == (0f, 0f)'
+new = ''
+
+[[break]]
+name = "a weapon must be carried"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'if (!Carries(bag, said.Held, said.Weapon))'
+new = 'if (false)'
+
+[[break]]
+name = "another blow needs the part"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ' && (weapon == held || thing.Parts.Any(part => part.Kind == weapon))'
+new = ''
+
+[[break]]
+name = "no more uses than the weapon allows"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return HitRefusal.TooOften;'
+new = 'return HitRefusal.None;'
+
+[[break]]
+name = "two more for late messages"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'LateUses = 2;'
+new = 'LateUses = 3;'
+
+[[break]]
+name = "a use from near where the player is seen"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'seen.IsWithin(PlaceSlack, said.X, said.Y) ?'
+new = 'true ?'
+
+[[break]]
+name = "an old use is forgotten"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+made.Arrived <= now - Keep)
+                return new HitAnswer'''
+new = '''
+false)
+                return new HitAnswer'''
+
+[[break]]
+name = "a broken off use hits nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Stopped = true;'
+new = 'made.Stopped = false;'
+
+[[break]]
+name = "a refused use stays refused"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return new HitAnswer(made.Refusal);'
+new = 'return new HitAnswer(HitRefusal.UnknownUse);'
+
+[[break]]
+name = "one hit for each target"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Struck.Contains(enemy) || '
+new = ''
+
+[[break]]
+name = "a shot hits one target"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'shot && (made.Struck.Count > 0 || made.Stuck)'
+new = 'shot && made.Stuck'
+
+[[break]]
+name = "a stuck flame hits nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'shot && (made.Struck.Count > 0 || made.Stuck)'
+new = 'shot && made.Struck.Count > 0'
+
+[[break]]
+name = "reach plus 2.5"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Beyond = 2.5f;'
+new = 'Beyond = 3f;'
+
+[[break]]
+name = "a smaller blow reaches less"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'power.Reach * made.Blow.Size'
+new = 'power.Reach'
+
+[[break]]
+name = "one Light for each use"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'int light = made.Struck.Count == 0 ? 1 : 0;'
+new = 'int light = 1;'
+
+[[break]]
+name = "a strength there is"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Math.Max(1, Math.Min(weapon.Strengths, said.Strength))'
+new = 'said.Strength'
+
+[[break]]
+name = "a strength the hand can have made"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+            if (said.Held == said.Weapon)
+                strength'''
+new = '''
+            if (false)
+                strength'''
+
+[[break]]
+name = "a bow no tighter than the time allows"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return Math.Max(1, (int)Math.Min(strength, clicks));'
+new = 'return strength;'
+
+[[break]]
+name = "a second flame only after the hold"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return strength == 2 && !ready ? 1 : strength;'
+new = 'return strength;'
+
+[[break]]
+name = "a third only after two on the beat"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return strength == 3 && !third ? 1 : strength;'
+new = 'return strength;'
+
+[[break]]
+name = "the two before must not be thirds"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'before[0].Strength < 3 && before[1].Strength < 3'
+new = 'true'
+
+[[break]]
+name = "a time not far ahead"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Math.Min(now + Ahead, told)'
+new = 'told'
+
+[[break]]
+name = "a shot no further than it has flown"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Math.Min(power.Life, Math.Max(0, now - blow.Time) + Ahead)'
+new = 'power.Life'
+
+[[break]]
+name = "who left is forgotten"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'public void Forget(int player) => attackers.Remove(player);'
+new = 'public void Forget(int player) { }'
+
+[[break]]
+name = "only the second flame sticks"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ' || made.Blow.Strength != 2'
+new = ''
+
+[[break]]
+name = "a flame that hit sticks nowhere"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'if (made.Stuck || made.Struck.Count > 0)'
+new = 'if (made.Stuck)'
+
+[[break]]
+name = "a flame sticks once"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'if (made.Stuck || made.Struck.Count > 0)'
+new = 'if (made.Struck.Count > 0)'
+
+[[break]]
+name = "a flame sticks only where it can have flown"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+return HitRefusal.TooFar;
+            if (!Flames.Stick'''
+new = '''
+return HitRefusal.None;
+            if (!Flames.Stick'''
+
+[[break]]
+name = "nothing there"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'return HitRefusal.NothingThere;'
+new = 'return HitRefusal.None;'
+
+[[break]]
+name = "a tiny or huge way is a way"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = 'double length = Math.Sqrt((double)dirX * dirX + (double)dirY * dirY);'
+new = 'double length = (float)Math.Sqrt(dirX * dirX + dirY * dirY);'
+
+[[break]]
+name = "an endless way is none"
+file = "game/Assets/Lantern/Rules/ShotPath.cs"
+old = ' && !double.IsInfinity(length)'
+new = ''
+
+[[break]]
+name = "the Host passes on a way of length 1"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'said.X, said.Y, wayX, wayY,'
+new = 'said.X, said.Y, said.DirX, said.DirY,'
+
+[[break]]
+name = "a use is dated back a second at most"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'now - Late)'
+new = 'now - Keep)'
+
+[[break]]
+name = "a slope's flame shines from in front of its face"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '_ => BeforeTheSlope(world)'
+new = '_ => Spot'
+
+[[break]]
+name = "a floor slope faces up, a ceiling slope down"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'BlockShape.RisesLeft ? 1 : -1;'
+new = 'BlockShape.RisesLeft ? 1 : 1;'
+
+[[break]]
+name = "each slope faces its own side"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'BlockShape.CeilingRisesRight ? 1 : -1;'
+new = 'BlockShape.CeilingRisesRight ? -1 : -1;'
+
+[[break]]
+name = "above or below the face comes first"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '!world[above].IsSolid ? above : '
+new = ''
+
+[[break]]
+name = "beside the face if not there"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = '!world[beside].IsSolid ? beside : Spot'
+new = 'Spot'
+
+[[break]]
+name = "no flame outside the World"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'world.Contains(spot) && '
+new = ''
+
+[[break]]
+name = "a hand with nothing to say makes no list"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '?? Array.Empty<HandEvent>();'
+new = '?? new List<HandEvent>();'
+
+[[break]]
+name = "no shot ended makes no list"
+file = "game/Assets/Lantern/Rules/Shot.cs"
+old = 'return Array.Empty<Shot>();'
+new = 'return new List<Shot>();'
+
+[[break]]
+name = "a Platform above the feet is no ground"
+file = "game/Assets/Lantern/Rules/Stride.cs"
+old = ' && (under.Shape != BlockShape.Platform || row + 1 <= bottom + Body.Touch)'
+new = ''
