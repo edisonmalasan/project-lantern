@@ -35,6 +35,12 @@ namespace Lantern.Tests.Rules
         private static byte[] Written(int count, params int[] rest) =>
             Closed(new[] { 'O', 1, count & 255, count >> 8 }.Concat(rest).Select(one => (byte)one).ToArray());
 
+        /// <summary>How a World's file ends in which nobody has found anything, before the check number.</summary>
+        private static readonly byte[] NoFinds = BitConverter.GetBytes(new WorldFinds().Pack().Length).Concat(new WorldFinds().Pack()).ToArray();
+
+        /// <summary>Where the Plan ends in such a file.</summary>
+        private static int EndOfPlan(byte[] file) => file.Length - 4 - NoFinds.Length;
+
         private static byte[] Changed(byte[] file, Action<byte[]> change)
         {
             byte[] bytes = file.Take(file.Length - 4).ToArray();
@@ -344,7 +350,7 @@ namespace Lantern.Tests.Rules
             byte[] file = disk.Files[Name], seed = BitConverter.GetBytes(Seed);
             int at = Enumerable.Range(0, file.Length - 8).Last(i => file[i] == seed[0] && file.Skip(i).Take(8).SequenceEqual(seed));
             // Behind the last find are two Spots. It is a kind, a Spot and a size.
-            int lastFind = file.Length - 4 - 16 - 13;
+            int lastFind = EndOfPlan(file) - 16 - 13;
             Assert.AreEqual((byte)made.Plan.Finds.Last().Kind, file[lastFind]);
 
             void IsDamaged(string what, Action<byte[]> change)
@@ -432,10 +438,10 @@ namespace Lantern.Tests.Rules
                 list.Clear();
             byte[] file = FileOf(world);
 
-            // Nine empty lists, two Spots and the check number are the end of it.
+            // Nine empty lists and two Spots are the end of the Plan.
             for (int list = 1; list <= 9; list++)
             {
-                int at = file.Length - 4 - 16 - 4 * list;
+                int at = EndOfPlan(file) - 16 - 4 * list;
                 Assert.AreEqual(0, BitConverter.ToInt32(file, at));
                 IsDamaged(Changed(file, bytes => BitConverter.GetBytes(-1).CopyTo(bytes, at)), $"list {list} from the end");
             }
@@ -445,8 +451,8 @@ namespace Lantern.Tests.Rules
         public void YesAndNoInAPlanAreOneAndNothingAndAllElseIsDamage()
         {
             byte[] file = FileOf(Third());
-            // Before the end: the find with its count, the way, their count, the ledge with its count, the chamber's two.
-            int shaft = file.Length - 4 - 16 - 17 - 1, small = shaft - 16 - 4 - 20 - 1, upper = small - 1;
+            // Before the end of the Plan: the find with its count, the way, their count, the ledge with its count, the chamber's two.
+            int shaft = EndOfPlan(file) - 16 - 17 - 1, small = shaft - 16 - 4 - 20 - 1, upper = small - 1;
             Assert.AreEqual((1, 0, 1), ((int)file[shaft], (int)file[small], (int)file[upper]));
 
             foreach (int at in new[] { shaft, small, upper })
@@ -470,7 +476,7 @@ namespace Lantern.Tests.Rules
                 byte[] packed = world.Objects.Pack(chunk);
                 return new[] { (byte)chunk.X, (byte)0, (byte)chunk.Y, (byte)0 }.Concat(BitConverter.GetBytes(packed.Length)).Concat(packed).ToArray();
             }
-            byte[] End(int count, params Chunk[] chunks) => BitConverter.GetBytes(count).Concat(chunks.SelectMany(Part)).Append((byte)0).ToArray();
+            byte[] End(int count, params Chunk[] chunks) => BitConverter.GetBytes(count).Concat(chunks.SelectMany(Part)).Append((byte)0).Concat(NoFinds).ToArray();
             byte[] start = file.Take(file.Length - 4 - End(3, First, Right, Above).Length).ToArray();
             Assert.AreEqual(file, Closed(start.Concat(End(3, First, Right, Above))), "This is how they are written.");
 
@@ -481,17 +487,17 @@ namespace Lantern.Tests.Rules
             }
             // A tree of the first Chunk where the pot of the one above it is.
             IEnumerable<byte> FirstPart(byte[] packed) => new byte[4].Concat(BitConverter.GetBytes(packed.Length)).Concat(packed);
-            disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(FirstPart(Written(1, Tree, 1, 31, 3, 0))).Concat(Part(Above)).Append((byte)0));
+            disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(FirstPart(Written(1, Tree, 1, 31, 3, 0))).Concat(Part(Above)).Append((byte)0).Concat(NoFinds));
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "in each other's way");
             // The first Chunk twice, though there is room for both pots.
-            disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(Part(First)).Concat(FirstPart(Written(1, Pot, 5, 1, 1, 0))).Append((byte)0));
+            disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(Part(First)).Concat(FirstPart(Written(1, Pot, 5, 1, 1, 0))).Append((byte)0).Concat(NoFinds));
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "twice");
             IsDamaged(Closed(start.Concat(End(-1))), "fewer than none");
             // Though nothing stands there.
             foreach (Chunk outside in new[] { new Chunk(2, 0), new Chunk(0, 2) })
                 IsDamaged(Closed(start.Concat(End(1, outside))), $"{outside} is not in this World");
-            // Nothing follows this number, so nothing else can be wrong.
-            disk.Files[Name] = Closed(start.Concat(End(1, Above).SkipLast(1)).Append((byte)2));
+            // What follows this number is as it should be, so nothing else can be wrong.
+            disk.Files[Name] = Closed(start.Concat(End(1, Above).SkipLast(1 + NoFinds.Length)).Append((byte)2).Concat(NoFinds));
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "a Plan of another kind");
 
             disk.Files[Name] = Closed(start.Concat(End(1, Above)));
