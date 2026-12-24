@@ -25,21 +25,22 @@ namespace Lantern.Rules
 
         /// <summary>
         /// This Mob has no health left. Everybody who takes part (TakingPart.Of) gets their own drops straight into
-        /// their bag, or is owed them if it is full. What it had stolen goes back. luck is each player's Luck.
+        /// their bag, or is owed them if it is full. What it had stolen goes back. luck is each player's Luck,
+        /// and trail how many coins a Lucky Gulp has left behind (LuckyRun).
         /// </summary>
-        public void MobBeaten(int mob, IEnumerable<int> takingPart, Rolls rolls, Func<int, int> luck)
+        public void MobBeaten(int mob, IEnumerable<int> takingPart, Rolls rolls, Func<int, int> luck, int trail = 0)
         {
             if (takingPart == null)
                 throw new ArgumentNullException(nameof(takingPart));
             if (luck == null)
                 throw new ArgumentNullException(nameof(luck));
-            MobKind kind = MobsThere[mob].Kind;
+            MobState it = MobsThere[mob];
             GiveBack(mob);
             foreach (int player in takingPart.Distinct().ToList())
             {
                 if (!guests.TryGetValue(player, out Guest guest) || guest.Who == null)
                     continue;
-                Loot loot = Loot.Roll(MobDrops.LinesOf(kind), guest.Who.Finds.BadLuck, rolls, luck(player));
+                Loot loot = MobDrops.Roll(it.Kind, it.Inside, trail, guest.Who.Finds.BadLuck, rolls, luck(player));
                 guest.Who.Coins += loot.Coins;
                 foreach (Stack stack in loot.Things)
                 {
@@ -172,7 +173,7 @@ namespace Lantern.Rules
         {
             if (!(guest.Seen is Body seen))
                 return;
-            foreach (int mob in guest.Mobs.Keys.Where(mob => !IsNear(seen, MobsThere[mob], FurtherOff)).ToList())
+            foreach (int mob in guest.Mobs.Keys.Where(mob => !IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, FurtherOff)).ToList())
             {
                 guest.Mobs.Remove(mob);
                 guest.Send(Gone(mob, MobEnd.OutOfReach));
@@ -183,7 +184,7 @@ namespace Lantern.Rules
             foreach (int mob in MobsThere.Ids)
                 if (!guest.Mobs.TryGetValue(mob, out MobState told))
                 {
-                    if (IsNear(seen, MobsThere[mob], 0))
+                    if (IsNear(seen, MobsThere[mob].X, MobsThere[mob].Y, 0))
                         TellMob(guest, mob);
                 }
                 else if (isTime && !MobsThere[mob].IsWhere(told))
@@ -206,7 +207,7 @@ namespace Lantern.Rules
             }));
         }
 
-        private static bool IsNear(Body player, MobState mob, float further) =>
-            Math.Abs(mob.X - player.X) <= MobSpawning.NearAcross + further && Math.Abs(mob.Y - player.Y) <= MobSpawning.NearUp + further;
+        private static bool IsNear(Body player, float x, float y, float further) =>
+            Math.Abs(x - player.X) <= MobSpawning.NearAcross + further && Math.Abs(y - player.Y) <= MobSpawning.NearUp + further;
     }
 }

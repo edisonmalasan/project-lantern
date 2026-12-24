@@ -64,19 +64,18 @@ namespace Lantern.Tests.Rules
             {
                 MobList list = MobLists.Real.Of(land);
                 string name = land == LandKind.SunkCity ? "Sunk City" : land == LandKind.LongMeadow ? "Long Meadow" : land.ToString();
-                string Said(string when) => rows.SingleOrDefault(row => row[0] == name && row[1] == when)?[2] ?? "";
-                if (land == LandKind.LongMeadow)
-                {
-                    // Its Mobs are not made yet.
-                    StringAssert.Contains("Gulp", Said("day"));
-                    Assert.IsEmpty(list.Day.Concat(list.Night).Concat(list.Below));
-                    continue;
-                }
+                // Those that are made: the Meadow has more on its sheet.
+                string[] made = Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1).Select(kind => Mob.Of(kind).Name).ToArray();
+                string Said(string when) => string.Join(", ", (rows.SingleOrDefault(row => row[0] == name && row[1] == when)?[2] ?? "")
+                    .Split(',').Select(one => one.Trim()).Where(one => made.Contains(one.TrimEnd("0123456789 ".ToCharArray()))));
                 Assert.AreEqual(Said("day"), string.Join(", ", list.Day.Select(Name)), name);
                 Assert.AreEqual(Said("night"), string.Join(", ", list.Night.Select(Name)), name);
                 Assert.AreEqual(Said("below"), string.Join(", ", list.Below.Select(Name)), name);
-                Assert.AreEqual(Said("rare"), string.Join(", ", list.Rare.Select(one => Mob.Of(one.Kind).Name)), name);
+                string rare = rows.SingleOrDefault(row => row[0] == name && row[1] == "rare")?[2] ?? "";
+                Assert.AreEqual(rare, string.Join(", ", list.Rare.Select(one => $"{Mob.Of(one.Kind).Name}: {string.Join(", ", one.Times).ToLowerInvariant()}")), name);
             }
+            Assert.AreEqual("Gulp 65; Gulp 30; Gulp 40", string.Join("; ", new[] { MobLists.Real.Of(LandKind.LongMeadow) }
+                .SelectMany(list => new[] { list.Day, list.Night, list.Below }).Select(list => string.Join(", ", list.Select(Name)))));
             Assert.AreEqual("Trundler 60, Wick Snipper 25, Downpipe 15", string.Join(", ", MobLists.Real.Of(LandKind.SunkCity).Day.Select(Name)));
             string[] fog = Sheets.Table(sheet, "**Weather** joins").Single(row => row[1] == "Soot fog");
             Assert.AreEqual(new[] { "Sunk City", "Soot fog", "Moth Lamp 25" }, fog);
@@ -101,9 +100,18 @@ namespace Lantern.Tests.Rules
             MobKind[] day = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
             Assert.AreEqual(day, Come(city, MobTime.Day));
             Assert.AreEqual(day.Append(MobKind.MothLamp).Append(MobKind.ButtonThief), Come(city, MobTime.Night));
-            Assert.AreEqual(Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Skip(1), Come(city, MobTime.Below));
+            // These six, whatever is made for other lands.
+            Assert.AreEqual(new[] { 1, 2, 3, 4, 5, 6 }, Come(city, MobTime.Below).Select(kind => (int)kind));
             Assert.AreEqual(day.Append(MobKind.MothLamp), Come(city, MobTime.Day, Weather.SootFog));
             Assert.AreEqual(day, Come(city, MobTime.Day, (Weather)99), "another weather");
+        }
+
+        [Test]
+        public void InTheMeadowComeTheTwoGulps()
+        {
+            var meadow = new LandHere(LandKind.LongMeadow);
+            foreach (MobTime time in Always)
+                Assert.AreEqual(new[] { MobKind.Gulp, MobKind.LuckyGulp }, Come(meadow, time), time.ToString());
         }
 
         [Test]
@@ -119,7 +127,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ALandWithoutAListHasNoMobs()
         {
-            foreach (LandKind land in new[] { LandKind.Caverns, LandKind.OpenSky, LandKind.LongMeadow })
+            foreach (LandKind land in new[] { LandKind.Caverns, LandKind.OpenSky })
                 foreach (MobTime time in Always)
                     Assert.AreEqual(new[] { MobKind.None }, Come(new LandHere(land), time), $"{land}, {time}");
             Assert.AreEqual(MobKind.None, Draw(new LandHere(Whitewood), MobTime.Below));

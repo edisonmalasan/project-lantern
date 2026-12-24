@@ -70,7 +70,12 @@ namespace Lantern.Rules
         ButtonMice = 59,
         LamplighterCage = 60,
         Doorknocker = 61,
-        MeadowSoil = 62
+        Jelly = 62,
+        FlowerSeed = 63,
+        Honey = 64,
+        BouncingBoots = 65,
+        Glowbud = 66,
+        MeadowSoil = 67
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -166,6 +171,11 @@ namespace Lantern.Rules
             new Item(ItemKind.ButtonMice, "Button Mice", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.LamplighterCage, "Lamplighter lamp cage", ItemGroup.Other, 2, Some),
             new Item(ItemKind.Doorknocker, "Doorknocker", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.Jelly, "Jelly", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.FlowerSeed, "Flower seed", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.Honey, "Honey", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.BouncingBoots, "Bouncing Boots", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many),
             new Item(ItemKind.MeadowSoil, "Meadow soil", ItemGroup.Block, 1, Many, BlockKind.MeadowSoil)
         };
 
@@ -179,7 +189,8 @@ namespace Lantern.Rules
         {
             ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
                 or ItemKind.PorchLight or ItemKind.ButtonMice or ItemKind.LamplighterCage
-                or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker => Rarity.Ticking,
+                or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse or ItemKind.Doorknocker
+                or ItemKind.BouncingBoots => Rarity.Ticking,
             _ => Rarity.Quiet
         };
 
