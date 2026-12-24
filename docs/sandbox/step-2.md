@@ -37,7 +37,7 @@ The roadmap's sentence: *"Somebody moves in with you, and the first strange nigh
 | **Q1** | **800 × 240 has no numbers.** Only its size is written. Missing: where the layers begin, how many chambers, ways, ores, pots and chests, where the Belfry, the crooked house, Crumb and Peg are. The crooked house has a place only in the Small World of step 3 ([places](places-two.md)). Step 13 of the maker buries **one** Resident; step 2 has two | 2V, and the places in 2G, 2J, 2L, 2R | Level Designer |
 | **Q2** | **Which back walls can a player make?** The hammer takes them down, a room needs them, and Crumb says so. But no recipe, no cost and no Item for one is in a sheet or in `recipes.json`, only wallpaper from step 6. The code knows one wall, stone. What does taking one down give back? | The second half of 2C; 2F in play | Game Designer |
 | **Q3** | **How does the Reel fly?** The only numbers (reach 6, then a hop of 1.5) are in [an old plan](../plan-first-area.md) that was never built. Missing: speed, reach, whether it works on Blocks, street lamps and Mobs or on hooks only | 2N | Game Designer, Lead Programmer |
-| **Q4** | **Two bytes for paint.** [Decision 35](../decisions.md) puts paint and coatings into a later saved format. [ADR 0002](../adr/0002-rules-without-the-engine.md) gives version 2 of the packed Chunk to liquids, which come in step 4. Paint now comes first. Does it take version 2, with liquids after it, or do both get their room at once? | 2K | Lead Programmer |
+| **Q4** | **Two bytes for paint.** [Decision 35](../decisions.md) puts paint and coatings into a later saved format. [ADR 0002](../adr/0002-rules-without-the-engine.md) gives version 2 of the packed Chunk to liquids, which come in step 4. Paint now comes first. Does it take version 2, with liquids after it, or do both get their room at once? **Answered:** paint takes version 2, liquids get version 3 in step 4. One byte for the Block, one for the wall. An old Chunk reads as "no paint". Digging a Block takes its paint, the wall keeps its own. 2K mends the sentence in ADR 0002 and raises `Messages.Version` | 2K, no longer | Answered |
 | **Q5** | **Is the hammer free?** The Snipper hammer comes with the axe (6 snipper iron, 4 brass). Before that a hammer of power 1 is named, but no recipe. Does every character simply have one from step 2 on, as with pick and axe? | A line in 2C | Game Designer |
 
 **Then those where a sheet promises something whose place comes later.** My proposal is in the last column; without an answer the ticket follows it.
@@ -62,7 +62,7 @@ The roadmap's sentence: *"Somebody moves in with you, and the first strange nigh
 | **Q16** | **What happens to a World of step 1?** It has no Dim, no Crumb and no place for the crooked house. [The World maker's sheet](first-world-maker.md) says such Worlds stay as they are. Does time run in them? Does Crumb knock there? May a player still make a new 400 × 120? **Decided by the Producer:** it opens, and its time runs, with the Dim and its Mobs. Crumb, Peg and the crooked house do not come to it. New Worlds are only 800 × 240. Only QA has Worlds of step 1, because nobody plays before the game is finished ([decision 31](../decisions.md)) | Answered |
 | **Q17** | **After Old Hush, Crumb's tip points to Neverback,** who comes in step 3. What does Crumb say at the end of step 2? | Writer |
 | **Q18** | **Many recipes of stage 2 name no step:** Sewing Table, Stove, Brewing Shelf, Bucket, Jar, Tuning bell, dyes, Chime shot. I left them all out, because their use begins in step 3 or later | Game Designer |
-| **Q19** | **One version of the file for the whole step, or one for each ticket?** The clock, back walls, paint, Armour, Residents, prices and the night all add something to the World's or the character's file | Lead Programmer |
+| **Q19** | **One version of the file for the whole step, or one for each ticket?** The clock, back walls, paint, Armour, Residents, prices and the night all add something to the World's or the character's file. **Answered:** one for each ticket that adds to it, its number given when it is merged. With one for the whole step, a World saved between two merges would be refused as damaged | Answered |
 
 ## 3. The tickets
 
@@ -77,17 +77,17 @@ The roadmap's sentence: *"Somebody moves in with you, and the first strange nigh
 
 | # | Ticket | What you can do afterwards | Needs | The part without Unity | Rules now? |
 |---|---|---|---|---|---|
-| **2A** | The Bright and the Dim | Watch the Dim fall. More Mobs come, and Moth Lamp and Button Thief walk the street. A friend who joins sees the same hour | #38, #43, #48, #52 | The World's clock, how daylight changes over 30 seconds, which `MobPlace` the surface is now, `Mob.MayComeIn` in the Dim | **Yes.** Saving and sending it after `feat/saved-finds` and #61 |
+| **2A** | The Bright and the Dim | Watch the Dim fall. More Mobs come, and Moth Lamp and Button Thief walk the street. A friend who joins sees the same hour | #38, #43, #48, #52 | The World's clock, how daylight changes over 30 seconds, which `MobPlace` the surface is now, `Mob.MayComeIn` in the Dim | **Yes.** Saving and sending it after `feat/saved-finds` and #61. Before 2O, which touches `Light.cs` too |
 | **2B** | Coins | Mobs, pots and chests give coins. You see how many you have, and never lose them by falling. The Button Thief takes some | #51, #52 | Step 2 switched on in `Finds`; who gets how much; what a Thief holds | After `feat/saved-finds` |
-| **2C** | Back walls and the hammer | Take a wall down and see far away. Put one up again, with X for the other side | #41, #59 | A request for the wall in `BlockRequest` and `BlockHost`, what it costs and gives, the hammer for characters made before | **Part** (Q2, Q5) |
+| **2C** | Back walls and the hammer | Take a wall down and see far away. Put one up again, with X for the other side | #41, #59 | A request for the wall in `BlockRequest` and `BlockHost`, what it costs and gives, the hammer for characters made before | After #61, which changes `BlockGuess`, `WorldHost` and `WorldGuest`. **Part** (Q2, Q5) |
 | **2D** | Slopes and half-Blocks | Strike a Block round through its shapes | 2C, #26 | The order of shapes and the two short cuts. `Block` and `Placing` know the shapes already | Yes, but [last](#5-what-could-be-wasted-work) |
-| **2E** | The first Armour | Wear cage, coat and boots of the Lamplighter. Hits hurt less, and near a lamp you placed a heal costs 2 Light | #45, #47 | The sum for Armour and its floor, three places to wear it, the set, the three recipes | **Yes** |
+| **2E** | The first Armour | Wear cage, coat and boots of the Lamplighter. Hits hurt less, and near a lamp you placed a heal costs 2 Light | #45, #47 | The sum for Armour and its floor, three places to wear it, the set, the three recipes | **Part:** the sum, the set and the recipes. The places to wear it after `feat/saved-finds` |
 | **2F** | A room that counts | Press E on a door: small pictures show what is there and what is missing. A draught moves your flame towards a gap | #59, 2C | Finding the room from its door, 400 cells at most; what it has; where the gap is; which rooms look again when a Block changes | **Yes** |
 | **2G** | Somebody is knocking | Hear Crumb under the start, dig them out, give 1 Light, walk home together. They take a free room, or wait at the first lamp | 2A, 2F, #40, #48 | Who knocks and how loud, waking, the way home, who has which room, back at the next Bright. The place is given from outside until 2V | **Yes** for knocking and waking; rooms after 2F |
 | **2H** | Crumb's shop | Sell, swap 3 for 1, buy, and buy back until you leave. Two players may shop at once | 2B, 2G | Every price from one table; what cannot be sold; one shop window for each player | After 2B. **Part** (Q9) |
 | **2I** | "What is this for?" and "What now?" | Ask Crumb about any thing you hold, and what to do next | 2G, #45 | Both read what is there: `Recipe`, `MobDrops`, `Finds`, prices. What you have not met is only counted | **Yes** |
 | **2J** | Peg moves in | Free Peg from behind the fallen door. Buy doors and Timber furniture, carry the bun, hang the door | 2G, 2H | Peg's prices, the two first Quests with the bun that goes cold after 5 minutes | After 2H |
-| **2K** | Paint | Brush, roller and scraper, on Blocks and walls. Cards for the colours | 2C, 2J | Two bytes more for each Spot, old Chunks still read; what each tool touches; a pot is 30 Blocks | **After Q4.** Colours by Q13 |
+| **2K** | Paint | Brush, roller and scraper, on Blocks and walls. Cards for the colours | 2C, 2J | Two bytes more for each Spot, old Chunks still read; what each tool touches; a pot is 30 Blocks | After 2C. Colours by Q13 |
 | **2L** | Nobody Home | Be in the lit house when the Dim falls. Hit the stove, or furnish it. It sits down and is yours, and House furniture can be made | 2A, 2F, #47 | Its attacks and times, what counts as furnished, health for more players, the house as Blocks of yours and as a room | **Yes,** as Old Hush was written. Latchkey by Q6 |
 | **2M** | Old Hush's own three | Bell Pull, Sleepy Bells, Under Glass. He now offers two of his own four | #50, #53, #54 | The three weapons and the new cards | After `feat/weapon-rules-2` and `-3` |
 | **2N** | The Reel | Tap a hook and fly to it. Beat Old Hush once to have it, or touch his memory lamp | #40, #50 | Tap or hold; who has it, saved with the character. The flight itself is Unity | **After Q3** |
@@ -122,7 +122,11 @@ Four rows of work. Each has files of its own, so two people rarely change the sa
 - **Two:** rows 1 and 2 to one, beginning 2A, 2C, 2F, 2G; rows 3 and 4 to the other, beginning 2E, 2R, 2L.
 - **What one row waits for in another:** 2G waits for 2F. The end of 2L, where the house becomes a room, waits for 2F too; the fight does not. 2K in play waits for 2J, its rules do not.
 
-**Today, before anything else is merged, four can begin at once:** 2C (taking down), 2A, 2E and 2R.
+**Today, before anything else is merged, three can begin at once:** 2A, 2R and the first part of 2E.
+
+**One ticket belongs to step 1 and comes in between:** the second one of messages, for Mobs, the thread, weapons and Old Hush, after #61. What rows 3 and 4 send stands on it: 2L, 2M, 2O to 2T and 2W. Their rules need not wait.
+
+**What all bosses share is written once.** Whoever does 2L first makes `DangerStrip`, `GroundLine`, who fights and health for more players common to all bosses; 2W uses it. No copies.
 
 **The files everybody touches.** These are where branches will clash:
 
@@ -131,10 +135,10 @@ Four rows of work. Each has files of its own, so two people rarely change the sa
 | `Item.cs`, `Recipe.cs`, `ObjectType.cs` | Nearly all | New lines at the end. **A number counts only once it is in `next-playtest`:** whoever merges second takes the next free ones |
 | `Saves.KnownKinds` | All with a new Item, wall or mark | The same: raise it again when merging |
 | `SaveFile.cs`, `Saved.cs` | 2A, 2E, 2G, 2H, 2N, 2R | One ticket at a time, in the order they are merged (Q19) |
-| `Messages`, `WorldHost`, `WorldGuest` (from #61) | All that is sent | Each ticket brings a file of its own for its messages; these three only pass it on |
+| `Messages`, `WorldHost`, `WorldGuest` (from #61) | All that is sent | Each ticket brings a file of its own for its messages; these three only pass it on. The numbers of `MessageKind` follow the rule of `Item.cs`, and `Messages.Version` goes up with each such merge |
 | `Weapon.cs`, `WeaponHost.cs` | 2M, 2O, 2P, 2Q, 2S, 2T | Row 3 owns them. Row 4 asks row 3 to add *Returned Post* |
 
-The Lead Programmer has the last word on this section.
+The Lead Programmer has checked this section on 2026-12-24.
 
 ## 5. What could be wasted work
 
