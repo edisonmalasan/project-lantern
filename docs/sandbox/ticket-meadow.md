@@ -1,0 +1,134 @@
+# Ticket draft: Rules: the World maker makes the Long Meadow
+
+By the Level Designer (AI), 2026-12-25. **On GitHub: [#72](https://github.com/edisonmalasan/project-lantern/issues/72).** Numbers are choices on paper; nothing has been made or walked.
+
+**What to build:** in the 800 × 240 World ([its numbers](first-world-maker.md#11-the-larger-world-of-step-2-800--240)), the surface and the ground down to row 177, columns 208 to 591, as [the Long Meadow](lands-fit.md#4-the-long-meadow-built-first). Rules only (`Lantern.Rules`), each slice tested without Unity.
+
+**Needs:** [#46](https://github.com/edisonmalasan/project-lantern/issues/46) and the 800 × 240 recipe (step 2, ticket 2b), from slice 2 on. **Not in it:** the side lands, the counting of lands, Great-Uncle Gulp's fight, water, the mill's moving sails.
+
+**It changes section 11:** the columns here are for the Belfry to the right, and **the seed may mirror the whole World** as before (Producer): a place at `x`, `w` wide, then stands at `800 − x − w`; 4 cottages instead of 10 to 14 houses (8 beds, enough by [the rule](first-world-maker.md#enough-for-four-players)); the second and third Meadow ways down are where this ticket says, not in slot columns 5 and 10 as written there.
+
+## The layout
+
+Rows: the flat is 190, the surface stays between 186 and 196.
+
+| Columns | What | Fixed? |
+|---|---|---|
+| 208–343 | **West area:** pieces, a way down 8 wide, drawn stretches | drawn |
+| 344–359 | a drawn stretch | drawn |
+| 360–385 | the near way down (shaft 15 to 40 from the start) | fixed |
+| 380–419 | the start's flat | fixed |
+| 420–485 | **Middle area:** pieces and drawn stretches | drawn |
+| 486–525 | the Belfry | fixed |
+| 526–531 | a way down, shaft in 527 to 530 | fixed |
+| 532–591 | **East area:** pieces and drawn stretches | drawn |
+
+### The five pieces
+
+| Piece | Wide | May stand in |
+|---|---|---|
+| Pond green | 60 | west (its left column 261 or less, so it ends 80 or more from the start) or east |
+| Stall plot (30 flat and 2 each side) | 34 | any; in the middle only as the last, beside the Belfry, so the plot is 40 or more from the start |
+| Crooked house | 28 | any |
+| Mill hill, up to row 196 | 30 | any |
+| Dark wood with the dead tree | 30 | west or east |
+
+In the west, the way down has its shaft between columns 258 and 303, at a joint between two things, never inside a piece.
+
+**Every piece and drawn stretch begins and ends at row 190,** so any order joins without a cliff. Each piece and each area may be mirrored.
+
+### Drawn stretches
+
+What is left in an area is cut into drawn stretches of 12 or more (less is level grass). Forms: **flat green, rolling hill, oak grove (20 wide or more), stream hollow, bank with a burrow, fallen trunk, cottage garden.** No form twice side by side. **In every World:** 3 cottages in drawn stretches (the fourth is the pond's) and at least 1 oak grove.
+
+### How Meadows are counted
+
+A **layout** is which pieces stand in which area, in which order. A script of mine tried them all: **148 layouts, all with room** for the cottages and a grove; 35 different ways of sharing the pieces over the three areas.
+
+**Two Meadows are clearly different when at least two of the five pieces stand in another area:** you find two landmarks somewhere else. By that rule there are **16 Meadows, each clearly different from all the others.** Heights, trees, forms, mirroring and which side the Whitewood is on come on top and are not counted.
+
+The seed **draws one of the 35 sharings first, then the order.** So rare sharings are not rare to players. The pond is east of the start in 7 of the 35.
+
+### The pond green
+
+60 columns: a cottage (8 wide, 1 free each side), then **the green of [Great-Uncle Gulp's place](boss-fights.md), 48 wide,** then 2 of grass; the whole piece mirrored or not. That sheet wins where anything here differs. Counted from the cottage end of the green:
+
+| Columns of the green | What |
+|---|---|
+| 0 and 47 | a low garden wall, 2 high |
+| 1 to 14 | **the pond,** 14 wide, 3 deep, dry; its water is a picture until step 4 |
+| 6 and 42 | an old lime tree, a hook 6 above the ground. The first stands in the pond |
+| 16 to 40 | **nothing:** players dig here |
+
+- Soil for 8 rows (183 to 190) **without one stone,** then rock.
+- **No burrow, way or shaft in these 60 columns above row 177.**
+
+## The slices
+
+Build them in this order. Each takes a recipe, so a test can make the Meadow without the City, which is much faster.
+
+### 1. Stretches and places
+
+Pure: seed in, a list of pieces and stretches with columns out. No Blocks.
+
+**True of every seed (test 1 to 10,000):**
+- the fixed columns are as in the table; nothing overlaps; all of 208 to 591 is covered;
+- each of the five pieces is there once, where its row in the table allows;
+- the pond ends 80 or more columns from column 400; the stall plot is 40 or more from it;
+- the west way down is in columns 258 to 303; a shaft is in no piece;
+- 3 or more stretches can hold a cottage, and one can hold a grove;
+- no form twice side by side; the same seed gives the same list;
+- **over seeds 1 to 1,000, all 35 sharings appear,** and all 148 layouts over 1 to 10,000.
+
+### 2. Ground forms
+
+The surface line and the soil. Adds the meadow soil Block (at the end of `BlockKind`, with its Item).
+
+**True of every World (seeds 1 to 100):**
+- surface 186 to 196; no step between neighbours over 2, but at a bank, which is 3 with a ledge;
+- every piece and stretch begins and ends at 190;
+- every standing Spot of the surface is a round trip from the start **without digging**;
+- 4 in 5 Blocks of the natural ground from row 177 up are meadow soil, stone only in patches;
+- 4 or more flat stretches of 12 or more, 40 or more from the start (room for Mobs).
+
+### 3. Pond, mill and dead tree
+
+Three drawings, the cottages, and the crooked house at its new column.
+
+**True of every World:**
+- the pond green as above: the 48 with its walls, the basin, two hooks, nothing in columns 16 to 40 of the green, no stone in rows 183 to 190;
+- the mill on its hill and the dead tree in its wood, whole and overlapping nothing;
+- 4 cottages with 8 or more beds; the crooked house whole, both doors passable without digging;
+- every find in them can be reached and left without digging;
+- anyone in the basin can walk out.
+
+### 4. Burrows and dens
+
+Tunnels 3 high, floor between rows 178 and 181; 3 or 4 dens of 8 × 5, one with one of the 20 chests (in place of an upper chamber's). Entered by stairs of 1-step from a bank.
+
+**True of every World:**
+- no cell of a burrow, den or stair in the pond's 60 columns, in the start's reserved rectangle or Crumb's pocket, or in any other reserved place;
+- 3 or more solid rows between a burrow and the surface above it, but at its stairs;
+- nothing cut below row 177, so the Sunk City's ground is untouched;
+- every den is a round trip from the start **without digging**, by 2 or more ways in over the whole Meadow (one may be a way down);
+- 3 or 4 dens, one chest.
+
+### 5. Trees a thread can swing through
+
+Timber trees as today, and **oaks with a hook in the crown** in the groves.
+
+**True of every World:**
+- every grove has 3 or more oaks, hooks **7 to 9 columns apart,** 6 above the ground, neighbours differing by 2 at most;
+- under each hook the walker can take it with the thread from the ground;
+- between two neighbouring hooks no Block is in the line a swing would take (the box from 2 below the lower hook to the higher one is empty);
+- at least 1 grove; no tree on the pond green (but its two limes), the stall plot or the start;
+- the near timber is there: 24 tree cells within 40 of the start.
+
+**Whether a swing really carries from crown to crown no test without Unity can show.** 7 to 9 is a guess from the thread's reach of 6; try it by hand first and change the number.
+
+## How long making may take
+
+- **One whole World, all attempts and checks together: under 20 seconds on the development PC,** for the slowest of seeds 1 to 100 (the old C24). A bar moves and Back cancels.
+- **The Meadow's five slices together: under 3 seconds of it** (guess).
+- On GitHub the test logs the time of every seed and fails only over **60 seconds** for one World, so a slow machine does not fail a good change. The 20 seconds are measured on the PC with `tools/world.py` when a slice is done, and the number goes into its report.
+- **A health rule:** of seeds 1 to 1,000, 950 or more pass at the first attempt. A slice that breaks this is not done.
