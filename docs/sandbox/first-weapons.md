@@ -311,6 +311,22 @@ The only weapon that is better **because** there are Blocks. Version 1 needs Blo
 
 **Who decides:** the Host owns the box: where it stands, when the tune starts, what it does to Mobs. **You are thrown by your own PC:** when you step on the lid, it starts the tune at once and tells the Host. If the Host already started one for a Mob, the earlier start counts. 0.90 s is long enough that both agree before the fist comes.
 
+**In detail.** By the Game Designer, 2026-12-24, for [#54](https://github.com/edisonmalasan/project-lantern/issues/54). First guesses.
+
+- **The baton** is 1.0 wide, in four directions, and does not repeat when held. It swings at the press. Still held 0.30 s after the press, the order goes out. A dash or a knockback before that: no order.
+- **Where the box goes:** on the flat top of a Firm Block, not on half Blocks, slopes or Platforms, at most 4 from your middle to the middle of its cell.
+  - **You point into the air:** the first Firm ground straight below that point.
+  - **You point into the ground:** the first free top straight above, at most 2 Blocks higher. Nobody points at the uppermost Block exactly.
+  - **Without a mouse:** the point 3 Blocks along your aim, or just before the first Block in the way, then as above. Aimed down, that is where you stand.
+  - **No such place:** a clonk, and it stays where it was.
+- **Its cell and the one above** must be free of Blocks, things, lamps and other boxes. While it stands there, nobody can place anything in its cell.
+- **What starts the tune:** a Mob whose body is at most 1.5 from one of its sides, at the height of the box, with no Block between; or anybody, player or Mob, whose feet are on the lid and who is not on the way up.
+- **Whom the fist hits** is settled when the tune ends. Somebody on the lid: only straight up, and all on it fly. Nobody: towards the nearest Mob within 2.5, and every Mob within 2.5 on that side. No Mob left: it punches the air. It sulks each time. A Block in between stops the fist.
+- **Moved during the tune:** no fist. A sulk goes on when it is moved, so there is never more than one fist in 3 s.
+- **A tune that a player's PC began** counts if the news is at most 1 s old, the sulk was over at that time, and the Host sees that player within 2 Blocks of the lid. Otherwise that PC stops it.
+- **The ground dug away:** it falls to the next thing it can stand on, also a Platform. The tune stops, a sulk goes on. Nothing below, or no free cell there: back to you.
+- **It stays** when you fall or walk away: friends can still jump with it. **It comes back** when you leave or drop out, at a restart, when the World closes, when you no longer carry the Grumpy Box, and when you give its helper key to another Helper.
+
 **Fun if** somebody asks a friend to "stand just there".
 
 ## 10. Doorknocker
@@ -331,6 +347,13 @@ Old Hush's own weapon. Nobody can make it, so nobody has it before winning. **In
 | **Own tests** | Host knocks twice, Guest once: open. 1.1 s between two: not open. +25% for both players and for a Helper. Old Hush: 1.5 s, and not again for 5 s. Knocks on the Clapper and the Bell count as one target |
 | **Version 1** | Knocks, door, Open. It is the first lasting effect, so its small round picture beside the health is part of it |
 | **Version 2** | The pulled friend as the third knock |
+
+**In detail.** By the Game Designer, 2026-12-24, for [#54](https://github.com/edisonmalasan/project-lantern/issues/54). First guesses.
+
+- **A quarter more** is worked out for each hit, halves rounded up: 9 becomes 11, 10 becomes 13, 35 becomes 44, 38 becomes 48. The third knock itself is not raised, the hits after it are.
+- **"Within 1 s of the last"** goes by when each swing began, not by when the news arrived. So a Guest loses nothing to the connection.
+- **For 5 s after it opened** knocks count for nothing. After that, counting begins at one.
+- **On a house door** a knock is the same as using the door, with the same rights, **but it only opens and never shuts.** Otherwise a held button would make it flap four times a second.
 
 **Fun if** the friend waits for the third knock before swinging the Street Lamp.
 
