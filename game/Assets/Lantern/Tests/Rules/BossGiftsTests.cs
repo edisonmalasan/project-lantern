@@ -116,7 +116,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((ItemKind.None, 8), (gift.Settled, gift.Material));
             Assert.IsEmpty(gifts.Cards);
             Assert.AreEqual(ItemKind.None, gifts.Settle(Nothing));
-            StringAssert.Contains("whoever owns both gets 8 bell bronze more", Sheets.Read("docs/sandbox/bosses-and-their-weapons.md"));
+            StringAssert.Contains("whoever has both gets 8 bell bronze more", Sheets.Read("docs/sandbox/bosses-and-their-weapons.md"));
         }
 
         [Test]
