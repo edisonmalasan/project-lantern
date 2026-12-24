@@ -37,10 +37,10 @@ namespace Lantern.Tests.Rules
 
         /// <summary>How a World's file ends in which nobody has found or touched anything and nothing lies loose, before the check number.</summary>
         private static readonly byte[] NoFinds = new[] { new WorldFinds().Pack(), new LooseItems().Pack(), new LastLamps().Pack() }
-            .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part)).ToArray();
+            .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part)).Concat(new byte[3]).ToArray();
 
-        /// <summary>Where the Plan ends in such a file.</summary>
-        private static int EndOfPlan(byte[] file) => file.Length - 4 - NoFinds.Length;
+        /// <summary>Where the Plan ends in such a file. Each fixed place behind it has 9 bytes.</summary>
+        private static int EndOfPlan(byte[] file, int places = 0) => file.Length - 4 - NoFinds.Length - 9 * places;
 
         private static byte[] Changed(byte[] file, Action<byte[]> change)
         {
@@ -351,7 +351,7 @@ namespace Lantern.Tests.Rules
             byte[] file = disk.Files[Name], seed = BitConverter.GetBytes(Seed);
             int at = Enumerable.Range(0, file.Length - 8).Last(i => file[i] == seed[0] && file.Skip(i).Take(8).SequenceEqual(seed));
             // Behind the last find are two Spots. It is a kind, a Spot and a size.
-            int lastFind = EndOfPlan(file) - 16 - 13;
+            int lastFind = EndOfPlan(file, places: 1) - 16 - 13;
             Assert.AreEqual((byte)made.Plan.Finds.Last().Kind, file[lastFind]);
 
             void IsDamaged(string what, Action<byte[]> change)
@@ -415,6 +415,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Fields(expected.Plan), Fields(opened.Plan));
             Assert.AreEqual(BlockKind.Stone, opened.World[new Spot(59, 0)].Kind);
             Assert.AreEqual(17, opened.World.SkyFrom);
+            LandFactsTests.AssertIsAllSunkCity(opened.World);
         }
 
         private static void IsDamaged(byte[] file, string what)

@@ -90,7 +90,7 @@ namespace Lantern.Tests.Rules
         private static IEnumerable<byte> Part(byte[] record) => BitConverter.GetBytes(record.Length).Concat(record);
 
         /// <summary>What versions 4 and 5 added, with nothing in it: to a World, and to a character.</summary>
-        private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).ToArray(),
+        private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).Concat(Part(new LastLamps().Pack())).Concat(new byte[3]).ToArray(),
             NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4]).ToArray();
 
         private static byte[] Closed(byte[] bytes)
@@ -196,7 +196,7 @@ namespace Lantern.Tests.Rules
             }
 
             byte[] backup = disk.Files[Main + ".bak"];
-            disk.Files[Main + ".bak"] = FromVersion(backup, 6);
+            disk.Files[Main + ".bak"] = FromVersion(backup, 7);
             Assert.AreEqual(SaveRefusal.NewerGame, Listed().Refusal);
 
             foreach (string name in disk.Files.Keys.ToArray())
@@ -692,7 +692,7 @@ namespace Lantern.Tests.Rules
                 var saves = new Saves(disk);
                 SavedCharacter mine = saves.OpenCharacter(Id).It;
                 // Something is behind what this version knows, as rule 6 says.
-                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 6, 1, 2, 3);
+                disk.Files[Main + ending] = FromVersion(disk.Files[Main], 7, 1, 2, 3);
                 int steps = disk.Steps.Count;
 
                 Refused(SaveRefusal.NewerGame, () => saves.OpenCharacter(Id), ending);
@@ -763,6 +763,30 @@ namespace Lantern.Tests.Rules
                 + "ObjectKind None Start Tree ScrapHeap Glowbud OldBed Lampcap FlatStone Pot SpareFlame StreetLamp PipeMouth"
                 + " Chest Lamp Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper; "
                 + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth",
+            // The lands of fixed places.
+            "ItemKind Stone:1:999 Rubble:1:999 Silt:1:999 Timber:1:999 BrassOre:2:999 Lamp:1:999 StrayHand:1:99 HardStone:1:999 ColdIronOre:3:999"
+                + " FlatStone:1:999 CandleWax:1:999 BedSpring:1:999 LampOil:1:999 Lampcap:1:999 Scrap:1:999"
+                + " SnipperIron:2:999 LeadPipe:2:999 SiltPearl:2:999 PaperWing:2:999 Button:2:999 Felt:1:999"
+                + " ThreadWax:2:999 BellBronze:3:999 Workbench:1:99 Platform:1:999 Springbow:1:99"
+                + " PocketCandle:1:99 WalkingKettle:1:99 NineSkips:1:99 Chest:1:99 Door:1:99 Table:1:99"
+                + " Chair:1:99 Bed:2:99 PracticeDummy:1:99 Forge2:1:99 BrassBar:2:999 Glass:1:999 Brick:1:999"
+                + " Hook:2:99 LampPost:2:99 PaperLantern:2:99 PearlLamp:2:99 SnipperAxe:2:99"
+                + " SnipperHammer:2:99 RopeShot:2:999 BellPick:3:99 Popper:2:99 DinnerBell:2:99 ScrapPick:1:99 Axe:1:99 StreetLamp:2:99 LowNote:2:99 GrumpyBox:2:99 FeltSoles:1:99 SecondKnot:2:99 SpareFuse:2:99 PorchLight:2:99 ButtonMice:2:99 LamplighterCage:2:99; "
+                + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding Beaming Muffled Generous; "
+                + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre HouseTimber Brick Glass; "
+                + "WallKind None Stone; "
+                + "BlockShape Full RisesRight RisesLeft CeilingRisesRight CeilingRisesLeft Half Platform; "
+                + "Sickness None Hush Crumble Hurry; "
+                + "marks 15; "
+                + "stages 8; "
+                + "parts 6 8 32; "
+                + "places 48; "
+                + "name 32; "
+                + "World 40000000; "
+                + "ObjectKind None Start Tree ScrapHeap Glowbud OldBed Lampcap FlatStone Pot SpareFlame StreetLamp PipeMouth"
+                + " Chest Lamp Hook Workbench Forge2 Door Table Chair Bed PracticeDummy LampPost PaperLantern PearlLamp DinnerBell Popper; "
+                + "FindKind Start Lamp Hook Tree ScrapHeap Glowbud Bed Lampcap FlatStone Pot Chest SpareFlame StreetLamp PipeMouth; "
+                + "LandKind None Caverns LongMeadow SunkCity OpenSky",
         };
 
         [Test]
@@ -779,7 +803,7 @@ namespace Lantern.Tests.Rules
                 "places " + Bag.Places,
                 "name " + Saved.LongestName,
                 "World " + Internal(typeof(World), "MostBlocks"),
-                Names<ObjectKind>(), Names<FindKind>());
+                Names<ObjectKind>(), Names<FindKind>(), Names<LandKind>());
 
             Assert.AreEqual(Known.Length - 1, Saves.KnownKinds);
             Assert.AreEqual(Known[Saves.KnownKinds], now);
@@ -940,7 +964,7 @@ namespace Lantern.Tests.Rules
             string name = Id.ToString("N") + ".world";
             byte[][] parts = saved.World.Chunks.Select(chunk => saved.World.Pack(chunk)).Select(part => BitConverter.GetBytes(part.Length).Concat(part).ToArray()).ToArray();
             byte[] file = disk.Files[name];
-            byte[] nothingElse = new byte[2 + 2 + 4 + 1].Concat(NoFinds).ToArray(); // no visits, the sky from row 0, no objects, no Plan, no finds, nothing loose, no last lamps
+            byte[] nothingElse = new byte[2 + 2 + 4 + 1].Concat(NoFinds).ToArray(); // no visits, the sky from row 0, no objects, no Plan, no finds, nothing loose, no last lamps, the ground from row 0, no fixed places
             IEnumerable<byte> start = file.Take(file.Length - 4 - nothingElse.Length - parts.Sum(part => part.Length));
             Assert.AreEqual(file, Closed(start.Concat(parts.SelectMany(part => part)).Concat(nothingElse).ToArray()), "This is how a World is written.");
 
@@ -1040,6 +1064,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((new Stack(ItemKind.Stone, 12), true), (character.It.Bag[3], character.It.Bag.IsFavourite(3)));
             Assert.AreEqual(("Old Harbour", 3661L, OpenedAs.Fine, Evening), (world.It.Name, world.It.SecondsPlayed, world.As, world.SavedAt));
             AssertSame(SmallWorld().World, world.It.World);
+            LandFactsTests.AssertIsAllSunkCity(world.It.World);
             Assert.AreEqual(Guid.Empty, character.It.Visit);
             Assert.AreEqual(Entered.AsBrought, world.It.Visits.Enter(character.It, Other), "Nobody visited it.");
             Assert.IsEmpty(world.It.Objects.All);
@@ -1066,6 +1091,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((new Stack(ItemKind.Stone, 12), true), (character.Bag[3], character.Bag.IsFavourite(3)));
             Assert.AreEqual(("Old Harbour", 3661L), (world.Name, world.SecondsPlayed));
             AssertSame(SmallWorld().World, world.World);
+            LandFactsTests.AssertIsAllSunkCity(world.World);
             Assert.IsEmpty(world.Objects.All);
             Assert.IsNull(world.Plan);
             character.Bag.Put(3, default);

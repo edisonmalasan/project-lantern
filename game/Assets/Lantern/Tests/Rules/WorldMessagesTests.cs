@@ -133,6 +133,32 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void HostAndGuestCountTheSameLandWhateverIsDugAndPlaced()
+        {
+            const LandKind Whitewood = (LandKind)101;
+            var table = new LandTable(new Land(Whitewood, LandLine.Large, 300, new[] { BlockKind.Silt }));
+            // They stand 47 rows over the lowest ground: the window lies as far below them as it ever does.
+            truth.LowestGround = Ground - 47;
+            truth.Fix(LandKind.SunkCity, new Area(10, 20, 30, 40));
+            for (int i = 0; i < 299; i++)
+                truth[new Spot(136 + i % 49, Ground - 60 + i / 49)] = new Block(BlockKind.Silt);
+            Pc reed = Joined(1);
+            var spot = new Spot(160, Ground);
+            var shown = new LandShown(reed.Guest.World, reed.Guest.Objects, reed.Guest.Ground, table);
+
+            Assert.AreEqual((Ground - 47, "SunkCity (10, 20) to (39, 59)"), (reed.Guest.World.LowestGround, reed.Guest.World.FixedPlaces.Single().ToString()));
+            Assert.AreEqual(new LandHere(LandKind.LongMeadow), shown.Look(spot), "all of the window has arrived");
+            Assert.AreEqual(new LandHere(LandKind.LongMeadow), table.At(truth, objects, spot));
+
+            truth[new Spot(184, Ground - 60 + 32)] = new Block(BlockKind.Silt);
+            host.Changed(new Spot(184, Ground - 60 + 32));
+            Play(1);
+
+            Assert.AreEqual(new LandHere(Whitewood), table.At(truth, objects, spot));
+            Assert.AreEqual(new LandHere(Whitewood), shown.Look(spot));
+        }
+
+        [Test]
         public void TheBagThatTheWorldKeptComesBackWithThem()
         {
             Pc reed = Joined(1);
