@@ -1,0 +1,310 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// Everything that stands in one World and is no Block, found by any of its Spots. The Host's list is the true
+    /// one; a Guest has a copy. It knows what is where and what holds it. Who may change it is ObjectHost's to say.
+    /// Use it from one thread.
+    /// </summary>
+    public sealed class WorldObjects
+    {
+        private readonly World world;
+        private readonly Dictionary<Spot, WorldObject> bySpot = new Dictionary<Spot, WorldObject>();
+
+        public WorldObjects(World world) => this.world = world ?? throw new ArgumentNullException(nameof(world));
+
+        /// <summary>
+        /// What the World maker strewed, each thing at its Spot. Throws if two share one, which no World that passed
+        /// its checks has.
+        /// </summary>
+        public static WorldObjects Of(World world, WorldPlan plan)
+        {
+            var objects = new WorldObjects(world);
+            foreach (Find find in (plan ?? throw new ArgumentNullException(nameof(plan))).Finds)
+                objects.Put(ObjectOf(find));
+            return objects;
+        }
+
+        /// <summary>For the World maker's checks: false, and nothing put, if there is no room for it.</summary>
+        internal bool TryPut(Find find)
+        {
+            WorldObject it = ObjectOf(find);
+            bool fits = HasRoomFor(it);
+            if (fits)
+                Put(it);
+            return fits;
+        }
+
+        private static WorldObject ObjectOf(Find find) => new WorldObject(KindOf(find.Kind), find.Spot, find.Size);
+
+        private static ObjectKind KindOf(FindKind find) => find switch
+        {
+            FindKind.Start => ObjectKind.Start,
+            FindKind.Lamp => ObjectKind.Lamp,
+            FindKind.Hook => ObjectKind.Hook,
+            FindKind.Tree => ObjectKind.Tree,
+            FindKind.ScrapHeap => ObjectKind.ScrapHeap,
+            FindKind.Glowbud => ObjectKind.Glowbud,
+            // It keeps one Spot free and gives springs. The bed of a player is another one, and wider.
+            FindKind.Bed => ObjectKind.OldBed,
+            FindKind.Lampcap => ObjectKind.Lampcap,
+            FindKind.FlatStone => ObjectKind.FlatStone,
+            FindKind.Pot => ObjectKind.Pot,
+            FindKind.Chest => ObjectKind.Chest,
+            FindKind.SpareFlame => ObjectKind.SpareFlame,
+            FindKind.StreetLamp => ObjectKind.StreetLamp,
+            FindKind.PipeMouth => ObjectKind.PipeMouth,
+            _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
+        };
+
+        /// <summary>Each object once.</summary>
+        public IEnumerable<WorldObject> All => bySpot.Where(pair => pair.Key == pair.Value.Spot).Select(pair => pair.Value);
+
+        /// <summary>The object that has this Spot, or null.</summary>
+        public WorldObject this[Spot spot] => bySpot.TryGetValue(spot, out WorldObject there) ? there : null;
+
+        /// <summary>
+        /// Puts it there, whether or not anything holds it: for the World maker, for loading and for a Guest's copy.
+        /// Throws if one of its Spots is taken by another object or outside the World.
+        /// </summary>
+        public void Put(WorldObject it)
+        {
+            if (it == null)
+                throw new ArgumentNullException(nameof(it));
+            if (!HasRoomFor(it))
+                throw new ArgumentException($"There is no room for {it}.", nameof(it));
+            foreach (Spot spot in it.Spots)
+                bySpot.Add(spot, it);
+        }
+
+        private bool HasRoomFor(WorldObject it) => it.Spots.All(spot => world.Contains(spot) && !bySpot.ContainsKey(spot));
+
+        /// <summary>
+        /// Whether this player may put such an object there, with its lowest left Spot at this one. others are all
+        /// other players and Mobs near by, never null. Whether they have such a thing is a question for the bag.
+        /// </summary>
+        public Refusal MayPlace(ObjectKind kind, Spot spot, Body player, IEnumerable<Body> others)
+        {
+            if (others == null)
+                throw new ArgumentNullException(nameof(others));
+            if (!ObjectType.IsKnown(kind) || ObjectType.Of(kind).Item == ItemKind.None)
+                return Refusal.CannotBePlaced;
+            ObjectType type = ObjectType.Of(kind);
+            Spot[] spots = WorldObject.SpotsOf(spot, type.Width, type.Height).ToArray();
+            if (!spots.Any(player.Reaches))
+                return Refusal.TooFar;
+            if (!spots.All(world.Contains))
+                return Refusal.Protected;
+            if (spots.Any(one => world[one].Kind != BlockKind.None || bySpot.ContainsKey(one)))
+                return Refusal.Taken;
+            if (!IsHeld(type, spot, type.Height))
+                return Refusal.NothingToHoldOn;
+            // It is shut at first. Everything else can be walked through.
+            if (kind == ObjectKind.Door && others.Append(player).Any(body => IsIn(body, spots)))
+                return Refusal.SomebodyThere;
+            return Refusal.None;
+        }
+
+        /// <summary>
+        /// For BlockHost and BlockGuess: no Block goes into an object, except into a pipe mouth, which that shuts. And
+        /// what carries a chest or anything the World maker set is not dug. The Block a Street Lamp lies in may be.
+        /// </summary>
+        public bool IsProtected(Spot spot)
+        {
+            if (world[spot].Kind == BlockKind.None)
+                return bySpot.TryGetValue(spot, out WorldObject there) && there.Kind != ObjectKind.PipeMouth;
+            return Beside(spot).Any(it => (it.IsOfTheWorld || it.Chest != null) && Carries(it, spot));
+        }
+
+        internal static bool IsIn(Body body, IEnumerable<Spot> spots) => spots.Any(spot => body.IsIn(spot, BlockShape.Full));
+
+        /// <summary>
+        /// Takes away what the World maker set to be used up: a tree that is felled, a pot that breaks. True only the
+        /// first time, so that it gives what it has once. Its ground is not protected any longer.
+        /// </summary>
+        public bool UseUp(Spot spot, ObjectKind seen)
+        {
+            WorldObject there = this[spot];
+            if (there == null || there.Kind != seen || !there.Type.IsUsedUp)
+                return false;
+            Remove(there);
+            return true;
+        }
+
+        /// <summary>So far away may a station or a chest be, in Blocks, to be of use.</summary>
+        private const float Near = 16f;
+
+        /// <summary>For Crafting: the stations near this player, each kind once. The Host asks from where it sees them.</summary>
+        public IEnumerable<ItemKind> StationsNear(Body player) =>
+            All.Where(it => it.Type.IsStation && Reaches(player, it, Near)).Select(it => it.Type.Item).Distinct();
+
+        /// <summary>For Crafting: the chests near this player, the nearest first.</summary>
+        public IEnumerable<Chest> ChestsNear(Body player) =>
+            All.Where(it => it.Chest != null && Reaches(player, it, Near))
+                .OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).Select(it => it.Chest);
+
+        // Of a chest, which has one Spot. Squared.
+        private static float Distance(Body player, WorldObject it)
+        {
+            float across = it.Spot.X + 0.5f - player.X, up = it.Spot.Y + 0.5f - player.Y;
+            return across * across + up * up;
+        }
+
+        /// <summary>For Light: all that shine. The Street Lamp only once it is dug out.</summary>
+        public IEnumerable<LightSource> Lights =>
+            from it in All
+            let top = Up(it.Spot, it.Height - 1)
+            where it.Type.Shines > 0 && world[top].Kind == BlockKind.None
+            select LightSource.Round(top, it.Type.Shines);
+
+        internal bool Reaches(Body player, WorldObject it, float distance) =>
+            it.Spots.Any(spot => player.IsWithin(distance, spot.X + 0.5f, spot.Y + 0.5f));
+
+        internal void Remove(WorldObject it)
+        {
+            foreach (Spot spot in it.Spots)
+                bySpot.Remove(spot);
+        }
+
+        /// <summary>
+        /// The Block at this Spot has gone, however that came. What a player had put there and what has lost its hold
+        /// by it becomes a loose Item. A chest and what the World maker set stay, whatever happens to their ground.
+        /// </summary>
+        public IReadOnlyList<Drop> LetGo(Spot spot, LooseItems loose) => Beside(spot)
+            .Where(it => !it.IsOfTheWorld && it.Chest == null && !IsHeld(it.Type, it.Spot, it.Height)).ToList()
+            .ConvertAll(it => Fall(it, loose));
+
+        /// <summary>Out of the World and among the loose Items, in one step.</summary>
+        internal Drop Fall(WorldObject it, LooseItems loose)
+        {
+            Remove(it);
+            return new Drop(loose.Add(new Stack(it.Thing, 1)), it.Spot);
+        }
+
+        /// <summary>
+        /// Those that belong to this Chunk, as bytes for a Guest. An object over the edge of two Chunks belongs to the
+        /// one with its lowest left Spot.
+        /// </summary>
+        public byte[] Pack(Chunk chunk) => PackedObjects.Write(In(chunk), withNames: false);
+
+        /// <summary>
+        /// For a Guest: makes the objects of this Chunk what the bytes say. Whatever else stands in their way is of a
+        /// Chunk that this PC has not heard of for longer, and goes. Throws InvalidDataException, and changes nothing,
+        /// if they are damaged, made by a newer game, over the edge of the World or in each other's way. A chest that
+        /// stands there before and after stays the same Chest, for somebody may have it open.
+        /// </summary>
+        public void Unpack(Chunk chunk, byte[] packed)
+        {
+            Replace(chunk, Read(chunk, packed));
+        }
+
+        /// <summary>The first half of Unpack: it may throw, and changes nothing.</summary>
+        internal List<WorldObject> Read(Chunk chunk, byte[] packed)
+        {
+            List<WorldObject> read = PackedObjects.Read(chunk, packed);
+            var taken = new HashSet<Spot>();
+            foreach (WorldObject it in read)
+                if (!it.Spots.All(spot => world.Contains(spot) && taken.Add(spot)))
+                    throw new InvalidDataException($"There is no room for {it}.");
+            return read;
+        }
+
+        /// <summary>The second half, which never throws.</summary>
+        internal void Replace(Chunk chunk, List<WorldObject> read)
+        {
+            List<WorldObject> before = In(chunk).ToList();
+            before.ForEach(Remove);
+            foreach (Spot spot in read.SelectMany(it => it.Spots).Where(bySpot.ContainsKey))
+                Remove(bySpot[spot]);
+            foreach (WorldObject it in read)
+            {
+                Chest there = it.Chest == null ? null : before.Find(old => old.Spot == it.Spot)?.Chest;
+                Put(there == null ? it : new WorldObject(it, there));
+            }
+        }
+
+        private IEnumerable<WorldObject> In(Chunk chunk) => WorldObject.SpotsOf(chunk.Corner, Chunk.Size, Chunk.Size)
+            .Where(spot => this[spot]?.Spot == spot).Select(spot => this[spot]);
+
+        /// <summary>
+        /// For the World's file, all as it is now: how many Chunks have any, and of each its column, its row and its
+        /// objects.
+        /// </summary>
+        internal void WriteAll(BinaryWriter writer)
+        {
+            var chunks = All.GroupBy(it => Chunk.Of(it.Spot)).OrderBy(group => group.Key.Y).ThenBy(group => group.Key.X).ToList();
+            writer.Write(chunks.Count);
+            foreach (IGrouping<Chunk, WorldObject> chunk in chunks)
+            {
+                writer.Write((ushort)chunk.Key.X);
+                writer.Write((ushort)chunk.Key.Y);
+                SaveFile.WritePart(writer, PackedObjects.Write(chunk, withNames: true));
+            }
+        }
+
+        /// <summary>For a World that is being opened and has no objects yet. Throws if there is no room for one.</summary>
+        internal void ReadAll(BinaryReader reader)
+        {
+            (int Y, int X) last = (-1, -1);
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                int x = reader.ReadUInt16(), y = reader.ReadUInt16();
+                // Each Chunk once, in order.
+                if ((y, x).CompareTo(last) <= 0)
+                    throw new InvalidDataException($"The objects of Chunk ({x}, {y}) come too late.");
+                var chunk = new Chunk(x, y);
+                if (!world.Contains(chunk.Corner))
+                    throw new InvalidDataException($"Chunk ({x}, {y}) is not in this World.");
+                foreach (WorldObject it in PackedObjects.Read(chunk, SaveFile.ReadPart(reader)))
+                    Put(it);
+                last = (y, x);
+            }
+        }
+
+        /// <summary>Those that touch this Spot from a side, above or below, each once.</summary>
+        private IEnumerable<WorldObject> Beside(Spot spot) =>
+            Around(spot).Select(one => this[one]).Where(it => it != null).Distinct();
+
+        private static Spot[] Around(Spot spot) => new[] { Up(spot, -1), Up(spot, 1), Across(spot, -1), Across(spot, 1) };
+
+        private static Spot Up(Spot spot, int by) => new Spot(spot.X, spot.Y + by);
+        private static Spot Across(Spot spot, int by) => new Spot(spot.X + by, spot.Y);
+
+        /// <summary>Whether all it needs is there. A platform is ground, but nothing hangs from it or on its side.</summary>
+        private bool IsHeld(ObjectType type, Spot spot, int height)
+        {
+            Spot[] below = WorldObject.SpotsOf(Up(spot, -1), type.Width, 1).ToArray();
+            Spot[] above = WorldObject.SpotsOf(Up(spot, height), type.Width, 1).ToArray();
+            return type.Hold switch
+            {
+                Hold.Ground => below.All(IsGround),
+                Hold.Above => above.All(IsSolid),
+                Hold.GroundAndAbove => below.All(IsGround) && above.All(IsSolid),
+                Hold.Anything => HasWall(spot) || Around(spot).Any(IsSolid),
+                _ => IsSolid(Across(spot, -1)) || IsSolid(Across(spot, type.Width))
+            };
+        }
+
+        /// <summary>Whether this Block, which touches it, is one of those that hold it.</summary>
+        private bool Carries(WorldObject it, Spot block)
+        {
+            bool isBelow = block.Y < it.Spot.Y, isAbove = block.Y >= it.Spot.Y + it.Height;
+            return it.Type.Hold switch
+            {
+                Hold.Ground => isBelow,
+                Hold.Above => isAbove,
+                Hold.GroundAndAbove => isBelow || isAbove,
+                Hold.Anything => !HasWall(it.Spot) && IsSolid(block),
+                _ => !isBelow && !isAbove && IsSolid(block)
+            };
+        }
+
+        private bool HasWall(Spot spot) => world[spot].Wall != WallKind.None;
+        private bool IsGround(Spot spot) => world[spot].CarriesFeet;
+        private bool IsSolid(Spot spot) => world[spot].IsSolid;
+    }
+}

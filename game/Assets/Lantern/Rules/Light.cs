@@ -245,11 +245,11 @@ namespace Lantern.Rules
         private void Read(Spot spot, out int takes, out int glows, out int daylight)
         {
             Block block = world[spot];
-            // A Block takes the same whatever its shape. A Platform or one that is switched off lets light through.
+            // A Block takes the same whatever its shape. A Platform, Glass or one that is switched off lets light through.
             bool open = !block.IsSolid;
             glows = glow[(int)block.Kind];
             // What glows takes what air takes, or it would be in its own way.
-            takes = open || glows > 0 ? Air : Solid;
+            takes = open || block.Kind == BlockKind.Glass || glows > 0 ? Air : Solid;
             // Daylight is born in open air: nothing in front, no back wall behind.
             daylight = open && block.Wall == WallKind.None && spot.Y >= skyFrom ? sky : 0;
         }

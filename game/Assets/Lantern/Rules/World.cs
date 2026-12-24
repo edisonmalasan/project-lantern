@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace Lantern.Rules
 {
@@ -15,6 +16,7 @@ namespace Lantern.Rules
 
         public readonly int Width, Height;
 
+        private int skyFrom;
         private readonly int chunksWide, chunksHigh;
         private readonly Block[] blocks;
         private readonly int[] versions;
@@ -40,6 +42,49 @@ namespace Lantern.Rules
             chunksHigh = last.Y + 1;
             versions = new int[chunksWide * chunksHigh];
             Array.Fill(versions, 1);
+        }
+
+        /// <summary>
+        /// The lowest row that sees the sky, for Light and ViewBehind. At Height there is no sky at all. The World maker
+        /// sets it once, for nobody can work it out again when players have dug.
+        /// </summary>
+        public int SkyFrom
+        {
+            get => skyFrom;
+            set => skyFrom = value >= 0 && value <= Height
+                ? value
+                : throw new ArgumentOutOfRangeException(nameof(value), value, $"The sky begins in a row from 0 to {Height}.");
+        }
+
+        private const int FactsBytes = 6;
+
+        /// <summary>
+        /// What a Guest must know of the World before its first Chunk: width, height and where the sky begins. The Host
+        /// sends it once to everybody who joins.
+        /// </summary>
+        public byte[] PackFacts()
+        {
+            var facts = new byte[FactsBytes];
+            BitConverter.GetBytes((ushort)Width).CopyTo(facts, 0);
+            BitConverter.GetBytes((ushort)Height).CopyTo(facts, 2);
+            BitConverter.GetBytes((ushort)SkyFrom).CopyTo(facts, 4);
+            return facts;
+        }
+
+        /// <summary>
+        /// On a Guest's PC: the World those facts are about, still full of air. Throws InvalidDataException if there can
+        /// be no such World.
+        /// </summary>
+        public static World FromFacts(byte[] facts)
+        {
+            if (facts == null)
+                throw new ArgumentNullException(nameof(facts));
+            if (facts.Length != FactsBytes)
+                throw new InvalidDataException($"The facts about a World are {FactsBytes} bytes, not {facts.Length}.");
+            int width = BitConverter.ToUInt16(facts, 0), height = BitConverter.ToUInt16(facts, 2), sky = BitConverter.ToUInt16(facts, 4);
+            if (!CanBe(width, height) || sky > height)
+                throw new InvalidDataException($"There is no World of {width} x {height} with the sky from row {sky}.");
+            return new World(width, height) { SkyFrom = sky };
         }
 
         /// <summary>Whether the constructor would take this size.</summary>

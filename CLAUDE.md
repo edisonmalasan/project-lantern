@@ -142,12 +142,22 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
+### Objects in the World
+
+Everything that stands in a World and is no Block is a `WorldObject` in its `WorldObjects`: what the World maker set and what players put down. What is true for each kind is in the table in `ObjectType.cs`. The game does not show them yet.
+
+- Only the Host decides: `ObjectHost` for putting down, taking away and doors, `BlockHost` for digging. Give `BlockHost` the objects and the `LooseItems`, or nothing drops.
+- `new SavedWorld(id, name, made)` makes a new World with its objects and Plan.
+- A Guest gets the objects with their Chunk. After any change among them, also in a chest, send `WorldObjects.Pack(chunk)` to those who have that Chunk; their PC calls `ArrivedChunks.ReceiveObjects`.
+- The numbers behind `ObjectKind` and the bytes of `PackedObjects` are in saved Worlds: add new kinds at the end.
+- A new character's bag comes from `Bag.ToStartWith()`. A better tool goes on by itself in `Bag.Add`.
+
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.
 
 - Every PC works it out for itself; it is never sent. Keep one `Light` for each rectangle looked at and call `Update` with the rectangle, every `LightSource` and how far daylight reaches (`Light.DaylightInTheBright` or `DaylightInTheDim`). It sees what was dug or placed by itself, and returns the rectangle to draw again.
-- Give it `skyFrom`, the lowest row of open sky, or a back wall missing deep down lets daylight in.
+- Give it `skyFrom`, the lowest row of open sky (`World.SkyFrom`, set by the World maker, saved, and sent to a Guest with `World.PackFacts`), or a back wall missing deep down lets daylight in.
 - For drawing, take lamps and daylight apart: `LampsAt` and `DaylightAt`, the second divided by `OpenSky` when that is not 0. How the two become one colour is in `docs/sandbox/look.md`, "How bright a picture is shown". `light[spot]` is the stronger of the two, for rules.
 - How far things shine is in `LightSource` and `Light`. A lamp's 12 Blocks is decided, and it is the same in the Dim; the rest are guesses until somebody sees them on a screen.
 - Where Mobs may appear goes by the distance to lit lamps, not by brightness.

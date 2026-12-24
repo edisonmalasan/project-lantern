@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -11,6 +12,7 @@ namespace Lantern.Tests.Rules
         private static readonly Body[] Nobody = new Body[0];
 
         private World truth, mine;
+        private WorldObjects trueObjects, myObjects;
         private ArrivedChunks arrived;
 
         [SetUp]
@@ -19,7 +21,9 @@ namespace Lantern.Tests.Rules
             // 4 x 4 Chunks, the last ones only partly inside.
             truth = new World(120, 100);
             mine = new World(120, 100);
-            arrived = new ArrivedChunks(mine);
+            trueObjects = new WorldObjects(truth);
+            myObjects = new WorldObjects(mine);
+            arrived = new ArrivedChunks(mine, myObjects);
         }
 
         [Test]
@@ -32,6 +36,20 @@ namespace Lantern.Tests.Rules
 
             Assert.IsTrue(arrived.Has(new Chunk(1, 2)));
             Assert.AreEqual(truth[new Spot(40, 70)], mine[new Spot(40, 70)]);
+        }
+
+        [Test]
+        public void AGuestWhoComesLateGetsAPipeMouthWithTheBlockInIt()
+        {
+            var mouth = new Spot(40, 70);
+            truth[new Spot(39, 70)] = new Block(BlockKind.Stone);
+            trueObjects.Put(new WorldObject(ObjectKind.PipeMouth, mouth));
+            truth[mouth] = default(Block).Placed(BlockKind.Stone);
+
+            Arrive(new Chunk(1, 2));
+
+            Assert.AreEqual(truth[mouth], mine[mouth]);
+            Assert.AreEqual(ObjectKind.PipeMouth, myObjects[mouth].Kind);
         }
 
         [Test]
@@ -63,9 +81,9 @@ namespace Lantern.Tests.Rules
         public void ADamagedOrForgedChunkIsRefusedAndCountsForNothing()
         {
             truth[new Spot(5, 5)] = new Block(BlockKind.Stone);
-            byte[] damaged = truth.Pack(new Chunk(0, 0));
-            damaged[damaged.Length / 2]++;
-            byte[] ofAnotherWorld = new World(64, 64).Pack(new Chunk(0, 0));
+            byte[] damaged = Sent(new Chunk(0, 0));
+            damaged[10]++;
+            byte[] ofAnotherWorld = Joined(new World(64, 64).Pack(new Chunk(0, 0)), trueObjects.Pack(new Chunk(0, 0)));
             mine[new Spot(6, 6)] = new Block(BlockKind.Timber);
 
             Assert.Throws<InvalidDataException>(() => arrived.Receive(new Chunk(0, 0), damaged));
@@ -77,12 +95,64 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheObjectsOfAChunkComeWithIt()
+        {
+            var chunk = new Chunk(1, 2);
+            trueObjects.Put(new WorldObject(ItemKind.Forge2, new Spot(63, 70)));
+            trueObjects.Put(new WorldObject(ObjectKind.Pot, new Spot(70, 70)));
+
+            arrived.ReceiveObjects(chunk, trueObjects.Pack(chunk));
+            Assert.IsEmpty(myObjects.All, "never before it");
+            Arrive(chunk);
+            Assert.AreEqual(ObjectKind.Forge2, myObjects.All.Single().Kind);
+
+            trueObjects.Put(new WorldObject(ObjectKind.Pot, new Spot(50, 70)));
+            arrived.ReceiveObjects(chunk, trueObjects.Pack(chunk));
+            Assert.AreEqual(2, myObjects.All.Count());
+            Assert.Throws<InvalidDataException>(() => arrived.ReceiveObjects(chunk, trueObjects.Pack(chunk).Skip(1).ToArray()));
+            Assert.AreEqual(2, myObjects.All.Count());
+        }
+
+        [Test]
+        public void OfBlocksAndObjectsBothArriveOrNeither()
+        {
+            var chunk = new Chunk(0, 0);
+            truth[new Spot(5, 5)] = new Block(BlockKind.Stone);
+            trueObjects.Put(new WorldObject(ObjectKind.Pot, new Spot(6, 6)));
+            byte[] blocks = truth.Pack(chunk), objects = trueObjects.Pack(chunk), sent = Sent(chunk);
+            byte[] Broken(byte[] bytes)
+            {
+                var broken = (byte[])bytes.Clone();
+                broken[broken.Length - 1]++;
+                return broken;
+            }
+
+            foreach (byte[] wrong in new[]
+            {
+                Joined(Broken(blocks), objects), Joined(blocks, Broken(objects)), Joined(blocks, new byte[0]), Joined(new byte[0], objects),
+                new byte[0], new byte[3], BitConverter.GetBytes(-1).Concat(blocks).ToArray(), BitConverter.GetBytes(int.MaxValue).Concat(blocks).ToArray(),
+                BitConverter.GetBytes(blocks.Length + 1).Concat(blocks).ToArray(), sent.Append((byte)0).ToArray()
+            })
+            {
+                Assert.Throws<InvalidDataException>(() => arrived.Receive(chunk, wrong));
+                Assert.IsFalse(arrived.Has(chunk));
+                Assert.AreEqual(BlockKind.None, mine[new Spot(5, 5)].Kind);
+                Assert.IsEmpty(myObjects.All);
+            }
+            Assert.Throws<ArgumentNullException>(() => arrived.Receive(chunk, null));
+
+            arrived.Receive(chunk, sent);
+            Assert.AreEqual(BlockKind.Stone, mine[new Spot(5, 5)].Kind);
+            Assert.AreEqual(ObjectKind.Pot, myObjects.All.Single().Kind);
+        }
+
+        [Test]
         public void BytesOfAnotherChunkThanAnnouncedAreRefused()
         {
             truth[new Spot(40, 70)] = new Block(BlockKind.Stone);
             mine[new Spot(41, 70)] = new Block(BlockKind.Timber);
 
-            Assert.Throws<InvalidDataException>(() => arrived.Receive(new Chunk(0, 0), truth.Pack(new Chunk(1, 2))));
+            Assert.Throws<InvalidDataException>(() => arrived.Receive(new Chunk(0, 0), Sent(new Chunk(1, 2))));
 
             Assert.IsFalse(arrived.Has(new Chunk(0, 0)));
             Assert.IsFalse(arrived.Has(new Chunk(1, 2)));
@@ -95,7 +165,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AChunkThatComesAgainBringsWhatChangedMeanwhile()
         {
-            var sender = new ChunkSender(truth);
+            var sender = new ChunkSender(truth, trueObjects);
             var guest = new Body(48, 48, 0.8f, 0.8f);
             byte[] first = sender.Next(guest, 0, out Chunk chunk);
             arrived.Receive(chunk, first);
@@ -127,7 +197,7 @@ namespace Lantern.Tests.Rules
             if (refused)
                 truth[spot] = new Block(BlockKind.Timber);
 
-            byte[] before = truth.Pack(chunk);
+            byte[] before = Sent(chunk);
             BlockAnswer answer = host.Decide(1, request, player, Nobody);
             if (packedBefore)
             {
@@ -398,6 +468,11 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(0.8f, body.Height);
         }
 
-        private void Arrive(Chunk chunk) => arrived.Receive(chunk, truth.Pack(chunk));
+        private void Arrive(Chunk chunk) => arrived.Receive(chunk, Sent(chunk));
+
+        /// <summary>As ChunkSender sends it.</summary>
+        private byte[] Sent(Chunk chunk) => Joined(truth.Pack(chunk), trueObjects.Pack(chunk));
+
+        private static byte[] Joined(byte[] blocks, byte[] objects) => BitConverter.GetBytes(blocks.Length).Concat(blocks).Concat(objects).ToArray();
     }
 }

@@ -77,6 +77,7 @@ namespace Lantern.Rules
             LayOres(ChanceOf(9));
             StrewFinds(ChanceOf(10));
             CutSlopes();
+            world.SkyFrom = plan.SkyFrom;
         }
 
         private Chance ChanceOf(int step) => new Chance(seed, attempt, step);

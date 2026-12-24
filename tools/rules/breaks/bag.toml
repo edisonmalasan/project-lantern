@@ -135,7 +135,7 @@ new = 'if (most == -7)'
 [[break]]
 name = "air gives nothing"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = '''if (block.Kind != BlockKind.None)
+old = '''if (kind != BlockKind.None)
 '''
 new = '''if (true)
 '''
@@ -479,7 +479,7 @@ new = 'if (reader.ReadByte() == 0)'
 [[break]]
 name = "other format"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = 'if (version != Version)'
+old = 'if (version == 0 || version > Version)'
 new = 'if (false)'
 
 [[break]]

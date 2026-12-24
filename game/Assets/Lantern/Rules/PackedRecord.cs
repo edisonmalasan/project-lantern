@@ -76,6 +76,13 @@ namespace Lantern.Rules
             return count >= 0 ? count : throw new InvalidDataException($"There cannot be {count} of them.");
         }
 
+        /// <summary>What BinaryWriter wrote of a bool: 1 or 0. BinaryReader takes every other byte for a yes.</summary>
+        public static bool ReadYesOrNo(BinaryReader reader)
+        {
+            byte read = reader.ReadByte();
+            return read <= 1 ? read == 1 : throw new InvalidDataException($"{read} is neither yes nor no.");
+        }
+
         /// <summary>Somebody, or some World, and a Spot.</summary>
         public static void Write(BinaryWriter writer, Guid id, Spot spot)
         {
