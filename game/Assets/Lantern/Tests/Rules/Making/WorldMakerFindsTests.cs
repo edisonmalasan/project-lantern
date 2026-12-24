@@ -150,6 +150,22 @@ namespace Lantern.Tests.Rules
                         $"room in the nearer house at {x}");
         }
 
+        // With chests this near to each other, only the rule itself keeps two out of one chamber.
+        [Test]
+        public void AChamberHoldsOneChestHoweverNearChestsMayBe([Range(1, 8)] int seed)
+        {
+            WorldRecipe near = WorldRecipe.First;
+            near.ChestsApart = 1;
+
+            MadeWorld made = WorldMaker.Make(seed, near);
+
+            Assert.IsNotNull(made.World);
+            Spot[] chests = made.Plan.Finds.Where(find => find.Kind == FindKind.Chest).Select(find => find.Spot).ToArray();
+            Assert.AreEqual(8, chests.Length);
+            foreach (Chamber chamber in made.Plan.Chambers)
+                Assert.That(chests.Count(chamber.Inside.Contains), Is.LessThanOrEqualTo(1), $"in {chamber.Inside}");
+        }
+
         [Test]
         public void MostNearEntrancesLeadToAChest()
         {
