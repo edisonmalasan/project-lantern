@@ -124,7 +124,7 @@ Four rows of work. Each has files of its own, so two people rarely change the sa
 
 **Today, before anything else is merged, three can begin at once:** 2A, 2R and the first part of 2E.
 
-**One ticket belongs to step 1 and comes in between:** the second one of messages, for Mobs, the thread, weapons and Old Hush, after #61. What rows 3 and 4 send stands on it: 2L, 2M, 2O to 2T and 2W. Their rules need not wait.
+**One ticket belongs to step 1 and comes in between:** the second one of messages, for Mobs, the thread, weapons and Old Hush ([#63](https://github.com/edisonmalasan/project-lantern/issues/63)), after #61. What rows 3 and 4 send stands on it: 2L, 2M, 2O to 2T and 2W. Their rules need not wait.
 
 **What all bosses share is written once.** Whoever does 2L first makes `DangerStrip`, `GroundLine`, who fights and health for more players common to all bosses; 2W uses it. No copies.
 
