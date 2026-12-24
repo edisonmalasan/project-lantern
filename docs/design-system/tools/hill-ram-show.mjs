@@ -5,10 +5,10 @@
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rmSync, statSync, writeFileSync } from 'node:fs';
-import { crc32, deflateSync } from 'node:zlib';
+import { rmSync, statSync } from 'node:fs';
 import { writePng } from '../../sandbox/look/step-1/canvas.mjs';
 import { write } from '../../sandbox/look/words.mjs';
+import { moving } from './moving.mjs';
 import { Page, colour } from './raster.mjs';
 import { fromLinear, toLinear } from './sheet.mjs';
 import { Picture, clamp, copy, hexLab, lab, lay, move, sized, chain, smooth, unlab } from './painted.mjs';
@@ -78,13 +78,6 @@ function contactSheet(from) {
 }
 
 // ---------------------------------------------------------------- The moving picture
-const chunk = (type, data) => { const b = Buffer.alloc(12 + data.length); b.writeUInt32BE(data.length, 0); b.write(type, 4, 'latin1'); data.copy(b, 8); b.writeUInt32BE(crc32(b.subarray(4, 8 + data.length)) >>> 0, 8 + data.length); return b; };
-/** 256 colours that fit all pictures: the colours met, sorted into boxes that are halved where they spread most. */
-function palette(samples) {
-  const seen = new Map(); for (const v of samples) seen.set(v, (seen.get(v) ?? 0) + 1); const all = [...seen].map(([v, m]) => [(v >> 16 & 255), (v >> 8 & 255), v & 255, Math.sqrt(m)]), spread = l => { let best = [0, 0]; for (let k = 0; k < 3; k++) { let s = 0, w = 0, q = 0; for (const c of l) { s += c[k] * c[3]; w += c[3]; q += c[k] * c[k] * c[3]; } const v = (q - s * s / w) * [0.8, 1.2, 0.5][k]; if (v > best[0]) best = [v, k, s / w]; } return best; };
-  const boxes = [{ l: all, s: spread(all) }]; while (boxes.length < 256) { boxes.sort((a, b) => b.s[0] - a.s[0]); const { l, s: [v, k, middle] } = boxes[0]; if (!v) break; const a = l.filter(c => c[k] <= middle), b = l.filter(c => c[k] > middle); if (!a.length || !b.length) break; boxes.splice(0, 1, { l: a, s: spread(a) }, { l: b, s: spread(b) }); }
-  return boxes.map(({ l }) => { const w = l.reduce((s, c) => s + c[3], 0); return [0, 1, 2].map(k => Math.round(l.reduce((s, c) => s + c[k] * c[3], 0) / w)); });
-}
 function movie(only) {
   const W = 1152, H = 616, PER = 154, FLOOR = 540, RATE = 20, frames = film(RATE), last = frames.at(-1).x, T = TIMES; // The camera stands while the ram walks, goes with it when it trots, and stands again while it warns.
   const KEYS = [[0, 0], [T.walk, 0], [T.walk + T.change + 0.5, 1], [T.walk + T.change + T.trot, 1], [T.walk + T.change + T.trot + T.stop + T.stand, 2], [T.walk + T.change + T.trot + T.stop + T.stand + T.warn, 2], [T.walk + T.change + T.trot + T.stop + T.stand + T.warn + 0.35, 3], [T.walk + T.change + T.trot + T.stop + T.stand + T.warn + T.rush + T.brake + 0.2, 4], [99, 4]], SPOTS = [0, 3.9, 3.1, 4.1, 3.2];
@@ -100,12 +93,6 @@ function movie(only) {
     const b = Buffer.alloc(W * H * 3); for (let y = 0; y < H; y++) for (let u = 0; u < W; u++) { const o = (y * W + u) * 4, q = (y * W + u) * 3, m = (BAYER[(y & 3) * 4 + (u & 3)] / 16 - 0.47) * 3.4; for (let k = 0; k < 3; k++) b[q + k] = clamp(Math.round(255 * fromLinear(clamp(page.p[o + k])) + m), 0, 255); } return b;
   };
   if (only) { shots.push(...only.map(shoot)); const cols = 2, q = { width: W * cols, height: H * Math.ceil(only.length / cols) }; q.data = Buffer.alloc(q.width * q.height * 4, 255); shots.forEach((b, i) => { for (let y = 0; y < H; y++) for (let u = 0; u < W; u++) b.copy(q.data, ((Math.floor(i / cols) * H + y) * q.width + (i % cols) * W + u) * 4, (y * W + u) * 3, (y * W + u) * 3 + 3); }); const to = process.env.OUT; writePng(to, q, 3); say(to); return; }
-  // The colours come from every eighth picture; then one picture after another is drawn, packed and forgotten. All at once would need 350 MB.
-  const samples = []; pictures.filter(i => i % 8 === 4).forEach(i => { const b = shoot(i); for (let p = i * 7 % 23; p < W * H; p += 23) samples.push((b[p * 3] & 252) << 16 | (b[p * 3 + 1] & 252) << 8 | b[p * 3 + 2] & 252); }); const table = palette(samples), known = new Int16Array(1 << 18).fill(-1);
-  const index = (R, V, Q) => { const key = (R >> 2) << 12 | (V >> 2) << 6 | Q >> 2; if (known[key] < 0) { let best = 1e9; table.forEach((c, i) => { const d = 0.8 * (c[0] - R) ** 2 + 1.2 * (c[1] - V) ** 2 + 0.5 * (c[2] - Q) ** 2; if (d < best) { best = d; known[key] = i; } }); } return known[key]; };
-  const head = Buffer.alloc(13); head.writeUInt32BE(W, 0); head.writeUInt32BE(H, 4); head.set([8, 3, 0, 0, 0], 8); const parts2 = [Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head)], act = Buffer.alloc(8); act.writeUInt32BE(pictures.length, 0); parts2.push(chunk('acTL', act), chunk('PLTE', Buffer.from(table.flat()))); let before = null, order = 0;
-  pictures.forEach(i => { const b = shoot(i), now = Buffer.alloc(W * H); for (let p = 0; p < W * H; p++) now[p] = index(b[p * 3], b[p * 3 + 1], b[p * 3 + 2]); let l = 0, t = 0, rr = W, bb = H; if (before) { l = W; t = H; rr = 0; bb = 0; for (let y = 0; y < H; y++) for (let u = 0; u < W; u++) if (now[y * W + u] !== before[y * W + u]) { l = Math.min(l, u); rr = Math.max(rr, u + 1); t = Math.min(t, y); bb = Math.max(bb, y + 1); } if (rr <= l) [l, t, rr, bb] = [0, 0, 1, 1]; }
-    const w = rr - l, h = bb - t, raw = Buffer.alloc((w + 1) * h); for (let y = 0; y < h; y++) now.copy(raw, y * (w + 1) + 1, (t + y) * W + l, (t + y) * W + rr); const ctl = Buffer.alloc(26); [order++, w, h, l, t].forEach((v, k) => ctl.writeUInt32BE(v, k * 4)); ctl.writeUInt16BE(i === pictures.length - 1 ? 6 : 1, 20); ctl.writeUInt16BE(RATE, 22); parts2.push(chunk('fcTL', ctl)); const data = deflateSync(raw, { level: 9 }); if (i) { const s = Buffer.alloc(4); s.writeUInt32BE(order++, 0); parts2.push(chunk('fdAT', Buffer.concat([s, data]))); } else parts2.push(chunk('IDAT', data)); before = now; });
-  parts2.push(chunk('IEND', Buffer.alloc(0))); const to = join(PICTURES, 'hill-ram-moves.png'); writeFileSync(to, Buffer.concat(parts2)); say(to, pictures.length + ' pictures', (pictures.length / RATE).toFixed(1) + ' s', (statSync(to).size / 1048576).toFixed(1) + ' MB');
+  say(moving(join(PICTURES, 'hill-ram-moves.png'), { wide: W, high: H, rate: RATE, many: pictures.length, shoot }));
 }
 if (process.argv[2] === 'sheet') contactSheet(process.argv[3]); else if (process.argv[2] === 'film') movie(process.argv[3]?.split(',').map(Number)); else say('sheet <painted meadow.png> or film');
