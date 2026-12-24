@@ -343,8 +343,8 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 7 | Lost Postman | Stamp: Kitemaker lamp cage, notice boards, the Games Post | A letter: a map to a chest | Returned Post, Chiming |
 | 8 | Salvage Crane | Magnet iron: a magnet that pulls drops to you, Steady potion, the drill | Fishing bait | Ear Trumpet, Ticking |
 | 9 | Oiler | Oil: Boiler Suit boots, pumps | Slick shot | Boiler Suit boots, Chiming |
-| 10 | Stilt Wheel | Cog: machines, Boiler Suit lamp cage, the drowned watch | Spring: tickers, spring traps | Folding Wheel (something to ride), Striking |
-| 11 | Tin Snapper | Riveted plate: see-through tank Blocks, the drowned watch | Food fish | Kitemaker boots, Chiming |
+| 10 | Stilt Wheel | Cog: machines, Boiler Suit lamp cage | Spring: tickers, spring traps | Folding Wheel (something to ride), Striking |
+| 11 | Tin Snapper | Riveted plate: see-through tank Blocks | Food fish | Kitemaker boots, Chiming |
 | 12 | Frost Porter | Cold iron ore: the stage 3 metal, once your forge can melt it | Ice Blocks: Frost shots, Mint ice | Porter's Grips (Accessory), Ticking |
 | 13 | Angry Gardener | Living wood: furniture | Seeds | Living Coat (Armour without a set), Chiming |
 | 14 | Kite Warden | Kite cloth: the Glider, Glassblower boots, the kite | Long string: rope Blocks, the kite | Kite Family, Chiming |

@@ -5,10 +5,11 @@
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rmSync, statSync, writeFileSync } from 'node:fs';
-import { crc32, deflateSync } from 'node:zlib';
+import { rmSync, statSync } from 'node:fs';
 import { writePng } from '../../sandbox/look/step-1/canvas.mjs';
 import { write } from '../../sandbox/look/words.mjs';
+import { B, E, G, L, P, drawn, hills, leaves, mix, n, out, r, real, seeded, soft, under } from './drawn.mjs';
+import { moving } from './moving.mjs';
 import { Page, colour } from './raster.mjs';
 import { fromLinear, toLinear } from './sheet.mjs';
 import { Picture, clamp, copy, hexLab, lab, lay, move, sized, chain, smooth, unlab } from './painted.mjs';
@@ -18,20 +19,9 @@ const here = dirname(fileURLToPath(import.meta.url)), PICTURES = join(here, '../
 const { parts, master } = make(); Object.assign(parts, glow(parts));
 
 // ---------------------------------------------------------------- The drawn Meadow, the same drawing as in docs/sandbox/look/lands/four-lands.mjs, in layers so that it can pass by. 56 units are a Block, the ground is at 0.
-const B = 56; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, r = (a, b) => a + rnd() * (b - a), n = v => Math.round(v * 10) / 10;
-const P = (d, f, x = '') => `<path d="${d}" fill="${f}" ${x}/>`, L = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, out = w => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"`, G = (s, t) => `<g transform="${t}">${s}</g>`, E = (x, y, a, b, f, q = '') => `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(a)}" ry="${n(b)}" fill="${f}" ${q}/>`;
-const leaves = (x, y, a, b, k, f, x2) => { const p = Array.from({ length: k }, (_, i) => { const t = i / k * Math.PI * 2 + r(-.08, .08), q = r(.9, 1.08); return [x + Math.cos(t) * a * q, y + Math.sin(t) * b * q]; }); let d = `M${n(p[0][0])} ${n(p[0][1])}`; p.forEach((v, i) => { const w = p[(i + 1) % k], s = Math.hypot(w[0] - v[0], w[1] - v[1]) * .56; d += `A${n(s)} ${n(s)} 0 0 1 ${n(w[0])} ${n(w[1])}`; }); return P(d + 'Z', f, x2); };
-const hills = (wide, y, a, step, f) => { let d = `M-30 400L-30 ${y}`, p = [-30, y]; for (let x = step - 30; x < wide + step * 2; x += step) { const v = [x, y + Math.sin(x / step * 1.1 + y) * a + r(-a, a) * .5]; d += `Q${n(p[0])} ${n(p[1])} ${n((p[0] + v[0]) / 2)} ${n((p[1] + v[1]) / 2)}`; p = v; } return P(d + `L${n(p[0])} 400Z`, f); };
-/** SVG text as a picture of real light, solid only where something is drawn. ground: how many pixels from the top 0 lies. */
-function drawn(svg, w, h, { x = 0, y = 0, scale = 1 } = {}) { const page = new Page(w, h), a = new Float32Array(w * h), q = new Picture(w, h); page.draw(svg, { x, y, scale, trace: a }); for (let i = 0; i < w * h; i++) { const v = clamp(a[i]); if (v < 0.004) continue; q.p[i * 4 + 3] = v; for (let k = 0; k < 3; k++) q.p[i * 4 + k] = toLinear(clamp(page.rgb[i * 3 + k] / 255 / v)) * v; } return q; }
-function soft(q, R) { const { w, h } = q; if (R < 1) return q; for (let pass = 0; pass < 2; pass++) for (const [n1, n2, s1, s2] of [[h, w, w, 1], [w, h, 1, w]]) { const line = new Float32Array(n2 * 4); for (let j = 0; j < n1; j++) { const sum = [0, 0, 0, 0], at = i => (j * s1 + clamp(i, 0, n2 - 1) * s2) * 4; for (let i = -R; i <= R; i++) for (let k = 0; k < 4; k++) sum[k] += q.p[at(i) + k]; for (let i = 0; i < n2; i++) { for (let k = 0; k < 4; k++) { line[i * 4 + k] = sum[k] / (2 * R + 1); sum[k] += q.p[at(i + R + 1) + k] - q.p[at(i - R) + k]; } } for (let i = 0; i < n2; i++) for (let k = 0; k < 4; k++) q.p[at(i) + k] = line[i * 4 + k]; } } return q; }
-/** Copies whole pixels of a layer, dx of its pixels further left. */
-function under(page, q, dx, dy) { dx = Math.round(dx); for (let y = Math.max(0, dy); y < Math.min(page.h, q.h + dy); y++) for (let x = 0; x < page.w; x++) { const u = x + dx; if (u < 0 || u >= q.w) continue; const i = ((y - dy) * q.w + u) * 4, o = (y * page.w + x) * 4, a = q.p[i + 3]; if (a <= 0) continue; for (let k = 0; k < 3; k++) page.p[o + k] = q.p[i + k] + page.p[o + k] * (1 - a); page.p[o + 3] = 1; } }
-const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), real = h => colour(h).map(v => toLinear(v / 255));
-
 /** per: pixels for a Block. w, h: the window. floor: where the ground is in it. far: how many Blocks the camera travels. Gives a function that draws it for a camera at x Blocks. */
 function meadow({ per, w, h, floor, far }) {
-  const u = per / B, W = w / u, PACE = [0.03, 0.12, 0.3, 0.45, 1], wide = PACE.map(p => Math.ceil(w + far * per * p) + 4), units = wide.map(v => v / u); seed = 11;
+  const u = per / B, W = w / u, PACE = [0.03, 0.12, 0.3, 0.45, 1], wide = PACE.map(p => Math.ceil(w + far * per * p) + 4), units = wide.map(v => v / u); seeded(11);
   const sky = new Picture(w, h), tone = ['#7cc0e8', '#bfe3ee', '#f1f4d8'].map(real); for (let y = 0; y < h; y++) { const t = clamp((y - floor + 340 * u) / (400 * u)), c = t < 0.55 ? mix(tone[0], tone[1], t / 0.55) : mix(tone[1], tone[2], (t - 0.55) / 0.45); for (let x = 0; x < w; x++) sky.p.set([...c, 1], (y * w + x) * 4); }
   const cloud = (x, y, s) => G(leaves(0, 0, 92, 26, 13, '#ffffff') + leaves(-20, -20, 46, 26, 9, '#ffffff') + leaves(34, -14, 38, 20, 8, '#ffffff') + E(4, 15, 70, 9, '#d5e6f0'), `translate(${n(x)} ${y}) scale(${s})`), clouds = []; for (let x = 70, i = 0; x < units[0] + 80; x += 235, i++) clouds.push(cloud(x, [-172, -204, -150][i % 3], [.72, .5, .6][i % 3]));
   const bush = (from, to, step, y, c, big) => { let s = ''; for (let x = from; x < to; x += step * r(.6, 1.5)) s += leaves(x, y + r(-4, 4), r(12, 20) * big, r(11, 16) * big, 8, c); return s; };
@@ -78,18 +68,11 @@ function contactSheet(from) {
 }
 
 // ---------------------------------------------------------------- The moving picture
-const chunk = (type, data) => { const b = Buffer.alloc(12 + data.length); b.writeUInt32BE(data.length, 0); b.write(type, 4, 'latin1'); data.copy(b, 8); b.writeUInt32BE(crc32(b.subarray(4, 8 + data.length)) >>> 0, 8 + data.length); return b; };
-/** 256 colours that fit all pictures: the colours met, sorted into boxes that are halved where they spread most. */
-function palette(samples) {
-  const seen = new Map(); for (const v of samples) seen.set(v, (seen.get(v) ?? 0) + 1); const all = [...seen].map(([v, m]) => [(v >> 16 & 255), (v >> 8 & 255), v & 255, Math.sqrt(m)]), spread = l => { let best = [0, 0]; for (let k = 0; k < 3; k++) { let s = 0, w = 0, q = 0; for (const c of l) { s += c[k] * c[3]; w += c[3]; q += c[k] * c[k] * c[3]; } const v = (q - s * s / w) * [0.8, 1.2, 0.5][k]; if (v > best[0]) best = [v, k, s / w]; } return best; };
-  const boxes = [{ l: all, s: spread(all) }]; while (boxes.length < 256) { boxes.sort((a, b) => b.s[0] - a.s[0]); const { l, s: [v, k, middle] } = boxes[0]; if (!v) break; const a = l.filter(c => c[k] <= middle), b = l.filter(c => c[k] > middle); if (!a.length || !b.length) break; boxes.splice(0, 1, { l: a, s: spread(a) }, { l: b, s: spread(b) }); }
-  return boxes.map(({ l }) => { const w = l.reduce((s, c) => s + c[3], 0); return [0, 1, 2].map(k => Math.round(l.reduce((s, c) => s + c[k] * c[3], 0) / w)); });
-}
 function movie(only) {
   const W = 1152, H = 616, PER = 154, FLOOR = 540, RATE = 20, frames = film(RATE), last = frames.at(-1).x, T = TIMES; // The camera stands while the ram walks, goes with it when it trots, and stands again while it warns.
   const KEYS = [[0, 0], [T.walk, 0], [T.walk + T.change + 0.5, 1], [T.walk + T.change + T.trot, 1], [T.walk + T.change + T.trot + T.stop + T.stand, 2], [T.walk + T.change + T.trot + T.stop + T.stand + T.warn, 2], [T.walk + T.change + T.trot + T.stop + T.stand + T.warn + 0.35, 3], [T.walk + T.change + T.trot + T.stop + T.stand + T.warn + T.rush + T.brake + 0.2, 4], [99, 4]], SPOTS = [0, 3.9, 3.1, 4.1, 3.2];
   const spot = f => { const k = KEYS.findIndex(q => q[0] > f.t) - 1, [t0, p] = KEYS[Math.max(0, k)], [t1, q] = KEYS[Math.max(0, k) + 1], at = p => p ? SPOTS[p] : 2.05 + Math.min(f.x, WALKED); return at(p) + (at(q) - at(p)) * clamp((f.t - t0) / (t1 - t0)); }, WALKED = frames.findLast(f => f.t < T.walk).x, raw = frames.map(f => f.x - spot(f));
-  const cams = raw.map((_, i) => { let s = 0, w = 0; for (let k = -6; k <= 6; k++) { const m = Math.exp(-((k / 2.6) ** 2)); s += m * raw[clamp(i + k, 0, raw.length - 1)]; w += m; } return s / w + 2.05; }), LEFT = 2.05, travel = Math.max(...cams) + 1; const field = meadow({ per: PER, w: W, h: H, floor: FLOOR, far: travel }), page = new Picture(W, H), dust = [], shots = []; seed = 5;
+  const cams = raw.map((_, i) => { let s = 0, w = 0; for (let k = -6; k <= 6; k++) { const m = Math.exp(-((k / 2.6) ** 2)); s += m * raw[clamp(i + k, 0, raw.length - 1)]; w += m; } return s / w + 2.05; }), LEFT = 2.05, travel = Math.max(...cams) + 1; const field = meadow({ per: PER, w: W, h: H, floor: FLOOR, far: travel }), page = new Picture(W, H), dust = [], shots = []; seeded(5);
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], earth = [real('#8a6a49'), real('#c9bd8c'), real('#5d9a3a')];
   const clod = (x, y, q, c, a, soft) => { for (let v = Math.floor(y - q); v <= y + q; v++) for (let u = Math.floor(x - q); u <= x + q; u++) { if (u < 0 || v < 0 || u >= W || v >= H) continue; const far = Math.hypot(u + 0.5 - x, v + 0.5 - y), m = a * (soft ? smooth(q, 0, far) : clamp(q - far + 0.5)), o = (v * W + u) * 4; if (m > 0) for (let k = 0; k < 3; k++) page.p[o + k] += (c[k] - page.p[o + k]) * m; } };
   const pictures = frames.map((f, i) => { // Earth that a hoof throws up, where the rig has a foot that pushes.
@@ -100,12 +83,6 @@ function movie(only) {
     const b = Buffer.alloc(W * H * 3); for (let y = 0; y < H; y++) for (let u = 0; u < W; u++) { const o = (y * W + u) * 4, q = (y * W + u) * 3, m = (BAYER[(y & 3) * 4 + (u & 3)] / 16 - 0.47) * 3.4; for (let k = 0; k < 3; k++) b[q + k] = clamp(Math.round(255 * fromLinear(clamp(page.p[o + k])) + m), 0, 255); } return b;
   };
   if (only) { shots.push(...only.map(shoot)); const cols = 2, q = { width: W * cols, height: H * Math.ceil(only.length / cols) }; q.data = Buffer.alloc(q.width * q.height * 4, 255); shots.forEach((b, i) => { for (let y = 0; y < H; y++) for (let u = 0; u < W; u++) b.copy(q.data, ((Math.floor(i / cols) * H + y) * q.width + (i % cols) * W + u) * 4, (y * W + u) * 3, (y * W + u) * 3 + 3); }); const to = process.env.OUT; writePng(to, q, 3); say(to); return; }
-  // The colours come from every eighth picture; then one picture after another is drawn, packed and forgotten. All at once would need 350 MB.
-  const samples = []; pictures.filter(i => i % 8 === 4).forEach(i => { const b = shoot(i); for (let p = i * 7 % 23; p < W * H; p += 23) samples.push((b[p * 3] & 252) << 16 | (b[p * 3 + 1] & 252) << 8 | b[p * 3 + 2] & 252); }); const table = palette(samples), known = new Int16Array(1 << 18).fill(-1);
-  const index = (R, V, Q) => { const key = (R >> 2) << 12 | (V >> 2) << 6 | Q >> 2; if (known[key] < 0) { let best = 1e9; table.forEach((c, i) => { const d = 0.8 * (c[0] - R) ** 2 + 1.2 * (c[1] - V) ** 2 + 0.5 * (c[2] - Q) ** 2; if (d < best) { best = d; known[key] = i; } }); } return known[key]; };
-  const head = Buffer.alloc(13); head.writeUInt32BE(W, 0); head.writeUInt32BE(H, 4); head.set([8, 3, 0, 0, 0], 8); const parts2 = [Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head)], act = Buffer.alloc(8); act.writeUInt32BE(pictures.length, 0); parts2.push(chunk('acTL', act), chunk('PLTE', Buffer.from(table.flat()))); let before = null, order = 0;
-  pictures.forEach(i => { const b = shoot(i), now = Buffer.alloc(W * H); for (let p = 0; p < W * H; p++) now[p] = index(b[p * 3], b[p * 3 + 1], b[p * 3 + 2]); let l = 0, t = 0, rr = W, bb = H; if (before) { l = W; t = H; rr = 0; bb = 0; for (let y = 0; y < H; y++) for (let u = 0; u < W; u++) if (now[y * W + u] !== before[y * W + u]) { l = Math.min(l, u); rr = Math.max(rr, u + 1); t = Math.min(t, y); bb = Math.max(bb, y + 1); } if (rr <= l) [l, t, rr, bb] = [0, 0, 1, 1]; }
-    const w = rr - l, h = bb - t, raw = Buffer.alloc((w + 1) * h); for (let y = 0; y < h; y++) now.copy(raw, y * (w + 1) + 1, (t + y) * W + l, (t + y) * W + rr); const ctl = Buffer.alloc(26); [order++, w, h, l, t].forEach((v, k) => ctl.writeUInt32BE(v, k * 4)); ctl.writeUInt16BE(i === pictures.length - 1 ? 6 : 1, 20); ctl.writeUInt16BE(RATE, 22); parts2.push(chunk('fcTL', ctl)); const data = deflateSync(raw, { level: 9 }); if (i) { const s = Buffer.alloc(4); s.writeUInt32BE(order++, 0); parts2.push(chunk('fdAT', Buffer.concat([s, data]))); } else parts2.push(chunk('IDAT', data)); before = now; });
-  parts2.push(chunk('IEND', Buffer.alloc(0))); const to = join(PICTURES, 'hill-ram-moves.png'); writeFileSync(to, Buffer.concat(parts2)); say(to, pictures.length + ' pictures', (pictures.length / RATE).toFixed(1) + ' s', (statSync(to).size / 1048576).toFixed(1) + ' MB');
+  say(moving(join(PICTURES, 'hill-ram-moves.png'), { wide: W, high: H, rate: RATE, many: pictures.length, shoot }));
 }
 if (process.argv[2] === 'sheet') contactSheet(process.argv[3]); else if (process.argv[2] === 'film') movie(process.argv[3]?.split(',').map(Number)); else say('sheet <painted meadow.png> or film');

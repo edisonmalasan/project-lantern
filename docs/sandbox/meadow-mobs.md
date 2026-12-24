@@ -21,7 +21,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
 **Their numbers between PCs and in saves, which never change** (1 to 26 are [the first twenty-six](mobs.md)): Gulp 27, Lucky Gulp 28, Hill Ram 29, Crowcoat 30, Chimney Mole 31, Dandelion Owlet 32.
 
-**The Hill Ram stays above ground:** with its oak it needs 3.5 Blocks of height. All others go through a tunnel 2 high; the Crowcoat just fits.
+**The Hill Ram stays above ground:** with its oak it needs 3.5 Blocks of height, so 4 whole rows. It appears only on the surface. If it runs after you into a cave that is high enough, it may: nothing else keeps it out. All others go through a tunnel 2 high; the Crowcoat just fits.
 
 **Who comes, and how often:** the lists are in [the lands](lands.md#which-mobs-come-there). The Lucky Gulp is the rare one of the Meadow.
 
@@ -93,7 +93,8 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 | **Your light** | **It moves only while nobody lights it.** Lit is the same rule as for the Button Thief: within your own circle, on the side you face, with a free line. A lamp on the wall does not count. In the light it stands stiffly, arms out, and pretends |
 | Lit during its warning | The arm goes down again, and the attack is off |
 | The warning | The sleeve with the hayfork rises, feathers rustle, the points glow: 0.8 s |
-| How many | **At most two near one player,** so that nobody alone is caught between three |
+| The swing | The 2 Blocks in front of it, as high as itself, for 0.2 s. To the side where its player was when the warning began |
+| How many | **At most two near one player,** so that nobody alone is caught between three. Only the two nearest to a player go for them, and one that stands frozen in the light is one of the two. A third stands still where it is and does not strike. If it becomes a third in the middle of its warning or swing, it ends that first |
 | Best answer | Keep it in your light, walk up to it and hit it: it holds still |
 | At dawn | It stops where it stands, and is a coat on a pole again. Off every screen, it is taken away |
 | Drops | 1 to 3 **patch cloth**. 1 in 3: a turnip lantern. Special: *Turnip Grin* (a mask to wear), 1 in 25 |
@@ -131,11 +132,12 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 | **Comes to noise** | To the last Block that anybody dug, within 15, through anything. **The Silt Diver's rule**, with its times |
 | The warning | The chimney stops and sinks away, and a small heap rises: 0.8 s |
 | The burst | 3 up and 2 wide, for 0.3 s. It is a heavy hit, 40 |
-| **The thread on its chimney** | Holds it: it cannot dive. A tap drags it out, as [every Mob that digs](mob-numbers.md#the-thread-on-a-mob) |
+| **The thread on its chimney** | It can be taken **also under the ground,** wherever the chimney shows. **A tap** drags it out from there too, straight up through the soil, without a burst and without harm; the rest is as for [every Mob that digs](mob-numbers.md#the-thread-on-a-mob): it lies there for 3 s, and only after its next burst can it be dragged out anew |
+| **Holding the chimney** | Under the ground it goes at half speed and no deeper; its warning ends the thread, because the chimney sinks away. After a burst it cannot dive while you hold it, for 3 s at most |
 | **In your light** | It sits on top, blinded, 1 s longer than the usual 1.8 |
 | Best answer | Step off the heap, then hit it |
 | Never | Up through a floor that somebody built, or in a room of a Base |
-| Drops | 1 to 3 **velvet**. 1 in 3: brass ore, as it digs there too. Special: *Mole Mitts*, 1 in 10: you dig soil and loose ground a quarter faster |
+| Drops | 1 to 3 **velvet**. 1 in 3: brass ore, as it digs there too. Special: *Dirty Fingernails*, 1 in 10: you dig soil and loose ground a quarter faster |
 
 ## With a friend
 
@@ -166,9 +168,9 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 1. A calm Gulp stays calm for 60 s beside a player; one hit makes that one cross and no other.
 2. A Gulp's leap does not hurt whoever stands under it while it rises.
 3. A ram runs into a wall three times: 2 to 4 acorns the first two times, none the third.
-4. A lit Crowcoat does not move, not even in the middle of its warning. A third never comes near a player.
+4. A lit Crowcoat does not move, not even in the middle of its warning. A third stands still, also when the two nearest are frozen in the light.
 5. A swoop hurts once, and never through a Block.
-6. The mole never comes up through built ground.
+6. The mole never comes up through built ground. Dragged out by its chimney it hurts nobody, and a second tap before its next burst does not drag it out.
 7. A hit from the gate's side does nothing, one from behind does.
 8. A hit during the Owlet's warning: no swoop.
 9. All coins of a Lucky Gulp together, on the way and at the end, are never more than it is worth.
