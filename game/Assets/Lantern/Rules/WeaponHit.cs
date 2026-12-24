@@ -1,0 +1,93 @@
+namespace Lantern.Rules
+{
+    /// <summary>What a hit is on. The numbers are sent: never change one.</summary>
+    public enum HitOn : byte
+    {
+        Mob = 1,
+        Boss = 2,
+        BossPart = 3,
+        /// <summary>What holds a friend fast.</summary>
+        Snare = 4
+    }
+
+    /// <summary>Whom or what a hit is on: a kind and a number, so that a new Mob or boss changes nothing here.</summary>
+    public readonly struct HitTarget
+    {
+        public readonly HitOn On;
+        /// <summary>The Mob's number, or the boss's; of a Snare the number of the boss whose it is.</summary>
+        public readonly int Number;
+
+        internal HitTarget(HitOn on, int number)
+        {
+            On = on;
+            Number = number;
+        }
+
+        public static HitTarget Mob(int mob) => new HitTarget(HitOn.Mob, mob);
+        public static HitTarget Boss(int boss) => new HitTarget(HitOn.Boss, boss);
+        public static HitTarget BossPart(int boss) => new HitTarget(HitOn.BossPart, boss);
+        public static HitTarget Snare(int boss) => new HitTarget(HitOn.Snare, boss);
+
+        public bool IsBoss => On == HitOn.Boss || On == HitOn.BossPart;
+
+        /// <summary>
+        /// The number WeaponHost knows it by. A boss and its Boss Part have the same, so one blow hurts one of the two. Mobs
+        /// are counted from 1, and bosses up to 65535.
+        /// </summary>
+        internal int Enemy => On == HitOn.Mob ? Number : On == HitOn.Snare ? -100_000 - Number : -1 - Number;
+
+        public override string ToString() => $"{On} {Number}";
+    }
+
+    /// <summary>
+    /// One hit as the attacker's PC tells it: by which use, which piece of it, whom, and when. It names no weapon, so that
+    /// a new one changes nothing here.
+    /// </summary>
+    public readonly struct WeaponHit
+    {
+        /// <summary>Who made the use. Not the attacker only for a stone that they batted.</summary>
+        public readonly int Player;
+        public readonly int Use;
+        /// <summary>Which of the things that the use brought forth, from 0: see Weapon.Pieces.</summary>
+        public readonly int Piece;
+        /// <summary>How often that had been turned: SkipStone.Flight. Else 0.</summary>
+        public readonly int Flight;
+        public readonly HitTarget Target;
+        /// <summary>Network time, in seconds.</summary>
+        public readonly double Time;
+
+        public WeaponHit(int player, int use, HitTarget target, double time, int piece = 0, int flight = 0)
+        {
+            Player = player;
+            Use = use;
+            Target = target;
+            Time = time;
+            Piece = piece;
+            Flight = flight;
+        }
+    }
+
+    /// <summary>What a use can leave standing in the World. The numbers are sent: never change one.</summary>
+    public enum LeftThing : byte
+    {
+        Flame = 1,
+        Lamp = 2,
+        Box = 3
+    }
+
+    /// <summary>What a player's PC asked for with a weapon. The numbers are sent: never change one.</summary>
+    public enum WeaponAsk : byte
+    {
+        Use = 1,
+        /// <summary>To bat a stone.</summary>
+        Turn = 2,
+        /// <summary>To leave a flame, a lamp or a box.</summary>
+        Leave = 3,
+        /// <summary>To pull the own lamp out with a blow.</summary>
+        PullOut = 4,
+        /// <summary>To call the own lamp back.</summary>
+        CallBack = 5,
+        /// <summary>To start the tune of a box.</summary>
+        Tune = 6
+    }
+}

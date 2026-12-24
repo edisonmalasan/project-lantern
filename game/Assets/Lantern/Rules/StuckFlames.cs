@@ -88,6 +88,9 @@ namespace Lantern.Rules
         public bool Prune(World world, double now) =>
             flames.RemoveAll(one => now >= one.Until || !Holds(world, one.Spot, one.Side)) > 0;
 
+        /// <summary>A restart, and the World closing.</summary>
+        public void Clear() => flames.Clear();
+
         /// <summary>For somebody who joins late: each flame with the time it has left.</summary>
         public byte[] Pack(double now)
         {

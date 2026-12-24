@@ -1,0 +1,801 @@
+# What Host and Guest tell each other of weapons, hits and what stands (#63). See tools/break_rules.py.
+
+[[break]]
+name = "a use too fast is served"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Use(said'
+new = 'HitRefusal refusal = Weapons.Use(said'
+
+[[break]]
+name = "the others see the use as it was said"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                Messages.Write(writer, accepted);
+            }));
+        }
+
+        private void BreakOff'''
+new = '''
+                Messages.Write(writer, said);
+            }));
+        }
+
+        private void BreakOff'''
+
+[[break]]
+name = "a break-off is told though it was none"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (Weapons.Stopped(asked.Player, use))'
+new = 'Weapons.Stopped(asked.Player, use);'
+
+[[break]]
+name = "hits too fast are served"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'answers[i] = asked.IsTooFast ? new HitAnswer(HitRefusal.TooOften) : Strike(asked, hits[i])'
+new = 'answers[i] = Strike(asked, hits[i])'
+
+[[break]]
+name = "a bat too fast is served"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.Bat('
+new = 'HitRefusal refusal = Weapons.Bat('
+
+[[break]]
+name = "a thing is left too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
+                : what == LeftThing.Flame'''
+new = 'HitRefusal refusal = what == LeftThing.Flame'
+
+[[break]]
+name = "a pull-out too fast is served"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'asked.IsTooFast ? HitRefusal.TooOften : Weapons.Pull('
+new = 'Weapons.Pull('
+
+[[break]]
+name = "a call too fast is served"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'asked.IsTooFast ? HitRefusal.TooOften : Weapons.Recall('
+new = 'Weapons.Recall('
+
+[[break]]
+name = "a no is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '            asked.Guest.Send(Messages.Write(MessageKind.WeaponRefused,'
+new = '            _ = (Messages.Write(MessageKind.WeaponRefused,'
+
+[[break]]
+name = "a tune that plays is not told again after a no"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '                asked.Guest.Send(AboutTune(box));'
+new = '                { }'
+
+[[break]]
+name = "the attacker hears of their own use"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (guest != than)'
+new = 'if (true)'
+
+[[break]]
+name = "a gate stops nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (target.On == HitOn.Mob && IsBehindAGuard(asked, hit))'
+new = 'if (false)'
+
+[[break]]
+name = "a door that opens is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+if (answer.Opens)
+                TellOpened(target);'''
+new = ''
+
+[[break]]
+name = "Light is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+if (answer.Light > 0)
+                LightWon?.Invoke(asked.Player, answer.Light);'''
+new = ''
+
+[[break]]
+name = "the attacker hears another damage than was done"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'return new HitAnswer(HitRefusal.None, damage, answer.Light, answer.Opens);'
+new = 'return new HitAnswer(HitRefusal.None, answer.Damage, answer.Light, answer.Opens);'
+
+[[break]]
+name = "the attacker does not hear that it opens"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'damage, answer.Light, answer.Opens)'
+new = 'damage, answer.Light)'
+
+[[break]]
+name = "a hit is only where the Mob is now"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'return trail.Room();'
+new = 'return body;'
+
+[[break]]
+name = "a Mob is remembered for a tenth of a second"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SeenBehind = 0.5'
+new = 'SeenBehind = 0.1'
+
+[[break]]
+name = "a Mob is remembered for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'while (places.Count > 1 && places[1].From < now - SeenBehind)'
+new = 'while (false)'
+
+[[break]]
+name = "a Mob that is gone is looked for"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobsThere.Has(target.Number) ? BodyOf(MobsThere[target.Number]) : (Body?)null'
+new = 'BodyOf(MobsThere[target.Number])'
+
+[[break]]
+name = "they free themselves"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'snare.Player != attacker && '
+new = ''
+
+[[break]]
+name = "a lost fight goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.Phase == BossPhase.Lost || '
+new = ''
+
+[[break]]
+name = "a beaten boss is hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ' || boss.Phase == BossPhase.Beaten)'
+new = ')'
+
+[[break]]
+name = "a broken part is hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.PartHealth > 0 ? there.Part : null'
+new = 'there.Part'
+
+[[break]]
+name = "a blow on a boss that hangs is used up"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.Phase == BossPhase.Waiting && boss.PartHealth > 0 ? null : there.Body'
+new = 'there.Body'
+
+[[break]]
+name = "a boss without a part is never woken"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.Phase == BossPhase.Waiting && boss.PartHealth > 0 ?'
+new = 'boss.Phase == BossPhase.Waiting ?'
+
+[[break]]
+name = "a boss that fights has only his part"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.Phase == BossPhase.Waiting && boss.PartHealth > 0 ?'
+new = 'boss.PartHealth > 0 ?'
+
+[[break]]
+name = "health goes below none"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Math.Max(0, it.Health - damage)'
+new = 'it.Health - damage'
+
+[[break]]
+name = "a hit takes no health"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));'
+new = ''
+
+[[break]]
+name = "whoever hits takes no part"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TakingPart.Hit(mob, player);'
+new = ''
+
+[[break]]
+name = "nobody hears that a Mob is struck"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobStruck?.Invoke(mob, player, damage);'
+new = ''
+
+[[break]]
+name = "a Mob that was taken away is beaten too"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)'
+new = 'if (MobsThere[mob].Health == 0)'
+
+[[break]]
+name = "a Mob without health goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));'
+new = '{ }'
+
+[[break]]
+name = "two hits free"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HitsToFree = 3'
+new = 'HitsToFree = 2'
+
+[[break]]
+name = "four hits free"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HitsToFree = 3'
+new = 'HitsToFree = 4'
+
+[[break]]
+name = "nobody is named for the freeing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SnareEnd.Freed, player)'
+new = 'SnareEnd.Freed)'
+
+[[break]]
+name = "hits on an old snare count for the next"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'there.SnareHits = 0;'
+new = ''
+
+[[break]]
+name = "a door outlasts the fight"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);'
+new = ''
+
+[[break]]
+name = "a boss is not followed"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Follow(HitTarget.Boss(one.Key), one.Value.Body);'
+new = ''
+
+[[break]]
+name = "who hit a Mob that is gone is kept"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TakingPart.Gone(mob);'
+new = ''
+
+[[break]]
+name = "a boss that is none is seen"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+            if (!bosses.ContainsKey(boss))
+                throw new InvalidOperationException("There is no such boss.");
+            bossBodies'''
+new = '            bossBodies'
+
+[[break]]
+name = "a lamp stands on nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Weapons.Lamps.Unheld(world);'
+new = ''
+
+[[break]]
+name = "a lamp stands without its owner having one"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Weapons.CheckLamp(lamp.Player, owner.Bag);'
+new = '{ }'
+
+[[break]]
+name = "a box stands on nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Weapons.Boxes.Settle(world, objects, clock);'
+new = ''
+
+[[break]]
+name = "a box stands without its owner having one"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Weapons.CheckBox(box.Owner, owner.Bag);'
+new = '{ }'
+
+[[break]]
+name = "a flame burns for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Weapons.Flames.Prune(world, clock);'
+new = ''
+
+[[break]]
+name = "nobody hears of lamps"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TellEverybody(AboutLamps());'
+new = ''
+
+[[break]]
+name = "a thread stays on a lamp that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));'
+new = '{ }'
+
+[[break]]
+name = "nobody hears of boxes"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TellEverybody(AboutBoxes());'
+new = ''
+
+[[break]]
+name = "nobody hears of flames"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TellEverybody(AboutFlames());'
+new = ''
+
+[[break]]
+name = "the lamps are told all the time"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'lampsTold = lamps;'
+new = ''
+
+[[break]]
+name = "the boxes are told all the time"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boxesTold = boxes;'
+new = ''
+
+[[break]]
+name = "the flames are told all the time"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'flamesTold = flames;'
+new = ''
+
+[[break]]
+name = "whoever comes in sees no lamps"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'guest.Send(AboutLamps());'
+new = ''
+
+[[break]]
+name = "whoever comes in sees no boxes"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'guest.Send(AboutBoxes());'
+new = ''
+
+[[break]]
+name = "whoever comes in sees no flames"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'guest.Send(AboutFlames());'
+new = ''
+
+[[break]]
+name = "the Host's own player who comes in sees no flames"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                    guest.Send(About(id));
+            TellAllThatStands(guest);'''
+new = '                    guest.Send(About(id));'
+
+[[break]]
+name = "whoever leaves leaves their lamp and box"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Weapons.Forget(player);'
+new = ''
+
+[[break]]
+name = "whoever leaves still takes part"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'TakingPart.Forget(player);'
+new = ''
+
+[[break]]
+name = "that a lamp left with its owner is told late"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            EmptyHanded(thief);
+            TellWhatStands();'''
+new = '            EmptyHanded(thief);'
+
+[[break]]
+name = "a box waits for a boss that sleeps"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ' && bosses[one.Key].Now.Phase == BossPhase.Fighting)'
+new = ')'
+
+[[break]]
+name = "a tune for a Mob is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+box.Start(clock))
+                    TellEverybody(AboutTune(box));'''
+new = '''
+box.Start(clock))
+                    { }'''
+
+[[break]]
+name = "a box plays for nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'near.Any(one => box.Wakes(world, one.Body, 0)) && '
+new = ''
+
+[[break]]
+name = "a fist is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TellEverybody(Messages.Write(MessageKind.Punch,'
+new = '_ = (Messages.Write(MessageKind.Punch,'
+
+[[break]]
+name = "a fist strikes who is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'BodyOf(target, box.Owner) != null && '
+new = ''
+
+[[break]]
+name = "a gate stops no fist"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ' && !(target.On == HitOn.Mob && IsGuarded(target.Number, from))'
+new = ''
+
+[[break]]
+name = "a door of a boss stays open as long as any"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'target.IsBoss ? OpenDoors.BossOpen : OpenDoors.Open'
+new = 'OpenDoors.Open'
+
+[[break]]
+name = "weapons use up the presses"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'isBlow ? guest.Blows : guest.Presses'
+new = 'guest.Presses'
+
+[[break]]
+name = "weapons have no limit"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '                guest.Blows--;'
+new = '                { }'
+
+[[break]]
+name = "what was saved up for weapons does not come back"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Blows = Math.Min(SavedUp * BlowsASecond, Blows + passed * BlowsASecond);'
+new = ''
+
+[[break]]
+name = "weapons are saved up for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'Blows = Math.Min(SavedUp * BlowsASecond, Blows + passed * BlowsASecond);'
+new = 'Blows += passed * BlowsASecond;'
+
+[[break]]
+name = "a break-off can be too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' || kind == MessageKind.BreakOff;'
+new = ';'
+
+[[break]]
+name = "whose use it is says the message"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = 'blow.By(asked.Player)'
+new = 'blow'
+
+[[break]]
+name = "nothing is left"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+if (what == 0)
+                        throw new InvalidDataException("Nothing cannot be left.");'''
+new = ''
+
+[[break]]
+name = "a use is broken off twice"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+made == null || made.Stopped || made.Refusal != HitRefusal.None)
+                return false;'''
+new = '''
+made == null)
+                return false;'''
+
+[[break]]
+name = "somebody else's use hits"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'hit.Player != player || '
+new = ''
+
+[[break]]
+name = "a swing has flights"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ' || hit.Flight != 0)'
+new = ')'
+
+[[break]]
+name = "a further piece hits as the first"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'weapon.Piece(piece, made.Blow.Strength)'
+new = 'weapon.Piece(0, made.Blow.Strength)'
+
+[[break]]
+name = "a piece that is none"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+piece < 0 || piece >= weapon.Pieces
+                || '''
+new = ''
+
+[[break]]
+name = "the pieces of one use share whom they hit"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Struck.Contains((piece, enemy))'
+new = 'made.Struck.Any(one => one.Enemy == enemy)'
+
+[[break]]
+name = "a further piece that runs"
+file = "game/Assets/Lantern/Rules/Weapon.cs"
+old = 'if (Array.Exists(pieces, piece => piece.Kind == AttackKind.Runs))'
+new = 'if (false)'
+
+[[break]]
+name = "the line of a note is worked out anew"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'NoteLine line = made.Line ??= LowNote.Strike(world, made.Blow);'
+new = 'NoteLine line = made.Line ??= new NoteLine(0, 0, false, 1, new[] { (0f, 0f), (0f, 0f) });'
+
+[[break]]
+name = "a boss and his part are two"
+file = "game/Assets/Lantern/Rules/WeaponHit.cs"
+old = 'On == HitOn.Snare ? -100_000 - Number : -1 - Number'
+new = '-1000 * (int)On - Number'
+
+[[break]]
+name = "a snare is the boss"
+file = "game/Assets/Lantern/Rules/WeaponHit.cs"
+old = 'On == HitOn.Snare ? -100_000 - Number : -1 - Number'
+new = '-1 - Number'
+
+[[break]]
+name = "hits do not wait for each other"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'Ground != null && now < hitsAgainFrom && hits.Count < MostHits'
+new = 'false'
+
+[[break]]
+name = "the hits of the Host's own player wait"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'Ground != null && now < hitsAgainFrom'
+new = 'now < hitsAgainFrom'
+
+[[break]]
+name = "a list of hits grows without end"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = ' && hits.Count < MostHits)'
+new = ')'
+
+[[break]]
+name = "hits are sent again"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'hits.Clear();'
+new = ''
+
+[[break]]
+name = "a refused tune plays on"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = '''
+if (what == WeaponAsk.Tune && Ground != null)
+                        Objects.Boxes.Of(number)?.Silence();'''
+new = ''
+
+[[break]]
+name = "a no to nothing"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'if (what == 0 || why == HitRefusal.None)'
+new = 'if (why == HitRefusal.None)'
+
+[[break]]
+name = "a no without a why"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'if (what == 0 || why == HitRefusal.None)'
+new = 'if (what == 0)'
+
+[[break]]
+name = "a tune is not at once"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'if (Ground != null && !box.Start(at))'
+new = 'if (false)'
+
+[[break]]
+name = "the Host's own player starts the true box"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'if (Ground != null && !box.Start(at))'
+new = 'if (!box.Start(at))'
+
+[[break]]
+name = "a tune of the Host is not played"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'Objects.Boxes.Of(owner)?.PlaysSince(from);'
+new = '{ }'
+
+[[break]]
+name = "a box does not sulk on their PC"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'Objects.Boxes.Of(owner)?.FiresBy(at);'
+new = '{ }'
+
+[[break]]
+name = "a fist goes to a side that is none"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'if (side < -1 || side > 1)'
+new = 'if (false)'
+
+[[break]]
+name = "lamps do not follow"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'Objects.Lamps.Follow(lamps);'
+new = '{ }'
+
+[[break]]
+name = "boxes do not follow"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'Objects.Boxes.Follow(boxes, at);'
+new = '{ }'
+
+[[break]]
+name = "flames do not follow"
+file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
+old = 'Flames = StuckFlames.Unpack(flames, at);'
+new = ''
+
+[[break]]
+name = "a box that is gone stays on their PC"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'boxes.RemoveAll(one => read.Of(one.Owner) == null);'
+new = ''
+
+[[break]]
+name = "a box does not move on their PC"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'mine.Move(one.Cell, at);'
+new = '{ }'
+
+[[break]]
+name = "a lamp that is gone stays on their PC"
+file = "game/Assets/Lantern/Rules/PlantedLamps.cs"
+old = '''
+            PlantedLamps read = Unpack(packed);
+            lamps.Clear();'''
+new = '            PlantedLamps read = Unpack(packed);'
+
+[[break]]
+name = "a use that leads nowhere"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'return ShotPath.Way(x, y) != (0f, 0f) ? (x, y) :'
+new = 'return true ? (x, y) :'
+
+[[break]]
+name = "a hit is on nothing"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'return on > 0 ? new HitTarget'
+new = 'return true ? new HitTarget'
+
+[[break]]
+name = "an empty list of hits"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'count == 0 || count > WorldGuest.MostHits'
+new = 'count > WorldGuest.MostHits'
+
+[[break]]
+name = "a list of hits without end"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'count == 0 || count > WorldGuest.MostHits'
+new = 'count == 0'
+
+[[break]]
+name = "whether they faced left is not told"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'writer.Write(blow.FacesLeft);'
+new = 'writer.Write(false);'
+
+[[break]]
+name = "a kind of no that this game does not know"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(HitRefusal)ReadUpTo(reader, (int)HitRefusal.Guarded)'
+new = '(HitRefusal)reader.ReadByte()'
+
+[[break]]
+name = "a thread holds a lamp that is none"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere'
+new = 'Refusal.None'
+
+[[break]]
+name = "a Lucky Gulp gives its coins twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Rolls, Luck, CoinsBehind(mob))'
+new = 'Rolls, Luck)'
+
+[[break]]
+name = "a no to a tune is told to all"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (box.TuneFrom != before)'
+new = 'if (true)'
+
+[[break]]
+name = "a tune that begins is told only to whoever began it"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (box.TuneFrom != before)'
+new = 'if (false)'
+
+[[break]]
+name = "whoever joins hears no tune that plays"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                if (box.TuneFrom != null)
+                    guest.Send(AboutTune(box));'''
+new = '                { }'
+
+[[break]]
+name = "a gate looks where the attacker is now"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'new Body(x, y, asked.Seen.Width'
+new = 'new Body(asked.Seen.X, asked.Seen.Y, asked.Seen.Width'
+
+[[break]]
+name = "a batted stone comes from its throw"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'stone.LeftAt(hit.Flight)'
+new = 'stone.LeftAt(0)'
+
+[[break]]
+name = "a flight that never was comes from somewhere"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'if (hit.Flight < 0 || hit.Flight > stone.Flight)'
+new = 'if (false)'
+
+[[break]]
+name = "a thread is on a lamp that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                foreach (PlantedLamp lamp in gone)
+                    EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                TellEverybody(AboutLamps());'''
+new = '''
+                TellEverybody(AboutLamps());
+                foreach (PlantedLamp lamp in gone)
+                    EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));'''
+
+[[break]]
+name = "whoever joins hears of a thread before its lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            }));
+            TellAllThatStands(guest);
+            TellAllThreads(guest);'''
+new = '''
+            }));
+            TellAllThreads(guest);
+            TellAllThatStands(guest);'''
+
+[[break]]
+name = "a stone that was broken off flies on"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'stones.Remove((player, use));'
+new = ''
+
+[[break]]
+name = "a stone that a friend batted is broken off"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+                if (stone.Flight > 0)
+                    return false;
+                stones'''
+new = '                stones'
+
+[[break]]
+name = "a Doorknocker opens a snare"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ', hit.Target.On != HitOn.Snare)'
+new = ')'
+
+[[break]]
+name = "late news plays a tune that is over"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (!(sulks.TryGetValue(Owner, out double until) && from < until - FistTime - Sulk - Same))'
+new = 'if (true)'
+
+[[break]]
+name = "a box sulks on their PC against the Host"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'from < until - FistTime - Sulk - Same'
+new = 'from < until - Same'
+
+[[break]]
+name = "flames stay at a restart"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'public void Clear() => flames.Clear();'
+new = 'public void Clear() { }'

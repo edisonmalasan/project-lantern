@@ -99,6 +99,28 @@ namespace Lantern.Tests.Rules
 
         // Until there is water (step 4).
         [Test]
+        public void BeatenByAHelperWhileNobodyNearMovesItLeavesOnlyCoins()
+        {
+            var mob = new Body(100f, 50f, 1f, 1f);
+            PlayerThere Player(float x, bool still, float y = 50f) =>
+                new PlayerThere(new Body(x, y, 0.8f, 0.8f), MobPlace.LitSurface, still);
+            int Lines(bool byHelper, params PlayerThere[] players) =>
+                MobDrops.LinesOf(MobKind.Trundler, byHelper, mob, players).Count;
+            int all = MobDrops.LinesOf(MobKind.Trundler).Count;
+
+            Assert.AreEqual(1, Lines(true, Player(101f, true), Player(110f, true)));
+            // With nobody near at all it is coins only too: nobody earns a World's finds while away.
+            Assert.AreEqual(1, Lines(true));
+            Assert.AreEqual(1, Lines(true, Player(400f, false)));
+            Assert.AreEqual(all, Lines(false));
+            Assert.AreEqual(ItemKind.None, MobDrops.LinesOf(MobKind.Trundler, true, mob, new[] { Player(101f, true) })[0].Item);
+            Assert.AreEqual(all, Lines(false, Player(101f, true)), "A player's own blow leaves all of it.");
+            Assert.AreEqual(all, Lines(true, Player(101f, true), Player(110f, false)), "One near moved.");
+            Assert.AreEqual(1, Lines(true, Player(101f, true), Player(140f, false)), "That one is not near.");
+            Assert.AreEqual(1, Lines(true, Player(101f, true), Player(101f, false, 75f)), "Nor that one.");
+        }
+
+        [Test]
         public void TheDownpipesSecondThingIsASecondLeadPipe()
         {
             Loot loot = Loot.Roll(MobDrops.LinesOf(MobKind.Downpipe), new BadLuck(), new Rolls(n => 0), 0);

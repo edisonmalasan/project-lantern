@@ -125,8 +125,8 @@ name = "who leaves takes their box"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = '''
 Boxes.Remove(player);
-        }'''
-new = '}'
+            Helpers.Remove(player);'''
+new = 'Helpers.Remove(player);'
 
 [[break]]
 name = "only a box baton places a box"
