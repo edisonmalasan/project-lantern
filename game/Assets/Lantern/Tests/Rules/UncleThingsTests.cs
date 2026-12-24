@@ -109,6 +109,7 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(43, Lands(UncleThing.HayCart, Hill(36), 50));
             Assert.AreEqual(47, Lands(UncleThing.Boat, Hill(36), 50));
+            Assert.IsEmpty(things.Apples, "They come with the tree alone.");
             Assert.AreEqual(28, Lands(UncleThing.AppleTree, Hill(36), 30));
             things.Clear();
 

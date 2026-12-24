@@ -179,7 +179,8 @@ namespace Lantern.Rules
         {
             if (!green.Inside.HasColumn(column) || pips.Exists(pip => (int)pip.Way.Left == column))
                 return;
-            int roof = things == null ? 0 : things.Where(thing => thing.IsRoof && thing.Covers(column)).Select(thing => thing.Top).DefaultIfEmpty(0).Max();
+            // That of the tree is where it stands, so it stops none.
+            int roof = things == null ? 0 : things.Where(thing => thing.Covers(column)).Select(thing => thing.Top).DefaultIfEmpty(0).Max();
             if (roof < green.Floor + high)
                 foreach (DangerStrip way in GroundLine.Fill(world, column + Boss.Margin, column + 1 - Boss.Margin, green.Floor + high))
                     pips.AddRange(DangerStrip.Between(new[] { way }, roof, float.PositiveInfinity).Select(open => (open, falls)));

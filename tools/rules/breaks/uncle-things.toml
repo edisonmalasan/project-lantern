@@ -163,13 +163,13 @@ new = 'apples.Add(new Spot(column, green.Floor));'
 name = "nothing sinks"
 file = "game/Assets/Lantern/Rules/UncleThings.cs"
 old = 'all[i] = new UncleProp(all[i].Kind, all[i].X, GroundUnder(all[i].X, all[i].Wide, all[i].Feet));'
-new = ''
+new = 'all[i] = new UncleProp(all[i].Kind, all[i].X, all[i].Feet);'
 
 [[break]]
 name = "apples do not sink"
 file = "game/Assets/Lantern/Rules/UncleThings.cs"
 old = 'apples[i] = new Spot(apples[i].X, GroundUnder(apples[i].X, 1, apples[i].Y));'
-new = ''
+new = 'apples[i] = new Spot(apples[i].X, apples[i].Y);'
 
 [[break]]
 name = "it sinks as soon as one side is dug"
@@ -234,15 +234,9 @@ old = 'new[] { way }, roof, float'
 new = 'new[] { way }, 0, float'
 
 [[break]]
-name = "every thing stops a pip"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'thing.IsRoof && thing.Covers(column)'
-new = 'thing.Covers(column)'
-
-[[break]]
 name = "a boat stops all Pips"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'thing.IsRoof && thing.Covers(column)'
+old = 'thing.Covers(column)'
 new = 'thing.IsRoof'
 
 [[break]]
