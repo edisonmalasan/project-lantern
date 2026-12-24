@@ -52,6 +52,7 @@ Two PCs hold a copy of a visiting character, and either may crash. The rule: **t
 - What a character has learned is never taken back: whichever bag it is: the longer time played, and the spare flames of both copies, ten at most.
 - **Everything else goes with the bag:** coins, bad luck, the weapons bosses gave, open cards, and what is owed. So a weapon and the choice it came from are always of the same moment.
 - What a thief holds, or what found no room, is **owed** (`Owed`) and part of the character, not of the World. Whichever copy counts, a thing is in the bag or owed, never both and never neither. Coming in and leaving puts it into the bag, as far as there is room; the rest stays owed. Open cards give the first weapon then.
+- What lies loose in the World is in the World's file with its Spot, of the same moment as the bags that the World keeps. A thing whose Spot is outside the World or in a solid Block when it is opened comes to the nearest free one.
 
 **What it cannot do:** after a crash a player can go to another World with their own file, instead of coming back. Then what they moved since that file was saved may be there twice or not at all. A player who wants to cheat with their own files still can: this protects friends from crashes, not from each other.
 

@@ -378,3 +378,217 @@ file = "game/Assets/Lantern/Rules/Saved.cs"
 old = '''                Owed.Add(new Stack(weapon, 1));
             TakeOwed();'''
 new = '                Owed.Add(new Stack(weapon, 1));'
+
+# What lies loose
+
+[[break]]
+name = "what lies loose is not in the World's file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''            WritePart(writer, world.Loose.Pack());
+            return'''
+new = '''            WritePart(writer, new LooseItems().Pack());
+            return'''
+
+[[break]]
+name = "what lies loose is not read"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'saved.Loose.Unpack(ReadPart(reader), world);'
+new = 'ReadPart(reader);'
+
+[[break]]
+name = "a thing lies nowhere"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'new Loose { Stack = stack, Spot = spot }'
+new = 'new Loose { Stack = stack }'
+
+[[break]]
+name = "what is thrown lies nowhere"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'Spot = from, '
+new = ''
+
+[[break]]
+name = "where something gone lies is told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '            : throw new ArgumentException($"{id} does not lie in the World.", nameof(id));'
+new = '            : default;'
+
+[[break]]
+name = "a Chunk gives everything"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'Chunk.Of(one.Value.Spot) == chunk'
+new = 'true'
+
+[[break]]
+name = "nothing moves"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            loose.Spot = spot;
+'''
+new = ''
+
+[[break]]
+name = "something gone is moved"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '!all.TryGetValue(id, out Loose loose) || loose.Spot == spot'
+new = 'all.TryGetValue(id, out Loose loose) && loose.Spot == spot'
+
+[[break]]
+name = "to where it lies is a change"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' || loose.Spot == spot'
+new = ''
+
+[[break]]
+name = "a move is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            loose.Spot = spot;
+            Remember(id);'''
+new = '            loose.Spot = spot;'
+
+[[break]]
+name = "the first call gives nothing"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'changed ?? all.Keys.ToList()'
+new = 'changed ?? new List<int>()'
+
+[[break]]
+name = "the same is told again and again"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            changed = new List<int>();
+            isChanged'''
+new = '''            changed = taken;
+            isChanged'''
+
+[[break]]
+name = "told once and never again"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            isChanged = new HashSet<int>();
+'''
+new = '''            isChanged ??= new HashSet<int>();
+'''
+
+[[break]]
+name = "a change is told twice"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'changed != null && isChanged.Add(id)'
+new = 'changed != null'
+
+[[break]]
+name = "something new is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            Remember(lastId);
+'''
+new = ''
+
+[[break]]
+name = "the oldest Block that goes is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''                if (all.Remove(oldest))
+                    Remember(oldest);'''
+new = '                all.Remove(oldest);'
+
+[[break]]
+name = "no Block went and it is told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''                if (all.Remove(oldest))
+'''
+new = '''                all.Remove(oldest);
+'''
+
+[[break]]
+name = "what is picked up is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''                all[id].Stack = rest;
+            Remember(id);'''
+new = '                all[id].Stack = rest;'
+
+[[break]]
+name = "no room is told as a change"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            if (rest == before)
+                return 0;
+'''
+new = ''
+
+[[break]]
+name = "what grew by joining is not told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            Remember(into);
+'''
+new = ''
+
+[[break]]
+name = "nothing joined and it is told"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''            if (!Stack.Pour(ref from.Stack, ref onto.Stack))
+                return false;
+'''
+new = '''            Stack.Pour(ref from.Stack, ref onto.Stack);
+'''
+
+[[break]]
+name = "another letter"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '''Mark = 'L''''
+new = '''Mark = 'F''''
+
+[[break]]
+name = "the Spot is not written"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'writer.Write(loose.Spot.X);'
+new = 'writer.Write(0);'
+
+[[break]]
+name = "a thing outside stays there"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = '!world.Contains(loose.Spot) || world[loose.Spot].IsSolid'
+new = 'world.Contains(loose.Spot) && world[loose.Spot].IsSolid'
+
+[[break]]
+name = "a thing stays in a Block"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = ' || world[loose.Spot].IsSolid'
+new = ''
+
+[[break]]
+name = "a Platform pushes things away"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'world[loose.Spot].IsSolid'
+new = 'world[loose.Spot].Kind != BlockKind.None'
+
+[[break]]
+name = "the search begins at some free ones only"
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = 'isFree && HasSolidBeside(SpotAt(i))'
+new = 'isFree && next.Count == 0'
+
+
+[[break]]
+name = "no room anywhere"
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = 'free == -1 ? inside : SpotAt(free)'
+new = 'SpotAt(free)'
+
+[[break]]
+name = "not taken inside from the side"
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = 'Math.Clamp(spot.X, 0, world.Width - 1)'
+new = 'Math.Clamp(spot.X, 0, world.Width - 2)'
+
+[[break]]
+name = "not taken inside from above"
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = 'Math.Clamp(spot.Y, 0, world.Height - 1)'
+new = 'Math.Clamp(spot.Y, 0, world.Height - 2)'
+
+[[break]]
+name = "a dug Block lies elsewhere"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'loose.Add(Item.Dug(dug), spot)'
+new = 'loose.Add(Item.Dug(dug), default)'
+
+[[break]]
+name = "an object falls elsewhere"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'loose.Add(new Stack(it.Thing, 1), it.Spot)'
+new = 'loose.Add(new Stack(it.Thing, 1), default)'

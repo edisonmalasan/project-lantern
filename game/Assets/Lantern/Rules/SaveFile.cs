@@ -155,6 +155,7 @@ namespace Lantern.Rules
             writer.Write((byte)(world.Plan == null ? 0 : 1));
             world.Plan?.Write(writer);
             WritePart(writer, world.Finds.Pack());
+            WritePart(writer, world.Loose.Pack());
             return bytes.ToArray();
         }
 
@@ -267,6 +268,7 @@ namespace Lantern.Rules
                 saved.Finds.Unpack(ReadPart(reader));
                 if (!saved.Finds.AreIn(world))
                     throw new InvalidDataException("Somebody has found something outside this World.");
+                saved.Loose.Unpack(ReadPart(reader), world);
             }
             return saved;
         }

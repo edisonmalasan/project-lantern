@@ -43,17 +43,19 @@ namespace Lantern.Rules
 
         /// <summary>Where it lies. Throws if it is gone.</summary>
         public Spot At(int id) => all.TryGetValue(id, out Loose loose)
-            ? default
+            ? loose.Spot
             : throw new ArgumentException($"{id} does not lie in the World.", nameof(id));
 
         /// <summary>What lies in this Chunk, oldest first.</summary>
-        public IEnumerable<int> IdsIn(Chunk chunk) => all.Where(one => false).Select(one => one.Key);
+        public IEnumerable<int> IdsIn(Chunk chunk) => all.Where(one => Chunk.Of(one.Value.Spot) == chunk).Select(one => one.Key);
 
         /// <summary>It has come to rest somewhere else. News of something that is gone comes late and does nothing.</summary>
         public void MoveTo(int id, Spot spot)
         {
             if (!all.TryGetValue(id, out Loose loose) || loose.Spot == spot)
                 return;
+            loose.Spot = spot;
+            Remember(id);
         }
 
         /// <summary>
@@ -63,7 +65,7 @@ namespace Lantern.Rules
         /// </summary>
         public IReadOnlyList<int> TakeChanged()
         {
-            List<int> taken = new List<int>();
+            List<int> taken = changed ?? all.Keys.ToList();
             changed = new List<int>();
             isChanged = new HashSet<int>();
             return taken;
