@@ -70,6 +70,10 @@ namespace Lantern.Rules
         /// <summary>Whether they were let in.</summary>
         public bool IsIn(int player) => guests.TryGetValue(player, out Guest guest) && guest.Who != null;
 
+        public SavedCharacter WhoIs(int player) => guests.TryGetValue(player, out Guest guest) ? guest.Who : null;
+
+        public IEnumerable<Body> Mobs { get; set; }
+
         /// <summary>Where the Host sees this player now. Their own movement says it, not these messages.</summary>
         public void See(int player, Body body)
         {

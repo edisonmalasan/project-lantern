@@ -103,6 +103,7 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.AreEqual(objects.Pack(chunk), pc.Guest.Objects.Pack(chunk), $"player {pc.Player}: objects of {chunk}");
             }
             Assert.GreaterOrEqual(arrived, 25, "Chunks that arrived");
+            CollectionAssert.AreEqual(host.WhoIs(pc.Player).Bag.Pack(), pc.Character.Bag.Pack(), $"player {pc.Player}: the bag");
         }
 
         // ---- Joining
@@ -270,8 +271,10 @@ namespace Lantern.Tests.Rules
             var spot = new Spot(161, Ground - 1);
             Assert.AreEqual(Refusal.Protected, reed.Guest.Dig(spot, reed.Body));
             reed.Guest.Join();
-            while (!reed.Guest.IsIn)
-                PlayATick();
+            // Without a Tick of the Host no Chunk is sent, only the Welcome.
+            reed.ToHost.Deliver(1);
+            reed.ToGuest.Deliver(2);
+            Assert.IsTrue(reed.Guest.IsIn);
             Assert.IsFalse(reed.Guest.Ground.Has(reed.Body));
             int sent = reed.ToHost.Sent.Count;
             Assert.AreEqual(Refusal.Protected, reed.Guest.Dig(spot, reed.Body));
@@ -332,6 +335,156 @@ namespace Lantern.Tests.Rules
             AssertTheSame(reed);
         }
 
+        // ---- Placing
+
+        private static SavedCharacter With(params Stack[] stacks)
+        {
+            var bag = Bag.ToStartWith();
+            for (int i = 0; i < stacks.Length; i++)
+                bag.Put(10 + i, stacks[i]);
+            return new SavedCharacter(Guid.NewGuid(), "Reed", bag);
+        }
+
+        private static readonly Body[] Nobody = new Body[0];
+
+        [Test]
+        public void APlacedBlockIsThereAtOnceAndLeavesTheBagWhenTheHostHasSaidYes()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 3))), wick = Joined(2, 163.5f);
+            var spot = new Spot(162, Ground);
+
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, spot, BlockShape.RisesLeft, reed.Body, Nobody));
+            Assert.AreEqual(new Block().Placed(BlockKind.Brick, BlockShape.RisesLeft), reed.Guest.World[spot]);
+            Assert.AreEqual(3, reed.Character.Bag[10].Count, "it is still moving");
+            Assert.AreEqual(3, host.WhoIs(1).Bag[10].Count);
+            Play(0.14);
+            Assert.AreEqual(2, host.WhoIs(1).Bag[10].Count);
+            Assert.AreEqual(reed.Guest.World[spot], truth[spot]);
+            Play(0.14);
+            Assert.AreEqual(2, reed.Character.Bag[10].Count);
+            AssertTheSame(reed);
+            AssertTheSame(wick);
+        }
+
+        [Test]
+        public void NobodyPlacesMoreThanTheyHaveHoweverSlowTheLineIs()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 1), new Stack(ItemKind.Brick, 1)));
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, reed.Body, Nobody));
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(162, Ground + 1), BlockShape.Full, reed.Body, Nobody), "the next stack counts too");
+            int sent = reed.ToHost.Sent.Count;
+            Assert.AreEqual(Refusal.NotInTheBag, reed.Guest.Place(10, new Spot(162, Ground + 2), BlockShape.Full, reed.Body, Nobody));
+            Assert.AreEqual(sent, reed.ToHost.Sent.Count);
+            Assert.AreEqual(BlockKind.None, reed.Guest.World[new Spot(162, Ground + 2)].Kind);
+            Play(1);
+            Assert.AreEqual(0, reed.Character.Bag.CountOf(ItemKind.Brick));
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void ANoGivesTheBlockBack()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 1)));
+            var spot = new Spot(162, Ground);
+            truth[spot] = new Block(BlockKind.Silt);
+            host.Changed(spot);
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, spot, BlockShape.Full, reed.Body, Nobody));
+            Play(1);
+            Assert.AreEqual(BlockKind.Silt, reed.Guest.World[spot].Kind);
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(161, Ground + 1), BlockShape.Full, reed.Body, Nobody), "it may be placed elsewhere");
+            Play(1);
+            Assert.AreEqual(0, host.WhoIs(1).Bag.CountOf(ItemKind.Brick));
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void WhatIsNotInTheHostsCopyOfTheBagIsNotPlacedAndTheTruthComesBack()
+        {
+            Pc cheat = Joined(1);
+            cheat.Character.Bag.Put(10, new Stack(ItemKind.Brick, 50));
+            Assert.AreEqual(Refusal.None, cheat.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, cheat.Body, Nobody));
+            Play(1);
+            Assert.AreEqual(BlockKind.None, truth[new Spot(162, Ground)].Kind);
+            Assert.AreEqual(0, cheat.Character.Bag.CountOf(ItemKind.Brick), "the Host's bag is the true one");
+            AssertTheSame(cheat);
+        }
+
+        [Test]
+        public void ThingsThatAreNoBlocksAndPlacesThatAreNoneAreRefused()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Platform, 5), new Stack(ItemKind.Timber, 5), new Stack(ItemKind.Felt, 5)));
+            var spot = new Spot(162, Ground);
+            int sent = reed.ToHost.Sent.Count;
+            Assert.AreEqual(Refusal.CannotBePlaced, reed.Guest.Place(12, spot, BlockShape.Full, reed.Body, Nobody), "felt");
+            Assert.AreEqual(Refusal.CannotBePlaced, reed.Guest.Place(10, spot, BlockShape.Full, reed.Body, Nobody), "a platform is only a platform");
+            Assert.AreEqual(Refusal.CannotBePlaced, reed.Guest.Place(11, spot, BlockShape.Platform, reed.Body, Nobody), "timber is none");
+            foreach (int place in new[] { -1, Bag.ToolPlace, 13, Bag.Places, 300 })
+                Assert.AreEqual(Refusal.NotInTheBag, reed.Guest.Place(place, spot, BlockShape.Full, reed.Body, Nobody), place.ToString());
+            Assert.AreEqual(sent, reed.ToHost.Sent.Count);
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, spot, BlockShape.Platform, reed.Body, Nobody));
+            Play(1);
+            Assert.AreEqual(BlockShape.Platform, truth[spot].Shape);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void TheHostLooksAtShapeAndPlaceItself()
+        {
+            Pc cheat = Joined(1, character: With(new Stack(ItemKind.Timber, 5)));
+            var spot = new Spot(162, Ground);
+            cheat.Guest.Place(10, spot, BlockShape.Full, cheat.Body, Nobody);
+            byte[] place = cheat.ToHost.Sent.Last();
+            cheat.ToHost.Cut();
+            // Behind the kind, the stay, the number, the Spot and where they stood come the shape and the place in the bag.
+            const int shapeAt = 1 + 2 + 4 + 4 + 8, bagAt = shapeAt + 1;
+            foreach ((int at, byte wrong) in new[] { (shapeAt, (byte)BlockShape.Platform), (shapeAt, (byte)99), (bagAt, (byte)0), (bagAt, (byte)11), (bagAt, (byte)255) })
+            {
+                var changed = (byte[])place.Clone();
+                changed[at] = wrong;
+                changed[3] = (byte)(changed[3] + 1 + at * 2 + wrong % 7);
+                host.Hear(1, changed);
+                Assert.AreEqual(BlockKind.None, truth[spot].Kind, $"byte {at} is {wrong}");
+            }
+            Assert.AreEqual(5, host.WhoIs(1).Bag[10].Count);
+        }
+
+        [Test]
+        public void NobodyIsBuiltIn()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 5))), wick = Joined(2, 163.5f);
+            var mobs = new List<Body>();
+            Assert.AreEqual(Refusal.SomebodyThere, reed.Guest.Place(10, new Spot(163, Ground), BlockShape.Full, reed.Body, new[] { wick.Body }));
+            // Here they are not seen yet, but the Host knows.
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(163, Ground), BlockShape.Full, reed.Body, Nobody));
+            Play(1);
+            Assert.AreEqual(BlockKind.None, truth[new Spot(163, Ground)].Kind);
+            AssertTheSame(reed);
+
+            host.Mobs = mobs;
+            mobs.Add(new Body(162.5f, Ground + 0.5f, 1, 1));
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, reed.Body, Nobody));
+            Play(1);
+            Assert.AreEqual(BlockKind.None, truth[new Spot(162, Ground)].Kind, "a Mob");
+            mobs.Clear();
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, reed.Body, Nobody));
+            Play(1);
+            Assert.AreEqual(BlockKind.Brick, truth[new Spot(162, Ground)].Kind);
+        }
+
+        [Test]
+        public void ABagThatChangesByItselfIsToldToItsOwnerAndNobodyElse()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            int before = wick.ToGuest.Sent.Count;
+            host.WhoIs(1).Bag.Add(new Stack(ItemKind.Felt, 4));
+            Play(1);
+            Assert.AreEqual(4, reed.Character.Bag.CountOf(ItemKind.Felt));
+            Assert.AreEqual(before, wick.ToGuest.Sent.Count);
+            int told = reed.ToGuest.Sent.Count;
+            Play(1);
+            Assert.AreEqual(told, reed.ToGuest.Sent.Count, "once is enough");
+        }
+
         // ---- Nothing is believed
 
         [Test]
@@ -360,14 +513,16 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ACutOffOrTooLongMessageChangesNothing()
         {
-            Pc reed = Joined(1);
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 1)));
             var spot = new Spot(161, Ground - 1);
             reed.Guest.Dig(spot, reed.Body);
             byte[] hello = reed.ToHost.Sent.First(), dig = reed.ToHost.Sent.Last();
+            reed.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, reed.Body, Nobody);
+            byte[] place = reed.ToHost.Sent.Last();
             reed.ToHost.Cut();
             Pc other = Connect(2);
             foreach (int player in new[] { 1, 2 })
-                foreach (byte[] message in new[] { hello, dig })
+                foreach (byte[] message in new[] { hello, dig, place })
                 {
                     for (int length = 0; length < message.Length; length++)
                     {
@@ -386,8 +541,11 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(BlockKind.Stone, truth[spot].Kind);
 
             // The whole one does count, so the pieces were pieces of something real.
+            Assert.AreEqual(BlockKind.None, truth[new Spot(162, Ground)].Kind);
             host.Hear(1, dig);
             Assert.AreEqual(BlockKind.None, truth[spot].Kind);
+            host.Hear(1, place);
+            Assert.AreEqual(BlockKind.Brick, truth[new Spot(162, Ground)].Kind);
         }
 
         [Test]
@@ -416,12 +574,13 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ACutOffMessageFromTheHostChangesNothingAndNeverThrows()
         {
-            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 5))), wick = Joined(2, 163.5f);
             wick.Guest.Dig(new Spot(163, Ground - 1), wick.Body);
+            reed.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, reed.Body, Nobody);
             reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
             Play(1);
             var kinds = reed.ToGuest.Sent.GroupBy(message => message[0]).Select(some => some.Last()).ToList();
-            Assert.AreEqual(4, kinds.Count, "Welcome, a Chunk, a changed Spot and an answer");
+            Assert.AreEqual(5, kinds.Count, "Welcome, a Chunk, a changed Spot, an answer and the bag");
 
             foreach (byte[] message in kinds)
                 for (int length = 0; length < message.Length; length++)
@@ -445,7 +604,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), stranger = Connect(2);
             var before = truth.Chunks.ToDictionary(chunk => chunk, truth.VersionOf);
             var random = new Random(seed);
-            var kinds = new byte[] { 1, 2, 3, 64, 65, 66, 67, 68, 0, 255 };
+            var kinds = new byte[] { 1, 2, 3, 4, 64, 65, 66, 67, 68, 69, 0, 255 };
             for (int i = 0; i < 20_000; i++)
             {
                 var message = new byte[random.Next(1, 60)];
@@ -471,10 +630,10 @@ namespace Lantern.Tests.Rules
         {
             var random = new Random(seed);
             var here = new List<Pc>();
-            int dug = 0;
+            int dug = 0, placed = 0;
             for (int player = 1; player <= 3; player++)
             {
-                Pc pc = Connect(player, 158.5f + player, seed: seed);
+                Pc pc = Connect(player, 158.5f + player, With(new Stack(ItemKind.Brick, 40), new Stack(ItemKind.Brick, 40)), seed);
                 pc.Guest.Join();
                 here.Add(pc);
             }
@@ -485,6 +644,11 @@ namespace Lantern.Tests.Rules
                     if (random.Next(8) == 0 && pc.Guest.Dig(
                             new Spot((int)pc.Body.X + random.Next(-4, 5), Ground - random.Next(1, 5)), pc.Body) == Refusal.None)
                         dug++;
+                foreach (Pc pc in here)
+                    if (random.Next(8) == 0 && pc.Guest.Place(10 + random.Next(2),
+                            new Spot((int)pc.Body.X + random.Next(-4, 5), Ground + random.Next(-4, 3)),
+                            (BlockShape)random.Next(6), pc.Body, Nobody) == Refusal.None)
+                        placed++;
                 if (random.Next(300) == 0)
                 {
                     int who = random.Next(here.Count);
@@ -506,6 +670,7 @@ namespace Lantern.Tests.Rules
             foreach (Pc pc in here)
                 AssertTheSame(pc);
             Assert.Greater(dug, 50, "otherwise it was too tame");
+            Assert.Greater(placed, 50, "otherwise it was too tame");
         }
     }
 }

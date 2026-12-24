@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 
 namespace Lantern.Rules
@@ -69,6 +70,9 @@ namespace Lantern.Rules
                 }));
             return refusal;
         }
+
+        // Not written yet: the tests come first.
+        public Refusal Place(int bagPlace, Spot spot, BlockShape shape, Body player, IEnumerable<Body> others) => Refusal.PickTooWeak;
 
         /// <summary>What the Host sent.</summary>
         public void Hear(byte[] message)
