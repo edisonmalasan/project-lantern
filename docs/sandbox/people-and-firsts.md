@@ -357,8 +357,12 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 | Until | The hint | The plain words |
 |---|---|---|
 | You have a room | *"I could bake, if I had a roof. I'm not hinting."* | *"Walls, back walls, a door, light, table, chair. Then I move in."* |
+| A Forge 2 stands | *"Dig down far enough, and the earth turns to brass. Truly."* | *"Bring brass from the Sunk City below. Build a Forge 2."* |
 | Old Hush | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* |
-| Neverback | *"Something runs round in the Wheelhouse. Always the same way round."* | *"Dig down to the Wheelhouse. Your new pick gets you there."* |
+| The Ringing Wood, only until step 3 | *"There's a small wood in the snow. It rings. There's no wind."* | *"In the Whitewood, play back the wood's tune on its icicles."* |
+| Old Sandglass, only until step 3 | *"A hill flashes in the Dunes. Yesterday it flashed further left."* | *"Find Old Sandglass in the Dunes. Keep a wall beside it."* |
+| Both are beaten, only until step 3 | *"I've told you all I know. Now you tell me something."* | *"Go where you have not been yet. Most of it is below."* |
+| Neverback | *"The old road in the Dunes is not where it was yesterday."* | *"Follow the old road to its end. Then dig a hole, quickly."* |
 | The Little Minute | *"The fish in the Cisterns swim in the shape of a seven."* | *"Make a drowned watch, and take it to the black water."* |
 | Long Patience | *"Somebody holds the sea gate. With one arm. Since then."* | *"Bring a Go-Home Note to the sea gate. Bring Armour, too."* |
 | Brass Contrary | *"The wind is back! No. It is stuck on the roofs."* | *"Make a kite, and fly it on the Windy Roofs."* |
@@ -372,6 +376,8 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 | The Keeper | *"The hand moved. I saw it. I dropped a tray."* | *"Take the lift to the Great Clock. Take your thread."* |
 | After the ending | *"One past midnight. I've never baked for one past midnight."* | *"Your bosses want to see how good you are now."* |
 
+**"Only until step 3":** Neverback comes then, and is the next step on the way. These three lines go away with that step. [Why this order](first-two-hours.md).
+
 **One short word before Old Hush, if you already fell three times:** *"It leans before it falls. Bread does that too."* After three losses each main boss has such a line; the Game Designer says what it should give away.
 
 ### Rumours: everything beside the way
@@ -382,7 +388,8 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 |---|---|---|
 | Nobody Home | Crumb | *"There's a lit window down the street. Nobody lives there."* |
 | Lost Property | Dot | *"Leave one glove on a lit lamp. See who comes for it."* |
-| Drip Night, Great-Uncle Gulp | Peg | *"A candle on the highest roof? Don't blame me for the wax."* |
+| Great-Uncle Gulp, once a Forge 2 stands | Crumb | *"The village pond likes being fed. Three courses a day, all different."* |
+| Drip Night | Peg | *"A candle on the highest roof? Don't blame me for the wax."* |
 | The Long Dim | Bob | *"Moon's blank tonight. Things that bite will climb out. Lovely."* |
 | Hold Still | Sill | *"Don't break three of those glass clocks. Or do. Then don't move."* |
 | Going Down | Click | *"Cut an old chain, get a present. Third one, get a lift."* |
@@ -476,7 +483,7 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 | 24 | **No Floor Today** | Cross three chambers without touching the ground | – |
 | 25 | **Right Address** | Bring the Lost Postman's letter to its door | – |
 | 26 | → **Two Homes** | Great lamps burn in two Biomes of one World | – |
-| 27 | **Same Way Round** | Hang on Neverback through one whole lap: floor, wall, ceiling, wall | – |
+| 27 | **Same Way Round** | Ride on one of Neverback's signposts through one whole Lap, and back below the ground | – |
 | 28 | → **Machinery** | Beat Neverback | – |
 | 29 | **That Was Close** | Set off four different kinds of trap within one Bright and lose no health to them | – |
 | 30 | **Wet Through** | Stand outdoors for a whole Spray, from the first drop to the last | – |

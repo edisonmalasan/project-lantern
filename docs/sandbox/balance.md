@@ -123,6 +123,9 @@ Mini bosses do not grow with friends. The Shrine Guard always has a third of its
 | Mini boss | Stage | Health before | Health now | Normal build, alone |
 |---|---|---|---|---|
 | The Hedgehog | 1 | – | 230 | 42 s |
+| The Ringing Wood | 2 | – | 350 | 45 s |
+| Old Sandglass | 2 | – | 350 | 45 s |
+| The Mother Lode | 3 | – | 700 | 54 s |
 | Night Cart | 3 | 530 | 670 | 52 s |
 | Quick Study | 2 | – | 350 | 45 s |
 | The Heavy | 6 | 1,700 | 2,200 | 56 s |

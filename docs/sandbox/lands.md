@@ -599,7 +599,7 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 |---|---|---|---|---|---|
 | **Old Hush** | a bell | Sunk City, the Belfry | hangs and falls | **As built** | 1 |
 | **Nobody Home** | a monster that looks like a cottage | Long Meadow | sits, runs and shakes itself like a stray dog | You fight it from inside, or calm it by furnishing it (as designed) | 2 |
-| **Neverback** | a paved road, rolled up like a carpet | Singing Dunes | rolls round and round, one way only, up walls | You brake it with Blocks (its old rule) | 3 |
+| **Neverback** | a paved road, rolled up like a carpet | Singing Dunes | rolls through the open Dunes, one way only, fast | A small hole hides you, a large one stops it | 3 |
 | **Lost Property** | a giant crab in a landslide of lost things | Shores, end of its night | walks, rolls | Wears what it picks up, so it is as strong as what you left lying (its old rule) | 4a |
 | **Sixty of Us** | a shoal of glowing fish | the Lampcaps' lake | swims, also through ground | Sixty small ones that form one large thing (from The Little Minute) | 4a |
 | **Crosswind** | four winds with one tail | High Islands | flies on the wind | Turns the wind round. Gives Tailwind (from Brass Contrary) | 7a |
@@ -992,6 +992,8 @@ A share is a weight. Only its size against the others in the list counts, so a l
 | Long Meadow | rare | Lucky Gulp: day, night, below |
 
 **The lists of the Whitewood, the Dunes and the Caverns** are ready in [their sheet](first-lands-mobs.md#which-come-and-how-often) and move here with their Mobs.
+
+**No Chimney Mole before the World's first Dim** (clock under 900 s): if one is drawn earlier, that try fails, as when there is no loose ground. A heavy hit out of the ground is no greeting ([why](first-two-hours.md)).
 
 The Sunk City has no rare one of its own yet. Its lists for day and night are for old Worlds and the Belfry. By day the Trundler comes most, because it is the only one of stage 1.
 
