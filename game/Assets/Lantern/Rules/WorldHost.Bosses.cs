@@ -1,0 +1,216 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    // What everybody must know of bosses. The boss's own code decides, such as HushFight and HushChooser, and says it here
+    // once. Every PC plays it by itself, and sees whether its own player is hit.
+    public sealed partial class WorldHost
+    {
+        // So often is the health alone told, in seconds.
+        private const double BossHealthEvery = 0.1;
+
+        private sealed class BossThere
+        {
+            // Told is all zeros until something was told, which no boss ever is.
+            public BossState Now, Told;
+            public double ToldNext;
+            public BossAttack? Attack;
+            // The waves or rings of that attack that were shoved away.
+            public readonly HashSet<int> GoneParts = new HashSet<int>();
+            public BossSnare? Snare;
+        }
+
+        private readonly Dictionary<int, BossThere> bosses = new Dictionary<int, BossThere>();
+        private int lastAttack;
+
+        /// <summary>
+        /// Who is no longer snared by which boss, why, and who freed them, if somebody did.
+        /// </summary>
+        public event Action<int, int, SnareEnd, int?> SnareOver;
+
+        /// <summary>This boss as it was set last. Null if there is none with that number.</summary>
+        public BossState? BossNow(int boss) => bosses.TryGetValue(boss, out BossThere there) ? there.Now : (BossState?)null;
+
+        /// <summary>Who is snared by this boss, if anybody.</summary>
+        public BossSnare? SnareOf(int boss) => bosses.TryGetValue(boss, out BossThere there) ? there.Snare : null;
+
+        /// <summary>
+        /// How it stands with a boss now. Say so at every change, and once for every boss when the World is opened. When
+        /// it does not fight any longer, its attack and its Snare are over.
+        /// </summary>
+        public void SetBoss(BossState now)
+        {
+            if (!bosses.TryGetValue(now.Boss, out BossThere there))
+                bosses.Add(now.Boss, there = new BossThere());
+            there.Now = now;
+            if (now.Phase != BossPhase.Fighting)
+            {
+                EndAttack(there);
+                EndSnare(now.Boss, SnareEnd.Over);
+            }
+            if (!now.IsOnlyHurtSince(there.Told))
+                TellBoss(there);
+        }
+
+        /// <summary>
+        /// This boss attacks. begins is when the warning begins on the Host's clock, and fromX where the boss is. The one
+        /// before is over with it. Play what comes back here too, as the Guests do.
+        /// </summary>
+        public BossAttack BossAttacks(int boss, int move, int target, double begins, float fromX, params float[] details)
+        {
+            BossThere there = Fighting(boss);
+            var attack = new BossAttack(lastAttack + 1, move, target, begins, fromX, details);
+            lastAttack++;
+            there.Attack = attack;
+            there.GoneParts.Clear();
+            TellEverybody(Messages.Write(MessageKind.BossAttack, writer =>
+            {
+                writer.Write((ushort)boss);
+                Messages.Write(writer, attack);
+            }));
+            return attack;
+        }
+
+        /// <summary>
+        /// A Ghost shoved one wave or ring of the attack away. False if it is gone already, or that attack is over.
+        /// </summary>
+        public bool BossPartGone(int boss, int attack, int part)
+        {
+            if (part < 0 || part > byte.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(part));
+            if (!bosses.TryGetValue(boss, out BossThere there) || there.Attack?.Number != attack || !there.GoneParts.Add(part))
+                return false;
+            TellEverybody(Messages.Write(MessageKind.BossPartGone, writer =>
+            {
+                writer.Write((ushort)boss);
+                writer.Write(attack);
+                writer.Write((byte)part);
+            }));
+            return true;
+        }
+
+        /// <summary>
+        /// This player is held fast from now on, until a friend taps the thread on them, or EndSnare. False if they are not
+        /// here, or this boss holds somebody already.
+        /// </summary>
+        public bool Snare(int boss, int player)
+        {
+            BossThere there = Fighting(boss);
+            if (there.Snare != null || !IsIn(player))
+                return false;
+            there.Snare = new BossSnare(player, clock);
+            TellEverybody(AboutSnare(boss, there.Snare.Value));
+            return true;
+        }
+
+        /// <summary>Nobody is snared by this boss any longer. by is who freed them. Nothing if nobody was.</summary>
+        public void EndSnare(int boss, SnareEnd how, int? by = null)
+        {
+            if (!bosses.TryGetValue(boss, out BossThere there) || !(there.Snare is BossSnare was))
+                return;
+            there.Snare = null;
+            TellEverybody(Messages.Write(MessageKind.SnareOver, writer =>
+            {
+                writer.Write((ushort)boss);
+                writer.Write(was.Player);
+                writer.Write((byte)how);
+                writer.Write(by.HasValue);
+                writer.Write(by ?? 0);
+            }));
+            SnareOver?.Invoke(boss, was.Player, how, by);
+        }
+
+        /// <summary>For the line after a lost fight. Once.</summary>
+        public void BossLost(int boss, BossLoss loss)
+        {
+            if (!bosses.ContainsKey(boss))
+                throw new InvalidOperationException("There is no such boss.");
+            TellEverybody(Messages.Write(MessageKind.BossLost, writer =>
+            {
+                writer.Write((ushort)boss);
+                Messages.Write(writer, loss);
+            }));
+        }
+
+        private BossThere Fighting(int boss) =>
+            bosses.TryGetValue(boss, out BossThere there) && there.Now.Phase == BossPhase.Fighting
+                ? there
+                : throw new InvalidOperationException("It does not fight.");
+
+        private void EndAttack(BossThere there)
+        {
+            if (!(there.Attack is BossAttack attack))
+                return;
+            there.Attack = null;
+            TellEverybody(Messages.Write(MessageKind.BossAttackOver, writer =>
+            {
+                writer.Write((ushort)there.Now.Boss);
+                writer.Write(attack.Number);
+            }));
+        }
+
+        private bool IsSnared(int player) => bosses.Values.Any(there => there.Snare?.Player == player);
+
+        private void EndSnaresOn(int player, SnareEnd how, int? by = null)
+        {
+            foreach (int boss in bosses.Where(one => one.Value.Snare?.Player == player).Select(one => one.Key).ToList())
+                EndSnare(boss, how, by);
+        }
+
+        // One of the cards that lie open before them. The weapon is theirs in the same step as the card is gone.
+        private void ChooseCard(Asked asked, ItemKind card)
+        {
+            ItemKind weapon = asked.Guest.Who.Gifts.Choose(card);
+            if (weapon != ItemKind.None)
+            {
+                Stack rest = asked.Bag.Add(new Stack(weapon, 1));
+                if (!rest.IsNothing)
+                    asked.Guest.Who.Owed.Add(rest);
+                TellCharacter(asked.Guest);
+            }
+            Finish(asked, weapon == ItemKind.None ? Refusal.NothingThere : Refusal.None);
+        }
+
+        private void TellBoss(BossThere there)
+        {
+            there.Told = there.Now;
+            there.ToldNext = clock + BossHealthEvery;
+            TellEverybody(AboutBoss(there.Now));
+        }
+
+        private void TellBossesHealth()
+        {
+            foreach (BossThere there in bosses.Values.ToList())
+                if (clock >= there.ToldNext && !there.Now.Equals(there.Told))
+                    TellBoss(there);
+        }
+
+        // For whoever comes in. An attack that has begun already is not theirs: they have not all of the place yet.
+        private void TellAllBosses(Guest guest)
+        {
+            foreach (KeyValuePair<int, BossThere> one in bosses.ToList())
+            {
+                guest.Send(AboutBoss(one.Value.Now));
+                if (one.Value.Snare is BossSnare snare)
+                    guest.Send(AboutSnare(one.Key, snare));
+            }
+        }
+
+        private void TellEverybody(byte[] message)
+        {
+            foreach (Guest guest in Everybody())
+                guest.Send(message);
+        }
+
+        private static byte[] AboutBoss(BossState boss) => Messages.Write(MessageKind.Boss, writer => Messages.Write(writer, boss));
+
+        private static byte[] AboutSnare(int boss, BossSnare snare) => Messages.Write(MessageKind.Snared, writer =>
+        {
+            writer.Write((ushort)boss);
+            writer.Write(snare.Player);
+            writer.Write(snare.Since);
+        });
+    }
+}

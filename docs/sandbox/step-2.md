@@ -39,8 +39,6 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | # | The question | Whose |
 |---|---|---|
 | **Q17** | **After Old Hush, Crumb's tip points to Neverback,** who comes in step 3. It may point to Great-Uncle Gulp and into the two new lands now. What does Crumb say at the end of step 2? | Writer |
-| **Q20** | **800 × 240 with lands has no recipe of the World maker yet.** [The numbers of Q1](first-world-maker.md#11-the-larger-world-of-step-2-800--240) are for the city alone. Stops 2b | Level Designer |
-| **Q21** | **How does sand fall** for a Host with four players, how many Blocks at once, and what does a Guest see on the way? Stops 2d | Lead Programmer |
 
 **Answered.** The rule stands in the linked sheet.
 
@@ -58,6 +56,8 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | Q13 | Peg has 15 colours: [paint](machines-and-building.md#paint-step-2-coatings-step-5) |
 | Q14 | Pocket instruments: step 4. So 2U is gone |
 | Q15 | Firsts are shown in step 4. Nothing here has to remember them |
+| Q20 | [The lands recipe](ticket-lands-maker.md): five lands in 800 × 240, in five slices |
+| Q21 | [Sand and rubble fall](ticket-lands-maker.md#ticket-2d-rules-sand-and-rubble-fall-q21) straight down, a column at a time. The Lead Programmer checks the messages and saving when 2d starts |
 | Q16 | An old World opens, and its time runs. Crumb, Peg, the crooked house and the lands do not come to it. New Worlds are only 800 × 240 |
 | Q18 | Which recipes of stage 2 wait: [the table](crafting-and-home.md#6-everything-else-you-can-make) |
 | Q19 | One version of the saved file for each ticket that adds to it, its number given when it is merged |
@@ -78,9 +78,9 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | # | Ticket | What you can do afterwards | Needs | The part without Unity | Rules now? |
 |---|---|---|---|---|---|
 | **2a** | Ground of the lands | Stand on grass, sand, sandstone, snow and ice, each with its wall, trees and plants. **Ice: you slide and keep your speed** | #65 | A line for each Block and object, what they give, what counts for which land; the slide as numbers | **Yes** |
-| **2b** | Lands side by side | Start in 800 × 240 with five lands, the Belfry, the cottages, the mill, Crumb, Peg, the crooked house and the open place. **Takes the place of 2V** | 2a, #66 | Areas with their own ground, the ragged line between them, landmarks, tomb and ice hall, checks of each land's 400 Blocks | After Q20 |
+| **2b** | Lands side by side | Start in 800 × 240 with five lands, the Belfry, the cottages, the mill, Crumb, Peg, the crooked house and the open place. **Takes the place of 2V** | 2a, #66 | Areas with their own ground, the ragged line between them, landmarks, tomb and ice hall, checks of each land's 400 Blocks | **Yes** for [its five slices](ticket-lands-maker.md) |
 | **2c** | The Gulp ([#69](https://github.com/edisonmalasan/project-lantern/issues/69)) | Meet the first creature, and look at what it ate | #68 | **Hopping** | In work |
-| **2d** | Falling sand | Dig under a dune, and it comes down | 2a | What falls, when, how much at once. Sand is never the only floor of a way you need | After Q21 |
+| **2d** | Falling sand and rubble | Dig under a dune, and it comes down | 2a | [What falls, when, how much at once](ticket-lands-maker.md#ticket-2d-rules-sand-and-rubble-fall-q21). Sand is never the floor, wall or ceiling of a way you need | **Yes** |
 | **2e** | Hill Ram, Crowcoat, Chimney Mole ([#70](https://github.com/edisonmalasan/project-lantern/issues/70)) | Day and night in the meadow differ | #68 | [Their sheet](meadow-mobs.md) | After #68 |
 | **2f** | Flying, and the Owlet ([#71](https://github.com/edisonmalasan/project-lantern/issues/71)) | Look up at night | #68 | **Flying** | After 2e |
 | **2g** | Six of the Whitewood | Put a lamp down in the snow and step aside | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-whitewood); **climbing** (Summer Beetle) | After 2c for the Gulp |

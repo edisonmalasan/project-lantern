@@ -478,6 +478,193 @@
     "turn": 7
    }
   ],
+  "trots": [
+   {
+    "name": "ram-tail",
+    "x": -0.8977,
+    "y": -1.1292,
+    "turn": -7.69
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -0.4943,
+    "y": -0.6745,
+    "turn": -13.46,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.4346,
+    "y": -0.4251,
+    "turn": 15.26,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.6776,
+    "y": -0.5341,
+    "turn": -2.5,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.6887,
+    "y": -0.278,
+    "turn": -0.9,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -1.0372,
+    "y": -0.5341,
+    "turn": -2.5
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -1.026,
+    "y": -0.278,
+    "turn": -0.9
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.073,
+    "y": -0.6745,
+    "turn": -13.46
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.1327,
+    "y": -0.4251,
+    "turn": 15.26
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.3955,
+    "y": -1.0418,
+    "turn": 4.72
+   },
+   {
+    "name": "ram-horn-far",
+    "x": 0.6656,
+    "y": -0.9395,
+    "turn": 9.83,
+    "light": 0.72
+   },
+   {
+    "name": "ram-head",
+    "x": 0.6656,
+    "y": -0.9395,
+    "turn": 9.83
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.5759,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-sod-1",
+    "x": -0.0248,
+    "y": -0.8912,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-sod-2",
+    "x": 0.4876,
+    "y": -0.8634,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.2567,
+    "y": -2.5282,
+    "turn": -3.19
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.5495,
+    "y": -1.4963,
+    "turn": -1.19
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.6009,
+    "y": -2.4281,
+    "turn": -5.19
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": -0.052,
+    "y": -2.2407,
+    "turn": -4.19
+   },
+   {
+    "name": "ram-bird-sits",
+    "x": -0.1314,
+    "y": -2.2601,
+    "turn": -1.19
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.1587,
+    "y": -2.1295,
+    "turn": -1.19
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.1932,
+    "y": -1.517,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-daisy",
+    "x": 0.0437,
+    "y": -1.4987,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.3955,
+    "y": -1.0418,
+    "turn": 4.72
+   },
+   {
+    "name": "ram-eye",
+    "x": 0.8754,
+    "y": -0.9487,
+    "turn": 9.83
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.6656,
+    "y": -0.9395,
+    "turn": 9.83
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.8092,
+    "y": -1.2984,
+    "turn": 2.83
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.4433,
+    "y": -1.4399,
+    "turn": 11
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.6029,
+    "y": -1.3472,
+    "turn": 9
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.77,
+    "y": -1.2792,
+    "turn": 13
+   }
+  ],
   "warns": [
    {
     "name": "ram-tail",

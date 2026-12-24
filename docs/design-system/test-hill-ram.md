@@ -1,6 +1,6 @@
 # Test: the Hill Ram, painted
 
-Brief by the Art Director, 2026-12-25. **The way works; three small mends and two checks are open ([verdict](#5-the-verdict)).** It tests [the way from painting to game](painted.md), so it may fail. What the ram is: [its sheet](../sandbox/creatures-meadow.md#hill-ram). How it fights: [its numbers](../sandbox/meadow-mobs.md#hill-ram).
+Brief by the Art Director, 2026-12-25. **The way works. 11 of 12 checks have passed; the last one needs the user's eyes ([verdict](#5-the-verdict)).** It tests [the way from painting to game](painted.md), so it may fail. What the ram is: [its sheet](../sandbox/creatures-meadow.md#hill-ram). How it fights: [its numbers](../sandbox/meadow-mobs.md#hill-ram).
 
 **The question:** can a painted creature be taken apart, move, and still look like one painting?
 
@@ -198,9 +198,9 @@ By the Artist, without Unity:
 
 ## 5. The verdict
 
-By the Art Director, 2026-12-25, on commit 3560837. ![It walks, warns and rushes](pictures/hill-ram-moves.png) ![All attitudes](pictures/hill-ram-sheet.png)
+By the Art Director, 2026-12-25, first on commit 3560837, and again after the mends on 8461afe. ![It walks, warns and rushes](pictures/hill-ram-moves.png) ![All attitudes](pictures/hill-ram-sheet.png)
 
-**The way works: a painted creature can be taken apart, move, and still look like one painting.** The ram itself needs three small mends, and two checks need somebody else. Until check 5 is done, no other creature is ordered.
+**The way works: a painted creature can be taken apart, move, and still look like one painting.** The three mends are made. Check 12 is open.
 
 How it was checked: the contact sheet, and 33 single pictures out of the moving one. Danger colours and magenta measured again in the finished sheet. Nothing has run in Unity.
 
@@ -210,16 +210,16 @@ How it was checked: the contact sheet, and 33 single pictures out of the moving 
 | 2 | Clean | Pass | Nearest to magenta 31. No pale rim in the dark |
 | 3 | Joints | Pass | No gap or cut seen in these pictures; the angles themselves are the Artist's check |
 | 4 | One creature | Pass | Spread at most 2.5 (the Artist's number). One hill, no mane |
-| 5 | Paint it again | **Open** | Needs the painter |
+| 5 | Paint it again | Pass | [Below](#check-5-painted-again) |
 | 6 | Light | Pass | |
 | 7 | Colours | Pass | No pixel within 8; nearest 8.6, Snare |
 | 8 | Size | Pass | Standing it fits. Head down, the horn reaches 0.45 beyond the box, and does no harm there (Producer) |
 | 9 | Known at once | Pass | Lying down it is a hill |
-| 10 | Seven questions | **Not yet** | Horns and bare earth yes, the acorns are lost in the grass |
+| 10 | Seven questions | Pass | Horns, bare earth and, since the mend, the acorns are seen at game size |
 | 11 | Belongs here | Pass | Beside Wick it holds. The drawn grass with its thick black spikes now looks the rougher of the two |
 | 12 | Nobody else's | **Open** | Needs somebody who has not read this |
 
-**Mends, by the Artist:**
+**Mends, by the Artist, all three made:**
 
 1. **Acorns** lighter and more yellow, ochre and not orange: one shift for the whole part, at most 10 and 4 as for all others, and still no pixel within 8 of a Snare. The rule that they are left alone is taken back. If that is not enough to see them at 77 pixels for a Block, the part is painted again.
 2. **A trot for 3 Blocks a second.** The slow walk stays for 0.9. With the reach of the rush (0.29 to each side, on the ground for 0.4 of the time) one round of the legs covers 1.45 Blocks, so about two rounds a second are enough and no foot slides.
@@ -231,4 +231,24 @@ How it was checked: the contact sheet, and 33 single pictures out of the moving 
 
 **For the Game Designer:** does the lowered horn hurt where it is drawn? I would leave the box: a horn that brushes past without harm is kind to the player.
 
-**Work:** 15 minutes of an agent after the painting, scripts included; ten rounds of fitting. The scripts for cutting stay; places, cuts and movement are new for each creature. The painting took three tries for the master and up to three for each sheet.
+**Left over:** at the change from walk to trot and from trot to stop a foot slides by up to 0.18 of a Block (the Artist's number). In the game the change should wait until a foot comes down.
+
+**Work:** 20 minutes of an agent after the painting, scripts and mends included; 13 rounds. The scripts for cutting stay; places, cuts and movement are new for each creature. The painting took three tries for the master and up to three for each sheet.
+
+### Check 5: painted again
+
+![From left to right: first painting, painted again, with blossoms](pictures/hill-ram-leaves-again.png)
+
+The same leaves from a fresh session that remembered nothing (third try), and from that one three blossoms (first try). Both cut out and coloured by the same script, only with another box and scale:
+
+| `leaves-2` | Added, L / a / b | Spread of the part / of the master | Nearest danger |
+|---|---|---|---|
+| First painting | -1.6 / -0.1 / -0.1 | 12.4 / 14.1 | 13.2 |
+| Again | -1.4 / -0.2 / -0.8 | 13.7 / 13.9 | 13.2 |
+| With blossoms | -3.1 / -0.4 / -0.8 | 14.6 / 14.0 | 11.5 |
+
+**Pass.** Allowed were 10 and 4, and a spread within 4. On the oak all three are the same tree by the same hand, large and at game size. So a creature can be changed later: ask for the part again with the master beside it, or have the accepted part itself changed.
+
+**Not shown by this:** it was one small part without a joint, and a new session but the same day.
+
+**In the game stays the first painting.** The other two are kept as proof: `hill-ram-sheet-leaves-2-again.png`, `hill-ram-sheet-leaves-2-bloom.png`, and [the words](hill-ram-leaves-2-words.txt).
