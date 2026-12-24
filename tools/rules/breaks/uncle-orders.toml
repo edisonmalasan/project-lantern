@@ -70,7 +70,7 @@ new = '.ToArray()'
 name = "any shape in an order"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
 old = 'IsUpTo(said[1], (int)UncleShape.Three)'
-new = 'said[1] >= 0'
+new = 'IsUpTo(said[1], 9)'
 
 [[break]]
 name = "the notch is not read"
