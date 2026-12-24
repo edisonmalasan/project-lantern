@@ -361,22 +361,23 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 | Old Hush | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* |
 | The Ringing Wood, only until step 3 | *"There's a small wood in the snow. It rings. There's no wind."* | *"In the Whitewood, play back the wood's tune on its icicles."* |
 | Old Sandglass, only until step 3 | *"A hill flashes in the Dunes. Yesterday it flashed further left."* | *"Find Old Sandglass in the Dunes. Keep a wall beside it."* |
-| Both are beaten, only until step 3 | *"I've told you all I know. Now you tell me something."* | *"Go where you have not been yet. Most of it is below."* |
-| Neverback | *"The old road in the Dunes is not where it was yesterday."* | *"Follow the old road to its end. Then dig a hole, quickly."* |
-| The Little Minute | *"The fish in the Cisterns swim in the shape of a seven."* | *"Make a drowned watch, and take it to the black water."* |
-| Long Patience | *"Somebody holds the sea gate. With one arm. Since then."* | *"Bring a Go-Home Note to the sea gate. Bring Armour, too."* |
-| Brass Contrary | *"The wind is back! No. It is stuck on the roofs."* | *"Make a kite, and fly it on the Windy Roofs."* |
-| The first of the three Works | *"Did you hear a whistle? The morning shift. A hundred years late."* | *"Find a Works hall, and stamp your card at the door."* |
-| All three Works | *"Two whistles left. My cups are dancing off the shelf."* | *"Beat all three Works. Your forge needs a part of each."* |
-| Late Bloomer | *"Something in the Glasshouse is about to flower. The buds are whispering."* | *"Find the great bud. Hang three lit lamps around it."* |
-| The Two Who Went Up | *"There's an empty hook up in the Heartworks. Two of them, really."* | *"Hang a Carried Flame on the hook, right at the top."* |
-| All About Me | *"Down in the Star Machine somebody thinks it is all about them."* | *"Take the ring key and a Brass Moon to the Star Machine."* |
+| The Last Bite, in a World with the Bad Orchard | *"The apples in that orchard are bigger than my oven. And moving."* | *"Go to the Bad Orchard. Look inside the biggest apple of all."* |
+| The Raw Nerve, in a World with the Throat | *"A customer says the ground yawned at her. She yawned back."* | *"Go down into the Throat. When it looks for you, stand still."* |
+| Put Together Wrong | *"Somebody at the Library wants bones. I sent a ham bone."* | *"Ring at the Library's door in the Dim. Pick up loose bones."* |
+| The Long Herd | *"My cellar is warm. I have no oven in my cellar."* | *"In the Low Fires, open the gate at one end. Then run."* |
+| The first of the three machines | *"Something is walking, something drilling, something sewing. All before breakfast."* | *"Dunes by night, the Caverns, the sky over the Meadow. Choose one."* |
+| All three machines | *"It's still not quiet. My cups are dancing off the shelf."* | *"Beat all three machines. Your forge needs a part of each."* |
+| Late Bloomer | *"Something in the Big Green is about to flower. Something very big."* | *"Find the great bud. Hang three lit lamps around it."* |
+| Long Patience | *"The toads have a statue that's waiting. Nobody ever asked for what."* | *"Take the ring key to the Toad Court. The highest bowl."* |
 | House Rules | *"The Library has a night porter. He read me the rules. All."* | *"Ring at the Library's front door in the Dim."* |
 | The Quarters | *"Four towers in the mist! They were always there. Were they?"* | *"Strike the bell in each of the four towers. Any order."* |
-| The Keeper | *"The hand moved. I saw it. I dropped a tray."* | *"Take the lift to the Great Clock. Take your thread."* |
+| The Keeper | *"The hand moved. I saw it. I dropped a tray."* | *"Go right to the top. Catch the clock's hand with your thread."* |
+| Nothing, because the next step is not built yet | *"I've told you all I know. Now you tell me something."* | *"Go where you have not been yet. Most of it is below."* |
 | After the ending | *"One past midnight. I've never baked for one past midnight."* | *"Your bosses want to see how good you are now."* |
 
-**"Only until step 3":** Neverback comes then, and is the next step on the way. These three lines go away with that step. [Why this order](first-two-hours.md).
+**The order is [the line of bosses](bosses-and-their-weapons.md#1-the-line).** Optional bosses are among the rumours. "Only until step 3": then the evil comes, and is the next step on the way ([why this order until then](first-two-hours.md)).
+
+**Look at these again** when it is decided how The Last Bite, The Raw Nerve and the three machines are woken. The plain words say only where they are.
 
 **One short word before Old Hush, if you already fell three times:** *"It leans before it falls. Bread does that too."* After three losses each main boss has such a line; the Game Designer says what it should give away.
 
@@ -386,29 +387,44 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 
 | Rumour of | Who | The line |
 |---|---|---|
-| Nobody Home | Crumb | *"There's a lit window down the street. Nobody lives there."* |
-| Lost Property | Dot | *"Leave one glove on a lit lamp. See who comes for it."* |
+| **Step 2** | | |
+| Nobody Home | Crumb | *"The crooked house has a light on. The sign says EMPTY. Hm."* |
 | Great-Uncle Gulp, once a Forge 2 stands | Crumb | *"The village pond likes being fed. Three courses a day, all different."* |
+| Night of Lost Things, with Lost Property from step 4a on | Dot | *"Leave one glove on a lit lamp. See who comes for it."* |
+| **Bosses beside the way** | | |
+| Neverback | Crumb | *"The old road in the Dunes is not where it was yesterday."* |
+| Tall Goodnight | Sill | *"Light the five dead lamps in the wood tonight. Someone will object."* |
+| The Carried Queen | Crumb | *"I need honey. The ants have a whole queen full of it."* |
+| Sixty of Us | Bob | *"That big fish in the lake? Count again. It's sixty small ones."* |
+| Slow Winter | Dot | *"It snowed on the Dunes this morning. The mountain must be moving."* |
+| Gone Already | Tam | *"You won't catch that hare on foot. Try a colt's back."* |
+| Crosswind | Cork | *"The wind turned round today. All four winds did. With one tail."* |
+| The One That Got Away | Bob | *"It was THIS big. Try a Loose Minute for bait."* |
+| The Other Two | Crumb | *"Somebody digs in the Caverns. They left two warm cups behind."* |
+| All About Me | Sill | *"Somebody up in the Black Above thinks it is all about them."* |
+| Shall We? | Giddy | *"She has waited so long for a dance. Take the crank."* |
+| **Our own six lands,** only in a World that has the land | | |
+| Wrong Way Up, Leaf Deep | Crumb | *"There's an oak standing on its head. The cellar light's still on."* |
+| Off It Goes, Picnic | Crumb | *"Don't put your cake down at the Picnic. The Picnic may leave."* |
+| Dropped Stitch, Lost Coat | Hem | *"A bull made of wool went by. One end was trailing."* |
+| After the Flash, Lightning Fields | Pling | *"Plant iron in the Lightning Fields, and you may get a dog."* |
+| The Big Finish, Loud Range | Tam | *"That mountain keeps good time. It has a belly like a drum."* |
+| Under the Weather, Loose Fen | Bob | *"Take a lamp into the mist. The mist has paws, you know."* |
+| **World Events** | | |
 | Drip Night | Peg | *"A candle on the highest roof? Don't blame me for the wax."* |
 | The Long Dim | Bob | *"Moon's blank tonight. Things that bite will climb out. Lovely."* |
-| Hold Still | Sill | *"Don't break three of those glass clocks. Or do. Then don't move."* |
-| Going Down | Click | *"Cut an old chain, get a present. Third one, get a lift."* |
 | Toy March | Hem | *"Tin soldiers were at my window. One of them hates marching."* |
 | One Lamp Too Many | Pling | *"A hundred lamps in one cave? They would start to talk."* |
 | Opening Night | Hem | *"Somebody snores in the prompter's box. In the Sunk Ballroom."* |
-| Special Delivery | Dot | *"A colleague waits in the Frost Yard. Ring. He walks slowly."* |
-| Overdue | Sill | *"The Library never forgets a book. Or a borrower."* |
 | All Aboard | Bob | *"Hang out a striped flag, and wardrobes come sailing. With crews."* |
-| Once Around | Tam | *"There's a merry-go-round loose. Five tight springs, and you may ride."* |
-| The One That Got Away | Bob | *"It was THIS big. Try a Loose Minute for bait."* |
-| Tall Goodnight | Sill | *"Light all the lamps in a Dark Square. Someone will object."* |
 | Visiting Day | Crumb | *"Somebody put chairs out. I didn't. I baked anyway."* |
 | The Fair Has Come | Jolly | *"Print a poster for the fair. Win ugly, win pretty. Win pretty."* |
 | Last Shopping Night | Penny | *"Everything half price! On a door with nothing behind it."* |
 | The Inspection | Peg | *"Someone measured my door. Get that notebook off them. Or don't."* |
-| Shall We? | Giddy | *"She has waited so long for a dance. Take the crank."* |
 | Almost Midnight | Sill | *"The wave leaned. I check every day. Today it leaned."* |
 | Snowed Under | Dab | *"They only want to be warm. That's rather the problem."* |
+
+**Gone with their bosses, since 2026-12-25:** the rumours of Hold Still, Going Down, Special Delivery, Once Around and Overdue.
 
 ## 7. One line after each new boss
 
