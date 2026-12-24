@@ -252,7 +252,7 @@ Checked 2026-12-24 from [recipes.json](../../tools/recipes.json): forges 2 to 8,
 | Timber, stone, brass, cold iron, blue copper, singing nickel, clock silver ore | ground | steps 15 and 20 |
 | Magnet iron (Salvage Crane) | Wave's Foot | its ground, step 15 |
 | Cogs, springs (Stilt Wheel) | Wheelhouse | its ground |
-| Riveted plate (Tin Snapper), black water for the drowned watch | Cisterns, the Tank | ground, dry tanks (step 21) that the water version fills; the Tank is built with its boss |
+| Riveted plate (Tin Snapper), black water | Cisterns, the Tank | ground, dry tanks (step 21) that the water version fills; the Tank is built with its boss |
 | Kite cloth, long string (Kite Warden); the Windy rods | Windy Roofs, High Spray | the High Spray's ground, step 15; **today's sheets would not have laid it before step 7** |
 | Pale spring (Latecomer) | Heartworks | its ground |
 | Tight spring (Humming Top) | the Hurry | patches made during play, at the Turning Point |
