@@ -45,6 +45,11 @@ namespace Lantern.Rules
         public Amount[] SlotRows;
         /// <summary>The fixed place under the Meadow. The Belfry is one too.</summary>
         public Area SunkCity;
+        /// <summary>How high the Meadow's rolling hills are, and the hill of its mill.</summary>
+        public Amount HillHigh = new Amount(4, 6);
+        public int MillHigh = 6;
+        /// <summary>The stone in the Meadow's soil: never more than one Block in five.</summary>
+        public Amount StonePatches = new Amount(30, 40), StonePatchWidth = new Amount(3, 6), StonePatchHeight = new Amount(1, 3);
         /// <summary>Nothing is cut or strewn in the pocket. Crumb waits in it, one Block wide and two high.</summary>
         public Area CrumbPocket;
         public Spot Crumb;

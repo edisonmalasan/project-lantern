@@ -1,0 +1,127 @@
+# The ground of the Long Meadow: slice 2 of #72.
+
+[[break]]
+name = "rolling hills go up 4 to 6"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'HillHigh = new Amount(4, 6);'
+new = 'HillHigh = new Amount(2, 3);'
+
+[[break]]
+name = "the mill's hill reaches row 196"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'MillHigh = 6;'
+new = 'MillHigh = 5;'
+
+[[break]]
+name = "there is stone in the soil"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'StonePatches = new Amount(30, 40)'
+new = 'StonePatches = new Amount(0, 0)'
+
+[[break]]
+name = "four in five stay soil"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'StonePatches = new Amount(30, 40)'
+new = 'StonePatches = new Amount(400, 500)'
+
+[[break]]
+name = "a stream hollow is 3 down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'HollowDeep = 3;'
+new = 'HollowDeep = 2;'
+
+[[break]]
+name = "the ditch is 4 deep"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'DitchDeep = 4,'
+new = 'DitchDeep = 2,'
+
+[[break]]
+name = "the ditch is 8 wide"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'DitchWide = 8,'
+new = 'DitchWide = 6,'
+
+[[break]]
+name = "a bank is 3 high"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'BankHigh = 3,'
+new = 'BankHigh = 2,'
+
+[[break]]
+name = "a hill goes up one step at a time"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'return fromEnd * Math.Min(hill, ramp) / ramp;'
+new = 'return Math.Min(fromEnd * 2, hill);'
+
+[[break]]
+name = "the ditch has a step at each side"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = '-DitchDeep / 2 : -DitchDeep;'
+new = '-DitchDeep : -DitchDeep;'
+
+[[break]]
+name = "a trunk lies across the ditch"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'LayPlatform(new Area(x, recipe.FlatRow, 1, 1));'
+new = ';'
+
+[[break]]
+name = "a bank has its ledge"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'LayPlatform(new Area(x, recipe.FlatRow + BankHigh - 1, 1, 1));'
+new = ';'
+
+[[break]]
+name = "a stream has stepping stones"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'Change(new Spot(x, plan.Surface[x]), BlockKind.Stone);'
+new = ';'
+
+[[break]]
+name = "the Meadow is mirrored with its Belfry"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'meadow = meadow.Mirrored();'
+new = ';'
+
+[[break]]
+name = "a flipped part is drawn the other way round"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'part.Flipped ? part.Right - i : part.X + i;'
+new = 'part.X + i;'
+
+[[break]]
+name = "the grass stays on top"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = '&& spot.Y < plan.Surface[spot.X] '
+new = ''
+
+[[break]]
+name = "no stone comes into a reserved place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = ' && !IsReserved(spot))'
+new = ')'
+
+[[break]]
+name = "room for Mobs is far from the start"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = '>= recipe.MobStretchFromStart'
+new = '>= 0'
+
+[[break]]
+name = "room for Mobs is in no reserved place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = '&& !plan.Reserved.Exists(area => area.HasColumn(x));'
+new = ';'
+
+[[break]]
+name = "room for Mobs is 12 wide"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'right - x + 1 >= recipe.MobStretchWidth.Least'
+new = 'right - x + 1 >= 4'
+
+[[break]]
+name = "room for Mobs is written down"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'FindMobStretches();'
+new = ';'
