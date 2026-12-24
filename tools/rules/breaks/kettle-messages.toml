@@ -209,3 +209,9 @@ name = "a Ghost kicks a Helper"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = "kind == MessageKind.ToLamp || kind == MessageKind.Shove"
 new = "kind == MessageKind.ToLamp || kind == MessageKind.Kick || kind == MessageKind.Shove"
+
+[[break]]
+name = "a Ghost's Helper cannot be kicked away"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = "if (fliesUntil != null)\n                Fly("
+new = "if (fliesUntil != null && !owner.Fallen)\n                Fly("

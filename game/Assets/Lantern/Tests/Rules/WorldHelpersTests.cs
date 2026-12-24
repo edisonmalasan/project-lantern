@@ -260,6 +260,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AFriendKicksAGhostsKettleAndItSitsWhereItLands([Values] bool isTheHosts)
+        {
+            Pc reed = Owner(), friend = isTheHosts ? JoinedHere(3, 163.5f, Armed()) : Joined(2, 163.5f, Armed());
+            Helper kettle = Boil(reed);
+            host.Hurt(reed.Player, 100);
+            Fight(0.5);
+            Assert.AreEqual((LifeState.Ghost, HelperMood.Whistles), (Life(reed.Player).State, kettle.Mood), "the whistle runs on");
+            int dummy = Dummy(kettle.X + 5, health: 27);
+            float from = kettle.X;
+            friend.Guest.Kick(Swing(friend).Use, reed.Player, friend.Body);
+            Fight(1.5);
+            Assert.IsFalse(Mobs.Has(dummy), "the flight beats it");
+            Assert.Greater(kettle.X, from + 5);
+            Assert.AreEqual(HelperMood.Sits, kettle.Mood);
+            foreach (Pc pc in pcs)
+                AssertTheSameKettle(pc, reed);
+        }
+
+        [Test]
         public void ItGoesWithALostFightAndTheNextSwingCallsItWithNothingCounted([Values] bool isTheHosts)
         {
             LampAt(150);
