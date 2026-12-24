@@ -65,8 +65,8 @@ new = 'found[best].Number >= it.Number'
 [[break]]
 name = "Saves: every save has the next number"
 file = "game/Assets/Lantern/Rules/Saves.cs"
-old = 'SaveFile.Write(it, it.Number + 1, now)'
-new = 'SaveFile.Write(it, it.Number, now)'
+old = 'SaveFile.Write(it, body, it.Number + 1, now)'
+new = 'SaveFile.Write(it, body, it.Number, now)'
 
 [[break]]
 name = "Saves: the number goes up when the save is done"
@@ -438,8 +438,8 @@ new = ''
 [[break]]
 name = "SaveFile: a Chunk in a wrong place"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'if (world.Unpack(ReadPart(reader)) != chunk)'
-new = 'if (world.Unpack(ReadPart(reader)) == new Chunk(-1, -1))'
+old = 'if (world.Unpack(part) != world.ChunkAt(i))'
+new = 'if (world.Unpack(part) == new Chunk(-1, -1))'
 
 [[break]]
 name = "SaveFile: a part longer than the file"
@@ -469,8 +469,33 @@ new = ''
 [[break]]
 name = "SaveFile: a World larger than its file"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'if (chunks * (4 + PackedChunk.FewestBytes) > '
-new = 'if (chunks < 0 && chunks > '
+old = ' || chunks * (4 + PackedChunk.FewestBytes) > '
+new = ' || chunks < 0 && chunks > '
+
+[[break]]
+name = "SaveFile: a size that cannot be"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '!World.CanBe(width, height) || '
+new = ''
+
+[[break]]
+name = "Saves: nobody has the empty id"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = ' && id != Guid.Empty'
+new = ''
+
+[[break]]
+name = "World: CanBe: the sides"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''width >= 1 && width <= ushort.MaxValue
+            && height >= 1 && height <= ushort.MaxValue && '''
+new = ''
+
+[[break]]
+name = "World: CanBe: all Blocks"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = ' && (long)width * height <= MostBlocks'
+new = ''
 
 [[break]]
 name = "SaveFile: the list: a name that cannot be"
