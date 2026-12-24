@@ -33,26 +33,22 @@ namespace Lantern.Tests.Rules
             return new SavedCharacter(Guid.NewGuid(), name, bag);
         }
 
-        /// <summary>400 stones, and a chest in the air above them.</summary>
+        /// <summary>400 stones, and air above them.</summary>
         private static SavedWorld NewWorld(string name)
         {
             var world = new World(40, 35);
             for (int y = 0; y < 10; y++)
                 for (int x = 0; x < 40; x++)
                     world[new Spot(x, y)] = new Block(BlockKind.Stone);
-            var saved = new SavedWorld(Guid.NewGuid(), name, world);
-            saved.Objects.Put(new WorldObject(ObjectKind.Chest, new Spot(20, 20)));
-            return saved;
+            return new SavedWorld(Guid.NewGuid(), name, world);
         }
 
         private static int Stones(SavedCharacter character) => character.Bag.CountOf(ItemKind.Stone);
 
-        private static Chest ChestIn(SavedWorld world) => world.Objects.All.Single(it => it.Chest != null).Chest;
-
         private static int Stones(SavedWorld world)
         {
-            Chest chest = ChestIn(world);
-            int count = Enumerable.Range(0, Chest.Places).Select(place => chest[place])
+            int count = world.Objects.All.Where(it => it.Chest != null)
+                .SelectMany(it => Enumerable.Range(0, Chest.Places).Select(place => it.Chest[place]))
                 .Where(stack => stack.Kind == ItemKind.Stone).Sum(stack => stack.Count);
             for (int y = 0; y < 35; y++)
                 for (int x = 0; x < 40; x++)
@@ -493,6 +489,8 @@ namespace Lantern.Tests.Rules
                 this.maybeElsewhere = maybeElsewhere;
                 SavedWorld world = NewWorld("Old Harbour"), own = NewWorld("Own");
                 SavedCharacter wren = NewCharacter("Wren", 3), reed = NewCharacter("Reed", 5);
+                foreach (SavedWorld one in new[] { world, own })
+                    one.Objects.Put(new WorldObject(ObjectKind.Chest, new Spot(20, 20)));
                 (harbourId, hostId, guestId, ownId) = (world.Id, wren.Id, reed.Id, own.Id);
                 hostsDisk = new PretendDisk();
                 new Saves(hostsDisk).Save(world, Evening);
@@ -689,7 +687,7 @@ namespace Lantern.Tests.Rules
             {
                 int before = Stones(character);
                 if (random.Next(3) == 0)
-                    UseTheChest(character.Bag, ChestIn(world));
+                    UseTheChest(character.Bag, world.Objects[new Spot(20, 20)].Chest);
                 else
                     DigOrPlace(character, world.World);
                 if (character == visitor)

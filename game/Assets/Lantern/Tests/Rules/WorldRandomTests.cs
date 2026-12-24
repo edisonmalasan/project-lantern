@@ -95,6 +95,8 @@ namespace Lantern.Tests.Rules
                 .Concat(Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).PlacesObject || Item.Of(kind).Tool != Tool.None).Select(kind => new Thing(kind, colour: (byte)random.Next(3))))
                 .ToArray();
 
+            Thing[] special = { ItemKind.Door, ItemKind.Chest };
+
             for (int step = 0; step < Steps; step++)
             {
                 now += 0.3;
@@ -116,7 +118,8 @@ namespace Lantern.Tests.Rules
                     case 0:
                         if (isCrowded)
                             break;
-                        Thing lucky = AnyOf(found);
+                        // Doors and chests more often: they do more than stand.
+                        Thing lucky = random.Next(5) == 0 ? AnyOf(special) : AnyOf(found);
                         int many = random.Next(1, Item.Of(lucky.Kind).PlacesObject || Item.Of(lucky.Kind).Tool != Tool.None ? 3 : 30);
                         loose.Add(new Stack(lucky, many));
                         Book(lucky, many);
@@ -161,7 +164,8 @@ namespace Lantern.Tests.Rules
                     case 6:
                     case 7:
                     {
-                        int place = PlaceWith(item => item.PlacesObject);
+                        bool isSpecial = random.Next(3) == 0;
+                        int place = PlaceWith(item => isSpecial ? item == Item.Of(ItemKind.Door) || item == Item.Of(ItemKind.Chest) : item.PlacesObject);
                         Thing seen = Seen(place);
                         // Only on the ground is it low enough for a door.
                         Spot spot = seen != null && seen.Kind == ItemKind.Door ? new Spot(Near().X, 4) : Near();
@@ -180,7 +184,7 @@ namespace Lantern.Tests.Rules
                             break;
                         WorldObject door = Array.Find(near, one => one.Kind == ObjectKind.Door);
                         WorldObject full = Array.Find(near, one => one.Chest != null && !one.IsOfTheWorld && !one.Chest.IsEmpty);
-                        WorldObject it = full != null && random.Next(4) == 0 ? full : AnyOf(near);
+                        WorldObject it = full != null && random.Next(2) == 0 ? full : AnyOf(near);
                         if (door != null)
                             Did("used a door", host.Decide(player, ObjectRequest.UseDoor(++number, door.Spot, at.X, at.Y, !door.IsOpen), at, new Body[0], bag, characters[player]).Refusal == Refusal.None);
                         if (random.Next(5) == 0)
@@ -200,7 +204,7 @@ namespace Lantern.Tests.Rules
                             break;
                         Chest chest = AnyOf(near);
                         Did("into a chest", random.Next(2) == 0 ? chest.PutAllIn(bag) > 0 : chest.AddToWhatIsHere(bag) > 0);
-                        if (random.Next(2) == 0)
+                        if (random.Next(4) == 0)
                             Did("out of a chest", chest.TakeAll(bag) > 0);
                         break;
                     }
