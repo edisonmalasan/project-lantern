@@ -120,14 +120,16 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AFileOfTheFifthVersionStillOpens()
         {
-            Assert.AreEqual(Fifth().Lamps.Pack(), Open(Convert.FromBase64String(FifthWorld)).Lamps.Pack());
+            SavedWorld opened = Open(Convert.FromBase64String(FifthWorld));
+            Assert.AreEqual(Fifth().Lamps.Pack(), opened.Lamps.Pack());
+            LandFactsTests.AssertIsAllSunkCity(opened.World);
         }
 
         [Test]
         public void AnOlderWorldOpensAndNobodyTouchedALamp()
         {
             SavedWorld world = Fifth();
-            byte[] file = FileOf(world), fourth = file.Take(file.Length - 4 - 4 - world.Lamps.Pack().Length).ToArray();
+            byte[] file = FileOf(world), fourth = file.Take(file.Length - 4 - 3 - 4 - world.Lamps.Pack().Length).ToArray();
             fourth[5] = 4;
 
             Assert.IsEmpty(Open(Closed(fourth)).Lamps.Of(Wren));

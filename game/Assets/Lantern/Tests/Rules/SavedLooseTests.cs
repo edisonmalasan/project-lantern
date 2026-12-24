@@ -40,7 +40,7 @@ namespace Lantern.Tests.Rules
         private static IEnumerable<byte> Part(byte[] record) => BitConverter.GetBytes(record.Length).Concat(record);
 
         /// <summary>Behind what lies loose: nobody touched a lamp.</summary>
-        private static readonly byte[] NoLamps = Part(new LastLamps().Pack()).ToArray();
+        private static readonly byte[] NoLamps = Part(new LastLamps().Pack()).Concat(new byte[3]).ToArray();
 
         /// <summary>The file with another record where what lies loose is.</summary>
         private static byte[] With(byte[] file, byte[] loose) =>
