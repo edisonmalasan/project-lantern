@@ -14,18 +14,23 @@ namespace Lantern.Tests.Rules
     public sealed class MobTests
     {
         private static readonly MobKind[] First = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
+        // The six of docs/sandbox/mobs.md. Those of the Meadow have a sheet of their own: GulpTests.
         private static readonly MobKind[] Kinds = First
             .Concat(new[] { MobKind.SiltDiver, MobKind.MothLamp, MobKind.ButtonThief }).ToArray();
 
         [Test]
-        public void ThereAreTheSixMobsOfThisStepAndTheirNumbersNeverChange()
+        public void TheNumbersOfTheMobsNeverChange()
         {
-            CollectionAssert.AreEqual(new[] { 1, 2, 3, 4, 5, 6 }, Kinds.Select(kind => (int)kind));
-            CollectionAssert.AreEquivalent(Kinds, Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Where(kind => kind != MobKind.None));
-            foreach (MobKind kind in Kinds)
+            MobKind[] all = Enum.GetValues(typeof(MobKind)).Cast<MobKind>().Where(kind => kind != MobKind.None).ToArray();
+            CollectionAssert.AreEqual(new[]
+            {
+                "Trundler=1", "WickSnipper=2", "Downpipe=3", "SiltDiver=4", "MothLamp=5", "ButtonThief=6", "Gulp=27", "LuckyGulp=28"
+            }, all.Select(kind => $"{kind}={(int)kind}"));
+            foreach (MobKind kind in all)
                 Assert.AreEqual(kind, Mob.Of(kind).Kind);
             Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of(MobKind.None));
             Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of((MobKind)7));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Mob.Of((MobKind)26));
         }
 
         // "### ★ 1. Trundler · stage 1 · 30 (3 hits) · 20": the number there is the number here.

@@ -76,6 +76,9 @@ namespace Lantern.Tests.Rules
             foreach (TestDelegate nonsense in new TestDelegate[]
             {
                 () => new BurstShape(wide: 0, high: 4, lasts: 0.3f),
+                () => new LeapShape(far: 0, high: 3, takes: 0.7f),
+                () => new LeapShape(far: 3, high: 0, takes: 0.7f),
+                () => new LeapShape(far: 3, high: 3, takes: 0),
                 () => new BurstShape(wide: 2, high: 0, lasts: 0.3f),
                 () => new BurstShape(wide: 2, high: 4, lasts: 0),
                 () => new FanShape(shots: 0, degrees: 60, speed: 6, far: 9, across: 0.4f),
