@@ -16,7 +16,11 @@ namespace Lantern.Rules
         // A virus scanner may hold a new file for a moment.
         private const int Tries = 10, MillisecondsBetween = 50;
 
+        // What Windows answers if another program has the file open.
+        private const int SharingViolation = 32;
+
         private readonly string path;
+        private readonly Dictionary<string, FileStream> held = new Dictionary<string, FileStream>();
 
         /// <summary>Makes the folder if it is not there.</summary>
         public Folder(string path)
@@ -58,8 +62,27 @@ namespace Lantern.Rules
             return true;
         });
 
-        public bool Hold(string name) => throw new NotImplementedException();
-        public void LetGo(string name) => throw new NotImplementedException();
+        // Others may read it, or a backup program would stumble over it. That keeps others from writing only on Windows.
+        public bool Hold(string name)
+        {
+            if (held.ContainsKey(name))
+                return true;
+            try
+            {
+                held[name] = Patiently(() => new FileStream(At(name), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.Read));
+                return true;
+            }
+            catch (IOException wrong) when ((wrong.HResult & 0xFFFF) == SharingViolation)
+            {
+                return false;
+            }
+        }
+
+        public void LetGo(string name)
+        {
+            if (held.Remove(name, out FileStream file))
+                file.Dispose();
+        }
 
         private string At(string name) => Path.Combine(path, name);
 

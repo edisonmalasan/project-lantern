@@ -47,14 +47,14 @@ new = '''                if (character.Visit == last.Visit || character.Visit ==
 [[break]]
 name = "Visits: nobody is here twice"
 file = "game/Assets/Lantern/Rules/Visits.cs"
-old = 'if (last.Here != null)'
+old = 'if (IsHere(character.Id))'
 new = 'if (false)'
 
 [[break]]
 name = "Visits: the visit before is remembered"
 file = "game/Assets/Lantern/Rules/Visits.cs"
-old = 'Before = character.Visit, Here'
-new = 'Before = visit, Here'
+old = 'Before = character.Visit, Who'
+new = 'Before = visit, Who'
 
 [[break]]
 name = "Visits: the character is on this visit"
@@ -76,11 +76,10 @@ old = ' || stays.Values.Any(other => other.Visit == visit)'
 new = ''
 
 [[break]]
-name = "Visits: who left is not here"
+name = "Visits: who left is not here, only their bag"
 file = "game/Assets/Lantern/Rules/Visits.cs"
-old = '''            stay.Here = null;
-'''
-new = ''
+old = 'out Stay stay) && stay.Left == null;'
+new = 'out Stay stay);'
 
 [[break]]
 name = "Visits: only who is here can leave"
@@ -91,19 +90,19 @@ new = 'if (false)'
 [[break]]
 name = "Visits: they stay as they were when they left"
 file = "game/Assets/Lantern/Rules/Visits.cs"
-old = 'stay.Left = stay.Here.PackAsItIs();'
+old = 'stay.Left = stay.Who.PackAsItIs();'
 new = 'stay.Left ??= new SavedCharacter(character, "Nobody", new Bag()).PackAsItIs();'
 
 [[break]]
 name = "Visits: the very one, not a copy"
 file = "game/Assets/Lantern/Rules/Visits.cs"
-old = 'stay.Here == character'
-new = 'stay.Here != null'
+old = 'stay.Left == null && stay.Who == character'
+new = 'stay.Left == null'
 
 [[break]]
 name = "Visits: everybody here hears that they are saved"
 file = "game/Assets/Lantern/Rules/Visits.cs"
-old = 'stay.Here?.VisitIsSaved(visit);'
+old = 'stay.Who?.VisitIsSaved(visit);'
 new = '{ }'
 
 [[break]]
@@ -398,3 +397,21 @@ name = "Saved: a packed character has no save number"
 file = "game/Assets/Lantern/Rules/Saved.cs"
 old = 'SaveFile.BodyOf(this), 0, default)'
 new = 'SaveFile.BodyOf(this), Number, default)'
+
+[[break]]
+name = "Visits: only who is here can save with the World"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'stay.Left == null && stay.Who == character'
+new = 'stay.Who == character'
+
+[[break]]
+name = "Visits: who left during a save hears of it too"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'stay.Who?.VisitIsSaved(visit);'
+new = 'if (stay.Left == null) stay.Who.VisitIsSaved(visit);'
+
+[[break]]
+name = "Visits: no new visit before the last one is saved"
+file = "game/Assets/Lantern/Rules/Visits.cs"
+old = 'if (character.Coming != Guid.Empty)'
+new = 'if (false)'

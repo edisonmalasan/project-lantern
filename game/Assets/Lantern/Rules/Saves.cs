@@ -98,17 +98,21 @@ namespace Lantern.Rules
     /// time since the last save. Beside the file lie: .new, the save being written; .bak, the save before; .old1 to
     /// .old3, how it was at the start of the last three sessions that saved; .damaged, the last file that had the
     /// first name and was damaged (damaged copies are not kept, they are written over);
-    /// .done, which only says that all was put in its place.
+    /// .done, which only says that all was put in its place; .lock, which this program holds open while the World or
+    /// character is open. A .lock that nobody holds means nothing, so a crash shuts nobody out.
     /// What goes wrong with the disk itself comes out as IOException or UnauthorizedAccessException; nothing is lost
     /// by it, and Save can be called again.
     /// </summary>
     public sealed class Saves
     {
-        private const string New = ".new", Backup = ".bak", Damaged = ".damaged", Done = ".done";
+        private const string New = ".new", Backup = ".bak", Damaged = ".damaged", Done = ".done", Lock = ".lock";
         private static readonly string[] Starts = { ".old1", ".old2", ".old3" };
         private static readonly string[] Copies = { "", New, Backup, Starts[0], Starts[1], Starts[2] };
 
         private readonly IDisk disk;
+
+        // What this game has open, by the names of the files. The disk holds a lock for each.
+        private readonly HashSet<string> open = new HashSet<string>();
 
         /// <summary>A Saver is at work with them, partly on another thread. Until it is done they refuse everybody else.</summary>
         internal bool AreInUse;
@@ -135,8 +139,9 @@ namespace Lantern.Rules
         public IReadOnlyList<SaveInfo> ListCharacters() => List(SavedKind.Character);
 
         /// <summary>
-        /// The newest whole copy, whatever its name. Only reads. Throws SaveRefusedException if there is none, or if a
-        /// newer game has been here.
+        /// The newest whole copy, whatever its name. Changes none of them. Throws SaveRefusedException if there is none,
+        /// if a newer game has been here, or if another copy of the game has it open. From now on no other can open it,
+        /// until Close or until this program ends, however it ends.
         /// </summary>
         public Opened<SavedWorld> OpenWorld(Guid id) => Open<SavedWorld>(id, SavedKind.World);
         public Opened<SavedCharacter> OpenCharacter(Guid id) => Open<SavedCharacter>(id, SavedKind.Character);
@@ -181,7 +186,32 @@ namespace Lantern.Rules
                 throw new InvalidOperationException("A Saver is at work on it: ask that one.");
         }
 
-        public void Close(Saved it) => throw new NotImplementedException();
+        /// <summary>
+        /// After the last save: other copies of the game may open it again. It does not save. Not needed before the game
+        /// ends.
+        /// </summary>
+        public void Close(Saved it)
+        {
+            if (it == null)
+                throw new ArgumentNullException(nameof(it));
+            RefuseWhileInUse();
+            LetGo(NameOf(it.Id, SaveFile.KindOf(it)));
+        }
+
+        private void Take(string name)
+        {
+            if (open.Contains(name))
+                return;
+            if (!disk.Hold(name + Lock))
+                throw new SaveRefusedException(SaveRefusal.OpenElsewhere, "Another copy of the game has it open.");
+            open.Add(name);
+        }
+
+        private void LetGo(string name)
+        {
+            if (open.Remove(name))
+                disk.LetGo(name + Lock);
+        }
 
         internal void RefuseWhileInUse()
         {
@@ -215,6 +245,7 @@ namespace Lantern.Rules
         {
             SavedKind kind = SaveFile.KindOf(it);
             string name = NameOf(it.Id, kind);
+            Take(name);
 
             Dictionary<string, SaveFile> found = Look(name, it.Id, kind);
             string best = BestToRead(found);
@@ -275,9 +306,24 @@ namespace Lantern.Rules
         private Opened<T> Open<T>(Guid id, SavedKind kind) where T : Saved
         {
             RefuseWhileInUse();
-            Dictionary<string, SaveFile> found = Look(NameOf(id, kind), id, kind);
-            if (found.Count == 0)
+            if (!Ids(kind).Contains(id))
                 throw new SaveRefusedException(SaveRefusal.NotThere, "There is no such file.");
+            string name = NameOf(id, kind);
+            bool wasOpen = open.Contains(name);
+            Take(name);
+            try
+            {
+                return Read<T>(Look(name, id, kind));
+            }
+            catch when (!wasOpen)
+            {
+                LetGo(name);
+                throw;
+            }
+        }
+
+        private Opened<T> Read<T>(Dictionary<string, SaveFile> found) where T : Saved
+        {
             string best;
             Saved it = null;
             while ((best = Best(found)) != null && (it = ReadToTheEnd(found[best])) == null) { }
