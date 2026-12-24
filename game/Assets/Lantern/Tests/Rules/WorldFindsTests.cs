@@ -17,6 +17,9 @@ namespace Lantern.Tests.Rules
         // Seven lamps and 12 coins, and a count of how often it was rolled.
         private int rolled;
 
+        [SetUp]
+        public void NothingRolledYet() => rolled = 0;
+
         private Loot Roll()
         {
             rolled++;

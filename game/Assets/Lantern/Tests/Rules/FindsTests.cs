@@ -140,7 +140,8 @@ namespace Lantern.Tests.Rules
 
             Dictionary<string, string> flame = Table("### The spare flame").ToDictionary(row => row[0], row => row[1]);
             Assert.AreEqual(Numbers(flame["Gives"])[0], Finds.FlameHealth);
-            CollectionAssert.AreEqual(Numbers(flame["How many you can use"]),
+            // After the three numbers the cell says which stage that is.
+            CollectionAssert.AreEqual(Numbers(flame["How many you can use"]).Take(3),
                 new[] { Finds.MostFlames, Finds.StartHealth, Finds.StartHealth + Finds.MostFlames * Finds.FlameHealth });
         }
 
