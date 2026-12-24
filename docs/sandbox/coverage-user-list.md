@@ -1,13 +1,14 @@
-# User's Terraria Feature List — Coverage Audit (Round 5)
+# User's Terraria Feature List — Coverage Audit (Round 6)
 
-**Round 5, 2026-12-24,** by the Assistant Producer, who wrote none of the sheets, against `01fe005` (decisions up to 54). **Of 127 lines: `104` `covered` · `18` `partly` · `0` `MISSING` · `5` `user`.**
+**Round 6, 2026-12-24,** by the Assistant Producer, against `d61d63e` (decisions up to 54). **Of 127 lines: `85` `covered` · `37` `partly` · `0` `MISSING` · `5` `user`.**
 
-- **Read again:** all 45 lines that were `partly`, QA's 13 contradictions, and ten of the 77 `covered` lines, drawn by chance (Python, seed 20261224). A line whose state was written anew says "round 5"; the eight drawn lines that held are named below and keep their old text.
-- **29 of the 45 are now `covered`.** 16 stay `partly`. For 8 of these 16, all that is missing is a few recipes, prices, odds or one number.
-- **Two of the ten did not hold:** the Mobility Tree, and Party & Lantern Night. Both name things without a recipe or price. The eight that held: portrait styles and switches, *Empty Hands*, the 14 small Biomes, Milestone 5, All About Me, All Hands, chutes, great lamps.
-- **So the other 67 `covered` lines have to be read again.** Until then 104 is the most it can be, not a proven number.
-- **Of the 13 contradictions 12 are gone** and one is left in part. Five new ones were found.
-- Paper only: this says that a rule is written down, not that it is built or fun.
+- **Every line has now been read again** in round 5 or 6. Round 6 read the last 67 `covered` lines: **48 held, 19 fell.** Each of the 67 says "round 6".
+- **The 19 are small.** No feature is missing. A recipe, a source, a list or a number is. Three of the 19 only repeat a gap of another line, so 16 gaps are new: 15 for the Game Designer, 1 for the Level Designer.
+- **One of them holds up step 1:** what a pot and a chest hold (#51).
+- **Not counted yet:** the Game Designer's work on `docs/last-gaps` (`ab143d2`), which came to GitHub while this was written and is not merged. By a search it holds the numbers of the Hanging Rain, so that line can go back to `covered` once it is merged. It fills none of the other new gaps. Its answers to the lines of round 5 were not checked here.
+- Paper only: this says that a rule is written down, not that it is built or fun. One reader read these lines, so a second one may still find more.
+
+**Round 5, 2026-12-24,** by the Assistant Producer, against `01fe005`: 104, 18, 0 and 5. It read all 45 lines that were `partly`, QA's 13 contradictions, and ten `covered` lines drawn by chance. Eight of the ten held and keep their old text: portrait styles and switches, *Empty Hands*, the 14 small Biomes, Milestone 5, All About Me, All Hands, chutes, great lamps.
 
 **Round 4** was written 2026-12-24 by the QA Tester against `origin/next-playtest` (`1315aa2`) and [decisions.md](../decisions.md) (decisions 30, 33, 34, and 39–46). Built fresh line by line from [the user's Terraria feature list](../research/terraria-features.md) (not from Round 3's table) and checked directly against every sheet in `docs/sandbox/` ([world.md](world.md), [living-world.md](living-world.md), [places-two.md](places-two.md), [first-world-maker.md](first-world-maker.md), [machines-and-building.md](machines-and-building.md), [bosses-and-their-weapons.md](bosses-and-their-weapons.md), [more-bosses-and-events.md](more-bosses-and-events.md), [weapons-and-rarity.md](weapons-and-rarity.md), [weapons-by-step.md](weapons-by-step.md), [first-weapons.md](first-weapons.md), [gear-and-growing.md](gear-and-growing.md), [mobs.md](mobs.md), [crafting-and-home.md](crafting-and-home.md), [liquids.md](liquids.md), [events-and-places.md](events-and-places.md), [modes-and-together.md](modes-and-together.md), [people-and-firsts.md](people-and-firsts.md), [screens-and-controls.md](screens-and-controls.md), [screens-two.md](screens-two.md), [words-and-story.md](words-and-story.md), [words-step-1.md](words-step-1.md), [filling-gaps.md](filling-gaps.md), [technical-plan.md](technical-plan.md), [look.md](look.md), [roadmap.md](roadmap.md)), plus [design.md](../design.md), [plan-bosses.md](../plan-bosses.md), and [sound-direction.md](../sound-direction.md).
 
@@ -17,7 +18,7 @@
 - **`MISSING`** — no buildable rule exists (or a Terraria item was skipped without an equivalent); states in one sentence what is missing and which role owns it.
 - **`user`** — ONLY the five items in [filling-gaps.md](filling-gaps.md) §12 that belong to the user alone (consoles/phones/Mac crossplay, public server list for strangers, rented servers, public Workshop & code mods, joint IP crossovers).
 
-**Summary (127 rows across 10 sections), round 5:** **`104` `covered`** · **`18` `partly`** · **`0` `MISSING`** · **`5` `user`** *(exact 5 items of [filling-gaps.md](filling-gaps.md) §12)*. Round 4 had 77, 45, 0 and 5.
+**Summary (127 rows across 10 sections), round 6:** **`85` `covered`** · **`37` `partly`** · **`0` `MISSING`** · **`5` `user`** *(exact 5 items of [filling-gaps.md](filling-gaps.md) §12)*. Round 4 had 77, 45, 0 and 5; round 5 had 104, 18, 0 and 5.
 
 ### Decision 33 counts (counted directly in the sheets)
 
@@ -273,13 +274,52 @@
 17. **Paint sketch:** [screens-two.md](screens-two.md) §4 shows "7 deep: Moss" and White, Grey, Black. In [machines-and-building.md](machines-and-building.md) §5 the deep one of 7 is Duck Green, and the three are Chalk, Ash, Soot (UI/UX Designer).
 18. **Statues:** [machines-and-building.md](machines-and-building.md) §9 says "found only" and leaves the count open. [seeds.md](seeds.md) §4 has the count, and Click and Nibble sell them in old Worlds (Game Designer).
 
+**New in round 6:**
+
+19. **Felt on a sketch:** [screens-two.md](screens-two.md) shows "Felt: 2 in 3" and "Felt Soles: 1 in 50" for the Trundler. By [weapons-and-rarity.md](weapons-and-rarity.md) §6 a second material is 1 in 3, and by [mobs.md](mobs.md) *Felt Soles* are Ticking, so 1 in 10 (UI/UX Designer).
+20. **Soot fog:** a kind of weather in [world.md](world.md) §5 and in [words-and-story.md](words-and-story.md). [living-world.md](living-world.md) §5, which has all the others, does not know it: no odds, no step, no number (Game Designer).
+21. **The moon dial:** "More Spray", "Machines run faster, ore glints more" and "the Night of Lost Things is likelier" in [world.md](world.md) §5 have no numbers. Not a contradiction, but no line of this list shows it (Game Designer).
+22. **Two mounts without a source:** *Bath on Feet* and *Newspaper Heron* say "as it is" in [gear-and-growing.md](gear-and-growing.md) §4, and no other sheet says how you get them. This belongs to the Mobility Tree, which is `partly` already (Game Designer).
+
 ---
 
-## Everything not `covered`, by owner (round 5)
+## Everything not `covered`, by owner (round 6)
 
 A line with two owners stands under both.
 
-### Game Designer (11 lines, all small)
+### Game Designer (29 lines, all small)
+
+**New in round 6 (18 lines, 15 gaps), the same kind together:**
+
+**A. A thing without a recipe, price or source**
+
+1. **Pots and chests (§2, Milestone 1). First, because step 1 needs it (#51):** a table of what each holds in each layer: which things, how many, at what odds, and how many coins.
+2. **Pocket instruments (§5, Accessories):** a source for *Moon Glass, Small Vane, Compass Pin, Head Count, Float Bell, Damage Dial, Ore Whistle*.
+3. **Things that stop an effect (same line):** the Mob for each of *Oven Mitts, Newspaper Hat, Chalk Bag, Good Match, Door Hook*. And the number of Bob's Quest for *Tackle Tin* and *Float Cap*.
+4. **The three Works (§3), and Stations (§6):** recipe or "the first win gives it" for the *punched card*, the *hand press* and the *pair of telephones*.
+5. **The Big Drip (§3):** how moulds work, and what they cost.
+6. **Overdue (§3):** which plans for rare gear.
+7. **A place of remembrance (§2):** recipe for the memorial lamp.
+8. **What Residents sell (§7):** a price or a recipe for each. Weapons need none, because the rule of 60 Mobs' worth covers them.
+   - **Trim:** a new look. **Giddy:** saddles, colours, the stable. **Cork:** practice targets, still and moving. **Tam:** which parts of machines.
+   - **Shoo:** the whistle, hats, props that follow. **Moss:** Lampcap soil, spores, bouncing furniture, the plant swap.
+   - **Presto:** the lamp that keeps 10 Light, crystal rings, the hat. **Auntie:** the family portrait. **Mizzen:** the ship's things.
+   - **Oops:** shells for the cannon. **Sill:** maps to finds. **Smudge:** wallpaper, pictures of Biomes. **Old Year:** looks of the Season.
+
+**B. A rule that needs a list**
+
+9. **The right lamp (§8 One Lamp Too Many, §10 Luck):** which lamp belongs to which Biome.
+10. **One Lamp Too Many (§8):** damage, warning, speed and time between two lamps; "a little brighter" and "a bit of Luck" as numbers.
+
+**C. A number that is only promised.** Two of these lines may take a single answer: how gravity changes in the High Spray and in the Hanging Rain.
+
+11. **High Spray (§2)**, and **the Hanging Rain (§6)**, the latter being the same gap as line 11 of round 5 below: how slowly you fall.
+12. **Weather (§8, three lines):** the wind in a Blizzard, the longer swing in a Gale, the push of a Salt storm.
+13. ***Carousel Swan* (§3):** speed on the ground and in the air, and how it sinks.
+14. ***Green Thumb* (§3):** how long you hang still, how far it grows, how long it stays.
+15. ***Good Leap* (§3):** how far up.
+
+**From round 5 (11 lines), being filled on `docs/last-gaps`:**
 
 1. **Mobility Tree (§5):** recipe or price for the *Padded Cart* and for buffer, station, sprung and switch rails; price of the *Grease Book*.
 2. **Party & Lantern Night (§8):** prices or recipes for what Jolly sells, first of all the hand bell.
@@ -293,10 +333,11 @@ A line with two owners stands under both.
 10. **Character Customization (§1):** where the 4 found lamp metals and the 4 gem-cut glasses come from.
 11. **Secret seeds (§1):** how high you jump and how slowly you fall in #4, and in the Hanging Rain.
 
-### Level Designer (2 lines)
+### Level Designer (3 lines)
 
 1. **Medium and Large Worlds (§1):** their tables of places. **Waits for the measurement in Unity.**
 2. **Secret seeds (§1):** a place for the second Library in #12.
+3. **Liquids (§4), new in round 6:** how many veins of Ember ore, and which step of the World maker sets them.
 
 ### Lead Programmer (5 lines)
 
@@ -327,7 +368,7 @@ Nothing is open.
 
 ## What could not be judged by reading
 
-**Added in round 5:** whether any of the new numbers is right (`tools/balance.py` checks that they fit each other, nobody has played one); whether a hundred weapons feel different; whether a World can be made from each seed; and the 67 `covered` lines that were not read again. From round 4:
+**Added in rounds 5 and 6:** whether any of the new numbers is right (`tools/balance.py` checks that they fit each other, nobody has played one); whether a hundred weapons feel different; and whether a World can be made from each seed. From round 4:
 
 1. **Runtime memory & CPU on 8 GB:** Whether Small (`2000×600`), Medium (`3500×900`), or Large (`5000×1200`) Worlds, 4 players in 4 Biomes with up to 24 Helpers (`gear-and-growing.md` §5), 4,000 wired parts, world-wide creeping (`living-world.md` §3), *All Hands* (3 bosses at once), or *The Old Lamp Room* beside a client fit in 8 GB RAM and 50 Hz physics.
 2. **Playtest fairness & feel of paper numbers:** All 24 Very Hard joined-attack pairs and 24 Hardest borrowed attacks (`filling-gaps.md` §8: 0–1 s offsets untried), *Hold Still* 150 ms stop-lag online, *Give Way* / *Long Patience* players standing on moving Host-owned ground, *Sliding slopes* at 22 Blocks/s, *Biome Block thresholds* (`90–240`), and *Fishing* timings.
