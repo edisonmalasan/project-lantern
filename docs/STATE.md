@@ -24,6 +24,10 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### In work
 
+**Order of a merge:** rules green, QA's PASS, then the lists by hand (three at a time, `breaks.yml`), merge, `python tools/break_rules.py --fits`. A branch that touches `Folder.cs` also needs the list `folder-windows`.
+
+**Item numbers given out:** 62 to 66 the Gulp (merged), 67 meadow soil (#73), 68 to 76 the meadow's first Mobs (#70), from 77 Great-Uncle Gulp (#74).
+
 | Ticket | Who | Branch | State |
 |---|---|---|---|
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | **QA: PASS** at af83c55, rules green (51642672651); its list 51642672698 waits in the queue. **Merge order, since they touch the same files: the Gulp (#69), the Kettle (as `feat/kettle-on-gulp`), then the weapons of #63 (as `feat/weapons-on-kettle`)** |
