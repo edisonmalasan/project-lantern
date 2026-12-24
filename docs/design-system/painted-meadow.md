@@ -1,6 +1,6 @@
 # What the Long Meadow needs as paintings
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list and one recommendation. Nothing is ordered.** It counts only if the user wants the painted look and [the Hill Ram](test-hill-ram.md) passes its last two checks. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** The trial starts when check 5 of [the Hill Ram](test-hill-ram.md) has passed. The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
 
 **The rule behind the list:** code decides the shape, painting gives the surface. We never ask for a finished piece of ground or a finished view, only for things that a script lays out. Then nothing has to fit without a seam but the two fillings.
 
@@ -49,3 +49,50 @@ By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list an
 - **Hardly a difference:** ground stays code, and only the far view is painted (10 to 14, with the master from the trial).
 
 This changes [my earlier advice](painted.md) that ground simply stays as it is. Seeing the ram beside it changed my mind: a rich creature on plain ground is the danger I named there.
+
+## The trial: words for the painter
+
+**For all three:** `hill-ram-master.png` goes along with every request as the model for brush, light and colours; paintings 2 and 3 get the passed master of the land as well. At most three tries each. Light soft and neutral, from the upper left, as at noon. No writing, no people, no frame. No red, pink, violet or bright orange.
+
+### 1. The master of the land
+
+At least 1536 x 1024. Asked for on the first day; the other two wait until it has passed.
+
+> A sunny summer meadow for a 2D side view game, seen exactly from the side like a cut through the ground. The attached picture shows a creature that lives here; paint its land with the same brush.
+> The lower third is ground, cut open: warm brown earth with a few pebbles and roots, growing darker towards the lower edge. Its upper edge is clear and easy to follow with the eye: level at the left, one step up, a gentle slope, level again. Short grass grows on the edge, no higher than a hand, and hangs over it in uneven tufts.
+> On the ground at the right stands one broad old oak with a low crown and one long bare branch. A hazel bush, a few high stalks, five or six small flowers in white, pale blue and pale yellow. The creature of the attached picture stands left of the middle, about one eighth of the picture wide.
+> Behind, three calm layers, each paler and simpler than the one before: a line of hedges and round trees, meadow hills, far hills in the haze. On a middle hill a white windmill. Clear blue sky, paler towards the horizon, a few large white clouds.
+> Hand painted. All detail is at the edge of the ground and in the near plants. **Large quiet areas behind: no single blades of grass on the hills, no flowers there, no dark outlines there.** What stands on the ground has an uneven dark blue-black outline, the thin grass only a dark green one. Nothing in front of the ground, no leaves or grass at the lower edge of the picture, no strong shadows, no sun in the picture.
+
+**It passes when** the edge of the ground is found at once, also without colour; the drawn Wick, Reed, Glim and Tallow laid into it at true size are all seen at once; no larger patch is within 8 of a danger's colour (OKLab x 100); and the ram in it could be the ram we have.
+
+### 2. Earth
+
+Square, at least 1024 x 1024, larger if the tool can. It stands for 16 x 16 Blocks.
+
+> The inside of the ground from the attached meadow, nothing else: warm brown earth that fills the whole square from edge to edge, seen straight from the side. Soft large shapes, lumps and thin layers of slightly lighter and darker brown, painted with a broad brush. About #7a5a3e in the middle.
+> Equally bright everywhere: no light side, no dark corners, no gradient, no horizon. Quiet: nothing in it that one would find again, no stones, roots, holes, plants or bones. No outlines, no cracks, no grid.
+
+**It passes when** a script can close it at all four sides and three repeats side by side show neither seam nor pattern at true size. If only the seam fails, the script is at fault and not the painting.
+
+### 3. The grass edge
+
+At least 1536 x 1024, flat magenta `#ff00ff`. 320 pixels are one Block.
+
+> Twelve separate tufts of short meadow grass from the attached picture, in three rows of four, on a flat pure magenta background, at least 40 pixels apart. Each is a piece of turf seen exactly from the side: a thin mat of grass, blades standing up from it by at most 90 pixels, and grass hanging down from it by at most 150 pixels in uneven strands.
+> First row: four for level ground, about 160, 260, 360 and 460 pixels wide. Second row: four that lie on a slope rising to the right at 45 degrees. Third row: two that end at the left, where the grass falls over a corner, and two that end at the right.
+> Both ends of each tuft run out thin and ragged, so that tufts can overlap. Fresh green about #6fae43, with a lighter edge along the top of the mat. Thin uneven dark green outline, no black. No earth, no flowers, no ground, no shadow, no writing.
+
+**It passes when** all twelve are whole and apart; none stands higher than 0.3 of a Block; and a row of twenty, laid by a script, shows no beginning and no end of a tuft.
+
+**If it cannot count to twelve:** ask for one row at a time. That is one try, not three.
+
+## The comparison, by the Artist
+
+Two pictures, 1920 x 1080, 77 pixels for a Block, **the same in everything but the ground:** same shape of ground with a step and a slope, same drawn view behind, same places for the painted ram, Wick and Reed.
+
+- **Drawn at its best:** all soft shading as in [four-lands.png](../sandbox/look/lands/four-lands.png), blades with thinner lines in dark green, tufts as uneven as the painted ones.
+- **Painted:** earth, pebbles and roots as drawn, and the grass edge. The two lines of the edge are code in both, dark outside and light inside.
+- **Each of them** by day, in the dark with one lamp, and without colour. Not a word in the picture about which is which.
+
+I judge first, by four questions: Does the ram belong there? Where can I stand, seen in one glance? Are the players the first thing I see? Can I look at it for an hour? Then the user decides by the same two pictures.

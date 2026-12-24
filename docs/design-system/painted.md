@@ -27,7 +27,7 @@ One picture of the whole creature is not enough: it cannot move. For each creatu
 
 - **Gulp:** the whole drop is squashed by code; what it swallowed is a part inside that lags behind. Should work.
 - **Coats and bandages:** three to five overlapping strips that swing, as the players' coats do.
-- **Great-Uncle Gulp:** a pond that heaves needs a skin that bends. That is new work for the Lead Programmer, and I would not promise it before it is tried.
+- **Great-Uncle Gulp:** neither one painting that bends nor one for each shape. [How, and what we try first](#great-uncle-gulp-one-water-many-outlines).
 
 ## (b) How it stays the same creature
 
@@ -85,3 +85,23 @@ The list of the first World has 216 names now.
 - **Moving them** costs more than drawing. Mobs off the screen are not moved, far ones may be simpler. **Measure 30 Mobs in a built game on the weakest PC before many are painted.**
 
 **Great-Uncle Gulp's skin that bends: reasonable,** a ticket of its own. A flat grid of about 12 x 6 fields with the painting on it, pulled by 8 to 12 points that our code moves, as the cloaks swing now. To try first: whether our 2D light falls on it as on a sprite. The skin is only a picture; what hurts and what can be hit stays a plain shape that the Host knows, and the drawing must cover it.
+
+## Great-Uncle Gulp: one water, many outlines
+
+By the Art Director, 2026-12-25, for [his fight](../sandbox/boss-fights.md): hill, tower, pancake, ball, three little ones. **Not tried yet. It takes the place of the grid that bends,** above: a painting 14 wide, squeezed into a tower 3 wide, shows smeared brush strokes. One painting for each shape would jump from one to the next, and the way between them, the pouring, is the best part.
+
+**The same rule as for the ground: code decides the shape, painting gives the surface.**
+
+| From back to front | |
+|---|---|
+| **Water behind** | One painted filling, dull dark green, that is never stretched: he moves through it like a window. Cut out by his outline |
+| **What he has swallowed** | Cart, boat, tree, cottage, cow in her bubble: each a painting of its own and stiff. Each hangs on a spring, slides late, and is pushed back by the outline. What is too large for the tower sticks out of it, as the fight wants |
+| **Water in front** | The same filling, thin, so that they lie *in* him |
+| **His skin** | The outline: a soft closed line through about 16 points, dark, by code. No pale rim, no foam |
+| **What floats on top** | Duckweed, reeds, ducks, the weathercock, his two eyes: small stiff paintings that ride on points of the outline |
+
+- **A shape is only a list of 16 places.** Pouring goes from one list to the next, and wobbling is each point on its spring. The three little ones are three small outlines.
+- **The box stays a box.** The picture always covers it, so hill, tower and pancake have blunt corners. **A ball cannot cover the corners of its box:** there the box must fit inside the ball, about 0.7 of its width, or empty air hurts. That is for the Lead Programmer.
+- **About 4 paintings:** his master, the water, the swallowed things, what floats on top.
+
+**What we try first costs no painting and no Unity:** a short moving picture by the Artist, plain colours, five grey boxes inside. Hill, pour, tower, pour, pancake. If he looks heavy and wet that way, he will as a painting too. If he looks like a bag, we have lost no paintings. After that: the water painting in the same picture, and only then the question whether our light in Unity falls on such a shape.
