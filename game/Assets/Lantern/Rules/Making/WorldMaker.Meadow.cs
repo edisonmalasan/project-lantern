@@ -92,7 +92,8 @@ namespace Lantern.Rules
             }
         }
 
-        // The flat runs of the Meadow, away from the start and from every reserved place: room for Mobs.
+        // The flat runs of the Meadow, away from the start and from every reserved place: room for Mobs. A long one
+        // holds several stretches.
         private void FindMobStretches()
         {
             Amount columns = Meadow.Columns;
@@ -105,8 +106,12 @@ namespace Lantern.Rules
                 int right = x;
                 while (right < columns.Most && Fits(right + 1) && plan.Surface[right + 1] == plan.Surface[x])
                     right++;
-                if (right - x + 1 >= recipe.MobStretchWidth.Least)
-                    plan.MobStretches.Add(new Area(x, plan.Surface[x], right - x + 1, 1));
+                int length = right - x + 1, many = length / recipe.MobStretchWidth.Least;
+                for (int i = 0; i < many; i++)
+                {
+                    int from = x + length * i / many, width = x + length * (i + 1) / many - from;
+                    plan.MobStretches.Add(new Area(from, plan.Surface[x], Math.Min(width, recipe.MobStretchWidth.Most), 1));
+                }
                 x = right;
             }
             if (plan.MobStretches.Count < recipe.MobStretches)

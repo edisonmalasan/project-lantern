@@ -34,6 +34,7 @@ namespace Lantern.Tests.Rules
                 MadeWorld made = Make(seed);
                 string of = $"seed {seed}";
                 CollectionAssert.IsEmpty(made.Faults, of);
+                CollectionAssert.IsEmpty(made.Failures, of);
                 Assert.IsNotNull(made.World, of);
                 CheckLine(made.Plan, of);
                 CheckWalking(made.World, made.Plan, of);
@@ -113,7 +114,7 @@ namespace Lantern.Tests.Rules
             Assert.GreaterOrEqual(plan.MobStretches.Count, 4, of);
             foreach (Area stretch in plan.MobStretches)
             {
-                Assert.GreaterOrEqual(stretch.Width, 12, $"{of}: {stretch}");
+                Assert.That(stretch.Width, Is.InRange(12, 20), $"{of}: {stretch}");
                 Assert.IsTrue(stretch.X >= From && stretch.Right <= To, $"{of}: {stretch}");
                 Assert.IsTrue(stretch.Right <= 360 || stretch.X >= 440, $"{of}: {stretch} is too near the start");
                 for (int x = stretch.X; x <= stretch.Right; x++)

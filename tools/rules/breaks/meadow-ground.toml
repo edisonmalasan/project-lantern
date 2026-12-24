@@ -117,8 +117,20 @@ new = ';'
 [[break]]
 name = "room for Mobs is 12 wide"
 file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
-old = 'right - x + 1 >= recipe.MobStretchWidth.Least'
-new = 'right - x + 1 >= 4'
+old = 'many = length / recipe.MobStretchWidth.Least;'
+new = 'many = length / 4;'
+
+[[break]]
+name = "a long flat holds several stretches"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'many = length / recipe.MobStretchWidth.Least;'
+new = 'many = Math.Min(1, length / recipe.MobStretchWidth.Least);'
+
+[[break]]
+name = "no stretch for Mobs is wider than 20"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Meadow.cs"
+old = 'Math.Min(width, recipe.MobStretchWidth.Most)'
+new = 'width'
 
 [[break]]
 name = "room for Mobs is written down"
