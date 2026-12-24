@@ -40,13 +40,13 @@ While Unity cannot run, the team writes rules that can be checked without it, te
 
 ## A machine for Unity
 
-The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running, and again at 00:47 on 2026-12-24 during a long loop of rule tests. There are no such loops any more ([decision 42](decisions.md)). Any **one** of these is enough:
+The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running, and again at 00:47 on 2026-12-24 during a long loop of rule tests. Such loops now run on GitHub's machines ([decision 42](decisions.md)). Any **one** of these is enough:
 
 1. **This PC, repaired:** its memory tested or replaced ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash.
 2. **Unity's own cloud, Build Automation:** it runs the tests and makes the Windows build on Unity's machines. The price list seems to give about 200 free Windows minutes a month, enough for two or three full runs. **The user has agreed to it if it is free.** Checked on 2026-12-24: Unity answers that the free share is used up, although we never used it. Most likely the free plan must first be switched on for the account, which only the user can do (cloud.unity.com, Build Automation). If it asks for a card: stop. The steps after that are in [#15](https://github.com/edisonmalasan/project-lantern/issues/15).
 3. **Another Windows PC,** borrowed. Unity may run on only one PC at a time for each person.
 
-**Not used:** GitHub's machines. They could run the rule tests, which need no Unity, but on 2026-12-24 GitHub refused to start any job for this account ("recent account payments have failed or your spending limit needs to be increased"). For Unity itself they do not fit either, with the free Unity licence. Unity's manual does not support activating it that way, and Unity's own workflow file asks for a paid serial number.
+**GitHub's machines** run the rule tests, which need no Unity, on every push ([decision 42](decisions.md)). **They are not used for Unity itself:** Unity's manual does not support activating it that way, and Unity's own workflow file asks for a paid serial number.
 
 **The Game Director's quality bar**, checked in the running game:
 
@@ -58,6 +58,7 @@ The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without
 
 ## Rules
 
+- The repository is public. Nothing private in code, sheets, tickets or commits ([decision 44](decisions.md)).
 - No Unity on this PC before it is safe. Any blue screen or sudden restart starts the 24 hours again.
 - Push after every small step: the PC can go down at any moment.
 - The PC has 8 GB of memory: a further role starts only while more than 1 GB is free, at most six at the same time, and only one Unity (then at most two roles beside it).
