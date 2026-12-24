@@ -191,6 +191,66 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 
 **In the finished game a player does not wait for step 7 to meet them.** Oops, Jolly, Penny and Cork can all come in stage 2 or 3, if you do what brings them.
 
+### What each one likes, and what each cannot stand
+
+By the Writer, 2026-12-24. **The dislikes count only in a World with [moods](filling-gaps.md#moody-residents-a-world-setting-row-73-step-6)**; the likes count everywhere. A dislike is about a habit, never about how somebody looks. The Two are friends with each other, so each has a row.
+
+| Step | Resident | Likes to live in | Likes near | Dislikes the Biome | Dislikes near | Why |
+|---|---|---|---|---|---|---|
+| 2 | **Crumb** | Lamp Streets | Dab | Frost Yard | Nibble | Dough never rises in the cold. And the animals eat the buns |
+| 2 | **Peg** | Windy Roofs | Click | Salt Flats | Tam | Salt cracks good wood. And nobody should drum at six in the morning |
+| 3 | **Dot** | Sunk Streets | Crumb | Windy Roofs | Bellow | The letters blow away. And Bellow reads postcards out loud |
+| 3 | **Hem** | Sunk Ballroom | Thumb | Cisterns | Smudge | Damp cloth. And there is a blue hand on every curtain |
+| 4 | **Pling** | Wheelhouse | nobody | Windy Roofs | Bellow | The roofs whistle, and never in tune. Neither does Bellow |
+| 4 | **Bob** | Wave's Foot | Crumb | The Foundry | Jolly | No fish. And "Surprise!" frightens the ones that are left |
+| 4 | **Dab** | Cisterns | Crumb | Salt Flats | Oops | Salt stings. And Oops brings more patients than anybody |
+| 5a | **Click** | Wheelhouse | Peg | Sunk Streets | Nibble | Silt in every switch. And something small lives in the fuse box |
+| 5b | **Tam** | Lamp Streets | Giddy | Locked Library | Penny | One may not drum there. And Penny counts out loud, out of time |
+| 5b | **Cue** | Sunk Ballroom | Hem | Wave's Foot | Jolly | The props float away. And Jolly always jumps out too early |
+| 5a | **Trim** | Lamp Streets | Hem | Wild Glasshouse | Moss | Everything you cut is back by morning. And Moss will not hold still for a trim: Moss sleeps |
+| 5a | **Nibble** | Sunk Streets | Thumb | The Foundry | Oops | Too hot for small feet. And one bang, and all nine pockets are empty |
+| 6 | **Sill** | Windy Roofs | Pling | Cisterns | Mizzen | No windows. And Mizzen parked a wardrobe in front of the view |
+| 6 | **Mizzen** | Wave's Foot | Bob | Salt Flats | Click | "A sea that gave up." And a ship's wheel does not need a switch |
+| 6 | **Oops** | The Foundry | Bob | Cisterns | Penny | Wet strings. And Penny sends a bill for every window |
+| 6 | **Smudge** | Salt Flats | Trim | The Foundry | Turf | Soot on wet paint. And Turf walks grass across it |
+| 7a | **Cork** | Windy Roofs | Oops | Locked Library | Shoo | "No shooting", says the sign. And the geese stroll past the targets |
+| 7a | **Turf** | Lamp Streets | Giddy | Salt Flats | Shoo | Nothing grows. And what geese do to a lawn |
+| 7a | **Giddy** | Wheelhouse | Tam | The Star Machine | Cork | It turns the other way round. And Cork gives the horses away as prizes |
+| 7a | **Bellow** | Wheelhouse | Click | Locked Library | Moss | "Shh." And Moss falls asleep before the next stop is named |
+| 7a | **Penny** | Locked Library | Sill | Wild Glasshouse | Presto | Leaves cannot be counted. And Presto makes coins disappear |
+| 7b | **Thumb** | Wild Glasshouse | Hem | The Foundry | Turf | Everything dries out. And Turf cuts whatever dares to grow |
+| 7b | **Shoo** | Wild Glasshouse | Nibble | Windy Roofs | Giddy | Geese blow off. And they follow Giddy, round and round |
+| 7b | **Moss** | Lampcap Green | Dab | The Star Machine | Tam | Much too bright. And you cannot nap beside a drum |
+| 7b | **Jolly** | Sunk Ballroom | Crumb | Heartworks | Smudge | Nobody has time for cake. And Smudge paints over the paper chains |
+| 8a | **Presto** | The Star Machine | Pling | Heartworks | Sill | Each trick ends one tick late. And Sill sees up the sleeves from that window |
+| 8a | **The first of the Two** | any | the other of the Two | Sunk Streets | Cue | Too low to see the street from. And Cue wants them on a stage |
+| 8a | **The second of the Two** | any | the first of the Two | Sunk Streets | Cork | The same. And Cork keeps moving the targets behind them |
+| 8a | **The Keeper** | any | anybody | Heartworks | Old Year | Too much ticking. And Old Year keeps asking how late it is |
+| 8b | **Old Year** | Frost Yard | Auntie | The Foundry | Giddy | The snow in the suitcase melts. And Old Year has been round often enough |
+| 8b | **Auntie** | any | everybody | Cisterns | nobody | Damp in the knees. Auntie dislikes nobody, on purpose |
+
+- **New likes, a proposal:** Tam, Cue, Mizzen and Old Year had none in any sheet.
+- **Auntie dislikes nobody.** That is the joke, and the only empty place in the table.
+
+**Counted on 2026-12-24 with a small script,** which tries homes until all fit. "Good" means: not the disliked Biome, and nobody disliked in the same Biome, in both directions.
+
+| After step | Residents | Biomes to live in | The pickiest can still choose from | All have a good home at once | In the Biome they like | Whose liked neighbour is there |
+|---|---|---|---|---|---|---|
+| 2 | 2 | 2 | 2 | yes | 1 | 0 |
+| 3 | 4 | 5 | 5 | yes | 3 | 1 |
+| 4 | 7 | 6 | 5 | yes | 5 | 4 |
+| 5a | 10 | 6 | 5 | yes | 8 | 7 |
+| 5b | 12 | 6 | 5 | yes | 9 | 8 |
+| 6 | 16 | 10 | 9 | yes | 12 | 12 |
+| 7a | 21 | 11 | 10 | yes | 19 | 18 |
+| 7b | 25 | 12 | 11 | yes | 22 | 24 |
+| 8a | 29 | 15 | 14 | yes | 27 | 26 |
+| 8b | 31 | 15 | 14 | yes | 29 | 28 |
+
+- **Among the seven of steps 2 to 4 nobody dislikes anybody.** A good way to house them: Crumb, Peg and Bob in the Lamp Streets, Dot in the Sunk Streets, Hem in the Sunk Ballroom, Pling in the Wheelhouse, Dab in the Cisterns.
+- Nobody dislikes somebody who likes them, or the one they like themselves. No neighbour is disliked by more than two.
+- **Not counted:** the rule "more than three within 25 Blocks", and rooms at the edge of two Biomes.
+
 ### Every service of the user's list, and who does it
 
 | There | Ours | There | Ours |

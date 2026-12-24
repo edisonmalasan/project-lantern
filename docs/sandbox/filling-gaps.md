@@ -743,7 +743,7 @@ Ore instead of coins: 3 ore of your furthest metal for 1 Mob's worth.
 
 Off, as decided: nobody is ever unhappy. **Whoever makes a World may switch it on**, "Residents have moods":
 
-- Each Resident also dislikes one Biome and one neighbour (the Writer picks them; never somebody's looks, only habits: Peg cannot stand Pling's one wrong note at six in the morning).
+- Each Resident also dislikes one Biome and one neighbour ([the list](people-and-firsts.md#what-each-one-likes-and-what-each-cannot-stand); never somebody's looks, only habits: Peg cannot stand Tam's drum at six in the morning).
 - Disliked Biome: 5% dearer. Disliked neighbour within 25 Blocks: 5%. More than three within 25 Blocks: 5% for each further one, 15% at most. **So prices go from 20% off to 25% more.**
 - They still sell, stay and do their Quests. One grumpy line in place of a gift.
 - A great lamp needs a happy one, as before.
