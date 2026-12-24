@@ -1,0 +1,130 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lantern.Rules
+{
+    /// <summary>What it is like where a player is, as far as the number of Mobs goes. The caller says which.</summary>
+    public enum MobPlace
+    {
+        LitSurface,
+        /// <summary>The surface in the Dim, or underground.</summary>
+        DimOrUnderground,
+        /// <summary>Deep down, or in a World Event.</summary>
+        Deep
+    }
+
+    /// <summary>What the rules of appearing need to know of one player.</summary>
+    public readonly struct PlayerThere
+    {
+        public readonly Body Body;
+        public readonly MobPlace Place;
+        /// <summary>As their StillWatch says.</summary>
+        public readonly bool HasStoodStill;
+
+        public PlayerThere(Body body, MobPlace place, bool hasStoodStill = false)
+        {
+            Body = body;
+            Place = place;
+            HasStoodStill = hasStoodStill;
+        }
+    }
+
+    /// <summary>
+    /// Where a Mob may appear and how many there may be: docs/sandbox/mobs.md, section 1, and mob-numbers.md. The Host
+    /// asks; SpawnClock says when to try, and which Spot to try is its own matter.
+    /// </summary>
+    public static class MobSpawning
+    {
+        /// <summary>What one player sees, in Blocks, and how far off it a Mob appears at the least.</summary>
+        public const float ScreenWidth = 25, ScreenHeight = 14, SpareRound = 3;
+
+        /// <summary>No Mob appears this near a lit lamp, or nearer.</summary>
+        public const float LampsKeepOff = 12;
+
+        /// <summary>
+        /// How far is near a player, across and up or down, from middle to middle: for counting Mobs and friends.
+        /// </summary>
+        public const float NearAcross = 32, NearUp = 20;
+
+        /// <summary>A new Mob is no further off than this from at least one player: less than near, so it is met.</summary>
+        public const float AppearAcross = 24, AppearUp = 14;
+
+        public const int EachFriendAdds = 2, MostOnOneScreen = 12;
+
+        /// <summary>How many Mobs there may be near one player with this many friends near by.</summary>
+        public static int MostNear(MobPlace place, int friends) => Math.Min(MostOnOneScreen, friends * EachFriendAdds + place switch
+        {
+            MobPlace.LitSurface => 3,
+            MobPlace.DimOrUnderground => 5,
+            MobPlace.Deep => 7,
+            _ => throw new ArgumentOutOfRangeException(nameof(place), place, "There is no such place.")
+        });
+
+        public static bool IsNear(Body player, Body other) => IsWithin(NearAcross, NearUp, player, other);
+
+        /// <summary>
+        /// Whether any of a body is on this player's screen, or within spare Blocks of it. The screen is round the
+        /// player and, as the camera does, is moved inside the World at its edges.
+        /// </summary>
+        public static bool IsOnScreen(World world, Body player, Body body, float spare = 0) =>
+            Math.Abs(body.X - Middle(player.X, ScreenWidth, world.Width)) < ScreenWidth / 2 + spare + body.Width / 2
+            && Math.Abs(body.Y - Middle(player.Y, ScreenHeight, world.Height)) < ScreenHeight / 2 + spare + body.Height / 2;
+
+        /// <summary>
+        /// Whether a new Mob may appear at this Spot: as MayComeAt says, and on ground it can stand on, with room for
+        /// its body. For a Mob that does not walk the Spot is the pipe mouth it looks out of, which must not be shut.
+        /// </summary>
+        public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
+            IEnumerable<Body> mobs, IEnumerable<Spot> lamps) =>
+            (mob.Walks ? MobWalking.CanStand(world, mob, at) : !PipeMouths.IsShut(world, at))
+            && MayComeAt(world, mob.BodyAt(at), players, mobs, lamps);
+
+        /// <summary>
+        /// Whether, as far as players, lamps and other Mobs go, a new one may appear with this body. mobs are all
+        /// that are there already, and lamps those that are lit.
+        /// </summary>
+        public static bool MayComeAt(World world, Body mob, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs,
+            IEnumerable<Spot> lamps)
+        {
+            bool isMet = false;
+            foreach (PlayerThere player in players)
+            {
+                if (IsOnScreen(world, player.Body, mob, SpareRound))
+                    return false;
+                isMet |= !player.HasStoodStill && IsWithin(AppearAcross, AppearUp, player.Body, mob);
+            }
+            if (!isMet)
+                return false;
+            foreach (Spot lamp in lamps)
+                if (mob.IsWithin(LampsKeepOff, lamp.X + 0.5f, lamp.Y + 0.5f))
+                    return false;
+            // Everybody it would be near must have room for one more.
+            for (int i = 0; i < players.Count; i++)
+                if (IsNear(players[i].Body, mob) && !HasRoom(i, players, mobs))
+                    return false;
+            return true;
+        }
+
+        /// <summary>Whether there may be one Mob more near this player.</summary>
+        public static bool HasRoom(int player, IReadOnlyList<PlayerThere> players, IEnumerable<Body> mobs)
+        {
+            Body body = players[player].Body;
+            int friends = 0;
+            for (int i = 0; i < players.Count; i++)
+                if (i != player && IsNear(body, players[i].Body))
+                    friends++;
+            int near = 0;
+            foreach (Body mob in mobs)
+                if (IsNear(body, mob))
+                    near++;
+            return near < MostNear(players[player].Place, friends);
+        }
+
+        private static bool IsWithin(float across, float up, Body player, Body other) =>
+            Math.Abs(other.X - player.X) <= across && Math.Abs(other.Y - player.Y) <= up;
+
+        // In a World smaller than the screen this covers all of it.
+        private static float Middle(float player, float screen, int world) =>
+            Math.Max(screen / 2, Math.Min(player, world - screen / 2));
+    }
+}

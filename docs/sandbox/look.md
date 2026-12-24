@@ -78,10 +78,17 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 
 **On the screen = file x M,** for red, green and blue each, as amounts of light (linear), cut off at 1. The game already works in linear light, so its shader reads the file that way by itself.
 
-**M = the larger of these two:**
+**First two colours,** each with a red, a green and a blue:
 
-- by day: `None + (Full x Day - None) x d x d`
-- by lamp: `None + (Full x Lamp - None) x l x l`
+- `day = None + (Full x Day - None) x d x d`
+- `lamp = None + (Full x Lamp - None) x l x l`
+
+**Then M, one blend of the two whole colours,** weighed by their green:
+
+- `w = lamp.green^4 / (day.green^4 + lamp.green^4)`
+- `M = day + (lamp - day) x w`
+
+So the stronger light wins, softly. (My first rule took the larger number for red, green and blue separately. Where a lamp and the day met, that took red from one and blue from the other, and all turned pink. The Artist found it and this cure.)
 
 | What it is | Full |
 |---|---|
@@ -95,13 +102,13 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 | Day, in the Dim | 0.30 | 0.37 | 0.46 |
 | Lamp | 1.21 | 0.97 | 0.73 |
 | None, for all that is not brown | 0.066 | 0.116 | 0.143 |
-| None, for brown things: silt, brass, timber, all furniture and plants, all Mobs, Items on the ground | 0.096 | 0.102 | 0.102 |
+| None, for brown things: silt, brass, timber, platforms, the boards of a house, all furniture and plants, all Mobs, Items on the ground | 0.096 | 0.102 | 0.102 |
 
 - **d and l are how strong day and lamp light are at that place, 0 to 1,** smooth from Spot to Spot. `l` is what `Light` gives for the lamps alone, divided by `Light.Full`. `d` is what it gives for daylight alone, divided by what it gives under the open sky: 60 in the Bright, 40 in the Dim. So `d` is 1 under the open sky at any time, and the Dim is not counted twice.
 - **They must be two numbers.** `Light` as it is gives only the stronger of both, and then nobody can tell cool day from warm lamp. Two of them, one without lamps and one with daylight 0, would do it. How it is built is the Lead Programmer's choice.
 - **Every lamp and every player's light has the one Lamp colour** for now. A player's own colour is only in the soft glow round them.
 - **After that, and not part of M:** the soft shadow of the ground on a back wall (down to x 0.26 right at the ground), and the ground sinking into ink from half a Block inside. That ink is the same in any light.
-- **M is 1 for what shines by itself** (layer *own light*), for Lantern Spirits and for warnings: shown as in the file. The view behind has its own three numbers for the Dim, [below](#the-bright-and-the-dim).
+- **M is 1 for what shines by itself** (layer *own light*), for Lantern Spirits, **for what a Lantern Spirit holds, throws or shoots,** and for warnings: shown as in the file, also in the dark. What has been put down takes the light of its place again: a planted Street Lamp's post, the Grumpy Box, the Walking Kettle, dust. The view behind has its own three numbers for the Dim, [below](#the-bright-and-the-dim).
 
 **One example to test against.** `look/step-1/ground-stone.png`, the pixel 400 from the left and 300 from the top, both counted from 0. In the file it is 75, 90, 97. As ground, not sunk into ink:
 
@@ -112,10 +119,12 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 | Open sky in the Bright (d = 1, l = 0) | 75, 93, 104 |
 | Open sky in the Dim (d = 1, l = 0) | 45, 61, 74 |
 | Nothing | 15, 28, 35 |
+| Lamp and open sky together, in the Bright (d = 1, l = 1) | 86, 97, 97 |
+| Half lamp and open sky together, in the Dim (d = 1, l = 0.5) | 46, 60, 69 |
 
 A test may be off by 1. If the picture is repainted, work the example out again.
 
-**The sheets I passed were painted with other numbers. This formula counts.** They had light that fell off right beside each lamp: up to about 1.8 times the file at the lamp, less further away. What no light reaches is the same here as there. Seen by me on the test street in the Bright without lamps and in the Dim beside lamps; the PASSes stand. Not yet seen in the game.
+**The sheets I passed were painted with other numbers. This formula counts.** They had light that fell off right beside each lamp: up to about 1.8 times the file at the lamp, less further away. What no light reaches is the same here as there. Seen by me on the test street, in the Bright and in the Dim, with a street lamp; the PASSes stand. Checked by the Artist against the files. Not yet seen in the game.
 
 ### Warnings on every ground
 
