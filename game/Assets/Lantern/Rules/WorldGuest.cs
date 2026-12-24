@@ -65,8 +65,8 @@ namespace Lantern.Rules
         /// The end of the Host's own player: they are in, and World and Objects are the true ones. So nothing is shown
         /// before it is decided, which is at once.
         /// </summary>
-        internal static WorldGuest OfTheHost(SavedCharacter character, World world, WorldObjects objects, ushort stay, Action<byte[]> send) =>
-            new WorldGuest(character, send) { hasAsked = true, stay = stay, World = world, Objects = objects };
+        internal static WorldGuest OfTheHost(int player, SavedCharacter character, World world, WorldObjects objects, ushort stay, Action<byte[]> send) =>
+            new WorldGuest(character, send) { hasAsked = true, Player = player, stay = stay, World = world, Objects = objects };
 
         /// <summary>Asks to be let in. Once only.</summary>
         public void Join()
@@ -434,21 +434,24 @@ namespace Lantern.Rules
             else if (kind == MessageKind.Objects)
                 TakeObjects(reader);
             else if (kind == MessageKind.Done)
-                moving.Remove(Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoRoom))).Item1);
+            {
+                (int number, byte refusal) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.HoldsNoThread)));
+                HearAnswer(number, (Refusal)refusal);
+            }
             else if (kind == MessageKind.Loose)
                 HearOfLoose(reader);
             else if (kind == MessageKind.VisitSaved)
                 character.VisitIsSaved(Messages.ReadAll(reader, Messages.ReadId));
             else if (kind == MessageKind.Character)
                 Follow(Messages.ReadRest(reader));
-            else
-                HearOfMobs(kind, reader);
+            else if (!HearOfMobs(kind, reader))
+                HearOfThreads(kind, reader);
         }
 
         private void ComeIn(BinaryReader reader)
         {
-            (ushort number, Guid visit, byte[] facts, byte[] mine) = Messages.ReadAll(reader, r =>
-                (r.ReadUInt16(), Messages.ReadId(r), PackedRecord.ReadPart(r), PackedRecord.ReadPart(r)));
+            (ushort number, int player, Guid visit, byte[] facts, byte[] mine) = Messages.ReadAll(reader, r =>
+                (r.ReadUInt16(), r.ReadInt32(), Messages.ReadId(r), PackedRecord.ReadPart(r), PackedRecord.ReadPart(r)));
             World there = World.FromFacts(facts);
             try
             {
@@ -460,6 +463,7 @@ namespace Lantern.Rules
             }
 
             stay = number;
+            Player = player;
             World = there;
             Objects = new WorldObjects(there);
             Ground = new ArrivedChunks(there, Objects);

@@ -29,6 +29,10 @@ namespace Lantern.Rules
         Upgrade = 16,
         Throw = 17,
         PickUp = 18,
+        Hold = 19,
+        LetGo = 20,
+        Pull = 21,
+        ShakeOff = 22,
 
         // From the Host.
         Welcome = 64,
@@ -45,7 +49,10 @@ namespace Lantern.Rules
         Mob = 75,
         MobsMoved = 76,
         MobGone = 77,
-        Got = 78
+        Got = 78,
+        Thread = 79,
+        Pulled = 80,
+        PullOver = 81
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
@@ -190,6 +197,33 @@ namespace Lantern.Rules
             writer.Write((ushort)block.Wall);
             writer.Write((byte)block.Shape);
             writer.Write(block.Marks);
+        }
+
+        public static void Write(BinaryWriter writer, ThreadEnd end)
+        {
+            writer.Write((byte)end.To);
+            if (end.To == ThreadTo.Block || end.To == ThreadTo.Object)
+                Write(writer, end.Spot);
+            if (end.To == ThreadTo.Block)
+                writer.Write((byte)end.Side);
+            if (end.To == ThreadTo.Player || end.To == ThreadTo.Mob)
+                writer.Write(end.Id);
+        }
+
+        public static ThreadEnd ReadThreadEnd(BinaryReader reader) => (ThreadTo)ReadUpTo(reader, (int)ThreadTo.Mob) switch
+        {
+            ThreadTo.Block => ThreadEnd.OnBlock(ReadSpot(reader), (CellSide)ReadUpTo(reader, (int)CellSide.Slope)),
+            ThreadTo.Object => ThreadEnd.OnObject(ReadSpot(reader)),
+            ThreadTo.Player => ThreadEnd.OnPlayer(reader.ReadInt32()),
+            ThreadTo.Mob => ThreadEnd.OnMob(reader.ReadInt32()),
+            _ => default
+        };
+
+        /// <summary>Only a friend or a Mob can be pulled.</summary>
+        public static ThreadEnd ReadPulled(BinaryReader reader)
+        {
+            ThreadEnd end = ReadThreadEnd(reader);
+            return end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end : throw new InvalidDataException("That cannot be pulled.");
         }
 
         /// <summary>A number that is one.</summary>

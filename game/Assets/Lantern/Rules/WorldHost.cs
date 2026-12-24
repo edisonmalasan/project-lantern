@@ -60,6 +60,12 @@ namespace Lantern.Rules
             // The Mobs they know, as they were told of them last, and when they may hear again where those are.
             public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
             public double MobsNext;
+            // What their thread is tied to, and by which request.
+            public ThreadEnd Thread;
+            public int ThreadNumber;
+            // From when on they may tie one again after a cut, from when on a thread may be tied to them, and until when
+            // they are pulled at the longest.
+            public double HoldsAgainFrom, HeldAgainFrom, PulledUntil;
 
             /// <summary>Whether they have this Chunk, or will have it before anything sent from now on arrives.</summary>
             public bool Has(Chunk chunk) => !IsOfTheHost && Chunks.HasSent(chunk);
@@ -113,7 +119,7 @@ namespace Lantern.Rules
         private ushort stays;
         private double clock;
 
-        public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits)
+        public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits, ThreadTuning threads = null)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
@@ -121,6 +127,8 @@ namespace Lantern.Rules
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             blocks = new BlockHost(world, objects, loose);
             things = new ObjectHost(objects, loose);
+            threadTuning = threads ?? new ThreadTuning();
+            threadsOnBlocks = new ThreadHost(world, threadTuning);
             MobsThere = new MobsThere(MobActs);
         }
 
@@ -147,7 +155,7 @@ namespace Lantern.Rules
             if (visits.Enter(character, visit) == Entered.AlreadyHere)
                 return null;
             var guest = new Guest { IsOfTheHost = true, Who = character, Visit = visit, Stay = ++stays, Counted = clock };
-            WorldGuest end = WorldGuest.OfTheHost(character, world, objects, guest.Stay, message => Hear(player, message));
+            WorldGuest end = WorldGuest.OfTheHost(player, character, world, objects, guest.Stay, message => Hear(player, message));
             guest.Send = end.Hear;
             // They have all the ground at once, so they may ask at once.
             guest.See(there, clock);
@@ -156,6 +164,7 @@ namespace Lantern.Rules
             foreach (int id in loose.Ids)
                 if (guest.Loose.Add(id))
                     guest.Send(About(id));
+            TellAllThreads(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -177,8 +186,11 @@ namespace Lantern.Rules
             guests.Remove(player);
             blocks.Forget(player);
             things.Forget(player);
+            threadsOnBlocks.Forget(player);
             if (guest.Who == null)
                 return;
+            EndThread(player, guest);
+            EndThreadsOn(ThreadEnd.OnPlayer(player));
             int? thief = Thefts.ThiefOf(guest.Who.Id);
             visits.Leave(guest.Who.Id);
             EmptyHanded(thief);
@@ -216,6 +228,7 @@ namespace Lantern.Rules
                 clock = now;
             // Before the Chunks: so whatever comes after one is newer than it.
             TellLoose();
+            EndThreadsOnWhatIsGone();
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
@@ -318,10 +331,12 @@ namespace Lantern.Rules
             guest.Send(Messages.Write(MessageKind.Welcome, writer =>
             {
                 writer.Write(guest.Stay);
+                writer.Write(player);
                 writer.Write(visit.ToByteArray());
                 PackedRecord.WritePart(writer, world.PackFacts());
                 PackedRecord.WritePart(writer, character.Pack());
             }));
+            TellAllThreads(guest);
             CameIn?.Invoke(player);
         }
 
@@ -348,14 +363,16 @@ namespace Lantern.Rules
             guest.LastRequest = number;
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
-            bool isTooFast = (isQuick ? guest.Quick : guest.Presses) < 1;
+            // Whoever lets go must always be able to.
+            bool isFree = kind == MessageKind.LetGo || kind == MessageKind.ShakeOff;
+            bool isTooFast = !isFree && (isQuick ? guest.Quick : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
-            else if (!isTooFast)
+            else if (!isTooFast && !isFree)
                 guest.Presses--;
             var asked = new Asked(player, guest, number, guest.SeenNear(x, y, clock), x, y, isTooFast);
-            // To a Block belongs what is truly there, so those two say no themselves.
-            if (isTooFast && !isBlock)
+            // To a Block belongs what is truly there, and a new thread ends the old one: those say no themselves.
+            if (isTooFast && !isBlock && kind != MessageKind.Hold && kind != MessageKind.Pull)
                 Finish(asked, Refusal.TooFast);
             else
                 does(asked);
@@ -498,6 +515,22 @@ namespace Lantern.Rules
                     int id = r.ReadInt32();
                     return asked => PickUp(asked, id);
                 }
+                case MessageKind.Hold:
+                {
+                    ThreadEnd end = Messages.ReadThreadEnd(r);
+                    if (end.IsNothing)
+                        throw new InvalidDataException("A thread on nothing is none.");
+                    return asked => Hold(asked, end);
+                }
+                case MessageKind.LetGo:
+                    return LetGo;
+                case MessageKind.Pull:
+                {
+                    ThreadEnd end = Messages.ReadPulled(r);
+                    return asked => Pull(asked, end);
+                }
+                case MessageKind.ShakeOff:
+                    return ShakeOff;
                 default:
                     throw new InvalidDataException("There is no such request.");
             }

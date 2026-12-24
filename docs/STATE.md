@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 21:25**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 22:35**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -20,7 +20,7 @@ As of **2026-12-24, 21:25**. The branch everybody works from is `next-playtest`.
 
 ### Rules that are done and merged
 
-Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55), three more weapons (#53), saving finds, coins and gifts (#51), what Host and Guest tell each other about the World and its Mobs (#61, part of #63), enough for four players (#62), one table with a line for each Block (#65), falling and getting up in a dug World (#47; the World's file is now version 5), the Bright and the Dim (#67; at nightfall its Mobs come little by little; its hour is saved and sent after #61, and the reader must refuse a time so large that it overflows). All 213 pictures of the first World are drawn and passed.
+Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55), three more weapons (#53), saving finds, coins and gifts (#51), what Host and Guest tell each other about the World, its Mobs and the thread (#61, most of #63), enough for four players (#62), one table with a line for each Block (#65), falling and getting up in a dug World (#47; the World's file is now version 5), the Bright and the Dim (#67; at nightfall its Mobs come little by little; its hour is saved and sent after #61, and the reader must refuse a time so large that it overflows). All 213 pictures of the first World are drawn and passed.
 
 ### In work
 
@@ -28,10 +28,10 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
-| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Also mends one test of #53 ("slopes are followed", 248 of 249 noticed; the game is right). Run 51565419379 to be counted |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Also mends one test of #53 ("slopes are followed", 248 of 249 noticed; the game is right). Run 51565419379 to be counted `KnownKinds` 3 is used here and by #66: they may share it only if nobody has played a build with 3 before the second one is merged; otherwise this one takes 4. Its red Windows part is only the old limit of 180 seconds in `tools/break_rules.py`; it is 480 in next-playtest, so merge that in and count again. |
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
-| #66 which land a place belongs to | Gameplay Programmer | `feat/which-land` | Starting. Counted from the Blocks around, with a few fixed places ([the rules](sandbox/lands.md#which-land-a-place-is)). The Lead Programmer looks at what is saved and sent. The numbers of lands that wait for the user's yes are only lines of data |
-| #63 what is left of it: the thread, weapons and Old Hush between the PCs | Lead Programmer | `feat/thread-messages` | #61 and the Mobs are merged. The thread's tests are up, its code follows; then weapons and Old Hush |
+| #66 which land a place belongs to | Gameplay Programmer | `feat/which-land` | Starting. Counted from the Blocks around, with a few fixed places ([the rules](sandbox/lands.md#which-land-a-place-is)). The Lead Programmer looks at what is saved and sent. The numbers of lands that wait for the user's yes are only lines of data The Lead Programmer passed what is saved and sent (333783b). QA passed it at 333783b, no findings, rules green (51597428116). The thread is in, so next-playtest goes into it first (one conflict, the version number). Merge when that is green and list 51597428098 is counted; the version number in `Messages.cs` then stays 4. |
+| #63 what is left of it: Old Hush, then weapons between the PCs | Lead Programmer | a new branch from next-playtest | The World, Mobs and the thread are merged. Old Hush's messages begin now |
 | #68 attacks that any Mob can use | Extra worker, Mobs | `feat/mob-attacks` | After that; the first new Mobs wait for the user's yes on the lands |
 
 ### In work, and first in line: variety as Terraria has it
