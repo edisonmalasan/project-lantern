@@ -4,6 +4,8 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 
 ## 1. Biomes by counting Blocks
 
+**Replaced by [Which land a place is](lands.md#which-land-a-place-is).** What follows is the old counting, kept for its history.
+
 **Step 1 builds the counting** (a foundation, decision 33). Each Biome's own Blocks arrive with the Biome.
 
 ### The window
