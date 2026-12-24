@@ -54,6 +54,27 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Long, folder.Read("c"));
         }
 
+        /// <summary>
+        /// The same as when the file to be replaced goes away between the look and the Replace: "not found" is no
+        /// reason to give up at once.
+        /// </summary>
+        [Test]
+        public void AFileThatIsNotThereForAMomentIsWaitedFor()
+        {
+            folder.Write("b", Short);
+            Task comes = Task.Run(async () =>
+            {
+                await Task.Delay(100);
+                File.WriteAllBytes(Path.Combine(path, "half"), Long);
+                File.Move(Path.Combine(path, "half"), Path.Combine(path, "a"));
+            });
+
+            folder.Move("a", "b");
+
+            comes.Wait();
+            Assert.AreEqual(Long, folder.Read("b"));
+        }
+
         [Test]
         public void ManySessionsOnARealFolder()
         {

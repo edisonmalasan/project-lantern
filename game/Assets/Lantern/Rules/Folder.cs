@@ -49,7 +49,8 @@ namespace Lantern.Rules
 
         public void Move(string from, string to) => Patiently(() =>
         {
-            // Asked again at each try: a Replace that failed half way may have taken the old file away.
+            // Asked again at each try, also after "not found": a Replace that failed half way, or another program, may
+            // have taken the old file away.
             if (File.Exists(At(to)))
                 File.Replace(At(from), At(to), null, ignoreMetadataErrors: true);
             else
@@ -67,7 +68,7 @@ namespace Lantern.Rules
                 {
                     return what();
                 }
-                catch (Exception wrong) when (left > 0 && wrong is IOException or UnauthorizedAccessException && !(wrong is FileNotFoundException))
+                catch (Exception wrong) when (left > 0 && wrong is IOException or UnauthorizedAccessException)
                 {
                     Thread.Sleep(MillisecondsBetween);
                 }

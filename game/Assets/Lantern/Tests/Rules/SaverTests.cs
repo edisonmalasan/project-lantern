@@ -347,7 +347,7 @@ namespace Lantern.Tests.Rules
             saver.Finish(Evening);
 
             Assert.AreEqual(5, saves.OpenCharacter(Id).It.Bag.CountOf(ItemKind.Stone));
-            Assert.AreEqual(0, saves.Worlds.Count);
+            Assert.AreEqual(0, saves.ListWorlds().Count);
         }
 
         // Mistakes of the caller

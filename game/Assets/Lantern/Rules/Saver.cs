@@ -15,15 +15,17 @@ namespace Lantern.Rules
     /// <summary>
     /// Saves one evening's character and World without stopping the game. What is saved is one moment, however much
     /// changes meanwhile: the World is copied a little in each picture, and another thread packs and writes the copy.
+    /// The first save of a brand new World is better made with Saves, behind the loading picture: here it would have to
+    /// copy all of it, 36 MB for the largest.
     /// Call it from the game's own thread. While it works, nobody else may use the same Saves.
     /// </summary>
     public sealed class Saver
     {
         /// <summary>
-        /// How many Chunks are copied in one picture. Measured for the largest World on the development PC, without
-        /// Unity; to be measured again in Unity.
+        /// How many Chunks are copied in one picture. On the development PC, without Unity, that takes 0.6 ms. To be
+        /// measured again in Unity.
         /// </summary>
-        public const int ChunksAtOnce = 256;
+        public const int ChunksAtOnce = 128;
 
         private readonly Saves saves;
         private readonly SavedCharacter character;

@@ -14,6 +14,12 @@ namespace Lantern.Rules
         /// <summary>The number of the save this was opened from or last written as. 0 if it never was.</summary>
         internal long Number;
 
+        /// <summary>
+        /// The file of a save that began and did not end well. It may be whole on the disk all the same; by this it is
+        /// known again as our own, and not taken for the save of another copy of the game.
+        /// </summary>
+        internal byte[] Unfinished;
+
         /// <summary>Whether Saves has kept a copy of how it was before this session.</summary>
         internal bool StartKept;
 
@@ -28,7 +34,7 @@ namespace Lantern.Rules
                 throw new ArgumentException("It needs an id of its own.", nameof(id));
             if (name == null)
                 throw new ArgumentNullException(nameof(name));
-            if (string.IsNullOrWhiteSpace(name) || name.Length > LongestName || !CanBeWritten(name))
+            if (!IsName(name))
                 throw new ArgumentException($"A name is 1 to {LongestName} letters on one line.", nameof(name));
             Id = id;
             Name = name;
@@ -42,6 +48,9 @@ namespace Lantern.Rules
                 ? value
                 : throw new ArgumentOutOfRangeException(nameof(value), value, "Nobody played less than nothing.");
         }
+
+        internal static bool IsName(string name) =>
+            !string.IsNullOrWhiteSpace(name) && name.Length <= LongestName && CanBeWritten(name);
 
         // Half a letter (one of the two halves of an emoji) would come back as another one.
         private static bool CanBeWritten(string name)
@@ -97,7 +106,7 @@ namespace Lantern.Rules
         {
             if (packed == null)
                 throw new ArgumentNullException(nameof(packed));
-            var visitor = (SavedCharacter)new SaveFile(packed, SavedKind.Character).Open();
+            var visitor = (SavedCharacter)new SaveFile(packed, SavedKind.Character, lowestNumber: 0).Open();
             visitor.IsVisitor = true;
             return visitor;
         }

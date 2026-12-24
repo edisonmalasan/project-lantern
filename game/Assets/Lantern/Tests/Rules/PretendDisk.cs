@@ -27,6 +27,9 @@ namespace Lantern.Tests.Rules
         /// <summary>What a write really leaves on the disk.</summary>
         public Func<byte[], byte[]> Written = bytes => bytes;
 
+        /// <summary>What goes wrong when a file is read, or null.</summary>
+        public Func<string, Exception> Reading = _ => null;
+
         // What the disk was like after each move that could still be forgotten.
         private readonly List<Dictionary<string, byte[]>> unsure = new List<Dictionary<string, byte[]>>();
 
@@ -39,7 +42,7 @@ namespace Lantern.Tests.Rules
 
         public IEnumerable<string> Names => Files.Keys.ToArray();
 
-        public byte[] Read(string name) => Files.TryGetValue(name, out byte[] bytes) ? (byte[])bytes.Clone() : null;
+        public byte[] Read(string name) => Reading(name) is Exception wrong ? throw wrong : Files.TryGetValue(name, out byte[] bytes) ? (byte[])bytes.Clone() : null;
 
         public void Write(string name, byte[] bytes)
         {
