@@ -26,11 +26,12 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
-| #47 falling and getting up in a dug World | Gameplay Programmer | `feat/falling-rules` | QA passed it at 7b930c4 (second look). Waits for its rules run 51576165037 and its list 51576165142. File version 5. Brings the mends of the four entries of #51 that were not noticed |
+| #47 falling and getting up in a dug World | Gameplay Programmer | `docs/check-falling-merge` 3295955 (`feat/falling-rules` with next-playtest in it) | QA passed, rules green after the merge. Merge when list 51576165142 is counted (46 of 46 so far). File version 5. Brings the mends of the four entries of #51 that were not noticed, and of one in world-objects.toml |
+| #62 enough for four players | Gameplay Programmer | `feat/four-players` | Written; to QA when the rules are green |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Also mends one test of #53 ("slopes are followed", 248 of 249 noticed; the game is right). Run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
 | #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. Merge when its list 51571262160 (173 entries) is counted; the rules are green |
-| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's notes on #61 |
+| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` d5ed45b | Mobs and the four points on #61 are written and QA passed them; rules run 51581148210 and lists 51581148374, 51581164001, 51581170346 to be read. The thread, weapons and Old Hush follow |
 | #67, a small addition: the Dim's Mobs come little by little | Extra worker, Mobs | `feat/dim-little-by-little` | In work, the Game Designer's wish |
 | #68 attacks that any Mob can use | Extra worker, Mobs | `feat/mob-attacks` | After that; the first new Mobs wait for the user's yes on the lands |
 
