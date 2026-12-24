@@ -209,7 +209,7 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 - **The first win of each character** who took part: *Soft Landing*, an Accessory: once in each fall you land on a cushion of jelly. Once for each character, in whichever World; the character remembers it.
 - **The first win in a World** leaves three things there:
   - **The boat and the apple tree** stay where they lie; what was still inside him falls out at the end. The boat is a Platform, the tree a hook, without new apples. They are objects now: anybody can take them up and put them down elsewhere, and they never break. If they stand on his green when he wakes again, he has swallowed them: they are gone during the fight, and stand in their old place after it.
-  - **The cottage.** Beside the green there is an empty plot until then: a doorstep, a chimney, and a note, *Back soon.* When he is beaten the cottage flies over the wall and stands there again, with a free room for a Resident. Until then nobody can dig or build on the plot.
+  - **The cottage.** Beside the green there is an empty plot until then: a doorstep, a chimney, and a note, *Back soon.* When he is beaten the cottage flies over the wall and stands there again, as soon as nobody stands on the plot, with a free room for a Resident. Until then nobody can dig or build on the plot.
 - **Always:** 20 jelly for each player. **One of his four weapons to choose.** They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now:
 
 | Weapon | Class | What it is |
