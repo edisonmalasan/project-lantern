@@ -89,6 +89,11 @@ namespace Lantern.Rules
 
         /// <summary>For each column the row of its highest ground Block, and the lowest row of the Roofline.</summary>
         public int[] Surface, LayerBorder;
+        /// <summary>
+        /// The lowest row that sees the sky: daylight is born from here up (Light), and a hole in a back wall shows the
+        /// city (ViewBehind).
+        /// </summary>
+        public int SkyFrom => 0;
 
         public Spot Start;
         public Area Belfry;
