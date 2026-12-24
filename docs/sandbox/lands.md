@@ -1,10 +1,11 @@
 # The lands: every Biome a land of its own
 
-Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md), decision 68, ticket [#64](https://github.com/edisonmalasan/project-lantern/issues/64). **A draft on paper.** The user has not said yes to it, nobody has drawn or built anything of it, and there are no numbers yet. All names are working names; the Writer has checked those of the lands and bosses. Facts about Terraria come from its wiki, read on 2026-12-24 ([the list](#facts-about-terraria)).
+Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md), decision 68, ticket [#64](https://github.com/edisonmalasan/project-lantern/issues/64); widened on 2026-12-25 for [the second one](creatures.md), decision 69. **The user has said yes to the lands** (2026-12-25), **and no to the first creatures: too plain.** So the tables of [section 2](#2-who-lives-there) say what a creature does and are replaced land by land by a sheet that says what it *is*: the Long Meadow first. Nothing is built and there are no numbers yet. All names are working names; the Writer has checked those of the first lands and bosses, not those of 2026-12-25. Facts about Terraria come from its wiki, read on 2026-12-24 ([the list](#facts-about-terraria)).
 
 **The short version**
 
-- **19 lands:** 18 that each do the job of a land in Terraria, and our clockwork city as one among them. Six small lands lie inside the others.
+- **25 lands:** 18 that each do the job of a land in Terraria, our clockwork city, and **six large ones that Terraria does not have:** a wood of leaves as deep as houses, a giant's picnic, a fen where all ground floats, mountains that play music, a lost coat as large as a country, and fields of lightning. Fifteen small lands lie inside the others, and nine mixed ones where an evil meets snow, sand or jungle.
+- **One World does not hold all:** Terraria's always, of our own six some.
 - **The World starts in a sunny meadow.** The city lies under it.
 - **Every land has its own Mobs,** by day, by night, below ground and a rare one, and new ones after the Turning Point.
 - **18 boss jobs, 18 different creatures:** a slime, an owl, a worm, a queen of ants, a skeleton, a snow giant, a herd, a hare, three machines, a flower, a stone guardian, a sea beast and more. Eight more are our own.
@@ -22,12 +23,12 @@ Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md),
 | **The Long Meadow** | Forest | sunny, friendly, windy | High grass, oaks, streams, cottages, a mill. Blue sky, big white clouds. At night fireflies and a wide starry sky | None: here you learn. Tall trees are the first hooks | Great-Uncle Gulp; Tall Goodnight; Nobody Home | Oak, wool, jelly, owl feather | 2 |
 | **The Whitewood** | Snow, underground ice | crisp, quiet, sparkling | Snowy firs, frozen lakes, green lights in the night sky. Below: blue ice halls with things frozen in them | Ice: you slide and keep your speed | Slow Winter | Fir, ice, fur, cold iron | 2, boss 6 |
 | **The Singing Dunes** | Desert, underground desert | hot, wide, golden | Dunes, cactus, bones of giants, half a buried city of sandstone. Below: burrows and old tombs | Sand falls and slides; a sandstorm pushes you | Neverback | Sandstone, scale, bone, cactus | 2, boss 3 |
-| **The Two Shores** | Ocean | breezy, salty, playful | White beach, palms, rock pools, a striped lighthouse. Under water: coral, kelp, wrecks | You swim; the tide comes and goes | Sixty of Us; Lost Property; The One That Got Away | Coral, shell, driftwood, pearl | 3 |
+| **The Two Shores** | Ocean | breezy, salty, playful | White beach, palms, rock pools, a striped lighthouse. Under water: coral, kelp, wrecks | You swim; the tide comes and goes | Lost Property; The One That Got Away | Coral, shell, driftwood, pearl | 3 |
 | **The Big Green** | Jungle, underground jungle | loud, wet, crowded | Giant trees, waterfalls, flowers as big as a door. Below: green caves full of roots | Vines to climb, thorns that hold the thread | The Carried Queen; Late Bloomer | Living wood, thorn, honey, nectar | 4 |
 | **The Bad Orchard** (evil 1) | Corruption | sweet, sticky, rotten | An orchard gone bad: apples as big as houses, brown and soft, wasps' holes, white threads of mould | Soft ground gives way under you | The Last Bite | Pips, mould silk, vinegar | 3 |
 | **The Throat** (evil 2) | Crimson | warm, wet, wrong | The ground is alive: gums, teeth, hairs, a slow heartbeat underfoot | The ground twitches where you run and is still where you walk | The Raw Nerve | Tooth, sinew, pale jelly | 4 |
 | **The Hurry** (after) | The Hallow | bright, pretty, too fast | Glass trees, mother-of-pearl grass, a sky in many pale colours. Everything bounces | Everything goes faster, you too | Gone Already; Shall We? | Prism glass, mane hair, hurry dust | 6 |
-| **The Lampcaps** | Glowing Mushroom | dreamy, soft, blue-green | A forest of glowing caps in great caves, and on top only where players plant them; spores that drift like snow | Caps throw you up | none of its own; Sixty of Us visits its lake | Lampcap, spore, threads | 3 |
+| **The Lampcaps** | Glowing Mushroom | dreamy, soft, blue-green | A forest of glowing caps in great caves, and on top only where players plant them; spores that drift like snow | Caps throw you up | Sixty of Us | Lampcap, spore, threads | 3 |
 | **The Locked Library** | Dungeon | grand, dusty, scholarly | A sunken university: shelves to the ceiling, reading lamps, skeletons who never stopped studying | Its walls cannot be dug before its boss is beaten | Put Together Wrong; House Rules | Bone, vellum, ink | 4, again 7 |
 | **The Toad Court** | Jungle Temple | proud, wet, full of tricks | A round city of smooth yellow stone: bowls within bowls, spouts, canals and terraces like lily pads. An old people of toads lives there still | Traps everywhere, and all of them can be used against others | Long Patience | Sunstone, green glaze, pond bronze | 7 |
 | **The Low Fires** | Underworld | roaring, huge, dangerous | Black rock, rivers of molten rock, roofless houses, a sky of smoke with no top | Molten ground; hot air carries you up | The Long Herd | Ember ore, horn, ash glass | 5 |
@@ -36,26 +37,195 @@ Written 2026-12-24 by the Game Designer (AI) for [the user's order](variety.md),
 | **The Caverns** | Cavern | deep, dark, curious | Ordinary caves everywhere under the lands: dripstone, underground lakes, old mine props, gems | Nothing special: dark, deep and full of finds | The Other Two | Stone, ores, gems | 2 |
 | **The Sunk City** | none: ours | odd, tender, a little sad | The drowned clockwork city under the meadow, with its lamps, pipes and one belfry that sticks out of the grass | Pipes, lifts and ledges move with the clock | Old Hush; it also built the three machines | Scrap, brass, cogs, oil | 1 |
 
-**That is 16 rows and 19 lands:** Whitewood, Dunes and Big Green each count twice, above and below ground, because each half has its own look, music and Mobs.
+**That is 16 rows and 19 lands,** and [six of our own](#six-large-lands-of-our-own) make 25: Whitewood, Dunes and Big Green each count twice, above and below ground, because each half has its own look, music and Mobs.
+
+### Six large lands of our own
+
+Terraria has none of these. Each has **one thing you do there with your feet or your thread that you can do nowhere else.** By the Game Designer, 2026-12-25, for [the user's order](creatures.md). Working names, not searched; nothing drawn, no numbers.
+
+| Land | Mood | What you see | What only this ground does | Boss | Mini boss | Materials |
+|---|---|---|---|---|---|---|
+| **The Leaf Deep** | wistful, playful | A wood where it is always the last week of autumn. Leaves lie as deep as houses; only roofs, chimneys and tree tops stand out. Below: amber light, tunnels in the leaves, cellars | **Run, and the leaves carry you. Stand still, and you sink in.** Inside you swim, breathe and are hidden | Wrong Way Up | Old Rustle | Copper leaf, burr, smoked honey |
+| **The Picnic** | funny | Somebody very large spread a blanket here and went away for a minute. Grass as high as towers, hills of sponge cake, a lake of lemonade, cheese with caves in it | **You can eat the ground,** and each food behaves in its own way: sponge springs, butter slides, jam holds. What you leave lying is carried off | Off It Goes | Triple Decker | Crust, sugar glass, rind |
+| **The Loose Fen** | wild, whispering | Black water, reeds, mist, drowned church steeples, lights far off. No ground is fast | **Every piece of ground is a raft.** Tie the thread to it and tow it, push off, ride it, moor it to another | Under the Weather | Old Stopper | Peat, bog oak, reed |
+| **The Loud Range** | grand | Mountains of organ pipes, bridges of harp strings, high plains of drum skin. The wind plays it | **The land has a beat, and you hear it.** On the beat the drum skins throw you up; between beats they are soft. Strings fling you like an arrow | The Big Finish | The Tuner | Gut string, bell bronze, felt |
+| **The Lost Coat** | cosy | An enormous coat lies over the hills. Tweed downs, corduroy fields with furrows, a gorge that is a zip, pockets as big as caves with lamps and forgotten things in them. It smells of rain and biscuits | **Pull a button, and the whole patch goes tight** and throws everything on it into the air. Let go, and it sags again into a valley | Dropped Stitch | Both Sides of the Zip | Tweed, horn button, lining silk |
+| **The Lightning Fields** | thrilling | A plain under a low storm that never ends, trees of glass where lightning struck, black iron sand that stands up in waves | **Two kinds of stone, and you take the charge of the last you touched.** The same kind throws you off, twice as high as you jump; the other holds you, on walls and ceilings too | After the Flash | Everything Sticks | Lodestone, storm glass, iron sand |
+
+**Why none of them is a corner of a land we have**
+
+- **Leaf Deep:** its surface is something you go through. Sand carries you or falls, water holds you up; here speed decides which side of the ground you are on.
+- **Picnic:** here you are small. Trees, food and creatures are drawn to another measure, and that would break any land beside it.
+- **Loose Fen:** the ground goes with you. The Shores have water between fast ground, here there is no fast ground.
+- **Loud Range:** the ground keeps time. Everything, also every attack, falls on a beat that you hear and see.
+- **Lost Coat:** you change the shape of the hills by hand. And it is the only land that wants you to rest: in a pocket with a lit lamp your health comes back slowly.
+- **Lightning Fields:** "up" depends on what you touched last.
+
+**What to look out for, in the rules**
+
+- **Leaf Deep:** leaves are one Block kind with a rule for the body in it, as water has. Whoever is inside is not seen by Mobs outside, nor the other way round. Friends see each other's flame through the leaves.
+- **Loose Fen:** rafts are things and not Blocks, at most 12 near a player. The Host moves them. **The dearest of the six.**
+- **Loud Range:** the beat comes from the World's clock, one bar in 2 seconds, so it is the same on every PC. **It is always seen too:** the skins darken half a second before. Nobody needs to hear to play here.
+- **Lost Coat:** a patch has two shapes only, sagging and tight. No cloth is worked out.
+- **Lightning Fields:** the two stones differ by pattern (rings and stripes), never only by colour. **No flicker anywhere:** a flash is one soft brightening of 0.5 s that fades slowly, at least 2 s before the next, and in the options it can be a mere glow.
+
+#### Who lives in the Leaf Deep
+
+| Creature | When | Moves | The strange idea, and what you do about it |
+|---|---|---|---|
+| **Leaf Carp** | day | swim, leap | A fish made of a thousand folded leaves. Every leap and every hit costs it leaves, until a bare twig with one last leaf swims off, embarrassed |
+| **Peeping Burr** | day | walk | A chestnut husk as big as a barrel, on three stalks. All spines while it is shut. It has to open to look at you, and in it sits a shiny, soft, frightened chestnut |
+| **The Sweeper** | night | walk | A tall bent figure of brushwood that sweeps the leaves into neat heaps and cannot bear what you do to them. It sweeps away the ground you stand on; its own tidy heaps are the way past it |
+| **Smoke Fox** | night | run | A fox of bonfire smoke round one glowing ember. Wind tears it to rags, and it needs three seconds to become a fox again. Then the ember is bare |
+| **Walking Larder** | below | walk | A shelf of preserves, run by a hundred dormice in a wheel underneath. Every jar does something else when it breaks: slippery, sticky, sweet, on fire |
+| **The Last Green Leaf** | rare | fly | It never touches the ground. Follow it on the wind; where it comes down, one tree has spring for a minute, and in it hangs a find |
+| **Old Rustle** (mini boss) | – | under the leaves | You only ever see the parts that come up: one antler, a hand like a rake, a back with a bench on it. **Its own move: it lifts the whole floor of leaves like a blanket and shakes it.** To see all of it, stand still, sink, and look at it from below |
+
+**The boss, Wrong Way Up.** An oak that walks on its branches. Its roots stand in the sky like hair, and in them hangs the cellar it tore out of the ground, with the lamp still burning. *First* it walks softly, in boots of leaves. Hit the boots, and the leaves fly off: *then* it stands on bare points, fast and sharp. *Last* it is so bare that you can climb to the cellar. One player works the cellar door with the thread, the other puts the stove out. **The end:** it turns a slow somersault, lands with its roots in the ground, the right way up for the first time in its life, and comes into leaf. The tree stays, with a room in it.
+
+#### Who lives in the Picnic
+
+| Creature | When | Moves | The strange idea, and what you do about it |
+|---|---|---|---|
+| **Butter Side Down** | day | hop | The heel of a loaf that snaps like a jaw, with butter for a tongue. **It always lands on the buttered side,** slides on, and lies there helpless. Everybody sees it coming, it too |
+| **Jam Bomber** | day | fly | A wasp so full of jam that it is a flying jar: you see the jam slop from side to side, and it flies as the jam goes. Where it is hit, everything sticks, wasp and all |
+| **The Nibble** | night | walk | You see no creature, only the bites: one after another out of the ground, in a row towards you, with crumbs hanging in the air where its whiskers are. Throw flour or sugar, and there it is, very fat and very ashamed |
+| **Many Happy Returns** | night | walk | A small cake with one lit candle tiptoes after you. When the candle has burned down, it goes off. Blow it out first, and you have a wish: a coin, a heal, or another cake |
+| **Long Peel** | below | climb | An apple peel in one long spiral, without an apple. It draws itself in and shoots out like a spring. Hold one end with the thread, and it is a spring for you |
+| **The Last Olive** | rare | roll | Everybody wants it, also the other creatures. It rolls off every fork. If you get it, they all applaud |
+| **Triple Decker** (mini boss) | – | walk | A sandwich three floors high. **Its own move: it changes the order of its layers,** and with it how it fights: lettuce on the outside makes it light, cheese stretchy, bread hard. At the end two slices are left and only clap |
+
+**The boss, Off It Goes.** The blanket lifts. Ten thousand beetles, ants and snails have decided to carry the picnic off, and you are still on it. **The boss is the ground:** it tilts, the cake hill rolls, the lemonade comes over the edge, the salt cellar falls. The place stays still in the game; what tilts are the things on it, and the picture outside goes by. Under each of the four corners is a crew. One player holds the corner up with the thread, the other goes under it and tickles. With each corner that sinks, the slope is another one. **The end:** the last corner comes down, there is a silence, and ten thousand small voices say sorry. Then they carry you home.
+
+#### Who lives in the Loose Fen
+
+| Creature | When | Moves | The strange idea, and what you do about it |
+|---|---|---|---|
+| **Upside Heron** | day | walk | **It exists only as a reflection.** You see it in the water, hanging head down, and in the air above there is nothing, until its beak arrives. Make waves, and its picture breaks; then it is really there for a moment |
+| **Pond Bearer** | day | walk | A mound as big as a cow that carries a pond on its back, with reeds, and a frog fishing in it. It lowers its head and lets the pond pour. Tip it over, and it dries, cracks and sulks |
+| **Fog Knitter** | night | climb | A long-legged gnat with needles for front legs. It knits the mist into ropes and walls. They hold for ten seconds, you too. Pull the loose thread, and the whole wall is gone |
+| **Left Boot, Right Boot** | night | hop | Two lost boots full of mud and eels. They fight in step. Beat only one, and the other goes looking for it, crying, and wakes the fen. Beat both in one breath |
+| **Not a Raft** | below (water) | swim | The raft you stand on opens an eye. Moss, a sapling, a letter box: everything right, only it swims against the current. Drop something heavy on its nose |
+| **Snail Street** | rare | walk | A very old snail whose shell is a street of tiny houses with lit windows. Knock. Somebody opens a shutter and sells you things that nobody else has |
+| **Old Stopper** (mini boss) | – | swim | A catfish as long as a barge lies on the hole through which the fen would run out, with the chain in its whiskers. **Its own move: it lifts itself off the hole, and all the water, and every raft with you on it, goes round and round towards it.** Pull the chain at the right moment, and it lies on dry ground |
+
+**The boss, Under the Weather.** The mist itself gets up: a beast as wide as the screen, of which you see only what a lamp shines on. **Where light falls it becomes solid,** and only there can it hit and be hit. So you choose which piece of it you fight: tow the rafts with the lamps under a paw, under the ribs, under the head. In the dark it is harmless, but it eats the rafts. One player tows the light, the other strikes. *It changes* with every piece you light for long enough: it stays solid, and the beast gets heavier and slower and sinks. **The end:** morning. The mist falls as dew, and a wet grey calf stands on the last raft and sneezes.
+
+#### Who lives in the Loud Range
+
+| Creature | When | Moves | The strange idea, and what you do about it |
+|---|---|---|---|
+| **Squeeze Ox** | day | walk | Its body is an accordion. It stretches until it is three times as long and claps together with a blast from both nostrils. Stretched out, all its soft folds lie open |
+| **Clash** | day | walk | Two brass plates on short legs that long for each other. They walk far apart and run together, and you are in between. Step out, and they are stunned by their own noise |
+| **The Long Rest** | night | float | A black sign that hangs in the air like a hole in the music. **Round it there is no sound at all,** also no warning you could hear. It is slow; whatever hides in its silence is not |
+| **Cello Hopper** | night | hop | A grasshopper whose body is a cello and whose leg is the bow. Its notes are long lines that fly slowly. They cut, and for a moment you can walk on them |
+| **Pipe Choir** | below | mouth | A round head in each pipe of a wall, and each can sing only one note. Hit them in the order of the tune you have been hearing all the time, and the wall opens |
+| **The Tune in Your Head** | rare | – | There is nothing to see. A tune goes with you. Play it on the harp strings by walking over them, and it shows itself, delighted, and leads you to a find |
+| **The Tuner** (mini boss) | – | walk | A long figure with a tuning fork for a head, who finds everything out of tune, you most of all. **His own move: he strikes his fork, and all ground of one kind hums and gives way.** Hold the fork with the thread, and he only shakes himself |
+
+**The boss, The Big Finish.** A giant who is a whole band by himself: a drum for a belly, harp strings for ribs, trumpets for arms, cymbals for shoes, bells for teeth. **You hear how he is doing.** His attacks are the music, and each instrument you break is missing from it: without the cymbals no steps, without the trumpets no blasts. *He changes* because he makes up for it with what is left, faster and more and more crooked. Two players: one jumps on the drum on the beat, and it throws the other up to the head. **The end:** nothing works but one small triangle. *Ting.* He bows. All the mountains applaud.
+
+#### Who lives in the Lost Coat
+
+| Creature | When | Moves | The strange idea, and what you do about it |
+|---|---|---|---|
+| **Darner** | day | fly | A dragonfly that is a needle, with a thread in its eye. Whatever it goes through is sewn together: you to the ground, you to a friend, one Mob to another. Bite through, or catch its thread with yours and lead it |
+| **Sleeve** | day | crawl | The end of a sleeve crawls along like a caterpillar. It swallows you, and you come out at the other end, which was somewhere else |
+| **Hole Moth** | night | fly | **A moth that is missing.** Its wings are the holes it has eaten: you see the stars through them, wherever it flies. Where it settles, the ground has a hole in the shape of a moth. Patches from your bag shut both |
+| **Snap Pin** | night | walk | A safety pin as long as a crocodile, and it opens and shuts like one. Open it is a point on a spring; shut it is safe, and looks relieved. The thread can close it |
+| **Key Jelly** | below (pockets) | float | A ring floats in the dark, and forty keys hang from it and jingle. Each key stings differently. One fits the chest you passed |
+| **Odd Glove** | rare | walk | It runs on five fingers and is looking for the other one. Take it along; there is another in some pocket, and they fall into each other's arms |
+| **Both Sides of the Zip** (mini boss) | – | run | The slider of the great zip, with a brass mouth and two long ribbons for reins. **Its own move: it runs, and the land opens behind it; it runs back, and the land shuts.** Be on the right side, or on its back |
+
+**The boss, Dropped Stitch.** A knitted bull as large as a house. **Its pattern is its warning:** stripes run over its flank, and it charges; dots, and it hops; a cable, and it throws its horns like a rope. One loose end drags behind it. Hold the end while a friend makes it run, and row after row comes undone. *It changes:* it gets smaller, thinner and faster, and knits itself new rows out of the hill you stand on. **The end:** a ball of wool rolls to a stop. Out of it climbs a knitted calf the size of a cat, and it would like to be picked up.
+
+#### Who lives in the Lightning Fields
+
+| Creature | When | Moves | The strange idea, and what you do about it |
+|---|---|---|---|
+| **Iron Fleece** | day | walk | It has no body. A stone rolls along, and black iron sand stands round it in long spines, in the shape of whatever it wants to be. Touch it with the other charge, and all the spines lie down flat |
+| **Weather Hen** | day | hop | A rusty hen from a roof, still on her pole. She points to where the next lightning strikes. Turn her with the thread, and it strikes there instead |
+| **Curious Ball** | night | float | A ball of lightning that behaves like a puppy. It goes through walls, comes close and sniffs. Run, and it wants to play, and that hurts. Stand still, and it loses interest |
+| **Thunder Strider** | night | walk | A little cloud, high up, on two legs of lightning. Each step is a strike, and between two steps it has no legs. You see where it will put its foot. Its cloud is soft and quite unprotected |
+| **Strike Glass** | below | root | Lightning that went into the ground and stayed there as glass. It grows by a branch with each thunderclap, always towards you. It breaks at one blow, into two |
+| **Lost Compass** | rare | walk | It runs on two thin legs and its needle always points to the nearest find. When it is afraid of you, the needle spins. Go slowly |
+| **Everything Sticks** (mini boss) | – | roll | A lodestone as big as a cart, and every piece of iron in the land hangs on it: ploughs, pans, a gate, a bed with somebody's blanket. **Its own move: it turns the charge of all the ground at once,** and what held you throws you. Knock pieces off, and it has less to throw |
+
+**The boss, After the Flash.** A hound of lightning, as tall as the screen. **It is only there at the moment it strikes.** Then it is gone, and where it stood remains its picture in glass, in full leap, with its claws exactly where they were. So each strike leaves a statue: to climb on, to hide behind, and to read, for the next pose follows from the last like the pages of a flip book. It can only come down where iron stands in the ground. One player plants the iron, and so decides where the hound must stand; the other waits there. *It changes:* the valley fills with its own statues, until it has no more room to leap. **The end:** it strikes once more, small, and there sits a glass puppy. It wags. Somebody has to polish it.
+
+### The mixed lands
+
+Where an evil or the Hurry lies on snow, sand or jungle, both lands are there at once: [half of the Mobs from each](#which-mobs-come-there), and **one that lives only there.** It joins with a share of 40. These nine stand in place of the sick Mobs of [the six mixes](filling-gaps.md#2-six-mixes-a-sick-mob-and-a-find-for-each); six of those finds go to the first six, and the three of the Big Green get theirs with their rules.
+
+| | On the Whitewood | On the Singing Dunes | On the Big Green |
+|---|---|---|---|
+| **Bad Orchard** | Brown cider falls, frozen in the middle of falling, with apples in them. **Wasp Block:** a whole swarm frozen in one lump of ice, wings out, carries the lump about in a very bad temper. Crack it, and they are loose; roll it to a warm place, and they are loose and grateful | Everything has dried: hills of raisins, leathery apple rings in the wind. **Dried String:** a snake of dried fruit on a cord, with pips for a rattle. Get it wet, and each piece swells until it cannot move | A steaming heap under every tree. **Hot Heap:** a walking compost heap. Whatever falls on it grows in three seconds, seeds, flowers, the wood of your arrows. Take what it has grown, and it is cold |
+| **Throat** | Gums blue with cold, a wind that smells of mint. **Chatter Jaw:** a row of teeth that chatter so hard that it travels. It cannot stop. Bring it something warm, and it yawns, wide open, and you see all it has | Cracked lips of sandstone; the dunes swallow. **The Cough:** a dune clears its throat. First it swells, then sand, bones and somebody's hat fly out. A bucket of water helps it, and it is grateful | Lianas like cords, leaves like tongues. **Gum Vine:** a creeper that has molars where others have leaves, and chews its way towards you. Hand it a piece of wood, and it chews that for ten seconds |
+| **The Hurry** | A glacier that really runs. **Ice Pair:** two dancers of spun ice who turn round each other and never let go. The turn is what hurts. Pull their hands apart with the thread, and each falls over | Dunes blown into glass. **Striped Light:** a crystal that walks with the sun and throws seven stripes of colour before it. The stripes are solid. It is cross about everybody who uses them as stairs | Seasons in a minute. **Minute Flower:** it lives its whole life in eight seconds: bud, blossom, thorns, seed, withered, bud. Only one of the five can hurt, and only one can be hurt |
 
 ### The small lands inside the others
 
-| Small land | Terraria's | Where | What you see | Who lives there | Step |
-|---|---|---|---|---|---|
-| **Honeypot Nest** | Bee Hive | Big Green, below | Golden halls. Ants with bellies full of honey hang from the roof like lamps | Honeypot ants | 4 |
-| **The White Stage** | Marble Cave | Caverns | White halls and broken columns, a theatre of statues | Statues that move | 5 |
-| **The Black Steps** | Granite Cave | Caverns | Six-sided pillars of black basalt with blue sparks between them | Living stones | 5 |
-| **The Webs** | Spider Nest | Caverns | Grey curtains of web, wrapped bundles, eggs | Spiders | 3 |
-| **Star Crater** | Meteorite | wherever it fell | A smoking hole, glassy ground, stones that hum | Star crumbs | 5 |
-| **Old Bones** | Graveyard | where players put many memorial lamps | Mist, crooked stones, crows. **Here spooks are at home** | The meadow's night Mobs, also by day | 5 |
+Every small land of Terraria has ours, each with a rule of its own. Those with a dagger (†) are made by players or grow where players do something.
 
-**The other places on Terraria's list have an answer already and only change their clothes:** the hollow tree stays an oak in the meadow; the buried monument becomes a tomb in the Dunes; the oasis, the dial-paint caves (now glowing moss), the shrine, the old cabins and the strange pool stay as [places](places-two.md#four-more-small-biomes) and move to the land where they fit.
+| Small land | Terraria's | Where | What you see | Its rule | Who lives only there | Step |
+|---|---|---|---|---|---|---|
+| **The House Oak** | Living Tree | Long Meadow, 2 | An oak like a tower, hollow, with landings, small doors and a light at the top | **The sap rises by day and sinks by night,** and carries you up or down through the trunk | **Year Ring:** a grub that wears a slice of the tree like a wheel and rolls. Every blow takes one ring off it, and it gets younger and sillier. **Walking Step:** the bracket fungus you climb on. It moves on when it is tired of you, always one step too early | 3 |
+| **The Tucked-In Tomb** | Pyramid | Singing Dunes, 1 | A stepped hill with a door in the shape of a pillow. Somebody was put to bed here very carefully, long ago | **The sand runs from the upper rooms into the lower ones.** Each lever turns it round, and other doors come free | **Sand Butler:** poured from a mould on the wall, and poured again as often as you like, until the mould is broken. **The Lid:** the lid of a stone bed walks towards you. In front it is a wall; behind it there is nothing at all | 3 |
+| **The Shared Water** | Oasis | Singing Dunes, 2 to 3 | A pool under palms, every kind of footprint round it, all side by side | **Peace while the sun is up.** Nobody attacks here, no Mob either. Whoever breaks it has all of them against them | **Long Drink:** a palm that bends down to drink; what you took for the trunk is a neck. **Mirage:** a second pool a little further on. Go in, and it folds up with you in it | 3 |
+| **The Glow Rugs** | Glowing Moss caves | Caverns, 3 or more | Thick shining moss in one colour for each cave, like carpets laid over everything | **Touch it, and you shine in its colour for 30 s.** Whoever shines in the same colour takes you for a relative | **Creeping Rug:** a rug of moss with forty bare feet under it. Lift a corner. **Blot:** a thing without any colour, like a hole in the picture. It drinks yours and grows clear and pretty | 4 |
+| **The Stopped Shrine** | Enchanted Sword Shrine | any depth | One ray of sun falls into a small green hollow, where it never could | **In the ray everything falls at half speed,** you too | **The Kneeler:** a stone figure that bows to you. Bow back (hold down), and it lets you pass. Few think of it. **Dust Dancer:** you see her only in the ray, a figure of turning dust. [Its keeper](mobs.md#4-rare-ones-mini-bosses-and-the-fun-ones) stays the mini boss | 3 |
+| **Somebody's Cabin** | Underground Cabin | Caverns, many | One room under ground, a table laid for one, the stove still warm | **Tidy it** (stand up the chair, light the lamp, shut the door), and it is a safe room for good | **The Draught:** it comes under the door, puts out lamps and slams things. You see it only in the curtain. Shut the door behind it, and it is caught. **Spare Blanket:** folds itself into whatever it needs to be, and is very warm | 2 |
+| **The Hanging Rain** | The Aether | one, far to one side | Rain that stopped in mid-air under a sky with too many moons, over a pool without a bottom | **The drops are steps.** What you throw into the pool comes back as something else that is worth the same | **Still Drop:** one of the drops has a fish in it, and swims off, drop and all. **Backwards Bird:** it flies tail first, and its lost feathers come back to it. What it did last, it takes back, hits too | 3 |
+| **Old Bones** † | Graveyard | 6 memorial lamps | Mist, crooked stones, crows | **Nothing here harms who walks.** Run, and you are taken for something to chase | **Stubborn Stone:** a memorial stone that keeps turning so that you can read it, and so stands in every way. The line on it is about you. **Mist Dog:** a collar, a lead and a wagging in the mist. Take the lead, and it brings you to your last lamp | 5 |
+| **A Town of Ours** † | Town | 3 Residents near each other | Bunting between the roofs, smoke, lit windows, somebody humming | **No Mob crosses the line of the lamps** ([a town](living-world.md#a-town-step-5)) | Both are kind. **The Gossip:** a flock of folded notes that flutters from house to house. Catch one, and you know what somebody wishes for. **Chimney Cat:** a cat of smoke on every chimney where somebody is at home | 5 |
+| **The Cinder Grove** | Ash Forest | Low Fires, at both ends | Grey trees with leaves of ash, very quiet. A breath, and a tree is gone | **What you touch falls to dust,** once. Each way through can be used by one | **Charcoal Stag:** where it walks it draws a line, and a line burns when it is finished. Rub out a piece. **Slow Ember:** a flower that opens when somebody whispers, and shoots when somebody shouts | 5 |
+| **Honeypot Nest** | Bee Hive | Big Green, below | Golden halls. Ants with bellies full of honey hang from the roof like lamps | Honey holds you, and heals you while it does | Honey Ant, Hanging Pot | 4 |
+| **The White Stage** | Marble Cave | Caverns | White halls and broken columns, a theatre of statues | **The curtain:** it falls every minute, and when it rises the scene has changed | Chorus Statue, Lady Stone-Eye | 5 |
+| **The Black Steps** | Granite Cave | Caverns | Six-sided pillars of black basalt with blue sparks between them | Pillars sink under you and lift their neighbour | Pillar Man, Blue Spark | 5 |
+| **The Webs** | Spider Nest | Caverns | Grey curtains of web, wrapped bundles, eggs | Threads hold you, and yours holds on theirs | Curtain Spider, Bundle | 3 |
+| **Star Crater** | Meteorite | wherever it fell | A smoking hole, glassy ground, stones that hum | **Everything loose circles the middle** | Star Crumb. **Little Pull:** a tiny star with a great pull. Spoons, pebbles, coins and you go round it. Feed it something large, and it is full | 5 |
 
-**Mixed lands:** the Bad Orchard, the Throat and the Hurry spread over snow and sand, as in Terraria. The [six mixes](filling-gaps.md#2-six-mixes-a-sick-mob-and-a-find-for-each) stay as an idea and get new Mobs in step 6.
+### Terraria's list, line by line
+
+Held against section 2 of [the user's list](../research/terraria-features.md), 2026-12-25. Nothing is left over.
+
+| On the list | Ours |
+|---|---|
+| Space, Floating Islands | The Black Above, The High Islands |
+| Forest | The Long Meadow |
+| Underground | The ground and burrows under each land, and the Sunk City |
+| Cavern | The Caverns |
+| Snow and Underground Ice | The Whitewood, above and below |
+| Desert and Underground Desert | The Singing Dunes, above and below |
+| Jungle and Underground Jungle | The Big Green, above and below |
+| Ocean | The Two Shores |
+| Corruption, Crimson, Hallow, also under ground | The Bad Orchard, The Throat, The Hurry. Below ground each has its own Mobs in [section 2](#2-who-lives-there) |
+| Infected and hallowed deserts and ice | [The mixed lands](#the-mixed-lands), and the jungle on top |
+| Dungeon, Jungle Temple | The Locked Library, The Toad Court |
+| Glowing Mushroom, also made by players | The Lampcaps |
+| Underworld with Ruined Houses, Ash Forest | The Low Fires, The Cinder Grove |
+| Living Trees, Pyramids, Oasis, Bee Hives, Marble, Granite, Spider Nests, Moss, Sword Shrines, Cabins, Meteorites, Aether | [The small lands](#the-small-lands-inside-the-others), one for each |
+| Town, Graveyard | A Town of Ours, Old Bones |
+| Lands built by players | [They count like natural ones](#which-land-a-place-is). Our own six too, but for the Loose Fen, whose rafts are no Blocks |
+
+### Which lands one World holds
+
+Terraria's lands are always there, because the way to the ending goes through them. **Of our own six, the seed gives each World some,** and nothing you need for the ending comes from them. So no World is stuck, and a friend's World is worth a visit. Which ones it has, the list of Worlds shows as small pictures.
+
+| World | Always | Of our own six |
+|---|---|---|
+| **First playable, 800 × 240** | Long Meadow, Sunk City, Caverns, Whitewood, Singing Dunes | none |
+| **Small, 2000 × 600** | All of Terraria's, one evil of the two, the Hurry after the Turning Point | **one** |
+| **Medium, 3500 × 900** | The same | **three:** one of the friendly (Leaf Deep, Picnic, Lost Coat), one of the wild (Loose Fen, Loud Range, Lightning Fields), and a third of either |
+| **Large, 5000 × 1200** | The same | **all six** |
+
+- **The Small World is too narrow by a little** (all of it guesses). The Level Designer counted 1,940 columns with the Lampcaps on top; under ground they save 120. So 1,820, one land of ours 220, mixing strips about 110: **2,150 of 2,000.** For the Level Designer to solve: narrower lands, or 2200 columns.
+- **The seed can be asked for** when a World is made: "with the Picnic".
+- **Building order, my proposal:** the first playable World first. Then the **Leaf Deep,** the cheapest of the six and the most different picture, with step 3. Then the Lost Coat (4), the Picnic (5), the Lightning Fields (6), the Loud Range (7), the Loose Fen (8).
 
 ### Why they lie side by side
 
-By the Writer, 2026-12-24, a proposal like the rest. The story sheet changes only after the user's yes.
+By the Writer, 2026-12-24, a proposal like the rest. The story sheet may follow now, for the lands are approved.
 
 > The great clock kept the whole world in order, every land in its own place and weather. When the Keeper pulled its hand back, the world was shaken like a box, and lands that had never met landed side by side, each with its own weather still on.
 
@@ -382,13 +552,13 @@ They lie under every land, so their Mobs are the ones you meet most.
 | **Nobody Home** | a monster that looks like a cottage | Long Meadow | sits, then gets up on two bird's legs | You fight it from inside, or calm it by furnishing it (as designed) | 2 |
 | **Neverback** | giant armadillo | Singing Dunes | rolls round and round, one way only, up walls | You brake it with Blocks (its old rule) | 3 |
 | **Lost Property** | giant hermit crab | Shores, end of its night | walks, rolls | Wears what it picks up, so it is as strong as what you left lying (its old rule) | 3 |
-| **Sixty of Us** | a shoal of glowing fish | the Lampcaps' lake, and the Shores | swims, also through ground | Sixty small ones that form one large thing (from The Little Minute) | 4 |
+| **Sixty of Us** | a shoal of glowing fish | the Lampcaps' lake | swims, also through ground | Sixty small ones that form one large thing (from The Little Minute) | 4 |
 | **Crosswind** | storm serpent | High Islands | flies on the wind | Turns the wind round. Gives Tailwind (from Brass Contrary) | 7 |
 | **The Other Two** | two people, treasure hunters | Caverns | exactly as you do | They play as you do: they dig, build and pull each other (from The Two Who Went Up) | 8 |
 | **All About Me** | a small vain star | Black Above | stands, with moons round it | Burns what it can see; only the shadow of a moon is safe (its old rule) | 8 |
 | **All Hands**, hidden seed | the three machines joined | – | – | The answer to Terraria's hidden boss | 8 |
 
-**Clockwork and spooks together: four of 26** (Old Hush and the three machines). All Hands is the same three once more. **27 in all;** an ordinary World has 25, because it holds one evil of the two and not the hidden boss.
+**Clockwork and spooks together: four of 33** (Old Hush and the three machines). All Hands is the same three once more. **27 in all,** and [six more](#six-large-lands-of-our-own) in the lands of our own: 33. A Small World has 26: one evil of the two, one land of our own, not the hidden boss.
 
 ### The way to the ending
 
@@ -774,15 +944,15 @@ If one of the two has nothing for this time, the other is taken alone. So until 
 
 ## 8. What the others are asked
 
-- **The user:** is this the variety you meant? Is a land missing, or one too many?
-- **Level Designer:** has answered ([where they lie](#where-the-lands-lie)). The places and the steps of the World maker are written for the city's Biomes and must be written anew after the user's yes: a real job, not a change of names.
+- **The user:** has said yes to the lands on 2026-12-25. Next: the pictures of the first new creatures.
+- **Level Designer:** has answered ([where they lie](#where-the-lands-lie)). The places and the steps of the World maker are written for the city's Biomes and must be written anew now: a real job, not a change of names.
 - **Writer:** has answered: [why the lands lie side by side](#why-they-lie-side-by-side), the Keeper, and [the names](#names-that-changed). Still to search: most Mobs and all weapons.
 - **Art Director:** the Low Fires and the Throat, where our danger colours (red, pink, violet, orange) are the natural colours. My wish: black rock and pale yellow glow there, grey-white flesh here.
-- **Producer:** the new line of main bosses changes the order of building. [The roadmap](roadmap.md) and [step 2](step-2.md) must follow once the user has said yes.
+- **Producer:** the new line of main bosses changes the order of building. [The roadmap](roadmap.md) and [step 2](step-2.md) must follow now.
 
 ## 9. What I doubt
 
-- **The amount.** About 170 Mobs are what "as Terraria" means. It is years of drawing by hand if nothing is shared. Bodies must be built from parts that several Mobs use, and the slimes, bats, fish and skeletons are families.
+- **The amount.** About 240 Mobs are what "as Terraria" means. It is years of drawing by hand if nothing is shared. Bodies must be built from parts that several Mobs use, and the slimes, bats, fish and skeletons are families.
 - **Six kinds in one list** (the Sunk City, below) make each of them rare. The hunting times in the weapons sheet count on 4 of one kind a minute; at 8 s for each Mob the commonest here comes about twice a minute. So collecting may take twice as long as planned. To be seen in play.
 - **The Throat** may be too disgusting for some players. It comes only in Worlds whose evil it is, as in Terraria.
 - **The name Gulp** is not spotless: Spyro has a boss of that name (from memory), and Terraria may use it as the first name of a pet slime (not looked up).
@@ -812,4 +982,7 @@ Read on 2026-12-24 at terraria.wiki.gg: [Forest](https://terraria.wiki.gg/wiki/F
 | The Caverns | Cavern | 35 | 15 | **15** |
 | The small lands | Marble, Granite, Spider Nest, Bee Hive, Meteorite | 10 | – | **9** |
 | The Sunk City | none | – | – | **12** |
-| **All** | | | | **172** |
+| Our own six | none | – | – | **36**, and 6 mini bosses |
+| Small lands, added on 2026-12-25 | Living Tree, Pyramid, Oasis, Moss, Shrine, Cabin, Aether, Graveyard, Town, Ash Forest; one more for Meteorite | – | – | **21** |
+| Mixed lands | Ice, desert (and jungle) with an evil or the Hallow | – | – | **9** |
+| **All** | | | | **238** |
