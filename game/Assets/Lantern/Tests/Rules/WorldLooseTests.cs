@@ -135,6 +135,34 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NothingLiesInAChunkThatArrivedDamagedBeforeItIsThere()
+        {
+            loose.Add(new Stack(ItemKind.Felt, 3), new Spot(162, Ground));
+            Pc reed = Connect(1);
+            bool spoiled = false;
+            reed.ToGuest = new PretendLine(7, bytes =>
+            {
+                if (bytes[0] == 66 && bytes[1] == 5 && bytes[3] == 4 && !spoiled)
+                {
+                    spoiled = true;
+                    bytes = (byte[])bytes.Clone();
+                    bytes[bytes.Length / 2] ^= 1;
+                }
+                reed.Guest.Hear(bytes);
+            });
+            reed.Guest.Join();
+            for (int tick = 0; tick < 250; tick++)
+            {
+                PlayATick();
+                Assert.IsTrue(reed.Guest.Loose.Values.All(it => reed.Guest.Ground.Has(Chunk.Of(it.Spot))), "seen where no ground is yet");
+            }
+
+            Assert.IsTrue(spoiled);
+            Assert.AreEqual(1, reed.Guest.Loose.Count);
+            AssertTheSame(reed);
+        }
+
+        [Test]
         public void WhatComesToRestInAChunkTheyDoNotHaveIsGoneAndComesWithThatChunk()
         {
             Pc reed = Joined(1);

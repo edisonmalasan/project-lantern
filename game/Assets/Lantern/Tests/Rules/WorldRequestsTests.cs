@@ -79,6 +79,27 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnObjectThatReachesIntoUnknownGroundIsNotAskedFor()
+        {
+            truth[new Spot(161, 157)] = new Block(BlockKind.Stone);
+            Pc reed = Connect(1, character: With(new Stack(ItemKind.LampPost, 1)));
+            // The Chunk above never comes.
+            reed.ToGuest = new PretendLine(7, bytes =>
+            {
+                if (bytes[0] != 66 || bytes[1] != 5 || bytes[3] != 5)
+                    reed.Guest.Hear(bytes);
+            });
+            reed.Guest.Join();
+            Play(5);
+            Assert.IsTrue(reed.Guest.Ground.IsUnknown(new Spot(161, 160)) && !reed.Guest.Ground.IsUnknown(new Spot(161, 158)));
+            int sent = reed.ToHost.Sent.Count;
+
+            Assert.AreEqual(Refusal.Protected, reed.Guest.PutObject(10, new Spot(161, 158), new Body(160.5f, 157.4f, 0.8f, 0.8f), Nobody));
+
+            Assert.AreEqual(sent, reed.ToHost.Sent.Count);
+        }
+
+        [Test]
         public void WhatLosesItsHoldByDiggingFallsForEverybody()
         {
             var spot = new Spot(161, Ground);
