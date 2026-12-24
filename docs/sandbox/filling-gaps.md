@@ -575,6 +575,7 @@ Added on 2026-12-24, after all 25 bosses had [their attacks in numbers](bosses-a
 - **Hits at:** counted from the beginning of the first. Each attack keeps its own full warning.
 - **"Corrected"** says what did not hold before; the line here wins over the table above.
 - **A hit protects you for 1 s,** so nobody loses to both halves of a pair within that time.
+- **In Gentle,** where a pair comes only through the seed Iron Hour, all times are a third longer, also the one between the two.
 
 | Boss | First | Second | Second begins after, s | Hits at, s | Where both miss you | Why it holds |
 |---|---|---|---|---|---|---|
