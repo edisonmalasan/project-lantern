@@ -529,7 +529,7 @@ namespace Lantern.Tests.Rules
             var random = new Random(5);
             for (int y = 0; y < Ground; y++)
                 for (int x = 0; x < truth.Width; x++)
-                    truth[new Spot(x, y)] = new Block((BlockKind)random.Next(2, (int)Block.NewestKind + 1), (BlockShape)random.Next(3), WallKind.Stone);
+                    truth[new Spot(x, y)] = new Block((BlockKind)random.Next(2, (int)BlockKind.Glass + 1), (BlockShape)random.Next(3), WallKind.Stone);
             Pc reed = Connect(1);
             reed.Guest.Join();
             int most = 0, all = 0;

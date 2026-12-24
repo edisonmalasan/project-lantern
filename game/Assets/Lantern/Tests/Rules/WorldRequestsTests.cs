@@ -558,7 +558,7 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { 20 }, Enumerable.Range(0, Bag.Places).Where(reed.Guest.IsMoving));
             CollectionAssert.AreEqual(new[] { 0 }, Enumerable.Range(0, Chest.Places).Where(place => reed.Guest.IsMoving(Box, place)));
             // A chest that is gone by now: the answer is no, and it moves no longer.
-            objects.Remove(objects[Box]);
+            objects.Unpack(Chunk.Of(Box), new WorldObjects(truth).Pack(Chunk.Of(Box)));
             Play(1);
             Assert.IsFalse(reed.Guest.IsMoving(20));
         }
