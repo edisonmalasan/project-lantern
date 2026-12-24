@@ -72,7 +72,7 @@ namespace Lantern.Tests.Rules
             // Past the top of the Block, 0.2 above it.
             Assert.IsNull(Cast(world, 2, 6.2f, 8, 6.2f, radius: 0.1f));
             Assert.IsNotNull(Cast(world, 2, 6.2f, 8, 6.2f, radius: 0.3f));
-            // Past a corner: 0.2 from it is near enough with 0.3, not with 0.1.
+            // Past a corner, 0.28 from it: near enough with 0.5, not with 0.1.
             Assert.IsNotNull(Cast(world, 4.6f, 6, 5.2f, 6.6f, radius: 0.5f));
             Assert.IsNull(Cast(world, 4.6f, 6, 5.2f, 6.6f, radius: 0.1f));
         }
@@ -186,7 +186,7 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(new Spot(1500, 5), Cast(world, 1, 5.5f, 1999, 5.5f).Value.Spot);
             Assert.AreEqual(new Spot(1500, 5), Cast(world, 1999, 5.5f, 1, 5.5f).Value.Spot);
-            Assert.AreEqual(new Spot(1500, 5), Cast(world, 1, 1, 1999, 9.6f).Value.Spot);
+            Assert.AreEqual(new Spot(1500, 5), Cast(world, 1, 1, 1999, 7).Value.Spot);
         }
 
         // Along the line where two Blocks touch, and through the corner where two touch.
