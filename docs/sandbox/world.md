@@ -88,7 +88,7 @@ Danger runs from 0 (safe) to 4.
 | Glass Cave | Coloured crystal | A thread on crystal chimes and swings faster | Gems | 2 |
 | Moth Loft | Pale moth thread | It slows you; the blade cuts it | Moth thread | 2 |
 | Candle Works | Vats of wax | Wax is sticky and breaks a fall | Candle wax | 1 |
-| Old Tramway | Rails in tunnels | A cart to ride; hook its cable | Carts, rails | 1 |
+| Old Tramway | Rails in tunnels | A cart to ride; hook its cable | Carts, old rails | 1 |
 | Sunk Ballroom | Marble, chandeliers | Chandeliers swing with you | Dance furniture, a wearable | 2 |
 | Bank Vault | Polished iron, mirror bright | Slick walls: no thread | Coins | 3 |
 | Pin Cellar | Floors of pins | Cross by thread | An Accessory, on the far side | 3 |

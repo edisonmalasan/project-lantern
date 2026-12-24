@@ -72,7 +72,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Was in the middle of:** saying "Three, two".
 - **Says:** *"It's perfectly safe. Stand over there. Further."* · *"One. I was going to say one."*
 - **Comes when:** any player has set off 20 Poppers of any kind.
-- **Does:** Poppers, Big Poppers, popper mines and, from step 7 on, plungers. After Late Bloomer a second shelf: shells for the Street Cannon, and the [Long Popper](gear-and-growing.md#everything-that-goes-bang), which digs a tunnel in the direction you throw it.
+- **Does:** Poppers, Big Poppers, popper mines and, from step 7 on, plungers. After Late Bloomer a second shelf: Cannon Poppers, which only the Street Cannon can shoot, and the [Long Popper](gear-and-growing.md#everything-that-goes-bang), which digs a tunnel in the direction you throw it.
 - **Likes:** The Foundry · Bob, who never says "What was that?" **Throws:** a Popper that goes *pfft*. **Second look:** snow white and wrapped in cotton wool.
 
 ### Smudge · step 6 · painting
@@ -153,7 +153,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Was in the middle of:** hiding behind a door, for a surprise.
 - **Says:** *"Surprise! No? How long was I in there?"* · *"Every day is somebody's birthday. I have a list."*
 - **Comes when:** a World has had two [celebrations](events-and-places.md#peaceful-celebrations). Jolly jumps out of the nearest wardrobe or chest.
-- **Does:** paper hats for everybody, lanterns on strings, confetti, party furniture, and the hand bell for a party of your own. On a day after a first win, Jolly sells **fireworks in the shape of that boss.** [What it all is and costs](#what-jolly-sells).
+- **Does:** paper hats for everybody, lanterns on strings, party paper, party furniture, and the hand bell for a party of your own. On a day after a first win, Jolly sells **fireworks in the shape of that boss.** [What it all is and costs](#what-jolly-sells).
 - **Likes:** the Sunk Ballroom · Crumb. **Throws:** a cake. **Second look:** in very serious black, still rattling.
 
 #### What Jolly sells
@@ -165,8 +165,8 @@ By the Game Designer, 2026-12-24. First guesses. All of it is for joy: no streng
 | **Hand bell** | Ring it in a Base with Residents, and it is a party of [Your Own](events-and-places.md#peaceful-celebrations) until you ring again. Not while a boss or an Event is awake; if one wakes, the party ends. Never used up. **You can make one:** 4 brass bars, 1 clapper leather, 1 timber, at the Clock Bench | 20 |
 | **Paper hats**, 5 | Give one to a player or a Resident. It sits on top of whatever they wear until the next Dim. At a party Jolly hands them out for nothing | 2 |
 | **Lanterns on a string**, 8 | Hangs between two Spots up to 16 apart. A small light. It is not a lamp: it keeps no Mob away and is no hook | 3 |
-| **Confetti**, 10 handfuls | Thrown, 6 far. Pale paper that is gone after 5 s | 1 |
-| **Party furniture** | A long table, a folding chair, a cake with candles (a light), a paper chain, a bunch of balloons. Table, chair and light count for a room, as all do | 10 each |
+| **Party paper**, 10 handfuls | Thrown, 6 far. Pale paper that is gone after 5 s | 1 |
+| **Party furniture** | A long table, a wobbly chair, a cake with candles (a light), a paper chain, a bunch of balloons. Table, chair and light count for a room, as all do | 10 each |
 | **Boss fireworks**, 3 | Stand on the ground, rise 12, and draw the boss for 3 s in white, green and blue. A picture only, never while a boss is awake. On the day after a first win that boss's; on every other day one that this World has beaten, another each day | 5 |
 
 ### Presto · step 8a · for people who use Light
@@ -184,7 +184,7 @@ By the Game Designer, 2026-12-24. First guesses. All of it is for joy: no streng
 - **Was in the middle of:** visiting. She has been on her way to everyone.
 - **Says:** *"Look at you! All lit up. Have you eaten?"* · *"I've no favourites. You're first, though."*
 - **Comes when:** 20 other Residents live in rooms.
-- **Does:** out of the handbag comes one thing a day that somebody in the World has run out of. Sells family portraits: a picture of everybody who is in the World right now.
+- **Does:** out of the handbag comes one thing a day that somebody in the World has run out of. Sells group pictures: a picture of everybody who is in the World right now.
 - **Likes:** any Biome · **everybody, and everybody likes Auntie.** So whoever lives near her has that wish at once. **Throws:** the handbag. The Mob apologises. **Second look:** eight years old, same handbag.
 
 ### Who comes in which step

@@ -961,7 +961,7 @@ By the Game Designer, 2026-12-24, first guesses. In Blocks, wide × high, the sa
 | **2 × 1** | table ★, bed ★, bench, shelf, desk, bath | Workbench ★, Sewing Table, Brewing Shelf, Dipping Tray, Joining Bench, Night Desk | notice board |
 | **1 × 2** | door ★, clock | Stove | mirror, Games Post |
 | **2 × 2** | wardrobe, piano | Forge 2 ★ and all later forges, Clock Bench, hand press | cage for small animals |
-| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, family portrait 4 × 3, wax statue up to 8 × 8 |
+| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, group picture 4 × 3, wax statue up to 8 × 8 |
 
 - **Whatever has no size here or in its own sheet is 1 × 1.**
 - **All stand on the ground under their whole width,** but: shelf, notice board, mirror and pictures hang on a back wall; a paper lantern hangs from a Block; a hook and a door as in #59.
