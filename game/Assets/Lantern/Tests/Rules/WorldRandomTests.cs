@@ -90,9 +90,9 @@ namespace Lantern.Tests.Rules
                     done[what] = done.TryGetValue(what, out int times) ? times + 1 : 1;
             }
 
-            // What recipes need, some of it in a colour, and everything that stands.
+            // What recipes need, every tool, and everything that stands, some of it in a colour.
             Thing[] found = Recipe.All.SelectMany(recipe => recipe.Needs).Select(need => (Thing)need.Kind)
-                .Concat(Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).PlacesObject).Select(kind => new Thing(kind, colour: (byte)random.Next(3))))
+                .Concat(Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(kind => Item.Of(kind).PlacesObject || Item.Of(kind).Tool != Tool.None).Select(kind => new Thing(kind, colour: (byte)random.Next(3))))
                 .ToArray();
 
             for (int step = 0; step < Steps; step++)
@@ -117,7 +117,7 @@ namespace Lantern.Tests.Rules
                         if (isCrowded)
                             break;
                         Thing lucky = AnyOf(found);
-                        int many = random.Next(1, Item.Of(lucky.Kind).PlacesObject ? 3 : 30);
+                        int many = random.Next(1, Item.Of(lucky.Kind).PlacesObject || Item.Of(lucky.Kind).Tool != Tool.None ? 3 : 30);
                         loose.Add(new Stack(lucky, many));
                         Book(lucky, many);
                         break;
@@ -162,7 +162,10 @@ namespace Lantern.Tests.Rules
                     case 7:
                     {
                         int place = PlaceWith(item => item.PlacesObject);
-                        ObjectAnswer put = host.Decide(player, ObjectRequest.Place(++number, Near(), at.X, at.Y, place, Seen(place)), at, new Body[0], bag, characters[player]);
+                        Thing seen = Seen(place);
+                        // Only on the ground is it low enough for a door.
+                        Spot spot = seen != null && seen.Kind == ItemKind.Door ? new Spot(Near().X, 4) : Near();
+                        ObjectAnswer put = host.Decide(player, ObjectRequest.Place(++number, spot, at.X, at.Y, place, seen), at, new Body[0], bag, characters[player]);
                         Did("put down", put.Refusal == Refusal.None);
                         if (put.Refusal == Refusal.None && put.Truth.Kind == ObjectKind.Chest)
                             Assert.AreEqual(characters[player], put.Truth.PlacedBy);
@@ -175,7 +178,9 @@ namespace Lantern.Tests.Rules
                         WorldObject[] near = objects.All.Where(it => it.Spots.Any(at.Reaches)).ToArray();
                         if (near.Length == 0)
                             break;
-                        WorldObject door = Array.Find(near, one => one.Kind == ObjectKind.Door), it = AnyOf(near);
+                        WorldObject door = Array.Find(near, one => one.Kind == ObjectKind.Door);
+                        WorldObject full = Array.Find(near, one => one.Chest != null && !one.IsOfTheWorld && !one.Chest.IsEmpty);
+                        WorldObject it = full != null && random.Next(4) == 0 ? full : AnyOf(near);
                         if (door != null)
                             Did("used a door", host.Decide(player, ObjectRequest.UseDoor(++number, door.Spot, at.X, at.Y, !door.IsOpen), at, new Body[0], bag, characters[player]).Refusal == Refusal.None);
                         if (random.Next(5) == 0)
