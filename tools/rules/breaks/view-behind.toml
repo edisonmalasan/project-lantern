@@ -1,0 +1,254 @@
+# The view behind the World (#60): where its pictures stand, and city or cave.
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "the wave goes along by 0.97"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"wave", 0.97, 60'
+new = '"wave", 0.96, 60'
+
+[[break]]
+name = "the wave repeats after 60"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"wave", 0.97, 60'
+new = '"wave", 0.97, 64'
+
+[[break]]
+name = "the far city goes along by 0.85"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"city-far", 0.85, 40'
+new = '"city-far", 0.8, 40'
+
+[[break]]
+name = "the far city repeats after 40"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"city-far", 0.85, 40'
+new = '"city-far", 0.85, 48'
+
+[[break]]
+name = "the city goes along by 0.7"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"city", 0.7, 48'
+new = '"city", 0.6, 48'
+
+[[break]]
+name = "the city repeats after 48"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"city", 0.7, 48'
+new = '"city", 0.7, 40'
+
+[[break]]
+name = "the roofs go along by 0.45"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"roofs", 0.45, 64'
+new = '"roofs", 0.5, 64'
+
+[[break]]
+name = "the roofs repeat after 64"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"roofs", 0.45, 64'
+new = '"roofs", 0.45, 60'
+
+[[break]]
+name = "the far cave goes along by 0.85"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"cave-far", 0.85, 32, 16'
+new = '"cave-far", 0.8, 32, 16'
+
+[[break]]
+name = "the far cave repeats after 32"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"cave-far", 0.85, 32, 16'
+new = '"cave-far", 0.85, 40, 16'
+
+[[break]]
+name = "the far cave repeats upwards after 16"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"cave-far", 0.85, 32, 16'
+new = '"cave-far", 0.85, 32, 20'
+
+[[break]]
+name = "the near cave goes along by 0.6"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"cave-near", 0.6, 32, 16'
+new = '"cave-near", 0.7, 32, 16'
+
+[[break]]
+name = "the near cave repeats after 32"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"cave-near", 0.6, 32, 16'
+new = '"cave-near", 0.6, 40, 16'
+
+[[break]]
+name = "the near cave repeats upwards"
+file = "game/Assets/Lantern/Rules/ViewLayer.cs"
+old = '"cave-near", 0.6, 32, 16'
+new = '"cave-near", 0.6, 32'
+
+[[break]]
+name = "the usual camera is 5 above the street"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'CameraAboveStreet = 5;'
+new = 'CameraAboveStreet = 4;'
+
+[[break]]
+name = "the clock stands 7.5 above the street"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'ClockAboveStreet = 7.5'
+new = 'ClockAboveStreet = 7.4'
+
+[[break]]
+name = "the clock goes up along by 0.95"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'ClockFollowsUp = 0.95'
+new = 'ClockFollowsUp = 0.9'
+
+[[break]]
+name = "the clock goes 6 Blocks aside"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'ClockMostAside = 6;'
+new = 'ClockMostAside = 5;'
+
+[[break]]
+name = "the clock stands on the other side of the middle"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = '(cameraX - ClockMostAside *'
+new = '(cameraX + ClockMostAside *'
+
+[[break]]
+name = "the clock measures by half the World's width"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = '(cameraX - middle) / middle,'
+new = '(cameraX - middle) / 200,'
+
+[[break]]
+name = "the city fades out over 6 rows"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'FadeRows = 6;'
+new = 'FadeRows = 5;'
+
+[[break]]
+name = "the city begins at the row that sees the sky"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = '1 - (skyFrom - row) / FadeRows'
+new = '1 - (skyFrom + 1 - row) / FadeRows'
+
+[[break]]
+name = "above that row there is no more than the city"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'Math.Max(0, Math.Min(1, 1 - (skyFrom - row) / FadeRows))'
+new = 'Math.Max(0, 1 - (skyFrom - row) / FadeRows)'
+
+[[break]]
+name = "far below there is no less than the cave"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'Math.Max(0, Math.Min(1, 1 - (skyFrom - row) / FadeRows))'
+new = 'Math.Min(1, 1 - (skyFrom - row) / FadeRows)'
+
+[[break]]
+name = "a World has a width"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'if (worldWidth <= 0)'
+new = 'if (worldWidth < 0)'
+
+[[break]]
+name = "layers are set out from the middle of the World"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'middle = worldWidth / 2.0;'
+new = 'middle = worldWidth / 4.0;'
+
+[[break]]
+name = "the cave is set out from half way up to the street"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'cave = street / 2.0;'
+new = 'cave = street;'
+
+[[break]]
+name = "the cave goes along upwards by its share"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'cave + (cameraY - cave) * layer.Follows'
+new = 'cave + (cameraY - cave)'
+
+[[break]]
+name = "the city goes along upwards by its share"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'street + AboveUsual(cameraY) * layer.Follows'
+new = 'street + AboveUsual(cameraY)'
+
+[[break]]
+name = "a screen without a width is an error"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = "            CheckSize(nameof(viewWidth), viewWidth);\n"
+new = ""
+
+[[break]]
+name = "a screen without a height is an error"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = "            CheckSize(nameof(viewHeight), viewHeight);\n"
+new = ""
+
+[[break]]
+name = "a screen that is not a number wide is an error"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = '!(size > 0)'
+new = 'size <= 0'
+
+[[break]]
+name = "an endless screen is an error"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = ' || double.IsInfinity(size)'
+new = ''
+
+[[break]]
+name = "the cave fills the screen upwards"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = '? Fill(place.Y, layer.Height, cameraY, viewHeight) : (place.Y, 1)'
+new = '? (place.Y, 1) : (place.Y, 1)'
+
+[[break]]
+name = "the city does not repeat upwards"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = ': (place.Y, 1);'
+new = ': Fill(place.Y, layer.Width, cameraY, viewHeight);'
+
+[[break]]
+name = "half the screen lies left of the camera"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'from = camera - view / 2,'
+new = 'from = camera - view / 4,'
+
+[[break]]
+name = "half the screen lies right of the camera"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'to = camera + view / 2;'
+new = 'to = camera + view / 4;'
+
+[[break]]
+name = "the first copy begins at or before the edge"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'Math.Floor((from - place) / size)'
+new = 'Math.Ceiling((from - place) / size)'
+
+[[break]]
+name = "a copy that only touches the left edge is not needed"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = 'Math.Floor((from - place) / size)'
+new = '(Math.Ceiling((from - place) / size) - 1)'
+
+[[break]]
+name = "a copy that only touches the right edge is not needed"
+file = "game/Assets/Lantern/Rules/ViewBehind.cs"
+old = '(int)Math.Ceiling((to - first) / size)'
+new = '(int)Math.Floor((to - first) / size) + 1'
+
+[[break]]
+name = "the sky begins at the lowest ground, not the highest"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'Surface.Min() + 1'
+new = 'Surface.Max() + 1'
+
+[[break]]
+name = "the sky begins above the ground, not in it"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'Surface.Min() + 1'
+new = 'Surface.Min()'
