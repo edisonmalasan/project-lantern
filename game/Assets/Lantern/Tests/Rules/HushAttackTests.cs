@@ -341,6 +341,8 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(sweep.Shattered(world, 0, there - 0.005f));
             CollectionAssert.AreEqual(new[] { new Spot(30, 11) }, sweep.Shattered(world, there - 0.005f, there + 0.005f));
             Assert.IsEmpty(sweep.Shattered(world, there + 3.2f / 20, sweep.Length));
+            // A look so short that only its last moment finds it.
+            CollectionAssert.AreEqual(new[] { new Spot(30, 11) }, sweep.Shattered(world, there - 0.002f, there + 0.003f));
         }
 
         [Test]
