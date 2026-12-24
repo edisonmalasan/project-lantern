@@ -469,8 +469,33 @@ new = ''
 [[break]]
 name = "SaveFile: a World larger than its file"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'if (chunks * (4 + PackedChunk.FewestBytes) > '
-new = 'if (chunks < 0 && chunks > '
+old = ' || chunks * (4 + PackedChunk.FewestBytes) > '
+new = ' || chunks < 0 && chunks > '
+
+[[break]]
+name = "SaveFile: a size that cannot be"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '!World.CanBe(width, height) || '
+new = ''
+
+[[break]]
+name = "Saves: nobody has the empty id"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = ' && id != Guid.Empty'
+new = ''
+
+[[break]]
+name = "World: CanBe: the sides"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''width >= 1 && width <= ushort.MaxValue
+            && height >= 1 && height <= ushort.MaxValue && '''
+new = ''
+
+[[break]]
+name = "World: CanBe: all Blocks"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = ' && (long)width * height <= MostBlocks'
+new = ''
 
 [[break]]
 name = "SaveFile: the list: a name that cannot be"

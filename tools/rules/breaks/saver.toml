@@ -204,10 +204,16 @@ old = '''                world.IsBeingSaved = true;
 new = ''
 
 [[break]]
-name = "Saver: another Saver may not save the same"
+name = "Saver: another Saver may not save the same character"
 file = "game/Assets/Lantern/Rules/Saver.cs"
-old = 'if (character.IsBeingSaved || world != null && world.IsBeingSaved)'
-new = 'if (false)'
+old = 'if (character.IsBeingSaved || '
+new = 'if ('
+
+[[break]]
+name = "Saver: another Saver may not save the same World"
+file = "game/Assets/Lantern/Rules/Saver.cs"
+old = ' || world != null && world.IsBeingSaved'
+new = ''
 
 [[break]]
 name = "Saves: nobody saves past the Saver"
