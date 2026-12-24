@@ -312,7 +312,7 @@ namespace Lantern.Tests.Rules
         public void AThiefThatGivesUpNearByDropsItWhereItIs()
         {
             (Pc reed, int thief) = Robbed();
-            Mobs.Set(thief, Mobs[thief].At(180.5f, Ground + 0.7499f, true).Doing(MobAct.Flees, now));
+            Mobs.Set(thief, new MobState(MobKind.ButtonThief, 180.5f, Ground + 0.7499f, true).Doing(MobAct.Flees, now));
             Play(0.3);
             Assert.IsTrue(reed.Guest.Mobs[thief].Carries, "whoever moves it need not know");
             host.MobGivesUp(thief);

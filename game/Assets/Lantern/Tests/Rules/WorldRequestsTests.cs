@@ -216,6 +216,8 @@ namespace Lantern.Tests.Rules
             Play(1);
             Assert.IsTrue(chest.IsEmpty);
             Assert.AreEqual(1, HostsBag(reed).CountOf(ItemKind.BellPick) + HostsBag(wick).CountOf(ItemKind.BellPick));
+            CollectionAssert.AreEquivalent(new[] { Refusal.None, Refusal.Changed },
+                new[] { reed, wick }.Select(pc => (Refusal)pc.ToGuest.Sent.Last(message => message[0] == 71)[5]), "one hears no");
             AssertTheSame(reed);
             AssertTheSame(wick);
         }
@@ -561,6 +563,9 @@ namespace Lantern.Tests.Rules
             objects.Unpack(Chunk.Of(Box), new WorldObjects(truth).Pack(Chunk.Of(Box)));
             Play(1);
             Assert.IsFalse(reed.Guest.IsMoving(20));
+
+            Assert.AreEqual(Refusal.None, reed.Guest.MoveInBag(11, 40, true, reed.Body));
+            CollectionAssert.AreEqual(new[] { 11, 40 }, Enumerable.Range(0, Bag.Places).Where(reed.Guest.IsMoving));
         }
 
         [Test]

@@ -138,7 +138,7 @@ new = 'moving.Count'
 name = "only this stack counts"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '.Where(place => bag[place].Thing == thing)'
-new = '.Where(place => place == bagPlace)'
+new = '.Where(place => bag[place].Thing == thing).Take(1)'
 
 [[break]]
 name = "what is answered still moves"
@@ -397,7 +397,9 @@ file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
                 loose.Remove(id);
 '''
-new = ''
+new = '''
+                loose.Remove(~id);
+'''
 
 [[break]]
 name = "a saved visit is not heard"
@@ -462,6 +464,14 @@ name = "who leaves is still counted as asking"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             blocks.Forget(player);
+'''
+new = ''
+
+[[break]]
+name = "who leaves is still counted as asking for objects"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            things.Forget(player);
 '''
 new = ''
 
@@ -619,16 +629,10 @@ old = ' || bag[place].Thing != thing'
 new = ''
 
 [[break]]
-name = "everything is a Block"
-file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'item.Block == BlockKind.None || '
-new = ''
-
-[[break]]
 name = "a platform has every shape"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = ' || (item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)'
-new = ''
+old = '(item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)'
+new = 'false'
 
 [[break]]
 name = "one is in their own way"
