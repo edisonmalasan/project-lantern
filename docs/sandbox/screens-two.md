@@ -974,6 +974,8 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | 11 | Which machines? | Windows only ([decision 34](../decisions.md)) |
 | 12 | How are people kept out for good? | By Steam account, kept in the World's file and shown by name. Without Steam there is no sure sign of who somebody is; there, sending away lasts until the game is closed, and the game says so |
 
+**The words for all this,** with their keys: [the words of the later steps](words-later.md#2-the-way-to-a-friends-game-step-4), sections 2 to 5.
+
 **A server of its own in Steam's eyes:** Steam has a separate way in for servers that belong to no player, also without a registration of the keeper's. What it can and cannot do, with sources: [the plan](technical-plan.md#11-the-server-program-the-old-lamp-room-step-8b). It needs our game's own place on Steam, which is the user's step.
 
 **For the Producer or the user:** a public list of servers (for strangers, sending people away is not enough); whether a rented server is ever offered (money).
