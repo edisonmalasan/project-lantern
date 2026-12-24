@@ -102,7 +102,8 @@ namespace Lantern.Rules
         /// <summary>nearest: where the nearest player it is cross with is; null while it is calm.</summary>
         public void Passes(double seconds, Body gulp, Body? nearest)
         {
-            if (!(nearest is { } player) || Guards(gulp, player))
+            // Right over or under it they are on neither side, so it stays as it is.
+            if (!(nearest is { } player) || player.X == gulp.X || Guards(gulp, player))
             {
                 turning = 0;
                 return;

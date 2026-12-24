@@ -192,6 +192,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoIsRightOverItMakesItTurnNeitherWay([Values] bool right)
+        {
+            var gate = new GardenGate(right);
+            for (int i = 0; i < 20; i++)
+            {
+                gate.Passes(0.1, Here, new Body(Here.X, Here.Y + 3, 0.8f, 1.8f));
+                Assert.AreEqual(right, gate.GuardsRight);
+            }
+        }
+
+        [Test]
         public void WhoGoesBackInTimeFindsItWhereItWas()
         {
             var gate = new GardenGate(true);
@@ -381,6 +392,8 @@ namespace Lantern.Tests.Rules
                 Loot loot = MobDrops.Roll(MobKind.LuckyGulp, Swallowed.WishingWell, run.CoinsLeft, new BadLuck(), new Rolls(below => below - 1), 0);
                 Assert.AreEqual(80, run.CoinsLeft + loot.Coins);
             }
+            Assert.Throws<ArgumentOutOfRangeException>(() =>
+                MobDrops.Roll(MobKind.LuckyGulp, Swallowed.WishingWell, -1, new BadLuck(), new Rolls(below => 0), 0));
         }
 
         // ---- Drops

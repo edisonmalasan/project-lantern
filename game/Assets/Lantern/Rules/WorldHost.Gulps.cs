@@ -32,6 +32,7 @@ namespace Lantern.Rules
         {
             if (MobsThere[mob].Inside != Swallowed.Beehive)
                 throw new ArgumentException("There are no bees in it.", nameof(mob));
+            ThrowIfNoPlace(x, y);
             Body at = guests.TryGetValue(player, out Guest hit) && hit.Seen is Body seen ? seen : new Body(x, y, 0, 0);
             for (int number = 0; number < Bee.EachHit; number++)
             {
@@ -93,12 +94,17 @@ namespace Lantern.Rules
         /// <summary>One coin stays here: each time LuckyRun.Hopped says so.</summary>
         public void DropCoin(float x, float y)
         {
-            if (!float.IsFinite(x) || !float.IsFinite(y))
-                throw new ArgumentException("That is no place.");
+            ThrowIfNoPlace(x, y);
             coins.Add(++lastCoin, (x, y));
             oldestCoins.Enqueue((lastCoin, clock + CoinsLieFor));
             while (coins.Count > MostCoinsThere)
                 TakeCoin(oldestCoins.Dequeue().Coin, null);
+        }
+
+        private static void ThrowIfNoPlace(float x, float y)
+        {
+            if (!float.IsFinite(x) || !float.IsFinite(y))
+                throw new ArgumentException("That is no place.");
         }
 
         /// <summary>This player stands here, so the coins they touch are theirs. Not for a Ghost.</summary>
@@ -111,7 +117,7 @@ namespace Lantern.Rules
                 return;
             foreach (int coin in touched)
                 TakeCoin(coin, player);
-            guest.Who.Coins += touched.Length;
+            guest.Who.Coins = Owed.Sum(guest.Who.Coins, touched.Length);
             TellCharacter(guest);
         }
 

@@ -28,11 +28,12 @@ namespace Lantern.Rules
         /// <summary>Where it is then. Blocks and flames in its way are the Host's to see: it says so when it is over.</summary>
         public (float X, float Y) At(double when)
         {
-            float across = ToX - FromX, up = ToY - FromY, far = (float)Math.Sqrt(across * across + up * up);
-            if (!Flies || when <= Leaves || far == 0)
+            if (!Flies || when <= Leaves)
                 return (FromX, FromY);
-            float gone = (float)Math.Min(Bee.Flight.Far, Bee.Flight.Speed * (when - Leaves));
-            return (FromX + across / far * gone, FromY + up / far * gone);
+            // As in MothFan, also when it leaves from right where the player is.
+            double toward = Math.Atan2(ToY - FromY, ToX - FromX);
+            double gone = Math.Min(Bee.Flight.Far, Bee.Flight.Speed * (when - Leaves));
+            return ((float)(FromX + Math.Cos(toward) * gone), (float)(FromY + Math.Sin(toward) * gone));
         }
     }
 }

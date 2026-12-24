@@ -170,6 +170,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AndTheyComeOutAtAPlace([Values(float.NaN, float.PositiveInfinity)] float nowhere)
+        {
+            int id = Gulp(165);
+            Assert.Throws<ArgumentException>(() => host.LetBeesOut(id, 1, nowhere, Ground));
+            Assert.Throws<ArgumentException>(() => host.LetBeesOut(id, 1, 165, nowhere));
+            Assert.IsEmpty(host.Bees);
+        }
+
+        [Test]
         public void TheBeesOutliveTheirGulp()
         {
             Pc reed = Joined(1);
@@ -235,6 +244,28 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(157, bee.At(bee.Leaves + 9).X, 0.01, "8 far.");
         }
 
+        [Test]
+        public void ABeeThatLeavesFromRightWhereTheyAreFliesTheSameWayForEverybody()
+        {
+            Pc reed = Joined(1);
+            int id = Gulp(165);
+            Play(1);
+            float x = reed.Body.X, y = reed.Body.Y;
+            host.LetBeesOut(id, 1, x, y);
+            BeesPlay(1);
+            Play(0.3);
+            BeeState seen = reed.Guest.Bees.Values.First(one => one.Flies);
+            Assert.AreEqual((x, y), (seen.ToX, seen.ToY));
+
+            var bee = new Bee(1, x, y, 0);
+            Assert.AreEqual(BeeStep.Leaves, bee.Passes(truth, Bee.Warning, reed.Body, Dark));
+            bee.Passes(truth, 0.25, reed.Body, Dark);
+            Assert.AreEqual(x + 2, bee.X, 0.01);
+            (float X, float Y) at = seen.At(seen.Leaves + 0.25);
+            Assert.AreEqual(bee.X, at.X, 0.01);
+            Assert.AreEqual(bee.Y, at.Y, 0.01);
+        }
+
         // ---- Coins on the ground
 
         private void AssertTheSameCoins(params Pc[] all)
@@ -282,6 +313,11 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, host.Coins.Count, "Nobody has that number.");
             host.TouchCoins(1, new Body(164.35f, Ground + 0.4f, 0.8f, 0.8f));
             Assert.IsEmpty(host.Coins);
+
+            host.WhoIs(1).Coins = int.MaxValue;
+            host.DropCoin(165, Ground + 0.3f);
+            host.TouchCoins(1, new Body(165, Ground + 0.4f, 0.8f, 0.8f));
+            Assert.AreEqual(int.MaxValue, host.WhoIs(1).Coins, "Nobody has more.");
         }
 
         [Test]

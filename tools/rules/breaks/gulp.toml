@@ -63,8 +63,8 @@ new = '0'
 [[break]]
 name = "what is left of the time counts for its rest"
 file = "game/Assets/Lantern/Rules/Hop.cs"
-old = ' - (until - Now.Seconds));'
-new = ');'
+old = ' - (until - Now.Seconds)));'
+new = '));'
 
 [[break]]
 name = "a Block in its way stops it"
@@ -87,10 +87,16 @@ new = '''if (false)
                     break;'''
 
 [[break]]
-name = "pushed over nothing it falls at once"
+name = "over nothing it falls at once"
 file = "game/Assets/Lantern/Rules/Hop.cs"
-old = 'MobWalking.CanStand(world, mob, at) ? mob.Hop.Ground : 0'
-new = 'mob.Hop.Ground'
+old = 'MobWalking.CanStand(world, mob, at) ? rest : 0;'
+new = 'rest;'
+
+[[break]]
+name = "also where the ground is gone when it lands"
+file = "game/Assets/Lantern/Rules/Hop.cs"
+old = 'RestAt(world, Now.To, mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds))'
+new = 'mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds)'
 
 [[break]]
 name = "hops go over no wider gap"
@@ -411,7 +417,7 @@ new = 'if (!coins.ContainsKey(coin))'
 [[break]]
 name = "whoever touches a coin has it"
 file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
-old = 'guest.Who.Coins += touched.Length;'
+old = 'guest.Who.Coins = Owed.Sum(guest.Who.Coins, touched.Length);'
 new = ''
 
 [[break]]
@@ -443,3 +449,34 @@ name = "another aim is another act, also in the same moment"
 file = "game/Assets/Lantern/Rules/MobsThere.cs"
 old = '&& aimX == AimX && aimY == AimY;'
 new = ';'
+
+[[break]]
+name = "a bee that leaves from where they are flies on for everybody"
+file = "game/Assets/Lantern/Rules/BeeState.cs"
+old = 'if (!Flies || when <= Leaves)'
+new = 'if (!Flies || when <= Leaves || ToX == FromX && ToY == FromY)'
+
+[[break]]
+name = "right over it the gate does not turn"
+file = "game/Assets/Lantern/Rules/Gulp.cs"
+old = 'player.X == gulp.X || '
+new = ''
+
+[[break]]
+name = "bees come out at a place"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = '''nameof(mob));
+            ThrowIfNoPlace(x, y);'''
+new = 'nameof(mob));'
+
+[[break]]
+name = "a trail is never less than none"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'if (trail < 0)'
+new = 'if (false)'
+
+[[break]]
+name = "nobody has more coins than a number holds"
+file = "game/Assets/Lantern/Rules/WorldHost.Gulps.cs"
+old = 'Owed.Sum(guest.Who.Coins, touched.Length)'
+new = 'guest.Who.Coins + touched.Length'

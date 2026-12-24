@@ -50,7 +50,7 @@ namespace Lantern.Rules
 
     /// <summary>
     /// One hop from place to place. It is worked out from the Blocks and the two places alone, so every PC draws the
-    /// same. It goes the way MobWalking found free: up, across and down. For a body no more than 1.5 high.
+    /// same. It goes the way MobWalking found free: up, across and down. For a body no more than 1 high.
     /// </summary>
     public sealed class Hop
     {
@@ -106,7 +106,7 @@ namespace Lantern.Rules
             return new Hop(world, its, PlaceOf(mob.FromX, mob.FromY), PlaceOf(mob.AimX, mob.AimY));
         }
 
-        // Two rows are free all along, as the Walker asks for. Then the way down is free too: it would stand higher else.
+        // Two rows are free all along, as the Walker asks for; the body is one of them. Then the way down is free too: it would stand higher else.
         private static bool IsFree(World world, Mob mob, Spot from, Spot to, int over) =>
             MobWalking.HasRoom(world, mob, from, to.X, over) && MobWalking.HasRoom(world, mob, from, to.X, over + 1);
 
@@ -192,7 +192,7 @@ namespace Lantern.Rules
                 }
                 if (since < Now.Seconds)
                     continue;
-                Stand(Now.To, mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds));
+                Stand(Now.To, RestAt(world, Now.To, mob.Hop.Ground + (isHeld ? mob.Hop.Every : 0) - (until - Now.Seconds)));
                 return HopStep.Landed;
             }
             return HopStep.Nothing;
@@ -212,9 +212,11 @@ namespace Lantern.Rules
                     break;
                 at = next;
             }
-            // Over nothing it falls at once.
-            Stand(at, MobWalking.CanStand(world, mob, at) ? mob.Hop.Ground : 0);
+            Stand(at, RestAt(world, at, mob.Hop.Ground));
         }
+
+        // Over nothing it falls at once.
+        private double RestAt(World world, Spot at, double rest) => MobWalking.CanStand(world, mob, at) ? rest : 0;
 
         private void Stand(Spot at, double rest)
         {

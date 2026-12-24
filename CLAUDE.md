@@ -202,7 +202,7 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 
 `docs/sandbox/meadow-mobs.md`. The Host's, all in `Lantern/Rules`; the game does not use them yet.
 
-- A Mob hops if its line in `Mob` has `MobMoves.Hops` and a `HopShape`; it may be at most 1.5 high. Keep one `Hopping` for each: when `IsReady`, ask `MobWalking.Way` or `Away` and `Start` the hop there. `Push` and `Put` end a hop.
+- A Mob hops if its line in `Mob` has `MobMoves.Hops` and a `HopShape`; it may be at most 1 high. Keep one `Hopping` for each: when `IsReady`, ask `MobWalking.Way` or `Away` and `Start` the hop there. `Push` and `Put` end a hop.
 - Say a hop with `Doing(MobAct.Hops, now, landing)`. `Hop.Of(world, mob)` is that hop on every PC. If anything ends it early (`HopStep.Stopped`, a push, a pull), say a new act at once, or the others go on drawing the old one.
 - A `Leap` is an attack for any Mob whose line has a `LeapShape`: `MayBegin` before the warning, `Target` at its end, `TryHit` after each `Passes`, then `MobAttack.Over`.
 - `Temper` is for every Mob that is calm until it is hit.

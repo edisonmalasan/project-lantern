@@ -52,7 +52,7 @@ namespace Lantern.Tests.Rules
             {
                 Assert.AreEqual(Hoppers.Contains(kind), Mob.Of(kind).Hop != null, kind.ToString());
                 if (Hoppers.Contains(kind))
-                    Assert.LessOrEqual(Mob.Of(kind).Height, 1.5f, "Hop is only for bodies so high.");
+                    Assert.LessOrEqual(Mob.Of(kind).Height, 1f, "Hop is only for bodies so high.");
             }
         }
 
@@ -334,6 +334,20 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(IsInABlock(world, hopping.Body));
             Assert.IsTrue(hopping.IsReady, "It falls at once.");
             Assert.AreEqual(new Spot(10, 1), MobWalking.Way(world, Gulp, hopping.At, PlayerOn(5, 1)).Next);
+        }
+
+        [Test]
+        public void WhereTheGroundIsGoneWhenItLandsItFallsAtOnce([Values] bool isHeld)
+        {
+            World world = Hall();
+            Fill(world, 5, 20, 1, 4);
+            var hopping = new Hopping(Gulp, new Spot(10, 5));
+            hopping.Start(world, new Spot(12, 5));
+            hopping.Passes(world, 0.25, isHeld);
+            Fill(world, 12, 13, 1, 4, BlockKind.None);
+            Assert.AreEqual(HopStep.Landed, hopping.Passes(world, 0.3, isHeld));
+            Assert.AreEqual(new Spot(12, 5), hopping.At);
+            Assert.IsTrue(hopping.IsReady, "It does not rest in the air.");
         }
 
         [Test]

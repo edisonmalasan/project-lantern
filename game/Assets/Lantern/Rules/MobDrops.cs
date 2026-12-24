@@ -35,6 +35,8 @@ namespace Lantern.Rules
         /// </summary>
         public static Loot Roll(MobKind kind, Swallowed inside, int trail, BadLuck badLuck, Rolls rolls, int luck)
         {
+            if (trail < 0)
+                throw new ArgumentOutOfRangeException(nameof(trail), trail, "It cannot have left fewer than none.");
             Loot loot = Loot.Roll(LinesOf(kind), badLuck, rolls, luck);
             if (kind == MobKind.LuckyGulp)
                 loot.Coins = Math.Max(0, loot.Coins - trail);
