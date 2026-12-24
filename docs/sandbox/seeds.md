@@ -222,3 +222,20 @@ The maker tries 20 attempts. Then it says:
 - **Check C53:** four homes 360 or more apart, each passes C07, C18, C19 and C30 measured from itself, and from each the round trip to the Belfry works.
 
 **For the Lead Programmer:** which lamp is whose changes when somebody changes Team: you wake at your Team's home, or at a lit lamp or bed that you touched later, as always.
+
+## 4. Statues (step 7a)
+
+The maker sets **44 in a Small World**, in its **step 27** (after the small Biomes and traps). What each gives: [machines](machines-and-building.md#statues-step-7). They do nothing until wired, so they are safe to find.
+
+| Statue | How many | Where | Which |
+|---|---|---|---|
+| **Nest** | 12 | houses, cellars, small Biomes, near where that animal lives | 12 different animals, chosen by the seed |
+| **Mob** | 16 | chambers of the Mob's own Biome and depth | 16 different ordinary Mobs, at least one of each Biome that has one |
+| **Heart** | 8 | 4 in the Under-streets, 4 in the Deep Halls | – |
+| **Light** | 8 | the same | – |
+
+- On solid floor, **30 or more apart,** none within 40 of the start, none in a reserved rectangle.
+- A statue can be picked up and carried home. So what is found is all there is in that World.
+- **Check C54:** 12, 16, 8 and 8, each reached with a round trip.
+
+**For the Game Designer:** a World made before step 7a has none, because a World is never made again. It needs a second road, for example Click sells Heart and Light statues and Nibble sells nests.
