@@ -1,0 +1,516 @@
+# The first three Mobs, the part without Unity (#48).
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "the Trundler has 30 health"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'health: 30, hits: 3, hit: 20'
+new = 'health: 31, hits: 3, hit: 20'
+
+[[break]]
+name = "the Wick Snipper is as fast as the sheet says"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'speed: 4, warning: 0.5f'
+new = 'speed: 3, warning: 0.5f'
+
+[[break]]
+name = "the Downpipe does not walk"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = ', walks: false)'
+new = ')'
+
+[[break]]
+name = "a body is as wide as the Mob, not as its Spots"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'at.Y + Height / 2f, Width, Height)'
+new = 'at.Y + Height / 2f, Columns, Height)'
+
+[[break]]
+name = "in the dark it sees half as far again"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'DarkSight = 1.5f'
+new = 'DarkSight = 2f'
+
+[[break]]
+name = "a Mob jumps 2 up, not 1"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'JumpUp = 2, JumpOver = 2;'
+new = 'JumpUp = 1, JumpOver = 2;'
+
+[[break]]
+name = "a Mob jumps 2 up, not 3"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'JumpUp = 2, JumpOver = 2;'
+new = 'JumpUp = 3, JumpOver = 2;'
+
+[[break]]
+name = "a Mob jumps a gap of 2, not 3"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'JumpUp = 2, JumpOver = 2;'
+new = 'JumpUp = 2, JumpOver = 3;'
+
+[[break]]
+name = "a wide body is over the gap for less of the way"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'DashAcross = JumpOver + 2 - mob.Columns'
+new = 'DashAcross = JumpOver + 1'
+
+[[break]]
+name = "a far leap only over a gap"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'FarOnlyOverGaps = true'
+new = 'FarOnlyOverGaps = false'
+
+[[break]]
+name = "ground next to the take-off ends a leap"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'across > 0 && across >= JumpAcross'
+new = 'across > JumpAcross'
+
+[[break]]
+name = "a wide body stops at a wall in any of its columns"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'solid |= block.IsSolid;'
+new = 'solid = block.IsSolid;'
+
+[[break]]
+name = "a wide body is carried by any of its columns"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'air &= !block.CarriesFeet;'
+new = 'air = !block.CarriesFeet;'
+
+[[break]]
+name = "no floor is imagined where the search ends"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'y < 0 ? bottom > 0 :'
+new = 'y < 0 ? false :'
+
+[[break]]
+name = "the search begins one row under the player"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'from.Y - (int)MobSpawning.NearUp, row) - 1);'
+new = 'from.Y - (int)MobSpawning.NearUp, row));'
+
+[[break]]
+name = "a Mob that nothing carries falls first"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'while (!IsCarried(world, mob, stands) &&'
+new = 'while (stands.Y < 0 &&'
+
+[[break]]
+name = "a player in the air is met where they land"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'while (row > 0 && !world'
+new = 'while (row < 0 && !world'
+
+[[break]]
+name = "right beside the player is near enough"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'column >= place.X - 1 && column <= place.X + mob.Columns'
+new = 'column >= place.X && column < place.X + mob.Columns'
+
+[[break]]
+name = "a body is in the place its middle is nearest"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'mob.Columns / 2f + 0.5f)'
+new = 'mob.Columns / 2f)'
+
+[[break]]
+name = "a body a hair above its row is in it"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'body.Y - body.Height / 2f - Body.Touch'
+new = 'body.Y - body.Height / 2f'
+
+[[break]]
+name = "a player a hair above a row stands in it"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'player.Y - player.Height / 2f - Body.Touch'
+new = 'player.Y - player.Height / 2f'
+
+[[break]]
+name = "without a way it does not go where it cannot come back"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = '''
+                if (!comesHome[place])
+                    continue;
+'''
+new = ''
+
+[[break]]
+name = "to stand takes ground"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'HasRoom(world, mob, at) && IsCarried(world, mob, at);'
+new = 'HasRoom(world, mob, at);'
+
+[[break]]
+name = "the whole body needs room"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'y < mob.Rows; y++)'
+new = 'y < 1; y++)'
+
+[[break]]
+name = "any column can carry a Mob"
+file = "game/Assets/Lantern/Rules/MobWalking.cs"
+old = 'world[new Spot(at.X + x, at.Y - 1)]'
+new = 'world[new Spot(at.X, at.Y - 1)]'
+
+[[break]]
+name = "at most 12 near one player"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'Math.Min(MostOnOneScreen, friends'
+new = 'Math.Max(0, friends'
+
+[[break]]
+name = "3 on the lit surface"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobPlace.LitSurface => 3,'
+new = 'MobPlace.LitSurface => 4,'
+
+[[break]]
+name = "5 in the Dim or underground"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobPlace.DimOrUnderground => 5,'
+new = 'MobPlace.DimOrUnderground => 4,'
+
+[[break]]
+name = "7 deep down"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobPlace.Deep => 7,'
+new = 'MobPlace.Deep => 8,'
+
+[[break]]
+name = "each friend near adds 2"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'EachFriendAdds = 2,'
+new = 'EachFriendAdds = 1,'
+
+[[break]]
+name = "near is 32 across"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'NearAcross = 32, NearUp = 20'
+new = 'NearAcross = 24, NearUp = 20'
+
+[[break]]
+name = "near is 20 up and down"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'NearAcross = 32, NearUp = 20'
+new = 'NearAcross = 32, NearUp = 14'
+
+[[break]]
+name = "a new one at most 24 across"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'AppearAcross = 24, AppearUp = 14'
+new = 'AppearAcross = 32, AppearUp = 14'
+
+[[break]]
+name = "a new one at most 14 up or down"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'AppearAcross = 24, AppearUp = 14'
+new = 'AppearAcross = 24, AppearUp = 20'
+
+[[break]]
+name = "3 to spare off the screen"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'ScreenHeight = 14, SpareRound = 3'
+new = 'ScreenHeight = 14, SpareRound = 0'
+
+[[break]]
+name = "the screen stays inside the World"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'Math.Max(screen / 2, Math.Min(player, world - screen / 2));'
+new = 'player;'
+
+[[break]]
+name = "any part across shows on a screen"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'ScreenWidth / 2 + spare + body.Width / 2'
+new = 'ScreenWidth / 2 + spare'
+
+[[break]]
+name = "any part up or down shows on a screen"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'ScreenHeight / 2 + spare + body.Height / 2'
+new = 'ScreenHeight / 2 + spare'
+
+[[break]]
+name = "one who stands still draws no Mob"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'isMet |= !player.HasStoodStill && '
+new = 'isMet |= '
+
+[[break]]
+name = "a new one comes near somebody"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = '''
+            if (!isMet)
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "lamps keep off 12"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'LampsKeepOff = 12'
+new = 'LampsKeepOff = 11'
+
+[[break]]
+name = "a lamp is measured from its middle"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'lamp.X + 0.5f, lamp.Y + 0.5f'
+new = 'lamp.X, lamp.Y'
+
+[[break]]
+name = "everybody near it must have room"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'if (IsNear(players[i].Body, mob) &&'
+new = 'if (i == 0 && IsNear(players[i].Body, mob) &&'
+
+[[break]]
+name = "only friends near count"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'if (i != player && IsNear(body, players[i].Body))'
+new = 'if (i != player)'
+
+[[break]]
+name = "only Mobs near count"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = '''
+                if (IsNear(body, mob))
+                    near++;'''
+new = '                near++;'
+
+[[break]]
+name = "a walking Mob appears on ground"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'MobWalking.CanStand(world, mob, at) :'
+new = 'true :'
+
+[[break]]
+name = "no Downpipe at a shut mouth"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = ': !PipeMouths.IsShut(world, at))'
+new = ': true)'
+
+[[break]]
+name = "every 15 s on the lit surface"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = 'LitEvery = 15,'
+new = 'LitEvery = 14,'
+
+[[break]]
+name = "every 8 s in the Dim"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = 'DimEvery = 8,'
+new = 'DimEvery = 9,'
+
+[[break]]
+name = "every 6 s deep down"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = 'DeepEvery = 6;'
+new = 'DeepEvery = 7;'
+
+[[break]]
+name = "no place: again after 1 s"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = 'TryAgainAfter = 1;'
+new = 'TryAgainAfter = 2;'
+
+[[break]]
+name = "no wait counts for one who stands still"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = 'players[player].HasStoodStill || !'
+new = '!'
+
+[[break]]
+name = "the wait starts over at the full number"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = '''
+                waited = 0;
+                noPlace = false;
+                return false;'''
+new = '                return false;'
+
+[[break]]
+name = "a failed try is remembered"
+file = "game/Assets/Lantern/Rules/SpawnClock.cs"
+old = '=> noPlace = true;'
+new = '=> noPlace = false;'
+
+[[break]]
+name = "taken away after 30 s"
+file = "game/Assets/Lantern/Rules/MobPatience.cs"
+old = 'TakenAwayAfter = 30,'
+new = 'TakenAwayAfter = 29,'
+
+[[break]]
+name = "interest lost after 8 s"
+file = "game/Assets/Lantern/Rules/MobPatience.cs"
+old = 'InterestLostAfter = 8;'
+new = 'InterestLostAfter = 9;'
+
+[[break]]
+name = "on a screen the time off starts over"
+file = "game/Assets/Lantern/Rules/MobPatience.cs"
+old = 'offScreen = onAScreen ? 0 : offScreen + seconds;'
+new = 'offScreen += onAScreen ? 0 : seconds;'
+
+[[break]]
+name = "with a way the time without starts over"
+file = "game/Assets/Lantern/Rules/MobPatience.cs"
+old = 'noWay = hasAWay ? 0 : noWay + seconds;'
+new = 'noWay += hasAWay ? 0 : seconds;'
+
+[[break]]
+name = "still after 120 s"
+file = "game/Assets/Lantern/Rules/MobPatience.cs"
+old = 'StillAfter = 120;'
+new = 'StillAfter = 60;'
+
+[[break]]
+name = "still is within 2 Blocks"
+file = "game/Assets/Lantern/Rules/MobPatience.cs"
+old = 'StillWithin = 2;'
+new = 'StillWithin = 4;'
+
+[[break]]
+name = "who moves on is counted from there"
+file = "game/Assets/Lantern/Rules/MobPatience.cs"
+old = '''
+            x = nowX;
+            y = nowY;
+'''
+new = ''
+
+[[break]]
+name = "no way takes less than half a second"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = 'ShortestWay = 0.5f'
+new = 'ShortestWay = 0.25f'
+
+[[break]]
+name = "what one passes through does not shut a mouth"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = 'world[mouth].IsSolid'
+new = 'world[mouth].Kind != BlockKind.None'
+
+[[break]]
+name = "not the same mouth twice"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = 'if (mouth == last)'
+new = 'if (mouth == last && bestAway < 0)'
+
+[[break]]
+name = "the last mouth again when it is the only one"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = 'Spot? chosen = best ?? again;'
+new = 'Spot? chosen = best;'
+
+[[break]]
+name = "the nearest mouth"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = '(away > bestAway ||'
+new = '(away < bestAway ||'
+
+[[break]]
+name = "two as near: the lower one"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = 'mouth.X > other.X ||'
+new = 'mouth.X < other.X ||'
+
+[[break]]
+name = "it stays in while the player is far"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = '<= within * within ?'
+new = '<= float.MaxValue ?'
+
+[[break]]
+name = "three attack at once"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = 'AtOnce = 3;'
+new = 'AtOnce = 4;'
+
+[[break]]
+name = "one turn for each Mob"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = '''
+            turns.Remove(mob);
+            int taken = 0;'''
+new = '            int taken = 0;'
+
+[[break]]
+name = "a turn is given back"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = '=> turns.Remove(mob);'
+new = '=> turns.ContainsKey(mob);'
+
+[[break]]
+name = "a player who leaves frees their turns"
+file = "game/Assets/Lantern/Rules/AttackTurns.cs"
+old = 'if (turn.Value == player)'
+new = 'if (turn.Key == player)'
+
+[[break]]
+name = "the coins of its stage"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'LootLine.Coins(mob.Coins, mob.Coins)'
+new = 'LootLine.Coins(mob.Coins, mob.Coins + 1)'
+
+[[break]]
+name = "1 to 3 of its material"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'Mob.LeastMaterial, Mob.MostMaterial'
+new = 'Mob.LeastMaterial, Mob.LeastMaterial'
+
+[[break]]
+name = "the second thing 1 time in 3"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'Odds.SecondThing'
+new = 'Odds.Always'
+
+[[break]]
+name = "the special thing is certain at twice the odds"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = 'Odds.OfSpecial(Item.Of(mob.Special).Rarity)'
+new = 'new Odds(1, 10)'
+
+[[break]]
+name = "its misses are counted"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = ', Counter.Mob(mob.Special))'
+new = ')'
+
+[[break]]
+name = "the special things are Ticking"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'ItemKind.FeltSoles or '
+new = ''
+
+[[break]]
+name = "a number with no Item is unknown"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '&& all[(int)kind] != null'
+new = ''
+
+[[break]]
+name = "who hit this Mob, not another"
+file = "game/Assets/Lantern/Rules/TakingPart.cs"
+old = 'if (hit.Mob == mob)'
+new = 'if (hit.Mob >= 0)'
+
+[[break]]
+name = "help counts for 10 s"
+file = "game/Assets/Lantern/Rules/TakingPart.cs"
+old = 'HelpCountsFor = 10;'
+new = 'HelpCountsFor = 11;'
+
+[[break]]
+name = "only help for one who hit"
+file = "game/Assets/Lantern/Rules/TakingPart.cs"
+old = ' && hitters.Contains(help.Helped))'
+new = ')'
+
+[[break]]
+name = "a Mob that is gone is forgotten"
+file = "game/Assets/Lantern/Rules/TakingPart.cs"
+old = 'hit => hit.Mob == mob)'
+new = 'hit => hit.Mob < 0)'
