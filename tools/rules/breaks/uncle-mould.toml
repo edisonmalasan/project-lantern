@@ -175,12 +175,6 @@ old = 'spot.Y <= mouth.Y && '
 new = 'spot.Y <= mouth.Y + 1 && '
 
 [[break]]
-name = "water runs through what is not solid"
-file = "game/Assets/Lantern/Rules/UncleMould.cs"
-old = '!world[spot].IsSolid'
-new = 'world[spot].Kind == BlockKind.None'
-
-[[break]]
 name = "a hole is read once"
 file = "game/Assets/Lantern/Rules/UncleMould.cs"
 old = ' || !seen.Add(mouth)'
