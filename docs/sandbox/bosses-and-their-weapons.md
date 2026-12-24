@@ -494,3 +494,29 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 | **The Big Drip: the rest** | 1,050 health; as three, each has a third of what is left. Sets in 2 s; in 3 s with a flame within 4 Blocks, and in 3 s after three wicks were pulled out. It has 9 lit wicks, 1 s of holding pulls one out. A candle with a notch breaks and lies for 5 s. **The ball rolls over a hole less than 4 wide,** so you can sit in one 2 deep |
 | **Hold Still: its clock** | 2,100 health. All its times above are **seconds in which somebody moves.** Its clock runs as fast as the fastest player: running, jumping, falling and dashing 1; digging a quarter; reeling yourself in a half; standing, hanging still, hitting, placing a Block and being pulled 0. It never runs faster than 1 |
 | **Hold Still: the rest** | In front of each plate a pale outline 1.5 Blocks long shows how far it may still go after you stop (0.15 s on a bad connection). **If nobody has moved for 4 s, its black cloth falls over it and nothing hurts it until somebody has gone 3 Blocks.** Otherwise one Shot player could stand still and win |
+
+### Step 6
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| Going Down | Next Floor | 1.2 | heavy 68 | A slab 2 thick, 24 wide, rises 4 a second. It lifts you; only being pressed against the ceiling hurts | 2.0, after it has passed |
+| Going Down | Doors | 0.6 | 34 | Snaps 5 out to one side, 3 high, 0.2 s | 1.2 |
+| Going Down | Counterweight | 1.0 | heavy 68 | 4 wide, falls 20 a second, breaks every Block and the slab | 1.5 |
+| Special Delivery | Step | 0.8 | heavy 84 | One foot, 3 wide | 1.0 |
+| Special Delivery | Puts Something Down | 1.2 | heavy 84 | A crate 7 wide and 5 high, falls 20 a second. A rope on top is a hook | 1.5 |
+| Special Delivery | Cold Breath | 0.9 | 21 | Cold. A cloud 3 high rolls along the ground at 6 a second, 16 far, round corners, and lies there for 4 s | 1.0 |
+| Overdue | Stamp | 0.9 | 60 | 3 wide. The mark follows you at 6 a second and stands still for the last 0.4 s | 1.5, the arm lies there |
+| Overdue | Shelves | 1.0 | heavy 120 | Both walls, 6 high, meet in the middle within 1.5 s | 1.0 |
+| Overdue | Reading Aloud | 0.8 | 60 | From one drawer, one blow or shot of your weapon every 2 s | 2.0, the drawer |
+| Long Patience | Palm | 1.0 | heavy 120 | 4 high, 12 wide, at your height. Presses for 0.5 s | 1.2 |
+| Long Patience | Steam | 0.8 | 60 | Four jets, each 6 long and 2 high, for 1.5 s. Never behind a strap | 1.0 |
+| Long Patience | Shrug | 1.5 | none | Throws off all who do not hold on, and all that was built on the suit | 2.0, for whoever held on |
+
+**What else each needs**
+
+| Boss | Number |
+|---|---|
+| **Going Down** | 2,100 health. A Next Floor at least every 12 s. Every second slab has a gap 3 wide; the others have none. The slabs are Firm: with the Bell pick a hole for one player takes 1 s, with the Scrap pick 1.3 s, and the slab needs 4 s from the floor to the ceiling. A Block in the gate: jammed for 3 s, once in 10 s. On its roof it notices you after 4 s, then Doors opens upwards |
+| **Special Delivery** | 4,000 health, never healing. One step of 6 Blocks every 10 s: 1,650 Blocks take 46 minutes, three Brights. A pit counts from 6 deep and 6 wide: 10 s, once in 30 s. Four frozen knots on his back, 1 s of holding each. Asleep in the Dim he takes blows as awake; the first blow wakes him for 60 s |
+| **Overdue** | 4,900 health. The arm and the open drawers take the blows. A borrowed weapon comes back after 20 s, or after 1 s of holding its drawer; then the first hit counts double. It borrows one weapon at a time, also your only one: then pull the drawer. Reading Aloud comes only while it has one. Drawer handles are hooks, 4 Blocks apart |
+| **Long Patience** | 4,900 health, the Air Hose 1,225. Straps are 4 Blocks apart. **Three visits:** of each third (1,633) the first 1,133 can be taken anywhere on the suit, the last 500 only at the face window. Its latch stays open while a friend holds it, 8 s at most; alone 4 s after your pull. A Shrug ends each visit. No blow, no attack: it begins 1.5 s after the first hit and stops when nobody has hit it for 20 s. Hose broken: no more Steam on one side, and Palm rests 0.6 s, not 1 |
