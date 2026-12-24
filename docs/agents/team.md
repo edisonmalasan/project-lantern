@@ -31,8 +31,8 @@ Not a role: an extra pair of hands for one ticket, started by the Producer when 
 
 | Now | Branch |
 |---|---|
-| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity (merged; saving them waits for #59), then the rules of the first weapons, [#49](https://github.com/edisonmalasan/project-lantern/issues/49) | `feat/find-rules`, `feat/weapon-rules` |
-| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs (merged), the thread on Blocks, [#40](https://github.com/edisonmalasan/project-lantern/issues/40) (merged), now where a Downpipe can be hit | `feat/downpipe-body` |
+| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity (merged; saving them waits for #59), the rules of the first weapons, [#49](https://github.com/edisonmalasan/project-lantern/issues/49) (with QA), now those of the next three, [#53](https://github.com/edisonmalasan/project-lantern/issues/53) | `feat/weapon-rules`, `feat/weapon-rules-2` |
+| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs (merged), the thread on Blocks, [#40](https://github.com/edisonmalasan/project-lantern/issues/40) (merged), now where a Downpipe can be hit and the rules of the next three Mobs, [#52](https://github.com/edisonmalasan/project-lantern/issues/52) | `feat/downpipe-body`, `feat/mob-rules-2` |
 
 ## Workflow (SDD + Unity guardrails)
 
