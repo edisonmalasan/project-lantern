@@ -35,9 +35,9 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's three small notes on #61 |
 | Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | After `fix/find-each-other-notes` |
 
-### Waiting for the user's yes: the new head and hands
+### In work: the new head and hands
 
-**The user chose living flames** on 2026-12-24: no lantern or lamp, a cooler flame, and simple hands without fingers. The sketch: [new heads](concepts/heads/README.md). Still open: a mask in front of the flame, or other hair (four versions drawn). After the user's yes, the Art Director and the Artist make it (the Ghost too), and design.md, the design system and the words follow. The rules do not change.
+**The user approved them** on 2026-12-24: a dark metal mask with a living flame behind it, and simple glowing hands ([new heads](concepts/heads/README.md), number 1). The Art Director leads: rules and sheets first, then the Artist draws the four players, their Ghosts and every small picture that shows a player. Names, words and rules do not change.
 
 ### Next, in this order
 

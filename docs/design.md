@@ -90,7 +90,7 @@ Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and
 | Classes (4.1) | Steel (close), Shot (far), Spark (Light) and Flock (Helpers). Your gear makes your Class, so you can change it at any time. Spark weapons spend the same Light that heals |
 | Rarity (4.9) | Every item has one of six, from Quiet to Past Midnight, shown by colour **and** mark, with its own sound when it drops. Never a danger's colour |
 | Tunings (4.3) | A weapon, an Accessory or a pick can carry one small change, never a bad one. A Resident shows three for coins, and you pick one |
-| Armour and looks (4.2) | Armour has points and a set bonus. Accessories add one rule each and can be combined. An Outfit and dyes change only how you look. Sets of gear can be saved and swapped. Lamp shape and flame colour always show who you are |
+| Armour and looks (4.2) | Armour has points and a set bonus. Accessories add one rule each and can be combined. An Outfit and dyes change only how you look. Sets of gear can be saved and swapped. The mask and the shape and colour of the flame always show who you are |
 | Movement (4.4) | The Reel, Skim and Tailwind; extra jumps, boots, dashes, wings, creatures to ride, carts and rails. They save time and reach treasure, but are never the only key |
 | Growing (4.5) | Hidden spare flames give health for good, and spare wicks give room for Light |
 | Healing | Hitting Mobs and bosses fills Light. Healing spends it. Potions help |
@@ -126,7 +126,7 @@ Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and
 
 | Area | Decision |
 |---|---|
-| Look | Silksong's level of finish, in our own style: hand-drawn dark shapes, lamp heads, clock parts, warm lamps against cold depth. Blocks are drawn as soft masses, not a grid of squares. The Artist and Animator thread draws and animates; the Art Director reviews |
+| Look | Silksong's level of finish, in our own style: hand-drawn dark shapes, dark metal masks with a living flame behind them, clock parts, warm lamps against cold depth. Blocks are drawn as soft masses, not a grid of squares. The Artist and Animator thread draws and animates; the Art Director reviews |
 | Danger colours | Red, pink, violet and orange mean danger, and nothing else in a fight uses them |
 | Engine and platform | Unity, 2D. Windows on Steam first, controller and keyboard from the start. Each PC moves only its own player; the Host decides the rest ([why](adr/0001-players-own-their-movement.md)) |
 | Developer | One person, full time, new to Unity, with AI agents |

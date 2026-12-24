@@ -1,13 +1,15 @@
 > **For review, 23 December 2026.** The drawings here show a new look that the user has not approved yet. On the branch `chore/project-design` the game shows it too, so that it can be judged while playing. It must not reach `first-playable` or `main` before the user says yes.
 
-Lantern Spirits are small people whose heads are lamps, in a clockwork city that has drowned. The picture is dark shapes in front of lit haze, with a few glowing things that matter. It should feel lonely, quick and precise, and warm only where the players are.
+> **New heads and hands, 24 December 2026.** The user approved a dark metal mask with a living flame behind it, and simple glowing hands: [new heads](../concepts/heads/README.md), number 1. The drawings here still show the old lamp heads until the Art Director and the Artist have redrawn them.
+
+Lantern Spirits are small people in dark metal masks with a living flame burning behind them, in a clockwork city that has drowned. The picture is dark shapes in front of lit haze, with a few glowing things that matter. It should feel lonely, quick and precise, and warm only where the players are.
 
 ## Five rules
 
 1. **Light means something.** If a thing glows, it is a player, a danger, or something you can use. Everything else is ink or haze.
 2. **Dark in front of light.** Play happens in front of haze that is lighter than any character. Limbs, floors and outlines are `ink`. The nearer a layer, the darker it is.
 3. **Outline first, colour second.** Every character, attack and button must be clear as a black shape. Then it gets its colour.
-4. **The flame is the face.** Mood, health and speed are shown by the flame and its two eyes. No mouths, no text over heads.
+4. **The flame is the face.** Mood, health and speed are shown by the flame behind the mask and the two bright eyes in it. No mouths, no text over heads.
 5. **It is all one clock.** Weapons are clock hands and a pendulum, rings are minute marks, hours are flames, the first boss is a bell. When something new is needed, look for it in a clock tower first.
 
 ## Our own, not a copy
