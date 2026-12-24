@@ -255,7 +255,7 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 
 **Which stage counts, for every price here and below:**
 
-1. **A thing that has a stage** (a weapon, a material, a special shot, whatever has [a recipe](#6-everything-else-you-can-make)) costs by **its own**, whoever sells it: 4, 6, 9, 13, 19, 28, 40 or 58 coins for one M in stages 1 to 8.
+1. **A thing that has a stage** (a weapon, a material, a special shot, [a trap](living-world.md#the-traps-in-numbers), whatever has [a recipe](#6-everything-else-you-can-make)) costs by **its own**, whoever sells it: 4, 6, 9, 13, 19, 28, 40 or 58 coins for one M in stages 1 to 8.
 2. **Everything else** (looks, maps, pictures, services) goes by **the step in which that Resident comes**, or in which they first sell it, if that is later:
 
 | Step | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
@@ -277,7 +277,8 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 | | **Washing Line** | 60 | 360 |
 | **Dot**, 3 | Notice board | 10 | 90 |
 | | A letter: a map to a chest nobody has opened. *Sill's costs 190: 10 M at both, each by their own step, on purpose* | 10 | 90 |
-| **Hem**, 3 | A plain dye | 5 | 30 |
+| **Hem**, 3 | A plain dye; from step 6 by its stage | 5 | 30; 30, 45 or 65 |
+| | 5 moth thread | 5 | 30 |
 | | Mirror | 10 | 90 |
 | | One Outfit piece, three on show, others every day | 35 | 315 |
 | **Pling**, 4 | Another Tuning, the price of the thing's stage | 40 | 160, 240, 360, 520 |
@@ -329,10 +330,10 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 | | A map to a small Biome you have not been in | 15 | 285 |
 | | A map to a rare find, a spare flame or a spare wick you have not taken. One a day | 30 | 570 |
 | **Oops**, 6 | 3 Poppers; 2 Big Poppers | 2; 3 | 12; 39 |
-| | A popper mine: a Popper on its own plate | 3 | 18 |
+| | A popper mine: a Popper on its own plate. *A trap of stage 3* | 3 | 27 |
 | | From step 7: a plunger | 5 | 140 |
 | | After Late Bloomer: 5 Cannon Poppers | 10 | 280 |
-| **Bellow**, 7a | 2 clearing bottles, or 2 of any sick ground | 5 | 140 |
+| **Bellow**, 7a | 2 clearing bottles, or 2 sick bottles; 2 Hurry bottles | 5 | 45; 140 |
 | | 20 clearing chalk | 12 | 336 |
 | | Wind machine; pair of home lamps | 30; 60 | 840; 1,680 |
 | **Turf**, 7a | Three clubs | 20 | 560 |
@@ -341,7 +342,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 | | One of Turf's four kites | 10 | 280 |
 | **Cork**, 7a | 100 special shots whose recipe you know, by the shot's stage | 20 | from 120 |
 | | Practice target: still; one that runs along 8 Blocks | 3; 10 | 84; 280 |
-| **Giddy**, 7a | Another colour for something you ride, or for a cart | 5 | 140 |
+| **Giddy**, 7a | Another colour for something you ride (a dye, any of the 27), or for a cart (paint, only [those marked A](machines-and-building.md#the-27-colours)) | 5 | 140 |
 | | Another saddle for it, in 6 kinds, for looks | 10 | 280 |
 | | The stable | 30 | 840 |
 | | *Folding Wheel*, if you have none | 60 | 540 |
@@ -368,7 +369,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 | | Group picture, 4 × 3 | 10 | 400 |
 | **Old Year**, 8b | 5 wrapping paper | 2 | 12 |
 | | One of the 12 looks of any season, three on show, others every day | 35 | 315 |
-| | A decoration of any season | 5 | 200 |
+| | A decoration of any season, for half of what Peg asks | 5 | 30 |
 
 **One line for all weapons in a window** (Cork, Shoo, Presto): 60 Mobs' worth of the weapon's stage, as everywhere. **One line for all furniture:** 10 Mobs' worth a piece.
 
@@ -388,7 +389,7 @@ Added on 2026-12-24, first guesses, only what has no price elsewhere. [Which sta
 
 **The statues** are sold only where the World's maker set none ([seeds](seeds.md#4-statues-step-7a)), and never more than a new Small World has: 8 Heart, 8 Light, 16 Mob statues and 12 Nests for the whole World, one of each kind a Bright. The World counts what was sold. They sell back for a fifth, as everything.
 
-**Turf's prizes** are for looks only and free, once for each player: 9 holes at par or under: a ball in a colour of your choice, a new one each time · 3 under par: a flag with your flame on it · 9 under par: the trophy. A kite flown 1, 3 and 10 minutes in all: a longer tail · a string in your colour (the ones marked A) · a kite for the wall that turns with the real wind.
+**Turf's prizes** are for looks only and free, once for each player: 9 holes at par or under: a ball in a colour of your choice (of those marked A), a new one each time · 3 under par: a flag with your flame on it · 9 under par: the trophy. A kite flown 1, 3 and 10 minutes in all: a longer tail · a string in your colour (the ones marked A) · a kite for the wall that turns with the real wind.
 
 ### Quests, steps 2 to 4
 
@@ -597,8 +598,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 5, Clock Bench:* **Bottled mist (in the mist)** → 5 (1 glass); **Unseen coating (in the mist)** → 30 (1 bottled mist, 2 silt pearls); **Old photograph (in the mist)** (1 bottled mist, 1 paper wing); **Pale furniture (in the mist, each piece)** (1 bottled mist, 6 timber); **Stopped pocket watch (in the mist)** (1 bottled mist, 3 cogs); **Lantern for the late (in the mist)** (3 bottled mist, 1 lamp).
 - *Later, step 8, Workbench:* **Splash Can** (2 glass, 4 brass bars, 1 undo water).
 - *Later, step 5, Clock Bench:* **Clockwork Mole** (6 cogs, 4 springs, 6 cold iron).
-- *Later, step 5, Clock Bench:* **Padded Cart** (1 cart, 6 felt, 4 springs); **Turn-back rail** → 2 (2 old rails, 1 spring); **Station rail** → 2 (2 old rails, 1 cog); **Push rail** → 2 (2 old rails, 2 springs, 1 cold iron); **Machine thread (one thing for all four channels)** → 20 (1 brass bar, 1 thread wax).
-- *Later, step 7, Clock Bench:* **Switch rail** (2 old rails, 2 cogs, 1 cold iron); **Hand bell (for a party of your own)** (4 brass bars, 1 clapper leather, 1 timber).
+- *Later, step 5, Clock Bench:* **Padded Cart** (1 cart, 6 felt, 4 springs); **Turn-back rail** → 2 (2 rails, 1 spring); **Station rail** → 2 (2 rails, 1 cog); **Push rail** → 2 (2 rails, 2 springs, 1 cold iron); **Machine thread (one thing for all four channels)** → 20 (1 brass bar, 1 thread wax).
+- *Later, step 7, Clock Bench:* **Switch rail** (2 rails, 2 cogs, 1 cold iron); **Hand bell (for a party of your own)** (4 brass bars, 1 clapper leather, 1 timber).
 - *Later, step 5, Workbench:* **Swapped coating** → 30 (1 oil, 2 spray spores); **Cage for a small animal (holds three)** (2 cold iron, 4 timber).
 - *Later, step 3, Workbench:* **Moon Glass (the moon dial's face)** (2 cold iron, 2 glass); **Small Vane (wind and weather)** (2 cold iron, 1 paper wing, 1 spring).
 - *Later, step 5, Workbench:* **Pipe lamp** (1 lamp, 1 lead pipe, 2 oil).
@@ -721,7 +722,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Keepsake | 2 | Sunk Streets | Great lamp |
 | Lead pipe | 2 | Downpipe | Lamp post, Boiler Suit coat, Stove and 19 more |
 | Magnet iron | 2 | Salvage Crane | Drill, Steady potion, Crackle shot and 6 more |
-| Moth thread | 2 | Moth Loft | Taut potion, Rug, curtain or flag, Spare wick from falling lights and 4 more |
+| Moth thread | 2 | Moth Loft; Hem sells it | Taut potion, Rug, curtain or flag, Spare wick from falling lights and 4 more |
 | Paper wing | 2 | Moth Lamp | Paper lantern, Lamplighter coat, Kitemaker coat and 10 more |
 | Patina | 2 | Scaler | Weak floor, Dark green dye, Sick bottle and 3 more |
 | Sea glass | 2 | Wave's Foot | Glassblower coat, Shell and sea glass lamp, Pond dye |
@@ -745,7 +746,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Music box | 3 | Sunk Ballroom; Humming Top | Singing Tower, Two Halves cage, Flock and 1 more |
 | Odd glove | 3 | Lost Property | Outfit piece |
 | Oil | 3 | Oiler | Boiler Suit boots, Slick shot, Pump and pipes and 19 more |
-| Old rail | 3 | Old Tramway | Rails, Turn-back rail, Station rail and 2 more |
+| Old rail | 3 | Old Tramway | Rails |
 | Salt crystal | 3 | Salt Flats | Salt fish |
 | Saltwort | 3 | Salt Flats | Steady potion, Root pie, Clearing bottle and 4 more |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |

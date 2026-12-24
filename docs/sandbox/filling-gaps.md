@@ -215,7 +215,7 @@ The weapons sheet says: *a small Biome has one fixed thing of its own, always, s
 |---|---|
 | **First chest** of a kind that you open in a World | **Surely** the thing in the table. If you own it already: the next in its circle ([undo water](gear-and-growing.md#6-undo-water)) that you do not own, or two Tunings to choose from |
 | **Each further one** of that kind in the same World | 1 in 5 for the next in the circle; otherwise an ordinary chest of its layer. With Luck |
-| **Not before its step** | A World made earlier gives the thing from the chests that nobody has opened yet |
+| **Not before its step** | If the World lacks the place, or you had opened the chest before the game had the thing: [what an old World lacks](finds.md#what-an-old-world-lacks) |
 | **Each player** has their own contents and their own count, as in all chests | |
 
 | Chest | First | Further ones, 1 in 5 | The first road, for comparison |
@@ -778,7 +778,7 @@ All three come only in their weather, so their special thing drops twice as ofte
 
 ### The seasons: bags, and one day more (row 93, step 8b)
 
-- **Season bags.** While one of the four Events runs, every Mob drops a small bag, 1 in 30, with Luck: *a pillow case, a paper cone, a mask box, a parcel*. In it: 1 of the season's 12 looks (8 in 20), one of its decorations (8 in 20), 5 dishes of the season (3 in 20), a joke (1 in 20: 1 coin, wrapped four times). All of it can also be made or bought, so nobody needs a bag: a look at the Sewing Table from 6 felt and 2 dyes, or from Hem for 35 Mobs' worth; a decoration at the Workbench from 10 timber, 2 felt and 1 dye, or from Peg for 10. Only while the season runs; what you have, you keep.
+- **Season bags.** While one of the four Events runs, every Mob drops a small bag, 1 in 30, with Luck: *a pillow case, a paper cone, a mask box, a parcel*. In it: 1 of the season's 12 looks (8 in 20), one of its decorations (8 in 20), 5 dishes of the season (3 in 20), a joke (1 in 20: 1 coin, wrapped four times). All of it can also be made or bought, so nobody needs a bag: a look at the Sewing Table from 6 felt and 2 dyes, or from Hem for 35 Mobs' worth; a decoration at the Workbench from 10 timber, 2 felt and 1 dye, or from Peg for 10 (60 coins). Only while the season runs; what you have, you keep.
 - **The 20 dishes.** Each does **exactly what one of our eight does** ([cooking](crafting-and-home.md#cooking-let-go-when-the-pan-sings)), never more: a season gives no strength. One dish at a time, 10 minutes, two portions, three if the pan sings. You know the five recipes while the season runs; whoever has cooked one keeps it.
 
 | Dish | Made from | Works like |
@@ -960,16 +960,37 @@ By the Game Designer, 2026-12-24, first guesses. In Blocks, wide × high, the sa
 
 | Size | The 16 pieces | Stations | Other placed things |
 |---|---|---|---|
-| **1 × 1** | chair ★, chest ★, lamp ★, candle, sink, platform (a Block's shape, not an object) | – | practice dummy ★, dinner bell ★, paper lantern ★, hook ★, every lamp but the lamp post, jar, planter |
+| **1 × 1** | chair ★, chest ★, lamp ★, candle, sink, platform (a Block's shape, not an object) | – | practice dummy ★, dinner bell ★, paper lantern ★, hook ★, every Popper ★, every lamp that is not named below, jar, planter |
 | **2 × 1** | table ★, bed ★, bench, shelf, desk, bath | Workbench ★, Sewing Table, Brewing Shelf, Dipping Tray, Joining Bench, Night Desk | notice board |
 | **1 × 2** | door ★, clock | Stove | mirror, Games Post |
 | **2 × 2** | wardrobe, piano | Forge 2 ★ and all later forges, Clock Bench, hand press | cage for small animals |
 | **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, group picture 4 × 3, wax statue up to 8 × 8 |
 
-- **Whatever has no size here or in its own sheet is 1 × 1.**
 - **All stand on the ground under their whole width,** but: shelf, notice board, mirror and pictures hang on a back wall; a paper lantern hangs from a Block; a hook and a door as in #59.
 - **From step 5 on** a lamp, a candle and a jar may also stand on a table, a desk or a shelf.
 - **You walk past all of it.** Nothing but a shut door stops you. A drawing may be a little larger than its Spots, as yours is.
+
+**Everything else that can be placed.** I went through all recipes, shops, prizes and finds. What is really 1 × 1 is named too, so a gap shows. **A new thing that can be placed gets its line here,** or a size in its own sheet; what has neither is a fault, not 1 × 1.
+
+| What | 1 × 1 | Larger |
+|---|---|---|
+| **Machines** | lever, button, all plates and eyes, ticker, float, pin, gates, beads, Gem Keyhole, punched card, plunger, Tune Jar, each end of a trip thread, bell chest | pump 2 × 1 · springboard 2 × 1 · trapdoor 2 × 1, held at its side · wind machine 2 × 2 · **Street Cannon** and crockery cannon 2 × 2 |
+| **To travel** | rail of any kind | cart of any kind 2 × 1, on a rail or under it · teleport lamp and home lamp 1 × 2 each · **telephone 2 × 3 each,** a booth you step into |
+| **Traps** | pin organ, steam valve, spring plate, spring trap, Hush trap, popper mine, paste flame, glue pot, ticking chest; the cracked shelf and the weak floor are Blocks | soot bellows 2 × 1 · oil barrel 1 × 2 · paint, rubber and coal drum 2 × 2 · bramble wheel 2 × 2 · hour weight and balloon weight 3 × 3 |
+| **Statues** | Doorstep Sitter, Nest | Heart and Light 1 × 2 · Mob 2 × 2, small Mobs drawn on a foot, large ones made smaller · clock-hand statue 2 × 6, you can climb it |
+| **Placed helpers** | Umbrella Stand, Button Tin, Cake, Sun Pot | Street Fire 2 × 1 · Reading Lamp 1 × 2 · Sharp Wheel 2 × 2 · Street Fountain 3 × 3 · on the wall: Lit Window 2 × 2, Roll Call and Stage Plan 2 × 1 |
+| **Vaults, benches** | Cold Box, salt crock | Costume Trunk 2 × 1 · Unmaking basin 2 × 1 · Night shelf 2 × 1 |
+| **Cue's stage** | Smoke Pot | Spotlight and Cardboard Hero 1 × 2 · Trapdoor 3 × 1 · footlights 3 × 1 · red curtain 3 × 4 · box seat 2 × 2 · the theatre 6 × 5. A prop of the second or third size takes the same Spots; only its drawing is larger |
+| **Games** | tee, buttonhole with its flag | kite peg 1 × 2 · practice target 1 × 2; the running one needs its 8 Spots free besides |
+| **On a wall** | wall clock, small bell, COME IN and SALE sign | boss trophy, Mob sign, poster and kite 2 × 2 · notebook page 3 × 2 · gem window 2 × 2 · flag 1 × 2 · curtain and banner 1 × 3 |
+| **For looks, on the ground** | music record, ship in a bottle, golf trophy, fireworks, Presto's hat, Lamp for Sharing, *Small Winter* | globe 1 × 2 · steering wheel and anchor 2 × 2 · stuffed Trundler 2 × 2 · umbrella tree 2 × 3 · the Keeper's chair 2 × 3 · numeral of a Falling Hour 2 × 3 |
+| **Party furniture** | wobbly chair, cake, balloons | long table 3 × 1 · paper chain between two Spots, as the lanterns on a string |
+| **Decorations of the seasons** | Striped Chair, Wind Chime, Carpet Beater, Grinning Lamp, Snowball Lamp, Paper Stars | Feather Bed, Window Box, Pillow Pile, Candle Row 2 × 1 · Garden Spinner, Painted Stranger, Cardboard Friend, Coat in a Coat, Mirror with a Face 1 × 2 · Roof Kite, Glowing Window, Stack of Parcels 2 × 2 · Wall of Masks 3 × 2 · Your Own Washing and Ribbon Line between two Spots, up to 8 apart |
+
+- **A rug** (also the picnic blanket and the carpet of footprints) is 3 × 1 and lies **on the Blocks. It takes no Spot:** furniture may stand on it.
+- **Perhaps' other house things** are as large as what they are: the clock that goes backwards as a clock, the late mirror as a mirror, the bath with feet as a bath, the window with another view as a gem window. The very small door is 1 × 1.
+- **Not in this table:** what a weapon puts down (Street Lamp, boxes, towers) belongs to that weapon; the great works have a place of their own; Blocks are Blocks.
+- **The size is the place it takes.** What a trap throws, and how far, stays as in [the traps in numbers](living-world.md#the-traps-in-numbers).
 
 16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
 
