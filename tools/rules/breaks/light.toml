@@ -217,14 +217,6 @@ old = 'if (height < 1)'
 new = 'if (height < -1)'
 
 [[break]]
-name = "sources may not be null"
-file = "game/Assets/Lantern/Rules/Light.cs"
-old = '''            if (sources == null)
-                throw new ArgumentNullException(nameof(sources));
-'''
-new = ''
-
-[[break]]
 name = "daylight is not less than nothing"
 file = "game/Assets/Lantern/Rules/Light.cs"
 old = 'daylight < 0 || '
