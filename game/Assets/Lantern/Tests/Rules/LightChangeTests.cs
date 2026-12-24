@@ -57,6 +57,67 @@ namespace Lantern.Tests.Rules
             Assert.LessOrEqual(worked.Height, 29);
         }
 
+        // A lampcap, a Block beside it, and a way up that starts only at a corner of the two. With the Block gone the
+        // light squeezes past there, and goes further from the dug Spot than the light at that Spot itself could.
+        [Test]
+        public void LightThatNewlyGetsPastACornerIsWorkedOutToItsEnd()
+        {
+            World world = Stones(59);
+            foreach (Spot air in new[] { new Spot(40, 30), new Spot(41, 31), new Spot(41, 32), new Spot(41, 33) })
+                world[air] = default;
+            var light = new Light(world);
+            var lampcap = new[] { LightSource.Lampcap(Middle) };
+            light.Update(new Spot(0, 0), 80, 60, lampcap, 0);
+            Assert.AreEqual(0, light[new Spot(41, 33)]);
+
+            world[new Spot(41, 30)] = default;
+            light.Update(new Spot(0, 0), 80, 60, lampcap, 0);
+
+            Assert.AreEqual(6, light[new Spot(41, 33)]);
+        }
+
+        [Test]
+        public void ABackWallTakenAwayInTheDarkLetsTheSkyInAtOnce()
+        {
+            World world = Stones(59);
+            world[Middle] = default(Block).Walled(WallKind.Stone);
+            var light = new Light(world);
+            light.Update(new Spot(0, 0), 80, 60, Nothing, Light.DaylightInTheBright);
+            Assert.AreEqual(0, light[Middle]);
+
+            world[Middle] = default;
+            light.Update(new Spot(0, 0), 80, 60, Nothing, Light.DaylightInTheBright);
+
+            Assert.AreEqual(60, light[Middle]);
+        }
+
+        // A change that lights or darkens only what is round the named rectangle is nothing to draw anew.
+        [Test]
+        public void AChangeThatStaysOutsideTheNamedRectangleGivesAnEmptyOne()
+        {
+            var light = new Light(new World(80, 60));
+            light.Update(Middle, 1, 1, new[] { LightSource.Lampcap(new Spot(29, 30)) }, 0);
+
+            var worked = light.Update(Middle, 1, 1, Nothing, 0);
+
+            Assert.AreEqual((0, 0), (worked.Width, worked.Height));
+        }
+
+        [TestCase(1, 0, 40, 30)]
+        [TestCase(0, 1, 40, 30)]
+        [TestCase(0, 0, 41, 30)]
+        [TestCase(0, 0, 40, 31)]
+        public void ARectangleThatMovedOrGrewInOneWayIsWorkedOutAnew(int x, int y, int width, int height)
+        {
+            var light = new Light(new World(80, 60));
+            var lamp = new[] { LightSource.Lamp(Middle) };
+            light.Update(new Spot(0, 0), 40, 30, lamp, 0);
+
+            var worked = light.Update(new Spot(x, y), width, height, lamp, 0);
+
+            Assert.AreEqual((new Spot(x, y), width, height), worked);
+        }
+
         [Test]
         public void APlacedBlockTakesItsShadowWithIt()
         {
@@ -273,6 +334,12 @@ namespace Lantern.Tests.Rules
 
                 var worked = light.Update(corner, width, height, sources.Select(s => s.Source), daylight);
 
+                if (worked.Width != 0 || worked.Height != 0)
+                {
+                    Assert.IsTrue(worked.Width > 0 && worked.Height > 0 && worked.Corner.X >= corner.X && worked.Corner.Y >= corner.Y
+                        && worked.Corner.X + worked.Width <= corner.X + width && worked.Corner.Y + worked.Height <= corner.Y + height,
+                        $"seed {seed}, step {step}: {worked} is not inside the named rectangle");
+                }
                 int[,] slow = Slowly(world, sources, daylight, SkyFrom, glow);
                 var now = new int[width, height];
                 for (int y = 0; y < height; y++)
@@ -351,7 +418,7 @@ namespace Lantern.Tests.Rules
                 {
                     Block block = world[new Spot(x, y)];
                     bool open = block.Kind == BlockKind.None || block.IsOff;
-                    int glows = block.Kind == BlockKind.None ? 0 : glow(block.Kind);
+                    int glows = glow(block.Kind);
                     take[x, y] = open || glows > 0 ? 10 : 50;
                     if (glows > 0)
                         level[x, y] = 10 * glows + 10;

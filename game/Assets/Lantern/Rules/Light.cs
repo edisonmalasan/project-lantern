@@ -73,7 +73,7 @@ namespace Lantern.Rules
             glow = new int[kinds.Length];
             foreach (BlockKind kind in kinds)
             {
-                int reach = kind == BlockKind.None || glowOf == null ? 0 : glowOf(kind);
+                int reach = glowOf == null ? 0 : glowOf(kind);
                 if (reach < 0 || reach > MostReach)
                     throw new ArgumentOutOfRangeException(nameof(glowOf), reach, "Light reaches 0 to 32 Blocks.");
                 glow[(int)kind] = reach == 0 ? 0 : (reach + 1) * Air;
@@ -244,17 +244,14 @@ namespace Lantern.Rules
         }
 
         // Something changed at a Spot. All marks are made before anything is worked out again, so level still holds
-        // the old light: any light that came past here before, or can now, is no stronger than the brightest old one
-        // on this Spot and the eight round it, or what newly shines here. So much light goes only so far.
+        // the old light. What came through here before, or can now, is no stronger than the old light on this Spot
+        // (coming into it takes the same whatever is in it) or what newly shines here, and so much goes only so far.
         private void Mark(int i, int shines)
         {
-            int x = i % across, y = i / across, most = shines;
-            for (int b = Math.Max(y - 1, 0); b <= Math.Min(y + 1, up - 1); b++)
-                for (int a = Math.Max(x - 1, 0); a <= Math.Min(x + 1, across - 1); a++)
-                    most = Math.Max(most, level[b * across + a]);
+            int x = i % across, y = i / across, most = Math.Max(shines, level[i]);
             if (most == 0)
                 return;
-            // One further, for light that starts beside this Spot and goes slantwise past it.
+            // One further, for light that passes this Spot's corner from the Spot beside it.
             int far = (most - 1) / Air + 1;
             fromX = Math.Min(fromX, Math.Max(x - far, 0));
             fromY = Math.Min(fromY, Math.Max(y - far, 0));

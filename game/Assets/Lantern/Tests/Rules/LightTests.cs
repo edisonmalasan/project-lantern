@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -131,6 +132,47 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OfTwoLightsOnOneSpotTheStrongerShinesWhicheverComesFirst()
+        {
+            var lamp = LightSource.Lamp(Middle);
+            var lampcap = LightSource.Lampcap(Middle);
+
+            Assert.AreEqual(10, Worked(new World(80, 60), lamp, lampcap)[new Spot(52, 30)]);
+            Assert.AreEqual(10, Worked(new World(80, 60), lampcap, lamp)[new Spot(52, 30)]);
+        }
+
+        [TestCase(28, 30)]
+        [TestCase(52, 30)]
+        [TestCase(40, 18)]
+        [TestCase(40, 42)]
+        public void ALampTwelveBlocksOffOnAnySideReachesIn(int x, int y)
+        {
+            var light = new Light(new World(80, 60));
+
+            light.Update(Middle, 1, 1, new[] { LightSource.Lamp(new Spot(x, y)) }, 0);
+
+            Assert.AreEqual(10, light[Middle]);
+        }
+
+        // Further than a lamp: a long tunnel with one opening to the sky, and glow from a Block far off.
+        [Test]
+        public void DaylightAndGlowThatReachFurtherThanALampAreSeenFromAsFar()
+        {
+            World world = GroundUpTo(59);
+            for (int x = 10; x <= 35; x++)
+                world[new Spot(x, 30)] = new Block(BlockKind.None, wall: x == 10 ? WallKind.None : WallKind.Stone);
+            var sky = new Light(world);
+            sky.Update(new Spot(35, 30), 1, 1, new LightSource[0], 32);
+            Assert.AreEqual(60, sky[new Spot(35, 30)]);
+
+            var far = new World(80, 60);
+            far[new Spot(10, 30)] = new Block(BlockKind.Timber);
+            var glow = new Light(far, glowOf: kind => kind == BlockKind.Timber ? 20 : 0);
+            glow.Update(new Spot(28, 30), 1, 1, new LightSource[0], 0);
+            Assert.AreEqual(30, glow[new Spot(28, 30)]);
+        }
+
+        [Test]
         public void ALampOutsideTheNamedRectangleStillLightsIt()
         {
             var light = new Light(new World(80, 60));
@@ -178,11 +220,11 @@ namespace Lantern.Tests.Rules
         {
             var light = new Light(new World(80, 60));
 
-            light.Update(new Spot(0, 0), 80, 60, new[] { LightSource.Lamp(new Spot(-1, 30)), LightSource.Lamp(new Spot(80, 30)) }, 0);
+            var outside = new[] { new Spot(-1, 30), new Spot(80, 30), new Spot(40, -1), new Spot(40, 60) };
+            light.Update(new Spot(0, 0), 80, 60, outside.Select(LightSource.Lamp), 0);
 
-            Assert.AreEqual(0, light[new Spot(0, 30)]);
-            Assert.AreEqual(0, light[new Spot(79, 30)]);
-            Assert.AreEqual(0, light[new Spot(79, 29)]);
+            foreach (Spot beside in new[] { new Spot(0, 30), new Spot(79, 30), new Spot(40, 0), new Spot(40, 59) })
+                Assert.AreEqual(0, light[beside], beside.ToString());
         }
 
         [Test]
