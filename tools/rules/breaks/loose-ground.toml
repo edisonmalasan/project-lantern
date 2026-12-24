@@ -1,0 +1,125 @@
+[[break]]
+name = "only from a Spot that is empty"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'if (!IsEmpty(world, emptied, objects))'
+new = 'if (false)'
+
+[[break]]
+name = "an object counts as ground"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = '(objects == null || objects.IsFree(spot))'
+new = 'true'
+
+[[break]]
+name = "a Block that is switched off is still there"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'world[spot].Kind == BlockKind.None'
+new = '!world[spot].CarriesFeet'
+
+[[break]]
+name = "it falls all the way"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'landing--;'
+new = 'break;'
+
+[[break]]
+name = "only what falls comes down"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = '!BlockType.Of(block.Kind).Falls'
+new = 'block.Kind == BlockKind.None || block.Kind == BlockKind.Frame'
+
+[[break]]
+name = "rubble falls"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'falls: true'
+new = 'falls: false'
+
+[[break]]
+name = "a Block that is switched off stays"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = '|| block.IsOff '
+new = '|| false '
+
+[[break]]
+name = "a protected Spot stays"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'isProtected != null && isProtected(spot)'
+new = 'false'
+
+[[break]]
+name = "16 at most are one piece"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'Largest = 16'
+new = 'Largest = 17'
+
+[[break]]
+name = "the next piece lands on the one below"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'landing + first'
+new = 'landing'
+
+[[break]]
+name = "the next piece starts where the one below ends"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'emptied.Y + 1 + first'
+new = 'emptied.Y + 1'
+
+[[break]]
+name = "a slope falls as a full Block"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'block.Shape == BlockShape.Half ? BlockShape.Half : BlockShape.Full'
+new = 'block.Shape'
+
+[[break]]
+name = "a half Block stays half"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'BlockShape.Half ? BlockShape.Half :'
+new = 'BlockShape.Half ? BlockShape.Full :'
+
+[[break]]
+name = "the wall stays where it is"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'shape, WallKind.None, block.Marks'
+new = 'shape, block.Wall, block.Marks'
+
+[[break]]
+name = "who put it there is kept"
+file = "game/Assets/Lantern/Rules/LooseGround.cs"
+old = 'WallKind.None, block.Marks'
+new = 'WallKind.None, 0'
+
+[[break]]
+name = "what stands on the ground keeps its Block"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'on.Type.Hold is Hold.Ground or Hold.GroundAndAbove'
+new = 'false'
+
+[[break]]
+name = "a door keeps its Block"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'Hold.Ground or Hold.GroundAndAbove'
+new = 'Hold.Ground'
+
+[[break]]
+name = "a hook on a Block keeps it"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'on.Type.Hold == Hold.Anything && !HasWall(on.Spot)'
+new = 'false'
+
+[[break]]
+name = "a hook on the wall keeps nothing"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '&& !HasWall(on.Spot)'
+new = '&& true'
+
+[[break]]
+name = "what lies in a Block keeps it"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'inside.Kind != ObjectKind.PipeMouth'
+new = 'false'
+
+[[break]]
+name = "a pipe mouth keeps nothing"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'inside.Kind != ObjectKind.PipeMouth'
+new = 'true'

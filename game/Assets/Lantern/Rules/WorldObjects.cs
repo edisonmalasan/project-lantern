@@ -320,6 +320,17 @@ namespace Lantern.Rules
             };
         }
 
+        /// <summary>For LooseGround: a Block that something stands on, or that has something lying in it, stays.</summary>
+        internal bool Keeps(Spot block)
+        {
+            WorldObject inside = this[block], on = this[Up(block, 1)];
+            if (inside != null && inside.Kind != ObjectKind.PipeMouth)
+                return true;
+            return on != null && on != inside
+                && (on.Type.Hold is Hold.Ground or Hold.GroundAndAbove
+                    || on.Type.Hold == Hold.Anything && !HasWall(on.Spot));
+        }
+
         private bool HasWall(Spot spot) => world[spot].Wall != WallKind.None;
         private bool IsGround(Spot spot) => world[spot].CarriesFeet;
         private bool IsSolid(Spot spot) => world[spot].IsSolid;
