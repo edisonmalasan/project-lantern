@@ -31,6 +31,18 @@ A creature is ready to be drawn when the answer to all seven is yes. A boss must
 
 These stay as they are: [the colours that belong to warnings](../design-system/README.md#red-pink-violet-and-orange-in-lands-and-creatures); no white oval eyes in a dark mask (the players' face); no blood, no real peoples or religions; nothing that makes somebody name another game first; bodies made of parts that can be moved one by one. **Families may share how they move, but no longer how they look.** If a shared body makes a creature plain, it gets its own.
 
+## Never one theme again
+
+Added on 2026-12-25 after the first draft of all lands. Each idea was good, but nearly every creature had become **an everyday thing that got up and walks**: a pail, a violin, a nutcracker, false teeth, a keg. That is one theme for the whole World, only a funny one instead of a dark one, and it is what the user's [first order](variety.md) was against.
+
+1. **Things that come alive are one kind among many:** at most one in six of all Mobs, at most two in one land. The Sunk City, the Meadow and the Lost Coat may have more, for it is their nature; the Picnic is food.
+2. **Every large land has living creatures of flesh, leaf or shell in the majority,** and among its Mobs at least five different kinds out of: beast, bird, insect or spider, fish or sea creature, serpent or worm, plant or fungus, slime, undead, people, demon, giant, elemental, magical being, machine.
+3. **A beast that never existed is the best answer to "too plain".** Not a crab with a violin on its back and not a violin instead of a crab, but an animal that nature forgot to make: another number of legs, another way to breathe, to hunt, to hide, to carry its young. Made of its land means grown there, not put together from goods.
+4. **Moods within a land:** at least two Mobs you are really afraid of or in awe of, and at most two that are mainly a joke. Question 5's tiny joke is allowed, no longer asked for. A game in which everything winks is not exciting.
+5. **Mini bosses and bosses:** at least two in three are living creatures: something you would tell a friend about because it was huge, fast or terrible, and then perhaps also funny.
+
+**The test:** write the kinds of a land's Mobs in one row. If somebody could guess from the row which land it is, and no two rows look alike, it is right.
+
 ## Mini bosses and bosses
 
 - **Every land has at least one mini boss of its own,** met by walking about there, not only in an Event. It has its own place, one move nobody else has, and one find that only it gives.

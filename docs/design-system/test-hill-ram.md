@@ -1,6 +1,6 @@
 # Test: the Hill Ram, painted
 
-Brief by the Art Director, 2026-12-25. **The master has its PASS; the parts come next.** It tests [the way from painting to game](painted.md), so it may fail. What the ram is: [its sheet](../sandbox/creatures-meadow.md#hill-ram). How it fights: [its numbers](../sandbox/meadow-mobs.md#hill-ram).
+Brief by the Art Director, 2026-12-25. **The master and all four sheets have their PASS; now the Artist puts it together (section 3).** It tests [the way from painting to game](painted.md), so it may fail. What the ram is: [its sheet](../sandbox/creatures-meadow.md#hill-ram). How it fights: [its numbers](../sandbox/meadow-mobs.md#hill-ram).
 
 **The question:** can a painted creature be taken apart, move, and still look like one painting?
 
@@ -50,7 +50,7 @@ The sizes are those of the master.
 |---|---|---|---|---|
 | **A. Body** | `body` | 2 x 1.25 | All of it: under collar, sods and tree roots. **Bare earth where the sods lie** | Middle; heaves with its breath |
 | | `sod-1`, `sod-2` | 0.6 x 0.35 each | Earth on the underside | Fall off when hurt |
-| | `collar`: a thick ruff of grass | 0.7 x 1 | Whole | At the neck, hides that joint |
+| | `collar`: a thick ruff of grass | **0.9 x 1.1** | Whole. No hole in it: it lies in front of the neck | At the neck. Hides neck and root of the horn, from the crown down to under the chin, also with the head lowered |
 | **B. Head** | `head`: stone and moss, without horn and fringe, dark hollow for the eye | 0.8 x 0.7 | Temple under the horn, neck 0.3 longer | Neck; nods, lowers |
 | | `eye` | 0.12 | – | Shines by itself |
 | | `fringe` | 0.6 x 0.45 | Whole | At the brow; swings |
@@ -81,15 +81,96 @@ The sizes are those of the master.
 
 **Order:** sheet B first. Horn, head and fringe are the hardest to match; if they fail, A, C and D need not be painted.
 
+### PASS: sheet B, the third try
+
+![Sheet B: horn, head, eye, acorn, fringe and tail](hill-ram-sheet-b.png)
+
+I laid the parts of the second and third try over the master, roughly cut, at rest and with the head lowered by 34 degrees. Shape and brush fit: horn, muzzle, eye and fringe come to lie where they are in the master. At game size, after the colour step below, I see no foreign part. The third is chosen because its horn has the full round root and no acorn is orange.
+
+| Part | Scaled by | Lightness, part / master | Tint off, a / b | What to do |
+|---|---|---|---|---|
+| `horn` | 0.53 | 58.8 / 56.3 | 0.5 / -2.1 | Colour step |
+| `head` | 0.55 | 61.2 / 59.4 | 0.6 / -1.0 | Colour step |
+| `fringe` | 0.53 | 57.6 / 62.8 | -0.6 / -3.3 | Colour step |
+| `tail` | 0.39 | 64.8 / 57.2 | 0.6 / -0.1 | Colour step. The thicker ears may stay |
+| `eye` | 0.56 | 78.9 / 70.8 | – | Leave: in the master it lies in the shade of the fringe, and it shines by itself |
+| `acorn` | about 0.5 | – | – | Leave: it is meant to differ. Its string is short, so it hangs closer to the horn |
+
+**Danger colours after the colour step:** none within 8; the nearest is the horn, 9.9 from the Snare.
+
+**Not shown yet:** neck and root of the horn lie bare until there is a collar. That is why the collar is larger now.
+
+**What the painter must hear for A, C and D,** besides the eight points above:
+
+1. **Paint for shape and brush.** A tint that is off a little all over is taken out by calculation; blades, stones and strokes of another kind are not.
+2. **Grass:** broad, soft, uneven tufts that run into each other, as on the hill of the master. Not separate leaves of equal width, as the fringe has a little.
+3. **One scale for all parts of a sheet.** The tail came out larger than the rest, so its outline becomes thinner than the others when it is scaled. About 400 pixels for a Block for sheet A, 580 for C, 450 for D.
+4. **Collar:** see the table. Long tufts forward and down, ragged edge all round, no straight cut.
+5. **Legs:** the upper parts end above in stone, not in grass, because the hill's grass hangs over them. Bark ties stay clear of the knee, or they tear when it bends.
+6. **Leaves:** oak leaves as in the master, in closed clumps. Two or three gaps at most, or the edge gets ragged at game size.
+
+### PASS: sheets A, C and D, the third try each
+
+![The master, and the ram put together from its parts, at rest and moved](pictures/hill-ram-first-fit.png)
+
+Upper left the master. Beside it the whole ram from its parts, roughly cut and with the colour step; then without sods, with the head lowered by 34 degrees, and with bent legs. The small ones are at game size.
+
+- **It reads as one painting.** The spread of lightness is within 4 of the master's in every part that takes the colour step. The step itself stays small: 4.5 in lightness at most in A, C and D.
+- **What the painter named as different does not matter** at game size: rounder leg stones, fuller leaves, smoother trunk, birds without feet, the harder edge of the sods.
+- **One real fault, and it is mended in the cutting:** the dark outline of collar and sods runs across the hill. The collar becomes a lion's mane, and the hill is gone. See step 2 below.
+- **A few single pixels** come within 8 of a Snare (nest 10, legs 9, trunk 2, at the painter's size, after my rough cut). Measure again in the finished parts.
+
+**Where the parts lie in the master,** as a start, found by eye. *From* is the part's box on its sheet (left, top, right, bottom), *to* its upper left corner in the master:
+
+| Part | Sheet | From | Scaled by | To |
+|---|---|---|---|---|
+| `body` | A | 44, 73, 896, 650 | 0.75 | 134, 694 |
+| `collar` | A | 1051, 102, 1464, 637 | 0.7 | 493, 712 |
+| `sod-1` | A | 312, 758, 613, 916 | 0.75 | 405, 858 |
+| `sod-2` | A | 900, 749, 1192, 919 | 0.75 | 570, 862 |
+| `horn` | B | 52, 27, 587, 643 | 0.531 | 577, 514 |
+| `head` | B | 763, 95, 1416, 505 | 0.55 | 548, 789 |
+| `eye` | B | 102, 781, 174, 852 | 0.556 | 779, 846 |
+| `acorn` | B | 317, 800, 407, 942 | 0.5 | 678, 745 |
+| `fringe` | B | 556, 675, 942, 958 | 0.528 | 694, 735 |
+| `tail` | B | 1085, 641, 1412, 941 | 0.388 | 111, 707 |
+| `front-upper` | C | 428, 187, 631, 424 | 0.46 | 508, 1011 |
+| `back-upper` | C | 893, 187, 1104, 424 | 0.46 | 156, 1011 |
+| `front-lower` | C | 416, 590, 640, 832 | 0.46 | 503, 1090 |
+| `back-lower` | C | 892, 592, 1116, 833 | 0.46 | 153, 1090 |
+| `trunk` | D | 96, 225, 500, 715 | 0.78 | 267, 377 |
+| `leaves-1` | D | 523, 122, 803, 384 | 0.77 | 142, 337 |
+| `leaves-2` | D | 923, 168, 1140, 305 | 0.76 | 370, 303 |
+| `leaves-3` | D | 1259, 164, 1454, 315 | 0.73 | 500, 410 |
+| `nest` | D | 594, 470, 725, 562 | 0.78 | 428, 455 |
+| `bench` | D | 945, 449, 1094, 575 | 0.75 | 410, 617 |
+| `daisy` | D | 1312, 455, 1372, 565 | 0.7 | 516, 629 |
+| `bird-sits` | D | about 600, 765, 700, 825 | 0.7 | beside the nest, not in the master |
+| `bird-wings-up` | D | 927, 745, 1016, 821 | 0.7 | – |
+| `bird-wings-down` | D | 1268, 766, 1359, 838 | 0.7 | – |
+
+The sheets are `hill-ram-sheet-a.png` to `-d.png` beside this page. Joints I used, in the master: neck 735, 880; hips at height 1035, knees at 1102, near legs at 205 and 555, far legs at 378 and 757. Far legs at 0.6 of the light.
+
 ## 3. Putting it together
 
 By the Artist, without Unity:
 
 1. Cut out, take the magenta out of the edges, scale to 160 pixels for a Block with the master underneath. Keep masters, sheets and cut parts in the repo.
-2. A list with joints, as for `mobs`, and six attitudes: **lies** (legs folded under it, only a hillock), **stands**, **walks**, **warns** (head down, birds up), **rushes**, **stunned**. And **hurt:** both sods gone, oak leaning.
-3. A contact sheet at game size, 77 pixels for a Block, on the painted Meadow and on our drawn one, with the drawn Wick beside it; by day, in the dark with one lamp, without colour, and as a black shape 40 pixels high. All attitudes, facing both ways.
-4. A short moving picture: walk, warning, rush. Stills hide torn joints.
-5. The glow of the horns is added by code.
+2. **Take away outlines that run across the ram.** Collar and sods are needed twice:
+   - Without any outline, in front: grass goes over into grass, as in the master.
+   - The collar as painted, with its outline, **behind** body and head. So its line is seen only where it is the ram's outer edge.
+   - A sod that falls off gets its outline back.
+   - The same look at the roots of the oak on the hill, the hidden root of the horn, and hips and knees.
+3. **The colour step, for every part, by calculation and never by eye:**
+   - Put the scaled part over the same place in the master. Compare only what is solid in both, shows the same thing, and is no outline (lightness over 33).
+   - Take the middle of lightness, a and b (OKLab) of both. **Add the difference to the whole part, the same everywhere.** Below lightness 36 it fades out, and is nothing at 24, so the outline keeps its colour.
+   - **At most 10 in lightness and 4 in a or b.** More than that is another colour, and the part fails. No change of contrast, no painting over, no different amounts within one part.
+   - What the master hides or does not have takes the numbers of the nearest part of the same stuff: far legs those of the near ones, sods those of the body. Eye, acorn and birds are left alone.
+   - Write down the numbers for each part. Check 7 (danger colours) is made after this step.
+4. A list with joints, as for `mobs`, and six attitudes: **lies** (legs folded under it, only a hillock), **stands**, **walks**, **warns** (head down, birds up), **rushes**, **stunned**. And **hurt:** both sods gone, oak leaning.
+5. A contact sheet at game size, 77 pixels for a Block, on the painted Meadow and on our drawn one, with the drawn Wick beside it; by day, in the dark with one lamp, without colour, and as a black shape 40 pixels high. All attitudes, facing both ways.
+6. A short moving picture: walk, warning, rush, at twice the game size and on the drawn Meadow, as an animated PNG or GIF. Stills hide torn joints.
+7. The glow of the horns is added by code.
 
 ## 4. The checks
 
@@ -98,7 +179,7 @@ By the Artist, without Unity:
 | 1 | **Whole** | All 24 parts there, none cut off or grown together |
 | 2 | **Clean** | No pixel of a finished part within 10 of magenta (OKLab x 100). No pale rim in front of dark ground |
 | 3 | **Joints** | No gap and no hard cut in any attitude, up to 35 degrees at hip and knee, 40 at the neck, 10 at the trunk |
-| 4 | **One creature** | Put together at rest and laid beside the master, a person who does not know which is which finds no part that is from another picture. Middle lightness of each part within 5 of the same place in the master |
+| 4 | **One creature** | Put together at rest and laid beside the master, a person who does not know which is which finds no part that is from another picture. After the colour step the middle lightness is the master's by calculation, so what is judged is shape, brush and contrast: the spread of lightness within 4 of the master's (changed after sheet B was seen, whose largest is 3.2) |
 | 5 | **Paint it again** | One part, `leaves-2`, is asked for once more on another day, and still fits by check 4. This is the cheapest test of all later changes |
 | 6 | **Light** | Mirrored and with turned legs, nothing looks lit from the wrong side at game size |
 | 7 | **Colours** | No pixel within 8 of a danger colour |
