@@ -48,6 +48,98 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(new[] { 60, 60, 50, 40, 30, 20, 10, 0 }, along);
         }
 
+        // A Block takes five times what air takes, when the light leaves it. So the first Block of ground is lit like
+        // the air over it, and what is behind sinks into the dark.
+        [Test]
+        public void RightUnderALampTwoBlocksOfGroundShowAndAGlimpseOfTheThird()
+        {
+            Light light = Worked(GroundUpTo(29), LightSource.Lamp(Middle));
+
+            Assert.AreEqual(new[] { 60, 60, 60, 20, 0 }, Down(light, 40, from: 30, to: 26));
+        }
+
+        [Test]
+        public void GroundFurtherFromTheLampShowsOnlyItsFirstBlock()
+        {
+            Light light = Worked(GroundUpTo(22), LightSource.Lamp(Middle));
+
+            Assert.AreEqual(new[] { 60, 50, 0 }, Down(light, 40, from: 23, to: 21));
+        }
+
+        [Test]
+        public void BehindAWallOfOneBlockItIsDimmer([Values] BlockShape shape)
+        {
+            Light light = Worked(WithWall(43, new Block(BlockKind.Stone, shape)), LightSource.Lamp(Middle));
+
+            Assert.AreEqual(50, light[new Spot(44, 30)]);
+            Assert.AreEqual(40, light[new Spot(45, 30)]);
+        }
+
+        [Test]
+        public void ABlockThatIsSwitchedOffTakesWhatAirTakes()
+        {
+            Light on = Worked(WithWall(46, new Block(BlockKind.Stone)), LightSource.Lamp(Middle));
+            Light off = Worked(WithWall(46, new Block(BlockKind.Stone).Switched(true)), LightSource.Lamp(Middle));
+
+            Assert.AreEqual(20, on[new Spot(47, 30)]);
+            Assert.AreEqual(60, off[new Spot(47, 30)]);
+        }
+
+        [Test]
+        public void ABackWallTakesNothingSoALampReachesAsFarInACellar()
+        {
+            var world = new World(80, 60);
+            for (int y = 0; y < 60; y++)
+                for (int x = 0; x < 80; x++)
+                    world[new Spot(x, y)] = default(Block).Walled(WallKind.Stone);
+
+            Light light = Worked(world, LightSource.Lamp(Middle));
+
+            Assert.AreEqual(10, light[new Spot(52, 30)]);
+            Assert.AreEqual(0, light[new Spot(53, 30)]);
+        }
+
+        // A corridor in solid stone, and at its end one Spot of air that touches it only at a corner.
+        [Test]
+        public void LightDoesNotSlipBetweenTwoBlocksThatTouchAtACorner()
+        {
+            World world = GroundUpTo(59);
+            for (int x = 40; x <= 48; x++)
+                world[new Spot(x, 30)] = default;
+            world[new Spot(49, 31)] = default;
+
+            Assert.AreEqual(0, Worked(world, LightSource.Lamp(Middle))[new Spot(49, 31)]);
+
+            world[new Spot(48, 31)] = default;
+            Assert.AreEqual(36, Worked(world, LightSource.Lamp(Middle))[new Spot(49, 31)], "with one corner open");
+        }
+
+        /// <summary>Stone from the bottom up to this row.</summary>
+        private static World GroundUpTo(int top)
+        {
+            var world = new World(80, 60);
+            for (int y = 0; y <= top; y++)
+                for (int x = 0; x < 80; x++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            return world;
+        }
+
+        private static World WithWall(int x, Block block)
+        {
+            var world = new World(80, 60);
+            for (int y = 0; y < 60; y++)
+                world[new Spot(x, y)] = block;
+            return world;
+        }
+
+        private static List<int> Down(Light light, int x, int from, int to)
+        {
+            var values = new List<int>();
+            for (int y = from; y >= to; y--)
+                values.Add(light[new Spot(x, y)]);
+            return values;
+        }
+
         private static Light Worked(World world, params LightSource[] sources) => Worked(world, 0, sources);
 
         /// <summary>The whole World worked out.</summary>
