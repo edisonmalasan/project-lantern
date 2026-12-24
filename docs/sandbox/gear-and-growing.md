@@ -287,7 +287,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | **Tam, by hand** | Two simple Accessories | none | 40 Mobs' worth: 160, 240, 360, 520, 760, 1,120, 1,600, 2,320 from stage 1 to 8 |
 | **Joining Bench** | Everything in a tree, three or four parts at once too, and any two simple ones | 4 for each join | 10 Mobs' worth for each simple Accessory that is new in this join: 40, 60, 90, 130, 190, 280, 400, 580 |
 
-- **Two Tunings, one place:** you choose which of the two stays, before you say yes.
+- **Two Tunings, one place:** the first thing's Tuning counts, so you choose by which one you put in first. The other's comes back when they are taken apart.
 - Undo water takes the last join apart: the parts and the bars come back, **not the coins.**
 - For the Programmer: a thing with a list of parts. No joined thing has code of its own, except the last of each tree.
 

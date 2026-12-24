@@ -439,8 +439,8 @@ The Joining Bench and the Clock Bench open the same page with another tab: **Joi
 
 - Every row says **where the part is, or where it comes from**, if you know it. So the tree is also a list of wishes.
 - Only the join you can do now has a button. What you wear may be joined without taking it off; sets follow by themselves (section 2).
-- **Before you say yes** it names what is new and what gets lost, such as the second Tuning.
-- **Which Tuning stays:** you choose one of the two.
+- **Before you say yes** it names what is new and what stops counting, such as the second Tuning.
+- **Which Tuning counts:** the first thing's, so you choose by which one you put in first. The other's comes back when they are taken apart.
 - **At the Clock Bench** the line reads *"Costs 4 Blue Copper."* and there are no coins in it. At Tam's: *"Costs 520 coins."* and no bars.
 
 ### Undo water (step 8a)
@@ -1169,7 +1169,7 @@ An exchange of two whole groups of buttons makes no new clash. Whatever is more 
 - **Producer:** the plain Event bar already in step 2. Changes 5 to 9 above touch other sheets. No list of strangers' servers without the user.
 - **Lead Programmer:** the twelve questions in section 6; the typed address in plain letters; watching.
 - **Game Director:** Teams outside the ring with a yes from everybody.
-- **Game Designer:** One Wick and Empty Hands together? Which Tuning stays when joining? Change 6, 7, 8. **"Spring" in the gear sheet:** the recipes know a *bed spring*, a *tight spring* and a *pale spring*, but no plain one. Without the right name "What is this for?" cannot answer.
+- **Game Designer:** One Wick and Empty Hands together? Change 6, 7, 8. **"Spring" in the gear sheet:** the recipes know a *bed spring*, a *tight spring* and a *pale spring*, but no plain one. Without the right name "What is this for?" cannot answer.
 - **Level Designer:** use instead of the Tether to lay threads; five more seed pairs.
 - **Artist and Art Director:** four more lamps, six flame shapes, eight eyes, tops and coats; cages that fit round every lamp; four channels, four Teams' pictures, five shelf shapes, all white and clear at 36.
 - **Writer:** every sentence in quotes; the 27 names of paints; the names of the switches; *Lamp, Whole, Plain, Gone*; *Next, Strength, Looks*.
