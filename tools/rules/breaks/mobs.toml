@@ -16,14 +16,14 @@ new = 'speed: 3, warning: 0.5f'
 [[break]]
 name = "the Downpipe does not walk"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = ', walks: false)'
+old = ', moves: MobMoves.Pipes)'
 new = ')'
 
 [[break]]
 name = "a body is as wide as the Mob, not as its Spots"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = 'at.Y + Height / 2f, Width, Height)'
-new = 'at.Y + Height / 2f, Columns, Height)'
+old = 'at.Y + Lift + Height / 2f, Width, Height)'
+new = 'at.Y + Lift + Height / 2f, Columns, Height)'
 
 [[break]]
 name = "in the dark it sees half as far again"
@@ -106,8 +106,8 @@ new = 'if (from.X < -10000)'
 [[break]]
 name = "a Mob that nothing carries falls first"
 file = "game/Assets/Lantern/Rules/MobWalking.cs"
-old = 'while (!IsCarried(world, mob, stands) &&'
-new = 'while (stands.Y < 0 &&'
+old = 'while (!IsCarried(world, mob, from) &&'
+new = 'while (from.Y < 0 &&'
 
 [[break]]
 name = "a player in the air is met where they land"
@@ -294,14 +294,14 @@ new = '                near++;'
 [[break]]
 name = "a walking Mob appears on ground"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'MobWalking.CanStand(world, mob, at) :'
-new = 'true :'
+old = 'MobMoves.Walks => MobWalking.CanStand(world, mob, at),'
+new = 'MobMoves.Walks => true,'
 
 [[break]]
 name = "no Downpipe at a shut mouth"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = ': !PipeMouths.IsShut(world, at))'
-new = ': true)'
+old = '_ => !PipeMouths.IsShut(world, at)'
+new = '_ => true'
 
 [[break]]
 name = "every 15 s on the lit surface"

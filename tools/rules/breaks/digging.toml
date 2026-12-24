@@ -19,14 +19,14 @@ new = '''            {
 [[break]]
 name = "QA 3a: a body reaches up by its height"
 file = "game/Assets/Lantern/Rules/Body.cs"
-old = 'Y + Height / 2f'
-new = 'Y + Width / 2f'
+old = 'Y + Height / 2f > spot.Y'
+new = 'Y + Width / 2f > spot.Y'
 
 [[break]]
 name = "QA 3b: a body reaches down by its height"
 file = "game/Assets/Lantern/Rules/Body.cs"
-old = 'Y - Height / 2f'
-new = 'Y - Width / 2f'
+old = 'Y - Height / 2f < top'
+new = 'Y - Width / 2f < top'
 
 [[break]]
 name = "QA 4: reach is from where the player says they are"

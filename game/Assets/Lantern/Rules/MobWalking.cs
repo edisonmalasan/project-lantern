@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Lantern.Rules
 {
@@ -55,19 +56,67 @@ namespace Lantern.Rules
                 throw new ArgumentException("It does not walk.", nameof(mob));
             if (!world.Contains(from))
                 return new MobWay(false, from);
-            // Nothing carries it: it falls first, and that is where it goes next.
-            Spot stands = from;
-            while (!IsCarried(world, mob, stands) && HasRoom(world, mob, new Spot(stands.X, stands.Y - 1)))
-                stands = new Spot(stands.X, stands.Y - 1);
+            Spot stands = WhereItLands(world, mob, from);
             MobWay way = FromStanding(world, mob, stands, player);
             return stands == from ? way : new MobWay(way.Reaches, stands);
+        }
+
+        /// <summary>
+        /// What a walking Mob does next to get away: towards the place farthest from the nearest player, on its own side
+        /// of them, so that it never runs past. Reaches is false when it is cornered. It looks as far as Way does.
+        /// </summary>
+        public static MobWay Away(World world, Mob mob, Spot from, IReadOnlyList<Body> players)
+        {
+            if (!mob.Walks)
+                throw new ArgumentException("It does not walk.", nameof(mob));
+            if (!world.Contains(from) || players.Count == 0)
+                return new MobWay(false, from);
+            Spot stands = WhereItLands(world, mob, from);
+            if (stands != from)
+                return new MobWay(true, stands);
+            Body here = mob.BodyAt(from);
+            Body near = players[0];
+            foreach (Body player in players)
+                if (Square(player, here) < Square(near, here))
+                    near = player;
+            Spot next = WalkFrom(world, mob, from).TowardsNearest(place =>
+            {
+                Body there = mob.BodyAt(place);
+                if ((there.X - near.X) * (here.X - near.X) < 0)
+                    return float.MaxValue;
+                float closest = float.MaxValue;
+                foreach (Body player in players)
+                    closest = Math.Min(closest, Square(player, there));
+                return -closest;
+            });
+            return new MobWay(next != from, next);
+        }
+
+        private static float Square(Body a, Body b) => (a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y);
+
+        // Where nothing carries it, it falls first, and that is where it goes next.
+        private static Spot WhereItLands(World world, Mob mob, Spot from)
+        {
+            while (!IsCarried(world, mob, from) && HasRoom(world, mob, new Spot(from.X, from.Y - 1)))
+                from = new Spot(from.X, from.Y - 1);
+            return from;
         }
 
         private static MobWay FromStanding(World world, Mob mob, Spot from, Body player)
         {
             int column = (int)Math.Floor(player.X);
             int row = GroundUnder(world, column, player);
+            Walk walk = WalkFrom(world, mob, from);
 
+            Spot? toThem = walk.TowardsOne(place => place.Y == row && column >= place.X - 1 && column <= place.X + mob.Columns);
+            if (toThem is Spot next)
+                return new MobWay(true, next);
+            return new MobWay(false, walk.TowardsNearest(place => Square(mob.BodyAt(place), player)));
+        }
+
+        // Everywhere it can get from here, no further than near.
+        private static Walk WalkFrom(World world, Mob mob, Spot from)
+        {
             int left = Math.Max(0, from.X - (int)MobSpawning.NearAcross);
             int right = Math.Min(world.Width - 1, from.X + (int)MobSpawning.NearAcross);
             // The lowest row looked at only shows that there is more below: nothing is found standing on it.
@@ -80,16 +129,7 @@ namespace Lantern.Rules
             {
                 JumpUp = JumpUp, JumpAcross = 1, DashAcross = JumpOver + 2 - mob.Columns, FarOnlyOverGaps = true
             };
-            Walk walk = new Walker(world, area, mob.Columns, gait).From(from, digs: false);
-
-            Spot? toThem = walk.TowardsOne(place => place.Y == row && column >= place.X - 1 && column <= place.X + mob.Columns);
-            if (toThem is Spot next)
-                return new MobWay(true, next);
-            return new MobWay(false, walk.TowardsNearest(place =>
-            {
-                Body there = mob.BodyAt(place);
-                return (there.X - player.X) * (there.X - player.X) + (there.Y - player.Y) * (there.Y - player.Y);
-            }));
+            return new Walker(world, area, mob.Columns, gait).From(from, digs: false);
         }
 
         // The row the player stands in, or would land in.
@@ -101,7 +141,7 @@ namespace Lantern.Rules
             return row;
         }
 
-        private static bool HasRoom(World world, Mob mob, Spot at)
+        internal static bool HasRoom(World world, Mob mob, Spot at)
         {
             for (int x = 0; x < mob.Columns; x++)
                 for (int y = 0; y < mob.Rows; y++)

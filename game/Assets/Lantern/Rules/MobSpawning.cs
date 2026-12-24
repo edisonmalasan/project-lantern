@@ -72,11 +72,19 @@ namespace Lantern.Rules
 
         /// <summary>
         /// Whether a new Mob may appear at this Spot: as MayComeAt says, and on ground it can stand on, with room for
-        /// its body. For a Mob that does not walk the Spot is the pipe mouth it looks out of, which must not be shut.
+        /// its body. For the Downpipe the Spot is the pipe mouth it looks out of, which must not be shut; the Silt Diver
+        /// appears in loose ground and the Moth Lamp in the air. Whether that Spot may have a Mob of the dark is
+        /// Mob.MayComeIn's matter.
         /// </summary>
         public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
             IEnumerable<Body> mobs, IEnumerable<Spot> lamps) =>
-            (mob.Walks ? MobWalking.CanStand(world, mob, at) : !PipeMouths.IsShut(world, at))
+            mob.Moves switch
+            {
+                MobMoves.Walks => MobWalking.CanStand(world, mob, at),
+                MobMoves.Digs => SiltDiver.IsIn(world, at),
+                MobMoves.Floats => MobFloating.HasRoom(world, mob, at),
+                _ => !PipeMouths.IsShut(world, at)
+            }
             && MayComeAt(world, mob.BodyAt(at), players, mobs, lamps);
 
         /// <summary>

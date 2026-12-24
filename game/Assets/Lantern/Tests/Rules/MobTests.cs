@@ -34,10 +34,11 @@ namespace Lantern.Tests.Rules
         {
             Mob mob = Mob.Of(kind);
             string[] entry = Entry((int)kind);
-            Match head = Regex.Match(entry[0], @"\d+\. (.+?) · stage (\d+) · (\d+) \((\d+)(?: hits)?\) · (\d+)(?:, heavy (\d+))?$");
+            Match head = Regex.Match(entry[0], @"\d+\. (.+?) · stage (\d+)(?<dark>, dark)? · (\d+) \((\d+)(?: hits)?\) · (\d+)(?:, heavy (\d+))?$");
             Assert.IsTrue(head.Success, entry[0]);
 
             Assert.AreEqual(head.Groups[1].Value, mob.Name);
+            Assert.AreEqual(head.Groups["dark"].Success, mob.IsOfTheDark);
             Assert.AreEqual(Number(head.Groups[2].Value), mob.Stage);
             Assert.AreEqual(Number(head.Groups[3].Value), mob.Health);
             Assert.AreEqual(Number(head.Groups[4].Value), mob.Hits);

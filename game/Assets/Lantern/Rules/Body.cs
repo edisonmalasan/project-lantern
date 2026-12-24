@@ -1,3 +1,5 @@
+using System;
+
 namespace Lantern.Rules
 {
     /// <summary>
@@ -33,6 +35,17 @@ namespace Lantern.Rules
             float top = spot.Y + (shape == BlockShape.Half ? 0.5f : 1f);
             return X + Width / 2f > spot.X + Touch && X - Width / 2f < spot.X + 1f - Touch
                 && Y + Height / 2f > spot.Y + Touch && Y - Height / 2f < top - Touch;
+        }
+
+        /// <summary>Whether it is in this rectangle by more than a touch of their edges.</summary>
+        internal bool Overlaps(float left, float bottom, float right, float above) =>
+            X + Width / 2f > left && X - Width / 2f < right && Y + Height / 2f > bottom && Y - Height / 2f < above;
+
+        /// <summary>Whether a circle there reaches into it.</summary>
+        internal bool Touches(float x, float y, float radius)
+        {
+            float across = Math.Max(Math.Abs(x - X) - Width / 2f, 0), up = Math.Max(Math.Abs(y - Y) - Height / 2f, 0);
+            return across * across + up * up < radius * radius;
         }
 
         /// <summary>False too for a place that is no number, as a broken message could bring.</summary>

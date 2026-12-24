@@ -50,6 +50,16 @@ namespace Lantern.Rules
         public bool Walks => Moves == MobMoves.Walks;
         /// <summary>What its heavy hit takes; 0 if it has none.</summary>
         public readonly int HeavyHit;
+        /// <summary>How far over the ground it hangs.</summary>
+        public readonly float Lift;
+        /// <summary>A Mob of the dark: it never comes on the lit surface.</summary>
+        public readonly bool IsOfTheDark;
+
+        /// <summary>Whether it may come to a Spot that is such a place.</summary>
+        public bool MayComeIn(MobPlace place) => !(IsOfTheDark && place == MobPlace.LitSurface);
+
+        /// <summary>How far it sees a player here.</summary>
+        public float SightIn(bool dark) => dark ? Sight * DarkSight : Sight;
 
         /// <summary>How many Spots it takes up, across and upwards.</summary>
         public int Columns => (int)Math.Ceiling(Width);
@@ -59,7 +69,7 @@ namespace Lantern.Rules
         /// Its body there: at is the left one of the Spots it takes up, in the row of its feet, or the pipe mouth it
         /// looks out of.
         /// </summary>
-        public Body BodyAt(Spot at) => new Body(at.X + Columns / 2f, at.Y + Height / 2f, Width, Height);
+        public Body BodyAt(Spot at) => new Body(at.X + Columns / 2f, at.Y + Lift + Height / 2f, Width, Height);
         public readonly float Speed;
         /// <summary>How long it shows that an attack is coming, and how long it does nothing after one.</summary>
         public readonly float Warning, Rest, RestAfterWall;
@@ -77,10 +87,13 @@ namespace Lantern.Rules
         private Mob(MobKind kind, string name, int stage, int health, int hits, int hit, float width, float height,
             float speed, float warning, float rest, float restAfterWall, float attackFar, float attackSpeed,
             float shotWidth, float sight, float threadSight, int coins, ItemKind material, ItemKind second,
-            ItemKind special, MobMoves moves = MobMoves.Walks, int heavyHit = 0)
+            ItemKind special, MobMoves moves = MobMoves.Walks, int heavyHit = 0,
+            float lift = 0, bool dark = false)
         {
             Moves = moves;
             HeavyHit = heavyHit;
+            Lift = lift;
+            IsOfTheDark = dark;
             Kind = kind;
             Name = name;
             Stage = stage;
@@ -126,12 +139,12 @@ namespace Lantern.Rules
             new Mob(MobKind.MothLamp, "Moth Lamp", stage: 2, health: 40, hits: 3, hit: 26, width: 1, height: 1.9f,
                 speed: 1.5f, warning: 0.6f, rest: 2, restAfterWall: 2, attackFar: 9, attackSpeed: 6, shotWidth: 0.4f,
                 sight: 12, threadSight: 0, coins: 6, material: ItemKind.PaperWing, second: ItemKind.LampOil,
-                special: ItemKind.PorchLight, moves: MobMoves.Floats),
+                special: ItemKind.PorchLight, moves: MobMoves.Floats, lift: 0.1f, dark: true),
             // It rests only after giving up: see ButtonThief.
             new Mob(MobKind.ButtonThief, "Button Thief", stage: 2, health: 40, hits: 3, hit: 26, width: 1,
                 height: 1.5f, speed: 3, warning: 0.8f, rest: 0, restAfterWall: 0, attackFar: 1.5f, attackSpeed: 0,
                 shotWidth: 0, sight: 10, threadSight: 0, coins: 6, material: ItemKind.Button, second: ItemKind.None,
-                special: ItemKind.ButtonMice)
+                special: ItemKind.ButtonMice, dark: true)
         };
 
         public static Mob Of(MobKind kind) => kind > MobKind.None && (int)kind <= All.Length
