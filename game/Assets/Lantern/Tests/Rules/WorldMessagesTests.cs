@@ -146,6 +146,31 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoComesBackUnderTheSameNumberAsksFromTheStartAgain()
+        {
+            Pc reed = Joined(1);
+            foreach (int x in new[] { 159, 160, 161 })
+            {
+                Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(x, Ground - 1), reed.Body));
+                Play(1);
+            }
+            Assert.AreEqual(Refusal.None, reed.Guest.PutObject(2, new Spot(158, Ground), reed.Body, Nobody));
+            Play(1);
+            Assert.IsNotNull(objects[new Spot(158, Ground)]);
+            Leave(reed);
+
+            Pc again = Joined(1, character: NewCharacter("Wick"));
+            var spot = new Spot(162, Ground - 1);
+            Assert.AreEqual(Refusal.None, again.Guest.Dig(spot, again.Body));
+            Play(1);
+            Assert.AreEqual(BlockKind.None, truth[spot].Kind, "their first request is not one of the last player's");
+            Assert.AreEqual(Refusal.None, again.Guest.PutObject(2, new Spot(163, Ground), again.Body, Nobody));
+            Play(1);
+            Assert.IsNotNull(objects[new Spot(163, Ground)], "nor is this one");
+            AssertTheSame(again);
+        }
+
+        [Test]
         public void NoChunkIsSentBeforeTheyAreIn()
         {
             Pc reed = Connect(1);
@@ -608,6 +633,7 @@ namespace Lantern.Tests.Rules
 
             other.Join();
             other.Hear(new byte[] { 65 });
+            Assert.AreEqual(JoinRefusal.None, other.Refused, "a no that is cut off");
             other.Hear(new byte[] { 65, 0 });
             Assert.AreEqual(JoinRefusal.None, other.Refused, "a no without a reason");
             other.Hear(new byte[] { 65, 2, 1, 0 });

@@ -563,6 +563,9 @@ namespace Lantern.Tests.Rules
             objects.Unpack(Chunk.Of(Box), new WorldObjects(truth).Pack(Chunk.Of(Box)));
             Play(1);
             Assert.IsFalse(reed.Guest.IsMoving(20));
+
+            Assert.AreEqual(Refusal.None, reed.Guest.MoveInBag(11, 40, true, reed.Body));
+            CollectionAssert.AreEqual(new[] { 11, 40 }, Enumerable.Range(0, Bag.Places).Where(reed.Guest.IsMoving));
         }
 
         [Test]

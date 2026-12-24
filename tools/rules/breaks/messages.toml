@@ -466,6 +466,14 @@ old = '''
 new = ''
 
 [[break]]
+name = "who leaves is still counted as asking for objects"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            things.Forget(player);
+'''
+new = ''
+
+[[break]]
 name = "who leaves stays in the World"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''

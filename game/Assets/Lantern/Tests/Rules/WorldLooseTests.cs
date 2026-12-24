@@ -302,7 +302,9 @@ namespace Lantern.Tests.Rules
             Pc wick = JoinedHere(2, 163.5f, NewCharacter("Wick"));
             Assert.IsTrue(host.IsIn(2));
             Assert.IsTrue(visits.IsHere(wick.Character.Id));
-            Assert.Throws<ArgumentException>(() => host.JoinHere(2, NewCharacter("Reed"), wick.Body));
+            SavedCharacter reed = NewCharacter("Reed");
+            Assert.Throws<ArgumentException>(() => host.JoinHere(2, reed, wick.Body));
+            Assert.IsFalse(visits.IsHere(reed.Id), "they may still come in under another number");
             Assert.IsNull(host.JoinHere(3, new SavedCharacter(wick.Character.Id, "Wick", new Bag()), wick.Body));
             Assert.IsFalse(host.IsIn(3));
             Assert.Throws<InvalidOperationException>(() => wick.Guest.Join());
