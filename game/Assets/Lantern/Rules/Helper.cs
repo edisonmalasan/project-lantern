@@ -226,8 +226,15 @@ namespace Lantern.Rules
             var hits = new List<(int, int)>();
             bool steamed = false;
             sits = owner.Fallen;
-            // It has not come out yet, or somebody has put a Block where it is.
-            if (!placed || Overlaps(world, X, Y))
+            if (owner.Fallen)
+            {
+                // An order ends when you fall, also one it is flying away from.
+                order = null;
+                if (!placed)
+                    return new HelperStep(false, hits);
+            }
+            // It has not come out yet, or somebody has put a Block where it is. It never steams to a Ghost.
+            else if (!placed || Overlaps(world, X, Y))
             {
                 Steam(world, owner, now);
                 steamed = true;
@@ -244,7 +251,6 @@ namespace Lantern.Rules
             else if (owner.Fallen)
             {
                 // It waits where it is, for as long as it takes.
-                order = null;
                 buttsFrom = null;
                 trots = false;
                 Walk(world, X, dt);

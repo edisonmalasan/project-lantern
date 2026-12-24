@@ -406,17 +406,6 @@ old = 'sits = owner.Fallen;'
 new = 'sits = false;'
 
 [[break]]
-name = "a fall ends the order"
-file = "game/Assets/Lantern/Rules/Helper.cs"
-old = '''
-order = null;
-                buttsFrom = null;
-                trots'''
-new = '''
-buttsFrom = null;
-                trots'''
-
-[[break]]
 name = "called again it is the same"
 file = "game/Assets/Lantern/Rules/Helper.cs"
 old = 'if (helper?.Kind == kind)'
@@ -585,3 +574,72 @@ name = "only when nobody near moves"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
 old = '.All(one => one.HasStoodStill);'
 new = '.Any(one => one.HasStoodStill);'
+
+[[break]]
+name = "it never steams to a Ghost"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'else if (!placed || Overlaps(world, X, Y))'
+new = 'if (!placed || Overlaps(world, X, Y))'
+
+[[break]]
+name = "one not out yet waits until you are up"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''if (!placed)
+                    return new HelperStep(false, hits);'''
+new = '''if (!placed)
+                    Steam(world, owner, now);'''
+
+[[break]]
+name = "a fall ends the order, also in flight"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = '''// An order ends when you fall, also one it is flying away from.
+                order = null;'''
+new = ';'
+
+[[break]]
+name = "it says whether it is out"
+file = "game/Assets/Lantern/Rules/Helper.cs"
+old = 'public bool IsOut => placed;'
+new = 'public bool IsOut => true;'
+
+[[break]]
+name = "a kick with a pull-out takes the lamp up"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))'
+new = 'if (false)'
+
+[[break]]
+name = "a refused kick takes no lamp up"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'if (helper.Mood != HelperMood.Whistles)'
+new = 'if (helper.Mood == HelperMood.Flies)'
+
+[[break]]
+name = "a stone that has ended kicks nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'double last = Math.Min(now, stone.EndsAt);'
+new = 'double last = now;'
+
+[[break]]
+name = "the stone is flown as far as now first"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'stone.FlyTo(world, now);'
+new = ';'
+
+[[break]]
+name = "a stone that another batted kicks nothing for its thrower"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = 'last = Math.Min(last, stone.TouchedAt(flight));'
+new = ';'
+
+[[break]]
+name = "only the baton in your hand sends it"
+file = "game/Assets/Lantern/Rules/WeaponHost.Helpers.cs"
+old = '|| made.Blow.Held != helper.Kind.Weapon'
+new = ''
+
+[[break]]
+name = "with nobody near it is coins only"
+file = "game/Assets/Lantern/Rules/MobDrops.cs"
+old = '.All(one => one.HasStoodStill);'
+new = '.DefaultIfEmpty().All(one => one.HasStoodStill);'

@@ -30,7 +30,8 @@ namespace Lantern.Rules
                 return made.Refusal;
             // Only the baton that called it sends it, and each swing once.
             Helper helper = Helpers.Of(player);
-            if (helper == null || made.Blow.Weapon != helper.Kind.Weapon || made.Planted)
+            if (helper == null || made.Blow.Weapon != helper.Kind.Weapon || made.Blow.Held != helper.Kind.Weapon
+                || made.Planted)
                 return HitRefusal.UnknownUse;
             float x = spot.X + 0.5f, y = spot.Y + 0.5f;
             if (!seen.IsWithin(helper.Kind.OrderFar + OrderSlack, x, y))
@@ -63,8 +64,12 @@ namespace Lantern.Rules
                 return HitRefusal.AlreadyHit;
             if (!CanReach(player, made, helper.Body, world, now))
                 return HitRefusal.TooFar;
-            if (!helper.Kick(made.Blow.DirX, made.Blow.DirY, now))
+            if (helper.Mood != HelperMood.Whistles)
                 return helper.Mood == HelperMood.Flies ? HitRefusal.TooLate : HitRefusal.NothingThere;
+            // A hit of a pull-out is its blow.
+            if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
+                return HitRefusal.NothingThere;
+            helper.Kick(made.Blow.DirX, made.Blow.DirY, now);
             made.Stuck |= shot;
             return HitRefusal.None;
         }
@@ -83,17 +88,32 @@ namespace Lantern.Rules
                     return FromLine(made.Blow, LowNote.Strike(world, made.Blow), target) <= Beyond;
                 case HandStyle.Throw:
                     SkipStone stone = StoneOf(player, made.Blow.Use);
-                    if (stone == null)
-                        return false;
-                    for (double at = Math.Max(made.Blow.Time, now - Late); at <= Math.Min(now, stone.EndsAt); at += FlightStep)
-                    {
-                        StoneState state = stone.At(world, at);
-                        if (Gap(target, state.X, state.Y) <= TargetRadius + Beyond)
-                            return true;
-                    }
-                    return false;
+                    return stone != null && StoneNear(player, stone, target, world, now);
                 default:
                     return Gap(target, made.Blow.X, made.Blow.Y) <= power.Reach * made.Blow.Size + Beyond;
+            }
+        }
+
+        // Whether the stone, while it was this player's, has just now passed near enough.
+        private static bool StoneNear(int player, SkipStone stone, Body target, World world, double now)
+        {
+            // Flown as far as now, so that it is known whether it still is.
+            stone.FlyTo(world, now);
+            double last = Math.Min(now, stone.EndsAt);
+            for (int flight = stone.Flight; flight > 0; flight--)
+                if (stone.OwnerOf(flight) != player)
+                    last = Math.Min(last, stone.TouchedAt(flight));
+
+            double from = Math.Max(stone.LeftAt(0), now - Late);
+            if (from > last)
+                return false;
+            for (double at = from; ; at = Math.Min(last, at + FlightStep))
+            {
+                StoneState state = stone.At(world, at);
+                if (Gap(target, state.X, state.Y) <= TargetRadius + Beyond)
+                    return true;
+                if (at >= last)
+                    return false;
             }
         }
 
