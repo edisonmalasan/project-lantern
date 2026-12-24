@@ -22,7 +22,8 @@ namespace Lantern.Rules
             new BlockType(BlockKind.ColdIronOre, 'i', Ground.Firm, 3, ItemKind.ColdIronOre, isNatural: true),
             new BlockType(BlockKind.HouseTimber, 'w', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform),
             new BlockType(BlockKind.Brick, 'b', Ground.Firm, 1, ItemKind.Brick),
-            new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass, letsLightThrough: true)
+            new BlockType(BlockKind.Glass, 'G', Ground.Firm, 1, ItemKind.Glass, letsLightThrough: true),
+            new BlockType(BlockKind.MeadowSoil, 'd', Ground.Firm, 1, ItemKind.MeadowSoil, isNatural: true)
         };
 
         public readonly BlockKind Kind;

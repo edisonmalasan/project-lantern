@@ -38,7 +38,9 @@ namespace Lantern.Rules
         PearlLamp = 24,
         DinnerBell = 25,
         /// <summary>Put down first, lit later. What its blast does is not here.</summary>
-        Popper = 26
+        Popper = 26,
+        /// <summary>Crumb the baker, waiting where the World maker put them until they are found.</summary>
+        Crumb = 27
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>
@@ -89,7 +91,8 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.PaperLantern, 1, 1, Hold.Above, ItemKind.PaperLantern, shines: 8),
             new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp, shines: 18),
             new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell),
-            new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper)
+            new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper),
+            new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground)
         };
 
         public readonly ObjectKind Kind;
