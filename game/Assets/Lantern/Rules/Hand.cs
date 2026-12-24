@@ -44,6 +44,8 @@ namespace Lantern.Rules
     {
         /// <summary>A press this long before the end of the rest is remembered.</summary>
         public const double Remember = 0.15;
+        /// <summary>How long the candle is held after its first flame before a second is ready.</summary>
+        public const double StickHold = 0.40;
         /// <summary>The rest after a start that was broken off.</summary>
         public const double BrokenRest = 0.20;
         /// <summary>A press this long before to this long after the end of the rest is on the beat.</summary>

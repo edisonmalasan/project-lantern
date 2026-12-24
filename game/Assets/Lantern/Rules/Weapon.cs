@@ -21,13 +21,16 @@ namespace Lantern.Rules
         public readonly float Reach;
         /// <summary>Blocks a second, and seconds, of a shot. 0 for a swing.</summary>
         public readonly float Speed, Life;
+        /// <summary>What a shot falls, in Blocks a second, each second.</summary>
+        public readonly float Falls;
 
-        public Power(int damage, float reach, float speed = 0f, float life = 0f)
+        public Power(int damage, float reach, float speed = 0f, float life = 0f, float falls = 0f)
         {
             Damage = damage;
             Reach = reach;
             Speed = speed;
             Life = life;
+            Falls = falls;
         }
     }
 
@@ -65,5 +68,10 @@ namespace Lantern.Rules
         /// <summary>Its strengths are the swings of the beat: the first, the second and the third.</summary>
         public static readonly Weapon StrayHand = new Weapon(ItemKind.StrayHand, HandStyle.Swing, 0, 0.10, 0.23,
             new Power(10, 1.6f), new Power(10, 1.6f), new Power(10, 2.6f));
+
+        public static readonly Weapon Springbow = StrayHand, PocketCandle = StrayHand;
+
+        /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
+        public static Weapon Find(ItemKind kind) => throw new NotImplementedException();
     }
 }
