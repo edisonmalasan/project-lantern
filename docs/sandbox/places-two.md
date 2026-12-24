@@ -118,7 +118,7 @@ With the fifteen we have, these give one of our own for each of the fourteen on 
 | Theirs, by job | Ours | Where, in a Small World | Its rule | Step |
 |---|---|---|---|---|
 | Sky islands | Drifting Roofs | High Spray, 3 to 5 | as before | 7 |
-| Hollow trees | **Old Plane** (new): a street tree as high as a tower, with rooms inside | Lamp Streets, 2 | Branches are platforms; its wood does not spread sickness | 3 |
+| Hollow trees | **Tower Tree** (new): a street tree as high as a tower, with rooms inside | Lamp Streets, 2 | Branches are platforms; its wood does not spread sickness | 3 |
 | Buried monument | **Buried Pavilion** (new): a bandstand under the salt | Salt Galleries, 1 | Stepped roof; a lever in its middle lets the salt run out and uncovers the door | 6 |
 | Desert pool | **Courtyard Fountain** (new): a walled yard with washing lines | Salt Flats, 2 | The only fresh water there; lines are hooks | 6 |
 | Hives | Candle Works | Under-streets | as before | 5 |
@@ -236,18 +236,18 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 | Sunk Ballroom | music chest | *Shadow Show* | weapons |
 | Old Tramway | signal box locker | *Crossed Threads* | weapons |
 | Pin Cellar | pin box | *Second Step* | weapons |
-| Drifting Roofs | sky chest | *Folding Wings* | weapons |
+| Drifting Roofs | roof box | *Folding Wings* | weapons |
 | Dark Square | a bare hook | a spare wick | World |
 | Stopped Shrine | the figure's hand | its tool | World |
 | Candle Works | wax-sealed crate | *Oven Mitts* | second road |
 | Moth Loft | moth-proof press | *Rain Hat*; *Held Breath* 1 in 40, as the gear sheet says | second road; gear |
-| Lampcap Cellar | mushroom basket | *Chalk Bag* | second road |
+| Lampcap Cellar | lampcap basket | *Chalk Bag* | second road |
 | Glass Cave | crystal case | a Gem Lamp, the shape by seed | second road |
 | Bank Vault | deposit box | *Small Change* | second road |
 | Great Pipe | grating box | *Door Hook* | second road |
 | Hanging Rain | floating hatbox | *Drinking Straw* | second road |
 | Fallen Clock Hand | hub box | *Plumb Bob* | second road |
-| Old Plane | knot hole | *Sapling Popgun* | second road |
+| Tower Tree | knot hole | *Sapling Popgun* | second road |
 | Buried Pavilion | bandsman's case | *Back Stove* | second road |
 | Courtyard Fountain | peg bag | *Duckboards* | second road |
 | Dial Paint Caves | painter's satchel | *Night Light* | second road |

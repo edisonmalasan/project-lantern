@@ -353,7 +353,7 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 
 ## 8. Firsts
 
-**100 in all, with the seven we had.** 32 are things that friends do together: 29 need one friend, 3 need four players. This replaces the "about 40" in [modes and together](modes-and-together.md#firsts); its rules against chores hold.
+**100 in all, with the seven we had.** 32 are things that friends do together: 29 need one friend, 3 need four players. The rules against chores in [modes and together](modes-and-together.md#firsts) hold.
 
 - **Counted by the Host** from things it already knows, for each character. A line names the exact number, so each can be a test.
 - **They start in step 4,** with the notebook. The Firsts of steps 1 to 3 are possible earlier, and are built then too.

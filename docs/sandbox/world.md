@@ -86,7 +86,7 @@ Danger runs from 0 (safe) to 4.
 | Dark Square | Dead lamps in rows | Your light is short | A spare wick | 3 |
 | Fallen Clock Hand | A giant clock hand in a crater | Its length is a climbing beam | Hour metal: upgrades without bars, a statue | 3 |
 | Hanging Rain | Drops hanging in the air | You jump higher and fall slowly | Undo water, which unmakes a crafted thing (from step 8; the place itself stands from step 3) | 1 |
-| Drifting Roofs (High Spray) | Roofs held on spray | Long swings between them | Sky chest: a movement item | 2 |
+| Drifting Roofs (High Spray) | Roofs held on spray | Long swings between them | Roof box: a movement item | 2 |
 | Lamplighter's Room | A small furnished cellar | None | A chest and a lamp | 0 |
 | Stopped Shrine | A clock figure holding a tool | None | That tool, if you wake the figure | 2 |
 | Great Pipe | A hollow pipe to walk inside | A long drop, hooks down its side | A chest at the bottom | 2 |
