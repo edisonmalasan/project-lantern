@@ -25,6 +25,16 @@ One owner per group of files at a time. Every change is reviewed by a role that 
 | **Sound Composer** | Music, sound effects, audio wiring | Non-audio code |
 | **Marketing** | Store page, trailer, pricing, and name checks **on paper** | Anything public (user only) |
 
+### Extra workers
+
+Not a role: an extra pair of hands for one ticket, started by the Producer when both programmers are busy and a part can be done apart from theirs. The worker gets everything it needs in writing, works in its own worktree and on its own branch, and is finished when the ticket is. It never starts Unity, never merges and decides nothing about the design. Its work is reviewed by QA like everybody's.
+
+| Now | Branch |
+|---|---|
+| [#43](https://github.com/edisonmalasan/project-lantern/issues/43) light | `feat/light-rules` |
+| [#45](https://github.com/edisonmalasan/project-lantern/issues/45) crafting and chests | `feat/craft-rules` |
+| [#39](https://github.com/edisonmalasan/project-lantern/issues/39) sending the World to a friend | `feat/send-world` |
+
 ## Workflow (SDD + Unity guardrails)
 
 Use Matt Pocock's SDD flow with guardrails for Unity on an 8 GB PC:
