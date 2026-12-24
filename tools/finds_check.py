@@ -5,7 +5,7 @@
 
 It finds: a thing nobody knows, a thing that comes before its step, a least above its most, weights that do not add up
 to 100 in step 1, coins that do not follow the stage, a pot or chest that is worth too much or too little, a first
-World whose pots do not hold enough lamp oil, and calculated tables that are older than the numbers above them.
+World whose pots do not hold enough lamp oil or that holds too many Rope shots, and calculated tables that are older than the numbers above them.
 
 Exit code 0: no problem. 1: at least one, each on a line of its own.
 It cannot show that finding things is fun, or how long anything takes.
@@ -23,7 +23,9 @@ RULES = {"Light", "Special shots", "Coins", "Metal", "Material", "Another potion
 WORTH = {"Lamp oil": 1 / 2, "Candle wax": 1 / 2, "Scrap": 1 / 2, "Material": 1 / 2, "Metal": 1 / 3, "Special shots": 1 / 4,
          "Light": 1 / 4, "Lamp": 0.4, "Popper": 1 / 3, "Hook": 1 / 4, "Paper lantern": 1 / 2, "Rest potion": 5,
          "Another potion": 5, "Coins": 1}
-POTS, ORDINARY, FIXED = 137, 3, 2  # the first World: first-world-maker.md, section 2
+POTS, ORDINARY, FIXED = 137, 6, 2  # the first World: finds.md, section 4
+FIRST = " in the first World"  # a row that stands there in place of the ordinary one
+ROPE = (60, 100)  # Rope shots that two friends should find in the first World: decided by the Producer
 # What two friends who make everything need: crafting-and-home.md, "Is there enough". 40 bars are its 80 ore.
 NEED = {"Lamp oil": 28, "Candle wax": 6, "Scrap": 100, "Lamp": 30, "Brass bar": 40, "Special shots": None, "Popper": None,
         "Hook": None, "Paper lantern": None, "Light": None}
@@ -53,10 +55,12 @@ def pot(text, column, step):
 
 
 def chest(text, step, slots):
-    table = [row for row in rows(text, "chests")[2:] if int(row[5]) <= step and int(row[0]) in slots]
+    table = [row for row in rows(text, "chests")[2:] if int(row[5]) <= step and int(row[0]) in slots
+             and (step == 1 or not row[1].endswith(FIRST))]
     total = sum(weight(row[4]) for row in table)
     given = {}
     for _, thing, least, most, chance, _ in table:
+        thing = thing.removesuffix(FIRST)
         part = 1 if chance == "always" else weight(chance) / total
         given[thing] = given.get(thing, 0) + part * middle(least, most)
     return given
@@ -75,6 +79,17 @@ def pot_worth(text, step):
     return coins + sum(worth(pot(text, column, step)) for column in columns) / len(columns)
 
 
+def special(chests):
+    """How many special things that many ordinary chests hold on average: 1 in 3, and sure after four misses."""
+    after = {0: 1.0}  # how likely each number of misses in a row is
+    found = 0.0
+    for _ in range(chests):
+        hit = sum(part * (1 if misses == 4 else 1 / 3) for misses, part in after.items())
+        after = {0: hit, **{misses + 1: part * 2 / 3 for misses, part in after.items() if misses < 4}}
+        found += hit
+    return found
+
+
 def first_world(text):
     """For each thing: from pots with one roll each, from pots with two, from the chests of both players."""
     # Where the pots stand is not counted anywhere: a fifth in houses is a guess, and the two columns are nearly alike.
@@ -82,7 +97,8 @@ def first_world(text):
     pots = {thing: POTS * (0.2 * roof[thing] + 0.8 * under[thing]) for thing in roof}
     whole, one = chest(text, 1, (2, 3, 4)), chest(text, 1, (4,))
     chests = {thing: 2 * (ORDINARY * whole.get(thing, 0) + FIXED * one.get(thing, 0)) for thing in whole}
-    chests["Brass bar"] = chests.pop("Metal")
+    # The first special thing is Nine Skips, each further one 2 bars.
+    chests["Brass bar"] = chests.pop("Metal") + 2 * 2 * (special(ORDINARY) - 1)
     return {thing: (pots.get(thing, 0), 2 * pots.get(thing, 0), chests.get(thing, 0)) for thing in NEED}
 
 
@@ -110,6 +126,7 @@ def problems(text, data):
     known.update({recipe["make"]: 1 if recipe.get("first_world") else 2 for recipe in data["recipes"]})
     pots, chests = rows(text, "pots"), rows(text, "chests")
     listed = [(row[0], row[1], row[2], row[3]) for row in pots[2:]] + [(row[1], row[2], row[3], row[5]) for row in chests[2:]]
+    listed = [(thing.removesuffix(FIRST), least, most, step) for thing, least, most, step in listed]
     for thing, least, most, step in listed:
         if thing not in RULES and thing not in known:
             found.append(f"unknown: {thing}")
@@ -138,6 +155,9 @@ def problems(text, data):
             found.append(f"a {what} is worth {value:.1f} M, not about {wanted}")
     if 0.6 * first_world(text)["Lamp oil"][0] < NEED["Lamp oil"]:
         found.append("three fifths of the first World's pots do not hold enough lamp oil")
+    apart, together, chests = first_world(text)["Special shots"]
+    if apart + chests < ROPE[0] or together + chests > ROPE[1]:
+        found.append(f"{apart + chests:.0f} to {together + chests:.0f} Rope shots in the first World, not {ROPE[0]} to {ROPE[1]}")
     if written(text) != text:
         found.append("a calculated table is old: run python tools/finds_check.py --write")
     return found

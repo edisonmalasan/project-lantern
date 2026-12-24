@@ -49,9 +49,9 @@ So a fifth to a half of M.
 |---|---|---|---|---|---|---|---|
 | Lamp oil | 1 | 2 | 1 | 30 | 30 | 20 | 20 |
 | Candle wax | 1 | 2 | 1 | 15 | 15 | 10 | 10 |
-| Scrap | 1 | 3 | 1 | 20 | 10 | 0 | 0 |
+| Scrap | 1 | 3 | 1 | 25 | 15 | 0 | 0 |
 | Lamp | 1 | 1 | 1 | 10 | 10 | 15 | 15 |
-| Special shots | 2 | 4 | 1 | 10 | 15 | 25 | 25 |
+| Special shots | 2 | 4 | 1 | 5 | 10 | 25 | 25 |
 | Light | 2 | 3 | 1 | 15 | 20 | 20 | 20 |
 | Popper | 1 | 1 | 1 | 0 | 0 | 10 | 10 |
 <!-- /pots -->
@@ -70,13 +70,14 @@ So a fifth to a half of M.
 | Slot | Thing | Least | Most | Chance | Step |
 |---|---|---|---|---|---|
 | 1 | Coins | 3 M | 5 M | always | 2 |
-| 2 | Metal | 2 | 3 | always | 1 |
+| 2 | Metal | 2 | 3 | always | 2 |
+| 2 | Metal in the first World | 1 | 2 | always | 1 |
 | 3 | Material | 3 | 5 | always | 1 |
-| 4 | Special shots | 10 | 15 | weight 25 | 1 |
-| 4 | Popper | 2 | 4 | weight 20 | 1 |
-| 4 | Lamp | 3 | 5 | weight 20 | 1 |
-| 4 | Hook | 2 | 4 | weight 20 | 1 |
-| 4 | Paper lantern | 2 | 3 | weight 15 | 1 |
+| 4 | Special shots | 10 | 15 | weight 12 | 1 |
+| 4 | Popper | 2 | 4 | weight 22 | 1 |
+| 4 | Lamp | 3 | 5 | weight 24 | 1 |
+| 4 | Hook | 2 | 4 | weight 22 | 1 |
+| 4 | Paper lantern | 2 | 3 | weight 20 | 1 |
 | 4 | Rest potion | 1 | 1 | weight 20 | 3 |
 | 4 | Another potion | 1 | 1 | weight 15 | 3 |
 | 5 | Something special | 1 | 1 | 1 in 3, sure at the 5th | 1 |
@@ -87,7 +88,7 @@ So a fifth to a half of M.
 | Word | Means |
 |---|---|
 | **M** | Of the place's stage. So 12 to 20 coins on the Roofline, 27 to 45 in the Deep Halls, 174 to 290 in the Star Machine |
-| **Metal** | Bars of the place's stage, but **never of a stage whose forge does not stand in this World yet:** then of the furthest one that does. In stages 1 and 2 always brass bars, also before Forge 2 |
+| **Metal** | Bars of the place's stage, but **never of a stage whose forge does not stand in this World yet:** then of the furthest one that does. In stages 1 and 2 always brass bars, also before Forge 2. **A World of the first size (400 × 120) has its own row in place of the other,** in every step: it has many chests for its size |
 | **Material** | The [first material](mobs.md) of one Mob that lives in this place, by day or in the Dim. Each such Mob has an equal chance. Only Mobs that this step has |
 | **Another potion** | One that can be brewed with materials of this stage or lower, each with an equal chance. Never a Luck potion |
 | **Popper** | From stage 4 on it is a Big Popper |
@@ -104,10 +105,10 @@ So a fifth to a half of M.
 
 1. **Rarity:** 7 in 10 Ticking, 3 in 10 Chiming. No Luck in this draw.
 2. **Which:** the special thing of a Mob that lives in this place, of that Rarity, which you do **not** have. On the Roofline and in the Under-streets *Nine Skips* counts too. Each has an equal chance. Weapon, Accessory, Armour piece or pet, from its own step on.
-3. **None left?** The other Rarity. **Still none?** From step 4 two Tunings to choose from; before that 6 bars, as in slot 2.
+3. **None left?** The other Rarity. **Still none?** From step 4 two Tunings to choose from; before that 6 bars, as in slot 2, and in the first World 2.
 4. Your count of bad luck at the Mob itself ends when you own the thing, whoever gave it.
 
-**In step 1 there is one thing on this list: *Nine Skips*,** Ticking, a second road beside making it. Whoever has it gets the 6 brass bars. With 3 ordinary chests, 7 in 10 players find it in the first World (calculated).
+**In step 1 there is one thing on this list: *Nine Skips*,** Ticking, a second road beside making it. Whoever has it gets the 2 brass bars. With 6 ordinary chests everybody who opens them finds it, at the latest in the fifth.
 
 **For the programmer: two counts are not "twice the odds".** "Sure at the 5th" and "sure at the 4th" are rules of their own: after 4 (or 3) misses do not roll, it is yes. Only *Bent Farthing* fits `Rolls.Happens` with its misses as it is. **Which chests count:** ordinary ones only, and the count goes with the character.
 
@@ -129,7 +130,7 @@ So a fifth to a half of M.
 | **Spare flame** | See below | 1 |
 | **Spare wick** | Light +3 for good. Two in a Small World, so 9 becomes 15 | with the Small World |
 
-**The chest of step 1 is small:** 5 in the first World, 3 of them ordinary.
+**The first World has 8 chests, 6 of them ordinary.** They stand closer than elsewhere, because a small World is searched closely, and hold fewer bars. The [maker's sheet](first-world-maker.md) still says 5; the Producer has decided for 8.
 
 ### The spare flame
 
@@ -162,42 +163,40 @@ To compare unlike things I count: a coin of the stage as it is · a material ½ 
 | Find | Step 1, without coins | From step 3 on | Wanted |
 |---|---|---|---|
 | Pot, on average | 0.7 M | 1.0 M | 1 M |
-| Ordinary chest, on average, without slots 5 to 7 | 4.5 M | 9.3 M | 10 M |
+| Ordinary chest, on average, without slots 5 to 7 | 3.9 M | 9.2 M | 10 M |
 <!-- /worth -->
 
 ## 7. Step 1: what two players carry home
 
-The first World has 130 to 145 pots, here 137, and 5 chests. **Apart:** each pot is broken with nobody near, so one roll. **Together:** always within 20 Blocks, so two rolls. The truth lies between. Chests give both players their own.
+The first World has 130 to 145 pots, here 137, and 8 chests. **Apart:** each pot is broken with nobody near, so one roll. **Together:** always within 20 Blocks, so two rolls. The truth lies between. Chests give both players their own.
 
 <!-- step 1 -->
 | Thing | Two friends who make everything need | Pots, apart | Pots, together | Chests |
 |---|---|---|---|---|
 | Lamp oil | 28 | 62 | 123 | 0 |
 | Candle wax | 6 | 31 | 62 | 0 |
-| Scrap | 100 | 33 | 66 | 0 |
-| Lamp | 30 | 14 | 27 | 8 |
-| Brass bar | 40 | 0 | 0 | 15 |
-| Special shots | – | 58 | 115 | 31 |
-| Popper | – | 0 | 0 | 6 |
-| Hook | – | 0 | 0 | 6 |
-| Paper lantern | – | 0 | 0 | 4 |
+| Scrap | 100 | 47 | 93 | 0 |
+| Lamp | 30 | 14 | 27 | 15 |
+| Brass bar | 40 | 0 | 0 | 23 |
+| Special shots | – | 37 | 74 | 24 |
+| Popper | – | 0 | 0 | 11 |
+| Hook | – | 0 | 0 | 11 |
+| Paper lantern | – | 0 | 0 | 8 |
 | Light | – | 65 | 130 | 0 |
 <!-- /step 1 -->
 
 What this shows (minutes are guesses, resting on [the gathering table](crafting-and-home.md#is-there-enough-and-how-long-does-it-take)):
 
-- **The 80 minutes hold.** Two friends need 28 lamp oil. That is about 62 pots alone or 31 together, so not half of the World's pots. On the way these pots and the chests also give about 14 lamps, 15 Scrap and 15 of the 40 brass bars. That takes about 5 of the 38 minutes of gathering away, so 2 to 3 for two friends: **75 to 80 minutes.**
+- **The 80 minutes hold.** Two friends need 28 lamp oil. That is about 62 pots alone or 31 together, so not half of the World's pots. On the way these pots and all chests also give about 20 lamps, 20 Scrap and 23 of the 40 brass bars. That takes about 8 of the 38 minutes of gathering away, so about 4 for two friends. Three more chests to look for take that time again: **about 80 minutes.**
 - **Emptying the whole World** means about 75 pots more than they need: about 6 minutes for two. So **about 85 minutes.**
-- **Nothing runs short, and nothing is given away:** more than half the bars still have to be dug and most of the Scrap comes from Trundlers and heaps (30 to 36 heaps, 4 each, for both players).
-- **Rope shots may be too many** (about 90 to 145). If a trial shows full bags, lower that weight and raise Scrap.
-
-**A doubt.** The weapons sheet wants a chest about every 3 minutes. The first World has 5 in 80 minutes: one in 16. By area that is right, but a small World is searched more closely. So my wish to the Level Designer: **8 chests in the first World, 6 of them ordinary.** Then the bars from chests rise from 15 to 30 of 40, which is too many, so slot 2 would become 1 to 2 there. Until somebody decides, 5 stands.
+- **Nothing runs short, and little is given away:** nearly half the bars still have to be dug, and most of the Scrap comes from Trundlers and heaps (30 to 36 heaps, 4 each, for both players).
+- **Rope shots:** 60 to 100 for two, as the Producer wishes. The checker holds them there.
 
 ## 8. For others
 
 | Who | What |
 |---|---|
-| Level Designer | 12 spare flames in a Small World, and where. 5 or 8 chests in the first World. Pots counted for each layer, so that section 7 need not guess that a fifth of them stand on the Roofline |
+| Level Designer | 12 spare flames in a Small World, and where. 8 chests in the first World, 6 of them ordinary. Pots counted for each layer, so that section 7 need not guess that a fifth of them stand on the Roofline |
 | Programmer | The tables between the marks can be read as they are. Two counts of bad luck for each character: "special, 5th" and "look, 4th" for each place |
 | UI | The pale outline of a spare flame that you have taken |
 
