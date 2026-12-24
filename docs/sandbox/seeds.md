@@ -198,6 +198,23 @@ The old sheet said "ground line at y = top − 8". **The street stays where it i
 
 See section 3. **C02** changes (one start and four home lamps); **C53** is new.
 
+### Two Libraries
+
+Secret seed 12. The second tower stands as far from the east edge as the first from the west.
+
+| Seed | Place | x | y | Wide | High | Kind | Inside |
+|---|---|---|---|---|---|---|---|
+| Two Libraries | Second Library | 1740 | 250 | 80 | 230 | place | – |
+
+| What | Number |
+|---|---|
+| Surface | columns 1720 to 1859 are Locked Library; the Wild Glasshouse keeps 1600 to 1719 |
+| Inside | the same as the first, **without** the Reading room and the front steps: Overdue and House Rules are met once, at the first |
+| Front door | street level, on its west side, towards the start |
+| Before Overdue | its own return slot with four ordinary chests behind it, as in the first (C42 for both) |
+| Mirrored World | it mirrors with everything else |
+| Checks | **C58** new: from the start to the second Library's front door and back, alone |
+
 ## 3. Teams with Far Homes
 
 **The World is made before the Teams are chosen.** So step 28 always makes **four homes,** and Teams take them.

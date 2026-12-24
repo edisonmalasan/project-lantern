@@ -1,6 +1,6 @@
 # The World maker for the first World: the exact spec
 
-Ticket [#46](https://github.com/edisonmalasan/project-lantern/issues/46), for tests without Unity ([#58](https://github.com/edisonmalasan/project-lantern/issues/58)). Written 2026-12-23 by the Level Designer. **Nothing here is built.** Numbers are chosen, not played: change them here and in the tests together. The test Worlds of section 5 were run through a throwaway walker; the full maker has never run.
+Ticket [#46](https://github.com/edisonmalasan/project-lantern/issues/46), for tests without Unity ([#58](https://github.com/edisonmalasan/project-lantern/issues/58)). Written 2026-12-23 by the Level Designer. Built as rules on `feat/world-maker`; **the changes of section 8 are not in that code yet.** Numbers are chosen, not played: change them here and in the tests together. The test Worlds of section 5 were run through a throwaway walker; the full maker has never run.
 
 It follows [the World](world.md). Where this sheet differs, this one wins for the first World, and the difference is said in a line starting **Choice:**.
 
@@ -30,7 +30,7 @@ Objects stand in an air cell and are never solid: `S` start, `L` lit lamp, `o` f
 
 ## 1. The steps, in order
 
-**The seed** is a 64-bit number. Typed text made only of digits is that number (too large: treated as text); any other text is its FNV-1a 64-bit hash of the UTF-8 bytes. No text: the game picks a number and shows it.
+**The seed** is a 64-bit number. Spaces at both ends of typed text are cut off first. Text then made only of digits is that number (too large: treated as text); any other text is its FNV-1a 64-bit hash of the UTF-8 bytes. No text: the game picks a number and shows it.
 
 **Randomness:** SplitMix64. Each step of each attempt has its own stream, so a changed step does not shift the others. Its first state is `seed XOR (attempt × 0x100000001B3) XOR (step × 0x9E3779B97F4A7C15)`, wrapping at 64 bits. `range(a, b)` = `a + next() mod (b − a + 1)`, both ends included. Attempt counts from 0.
 
@@ -66,7 +66,7 @@ Objects stand in an air cell and are never solid: `S` start, `L` lit lamp, `o` f
 | Start zone | x 180 to 219 is flat at 80 |
 | Belfry zone | flat at 80 from 4 columns left of it to 4 right of it |
 | House | flat at 80 under each house and 2 columns each side |
-| Mob stretches | 4 more flat stretches, each 12 to 20 long, any one height, wholly more than 40 from x 200, outside reserved rectangles |
+| Mob stretches | 4 more flat stretches, each 12 to 20 long (shorter than drawn, never under 12, if the drawn length fits nowhere), any one height, wholly more than 40 from x 200, outside reserved rectangles |
 | Layer border, Roofline at and above it | 67 to 73 for each column, at most 1 step between neighbours |
 | Hard band `h` | from y 2 up to 10 to 14 for each column |
 | Back wall | every cell with y ≤ `surface[x]`, and inside handmade places |
@@ -94,7 +94,7 @@ Fill the fixed flats first, then walk left and right from them, keeping each ste
 | Thing | Number |
 |---|---|
 | Columns of slots | 8, slot `k` covers x `8+48k` to `55+48k` |
-| Rows of slots | lower: inside fits y 18 to 40. Upper: inside fits y 44 to 64 |
+| Rows of slots | lower: inside fits y 18 to 38. Upper: inside fits y 46 to 64. So the tunnel in rows 41 to 43 cuts no floor or ceiling |
 | Chambers | **14** (16 slots less the two small rooms) |
 | Inside size | 20 to 40 wide, 8 to 14 high |
 | Margin | inside stays at least 3 columns from its slot's sides |
@@ -102,6 +102,7 @@ Fill the fixed flats first, then walk left and right from them, keeping each ste
 | Ledges | platforms 5 to 8 wide, standing height `y0+3`, `y0+6`, `y0+9` while 2 cells stay free above; `y0` is the floor's standing row |
 | Ledges per height | 2 if the chamber is 28 wide or more, else 1 |
 | Ledge placing | overlaps, or is within 4 columns of, a ledge one height down (the first height: anywhere) |
+| Ledges at walls | 7 of 8 of the lowest ledges touch a side wall, so that a pipe mouth can be reached from them. A ledge that fits nowhere at its drawn length is made shorter |
 | Hooks | a chamber 30 wide or more has 1 hook `o` at its middle column, row `y0+5`, moved up a row while it is inside a ledge |
 
 ### Ways
@@ -111,6 +112,7 @@ Two shapes only. **Tunnel:** 3 high. **Shaft:** 4 wide, with a full platform row
 | Way | How |
 |---|---|
 | Side by side (7 in each row) | From A's right wall a tunnel at A's floor to the middle column of the gap, a shaft from the lower floor to the higher, a tunnel at B's floor to B |
+| Near entrance | The entrance 15 to 40 columns from x 200 has **no platform at its top**: an open hole with a glowbud at its lip and a pot on the first platform down. The other two keep theirs, level with the ground |
 | Upper to lower | In 4 to 6 of the 8 slot columns: a shaft from the upper chamber's floor at its middle down to row 41, a tunnel in rows 41 to 43 to the lower chamber's middle, a shaft down into it |
 | Entrances | 3 shafts from the surface into upper chambers: one 15 to 40 columns from x 200 on the side away from the Belfry, one into slot column 1 and one into column 6, each at least 4 columns from any reserved rectangle. Where the shaft is not above its chamber, a tunnel at the chamber's floor joins them |
 
@@ -140,18 +142,31 @@ A vein is one piece: each cell touches another by a side.
 |---|---|---|
 | `T` trees | 40 to 46 trees, each 4 to 7 cells | surface, 4 or more columns apart, 3 or more from the start and lamp, never in a reserved rectangle or over a shaft |
 | `H` Scrap heaps | 30 to 36 | surface and house floors |
-| `g` glowbuds | 16 to 20 | surface; at least 4 within 12 columns of the start lamp |
+| `g` glowbuds | 16 to 20 | surface; at least 4 within 12 columns of the start lamp; 1 in the column beside the near entrance |
 | `B` old beds | 8 to 10 | house floors, at most 2 in a house |
 | `m` lampcaps | 28 to 34 | floor and ledges of the Lampcap Cellar |
 | `f` flat stones | 30 to 36 | stream beds |
-| `p` pots | 130 to 145 | floors and ledges of chambers, tunnels and houses |
-| `c` chests | **5** | 1 in the Lamplighter's Room (holds Grumpy Box), 1 in a lower chamber (holds Low Note), 3 in chambers or houses. Any two 30 or more columns or rows apart |
+| `p` pots | 130 to 145 | first up to 2 in each house (as many as fit), 1 on the highest platform of the near entrance, 2 or more in each open chamber; the rest on floors and ledges of chambers and tunnels |
+| `c` chests | **8** | 2 with a fixed thing and 6 ordinary: see "The eight chests" below |
 | `F` spare flame | **1** | a lower chamber, 80 or more columns from x 200 |
 | `W` Street Lamp | **1** | a stone cell 3 to 10 below the surface, 40 to 100 columns from x 200. Each player takes their own from it |
-| `P` pipe mouths | 12 to 18 | 3 in each of 4 to 6 chambers, in an air cell touching a side wall |
+| `P` pipe mouths | 12 to 18 | 3 in each of 4 to 6 chambers (fewer chambers than drawn if they do not fit, never under 4), in an air cell touching a side wall |
 | `L` lit lamps | **2** | start, and the Lamplighter's Room |
 
-Every object but `T` above its base and `W` rests on a solid cell or a platform.
+Every object but `T` above its base, `W` and `P` rests on a solid cell or a platform. A pipe mouth sticks out of its wall.
+
+**The eight chests** ([why](finds.md)), placed in this order, each on an air Spot on a floor or a ledge:
+
+| No. | Where |
+|---|---|
+| 1 | The Lamplighter's Room: Grumpy Box |
+| 2 | A lower chamber: Low Note |
+| 3 | The upper chamber that the near entrance leads into |
+| 4, 5 | Two other upper chambers |
+| 6, 7 | Two other lower chambers |
+| 8 | A house: the nearest to the start that the distance rule allows |
+
+Each chamber holds one chest at most. **Any two chests are 30 or more columns or rows apart**, as before. If a chest's own place has no allowed Spot, it goes to any open chamber without a chest, or any house; only if there is none is it a failed attempt. Eight fit easily: the World is 400 wide.
 
 **Choice:** [world.md](world.md) says "one of each find". The crafting sheet's recipes need the amounts above, so they win.
 
@@ -355,9 +370,27 @@ Outside a drawing counts as solid. In the first nothing is marked: a notch one w
 | Timber from one trunk cell | Game Designer | 1 |
 | Scrap from one heap, and for each player or shared | Game Designer | 4, each player once: [confirmed](finds.md#4-the-other-finds) |
 | Do trees, glowbuds, lampcaps and heaps come back? | Game Designer | Not decided; the maker does not care |
-| What a pot or each of the 3 other chests holds | Game Designer | [Its tables](finds.md), rolled when opened |
+| What a pot or a chest holds | Game Designer | [finds](finds.md), rolled when opened |
 | Room each Mob needs (C20) | Mob numbers | As in section 3 |
 | Fall damage | Game Designer | None in the first World |
 | Do slopes and single steps move well? | #26 | Ceiling slopes on, floor slopes off |
 | Do the Bell's numbers fit the frame in Blocks? | Lead Programmer | Yes: same size as today's room |
 | Does the walker find 400 × 120 fast enough? | Lead Programmer | Yes, if it only looks 11 columns to each side |
+
+## 8. Round 2: what changes in the code
+
+Added 2026-12-24, after the maker was written and 1,000 seeds were made. **The author's guesses are all accepted**, with one change (spaces in a seed). No World was drawn for this round: the drawing tool needs .NET, which was not to run on this PC. It is judged from the code and the reports.
+
+| # | Change | Where |
+|---|---|---|
+| 1 | `Chest` 5 → **8** | `WorldRecipe.Finds`; the case `(FindKind.Chest, 5, 5)` in the finds tests |
+| 2 | Chests placed in the order of "The eight chests", one in a chamber at most, with the fall back | `StrewChests`. New tests: one under the near entrance, one in a house, 3 upper and 3 lower chambers besides the Room |
+| 3 | Pots: up to 2 in each house first (as many as fit, no failed attempt), then 1 on the highest platform of the near entrance, then 2 in each open chamber, then the rest over chambers and tunnels, **no longer houses** | `StrewFinds`. The test that says where a pot may lie gets that platform |
+| 4 | The near entrance has no top platform | `CutShaft` for `plan.Entrances[0]` only. The other shafts keep theirs |
+| 5 | 1 glowbud in the column beside the near entrance (either side), of the 16 to 20 | `StrewSurface` |
+| 6 | Trim spaces from both ends of typed seed text | `Seed.FromText` |
+| 7 | The expected number of `TheSameSeedGivesTheSameWorldForEver` changes | No World has been saved, so the maker's version number need not rise |
+
+**Unchanged:** every check. C03 reads the recipe, and the three drawn Worlds keep 1 chest each. The 30 between chests stays.
+
+**For the pot sheet:** today's code puts about 3 of 100 pots on the Roofline (only the houses lie above the layer border, 67 to 73). The sheet guessed a fifth. With change 3 it is **10 to 14 pots, about a tenth**.
