@@ -16,7 +16,7 @@ namespace Lantern.Tests.Rules
         private static readonly string Name = Harbour.ToString("N") + ".world";
 
         // Written by version 5, by a GitHub run. Never make it again: it stands for what players already have.
-        private const string FifthWorld = "";
+        private const string FifthWorld = "TE5UTgEFAgARERERERERERERERERERERAQAAAAAAAAAAFKuu/GHfCAtPbGQgSGFyYm91cgAAAAAAAAAAKAAjAE0AAAABKAAjAAAAAABiGAWjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCoyEwGgKjITAaAqMhMBoCgA27EAAAaM6sYmUAAAABKAAjAAEAAABigAJGHAAqzYBDmnFUHhICo+GDPQQgocMwmn6wB8+gyT+weBqlR0NgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQERkNgNARGQ2A0BEZDYDQEABs+IQAAdFYR0lMAAAABKAAjAAAAAQBioDFgHAWjITAaAoM2BGic/UeNHw2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQGA2B0RAYDYHREBgNgdEQAGwAQwAAp9e6F14AAAABKAAjAAEAAQBigAJGHAAqzYBDmpGQPC59o+KjITAaAgMfArD8O0qPhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAiMhsBoCIyGwGgIjIbAaAgANvxCAAAQ6CrRAAAAAAAAAAAADgAAAEYBAAAAAAAAAAAoxANMCgAAAEwBAAAAAH4hqhRMAAAAVwECAAAAW62PD8vZn0ahZXCGdyiVDgMnAAAAIgAAAAUAAAAiAAAAAwAAACIAAAB5Zp58JXTeQJRL4H/B+QrnAQAAAAAAAAAAOB188HyyqU8=";
 
         private static WorldObject Lamp(int x, int y = 1) => new WorldObject(ObjectKind.Lamp, new Spot(x, y));
 
@@ -120,9 +120,6 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AFileOfTheFifthVersionStillOpens()
         {
-            if (FifthWorld == "")
-                Assert.Fail($"WORLD {Convert.ToBase64String(FileOf(Fifth()))} END");
-
             Assert.AreEqual(Fifth().Lamps.Pack(), Open(Convert.FromBase64String(FifthWorld)).Lamps.Pack());
         }
 
