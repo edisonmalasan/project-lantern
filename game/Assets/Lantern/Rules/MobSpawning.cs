@@ -20,12 +20,17 @@ namespace Lantern.Rules
         public readonly MobPlace Place;
         /// <summary>As their StillWatch says.</summary>
         public readonly bool HasStoodStill;
+        /// <summary>
+        /// How far the dark has come to a player on the surface: WorldClock.Dimness. Underground it is always 1.
+        /// </summary>
+        public readonly float Dimness;
 
-        public PlayerThere(Body body, MobPlace place, bool hasStoodStill = false)
+        public PlayerThere(Body body, MobPlace place, bool hasStoodStill = false, float dimness = 1)
         {
             Body = body;
             Place = place;
             HasStoodStill = hasStoodStill;
+            Dimness = dimness;
         }
     }
 
@@ -51,11 +56,17 @@ namespace Lantern.Rules
 
         public const int EachFriendAdds = 2, MostOnOneScreen = 12;
 
-        /// <summary>How many Mobs there may be near one player with this many friends near by.</summary>
-        public static int MostNear(MobPlace place, int friends) => Math.Min(MostOnOneScreen, friends * EachFriendAdds + place switch
+        // When the surface in the Dim has room for a fourth and a fifth Mob, in WorldClock.Dimness.
+        private const float FourthFrom = 1f / 3, FifthFrom = 2f / 3;
+
+        /// <summary>
+        /// How many Mobs there may be near one player with this many friends near by. On the surface they come little by
+        /// little as the Dim falls (mob-numbers.md, "As the Dim falls"): dimness is WorldClock.Dimness there.
+        /// </summary>
+        public static int MostNear(MobPlace place, int friends, float dimness = 1) => Math.Min(MostOnOneScreen, friends * EachFriendAdds + place switch
         {
             MobPlace.LitSurface => 3,
-            MobPlace.DimOrUnderground => 5,
+            MobPlace.DimOrUnderground => dimness >= FifthFrom ? 5 : dimness >= FourthFrom ? 4 : 3,
             MobPlace.Deep => 7,
             _ => throw new ArgumentOutOfRangeException(nameof(place), place, "There is no such place.")
         });
@@ -130,7 +141,7 @@ namespace Lantern.Rules
             foreach (Body mob in mobs)
                 if (IsNear(body, mob))
                     near++;
-            return near < MostNear(players[player].Place, friends);
+            return near < MostNear(players[player].Place, friends, players[player].Dimness);
         }
 
         private static bool IsWithin(float across, float up, Body player, Body other) =>

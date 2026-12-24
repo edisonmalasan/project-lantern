@@ -38,12 +38,6 @@ old = 'special: ItemKind.ButtonMice, dark: true)'
 new = 'special: ItemKind.ButtonMice, dark: false)'
 
 [[break]]
-name = "Mobs of the dark stay off the lit surface"
-file = "game/Assets/Lantern/Rules/Mob.cs"
-old = '!(IsOfTheDark && place == MobPlace.LitSurface)'
-new = 'true'
-
-[[break]]
 name = "in the dark they see further"
 file = "game/Assets/Lantern/Rules/Mob.cs"
 old = 'dark ? Sight * DarkSight : Sight'

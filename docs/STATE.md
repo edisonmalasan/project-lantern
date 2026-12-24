@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 19:20**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 20:55**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -20,32 +20,34 @@ As of **2026-12-24, 19:20**. The branch everybody works from is `next-playtest`.
 
 ### Rules that are done and merged
 
-Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55), three more weapons (#53), saving finds, coins and gifts (#51). All 213 pictures of the first World are drawn and passed.
+Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50), finding each other (#55), three more weapons (#53), saving finds, coins and gifts (#51), falling and getting up in a dug World (#47; the World's file is now version 5), the Bright and the Dim (#67; at nightfall its Mobs come little by little; its hour is saved and sent after #61, and the reader must refuse a time so large that it overflows). All 213 pictures of the first World are drawn and passed.
 
 ### In work
 
+**Paused until 23:30 on 2026-12-24:** the account of the Lead Programmer, the Gameplay Programmer and both extra workers is at its limit. GitHub counts their lists meanwhile. The Producer wakes them then. To settle: #62 "Regrowth: one kind is enough", the Block table (#65, `feat/block-table` ee99212, rules green) "None: dark", and the two named at #63.
+
 | Ticket | Who | Branch | State |
 |---|---|---|---|
-| #47 falling and getting up in a dug World | Gameplay Programmer | `feat/falling-rules` | QA passed it at 7b930c4 (second look). Waits for its rules run 51576165037 and its list 51576165142. File version 5. Brings the mends of the four entries of #51 that were not noticed |
+| #62 enough for four players | Gameplay Programmer | `feat/four-players` e909ce2 | QA passed, rules green. List 51581491274: 59 of the first 60 noticed; "Regrowth: one kind is enough" was not. To be settled, then merged. Once #54 is in too: `WorldObjects.MayGrow` should use `IsFree`, so that nothing grows into a Grumpy Box |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Also mends one test of #53 ("slopes are followed", 248 of 249 noticed; the game is right). Run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
-| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. Merge when its list 51571262160 (173 entries) is counted; the rules are green |
-| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's notes on #61 |
-| Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | In work |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. **Not alone:** its list 51571262160 missed 9 of the first 109. The Lead Programmer went through them: the game is right in each, eight tests are added, two entries changed. It goes in together with `feat/fight-messages` |
+| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` 26190bf | QA passed it, rules green. Lists so far: digging 26 of 26; small (51583707242) 35 of 36, "a no that is cut off counts" was not noticed; Mobs (51582400659) 31 of 32, "whoever moves a thief empties its hands" was not. When both are settled and the rest is counted, merge with #61. Never merge `check/messages-again`. The thread is written on `feat/thread-messages`; weapons and Old Hush follow |
+| #68 attacks that any Mob can use | Extra worker, Mobs | `feat/mob-attacks` | After that; the first new Mobs wait for the user's yes on the lands |
 
 ### In work, and first in line: variety as Terraria has it
 
-**The user's order of 2026-12-24:** no more one dark theme for everything. Every Biome is a land of its own with its own Mobs, boss and weapons. [The order, and who does what](sandbox/variety.md). The Game Designer leads. **The big table is drafted** ([19 lands, 172 Mobs, 27 bosses, every kind of weapon](sandbox/lands.md)) and was shown to the user on 2026-12-24 at 19:52 as [a page of pictures](concepts/lands/lands.html) (quick sketches by the Producer, not the look). **It waits for the user's yes.** The old line of bosses, the roadmap and step 2 change only after that. Until then nobody designs, draws or builds new Mobs, bosses, weapons or Biomes from the older lists. Rules that every land needs (digging, saving, messages, falling, light, day and night) go on as planned.
+**The user's order of 2026-12-24:** no more one dark theme for everything. Every Biome is a land of its own with its own Mobs, boss and weapons. [The order, and who does what](sandbox/variety.md). The Game Designer leads. **The big table is drafted** ([19 lands, 172 Mobs, 27 bosses, every kind of weapon](sandbox/lands.md)) and was shown to the user on 2026-12-24 at 19:52 as [a page of pictures](concepts/lands/lands.html) (quick sketches by the Producer, not the look). **It waits for the user's yes.** The old line of bosses, the roadmap and step 2 change only after that. Ready for that yes, as drafts: [how the first five lands look](sandbox/lands-look.md), [the meadow's first Mobs](sandbox/meadow-mobs.md), and [one picture of four lands side by side](sandbox/look/lands/four-lands.png) (Art Director's PASS; shown to the user on 2026-12-24 at about 20:55). The Writer's names are in; most names are not searched yet, one round of that comes after the yes. Until then nobody designs, draws or builds new Mobs, bosses, weapons or Biomes from the older lists. Rules that every land needs (digging, saving, messages, falling, light, day and night) go on as planned.
 
-**Two tickets that every land needs, whatever the user answers** (the Lead Programmer's advice): one table with a line for each Block, and which land a place belongs to, saved and sent. Both before the first land. Then the Long Meadow alone, all the way, before the snow and the desert.
+**Two tickets that every land needs, whatever the user answers** (the Lead Programmer's advice): one table with a line for each Block ([#65](https://github.com/edisonmalasan/project-lantern/issues/65), Gameplay Programmer, after #47 and #62), and which land a place belongs to ([#66](https://github.com/edisonmalasan/project-lantern/issues/66), Lead Programmer, after #63): counted from the Blocks around, as in Terraria, with a few fixed places. Both before the first land. Then the Long Meadow alone, all the way, before the snow and the desert.
 
 ### In work: the new head and hands
 
-**The user approved them** on 2026-12-24: a dark metal mask with a living flame behind it, and simple glowing hands ([new heads](concepts/heads/README.md), number 1). The Art Director's rules are in ([README](design-system/README.md#the-players-mask-flame-and-hands), [what must be drawn again](design-system/new-heads.md)). The Artist draws sheet 1, the four standing (`art/masks-sheet-1`); **the user sees it before anything else is drawn.** To pass on after that yes: UI/UX Designer, making a character offers 4 masks and 4 flame shapes, chosen freely, instead of lamps and glasses (`sandbox/screens-two.md`); Game Designer and Writer, a new name for the "lamp cage" in Armour, and a new form for found lamps, glasses and metals (`sandbox/filling-gaps.md`).
+**The user approved them** on 2026-12-24: a dark metal mask with a living flame behind it, and simple glowing hands ([new heads](concepts/heads/README.md), number 1). The Art Director's rules are in ([README](design-system/README.md#the-players-mask-flame-and-hands), [what must be drawn again](design-system/new-heads.md)). [Sheet 1](design-system/pictures/heads-1.png), the four standing, has the Art Director's PASS and was shown to the user on 2026-12-24 at 20:03. **Sheet 2 (moves, Ghosts) waits for their yes.** The three missing built back walls are drawn and in. To pass on after that yes: UI/UX Designer, making a character offers 4 masks and 4 flame shapes, chosen freely, instead of lamps and glasses (`sandbox/screens-two.md`); Game Designer and Writer, a new name for the "lamp cage" in Armour, and a new form for found lamps, glasses and metals (`sandbox/filling-gaps.md`).
 
 ### Next, in this order
 
-1. QA's notes on #50 and #55 are merged. The full run of Old Hush's list, 51571202224, still has to be read.
+1. QA's notes on #50 and #55 are merged, and Old Hush's full list ran with nothing missed (51571202224).
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), can start).
 3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Open: only the Writer's Q17, which stops nothing. The GitHub tickets are opened one by one, when somebody can take them.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
