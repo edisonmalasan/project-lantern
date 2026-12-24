@@ -258,6 +258,7 @@ namespace Lantern.Tests.Rules
             float at = slam.Lands + 6.3f / 11;
 
             Assert.IsTrue(slam.PassedBy(1, 37.5f, 8, 1, at - 0.05f, at + 0.05f), "down in the hole");
+            Assert.IsTrue(slam.PassedBy(1, 37.5f, 8, 1, at - 0.4f, at + 0.4f), "it came and went between two looks");
             Assert.IsFalse(slam.PassedBy(1, 37.5f, 11.2f, 1, at - 0.01f, at + 0.01f), "far over it");
             Assert.IsFalse(slam.PassedBy(0, 37.5f, 8, 1, at - 0.05f, at + 0.05f), "the other one");
             Assert.IsFalse(slam.PassedBy(1, 37.5f, 8, 1, 0, slam.Lands + 0.1f), "not there yet");
