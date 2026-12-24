@@ -17,8 +17,8 @@ namespace Lantern.Rules
     }
 
     /// <summary>
-    /// One hole in his way, as docs/sandbox/boss-fights.md measures it: by its widest and its deepest place, however ragged
-    /// it is between them.
+    /// One hole in his way, as docs/sandbox/boss-fights.md measures it: by the box round all that his water reaches from its
+    /// mouth, at its widest and at its deepest.
     /// </summary>
     public sealed class UncleHole
     {
@@ -27,15 +27,19 @@ namespace Lantern.Rules
 
         public const int TowerWide = 3, TowerDeep = 5, PancakeWide = 7, PancakeDeep = 3, BallLeast = 4, BallMost = 6;
 
-        /// <summary>From its widest place on the left to its widest on the right, and from its bottom up to the grass.</summary>
+        /// <summary>That box: from its bottom up to the grass.</summary>
         public readonly Area Area;
+
+        /// <summary>At least two thirds of the box are free. Out of any other hole he comes as a hill.</summary>
+        public readonly bool IsNeat;
 
         /// <summary>A player put a Block in it. What was never dug out is no notch.</summary>
         public readonly bool HasNotch;
 
-        internal UncleHole(Area area, bool hasNotch)
+        internal UncleHole(Area area, int free, bool hasNotch)
         {
             Area = area;
+            IsNeat = 3 * free >= 2 * area.Width * area.Height;
             HasNotch = hasNotch;
         }
 
@@ -45,6 +49,8 @@ namespace Lantern.Rules
             get
             {
                 int wide = Area.Width, deep = Area.Height;
+                if (!IsNeat)
+                    return UncleShape.Hill;
                 if (wide <= TowerWide && deep >= TowerDeep)
                     return UncleShape.Tower;
                 if (wide >= PancakeWide && deep <= PancakeDeep)
@@ -127,8 +133,8 @@ namespace Lantern.Rules
             }
 
             var area = new Area(left, bottom, right - left + 1, mouth.Y - bottom + 1);
-            bool isHole = area.Width >= UncleHole.Least && area.Height >= UncleHole.Least && 3 * free >= 2 * area.Width * area.Height;
-            return isHole ? new UncleHole(area, HasBlockPutIn(world, area)) : null;
+            bool isHole = area.Width >= UncleHole.Least && area.Height >= UncleHole.Least;
+            return isHole ? new UncleHole(area, free, HasBlockPutIn(world, area)) : null;
         }
 
         private static bool HasBlockPutIn(World world, Area area)

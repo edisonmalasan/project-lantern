@@ -73,7 +73,9 @@ namespace Lantern.Tests.Rules
                 "Anything else"
             }, holes);
             StringAssert.Contains($"Smaller than {UncleHole.Least} × {UncleHole.Least} is no hole, he runs over it.", text);
-            StringAssert.Contains("if at least two thirds of it are free of Blocks", text);
+            StringAssert.Contains("It is neat enough if two thirds of that box are free.", text);
+            StringAssert.Contains($"({UncleMould.ThreeWithin} columns from the first edge to the last)", text);
+            StringAssert.Contains($"{UncleHole.BallLeast} to {UncleHole.BallMost} wide and {UncleHole.BallLeast} to {UncleHole.BallMost} deep", text);
             Assert.AreEqual(Far.ToString(), Regex.Match(text, @"A wave 1 high and 3 long, up to (\d+) far").Groups[1].Value);
         }
 
@@ -128,7 +130,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TwoThirdsOfItAreFree()
+        public void OnlyIfTwoThirdsOfItAreFreeItMakesSomethingOfHim()
         {
             // 3 wide and 6 deep, that is 18 Spots: 6 on the left, 5 beside them and 1 on the right.
             Dig(2, 1, 6);
@@ -136,8 +138,8 @@ namespace Lantern.Tests.Rules
             Dig(4, 1, 1);
             Dig(10, 7, 3);
             AssertIsOut(UncleShape.Tower, AreaOf(2, 3, 6));
-            Put(At(3, 4));
-            AssertIsOut(UncleShape.Pancake, AreaOf(10, 7, 3));
+            world[At(3, 4)] = new Block(BlockKind.Silt);
+            AssertIsOut(UncleShape.Hill, AreaOf(2, 3, 6));
         }
 
         [Test]
@@ -155,8 +157,9 @@ namespace Lantern.Tests.Rules
         {
             Dig(2, 3, 5);
             AssertIsOut(UncleShape.Tower, AreaOf(2, 3, 5));
-            Dig(5, 9, 1, under: 4);
-            AssertIsOut(UncleShape.Hill);
+            Dig(5, 5, 1, under: 4);
+            Dig(12, 3, 5);
+            AssertIsOut(UncleShape.Hill, AreaOf(2, 8, 5));
         }
 
         [Test]
@@ -310,6 +313,17 @@ namespace Lantern.Tests.Rules
             AssertIsOut(UncleShape.Hill, AreaOf(1, 2, 2));
             Dig(10, 1, 2);
             AssertIsOut(UncleShape.Three, AreaOf(1, 2, 2), AreaOf(5, 2, 2), AreaOf(9, 2, 2));
+        }
+
+        [Test]
+        public void ARaggedOneMayBeAmongThem()
+        {
+            // 2 wide and 4 deep, and 5 of its 8 Spots are free.
+            Dig(1, 1, 4);
+            Dig(2, 1, 1, under: 3);
+            Dig(5, 2, 2);
+            Dig(9, 2, 2);
+            AssertIsOut(UncleShape.Three, AreaOf(1, 2, 4), AreaOf(5, 2, 2), AreaOf(9, 2, 2));
         }
 
         [Test]
