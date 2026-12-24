@@ -351,6 +351,16 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(UncleThing.Boat, uncle.Bulge);
             for (int i = 0; i < 4; i++)
                 Assert.AreEqual(UncleNews.None, uncle.Hurt(0, 1, isOnBulge: true));
+            Assert.AreEqual(UncleNews.CameOut, uncle.Hurt(0, 1, isOnBulge: true));
+        }
+
+        [Test]
+        public void WithoutABulgeNoHitCounts()
+        {
+            Play(Step, players: Alone);
+            for (int i = 0; i < 6; i++)
+                Assert.AreEqual(UncleNews.None, uncle.Hurt(0, 1, isOnBulge: true));
+            Assert.AreEqual(0, uncle.ThingsOut);
         }
 
         [Test]
@@ -360,7 +370,7 @@ namespace Lantern.Tests.Rules
             Play(30);
             Assert.AreEqual((UncleNews.Beaten, 0), (uncle.Hurt(0, 5000, false), uncle.Health));
             Assert.AreEqual(UncleNews.None, uncle.Hurt(0, 1, false));
-            Play(20);
+            Assert.AreEqual(UncleNews.None, Play(20).News, "Nothing bulges out of him any more, nor is it sucked in.");
             Assert.AreEqual((UncleThing.None, 0, 0), (uncle.Bulge, uncle.Health, uncle.Bodies.Count));
         }
 
