@@ -152,14 +152,14 @@ new = 'if (others == null && !request.IsDig)'
 [[break]]
 name = "QA 23: a dig says where from, X and Y"
 file = "game/Assets/Lantern/Rules/BlockGuess.cs"
-old = 'BlockRequest.Dig(++lastNumber, spot, player.X, player.Y,'
-new = 'BlockRequest.Dig(++lastNumber, spot, player.Y, player.X,'
+old = 'BlockRequest.Dig(nextNumber(), spot, player.X, player.Y,'
+new = 'BlockRequest.Dig(nextNumber(), spot, player.Y, player.X,'
 
 [[break]]
 name = "QA 23: a placing says where from, X and Y"
 file = "game/Assets/Lantern/Rules/BlockGuess.cs"
-old = 'BlockRequest.Place(++lastNumber, spot, player.X, player.Y,'
-new = 'BlockRequest.Place(++lastNumber, spot, player.Y, player.X,'
+old = 'BlockRequest.Place(nextNumber(), spot, player.X, player.Y,'
+new = 'BlockRequest.Place(nextNumber(), spot, player.Y, player.X,'
 
 [[break]]
 name = "QA 24: a dig says how strong the pick is"
