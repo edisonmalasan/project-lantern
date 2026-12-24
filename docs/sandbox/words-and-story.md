@@ -488,7 +488,7 @@ Only *Mirror Block* had ever stood in a sheet. The others were changed before th
 
 **Same job as in Terraria, but our own name:** Long Sleeve (Extendo Grip), Quick Thimble (Portable Cement Mixer), Stuffed Popper (Dirt Bomb), Thirsty Popper (Dry Bomb). **Our pictures must look like nothing of theirs.**
 
-**The tenth round: the things that came with the [last answers](coverage-user-list.md#everything-not-covered-by-owner-round-7)**, 84 names with my own ideas for new ones, on the 20 wikis, in the text of Terraria's wiki and nearly all on Steam:
+**The tenth round: the things that came with the [last answers](coverage-user-list.md)**, 84 names with my own ideas for new ones, on the 20 wikis, in the text of Terraria's wiki and nearly all on Steam:
 
 | Name | Taken by, or why | Now |
 |---|---|---|

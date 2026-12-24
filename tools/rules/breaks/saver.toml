@@ -100,8 +100,8 @@ new = 'saves.WriteDown(character, SaveFile.BodyOf(character), moment)'
 [[break]]
 name = "Saver: the time played is of the moment"
 file = "game/Assets/Lantern/Rules/Saver.cs"
-old = 'SaveFile.BodyOf(start, blocks.Pack())'
-new = 'SaveFile.BodyOf(SaveFile.StartOf(world), blocks.Pack())'
+old = 'SaveFile.BodyOf(start, blocks.Pack(), visits)'
+new = 'SaveFile.BodyOf(SaveFile.StartOf(world), blocks.Pack(), visits)'
 
 [[break]]
 name = "Saver: the time in the file is of the moment"
@@ -112,14 +112,15 @@ new = '''            moment = now.AddSeconds(1);
 '''
 
 [[break]]
-name = "Saver: both are made before the first is written"
+name = "Saver: the World goes first"
 file = "game/Assets/Lantern/Rules/Saver.cs"
-old = '''                saves.WriteDown(character, bag, moment);
+old = '''                if (world != null)
+                {
+                    saves.WriteDown('''
+new = '''                saves.WriteDown(character, bag, moment);
                 if (world != null)
-                    saves.WriteDown(world, body, moment);'''
-new = '''                if (world != null)
-                    saves.WriteDown(world, body, moment);
-                saves.WriteDown(character, bag, moment);'''
+                {
+                    saves.WriteDown('''
 
 [[break]]
 name = "Saver: nothing is written before all is copied"

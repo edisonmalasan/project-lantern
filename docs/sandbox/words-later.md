@@ -47,7 +47,7 @@ For [finding a game](screens-two.md#finding-a-game-friends-and-servers-friends-s
 | `join.places` | {number} places free | |
 | `join.places.one` | 1 place free | |
 | `host.hide_world` | Hide my World's name | A switch in "Together" |
-| `host.hide_world.card` | Friends see that you play, and nothing of your World. | |
+| `host.hide_world.card` | Friends still see what may stop them from joining. | |
 | `watch.coming` | The ground around {name} is coming. | Watching goes to another friend |
 
 ## 3. Sending somebody away (step 4)
@@ -85,6 +85,8 @@ The last two say no reason and blame nobody. A quarrel between friends is not ou
 | `server.words.show` | Show the words | The eye beside the dots |
 | `server.words.hide` | Hide the words | |
 | `server.words.change` | Choose new words | For the keeper |
+| `server.not_found` | not found: ask {keeper} | In the list |
+| `server.not_found.card` | It is off, or it was started again. | |
 | `server.kept_by` | kept by {keeper} | |
 | `server.not_let_in.do` | Only {keeper} can change that. | Instead of `join.not_let_in.do` |
 
@@ -95,6 +97,7 @@ For [rule packs](filling-gaps.md#how-both-kinds-of-packs-are-built-step-8b). Wha
 | Key | Text | When |
 |---|---|---|
 | `pack.world` | This World has other rules: {pack} | On its card and before joining |
+| `pack.world.hidden` | This World has other rules. | The Host hides the World's name |
 | `pack.world.card` | No Firsts here, and a character stays in this World. | |
 | `pack.coming` | The rules of this World are coming. | While they are sent |
 | `pack.refused` | This World's rules do not work in your game. | A Guest: the check said no |
@@ -106,8 +109,11 @@ For [rule packs](filling-gaps.md#how-both-kinds-of-packs-are-built-step-8b). Wha
 | `pack.why.high` | too high | |
 | `pack.why.missing` | missing | |
 | `pack.why.unreadable` | cannot be read | |
+| `pack.why.new` | our game does not have it | A new Item, weapon, Mob or Block ([decision 63](../decisions.md)) |
 | `pack.why.fixed` | may never be changed | Warnings, danger colours, the 90% limit |
 | `pack.too_large` | These rules are too large to send. | Over 1 MB |
+| `pack.take_out` | Take this rule pack out | The Host |
+| `pack.take_out.card` | This World goes on with our rules, for good. | No other pack can take its place |
 | `pack.not_used` | This pack was not used: {pack} | The Host's own list |
 
 ## 6. What I doubt
