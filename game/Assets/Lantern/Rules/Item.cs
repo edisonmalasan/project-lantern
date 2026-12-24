@@ -75,6 +75,7 @@ namespace Lantern.Rules
         Honey = 64,
         BouncingBoots = 65,
         Glowbud = 66,
+        MeadowSoil = 67,
         // The Hill Ram's, the Crowcoat's and the Chimney Mole's things, and acorns.
         MossWool = 68,
         RootHorn = 69,
@@ -185,8 +186,7 @@ namespace Lantern.Rules
             new Item(ItemKind.Honey, "Honey", ItemGroup.Material, 1, Many),
             new Item(ItemKind.BouncingBoots, "Bouncing Boots", ItemGroup.Other, 1, Some),
             new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many),
-            // 67 is the meadow's soil, which comes with its Block (#73).
-            null,
+            new Item(ItemKind.MeadowSoil, "Meadow soil", ItemGroup.Block, 1, Many, BlockKind.MeadowSoil),
             new Item(ItemKind.MossWool, "Moss wool", ItemGroup.Material, 1, Many),
             new Item(ItemKind.RootHorn, "Root horn", ItemGroup.Material, 1, Many),
             new Item(ItemKind.HardHead, "Hard Head", ItemGroup.Other, 1, Some),

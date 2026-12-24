@@ -27,7 +27,9 @@ namespace Lantern.Rules
         HouseTimber = 9,
         Brick = 10,
         /// <summary>Light goes through it.</summary>
-        Glass = 11
+        Glass = 11,
+        /// <summary>The ground of the Long Meadow, grass on top. Below ground it is what makes a place the Meadow.</summary>
+        MeadowSoil = 12
     }
 
     /// <summary>What is behind a Spot, seen when no Block is in front of it. The numbers are saved, as above.</summary>
