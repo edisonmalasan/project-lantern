@@ -65,7 +65,7 @@ namespace Lantern.Rules
             public Blow Blow;
             public double Arrived;
             public HitRefusal Refusal;
-            public bool Stopped, Stuck, Planted;
+            public bool Stopped, Stuck, Planted, Pulled;
             public readonly HashSet<int> Struck = new HashSet<int>();
         }
 
@@ -86,6 +86,7 @@ namespace Lantern.Rules
         {
             if (bag == null)
                 throw new ArgumentNullException(nameof(bag));
+            ClearStones(now);
             if (!attackers.TryGetValue(said.Player, out Attacker attacker))
                 attackers.Add(said.Player, attacker = new Attacker());
             attacker.Uses.RemoveAll(one => one.Arrived <= now - Keep);
@@ -101,13 +102,10 @@ namespace Lantern.Rules
                 refusal = JudgeLamp(said);
             if (refusal == HitRefusal.None)
             {
-                // Pulled out: it is in the hand again.
-                if (said.Weapon == ItemKind.StreetLamp && said.Strength >= 2)
-                    Lamps.Remove(said.Player);
                 accepted = AsFarAsPossible(attacker, said, now);
                 attacker.Time = accepted.Time;
                 if (accepted.Weapon == ItemKind.NineSkips)
-                    Throw(accepted, now);
+                    Throw(accepted);
             }
             attacker.Uses.Add(new Made { Blow = accepted, Arrived = now, Refusal = refusal });
             return refusal;
@@ -137,7 +135,8 @@ namespace Lantern.Rules
             // A stone's hits are told with their flight, HitStone; a note's strength depends on the Blocks, HitNote.
             if (weapon.Style == HandStyle.Throw || weapon.Style == HandStyle.Once)
                 return new HitAnswer(HitRefusal.UnknownUse);
-            bool shot = weapon.Style != HandStyle.Swing;
+            // A shot has one target. A swing, a light or a heavy one, hits everything it touches.
+            bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;
             if (made.Struck.Contains(enemy) || shot && (made.Struck.Count > 0 || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
@@ -146,6 +145,9 @@ namespace Lantern.Rules
             float most = (shot ? TargetRadius : power.Reach * made.Blow.Size) + Beyond;
             if (!(distance <= most))
                 return new HitAnswer(HitRefusal.TooFar);
+            // A hit of a pull-out is its blow.
+            if (made.Blow.Weapon == ItemKind.StreetLamp && made.Blow.Strength >= 2 && !TakeUp(made))
+                return new HitAnswer(HitRefusal.NothingThere);
 
             int light = made.Struck.Count == 0 ? 1 : 0;
             made.Struck.Add(enemy);

@@ -255,10 +255,14 @@ namespace Lantern.Rules
                 }
                 else if (!busy && callAt <= now + Same)
                 {
-                    use = 0;
-                    Say(HandEventKind.Recall, callAt);
+                    // Not if the lamp has meanwhile come near or back.
+                    if (Lamp == LampAt.Far)
+                    {
+                        use = 0;
+                        Say(HandEventKind.Recall, callAt);
+                        waits = true;
+                    }
                     callAt = double.PositiveInfinity;
-                    waits = true;
                 }
                 else if (glowAt <= now + Same)
                 {

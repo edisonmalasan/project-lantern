@@ -64,6 +64,8 @@ namespace Lantern.Tests.Rules
             Use(100);
             Assert.AreEqual(HitRefusal.UnknownUse, Plant(9));
             Assert.AreEqual(HitRefusal.TooFar, Plant(1, 18));
+            Assert.AreEqual(HitRefusal.TooFar,
+                host.Plant(Anna, 1, world, new Spot(12, 8), null, new Body(10.5f, 1.4f, 0.8f, 0.8f), 100.2));
             world[new Spot(12, 2)] = new Block(BlockKind.Stone);
             Assert.AreEqual(HitRefusal.NothingThere, Plant(1), "The Spot is taken: it jumps back.");
             Assert.IsNull(host.Lamps.Of(Anna));
@@ -97,8 +99,6 @@ namespace Lantern.Tests.Rules
 
             // They have run on 8 Blocks during the swing, and it goes in beside them.
             Assert.AreEqual(HitRefusal.None, Plant(1, 20, seen: 18.5f));
-            Use(101);
-            Assert.AreEqual(HitRefusal.NotCarried, Use(102));
             host.Lamps.Remove(Anna);
             Use(103);
             // Where they swung is no help once they are far off.

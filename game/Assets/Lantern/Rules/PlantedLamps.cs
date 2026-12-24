@@ -63,12 +63,14 @@ namespace Lantern.Rules
         {
             int own = (int)Math.Floor(player.X), way = facesLeft ? -1 : 1;
             float feet = player.Y - player.Height / 2f;
-            // Two columns ahead, else one, else your own, so that it can stand at the edge of a hole.
-            for (int ahead = StreetLamp.Ahead; ahead >= 0; ahead--)
+            // Two columns ahead, else one, else your own, else the one under your back foot, so that it can stand at the
+            // edge of a hole.
+            int back = (int)Math.Floor(player.X - way * (player.Width / 2f - Body.Touch));
+            foreach (int column in new[] { own + 2 * way, own + way, own, back })
                 // The top of the Block it stands on: from 1 above your feet to 1 below, the higher first.
                 for (int top = (int)Math.Floor(feet + 1 + Body.Touch); top >= feet - 1 - Body.Touch; top--)
                 {
-                    var foot = new Spot(own + way * ahead, top);
+                    var foot = new Spot(column, top);
                     if (CanStand(world, foot, room))
                         return foot;
                 }

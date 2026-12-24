@@ -84,6 +84,18 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoStandsUpTheStairsIsOnTheLine()
+        {
+            for (int step = 1; step <= 3; step++)
+                for (int y = 1; y <= step; y++)
+                    world[new Spot(10 + step, y)] = new Block(BlockKind.Stone);
+            Use(1, 100);
+
+            // Their feet are 3 up: further from the straight way ahead than the room that is given.
+            Assert.AreEqual(HitRefusal.None, Hit(1, 13.5f, y: 4.4f).Refusal);
+        }
+
+        [Test]
         public void OnlyANoteIsToldAsOne()
         {
             bag.Put(2, new Stack(ItemKind.StrayHand, 1));

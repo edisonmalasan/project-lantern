@@ -205,12 +205,12 @@ namespace Lantern.Rules
         }
 
         // One of the four directions.
-        private static (int X, int Y) Way(Blow blow) => Math.Abs(blow.DirY) > Math.Abs(blow.DirX)
+        internal static (int X, int Y) Way(Blow blow) => Math.Abs(blow.DirY) > Math.Abs(blow.DirX)
             ? (0, blow.DirY > 0 ? 1 : -1)
             : (blow.DirX < 0 ? -1 : 1, 0);
 
         // At the front of your body, at your head going up, at your feet going down.
-        private static (float X, float Y) Start(Blow blow)
+        internal static (float X, float Y) Start(Blow blow)
         {
             (int x, int y) = Way(blow);
             return (blow.X + x * HalfBody, blow.Y + y * HalfBody);
@@ -243,7 +243,7 @@ namespace Lantern.Rules
                 float within = Math.Max(0.001f, Math.Min(0.999f, enters + way * 0.001f));
                 if (!(Surface(world, column, within, height - Step, height + Step) is (float found, BlockShape shape)))
                 {
-                    wall = IsSolid(world, column, within, height + 0.5f) && IsSolid(world, column, within, height + 1.5f);
+                    wall = IsSolid(world, column, within, height + 0.5f) && IsSolid(world, column, within, height + Step + 0.01f);
                     break;
                 }
                 float leaves = way > 0 ? Math.Min(1f, end - column) : Math.Max(0f, end - column);

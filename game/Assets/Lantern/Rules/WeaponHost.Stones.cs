@@ -8,6 +8,8 @@ namespace Lantern.Rules
     {
         // No stone is in the air this long after it last left: nine skips with three seconds each.
         private const double LongestFlight = 30;
+        // A stone's hit is looked for this long before the time it is told: the Host sees a Mob where it is now.
+        private const double Look = 0.3;
         // How far the batter may say the stone was from where the Host has it.
         private const float BatSlack = 2.5f;
         // The furthest a note gets from where it starts.
@@ -27,8 +29,24 @@ namespace Lantern.Rules
         public SkipStone StoneOf(int thrower, int throwUse) =>
             stones.TryGetValue((thrower, throwUse), out InAir one) ? one.Stone : null;
 
-        /// <summary>The blow of a pull-out has happened.</summary>
-        public HitRefusal Pull(int player, int use, double now) => HitRefusal.UnknownUse;
+        /// <summary>
+        /// A player's PC says that the blow of a pull-out has happened: the lamp leaves the ground now, and not when the
+        /// use began, so that a start that is broken off leaves it standing.
+        /// </summary>
+        public HitRefusal Pull(int player, int use, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return HitRefusal.UnknownUse;
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+            if (made.Blow.Weapon != ItemKind.StreetLamp || made.Blow.Strength < 2)
+                return HitRefusal.UnknownUse;
+            return TakeUp(made) ? HitRefusal.None : HitRefusal.NothingThere;
+        }
+
+        // Once for a use: false if the lamp is no longer there to be taken up.
+        private bool TakeUp(Made made) => made.Pulled || (made.Pulled = Lamps.Remove(made.Blow.Player));
 
         /// <summary>
         /// A player's PC says that the use `use` of theirs batted a stone. x, y: where it was held; leaves: when it flew
@@ -81,6 +99,8 @@ namespace Lantern.Rules
             // A count of skips that is nearly the Host's own stands.
             int counted = skips >= 0 && Math.Abs((long)skips - state.Skips) <= 1 ? skips : state.Skips;
             stone.Bat(world, player, x, y, dirX, dirY, facesLeft, touched + SkipStone.Held, counted);
+            (float wayX, float wayY) = ShotPath.Way(dirX, dirY);
+            accepted = new StoneBat(player, x, y, wayX, wayY, facesLeft, touched + SkipStone.Held, counted);
             one.Batted.Add((player, use));
             one.Struck.Add(new HashSet<int>());
             return HitRefusal.None;
@@ -99,17 +119,26 @@ namespace Lantern.Rules
             time = Math.Max(stone.LeftAt(flight), Math.Min(now + Ahead, time));
             // A flight that a bat ended hits nothing after it.
             double over = flight < stone.Flight ? stone.TouchedAt(flight + 1) : double.PositiveInfinity;
-            if (time > over)
+            stone.FlyTo(world, time);
+            // Nor does a stone that has ended.
+            if (time > over || time > stone.EndsAt + Ahead)
                 return new HitAnswer(HitRefusal.TooLate);
             if (one.Struck[flight].Contains(enemy))
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
+            // Only near the time told, so that the work is small and the hit is where the stone passed then.
             float nearest = float.PositiveInfinity;
-            double last = Math.Min(over, time + Ahead);
-            for (double at = stone.LeftAt(flight); ; at = Math.Min(last, at + FlightStep))
+            double last = Math.Min(Math.Min(over, stone.EndsAt), time + Ahead);
+            double from = Math.Max(stone.LeftAt(flight), Math.Min(time, last) - Look), passed = from;
+            for (double at = from; ; at = Math.Min(last, at + FlightStep))
             {
                 StoneState state = stone.At(world, at);
-                nearest = Math.Min(nearest, Gap(target, state.X, state.Y));
+                float gap = Gap(target, state.X, state.Y);
+                if (gap < nearest)
+                {
+                    nearest = gap;
+                    passed = at;
+                }
                 if (at >= last)
                     break;
             }
@@ -118,7 +147,8 @@ namespace Lantern.Rules
 
             int light = one.Struck[flight].Count == 0 ? 1 : 0;
             one.Struck[flight].Add(enemy);
-            return new HitAnswer(HitRefusal.None, SkipStone.Damage(stone.At(world, time).Skips), light);
+            return new HitAnswer(HitRefusal.None, SkipStone.Damage(Math.Min(stone.At(world, passed).Skips, stone.At(world, time).Skips)),
+                light);
         }
 
         /// <summary>A player's PC says that a note of theirs struck. The strength is the Host's own, from its Blocks.</summary>
@@ -135,8 +165,7 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
             NoteLine line = LowNote.Strike(world, made.Blow);
-            (float x, float y) = line.Path[0];
-            if (!(Gap(target, x, y) <= NoteReach + Beyond))
+            if (!(FromLine(made.Blow, line, target) <= Beyond))
                 return new HitAnswer(HitRefusal.TooFar);
 
             int light = made.Struck.Count == 0 ? 1 : 0;
@@ -144,8 +173,31 @@ namespace Lantern.Rules
             return new HitAnswer(HitRefusal.None, line.DamageOn(world, target, boss), light);
         }
 
-        // How far a Guest's late picture may put them from their post, and their planting from where they swung.
-        private const float PullSlack = 0.5f, PlantSlack = 1f;
+        // From the target to the line: where it runs in the Host's World, and straight on as far as a note ever gets,
+        // for the striker may have heard it through a wall that has just been dug.
+        private static float FromLine(Blow blow, NoteLine line, Body target)
+        {
+            (int wayX, int wayY) = LowNote.Way(blow);
+            (float X, float Y) start = LowNote.Start(blow);
+            float nearest = FromPiece(target, start, (start.X + wayX * NoteReach, start.Y + wayY * NoteReach));
+            for (int i = 1; i < line.Path.Count; i++)
+                nearest = Math.Min(nearest, FromPiece(target, line.Path[i - 1], line.Path[i]));
+            return nearest;
+        }
+
+        // Looked at every quarter of a Block.
+        private static float FromPiece(Body target, (float X, float Y) from, (float X, float Y) to)
+        {
+            int steps = Math.Max(1, (int)Math.Ceiling(4 * Math.Max(Math.Abs(to.X - from.X), Math.Abs(to.Y - from.Y))));
+            float nearest = float.PositiveInfinity;
+            for (int i = 0; i <= steps; i++)
+                nearest = Math.Min(nearest,
+                    Gap(target, from.X + (to.X - from.X) * i / steps, from.Y + (to.Y - from.Y) * i / steps));
+            return nearest;
+        }
+
+        // How far a Guest's late picture may put them from their post.
+        private const float PullSlack = 0.5f;
 
         /// <summary>
         /// The Street Lamps that stand, as the Host has them. It takes away: Remove for who has fallen, Clear at a
@@ -178,9 +230,10 @@ namespace Lantern.Rules
             // Only the swing plants, and only once.
             if (made.Blow.Weapon != ItemKind.StreetLamp || made.Blow.Strength != 1 || made.Planted)
                 return HitRefusal.UnknownUse;
-            float feet = made.Blow.Y - LowNote.HalfBody;
-            if (!(Math.Abs(foot.X + 0.5f - made.Blow.X) <= StreetLamp.Ahead + 0.5f + PlantSlack
-                && Math.Abs(foot.Y - feet) <= 1f + PlantSlack))
+            // Where the Host sees the player now: they may have run or fallen far since the swing began.
+            float feet = seen.Y - seen.Height / 2f;
+            if (!(Math.Abs(foot.X + 0.5f - seen.X) <= StreetLamp.Ahead + 0.5f + PlaceSlack
+                && Math.Abs(foot.Y - feet) <= 1f + PlaceSlack))
                 return HitRefusal.TooFar;
             if (!Lamps.Stand(world, player, foot, room))
                 return HitRefusal.NothingThere;
@@ -198,13 +251,18 @@ namespace Lantern.Rules
             return Lamps.Remove(player) ? HitRefusal.None : HitRefusal.NothingThere;
         }
 
-        private void Throw(Blow blow, double now)
+        // Those that are long gone.
+        private void ClearStones(double now)
         {
             foreach ((int, int) gone in stones
                 .Where(pair => now - pair.Value.Stone.LeftAt(pair.Value.Stone.Flight) > LongestFlight
                     || now - pair.Value.Stone.EndsAt > Keep)
                 .Select(pair => pair.Key).ToArray())
                 stones.Remove(gone);
+        }
+
+        private void Throw(Blow blow)
+        {
             stones[(blow.Player, blow.Use)] = new InAir { Stone = new SkipStone(blow) };
         }
 

@@ -293,6 +293,18 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void NorMoreThanItHadAtTheTimeTold()
+        {
+            // Told as before its first skip, about a target that it reaches only just after it.
+            StoneState later = Stone.At(world, 100.25);
+            now = 100.2;
+
+            HitAnswer hit = host.HitStone(Anna, Anna, 1, 0, Dummy, new Body(later.X, later.Y, 0.8f, 1.8f), 100.17, world, now);
+
+            Assert.AreEqual((HitRefusal.None, 4), (hit.Refusal, hit.Damage));
+        }
+
+        [Test]
         public void OldStonesAreClearedWithoutANewThrow()
         {
             now += 31;

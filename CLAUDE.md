@@ -151,7 +151,7 @@ The rules of the Stray Hand, Springbow, Pocket Candle, Street Lamp, Nine Skips a
 - Only on the Host: `WeaponHost` answers a use, a hit and a stuck flame; it keeps the `StuckFlames`. Damage always comes from its own numbers.
 - A Nine Skips stone: every PC has its `SkipStone` and works it out from its own Blocks. A bat and a hit go to the Host with the flight's number (`Bat`, `HitStone`); `Use` alone puts the stone in the Host's air.
 - `LowNote.Strike` and `LowNote.Listen` need only the Blow and the Blocks, so nothing extra is sent. A hit goes to `HitNote`, never to `Hit`.
-- Street Lamp: tell its `Hand` where the lamp is (`Lamp`), and after a `Plant` or `Recall` event say what became of it before the next `Advance`. The Host answers `Plant` and `Recall`; its `Lamps` are the World's (`WorldObjects.Lamps`, given to `WeaponHost`). After digging call `Lamps.Unheld`, at a fall `Lamps.Remove`, at a restart `Lamps.Clear`. They are never saved.
+- Street Lamp: tell its `Hand` where the lamp is (`Lamp`), and after a `Plant` or `Recall` event say what became of it before the next `Advance`. The Host answers `Plant`, `Recall` and `Pull` (the blow of a pull-out: the lamp leaves the ground then); its `Lamps` are the World's (`WorldObjects.Lamps`, given to `WeaponHost`). After digging call `Lamps.Unheld`, at a fall `Lamps.Remove`, at a restart `Lamps.Clear`. They are never saved.
 - A new weapon needs a test that a caller with no input and no weapon in hand starts its blow twice at the same moment and both hit.
 
 ### Objects in the World
