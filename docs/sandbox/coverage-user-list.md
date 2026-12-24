@@ -1,6 +1,15 @@
-# User's Terraria Feature List — Coverage Audit (Round 4)
+# User's Terraria Feature List — Coverage Audit (Round 5)
 
-Written 2026-12-24 by the QA Tester against `origin/next-playtest` (`1315aa2`) and [decisions.md](../decisions.md) (decisions 30, 33, 34, and 39–46). Built fresh line by line from [the user's Terraria feature list](../research/terraria-features.md) (not from Round 3's table) and checked directly against every sheet in `docs/sandbox/` ([world.md](world.md), [living-world.md](living-world.md), [places-two.md](places-two.md), [first-world-maker.md](first-world-maker.md), [machines-and-building.md](machines-and-building.md), [bosses-and-their-weapons.md](bosses-and-their-weapons.md), [more-bosses-and-events.md](more-bosses-and-events.md), [weapons-and-rarity.md](weapons-and-rarity.md), [weapons-by-step.md](weapons-by-step.md), [first-weapons.md](first-weapons.md), [gear-and-growing.md](gear-and-growing.md), [mobs.md](mobs.md), [crafting-and-home.md](crafting-and-home.md), [liquids.md](liquids.md), [events-and-places.md](events-and-places.md), [modes-and-together.md](modes-and-together.md), [people-and-firsts.md](people-and-firsts.md), [screens-and-controls.md](screens-and-controls.md), [screens-two.md](screens-two.md), [words-and-story.md](words-and-story.md), [words-step-1.md](words-step-1.md), [filling-gaps.md](filling-gaps.md), [technical-plan.md](technical-plan.md), [look.md](look.md), [roadmap.md](roadmap.md)), plus [design.md](../design.md), [plan-bosses.md](../plan-bosses.md), and [sound-direction.md](../sound-direction.md).
+**Round 5, 2026-12-24,** by the Assistant Producer, who wrote none of the sheets, against `01fe005` (decisions up to 54). **Of 127 lines: `104` `covered` · `18` `partly` · `0` `MISSING` · `5` `user`.**
+
+- **Read again:** all 45 lines that were `partly`, QA's 13 contradictions, and ten of the 77 `covered` lines, drawn by chance (Python, seed 20261224). A line that was read has "round 5" in its state.
+- **29 of the 45 are now `covered`.** 16 stay `partly`. For 8 of these 16, all that is missing is a few recipes, prices, odds or one number.
+- **Two of the ten did not hold:** the Mobility Tree, and Party & Lantern Night. Both name things without a recipe or price. The eight that held: portrait styles and switches, *Empty Hands*, the 14 small Biomes, Milestone 5, All About Me, All Hands, chutes, great lamps.
+- **So the other 67 `covered` lines have to be read again.** Until then 104 is the most it can be, not a proven number.
+- **Of the 13 contradictions 12 are gone** and one is left in part. Five new ones were found.
+- Paper only: this says that a rule is written down, not that it is built or fun.
+
+**Round 4** was written 2026-12-24 by the QA Tester against `origin/next-playtest` (`1315aa2`) and [decisions.md](../decisions.md) (decisions 30, 33, 34, and 39–46). Built fresh line by line from [the user's Terraria feature list](../research/terraria-features.md) (not from Round 3's table) and checked directly against every sheet in `docs/sandbox/` ([world.md](world.md), [living-world.md](living-world.md), [places-two.md](places-two.md), [first-world-maker.md](first-world-maker.md), [machines-and-building.md](machines-and-building.md), [bosses-and-their-weapons.md](bosses-and-their-weapons.md), [more-bosses-and-events.md](more-bosses-and-events.md), [weapons-and-rarity.md](weapons-and-rarity.md), [weapons-by-step.md](weapons-by-step.md), [first-weapons.md](first-weapons.md), [gear-and-growing.md](gear-and-growing.md), [mobs.md](mobs.md), [crafting-and-home.md](crafting-and-home.md), [liquids.md](liquids.md), [events-and-places.md](events-and-places.md), [modes-and-together.md](modes-and-together.md), [people-and-firsts.md](people-and-firsts.md), [screens-and-controls.md](screens-and-controls.md), [screens-two.md](screens-two.md), [words-and-story.md](words-and-story.md), [words-step-1.md](words-step-1.md), [filling-gaps.md](filling-gaps.md), [technical-plan.md](technical-plan.md), [look.md](look.md), [roadmap.md](roadmap.md)), plus [design.md](../design.md), [plan-bosses.md](../plan-bosses.md), and [sound-direction.md](../sound-direction.md).
 
 **Strictness rules:**
 - **`covered`** — a programmer could build it from the sheet: concrete rule, numbers where numbers matter, and a step in [roadmap.md](roadmap.md) (or its sheet's step table). Every "answered" claim in [filling-gaps.md](filling-gaps.md) §6 was checked in the target sheet, not taken on trust.
@@ -8,7 +17,7 @@ Written 2026-12-24 by the QA Tester against `origin/next-playtest` (`1315aa2`) a
 - **`MISSING`** — no buildable rule exists (or a Terraria item was skipped without an equivalent); states in one sentence what is missing and which role owns it.
 - **`user`** — ONLY the five items in [filling-gaps.md](filling-gaps.md) §12 that belong to the user alone (consoles/phones/Mac crossplay, public server list for strangers, rented servers, public Workshop & code mods, joint IP crossovers).
 
-**Summary (127 rows across 10 sections):** **`77` `covered`** · **`45` `partly`** · **`0` `MISSING`** · **`5` `user`** *(exact 5 items of [filling-gaps.md](filling-gaps.md) §12)*.
+**Summary (127 rows across 10 sections), round 5:** **`104` `covered`** · **`18` `partly`** · **`0` `MISSING`** · **`5` `user`** *(exact 5 items of [filling-gaps.md](filling-gaps.md) §12)*. Round 4 had 77, 45, 0 and 5.
 
 ### Decision 33 counts (counted directly in the sheets)
 
@@ -238,69 +247,73 @@ Written 2026-12-24 by the QA Tester against `origin/next-playtest` (`1315aa2`) a
 
 ## Contradictions between sheets
 
-*(Excludes all edits already queued in [filling-gaps.md](filling-gaps.md) §13, which are being applied on `docs/gaps-applied`.)*
+**QA's 13 from round 4, each looked up in the sheets again:**
 
-1. **Old mains re-closing vs Decision 46:** [filling-gaps.md](filling-gaps.md) §9 (`line 623`) states *"a main closes again by itself in 3 days of the clock"*, contradicting [decisions.md](../decisions.md) #46 (*"Silver that grows is the endless ore; old mains give their veins once"*).
-2. **Biome chest key odds (1 in 500 vs 1 in 300):** [filling-gaps.md](filling-gaps.md) §1 (`line 167`) and [places-two.md](places-two.md) §6 keep `1 in 500` (certain at 1,000th), contradicting [decisions.md](../decisions.md) #46 (`1 in 300`, certain at 600th).
-3. **Wet-blocking Accessory name (`Rain Hat` vs `Newspaper Hat`):** [filling-gaps.md](filling-gaps.md) §3 (`lines 222–223`) calls it **`Rain Hat`**, contradicting [words-and-story.md](words-and-story.md) §5 (`line 450`), [gear-and-growing.md](gear-and-growing.md) §4 (`lines 299–300, 331, 540`), [places-two.md](places-two.md) §6 (`line 243`), and [screens-two.md](screens-two.md) §3 (`lines 451–453`), which all use **`Newspaper Hat`**.
-4. **Hardest difficulty name (`The Last Minute` vs `Hardest`):** [filling-gaps.md](filling-gaps.md) §§6, 8, 11, 13, 14 and [decisions.md](../decisions.md) #37 still call the hidden difficulty **`The Last Minute`** (even §13 `line 835` asks `gear` to point to *The Last Minute*), contradicting [words-and-story.md](words-and-story.md) §5 (`lines 453, 531`), [gear-and-growing.md](gear-and-growing.md) §8 (`line 704`), [modes-and-together.md](modes-and-together.md) (`line 5`), and [screens-two.md](screens-two.md) §5 (`line 724`), which renamed it **`Hardest`** so it would not clash with *The Little Minute*.
-5. **Wire-laying input (`Tether` vs `Use`):** [machines-and-building.md](machines-and-building.md) §1 (`line 46`) says *"aim at a part, tap the Tether, tap the next"*, contradicting [screens-two.md](screens-two.md) §4 (`line 548`) and §7 (`line 1030`), which bind laying wire to **use** (`Left mouse / RT`) so Tether stays free for swinging.
-6. **`Dry City + Wax Works` seed clash:** [screens-two.md](screens-two.md) §5 (`line 781`) drew `Dry City + Wax Works` as a clash, contradicting [places-two.md](places-two.md) §5 (`line 217`), which explicitly resolved it as **No clash** (and added `Long Night + Bright Burns` as a real clash).
-7. **Sick-ground convertible Blocks (`living-world.md` §3 vs `places-two.md` §2):** [living-world.md](living-world.md) §3 (`line 133`) lists Crumble as converting only `stone, timber, brass ore, frost stone` and Hurry as Crumble + `silt` (neither includes `salt` or `ice`), contradicting [places-two.md](places-two.md) §2 (`line 97`: *"Salt crust, ice, frost stone, root soil and shell sand can turn"*) and [filling-gaps.md](filling-gaps.md) §2 (Crumble/Hurry on ice and salt).
-8. **`The Long Dim` fishing Mobs (2 vs 3) and contradictory "rod" reward:** [machines-and-building.md](machines-and-building.md) §8 (`line 239`) promises **three** fishing Mobs in *The Long Dim*, while [more-bosses-and-events.md](more-bosses-and-events.md) §3 (`line 422`) names only **two** (*Sunday Suit, Bath Plug*) — and [more-bosses-and-events.md](more-bosses-and-events.md) §3 (`line 424`) promises *"a rod for the late Biomes' fish"*, contradicting [crafting-and-home.md](crafting-and-home.md) §5 (*"No rod. Your thread is the line"*).
-9. **Great Clock room interior size (`30×18` vs `40×24`):** [events-and-places.md](events-and-places.md) §3 specifies `30 × 18`, while [places-two.md](places-two.md) §1 (`line 42`) reserves `40 × 24` ([more-bosses-and-events.md](more-bosses-and-events.md) §6 `line 684` notes *"30 × 18, better 40 × 24"*).
-10. **Vault auto-overflow & in-bag potions (`Luggage Ticket` vs `Bag without a Bottom`):** [screens-and-controls.md](screens-and-controls.md) §4 still assigns auto-overflow to *Luggage Ticket* and forbids drinking potions from the small chest, contradicting [gear-and-growing.md](gear-and-growing.md) §7 and [screens-two.md](screens-two.md) §2, which move both to *Bag without a Bottom*.
-11. **Step 1 starter hammer & pre-Decision-45 Old Hush / Downpipe text:** [crafting-and-home.md](crafting-and-home.md) §2 still grants a hammer at Step 1 start, contradicting [decisions.md](../decisions.md) #45 and [roadmap.md](roadmap.md) (hammer moves to Step 2); [bosses-and-their-weapons.md](bosses-and-their-weapons.md) and [weapons-by-step.md](weapons-by-step.md) predate Decision 45's Step-1 Old Hush weapon choice (*Doorknocker* / *Low Note*) and Downpipe Water-shot delay to Step 4.
-12. **Tuning kept on multi-step Accessory join:** [screens-two.md](screens-two.md) §3 (`lines 442–443`) states *"what gets lost, such as the second Tuning"* and *"I suggest: you choose one of the two"*, contradicting [decisions.md](../decisions.md) #38 (first part's Tuning stays; second part's Tuning returns when taken apart).
-13. **Oops's tunnel-digging Popper:** [people-and-firsts.md](people-and-firsts.md) §3 (`line 75`) lists *"a Popper that digs a tunnel in the direction you throw it"* on Oops's post-*Late Bloomer* shelf, which does not appear in [gear-and-growing.md](gear-and-growing.md) §2's Popper size/temper tables or [filling-gaps.md](filling-gaps.md) §9.
+| # | About | Round 5 |
+|---|---|---|
+| 1 | Old mains closing again | Gone: "Each gives once" ([filling-gaps.md](filling-gaps.md) §9) |
+| 2 | Odds of the Biome chest key | Gone: 1 in 300, certain at the 600th, in both sheets |
+| 3 | *Rain Hat* or *Newspaper Hat* | Gone: only the list of old names has the old one |
+| 4 | *The Last Minute* or *Hardest* | Gone from the sheets. [Decision 37](../decisions.md) keeps the old name, as a record of its day |
+| 5 | Laying a thread with Tether or use | Gone: use ([machines-and-building.md](machines-and-building.md) §1) |
+| 6 | Dry City with Wax Works | Gone: both sheets let them join |
+| 7 | What sick ground can turn | **Left in part.** Salt and ice are in all lists now. But [places-two.md](places-two.md) §2 says frost stone, root soil and shell sand can turn as well, "so every surface Biome can fall sick". In [living-world.md](living-world.md) §3 the Hush does not turn frost stone, and the Crumble and the Hurry turn neither root soil nor sand (Game Designer) |
+| 8 | Two or three fishing Mobs, and the rod | Gone: three, and a bait |
+| 9 | Size of the Great Clock's room | Gone: 40 × 24 everywhere |
+| 10 | Which vault takes what does not fit | Gone: *Bag without a Bottom* |
+| 11 | Hammer, Old Hush's weapons, Water shot | Gone: all three follow decision 45 |
+| 12 | Tuning kept when joining | Gone: the first one's stays |
+| 13 | The Popper that digs a tunnel | Gone: it is the *Long Popper* ([gear-and-growing.md](gear-and-growing.md) §2) |
+
+**New in round 5:**
+
+14. **Season bags:** [events-and-places.md](events-and-places.md) says no Season changes "what Mobs drop". [filling-gaps.md](filling-gaps.md) §9 lets every Mob drop a season bag, 1 in 30 (Game Designer).
+15. **Runaway Broom:** [gear-and-growing.md](gear-and-growing.md) §4 gives it for 200 points at The Fair. In [mob-numbers.md](mob-numbers.md) §3 the lowest shelf begins at 500, and the broom is on none (Game Designer).
+16. **Litter bag:** [machines-and-building.md](machines-and-building.md) §6 has it in step 5. Its only seller is Perhaps, who comes in step 7b (Game Designer).
+17. **Paint sketch:** [screens-two.md](screens-two.md) §4 shows "7 deep: Moss" and White, Grey, Black. In [machines-and-building.md](machines-and-building.md) §5 the deep one of 7 is Duck Green, and the three are Chalk, Ash, Soot (UI/UX Designer).
+18. **Statues:** [machines-and-building.md](machines-and-building.md) §9 says "found only" and leaves the count open. [seeds.md](seeds.md) §4 has the count, and Click and Nibble sell them in old Worlds (Game Designer).
 
 ---
 
-## Everything not `covered`, grouped by role (most important first)
+## Everything not `covered`, by owner (round 5)
 
-*(Counts below reflect every `partly` row a role owns or co-owns across the 45 `partly` rows; shared rows appear under each co-owning role.)*
+A line with two owners stands under both.
 
-### Game Designer (35 `partly` rows — grouped by shared work)
+### Game Designer (11 lines, all small)
 
-1. **75 new weapon stat blocks & Steel "one blow" entries (§5: Steel, Shot, Spark, Flock):** Write start/hit/rest/damage/reach/Light/online stats for the 11 new weapon kinds ([gear-and-growing.md](gear-and-growing.md) §5), the 64 new boss/Quarter/mini-boss weapons ([more-bosses-and-events.md](more-bosses-and-events.md)), the 4 stage-7 & 4 hour-crafted weapons, and every Steel weapon's "one blow" entry for *All My Yesterdays* ([filling-gaps.md](filling-gaps.md) §11a).
-2. **10 Event mini-bosses & ~35+ Event Mobs (§3 Event Mini-Bosses; §8 *The Long Dim, Drip Night, Toy March, Opening Night, All Aboard, Visiting Day, Snowed Under, The Fair Has Come, Last Shopping Night, The Inspection, The Quarters*):** Write health, damage, attack-warning timings, and drop odds for all 10 Event mini-bosses and all Event Mobs; add the missing 3rd *Long Dim* fishing Mob (and replace its "rod" reward); list all 12 *Visiting Day* pairs, *Opening Night* Critic/Clap/shelf tables, *Fair* wave points & stall prizes, and *Last Shopping Night* shelf-pick items.
-3. **Locked Library post-*Late Bloomer* night-shift Mobs & drops (§3 Milestone 8):** Design the upgraded Library night-shift Mobs and their stage-7 Ectoplasm-equivalent materials promised in [more-bosses-and-events.md](more-bosses-and-events.md) §2.
-4. **Drop table for *Stopped Hours* & *Tired Chains* (§3 Milestone 3):** Specify the exact early weapon/item loot table and odds for breaking *Stopped Hours* and *Tired Chains*.
-5. **16 Natural Traps' combat numbers (§4 Natural Traps):** Write player/Mob damage, projectile/roll speeds, blast radii, and re-arm cooldowns for all 16 traps in [living-world.md](living-world.md) §6.
-6. **Missing crafting recipes & shop sources deferred from [machines-and-building.md](machines-and-building.md) line 3 (§2 Purification, §9 Rubblemaker/Builders' Gear, Wiring Tools, 16 Inputs, Outputs, 6 Gates, Sliding Slopes; §10 Fishing, Herb Farming, Golf/Kites, Critters, Tune/Silent Jar, Furniture):**
-   - *Hand bellows*, base *Wind organ*, and Biome cartridges (+ align Crumble/Hurry convertible Blocks).
-   - *Master Thimble*'s component builder Accessories and recipes/prices for *Handful of silt, Tall tonic, The Spindle, Thread spectacles*, 11 new inputs, *switch clips, Home lamps*, 4 new logic gates, 3 beads, *Polished/Sprung slopes*, *gardener's sickle*, *Gentle hands* (+ Accessory kind), *Tune Jar / Silent Jar*, *brass-proof wrap*, and the 10 new furniture piece types.
-   - Fishing catch tables (per-Biome, wax, molten brass) + throwable bait-cloud booster (Chum Bucket equivalent).
-   - Ingredient item for each of the 27 plain dyes (§10).
-   - Exact drop sources for the 8 found on-top pieces, 8 found coats, 8 Hem coat patterns (§1), 12 kites & *Turf* prizes (§10), and 4 Seasonal Events' calendar windows & item lists (§8).
-   - Gameplay numbers for the 9 special seeds alongside Level Designer (§1).
+1. **Mobility Tree (§5):** recipe or price for the *Padded Cart* and for buffer, station, sprung and switch rails; price of the *Grease Book*.
+2. **Party & Lantern Night (§8):** prices or recipes for what Jolly sells, first of all the hand bell.
+3. **Wiring Tools (§9):** what a machine's thread is made of, what it costs, and whether the four channels are four things.
+4. **Snowed Under (§8):** how often it comes, its warning, and what calls it.
+5. **The Inspection (§8):** the building tools it gives (name, reach, odds), and the odds of the *Spirit Level*.
+6. **Seasonal Events (§8):** what a paper mask and the wrapping paper are made of.
+7. **Kites (§10):** odds or prices for the eight that Turf does not sell; *Moon Slice* in Perhaps's list.
+8. **Paint & Coatings (§9):** recipe or price for *Swapped* and for the *Finding lamp*.
+9. **Critters (§10):** recipe or price for the cage.
+10. **Character Customization (§1):** where the 4 found lamp metals and the 4 gem-cut glasses come from.
+11. **Secret seeds (§1):** how high you jump and how slowly you fall in #4, and in the Hanging Rain.
 
-### Level Designer (5 `partly` rows)
+### Level Designer (2 lines)
 
-1. **Medium & Large World layout tables (§1 World Sizes):** Write reserved-rectangle coordinates and column/depth tables for Medium (`3500×900`) and Large (`5000×1200`) Worlds once Small's memory footprint is measured (Decision 40).
-2. **9 Special Seeds' generation & progression specs (§1 Special Seeds):** Replace the 2-line headlines on 7 of the 9 special seeds (*Both Troubles, Wax Works, Iron Hour, Birthday City, Hungry Dark, Upside Clock, One Roof*) with concrete generation parameters, starting-box contents, and progression rules.
-3. **Costly/structural Secret Seeds (§1 Secret Seeds & PvP/Teams):** Write exact generation parameters and World-maker checks for #7 *Already Turned*, #13 *No Sky* (underground-hollow layout), #14 *Only Roofs*, #30 *Springy*, and #38 *Far Homes* (minimum Team-spawn spacing & checks).
-4. **Statue placement counts (§9 Wiring Outputs):** Specify World-maker placement counts and locations for *Nest, Mob, Heart,* and *Light* statues.
+1. **Medium and Large Worlds (§1):** their tables of places. **Waits for the measurement in Unity.**
+2. **Secret seeds (§1):** a place for the second Library in #12.
 
-### Lead Programmer (5 `partly` rows)
+### Lead Programmer (5 lines)
 
-1. **Friends' multiplayer & IP-hiding privacy (§1 PC Multiplayer Browser):** Answer [screens-two.md](screens-two.md) §6 Q3–Q6 (verify Steam relay hides both PCs' IP addresses, pre-join connection quality, and "Ask") and mask the plain IP currently shown by `StartScreen.cs:33`.
-2. **Spectator lobby slots & chunk streaming (§1 Spectator Feature):** Answer [screens-two.md](screens-two.md) §6 Q1–Q2 (whether watchers consume one of the 4 player slots and whether the Host streams another player's chunks to a watcher).
-3. **Standalone PC Dedicated Server — *The Old Lamp Room* (§1 Dedicated Server):** Answer [screens-two.md](screens-two.md) §6 Q7–Q10 (feasibility on 8 GB, roadmap step, and who hosts the 3-word lookup).
-4. **Resource Packs (§10 Packs):** Decide feasibility/step and specify the local folder structure, manifest schema, and image-size validation rules.
-5. **Rule Packs (§10 Rule Packs):** Decide feasibility/step and specify the data-table schema and Host-to-Guest sync format.
+1. **Finding a game (§1):** [screens-two.md](screens-two.md) §6, questions 3 to 6, and the plain address in `StartScreen.cs:33`.
+2. **Watching a friend (§1):** questions 1 and 2.
+3. **A server of its own (§1):** questions 7 to 12.
+4. **Packs (§10):** whether, when, and how the folder is built.
+5. **Rule packs (§10):** whether, when, the form of the table, and how it is sent.
 
-### Writer (6 `partly` rows)
+### Artist (2 lines)
 
-1. **Moody Residents dislikes (§7 NPC Happiness):** Choose one disliked Biome and one disliked neighbour for each of the 31 Residents for the *Residents have moods* World setting ([filling-gaps.md](filling-gaps.md) §10).
-2. **27 Paint / Dye / Coat colour names (§1 Character Customization, §9 Paint & Coatings, §10 Dyes):** Name all 27 safe colours (12 plain, 12 deep, white, grey, black).
-3. **Found cosmetics & 12 Kites (§1 Character Customization, §10 Golf & Kites):** Name the 8 found on-top pieces, 8 found coats, 8 Hem coat patterns, and 12 kites.
-4. **4 Seasonal Events' items (§8 Seasonal Events):** Name the seasonal looks, decorations, and dishes for *Big Airing, Kite Weeks, Wrong Faces,* and *Warm Windows*.
+1. **Furniture (§9):** the trial with two themes, Toy and Lampcap.
+2. **Character Customization (§1):** how much darker than the flame a coat is drawn. And a look at the 27 colours, which the Artist has not seen yet.
 
-### Artist (4 `partly` rows)
+### Writer
 
-1. **27-colour danger-free palette (§1 Character Customization, §9 Paint & Coatings, §10 Dyes):** Define the 27 RGB/OKLab values verified clear of red/pink/violet/orange danger colours and the 4 player flame colours.
-2. **Furniture 2-theme skinning trial (§9 Furniture Sets):** Prove the 1-shape-plus-skin workflow across 2 themes before committing to all 16 themes (256 pieces), per Decision 46 and [filling-gaps.md](filling-gaps.md) §15 #7.
+Nothing is open.
 
 ### User (`user` — 5 items matching [filling-gaps.md](filling-gaps.md) §12 verbatim)
 
@@ -313,6 +326,8 @@ Written 2026-12-24 by the QA Tester against `origin/next-playtest` (`1315aa2`) a
 ---
 
 ## What could not be judged by reading
+
+**Added in round 5:** whether any of the new numbers is right (`tools/balance.py` checks that they fit each other, nobody has played one); whether a hundred weapons feel different; whether a World can be made from each seed; and the 67 `covered` lines that were not read again. From round 4:
 
 1. **Runtime memory & CPU on 8 GB:** Whether Small (`2000×600`), Medium (`3500×900`), or Large (`5000×1200`) Worlds, 4 players in 4 Biomes with up to 24 Helpers (`gear-and-growing.md` §5), 4,000 wired parts, world-wide creeping (`living-world.md` §3), *All Hands* (3 bosses at once), or *The Old Lamp Room* beside a client fit in 8 GB RAM and 50 Hz physics.
 2. **Playtest fairness & feel of paper numbers:** All 24 Very Hard joined-attack pairs and 24 Hardest borrowed attacks (`filling-gaps.md` §8: 0–1 s offsets untried), *Hold Still* 150 ms stop-lag online, *Give Way* / *Long Patience* players standing on moving Host-owned ground, *Sliding slopes* at 22 Blocks/s, *Biome Block thresholds* (`90–240`), and *Fishing* timings.
