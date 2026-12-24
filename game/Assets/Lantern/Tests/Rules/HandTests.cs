@@ -261,6 +261,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABrokenStartForgetsTheBeat()
+        {
+            // As slow as above, with a beat.
+            hand = new Hand(new Weapon(ItemKind.StrayHand, HandStyle.Swing, 0.3, 0.1, 0.4,
+                new Power(1, 1f), new Power(1, 1f), new Power(1, 1f)));
+            Tap(Began);
+            Dash(Began + 0.1);
+            // Where the rest of the broken swing would have ended.
+            Tap(Began + 0.8);
+            Advance(Began + 3);
+
+            CollectionAssert.AreEqual(new[] { 1 }, Swings());
+        }
+
+        [Test]
+        public void APressUpTo015EarlyIsRememberedAfterATapWhoseShotHasNotLeft()
+        {
+            // A bow whose rest is shorter than a press is remembered, so that this shows before the shot.
+            hand = new Hand(new Weapon(ItemKind.Springbow, HandStyle.Wound, 0.45, 0, 0.05,
+                new Power(1, 1f), new Power(1, 1f), new Power(1, 1f)));
+            Tap(Began);
+            // The first shot leaves at 0.15, the second at 0.35.
+            Tap(Began + 0.10);
+            Tap(Began + 0.30);
+            Advance(Began + 2);
+
+            Assert.AreEqual(3, Swings().Length);
+        }
+
+        [Test]
         public void HowOftenTimeIsToldChangesNothing()
         {
             Press(Began);

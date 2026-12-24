@@ -99,7 +99,7 @@ namespace Lantern.Rules
             judged ??= now;
             if (!busy)
             {
-                Begin(now, true, events);
+                Begin(now, events);
                 Run(events);
             }
             else if (now >= readyAt - Remember - Same)
@@ -202,11 +202,10 @@ namespace Lantern.Rules
                 {
                     busy = false;
                     Say(events, HandEventKind.Ready, readyAt);
-                    if (remembered)
-                        Begin(readyAt, true, events);
-                    // Holding repeats a swing and winds a bow. The candle's holding is its trick.
-                    else if (held && weapon.Style != HandStyle.Candle)
-                        Begin(readyAt, false, events);
+                    // A remembered press, or a held button: holding repeats a swing and winds a bow. The candle's
+                    // holding is its trick.
+                    if (remembered || held && weapon.Style != HandStyle.Candle)
+                        Begin(readyAt, events);
                 }
                 else if (glowAt <= now + Same)
                 {
@@ -246,13 +245,14 @@ namespace Lantern.Rules
             glowAt = double.PositiveInfinity;
         }
 
-        private void Begin(double at, bool pressed, List<HandEvent> events)
+        private void Begin(double at, List<HandEvent> events)
         {
             strength = 1;
             if (weapon.Style == HandStyle.Swing && weapon.Strengths > 1)
             {
-                // A swing that only comes because the button is held is swing one.
-                bool onBeat = pressed && judged >= beatEnd - BeatEarly - Same && judged <= beatEnd + BeatLate + Same;
+                // A swing that only comes because the button is held is swing one: a press on the beat would have been
+                // remembered, so there is none here.
+                bool onBeat = judged >= beatEnd - BeatEarly - Same && judged <= beatEnd + BeatLate + Same;
                 count = onBeat ? count + 1 : 1;
                 strength = count;
                 if (count == weapon.Strengths)

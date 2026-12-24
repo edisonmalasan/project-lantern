@@ -270,6 +270,35 @@ namespace Lantern.Tests.Rules
             Is(HitRefusal.TooFar, Hit(4.5f));
         }
 
+        [TestCase(0f, 0f)]
+        [TestCase(float.NaN, 0f)]
+        [TestCase(1f, float.PositiveInfinity)]
+        public void AUseThatGoesNoWayIsRefused(float dirX, float dirY) =>
+            Assert.AreEqual(HitRefusal.UnknownUse, Use(Hand, dirX: dirX, dirY: dirY));
+
+        [Test]
+        public void ASmallerBlowReachesLessAndNoneReachesMore()
+        {
+            void Sized(float size) =>
+                host.Use(new Blow(Anna, ++uses, Hand, Hand, 0, 10, 1, 0, now, 1, size), bag, At(0), now, out _);
+
+            Sized(0.5f);
+            Is(HitRefusal.None, Hit(3.29f));
+            Is(HitRefusal.TooFar, Hit(3.31f, Other));
+
+            now += 1;
+            Sized(5f);
+            Is(HitRefusal.TooFar, Hit(4.11f));
+        }
+
+        [Test]
+        public void ATimeFarAheadIsBroughtBack()
+        {
+            host.Use(new Blow(Anna, ++uses, Hand, Hand, 0, 10, 1, 0, now + 10), bag, At(0), now, out Blow accepted);
+
+            Assert.AreEqual(now + 0.1, accepted.Time, 1e-9);
+        }
+
         // Two swings on the beat, after which the third can be.
         private void TwoOnTheBeat(double gap = 0.33)
         {

@@ -6,13 +6,13 @@ file = "game/Assets/Lantern/Rules/Hand.cs"
 old = '''
             if (!busy)
             {
-                Begin(now, true, events);
+                Begin(now, events);
                 Run(events);
             }
             else if'''
 new = '''
             if (!busy)
-                Begin(now, true, events);
+                Begin(now, events);
             else if'''
 
 [[break]]
@@ -24,32 +24,20 @@ new = 'else if (true)'
 [[break]]
 name = "a remembered press starts the next use"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = '''
-                    if (remembered)
-                        Begin(readyAt, true, events);
-                    // Holding'''
-new = '''
-                    if (false)
-                        Begin(readyAt, true, events);
-                    // Holding'''
+old = 'remembered || '
+new = ''
 
 [[break]]
 name = "holding repeats"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'else if (held && weapon.Style != HandStyle.Candle)'
-new = 'else if (false)'
+old = ' || held && weapon.Style != HandStyle.Candle'
+new = ''
 
 [[break]]
 name = "holding the candle does not repeat"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'else if (held && weapon.Style != HandStyle.Candle)'
-new = 'else if (held)'
-
-[[break]]
-name = "a swing from holding is not on the beat"
-file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'bool onBeat = pressed && judged'
-new = 'bool onBeat = judged'
+old = 'held && weapon.Style != HandStyle.Candle'
+new = 'held'
 
 [[break]]
 name = "too early a press is off the beat"
@@ -110,6 +98,12 @@ old = '''
                     readyAt = windFrom + ClickStep + weapon.Hit + weapon.Rest;
 '''
 new = ''
+
+[[break]]
+name = "a remembered tap's rest is known before its shot"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'readyAt = released ? at + ClickStep + weapon.Hit + weapon.Rest : double.PositiveInfinity;'
+new = 'readyAt = double.PositiveInfinity;'
 
 [[break]]
 name = "a remembered tap stays a tap"
@@ -487,7 +481,7 @@ false)
 name = "a broken off use hits nothing"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = 'made.Stopped = true;'
-new = ''
+new = 'made.Stopped = false;'
 
 [[break]]
 name = "a refused use stays refused"

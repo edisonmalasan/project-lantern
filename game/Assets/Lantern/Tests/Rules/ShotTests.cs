@@ -74,6 +74,20 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(28f, own.Power.Speed);
         }
 
+        // Up and to the right from (5, 20.5): 2.5 high at x = 10, and level again at x = 15.
+        [TestCase(20, false)]
+        [TestCase(23, true)]
+        public void AShotFollowsItsCurveHoweverSeldomItIsAsked(int height, bool stops)
+        {
+            var world = new World(40, 40);
+            Put(world, 10, height);
+            var shot = new Shot(Arrow(5, 20.5f, 1, 1), new Power(1, 1f, 10f, 2f, 10f));
+
+            shot.FlyTo(world, 1.4);
+
+            Assert.AreEqual(stops, shot.Stuck.HasValue);
+        }
+
         [Test]
         public void ASpentShotIsGoneAtTheEndOfItsLife()
         {
