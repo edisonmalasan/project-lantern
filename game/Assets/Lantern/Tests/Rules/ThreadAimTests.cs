@@ -190,6 +190,35 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((11.5f, 9.5f), (choice.Hold.Value.X, choice.Hold.Value.Y));
         }
 
+        // The aim meets nothing: the reason is that of the Block whose side is the fewest degrees off it.
+        [Test]
+        public void TheReasonIsThatOfTheBlockNearestTheAim()
+        {
+            World world = Empty();
+            Put(world, 12, 9, BlockKind.Silt);
+            Put(world, 9, 12);
+
+            Refuses(Point(world, 10.5f, 5, 0, 1), ThreadRefusal.TooFar, 9, 12);
+            world[new Spot(9, 12)] = default;
+            Refuses(Point(world, 10.5f, 5, 0, 1), ThreadRefusal.Loose, 12, 9);
+
+            // Past the help there is nothing to say no to.
+            world[new Spot(12, 9)] = default;
+            Put(world, 16, 6, BlockKind.Silt);
+            TakesNothing(Point(world, 10.5f, 5, 0, 1));
+        }
+
+        [Test]
+        public void ABlockSwitchedOffIsNotThere()
+        {
+            World world = Empty();
+            Put(world, 10, 9);
+            world[new Spot(10, 9)] = world[new Spot(10, 9)].Switched(true);
+
+            TakesNothing(Point(world, 10.5f, 5, 0, 1));
+            TakesNothing(Point(world, 10.5f, 5, 0.2f, 1));
+        }
+
         [Test]
         public void TheEdgeOfTheWorldHoldsNothing()
         {
@@ -269,6 +298,12 @@ namespace Lantern.Tests.Rules
             Takes(Steer(Row(Empty(), 6), 10.5f, 1.5f, 0.001f, 1), 10, 6, CellSide.Bottom);
         }
 
+        [Test]
+        public void TheMouseWithNoDirectionCountsAsNoMouse()
+        {
+            Takes(Point(Row(Empty(), 5), 10.5f, 1.5f, 0, 0), 13, 5, CellSide.Bottom);
+        }
+
         // Its end must be a Block above the player's middle.
         [Test]
         public void WithoutAMouseALowStepIsNotTaken()
@@ -277,6 +312,8 @@ namespace Lantern.Tests.Rules
             Put(world, 13, 1);
 
             TakesNothing(Steer(world, 10.5f, 1.5f, 1, 0));
+            // Nor is it a reason to say no, though the aim runs into it.
+            TakesNothing(Steer(world, 10.5f, 1.5f, 1, 0.01f));
             Assert.AreEqual(new Spot(13, 1), Point(world, 10.5f, 1.5f, 3, 0).Hold?.Spot);
         }
 
@@ -480,7 +517,8 @@ namespace Lantern.Tests.Rules
             return sides;
         }
 
-        // Nothing but the Block itself comes within this of the straight line to its side.
+        // Nothing but the Block itself comes within this of the straight line to its side. The very end of the line is
+        // left out: the middle of a side may be where a half Block beside it ends.
         private static bool SlowlySeen(World world, float x, float y, (Spot Spot, CellSide Side, float X, float Y) side,
             float within)
         {
@@ -497,10 +535,11 @@ namespace Lantern.Tests.Rules
                         without[spot] = world[spot];
                 }
             // Stepping along, and asking the cast only whether a circle standing still touches something.
+            double way = (length - within - 0.001) / length;
             int steps = (int)(length / 0.01) + 1;
             for (int i = 0; i <= steps; i++)
             {
-                float atX = x + (side.X - x) * i / steps, atY = y + (side.Y - y) * i / steps;
+                float atX = (float)(x + (side.X - x) * way * i / steps), atY = (float)(y + (side.Y - y) * way * i / steps);
                 if (CellCast.First(without, atX, atY, atX, atY, within, false) != null)
                     return false;
             }

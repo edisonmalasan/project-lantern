@@ -81,7 +81,8 @@ namespace Lantern.Rules
             if (!seen.IsWithin(Behind, request.FromX, request.FromY))
                 return ThreadRefusal.TooFar;
             Block block = world[request.Spot];
-            if (!world.Contains(request.Spot) || !block.CarriesFeet)
+            // Outside the World is Frame, which Holds knows nothing of.
+            if (!block.CarriesFeet)
                 return ThreadRefusal.NothingThere;
             if (!block.HoldsThread)
                 return ThreadAim.Why(block);

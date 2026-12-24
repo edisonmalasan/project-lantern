@@ -172,7 +172,7 @@ namespace Lantern.Rules
                     continue;
                 foreach (CellShape.Side side in CellShape.Of(block.Shape).Sides)
                 {
-                    if (!Seen(world, look, spot, side, far, out Face face) || IsBuried(world, spot, side.Name))
+                    if (!Seen(world, look, spot, side, far, out Face face))
                         continue;
                     if (nearest is Face best && (face.Degrees > best.Degrees
                         || face.Degrees == best.Degrees && face.Distance >= best.Distance))
@@ -190,16 +190,6 @@ namespace Lantern.Rules
         // Why a Block that no thread holds does not.
         internal static ThreadRefusal Why(Block block) =>
             Digging.GroundOf(block.Kind) == Ground.Loose ? ThreadRefusal.Loose : ThreadRefusal.DoesNotHold;
-
-        // A whole side against a whole Block is inside the ground: nobody sees it.
-        private static bool IsBuried(World world, Spot spot, CellSide side)
-        {
-            if (side == CellSide.Slope)
-                return false;
-            Block beside = world[new Spot(spot.X + (side == CellSide.Left ? -1 : side == CellSide.Right ? 1 : 0),
-                spot.Y + (side == CellSide.Bottom ? -1 : side == CellSide.Top ? 1 : 0))];
-            return beside.IsSolid && beside.Shape == BlockShape.Full;
-        }
 
         private static ThreadHold On(Spot spot, CellShape.Side side) => new ThreadHold(spot, side.Name,
             spot.X + (float)(side.X + side.ToX) / 2, spot.Y + (float)(side.Y + side.ToY) / 2);

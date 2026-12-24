@@ -72,6 +72,11 @@ namespace Lantern.Tests.Rules
             // Past the top of the Block, 0.2 above it.
             Assert.IsNull(Cast(world, 2, 6.2f, 8, 6.2f, radius: 0.1f));
             Assert.IsNotNull(Cast(world, 2, 6.2f, 8, 6.2f, radius: 0.3f));
+            // Already near enough before it moves, though it moves away.
+            Assert.AreEqual(0, Cast(world, 4.9f, 5.5f, 2, 5.5f, radius: 0.3f).Value.Along);
+            // Just below the lower left corner, or just left of it: the side named is the one that faces the way.
+            Meets(Cast(world, 3, 4.8f, 8, 4.8f, radius: 0.3f), Middle, CellSide.Left, 4.776f, 4.8f);
+            Meets(Cast(world, 4.8f, 3, 4.8f, 8, radius: 0.3f), Middle, CellSide.Bottom, 4.8f, 4.776f);
             // Past a corner, 0.28 from it: near enough with 0.5, not with 0.1.
             Assert.IsNotNull(Cast(world, 4.6f, 6, 5.2f, 6.6f, radius: 0.5f));
             Assert.IsNull(Cast(world, 4.6f, 6, 5.2f, 6.6f, radius: 0.1f));
@@ -203,6 +208,10 @@ namespace Lantern.Tests.Rules
             Assert.IsNotNull(Cast(side, 5, 2, 5, 8));
             Assert.IsNotNull(Cast(corner, 4, 4, 6, 6));
             Assert.IsNotNull(Cast(corner, 6, 6, 4, 4));
+            // Through the same corner at slants that no number says exactly.
+            Assert.IsNotNull(Cast(corner, 4.3f, 3.9f, 5.7f, 6.1f));
+            Assert.IsNotNull(Cast(corner, 4.9f, 4.7f, 5.1f, 5.3f));
+            Assert.IsNotNull(Cast(corner, 6.3f, 5.9f, 3.7f, 4.1f));
         }
 
         // Against a slow count: the circle is set down every few thousandths of a Block along its way.
