@@ -451,6 +451,21 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(2, Stones(character));
         }
 
+        /// <summary>The same visit, but the bag of another moment: World and bag would no longer fit together.</summary>
+        [Test]
+        public void ACharacterOpenedAgainDuringItsVisitIsNotSavedWithTheWorld()
+        {
+            var saves = new Saves(new PretendDisk());
+            SavedCharacter host = NewCharacter("Wren", 1);
+            harbour.Visits.Enter(host, Guid.NewGuid());
+            saves.Save(host, harbour, Evening);
+            SavedCharacter copy = saves.OpenCharacter(host.Id).It;
+            Assert.AreEqual(host.Visit, copy.Visit);
+
+            Assert.Throws<ArgumentException>(() => saves.Save(copy, harbour, Evening));
+            saves.Save(host, harbour, Evening);
+        }
+
         [Test]
         public void WhoLeftEntersNoOtherWorldBeforeTheOldOneIsSaved()
         {
