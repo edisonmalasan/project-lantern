@@ -29,7 +29,9 @@ namespace Lantern.Rules
         public void Receive(Chunk chunk, byte[] packed)
         {
             (byte[] blocks, byte[] itsObjects) = SentChunk.Split(packed);
+            List<WorldObject> read = objects.Read(chunk, itsObjects);
             world.Unpack(blocks, chunk);
+            objects.Replace(chunk, read);
             arrived.Add(chunk);
         }
 
@@ -40,6 +42,8 @@ namespace Lantern.Rules
         /// </summary>
         public void ReceiveObjects(Chunk chunk, byte[] packed)
         {
+            if (Has(chunk))
+                objects.Unpack(chunk, packed);
         }
 
         public bool Has(Chunk chunk) => arrived.Contains(chunk);

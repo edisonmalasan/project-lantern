@@ -79,13 +79,13 @@ namespace Lantern.Rules
             if (chunk != waitingChunk || world.VersionOf(chunk) != waitingVersion)
             {
                 waiting = world.Pack(chunk);
-                waitingLength = SentChunk.Join(waiting, new WorldObjects(world).Pack(chunk)).Length;
+                waitingLength = SentChunk.Join(waiting, objects.Pack(chunk)).Length;
                 waitingChunk = chunk;
                 waitingVersion = world.VersionOf(chunk);
             }
-            if (waitingLength > saved)
+            if (waitingLength > saved && saved < MostSaved)
                 return null;
-            byte[] joined = SentChunk.Join(waiting, new WorldObjects(world).Pack(chunk));
+            byte[] joined = SentChunk.Join(waiting, objects.Pack(chunk));
             saved -= joined.Length;
             sent.Add(chunk);
             // Should the Chunk be asked for again, it is packed anew.
