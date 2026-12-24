@@ -24,7 +24,7 @@ namespace Lantern.Tests.Rules
         private float Step(float x, bool right = true, bool grounded = true, float feet = 1f) =>
             Stride.End(world, new Body(x, feet + 0.9f, 0.8f, 1.8f), right, grounded);
 
-        private static void Is(float expected, float actual) => Assert.AreEqual(expected, actual, 1e-4);
+        private static void Is(float expected, float actual, string why = null) => Assert.AreEqual(expected, actual, 1e-4, why);
 
         [Test]
         public void OnFlatGroundItIsOneBlock()
