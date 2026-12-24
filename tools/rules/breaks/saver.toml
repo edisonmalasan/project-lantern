@@ -253,3 +253,15 @@ name = "Saver: a character is needed"
 file = "game/Assets/Lantern/Rules/Saver.cs"
 old = ' ?? throw new ArgumentNullException(nameof(character))'
 new = ''
+
+[[break]]
+name = "the memory of the copies is never used again"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = 'spare.Count > 0 ? spare.Pop() : new Block'
+new = 'new Block'
+
+[[break]]
+name = "one copy too few is kept"
+file = "game/Assets/Lantern/Rules/PackedWorld.cs"
+old = 'spare.Count < MostSpare'
+new = 'spare.Count < 10'
