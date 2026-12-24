@@ -116,6 +116,50 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ThereIsNoFistWithoutItsWholeTune()
+        {
+            // Put down at 100.3, and at once a Guest says that its tune began 0.9 ago.
+            Placed();
+            Assert.AreEqual(HitRefusal.NothingThere, Start(99.4, 100.3));
+            Assert.IsFalse(objects.Boxes.Of(Anna).FiresBy(100.3));
+
+            Assert.AreEqual(HitRefusal.None, Start(100.3, 100.3));
+            Assert.IsFalse(objects.Boxes.Of(Anna).FiresBy(101.19));
+            Assert.IsTrue(objects.Boxes.Of(Anna).FiresBy(101.2));
+        }
+
+        [Test]
+        public void LateNewsOfATuneDoesNotFollowAMovedBox()
+        {
+            Placed();
+            Assert.AreEqual(HitRefusal.None, Place(Use(101), 13, now: 101.3));
+
+            Assert.AreEqual(HitRefusal.NothingThere, Start(101.2, 101.4));
+            Assert.IsNull(objects.Boxes.Of(Anna).TuneFrom);
+        }
+
+        [Test]
+        public void NeitherPuttingItAwayNorLeavingEndsTheSulk()
+        {
+            Placed();
+            Assert.AreEqual(HitRefusal.None, Start(101, 101));
+            Assert.IsTrue(objects.Boxes.Of(Anna).FiresBy(101.9));
+
+            bag.Put(1, default);
+            host.CheckBox(Anna, bag);
+            bag.Put(1, new Stack(ItemKind.GrumpyBox, 1));
+            Assert.AreEqual(HitRefusal.None, Place(Use(102), now: 102.3));
+            Assert.AreEqual(HitRefusal.TooOften, Start(102.4, 102.4));
+
+            // Gone and back: the uses are counted from the start again, the sulk is not.
+            host.Forget(Anna);
+            uses = 0;
+            Assert.AreEqual(HitRefusal.None, Place(Use(102.5), now: 102.8));
+            Assert.AreEqual(HitRefusal.TooOften, Start(103.9, 103.9));
+            Assert.AreEqual(HitRefusal.None, Start(104, 104));
+        }
+
+        [Test]
         public void TheFistDoes38AndAQuarterMoreOnAnOpenTargetAndGivesNoLight()
         {
             HitAnswer fist = host.BoxHit(Dummy, 100);
@@ -147,7 +191,7 @@ namespace Lantern.Tests.Rules
         public void WithoutAWorldWithObjectsTheHostKeepsItsOwnList()
         {
             var alone = new WeaponHost();
-            Assert.IsTrue(alone.Boxes.Stand(world, Anna, new Spot(12, 1), null));
+            Assert.IsTrue(alone.Boxes.Stand(world, Anna, new Spot(12, 1), null, 100));
         }
     }
 }

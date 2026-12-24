@@ -39,7 +39,8 @@ namespace Lantern.Tests.Rules
         // With its feet at this height.
         private static Body Mob(float x, float feet = 1f) => new Body(x, feet + 0.4f, 0.8f, 0.8f);
 
-        private bool Stand(int column = 12, int row = 1, int owner = Anna) => boxes.Stand(world, owner, new Spot(column, row), objects);
+        private bool Stand(int column = 12, int row = 1, int owner = Anna, double now = 0) =>
+            boxes.Stand(world, owner, new Spot(column, row), objects, now);
 
         private Spot? Where(float x, float y, float from = 10.5f) => boxes.Where(world, Player(from), x, y, Anna, objects);
 
@@ -263,6 +264,94 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(Box.Start(108));
         }
 
+        [Test]
+        public void NoTuneBeginsBeforeItStoodThere()
+        {
+            Assert.IsTrue(Stand(now: 100));
+            Assert.IsFalse(Box.Start(99.99), "It was not there yet.");
+            Assert.IsNull(Box.TuneFrom);
+            Assert.IsTrue(Box.Start(100));
+
+            // Moved: what was begun where it stood before does not count.
+            Stand(14, now: 101);
+            Assert.IsFalse(Box.Start(100.9));
+            Assert.IsNull(Box.TuneFrom);
+            Assert.IsTrue(Box.Start(101));
+
+            // Put down again where it already is, it has stood there all along.
+            Stand(14, now: 102);
+            Assert.AreEqual(101, Box.TuneFrom);
+            Assert.IsTrue(Box.Start(101.5));
+        }
+
+        [Test]
+        public void NoTuneBeginsBeforeItFellThere()
+        {
+            Put(12, 1);
+            Stand(12, 2, now: 100);
+            Dig(12, 1);
+            boxes.Settle(world, objects, 105);
+
+            Assert.IsFalse(Box.Start(104.9));
+            Assert.IsTrue(Box.Start(105));
+        }
+
+        [Test]
+        public void TakenUpAndPutDownAgainItStillSulks()
+        {
+            Stand();
+            Stand(20, owner: Ben);
+            Box.Start(100);
+            Assert.IsTrue(Box.FiresBy(100.9));
+
+            boxes.Remove(Anna);
+            Assert.IsTrue(Stand(now: 101));
+            Assert.IsFalse(Box.Start(102.9), "One fist every 3 s for each player.");
+            Assert.IsTrue(Box.Start(103));
+            Assert.IsTrue(boxes.Of(Ben).Start(101), "Another player's box is not in a sulk.");
+        }
+
+        [Test]
+        public void GoneBackForWantOfGroundItStillSulks()
+        {
+            Stand();
+            Box.Start(100);
+            Box.FiresBy(100.9);
+
+            Dig(12, 0);
+            CollectionAssert.AreEqual(new[] { Anna }, boxes.Settle(world, objects, 101));
+            Put(12, 0);
+            Stand(now: 101);
+
+            Assert.IsFalse(Box.Start(102.9));
+        }
+
+        [Test]
+        public void ARestartEndsTheSulk()
+        {
+            Stand();
+            Box.Start(100);
+            Box.FiresBy(100.9);
+
+            boxes.Clear();
+            Stand(now: 101);
+
+            Assert.IsTrue(Box.Start(101));
+        }
+
+        [TestCase(BlockKind.Rubble)]
+        [TestCase(BlockKind.Silt)]
+        public void ItDoesNotLandOnLooseGround(BlockKind loose)
+        {
+            Put(12, 1, kind: loose);
+            Put(12, 2);
+            Assert.IsTrue(Stand(12, 3));
+            Dig(12, 2);
+
+            CollectionAssert.AreEqual(new[] { Anna }, boxes.Settle(world, objects, 0));
+            Assert.IsNull(boxes.Of(Anna));
+        }
+
         private static List<(int, Body)> Mobs(params (int, float)[] at) =>
             at.Select(one => (one.Item1, Mob(one.Item2))).ToList();
 
@@ -319,11 +408,11 @@ namespace Lantern.Tests.Rules
                 Put(12, y);
             Assert.IsTrue(Stand(12, 5));
             Box.Start(100);
-            CollectionAssert.IsEmpty(boxes.Settle(world, objects));
+            CollectionAssert.IsEmpty(boxes.Settle(world, objects, 0));
             Assert.AreEqual(100, Box.TuneFrom, "Nothing was dug.");
 
             Dig(12, 4);
-            CollectionAssert.IsEmpty(boxes.Settle(world, objects));
+            CollectionAssert.IsEmpty(boxes.Settle(world, objects, 0));
 
             Assert.AreEqual(new Spot(12, 4), Box.Cell);
             Assert.IsNull(Box.TuneFrom);
@@ -332,7 +421,7 @@ namespace Lantern.Tests.Rules
             Put(12, 1, BlockShape.Platform);
             Dig(12, 2);
             Dig(12, 3);
-            boxes.Settle(world, objects);
+            boxes.Settle(world, objects, 0);
             Assert.AreEqual(new Spot(12, 2), Box.Cell);
         }
 
@@ -345,7 +434,7 @@ namespace Lantern.Tests.Rules
             Box.FiresBy(101);
 
             Dig(12, 1);
-            boxes.Settle(world, objects);
+            boxes.Settle(world, objects, 0);
 
             Assert.IsFalse(Box.Start(102.9));
         }
@@ -362,7 +451,7 @@ namespace Lantern.Tests.Rules
             else
                 Dig(12, 0);
 
-            CollectionAssert.AreEqual(new[] { Anna }, boxes.Settle(world, objects));
+            CollectionAssert.AreEqual(new[] { Anna }, boxes.Settle(world, objects, 0));
 
             Assert.IsNull(boxes.Of(Anna));
             Assert.IsNotNull(boxes.Of(Ben));
@@ -377,7 +466,7 @@ namespace Lantern.Tests.Rules
             objects.Put(new WorldObject(ItemKind.Table, new Spot(11, 1)));
             Dig(12, 2);
 
-            CollectionAssert.AreEqual(new[] { Anna }, boxes.Settle(world, objects));
+            CollectionAssert.AreEqual(new[] { Anna }, boxes.Settle(world, objects, 0));
         }
 
         [Test]
