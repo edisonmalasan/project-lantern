@@ -125,9 +125,9 @@ By the Artist, 596be28; [with his box](pictures/gulp-moves-box.png). My verdict,
 |---|---|---|
 | Tower | 4 x 13 | 4.5 x 14 or more, as drawn |
 | Pancake | 16 x 3 | 18 x 3.5 or more, as drawn |
-| Heap over the hole, while he sets | As wide as the hole + 2, 2 high. It carries the bulge | Must cover that: 5 x 2 and 9 x 2 in the moving test. **Not measured yet** |
-| Wave, front | 3 long, 1 high | Covers it, in the danger's colour |
-| Wave, tail | Nothing | **At most 1 high,** flat and dull. It was drawn about 2 high: to be changed. Cottage and tree still ride on it |
-| Pancake after its clap | 24 x 2 for 2 s, then he draws back | New shape. He gets thinner as he gets longer, and his skin shows what lies in him |
+| Heap over the hole, while he sets | As wide as the hole + 2, at least 5, and 2 high. It carries the bulge. As three little ones: three heaps, each 3 x 2 | Must cover that: 5 x 2 and 9 x 2 in the moving test. **Not measured yet** |
+| Wave, front | 3 long, 1 high | About 2 high, so it covers it. Only here the danger's colour |
+| Wave, tail | Nothing | **At most 1 high,** flat and dull. It was drawn higher: to be changed. Cottage and tree still ride on it |
+| Pancake after its clap | 24 x 2 for 2 s, then he draws back | New shape: he stretches 8 to **one** side, that of the nearest player. He gets thinner as he gets longer, and his skin shows what lies in him |
 
 **Open:** toppling, the ball, the three little ones. Nothing more is made of him until the user has decided about the painted look.
