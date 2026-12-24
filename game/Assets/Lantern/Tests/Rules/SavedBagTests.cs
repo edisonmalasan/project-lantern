@@ -108,7 +108,6 @@ namespace Lantern.Tests.Rules
         [TestCase(5, 0, "a stack of none")]
         [TestCase(6, 4, "a stack too large")]
         [TestCase(7, 0, "no kind")]
-        [TestCase(7, 8, "the next kind")]
         [TestCase(8, 200, "a far kind")]
         [TestCase(9, 0, "stage 0")]
         [TestCase(9, 9, "stage 9")]
@@ -120,6 +119,14 @@ namespace Lantern.Tests.Rules
             byte[] wrong = (byte[])OneStone.Clone();
             wrong[at] = (byte)number;
             AssertRefused(Closed(wrong), what);
+        }
+
+        [Test]
+        public void ABagWithTheNextKindIsFromANewerGame()
+        {
+            byte[] wrong = (byte[])OneStone.Clone();
+            wrong[7] = (byte)(Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Max() + 1);
+            AssertRefused(Closed(wrong), "the next kind");
         }
 
         [Test]
