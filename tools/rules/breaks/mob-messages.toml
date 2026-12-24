@@ -387,8 +387,8 @@ new = 'read'
 [[break]]
 name = "a Guest takes a time that is none"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'if (!double.IsFinite(since))'
-new = 'if (double.IsNaN(since))'
+old = 'return double.IsFinite(read) ? read :'
+new = 'return !double.IsNaN(read) ? read :'
 
 [[break]]
 name = "a Guest does not hear where a Mob is"
