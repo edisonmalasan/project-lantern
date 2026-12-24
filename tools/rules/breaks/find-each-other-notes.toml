@@ -1,8 +1,0 @@
-# QA's three notes on #55, alone for one run. Its entries then move into find-each-other.toml and saves.toml.
-# How this works: tools/break_rules.py
-
-[[break]]
-name = "pings: toward it, what lies under you is taken"
-file = "game/Assets/Lantern/Rules/Pings.cs"
-old = ' && (body.X - you.X) * dx + (body.Y - you.Y) * dy <= 0)'
-new = ')'
