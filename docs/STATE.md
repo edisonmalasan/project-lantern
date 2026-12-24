@@ -24,15 +24,15 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### In work
 
-**Paused until 23:30 on 2026-12-24:** the account of the Lead Programmer, the Gameplay Programmer and both extra workers is at its limit. GitHub counts their lists meanwhile. The Producer wakes them then. To settle: #62 "Regrowth: one kind is enough", the Block table (#65, `feat/block-table` ee99212, rules green) "None: dark", and the two named at #63.
+**Paused until 23:30 on 2026-12-24:** both extra workers (#54, #56, #68); their account is at its limit. Both programmers work again since about 20:55, on the other account.
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
-| #62 enough for four players | Gameplay Programmer | `feat/four-players` e909ce2 | QA passed, rules green. List 51581491274: 59 of the first 60 noticed; "Regrowth: one kind is enough" was not. To be settled, then merged. Once #54 is in too: `WorldObjects.MayGrow` should use `IsFree`, so that nothing grows into a Grumpy Box |
+| #62 enough for four players | Gameplay Programmer | `feat/four-players` 6201ae6 | QA passed e909ce2; a commit came after it, rules green (51589435715). Merge when lists 51581491274 and `check/regrowth` (51589454335, only for counting) are counted. Once #54 is in too: `WorldObjects.MayGrow` should use `IsFree`, so that nothing grows into a Grumpy Box |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Also mends one test of #53 ("slopes are followed", 248 of 249 noticed; the game is right). Run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
 | #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. **Not alone:** its list 51571262160 missed 9 of the first 109. The Lead Programmer went through them: the game is right in each, eight tests are added, two entries changed. It goes in together with `feat/fight-messages` |
-| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` 26190bf | QA passed it, rules green. Lists so far: digging 26 of 26; small (51583707242) 35 of 36, "a no that is cut off counts" was not noticed; Mobs (51582400659) 31 of 32, "whoever moves a thief empties its hands" was not. When both are settled and the rest is counted, merge with #61. Never merge `check/messages-again`. The thread is written on `feat/thread-messages`; weapons and Old Hush follow |
+| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` 7cc6add | QA passed 26190bf; after it only tests and one list entry. All that the lists missed is settled, the game was right each time. Digging 26 of 26. Merge with #61 when rules 51589777234, the last part of Mobs 51582400659 and the small list 51589802312 are done. Never merge `check/five-left`. The thread is written on `feat/thread-messages`; weapons and Old Hush follow |
 | #68 attacks that any Mob can use | Extra worker, Mobs | `feat/mob-attacks` | After that; the first new Mobs wait for the user's yes on the lands |
 
 ### In work, and first in line: variety as Terraria has it
