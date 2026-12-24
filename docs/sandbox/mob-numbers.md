@@ -170,6 +170,20 @@ By the Game Designer, 2026-12-24, for [#52](https://github.com/edisonmalasan/pro
 | Drops | Coins, 1 to 3 buttons, Button Mice 1 in 10. No second thing |
 | The thread | Once the thread can hold a Mob, a Thief that is held cannot run |
 
+#### As the Dim falls
+
+On the surface only; underground nothing changes. Seconds are counted from the start of the Dim, on the World's clock.
+
+| When | At most near one player | One comes every | Mobs of the dark |
+|---|---|---|---|
+| second 0 | 3 | 15 s | no |
+| second 10 | 4 | 12.7 s | no |
+| second 15 | 4 | 11.5 s | **from now** |
+| second 20 | 5 | 10.3 s | yes |
+| second 30 | 5 | 8 s | yes |
+
+The time between two shrinks evenly. Whoever is waiting for the next one never waits longer than the time that counts now. **At the first moment of the Bright** all numbers of the lit surface count at once. Nobody disappears: those above 3 stay until they are beaten or left behind, and no new one comes before there are fewer than 3.
+
 **Mobs of the dark** (Moth Lamp and Button Thief) never come on the lit surface: only underground, and on the surface in the Dim or, once there is weather, in a Soot fog. One that is already there when it gets light stays until it is taken away as any other.
 
 ## 3. New ones, step by step
