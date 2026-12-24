@@ -1,5 +1,6 @@
 // The contact sheets of step 1.
 //   node docs/sandbox/look/step-1/show.mjs ground    all of group (a), put together
+//   node docs/sandbox/look/step-1/show.mjs stands    group (b), first half, lit and unlit
 //   node docs/sandbox/look/step-1/show.mjs edges     tops, slopes, steps and holes of each kind
 import { join } from 'node:path';
 import { readFileSync, rmSync, statSync } from 'node:fs';
@@ -9,7 +10,7 @@ import { light } from '../brush.mjs';
 import { write } from '../words.mjs';
 import { screen, writePng } from './canvas.mjs';
 import { GROUND as B, here } from './list.mjs';
-import { REED_LIGHT, Scene, WICK_LIGHT, lamp } from './scene.mjs';
+import { LAMP_LIGHT, REED_LIGHT, Scene, WICK_LIGHT, lamp } from './scene.mjs';
 
 const W = 1920, H = 1080, page = new Float32Array(W * H * 3);
 /** Puts a scene on the page, with its upper left corner at x, y. */
@@ -43,6 +44,22 @@ const sheets = {
     s.soft(4.5, 8.1, 1.5, light(token.wick), 0.12); s.figure('wick', 4.5, 9, 1); s.soft(11.4, 7, 1, light(token.reed), 0.07); s.figure('reed', 11.4, 8, 1);
     mark('aim', 16.5, 9.5, { own: true }); mark('aim-far', 20.5, 12.5, { own: true }); mark('aim-no', 22.5, 3.5, { own: true });
     onto(s, 0, 0); finish('ground-group', [[20, 1050, 'Everything of group (a), put together only from its files, at true size. At the right no lamp is near.', 17], [240, 800, 'half dug: loose', 14, '#efe8d8'], [1130, 850, 'half dug: firm', 14, '#efe8d8'], [1125, 565, '9 crumbs', 14], [820, 330, 'torn back wall', 14, '#efe8d8'], [700, 145, 'about to fall', 14, '#efe8d8'], [1325, 690, 'aimed at', 14, '#efe8d8'], [1590, 942, 'too far', 14, '#efe8d8'], [1705, 270, 'refused', 14, '#efe8d8']]);
+  },
+  /** Group (b), first half: the same things in full light, with every lamp lit, and below with no lamp near and every lamp out. */
+  stands() {
+    const words = [], rows = [',,,,,,,,,,,,,,,,,.......', ',,,,,,,,,,,,,,,,,.......', ',,,,,,,,,,,,,,,,,.......', '########################', '....................#...', '....................#...', '########################'];
+    for (const bright of [true, false]) {
+      const s = new Scene(rows, { inside: 3, lamps: bright ? [2, 8, 14, 20].flatMap(x => [lamp(x, 1.3, 9, LAMP_LIGHT, 0.62), lamp(x + 2, 5, 8, LAMP_LIGHT, 0.55)]) : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), hook = (x, y) => s.lay('Drawn/signs', 'hook', { x, y, size: 0.62 }), say = (text, x, y) => bright && words.push([x * B, y * B, text, 13, '#efe8d8']);
+      const wick = (x, y) => { if (bright) s.soft(x, y - 0.9, 1.5, light(token.wick), 0.1); s.figure('wick', x, y, 1); }, reed = (x, y) => { s.soft(x, y - 1, 1, light(token.reed), 0.06); s.figure('reed', x, y, -1); };
+      put('lamp-post', 0.9, 3); hook(1.3, 1.5); if (bright) { own('lamp-post-light', 0.9, 3); s.soft(0.9, 0.45, 1.6, light('#ffe6b8'), 0.12); } wick(2.4, 3); put('workbench', 4.4, 3); put('forge-2', 6.8, 3); if (bright) { own('forge-2-light-1', 6.8, 3); s.soft(6.55, 2.7, 1.3, light('#ffe6b8'), 0.12); }
+      put('door-open', 8.6, 3); put('door-shut', 9.6, 3); put('table', 11.3, 3); put('chair', 12.9, 3); put('bed', 14.6, 3); reed(16.4, 3); put('chest-1', 17.7, 3); own('chest-light', 17.7, 3); put('chest-1', 18.9, 3); put('chest-2', 20.1, 3); put('chest-3', 21.3, 3); put('dinner-bell-1', 22.4, 3); put('dinner-bell-2', 23.4, 3);
+      put('lamp', 0.6, 6); put('lamp', 1.6, 6); put('pearl-lamp', 2.6, 6); put('pearl-lamp', 3.6, 6); put('paper-lantern', 4.6, 4); put('paper-lantern', 5.6, 4); if (bright) { own('lamp-light', 1.6, 6); own('pearl-lamp-light', 3.6, 6); own('paper-lantern-light', 5.6, 4); for (const [x, y] of [[1.6, 5.35], [3.6, 5.5], [5.6, 4.5]]) s.soft(x, y, 1.2, light('#ffe6b8'), 0.12); } own('lamp-mine', 1.6, 4.6);
+      wick(6.6, 6); [1, 2, 3].forEach(k => put('pot-' + k, 6.7 + k, 6)); [1, 2, 3, 4].forEach(k => put('shard-' + k, 10.1 + 0.3 * k, 5.86 - (k % 2) * 0.03, { turn: k * 25 })); put('practice-dummy-1', 12.2, 6); put('practice-dummy-2', 13.3, 6); put('popper', 14.3, 6); [1, 2, 3].forEach(k => { put('popper', 14.3 + 0.75 * k, 6); own('popper-light-' + k, 14.3 + 0.75 * k, 6); }); reed(17.5, 6);
+      put('hook-arm-1', 18.5, 4.5); hook(18.5, 4.5); put('hook-arm-3', 19.5, 5); hook(19.5, 5); put('hook-arm-2', 21.5, 5); hook(21.5, 5); own('lamp-mine', 23, 5);
+      for (const [t, x, y] of [['Lamp post', 1.75, 0.3], ['Workbench', 3.9, 1.35], ['Forge 2', 5.95, 0.5], ['Door: open, shut', 8.1, 0.75], ['Table', 11.05, 1.85], ['Chair', 12.65, 1.55], ['Bed', 14.4, 1.65], ['Chest: not opened yet, shut, open, empty', 17.7, 1.6], ['Dinner bell', 22.3, 1.6], ['Lamp', 0.4, 4.75], ['Pearl lamp', 2.6, 4.7], ['Paper lantern', 4.55, 5.25], ['Pots, and a broken one', 7.4, 4.9], ['Practice dummy, hit', 11.8, 4.55], ['Popper, its fuse grows shorter', 14.1, 5.15], ['What holds a hook', 18.1, 5.75], ['Woken up here', 22.45, 5.6]]) say(t, x, y);
+      onto(s, 0, bright ? 0 : 7 * B);
+    }
+    finish('stands-group', [...words, [20, 540, 'Group (b), first half, in full light and with every lamp lit. Below: no lamp near and every lamp out. The hook is the one of the game.', 15, '#efe8d8']]);
   },
   edges() {
     // For each kind: a top, a slope up and down, a step, a hole of one Block, an underside, and a piece that hangs free.

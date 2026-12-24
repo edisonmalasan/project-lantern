@@ -39,6 +39,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 | [ground.mjs](ground.mjs) | The large drawings: `node docs/sandbox/look/step-1/ground.mjs`, or with names for only some |
 | [edges.mjs](edges.mjs) | The edge sheets with their masks |
 | [pieces.mjs](pieces.mjs) | The single pieces: sheets `ground` and `marks`, and `stones.json` |
+| [stands.mjs](stands.mjs) | What stands in the World, first half: sheet `stands` |
 | [show.mjs](show.mjs) | The contact sheets, with [scene.mjs](scene.mjs), which puts the pictures together as the game will |
 | [check.mjs](check.mjs) | Says whether the large drawings join themselves, and how large all files are |
 | [canvas.mjs](canvas.mjs) | The paper and pens all of them use |
@@ -149,6 +150,11 @@ Those drawn at 160 pixels for a Block lie on the sheet `marks`, the others on `g
 The far city behind holes is there already (`Resources/Room`).
 
 ## (b) What stands in the World
+
+- **First half drawn:** [stands-group.png](stands-group.png), lit and unlit. The hook in it is the game's own.
+- **A picture whose name ends in `-light` lies over the plain one** at the same place and shines by itself. It holds only what shines, so the plain picture stays under it.
+- **In the dark they have no colour of their own,** like silt and timber: the plain dark, not the blue-green one, or wood turns green.
+- **A lamp that is out looks out,** also when another lamp shines on it.
 
 <!-- stands -->
 | Name | Shows | Spots | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -380,4 +386,4 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** silt and rubble edges and brass after the second round, and the single pieces.
+**Art Director:** three corrections to group (a): the torn edge of the back wall, built hard stone and the platform's pale line. All else of group (a) has its PASS. And the first half of group (b).
