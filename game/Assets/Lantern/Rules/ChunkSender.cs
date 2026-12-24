@@ -24,6 +24,11 @@ namespace Lantern.Rules
         /// </summary>
         private const int MostSaved = 8_192;
 
+        /// <summary>
+        /// How often a Chunk is sent again to a Guest who could not use it. What still fails then is not bad luck.
+        /// </summary>
+        private const int MostAgain = 3;
+
         /// <summary>How many Chunks each way round the Guest's own are sent: 5 x 5 in all.</summary>
         private const int Around = 2;
 
@@ -31,6 +36,7 @@ namespace Lantern.Rules
         // Never forgotten: the Guest's World is in memory whole anyway, and keeping a far Chunk true costs a few
         // changed Spots, sending it again a few thousand bytes.
         private readonly HashSet<Chunk> sent = new HashSet<Chunk>();
+        private readonly Dictionary<Chunk, int> askedAgain = new Dictionary<Chunk, int>();
 
         // Bytes that may go now, and what the clock said at the last asking, which is no number before the first.
         private double saved = MostSaved, asked = double.NaN;
@@ -44,9 +50,10 @@ namespace Lantern.Rules
 
         /// <summary>
         /// The next Chunk for this Guest, packed, or null if there is none or it is too soon. Ask until it gives
-        /// null, now and then. now is the Host's clock in seconds.
+        /// null, now and then. now is the Host's clock in seconds. chunk says which one the bytes are: send it beside
+        /// them, so that the Guest can name it even if they arrive damaged.
         /// </summary>
-        public byte[] Next(Body guest, double now)
+        public byte[] Next(Body guest, double now, out Chunk chunk)
         {
             // A time that is no number counts as no time passed, and is not remembered. Nor does a clock that has
             // gone back save anything up: sending goes on from what it says now.
@@ -56,7 +63,7 @@ namespace Lantern.Rules
                     saved = Math.Min(MostSaved, saved + (now - asked) * BytesASecond);
                 asked = now;
             }
-            if (!Nearest(guest, out Chunk chunk))
+            if (!Nearest(guest, out chunk))
                 return null;
             // What goes out is the Chunk as it is now, however long it has waited.
             if (chunk != waitingChunk || world.VersionOf(chunk) != waitingVersion)
@@ -69,7 +76,24 @@ namespace Lantern.Rules
                 return null;
             saved -= waiting.Length;
             sent.Add(chunk);
+            // The bytes are the caller's now. Should the Chunk be asked for again, it is packed anew.
+            waitingVersion = 0;
             return waiting;
+        }
+
+        /// <summary>
+        /// The Guest could not use the copy of a Chunk that was sent. True if it counts as not sent again, so that
+        /// Next gives it again when its turn comes, within the same rate: until then send no changed Spots of it, they
+        /// will be in the copy. False if it was not sent, or has been asked for too often. The Guest may ask for
+        /// anything here, and gets no more out of it than this.
+        /// </summary>
+        public bool AskAgain(Chunk chunk)
+        {
+            askedAgain.TryGetValue(chunk, out int times);
+            if (times >= MostAgain || !sent.Remove(chunk))
+                return false;
+            askedAgain[chunk] = times + 1;
+            return true;
         }
 
         /// <summary>Whether the Guest has this Chunk, or will have it before anything sent from now on arrives.</summary>

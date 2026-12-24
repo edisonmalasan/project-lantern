@@ -93,6 +93,9 @@ namespace Lantern.Rules
         /// </summary>
         public Chunk Unpack(byte[] packed) => PackedChunk.Read(this, packed);
 
+        /// <summary>The same, and refused in the same way too if the bytes are of another Chunk than this.</summary>
+        public void Unpack(byte[] packed, Chunk chunk) => PackedChunk.Read(this, packed, chunk);
+
         private int IndexOf(Spot spot) => spot.Y * Width + spot.X;
 
         private int IndexOf(Chunk chunk) => chunk.X >= 0 && chunk.X < chunksWide && chunk.Y >= 0 && chunk.Y < chunksHigh

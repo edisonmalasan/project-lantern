@@ -50,7 +50,7 @@ namespace Lantern.Rules
             return packed.ToArray();
         }
 
-        public static Chunk Read(World world, byte[] packed)
+        public static Chunk Read(World world, byte[] packed, Chunk? only = null)
         {
             if (packed == null)
                 throw new ArgumentNullException(nameof(packed));
@@ -68,6 +68,8 @@ namespace Lantern.Rules
             var chunk = new Chunk(reader.ReadUInt16(), reader.ReadUInt16());
             if (!world.Contains(chunk.Corner))
                 throw new InvalidDataException($"{chunk} is outside the World.");
+            if (only is Chunk wanted && chunk != wanted)
+                throw new InvalidDataException($"This is {chunk}, not {wanted}.");
 
             // Everything is read and checked before the World is touched.
             Block[] blocks = ReadBlocks(reader.BaseStream);

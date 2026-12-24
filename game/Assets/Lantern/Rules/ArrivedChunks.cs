@@ -15,14 +15,15 @@ namespace Lantern.Rules
         public ArrivedChunks(World world) => this.world = world;
 
         /// <summary>
-        /// Puts a packed Chunk from the Host in its place and says which it was. Throws InvalidDataException, and
-        /// changes nothing, as World.Unpack does.
+        /// Puts a packed Chunk from the Host in its place. chunk is what the Host says it is, beside the bytes. Throws
+        /// InvalidDataException, and changes nothing, as World.Unpack does, and also if the bytes are of another
+        /// Chunk: then ask the Host for chunk again. A Chunk that is here already is taken too, always: what changed
+        /// since it was asked for again comes in no other way.
         /// </summary>
-        public Chunk Receive(byte[] packed)
+        public void Receive(Chunk chunk, byte[] packed)
         {
-            Chunk chunk = world.Unpack(packed);
+            world.Unpack(packed, chunk);
             arrived.Add(chunk);
-            return chunk;
         }
 
         public bool Has(Chunk chunk) => arrived.Contains(chunk);
