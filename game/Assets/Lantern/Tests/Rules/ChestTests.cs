@@ -302,5 +302,45 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((10, before), (bag.CountOf(Stone), bag.Version));
             Assert.IsTrue(chest.IsEmpty);
         }
+
+        [Test]
+        public void AChestThatIsGoneGivesNothingAndIsNotSorted()
+        {
+            var chest = new Chest();
+            chest.TakeAway();
+            // Only loading still puts something into a chest that is gone.
+            chest.Put(20, Of(Stone, 3));
+            chest.Put(30, Of(Stone, 4));
+            var bag = new Bag();
+            var before = (chest.Version, bag.Version);
+
+            Assert.AreEqual(0, chest.TakeAll(bag));
+            chest.Sort();
+
+            Assert.AreEqual("C20=3 Stone; C30=4 Stone", Both(bag, chest));
+            Assert.AreEqual(before, (chest.Version, bag.Version));
+        }
+
+        [Test]
+        public void EveryRequestNeedsABag()
+        {
+            Chest chest = ChestWith((0, Stone, 1)), gone = new Chest();
+            gone.TakeAway();
+            int before = chest.Version;
+
+            foreach (Chest asked in new[] { chest, gone })
+                foreach (TestDelegate request in new TestDelegate[]
+                {
+                    () => asked.Move(null, InChest(0), Stone, InChest(1), null),
+                    () => asked.MoveHalf(null, InChest(0), Stone, InChest(1), null),
+                    () => asked.Send(null, InChest(0), Stone),
+                    () => asked.AddToWhatIsHere(null),
+                    () => asked.PutAllIn(null),
+                    () => asked.TakeAll(null),
+                })
+                    Assert.AreEqual("bag", Assert.Throws<ArgumentNullException>(request).ParamName);
+
+            Assert.AreEqual(before, chest.Version);
+        }
     }
 }

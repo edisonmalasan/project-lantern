@@ -48,6 +48,123 @@ namespace Lantern.Tests.Rules
 
         private static long Get(Dictionary<Thing, long> counts, Thing thing) => counts.TryGetValue(thing, out long had) ? had : 0;
 
+        private static Bag Copy(Bag bag)
+        {
+            var copy = new Bag();
+            copy.Unpack(bag.Pack());
+            return copy;
+        }
+
+        private static Chest Copy(Chest chest)
+        {
+            var copy = new Chest();
+            copy.Unpack(chest.Pack());
+            return copy;
+        }
+
+        /// <summary>All that an answer says, for comparing two.</summary>
+        private static string Said(CraftAnswer answer) =>
+            $"yes {answer.Yes}, station {answer.Station}, missing {string.Join(" ", answer.Missing)}, no room {answer.NoRoom}, "
+            + $"no weapon {answer.NoWeapon}, wrong {answer.WrongThing}, times {answer.Times}";
+
+        /// <summary>
+        /// For random bags and chests and every recipe: the check says yes exactly when the button works, and the same
+        /// about why not.
+        /// </summary>
+        [Test]
+        public void WhatTheCheckSaysIsWhatTheButtonDoes([Range(1, 3)] int seed)
+        {
+            var random = new Random(seed);
+            T AnyOf<T>(IReadOnlyList<T> list) => list[random.Next(list.Count)];
+
+            ItemKind[] needed = Recipe.All.SelectMany(recipe => recipe.Needs).Select(need => need.Kind).Distinct().ToArray();
+            ItemKind[] made = Recipe.All.SelectMany(recipe => recipe.Makes).Select(one => one.Kind).Distinct()
+                .Where(kind => Item.Of(kind).Group != ItemGroup.Weapon).ToArray();
+            ItemKind[] weapons = { ItemKind.StrayHand, ItemKind.Springbow, ItemKind.NineSkips };
+            var seen = new Dictionary<string, int>
+            {
+                { "made", 0 }, { "no room to make", 0 }, { "upgraded", 0 }, { "no weapon", 0 }, { "no room to upgrade", 0 }
+            };
+
+            for (int round = 0; round < 200; round++)
+            {
+                // A tight bag has no free place, and nothing in it that gets used up: that is where "no room" lives.
+                bool tight = round % 5 == 0, unarmed = round % 5 == 1;
+                var bag = new Bag();
+                int filled = tight || random.Next(3) == 0 ? 100 : random.Next(101);
+                for (int place = 1; place < Bag.Places; place++)
+                {
+                    if (random.Next(100) >= filled)
+                        continue;
+                    int what = random.Next(20);
+                    ItemKind kind = what < 12 ? AnyOf(needed) : AnyOf(made);
+                    int largest = Item.Of(kind).Largest;
+                    Stack stack;
+                    if (what >= 15 && !unarmed)
+                    {
+                        var weapon = new Thing(AnyOf(weapons), !tight && random.Next(4) == 0 ? 2 : 0);
+                        stack = new Stack(weapon, tight ? random.Next(2, 4) : random.Next(3) == 0 ? random.Next(2, 4) : 1);
+                    }
+                    else
+                    {
+                        int size = tight ? 2 : random.Next(3);
+                        stack = new Stack(kind, size == 0 ? random.Next(1, 9) : size == 1 ? random.Next(9, 41) : largest);
+                    }
+                    bag.Put(place, stack, random.Next(10) == 0);
+                }
+                if (tight)
+                {
+                    bag.Put(random.Next(1, 24), new Stack(AnyOf(weapons), 2));
+                    bag.Put(random.Next(24, Bag.Places), new Stack(ItemKind.BrassBar, 999));
+                }
+
+                var chest = new Chest();
+                for (int place = 0; place < Chest.Places; place++)
+                    if (random.Next(4) == 0)
+                    {
+                        ItemKind kind = AnyOf(needed);
+                        chest.Put(place, new Stack(kind, random.Next(1, Math.Min(40, Item.Of(kind).Largest) + 1)));
+                    }
+                if (random.Next(8) == 0)
+                    chest.SetNotForCrafting(true);
+                ItemKind[] near = new[] { ItemKind.Workbench, ItemKind.Forge2 }.Where(_ => random.Next(4) > 0).ToArray();
+
+                foreach (Recipe recipe in Recipe.All)
+                {
+                    string where = $"round {round}, recipe {recipe.Number}";
+                    CraftAnswer check = Crafting.Check(recipe.Number, bag, new[] { chest }, near);
+                    if (recipe.UpgradesTo == 0)
+                    {
+                        CraftAnswer done = Crafting.Make(recipe.Number, Copy(bag), new[] { Copy(chest) }, near);
+                        Assert.AreEqual(Said(done), Said(check), where);
+                        seen["made"] += done.Yes ? 1 : 0;
+                        seen["no room to make"] += done.NoRoom ? 1 : 0;
+                        continue;
+                    }
+
+                    bool any = false, noRoom = false, allWrong = true;
+                    for (int place = 1; place < Bag.Places; place++)
+                    {
+                        Thing thing = bag[place].Thing;
+                        CraftAnswer one = Crafting.CheckUpgrade(recipe.Number, place, thing, bag, new[] { chest }, near);
+                        CraftAnswer done = Crafting.Upgrade(recipe.Number, place, thing, Copy(bag), new[] { Copy(chest) }, near);
+                        Assert.AreEqual(Said(done), Said(one), $"{where}, place {place}");
+                        any |= done.Yes;
+                        noRoom |= done.NoRoom;
+                        allWrong &= done.WrongThing;
+                    }
+                    Assert.AreEqual((any, !any && noRoom, allWrong), (check.Yes, check.NoRoom, check.NoWeapon), where);
+                    Assert.AreEqual(any ? 1 : 0, check.Times, where);
+                    seen["upgraded"] += check.Yes ? 1 : 0;
+                    seen["no weapon"] += check.NoWeapon ? 1 : 0;
+                    seen["no room to upgrade"] += check.NoRoom ? 1 : 0;
+                }
+            }
+
+            foreach (KeyValuePair<string, int> one in seen)
+                Assert.GreaterOrEqual(one.Value, 5, one.Key);
+        }
+
         /// <summary>
         /// Four players do anything at all over their bags, three chests, crafting and the ground, with wrong numbers
         /// and old views too. The books are kept here: after every step each thing is counted, and whatever was made
