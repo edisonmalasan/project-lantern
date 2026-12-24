@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 18:22**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 18:45**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -20,24 +20,23 @@ As of **2026-12-24, 18:22**. The branch everybody works from is `next-playtest`.
 
 ### Rules that are done and merged
 
-Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52). All 213 pictures of the first World are drawn and passed.
+Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49), three more Mobs (#52), Old Hush among Blocks (#50). All 213 pictures of the first World are drawn and passed.
 
 ### In work
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
 | #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 2455cf9 (bd3bf14 and one line of a test) | QA passed. Merge when run 51560821809 is counted and nothing is missed |
-| #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` 2aab3de | QA passed. Merge when run 51559135722 is counted and nothing is missed |
-| #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | Built, rules green. QA takes its second look; its ten lists to be counted. Goes in after #50. File version 4 |
+| #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | QA passed. Merge when its ten lists are counted and nothing is missed. File version 4 |
 | #47 falling and getting up in a dug World | Gameplay Programmer | | Just started |
 | #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` 1d93122 | QA passed. Merge when run 51561394850 is counted and nothing is missed |
-| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | Built, at QA. Goes in after #53; run 51565419379 to be counted |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended. Goes in after #53; run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/weapon-rules-4` | Just started |
-| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` | Just started; #50 goes first |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` | Tests written, code half in |
 
 ### Next, in this order
 
-1. The three small notes of QA on #50, and those on #55, each in a branch of its own.
+1. The three small notes of QA on #50, and those on #55, each in a branch of its own (`fix/hush-notes`, `fix/find-each-other-notes`).
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
 3. After #61: the same messages for Mobs, the thread, weapons and Old Hush.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
