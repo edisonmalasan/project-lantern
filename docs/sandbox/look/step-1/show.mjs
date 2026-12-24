@@ -4,7 +4,11 @@
 //   node docs/sandbox/look/step-1/show.mjs street    group (b), second half
 //   node docs/sandbox/look/step-1/show.mjs three     the chest, the workbench and the lamp, large
 //   node docs/sandbox/look/step-1/show.mjs icons     group (c)
+//   node docs/sandbox/look/step-1/show.mjs mobs-52   the Mobs of #52 in every pose
 //   node docs/sandbox/look/step-1/show.mjs mobs      group (d), in every pose, and how their dangers look to colour-blind eyes
+//   node docs/sandbox/look/step-1/show.mjs hand      group (f), held, in a blow and in use
+//   node docs/sandbox/look/step-1/show.mjs small     group (g), where they are used and without colour
+//   node docs/sandbox/look/step-1/show.mjs timber    natural timber, beside silt, stone and what is built from it
 //   node docs/sandbox/look/step-1/show.mjs view-day  the view behind the World on one whole screen; view-dim: the same in the Dim; view-clock: high up; view-cave: through a hole
 //   node docs/sandbox/look/step-1/show.mjs again     what was returned and is shown again
 //   node docs/sandbox/look/step-1/show.mjs sight     what must be found quickly, for colour-blind eyes
@@ -18,7 +22,7 @@ import { write } from '../words.mjs';
 import { screen, writePng } from './canvas.mjs';
 import { behind, deep } from './view.mjs';
 import { GROUND as B, here, icons } from './list.mjs';
-import { LAMP_LIGHT, REED_LIGHT, Scene, WICK_LIGHT, lamp } from './scene.mjs';
+import { Scene, lamp, spirit } from './scene.mjs';
 
 const W = 1920, H = 1080, page = new Float32Array(W * H * 3);
 /** Puts a scene on the page, with its upper left corner at x, y. */
@@ -42,44 +46,54 @@ const EYES = { grey: [[0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722], [0.212
 const iconOn = (picture, slot) => (part, x, y, size, grey) => { const r = size * 0.62; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (Math.hypot(i, j) <= r) for (let k = 0; k < 3; k++) page[(Math.round(y + j) * W + Math.round(x + i)) * 3 + k] = slot[k]; place(picture, part, { x, y, scale: size / 72 }, (i, c, a) => { if (grey) { const v = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; c = [v, v, v]; } for (let k = 0; k < 3; k++) page[i * 3 + k] += (c[k] - page[i * 3 + k]) * a; }, { B: 1, W, H }); };
 
 /** Puts a Mob together from its parts. */
-const mobs = () => { const poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')); return (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { turn: p.turn, sx: p.sx, brown: true, own: /lamp|danger|rivet|eye|ball/.test(p.name) }); }; };
+const mobs = () => { const poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')); return (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { turn: p.turn, sx: p.sx, brown: true, own: /lamp|danger|rivet|eye|ball|light/.test(p.name) }); }; };
+
+/** A Lantern Spirit with something in its hand. What is held is shown as its file is, wherever it is: whoever holds it shines on it. */
+const armed = () => {
+  const holds = JSON.parse(readFileSync(join(here, 'holds.json'), 'utf8')), RAD = Math.PI / 180;
+  return (s, who, x, foot, face, item, { act, time = 0.05, frame = '', angle, swing = 0, pose, bare = false } = {}) => {
+    const how = holds[item], held = (hx, hy, turn) => {
+      const a = how.carry === null ? 0 : angle !== undefined ? 90 - angle : act ? turn : 90 - how.carry; if (item !== 'nine-skips-stone') s.piece('hand', item + frame, hx, hy, { own: true, turn: face * a, sx: face }); else s.piece('hand', item + (frame || '-1'), hx + face * 0.06, hy - 0.05, { own: true });
+      if (!bare) for (const [name, u, v, hangs] of how.parts ?? []) s.piece('hand', name + (name.startsWith('candle') ? '-1' : ''), hx + face * (u * Math.cos(a * RAD) - v * Math.sin(a * RAD)), hy + u * Math.sin(a * RAD) + v * Math.cos(a * RAD), { own: true, turn: hangs ? face * swing : 0, sx: face, tint: name.includes('edge') ? light(token[who]) : undefined });
+    };
+    s.soft(x, foot - 0.9, who === 'wick' ? 1.4 : 1, light(token[who]), who === 'wick' ? 0.1 : 0.06); s.figure(who, x, foot, face, act, time, undefined, { held, pose });
+  };
+};
 
 /** A picture of a scene in another size: 80 pixels a Block become 76.8, as on a screen 25 Blocks wide. */
 function whole(s) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = (x + 0.5) * s.wide / W - 0.5, v = (y + 0.5) * s.wide / W - 0.5, x0 = Math.max(0, Math.min(s.wide - 2, Math.floor(u))), y0 = Math.max(0, Math.min(s.high - 2, Math.floor(v))), a = u - x0, b = v - y0; for (let k = 0; k < 3; k++) { const o = (y0 * s.wide + x0) * 3 + k; page[(y * W + x) * 3 + k] = (s.rgb[o] * (1 - a) + s.rgb[o + 3] * a) * (1 - b) + (s.rgb[o + s.wide * 3] * (1 - a) + s.rgb[o + s.wide * 3 + 3] * a) * b; } } }
-/** Daylight by look.md: the painted colour times these. The files are painted twice as bright, and a little light is there without any lamp, so what is still missing is worked out here. */
-const DAY = Object.fromEntries(Object.entries({ bright: [0.79, 0.86, 0.92], dim: [0.3, 0.37, 0.46] }).map(([k, v]) => [k, v.map((n, i) => (n * 2 - [0.012, 0.021, 0.026][i] * 11) / 3.4)]));
 /** A street with a house, players and a Mob, before the view. */
 function street(name, dim) {
   const rows = ['~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~####', '~~~~~,,,,~~~~~~~~~~######', '#########################', 'ssss#####################'];
-  const s = new Scene(rows, { inside: 3, view: behind([200, 85], { dim }), day: dim ? DAY.dim : DAY.bright, lamps: [lamp(6.9, 10.2, 5, LAMP_LIGHT, 0.7), lamp(17.5, 9.4, 7, LAMP_LIGHT, dim ? 0.75 : 0.45)] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), F = 12;
+  const s = new Scene(rows, { inside: 3, view: behind([200, 85], { dim }), day: dim ? 'dim' : 'bright', lamps: [lamp(17.5, 9.4)] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), F = 12;
   put('house-window', 6.9, 9.7); own('house-window-light', 6.9, 9.7); const solid = [[4, 7], [5, 7], [6, 7], [7, 7], [8, 7], [9, 7]].map(q => ['stone', ...q, true]); for (let y = 8; y < 12; y++) { solid.push(['timber', 4, y]); if (y < 10) solid.push(['timber', 9, y]); }
   solid.forEach(([k, x, y, top], i) => { s.piece('ground', `built-${k}-${1 + (i * 2) % 3}`, x, y + 1, { brown: k === 'timber' }); if (top) s.piece('ground', 'cap-' + k, x, y + 1); }); put('house-door-frame', 9.5, F); put('house-eaves-1', 3.5, 8); put('house-eaves-3', 10.5, 8);
-  ['left', 'middle', 'right'].forEach((n, k) => s.piece('ground', 'platform-' + n, 13 + k, 9)); put('tree-foot', 1.6, F); put('tree-trunk-1', 1.6, F - 1); put('tree-crown-1', 1.6, F - 2); put('lamp-post', 17.5, F); own('lamp-post-light', 17.5, F); s.soft(17.5, 9.45, 1.7, light('#ffe6b8'), 0.12); s.lay('Drawn/signs', 'hook', { x: 17.9, y: 10.5, size: 0.62 });
-  for (const [n, x, y] of [[1, 11.2, F], [2, 16.4, F], [4, 20.2, 11], [3, 23, 10]]) s.piece('ground', 'grass-' + n, x, y); s.soft(12.5, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.5, F, 1); mobs()(s, 'trundler', 'usual', 15.2, F); s.soft(23, 9, 1, light(token.reed), 0.06); s.figure('reed', 23, 10, -1);
+  ['left', 'middle', 'right'].forEach((n, k) => s.piece('ground', 'platform-' + n, 13 + k, 9, { brown: true })); put('tree-foot', 1.6, F); put('tree-trunk-1', 1.6, F - 1); put('tree-crown-1', 1.6, F - 2); put('lamp-post', 17.5, F); own('lamp-post-light', 17.5, F); s.soft(17.5, 9.45, 1.7, light('#ffe6b8'), 0.12); s.lay('Drawn/signs', 'hook', { x: 17.9, y: 10.5, size: 0.62 });
+  for (const [n, x, y] of [[1, 11.2, F], [2, 16.4, F], [4, 20.2, 11], [3, 23, 10]]) s.piece('ground', 'grass-' + n, x, y, { brown: true }); s.soft(12.5, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.5, F, 1); mobs()(s, 'trundler', 'usual', 15.2, F); s.soft(23, 9, 1, light(token.reed), 0.06); s.figure('reed', 23, 10, -1);
   whole(s); finish(name, []);
 }
 
 const sheets = {
   /** High over the street: the clock behind a platform. */
   'view-clock'() {
-    const rows = Array.from({ length: 14 }, (_, y) => y === 7 ? '###~~~~~~~~~~~~~~~~~~~~~~' : y > 7 ? '####~~~~~~~~~~~~~~~~~~~~~' : '~~~~~~~~~~~~~~~~~~~~~~~~~'), s = new Scene(rows, { inside: 3, view: behind([200, 94]), day: DAY.bright }), plank = (x, y, n) => { for (let k = 0; k < n; k++) s.piece('ground', 'platform-' + (k === 0 ? 'left' : k === n - 1 ? 'right' : 'middle'), x + k, y); };
+    const rows = Array.from({ length: 14 }, (_, y) => y === 7 ? '###~~~~~~~~~~~~~~~~~~~~~~' : y > 7 ? '####~~~~~~~~~~~~~~~~~~~~~' : '~~~~~~~~~~~~~~~~~~~~~~~~~'), s = new Scene(rows, { inside: 3, view: behind([200, 94]), day: 'bright' }), plank = (x, y, n) => { for (let k = 0; k < n; k++) s.piece('ground', 'platform-' + (k === 0 ? 'left' : k === n - 1 ? 'right' : 'middle'), x + k, y, { brown: true }); };
     plank(6, 7, 4); plank(10.5, 6, 6); plank(19, 9, 5); s.soft(12, 4.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12, 5, 1); mobs()(s, 'wick-snipper', 'usual', 14.6, 5); s.soft(20.5, 7, 1, light(token.reed), 0.06); s.figure('reed', 20.5, 8, -1); s.lay('Drawn/signs', 'hook', { x: 8, y: 2.6, size: 0.62 }); whole(s); finish('view-clock', []);
   },
   /** A large chamber with a torn hole in its back wall. Left: lamps, right: none near. */
   'view-cave'() {
-    const rows = ['#########################', '#####...............#####', '###...................###', '###....      .........###', '##....        ....  ...##', '##....        ...    ..##', '##.....      ....    ..##', '##........  ......   ..##', '##.....................##', '##.....................##', '##.....................##', '###....................##', '#########################', '#########################'], s = new Scene(rows, { inside: 3, view: deep([180, 48]), lamps: [lamp(4.5, 10.6, 8.5), lamp(12.6, 11, 6, WICK_LIGHT)] });
-    s.piece('stands', 'lamp', 4.5, 12, { brown: true }); s.piece('stands', 'lamp-light', 4.5, 12, { own: true }); s.soft(4.5, 11.3, 1.2, light('#ffe6b8'), 0.12); s.soft(12.6, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.6, 12, 1); mobs()(s, 'wick-snipper', 'usual', 16, 12); for (const [x, y] of [[7, 8], [17.6, 8]]) for (let k = 0; k < 4; k++) s.piece('ground', 'platform-' + ['left', 'middle', 'middle', 'right'][k], x + k, y); mobs()(s, 'wick-snipper', 'usual', 19.4, 7); s.soft(8.7, 6, 1, light(token.reed), 0.06); s.figure('reed', 8.7, 7, 1); whole(s); finish('view-cave', []);
+    const rows = ['#########################', '#####...............#####', '###...................###', '###....      .........###', '##....        ....  ...##', '##....        ...    ..##', '##.....      ....    ..##', '##........  ......   ..##', '##.....................##', '##.....................##', '##.....................##', '###....................##', '#########################', '#########################'], s = new Scene(rows, { inside: 3, view: deep([180, 48]), lamps: [lamp(4.5, 10.6), spirit(12.6, 11)] });
+    s.piece('stands', 'lamp', 4.5, 12, { brown: true }); s.piece('stands', 'lamp-light', 4.5, 12, { own: true }); s.soft(4.5, 11.3, 1.2, light('#ffe6b8'), 0.12); s.soft(12.6, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.6, 12, 1); mobs()(s, 'wick-snipper', 'usual', 16, 12); for (const [x, y] of [[7, 8], [17.6, 8]]) for (let k = 0; k < 4; k++) s.piece('ground', 'platform-' + ['left', 'middle', 'middle', 'right'][k], x + k, y, { brown: true }); mobs()(s, 'wick-snipper', 'usual', 19.4, 7); s.soft(8.7, 6, 1, light(token.reed), 0.06); s.figure('reed', 8.7, 7, 1); whole(s); finish('view-cave', []);
   },
   'view-day'() { street('view-day', false); }, 'view-dim'() { street('view-dim', true); },
   ground() {
     const rows = ['########sssshhhhhhhhffff', '###...............hhhhff', '##........   .......hhff', '#........     ......hhff', '.........     .......hff', '.........    .........hf', '..,,,,,................f', '..,,,,,................f', '..,,,,,...ddd..........f', 'ssssssssdddddd###......f', 'sssss####dbbd####......f', 'ss######bbbb#####......f', '######bb#####hhhiihhhhhf'];
-    const s = new Scene(rows, { inside: 4.5, lamps: [lamp(4.5, 7.4, 8.5), lamp(11.4, 6.9, 7.5, REED_LIGHT, 0.95)] }), put = (n, x, y, more) => s.piece('ground', n, x, y, more), mark = (n, x, y, more) => s.piece('marks', n, x, y, more);
+    const s = new Scene(rows, { inside: 4.5, lamps: [lamp(4.5, 7.4), spirit(11.4, 6.9)] }), put = (n, x, y, more) => s.piece('ground', n, x, y, more), mark = (n, x, y, more) => s.piece('marks', n, x, y, more);
     // Large stones: only where all their Blocks are rubble.
     for (const q of JSON.parse(readFileSync(join(here, 'stones.json'), 'utf8'))) for (const i of [0, 16]) { const x = q.x + i, y = q.y; if (Array.from({ length: 12 }, (_, k) => k * Math.PI / 6).every(a => s.at(Math.floor(x + Math.cos(a) * (q.r - 0.06)), Math.floor(y + Math.sin(a) * (q.r - (Math.sin(a) < 0 ? 0.01 : 0.06)))) === 'd')) put('stone-large-' + q.picture, x, y); }
     // A house: roof of stone, one wall of timber with a window, one of brick over the open door.
     const build = (k, x, y, n, top) => { put(`built-${k}-${n}`, x, y + 1, { brown: k === 'timber' }); if (top) put('cap-' + k, x, y + 1); };
     for (let x = 1; x < 8; x++) build(['stone', 'stone', 'hard', 'stone', 'brick', 'brick', 'timber'][x - 1], x, 5, 1 + x % 3, true); build('timber', 1, 6, 1); build('glass', 1, 7, 1); build('timber', 1, 8, 2); build('brick', 7, 6, 1);
-    ['left', 'middle', 'middle', 'right'].forEach((n, k) => put('platform-' + n, 18 + k, 11)); put('platform-single', 19, 8);
+    ['left', 'middle', 'middle', 'right'].forEach((n, k) => put('platform-' + n, 18 + k, 11, { brown: true })); put('platform-single', 19, 8, { brown: true });
     [1, 2, 3].forEach(k => { put('crack-firm-' + k, 13 + k, 10); put('crack-loose-' + k, 1 + k, 10); mark('trickle-' + k, 7.6 + k, 1); });
     for (const [n, x, y] of [[1, 0.5, 9], [2, 8.4, 9], [3, 14.5, 9], [4, 15.6, 9], [2, 16.4, 9]]) put('grass-' + n, x, y); for (const [n, x, y] of [[1, 4.4, 1], [2, 6.1, 1], [3, 3.4, 1], [1, 16.3, 1]]) put('root-' + n, x, y); for (const [n, x, y] of [[1, 17.4, 12], [2, 22.5, 12], [3, 9.6, 9]]) put('pebble-' + n, x, y);
     for (const [x, y] of [[10.3, 11.4], [11.6, 10.4], [6.6, 12.4], [16.6, 12.4]]) mark('glint', x, y, { own: true });
@@ -91,7 +105,7 @@ const sheets = {
   /** The three things that show how everything of group (b) is painted. Left: lit, right: no lamp near. */
   three() {
     for (const bright of [true, false]) {
-      const s = new Scene([',,,,,.......', ',,,,,.......', ',,,,,.......', '############', '############', '############', '############'], { inside: 3, lamps: bright ? [lamp(3, 0.8, 9, LAMP_LIGHT, 0.8), lamp(8.5, 0.8, 9, LAMP_LIGHT, 0.8)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
+      const s = new Scene([',,,,,.......', ',,,,,.......', ',,,,,.......', '############', '############', '############', '############'], { inside: 3, lamps: bright ? [lamp(3, 0.8), lamp(8.5, 0.8)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
       put('workbench', 1.5, 3); s.soft(3.4, 2.1, 1.4, light(token.wick), 0.08); s.figure('wick', 3.4, 3, 1); put('lamp', 5, 3); put('lamp', 6, 3); if (bright) put('lamp-light', 6, 3, { own: true }); put('chest-1', 7.2, 3); put('chest-light', 7.2, 3, { own: true }); put('chest-1', 8.5, 3); put('chest-2', 9.8, 3); put('chest-3', 11.1, 3);
       onto(s, bright ? 0 : 960, 0);
     }
@@ -102,7 +116,7 @@ const sheets = {
   stands() {
     const words = [], rows = [',,,,,,,,,,,,,,,,,.......', ',,,,,,,,,,,,,,,,,.......', ',,,,,,,,,,,,,,,,,.......', '########################', '....................#...', '....................#...', '########################'];
     for (const bright of [true, false]) {
-      const s = new Scene(rows, { inside: 3, lamps: bright ? [2, 8, 14, 20].flatMap(x => [lamp(x, 1.3, 9, LAMP_LIGHT, 0.62), lamp(x + 2, 5, 8, LAMP_LIGHT, 0.55)]) : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), hook = (x, y) => s.lay('Drawn/signs', 'hook', { x, y, size: 0.62 }), say = (text, x, y) => bright && words.push([x * B, y * B, text, 13, '#efe8d8']);
+      const s = new Scene(rows, { inside: 3, lamps: bright ? [2, 8, 14, 20].flatMap(x => [lamp(x, 1.3), lamp(x + 2, 5)]) : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), hook = (x, y) => s.lay('Drawn/signs', 'hook', { x, y, size: 0.62 }), say = (text, x, y) => bright && words.push([x * B, y * B, text, 13, '#efe8d8']);
       const wick = (x, y) => { if (bright) s.soft(x, y - 0.9, 1.5, light(token.wick), 0.1); s.figure('wick', x, y, 1); }, reed = (x, y) => { s.soft(x, y - 1, 1, light(token.reed), 0.06); s.figure('reed', x, y, -1); };
       put('lamp-post', 0.9, 3); hook(1.3, 1.5); if (bright) { own('lamp-post-light', 0.9, 3); s.soft(0.9, 0.45, 1.6, light('#ffe6b8'), 0.12); } wick(2.4, 3); put('workbench', 4.4, 3); put('forge-2', 6.8, 3); if (bright) { own('forge-2-light-1', 6.8, 3); s.soft(6.55, 2.7, 1.3, light('#ffe6b8'), 0.12); }
       put('door-open', 8.6, 3); put('door-shut', 9.6, 3); put('table', 11.3, 3); put('chair', 12.9, 3); put('bed', 14.6, 3); reed(16.4, 3); put('chest-1', 17.7, 3); own('chest-light', 17.7, 3); put('chest-1', 18.9, 3); put('chest-2', 20.1, 3); put('chest-3', 21.3, 3); put('dinner-bell-1', 22.4, 3); put('dinner-bell-2', 23.4, 3);
@@ -119,7 +133,7 @@ const sheets = {
     const words = [], rows = ['........................', '......ooooooooooo.......', '........T,,,,,T.......#.', '........T,,,,,T...######', '........T,,,,,..........', '........T,,,,,..........', '########################'].map(r => r.replaceAll(/[oT]/g, '.')), solid = [];
     for (let x = 6; x <= 16; x++) solid.push(['stone', x, 1, true]); for (let y = 2; y < 6; y++) { solid.push(['timber', 8, y]); if (y < 4) solid.push(['timber', 14, y]); }
     for (const bright of [true, false]) {
-      const s = new Scene(rows, { inside: 3, lamps: bright ? [lamp(2.5, 2.5, 9, LAMP_LIGHT, 0.75), lamp(10.6, 3.2, 8, LAMP_LIGHT, 0.95), lamp(17, 3.5, 8, LAMP_LIGHT, 0.7), lamp(21, 1.2, 7, LAMP_LIGHT, 0.75), lamp(21.5, 5, 7, LAMP_LIGHT, 0.65)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), say = (text, x, y) => bright && words.push([x * B, y * B, text, 13, '#efe8d8']);
+      const s = new Scene(rows, { inside: 3, lamps: bright ? [lamp(2.5, 2.5), lamp(10.6, 3.2), lamp(17, 3.5), lamp(21, 1.2), lamp(21.5, 5)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), say = (text, x, y) => bright && words.push([x * B, y * B, text, 13, '#efe8d8']);
       const tree = (x, foot, trunks, crown) => { trunks.forEach((k, i) => put('tree-trunk-' + k, x, foot - 1 - i)); put('tree-foot', x, foot); put('tree-crown-' + crown, x, foot - 1 - trunks.length); }; tree(1.8, 6, [1, 2], 1); put('tree-branch-1', 0.95, 3.7); tree(5, 6, [3], 2); put('tree-branch-2', 5.85, 4.3, { sx: -1 });
       put('house-window', 10.4, 3.4); if (bright) { own('house-window-light', 10.4, 3.4); s.soft(10.4, 3.4, 1.8, light('#ffe6b8'), 0.08); }
       solid.forEach(([k, x, y, top], i) => { s.piece('ground', `built-${k}-${1 + (i * 2) % 3}`, x, y + 1, { brown: k === 'timber' }); if (top) s.piece('ground', 'cap-' + k, x, y + 1); }); put('house-door-frame', 14.5, 6); ['1', '2'].forEach((k, i) => put('house-eaves-' + k, 6.5 + i, 2)); ['2', '3'].forEach((k, i) => put('house-eaves-' + k, 15.5 + i, 2));
@@ -137,7 +151,7 @@ const sheets = {
     const list = JSON.parse(readFileSync(join(here, 'icons.json'), 'utf8')), picture = readPng(join(here, 'icons.png')), ink = light('#0b111b'), slot = light('#141d2a'), words = [], names = icons.map(q => list.parts.find(p => p.name === q.name)); for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) page[i * 3 + k] = ink[k];
     const lay = iconOn(picture, slot);
     names.forEach((p, n) => { const x = 68 + (n % 14) * 137, y = 56 + Math.floor(n / 14) * 128; lay(p, x, y, 84); words.push([x - p.name.length * 3, y + 60, p.name, 11, '#efe8d8']); lay(p, 28 + (n % 20) * 47, 560 + Math.floor(n / 20) * 48, 36); lay(p, 988 + (n % 20) * 47, 560 + Math.floor(n / 20) * 48, 36, true); });
-    for (const bright of [true, false]) { const s = new Scene(['............', '............', '............', 'ssssss######', '############'], { inside: 3, lamps: bright ? [lamp(3, 0.5, 9), lamp(9, 0.5, 9)] : [] }); s.soft(6, 2.1, 1.3, light(token.wick), 0.08); s.figure('wick', 6, 3, 1); names.slice(0, 40).forEach((p, n) => { const x = 0.3 + (n % 20) * 0.6; if (n < 20 && Math.abs(x - 6) < 0.5) return; s.piece('icons', p.name, x, n < 20 ? 2.75 : 1.2, { size: 0.5, brown: true }); }); onto(s, bright ? 0 : 960, 712); }
+    for (const bright of [true, false]) { const s = new Scene(['............', '............', '............', 'ssssss######', '############'], { inside: 3, lamps: bright ? [lamp(3, 0.5), lamp(9, 0.5)] : [] }); s.soft(6, 2.1, 1.3, light(token.wick), 0.08); s.figure('wick', 6, 3, 1); names.slice(0, 40).forEach((p, n) => { const x = 0.3 + (n % 20) * 0.6; if (n < 20 && Math.abs(x - 6) < 0.5) return; s.piece('icons', p.name, x, n < 20 ? 2.75 : 1.2, { size: 0.5, brown: true }); }); onto(s, bright ? 0 : 960, 712); }
     finish('icons-group', [...words, [14, 528, 'As large as in the bag (36), in colour and in grey', 13, '#efe8d8'], [14, 734, 'Lying in the World, half a Block large (the upper row floats only here), lit and with no lamp near', 13, '#efe8d8']]);
   },
   /** Group (d): every pose, lit and with no lamp near, and the three attacks side by side in the dark, as four kinds of eyes see them. */
@@ -145,9 +159,9 @@ const sheets = {
     const words = [], mob = mobs(), down = (s, pose, x, y) => { s.piece('stands', 'pipe-mouth', x, y, { brown: true }); mob(s, 'downpipe', pose, x, y); };
     for (const bright of [true, false]) {
       const top = bright ? 0 : 440, tell = (t, x, y) => bright && words.push([x * B, y * B, t, 13, '#efe8d8']), wick = (s, x, y, f = 1) => { if (bright) s.soft(x, y - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', x, y, f); }, reed = (s, x, y, f = -1) => { s.soft(x, y - 1, 1, light(token.reed), 0.06); s.figure('reed', x, y, f); };
-      const a = new Scene(['........................', '........................', '........................', '########################'], { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] }), F = 3;
+      const a = new Scene(['........................', '........................', '........................', '########################'], { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6)) : [] }), F = 3;
       wick(a, 0.7, F); [['usual', 2.3], ['warning', 4.9], ['attack', 7.4], ['rest', 10.2], ['stunned', 12.6]].forEach(([p, x]) => mob(a, 'trundler', p, x, F)); reed(a, 14.6, F); [['usual', 16.1], ['warning', 18], ['attack', 20.3], ['rest', 22.6]].forEach(([p, x]) => mob(a, 'wick-snipper', p, x, F));
-      const b = new Scene(['#.....#.....#.....#......', '#.....#.....#.....#......', '#.....#.....#.....#......', '#########################'].map(r => r.slice(0, 24)), { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] });
+      const b = new Scene(['#.....#.....#.....#......', '#.....#.....#.....#......', '#.....#.....#.....#......', '#########################'].map(r => r.slice(0, 24)), { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6)) : [] });
       ['usual', 'warning', 'attack', 'rest'].forEach((p, k) => down(b, p, 1 + 6 * k, 1.2)); wick(b, 3, F, -1); reed(b, 10.7, F); [1, 2, 3].forEach(k => b.piece('mobs', 'water-splash-' + k, 19.8 + 1.15 * k, F, { brown: true })); b.piece('mobs', 'water-ball-2', 16.7, 1.4, { own: true });
       // 40 pixels of air above each row are left out.
       const cut = (s, y) => { for (let j = 0; j < 220; j++) for (let i = 0; i < W; i++) for (let k = 0; k < 3; k++) page[((y + j) * W + i) * 3 + k] = s.rgb[((j + 60) * s.wide + i) * 3 + k]; }; cut(a, top); cut(b, top + 220);
@@ -157,21 +171,93 @@ const sheets = {
     [['The three attacks, no lamp near', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { for (let y = 0; y < 200; y++) for (let x = 0; x < 636; x++) { const o = ((y + 70) * s.wide + x) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((880 + y) * W + n * 642 + x) * 3 + k] = q[k]; } words.push([n * 642 + 12, 890, name, 13, '#efe8d8']); });
     finish('mobs-group', words);
   },
-  /** What was returned and is shown again, lit and with no lamp near, at true size and twice as large. */
-  again() {
-    const words = [], mob = mobs(), scenes = [true, false].map(bright => {
-      const s = new Scene(['.............#...#......', '.............#...#......', '.............#...#......', '########################'], { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] }), down = (pose, x) => { s.piece('stands', 'pipe-mouth', x, 1.2, { brown: true }); mob(s, 'downpipe', pose, x, 1.2); };
-      mob(s, 'trundler', 'warning', 1.1, 3); mob(s, 'trundler', 'attack', 3.8, 3); s.soft(6.1, 2.1, 1.3, light(token.wick), 0.08); s.figure('wick', 6.1, 3, 1); ['warning', 'attack', 'rest'].forEach((p, k) => mob(s, 'wick-snipper', p, 7.8 + 2.1 * k, 3)); down('warning', 14); down('rest', 18); [1, 2, 3].forEach(k => s.piece('mobs', 'water-splash-' + k, 19.4 + 1.3 * k, 3, { brown: true })); onto(s, 0, bright ? 0 : 320); return s;
+  /** The second three, for #52: in every pose, lit and with no lamp near, and their dangers for other eyes. */
+  'mobs-52'() {
+    const words = [], mob = mobs(), rows = [[['silt-diver', 'usual', 2.9], ['silt-diver', 'warning', 5.3], ['silt-diver', 'attack', 8], ['silt-diver', 'rest', 10.6], ['button-thief', 'usual', 14], ['button-thief', 'warning', 16], ['button-thief', 'attack', 18.2], ['button-thief', 'rest', 20.6], ['button-thief', 'frozen', 22.6]], [['moth-lamp', 'usual', 2.9], ['moth-lamp', 'warning', 6.4], ['moth-lamp', 'attack', 10], ['moth-lamp', 'rest', 14.2]]], says = { usual: { 'silt-diver': 'Silt Diver: usual', 'moth-lamp': 'Moth Lamp: usual', 'button-thief': 'Button Thief: usual' } };
+    const map = ['........................', '........................', '........................', '########################'], tall = ['........................', ...map], page2 = [];
+    for (const bright of [true, false]) rows.forEach((row, n) => {
+      const F = n ? 4 : 3, s = new Scene(n ? tall : map, { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6)) : [] }), top = (bright ? 0 : 440) + (n ? 190 : 0), high = n ? 250 : 190, from = n ? 78 : 70; page2.push([s, F]);
+      if (!n) { s.soft(0.8, F - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', 0.8, F, 1); s.soft(12.2, F - 1, 1, light(token.reed), 0.06); s.figure('reed', 12.2, F, -1); } else { s.soft(0.8, F - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', 0.8, F, 1); s.soft(18, F - 1, 1, light(token.reed), 0.06); s.figure('reed', 18, F, -1); ['trundler', 'wick-snipper'].forEach((who, k) => mob(s, who, 'usual', 20.2 + 2.2 * k, F)); }
+      for (const [who, pose, x] of row) { mob(s, who, pose, x, F); if (bright) words.push([(x - 0.55) * B, top + 14, says[pose]?.[who] ?? pose, 13, '#efe8d8']); } for (let j = 0; j < high; j++) for (let i = 0; i < W; i++) for (let k = 0; k < 3; k++) page[((top + j) * W + i) * 3 + k] = s.rgb[((j + from) * s.wide + i) * 3 + k];
     });
-    // The two dangers: with no lamp near, in grey and for tritan, twice as large.
-    [['The dangers with no lamp near, twice as large', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { [[250, 0], [700, 220]].forEach(([from, y0]) => { for (let y = 0; y < 220; y++) for (let x = 0; x < 636; x++) { const o = (((y >> 1) + (y0 ? 90 : 135)) * W + from + (x >> 1)) * 3, c = [0, 1, 2].map(k => scenes[1].rgb[o + k]), v = m ? m.map(q => Math.max(0, q[0] * c[0] + q[1] * c[1] + q[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((640 + y0 + y) * W + n * 642 + x) * 3 + k] = v[k]; } }); words.push([n * 642 + 12, 1064, name, 14, '#efe8d8']); });
-    finish('again', [...words, [14, 304, 'Lit, at true size', 14, '#efe8d8'], [14, 624, 'No lamp near', 14, '#efe8d8']]);
+    const [a] = page2[2], [b] = page2[3];
+    [['The three attacks, no lamp near', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { for (const [s, x0, wide, to, y0] of [[a, 6.95, 2.1, 0, 65], [a, 17.4, 2.2, 170, 65], [b, 9.4, 3.2, 356, 145]]) for (let y = 0; y < 190; y++) for (let x = 0; x < wide * B && to + x < 636; x++) { const o = ((y + y0) * s.wide + Math.round(x0 * B) + x) * 3, c = [0, 1, 2].map(k => s.rgb[o + k]), v = m ? m.map(q => Math.max(0, q[0] * c[0] + q[1] * c[1] + q[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((884 + y) * W + n * 642 + to + x) * 3 + k] = v[k]; } words.push([n * 642 + 12, 888, name, 13, '#efe8d8']); });
+    finish('mobs-52', words);
+  },
+  /** Group (f): carried, in the blow, in use, and with no lamp near. */
+  hand() {
+    const words = [], hold = armed(), mob = mobs(), F = 4, HIGH = 270, map = ['........................', '........................', '........................', '........................', '########################'], scenes = [];
+    const band = (n, bright, paint) => { const s = new Scene(map, { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 1.2)) : [] }), say = (x, t) => words.push([x * B, n * HIGH + 6, t, 13, '#efe8d8']); paint(s, say); for (let y = 0; y < HIGH; y++) for (let x = 0; x < W * 3; x++) page[(n * HIGH + y) * W * 3 + x] = s.rgb[(y + 78) * s.wide * 3 + x]; scenes.push(s); };
+    const flame = (s, who, x, y, k = 1, big = false, turn = 0) => { const n = big ? 'candle-big' : 'candle-flame'; s.piece('hand', `${n}-edge-${k}`, x, y, { own: true, turn, tint: light(token[who]) }); s.piece('hand', `${n}-${k}`, x, y, { own: true, turn }); };
+    band(0, true, (s, say) => [['hand-stray-hand', 'Stray Hand'], ['hand-springbow', 'Springbow'], ['hand-pocket-candle', 'Pocket Candle'], ['hand-street-lamp', 'Street Lamp'], ['nine-skips-stone', 'Nine Skips'], ['hand-low-note', 'Low Note'], ['hand-baton', 'Baton of Flock'], ['hand-doorknocker', 'Doorknocker']].forEach(([item, t], n) => { hold(s, n % 2 ? 'reed' : 'wick', 1.5 + n * 2.95 + (n === 3 ? 0.5 : 0), F, 1, item, { frame: item === 'hand-springbow' ? '-1' : '' }); say(0.9 + n * 2.95, t); }));
+    band(1, true, (s, say) => {
+      hold(s, 'wick', 1.1, F, 1, 'hand-stray-hand', { act: 'attack' }); say(0.3, 'A blow'); s.piece('hand', 'stray-hand-outline', 5.05, F - 0.92, { own: true }); hold(s, 'wick', 4, F, 1, 'hand-stray-hand', { act: 'attack', time: 0.1 }); say(3.4, 'The third');
+      [2, 3, 4].forEach((k, n) => hold(s, n % 2 ? 'wick' : 'reed', 7.6 + n * 1.75, F, 1, 'hand-springbow', { angle: 95, act: 'attack', time: 0.05, frame: '-' + k })); s.piece('hand', 'bolt', 13.1, F - 1.05, { own: true }); s.piece('hand', 'bolt-rope', 13.1, F - 1.6, { own: true, turn: -8 }); say(7, 'Three clicks, a bolt, a rope shot');
+      hold(s, 'reed', 15, F, 1, 'hand-street-lamp', { act: 'attack', swing: 38 }); say(14.4, 'Its lamp swings late'); hold(s, 'wick', 19.3, F, 1, 'hand-low-note', { act: 'attack' }); s.piece('hand', 'low-note-dust-1', 21, F, { brown: true }); s.piece('hand', 'low-note-dust-2', 21.7, F, { brown: true }); s.piece('hand', 'low-note-dust-3', 22.4, F, { brown: true }); say(18.9, 'Low Note, its dust');
+    });
+    band(2, true, (s, say) => {
+      s.piece('hand', 'hand-street-lamp', 1, F - 0.48, { turn: -90, brown: true }); s.piece('hand', 'hand-street-lamp-head', 1.42, F - 2.67, { brown: true }); s.piece('hand', 'hand-street-lamp-light', 1.42, F - 2.67, { own: true }); say(1.9, 'Planted');
+      hold(s, 'wick', 3.4, F, 1, 'hand-pocket-candle'); flame(s, 'wick', 4.7, F - 0.9, 2); flame(s, 'wick', 5.5, F - 0.95, 3); flame(s, 'wick', 6.3, F, 1); flame(s, 'reed', 6.75, F, 2); say(3, 'Flames: thrown, stuck'); flame(s, 'wick', 7.8, F - 0.8, 1, true); flame(s, 'reed', 9.2, F - 0.8, 2, true); say(7.3, 'Big Spark of each');
+      const box = (x, k, up) => { if (k === 2 && up) { for (let n = 0; n < 3; n++) s.piece('hand', 'grumpy-box-spring', x, F - 0.95 - n * 0.3, { turn: -90, brown: true }); s.piece('hand', 'grumpy-box-fist', x, F - 1.74, { turn: -90, brown: true }); } if (up === 0) { for (let n = 0; n < 4; n++) s.piece('hand', 'grumpy-box-spring', x + 0.6 + n * 0.3, F - 0.5, { brown: true }); s.piece('hand', 'grumpy-box-fist', x + 1.7, F - 0.5, { brown: true }); } s.piece('hand', 'grumpy-box-crank', x + 0.47, F - 0.45, { brown: true }); s.piece('hand', 'grumpy-box-stand-' + k, x, F, { brown: true }); };
+      box(11, 1); box(12.7, 3); box(14.4, 2, true); box(16, 1, 0); mob(s, 'wick-snipper', 'rest', 18.8, F); say(10.6, 'Grumpy Box: waits, sulks, throws, hits');
+      const pot = (x, k, turn) => { for (const [u, a] of [[-0.12, turn], [0.12, -turn]]) s.piece('hand', 'kettle-leg', x + u, F - 0.29, { turn: a, brown: true }); s.piece('hand', 'kettle-' + k, x, F - 0.66, { brown: true, turn: k === 1 ? 4 : -4 }); s.piece('hand', 'kettle-eyes', x, F - 0.66, { own: true, turn: k === 1 ? 4 : -4 }); }; pot(20.6, 1, 16); pot(21.8, 2, -12); say(20.2, 'Walking Kettle');
+      [1, 2, 3, 4].forEach((k, n) => s.piece('hand', 'nine-skips-stone-' + k, 22.85 + (n % 2) * 0.6, F - 2 + n * 0.42, { own: true })); say(22.5, 'The stone');
+    });
+    band(3, false, (s, say) => {
+      [['hand-scrap-pick', 'Scrap pick'], ['hand-bell-pick', 'Bell pick'], ['hand-axe', 'Axe'], ['hand-snipper-axe', 'Snipper axe'], ['hand-snipper-hammer', 'Snipper hammer']].forEach(([item, t], n) => { hold(s, n % 2 ? 'wick' : 'reed', 0.8 + n * 1.95, F, 1, item); say(0.35 + n * 1.95, t); });
+      hold(s, 'wick', 10.6, F, 1, 'hand-bell-pick', { act: 'attack' }); mob(s, 'trundler', 'rest', 14.8, F); s.piece('hand', 'door-of-light', 14.3, F - 0.75, { own: true }); hold(s, 'reed', 13, F, 1, 'hand-doorknocker', { act: 'attack', swing: -80 }); say(12.6, 'Three knocks: its door');
+      hold(s, 'wick', 17.3, F, 1, 'hand-stray-hand'); hold(s, 'reed', 19.8, F, 1, 'hand-pocket-candle'); hold(s, 'wick', 22, F, 1, 'hand-street-lamp', { act: 'run', time: 0.1, angle: 250, swing: -14 }); say(17, 'No lamp near');
+    });
+    finish('hand-group', words);
+  },
+  /** Group (g): the small signs where they are used, lit, with no lamp near and without colour, then twice as large. */
+  small() {
+    const mob = mobs(), F = 3, map = ['........................', '........................', '........................', '########################'], words = [], own = { own: true }, hud = Object.fromEntries(['wick', 'reed'].map(w => [w, readPng(join(here, '../../../../game/Assets/Lantern/Resources/Hud/lamp-' + w + '.png'))]));
+    const scene = bright => {
+      const s = new Scene(map, { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6)) : [] }), friend = (who, x, y, turn, tall = 0.3) => { s.piece('small', 'friend-arrow', x, y, { ...own, turn }); const p = hud[who]; place(p, { x: 0, y: 0, width: p.width, height: p.height, hingeX: p.width / 2, hingeY: p.height / 2 }, { x, y, scale: tall / p.height }, (i, c, a) => s.put(i, c, a), s.paper); };
+      s.soft(0.8, 2.1, 1.4, light(token.wick), 0.1); s.figure('wick', 0.8, F, 1); mob(s, 'trundler', 'rest', 3.7, F); const T = light(token.thread); for (let i = Math.round(1.1 * B); i < Math.round(2.95 * B); i++) for (const d of [-1, 0, 1]) s.put(Math.round(2.3 * B + d) * s.wide + i, d ? T : light('#e9fcff'), 1); s.piece('small', 'thread-on-mob', 3.1, 2.3, own);
+      [1, 2, 3, 4, 5].forEach(k => s.piece('small', 'ping-' + k, 5.6 + k, F - 0.1, own)); [2, 4].forEach((k, n) => s.piece('small', 'ping-' + k, 11.4 + n * 0.6, F - 0.1, { ...own, size: 0.5 }));
+      ['stone', 'felt', 'brass-bar', 'bell-pick', 'silt-pearl', 'low-note'].forEach((name, n) => { const x = 13.4 + n; s.piece('icons', name, x, F - 0.28, { size: 0.55, brown: true }); if (n) s.piece('small', 'rarity-mark-' + n, x + 0.24, F - 0.62, own); });
+      ['burning', 'open'].forEach((n, k) => s.piece('small', 'sign-' + n, 19.8 + k * 0.6, 1.2, { ...own, size: 0.9 })); friend('reed', 22.2, 1.3, 0); friend('wick', 23.3, 2.2, 40); friend('wick', 22.2, 2.4, 180); return s;
+    };
+    const lit = scene(true), dark = scene(false), copy = (s, x0, y0, w, h, X, Y, k, m) => { for (let y = 0; y < h * k; y++) for (let x = 0; x < w * k; x++) { const o = ((y0 + Math.floor(y / k)) * s.wide + x0 + Math.floor(x / k)) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let n = 0; n < 3; n++) page[((Y + y) * W + X + x) * 3 + n] = q[n]; } };
+    copy(lit, 0, 40, W, 220, 0, 0, 1); copy(dark, 0, 40, W, 220, 0, 220, 1); copy(lit, 0, 40, W, 220, 0, 440, 1, EYES.grey);
+    copy(lit, 200, 130, 300, 135, 0, 664, 2); copy(lit, 480, 150, 540, 120, 600, 664, 2); copy(lit, 1030, 170, 490, 70, 0, 938, 2); copy(lit, 1545, 72, 375, 70, 1000, 938, 2);
+    for (const [t, x, y] of [['Lit. The thread holds a Mob', 1.6, 0.15], ['Pings: here, Come, Wait, Help, Look; half as large in a boss fight', 6, 0.15], ['Dropped things: Still, Ticking, Chiming, Striking, Midnight, Thirteenth', 13, 0.15], ['Burning, Open', 19.4, 0.15], ['To a friend', 21.9, 0.15], ['No lamp near', 0.2, 2.9], ['Without colour', 0.2, 5.65], ['Twice as large', 0.2, 8.4]]) words.push([x * B, y * B, t, 12, '#efe8d8']);
+    finish('small-group', words);
+  },
+  /** Natural timber: tops, slopes, steps, holes and undersides, where it meets silt and stone, and beside what players build from it. Lit, then with no lamp near. */
+  timber() {
+    const rows = ['ttttt..........tttt######', 'tttt............ttt######', '.tt..............tt.#####', '....................#####', '..........tt.............', '...................t.....', 'tttt..............ttt....', 'ttttt...tt.......ttttt...', 'ttttttttt.tttttttttttsss', 'sttttttttttttt.ttttttsss', 'ssstttt##ttttttttsstt####', 'sssss####tttttssssss#####', 'ssss######ttsssssss######'].map(r => r.slice(0, 24)), cut = 540, words = [];
+    for (const bright of [true, false]) {
+      const s = new Scene(rows, { inside: 4.5, slopes: [[4, 7, 'bl'], [17, 7, 'br'], [21, 7, 'bl']], lamps: bright ? [lamp(5, 3), lamp(13, 6), lamp(21, 4)] : [] });
+      for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) { s.piece('ground', `built-timber-${1 + (x + 2 * y) % 3}`, 12 + x, 8 - y, { brown: true }); if (y === 2) s.piece('ground', 'cap-timber', 12 + x, 6, { brown: true }); }
+      s.soft(6.4, 7.2, 1.4, light(token.wick), 0.1); s.figure('wick', 6.4, 8, 1); s.figure('reed', 11, 8, 1);
+      for (let y = 0; y < cut; y++) for (let x = 0; x < W * 3; x++) page[((bright ? 0 : cut) + y) * W * 3 + x] = s.rgb[(y + 300) * s.wide * 3 + x];
+    }
+    for (const [t, x, y] of [['Natural timber', 0.4, 0.3], ['Built from it', 12.6, 0.85], ['No lamp near', 0.4, 7.05]]) words.push([x * B, y * B, t, 14, '#efe8d8']);
+    finish('timber-group', words);
+  },
+  /** What was returned and is shown again: lit, with no lamp near and without colour, then twice as large. */
+  again() {
+    const mob = mobs(), F = 3, own = { own: true }, map = ['........................', '........................', '........................', '########################'], words = [];
+    const scene = bright => {
+      const s = new Scene(map, { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6)) : [] }), pot = (x, k, turn) => { for (const [u, a] of [[-0.12, turn], [0.12, -turn]]) s.piece('hand', 'kettle-leg', x + u, F - 0.32, { turn: a, brown: true }); const t = { turn: k === 1 ? 4 : -4 }; s.piece('hand', 'kettle-' + k, x, F - 0.7, { brown: true, ...t }); s.piece('hand', 'kettle-eyes', x, F - 0.7, { ...own, ...t }); };
+      [1, 2, 3, 4, 5].forEach(k => s.piece('small', 'ping-' + k, 0.2 + k, F, own)); [1, 2, 3, 4, 5].forEach(k => s.piece('small', 'ping-' + k, 5.6 + k * 0.6, F, { ...own, size: 0.5 }));
+      ['felt', 'brass-bar', 'bell-pick'].forEach((name, n) => { const x = 10.2 + n; s.piece('icons', name, x, F - 0.28, { size: 0.55, brown: true }); s.piece('small', 'rarity-mark-' + (n + 1), x + 0.24, F - 0.62, own); });
+      s.soft(14, 2.1, 1.4, light(token.wick), 0.1); s.figure('wick', 14, F, 1); pot(16.6, 1, 16); pot(18, 2, -12); mob(s, 'wick-snipper', 'usual', 19.8, F); mob(s, 'trundler', 'usual', 22.1, F); return s;
+    };
+    const lit = scene(true), dark = scene(false), copy = (s, x0, y0, w, h, X, Y, k, m) => { for (let y = 0; y < h * k; y++) for (let x = 0; x < w * k; x++) { const o = ((y0 + Math.floor(y / k)) * s.wide + x0 + Math.floor(x / k)) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let n = 0; n < 3; n++) page[((Y + y) * W + X + x) * 3 + n] = q[n]; } };
+    copy(lit, 0, 40, W, 220, 0, 0, 1); copy(dark, 0, 40, W, 220, 0, 220, 1); copy(lit, 0, 40, W, 220, 0, 440, 1, EYES.grey);
+    copy(lit, 50, 140, 700, 110, 0, 664, 2); copy(lit, 780, 170, 240, 80, 1420, 664, 2); copy(lit, 1240, 160, 480, 95, 0, 888, 2); copy(dark, 1240, 160, 478, 95, 964, 888, 2);
+    for (const [t, x, y] of [['Pings: Here, Come, Wait, Help, Look; half as large in a boss fight', 0.8, 0.15], ['Ticking, Chiming, Striking', 10, 0.15], ["The Kettle's eyes, beside Mobs", 16, 0.15], ['No lamp near', 0.2, 2.9], ['Without colour', 0.2, 5.65], ['Twice as large', 0.2, 8.4]]) words.push([x * B, y * B, t, 12, '#efe8d8']);
+    finish('again', words);
   },
   /** What a player must find quickly, for eyes that see colours differently: as it is, without colour, and for three kinds of colour blindness. */
   sight() {
     const words = [], ways = [['As it is', null], ['Without colour', EYES.grey], ['Without red (protan)', EYES.protan], ['Without green (deutan)', EYES.deutan], ['Without blue (tritan)', EYES.tritan]];
     for (const bright of [true, false]) {
-      const s = new Scene(['............', '............', '............'].map((r, i) => i === 2 ? '############' : r), { lamps: bright ? [lamp(3, 0.5, 9), lamp(9, 0.5, 9)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
+      const s = new Scene(['............', '............', '............'].map((r, i) => i === 2 ? '############' : r), { lamps: bright ? [lamp(3, 0.5), lamp(9, 0.5)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
       [1, 2, 3].forEach(k => { put('popper', 0.2 + k * 0.9, 2); put('popper-light-' + k, 0.2 + k * 0.9, 2, { own: true }); }); put('lamp', 4, 2); put('lamp-light', 4, 2, { own: true }); put('lamp-mine', 4, 0.6, { own: true }); put('bed', 5.8, 2); put('lamp-mine', 5.8, 0.6, { own: true }); put('hook-arm-1', 7.5, 0.5); s.lay('Drawn/signs', 'hook', { x: 7.5, y: 0.5, size: 0.62 }); put('hook-arm-3', 8.6, 0.9); s.lay('Drawn/signs', 'hook', { x: 8.6, y: 0.9, size: 0.62 }); s.figure('wick', 10, 2, 1); s.figure('reed', 11.2, 2, -1);
       ways.forEach(([name, m], n) => { const y0 = n * 216; for (let y = 0; y < 208; y++) for (let x = 0; x < 960; x++) { const o = (Math.min(s.high - 1, y) * s.wide + x) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((y0 + y) * W + x + (bright ? 0 : 960)) * 3 + k] = q[k]; } if (bright) words.push([12, y0 + 200, name, 14, '#efe8d8']); });
     }
@@ -181,7 +267,7 @@ const sheets = {
     // For each kind: a top, a slope up and down, a step, a hole of one Block, an underside, and a piece that hangs free.
     const at = (k, soft) => ['............', '............', `..${k}.........`, `.${k}${k}${k}....${k}${k}..`, `${k}${k}${k}${k}${k}.${k}${k}${k}${k}${k}.`, `${k}${k}.${k}${k}.${k}${k}${k}${soft}${k}${k}`], kinds = [['#', 's', 'Stone, with silt in it'], ['s', 'd', 'Silt, with rubble in it'], ['d', 'd', 'Rubble'], ['h', '#', 'Hard stone, with stone in it'], ['b', '#', 'Brass ore, with stone in it'], ['f', 'h', 'Old wall, with hard stone in it']], words = [];
     kinds.forEach(([k, soft, name], n) => {
-      const col = n % 2, row = Math.floor(n / 2), dark = false, s = new Scene(at(k, soft).slice(1), { inside: 5, slopes: [[1, 2, 'br'], [3, 2, 'bl'], [7, 2, 'br'], [10, 3, 'bl']], lamps: [lamp(2.6, 0.3, 7.5, WICK_LIGHT), lamp(8.5, 0.5, 6.5)] });
+      const col = n % 2, row = Math.floor(n / 2), dark = false, s = new Scene(at(k, soft).slice(1), { inside: 5, slopes: [[1, 2, 'br'], [3, 2, 'bl'], [7, 2, 'br'], [10, 3, 'bl']], lamps: [spirit(2.6, 0.3), lamp(8.5, 0.5)] });
       if (n === 0) { s.soft(6.5, 2.2, 1.4, light(token.wick), 0.1); s.figure('wick', 6.5, 3, 1); } if (n === 3) s.figure('reed', 6.5, 3, -1);
       for (let j = 0; j < s.high; j++) for (let i = 0; i < s.wide; i++) { const f = 1; for (let q = 0; q < 3; q++) s.rgb[(j * s.wide + i) * 3 + q] *= f; }
       onto(s, col * 960, row * 360 - 40 + 0); words.push([col * 960 + 14, row * 360 + 4, name, 17, '#efe8d8']);

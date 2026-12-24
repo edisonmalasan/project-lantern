@@ -443,7 +443,7 @@ new = 'if (world.Unpack(part) == new Chunk(-1, -1))'
 
 [[break]]
 name = "SaveFile: a part longer than the file"
-file = "game/Assets/Lantern/Rules/SaveFile.cs"
+file = "game/Assets/Lantern/Rules/PackedRecord.cs"
 old = 'length > reader.BaseStream.Length - reader.BaseStream.Position'
 new = 'false'
 

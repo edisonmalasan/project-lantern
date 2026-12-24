@@ -31,8 +31,8 @@ Not a role: an extra pair of hands for one ticket, started by the Producer when 
 
 | Now | Branch |
 |---|---|
-| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity (in review), then the rules of the first weapons, [#49](https://github.com/edisonmalasan/project-lantern/issues/49) | `feat/find-rules`, `feat/weapon-rules` |
-| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs (passed QA), then the thread on Blocks, [#40](https://github.com/edisonmalasan/project-lantern/issues/40) | `feat/mob-rules`, `feat/thread-on-blocks` |
+| [#51](https://github.com/edisonmalasan/project-lantern/issues/51) finds and Rarity (merged; saving them waits for #59), then the rules of the first weapons, [#49](https://github.com/edisonmalasan/project-lantern/issues/49) | `feat/find-rules`, `feat/weapon-rules` |
+| [#48](https://github.com/edisonmalasan/project-lantern/issues/48) the first three Mobs (merged), then the thread on Blocks, [#40](https://github.com/edisonmalasan/project-lantern/issues/40) | `feat/mob-rules`, `feat/thread-on-blocks` |
 
 ## Workflow (SDD + Unity guardrails)
 

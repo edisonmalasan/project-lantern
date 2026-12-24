@@ -59,7 +59,13 @@ namespace Lantern.Rules
         Popper = 48,
         DinnerBell = 49,
         ScrapPick = 50,
-        Axe = 51
+        Axe = 51,
+        StreetLamp = 52,
+        LowNote = 53,
+        GrumpyBox = 54,
+        FeltSoles = 55,
+        SecondKnot = 56,
+        SpareFuse = 57
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -143,13 +149,28 @@ namespace Lantern.Rules
             new Item(ItemKind.Popper, "Popper", ItemGroup.Other, 2, Some, placesObject: true),
             new Item(ItemKind.DinnerBell, "Dinner bell", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.ScrapPick, "Scrap pick", ItemGroup.Other, 1, Some, tool: Tool.Pick, power: 1),
-            new Item(ItemKind.Axe, "Axe", ItemGroup.Other, 1, Some, tool: Tool.Axe, power: 1)
+            new Item(ItemKind.Axe, "Axe", ItemGroup.Other, 1, Some, tool: Tool.Axe, power: 1),
+            new Item(ItemKind.StreetLamp, "Street Lamp", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.LowNote, "Low Note", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.GrumpyBox, "Grumpy Box", ItemGroup.Weapon, 2, Some),
+            // The Mobs' special things, all worn.
+            new Item(ItemKind.FeltSoles, "Felt Soles", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.SecondKnot, "Second Knot", ItemGroup.Other, 2, Some),
+            new Item(ItemKind.SpareFuse, "Spare Fuse", ItemGroup.Other, 2, Some)
         };
 
         public readonly ItemKind Kind;
         public readonly string Name;
         public readonly ItemGroup Group;
         public readonly int Stage;
+
+        /// <summary>Quiet, unless a sheet gives it another.</summary>
+        public Rarity Rarity => Kind switch
+        {
+            ItemKind.NineSkips or ItemKind.StreetLamp or ItemKind.LowNote or ItemKind.GrumpyBox
+                or ItemKind.FeltSoles or ItemKind.SecondKnot or ItemKind.SpareFuse => Rarity.Ticking,
+            _ => Rarity.Quiet
+        };
 
         /// <summary>How many fit in one place.</summary>
         public readonly int Largest;
@@ -185,7 +206,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>Throws for None and for a kind this game does not know.</summary>
-        public static Item Of(ItemKind kind) => kind != ItemKind.None && (int)kind < all.Length
+        public static Item Of(ItemKind kind) => (int)kind < all.Length && all[(int)kind] != null
             ? all[(int)kind]
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "There is no such item.");
 

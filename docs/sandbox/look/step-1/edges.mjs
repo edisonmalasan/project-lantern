@@ -5,13 +5,13 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { statSync, writeFileSync } from 'node:fs';
-import { clamp, mix, blend, curve, hash } from '../brush.mjs';
+import { clamp, mix, blend, curve, hash, light } from '../brush.mjs';
 import { C, EDGE as WHITE_EDGE, PALE, STONE, UMBER_DARK, UMBER_PALE, say } from '../cave.mjs';
 import { Canvas, sheet } from './canvas.mjs';
 import { pebble } from './ground.mjs';
 import { CASES, GROUND as B, LOOKS, QUARTERS, SLOPES, edges, here } from './list.mjs';
 
-const OVER = 2 / B, INK = C.abyss.map(v => v * 0.8), EDGE = WHITE_EDGE.map(v => v * 0.62);
+const OVER = 2 / B, INK = C.abyss.map(v => v * 0.8), EDGE = WHITE_EDGE.map(v => v * 0.62), SPLINTER = light('#605a4b');
 // top, side: how far the edge may wander inwards. rest: where it stands at its ends on a side. corner: how much of a corner is gone. fill: how much of an inner corner is filled. soft: round, not chipped.
 // line: how thick the pale line on tops is. crack: how broad the dark rim is where it lies on softer ground.
 const KIND = {
@@ -21,12 +21,15 @@ const KIND = {
   hard: { top: 0.012, side: 0.045, rest: 0.012, corner: 0.07, fill: 0, long: true, line: 0.05, crack: 0.045 },
   ore: { top: 0.03, side: 0.07, rest: 0.02, corner: 0.12, fill: 0.05, line: 0.058, crack: 0.085 },
   frame: { top: 0, side: 0, rest: 0, corner: 0.025, fill: 0, line: 0.05, crack: 0.04 },
-  wall: { rest: 0.24, soft: true, crack: 0 } // Nobody stands on it, so it need not be exact: see torn().
+  wall: { rest: 0.24, soft: true, crack: 0 }, // Nobody stands on it, so it need not be exact: see torn().
+  timber: { top: 0.022, side: 0.08, rest: 0.02, corner: 0.05, fill: 0, beam: true, line: 0.055, crack: 0.04 }
 };
 /** An edge from 0 to long: how far inwards it lies along the way. It rests at both ends. */
 function wander(kind, long, rest, most, h) {
   const k = KIND[kind], all = [[0, rest]];
-  if (k.long) { // One long facet, and one short step back.
+  if (k.beam) { // Beams lie on each other. Those at both ends reach out to where the edge rests, and one between them stands back. Square steps.
+    const from = long * (0.2 + 0.22 * h(1)), to = long * (0.62 + 0.2 * h(2)), d = rest + most * (0.35 + 0.65 * h(3)); all.push([from, rest + 0.01 * h(4)], [from + 0.01, d], [to - 0.01, d + 0.014 * (h(5) - 0.5)], [to, rest + 0.01 * h(6)]);
+  } else if (k.long) { // One long facet, and one short step back.
     const a = long * (0.25 + 0.5 * h(1)), way = h(2) > 0.5, d = rest + most * h(3); all.push(...(way ? [[a, d], [a + 0.04, rest]] : [[a, rest], [a + 0.04, d]]));
   } else { const many = Math.max(2, Math.round(long * (k.soft ? 6 : 10))); for (let n = 1; n < many; n++) all.push([long * (n + 0.6 * (h(n) - 0.5)) / many, rest + most * (k.soft ? h(n + 20) : h(n + 20) ** 1.6)]); }
   all.push([long, rest]); return k.soft ? curve(all, 5) : all;
@@ -64,7 +67,7 @@ const hold = (points, t) => { const s = t * (points.length - 1), i = Math.min(po
 const dense = pts => pts.flatMap((p, i) => { if (i === pts.length - 1) return [p]; const q = pts[i + 1], n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 0.03)); return Array.from({ length: n }, (_, k) => [mix(p[0], q[0], k / n), mix(p[1], q[1], k / n)]); });
 
 function piece(kind, name) {
-  const whole = name.startsWith('slope'), [q, what, look = 1] = whole ? [name.slice(6), 'slope'] : name.split('-'), k = KIND[kind], n = Object.keys(KIND).indexOf(kind) * 100 + (whole ? 60 + SLOPES.indexOf(name) : (QUARTERS.indexOf(q) * 4 + CASES.indexOf(what)) * 3 + +look), h = v => hash(n, v, 660);
+  const whole = name.startsWith('slope'), [q, what, look = 1] = whole ? [name.slice(6), 'slope'] : name.split('-'), k = KIND[kind], n = Object.keys(KIND).indexOf(kind) * 100 + (whole ? 60 + SLOPES.indexOf(name) : (QUARTERS.indexOf(q) * 4 + CASES.indexOf(what)) * 3 + +look), h = v => hash(kind === 'timber' ? n * 37.7 : n, v, 660); // Timber: or its left and right sides come out as mirror pictures.
   // A slope is drawn with its ground at the lower left, a quarter with its air at the upper left.
   const flipX = whole ? q[1] === 'r' : q[1] === 'r', flipY = whole ? q[0] === 't' : q[0] === 'b', size = whole ? 120 : 80, x0 = whole ? 0.25 : flipX ? -0.25 : 0.25, y0 = whole ? 0.25 : flipY ? -0.25 : 0.25;
   const to = ([x, y]) => [flipX ? 1 - x : x, flipY ? 1 - y : y], all = pts => pts.map(to), high = !flipY; // high: this edge looks up.
@@ -92,6 +95,12 @@ function piece(kind, name) {
     if (what === 'inner') { if (k.fill) lay(paper.line(all(fine.slice(0, 5)), t => k.line * (1 - t)), EDGE); }
     else if (what === 'outer') { const from = Math.max(0, fine.findIndex(p => p[1] < 0.075)), run = fine.slice(from); lay(paper.line(all(run), t => k.line * Math.min(1, 0.25 + t * 5)), EDGE); }
     else lay(paper.line(all(what === 'level' ? [[-0.1, 0], ...fine, [0.6, 0]] : fine), k.line), EDGE);
+  }
+  if (kind === 'timber' && what !== 'inner') {
+    // Grain: thin dark lines that run in from the end of a beam, always level. Under a top they lie along it.
+    for (let i = 0; i < 5; i++) { if (h(100 + i) < 0.4) continue; const p = hold(fine, 0.08 + 0.84 * h(120 + i)), long = 0.07 + 0.2 * h(140 + i) ** 1.5, y = p[1] + (what === 'side' ? 0 : 0.06 + 0.09 * h(130 + i)), x = p[0] + (what === 'side' ? 0.012 : 0); paper.lay(paper.line(all([[x, y], [x + long, y + 0.012 * (h(150 + i) - 0.5)]]), t => 0.02 * (1 - t) + 0.004), INK, 0.6, on); }
+    // At one look in three a single splinter sticks out of a side. Never two: a row of points is the sign of a Slam.
+    if (what === 'side' && look === (flipX ? '3' : '2')) { const p = hold(fine, 0.35 + 0.3 * h(160)), tip = p[0] - 0.055 - 0.035 * h(161), body = [[p[0] + 0.03, p[1] - 0.022], [tip, p[1] + 0.016 * (h(162) - 0.5)], [p[0] + 0.03, p[1] + 0.022]]; paper.lay(paper.line(all([...body, body[0]]), 0.02), INK, 0.85).lay(paper.area(all(body)), SPLINTER); }
   }
   if (kind === 'hard' && what === 'outer') lay(paper.line(all(fine.slice(0, 6)), 0.02), EDGE, 0.35);
   if (kind === 'silt') { // Only what one stands on has the pale line. Round a corner it ends at once.

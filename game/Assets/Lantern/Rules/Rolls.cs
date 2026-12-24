@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -43,6 +44,22 @@ namespace Lantern.Rules
             if (a >= b || (misses + 1L) * a >= 2L * b)
                 return true;
             return draw(100 * b) < (long)a * (100 + Luck(luck));
+        }
+
+        /// <summary>Which of these, each as often as its weight says. Luck does not choose.</summary>
+        public int OneOf(IReadOnlyList<int> weights)
+        {
+            if (weights == null)
+                throw new ArgumentNullException(nameof(weights));
+            int all = 0;
+            foreach (int weight in weights)
+                all = checked(all + (weight >= 0 ? weight : throw new ArgumentOutOfRangeException(nameof(weights), weight, "A weight is never below 0.")));
+            if (all == 0)
+                throw new ArgumentException("There is nothing to choose from.", nameof(weights));
+            int at = draw(all), which = 0;
+            while (at >= weights[which])
+                at -= weights[which++];
+            return which;
         }
 
         /// <summary>
