@@ -72,6 +72,12 @@ namespace Lantern.Rules
                 visits.Leave(guest.Who.Id);
         }
 
+        // Not written yet: the tests come first.
+        public WorldGuest JoinHere(int player, SavedCharacter character) => null;
+        public event Action<int> CameIn { add { } remove { } }
+        public event Action<int, int, float, float> Thrown { add { } remove { } }
+        public void CharacterChanged(int player) { }
+
         /// <summary>Whether they were let in.</summary>
         public bool IsIn(int player) => guests.TryGetValue(player, out Guest guest) && guest.Who != null;
 

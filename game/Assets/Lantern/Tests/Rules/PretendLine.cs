@@ -26,6 +26,9 @@ namespace Lantern.Tests.Rules
             this.arrives = arrives;
         }
 
+        /// <summary>How many bytes were ever sent.</summary>
+        public int Bytes { get; private set; }
+
         public bool IsQuiet => messages.Count == 0;
 
         public void Send(double now, byte[] what)
@@ -33,7 +36,11 @@ namespace Lantern.Tests.Rules
             last = Math.Max(last, now + OneWay + (random.Next(50) == 0 ? LostComesLater : 0));
             messages.Enqueue((last, what));
             Sent.Add(what);
+            Bytes += what.Length;
         }
+
+        /// <summary>Nothing arrives before that, and then all of it at once.</summary>
+        public void StandStillUntil(double when) => last = Math.Max(last, when);
 
         public void Deliver(double now)
         {

@@ -5,6 +5,19 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
+    /// <summary>Something that lies in the World for anybody to pick up.</summary>
+    public readonly struct LooseThing
+    {
+        public readonly Stack Stack;
+        public readonly Spot Spot;
+
+        internal LooseThing(Stack stack, Spot spot)
+        {
+            Stack = stack;
+            Spot = spot;
+        }
+    }
+
     /// <summary>
     /// A Guest's end of everything that is said about the World. Make a new one for each time of joining. It shows what
     /// its player digs at once, asks the Host, and puts right what the Host says is otherwise. A message that cannot be
@@ -41,6 +54,11 @@ namespace Lantern.Rules
 
         /// <summary>Which ground is there. The player is held still until Ground.Has(their body).</summary>
         public ArrivedChunks Ground { get; private set; }
+
+        // Not written yet: the tests come first.
+        public IReadOnlyDictionary<int, LooseThing> Loose { get; } = new Dictionary<int, LooseThing>();
+        public Refusal Throw(int bagPlace, int count, float toX, float toY, Body player) => Refusal.PickTooWeak;
+        public Refusal PickUp(int id, Body player) => Refusal.PickTooWeak;
 
         /// <summary>Asks to be let in. Once only.</summary>
         public void Join()

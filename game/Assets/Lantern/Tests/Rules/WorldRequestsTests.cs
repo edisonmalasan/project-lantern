@@ -428,6 +428,8 @@ namespace Lantern.Tests.Rules
                 reed.Guest.Wear(12, reed.Body),
                 reed.Guest.SortBag(reed.Body),
                 reed.Guest.Make(2, reed.Body),
+                reed.Guest.Throw(2, 1, 0, 0, reed.Body),
+                reed.Guest.PickUp(reed.Guest.Loose.Keys.Single(), reed.Body),
                 reed.Guest.Upgrade(Recipe.All.Single(recipe => recipe.UpgradesTo == 2).Number, 1, reed.Body)
             })
                 Assert.AreEqual(Refusal.None, refusal);
@@ -441,6 +443,7 @@ namespace Lantern.Tests.Rules
             objects.Put(new WorldObject(ItemKind.Door, new Spot(163, Ground)));
             objects.Put(new WorldObject(ItemKind.Lamp, new Spot(159, Ground)));
             objects.Put(new WorldObject(ItemKind.Forge2, new Spot(164, Ground)));
+            loose.Add(new Stack(ItemKind.Button, 2), new Spot(161, Ground));
             return Joined(1, character: With(new Stack(ItemKind.Brick, 5), new Stack(ItemKind.Timber, 5), new Stack(ItemKind.BellPick, 1), new Stack(ItemKind.BrassBar, 8)));
         }
 
@@ -450,7 +453,7 @@ namespace Lantern.Tests.Rules
             Pc reed = AmongEverything();
             List<byte[]> requests = OneOfEach(reed);
             reed.ToHost.Cut();
-            Assert.AreEqual(14, requests.Select(request => request[0]).Distinct().Count());
+            Assert.AreEqual(16, requests.Select(request => request[0]).Distinct().Count());
             foreach (byte[] request in requests)
             {
                 byte[] bag = HostsBag(reed).Pack();
@@ -491,7 +494,7 @@ namespace Lantern.Tests.Rules
             host.Hear(1, whole);
             door[door.Length - 1] = 2;
             host.Hear(1, door);
-            door[0] = 17;
+            door[0] = 19;
             host.Hear(1, door);
             Assert.AreEqual(sent, reed.ToGuest.Sent.Count, "none is answered");
 

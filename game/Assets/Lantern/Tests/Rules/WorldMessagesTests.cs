@@ -13,6 +13,7 @@ namespace Lantern.Tests.Rules
         private const int Ground = 150;
 
         private World truth;
+        private SavedWorld harbour;
         private WorldObjects objects;
         private LooseItems loose;
         private Visits visits;
@@ -39,9 +40,10 @@ namespace Lantern.Tests.Rules
             for (int y = 0; y < Ground; y++)
                 for (int x = 0; x < truth.Width; x++)
                     truth[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
-            objects = new WorldObjects(truth);
-            visits = new Visits();
-            loose = new LooseItems();
+            harbour = new SavedWorld(Guid.NewGuid(), "Old Harbour", truth);
+            objects = harbour.Objects;
+            visits = harbour.Visits;
+            loose = harbour.Loose;
             host = new WorldHost(truth, objects, loose, visits);
         }
 
@@ -81,8 +83,9 @@ namespace Lantern.Tests.Rules
             now += Tick;
             foreach (Pc pc in pcs)
             {
-                pc.ToHost.Deliver(now);
-                pc.ToGuest.Deliver(now);
+                // The Host's own player has no line.
+                pc.ToHost?.Deliver(now);
+                pc.ToGuest?.Deliver(now);
             }
             host.Tick(now);
         }
@@ -97,6 +100,12 @@ namespace Lantern.Tests.Rules
 
         private void AssertTheSame(Pc pc)
         {
+            CollectionAssert.AreEquivalent(
+                loose.Ids.Where(id => pc.Guest.Ground == null || pc.Guest.Ground.Has(Chunk.Of(loose.At(id)))).Select(id => (id, loose[id], loose.At(id))),
+                pc.Guest.Loose.Select(one => (one.Key, one.Value.Stack, one.Value.Spot)), $"player {pc.Player}: what lies loose");
+            CollectionAssert.AreEqual(host.WhoIs(pc.Player).Bag.Pack(), pc.Character.Bag.Pack(), $"player {pc.Player}: the bag");
+            if (pc.Guest.Ground == null)
+                return;
             int arrived = 0;
             foreach (Chunk chunk in truth.Chunks.Where(pc.Guest.Ground.Has))
             {
@@ -105,7 +114,6 @@ namespace Lantern.Tests.Rules
                 CollectionAssert.AreEqual(objects.Pack(chunk), pc.Guest.Objects.Pack(chunk), $"player {pc.Player}: objects of {chunk}");
             }
             Assert.GreaterOrEqual(arrived, 25, "Chunks that arrived");
-            CollectionAssert.AreEqual(host.WhoIs(pc.Player).Bag.Pack(), pc.Character.Bag.Pack(), $"player {pc.Player}: the bag");
         }
 
         // ---- Joining
@@ -729,7 +737,7 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1), stranger = Connect(2);
             var before = truth.Chunks.ToDictionary(chunk => chunk, truth.VersionOf);
             var random = new Random(seed);
-            var kinds = Enumerable.Range(0, 18).Concat(Enumerable.Range(64, 9)).Append(255).Select(kind => (byte)kind).ToArray();
+            var kinds = Enumerable.Range(0, 20).Concat(Enumerable.Range(64, 12)).Append(255).Select(kind => (byte)kind).ToArray();
             for (int i = 0; i < 20_000; i++)
             {
                 var message = new byte[random.Next(1, 60)];
@@ -764,24 +772,30 @@ namespace Lantern.Tests.Rules
                 pc.Guest.Join();
                 here.Add(pc);
             }
+            Pc wick = JoinedHere(4, 162.5f, With(new Stack(ItemKind.Brick, 40), new Stack(ItemKind.Brick, 40)));
             for (int tick = 0; tick < 1500; tick++)
             {
                 PlayATick();
-                foreach (Pc pc in here)
+                List<Pc> all = here.Append(wick).ToList();
+                foreach (Pc pc in all)
                     if (random.Next(8) == 0 && pc.Guest.Dig(
                             new Spot((int)pc.Body.X + random.Next(-4, 5), Ground - random.Next(1, 5)), pc.Body) == Refusal.None)
                         dug++;
-                foreach (Pc pc in here)
+                foreach (Pc pc in all)
                     if (random.Next(8) == 0 && pc.Guest.Place(Enumerable.Range(1, Bag.Places - 1).FirstOrDefault(place => pc.Character.Bag[place].Kind == ItemKind.Brick),
                             new Spot((int)pc.Body.X + random.Next(-4, 5), Ground + random.Next(-4, 3)),
                             (BlockShape)random.Next(6), pc.Body, Nobody) == Refusal.None)
                         placed++;
-                foreach (Pc pc in here)
+                foreach (Pc pc in all)
                     if (random.Next(10) == 0 && AskForSomething(pc, random) == Refusal.None)
                         asked++;
-                // Somebody picks everything up, or the oldest would go after 400.
+                // Now and then somebody else picks something up, or the oldest would go after 400.
                 foreach (int id in loose.Ids.ToList())
                 {
+                    if (random.Next(200) == 0)
+                        loose.MoveTo(id, new Spot(random.Next(4) == 0 ? 20 : 150 + random.Next(20), Ground - random.Next(6)));
+                    if (random.Next(100) != 0)
+                        continue;
                     ItemKind kind = loose[id].Kind;
                     int got = loose.PickUp(id, new Bag(), 99, now);
                     if (kind == ItemKind.Brick)
@@ -808,6 +822,7 @@ namespace Lantern.Tests.Rules
             Play(5);
 
             Assert.IsTrue(here.All(pc => pc.ToHost.IsQuiet && pc.ToGuest.IsQuiet), "nothing is on its way any more");
+            here.Add(wick);
             foreach (Pc pc in here)
                 AssertTheSame(pc);
             Assert.Greater(dug, 50, "otherwise it was too tame");
@@ -820,7 +835,7 @@ namespace Lantern.Tests.Rules
                         bricks++;
             bricks += here.Sum(pc => HostsBag(pc).CountOf(ItemKind.Brick)) + swept.CountOf(ItemKind.Brick)
                 + loose.Ids.Where(id => loose[id].Kind == ItemKind.Brick).Sum(id => loose[id].Count);
-            Assert.AreEqual(3 * 80 + 30, bricks, "every brick is there exactly once");
+            Assert.AreEqual(4 * 80 + 30, bricks, "every brick is there exactly once");
         }
 
         private static Refusal AskForSomething(Pc pc, Random random)
@@ -828,7 +843,7 @@ namespace Lantern.Tests.Rules
             WorldGuest guest = pc.Guest;
             var spot = new Spot((int)pc.Body.X + random.Next(-4, 5), Ground + random.Next(0, 3));
             Place inBag = Place.InBag(random.Next(1, Bag.Places)), inChest = Place.InChest(random.Next(6));
-            switch (random.Next(12))
+            switch (random.Next(15))
             {
                 case 0:
                 case 1:
@@ -842,6 +857,10 @@ namespace Lantern.Tests.Rules
                 case 7: return guest.MoveInBag(random.Next(8, 14), random.Next(1, Bag.Places), random.Next(2) == 0, pc.Body);
                 case 8: return guest.SortBag(pc.Body);
                 case 9: return guest.Make(random.Next(3), pc.Body);
+                case 11: return guest.Throw(random.Next(1, 20), random.Next(1, 9), 0, 0, pc.Body);
+                case 12:
+                case 13:
+                    return guest.Loose.Count == 0 ? Refusal.NothingThere : guest.PickUp(guest.Loose.Keys.ElementAt(random.Next(guest.Loose.Count)), pc.Body);
                 case 10: return guest.Mark(random.Next(8, 14), random.Next(2) == 0, pc.Body);
                 default: return guest.Wear(random.Next(1, 14), pc.Body);
             }
