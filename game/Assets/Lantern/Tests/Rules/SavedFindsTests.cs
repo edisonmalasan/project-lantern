@@ -319,9 +319,9 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(opened.Finds.HasTaken(Reed, new Spot(39, 34)));
             Assert.IsFalse(opened.Finds.HasOpened(Harbour, chest));
 
-            byte[] nothingLoose = Part(new LooseItems().Pack()), end = Part(world.Finds.Pack()).Concat(nothingLoose).ToArray();
-            byte[] start = file.Take(file.Length - 4 - end.Length).ToArray();
-            Assert.AreEqual(file, Closed(start.Concat(end).ToArray()), "This is how it is written.");
+            byte[] noLamps = Part(new LastLamps().Pack()).ToArray(), nothingLoose = Part(new LooseItems().Pack()), end = Part(world.Finds.Pack()).Concat(nothingLoose).ToArray();
+            byte[] start = file.Take(file.Length - 4 - noLamps.Length - end.Length).ToArray();
+            Assert.AreEqual(file, Closed(start.Concat(end).Concat(noLamps).ToArray()), "This is how it is written.");
             Assert.AreEqual(new WorldFinds().Pack(), OpenWorld(OfVersion(3, start)).Finds.Pack(), "An older World has none.");
             void Damaged(byte[] finds, string what) => Assert.AreEqual(SaveRefusal.Damaged,
                 Assert.Throws<SaveRefusedException>(() => OpenWorld(OfVersion(4, start.Concat(finds))), what).Why, what);
