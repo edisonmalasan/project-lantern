@@ -140,10 +140,10 @@ This is years of work, not months. The [art estimate](proposal-terraria/art-dire
 
 **The smallest version that deserves the name:** one Small World that two to four friends want to come back to.
 
-- Lamp Streets, Sunk Streets, Wheelhouse and Cisterns, with lit Blocks, the Bright and the Dim.
+- Lamp Streets, Sunk Streets, Wheelhouse and Cisterns, with lit Blocks, the Bright and the Dim. *Since the user's order of 2026-12-24 the World is made of [lands](sandbox/lands.md), and these four places are parts of one of them, the Sunk City; which lands this version has stands in the [roadmap](sandbox/roadmap.md).*
 - Free digging and building, comfort included. Three Residents with rooms.
 - All four Classes, with a few very different weapons each, Rarity, Armour and Accessories.
-- Four bosses: Nobody Home (the house that stands up on the first evening), Old Hush, Neverback and The Little Minute. One World Event.
+- Four bosses: Nobody Home (the house that stands up on the first evening), Old Hush, Neverback and The Little Minute (since the order for variety: a shoal of fish named Sixty of Us, the same fight). One World Event.
 - Normal and Gentle. Quick new tries, a map, and the Long Thread to a friend.
 - Characters and Worlds saved separately.
 
