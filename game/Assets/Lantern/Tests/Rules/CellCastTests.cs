@@ -214,6 +214,32 @@ namespace Lantern.Tests.Rules
             Assert.IsNotNull(Cast(corner, 6.3f, 5.9f, 3.7f, 4.1f));
         }
 
+        // The circle only just touches the Block at (5, 5): from the left or right, from below or above, either way.
+        [TestCase(4.5f, 2, 4.5f, 8)]
+        [TestCase(6.5f, 2, 6.5f, 8)]
+        [TestCase(6.5f, 8, 6.5f, 2)]
+        [TestCase(2, 4.5f, 8, 4.5f)]
+        [TestCase(2, 6.5f, 8, 6.5f)]
+        [TestCase(8, 6.5f, 2, 6.5f)]
+        // And a way that ends as it touches.
+        [TestCase(2, 5.5f, 4.5f, 5.5f)]
+        [TestCase(8, 5.5f, 6.5f, 5.5f)]
+        [TestCase(5.5f, 2, 5.5f, 4.5f)]
+        [TestCase(5.5f, 8, 5.5f, 6.5f)]
+        public void AGrazeCountsOnEverySide(float fromX, float fromY, float toX, float toY)
+        {
+            Assert.IsNotNull(Cast(With(BlockShape.Full), fromX, fromY, toX, toY, radius: 0.5f));
+            Assert.IsNull(Cast(With(BlockShape.Full), fromX, fromY, toX, toY, radius: 0.49f));
+        }
+
+        [TestCase(-1)]
+        [TestCase(float.NaN)]
+        [TestCase(float.PositiveInfinity)]
+        public void ACircleHasARealRadius(float radius)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => Cast(With(BlockShape.Full), 1, 1, 2, 2, radius: radius));
+        }
+
         // Against a slow count: the circle is set down every few thousandths of a Block along its way.
         [Test]
         public void ItMeetsWhatASlowCountMeets()

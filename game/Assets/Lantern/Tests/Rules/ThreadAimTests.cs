@@ -298,6 +298,47 @@ namespace Lantern.Tests.Rules
             Takes(Steer(Row(Empty(), 6), 10.5f, 1.5f, 0.001f, 1), 10, 6, CellSide.Bottom);
         }
 
+        // Passed over too when the aim runs right into it: whatever it is, and however far.
+        [TestCase(BlockKind.Silt)]
+        [TestCase(BlockKind.Rubble)]
+        public void WithoutAMouseALooseLowStepOrSlopeIsNoReason(BlockKind kind)
+        {
+            World world = Row(Empty(), 0);
+            Put(world, 13, 1, kind);
+            TakesNothing(Steer(world, 10.5f, 1.5f, 1, 0.01f));
+
+            World slope = Empty();
+            Put(slope, 13, 2, kind, BlockShape.RisesRight);
+            TakesNothing(Steer(slope, 10.5f, 1.5f, 3, 1));
+            Refuses(Point(slope, 10.5f, 1.5f, 3, 1), ThreadRefusal.Loose, 13, 2);
+        }
+
+        [Test]
+        public void WithoutAMouseALowStepOutOfReachIsNoReason()
+        {
+            World world = Row(Empty(), 0);
+            Put(world, 18, 1);
+
+            TakesNothing(Steer(world, 10.5f, 1.5f, 1, 0.01f));
+            Refuses(Point(world, 10.5f, 1.5f, 1, 0.01f), ThreadRefusal.TooFar, 18, 1);
+        }
+
+        [TestCase(float.NaN, 1)]
+        [TestCase(1, float.NaN)]
+        [TestCase(float.PositiveInfinity, 0)]
+        [TestCase(0, float.NegativeInfinity)]
+        public void AnAimThatIsNoNumberTakesNothingAndRefusesNothing(float aimX, float aimY)
+        {
+            TakesNothing(Point(Empty(), 10.5f, 5, aimX, aimY));
+            TakesNothing(Point(Row(Empty(), 9), 10.5f, 5, aimX, aimY));
+        }
+
+        [Test]
+        public void AskingWhetherAHookWinsNeedsTheNumbers()
+        {
+            Assert.Throws<ArgumentNullException>(() => ThreadAim.HookWins(1, false, 1, false, null));
+        }
+
         [Test]
         public void TheMouseWithNoDirectionCountsAsNoMouse()
         {
@@ -461,6 +502,38 @@ namespace Lantern.Tests.Rules
                     (float)Math.Sin(frame * 0.02), held).Hold;
 
             Assert.Less(watch.ElapsedMilliseconds, 6000);
+        }
+
+        // Asked in every picture, so nothing may be left behind for the collector: neither when something is taken nor
+        // when a reason is looked for.
+        [Test]
+        public void AskingInEveryPictureMakesNoGarbage()
+        {
+            World taken = Row(Empty(), 9), refused = Row(Empty(), 9, BlockKind.Silt), nothing = Empty();
+            ThreadHold? held = Point(taken, 10.9f, 5, 0, 1).Hold;
+
+            Assert.AreEqual(0, GarbageOf(() =>
+            {
+                Point(taken, 11.02f, 5, 0, 1, held);
+                Point(refused, 10.5f, 5, 0, 1);
+                Point(nothing, 10.5f, 5, 0, 1);
+                Steer(taken, 10.5f, 5, 1, 0);
+            }));
+        }
+
+        // The fewest bytes left behind by a hundred calls, of a few goes: the runtime leaves some of its own now and then.
+        private static long GarbageOf(Action call)
+        {
+            long least = long.MaxValue;
+            for (int round = 0; round < 5; round++)
+            {
+                call();
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 100; i++)
+                    call();
+                least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
+            }
+            return least;
         }
 
         private static World Rough(Random random)
