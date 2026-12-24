@@ -622,10 +622,10 @@ Once all three Works are beaten, **clock silver ore grows in the root soil of th
 | Water and brass | brass Block, as before | the same |
 | Water and wax | wax Block, as before | the same |
 | **Brass and wax** | **Candied brass:** a Hard Block, gold-brown, clear like toffee. It drips a little light, 3 Blocks | both gone |
-| **Undo water and any other** | **Mirror Block:** a Firm Block in which you see yourself from behind. Light falls on it and goes on in a straight line | nothing happened |
+| **Undo water and any other** | **Backwards Glass:** a Firm Block in which you see yourself from behind. Light falls on it and goes on in a straight line | nothing happened |
 
-- **They are still no source of metal.** But as Blocks they have uses: **10 candied brass → 4 oven tiles** (wall and floor for a stove room; dishes made there last a quarter longer), **6 mirror Blocks → a Standing mirror** (shows your Outfit, and lets you change it), brass and wax Blocks in moulds (*bosses* 2).
-- Undo water is not used up when a mirror Block forms at its face, and one Spot of it makes at most 4. So it cannot be multiplied.
+- **They are still no source of metal.** But as Blocks they have uses: **10 candied brass → 4 oven tiles** (wall and floor for a stove room; dishes made there last a quarter longer), **6 backwards glass → a Standing mirror** (shows your Outfit, and lets you change it), brass and wax Blocks in moulds (*bosses* 2).
+- Undo water is not used up when backwards glass forms at its face, and one Spot of it makes at most 4. So it cannot be multiplied.
 - **Ember ore** (the Low Fires, step 8a) is our form of ore that bites back: slag with brass inside. Its warning is a glow that breathes. **Dig it, and one full Block of molten brass runs out.** Stand on it, and it burns, unless you wear *Oven Soles*. It gives 2 white slag and 1 brass ore. Pick 7.
 
 ### Three Mobs of the weather that were only names
@@ -802,7 +802,7 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 | 5 | An uninvited house, second roads, joining prices, cap skin and spore, six furniture themes, Residents' throws, pets and lamps, iron box, Free Build's switches | Middle: the 16 furniture shapes |
 | 6 | Six mixes with their finds, Salt Rake, Riddle, Salt Galleries' things, falling lights, the porter, liquids that meet, Puddle Jack, Grit Whirl, 27 dyes, moods, captain's box, four themes | Middle: six skins on old Mobs, three new Mobs |
 | 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Head Gardener is not |
-| 8 | Silver that grows, ember ore, mirror Blocks, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
+| 8 | Silver that grows, ember ore, backwards glass, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
 
 ## 15. What I doubt
 
@@ -812,4 +812,4 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 4. **Pinch of Salt on friends' potions** before a boss could become a duty. If testers call it a chore, it works on Mobs only.
 5. **In Advance** is about 1,030 damage in three seconds at stage 7, a tenth of that boss ([balance](balance.md)). Paid back later, yes. But a boss near its end does not wait for that.
 6. **256 pieces of furniture** is the largest number in this sheet. It is only true if the Artist can really work with one shape and a skin. So two themes are tried first.
-7. **Names:** I looked for the new ones only in our own docs. The Writer's check on the 20 wikis is still to come. *Cold Storage, Riddle, Soap, Static* and *Tide* are plain words that others use as well.
+7. **Names:** the Writer has checked them ([the eighth round](words-and-story.md#found-and-what-i-did)). One was taken: the *Mirror Block* is now **Backwards Glass**. *Cold Storage, Riddle, Static* and *Tide* are plain words that others use for something else, and stay.

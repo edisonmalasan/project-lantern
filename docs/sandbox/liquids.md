@@ -22,9 +22,9 @@ Undo water **unmakes** a crafted thing only when you choose it and confirm. Fall
 |---|---|---|---|
 | **Brass** | A hiss and a **brass Block** | | |
 | **Wax** | A soft **wax Block** (loose) | **Candied brass** (step 6): a Hard Block, gold-brown, clear like toffee, with a little light | |
-| **Undo water** (step 8a) | **Mirror Block**, a Firm Block at its face, at most 4 for each Spot of undo water | The same | The same |
+| **Undo water** (step 8a) | **Backwards Glass**, a Firm Block at its face, at most 4 for each Spot of undo water | The same | The same |
 
-A Block made this way **gives no metal**, so it cannot be farmed for bars. As a Block it has uses: 10 candied brass make 4 oven tiles, 6 mirror Blocks a standing mirror ([where liquids meet](filling-gaps.md#where-liquids-meet-row-48-step-6-undo-water-step-8a)). Undo water is not used up by it. The Hush spreads into water and makes it slow; the Crumble leaves it alone.
+A Block made this way **gives no metal**, so it cannot be farmed for bars. As a Block it has uses: 10 candied brass make 4 oven tiles, 6 backwards glass a standing mirror ([where liquids meet](filling-gaps.md#where-liquids-meet-row-48-step-6-undo-water-step-8a)). Undo water is not used up by it. The Hush spreads into water and makes it slow; the Crumble leaves it alone.
 
 ## 2. Air, swimming and drowning
 
