@@ -80,7 +80,7 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 
 ### Old Hush · stage 2
 
-- **New with Blocks:** a Slam breaks placed floor and leaves a hole to swing over. Platforms last until the Slam or the Sweep finds them, so you rebuild between attacks, or a friend does.
+- **New with Blocks:** a Slam breaks whatever you laid on the floor, down to the floor of the hall. Platforms you placed last until the Slam or the Sweep finds them, so you rebuild between attacks, or a friend does. [All rules](#old-hush-among-blocks).
 - **Thread:** hold the inside open while it is stuck in the floor. This is built.
 - **The World after it:** the first hour strikes. Far lamps light up, and the city notices you: World Events can come.
 - **Material:** bell bronze. **Boss Part, the Clapper:** *Soft Collar*, an Accessory: a heavy hit pushes you half as far.
@@ -377,7 +377,7 @@ Steel has the fewest and Spark the most, so three of the [four newest](weapons-b
 
 ## 6. What a boss gives, in one place
 
-1. **A weapon:** you choose between two you do not have yet. Four wins give you all four. **In step 1,** when only the Doorknocker is built, Old Hush offers the Doorknocker or a Low Note ([decision 45](../decisions.md)); from step 2 on his own four. Whoever owns one of the two sees one card, whoever owns both gets 8 bell bronze more. (From step 4 on: two Tunings to choose from.)
+1. **A weapon:** you choose between two you do not have yet. Four wins give you all four. **In step 1,** when only the Doorknocker is built, Old Hush offers the Doorknocker or a Low Note ([decision 45](../decisions.md)); from step 2 on his own four. Whoever has one of the two sees one card, whoever has both gets 8 bell bronze more ([what "have" means](#old-hush-among-blocks)). (From step 4 on: two Tunings to choose from.)
 2. **Its material:** makes one piece of Armour of the next stage, or upgrades one weapon or piece to it.
 3. **Its Boss Part, if you broke it:** the material for its Accessory (section 3).
 4. **The first time:** what the last column of section 1 says, the same for everybody present. A friend who joins later gets it from the memory lamp.
@@ -492,6 +492,28 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | `TollPattern`, `BellOrder.Gaps` | One gap for each ring becomes a list of gaps for each ring; `InGap` and the drawing in `BellLook.Attacks` go through the list. **Two gaps only in the pair Slam and Toll,** at 0 and 180 degrees, where both sides have a hook 5 or more away. The ordinary Toll keeps its one gap | with Very Hard |
 | `TollPattern.Centre` | In the pair the rings leave from where the Bell lies, its middle 2 above the floor, not from the hanging place | with Very Hard |
 | `SlamPattern.HoldDownUntil` | In the pair he lies until the third ring has left: 3.1 s after the pair began, so 2.25 s, not 1.2 | with Very Hard |
+
+### Old Hush among Blocks
+
+By the Game Designer, 2026-12-24, for [#50](https://github.com/edisonmalasan/project-lantern/issues/50). First guesses, not played.
+
+| Question | Answer |
+|---|---|
+| **What breaks** | Every Block a player placed, of any shape, platforms too. **What stays:** hooks, hook posts, lamps and furniture, and the hall's own two platforms |
+| **What breaks it** | His body: in the Slam, in the Sweep, and on his way to the place of the strike. The Slam's waves and the Toll break nothing. The waves climb over a wall, and run down into a hole and out again; one closed up to the ceiling ends them. The Toll goes through everything |
+| **The hall** | Its floor, walls, roof and two platforms are frame: nobody can dig them, so there is no trench. A Slam goes down to this floor, through all that was laid on it |
+| **Leaving** | His frame is 32 × 17, doorways included. When no standing player has been in it for 3 s, he heals and the fight is over. Back within the 3 s, it goes on. `hush.leaving` shows during them. **A Ghost does not hold him,** and wakes at the door lamp when he heals |
+| **How many players** | Everybody who has been standing in the frame during this fight, each counted once. Who comes in later makes his full health larger, and he keeps the same share of it. It never shrinks before the fight ends. The same for the Clapper; a broken one stays broken |
+| **The Clapper** | A quarter, halves rounded up: 263, 350, 525, 700 for one to four players |
+| **Lost** | When everybody who has been in this fight is down, whatever friends elsewhere do. After 3 s those who fell wake at the lamp by the door, and he hangs whole again. **If nobody had lit that lamp, it lights itself then;** otherwise ten seconds to the next try cannot be kept. The last lamp of somebody who never touched it stays the one it was |
+| **Again after a loss** | Hit the Clapper. Touching the lamp does not wake him |
+| **5 s until he can be opened again** | For the effect *Open*, whatever gives it: in step 1 only the Doorknocker's door. His weak point after a Slam is something else: it neither waits for the 5 s nor starts them |
+
+**His cards**
+
+- **For whom:** everybody who [took part](weapons-and-rarity.md#6-drops) and is still in the World when he falls. A Ghost too.
+- **"Have"** means: it is in your bag at the moment he falls, **or he has given it to your character before.** With the bag alone, whoever keeps their Doorknocker in a chest would be offered a second one, and could never be sure to get the other. The character remembers what he gave.
+- **No hurry:** the offer waits as long as you stay in this World. If you leave without choosing, or he falls again first, you get the first card you do not have: the Doorknocker before the Low Note. So nobody ever gets none, or two for one win.
 
 ## 11. The attacks of steps 5 to 8 in numbers
 

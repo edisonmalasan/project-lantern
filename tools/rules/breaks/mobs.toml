@@ -294,14 +294,15 @@ new = '                near++;'
 [[break]]
 name = "a walking Mob appears on ground"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = 'MobWalking.CanStand(world, mob, at) :'
-new = 'true :'
+old = 'MobWalking.CanStand(world, mob, at) &&'
+new = 'true &&'
 
 [[break]]
 name = "no Downpipe at a shut mouth"
 file = "game/Assets/Lantern/Rules/MobSpawning.cs"
-old = ': !PipeMouths.IsShut(world, at))'
-new = ': true)'
+old = '''!PipeMouths.IsShut(world, mouth)
+            &&'''
+new = ''
 
 [[break]]
 name = "every 15 s on the lit surface"
@@ -402,20 +403,20 @@ new = 'ShortestWay = 0.25f'
 [[break]]
 name = "what one passes through does not shut a mouth"
 file = "game/Assets/Lantern/Rules/PipeMouths.cs"
-old = 'world[mouth].IsSolid'
-new = 'world[mouth].Kind != BlockKind.None'
+old = 'world[mouth.At].IsSolid ||'
+new = 'world[mouth.At].Kind != BlockKind.None ||'
 
 [[break]]
 name = "not the same mouth twice"
 file = "game/Assets/Lantern/Rules/PipeMouths.cs"
-old = 'if (mouth == last)'
-new = 'if (mouth == last && bestAway < 0)'
+old = 'if (mouth.At == last)'
+new = 'if (mouth.At == last && bestAway < 0)'
 
 [[break]]
 name = "the last mouth again when it is the only one"
 file = "game/Assets/Lantern/Rules/PipeMouths.cs"
-old = 'Spot? chosen = best ?? again;'
-new = 'Spot? chosen = best;'
+old = 'PipeMouth? chosen = best ?? again;'
+new = 'PipeMouth? chosen = best;'
 
 [[break]]
 name = "the nearest mouth"
@@ -426,8 +427,8 @@ new = '(away < bestAway ||'
 [[break]]
 name = "two as near: the lower one"
 file = "game/Assets/Lantern/Rules/PipeMouths.cs"
-old = 'mouth.X > other.X ||'
-new = 'mouth.X < other.X ||'
+old = 'mouth.At.X > other.At.X ||'
+new = 'mouth.At.X < other.At.X ||'
 
 [[break]]
 name = "it stays in while the player is far"
@@ -544,3 +545,39 @@ name = "help for one who left is gone"
 file = "game/Assets/Lantern/Rules/TakingPart.cs"
 old = ' || help.Helped == player'
 new = ''
+
+[[break]]
+name = "a Block right in front shuts a mouth too"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = '|| world[mouth.Front].IsSolid'
+new = ''
+
+[[break]]
+name = "a mouth looks away from its wall"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = 'find.Spot.X <= chamber.Inside.X'
+new = 'find.Spot.X > chamber.Inside.X'
+
+[[break]]
+name = "a mouth in a notch belongs to its chamber"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = 'chamber.Inside.Around(1).Contains(find.Spot)'
+new = 'chamber.Inside.Contains(find.Spot)'
+
+[[break]]
+name = "leaning out it is 2 wide"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = 'mouth.At.Y + 0.5f, 2, 1);'
+new = 'mouth.At.Y + 0.5f, 1, 1);'
+
+[[break]]
+name = "it leans out from the wall outwards"
+file = "game/Assets/Lantern/Rules/PipeMouths.cs"
+old = '(mouth.At.X + mouth.Front.X + 1) / 2f'
+new = 'mouth.At.X + 0.5f'
+
+[[break]]
+name = "nothing that walks comes by a bare Spot"
+file = "game/Assets/Lantern/Rules/MobSpawning.cs"
+old = 'mob.Walks && MobWalking.CanStand(world, mob, at) &&'
+new = '(!mob.Walks || MobWalking.CanStand(world, mob, at)) &&'

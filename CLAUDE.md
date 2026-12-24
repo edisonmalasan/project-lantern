@@ -169,8 +169,18 @@ The first three Mobs, so far without a picture or an attack. The Host's, all in 
 
 - `Mob` holds the numbers of the sheets; a test reads them there.
 - `MobWalking.Way` looks 32 Blocks to each side and 20 up and down. Ask it when a Mob has finished a step, its player's Spot changed or a Chunk near it changed, never every frame; digging then counts at once. No chance and no clock in it.
-- `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe.
+- `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe: take its mouths from `GroupsIn`, and while it leans out use `LeaningOut` for what can be hit and as one of the others in `Placing`.
 - `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
+
+### The thread on Blocks
+
+Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.md`, Which Block it takes). The game does not use it yet: the swing, the messages and the look are still to be written. Hooks, friends and Boss Parts are as above.
+
+- On the owner's PC ask `ThreadAim.Choose` in every picture, and give it what is chosen or tied now so that the choice does not flicker. It gives a hold (cell, side, the point to hang from, a score) or why none. Its numbers are `ThreadTuning`; a test holds them to `Tether.asset` and the sheet.
+- Against a hook or lamp post, compare the two scores with `ThreadAim.HookWins`. A friend the player points at beats both, which is the caller's to see to.
+- The Host answers a `ThreadRequest` with `ThreadHost.Decide`, for its own player too.
+- A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
+- `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
 
 ### Check without Unity
 

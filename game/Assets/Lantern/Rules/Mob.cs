@@ -28,7 +28,8 @@ namespace Lantern.Rules
         public readonly MobKind Kind;
         public readonly string Name;
         public readonly int Stage, Health, Hits, Hit;
-        /// <summary>The room it takes up. For the Downpipe, while it is out of its pipe.</summary>
+        /// <summary>The room it takes up. For the Downpipe, the room it needs; what can be hit while it leans out is
+        /// PipeMouths.LeaningOut.</summary>
         public readonly float Width, Height;
         /// <summary>It goes on its feet. The Downpipe goes through pipes.</summary>
         public readonly bool Walks;
