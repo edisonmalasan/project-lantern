@@ -213,7 +213,7 @@ How it was checked: the contact sheet, and 33 single pictures out of the moving 
 | 5 | Paint it again | **Open** | Needs the painter |
 | 6 | Light | Pass | |
 | 7 | Colours | Pass | No pixel within 8; nearest 8.6, Snare |
-| 8 | Size | Pass, one question | Standing it fits. Head down, the horn reaches 0.45 beyond the box: a question for the Game Designer, below |
+| 8 | Size | Pass | Standing it fits. Head down, the horn reaches 0.45 beyond the box, and does no harm there (Producer) |
 | 9 | Known at once | Pass | Lying down it is a hill |
 | 10 | Seven questions | **Not yet** | Horns and bare earth yes, the acorns are lost in the grass |
 | 11 | Belongs here | Pass | Beside Wick it holds. The drawn grass with its thick black spikes now looks the rougher of the two |
