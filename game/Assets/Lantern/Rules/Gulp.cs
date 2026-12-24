@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -30,23 +31,35 @@ namespace Lantern.Rules
         /// <summary>What lies there when it is beaten. Nothing for a lost thing: MobDrops rolls that as a pot.</summary>
         public readonly Stack Gives;
 
-        /// <summary>A Gulp's number of health if nothing changes it is Mob's.</summary>
+        // What is left out is as in the Gulp's line in Mob.
         private GulpInside(Swallowed what, int share, Stack gives, int health = 0, LeapShape leap = null, float pushes = 0)
         {
             What = what;
             Share = share;
             Gives = gives;
-            Health = health;
-            Leap = leap;
+            Health = health > 0 ? health : Mob.Of(MobKind.Gulp).Health;
+            Leap = leap ?? (LeapShape)Mob.Of(MobKind.Gulp).Attack;
             Pushes = pushes;
         }
 
-        public static readonly IReadOnlyList<GulpInside> All = new GulpInside[0];
+        public static readonly IReadOnlyList<GulpInside> All = new[]
+        {
+            new GulpInside(Swallowed.FlowerBed, 40, new Stack(ItemKind.FlowerSeed, 1)),
+            new GulpInside(Swallowed.GardenGate, 20, new Stack(ItemKind.Timber, 3)),
+            new GulpInside(Swallowed.StoneWall, 15, new Stack(ItemKind.Stone, 5), health: 50,
+                leap: new LeapShape(far: 3, high: 3, takes: 0.7f), pushes: 4),
+            new GulpInside(Swallowed.Beehive, 10, new Stack(ItemKind.Honey, 1)),
+            new GulpInside(Swallowed.LampPost, 10, new Stack(ItemKind.Glowbud, 1)),
+            new GulpInside(Swallowed.LostThing, 5, default)
+        };
 
-        public static GulpInside Of(Swallowed what) => new GulpInside(what, 0, default);
+        private static readonly int[] shares = All.Select(one => one.Share).ToArray();
+
+        public static GulpInside Of(Swallowed what) => All.FirstOrDefault(one => one.What == what)
+            ?? throw new ArgumentOutOfRangeException(nameof(what), what, "No Gulp has that in it.");
 
         /// <summary>What a Gulp of the Meadow has in it when it comes. The Host's.</summary>
-        public static Swallowed Draw(Rolls rolls) => Swallowed.Nothing;
+        public static Swallowed Draw(Rolls rolls) => All[rolls.OneOf(shares)].What;
     }
 
     /// <summary>What is the Gulp's own. How it gets about is Hopping, how it attacks Leap, when Temper.</summary>
@@ -68,16 +81,34 @@ namespace Lantern.Rules
         /// <summary>For half a round.</summary>
         public const double TurnsIn = 0.8;
 
-        public bool GuardsRight => false;
+        // Since it began to turn.
+        private double turning;
 
-        public GardenGate(bool guardsRight)
-        {
-        }
+        public bool GuardsRight { get; private set; }
+
+        public GardenGate(bool guardsRight) => GuardsRight = guardsRight;
 
         /// <summary>nearest: where the nearest player it is cross with is; null while it is calm.</summary>
-        public void Passes(double seconds, Body gulp, Body? nearest) { }
+        public void Passes(double seconds, Body gulp, Body? nearest)
+        {
+            if (!(nearest is { } player) || Guards(gulp, player))
+            {
+                turning = 0;
+                return;
+            }
+            turning += seconds;
+            if (turning < TurnsIn)
+                return;
+            GuardsRight = !GuardsRight;
+            turning = 0;
+        }
 
         /// <summary>Whether a hit from there does nothing. From above and from below it always counts.</summary>
-        public bool Stops(Body gulp, Body from) => false;
+        public bool Stops(Body gulp, Body from) =>
+            Guards(gulp, from)
+            && from.Y - from.Height / 2 < gulp.Y + gulp.Height / 2 - Body.Touch
+            && from.Y + from.Height / 2 > gulp.Y - gulp.Height / 2 + Body.Touch;
+
+        private bool Guards(Body gulp, Body from) => GuardsRight ? from.X > gulp.X : from.X < gulp.X;
     }
 }

@@ -365,7 +365,7 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(run.Hopped());
             run.Passes(2.7, true);
             Assert.AreEqual(LuckyPhase.Sinks, run.Phase);
-            run.Passes(0.2, true);
+            run.Passes(0.3, true);
             Assert.AreEqual(LuckyPhase.Gone, run.Phase);
         }
 

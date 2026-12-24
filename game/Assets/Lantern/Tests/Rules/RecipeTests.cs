@@ -119,7 +119,7 @@ namespace Lantern.Tests.Rules
                 new[] { "Stray Hand", "Springbow", "Pocket Candle", "Walking Kettle", "Nine Skips", "Street Lamp", "Low Note", "Grumpy Box", "Porch Light", "Button Mice" },
                 Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
             CollectionAssert.AreEquivalent(
-                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter lamp cage" },
+                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse", "Lamplighter lamp cage", "Bouncing Boots" },
                 Items().Where(item => item.Group == ItemGroup.Other).Select(item => item.Name));
             foreach (string material in ((Dictionary<string, object>)Sheet()["materials"]).Keys)
                 foreach (Item item in Items().Where(item => item.Name == material && item.Block == BlockKind.None))

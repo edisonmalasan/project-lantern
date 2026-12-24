@@ -6,18 +6,34 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class Temper
     {
-        public bool IsCross => false;
+        // While it is cross.
+        private double noWay;
 
-        public Temper(bool inTheDark)
+        public bool IsCross { get; private set; }
+
+        public Temper(bool inTheDark) => IsCross = inTheDark;
+
+        public void Hit() => Rouse();
+
+        private void Rouse()
         {
+            IsCross = true;
+            noWay = 0;
         }
-
-        public void Hit() { }
 
         /// <summary>
         /// sees: it sees a player. hasAWay: it has a way to them. Without one for so long as MobPatience says it is calm
         /// again; in the dark until it sees somebody it can get to.
         /// </summary>
-        public void Passes(double seconds, bool sees, bool hasAWay, bool inTheDark) { }
+        public void Passes(double seconds, bool sees, bool hasAWay, bool inTheDark)
+        {
+            if (IsCross)
+            {
+                noWay = hasAWay ? 0 : noWay + seconds;
+                IsCross = noWay < MobPatience.InterestLostAfter;
+            }
+            else if (inTheDark && sees && hasAWay)
+                Rouse();
+        }
     }
 }

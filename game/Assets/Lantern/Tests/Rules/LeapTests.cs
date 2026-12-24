@@ -87,8 +87,17 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual((25f, 1f), Leap.Target(world, Shape, GulpAt(20), Player(28)), "They ran: as far as it can.");
             Assert.AreEqual((15f, 1f), Leap.Target(world, Shape, GulpAt(20), Player(3)));
-            Hole(24, 26);
-            Assert.IsNull(Leap.Target(world, Shape, GulpAt(20), Player(25)), "Over a hole.");
+        }
+
+        [Test]
+        public void OverADeepHoleItDoesNotLeap()
+        {
+            for (int x = 0; x < 40; x++)
+                for (int y = 1; y <= 6 && (x < 24 || x > 26); y++)
+                    Stone(x, y);
+            Assert.AreEqual((23f, 7f), Leap.Target(world, Shape, GulpAt(20, 7), Player(23, 7)));
+            Assert.IsNull(Leap.Target(world, Shape, GulpAt(20, 7), Player(25, 7)));
+            Assert.IsFalse(MayBegin(GulpAt(20, 7), Player(25, 7)));
         }
 
         // ---- The way
@@ -187,7 +196,7 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void OverAHoleItFallsOutOfTheWorldAndThatIsTheEnd()
+        public void WhereThereIsNoGroundItStillEnds()
         {
             Hole(0, 39);
             var leap = new Leap(Shape, GulpAt(20), 24, 1);

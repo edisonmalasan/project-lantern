@@ -323,7 +323,7 @@ namespace Lantern.Tests.Rules
             World world = Hall();
             var hopping = new Hopping(Gulp, new Spot(10, 1));
             hopping.Start(world, new Spot(12, 1));
-            hopping.Passes(world, 0.2);
+            hopping.Passes(world, 0.05);
             Fill(world, 12, 12, 1, 6);
             HopStep step = HopStep.Nothing;
             for (int i = 0; i < 30 && step == HopStep.Nothing; i++)

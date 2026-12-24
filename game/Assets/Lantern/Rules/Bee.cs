@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace Lantern.Rules
@@ -30,21 +29,65 @@ namespace Lantern.Rules
 
         public readonly int Player;
 
-        public bool IsFlying => false;
-        public bool IsOver => false;
-        public float X => 0;
-        public float Y => 0;
+        private readonly float x, y;
+        private readonly double leaves;
+        private double since;
+        // Null while it warns.
+        private MothFan flight;
+
+        public bool IsFlying => flight != null && !IsOver;
+        public bool IsOver { get; private set; }
+        public float X => flight?.At(0).X ?? x;
+        public float Y => flight?.At(0).Y ?? y;
         /// <summary>Where it flies to, once it does.</summary>
-        public float ToX => 0;
-        public float ToY => 0;
+        public float ToX { get; private set; }
+        public float ToY { get; private set; }
 
         /// <summary>The number-th of its hit, from 0. It waits there until it leaves.</summary>
-        public Bee(int player, float x, float y, int number) => Player = player;
+        public Bee(int player, float x, float y, int number)
+        {
+            Player = player;
+            this.x = x;
+            this.y = y;
+            leaves = Warning + number * Apart;
+        }
 
         /// <summary>player: whom it is after, or null when they have fallen or gone. flames: all that burn near.</summary>
-        public BeeStep Passes(World world, double seconds, Body? player, IEnumerable<(float X, float Y)> flames) => BeeStep.Nothing;
+        public BeeStep Passes(World world, double seconds, Body? player, IEnumerable<(float X, float Y)> flames)
+        {
+            if (IsOver)
+                return BeeStep.Nothing;
+            bool goes = false;
+            if (flight != null)
+                flight.Passes(world, seconds);
+            else
+            {
+                since += seconds;
+                goes = since >= leaves;
+            }
+            if (flight is { IsOver: true } || goes && player == null || IsNearOne(flames))
+            {
+                IsOver = true;
+                return BeeStep.Over;
+            }
+            if (!goes)
+                return BeeStep.Nothing;
+            Body at = player.Value;
+            ToX = at.X;
+            ToY = at.Y;
+            flight = new MothFan(x, y, ToX, ToY, Flight);
+            return BeeStep.Leaves;
+        }
+
+        private bool IsNearOne(IEnumerable<(float X, float Y)> flames)
+        {
+            foreach ((float X, float Y) flame in flames)
+                if ((flame.X - X) * (flame.X - X) + (flame.Y - Y) * (flame.Y - Y) <= FlamesKeepOff * FlamesKeepOff)
+                    return true;
+            return false;
+        }
 
         /// <summary>True when it stings this player now. Then it is over.</summary>
-        public bool Stings(int player, Body body) => false;
+        public bool Stings(int player, Body body) => IsFlying && player == Player && (IsOver = flight.Hurts(player, body));
     }
 }
