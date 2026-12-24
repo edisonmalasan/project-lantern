@@ -76,7 +76,8 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// Nobody can put anything into these places while it fights, until this is said anew. Digging there goes on.
+        /// Nobody can put a solid Block or a door into these places while it fights, until this is said anew. Platforms, which
+        /// everybody passes through, and digging go on.
         /// </summary>
         public void BossFills(int boss, params Area[] places) => Fighting(boss).Fills =
             places.Select(place => new Body(place.X + place.Width / 2f, place.Y + place.Height / 2f, place.Width, place.Height)).ToArray();

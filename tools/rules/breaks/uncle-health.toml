@@ -21,8 +21,8 @@ new = 'marks >= 3'
 [[break]]
 name = "a wave has a bulge"
 file = "game/Assets/Lantern/Rules/UncleHealth.cs"
-old = 'isBulging && !isWave ? LastOut + 1'
-new = 'isBulging ? LastOut + 1'
+old = 'isBulging && !isWave && holder'
+new = 'isBulging && holder'
 
 [[break]]
 name = "always the cart"
@@ -100,9 +100,10 @@ new = 'body.Value'
 [[break]]
 name = "the thing stays with the same number"
 file = "game/Assets/Lantern/Rules/UncleHealth.cs"
-old = '''                most[body.Key] = each.Count == 1 ? Full : body.Value;
-            holder = null;'''
-new = '                most[body.Key] = each.Count == 1 ? Full : body.Value;'
+old = '''each.Count == 1 ? Full : body.Value;
+            holder = TheOnly();'''
+new = '''each.Count == 1 ? Full : body.Value;
+            holder ??= TheOnly();'''
 
 [[break]]
 name = "whoever is down pulls and counts"
@@ -149,8 +150,10 @@ new = 'holder = left.Keys.Min();'
 [[break]]
 name = "the nearest anew in every step"
 file = "game/Assets/Lantern/Rules/UncleHealth.cs"
-old = 'if (holder == null && standing.Count > 0)'
-new = 'if (standing.Count > 0)'
+old = '''            if (holder == null)
+'''
+new = '''            if (true)
+'''
 
 [[break]]
 name = "no waiting for the next"
@@ -205,8 +208,8 @@ new = '''            if (!left.ContainsKey(body))
 [[break]]
 name = "a bulge that is none counts"
 file = "game/Assets/Lantern/Rules/UncleHealth.cs"
-old = 'isOnBulge &= Bulge != UncleThing.None;'
-new = ''
+old = 'isOnBulge &= Bulge != UncleThing.None && body == holder;'
+new = 'isOnBulge &= body == holder;'
 
 [[break]]
 name = "no double blows alone"
@@ -328,8 +331,8 @@ new = '            waits = Uncle.BulgesAgain;'
 [[break]]
 name = "he has health back each time"
 file = "game/Assets/Lantern/Rules/UncleHealth.cs"
-old = 'if (!hadHealthBack && holder'
-new = 'if (holder'
+old = 'if (!hadHealthBack)'
+new = 'if (true)'
 
 [[break]]
 name = "more back than he may have"
@@ -441,3 +444,41 @@ name = "double for longer"
 file = "game/Assets/Lantern/Rules/Uncle.cs"
 old = 'DoubleAlone = 2'
 new = 'DoubleAlone = 3'
+
+[[break]]
+name = "a bulge that nobody has"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '&& !isWave && holder != null ?'
+new = '&& !isWave ?'
+
+[[break]]
+name = "nobody has it when he is one"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''holder = TheOnly();
+        }
+
+'''
+new = '''holder = null;
+        }
+
+'''
+
+[[break]]
+name = "the last of three has the next thing only once somebody stands"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''holder = TheOnly();
+            threads'''
+new = '''holder = null;
+            threads'''
+
+[[break]]
+name = "the first of what is left has it"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'left.Count == 1 ? left.Keys.First() : (int?)null'
+new = 'left.Keys.First()'
+
+[[break]]
+name = "the bulge is on each of the three"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isOnBulge &= Bulge != UncleThing.None && body == holder;'
+new = 'isOnBulge &= Bulge != UncleThing.None;'

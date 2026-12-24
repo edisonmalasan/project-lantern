@@ -64,7 +64,7 @@ namespace Lantern.Rules
         public UncleThing LastOut => (UncleThing)ThingsOut;
 
         /// <summary>What bulges out of him now, and of which body. A wave has no bulge.</summary>
-        public UncleThing Bulge => isBulging && !isWave ? LastOut + 1 : UncleThing.None;
+        public UncleThing Bulge => isBulging && !isWave && holder != null ? LastOut + 1 : UncleThing.None;
         public int BulgesOutOf => holder ?? 0;
 
         /// <summary>How far it is out: from 0 to 1.</summary>
@@ -108,8 +108,11 @@ namespace Lantern.Rules
                     left[body] = each[body];
             foreach (KeyValuePair<int, int> body in left)
                 most[body.Key] = each.Count == 1 ? Full : body.Value;
-            holder = null;
+            holder = TheOnly();
         }
+
+        // Nobody has to choose between one.
+        private int? TheOnly() => left.Count == 1 ? left.Keys.First() : (int?)null;
 
         /// <summary>
         /// In every step. shape: how he stands there now. held: how many threads are on the bulge. bodies: where each of his
@@ -123,8 +126,13 @@ namespace Lantern.Rules
             if (isWave || Health == 0 || marks <= ThingsOut)
                 return UncleNews.None;
 
-            if (holder == null && standing.Count > 0)
+            if (holder == null)
+            {
+                // Which of the three has it, is chosen by who stands nearest. Until somebody stands, all of it waits.
+                if (standing.Count == 0)
+                    return UncleNews.None;
                 holder = UncleChooser.Nearest(bodies, standing).Body;
+            }
             if (!isBulging)
             {
                 waits -= seconds;
@@ -154,7 +162,7 @@ namespace Lantern.Rules
         {
             if (!left.ContainsKey(body))
                 return UncleNews.None;
-            isOnBulge &= Bulge != UncleThing.None;
+            isOnBulge &= Bulge != UncleThing.None && body == holder;
             if (doubleFor > 0 || isOnBulge && threads > 0)
                 damage *= Uncle.HeldBlow;
             left[body] -= damage;
@@ -179,7 +187,8 @@ namespace Lantern.Rules
             isBulging = false;
             waits = Uncle.BulgesAgain;
             hits = 0;
-            if (!hadHealthBack && holder is int body)
+            int body = holder.Value;
+            if (!hadHealthBack)
                 left[body] = Math.Min(most[body], left[body] + back);
             hadHealthBack = true;
             return UncleNews.SuckedIn;
@@ -190,7 +199,7 @@ namespace Lantern.Rules
             ThingsOut++;
             isBulging = hadHealthBack = false;
             waits = marks > ThingsOut ? Uncle.BulgesNext : 0;
-            holder = null;
+            holder = TheOnly();
             threads = hits = 0;
             pulled = 0;
             if (isAlone)

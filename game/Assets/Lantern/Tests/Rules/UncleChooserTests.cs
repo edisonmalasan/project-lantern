@@ -25,7 +25,7 @@ namespace Lantern.Tests.Rules
         private static BossPlayer At(int id, float x, bool isDown = false) => new BossPlayer(id, HushPlace.Standing(x, 20), isDown);
 
         private void Becomes(UncleShape shape, double now, bool isBelowHalf, int hole = 4) =>
-            chooser.Becomes(new UncleForm(shape, false, 0, shape == UncleShape.Tower || shape == UncleShape.Pancake ? (30, hole) : default), now, isBelowHalf);
+            chooser.Becomes(new UncleForm(shape, false, 0, shape == UncleShape.Tower || shape == UncleShape.Pancake ? (30, hole, 30) : default), now, isBelowHalf);
 
         private UncleTurn? Next(double now, bool isBelowHalf, params BossPlayer[] players) => chooser.Next(now, isBelowHalf, bodies, players);
 

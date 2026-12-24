@@ -211,6 +211,23 @@ namespace Lantern.Tests.Rules
             (float, UncleNews) Rounded((float After, UncleNews News) played) => ((float)Math.Round(played.After), played.News);
         }
 
+        // Somebody alone reaches the mark and falls in the same moment, or falls while he is a wave.
+        [Test]
+        public void HeHasHisHealthBackThoughNobodyStands([Values] bool pours)
+        {
+            BossPlayer[] nobody = { At(1, 30, isDown: true), BenDown };
+            HurtTo(787);
+            if (pours)
+            {
+                Play(Step);
+                uncle.Pours();
+                Play(1, players: nobody);
+                uncle.Stops();
+            }
+            Assert.AreEqual(UncleNews.SuckedIn, Play(9, players: nobody).News);
+            Assert.AreEqual(827, uncle.Health);
+        }
+
         [Test]
         public void HisEightSecondsStandStillWhileAThreadHolds()
         {
@@ -435,6 +452,49 @@ namespace Lantern.Tests.Rules
             uncle.ComesOutAsThree();
             Play(Step, players: Alone, bodies: Three);
             Assert.AreEqual(2, uncle.BulgesOutOf, "Whoever is down does not count.");
+        }
+
+        [Test]
+        public void WhileNobodyStandsNoneOfTheThreeIsChosenAndItsTimeWaits()
+        {
+            BossPlayer[] nobody = { At(1, 30, isDown: true), BenDown };
+            HurtTo(787);
+            Play(Step);
+            uncle.ComesOutAsThree();
+            Assert.AreEqual(UncleThing.None, uncle.Bulge, "Nobody has it yet.");
+            Assert.AreEqual(UncleNews.None, Play(20, players: nobody, bodies: Three).News);
+            Assert.AreEqual((UncleThing.None, 787), (uncle.Bulge, uncle.Health));
+            Play(Step, players: Alone, bodies: Three);
+            Assert.AreEqual((UncleThing.HayCart, 2), (uncle.Bulge, uncle.BulgesOutOf));
+            Assert.AreEqual(UncleNews.None, Play(7.8f, bodies: Three).News);
+            Assert.AreEqual(UncleNews.SuckedIn, Play(0.3f, bodies: Three).News);
+        }
+
+        [Test]
+        public void OnlyBlowsOnTheOneThatHasItCountAsOnTheBulge()
+        {
+            HurtTo(787);
+            uncle.ComesOutAsThree();
+            Play(2 * Step, threads: 1, players: Alone, bodies: Three);
+            Assert.AreEqual(2, uncle.BulgesOutOf);
+            for (int i = 0; i < 6; i++)
+                Assert.AreEqual(UncleNews.None, uncle.Hurt(0, 10, isOnBulge: true));
+            Assert.AreEqual(263 - 60, uncle.HealthOf(0));
+            uncle.Hurt(2, 10, isOnBulge: true);
+            Assert.AreEqual(262 - 20, uncle.HealthOf(2));
+        }
+
+        [Test]
+        public void TheLastOfTheThreeHasTheNextThingWithoutChoosing()
+        {
+            HurtTo(787);
+            uncle.ComesOutAsThree();
+            Play(Step, bodies: Three);
+            uncle.Hurt(0, 1000, false);
+            Assert.AreEqual(UncleNews.CameOut, uncle.Hurt(1, 1000, false));
+            // Half of his health is gone too: the boat comes 3 s later, though nobody stands.
+            Play(3.1f, players: new[] { BenDown }, bodies: new Dictionary<int, float> { [2] = 20 });
+            Assert.AreEqual((UncleThing.Boat, 2), (uncle.Bulge, uncle.BulgesOutOf));
         }
 
         [Test]

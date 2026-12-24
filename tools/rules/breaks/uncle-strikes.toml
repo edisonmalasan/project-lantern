@@ -297,3 +297,9 @@ name = "his walls are not his place"
 file = "game/Assets/Lantern/Rules/Uncle.cs"
 old = 'place.X + 1, place.Y, place.Width - 2, place.Height'
 new = 'place.X, place.Y, place.Width, place.Height'
+
+[[break]]
+name = "no Pour where the ground is closed"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = ' - start) * way)).DefaultIfEmpty(0).Max()'
+new = ' - start) * way)).Max()'

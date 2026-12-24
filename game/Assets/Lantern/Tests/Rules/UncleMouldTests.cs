@@ -195,7 +195,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheHoleHeLeavesDoesNotCountHoweverLargeItIsByNow()
         {
-            UncleMould Leaving() => UncleMould.Of(world, Place, Grass, From, true, Far, (From + 1, 3));
+            UncleMould Leaving() => UncleMould.Of(world, Place, Grass, From, true, Far, From + 2);
             Dig(1, 3, 5);
             Assert.AreEqual((UncleShape.Hill, 0), (Leaving().Shape, Leaving().Holes.Count));
             Assert.AreEqual(UncleShape.Tower, Mould().Shape);
@@ -208,6 +208,21 @@ namespace Lantern.Tests.Rules
 
             Dig(12, 2, 5);
             Assert.AreEqual(AreaOf(12, 2, 5), Leaving().Holes.Single().Area);
+        }
+
+        // A hole that hangs over an edge of his own, with a Block of ground between them, is another one.
+        [Test]
+        public void AHoleOverAnOverhangOfTheOneHeLeavesCounts()
+        {
+            Dig(6, 1, 6);
+            Dig(5, 1, 4, under: 2);
+            Dig(4, 1, 3, under: 3);
+            Dig(3, 2, 2);
+            UncleForm tower = UncleForm.Of(UncleMould.Of(world, Place, Grass, From + 10, false, Far), 0);
+            Assert.AreEqual((UncleShape.Tower, (From + 4, 3, From + 6)), (tower.Shape, tower.Hole));
+
+            UncleMould next = UncleMould.Of(world, Place, Grass, From, true, Far, tower.Leaves);
+            Assert.AreEqual(AreaOf(3, 2, 2), next.Holes.Single().Area);
         }
 
         // ---- The heap he is while he sets

@@ -116,24 +116,10 @@ old = 'EndsAt = end;'
 new = 'EndsAt = start;'
 
 [[break]]
-name = "only the first column of the hole he leaves"
-file = "game/Assets/Lantern/Rules/UncleMould.cs"
-old = 'x < leaves.X + leaves.Wide; x++)'
-new = 'x < leaves.X + 1; x++)'
-
-[[break]]
 name = "no hole he leaves"
 file = "game/Assets/Lantern/Rules/UncleMould.cs"
-old = '''HoleAt(world, place, new Spot(x, grass), seen);
-'''
-new = ''';
-'''
-
-[[break]]
-name = "the hole beside it is left out too"
-file = "game/Assets/Lantern/Rules/UncleMould.cs"
-old = 'x < leaves.X + leaves.Wide; x++)'
-new = 'x < leaves.X + leaves.Wide + 9; x++)'
+old = 'if (leaves is int mouth)'
+new = 'if (leaves is int mouth && mouth < 0)'
 
 [[break]]
 name = "no heap without a hole"
@@ -181,14 +167,14 @@ new = 'Heap(hole.Area.X,'
 [[break]]
 name = "a tower without a hole"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'if (IsRooted(shape) != hole.Wide >= UncleHole.Least || hole.X < 0)'
-new = 'if (hole.X < 0)'
+old = 'IsRooted(shape) != hole.Wide >= UncleHole.Least || hole.X'
+new = 'hole.X'
 
 [[break]]
 name = "a hole left of the World"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = ' || hole.X < 0)'
-new = ')'
+old = ' || hole.X < 0 ||'
+new = ' ||'
 
 [[break]]
 name = "a pancake is no wider than 16"
@@ -235,8 +221,8 @@ new = 'shape == UncleShape.Tower;'
 [[break]]
 name = "his hole is not told"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'form.Hole.X, form.Hole.Wide }'
-new = '0, form.Hole.Wide }'
+old = 'form.Hole.X, form.Hole.Wide, form.Hole.Mouth }'
+new = '0, form.Hole.Wide, form.Hole.Mouth }'
 
 [[break]]
 name = "a hole left of the World in an order"
@@ -253,8 +239,8 @@ new = ''
 [[break]]
 name = "a tower without a hole in an order"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'return UncleForm.IsRooted(shape) == said[6] >= UncleHole.Least ? new'
-new = 'return true ? new'
+old = 'return isRooted == hole.Wide >= UncleHole.Least && ('
+new = 'return ('
 
 [[break]]
 name = "an order for him out of his place"
@@ -295,8 +281,8 @@ new = '1)'
 [[break]]
 name = "in an order the hole he leaves holds him"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'new UnclePour(world, green, wide, from, right, form.Hole)'
-new = 'new UnclePour(world, green, wide, from, right)'
+old = 'from, right, form.Leaves)'
+new = 'from, right)'
 
 [[break]]
 name = "he falls though nobody is there"
@@ -441,4 +427,52 @@ new = 'said.Count < BeforeTargets - 1'
 name = "any size in an order"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
 old = ' || !IsUpTo(said[3], Uncle.Hill.Length - 1)'
+new = ''
+
+[[break]]
+name = "a mouth beside his hole"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' || IsRooted(shape) && !IsIn(hole))'
+new = ')'
+
+[[break]]
+name = "a mouth left of his hole"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'hole.Mouth >= hole.X && '
+new = ''
+
+[[break]]
+name = "a mouth right of his hole"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' && hole.Mouth < hole.X + hole.Wide'
+new = ''
+
+[[break]]
+name = "he leaves his hole by its first column"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'IsRooted(Shape) ? Hole.Mouth'
+new = 'IsRooted(Shape) ? Hole.X'
+
+[[break]]
+name = "the first column is the mouth"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'mould.Holes[0].Mouth'
+new = 'mould.Holes[0].Area.X'
+
+[[break]]
+name = "the mouth is not told"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'form.Hole.Wide, form.Hole.Mouth }'
+new = 'form.Hole.Wide, form.Hole.X }'
+
+[[break]]
+name = "half a mouth in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' || !IsUpTo(said[7], ushort.MaxValue)'
+new = ''
+
+[[break]]
+name = "a mouth beside his hole in an order"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' && (!isRooted || UncleForm.IsIn(hole))'
 new = ''

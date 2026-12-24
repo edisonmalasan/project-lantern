@@ -216,10 +216,10 @@ namespace Lantern.Rules
         private readonly List<(DangerStrip Strip, float MouthX, float Gone)> back = new List<(DangerStrip, float, float)>();
 
         /// <summary>
-        /// wide is his box, and fromX its middle: the wave begins there and runs so far beyond his edge. leaves: the first
-        /// column and the width of the hole he stood in, which does not count this time.
+        /// wide is his box, and fromX its middle: the wave begins there and runs so far beyond his edge. leaves: the
+        /// mouth of the hole he stood in, which does not count this time.
         /// </summary>
-        public UnclePour(World world, UncleGreen green, int wide, float fromX, bool right, (int X, int Wide) leaves = default)
+        public UnclePour(World world, UncleGreen green, int wide, float fromX, bool right, int? leaves = null)
         {
             start = fromX;
             way = right ? 1 : -1;
@@ -243,14 +243,14 @@ namespace Lantern.Rules
             Stops = Warning + gone / Uncle.PourSpeed;
             EndsAt = end;
             float over = back.Select(one => one.Gone + (one.MouthX - (way > 0 ? one.Strip.Left : one.Strip.Right)) * way)
-                .Concat(run.Select(one => ((way > 0 ? one.Right : one.Left) - start) * way)).Max() + Uncle.WaveLong;
+                .Concat(run.Select(one => ((way > 0 ? one.Right : one.Left) - start) * way)).DefaultIfEmpty(0).Max() + Uncle.WaveLong;
             Length = Math.Max(Stops + Uncle.Sets, Warning + over / Uncle.PourSpeed);
         }
 
         /// <summary>
         /// What the holes in his way make of him now. The Host asks again when the wave Arrives, and that counts.
         /// </summary>
-        public static UncleMould Shape(World world, UncleGreen green, int wide, float fromX, bool right, (int X, int Wide) leaves = default) =>
+        public static UncleMould Shape(World world, UncleGreen green, int wide, float fromX, bool right, int? leaves = null) =>
             UncleMould.Of(world, green.Inside, green.Grass, right ? (int)Math.Floor(fromX) : (int)Math.Ceiling(fromX) - 1, right, Far(wide), leaves);
 
         private static int Far(int wide) => wide / 2 + Uncle.PourFar;

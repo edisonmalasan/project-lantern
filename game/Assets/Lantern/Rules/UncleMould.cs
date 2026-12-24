@@ -108,15 +108,15 @@ namespace Lantern.Rules
 
         /// <summary>
         /// place: his green, whose columns no hole goes beyond. grass: the row of its highest Blocks. from: the first column
-        /// that the wave runs over, and far: how many columns it runs, with that one. leaves: the first column and the width
-        /// of the hole he stood in until now. It does not count, however large it is by now.
+        /// that the wave runs over, and far: how many columns it runs, with that one. leaves: the mouth of the hole he stood
+        /// in until now. All that his water reaches from there does not count, however large it is by now.
         /// </summary>
-        public static UncleMould Of(World world, Area place, int grass, int from, bool right, int far, (int X, int Wide) leaves = default)
+        public static UncleMould Of(World world, Area place, int grass, int from, bool right, int far, int? leaves = null)
         {
             var holes = new List<UncleHole>();
             var seen = new HashSet<Spot>();
-            for (int x = leaves.X; x < leaves.X + leaves.Wide; x++)
-                HoleAt(world, place, new Spot(x, grass), seen);
+            if (leaves is int mouth)
+                HoleAt(world, place, new Spot(mouth, grass), seen);
             for (int gone = 0; gone < far && holes.Count < 3; gone++)
                 if (HoleAt(world, place, new Spot(right ? from + gone : from - gone, grass), seen) is UncleHole hole)
                     holes.Add(hole);

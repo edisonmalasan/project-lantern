@@ -14,8 +14,8 @@ namespace Lantern.Tests.Rules
         private static float[] Order(UncleShape shape, bool right = true, bool hasNotch = false, int thingsOut = 0, params float[] targets) =>
             UncleOrders.Details(right, new UncleForm(shape, hasNotch, thingsOut, HoleOf(shape)), 0, targets);
 
-        private static (int, int) HoleOf(UncleShape shape) =>
-            shape == UncleShape.Tower ? (162, 3) : shape == UncleShape.Pancake ? (158, 12) : default;
+        private static (int, int, int) HoleOf(UncleShape shape) =>
+            shape == UncleShape.Tower ? (162, 3, 163) : shape == UncleShape.Pancake ? (158, 12, 160) : default;
 
         private BossStrike MadeOf(UncleMove move, float fromX, params float[] details) =>
             UncleOrders.Strike(new BossAttack(1, (int)move, 1, 0, fromX, details), truth, Green);
@@ -37,21 +37,24 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Hill, false, 4));
             Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Hill, false, -1));
             Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm((UncleShape)5, false, 0));
-            Assert.AreEqual((19, 3), new UncleForm(UncleShape.Pancake, false, 0, (150, 19)).Box);
+            Assert.AreEqual((19, 3), new UncleForm(UncleShape.Pancake, false, 0, (150, 19, 150)).Box);
         }
 
         [Test]
         public void TowerAndPancakeStandOverTheirHole()
         {
-            float Middle(UncleShape shape, int left, int wide) => new UncleForm(shape, false, 0, (left, wide)).Middle(Green, 170);
+            float Middle(UncleShape shape, int left, int wide) => new UncleForm(shape, false, 0, (left, wide, left)).Middle(Green, 170);
             Assert.AreEqual((163.5f, 164f, 160f), (Middle(UncleShape.Tower, 162, 3), Middle(UncleShape.Pancake, 160, 8), Middle(UncleShape.Pancake, 150, 20)));
             // As near to a wall as it lets them.
             Assert.AreEqual((143f, 185f, 149f), (Middle(UncleShape.Tower, 141, 2), Middle(UncleShape.Tower, 185, 2), Middle(UncleShape.Pancake, 141, 7)));
             Assert.AreEqual((170f, 180f), (new UncleForm(UncleShape.Ball, false, 0).Middle(Green, 170), new UncleForm(UncleShape.Hill, false, 0).Middle(Green, 200)));
 
             Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Tower, false, 0));
-            Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Pancake, false, 0, (-1, 7)));
-            Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Ball, false, 0, (150, 5)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Pancake, false, 0, (-1, 7, 0)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Ball, false, 0, (150, 5, 150)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Tower, false, 0, (150, 3, 149)));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new UncleForm(UncleShape.Tower, false, 0, (150, 3, 153)));
+            Assert.AreEqual((152, (int?)null), (new UncleForm(UncleShape.Tower, false, 0, (150, 3, 152)).Leaves, new UncleForm(UncleShape.Hill, false, 0).Leaves));
         }
 
         [Test]
@@ -64,13 +67,13 @@ namespace Lantern.Tests.Rules
                     for (int y = 1; y <= deep; y++)
                         truth[new Spot(x, Ground - y)] = default;
             }
-            Assert.AreEqual((UncleShape.Hill, 2, (0, 0)), (Form().Shape, Form().ThingsOut, Form().Hole));
+            Assert.AreEqual((UncleShape.Hill, 2, (0, 0, 0)), (Form().Shape, Form().ThingsOut, Form().Hole));
             Dig(170, 172, 5);
-            Assert.AreEqual((UncleShape.Tower, false, (170, 3)), (Form().Shape, Form().HasNotch, Form().Hole));
+            Assert.AreEqual((UncleShape.Tower, false, (170, 3, 170)), (Form().Shape, Form().HasNotch, Form().Hole));
             truth[new Spot(171, Ground - 2)] = default(Block).Placed(BlockKind.Timber, BlockShape.Full);
             Assert.IsTrue(Form().HasNotch);
             Dig(173, 174, 5);
-            Assert.AreEqual((UncleShape.Ball, (0, 0)), (Form().Shape, Form().Hole));
+            Assert.AreEqual((UncleShape.Ball, (0, 0, 0)), (Form().Shape, Form().Hole));
         }
 
         [Test]
@@ -132,7 +135,7 @@ namespace Lantern.Tests.Rules
             AssertMade(new UncleFlop(truth, Green, 12, 8, 164, right), UncleMove.Flop, Order(UncleShape.Hill, right, thingsOut: 1));
             AssertMade(new UnclePips(truth, Green, 10, 7, 164, new[] { 150f }), UncleMove.Pips, Order(UncleShape.Hill, right, false, 2, 150));
             AssertMade(new UnclePips(truth, Green, 14, 9, 164, new[] { 150f, 180 }), UncleMove.Pips, Order(UncleShape.Hill, right, false, 0, 150, 180));
-            AssertMade(new UnclePour(truth, Green, 16, 164, right, (158, 12)), UncleMove.Pour, Order(UncleShape.Pancake, right));
+            AssertMade(new UnclePour(truth, Green, 16, 164, right, 160), UncleMove.Pour, Order(UncleShape.Pancake, right));
             AssertMade(new UnclePour(truth, Green, 14, 164, right), UncleMove.Pour, Order(UncleShape.Hill, right));
             AssertMade(UncleFall.Clap(truth, Green, 16, 164, right), UncleMove.Clap, Order(UncleShape.Pancake, right));
             AssertMade(UncleFlop.Little(truth, Green, 164, right), UncleMove.LittleFlop, Order(UncleShape.Three, right));
@@ -167,22 +170,38 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnOrderSaysInWhichHoleHeStandsAndThatOneDoesNotHoldHim()
+        {
+            for (int x = 162; x <= 164; x++)
+                for (int y = 1; y <= 5; y++)
+                    truth[new Spot(x, Ground - y)] = default;
+            float[] details = Order(UncleShape.Tower);
+            Assert.AreEqual((162, 3, 163), UncleOrders.Form(new BossAttack(1, (int)UncleMove.Pour, 1, 0, 163.5f, details)).Value.Hole);
+            var pour = (UnclePour)MadeOf(UncleMove.Pour, 163.5f, details);
+            Assert.IsEmpty(pour.Mould.Holes);
+            Assert.AreEqual(1, new UnclePour(truth, Green, 4, 163.5f, true).Mould.Holes.Count);
+        }
+
+        [Test]
         public void WhatIsNoOrderOfHisMakesNothing()
         {
-            Assert.IsNotNull(MadeOf(UncleMove.Flop, 164, 1, 0, 0, 3, 2, 0, 0));
+            Assert.IsNotNull(MadeOf(UncleMove.Flop, 164, 1, 0, 0, 3, 2, 0, 0, 0));
             Assert.IsNull(MadeOf(UncleMove.Flop, 164));
-            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 0, 0, 0, 0, 0));
-            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 5, 0, 0, 0, 0, 0));
-            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 5, 0, 0, 0, 0, 0));
-            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, -1, 0, 0, 0, 0, 0));
-            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 0.5f, 0, 0, 0, 0, 0));
-            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 0, 0, 4, 0, 0, 0));
-            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 0, 0, 0, 3, 0, 0));
-            Assert.IsNotNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 3));
-            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 0), "A tower without a hole.");
-            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 0, 0, 0, 0, 150, 3), "A hill in one.");
-            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, -1, 3));
-            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 70000));
+            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 0, 0, 0, 0, 0, 0));
+            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 5, 0, 0, 0, 0, 0, 0));
+            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 5, 0, 0, 0, 0, 0, 0));
+            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, -1, 0, 0, 0, 0, 0, 0));
+            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 0.5f, 0, 0, 0, 0, 0, 0));
+            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 0, 0, 4, 0, 0, 0, 0));
+            Assert.IsNull(MadeOf(UncleMove.Flop, 164, 1, 0, 0, 0, 3, 0, 0, 0));
+            Assert.IsNotNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 3, 152));
+            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 3, 153), "Its mouth is beside it.");
+            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 3, 149));
+            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 3, 150.5f));
+            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 0, 150), "A tower without a hole.");
+            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 0, 0, 0, 0, 150, 3, 150), "A hill in one.");
+            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, -1, 3, 0));
+            Assert.IsNull(MadeOf(UncleMove.Pour, 164, 1, 1, 0, 0, 0, 150, 70000, 150));
             Assert.IsNull(MadeOf(UncleMove.Flop, 164, Order(UncleShape.Ball)), "A ball does not flop.");
             Assert.IsNull(MadeOf(UncleMove.Pips, 164, Order(UncleShape.Ball, targets: 150)));
             Assert.IsNull(MadeOf(UncleMove.Topple, 164, Order(UncleShape.Hill)));

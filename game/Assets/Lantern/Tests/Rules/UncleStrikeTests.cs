@@ -392,12 +392,24 @@ namespace Lantern.Tests.Rules
         public void TheHoleHeLeavesDoesNotCountThisTime()
         {
             Dig(33, 35, 15);
-            Assert.AreEqual(UncleShape.Hill, UnclePour.Shape(world, Green, 4, 34.5f, true, (33, 3)).Shape, "There is no other.");
+            Assert.AreEqual(UncleShape.Hill, UnclePour.Shape(world, Green, 4, 34.5f, true, 34).Shape, "There is no other.");
             Dig(45, 47, 18);
-            var pour = new UnclePour(world, Green, 4, 34.5f, true, (33, 3));
+            var pour = new UnclePour(world, Green, 4, 34.5f, true, 34);
             Assert.AreEqual(new Area(45, 18, 3, 2), pour.Mould.Holes.Single().Area);
             Assert.AreEqual((34.5f, 48f), (Ends(pour.Warned).Item1, pour.EndsAt));
             Assert.AreEqual(UncleShape.Tower, UnclePour.Shape(world, Green, 14, 25, true).Shape, "Another time it does.");
+        }
+
+        // Such as a tower of rock that somebody left standing right under him.
+        [Test]
+        public void WhereTheGroundIsClosedUpToTheTopThereIsNoWave([Values] bool right)
+        {
+            for (int y = 20; y <= Green.Place.Top; y++)
+                world[new Spot(right ? 34 : 33, y)] = new Block(BlockKind.Stone);
+            var pour = new UnclePour(world, Green, 14, 34, right);
+            Assert.IsEmpty(pour.Warned);
+            Assert.IsEmpty(pour.Mould.Holes);
+            Assert.AreEqual(pour.Stops + Uncle.Sets, pour.Length);
         }
 
         [Test]
