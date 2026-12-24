@@ -23,6 +23,9 @@ Written 2026-12-23 by the Game Designer (AI) for [the roadmap](roadmap.md). It s
 | 8 | 3 | 3 | 4 | 3 | **13** |
 | **All** | **16** | **14** | **17** | **15** | **62** |
 
+**Not counted here:** the six of the Biome chests in 7b ([Runner Bean, Cold Storage, Pinch of Salt, Thin Air, Give Way, In Advance](filling-gaps.md#1-the-six-biome-chest-weapons); Give Way waits for the answer about ground that moves), those of [the new kinds](gear-and-growing.md#weapons-of-kinds-that-we-left-out) and the bosses of [the second boss sheet](more-bosses-and-events.md).
+
+**In step 1 Old Hush offers two:** the Doorknocker or a Low Note. His other three come in step 2, and from then on he offers two of his own four ([decision 45](../decisions.md)).
 
 ## 2. What moved, and why
 
@@ -47,11 +50,11 @@ Every weapon stands in the first step that has its place, its Mob, its boss and 
 |---|---|---|---|---|---|---|
 | 1 | 1 | Stray Hand | Steel | Quiet | 1 | Made from Scrap |
 | 1 | 2 | Street Lamp | Steel | Ticking | 2 | Dug out of the ground, whole |
-| 1 | 3 | Doorknocker | Steel | Ticking | 2 | Old Hush |
+| 1 | 3 | Doorknocker | Steel | Ticking | 2 | Old Hush: choose between this and a Low Note |
 | 1 | 11 | Springbow | Shot | Quiet | 1 | Made from Scrap and a bed spring |
 | 1 | 12 | Nine Skips | Shot | Ticking | 1 | Made from flat stones of the Sunk Streets |
 | 1 | 21 | Pocket Candle | Spark | Quiet | 1 | Made from lampcaps and wax |
-| 1 | 22 | Low Note | Spark | Ticking | 2 | Chest in the Under-streets |
+| 1 | 22 | Low Note | Spark | Ticking | 2 | Chest in the Under-streets; **in step 1 also from Old Hush** |
 | 1 | 31 | Walking Kettle | Flock | Quiet | 1 | Made from Scrap |
 | 1 | 32 | Grumpy Box | Flock | Ticking | 2 | Chest in a Lamplighter's Room |
 | 2 | 62 | The Other Boot **new** | Steel | Chiming | 3 | Night of Lost Things |
@@ -174,7 +177,231 @@ Same rules as for the others: how hard a weapon hits comes from its stage, what 
 
 **Is it ours?** Checked **from memory only**. Targets that share damage, falling heavy things and fighting with furniture exist in other games; a trousered stilt that grows with each kick and a friend's blows sent down a thread I do not know from any. The Writer searched for the names on 2026-12-23, and all four stay ([what was checked](words-and-story.md#found-and-what-i-did)).
 
-## 5. For others
+## 5. The numbers
+
+Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the first nine weapons](first-weapons.md#1-in-one-table); its [rules](first-weapons.md#2-rules-for-all-nine) hold for all of these. **First guesses, nobody has played one.** What is calculated: each line fits the strength of its Class and stage, and `python tools/balance.py` checks it again at every push.
+
+- **Start, Hit, Rest** in seconds; together they are one full use. *flies:* a shot of its own. **3 × 0.5** means three bodies, each once in 2 seconds.
+- **Damage** is that of one plain hit in the weapon's own stage. **Trick, %** is what its trick adds on average when it is used as meant. Both together must come to 90 to 110% of what its Class does in that stage: Steel 3 hits a second of the stage's weapon, Shot 60% of that, Spark 75%, one helper 30%.
+- **The baton** in a Flock player's hand always does 70% of the stage's weapon, 3 times a second, 1.4 far: 10, 14, 20, 28, 39, 55 and 77 from stage 2 to 8.
+- **Big Spark:** 5 times a free hit for 3 Light. Where a line names another price or effect, that holds.
+- **A helper stays until you call it back.** One helper key each, unless the line says otherwise. Further keys share by [the rule in the weapons sheet](weapons-and-rarity.md#5-numbers-from-start-to-end).
+- **"One at a time":** a second one makes the first go out.
+- **Reach** in Blocks from your middle. A lasting thing knows its owner, and only the Host counts its hits.
+
+### Step 2
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 13 | **Washing Line** | Shot 2 | 0.1 | flies | 0.56 | 1.5 | 14 | 20 | 8 to each side | Pegs fly 24 a second and hold in any Block. The line hangs 10 s, one at a time. Whoever runs into it: 10 damage, and a small Mob lies for 1 s, the same one once in 3 s. It carries players and bounces them 3 Blocks. Hit it: everybody on it goes up 5 |
+| 23 | **Porch Light** | Spark 2 | 0.04 | flies | 0.36 | 2.5 | 11 | 16 | 8 | A tap sends one moth. Hold: hang the lamp, one at a time, free. It gathers a moth a second, 8 at most; a click off sends them all, 5 damage each. Big Spark, 3 Light: eight moths at once, 7 each. A friend as the light: moths stop 3 small thrown things |
+| 33 | **Button Mice** | Flock 2 | 0.2 | 0.1 | 0.7 | 3 × 1 | 4 | 0 | run 8, jump 3 | Three mice, one helper key. Every 8th bite on one Mob, all mice counted: one more of its material, once for each Mob. Fetch what lies within 10. On your thread they run 14 and carry one stack |
+| 41 | **Under Glass** | Shot 2 | 0.16 | flies | 0.84 | 1 | 21 | 20 | 10, in an arc | One jar at a time. A small Mob is caught for 6 s or until the jar has had 5 hits; each hit rings: 4 damage to all within 3 Blocks. On a big one or a boss it sits for 6 s and rings the same. You drag it at 6 a second |
+| 42 | **Bell Pull** | Spark 2 | 0.3 | 0.1 | 0.44 | 1.2 | 26 | 0 | 6, a ring of 1.5 round the target | Big Spark, 3 Light: every lit lamp in view, 8 at most, strikes what stands within 2.5 Blocks of it for 65, a target once. A friend who pulls within 0.5 s makes them flash twice, the second time for half |
+| 43 | **Sleepy Bells** | Flock 2 | 0.4 | 0.1 | 1.5 | 3 × 0.5 | 8 | 0 | any ceiling up to 12 above | Three bells, one helper key. Each sees what passes within 1.5 to the side, falls 20 a second and is back up after 1.4 s. No ceiling: they hop beside you, 5 damage. Ring one from a thread and all drop at once |
+
+### Step 3
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | **Runaway Gear** | Steel 3 | 0.2 | 0.2 | 0.6 | 1 | 52 | 15 | 2.2, then it rolls 12 | Rolls 10 a second, and what it still touches loses 10 every 0.5 s. Ride it: 14 a second for up to 4 s, up walls too, then it tips over and is back after 2 s. It eats loose ground 2 high |
+| 14 | **Marble Run** | Shot 3 | 0.12 | flies | 0.88 | 1 | 24 | 50 | rolls up to 40 | Starts at 8 a second, 20 at most. 2 more damage for each Block it has rolled **down**, 48 more at most. Three marbles at a time; each breaks after 6 s or its third Mob. Batted back up it keeps its count |
+| 15 | **Returned Post** | Shot 3 | 0.06 | flies | 0.34 | 2.5 | 14 | 0 | 18 | 20 a second. The first hit writes the address for 5 s, and each further hit writes it again. Until then your shots, and your friends', turn to it round corners by the way a flying Mob would take, 24 Blocks at most. Not through Blocks |
+| 24 | **House of Candles** | Spark 3 | 0.04 | flies | 0.36 | 2.5 | 18 | 0 | 7 | A tap: one flame. Hold: the chandelier, 2 candles for each Light, 8 at most, for 20 s, one at a time. Its fall: 15 for each candle, 4 Blocks wide. It carries two players as a hook |
+| 34 | **Singing Tower** | Flock 3 | 0.3 | 0.1 | 0.6 | 1 | 18 | 0 | 6, and 1.5 more for each further figure | One figure for each helper key, 6 at most. **The keys share the strength as with all helpers** (section 5 of the weapons sheet). Two towers within 8 Blocks: both reach 3 further |
+| 44 | **Lap Runner** | Shot 3 | 0.3 | flies | 0.7 | 1 | 24 | 50 | one lap, 60 Blocks at most | 16 a second along floor, wall and ceiling. Each lap a quarter more, up to twice as much. Catch it within 1.5 Blocks by doing nothing. Two out at a time. A gap wider than 2 ends its run |
+| 45 | **One-Way Gate** | Spark 3 | 0.04 | flies | 0.42 | 2.2 | 19 | 8 | 7 | A tap: one pale spark. Hold and draw, 2 Light: a gate up to 4 high for 20 s, two at a time. A click does 6, and 2 more for each click before it, 40 at most. The same Mob once in 1 s. A boss pays 40 once and the gate breaks. Friends come out at 14 a second |
+| 62 | **The Other Boot** | Steel 3 | 0 | 0.1 | 0.24 | 3 | 10 | 100 | 1.4 | As in section 4: 0.6 s after the last kick the boot drops, 16 for each kick, 128 at most. Two Blocks wide with one kick, 5 with eight |
+
+### Step 4
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | **Long Swing** | Steel 4 | 0.3 | 0.2 | 0.3 | 1.25 | 56 | 19 | 3, then 4.5, then 7 | Three swings: 56, 66, 78. The next press must come in the last 0.16 s of a swing, and the air hums louder then. A miss starts again at the first. On a thread each pass that hits goes 1 Block higher, 4 at most |
+| 25 | **Shadow Show** | Spark 4 | 0.2 | 0.2 | 0.4 | 1.25 | 50 | 0 | 10 | By the free way to the wall behind the target: up to 3 Blocks a dog, 40 damage, 2 wide; up to 8 a bear, 50, 4 wide; further a whale, 65, 7 wide. No wall within 16: a dog. A friend in the beam, 3 Light: 8 s long their shadow repeats each of their hits for a third |
+| 26 | **Window Maker** | Spark 4 | 0.04 | flies | 0.46 | 2 | 28 | 12 | 8 | A tap: one splinter. Hold and draw, 2 Light: a pane up to 4 long for 15 s, two at a time. A shot through it becomes three of 40% each. The first small thrown thing breaks it: five splinters of 14 fall |
+| 36 | **Floor Fish** | Flock 4 | 0.4 | 0.1 | 1 | 3 × 0.67 | 12 | 0 | swim 9, leap 4 high | Three fish, one helper key. They need ground at least 1 thick; over a gap they jump 5. In water and in a Deep End twice as fast. They leap at what the friend on your thread hits |
+| 47 | **Whatever Shape** | Steel 4 | 0.08 | 0.1 | 0.32 | 2 | 38 | 10 | spear 3.2; saw 1.4 round you; block 2.5 wide | Standing or slower than 2 a second: spear. Faster: saw. Falling faster than 8: block. The first hit after a change does a quarter more. With a friend on your thread: the thread cuts for 14, twice a second at most |
+| 48 | **Long Way Round** | Shot 4 | 0.6 | flies | 0.64 | 0.8 | 60 | 0 | the line you drew, 14 long at most | Ten darts of 6 along the line, 18 a second. A line of 14 gives all 60, one of 2 or less gives 30, in between in proportion. Drawing takes as long as your hand, 1 s at most. The line hangs for 2 s, and a friend may draw 14 more from its end |
+
+### Step 5
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 16 | **Waiting Fireworks** | Shot 4 | 0.3 | flies | 0.7 | 1 | 42 | 20 | 14, then it waits | Shells fly 16 a second and stop where you let go, 8 at most, for 20 s. All together: each 42, 3 wide, and one Mob takes at most four of them. The burst throws you and friends 7 up |
+| 35 | **Night Watchman** | Flock 3 | 0.4 | 0.2 | 0.4 | 1 | 18 | 0 | lantern light 5 | "Halt": a small Mob stands for 1 s, the same one once in 6 s. He never moves from his place. A Ghost within 5 gets up a fifth faster |
+| 46 | **Local Train** | Flock 3 | 0.1 | 0.1 | 0.46 | 1.5 | 12 | 0 | on your way of 0.8 s ago | One carriage for each helper key, 0.2 s behind the last; the keys share their strength as always. A friend rides on the roof. Stand still, and it runs round you, 2 wide |
+| 59 | **This Side Up** | Steel 4 | 0.3 | 0.16 | 0.54 | 1 | 84 | 0 | 2.6 | As in section 4. Wardrobe: throws 8 far. Bed: 6 up. Piano: ring 3 wide for 42. Heaving takes 0.4 s |
+| 60 | **Tall Order** | Steel 4 | 0.08 | 0.1 | 0.32 | 2 | 42 | 0 | below you, 1.5 to the side | As in section 4. Growing 1 Block a hit; after 6 s without a hit 1 shorter each second. Fall: 42, 63, 84, 105, 126 at 2 to 6 high |
+| 61 | **Crossed Threads** | Spark 4 | 0.04 | flies | 0.36 | 2.5 | 25 | 0 | 8 | As in section 4. Second pin 2 Light, 8 s. Half of the harm goes over, a quarter to a boss |
+
+**New kinds of weapon, the Candle Works and the Hush.** What each one is: [new kinds](gear-and-growing.md#weapons-of-kinds-that-we-left-out), [The Big Drip and Hold Still](more-bosses-and-events.md#2-the-new-bosses). They have no number in our count, so "–".
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| – | **Letter Opener** | Steel 1 | 0.04 | 0.06 | 0.16 | 4 | 7 | 5 | 1.6 | Eight directions. Works while a thread pulls you. A second material from the Mob 1 in 5, once each |
+| – | **Buzz Button** | Steel 2 | 0.1 | 0.1 | 0.04 | 4 | 10 | 5 | up to 7, where you point | Hums 4 s, then comes back in 0.5 s. A pull in the last 0.25 s of each second: it stays out |
+| – | **Coat Hanger** | Steel 2 | 0.1 | flies | 0.56 | 1.5 | 23 | 20 | 9, out and back at 16 | Caught in the air: one more in the next throw, 4 at most, each further one half the damage. Dropped: one again |
+| – | **Plumb Bob** | Steel 3 | 0.2 | 0.2 | 0.4 | 1.25 | 44 | 10 | circles 3; thrown 8 | Round a hook or post: 5 s, 3 wide, 15 a hit, twice a second |
+| – | **Drinking Straw** | Shot 1 | 0.04 | flies | 0.3 | 3 | 6 | 0 | 12 | Shoots 20 a second. Mobs hear it from 3 Blocks only. Special shots' effects last twice as long |
+| – | **Small Change** | Shot 4 | 0.06 | flies | 0.2 | 4 | 13 | 0 | 16 | That is the middle coin. Cheap 11, dear 16. 100 shots cost 1, 5 or 25 Mobs' worth. A quarter of the coins lie there afterwards |
+| – | **Bottle Rocket** | Shot 4 | 0.3 | flies | 0.96 | 0.8 | 60 | 5 | 20, at 15 a second | One Popper a shot, its kind says how wide. Without one: 30, and only a whistle |
+| – | **Gem Lamp, round** | Spark 2 | 0.04 | flies | 0.36 | 2.5 | 13 | 0 | 14 | 18 a second. Big Spark, 3 Light: 65, 2 wide |
+| – | **Gem Lamp, drop** | Spark 2 | 0.04 | flies | 0.46 | 2 | 13 | 20 | 10 | Bounces twice. Big Spark: six times |
+| – | **Gem Lamp, star** | Spark 3 | 0.04 | flies | 0.46 | 2 | 17 | 30 | 9 | Goes through three. Big Spark: through all, 85 |
+| – | **Gem Lamp, square** | Spark 3 | 0.1 | flies | 0.74 | 1.2 | 37 | 0 | 8 | 5 a second, 1.5 wide. Big Spark: 3 wide, 185, it pushes small Mobs along |
+| – | **Back Stove** | Flock 3 | 0.2 | 0.1 | 0.2 | 2 | 9 | 0 | 4 on your back; put down 6 | Put down: 12 a hit, Burning. On your back you run a tenth slower. E on it: cook |
+| – | **Soft Hammer** | Steel 2 | 0.3 | 0.16 | 0.54 | 1 | 36 | 15 | 2.2 | Its head keeps the last thing it hit for 10 s. Stone, brick: 45. Spring, bed: throws 5 up. Wheel: rolls on 6 far. Wax, silt: Stuck |
+| – | **Seal Gun** | Shot 2 | 0.08 | flies | 0.42 | 2 | 12 | 5 | 12 | Pushes 2. A small Mob that touches a wall within 0.5 s hangs there for 2 s, once in 6 s |
+| – | **Ten Wicks** | Spark 2 | 0.2 | flies | 1.46 | 10 × 0.6 | 5 | 0 | 8 | Ten flames, each another target; what is left over joins in on the nearest, 6 on one at most. On a thread one more lights every 0.3 s |
+| – | **Moulded Friend** | Flock 2 | 0.3 | 0.2 | 0.5 | 1 | 12 | 0 | 1.6 | Deep hole: a guard, 90 health, Mobs go for him. Flat: a bridge up to 6 long, it hits nobody. Round: a ball, 8 a second. Stays until called back |
+| – | **Left Hanging** | Steel 3 | 0.1 | 0.12 | 0.28 | 2 | 20 | 50 | 2.0 | A swing hangs 3 s and hits each Mob once for 20. Six hang at most, one Mob takes three of them a second |
+| – | **Flash Pan** | Shot 3 | 0.3 | flies | 0.96 | 0.8 | 44 | 0 | 5, 70 degrees wide | Small Mobs stand still for 0.6 s, large ones 0.2, bosses not. The picture: one for each new Mob |
+| – | **Negative** | Spark 3 | 0.04 | flies | 0.46 | 2 | 22 | 0 | 8 | Hold, 3 Light: a square 6 × 6 for up to 8 s. 45 when it opens, 65 when you close it. Our warnings stay as they are in it |
+| – | **Family Portrait** | Flock 3 | 0.3 | 0.1 | 0.6 | 1 | 18 | 0 | 3 from the wall | On any wall of a room or a cliff. A second key: a second picture |
+
+The *Sapling Popgun* is a tool: 3 seeds a second, 20 far, no harm to anybody.
+
+### Step 6
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 6 | **Big Slosh** | Steel 5 | 0.24 | 0.2 | 0.36 | 1.25 | 90 | 5 | 2.8 | Pulls small Mobs 3 towards you, large ones 1. Down-hit: a wave 1 high, 10 a second, 8 far, once in 3 s; it carries you and a tethered friend |
+| 7 | **Revolving Door** | Steel 5 | 0.12 | 0.3 | 0.24 | 1.5 | 72 | 10 | 1.8 | While it turns (0.3 s) small thrown things go back at the thrower for 90. A friend leaves on the other side at 16 a second |
+| 17 | **Thirsty Hose** | Shot 5 | 0 | flies | 0.2 | 5 | 14 | 0 | 9 | Pushes you back at 3 a second, in the air at 6. Water: Wet, pushes. Wax: Stuck. Undo water: half as fast. Brass: Burning, 18 a hit, and you burn too. Dry: air, pushes twice as far, 9 a hit |
+| 27 | **Weather Jar** | Spark 5 | 0.04 | flies | 0.46 | 2 | 45 | 0 | 9 | A tap: a small cloud. Hold, 3 Light: the caught weather for 6 s, 12 wide. Then the jar is empty until you catch again. Falling Hour: 225, 3 wide, 0.8 s after its shadow |
+| 49 | **Deep End** | Spark 5 | 0.04 | flies | 0.36 | 2.5 | 36 | 0 | 8 | A tap: a bubble. Hold, 6 Light: the sea, 10 wide, 6 s, once in 15 s. Swim 9 a second. Small Mobs float and cannot attack; large ones half as fast; a boss is only Wet |
+| 50 | **Big Glove** | Flock 5 | 0.4 | 0.2 | 0.74 | 0.75 | 48 | 0 | goes where you point, 12 | Holds a small Mob, door, boulder or rope; a large one 1 s, once in 5 s; a boss never. Friends: a step over the drop, or a throw 8 up |
+| – | **Falling Short** | Steel 3 | 0.04 | 0.08 | 0.22 | 3 | 14 | 40 | 1.8, a quarter less after 8 hits | Eight pieces. A dash calls them back: each 14, one Mob takes four at most. Without a dash they come by themselves after 4 s, without harm |
+| – | **Rivet Gun** | Shot 3 | 0.02 | flies | 0.18 | 5 | 5 | 40 | 14 | The tenth rivet on one thing: 20 more, and it is Open for 2 s. In a Block of yours it holds what hangs on it |
+| – | **Weak Spot** | Spark 3 | 0.04 | flies | 0.42 | 2.2 | 20 | 0 | 7 | Hold, 2 Light: 3 wide of ground is gone for 2 s, up to 4 deep, 10 away. Nothing under a house, no built Block of anybody. Who stands in it when it comes back is lifted out |
+| – | **Lift Boy** | Flock 3 | 0.1 | 0.2 | 0.7 | 1 | 18 | 0 | 1.5 wide, 8 up and down | One trip 1.6 s. Carries two. *Ding* 0.3 s before it starts |
+| – | **Ice Tongs** | Steel 4 | 0.2 | 0.16 | 0.36 | 1.4 | 56 | 8 | 2.2 | Small Mobs under a quarter of their health, or Cold ones, are held up to 5 s. As a club 70, thrown 90 and 10 far |
+| – | **Fragile** | Shot 4 | 0.2 | flies | 0.8 | 1 | 42 | 20 | 12, in an arc | Six in turn, never one twice: anvil 84 · springs, throws 5 up · plates, five splinters of 14 · pillow, only a push · frost, Cold · fireworks, 3 wide for 42. Shake for 0.5 s and you hear it; shake again for the next, once |
+| – | **Cold Breath** | Spark 4 | 0.1 | flies | 0.56 | 1.5 | 40 | 5 | 6, a cone | Cold. Hold, 3 Light: ice up to 10 Blocks long for 8 s, two lines at a time. It never closes a friend in |
+| – | **Shovel Men** | Flock 4 | 0.4 | 0.2 | 0.74 | 2 × 0.75 | 17 | 0 | throw 6 | They clear loose ground 2 high in front of you, 4 Blocks a second, and it goes into your bag |
+| – | **Coffee Grinder** | Shot 5 | 0 | flies | 0.12 | 9 | 8 | 0 | 12 | Starts at 4 a second, 9 after 1.5 s; the spread grows from 5 to 25 degrees. After letting go one more second |
+| – | **Grand Entrance** | Steel 6 | 0.5 | 0.2 | 0.96 | 0.6 | 250 | 10 | falls from 8 above the target, 3 wide | Its shadow lies there from the first moment. Hold: it hangs as a hook for 5 s, and the next hit on the rope drops it. Plays one chord |
+
+### Step 7
+
+Stage 6 first: Brass Contrary, Once Around, the three Works.
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 8 | **Storm Rooster** | Steel 6 | 0.16 | 0.12 | 0.38 | 1.5 | 95 | 18 | 3; thrown 12 | Thrown: 95. After 2 s lightning, 2 wide, 170, once in 6 s. Between two vanes up to 12 apart: all on the line. In a real Gale every 3 s |
+| 18 | **Longest Bow** | Shot 6 | 0.6 | flies | 0.82 | 0.7 | 144 | 0 | 30 | 144 at a stretch of 8 Blocks. 60 at 2, 230 at 14, and that takes longer to walk. Goes through everything small. With a friend as the end a quarter more |
+| 28 | **Tall Light** | Spark 6 | 0.3 | 0.1 | 0.84 | 0.8 | 156 | 0 | 9, a beam 1 wide | One turn in 1.25 s. Each Light: 0.15 turns a second more for 5 s, 2 a second at most. You walk 4. A friend may carry you |
+| 37 | **Kite Family** | Flock 5 | 0.4 | 0.1 | 0.5 | 1 | 36 | 0 | 10 | One kite for each key. Each out: you fall a fifth slower; with four you glide 3 forward for 1 down |
+| 38 | **Tiny Builders** | Flock 6 | 0.4 | flies | 0.84 | 3 × 0.8 | 21 | 0 | 8 | 1 Block for 10 throws. Stone: pushes. Glass: Splinter. Sand: Faint. Ice: Slipping. Nothing: they throw their helmets, 14. A step costs you its Blocks, 2 a second, 8 at a time |
+| 51 | **The Other Way** | Steel 6 | 0.16 | 0.14 | 0.2 | 2 | 84 | 0 | 2.2 | Each swing sets your speed to 12 the other way. Three in the air; ground, hook or a Mob you hit from above gives them back |
+| 52 | **Wind Road** | Spark 6 | 0.04 | flies | 0.42 | 2.2 | 57 | 0 | 10 | Hold, 3 Light: 12 long, 2 wide, 8 s, two at a time. You fly 16 a second on it, shots half as fast again; small Mobs leave at 12 |
+| 53 | **Contrary Hen** | Flock 6 | 0.3 | 0.2 | 1.5 | 0.5 | 100 | 0 | egg 2 wide | She keeps as far from the middle as you, 10 at most. Lays when a Mob is within 1.5 of the middle, once in 2 s. On your thread: an egg each second for half |
+| – | **Wild Horse** | Steel 6 | 0.2 | 0.2 | 0.1 | 2 | 76 | 10 | 2, after 2 s of turning 5 | Holding turns you; you walk 5 meanwhile. After 6 s you are dizzy for 0.8 s |
+| – | **Ring Toss** | Shot 6 | 0.08 | flies | 0.42 | 2 | 36 | 40 | 12 | Six rings on one Mob, for 6 s. Each new one: 7 more for every ring that lies there. The seventh takes all off and they come home |
+| – | **Barrel Organ** | Spark 6 | 0 | flies | 0.34 | 3 | 38 | 10 | 8 | Notes seek a target. Standing 2.5 a second, running 3.3, over 14 fast 4.5. Hold still with 3 Light: one chord, 190, 6 wide |
+| – | **Wooden Herd** | Flock 6 | 0.5 | 0.3 | 2.24 | 3 × 0.33 | 50 | 0 | 16, straight ahead | Every 3 s three animals, 14 a second, 0.3 s apart, over 2 Blocks of height. A friend may ride the last |
+| – | **Zip** | Steel 6 | 0.08 | 0.08 | 0.24 | 2.5 | 56 | 20 | 2.4 | Teeth stay 4 s. The stab into a second Mob: both are pulled together, 8 apart at most, and take 56 more. Into a wall: small Mobs hang for 2 s |
+| – | **Pattern Gun** | Shot 6 | 0.1 | flies | 1.24 | 8 × 0.75 | 17 | 0 | 14 | Eight dots in a field of 5 × 5; three patterns to keep, change by a tap. Fewer dots, the same damage together |
+| – | **Patchwork** | Spark 6 | 0.06 | flies | 0.44 | 2 | 50 | 25 | 8 | Squares 2 × 2 stay 10 s, eight at most, three patterns in turn. A seam does 25 every 0.5 s to one Mob once, however many seams |
+| – | **Thimble Knights** | Flock 6 | 0.3 | 0.1 | 0.94 | 3 × 0.75 | 22 | 0 | 1.5 in front of you | Each stops one small thrown thing in 2 s. Point, and they stand there. 150 health each, back after 6 s |
+| – | **Full Stop** | Steel 6 | 0.12 | 0.12 | 0.22 | 2.2 | 70 | 10 | 2.4 | Every fourth blow: 98, and everything small within 4 stands for 1 s, the same Mob once in 4 s |
+| – | **Page One** | Shot 6 | 0.08 | flies | 0.42 | 2 | 50 | 0 | 12 | Unfolds after 4 Blocks, 2 wide then. On a head: Faint for 2 s, once in 6 s. Bosses only hear it rustle |
+| – | **Capital Letters** | Spark 6 | 0.3 | flies | 0.7 | 1 | 125 | 0 | 8, falls from 6 above | O rolls 8 on · I stabs, 1 wide, 160 · T stays 8 s as a platform · in turn, or choose with up, level, down. Big Spark, 3 Light: a word of four |
+| – | **Folded Boy** | Flock 6 | 0.2 | 0.1 | 0.7 | 1 | 30 | 65 | runs 9 | Whoever he shouted at takes 8% more from everybody for 5 s, a boss 4%. One boy, however many keys; each more makes him faster |
+| – | **Long Distance** | Steel 6 | 0.08 | 0.1 | 0.22 | 2.5 | 67 | 0 | 2; or where you hung up | Hold to hang up: the place stays for 20 s, 40 away at most, and you see it in a small window. A boss takes two thirds through it |
+| – | **Party Line** | Shot 6 | 0.08 | flies | 0.26 | 3 | 28 | 20 | 10 for each mouth | Four mouths, 8 s. A shot through all four does a fifth more for each, and starts anew at each. Friends' shots go through too |
+| – | **Hold Music** | Spark 6 | 0.04 | flies | 0.36 | 2.5 | 50 | 0 | 9 | Hold, 3 Light: up to 5 s a Mob waits, unhurt; then all at once, and a tenth more. One at a time. On a boss: nothing waits, harm comes 2 s later |
+| – | **Switchboard Operator** | Flock 6 | 0.2 | 0.1 | 0.2 | 2 | 25 | 0 | 10 | Every other blow of friends within 20 lands on your target as it is, nothing added. Bosses count once a second. Alone: your own baton's |
+| – | **Stove Pipe** | Shot 6 | 0 | flies | 0.2 | 5 | 19 | 5 | 7, a cone 2 wide at the end | Burning. 1 lamp oil for 5 s; without it warm smoke: 9 a hit. Melts ice, dries silt |
+
+From Late Bloomer and The One That Got Away:
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| – | **Pruning Hour** | Steel 7 | 0.24 | 0.16 | 0.4 | 1.25 | 170 | 10 | 3.2 | A Mob with less than a third of its health loses a part, once each: claw 200, wheel rolls 10 far for 170, umbrella carries you down. Lies 10 s, one use |
+| – | **Seed Catalogue** | Shot 7 | 0.06 | flies | 0.34 | 2.5 | 40 | 40 | 14 | Five seeds on one Mob. Ripe after 5 s: 80. Hit after 2 s: 20. A beaten Mob's seeds fly to the next |
+| – | **Follow the Light** | Spark 7 | 0.04 | flies | 0.42 | 2.2 | 80 | 0 | 9 | Hold and draw, 3 Light: a shoot up to 12 long grows 8 a second through everything, 400 once to each. It stays 6 s as wood to climb, breaks no Block |
+| – | **Window Box** | Flock 7 | 0.2 | flies | 0.8 | 4 × 1 | 17 | 0 | 10 | That is four flowers. It has three; watered (1 Light, 20 s) one more, five at most. Turns to where you point |
+| – | **Tail End** | Steel 8 | 0.2 | 0.2 | 0.26 | 1.5 | 190 | 15 | 2.8 | Each blow a wave 1 high, 10 far, 40. Three within 2 s stand up: 4 high, 250. You can ride it |
+| – | **Old Hooks** | Shot 8 | 0.08 | flies | 0.32 | 2.5 | 56 | 40 | 16 | Five hooks, 8 s. Pull (hold for 0.4 s): 112, small Mobs come along. In two things at once: both come together |
+| – | **Fish Story** | Spark 8 | 0.1 | flies | 0.74 | 1.2 | 130 | 60 | 10 | Each telling a quarter more and a Block larger: 130 to 325 at the seventh, 7 long. Hitting with something else, or 4 s without telling: small again |
+| – | **School's Out** | Flock 8 | 0.1 | 0.1 | 0.8 | 6 × 1 | 16 | 0 | 8 | Thirty fish in six groups. When you leap from a thread or out of water: one large fish, 6 long, 300, once in 6 s, and the groups rest for 3 s |
+
+### Step 8
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 9 | **One Second Late** | Steel 7 | 0.12 | 0.12 | 0.26 | 2 | 78 | 50 | 2.4 | The outline hits for 39, where you were. A friend's hit within 0.15 s of it: both a quarter more |
+| 19 | **Call and Answer** | Shot 7 | 0.06 | flies | 0.34 | 2.5 | 56 | 0 | between the two, 20 at most | 56 at 8 apart, 40 at 2, 72 at 14 and more. Through everything small. On a hook the other one stays 30 s |
+| 29 | **Backwards Key** | Spark 7 | 0.04 | flies | 0.42 | 2.2 | 80 | 0 | 9 | Hold, 3 Light: 3 s backwards. What it bumps into takes 200, and so does it. A boss: its last step only. A friend: 6 Light, place and health of 3 s ago, once in 30 s for each friend |
+| 39 | **Your Double** | Flock 7 | 0.3 | 0.1 | 0.6 | 1 | 70 | 0 | that of its weapon | 70 a second, whatever you hand it. Tricks yes; Light and special shots come from you. No Flock weapon, and nothing with an hour in it |
+| 54 | **Hand-Me-Down** | Steel 7 | 0.2 | 0.16 | 0.36 | 1.4 | 120 | 40 | 2.4; thrown 12 | Each change of hands a fifth more, six times: 120 to 264. On the ground for 1 s: from one again. A wall or hook gives it back and counts half |
+| 55 | **Change Places** | Spark 7 | 0.04 | flies | 0.36 | 2.5 | 70 | 0 | 9 | Hold, 3 Light: 12 apart at most, free line. Between you: 350. Never into a Block; not with a large Mob or a boss |
+| 56 | **Not Done Yet** | Flock 7 | 0.2 | 0.1 | 0.36 | 1.5 | 47 | 0 | 1.8 | As your Ghost's hands it hits the same. Every five hits: a second off the revive, 3 at most. Alone: 5 s for three hits, once a fight |
+| 10 | **Twelve at Once** | Steel 8 | 0.06 | 0.1 | 0.18 | 3 | 110 | 0 | 2.6 | Marks last 10 s, twelve for each player and target. The sweep takes 1 s. Friends' hits mark too, 60 each. A thirteenth mark pushes the first out, unpaid |
+| 20 | **The Borrowed Moon** | Shot 8 | 0.5 | flies | 2 | 3 × 0.4 | 165 | 0 | across the screen | Three passes, 0.6 s apart: 120, 165, 210; 2, 3 and 4 wide. One moon. Leans small Mobs 2 towards it. Shots near it a fifth faster. As a hook 5 s |
+| 30 | **Five Minutes of Morning** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 99 | 0 | 10 | Hold, all your Light, at least 6: 12 s, once in 60 s. All get 1 Light a second. Mobs a third slower. A hit on a shadow counts half, never together with one on the Mob |
+| 40 | **The Whole Orchestra** | Flock 8 | 0.1 | 0.1 | 0.46 | 1.5 | 66 | 0 | baton 1.4 | On the beat, 0.67 s: all helpers of all within 25 strike once more for a third. Friends on the beat a tenth more. Eight beats without a miss: a fifth more, for as long as it goes on |
+| 57 | **Before You Know It** | Shot 8 | 0.5 | flies | 0.76 | 0.8 | 200 | 24 | 40 | The line hurts all on it. Catch: stand still from the shot until the bang, 0.4 s: the next does half as much again, twice in a row at most. A friend's catch: 100 more on its way |
+| 58 | **Once More** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 99 | 0 | 10 | Hold, all your Light, at least 6, once in 60 s. The last 5 s of everybody within 40, half as strong. Things that were called again are not called a third time |
+
+From the last bosses, the great nights, the towers and the Night Desk:
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| – | **Second Fiddle** | Steel 8 | 0 | 0.2 | 0.3 | 2 | 150 | 10 | circles 2.5 | Goes round by itself. A blow within 0.15 s of it passing you: once round at 6 wide, 225 |
+| – | **Seven Sisters** | Shot 8 | 0.1 | flies | 1.14 | 7 × 0.8 | 35 | 0 | 16, back in a curve | One press, seven moons, 0.08 s apart. Through all. Each moon hurts a Mob once, out or home |
+| – | **Bright Idea** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 99 | 0 | 10 | Hold, 3 Light: a sun for 8 s, one at a time. 62 a second to all it sees within 8. No light through Blocks |
+| – | **Hangers-On** | Flock 8 | 0.1 | 0.1 | 0.8 | 3 × 1 | 33 | 0 | round your target, 1.5 | Round a friend: each moon stops one small thrown thing in 3 s, and a tenth less harm |
+| – | **Slipper** | Steel 8 | 0.08 | 0.1 | 0.22 | 2.5 | 110 | 20 | 1.6, then 2.4, then 3.4 | The beat is 0.4 s. On it: 110, 132, 154, and it stays there. Off it: from the first |
+| – | **Fan** | Shot 8 | 0.1 | flies | 1.14 | 9 × 0.8 | 27 | 0 | 8, 80 degrees wide | They stick for 3 s. Close: all home. Of the 27, 14 on the way out and 13 on the way home |
+| – | **Three-Four Time** | Spark 8 | 0.1 | flies | 0.4 | 2 | 124 | 0 | 8 | Hold, 3 Light: three fields, 3 wide each, for 9 s. One of them strikes each second in turn, 200. Friends on the right one get 1 Light |
+| – | **Back Row** | Flock 8 | 0.2 | 0.1 | 0.96 | 4 × 0.8 | 31 | 0 | 2 for each dancer | The row grows from 4 to 10 wide in 20 s without a hit on you. A hit: 4 again |
+| – | **Rubber Stamp** | Steel 8 | 0.5 | 0.2 | 0.64 | 0.75 | 400 | 10 | 2.6, 2 wide | DENIED: its next attack does not come, the same Mob once in 6 s. A boss: 0.5 s later, once in 15 s |
+| – | **Fine Print** | Shot 8 | 0 | flies | 0.1 | 10 | 14 | 40 | 16 | Every tenth: 70, and it goes through everything |
+| – | **By Order** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 99 | 0 | 9 | Hold, 3 Light: a sign for 10 s, 8 around it, one at a time. Whoever breaks it: 165, once a second. For a boss every rule counts once in 3 s |
+| – | **Queue Here** | Flock 8 | 0.3 | 0.1 | 0.6 | 1 | 99 | 0 | rope 4 long | It strikes the first in line. Small Mobs within 8 stand in line for 3 s, the same one once in 8 s. Bosses do not queue |
+| – | **The Whole Clock: great hand** | Steel 8 | 0.3 | 0.2 | 0.5 | 1 | 330 | 0 | 4, half a circle | Change its form only at the Night Desk |
+| – | **The Whole Clock: minutes** | Shot 8 | 0.04 | flies | 0.16 | 5 | 40 | 0 | 18 | Every sixtieth shot is an hour: 200 |
+| – | **The Whole Clock: bell** | Spark 8 | 0.2 | 0.1 | 0.7 | 1 | 248 | 0 | a ring of 4 round you | Big Spark, 3 Light: 8 wide, 1,240 |
+| – | **The Whole Clock: small Old Hush** | Flock 8 | 0.5 | 0.2 | 0.56 | 0.8 | 124 | 0 | falls from 5 above | 2 wide. Two keys. When you are pleased with him, he rings |
+| – | **Quarterstaff** | Steel 8 | 0.06 | 0.1 | 0.18 | 3 | 90 | 22 | 2.8 to both sides | Every fourth: a ring that runs 8 along the ground through Blocks, 80 |
+| – | **Half a Chance** | Shot 8 | 0.1 | flies | 0.4 | 2 × 2 | 40 | 24 | 14 | Two halves, two targets. Both to one, for want of another: 40 and 60 |
+| – | **Third Wish** | Spark 8 | 0.1 | flies | 0.4 | 2 | 100 | 24 | 10 | Two small wishes free, the third great, also free, within 2 s. See below |
+| – | **Full House** | Flock 8 | 0.2 | 0.1 | 1.7 | 4 × 0.5 | 50 | 0 | 10 | One key, four small ones: hits · shoots 10 far · shines 4 wide, Faint for Mobs · fetches what lies within 12, and bites |
+| – | **Bouquet** | Shot 8 | 0.12 | flies | 1.12 | 5 × 0.8 | 48 | 0 | 12 | Roses stick for 6 s, fifteen at most. Who walks through: 25, once a second. Not in the way of players |
+| – | **Everything Must Go** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 90 | 10 | 9 | A label a hit, 10 s, ten at most. Hold, 3 Light, "Sale": all small ones and loose things fly to where you point, 450 there, 3 wide |
+| – | **Rule of Thumb** | Shot 8 | 0.4 | flies | 0.6 | 1 | 198 | 0 | 24, along your line | The line is straight and stays until you draw another. Through Mobs and up to 6 Blocks of wall |
+| – | **Front Seat** | Flock 7 | 0.4 | 0.2 | 1.4 | 0.5 | 140 | 0 | rolls 12 along | Carries two at 12 a second, over 2 high. Steer by leaning |
+| – | **Spring Heels** | Steel 7 | 0.06 | 0.1 | 0.18 | 3 | 72 | 8 | 1.8 | Up: you jump 2 higher once in the air. Down: you bounce off a Mob 5 up |
+| – | **Good Old Blade** | Steel 7 | 0.12 | 0.12 | 0.16 | 2.5 | 78 | 20 | 2.4; the copy 12 | The beat is that of the Stray Hand. The copy: 47, through everything small |
+| – | **Same Old Bow** | Shot 7 | 0.5 | flies | 0.76 | 0.8 | 117 | 50 | 20 | The second starts when the first has hit, from where you stood, for half. Hits nobody: no second |
+| – | **Everlasting Candle** | Spark 7 | 0.04 | flies | 0.36 | 2.5 | 70 | 0 | 9 | Twelve on the walls. All at once, 3 Light: each 60, one Mob six at most |
+| – | **The Kettle's Mother** | Flock 7 | 0.3 | 0.1 | 0.6 | 1 | 45 | 55 | 2 | A small kettle each hit, four at most, each 6 a second for 8 s. Kick her: 230, 3 wide, and all small ones too |
+| – | **All My Yesterdays** | Steel 8 | 0.1 | 0.14 | 0.16 | 2.5 | 132 | 0 | that of each weapon, a third more | Each blow 132, however it was once. What happens as it lands: at most one effect a blow |
+| – | **Second Post** | Shot 8 | 0.06 | flies | 0.34 | 2.5 | 79 | 0 | 16 | The eight openings in turn; the shots are not used up. A miss comes round once, for half |
+| – | **Long Exposure** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 99 | 0 | 10 | Hold, 3 Light: 3 s of your way; each Light more 1 s, 8 s at most. The line: 495, each Mob once. 1 wide |
+| – | **Family Reunion** | Flock 8 | 0.3 | 0.1 | 0.6 | 1 | 99 | 0 | that of each helper | One key each, and they share as always. The photograph, every 30 s: 200, 6 wide, once |
+
+**Third Wish, the nine.** A small wish is thrown up, level or down. The two before make the third. 172, once for each Mob, where nothing else is said; the free damage above already counts it.
+
+| First, then | Up | Level | Down |
+|---|---|---|---|
+| **Up** | Falling star, 4 wide | A gust: all small ones fly 8 | Rain for 4 s: Wet, five times 35 |
+| **Level** | A lamp in the air for 6 s, 29 a second | A bolt right through, 24 far | A wall of light, 3 high, 4 s |
+| **Down** | A spring: friends 8 up, Mobs too | Fire along the ground, 10 far, Burning | You get 2 Light, and 10% health |
+
+**The Encore** (Past Midnight, any Class). It has no blow of its own: it does what the weapon did that you held last, reach, trick and all, at **two thirds**, and the porcelain one beside you does the same 0.75 s later at **one third.** So together as much as the weapon alone, in two places. Light is paid once. Not with a weapon that has an hour in it.
+
+**What I doubt here**
+
+1. **That a hundred weapons are really different** when one plays them. The table makes them equally strong; it cannot make them fun. Each still needs its tests in play, and what fails is left out: no step needs all of them.
+2. **What stops Mobs** (Rubber Stamp, Full Stop, Hold Music, Queue Here, Backwards Key) can freeze a whole fight when four friends bring one each. So a rule for all: **after any stop a Mob cannot be stopped again for 3 s, whoever does it.**
+3. **Weapons that work from far through a wall** (Long Distance, Rule of Thumb, Low Note) could make a boss harmless. Bosses have an answer to hiding; try exactly that.
+4. **Small Change with dear coins** is the only one that goes over its Class, for money. If everybody only shoots with money, 130 becomes 115.
+
+## 6. For others
 
 - **Producer:** done, *The Other Boot* is in.
 - **Lead Programmer, what is hard here:** This Side Up takes placed furniture out of the World and puts it back (the Host decides, like planting the Street Lamp). Tall Order lifts the player's body off the ground, so movement has to look for the ground 2 to 6 Blocks further down. Crossed Threads needs a guard against going in circles: one hop, never two.

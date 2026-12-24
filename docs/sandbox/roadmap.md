@@ -26,7 +26,7 @@ Ticket [#25](https://github.com/edisonmalasan/project-lantern/issues/25), map #1
 | **7a High wind** | The second half: harder, faster, stranger | Windy Roofs, Drifting Roofs, the three Works | Once Around, Brass Contrary, Follow the Pattern, Stop Press, Wrong Number | The next metal, Forge 7 |
 | **7b The Glasshouse** | Something grows towards your lamp | Wild Glasshouse | Late Bloomer, The One That Got Away, Tall Goodnight | Spreading slows down for good |
 | **8a Midnight** | The deepest places, the best weapons and the ending | Heartworks, Foundry, Star Machine, the four towers, the Great Clock | The Two Who Went Up, All About Me, House Rules, The Keeper | The ending |
-| **8b After midnight** | Everything for those who stay | Mirror ballroom | Shall We?, All Hands, harder versions of every boss | Special seeds, secret seeds, the great nights |
+| **8b After midnight** | Everything for those who stay | Mirror ballroom | Shall We?, All Hands, the last harder versions | Special seeds, secret seeds, the great nights |
 
 **Early Access is possible after step 4, not before.** Whether, when and at what price stays with the user.
 
@@ -48,6 +48,21 @@ The user wants every feature of the [Terraria list](../research/terraria-feature
 
 [**Gear and growing**](gear-and-growing.md) has its own table in section 10. In short: step 1 gets three foundations (Luck in every roll, picks and Blocks as numbers, things that remember what was joined into them); 5a the tools, Poppers and carts; 5b Luck, sets, shelves of potions, flasks, Lines and new kinds of weapons; 6 the Class Pins and vaults; 7a and 7b the trees and wings; 8a the best of everything; 8b the trophies and the hidden difficulty.
 
+[**Balance**](balance.md) says how hard each Class hits at every stage and how long each boss takes. Whoever builds a boss takes its health from there. **Typing numbers in?** Weapons: [section 5 of the weapon plan](weapons-by-step.md#5-the-numbers). Mobs: [Mobs in numbers](mob-numbers.md). Attacks of the bosses of steps 2 to 4: [section 10 of the boss sheet](bosses-and-their-weapons.md#10-the-attacks-of-steps-2-to-4-in-numbers).
+
+[**Filling the gaps**](filling-gaps.md) has its own table in section 14. In short:
+
+| Step | What it adds |
+|---|---|
+| 4 | Colours of lamp metal, coat and glass; the first prizes of the notebook |
+| 5a | Joining prices, cap skins and spores, Free Build's switches, pets and lamps, iron box. **Furniture themes: Toy and Lampcap first; the rest is promised only when these two have worked** |
+| 5b | An uninvited house, the odds of second roads, Residents' throws |
+| 6 | Six sick Mobs with their finds, Salt Rake, Salt Galleries, falling lights, liquids that meet, Puddle Jack, Grit Whirl, plain dyes, moods, captain's box |
+| 7a | Old mains, quick and slow drops, Loose Laundry, Hard for every boss, three mini bosses |
+| 7b | Five Biome weapons, **Give Way only when we know whether players can stand on ground that moves**; moving dyes, Perhaps |
+| 8a | Silver that grows, ember ore, backwards glass, Whoever, Very Hard for the main bosses |
+| 8b | Very Hard for the optional bosses, Hardest, season bags, packs, rule packs, a server of its own |
+
 **5a and 5b:** what is built, ridden or wired is 5a. What you fight with or against is 5b.
 
 **If something must wait, 8b waits first:** nothing on the way to the ending depends on it.
@@ -61,8 +76,8 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | Feature | Begins | Grows |
 |---|---|---|
 | 1.1 World made by the computer | 1: one size, one seed | 2 larger, 3 Small, 6 choice of evil and Medium, 8 Large and special seeds |
-| 1.2 Digging, trees, placing, back walls | 1 | 2 back walls |
-| 1.3 Slopes, half-Blocks, platforms | 1 platforms, and slopes the World maker cuts, **if #26 shows that you can walk up them** | 2 slopes and half-Blocks you hammer yourself |
+| 1.2 Digging, trees, placing, back walls | 1 | 2 back walls, which the hammer takes down |
+| 1.3 Slopes, half-Blocks, platforms | 1 platforms, and slopes the World maker cuts, **if #26 shows that you can walk up them** | 2 **the hammer**, also for characters made before ([decision 45](../decisions.md)): slopes and half-Blocks you make yourself |
 | 1.4 Depth layers | 1: two | 3 three, 7 High Spray, 8 Low Fires |
 | 1.5 Moving light | 1 | 3 glowing ores and Biomes |
 | 1.6 Liquids | 4 water | 5 buckets and pumps, 6 wax and the draining, 8 molten brass, undo water. The Hanging Rain stands from step 3 as a place; its drops become undo water in 8 |
@@ -76,7 +91,7 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | 3.1 Tools | 1 | Three better picks: from Old Hush (1), The Little Minute (4) and Brass Contrary (7). Drill and chain saw 7 |
 | 3.2 Ores | 1 brass | 3 cold iron, 4 blue copper, 6 singing nickel, 7 thunder tin, 8 the last two |
 | 3.3 Stations | 1 workbench, Forge 2 | One forge step with each main boss |
-| 3.4 Recipes | 1: 29 of them | 173 in all |
+| 3.4 Recipes | 1: 29 of them | 284 so far |
 | 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4 growing and three dishes |
 | 3.6 Fishing | 4 | 5 more liquids and pets |
 | 4.1 Classes | 1: all four | |
@@ -127,8 +142,8 @@ Each is a small playable piece. **Every one is done only when** Host and Guest s
 | G2 | Craft and store ([#45](https://github.com/edisonmalasan/project-lantern/issues/45)) | Chest, workbench, crafting from chests, quick places | G1 |
 | H | A new World from a seed ([#46](https://github.com/edisonmalasan/project-lantern/issues/46)) | Lamp Streets and Sunk Streets, checked so that nothing you need is out of reach | D, F |
 | I | Falling in a dug World ([#47](https://github.com/edisonmalasan/project-lantern/issues/47)) | Ghosts float through ground; your last lamp; getting up in a narrow tunnel | C2, F |
-| J | Old Hush among Blocks ([#50](https://github.com/edisonmalasan/project-lantern/issues/50)) | The Belfry in the World. Walls and trenches do not beat him. Each player chooses one of two weapons | H, I, L |
-| K | The first three Mobs ([#48](https://github.com/edisonmalasan/project-lantern/issues/48)) | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe. The thread holds a Mob | G1, H, C3 |
+| J | Old Hush among Blocks ([#50](https://github.com/edisonmalasan/project-lantern/issues/50)) | The Belfry in the World. Walls and trenches do not beat him. Each player chooses one of two: the Doorknocker (P) or a Low Note (O). Until both are built, any two weapons stand on the cards | H, I, L |
+| K | The first three Mobs ([#48](https://github.com/edisonmalasan/project-lantern/issues/48)) | First the Trundler alone, because it is the first to walk on ground that changes; then Wick Snipper and Downpipe (no Water shot before step 4). The thread holds a Mob | G1, H, C3 |
 | L | Stray Hand, Springbow, Pocket Candle ([#49](https://github.com/edisonmalasan/project-lantern/issues/49)) | First today's blade becomes a weapon with its own settings, then the first of Shot and of Spark | G2, K, F |
 | M | Brass, finds and Rarity ([#51](https://github.com/edisonmalasan/project-lantern/issues/51)) | Forge 2, pots, chests, a spare flame, a sound for each Rarity | G2, H |
 | N | The next three Mobs ([#52](https://github.com/edisonmalasan/project-lantern/issues/52)) | Silt Diver, Moth Lamp, Button Thief | K |
@@ -142,7 +157,7 @@ The Lead Programmer checked this list and split the tickets that were too big; t
 
 **Beside them, not after them:** the Artist draws Blocks, Mobs and weapons, and the Sound Designer makes digging sounds. Each picture starts when its ticket has shown in plain shapes that it is fun.
 
-**If step 1 takes too long, cut in this order:** the Walking Kettle (the Grumpy Box stays, so all Classes stay), the Button Thief and Moth Lamp, the Low Note, the Sunk Streets. **Never cut:** saving, comfort in building, the thread on Blocks, one weapon of each Class.
+**If step 1 takes too long, cut in this order:** the Walking Kettle (the Grumpy Box stays, so all Classes stay), the Button Thief and Moth Lamp, the Low Note (then Old Hush offers a Street Lamp as his second card), the Sunk Streets. **Never cut:** saving, comfort in building, the thread on Blocks, one weapon of each Class.
 
 ## No wait for friends
 

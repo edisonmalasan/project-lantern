@@ -1,0 +1,218 @@
+using System;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// What one player carries: 48 places, the first 8 of them the quick bar. The Host's bag is the true one; the
+    /// player's PC shows a copy.
+    /// A player's request names the place and the Thing they saw there. If something else is there by now, or the
+    /// place does not exist, nothing changes and the answer is false. So a slow connection never moves a wrong thing,
+    /// and numbers from another PC need no other check.
+    /// </summary>
+    public sealed class Bag
+    {
+        public const int Places = 48, QuickPlaces = 8;
+
+        /// <summary>Pick, axe and hammer are worn. This place shows them and never holds anything.</summary>
+        public const int ToolPlace = 0;
+
+        private Stack[] stacks = new Stack[Places];
+        private bool[] favourites = new bool[Places];
+
+        /// <summary>Another number after every change. Whoever draws or sends the bag remembers the last one.</summary>
+        public int Version { get; private set; } = 1;
+
+        public Stack this[int place] => stacks[place];
+
+        /// <summary>A favourite is not sorted and not thrown away. It can be moved and used up.</summary>
+        public bool IsFavourite(int place) => favourites[place];
+
+        /// <summary>How many of a kind, whatever their stage, Tuning, colour and parts.</summary>
+        public int CountOf(ItemKind kind) => stacks.Where(stack => stack.Kind == kind).Sum(stack => stack.Count);
+
+        /// <summary>
+        /// Says what is in a place, whatever was there: for loading, and to give a new player their first things.
+        /// Never for moving, or something is copied or lost.
+        /// </summary>
+        public void Put(int place, Stack stack, bool favourite = false)
+        {
+            if (!CanHold(place))
+                throw new ArgumentOutOfRangeException(nameof(place), place, $"Things are in places 1 to {Places - 1}.");
+            Set(place, stack, favourite);
+            Version++;
+        }
+
+        /// <summary>
+        /// Fills started stacks first, then free places: weapons and Blocks look in the quick bar first, everything
+        /// else in the rows. Gives back what did not fit, which must stay where it came from.
+        /// </summary>
+        public Stack Add(Stack stack)
+        {
+            int before = stack.Count;
+            for (int place = 0; place < Places; place++)
+                Stack.Pour(ref stack, ref stacks[place]);
+
+            if (!stack.IsNothing)
+            {
+                bool forTheHand = Item.Of(stack.Kind).Group is ItemGroup.Weapon or ItemGroup.Block;
+                int free = forTheHand ? FreePlace(1, Places) : FreePlace(QuickPlaces, Places);
+                if (free < 0)
+                    free = FreePlace(1, Places);
+                if (free >= 0)
+                {
+                    stacks[free] = stack;
+                    stack = default;
+                }
+            }
+            if (stack.Count != before)
+                Version++;
+            return stack;
+        }
+
+        /// <summary>To a free place, onto the same Thing as far as it fits, or in exchange for another Thing.</summary>
+        public bool Move(int from, int to, Thing seen)
+        {
+            if (!Holds(from, seen) || !CanHold(to) || from == to)
+                return false;
+            if (stacks[to].Thing == seen)
+                return PourPart(from, to, stacks[from].Count);
+
+            Stack other = stacks[to];
+            bool otherFavourite = favourites[to];
+            Set(to, stacks[from], favourites[from]);
+            Set(from, other, otherFavourite);
+            Version++;
+            return true;
+        }
+
+        /// <summary>Half, rounded up, to a free place or onto the same Thing as far as it fits.</summary>
+        public bool MoveHalf(int from, int to, Thing seen) =>
+            Holds(from, seen) && CanHold(to) && from != to && (stacks[to].IsNothing || stacks[to].Thing == seen)
+            && PourPart(from, to, (stacks[from].Count + 1) / 2);
+
+        /// <summary>Makes it a favourite, or no longer.</summary>
+        public bool Mark(int place, Thing seen, bool favourite)
+        {
+            if (!Holds(place, seen) || favourites[place] == favourite)
+                return false;
+            favourites[place] = favourite;
+            Version++;
+            return true;
+        }
+
+        /// <summary>
+        /// Uses up one, as placing a Block does. When it was the last, the next stack of the same Thing moves into its
+        /// place, so that building goes on.
+        /// </summary>
+        public bool Use(int place, Thing seen)
+        {
+            if (!Holds(place, seen))
+                return false;
+            Stack rest = stacks[place].With(stacks[place].Count - 1);
+            bool favourite = favourites[place];
+            stacks[place] = rest;
+            int next = rest.IsNothing ? Array.FindIndex(stacks, stack => stack.Thing == seen) : -1;
+            if (next >= 0)
+            {
+                rest = stacks[next];
+                favourite |= favourites[next];
+                Set(next, default, false);
+            }
+            Set(place, rest, favourite);
+            Version++;
+            return true;
+        }
+
+        /// <summary>
+        /// Joins and orders the rows by group, stage and name. The quick bar and favourites stay as they are.
+        /// </summary>
+        public void Sort()
+        {
+            int[] places = Enumerable.Range(QuickPlaces, Places - QuickPlaces).Where(place => !favourites[place]).ToArray();
+            Stack[] before = places.Select(place => stacks[place]).ToArray();
+            foreach (int place in places)
+                stacks[place] = default;
+
+            // The order of two that differ only in what is written last stays as it was.
+            Stack[] ordered = before.Where(stack => !stack.IsNothing)
+                .OrderBy(stack => Item.Of(stack.Kind).Group).ThenBy(stack => stack.Thing.Stage)
+                .ThenBy(stack => Item.Of(stack.Kind).Name, StringComparer.Ordinal)
+                .ThenBy(stack => stack.Thing.Tuning).ThenBy(stack => stack.Thing.Colour).ToArray();
+            int used = 0;
+            foreach (Stack one in ordered)
+            {
+                Stack stack = one;
+                for (int i = 0; i < used; i++)
+                    Stack.Pour(ref stack, ref stacks[places[i]]);
+                if (!stack.IsNothing)
+                    stacks[places[used++]] = stack;
+            }
+            if (!before.SequenceEqual(places.Select(place => stacks[place])))
+                Version++;
+        }
+
+        /// <summary>The bag as bytes, for the player's own PC and for the character's file.</summary>
+        public byte[] Pack() => PackedBag.Write(this);
+
+        /// <summary>
+        /// Makes this bag what the bytes say. Throws InvalidDataException, and changes nothing, if they are damaged,
+        /// no bag, or made by a newer game.
+        /// </summary>
+        public void Unpack(byte[] packed)
+        {
+            Bag read = PackedBag.Read(packed);
+            stacks = read.stacks;
+            favourites = read.favourites;
+            Version++;
+        }
+
+        /// <summary>
+        /// Takes things out, for LooseItems.Throw, which puts them into the World in the same step. Nothing if it is
+        /// a favourite.
+        /// </summary>
+        internal Stack Take(int place, Thing seen, int count)
+        {
+            if (count < 1 || !Holds(place, seen) || favourites[place])
+                return default;
+            Stack taken = stacks[place].With(Math.Min(count, stacks[place].Count));
+            stacks[place] = stacks[place].With(stacks[place].Count - taken.Count);
+            Version++;
+            return taken;
+        }
+
+        internal static bool CanHold(int place) => place > ToolPlace && place < Places;
+
+        private bool Holds(int place, Thing seen) => CanHold(place) && !stacks[place].IsNothing && stacks[place].Thing == seen;
+
+        private int FreePlace(int first, int end)
+        {
+            for (int place = first; place < end; place++)
+                if (stacks[place].IsNothing)
+                    return place;
+            return -1;
+        }
+
+        /// <summary>Moves up to so many onto a free place or the same Thing. Both places are known to be right.</summary>
+        private bool PourPart(int from, int to, int count)
+        {
+            int room = Item.Of(stacks[from].Kind).Largest - stacks[to].Count;
+            int moved = Math.Min(count, room);
+            if (moved == 0)
+                return false;
+            Stack source = stacks[from];
+            bool favourite = favourites[from];
+            Set(to, source.With(stacks[to].Count + moved), favourite || favourites[to]);
+            Set(from, source.With(source.Count - moved), favourite);
+            Version++;
+            return true;
+        }
+
+        /// <summary>An empty place is never a favourite.</summary>
+        private void Set(int place, Stack stack, bool favourite)
+        {
+            stacks[place] = stack;
+            favourites[place] = favourite && !stack.IsNothing;
+        }
+    }
+}
