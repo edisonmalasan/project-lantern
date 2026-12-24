@@ -92,9 +92,9 @@ def special(chests):
 
 def first_world(text):
     """For each thing: from pots with one roll each, from pots with two, from the chests of both players."""
-    # Where the pots stand is not counted anywhere: a fifth in houses is a guess, and the two columns are nearly alike.
+    # Only houses stand on the Roofline: 10 to 14 of the pots, counted by the Level Designer.
     roof, under = pot(text, 4, 1), pot(text, 5, 1)
-    pots = {thing: POTS * (0.2 * roof[thing] + 0.8 * under[thing]) for thing in roof}
+    pots = {thing: POTS * (0.1 * roof[thing] + 0.9 * under[thing]) for thing in roof}
     whole, one = chest(text, 1, (2, 3, 4)), chest(text, 1, (4,))
     chests = {thing: 2 * (ORDINARY * whole.get(thing, 0) + FIXED * one.get(thing, 0)) for thing in whole}
     # The first special thing is Nine Skips, each further one 2 bars.

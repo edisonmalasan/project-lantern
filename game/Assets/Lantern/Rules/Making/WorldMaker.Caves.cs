@@ -122,10 +122,12 @@ namespace Lantern.Rules
             for (int i = 0; i < crossings; i++)
                 JoinUpperToLower(ChamberAt(slots[i], true), ChamberAt(slots[i], false));
 
-            foreach (Area entrance in plan.Entrances)
+            for (int i = 0; i < plan.Entrances.Count; i++)
             {
+                Area entrance = plan.Entrances[i];
                 Chamber chamber = ChamberAt(SlotOf(entrance.X), true);
-                CutShaft(entrance.X, chamber.Floor, entrance.Y);
+                // The near one is an open hole, so that nobody walks over it without seeing it.
+                CutShaft(entrance.X, chamber.Floor, entrance.Y, hasTop: i > 0);
                 Area inside = chamber.Inside;
                 if (entrance.X < inside.X)
                     CutTunnel(entrance.X, inside.X - 1, chamber.Floor);
@@ -170,17 +172,18 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// From the row in which a player stands at the bottom to the platform at the top. The platforms between are
+        /// From the row in which a player stands at the bottom to the platform at the top, if it has one. The others are
         /// counted from below, so that in a chamber they lie in the same rows as its ledges.
         /// </summary>
-        private void CutShaft(int x, int floor, int top)
+        private void CutShaft(int x, int floor, int top, bool hasTop = true)
         {
             var space = new Area(x, floor, recipe.ShaftWidth, top - floor + 1);
             Cut(space);
             plan.Ways.Add(new Way(space, isShaft: true));
             for (int y = floor + recipe.LedgeStep - 1; y < top; y += recipe.LedgeStep)
                 LayPlatform(new Area(x, y, recipe.ShaftWidth, 1));
-            LayPlatform(new Area(x, top, recipe.ShaftWidth, 1));
+            if (hasTop)
+                LayPlatform(new Area(x, top, recipe.ShaftWidth, 1));
         }
 
         /// <summary>Takes the ground out and leaves the wall behind it. Platforms that are there already stay.</summary>

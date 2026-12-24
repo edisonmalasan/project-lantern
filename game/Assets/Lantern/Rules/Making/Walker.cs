@@ -16,8 +16,7 @@ namespace Lantern.Rules
         private readonly int width, height;
         private readonly bool[] isSolid, isAir, holdsThread, opens;
 
-        /// <summary>isProtected names Spots that nobody digs.</summary>
-        public Walker(World world, IEnumerable<Find> finds, Predicate<Spot> isProtected = null)
+        public Walker(World world, IEnumerable<Find> finds)
         {
             width = world.Width;
             height = world.Height;
@@ -28,13 +27,12 @@ namespace Lantern.Rules
             for (int y = 0; y < height; y++)
                 for (int x = 0; x < width; x++)
                 {
-                    var spot = new Spot(x, y);
-                    Block block = world[spot];
+                    Block block = world[new Spot(x, y)];
                     int at = y * width + x;
                     isSolid[at] = block.IsSolid;
-                    isAir[at] = block.Kind == BlockKind.None;
+                    isAir[at] = !block.CarriesFeet;
                     holdsThread[at] = block.HoldsThread;
-                    opens[at] = !block.IsSolid || Digging.SecondsFor(block, FirstPick) != null && isProtected?.Invoke(spot) != true;
+                    opens[at] = !block.IsSolid || Digging.SecondsFor(block, FirstPick) != null;
                 }
             foreach (Find find in finds)
                 if (find.Kind == FindKind.Hook)
@@ -43,7 +41,7 @@ namespace Lantern.Rules
 
         /// <summary>Whether a player can stand there: two free rows, and something under the feet.</summary>
         public static bool IsStanding(World world, Spot spot) =>
-            !world[spot].IsSolid && !world[new Spot(spot.X, spot.Y + 1)].IsSolid && world[new Spot(spot.X, spot.Y - 1)].Kind != BlockKind.None;
+            !world[spot].IsSolid && !world[new Spot(spot.X, spot.Y + 1)].IsSolid && world[new Spot(spot.X, spot.Y - 1)].CarriesFeet;
 
         /// <summary>Goes everywhere it can from here. Digging, it uses the first pick and leaves the World as it is.</summary>
         public Walk From(Spot start, bool digs)

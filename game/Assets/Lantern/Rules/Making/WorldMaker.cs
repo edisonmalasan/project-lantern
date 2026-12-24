@@ -36,23 +36,30 @@ namespace Lantern.Rules
         public static MadeWorld Make(ulong seed, WorldRecipe recipe)
         {
             var failures = new List<string>();
+            var faults = new List<Exception>();
             for (int attempt = 0; attempt < recipe.Attempts; attempt++)
             {
                 var maker = new WorldMaker(seed, attempt, recipe);
                 try
                 {
                     maker.RunSteps();
-                    IReadOnlyList<string> faults = WorldCheck.Failures(maker.world, maker.plan, recipe);
-                    if (faults.Count == 0)
-                        return new MadeWorld(maker.world, maker.plan, failures);
-                    failures.Add($"attempt {attempt}: {string.Join("; ", faults)}");
+                    IReadOnlyList<string> failed = WorldCheck.Failures(maker.world, maker.plan, recipe);
+                    if (failed.Count == 0)
+                        return new MadeWorld(maker.world, maker.plan, failures, faults);
+                    failures.Add($"attempt {attempt}: {string.Join("; ", failed)}");
                 }
                 catch (NoRoom failure)
                 {
                     failures.Add($"attempt {attempt}: {failure.Message}");
                 }
+                // An error of ours in a rare seed must not end somebody's game: the next attempt is another World.
+                catch (Exception fault)
+                {
+                    faults.Add(fault);
+                    failures.Add($"attempt {attempt}: an error in the maker: {fault.GetType().Name}: {fault.Message}");
+                }
             }
-            return new MadeWorld(null, null, failures);
+            return new MadeWorld(null, null, failures, faults);
         }
 
         // The number of a step names its row of random numbers. A new step gets a new number, never an old one.
@@ -115,6 +122,11 @@ namespace Lantern.Rules
         public readonly WorldPlan Plan;
         /// <summary>Why each earlier attempt was thrown away, for the log.</summary>
         public readonly IReadOnlyList<string> Failures;
+        /// <summary>
+        /// Errors in the maker itself: each threw its attempt away and is in Failures too. A player never sees one, but
+        /// the tests and tools/world.py --check fail over it.
+        /// </summary>
+        public readonly IReadOnlyList<Exception> Faults;
 
         /// <summary>
         /// One number out of every Block and the whole Plan. Two Worlds with the same number are the same World.
@@ -140,11 +152,12 @@ namespace Lantern.Rules
             return Seed.Mix(bytes.ToArray());
         }
 
-        internal MadeWorld(World world, WorldPlan plan, IReadOnlyList<string> failures)
+        internal MadeWorld(World world, WorldPlan plan, IReadOnlyList<string> failures, IReadOnlyList<Exception> faults)
         {
             World = world;
             Plan = plan;
             Failures = failures;
+            Faults = faults;
         }
     }
 }

@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tomllib
 
+TESTS = "game/Assets/Lantern/Tests/Rules"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOO_LONG = 180
 
@@ -101,6 +102,13 @@ def main(arguments=None, root=ROOT, run=run_tests):
     options = parser.parse_args(arguments)
     part, parts = map(int, options.part.split("/"))
     the_list = tomllib.loads(options.list.read_text(encoding="utf-8"))
+    # A name that is spelled wrong would let its test count after all.
+    tests = "\n".join(path.read_text(encoding="utf-8") for path in (root / TESTS).rglob("*.cs"))
+    unknown = [name for name in the_list.get("does_not_count", ())
+               if not re.search(rf'\bvoid {re.escape(name)}\(|TestName = "{re.escape(name)}"', tests)]
+    if unknown:
+        print("does_not_count names no test:", ", ".join(unknown))
+        return 2
     changes = the_list["break"][part - 1::parts]
     if not changes:
         print("Nothing in this part.")

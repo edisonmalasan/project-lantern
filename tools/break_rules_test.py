@@ -20,6 +20,9 @@ class Breaks(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = pathlib.Path(folder.name)
         self.rule = self.root / "Rule.cs"
+        tests = self.root / break_rules.TESTS
+        tests.mkdir(parents=True)
+        (tests / "Tests.cs").write_text("[Test] public void SortingWorks() { }\n// Not a test: SortingWork", encoding="utf-8")
         self.rule.write_bytes("if (count < 1)\r\n    return;\r\nif (full)\r\n    return;\r\n".encode())
         subprocess.run("git init -q . && git add Rule.cs && git -c user.name=t -c user.email=t commit -qm t", shell=True,
                        cwd=self.root, check=True)
@@ -64,6 +67,12 @@ class Breaks(unittest.TestCase):
         self.assertEqual(1, code)
         self.assertIn("| a | **NOT NOTICED, only by SortingWorks** |", said)
         self.assertIn("| b | Refused |", said)
+
+    def test_a_name_that_is_no_test_is_an_error(self):
+        code, said, held = self.run_list(("a", "count < 1", "false"), top='does_not_count = ["SortingWorks", "SortingWork"]\n')
+        self.assertEqual(2, code)
+        self.assertEqual("does_not_count names no test: SortingWork\n", said)
+        self.assertEqual([], held, "Nothing was run.")
 
     def test_a_change_that_cannot_be_judged_fails(self):
         for text, answer in [("DOES NOT COMPILE", "Bag.cs(3,1): error CS0103: no such name [x]\nexit 1"),

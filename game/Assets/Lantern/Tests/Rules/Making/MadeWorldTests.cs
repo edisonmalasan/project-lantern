@@ -38,9 +38,9 @@ namespace Lantern.Tests.Rules
 
         // These numbers may change only together with the version of the maker. The same seed must give the same World
         // on every PC, in Unity and on GitHub's machines.
-        [TestCase(1ul, 18255250195493101725ul)]
-        [TestCase(2ul, 2239829770473879592ul)]
-        [TestCase(18446744073709551615ul, 6320430882417059589ul)]
+        [TestCase(1ul, 3353440845847129645ul)]
+        [TestCase(2ul, 6430225436689671523ul)]
+        [TestCase(18446744073709551615ul, 13649512587915067705ul)]
         public void TheSameSeedGivesTheSameWorldForEver(ulong seed, ulong expected)
         {
             Assert.AreEqual(expected, WorldMaker.Make(seed, WorldRecipe.First).CheckNumber());
@@ -133,6 +133,7 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(2, failures.Count);
             Assert.IsTrue(failures.All(line => line.Contains("no room")), string.Join("; ", failures));
+            Assert.IsEmpty(WorldMaker.Make(1, large).Faults, "Finding no room is not an error.");
         }
 
         [Test]
@@ -172,33 +173,6 @@ namespace Lantern.Tests.Rules
             AssertFails("C02");
         }
 
-        // Only the ground under the chest leads down to it: hard stone all round. With a pot there, a player digs through.
-        [TestCase(FindKind.Chest, true)]
-        [TestCase(FindKind.Pot, false)]
-        public void AStreetLampUnderSomethingThatStaysFailsC06(FindKind over, bool fails)
-        {
-            Remove(FindKind.StreetLamp, find => true);
-            // At the start's flat ground, five below it.
-            var deep = new Spot(203, 75);
-            for (int x = 200; x <= 206; x++)
-                for (int y = 71; y <= 80; y++)
-                    Put(x, y, x == 203 && y >= 75 ? BlockKind.Stone : BlockKind.HardStone);
-            plan.Finds.RemoveAll(find => find.Spot.X == 203 && find.Spot.Y == 81);
-            plan.Finds.Add(new Find(FindKind.StreetLamp, deep));
-            plan.Finds.Add(new Find(over, new Spot(203, 81)));
-
-            Assert.AreEqual(fails, Failures().Any(line => line.StartsWith("C06", StringComparison.Ordinal)), string.Join("; ", Failures()));
-        }
-
-        [Test]
-        public void TwoThingsInOneSpotFailC03()
-        {
-            Find pot = plan.Finds.First(find => find.Kind == FindKind.Pot);
-            Remove(FindKind.Pot, find => find.Spot == plan.Finds.Last(one => one.Kind == FindKind.Pot).Spot);
-            plan.Finds.Add(pot);
-            AssertFails("C03");
-        }
-
         [Test]
         public void APotInAPitFailsC05EvenThoughTheWayDownIsOpen()
         {
@@ -209,6 +183,34 @@ namespace Lantern.Tests.Rules
 
             plan.Finds.Add(new Find(FindKind.Pot, new Spot(202, 72)));
             AssertFails("C05");
+        }
+
+        [Test]
+        public void TwoThingsInOneSpotFailC05()
+        {
+            Spot tree = First(FindKind.Tree);
+            var secondCell = new Spot(tree.X, tree.Y + 1);
+            foreach (Spot spot in new[] { First(FindKind.Glowbud), secondCell })
+            {
+                plan.Finds.Add(new Find(FindKind.Pot, spot));
+                AssertFails("C05");
+                plan.Finds.RemoveAt(plan.Finds.Count - 1);
+            }
+            Assert.IsEmpty(Failures());
+        }
+
+        [Test]
+        public void AThingInsideABlockFailsC05()
+        {
+            // In the side wall of a chamber, one up from its floor: somebody who stands beside it would reach it.
+            Spot wall = plan.Chambers.Where(one => !one.IsSmallRoom).SelectMany(one => new[] { one.Inside.X - 1, one.Inside.Right + 1 }
+                .Select(x => new Spot(x, one.Floor + 1))).First(spot => world[spot].Kind == BlockKind.Stone);
+            foreach (FindKind kind in new[] { FindKind.Pot, FindKind.Hook })
+            {
+                plan.Finds.Add(new Find(kind, wall));
+                AssertFails("C05");
+                plan.Finds.RemoveAt(plan.Finds.Count - 1);
+            }
         }
 
         [Test]

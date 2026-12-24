@@ -92,7 +92,7 @@ We left gravestones out so that nobody's Base fills with them. So:
 
 - **A World setting, "Remembrance"**, off unless the maker of the World turns it on. The Host may change it.
 - On: falling leaves a small **memorial lamp** where you fell. Never in a Base or a boss place (then at the nearest Spot outside). Anybody takes it away with one swing; nothing is lost with it.
-- Players can also **craft** memorial lamps, with the setting on or off. Both kinds count.
+- Players can also **craft** memorial lamps (Workbench, 4 stone and 1 lamp), with the setting on or off. Both kinds count, and so does the *Lantern for the late*. Each is a lamp like any other.
 - **6 or more in the Block window:** a low **mist**. Mobs of the Dim appear by day, and a Clock Bench there shows **mist recipes** (items: Game Designer). Below 5, it lifts.
 - The mist never covers a warning.
 
@@ -179,6 +179,18 @@ One whole number, **−40 to +40**; positive blows to the right. The Host picks 
 
 Never pushes indoors (a back wall behind you) or below ground. The number: step 3. The push: step 7.
 
+**The push, in numbers** (Game Designer, 2026-12-24, first guesses). In Blocks a second, on top of your own speed, in the air only:
+
+| Weather | Wind | Push |
+|---|---|---|
+| Gale | 25 to 40 | strength ÷ 16: 1.6 to 2.5 |
+| Blizzard, in the Frost Yard | at least 30, blowing the way it already blows | 1.9 to 2.5 |
+| Salt storm, in the Salt Flats | 25 to 40 | strength ÷ 8: 3.1 to 5. You run 9, so you can always come home against it |
+
+- **On a thread** it does not push you. Instead, your swing's top speed grows by the push while you swing with the wind, and nothing is lost against it. Let go, and the ordinary push carries you: in a flight of 1 second you come 3 to 5 Blocks further in a Gale, up to 10 in a Salt storm.
+- **Before step 7** a Blizzard and a Salt storm have everything but the push.
+- **A held thread, a wall you hold and ground under you** always win against it.
+
 ### The rest
 
 A day is one round of the clock, 24 minutes. Weather is the Host's, the same for all; what you see of it follows your Biome.
@@ -186,12 +198,37 @@ A day is one round of the clock, 24 minutes. Weather is the Host's, the same for
 | Weather | When | How long | Changes | Seen before it hurts | Step |
 |---|---|---|---|---|---|
 | **Spray** (rain) | 1 day in 4 | 4 to 8 min | Lampcaps grow twice as fast, better fishing, **Puddle Jack** appears | Darkening sky, first drops 30 s ahead. It does not hurt | 3 (Puddle Jack 6) |
-| **Blizzard** | Spray, seen from the Frost Yard | as the Spray | You see 14 Blocks, gale push, twice the Frost Porters | Howl and white edge, 30 s | 6 |
+| **Blizzard** | Spray, seen from the Frost Yard | as the Spray | [You see 8 Blocks](#how-far-you-see-in-a-storm), the wind there is at least 30, twice the Frost Porters | Howl and white edge, 30 s | 6 |
 | **Thunderstorm** | A Spray while the wind is 25 or more. 1 Spray in 4 raises it to 30 | as the Spray | Dark sky, lightning, Residents and pets **go indoors** (they still sell at the door) | See below | 6 |
-| **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | You see 12 Blocks, strong push, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
+| **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | [You see 7 Blocks](#how-far-you-see-in-a-storm), twice the push of a Gale, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
+| **Soot fog** | 1 day in 8, never with a Spray or a Gale | 5 to 8 min | Roofline and Under-streets, outdoors and in caves open to the sky. [You see 8 Blocks](#how-far-you-see-in-a-storm). **Every lit lamp makes a clear hole 8 Blocks round it.** Twice the Moth Lamps | The lamps get a grey ring, and far roofs vanish, 30 s | 6 |
 | **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up ([four uses](filling-gaps.md#what-falls-from-the-sky-rows-22-and-81-step-6)); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
 
 **Lightning:** every 6 to 14 seconds, near one player outdoors, on the highest solid Spot of a column within 20. **1.2 seconds before:** a crackle, your flame leans, and a violet ring and thin line mark the Spot. It takes a quarter of full health within 1.5, never the last of it, breaks nothing and never falls in a Base. A **lamp post** takes every strike within 12: a lightning rod you can build. A falling light takes a tenth, on the same terms.
+
+### How far you see in a storm
+
+By the Game Designer, 2026-12-24, first guesses. **The number is the distance from your own middle, in every direction, at which the fog is full.** The 2 Blocks before it are the soft edge; nearer than that all is clear. A [screen](world.md#what-a-screen-is-in-blocks) reaches 12.5 to each side and 7 up and down, so a storm takes the sides of the picture and leaves you above and below.
+
+| Weather | Clear up to | Fog full at | Hidden at each side |
+|---|---|---|---|
+| Blizzard | 6 | **8** | 4.5 Blocks |
+| Soot fog | 6 | **8** | 4.5 Blocks |
+| Salt storm | 5 | **7** | 5.5 Blocks |
+
+**Drawn above the fog, in all three and up to the edge of the screen:**
+
+1. **Every warning,** with the whole outline of the Mob that gives it, from its first moment.
+2. **Everything that will hurt or hurts now:** shots, lines on the ground, traps' danger colour, the ring of a lightning.
+3. **Your friends' lamps,** and the arrow to a friend who is off the screen.
+4. **Hooks and other targets in reach of your thread** (6 Blocks).
+
+- **So these stay fair,** though they reach further than you see: Downpipe's water ball (12), Moth Lamp's moths (9), Frost Porter's crate (8, and 8 more after the Turning Point) and Salt Rake's line (8). You see the Mob the moment it begins, and its attack all the way.
+- **What the fog does hide:** ground, holes, finds, and Mobs that are not attacking, their eyes too.
+- **Each player has their own fog,** round their own middle. The Host counts nothing with it: Mobs see as far as ever.
+- **Soot fog's holes** are clear for everybody: 8 Blocks round a lit lamp, the last 2 of them soft. A lamp that you carry or wear makes none.
+- ***Dust Goggles*** thin the fog, in all three and in pollen, to **a fifth of its strength** everywhere: you see to the edge of the screen through a light haze. For the wearer only. No Accessory shows more than the screen.
+- In a boss place there is no fog, whatever the weather.
 
 ## 6. Traps
 
@@ -247,7 +284,7 @@ Added on 2026-12-24 by the Game Designer (AI). First guesses, not played. `pytho
 - **One you built** hurts friends and you as a natural one does. It never hurts a Resident, a house pet or what is placed.
 - **Picked up** with the hammer from the side that does not hurt, or once it has gone off. *Once* means: a natural one is then a thing for your bag, except where it says gone. Machine traps (those with seconds in the last column) go on by themselves.
 - **At most 12** may be in motion within one screen. The next waits until one lies still.
-- **Good Eyes** shows them within 20 Blocks; without it the glint reaches 10.
+- **Good Eyes** shows them within 20 Blocks, those off the picture as a glint [on its edge](world.md#what-a-screen-is-in-blocks); without it the glint reaches 10.
 
 **Test:** a player with 100 health and no Armour, in stage 1 things, walks into each of the seventeen at full health and is still standing, also with two barrels side by side.
 

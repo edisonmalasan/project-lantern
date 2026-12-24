@@ -85,7 +85,7 @@ namespace Lantern.Rules
             { FindKind.Lampcap, new Amount(28, 34) },
             { FindKind.FlatStone, new Amount(30, 36) },
             { FindKind.Pot, new Amount(130, 145) },
-            { FindKind.Chest, new Amount(5, 5) },
+            { FindKind.Chest, new Amount(8, 8) },
             { FindKind.SpareFlame, new Amount(1, 1) },
             { FindKind.StreetLamp, new Amount(1, 1) },
             { FindKind.PipeMouth, new Amount(12, 18) },
@@ -93,7 +93,7 @@ namespace Lantern.Rules
         };
         public Amount TreeHeight = new Amount(4, 7);
         public int TreesApart = 4, TreeFromStart = 3;
-        public int BedsInAHouse = 2, ChestsApart = 30, FlameFromStart = 80;
+        public int BedsInAHouse = 2, PotsInAHouse = 2, PotsInAChamber = 2, ChestsApart = 30, FlameFromStart = 80;
         public int GlowbudsAtLamp = 4, GlowbudFromLamp = 12;
         public Amount StreetLampDepth = new Amount(3, 10), StreetLampFromStart = new Amount(40, 100);
         public Amount PipeChambers = new Amount(4, 6);

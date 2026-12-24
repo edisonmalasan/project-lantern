@@ -21,7 +21,7 @@ namespace Lantern.Tests.Rules
         [TestCase(FindKind.Lampcap, 28, 34)]
         [TestCase(FindKind.FlatStone, 30, 36)]
         [TestCase(FindKind.Pot, 130, 145)]
-        [TestCase(FindKind.Chest, 5, 5)]
+        [TestCase(FindKind.Chest, 8, 8)]
         [TestCase(FindKind.SpareFlame, 1, 1)]
         [TestCase(FindKind.StreetLamp, 1, 1)]
         [TestCase(FindKind.PipeMouth, 12, 18)]
@@ -115,8 +115,81 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(chests.Contains(plan.GrumpyBoxChest) && chests.Contains(plan.LowNoteChest));
             Assert.IsTrue(plan.Chambers.Single(chamber => chamber.IsSmallRoom && !chamber.IsUpper).Inside.Contains(plan.GrumpyBoxChest));
             Assert.IsTrue(OpenChambers.Any(chamber => !chamber.IsUpper && chamber.Inside.Contains(plan.LowNoteChest)));
-            foreach (Spot other in chests.Where(spot => spot != plan.GrumpyBoxChest))
-                Assert.IsTrue(OpenChambers.Any(chamber => chamber.Inside.Contains(other)) || plan.Houses.Any(house => house.Contains(other)));
+        }
+
+        private static bool AreApart(Spot a, Spot b) => Math.Abs(a.X - b.X) >= 30 || Math.Abs(a.Y - b.Y) >= 30;
+        private bool IsStandingRoom(Spot spot) => !IsSolid(spot.X, spot.Y) && At(spot.X, spot.Y - 1) != BlockKind.None && At(spot.X, spot.Y) == BlockKind.None;
+        private Chamber NearChamber => plan.Chambers.Single(one => one.IsUpper && one.Slot == (plan.Entrances[0].X - 8) / 48);
+
+        [Test]
+        public void EachOfTheEightChestsLiesInItsPlace([Range(1, 8)] int seed)
+        {
+            Look(seed);
+
+            Spot[] chests = All(FindKind.Chest);
+            foreach (Chamber chamber in plan.Chambers)
+                Assert.That(chests.Count(chamber.Inside.Contains), Is.LessThanOrEqualTo(1), $"in {chamber.Inside}");
+
+            // The third goes elsewhere only if the first two leave no place for it.
+            bool isNear = chests.Any(NearChamber.Inside.Contains);
+            if (!isNear)
+                Assert.IsFalse(SpotsOf(NearChamber.Inside).Where(IsStandingRoom)
+                    .Any(spot => AreApart(spot, plan.GrumpyBoxChest) && AreApart(spot, plan.LowNoteChest)), "room under the near entrance");
+            else
+            {
+                Assert.AreEqual(3, OpenChambers.Where(chamber => chamber.IsUpper).Sum(chamber => chests.Count(chamber.Inside.Contains)));
+                Assert.AreEqual(3, OpenChambers.Where(chamber => !chamber.IsUpper).Sum(chamber => chests.Count(chamber.Inside.Contains)));
+            }
+
+            // One in the house nearest to the start that is far enough from the others.
+            int Far(Area house) => house.X > Start ? house.X - Start : Start - house.Right;
+            Area home = plan.Houses.OrderBy(Far).First(house => chests.Any(house.Contains));
+            foreach (Area nearer in plan.Houses.Where(house => Far(house) < Far(home)))
+                for (int x = nearer.X + 1; x < nearer.Right; x++)
+                    Assert.IsFalse(chests.Where(chest => !plan.Houses.Any(house => house.Contains(chest))).All(chest => AreApart(chest, new Spot(x, 81))),
+                        $"room in the nearer house at {x}");
+        }
+
+        [Test]
+        public void MostNearEntrancesLeadToAChest()
+        {
+            int found = 0;
+            for (int seed = 1; seed <= 20; seed++)
+            {
+                Look(seed);
+                found += All(FindKind.Chest).Any(NearChamber.Inside.Contains) ? 1 : 0;
+            }
+            Assert.That(found, Is.GreaterThanOrEqualTo(12));
+        }
+
+        [Test]
+        public void TheFirstPotsStandInTheHousesAtTheNearEntranceAndInEachChamber([Range(1, 8)] int seed)
+        {
+            Look(seed);
+
+            Spot[] pots = All(FindKind.Pot);
+            foreach (Area house in plan.Houses)
+            {
+                int inside = pots.Count(house.Contains);
+                bool isFull = Enumerable.Range(house.X + 1, house.Width - 2).All(x => plan.Finds.Any(find => find.Spot == new Spot(x, 81)));
+                Assert.IsTrue(inside == 2 || inside < 2 && isFull, $"{inside} pots in the house at {house.X}");
+            }
+            foreach (Chamber chamber in OpenChambers)
+                Assert.That(pots.Count(chamber.Inside.Contains), Is.GreaterThanOrEqualTo(2), $"in {chamber.Inside}");
+
+            Area near = plan.Entrances[0];
+            int highest = Enumerable.Range(60, 21).Last(y => IsPlatform(near.X, y));
+            Assert.AreEqual(1, pots.Count(spot => near.HasColumn(spot.X) && spot.Y > 70), "in the shaft of the near entrance");
+            Assert.AreEqual(1, pots.Count(spot => near.HasColumn(spot.X) && spot.Y == highest + 1), "on its highest platform");
+        }
+
+        [Test]
+        public void AGlowbudStandsAtTheLipOfTheNearEntrance([Range(1, 20)] int seed)
+        {
+            Look(seed);
+
+            Area near = plan.Entrances[0];
+            Assert.IsTrue(All(FindKind.Glowbud).Any(spot => spot.X == near.X - 1 || spot.X == near.Right + 1));
         }
 
         [Test]
@@ -146,7 +219,7 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(plan.Surface[spot.X] + 1, spot.Y);
             foreach (Spot spot in All(FindKind.Pot))
                 Assert.IsTrue(OpenChambers.Any(chamber => chamber.Inside.Contains(spot)) || plan.Houses.Any(house => house.Contains(spot))
-                    || plan.Ways.Any(way => !way.IsShaft && way.Space.Contains(spot)), $"the pot at {spot}");
+                    || plan.Ways.Any(way => !way.IsShaft && way.Space.Contains(spot)) || plan.Entrances[0].HasColumn(spot.X) && spot.Y > 70, $"the pot at {spot}");
         }
 
         [Test]

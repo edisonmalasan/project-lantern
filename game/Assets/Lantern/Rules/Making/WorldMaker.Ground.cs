@@ -114,22 +114,29 @@ namespace Lantern.Rules
                 {
                     var stretch = new Area(from, 0, width, 1);
                     bool isFar = stretch.Right < recipe.StartColumn - recipe.MobStretchFromStart || from > recipe.StartColumn + recipe.MobStretchFromStart;
-                    return isFar && !flats.Exists(flat => flat.ColumnsFrom(stretch) < 1);
+                    if (!isFar || flats.Exists(flat => flat.ColumnsFrom(stretch) < 1))
+                        return false;
+                    // Its neighbours may be too far apart in height for anything between them.
+                    Amount rows = RowsBetween(flats, stretch);
+                    return rows.Least <= rows.Most;
                 });
-                if (x == null)
-                    continue;
-
-                // As high or low as its neighbours allow: they must still be reached without a steep step.
-                int least = recipe.SurfaceRows.Least, most = recipe.SurfaceRows.Most;
-                foreach (Area flat in flats)
-                {
-                    int reach = recipe.SteepestStep * (flat.ColumnsFrom(new Area(x.Value, 0, width, 1)) + 1);
-                    least = Math.Max(least, flat.Y - reach);
-                    most = Math.Min(most, flat.Y + reach);
-                }
-                return new Area(x.Value, chance.Range(least, most), width, 1);
+                if (x != null)
+                    return new Area(x.Value, Pick(chance, RowsBetween(flats, new Area(x.Value, 0, width, 1))), width, 1);
             }
             throw new NoRoom("a flat stretch for Mobs");
+        }
+
+        /// <summary>How low and high a stretch may be so that no step to its neighbours is too steep. Least is above most if none fits.</summary>
+        private Amount RowsBetween(List<Area> flats, Area stretch)
+        {
+            int least = recipe.SurfaceRows.Least, most = recipe.SurfaceRows.Most;
+            foreach (Area flat in flats)
+            {
+                int reach = recipe.SteepestStep * (flat.ColumnsFrom(stretch) + 1);
+                least = Math.Max(least, flat.Y - reach);
+                most = Math.Min(most, flat.Y + reach);
+            }
+            return new Amount(least, most);
         }
 
         /// <summary>One column on, never steeper than allowed, and always so that the next flat can still be reached.</summary>

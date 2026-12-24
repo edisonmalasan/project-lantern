@@ -265,20 +265,6 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ItDoesNotDigWhatIsProtected()
-        {
-            var drawn = new DrawnWorld(
-                "EEEEEEE",
-                "E..#..E",
-                "ES.#X.E",
-                "EEEEEEE");
-            Walk Walk(System.Predicate<Spot> isProtected) => new Walker(drawn.World, drawn.Plan.Finds, isProtected).From(drawn.Plan.Start, digs: true);
-
-            Assert.IsTrue(Walk(spot => spot.X == 5).Reaches(new Spot(4, 1)));
-            Assert.IsFalse(Walk(spot => spot.X == 3).Reaches(new Spot(4, 1)));
-        }
-
-        [Test]
         public void ItDigsDownAndClimbsOutAgain()
         {
             string[] rows =
@@ -315,6 +301,27 @@ namespace Lantern.Tests.Rules
                 "EEEEEEEEE",
             };
             Assert.IsNotNull(new DrawnWorld(rows).Walk(digs: true).Trap);
+        }
+
+        [Test]
+        public void ABlockThatIsSwitchedOffIsNeitherInTheWayNorAFloor()
+        {
+            var drawn = new DrawnWorld(
+                "E.......E",
+                "E.......E",
+                "ES.....XE",
+                "E##.....E",
+                "EEEEEEEEE");
+            var goal = new Spot(7, 2);
+            for (int y = 2; y < 5; y++)
+                drawn.World[new Spot(4, y)] = new Block(BlockKind.Stone).Switched(true);
+            drawn.World[new Spot(7, 1)] = new Block(BlockKind.Stone).Switched(true);
+            Assert.IsFalse(Walker.IsStanding(drawn.World, goal));
+            Assert.IsFalse(drawn.Walk().Reaches(goal), "a floor that is off");
+
+            drawn.World[new Spot(7, 1)] = new Block(BlockKind.Stone);
+            Assert.IsTrue(Walker.IsStanding(drawn.World, goal));
+            Assert.IsTrue(drawn.Walk().Reaches(goal), "a wall that is off");
         }
 
         private static string Row(int at, char letter) => new string('.', at) + letter + new string('.', 14 - at);

@@ -66,6 +66,8 @@ def main():
         sys.exit(made.returncode)
     if len(sys.argv) not in (2, 3) or sys.argv[1].startswith("-") or sys.argv[2:] not in ([], ["--text"]):
         sys.exit(__doc__)
+    if not sys.argv[1].strip(" "):
+        sys.exit("That is no seed: type a number or any text.")
     made = make("draw", sys.argv[1])
     print(made.stderr, end="", file=sys.stderr)
     if made.returncode:

@@ -95,6 +95,8 @@ namespace Lantern.Rules
         private void LayStreamBeds(Chance chance, List<Chamber> lower)
         {
             int stones = recipe.Finds[FindKind.FlatStone].Most;
+            if (recipe.StreamBeds.Most * recipe.StreamWidth.Most < stones)
+                throw new NoRoom("the flat stones");
             var widths = new List<int>();
             for (int i = Pick(chance, recipe.StreamBeds); i > 0; i--)
                 widths.Add(Pick(chance, recipe.StreamWidth));

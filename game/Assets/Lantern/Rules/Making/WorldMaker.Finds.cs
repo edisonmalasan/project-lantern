@@ -36,19 +36,16 @@ namespace Lantern.Rules
             StrewBeds(chance);
             Spread(chance, FindKind.Lampcap, CountOf(chance, FindKind.Lampcap), PlacesIn(new[] { cellar }));
 
+            // Before the trees, which could take both columns.
+            Area near = plan.Entrances[0];
+            Spread(chance, FindKind.Glowbud, 1, new List<Spot> { OnTheGround(near.X - 1), OnTheGround(near.Right + 1) });
             PlantTrees(chance);
             StrewSurface(chance);
-
-            List<Spot> places = PlacesIn(OpenChambers());
-            foreach (Way way in plan.Ways)
-                if (!way.IsShaft)
-                    places.AddRange(PlacesOn(new[] { way.Space }));
-            places.AddRange(PlacesInHouses());
-            Spread(chance, FindKind.Pot, CountOf(chance, FindKind.Pot), places);
-
+            StrewPots(chance);
             BuryStreetLamp(chance);
         }
 
+        private Spot OnTheGround(int x) => new Spot(x, plan.Surface[x] + 1);
         private int FromStart(int x) => Math.Abs(x - recipe.StartColumn);
 
         /// <summary>Puts so many of one kind on places chosen from the list.</summary>
@@ -57,7 +54,7 @@ namespace Lantern.Rules
             Shuffle(chance, places);
             foreach (Spot spot in places)
             {
-                if (count == 0)
+                if (count <= 0)
                     return;
                 if (used.Contains(spot))
                     continue;
@@ -104,24 +101,83 @@ namespace Lantern.Rules
             return PlacesOn(floors);
         }
 
+        /// <summary>First where a new player looks, then some in every chamber, then the rest.</summary>
+        private void StrewPots(Chance chance)
+        {
+            int before = plan.Finds.Count, wanted = CountOf(chance, FindKind.Pot);
+            foreach (Area house in plan.Houses)
+            {
+                List<Spot> free = PlacesOn(new[] { InsideOf(house) });
+                Spread(chance, FindKind.Pot, Math.Min(recipe.PotsInAHouse, free.Count), free);
+            }
+
+            // Down the shaft of the near entrance to its highest platform.
+            Area row = plan.Entrances[0];
+            while (PlacesOn(new[] { row }).Count == 0)
+                row = new Area(row.X, row.Y - 1, row.Width, 1);
+            Spread(chance, FindKind.Pot, 1, PlacesOn(new[] { row }));
+
+            foreach (Chamber chamber in OpenChambers())
+                Spread(chance, FindKind.Pot, recipe.PotsInAChamber, PlacesIn(new[] { chamber }));
+
+            List<Spot> places = PlacesIn(OpenChambers());
+            foreach (Way way in plan.Ways)
+                if (!way.IsShaft)
+                    places.AddRange(PlacesOn(new[] { way.Space }));
+            Spread(chance, FindKind.Pot, wanted - (plan.Finds.Count - before), places);
+        }
+
         private static Area InsideOf(Area house) => new Area(house.X + 1, house.Y + 1, house.Width - 2, house.Height - 2);
 
         private void StrewChests(Chance chance, Chamber room)
         {
             plan.GrumpyBoxChest = AddChest(chance, PlacesIn(new[] { room }));
-            plan.LowNoteChest = AddChest(chance, PlacesIn(OpenChambers(isUpper: false)));
-            List<Spot> places = PlacesIn(OpenChambers());
-            places.AddRange(PlacesInHouses());
-            for (int left = CountOf(chance, FindKind.Chest) - 2; left > 0; left--)
-                AddChest(chance, places);
+            plan.LowNoteChest = AddChest(chance, PlacesWithoutChest(isUpper: false));
+            AddChest(chance, PlacesIn(new[] { ChamberAt(SlotOf(plan.Entrances[0].X), true) }));
+            foreach (bool isUpper in new[] { true, true, false, false })
+                AddChest(chance, PlacesWithoutChest(isUpper));
+            AddChest(chance, PlacesInTheNearestHouse());
         }
 
+        /// <summary>In any other chamber or house if none of these places is far enough from the other chests.</summary>
         private Spot AddChest(Chance chance, List<Spot> places)
         {
-            List<Spot> free = places.FindAll(spot => IsPlace(spot) && !plan.Finds.Exists(find => find.Kind == FindKind.Chest
-                && Math.Abs(find.Spot.X - spot.X) < recipe.ChestsApart && Math.Abs(find.Spot.Y - spot.Y) < recipe.ChestsApart));
+            List<Spot> free = places.FindAll(IsFarFromChests);
+            if (free.Count == 0)
+            {
+                free = PlacesWithoutChest();
+                free.AddRange(PlacesInHouses());
+                free = free.FindAll(IsFarFromChests);
+            }
             Spread(chance, FindKind.Chest, 1, free);
             return plan.Finds[plan.Finds.Count - 1].Spot;
+        }
+
+        private bool IsFarFromChests(Spot spot) => !plan.Finds.Exists(find => find.Kind == FindKind.Chest
+            && Math.Abs(find.Spot.X - spot.X) < recipe.ChestsApart && Math.Abs(find.Spot.Y - spot.Y) < recipe.ChestsApart);
+
+        // A chamber holds one chest at most, however wide it is.
+        private List<Spot> PlacesWithoutChest(bool? isUpper = null)
+        {
+            var chambers = new List<Chamber>(OpenChambers(isUpper));
+            chambers.RemoveAll(chamber => plan.Finds.Exists(find => find.Kind == FindKind.Chest && chamber.Inside.Contains(find.Spot)));
+            return PlacesIn(chambers);
+        }
+
+        /// <summary>The house nearest to the start where a chest is allowed. Of two as near, the left one.</summary>
+        private List<Spot> PlacesInTheNearestHouse()
+        {
+            var nearest = new List<Spot>();
+            int least = int.MaxValue, column = 0;
+            foreach (Area house in plan.Houses)
+            {
+                int far = Math.Min(FromStart(house.X), FromStart(house.Right));
+                List<Spot> places = PlacesOn(new[] { InsideOf(house) }).FindAll(IsFarFromChests);
+                if (places.Count == 0 || far > least || far == least && house.X > column)
+                    continue;
+                (nearest, least, column) = (places, far, house.X);
+            }
+            return nearest;
         }
 
         /// <summary>They stick out of a side wall, just above a ledge or the floor, and rest on nothing.</summary>
@@ -184,7 +240,8 @@ namespace Lantern.Rules
         {
             var columns = new List<int>();
             for (int x = recipe.Edge; x < recipe.Width - recipe.Edge; x++)
-                if (IsOpenSurface(x) && FromStart(x) >= recipe.TreeFromStart && Math.Abs(x - lampColumn) >= recipe.TreeFromStart)
+                if (IsOpenSurface(x) && FromStart(x) >= recipe.TreeFromStart && Math.Abs(x - lampColumn) >= recipe.TreeFromStart
+                    && !used.Contains(OnTheGround(x)))
                     columns.Add(x);
             Shuffle(chance, columns);
 
@@ -199,7 +256,7 @@ namespace Lantern.Rules
                     if (isNear && FromStart(x) > recipe.NearColumns || trees.Exists(tree => Math.Abs(tree - x) < recipe.TreesApart))
                         continue;
                     int height = Pick(chance, recipe.TreeHeight);
-                    Add(FindKind.Tree, new Spot(x, plan.Surface[x] + 1), height);
+                    Add(FindKind.Tree, OnTheGround(x), height);
                     trees.Add(x);
                     left--;
                     near += isNear ? height : 0;
@@ -217,10 +274,10 @@ namespace Lantern.Rules
             var open = new List<Spot>();
             for (int x = recipe.Edge; x < recipe.Width - recipe.Edge; x++)
                 if (IsOpenSurface(x))
-                    open.Add(new Spot(x, plan.Surface[x] + 1));
+                    open.Add(OnTheGround(x));
 
             Spread(chance, FindKind.Glowbud, recipe.GlowbudsAtLamp, open.FindAll(spot => Math.Abs(spot.X - lampColumn) <= recipe.GlowbudFromLamp));
-            Spread(chance, FindKind.Glowbud, CountOf(chance, FindKind.Glowbud) - recipe.GlowbudsAtLamp, open);
+            Spread(chance, FindKind.Glowbud, CountOf(chance, FindKind.Glowbud) - recipe.GlowbudsAtLamp - 1, open);
 
             Spread(chance, FindKind.ScrapHeap, recipe.HeapsNear, open.FindAll(spot => FromStart(spot.X) <= recipe.NearColumns));
             open.AddRange(PlacesInHouses());

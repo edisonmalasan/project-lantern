@@ -71,14 +71,23 @@ namespace Lantern.Tests.Rules
         [Test]
         public void OnlyPlainDigitsAreANumber()
         {
-            // Too large by one, a sign, a space, and the digit three as it is written in Arabic: all are text.
-            foreach (string text in new[] { "18446744073709551616", "-1", "+1", " 1", "1 ", "1,000", "\u0663" })
+            // Too large by one, a sign, a space inside, and the digit three as it is written in Arabic: all are text.
+            foreach (string text in new[] { "18446744073709551616", "-1", "+1", "1 2", "1,000", "\u0663" })
             {
                 Assert.IsNotNull(Seed.FromText(text), text);
                 Assert.Greater(Seed.FromText(text).Value, 1000ul, text);
             }
             Assert.AreNotEqual(Seed.FromText("Lantern"), Seed.FromText("lantern"));
             Assert.AreNotEqual(Seed.FromText("\u00FC"), Seed.FromText("\u00F6"), "Letters outside English count too.");
+        }
+
+        [Test]
+        public void SpacesAtTheEndsDoNotCount()
+        {
+            Assert.AreEqual(12ul, Seed.FromText("  12 "));
+            Assert.AreEqual(Seed.FromText("Lantern"), Seed.FromText(" Lantern  "));
+            Assert.AreNotEqual(Seed.FromText("two words"), Seed.FromText("twowords"));
+            Assert.IsNull(Seed.FromText("   "));
         }
 
         [Test]

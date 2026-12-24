@@ -804,8 +804,8 @@ These screens have no World behind them, so they use the whole width. Somebody w
 |--------------------------------------------------------------|
 |  TRUNDLER                    100 beaten                      |
 |  "He asked me the way. I had no idea either."                |
-|  Scrap: always.  Felt: 2 in 3                                |
-|  Felt Soles: 1 in 50.  With your Luck today: 1 in 43         |
+|  Scrap: always.  Felt: 1 in 3                                |
+|  Felt Soles: 1 in 10.  With your Luck today: 2 in 17         |
 |  You know its trade: a tenth more damage                     |
 |  Its sign: you may take 1            [Take one]              |
 +--------------------------------------------------------------+

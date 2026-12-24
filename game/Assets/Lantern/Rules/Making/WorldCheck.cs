@@ -14,8 +14,6 @@ namespace Lantern.Rules
         private readonly WorldPlan plan;
         private readonly WorldRecipe recipe;
         private readonly Walk walking, digging;
-        // The first find that has no Spot of its own.
-        private readonly Find? shared;
         private readonly List<string> failures = new List<string>();
 
         /// <summary>One line for each check that failed, beginning with its number. Empty for a good World.</summary>
@@ -31,16 +29,7 @@ namespace Lantern.Rules
             this.world = world;
             this.plan = plan;
             this.recipe = recipe;
-            // Who digs can take away a pot that is in their way, but not a chest or a hook.
-            WorldObjects all = new WorldObjects(world), forGood = new WorldObjects(world);
-            foreach (Find find in plan.Finds)
-            {
-                if (!all.TryPut(find))
-                    shared ??= find;
-                else if (!all[find.Spot].Type.IsUsedUp)
-                    forGood.TryPut(find);
-            }
-            var walker = new Walker(world, plan.Finds, forGood.IsProtected);
+            var walker = new Walker(world, plan.Finds);
             walking = walker.From(plan.Start, digs: false);
             digging = walker.From(plan.Start, digs: true);
         }
@@ -118,8 +107,6 @@ namespace Lantern.Rules
 
         private string Counts()
         {
-            if (shared != null)
-                return $"{shared} shares its Spot with another thing";
             foreach (KeyValuePair<FindKind, Amount> wanted in recipe.Finds)
             {
                 int count = FindsOf(wanted.Key).Count();
@@ -142,6 +129,15 @@ namespace Lantern.Rules
 
         private string WaysToFinds()
         {
+            var taken = new HashSet<Spot>();
+            foreach (Find find in plan.Finds)
+                foreach (Spot spot in SpotsOf(new Area(find.Spot.X, find.Spot.Y, 1, find.Size)))
+                {
+                    if (find.Kind != FindKind.StreetLamp && world[spot].IsSolid)
+                        return $"{find} is inside a Block";
+                    if (!taken.Add(spot))
+                        return $"{find} is where something else is";
+                }
             foreach (Find find in plan.Finds)
                 if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsAtHand(find))
                     return $"no way to {find} and back";
