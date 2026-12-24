@@ -91,6 +91,12 @@ namespace Lantern.Rules
         /// <summary>What each character has found in it.</summary>
         public readonly WorldFinds Finds = new WorldFinds();
 
+        /// <summary>
+        /// All that lies in it for anybody to pick up. It is saved in the same moment as the bags that the World keeps, so
+        /// after a crash a thing is on the ground or in a bag, never both and never neither. There is only this one list.
+        /// </summary>
+        public readonly LooseItems Loose = new LooseItems();
+
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
         public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
         {

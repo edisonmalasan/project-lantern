@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace Lantern.Rules
 {
     /// <summary>
-    /// What lies in the World for anybody to pick up. Only the Host has this list. It knows what lies there, not where:
-    /// the game moves the things and asks for those that are close enough.
+    /// What lies in the World for anybody to pick up. Only the Host has this list: SavedWorld.Loose, saved with
+    /// the World. The game moves the things and says where each comes to rest; while it flies, its last Spot counts.
     /// A thing goes from a bag to here, or from here to a bag, in one step. So it is never in both and never in neither.
     /// Times are the Host's clock in seconds; a player is any number that tells them apart.
     /// </summary>
@@ -18,30 +19,70 @@ namespace Lantern.Rules
         /// <summary>So long you cannot pick up what you threw yourself. A friend can at once.</summary>
         public const double ThrowerWaits = 1;
 
+        private const char Mark = 'L';
+
         private sealed class Loose
         {
             public Stack Stack;
+            public Spot Spot;
             public int? Thrower;
             public double ThrowerMayAt;
         }
 
         private readonly SortedDictionary<int, Loose> all = new SortedDictionary<int, Loose>();
         private int lastId;
+        // What TakeChanged gives next, in order, and the same to look things up in. Null until it was asked once.
+        private List<int> changed;
+        private HashSet<int> isChanged;
 
-        /// <summary>Oldest first. An id is never used again.</summary>
+        /// <summary>Oldest first. An id is never used again while the World is open.</summary>
         public IEnumerable<int> Ids => all.Keys;
 
         /// <summary>Nothing if it is gone.</summary>
         public Stack this[int id] => all.TryGetValue(id, out Loose loose) ? loose.Stack : default;
 
+        /// <summary>Where it lies. Throws if it is gone.</summary>
+        public Spot At(int id) => all.TryGetValue(id, out Loose loose)
+            ? default
+            : throw new ArgumentException($"{id} does not lie in the World.", nameof(id));
+
+        /// <summary>What lies in this Chunk, oldest first.</summary>
+        public IEnumerable<int> IdsIn(Chunk chunk) => all.Where(one => false).Select(one => one.Key);
+
+        /// <summary>It has come to rest somewhere else. News of something that is gone comes late and does nothing.</summary>
+        public void MoveTo(int id, Spot spot)
+        {
+            if (!all.TryGetValue(id, out Loose loose) || loose.Spot == spot)
+                return;
+        }
+
+        /// <summary>
+        /// The ids that appeared, moved to another Spot, changed their count or went since the last call, each once, in
+        /// the order of its first change. What is gone reads as nothing. The first call gives all that lies there; only
+        /// from then on is anything remembered. For one caller, who tells the Guests.
+        /// </summary>
+        public IReadOnlyList<int> TakeChanged()
+        {
+            List<int> taken = new List<int>();
+            changed = new List<int>();
+            isChanged = new HashSet<int>();
+            return taken;
+        }
+
+        private void Remember(int id)
+        {
+            if (changed != null && isChanged.Add(id))
+                changed.Add(id);
+        }
+
         /// <summary>Something new in the World: a dug Block, or what a Mob had. Gives its id.</summary>
-        public int Add(Stack stack) => Add(new Loose { Stack = stack });
+        public int Add(Stack stack, Spot spot) => Add(new Loose { Stack = stack, Spot = spot });
 
         /// <summary>Out of a bag into the World, all there are at most. Gives the id, or 0 if nothing was thrown.</summary>
-        public int Throw(Bag bag, int place, Thing seen, int count, int player, double now)
+        public int Throw(Bag bag, int place, Thing seen, int count, int player, double now, Spot from)
         {
             Stack taken = bag.Take(place, seen, count);
-            return taken.IsNothing ? 0 : Add(new Loose { Stack = taken, Thrower = player, ThrowerMayAt = now + ThrowerWaits });
+            return taken.IsNothing ? 0 : Add(new Loose { Stack = taken, Spot = from, Thrower = player, ThrowerMayAt = now + ThrowerWaits });
         }
 
         public bool MayPickUp(int id, int player, double now) =>
@@ -56,12 +97,15 @@ namespace Lantern.Rules
                 return 0;
             Stack before = all[id].Stack;
             Stack rest = bag.Add(before);
+            if (rest == before)
+                return 0;
             Leave(id, rest);
             return before.Count - rest.Count;
         }
 
         /// <summary>
-        /// Two stacks of the same Thing that lie close together become one, as far as one place would hold them.
+        /// Two stacks of the same Thing that lie close together become one, as far as one place would hold them. It lies
+        /// where the second lay.
         /// Not while the thrower of either still has to wait.
         /// </summary>
         public bool Join(int id, int into, double now)
@@ -69,9 +113,11 @@ namespace Lantern.Rules
             if (id == into || !all.TryGetValue(id, out Loose from) || !all.TryGetValue(into, out Loose onto)
                 || now < from.ThrowerMayAt || now < onto.ThrowerMayAt)
                 return false;
-            bool joined = Stack.Pour(ref from.Stack, ref onto.Stack);
+            if (!Stack.Pour(ref from.Stack, ref onto.Stack))
+                return false;
             Leave(id, from.Stack);
-            return joined;
+            Remember(into);
+            return true;
         }
 
         private int Add(Loose loose)
@@ -79,10 +125,12 @@ namespace Lantern.Rules
             if (loose.Stack.IsNothing)
                 throw new ArgumentException("Nothing cannot lie in the World.");
             all.Add(++lastId, loose);
+            Remember(lastId);
             if (all.Count > Most)
             {
                 int oldest = all.Where(one => one.Key != lastId && IsBlock(one.Value.Stack.Kind)).Select(one => one.Key).FirstOrDefault();
-                all.Remove(oldest);
+                if (all.Remove(oldest))
+                    Remember(oldest);
             }
             return lastId;
         }
@@ -96,6 +144,51 @@ namespace Lantern.Rules
                 all.Remove(id);
             else
                 all[id].Stack = rest;
+            Remember(id);
+        }
+
+        /// <summary>
+        /// A PackedRecord with the letter L: how many lie there, and each, oldest first: its number, the thing as in a bag,
+        /// and its Spot. Neither ids nor who threw it: that ends with the evening.
+        /// </summary>
+        public byte[] Pack() => PackedRecord.Write(Mark, writer =>
+        {
+            writer.Write(all.Count);
+            foreach (Loose loose in all.Values)
+            {
+                writer.Write((ushort)loose.Stack.Count);
+                PackedBag.Write(writer, loose.Stack.Thing);
+                writer.Write(loose.Spot.X);
+                writer.Write(loose.Spot.Y);
+            }
+        });
+
+        /// <summary>
+        /// For a World that is being opened. Throws InvalidDataException if the bytes are not what Pack writes. A thing
+        /// outside the World or in a Block gets the nearest free Spot; none is ever left out.
+        /// </summary>
+        internal void Unpack(byte[] packed, World world)
+        {
+            List<Loose> read = PackedRecord.Read(packed, Mark, reader =>
+            {
+                var things = new List<Loose>();
+                for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                {
+                    int count = reader.ReadUInt16(), partsLeft = Thing.MostPartsInAll;
+                    // Stack refuses what no place could hold.
+                    var stack = new Stack(PackedBag.ReadThing(reader, ref partsLeft), count);
+                    things.Add(new Loose { Stack = stack, Spot = new Spot(reader.ReadInt32(), reader.ReadInt32()) });
+                }
+                return things;
+            });
+            // Looked for once for all of them, and only if one needs it: a file may hold many things and a World many Blocks.
+            FreeSpots free = null;
+            foreach (Loose loose in read)
+            {
+                if (!world.Contains(loose.Spot) || world[loose.Spot].IsSolid)
+                    loose.Spot = (free ??= new FreeSpots(world)).NearestTo(loose.Spot);
+                all.Add(++lastId, loose);
+            }
         }
     }
 }

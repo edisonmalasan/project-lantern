@@ -61,7 +61,7 @@ namespace Lantern.Rules
 
         private List<Drop> DropsOf(Spot spot, Block dug)
         {
-            var drops = new List<Drop> { new Drop(loose.Add(Item.Dug(dug)), spot) };
+            var drops = new List<Drop> { new Drop(loose.Add(Item.Dug(dug), spot), spot) };
             drops.AddRange(objects.LetGo(spot, loose));
             return drops;
         }

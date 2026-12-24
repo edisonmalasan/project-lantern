@@ -49,6 +49,7 @@ namespace Lantern.Tests.Rules
         {
             int count = world.Objects.All.Where(it => it.Chest != null)
                 .SelectMany(it => Enumerable.Range(0, Chest.Places).Select(place => it.Chest[place]))
+                .Concat(world.Loose.Ids.Select(id => world.Loose[id]))
                 .Where(stack => stack.Kind == ItemKind.Stone).Sum(stack => stack.Count);
             for (int y = 0; y < 35; y++)
                 for (int x = 0; x < 40; x++)
@@ -264,9 +265,9 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(harbour, Evening);
             string name = harbour.Id.ToString("N") + ".world";
-            // Behind the visits: the sky from row 0, no objects, no Plan, and no finds with their length.
-            byte[] finds = new WorldFinds().Pack();
-            byte[] end = new byte[2 + 4 + 1].Concat(BitConverter.GetBytes(finds.Length)).Concat(finds).ToArray();
+            // Behind the visits: the sky from row 0, no objects, no Plan, no finds and nothing loose, both with their length.
+            byte[] end = new byte[2 + 4 + 1].Concat(new[] { new WorldFinds().Pack(), new LooseItems().Pack() }
+                .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part))).ToArray();
             byte[] whole = disk.Files[name].Take(disk.Files[name].Length - 4 - end.Length).ToArray();
             // Two ids, how long the packed character is, and the character.
             byte[] entry = whole.Skip(whole.Length - 16 - 16 - 4 - visitor.Pack().Length).ToArray();
@@ -938,6 +939,8 @@ namespace Lantern.Tests.Rules
                     UseTheChest(character.Bag, random.Next(2) == 0
                         ? world.Objects[new Spot(20, 20)].Chest
                         : world.Finds.Open(character.Id, FoundChest, () => new Loot(), out _));
+                else if (random.Next(3) == 0)
+                    ThrowOrPickUp(character.Bag, world.Loose);
                 else
                     DigOrPlace(character, world.World);
                 if (character == visitor)
@@ -947,6 +950,20 @@ namespace Lantern.Tests.Rules
                     fromGuestsFile += moved;
                     fromHeard += moved;
                 }
+            }
+
+            private void ThrowOrPickUp(Bag bag, LooseItems loose)
+            {
+                int[] ids = loose.Ids.ToArray();
+                if (ids.Length > 0 && random.Next(2) == 0)
+                {
+                    Assert.Greater(loose.PickUp(ids[random.Next(ids.Length)], bag, 1, 0), 0);
+                    return;
+                }
+                int place = Enumerable.Range(1, Bag.Places - 1).FirstOrDefault(i => bag[i].Kind == ItemKind.Stone);
+                if (place > 0)
+                    // The next evening nobody remembers who threw it.
+                    Assert.AreNotEqual(0, loose.Throw(bag, place, bag[place].Thing, random.Next(1, 30), 2, 0, new Spot(random.Next(40), 34)));
             }
 
             /// <summary>A whole stack or half of one, into the chest or out of it.</summary>

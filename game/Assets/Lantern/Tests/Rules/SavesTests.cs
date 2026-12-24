@@ -90,7 +90,7 @@ namespace Lantern.Tests.Rules
         private static IEnumerable<byte> Part(byte[] record) => BitConverter.GetBytes(record.Length).Concat(record);
 
         /// <summary>What version 4 added, with nothing in it: to a World, and to a character.</summary>
-        private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).ToArray(),
+        private static readonly byte[] NoFinds = Part(new WorldFinds().Pack()).Concat(Part(new LooseItems().Pack())).ToArray(),
             NothingNew = Part(new CharacterFinds().Pack()).Concat(Part(new BossGifts().Pack())).Concat(Part(new Owed().Pack())).Concat(new byte[4]).ToArray();
 
         private static byte[] Closed(byte[] bytes)
@@ -940,7 +940,7 @@ namespace Lantern.Tests.Rules
             string name = Id.ToString("N") + ".world";
             byte[][] parts = saved.World.Chunks.Select(chunk => saved.World.Pack(chunk)).Select(part => BitConverter.GetBytes(part.Length).Concat(part).ToArray()).ToArray();
             byte[] file = disk.Files[name];
-            byte[] nothingElse = new byte[2 + 2 + 4 + 1].Concat(NoFinds).ToArray(); // no visits, the sky from row 0, no objects, no Plan, no finds
+            byte[] nothingElse = new byte[2 + 2 + 4 + 1].Concat(NoFinds).ToArray(); // no visits, the sky from row 0, no objects, no Plan, no finds, nothing loose
             IEnumerable<byte> start = file.Take(file.Length - 4 - nothingElse.Length - parts.Sum(part => part.Length));
             Assert.AreEqual(file, Closed(start.Concat(parts.SelectMany(part => part)).Concat(nothingElse).ToArray()), "This is how a World is written.");
 
@@ -986,7 +986,7 @@ namespace Lantern.Tests.Rules
             new Saves(disk).Save(WithHoles(), Evening);
             string name = Id.ToString("N") + ".world";
             byte[] body = disk.Files[name].SkipLast(4).ToArray();
-            // Behind it are the number of Chunks with objects, the Plan and the finds.
+            // Behind it are the number of Chunks with objects, the Plan, the finds and what lies loose.
             int at = body.Length - NoFinds.Length - 1 - 4 - 2;
             Assert.AreEqual(21, body[at]);
             body[at] = 36;

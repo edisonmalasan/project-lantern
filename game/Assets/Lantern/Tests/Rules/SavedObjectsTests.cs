@@ -35,8 +35,9 @@ namespace Lantern.Tests.Rules
         private static byte[] Written(int count, params int[] rest) =>
             Closed(new[] { 'O', 1, count & 255, count >> 8 }.Concat(rest).Select(one => (byte)one).ToArray());
 
-        /// <summary>How a World's file ends in which nobody has found anything, before the check number.</summary>
-        private static readonly byte[] NoFinds = BitConverter.GetBytes(new WorldFinds().Pack().Length).Concat(new WorldFinds().Pack()).ToArray();
+        /// <summary>How a World's file ends in which nobody has found anything and nothing lies loose, before the check number.</summary>
+        private static readonly byte[] NoFinds = new[] { new WorldFinds().Pack(), new LooseItems().Pack() }
+            .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part)).ToArray();
 
         /// <summary>Where the Plan ends in such a file.</summary>
         private static int EndOfPlan(byte[] file) => file.Length - 4 - NoFinds.Length;

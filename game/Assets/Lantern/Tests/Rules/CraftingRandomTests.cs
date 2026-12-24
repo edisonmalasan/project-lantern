@@ -243,7 +243,7 @@ namespace Lantern.Tests.Rules
                             break;
                         Thing thing = random.Next(5) == 0 ? AnyOf(random.Next(3) == 0 ? tools : weapons) : (Thing)AnyOf(needed);
                         var found = new Stack(thing, random.Next(1, Math.Min(40, Item.Of(thing.Kind).Largest) + 1));
-                        loose.Add(found);
+                        loose.Add(found, default);
                         there[thing] += found.Count;
                         break;
                     case 2:
@@ -254,7 +254,7 @@ namespace Lantern.Tests.Rules
                     case 3:
                         int from = BagPlace();
                         if (random.Next(4) == 0 && loose.Ids.Count() < LooseItems.Most)
-                            Did("thrown", loose.Throw(bag, from, Seen(Place.InBag(from)), random.Next(-1, 100), player, now) != 0);
+                            Did("thrown", loose.Throw(bag, from, Seen(Place.InBag(from)), random.Next(-1, 100), player, now, default) != 0);
                         break;
                     case 4:
                         int to = random.Next(-1, Bag.Places + 1);
