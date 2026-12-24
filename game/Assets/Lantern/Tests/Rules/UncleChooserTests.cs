@@ -89,6 +89,20 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEquivalent(new[] { UncleMove.Flop, UncleMove.Pips }, moves.Distinct());
         }
 
+        [Test]
+        public void HeFlopsAtTheNearestAndANewShapeForgetsWhatHeDid()
+        {
+            chooser = new UncleChooser(n => 0);
+            chooser.Begin(100);
+            List<UncleTurn> turns = Play(100, 106, false, Ann, Ben).Select(one => one.Turn).ToList();
+            CollectionAssert.AreEqual(new[] { UncleMove.Flop, UncleMove.Flop, UncleMove.Pips }, turns.Select(turn => turn.Move));
+            Assert.IsTrue(turns.Take(2).All(turn => turn.Targets.Single() == 2));
+
+            Assert.AreEqual(2, Play(106, 110, false, Ann, Ben).Count(one => one.Turn.Move == UncleMove.Flop));
+            chooser.Becomes(UncleShape.Hill, 111, false);
+            Assert.AreEqual(UncleMove.Flop, Next(112, false, Ann, Ben).Value.Move);
+        }
+
         [TestCase(UncleShape.Tower, UncleMove.Topple)]
         [TestCase(UncleShape.Pancake, UncleMove.Clap)]
         [TestCase(UncleShape.Ball, UncleMove.Roll)]
@@ -120,7 +134,9 @@ namespace Lantern.Tests.Rules
         [Test]
         public void FromHalfHisHealthHeBitesThreeSecondsBefore()
         {
-            CollectionAssert.DoesNotContain(Play(100, 124, true, Ann).Select(one => one.Turn.Move), UncleMove.Bite, "The first Pour shows the rule.");
+            List<UncleMove> first = Play(100, 122, true, Ann).Select(one => one.Turn.Move).ToList();
+            Assert.AreEqual(UncleMove.Pour, first.Last());
+            CollectionAssert.DoesNotContain(first, UncleMove.Bite, "The first Pour shows the rule.");
             for (int round = 0; round < 2; round++)
             {
                 double since = 200 + 100 * round;
@@ -147,10 +163,23 @@ namespace Lantern.Tests.Rules
         public void ANewWakingForgetsTheLast()
         {
             Play(100, 124, false, Ann);
+            chooser.Becomes(UncleShape.Tower, 130, false);
             chooser.Begin(300);
             Assert.AreEqual(UncleShape.Hill, chooser.Shape);
             Assert.IsNull(Next(301.4, false, Ann));
             Assert.IsEmpty(Play(301, 324, false, Ann).First(one => one.Turn.Move == UncleMove.Pour).Turn.Targets);
+        }
+
+        [Test]
+        public void ANewWakingBeginsWithTheFirstPlayerAgain()
+        {
+            for (int waking = 0; waking < 2; waking++)
+            {
+                chooser = waking == 0 ? new UncleChooser(n => n - 1) : chooser;
+                chooser.Begin(100);
+                UncleTurn turn = Next(102, false, Ann, Ben).Value;
+                Assert.AreEqual((UncleMove.Pips, 1), (turn.Move, turn.Targets.Single()));
+            }
         }
 
         // ---- Whom he means
@@ -200,6 +229,11 @@ namespace Lantern.Tests.Rules
             CollectionAssert.AreEqual(new[] { 1, 1, 2, 1, 1, 2 }, turns.Select(one => one.Turn.Targets.Single()));
             Assert.IsTrue(turns.All(one => one.Turn.Move == UncleMove.LittleFlop));
             Assert.AreEqual(1.6, turns[1].At - turns[0].At, 0.11);
+
+            // The next time he comes in three nobody has had a turn yet.
+            Play(210, 212, false, At(1, 25));
+            chooser.Becomes(UncleShape.Three, 230, false);
+            Assert.AreEqual(1, Next(231, false, At(1, 25)).Value.Body);
         }
 
         [Test]

@@ -245,13 +245,14 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 
 ### Great-Uncle Gulp
 
-`docs/sandbox/boss-fights.md`, ticket #74. The Host's, in `Lantern/Rules`; so far which shape a hole gives him and his attacks as shapes, not yet when he does what.
+`docs/sandbox/boss-fights.md`, ticket #74. The Host's, in `Lantern/Rules`; so far which shape a hole gives him, his attacks as shapes, and when he does what to whom; not yet his Slurp, what is pulled out of him, and his place.
 
 - When his wave arrives, ask `UncleMould.Of` once and keep the answer: `Shape`, `HasNotch`, and in `Holes` where he climbs out. It reads the Blocks of that moment. Give it his green, the row of the grass, the first column the wave runs over and how many it runs.
-- The numbers of `UncleShape` will be sent: never change one.
+- The numbers of `UncleShape` and `UncleMove` will be sent: never change one.
 - An attack of any boss is a `BossStrike`: every PC makes it once from its own World when the warning begins, draws `Warned`, and hurts its own player by `Hurting(time)`. The Host breaks what `Shattered` names. A new one goes through `Strikes.WhatHurtsWasWarnedAndWhatIsWarnedHurts` in the tests.
-- His are `UncleFlop`, `UnclePips`, `UnclePour`, and `UncleFall.Topple` and `.Clap`, on an `UncleGreen`; the numbers are in `Uncle`. At `UnclePour.Arrives` the Host asks `UnclePour.Shape` anew, and that is his next shape.
-- What is the same for all bosses, such as health for more players, is in `Boss`: no copies.
+- His are `UncleFlop` (`.Little` for one of three), `UnclePips`, `UnclePour`, `UncleFall.Topple` and `.Clap`, `UncleRoll`, and `UncleBite`, on an `UncleGreen`; the numbers are in `Uncle`. At `UnclePour.Arrives` the Host asks `UnclePour.Shape` anew, and that is his next shape. When the bite is due, the Host takes `UncleBite.Eaten` out of the World; it gives nothing.
+- `UncleChooser` says what he does next: `Begin` when he wakes, `Next` in every step, `Over` when an attack is over with its Open time (`BossStrike.Length`; not for a little flop), `Becomes` when he has climbed out. A Pour for nobody goes to his bed.
+- What is the same for all bosses, such as health for more players, is in `Boss`, and in `BossTurns` that no boss does the same three times and that all are meant in turn: no copies.
 
 ### Find each other
 

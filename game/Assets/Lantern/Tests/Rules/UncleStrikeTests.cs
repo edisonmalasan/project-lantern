@@ -517,10 +517,11 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void TheHoleHeCameOutOfDoesNotHoldHim([Values(40f, 42.5f)] float middle)
+        public void TheHoleHeCameOutOfDoesNotHoldHim([Values(0, 2.5f)] float beyondItsEdge)
         {
             Dig(40, 44, 15);
-            Assert.AreEqual(54.5f, new UncleRoll(world, Green, middle, true, false).EndsAt);
+            Assert.AreEqual(54.5f, new UncleRoll(world, Green, 40 + beyondItsEdge, true, false).EndsAt);
+            Assert.AreEqual(13.5f, new UncleRoll(world, Green, 45 - beyondItsEdge, false, false).EndsAt);
         }
 
         [Test]

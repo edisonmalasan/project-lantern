@@ -1,0 +1,319 @@
+# Great-Uncle Gulp's roll, little flop and bite (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a ball with a notch rolls as fast"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'speed = hasNotch ? Uncle.LimpSpeed : Uncle.RollSpeed'
+new = 'speed = Uncle.RollSpeed'
+
+[[break]]
+name = "a ball with a notch is dizzy as long"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Length = Stops + (hasNotch ? Uncle.DizzyWithNotch : Uncle.Dizzy)'
+new = 'Length = Stops + Uncle.Dizzy'
+
+[[break]]
+name = "he rolls one way only"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'green.AtMost(right ? green.RightWall : green.LeftWall, Uncle.BallSize)'
+new = 'green.AtMost(green.RightWall, Uncle.BallSize)'
+
+[[break]]
+name = "he rolls into the wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'EndsAt = green.AtMost(right ? green.RightWall : green.LeftWall, Uncle.BallSize);'
+new = 'EndsAt = right ? green.RightWall : green.LeftWall;'
+
+[[break]]
+name = "no hole stops him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'IsInHole = edges.Count > 0;'
+new = 'IsInHole = false;'
+
+[[break]]
+name = "he stops at the far edge"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'right ? hole.Left : hole.Right'
+new = 'right ? hole.Right : hole.Left'
+
+[[break]]
+name = "a hole behind him stops him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '                .Where(edge => right ? edge > fromX : edge < fromX).ToList();'
+new = '                .ToList();'
+
+[[break]]
+name = "the farthest hole to the right"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'right ? edges.Min()'
+new = 'right ? edges.Max()'
+
+[[break]]
+name = "the farthest hole to the left"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = ': edges.Max();'
+new = ': edges.Min();'
+
+[[break]]
+name = "the hole whose left edge he is on holds him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'edge > fromX :'
+new = 'edge >= fromX :'
+
+[[break]]
+name = "the hole whose right edge he is on holds him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = ': edge < fromX)'
+new = ': edge <= fromX)'
+
+[[break]]
+name = "every hole begins at the wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'since = x + 1;'
+new = ''
+
+[[break]]
+name = "the hole at the left wall is none"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'int since = green.Inside.X;'
+new = 'int since = green.Inside.X + 1;'
+
+[[break]]
+name = "the hole at the right wall is none"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'for (int x = since; x <= green.Inside.Right + 1; x++)'
+new = 'for (int x = since; x <= green.Inside.Right; x++)'
+
+[[break]]
+name = "too narrow a hole holds him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'if (x - since >= Uncle.StopsWide)'
+new = 'if (x - since >= Uncle.StopsWide - 1)'
+
+[[break]]
+name = "a hole just wide enough does not"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'if (x - since >= Uncle.StopsWide)'
+new = 'if (x - since > Uncle.StopsWide)'
+
+[[break]]
+name = "too shallow a hole holds him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Depth(world, green, x) < Uncle.HidesDeep'
+new = 'Depth(world, green, x) < 1'
+
+[[break]]
+name = "a shallow hole hides a player"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'float bottom = Depth(world, green, x) == 1 ? floor - 1 : floor;'
+new = 'float bottom = floor;'
+
+[[break]]
+name = "a deep hole hides nobody"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'float bottom = Depth(world, green, x) == 1 ? floor - 1 : floor;'
+new = 'float bottom = Depth(world, green, x) > 0 ? floor - 1 : floor;'
+
+[[break]]
+name = "the ball hurts while the warning shows"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'if (time < Warning || time >= Stops + Uncle.Impact)'
+new = 'if (time >= Stops + Uncle.Impact)'
+
+[[break]]
+name = "a dizzy ball hurts"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'if (time < Warning || time >= Stops + Uncle.Impact)'
+new = 'if (time < Warning)'
+
+[[break]]
+name = "his whole way hurts at once"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'return DangerStrip.Cut(path, x - Half + Boss.Margin, x + Half - Boss.Margin);'
+new = 'return path;'
+
+[[break]]
+name = "only one side of the ball hurts"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'DangerStrip.Cut(path, x - Half + Boss.Margin, x'
+new = 'DangerStrip.Cut(path, x, x'
+
+[[break]]
+name = "the ball is a rug"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'bottom, bottom, floor + Uncle.BallSize - Boss.Margin, floor + Uncle.BallSize - Boss.Margin'
+new = 'bottom, bottom, floor + 1, floor + 1'
+
+[[break]]
+name = "the warning ends at his middle"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Max(fromX, EndsAt) + Half - Boss.Margin;'
+new = 'Math.Max(fromX, EndsAt);'
+
+[[break]]
+name = "the warning begins at his middle"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'float from = Math.Min(fromX, EndsAt) - Half + Boss.Margin'
+new = 'float from = Math.Min(fromX, EndsAt)'
+
+[[break]]
+name = "the ball breaks nothing"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''            return DangerStrip.Cut(path, x - Half + Boss.Margin, x + Half - Boss.Margin);
+        }
+
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Hurting(time);'''
+new = '''            return DangerStrip.Cut(path, x - Half + Boss.Margin, x + Half - Boss.Margin);
+        }
+
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Nothing;'''
+
+[[break]]
+name = "a little one leaps as far as the big one"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'right, Uncle.LittleWarning, Uncle.LittleFar,'
+new = 'right, Uncle.LittleWarning, Uncle.FlopFar,'
+
+[[break]]
+name = "a little one leaps as high"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Uncle.LittleFar, Uncle.LittleHigh,'
+new = 'Uncle.LittleFar, Uncle.FlopHigh,'
+
+[[break]]
+name = "a little one warns as long"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'right, Uncle.LittleWarning,'
+new = 'right, Uncle.FlopWarning,'
+
+[[break]]
+name = "a little one is Open as long"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Uncle.LittleTakes, Uncle.LittleOpen)'
+new = 'Uncle.LittleTakes, Uncle.FlopOpen)'
+
+[[break]]
+name = "a little one is in the air as long"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Uncle.LittleHigh, Uncle.LittleTakes,'
+new = 'Uncle.LittleHigh, Uncle.FlopTakes,'
+
+[[break]]
+name = "he bites one way only"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'int left = right ? (int)Math.Ceiling(fromX + wide / 2f) : (int)Math.Floor(fromX - wide / 2f) - Uncle.BiteSize;'
+new = 'int left = (int)Math.Ceiling(fromX + wide / 2f);'
+
+[[break]]
+name = "he bites under himself to the right"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '(int)Math.Ceiling(fromX + wide / 2f)'
+new = '(int)Math.Floor(fromX + wide / 2f)'
+
+[[break]]
+name = "he bites under himself to the left"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '(int)Math.Floor(fromX - wide / 2f) - Uncle.BiteSize'
+new = '(int)Math.Ceiling(fromX - wide / 2f) - Uncle.BiteSize'
+
+[[break]]
+name = "he bites the left wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'left = Math.Max(green.Inside.X, Math.Min(green.Inside.Right + 1 - Uncle.BiteSize, left));'
+new = 'left = Math.Min(green.Inside.Right + 1 - Uncle.BiteSize, left);'
+
+[[break]]
+name = "he bites the right wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'left = Math.Max(green.Inside.X, Math.Min(green.Inside.Right + 1 - Uncle.BiteSize, left));'
+new = 'left = Math.Max(green.Inside.X, left);'
+
+[[break]]
+name = "the bite hurts before it comes"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'time >= Warning && time < Warning + Uncle.Impact ? mouth'
+new = 'time < Warning + Uncle.Impact ? mouth'
+
+[[break]]
+name = "the bite hurts on and on"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'time >= Warning && time < Warning + Uncle.Impact ? mouth'
+new = 'time >= Warning ? mouth'
+
+[[break]]
+name = "whoever is in the old hole is safe"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Uncle.BiteSize - Boss.Margin, Hole.Y, Hole.Y, top, top'
+new = 'Uncle.BiteSize - Boss.Margin, green.Floor, green.Floor, top, top'
+
+[[break]]
+name = "the bite reaches higher"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'float top = green.Floor + Uncle.BiteSize - Boss.Margin;'
+new = 'float top = green.Floor + Uncle.BiteSize + 1;'
+
+[[break]]
+name = "no rest after the bite"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Length = Warning + Uncle.BiteOpen;'
+new = 'Length = Warning;'
+
+[[break]]
+name = "he eats what was placed"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'is { IsPlaced: false } block && block.Kind != BlockKind.None'
+new = 'is { } block && block.Kind != BlockKind.None'
+
+[[break]]
+name = "he eats air"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'block && block.Kind != BlockKind.None && block'
+new = 'block && block'
+
+[[break]]
+name = "he eats a Frame"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = ' && block.Kind != BlockKind.Frame)'
+new = ')'
+
+[[break]]
+name = "he leaves the last column"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'for (int x = Hole.X; x <= Hole.Right; x++)'
+new = 'for (int x = Hole.X; x < Hole.Right; x++)'
+
+[[break]]
+name = "he leaves the top row"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'for (int y = Hole.Y; y <= Hole.Top; y++)'
+new = 'for (int y = Hole.Y; y < Hole.Top; y++)'
+
+[[break]]
+name = "the ball is smaller"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'BallSize = 5'
+new = 'BallSize = 4'
+
+[[break]]
+name = "a little one is larger"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'LittleSize = 3'
+new = 'LittleSize = 4'
+
+[[break]]
+name = "the ball warns shorter"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'RollWarning = 0.7f'
+new = 'RollWarning = 0.6f'
+
+[[break]]
+name = "one deep hides a player"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'HidesDeep = 2'
+new = 'HidesDeep = 1'
+
+[[break]]
+name = "the bite warns shorter"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'BiteWarning = 0.8f'
+new = 'BiteWarning = 0.7f'

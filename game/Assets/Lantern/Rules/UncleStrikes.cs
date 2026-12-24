@@ -19,7 +19,8 @@ namespace Lantern.Rules
             : this(world, green, wide, high, fromX, right, Uncle.FlopWarning, Uncle.FlopFar, Uncle.FlopHigh, Uncle.FlopTakes, Uncle.FlopOpen) { }
 
         /// <summary>One of the three little uncles.</summary>
-        public static UncleFlop Little(World world, UncleGreen green, float fromX, bool right) => throw new NotImplementedException();
+        public static UncleFlop Little(World world, UncleGreen green, float fromX, bool right) => new UncleFlop(world, green, Uncle.LittleSize,
+            Uncle.LittleSize, fromX, right, Uncle.LittleWarning, Uncle.LittleFar, Uncle.LittleHigh, Uncle.LittleTakes, Uncle.LittleOpen);
 
         private UncleFlop(World world, UncleGreen green, int wide, int high, float fromX, bool right, float warning, float far, float rises,
             float takes, float open)
@@ -288,27 +289,123 @@ namespace Lantern.Rules
         }
     }
 
-    /// <summary>The ball rolls.</summary>
+    /// <summary>
+    /// The ball rolls along the grass to a garden wall, or until he drops into a hole that is large enough for him. What is
+    /// placed in his way breaks. In a narrow hole one is safe, if it is deep enough.
+    /// </summary>
     public sealed class UncleRoll : BossStrike
     {
-        public UncleRoll(World world, UncleGreen green, float fromX, bool right, bool hasNotch) => throw new NotImplementedException();
-        public override IReadOnlyList<DangerStrip> Warned => Array.Empty<DangerStrip>();
-        public float Stops => 0;
-        public float EndsAt => 0;
-        public bool IsInHole => false;
-        public float XAt(float time) => 0;
-        public override IEnumerable<DangerStrip> Hurting(float time) => Nothing;
-        protected override IEnumerable<DangerStrip> Breaking(float time) => Array.Empty<DangerStrip>();
+        private const float Half = Uncle.BallSize / 2f;
+
+        private readonly float fromX, floor, speed;
+        private readonly List<DangerStrip> path = new List<DangerStrip>();
+
+        /// <summary>fromX is his middle. A hole he is over already does not stop him.</summary>
+        public UncleRoll(World world, UncleGreen green, float fromX, bool right, bool hasNotch)
+        {
+            this.fromX = fromX;
+            floor = green.Floor;
+            speed = hasNotch ? Uncle.LimpSpeed : Uncle.RollSpeed;
+            EndsAt = green.AtMost(right ? green.RightWall : green.LeftWall, Uncle.BallSize);
+            List<float> edges = LargeHoles(world, green).Select(hole => right ? hole.Left : hole.Right)
+                .Where(edge => right ? edge > fromX : edge < fromX).ToList();
+            IsInHole = edges.Count > 0;
+            if (IsInHole)
+                EndsAt = right ? edges.Min() : edges.Max();
+
+            float from = Math.Min(fromX, EndsAt) - Half + Boss.Margin, to = Math.Max(fromX, EndsAt) + Half - Boss.Margin;
+            for (int x = (int)Math.Floor(from); x < to; x++)
+            {
+                // Where it is deeper he rolls over it.
+                float bottom = Depth(world, green, x) == 1 ? floor - 1 : floor;
+                path.AddRange(DangerStrip.Cut(new[] { new DangerStrip(x, x + 1, bottom, bottom, floor + Uncle.BallSize - Boss.Margin, floor + Uncle.BallSize - Boss.Margin) }, from, to));
+            }
+            Warning = Uncle.RollWarning;
+            Stops = Warning + Math.Abs(EndsAt - fromX) / speed;
+            Length = Stops + (hasNotch ? Uncle.DizzyWithNotch : Uncle.Dizzy);
+        }
+
+        public override IReadOnlyList<DangerStrip> Warned => path;
+
+        /// <summary>When he stops, where his middle is then, and whether he has dropped into a hole there. Then he is dizzy.</summary>
+        public float Stops { get; }
+        public float EndsAt { get; }
+        public bool IsInHole { get; }
+
+        /// <summary>His middle.</summary>
+        public float XAt(float time) => Stops > Warning
+            ? Between(fromX, EndsAt, Math.Max(0, Math.Min(1, (time - Warning) / (Stops - Warning)))) : fromX;
+
+        public override IEnumerable<DangerStrip> Hurting(float time)
+        {
+            if (time < Warning || time >= Stops + Uncle.Impact)
+                return Nothing;
+            float x = XAt(time);
+            return DangerStrip.Cut(path, x - Half + Boss.Margin, x + Half - Boss.Margin);
+        }
+
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Hurting(time);
+
+        // From edge to edge.
+        private static IEnumerable<(float Left, float Right)> LargeHoles(World world, UncleGreen green)
+        {
+            int since = green.Inside.X;
+            for (int x = since; x <= green.Inside.Right + 1; x++)
+                if (x > green.Inside.Right || Depth(world, green, x) < Uncle.HidesDeep)
+                {
+                    if (x - since >= Uncle.StopsWide)
+                        yield return (since, x);
+                    since = x + 1;
+                }
+        }
+
+        // How far it is open under the grass, up to what hides a player.
+        private static int Depth(World world, UncleGreen green, int x)
+        {
+            int deep = 0;
+            while (deep < Uncle.HidesDeep && !world[new Spot(x, green.Grass - deep)].IsSolid)
+                deep++;
+            return deep;
+        }
     }
 
     /// <summary>He bites a hole of his own shape out of the green, right in front of him.</summary>
     public sealed class UncleBite : BossStrike
     {
-        public UncleBite(UncleGreen green, int wide, float fromX, bool right) => throw new NotImplementedException();
-        public Area Hole => default;
-        public override IReadOnlyList<DangerStrip> Warned => Array.Empty<DangerStrip>();
-        public override IEnumerable<DangerStrip> Hurting(float time) => Nothing;
-        public IEnumerable<Spot> Eaten(World world) => Array.Empty<Spot>();
-        protected override IEnumerable<DangerStrip> Breaking(float time) => Array.Empty<DangerStrip>();
+        private readonly DangerStrip[] mouth;
+
+        /// <summary>wide is his box, and fromX its middle.</summary>
+        public UncleBite(UncleGreen green, int wide, float fromX, bool right)
+        {
+            int left = right ? (int)Math.Ceiling(fromX + wide / 2f) : (int)Math.Floor(fromX - wide / 2f) - Uncle.BiteSize;
+            left = Math.Max(green.Inside.X, Math.Min(green.Inside.Right + 1 - Uncle.BiteSize, left));
+            Hole = new Area(left, green.Floor - Uncle.BiteSize, Uncle.BiteSize, Uncle.BiteSize);
+            float top = green.Floor + Uncle.BiteSize - Boss.Margin;
+            mouth = new[] { new DangerStrip(left + Boss.Margin, left + Uncle.BiteSize - Boss.Margin, Hole.Y, Hole.Y, top, top) };
+            Warning = Uncle.BiteWarning;
+            Length = Warning + Uncle.BiteOpen;
+        }
+
+        /// <summary>What he takes when the warning is over.</summary>
+        public Area Hole { get; }
+
+        public override IReadOnlyList<DangerStrip> Warned => mouth;
+
+        public override IEnumerable<DangerStrip> Hurting(float time) =>
+            time >= Warning && time < Warning + Uncle.Impact ? mouth : Nothing;
+
+        /// <summary>
+        /// The Host's: the ground he eats, which gives nothing. What players placed there is in Shattered, and gives what it
+        /// always does.
+        /// </summary>
+        public IEnumerable<Spot> Eaten(World world)
+        {
+            for (int x = Hole.X; x <= Hole.Right; x++)
+                for (int y = Hole.Y; y <= Hole.Top; y++)
+                    if (world[new Spot(x, y)] is { IsPlaced: false } block && block.Kind != BlockKind.None && block.Kind != BlockKind.Frame)
+                        yield return new Spot(x, y);
+        }
+
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Hurting(time);
     }
 }

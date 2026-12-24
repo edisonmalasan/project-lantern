@@ -1,0 +1,293 @@
+# What Great-Uncle Gulp does next, when and to whom (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "the first attack comes at once"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'nextAt = now + Boss.FirstAttack;'
+new = 'nextAt = now;'
+
+[[break]]
+name = "no rest after an attack"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '(last == UncleMove.Bite ? Uncle.AfterBite : RestFor(isBelowHalf))'
+new = '(last == UncleMove.Bite ? Uncle.AfterBite : 0)'
+
+[[break]]
+name = "no time to spoil his bite"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '(last == UncleMove.Bite ? Uncle.AfterBite : RestFor(isBelowHalf))'
+new = 'RestFor(isBelowHalf)'
+
+[[break]]
+name = "below half he rests as long"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'isBelowHalf ? Boss.RestBelowHalf : Boss.Rest'
+new = 'Boss.Rest'
+
+[[break]]
+name = "he begins the next before one is over"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'nextAt = double.PositiveInfinity;'
+new = 'nextAt = now;'
+
+[[break]]
+name = "a new shape does not rest"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '''            nextAt = now + RestFor(isBelowHalf);
+        }'''
+new = '        }'
+
+[[break]]
+name = "whoever is down is meant"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '!player.IsDown && bodies'
+new = 'bodies'
+
+[[break]]
+name = "whoever is far away is meant"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '!player.IsDown && bodies.Values.Any(x => Math.Abs(player.Body.X - x) <= Uncle.Near)'
+new = '!player.IsDown'
+
+[[break]]
+name = "he attacks though nobody is near"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'if (now < nextAt || near.Count == 0)'
+new = 'if (now < nextAt)'
+
+[[break]]
+name = "he keeps his shape for ever"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'now - shapeSince < Uncle.KeepsShape'
+new = 'now - shapeSince < double.PositiveInfinity'
+
+[[break]]
+name = "a new shape does not begin anew"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'shapeSince = now;'
+new = ''
+
+[[break]]
+name = "the tower claps"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'AtTheNearest(UncleMove.Topple, bodies'
+new = 'AtTheNearest(UncleMove.Clap, bodies'
+
+[[break]]
+name = "the pancake topples"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'AtTheNearest(UncleMove.Clap, bodies'
+new = 'AtTheNearest(UncleMove.Topple, bodies'
+
+[[break]]
+name = "the ball flops"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'AtTheNearest(UncleMove.Roll, bodies'
+new = 'AtTheNearest(UncleMove.Flop, bodies'
+
+[[break]]
+name = "three flop as one"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'UncleShape.Three => LittleFlop(now, bodies, near),'
+new = 'UncleShape.Three => AtTheNearest(UncleMove.LittleFlop, bodies, near),'
+
+[[break]]
+name = "they run together during a flop"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '''            else if (Shape == UncleShape.Three && now < littleIsOver)
+                return null;
+'''
+new = ''
+
+[[break]]
+name = "he bites above half too"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'else if (isBelowHalf && hasPoured && !hasBitten)'
+new = 'else if (hasPoured && !hasBitten)'
+
+[[break]]
+name = "he bites before his first Pour"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'else if (isBelowHalf && hasPoured && !hasBitten)'
+new = 'else if (isBelowHalf && !hasBitten)'
+
+[[break]]
+name = "he bites and bites"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '                hasBitten = true;'
+new = ''
+
+[[break]]
+name = "he bites once in a fight"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '            hasBitten = false;'
+new = ''
+
+[[break]]
+name = "a new waking remembers whose turn it was"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'turns.Forget();'
+new = ''
+
+[[break]]
+name = "a new shape remembers what he did"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'turns.ForgetMoves();'
+new = ''
+
+[[break]]
+name = "he bites in his shape"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '                Shape = UncleShape.Hill;'
+new = ''
+
+[[break]]
+name = "the first Pour goes to a player"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'turn = hasPoured ? AtTheNearest(UncleMove.Pour, bodies, near) : new UncleTurn(UncleMove.Pour, bodies.Keys.First());'
+new = 'turn = AtTheNearest(UncleMove.Pour, bodies, near);'
+
+[[break]]
+name = "every Pour goes to his bed"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '                hasPoured = true;'
+new = ''
+
+[[break]]
+name = "a new waking remembers the last Pour"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '            hasPoured = false;'
+new = ''
+
+[[break]]
+name = "a new waking keeps the shape"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'Becomes(UncleShape.Hill, now, isBelowHalf: false);'
+new = 'Becomes(Shape, now, isBelowHalf: false);'
+
+[[break]]
+name = "as a hill he only flops"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'turns.Any((int)UncleMove.Flop, (int)UncleMove.Pips)'
+new = 'turns.Any((int)UncleMove.Flop)'
+
+[[break]]
+name = "as a hill he does the same three times"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'turns.Did((int)move);'
+new = ''
+
+[[break]]
+name = "a flop at whoever's turn it is"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '''if (move == UncleMove.Flop)
+                return AtTheNearest(move, bodies, near);'''
+new = '''if (move == UncleMove.Flop)
+                return new UncleTurn(move, bodies.Keys.First(), turns.Next(near.Select(player => player.Id)));'''
+
+[[break]]
+name = "Pips to the nearest only"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'int first = turns.Next(near.Select(player => player.Id));'
+new = 'int first = Nearest(bodies, near).Player;'
+
+[[break]]
+name = "two rows for two players"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'near.Count < Uncle.TwoRowsFrom'
+new = 'near.Count < Uncle.TwoRowsFrom - 1'
+
+[[break]]
+name = "one row for everybody"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'near.Count < Uncle.TwoRowsFrom'
+new = 'near.Count < 5'
+
+[[break]]
+name = "both rows for the same player"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'bodies.Keys.First(), first, turns.Next(near.Select(player => player.Id)))'
+new = 'bodies.Keys.First(), first, first)'
+
+[[break]]
+name = "no second round of the little ones"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '''            if (bodies.Keys.All(done.Contains))
+                done.Clear();
+'''
+new = '''            if (bodies.Keys.All(done.Contains))
+                return new UncleTurn(UncleMove.LittleFlop, 0, 0);
+'''
+
+[[break]]
+name = "one little uncle has all turns"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'done.Add(turn.Body);'
+new = ''
+
+[[break]]
+name = "a new three remembers whose turn it was"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '''            done.Clear();
+            turns.ForgetMoves();'''
+new = '            turns.ForgetMoves();'
+
+[[break]]
+name = "they flop one after the other as if alone"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'bodies.Count > 1 ? now + Uncle.LittleWarning + Uncle.LittleOpen : littleIsOver'
+new = 'littleIsOver'
+
+[[break]]
+name = "the last one flops as fast"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'bodies.Count > 1 ? now + Uncle.LittleWarning + Uncle.LittleOpen : littleIsOver'
+new = 'now + Uncle.LittleWarning + Uncle.LittleOpen'
+
+[[break]]
+name = "the farthest first"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '.OrderBy(pair => pair.Away)'
+new = '.OrderByDescending(pair => pair.Away)'
+
+[[break]]
+name = "he attacks sooner after waking"
+file = "game/Assets/Lantern/Rules/Boss.cs"
+old = 'FirstAttack = 1.5f'
+new = 'FirstAttack = 1.4f'
+
+[[break]]
+name = "he rests longer"
+file = "game/Assets/Lantern/Rules/Boss.cs"
+old = 'Rest = 1,'
+new = 'Rest = 2,'
+
+[[break]]
+name = "below half he rests a little less"
+file = "game/Assets/Lantern/Rules/Boss.cs"
+old = 'RestBelowHalf = 0.8f'
+new = 'RestBelowHalf = 0.7f'
+
+[[break]]
+name = "he keeps his shape shorter"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'KeepsShape = 20'
+new = 'KeepsShape = 19'
+
+[[break]]
+name = "less time to spoil his bite"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'AfterBite = 3'
+new = 'AfterBite = 2'
+
+[[break]]
+name = "he sees farther"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'Near = 40'
+new = 'Near = 41'
+
+[[break]]
+name = "two rows from four players on"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'TwoRowsFrom = 3'
+new = 'TwoRowsFrom = 4'

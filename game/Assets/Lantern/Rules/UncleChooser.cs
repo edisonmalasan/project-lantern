@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -40,12 +41,117 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class UncleChooser
     {
-        public UncleShape Shape => throw new NotImplementedException();
-        public UncleChooser(Func<int, int> draw) { }
-        public void Begin(double now) { }
-        public void Becomes(UncleShape shape, double now, bool isBelowHalf) { }
-        public void Over(double now, bool isBelowHalf) { }
-        public UncleTurn? Next(double now, bool isBelowHalf, IReadOnlyDictionary<int, float> bodies, IEnumerable<BossPlayer> players) =>
-            throw new NotImplementedException();
+        private readonly BossTurns turns;
+        // Which little uncles have had their turn in this round.
+        private readonly HashSet<int> done = new HashSet<int>();
+        // The last: when the last little flop is over, with its Open time.
+        private double shapeSince, nextAt, littleIsOver;
+        private bool hasPoured, hasBitten;
+        private UncleMove last;
+
+        public UncleShape Shape { get; private set; }
+
+        /// <summary>Given n, draw gives a whole number from 0 to n - 1.</summary>
+        public UncleChooser(Func<int, int> draw) => turns = new BossTurns(draw);
+
+        /// <summary>He wakes.</summary>
+        public void Begin(double now)
+        {
+            turns.Forget();
+            hasPoured = false;
+            Becomes(UncleShape.Hill, now, isBelowHalf: false);
+            nextAt = now + Boss.FirstAttack;
+        }
+
+        /// <summary>He has climbed out of his hole like this.</summary>
+        public void Becomes(UncleShape shape, double now, bool isBelowHalf)
+        {
+            Shape = shape;
+            shapeSince = now;
+            hasBitten = false;
+            done.Clear();
+            turns.ForgetMoves();
+            nextAt = now + RestFor(isBelowHalf);
+        }
+
+        /// <summary>His attack is over, with the time he is Open afterwards. Not for a little flop.</summary>
+        public void Over(double now, bool isBelowHalf) => nextAt = now + (last == UncleMove.Bite ? Uncle.AfterBite : RestFor(isBelowHalf));
+
+        private static float RestFor(bool isBelowHalf) => isBelowHalf ? Boss.RestBelowHalf : Boss.Rest;
+
+        /// <summary>
+        /// Null while he rests or attacks, or if nobody stands near. bodies: where he is, by number; more than one only as
+        /// three little ones, and only those that are left.
+        /// </summary>
+        public UncleTurn? Next(double now, bool isBelowHalf, IReadOnlyDictionary<int, float> bodies, IEnumerable<BossPlayer> players)
+        {
+            List<BossPlayer> near = players.Where(player => !player.IsDown && bodies.Values.Any(x => Math.Abs(player.Body.X - x) <= Uncle.Near)).ToList();
+            if (now < nextAt || near.Count == 0)
+                return null;
+
+            UncleTurn turn;
+            if (now - shapeSince < Uncle.KeepsShape)
+                turn = Shape switch
+                {
+                    UncleShape.Tower => AtTheNearest(UncleMove.Topple, bodies, near),
+                    UncleShape.Pancake => AtTheNearest(UncleMove.Clap, bodies, near),
+                    UncleShape.Ball => AtTheNearest(UncleMove.Roll, bodies, near),
+                    UncleShape.Three => LittleFlop(now, bodies, near),
+                    _ => AsAHill(bodies, near)
+                };
+            else if (Shape == UncleShape.Three && now < littleIsOver)
+                return null;
+            else if (isBelowHalf && hasPoured && !hasBitten)
+            {
+                // For that he is a hill again.
+                Shape = UncleShape.Hill;
+                hasBitten = true;
+                turn = AtTheNearest(UncleMove.Bite, bodies, near);
+            }
+            else
+            {
+                turn = hasPoured ? AtTheNearest(UncleMove.Pour, bodies, near) : new UncleTurn(UncleMove.Pour, bodies.Keys.First());
+                hasPoured = true;
+            }
+            last = turn.Move;
+            if (last != UncleMove.LittleFlop)
+                nextAt = double.PositiveInfinity;
+            return turn;
+        }
+
+        private UncleTurn AsAHill(IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near)
+        {
+            var move = (UncleMove)turns.Any((int)UncleMove.Flop, (int)UncleMove.Pips);
+            turns.Did((int)move);
+            if (move == UncleMove.Flop)
+                return AtTheNearest(move, bodies, near);
+            int first = turns.Next(near.Select(player => player.Id));
+            return near.Count < Uncle.TwoRowsFrom
+                ? new UncleTurn(move, bodies.Keys.First(), first)
+                : new UncleTurn(move, bodies.Keys.First(), first, turns.Next(near.Select(player => player.Id)));
+        }
+
+        private static UncleTurn AtTheNearest(UncleMove move, IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near)
+        {
+            (int body, int player, _) = Nearest(bodies, near);
+            return new UncleTurn(move, body, player);
+        }
+
+        // Whoever of them is nearest to a player first, until each has had a turn.
+        private UncleTurn LittleFlop(double now, IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near)
+        {
+            if (bodies.Keys.All(done.Contains))
+                done.Clear();
+            var waiting = bodies.Where(one => !done.Contains(one.Key)).ToDictionary(one => one.Key, one => one.Value);
+            UncleTurn turn = AtTheNearest(UncleMove.LittleFlop, waiting, near);
+            done.Add(turn.Body);
+            littleIsOver = now + Uncle.LittleWarning + Uncle.LittleTakes + Uncle.LittleOpen;
+            nextAt = bodies.Count > 1 ? now + Uncle.LittleWarning + Uncle.LittleOpen : littleIsOver;
+            return turn;
+        }
+
+        private static (int Body, int Player, float Away) Nearest(IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near) =>
+            bodies.SelectMany(body => near.Select(player => (Body: body.Key, Player: player.Id, Away: Math.Abs(player.Body.X - body.Value))))
+                .OrderBy(pair => pair.Away).First();
     }
 }
