@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 17:37**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 17:39**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -20,13 +20,12 @@ As of **2026-12-24, 17:37**. The branch everybody works from is `next-playtest`.
 
 ### Rules that are done and merged
 
-Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59). All 213 pictures of the first World are drawn and passed.
+Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49). All 213 pictures of the first World are drawn and passed.
 
 ### In work
 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
-| #49 Stray Hand, Springbow, Pocket Candle | Extra worker, weapons | `feat/weapon-rules` 9de16d0 | QA passed. Merge when run 51548528698 is counted and nothing is missed |
 | #52 Silt Diver, Moth Lamp, Button Thief | Extra worker, Mobs | `feat/mob-rules-2` f27e29f | QA passed. Merge when runs 51553783365, 51553788933 and 51553794808 are counted |
 | #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 880c6c3 | Built. QA reviews; run 51555588397 to be counted |
 | #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` | Being built |

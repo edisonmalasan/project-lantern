@@ -143,6 +143,15 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
+### Weapons
+
+The rules of the first three weapons (`docs/sandbox/first-weapons.md`) are in `Lantern/Rules`. Nothing in the game uses them yet; today's blade is another thing.
+
+- `Hand` reads the button and says when to strike. It knows no aim and no place; the caller makes a `Blow` from its event, and only a `Blow` says what happens then. A blow never asks what is in the hand.
+- `Weapon` has one set of numbers for each weapon, `ShotPath` the flight, `ShotsInTheAir` the shots on one PC, `Stride` the step of the third swing.
+- Only on the Host: `WeaponHost` answers a use, a hit and a stuck flame; it keeps the `StuckFlames`. Damage always comes from its own numbers.
+- A new weapon needs a test that a caller with no input and no weapon in hand starts its blow twice at the same moment and both hit.
+
 ### Objects in the World
 
 Everything that stands in a World and is no Block is a `WorldObject` in its `WorldObjects`: what the World maker set and what players put down. What is true for each kind is in the table in `ObjectType.cs`. The game does not show them yet.
