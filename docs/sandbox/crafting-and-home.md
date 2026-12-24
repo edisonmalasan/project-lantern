@@ -395,6 +395,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Sewing Table:* **Stage Outfit** (6 grease paint, 6 felt).
 - *By hand:* **Carried Flame (wakes The Two Who Went Up)** (5 lamp oil, 2 pale springs).
 - *Workbench:* **White slag Blocks** → 20 (2 white slag, 20 stone); **Never-empty bucket (brass)** (1 bucket, 20 white slag, 4 clock silver).
+- *Later, step 7, Workbench:* **Long Popper** → 2 (1 thunder tin, 1 tight spring, 3 lamp oil).
 
 **Stage 8**
 
@@ -413,7 +414,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Felt | 1 | Trundler | Bed, Practice dummy, Outfit piece and 3 more |
 | Flat stone | 1 | Sunk Streets, in old stream beds; any shore | Nine Skips |
 | Glowbud | 1 | Lamp Streets, near lit lamps | Rest potion, Glow potion, Calm potion and 1 more |
-| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 8 more |
+| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 9 more |
 | Lampcap | 1 | Lampcap Cellar | Candle wax, Pocket Candle, Singing Tower and 4 more |
 | Rubble | 1 | everywhere | Brick, Planter |
 | Scrap | 1 | Trundler; heaps in the Lamp Streets | Lamp, Stray Hand, Springbow and 5 more |
@@ -487,7 +488,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Hose rubber | 6 | Long Patience | Air Hose |
 | Snuff tin | 6 | Tall Goodnight | Night lamp |
 | Storm cloth | 6 | Gale Coat | Storm Rooster, Wind machine |
-| Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard |
+| Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard and 1 more |
 | Quick drop | 6 | Any Mob in the Hurry below the Under-streets, after the Turning Point; step 7. Crumb swaps 2 for 1 slow drop | Quick lamp |
 | Slow drop | 6 | The same in the Hush or the Crumble; step 7 | Slow lamp |
 | Cinderwort | 7 | Foundry | Time potion, Cinder soup |

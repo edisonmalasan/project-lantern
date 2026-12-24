@@ -418,9 +418,9 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Warning** | The World's clock stops with a loud *tock*. All water turns ink blue |
 | **Its idea** | **The night does not end by itself. You move the hand.** Each Mob you beat pushes the clock on by a bit. If nobody does anything, it limps on, at a third of its speed, and dawn still comes |
 | **What comes** | Every Mob of the place, three times as many, in a hurry, and they knock on doors (they never get in). Small animals are cross for one night, and peck |
-| **Fishing** | **What bites climbs out.** Two that come no other way: the **Sunday Suit** (a soaked suit without anybody in it, very stiff) and the **Bath Plug** (it pulls you down by its chain) |
+| **Fishing** | **What bites climbs out.** Three that come no other way: the **Sunday Suit** (a soaked suit without anybody in it, very stiff), the **Bath Plug** (it pulls you down by its chain) and the **Wet Blanket** (it lies down on the brightest light and puts it out) |
 | **End** | The hand reaches the Bright: 80 Mobs, or time. It strikes, and everything goes home, a bit ashamed |
-| **Reward** | Two times the chance for rare things. From the fished ones: a rod for the late Biomes' fish, and the *Night Badge* (you hurt more in the Dim) |
+| **Reward** | Two times the chance for rare things. From the fished ones: the **homesick worm**, a bait that brings the fish of the late Biomes to any water, and the *Night Badge* (you hurt more in the Dim) |
 | **Alone** | Behind a good door you may sleep it out. Or fish from your own window |
 
 ### Toy March
@@ -681,7 +681,7 @@ Sledges without anybody come down every roof, in rows, with snow figures on them
 | The One That Got Away | The Wave's Foot | 140 × 50, sea and shore | No frame. It never goes further |
 | Shall We? | Ballroom in the Hurry | 44 × 24 | Made at the Turning Point; reserve it with the World |
 | House Rules | The Library's front steps | 40 × 20 | Walls that can be dug, for the signs |
-| All Hands | The Great Clock | 30 × 18, better 40 × 24 | Only in its seed |
+| All Hands | The Great Clock | 40 × 24 | Only in its seed |
 | The Quarters | Four towers | 60 × 40 each | Reserved with the World, seen as mist before |
 
 **Changes these make in other sheets.** Decided and made on 2026-12-24 ([decision 36](../decisions.md)):

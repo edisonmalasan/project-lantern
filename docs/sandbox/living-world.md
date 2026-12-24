@@ -129,7 +129,7 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 
 **What stops it:** a lit lamp's 12, a Base, a gap of **3 or more** empty Spots, or a wall of placed Blocks **3 or more** thick. **Choice:** 3, where world.md says a 4 wide trench or a brass wall.
 
-**What turns:** Hush: stone, silt, salt, ice, root soil, sand, vines. Crumble: stone, timber, brass ore, frost stone. Hurry: the Crumble's list and silt. Never back walls, never furniture.
+**What turns:** Hush: stone, silt, salt, ice, root soil, sand, vines. Crumble: stone, timber, brass ore, frost stone, salt, ice. Hurry: the Crumble's list and silt. Never back walls, never furniture.
 
 ### Ways to clean
 

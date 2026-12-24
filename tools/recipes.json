@@ -347,6 +347,7 @@
   {"make": "Spare wick from falling lights", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Falling light": 10, "Moth thread": 2}, "waits": "night of falling lights"},
   {"make": "Falling-light shot", "count": 50, "at": "Workbench", "stage": 6, "needs": {"Falling light": 1, "Glass": 1}},
   {"make": "Quick lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Quick drop": 4}},
-  {"make": "Slow lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Slow drop": 4}}
+  {"make": "Slow lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Slow drop": 4}},
+  {"make": "Long Popper", "count": 2, "at": "Workbench", "stage": 7, "needs": {"Thunder tin": 1, "Tight spring": 1, "Lamp oil": 3}}
  ]
 }

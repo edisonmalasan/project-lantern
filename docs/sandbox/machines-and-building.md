@@ -43,7 +43,7 @@ A circuit runs only while all of it is near a player. Asleep, it keeps its level
 
 ### Laying and seeing
 
-- **One thread:** aim at a part, tap the Tether, tap the next.
+- **One thread:** hold the thread, aim at a part, **use** (left mouse, RT); aim at the next, use. The Tether lays no threads: a lamp is a hook as well, and a tap there would mean two things ([screens](screens-two.md)).
 - **The Spindle** (step 7): drag a box round senders, then one round receivers. It joins them **in order** (first to first, by `y` then `x`) or **one to all**, in the chosen channel, taking a thread from your bag for each. It can also take threads away, and fit or remove switch clips in a box.
 - **Showing:** threads are drawn only while you hold a thread tool or wear **Thread spectacles**. Each player may hide each channel. A trap's own body and warning are **always** drawn.
 
@@ -236,7 +236,7 @@ Courses at the World's start: none. It is what players build.
 
 ### The wild night (step 5)
 
-This is [The Long Dim](more-bosses-and-events.md#the-long-dim) of the boss sheet, and its rules hold. Added from here: a fishing line brings up **a Mob** in 1 catch of 5, after a 1-second warning (the thread jerks and hums). There are three kinds, only then, with their own finds. They never enter a Base.
+This is [The Long Dim](more-bosses-and-events.md#the-long-dim) of the boss sheet, and its rules hold. Added from here: a fishing line brings up **a Mob** in 1 catch of 5, after a 1-second warning (the thread jerks and hums). There are three kinds, only then, with their own finds: **Sunday Suit, Bath Plug** and **Wet Blanket**. They never enter a Base.
 
 ### Other liquids
 
