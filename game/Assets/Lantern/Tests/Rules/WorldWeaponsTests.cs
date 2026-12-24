@@ -387,6 +387,13 @@ namespace Lantern.Tests.Rules
             reed.Guest.Hit(new WeaponHit(1, 3000, HitTarget.Mob(1), now), now + 2000, reed.Body);
             Fight(0.5);
             CollectionAssert.AreEqual(new[] { HitRefusal.UnknownUse }, Whys(answers));
+            // Nor does a break-off cost anything.
+            refused.Clear();
+            for (int i = 0; i < 100; i++)
+                reed.Guest.BreakOff(blow.Use, reed.Body);
+            Swing(reed);
+            Fight(0.5);
+            Assert.IsEmpty(refused);
         }
 
         // ---- What a hit does
@@ -602,7 +609,7 @@ namespace Lantern.Tests.Rules
                 for (int hit = 1; hit <= 3; hit++)
                 {
                     Assert.IsNotNull(host.SnareOf(Hush.Number), $"round {round}, before hit {hit}");
-                    Hit(reed, Swing(reed), snare);
+                    Hit(reed, Swing(reed, weapon), snare);
                     Fight(0.5);
                 }
                 Assert.IsNull(host.SnareOf(Hush.Number));
@@ -610,14 +617,34 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual((2, SnareEnd.Freed, (int?)1), over.Last());
                 // Two of a snare that ends otherwise do not count for the next.
                 Assert.IsTrue(host.Snare(Hush.Number, 2));
-                Hit(reed, Swing(reed), snare);
+                Hit(reed, Swing(reed, weapon), snare);
                 Fight(0.5);
-                Hit(reed, Swing(reed), snare);
+                Hit(reed, Swing(reed, weapon), snare);
                 Fight(0.5);
                 host.EndSnare(Hush.Number, SnareEnd.TimeUp);
                 Fight(0.5);
                 over.RemoveAll(one => one.Item2 == SnareEnd.TimeUp);
             }
+        }
+
+        [Test]
+        public void ABossIsHitWhereHeWasAMomentAgo([Values] bool onHisPart)
+        {
+            Pc reed = Joined(1, character: Armed());
+            HushFights();
+            Body near = new Body(162, Ground + 1, 1, 1), far = new Body(180, Ground + 1, 1, 1);
+            host.SeeBoss(Hush.Number, onHisPart ? far : near, onHisPart ? near : far);
+            host.BossStruck = (target, player, damage) => damage;
+            Fight(1);
+            var answers = AnswersOf(reed);
+            HitTarget target = onHisPart ? HitTarget.BossPart(Hush.Number) : HitTarget.Boss(Hush.Number);
+            host.SeeBoss(Hush.Number, far, far);
+            // Their PC still shows him near.
+            Hit(reed, Swing(reed), target);
+            Fight(1);
+            Hit(reed, Swing(reed), target);
+            Fight(0.5);
+            CollectionAssert.AreEqual(new[] { HitRefusal.None, HitRefusal.TooFar }, Whys(answers));
         }
 
         [Test]
