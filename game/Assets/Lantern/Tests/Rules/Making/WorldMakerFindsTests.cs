@@ -157,7 +157,7 @@ namespace Lantern.Tests.Rules
             WorldRecipe near = WorldRecipe.First;
             near.ChestsApart = 1;
 
-            MadeWorld made = WorldMaker.Make(seed, near);
+            MadeWorld made = WorldMaker.Make((ulong)seed, near);
 
             Assert.IsNotNull(made.World);
             Spot[] chests = made.Plan.Finds.Where(find => find.Kind == FindKind.Chest).Select(find => find.Spot).ToArray();
