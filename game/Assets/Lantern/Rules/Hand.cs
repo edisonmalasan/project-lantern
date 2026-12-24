@@ -95,8 +95,6 @@ namespace Lantern.Rules
         public IReadOnlyList<HandEvent> Press(double at)
         {
             List<HandEvent> events = Run(at);
-            if (held)
-                return events;
             held = true;
             judged ??= now;
             if (!busy)

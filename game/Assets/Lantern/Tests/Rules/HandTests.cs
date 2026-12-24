@@ -207,6 +207,7 @@ namespace Lantern.Tests.Rules
         {
             Tap(Began);
             Press(Began + Use);
+            Release(Began + Use + 0.01);
             Press(Began + 2 * Use - 0.05);
             heard.AddRange(hand.Break(Began + 2 * Use - 0.04));
             Advance(Began + 2);
