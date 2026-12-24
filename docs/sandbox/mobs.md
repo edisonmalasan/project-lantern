@@ -51,11 +51,11 @@ Everybody who took part gets their own drop. Each player has their own count tow
 
 ## 2. Who lives where
 
-Numbers are the 20 below. Words are others, not yet designed. "After" means after the Turning Point, when every Mob of an earlier stage also gets one new move.
+Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has them step by step. How fast each moves, how far it reaches and how long it rests is there too. "After" means after the Turning Point, when every Mob of an earlier stage also gets one new move.
 
 | Biome (Layer) | Bright | Dark or Dim | World Event | After |
 |---|---|---|---|---|
-| Lamp Streets (Roofline) | 1, 2, 3 | 5, 6 (also in unlit cellars by day) | Night of Lost Things: 7. Cart Race: 1 | Hurry patches |
+| Lamp Streets (Roofline) | 1, 2, 3; in the Spray 24, in much wind 25 | 5, 6 (also in unlit cellars by day) | Night of Lost Things: 7. Cart Race: 1 | Hurry patches |
 | Sunk Streets (Under-streets) | 4, 3 | 4, 5, 6 | Silt Rises | 18 |
 | Wheelhouse (Deep Halls) | 9, 10 | 9, 2 | Night Shift | Iron Oiler |
 | Cisterns (Deep Halls) | 11 | 11, 3 | Flood | Lamp Snapper |
@@ -63,11 +63,11 @@ Numbers are the 20 below. Words are others, not yet designed. "After" means afte
 | Heartworks (Deep Halls) | 16, 17 | 16, 17 | Skipped Tick | Quicker ticks |
 | Wave's Foot (Roofline) | 8 | Wreck Lamps | Low Tide | Stranded crews |
 | Wild Glasshouse | 13 | 13, Seed Spitters | Big Bloom | 19 |
-| Frost Yard | 12 | 12, 6 | Hard Frost | Black ice Porter |
-| Salt Flats | 1, Salt Rakes | 5 | Salt Storm | 15 |
+| Frost Yard | 12 | 12, 6 | Hard Frost | Black ice Porter; on sick ice every second 12, 11 or 6 in its sick form |
+| Salt Flats and Galleries | 1, 23 | 5 | Salt Storm: 26 | 15; on sick salt every second 5, 23 or 1 in its sick form |
 | Locked Library | Paper Clerks | 16 | Late Fees | 17 |
 | The Star Machine | Brass Moons | Brass Moons | Stars in Line | 16 |
-| Foundry (Low Fires) | 20 | 20 | Boil-Over | Overwound Cook |
+| Foundry (Low Fires) | 20 | 20 | Boil-Over | Hurried Cook |
 
 **Layers without a Biome:** plain Roofline 1, 2, 5; plain Under-streets 3, 4; plain Deep Halls 7, 9; Low Fires 20; open High Spray 14.
 
@@ -290,15 +290,35 @@ Only in a World whose evil is the Crumble. Stage 2 to 5, with that stage's healt
 
 **Green bronze, not bell bronze:** bell bronze is Old Hush's own, and opens the next metal. From a stage 2 Mob it would let you walk past the boss. Green bronze does what Hush glass does: tuning bells and the Glassblower lamp cage.
 
+### The Salt Rake and three Mobs of the weather
+
+Stage, health and damage are those of the first table in [the weapons sheet](weapons-and-rarity.md#5-numbers-from-start-to-end). 24 to 26 come only in their weather, so their special thing drops twice as often as its Rarity says and has a recipe. The whole of each: [the World on its own](filling-gaps.md#three-mobs-of-the-weather-that-were-only-names).
+
+| # | Mob | When, where · step | Stage, health, hit | Its one idea | Warning | Best answer |
+|---|---|---|---|---|---|---|
+| 23 | **Salt Rake** | Salt Flats · 6 | 3 · 70 · 34 | Draws a line in the salt, and the ground along it throws up salt: Slipping | The line, 0.6 s | Jump the line |
+| 24 | **Puddle Jack** | the Spray · 6 | 2 · 40 · 26 | Jumps out of the puddle nearest to you | Ripples and two bubbles, 0.6 s | Put a Block or a lamp on the puddle |
+| 25 | **Loose Laundry** | air of 10 or more · 7a | 2 · 40 · 26 | Lifts you 6 Blocks by the hand and lets go | The sleeve reaches out, 0.7 s | Hold on to it with the thread: a kite |
+| 26 | **Grit Whirl** | Salt storm · 6 | 5 · 160 · 60 | Draws you in and throws you up 5 Blocks | It narrows and whistles, 0.8 s | Throw anything in, and it chokes |
+
+### Six sick forms
+
+On sick ice or sick salt every second one of the old Mob appears like this: same health, same damage, same drops, one new move. All in step 6 ([warnings, answers and finds](filling-gaps.md#2-six-mixes-a-sick-mob-and-a-find-for-each)).
+
+| Ground | Hush | Crumble | Hurry |
+|---|---|---|---|
+| **Ice** | Posed Porter (12): his crate hangs in the air for 6 s | Ice Snapper (11): knocks from under the sheet | Skating Thief (6): cannot stop |
+| **Salt** | Still Lamp (5): its moths stay in the air for 8 s | Loose Rake (23): rakes the ceiling | Bouncing Cart (1): from heap to heap, higher each time |
+
 ## 4. Rare ones, mini bosses and the fun ones
 
 | Kind | What it is |
 |---|---|
 | **Gilded** versions | 1 in 200 of any Mob: brighter, faster, runs more, drops its special thing **surely** |
 | **Great** versions | 1 in 50: bigger, one extra move, double materials |
-| Mini boss: Night Cart | A Trundler train of five. Each car beaten leaves a faster, shorter train |
-| Mini boss: Head Gardener | A great Angry Gardener whose beds are the whole room |
-| Mini boss: Shrine Guard | Guards a Stopped Shrine; beaten without breaking the shrine, gives its tool |
+| Mini boss: Night Cart | A Trundler train of five, 670 health. Each cart beaten makes the rest faster; uncouple it with the thread |
+| Mini boss: Head Gardener | A great Angry Gardener, 2,530 health, whose bed is the whole room. It never hits you: what it plants does |
+| Mini boss: Shrine Guard | A third of its stage's boss. It copies the tool in the figure's hand; beaten without hurting the figure, it gives that tool ([all three](filling-gaps.md#three-mini-bosses-with-one-line-each)) |
 | Thief | 6, and the Magpie Kite that steals a dropped find |
 | Cowards | 6, and the Tin Porter, who runs to friends for help |
 | Fight each other | 13 against all; Hush and Hurry Mobs on their border |
@@ -314,7 +334,7 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 |---|---|---|---|---|
 | 1 | Trundler ★ | Scrap: first weapons, lamps | Felt: beds, rugs, Outfits | Felt Soles, Ticking |
 | 2 | Wick Snipper ★ | Snipper iron: better axe and hammer, Lamplighter boots | Thread wax: dyes, Rope shots | Second Knot, Ticking |
-| 3 | Downpipe ★ | Lead pipe: lamp posts, pumps, Boiler Suit coat | Water shot | Spare Fuse, Ticking |
+| 3 | Downpipe ★ | Lead pipe: lamp posts, pumps, Boiler Suit coat | Water shot: from step 4 on. Until then a second lead pipe | Spare Fuse, Ticking |
 | 4 | Silt Diver ★ | Silt pearl: Lamplighter lamp cage, pearl lamps | Air potion: for water. Until there is any, a second silt pearl | Lamplighter lamp cage, Ticking |
 | 5 | Moth Lamp ★ | Paper wing: paper lanterns, two coats | Lamp oil: lamps, waking a beaten boss again | Porch Light, Ticking |
 | 6 | Button Thief ★ | Button: beds, Toymaker lamp cage | Its stolen coins | Button Mice, Ticking |
@@ -334,6 +354,12 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 20 | Furnace Cook | White slag: white slag Blocks, Two Halves lamp cage | Heat potion | Two Halves lamp cage, Striking |
 | 21 | Scaler | Green bronze: tuning bells, Glassblower lamp cage | Patina pot: a dye, weak floors to build | Loose Button (Accessory), Ticking |
 | 22 | Hinge Hound | Green bronze: tuning bells, Glassblower lamp cage | Stiff hinge: trapdoors | Squeaky Pup (a pet), Chiming |
+| 23 | Salt Rake | Salt crystal: Salt fish | Felt: beds, rugs, Outfits | Long Teeth (Accessory, trade), Ticking |
+| 24 | Puddle Jack | Hose rubber: Air Hose, Puddle Boots | Siltweed: potions | Puddle Boots (Accessory, moving), Ticking |
+| 25 | Loose Laundry | Felt: beds, rugs, Outfits | Button: beds, Toymaker lamp cage | Big Shirt (Outfit), Chiming |
+| 26 | Grit Whirl | Salt crystal: Salt fish | Gem: House of Candles, Gem Lamps | Dust Goggles (Accessory, light), Chiming |
+
+**After the Turning Point,** any Mob beaten in sick ground below the Under-streets leaves one thing more, 1 in 8: a **quick drop** in the Hurry, a **slow drop** in the Hush or the Crumble (step 7a).
 
 **Armour:** every piece can also be made at a bench, so nobody waits for luck. Mobs drop five of the eighteen pieces as a shortcut (4, 9, 11, 19, 20).
 

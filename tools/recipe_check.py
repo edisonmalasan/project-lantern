@@ -1,7 +1,7 @@
 """Checks that everything in tools/recipes.json can really be made, stage by stage. Needs only Python.
 
   python tools/recipe_check.py             the recipes themselves
-  python tools/recipe_check.py --sheets    also compares their names with the sheets in docs/sandbox
+  python tools/recipe_check.py --sheets    also compares names, amounts, stations and uses with the sheets in docs/sandbox
 
 It finds: an unknown or misspelled thing, a recipe that needs something before it can be had, a metal that can be
 reached without beating its boss, something that is missing in a World with the Hush or in one with the Crumble,
@@ -275,6 +275,9 @@ def sheet_problems(data, sheets=SHEETS):
                     for line in (sheets / sheet).read_text(encoding="utf-8").splitlines())
     names = [*data["materials"], *(recipe["make"] for recipe in data["recipes"])]
     found += [f"not in crafting-and-home.md or more-bosses-and-events.md: {name}" for name in names if plain(name) not in home]
+    crafting = (sheets / "crafting-and-home.md").read_text(encoding="utf-8")
+    more = (sheets / "more-bosses-and-events.md").read_text(encoding="utf-8")
+    found += amount_problems(data, crafting) + material_table_problems(data, crafting, more)
     known = {plain(name) for name in names} | {plain(name) for name in data["other_drops"]}
     mobs = (sheets / "mobs.md").read_text(encoding="utf-8").partition("## 5. Drops")[2]
     rows = re.findall(r"^\| (\d+) \|[^|]+\|([^|]+)\|([^|]+)\|", mobs, re.MULTILINE)
@@ -284,6 +287,90 @@ def sheet_problems(data, sheets=SHEETS):
         for drop in (cell.split(":")[0].strip() for cell in drops):
             if plain(drop) not in known:
                 found.append(f"not in recipes.json: {drop}, dropped by Mob {number} in mobs.md")
+    numbers = (sheets / "mob-numbers.md").read_text(encoding="utf-8")
+    tables = re.findall(r"^\| Mob \| Always \|.*\n\|[-|]+\n((?:\|.*\n)+)", numbers, re.MULTILINE)
+    if not tables:
+        found.append("mob-numbers.md: no table of drops, '| Mob | Always |'")
+    for mob, *drops in re.findall(r"^\| ([^|]+) \| ([^|]+) \| ([^|]+) \|", "".join(tables), re.MULTILINE):
+        for drop in (re.split(r"[:,]", cell)[0].strip() for cell in drops):
+            if drop != "none" and plain(drop) not in known:
+                found.append(f"not in recipes.json: {drop}, dropped by {mob} in mob-numbers.md")
+    return found
+
+
+def amounts(text):
+    """'4 Hush glass or green bronze, 2 glass' becomes {(hush glas, green bronze): 4, (glas,): 2}. None if a part has no number."""
+    found = {}
+    for part in text.split(","):
+        number = re.match(r"\s*(\d[\d,]*) (.+)", part)
+        if not number:
+            return None
+        names = choices(number[2].replace("teeth", "tooth").replace("poppies", "poppy").replace("boxes", "box"))
+        found[tuple(sorted(plain(name) for name in names))] = int(number[1])
+    return found
+
+
+def recipes_in_sheet(text):
+    """Every recipe that the crafting sheet writes out: (name, how many, station or None, amounts)."""
+    found = []
+    first = text.partition("### Every recipe")[2].partition("\n**Not made")[0]
+    for name, count, station, needs in re.findall(r"^\| ([^|×]+?)(?: × (\d+))? \| ([^|]+) \| (\d[^|]*) \|", first, re.MULTILINE):
+        found.append((name, int(count or 1), station.strip(), amounts(needs)))
+    rest = text.partition("## 6. Everything else")[2].partition("### Where each material")[0]
+    station = None
+    for piece in re.finditer(r"\*([^*\n]+):\*(?!\*)|\*\*([^*]+)\*\*(?: → (\d+))? \((\d[^)]*)\)", rest):
+        if piece[1]:
+            station = piece[1].split(",")[-1].strip()
+            station = station.removeprefix("Later").strip() or station
+        else:
+            found.append((piece[2], int(piece[3] or 1), station, amounts(piece[4])))
+    return found
+
+
+def amount_problems(data, text):
+    """The crafting sheet and recipes.json must give the same amounts, at the same station."""
+    known = {plain(recipe["make"]): recipe for recipe in data["recipes"]}
+    found = []
+    for name, count, station, needs in recipes_in_sheet(text):
+        # "Kite (wakes Brass Contrary)" is the Kite, "Never-empty bucket (wax)" is "Never-empty bucket, wax".
+        recipe = known.get(plain(name.replace(" (", ", "))) or known.get(plain(re.sub(r" \(.*", "", name)))
+        if not recipe:
+            found.append(f"not in recipes.json: {name}, a recipe in crafting-and-home.md")
+            continue
+        ours = {tuple(sorted(plain(part) for part in choices(need))): amount for need, amount in recipe["needs"].items()}
+        if needs != ours or count != recipe["count"]:
+            found.append(f"other amounts in crafting-and-home.md: {name}")
+        if station != recipe["at"]:
+            found.append(f"another station in crafting-and-home.md: {name}, {station} and not {recipe['at']}")
+    return found
+
+
+def material_table_problems(data, text, elsewhere=""):
+    """The table 'Where each material comes from': stage, step if it names one, and what it goes into.
+    A material may stand in another sheet's table instead, whose text is given as elsewhere."""
+    table = text.partition("### Where each material comes from")[2].partition("\n## ")[0]
+    rows = {name: rest for name, *rest in re.findall(r"^\| ([^|]+) \| (\d) \| ([^|]+) \| ([^|]+) \|", table, re.MULTILINE)}
+    lines = {plain(name): material for name, material in data["materials"].items()}
+    found = [f"not in the table of materials in crafting-and-home.md: {name}" for name in data["materials"]
+             if plain(name) not in {plain(row) for row in rows} and name not in elsewhere]
+    for name, (stage, where, uses) in rows.items():
+        material = lines.get(plain(name))
+        if not material:
+            found.append(f"not in recipes.json: {name}, a material in crafting-and-home.md")
+            continue
+        if int(stage) != material["stage"]:
+            found.append(f"another stage in crafting-and-home.md: {name}")
+        step = re.search(r"; step (\d)", where)
+        if step and int(step[1]) != material["step"]:
+            found.append(f"another step in crafting-and-home.md: {name}")
+        makes = [recipe["make"] for recipe in data["recipes"]
+                 if any(plain(part) == plain(name) for need in recipe["needs"] for part in choices(need))]
+        more = re.search(r" and (\d+) more", uses)
+        listed = len(makes) - (int(more[1]) if more else 0)
+        words = plain(uses)
+        named = [make for make in makes if plain(make) in words or plain(make.split(",")[0]) in words]
+        if len(named) != listed:
+            found.append(f"goes into {len(makes)} things, not what crafting-and-home.md says: {name} ({', '.join(makes)})")
     return found
 
 

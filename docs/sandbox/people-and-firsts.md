@@ -7,7 +7,7 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 - **31 Residents:** 17 we had and 14 new. Two more only pass through.
 - **Three house pets and eight strays**, each found by doing something silly.
 - **Every step from 2 on brings two to five people.** Steps 2 to 4 bring only seven, all of them old friends.
-- **Nobody is ever unhappy.** A wish that comes true gives something. A wish that does not costs nothing.
+- **Nobody is ever unhappy.** A wish that comes true gives something. A wish that does not costs nothing. (Whoever wants it otherwise switches on ["Residents have moods"](filling-gaps.md#moody-residents-a-world-setting-row-73-step-6) in the World settings.)
 
 ## 1. Rules for all of them
 
@@ -15,7 +15,7 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 2. **Each was interrupted.** Finishing it is always their first Quest.
 3. **How they come:** some knock, as the first ones do. Others come by themselves when their reason is there, and wait at the first lamp until a room is free.
 4. **Once somebody has come, they stay in that World.** If one falls, they are back in their room at the next Bright.
-5. **When a Mob comes near,** a Resident goes indoors. With no door near, they throw the thing named below, badly. It pushes a little and hurts a little (Game Designer: the numbers).
+5. **When a Mob comes near,** a Resident goes indoors. With no door near, they throw the thing named below, badly. It pushes a little and hurts a little, never takes a Mob's last health, and misses 1 time in 3 ([the numbers](filling-gaps.md#what-a-residents-throw-does-row-71-step-5)).
 6. **Each has a page in the notebook** with a picture, both looks and what they were in the middle of. It fills when you meet them.
 7. **The second look.** Undo water shows a figure as it was before somebody gave it a job. Splash a Resident, and they change. Splash again, and they change back. It is a picture only: same shop, same prices, same lines. Undo water is a finished thing of step 8, so all second looks come in **step 8b**. **They are other colours first,** and the drawings described here only if time is left ([decision 39](../decisions.md)).
 
@@ -72,7 +72,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Was in the middle of:** saying "Three, two".
 - **Says:** *"It's perfectly safe. Stand over there. Further."* · *"One. I was going to say one."*
 - **Comes when:** any player has set off 20 Poppers of any kind.
-- **Does:** Poppers, Big Poppers, popper mines and plungers. After Late Bloomer a second shelf: shells for the Street Cannon, and a Popper that digs a tunnel in the direction you throw it.
+- **Does:** Poppers, Big Poppers, popper mines and, from step 7 on, plungers. After Late Bloomer a second shelf: shells for the Street Cannon, and the [Long Popper](gear-and-growing.md#everything-that-goes-bang), which digs a tunnel in the direction you throw it.
 - **Likes:** The Foundry · Bob, who never says "What was that?" **Throws:** a Popper that goes *pfft*. **Second look:** snow white and wrapped in cotton wool.
 
 ### Smudge · step 6 · painting
@@ -126,7 +126,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Was in the middle of:** adding it all up. "Seven, carry the one. Carry it where?"
 - **Says:** *"You owe nothing. I've checked. It was exciting."* · *"Count it again. I like the sound."*
 - **Comes when:** ten Residents live in rooms.
-- **Does:** collects rent **from the Residents, never from you.** Each one with a room pays about one Mob's worth of coins a day into the **Rent Purse**, more if they are happy. It fills for three days at most, so nobody has to come every evening. Everybody in the World gets the same share.
+- **Does:** collects rent **from the Residents, never from you.** Each one with a room pays one Mob's worth of the World's stage a day into the **Rent Purse**, a happy one 1½, **at most 30 a day together.** It fills for three days, so 90 at most, and nobody has to come every evening. Everybody in the World gets the same share.
 - **Likes:** the Locked Library · Sill. **Throws:** a coin, then goes and fetches it. **Second look:** a pink china pig.
 
 ### Shoo · step 7b · for people with Helpers
@@ -190,6 +190,66 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 | **All** | **17** | **14** | **2** | **33** |
 
 **In the finished game a player does not wait for step 7 to meet them.** Oops, Jolly, Penny and Cork can all come in stage 2 or 3, if you do what brings them.
+
+### What each one likes, and what each cannot stand
+
+By the Writer, 2026-12-24. **The dislikes count only in a World with [moods](filling-gaps.md#moody-residents-a-world-setting-row-73-step-6)**; the likes count everywhere. A dislike is about a habit, never about how somebody looks. The Two are friends with each other, so each has a row.
+
+| Step | Resident | Likes to live in | Likes near | Dislikes the Biome | Dislikes near | Why |
+|---|---|---|---|---|---|---|
+| 2 | **Crumb** | Lamp Streets | Dab | Frost Yard | Nibble | Dough never rises in the cold. And the animals eat the buns |
+| 2 | **Peg** | Windy Roofs | Click | Salt Flats | Tam | Salt cracks good wood. And nobody should drum at six in the morning |
+| 3 | **Dot** | Sunk Streets | Crumb | Windy Roofs | Bellow | The letters blow away. And Bellow reads postcards out loud |
+| 3 | **Hem** | Sunk Ballroom | Thumb | Cisterns | Smudge | Damp cloth. And there is a blue hand on every curtain |
+| 4 | **Pling** | Wheelhouse | nobody | Windy Roofs | Bellow | The roofs whistle, and never in tune. Neither does Bellow |
+| 4 | **Bob** | Wave's Foot | Crumb | The Foundry | Jolly | No fish. And "Surprise!" frightens the ones that are left |
+| 4 | **Dab** | Cisterns | Crumb | Salt Flats | Oops | Salt stings. And Oops brings more patients than anybody |
+| 5a | **Click** | Wheelhouse | Peg | Sunk Streets | Nibble | Silt in every switch. And something small lives in the fuse box |
+| 5b | **Tam** | Lamp Streets | Giddy | Locked Library | Penny | One may not drum there. And Penny counts out loud, out of time |
+| 5b | **Cue** | Sunk Ballroom | Hem | Wave's Foot | Jolly | The props float away. And Jolly always jumps out too early |
+| 5a | **Trim** | Lamp Streets | Hem | Wild Glasshouse | Moss | Everything you cut is back by morning. And Moss will not hold still for a trim: Moss sleeps |
+| 5a | **Nibble** | Sunk Streets | Thumb | The Foundry | Oops | Too hot for small feet. And one bang, and all nine pockets are empty |
+| 6 | **Sill** | Windy Roofs | Pling | Cisterns | Mizzen | No windows. And Mizzen parked a wardrobe in front of the view |
+| 6 | **Mizzen** | Wave's Foot | Bob | Salt Flats | Click | "A sea that gave up." And a ship's wheel does not need a switch |
+| 6 | **Oops** | The Foundry | Bob | Cisterns | Penny | Wet strings. And Penny sends a bill for every window |
+| 6 | **Smudge** | Salt Flats | Trim | The Foundry | Turf | Soot on wet paint. And Turf walks grass across it |
+| 7a | **Cork** | Windy Roofs | Oops | Locked Library | Shoo | "No shooting", says the sign. And the geese stroll past the targets |
+| 7a | **Turf** | Lamp Streets | Giddy | Salt Flats | Shoo | Nothing grows. And what geese do to a lawn |
+| 7a | **Giddy** | Wheelhouse | Tam | The Star Machine | Cork | It turns the other way round. And Cork gives the horses away as prizes |
+| 7a | **Bellow** | Wheelhouse | Click | Locked Library | Moss | "Shh." And Moss falls asleep before the next stop is named |
+| 7a | **Penny** | Locked Library | Sill | Wild Glasshouse | Presto | Leaves cannot be counted. And Presto makes coins disappear |
+| 7b | **Thumb** | Wild Glasshouse | Hem | The Foundry | Turf | Everything dries out. And Turf cuts whatever dares to grow |
+| 7b | **Shoo** | Wild Glasshouse | Nibble | Windy Roofs | Giddy | Geese blow off. And they follow Giddy, round and round |
+| 7b | **Moss** | Lampcap Green | Dab | The Star Machine | Tam | Much too bright. And you cannot nap beside a drum |
+| 7b | **Jolly** | Sunk Ballroom | Crumb | Heartworks | Smudge | Nobody has time for cake. And Smudge paints over the paper chains |
+| 8a | **Presto** | The Star Machine | Pling | Heartworks | Sill | Each trick ends one tick late. And Sill sees up the sleeves from that window |
+| 8a | **The first of the Two** | any | the other of the Two | Sunk Streets | Cue | Too low to see the street from. And Cue wants them on a stage |
+| 8a | **The second of the Two** | any | the first of the Two | Sunk Streets | Cork | The same. And Cork keeps moving the targets behind them |
+| 8a | **The Keeper** | any | anybody | Heartworks | Old Year | Too much ticking. And Old Year keeps asking how late it is |
+| 8b | **Old Year** | Frost Yard | Auntie | The Foundry | Giddy | The snow in the suitcase melts. And Old Year has been round often enough |
+| 8b | **Auntie** | any | everybody | Cisterns | nobody | Damp in the knees. Auntie dislikes nobody, on purpose |
+
+- **New likes, a proposal:** Tam, Cue, Mizzen and Old Year had none in any sheet.
+- **Auntie dislikes nobody.** That is the joke, and the only empty place in the table.
+
+**Counted on 2026-12-24 with a small script,** which tries homes until all fit. "Good" means: not the disliked Biome, and nobody disliked in the same Biome, in both directions.
+
+| After step | Residents | Biomes to live in | The pickiest can still choose from | All have a good home at once | In the Biome they like | Whose liked neighbour is there |
+|---|---|---|---|---|---|---|
+| 2 | 2 | 2 | 2 | yes | 1 | 0 |
+| 3 | 4 | 5 | 5 | yes | 3 | 1 |
+| 4 | 7 | 6 | 5 | yes | 5 | 4 |
+| 5a | 10 | 6 | 5 | yes | 8 | 7 |
+| 5b | 12 | 6 | 5 | yes | 9 | 8 |
+| 6 | 16 | 10 | 9 | yes | 12 | 12 |
+| 7a | 21 | 11 | 10 | yes | 19 | 18 |
+| 7b | 25 | 12 | 11 | yes | 22 | 24 |
+| 8a | 29 | 15 | 14 | yes | 27 | 26 |
+| 8b | 31 | 15 | 14 | yes | 29 | 28 |
+
+- **Among the seven of steps 2 to 4 nobody dislikes anybody.** A good way to house them: Crumb, Peg and Bob in the Lamp Streets, Dot in the Sunk Streets, Hem in the Sunk Ballroom, Pling in the Wheelhouse, Dab in the Cisterns.
+- Nobody dislikes somebody who likes them, or the one they like themselves. No neighbour is disliked by more than two.
+- **Not counted:** the rule "more than three within 25 Blocks", and rooms at the edge of two Biomes.
 
 ### Every service of the user's list, and who does it
 
@@ -257,7 +317,7 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 - **What you see:** a tall coat with a hundred pockets and a tray on a strap. Between hat and collar there is only a pleasant voice.
 - **Says:** *"Do I have it? Perhaps. Do you want it? Perhaps."* · *"I was here yesterday. Not here. But here."*
 - **Comes when:** three Residents have rooms. Then 1 day in 4: there at the first hour of the Bright, gone when the Dim falls. Dot's notice board says so in the morning.
-- **Has:** 4 things out of a list of about 40, the same for everybody in the World. Looks, furniture, toys and materials from Biomes far away, sometimes an odd weapon that can also be found elsewhere. **Nothing you need, and nothing only luck can bring.**
+- **Has:** 4 things out of [a list of 40](filling-gaps.md#perhaps-and-whoever-what-they-carry-row-72), the same for everybody in the World. Looks, furniture, toys and materials from Biomes far away, sometimes an odd weapon that can also be found elsewhere. **Nothing you need, and nothing only luck can bring.**
 - **The rule that is ours:** *put it by.* Too dear, or no room in the bag? Perhaps keeps **one** thing for each player, for as long as you like, and brings it next time. So nobody is sorry they were poor on a Tuesday.
 - **Second look:** none. Splash the coat, and it is somebody else's coat.
 
@@ -266,7 +326,7 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 - **What you see:** in the Deep Halls or lower a very small yellow light, a blanket, a teapot, and a figure who has their back to you. If you knock on the wall, they do not turn round: *"Who's there?"*
 - **Says:** *"Whoever it is, sit down. Mind the teapot."* · *"Up? I tried up. Very bright. Too many hellos."*
 - **Where:** always one in a World, somewhere else each day, never within 100 Blocks of where they were. Your flame leans to the light from 40 Blocks away. Mobs leave the blanket alone: 12 Blocks around it are as safe as at a lit lamp.
-- **Has:** what you need just then. Light to throw, Rope shots, Spools, Poppers, Rest potions, one tool that digs faster for ten minutes. A bit dearer than above, and they also take ore instead of coins. **With each face of the moon dial one odd thing more:** a lamp that shines round corners, a bottled echo, boots that make no sound.
+- **Has:** what you need just then. Light to throw, Rope shots, Spools, Poppers, Rest potions, a cup of tea once a day. A bit dearer than above, and they also take ore instead of coins. **With each face of the moon dial one odd thing more:** a lamp that shines round corners, a bottled echo, a drill for ten minutes, boots that make no sound ([all with prices](filling-gaps.md#perhaps-and-whoever-what-they-carry-row-72)).
 - **Does not want to be rescued.** Everybody else in this city was interrupted. Whoever is having a rest.
 - **Second look:** facing you. Nobody will believe you.
 
@@ -575,7 +635,7 @@ I found these on 2026-12-24, and [decision 39](../decisions.md) settled them. Th
 
 ## 11. For others
 
-- **Game Designer:** what a Resident's throw does; Penny's rent; the lists of Perhaps and Whoever; whether two house pets count as one Resident for a great lamp.
+- **Game Designer:** all answered in [filling the gaps](filling-gaps.md#10-people-things-and-looks). Two house pets or strays with a home count as one Resident for a great lamp and for a town; Perhaps and Whoever never count.
 - **Level Designer:** a place for Whoever each day; Perhaps's way in and out. Only Crumb, Peg, Dot and the others we had knock from below. My 14 come by themselves, so they need no places.
 - **UI/UX:** "What now?" at Crumb's; "Put it by" at Perhaps's; the Rent Purse; Trim's mirror, which can use the screen for a new character; eight empty frames in the notebook.
 - **Art Director:** 14 figures, 2 passers-by, 3 house pets, 8 strays, and 31 second looks. Eleven of the small ones are single things with feet, on purpose.

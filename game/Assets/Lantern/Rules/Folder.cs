@@ -1,0 +1,78 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// A real folder on this PC. It is the only place in these rules that touches a file.
+    /// Windows promises that Write is on the disk when it comes back, if the disk itself does not lie about it. It does
+    /// not promise that a move happens whole or not at all; Saves is made so that it need not.
+    /// </summary>
+    public sealed class Folder : IDisk
+    {
+        // A virus scanner may hold a new file for a moment.
+        private const int Tries = 10, MillisecondsBetween = 50;
+
+        private readonly string path;
+
+        /// <summary>Makes the folder if it is not there.</summary>
+        public Folder(string path)
+        {
+            this.path = path;
+            Directory.CreateDirectory(path);
+        }
+
+        public IEnumerable<string> Names => Directory.GetFiles(path).Select(Path.GetFileName);
+
+        public byte[] Read(string name) => Patiently(() =>
+        {
+            try
+            {
+                return File.ReadAllBytes(At(name));
+            }
+            catch (FileNotFoundException)
+            {
+                return null;
+            }
+        });
+
+        public void Write(string name, byte[] bytes) => Patiently(() =>
+        {
+            using var file = new FileStream(At(name), FileMode.Create, FileAccess.Write, FileShare.None);
+            file.Write(bytes, 0, bytes.Length);
+            file.Flush(flushToDisk: true);
+            return true;
+        });
+
+        public void Move(string from, string to) => Patiently(() =>
+        {
+            // Asked again at each try, also after "not found": a Replace that failed half way, or another program, may
+            // have taken the old file away.
+            if (File.Exists(At(to)))
+                File.Replace(At(from), At(to), null, ignoreMetadataErrors: true);
+            else
+                File.Move(At(from), At(to));
+            return true;
+        });
+
+        private string At(string name) => Path.Combine(path, name);
+
+        private static T Patiently<T>(Func<T> what)
+        {
+            for (int left = Tries - 1; ; left--)
+            {
+                try
+                {
+                    return what();
+                }
+                catch (Exception wrong) when (left > 0 && wrong is IOException or UnauthorizedAccessException)
+                {
+                    Thread.Sleep(MillisecondsBetween);
+                }
+            }
+        }
+    }
+}

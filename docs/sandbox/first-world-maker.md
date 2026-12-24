@@ -85,7 +85,7 @@ Fill the fixed flats first, then walk left and right from them, keeping each ste
 | **Lampcap Cellar** | 26 × 10, inside 24 × 8 | Takes one upper chamber slot |
 | **Lamplighter's Room** | 12 × 8, inside 10 × 6 | Takes one lower chamber slot, not the same column as the Cellar. Neither takes a column that holds an entrance |
 
-**The Belfry, cell by cell.** Frame `=` two thick: rows 79 and 80 (floor), rows 94 and 95 (roof), columns `bx`, `bx+1`, `bx+30`, `bx+31`. Inside: x `bx+2` to `bx+29` (28 wide), y 81 to 93 (13 high). **Doors:** the side walls are open in rows 81 to 83. From the inner left column `a = bx+2`: platforms in row 83 at `a+4..a+7` and `a+20..a+23`; hooks `o` at (`a+5`, 87), (`a+13`, 86), (`a+22`, 87). The Bell hangs from the top, as in today's arena, and is not a Block. It copies today's `BossArena` to the nearest whole cell.
+**The Belfry, cell by cell.** Frame `=` two thick: rows 79 and 80 (floor), rows 94 and 95 (roof), columns `bx`, `bx+1`, `bx+30`, `bx+31`. Inside: x `bx+2` to `bx+29` (28 wide), y 81 to 93 (13 high). **Doors:** the side walls are open in rows 81 to 83. From the inner left column `a = bx+2`: platforms in row 83 at `a+4..a+7` and `a+20..a+23`; hooks `o` at (`a+5`, 86), (`a+13`, 86), (`a+22`, 86) ([boss rooms](boss-rooms.md): the two side hooks came down one row). The Bell hangs from the top, as in today's arena, and is not a Block. It copies today's `BossArena` to the nearest whole cell.
 
 **A house:** walls and roof of timber `t`, one thick; floor is the ground; a doorway 2 high (rows 81, 82) in both side walls; no door.
 

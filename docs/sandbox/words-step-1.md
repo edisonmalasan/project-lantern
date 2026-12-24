@@ -463,6 +463,8 @@ The lines about what friends did for each other (*A Ghost was revived twice.*) s
 
 ## 16. What I doubt
 
+*Points 1, 2, 3, 5 and 7 are decided: [decision 45](../decisions.md).* Old Hush offers the Doorknocker or a Low Note, the hammer and its cards wait for step 2, and there is no Water shot before step 4.
+
 1. **The choice of two weapons.** Ticket #50 lets each player choose one of two, but only the Doorknocker belongs to Old Hush in step 1. His other three come in step 2 ([weapons by step](weapons-by-step.md)). Until then one card stands there, or a second one must be named. The Producer decides.
 2. **"Old Hush" or "The Bell".** The bar says *The Bell* today. All sheets call the boss Old Hush, so I use that everywhere and say *the Clapper* for the part you hit. `HudText` and its tests change with it.
 3. **Water shot.** The crafting sheet lets the Downpipe drop it in the first World, the roadmap brings it in step 4. I left it out.
