@@ -479,7 +479,7 @@ new = 'if (reader.ReadByte() == 0)'
 [[break]]
 name = "other format"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = 'if (version != Version)'
+old = 'if (version == 0 || version > Version)'
 new = 'if (false)'
 
 [[break]]

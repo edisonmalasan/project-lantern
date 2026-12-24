@@ -338,12 +338,6 @@ old = '''            Plan = made.Plan;
 '''
 new = ''
 
-[[break]]
-name = "a chest is saved as it is later"
-file = "game/Assets/Lantern/Rules/Saver.cs"
-old = 'SaveFile.BodyOf(start, blocks.Pack(), rest)'
-new = 'SaveFile.BodyOf(start, blocks.Pack(), SaveFile.RestOf(world))'
-
 # Worn tools
 
 [[break]]

@@ -122,14 +122,14 @@ new = 'if (true)'
 [[break]]
 name = "what goes is paid for"
 file = "game/Assets/Lantern/Rules/ChunkSender.cs"
-old = '            saved -= waiting.Length;'
+old = '            saved -= joined.Length;'
 new = ''
 
 [[break]]
 name = "a Chunk that does not fit waits"
 file = "game/Assets/Lantern/Rules/ChunkSender.cs"
 old = '''
-            if (waiting.Length > saved)
+            if (waitingLength > saved && saved < MostSaved)
                 return null;'''
 new = ''
 
@@ -137,10 +137,10 @@ new = ''
 name = "no smaller Chunk goes past one that waits"
 file = "game/Assets/Lantern/Rules/ChunkSender.cs"
 old = '''
-            if (waiting.Length > saved)
+            if (waitingLength > saved && saved < MostSaved)
                 return null;'''
 new = '''
-            if (waiting.Length > saved)
+            if (waitingLength > saved && saved < MostSaved)
             {
                 sent.Add(chunk);
                 byte[] further = Next(guest, now, out _);
