@@ -157,7 +157,7 @@ new = 'skips'
 [[break]]
 name = "a throw puts a stone in the air"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'Throw(accepted, now);'
+old = 'Throw(accepted);'
 new = '_ = 0;'
 
 [[break]]
@@ -273,8 +273,8 @@ new = 'if (false)'
 [[break]]
 name = "an old flight hits nothing after the bat"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'if (time > over)'
-new = 'if (false)'
+old = 'if (time > over || time > stone.EndsAt + Ahead)'
+new = 'if (time > stone.EndsAt + Ahead)'
 
 [[break]]
 name = "once per enemy and flight"
@@ -385,7 +385,7 @@ new = ''
 [[break]]
 name = "a wall is told from a gap"
 file = "game/Assets/Lantern/Rules/LowNote.cs"
-old = 'wall = IsSolid(world, column, within, height + 0.5f) && IsSolid(world, column, within, height + 1.5f);'
+old = 'wall = IsSolid(world, column, within, height + 0.5f) && IsSolid(world, column, within, height + Step + 0.01f);'
 new = 'wall = false;'
 
 [[break]]
@@ -483,7 +483,7 @@ new = ''
 [[break]]
 name = "a note's hit too far"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
-old = 'if (!(Gap(target, x, y) <= NoteReach + Beyond))'
+old = 'if (!(FromLine(made.Blow, line, target) <= Beyond))'
 new = 'if (false)'
 
 [[break]]
@@ -563,8 +563,8 @@ sticky = glowing = false;
 [[break]]
 name = "a far lamp is not swung"
 file = "game/Assets/Lantern/Rules/Hand.cs"
-old = 'Lamp == LampAt.Far)'
-new = 'Lamp == (LampAt)9)'
+old = 'if (weapon.Style == HandStyle.Lamp && Lamp == LampAt.Far)'
+new = 'if (weapon.Style == HandStyle.Lamp && Lamp == (LampAt)9)'
 
 [[break]]
 name = "the pull-out starts sooner"
@@ -593,8 +593,8 @@ new = 'strength = 1;'
 [[break]]
 name = "in your own column at the last"
 file = "game/Assets/Lantern/Rules/PlantedLamps.cs"
-old = 'ahead >= 0; ahead--'
-new = 'ahead >= 1; ahead--'
+old = 'new[] { own + 2 * way, own + way, own, back }'
+new = 'new[] { own + 2 * way, own + way }'
 
 [[break]]
 name = "1 Block below at the most"
@@ -713,12 +713,6 @@ old = '<= StreetLamp.Near + PullSlack'
 new = '<= 100f'
 
 [[break]]
-name = "pulled out it is gone"
-file = "game/Assets/Lantern/Rules/WeaponHost.cs"
-old = 'Lamps.Remove(said.Player);'
-new = '_ = 0;'
-
-[[break]]
 name = "only a swing plants"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
 old = '|| made.Blow.Strength != 1 '
@@ -787,3 +781,162 @@ name = "the Host uses the lamps of the World"
 file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
 old = 'Lamps = lamps ?? new PlantedLamps();'
 new = 'Lamps = new PlantedLamps();'
+
+[[break]]
+name = "a lamp swing hits everything it touches"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'bool shot = weapon.Style == HandStyle.Wound || weapon.Style == HandStyle.Candle;'
+new = 'bool shot = weapon.Style != HandStyle.Swing;'
+
+[[break]]
+name = "the blow of a pull takes the lamp up"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'Lamps.Remove(made.Blow.Player)'
+new = 'Lamps.Of(made.Blow.Player) != null'
+
+[[break]]
+name = "a hit of a pull-out is its blow"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '&& made.Blow.Strength >= 2 && !TakeUp(made))'
+new = '&& made.Blow.Strength >= 9 && !TakeUp(made))'
+
+[[break]]
+name = "only a pull-out pulls"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'made.Blow.Strength < 2)'
+new = 'made.Blow.Strength < 1)'
+
+[[break]]
+name = "a broken pull-out pulls nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = '''
+public HitRefusal Pull(int player, int use, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped ||'''
+new = '''
+public HitRefusal Pull(int player, int use, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null ||'''
+
+[[break]]
+name = "a planting is judged where the player is"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'Math.Abs(foot.X + 0.5f - seen.X)'
+new = 'Math.Abs(foot.X + 0.5f - made.Blow.X)'
+
+[[break]]
+name = "no planting far to the side"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = '<= StreetLamp.Ahead + 0.5f + PlaceSlack'
+new = '<= 99f'
+
+[[break]]
+name = "no planting far above"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'Math.Abs(foot.Y - feet) <= 1f + PlaceSlack'
+new = 'true'
+
+[[break]]
+name = "it stands under the back foot"
+file = "game/Assets/Lantern/Rules/PlantedLamps.cs"
+old = 'own + way, own, back }'
+new = 'own + way, own }'
+
+[[break]]
+name = "a stone that ended hits nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'if (time > over || time > stone.EndsAt + Ahead)'
+new = 'if (time > over)'
+
+[[break]]
+name = "a hit is looked for near its time"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'Math.Min(time, last) - Look)'
+new = '0)'
+
+[[break]]
+name = "never more skips than where it passed"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'Math.Min(stone.At(world, passed).Skips, stone.At(world, time).Skips)'
+new = 'stone.At(world, time).Skips'
+
+[[break]]
+name = "nor more than at the time told"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'Math.Min(stone.At(world, passed).Skips, stone.At(world, time).Skips)'
+new = 'stone.At(world, passed).Skips'
+
+[[break]]
+name = "old stones go without a throw"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+ClearStones(now);
+            if (!attackers'''
+new = 'if (!attackers'
+
+[[break]]
+name = "the other PCs get what was accepted"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'accepted = new StoneBat(player, x, y, wayX, wayY, facesLeft, touched + SkipStone.Held, counted);'
+new = 'accepted = new StoneBat(player, x, y, dirX, dirY, facesLeft, leaves, skips);'
+
+[[break]]
+name = "a wedged stone ends"
+file = "game/Assets/Lantern/Rules/SkipStone.cs"
+old = 'if (atOnce >= Wedged || skips'
+new = 'if (skips'
+
+[[break]]
+name = "a ceiling turns it"
+file = "game/Assets/Lantern/Rules/SkipStone.cs"
+old = '''
+                up = -Up;
+                turned = true;
+            }
+'''
+new = '''
+                up = -Up;
+            }
+'''
+
+[[break]]
+name = "a call that makes no sense does nothing"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+if (Lamp == LampAt.Far)
+                    {'''
+new = '''
+if (true)
+                    {'''
+
+[[break]]
+name = "only along the struck line"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'float nearest = FromPiece(target, start, (start.X + wayX * NoteReach, start.Y + wayY * NoteReach));'
+new = 'float nearest = Gap(target, start.X, start.Y) - NoteReach;'
+
+[[break]]
+name = "a note counts as long as the longest"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'float nearest = FromPiece(target, start, (start.X + wayX * NoteReach, start.Y + wayY * NoteReach));'
+new = 'float nearest = float.PositiveInfinity;'
+
+[[break]]
+name = "where the floor runs is on the line"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'nearest = Math.Min(nearest, FromPiece(target, line.Path[i - 1], line.Path[i]));'
+new = '_ = i;'
+
+[[break]]
+name = "a step of a block and a half is a wall"
+file = "game/Assets/Lantern/Rules/LowNote.cs"
+old = 'height + Step + 0.01f);'
+new = 'height + 1.5f);'
+
+[[break]]
+name = "of equal passes the one at the time told"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = ' || gap == nearest && Math.Abs(at - time) < Math.Abs(passed - time)'
+new = ''
