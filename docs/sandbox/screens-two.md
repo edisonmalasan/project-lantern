@@ -279,8 +279,8 @@ Everything on one page would be a wall. So Gear has three tabs, turned like all 
 ```
 |          Worn   [Looks]   Strength                           |
 |--------------------------------------------------------------|
-|  Cage    seen [Party hat]   (eye) shown     colour [ 7 Sand] |
-|  Coat    seen [ = worn  ]   (eye) shown     colour [12 Fern] |
+|  Cage    seen [Cake hat ]   (eye) shown     colour [ 7 Mint] |
+|  Coat    seen [ = worn  ]   (eye) shown     colour [ 6 Fern] |
 |  Boots   seen [ nothing ]   (-)   hidden    colour [  --   ] |
 |  On you       [Scarf    ]   (eye) shown     colour [ 3 Bone] |
 |  Pet          [Dust Cat ]   (eye) shown     colour [ moving] |
@@ -782,10 +782,10 @@ These screens have no World behind them, so they use the whole width. Somebody w
 | Wet Cellars with Dry City | "Wet or dry" |
 | Long Night with Bright Burns | "The sun never comes up" |
 | Orchard Streets with Bare Streets | "Many trees or none" |
-| No Sky, Only Roofs, Upside Clock, One Roof: one of them | "Each begins in another place" |
+| No Sky, Only Roofs, Upside Clock, One Roof: one of them | "They begin in different places" |
 | Crowded, Golden Day, Big Ones with Nobody Out | "There would be nobody to change" |
 | No Sky or Only Roofs with Midnight Sharp | "Midnight Sharp already begins somewhere of its own" |
-| Far Homes with One Roof, Upside Clock or Midnight Sharp | "Each begins in another place" |
+| Far Homes with One Roof, Upside Clock or Midnight Sharp | "They begin in different places" |
 | Far Homes in a World of 400 wide | "Needs a Small World or larger" |
 | Far Homes with fewer than two Teams | "Needs two Teams. Choose them after you start" (allowed) |
 

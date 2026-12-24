@@ -455,7 +455,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 
 | | |
 |---|---|
-| **Starts** | After Old Hush, once anybody has 140 health, 1 day in 8 until the first win, then 1 in 20. Or beat a **tin drum** (8 tin soldiers' buttons, dropped by the single scouts who walk about on the surface) |
+| **Starts** | After Old Hush, once anybody has 140 health, 1 day in 8 until the first win, then 1 in 20. Or beat a **tin drum** (8 tin soldiers' buttons, dropped by the single Flag Bearers who walk about on the surface) |
 | **Warning** | A drum, very far away, that gets nearer |
 | **Its idea** | **An army of 90 tin toy soldiers out of the shop windows marches to one drum.** They step, turn, stop and strike on its beat, all together. Beside the drum they are strong; where nobody hears it they walk into walls |
 | **Four kinds** | Riflemen (in rows), Lancers (on wooden horses), Cooks (throw hot soup, slow and wide), Sappers (bring a ladder and climb over your wall; they never break it) |
@@ -586,8 +586,8 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 
 | Quarter | Class | What the place is like | The tower's way | Three Mobs of its own |
 |---|---|---|---|---|
-| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Beadles with poles, Cannonball Dancers, Boxers on springs |
-| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Skeets, Weather Hens, Glass Riders |
+| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Pole Guards, Cannonball Dancers, Boxers on springs |
+| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Clay Birds, Weather Hens, Glass Riders |
 | **Third Quarter** | Spark | Dark, without lamps. Your Light fills twice as fast, and shines twice as far | With Light, or in the light of your lamp | Snuffers, Smoke Rings, Dim Bulbs |
 | **On the Hour** | Flock | You get 3 more helper keys. The Mobs go for your helpers first | By helpers, traps, props and friends' pulls | Dog Catchers, Magnets, Brass Nannies |
 
