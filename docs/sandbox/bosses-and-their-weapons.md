@@ -35,7 +35,7 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 
 | Stage | Boss | Land | What only it gives | Step |
 |---|---|---|---|---|
-| 1 | Great-Uncle Gulp (in our sheets The Big Drip) | Meadow | *Soft Landing;* the first weapons with a boss's name | 2 |
+| 1 | Great-Uncle Gulp | Meadow | *Soft Landing;* the first weapons with a boss's name | 2 |
 | 1 | **Nobody Home** | Meadow | A finished home for your first Resident | 2 |
 | 3 | **Tall Goodnight** | Meadow, at night | Its lamps stay lit, and a safe place to live there | 3 |
 | 3 | **Neverback** | Dunes | *Great Shell* to ride, and its road stays: the fastest way in your World | 3 |
@@ -551,13 +551,6 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 
 | Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
 |---|---|---|---|---|---|
-| The Big Drip | Flop | 0.8 | heavy 52 | Falls 8 forward, 4 high, in 0.4 s | 1.5 |
-| The Big Drip | Drops | 0.7 | 26 | Six in a row, 0.15 s apart, each mark 1 wide, 3 Blocks free between two | 0.8 |
-| The Big Drip | Pour | 1.0 | 26 | A wave 1 high and 3 long runs up to 14 far at 8 a second, and down into every tunnel | 2.0, while it sets |
-| The Big Drip | Topples, as a candle | 0.8 | heavy 52 | 10 long, 2 wide, to the side it leans to | 3.0, lying |
-| The Big Drip | Falls flat, as a slab | 1.0 | heavy 52 | 8 wide. Walks 3 a second | 2.0 |
-| The Big Drip | Rolls, as a ball | 0.7 | 26 | 5 high, 7 a second: slower than you run. Until it meets a hole or a wall | 2.0, dizzy |
-| The Big Drip | Little Flop, as three | 0.6 | 26 | Each 3 forward, 2 high. Never two at the same moment | 1.0 |
 | Hold Still | Plates | 0.6 | 34 | Eight, each 1 wide, 3 Blocks free between two, 9 a second | 1.5 |
 | Hold Still | Flash | 1.5 | heavy 68 | A cone 60 degrees wide, 14 long, through Blocks | 2.0 |
 | Hold Still | Three legs | 0.8 | heavy 68 | One foot 3 wide, a step of 6 Blocks | 1.2 |
@@ -566,8 +559,6 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 
 | Boss | Number |
 |---|---|
-| **The Big Drip: the hole decides** | Candle: at most 3 wide, at least 5 deep. Slab: at least 7 wide, at most 3 deep. Ball: 4 to 6 wide and 4 to 6 deep. Three little ones: three holes within 12 Blocks, each at least 2 × 2. Anything else, or no hole: it stays a hill. It keeps a shape for 20 s, then Pours again |
-| **The Big Drip: the rest** | 1,050 health; on open ground there is no hook, and every attack is answered by running and jumping; as three, each has a third of what is left. Sets in 2 s; in 3 s with a flame within 4 Blocks, and in 3 s after three wicks were pulled out. It has 9 lit wicks, 1 s of holding pulls one out. A candle with a notch breaks and lies for 5 s. **The ball rolls over a hole less than 4 wide,** so you can sit in one 2 deep |
 | **Hold Still: its clock** | 2,100 health. All its times above are **seconds in which somebody moves.** Its clock runs as fast as the fastest player: running, jumping, falling and dashing 1; digging a quarter; reeling yourself in a half; standing, hanging still, hitting, placing a Block and being pulled 0. It never runs faster than 1 |
 | **Hold Still: the rest** | In front of each plate a pale outline 1.5 Blocks long shows how far it may still go after you stop (0.15 s on a bad connection). **If nobody has moved for 4 s, its black cloth falls over it and nothing hurts it until somebody has gone 3 Blocks.** Otherwise one Shot player could stand still and win |
 

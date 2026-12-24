@@ -67,7 +67,7 @@
  "bosses": [
   {"name": "Nobody Home", "stage": 1, "health": 700, "was": 450},
   {"name": "Old Hush", "stage": 2, "health": 1050, "main": true},
-  {"name": "The Big Drip", "stage": 2, "health": 1050, "was": 900},
+  {"name": "Great-Uncle Gulp", "stage": 2, "health": 1050, "was": 900},
   {"name": "Lost Property", "stage": 3, "health": 2100, "was": 1600},
   {"name": "Neverback", "stage": 3, "health": 2100, "main": true, "was": 1600},
   {"name": "Hold Still", "stage": 3, "health": 2100, "was": 1600},

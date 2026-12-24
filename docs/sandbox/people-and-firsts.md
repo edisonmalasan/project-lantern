@@ -382,7 +382,7 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 |---|---|---|
 | Nobody Home | Crumb | *"There's a lit window down the street. Nobody lives there."* |
 | Lost Property | Dot | *"Leave one glove on a lit lamp. See who comes for it."* |
-| Drip Night, The Big Drip | Peg | *"A candle on the highest roof? Don't blame me for the wax."* |
+| Drip Night, Great-Uncle Gulp | Peg | *"A candle on the highest roof? Don't blame me for the wax."* |
 | The Long Dim | Bob | *"Moon's blank tonight. Things that bite will climb out. Lovely."* |
 | Hold Still | Sill | *"Don't break three of those glass clocks. Or do. Then don't move."* |
 | Going Down | Click | *"Cut an old chain, get a present. Third one, get a lift."* |
@@ -409,7 +409,7 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 
 | Boss | Line |
 |---|---|
-| The Big Drip | *It was very sorry about the carpet.* |
+| Great-Uncle Gulp | *It was very sorry about the carpet.* |
 | Hold Still | *Got it. That one goes on the wall.* |
 | Going Down | *Ground floor. Mind the ground.* |
 | Special Delivery | *Signed for. The socks are for you.* |
@@ -504,7 +504,7 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 |---|---|---|---|
 | 43 | → **Full Street** | Five Residents live in one town | – |
 | 44 | **Good Neighbours** | All four wishes of three Residents are true at the same time | – |
-| 45 | **Four Shapes** | Make The Big Drip climb out as a candle, a slab, a ball and three small ones in one fight | – |
+| 45 | **Four Shapes** | Make Great-Uncle Gulp climb out as a tower, a pancake, a ball and three little uncles in one fight | – |
 | 46 | **Moved the Hand** | End a Long Dim by beating 80 Mobs, not by waiting | – |
 | 47 | **Wrong Way, March** | Lead 20 tin soldiers into one hole with your own drumming | – |
 | 48 | **They Bowed** | Stay standing until the hundredth lamp in One Lamp Too Many | – |
