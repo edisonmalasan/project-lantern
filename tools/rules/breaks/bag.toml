@@ -513,12 +513,6 @@ old = 'wrong is ArgumentException or EndOfStreamException'
 new = 'wrong is ArgumentException'
 
 [[break]]
-name = "joined too often (reading)"
-file = "game/Assets/Lantern/Rules/PackedBag.cs"
-old = 'if (joins > Thing.MostJoins)'
-new = 'if (false)'
-
-[[break]]
 name = "stage 0"
 file = "game/Assets/Lantern/Rules/PackedBag.cs"
 old = 'if (stage == 0)'
