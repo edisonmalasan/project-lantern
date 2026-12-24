@@ -38,7 +38,7 @@ You travel far in two ways only: between burning [great lamps](crafting-and-home
 
 | Layer, top down (Small) | Deep | What it is |
 |---|---|---|
-| The High Spray | 100 | Open sky and the standing wave's spray. You fall more slowly |
+| The High Spray | 100 | Open sky and the standing wave's spray. You fall more slowly: 12 Blocks a second at most in place of 20 ([where](#falling-in-the-high-spray)) |
 | The Roofline | 80 | The surface: streets, roofs, the clock in the distance |
 | Under-streets | 140 | Cellars, silt, the first caves |
 | The Deep Halls | 180 | Great caverns, old works, the best swinging |
@@ -106,6 +106,19 @@ By the Game Designer, 2026-12-24. Worked out from today's movement, not played. 
 - **Only the first two lines are new numbers;** the rest follows from them.
 - **As ever:** running, the dash, wings, paper steps, everything on a thread, and every Mob, shot and dropped thing.
 - **Where:** while your middle is among the hanging drops. Outside, the ordinary numbers are back at once.
+
+#### Falling in the High Spray
+
+By the Game Designer, 2026-12-24. Not the Hanging Rain's numbers: there you should float, here you should have time to throw a thread.
+
+| | Ordinary | High Spray |
+|---|---|---|
+| **Gravity, and so every jump** | 1; 3.5 Blocks high | the same |
+| **Fastest fall** | 20 Blocks a second | **12** |
+| Falling through the whole layer, 100 Blocks | about 5 s | about 8.5 s |
+
+- **Only under open sky:** no back wall behind you. In rooms, in the towers, in the Great Clock and in every boss place the ordinary numbers count, so no fight there changes.
+- For players only. Glider and wings sink more slowly than this anyway and keep their numbers.
 - **No gap may need the 5.25** but one inside the Hanging Rain.
 - **The seed:** the whole World, but **not in a boss's place, nor within 40 Blocks of a boss that is awake:** the answers to its attacks are timed with an ordinary jump. The same rule as in [Wax Works](seeds.md#wax-works).
 - **Undo water** (step 8): passing through it gives the same for 3 s.
@@ -158,11 +171,23 @@ A painted disc on the Great Clock moves one notch each time the Keeper drags the
 | Face | What it favours |
 |---|---|
 | Lamp | A calm night |
-| Drop | More Spray, rare fish, the only time a High Tide comes |
-| Gear | Machines run faster, ore glints more |
-| Blank | Rare Mobs twice as often; the Night of Lost Things is likelier |
+| Drop | Spray on 1 day in 2, rare fish, the only time a High Tide comes |
+| Gear | Pumps and drills a quarter faster; ore within 8 Blocks glints through the wall |
+| Blank | Rare Mobs twice as often; the Night of Lost Things in 1 Dim of 3 |
 
 After the ending, a fifth face sometimes shows a true moon: the rarest night, when the Borrowed Moon can be found.
+
+**In numbers** (Game Designer, 2026-12-24, first guesses):
+
+| What | On its face | On the other three | So on average |
+|---|---|---|---|
+| **Spray** | 1 day in 2 | 1 in 6 | 1 day in 4, as [the weather](living-world.md#5-weather-and-the-sky) says |
+| **Night of Lost Things** | 1 Dim in 3 | 1 in 8 | about 1 Dim in 6 |
+
+- **Before the dial comes (step 3)** the averages count.
+- **Gear:** a drill stays under [the cap on digging](gear-and-growing.md#pick-or-drill). Carts, tickers and everything else on a thread keep their time, so that no machine somebody built falls out of step.
+- The glint is the one of the *Finder's potion*, only nearer. With both, the potion's 20 Blocks count.
+- One World Event in a Dim: on the Blank *The Long Dim* is rolled first, then the Night of Lost Things.
 
 ### Loose ground
 
@@ -172,7 +197,7 @@ After the ending, a fifth face sometimes shows a true moon: the rarest night, wh
 |---|---|
 | Spray | Water falls from the wave: pools fill, lampcaps grow |
 | Gale | Pushes you in the air, and lengthens a swing with the wind |
-| Soot fog | You see less; lamps matter |
+| Soot fog | You see 14 Blocks; lamps make holes in it ([numbers](living-world.md#the-rest)) |
 | Falling Hour | Now and then a clock piece drops from the sky and leaves a Fallen Clock Hand |
 
 | Trap | Warning | Tether answer |

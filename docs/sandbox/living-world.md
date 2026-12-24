@@ -179,6 +179,19 @@ One whole number, **−40 to +40**; positive blows to the right. The Host picks 
 
 Never pushes indoors (a back wall behind you) or below ground. The number: step 3. The push: step 7.
 
+**The push, in numbers** (Game Designer, 2026-12-24, first guesses). In Blocks a second, on top of your own speed, in the air only:
+
+| Weather | Wind | Push |
+|---|---|---|
+| Gale | 25 to 40 | strength ÷ 16: 1.6 to 2.5 |
+| Blizzard, in the Frost Yard | at least 30, blowing the way it already blows | 1.9 to 2.5 |
+| Salt storm, in the Salt Flats | 25 to 40 | strength ÷ 8: 3.1 to 5. You run 9, so you can always come home against it |
+
+- **On a thread** it does not push you. Instead, your swing's top speed grows by the push while you swing with the wind, and nothing is lost against it. Let go, and the ordinary push carries you: in a flight of 1 second you come 3 to 5 Blocks further in a Gale, up to 10 in a Salt storm.
+- **Before step 7** a Blizzard and a Salt storm have everything but the push.
+- **A held thread, a wall you hold and ground under you** always win against it.
+- Soot fog covers no warning, as the mist of a place of remembrance does not: warnings and what will hurt are drawn above it.
+
 ### The rest
 
 A day is one round of the clock, 24 minutes. Weather is the Host's, the same for all; what you see of it follows your Biome.
@@ -186,9 +199,10 @@ A day is one round of the clock, 24 minutes. Weather is the Host's, the same for
 | Weather | When | How long | Changes | Seen before it hurts | Step |
 |---|---|---|---|---|---|
 | **Spray** (rain) | 1 day in 4 | 4 to 8 min | Lampcaps grow twice as fast, better fishing, **Puddle Jack** appears | Darkening sky, first drops 30 s ahead. It does not hurt | 3 (Puddle Jack 6) |
-| **Blizzard** | Spray, seen from the Frost Yard | as the Spray | You see 14 Blocks, gale push, twice the Frost Porters | Howl and white edge, 30 s | 6 |
+| **Blizzard** | Spray, seen from the Frost Yard | as the Spray | You see 14 Blocks, the wind there is at least 30, twice the Frost Porters | Howl and white edge, 30 s | 6 |
 | **Thunderstorm** | A Spray while the wind is 25 or more. 1 Spray in 4 raises it to 30 | as the Spray | Dark sky, lightning, Residents and pets **go indoors** (they still sell at the door) | See below | 6 |
-| **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | You see 12 Blocks, strong push, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
+| **Salt storm** | Wind 25 or more, the Salt Flats, the Bright | until the wind drops | You see 12 Blocks, twice the push of a Gale, **Grit Whirl** appears | A white wall on the horizon, 20 s | 6 |
+| **Soot fog** | 1 day in 8, never with a Spray or a Gale | 5 to 8 min | Roofline and Under-streets, outdoors and in caves open to the sky. You see 14 Blocks. **Every lit lamp makes a clear hole 8 Blocks round it.** Twice the Moth Lamps | The lamps get a grey ring, and far roofs vanish, 30 s | 6 |
 | **Night of falling lights** | 1 Dim in 12 | 5 min | Small lights fall outdoors and can be picked up ([four uses](filling-gaps.md#what-falls-from-the-sky-rows-22-and-81-step-6)); rare small animals | A rising whistle and a white ring where each lands, 1.5 s | 6 |
 
 **Lightning:** every 6 to 14 seconds, near one player outdoors, on the highest solid Spot of a column within 20. **1.2 seconds before:** a crackle, your flame leans, and a violet ring and thin line mark the Spot. It takes a quarter of full health within 1.5, never the last of it, breaks nothing and never falls in a Base. A **lamp post** takes every strike within 12: a lightning rod you can build. A falling light takes a tenth, on the same terms.
