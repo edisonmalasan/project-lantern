@@ -202,7 +202,7 @@ namespace Lantern.Tests.Rules
                 writer.Write((ushort)saw.Kind);
                 writer.Write((ushort)saw.Wall);
                 writer.Write((byte)saw.Shape);
-                writer.Write(saw.Marks);
+                writer.Write((byte)0); // No marks.
                 writer.Flush();
                 byte[] message = bytes.ToArray();
                 message[0] = 3;
