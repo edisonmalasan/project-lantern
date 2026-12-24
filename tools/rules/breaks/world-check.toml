@@ -1,0 +1,592 @@
+# The World maker (#46): the walker, the checks, and what a Platform is. How this works: tools/break_rules.py
+
+# Any change to the maker changes these numbers, so that they show nothing about a single rule.
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver"]
+
+[[break]]
+name = "platform holds the thread"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = '!IsOff && Shape != BlockShape.Platform && '
+new = '!IsOff && '
+
+[[break]]
+name = "platform is solid"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = 'CarriesFeet && Shape != BlockShape.Platform'
+new = 'CarriesFeet'
+
+[[break]]
+name = "switched off, it still carries"
+file = "game/Assets/Lantern/Rules/Block.cs"
+old = 'Kind != BlockKind.None && !IsOff'
+new = 'Kind != BlockKind.None'
+
+[[break]]
+name = "stands on air"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = ' && !walker.IsAir(to, row - 1)'
+new = ''
+
+[[break]]
+name = "digs along without room for the head"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (!walker.Opens(to, y + 1))'
+new = 'if (false)'
+
+[[break]]
+name = "jumps four up"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'JumpUp = 3'
+new = 'JumpUp = 4'
+
+[[break]]
+name = "jumps two up"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'JumpUp = 3'
+new = 'JumpUp = 2'
+
+[[break]]
+name = "jumps six across"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'JumpAcross = 5'
+new = 'JumpAcross = 6'
+
+[[break]]
+name = "jumps four across"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'JumpAcross = 5'
+new = 'JumpAcross = 4'
+
+[[break]]
+name = "dashes ten across"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'DashAcross = 9'
+new = 'DashAcross = 10'
+
+[[break]]
+name = "dashes eight across"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'DashAcross = 9'
+new = 'DashAcross = 8'
+
+[[break]]
+name = "thread seven long"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'ThreadLength = 6'
+new = 'ThreadLength = 7'
+
+[[break]]
+name = "thread five long"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'ThreadLength = 6'
+new = 'ThreadLength = 5'
+
+[[break]]
+name = "swings six past the hook"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'SwingAcross = 5'
+new = 'SwingAcross = 6'
+
+[[break]]
+name = "swings four past the hook"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'SwingAcross = 5'
+new = 'SwingAcross = 4'
+
+[[break]]
+name = "digs with a better pick"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'FirstPick = 1'
+new = 'FirstPick = 9'
+
+[[break]]
+name = "no head going along"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'walker.IsSolid(to, y + up) || walker.IsSolid(to, y + up + 1)'
+new = 'walker.IsSolid(to, y + up)'
+
+[[break]]
+name = "a dash also leads up"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = ': up <= JumpUp ? y : -1'
+new = ': up <= JumpUp ? y + JumpUp : -1'
+
+[[break]]
+name = "a thread goes through stone"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (walker.IsSolid(anchor, y + up - 1))'
+new = 'if (false)'
+
+[[break]]
+name = "hooks are not seen"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (find.Kind == FindKind.Hook)'
+new = 'if (false)'
+
+[[break]]
+name = "no swing to the right"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'side * across + SwingAcross'
+new = '-1'
+
+[[break]]
+name = "no swing to the left"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'SwingAcross - side * across'
+new = '-1'
+
+[[break]]
+name = "a thread reaches as far up as across"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'across * across + up * up <= ThreadLength * ThreadLength'
+new = 'across <= ThreadLength'
+
+[[break]]
+name = "always digs"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (digs)'
+new = 'if (true)'
+
+[[break]]
+name = "no digging along"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (walker.Opens(to, y))'
+new = 'if (false)'
+
+[[break]]
+name = "no digging up"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (walker.Opens(to, y + 2) && walker.Opens(x, y + 2))'
+new = 'if (false)'
+
+[[break]]
+name = "digs up without room over the head"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (walker.Opens(to, y + 2) && walker.Opens(x, y + 2))'
+new = 'if (walker.Opens(to, y + 2))'
+
+[[break]]
+name = "no digging straight down"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'if (walker.IsSolid(x, y - 1) && walker.Opens(x, y - 1))'
+new = 'if (false)'
+
+[[break]]
+name = "floats after digging"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'while (walker.IsAir(x, y - 1))'
+new = 'while (false)'
+
+[[break]]
+name = "does not have to come home"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'Reaches(spot) && comesHome[spot.Y * width + spot.X]'
+new = 'Reaches(spot)'
+
+[[break]]
+name = "sees no trap"
+file = "game/Assets/Lantern/Rules/Making/Walker.cs"
+old = 'reached[i] && !comesHome[i]'
+new = 'false'
+
+[[break]]
+name = "check C01 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C01", Edge());'
+new = ';'
+
+[[break]]
+name = "check C02 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C02", StartAndLamp());'
+new = ';'
+
+[[break]]
+name = "check C03 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C03", Counts());'
+new = ';'
+
+[[break]]
+name = "check C04 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C04", WayToTheBelfry());'
+new = ';'
+
+[[break]]
+name = "check C05 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C05", WaysToFinds());'
+new = ';'
+
+[[break]]
+name = "check C06 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C06", WayToTheStreetLamp());'
+new = ';'
+
+[[break]]
+name = "check C07 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C07", BrassNearTheStart());'
+new = ';'
+
+[[break]]
+name = "check C08 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C08", RubbleOnGround());'
+new = ';'
+
+[[break]]
+name = "check C09 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C09", digging.Trap is Spot trap ? $"no way back from {trap}" : null);'
+new = ';'
+
+[[break]]
+name = "check C10 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C10", SurfaceLine());'
+new = ';'
+
+[[break]]
+name = "check C11 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C11", FlatStart());'
+new = ';'
+
+[[break]]
+name = "check C12 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C12", BelfryAsDrawn());'
+new = ';'
+
+[[break]]
+name = "check C13 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C13", HardGroundOnlyBelow());'
+new = ';'
+
+[[break]]
+name = "check C14 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C14", OreAmounts());'
+new = ';'
+
+[[break]]
+name = "check C15 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C15", ChamberSizes());'
+new = ';'
+
+[[break]]
+name = "check C16 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C16", WaysToFloorsAndLedges());'
+new = ';'
+
+[[break]]
+name = "check C17 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C17", RoofsOfChambers());'
+new = ';'
+
+[[break]]
+name = "check C18 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C18", FirstThingsNear());'
+new = ';'
+
+[[break]]
+name = "check C19 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C19", EntranceNear());'
+new = ';'
+
+[[break]]
+name = "check C20 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C20", RoomForMobs());'
+new = ';'
+
+[[break]]
+name = "check C21 not asked"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'Ask("C21", CutCorners());'
+new = ';'
+
+[[break]]
+name = "C01: a frame may lie anywhere"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '!isEdge && isFrame && !plan.Belfry.Contains(spot)'
+new = 'false'
+
+[[break]]
+name = "C01: the lowest rows forgotten"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' || spot.Y < recipe.Edge;'
+new = ';'
+
+[[break]]
+name = "C02: nobody needs to stand"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' || !Walker.IsStanding(world, plan.Start)'
+new = ''
+
+[[break]]
+name = "C02: a lamp at any distance"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && recipe.LampFromStart.Contains(FromStart(lamp.Spot.X))'
+new = ''
+
+[[break]]
+name = "C04: one door is enough"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'new[] { plan.Belfry.X, plan.Belfry.Right }'
+new = 'new[] { plan.Belfry.X }'
+
+[[break]]
+name = "C05: no way back needed"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'if (walking.ReachesAndReturns(new Spot(find.Spot.X'
+new = 'if (walking.Reaches(new Spot(find.Spot.X'
+
+[[break]]
+name = "C06: through any stone"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '.Any(digging.ReachesAndReturns)'
+new = '.Any(spot => true)'
+
+[[break]]
+name = "C07: brass far away counts"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && FromStart(spot.X) <= recipe.BrassNearColumns'
+new = ''
+
+[[break]]
+name = "C10: any height"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '!recipe.SurfaceRows.Contains(plan.Surface[x]) || '
+new = ''
+
+[[break]]
+name = "C10: any step"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' || x > 0 && Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep'
+new = ''
+
+[[break]]
+name = "C11: not flat"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'if (plan.Surface[x] != recipe.FlatRow)'
+new = 'if (false)'
+
+[[break]]
+name = "C11: something over it"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'if (world[new Spot(x, recipe.FlatRow + up)].IsSolid)'
+new = 'if (false)'
+
+[[break]]
+name = "C12: any drawing"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'if (found != BelfryDrawing.At(spot.X - belfry.X, spot.Y - belfry.Y))'
+new = 'if (false)'
+
+[[break]]
+name = "C12: any distance"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && recipe.BelfryFromStart.Contains(wall)'
+new = ''
+
+[[break]]
+name = "C12: any height"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'belfry.Y == recipe.FlatRow - 1 && '
+new = ''
+
+[[break]]
+name = "C13: cold iron forgotten"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' || world[spot].Kind == BlockKind.ColdIronOre)'
+new = ')'
+
+[[break]]
+name = "C14: cold iron forgotten"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && recipe.ColdIron.Contains(iron)'
+new = ''
+
+[[break]]
+name = "C14: brass forgotten"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'recipe.Brass.Contains(brass) && '
+new = ''
+
+[[break]]
+name = "C15: any number"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'if (OpenChambers.Count() != wanted)'
+new = 'if (false)'
+
+[[break]]
+name = "C15: any width"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '!recipe.ChamberWidth.Contains(inside.Width) || '
+new = ''
+
+[[break]]
+name = "C15: any height"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '|| !recipe.ChamberHeight.Contains(inside.Height)'
+new = ''
+
+[[break]]
+name = "C15: too far left"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'inside.X < slot + recipe.SlotMargin || '
+new = ''
+
+[[break]]
+name = "C15: too far right"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' || inside.Right >= slot + recipe.SlotWidth - recipe.SlotMargin'
+new = ''
+
+[[break]]
+name = "C15: too low"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '|| inside.Y < rows.Least '
+new = ''
+
+[[break]]
+name = "C15: too high"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' || inside.Top > rows.Most'
+new = ''
+
+[[break]]
+name = "C16: ledges only"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1))'
+new = ''
+
+[[break]]
+name = "C16: floors only"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'chamber.Ledges.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1))'
+new = 'new[] { new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1) }'
+
+[[break]]
+name = "C17: a hole made by a way is a fault"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && !plan.Ways.Exists(way => way.Space.Contains(spot))'
+new = ''
+
+[[break]]
+name = "C18: out of reach counts"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && IsAtHand(find))'
+new = ')'
+
+[[break]]
+name = "C18: far away counts"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'FromStart(find.Spot.X) <= recipe.NearColumns && '
+new = ''
+
+[[break]]
+name = "C19: a shut entrance counts"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '&& !SpotsOf(entrance).Any(spot => world[spot].IsSolid)'
+new = ''
+
+[[break]]
+name = "C19: any distance"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'recipe.EntranceFromStart.Contains(FromStart(entrance.X)) && recipe.EntranceFromStart.Contains(FromStart(entrance.Right))'
+new = 'true'
+
+[[break]]
+name = "C20: stretches need not be flat"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '&& Enumerable.Range(stretch.X, stretch.Width).All(x => plan.Surface[x] == stretch.Y)'
+new = ''
+
+[[break]]
+name = "C20: stretches near the start count"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '&& FromStart(stretch.X) > recipe.MobStretchFromStart && FromStart(stretch.Right) > recipe.MobStretchFromStart'
+new = ''
+
+[[break]]
+name = "C20: short stretches count"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'stretch.Width >= recipe.MobStretchWidth.Least'
+new = 'true'
+
+[[break]]
+name = "C20: beds of anything count"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = '&& SpotsOf(bed).All(spot => world[spot].Kind == BlockKind.Silt)'
+new = ''
+
+[[break]]
+name = "C20: beds of any size count"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'bed.Width >= recipe.SiltWidth.Least && bed.Height >= recipe.SiltDepth'
+new = 'true'
+
+[[break]]
+name = "C20: stretches forgotten"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'stretches >= recipe.MobStretches && '
+new = ''
+
+[[break]]
+name = "C20: beds forgotten"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'beds >= recipe.SiltBeds.Least'
+new = 'true'
+
+[[break]]
+name = "C20: pipes in one chamber"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && chambers >= recipe.PipeChambers.Least'
+new = ''
+
+[[break]]
+name = "C21: handmade places too"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = ' && !plan.Reserved.Exists(place => place.Contains(spot))'
+new = ''
+
+[[break]]
+name = "C05: inside a Block"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'find.Kind != FindKind.StreetLamp && world[spot].IsSolid'
+new = 'find.Kind == FindKind.Start && world[spot].IsSolid'
+
+[[break]]
+name = "C05: two in one Spot"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'if (!taken.Add(spot))'
+new = 'if (!taken.Add(spot) && find.Kind == FindKind.Start)'
+
+[[break]]
+name = "C05: only the lowest cell of a tree"
+file = "game/Assets/Lantern/Rules/Making/WorldCheck.cs"
+old = 'new Area(find.Spot.X, find.Spot.Y, 1, find.Size)'
+new = 'new Area(find.Spot.X, find.Spot.Y, 1, 1)'
+
+[[break]]
+name = "anything becomes a platform"
+file = "game/Assets/Lantern/Rules/Placing.cs"
+old = 'shape == BlockShape.Platform && kind != BlockKind.Timber'
+new = 'shape == BlockShape.Platform && kind == BlockKind.None'
+
+[[break]]
+name = "a platform needs an empty Spot"
+file = "game/Assets/Lantern/Rules/Body.cs"
+old = 'if (shape == BlockShape.Platform)'
+new = 'if (shape > BlockShape.Platform)'
