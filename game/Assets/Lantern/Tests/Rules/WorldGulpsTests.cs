@@ -70,6 +70,46 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        [Test]
+        public void AHopStaysAsItWasWhenABlockChangesBesideIt()
+        {
+            var mob = new MobState(MobKind.Gulp, 166, Ground + 0.5f, true, Swallowed.FlowerBed).Doing(MobAct.Hops, 0, 168, Ground + 0.5f);
+            Hop hop = Hop.Of(truth, mob);
+            Body[] before = Enumerable.Range(0, 11).Select(i => hop.At(hop.Seconds * i / 10)).ToArray();
+            truth[new Spot(166, Ground + 2)] = new Block(BlockKind.Stone);
+            CollectionAssert.AreEqual(before, Enumerable.Range(0, 11).Select(i => hop.At(hop.Seconds * i / 10)));
+            Assert.Less(Hop.Of(truth, mob).High, hop.High, "One made now is another: so keep the first.");
+        }
+
+        [Test]
+        public void WhenItsWayIsNoLongerFreeEverybodySeesItFallFromThere()
+        {
+            Pc reed = Joined(1);
+            Mob kind = Mob.Of(MobKind.Gulp);
+            var hopping = new Hopping(kind, new Spot(165, Ground));
+            int id = Mobs.Add(new MobState(MobKind.Gulp, hopping.Body.X, hopping.Body.Y, true, Swallowed.FlowerBed));
+            void Say(MobAct act, Spot to)
+            {
+                Body aim = kind.BodyAt(to);
+                Mobs.Set(id, Mobs[id].At(hopping.Body.X, hopping.Body.Y, true).Doing(act, now, aim.X, aim.Y));
+            }
+            Assert.IsTrue(hopping.Start(truth, new Spot(167, Ground)));
+            Say(MobAct.Hops, hopping.Now.To);
+            hopping.Passes(truth, 0.05);
+            for (int y = Ground; y < Ground + 6; y++)
+                truth[new Spot(167, y)] = new Block(BlockKind.Stone);
+            Assert.AreEqual(HopStep.Stopped, hopping.Passes(truth, 0.3));
+            Spot stopped = hopping.At;
+            Assert.IsTrue(hopping.Start(truth, MobWalking.Way(truth, kind, stopped, reed.Body).Next));
+            Say(MobAct.Hops, hopping.Now.To);
+            Play(1);
+
+            MobState seen = reed.Guest.Mobs[id];
+            Hop fall = Hop.Of(reed.Guest.World, seen);
+            Assert.AreEqual((stopped, new Spot(165, Ground)), (fall.From, fall.To));
+            Assert.Greater(stopped.Y, Ground);
+        }
+
         // ---- Bees
 
         private Func<int, Body?> Standing(params int[] fallen) => player =>

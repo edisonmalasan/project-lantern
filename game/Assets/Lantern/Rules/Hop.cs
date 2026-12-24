@@ -95,7 +95,10 @@ namespace Lantern.Rules
             arrives = Math.Min(arc.Rises + across, arc.Seconds);
         }
 
-        /// <summary>The hop of a Mob that Hops, as the Host said it.</summary>
+        /// <summary>
+        /// The hop of a Mob that Hops, as the Host said it. Make it once, when that act is heard of, and keep it: made
+        /// anew in every picture it would jump when somebody digs or places beside it meanwhile.
+        /// </summary>
         public static Hop Of(World world, MobState mob)
         {
             Mob its = Mob.Of(mob.Kind);
