@@ -11,6 +11,9 @@ namespace Lantern.Rules
     {
         public const int MostPlayers = 4;
 
+        /// <summary>His number among all bosses, in what Host and Guests tell each other. Never change it.</summary>
+        public const int Number = 1;
+
         /// <summary>Alone, in Normal, without the Clapper.</summary>
         public const int Health = 1050;
 

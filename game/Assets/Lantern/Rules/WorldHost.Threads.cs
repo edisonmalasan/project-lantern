@@ -169,6 +169,8 @@ namespace Lantern.Rules
                 foreach (Guest guest in Everybody())
                     guest.Send(message);
                 Pulled?.Invoke(end, asked.Player);
+                if (friend != null)
+                    EndSnaresOn(end.Id, SnareEnd.Freed, asked.Player);
             }
             Finish(asked, refusal);
         }

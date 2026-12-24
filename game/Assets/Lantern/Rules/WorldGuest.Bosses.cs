@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    // What the Host says of bosses, and choosing a card of a beaten one.
+    public sealed partial class WorldGuest
+    {
+        private readonly Dictionary<int, BossState> bosses = new Dictionary<int, BossState>();
+        private readonly Dictionary<int, BossAttack> attacks = new Dictionary<int, BossAttack>();
+        private readonly Dictionary<int, BossSnare> snares = new Dictionary<int, BossSnare>();
+
+        /// <summary>All bosses by their numbers.</summary>
+        public IReadOnlyDictionary<int, BossState> Bosses => bosses;
+
+        /// <summary>The last attack of each boss, until the next one or until it is broken off. It may have run out.</summary>
+        public IReadOnlyDictionary<int, BossAttack> Attacks => attacks;
+
+        /// <summary>Who is held fast by which boss.</summary>
+        public IReadOnlyDictionary<int, BossSnare> Snares => snares;
+
+        /// <summary>
+        /// This boss attacks. Make the attack now, before any Block changes. An older one is over. Not said while the ground
+        /// of its place has not all arrived.
+        /// </summary>
+        public event Action<int, BossAttack> BossAttacks;
+
+        /// <summary>This attack is broken off: nothing of it warns or hurts any longer.</summary>
+        public event Action<int, BossAttack> BossAttackOver;
+
+        /// <summary>One wave or ring of the attack that runs is shoved away.</summary>
+        public event Action<int, int> BossPartGone;
+
+        public event Action<int, BossSnare> Snared;
+
+        /// <summary>This player is no longer snared by this boss, why, and who freed them, if somebody did.</summary>
+        public event Action<int, int, SnareEnd, int?> SnareOver;
+
+        /// <summary>For the line after a lost fight.</summary>
+        public event Action<int, BossLoss> BossLost;
+
+        /// <summary>Chooses one of the cards that lie open in Gifts. The weapon comes when the Host has said so.</summary>
+        public Refusal ChooseCard(ItemKind card, Body player)
+        {
+            if (!IsIn || !character.Gifts.Cards.Contains(card))
+                return Refusal.NothingThere;
+            Ask(MessageKind.ChooseCard, player, writer => writer.Write((ushort)card));
+            return Refusal.None;
+        }
+
+        // Whether it was about bosses.
+        private bool HearOfBosses(MessageKind kind, BinaryReader reader)
+        {
+            if (kind != 0)
+                return false;
+            switch (kind)
+            {
+                case MessageKind.Boss:
+                {
+                    BossState state = Messages.ReadAll(reader, Messages.ReadBoss);
+                    bosses[state.Boss] = state;
+                    return true;
+                }
+                case MessageKind.BossAttack:
+                {
+                    (int boss, BossAttack attack) = Messages.ReadAll(reader, r => (r.ReadUInt16(), Messages.ReadBossAttack(r)));
+                    attacks.Remove(boss);
+                    if (!bosses.TryGetValue(boss, out BossState there) || !HasGroundOf(there.Place))
+                        return true;
+                    attacks[boss] = attack;
+                    BossAttacks?.Invoke(boss, attack);
+                    return true;
+                }
+                case MessageKind.BossAttackOver:
+                {
+                    (int boss, int number) = Messages.ReadAll(reader, r => (r.ReadUInt16(), r.ReadInt32()));
+                    if (attacks.TryGetValue(boss, out BossAttack attack) && attack.Number == number)
+                    {
+                        attacks.Remove(boss);
+                        BossAttackOver?.Invoke(boss, attack);
+                    }
+                    return true;
+                }
+                case MessageKind.BossPartGone:
+                {
+                    (int boss, int number, int part) = Messages.ReadAll(reader, r => (r.ReadUInt16(), r.ReadInt32(), r.ReadByte()));
+                    if (attacks.TryGetValue(boss, out BossAttack attack) && attack.Number == number)
+                        BossPartGone?.Invoke(boss, part);
+                    return true;
+                }
+                case MessageKind.Snared:
+                {
+                    (int boss, BossSnare snare) = Messages.ReadAll(reader, r =>
+                        (r.ReadUInt16(), new BossSnare(r.ReadInt32(), Messages.ReadTime(r))));
+                    snares[boss] = snare;
+                    Snared?.Invoke(boss, snare);
+                    return true;
+                }
+                case MessageKind.SnareOver:
+                {
+                    (int boss, int player, SnareEnd how, int? by) = Messages.ReadAll(reader, ReadSnareOver);
+                    if (snares.Remove(boss))
+                        SnareOver?.Invoke(boss, player, how, by);
+                    return true;
+                }
+                case MessageKind.BossLost:
+                {
+                    (int boss, BossLoss loss) = Messages.ReadAll(reader, r => (r.ReadUInt16(), Messages.ReadBossLoss(r)));
+                    BossLost?.Invoke(boss, loss);
+                    return true;
+                }
+                default:
+                    return false;
+            }
+        }
+
+        private static (int, int, SnareEnd, int?) ReadSnareOver(BinaryReader reader)
+        {
+            int boss = reader.ReadUInt16(), player = reader.ReadInt32();
+            var how = (SnareEnd)Messages.ReadUpTo(reader, (int)SnareEnd.Over);
+            if (how == 0)
+                throw new InvalidDataException("It is over, and not why.");
+            bool isFreed = PackedRecord.ReadYesOrNo(reader);
+            int by = reader.ReadInt32();
+            return (boss, player, how, isFreed ? by : (int?)null);
+        }
+
+        // The Host's own player has all of it.
+        private bool HasGroundOf(Area place)
+        {
+            if (Ground == null)
+                return true;
+            Chunk first = Chunk.Of(new Spot(place.X, place.Y)), last = Chunk.Of(new Spot(place.Right, place.Top));
+            for (int x = first.X; x <= last.X; x++)
+                for (int y = first.Y; y <= last.Y; y++)
+                    if (!Ground.Has(new Chunk(x, y)))
+                        return false;
+            return true;
+        }
+    }
+}
