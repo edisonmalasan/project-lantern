@@ -56,7 +56,7 @@ namespace Lantern.Tests.Rules
                 foreach (Spot spot in SpotsOf(house))
                 {
                     bool isSide = spot.X == house.X || spot.X == house.Right;
-                    BlockKind expected = spot.Y == 85 || isSide && spot.Y >= 83 ? BlockKind.Timber : BlockKind.None;
+                    BlockKind expected = spot.Y == 85 || isSide && spot.Y >= 83 ? BlockKind.HouseTimber : BlockKind.None;
                     if (spot.Y == 80)
                         Assert.IsTrue(IsSolid(spot.X, spot.Y), "the ground is its floor");
                     else

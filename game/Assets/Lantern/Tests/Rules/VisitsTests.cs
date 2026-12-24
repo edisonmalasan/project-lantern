@@ -47,7 +47,9 @@ namespace Lantern.Tests.Rules
 
         private static int Stones(SavedWorld world)
         {
-            int count = 0;
+            int count = world.Objects.All.Where(it => it.Chest != null)
+                .SelectMany(it => Enumerable.Range(0, Chest.Places).Select(place => it.Chest[place]))
+                .Where(stack => stack.Kind == ItemKind.Stone).Sum(stack => stack.Count);
             for (int y = 0; y < 35; y++)
                 for (int x = 0; x < 40; x++)
                     if (world.World[new Spot(x, y)].Kind == BlockKind.Stone)
@@ -262,7 +264,9 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(harbour, Evening);
             string name = harbour.Id.ToString("N") + ".world";
-            byte[] whole = disk.Files[name].Take(disk.Files[name].Length - 4).ToArray();
+            // Behind the visits: the sky from row 0, no objects, no Plan.
+            var end = new byte[2 + 4 + 1];
+            byte[] whole = disk.Files[name].Take(disk.Files[name].Length - 4 - end.Length).ToArray();
             // Two ids, how long the packed character is, and the character.
             byte[] entry = whole.Skip(whole.Length - 16 - 16 - 4 - visitor.Pack().Length).ToArray();
             int count = whole.Length - entry.Length - 2;
@@ -274,10 +278,10 @@ namespace Lantern.Tests.Rules
             broken[broken.Length - 20] ^= 1;
             foreach (byte[] bytes in new[] { twice, broken })
             {
-                disk.Files[name] = Closed(bytes);
+                disk.Files[name] = Closed(bytes.Concat(end).ToArray());
                 Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(harbour.Id));
             }
-            disk.Files[name] = Closed(whole);
+            disk.Files[name] = Closed(whole.Concat(end).ToArray());
             Assert.AreEqual(harbour.Id, new Saves(disk).OpenWorld(harbour.Id).It.Id);
         }
 
@@ -593,7 +597,7 @@ namespace Lantern.Tests.Rules
         public void WhoPlaysElsewhereAfterACrashGainsOrLosesAtMostWhatWasNotSaved([Range(1, 40)] int seed) => new Evenings(seed, true).Play();
 
         /// <summary>
-        /// A Host and a Guest who dig, place, save, leave and crash at any moment, and always come back. Everything
+        /// A Host and a Guest who dig, place, share a chest, save, leave and crash at any moment, and always come back. Everything
         /// either PC knows after a crash comes from its disk.
         /// </summary>
         private sealed class Evenings
@@ -622,6 +626,8 @@ namespace Lantern.Tests.Rules
                 this.maybeElsewhere = maybeElsewhere;
                 SavedWorld world = NewWorld("Old Harbour"), own = NewWorld("Own");
                 SavedCharacter wren = NewCharacter("Wren", 3), reed = NewCharacter("Reed", 5);
+                foreach (SavedWorld one in new[] { world, own })
+                    one.Objects.Put(new WorldObject(ObjectKind.Chest, new Spot(20, 20)));
                 (harbourId, hostId, guestId, ownId) = (world.Id, wren.Id, reed.Id, own.Id);
                 hostsDisk = new PretendDisk();
                 new Saves(hostsDisk).Save(world, Evening);
@@ -693,7 +699,7 @@ namespace Lantern.Tests.Rules
                             Join();
                             break;
                         default:
-                            MoveAStone(random.Next(3) == 0 ? host : visitor, harbour.World);
+                            MoveStones(random.Next(3) == 0 ? host : visitor, harbour);
                             break;
                     }
                 }
@@ -754,7 +760,7 @@ namespace Lantern.Tests.Rules
                 SavedWorld own = saves.OpenWorld(ownId).It;
                 own.Visits.Enter(character, Guid.NewGuid());
                 for (int i = random.Next(5); i > 0; i--)
-                    MoveAStone(character, own.World);
+                    MoveStones(character, own);
                 saves.Save(character, own, Evening);
                 guestsFiles = disk.Files;
             }
@@ -795,7 +801,7 @@ namespace Lantern.Tests.Rules
                 {
                     saver.Ask();
                     saver.Continue(Evening, 1);
-                    MoveAStone(host, harbour.World);
+                    MoveStones(host, harbour);
                 }
                 Saving last = asksFirst ? saver.Ask() : null;
                 harbour.Visits.Leave(hostId);
@@ -857,7 +863,44 @@ namespace Lantern.Tests.Rules
                 guestsFiles = guestsDisk.AfterPowerCut[random.Next(guestsDisk.AfterPowerCut.Count)];
             }
 
-            private void MoveAStone(SavedCharacter character, World world)
+            private void MoveStones(SavedCharacter character, SavedWorld world)
+            {
+                int before = Stones(character);
+                if (random.Next(3) == 0)
+                    UseTheChest(character.Bag, world.Objects[new Spot(20, 20)].Chest);
+                else
+                    DigOrPlace(character, world.World);
+                if (character == visitor)
+                {
+                    int moved = Math.Abs(Stones(character) - before);
+                    fromHostsFile += moved;
+                    fromGuestsFile += moved;
+                    fromHeard += moved;
+                }
+            }
+
+            /// <summary>A whole stack or half of one, into the chest or out of it.</summary>
+            private void UseTheChest(Bag bag, Chest chest)
+            {
+                Place[] inBag = Enumerable.Range(1, Bag.Places - 1).Where(i => bag[i].Kind == ItemKind.Stone).Select(Place.InBag).ToArray();
+                Place[] inChest = Enumerable.Range(0, Chest.Places).Where(i => chest[i].Kind == ItemKind.Stone).Select(Place.InChest).ToArray();
+                Place[] all = inBag.Concat(inChest).ToArray();
+                if (all.Length == 0)
+                    return;
+                Place from = all[random.Next(all.Length)];
+                Thing seen = from.IsInChest ? chest[from.Number].Thing : bag[from.Number].Thing;
+                if (random.Next(2) == 0)
+                {
+                    Assert.IsTrue(chest.Send(bag, from, seen));
+                    return;
+                }
+                Place to = from.IsInChest
+                    ? Place.InBag(Enumerable.Range(1, Bag.Places - 1).First(i => bag[i].IsNothing))
+                    : Place.InChest(Enumerable.Range(0, Chest.Places).First(i => chest[i].IsNothing));
+                Assert.IsTrue(chest.MoveHalf(bag, from, seen, to, null));
+            }
+
+            private void DigOrPlace(SavedCharacter character, World world)
             {
                 var spot = new Spot(random.Next(40), random.Next(10));
                 Block block = world[spot];
@@ -871,12 +914,6 @@ namespace Lantern.Tests.Rules
                     int place = Enumerable.Range(1, Bag.Places - 1).First(i => character.Bag[i].Kind == ItemKind.Stone);
                     Assert.IsTrue(character.Bag.Use(place, character.Bag[place].Thing));
                     world[spot] = block.Placed(BlockKind.Stone);
-                }
-                if (character == visitor)
-                {
-                    fromHostsFile++;
-                    fromGuestsFile++;
-                    fromHeard++;
                 }
             }
         }

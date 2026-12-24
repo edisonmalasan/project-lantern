@@ -40,6 +40,150 @@ namespace Lantern.Tests.Rules
                 Assert.Throws<ArgumentOutOfRangeException>(() => bag.Put(wrong, Of(Stone, 1)));
         }
 
+        // Worn tools
+
+        [Test]
+        public void ANewCharacterHasTheFirstThings()
+        {
+            Bag bag = Bag.ToStartWith();
+            Assert.AreEqual((Of(Hand, 1), Of(ItemKind.Lamp, 2)), (bag[1], bag[2]));
+            Assert.AreEqual(2, Enumerable.Range(0, Bag.Places).Count(place => !bag[place].IsNothing));
+            Assert.AreEqual(((Thing)ItemKind.ScrapPick, (Thing)ItemKind.Axe), (bag.Worn(Tool.Pick), bag.Worn(Tool.Axe)));
+            Assert.IsNull(bag.Worn(Tool.Hammer), "decision 45");
+            Assert.AreEqual((1, 1, 0), (bag.PowerOf(Tool.Pick), bag.PowerOf(Tool.Axe), bag.PowerOf(Tool.Hammer)));
+        }
+
+        [Test]
+        public void ABetterToolGoesOnByItselfAndTheOldOneIntoTheBag()
+        {
+            Bag bag = Bag.ToStartWith();
+            var red = new Thing(ItemKind.BellPick, colour: 3);
+            int before = bag.Version;
+
+            Assert.IsTrue(bag.Add(new Stack(red, 1)).IsNothing);
+
+            Assert.AreEqual(red, bag.Worn(Tool.Pick));
+            Assert.AreEqual(3, bag.PowerOf(Tool.Pick));
+            Assert.AreEqual((1, 0), (bag.CountOf(ItemKind.ScrapPick), bag.CountOf(ItemKind.BellPick)));
+            Assert.AreEqual((Thing)ItemKind.Axe, bag.Worn(Tool.Axe), "another tool");
+            Assert.AreNotEqual(before, bag.Version);
+            Assert.IsTrue(bag.Add(Of(ItemKind.SnipperHammer, 1)).IsNothing);
+            Assert.AreEqual((Thing)ItemKind.SnipperHammer, bag.Worn(Tool.Hammer), "the first one of its sort");
+        }
+
+        [Test]
+        public void AToolThatIsNoBetterGoesIntoTheBag()
+        {
+            Bag bag = Bag.ToStartWith();
+            bag.Add(Of(ItemKind.BellPick, 1));
+            bag.Add(Of(ItemKind.BellPick, 1));
+            bag.Add(Of(ItemKind.ScrapPick, 1));
+            Assert.AreEqual((Thing)ItemKind.BellPick, bag.Worn(Tool.Pick));
+            Assert.AreEqual((2, 1), (bag.CountOf(ItemKind.ScrapPick), bag.CountOf(ItemKind.BellPick)));
+        }
+
+        [Test]
+        public void OfSeveralBetterOnesOneGoesOn()
+        {
+            Bag bag = Bag.ToStartWith();
+            Assert.IsTrue(bag.Add(Of(ItemKind.BellPick, 3)).IsNothing);
+            Assert.AreEqual((3, 2, 1), (bag.PowerOf(Tool.Pick), bag.CountOf(ItemKind.BellPick), bag.CountOf(ItemKind.ScrapPick)));
+        }
+
+        /// <summary>With the first tools on.</summary>
+        private static Bag FullAndDressed()
+        {
+            Bag bag = Bag.ToStartWith();
+            for (int place = 1; place <= Last; place++)
+                bag.Put(place, Of(Stone, 999));
+            return bag;
+        }
+
+        [Test]
+        public void WithoutRoomForTheOldOneTheNewOneGoesWhereEveryThingGoes()
+        {
+            Bag bag = FullAndDressed();
+            int before = bag.Version;
+            Assert.AreEqual(Of(ItemKind.BellPick, 1), bag.Add(Of(ItemKind.BellPick, 1)), "nowhere");
+            Assert.AreEqual((1, before), (bag.PowerOf(Tool.Pick), bag.Version));
+
+            bag.Put(5, Of(ItemKind.BellPick, 1));
+            Assert.IsTrue(bag.Add(Of(ItemKind.BellPick, 1)).IsNothing);
+            Assert.AreEqual((1, 2), (bag.PowerOf(Tool.Pick), bag.CountOf(ItemKind.BellPick)));
+
+            bag.Put(6, Of(ItemKind.ScrapPick, 1));
+            Assert.IsTrue(bag.Add(Of(ItemKind.BellPick, 1)).IsNothing);
+            Assert.AreEqual((3, 2, 2), (bag.PowerOf(Tool.Pick), bag.CountOf(ItemKind.BellPick), bag.CountOf(ItemKind.ScrapPick)));
+
+            Assert.IsTrue(Full().Add(Of(ItemKind.BellPick, 1)).IsNothing, "Nothing is worn, so nothing needs room.");
+        }
+
+        [Test]
+        public void HoweverABetterToolComesItGoesOn()
+        {
+            var loose = new LooseItems();
+            Bag found = Bag.ToStartWith(), sent = Bag.ToStartWith(), took = Bag.ToStartWith();
+            Assert.AreEqual(1, loose.PickUp(loose.Add(Of(ItemKind.BellPick, 1)), found, 1, 0));
+            var chest = new Chest();
+            chest.Put(3, Of(ItemKind.BellPick, 1));
+            Assert.IsTrue(chest.Send(sent, Place.InChest(3), ItemKind.BellPick));
+            chest.Put(3, Of(ItemKind.BellPick, 1));
+            Assert.AreEqual(1, chest.TakeAll(took));
+            foreach (Bag bag in new[] { found, sent, took })
+                Assert.AreEqual((3, 1), (bag.PowerOf(Tool.Pick), bag.CountOf(ItemKind.ScrapPick)));
+        }
+
+        [Test]
+        public void APlayerPutsOnWhichTheyLike()
+        {
+            Bag bag = Bag.ToStartWith();
+            bag.Add(Of(ItemKind.BellPick, 1));
+            int at = Enumerable.Range(1, Last).First(place => bag[place].Kind == ItemKind.ScrapPick);
+            bag.Mark(at, ItemKind.ScrapPick, true);
+            int before = bag.Version;
+
+            Assert.IsTrue(bag.Wear(at, ItemKind.ScrapPick));
+
+            Assert.AreEqual(1, bag.PowerOf(Tool.Pick));
+            Assert.AreEqual(Of(ItemKind.BellPick, 1), bag[at], "They change places.");
+            Assert.IsFalse(bag.IsFavourite(at), "It was the other one that they marked.");
+            Assert.AreNotEqual(before, bag.Version);
+            bag.Put(at, Of(ItemKind.SnipperHammer, 1));
+            Assert.IsTrue(bag.Wear(at, ItemKind.SnipperHammer));
+            Assert.IsTrue(bag[at].IsNothing);
+        }
+
+        [Test]
+        public void OneOfAStackIsPutOnIfThereIsRoomForTheOldOne()
+        {
+            Bag bag = FullAndDressed();
+            bag.Put(9, Of(ItemKind.BellPick, 3), true);
+            int before = bag.Version;
+            Assert.IsFalse(bag.Wear(9, ItemKind.BellPick));
+            Assert.AreEqual((1, Of(ItemKind.BellPick, 3), before), (bag.PowerOf(Tool.Pick), bag[9], bag.Version));
+
+            bag.Put(20, default);
+            Assert.IsTrue(bag.Wear(9, ItemKind.BellPick));
+            Assert.AreEqual((3, Of(ItemKind.BellPick, 2), Of(ItemKind.ScrapPick, 1)), (bag.PowerOf(Tool.Pick), bag[9], bag[20]));
+            Assert.IsTrue(bag.IsFavourite(9), "The rest is still one.");
+        }
+
+        [Test]
+        public void WhatIsNoToolOrNotThereIsNotPutOn()
+        {
+            Bag bag = Bag.ToStartWith();
+            bag.Put(9, Of(ItemKind.ScrapPick, 1));
+            bag.Put(10, Of(ItemKind.BellPick, 1));
+            int before = bag.Version;
+            Assert.IsFalse(bag.Wear(1, Hand));
+            Assert.IsFalse(bag.Wear(9, ItemKind.BellPick), "Something else is there by now.");
+            Assert.IsFalse(bag.Wear(9, ItemKind.ScrapPick), "They wear the same.");
+            Assert.IsFalse(bag.Wear(11, null));
+            foreach (int wrong in new[] { Bag.ToolPlace, -1, Bag.Places, int.MaxValue, int.MinValue })
+                Assert.IsFalse(bag.Wear(wrong, ItemKind.BellPick));
+            Assert.AreEqual((1, before), (bag.PowerOf(Tool.Pick), bag.Version));
+        }
+
         // Adding
 
         [Test]

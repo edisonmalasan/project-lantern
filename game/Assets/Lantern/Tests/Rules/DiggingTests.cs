@@ -17,6 +17,9 @@ namespace Lantern.Tests.Rules
         [TestCase(BlockKind.BrassOre, true, true)]
         [TestCase(BlockKind.HardStone, false, true)]
         [TestCase(BlockKind.ColdIronOre, false, true)]
+        [TestCase(BlockKind.HouseTimber, true, true)]
+        [TestCase(BlockKind.Brick, true, true)]
+        [TestCase(BlockKind.Glass, true, true)]
         public void TheFirstPickAndTheThreadKnowWhatABlockIsMadeOf(BlockKind kind, bool firstPickDigs, bool threadHolds)
         {
             Assert.AreEqual(firstPickDigs, Digging.SecondsFor(new Block(kind), 1) != null);
@@ -84,6 +87,9 @@ namespace Lantern.Tests.Rules
         [TestCase(BlockKind.BrassOre, 1)]
         [TestCase(BlockKind.HardStone, 3)]
         [TestCase(BlockKind.ColdIronOre, 3)]
+        [TestCase(BlockKind.HouseTimber, 1)]
+        [TestCase(BlockKind.Brick, 1)]
+        [TestCase(BlockKind.Glass, 1)]
         public void EveryKindHasItsHardness(BlockKind kind, int? hardness) => Assert.AreEqual(hardness, Digging.HardnessOf(kind));
 
         [Test]

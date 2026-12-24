@@ -27,6 +27,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatNoItemPlacesIsNotPlaced()
+        {
+            foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
+            {
+                bool isBuiltWith = kind != BlockKind.None && kind != BlockKind.Frame && kind != BlockKind.HouseTimber;
+                Assert.AreEqual(isBuiltWith ? Refusal.None : Refusal.CannotBePlaced, Place(Floor(), OnTheFloor, kind), kind.ToString());
+            }
+        }
+
+        [Test]
         public void APlatformMayGoWhereSomebodyStandsBecauseEverybodyPassesThroughIt()
         {
             var others = new[] { new Body(12.5f, 10.4f, 0.8f, 0.8f) };

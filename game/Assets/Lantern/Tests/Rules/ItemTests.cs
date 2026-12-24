@@ -12,7 +12,7 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(
                 new[] { "None=0", "Stone=1", "Rubble=2", "Silt=3", "Timber=4", "BrassOre=5", "Lamp=6", "StrayHand=7",
-                    "HardStone=8", "ColdIronOre=9", "FlatStone=10", "CandleWax=11", "BedSpring=12", "LampOil=13", "Lampcap=14", "Scrap=15", "SnipperIron=16", "LeadPipe=17", "SiltPearl=18", "PaperWing=19", "Button=20", "Felt=21", "ThreadWax=22", "BellBronze=23", "Workbench=24", "Platform=25", "Springbow=26", "PocketCandle=27", "WalkingKettle=28", "NineSkips=29", "Chest=30", "Door=31", "Table=32", "Chair=33", "Bed=34", "PracticeDummy=35", "Forge2=36", "BrassBar=37", "Glass=38", "Brick=39", "Hook=40", "LampPost=41", "PaperLantern=42", "PearlLamp=43", "SnipperAxe=44", "SnipperHammer=45", "RopeShot=46", "BellPick=47", "Popper=48", "DinnerBell=49", "StreetLamp=52", "LowNote=53", "GrumpyBox=54", "FeltSoles=55", "SecondKnot=56", "SpareFuse=57" },
+                    "HardStone=8", "ColdIronOre=9", "FlatStone=10", "CandleWax=11", "BedSpring=12", "LampOil=13", "Lampcap=14", "Scrap=15", "SnipperIron=16", "LeadPipe=17", "SiltPearl=18", "PaperWing=19", "Button=20", "Felt=21", "ThreadWax=22", "BellBronze=23", "Workbench=24", "Platform=25", "Springbow=26", "PocketCandle=27", "WalkingKettle=28", "NineSkips=29", "Chest=30", "Door=31", "Table=32", "Chair=33", "Bed=34", "PracticeDummy=35", "Forge2=36", "BrassBar=37", "Glass=38", "Brick=39", "Hook=40", "LampPost=41", "PaperLantern=42", "PearlLamp=43", "SnipperAxe=44", "SnipperHammer=45", "RopeShot=46", "BellPick=47", "Popper=48", "DinnerBell=49", "ScrapPick=50", "Axe=51", "StreetLamp=52", "LowNote=53", "GrumpyBox=54", "FeltSoles=55", "SecondKnot=56", "SpareFuse=57" },
                 Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Select(kind => $"{kind}={(int)kind}").ToArray());
         }
 
@@ -35,7 +35,7 @@ namespace Lantern.Tests.Rules
         {
             foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
             {
-                if (kind == BlockKind.None || kind == BlockKind.Frame)
+                if (kind == BlockKind.None || kind == BlockKind.Frame || kind == BlockKind.HouseTimber)
                     continue;
                 Stack given = Item.Dug(new Block(kind));
                 Assert.AreEqual(1, given.Count, kind.ToString());
@@ -44,11 +44,37 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheWallOfAHouseGivesTimber()
+        {
+            Assert.AreEqual(new Stack(ItemKind.Timber, 1), Item.Dug(new Block(BlockKind.HouseTimber)));
+            Assert.AreEqual(new Stack(ItemKind.Timber, 1), Item.Dug(new Block(BlockKind.HouseTimber).Turned(Sickness.Crumble)));
+        }
+
+        [Test]
         public void ShapeAndMarksDoNotChangeWhatABlockGives()
         {
             Block sick = default(Block).Placed(BlockKind.Silt, BlockShape.RisesLeft).Turned(Sickness.Hush).Switched(true);
 
             Assert.AreEqual(new Stack(ItemKind.Silt, 1), Item.Dug(sick));
+        }
+
+        [Test]
+        public void APlatformGivesAPlatformAndNotItsTimber()
+        {
+            Block platform = default(Block).Placed(BlockKind.Timber, BlockShape.Platform);
+            Assert.AreEqual(new Stack(ItemKind.Platform, 1), Item.Dug(platform.Turned(Sickness.Hush)));
+            Assert.AreEqual(new Stack(ItemKind.Timber, 1), Item.Dug(default(Block).Placed(BlockKind.Timber, BlockShape.Half)));
+            Assert.AreEqual((BlockKind.Timber, BlockShape.Platform), (Item.Of(ItemKind.Platform).Block, Item.Of(ItemKind.Platform).Shape));
+            Assert.AreEqual(BlockShape.Full, Item.Of(ItemKind.Timber).Shape);
+        }
+
+        [Test]
+        public void ToolsAndHowGoodTheyAre()
+        {
+            Assert.AreEqual(
+                "SnipperAxe Axe 2, SnipperHammer Hammer 2, BellPick Pick 3, ScrapPick Pick 1, Axe Axe 1",
+                string.Join(", ", Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Select(Item.Of).Where(item => item.Tool != Tool.None || item.Power != 0)
+                    .Select(item => $"{item.Kind} {item.Tool} {item.Power}")));
         }
 
         [Test]

@@ -152,8 +152,8 @@ new = 'bool open = !block.CarriesFeet;'
 [[break]]
 name = "what glows takes what air takes"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'open || glows > 0 ? Air : Solid'
-new = 'open ? Air : Solid'
+old = '|| glows > 0 ? Air : Solid'
+new = '? Air : Solid'
 
 [[break]]
 name = "daylight is born only in open air"

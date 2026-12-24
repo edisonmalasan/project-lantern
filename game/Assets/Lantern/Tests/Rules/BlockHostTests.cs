@@ -39,6 +39,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheAnswerSaysThatAPlatformCameOut()
+        {
+            world[Ground] = default(Block).Placed(BlockKind.Timber, BlockShape.Platform);
+            BlockAnswer placed = host.Decide(Wick, Place(6, BlockKind.Timber, BlockShape.Half), Player, Nobody);
+            Assert.AreEqual((Refusal.None, BlockKind.None, BlockShape.Full), (placed.Refusal, placed.CameOut, placed.CameOutShape));
+
+            BlockAnswer answer = host.Decide(Wick, BlockRequest.Dig(7, Ground, Player.X, Player.Y, 1, world[Ground]), Player, Nobody);
+            Assert.AreEqual((BlockKind.Timber, BlockShape.Platform), (answer.CameOut, answer.CameOutShape));
+        }
+
+        [Test]
         public void AYesToAPlacingPutsThePlayersOwnBlockThere()
         {
             BlockAnswer answer = host.Decide(Wick, Place(7, BlockKind.Timber, BlockShape.Half), Player, Nobody);
@@ -258,6 +269,52 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void APipeMouthIsShutWithABlockAndThereAgainWhenItIsDugOut()
+        {
+            var wall = new Spot(13, 10);
+            world[wall] = new Block(BlockKind.Stone);
+            var objects = new WorldObjects(world);
+            objects.Put(new WorldObject(ObjectKind.PipeMouth, Free));
+            var loose = new LooseItems();
+            host = new BlockHost(world, objects, loose);
+
+            Assert.AreEqual(Refusal.None, host.Decide(Wick, Place(1), Player, Nobody).Refusal);
+            var mouth = new PipeMouth(Free, looksRight: false);
+            Assert.IsTrue(PipeMouths.IsShut(world, mouth));
+            Assert.AreEqual(Refusal.Protected, host.Decide(Wick, BlockRequest.Dig(2, wall, Player.X, Player.Y, 1, world[wall]), Player, Nobody).Refusal);
+
+            Assert.AreEqual(Refusal.None, host.Decide(Wick, BlockRequest.Dig(3, Free, Player.X, Player.Y, 1, world[Free]), Player, Nobody).Refusal);
+            Assert.IsFalse(PipeMouths.IsShut(world, mouth));
+            Assert.AreEqual(ObjectKind.PipeMouth, objects[Free].Kind);
+            Assert.AreEqual(new Stack(ItemKind.Stone, 1), loose[loose.Ids.Single()], "only the Block");
+        }
+
+        [Test]
+        public void NoBlockGoesInFrontOfADownpipeThatLeansOutNorIntoItsMouth()
+        {
+            world[new Spot(13, 10)] = new Block(BlockKind.Stone);
+            var objects = new WorldObjects(world);
+            objects.Put(new WorldObject(ObjectKind.PipeMouth, Free));
+            host = new BlockHost(world, objects, new LooseItems());
+            var mouth = new PipeMouth(Free, looksRight: false);
+            Body[] leaning = { PipeMouths.LeaningOut(mouth) };
+            int number = 0;
+            Refusal Put(Spot spot, BlockKind kind, BlockShape shape, Body[] others) =>
+                host.Decide(Wick, BlockRequest.Place(++number, spot, Player.X, Player.Y, kind, shape), Player, others).Refusal;
+
+            foreach (Spot spot in new[] { mouth.At, mouth.Front })
+            {
+                Assert.AreEqual(Refusal.SomebodyThere, Put(spot, BlockKind.Stone, BlockShape.Full, leaning), spot.ToString());
+                Assert.AreEqual(Refusal.None, Put(spot, BlockKind.Timber, BlockShape.Platform, leaning), $"a Platform at {spot}");
+                world[spot] = default;
+                Assert.AreEqual(Refusal.None, Put(spot, BlockKind.Stone, BlockShape.Full, Nobody), $"{spot}, when it is in the pipe");
+                world[spot] = default;
+                Assert.AreEqual(Refusal.None, Put(spot, BlockKind.Timber, BlockShape.Platform, Nobody), $"a Platform at {spot}, when it is in the pipe");
+                world[spot] = default;
+            }
+        }
+
+        [Test]
         public void SomebodyElseInTheSpotStopsAPlacing()
         {
             var there = new Body(12.5f, 10.4f, 0.8f, 0.8f);
@@ -270,7 +327,8 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(
                 new[] { "None=0", "TooFar=1", "Protected=2", "NothingThere=3", "PickTooWeak=4", "Taken=5", "NothingToHoldOn=6",
-                    "SomebodyThere=7", "CannotBePlaced=8", "Changed=9", "AlreadyAnswered=10" },
+                    "SomebodyThere=7", "CannotBePlaced=8", "Changed=9", "AlreadyAnswered=10",
+                    "NotEmpty=11", "NotInTheBag=12" },
                 Enum.GetValues(typeof(Refusal)).Cast<Refusal>().Select(value => $"{value}={(int)value}").ToArray());
         }
 

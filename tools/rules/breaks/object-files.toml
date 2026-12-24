@@ -1,0 +1,675 @@
+# How objects are saved and sent, worn tools, and platforms (#59). How this works: tools/break_rules.py
+
+# The objects of one Chunk as bytes
+
+[[break]]
+name = "their order is left to chance"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'objects.OrderBy(it => it.Spot.Y).ThenBy(it => it.Spot.X)'
+new = 'objects.OrderByDescending(it => it.Spot.Y).ThenBy(it => it.Spot.X)'
+
+[[break]]
+name = "Guests are told who placed it"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'withNames && it.PlacedBy'
+new = 'it.PlacedBy'
+
+[[break]]
+name = "nobody is told that it is open"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = '(it.IsOpen ? Open : 0)'
+new = '0'
+
+[[break]]
+name = "what is in a chest is not written"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'it.Chest.Pack()'
+new = 'new Chest().Pack()'
+
+[[break]]
+name = "damage goes unseen"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'length < 0 || BitConverter.ToUInt32(packed, length) != PackedBag.CheckNumber(packed, length)'
+new = 'length < 0'
+
+[[break]]
+name = "any letter"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'if (reader.ReadByte() != Mark)'
+new = 'if (reader.ReadByte() == 0)'
+
+[[break]]
+name = "any version"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'if (version != Version)'
+new = 'if (version == 0)'
+
+[[break]]
+name = "in any order"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'if (at < last)'
+new = 'if (false)'
+
+[[break]]
+name = "more than it says"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'if (reader.BaseStream.Position != length)'
+new = 'if (false)'
+
+[[break]]
+name = "an odd thing ends the game"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = ' when (wrong is ArgumentException or EndOfStreamException)'
+new = ' when (wrong is EndOfStreamException)'
+
+[[break]]
+name = "a short one ends the game"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = ' when (wrong is ArgumentException or EndOfStreamException)'
+new = ' when (wrong is ArgumentException)'
+
+[[break]]
+name = "a column of the next Chunk"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'x >= Chunk.Size || y >= Chunk.Size'
+new = 'y >= Chunk.Size'
+
+[[break]]
+name = "a row of the next Chunk"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'x >= Chunk.Size || y >= Chunk.Size'
+new = 'x >= Chunk.Size'
+
+[[break]]
+name = "a mark nobody knows"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = ' || marks > EveryMark'
+new = ''
+
+[[break]]
+name = "an open pot"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'isOpen && kind != ObjectKind.Door || '
+new = ''
+
+[[break]]
+name = "a chair with a name"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = '(kind != ObjectKind.Chest || !isOfAPlayer)'
+new = '!isOfAPlayer'
+
+[[break]]
+name = "a found chest with a name"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = '(kind != ObjectKind.Chest || !isOfAPlayer)'
+new = 'kind != ObjectKind.Chest'
+
+[[break]]
+name = "another Thing than its kind"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'it.Kind != kind || it.Height != height'
+new = 'it.Height != height'
+
+[[break]]
+name = "another height than its own"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'it.Kind != kind || it.Height != height'
+new = 'it.Kind != kind'
+
+[[break]]
+name = "it comes back shut"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = '''            it.IsOpen = isOpen;
+'''
+new = ''
+
+[[break]]
+name = "a chest comes back empty"
+file = "game/Assets/Lantern/Rules/PackedObjects.cs"
+old = 'it.Chest?.Unpack(SaveFile.ReadPart(reader));'
+new = 'if (it.Chest != null) SaveFile.ReadPart(reader);'
+
+# A Guest's copy
+
+[[break]]
+name = "one over the edge belongs to both"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '.Where(spot => this[spot]?.Spot == spot).Select(spot => this[spot]);'
+new = '.Select(spot => this[spot]).Where(it => it != null).Distinct();'
+
+[[break]]
+name = "past the edge of the World"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'spot => world.Contains(spot) && taken.Add(spot)'
+new = 'spot => taken.Add(spot)'
+
+[[break]]
+name = "one inside another"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'spot => world.Contains(spot) && taken.Add(spot)'
+new = 'spot => world.Contains(spot)'
+
+[[break]]
+name = "what was there stays"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''            before.ForEach(Remove);
+'''
+new = ''
+
+[[break]]
+name = "old news stays"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '''            foreach (Spot spot in read.SelectMany(it => it.Spots).Where(bySpot.ContainsKey))
+                Remove(bySpot[spot]);
+'''
+new = ''
+
+[[break]]
+name = "another Chest each time"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'Put(there == null ? it : new WorldObject(it, there));'
+new = 'Put(it);'
+
+[[break]]
+name = "the open chest is not told"
+file = "game/Assets/Lantern/Rules/WorldObject.cs"
+old = '''            Chest.Become(other.Chest);
+'''
+new = ''
+
+[[break]]
+name = "part of a Chunk is missing"
+file = "game/Assets/Lantern/Rules/SentChunk.cs"
+old = 'length < 0 || length > joined.Length - LengthBytes'
+new = 'length < 0'
+
+[[break]]
+name = "a Chunk of less than nothing"
+file = "game/Assets/Lantern/Rules/SentChunk.cs"
+old = 'length < 0 || length > joined.Length - LengthBytes'
+new = 'length > joined.Length - LengthBytes'
+
+[[break]]
+name = "three bytes"
+file = "game/Assets/Lantern/Rules/SentChunk.cs"
+old = 'joined.Length < LengthBytes ? -1 : '
+new = ''
+
+[[break]]
+name = "objects before they are looked at"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '''            List<WorldObject> read = objects.Read(chunk, itsObjects);
+            world.Unpack(blocks, chunk);
+'''
+new = '''            world.Unpack(blocks, chunk);
+            List<WorldObject> read = objects.Read(chunk, itsObjects);
+'''
+
+[[break]]
+name = "objects though the Blocks are damaged"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '''            world.Unpack(blocks, chunk);
+            objects.Replace(chunk, read);
+'''
+new = '''            objects.Replace(chunk, read);
+            world.Unpack(blocks, chunk);
+'''
+
+[[break]]
+name = "Blocks alone"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '''            objects.Replace(chunk, read);
+'''
+new = ''
+
+[[break]]
+name = "objects before their Chunk"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = '''            if (Has(chunk))
+                objects'''
+new = '            objects'
+
+[[break]]
+name = "objects as they were"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'byte[] joined = SentChunk.Join(waiting, objects.Pack(chunk));'
+new = 'byte[] joined = SentChunk.Join(waiting, new WorldObjects(world).Pack(chunk));'
+
+[[break]]
+name = "a room full of chests never goes"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = ' && saved < MostSaved'
+new = ''
+
+[[break]]
+name = "and is not paid back"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'saved -= joined.Length;'
+new = 'saved = Math.Max(0, saved - joined.Length);'
+
+[[break]]
+name = "objects cost nothing"
+file = "game/Assets/Lantern/Rules/ChunkSender.cs"
+old = 'saved -= joined.Length;'
+new = 'saved -= waiting.Length;'
+
+# The World's file
+
+[[break]]
+name = "files say version 2"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Version = 3;'
+new = 'Version = 2;'
+
+[[break]]
+name = "older files are read as new ones"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (version >= 3)'
+new = 'if (version >= 2)'
+
+[[break]]
+name = "no objects in the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'world.Objects.WriteAll(writer);'
+new = 'new WorldObjects(world.World).WriteAll(writer);'
+
+[[break]]
+name = "no Plan in the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''            writer.Write((byte)(world.Plan == null ? 0 : 1));
+            world.Plan?.Write(writer);
+'''
+new = '''            writer.Write((byte)0);
+'''
+
+[[break]]
+name = "a Plan in any way"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (plan > 1)'
+new = 'if (false)'
+
+[[break]]
+name = "Chunks of objects in any order"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if ((y, x).CompareTo(last) <= 0)'
+new = 'if ((y, x).CompareTo(last) == 0)'
+
+[[break]]
+name = "objects of one Chunk twice"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if ((y, x).CompareTo(last) <= 0)'
+new = 'if ((y, x).CompareTo(last) < 0)'
+
+[[break]]
+name = "nobody placed it, says the file"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'withNames: true'
+new = 'withNames: false'
+
+[[break]]
+name = "fewer Chunks of objects than none"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'int left = PackedRecord.ReadCount(reader);'
+new = 'int left = reader.ReadInt32();'
+
+[[break]]
+name = "a Chunk of objects outside the World"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'if (!world.Contains(chunk.Corner))'
+new = 'if (false)'
+
+[[break]]
+name = "a shut pipe mouth has no room when it is opened"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'it.Spots.All(spot => world.Contains(spot) && !bySpot.ContainsKey(spot));'
+new = 'it.Spots.All(spot => world.Contains(spot) && !bySpot.ContainsKey(spot)) && (it.Kind != ObjectKind.PipeMouth || !IsSolid(it.Spot));'
+
+[[break]]
+name = "fewer areas in a Plan than none"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = '''
+                for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                    areas'''
+new = '''
+                for (int left = reader.ReadInt32(); left > 0; left--)
+                    areas'''
+
+[[break]]
+name = "fewer chambers than none"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = '''
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                var chamber'''
+new = '''
+            for (int left = reader.ReadInt32(); left > 0; left--)
+            {
+                var chamber'''
+
+[[break]]
+name = "fewer ways than none"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = '''
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                plan.Ways'''
+new = '''
+            for (int left = reader.ReadInt32(); left > 0; left--)
+                plan.Ways'''
+
+[[break]]
+name = "fewer finds than none"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = '''
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                var kind'''
+new = '''
+            for (int left = reader.ReadInt32(); left > 0; left--)
+            {
+                var kind'''
+
+[[break]]
+name = "any byte is a yes: the upper part"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'reader.ReadInt32(), PackedRecord.ReadYesOrNo(reader), '
+new = 'reader.ReadInt32(), reader.ReadBoolean(), '
+
+[[break]]
+name = "any byte is a yes: a small room"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = ''', PackedRecord.ReadYesOrNo(reader));
+                ReadAreas'''
+new = ''', reader.ReadBoolean());
+                ReadAreas'''
+
+[[break]]
+name = "any byte is a yes: a shaft"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'ReadArea(), PackedRecord.ReadYesOrNo(reader)'
+new = 'ReadArea(), reader.ReadBoolean()'
+
+[[break]]
+name = "a Plan of another width"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'if (reader.ReadInt32() != columns)'
+new = 'if (reader.ReadInt32() < 0)'
+
+[[break]]
+name = "a find nobody knows"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'if (kind > FindKind.PipeMouth)'
+new = 'if (false)'
+
+[[break]]
+name = "a made World without its objects"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Objects = WorldObjects.Of(made.World, made.Plan);
+'''
+new = ''
+
+[[break]]
+name = "a made World without its Plan"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            Plan = made.Plan;
+'''
+new = ''
+
+# Worn tools
+
+[[break]]
+name = "nothing goes on by itself"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''            WearIfBetter(ref stack);
+'''
+new = ''
+
+[[break]]
+name = "the same goes on again"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'item.Power <= PowerOf(item.Tool)'
+new = 'item.Power < PowerOf(item.Tool)'
+
+[[break]]
+name = "a worse one goes on"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'item.Power <= PowerOf(item.Tool)'
+new = 'item.Power == PowerOf(item.Tool)'
+
+[[break]]
+name = "the old one is lost"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''if (old != null && !Lay(new Stack(old, 1)).IsNothing)
+                return;'''
+new = '''if (false)
+                return;'''
+
+[[break]]
+name = "the new one is worn and in the bag"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''            stack = stack.With(stack.Count - 1);
+        }
+
+        /// <summary>Into'''
+new = '''        }
+
+        /// <summary>Into'''
+
+[[break]]
+name = "a stone is put on"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'if (!Holds(place, seen) || Item.Of(seen.Kind).Tool == Tool.None)'
+new = 'if (!Holds(place, seen))'
+
+[[break]]
+name = "one that is not there is put on"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'if (!Holds(place, seen) || Item.Of(seen.Kind).Tool == Tool.None)'
+new = 'if (seen == null || Item.Of(seen.Kind).Tool == Tool.None)'
+
+[[break]]
+name = "they change into the same"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'if (old == seen)'
+new = 'if (false)'
+
+[[break]]
+name = "the old one takes over the mark"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'Set(place, old == null ? default : new Stack(old, 1), false);'
+new = 'Set(place, old == null ? default : new Stack(old, 1), favourites[place]);'
+
+[[break]]
+name = "the old one of a stack is lost"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'else if (old != null && !Lay(new Stack(old, 1)).IsNothing)'
+new = 'else if (false)'
+
+[[break]]
+name = "a change of tools is not sent"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''            worn[tool] = seen;
+            Version++;
+'''
+new = '''            worn[tool] = seen;
+'''
+
+[[break]]
+name = "an opened bag keeps its old tools"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''            worn = read.worn;
+'''
+new = ''
+
+[[break]]
+name = "trying puts it on"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'worn = (Thing[])worn.Clone()'
+new = 'worn = worn'
+
+[[break]]
+name = "what is made is not put on"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '''                    bag.PutOn(after.Worn(tool));
+'''
+new = '''                    bag.PowerOf(tool);
+'''
+
+[[break]]
+name = "no axe at first"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = '''            PutOn(ItemKind.Axe);
+'''
+new = ''
+
+[[break]]
+name = "one lamp at first"
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'new Stack(ItemKind.Lamp, 2)'
+new = 'new Stack(ItemKind.Lamp, 1)'
+
+[[break]]
+name = "an old bag has no tools"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = '''                if (version == 1)
+                    bag.PutOnTheFirstTools();
+                else'''
+new = '                if (version > 1)'
+
+[[break]]
+name = "two picks"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (tool <= last)'
+new = 'if (tool < last)'
+
+[[break]]
+name = "tools in any order"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'if (tool <= last)'
+new = 'if (tool == last)'
+
+[[break]]
+name = "a hammer is not written"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = '{ Tool.Pick, Tool.Axe, Tool.Hammer };'
+new = '{ Tool.Pick, Tool.Axe };'
+
+[[break]]
+name = "a bag of the next version"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'version == 0 || version > Version'
+new = 'version == 0'
+
+[[break]]
+name = "a bag of no version"
+file = "game/Assets/Lantern/Rules/PackedBag.cs"
+old = 'version == 0 || version > Version'
+new = 'version > Version'
+
+# Platforms
+
+[[break]]
+name = "a platform gives Timber"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = '''
+                        && (item.Shape == BlockShape.Platform) == (block.Shape == BlockShape.Platform))'''
+new = ')'
+
+[[break]]
+name = "nobody hears that it was a platform"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'request.IsDig ? before.Shape : BlockShape.Full'
+new = 'BlockShape.Full'
+
+[[break]]
+name = "placing says that something came out"
+file = "game/Assets/Lantern/Rules/BlockHost.cs"
+old = 'request.IsDig ? before.Shape : BlockShape.Full'
+new = 'world[request.Spot].Shape'
+
+# Where the sky begins
+
+[[break]]
+name = "the sky is not in the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'writer.Write((ushort)world.World.SkyFrom);'
+new = 'writer.Write((ushort)0);'
+
+[[break]]
+name = "the sky in the file is not used"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'world.SkyFrom = version >= 3 ? reader.ReadUInt16()'
+new = 'world.SkyFrom = version >= 3 ? reader.ReadUInt16() * 0'
+
+[[break]]
+name = "an older file sees the sky everywhere"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = ': LowestOpenRow(world);'
+new = ': 0;'
+
+[[break]]
+name = "a back wall is open"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = ' && world[new Spot(x, y - 1)].Wall == WallKind.None'
+new = ''
+
+[[break]]
+name = "a platform hides the sky"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '!world[new Spot(x, y - 1)].IsSolid'
+new = 'world[new Spot(x, y - 1)].Kind == BlockKind.None'
+
+[[break]]
+name = "the highest open row"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'lowest = Math.Min(lowest, y);'
+new = 'lowest = y;'
+
+[[break]]
+name = "a sky below the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'value >= 0 && value <= Height'
+new = 'value <= Height'
+
+[[break]]
+name = "a sky above the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'value >= 0 && value <= Height'
+new = 'value >= 0'
+
+[[break]]
+name = "the maker does not say where the sky begins"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = '''
+            world.SkyFrom = plan.SkyFrom;
+'''
+new = ''
+
+[[break]]
+name = "a Guest does not hear of the sky"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '{ SkyFrom = sky }'
+new = '{ SkyFrom = 0 }'
+
+[[break]]
+name = "facts of any length"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'facts.Length != FactsBytes'
+new = 'facts.Length < FactsBytes'
+
+[[break]]
+name = "facts cut off"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'facts.Length != FactsBytes'
+new = 'facts.Length > FactsBytes'
+
+[[break]]
+name = "facts about a World that cannot be"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '!CanBe(width, height) || sky > height'
+new = 'sky > height'
+
+[[break]]
+name = "facts with a sky above the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '!CanBe(width, height) || sky > height'
+new = '!CanBe(width, height)'

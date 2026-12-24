@@ -217,8 +217,24 @@ namespace Lantern.Tests.Rules
 
             Assert.IsTrue(Crafting.Make(Number(ItemKind.SnipperAxe), bag, NoChests, Forge).Yes);
 
-            Assert.AreEqual((1, 0, 0, 0), (bag.CountOf(ItemKind.SnipperAxe), bag.CountOf(ItemKind.SnipperHammer),
+            Assert.AreEqual((ItemKind.SnipperAxe, 0, 0, 0), (bag.Worn(Tool.Axe).Kind, bag.CountOf(ItemKind.SnipperHammer),
                 bag.CountOf(Bar), bag.CountOf(ItemKind.SnipperIron)));
+            Assert.IsNull(bag.Worn(Tool.Hammer));
+        }
+
+        [Test]
+        public void ABetterToolIsPutOnAsItIsMade()
+        {
+            Bag bag = Bag.ToStartWith();
+            bag.Put(9, Of(ItemKind.BellBronze, 24));
+            bag.Put(10, Of(Bar, 8));
+
+            Assert.IsTrue(Crafting.Check(Number(ItemKind.BellPick), bag, NoChests, Forge).Yes);
+            Assert.AreEqual(ItemKind.ScrapPick, bag.Worn(Tool.Pick).Kind, "Only asked.");
+            Assert.IsTrue(Crafting.Make(Number(ItemKind.BellPick), bag, NoChests, Forge).Yes);
+            Assert.AreEqual((ItemKind.BellPick, 1, 0), (bag.Worn(Tool.Pick).Kind, bag.CountOf(ItemKind.ScrapPick), bag.CountOf(ItemKind.BellPick)));
+            Assert.IsTrue(Crafting.Make(Number(ItemKind.BellPick), bag, NoChests, Forge).Yes);
+            Assert.AreEqual((ItemKind.BellPick, 1, 1), (bag.Worn(Tool.Pick).Kind, bag.CountOf(ItemKind.ScrapPick), bag.CountOf(ItemKind.BellPick)));
         }
 
         [Test]

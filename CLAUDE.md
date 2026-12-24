@@ -144,19 +144,32 @@ python tools/rules.py WorldTests   # only those whose name contains this
 
 ### Weapons
 
-The rules of the first three weapons (`docs/sandbox/first-weapons.md`) are in `Lantern/Rules`. Nothing in the game uses them yet; today's blade is another thing.
+The rules of the Stray Hand, Springbow, Pocket Candle, Street Lamp, Nine Skips and Low Note (`docs/sandbox/first-weapons.md`) are in `Lantern/Rules`. Nothing in the game uses them yet; today's blade is another thing.
 
 - `Hand` reads the button and says when to strike. It knows no aim and no place; the caller makes a `Blow` from its event, and only a `Blow` says what happens then. A blow never asks what is in the hand.
 - `Weapon` has one set of numbers for each weapon, `ShotPath` the flight, `ShotsInTheAir` the shots on one PC, `Stride` the step of the third swing.
 - Only on the Host: `WeaponHost` answers a use, a hit and a stuck flame; it keeps the `StuckFlames`. Damage always comes from its own numbers.
+- A Nine Skips stone: every PC has its `SkipStone` and works it out from its own Blocks. A bat and a hit go to the Host with the flight's number (`Bat`, `HitStone`); `Use` alone puts the stone in the Host's air.
+- `LowNote.Strike` and `LowNote.Listen` need only the Blow and the Blocks, so nothing extra is sent. A hit goes to `HitNote`, never to `Hit`.
+- Street Lamp: tell its `Hand` where the lamp is (`Lamp`), and after a `Plant` or `Recall` event say what became of it before the next `Advance`. The Host answers `Plant` and `Recall`; its `Lamps` are the World's (`WorldObjects.Lamps`, given to `WeaponHost`). After digging call `Lamps.Unheld`, at a fall `Lamps.Remove`, at a restart `Lamps.Clear`. They are never saved.
 - A new weapon needs a test that a caller with no input and no weapon in hand starts its blow twice at the same moment and both hit.
+
+### Objects in the World
+
+Everything that stands in a World and is no Block is a `WorldObject` in its `WorldObjects`: what the World maker set and what players put down. What is true for each kind is in the table in `ObjectType.cs`. The game does not show them yet.
+
+- Only the Host decides: `ObjectHost` for putting down, taking away and doors, `BlockHost` for digging. Give `BlockHost` the objects and the `LooseItems`, or nothing drops.
+- `new SavedWorld(id, name, made)` makes a new World with its objects and Plan.
+- A Guest gets the objects with their Chunk. After any change among them, also in a chest, send `WorldObjects.Pack(chunk)` to those who have that Chunk; their PC calls `ArrivedChunks.ReceiveObjects`.
+- The numbers behind `ObjectKind` and the bytes of `PackedObjects` are in saved Worlds: add new kinds at the end.
+- A new character's bag comes from `Bag.ToStartWith()`. A better tool goes on by itself in `Bag.Add`.
 
 ### Light in the World
 
 `Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.
 
 - Every PC works it out for itself; it is never sent. Keep one `Light` for each rectangle looked at and call `Update` with the rectangle, every `LightSource` and how far daylight reaches (`Light.DaylightInTheBright` or `DaylightInTheDim`). It sees what was dug or placed by itself, and returns the rectangle to draw again.
-- Give it `skyFrom`, the lowest row of open sky, or a back wall missing deep down lets daylight in.
+- Give it `skyFrom`, the lowest row of open sky (`World.SkyFrom`, set by the World maker, saved, and sent to a Guest with `World.PackFacts`), or a back wall missing deep down lets daylight in.
 - For drawing, take lamps and daylight apart: `LampsAt` and `DaylightAt`, the second divided by `OpenSky` when that is not 0. How the two become one colour is in `docs/sandbox/look.md`, "How bright a picture is shown". `light[spot]` is the stronger of the two, for rules.
 - How far things shine is in `LightSource` and `Light`. A lamp's 12 Blocks is decided, and it is the same in the Dim; the rest are guesses until somebody sees them on a screen.
 - Where Mobs may appear goes by the distance to lit lamps, not by brightness.
@@ -168,7 +181,7 @@ The first three Mobs, so far without a picture or an attack. The Host's, all in 
 
 - `Mob` holds the numbers of the sheets; a test reads them there.
 - `MobWalking.Way` looks 32 Blocks to each side and 20 up and down. Ask it when a Mob has finished a step, its player's Spot changed or a Chunk near it changed, never every frame; digging then counts at once. No chance and no clock in it.
-- `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe.
+- `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe: take its mouths from `GroupsIn`, and while it leans out use `LeaningOut` for what can be hit and as one of the others in `Placing`.
 - `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
 
 ### The thread on Blocks

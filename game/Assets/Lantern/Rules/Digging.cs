@@ -36,6 +36,9 @@ namespace Lantern.Rules
             BlockKind.BrassOre => Ground.Firm,
             BlockKind.HardStone => Ground.Firm,
             BlockKind.ColdIronOre => Ground.Firm,
+            BlockKind.HouseTimber => Ground.Firm,
+            BlockKind.Brick => Ground.Firm,
+            BlockKind.Glass => Ground.Firm,
             _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "This Block has no place in the table.")
         };
 
@@ -51,6 +54,9 @@ namespace Lantern.Rules
             BlockKind.BrassOre => 1,
             BlockKind.HardStone => 3,
             BlockKind.ColdIronOre => 3,
+            BlockKind.HouseTimber => 1,
+            BlockKind.Brick => 1,
+            BlockKind.Glass => 1,
             _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "This Block has no hardness.")
         };
 

@@ -96,6 +96,35 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void GlassTakesWhatAirTakesAndBrickWhatStoneTakes()
+        {
+            Assert.AreEqual(60, Worked(WithWall(46, new Block(BlockKind.Glass)), LightSource.Lamp(Middle))[new Spot(47, 30)]);
+            Assert.AreEqual(20, Worked(WithWall(46, new Block(BlockKind.Brick)), LightSource.Lamp(Middle))[new Spot(47, 30)]);
+        }
+
+        [Test]
+        public void DaylightComesThroughAWindowButIsNotBornInIt()
+        {
+            // A room on the right of a stone wall, and on the left another room or the open sky.
+            Light Seen(Block window, WallKind left)
+            {
+                World world = WithWall(Middle.X, new Block(BlockKind.Stone));
+                for (int x = 0; x < 80; x++)
+                    for (int y = 0; y < 60; y++)
+                        world[new Spot(x, y)] = world[new Spot(x, y)].Walled(x < Middle.X ? left : WallKind.Stone);
+                world[Middle] = window;
+                var light = new Light(world);
+                light.Update(new Spot(0, 0), 80, 60, new LightSource[0], Light.DaylightInTheBright);
+                return light;
+            }
+            var behind = new Spot(Middle.X + 1, Middle.Y);
+            var glass = new Block(BlockKind.Glass);
+
+            Assert.That(Seen(glass, WallKind.None)[behind], Is.GreaterThan(Seen(new Block(BlockKind.Stone), WallKind.None)[behind]));
+            Assert.AreEqual(0, Seen(glass, WallKind.Stone)[Middle]);
+        }
+
+        [Test]
         public void ABackWallTakesNothingSoALampReachesAsFarInACellar()
         {
             var world = new World(80, 60);

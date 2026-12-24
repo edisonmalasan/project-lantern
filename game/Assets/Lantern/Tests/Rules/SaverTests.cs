@@ -30,14 +30,19 @@ namespace Lantern.Tests.Rules
             for (int y = 0; y < 40; y++)
                 for (int x = 0; x < 100; x++)
                     world.World[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            world.Objects.Put(new WorldObject(ItemKind.Chest, ChestSpot));
+            character.Bag.Add(new Stack(ItemKind.Lamp, 1));
             world.Visits.Enter(character, Guid.NewGuid());
             saver = new Saver(saves, character, world);
         }
 
+        private static readonly Spot ChestSpot = new Spot(50, 40);
+
         /// <summary>Everything that is saved, as text, so that two moments can be compared.</summary>
         private static string Moment(SavedCharacter character, SavedWorld world) =>
             $"{character.Name} {character.SecondsPlayed} {Convert.ToBase64String(character.Bag.Pack())}\n"
-            + $"{world.Name} {world.SecondsPlayed} {string.Join(" ", world.World.Chunks.Select(chunk => Convert.ToBase64String(world.World.Pack(chunk))))}";
+            + $"{world.Name} {world.SecondsPlayed} {string.Join(" ", world.World.Chunks.Select(chunk => Convert.ToBase64String(world.World.Pack(chunk))))}\n"
+            + string.Join(" ", world.World.Chunks.Select(chunk => Convert.ToBase64String(world.Objects.Pack(chunk))));
 
         private string Now => Moment(character, world);
 
@@ -47,7 +52,10 @@ namespace Lantern.Tests.Rules
             return Moment(again.OpenCharacter(Id).It, again.OpenWorld(Id).It);
         }
 
-        /// <summary>Digs a stone into the bag, or places one out of it.</summary>
+        /// <summary>
+        /// Digs a stone into the bag, or places one out of it. And a lamp goes from the bag into the chest, or back: it
+        /// must never be saved in both.
+        /// </summary>
         private void MoveAStone(Random random)
         {
             var spot = new Spot(random.Next(100), random.Next(40));
@@ -63,6 +71,11 @@ namespace Lantern.Tests.Rules
                 Assert.IsTrue(character.Bag.Use(place, character.Bag[place].Thing));
                 world.World[spot] = block.Placed(BlockKind.Stone);
             }
+            Chest chest = world.Objects[ChestSpot].Chest;
+            if (chest.IsEmpty)
+                Assert.IsTrue(chest.Send(character.Bag, Place.InBag(Enumerable.Range(1, Bag.Places - 1).First(i => character.Bag[i].Kind == ItemKind.Lamp)), ItemKind.Lamp));
+            else
+                Assert.AreEqual(1, chest.TakeAll(character.Bag));
             character.SecondsPlayed++;
             world.SecondsPlayed++;
         }

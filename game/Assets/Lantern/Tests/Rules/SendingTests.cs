@@ -26,9 +26,9 @@ namespace Lantern.Tests.Rules
                         truth[new Spot(chunk.Corner.X + random.Next(32), chunk.Corner.Y + random.Next(32))] =
                             new Block((BlockKind)random.Next(2, 9), (BlockShape)random.Next(6), WallKind.Stone);
 
-            var sender = new ChunkSender(truth);
+            var sender = new ChunkSender(truth, Furnished(truth, near, random));
             var mine = new World(320, 320);
-            var arrived = new ArrivedChunks(mine);
+            var arrived = new ArrivedChunks(mine, new WorldObjects(mine));
             var line = new Line();
             var guest = new Body(144, 144, 0.8f, 0.8f);
 
@@ -48,6 +48,22 @@ namespace Lantern.Tests.Rules
             }
 
             Assert.Less(now, 5);
+        }
+
+        /// <summary>In each Chunk of the Base twelve lamps and a chest that is full.</summary>
+        private static WorldObjects Furnished(World truth, List<Chunk> near, Random random)
+        {
+            var objects = new WorldObjects(truth);
+            foreach (Chunk chunk in near)
+            {
+                for (int i = 0; i < 12; i++)
+                    objects.Put(new WorldObject(new Thing(ItemKind.Lamp, colour: (byte)random.Next(28)), new Spot(chunk.Corner.X + 2 * i, chunk.Corner.Y + random.Next(32))));
+                var chest = new WorldObject(ItemKind.Chest, new Spot(chunk.Corner.X + 31, chunk.Corner.Y));
+                for (int place = 0; place < Chest.Places; place++)
+                    chest.Chest.Put(place, new Stack((ItemKind)random.Next(1, 30), 1));
+                objects.Put(chest);
+            }
+            return objects;
         }
 
         // Everybody digs and places all the time while the World is being sent, the World changes by itself, Guests
@@ -76,6 +92,8 @@ namespace Lantern.Tests.Rules
             Assert.Greater(game.CopiesRefused, 0, $"seed {seed}: damaged copies");
             Assert.Greater(game.SentAgain, 0, $"seed {seed}: Chunks to be sent again");
             Assert.Greater(game.AskedAgainForOneTheyHave, 0, $"seed {seed}: asked again for a Chunk they have");
+            Assert.Greater(game.ObjectChangesSent, 100, $"seed {seed}: changed objects sent");
+            Assert.Greater(game.ObjectsAtTheEnd, 20, $"seed {seed}: objects that Guests have");
         }
 
         private sealed class Game
@@ -85,13 +103,14 @@ namespace Lantern.Tests.Rules
 
             public int ChunksSent, ChangesSent, ChangesLeftForTheirChunk, RefusedForUnknownGround,
                 AskedForWhatTheyHaveNotGot, StoppedAtAnEdge, HeldStill, TimesLeft, CopiesRefused, SentAgain,
-                AskedAgainForOneTheyHave;
+                AskedAgainForOneTheyHave, ObjectChangesSent, ObjectsAtTheEnd;
 
             private bool quiet;
 
             private readonly int seed;
             private readonly Random random;
             private readonly World truth = new World(Width, Height);
+            private readonly WorldObjects trueObjects;
             private readonly BlockHost host;
             private readonly Guest[] guests = new Guest[Guests];
             private Body hostAt;
@@ -102,6 +121,7 @@ namespace Lantern.Tests.Rules
             {
                 public int Number;
                 public World Mine;
+                public WorldObjects Objects;
                 public ArrivedChunks Arrived;
                 public BlockGuess Guess;
                 public ChunkSender Sender;
@@ -118,6 +138,7 @@ namespace Lantern.Tests.Rules
                 this.seed = seed;
                 random = new Random(seed);
                 host = new BlockHost(truth);
+                trueObjects = new WorldObjects(truth);
                 for (int x = 0; x < Width; x++)
                     for (int y = 0; y < Height; y++)
                         if (random.Next(3) == 0)
@@ -133,9 +154,10 @@ namespace Lantern.Tests.Rules
             private void Join(Guest guest)
             {
                 guest.Mine = new World(Width, Height);
-                guest.Arrived = new ArrivedChunks(guest.Mine);
+                guest.Objects = new WorldObjects(guest.Mine);
+                guest.Arrived = new ArrivedChunks(guest.Mine, guest.Objects);
                 guest.Guess = new BlockGuess(guest.Mine, guest.Arrived.IsUnknown);
-                guest.Sender = new ChunkSender(truth);
+                guest.Sender = new ChunkSender(truth, trueObjects);
                 guest.ToHost = new Line();
                 guest.ToGuest = new Line();
                 guest.Spoiled = new HashSet<Chunk>();
@@ -149,6 +171,7 @@ namespace Lantern.Tests.Rules
                 Deliver();
                 for (int i = 0; i < 3; i++)
                     ChangeByItself();
+                ChangeAnObject();
                 HostDigsOrPlaces();
                 foreach (Guest guest in guests)
                 {
@@ -187,6 +210,8 @@ namespace Lantern.Tests.Rules
                             continue;
                         }
                         Assert.IsTrue(guest.Arrived.Has(chunk), $"{which} was sent and never arrived");
+                        Assert.AreEqual(trueObjects.Pack(chunk), guest.Objects.Pack(chunk), $"{which}: its objects");
+                        ObjectsAtTheEnd += guest.Objects.All.Count(it => Chunk.Of(it.Spot) == chunk);
                         for (int x = chunk.Corner.X; x < chunk.Corner.X + Chunk.Size; x++)
                             for (int y = chunk.Corner.Y; y < chunk.Corner.Y + Chunk.Size; y++)
                                 if (truth[new Spot(x, y)] != guest.Mine[new Spot(x, y)])
@@ -362,6 +387,35 @@ namespace Lantern.Tests.Rules
                 Block before = truth[spot];
                 truth[spot] = before.Kind == BlockKind.None ? new Block(AnyKind(), wall: before.Wall) : before.Dug();
                 Tell(spot, except: null);
+            }
+
+            // A pot or a high tree comes, breaks or is felled, or something changes in a chest. Many stand over an edge.
+            private void ChangeAnObject()
+            {
+                Spot spot = Near(random.Next(2) == 0 ? guests[random.Next(Guests)].Seen : Somewhere(), 40);
+                WorldObject there = trueObjects[spot];
+                if (there == null)
+                {
+                    int kind = random.Next(3);
+                    there = kind == 0 ? new WorldObject(ItemKind.Chest, spot) : kind == 1 ? new WorldObject(ObjectKind.Pot, spot)
+                        : new WorldObject(ObjectKind.Tree, spot, random.Next(1, 33));
+                    if (!there.Spots.All(one => truth.Contains(one) && trueObjects[one] == null))
+                        return;
+                    trueObjects.Put(there);
+                }
+                else if (there.Chest != null)
+                    there.Chest.Put(random.Next(Chest.Places), new Stack(ItemKind.Stone, random.Next(1, 999)));
+                else
+                    trueObjects.UseUp(spot, there.Kind);
+
+                Chunk chunk = Chunk.Of(there.Spot);
+                byte[] all = trueObjects.Pack(chunk);
+                foreach (Guest guest in guests.Where(guest => guest.Sender.HasSent(chunk)))
+                {
+                    ObjectChangesSent++;
+                    ArrivedChunks arrived = guest.Arrived;
+                    ToGuest(guest, () => arrived.ReceiveObjects(chunk, all));
+                }
             }
 
             private void Tell(Spot spot, Guest except)

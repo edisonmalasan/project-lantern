@@ -60,7 +60,7 @@ namespace Lantern.Tests.Rules
 
             Assert.AreSame(weapon, Weapon.Find(ItemKind.StreetLamp));
             Assert.AreEqual((HandStyle.Lamp, 2), (weapon.Style, weapon.Strengths));
-            CollectionAssert.AreEqual(Says("Start ([0-9.]+) \\(it rises behind you\\), hit ([0-9.]+) \\(it comes over\\), rest ([0-9.]+)"),
+            CollectionAssert.AreEqual(Says("Start ([0-9.]+) \\(it rises behind you\\), hit ([0-9.]+) \\(it comes over\\), rest ([0-9]+\\.[0-9]+)"),
                 new[] { weapon.Start, weapon.Hit, weapon.Rest });
             CollectionAssert.AreEqual(Says("([0-9.]+) long, ([0-9.]+) wide"), new double[] { weapon.Of(1).Reach, StreetLamp.Width },
                 new Close());
