@@ -66,7 +66,7 @@ Every attack has a warning with both a shape change and a colour change, so colo
 
 Rules:
 
-- The same attack never comes three times in a row.
+- The same attack never comes three times in a row. (In the World: except a Toll at somebody in a doorway.)
 - Snare never happens while either player is a Ghost, and never twice within 20 seconds.
 - After each Slam the boss is stuck in the floor for 1.2 seconds. This is the main chance to attack.
 - The attack target alternates between living players, so one player is not picked on.
@@ -76,7 +76,7 @@ Rules:
 While it is attached, Toll can happen. When it breaks:
 
 - Everyone sees a one-second pause in the fight and a clear change in the boss's shape.
-- Toll is gone. Sweep becomes 20% faster.
+- Toll is gone. Sweep becomes 20% faster. In the World there are [two exceptions](sandbox/bosses-and-their-weapons.md#10-the-attacks-of-steps-2-to-4-in-numbers): somebody in a doorway, and Very Hard. What that changes in the code stands there too.
 - The inside of the boss is exposed as a **weak point** after each Slam.
 - The rest of the Bell can still be hurt for normal damage at any time. It has no armour.
 

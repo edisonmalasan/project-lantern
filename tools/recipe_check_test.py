@@ -95,7 +95,7 @@ CRAFTING = [
     ("a material missing in the sheet's table", "not in the table of materials in crafting-and-home.md: Quick drop", "| Quick drop | 6 |", "| Quack drop | 6 |"),
     ("another stage in the sheet's table", "another stage in crafting-and-home.md: Slow drop", "| Slow drop | 6 |", "| Slow drop | 5 |"),
     ("another step in the sheet's table", "another step in crafting-and-home.md: Falling light", "falling lights; step 6", "falling lights; step 5"),
-    ("a use the sheet's table forgot", "goes into 2 things, not what crafting-and-home.md says: Spray spore", "| Spore lamp, Glowing coating |", "| Spore lamp |"),
+    ("a use the sheet's table forgot", "goes into 3 things, not what crafting-and-home.md says: Spray spore", "| Spore lamp, Glowing coating, Swapped coating |", "| Spore lamp |"),
 ]
 
 

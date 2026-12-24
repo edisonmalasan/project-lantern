@@ -471,6 +471,23 @@ Only *Mirror Block* had ever stood in a sheet. The others were changed before th
 
 *Kept, though somebody has the name for something else:* Cold Storage (a skill in Borderlands), Hold the Line, Clockwork, Star Chart, Drizzle, Second Hand, Tide, Riddle, Lamplight, Salty, Iron Box, Icicles, Cuckoo, Patchwork, Rock Salt. Except for Cold Storage I compared what they do from memory. Games on Steam called *Hold the Line, Coupling, Drizzle, Candlelight, Star Chart, The Static* and *Lamplight* exist too: fine inside our game, not as a title.
 
+**The ninth round: [Mobs in numbers](mob-numbers.md), the newest gear, the furniture themes, the moves of the later bosses and the places of [the seeds](seeds.md)**, 143 names, on the 20 wikis, in the text of Terraria's wiki and on Steam. Where a name came close to one in Terraria, I opened its page.
+
+| Name | Taken by, or why | Now |
+|---|---|---|
+| Sticky Popper, Bouncy Popper | Terraria: Sticky Bomb and Bouncy Bomb do the same | **Waxed Popper**, **Hopping Popper** |
+| Sticky and bouncy glow reed | Terraria: Sticky Glowstick and Bouncy Glowstick do the same | **Waxed glow reed**, **Hopping glow reed** |
+| Party hats (*Birthday City*) | Terraria: the Party Hat, also only a look | **Cake hats**, shaped like a slice of cake |
+| Scout (*Toy March*) | Terraria: the Goblin Scout walks alone on the surface too, and drops what calls its army | **Flag Bearer** |
+| Star furniture | Terraria: a set of Fallen Star furniture | **Planet furniture** |
+| Overwound Cook | We avoid *wound*, and *the Overwind* became *the Hurry* long ago | **Hurried Cook** |
+| Beadle | A hard word | **Pole Guard** |
+| Skeet | A hard word, and rude slang | **Clay Bird** |
+
+*Kept, though somebody has the name for something else.* Pages read: Rattler (guns in Borderlands and Destiny), Loyalty Card (Hades: cheaper goods), Dim Bulb (a trinket in Isaac), Iron Oiler (a siege machine in World of Warcraft), Surveyor (a flying machine in Borderlands that mends others; ours measures you). From memory: Tea Set, Magnifying Glass, Coconut, Magnet, Spotlight, Trapdoor, The Big Wheel, Test Your Strength, Smoke Ring, Deck Hand. *Rifleman, Lancer, Sapper, Cook* and *Gunner* are plain words for soldiers that many games use. Games on Steam called *Night Clerk, Sapper, Tape Man, Coconut, Rake* and *Cardboard Hero* exist: fine inside our game, not as a title.
+
+**Same job as in Terraria, but our own name:** Long Sleeve (Extendo Grip), Quick Thimble (Portable Cement Mixer), Stuffed Popper (Dirt Bomb), Thirsty Popper (Dry Bomb). **Our pictures must look like nothing of theirs.**
+
 **Common words that others use too, and I keep:** Finders Keepers, Full House (now a weapon), Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Tall Order, This Side Up, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
 **The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
@@ -545,7 +562,8 @@ For anybody who reads an old issue or note. Anything not here kept its name.
 | Resident | Fuse → **Oops** |
 | Where liquids meet | Mirror Block → **Backwards Glass** |
 | Machines and building | Music box (the one that records) → **Tune Jar** · Silent box → **Silent Jar** · Negative (the coating) → **Swapped** · Gem lock → **Gem Keyhole** · Golf cup → **Buttonhole** · Silt ball → **Handful of silt** · Critter plate → **Paw plate** · Long lamps → **Home lamps** |
-| Gear | Mole Mitts → **Shovel Gloves** · Tally → **Chalk Marks** · Grindstone → **Sharp Wheel** · Rain Hat → **Newspaper Hat** · Confetti → **Paper Snow** · Warm Window → **Lit Window** |
+| Gear | Mole Mitts → **Shovel Gloves** · Tally → **Chalk Marks** · Grindstone → **Sharp Wheel** · Rain Hat → **Newspaper Hat** · Confetti → **Paper Snow** · Warm Window → **Lit Window** · Sticky, Bouncy → **Waxed**, **Hopping** · Party hat → **Cake hat** · Star furniture → **Planet furniture** |
+| Mobs of the later steps | Overwound Cook → **Hurried Cook** · Beadle → **Pole Guard** · Skeet → **Clay Bird** · Scout → **Flag Bearer** |
 | Difficulty | The Last Minute → **Hardest** |
 | Chests | Sky chest → **Roof box** · mushroom basket → **lampcap basket** |
 | Summon | Relief Slip → **Go-Home Note** |

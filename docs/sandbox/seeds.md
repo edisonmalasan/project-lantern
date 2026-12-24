@@ -71,7 +71,7 @@ The percentages are for gear of the same stage. What costs a part of your health
 | What | Number |
 |---|---|
 | Paper lanterns | one on the street every 8 columns (about 230), two in each party room. They give light and **do not** keep Mobs away |
-| Party hats | one on every player and Resident; a look, taken off in the mirror |
+| Cake hats | one on every player and Resident; a look, taken off in the mirror |
 | Residents on the first day | **six**: Crumb, Peg, Dot, Hem, Pling, Bob, each in a room of **Party Street**, 80 × 8, west of the start. Dab stays in the ice |
 | Parade | the great key lies in the start box. You still build the road |
 | Effect to know | with five or more Residents near, no ordinary Mob appears, so the start is calm. Hunting begins a screen further out |
@@ -238,10 +238,10 @@ See section 3. **C02** changes (one start and four home lamps); **C53** is new.
 
 The maker tries 20 attempts. Then it says:
 
-> *"These do not make a World together: no room for the home of the **Hat**. Try another number, or leave out Far Homes."*
+> *"These do not make a World together: there is no room for the **Hat's** home. Try another number, or leave out Far Homes."*
 
 - **On the first World (400 wide)** Far Homes is greyed out: *"Needs a Small World or larger."*
-- **Far Homes clashes** with One Roof, Upside Clock and Midnight Sharp (*"Each begins in another place"*). With No Sky and Only Roofs it joins: the homes are on the street.
+- **Far Homes clashes** with One Roof, Upside Clock and Midnight Sharp (*"They begin in different places"*). With No Sky and Only Roofs it joins: the homes are on the street.
 - **Check C53:** four homes 360 or more apart, each passes C07, C18, C19 and C30 measured from itself, and from each the round trip to the Belfry works.
 
 **For the Lead Programmer:** which lamp is whose changes when somebody changes Team: you wake at your Team's home, or at a lit lamp or bed that you touched later, as always.
@@ -291,4 +291,4 @@ Read in `feat/world-maker` at `b3704c2`. It makes the first World; all of this i
 ## For others
 
 - **Gameplay Programmer:** the table above.
-- **Writer:** the names Party Street, Start Cellar, Long Stair; the sentences in quotes.
+- **Writer:** done on 2026-12-24. The names Party Street, Start Cellar and Long Stair stay ([ninth round](words-and-story.md#found-and-what-i-did)); two sentences in quotes are plainer.

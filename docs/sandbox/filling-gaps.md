@@ -433,6 +433,23 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 - **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats ([names below](#names-of-the-looks)). Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
 - Nothing about looks costs more than an Outfit, and nothing changes the box that can be hit.
 
+#### Where the found metals and glasses come from
+
+By the Game Designer, 2026-12-24. First guesses. **Trim fits them** (step 5): bring the stuff once, and that look is yours for good. Every change that you keep costs 5 Mobs' worth, as with all looks.
+
+| Lamp metal | Bring Trim | Found | Step |
+|---|---|---|---|
+| **Sea glass** | 10 sea glass | Wave's Foot | 6 |
+| **Salt** | 10 rock salt | Salt Galleries | 6 |
+| **Clock silver** | 10 clock silver bars | Heartworks and the Foundry | 8 |
+| **Star brass** | 10 star brass | Star Machine, after All About Me | 8 |
+
+| Glass of the lamp | Bring Trim | Found | Step |
+|---|---|---|---|
+| **Round, drop, star, square cut** | 3 gems for each | Glass Cave. Trim cuts them: the same four cuts as the [Gem Lamps](gear-and-growing.md#5-potions-flasks-lines-and-weapons-of-new-kinds) | 5 |
+
+Sea glass and salt are pale, so the lamp of these two is drawn in a darker shade, like a pale coat. A cut changes only the edge of your light on the glass, never how far it shines.
+
 #### Names of the looks
 
 By the Writer, 2026-12-24. The names are checked. **Where each is found is a proposal.** "Chest" means any chest that stands there, never one of the six locked Biome chests. A World has only a few chests in some of these places (the Old Tramway, the Salt Galleries), so **from a chest it is 1 in 4, certain at the 4th** ([decision 48](../decisions.md)); from a boss or an Event it stays 1 in 25, certain at the 50th. The count goes with the character.
@@ -541,7 +558,7 @@ The rule for Hard is *one new rule for each boss*; for Very Hard *in the last th
 |---|---|---|---|
 | Nobody Home | *The windows show another Biome, and its weather comes in* | Slam and Gust: hang from the ceiling beam | The Big Drip: Drops |
 | Old Hush | *Its waves come back from the walls* | Slam and Toll: be in the air on a thread, not on the way down | Nobody Home: Gust |
-| The Big Drip | Wicks you pulled out light again after 15 s | Pour and Drops: hang, between two wicks | Old Hush: Toll |
+| The Big Drip | Wicks you pulled out light again after 15 s | Pour and Drops: hang, or on open ground jump, between two marks | Old Hush: Toll |
 | Lost Property | It eats two things at a time and is both | Heap and a burst of splinters: on a hook above it | Old Hush: Sweep |
 | Neverback | *Your brakes stay in its teeth, and it throws them.* The boss plan's "it turns round once a lap" falls away: one rule is enough | Lap and Shed: the hook between two marks | *Old Hush: Toll* |
 | Hold Still | A plate that has hung for 5 s goes on one step by itself | Plates and Flash: be pulled out of the cone; alone, reel yourself in | Neverback: Shed, and the spines too move only when you do |
@@ -551,12 +568,12 @@ The rule for Hard is *one new rule for each boss*; for Very Hard *in the last th
 | Overdue | Borrows from two players at once; alone, two weapons | Stamp and Shelves: climb, and let the mark stand still on a shelf | Special Delivery: Cold Breath |
 | Long Patience | *The water rises* | Palm and Steam: one strap further down | *The Little Minute: Rain* |
 | Once Around | Animals tire after 10 s, not 15 | Brass Rings and All Aboard: jump through the ring | Long Patience: Shrug |
-| Brass Contrary | *The air turns in mid-dive* | Gust and Plates: behind a post, on the side away from both | *Long Patience: Steam* |
+| Brass Contrary | *The air turns in mid-dive* | Gust and Plates: behind a post, or at the side wall behind it | *Long Patience: Steam* |
 | Tall Goodnight | *You have no lamp to hide behind* | Big Breath and Reach: hang from a lamp you hold | Overdue: Stamp. It puts out what it marks |
 | Follow the Pattern | A hole you punched closes again after 6 beats | Stitch and Running Stitch: stand on the thread it leaves, in a lane without a hole | *One of the last of the three* |
-| Stop Press | The plate comes down crooked by itself, lower on the side where most players stand | Edition and Ink Roller: beside a pillar on the high side | *the same* |
+| Stop Press | The plate comes down crooked by itself, lower on the side where most players stand | Edition and Ink Roller: beside a pillar on the high side; only when one stands there | *the same* |
 | Wrong Number | One mouth lies: it rings, and its twin is another | Putting You Through and Hold the Line: in front of the mouth without a cord | *the same* |
-| Late Bloomer | Grows to the two brightest lights at once | Shoot and Pollen: under the wood that the shoot has just grown | *Wrong Number: Hold the Line* |
+| Late Bloomer | Grows to the two brightest lights at once | Shoot and Pollen: under the new wood or under a roof | *Wrong Number: Hold the Line* |
 | The Two Who Went Up | *They use the weapons you left at home* | Tripwire and Sling: on a hook, close to the one who stands still | *Late Bloomer: Pollen* |
 | The One That Got Away | It swims back round your posts, and the line comes off | Leap and Sweep of the tail: let go at the top and stay in the air | Once Around: Brass Rings |
 | All About Me | A moon you pulled turns back after 5 s | Look at Me and Temper: go to the second shadow **before** the first moon flies | *The Two: Tripwire* |
@@ -580,8 +597,8 @@ Added on 2026-12-24, after all 25 bosses had [their attacks in numbers](bosses-a
 | Boss | First | Second | Second begins after, s | Hits at, s | Where both miss you | Why it holds |
 |---|---|---|---|---|---|---|
 | Nobody Home | Slam | Gust | 0.4 | 1.0 and 1.2 | On a thread, from the ceiling beam | The Slam hurts only on the floor, the furniture is 2 high. You hang at 3 or higher |
-| Old Hush | Slam | Toll | 1.0 | 0.7 and 1.9 | On a thread from a hook, in the gap of the rings | **Corrected.** The gap normally points down, into the floor. In this pair it opens towards a hook, the same one for all three rings. The Slam's wave runs below you, also when it comes back |
-| The Big Drip | Pour | Drops | 0.6 | 1.0 and 1.3 | On a hook of the hall, between two marks | The wave is 1 high. Three Blocks are free between two drops, and no mark is laid under a hook |
+| Old Hush | Slam | Toll | 1.0 | 0.7 and 1.9 | On a thread from a hook, in a gap of the rings | **Corrected.** The gap normally points down, into the floor. In this pair the rings leave from where the Bell lies, 2 above the floor, and each ring has a gap to the left and one to the right, level, wherever that side has a hook 5 or more from the Bell. **One such side there always is.** If it is both, everybody stays on their own side. If it is one, whoever stands on the other has at most 10 Blocks past the Bell: 0.88 s with a dash, and the first ring leaves 0.9 s after its warning began. He lies there until the third ring has left. The Slam's wave is 0.5 high and runs below you, also when it comes back. After the Clapper is broken he strikes these rings with his rim |
+| The Big Drip | Pour | Drops | 0.6 | 1.0 and 1.3 | On a hook of the hall, between two marks. On open ground: a jump, between two marks | The wave is 1 high. Three Blocks are free between two drops, and no mark is laid under a hook. The jump: you are above 1 for 0.54 s, the wave needs 0.48 s to pass below you, and 0.3 s if you move towards it a little |
 | Lost Property | Heap | Splinters | 0.6 | 1.0 and 1.3 | On a hook or a roof, 6 or more above the ground | **Corrected.** The Heap is 5 high and the ring reaches 5.5, so the hook must be 8 up: a high lamp or a roof edge. If there is none within 10 Blocks, the pair does not come |
 | Neverback | Lap | Shed | 0.9 | 1.2 and 1.6 | On the hook, between two marks | It laps the walls, all three hooks are clear of it. The marks are laid so that each hook is in the middle of a free space of 3 |
 | Hold Still | Plates | Flash | 0.3 | 0.6 and 1.8 | Outside the cone, pulled there | Its clock stands still while a friend pulls you. Alone: 7 Blocks of reeling in are 0.2 s of its clock, and it needs 1.8 |
@@ -591,18 +608,18 @@ Added on 2026-12-24, after all 25 bosses had [their attacks in numbers](bosses-a
 | Overdue | Shelves | Stamp | 0.5 | 1.0 and 1.4 | Above the shelves, one handle beside the mark | The shelves are 6 high, the handles go on above. The mark stands still from 1.0 to 1.4 s: one handle further is 4 Blocks, the mark is 3 wide |
 | Long Patience | Palm | Steam | 0.3 | 1.0 and 1.1 | One strap further down | The Palm is 4 high, the next strap 4 lower, and behind a strap no steam ever comes |
 | Once Around | All Aboard | Brass Rings | 0.8 | 1.0 and 1.6 | In the air, through the ring | **Corrected.** The first ring took too long to reach riders far from the carousel. Here each rider has their own ring, and it is with them as the poles fall. The poles are 2 high, the ring's middle 3 |
-| Brass Contrary | Gust | Plates | 0.5 | 1.0 and 1.2 | Behind a post, on the side away from it | **Corrected.** Wind and plates could come from two sides. The pair comes only when the wind blows from it towards you. The next post is at most 10 Blocks away |
+| Brass Contrary | Gust | Plates | 0.5 | 1.0 and 1.2 | Behind a post, on the side away from it, or at the side wall behind it | **Corrected.** Wind and plates could come from two sides. It stands upwind, 4 or more from the side wall, and the plates fly with the wind. So behind a post both miss you, and also at the side wall behind it, where the wind has not begun. One of the two is at most 10 Blocks away, and nobody has to cross a post |
 | Tall Goodnight | Big Breath | Reach | 0.6 | 1.2 and 1.4 | Hanging from a lamp you hold | **Corrected.** The push would have torn you off the thread. Whoever hangs from a lamp they hold is now neither pushed nor hurt. The pole is 1 high |
 | Follow the Pattern | Running Stitch | Stitch | 1.0 | 1.0 and 1.8 | On the new thread, in a free lane | The running needle passes, you jump it (it is 2 high and 2 wide) and land on its thread. The card has shown the free lane for 12 s |
-| Stop Press | Edition | Ink Roller | 2.4 | 3.0 and 3.3 | Beside a pillar, on the high side | **Corrected.** The roller begins late, starts in the middle and runs to the low end. Which side is low is settled when the bells begin, so nobody can turn it round by running. 3 s are 27 Blocks, the hall has 36 |
-| Wrong Number | Hold the Line | Putting You Through | 0.6 | 2.0 and 1.5 | In front of a mouth without a cord | An arm comes only out of a mouth that has one. Two have none, never side by side, so one is at most 18 Blocks away: 2.0 s of running. The lying mouth of the Hard rule always has a cord |
-| Late Bloomer | Shoot | Pollen | 1.0 | 1.0 and 2.0 | Under the wood that has just grown | It leaves the bud 10 above the floor and is 2 thick, a roof. The dust needs 2 s more to fall from the bud to there |
+| Stop Press | Edition | Ink Roller | 2.4 | 3.0 and 3.3 | Beside a pillar, on the high side | **Corrected.** The pair comes only when a pillar that a player built stands on the high side as the bells begin. The roller begins late, starts in the middle and runs to the low end. Which side is low is settled when the bells begin, so nobody can turn it round by running. 3 s are 27 Blocks, the hall has 36 |
+| Wrong Number | Hold the Line | Putting You Through | 0.6 | 2.0 and 1.5 | In front of a mouth without a cord | An arm comes only out of a mouth that has one. Two have none, one in each half of the row, never side by side, so one is at most 16 Blocks away: 1.8 s of running, of 2.0. The lying mouth of the Hard rule always has a cord |
+| Late Bloomer | Shoot | Pollen | 1.0 | 1.0 and 2.0 | Under the new wood or under a roof | The wood leaves the bud 10 above the floor and is 2 thick, but only 6 long after its first second. So who stands further out goes under one of the two stone roofs: at most 14 Blocks, 1.6 s. The dust begins at 2.0 s and is on you at 3.7 s at the earliest. Not under a roof where the brightest lamp is: the thorns reach 4 |
 | The Two Who Went Up | Sling | Tripwire | 0.6 | 0.9 and 1.4 | On a hook, close to the one who stands | **Corrected.** The one who stands first goes under a hook, or the pair does not come. The Sling is empty up to 5 from them, the Tripwire is 1 above the floor |
 | The One That Got Away | Leap | Sweep of the tail | 0.8 | 1.2 and 2.3 | In the air, let go at the top | **Corrected, by the time.** You let go at 1.9 s, 14 up. The wave passes at 2.3 to 2.5 s and is 2 high; you are then still above 4 |
 | All About Me | Look at Me | Temper | 0.2 | 2.0 and 1.0 | In the second shadow | Your moon rattles at 0.2 s and flies at 1.0 s. The next shadow is at most 12 Blocks away, 1.3 s, and the light comes at 2.0 s. It throws only a moon that has such a neighbour |
 | Shall We? | Waltz | Mirror | 0.0 | 1.8 and 1.8 | In the gap, on the side of the true picture | **Corrected.** The gap turns 90 degrees in the three beats, so it is started such that all three places lie on the true side. From one to the next is 5 Blocks, 0.6 s |
 | House Rules | Sign | Stamp | 1.5 | 2.0 and 2.5 | On a thread, left of the line | **Corrected.** The signs are NO JUMPING and KEEP LEFT. "Over the line" broke the second one. Hanging is not jumping, and the Stamp is 3 high. He too keeps left, so he comes to you |
-| The Keeper | Hands | Reel In | 0.6 | 1.2 and 1.4 | On a hook, or on a friend who hangs there | The hands never reach the hooks, and nobody on a thread is caught. Two hooks are enough for four |
+| The Keeper | Hands | Reel In | 0.6 | 1.2 and 1.4 | On a hook, or on a friend who hangs there | The Hands never hurt somebody who hangs, and nobody on a thread is caught. Three hooks, and a friend is one too. **After the Crank is broken** hooks let go after 4 s, so the pair waits until none is resting, 4 s at most. From the moment it is chosen until its end, 2.7 s after it began, the time of every hook stands still: none lets go and none begins to rest |
 
 **In Hardest a boss borrows one attack, and its answer must be there too.** The borrowed one has its own warning, size and speed, and the damage of the stage of whoever uses it. Most answers need nothing but you, a post, a ledge or a hook. These need something in the room:
 
@@ -797,13 +814,13 @@ All three come only in their weather, so their special thing drops twice as ofte
 | **From far away** (10) | 20 of: ice Blocks, salt, shelf Blocks, roof slate, root soil, tank tile · 10 lampcap soil · 5 gems · 3 water pearls · 10 vane feathers. Only of a Biome that somebody here has been to | 15 to 40 |
 | **For the house** (10) | A globe that shows your World · a stuffed Trundler · a clock that goes backwards · a carpet of footprints · a very small door · a bath with feet · an umbrella tree · a window with another view · a record of somebody snoring · a mirror that is a second late | 20 to 60 |
 | **To wear, looks only** (8) | A coat with a hundred pockets · a hat with a smaller hat on it · odd socks · a false beard for lamps · ice cream (never melts) · a price label · a moustache for your pet · a sash that says SECOND | 100 |
-| **Toys** (6) | A tin fish on a string · soap bubbles · a whistle only friends hear · invisible ink for signs · a rubber duck · a box in a box in a box | 10 |
+| **Toys** (6) | A tin fish on a string · soap bubbles · a whistle only friends hear · invisible ink for signs · a rubber duck · *Moon Slice*, [a kite](machines-and-building.md#the-12-kites) | 10 |
 
 **Whoever** (8a): always the first list; from the second the one that belongs to the face of the moon dial.
 
 | Always | Price | With the face | Price |
 |---|---|---|---|
-| 5 glow reeds, sticky or bouncy | 5 | **Lamp:** a lamp that shines round corners | 60 |
+| 5 glow reeds, waxed or hopping | 5 | **Lamp:** a lamp that shines round corners | 60 |
 | 20 Rope shots | 8 | **Drop:** a bottled echo: throw it, and Mobs go there for 8 s | 10 |
 | 2 Spools | 10 | **Gear:** a drill that lasts ten minutes: twice as fast as your best pick, the same power | 25 |
 | 5 Poppers, any temper | 12 | **Blank:** boots that make no sound (looks and *Felt Soles* in one) | 80 |
@@ -892,7 +909,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | 7 | **Living wood** | living wood | Has a leaf that turns to the light |
 | 7 | **Roof** | roof slate, vane feathers | The wardrobe has a chimney |
 | 8 | **Cog** | cog brass, clock silver | Everything opens by itself, a bit late |
-| 8 | **Star** | star brass | The lamp has seven moons |
+| 8 | **Planet** | star brass | The lamp has seven moons |
 
 **Price of a piece** (Game Designer, 2026-12-24). In one theme every piece costs the same, and some pieces need what makes them work, in every theme:
 
@@ -903,7 +920,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | Toy | 2 tin buttons, 6 timber | Living wood | 4 living wood |
 | Wax | 4 candle wax | Roof | 4 roof slates, 1 vane feather |
 | Dance | 4 marble | Cog | 4 cog brass, 1 clock silver |
-| Lampcap | 2 cap skins, 6 timber | Star | 4 star brass |
+| Lampcap | 2 cap skins, 6 timber | Planet | 4 star brass |
 | Ice | 4 Ice Blocks, 1 felt | | |
 
 | Piece | Comes on top, in every theme but Timber | In plain **Timber** |

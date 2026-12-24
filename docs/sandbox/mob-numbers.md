@@ -124,7 +124,7 @@ Each Mob beaten moves the hand on by 6 seconds, one of these three by 20. The *N
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Scout** | 5 | 3 | small | 35 | 34 | 0.6 | 1.2 | 5; runs away at 8 | Alone on the surface by day, one in a screen at most. Pokes 2 far with a flag | He has the buttons for the tin drum |
+| **Flag Bearer** | 5 | 3 | small | 35 | 34 | 0.6 | 1.2 | 5; runs away at 8 | Alone on the surface by day, one in a screen at most. Pokes 2 far with a flag | He has the buttons for the tin drum |
 | **Rifleman** | 5 | 3 | small | 35 | 34 | 0.7 | 2.2 | 3 | The whole row fires on one beat: corks, 14 far at 14 | Jump on the beat |
 | **Lancer** | 5 | 3 | usual | 70 | 34 | 0.8 | 1.8 | 5 | Rushes 10 at 13, and cannot turn | A ditch 2 wide |
 | **Cook** | 5 | 3 | small | 35 | 34 | 0.8 | 2.4 | 3 | Soup in a high arc, 9 far, a puddle 3 wide for 3 s: Burning | Walk in under the arc |
@@ -183,7 +183,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 | Sunday Suit | Felt | Homesick worm | *Night Badge*, 1 in 12, certain at the 25th |
 | Bath Plug | Lead pipe | Homesick worm | *Night Badge*, the same count |
 | Wet Blanket | Felt | Homesick worm | *Night Badge*, the same count |
-| Scout, and the four soldiers | Tin button | Felt | none |
+| Flag Bearer, and the four soldiers | Tin button | Felt | none |
 | Critics | none | none | none; they give Claps |
 
 ### Step 6: when the water has dropped
@@ -228,7 +228,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 | Kite Warden | A second, small kite that comes 1 s later |
 | Hush Figure | Two hold hands: both must be in the light |
 | Scaler, Hinge Hound | Lets a bucket fall first · Bounds twice |
-| Furnace Cook (**Overwound Cook**, in the Hurry) | Pours to both sides |
+| Furnace Cook (**Hurried Cook**, in the Hurry) | Pours to both sides |
 
 | Mob | Always | Second thing | Special thing, odds |
 |---|---|---|---|
@@ -251,7 +251,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Night Clerk** | 7 | 7 | usual | 390 | 100 | 0.6 | 1.4 | 5 | Reads out who you are, then strikes your name from the list with a pen, 4 far | Put your lamp away: he cannot read, and looks for his glasses for 3 s |
+| **Night Clerk** | 7 | 7 | usual | 390 | 100 | 0.6 | 1.4 | 5 | Reads out who you are, then crosses your name off the list with a pen, 4 far | Put your lamp away: he cannot read, and looks for his glasses for 3 s |
 | **Runaway Ladder** | 7 | 7 | large | 780 | heavy 200 | 0.9 | 2.2 | 3; rushes at 15 | Rolls along the shelves on its rail, 14 far, and rakes everything | Climb it. It brings you to the top shelf |
 | **Loose Pages** | 7 | 7 | swarm | 98 | 100 | 0.6 | 1.2 | 7, floating | Eight pages. When they have gathered into a book, it snaps shut, 3 far | Hit one early, and the book has a gap: stand there |
 | **Ink Blot** | 7 | 7 | small | 195 | 50 | 0.7 | 1.8 | 6, along any surface | Runs up you: Faint, and your Light does not fill for 4 s | A lit lamp dries it: half as fast, twice the harm |
@@ -310,10 +310,10 @@ Visitors drop what they drop at home, their special thing twice as often.
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Beadle** | 8 | 8 | usual | 550 | 120 | 0.7 | 1.4 | 4 | Steel. Keeps you off with a pole, 4 far | Inside the pole he is helpless |
+| **Pole Guard** | 8 | 8 | usual | 550 | 120 | 0.7 | 1.4 | 4 | Steel. Keeps you off with a pole, 4 far | Inside the pole he is helpless |
 | **Cannonball Dancer** | 8 | 8 | large | 1,100 | heavy 240 | 0.9 | 2.0 | 8, on her ball | Steel. Rolls 12 along the ledge | Hit the ball away from under her |
 | **Boxer on a spring** | 8 | 8 | small | 275 | 120 | 0.5 | 1.0 | rooted; leaps 6 | Steel. Two quick blows, 2 far | After the second he wobbles |
-| **Skeet** | 8 | 8 | swarm | 138 | 120 | 0.6 | 1.0 | 12, in an arc | Shot. Flies out in pairs and bursts, 2 around it | Shoot where it will be |
+| **Clay Bird** | 8 | 8 | swarm | 138 | 120 | 0.6 | 1.0 | 12, in an arc | Shot. Flies out in pairs and bursts, 2 around it | Shoot where it will be |
 | **Weather Hen** | 8 | 8 | usual | 550 | 120 | 0.8 | 1.8 | rooted, turns | Shot. A gust and a feather, 18 far, always with the wind | From the side the tail points to |
 | **Glass Rider** | 8 | 8 | usual | 550 | heavy 240 | 0.9 | 2.0 | 6; rushes at 16 | Shot. Lance down, across from island to island | He shines before he comes. One shot in the glass horse, and he walks |
 | **Snuffer** | 8 | 8 | usual | 550 | 60 | 0.8 | 1.6 | 4 | Spark. A little hat on a stick, 3 far: takes 3 Light from you | Give it a flame on the wall to put out |
@@ -352,7 +352,7 @@ Visitors drop what they drop at home, their special thing twice as often.
 | Shelf | From | You choose one |
 |---|---|---|
 | Lowest | 500 points | 3 small Luck potions · 100 special shots of one kind · a balloon on your thread (it lifts nothing) · toy furniture |
-| Middle | 1,200 | A shooting gallery for your Base with three Tin Ducks · a fair Outfit piece · 1 half an hour · 10 half tickets |
+| Middle | 1,200 | A shooting gallery for your Base with three Tin Ducks · a fair Outfit piece · 1 half an hour · 10 half tickets · the [*Runaway Broom*](gear-and-growing.md#something-to-ride) |
 | **Top** | wave 15 | **The Big Bear:** a cuddly bear 6 × 6 Blocks large. Its lap is a bed, and it counts as light, table and chair. Or 1 hour |
 
 After wave 15 it goes on with the 15th for the score, and each further 500 points give one more from the lowest shelf.
@@ -400,7 +400,7 @@ Three of the twelve are offered to each player, never one they have. The *Loyalt
 
 | Rewards by floor | |
 |---|---|
-| 7, 13, 20 | What the three carry, and 1, 1 and 2 half an hour |
+| 7, 13, 20 | What the three carry, and *Half an hour*: 1, 1 and 2 |
 | Every 5th | A piece of furniture of a floor you were on |
 | The roof | The *Loyalty Card*; later 1 hour |
 
@@ -410,7 +410,7 @@ Three of the twelve are offered to each player, never one they have. The *Loyalt
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Snow Figure** | 8 | 6 | small | 125 | 82 | 0.6 | 1.4 | uphill 2, level 5, downhill 16 | The sledge rushes; on foot it throws a snowball, 10 far at 12: Cold | The hat. One hit on it, and all is only snow |
 
-On their own feet uphill they do nothing but climb. Beside a fire they melt in 4 s. Every tenth wears a hat that one of you once lost.
+On their own feet uphill they do nothing but climb. Beside a fire they melt in 4 s. Every tenth wears a hat that one of you once lost. How it starts and ends: [the Event](more-bosses-and-events.md#snowed-under).
 
 | Mob | Always | Second thing | Special thing, odds |
 |---|---|---|---|
@@ -461,7 +461,7 @@ Health, looks and ideas: [the list](more-bosses-and-events.md#4-mini-bosses). Fi
 | The Grand Wardrobe | 20 Mobs' worth, an Outfit piece | *Winter Coat*, 1 in 4, certain at the 8th |
 | Out of His Box | 20 Mobs' worth, 3 tight springs | *Spring Heels*, 1 in 4, certain at the 8th |
 | The Manageress | 30 Mobs' worth, 1 half an hour | *Everything Must Go*, 1 in 4, certain at the 8th |
-| The Long Ruler | 30 Mobs' worth, 5 dawn metal | *Rule of Thumb*, 1 in 4, certain at the 8th |
+| The Long Ruler | 30 Mobs' worth, 5 dawn metal | *Rule of Thumb*, 1 in 4, certain at the 8th; *Long Drill* and *Long Trowel*, 1 in 5 each, certain at the 10th |
 
 ### The three from before
 

@@ -67,7 +67,7 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 | Salt Flats and Galleries | 1, 23 | 5 | Salt Storm: 26 | 15; on sick salt every second 5, 23 or 1 in its sick form |
 | Locked Library | Paper Clerks | 16 | Late Fees | 17 |
 | The Star Machine | Brass Moons | Brass Moons | Stars in Line | 16 |
-| Foundry (Low Fires) | 20 | 20 | Boil-Over | Overwound Cook |
+| Foundry (Low Fires) | 20 | 20 | Boil-Over | Hurried Cook |
 
 **Layers without a Biome:** plain Roofline 1, 2, 5; plain Under-streets 3, 4; plain Deep Halls 7, 9; Low Fires 20; open High Spray 14.
 

@@ -1,0 +1,107 @@
+using System;
+
+namespace Lantern.Rules
+{
+    /// <summary>What a player keeps between two evenings: a World or a character. Saves writes and opens it.</summary>
+    public abstract class Saved
+    {
+        public const int LongestName = 32;
+
+        /// <summary>Never changes, and is the name of the file. The player's own words never become a path.</summary>
+        public readonly Guid Id;
+        public readonly string Name;
+
+        /// <summary>The number of the save this was opened from or last written as. 0 if it never was.</summary>
+        internal long Number;
+
+        /// <summary>
+        /// The file of a save that began and did not end well. It may be whole on the disk all the same; by this it is
+        /// known again as our own, and not taken for the save of another copy of the game.
+        /// </summary>
+        internal byte[] Unfinished;
+
+        /// <summary>Whether Saves has kept a copy of how it was before this session.</summary>
+        internal bool StartKept;
+
+        private long secondsPlayed;
+
+        private protected Saved(Guid id, string name, long secondsPlayed)
+        {
+            if (id == Guid.Empty)
+                throw new ArgumentException("It needs an id of its own.", nameof(id));
+            if (name == null)
+                throw new ArgumentNullException(nameof(name));
+            if (!IsName(name))
+                throw new ArgumentException($"A name is 1 to {LongestName} letters on one line.", nameof(name));
+            Id = id;
+            Name = name;
+            SecondsPlayed = secondsPlayed;
+        }
+
+        public long SecondsPlayed
+        {
+            get => secondsPlayed;
+            set => secondsPlayed = value >= 0
+                ? value
+                : throw new ArgumentOutOfRangeException(nameof(value), value, "Nobody played less than nothing.");
+        }
+
+        internal static bool IsName(string name) =>
+            !string.IsNullOrWhiteSpace(name) && name.Length <= LongestName && CanBeWritten(name);
+
+        // Half a letter (one of the two halves of an emoji) would come back as another one.
+        private static bool CanBeWritten(string name)
+        {
+            for (int i = 0; i < name.Length; i++)
+            {
+                if (char.IsControl(name[i]))
+                    return false;
+                if (char.IsSurrogatePair(name, i))
+                    i++;
+                else if (char.IsSurrogate(name[i]))
+                    return false;
+            }
+            return true;
+        }
+    }
+
+    /// <summary>A World with its name. Everything the Host's PC keeps of it.</summary>
+    public sealed class SavedWorld : Saved
+    {
+        public readonly World World;
+
+        public SavedWorld(Guid id, string name, World world, long secondsPlayed = 0) : base(id, name, secondsPlayed) =>
+            World = world ?? throw new ArgumentNullException(nameof(world));
+    }
+
+    /// <summary>
+    /// A character with their bag. It belongs to a player, not to a World: the player's own PC keeps it, whichever
+    /// World they are in.
+    /// </summary>
+    public sealed class SavedCharacter : Saved
+    {
+        public readonly Bag Bag;
+
+        /// <summary>A Guest's character on the Host's PC. It is never written there.</summary>
+        public bool IsVisitor { get; private set; }
+
+        public SavedCharacter(Guid id, string name, Bag bag, long secondsPlayed = 0) : base(id, name, secondsPlayed) =>
+            Bag = bag ?? throw new ArgumentNullException(nameof(bag));
+
+        /// <summary>The character as bytes, for the Host of the World they are going to.</summary>
+        public byte[] Pack() => SaveFile.Write(this, Number, default);
+
+        /// <summary>
+        /// A Guest's character, from what their PC sent. Throws SaveRefusedException if the bytes are damaged or from
+        /// a newer game.
+        /// </summary>
+        public static SavedCharacter Visitor(byte[] packed)
+        {
+            if (packed == null)
+                throw new ArgumentNullException(nameof(packed));
+            var visitor = (SavedCharacter)new SaveFile(packed, SavedKind.Character, lowestNumber: 0).Open();
+            visitor.IsVisitor = true;
+            return visitor;
+        }
+    }
+}
