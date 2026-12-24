@@ -17,8 +17,6 @@ namespace Lantern.Rules
         /// <summary>wide and high are his box, and fromX is its middle.</summary>
         public UncleFlop(World world, UncleGreen green, int wide, int high, float fromX, bool right)
         {
-            if (world != null)
-                throw new NotImplementedException();
             this.wide = wide;
             this.high = high;
             this.fromX = fromX;
@@ -75,8 +73,6 @@ namespace Lantern.Rules
         private UncleFall(World world, UncleGreen green, Body stands, float left, float right, float tall, float high,
             bool staysThere, float warning, float takes, float open)
         {
-            if (world != null)
-                throw new NotImplementedException();
             floor = green.Floor;
             this.takes = takes;
             this.high = high;
@@ -141,8 +137,6 @@ namespace Lantern.Rules
         /// <summary>wide and high are his box, fromX its middle, and targets where the players stand: one, or two.</summary>
         public UnclePips(World world, UncleGreen green, int wide, int high, float fromX, IReadOnlyList<float> targets)
         {
-            if (world != null)
-                throw new NotImplementedException();
             // The rows keep step with each other, so that the room between two pips stays.
             int first = (int)Math.Floor(targets[0]);
             foreach (float target in targets)
@@ -204,8 +198,6 @@ namespace Lantern.Rules
         /// <summary>wide is his box, and fromX its middle: the wave begins there and runs so far beyond his edge.</summary>
         public UnclePour(World world, UncleGreen green, int wide, float fromX, bool right)
         {
-            if (world != null)
-                throw new NotImplementedException();
             start = fromX;
             way = right ? 1 : -1;
             int first = right ? (int)Math.Floor(fromX) : (int)Math.Ceiling(fromX) - 1;

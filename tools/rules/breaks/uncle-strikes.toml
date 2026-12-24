@@ -1,0 +1,357 @@
+# Great-Uncle Gulp's flop, pips, pour, topple and clap (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "he flops both ways"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'fromX + (right ? Uncle.FlopFar : -Uncle.FlopFar), wide'
+new = 'fromX + Uncle.FlopFar, wide'
+
+[[break]]
+name = "a flop stays between the walls"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'LandsAt = green.AtMost(fromX + (right ? Uncle.FlopFar : -Uncle.FlopFar), wide);'
+new = 'LandsAt = fromX + (right ? Uncle.FlopFar : -Uncle.FlopFar);'
+
+[[break]]
+name = "a flop warns as high as he is"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''floor + high - Boss.Margin);
+            Warning = Uncle.FlopWarning;'''
+new = '''floor + 1);
+            Warning = Uncle.FlopWarning;'''
+
+[[break]]
+name = "a flop is over after his open time"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Lands + Uncle.FlopOpen'
+new = 'Lands'
+
+[[break]]
+name = "a flop hurts only on the way down"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'time < Uncle.FlopWarning + arc.Rises'
+new = 'time < Uncle.FlopWarning'
+
+[[break]]
+name = "a flop hurts for a moment once he is down"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''time >= Lands + Uncle.Impact)
+                return Nothing;
+            Body body'''
+new = '''time >= Lands)
+                return Nothing;
+            Body body'''
+
+[[break]]
+name = "then no more"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = ''' || time >= Lands + Uncle.Impact)
+                return Nothing;
+            Body body'''
+new = ''')
+                return Nothing;
+            Body body'''
+
+[[break]]
+name = "a flop hurts only where he is"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'DangerStrip.Cut(landing, body.X - Half, body.X + Half)'
+new = 'landing'
+
+[[break]]
+name = "he passes over whoever is lower"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'time < Lands ? DangerStrip.Between(under, body.Y - high / 2 + Boss.Margin, float.PositiveInfinity) : under'
+new = 'under'
+
+[[break]]
+name = "he crushes who is in a hole under him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = ' : under;'
+new = ' : DangerStrip.Between(under, floor, float.PositiveInfinity);'
+
+[[break]]
+name = "he rises on his way"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'floor + Math.Max(0, (float)arc.HeightAt(since))'
+new = 'floor'
+
+[[break]]
+name = "his box flies along"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Between(fromX, LandsAt, since / Uncle.FlopTakes)'
+new = 'since > 0 ? LandsAt : fromX'
+
+[[break]]
+name = "a flop is a hair narrower than he looks"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'private float Half => wide / 2 - Boss.Margin'
+new = 'private float Half => wide / 2'
+
+[[break]]
+name = "a tower topples both ways"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong)'
+new = 'foot + Uncle.ToppleLong'
+
+[[break]]
+name = "it falls from his foot's edge"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '(right ? Uncle.TowerWide : -Uncle.TowerWide) / 2f'
+new = '0'
+
+[[break]]
+name = "it ends at the left wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Max(green.LeftWall, Math.Min(green.RightWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong)))'
+new = 'Math.Min(green.RightWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong))'
+
+[[break]]
+name = "it ends at the right wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Max(green.LeftWall, Math.Min(green.RightWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong)))'
+new = 'Math.Max(green.LeftWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong))'
+
+[[break]]
+name = "at a notch he lies longer"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'hasNotch ? Uncle.ToppleOpenWithNotch : Uncle.ToppleOpen'
+new = 'Uncle.ToppleOpen'
+
+[[break]]
+name = "a tower stands up again"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'staysThere || time < Length'
+new = 'true'
+
+[[break]]
+name = "a pancake does not"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '(staysThere || time < Length)'
+new = '(time < Length)'
+
+[[break]]
+name = "he lies as soon as he is down"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'time >= Lands && (staysThere'
+new = 'time >= Lands + 1 && (staysThere'
+
+[[break]]
+name = "a clap stays between the walls"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'green.AtMost(x + (right ? Uncle.ClapLong : -Uncle.ClapLong), Uncle.ClapLong)'
+new = 'x + (right ? Uncle.ClapLong : -Uncle.ClapLong)'
+
+[[break]]
+name = "he claps both ways"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'x + (right ? Uncle.ClapLong : -Uncle.ClapLong)'
+new = 'x + Uncle.ClapLong'
+
+[[break]]
+name = "what falls is 2 high"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'GroundLine.Fill(world, left + Boss.Margin, right - Boss.Margin, floor + high - Boss.Margin)'
+new = 'GroundLine.Fill(world, left + Boss.Margin, right - Boss.Margin, floor + high + 1)'
+
+[[break]]
+name = "it comes from above"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'return bottom < floor + high - Boss.Margin ? DangerStrip.Between(landing, bottom, float.PositiveInfinity) : Nothing;'
+new = 'return landing;'
+
+[[break]]
+name = "it breaks what it falls on"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''protected override IEnumerable<DangerStrip> Breaking(float time) => Hurting(time);
+    }
+
+    /// <summary>
+    /// Six'''
+new = '''protected override IEnumerable<DangerStrip> Breaking(float time) => Nothing;
+    }
+
+    /// <summary>
+    /// Six'''
+
+[[break]]
+name = "the rows keep step"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'first + (int)Math.Round((Math.Floor(target) - first) / Uncle.PipEvery) * Uncle.PipEvery'
+new = '(int)Math.Floor(target)'
+
+[[break]]
+name = "the row goes from him to them"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''bool right = target >= fromX;
+                int step'''
+new = '''bool right = true;
+                int step'''
+
+[[break]]
+name = "no pip falls before his edge"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'int before = Math.Max(0, (int)Math.Floor((right ? column - edge : edge - column - 1) / Uncle.PipEvery));'
+new = 'int before = Uncle.Pips - 2;'
+
+[[break]]
+name = "whoever stands in him has one"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'int before = Math.Max(0, (int)Math.Floor((right ? column - edge : edge - column - 1) / Uncle.PipEvery));'
+new = 'int before = (int)Math.Floor((right ? column - edge : edge - column - 1) / Uncle.PipEvery);'
+
+[[break]]
+name = "at a wall the row begins nearer to him"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Max(Uncle.Pips - 2, Uncle.Pips - 1 - after)'
+new = 'Uncle.Pips - 2'
+
+[[break]]
+name = "one pip falls behind them"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Max(Uncle.Pips - 2, Uncle.Pips - 1 - after)'
+new = 'Uncle.Pips - 1'
+
+[[break]]
+name = "no pip falls beyond the wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '!green.Inside.HasColumn(column) || '
+new = ''
+
+[[break]]
+name = "no two fall on one place"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = ' || pips.Exists(pip => (int)pip.Way.Left == column)'
+new = ''
+
+[[break]]
+name = "one after the other"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Uncle.PipsWarning + i * Uncle.PipsApart'
+new = 'Uncle.PipsWarning'
+
+[[break]]
+name = "a pip is only where it is"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'DangerStrip.Between(new[] { way }, bottom, bottom + 1)'
+new = 'new[] { way }'
+
+[[break]]
+name = "a pip comes from as high as he is"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Between(way.TopLeft - 1, ground,'
+new = 'Between(ground + 2, ground,'
+
+[[break]]
+name = "a pip breaks a placed Block"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''protected override IEnumerable<DangerStrip> Breaking(float time) => Hurting(time);
+    }
+
+    /// <summary>
+    /// He pours'''
+new = '''protected override IEnumerable<DangerStrip> Breaking(float time) => Nothing;
+    }
+
+    /// <summary>
+    /// He pours'''
+
+[[break]]
+name = "the wave stops at the right wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Min(green.RightWall, first + Far(wide))'
+new = 'first + Far(wide)'
+
+[[break]]
+name = "the wave stops at the left wall"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Max(green.LeftWall, first + 1 - Far(wide))'
+new = 'first + 1 - Far(wide)'
+
+[[break]]
+name = "the wave ends in the hole"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''if (Mould.Holes.Count > 0)
+            {'''
+new = '''if (false)
+            {'''
+
+[[break]]
+name = "in the third of three"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Mould.Holes[Mould.Holes.Count - 1].Area'
+new = 'Mould.Holes[0].Area'
+
+[[break]]
+name = "it runs so far beyond his edge"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'wide / 2 + Uncle.PourFar'
+new = 'Uncle.PourFar'
+
+[[break]]
+name = "it arrives at the mouth"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Mould.Holes.Count > 0 ? GoneAt(MouthOf(Mould.Holes[0])) : gone'
+new = 'gone'
+
+[[break]]
+name = "he sets after it"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Stops + Uncle.Sets'
+new = 'Stops'
+
+[[break]]
+name = "it lasts until it is through every tunnel"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'Math.Max(Stops + Uncle.Sets, Warning + over / Uncle.PourSpeed)'
+new = 'Stops + Uncle.Sets'
+
+[[break]]
+name = "the wave is 3 long"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'from + way * Math.Max(0, gone - Uncle.WaveLong)'
+new = 'from'
+
+[[break]]
+name = "side tunnels are not dry"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''foreach (UncleHole hole in Mould.Holes)
+                AddFloors(world, hole);'''
+new = ''
+
+[[break]]
+name = "back into a tunnel it runs after the mouth"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'gone - one.Gone)'
+new = 'gone)'
+
+[[break]]
+name = "back it runs back"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'one.MouthX, -way, gone'
+new = 'one.MouthX, way, gone'
+
+[[break]]
+name = "no floor is warned twice"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'else if (!run.Exists(one => (int)one.Left == spot.X && (int)Math.Floor(one.BottomLeft) == spot.Y))'
+new = 'else'
+
+[[break]]
+name = "only a floor is wet"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''if (!world[below].IsSolid)
+                    continue;'''
+new = ''
+
+[[break]]
+name = "the wave breaks no Block"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'protected override IEnumerable<DangerStrip> Breaking(float time) => Nothing;'
+new = 'protected override IEnumerable<DangerStrip> Breaking(float time) => Hurting(time);'
+
+[[break]]
+name = "his walls are not his place"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'place.X + 1, place.Y, place.Width - 2, place.Height'
+new = 'place.X, place.Y, place.Width, place.Height'

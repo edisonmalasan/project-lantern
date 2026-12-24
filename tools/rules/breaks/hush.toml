@@ -196,8 +196,8 @@ new = 'row >= highest - 1'
 [[break]]
 name = "the left wave takes the wrong side of a slope"
 file = "game/Assets/Lantern/Rules/GroundLine.cs"
-old = 'step > 0 ? atRight : atLeft'
-new = 'atRight'
+old = 'step > 0 ? over.BottomRight : over.BottomLeft'
+new = 'over.BottomRight'
 
 [[break]]
 name = "the left wave begins one column off"

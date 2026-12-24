@@ -333,6 +333,7 @@ namespace Lantern.Tests.Rules
             Tunnel(43, 44, 16);
             var pour = new UnclePour(world, Green, 14, 34, right);
             Assert.AreEqual(new Area(right ? 43 : 18, 15, 7, 5), pour.Mould.Holes.Single().Area);
+            CollectionAssert.AllItemsAreUnique(pour.Warned);
 
             // Its front is at the mouth, 45, after 11 of its 8 a second, and then runs both ways.
             float mouth = 1 + 11 / 8f;
