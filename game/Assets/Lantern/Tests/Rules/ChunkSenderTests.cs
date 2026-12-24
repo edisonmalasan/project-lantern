@@ -164,6 +164,34 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AClockThatStepsBackCostsNothingAndSendingGoesOnFromThere()
+        {
+            SendWhatMayGoOfAFullSquareAt(100);
+
+            Assert.IsNull(sender.Next(Guest, 90));
+            Assert.IsNotNull(sender.Next(Guest, 90.25), "a quarter of a second after the step back");
+        }
+
+        [Test]
+        public void ATimeThatIsNoNumberCountsAsNoTimeAndIsNotRemembered(
+            [Values(double.NaN, double.PositiveInfinity, double.NegativeInfinity)] double wrong)
+        {
+            SendWhatMayGoOfAFullSquareAt(100);
+
+            Assert.IsNull(sender.Next(Guest, wrong));
+            Assert.IsNull(sender.Next(Guest, 100), "no time has passed since");
+            Assert.IsNotNull(sender.Next(Guest, 100.25), "a quarter of a second later");
+        }
+
+        private void SendWhatMayGoOfAFullSquareAt(double time)
+        {
+            foreach (Chunk chunk in Square(2, 2, 6, 6))
+                Fill(chunk);
+            for (int sent = 0; sender.Next(Guest, time) != null; sent++)
+                Assert.Less(sent, 10, "it never stops sending");
+        }
+
+        [Test]
         public void AskingInVainMakesNoGarbage()
         {
             SendTwoFullOnesAndReachAThird(out Body guest);

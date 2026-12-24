@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -237,6 +238,88 @@ namespace Lantern.Tests.Rules
                 AssertAt(200, -100, arrived.Move(body, 200, -100));
                 AssertAt(-100, 200, arrived.Move(body, -100, 200));
             }
+        }
+
+        // However thin a body is, or of however little sense, it is at least where its middle is.
+        [Test]
+        public void ABodyWithNoSizeIsStillSomewhere([Values(0.03f, 0f, -5f)] float size)
+        {
+            Arrive(new Chunk(1, 1));
+            Body Small(float x, float y) => new Body(x, y, size, size);
+
+            Assert.IsFalse(arrived.Has(Small(64, 48)));
+            Assert.IsFalse(arrived.Has(Small(48, 64)));
+            Assert.IsTrue(arrived.Has(Small(63.99f, 48)));
+            foreach ((float toX, float toY, float x, float y) in new[]
+                { (80f, 48f, 63.98f, 48f), (10f, 48f, 32.02f, 48f), (48f, 80f, 48f, 63.98f), (48f, 10f, 48f, 32.02f) })
+            {
+                Body body = arrived.Move(Small(48, 48), toX, toY);
+
+                Assert.AreEqual(x, body.X, 0.001f, "across");
+                Assert.AreEqual(y, body.Y, 0.001f, "up");
+                Assert.AreEqual(size, body.Width);
+                Assert.IsTrue(arrived.Has(body), "it must not end where it would be held for good");
+            }
+        }
+
+        [Test]
+        public void ABodyOrATargetThatIsNoNumberMovesNothing()
+        {
+            Arrive(new Chunk(1, 1));
+            foreach (float wrong in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity })
+            {
+                AssertAt(48, 48, arrived.Move(At(48, 48), wrong, 48));
+                AssertAt(48, 48, arrived.Move(At(48, 48), 48, wrong));
+            }
+
+            foreach (Body nowhere in new[]
+            {
+                new Body(float.NaN, 48, 0.8f, 0.8f), new Body(48, float.NaN, 0.8f, 0.8f),
+                new Body(48, 48, float.NaN, 0.8f), new Body(48, 48, 0.8f, float.NaN),
+                new Body(float.PositiveInfinity, 48, 0.8f, 0.8f),
+            })
+            {
+                Assert.IsFalse(arrived.Has(nowhere), $"{nowhere.X}, {nowhere.Y}, {nowhere.Width} x {nowhere.Height}");
+                Body still = arrived.Move(nowhere, 40, 40);
+                Assert.AreEqual((nowhere.X, nowhere.Y), (still.X, still.Y));
+            }
+        }
+
+        [Test]
+        public void AnEnormousMoveTakesNoLongerThanTheWorldIsWide()
+        {
+            foreach (Chunk chunk in truth.Chunks)
+                Arrive(chunk);
+            var clock = Stopwatch.StartNew();
+
+            for (int again = 0; again < 3; again++)
+                foreach (float far in new[] { 2e9f, -2e9f, 3e38f, -3e38f })
+                {
+                    Body across = arrived.Move(At(50, 50), far, 50), up = arrived.Move(At(50, 50), 50, far);
+
+                    Assert.AreEqual(far, across.X);
+                    Assert.AreEqual(far, up.Y);
+                }
+
+            Assert.Less(clock.Elapsed.TotalSeconds, 1);
+        }
+
+        // The World is 120 x 100, so its last Chunks reach to 128, past its edges.
+        [Test]
+        public void PastTheWorldThereIsNothingToWaitFor()
+        {
+            foreach (Body past in new[] { At(125, 50), At(50, 105), At(125, 105), At(120.4f, 50), At(50, 100.4f) })
+                Assert.IsTrue(arrived.Has(past), $"{past.X}, {past.Y}");
+            // Partly inside still waits.
+            foreach (Body partly in new[] { At(120.2f, 50), At(50, 100.2f) })
+                Assert.IsFalse(arrived.Has(partly), $"{partly.X}, {partly.Y}");
+        }
+
+        [Test]
+        public void ABodyComingBackFromPastTheWorldStopsAtItsEdge()
+        {
+            AssertAt(120.4f, 50, arrived.Move(At(125, 50), 110, 50));
+            AssertAt(50, 100.4f, arrived.Move(At(50, 105), 50, 90));
         }
 
         private static void AssertAt(float x, float y, Body body, float within = 0.001f)
