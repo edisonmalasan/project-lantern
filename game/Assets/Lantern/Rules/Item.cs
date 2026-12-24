@@ -65,7 +65,8 @@ namespace Lantern.Rules
         GrumpyBox = 54,
         FeltSoles = 55,
         SecondKnot = 56,
-        SpareFuse = 57
+        SpareFuse = 57,
+        Doorknocker = 61
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>

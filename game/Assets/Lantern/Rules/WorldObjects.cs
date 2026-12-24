@@ -17,6 +17,7 @@ namespace Lantern.Rules
 
         /// <summary>The Street Lamps that stand. They are in no file and in no Chunk's bytes.</summary>
         public PlantedLamps Lamps { get; } = new PlantedLamps();
+        public GrumpyBoxes Boxes { get; } = new GrumpyBoxes();
 
         /// <summary>For a planted Street Lamp: nothing of this list stands there.</summary>
         public bool IsFree(Spot spot) => this[spot] == null;

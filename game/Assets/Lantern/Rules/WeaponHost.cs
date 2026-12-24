@@ -27,12 +27,14 @@ namespace Lantern.Rules
     {
         public readonly HitRefusal Refusal;
         public readonly int Damage, Light;
+        public readonly bool Opens;
 
-        public HitAnswer(HitRefusal refusal, int damage = 0, int light = 0)
+        public HitAnswer(HitRefusal refusal, int damage = 0, int light = 0, bool opens = false)
         {
             Refusal = refusal;
             Damage = damage;
             Light = light;
+            Opens = opens;
         }
     }
 
@@ -123,7 +125,7 @@ namespace Lantern.Rules
         /// A player's PC says that a use hit. enemy is a number of the caller's choice, the same for a boss and its Boss
         /// Part; target is where the Host has it.
         /// </summary>
-        public HitAnswer Hit(int player, int use, int enemy, Body target, double now)
+        public HitAnswer Hit(int player, int use, int enemy, Body target, double now, bool boss = false)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)

@@ -22,7 +22,9 @@ namespace Lantern.Rules
         /// <summary>The Street Lamp was held over to the end of its swing: it would stay in the ground.</summary>
         Plant,
         /// <summary>A far Street Lamp has been called for long enough: it comes back.</summary>
-        Recall
+        Recall,
+        /// <summary>The baton was held long enough: the Helper is sent where its player points.</summary>
+        Order
     }
 
     /// <summary>Where the Street Lamp is, as its hand is told.</summary>
@@ -64,6 +66,7 @@ namespace Lantern.Rules
         public const double Remember = 0.15;
         /// <summary>How long the candle is held after its first flame before a second is ready.</summary>
         public const double StickHold = 0.40;
+        public const double OrderHold = 0.30;
         /// <summary>The rest after a start that was broken off.</summary>
         public const double BrokenRest = 0.20;
         /// <summary>A press this long before to this long after the end of the rest is on the beat.</summary>

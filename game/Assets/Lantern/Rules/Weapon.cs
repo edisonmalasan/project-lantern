@@ -16,7 +16,9 @@ namespace Lantern.Rules
         /// <summary>One press, one use: holding is for something else.</summary>
         Once,
         /// <summary>A heavy swing; holding on leaves it standing in the ground, and LampAt says what a press does.</summary>
-        Lamp
+        Lamp,
+        /// <summary>A light swing at the press; held on, it gives the order to the Helper.</summary>
+        Baton
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -93,6 +95,9 @@ namespace Lantern.Rules
         /// <summary>Strength 1 is the swing, strength 2 the pull-out.</summary>
         public static readonly Weapon StreetLamp = new Weapon(ItemKind.StreetLamp, HandStyle.Lamp, 0.24, 0.14, 0.46,
             new Power(35, 2.8f), new Power(52, 2.8f));
+
+        public static readonly Weapon GrumpyBox = new Weapon(ItemKind.GrumpyBox, HandStyle.Baton, 0, 0.10, 0.23, new Power(1, 1f));
+        public static readonly Weapon Doorknocker = new Weapon(ItemKind.Doorknocker, HandStyle.Swing, 0, 1, 1, new Power(1, 1f));
 
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
