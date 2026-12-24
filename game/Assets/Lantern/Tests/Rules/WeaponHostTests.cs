@@ -203,6 +203,27 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((HitRefusal.None, 10, 1), (second.Refusal, second.Damage, second.Light));
         }
 
+        // What shoots, with no hand behind it: every weapon's blow can be started like this.
+        [TestCase(Bow, Candle, 12)]
+        [TestCase(Candle, Hand, 8)]
+        public void TwoShotsAtTheSameMomentFromAnotherThingBothHit(ItemKind weapon, ItemKind held, int damage)
+        {
+            var joined = new Bag();
+            joined.Put(1, new Stack(new Thing(held, 0, Tuning.None, 0, weapon), 1));
+            int strength = weapon == Bow ? 3 : 2;
+            var air = new ShotsInTheAir();
+
+            for (int shot = 0; shot < 2; shot++)
+            {
+                Assert.AreEqual(HitRefusal.None,
+                    host.Use(new Blow(Anna, ++uses, held, weapon, 0, 10, 1, 0, now, strength), joined, At(0), now, out Blow accepted));
+                air.Add(new Shot(accepted));
+                HitAnswer answer = Hit(1f);
+                Assert.AreEqual((HitRefusal.None, damage, 1), (answer.Refusal, answer.Damage, answer.Light));
+            }
+            Assert.AreEqual(2, air.Flying.Count);
+        }
+
         [Test]
         public void TooManyUsesInTwoSecondsAreRefused()
         {
