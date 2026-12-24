@@ -58,7 +58,7 @@ namespace Lantern.Rules
             public Blow Blow;
             public double Arrived;
             public HitRefusal Refusal;
-            public bool Stopped;
+            public bool Stopped, Stuck;
             public readonly HashSet<int> Struck = new HashSet<int>();
         }
 
@@ -121,7 +121,7 @@ namespace Lantern.Rules
 
             Weapon weapon = Weapon.Find(made.Blow.Weapon);
             bool shot = weapon.Style != HandStyle.Swing;
-            if (made.Struck.Contains(enemy) || shot && made.Struck.Count > 0)
+            if (made.Struck.Contains(enemy) || shot && (made.Struck.Count > 0 || made.Stuck))
                 return new HitAnswer(HitRefusal.AlreadyHit);
 
             Power power = weapon.Of(made.Blow.Strength);
@@ -139,8 +139,27 @@ namespace Lantern.Rules
         public StuckFlames Flames { get; } = new StuckFlames();
 
         /// <summary>A player's PC says that the second flame of a use stuck to this side of this Block.</summary>
-        public HitRefusal Stick(int player, int use, World world, Spot spot, CellSide side, double now) =>
-            throw new NotImplementedException();
+        public HitRefusal Stick(int player, int use, World world, Spot spot, CellSide side, double now)
+        {
+            Made made = Find(player, use);
+            if (made == null || made.Stopped || made.Arrived <= now - Keep)
+                return HitRefusal.UnknownUse;
+            if (made.Refusal != HitRefusal.None)
+                return made.Refusal;
+            // Only the second flame sticks.
+            if (made.Blow.Weapon != ItemKind.PocketCandle || made.Blow.Strength != 2)
+                return HitRefusal.UnknownUse;
+            if (made.Stuck || made.Struck.Count > 0)
+                return HitRefusal.AlreadyHit;
+
+            var cell = new Body(spot.X + 0.5f, spot.Y + 0.5f, 1f, 1f);
+            if (!(FromFlight(made.Blow, Weapon.PocketCandle.Of(2), cell, now) <= Shot.Radius + Beyond))
+                return HitRefusal.TooFar;
+            if (!Flames.Stick(world, player, spot, side, now))
+                return HitRefusal.NothingThere;
+            made.Stuck = true;
+            return HitRefusal.None;
+        }
 
         /// <summary>The player has left. If they come back, their uses are counted from the start again.</summary>
         public void Forget(int player) => attackers.Remove(player);

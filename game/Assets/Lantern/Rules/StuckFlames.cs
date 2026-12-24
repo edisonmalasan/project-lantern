@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -22,7 +24,15 @@ namespace Lantern.Rules
         }
 
         /// <summary>What it lights with, from the Spot in front of its side.</summary>
-        public LightSource Light => throw new NotImplementedException();
+        public LightSource Light => LightSource.Round(Side switch
+        {
+            CellSide.Left => new Spot(Spot.X - 1, Spot.Y),
+            CellSide.Right => new Spot(Spot.X + 1, Spot.Y),
+            CellSide.Bottom => new Spot(Spot.X, Spot.Y - 1),
+            CellSide.Top => new Spot(Spot.X, Spot.Y + 1),
+            // A slanted face looks into its own Spot.
+            _ => Spot
+        }, StuckFlames.LightBlocks);
     }
 
     /// <summary>
@@ -34,22 +44,92 @@ namespace Lantern.Rules
         public const int EachPlayer = 3, LightBlocks = 5;
         public const double Burns = 120;
 
+        // Count, then for each: the Spot, the side, who threw it and the seconds it has left.
+        private const int CountSize = 4, EntrySize = 4 + 4 + 1 + 4 + 4;
+
+        private readonly List<StuckFlame> flames = new List<StuckFlame>();
+
         /// <summary>The next to go out comes first.</summary>
-        public IReadOnlyList<StuckFlame> All => throw new NotImplementedException();
+        public IReadOnlyList<StuckFlame> All => flames;
 
         /// <summary>
         /// A flame meets this side of this Block. False if nothing can stick there. A side that has one already keeps it,
         /// whoever threw it, and it burns as if new.
         /// </summary>
-        public bool Stick(World world, int player, Spot spot, CellSide side, double now) => throw new NotImplementedException();
+        public bool Stick(World world, int player, Spot spot, CellSide side, double now)
+        {
+            if (!Holds(world, spot, side))
+                return false;
+            int there = flames.FindIndex(one => one.Spot == spot && one.Side == side);
+            if (there >= 0)
+            {
+                player = flames[there].Player;
+                flames.RemoveAt(there);
+            }
+            else if (flames.Count(one => one.Player == player) >= EachPlayer)
+                flames.RemoveAt(flames.FindIndex(one => one.Player == player));
+            // Time only goes on, so the newest is also the last to go out.
+            flames.Add(new StuckFlame(spot, side, player, now + Burns));
+            return true;
+        }
 
         /// <summary>Puts out what has burned long enough and what has lost its Block. True if any went out.</summary>
-        public bool Prune(World world, double now) => throw new NotImplementedException();
+        public bool Prune(World world, double now) =>
+            flames.RemoveAll(one => now >= one.Until || !Holds(world, one.Spot, one.Side)) > 0;
 
         /// <summary>For somebody who joins late: each flame with the time it has left.</summary>
-        public byte[] Pack(double now) => throw new NotImplementedException();
+        public byte[] Pack(double now)
+        {
+            StuckFlame[] burning = flames.Where(one => (float)(one.Until - now) > 0f).ToArray();
+            var bytes = new MemoryStream();
+            using (var writer = new BinaryWriter(bytes))
+            {
+                writer.Write(burning.Length);
+                foreach (StuckFlame one in burning)
+                {
+                    writer.Write(one.Spot.X);
+                    writer.Write(one.Spot.Y);
+                    writer.Write((byte)one.Side);
+                    writer.Write(one.Player);
+                    writer.Write((float)Math.Min(Burns, one.Until - now));
+                }
+            }
+            return bytes.ToArray();
+        }
 
         /// <summary>Throws InvalidDataException if it is not such a list.</summary>
-        public static StuckFlames Unpack(byte[] bytes, double now) => throw new NotImplementedException();
+        public static StuckFlames Unpack(byte[] bytes, double now)
+        {
+            if (bytes == null || bytes.Length < CountSize)
+                throw Damaged();
+            using var reader = new BinaryReader(new MemoryStream(bytes));
+            // The length must fit the count before anything is made of it.
+            int count = reader.ReadInt32();
+            if (count < 0 || bytes.Length - CountSize != (long)count * EntrySize)
+                throw Damaged();
+
+            var read = new StuckFlames();
+            var sides = new HashSet<(Spot, CellSide)>();
+            for (int i = 0; i < count; i++)
+            {
+                var spot = new Spot(reader.ReadInt32(), reader.ReadInt32());
+                var side = (CellSide)reader.ReadByte();
+                int player = reader.ReadInt32();
+                float left = reader.ReadSingle();
+                if (side > CellSide.Slope || !(left > 0f && left <= Burns) || !sides.Add((spot, side)))
+                    throw Damaged();
+                read.flames.Add(new StuckFlame(spot, side, player, now + left));
+            }
+            return read;
+        }
+
+        private static InvalidDataException Damaged() => new InvalidDataException("This list of flames is damaged.");
+
+        private static bool Holds(World world, Spot spot, CellSide side)
+        {
+            Block block = world[spot];
+            return block.CarriesFeet && block.Shape != BlockShape.Platform
+                && CellShape.Of(block.Shape).Sides.Any(edge => edge.Name == side);
+        }
     }
 }
