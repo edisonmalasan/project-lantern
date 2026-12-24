@@ -179,10 +179,10 @@ Named and measured by the Writer on 2026-12-24. **The Artist has not looked at t
 | 5 | **Sage** | soft grey-green | Plain | `#74a375` | 116, 163, 117 | 22 (Snare) | 7 (Slam) | **B** |
 | 6 | **Fern** | fresh green | Plain | `#3f9460` | 63, 148, 96 | 27 (Snare) | 7 (Snare) | **B** |
 | 7 | **Mint** | pale grey-green | Plain | `#9cbdad` | 156, 189, 173 | 20 (Toll) | 8 (Toll) | A |
-| 8 | **Pond** | blue-green | Plain | `#3d8f8a` | 61, 143, 138 | 25 (Toll) | 8 (Sweep) | A |
+| 8 | **Pond** | blue-green | Plain | `#3c8e8a` | 60, 142, 138 | 26 (Toll) | 8 (Sweep) | A |
 | 9 | **Sky** | light blue | Plain | `#84b9d1` | 132, 185, 209 | 16 (Toll) | 8 (Sweep) | A |
 | 10 | **Kite Blue** | clear blue | Plain | `#3c94c5` | 60, 148, 197 | 19 (Toll) | 8 (Sweep) | A |
-| 11 | **Slate** | grey-blue | Plain | `#73828a` | 115, 130, 138 | 22 (Toll) | 8 (Sweep) | A |
+| 11 | **Slate** | grey-blue | Plain | `#728287` | 114, 130, 135 | 22 (Toll) | 8 (Sweep) | A |
 | 12 | **Cocoa** | warm brown | Plain | `#8b6a4b` | 139, 106, 75 | 19 (Slam) | 2 (Slam) | **B** |
 | 13 | **Honey** | old gold | Deep of Butter | `#877817` | 135, 120, 23 | 21 (Snare) | 5 (Slam) | **B** |
 | 14 | **Rope** | grey-brown | Deep of Biscuit | `#685c46` | 104, 92, 70 | 25 (Slam) | 7 (Slam) | **B** |
@@ -190,7 +190,7 @@ Named and measured by the Writer on 2026-12-24. **The Artist has not looked at t
 | 16 | **Olive** | dark yellow-green | Deep of Pear | `#5f6a14` | 95, 106, 20 | 28 (Slam) | 4 (Slam) | **B** |
 | 17 | **Forest** | dark leaf green | Deep of Sage | `#3d5e17` | 61, 94, 23 | 33 (Slam) | 8 (Slam) | A |
 | 18 | **Bottle Green** | very dark green | Deep of Fern | `#1a5535` | 26, 85, 53 | 36 (Slam) | 11 (Slam) | A |
-| 19 | **Duck Green** | dark blue-green | Deep of Mint | `#2c7472` | 44, 116, 114 | 31 (Toll) | 8 (Slam) | A |
+| 19 | **Duck Green** | dark blue-green | Deep of Mint | `#2c7575` | 44, 117, 117 | 30 (Toll) | 8 (Slam) | A |
 | 20 | **Lagoon** | very dark blue-green | Deep of Pond | `#105a5c` | 16, 90, 92 | 35 (Slam) | 12 (Slam) | A |
 | 21 | **Harbour** | dark grey-blue | Deep of Sky | `#2f6480` | 47, 100, 128 | 31 (Toll) | 10 (Sweep) | A |
 | 22 | **Night Blue** | very dark blue | Deep of Kite Blue | `#22426e` | 34, 66, 110 | 37 (Sweep) | 19 (Sweep) | A |
@@ -206,7 +206,7 @@ Named and measured by the Writer on 2026-12-24. **The Artist has not looked at t
 - **B: only on things that stand still or that you wear.** For some colour-blind players these 11 look like a danger's colour. So: Blocks, walls, furniture, cage, coat, boots and what is on top. **Not** on a thread's end, Helpers, pets, rides, carts, kites or balls, because a small thing that moves is read by its colour first. A dye of this kind says so: *"Too close to a warning for this."*
 - **No warning trusts its colour alone:** each has a dark edge, a pale line and its own shape, and is drawn above paint.
 - **Shades count too.** Light and shadow change a colour. The Artist checks finished pictures, not only this table.
-- **For the Artist: a coat must be darker than your flame.** As they stand, Butter, Pear, Mint, Sky and Chalk are lighter than the green flame, and 10 of the 27 are as light as the blue one or lighter. So either a coat is drawn darker than its paint, or the rule goes.
+- **A coat is always drawn darker than your flame** ([decision 48](../decisions.md)). As a paint, Butter, Pear, Mint, Sky and Chalk are lighter than the green flame, and 10 of the 27 are as light as the blue one or lighter. So on a coat and on top, a colour that is too light is drawn in a darker shade of itself; the colour in this table is the one for Blocks. How much darker is for the Artist.
 - **The two dyes of step 4** (a proposal): the *Dye* made with siltweed is **Fern**, the *Dark green dye* made with patina is **Bottle Green**.
 
 | Coating | Does |
