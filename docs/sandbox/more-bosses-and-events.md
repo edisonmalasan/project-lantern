@@ -194,7 +194,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Digging:** punch your own holes. **Building:** plug a hole with a Block, and that needle stays up. **Put a Firm Block in a lane and punch a hole above it: the needle comes down on it and bends.** A bent needle hangs in reach for 6 seconds. That is how you win.
 - **Thread:** the only way up to the card. Its unused bobbins are hooks.
 - **With friends:** one reads aloud, one punches, two hit. Alone, a bent needle stays bent for longer.
-- **Works part:** a pattern card. **A first win opens:** the **punched card** for machines, a timer with eight lanes which you punch yourself.
+- **Works part:** a pattern card. **A first win opens:** the **punched card** for machines, a timer with eight lanes which you punch yourself. The win gives each player 2; more at the Clock Bench, 2 for 1 pattern card and 1 thunder tin.
 - **Weapons:**
   - Steel, **Zip:** one half of a giant zip fastener, straight and flat, with square brass teeth along one edge and a slider with a big tag for a hilt. Every stab leaves a strip of teeth on the Mob. Stab another, and the slider runs across, *zzzip*, and closes the two together.
   - Shot, **Pattern Gun:** paint a shape of up to eight dots; every shot leaves in that shape.
@@ -217,7 +217,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **How you win: tilt it.** Pile up only one side, and the plate comes down crooked. The roller runs down to the low end and jams there, and the works behind it lie open for 8 seconds. The steeper, the longer.
 - **Thread:** hooks at both upper edges of the plate. A pull while it is tilted holds it there for 2 seconds more. **With friends,** one on each side.
 - **The headlines** are made from what you really did: "LOCAL LANTERN FALLS OFF OWN LADDER".
-- **Works part:** a stamp of type metal. **A first win opens:** the **hand press** for your Base: it prints any picture you took and any headline as a poster, and presses a Shaped Block out of 1 Block, a hundred at a time.
+- **Works part:** a stamp of type metal. **A first win opens:** the **hand press** for your Base: it prints any picture you took and any headline as a poster, and presses a Shaped Block out of 1 Block, a hundred at a time. The win gives each player one. Another: 4 type metal and 10 thunder tin, at the Clock Bench. **Printing costs** 1 paper wing for a poster; a Shaped Block costs its Block and no more.
 - **Weapons:**
   - Steel, **Full Stop:** a black ball on a long handle. At the end of three blows comes the Full Stop: everything small in reach simply stops for a second.
   - Shot, **Page One:** folds newspapers and throws them. They unfold in the air and wrap themselves round a head.
@@ -239,7 +239,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Thread: this is the fight that belongs to it.** Hold a cord's plug and carry it to another mouth. Join the mouth it is reaching into with the one behind its own back, and **it slaps itself.** Your own thread also works as a cord: hang it between two empty mouths and they are joined for as long as you hold.
 - **Building:** a Block in a mouth shuts it, and shuts the twin too. **Digging:** behind the wall run the cords; whoever digs there can cut a pair for the rest of the round.
 - **With friends:** two hold one line between them, the third walks through. Alone, a plug stays wherever you put it.
-- **Works part:** a coil of talking wire. **A first win opens:** a **pair of telephones**: one must stand in a room of your Base, the other may stand anywhere in the same World. Step in at one end, and you are at the other. One pair for each player. Not into a boss place, and not while you are being hit.
+- **Works part:** a coil of talking wire. **A first win opens:** a **pair of telephones**: one must stand in a room of your Base, the other may stand anywhere in the same World. Step in at one end, and you are at the other. One pair for each player. Not into a boss place, and not while you are being hit. The win gives the pair, and there is no recipe: it is never lost. Whoever takes one end down has it back in the bag.
 - **Weapons:**
   - Steel, **Long Distance:** a short blade with a door on it. The blow comes out at the place where you last hung up, however far.
   - Shot, **Party Line:** the first four shots make a chain of small mouths; every later shot flies through all of them.

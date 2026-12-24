@@ -324,6 +324,8 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | Who | *Chalk Marks* (this Mob, beaten), *Head Count* (Mobs near), *Peep Glass* (a rare Mob or golden animal near) | **Guest List** |
 | What | *Float Bell* (fishing number), *Damage Dial* (damage a second), *Ore Whistle* (the best ore within a screen) | **Toolbox Lid** |
 
+**Where the twelve come from:** eleven are made at the Workbench, two metals and one small thing each, so you can have most of them long before the tree ([recipes](crafting-and-home.md#6-everything-else-you-can-make)): *Hour hand, Plumb line, Compass Pin* in step 2, *Ribbon gauge, Chalk Marks, Moon Glass, Small Vane* 3, *Head Count, Damage Dial* 4, *Float Bell* 5, *Ore Whistle* 6. The *Peep Glass* is the notebook's prize for 40%.
+
 | Step | Name | From | New in it |
 |---|---|---|---|
 | 1 | the four above | each its three | – |
@@ -354,7 +356,7 @@ Those that the trees need, and one for every job that nobody did yet.
 |---|---|---|---|---|
 | *Duckboards* | moving | above | Silt Rises trunks, 1 in 25 | 5 |
 | *Oven Soles* | moving | above | Furnace Cook, 1 in 25 | 8 |
-| *Oven Mitts, Newspaper Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50. *Winter Coat*: The Grand Wardrobe, or Frost Porter 1 in 100 | 6, 7 |
+| *Oven Mitts, Newspaper Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50 ([which one](#who-carries-the-things-that-stop-an-effect)). *Winter Coat*: The Grand Wardrobe, or Frost Porter 1 in 100 | 6, 7 |
 | *Class Pins*, four | trade | 8% more damage with your Class, and its Tether move is ready a third sooner | Long Patience: each player chooses one. The others by undo water | 6 |
 | *Full Row* | trade | All four Pins joined: 8% for whatever you hold | Joining Bench | 8 |
 | *Second Wrist* | trade | Dig and place 15% faster | Locked chests of the Deep Halls | 5 |
@@ -363,11 +365,24 @@ Those that the trees need, and one for every job that nobody did yet.
 | **Paper Stairs** | moving | *Second Step* + *Third Step* joined: 2.5, then 1.5 | Joining Bench | 7 |
 | *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Every Moth Loft, 1 in 8, certain at the 16th | 7 |
 | *Bent Farthing, Soot Feather* | finding | section 1 | – | 5, 7 |
-| *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's Quests | 5 |
+| *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's 4th Quest, Bob's 8th | 5 |
 | *Gentle hands* | trade | Your swings and shots never hurt a small animal | Nibble, once your notebook has 10 kinds of them, 40 Mobs' worth | 5 |
 | *Long Sleeve, Quick Thimble, Thread spectacles, Finding glass, Paint Thumb* | trade | in the tree of building, above | there | 5, 6 |
 | *Spirit Level* | moving | Walk or run off an edge, and a platform 3 wide stays under you for 1 s. It counts as ground: a full jump, and the dash is ready again. Hold down to fall through. Once, until you touch real ground or a thread | [The Inspection](more-bosses-and-events.md#the-inspection), 1 in 4, certain at the 8th | 8 |
 | *Brass-proof wrap* | thread | Your thread does not burn: you can fish in molten brass | 20 white slag, 6 felt, 2 clock silver; Bob | 8 |
+
+#### Who carries the things that stop an effect
+
+By the Game Designer, 2026-12-24. **Beside** the Mob's own special thing and rolled by itself: 1 in 50, with Luck, certain at the 100th. Each count goes with you. The small Biomes' chests are the second road.
+
+| Thing | Stops | Mob | Why this one |
+|---|---|---|---|
+| *Oven Mitts* | Burning | Cook of the Toy March | Its soup burns. A march has 15 of them, and a tin drum calls one whenever you like |
+| *Newspaper Hat* | Wet | Downpipe, after the Turning Point | Its new move leaves a puddle |
+| *Butter Dish* | Stuck | Wax Dipper | Its wax |
+| *Chalk Bag* | Slipping | Salt Rake | The line it draws |
+| *Good Match* | Faint | Ink Blot | It drinks your flame |
+| *Door Hook* | Open | Strongbox Walker, after the Turning Point | Its new move: when its door flies open, so does yours |
 
 ### Wings
 
@@ -393,13 +408,13 @@ One slot, key V. Blade yes, healing on foot, folded away when a boss wakes (exce
 | To ride | Job | What it does | From | Step |
 |---|---|---|---|---|
 | **Folding Wheel** | first, ground | as it is | Stilt Wheel | 5 |
-| **Bath on Feet** | bottom of water | as it is | as it is | 5 |
+| **Bath on Feet** | bottom of water | Walks 7 a second along the bottom, up steps of 1 Block, jumps 3.5. Air inside for as long as you sit in it | Your own bath gets feet: 1 bath, 6 riveted plates, 4 springs, at the Clock Bench | 5 |
 | **Tin Hare** | jumping | Three jumps one after the other, each higher: 4, 6, 9 Blocks. Miss the beat, and begin again | Cart Race, 1 in 10 | 5 |
 | **Milk Float** | for all four | Slow (7 a second), four seats, a lamp in front, and it clinks | Peg, a great work | 5 |
 | **Paddle Duck** | on water | 16 a second on water and wax, dives for 3 s, then pops up 5 Blocks into the air | Bob's 20th Quest | 6 |
 | **Runaway Broom** | fast, ground | 18 a second, sweeps small things up into your bag, turns badly | The Fair, one of the prizes of the middle shelf: 1,200 points | 8 |
-| **Carousel Swan** | gliding | [Once Around](more-bosses-and-events.md) | Once Around | 7 |
-| **Newspaper Heron** | flying | 4 s up and down as you like, then it glides | as it is | 7 |
+| **Carousel Swan** | gliding | Runs 12, glides up to 40 Blocks at 14 ([numbers](more-bosses-and-events.md#once-around--stage-6-early--optional--5000-health--step-7--cost-middle)) | Once Around | 7 |
+| **Newspaper Heron** | flying | 4 s up and down as you like, 10 a second, then it glides: sinks 3 a second. Full again after 1 s on the ground | Folded from 20 paper wings, 8 kite cloth, 4 stamps, at the Sewing Table | 7 |
 | **Paper Airship** | flying, late | 12 s, 10 a second, two seats. Fills on the ground in 3 s | The Inspection, 1 in 20 | 8 |
 | **The Burrower** | digging | A drill car: 4 high, 6 Blocks a second through all up to hardness 8, everything goes into your bag. Loud. Not in Bases, not in boss places | Works pick, 10 thunder tin, 6 talking wire, 8 dawn metal | 8 |
 | **Six walking trophies** | to show off | Look like a small boss (the camera on three legs, the lift, the carousel, the piano, the bud, the little sun), ride like the Folding Wheel | That boss in Very Hard, surely | 8 |
