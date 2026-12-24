@@ -49,7 +49,9 @@ namespace Lantern.Rules
         // For each of these Spots: what light loses as it leaves it, what the World itself shines there, and how
         // bright it is there.
         private int[] take, own, level;
-        // What the caller's sources shine, by Spot.
+        // The caller's sources, kept from one call to the next so that a frame makes no garbage.
+        private readonly List<LightSource> shining = new List<LightSource>();
+        // What they shine, by Spot.
         private Dictionary<int, int> lit = new Dictionary<int, int>(), before = new Dictionary<int, int>();
         // The versions of the World's Chunks under these Spots, when they were last read.
         private readonly List<(Chunk Chunk, int Version)> seen = new List<(Chunk, int)>();
@@ -99,13 +101,15 @@ namespace Lantern.Rules
             if (daylight < 0 || daylight > MostReach)
                 throw new ArgumentOutOfRangeException(nameof(daylight), daylight, "Daylight reaches 0 to 32 Blocks.");
 
-            var shining = new List<LightSource>(sources);
+            shining.Clear();
+            shining.AddRange(sources);
             int skyNow = daylight == 0 ? 0 : (daylight + 1) * Air;
             int most = Math.Max(skyNow, mostGlow);
             foreach (LightSource source in shining)
                 most = Math.Max(most, source.Strength);
-            // No light goes further than one Spot for each ten of its strength.
-            int needed = most / Air;
+            // No light goes further than one Spot for each ten of its strength. Never look less far round than a
+            // lamp needs, or the first one placed would have everything worked out again.
+            int needed = Math.Max(most, LightSource.LampStrength) / Air;
 
             bool anew = corner != this.corner || width != this.width || height != this.height || skyNow != sky || needed > margin;
             if (anew)
@@ -121,7 +125,7 @@ namespace Lantern.Rules
             toX = toY = int.MinValue;
             if (!anew)
                 ReadWhatChanged();
-            Take(shining, anew);
+            Take(anew);
 
             if (anew)
             {
@@ -161,9 +165,12 @@ namespace Lantern.Rules
             bottom = Math.Max(corner.Y - margin, 0);
             across = Math.Max(Math.Min(corner.X + width + margin, world.Width) - left, 0);
             up = Math.Max(Math.Min(corner.Y + height + margin, world.Height) - bottom, 0);
-            take = new int[across * up];
-            own = new int[across * up];
-            level = new int[across * up];
+            if (take == null || take.Length != across * up)
+            {
+                take = new int[across * up];
+                own = new int[across * up];
+                level = new int[across * up];
+            }
             for (int i = 0; i < take.Length; i++)
                 Read(new Spot(left + i % across, bottom + i / across), out take[i], out own[i]);
 
@@ -215,7 +222,7 @@ namespace Lantern.Rules
         }
 
         // The sources as they are now. Two on one Spot shine as the stronger of them, whatever their order.
-        private void Take(List<LightSource> shining, bool anew)
+        private void Take(bool anew)
         {
             (lit, before) = (before, lit);
             lit.Clear();

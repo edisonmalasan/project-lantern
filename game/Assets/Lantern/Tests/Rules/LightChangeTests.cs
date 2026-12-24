@@ -123,6 +123,39 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // Until then there was only your own small circle, which needs a smaller look round the screen than a lamp.
+        [Test]
+        public void TheFirstLampPlacedWorksOutNoMoreThanItReachesEither()
+        {
+            var light = new Light(new World(200, 100));
+            var you = LightSource.Spirit(new Spot(20, 50), 0, 9);
+            light.Update(new Spot(0, 0), 200, 100, new[] { you }, 0);
+
+            var placed = light.Update(new Spot(0, 0), 200, 100, new[] { you, LightSource.Lamp(new Spot(150, 50)) }, 0);
+
+            Assert.AreEqual(60, light[new Spot(150, 50)]);
+            Assert.LessOrEqual(placed.Width, 27);
+            Assert.LessOrEqual(placed.Height, 27);
+        }
+
+        [Test]
+        public void ARectangleWhollyOutsideTheWorldIsDarkAndStaysSo()
+        {
+            var world = new World(80, 60);
+            var light = new Light(world);
+            var lamp = new[] { LightSource.Lamp(Middle) };
+
+            foreach (Spot corner in new[] { new Spot(200, 10), new Spot(10, 200) })
+            {
+                light.Update(corner, 10, 10, lamp, Light.DaylightInTheBright);
+                world[Middle] = new Block(BlockKind.Stone);
+                var worked = light.Update(corner, 10, 10, lamp, Light.DaylightInTheBright);
+
+                Assert.AreEqual(0, light[corner]);
+                Assert.AreEqual((0, 0), (worked.Width, worked.Height));
+            }
+        }
+
         [Test]
         public void ALampCanGrowStrongerWhereItStands()
         {

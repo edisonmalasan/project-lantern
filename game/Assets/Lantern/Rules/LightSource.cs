@@ -10,6 +10,8 @@ namespace Lantern.Rules
     {
         public readonly Spot At;
 
+        internal const int LampStrength = 120 + Light.Air;
+
         /// <summary>What is left of it at its own Spot: ten for each Block it reaches, and ten.</summary>
         internal readonly int Strength;
 
@@ -20,7 +22,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>docs/sandbox/crafting-and-home.md: 12 Blocks.</summary>
-        public static LightSource Lamp(Spot at) => new LightSource(at, 120);
+        public static LightSource Lamp(Spot at) => new LightSource(at, LampStrength - Light.Air);
 
         /// <summary>A glowing fungus. A guess: 3 Blocks.</summary>
         public static LightSource Lampcap(Spot at) => new LightSource(at, 30);
