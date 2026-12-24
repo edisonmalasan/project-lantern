@@ -9,7 +9,7 @@ new = 'Health = 1051'
 
 [[break]]
 name = "three players 1 2/3 times, as before"
-file = "game/Assets/Lantern/Rules/Hush.cs"
+file = "game/Assets/Lantern/Rules/Boss.cs"
 old = '{ 3, 4, 6, 8 }'
 new = '{ 3, 4, 5, 6 }'
 
@@ -21,7 +21,7 @@ new = 'ThirdsFor(players))'
 
 [[break]]
 name = "five players"
-file = "game/Assets/Lantern/Rules/Hush.cs"
+file = "game/Assets/Lantern/Rules/Boss.cs"
 old = 'players <= MostPlayers'
 new = 'players <= MostPlayers + 1'
 
@@ -33,7 +33,7 @@ new = 'WaveHeight = 0.4f'
 
 [[break]]
 name = "he hurts as far as he looks"
-file = "game/Assets/Lantern/Rules/Hush.cs"
+file = "game/Assets/Lantern/Rules/Boss.cs"
 old = 'Margin = 0.15f'
 new = 'Margin = 0'
 
@@ -225,13 +225,13 @@ new = '(row + 1, row + 1)'
 
 [[break]]
 name = "he breaks the World's own Blocks"
-file = "game/Assets/Lantern/Rules/HushAttack.cs"
+file = "game/Assets/Lantern/Rules/BossStrike.cs"
 old = 'world[new Spot(x, y)].IsPlaced && strip'
 new = 'world[new Spot(x, y)].Kind != BlockKind.None && strip'
 
 [[break]]
 name = "he breaks what is near"
-file = "game/Assets/Lantern/Rules/HushAttack.cs"
+file = "game/Assets/Lantern/Rules/BossStrike.cs"
 old = 'IsPlaced && strip.Meets(new Spot(x, y))'
 new = 'IsPlaced'
 
@@ -249,13 +249,13 @@ new = 'new[] { BodyAt(time) }'
 
 [[break]]
 name = "the Host looks too seldom"
-file = "game/Assets/Lantern/Rules/HushAttack.cs"
+file = "game/Assets/Lantern/Rules/BossStrike.cs"
 old = 'Look = 1f / 120'
 new = 'Look = 1f / 8'
 
 [[break]]
 name = "the last moment is not looked at"
-file = "game/Assets/Lantern/Rules/HushAttack.cs"
+file = "game/Assets/Lantern/Rules/BossStrike.cs"
 old = 'if (time >= now)'
 new = 'if (time + Look >= now)'
 
@@ -702,7 +702,7 @@ new = '''
 [[break]]
 name = "more than four count"
 file = "game/Assets/Lantern/Rules/HushFight.cs"
-old = 'Math.Min(fighters.Count, Hush.MostPlayers)'
+old = 'Math.Min(fighters.Count, Boss.MostPlayers)'
 new = 'fighters.Count'
 
 [[break]]

@@ -119,7 +119,7 @@ namespace Lantern.Rules
             return true;
         }
 
-        private int Fighting => Math.Min(fighters.Count, Hush.MostPlayers);
+        private int Fighting => Math.Min(fighters.Count, Boss.MostPlayers);
 
         private HushNews Leave(double now)
         {

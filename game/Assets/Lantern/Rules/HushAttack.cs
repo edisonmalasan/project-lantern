@@ -4,67 +4,23 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    /// <summary>
-    /// A Slam or a Sweep of Old Hush on the ground there is. Every PC makes it once, from its own World, when the warning
-    /// begins; after that it does not change, so what was warned is what hurts. Times count from the start of the warning.
-    /// </summary>
-    public abstract class HushAttack
+    /// <summary>A Slam or a Sweep of Old Hush.</summary>
+    public abstract class HushAttack : BossStrike
     {
-        // Between two looks he moves less than his own size.
-        private const float Look = 1f / 120;
-
-        protected static readonly DangerStrip[] Nothing = { };
-
-        /// <summary>Everything that will hurt.</summary>
-        public abstract IReadOnlyList<DangerStrip> Warned { get; }
-
-        /// <summary>When nothing hurts yet, and when all of it is over.</summary>
-        public float Warning { get; protected set; }
-        public float Length { get; protected set; }
-
-        /// <summary>What hurts at this moment: always a piece of Warned.</summary>
-        public abstract IEnumerable<DangerStrip> Hurting(float time);
-
         /// <summary>Where the middle of the bell's lower edge is.</summary>
         public abstract (float X, float Y) Rim(float time);
 
         /// <summary>What hurts and breaks Blocks: his body, not his waves.</summary>
         protected abstract IEnumerable<DangerStrip> Crushing(float time);
 
-        /// <summary>
-        /// The Host's: the placed Blocks he breaks from one moment to another, each once. He breaks them on his way to
-        /// where he strikes too. What belongs to the World stays.
-        /// </summary>
-        public IReadOnlyCollection<Spot> Shattered(World world, float since, float now)
-        {
-            var broken = new HashSet<Spot>();
-            for (float time = Math.Max(since, 0); ; time += Look)
-            {
-                time = Math.Min(time, now);
-                foreach (DangerStrip strip in Crushing(time).Append(BodyAt(time)))
-                    for (int x = (int)Math.Floor(strip.Left); x < strip.Right; x++)
-                        for (int y = (int)Math.Floor(Math.Min(strip.BottomLeft, strip.BottomRight)); y < Math.Max(strip.TopLeft, strip.TopRight); y++)
-                            if (world[new Spot(x, y)].IsPlaced && strip.Meets(new Spot(x, y)))
-                                broken.Add(new Spot(x, y));
-                if (time >= now)
-                    return broken;
-            }
-        }
+        // He breaks Blocks on his way to where he strikes too.
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Crushing(time).Append(BodyAt(time));
 
         private DangerStrip BodyAt(float time)
         {
             (float x, float y) = Rim(time);
             float half = Hush.Width / 2f - Hush.Margin, bottom = y + Hush.Margin, top = y + Hush.Height - Hush.Margin;
             return new DangerStrip(x - half, x + half, bottom, bottom, top, top);
-        }
-
-        protected static float Between(float from, float to, float share) => from + (to - from) * share;
-
-        /// <summary>From 0 to 1, slow at both ends.</summary>
-        protected static float Smooth(float share)
-        {
-            share = Math.Max(0, Math.Min(1, share));
-            return share * share * (3 - 2 * share);
         }
     }
 
