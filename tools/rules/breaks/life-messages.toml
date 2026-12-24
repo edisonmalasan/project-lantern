@@ -73,7 +73,7 @@ new = 'life.Hurt(damage, clock)'
 name = "a bee that stung flies on"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
 old = 'BeeStung(by.Number);'
-new = ''
+new = '{ }'
 
 [[break]]
 name = "they are told more than it took"
@@ -102,14 +102,14 @@ old = '''
                 return 0;
             return by.Of switch'''
 new = '''
-                danger = (Mob.Of(MobKind.Trundler), clock);
+                danger = (Mob.Of(MobKind.Trundler), null, clock);
             return by.Of switch'''
 
 [[break]]
 name = "a heavy hit takes no more"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'by.Part == 1 ? danger.Mob.HeavyHit : danger.Mob.Hit'
-new = 'danger.Mob.Hit'
+old = 'by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0'
+new = 'by.Part <= 1'
 
 [[break]]
 name = "a boss is not asked what it takes"
@@ -132,13 +132,13 @@ new = 'dangers.TryGetValue(by,'
 [[break]]
 name = "only a strike that is under way hurts"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'HurtsBehind = 2'
-new = 'HurtsBehind = 0'
+old = 'HurtsBehind = 3'
+new = 'HurtsBehind = 2'
 
 [[break]]
 name = "an old strike still hurts"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'HurtsBehind = 2'
+old = 'HurtsBehind = 3'
 new = 'HurtsBehind = 9'
 
 [[break]]
@@ -836,7 +836,7 @@ new = 'guest.Life != null)'
 name = "Ghosts stay Ghosts after a lost fight"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
 old = '''
-                GoToLamp(guests[player]);
+                GoToLamp(player, guests[player]);
 '''
 new = ''
 
@@ -1050,3 +1050,48 @@ name = "whoever left still has health"
 file = "game/Assets/Lantern/Rules/WorldGuest.Life.cs"
 old = 'lives.Remove(Messages.ReadAll(reader, r => r.ReadInt32()));'
 new = 'Messages.ReadAll(reader, r => r.ReadInt32());'
+
+[[break]]
+name = "a bee hurts whoever says so"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '|| (danger.Only ?? player) != player)'
+new = ')'
+
+[[break]]
+name = "anybody ends a friend's bee"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'out Bee bee) && bee.Player == asked.Player)'
+new = 'out Bee bee))'
+
+[[break]]
+name = "a Ghost ends a bee"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = '!asked.IsTooFast && life.State == LifeState.Stands'
+new = '!asked.IsTooFast'
+
+[[break]]
+name = "a sting that came too fast ends the bee"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Of == HurtOf.Bee && !asked.IsTooFast &&'
+new = 'by.Of == HurtOf.Bee &&'
+
+[[break]]
+name = "a Mob has 256 hits"
+file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
+old = 'by.Part == 0 ? danger.Mob.Hit : 0,'
+new = 'danger.Mob.Hit,'
+
+[[break]]
+name = "whoever waits is held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'friend.Life?.State == LifeState.Waits'
+new = 'false'
+
+[[break]]
+name = "a thread stays on a Ghost that goes to its lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
+old = '''
+            EndThreads(player);
+            guest.Life.GoesToItsLamp(clock);'''
+new = '''
+            guest.Life.GoesToItsLamp(clock);'''

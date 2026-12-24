@@ -41,7 +41,7 @@ namespace Lantern.Rules
                 return;
             foreach (int player in fallen)
             {
-                GoToLamp(guests[player]);
+                GoToLamp(player, guests[player]);
                 guests[player].WakesAt = lamp;
                 Weapons.StartAgain(player);
             }
@@ -64,7 +64,7 @@ namespace Lantern.Rules
             bool may = life.State == LifeState.Ghost ? !IsInAFight(asked.Guest)
                 : life.State == LifeState.Waits && Falling.PlaysAgain(clock - life.Since + EarlyAsk, true);
             if (may && life.State == LifeState.Ghost)
-                GoToLamp(asked.Guest);
+                GoToLamp(asked.Player, asked.Guest);
             else if (may)
                 Wake(asked.Player, asked.Guest);
             TellLives();
@@ -133,7 +133,7 @@ namespace Lantern.Rules
                         Wake(one.Key, one.Value);
                 }
                 else if (Falling.GhostGoesToItsLamp(seen, IsInAFight(one.Value), StandingFriendsOf(one.Key, seen)))
-                    GoToLamp(one.Value);
+                    GoToLamp(one.Key, one.Value);
                 else
                     BringBack(one.Key, one.Value, seen);
             }
@@ -144,8 +144,9 @@ namespace Lantern.Rules
         private bool IsInAFight(Guest guest) =>
             guest.Fight is int boss && bosses.TryGetValue(boss, out BossThere there) && there.Now.Phase == BossPhase.Fighting;
 
-        private void GoToLamp(Guest guest)
+        private void GoToLamp(int player, Guest guest)
         {
+            EndThreads(player);
             guest.Life.GoesToItsLamp(clock);
             guest.Rescue = null;
         }

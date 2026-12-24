@@ -86,13 +86,64 @@ namespace Lantern.Tests.Rules
             Play(1);
             HurtBy strike = Strike(reed, mob);
             host.MobTakenAway(mob);
-            Play(1);
+            Play(2.4);
             reed.Guest.BeHit(strike, now, reed.Body);
-            Play(1.5);
+            Play(1);
             Assert.AreEqual(100 - TrundlerHit, Life(1).Health, "it was beaten meanwhile");
             friend.Guest.BeHit(strike, now, friend.Body);
             Play(0.5);
             Assert.AreEqual(100, Life(2).Health);
+        }
+
+        [Test]
+        public void ABeeStingsOnlyWhomItIsAfter()
+        {
+            Pc reed = Joined(1), friend = Joined(2, 163.5f);
+            int gulp = Gulp(165);
+            Play(1);
+            host.LetBeesOut(gulp, 1, 165, Ground + 0.5f);
+            Play(1.2);
+            int[] bees = host.Bees.Keys.ToArray();
+            friend.Guest.BeHit(HurtBy.Bee(bees[0]), now, friend.Body);
+            Play(0.3);
+            Assert.AreEqual((100, 3), (Life(2).Health, host.Bees.Count), "it is not after the friend");
+            reed.Guest.BeHit(HurtBy.Bee(bees[0]), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual((100 - Bee.Hurt, 2), (Life(1).Health, host.Bees.Count));
+            reed.Guest.BeHit(HurtBy.Bee(bees[1]), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual((100 - Bee.Hurt, 1), (Life(1).Health, host.Bees.Count), "nothing hurts them yet, and it is over all the same");
+            // Far more than anybody is hit.
+            for (int i = 0; i < 400; i++)
+                reed.Guest.BeHit(HurtBy.Host, now, reed.Body);
+            reed.Guest.BeHit(HurtBy.Bee(bees[2]), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual(1, host.Bees.Count, "too fast");
+            Play(2);
+            host.Hurt(1, 100);
+            reed.Guest.BeHit(HurtBy.Bee(bees[2]), now, reed.Body);
+            Play(0.3);
+            Assert.AreEqual((LifeState.Ghost, 1), (Life(1).State, host.Bees.Count), "nobody stings a Ghost");
+        }
+
+        [Test]
+        public void AMobHasOneHitAndOneHeavyHitAndNoOther()
+        {
+            Pc reed = Joined(1);
+            int mob = Dummy(162);
+            Play(1);
+            reed.Guest.BeHit(Strike(reed, mob), now, reed.Body);
+            byte[] good = reed.ToHost.Sent.Last(), bad = (byte[])good.Clone();
+            reed.ToHost.Cut();
+            // Behind the 15 bytes of every request: of what, the number, which.
+            const int part = 15 + 1 + 4 + 8;
+            Assert.AreEqual(0, good[part]);
+            bad[part] = 2;
+            BitConverter.GetBytes(BitConverter.ToInt32(good, 3) + 1).CopyTo(good, 3);
+            host.Hear(1, bad);
+            Assert.AreEqual(100, Life(1).Health);
+            host.Hear(1, good);
+            Assert.AreEqual(100 - TrundlerHit, Life(1).Health);
         }
 
         [Test]

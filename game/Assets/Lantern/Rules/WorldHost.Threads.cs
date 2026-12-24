@@ -119,7 +119,9 @@ namespace Lantern.Rules
 
         private Refusal MayReachFriend(Asked asked, int player)
         {
-            if (player == asked.Player || !guests.TryGetValue(player, out Guest friend) || !(friend.Seen is Body seen) || friend.Who == null)
+            if (player == asked.Player || !guests.TryGetValue(player, out Guest friend) || !(friend.Seen is Body seen) || friend.Who == null
+                // Whoever waits for their lamp is as good as gone.
+                || friend.Life?.State == LifeState.Waits)
                 return Refusal.NothingThere;
             // Nothing keeps a friend from the rescue: a tap on a snared one begins with a hold.
             if (clock < friend.HeldAgainFrom && !IsSnared(player))

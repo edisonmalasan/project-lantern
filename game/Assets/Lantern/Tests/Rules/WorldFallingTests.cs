@@ -347,6 +347,31 @@ namespace Lantern.Tests.Rules
         // ---- A Ghost
 
         [Test]
+        public void WhoeverWaitsForTheirLampIsHeldByNobody([Values] bool isPulled)
+        {
+            Pc reed = Joined(1), friend = Joined(2, 163.5f);
+            host.Hurt(1, 100);
+            Play(1);
+            friend.Guest.Hold(ThreadEnd.OnPlayer(1), friend.Body);
+            Play(0.3);
+            Assert.IsFalse(host.ThreadOf(2).IsNothing, "a Ghost may be held");
+            reed.Guest.ToLamp(reed.Body);
+            Play(0.5);
+            Assert.AreEqual(LifeState.Waits, Life(1).State);
+            Assert.IsTrue(host.ThreadOf(2).IsNothing);
+            int pulls = 0;
+            host.Pulled += (end, by) => pulls++;
+            // Longer than a friend who was let go cannot be held.
+            Play(1);
+            if (isPulled)
+                friend.Guest.Pull(ThreadEnd.OnPlayer(1), friend.Body);
+            else
+                friend.Guest.Hold(ThreadEnd.OnPlayer(1), friend.Body);
+            Play(0.3);
+            Assert.AreEqual((LifeState.Waits, true, 0), (Life(1).State, host.ThreadOf(2).IsNothing, pulls));
+        }
+
+        [Test]
         public void AGhostMayGoToItsLampButNotInABossFight([Values] bool inAFight)
         {
             LampAt(165);

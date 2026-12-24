@@ -7,14 +7,15 @@ namespace Lantern.Rules
     // How the players are: health, Light and healing. Each PC says itself when its own player was hit.
     public sealed partial class WorldHost
     {
-        // News of a hit may be so late, in seconds, after the attack is over.
-        private const double HurtsBehind = 2;
+        // News of a hit may be so late, in seconds, after the attack is over: a Downpipe's water flies on for 2.
+        private const double HurtsBehind = 3;
 
         // Of each character that was here since the World was opened: leaving is no way to heal. In no file.
         private readonly Dictionary<Guid, Vitals> lives = new Dictionary<Guid, Vitals>();
 
-        // The attacks that can have hurt somebody a moment ago: what a Mob's takes, and when it was last under way.
-        private readonly Dictionary<HurtBy, (Mob Mob, double Last)> dangers = new Dictionary<HurtBy, (Mob, double)>();
+        // The attacks that can have hurt somebody a moment ago: what a Mob's takes, the only one a bee is after, and when it
+        // was last under way.
+        private readonly Dictionary<HurtBy, (Mob Mob, int? Only, double Last)> dangers = new Dictionary<HurtBy, (Mob, int?, double)>();
 
         /// <summary>What this hit of a boss takes. The boss's own code says so.</summary>
         public Func<HurtBy, int> BossHurts { get; set; } = by => 0;
@@ -54,13 +55,14 @@ namespace Lantern.Rules
         private void BeHit(Asked asked, HurtBy by, double struck)
         {
             Vitals life = asked.Guest.Life;
-            int damage = asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) ? 0 : DamageOf(by);
+            int damage = asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) ? 0 : DamageOf(by, asked.Player);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)
                 StopsHelping(asked.Player);
-            // Whoever a bee has stung or not, it is over.
-            if (by.Of == HurtOf.Bee)
+            // It is over, also if nothing hurts them yet. It stings only whom it is after, and nobody who has fallen.
+            if (by.Of == HurtOf.Bee && !asked.IsTooFast && life.State == LifeState.Stands
+                && beesOut.TryGetValue(by.Number, out Bee bee) && bee.Player == asked.Player)
                 BeeStung(by.Number);
             TellHurt(asked.Guest, by, hurts ? damage : 0);
             FallsWithoutHealth(asked.Player, asked.Guest);
@@ -95,15 +97,15 @@ namespace Lantern.Rules
             return null;
         }
 
-        // 0 if there was no such attack a moment ago.
-        private int DamageOf(HurtBy by)
+        // 0 if there was no such attack a moment ago, or not on this player.
+        private int DamageOf(HurtBy by, int player)
         {
             KeepDangers();
-            if (!dangers.TryGetValue(by.Whole, out (Mob Mob, double Last) danger))
+            if (!dangers.TryGetValue(by.Whole, out (Mob Mob, int? Only, double Last) danger) || (danger.Only ?? player) != player)
                 return 0;
             return by.Of switch
             {
-                HurtOf.Mob => by.Part == 1 ? danger.Mob.HeavyHit : danger.Mob.Hit,
+                HurtOf.Mob => by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0 ? danger.Mob.Hit : 0,
                 HurtOf.Boss => BossHurts(by),
                 HurtOf.Bee => Bee.Hurt,
                 _ => 0
@@ -131,7 +133,7 @@ namespace Lantern.Rules
         {
             MobState it = MobsThere[mob];
             if (it.Act == MobAct.Strikes || it.Act == MobAct.Hops)
-                dangers[HurtBy.Mob(mob, it)] = (Mob.Of(it.Kind), clock);
+                dangers[HurtBy.Mob(mob, it)] = (Mob.Of(it.Kind), null, clock);
         }
 
         private void KeepDangers()
@@ -140,9 +142,9 @@ namespace Lantern.Rules
                 MobStrikes(mob);
             foreach (KeyValuePair<int, BossThere> one in bosses)
                 if (one.Value.Attack is BossAttack attack)
-                    dangers[HurtBy.Boss(one.Key, attack.Number)] = (null, clock);
-            foreach (int bee in beesOut.Keys)
-                dangers[HurtBy.Bee(bee)] = (null, clock);
+                    dangers[HurtBy.Boss(one.Key, attack.Number)] = (null, null, clock);
+            foreach (KeyValuePair<int, Bee> one in beesOut)
+                dangers[HurtBy.Bee(one.Key)] = (null, one.Value.Player, clock);
             foreach (HurtBy old in dangers.Where(one => one.Value.Last < clock - HurtsBehind).Select(one => one.Key).ToList())
                 dangers.Remove(old);
         }
