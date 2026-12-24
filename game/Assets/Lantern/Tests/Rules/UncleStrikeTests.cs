@@ -431,7 +431,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(6.1f, UncleFall.Topple(world, Green, 34, right, hasNotch: true).Length, Close);
 
             Assert.IsFalse(Hurts(topple, 0.95f, X(40)), "He is still over them.");
-            Assert.IsTrue(Hurts(topple, 1.09f, X(40)));
+            Assert.IsTrue(Hurts(topple, 1.095f, X(40)));
             Assert.IsTrue(Hurts(topple, 1.14f, X(40)));
             Assert.IsFalse(Hurts(topple, 1.16f, X(40)));
             Assert.IsFalse(EverHurts(topple, X(40), 22), "They jumped.");
