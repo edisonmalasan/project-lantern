@@ -10,7 +10,10 @@ import { pebble, strew } from './ground.mjs';
 import { here, pieces } from './list.mjs';
 
 const EDGE = WHITE_EDGE.map(v => v * 0.62), INK = C.abyss.map(v => v * 0.8), PAPER = light('#efe8d8'), box = (l, t, r, b) => [[l, t], [r, t], [r, b], [l, b]], times = (c, k) => c.map(v => v * k);
-const COLOUR = Object.fromEntries(Object.entries({ stone: blend(grey(C.far, 0.85), UMBER, 0.45), timber: blend(light('#665b4a'), grey(light('#665b4a'), 1), 0.4), hard: light('#56636e'), brick: blend(light('#6f625a'), UMBER, 0.35) }).map(([k, c]) => [k, times(c, 0.74)])); // No wall in lamp light is brighter or warmer than a Lantern Spirit before it.
+/** A colour with the tint of another and its own lightness (the L of OKLab). */
+const tinted = (c, tint) => { const L = ([r, g, b]) => 0.2104542553 * Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) + 0.793617785 * Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) - 0.0040720468 * Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b); return times(tint, (L(c) / L(tint)) ** 3); };
+const WARM_STONE = blend(grey(C.far, 0.85), UMBER, 0.45); // As warm as this the built stone looked like wood beside a lamp. Now it has the cool tint of the large stone drawing, taken from its middle colour.
+const COLOUR = Object.fromEntries(Object.entries({ stone: tinted(WARM_STONE, light('#4c585f')), mortar: WARM_STONE, timber: blend(light('#665b4a'), grey(light('#665b4a'), 1), 0.4), hard: light('#56636e'), brick: blend(light('#6f625a'), UMBER, 0.35) }).map(([k, c]) => [k, times(c, 0.74)])); // No wall in lamp light is brighter or warmer than a Lantern Spirit before it.
 
 // ---------------------------------------------------------------- What a player built: one cut piece for each Block, straight joints, nothing chipped
 const built = {
@@ -43,7 +46,7 @@ const built = {
 };
 /** The pale flat cap on the top of a built wall: this is where one stands. */
 const cap = kind => p => {
-  const c = { stone: blend(COLOUR.stone, PALE, 0.25), timber: blend(COLOUR.timber, light('#b5a88c'), 0.35), hard: times(COLOUR.hard, 1.15), brick: blend(COLOUR.stone, PALE, 0.15), glass: times(C.steel, 0.3) }[kind];
+  const c = { stone: blend(COLOUR.stone, PALE, 0.25), timber: blend(COLOUR.timber, light('#b5a88c'), 0.35), hard: times(COLOUR.hard, 1.15), brick: blend(COLOUR.mortar, PALE, 0.15), glass: times(C.steel, 0.3) }[kind];
   p.lay(p.area(box(0, 0, 1, 0.2)), INK).lay(p.area(box(0, 0.012, 1, 0.165)), (x, y) => times(c, 1 - 1.6 * (y - 0.04) + (kind === 'timber' ? 0.12 * noise(x * 1.2, y * 30, 703) : 0))).lay(p.line([[-0.1, 0.022], [1.1, 0.022]], 0.05), EDGE);
 };
 
