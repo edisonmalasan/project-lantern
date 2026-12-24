@@ -50,6 +50,7 @@ namespace Lantern.Rules
             if (kind == ObjectKind.Chest)
             {
                 Chest = new Chest();
+                PlacedBy = placedBy;
             }
         }
 

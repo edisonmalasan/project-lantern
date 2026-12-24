@@ -88,7 +88,8 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.LampPost, 1, 3, Hold.Ground, ItemKind.LampPost, shines: 12),
             new ObjectType(ObjectKind.PaperLantern, 1, 1, Hold.Above, ItemKind.PaperLantern, shines: 8),
             new ObjectType(ObjectKind.PearlLamp, 1, 1, Hold.Ground, ItemKind.PearlLamp, shines: 18),
-            new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell)
+            new ObjectType(ObjectKind.DinnerBell, 1, 1, Hold.Ground, ItemKind.DinnerBell),
+            new ObjectType(ObjectKind.Popper, 1, 1, Hold.Ground, ItemKind.Popper)
         };
 
         public readonly ObjectKind Kind;

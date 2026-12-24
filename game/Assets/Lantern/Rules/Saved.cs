@@ -91,6 +91,8 @@ namespace Lantern.Rules
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
         public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
         {
+            Plan = made.Plan;
+            Objects = WorldObjects.Of(made.World, made.Plan);
         }
     }
 

@@ -23,7 +23,7 @@ namespace Lantern.Rules
     internal sealed class SaveFile
     {
         private const uint Mark = 0x4E544E4C; // "LNTN"
-        private const byte Version = 2;
+        private const byte Version = 3;
         private const int HeadBytes = 40, CheckBytes = 4;
 
         /// <summary>
@@ -142,6 +142,10 @@ namespace Lantern.Rules
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes, Encoding.UTF8);
             writer.Write(world.Visits.Pack());
+            world.Objects.WriteAll(writer);
+            // 1 is the way in which this Plan is written. Another way gets another number.
+            writer.Write((byte)(world.Plan == null ? 0 : 1));
+            world.Plan?.Write(writer);
             return bytes.ToArray();
         }
 

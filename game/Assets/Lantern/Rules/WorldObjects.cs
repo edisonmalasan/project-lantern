@@ -189,15 +189,31 @@ namespace Lantern.Rules
         /// Those that belong to this Chunk, as bytes for a Guest. An object over the edge of two Chunks belongs to the
         /// one with its lowest left Spot.
         /// </summary>
-        public byte[] Pack(Chunk chunk) => new byte[0];
+        public byte[] Pack(Chunk chunk) => PackedObjects.Write(In(chunk), withNames: false);
 
         /// <summary>
-        /// Makes the objects of this Chunk what the bytes say; all others stay. Throws InvalidDataException, and
-        /// changes nothing, if they are damaged, made by a newer game, or if there is no room for one of them. A chest
-        /// that stands there before and after stays the same Chest, for somebody may have it open.
+        /// For a Guest: makes the objects of this Chunk what the bytes say. Whatever else stands in their way is of a
+        /// Chunk that this PC has not heard of for longer, and goes. Throws InvalidDataException, and changes nothing,
+        /// if they are damaged, made by a newer game, over the edge of the World or in each other's way. A chest that
+        /// stands there before and after stays the same Chest, for somebody may have it open.
         /// </summary>
         public void Unpack(Chunk chunk, byte[] packed)
         {
+            List<WorldObject> read = PackedObjects.Read(chunk, packed);
+            List<WorldObject> before = In(chunk).ToList();
+            var taken = new HashSet<Spot>();
+            foreach (WorldObject it in read)
+                if (!it.Spots.All(spot => world.Contains(spot) && taken.Add(spot)))
+                    throw new InvalidDataException($"There is no room for {it}.");
+
+            before.ForEach(Remove);
+            foreach (Spot spot in taken.Where(bySpot.ContainsKey))
+                Remove(bySpot[spot]);
+            foreach (WorldObject it in read)
+            {
+                Chest there = it.Chest == null ? null : before.Find(old => old.Spot == it.Spot)?.Chest;
+                Put(there == null ? it : new WorldObject(it, there));
+            }
         }
 
         private IEnumerable<WorldObject> In(Chunk chunk) => WorldObject.SpotsOf(chunk.Corner, Chunk.Size, Chunk.Size)
@@ -219,17 +235,18 @@ namespace Lantern.Rules
             }
         }
 
-        /// <summary>For a World that is being opened and has no objects yet.</summary>
+        /// <summary>For a World that is being opened and has no objects yet. Throws if there is no room for one.</summary>
         internal void ReadAll(BinaryReader reader)
         {
             (int Y, int X) last = (-1, -1);
             for (int left = reader.ReadInt32(); left > 0; left--)
             {
                 int x = reader.ReadUInt16(), y = reader.ReadUInt16();
-                // Each Chunk once, in order, or a second one would take the place of the first.
+                // Each Chunk once, in order.
                 if ((y, x).CompareTo(last) <= 0)
                     throw new InvalidDataException($"The objects of Chunk ({x}, {y}) come too late.");
-                Unpack(new Chunk(x, y), SaveFile.ReadPart(reader));
+                foreach (WorldObject it in PackedObjects.Read(new Chunk(x, y), SaveFile.ReadPart(reader)))
+                    Put(it);
                 last = (y, x);
             }
         }

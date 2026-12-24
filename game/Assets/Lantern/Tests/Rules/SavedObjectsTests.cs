@@ -144,6 +144,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatTheHostSaysNowTakesThePlaceOfOldNewsFromTheNextChunk()
+        {
+            WorldObjects guests = Empty();
+            guests.Put(new WorldObject(ItemKind.Workbench, new Spot(31, 1)));
+            guests.Put(new WorldObject(ItemKind.Chair, new Spot(30, 1)));
+
+            guests.Unpack(Right, Written(1, Pot, 0, 1, 1, 0));
+
+            Assert.AreEqual(new[] { ObjectKind.Chair, ObjectKind.Pot }, guests.All.Select(it => it.Kind).OrderBy(kind => kind.ToString()).ToArray());
+            Assert.IsNull(guests[new Spot(31, 1)]);
+        }
+
+        [Test]
         public void AChestThatIsStillThereStaysTheSameForWhoHasItOpen()
         {
             WorldObjects hosts = Furnished(), guests = Empty();
@@ -199,7 +212,6 @@ namespace Lantern.Tests.Rules
             new TestCaseData(2, new[] { Pot, 1, 1, 1, 0, Pot, 1, 1, 1, 0 }).SetName("TwoInOneSpot"),
             new TestCaseData(2, new[] { Pot, 2, 1, 1, 0, Pot, 1, 1, 1, 0 }).SetName("NotInOrder"),
             new TestCaseData(2, new[] { Tree, 1, 1, 3, 0, Pot, 1, 3, 1, 0 }).SetName("OneInsideAnother"),
-            new TestCaseData(1, new[] { Tree, 1, 31, 3, 0 }).SetName("InsideOneOfTheNextChunk"),
         };
 
         private static IEnumerable<int> ChestPart()
@@ -213,11 +225,10 @@ namespace Lantern.Tests.Rules
         {
             WorldObjects objects = Empty();
             objects.Put(new WorldObject(ObjectKind.Glowbud, new Spot(20, 20)));
-            objects.Put(new WorldObject(ObjectKind.Glowbud, new Spot(1, 33)));
 
             Assert.Throws<InvalidDataException>(() => objects.Unpack(First, Written(count, rest)));
 
-            Assert.AreEqual(2, objects.All.Count());
+            Assert.AreEqual(ObjectKind.Glowbud, objects.All.Single().Kind);
         }
 
         [Test]
@@ -332,6 +343,61 @@ namespace Lantern.Tests.Rules
             Assert.IsNotNull(new Saves(disk).OpenWorld(Id).It.Plan);
         }
 
+        // Written by a GitHub run on 2026-12-24. Never make it again: it stands for what players already have.
+        private const string ThirdWorld = "";
+
+        /// <summary>What is in that file: something of every kind of thing that version 3 can hold.</summary>
+        private static SavedWorld Third()
+        {
+            var world = new SavedWorld(Id, "Old Harbour", new World(60, 50), 3661);
+            for (int x = 0; x < 60; x++)
+                world.World[new Spot(x, 0)] = new Block(BlockKind.Stone);
+            foreach (WorldObject it in Furnished().All.ToArray())
+                world.Objects.Put(it);
+            WithAnOpenDoor(world.Objects);
+            world.Visits.Enter(new SavedCharacter(Wren, "Wren", new Bag()), Id);
+
+            var chamber = new Chamber(new Area(1, 2, 3, 4), 5, true, false);
+            chamber.Ledges.Add(new Area(6, 7, 8, 9));
+            var plan = new WorldPlan
+            {
+                Seed = Seed, Attempt = 2, Surface = Enumerable.Range(100, 60).ToArray(), LayerBorder = Enumerable.Range(200, 60).ToArray(),
+                Start = new Spot(1, 2), Belfry = new Area(3, 4, 5, 6), BelfryFloor = new Spot(7, 8),
+                GrumpyBoxChest = new Spot(9, 10), LowNoteChest = new Spot(11, 12)
+            };
+            plan.Houses.Add(new Area(1, 1, 1, 1));
+            plan.Reserved.Add(new Area(2, 2, 2, 2));
+            plan.Entrances.Add(new Area(3, 3, 3, 3));
+            plan.MobStretches.Add(new Area(4, 4, 4, 1));
+            plan.SiltBeds.Add(new Area(5, 5, 5, 5));
+            plan.StreamBeds.Add(new Area(6, 6, 6, 6));
+            plan.Chambers.Add(chamber);
+            plan.Ways.Add(new Way(new Area(7, 7, 7, 7), true));
+            plan.Finds.Add(new Find(FindKind.Tree, new Spot(3, 1), 7));
+            typeof(SavedWorld).GetProperty(nameof(SavedWorld.Plan)).SetValue(world, plan);
+            return world;
+        }
+
+        [Test]
+        public void AWorldOfTheThirdVersionStillOpens()
+        {
+            SavedWorld expected = Third();
+            if (ThirdWorld == "")
+            {
+                var disk = new PretendDisk();
+                new Saves(disk).Save(expected, Evening);
+                Assert.Fail("THE FILE " + Convert.ToBase64String(disk.Files[Name]) + " END");
+            }
+
+            SavedWorld opened = new Saves(new PretendDisk(new Dictionary<string, byte[]> { [Name] = Convert.FromBase64String(ThirdWorld) })).OpenWorld(Id).It;
+
+            Assert.AreEqual(("Old Harbour", 3661L), (opened.Name, opened.SecondsPlayed));
+            Assert.AreEqual(Text(expected.Objects), Text(opened.Objects));
+            Assert.AreEqual(Wren, opened.Objects[new Spot(7, 1)].PlacedBy);
+            Assert.AreEqual(Fields(expected.Plan), Fields(opened.Plan));
+            Assert.AreEqual(BlockKind.Stone, opened.World[new Spot(59, 0)].Kind);
+        }
+
         [Test]
         public void ObjectsOfOneChunkTwiceOrNotInOrderAreDamage()
         {
@@ -357,6 +423,12 @@ namespace Lantern.Tests.Rules
                 disk.Files[Name] = Closed(start.Concat(end));
                 Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why);
             }
+            // A tree of the first Chunk where the pot of the one above it is.
+            byte[] tree = Written(1, Tree, 1, 31, 3, 0);
+            byte[] treePart = new byte[4].Concat(BitConverter.GetBytes(tree.Length)).Concat(tree).ToArray();
+            disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(treePart).Concat(Part(Above)).Append((byte)0));
+            Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "in each other's way");
+
             disk.Files[Name] = Closed(start.Concat(End(1, Above)));
             Assert.AreEqual(new Spot(1, 33), new Saves(disk).OpenWorld(Id).It.Objects.All.Single().Spot);
         }
