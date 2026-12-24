@@ -1,0 +1,101 @@
+using System;
+using System.Collections.Generic;
+
+namespace Lantern.Rules
+{
+    /// <summary>So many of one kind.</summary>
+    public readonly struct ItemCount
+    {
+        public readonly ItemKind Kind;
+        public readonly int Count;
+
+        public ItemCount(ItemKind kind, int count)
+        {
+            Kind = kind;
+            Count = count;
+        }
+
+        public override string ToString() => $"{Count} x {Kind}";
+    }
+
+    /// <summary>
+    /// One thing that can be made, and what it takes. These are the recipes of the first World; a test holds them to
+    /// tools/recipes.json, so change both together.
+    /// </summary>
+    public sealed class Recipe
+    {
+        /// <summary>Its place in All, by which it is asked for. Sent, so never change one: add new ones at the end.</summary>
+        public int Number { get; private set; }
+
+        /// <summary>
+        /// The station that must be near, or None if it is made by hand. A later Forge does all that an earlier one
+        /// does, so whoever adds one must let it count here. A Forge never replaces another kind of station.
+        /// </summary>
+        public readonly ItemKind Station;
+
+        /// <summary>The stage from which it can be made.</summary>
+        public readonly int Stage;
+
+        /// <summary>For making a weapon stronger: the stage it has after. Then Makes is empty. Otherwise 0.</summary>
+        public readonly int UpgradesTo;
+
+        public readonly IReadOnlyList<ItemCount> Needs, Makes;
+
+        private Recipe(ItemKind station, int stage, int upgradesTo, ItemCount[] makes, ItemCount[] needs)
+        {
+            Station = station;
+            Stage = stage;
+            UpgradesTo = upgradesTo;
+            Makes = Array.AsReadOnly(makes);
+            Needs = Array.AsReadOnly(needs);
+        }
+
+        private const ItemKind Hand = ItemKind.None, Bench = ItemKind.Workbench, Forge = ItemKind.Forge2;
+
+        public static readonly IReadOnlyList<Recipe> All = Numbered(
+            Make(Hand, 1, ItemKind.Workbench, 1, (ItemKind.Timber, 10)),
+            Make(Hand, 1, ItemKind.Lamp, 2, (ItemKind.Scrap, 2), (ItemKind.LampOil, 1)),
+            Make(Hand, 1, ItemKind.Platform, 4, (ItemKind.Timber, 1)),
+            Make(Bench, 1, ItemKind.StrayHand, 1, (ItemKind.Scrap, 8)),
+            Make(Bench, 1, ItemKind.Springbow, 1, (ItemKind.Scrap, 10), (ItemKind.BedSpring, 2), (ItemKind.Timber, 4)),
+            Make(Bench, 1, ItemKind.CandleWax, 1, (ItemKind.Lampcap, 3)),
+            Make(Bench, 1, ItemKind.PocketCandle, 1, (ItemKind.CandleWax, 3), (ItemKind.Lampcap, 4), (ItemKind.Scrap, 2)),
+            Make(Bench, 1, ItemKind.WalkingKettle, 1, (ItemKind.Scrap, 14), (ItemKind.BedSpring, 1), (ItemKind.LampOil, 2)),
+            Make(Bench, 1, ItemKind.NineSkips, 1, (ItemKind.FlatStone, 9)),
+            Make(Bench, 1, ItemKind.Chest, 1, (ItemKind.Timber, 8), (ItemKind.Scrap, 2)),
+            Make(Bench, 1, ItemKind.Door, 1, (ItemKind.Timber, 6)),
+            Make(Bench, 1, ItemKind.Table, 1, (ItemKind.Timber, 8)),
+            Make(Bench, 1, ItemKind.Chair, 1, (ItemKind.Timber, 4)),
+            Make(Bench, 2, ItemKind.Bed, 1, (ItemKind.Timber, 10), (ItemKind.Felt, 2), (ItemKind.Button, 6)),
+            Make(Bench, 1, ItemKind.PracticeDummy, 1, (ItemKind.Timber, 6), (ItemKind.Felt, 2)),
+            Make(Bench, 1, ItemKind.Forge2, 1, (ItemKind.Stone, 20), (ItemKind.Scrap, 8), (ItemKind.LampOil, 3)),
+            Make(Forge, 2, ItemKind.BrassBar, 1, (ItemKind.BrassOre, 2)),
+            Make(Forge, 1, ItemKind.Glass, 1, (ItemKind.Silt, 2)),
+            Make(Forge, 1, ItemKind.Brick, 2, (ItemKind.Rubble, 2)),
+            Make(Bench, 2, ItemKind.Hook, 2, (ItemKind.BrassBar, 1)),
+            Make(Bench, 2, ItemKind.LampPost, 1, (ItemKind.LeadPipe, 2), (ItemKind.LampOil, 1), (ItemKind.BrassBar, 1)),
+            Make(Bench, 2, ItemKind.PaperLantern, 2, (ItemKind.PaperWing, 2), (ItemKind.LampOil, 1)),
+            Make(Bench, 2, ItemKind.PearlLamp, 1, (ItemKind.SiltPearl, 4), (ItemKind.Glass, 2), (ItemKind.BrassBar, 1)),
+            // The sheet's "Snipper axe and hammer". In step 1 it gives the axe only. The hammer comes in step 2, also for
+            // those who made the axe before (decision 45).
+            Make(Forge, 2, ItemKind.SnipperAxe, 1, (ItemKind.SnipperIron, 6), (ItemKind.BrassBar, 4)),
+            Make(Bench, 2, ItemKind.RopeShot, 10, (ItemKind.ThreadWax, 1), (ItemKind.Scrap, 2)),
+            new Recipe(Forge, 2, 2, new ItemCount[0], Counts((ItemKind.BrassBar, 8))),
+            Make(Forge, 3, ItemKind.BellPick, 1, (ItemKind.BellBronze, 12), (ItemKind.BrassBar, 4)),
+            Make(Bench, 2, ItemKind.Popper, 3, (ItemKind.LeadPipe, 1), (ItemKind.LampOil, 1)),
+            Make(Bench, 2, ItemKind.DinnerBell, 1, (ItemKind.BrassBar, 6), (ItemKind.SnipperIron, 4)));
+
+        private static Recipe Make(ItemKind station, int stage, ItemKind made, int count, params (ItemKind, int)[] needs) =>
+            new Recipe(station, stage, 0, new[] { new ItemCount(made, count) }, Counts(needs));
+
+        private static ItemCount[] Counts(params (ItemKind Kind, int Count)[] counts) =>
+            Array.ConvertAll(counts, one => new ItemCount(one.Kind, one.Count));
+
+        private static IReadOnlyList<Recipe> Numbered(params Recipe[] recipes)
+        {
+            for (int number = 0; number < recipes.Length; number++)
+                recipes[number].Number = number;
+            return Array.AsReadOnly(recipes);
+        }
+    }
+}

@@ -517,7 +517,7 @@ The 8 lamps had names but no places. A proposal, so that the list is whole:
 
 ### A server of its own (row 10)
 
-**The Old Lamp Room:** a second small program that comes with the game, step 8b. It runs one World without a player and without a picture, on the PC of somebody you know. For free, and only for people who were invited.
+**The Old Lamp Room:** the same game started a second time, without a picture, step 8b ([how](technical-plan.md#11-the-server-program-the-old-lamp-room-step-8b)). It runs one World without a player, on the PC of somebody you know. For free, and only for people who were invited.
 
 - **It is a Host without a player.** All that the Host decides, it decides. The screens are in *screens* 6.
 - **Asleep when empty:** nobody inside for 60 seconds, and it saves and stops the World. The first who joins wakes it.
@@ -563,6 +563,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)). First guesses, not
 - **Sizes are checked before anything is shown:** a picture must have exactly our width and height. A sound may be at most 10 seconds, music 10 minutes. One pack has at most 5,000 files and 500 MB. What does not fit is skipped, ours is used, and the list says which and why.
 - **Rules:** tables as JSON with the same columns as ours, and **only the rows that differ**: a row with a known name changes ours. A new name is allowed only in the table of recipes, and such a recipe uses and makes only things we have. Otherwise it is refused. Each number has a lowest and a highest value, the same check that our own tables pass. One wrong row and the whole pack is refused with the file, the row and the reason: half a set of rules would be worse than none.
 - **How a friend gets the rules:** the Host sends the rows that differ, packed, at most 1 MB, before the first piece of the World. The friend's game checks them just as strictly as a file, uses them for this visit only, and forgets them on leaving. *What it costs us:* today our tables are fixed in the code; they must then belong to a World. That is a real rebuild and the first job of this feature. If they are refused, the visit ends before it begins, and the game says why. Next time the Host first sends the pack's fingerprint, and nothing more if the friend's game still holds it in this session.
+- **What the game says** when it refuses: [the words of the later steps](words-later.md#5-rule-packs-step-8b).
 - **The World's file holds a copy of its rules,** so a World never breaks because a folder was thrown away.
 
 ## 8. Harder bosses, all 25
@@ -963,7 +964,7 @@ By the Game Designer, 2026-12-24, first guesses. In Blocks, wide × high, the sa
 | **2 × 1** | table ★, bed ★, bench, shelf, desk, bath | Workbench ★, Sewing Table, Brewing Shelf, Dipping Tray, Joining Bench, Night Desk | notice board |
 | **1 × 2** | door ★, clock | Stove | mirror, Games Post |
 | **2 × 2** | wardrobe, piano | Forge 2 ★ and all later forges, Clock Bench, hand press | cage for small animals |
-| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, family portrait 4 × 3, wax statue up to 8 × 8 |
+| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, group picture 4 × 3, wax statue up to 8 × 8 |
 
 - **All stand on the ground under their whole width,** but: shelf, notice board, mirror and pictures hang on a back wall; a paper lantern hangs from a Block; a hook and a door as in #59.
 - **From step 5 on** a lamp, a candle and a jar may also stand on a table, a desk or a shelf.
@@ -983,7 +984,7 @@ By the Game Designer, 2026-12-24, first guesses. In Blocks, wide × high, the sa
 | **Games** | tee, buttonhole with its flag | kite peg 1 × 2 · practice target 1 × 2; the running one needs its 8 Spots free besides |
 | **On a wall** | wall clock, small bell, COME IN and SALE sign | boss trophy, Mob sign, poster and kite 2 × 2 · notebook page 3 × 2 · gem window 2 × 2 · flag 1 × 2 · curtain and banner 1 × 3 |
 | **For looks, on the ground** | music record, ship in a bottle, golf trophy, fireworks, Presto's hat, Lamp for Sharing, *Small Winter* | globe 1 × 2 · steering wheel and anchor 2 × 2 · stuffed Trundler 2 × 2 · umbrella tree 2 × 3 · the Keeper's chair 2 × 3 · numeral of a Falling Hour 2 × 3 |
-| **Party furniture** | folding chair, cake, balloons | long table 3 × 1 · paper chain between two Spots, as the lanterns on a string |
+| **Party furniture** | wobbly chair, cake, balloons | long table 3 × 1 · paper chain between two Spots, as the lanterns on a string |
 | **Decorations of the seasons** | Striped Chair, Wind Chime, Carpet Beater, Grinning Lamp, Snowball Lamp, Paper Stars | Feather Bed, Window Box, Pillow Pile, Candle Row 2 × 1 · Garden Spinner, Painted Stranger, Cardboard Friend, Coat in a Coat, Mirror with a Face 1 × 2 · Roof Kite, Glowing Window, Stack of Parcels 2 × 2 · Wall of Masks 3 × 2 · Your Own Washing and Ribbon Line between two Spots, up to 8 apart |
 
 - **A rug** (also the picnic blanket and the carpet of footprints) is 3 × 1 and lies **on the Blocks. It takes no Spot:** furniture may stand on it.

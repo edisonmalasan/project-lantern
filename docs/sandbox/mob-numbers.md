@@ -176,7 +176,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 | Mob | Always | Second thing | Special thing, odds |
 |---|---|---|---|
 | Wax Dipper | Candle wax | Lamp oil | from step 6 on *Butter Dish*, 1 in 50 |
-| Tram Rider | Wheel part | Rail | *Buffers*, 1 in 25 |
+| Tram Rider | Wheel part | Old rail | *Buffers*, 1 in 25 |
 | Strongbox Walker | Cog | Gem | none; five times the coins |
 | Tin Porter | Cog | Button | none |
 | Drops of Drip Night | Candle wax | Lamp oil | none |
