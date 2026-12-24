@@ -16,8 +16,35 @@ namespace Lantern.Rules
         /// <summary>The longest message a Guest may send. A character with a full bag is far shorter.</summary>
         public const int MostBytes = 65_536;
 
+        // One swing cuts a column of 2 Blocks, and with better picks of 3 (docs/sandbox/world.md, section 1).
+        private const int MostInASwing = 3;
+
+        /// <summary>
+        /// The most that anything ever makes digging faster, in percent (gear-and-growing.md, section 2). The Host does
+        /// not look at what they wear and drank: whoever cheats gains no more than an honest player can have.
+        /// </summary>
+        private const int MostFaster = 75;
+
+        /// <summary>
+        /// So many seconds of asking are saved up, for what was asked in good time and comes all at once after the line
+        /// stood still.
+        /// </summary>
+        private const double SavedUp = 1.5;
+
+        // How often a person can ask in a second: to dig, place and pick up, which goes on while a button is held, and
+        // for all else, which is a press each time.
+        private const double QuickASecond = 45, PressesASecond = 15;
+
         private sealed class Guest
         {
+            /// <summary>The Host's own player. Their World, objects and bag are the true ones, so they are told of none.</summary>
+            public bool IsOfTheHost;
+            public Guid Visit;
+            public bool KnowsVisitIsSaved;
+            // The loose Items they were told of.
+            public readonly HashSet<int> Loose = new HashSet<int>();
+            // What is saved up: seconds of digging, quick requests and presses. And when that was counted last.
+            public double Digging = SavedUp, Quick = SavedUp * QuickASecond, Presses = SavedUp * PressesASecond, Counted;
             public Action<byte[]> Send;
             // Told apart from every other stay, so that what is still on its way from the last one is not taken for this.
             public ushort Stay;
@@ -30,20 +57,35 @@ namespace Lantern.Rules
             public int LastRequest;
             // The Version of their bag that they were told of.
             public int BagTold;
+
+            /// <summary>Whether they have this Chunk, or will have it before anything sent from now on arrives.</summary>
+            public bool Has(Chunk chunk) => !IsOfTheHost && Chunks.HasSent(chunk);
+
+            public void SaveUp(double now)
+            {
+                double passed = Math.Max(0, now - Counted);
+                Counted = now;
+                Digging = Math.Min(SavedUp, Digging + passed);
+                Quick = Math.Min(SavedUp * QuickASecond, Quick + passed * QuickASecond);
+                Presses = Math.Min(SavedUp * PressesASecond, Presses + passed * PressesASecond);
+            }
         }
 
         private readonly World world;
         private readonly WorldObjects objects;
+        private readonly LooseItems loose;
         private readonly Visits visits;
         private readonly BlockHost blocks;
         private readonly ObjectHost things;
         private readonly Dictionary<int, Guest> guests = new Dictionary<int, Guest>();
         private ushort stays;
+        private double clock;
 
         public WorldHost(World world, WorldObjects objects, LooseItems loose, Visits visits)
         {
             this.world = world ?? throw new ArgumentNullException(nameof(world));
             this.objects = objects ?? throw new ArgumentNullException(nameof(objects));
+            this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             blocks = new BlockHost(world, objects, loose);
             things = new ObjectHost(objects, loose);
@@ -57,8 +99,40 @@ namespace Lantern.Rules
         {
             if (send == null)
                 throw new ArgumentNullException(nameof(send));
-            guests.Add(player, new Guest { Send = send, Stay = ++stays });
+            guests.Add(player, new Guest { Send = send, Stay = ++stays, Counted = clock });
         }
+
+        /// <summary>
+        /// Lets the Host's own player in, and gives the end through which they ask, as every Guest does. Null if that
+        /// character is here already.
+        /// </summary>
+        public WorldGuest JoinHere(int player, SavedCharacter character)
+        {
+            if (guests.ContainsKey(player))
+                throw new ArgumentException("Somebody has that number.", nameof(player));
+            var visit = Guid.NewGuid();
+            if (visits.Enter(character, visit) == Entered.AlreadyHere)
+                return null;
+            var guest = new Guest { IsOfTheHost = true, Who = character, Visit = visit, Stay = ++stays, Counted = clock };
+            WorldGuest end = WorldGuest.OfTheHost(character, world, objects, guest.Stay, message => Hear(player, message));
+            guest.Send = end.Hear;
+            guests.Add(player, guest);
+            TellLoose();
+            foreach (int id in loose.Ids)
+                if (guest.Loose.Add(id))
+                    guest.Send(About(id));
+            CameIn?.Invoke(player);
+            return end;
+        }
+
+        /// <summary>Somebody was let in. Save the World at once: before that their PC may not save their character.</summary>
+        public event Action<int> CameIn;
+
+        /// <summary>
+        /// This player threw what is loose under this id now, towards a place. Let it fly there, and say with
+        /// LooseItems.MoveTo where it comes to rest.
+        /// </summary>
+        public event Action<int, int, float, float> Thrown;
 
         /// <summary>They left, or the connection broke. The World keeps their bag, and forgets all else.</summary>
         public void Disconnect(int player)
@@ -71,12 +145,6 @@ namespace Lantern.Rules
             if (guest.Who != null)
                 visits.Leave(guest.Who.Id);
         }
-
-        // Not written yet: the tests come first.
-        public WorldGuest JoinHere(int player, SavedCharacter character) => null;
-        public event Action<int> CameIn { add { } remove { } }
-        public event Action<int, int, float, float> Thrown { add { } remove { } }
-        public void CharacterChanged(int player) { }
 
         /// <summary>Whether they were let in.</summary>
         public bool IsIn(int player) => guests.TryGetValue(player, out Guest guest) && guest.Who != null;
@@ -94,19 +162,45 @@ namespace Lantern.Rules
                 guest.Seen = body;
         }
 
-        /// <summary>Sends the Chunks whose turn it is, and a bag that has changed. Call it several times a second. now is the Host's clock in seconds.</summary>
+        /// <summary>
+        /// Something of this character changed that is not in the bag, such as coins or what a boss gave. Say so at once.
+        /// </summary>
+        public void CharacterChanged(int player)
+        {
+            if (guests.TryGetValue(player, out Guest guest) && guest.Who != null)
+                TellCharacter(guest);
+        }
+
+        /// <summary>Sends the Chunks whose turn it is, and what has changed of bags and loose Items. Call it several times a second. now is the Host's clock in seconds.</summary>
         public void Tick(double now)
         {
+            if (now > clock)
+                clock = now;
+            // Before the Chunks: so whatever comes after one is newer than it.
+            TellLoose();
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
-                if (guest.Seen is Body seen)
+                // Saver and Saves say so to the character that entered.
+                if (!guest.IsOfTheHost && !guest.KnowsVisitIsSaved && guest.Who.Visit == guest.Visit)
+                {
+                    guest.KnowsVisitIsSaved = true;
+                    guest.Send(Messages.Write(MessageKind.VisitSaved, writer => writer.Write(guest.Visit.ToByteArray())));
+                }
+                if (!guest.IsOfTheHost && guest.Seen is Body seen)
                     for (byte[] packed; (packed = guest.Chunks.Next(seen, now, out Chunk chunk)) != null;)
+                    {
                         guest.Send(Messages.Write(MessageKind.Chunk, writer =>
                         {
                             Messages.Write(writer, chunk);
                             writer.Write(packed);
                         }));
+                        foreach (int id in loose.IdsIn(chunk))
+                        {
+                            guest.Loose.Add(id);
+                            guest.Send(About(id));
+                        }
+                    }
             }
         }
 
@@ -132,10 +226,10 @@ namespace Lantern.Rules
         private void Hear(int player, Guest guest, MessageKind kind, BinaryReader reader)
         {
             if (kind == MessageKind.Hello && guest.Who == null && !guest.WasRefused)
-                LetIn(guest, reader);
+                LetIn(player, guest, reader);
             else if (guest.Who == null)
                 return;
-            else if (kind == MessageKind.ChunkAgain)
+            else if (kind == MessageKind.ChunkAgain && !guest.IsOfTheHost)
                 guest.Chunks.AskAgain(Messages.ReadAll(reader, Messages.ReadChunk));
             else
                 Decide(player, guest, kind, reader);
@@ -143,7 +237,7 @@ namespace Lantern.Rules
 
         // ---- Joining
 
-        private void LetIn(Guest guest, BinaryReader reader)
+        private void LetIn(int player, Guest guest, BinaryReader reader)
         {
             // Another version may have written everything behind this number in another way.
             ushort version;
@@ -179,6 +273,7 @@ namespace Lantern.Rules
             }
 
             guest.Who = character;
+            guest.Visit = visit;
             guest.Chunks = new ChunkSender(world, objects);
             guest.BagTold = character.Bag.Version;
             guest.Send(Messages.Write(MessageKind.Welcome, writer =>
@@ -188,6 +283,7 @@ namespace Lantern.Rules
                 PackedRecord.WritePart(writer, world.PackFacts());
                 PackedRecord.WritePart(writer, character.Pack());
             }));
+            CameIn?.Invoke(player);
         }
 
         private static void Refuse(Guest guest, JoinRefusal why)
@@ -211,7 +307,20 @@ namespace Lantern.Rules
             if (!(guest.Seen is Body seen) || stay != guest.Stay || number <= guest.LastRequest)
                 return;
             guest.LastRequest = number;
-            does(new Asked(player, guest, number, seen, x, y));
+            guest.SaveUp(clock);
+            bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
+            bool isTooFast = (isQuick ? guest.Quick : guest.Presses) < 1;
+            if (!isTooFast && isQuick)
+                guest.Quick--;
+            else if (!isTooFast)
+                guest.Presses--;
+            var asked = new Asked(player, guest, number, seen, x, y, isTooFast);
+            // To a Block belongs what is truly there, so those two say no themselves.
+            if (isTooFast && !isBlock)
+                Finish(asked, Refusal.TooFast);
+            else
+                does(asked);
+            TellLoose();
         }
 
         /// <summary>Who asks, under which number, and from where.</summary>
@@ -221,16 +330,18 @@ namespace Lantern.Rules
             public readonly Guest Guest;
             /// <summary>Where the Host sees them, and where they were on their own PC.</summary>
             public readonly Body Seen, There;
+            public readonly bool IsTooFast;
 
             public Bag Bag => Guest.Who.Bag;
             public bool IsFarFromThere => !Seen.IsWithin(BlockHost.Behind, There.X, There.Y);
 
-            public Asked(int player, Guest guest, int number, Body seen, float x, float y)
+            public Asked(int player, Guest guest, int number, Body seen, float x, float y, bool isTooFast)
             {
                 Player = player;
                 Guest = guest;
                 Number = number;
                 Seen = seen;
+                IsTooFast = isTooFast;
                 There = new Body(x, y, seen.Width, seen.Height);
             }
         }
@@ -333,6 +444,21 @@ namespace Lantern.Rules
                     Thing saw = Messages.ReadThing(r);
                     return asked => Craft(asked, chests => Crafting.Upgrade(recipe, place, saw, asked.Bag, chests, objects.StationsNear(asked.Seen)));
                 }
+                case MessageKind.Throw:
+                {
+                    int place = r.ReadByte();
+                    Thing saw = Messages.ReadThing(r);
+                    int count = r.ReadUInt16();
+                    float toX = r.ReadSingle(), toY = r.ReadSingle();
+                    if (!float.IsFinite(toX) || !float.IsFinite(toY))
+                        throw new InvalidDataException("Nobody throws there.");
+                    return asked => Throw(asked, place, saw, count, toX, toY);
+                }
+                case MessageKind.PickUp:
+                {
+                    int id = r.ReadInt32();
+                    return asked => PickUp(asked, id);
+                }
                 default:
                     throw new InvalidDataException("There is no such request.");
             }
@@ -344,8 +470,14 @@ namespace Lantern.Rules
         {
             // The message does not say which pick: the Host knows which one they wear.
             int pick = asked.Bag.PowerOf(Tool.Pick);
-            BlockAnswer answer = blocks.Decide(asked.Player, BlockRequest.Dig(asked.Number, spot, asked.There.X, asked.There.Y, pick, saw),
-                asked.Seen, OthersThan(asked.Guest));
+            // Null if it cannot be dug at all: then the rules say why.
+            double takes = (Digging.SecondsFor(world[spot], pick, MostFaster) ?? 0) / MostInASwing;
+            BlockAnswer answer = asked.IsTooFast || takes > asked.Guest.Digging
+                ? new BlockAnswer(asked.Number, spot, Refusal.TooFast, world[spot])
+                : blocks.Decide(asked.Player, BlockRequest.Dig(asked.Number, spot, asked.There.X, asked.There.Y, pick, saw),
+                    asked.Seen, OthersThan(asked.Guest));
+            if (answer.Refusal == Refusal.None)
+                asked.Guest.Digging -= takes;
             Tell(asked.Guest, answer);
             // The first is the Block itself, the others are objects that lost their hold.
             foreach (Chunk chunk in answer.Drops.Skip(1).Select(drop => Chunk.Of(drop.Spot)).Distinct())
@@ -354,7 +486,7 @@ namespace Lantern.Rules
 
         private void Place(Asked asked, Spot spot, BlockShape shape, int place, Thing thing)
         {
-            Refusal refusal = MayUse(asked.Bag, place, thing, shape);
+            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayUse(asked.Bag, place, thing, shape);
             BlockAnswer answer = refusal == Refusal.None
                 ? blocks.Decide(asked.Player, BlockRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, Item.Of(thing.Kind).Block, shape),
                     asked.Seen, OthersThan(asked.Guest))
@@ -440,6 +572,75 @@ namespace Lantern.Rules
             Finish(asked, done ? Refusal.None : Refusal.Changed);
         }
 
+        // ---- What lies loose
+
+        private void Throw(Asked asked, int place, Thing saw, int count, float toX, float toY)
+        {
+            if (asked.IsFarFromThere)
+            {
+                Finish(asked, Refusal.TooFar);
+                return;
+            }
+            var from = new Spot(Math.Max(0, Math.Min(world.Width - 1, (int)asked.There.X)), Math.Max(0, Math.Min(world.Height - 1, (int)asked.There.Y)));
+            int id = loose.Throw(asked.Bag, place, saw, count, asked.Player, clock, from);
+            Finish(asked, id == 0 ? Refusal.Changed : Refusal.None);
+            if (id != 0)
+                Thrown?.Invoke(asked.Player, id, toX, toY);
+        }
+
+        // Where it lies is where it last came to rest. Whoever touches it while it still flies asks again.
+        private void PickUp(Asked asked, int id)
+        {
+            Refusal refusal = Refusal.None;
+            if (loose[id].IsNothing)
+                refusal = Refusal.NothingThere;
+            else if (asked.IsFarFromThere || !asked.There.Reaches(loose.At(id)))
+                refusal = Refusal.TooFar;
+            else if (!loose.MayPickUp(id, asked.Player, clock))
+                refusal = Refusal.NotYet;
+            else if (loose.PickUp(id, asked.Bag, asked.Player, clock) == 0)
+                refusal = Refusal.NoRoom;
+            Finish(asked, refusal);
+        }
+
+        // Everybody hears of what lies in a Chunk they have. What has gone from there is gone for them: into a bag, or
+        // into a Chunk with which it will come again.
+        private void TellLoose()
+        {
+            IReadOnlyList<int> changed = loose.TakeChanged();
+            if (changed.Count == 0)
+                return;
+            List<Guest> everybody = Everybody();
+            foreach (int id in changed)
+            {
+                bool lies = !loose[id].IsNothing;
+                Chunk chunk = lies ? Chunk.Of(loose.At(id)) : default;
+                foreach (Guest guest in everybody)
+                    if (lies && (guest.IsOfTheHost || guest.Has(chunk)))
+                    {
+                        guest.Loose.Add(id);
+                        guest.Send(About(id));
+                    }
+                    else if (guest.Loose.Remove(id))
+                        guest.Send(Gone(id));
+            }
+        }
+
+        // Its id, how many, where, and what it is.
+        private byte[] About(int id) => Messages.Write(MessageKind.Loose, writer =>
+        {
+            writer.Write(id);
+            writer.Write((ushort)loose[id].Count);
+            Messages.Write(writer, loose.At(id));
+            PackedBag.Write(writer, loose[id].Thing);
+        });
+
+        private static byte[] Gone(int id) => Messages.Write(MessageKind.Loose, writer =>
+        {
+            writer.Write(id);
+            writer.Write((ushort)0);
+        });
+
         private static void Finish(Asked asked, Refusal refusal)
         {
             TellBag(asked.Guest, refusal);
@@ -470,6 +671,14 @@ namespace Lantern.Rules
         // refusal is what is said to the request that this comes with.
         private static void TellBag(Guest guest, Refusal refusal = Refusal.None)
         {
+            bool gotWhatIsOwed = guest.Who.TakeOwed();
+            if (guest.IsOfTheHost)
+                return;
+            if (gotWhatIsOwed)
+            {
+                TellCharacter(guest);
+                return;
+            }
             // What they saw in their bag may not have been so.
             if (refusal == Refusal.NotInTheBag || refusal == Refusal.Changed)
                 guest.BagTold = 0;
@@ -478,6 +687,15 @@ namespace Lantern.Rules
                 return;
             guest.BagTold = bag.Version;
             guest.Send(Messages.Write(MessageKind.Bag, writer => writer.Write(bag.Pack())));
+        }
+
+        // All of it, in one piece: so nothing is in two places on their PC, or in none.
+        private static void TellCharacter(Guest guest)
+        {
+            if (guest.IsOfTheHost)
+                return;
+            guest.BagTold = guest.Who.Bag.Version;
+            guest.Send(Messages.Write(MessageKind.Character, writer => writer.Write(guest.Who.Pack())));
         }
 
         // ---- What everybody must know
@@ -492,7 +710,7 @@ namespace Lantern.Rules
         {
             byte[] message = null;
             foreach (Guest guest in Everybody())
-                if (guest.Chunks.HasSent(chunk))
+                if (guest.Has(chunk))
                     guest.Send(message ??= Messages.Write(MessageKind.Objects, writer =>
                     {
                         Messages.Write(writer, chunk);
@@ -505,7 +723,7 @@ namespace Lantern.Rules
         {
             byte[] message = null;
             foreach (Guest guest in Everybody())
-                if (guest != knows && guest.Chunks.HasSent(spot))
+                if (guest != knows && guest.Has(Chunk.Of(spot)))
                     guest.Send(message ??= Messages.Write(MessageKind.Changed, writer =>
                     {
                         Messages.Write(writer, spot);

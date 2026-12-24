@@ -9,6 +9,7 @@ namespace Lantern.Rules
     public readonly struct LooseThing
     {
         public readonly Stack Stack;
+        /// <summary>Where it came to rest last.</summary>
         public readonly Spot Spot;
 
         internal LooseThing(Stack stack, Spot spot)
@@ -35,6 +36,10 @@ namespace Lantern.Rules
         // What was placed here and not answered yet, by the number of the request. It still lies in the bag.
         private readonly Dictionary<int, Thing> moving = new Dictionary<int, Thing>();
 
+        // What was asked to be picked up, by the number of the request.
+        private readonly Dictionary<int, int> pickingUp = new Dictionary<int, int>();
+        private readonly Dictionary<int, LooseThing> loose = new Dictionary<int, LooseThing>();
+
         /// <summary>send takes the bytes to the Host, on one reliable way that keeps the order.</summary>
         public WorldGuest(SavedCharacter character, Action<byte[]> send)
         {
@@ -52,13 +57,21 @@ namespace Lantern.Rules
         public World World { get; private set; }
         public WorldObjects Objects { get; private set; }
 
-        /// <summary>Which ground is there. The player is held still until Ground.Has(their body).</summary>
+        /// <summary>What lies in the ground that is there, by the Host's numbers.</summary>
+        public IReadOnlyDictionary<int, LooseThing> Loose => loose;
+
+        /// <summary>
+        /// Which ground is there. The player is held still until Ground.Has(their body). Null for the Host's own player,
+        /// who has all of it.
+        /// </summary>
         public ArrivedChunks Ground { get; private set; }
 
-        // Not written yet: the tests come first.
-        public IReadOnlyDictionary<int, LooseThing> Loose { get; } = new Dictionary<int, LooseThing>();
-        public Refusal Throw(int bagPlace, int count, float toX, float toY, Body player) => Refusal.PickTooWeak;
-        public Refusal PickUp(int id, Body player) => Refusal.PickTooWeak;
+        /// <summary>
+        /// The end of the Host's own player: they are in, and World and Objects are the true ones. So nothing is shown
+        /// before it is decided, which is at once.
+        /// </summary>
+        internal static WorldGuest OfTheHost(SavedCharacter character, World world, WorldObjects objects, ushort stay, Action<byte[]> send) =>
+            new WorldGuest(character, send) { hasAsked = true, stay = stay, World = world, Objects = objects };
 
         /// <summary>Asks to be let in. Once only.</summary>
         public void Join()
@@ -81,7 +94,16 @@ namespace Lantern.Rules
         {
             if (!IsIn)
                 return Refusal.Protected;
-            Refusal refusal = guess.Dig(spot, character.Bag.PowerOf(Tool.Pick), player, out BlockRequest request);
+            int pick = character.Bag.PowerOf(Tool.Pick);
+            BlockRequest request;
+            Refusal refusal;
+            if (guess != null)
+                refusal = guess.Dig(spot, pick, player, out request);
+            else
+            {
+                refusal = Digging.MayDig(World, spot, pick, player, Objects.IsProtected);
+                request = BlockRequest.Dig(refusal == Refusal.None ? NextNumber() : 0, spot, player.X, player.Y, pick, World[spot]);
+            }
             if (refusal == Refusal.None)
                 Send(MessageKind.Dig, request.Number, player, writer =>
                 {
@@ -106,11 +128,15 @@ namespace Lantern.Rules
             if (!IsLeft(thing))
                 return Refusal.NotInTheBag;
 
-            refusal = guess.Place(spot, Item.Of(thing.Kind).Block, shape, player, others, out BlockRequest request);
+            BlockKind kind = Item.Of(thing.Kind).Block;
+            BlockRequest request = default;
+            refusal = guess != null ? guess.Place(spot, kind, shape, player, others, out request)
+                : Placing.MayPlace(World, spot, kind, shape, player, others, Objects.IsProtected);
             if (refusal != Refusal.None)
                 return refusal;
-            moving.Add(request.Number, thing);
-            Send(MessageKind.Place, request.Number, player, writer =>
+            int number = guess != null ? request.Number : NextNumber();
+            moving.Add(number, thing);
+            Send(MessageKind.Place, number, player, writer =>
             {
                 Messages.Write(writer, spot);
                 writer.Write((byte)shape);
@@ -126,7 +152,7 @@ namespace Lantern.Rules
         /// <summary>Puts an object down out of this place of the bag. spot is its lowest left one.</summary>
         public Refusal PutObject(int bagPlace, Spot spot, Body player, IEnumerable<Body> others)
         {
-            if (!IsIn || Ground.IsUnknown(spot))
+            if (!IsIn || Ground != null && Ground.IsUnknown(spot))
                 return Refusal.Protected;
             Thing thing = Seen(bagPlace);
             if (thing == null || !IsLeft(thing))
@@ -135,13 +161,15 @@ namespace Lantern.Rules
             Refusal refusal = type == null ? Refusal.CannotBePlaced : Objects.MayPlace(type.Kind, spot, player, others);
             if (refusal != Refusal.None)
                 return refusal;
-            int number = Ask(MessageKind.PutObject, player, writer =>
+            // First, for the Host's own player has the answer before Send is over.
+            int number = NextNumber();
+            moving.Add(number, thing);
+            Send(MessageKind.PutObject, number, player, writer =>
             {
                 Messages.Write(writer, spot);
                 writer.Write((byte)bagPlace);
                 PackedBag.Write(writer, thing);
             });
-            moving.Add(number, thing);
             return Refusal.None;
         }
 
@@ -295,6 +323,41 @@ namespace Lantern.Rules
             return Refusal.None;
         }
 
+        /// <summary>Throws so many from this place of the bag towards a place. Not a favourite.</summary>
+        public Refusal Throw(int bagPlace, int count, float toX, float toY, Body player)
+        {
+            Thing thing = Seen(bagPlace);
+            if (!IsIn || thing == null || count < 1 || character.Bag.IsFavourite(bagPlace))
+                return Refusal.Changed;
+            Ask(MessageKind.Throw, player, writer =>
+            {
+                writer.Write((byte)bagPlace);
+                PackedBag.Write(writer, thing);
+                writer.Write((ushort)Math.Min(count, character.Bag[bagPlace].Count));
+                writer.Write(toX);
+                writer.Write(toY);
+            });
+            return Refusal.None;
+        }
+
+        /// <summary>
+        /// Picks up what lies loose under this number. Ask whenever the player touches it, as often as you like: while an
+        /// answer is on its way, or the bag is full, nothing is sent.
+        /// </summary>
+        public Refusal PickUp(int id, Body player)
+        {
+            if (!loose.TryGetValue(id, out LooseThing it))
+                return Refusal.NothingThere;
+            if (pickingUp.ContainsValue(id))
+                return Refusal.NotYet;
+            if (character.Bag.Copy().Add(it.Stack) == it.Stack)
+                return Refusal.NoRoom;
+            int number = NextNumber();
+            pickingUp.Add(number, id);
+            Send(MessageKind.PickUp, number, player, writer => writer.Write(id));
+            return Refusal.None;
+        }
+
         // What this PC shows in a place of the bag, or null.
         private Thing Seen(int bagPlace) => Bag.CanHold(bagPlace) ? character.Bag[bagPlace].Thing : null;
 
@@ -313,12 +376,7 @@ namespace Lantern.Rules
         // One rising number for all that is asked.
         private int NextNumber() => ++lastNumber;
 
-        private int Ask(MessageKind kind, Body player, Action<BinaryWriter> holds)
-        {
-            int number = NextNumber();
-            Send(kind, number, player, holds);
-            return number;
-        }
+        private void Ask(MessageKind kind, Body player, Action<BinaryWriter> holds) => Send(kind, NextNumber(), player, holds);
 
         private void Send(MessageKind kind, int number, Body player, Action<BinaryWriter> holds) =>
             send(Messages.WriteRequest(kind, stay, number, player.X, player.Y, holds));
@@ -361,14 +419,24 @@ namespace Lantern.Rules
             {
                 BlockAnswer answer = Messages.ReadAll(reader, ReadAnswer);
                 moving.Remove(answer.Number);
-                guess.Hear(answer);
+                guess?.Hear(answer);
             }
             else if (kind == MessageKind.Bag)
                 character.Bag.Unpack(Messages.ReadRest(reader));
             else if (kind == MessageKind.Objects)
                 TakeObjects(reader);
             else if (kind == MessageKind.Done)
-                moving.Remove(Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NotInTheBag))).Item1);
+            {
+                int number = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoRoom))).Item1;
+                moving.Remove(number);
+                pickingUp.Remove(number);
+            }
+            else if (kind == MessageKind.Loose)
+                HearOfLoose(reader);
+            else if (kind == MessageKind.VisitSaved)
+                character.VisitIsSaved(Messages.ReadAll(reader, Messages.ReadId));
+            else if (kind == MessageKind.Character)
+                Follow(Messages.ReadRest(reader));
         }
 
         private void ComeIn(BinaryReader reader)
@@ -430,6 +498,34 @@ namespace Lantern.Rules
             }
         }
 
+        private void HearOfLoose(BinaryReader reader)
+        {
+            (int id, LooseThing? it) = Messages.ReadAll<(int, LooseThing?)>(reader, r =>
+            {
+                int number = r.ReadInt32(), count = r.ReadUInt16();
+                if (count == 0)
+                    return (number, null);
+                Spot spot = Messages.ReadSpot(r);
+                return (number, new LooseThing(new Stack(Messages.ReadThing(r), count), spot));
+            });
+            if (it is LooseThing lies)
+                loose[id] = lies;
+            else
+                loose.Remove(id);
+        }
+
+        private void Follow(byte[] asTheHostHasIt)
+        {
+            try
+            {
+                character.Follow(asTheHostHasIt);
+            }
+            catch (Exception wrong) when (wrong is ArgumentException or SaveRefusedException)
+            {
+                throw new InvalidDataException("That is not this character.", wrong);
+            }
+        }
+
         private void AskAgainFor(Chunk chunk) =>
             send(Messages.Write(MessageKind.ChunkAgain, writer => Messages.Write(writer, chunk)));
 
@@ -441,7 +537,7 @@ namespace Lantern.Rules
             Block truth = Messages.ReadBlock(reader);
             var cameOut = (BlockKind)reader.ReadUInt16();
             var shape = (BlockShape)reader.ReadByte();
-            if (refusal > Refusal.NotInTheBag || cameOut > Block.NewestKind || shape > Block.NewestShape)
+            if (refusal > Refusal.NoRoom || cameOut > Block.NewestKind || shape > Block.NewestShape)
                 throw new InvalidDataException("There is no such answer.");
             return new BlockAnswer(number, spot, refusal, truth, cameOut, cameOutShape: shape);
         }

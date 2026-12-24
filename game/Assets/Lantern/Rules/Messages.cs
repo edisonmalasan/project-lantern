@@ -27,6 +27,8 @@ namespace Lantern.Rules
         SortBag = 14,
         Make = 15,
         Upgrade = 16,
+        Throw = 17,
+        PickUp = 18,
 
         // From the Host.
         Welcome = 64,
@@ -36,7 +38,10 @@ namespace Lantern.Rules
         BlockAnswer = 68,
         Bag = 69,
         Objects = 70,
-        Done = 71
+        Done = 71,
+        Loose = 72,
+        VisitSaved = 73,
+        Character = 74
     }
 
     /// <summary>What can be done with a whole chest at once. The numbers are sent: never change one.</summary>
