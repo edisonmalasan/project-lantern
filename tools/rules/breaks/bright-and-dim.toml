@@ -1,0 +1,124 @@
+# The World's clock (step 2, ticket 2A). How this works: tools/break_rules.py
+
+[[break]]
+name = "clock: the Bright lasts 15 minutes"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'BrightLasts = 15 * 60'
+new = 'BrightLasts = 14 * 60'
+
+[[break]]
+name = "clock: the Dim lasts 9 minutes"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'DimLasts = 9 * 60'
+new = 'DimLasts = 10 * 60'
+
+[[break]]
+name = "clock: the change lasts 30 seconds"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'ChangeLasts = 30;'
+new = 'ChangeLasts = 20;'
+
+[[break]]
+name = "clock: a clock begins at the time it is made with"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'Time = Checked(time, nameof(time))'
+new = 'Time = 0'
+
+[[break]]
+name = "clock: time passes"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'Time += Checked(seconds, nameof(seconds))'
+new = 'Time += 0'
+
+[[break]]
+name = "clock: it does not run back"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'seconds >= 0 &&'
+new = '!double.IsNaN(seconds) &&'
+
+[[break]]
+name = "clock: not a number is no time"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'seconds >= 0 &&'
+new = '!(seconds < 0) &&'
+
+[[break]]
+name = "clock: no time is beyond all"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = ' && !double.IsPositiveInfinity(seconds)'
+new = ''
+
+[[break]]
+name = "clock: the Dim begins when the Bright has lasted"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'IsDim => IntoDay >= BrightLasts'
+new = 'IsDim => IntoDay > BrightLasts'
+
+[[break]]
+name = "clock: every day anew"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'IntoDay => Time % DayLasts'
+new = 'IntoDay => Time'
+
+[[break]]
+name = "clock: days are counted"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = '(long)(Time / DayLasts)'
+new = '(long)(Time / BrightLasts)'
+
+[[break]]
+name = "clock: the Dim falls slowly"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = '(float)Math.Min(1, (IntoDay - BrightLasts) / ChangeLasts)'
+new = '1'
+
+[[break]]
+name = "clock: no darker than the Dim"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'Math.Min(1, (IntoDay - BrightLasts) / ChangeLasts)'
+new = '((IntoDay - BrightLasts) / ChangeLasts)'
+
+[[break]]
+name = "clock: the Bright returns slowly"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = '(float)Math.Max(0, 1 - IntoDay / ChangeLasts)'
+new = '0'
+
+[[break]]
+name = "clock: no brighter than the Bright"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'Math.Max(0, 1 - IntoDay / ChangeLasts)'
+new = '(1 - IntoDay / ChangeLasts)'
+
+[[break]]
+name = "clock: a new World is bright at once"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'Day == 0 ? 0 : '
+new = ''
+
+[[break]]
+name = "clock: daylight goes with the Dim"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = '(Light.DaylightInTheDim - Light.DaylightInTheBright) * Dimness'
+new = '(IsDim ? Light.DaylightInTheDim - Light.DaylightInTheBright : 0f)'
+
+[[break]]
+name = "clock: daylight takes the nearest Block"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = '''(int)Math.Round(
+            Light.DaylightInTheBright + (Light.DaylightInTheDim - Light.DaylightInTheBright) * Dimness,
+            MidpointRounding.AwayFromZero);'''
+new = '''(int)(
+            Light.DaylightInTheBright + (Light.DaylightInTheDim - Light.DaylightInTheBright) * Dimness);'''
+
+[[break]]
+name = "clock: in the Dim the street is as underground"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'IsDim ? MobPlace.DimOrUnderground : MobPlace.LitSurface'
+new = 'MobPlace.LitSurface'
+
+[[break]]
+name = "clock: in the Bright the street is lit"
+file = "game/Assets/Lantern/Rules/WorldClock.cs"
+old = 'IsDim ? MobPlace.DimOrUnderground : MobPlace.LitSurface'
+new = 'MobPlace.DimOrUnderground'
