@@ -108,7 +108,8 @@ export class Canvas {
 }
 
 /** Writes a PNG, smaller than sheet.mjs does: for each row the filter that packs best, and no clearness where nothing is clear. */
-export function writePng(file, { width, height, data }) {
+/** level: how hard it is packed. 9 takes 4 seconds for a page with grain. */
+export function writePng(file, { width, height, data }, level = 9) {
   let solid = true; for (let i = 3; i < data.length; i += 4) if (data[i] !== 255) { solid = false; break; }
   const each = solid ? 3 : 4, row = width * each, raw = Buffer.alloc((row + 1) * height); let before = Buffer.alloc(row), now = Buffer.alloc(row); const tries = Array.from({ length: 5 }, () => Buffer.alloc(row));
   for (let y = 0; y < height; y++) {
@@ -123,7 +124,7 @@ export function writePng(file, { width, height, data }) {
   }
   const chunk = (name, body) => { const all = Buffer.alloc(body.length + 12); all.writeUInt32BE(body.length); all.write(name, 4, 'latin1'); body.copy(all, 8); all.writeUInt32BE(crc32(all.subarray(4, body.length + 8)), body.length + 8); return all; }, head = Buffer.alloc(13);
   head.writeUInt32BE(width, 0); head.writeUInt32BE(height, 4); head[8] = 8; head[9] = solid ? 2 : 6;
-  writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(raw, { level: 9, memLevel: 9 })), chunk('IEND', Buffer.alloc(0))]));
+  writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(raw, { level, memLevel: 9 })), chunk('IEND', Buffer.alloc(0))]));
 }
 
 /** Puts many small pictures on one sheet with a list, in the form the game reads (PictureSheet). all: [{ name, canvas, hinge: [x, y] in pixels, lift, picture: its pixels, if they are ready }]. solid: no clear pixels between them. */

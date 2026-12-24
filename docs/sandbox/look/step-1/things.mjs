@@ -23,6 +23,7 @@ export const rough = seed => (x, y) => 1 + 0.13 * noise(x * 6 + seed * 7, y * 6,
 /** What lies on the paper so far, as a stamp that a shadow stays inside of. */
 const under = p => ({ x: 0, y: 0, w: p.wide, h: p.high, a: p.a.slice() });
 /** c: its colour. o: 0 if it throws no shadow. rim: how clear its lit edge is. deep: how much darker its dark side is. skin: what its surface does to the colour. */
+/** p.hair: how much thicker the thin lights are, for pictures that are shown small. */
 export function put(p, loop, c, { o = 1, rim = 0.5, deep = 0.42, skin, holes = [] } = {}) {
   const xs = loop.map(q => q[0]), ys = loop.map(q => q[1]), l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys), w = r - l || 1, h = b - t || 1, k = Math.min(0.02, Math.min(w, h) * 0.18);
   if (o) { const on = under(p); p.lay(p.area(loop.map(([x, y]) => [x + k, y + k * 1.4])), INK, 0.5, on).lay(p.line([...loop, loop[0]].map(([x, y]) => [x + k * 0.5, y + k * 0.6]), 0.022), INK, 0.5, on); }
@@ -30,7 +31,7 @@ export function put(p, loop, c, { o = 1, rim = 0.5, deep = 0.42, skin, holes = [
   p.lay(face, (x, y) => { const d = u * (x - l) / w + v * (y - t) / h + 0.05 * noise(x * 7, y * 7, 744); return times(c, mix(1.14, 1.14 - deep * 1.25, smooth(0.5, 0.66, d)) * (skin ? skin(x, y) : 1)); });
   const n = loop.length, way = Math.sign(loop.reduce((s, [x, y], i) => { const [q, z] = loop[(i + 1) % n]; return s + x * z - q * y; }, 0)), lit = loop.map((q, i) => { const s = loop[(i + 1) % n], dx = s[0] - q[0], dy = s[1] - q[1], d = Math.hypot(dx, dy) || 1; return way * (dy * -0.5 - dx * -0.87) / d > 0.3; });
   if (rim) { // Hair-thin, and it runs out at both ends.
-    const start = lit.findIndex((v, i) => v && !lit[(i + n - 1) % n]), hair = run => { const all = run.flatMap((q, i) => i === run.length - 1 ? [q] : Array.from({ length: 5 }, (_, k) => [mix(q[0], run[i + 1][0], k / 5), mix(q[1], run[i + 1][1], k / 5)])); p.lay(p.line(all, s => 0.026 * (0.35 + 0.65 * Math.sin(Math.PI * clamp(s * 1.15 + 0.06)) ** 0.5)), (x, y) => blend(c, PALE, 0.5 + 0.25 * noise(x * 5, y * 5, 745)), rim * 1.25, face); };
+    const start = lit.findIndex((v, i) => v && !lit[(i + n - 1) % n]), hair = run => { const all = run.flatMap((q, i) => i === run.length - 1 ? [q] : Array.from({ length: 5 }, (_, k) => [mix(q[0], run[i + 1][0], k / 5), mix(q[1], run[i + 1][1], k / 5)])); p.lay(p.line(all, s => 0.026 * (p.hair ?? 1) * (0.35 + 0.65 * Math.sin(Math.PI * clamp(s * 1.15 + 0.06)) ** 0.5)), (x, y) => blend(c, PALE, 0.5 + 0.25 * noise(x * 5, y * 5, 745)), rim * 1.25, face); };
     if (start < 0) { if (lit[0]) hair([...loop, loop[0]]); } else for (let i = 0, run = []; i <= n; i++) { const k = (start + i) % n; if (i < n && lit[k]) { if (!run.length) run.push(loop[k]); run.push(loop[(k + 1) % n]); } else if (run.length) { hair(run); run = []; } }
   }
   return face;

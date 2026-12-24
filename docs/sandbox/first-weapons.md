@@ -1,6 +1,6 @@
 # The first nine weapons, ready to build
 
-Written 2026-12-23 by the Game Designer (AI) for step 1 of [the roadmap](roadmap.md), tickets L, O, P and R. What each weapon is stands in [weapons and rarity](weapons-and-rarity.md); this sheet says exactly how it behaves. **Nothing here is built or played.** Times are whole physics steps of 0.02 s. Damage per second, throw heights and shot ranges were worked out with a small script; every other number is a first guess.
+Written 2026-12-23 by the Game Designer (AI) for step 1 of [the roadmap](roadmap.md), tickets L, O, P and R. What each weapon is stands in [weapons and rarity](weapons-and-rarity.md); this sheet says exactly how it behaves. **Nothing here is built or played.** Times are in seconds. The game counts in steps of 0.02 s, so a time is over in the first step at or after it. Damage per second, throw heights and shot ranges were worked out with a small script; every other number is a first guess.
 
 **Build version 1 of each weapon, play it with a friend, and only then version 2.** If version 1 is not fun in plain shapes, stop and say so: version 2 will not save it.
 
@@ -29,9 +29,9 @@ Written 2026-12-23 by the Game Designer (AI) for step 1 of [the roadmap](roadmap
 
 1. **The press always acts at once.** Holding on does the trick **after** it. Only the Springbow is different: holding is how you wind it.
 2. **You never stand still.** You run, jump and swing at full speed during every weapon. The weight is in the start, the sound and the push, not in your legs.
-3. **Dash breaks a start off.** Nothing is hit, and the rest is 0.20 s. During hit and rest a dash works as it does today and changes nothing about the weapon.
+3. **Dash breaks a start off.** Nothing is hit, and the rest is 0.20 s. This is also how you put a wound Springbow away without a shot. During hit and rest a dash works as it does today and changes nothing about the weapon.
 4. **A press up to 0.15 s early is remembered,** as today. Holding attack repeats, unless holding is the trick (Springbow, Pocket Candle, Street Lamp, Low Note, the baton).
-5. **You cannot attack** while fallen, healing, snared or in the pause menu, as today. A knockback breaks off a start.
+5. **You cannot attack** while fallen, healing, snared or in the pause menu, as today. A knockback breaks off a start too, with the same rest of 0.20 s.
 6. **Aim:** mouse or right stick; without either, the direction you move in; without that, the way you face. The Tether already works like this. A controller's shot bends up to 10 degrees to the nearest Mob.
 7. **Each hit gives 1 Light,** once for each use, however many it hit. **A Helper's own hits give none** (new rule): otherwise the Kettle would heal you while you do nothing. Your baton does.
 8. **A down hit from any Steel weapon bounces you,** as the blade does today, once for each swing.
@@ -119,16 +119,16 @@ Today's blade, with a beat. **Everybody starts with it, so it comes first.** No 
 | | |
 |---|---|
 | **Use** | Exactly today's swing in four directions: it hurts from the first moment for 0.10 s, then 0.23 s of rest. 1.6 long, 1.0 wide. Push as today |
-| **The beat** | A press between 0.10 s before and 0.12 s after the end of the rest is **on the beat**. If the second and the third swing in a row are both on the beat, the third is **the third**, below. A press off the beat begins again at one |
+| **The beat** | A press between 0.10 s before and 0.12 s after the end of the rest is **on the beat**. If the second and the third swing in a row are both on the beat, the third is **the third**, below. A press off the beat begins again at one. **The first press after a swing began is the one that is judged,** however early it is: one that comes too early spoils the beat for the next swing, whatever is pressed after it. So hammering never makes the third |
 | **The third** | Reaches 2.6 instead of 1.6, and you step 1 Block forward behind it in 0.06 s. Same damage. After it the count starts again |
-| **The step** | Only for swings to the left or right. It stops at a wall and **at the edge of the ground**: a weapon never throws you into a hole. None on a thread. In the air it does work: it is a small way to correct a jump |
-| **Holding** | Repeats three times a second, but never makes the third. The beat is for those who press. For players who cannot press fast, a later setting keeps the beat for them |
+| **The step** | Only for swings to the left or right. It stops at a wall and **at the edge of the ground**, with the front of your body 0.1 before it: a weapon never throws you into a hole. Already closer than that: no step, but the long reach stays. None on a thread. In the air it does work: it is a small way to correct a jump |
+| **Holding** | Repeats three times a second, but never makes the third. A held swing counts as one, so two presses on the beat after it do. The beat is for those who press. For players who cannot press fast, a later setting keeps the beat for them |
 | **Thread** | Steel's circle, 1.6 wide all round, 0.20 s |
 | **Friend, 150 ms later** | The swing. The third is marked in `Use`, so the long reach is seen too. The step is ordinary movement of the owner |
 | **Blocks** | The hand stops at them with a clink, as today at a shielded thing. No digging |
 | **Sound** | A dry clock click at each hit, a soft tick each time the rest ends so that you hear the beat, and on the third the tick, the *tock* and a short ring |
 | **Look** | A broad bronze clock hand, longer than your arm; on the third a pale outline of it stands for a moment where it was |
-| **Own tests** | Presses 0.09 s early and 0.11 s late make the third; 0.13 s early (remembered, so it still swings) and 0.13 s late do not. Held for 5 seconds: no third. The step stops 0.1 before an edge and at a wall |
+| **Own tests** | Presses 0.09 s early and 0.11 s late make the third; 0.13 s early (remembered, so it still swings) and 0.13 s late do not. A press 0.20 s early and another 0.05 s early do not. Steady presses at 5, 8 and 10 a second for 5 seconds: no third. Held for 5 seconds: no third. The step stops 0.1 before an edge and at a wall |
 | **Version 1** | Beat, third, soft tick. That is a day's play already: today's fight with a rhythm in it |
 | **Version 2** | The circle on the thread |
 
@@ -143,15 +143,15 @@ Our first shot. **All of Shot stands on it, so its flight gets more care than it
 | **Use** | Press and hold to wind, let go to shoot. You run, jump and swing meanwhile. After the shot 0.22 s of rest |
 | **Three clicks** | At 0.15, 0.30 and 0.45 s. Let go after the first: 4 damage, 14 a second, about 10 Blocks. Second: 8, 20 a second, 16 Blocks. Third: 12, 28 a second, 24 Blocks, which is one screen |
 | **A tap** | Shoots by itself at the first click. So a hurried player has a quick, weak bow, and never a press that does nothing |
-| **Held longer** | Stays tight as long as you like |
+| **Held longer** | Stays tight as long as you like. A dash or a knockback lets the spring go without a shot; if you still hold attack after the 0.20 s of rest, it winds again from the beginning |
 | **Flight** | Falls gently, by 6 a second each second: 1.5 to 2.2 Blocks over the whole way. Life 0.70, 0.80 or 0.85 s. **It goes where the mouse points, not above it:** the player learns the drop |
 | **Hit** | One target, then it is gone. A small push. With 12 damage, a Trundler (30) falls to three |
 | **Thread** | Your speed is added. From a swing at 15 a second the tight shot reaches 36 Blocks. The fastest it can ever be is 45 a second |
 | **Friend, 150 ms later** | Winding is shown by the arm from a small "is winding" mark, not by clicks. The shot flies from the hand and catches up |
-| **Blocks** | Stops there and stays stuck for 3 seconds, as a picture on each PC. No light, no hook, nobody can pick it up |
+| **Blocks** | Stops there and stays stuck for 3 seconds, as a picture on each PC. No light, no hook, nobody can pick it up. It flies through Platforms; slopes and half Blocks stop it as they are shaped |
 | **Sound** | *Click, click, click*, each higher than the last, and a mattress spring's *boing* that fits the strength |
 | **Look** | A small crossbow of dark wood with a bed spring for a bow, which you see being pressed together in three steps |
-| **Own tests** | Damage at each click, on the step before and after. The place of the shot 0.3 s after firing is within 0.3 Blocks on both sides. No shot goes through a wall one Block thick at 45 a second, from 100 angles. Never more than 8 shots of one player in the air |
+| **Own tests** | Damage at each click, on the step before and after. The place of the shot 0.3 s after firing is within 0.3 Blocks on both sides. No shot goes through a wall one Block thick at 45 a second, from 100 angles. Never more than 8 shots of one player in the air: at the ninth the oldest vanishes. Stuck ones do not count |
 | **Version 1** | Three clicks, flight, catching up. **Try it over the bad connection before anything else of Shot is built** |
 | **Version 2** | Speed from the swing; the bend for controllers; then the first special shot, Rope |
 
@@ -164,8 +164,8 @@ The first Spark weapon. It fights **and** lights the caves you dig, so it is the
 | | |
 |---|---|
 | **Use** | A tap throws a flame, 11 a second, straight, 7 Blocks far. 8 damage, then it is gone. The hopping is only drawn |
-| **Trick: stick** | Keep holding for 0.40 s after the first flame and the candle glows. Let go: a second flame flies the same way and **sticks to the first Block it meets**. If it meets a Mob first, it hits as usual |
-| **The stuck flame** | A light 5 Blocks round. Three for each player; a fourth puts out the oldest. Goes out after 120 s, or when its Block is dug |
+| **Trick: stick** | Keep holding for 0.40 s after the first flame and the candle glows. Let go: a second flame leaves at once, where you aim **at that moment**, and **sticks to the first Block it meets**. Then the rest of 0.32 begins. A dash does not end the glow; a knockback does, and no second flame flies. If it meets a Mob first, it hits as usual |
+| **The stuck flame** | A light 5 Blocks round. Three for each player; a fourth puts out the oldest. Goes out after 120 s, or when its Block is dug. **One for each side of a Block:** a flame that meets one already there renews its 120 s and uses up none of your three; a friend's stays the friend's. Flames fly through Platforms and stick to slopes and half Blocks |
 | **Hit it later** | Any hit by any player: it leaps at 16 a second to the nearest Mob within 8 Blocks in clear view, for 8 damage and **Burning** (6 more over 4 s). No Mob near: it only flickers and stays |
 | **Big Spark** | Hold Heal and press attack: 3 Light, start 0.30, 40 damage and Burning, 14 a second, 12 Blocks. As big as you are. It goes through Mobs and stops at Blocks. Rest 0.60. It gives no Light by its own hit. **The heal that was starting ends, and costs nothing** |
 | **Thread** | A flame runs to the other end. A hook: it leaps on to a Mob within 3 Blocks. A Mob: it hits. **A friend: it leaps from them to the nearest Mob within 5 Blocks,** so a friend beside the boss is your longer arm |
