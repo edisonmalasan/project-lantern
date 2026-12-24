@@ -166,7 +166,7 @@ By the Game Designer, 2026-12-24, first guesses. Places of a later step that are
 | *Buffers* | Old Tramway, from its Tram Riders | 5a |
 | *Second Step* | Pin Cellar | 6 |
 | *Butter Dish* | Candle Works, from its Wax Dippers; the carrier's chest of the Salt Galleries | 6 |
-| *Door Hook* | Bank Vault, from its Strongbox Walkers; the grating box of a Great Pipe | 6 |
+| *Door Hook* | Bank Vault, from its Strongbox Walkers; the grating box of a Great Pipe. Every Small World has a Great Pipe (step 3), so this is for those who opened its box before step 6 | 6 |
 | *Folding Wings* | Drifting Roofs, roof box | 7a |
 | *Held Breath* | Moth Loft | 7b |
 | The looks *Tiny Umbrella*, then *Ticket Coat* | Old Tramway, chests | 5a |
