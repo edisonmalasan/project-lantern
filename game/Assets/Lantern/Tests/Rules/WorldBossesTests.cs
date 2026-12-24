@@ -414,6 +414,10 @@ namespace Lantern.Tests.Rules
             host.Snare(Uncle.Number, 1);
             Play(0.3);
             Assert.IsFalse(wick.Guest.JumpsOut(wick.Body), "Their friend is in him.");
+            // Nor does it free the friend if a game says so all the same.
+            wick.Guest.Pull(ThreadEnd.OnPlayer(2), wick.Body);
+            Play(0.3);
+            Assert.AreEqual(1, host.SnareOf(Uncle.Number).Value.Player);
             // Somebody holds them, and they dash or are moved at once in there.
             wick.Guest.Hold(ThreadEnd.OnPlayer(1), wick.Body);
             Play(0.3);
