@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace Lantern.Rules
 {
     /// <summary>
@@ -42,17 +45,56 @@ namespace Lantern.Rules
         }
     }
 
-    /// <summary>Only on the Host: answers every player's request to hang from a Block. Not written yet.</summary>
+    /// <summary>
+    /// Only on the Host: answers every player's request to hang from a Block, also the Host's own, in the manner of
+    /// BlockHost. It remembers no threads; ask ThreadAim.Holds when a cell changes.
+    /// </summary>
     public sealed class ThreadHost
     {
+        // How far a player may be from where the Host sees them: what the Host sees is older.
+        private const float Behind = 3f;
+        // Room for the rounding of the two PCs' numbers.
+        private const float Hair = 0.01f;
+
+        private readonly World world;
+        private readonly ThreadTuning tuning;
+        // The last request of each player that was answered.
+        private readonly Dictionary<int, int> answered = new Dictionary<int, int>();
+
         public ThreadHost(World world, ThreadTuning tuning)
         {
+            this.world = world ?? throw new ArgumentNullException(nameof(world));
+            this.tuning = tuning ?? throw new ArgumentNullException(nameof(tuning));
         }
 
-        public ThreadAnswer Decide(int player, ThreadRequest request, Body seen) => default;
+        /// <summary>player is a number of the caller's choice; seen is where the Host sees that player.</summary>
+        public ThreadAnswer Decide(int player, ThreadRequest request, Body seen) =>
+            new ThreadAnswer(request.Number, request.Spot, request.Side, Judge(player, request, seen), world[request.Spot]);
 
-        public void Forget(int player)
+        private ThreadRefusal Judge(int player, ThreadRequest request, Body seen)
         {
+            if (answered.TryGetValue(player, out int last) && request.Number <= last)
+                return ThreadRefusal.AlreadyAnswered;
+            answered[player] = request.Number;
+
+            // A place that is no number is near nobody.
+            if (!seen.IsWithin(Behind, request.FromX, request.FromY))
+                return ThreadRefusal.TooFar;
+            Block block = world[request.Spot];
+            if (!world.Contains(request.Spot) || !block.CarriesFeet)
+                return ThreadRefusal.NothingThere;
+            if (!block.HoldsThread)
+                return ThreadAim.Why(block);
+            if (!(ThreadAim.Holds(world, request.Spot, request.Side) is ThreadHold hold))
+                return ThreadRefusal.NothingThere;
+            float x = hold.X - request.FromX, y = hold.Y - request.FromY;
+            if (x * x + y * y > (tuning.Reach + Hair) * (tuning.Reach + Hair))
+                return ThreadRefusal.TooFar;
+            // With nothing between, and the side towards the player.
+            return ThreadAim.IsInView(world, request.FromX, request.FromY, hold) ? ThreadRefusal.None : ThreadRefusal.Covered;
         }
+
+        /// <summary>The player has left. If they come back, their requests are counted from the start again.</summary>
+        public void Forget(int player) => answered.Remove(player);
     }
 }
