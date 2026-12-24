@@ -18,7 +18,21 @@ namespace Lantern.Rules
         /// <summary>A wound weapon is tighter.</summary>
         Click,
         /// <summary>The candle is ready for a second flame.</summary>
-        Glow
+        Glow,
+        /// <summary>The Street Lamp was held over to the end of its swing: it would stay in the ground.</summary>
+        Plant,
+        /// <summary>A far Street Lamp has been called for long enough: it comes back.</summary>
+        Recall
+    }
+
+    /// <summary>Where the Street Lamp is, as its hand is told.</summary>
+    public enum LampAt : byte
+    {
+        InHand,
+        /// <summary>Planted, and near enough to pull out.</summary>
+        Near,
+        /// <summary>Planted, and further off: it can be called.</summary>
+        Far
     }
 
     public readonly struct HandEvent
@@ -87,6 +101,12 @@ namespace Lantern.Rules
         private int count;
         private double beatEnd = double.NegativeInfinity;
         private double? judged;
+
+        /// <summary>
+        /// For the Street Lamp: where it is. The caller sets it after a Plant or a Recall event, and as the player
+        /// walks. The hand does nothing further in the call that says Plant or Recall.
+        /// </summary>
+        public LampAt Lamp { get; set; }
 
         /// <summary>nextUse numbers the uses of one player, over all their weapons. They only grow.</summary>
         public Hand(Weapon weapon, Func<int> nextUse = null)

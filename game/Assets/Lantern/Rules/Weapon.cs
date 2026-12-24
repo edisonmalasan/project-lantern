@@ -14,7 +14,9 @@ namespace Lantern.Rules
         /// <summary>A press throws; holding repeats. What is thrown flies by its own rules.</summary>
         Throw,
         /// <summary>One press, one use: holding is for something else.</summary>
-        Once
+        Once,
+        /// <summary>A heavy swing; holding on leaves it standing in the ground, and LampAt says what a press does.</summary>
+        Lamp
     }
 
     /// <summary>What a blow of one strength does.</summary>
@@ -88,6 +90,10 @@ namespace Lantern.Rules
         /// <summary>What it is in the floor and in the table; through ground and through air it is LowNote's to say.</summary>
         public static readonly Weapon LowNote = new Weapon(ItemKind.LowNote, HandStyle.Once, 0.14, 0.20, 0.50, new Power(26, 5f));
 
+        /// <summary>Strength 1 is the swing, strength 2 the pull-out.</summary>
+        public static readonly Weapon StreetLamp = new Weapon(ItemKind.StreetLamp, HandStyle.Lamp, 0.24, 0.14, 0.46,
+            new Power(35, 2.8f), new Power(52, 2.8f));
+
         /// <summary>The numbers of a weapon, or null if the game has none for it yet.</summary>
         public static Weapon Find(ItemKind kind) => kind switch
         {
@@ -96,6 +102,7 @@ namespace Lantern.Rules
             ItemKind.PocketCandle => PocketCandle,
             ItemKind.NineSkips => NineSkips,
             ItemKind.LowNote => LowNote,
+            ItemKind.StreetLamp => StreetLamp,
             _ => null
         };
 

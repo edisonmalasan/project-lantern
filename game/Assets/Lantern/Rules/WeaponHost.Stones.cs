@@ -140,6 +140,16 @@ namespace Lantern.Rules
             return new HitAnswer(HitRefusal.None, line.DamageOn(world, target, boss), light);
         }
 
+        /// <summary>The Street Lamps that stand, as the Host has them.</summary>
+        public PlantedLamps Lamps { get; } = new PlantedLamps();
+
+        /// <summary>A player's PC says that the swing of a use left the lamp standing there.</summary>
+        public HitRefusal Plant(int player, int use, World world, Spot foot, ILampRoom room, double now) =>
+            throw new NotImplementedException();
+
+        /// <summary>A player's PC says that it has called its lamp back.</summary>
+        public HitRefusal Recall(int player, Bag bag) => throw new NotImplementedException();
+
         private void Throw(Blow blow, double now)
         {
             foreach ((int, int) gone in stones
