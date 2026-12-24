@@ -1,7 +1,7 @@
 // The same place twice, to compare: everything alike but the ground (painted-meadow.md, "The comparison"). Plain Node: no browser, no Unity.
-//   node docs/design-system/tools/meadow-ground.mjs a|b          pictures/meadow-ground-a.png or -b.png by day, and says what it measured
+//   node docs/design-system/tools/meadow-ground.mjs a|b|c        pictures/meadow-ground-a.png (drawn), -b.png (painted) or -c.png (painted earth, drawn grass) by day, and says what it measured
 //   node docs/design-system/tools/meadow-ground.mjs states       pictures/meadow-ground-states.png: left a, right b; above in the dark with one lamp, below without colour
-//   ... a|b [dark|grey] <out.png>                                 one state at full size
+//   ... a|b|c [dark|grey] <out.png>                                 one state at full size
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,7 +74,7 @@ const FLOWERS = [[0.5, 0], [1.15, 1], [3.1, 2], [10.9, 0], [11.25, 2], [13.0, 1]
 function flowers(page) { seeded(9); const f = ([x, k]) => { const h = r(17, 27), c = ['#ffffff', '#d6e0ff', '#fff0a8'][k]; return G(L(`M0 2q3 ${n(-h / 2)} 0 ${n(-h)}`, '#3f7a3c', 2) + P(`M1 ${n(-h * 0.35)}q7 -7 10 -3q-4 6 -10 3Z`, '#5b9c3c', 'stroke="#2f5a26" stroke-width="0.8"') + [0, 72, 144, 216, 288].map(t => G(E(0, -4.4, 3, 4.6, c, 'stroke="#33404f" stroke-width="0.9"'), `translate(0 ${n(-h)}) rotate(${t + k * 11})`)).join('') + `<circle cx="0" cy="${n(-h)}" r="2.4" fill="#f0c84a" stroke="#33404f" stroke-width="0.7"/>`, `translate(${n(x * B)} ${n(-ground(x) * B)})`); }; over(page, units(FLOWERS.map(f).join(''))); }
 
 // ---------------------------------------------------------------- Grass a: every blade drawn, in bunches of unlike length, thin dark green lines, then the shading of four-lands.png
-const GREEN = { line: '#2c5723', back: '#4c8a33', mid: '#69a83d', front: '#7fbd48', tip: '#9ccf5c', light: '#cdea8a' };
+let GREEN = { line: '#2c5723', back: '#4c8a33', mid: '#69a83d', front: '#7fbd48', tip: '#9ccf5c', light: '#cdea8a' };
 /** One blade: from its root to its tip, in units, bent by `bend`, `w` wide at the root. Its line leaves the root open, so that it grows out of the others. */
 function blade(x, y, u, v, w, bend, f, line = 0.8) { const l = Math.hypot(u, v) || 1, a = -v / l, b = u / l, m = [x + u * 0.55 + a * bend * l, y + v * 0.55 + b * bend * l], d = `M${n(x - a * w)} ${n(y - b * w)}Q${n(m[0] - a * w * 0.85)} ${n(m[1] - b * w * 0.85)} ${n(x + u)} ${n(y + v)}Q${n(m[0] + a * w * 0.75)} ${n(m[1] + b * w * 0.75)} ${n(x + a * w)} ${n(y + b * w)}`; return P(d + 'Z', f) + L(d, GREEN.line, line); }
 function grassA(page) {
@@ -119,9 +119,11 @@ function grassB(page) {
 }
 
 // ---------------------------------------------------------------- The whole picture
+/** For c: the drawn blades in the greens of the painted meadow, on the painted earth. */
+const WARM = { line: '#35501f', back: '#5b7a2a', mid: '#7f9f35', front: '#9fba40', tip: '#bdd055', light: '#dfe98f' };
 const WHO = [['wick', 2.35, 0], ['reed', 19.6, TOP]], LAMP = [13.9, 2.6];
 function scene(which, state) {
-  const page = behind(), start = performance.now(); fill(page, which === 'a' ? earthA() : earthB()); inEarth(page); lines(page); flowers(page); (which === 'a' ? grassA : grassB)(page); say(which, 'ground drawn in', ((performance.now() - start) / 1000).toFixed(1) + ' s');
+  const page = behind(), start = performance.now(); fill(page, which === 'a' ? earthA() : earthB()); inEarth(page); lines(page); flowers(page); if (which === 'c') GREEN = WARM; (which === 'b' ? grassB : grassA)(page); say(which, 'ground drawn in', ((performance.now() - start) / 1000).toFixed(1) + ' s');
   // Danger colours in what is new here: the ground, without view and players.
   { const only = copy(page); for (let i = 0; i < W * H; i++) { const y = Math.floor(i / W), x = i % W, top = FLOOR - ground(x / PER) * PER - 0.3 * PER; if (y < top) only.p.fill(0, i * 4, i * 4 + 4); } const c = colours(only); say(which, 'finished ground: nearest danger', c.least.toFixed(1), c.of, 'pixels within 8:', c.bad); }
   const { parts } = make(), shade = (x, y, w) => { for (let v = -8; v <= 8; v++) for (let u = -Math.ceil(w); u <= w; u++) { const d = Math.hypot(u / w, v / 8), X = Math.round(x + u), Y = Math.round(y + v); if (d >= 1 || X < 0 || X >= W) continue; const o = (Y * W + X) * 4; for (let k = 0; k < 3; k++) page.p[o + k] *= 1 - 0.36 * smooth(1, 0.4, d); } }, spot = (x, y) => [x * PER, FLOOR - y * PER];
@@ -133,7 +135,7 @@ function scene(which, state) {
 }
 if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.argv[1].replaceAll('/', '\\').toLowerCase()) {
   const [, , what, state, to] = process.argv;
-  if (what === 'a' || what === 'b') { const file = to ?? join(docs, `pictures/meadow-ground-${what}.png`); writePng(file, scene(what, state).bytes(), 3); say(file); }
+  if (['a', 'b', 'c'].includes(what)) { const file = to ?? join(docs, `pictures/meadow-ground-${what}.png`); writePng(file, scene(what, state).bytes(), 3); say(file); }
   else if (what === 'states') { const all = new Picture(W, H); for (const [w, s, x, y] of [['a', 'dark', 0, 0], ['b', 'dark', 1, 0], ['a', 'grey', 0, 1], ['b', 'grey', 1, 1]]) { const q = scene(w, s).smaller(0, 0, W / 2 - 4, H / 2 - 4, 0.5); lay(all, q, move(x * (W / 2 + 4), y * (H / 2 + 4))); } for (let i = 3; i < all.p.length; i += 4) all.p[i] = 1; const file = join(docs, 'pictures/meadow-ground-states.png'); writePng(file, all.bytes(), 3); say(file); }
-  else say('a, b or states');
+  else say('a, b, c or states');
 }
