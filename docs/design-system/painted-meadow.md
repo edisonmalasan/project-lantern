@@ -1,6 +1,6 @@
 # What the Long Meadow needs as paintings
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** The first of them, the master, has its PASS. The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** All three have their PASS; now comes [the comparison](#the-comparison-by-the-artist). The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
 
 **The rule behind the list:** code decides the shape, painting gives the surface. We never ask for a finished piece of ground or a finished view, only for things that a script lays out. Then nothing has to fit without a seam but the two fillings.
 
@@ -89,6 +89,10 @@ Square, at least 1024 x 1024, larger if the tool can. It stands for 16 x 16 Bloc
 
 **It passes when** a script can close it at all four sides and three repeats side by side show neither seam nor pattern at true size. If only the seam fails, the script is at fault and not the painting.
 
+#### PASS: the second try
+
+[The painting](meadow-earth.png), 1254 x 1254. Strokes in all directions, equally bright everywhere (lightness 45.4 to 46.3 over 36 fields), nothing one would find again. Its ends meet nearly by themselves: the step there is two to three times that between neighbours inside, too little to see. **It is a little darker than asked** (45.8 and not 49.4): the colour step adds about 3.6, the same everywhere.
+
 ### 3. The grass edge
 
 At least 1536 x 1024, flat magenta `#ff00ff`. 320 pixels are one Block.
@@ -101,6 +105,20 @@ At least 1536 x 1024, flat magenta `#ff00ff`. 320 pixels are one Block.
 **It passes when** all twelve are whole and apart; none stands higher than 0.3 of a Block; and a row of twenty, laid by a script, shows no beginning and no end of a tuft.
 
 **If it cannot count to twelve:** ask for one row at a time. That is one try, not three.
+
+#### PASS, with a change: the first try, at another scale
+
+![The three tries laid on the earth, first try on top](pictures/meadow-grass-tries.png)
+
+**My measure was wrong.** At 320 pixels for a Block, as I had asked, the turf is only 5 pixels thick on the screen and looks like lichen. The master has about a quarter of a Block.
+
+- **140 pixels of the sheet are one Block.** Then the blades stand 0.2 high at most, and it is still sharper than the screen.
+- **Under the tufts code draws a plain band of turf,** about 0.2 of a Block, light at the top and darker below, its lower edge uneven. The tufts lie on it, overlapping by about a third of a Block.
+- **The first try and not the third,** which the painter would take: it is the fullest and reads as grass. The third is thin between its bunches. The second is too green and has its bunches at the ends, where they meet in pairs.
+- **What is wrong in the first:** the same bunch hangs in three of the four level tufts. Mirroring and leaving out the smallest one hides it well enough for the trial.
+- **All twelve are whole.** Thin tips keep some red of the magenta: they get the brown step, as the ram's twigs did, and danger colours are measured after it.
+
+[The painting](meadow-grass.png), [all words](meadow-words.txt).
 
 ## The comparison, by the Artist
 
