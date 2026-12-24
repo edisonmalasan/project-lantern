@@ -150,28 +150,39 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AForgedBagCannotFillTheMemory()
         {
-            // A Stray Hand of 6 parts, each of 6 parts, and so on, 8 deep: two million things from 12 MB.
-            var bytes = new List<byte> { (byte)'B', 1, 1, 3, 0, 1, 0 };
-            void Hand_(int depth)
+            // One Stray Hand, count 1, and then its parts.
+            byte[] Forge(Action<List<byte>> parts)
+            {
+                var bytes = new List<byte> { (byte)'B', 1, 1, 3, 0, 1, 0 };
+                parts(bytes);
+                return Closed(bytes.ToArray());
+            }
+            // 6 parts, each of 6 parts, and so on.
+            void Tree(List<byte> bytes, int depth)
             {
                 bytes.AddRange(new byte[] { 7, 0, 1, 0, 0, (byte)(depth == 0 ? 0 : 6) });
                 for (int i = 0; depth > 0 && i < 6; i++)
-                    Hand_(depth - 1);
+                    Tree(bytes, depth - 1);
             }
-            Hand_(6);
-            byte[] forged = Closed(bytes.ToArray());
-            var many = new byte[2_000_013];
-            OneStone.CopyTo(many, 0);
-            for (int i = 12; i + 6 < many.Length; i += 6)
-                new byte[] { 255, 1, 0, 1, 0, 0 }.CopyTo(many, i);
-            byte[] wide = Closed(many);
+            byte[] forged = Forge(bytes => Tree(bytes, 6));
+            // 255 parts, each of them small enough by itself.
+            byte[] wide = Forge(bytes =>
+            {
+                bytes.AddRange(new byte[] { 7, 0, 1, 0, 0, 255 });
+                for (int i = 0; i < 255; i++)
+                {
+                    bytes.AddRange(new byte[] { 7, 0, 1, 0, 0, 4 });
+                    for (int j = 0; j < 4; j++)
+                        Tree(bytes, 1);
+                }
+            });
 
             foreach (byte[] packed in new[] { forged, wide })
             {
                 var bag = new Bag();
                 long before = GC.GetAllocatedBytesForCurrentThread();
                 Assert.Throws<InvalidDataException>(() => bag.Unpack(packed));
-                Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 100_000);
+                Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 50_000);
             }
         }
 
