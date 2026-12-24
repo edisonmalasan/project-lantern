@@ -57,7 +57,7 @@ namespace Lantern.Rules
         public readonly bool IsOfTheDark;
 
         /// <summary>Whether it may come to a Spot that is such a place.</summary>
-        public bool MayComeIn(MobPlace place) => !(IsOfTheDark && place == MobPlace.LitSurface);
+        public bool MayComeIn(MobPlace place, float dimness = 1) => !(IsOfTheDark && place == MobPlace.LitSurface);
 
         /// <summary>How far it sees a player here.</summary>
         public float SightIn(bool dark) => dark ? Sight * DarkSight : Sight;

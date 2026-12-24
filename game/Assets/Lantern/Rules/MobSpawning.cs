@@ -21,7 +21,7 @@ namespace Lantern.Rules
         /// <summary>As their StillWatch says.</summary>
         public readonly bool HasStoodStill;
 
-        public PlayerThere(Body body, MobPlace place, bool hasStoodStill = false)
+        public PlayerThere(Body body, MobPlace place, bool hasStoodStill = false, float dimness = 1)
         {
             Body = body;
             Place = place;
@@ -52,7 +52,7 @@ namespace Lantern.Rules
         public const int EachFriendAdds = 2, MostOnOneScreen = 12;
 
         /// <summary>How many Mobs there may be near one player with this many friends near by.</summary>
-        public static int MostNear(MobPlace place, int friends) => Math.Min(MostOnOneScreen, friends * EachFriendAdds + place switch
+        public static int MostNear(MobPlace place, int friends, float dimness = 1) => Math.Min(MostOnOneScreen, friends * EachFriendAdds + place switch
         {
             MobPlace.LitSurface => 3,
             MobPlace.DimOrUnderground => 5,
