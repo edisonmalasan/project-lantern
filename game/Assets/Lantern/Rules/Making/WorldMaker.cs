@@ -60,6 +60,10 @@ namespace Lantern.Rules
             FillGround(ChanceOf(2));
             CutChambers(ChanceOf(4));
             CutWays(ChanceOf(5));
+            Roughen(ChanceOf(6));
+            StampPlaces();
+            StrewLooseGround(ChanceOf(8));
+            LayOres(ChanceOf(9));
         }
 
         private Chance ChanceOf(int step) => new Chance(seed, attempt, step);
