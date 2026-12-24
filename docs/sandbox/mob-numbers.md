@@ -420,7 +420,7 @@ On their own feet uphill they do nothing but climb. Beside a fire they melt in 4
 
 ## 4. The ten mini bosses in numbers
 
-Health, looks and ideas: [the list](more-bosses-and-events.md#4-mini-bosses). First attack 1.5 s after it comes, 1 s of rest after each. The three we had before: [filling the gaps](filling-gaps.md#three-mini-bosses-with-one-line-each).
+Health, looks and ideas: [the list](more-bosses-and-events.md#4-mini-bosses). First attack 1.5 s after it comes, 1 s of rest after each. The three we had before stand [below](#the-three-from-before).
 
 | Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
 |---|---|---|---|---|---|
@@ -462,6 +462,34 @@ Health, looks and ideas: [the list](more-bosses-and-events.md#4-mini-bosses). Fi
 | Out of His Box | 20 Mobs' worth, 3 tight springs | *Spring Heels*, 1 in 4, certain at the 8th |
 | The Manageress | 30 Mobs' worth, 1 half an hour | *Everything Must Go*, 1 in 4, certain at the 8th |
 | The Long Ruler | 30 Mobs' worth, 5 dawn metal | *Rule of Thumb*, 1 in 4, certain at the 8th |
+
+### The three from before
+
+Added on 2026-12-24, first guesses, not played. Looks, ideas and drops: [filling the gaps](filling-gaps.md#three-mini-bosses-with-one-line-each).
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| Night Cart | Rush | 0.6 | 34 | The whole train, 3 high, 14 far at 10 a second | 1.2; after a wall 2.4 |
+| Night Cart | Whip | 0.8 | heavy 68 | The last cart swings out, 5 around the bend | 1.6 |
+| Head Gardener | Sow | 0.7 | none | Three seeds, 8 far. Each is a plant after 2 s | 1.5 |
+| Head Gardener | Water | 0.8 | none | An arc 8 long: the plants in it strike twice as often for 5 s | 1.5 |
+| Head Gardener | A plant snaps | 0.6 | 82 | 2 around it | 1.0 |
+| Head Gardener | A plant reaches | 0.7 | 82 | A tendril 6 long, 1 wide | 1.0 |
+| Head Gardener | A plant rolls | 0.8 | heavy 164 | 2 high, 10 far at 9 a second, then it is gone | 0 |
+
+- **Night Cart:** each cart you beat makes the rest a tenth faster, so the last one goes at 14. Uncoupled, both halves stay apart for 8 s.
+- **Head Gardener:** three plants at once, one more for each friend, 250 health each. Pulled out in its first 2 s and thrown, a plant does 112 to it: two blows of the stage.
+
+**The Shrine Guard** has the stage of the place where it sits, so its hits are given as kinds: normal and heavy are [the stage's own](balance.md).
+
+| Its attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|
+| Tool: pick | 0.8 | normal | 3 far; digs a pit 3 wide and 2 deep, whole again after the fight | 1.4 |
+| Tool: hammer | 0.8 | heavy | 3 wide in front of it; a slope rises there for 5 s | 1.6 |
+| Tool: bucket | 0.8 | half of normal | A wave 1 high, 8 far at 8 a second. Wet | 1.4 |
+| Shh | 0.6 | none | Pushes you 4 Blocks away | 1.0 |
+
+It uses only the tool of its own figure. Without the tool (3 s, by the thread) it has only Shh.
 
 ## 5. What I doubt
 
