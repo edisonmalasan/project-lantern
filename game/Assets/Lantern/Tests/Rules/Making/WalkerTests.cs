@@ -303,6 +303,27 @@ namespace Lantern.Tests.Rules
             Assert.IsNotNull(new DrawnWorld(rows).Walk(digs: true).Trap);
         }
 
+        [Test]
+        public void ABlockThatIsSwitchedOffIsNeitherInTheWayNorAFloor()
+        {
+            var drawn = new DrawnWorld(
+                "E.......E",
+                "E.......E",
+                "ES.....XE",
+                "E##.....E",
+                "EEEEEEEEE");
+            var goal = new Spot(7, 2);
+            for (int y = 2; y < 5; y++)
+                drawn.World[new Spot(4, y)] = new Block(BlockKind.Stone).Switched(true);
+            drawn.World[new Spot(7, 1)] = new Block(BlockKind.Stone).Switched(true);
+            Assert.IsFalse(Walker.IsStanding(drawn.World, goal));
+            Assert.IsFalse(drawn.Walk().Reaches(goal), "a floor that is off");
+
+            drawn.World[new Spot(7, 1)] = new Block(BlockKind.Stone);
+            Assert.IsTrue(Walker.IsStanding(drawn.World, goal));
+            Assert.IsTrue(drawn.Walk().Reaches(goal), "a wall that is off");
+        }
+
         private static string Row(int at, char letter) => new string('.', at) + letter + new string('.', 14 - at);
     }
 }

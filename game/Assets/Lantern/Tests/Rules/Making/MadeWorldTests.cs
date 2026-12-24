@@ -133,6 +133,7 @@ namespace Lantern.Tests.Rules
 
             Assert.AreEqual(2, failures.Count);
             Assert.IsTrue(failures.All(line => line.Contains("no room")), string.Join("; ", failures));
+            Assert.IsEmpty(WorldMaker.Make(1, large).Faults, "Finding no room is not an error.");
         }
 
         [Test]
@@ -182,6 +183,34 @@ namespace Lantern.Tests.Rules
 
             plan.Finds.Add(new Find(FindKind.Pot, new Spot(202, 72)));
             AssertFails("C05");
+        }
+
+        [Test]
+        public void TwoThingsInOneSpotFailC05()
+        {
+            Spot tree = First(FindKind.Tree);
+            var secondCell = new Spot(tree.X, tree.Y + 1);
+            foreach (Spot spot in new[] { First(FindKind.Glowbud), secondCell })
+            {
+                plan.Finds.Add(new Find(FindKind.Pot, spot));
+                AssertFails("C05");
+                plan.Finds.RemoveAt(plan.Finds.Count - 1);
+            }
+            Assert.IsEmpty(Failures());
+        }
+
+        [Test]
+        public void AThingInsideABlockFailsC05()
+        {
+            // In the side wall of a chamber, one up from its floor: somebody who stands beside it would reach it.
+            Spot wall = plan.Chambers.Where(one => !one.IsSmallRoom).SelectMany(one => new[] { one.Inside.X - 1, one.Inside.Right + 1 }
+                .Select(x => new Spot(x, one.Floor + 1))).First(spot => world[spot].Kind == BlockKind.Stone);
+            foreach (FindKind kind in new[] { FindKind.Pot, FindKind.Hook })
+            {
+                plan.Finds.Add(new Find(kind, wall));
+                AssertFails("C05");
+                plan.Finds.RemoveAt(plan.Finds.Count - 1);
+            }
         }
 
         [Test]

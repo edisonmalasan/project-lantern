@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Lantern.Rules;
 using NUnit.Framework;
 
@@ -23,6 +24,7 @@ namespace Lantern.Tests.Rules
             if (!Made.TryGetValue(seed, out MadeWorld made))
                 Made[seed] = made = WorldMaker.Make((ulong)seed, WorldRecipe.First);
             Assert.IsNotNull(made.World, string.Join(", ", made.Failures));
+            Assert.IsEmpty(made.Faults, $"seed {seed}");
             world = made.World;
             plan = made.Plan;
         }
@@ -127,6 +129,62 @@ namespace Lantern.Tests.Rules
                 Assert.IsTrue(stretch.Right < 160 || stretch.X > 240);
                 Assert.IsFalse(plan.Houses.Append(plan.Belfry).Any(place => place.ColumnsFrom(stretch) < 0));
             }
+        }
+
+        // With steps of 1, two flats may differ so much in height that a third does not fit between them.
+        [Test]
+        public void AStretchIsNeverPutWhereItsNeighboursAreTooFarUpAndDown()
+        {
+            WorldRecipe flat = WorldRecipe.First;
+            flat.SteepestStep = 1;
+            var wrong = new List<string>();
+            for (int seed = 1; seed <= 300; seed++)
+                try
+                {
+                    MadeWorld made = WorldMaker.Make((ulong)seed, flat);
+                    if (made.World == null || made.Faults.Count > 0)
+                        wrong.Add($"{seed}");
+                }
+                catch (ArgumentOutOfRangeException)
+                {
+                    wrong.Add($"{seed}");
+                }
+            Assert.IsEmpty(wrong, string.Join(", ", wrong));
+        }
+
+        [Test]
+        public void AnErrorInAStepIsAFailedAttemptAndIsReported()
+        {
+            WorldRecipe broken = WorldRecipe.First;
+            // The step looks up a count that is not there.
+            broken.Finds.Remove(FindKind.Pot);
+            broken.Attempts = 2;
+
+            MadeWorld made = WorldMaker.Make(1, broken);
+
+            Assert.IsNull(made.World);
+            Assert.AreEqual(2, made.Faults.Count);
+            Assert.IsTrue(made.Faults.All(fault => fault is KeyNotFoundException));
+            Assert.AreEqual(2, made.Failures.Count);
+            StringAssert.StartsWith("attempt 1: an error in the maker: KeyNotFoundException", made.Failures[1]);
+        }
+
+        // In a task, because a step that never ends would hold up all tests.
+        [TestCase(3, 10, false)]
+        [TestCase(4, 9, true)]
+        public void StreamBedsMustBeAbleToHoldTheFlatStones(int beds, int widest, bool enough)
+        {
+            WorldRecipe dry = WorldRecipe.First;
+            dry.StreamBeds = new Amount(3, beds);
+            dry.StreamWidth = new Amount(6, widest);
+
+            Task<MadeWorld> making = Task.Run(() => WorldMaker.Make(1, dry));
+
+            Assert.IsTrue(making.Wait(TimeSpan.FromSeconds(20)), "It never ends.");
+            Assert.AreEqual(enough, making.Result.World != null, string.Join("; ", making.Result.Failures));
+            Assert.IsEmpty(making.Result.Faults);
+            if (!enough)
+                Assert.IsTrue(making.Result.Failures.All(line => line.Contains("no room for the flat stones")), making.Result.Failures[0]);
         }
 
         [Test]

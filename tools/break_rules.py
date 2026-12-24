@@ -29,6 +29,7 @@ import subprocess
 import sys
 import tomllib
 
+TESTS = "game/Assets/Lantern/Tests/Rules"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOO_LONG = 180
 

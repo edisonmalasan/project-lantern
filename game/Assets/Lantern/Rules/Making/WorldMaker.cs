@@ -115,6 +115,11 @@ namespace Lantern.Rules
         public readonly WorldPlan Plan;
         /// <summary>Why each earlier attempt was thrown away, for the log.</summary>
         public readonly IReadOnlyList<string> Failures;
+        /// <summary>
+        /// Errors in the maker itself: each threw its attempt away and is in Failures too. A player never sees one, but
+        /// the tests and tools/world.py --check fail over it.
+        /// </summary>
+        public readonly IReadOnlyList<Exception> Faults = new Exception[0];
 
         /// <summary>
         /// One number out of every Block and the whole Plan. Two Worlds with the same number are the same World.
