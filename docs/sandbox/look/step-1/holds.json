@@ -1,0 +1,85 @@
+{
+ "hand-scrap-pick": {
+  "carry": 120,
+  "run": 120
+ },
+ "hand-bell-pick": {
+  "carry": 120,
+  "run": 120
+ },
+ "hand-axe": {
+  "carry": 150,
+  "run": 150
+ },
+ "hand-snipper-axe": {
+  "carry": 150,
+  "run": 150
+ },
+ "hand-snipper-hammer": {
+  "carry": 150,
+  "run": 150
+ },
+ "hand-stray-hand": {
+  "carry": 128,
+  "run": -112
+ },
+ "hand-springbow": {
+  "carry": 104,
+  "run": 104
+ },
+ "hand-pocket-candle": {
+  "carry": null,
+  "parts": [
+   [
+    "candle-flame-edge",
+    0.24,
+    -0.25
+   ],
+   [
+    "candle-flame",
+    0.24,
+    -0.25
+   ]
+  ]
+ },
+ "hand-street-lamp": {
+  "carry": 226,
+  "run": 250,
+  "parts": [
+   [
+    "hand-street-lamp-head",
+    2.19,
+    0.42,
+    "hangs"
+   ],
+   [
+    "hand-street-lamp-light",
+    2.19,
+    0.42,
+    "hangs"
+   ]
+  ]
+ },
+ "nine-skips-stone": {
+  "carry": 90
+ },
+ "hand-low-note": {
+  "carry": 140,
+  "run": -112
+ },
+ "hand-baton": {
+  "carry": 115,
+  "run": 115
+ },
+ "hand-doorknocker": {
+  "carry": null,
+  "parts": [
+   [
+    "hand-doorknocker-ring",
+    0.13,
+    0.05,
+    "hangs"
+   ]
+  ]
+ }
+}

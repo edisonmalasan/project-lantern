@@ -72,6 +72,60 @@ Natural ground is a soft mass. **What a player built is neat, and there the grid
 - The Verdigris is dark blue-green `#1f5a55` or darker, with a wet white shine and flaking edges. Reed is bright and clean, `#53c88f`. Never the same lightness.
 - Red, pink, violet and orange belong to dangers, on every kind of ground. The colour check covers each new drawing. In the three pictures: 0 pixels.
 
+### How bright a picture is shown
+
+**This is the only place that says it.** By the Art Director, 2026-12-24. For every picture in the layer *lit*. The words "painted colour" are not used any more: all starts from the pixel in the file.
+
+**On the screen = file x M,** for red, green and blue each, as amounts of light (linear), cut off at 1. The game already works in linear light, so its shader reads the file that way by itself.
+
+**First two colours,** each with a red, a green and a blue:
+
+- `day = None + (Full x Day - None) x d x d`
+- `lamp = None + (Full x Lamp - None) x l x l`
+
+**Then M, one blend of the two whole colours,** weighed by their green:
+
+- `w = lamp.green^4 / (day.green^4 + lamp.green^4)`
+- `M = day + (lamp - day) x w`
+
+So the stronger light wins, softly. (My first rule took the larger number for red, green and blue separately. Where a lamp and the day met, that took red from one and blue from the other, and all turned pink. The Artist found it and this cure.)
+
+| What it is | Full |
+|---|---|
+| Ground, and what a player built of Blocks | 1.25 |
+| Things and Mobs | 1.25 |
+| Back walls | 0.9 |
+
+| | Red | Green | Blue |
+|---|---|---|---|
+| Day, in the Bright | 0.79 | 0.86 | 0.92 |
+| Day, in the Dim | 0.30 | 0.37 | 0.46 |
+| Lamp | 1.21 | 0.97 | 0.73 |
+| None, for all that is not brown | 0.066 | 0.116 | 0.143 |
+| None, for brown things: silt, brass, timber, platforms, the boards of a house, all furniture and plants, all Mobs, Items on the ground | 0.096 | 0.102 | 0.102 |
+
+- **d and l are how strong day and lamp light are at that place, 0 to 1,** smooth from Spot to Spot. `l` is what `Light` gives for the lamps alone, divided by `Light.Full`. `d` is what it gives for daylight alone, divided by what it gives under the open sky: 60 in the Bright, 40 in the Dim. So `d` is 1 under the open sky at any time, and the Dim is not counted twice.
+- **They must be two numbers.** `Light` as it is gives only the stronger of both, and then nobody can tell cool day from warm lamp. Two of them, one without lamps and one with daylight 0, would do it. How it is built is the Lead Programmer's choice.
+- **Every lamp and every player's light has the one Lamp colour** for now. A player's own colour is only in the soft glow round them.
+- **After that, and not part of M:** the soft shadow of the ground on a back wall (down to x 0.26 right at the ground), and the ground sinking into ink from half a Block inside. That ink is the same in any light.
+- **M is 1 for what shines by itself** (layer *own light*), for Lantern Spirits, **for what a Lantern Spirit holds, throws or shoots,** and for warnings: shown as in the file, also in the dark. What has been put down takes the light of its place again: a planted Street Lamp's post, the Grumpy Box, the Walking Kettle, dust. The view behind has its own three numbers for the Dim, [below](#the-bright-and-the-dim).
+
+**One example to test against.** `look/step-1/ground-stone.png`, the pixel 400 from the left and 300 from the top, both counted from 0. In the file it is 75, 90, 97. As ground, not sunk into ink:
+
+| Light | On the screen, 0 to 255 |
+|---|---|
+| Lamp, full (l = 1, d = 0) | 92, 99, 93 |
+| Lamp, half (l = 0.5, d = 0) | 48, 56, 56 |
+| Open sky in the Bright (d = 1, l = 0) | 75, 93, 104 |
+| Open sky in the Dim (d = 1, l = 0) | 45, 61, 74 |
+| Nothing | 15, 28, 35 |
+| Lamp and open sky together, in the Bright (d = 1, l = 1) | 86, 97, 97 |
+| Half lamp and open sky together, in the Dim (d = 1, l = 0.5) | 46, 60, 69 |
+
+A test may be off by 1. If the picture is repainted, work the example out again.
+
+**The sheets I passed were painted with other numbers. This formula counts.** They had light that fell off right beside each lamp: up to about 1.8 times the file at the lamp, less further away. What no light reaches is the same here as there. Seen by me on the test street, in the Bright and in the Dim, with a street lamp; the PASSes stand. Checked by the Artist against the files. Not yet seen in the game.
+
 ### Warnings on every ground
 
 1. Dangers are drawn over ground, over back walls and **over the darkness**. A dark cave never dims one.
@@ -191,19 +245,21 @@ By the Art Director, 2026-12-24. **On paper and in one test picture; nothing her
 
 ### The Bright and the Dim
 
-**The same pictures, in less light.** The Dim multiplies each layer, as amounts of light (linear), by 0.27 red, 0.32 green and 0.42 blue. `city-lights` and the clock's face are not dimmed, so the windows seem to come on. No second set of pictures, no memory. The change takes 30 seconds. **Step 1 has no time, so there it is always the Bright.** Weather later uses the same three numbers and the strength of `mist`.
+**The same pictures, in less light.** The Dim multiplies each layer, as amounts of light (linear), by 0.27 red, 0.32 green and 0.42 blue. `city-lights` are not dimmed, so the windows seem to come on. **The clock's face keeps 0.36 of its light in all three colours,** and over its last 0.4 Blocks before the rim (2.9 to 3.3 from its middle) it goes over into the tower's three numbers. At full light it looked like a moon stuck on the sky and was brighter than the pale line on tops. Its hands are dimmed like the tower. No second set of pictures, no memory. The change takes 30 seconds. **Step 1 has no time, so there it is always the Bright.** Weather later uses the same three numbers and the strength of `mist`.
 
 | Lightness (0 to 1), without players and ground | Darkest | Middle | Lightest |
 |---|---|---|---|
-| Street, Bright | 0.38 | 0.48 | 0.68, the clock |
-| Street, Dim | 0.26 | 0.33 | 0.60, the clock |
-| Far cave | 0.32 | 0.43 | 0.47 |
+| Street, Bright | 0.36 | 0.46 | 0.71, the clock |
+| Street, Dim | 0.25 | 0.32 | 0.57 |
+| Far cave | 0.31 | 0.41 | 0.47 |
 
 Ground is ink, 0.18, and the pale line on tops 0.91. **So the view is always lighter than the ground and darker than its lit edge.**
 
+How strongly day lights what stands in front of the view: [How bright a picture is shown](#how-bright-a-picture-is-shown). The pale line must stay at least 0.15 lighter than the view right behind it.
+
 ### Through a hole in a back wall
 
-- **You see the far cave:** two layers of old arches, `cave-far` (follows 0.85) and `cave-near` (0.6), with mist between them. Each arch is pointed above and below and grows out of the one under it, so they repeat **up and down** as well, every 16 Blocks, for any depth. They are placed from row G / 2, 40 in the first World.
+- **You see the far cave:** two layers of old arches, `cave-far` (follows 0.85) and `cave-near` (0.6), with mist between them. **Tall slim pillars run through the whole height of the picture,** so it repeats up and down as well, every 16 Blocks, for any depth. Pointed arches span from pillar to pillar at uneven heights, some broken off, some gaps left open; the openings are at least three times as high as wide. (My first rule, arches pointed above and below that grow out of each other, came out as a net of fish scales.) They are placed from row G / 2, 40 in the first World.
 - No clock, no windows, no wave. A lit window down there would look like somebody to visit.
 - **The hole shines by itself, faintly,** also where no lamp is lit. It is not a light: it lights no ground and no wall and does not count for Mobs or for the rules of light. So the darkness is laid over ground, back walls and things, but not over the view. A Mob in front of a hole is seen as a dark shape, and that is welcome.
 - **The first World has no such holes yet:** its maker puts a back wall in every cell below the street, and nobody can take one down before step 2. My wish to the Level Designer: **one torn hole in each of the 14 large chambers,** 5 to 9 wide and 3 to 5 high, at least 2 above the floor, not behind a ledge or a hook. Without them the far cave need not be drawn for step 1.

@@ -2,18 +2,29 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { blend, clamp, mix, smooth, light, hash, place } from '../brush.mjs';
-import { C, hint, token } from '../cave.mjs';
+import { C } from '../cave.mjs';
 import { layOn } from '../living.mjs';
 import { readPng } from '../../../design-system/tools/sheet.mjs';
 import { LIFT, open } from './canvas.mjs';
 import { GROUND as B, QUARTERS, here } from './list.mjs';
 
 /** Letters of the maps here, and which kind lies over which where two meet: the later one over the earlier. */
-export const KINDS = { d: 'rubble', s: 'silt', '#': 'stone', b: 'brass', h: 'hard', i: 'cold-iron', f: 'frame' }, ORDER = Object.values(KINDS);
-const DARK = [0.012, 0.021, 0.026], PLAIN = [0.0175, 0.0185, 0.0185], INK = C.ink.map(v => v * 0.8), ABYSS = C.abyss;
-export const WICK_LIGHT = hint(token.wick, 0.25), REED_LIGHT = hint(token.reed, 0.07), LAMP_LIGHT = hint('#ffc45c', 0.33);
+export const KINDS = { d: 'rubble', s: 'silt', t: 'timber', '#': 'stone', b: 'brass', h: 'hard', i: 'cold-iron', f: 'frame' }, ORDER = Object.values(KINDS);
+const INK = C.ink.map(v => v * 0.8), ABYSS = C.abyss;
+/** look.md, How bright a picture is shown. On the screen = the pixel in the file x this. d, l: how strong day and lamp light are there, 0 to 1. */
+export const FULL = { ground: 1.25, thing: 1.25, wall: 0.9 }, DAY = { bright: [0.79, 0.86, 0.92], dim: [0.3, 0.37, 0.46] }, LAMP = [1.21, 0.97, 0.73], NONE = { plain: [0.066, 0.116, 0.143], brown: [0.096, 0.102, 0.102] };
+/** The two whole colours are blended, weighed by their green. The larger number of each colour by itself would turn things pink where lamp and day meet. */
+export const shown = (k, full, none, day, d, l) => { const by = q => [none[q] + (full * day[q] - none[q]) * d * d, none[q] + (full * LAMP[q] - none[q]) * l * l], [a, b] = by(1), w = b ** 4 / (a ** 4 + b ** 4), [x, y] = by(k); return x + (y - x) * w; };
+/** How strong light is in each Block of a map, 0 to 60, as Lantern/Rules/Light.cs walks it: ten less for each Block of air, fifty for one of ground, 7 for 5 on a slant. from: [[x, y, strength]]. */
+export function walk(wide, high, solid, from) {
+  const level = new Int32Array(wide * high), take = Int32Array.from(level, (_, i) => solid(i % wide, Math.floor(i / wide)) ? 50 : 10), buckets = []; const put = (i, n) => { if (n > level[i]) { level[i] = n; (buckets[n] ??= []).push(i); } };
+  for (const [x, y, n] of from) if (x >= 0 && y >= 0 && x < wide && y < high) put(y * wide + x, n);
+  for (let now = buckets.length - 1; now > 0; now--) for (const i of buckets[now] ?? []) { if (level[i] !== now) continue; const x = i % wide, y = Math.floor(i / wide);
+    for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const a = x + u, b = y + v; if (!u && !v || a < 0 || b < 0 || a >= wide || b >= high) continue; const lost = u && v ? Math.trunc(Math.max(take[i], Math.min(take[y * wide + a], take[b * wide + x])) * 7 / 5) : take[i]; put(b * wide + a, now - lost); } }
+  return level.map(v => Math.min(60, v));
+}
 
-/** Brown things turn green in the blue-green dark, so for them the dark has no colour. */
+/** Brown things would turn green in the blue-green dark, so for them it has no colour. */
 const BROWN = new Set(['silt', 'brass', 'timber']);
 const files = new Map();
 export const drawing = name => { if (!files.has(name)) files.set(name, open(join(here, `ground-${name}.png`))); return files.get(name); };
@@ -22,22 +33,23 @@ const FAR = [light('#2d4d56'), light('#3a626b')]; // The far cave behind a hole,
 const sheets = new Map(), edgeSheet = kind => { if (!sheets.has(kind)) { const file = join(here, 'edge-' + kind); sheets.set(kind, { lines: open(file + '.png'), mask: readPng(file + '-mask.png'), parts: Object.fromEntries(JSON.parse(readFileSync(file + '.json', 'utf8')).parts.map(p => [p.name, p])) }); } return sheets.get(kind); };
 
 export class Scene {
-  /** rows: a map, one letter for a Block, '.' the back wall, ',' boards of a house, ' ' nothing. lamps: [{ at: [x, y], reach, much, colour }]. slopes: [[x, y, corner that is solid]]. */
-  constructor(rows, { lamps = [], inside = 3.2, slopes = [] } = {}) {
+  /** rows: a map, one letter for a Block, '.' the back wall, ',' boards of a house, ' ' a torn hole, '~' the open sky. view: what is seen there, a function of the place that fills a colour. day: 'bright' or 'dim', for the light that comes in from the open sky. lamps: [{ at: [x, y], reach }], reach in Blocks. slopes: [[x, y, corner that is solid]]. */
+  constructor(rows, { lamps = [], inside = 3.2, slopes = [], view = null, day = 'bright' } = {}) {
     const wide = rows[0].length * B, high = rows.length * B;
-    Object.assign(this, { rows, lamps, inside, slopes, wide, high, rgb: new Float32Array(wide * high * 3), lit: new Float32Array(wide * high * 3), paper: { B, W: wide, H: high } });
+    Object.assign(this, { rows, lamps, inside, slopes, view, day, wide, high, rgb: new Float32Array(wide * high * 3), paper: { B, W: wide, H: high } });
     const at = (x, y) => rows[clamp(y, 0, rows.length - 1)][clamp(x, 0, rows[0].length - 1)]; this.at = at;
     Object.assign(this, layOn(this, this.paper));
     this.soft = (x, y, r, c, a) => { for (let j = Math.max(0, Math.floor((y - r) * B)); j < Math.min(high, (y + r) * B); j++) for (let i = Math.max(0, Math.floor((x - r) * B)); i < Math.min(wide, (x + r) * B); i++) { const d = Math.hypot((i + 0.5) / B - x, (j + 0.5) / B - y) / r; if (d < 1) this.add(j * wide + i, c, (1 - d) ** 2 * (1 + d) * a); } };
+    const w = rows[0].length, h = rows.length, solid = (x, y) => !!KINDS[rows[y][x].toLowerCase()], born = day === 'dim' ? 40 : 110, sky = []; rows.forEach((row, y) => [...row].forEach((q, x) => { if (q === '~') sky.push([x, y, born]); }));
+    this.levels = [[walk(w, h, solid, sky), Math.min(60, born)], [walk(w, h, solid, lamps.map(q => [Math.floor(q.at[0]), Math.floor(q.at[1]), q.reach * 10 + 10])), 60]]; this.colour = DAY[day];
     this.#ground();
   }
   put(i, c, a) { for (let k = 0; k < 3; k++) this.rgb[i * 3 + k] += (c[k] - this.rgb[i * 3 + k]) * a; }
   add(i, c, a) { for (let k = 0; k < 3; k++) this.rgb[i * 3 + k] += c[k] * a; }
-  /** The light at a pixel, without what stands in its way. */
-  light(x, y, out) {
-    out[0] = out[1] = out[2] = 0;
-    for (const l of this.lamps) { const d = Math.hypot(x - l.at[0], y - l.at[1]) / l.reach; if (d >= 1) continue; const f = l.much * (1 - d * d) ** 2 / (1 + (d / 0.42) ** 2); for (let k = 0; k < 3; k++) out[k] += f * l.colour[k]; }
-    return out;
+  /** What the pixel in the file is multiplied with at this place. Day and lamp light go over softly from Block to Block. */
+  shown(x, y, full, none, out) {
+    const w = this.rows[0].length, h = this.rows.length, u = clamp(x - 0.5, 0, w - 1), v = clamp(y - 0.5, 0, h - 1), i = Math.min(w - 2, Math.floor(u)), j = Math.min(h - 2, Math.floor(v)), a = u - i, b = v - j, o = j * w + i;
+    const [d, l] = this.levels.map(([q, most]) => mix(mix(q[o], q[o + 1], a), mix(q[o + w], q[o + w + 1], a), b) / most); for (let k = 0; k < 3; k++) out[k] = shown(k, full, none, this.colour, d, l); return out;
   }
   /** How far the nearest air is, in Blocks, up to 4. */
   far(x, y) {
@@ -56,7 +68,7 @@ export class Scene {
    * how far this kind reaches over it, with a dark rim. Under it lies the softer drawing.
    */
   #ground() {
-    const { wide, high, rgb, lit } = this, l = [0, 0, 0], c = [0, 0, 0, 0], u = [0, 0, 0, 0], side = 16 * B, paint = new Float32Array(wide * high * 3), much = new Float32Array(wide * high), soft = new Uint8Array(wide * high), kindAt = (x, y) => KINDS[this.at(x, y).toLowerCase()], rank = k => ORDER.indexOf(k);
+    const { wide, high, rgb } = this, l = [0, 0, 0], c = [0, 0, 0, 0], u = [0, 0, 0, 0], side = 16 * B, paint = new Float32Array(wide * high * 3), much = new Float32Array(wide * high), soft = new Uint8Array(wide * high), kindAt = (x, y) => KINDS[this.at(x, y).toLowerCase()], rank = k => ORDER.indexOf(k);
     const over = (i, p, a) => { if (a <= 0) return; for (let k = 0; k < 3; k++) paint[i * 3 + k] += (p[k] - paint[i * 3 + k]) * a; much[i] += (1 - much[i]) * a; };
     const lines = [], stampBlock = (kind, name, x, y, use) => { const e = edgeSheet(kind), p = e.parts[name], left = Math.round(x * B + B / 2 - p.hingeX), top = Math.round(y * B + B / 2 - p.hingeY); for (let j = 0; j < p.height; j++) for (let i = 0; i < p.width; i++) { const px = left + i, py = top + j; if (px >= 0 && py >= 0 && px < wide && py < high) use(py * wide + px, px, py, p.x + i, p.y + j, e); } };
     this.rows.forEach((row, y) => [...row].forEach((letter, x) => {
@@ -82,17 +94,18 @@ export class Scene {
     for (const [name, x, y] of wallLines) stampBlock('wall', name, x, y, (i, px, py, sx, sy, e) => { hole[i] = Math.max(hole[i], e.mask.data[(sy * e.mask.width + sx) * 4] / 255); });
     const trim = new Float32Array(wallLines.length ? wide * high * 4 : 0); for (const [name, x, y] of wallLines) stampBlock('wall', name, x, y, (i, px, py, sx, sy, e) => { e.lines.at(sx, sy, u); const a = u[3]; for (let k = 0; k < 3; k++) trim[i * 4 + k] += (u[k] - trim[i * 4 + k]) * a; trim[i * 4 + 3] += (1 - trim[i * 4 + 3]) * a; });
     for (let y = 0; y < high; y++) for (let x = 0; x < wide; x++) {
-      const i = y * wide + x, p = (x + 0.5) / B, v = (y + 0.5) / B, behind = this.at(Math.floor(p), Math.floor(v)), body = much[i]; this.light(p, v, l); lit.set(l, i * 3);
-      if (torn && body < 1) for (let k = 0; k < 3; k++) rgb[i * 3 + k] = mix(FAR[0][k], FAR[1][k], smooth(1, 7, v)) * (1 - body);
-      if (hole[i] > 0 && body < 1) { drawing(behind === ',' ? 'wall-built' : 'wall').at(x % side, y % side, c); const shade = mix(1, 0.26, smooth(0.02, 0.52, shadow(x, y))); const t = trim.length ? trim[i * 4 + 3] : 0; for (let k = 0; k < 3; k++) { if (t) c[k] = mix(c[k], trim[i * 4 + k] / t, t); rgb[i * 3 + k] = mix(rgb[i * 3 + k], (c[k] * shade * (DARK[k] * 11 + l[k] * 2) + l[k] * 0.016) * (1 - body), hole[i]); } }
-      if (body > 0) { const deep = smooth(0.5, this.inside, this.far(p, v)), dark = soft[i] ? PLAIN : DARK; for (let k = 0; k < 3; k++) rgb[i * 3 + k] += mix(paint[i * 3 + k] / body * (dark[k] * 11 + l[k] * 3.4), INK[k], deep) * body; }
+      const i = y * wide + x, p = (x + 0.5) / B, v = (y + 0.5) / B, behind = this.at(Math.floor(p), Math.floor(v)), body = much[i]; 
+      if (behind === '~') { if (body < 1 && this.view) { this.view(p, v, c); for (let k = 0; k < 3; k++) rgb[i * 3 + k] = c[k] * (1 - body); } } else if (torn && body < 1 && this.view) { this.view(p, v, c); for (let k = 0; k < 3; k++) rgb[i * 3 + k] = c[k] * (1 - body); } else if (torn && body < 1) for (let k = 0; k < 3; k++) rgb[i * 3 + k] = mix(FAR[0][k], FAR[1][k], smooth(1, 7, v)) * (1 - body);
+      if (behind !== '~' && hole[i] > 0 && body < 1) { drawing(behind === ',' ? 'wall-built' : 'wall').at(x % side, y % side, c); this.shown(p, v, FULL.wall, behind === ',' ? NONE.brown : NONE.plain, l); const shade = mix(1, 0.26, smooth(0.02, 0.52, shadow(x, y))); const t = trim.length ? trim[i * 4 + 3] : 0; for (let k = 0; k < 3; k++) { if (t) c[k] = mix(c[k], trim[i * 4 + k] / t, t); rgb[i * 3 + k] = mix(rgb[i * 3 + k], c[k] * LIFT * shade * l[k] * (1 - body), hole[i]); } }
+      if (body > 0) { const deep = smooth(0.5, this.inside, this.far(p, v)), none = this.shown(p, v, FULL.ground, soft[i] ? NONE.brown : NONE.plain, l); for (let k = 0; k < 3; k++) rgb[i * 3 + k] += mix(paint[i * 3 + k] / body * LIFT * none[k], INK[k], deep) * body; }
     }
   }
-  /** Lays a picture from a sheet down, 0,0 at x, y in Blocks. own: it shines by itself. */
-  piece(sheet, name, x, y, { own = false, much = 1, turn = 0, sx = 1, sy = 1, size = 1, brown = false } = {}) {
-    const s = pieceSheet(sheet), part = s.parts[name]; if (!part) throw new Error('No picture ' + sheet + '/' + name); const l = [0, 0, 0], dark = brown ? PLAIN : DARK;
-    place(s.picture, part, { x, y, turn, sx, sy, scale: size / s.per }, (i, c, a) => { if (!own) { this.light((i % this.wide + 0.5) / B, (Math.floor(i / this.wide) + 0.5) / B, l); c = c.map((v, k) => v / LIFT * (dark[k] * 11 + l[k] * 3.4)); } this.put(i, c, a * much); }, this.paper);
+  /** Lays a picture from a sheet down, 0,0 at x, y in Blocks. own: it shines by itself, or somebody holds it. tint: a colour to multiply with. */
+  piece(sheet, name, x, y, { own = false, much = 1, turn = 0, sx = 1, sy = 1, size = 1, brown = false, tint } = {}) {
+    const s = pieceSheet(sheet), part = s.parts[name]; if (!part) throw new Error('No picture ' + sheet + '/' + name); const l = [0, 0, 0], none = brown ? NONE.brown : NONE.plain;
+    place(s.picture, part, { x, y, turn, sx, sy, scale: size / s.per }, (i, c, a) => { if (!own) { this.shown((i % this.wide + 0.5) / B, (Math.floor(i / this.wide) + 0.5) / B, FULL.thing, none, l); c = c.map((v, k) => Math.min(1, v * l[k])); } if (tint) c = c.map((v, k) => v * tint[k]); this.put(i, c, a * much); }, this.paper);
   }
 }
-export const lamp = (x, y, reach = 8.6, colour = LAMP_LIGHT, much = 1.02) => ({ at: [x, y], reach, much, colour });
+/** reach in Blocks: a lamp 12, a Lantern Spirit full of Light 8. */
+export const lamp = (x, y, reach = 12) => ({ at: [x, y], reach }), spirit = (x, y) => lamp(x, y, 8);
 export { light };

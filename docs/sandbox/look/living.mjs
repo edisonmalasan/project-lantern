@@ -14,10 +14,11 @@ const Rig = load(join(root, 'docs/design-system/art/lantern-rig.js')), { Puppet 
 export function layOn(out, paper) {
   /** at: x, y in Blocks, turn in degrees, sx, sy, size. clear: how strong it is, or a function that says it for each strength in the drawing. tint: a colour to multiply with. only: which pixels may change. trace: gathers where it lies. */
   const lay = (name, part, at, clear = 1, tint, only, trace) => { const s = sheet(name); place(s.picture, s.parts[part], { ...at, scale: (at.size ?? 1) / s.per }, (i, c, a) => { if (only && !only(i)) return; const much = typeof clear === 'function' ? clear(a) : a * clear; if (trace) trace[i] = Math.max(trace[i], much); out.put(i, tint ? c.map((v, k) => v * tint[k]) : c, much); }, paper); };
-  function figure(who, x, foot, face, act, time, trace) {
+  /** held: draws what is in the hand instead of the blade: (x, y, turn or null) => ..., turn as the blade would lie. pose: numbers of the pose to change. */
+  function figure(who, x, foot, face, act, time, trace, { held, pose } = {}) {
     const puppet = new Puppet(); for (let k = 0; k < 90; k++) puppet.update(1 / 60, 0, 0);
     if (act) { puppet.act(act); for (let k = 0; k < Math.round(time * 60); k++) puppet.update(1 / 60, 0, 0); }
-    for (const p of Rig.place(who, puppet.pose)) if (p.part !== 'glow') lay('Figures/' + who, p.part, { x: x + face * p.x * 0.008, y: foot + p.y * 0.008, turn: face * p.turn, sx: face * p.sx, sy: p.sy, size: 0.8 }, p.alpha, undefined, undefined, trace);
+    for (const p of Rig.place(who, { ...puppet.pose, ...pose })) if (held && p.part === 'weapon') held(x + face * p.x * 0.008, foot + p.y * 0.008, p.turn); else if (p.part !== 'glow') lay('Figures/' + who, p.part, { x: x + face * p.x * 0.008, y: foot + p.y * 0.008, turn: face * p.turn, sx: face * p.sx, sy: p.sy, size: 0.8 }, p.alpha, undefined, undefined, trace);
   }
   const soft = (x, y, r, c, a) => { halo(x, y, r); lift((i, q) => out.add(i, c, q * a)); };
   return { lay, figure, soft };
