@@ -134,7 +134,8 @@ namespace Lantern.Rules
             {
                 StoneState state = stone.At(world, at);
                 float gap = Gap(target, state.X, state.Y);
-                if (gap < nearest)
+                // A stone is often over its target for a moment, with a hop under it: then the time told counts.
+                if (gap < nearest || gap == nearest && Math.Abs(at - time) < Math.Abs(passed - time))
                 {
                     nearest = gap;
                     passed = at;
