@@ -30,7 +30,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #62 enough for four players | Gameplay Programmer | `feat/four-players` e909ce2 | QA passed, rules green. Merge after #47, when list 51581491274 is counted. Once #54 is in too: `WorldObjects.MayGrow` should use `IsFree`, so that nothing grows into a Grumpy Box |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Also mends one test of #53 ("slopes are followed", 248 of 249 noticed; the game is right). Run 51565419379 to be counted |
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
-| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. Merge when its list 51571262160 (173 entries) is counted; the rules are green |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. **Not alone:** its list 51571262160 missed 9 of the first 109. The Lead Programmer goes through them on `feat/fight-messages`, and both go in together |
 | #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` d5ed45b | Mobs and the four points on #61 are written and QA passed them; rules run 51581148210 and lists 51581148374, 51581164001, 51581170346 to be read. The thread, weapons and Old Hush follow |
 | #67, a small addition: the Dim's Mobs come little by little | Extra worker, Mobs | `feat/dim-little-by-little` | In work, the Game Designer's wish |
 | #68 attacks that any Mob can use | Extra worker, Mobs | `feat/mob-attacks` | After that; the first new Mobs wait for the user's yes on the lands |
@@ -47,7 +47,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### Next, in this order
 
-1. QA's notes on #50 and #55 are merged. The full run of Old Hush's list, 51571202224, still has to be read.
+1. QA's notes on #50 and #55 are merged, and Old Hush's full list ran with nothing missed (51571202224).
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), can start).
 3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Open: only the Writer's Q17, which stops nothing. The GitHub tickets are opened one by one, when somebody can take them.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
