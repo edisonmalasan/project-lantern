@@ -192,8 +192,8 @@ namespace Lantern.Tests.Rules
         public void ABodyInGroundThatHasNotArrivedIsHeldStill()
         {
             Arrive(new Chunk(1, 1));
-            // All of it outside, and half of it.
-            foreach (Body body in new[] { At(16, 16), At(64, 48), At(48, 32) })
+            // All of it outside, and half of it: the right half, the left, the head and the feet.
+            foreach (Body body in new[] { At(16, 16), At(64, 48), At(32, 48), At(48, 64), At(48, 32) })
             {
                 Assert.IsFalse(arrived.Has(body));
                 AssertAt(body.X, body.Y, arrived.Move(body, 48, 48));
