@@ -236,13 +236,13 @@ By the Art Director, 2026-12-24. **On paper and in one test picture; nothing her
 
 ### The Bright and the Dim
 
-**The same pictures, in less light.** The Dim multiplies each layer, as amounts of light (linear), by 0.27 red, 0.32 green and 0.42 blue. `city-lights` and the clock's face are not dimmed, so the windows seem to come on. No second set of pictures, no memory. The change takes 30 seconds. **Step 1 has no time, so there it is always the Bright.** Weather later uses the same three numbers and the strength of `mist`.
+**The same pictures, in less light.** The Dim multiplies each layer, as amounts of light (linear), by 0.27 red, 0.32 green and 0.42 blue. `city-lights` are not dimmed, so the windows seem to come on. **The clock's face keeps 0.36 of its light in all three colours,** and over its last 0.4 Blocks before the rim (2.9 to 3.3 from its middle) it goes over into the tower's three numbers. At full light it looked like a moon stuck on the sky and was brighter than the pale line on tops. Its hands are dimmed like the tower. No second set of pictures, no memory. The change takes 30 seconds. **Step 1 has no time, so there it is always the Bright.** Weather later uses the same three numbers and the strength of `mist`.
 
 | Lightness (0 to 1), without players and ground | Darkest | Middle | Lightest |
 |---|---|---|---|
-| Street, Bright | 0.38 | 0.48 | 0.68, the clock |
-| Street, Dim | 0.26 | 0.33 | 0.60, the clock |
-| Far cave | 0.32 | 0.43 | 0.47 |
+| Street, Bright | 0.36 | 0.46 | 0.71, the clock |
+| Street, Dim | 0.25 | 0.32 | 0.57 |
+| Far cave | 0.31 | 0.41 | 0.47 |
 
 Ground is ink, 0.18, and the pale line on tops 0.91. **So the view is always lighter than the ground and darker than its lit edge.**
 
@@ -250,7 +250,7 @@ How strongly day lights what stands in front of the view: [How bright a picture 
 
 ### Through a hole in a back wall
 
-- **You see the far cave:** two layers of old arches, `cave-far` (follows 0.85) and `cave-near` (0.6), with mist between them. Each arch is pointed above and below and grows out of the one under it, so they repeat **up and down** as well, every 16 Blocks, for any depth. They are placed from row G / 2, 40 in the first World.
+- **You see the far cave:** two layers of old arches, `cave-far` (follows 0.85) and `cave-near` (0.6), with mist between them. **Tall slim pillars run through the whole height of the picture,** so it repeats up and down as well, every 16 Blocks, for any depth. Pointed arches span from pillar to pillar at uneven heights, some broken off, some gaps left open; the openings are at least three times as high as wide. (My first rule, arches pointed above and below that grow out of each other, came out as a net of fish scales.) They are placed from row G / 2, 40 in the first World.
 - No clock, no windows, no wave. A lit window down there would look like somebody to visit.
 - **The hole shines by itself, faintly,** also where no lamp is lit. It is not a light: it lights no ground and no wall and does not count for Mobs or for the rules of light. So the darkness is laid over ground, back walls and things, but not over the view. A Mob in front of a hole is seen as a dark shape, and that is welcome.
 - **The first World has no such holes yet:** its maker puts a back wall in every cell below the street, and nobody can take one down before step 2. My wish to the Level Designer: **one torn hole in each of the 14 large chambers,** 5 to 9 wide and 3 to 5 high, at least 2 above the floor, not behind a ledge or a hook. Without them the far cave need not be drawn for step 1.
