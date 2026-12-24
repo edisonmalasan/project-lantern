@@ -40,17 +40,23 @@ namespace Lantern.Rules
 
         private Saving running, waiting;
         private DateTime moment;
-        private byte[] bag, start;
+        private byte[] bag, start, visits;
+        private Guid[] ids;
+        private bool worldIsSaved, tooEarly;
         private WorldMoment blocks;
         private Task<Exception> writing;
 
-        /// <summary>A Guest's PC saves only the character: no World then.</summary>
+        /// <summary>
+        /// The Host's character must have entered the World. A Guest's PC saves only the character: no World then.
+        /// </summary>
         public Saver(Saves saves, SavedCharacter character, SavedWorld world = null)
         {
             this.saves = saves ?? throw new ArgumentNullException(nameof(saves));
             this.character = character ?? throw new ArgumentNullException(nameof(character));
             this.world = world;
             Saves.RefuseVisitor(character);
+            if (world != null)
+                Saves.RefuseStranger(character, world);
         }
 
         /// <summary>How many Chunks the running save must still copy. At 0 the game's thread has done its part.</summary>
@@ -105,12 +111,16 @@ namespace Lantern.Rules
                 throw new InvalidOperationException("Another Saver is saving the same.");
             if (world != null)
             {
+                Saves.RefuseStranger(character, world);
+                visits = world.Visits.Pack();
+                ids = world.Visits.Ids();
                 blocks = new WorldMoment(world.Packed);
                 start = SaveFile.StartOf(world);
                 world.IsBeingSaved = true;
             }
             character.IsBeingSaved = true;
             bag = SaveFile.BodyOf(character);
+            tooEarly = world == null && character.Coming != Guid.Empty;
             moment = now;
             running = waiting;
             waiting = null;
@@ -121,10 +131,14 @@ namespace Lantern.Rules
         {
             try
             {
-                byte[] body = world == null ? null : SaveFile.BodyOf(start, blocks.Pack());
-                saves.WriteDown(character, bag, moment);
                 if (world != null)
-                    saves.WriteDown(world, body, moment);
+                {
+                    saves.WriteDown(world, SaveFile.BodyOf(start, blocks.Pack(), visits), moment);
+                    worldIsSaved = true;
+                }
+                if (tooEarly)
+                    throw Saves.TooEarly();
+                saves.WriteDown(character, bag, moment);
                 return null;
             }
             // Whatever it is, the game must hear of it, and on its own thread.
@@ -137,6 +151,11 @@ namespace Lantern.Rules
         private void End()
         {
             running.Wrong = writing.Result;
+            if (worldIsSaved)
+            {
+                world.Visits.WereSaved(ids);
+                running.VisitsSaved = ids;
+            }
             running.IsOver = true;
             character.IsBeingSaved = false;
             if (world != null)
@@ -144,7 +163,9 @@ namespace Lantern.Rules
             running = null;
             writing = null;
             blocks = null;
-            bag = start = null;
+            bag = start = visits = null;
+            ids = null;
+            worldIsSaved = false;
         }
     }
 }

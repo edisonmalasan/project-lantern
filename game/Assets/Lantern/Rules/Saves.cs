@@ -135,22 +135,35 @@ namespace Lantern.Rules
         public Opened<SavedCharacter> OpenCharacter(Guid id) => Open<SavedCharacter>(id, SavedKind.Character);
 
         /// <summary>
-        /// For the Host. The character goes first: if the power goes between the two, something may be there twice,
-        /// but nothing is lost.
+        /// For the Host, whose character has entered the World. The World goes first, with the character's bag in it. If
+        /// the power goes between the two, that bag counts when they come back, so nothing is lost or there twice.
         /// </summary>
         public void Save(SavedCharacter character, SavedWorld world, DateTime now)
         {
             if (world == null)
                 throw new ArgumentNullException(nameof(world));
-            Save(character, now);
+            RefuseToSave(character, now);
+            RefuseStranger(character, world);
             Save(world, now);
+            Save(character, now);
         }
 
         /// <summary>
         /// Writes it, and comes back when it is on the disk. Throws SaveRefusedException, and touches nothing, if it is
-        /// a visitor, if a newer game has been here, or if another copy of the game saved it since it was opened.
+        /// a visitor, or on a visit that its Host has not saved yet, if a newer game has been here, or if another copy of
+        /// the game saved it since it was opened.
         /// </summary>
         public void Save(Saved it, DateTime now)
+        {
+            RefuseToSave(it, now);
+            if (it is SavedCharacter character && character.Coming != Guid.Empty)
+                throw TooEarly();
+            WriteDown(it, SaveFile.BodyOf(it), now);
+            if (it is SavedWorld world)
+                world.Visits.WereSaved(world.Visits.Ids());
+        }
+
+        private static void RefuseToSave(Saved it, DateTime now)
         {
             if (it == null)
                 throw new ArgumentNullException(nameof(it));
@@ -158,7 +171,6 @@ namespace Lantern.Rules
             RefuseVisitor(it);
             if (it.IsBeingSaved)
                 throw new InvalidOperationException("A Saver is at work on it: ask that one.");
-            WriteDown(it, SaveFile.BodyOf(it), now);
         }
 
         internal static void RefuseLocalTime(DateTime now)
@@ -171,6 +183,15 @@ namespace Lantern.Rules
         {
             if (it is SavedCharacter { IsVisitor: true })
                 throw new SaveRefusedException(SaveRefusal.Visitor, "A Guest's character is saved on their own PC.");
+        }
+
+        internal static SaveRefusedException TooEarly() =>
+            new SaveRefusedException(SaveRefusal.VisitNotSaved, "The World of this visit is not saved yet.");
+
+        internal static void RefuseStranger(SavedCharacter character, SavedWorld world)
+        {
+            if (!world.Visits.Holds(character))
+                throw new ArgumentException("This character has not entered this World.", nameof(character));
         }
 
         /// <summary>Writes the moment that body holds. It does not look at the World or the bag, so any thread may call it.</summary>
