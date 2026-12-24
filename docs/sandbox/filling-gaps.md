@@ -424,14 +424,65 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 | What | When you make a character (step 4) | Later |
 |---|---|---|
 | **Lamp metal** | 8: brass, iron, tin, copper, white enamel, black enamel, moss green, slate blue | 4 that you find: star brass, clock silver, sea glass, salt |
-| **Coat** | 12 plain colours of the [paint list](machines-and-building.md#5-shaping-paint-and-coatings), and "like my flame" (standard) | All 27 at Trim's or with dye |
+| **Coat** | The 12 plain colours, [numbers 1 to 12 of the list](machines-and-building.md#the-27-colours), and "like my flame" (standard) | All 27 at Trim's or with dye |
 | **What is on top** | The same 12 | The same |
 | **Glass of the lamp** | Clear, frosted, ribbed | With a gem's cut, 4 |
 | **Pattern on the coat** | Plain, stripes, dots, checks | 8 more from Hem |
 
 - **Rule for all:** a colour here is always darker than your flame, so nobody can look like another player's colour. **None is a danger colour.**
-- **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats. Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
+- **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats ([names below](#names-of-the-looks)). Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
 - Nothing about looks costs more than an Outfit, and nothing changes the box that can be hit.
+
+#### Names of the looks
+
+By the Writer, 2026-12-24. The names are checked. **Where each is found is a proposal.** "Chest" means any chest that stands there, never one of the six locked Biome chests. A World has only a few chests in some of these places (the Old Tramway, the Salt Galleries), so "certain at the 50th" is too far away for a chest: the Game Designer sets that number.
+
+**Coat and top at the start (12 each):** Butter, Biscuit, Mustard, Pear, Sage, Fern, Mint, Pond, Sky, Kite Blue, Slate, Cocoa. Their colours are in the [colour list](machines-and-building.md#the-27-colours).
+
+| On top | You see | Found | Step |
+|---|---|---|---|
+| **Tiny Umbrella** | An open umbrella, far too small | Old Tramway, chest | 5a |
+| **Tin Key** | A key that turns slowly while you run | Toy March | 5b |
+| **Icicles** | Three hang from the rim and clink | Frost Porter | 6 |
+| **Quill Pen** | A long feather, with ink at its tip | Locked Library, chest | 6 |
+| **Paper Windmill** | It turns with the wind and with your speed | Windy Roofs, chest | 7a |
+| **Sleepy Snail** | It looks out when you stand still | Wild Glasshouse, chest | 7b |
+| **Small Planets** | Four little balls go round you | Star Machine, chest | 8a |
+| **Cuckoo** | It comes out when the Bright begins | Heartworks, chest | 8a |
+
+| Coat | You see | Found | Step |
+|---|---|---|---|
+| **Ticket Coat** | Sewn from old tram tickets | Old Tramway, chest | 5a |
+| **Curtain Cape** | Heavy cloth with a gold cord | Opening Night | 5b |
+| **Sail Coat** | Patched sailcloth. It fills when you fall | All Aboard | 6 |
+| **Salt Sack** | A sack with holes for the arms | Salt Galleries, chest | 6 |
+| **Front Page Coat** | Newsprint. The headline is about you | Stop Press | 7a |
+| **Petal Cape** | Big petals, one of them loose | Late Bloomer | 7b |
+| **Mirror Coat** | Small dull mirrors. It shows no light of its own | All About Me | 8a |
+| **Rivet Coat** | Plates and rivets. It squeaks | The Foundry, chest | 8a |
+
+The 8 lamps had names but no places. A proposal, so that the list is whole:
+
+| Lamp | Found | Step | Lamp | Found | Step |
+|---|---|---|---|---|---|
+| Mushroom | Lampcap Green, chest | 5a | Lighthouse | Wave's Foot, chest | 6 |
+| Paper boat with a candle | Cisterns, chest | 5a | Bicycle lamp | Special Delivery | 6 |
+| Theatre lamp | Opening Night | 5b | Tea light in a cup | Wild Glasshouse, chest | 7b |
+| Diving lamp | Long Patience | 6 | Miner's lamp | The Foundry, chest | 8a |
+
+| Pattern from Hem | You see | Hem sells it once you have been in |
+|---|---|---|
+| **Patchwork** | Squares, no two alike | Lamp Streets |
+| **Raindrops** | Slanting drops | Sunk Streets |
+| **Buttons** | Rows of big buttons | Wheelhouse |
+| **Leaves** | Large leaves | Lampcap Green |
+| **Windows** | Small windows, some of them lit | Locked Library |
+| **Feathers** | Feathers in rows, like tiles | Windy Roofs |
+| **Little Keys** | Keys, up and down in turn | Heartworks |
+| **Stars** | Points and thin lines | Star Machine |
+
+- A pattern is drawn in a lighter or darker shade of the coat's own colour. So it needs no second colour, and can never be a danger colour.
+- **24 found shapes are more than "two or three each step".** By this list it is 4 in step 5a, 3 in 5b, 7 in 6, 2 in 7a, 3 in 7b and 5 in 8a. The Artist may move some to a later step.
 
 ### Free Build's switches, finished (row 4, step 5a)
 
@@ -622,10 +673,10 @@ Once all three Works are beaten, **clock silver ore grows in the root soil of th
 | Water and brass | brass Block, as before | the same |
 | Water and wax | wax Block, as before | the same |
 | **Brass and wax** | **Candied brass:** a Hard Block, gold-brown, clear like toffee. It drips a little light, 3 Blocks | both gone |
-| **Undo water and any other** | **Mirror Block:** a Firm Block in which you see yourself from behind. Light falls on it and goes on in a straight line | nothing happened |
+| **Undo water and any other** | **Backwards Glass:** a Firm Block in which you see yourself from behind. Light falls on it and goes on in a straight line | nothing happened |
 
-- **They are still no source of metal.** But as Blocks they have uses: **10 candied brass → 4 oven tiles** (wall and floor for a stove room; dishes made there last a quarter longer), **6 mirror Blocks → a Standing mirror** (shows your Outfit, and lets you change it), brass and wax Blocks in moulds (*bosses* 2).
-- Undo water is not used up when a mirror Block forms at its face, and one Spot of it makes at most 4. So it cannot be multiplied.
+- **They are still no source of metal.** But as Blocks they have uses: **10 candied brass → 4 oven tiles** (wall and floor for a stove room; dishes made there last a quarter longer), **6 backwards glass → a Standing mirror** (shows your Outfit, and lets you change it), brass and wax Blocks in moulds (*bosses* 2).
+- Undo water is not used up when backwards glass forms at its face, and one Spot of it makes at most 4. So it cannot be multiplied.
 - **Ember ore** (the Low Fires, step 8a) is our form of ore that bites back: slag with brass inside. Its warning is a glow that breathes. **Dig it, and one full Block of molten brass runs out.** Stand on it, and it burns, unless you wear *Oven Soles*. It gives 2 white slag and 1 brass ore. Pick 7.
 
 ### Three Mobs of the weather that were only names
@@ -692,7 +743,7 @@ Ore instead of coins: 3 ore of your furthest metal for 1 Mob's worth.
 
 Off, as decided: nobody is ever unhappy. **Whoever makes a World may switch it on**, "Residents have moods":
 
-- Each Resident also dislikes one Biome and one neighbour (the Writer picks them; never somebody's looks, only habits: Peg cannot stand Pling's one wrong note at six in the morning).
+- Each Resident also dislikes one Biome and one neighbour ([the list](people-and-firsts.md#what-each-one-likes-and-what-each-cannot-stand); never somebody's looks, only habits: Peg cannot stand Tam's drum at six in the morning).
 - Disliked Biome: 5% dearer. Disliked neighbour within 25 Blocks: 5%. More than three within 25 Blocks: 5% for each further one, 15% at most. **So prices go from 20% off to 25% more.**
 - They still sell, stay and do their Quests. One grumpy line in place of a gift.
 - A great lamp needs a happy one, as before.
@@ -729,7 +780,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 
 ### Colours: dyes for everything (row 117)
 
-- **27 plain dyes,** the same colours and numbers as the paints (step 6; the two we have in step 4). Made from thread wax and what gives the colour, 1 and 1 for 2. Two plain dyes make a **two-coloured** one: first colour above, second below.
+- **27 plain dyes,** the same [colours, names and numbers](machines-and-building.md#the-27-colours) as the paints (step 6; the two we have in step 4). Made from thread wax and what gives the colour, 1 and 1 for 2. Two plain dyes make a **two-coloured** one: first colour above, second below.
 - **Odd plants:** one appears each day of the clock somewhere on the surface or just below. Hem gives one moving dye for each, **you choose from three.**
 - **Twelve moving dyes** (step 7b), each a picture that runs over the cloth. They stand still if "Moving pictures" is off:
 
@@ -802,7 +853,7 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 | 5 | An uninvited house, second roads, joining prices, cap skin and spore, six furniture themes, Residents' throws, pets and lamps, iron box, Free Build's switches | Middle: the 16 furniture shapes |
 | 6 | Six mixes with their finds, Salt Rake, Riddle, Salt Galleries' things, falling lights, the porter, liquids that meet, Puddle Jack, Grit Whirl, 27 dyes, moods, captain's box, four themes | Middle: six skins on old Mobs, three new Mobs |
 | 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Head Gardener is not |
-| 8 | Silver that grows, ember ore, mirror Blocks, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
+| 8 | Silver that grows, ember ore, backwards glass, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
 
 ## 15. What I doubt
 
@@ -812,4 +863,4 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 4. **Pinch of Salt on friends' potions** before a boss could become a duty. If testers call it a chore, it works on Mobs only.
 5. **In Advance** is about 1,030 damage in three seconds at stage 7, a tenth of that boss ([balance](balance.md)). Paid back later, yes. But a boss near its end does not wait for that.
 6. **256 pieces of furniture** is the largest number in this sheet. It is only true if the Artist can really work with one shape and a skin. So two themes are tried first.
-7. **Names:** I looked for the new ones only in our own docs. The Writer's check on the 20 wikis is still to come. *Cold Storage, Riddle, Soap, Static* and *Tide* are plain words that others use as well.
+7. **Names:** the Writer has checked them ([the eighth round](words-and-story.md#found-and-what-i-did)). One was taken: the *Mirror Block* is now **Backwards Glass**. *Cold Storage, Riddle, Static* and *Tide* are plain words that others use for something else, and stay.

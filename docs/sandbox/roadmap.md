@@ -60,7 +60,7 @@ The user wants every feature of the [Terraria list](../research/terraria-feature
 | 6 | Six sick Mobs with their finds, Salt Rake, Salt Galleries, falling lights, liquids that meet, Puddle Jack, Grit Whirl, plain dyes, moods, captain's box |
 | 7a | Old mains, quick and slow drops, Loose Laundry, Hard for every boss, three mini bosses |
 | 7b | Five Biome weapons, **Give Way only when we know whether players can stand on ground that moves**; moving dyes, Perhaps |
-| 8a | Silver that grows, ember ore, mirror Blocks, Whoever, Very Hard for the main bosses |
+| 8a | Silver that grows, ember ore, backwards glass, Whoever, Very Hard for the main bosses |
 | 8b | Very Hard for the optional bosses, Hardest, season bags, packs, rule packs, a server of its own |
 
 **5a and 5b:** what is built, ridden or wired is 5a. What you fight with or against is 5b.
