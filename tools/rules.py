@@ -4,7 +4,7 @@
   python tools/rules.py WorldTests     only those whose full name contains this
 
 It uses the .NET kit that comes with Unity, or any `dotnet` 10 on the PATH. The first run downloads the test
-packages from nuget.org; later runs need no internet. Exit code 0: every test passed, and there was at least one.
+packages from nuget.org; later runs need no internet. Runs take turns and rest in between (see turns.py). Exit code 0: every test passed, and there was at least one.
 """
 import os
 import pathlib
@@ -12,6 +12,8 @@ import re
 import shutil
 import subprocess
 import sys
+
+import turns
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TESTS = ROOT / "tools/rules/tests/RulesTests.csproj"
@@ -36,7 +38,9 @@ def main():
     settings = {"DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1", "DOTNET_CLI_UI_LANGUAGE": "en",
                 # Otherwise helper programs stay in memory after the run, on a PC with 8 GB.
                 "MSBUILDDISABLENODEREUSE": "1", "UseSharedCompilation": "false"}
-    sys.exit(subprocess.run(command, env={**os.environ, **settings}).returncode)
+    with turns.mine("tests of the rules " + "".join(sys.argv[1:2])):
+        code = subprocess.run(command, env={**os.environ, **settings}).returncode
+    sys.exit(code)
 
 
 if __name__ == "__main__":
