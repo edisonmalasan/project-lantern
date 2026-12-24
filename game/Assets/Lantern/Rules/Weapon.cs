@@ -38,14 +38,32 @@ namespace Lantern.Rules
         public readonly HandStyle Style;
         public readonly double Start, Hit, Rest;
 
+        private readonly Power[] powers;
+
         public Weapon(ItemKind kind, HandStyle style, double start, double hit, double rest, params Power[] powers)
         {
+            if (!(start >= 0 && hit >= 0 && rest >= 0 && start + hit + rest > 0))
+                throw new ArgumentOutOfRangeException(nameof(rest), rest, "A use takes time, and no part of it less than none.");
+            if (powers == null || powers.Length == 0)
+                throw new ArgumentException("A weapon has a strength.", nameof(powers));
+            Kind = kind;
+            Style = style;
+            Start = start;
+            Hit = hit;
+            Rest = rest;
+            this.powers = (Power[])powers.Clone();
         }
 
         /// <summary>How many strengths it has: the beat of the Stray Hand, the clicks of the bow.</summary>
-        public int Strengths => 0;
+        public int Strengths => powers.Length;
 
         /// <summary>What a blow of this strength does, from 1.</summary>
-        public Power Of(int strength) => throw new NotImplementedException();
+        public Power Of(int strength) => strength >= 1 && strength <= Strengths
+            ? powers[strength - 1]
+            : throw new ArgumentOutOfRangeException(nameof(strength), strength, $"{Kind} has strengths 1 to {Strengths}.");
+
+        /// <summary>Its strengths are the swings of the beat: the first, the second and the third.</summary>
+        public static readonly Weapon StrayHand = new Weapon(ItemKind.StrayHand, HandStyle.Swing, 0, 0.10, 0.23,
+            new Power(10, 1.6f), new Power(10, 1.6f), new Power(10, 2.6f));
     }
 }

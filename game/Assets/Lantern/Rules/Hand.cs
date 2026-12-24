@@ -35,24 +35,164 @@ namespace Lantern.Rules
         public override string ToString() => $"{Kind} {Use}/{Strength} at {At}";
     }
 
-    /// <summary>The hand of a weapon: button, beat and rest.</summary>
+    /// <summary>
+    /// The hand of a weapon: the button, the beat and the rest. It reads no aim and knows no place, and it does nothing
+    /// itself: it says when to strike. Time is in seconds, and every event carries the moment it was due, so that how
+    /// often it is asked changes nothing. A press, a release, a dash or a break first brings it up to that moment.
+    /// </summary>
     public sealed class Hand
     {
         /// <summary>A press this long before the end of the rest is remembered.</summary>
-        public const double Remember = 0;
+        public const double Remember = 0.15;
         /// <summary>The rest after a start that was broken off.</summary>
-        public const double BrokenRest = 0;
+        public const double BrokenRest = 0.20;
         /// <summary>A press this long before to this long after the end of the rest is on the beat.</summary>
-        public const double BeatEarly = 0, BeatLate = 0;
+        public const double BeatEarly = 0.10, BeatLate = 0.12;
 
+        // Times are sums of broken numbers: this near is the same moment.
+        private const double Same = 1e-6;
+
+        private readonly Weapon weapon;
+        private readonly Func<int> nextUse;
+        private int ownUses;
+
+        private double now = double.NegativeInfinity;
+        private bool held, remembered;
+
+        // The use in hand, from its start to the end of its rest.
+        private bool busy, struck, over;
+        private int use, strength;
+        private double blowAt, overAt, readyAt;
+
+        // The beat: the swings on it so far, the end of the last swing's rest, and the first press since it began.
+        private int count;
+        private double beatEnd = double.NegativeInfinity;
+        private double? judged;
+
+        /// <summary>nextUse numbers the uses of one player, over all their weapons. They only grow.</summary>
         public Hand(Weapon weapon, Func<int> nextUse = null)
         {
+            this.weapon = weapon ?? throw new ArgumentNullException(nameof(weapon));
+            this.nextUse = nextUse ?? (() => ++ownUses);
         }
 
-        public IReadOnlyList<HandEvent> Press(double at) => throw new NotImplementedException();
-        public IReadOnlyList<HandEvent> Release(double at) => throw new NotImplementedException();
-        public IReadOnlyList<HandEvent> Dash(double at) => throw new NotImplementedException();
-        public IReadOnlyList<HandEvent> Break(double at) => throw new NotImplementedException();
-        public IReadOnlyList<HandEvent> Advance(double now) => throw new NotImplementedException();
+        public IReadOnlyList<HandEvent> Press(double at)
+        {
+            List<HandEvent> events = Run(at);
+            held = true;
+            judged ??= now;
+            if (!busy)
+            {
+                Begin(now, true, events);
+                Run(events);
+            }
+            else if (now >= readyAt - Remember - Same)
+                remembered = true;
+            return events;
+        }
+
+        public IReadOnlyList<HandEvent> Release(double at)
+        {
+            List<HandEvent> events = Run(at);
+            held = false;
+            return events;
+        }
+
+        /// <summary>A dash breaks a start off. During hit and rest it changes nothing.</summary>
+        public IReadOnlyList<HandEvent> Dash(double at)
+        {
+            List<HandEvent> events = Run(at);
+            BreakOff(events);
+            return events;
+        }
+
+        /// <summary>A knockback, a fall, a heal, a snare or the pause menu: it forgets the button and the beat as well.</summary>
+        public IReadOnlyList<HandEvent> Break(double at)
+        {
+            List<HandEvent> events = Run(at);
+            BreakOff(events);
+            held = false;
+            ForgetTheBeat();
+            return events;
+        }
+
+        public IReadOnlyList<HandEvent> Advance(double now) => Run(now);
+
+        private List<HandEvent> Run(double at)
+        {
+            now = Math.Max(now, at);
+            var events = new List<HandEvent>();
+            Run(events);
+            return events;
+        }
+
+        private void Run(List<HandEvent> events)
+        {
+            while (busy)
+                if (!struck && blowAt <= now + Same)
+                {
+                    struck = true;
+                    Say(events, HandEventKind.Blow, blowAt);
+                }
+                else if (!over && overAt <= now + Same)
+                {
+                    over = true;
+                    Say(events, HandEventKind.Over, overAt);
+                }
+                else if (readyAt <= now + Same)
+                {
+                    busy = false;
+                    Say(events, HandEventKind.Ready, readyAt);
+                    if (remembered)
+                        Begin(readyAt, true, events);
+                    else if (held && weapon.Style == HandStyle.Swing)
+                        Begin(readyAt, false, events);
+                }
+                else
+                    break;
+        }
+
+        private void Begin(double at, bool pressed, List<HandEvent> events)
+        {
+            strength = 1;
+            if (weapon.Style == HandStyle.Swing && weapon.Strengths > 1)
+            {
+                // A swing that only comes because the button is held is swing one.
+                bool onBeat = pressed && judged >= beatEnd - BeatEarly - Same && judged <= beatEnd + BeatLate + Same;
+                count = onBeat ? count + 1 : 1;
+                strength = count;
+                if (count == weapon.Strengths)
+                    count = 0;
+            }
+            use = nextUse();
+            busy = true;
+            struck = over = remembered = false;
+            judged = null;
+            blowAt = at + weapon.Start;
+            overAt = blowAt + weapon.Hit;
+            readyAt = overAt + weapon.Rest;
+            beatEnd = readyAt;
+            Say(events, HandEventKind.Started, at);
+        }
+
+        private void BreakOff(List<HandEvent> events)
+        {
+            if (!busy || struck)
+                return;
+            struck = over = true;
+            readyAt = now + BrokenRest;
+            ForgetTheBeat();
+            Say(events, HandEventKind.BrokenOff, now);
+        }
+
+        private void ForgetTheBeat()
+        {
+            remembered = false;
+            judged = null;
+            count = 0;
+            beatEnd = double.NegativeInfinity;
+        }
+
+        private void Say(List<HandEvent> events, HandEventKind kind, double at) => events.Add(new HandEvent(kind, at, use, strength));
     }
 }
