@@ -36,7 +36,7 @@ jobs:
         if: always()
         run: |
           status=0
-          for check in recipe_check recipe_check_test screens_check screens_check_test places_check places_check_test balance balance_test; do
+          for check in recipe_check recipe_check_test screens_check screens_check_test places_check places_check_test rooms_check rooms_check_test balance balance_test; do
             echo "== $check"
             python3 "tools/$check.py" || status=1
           done

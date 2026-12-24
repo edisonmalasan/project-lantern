@@ -122,6 +122,21 @@ expect("weapons and Mobs have no fault", not balance.weapon_faults(DATA, TEXTS) 
 for what, texts in NUMBERS:
     expect(f"noticed: {what}", any(what in fault for fault in balance.weapon_faults(DATA, texts) + balance.mob_faults(DATA, texts)))
 
+PAIR = "| The Keeper | Hands | Reel In | 0.6 | 1.2 and 1.4 |"
+PAIRS = [
+    ("Neverback: no table of its attacks", dict(TEXTS, **{"bosses-and-their-weapons.md": TEXTS["bosses-and-their-weapons.md"].replace("| Neverback |", "| Nevermore |")})),
+    ("The Keeper: no pair", change("filling-gaps.md", PAIR, PAIR.replace("The Keeper", "The Two Who Went Up"))),
+    ("The Two Who Went Up: there are two", change("filling-gaps.md", PAIR, PAIR.replace("The Keeper", "The Two Who Went Up"))),
+    ("The Keeper: not two of its attacks: Feet", change("filling-gaps.md", PAIR, PAIR.replace("Hands", "Feet"))),
+    ("The Keeper: not two of its attacks: Hands", change("filling-gaps.md", PAIR, PAIR.replace("Reel In", "Hands"))),
+    ("The Keeper: 1.3 s is too late", change("filling-gaps.md", PAIR, PAIR.replace("0.6", "1.3"))),
+    ("The Keeper: hits at 1.2 and 1.4, but", change("filling-gaps.md", PAIR, PAIR.replace("0.6", "0.5"))),
+    ("The Keeper: no place", change("filling-gaps.md", PAIR + " On a hook, or on a friend who hangs there |", PAIR + " |")),
+]
+expect("attacks and pairs have no fault", not balance.pair_faults(DATA, TEXTS))
+for what, texts in PAIRS:
+    expect(f"noticed: {what}", any(what in fault for fault in balance.pair_faults(DATA, texts)))
+
 changed = copy.deepcopy(DATA)
 boss(changed, "Neverback")["health"] = 2200
 sheet = balance.SHEET.read_text(encoding="utf-8")
@@ -130,5 +145,5 @@ expect("noticed: old tables", balance.written(sheet, balance.tables(changed)) !=
 
 for what in failed:
     print("FAILED:", what)
-print(f"{len(BROKEN)} broken numbers and {len(SHEETS) + len(NUMBERS)} broken sheets, {len(failed)} failed")
+print(f"{len(BROKEN)} broken numbers and {len(SHEETS) + len(NUMBERS) + len(PAIRS)} broken sheets, {len(failed)} failed")
 sys.exit(1 if failed else 0)
