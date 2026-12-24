@@ -1,0 +1,289 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// The hill leaps and falls on his belly. Only where he lands it hurts, down into the holes there, and only on his way
+    /// down: he passes over whoever stands between.
+    /// </summary>
+    public sealed class UncleFlop : BossStrike
+    {
+        private readonly float fromX, floor, wide, high;
+        private readonly Arc arc = new Arc(Uncle.FlopHigh, Arc.PullFor(Uncle.FlopHigh, Uncle.FlopTakes), 0);
+        private readonly List<DangerStrip> landing;
+
+        /// <summary>wide and high are his box, and fromX is its middle.</summary>
+        public UncleFlop(World world, UncleGreen green, int wide, int high, float fromX, bool right)
+        {
+            if (world != null)
+                throw new NotImplementedException();
+            this.wide = wide;
+            this.high = high;
+            this.fromX = fromX;
+            floor = green.Floor;
+            LandsAt = green.AtMost(fromX + (right ? Uncle.FlopFar : -Uncle.FlopFar), wide);
+            landing = GroundLine.Fill(world, LandsAt - Half, LandsAt + Half, floor + high - Boss.Margin);
+            Warning = Uncle.FlopWarning;
+            Length = Lands + Uncle.FlopOpen;
+        }
+
+        public override IReadOnlyList<DangerStrip> Warned => landing;
+
+        /// <summary>When he is down, and where his middle is then.</summary>
+        public float Lands => Uncle.FlopWarning + Uncle.FlopTakes;
+        public float LandsAt { get; }
+
+        /// <summary>His box at that moment.</summary>
+        public Body BodyAt(float time)
+        {
+            float since = Math.Max(0, Math.Min(Uncle.FlopTakes, time - Uncle.FlopWarning));
+            float feet = floor + Math.Max(0, (float)arc.HeightAt(since));
+            return new Body(Between(fromX, LandsAt, since / Uncle.FlopTakes), feet + high / 2, wide, high);
+        }
+
+        public override IEnumerable<DangerStrip> Hurting(float time)
+        {
+            if (time < Uncle.FlopWarning + arc.Rises || time >= Lands + Uncle.Impact)
+                return Nothing;
+            Body body = BodyAt(time);
+            IEnumerable<DangerStrip> under = DangerStrip.Cut(landing, body.X - Half, body.X + Half);
+            return time < Lands ? DangerStrip.Between(under, body.Y - high / 2 + Boss.Margin, float.PositiveInfinity) : under;
+        }
+
+        protected override IEnumerable<DangerStrip> Breaking(float time)
+        {
+            Body body = BodyAt(time);
+            float bottom = body.Y - high / 2 + Boss.Margin, top = body.Y + high / 2 - Boss.Margin;
+            return Hurting(time).Append(new DangerStrip(body.X - Half, body.X + Half, bottom, bottom, top, top));
+        }
+
+        private float Half => wide / 2 - Boss.Margin;
+    }
+
+    /// <summary>
+    /// The tower topples, or the pancake rears up and claps down: something long falls flat on the ground beside him.
+    /// </summary>
+    public sealed class UncleFall : BossStrike
+    {
+        private readonly float floor, takes, tall, high;
+        private readonly Body stands, lies;
+        private readonly bool staysThere;
+        private readonly List<DangerStrip> landing;
+
+        private UncleFall(World world, UncleGreen green, Body stands, float left, float right, float tall, float high,
+            bool staysThere, float warning, float takes, float open)
+        {
+            if (world != null)
+                throw new NotImplementedException();
+            floor = green.Floor;
+            this.takes = takes;
+            this.high = high;
+            this.stands = stands;
+            this.staysThere = staysThere;
+            this.tall = tall;
+            lies = new Body((left + right) / 2, floor + high / 2, right - left, high);
+            landing = GroundLine.Fill(world, left + Boss.Margin, right - Boss.Margin, floor + high - Boss.Margin);
+            Warning = warning;
+            Length = warning + takes + open;
+        }
+
+        /// <summary>x is the middle of his foot.</summary>
+        public static UncleFall Topple(World world, UncleGreen green, float x, bool right, bool hasNotch)
+        {
+            float foot = x + (right ? Uncle.TowerWide : -Uncle.TowerWide) / 2f;
+            float end = Math.Max(green.LeftWall, Math.Min(green.RightWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong)));
+            return new UncleFall(world, green, new Body(x, green.Floor + Uncle.TowerHigh / 2f, Uncle.TowerWide, Uncle.TowerHigh),
+                Math.Min(foot, end), Math.Max(foot, end), Uncle.TowerHigh, Uncle.ToppleHigh, false, Uncle.ToppleWarning, Uncle.ToppleTakes,
+                hasNotch ? Uncle.ToppleOpenWithNotch : Uncle.ToppleOpen);
+        }
+
+        /// <summary>x is his middle. He turns over, so afterwards he lies where he clapped down.</summary>
+        public static UncleFall Clap(World world, UncleGreen green, float x, bool right)
+        {
+            float to = green.AtMost(x + (right ? Uncle.ClapLong : -Uncle.ClapLong), Uncle.ClapLong);
+            return new UncleFall(world, green, new Body(x, green.Floor + Uncle.PancakeHigh / 2f, Uncle.PancakeWide, Uncle.PancakeHigh),
+                to - Uncle.ClapLong / 2, to + Uncle.ClapLong / 2, Uncle.ClapLong, Uncle.ClapHigh, true, Uncle.ClapWarning, Uncle.ClapTakes, Uncle.ClapOpen);
+        }
+
+        public override IReadOnlyList<DangerStrip> Warned => landing;
+
+        public float Lands => Warning + takes;
+
+        /// <summary>
+        /// His box: as he stood until he is down, then as he lies. At the end a tower stands on his foot again.
+        /// </summary>
+        public Body BodyAt(float time) => time >= Lands && (staysThere || time < Length) ? lies : stands;
+
+        public override IEnumerable<DangerStrip> Hurting(float time)
+        {
+            if (time < Warning || time >= Lands + Uncle.Impact)
+                return Nothing;
+            if (time >= Lands)
+                return landing;
+            // From as high as he is long, and faster and faster.
+            float fallen = (time - Warning) / takes, bottom = floor + tall * (1 - fallen * fallen);
+            return bottom < floor + high - Boss.Margin ? DangerStrip.Between(landing, bottom, float.PositiveInfinity) : Nothing;
+        }
+
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Hurting(time);
+    }
+
+    /// <summary>
+    /// Six apple pips and pebbles fall one after the other, in a row from him towards a player: one where they stood, the
+    /// others so far apart that there is room between two. With more than two players there are two rows.
+    /// </summary>
+    public sealed class UnclePips : BossStrike
+    {
+        private readonly List<(DangerStrip Way, float Falls)> pips = new List<(DangerStrip, float)>();
+
+        /// <summary>wide and high are his box, fromX its middle, and targets where the players stand: one, or two.</summary>
+        public UnclePips(World world, UncleGreen green, int wide, int high, float fromX, IReadOnlyList<float> targets)
+        {
+            if (world != null)
+                throw new NotImplementedException();
+            // The rows keep step with each other, so that the room between two pips stays.
+            int first = (int)Math.Floor(targets[0]);
+            foreach (float target in targets)
+            {
+                bool right = target >= fromX;
+                int step = right ? Uncle.PipEvery : -Uncle.PipEvery;
+                int column = first + (int)Math.Round((Math.Floor(target) - first) / Uncle.PipEvery) * Uncle.PipEvery;
+                // How many there is room for before them, up to his edge, and after them, up to the wall.
+                float edge = fromX + (right ? wide : -wide) / 2f;
+                int before = Math.Max(0, (int)Math.Floor((right ? column - edge : edge - column - 1) / Uncle.PipEvery));
+                int after = Math.Max(0, (right ? green.Inside.Right - column : column - green.Inside.X) / Uncle.PipEvery);
+                before = Math.Min(before, Math.Max(Uncle.Pips - 2, Uncle.Pips - 1 - after));
+                for (int i = 0; i < Uncle.Pips; i++)
+                    Add(world, green, column + (i - before) * step, high, Uncle.PipsWarning + i * Uncle.PipsApart);
+            }
+            Warned = pips.Select(pip => pip.Way).ToList();
+            Warning = Uncle.PipsWarning;
+            Length = Uncle.PipsWarning + (Uncle.Pips - 1) * Uncle.PipsApart + Uncle.PipFalls + Uncle.PipsOpen;
+        }
+
+        private void Add(World world, UncleGreen green, int column, int high, float falls)
+        {
+            if (!green.Inside.HasColumn(column) || pips.Exists(pip => (int)pip.Way.Left == column))
+                return;
+            foreach (DangerStrip way in GroundLine.Fill(world, column + Boss.Margin, column + 1 - Boss.Margin, green.Floor + high))
+                pips.Add((way, falls));
+        }
+
+        public override IReadOnlyList<DangerStrip> Warned { get; }
+
+        public override IEnumerable<DangerStrip> Hurting(float time)
+        {
+            foreach ((DangerStrip way, float falls) in pips)
+            {
+                if (time < falls || time >= falls + Uncle.PipFalls + Uncle.Impact)
+                    continue;
+                float ground = Math.Min(way.BottomLeft, way.BottomRight);
+                float bottom = Between(way.TopLeft - 1, ground, Math.Min(1, (time - falls) / Uncle.PipFalls));
+                foreach (DangerStrip strip in DangerStrip.Between(new[] { way }, bottom, bottom + 1))
+                    yield return strip;
+            }
+        }
+
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Hurting(time);
+    }
+
+    /// <summary>
+    /// He pours himself out and runs along the ground as a wave, into the hole that decides his next shape. It climbs over
+    /// Blocks and breaks none.
+    /// </summary>
+    public sealed class UnclePour : BossStrike
+    {
+        private readonly float start;
+        private readonly int way;
+        private readonly List<DangerStrip> run;
+        // What of a hole lies back under where he came from, and how far he has run when he comes in there.
+        private readonly List<(DangerStrip Strip, float MouthX, float Gone)> back = new List<(DangerStrip, float, float)>();
+
+        /// <summary>wide is his box, and fromX its middle: the wave begins there and runs so far beyond his edge.</summary>
+        public UnclePour(World world, UncleGreen green, int wide, float fromX, bool right)
+        {
+            if (world != null)
+                throw new NotImplementedException();
+            start = fromX;
+            way = right ? 1 : -1;
+            int first = right ? (int)Math.Floor(fromX) : (int)Math.Ceiling(fromX) - 1;
+            Mould = Shape(world, green, wide, fromX, right);
+
+            float end = right ? Math.Min(green.RightWall, first + Far(wide)) : Math.Max(green.LeftWall, first + 1 - Far(wide));
+            if (Mould.Holes.Count > 0)
+            {
+                Area last = Mould.Holes[Mould.Holes.Count - 1].Area;
+                end = right ? last.Right + 1 : last.X;
+            }
+            run = GroundLine.Run(world, start, end, green.Floor, green.Place.Top, Uncle.WaveHigh, spot => false);
+            foreach (UncleHole hole in Mould.Holes)
+                AddFloors(world, hole);
+            Warned = run.Concat(back.Select(one => one.Strip)).ToList();
+
+            float gone = Math.Abs(end - start);
+            Warning = Uncle.PourWarning;
+            Arrives = Warning + (Mould.Holes.Count > 0 ? GoneAt(MouthOf(Mould.Holes[0])) : gone) / Uncle.PourSpeed;
+            Stops = Warning + gone / Uncle.PourSpeed;
+            float over = back.Select(one => one.Gone + (one.MouthX - (way > 0 ? one.Strip.Left : one.Strip.Right)) * way)
+                .Concat(run.Select(one => ((way > 0 ? one.Right : one.Left) - start) * way)).Max() + Uncle.WaveLong;
+            Length = Math.Max(Stops + Uncle.Sets, Warning + over / Uncle.PourSpeed);
+        }
+
+        /// <summary>
+        /// What the holes in his way make of him now. The Host asks again when the wave Arrives, and that counts.
+        /// </summary>
+        public static UncleMould Shape(World world, UncleGreen green, int wide, float fromX, bool right) => UncleMould.Of(world,
+            green.Inside, green.Grass, right ? (int)Math.Floor(fromX) : (int)Math.Ceiling(fromX) - 1, right, Far(wide));
+
+        private static int Far(int wide) => wide / 2 + Uncle.PourFar;
+
+        /// <summary>As it was when the warning began: where the wave ends.</summary>
+        public UncleMould Mould { get; }
+
+        /// <summary>When the wave is at the first hole, or at its end without one; and when he begins to set.</summary>
+        public float Arrives { get; }
+        public float Stops { get; }
+
+        public override IReadOnlyList<DangerStrip> Warned { get; }
+
+        public override IEnumerable<DangerStrip> Hurting(float time)
+        {
+            if (time < Warning)
+                return Nothing;
+            float gone = Uncle.PourSpeed * (time - Warning);
+            return Wave(run, start, way, gone).Concat(back.SelectMany(one => Wave(new[] { one.Strip }, one.MouthX, -way, gone - one.Gone)));
+        }
+
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Nothing;
+
+        // What of these the wave covers that has run so far from there.
+        private static IEnumerable<DangerStrip> Wave(IEnumerable<DangerStrip> strips, float from, int way, float gone)
+        {
+            float front = from + way * Math.Max(0, gone), tail = from + way * Math.Max(0, gone - Uncle.WaveLong);
+            return DangerStrip.Cut(strips, Math.Min(front, tail), Math.Max(front, tail));
+        }
+
+        private float MouthOf(UncleHole hole) => way > 0 ? hole.Mouth : hole.Mouth + 1;
+
+        private float GoneAt(float x) => Math.Max(0, (x - start) * way);
+
+        // Every floor that his water reaches and the run does not.
+        private void AddFloors(World world, UncleHole hole)
+        {
+            float mouth = MouthOf(hole);
+            foreach (Spot spot in hole.Water)
+            {
+                var below = new Spot(spot.X, spot.Y - 1);
+                if (!world[below].IsSolid)
+                    continue;
+                DangerStrip strip = GroundLine.Over(world, below, Uncle.WaveHigh);
+                if ((spot.X + 0.5f - mouth) * way < 0)
+                    back.Add((strip, mouth, GoneAt(mouth)));
+                else if (!run.Exists(one => (int)one.Left == spot.X && (int)Math.Floor(one.BottomLeft) == spot.Y))
+                    run.AddRange(DangerStrip.Cut(new[] { strip }, way > 0 ? start : float.NegativeInfinity, way > 0 ? float.PositiveInfinity : start));
+            }
+        }
+    }
+}
