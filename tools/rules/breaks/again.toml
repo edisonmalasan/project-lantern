@@ -1,0 +1,226 @@
+# Older planted mistakes whose code #70 changed.
+
+[[break]]
+name = "a gate stops nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))'
+new = 'if (false)'
+
+[[break]]
+name = "a door that opens is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+if (answer.Opens)
+                TellOpened(target);'''
+new = ''
+
+[[break]]
+name = "Light is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'LightWon?.Invoke(asked.Player, answer.Light);'
+new = ''
+
+[[break]]
+name = "the attacker hears another damage than was done"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'return new HitAnswer(HitRefusal.None, damage, answer.Light, answer.Opens);'
+new = 'return new HitAnswer(HitRefusal.None, answer.Damage, answer.Light, answer.Opens);'
+
+[[break]]
+name = "the attacker does not hear that it opens"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'damage, answer.Light, answer.Opens)'
+new = 'damage, answer.Light)'
+
+[[break]]
+name = "a hit is only where the Mob is now"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'return trail.Room();'
+new = 'return body;'
+
+[[break]]
+name = "a Mob is remembered for a tenth of a second"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SeenBehind = 0.5'
+new = 'SeenBehind = 0.1'
+
+[[break]]
+name = "a Mob is remembered for ever"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'while (places.Count > 1 && places[1].From < now - SeenBehind)'
+new = 'while (false)'
+
+[[break]]
+name = "a Mob that is gone is looked for"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobsThere.Has(target.Number) ? BodyOf(MobsThere[target.Number]) : (Body?)null'
+new = 'BodyOf(MobsThere[target.Number])'
+
+[[break]]
+name = "they free themselves"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'snare.Player != attacker && '
+new = ''
+
+[[break]]
+name = "a lost fight goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.Phase == BossPhase.Lost || '
+new = ''
+
+[[break]]
+name = "a beaten boss is hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ' || boss.Phase == BossPhase.Beaten)'
+new = ')'
+
+[[break]]
+name = "a broken part is hit"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.PartHealth > 0 ? there.Part : null'
+new = 'there.Part'
+
+[[break]]
+name = "a blow on a boss that hangs is used up"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.Phase == BossPhase.Waiting && boss.PartHealth > 0 ? null : there.Body'
+new = 'there.Body'
+
+[[break]]
+name = "a boss without a part is never woken"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.Phase == BossPhase.Waiting && boss.PartHealth > 0 ?'
+new = 'boss.Phase == BossPhase.Waiting ?'
+
+[[break]]
+name = "a boss that fights has only his part"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'boss.Phase == BossPhase.Waiting && boss.PartHealth > 0 ?'
+new = 'boss.PartHealth > 0 ?'
+
+[[break]]
+name = "health goes below none"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Math.Max(0, it.Health - damage)'
+new = 'it.Health - damage'
+
+[[break]]
+name = "a hit takes no health"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobsThere.Change(mob, it.With(Math.Max(0, it.Health - damage)));'
+new = ''
+
+[[break]]
+name = "whoever hits takes no part"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TakingPart.Hit(mob, player);'
+new = ''
+
+[[break]]
+name = "nobody hears that a Mob is struck"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobStruck?.Invoke(mob, player, damage);'
+new = ''
+
+[[break]]
+name = "a Mob that was taken away is beaten too"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (MobsThere.Has(mob) && MobsThere[mob].Health == 0)'
+new = 'if (MobsThere[mob].Health == 0)'
+
+[[break]]
+name = "a Mob without health goes on"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));'
+new = '{ }'
+
+[[break]]
+name = "two hits free"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HitsToFree = 3'
+new = 'HitsToFree = 2'
+
+[[break]]
+name = "four hits free"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'HitsToFree = 3'
+new = 'HitsToFree = 4'
+
+[[break]]
+name = "nobody is named for the freeing"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'SnareEnd.Freed, player)'
+new = 'SnareEnd.Freed)'
+
+[[break]]
+name = "a boss is not followed"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Follow(HitTarget.Boss(one.Key), one.Value.Body);'
+new = ''
+
+[[break]]
+name = "who hit a Mob that is gone is kept"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TakingPart.Gone(mob);'
+new = ''
+
+[[break]]
+name = "a box waits for a boss that sleeps"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ' && bosses[one.Key].Now.Phase == BossPhase.Fighting)'
+new = ')'
+
+[[break]]
+name = "a tune for a Mob is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+box.Start(clock))
+                    TellEverybody(AboutTune(box));'''
+new = '''
+box.Start(clock))
+                    { }'''
+
+[[break]]
+name = "a box plays for nobody"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'near.Any(one => box.Wakes(world, one.Body, 0)) && '
+new = ''
+
+[[break]]
+name = "a fist is not told"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'TellEverybody(Messages.Write(MessageKind.Punch,'
+new = '_ = (Messages.Write(MessageKind.Punch,'
+
+[[break]]
+name = "a fist strikes who is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'BodyOf(target, box.Owner) != null && '
+new = ''
+
+[[break]]
+name = "a gate stops no fist"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = ' && !(target.On == HitOn.Mob && IsGuarded(target.Number, from))'
+new = ''
+
+[[break]]
+name = "a gate looks where the attacker is now"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'new Body(x, y, asked.Seen.Width'
+new = 'new Body(asked.Seen.X, asked.Seen.Y, asked.Seen.Width'
+
+[[break]]
+name = "a hit wins no Light"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                GiveLight(asked.Player, answer.Light);
+'''
+new = ''
+
+[[break]]
+name = "a Ghost keeps a lid down"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'guest.Stands && guest.Seen.HasValue'
+new = 'guest.Seen.HasValue'
+
