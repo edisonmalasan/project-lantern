@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Lantern.Rules;
 using NUnit.Framework;
@@ -40,6 +41,7 @@ namespace Lantern.Tests.Rules
             bag.Add(new Stack(again, 2));
 
             Assert.AreEqual(Joined, again);
+            Assert.IsTrue(new Dictionary<Thing, int> { [Joined] = 1 }.ContainsKey(again), "The same as a key.");
             Assert.AreEqual(new Stack(Joined, 3), bag[1]);
         }
 
@@ -81,8 +83,22 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentException>(() => new Thing(Hand, parts: new Thing[] { null }));
             Assert.Throws<ArgumentException>(() => new Thing(Hand, parts: Enumerable.Repeat((Thing)Hand, 7).ToArray()));
             Assert.Throws<ArgumentException>(() => Chain(9));
+            Assert.Throws<ArgumentException>(() => new Thing(Hand, parts: new[] { Hand, Chain(8) }), "Any part may be the deepest.");
+            Assert.Throws<ArgumentNullException>(() => new Thing(Hand, parts: null));
             Assert.AreEqual(6, new Thing(Hand, parts: Enumerable.Repeat((Thing)Hand, 6).ToArray()).Parts.Count);
             Assert.DoesNotThrow(() => Chain(8));
+        }
+
+        [Test]
+        public void AThingHoldsAtMost32OthersAtAllDepthsTogether()
+        {
+            // The Good Watch, the largest thing in the sheets: four trios and a Latchkey, 17 in all.
+            Thing trio = new Thing(Hand, parts: new Thing[] { Hand, Hand, Hand });
+            Assert.DoesNotThrow(() => new Thing(Hand, parts: new[] { trio, trio, trio, trio, Hand }));
+
+            Thing seven = new Thing(Hand, parts: Enumerable.Repeat((Thing)Hand, 6).ToArray());
+            Assert.DoesNotThrow(() => new Thing(Hand, parts: new[] { seven, seven, seven, seven, trio }));
+            Assert.Throws<ArgumentException>(() => new Thing(Hand, parts: new[] { seven, seven, seven, seven, trio, Hand }));
         }
 
         /// <summary>A thing joined into a thing joined into a thing.</summary>
@@ -98,6 +114,7 @@ namespace Lantern.Tests.Rules
         public void OnePlaceHoldsManyBlocksButFewerWeapons()
         {
             Assert.AreEqual(999, new Stack(Stone, 999).Count);
+            Assert.AreEqual(999, new Stack(Lamp, 999).Count);
             Assert.AreEqual(99, new Stack(Joined, 99).Count);
             Assert.Throws<ArgumentOutOfRangeException>(() => new Stack(Stone, 1000));
             Assert.Throws<ArgumentOutOfRangeException>(() => new Stack(Stone, 0));

@@ -43,7 +43,7 @@ namespace Lantern.Tests.Rules
         {
             Bag full = new Bag(), opened = Example();
             for (int place = 1; place < Bag.Places; place++)
-                full.Put(place, new Stack(new Thing(Hand, 8, Tuning.Generous, 255, Enumerable.Repeat(ThingTests.Chain(2), 6).ToArray()), 99), place % 2 == 0);
+                full.Put(place, new Stack(new Thing(Hand, 8, Tuning.Generous, 255, Enumerable.Repeat(ThingTests.Chain(4), 6).ToArray()), 99), place % 2 == 0);
 
             opened.Unpack(new Bag().Pack());
             AssertSame(new Bag(), opened);
@@ -130,6 +130,12 @@ namespace Lantern.Tests.Rules
             AssertRefused(Closed(twice), "one stack would hide the other");
             twice[OneStone.Length] = 4;
             Assert.DoesNotThrow(() => new Bag().Unpack(Closed(twice)));
+            twice[OneStone.Length] = 2;
+            AssertRefused(Closed(twice), "place 2 after place 3");
+            byte[] apart = twice.Concat(OneStone.Skip(3)).ToArray();
+            apart[2] = 3;
+            apart[OneStone.Length] = 4;
+            AssertRefused(Closed(apart), "place 3, place 4 and place 3 again");
         }
 
         [Test]
@@ -139,6 +145,34 @@ namespace Lantern.Tests.Rules
             for (int i = 0; i < 100_000; i++)
                 deep.AddRange(new byte[] { 7, 0, 1, 0, 0, 1 });
             AssertRefused(Closed(deep.ToArray()), "a crash of the stack cannot be caught");
+        }
+
+        [Test]
+        public void AForgedBagCannotFillTheMemory()
+        {
+            // A Stray Hand of 6 parts, each of 6 parts, and so on, 8 deep: two million things from 12 MB.
+            var bytes = new List<byte> { (byte)'B', 1, 1, 3, 0, 1, 0 };
+            void Hand_(int depth)
+            {
+                bytes.AddRange(new byte[] { 7, 0, 1, 0, 0, (byte)(depth == 0 ? 0 : 6) });
+                for (int i = 0; depth > 0 && i < 6; i++)
+                    Hand_(depth - 1);
+            }
+            Hand_(6);
+            byte[] forged = Closed(bytes.ToArray());
+            var many = new byte[2_000_013];
+            OneStone.CopyTo(many, 0);
+            for (int i = 12; i + 6 < many.Length; i += 6)
+                new byte[] { 255, 1, 0, 1, 0, 0 }.CopyTo(many, i);
+            byte[] wide = Closed(many);
+
+            foreach (byte[] packed in new[] { forged, wide })
+            {
+                var bag = new Bag();
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                Assert.Throws<InvalidDataException>(() => bag.Unpack(packed));
+                Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 100_000);
+            }
         }
 
         [Test]

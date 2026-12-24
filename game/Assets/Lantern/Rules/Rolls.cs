@@ -23,7 +23,7 @@ namespace Lantern.Rules
         public Rolls(Func<int, int> draw) => this.draw = draw ?? throw new ArgumentNullException(nameof(draw));
 
         /// <summary>A player's Luck: the sum of all that gives or takes some, from -20 to 50.</summary>
-        public static int Luck(params int[] sources) => Math.Max(WorstLuck, Math.Min(BestLuck, sources.Sum()));
+        public static int Luck(params int[] sources) => (int)Math.Max(WorstLuck, Math.Min(BestLuck, sources.Sum(source => (long)source)));
 
         /// <summary>
         /// Whether something with a chance of a in b happens. Each point of Luck makes the chance a hundredth larger
@@ -36,6 +36,10 @@ namespace Lantern.Rules
                 throw new ArgumentOutOfRangeException(nameof(b), b, $"A chance is something in 1 to {LargestOdds}.");
             if (a < 0)
                 throw new ArgumentOutOfRangeException(nameof(a), a, "A chance is never below 0.");
+            if (misses < 0)
+                throw new ArgumentOutOfRangeException(nameof(misses), misses, "Nobody misses less than never.");
+            if (a == 0)
+                return false;
             if (a >= b || (misses + 1L) * a >= 2L * b)
                 return true;
             return draw(100 * b) < (long)a * (100 + Luck(luck));
@@ -48,6 +52,8 @@ namespace Lantern.Rules
         {
             if (most < least)
                 throw new ArgumentOutOfRangeException(nameof(most), most, $"At least {least}.");
+            if ((long)most - least >= int.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(most), most, $"Too far from {least} to draw.");
             if (most == least)
                 return least;
             luck = Luck(luck);

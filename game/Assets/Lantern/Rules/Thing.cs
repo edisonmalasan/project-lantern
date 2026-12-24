@@ -40,6 +40,12 @@ namespace Lantern.Rules
         internal const Tuning NewestTuning = Tuning.Generous;
         internal const int LastStage = 8, MostParts = 6, MostJoins = 8;
 
+        /// <summary>
+        /// Parts, their parts, and so on, all together. The largest thing in the sheets, the Good Watch, has 17
+        /// (docs/sandbox/gear-and-growing.md, section 4). Without a limit one saved thing could fill the memory.
+        /// </summary>
+        internal const int MostPartsInAll = 32;
+
         private static readonly Thing[] noParts = new Thing[0];
         private readonly Thing[] parts;
 
@@ -56,11 +62,16 @@ namespace Lantern.Rules
         public IReadOnlyList<Thing> Parts => parts;
 
         /// <summary>How often things were joined, one after the other, to make this. 0 for a simple thing.</summary>
-        internal int Joins => parts.Length == 0 ? 0 : 1 + parts.Max(part => part.Joins);
+        internal readonly int Joins;
+
+        /// <summary>Parts, their parts, and so on.</summary>
+        internal readonly int PartsInAll;
 
         /// <summary>Stage 0 means the stage in which its kind is found.</summary>
         public Thing(ItemKind kind, int stage = 0, Tuning tuning = Tuning.None, byte colour = 0, params Thing[] parts)
         {
+            if (parts == null)
+                throw new ArgumentNullException(nameof(parts));
             int first = Item.Of(kind).Stage;
             if (stage != 0 && (stage < first || stage > LastStage))
                 throw new ArgumentOutOfRangeException(nameof(stage), stage, $"{kind} has stage {first} to {LastStage}.");
@@ -75,8 +86,13 @@ namespace Lantern.Rules
             Colour = colour;
             // A copy, so that nobody can change it from outside.
             this.parts = parts.Length == 0 ? noParts : (Thing[])parts.Clone();
-            if (Joins > MostJoins)
-                throw new ArgumentException($"At most {MostJoins} joins, one after the other.", nameof(parts));
+            foreach (Thing part in this.parts)
+            {
+                Joins = Math.Max(Joins, 1 + part.Joins);
+                PartsInAll += 1 + part.PartsInAll;
+            }
+            if (Joins > MostJoins || PartsInAll > MostPartsInAll)
+                throw new ArgumentException($"At most {MostJoins} joins, one after the other, and {MostPartsInAll} parts in all.", nameof(parts));
         }
 
         public static implicit operator Thing(ItemKind kind) => kind == ItemKind.None ? null : new Thing(kind);

@@ -55,11 +55,13 @@ namespace Lantern.Tests.Rules
         {
             var loose = new LooseItems();
             Bag bag = BagWith(Stone, 10);
+            int before = bag.Version;
 
             int id = loose.Throw(bag, 1, Stone, 4, Wick, 100);
 
             Assert.AreEqual(Of(Stone, 4), loose[id]);
             Assert.AreEqual(6, bag.CountOf(Stone));
+            Assert.AreNotEqual(before, bag.Version, "Or its owner would never see it go.");
             Assert.IsFalse(loose.MayPickUp(id, Wick, 100.9));
             Assert.AreEqual(0, loose.PickUp(id, bag, Wick, 100.9));
             Assert.IsTrue(loose.MayPickUp(id, Reed, 100));
@@ -180,10 +182,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void IdsAreOldestFirstEvenAfterSomethingWasTaken()
+        {
+            var loose = new LooseItems();
+            int first = loose.Add(Of(Stone, 1)), second = loose.Add(Of(Stone, 2)), third = loose.Add(Of(Stone, 3));
+            loose.PickUp(second, new Bag(), Wick, 0);
+            int fourth = loose.Add(Of(Stone, 4));
+
+            CollectionAssert.AreEqual(new[] { first, third, fourth }, loose.Ids);
+        }
+
+        [Test]
         public void NothingCannotLieInTheWorld()
         {
             Assert.Throws<ArgumentException>(() => new LooseItems().Add(default));
         }
+
+        private static int Carried(Bag bag, Thing thing) =>
+            Enumerable.Range(0, Bag.Places).Where(place => !bag[place].IsNothing && bag[place].Thing == thing).Sum(place => bag[place].Count);
 
         /// <summary>
         /// Four players do anything at all, with wrong numbers too, and after each step every item is counted.
@@ -227,7 +243,12 @@ namespace Lantern.Tests.Rules
                         there[thing] += count;
                         worked = true;
                         break;
-                    case 1: worked = loose.PickUp(id, bag, player, now) > 0; break;
+                    case 1:
+                        Stack lying = loose[id];
+                        int had = Carried(bag, lying.Thing), answer = loose.PickUp(id, bag, player, now);
+                        Assert.AreEqual((had + answer, lying.Count - answer), (Carried(bag, lying.Thing), loose[id].Count), $"Picked up in step {step}.");
+                        worked = answer > 0;
+                        break;
                     case 2: worked = bag.Move(from, to, seen); break;
                     case 3: worked = bag.MoveHalf(from, to, seen); break;
                     case 4: worked = room && loose.Throw(bag, from, seen, random.Next(-1, 1200), player, now) != 0; break;
@@ -246,6 +267,15 @@ namespace Lantern.Tests.Rules
                 }
                 if (worked)
                     done[what]++;
+                if (step % 20 == 0)
+                {
+                    // Sent or saved and opened again.
+                    var opened = new Bag();
+                    opened.Unpack(bag.Pack());
+                    for (int place = 0; place < Bag.Places; place++)
+                        Assert.AreEqual((bag[place], bag.IsFavourite(place)), (opened[place], opened.IsFavourite(place)), $"Place {place}, step {step}.");
+                    bags[player] = opened;
+                }
 
                 Dictionary<Thing, long> found = things.ToDictionary(thing => thing, thing => 0L);
                 foreach (Stack stack in bags.SelectMany(b => Enumerable.Range(0, Bag.Places).Select(place => b[place])).Concat(loose.Ids.Select(i => loose[i])))

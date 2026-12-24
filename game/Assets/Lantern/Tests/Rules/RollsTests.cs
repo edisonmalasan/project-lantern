@@ -56,6 +56,10 @@ namespace Lantern.Tests.Rules
         {
             Assert.IsFalse(Drawing(new List<int>(), 150).Happens(1, 10, 95));
             Assert.IsTrue(Drawing(new List<int>(), 79).Happens(1, 10, -90));
+            Assert.AreEqual(1, Drawing(new List<int>(), 0, 5000).HowMany(1, 3, 95), "50 in 100, not 95.");
+            Assert.AreEqual(3, Drawing(new List<int>(), 2, 2000).HowMany(1, 3, -90), "20 in 100, not 90.");
+            Assert.AreEqual(50, Rolls.Luck(int.MaxValue, int.MaxValue));
+            Assert.AreEqual(-20, Rolls.Luck(int.MinValue, int.MinValue));
         }
 
         [TestCase(1, 25, 48, false)]
@@ -79,6 +83,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(3, Drawing(asked, 2).HowMany(1, 3, 0));
             CollectionAssert.AreEqual(new[] { 3, 3 }, asked);
             Assert.AreEqual(4, Drawing(asked).HowMany(4, 4, 50), "Nothing to draw.");
+            Assert.AreEqual(int.MaxValue, Drawing(asked, int.MaxValue - 1).HowMany(1, int.MaxValue, 0), "The widest there is.");
+
         }
 
         [Test]
@@ -100,7 +106,24 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentOutOfRangeException>(() => rolls.Happens(1, 0, 0));
             Assert.Throws<ArgumentOutOfRangeException>(() => rolls.Happens(-1, 5, 0));
             Assert.Throws<ArgumentOutOfRangeException>(() => rolls.HowMany(3, 2, 0));
-            Assert.IsFalse(rolls.Happens(0, 5, 50, 1000), "0 in 5 never happens.");
+            Assert.Throws<ArgumentOutOfRangeException>(() => rolls.Happens(1, 5, 0, -1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => rolls.HowMany(0, int.MaxValue, 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => rolls.HowMany(int.MinValue, int.MaxValue, 0));
+            Assert.Throws<ArgumentNullException>(() => new Rolls(null));
+        }
+
+        [Test]
+        public void WhatHasNoChanceNeverHappensAndIsNotDrawn()
+        {
+            Assert.IsFalse(Drawing(new List<int>()).Happens(0, 5, 50));
+            Assert.IsFalse(Drawing(new List<int>()).Happens(0, 5, 50, 1000));
+        }
+
+        [Test]
+        public void ManyMissesDoNotOverflow()
+        {
+            Assert.IsTrue(Drawing(new List<int>()).Happens(1, 25, 0, int.MaxValue));
+            Assert.IsTrue(Drawing(new List<int>()).Happens(1000, 20_000_000, 0, 3_000_000));
         }
 
         [Test]

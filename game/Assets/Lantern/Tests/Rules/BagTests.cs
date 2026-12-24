@@ -82,6 +82,24 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OfTwoStartedStacksTheFirstIsFilledFirst()
+        {
+            Bag bag = With((2, Stone, 990), (12, Stone, 10));
+            bag.Add(Of(Stone, 12));
+            Assert.AreEqual((Of(Stone, 999), Of(Stone, 13)), (bag[2], bag[12]));
+        }
+
+        [Test]
+        public void WhenNothingFitsNothingChanged()
+        {
+            Bag bag = Full();
+            int before = bag.Version;
+            bag.Add(Of(Stone, 5));
+            bag.Add(Of(Hand, 1));
+            Assert.AreEqual(before, bag.Version);
+        }
+
+        [Test]
         public void WeaponsThatAreTheSameShareAPlaceUpTo99()
         {
             Bag bag = With((1, Hand, 98));
@@ -221,6 +239,18 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(bag.IsFavourite(2), "It came to the favourite.");
         }
 
+        [Test]
+        public void AFavouriteStaysOneWhenItIsMovedToAFreePlaceAndWhenOneIsUsed()
+        {
+            Bag bag = With((1, Stone, 3));
+            bag.Mark(1, Stone, true);
+
+            bag.Use(1, Stone);
+            Assert.IsTrue(bag.IsFavourite(1));
+            bag.Move(1, 9, Stone);
+            Assert.AreEqual((false, true), (bag.IsFavourite(1), bag.IsFavourite(9)));
+        }
+
         // Sorting
 
         [Test]
@@ -253,6 +283,20 @@ namespace Lantern.Tests.Rules
             bag.Sort();
 
             Assert.AreEqual(order, Enumerable.Range(Row, order.Length).Select(place => bag[place].Thing).ToArray());
+        }
+
+        [Test]
+        public void SortingJoinsTheSameThingsEvenIfOthersLieBetweenThem()
+        {
+            var joined = new Thing(Hand, parts: Hand);
+            var bag = new Bag();
+            bag.Put(Row, Of(Hand, 1));
+            bag.Put(Row + 1, new Stack(joined, 1));
+            bag.Put(Row + 2, Of(Hand, 1));
+
+            bag.Sort();
+
+            Assert.AreEqual((Of(Hand, 2), new Stack(joined, 1), default(Stack)), (bag[Row], bag[Row + 1], bag[Row + 2]));
         }
 
         [Test]
