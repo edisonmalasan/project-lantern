@@ -1,6 +1,6 @@
 # How the first five lands look
 
-By the Art Director, 2026-12-24, for [the order of variety](variety.md) (decision 68, [#64](https://github.com/edisonmalasan/project-lantern/issues/64)) and [the table of lands](lands.md), which the user has not answered yet. **Words and numbers only: nothing of it is drawn or built.** The colour numbers are calculated, not seen in a picture. The rules for all lands are in [the design system](../design-system/README.md).
+By the Art Director, 2026-12-24, for [the order of variety](variety.md) (decision 68, [#64](https://github.com/edisonmalasan/project-lantern/issues/64)) and [the table of lands](lands.md), which the user has not answered yet. **Nothing of it is built.** Four of the five are in [one picture](look/lands/four-lands.png), made to judge the direction: by day only, and its creatures and plants are sketches, not parts for the game. The Caverns and every night are still only words, and their colours only calculated. The rules for all lands are in [the design system](../design-system/README.md).
 
 **In short**
 
