@@ -291,4 +291,4 @@ Read in `feat/world-maker` at `b3704c2`. It makes the first World; all of this i
 ## For others
 
 - **Gameplay Programmer:** the table above.
-- **Writer:** the names Party Street, Start Cellar, Long Stair; the sentences in quotes.
+- **Writer:** done on 2026-12-24. The names Party Street, Start Cellar and Long Stair stay ([ninth round](words-and-story.md#found-and-what-i-did)); two sentences in quotes are plainer.

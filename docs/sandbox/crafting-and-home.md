@@ -596,7 +596,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 8, Forge 8:* **Sun pick** (10 medal brass, 8 dawn metal).
 - *Later, step 8, Night Desk:* **The Quarters cage, Steel** (10 dawn metal, 6 steel quarters); **The Quarters cage, Shot** (10 dawn metal, 6 shot quarters); **The Quarters cage, Spark** (10 dawn metal, 6 spark quarters); **The Quarters cage, Flock** (10 dawn metal, 6 flock quarters); **The Quarters coat** (10 dawn metal, 8 steel quarters or shot quarters or spark quarters or flock quarters); **The Quarters boots** (10 dawn metal, 6 steel quarters or shot quarters or spark quarters or flock quarters); **Quarter Wings** (8 dawn metal, 10 steel quarters or shot quarters or spark quarters or flock quarters); **The Long Hand** (10 flock quarters, 6 dawn metal); **Quarterstaff** (10 steel quarters, 6 dawn metal); **Half a Chance** (10 shot quarters, 6 dawn metal); **Third Wish** (10 spark quarters, 6 dawn metal); **Full House** (10 flock quarters, 6 dawn metal); **Quarter pick (all of one kind)** (8 steel quarters or shot quarters or spark quarters or flock quarters, 6 dawn metal); **All My Yesterdays (and any 6 Steel weapons from 6 stages)** (2 whole hours, 10 dawn metal); **Second Post (and any 4 Shot weapons)** (2 whole hours, 10 dawn metal, 10 rope shots, 10 chime shots, 10 water shots, 10 slick shots, 10 frost shots, 10 wax shots, 10 splinter shots, 10 crackle shots); **Long Exposure (and any 4 Spark weapons)** (2 whole hours, 10 gems, 10 dawn metal); **Family Reunion (and any 4 Flock weapons)** (2 whole hours, 1 cake, 10 dawn metal).
 - *Later, step 8, Clock Bench:* **The Burrower** (1 Works pick, 10 thunder tin, 6 talking wire, 8 dawn metal).
-- *Later, step 8, Workbench:* **Star furniture (each piece)** (4 star brass); **Night Desk** (10 black enamel, 20 timber).
+- *Later, step 8, Workbench:* **Planet furniture (each piece)** (4 star brass); **Night Desk** (10 black enamel, 20 timber).
 
 **Five Minutes of Morning** needs one piece of each main boss. **Upgrading** a weapon or a piece of Armour always costs 8 bars of the new metal and 1 piece of the boss that opened it; to stage 2 it costs only 8 brass.
 
@@ -703,7 +703,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Wet plank | 2 | Wrecks and piers of the Wave's Foot, hardness 1; step 6 | Ship's furniture |
 | Roof slate | 5 | Ground of the Windy Roofs, hardness 3; step 7 | Roof furniture |
 | Cog brass | 7 | Ground of the Heartworks, hardness 7; step 8 | Cog furniture |
-| Star brass | 8 | Ground of the Star Machine after All About Me, Sun pick; step 8 | Star furniture |
+| Star brass | 8 | Ground of the Star Machine after All About Me, Sun pick; step 8 | Planet furniture |
 | Silver plate | 3 | Hold Still; step 5 | Bag without a Bottom |
 | Lift cable | 3 | Going Down; step 6 | Bag without a Bottom |
 | Medal brass | 8 | All About Me; step 8 | Sun pick |

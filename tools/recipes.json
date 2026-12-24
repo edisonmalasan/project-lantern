@@ -601,7 +601,7 @@
   {"make": "Ship's furniture", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Wet plank": 6, "Snipper iron": 1}, "note": "each piece", "waits": "step 6"},
   {"make": "Roof furniture", "count": 1, "at": "Workbench", "stage": 5, "needs": {"Roof slate": 4, "Vane feather": 1}, "note": "each piece"},
   {"make": "Cog furniture", "count": 1, "at": "Workbench", "stage": 7, "needs": {"Cog brass": 4, "Clock silver": 1}, "note": "each piece"},
-  {"make": "Star furniture", "count": 1, "at": "Workbench", "stage": 8, "needs": {"Star brass": 4}, "note": "each piece"},
+  {"make": "Planet furniture", "count": 1, "at": "Workbench", "stage": 8, "needs": {"Star brass": 4}, "note": "each piece"},
   {"make": "Night Desk", "count": 1, "at": "Workbench", "stage": 8, "needs": {"Black enamel": 10, "Timber": 20}},
   {"make": "Quarterstaff", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Steel quarter": 10, "Dawn metal": 6}},
   {"make": "Half a Chance", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Shot quarter": 10, "Dawn metal": 6}},

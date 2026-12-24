@@ -124,7 +124,7 @@ Each Mob beaten moves the hand on by 6 seconds, one of these three by 20. The *N
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Scout** | 5 | 3 | small | 35 | 34 | 0.6 | 1.2 | 5; runs away at 8 | Alone on the surface by day, one in a screen at most. Pokes 2 far with a flag | He has the buttons for the tin drum |
+| **Flag Bearer** | 5 | 3 | small | 35 | 34 | 0.6 | 1.2 | 5; runs away at 8 | Alone on the surface by day, one in a screen at most. Pokes 2 far with a flag | He has the buttons for the tin drum |
 | **Rifleman** | 5 | 3 | small | 35 | 34 | 0.7 | 2.2 | 3 | The whole row fires on one beat: corks, 14 far at 14 | Jump on the beat |
 | **Lancer** | 5 | 3 | usual | 70 | 34 | 0.8 | 1.8 | 5 | Rushes 10 at 13, and cannot turn | A ditch 2 wide |
 | **Cook** | 5 | 3 | small | 35 | 34 | 0.8 | 2.4 | 3 | Soup in a high arc, 9 far, a puddle 3 wide for 3 s: Burning | Walk in under the arc |
@@ -183,7 +183,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 | Sunday Suit | Felt | Homesick worm | *Night Badge*, 1 in 12, certain at the 25th |
 | Bath Plug | Lead pipe | Homesick worm | *Night Badge*, the same count |
 | Wet Blanket | Felt | Homesick worm | *Night Badge*, the same count |
-| Scout, and the four soldiers | Tin button | Felt | none |
+| Flag Bearer, and the four soldiers | Tin button | Felt | none |
 | Critics | none | none | none; they give Claps |
 
 ### Step 6: when the water has dropped

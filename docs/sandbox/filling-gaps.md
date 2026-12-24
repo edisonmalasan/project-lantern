@@ -892,7 +892,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | 7 | **Living wood** | living wood | Has a leaf that turns to the light |
 | 7 | **Roof** | roof slate, vane feathers | The wardrobe has a chimney |
 | 8 | **Cog** | cog brass, clock silver | Everything opens by itself, a bit late |
-| 8 | **Star** | star brass | The lamp has seven moons |
+| 8 | **Planet** | star brass | The lamp has seven moons |
 
 **Price of a piece** (Game Designer, 2026-12-24). In one theme every piece costs the same, and some pieces need what makes them work, in every theme:
 
@@ -903,7 +903,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | Toy | 2 tin buttons, 6 timber | Living wood | 4 living wood |
 | Wax | 4 candle wax | Roof | 4 roof slates, 1 vane feather |
 | Dance | 4 marble | Cog | 4 cog brass, 1 clock silver |
-| Lampcap | 2 cap skins, 6 timber | Star | 4 star brass |
+| Lampcap | 2 cap skins, 6 timber | Planet | 4 star brass |
 | Ice | 4 Ice Blocks, 1 felt | | |
 
 | Piece | Comes on top, in every theme but Timber | In plain **Timber** |
