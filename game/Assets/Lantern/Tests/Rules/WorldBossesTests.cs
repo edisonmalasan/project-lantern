@@ -67,6 +67,19 @@ namespace Lantern.Tests.Rules
             AssertTheSameBosses(JoinedHere(4, 164.5f, With()));
         }
 
+        // As one that was beaten before the World was closed, or that has no Boss Part at all.
+        [Test]
+        public void ANewBossWithoutAPartIsToldAtOnceToo([Values(0, 1, 65535)] int number)
+        {
+            Pc reed = Joined(1), wick = JoinedHere(2, 163.5f, With());
+            var beaten = new BossState(number, HushStands, BossPhase.Beaten, now, 1, 0, 0);
+            host.SetBoss(beaten);
+            Assert.AreEqual(beaten, wick.Guest.Bosses[number]);
+            PlayOneWay();
+            Assert.AreEqual(beaten, reed.Guest.Bosses[number]);
+            Assert.AreEqual(1, reed.ToGuest.Sent.Count(message => message[0] == 82), "once");
+        }
+
         [Test]
         public void HisHealthAloneIsToldTenTimesASecondAndTheLastOfItAlways()
         {

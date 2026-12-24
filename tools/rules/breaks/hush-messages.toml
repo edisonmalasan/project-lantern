@@ -32,14 +32,14 @@ new = ''
 [[break]]
 name = "every change waits its turn"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = 'if (!now.IsOnlyHurtSince(there.Told))'
-new = 'if (there.ToldNext == 0)'
+old = 'if (!(there.Told is BossState told && now.IsOnlyHurtSince(told)))'
+new = 'if (there.Told == null)'
 
 [[break]]
 name = "every change is said at once"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
 old = '''
-            if (!now.IsOnlyHurtSince(there.Told))
+            if (!(there.Told is BossState told && now.IsOnlyHurtSince(told)))
 '''
 new = ''
 

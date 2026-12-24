@@ -13,7 +13,9 @@ namespace Lantern.Rules
 
         private sealed class BossThere
         {
-            public BossState Now, Told;
+            public BossState Now;
+            // Null until something was told.
+            public BossState? Told;
             public double ToldNext;
             public BossAttack? Attack;
             // The waves or rings of that attack that were shoved away.
@@ -49,8 +51,7 @@ namespace Lantern.Rules
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
             }
-            // Of a new one nothing was told, which is another state than any.
-            if (!now.IsOnlyHurtSince(there.Told))
+            if (!(there.Told is BossState told && now.IsOnlyHurtSince(told)))
                 TellBoss(there);
         }
 
