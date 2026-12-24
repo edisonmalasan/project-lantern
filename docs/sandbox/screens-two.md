@@ -804,8 +804,8 @@ These screens have no World behind them, so they use the whole width. Somebody w
 |--------------------------------------------------------------|
 |  TRUNDLER                    100 beaten                      |
 |  "He asked me the way. I had no idea either."                |
-|  Scrap: always.  Felt: 2 in 3                                |
-|  Felt Soles: 1 in 50.  With your Luck today: 1 in 43         |
+|  Scrap: always.  Felt: 1 in 3                                |
+|  Felt Soles: 1 in 10.  With your Luck today: 2 in 17         |
 |  You know its trade: a tenth more damage                     |
 |  Its sign: you may take 1            [Take one]              |
 +--------------------------------------------------------------+
@@ -899,7 +899,7 @@ It is the page "Together" in the pause menu.
 - The setting must be on in that World (section 5). *Far Homes* gives each Team its own lamp.
 - Accepted by the Producer on 2026-12-24, because everybody says yes first.
 
-### Finding a game: friends and servers (friends step 4, servers open)
+### Finding a game: friends and servers (friends step 4, servers step 8b)
 
 "Join" on the start screen. Three tabs. **No tab, no message and no waiting screen ever shows an IP address**, not yours and not theirs.
 
@@ -910,7 +910,7 @@ It is the page "Together" in the pause menu.
 |  > Reed        Crooked Chimney      Normal      2 of 4     good     [Join]     |
 |    Tallow      Salt Row             Hard        4 of 4     --       full       |
 |    Ember       Free Build World     Free Build  1 of 4     good     [Join]     |
-|    Glim        (playing alone, not open)                            [Ask]      |
+|    Glim        (playing alone, not open)                                       |
 |--------------------------------------------------------------------------------|
 |  CROOKED CHIMNEY    Medium, 31 hours, the Hush. Beaten: Old Hush, Neverback    |
 |  With: Reed, Wick.   Your character may join. Nobody there has your colour.    |
@@ -920,26 +920,26 @@ It is the page "Together" in the pause menu.
 
 - **What stops you is said before you press:** full, another version, One Wick needs the Host's yes, a Free Build World needs a Free Build character ("Make a copy of Moss?").
 - **The connection in words and bars:** good, slow, poor. Never only a number.
-- "Ask" sends one quiet question. No answer is no answer.
-- **The Host decides who sees their game**, in "Together": *Friends may join* (standard) · *Friends may ask* · *Only whom I invite* · *Nobody*. The World's name can be hidden: then only "Reed is playing".
+- "Ask" is not built at first ([why](#decided-how-playing-together-works), 5).
+- **The Host decides who sees their game**, in "Together": *Friends may join* (standard) · *Only whom I invite* · *Nobody*. The World's name can be hidden: then only "Reed is playing".
 
 ```
 |  JOIN         Friends     [ SERVERS ]     Same network         as: Moss (lamp) |
 |--------------------------------------------------------------------------------|
 |  > * The Old Lamp Room      kept by Reed       Normal   1 of 4  good  [Join]   |
 |      Tuesday World          kept by Tallow     Hard     asleep        [Wake]   |
-|  [ Add a server ]   its word: [ lamp - otter - kettle ]                        |
+|  Asked at the door, the first time:  its words [ lamp - otter - kettle ]       |
 ```
 
-- **Servers are only those you know:** where you have been, where you were invited, or whose three words you typed. A star keeps one at the top.
-- **Three words instead of an address.** They can be said aloud, and the owner can change them at any time. The words are shown as dots with an eye to open them, for people who stream.
+- **Servers are only those you know:** where you have been, where you were invited, or where a friend is now. A star keeps one at the top.
+- **Three words are the key at the door.** They can be said aloud, and the owner can change them at any time. The words are shown as dots with an eye to open them, for people who stream.
 - **There is no list of strangers' servers.** The design says "invited friends". Whether that ever changes is a question for the user, because it is public.
 
 "Same network" lists games in your house by name. The typed address of today stays there, for tests and people without Steam, **shown as dots**, with an eye to open it. *For the Lead Programmer:* today the start screen shows the last typed address in plain letters again (`StartScreen.cs:33`).
 
 "Hide what others could misuse" in the settings hides words, codes, names of Worlds and typed text at once, for streaming.
 
-### What a server of its own needs on the screen (open)
+### What a server of its own needs on the screen (step 8b)
 
 A World that runs without its Host's game has nobody sitting in front of it. So the screens must say who decides.
 
@@ -953,24 +953,26 @@ A World that runs without its Host's game has nobody sitting in front of it. So 
 
 **Sending somebody away** (every Host, from step 4): choose the name, "Send away" or "Send away and do not let in again". It names people, never addresses.
 
-### To decide before any of this is drawn
+### Decided: how playing together works
 
-**For the Lead Programmer.** My suggestion is what I drew.
+By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's documentation and our own code. **Nothing here has run with a real Steam connection.** Where it says *to prove*, the first real connection must show it ([#11](https://github.com/edisonmalasan/project-lantern/issues/11)).
 
-| # | Question | Steam or server? | I drew |
-|---|---|---|---|
-| 1 | Do watchers take one of the four places? | Both: size of the lobby | Yes. A fifth and sixth place only if #26 shows room |
-| 2 | Can the Host send a watcher the ground around **another** player? | Host's work | Yes, as if they stood there |
-| 3 | What may friends read before they join: World's name, places, mode, version, connection? | Steam's lobby data | All of it, unless the Host hides the name |
-| 4 | Can "good, slow, poor" be known before joining? | Steam | If not, that column goes |
-| 5 | "Ask" and "Friends may ask" | Steam invitations or our own message | If hard, leave it out: they can write to each other in Steam |
-| 6 | Does play through Steam keep both sides' IP addresses from each other? I believe its relay does, but I have not checked | Steam | The screen never shows one. Whether the other PC could find it out is yours |
-| 7 | Will there be a server program at all, and in which step? | Server | Its screens wait. Nothing above depends on it |
-| 8 | Three words that lead to a server: who keeps that list? | Needs Steam's or somebody's service | If nobody, servers are found only through a friend who is there |
-| 9 | Who is "the Host" where nobody sits? | Server | The keeper, then a helper |
-| 10 | Is a server's machine run by a player at home? Then its address is a private one | Server | The log hides it |
-| 11 | Windows only, or also playing from other machines on the same network | Both, and decision 34 | Windows |
-| 12 | How are people kept out for good? | Steam's identity | By Steam account, shown by name |
+| # | Question | Answer |
+|---|---|---|
+| 1 | Do watchers take one of the four places? | **Yes.** A place more for watchers only if [#26](https://github.com/edisonmalasan/project-lantern/issues/26) shows room |
+| 2 | Can a watcher see the ground around another player? | **Yes.** The Host sends a watcher the Chunks around whom they watch, as if they stood there. Going to another friend shows the picture only when the ground there has come |
+| 3 | What may friends read before they join? | World's name, size, mode, hours, bosses beaten, who is there, places left, version, rule pack. It stands in the lobby's data, which Steam gives to friends who are not in it. **The Host can hide the World's name;** then nothing about the World is written there, only places and version |
+| 4 | Can "good, slow, poor" be known before joining? | **Yes.** The Host writes Steam's own mark of where they are in the network into the lobby's data, and the friend's game works out the time from it without sending anything. Good: under 80 ms there and back. Slow: under 160. Poor: above. Not known yet: "--". *To prove* |
+| 5 | "Ask" and "Friends may ask" | **Not built at first.** Friends write to each other in Steam, and the Host invites. The two words leave the screens until somebody misses them |
+| 6 | Does Steam keep addresses from each other? | **Only if we say so.** Steam's relay hides them, but Steam may also try a direct way between two PCs, and for that they tell each other their addresses. **So the game switches the direct way off** (`k_ESteamNetworkingConfig_P2P_Transport_ICE_Enable` = 0, "do not share any IP addresses with peer") before it opens or joins anything. It may cost a little time on the way. *To prove.* On the same network without Steam the PCs do know each other's address; the screen shows it as dots |
+| 7 | Will there be a server program? | **Yes, as the last thing of step 8b: The Old Lamp Room.** The rules of the World already run without a picture. If it cannot be made to run beside a game on an ordinary PC, it is left out, and nothing else depends on it |
+| 8 | Three words that lead to a server: who keeps that list? | **Nobody. The three words are the key, not the address.** A server is found through a friend who is on it, by an invitation, on the same network, or because you were there before and its keeper's game is open. The three words are asked at the door the first time. "Add a server" on the screen becomes "Its words", asked when you join |
+| 9 | Who is "the Host" where nobody sits? | The keeper. If they are not there, the helper who has been there longest. If nobody is there, the World's settings |
+| 10 | A server at a player's home has a private address | Its log and its screen never show it. Through Steam nobody else learns it (6) |
+| 11 | Which machines? | Windows only ([decision 34](../decisions.md)) |
+| 12 | How are people kept out for good? | By Steam account, kept in the World's file and shown by name. Without Steam there is no sure sign of who somebody is; there, sending away lasts until the game is closed, and the game says so |
+
+**A server of its own in Steam's eyes:** Steam has a separate way in for servers that belong to no player. Whether it serves a small free game like ours without a further registration is *to prove*, before anything is built.
 
 **For the Producer or the user:** a public list of servers (for strangers, sending people away is not enough); whether a rented server is ever offered (money).
 

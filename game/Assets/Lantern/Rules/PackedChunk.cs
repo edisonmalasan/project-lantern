@@ -19,8 +19,10 @@ namespace Lantern.Rules
         /// <summary>No packed Chunk is shorter: what stands before the Blocks, and the check number.</summary>
         public const int FewestBytes = 9 + CheckBytes;
 
-        public static byte[] Write(World world, Chunk chunk)
+        /// <summary>Of the World it needs only the size, so it may work on any thread.</summary>
+        public static byte[] Write(World world, int index, Block[] blocks)
         {
+            Chunk chunk = world.ChunkAt(index);
             using var packed = new MemoryStream();
             using (var writer = new BinaryWriter(packed, Encoding.UTF8, leaveOpen: true))
             {
@@ -35,7 +37,7 @@ namespace Lantern.Rules
             var plain = new byte[Spots * 6];
             for (int i = 0; i < Spots; i++)
             {
-                Block block = world[SpotAt(chunk, i)];
+                Block block = blocks[i];
                 plain[i] = (byte)block.Kind;
                 plain[i + Spots] = (byte)((ushort)block.Kind >> 8);
                 plain[i + Spots * 2] = (byte)block.Wall;
@@ -50,7 +52,7 @@ namespace Lantern.Rules
             return packed.ToArray();
         }
 
-        public static Chunk Read(World world, byte[] packed)
+        public static Chunk Read(World world, byte[] packed, Chunk? only = null)
         {
             if (packed == null)
                 throw new ArgumentNullException(nameof(packed));
@@ -68,6 +70,8 @@ namespace Lantern.Rules
             var chunk = new Chunk(reader.ReadUInt16(), reader.ReadUInt16());
             if (!world.Contains(chunk.Corner))
                 throw new InvalidDataException($"{chunk} is outside the World.");
+            if (only is Chunk wanted && chunk != wanted)
+                throw new InvalidDataException($"This is {chunk}, not {wanted}.");
 
             // Everything is read and checked before the World is touched.
             Block[] blocks = ReadBlocks(reader.BaseStream);

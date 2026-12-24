@@ -175,7 +175,7 @@ Everything else joins a World that already works. The order is the roadmap's job
 ## Still open
 
 - The public name.
-- Whether a World can run without its Host's game, as a separate server program.
+- Whether a World can run without its Host's game, as a separate server program. Planned as the last thing of step 8b if a trial shows it works ([decision 61](decisions.md)).
 - Each open ticket on the [map](https://github.com/edisonmalasan/project-lantern/issues/17).
 
 ## What became of decisions 1 to 13

@@ -177,7 +177,8 @@
   "Shot quarter": {"stage": 8, "step": 8, "from": "event", "where": "The Quarters, Half tower", "pick": 0},
   "Spark quarter": {"stage": 8, "step": 8, "from": "event", "where": "The Quarters, Third tower", "pick": 0},
   "Flock quarter": {"stage": 8, "step": 8, "from": "event", "where": "The Quarters, Hour tower", "pick": 0},
-  "Golden snail": {"stage": 2, "step": 5, "from": "find", "where": "1 small animal in 400 is golden", "pick": 0}
+  "Golden snail": {"stage": 2, "step": 5, "from": "find", "where": "1 small animal in 400 is golden", "pick": 0},
+  "Great wick": {"stage": 2, "step": 5, "from": "boss", "where": "The Big Drip", "pick": 0}
  },
  "recipes": [
   {"make": "Workbench", "count": 1, "at": "By hand", "stage": 1, "needs": {"Timber": 10}, "first_world": true},
@@ -630,6 +631,23 @@
   {"make": "Wrapping paper", "count": 5, "at": "Sewing Table", "stage": 2, "needs": {"Paper wing": 1, "Dye": 1}, "note": "any dye"},
   {"make": "Swapped coating", "count": 30, "at": "Workbench", "stage": 3, "needs": {"Oil": 1, "Spray spore": 2}, "waits": "step 5"},
   {"make": "Finding lamp", "count": 1, "at": "Clock Bench", "stage": 4, "needs": {"Bottled mist": 5, "Lamp": 1, "Blue copper": 2}, "note": "in the mist"},
-  {"make": "Cage for a small animal", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Cold iron": 2, "Timber": 4}, "note": "holds three"}
+  {"make": "Cage for a small animal", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Cold iron": 2, "Timber": 4}, "note": "holds three"},
+  {"make": "Compass Pin", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Brass bar": 2, "Snipper iron": 1}, "note": "left or right of the start, and how far"},
+  {"make": "Moon Glass", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Cold iron": 2, "Glass": 2}, "note": "the moon dial's face"},
+  {"make": "Small Vane", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Cold iron": 2, "Paper wing": 1, "Spring": 1}, "note": "wind and weather"},
+  {"make": "Head Count", "count": 1, "at": "Workbench", "stage": 4, "needs": {"Blue copper": 2, "Stamp": 2}, "note": "Mobs near you"},
+  {"make": "Damage Dial", "count": 1, "at": "Workbench", "stage": 4, "needs": {"Blue copper": 2, "Cog": 2, "Spring": 1}, "note": "your damage a second"},
+  {"make": "Float Bell", "count": 1, "at": "Workbench", "stage": 4, "needs": {"Blue copper": 2, "Fishing bait": 5}, "note": "your fishing number"},
+  {"make": "Ore Whistle", "count": 1, "at": "Workbench", "stage": 5, "needs": {"Singing nickel": 2, "Gem": 1}, "note": "the best ore within a screen"},
+  {"make": "Casting wick", "count": 5, "at": "Workbench", "stage": 2, "needs": {"Great wick": 1}, "note": "one for each cast", "waits": "step 6"},
+  {"make": "Memorial lamp", "count": 1, "at": "Workbench", "stage": 1, "needs": {"Stone": 4, "Lamp": 1}},
+  {"make": "Pipe lamp", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Lamp": 1, "Lead pipe": 1, "Oil": 2}},
+  {"make": "Tank lamp", "count": 1, "at": "Workbench", "stage": 4, "needs": {"Lamp": 1, "Riveted plate": 2}},
+  {"make": "Trouble lamp", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Lamp": 1, "Hush glass or Green bronze": 4}},
+  {"make": "Slag lamp", "count": 1, "at": "Workbench", "stage": 7, "needs": {"Lamp": 1, "White slag": 2}},
+  {"make": "Bath on Feet", "count": 1, "at": "Clock Bench", "stage": 4, "needs": {"Bath": 1, "Riveted plate": 6, "Spring": 4}},
+  {"make": "Newspaper Heron", "count": 1, "at": "Sewing Table", "stage": 5, "needs": {"Paper wing": 20, "Kite cloth": 8, "Stamp": 4}},
+  {"make": "Punched card", "count": 2, "at": "Clock Bench", "stage": 7, "needs": {"Pattern card": 1, "Thunder tin": 1}},
+  {"make": "Hand press", "count": 1, "at": "Clock Bench", "stage": 7, "needs": {"Type metal": 4, "Thunder tin": 10}}
  ]
 }

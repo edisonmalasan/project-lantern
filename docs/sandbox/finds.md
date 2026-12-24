@@ -49,9 +49,9 @@ So a fifth to a half of M.
 |---|---|---|---|---|---|---|---|
 | Lamp oil | 1 | 2 | 1 | 30 | 30 | 20 | 20 |
 | Candle wax | 1 | 2 | 1 | 15 | 15 | 10 | 10 |
-| Scrap | 1 | 3 | 1 | 25 | 15 | 0 | 0 |
+| Scrap | 1 | 3 | 1 | 25 | 16 | 0 | 0 |
 | Lamp | 1 | 1 | 1 | 10 | 10 | 15 | 15 |
-| Special shots | 2 | 4 | 1 | 5 | 10 | 25 | 25 |
+| Special shots | 2 | 4 | 1 | 5 | 9 | 25 | 25 |
 | Light | 2 | 3 | 1 | 15 | 20 | 20 | 20 |
 | Popper | 1 | 1 | 1 | 0 | 0 | 10 | 10 |
 <!-- /pots -->
@@ -73,9 +73,9 @@ So a fifth to a half of M.
 | 2 | Metal | 2 | 3 | always | 2 |
 | 2 | Metal in the first World | 1 | 2 | always | 1 |
 | 3 | Material | 3 | 5 | always | 1 |
-| 4 | Special shots | 10 | 15 | weight 12 | 1 |
+| 4 | Special shots | 10 | 15 | weight 13 | 1 |
 | 4 | Popper | 2 | 4 | weight 22 | 1 |
-| 4 | Lamp | 3 | 5 | weight 24 | 1 |
+| 4 | Lamp | 3 | 5 | weight 23 | 1 |
 | 4 | Hook | 2 | 4 | weight 22 | 1 |
 | 4 | Paper lantern | 2 | 3 | weight 20 | 1 |
 | 4 | Rest potion | 1 | 1 | weight 20 | 3 |
@@ -130,7 +130,7 @@ So a fifth to a half of M.
 | **Spare flame** | See below | 1 |
 | **Spare wick** | Light +3 for good. Two in a Small World, so 9 becomes 15 | with the Small World |
 
-**The first World has 8 chests, 6 of them ordinary.** They stand closer than elsewhere, because a small World is searched closely, and hold fewer bars. The [maker's sheet](first-world-maker.md) still says 5; the Producer has decided for 8.
+**The first World has 8 chests, 6 of them ordinary.** They stand closer than elsewhere, because a small World is searched closely, and hold fewer bars. So the [maker's sheet](first-world-maker.md) says too.
 
 ### The spare flame
 
@@ -141,10 +141,20 @@ So a fifth to a half of M.
 | **How many you can use** | 10, from 100 to 300. That is the health of [stage 8](weapons-and-rarity.md#5-numbers-from-start-to-end) |
 | **Beyond 300** | From step 8 on a further one goes into your bag, for [undo water](gear-and-growing.md#seven-upgrades-for-good). Before that it stays where it is |
 | **In the first World** | 1, surely, in a lower chamber: 120 health, as stage 2 expects |
-| **In a Small World** | **12** (a proposal for the Level Designer): Roofline 1, Under-streets 3, Deep Halls 5, High Spray 1, Low Fires 2. That is 2 more than anybody needs, so nobody has to find the last one |
+| **In a Small World** | **12 from step 3 on,** all in the layers and places that exist then and reached with that step's tools, because a World is never made again: Roofline 2, Under-streets 4, Deep Halls 6. That is 2 more than anybody needs. [Where each stands](places-two.md#ember-ore-and-the-twelve-spare-flames) is the Level Designer's |
+| **On top, in Worlds made later** | 1 in the High Spray (from step 7), 1 in the Low Fires (from step 8): 14 together. Nobody needs them for health; they are for undo water. An older World has none of these and loses nothing: it [makes a new one](gear-and-growing.md#seven-upgrades-for-good) at a Falling Hour once your health is full |
 | **Luck** | Never touches it |
 
-With 2 wicks and 12 flames, 13 of the about 27 "15 minutes" places of a Small World are left for the rare find.
+### The rare find: how many
+
+**Every Small World has 10, counted apart from the flames and the wicks.** All 10 stand in the three layers of step 3 (Roofline, Under-streets, Deep Halls), for the same reason as the 12 flames: a World is never made again. A World with five layers may have more in the other two, but never needs to. The number is a first guess, not played; the Level Designer agrees with it.
+
+| | Rare finds | Wicks | Flames | Together | One in about |
+|---|---|---|---|---|---|
+| World of step 3 (about 800,000 Blocks) | 10 | 2 | 12 | 24 | 33,000 Blocks |
+| Full Small World (about 1,200,000 Blocks) | 10 | 2 | 14 | 26 | 46,000 Blocks |
+
+So a World of step 3 is a little richer than the "15 minutes" row in [Reward per minute](world.md#8-reward-per-minute), and a full one is as that row says.
 
 ## 5. What Luck changes
 
@@ -168,21 +178,21 @@ To compare unlike things I count: a coin of the stage as it is · a material ½ 
 
 ## 7. Step 1: what two players carry home
 
-The first World has 130 to 145 pots, here 137, and 8 chests. **Apart:** each pot is broken with nobody near, so one roll. **Together:** always within 20 Blocks, so two rolls. The truth lies between. Chests give both players their own.
+The first World has 130 to 145 pots, here 137, and 8 chests. About a tenth of the pots stand on the Roofline, in the houses (counted by the Level Designer). **Apart:** each pot is broken with nobody near, so one roll. **Together:** always within 20 Blocks, so two rolls. The truth lies between. Chests give both players their own.
 
 <!-- step 1 -->
 | Thing | Two friends who make everything need | Pots, apart | Pots, together | Chests |
 |---|---|---|---|---|
 | Lamp oil | 28 | 62 | 123 | 0 |
 | Candle wax | 6 | 31 | 62 | 0 |
-| Scrap | 100 | 47 | 93 | 0 |
+| Scrap | 100 | 46 | 93 | 0 |
 | Lamp | 30 | 14 | 27 | 15 |
 | Brass bar | 40 | 0 | 0 | 23 |
-| Special shots | – | 37 | 74 | 24 |
+| Special shots | – | 35 | 71 | 26 |
 | Popper | – | 0 | 0 | 11 |
 | Hook | – | 0 | 0 | 11 |
 | Paper lantern | – | 0 | 0 | 8 |
-| Light | – | 65 | 130 | 0 |
+| Light | – | 67 | 134 | 0 |
 <!-- /step 1 -->
 
 What this shows (minutes are guesses, resting on [the gathering table](crafting-and-home.md#is-there-enough-and-how-long-does-it-take)):
@@ -196,7 +206,7 @@ What this shows (minutes are guesses, resting on [the gathering table](crafting-
 
 | Who | What |
 |---|---|
-| Level Designer | 12 spare flames in a Small World, and where. 8 chests in the first World, 6 of them ordinary. Pots counted for each layer, so that section 7 need not guess that a fifth of them stand on the Roofline |
+| Level Designer | 12 spare flames in the three layers of step 3, and 2 more later. [Rare finds](#the-rare-find-how-many): 10 in every Small World, all in the same three layers. 8 chests in the first World, 6 of them ordinary. |
 | Programmer | The tables between the marks can be read as they are. Two counts of bad luck for each character: "special, 5th" and "look, 4th" for each place |
 | UI | The pale outline of a spare flame that you have taken |
 

@@ -46,7 +46,7 @@ One Block is 1 unit ([the World](world.md)). A cell takes **6 bytes**: Block 2, 
 | Doors | Open at once on your PC, like digging |
 | Bag, chests, crafting | The Host decides each one in a single step. An item shows as "moving" until then and never leaves its place |
 
-**How much is sent.** Four players digging fast change about 36 cells a second: under 1 KB a second (worked out). Changes are bundled by chunk.
+**How much is sent.** Four players digging fast change about 36 cells a second: under 1 KB a second (worked out). Each change is sent as it happens and never held back, so that none overtakes its Chunk (#39); FishNet packs what goes out in the same tick.
 
 ## 4. Joining and moving about
 

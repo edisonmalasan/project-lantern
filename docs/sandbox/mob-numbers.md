@@ -222,6 +222,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 | Salvage Crane | Drags a crate up from the sea and drops it, 2 × 2 |
 | Oiler (**Iron Oiler**) | Its trail stays for 12 s, and its cap must be knocked off before it takes full harm: 2 hits |
 | Stilt Wheel | After the stamp a kick to the side, 3 far |
+| Strongbox Walker | Lying there, its clasp rattles and the edge of its door glows in a danger colour, **0.6 s**. Then the door flies open, 2 far: no harm of its own, but you are Open for 3 s. Step back, then hit the open door |
 | Tin Snapper (**Lamp Snapper**) | Hangs its lamp above the water as a lure; it looks like a find |
 | Frost Porter (**Black Ice Porter**) | The crate slides on for 8 Blocks |
 | Angry Gardener | Throws a pot: a root ladder grows that blocks the way for 4 s |

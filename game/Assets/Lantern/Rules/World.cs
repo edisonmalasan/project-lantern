@@ -19,6 +19,9 @@ namespace Lantern.Rules
         private readonly Block[] blocks;
         private readonly int[] versions;
 
+        // A save that has not copied everything yet.
+        private WorldMoment moment;
+
         /// <summary>A World full of air.</summary>
         public World(int width, int height)
         {
@@ -39,6 +42,10 @@ namespace Lantern.Rules
             Array.Fill(versions, 1);
         }
 
+        /// <summary>Whether the constructor would take this size.</summary>
+        internal static bool CanBe(int width, int height) => width >= 1 && width <= ushort.MaxValue
+            && height >= 1 && height <= ushort.MaxValue && (long)width * height <= MostBlocks;
+
         public bool Contains(Spot spot) => spot.X >= 0 && spot.X < Width && spot.Y >= 0 && spot.Y < Height;
 
         /// <summary>
@@ -55,8 +62,10 @@ namespace Lantern.Rules
                 int index = IndexOf(spot);
                 if (blocks[index] == value)
                     return;
+                int chunk = IndexOf(Chunk.Of(spot));
+                moment?.Keep(chunk);
                 blocks[index] = value;
-                versions[IndexOf(Chunk.Of(spot))]++;
+                versions[chunk]++;
             }
         }
 
@@ -83,8 +92,10 @@ namespace Lantern.Rules
         /// </summary>
         public byte[] Pack(Chunk chunk)
         {
-            IndexOf(chunk); // Throws outside the World, where the place would be written down as another one's.
-            return PackedChunk.Write(this, chunk);
+            int index = IndexOf(chunk); // Throws outside the World.
+            var copy = new Block[Chunk.Size * Chunk.Size];
+            CopyOut(index, copy);
+            return PackedChunk.Write(this, index, copy);
         }
 
         /// <summary>
@@ -92,6 +103,32 @@ namespace Lantern.Rules
         /// if the bytes are damaged, belong to a World of another size or were made by a newer game.
         /// </summary>
         public Chunk Unpack(byte[] packed) => PackedChunk.Read(this, packed);
+
+        /// <summary>The same, and refused in the same way too if the bytes are of another Chunk than this.</summary>
+        public void Unpack(byte[] packed, Chunk chunk) => PackedChunk.Read(this, packed, chunk);
+
+        internal int ChunkCount => versions.Length;
+        internal int VersionAt(int chunk) => versions[chunk];
+        internal Chunk ChunkAt(int chunk) => new Chunk(chunk % chunksWide, chunk / chunksWide);
+
+        /// <summary>Until it is null again, this one hears of every Chunk before it changes.</summary>
+        internal void Hold(WorldMoment by)
+        {
+            if (by != null && moment != null)
+                throw new InvalidOperationException("Another save is copying this World.");
+            moment = by;
+        }
+
+        /// <summary>The Blocks of one Chunk, row by row from below. What is outside the World is Frame.</summary>
+        internal void CopyOut(int chunk, Block[] into)
+        {
+            Spot corner = ChunkAt(chunk).Corner;
+            int wide = Math.Min(Chunk.Size, Width - corner.X), high = Math.Min(Chunk.Size, Height - corner.Y);
+            if (wide < Chunk.Size || high < Chunk.Size)
+                Array.Fill(into, new Block(BlockKind.Frame));
+            for (int y = 0; y < high; y++)
+                Array.Copy(blocks, (corner.Y + y) * Width + corner.X, into, y * Chunk.Size, wide);
+        }
 
         private int IndexOf(Spot spot) => spot.Y * Width + spot.X;
 

@@ -168,6 +168,7 @@ The old sheet said "ground line at y = top − 8". **The street stays where it i
 | High places | Brass Contrary's roofs, the Great Clock, the towers, Drifting Roofs: hollows in the rock, at their own places |
 | Shafts | 5 wide, a platform every third row: one under each tower, one to Brass Contrary (the Windy Roofs' slate lines its hollow), the lift's to the Great Clock, one to the new ground 100 columns from the start |
 | Weather | the gallery is indoors. Rain, wind and falling lights happen on the new ground only |
+| Spare flame 13 | in the Windy Roofs' hollow |
 | Checks | C10, C11 stay (the street is the same). **C39** stays, through the shaft. **C51** new: between y 474 and 591 there is no air outside places and shafts |
 
 **This replaces** what [places, part two](places-two.md#5-the-five-seed-pairs) said about hollows with their tops at the ground.
@@ -182,6 +183,7 @@ The old sheet said "ground line at y = top − 8". **The street stays where it i
 | Back up | from the Low Fires, a ladder of platforms to the street every 100 columns. And holding Heal takes you to your lamp, as always |
 | Ways to places | every door gets a bridge, 2 thick, to the nearest way |
 | Ores | the same amounts, put into what is kept |
+| Spare flames 3 to 12 | each keeps its nook: a floor 2 thick and a way to it, like a chamber |
 | Checks | C08 and C14 stay. **C52** new: every door and chamber floor a round trip without digging, and a way back up from every 100 columns of the Low Fires |
 
 ### Springy
