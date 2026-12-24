@@ -237,9 +237,9 @@ Gentle, a Steady Hand and Armour all make hits that cost less than a flame.
 +--------------------------------------------------------------+
 ```
 
-- 8 across and 5 down, plus the 8 of the quick bar. Coins take no place. Blocks and materials stack to 999.
+- 8 across and 5 down, plus the 8 of the quick bar. Coins take no place. Blocks, materials and special shots stack to 999, everything else that is the same in every way to 99.
 - **Place 1 is always your tools.** Pick, axe and hammer are worn, like gear, and the right one comes out for what you point at. So three tools cost one place, and nobody asks "where is my axe?".
-- `*` is a favourite: it is never sorted, stored, sold, used for crafting or thrown away.
+- `*` is a favourite: it is never sorted, stored, sold, used for crafting or thrown away. Placing, eating or throwing it from your hand does use it up.
 - Moving things: click or A picks up, click or A puts down. Right click or X takes half. Shift and click, or RT, sends it to the other side (chest, gear or bag). F or Y marks a favourite. LB and RB turn the pages.
 
 ### Gear
