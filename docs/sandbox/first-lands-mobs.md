@@ -16,7 +16,7 @@ The rules for every Mob hold: [three signs before an attack, touching does not h
 | 34 | **Seven Coats** | day | walk, rush | 80 (8) | 26 | 3 × 1.9 | 3 | 0.7 | 2.5, fallen apart | 14 | Rushes 10 at 12 |
 | 35 | **Still Coming** | night | walk, throw | 80 (8) | 13, 26 or heavy 52 | 2 × 1.9 | 2.5 | 0.8; heavy 1.0 | 2.0, empty | 14 | Two balls, 0.4 s apart, 10 far at 10 |
 | 36 | **Nine Breaths** | night, snowfall | dig | 80 (8) | heavy 52 | 6 × 1 | 5, in snow | 0.9 | 2.5, on top | warmth, 16 | Bursts 3 high, 4 wide |
-| 37 | **Icicle Bat** | below | **hangs**, falls, fly | 20 (2) | 26 | 0.6 × 1.2; open 1.6 × 0.8 | 6, flying | 0.6 | 2.0, stuck | 1.5 to each side, 12 down | Falls at 20 |
+| 37 | **Umbrella Bat** | below | **hangs**, falls, fly | 20 (2) | 26 | 0.6 × 1.2; open 1.6 × 0.8 | 6, flying | 0.6 | 2.0, stuck | 1.5 to each side, 12 down | Falls at 20 |
 | 38 | **Summer Beetle** | rare, below | **climb** | 20 (2) | none | 1 × 0.8 | 3; frightened 6 | – | – | 8 | None |
 | 39 | **Sand Gulp** | day, night, below | hop | 40 (4) | 26 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
 | 40 | **Kind Shade** | day | walk, fly | 80 (8) | heavy 52 | 1.6 × 4 | 4; flying 7 | 0.9 | 2.0, head down | who is hurt, 24 | Beak straight down, 1 wide |
@@ -43,7 +43,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 |---|---|---|
 | Whitewood | day | Frost Gulp 60, Seven Coats 40 |
 | Whitewood | night | Frost Gulp 30, Still Coming 40, Nine Breaths 30 |
-| Whitewood | below | Icicle Bat 60, Frost Gulp 40 |
+| Whitewood | below | Umbrella Bat 60, Frost Gulp 40 |
 | Whitewood | rare | Summer Beetle: below |
 | Singing Dunes | day | Sand Gulp 70, Kind Shade 30 |
 | Singing Dunes | night | Sand Gulp 25, Nobody's Tracks 40, Pantomime Camel 35 |
@@ -118,7 +118,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Best answer | Put a lamp down, step 3 aside, wait |
 | Drops | 2 to 4 white hide. 1 in 3: a claw. Special: *Hold Your Breath,* 1 in 25 (to wear: standing still, you are not warm for it nor seen by others beyond 6) |
 
-### Icicle Bat
+### Umbrella Bat
 
 | Question | Answer |
 |---|---|
@@ -296,7 +296,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | Seven Coats | One jumps, the other waits where it falls apart |
 | Still Coming | One goes near so that its balls stay small, the other hits its back |
 | Nine Breaths | **One holds a lamp on planks, the other stands beside the snow** |
-| Icicle Bat | One sets it off, both climb on it |
+| Umbrella Bat | One sets it off, both climb on it |
 | Sand Gulp | One hits, the other runs after the flag |
 | Kind Shade | The hurt one stands at the edge, the other waits for the head |
 | Nobody's Tracks | Back to back on three Blocks |
@@ -313,7 +313,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | New | For whom | Size (guess) |
 |---|---|---|
 | **Slide** of a Mob on ice; strips of ice for a time | Frost Gulp, all on feet | small |
-| **Hang and fall;** hook and step for a time | Icicle Bat, Cave Gulp, Nine Hundred Years | small |
+| **Hang and fall;** hook and step for a time | Umbrella Bat, Cave Gulp, Nine Hundred Years | small |
 | **Climb** along floor, wall, ceiling | Summer Beetle, Nine Hundred Years | middle |
 | **Warmth** in place of sound | Nine Breaths | small: the Silt Diver's code with another target |
 | **A body only for a while** | Nobody's Tracks, Sand Gulp, Scatter Stone | small, needed by many later |
@@ -323,7 +323,7 @@ Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They mo
 | A second shape at a share of health | Seven Coats, Pantomime Camel, Stone Beard, Loose End | small. Write it once |
 | Things that stay for seconds and hold you | ball, stuck bat | small. At most 12 near a player |
 
-**In this order:** Seven Coats and Loose End (walk), Nine Breaths (dig), Frost Gulp and Sand Gulp (hop), Pantomime Camel, Nobody's Tracks, then Icicle Bat, Cave Gulp and Nine Hundred Years, then what flies, last the climber.
+**In this order:** Seven Coats and Loose End (walk), Nine Breaths (dig), Frost Gulp and Sand Gulp (hop), Pantomime Camel, Nobody's Tracks, then Umbrella Bat, Cave Gulp and Nine Hundred Years, then what flies, last the climber.
 
 **On two PCs** the Host decides beginning, end and place of every leap, throw, fall and ring, as in [the Meadow](meadow-mobs.md#what-it-needs-in-the-rules). The noose and the thread in the crab move a player: the Host asks that player's own PC.
 

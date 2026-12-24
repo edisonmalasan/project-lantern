@@ -92,7 +92,7 @@ These add to the [World sheet](world.md)'s seven rules (section 9): the frame ca
 | Overdue | Different weapons in your bag | Stamp | The shelves are its walls, and they move |
 | Long Patience | Steps fixed **to its body** | Steam fills any hole | You win only by climbing |
 | Brass Contrary | Shelters against the wind | Dive | A shelter lasts one Dive |
-| Tall Goodnight | More lamps, further apart | Cone: reaches down any shaft | The dark puts out your lamps one by one |
+| Tall Goodnight | A wall of 2 Blocks beside each lamp | Claw: along the ground, through every wall you built | It puts out your lamps one by one, and hunts whoever is in the dark |
 | The Two Who Went Up | Little: **they build and dig too** | Tripwire: their thread cuts through | They dig you out |
 | The Keeper | Nothing for long | Once More | The room goes back to how it was a minute ago |
 
@@ -230,14 +230,9 @@ By the Game Designer, 2026-12-24. First guesses. **One rule instead of a list: a
 
 So a plan is about half the hunt, and it is sure. The World Event **Late Fees** gives such a plan too, 1 in 4.
 
-### Tall Goodnight · stage 6 · 7,600 health
+### Tall Goodnight
 
-As in the boss plan, with these changes:
-
-- **Place:** the Dark Square, dead lamps in rows. No four rooms any more, so it costs less.
-- **New with Blocks:** your lamps are your ground. It puts out one after another, and you light them again or place new ones. If all are dark, it hunts you alone until somebody lights one. A lamp in a tight shaft does not help: the Cone comes down the shaft.
-- **Thread:** a lamp you hold cannot be put out.
-- **You get:** the Tall Light, or the choice between two Tunings once you have it, and *Night Cap*, an Accessory: Mobs of the Dim see you only half as far.
+Stage 3 now, in the dark wood of the Long Meadow, with a new body, new attacks and new numbers: [its fight](boss-fights-meadow.md). It gives *Night Cap*, an Accessory: Mobs of the Dim see you only half as far. The Tall Light belongs to the lighthouse at the Shores.
 
 **Not designed on purpose:** bosses for the Star Machine, the Glasshouse and the Foundry. They are good places, but I have no idea for them yet that is as good as these four. The Level Designer's three mini bosses hold those places until then.
 
@@ -607,9 +602,6 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 | Wrong Number | Putting You Through | 0.9 | heavy 164 | An arm 3 wide comes 10 far out of the twin mouth in 0.3 s | 1.2, the arm |
 | Wrong Number | Hold the Line | 2.0 | 82 | The whole room, through every Block, for 0.5 s | 1.5 |
 | Wrong Number | Crossed Lines | 0.8 | 41 | Only for whoever is halfway through a mouth | 1.0 |
-| Tall Goodnight | Cone | 1.0 | 82 | 3 wide. The shadow follows at 6 a second and stands still for the last 0.4 s | 1.5 |
-| Tall Goodnight | Reach | 0.8 | 82 | The pole, 14 long and 1 high, in 0.4 s | 1.0 |
-| Tall Goodnight | Big Breath | 1.2 | 41 | 16 far. Puts out lamps and pushes you 8 Blocks | 1.5 |
 | Late Bloomer | Shoot | 1.0 | 100 | Grows 6 a second, 2 thick, at most 40 long; thorns 4 around its tip for 1.5 s | 6.0, the flower |
 | Late Bloomer | Pollen | 1.0 | none | Slow for 4 s. Falls 6 a second in the whole hall, for 3 s | 1.0 |
 | Late Bloomer | Roots | 0.8 | 50 | Three, each comes up 3 high and 1 wide, then drinks | 1.0 |
@@ -627,7 +619,6 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 | **Follow the Pattern** | 7,600 health. One beat is 1.2 s, so ten beats are 12 s. Holes in a row: 2 on the first card, 3 on the second, 4 on the third, **and a free lane is never more than two lanes away** (8 Blocks, 0.9 s). A needle bends on a Firm Block: 6 s in reach, alone 9 s. Your blows go on bent needles and on the reader, 56 for each hole you punch |
 | **Stop Press** | 7,600 health. A Block under the plate breaks after 3 s, a Hard one after 9 s. The plate is crooked when one side of what carries it is 3 higher: the works are open for 8 s, and 1 s more for each further Block, 12 s at most. A pull at the upper edge: 2 s more. The floor has filled in 2 s after the plate went up |
 | **Wrong Number** | 7,600 health. Eight mouths, **always three cords, so two mouths have none:** one among the left four, one among the right four, never the two in the middle side by side. Crossed Lines at least every 14 s. A slap from its own arm takes 380 (a twentieth) and stuns it for 4 s. A plug you carried stays for 10 s, alone until the next Crossed Lines |
-| **Tall Goodnight** | 7,600 health, the Cone 1,900. Walks 4 a second, 7 when all lamps are out, and then only after one player. A lamp you light: stunned for 3 s, each lamp once in 15 s. Alone a lamp stays lit for 6 s without you. Held in the Cone: 3 s, or three blows of a friend; alone it never holds you. **Whoever hangs from a lamp they hold is neither pushed nor hurt by the Big Breath** |
 | **Late Bloomer** | 11,000 health. At most 3 shoots at once. The flower opens at the lamp and stays 6 s. A root: 390 health, or one cut with the pick; while it drinks, the bloom heals 10 a second for each root; it grows again after 30 s. The hall has two stone roofs, 6 wide, one near each side. A lamp counts by its circle of light, your own Light too |
 | **The One That Got Away** | 22,000 health. Taut: more than 5 of the line out, and you pull away from it; then blows count double. Slack: it heals 40 a second. A post on the shore slows it by a third for 4 s, then the post breaks. Below 20 deep there is 10 s of air. No weapon is lost in the water |
 

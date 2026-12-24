@@ -182,13 +182,13 @@ You have walked past it three times: a thick old hedge across the meadow, 12 lon
 | | |
 |---|---|
 | **Made of** | Hawthorn, bramble and briar, woven over a low mossy body. Birds' nests in it, a lost ball, a kite. **The gate is in the middle of its side.** For a nose a hazelnut, always wet |
-| **Outline** | Lying: a hedge. Walking: a hedge with a snout and eight short feet. Rolled up: **a wheel of thorns, 5 high** |
+| **Outline** | Lying: a hedge. Walking: a hedge with a snout and eight short feet. Over you: **a garden arch of thorns, 5 high** |
 | **Entrance** | The gate clicks shut behind you. All the birds fly out of the hedge at once. Then the hedge breathes in |
 | **Its own move** | **It lays itself round you in a ring, nose to tail, and the ring is the arena.** It draws tighter, thorns inwards, 1.2 s of warning by creaking twigs. The only way out is the gate |
-| The other two | *Rolls,* 0.9 s of warning, right across the meadow at 9 a second; a wall of 2 Blocks or a gap of 3 stops it, and it lies on its back. *Shakes,* 0.7 s: thorns fly out in a fan, and where they stick you can hang the thread |
-| **Shows its fight** | *Hurts:* thorns. *Weak:* the mossy belly, when it lies on its back; and the gate: behind it there are no thorns. *Use:* walls, pits, the gate |
+| The other two | *Comes down:* it stands over you like a garden arch and falls flat, 1 s of warning; a post of 2 Blocks props it up. *Shakes,* 0.7 s: thorns fly out in a fan, and where they stick you can hang the thread. **The whole fight, with its numbers:** [here](boss-fights-meadow.md) |
+| **Shows its fight** | *Hurts:* thorns. *Weak:* the mossy belly, when it hangs on a post or has tied itself in a knot; and the gate: behind it there are no thorns. *Use:* a post, a hole, the gate |
 | **With a friend** | **One holds the gate open with the thread, the other goes in and out.** Alone the gate opens for 1.5 s at a time, after a hit on the latch |
-| **Changes** | At two thirds the leaves are gone and you see twigs; at one third the thorns are thin and the nests show. It rolls more carefully now |
+| **Changes** | At two thirds the leaves are gone and you see twigs; at one third the thorns are thin and the nests show. It treads more carefully now |
 | **End** | It uncurls, looks at you, yawns and lies down again across the meadow, **with the gate open.** From then on it is a hedge that flowers, and the birds come back. It wakes again on another day when somebody slams the gate |
 | **Joke** | A letter for it has been stuck in the gate for years |
 | **Only it gives** | *Hedge Seed:* put it down, and in 2 s a hedge grows, 3 high and 1 wide. It holds the thread, and Mobs go round it. Only one of yours stands at a time, and the seed comes back. 1 in 4, certain at the 8th, as for other mini bosses |
@@ -218,7 +218,7 @@ You have walked past it three times: a thick old hedge across the meadow, 12 lon
 
 *A dead tree that is an owl, and wears every lamp it ever put out.*
 
-Rules as [designed](bosses-and-their-weapons.md#tall-goodnight--stage-6--7600-health): hunts in the dark, puts out lamps, a lamp you hold with the thread it cannot put out. The place is now the dark wood behind the Meadow.
+**The whole fight, with its numbers for stage 3:** [here](boss-fights-meadow.md). It hunts in the dark, puts out lamps, and a lamp you hold with the thread it cannot put out. The place is the dark wood behind the Meadow.
 
 | | |
 |---|---|
@@ -232,13 +232,11 @@ Rules as [designed](bosses-and-their-weapons.md#tall-goodnight--stage-6--7600-he
 | **End** | The last flame goes home. It sits down on a hill, shuts one eye, then the other. All lamps in the wood are lit. From then on a tree stands there that snores |
 | **Joke** | With each lamp it says it, very softly and quite kindly: *goodnight.* The last time it says it to itself |
 
-**Still to do:** it moves from stage 6 to 3, so its health and damage must be worked out anew before it is built. The old numbers do not hold.
-
 ## Boss: Nobody Home
 
 *A cottage that behaves like a stray dog, and you are inside it.*
 
-The fight stays as [designed](bosses-and-their-weapons.md#nobody-home--stage-1--the-early-surprise--700-health): a still room, three attacks, and two ways to win: hit the stove, or make it a home. **The two bird's legs are gone:** a hut on bird's legs belongs to an old tale, and everybody would say so. Now it is a dog in all it does, and a house in every part.
+The fight, with what changes at half its anger, [is here](boss-fights-meadow.md). It stays as [designed](bosses-and-their-weapons.md#nobody-home--stage-1--the-early-surprise--700-health): a still room, three attacks, and two ways to win: hit the stove, or make it a home. **The two bird's legs are gone:** a hut on bird's legs belongs to an old tale, and everybody would say so. Now it is a dog in all it does, and a house in every part.
 
 | | |
 |---|---|

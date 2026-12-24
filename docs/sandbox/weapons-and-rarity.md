@@ -278,7 +278,7 @@ Weapons without a number stand in [gear](gear-and-growing.md#weapons-of-kinds-th
 - **Thread or friend:** a gale from the jar lifts a friend and turns their swing into a flight.
 - **Show a friend because** you carried a gale home from the other end of the World.
 
-**28. Tall Light** · Striking · stage 6 · Tall Goodnight
+**28. Tall Light** · Striking · stage 6 · the lighthouse at the Shores
 - **See and feel:** your own lamp opens and a long white beam swings slowly round you, like a lighthouse. Low humming.
 - **Trick:** every Light fed to it makes it turn faster. While it turns you can only walk.
 - **Thread or friend:** a friend passing you Light keeps it turning. Or they carry you.
