@@ -71,15 +71,18 @@ namespace Lantern.Rules
             && Math.Abs(body.Y - Middle(player.Y, ScreenHeight, world.Height)) < ScreenHeight / 2 + spare + body.Height / 2;
 
         /// <summary>
-        /// Whether a new Mob may appear at this Spot: as MayComeAt says, and on ground it can stand on, with room for
-        /// its body. For a Mob that does not walk the Spot is the pipe mouth it looks out of, which must not be shut.
+        /// Whether a new Mob that walks may appear at this Spot: as MayComeAt says, and on ground it can stand on, with
+        /// room for its body. A Downpipe does not come at a Spot but by a mouth.
         /// </summary>
         public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
             IEnumerable<Body> mobs, IEnumerable<Spot> lamps) =>
             mob.Walks && MobWalking.CanStand(world, mob, at) && MayComeAt(world, mob.BodyAt(at), players, mobs, lamps);
 
+        /// <summary>Whether a Downpipe may come into the pipes by this mouth: as MayComeAt says, and the mouth is not shut.</summary>
         public static bool MayAppear(World world, PipeMouth mouth, IReadOnlyList<PlayerThere> players,
-            IEnumerable<Body> mobs, IEnumerable<Spot> lamps) => false;
+            IEnumerable<Body> mobs, IEnumerable<Spot> lamps) =>
+            !PipeMouths.IsShut(world, mouth)
+            && MayComeAt(world, Mob.Of(MobKind.Downpipe).BodyAt(mouth.At), players, mobs, lamps);
 
         /// <summary>
         /// Whether, as far as players, lamps and other Mobs go, a new one may appear with this body. mobs are all

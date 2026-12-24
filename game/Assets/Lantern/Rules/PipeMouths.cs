@@ -12,7 +12,7 @@ namespace Lantern.Rules
         public PipeMouth(Spot at, bool looksRight)
         {
             At = at;
-            Front = at;
+            Front = new Spot(at.X + (looksRight ? 1 : -1), at.Y);
         }
 
         public bool LooksRight => Front.X > At.X;
@@ -27,11 +27,36 @@ namespace Lantern.Rules
         /// <summary>No way from mouth to mouth takes less, in seconds.</summary>
         public const float ShortestWay = 0.5f;
 
-        public static IReadOnlyList<PipeMouth[]> GroupsIn(WorldPlan plan) => new List<PipeMouth[]>();
+        /// <summary>
+        /// The mouths of a World, those of one chamber together: each group has one Downpipe. Which way a mouth looks
+        /// comes from the Plan, so it stays right when the wall behind it is dug away.
+        /// </summary>
+        public static IReadOnlyList<PipeMouth[]> GroupsIn(WorldPlan plan)
+        {
+            var groups = new List<PipeMouth[]>();
+            foreach (Chamber chamber in plan.Chambers)
+            {
+                var mouths = new List<PipeMouth>();
+                // A mouth lies in a side column of its chamber, or one further out, in a notch of the wall.
+                foreach (Find find in plan.Finds)
+                    if (find.Kind == FindKind.PipeMouth && chamber.Inside.Around(1).Contains(find.Spot))
+                        mouths.Add(new PipeMouth(find.Spot, find.Spot.X <= chamber.Inside.X));
+                if (mouths.Count > 0)
+                    groups.Add(mouths.ToArray());
+            }
+            return groups;
+        }
 
-        public static bool IsShut(World world, PipeMouth mouth) => world[mouth.At].IsSolid;
+        /// <summary>A Block in the Spot of a mouth, or right in front of it, shuts it. What one passes through does not.</summary>
+        public static bool IsShut(World world, PipeMouth mouth) => world[mouth.At].IsSolid || world[mouth.Front].IsSolid;
 
-        public static Body LeaningOut(PipeMouth mouth) => default;
+        /// <summary>
+        /// What can be hit of a Downpipe that leans out of this mouth: 2 wide and 1 high, from the wall outwards. It
+        /// leans out from the start of its warning to the end of its rest. For that long give this to Placing as one of
+        /// the others, so that nobody places a Block in either Spot.
+        /// </summary>
+        public static Body LeaningOut(PipeMouth mouth) =>
+            new Body((mouth.At.X + mouth.Front.X + 1) / 2f, mouth.At.Y + 0.5f, 2, 1);
 
         /// <summary>
         /// The mouth it looks out of next: the free one nearest to the player, but not the last one again while
