@@ -228,7 +228,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 | Kite Warden | A second, small kite that comes 1 s later |
 | Hush Figure | Two hold hands: both must be in the light |
 | Scaler, Hinge Hound | Lets a bucket fall first · Bounds twice |
-| Furnace Cook (**Overwound Cook**, in the Hurry) | Pours to both sides |
+| Furnace Cook (**Hurried Cook**, in the Hurry) | Pours to both sides |
 
 | Mob | Always | Second thing | Special thing, odds |
 |---|---|---|---|
@@ -251,7 +251,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Night Clerk** | 7 | 7 | usual | 390 | 100 | 0.6 | 1.4 | 5 | Reads out who you are, then strikes your name from the list with a pen, 4 far | Put your lamp away: he cannot read, and looks for his glasses for 3 s |
+| **Night Clerk** | 7 | 7 | usual | 390 | 100 | 0.6 | 1.4 | 5 | Reads out who you are, then crosses your name off the list with a pen, 4 far | Put your lamp away: he cannot read, and looks for his glasses for 3 s |
 | **Runaway Ladder** | 7 | 7 | large | 780 | heavy 200 | 0.9 | 2.2 | 3; rushes at 15 | Rolls along the shelves on its rail, 14 far, and rakes everything | Climb it. It brings you to the top shelf |
 | **Loose Pages** | 7 | 7 | swarm | 98 | 100 | 0.6 | 1.2 | 7, floating | Eight pages. When they have gathered into a book, it snaps shut, 3 far | Hit one early, and the book has a gap: stand there |
 | **Ink Blot** | 7 | 7 | small | 195 | 50 | 0.7 | 1.8 | 6, along any surface | Runs up you: Faint, and your Light does not fill for 4 s | A lit lamp dries it: half as fast, twice the harm |
@@ -310,10 +310,10 @@ Visitors drop what they drop at home, their special thing twice as often.
 
 | Mob | Step | Stage | Size | Health | Hit | Warning, s | Rest, s | Speed | Its attack | Best answer |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Beadle** | 8 | 8 | usual | 550 | 120 | 0.7 | 1.4 | 4 | Steel. Keeps you off with a pole, 4 far | Inside the pole he is helpless |
+| **Pole Guard** | 8 | 8 | usual | 550 | 120 | 0.7 | 1.4 | 4 | Steel. Keeps you off with a pole, 4 far | Inside the pole he is helpless |
 | **Cannonball Dancer** | 8 | 8 | large | 1,100 | heavy 240 | 0.9 | 2.0 | 8, on her ball | Steel. Rolls 12 along the ledge | Hit the ball away from under her |
 | **Boxer on a spring** | 8 | 8 | small | 275 | 120 | 0.5 | 1.0 | rooted; leaps 6 | Steel. Two quick blows, 2 far | After the second he wobbles |
-| **Skeet** | 8 | 8 | swarm | 138 | 120 | 0.6 | 1.0 | 12, in an arc | Shot. Flies out in pairs and bursts, 2 around it | Shoot where it will be |
+| **Clay Bird** | 8 | 8 | swarm | 138 | 120 | 0.6 | 1.0 | 12, in an arc | Shot. Flies out in pairs and bursts, 2 around it | Shoot where it will be |
 | **Weather Hen** | 8 | 8 | usual | 550 | 120 | 0.8 | 1.8 | rooted, turns | Shot. A gust and a feather, 18 far, always with the wind | From the side the tail points to |
 | **Glass Rider** | 8 | 8 | usual | 550 | heavy 240 | 0.9 | 2.0 | 6; rushes at 16 | Shot. Lance down, across from island to island | He shines before he comes. One shot in the glass horse, and he walks |
 | **Snuffer** | 8 | 8 | usual | 550 | 60 | 0.8 | 1.6 | 4 | Spark. A little hat on a stick, 3 far: takes 3 Light from you | Give it a flame on the wall to put out |
@@ -400,7 +400,7 @@ Three of the twelve are offered to each player, never one they have. The *Loyalt
 
 | Rewards by floor | |
 |---|---|
-| 7, 13, 20 | What the three carry, and 1, 1 and 2 half an hour |
+| 7, 13, 20 | What the three carry, and *Half an hour*: 1, 1 and 2 |
 | Every 5th | A piece of furniture of a floor you were on |
 | The roof | The *Loyalty Card*; later 1 hour |
 

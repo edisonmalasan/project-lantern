@@ -586,8 +586,8 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 
 | Quarter | Class | What the place is like | The tower's way | Three Mobs of its own |
 |---|---|---|---|---|
-| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Beadles with poles, Cannonball Dancers, Boxers on springs |
-| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Skeets, Weather Hens, Glass Riders |
+| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Pole Guards, Cannonball Dancers, Boxers on springs |
+| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Clay Birds, Weather Hens, Glass Riders |
 | **Third Quarter** | Spark | Dark, without lamps. Your Light fills twice as fast, and shines twice as far | With Light, or in the light of your lamp | Snuffers, Smoke Rings, Dim Bulbs |
 | **On the Hour** | Flock | You get 3 more helper keys. The Mobs go for your helpers first | By helpers, traps, props and friends' pulls | Dog Catchers, Magnets, Brass Nannies |
 
