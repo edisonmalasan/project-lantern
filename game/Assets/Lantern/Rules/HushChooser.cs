@@ -56,16 +56,19 @@ namespace Lantern.Rules
             snareFrom = now + Hush.FirstSnare;
         }
 
-        /// <summary>players are all in this fight. Null if nobody of them stands.</summary>
+        /// <summary>
+        /// players are all in this fight, wherever they are. Who stands outside his place is no target and no help. Null if
+        /// nobody stands in it.
+        /// </summary>
         public (HushMove Move, int Target)? Next(double now, bool isClapperBroken, IReadOnlyList<BossPlayer> players)
         {
-            List<BossPlayer> standing = players.Where(player => !player.IsDown).ToList();
+            List<BossPlayer> standing = players.Where(player => !player.IsDown && hall.Holds(player.Body)).ToList();
             if (standing.Count == 0)
                 return null;
 
             HushMove move = standing.Exists(player => hall.IsInDoorway(player.Body))
                 ? HushMove.Toll
-                : Any(isClapperBroken, now >= snareFrom && standing.Count >= 2 && standing.Count == players.Count);
+                : Any(isClapperBroken, now >= snareFrom && standing.Count >= 2 && !players.Any(player => player.IsDown));
             beforeLast = last;
             last = move;
             if (move == HushMove.Snare)

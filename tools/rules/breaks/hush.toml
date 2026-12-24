@@ -521,7 +521,7 @@ new = ''
 [[break]]
 name = "a Snare while a friend is down"
 file = "game/Assets/Lantern/Rules/HushChooser.cs"
-old = ' && standing.Count == players.Count'
+old = ' && !players.Any(player => player.IsDown)'
 new = ''
 
 [[break]]
@@ -792,3 +792,21 @@ name = "open cards are not read again"
 file = "game/Assets/Lantern/Rules/BossGifts.cs"
 old = 'this.cards = cards.ToArray()'
 new = 'this.cards = new ItemKind[0]'
+
+[[break]]
+name = "a wave stops at what he broke on his way"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'broken = Shattered(world, 0, Lands)'
+new = 'broken = Shattered(world, Hush.SlamWarning, Lands)'
+
+[[break]]
+name = "a wave stops at what he broke in his fall"
+file = "game/Assets/Lantern/Rules/HushAttack.cs"
+old = 'broken = Shattered(world, 0, Lands)'
+new = 'broken = Shattered(world, 0, Hush.SlamWarning)'
+
+[[break]]
+name = "he aims at who stepped out"
+file = "game/Assets/Lantern/Rules/HushChooser.cs"
+old = ' && hall.Holds(player.Body)).ToList()'
+new = ').ToList()'

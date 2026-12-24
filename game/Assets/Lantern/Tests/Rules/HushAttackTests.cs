@@ -129,6 +129,34 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((30.9f, 35f), Ends(SlamAt(world, 30).WayOf(1)));
         }
 
+        // On his way to the strike he breaks rows 16 to 19 of it, and a wave goes through there.
+        [Test]
+        public void AWallHeHasFlownThroughDoesNotEndAWave()
+        {
+            World world = Wall(HushPlace.Built(), 25);
+
+            var slam = new HushSlam(world, Hall, 20, 34);
+
+            Assert.AreEqual(16, GroundAt(slam, 0, 25));
+            Assert.AreEqual((16f, 33.1f), Ends(slam.WayOf(0)));
+        }
+
+        [Test]
+        public void AWaveRunsOnWhatIsLeftWhenHeLands([ValueSource(nameof(Seeds))] int seed)
+        {
+            var random = new Random(seed);
+            World world = Wall(Wall(Wild(random), random.Next(16, 44)), random.Next(16, 44));
+            float from = random.Next(18, 42), target = random.Next(18, 42);
+            var slam = new HushSlam(world, Hall, from, target);
+
+            foreach (Spot spot in slam.Shattered(world, 0, slam.Lands))
+                world[spot] = world[spot].Dug();
+
+            var after = new HushSlam(world, Hall, from, target);
+            CollectionAssert.AreEqual(after.WayOf(0), slam.WayOf(0));
+            CollectionAssert.AreEqual(after.WayOf(1), slam.WayOf(1));
+        }
+
         // ---- A trench does not save anybody
 
         [Test]
@@ -418,6 +446,14 @@ namespace Lantern.Tests.Rules
         // ---- Helpers
 
         private static HushSlam SlamAt(World world, float x) => new HushSlam(world, Hall, x, x);
+
+        /// <summary>Somebody closed the hall here, from its floor to its ceiling.</summary>
+        private static World Wall(World world, int x)
+        {
+            for (int y = 11; y <= 23; y++)
+                world.Placed(x, y);
+            return world;
+        }
 
         /// <summary>Steps, slopes, holes and buildings all over the hall.</summary>
         private static World Wild(Random random)
