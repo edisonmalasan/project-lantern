@@ -8,7 +8,7 @@ About 700 health, the same for one player and for four. Step 2, deep in the Cave
 
 **The fight in one sentence:** it swims in rock like a fish in the sea, and you dig its sea away.
 
-**Its place.** A cave with rock all round, 36 wide and 20 high altogether, and at least half of that is natural stone: a pillar in the middle, thick walls, a floor 5 deep. The World maker looks for such a place and sets the vein there. Outside it is the frame. When it wakes again, the rock is whole.
+**Its place.** A cave with rock all round, 36 wide and 20 high altogether, and at least half of that is natural stone: a pillar in the middle, thick walls, a floor 5 deep. **It is ordinary stone, also where hard stone lies all round:** its warmth has made the rock brittle, and every pick can dig here. The World maker looks for such a place and sets the vein there. Outside it is the frame. When it wakes again, the rock is whole.
 
 | Attack | You see before | What happens | The answer |
 |---|---|---|---|

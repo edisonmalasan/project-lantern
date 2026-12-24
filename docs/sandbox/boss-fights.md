@@ -90,7 +90,7 @@ At three quarters, half and a quarter of his health a thing bulges out of his si
 
 **He stops waiting for your hole. He takes a bite out of the green,** 5 × 5, and his next *Pour* goes there: a ball, on his own terms. So now you dig against him:
 
-- spoil his hole: one Block in it, or two strokes at the edge, and it is another shape;
+- spoil his hole: one Block in it, and the ball limps; two strokes at the edge, so that it is 7 wide, and it is no ball any more;
 - or have one ready that is nearer to him.
 
 And from now on he *Slurps*.
@@ -130,7 +130,11 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 | Great-Uncle Gulp | Slurp, below half | 1.2 | 26 | Draws in from 10 in front at 3 a second, for 1.5 s. Caught within 1.5 of him | 1.0; 2.0 if somebody is pulled out |
 
 - **As three** each has a third of the health that is left, and what they lose he has lost. When 20 s are over, those that are left run together.
-- **A hole counts** if at least two thirds of it are free of Blocks. It need not be neat: what decides is its widest and its deepest place.
+- **How big a hole is:** the box round all that his water reaches from its mouth, at its widest and at its deepest. It is neat enough if two thirds of that box are free. **If not** (a long tunnel leads out of the tower, say), **he stops there all the same and comes out as a hill.** He never runs on to a farther hole.
+- **What is like nothing in the table** (4 × 3, say) makes a hill too.
+- **A ball:** 4 to 6 wide and 4 to 6 deep, not exactly as deep as wide.
+- **A notch** is only a Block that a player put into the hole. A corner never dug out is none, nor Blocks that only line the hole, nor a Platform. A whole row of Blocks on the bottom changes the size instead.
+- **Three little ones:** the nearest hole decides. Only if it alone would make a hill, and two more of at least 2 × 2 lie near (12 columns from the first edge to the last), he comes out as three. A tower with two small holes behind it stays a tower.
 - **The ball rolls over a hole less than 4 wide.** You can sit in one, 2 deep. The next *Pour* finds you there.
 - **Setting takes 2 s,** 3 s if somebody holds a thread on him meanwhile.
 - **Time:** 2.3 minutes alone, 1.5 with friends ([the balance](balance.md)); somebody still learning 3.8.
