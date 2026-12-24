@@ -15,7 +15,7 @@ namespace Lantern.Rules
         NotCarried = 3,
         TooOften = 4,
         TooFar = 5,
-        /// <summary>A flame cannot stick there, as the Host sees the World.</summary>
+        /// <summary>A flame cannot stick there, or no box stood there yet, as the Host has it.</summary>
         NothingThere = 6,
         /// <summary>A bat that came too long after its time, or after another had the stone.</summary>
         TooLate = 7,
@@ -186,7 +186,9 @@ namespace Lantern.Rules
             return HitRefusal.None;
         }
 
-        /// <summary>The player has left. If they come back, their uses are counted from the start again.</summary>
+        /// <summary>
+        /// The player has left. If they come back, their uses are counted from the start again. A box's sulk goes on.
+        /// </summary>
         public void Forget(int player)
         {
             attackers.Remove(player);

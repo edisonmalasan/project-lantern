@@ -46,25 +46,32 @@ namespace Lantern.Rules
         private const float OnIt = 0.1f, Rising = 0.01f;
         private const double Same = 1e-6;
 
-        private double sulksUntil = double.NegativeInfinity;
+        // Until when each player's box sulks. The list keeps it: a box can be taken up and put down again.
+        private readonly Dictionary<int, double> sulks;
+        private double stoodFrom;
 
-        internal GrumpyBox(int owner, Spot cell)
+        internal GrumpyBox(int owner, Spot cell, double now, Dictionary<int, double> sulks)
         {
             Owner = owner;
             Cell = cell;
+            stoodFrom = now;
+            this.sulks = sulks;
         }
 
         public int Owner { get; }
-        public Spot Cell { get; internal set; }
+        public Spot Cell { get; private set; }
         /// <summary>When the tune that is playing began; null while it is silent.</summary>
         public double? TuneFrom { get; private set; }
 
         /// <summary>
-        /// The tune begins at this time, or began: of two starts the earlier counts. False while it sulked then.
+        /// The tune begins at this time, or began: of two starts the earlier counts. False if it did not stand there yet
+        /// at that time, or sulked then.
         /// </summary>
         public bool Start(double at)
         {
-            if (!(at >= sulksUntil - Same))
+            if (!StoodAt(at))
+                return false;
+            if (sulks.TryGetValue(Owner, out double until) && at < until - Same)
                 return false;
             TuneFrom = TuneFrom is double already ? Math.Min(already, at) : at;
             return true;
@@ -75,13 +82,21 @@ namespace Lantern.Rules
         {
             if (!(TuneFrom + Tune <= now + Same))
                 return false;
-            sulksUntil = TuneFrom.Value + Tune + FistTime + Sulk;
+            sulks[Owner] = TuneFrom.Value + Tune + FistTime + Sulk;
             TuneFrom = null;
             return true;
         }
 
-        /// <summary>No fist: it was moved, or it fell.</summary>
-        internal void Stop() => TuneFrom = null;
+        // Whether it already stood where it stands: news of a tune from before is about another place.
+        internal bool StoodAt(double at) => at >= stoodFrom - Same;
+
+        // It was moved, or it fell: no fist, and no tune from before.
+        internal void Move(Spot cell, double now)
+        {
+            Cell = cell;
+            stoodFrom = now;
+            TuneFrom = null;
+        }
 
         /// <summary>Whether this body stands on the lid. upSpeed: how fast it goes up.</summary>
         public bool IsOnLid(Body body, float upSpeed)
@@ -145,7 +160,8 @@ namespace Lantern.Rules
 
     /// <summary>
     /// The Grumpy Boxes that stand, one for a player at the most: the Host's list, and every PC's copy of it. They are in
-    /// no file. Whoever stands in one of their cells asks WorldObjects, which has this list.
+    /// no file. Whoever stands in one of their cells asks WorldObjects, which has this list. It also remembers whose box
+    /// sulks, also of one that does not stand now, until a restart.
     /// </summary>
     public sealed class GrumpyBoxes
     {
@@ -160,6 +176,7 @@ namespace Lantern.Rules
         private const int CountSize = 4, EntrySize = 4 + 4 + 4;
 
         private readonly List<GrumpyBox> boxes = new List<GrumpyBox>();
+        private readonly Dictionary<int, double> sulks = new Dictionary<int, double>();
 
         public IReadOnlyList<GrumpyBox> All => boxes;
 
@@ -226,18 +243,15 @@ namespace Lantern.Rules
         /// <summary>
         /// Puts this player's box there, or moves it there, if it can stand. A tune that played stops; a sulk goes on.
         /// </summary>
-        public bool Stand(World world, int owner, Spot cell, ILampRoom room)
+        public bool Stand(World world, int owner, Spot cell, ILampRoom room, double now)
         {
             if (!CanStand(world, cell, owner, room))
                 return false;
             GrumpyBox box = Of(owner);
             if (box == null)
-                boxes.Add(new GrumpyBox(owner, cell));
+                boxes.Add(new GrumpyBox(owner, cell, now, sulks));
             else if (box.Cell != cell)
-            {
-                box.Cell = cell;
-                box.Stop();
-            }
+                box.Move(cell, now);
             return true;
         }
 
@@ -245,11 +259,12 @@ namespace Lantern.Rules
         /// After digging: a box whose ground is gone falls on to the next flat thing below. Says whose went back because
         /// there is none, or no room.
         /// </summary>
-        public IReadOnlyList<int> Settle(World world, ILampRoom room)
+        public IReadOnlyList<int> Settle(World world, ILampRoom room, double now)
         {
-            // What can be stood on: a whole Block or a Platform that is there.
+            // What it can stand on: a whole Block that is not loose, or a Platform.
             bool Holds(Spot spot) => world.Contains(spot) && world[spot].CarriesFeet
-                && (world[spot].Shape == BlockShape.Full || world[spot].Shape == BlockShape.Platform);
+                && (world[spot].Shape == BlockShape.Full && world[spot].HoldsThread
+                    || world[spot].Shape == BlockShape.Platform);
 
             var gone = new List<int>();
             foreach (GrumpyBox box in boxes.ToArray())
@@ -262,10 +277,7 @@ namespace Lantern.Rules
                 var landing = new Spot(column, row + 1);
                 if (Holds(new Spot(column, row)) && IsFree(world, landing, box.Owner, room)
                     && IsFree(world, new Spot(column, row + 2), box.Owner, room))
-                {
-                    box.Cell = landing;
-                    box.Stop();
-                }
+                    box.Move(landing, now);
                 else
                 {
                     boxes.Remove(box);
@@ -279,7 +291,11 @@ namespace Lantern.Rules
         public bool Remove(int owner) => boxes.RemoveAll(one => one.Owner == owner) > 0;
 
         /// <summary>A restart, and the World closing.</summary>
-        public void Clear() => boxes.Clear();
+        public void Clear()
+        {
+            boxes.Clear();
+            sulks.Clear();
+        }
 
         /// <summary>For somebody who joins late.</summary>
         public byte[] Pack()
@@ -316,7 +332,8 @@ namespace Lantern.Rules
                 var cell = new Spot(reader.ReadInt32(), reader.ReadInt32());
                 if (read.Of(owner) != null)
                     throw Damaged();
-                read.boxes.Add(new GrumpyBox(owner, cell));
+                // The Host alone says since when it stands there.
+                read.boxes.Add(new GrumpyBox(owner, cell, double.NegativeInfinity, read.sulks));
             }
             return read;
         }

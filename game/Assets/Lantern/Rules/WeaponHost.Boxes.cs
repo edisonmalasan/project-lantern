@@ -29,7 +29,7 @@ namespace Lantern.Rules
                 return HitRefusal.UnknownUse;
             if (!seen.IsWithin(GrumpyBox.Within + OrderSlack, cell.X + 0.5f, cell.Y + 0.5f))
                 return HitRefusal.TooFar;
-            if (!Boxes.Stand(world, player, cell, room))
+            if (!Boxes.Stand(world, player, cell, room, now))
                 return HitRefusal.NothingThere;
             made.Planted = true;
             return HitRefusal.None;
@@ -48,7 +48,10 @@ namespace Lantern.Rules
                 return HitRefusal.TooLate;
             if (!box.IsNear(seen))
                 return HitRefusal.TooFar;
-            return box.Start(Math.Min(now + Ahead, at)) ? HitRefusal.None : HitRefusal.TooOften;
+            at = Math.Min(now + Ahead, at);
+            if (box.Start(at))
+                return HitRefusal.None;
+            return box.StoodAt(at) ? HitRefusal.TooOften : HitRefusal.NothingThere;
         }
 
         /// <summary>What the fist of a box does to one Mob that its Punch names. It gives no Light.</summary>

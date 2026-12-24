@@ -1,0 +1,118 @@
+# The mends of QA's three notes on the Grumpy Box (#54). A small list, to be counted alone; then it goes into weapons-3.
+
+[[break]]
+name = "no tune from before it stood there"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (!StoodAt(at))'
+new = 'if (false)'
+
+[[break]]
+name = "put down, it counts from then"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'new GrumpyBox(owner, cell, now, sulks)'
+new = 'new GrumpyBox(owner, cell, double.NegativeInfinity, sulks)'
+
+[[break]]
+name = "moved, it counts from then"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'box.Move(cell, now);'
+new = 'box.Move(cell, double.NegativeInfinity);'
+
+[[break]]
+name = "fallen, it counts from then"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'box.Move(landing, now);'
+new = 'box.Move(landing, double.NegativeInfinity);'
+
+[[break]]
+name = "put down where it is, it has stood all along"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'else if (box.Cell != cell)'
+new = 'else'
+
+[[break]]
+name = "moved or fallen there is no fist"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+stoodFrom = now;
+            TuneFrom = null;'''
+new = '''
+stoodFrom = now;'''
+
+[[break]]
+name = "news of another place is called that"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'return box.StoodAt(at) ? HitRefusal.TooOften : HitRefusal.NothingThere;'
+new = 'return HitRefusal.TooOften;'
+
+[[break]]
+name = "not from the future"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'at = Math.Min(now + Ahead, at);'
+new = '_ = 0;'
+
+[[break]]
+name = "no tune while it sulks"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '&& at < until - Same)'
+new = '&& false)'
+
+[[break]]
+name = "it sulks after the fist"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'sulks[Owner] = TuneFrom.Value + Tune + FistTime + Sulk;'
+new = '_ = 0;'
+
+[[break]]
+name = "taken up, it still sulks"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'public bool Remove(int owner) => boxes.RemoveAll(one => one.Owner == owner) > 0;'
+new = 'public bool Remove(int owner) => sulks.Remove(owner) | boxes.RemoveAll(one => one.Owner == owner) > 0;'
+
+[[break]]
+name = "gone back for want of ground, it still sulks"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'boxes.Remove(box);'
+new = 'boxes.Remove(box); sulks.Remove(box.Owner);'
+
+[[break]]
+name = "a restart ends the sulk"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+boxes.Clear();
+            sulks.Clear();'''
+new = '''
+boxes.Clear();'''
+
+[[break]]
+name = "cleared"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+boxes.Clear();
+            sulks.Clear();'''
+new = '''
+sulks.Clear();'''
+
+[[break]]
+name = "not on loose ground"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'BlockShape.Full && world[spot].HoldsThread'
+new = 'BlockShape.Full'
+
+[[break]]
+name = "it does not stand on a slope"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'world[spot].Shape == BlockShape.Full && world[spot].HoldsThread'
+new = 'world[spot].HoldsThread'
+
+[[break]]
+name = "it falls on to a Platform"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '|| world[spot].Shape == BlockShape.Platform);'
+new = ');'
+
+[[break]]
+name = "no place and it says so"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'if (!Boxes.Stand(world, player, cell, room, now))'
+new = 'if (Boxes.Stand(world, player, cell, room, now) && false)'
