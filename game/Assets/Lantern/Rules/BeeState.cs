@@ -1,3 +1,5 @@
+using System;
+
 namespace Lantern.Rules
 {
     /// <summary>One bee as everybody sees it. It flies straight, so this is all that is needed to draw it.</summary>
@@ -24,6 +26,13 @@ namespace Lantern.Rules
         }
 
         /// <summary>Where it is then. Blocks and flames in its way are the Host's to see: it says so when it is over.</summary>
-        public (float X, float Y) At(double when) => (0, 0);
+        public (float X, float Y) At(double when)
+        {
+            float across = ToX - FromX, up = ToY - FromY, far = (float)Math.Sqrt(across * across + up * up);
+            if (!Flies || when <= Leaves || far == 0)
+                return (FromX, FromY);
+            float gone = (float)Math.Min(Bee.Flight.Far, Bee.Flight.Speed * (when - Leaves));
+            return (FromX + across / far * gone, FromY + up / far * gone);
+        }
     }
 }

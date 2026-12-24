@@ -444,7 +444,7 @@ namespace Lantern.Rules
                 character.VisitIsSaved(Messages.ReadAll(reader, Messages.ReadId));
             else if (kind == MessageKind.Character)
                 Follow(Messages.ReadRest(reader));
-            else if (!HearOfMobs(kind, reader))
+            else if (!HearOfMobs(kind, reader) && !HearOfGulps(kind, reader))
                 HearOfThreads(kind, reader);
         }
 
