@@ -543,7 +543,8 @@ namespace Lantern.Rules
             if (!Bag.CanHold(place) || thing == null || bag[place].Thing != thing)
                 return Refusal.NotInTheBag;
             Item item = Item.Of(thing.Kind);
-            return item.Block == BlockKind.None || (item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)
+            // That it is a Block at all is Placing's to say.
+            return (item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)
                 ? Refusal.CannotBePlaced
                 : Refusal.None;
         }

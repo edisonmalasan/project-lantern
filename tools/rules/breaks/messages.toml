@@ -619,16 +619,10 @@ old = ' || bag[place].Thing != thing'
 new = ''
 
 [[break]]
-name = "everything is a Block"
-file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'item.Block == BlockKind.None || '
-new = ''
-
-[[break]]
 name = "a platform has every shape"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = ' || (item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)'
-new = ''
+old = '(item.Shape == BlockShape.Platform) != (shape == BlockShape.Platform)'
+new = 'false'
 
 [[break]]
 name = "one is in their own way"

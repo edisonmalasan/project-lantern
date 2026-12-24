@@ -216,6 +216,8 @@ namespace Lantern.Tests.Rules
             Play(1);
             Assert.IsTrue(chest.IsEmpty);
             Assert.AreEqual(1, HostsBag(reed).CountOf(ItemKind.BellPick) + HostsBag(wick).CountOf(ItemKind.BellPick));
+            CollectionAssert.AreEquivalent(new[] { Refusal.None, Refusal.Changed },
+                new[] { reed, wick }.Select(pc => (Refusal)pc.ToGuest.Sent.Last(message => message[0] == 71)[5]), "one hears no");
             AssertTheSame(reed);
             AssertTheSame(wick);
         }
