@@ -141,8 +141,8 @@ new = 'Height = type.Height;'
 [[break]]
 name = "Blocks go into objects"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = 'return bySpot.TryGetValue(spot, out WorldObject there) && there.Kind != ObjectKind.PipeMouth;'
-new = 'return false;'
+old = '|| bySpot.TryGetValue(spot, out WorldObject there) && there.Kind != ObjectKind.PipeMouth;'
+new = ';'
 
 [[break]]
 name = "no Block goes into a pipe mouth"
