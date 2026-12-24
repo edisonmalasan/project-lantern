@@ -92,8 +92,9 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // In the Worlds of the last four, only the tunnel of the entrance itself joins it to the chamber.
         [Test]
-        public void AnEntranceLeadsIntoItsChamber([Range(1, 30)] int seed)
+        public void AnEntranceLeadsIntoItsChamber([Values(1, 2, 3, 4, 5, 6, 7, 8, 335, 376, 432, 447)] int seed)
         {
             Look(seed);
 

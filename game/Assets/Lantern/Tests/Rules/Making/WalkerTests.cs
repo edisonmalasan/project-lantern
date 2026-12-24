@@ -141,6 +141,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void DiggingAlongNeedsRoomForTheHead()
+        {
+            Assert.IsFalse(Reaches(true,
+                "EEEEE",
+                "E.h.E",
+                "ES#XE",
+                "EEEEE"));
+        }
+
+        [Test]
         public void DiggingUpNeedsRoomOverTheOwnHead()
         {
             Assert.IsFalse(Reaches(true,

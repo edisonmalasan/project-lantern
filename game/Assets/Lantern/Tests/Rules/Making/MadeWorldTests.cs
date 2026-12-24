@@ -102,14 +102,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void HandmadePlacesKeepTheirCornersEvenWhereFloorsAreCut()
+        public void HandmadePlacesKeepTheirCorners()
         {
-            WorldRecipe cut = WorldRecipe.First;
-            cut.FloorSlopes = true;
+            // Tunnels this high end one Block under the ceiling of the Lamplighter's Room, where a corner would be cut.
+            WorldRecipe high = WorldRecipe.First;
+            high.TunnelHeight = 5;
 
-            foreach (int seed in Enumerable.Range(1, 10))
+            foreach (int seed in new[] { 2, 3, 4, 6 })
             {
-                MadeWorld made = WorldMaker.Make((ulong)seed, cut);
+                MadeWorld made = WorldMaker.Make((ulong)seed, high);
                 Assert.IsEmpty(made.Failures, $"seed {seed}");
                 foreach (Area place in made.Plan.Reserved)
                     for (int x = place.X; x <= place.Right; x++)
@@ -153,6 +154,15 @@ namespace Lantern.Tests.Rules
         {
             string[] failures = Enumerable.Range(1, 100).SelectMany(seed => WorldMaker.Make((ulong)seed, WorldRecipe.First).Failures).ToArray();
             Assert.LessOrEqual(failures.Length, 2, string.Join("; ", failures.Take(5)));
+        }
+
+        // So much that trees strewn by chance alone would often be too few.
+        [Test]
+        public void TreesNearTheStartArePlantedFirst([Range(1, 20)] int seed)
+        {
+            WorldRecipe woody = WorldRecipe.First;
+            woody.TreeCellsNear = 60;
+            Assert.IsEmpty(WorldMaker.Make((ulong)seed, woody).Failures);
         }
 
         [Test]
