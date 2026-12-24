@@ -168,6 +168,8 @@ The seed picks which side of the start is the **cold half**. The other is the **
 
 ## 5. Weather and the sky
 
+**Where, land by land, since 2026-12-25: [all lands in one table](lands-table.md).** The places named here are the city's old Biomes; the numbers hold.
+
 ### The wind, always there
 
 One whole number, **−40 to +40**; positive blows to the right. The Host picks a new aim every 5 minutes and moves 1 step every 2 seconds. You see it in flags, smoke, falling spray and a small vane on the screen.

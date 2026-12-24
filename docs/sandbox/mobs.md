@@ -254,12 +254,12 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 
 ### 19. Humming Top · stage 6 · 250 (5) · 82
 
-- **Look:** a tin spinning top with a frilled skirt, and a key in its back.
+- **Look:** the governor of a great clock that is gone: a steel spindle on one point, three arms with brass balls that rise as it turns, a key low on the spindle ([its body](creatures-other-lands.md#the-humming-top)).
 - **Moves and attacks:** bounces off walls, turning faster; a rising whirr (0.6 s) before each pounce.
 - **Answer:** dash under; wait for the spin to tire.
 - **Its own idea:** **hold its key with the thread** to slow it. Once it has run down, it is harmless and plays a tune that fills Light.
 - **With a friend:** one bounces it, one catches the key.
-- **Special:** Toymaker coat (its skirt, with the hole for the key).
+- **Special:** Toymaker coat (with the hole for the key).
 
 ### 20. Furnace Cook · stage 7 · 390 (5) · 100, heavy 200
 
@@ -319,7 +319,7 @@ On sick ice or sick salt every second one of the old Mob appears like this: same
 | **Gilded** versions | 1 in 200 of any Mob: brighter, faster, runs more, drops its special thing **surely** |
 | **Great** versions | 1 in 50: bigger, one extra move, double materials |
 | Mini boss: Night Cart | A Trundler train of five, 670 health. Each cart beaten makes the rest faster; uncouple it with the thread |
-| Mini boss: Head Gardener | A great Angry Gardener, 2,530 health, whose bed is the whole room. It never hits you: what it plants does |
+| Mini boss: Green Mother | A slow animal of moss and root, 2,530 health, whose back is a garden bed. It comes on [Visiting Day](more-bosses-and-events.md#4-mini-bosses). It never hits you: what it plants does |
 | Mini boss: Shrine Guard | A third of its stage's boss. It copies the tool in the figure's hand; beaten without hurting the figure, it gives that tool ([all three](filling-gaps.md#three-mini-bosses-with-one-line-each)) |
 | Thief | 6, and the Magpie Kite that steals a dropped find |
 | Cowards | 6, and the Tin Porter, who runs to friends for help |

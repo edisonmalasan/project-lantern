@@ -1,6 +1,6 @@
 # The creatures of the Singing Dunes
 
-Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). No numbers yet; nothing drawn or played; new names are not searched.
+Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). **The first six in numbers:** [here](first-lands-mobs.md). Nothing drawn or played; new names are not searched.
 
 **What holds the Dunes together: everything has been buried once, and dug up again, mostly by itself.** Towns, jars, roads, whole theatres. The sand does not mind what it gives back or in which order. **So the animals here have grown round what lay in the sand, or live from waiting under it.** Nothing in it recalls a real people: no pyramids, no hieroglyphs, no turbans.
 
@@ -189,7 +189,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *A whole buried road has rolled itself up and set off.*
 
-The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3): it rolls round and round, one way only, up walls and over the ceiling, and you brake it with Blocks in its track. **The armadillo is gone:** it was an ordinary animal, only large.
+The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3--2100-health): it rolls round and round, one way only, up walls and over the ceiling, and you brake it with Blocks in its track. **The armadillo is gone:** it was an ordinary animal, only large.
 
 | | |
 |---|---|

@@ -93,17 +93,17 @@
  ],
  "mini_bosses": [
   {"name": "Night Cart", "stage": 3, "health": 670, "was": 530},
-  {"name": "The Spare Part", "stage": 2, "health": 350},
+  {"name": "Quick Study", "stage": 2, "health": 350},
   {"name": "The Heavy", "stage": 6, "health": 2200, "was": 1700},
-  {"name": "The Upright", "stage": 6, "health": 2500, "was": 2000},
-  {"name": "Head Gardener", "stage": 6, "health": 2530, "was": 1970},
-  {"name": "Test Your Strength", "stage": 7, "health": 3650, "was": 2900},
-  {"name": "The Big Wheel", "stage": 7, "health": 3650, "was": 2900},
-  {"name": "The Grand Wardrobe", "stage": 7, "health": 3650, "was": 2900},
-  {"name": "Out of His Box", "stage": 7, "health": 3650, "was": 2900},
+  {"name": "The Broadside", "stage": 6, "health": 2500, "was": 2000},
+  {"name": "Green Mother", "stage": 6, "health": 2530, "was": 1970},
+  {"name": "Give and Take", "stage": 7, "health": 3650, "was": 2900},
+  {"name": "Cartwheel", "stage": 7, "health": 3650, "was": 2900},
+  {"name": "Between the Wings", "stage": 7, "health": 3650, "was": 2900},
+  {"name": "One Note Less", "stage": 7, "health": 3650, "was": 2900},
   {"name": "The Diva", "stage": 8, "health": 6100, "was": 5000},
-  {"name": "The Manageress", "stage": 8, "health": 6200, "was": 5100},
-  {"name": "The Long Ruler", "stage": 8, "health": 6100, "was": 5000}
+  {"name": "What's Yours", "stage": 8, "health": 6200, "was": 5100},
+  {"name": "Long Division", "stage": 8, "health": 6100, "was": 5000}
  ],
  "limits": {"shortest": 1, "longest": 8, "classes_apart": 1.5},
  "modes": {"Gentle": 75, "Normal": 100, "Hard": 100, "Very Hard": 125, "Hardest": 150}
