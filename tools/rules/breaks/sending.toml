@@ -143,7 +143,7 @@ new = '''
             if (waiting.Length > saved)
             {
                 sent.Add(chunk);
-                byte[] further = Next(guest, now);
+                byte[] further = Next(guest, now, out _);
                 sent.Remove(chunk);
                 return further;
             }'''
