@@ -398,7 +398,7 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Turrets** | **Grumpy Box** (city) · *Snap Pot* (Big Green: a biting plant in a pot; feed it) · *Toad Idol* (Toad Steps: opens its mouth on the beat) · *Parasol* (Shores: a jellyfish that is also a trampoline) · **Back Stove** (city: on your back) |
 | **Whips** | *Scorpion Tail* (Dunes: helpers go for whom it stung) · *Liana* (Big Green: also a rope) · *Long Tongue* (Gullet: brings the Mob to you) · *Comet Leash* (Black Above: what it touches falls slowly) |
 
-**Whips are the one kind we did not have at all.** They need one new rule: a mark on the Mob that all helpers follow.
+**Whips are our [Lines](gear-and-growing.md#lines-whips-that-mark):** twelve are designed already, with their rule, a mark on the Mob that all helpers follow. The four above are new and come from lands; the twelve are in [section 5](#5-what-happens-to-what-we-have).
 
 **Tools and gear follow the same way:** each land gets one set of Armour in its material, one light, one set of furniture and one special thing that moves you. That comes with the rules, not here.
 
@@ -475,6 +475,30 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **New body, same rule** | Stray Hand → Hedge Blade. Springbow → Hazel Bow. Pocket Candle → Dandelion Clock. Runaway Gear → Great Shell. Plumb Bob → Conker. Stove Pipe → Bellows. Big Glove → a stone hand (Long Patience). Revolving Door → a temple door (Long Patience). Contrary Hen → a thunder goose (Contrary). Tiny Builders → small toads (Toad Steps). Coat Hanger → Thigh Bone, with a new trick |
 | **Later, if there is room** | Washing Line, House of Candles, Singing Tower, Waiting Fireworks, Thirsty Hose, This Side Up, Tall Order. They are good, but they are all things from a house or a street, and that shelf is full |
 
+**The weapons of the bosses follow their boss.** Four each, one for each Class. The rules stay; where the boss is no longer a thing from the city, so is the weapon, and it needs a new look and mostly a new name.
+
+| Boss now | Its weapons in our sheets | What becomes of them |
+|---|---|---|
+| Great-Uncle Wobble | Soft Hammer, Seal Gun, Ten Wicks, Moulded Friend | New bodies, of jelly. Ten Wicks becomes ten drops |
+| The Raw Nerve | Left Hanging, Flash Pan, Negative, Family Portrait | New bodies: they were made for a camera |
+| The Last Bite | Falling Short, Rivet Gun, Weak Spot, Lift Boy | New bodies: they were made for a lift |
+| Slow Winter | Ice Tongs, Fragile, Cold Breath, Shovel Men | Cold Breath stays. The others get new bodies: antler, snow and fur |
+| Gone Already | Wild Horse, Ring Toss, Barrel Organ, Wooden Herd | New bodies, of glass and light |
+| The three machines | Zip, Pattern Gun, Patchwork, Thimble Knights · Full Stop, Page One, Capital Letters, Folded Boy · Long Distance, Party Line, Hold Music, Switchboard Operator | Stay for now. Twelve things from a sewing room, a press and a telephone are many; as the machines get their new bodies, I look at each again |
+| Late Bloomer | Pruning Hour, Seed Catalogue, Follow the Light, Window Box | Stay |
+| The One That Got Away | Tail End, Old Hooks, Fish Story, School's Out | Stay |
+| All About Me | Second Fiddle, Seven Sisters, Bright Idea, Hangers-On | Stay |
+| Shall We? | Slipper, Fan, Three-Four Time, Back Row | Stay, as things of light and feather |
+| House Rules | Rubber Stamp, Fine Print, By Order, Queue Here | Stay |
+| The Quarters | Quarterstaff, Half a Chance, Third Wish, Full House | Stay |
+| All Hands | The Whole Clock, in four forms | Stays |
+| Bosses of the Events | Grand Entrance, Bouquet, Everything Must Go, Rule of Thumb, Front Seat, Spring Heels | Stay |
+| Made with an hour | Good Old Blade, Same Old Bow, Everlasting Candle, The Kettle's Mother, All My Yesterdays, Second Post, Long Exposure, Family Reunion | Stay. The first three follow the new looks of the first weapons |
+
+**Three new bosses have no set of four yet:** Her Heaviness, Put Together Wrong and The Long Herd. *Honey Dipper*, *Ant Line* and *Little Herd* are a beginning.
+
+**The twelve Lines:** String of Lamps, Bell Rope, Tape Measure, Fuse, Talking Cord, Curtain Rope and The Long Hand stay as they are. Float and Line goes to the Shores, Kite Tail to the High Islands, Cold Chain to the Whitewood, Skipping Rope to the Meadow. Washing Cord gets a new body: a bramble from the Meadow's hedges, so that the first whip is no household thing.
+
 **The first weapons are built as rules under their old names** (Stray Hand, Springbow, Pocket Candle). Only names, pictures and what they are made of change. Their numbers in saved files stay.
 
 ### The evils
@@ -494,7 +518,7 @@ The Hush, the Crumble and the Hurry are gone as names of sick ground; their rule
 | **Root** (sits, reaches out) | plants, tongue | small |
 | **Worm** (many parts through ground) | sand eel, stone worm, Last Bite | large |
 
-Also new: weather and day for each land, a mark for whips, riding (already planned), and lands side by side in the World maker.
+Also new: weather and day for each land, riding (already planned), and lands side by side in the World maker.
 
 ## 7. The first playable World
 
