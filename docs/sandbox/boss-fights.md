@@ -69,6 +69,8 @@ Three use the spade, each for something else: for Gulp a hole is a mould, for Ne
 
 **A Block in the hole is a notch.** The tower breaks at it and lies for 5 s, the ball limps, the pancake has a step.
 
+**In which order.** He keeps every shape for 20 s, the hill too. As a hill he does *Flop* and *Pips*; as a tower, pancake or ball only that shape's own attack, again and again (the rule of "never three times in a row" is not for these). Then he sinks together and *Pours*. **His first *Pour* comes 20 s after he wakes and goes to his bed,** wherever you are; every later one goes towards the nearest player who stands. From half his health there is a fixed row before each *Pour*: he is a hill again, *Slurps*, *Bites*, and 3 s after the bite the warning of the *Pour* begins. That is your time to spoil his hole.
+
 **The nearer hole wins, always.** One rule, from the first moment to the last. Smaller than 2 × 2 is no hole, he runs over it.
 
 ## 3. The village comes out
@@ -122,14 +124,21 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 | Great-Uncle Gulp | Flop | 0.8 | heavy 52 | Falls 8 forward, 4 high, in 0.4 s | 1.5 |
 | Great-Uncle Gulp | Pips | 0.7 | 26 | Six in a row, 0.15 s apart, each mark 1 wide, 3 Blocks free between two | 0.8 |
 | Great-Uncle Gulp | Pour | 1.0 | 26 | A wave 1 high and 3 long, up to 14 far at 8 a second, and down into every tunnel | 2.0, while he sets |
-| Great-Uncle Gulp | Topples, as a tower | 0.8 | heavy 52 | 10 long, 2 wide, to the side he leans to | 3.0, lying; 5.0 with a notch |
-| Great-Uncle Gulp | Claps down, as a pancake | 1.0 | heavy 52 | 8 wide. Walks 3 a second | 2.0 |
+| Great-Uncle Gulp | Topples, as a tower | 0.8 | heavy 52 | 10 long, 2 high, to the side he leans to | 3.0, lying; 5.0 with a notch |
+| Great-Uncle Gulp | Claps down, as a pancake | 1.0 | heavy 52 | 8 long, 2 high. Walks 3 a second between two | 2.0 |
 | Great-Uncle Gulp | Rolls, as a ball | 0.7 | 26 | 5 high, 7 a second, slower than you run. Until he meets a hole or a wall | 2.0, dizzy |
 | Great-Uncle Gulp | Little flop, as three | 0.6 | 26 | Each 3 forward, 2 high. Never two at the same moment | 1.0 |
 | Great-Uncle Gulp | Bite, below half | 0.8 | 26 | Takes 5 × 5 out of the ground in front of him | 1.0 |
 | Great-Uncle Gulp | Slurp, below half | 1.2 | 26 | Draws in from 10 in front at 3 a second, for 1.5 s. Caught within 1.5 of him | 1.0; 2.0 if somebody is pulled out |
 
 - **As three** each has a third of the health that is left, and what they lose he has lost. When 20 s are over, those that are left run together.
+- **Touching him never hurts,** nor does he hurt while he passes over you.
+- ***Flop:*** only where he lands, his whole box, also down into the holes under it, from the top of his arc until he is down. The warning shows that place. Placed Blocks there break; at a garden wall he lands as near as it lets him.
+- ***Pips:*** the row runs from him towards one player. One falls where they stood when the warning began, the others 4 columns apart, each in 0.3 s. Ground, boat and cart stop a pip; a placed Block breaks.
+- ***Pour:*** the wave ends in the hole he stops at (for three little ones, in the third), else after 14. It also hurts in the hole's side tunnels, 1 high over each floor. It climbs over Blocks and breaks none. The warning shows the way as it is then; the shape is read anew when the wave arrives.
+- **His box, wide × high:** hill 14 × 9, 12 × 8, 10 × 7, 8 × 6; tower 2 × 10; pancake 8 × 2; ball 5 × 5; each little uncle 3 × 3. **Only the hill gets smaller** with what you pull out.
+- **Topples:** to the side of the nearest player, 2 high, in 0.3 s. **Claps down:** from his edge on the side of the nearest player, 2 high, in 0.3 s. Both can be jumped.
+- **As a hill he hops only in his rests,** towards the nearest player.
 - **How big a hole is:** the box round all that his water reaches from its mouth, at its widest and at its deepest. It is neat enough if two thirds of that box are free. **If not** (a long tunnel leads out of the tower, say), **he stops there all the same and comes out as a hill.** He never runs on to a farther hole.
 - **What is like nothing in the table** (4 × 3, say) makes a hill too.
 - **A ball:** 4 to 6 wide and 4 to 6 deep, not exactly as deep as wide.
@@ -145,14 +154,14 @@ Whoever is drawn in loses 26 health once, and sits in the cow's air bubble, 3 s 
 
 - **Wake him:** throw three different things into the pond on one day. He likes to be fed. Again: the same, on another day.
 - **A first win:** *Soft Landing*, an Accessory: once in each fall you land on a cushion of jelly. The boat, the tree and the cottage stay in the World, the cottage with a free room for a Resident.
-- **Always:** 20 jelly for each player. **One of his four weapons to choose.** They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now; the names are for the Writer:
+- **Always:** 20 jelly for each player. **One of his four weapons to choose.** They do what they did ([numbers](weapons-by-step.md#5-the-numbers), step 5) and have a body of jelly now:
 
-| Was | Class | Now |
+| Weapon | Class | What it is |
 |---|---|---|
-| Soft Hammer | Steel | A lump of pond on a stick. It takes the shape of the last thing it hit, and hits like it |
-| Seal Gun | Shot | Spits jelly. A Mob that touches a wall sticks there |
-| Ten Wicks | Spark | Ten bright drops in one throw, each to its own target |
-| Moulded Friend | Flock | A small uncle. Pour him into a hole, and he climbs out in its shape |
+| **Pond on a Stick** (was Soft Hammer) | Steel | A lump of pond on a stick. It takes the shape of the last thing it hit, and hits like it |
+| **Stay There** (was Seal Gun) | Shot | Spits jelly. A Mob that touches a wall sticks there |
+| **Ten Drops** (was Ten Wicks) | Spark | Ten bright drops in one throw, each to its own target |
+| **Little Uncle** (was Moulded Friend) | Flock | Pour him into a hole, and he climbs out in its shape |
 
 ## 9. For the programmers
 

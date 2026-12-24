@@ -1132,11 +1132,13 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             }));
             TellAllThreads(guest);
+            TellAllBosses(guest);
             CameIn?.Invoke(player);
 '''
 new = '''
             }));
             TellAllThreads(guest);
+            TellAllBosses(guest);
 '''
 
 [[break]]

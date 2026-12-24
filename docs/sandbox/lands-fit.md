@@ -77,7 +77,7 @@ The start lies near the middle of the World. From it to the evil is some 850 Blo
 | Low Fires | 0–69 | 0–104 | 0–139 |
 
 - **In the sky:** the four towers stand in the High Islands band, the Great Clock and All About Me's room side by side in the Black Above, Crosswind among the islands.
-- **The Long Herd** has the whole length of the Low Fires; the Cinder Grove takes about 100 columns at each end of it.
+- **The Long Herd** has the whole length of the Low Fires; the Whisper Grove takes about 100 columns at each end of it.
 - **The Meadow's boss rooms** are all on top; Nobody Home's is its own house.
 
 ### Which lies next to which, and why that order
