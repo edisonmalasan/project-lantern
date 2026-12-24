@@ -1,0 +1,57 @@
+# State: the goal, and where we are
+
+**Lost the thread? Read this file first.** Then [the team](agents/team.md), and the ticket of the line you take up. The full checklist for "done" is in [goal.md](goal.md), the order of building in [the roadmap](sandbox/roadmap.md).
+
+## The goal, in the user's own words
+
+Set on 2026-12-24, 17:33:
+
+> Continue leading the team and working on this project (as you are the Producer/Lead) this game project with the "docs\agents\team.md" and here is the full feature terraria has "docs\research\terraria-features.md" that i want to fully adapt in our game. Follow mattpocock workflow (SDD, TDD and more) and ill leave the decisions to you since i trust you. I think its better also to have docs/STATE.md where we can save the current state. I also want you to Save this goal in STATE.md to retrieve whenever it will be lost.
+
+It carries on the goal of 2026-12-23. What that one added still holds: QA tests, not the user's friends; the user plays the finished game; Unity's cloud may be used if it is free. Its words are in [goal.md](goal.md).
+
+## Where we are
+
+As of **2026-12-24, 17:39**. The branch everybody works from is `next-playtest`.
+
+- **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
+- **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
+- **Steps 2 to 8:** designed, not built. Every line of the user's Terraria list has its place, or is a question for the user ([line by line](sandbox/coverage-user-list.md)).
+
+### Rules that are done and merged
+
+Digging and placing (#41), drops and the bag (#44), saving, visits and the lock (#42), light (#43), joining late (#39), crafting (#45), the World maker (#46), the view behind the World (#60), finds and Rarity (#51), the first three Mobs (#48), the thread on Blocks (#40), chests, stations, lamps and doors (#59), the first three weapons (#49). All 213 pictures of the first World are drawn and passed.
+
+### In work
+
+| Ticket | Who | Branch | State |
+|---|---|---|---|
+| #52 Silt Diver, Moth Lamp, Button Thief | Extra worker, Mobs | `feat/mob-rules-2` f27e29f | QA passed. Merge when runs 51553783365, 51553788933 and 51553794808 are counted |
+| #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` bd3bf14 | QA passed. Merge when run 51560821809 is counted and nothing is missed |
+| #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` 2aab3de | QA passed. Merge when run 51559135722 is counted and nothing is missed |
+| #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` | Built, but for loose Items in the World file. Goes in after #50 and #52. World and character files get version 4, once |
+| #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` | Being built |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | Being built |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` | Just started; #50 goes first |
+
+### Next, in this order
+
+1. Falling and getting up in a dug World (#47): Gameplay Programmer, after #51.
+2. The rules of the Walking Kettle (#56), and enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
+3. After #61: the same messages for Mobs, the thread, weapons and Old Hush.
+4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
+
+## What only the user can do
+
+Unity needs a place to run. Any one of these:
+
+1. **The Windows memory test** ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash. Say so before starting it, so that all work is pushed first.
+2. **Unity's free cloud:** cloud.unity.com, Build Automation, switch on the free plan. If it asks for a card: stop.
+
+Until then: **no Unity and no `dotnet` on this PC.** All rule tests run on GitHub.
+
+## Keeping this file true
+
+- The Producer changes it with every merge, and when a ticket starts or a decision moves the order. Only what is so now: the past is in the tickets and in Git.
+- A branch is merged when the rules are green, somebody who did not write it has passed it, and its lists of planted mistakes are counted with nothing missed.
+- The repository is public: nothing private in here.

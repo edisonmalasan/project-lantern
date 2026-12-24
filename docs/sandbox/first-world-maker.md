@@ -364,13 +364,43 @@ Outside a drawing counts as solid. In the first nothing is marked: a notch one w
 | Water, Residents, weather | New steps with their own numbers, so their randomness does not move the old steps |
 | A better maker | The version number goes up; saved Worlds are never remade ([section 9](#9-when-a-newer-game-opens-an-older-world)) |
 
+### Enough for four players
+
+By the Game Designer, 2026-12-24, after the Gameplay Programmer's count over 100 Worlds ([#51](https://github.com/edisonmalasan/project-lantern/issues/51)). Calculated from [the recipes](crafting-and-home.md#every-recipe); not played.
+
+**The rule:** the poorest World holds half as much again as two friends need to make everything once, and a quarter more than four need. Or there is more of it without end.
+
+| Material | Two need | Four need | At least, for two · four | Poorest of 100 Worlds | Enough? |
+|---|---|---|---|---|---|
+| Lampcap | 26 | 52 | 39 · 65 | 28 | **Not by itself. They grow again,** below |
+| Flat stone | 18 | 36 | 27 · 45 | 30 for all together | **Not for four. From now on for each player once:** 30 each, and each needs 9 |
+| Bed spring | 6 | 12 | 9 · 15 | 8 beds, for each player once: 16 for two, 32 for four | Yes. Each needs 3 and finds 8 |
+| Lamp oil | 28 | 32 | 42 · 40 | 43 | Yes, and Moth Lamps drop it without end |
+| Timber | 105 | 141 | 158 · 177 | 206 | Yes |
+| Brass ore | 80 | 168 | 120 · 210 | 170, and the bars of the chests, about 45 for two and 90 for four | Yes: 215 and 260 |
+| Silt, stone | 20 each | 40 each | 30 · 50 | 120 and more | Yes |
+
+- **What four need:** everybody makes the four weapons, upgrades two and has a bed and a chair of their own. The brass counts an axe for each of the four. The forge, the lamps and most of the room are shared.
+- **Lampcaps are counted as if no pot gave candle wax.** With the wax of the pots two need about 8 and four about 16.
+
+**What grows comes back.** Each time the World has been played for one minute, one lampcap and one glowbud that were picked grow again.
+
+- **Where:** at one of the Spots where the maker set that kind, by lot among those that are empty and still have ground below. Never anywhere else, so there are never more than at the beginning. If somebody has built on all of them, none grows.
+- **An empty Cellar is full again after about half an hour.** Somebody who has wasted everything waits 4 minutes for the 4 lampcaps of another Pocket Candle if pots gave them the wax, and 13 minutes if not.
+- **It does not matter** how many play, or whether anybody looks. The minute need not be saved: it begins anew when the World is opened.
+- **Later:** a larger World gives back a thirtieth of what it was made with in each minute, at least one, for every wild plant. In the Spray lampcaps twice as many. Trees come back from seeds, in step 5. No Mob drops lampcaps: it is not needed.
+
+**What lies there is for each player once:** Scrap heaps, old beds and now flat stones, 1 from each. A friend can never take the last one away.
+
+**The World maker does not change.** Its test over many seeds gets one more question, for seeds 1 to 100: does the poorest World hold 177 timber, 160 brass ore, 8 beds, 30 flat stones and 28 lampcaps?
+
 ## 7. Not mine, so here is my assumption
 
 | Question | Whose | Assumed |
 |---|---|---|
 | Timber from one trunk cell | Game Designer | 1 |
 | Scrap from one heap, and for each player or shared | Game Designer | 4, each player once: [confirmed](finds.md#4-the-other-finds) |
-| Do trees, glowbuds, lampcaps and heaps come back? | Game Designer | Not decided; the maker does not care |
+| Do trees, glowbuds, lampcaps and heaps come back? | Game Designer | [Decided](#enough-for-four-players): lampcaps and glowbuds grow again, trees do not in step 1, heaps, beds and flat stones are for each player once. The maker does not care |
 | What a pot or a chest holds | Game Designer | [finds](finds.md), rolled when opened |
 | Room each Mob needs (C20) | Mob numbers | As in section 3 |
 | Fall damage | Game Designer | None in the first World |

@@ -126,6 +126,7 @@ So a fifth to a half of M.
 | **The rare find** | A chest that shines through its gap. Slots 1 to 4, and surely something special: 6 in 10 Chiming, 4 in 10 Striking | with the Small World |
 | **Scrap heap** | 4 Scrap, surely, for each player once | 1 |
 | **Old bed** | 1 bed spring, surely, for each player once | 1 |
+| **Flat stone** | 1 flat stone, surely, for each player once | 1 |
 | **Street Lamp** in the stone | The weapon, for each player once | 1 |
 | **Spare flame** | See below | 1 |
 | **Spare wick** | Light +3 for good. Two in a Small World, so 9 becomes 15 | with the Small World |
@@ -203,7 +204,7 @@ The ground of the High Spray and the Low Fires lies in every Small World from st
 | Luck changes | Luck does not change |
 |---|---|
 | **How many:** every "least to most" in pots and chests, coins too | **Which** row of "one of these" comes, and which kind, Mob or Rarity |
-| Something special (1 in 3), the look (1 in 4), *Bent Farthing* (1 in 40), the second road (1 in 5), what an old World lacks (1 in 3) | Fixed things, "sure at the …", spare flames, wicks, heaps, beds |
+| Something special (1 in 3), the look (1 in 4), *Bent Farthing* (1 in 40), the second road (1 in 5), what an old World lacks (1 in 3) | Fixed things, "sure at the …", spare flames, wicks, heaps, beds, flat stones |
 
 Luck begins in step 5. **In step 1 it is always 0.**
 

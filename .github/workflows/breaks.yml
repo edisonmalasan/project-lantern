@@ -6,6 +6,8 @@ name: breaks
 
 on:
   push:
+    # Not again after a merge: a list is counted on its own branch before that. By hand it runs anywhere.
+    branches-ignore: ["docs/**", "next-playtest"]
     paths:
       - "tools/rules/breaks/**"
       - "game/Assets/Lantern/Rules/Folder.cs"

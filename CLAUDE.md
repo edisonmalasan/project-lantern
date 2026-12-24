@@ -4,6 +4,7 @@
 
 A 2D action game in Unity for Windows on Steam, playable alone or with up to three invited friends. One player's own game acts as the server.
 
+- **Goal and state:** `docs/STATE.md` has the user's goal, what is in work and what comes next. Read it first when you lead or pick up work.
 - **Design:** `docs/design.md` is the approved design. Do not change a decision in it without asking the user.
 - **Words:** `GLOSSARY.md` defines the project's terms. Use them in code, issues and docs.
 - **Research:** `docs/research/`.
@@ -141,6 +142,15 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
 - To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
+
+### Weapons
+
+The rules of the first three weapons (`docs/sandbox/first-weapons.md`) are in `Lantern/Rules`. Nothing in the game uses them yet; today's blade is another thing.
+
+- `Hand` reads the button and says when to strike. It knows no aim and no place; the caller makes a `Blow` from its event, and only a `Blow` says what happens then. A blow never asks what is in the hand.
+- `Weapon` has one set of numbers for each weapon, `ShotPath` the flight, `ShotsInTheAir` the shots on one PC, `Stride` the step of the third swing.
+- Only on the Host: `WeaponHost` answers a use, a hit and a stuck flame; it keeps the `StuckFlames`. Damage always comes from its own numbers.
+- A new weapon needs a test that a caller with no input and no weapon in hand starts its blow twice at the same moment and both hit.
 
 ### Objects in the World
 
