@@ -7,16 +7,15 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 <!-- count -->
 | Group | Names | Pictures with all frames |
 |---|---|---|
-| (a) Large drawings | 9 | 9 |
-| (a) Edge sheets | 7 | 364 |
+| (a) Large drawings | 10 | 10 |
+| (a) Edge sheets | 8 | 416 |
 | (a) Single pieces of ground | 26 | 64 |
 | (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
 | (d) Six Mobs | 30 | 54 |
-| (f) Weapons and tools in the hand | 31 | 48 |
-| Later: small signs | 6 | 13 |
-| Later: natural timber | 2 | 53 |
-| **All** | **181** | **690** |
+| (f) Weapons and tools in the hand | 32 | 49 |
+| (g) Small signs | 6 | 14 |
+| **All** | **213** | **740** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -43,6 +42,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 | [stands.mjs](stands.mjs) | What stands in the World: sheet `stands`. The street, plants and houses are in [street.mjs](street.mjs) |
 | [show.mjs](show.mjs) | The contact sheets, with [scene.mjs](scene.mjs), which puts the pictures together as the game will |
 | [check.mjs](check.mjs) | Says whether the large drawings join themselves, and how large all files are |
+| [small.mjs](small.mjs) | The small signs: sheet `small` |
 | [canvas.mjs](canvas.mjs) | The paper and pens all of them use |
 
 ## (a) Ground
@@ -61,13 +61,18 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `ground-brass` | Brass ore: bent scraps, packed | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #51 | Looks like today's vein. Repeats every 8 Blocks, so it is there twice each way |
 | `ground-cold-iron` | Cold iron ore: straight needles, pale and dull | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | New look. Told from brass by shape. Repeats every 8 |
 | `ground-frame` | Old wall, which nobody can dig: large cut stones with iron clamps | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #50 | New look. Not in the brief, but the Belfry and the World's edge are made of it. Repeats every 8 |
+| `ground-timber` | Natural timber: the crushed beams of a sunk house | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look, drawn again at 80. The first World has none: its houses show `built-timber` |
 | `ground-wall` | Natural back wall: folds, no joints, no pale line | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | New as a drawing |
 | `ground-wall-built` | Built back wall: plain boards that lie flat, darker and softer than the Blocks in front | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet |
 <!-- /drawings -->
 
 ![All of group (a) put together](ground-group.png)
 
-**Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, stone, brass ore, hard stone, cold iron ore, old wall.
+**Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, timber, stone, brass ore, hard stone, cold iron ore, old wall.
+
+![Natural timber beside silt, stone and what players build from it, lit and with no lamp near](timber-group.png)
+
+**Natural timber** is not in the first World. A side of it is the ends of beams: straight, one of them standing back, and at some looks a single splinter. Never a row of points, which is the sign of a Slam. Built timber has pegs and even joints.
 
 ### The edges
 
@@ -93,6 +98,7 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `edge-ore` | Edge of ore: the dark socket round any ore, unbroken pale line on tops | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-frame` | Edge of frame: dead straight, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #50 |  |
 | `edge-wall` | Edge of wall: torn edge of the back wall, no pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
+| `edge-timber` | Edge of timber: straight, ends of beams stand back in steps, a splinter here and there, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 <!-- /edges -->
 
 ![Tops, slopes, steps and holes of each kind](edges.png)
@@ -106,7 +112,7 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 5. **The dark crack between two kinds is in the mask:** red (and green) says how much is ground, blue says the same without a dark rim. Where red is full and blue is not, darken the drawing by 0.8. Around ore the rim is broad: that is its socket. Whoever needs only the mask reads red.
 6. **Beside a slope there is no inner corner:** if the neighbour at the side, or above or below, is a slope, use nothing there.
 7. The torn edge of the back wall works the same way, where a wall Block meets one without a wall.
-8. All seven sheets have the same places, so one list serves them all. Keep it so.
+8. All eight sheets have the same places, so one list serves them all. Keep it so.
 9. All lines are drawn after all ground.
 10. The shadow on the back wall is how much ground lies round a place, blurred about a Block wide. Taking the distance to the nearest ground instead gives rays like a star.
 11. Which of the three looks: by the place of the Block, never by chance, so that all PCs show the same.
@@ -332,7 +338,7 @@ In the Dim the clock's face keeps 0.36 of its light, as look.md says; `node chec
 
 ## (f) Weapons and tools in the hand
 
-For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **25 of 31 names PASS; the Big Spark with its edge, the open Grumpy Box, the Walking Kettle with its leg and the rope shot are drawn anew and with the Art Director, [again.png](again.png). Not in the game.**
+For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **All 31 names of the first list PASS.** New since then: `kettle-eyes`, two pale dots that shine by themselves, so that you find your Kettle in the dark. The game always shows them with it, also while it whistles.
 
 - **How a held thing lies:** as today's blade: it points to the right, 0,0 is the hand, the edge that hits first is below. The game puts it where the blade is now, and the figures' moves turn it. What stays upright (candle, door knocker) is only moved, not turned.
 - **`holds.json`** says how each thing is carried while nobody strikes, and which parts belong to it. The angles count as `weapon` does in `lantern-motion.js`: 0 down, 90 ahead, 180 up. Today's 58 would push the long ones into the ground.
@@ -376,33 +382,32 @@ For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-gro
 | `door-of-light` | The door it opens in its target | 0.5 x 1 | 80 x 160 | middle | 1 | own light | #54 |  |
 | `kettle` | Walking Kettle: usual, whistling | 1 x 1 | 160 x 160 | middle | 2 | lit | #56 |  |
 | `kettle-leg` | One leg | 0.3 x 0.45 | 48 x 72 | top | 1 | lit | #56 | 0,0 is the hip, 0.05 from the top |
+| `kettle-eyes` | Its two eyes, pale and round, so that you find your Helper in the dark | 0.5 x 0.4 | 80 x 64 | middle | 1 | own light | #56 | On the kettle, with the same 0,0 and the same turn |
 <!-- /hand -->
 
-## Later, after the four groups
+## (g) Small signs
 
-Needed in step 1 too, and drawn after (d), in this order. Sizes are a first guess.
+![Every small sign where it is used, with no lamp near, without colour, and twice as large](small-group.png)
 
-### Small signs
+Made by [small.mjs](small.mjs), sheet `small`. All shine by themselves, so that they are the same in the dark.
 
-<!-- later-signs -->
+- **The shape says it, never the colour alone.** The third row of the picture has no colour.
+- **Pings have five pictures, not four:** a short press says "Here" and needs one too. A round sign on a line as straight as a plumb line, whose small point stands on what is meant. Not the pin of a phone's map. In a boss fight the game draws it half as large, and always behind warnings.
+- **Marks of the Rarities** are their frames with fewer and deeper parts, because here they are only 23 pixels wide: two gaps and nothing in the middle, three gaps round a dot, a cog, a star, and a ring with a mark on top. Still has none.
+- **The arrow** has room for the friend's lamp from the health display, 0.3 high. The game turns the arrow, never the lamp.
+
+<!-- signs -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
 |---|---|---|---|---|---|---|---|---|
-| `sign-burning` | Burning | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #49 |  |
-| `sign-open` | Open | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #54 |  |
-| `thread-on-mob` | Where the thread holds a Mob | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #48 |  |
-| `ping` | Ping: four, one for each word | 0.8 x 0.8 | 128 x 128 | middle | 4 | own light | #55 |  |
-| `friend-arrow` | Arrow to a friend | 0.6 x 0.6 | 96 x 96 | middle | 1 | own light | #55 |  |
-| `rarity-mark` | On a dropped thing, where the frame is too small | 0.3 x 0.3 | 48 x 48 | middle | 5 | own light | #51 |  |
-<!-- /later-signs -->
+| `sign-burning` | Burning: a flame with two tongues | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #49 | White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game's, in the free rim |
+| `sign-open` | Open: a small open door | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #54 | White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game's, in the free rim |
+| `thread-on-mob` | Where the thread holds a Mob: a knot of it | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #48 | In the thread's own colour. It turns with the thread, which comes from the left |
+| `ping` | Ping: here (a short press), Come, Wait, Help, Look | 0.7 x 0.8 | 112 x 128 | foot | 5 | own light | #55 | 0,0 is its tip, on the thing meant. The game writes the word beside it, with the lamp of whoever pings |
+| `friend-arrow` | Arrow to a friend, at the edge of the screen | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #55 | Points to the right; the game turns it and lays the friend's lamp, upright, in its middle |
+| `rarity-mark` | On a dropped thing, where the frame is too small: Ticking, Chiming, Striking, Midnight, Thirteenth | 0.3 x 0.3 | 48 x 48 | middle | 5 | own light | #51 | Still has none: it just lies there |
+<!-- /signs -->
 
-### Natural timber
-
-<!-- later-ground -->
-| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
-|---|---|---|---|---|---|---|---|---|
-| `ground-timber` | Natural timber: crushed beams | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look. The first World has none: its houses show `built-timber` |
-| `edge-timber` | Its edge: cornered, splinters, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 |  |
-<!-- /later-ground -->
+## Not in this list
 
 Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. Tallow and Glim, the other two of the four lamps, are drawn in the design system but have no parts in the game yet.
 
@@ -416,6 +421,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. Of group (f) 25 of 31. With them now: the other six.
+**Art Director:** groups (a) to (f) and the Mobs of #52 have their PASS. Of group (g) `sign-burning`, `sign-open`, `thread-on-mob`, `friend-arrow` and four of the five Rarity marks have it. With them now, seen in [again.png](again.png): the pings, the mark of Ticking and `kettle-eyes`; and in [timber-group.png](timber-group.png) natural timber.
 
-**Next:** small signs, then natural timber.
+**Next:** nothing. Every name on the list is drawn; what comes back is drawn again.

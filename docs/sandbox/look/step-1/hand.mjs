@@ -144,14 +144,16 @@ function fist(p) { // A boxing glove of patched leather.
   put(p, [[0.28, 0.02], [0.41, 0.0], [0.42, 0.12], [0.3, 0.14]], times(CREAMY, 0.6), { rim: 0.4 }); for (const l of [[[0.28, 0.04], [0.41, 0.02]], [[0.3, 0.125], [0.415, 0.105]]]) stitches(p, l, 4, LINEN); put(p, soft(-0.05, -0.13, 0.08, 0.13, 0.015), times(CREAMY, 0.8), { rim: 0.8 }); for (const y of [-0.05, 0.03]) seam(p, [[-0.04, y], [0.07, y]], INK, 0.016, 0.6);
 }
 function spring(p) { const w = x => 0.115 * Math.cos((x + 0.15) / 0.3 * TAU * 1.5), pts = Array.from({ length: 40 }, (_, k) => { const x = -0.16 + k / 39 * 0.32; return [x, w(x)]; }), back = pts.filter(([x]) => Math.sin((x + 0.15) / 0.3 * TAU * 1.5) < 0); bar(p, pts, 0.04, STEEL, { rim: 0.9 }); void back; }
+const EYES_AT = [[0.1, 0.025], [0.205, 0.022]];
 function kettle(p, h, k) { // Small, dented, black. The spout is its nose, the lid its pride. Drawn a little lower than the middle: the lid needs room.
   const c = light('#39434a'), y = 0.16; bar(p, curve([[-0.2, y - 0.16], [-0.27, y - 0.44], [0.02, y - 0.56 - 0.03 * k], [0.21, y - 0.4], [0.19, y - 0.16]], 7), 0.045, WOOD); const nose = k ? [0.405, y - 0.3] : [0.41, y - 0.18]; bar(p, curve([[0.21, y + 0.1], [0.35, y + (k ? -0.02 : 0.03)], nose], 6), t => 0.13 - 0.07 * t, c, { rim: 1 }); p.lay(p.line([[nose[0] - 0.035, nose[1] - 0.022], [nose[0] + 0.035, nose[1]]], 0.03), INK); // Proud, it holds its nose higher.
  
   const f = put(p, curve([[-0.2, y - 0.15], [0.18, y - 0.15], [0.31, y + 0.05], [0.26, y + 0.22], [0, y + 0.28], [-0.27, y + 0.22], [-0.335, y + 0.04]], 6, true), c, { rim: 1, deep: 0.6, skin: rough(2) }); p.lay(p.area(curve([[-0.24, y + 0.03], [-0.14, y - 0.02], [-0.11, y + 0.1], [-0.2, y + 0.15]], 5, true)), INK, 0.45, f); seam(p, curve([[-0.23, y + 0.04], [-0.15, y + 0.0], [-0.115, y + 0.07]], 5), PALE, 0.014, 0.5); // The dent.
   const up = k ? 0.13 : 0, tip = k ? -0.16 : 0, lid = pts => turned(pts, tip, 0.12, y - 0.16).map(([u, v]) => [u, v - up * 0.75]); if (k) p.lay(p.area(oval(-0.01, y - 0.155, 0.17, 0.035)), INK); put(p, lid(curve([[-0.19, y - 0.15], [-0.11, y - 0.235], [0.09, y - 0.235], [0.17, y - 0.15]], 5)), times(c, 1.35), { rim: 1 }); knob(p, ...lid([[-0.01, y - 0.265]])[0], 0.04, BRASS_DARK);
-  for (const [x, r] of [[0.1, 0.025], [0.205, 0.022]]) p.lay(p.dot(x, y + 0.0, r + 0.014), INK, 0.8).lay(p.dot(x, y + 0.0, r), light('#f4e2b4')); // Two small pale dots beside its nose, as on its icon. No mouth.
+  for (const [x, r] of EYES_AT) p.lay(p.dot(x, y + 0.0, r + 0.014), INK, 0.8).lay(p.dot(x, y + 0.0, r), light('#f4e2b4')); // Two small pale dots beside its nose, as on its icon. No mouth.
   if (k) { const puff = (x, v, r, a) => p.lay(p.area(curve(Array.from({ length: 8 }, (_, n) => { const q = n / 8 * TAU; return [x + Math.cos(q) * r * (0.85 + 0.3 * hash(n, r * 99, 771)), v + Math.sin(q) * r * (0.85 + 0.3 * hash(n, r * 77, 772))]; }), 4, true)), blend(LINEN, PALE, 0.5), a); puff(0.43, y - 0.41, 0.045, 0.75); puff(0.4, y - 0.51, 0.055, 0.55); puff(0.35, y - 0.6, 0.05, 0.35); }
 }
+function kettleEyes(p) { for (const [x, r] of EYES_AT) p.lay(p.dot(x, 0.16, r), light('#fdf6e6')); } // The same two dots, shining by themselves. Hard edges, no slit, no glow: yellow with a slit is a Mob.
 function kettleLeg(p) { bar(p, [[0, 0], [-0.045, 0.14], [0.0, 0.3]], t => 0.024 - 0.006 * t, STEEL); p.lay(p.dot(-0.045, 0.14, 0.017), IRON); put(p, curve([[-0.025, 0.296], [0.015, 0.29], [0.05, 0.31], [0.12, 0.328], [0.04, 0.338], [-0.025, 0.336]], 3, true), times(IRON, 1.05), { rim: 0.7 }); } // As thin as the Thief's, with a small pointed foot.
 
 // ---------------------------------------------------------------- Doorknocker
@@ -180,7 +182,7 @@ const TONE = 0.85, HANGS = { 'hand-street-lamp-head': 0.06, 'hand-street-lamp-li
 const draw = {
   'hand-scrap-pick': scrapPick, 'hand-bell-pick': bellPick, 'hand-axe': axe, 'hand-snipper-axe': snipperAxe, 'hand-snipper-hammer': snipperHammer, 'hand-stray-hand': strayHand, 'stray-hand-outline': strayOutline, 'hand-springbow': springbow, bolt, 'bolt-rope': ropeBolt,
   'hand-pocket-candle': candle, 'candle-flame': candleFlame, 'candle-flame-edge': candleFlameEdge, 'candle-big': candleBig, 'candle-big-edge': candleBigEdge, 'hand-street-lamp': lampPost, 'hand-street-lamp-head': lampHead, 'hand-street-lamp-light': lampLight,
-  'nine-skips-stone': stone, 'hand-low-note': fork, 'low-note-dust': dust, 'hand-baton': baton, 'grumpy-box-stand': grumpyBox, 'grumpy-box-crank': crank, 'grumpy-box-fist': fist, 'grumpy-box-spring': spring, 'hand-doorknocker': knocker, 'hand-doorknocker-ring': knockerRing, 'door-of-light': lightDoor, kettle, 'kettle-leg': kettleLeg
+  'nine-skips-stone': stone, 'hand-low-note': fork, 'low-note-dust': dust, 'hand-baton': baton, 'grumpy-box-stand': grumpyBox, 'grumpy-box-crank': crank, 'grumpy-box-fist': fist, 'grumpy-box-spring': spring, 'hand-doorknocker': knocker, 'hand-doorknocker-ring': knockerRing, 'door-of-light': lightDoor, kettle, 'kettle-leg': kettleLeg, 'kettle-eyes': kettleEyes
 };
 const ORIGIN = { hand: q => q.grip, foot: q => [q.w / 2, q.h], middle: q => [q.w / 2, q.h / 2], top: q => [q.w / 2, HANGS[q.name]], wrist: q => [0.08, q.h / 2] };
 const all = hand.flatMap((q, n) => Array.from({ length: q.frames }, (_, k) => {

@@ -9,7 +9,7 @@ import { LIFT, open } from './canvas.mjs';
 import { GROUND as B, QUARTERS, here } from './list.mjs';
 
 /** Letters of the maps here, and which kind lies over which where two meet: the later one over the earlier. */
-export const KINDS = { d: 'rubble', s: 'silt', '#': 'stone', b: 'brass', h: 'hard', i: 'cold-iron', f: 'frame' }, ORDER = Object.values(KINDS);
+export const KINDS = { d: 'rubble', s: 'silt', t: 'timber', '#': 'stone', b: 'brass', h: 'hard', i: 'cold-iron', f: 'frame' }, ORDER = Object.values(KINDS);
 const INK = C.ink.map(v => v * 0.8), ABYSS = C.abyss;
 /** look.md, How bright a picture is shown. On the screen = the pixel in the file x this. d, l: how strong day and lamp light are there, 0 to 1. */
 export const FULL = { ground: 1.25, thing: 1.25, wall: 0.9 }, DAY = { bright: [0.79, 0.86, 0.92], dim: [0.3, 0.37, 0.46] }, LAMP = [1.21, 0.97, 0.73], NONE = { plain: [0.066, 0.116, 0.143], brown: [0.096, 0.102, 0.102] };
