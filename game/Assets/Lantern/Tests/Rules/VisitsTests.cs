@@ -801,7 +801,7 @@ namespace Lantern.Tests.Rules
                 {
                     saver.Ask();
                     saver.Continue(Evening, 1);
-                    MoveAStone(host, harbour.World);
+                    MoveStones(host, harbour);
                 }
                 Saving last = asksFirst ? saver.Ask() : null;
                 harbour.Visits.Leave(hostId);
