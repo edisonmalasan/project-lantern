@@ -277,9 +277,9 @@ new = 'return GiveRows(bag, kind => true);'
 name = "the quick bar stays"
 file = "game/Assets/Lantern/Rules/Chest.cs"
 old = '''Enumerable.Range(Bag.QuickPlaces, Bag.Places - Bag.QuickPlaces)
-                .Where'''
+                    .Where'''
 new = '''Enumerable.Range(1, Bag.Places - 1)
-                .Where'''
+                    .Where'''
 
 [[break]]
 name = "a favourite is not sent"
@@ -291,8 +291,10 @@ new = ''
 [[break]]
 name = "nothing goes from the rows into a chest that is gone"
 file = "game/Assets/Lantern/Rules/Chest.cs"
-old = 'private int GiveRows(Bag bag, Func<ItemKind, bool> wanted) => IsGone'
-new = 'private int GiveRows(Bag bag, Func<ItemKind, bool> wanted) => false'
+old = '''return IsGone
+                ? 0'''
+new = '''return false
+                ? 0'''
 
 [[break]]
 name = "what does not fit stays in the bag"
@@ -756,3 +758,72 @@ name = "parts are counted before memory is taken"
 file = "game/Assets/Lantern/Rules/PackedChest.cs"
 old = 'int partsLeft = Thing.MostPartsInAll;'
 new = 'int partsLeft = int.MaxValue;'
+
+[[break]]
+name = "can upgrade looks for a weapon and for room"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'if (answer.WrongThing || Recipe.All[recipe].UpgradesTo == 0)'
+new = 'if (true)'
+
+[[break]]
+name = "one weapon that fits is enough"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'if (one.Yes)'
+new = 'if (!one.WrongThing)'
+
+[[break]]
+name = "a weapon that does not fit says why"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'refusal ??= one;'
+new = '{ }'
+
+[[break]]
+name = "without a weapon it says so"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'return refusal ?? new CraftAnswer(answer.Station, answer.Missing, 0, noWeapon: true);'
+new = 'return refusal ?? answer;'
+
+[[break]]
+name = "no weapon is not a yes"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = '&& !noRoom && !noWeapon'
+new = '&& !noRoom'
+
+[[break]]
+name = "an upgrade counts once a press"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'upgrades ? (yes ? 1 : 0) : times'
+new = 'times'
+
+[[break]]
+name = "checking a weapon upgrades nothing"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'Try(recipe, (place, seen), bag, chests, stations, false)'
+new = 'Try(recipe, (place, seen), bag, chests, stations, true)'
+
+[[break]]
+name = "crafting needs its chests"
+file = "game/Assets/Lantern/Rules/Crafting.cs"
+old = 'throw new ArgumentNullException(nameof(chests));'
+new = 'chests = new Chest[0];'
+
+[[break]]
+name = "a gone chest gives nothing"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'return IsGone ? 0 : Enumerable.Range(0, Places)'
+new = 'return Enumerable.Range(0, Places)'
+
+[[break]]
+name = "a gone chest is not sorted"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = '''
+            if (IsGone)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "a chest asks for a bag by name"
+file = "game/Assets/Lantern/Rules/Chest.cs"
+old = 'throw new ArgumentNullException(nameof(bag));'
+new = 'return;'
