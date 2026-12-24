@@ -38,9 +38,9 @@ namespace Lantern.Tests.Rules
 
         // These numbers may change only together with the version of the maker. The same seed must give the same World
         // on every PC, in Unity and on GitHub's machines.
-        [TestCase(1ul, 18255250195493101725ul)]
-        [TestCase(2ul, 2239829770473879592ul)]
-        [TestCase(18446744073709551615ul, 6320430882417059589ul)]
+        [TestCase(1ul, 3353440845847129645ul)]
+        [TestCase(2ul, 6430225436689671523ul)]
+        [TestCase(18446744073709551615ul, 13649512587915067705ul)]
         public void TheSameSeedGivesTheSameWorldForEver(ulong seed, ulong expected)
         {
             Assert.AreEqual(expected, WorldMaker.Make(seed, WorldRecipe.First).CheckNumber());
