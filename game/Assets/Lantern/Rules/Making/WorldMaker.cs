@@ -64,6 +64,8 @@ namespace Lantern.Rules
             StampPlaces();
             StrewLooseGround(ChanceOf(8));
             LayOres(ChanceOf(9));
+            StrewFinds(ChanceOf(10));
+            CutSlopes();
         }
 
         private Chance ChanceOf(int step) => new Chance(seed, attempt, step);
