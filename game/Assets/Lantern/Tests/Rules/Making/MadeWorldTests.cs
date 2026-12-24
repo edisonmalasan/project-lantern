@@ -172,6 +172,24 @@ namespace Lantern.Tests.Rules
             AssertFails("C02");
         }
 
+        // Only the ground under the chest leads down to it: hard stone all round. With a pot there, a player digs through.
+        [TestCase(FindKind.Chest, true)]
+        [TestCase(FindKind.Pot, false)]
+        public void AStreetLampUnderSomethingThatStaysFailsC06(FindKind over, bool fails)
+        {
+            Remove(FindKind.StreetLamp, find => true);
+            // At the start's flat ground, five below it.
+            var deep = new Spot(203, 75);
+            for (int x = 200; x <= 206; x++)
+                for (int y = 71; y <= 80; y++)
+                    Put(x, y, x == 203 && y >= 75 ? BlockKind.Stone : BlockKind.HardStone);
+            plan.Finds.RemoveAll(find => find.Spot.X == 203 && find.Spot.Y == 81);
+            plan.Finds.Add(new Find(FindKind.StreetLamp, deep));
+            plan.Finds.Add(new Find(over, new Spot(203, 81)));
+
+            Assert.AreEqual(fails, Failures().Any(line => line.StartsWith("C06", StringComparison.Ordinal)), string.Join("; ", Failures()));
+        }
+
         [Test]
         public void TwoThingsInOneSpotFailC03()
         {

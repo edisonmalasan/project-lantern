@@ -31,11 +31,16 @@ namespace Lantern.Rules
             this.world = world;
             this.plan = plan;
             this.recipe = recipe;
-            var objects = new WorldObjects(world);
+            // Who digs can take away a pot that is in their way, but not a chest or a hook.
+            WorldObjects all = new WorldObjects(world), forGood = new WorldObjects(world);
             foreach (Find find in plan.Finds)
-                if (!objects.TryPut(find))
+            {
+                if (!all.TryPut(find))
                     shared ??= find;
-            var walker = new Walker(world, plan.Finds, objects.IsProtected);
+                else if (!all[find.Spot].Type.IsUsedUp)
+                    forGood.TryPut(find);
+            }
+            var walker = new Walker(world, plan.Finds, forGood.IsProtected);
             walking = walker.From(plan.Start, digs: false);
             digging = walker.From(plan.Start, digs: true);
         }

@@ -71,13 +71,13 @@ namespace Lantern.Tests.Rules
         {
             WorldObjects objects = Empty();
             objects.Put(new WorldObject(ItemKind.Workbench, new Spot(47, 30)));
-            objects.Put(new WorldObject(ItemKind.Forge2, new Spot(12, 30)));
+            objects.Put(new WorldObject(ItemKind.Forge2, new Spot(12, 31)));
             objects.Put(new WorldObject(ItemKind.Table, new Spot(33, 30)));
             Assert.IsEmpty(objects.StationsNear(Player), "17 to the right, 17 to the left");
 
-            objects.Put(new WorldObject(ItemKind.Workbench, new Spot(46, 31 - 1 + 10)));
+            objects.Put(new WorldObject(ItemKind.Workbench, new Spot(46, 40)));
             Assert.IsEmpty(objects.StationsNear(Player), "too far on a slant");
-            objects.Put(new WorldObject(ItemKind.Forge2, new Spot(13, 34 - 5)));
+            objects.Put(new WorldObject(ItemKind.Forge2, new Spot(13, 29)));
             Assert.AreEqual(new[] { ItemKind.Forge2 }, objects.StationsNear(Player).ToArray(), "its right side is 16 away");
             objects.Put(new WorldObject(ItemKind.Workbench, new Spot(30, 46)));
             objects.Put(new WorldObject(ItemKind.Workbench, new Spot(30, 40)));
