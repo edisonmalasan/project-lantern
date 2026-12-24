@@ -202,6 +202,15 @@ Weapon, light and hook in one. Slow and enormous beside the Stray Hand.
 | **Version 1** | Swing, plant, light, hook, pull out. All of it: without the hook it is only a heavy blade |
 | **Version 2** | A friend swinging from it turns the lamp, and its arm hits Mobs (17 damage, at most twice a second for each Mob, decided by the PC of the one who swings) |
 
+**In detail.** By the Game Designer, 2026-12-24, for [#53](https://github.com/edisonmalasan/project-lantern/issues/53). First guesses.
+
+- **Where it plants:** 2 columns ahead of you, the way you face; else 1; **else in your own column, so that you can plant it at the edge of a hole you look into.** On the flat top of a Firm Block, from 1 Block above your feet to 1 below. Not on half Blocks, slopes or Platforms. The same after an up or down swing.
+- **Its three cells** are taken: nobody can place anything there. Everybody walks through it. The light comes from the top one, and keeps new Mobs away like any lit lamp.
+- **"Within 3 Blocks":** from your middle to the nearest point of the post. Further off, a tap does nothing. Only its owner can pull it out or call it, with the Street Lamp in hand. The pull-out hits 2.8 to each side of your middle and 2.8 up from your feet.
+- **After pulling it out or calling it back,** holding on does nothing until you press again.
+- **Dash** during the start: no blow and no planting. During the hit: it still plants. **A knockback** before the hit is over: no planting.
+- **It also comes back** at a restart and when the World closes. Walking far away or taking another weapon leaves it standing.
+
 **Fun if** somebody plants it over a hole just to swing.
 
 ## 7. Nine Skips
@@ -233,6 +242,16 @@ The best toy for two in this list, and the one most in danger from a slow connec
 
 **How wrong it gets** (worked out): between Host and Guest 1.1 Blocks, right again after 0.06 s. Between two Guests 3.0 Blocks, right again after 0.17 s. Without the 0.10 s of holding it would be 2.4 and 4.7. Back over 8 Blocks the stone needs 0.56 s, so there is time to see it and answer. **Closer than about 5 Blocks two Guests will not manage it,** and that is all right.
 
+**In detail.** By the Game Designer, 2026-12-24, for [#53](https://github.com/edisonmalasan/project-lantern/issues/53). First guesses.
+
+- **Every touch of a Block is a skip.** On top of one it hops, a side turns it round, a ceiling turns it down. A half step is a side. On a slope it hops along the slope. On a Platform it hops from above, and flies up through it from below.
+- **After a skip** it goes sideways with its whole speed and 4 up, so a batted stone hops further. Thrown straight up or down, it then goes the way you faced.
+- **It is also gone** 3 s after its last touch or bat, for example in a deep hole.
+- **Your own stone** can be batted by you only once a wall or a ceiling has turned it. After each bat of yours that begins again.
+- **Any attack of a player bats:** swing, shot, flame or note, but not a Helper. One use bats a stone once, and can still hit Mobs.
+- **Light:** 1 for each flight that hits something, to the player whose flight it is.
+- **The Host** refuses a bat that arrives more than 1 s after its time. The batter's count of skips stands if it is at most 1 away from the Host's own; otherwise the Host's counts.
+
 **Fun if** two people forget the Mob in the middle.
 
 ## 8. Low Note
@@ -244,7 +263,7 @@ The only weapon that is better **because** there are Blocks. Version 1 needs Blo
 | **Use** | Start 0.14 (you strike the fork), then the note runs out in 0.20 s: a line 5 Blocks long and 1 wide, in four directions. Rest 0.50 |
 | **Forward** | Standing on ground, it runs **in the floor** and strikes everything that stands on that floor within 5 Blocks |
 | **Up, down, or at a wall** | It goes through solid ground and strikes everything on the line, inside and on the other side |
-| **Strength** | 26 if the line enters a solid Block within 1.5 Blocks of you. Only through air: 13, and 3 Blocks far. **A boss struck through ground takes half,** as for every such weapon |
+| **Strength** | 26 if the line enters a solid Block within 1.5 Blocks of you. Only through air: 13, and 3 Blocks far. **A boss takes half if a Block stands between you and it,** as for every such weapon: a wall is no safe place to win from. A note in the floor of open ground strikes it fully |
 | **Trick: listen** | If the note reaches a hollow behind at least one solid Block, up to 10 Blocks away, the hollow answers: a lower note, and its outline stands pale in the dark for 2 seconds. Ore does not answer |
 | **Holding** | 0.40 s after the strike: the note is **listened to only**, 16 Blocks far instead of 10, and strikes nothing |
 | **Thread** | Runs to the other end and strikes with full strength 1.5 round it. The friend or hook there is not hurt |
@@ -252,9 +271,19 @@ The only weapon that is better **because** there are Blocks. Version 1 needs Blo
 | **Blocks** | Passes through all, changes none. A PC knows only the ground that has arrived. Further away nothing answers, which looks like solid ground: never read more than 20 Blocks out |
 | **Sound** | One deep struck fork, felt more than heard, and the answer of a hollow as a second note, lower the bigger it is |
 | **Look** | A tuning fork as long as your arm in dark steel; along the line dust jumps from the ground, and that is all you see |
-| **Own tests** | A dummy behind 1, 3 and 5 Blocks is hit, behind 6 not. Half strength through air, and against Old Hush through ground. The same cave outline on both sides. Never longer than 1 ms for one strike |
+| **Own tests** | A dummy behind 1, 3 and 5 Blocks is hit, behind 6 not. Half strength through air, and against Old Hush through a wall; full strength when he lies on the open floor. The same cave outline on both sides. Never longer than 1 ms for one strike |
 | **Version 1** | The four lines, dust, the answer of hollow places |
 | **Version 2** | Listening further by holding; the thread; a Big Spark (3 Light, all four directions at once, 60) |
+
+**In detail.** By the Game Designer, 2026-12-24, for [#53](https://github.com/edisonmalasan/project-lantern/issues/53). First guesses.
+
+- **Where it begins:** at the front of your body, at your head going up, at your feet going down.
+- **How far through ground:** 5.5 Blocks from the face of the first solid Block, which must be within 1.5 of you. So it always strikes what stands behind 5 Blocks and never what stands behind 6, wherever you stand. In the floor and in the table, 5 stays 5.
+- **Is there a Block?** The middle line of the note counts, not its edges. Otherwise every note close above a floor would count as one through ground.
+- **Forward, with your feet on ground:** in the floor, with full strength. It follows slopes and steps of one Block, up and down. A gap or a higher step ends it. It strikes what has its feet within 1 Block above that floor. **If a step higher than one Block stands within 1.5 of you, it goes into that wall instead.**
+- **A Platform is not ground:** on one, forward goes through air.
+- **"Between you and a boss":** no clear line from your middle to any part of its body.
+- **Listening:** along the note's line, up to 10 Blocks, it looks for an empty cell behind a solid Block whose air is **not joined to yours**. One that is joined is passed over, and it looks on behind it. The hollow is all the air joined to that cell, no further than 20 Blocks from you; air that is joined to yours only further out counts as not joined. Its size sets how low it answers.
 
 **Fun if** somebody strikes the ground every ten steps although there is no Mob.
 
