@@ -135,7 +135,7 @@ new = 'if (most == -7)'
 [[break]]
 name = "air gives nothing"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = '''if (block.Kind != BlockKind.None)
+old = '''if (kind != BlockKind.None)
 '''
 new = '''if (true)
 '''

@@ -130,8 +130,8 @@ namespace Lantern.Rules
             new Item(ItemKind.PracticeDummy, "Practice dummy", ItemGroup.Block, 1, Some, placesObject: true),
             new Item(ItemKind.Forge2, "Forge 2", ItemGroup.Block, 1, Some, placesObject: true),
             new Item(ItemKind.BrassBar, "Brass bar", ItemGroup.Material, 2, Many),
-            new Item(ItemKind.Glass, "Glass", ItemGroup.Block, 1, Many),
-            new Item(ItemKind.Brick, "Brick", ItemGroup.Block, 1, Many),
+            new Item(ItemKind.Glass, "Glass", ItemGroup.Block, 1, Many, BlockKind.Glass),
+            new Item(ItemKind.Brick, "Brick", ItemGroup.Block, 1, Many, BlockKind.Brick),
             new Item(ItemKind.Hook, "Hook", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.LampPost, "Lamp post", ItemGroup.Block, 2, Some, placesObject: true),
             new Item(ItemKind.PaperLantern, "Paper lantern", ItemGroup.Block, 2, Some, placesObject: true),
@@ -191,14 +191,15 @@ namespace Lantern.Rules
 
         /// <summary>
         /// What a Block gives when it is dug, whatever its shape and marks. Only a platform is another thing than its
-        /// Block. Air and Frame give nothing.
+        /// Block, and the wall of a house gives Timber. Air and Frame give nothing.
         /// Only the Host asks, after it has said yes to the dig.
         /// </summary>
         public static Stack Dug(Block block)
         {
-            if (block.Kind != BlockKind.None)
+            BlockKind kind = block.Kind == BlockKind.HouseTimber ? BlockKind.Timber : block.Kind;
+            if (kind != BlockKind.None)
                 foreach (Item item in all)
-                    if (item != null && item.Block == block.Kind
+                    if (item != null && item.Block == kind
                         && (item.Shape == BlockShape.Platform) == (block.Shape == BlockShape.Platform))
                         return new Stack(item.Kind, 1);
             return default;

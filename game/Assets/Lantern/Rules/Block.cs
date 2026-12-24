@@ -67,7 +67,7 @@ namespace Lantern.Rules
     /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
     public readonly struct Block : IEquatable<Block>
     {
-        internal const BlockKind NewestKind = BlockKind.ColdIronOre;
+        internal const BlockKind NewestKind = BlockKind.Glass;
         internal const WallKind NewestWall = WallKind.Stone;
         internal const BlockShape NewestShape = BlockShape.Platform;
         internal const Sickness NewestSickness = Sickness.Hurry;
