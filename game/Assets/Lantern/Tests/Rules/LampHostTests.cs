@@ -46,6 +46,19 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ASwingHitsEverythingItTouchesAsFarAsItReaches()
+        {
+            Use(100);
+            Assert.AreEqual(HitRefusal.None, host.Hit(Anna, 1, Dummy, new Body(12, 1.4f, 0.8f, 0.8f), 100.1).Refusal);
+
+            HitAnswer far = host.Hit(Anna, 1, Dummy + 1, new Body(15, 1.4f, 0.8f, 0.8f), 100.1);
+            Assert.AreEqual((HitRefusal.None, 35, 0), (far.Refusal, far.Damage, far.Light));
+            Assert.AreEqual(HitRefusal.AlreadyHit, host.Hit(Anna, 1, Dummy, new Body(12, 1.4f, 0.8f, 0.8f), 100.1).Refusal);
+            Assert.AreEqual(HitRefusal.TooFar,
+                host.Hit(Anna, 1, Dummy + 2, new Body(17, 1.4f, 0.8f, 0.8f), 100.1).Refusal);
+        }
+
+        [Test]
         public void APlantingThatCanNotBeIsRefused()
         {
             Use(100);
