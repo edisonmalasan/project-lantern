@@ -96,6 +96,70 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AStrikeWhileNothingHurtsThemIsToldAsNoHurt()
+        {
+            Pc reed = Joined(1);
+            int mob = Dummy(162);
+            Play(1);
+            var hurts = HurtsOf(reed);
+            reed.Guest.BeHit(Strike(reed, mob), now, reed.Body);
+            reed.Guest.BeHit(Strike(reed, mob), now, reed.Body);
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { (HurtOf.Mob, TrundlerHit), (HurtOf.Mob, 0) }, hurts);
+            Assert.AreEqual(100 - TrundlerHit, Life(1).Health);
+        }
+
+        [Test]
+        public void AHitFromBeforeTheyWokeBelongsToTheOldPlace()
+        {
+            Pc reed = Joined(1);
+            int mob = Dummy(162);
+            Play(1);
+            // It strikes on and on.
+            HurtBy strike = Strike(reed, mob);
+            double before = now;
+            host.Hurt(1, 100);
+            Play(6);
+            Assert.AreEqual((LifeState.Stands, 100), (Life(1).State, Life(1).Health));
+            reed.Guest.BeHit(strike, before, reed.Body);
+            Play(0.5);
+            Assert.AreEqual(100, Life(1).Health);
+            reed.Guest.BeHit(Strike(reed, mob), now, reed.Body);
+            Play(0.5);
+            Assert.AreEqual(100 - TrundlerHit, Life(1).Health);
+        }
+
+        [Test]
+        public void AGhostThatIsHitDoesNotFallAgain()
+        {
+            Pc reed = Joined(1), friend = Joined(2, 163.5f);
+            int mob = Dummy(168);
+            var fell = new List<int>();
+            host.Fell += fell.Add;
+            Play(1);
+            host.Hurt(1, 100);
+            Play(0.7);
+            friend.Guest.Hold(ThreadEnd.OnPlayer(1), friend.Body);
+            Play(0.3);
+            reed.Guest.BeHit(Strike(reed, mob), now, reed.Body);
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { 1 }, fell);
+            Assert.AreEqual(ThreadEnd.OnPlayer(1), host.ThreadOf(2), "the friend holds on");
+        }
+
+        [Test]
+        public void ASpareFlameGivesMoreHealthAtOnce()
+        {
+            Joined(1);
+            Pc friend = Joined(2, 163.5f);
+            host.Hurt(1, 30);
+            Assert.IsTrue(host.WhoIs(1).Finds.TakeFlame(harbour.Id, new Spot(5, 5)));
+            Play(0.3);
+            Assert.AreEqual((90, 120), (Life(1).Health, Life(1).Most));
+            AssertTheSameLives(friend);
+        }
+
+        [Test]
         public void ABeeStingsOnlyWhomItIsAfter()
         {
             Pc reed = Joined(1), friend = Joined(2, 163.5f);

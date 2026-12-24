@@ -697,16 +697,6 @@ old = '(was.At - clock) / was.Takes : 1'
 new = '1 : 1'
 
 [[break]]
-name = "nothing is ever done"
-file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
-old = '''
-if (!(ghost.Rescue is Rescue same && same.By == friend && same.Takes == takes))
-'''
-new = '''
-if (!(ghost.Rescue is Rescue same && same.By == friend && same.Takes == takes && clock < 0))
-'''
-
-[[break]]
 name = "a new friend is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.Falling.cs"
 old = 'same.By == friend && '

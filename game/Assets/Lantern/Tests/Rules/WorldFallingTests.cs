@@ -95,6 +95,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ALampIsTouchedWithTheHeadToo()
+        {
+            truth[new Spot(165, Ground)] = new Block(BlockKind.Stone);
+            objects.Put(new WorldObject(ObjectKind.Lamp, new Spot(165, Ground + 1)));
+            Pc reed = Joined(1);
+            WalkTo(reed, 165.5f);
+            Assert.IsEmpty(harbour.Lamps.Of(reed.Character.Id));
+            // In a jump: the feet are in the Spot below the lamp.
+            host.See(1, new Body(165.5f, Ground + 0.8f, 0.8f, 0.8f));
+            Play(0.1);
+            CollectionAssert.AreEqual(new[] { new Spot(165, Ground + 1) }, harbour.Lamps.Of(reed.Character.Id));
+        }
+
+        [Test]
         public void AGhostTouchesNoLamp()
         {
             LampAt(165);
@@ -111,6 +125,10 @@ namespace Lantern.Tests.Rules
         {
             LampAt(165);
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, With()) : Joined(1);
+            var moves = MovesOn(reed);
+            reed.Guest.ToLamp(reed.Body);
+            Play(0.3);
+            Assert.IsEmpty(moves, "they stand");
             host.Hurt(1, 100);
             Play(0.5);
             reed.Guest.ToLamp(reed.Body);
@@ -188,6 +206,20 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(Digs(1002));
             host.Hear(1, Here(1003, 1));
             Assert.IsTrue(Digs(1004));
+
+            // The next order has a number of its own: an old answer that comes late does not count for it.
+            truth[new Spot(161, Ground - 1)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            Play(2.2);
+            Assert.IsTrue(host.Hurt(1, 100));
+            for (int i = 0; i < 200 && Life(1).State != LifeState.Stands; i++)
+                PlayATick();
+            Assert.AreEqual(LifeState.Stands, Life(1).State);
+            reed.ToHost.Cut();
+            reed.ToGuest.Cut();
+            host.Hear(1, Here(1005, 1));
+            Assert.IsFalse(Digs(1006));
+            host.Hear(1, Here(1007, 2));
+            Assert.IsTrue(Digs(1008));
 
             bool Digs(int number)
             {
@@ -383,6 +415,7 @@ namespace Lantern.Tests.Rules
             reed.Guest.ToLamp(reed.Body);
             Play(0.3);
             Assert.AreEqual(inAFight ? LifeState.Ghost : LifeState.Waits, Life(1).State);
+            Assert.AreEqual(inAFight ? Refusal.NotYet : Refusal.None, LastAnswer(reed));
             if (inAFight)
             {
                 // It has floated out of the place, and the friend has run away.
@@ -630,8 +663,11 @@ namespace Lantern.Tests.Rules
             Play(0.3);
             Assert.AreEqual(moves > 0, friend.Guest.Lives[1].PassesAt.HasValue);
             Assert.AreEqual((has, friendHas), (Life(1).Light, Life(2).Light));
+            double? arrives = Life(1).PassesAt;
             reed.Guest.PassLight(reed.Body);
-            Play(1);
+            Play(0.2);
+            Assert.AreEqual(arrives, Life(1).PassesAt, "it goes on as it began");
+            Play(0.8);
             Assert.AreEqual((has - moves, friendHas + moves), (Life(1).Light, Life(2).Light));
             CollectionAssert.AreEqual(moves > 0 ? new[] { (1, 2, moves) } : new (int, int, int)[0], passed);
             Play(1);
