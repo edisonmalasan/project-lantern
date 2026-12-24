@@ -174,13 +174,13 @@ By the Game Designer, 2026-12-24, for [#52](https://github.com/edisonmalasan/pro
 
 On the surface only; underground nothing changes. Seconds are counted from the start of the Dim, on the World's clock.
 
-| Seconds into the Dim | At most near one player | One comes every | Mobs of the dark |
+| When | At most near one player | One comes every | Mobs of the dark |
 |---|---|---|---|
-| 0 | 3 | 15 s | no |
-| 10 | 4 | 12.7 s | no |
-| 15 | 4 | 11.5 s | **from now** |
-| 20 | 5 | 10.3 s | yes |
-| 30 | 5 | 8 s | yes |
+| second 0 | 3 | 15 s | no |
+| second 10 | 4 | 12.7 s | no |
+| second 15 | 4 | 11.5 s | **from now** |
+| second 20 | 5 | 10.3 s | yes |
+| second 30 | 5 | 8 s | yes |
 
 The time between two shrinks evenly. Whoever is waiting for the next one never waits longer than the time that counts now. **At the first moment of the Bright** all numbers of the lit surface count at once. Nobody disappears: those above 3 stay until they are beaten or left behind, and no new one comes before there are fewer than 3.
 
