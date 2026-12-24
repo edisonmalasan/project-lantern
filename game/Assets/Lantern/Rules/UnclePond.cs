@@ -9,6 +9,7 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class UnclePond
     {
+        private readonly World world;
         private readonly LooseItems loose;
         private readonly UncleGreen green;
         private readonly HashSet<ItemKind> eaten = new HashSet<ItemKind>();
@@ -16,8 +17,9 @@ namespace Lantern.Rules
         // The day on which he was beaten.
         private long? isFullOn;
 
-        public UnclePond(LooseItems loose, UncleGreen green)
+        public UnclePond(World world, LooseItems loose, UncleGreen green)
         {
+            this.world = world;
             this.loose = loose;
             this.green = green;
         }
@@ -63,7 +65,13 @@ namespace Lantern.Rules
         public static bool Likes(ItemKind kind) => kind != ItemKind.BellBronze
             && Item.Of(kind).Group is ItemGroup.Block or ItemGroup.Material or ItemGroup.Potion;
 
-        // On the green, not on the side of the wall.
-        private Spot Beside() => new Spot(green.Bed.X == green.Inside.X ? green.Bed.Right + 1 : green.Bed.X - 1, green.Floor);
+        // On the green, not on the side of the wall, and on top of what somebody has built there.
+        private Spot Beside()
+        {
+            var beside = new Spot(green.Bed.X == green.Inside.X ? green.Bed.Right + 1 : green.Bed.X - 1, green.Floor);
+            while (world.Contains(beside) && world[beside].IsSolid)
+                beside = new Spot(beside.X, beside.Y + 1);
+            return beside;
+        }
     }
 }

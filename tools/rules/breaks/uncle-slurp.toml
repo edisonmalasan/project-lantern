@@ -342,3 +342,17 @@ name = "whoever hangs is drawn too"
 file = "game/Assets/Lantern/Rules/UncleSlurp.cs"
 old = '!hangs && Breathes(time)'
 new = 'Breathes(time)'
+
+[[break]]
+name = "who jumps out holds a thread for the Host"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''                EndThread(asked.Player, asked.Guest);
+                Finish(asked, JumpsOut'''
+new = '                Finish(asked, JumpsOut'
+
+[[break]]
+name = "who jumps out holds a thread on their PC"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = '''            HoldNothing();
+            Ask(MessageKind.Pull'''
+new = '            Ask(MessageKind.Pull'

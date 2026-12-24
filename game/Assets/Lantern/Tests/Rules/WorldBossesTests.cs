@@ -431,6 +431,22 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoJumpsOutHoldsNoThreadEither()
+        {
+            Pc wick = Joined(2, 163.5f), reed = Joined(1);
+            host.SetBoss(new BossState(Uncle.Number, Green.Place, BossPhase.Fighting, now, 2, Uncle.Health, 0));
+            host.Snare(Uncle.Number, 1);
+            Play(0.3);
+            reed.Guest.Hold(ThreadEnd.OnPlayer(2), reed.Body);
+            Play(0.3);
+            Assert.AreEqual(ThreadEnd.OnPlayer(2), host.ThreadOf(1));
+            Assert.IsTrue(reed.Guest.JumpsOut(reed.Body));
+            Assert.IsTrue(reed.Guest.Held.IsNothing);
+            Play(0.3);
+            Assert.IsTrue(host.ThreadOf(1).IsNothing);
+        }
+
+        [Test]
         public void WhoJumpsOutAsHeSpitsHearsOfItNoMore()
         {
             Pc wick = Joined(2, 163.5f), reed = Joined(1);

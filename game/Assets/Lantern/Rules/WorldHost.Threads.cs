@@ -151,6 +151,7 @@ namespace Lantern.Rules
             if (end.Equals(ThreadEnd.OnPlayer(asked.Player)))
             {
                 // On their PC it is over already, so nothing is asked but whether they were held.
+                EndThread(asked.Player, asked.Guest);
                 Finish(asked, JumpsOut(asked.Player) ? Refusal.None : Refusal.NothingThere);
                 return;
             }

@@ -25,7 +25,7 @@ namespace Lantern.Tests.Rules
                 for (int y = 0; y < 20; y++)
                     world[new Spot(x, y)] = new Block(BlockKind.Silt);
             loose = new LooseItems();
-            pond = new UnclePond(loose, Green);
+            pond = new UnclePond(world, loose, Green);
         }
 
         private static UncleForm Form(UncleShape shape, int thingsOut = 0) => new UncleForm(shape, false, thingsOut);
@@ -118,6 +118,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhatHeSpitsOutLiesOnTopOfWhatIsBuiltThere()
+        {
+            foreach (int y in new[] { 20, 21 })
+                world[new Spot(25, y)] = default(Block).Placed(BlockKind.Timber, BlockShape.Full);
+            int first = Throw(ItemKind.Glowbud, InThePond), same = Throw(ItemKind.Glowbud, InThePond);
+            Assert.IsFalse(pond.Eats(4));
+            CollectionAssert.AreEqual(new[] { same }, loose.Ids, $"{first} is eaten.");
+            Assert.AreEqual(new Spot(25, 22), loose.At(same));
+        }
+
+        [Test]
         public void ANewBrightAndHeHasForgottenIt()
         {
             Throw(ItemKind.Honey, InThePond);
@@ -133,7 +144,7 @@ namespace Lantern.Tests.Rules
         public void WhatHeHasHadAlreadyAndWhatIsTooMuchComesBackOntoTheGrass([Values] bool isMirrored)
         {
             UncleGreen green = isMirrored ? Mirrored : Green;
-            pond = new UnclePond(loose, green);
+            pond = new UnclePond(world, loose, green);
             var inIt = new Spot(green.Bed.X + 3, green.Bed.Y);
             int five = Throw(ItemKind.Honey, inIt, 5);
             Assert.IsFalse(pond.Eats(4));
@@ -330,7 +341,7 @@ namespace Lantern.Tests.Rules
             Assert.IsNull(UncleOrders.Strike(new BossAttack(1, (int)UncleMove.Hop, 1, 0, 34, UncleOrders.Details(true, Form(UncleShape.Hill), 0, 38)), world, Green));
             // As far as the wall lets him, whatever is said.
             UncleWalk wild = UncleOrders.Walks(new BossAttack(1, (int)UncleMove.Hop, 1, 0, 1e30f, UncleOrders.Details(true, Form(UncleShape.Hill), 0, 1e30f)), Green).Single();
-            Assert.AreEqual((50f, 50f, 50f), (wild.FromX, wild.ToX, wild.XAt(0)));
+            Assert.AreEqual((50f, 50f, 50f, 50f, 50f), (wild.FromX, wild.ToX, wild.XAt(-1), wild.XAt(0), wild.XAt(1)));
         }
     }
 }

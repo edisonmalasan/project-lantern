@@ -21,7 +21,8 @@ namespace Lantern.Rules
             Takes = takes;
         }
 
-        public float XAt(float time) => time >= Takes ? ToX : FromX + (ToX - FromX) * Math.Max(0, time) / Takes;
+        // On a Guest's PC the order may come before it begins, and a hop to where he stands takes no time.
+        public float XAt(float time) => time <= 0 ? FromX : time >= Takes ? ToX : FromX + (ToX - FromX) * time / Takes;
 
         /// <summary>
         /// Where he hops to within so many seconds, UncleChooser.HopsFor: towards the nearest player, and no further than over

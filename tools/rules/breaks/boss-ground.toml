@@ -237,3 +237,33 @@ file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
 old = '''            there.Ground.Remember();
 '''
 new = ''
+
+[[break]]
+name = "what lies in a hole keeps it open for ever"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (isClosing)'
+new = 'if (false)'
+
+[[break]]
+name = "what lies in a hole always comes up"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'if (isClosing)'
+new = 'if (true)'
+
+[[break]]
+name = "what lies in a tunnel comes up into the ground"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'holes.Contains(open) || world.Contains(open) && world[open].IsSolid'
+new = 'holes.Contains(open)'
+
+[[break]]
+name = "it comes up into the next hole"
+file = "game/Assets/Lantern/Rules/BossGround.cs"
+old = 'holes.Contains(open) || world.Contains(open) && world[open].IsSolid'
+new = 'world.Contains(open) && world[open].IsSolid'
+
+[[break]]
+name = "the Host does not say that it closes"
+file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
+old = 'there.Ground.GoesBack(bodies, isClosing)'
+new = 'there.Ground.GoesBack(bodies)'

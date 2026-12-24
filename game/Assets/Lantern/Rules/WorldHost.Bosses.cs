@@ -106,12 +106,13 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// The World is being closed: all the ground of bosses goes back now, whoever stands there. Before the last save.
+        /// The World is being closed: all the ground of bosses goes back now, whoever stands there and
+        /// whatever lies there. Before the last save.
         /// </summary>
         public void GroundGoesBackNow()
         {
             foreach (BossThere there in bosses.Values)
-                GoesBack(there, new Body[0]);
+                GoesBack(there, new Body[0], isClosing: true);
         }
 
         /// <summary>
@@ -184,11 +185,11 @@ namespace Lantern.Rules
                 GoesBack(there, Everybody().Where(guest => guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));
         }
 
-        private void GoesBack(BossThere there, IEnumerable<Body> bodies)
+        private void GoesBack(BossThere there, IEnumerable<Body> bodies, bool isClosing = false)
         {
             if (there.Ground == null || there.Ground.IsWhole)
                 return;
-            (IReadOnlyList<Spot> changed, IReadOnlyCollection<Chunk> letGo) = there.Ground.GoesBack(bodies);
+            (IReadOnlyList<Spot> changed, IReadOnlyCollection<Chunk> letGo) = there.Ground.GoesBack(bodies, isClosing);
             foreach (Spot spot in changed)
                 TellChanged(spot, null);
             foreach (Chunk chunk in letGo)

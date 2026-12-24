@@ -340,8 +340,8 @@ new = ''
 [[break]]
 name = "he starts before he starts"
 file = "game/Assets/Lantern/Rules/UncleWalk.cs"
-old = 'Math.Max(0, time)'
-new = 'time'
+old = 'time <= 0 ? FromX : time >= Takes'
+new = 'time >= Takes'
 
 [[break]]
 name = "one way for three of them"
@@ -378,3 +378,24 @@ name = "out of the garden"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
 old = '.Select(x => green.AtMost(x, form.Box.Wide)).ToArray();'
 new = '.ToArray();'
+
+[[break]]
+name = "what he spits out is in a Block"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '''            while (world.Contains(beside) && world[beside].IsSolid)
+                beside = new Spot(beside.X, beside.Y + 1);
+'''
+new = ''
+
+[[break]]
+name = "for his bite he is as wide as before"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '''                box = Uncle.Hill[thingsOut];
+'''
+new = ''
+
+[[break]]
+name = "for his bite he is the largest hill"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'box = Uncle.Hill[thingsOut];'
+new = 'box = Uncle.Hill[0];'

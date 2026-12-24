@@ -60,13 +60,13 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(breathes ? 1 : (int?)null, belly.Swallows(100 + time, new[] { At(1, 34) }));
         }
 
-        // A player is 0.8 wide. Somebody may stand in him, and behind his middle nothing draws.
+        // A player is 0.6 wide here. Somebody may stand in him, and behind his middle nothing draws.
         [TestCase(29.5f, false, false)]
         [TestCase(30, true, true)]
-        [TestCase(35.8f, true, true)]
-        [TestCase(36, true, false)]
-        [TestCase(44.3f, true, false)]
-        [TestCase(44.5f, false, false)]
+        [TestCase(35.7f, true, true)]
+        [TestCase(35.9f, true, false)]
+        [TestCase(44.2f, true, false)]
+        [TestCase(44.4f, false, false)]
         public void WhoStandsInFrontOfHimIsDrawnAndFromNearSwallowed(float x, bool isDrawn, bool goesIn)
         {
             foreach (bool right in new[] { true, false })

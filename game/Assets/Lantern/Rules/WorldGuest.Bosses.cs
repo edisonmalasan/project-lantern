@@ -52,7 +52,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// This player jumps while a boss holds them. False if that does not free them. True: they are free at once, and
-        /// SnareOver is not said for them any more. The Host hears that they have pulled themselves out.
+        /// SnareOver is not said for them any more, nor do they hold a thread. The Host hears that they have pulled
+        /// themselves out.
         /// </summary>
         public bool JumpsOut(Body player)
         {
@@ -61,6 +62,7 @@ namespace Lantern.Rules
                 return false;
             foreach (int boss in left)
                 snares.Remove(boss);
+            HoldNothing();
             Ask(MessageKind.Pull, player, writer => Messages.Write(writer, ThreadEnd.OnPlayer(Player)));
             return true;
         }

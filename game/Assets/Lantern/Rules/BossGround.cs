@@ -48,9 +48,10 @@ namespace Lantern.Rules
         /// <summary>
         /// The fight is over. Call it until all IsWhole. bodies: everybody near by; a hole waits while somebody is in it, and
         /// so does a Spot where a thing lies or stands, with those above it. What was placed since then falls as a thing.
-        /// Gives the Blocks that changed, and the Chunks in which an object lost its hold.
+        /// Gives the Blocks that changed, and the Chunks in which an object lost its hold. isClosing: nobody plays here any
+        /// longer. Then only what stands in a hole keeps it open, and what lies there comes up.
         /// </summary>
-        public (IReadOnlyList<Spot> Blocks, IReadOnlyCollection<Chunk> Objects) GoesBack(IEnumerable<Body> bodies)
+        public (IReadOnlyList<Spot> Blocks, IReadOnlyCollection<Chunk> Objects) GoesBack(IEnumerable<Body> bodies, bool isClosing = false)
         {
             var changed = new List<Spot>();
             var letGo = new HashSet<Chunk>();
@@ -73,6 +74,15 @@ namespace Lantern.Rules
                 else
                     before.Remove(spot);
             }
+
+            if (isClosing)
+                foreach (int id in loose.Ids.Where(id => holes.Contains(loose.At(id))).ToList())
+                {
+                    Spot open = loose.At(id);
+                    while (holes.Contains(open) || world.Contains(open) && world[open].IsSolid)
+                        open = new Spot(open.X, open.Y + 1);
+                    loose.MoveTo(id, open);
+                }
 
             HashSet<Spot> waiting = Waiting(holes, bodies.ToList());
             foreach (Spot spot in holes.Where(spot => !waiting.Contains(spot)))
