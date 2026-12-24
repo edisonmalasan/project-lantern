@@ -520,3 +520,46 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 | **Special Delivery** | 4,000 health, never healing. One step of 6 Blocks every 10 s: 1,650 Blocks take 46 minutes, three Brights. A pit counts from 6 deep and 6 wide: 10 s, once in 30 s. Four frozen knots on his back, 1 s of holding each. Asleep in the Dim he takes blows as awake; the first blow wakes him for 60 s |
 | **Overdue** | 4,900 health. The arm and the open drawers take the blows. A borrowed weapon comes back after 20 s, or after 1 s of holding its drawer; then the first hit counts double. It borrows one weapon at a time, also your only one: then pull the drawer. Reading Aloud comes only while it has one. Drawer handles are hooks, 4 Blocks apart |
 | **Long Patience** | 4,900 health, the Air Hose 1,225. Straps are 4 Blocks apart. **Three visits:** of each third (1,633) the first 1,133 can be taken anywhere on the suit, the last 500 only at the face window. Its latch stays open while a friend holds it, 8 s at most; alone 4 s after your pull. A Shrug ends each visit. No blow, no attack: it begins 1.5 s after the first hit and stops when nobody has hit it for 20 s. Hose broken: no more Steam on one side, and Palm rests 0.6 s, not 1 |
+
+### Step 7
+
+| Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
+|---|---|---|---|---|---|
+| Once Around | Roof | 1.2 | heavy 164 | The saw, 6 wide and 5 high, comes 12 forward at 8 a second | 1.5 |
+| Once Around | Brass Rings | 0.8 | 41 | Three, 1.2 s apart, 14 a second, the hole 3 wide and its middle 3 above the street. Only the rim hurts | 1.0 |
+| Once Around | All Aboard | 1.0 | 82 | Eight poles, 16 far, 2 high, 3 Blocks free between two, for 0.3 s, through every Block | 1.2 |
+| Brass Contrary | Gust | 1.0 | none | Pushes at 6 a second for 3 s | 1.0 |
+| Brass Contrary | Dive | 0.8 | heavy 164 | A straight line 3 wide, 26 a second. Breaks what you built | 1.5 |
+| Brass Contrary | Plates | 0.7 | 82 | Five in a fan 50 degrees wide, 18 a second. In the wall they are hooks for 8 s | 0.8 |
+| Follow the Pattern | Stitch | 0.8 | 82 | In every lane with a hole, the needle 2 wide, for 0.2 s | 6.0, only a bent needle |
+| Follow the Pattern | Running Stitch | 1.0 | 82 | 2 high, 2 wide, across the hall at 14 a second. Its thread stays for 6 s, 2 above the floor | 1.0 |
+| Follow the Pattern | Change of Card | 1.0 | none | No needle falls for 4 s | 4.0 |
+| Stop Press | Edition | 3.0 | heavy 164 | The whole ceiling, 6 a second, rests for 2 s. Every 15 s | 1.0; 8.0 when the roller jams |
+| Stop Press | Ink Roller | 0.9 | 82 | 2 high, 10 a second along the floor. As ink in a hole: Slow for 3 s | 1.0 |
+| Stop Press | Extra! Extra! | 0.6 | 41 | Six sheets, 0.3 s apart, by turns 1 and 3 above the floor, 14 a second | 0.8 |
+| Wrong Number | Putting You Through | 0.9 | heavy 164 | An arm 3 wide comes 10 far out of the twin mouth in 0.3 s | 1.2, the arm |
+| Wrong Number | Hold the Line | 2.0 | 82 | The whole room, through every Block, for 0.5 s | 1.5 |
+| Wrong Number | Crossed Lines | 0.8 | 41 | Only for whoever is halfway through a mouth | 1.0 |
+| Tall Goodnight | Cone | 1.0 | 82 | 3 wide. The shadow follows at 6 a second and stands still for the last 0.4 s | 1.5 |
+| Tall Goodnight | Reach | 0.8 | 82 | The pole, 14 long and 1 high, in 0.4 s | 1.0 |
+| Tall Goodnight | Big Breath | 1.2 | 41 | 16 far. Puts out lamps and pushes you 8 Blocks | 1.5 |
+| Late Bloomer | Shoot | 1.0 | 100 | Grows 6 a second, 2 thick, at most 40 long; thorns 4 around its tip for 1.5 s | 6.0, the flower |
+| Late Bloomer | Pollen | 1.0 | none | Slow for 4 s. Falls 6 a second in the whole hall, for 3 s | 1.0 |
+| Late Bloomer | Roots | 0.8 | 50 | Three, each comes up 3 high and 1 wide, then drinks | 1.0 |
+| The One That Got Away | Run | 0.8 | 120 | 16 a second between wrecks. A way 4 wide, one turn every 1.2 s | 0; hit it on the way |
+| The One That Got Away | Leap | 1.2 | heavy 240 | Rises 14 in 0.7 s and falls on its back, 14 wide | 2.0, lying |
+| The One That Got Away | Dive | 1.0 | none | Straight down at 12 a second, 30 deep | 0 |
+| The One That Got Away | Sweep of the tail | 1.5 | heavy 240 | 2 high and 3 long, 40 far over water and shore at 14 a second, through every Block | 1.0 |
+
+**What else each needs**
+
+| Boss | Number |
+|---|---|
+| **Once Around** | 5,000 health. The street runs 12 a second, so on foot you fall back by 3. A fresh animal gains 2 a second for 15 s, a tired one loses 2. Six animals run loose, never fewer than one for each player and one more; one jump takes you into a saddle. A wall you leave behind: 56, once a second. A hole 3 wide and 2 deep: it stumbles for 3 s, once in 10 s. Fallen off the edge of the screen: 41, and a friend's saddle or a fresh snail |
+| **Brass Contrary** | 7,600 health, the Tail 1,900. Three posts, 2 wide and 4 high, 10 Blocks apart. Holding its rod: it flies at two thirds of its speed. Alone it lands after 4 s of that, for 3 s. Tail broken: every second Dive ends stuck in the wall for 3 s |
+| **Follow the Pattern** | 7,600 health. One beat is 1.2 s, so ten beats are 12 s. Holes in a row: 2 on the first card, 3 on the second, 4 on the third, **and a free lane is never more than two lanes away** (8 Blocks, 0.9 s). A needle bends on a Firm Block: 6 s in reach, alone 9 s. Your blows go on bent needles and on the reader, 56 for each hole you punch |
+| **Stop Press** | 7,600 health. A Block under the plate breaks after 3 s, a Hard one after 9 s. The plate is crooked when one side of what carries it is 3 higher: the works are open for 8 s, and 1 s more for each further Block, 12 s at most. A pull at the upper edge: 2 s more. The floor has filled in 2 s after the plate went up |
+| **Wrong Number** | 7,600 health. Eight mouths, **always three cords, so two mouths have none,** and these two are never beside each other. Crossed Lines at least every 14 s. A slap from its own arm takes 380 (a twentieth) and stuns it for 4 s. A plug you carried stays for 10 s, alone until the next Crossed Lines |
+| **Tall Goodnight** | 7,600 health, the Cone 1,900. Walks 4 a second, 7 when all lamps are out, and then only after one player. A lamp you light: stunned for 3 s, each lamp once in 15 s. Alone a lamp stays lit for 6 s without you. Held in the Cone: 3 s, or three blows of a friend; alone it never holds you. **Whoever hangs from a lamp they hold is neither pushed nor hurt by the Big Breath** |
+| **Late Bloomer** | 11,000 health. At most 3 shoots at once. The flower opens at the lamp and stays 6 s. A root: 390 health, or one cut with the pick; while it drinks, the bloom heals 10 a second for each root; it grows again after 30 s. A lamp counts by its circle of light, your own Light too |
+| **The One That Got Away** | 22,000 health. Taut: more than 5 of the line out, and you pull away from it; then blows count double. Slack: it heals 40 a second. A post on the shore slows it by a third for 4 s, then the post breaks. Below 20 deep there is 10 s of air. No weapon is lost in the water |
