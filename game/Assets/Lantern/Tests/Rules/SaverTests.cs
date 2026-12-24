@@ -199,9 +199,12 @@ namespace Lantern.Tests.Rules
                 return taken;
             }
 
-            // A Chunk is 6 KB.
+            // A Chunk is 6 KB, and all but the copies takes 17 KB, always the same. So one new copy is too much.
             Assert.Greater(Taken(), 60_000);
-            Assert.Less(Taken(), 20_000);
+            // The middle one of five: once on GitHub .NET counted 24 KB more in a single save, which were no copies.
+            // Saves that do not use the same memory show it in every one.
+            long[] later = Enumerable.Range(0, 5).Select(i => Taken()).OrderBy(taken => taken).ToArray();
+            Assert.Less(later[2], 20_000, string.Join(", ", later));
         }
 
         [Test]
