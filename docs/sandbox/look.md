@@ -102,7 +102,7 @@ So the stronger light wins, softly. (My first rule took the larger number for re
 | Day, in the Dim | 0.30 | 0.37 | 0.46 |
 | Lamp | 1.21 | 0.97 | 0.73 |
 | None, for all that is not brown | 0.066 | 0.116 | 0.143 |
-| None, for brown things: silt, brass, timber, all furniture and plants, all Mobs, Items on the ground | 0.096 | 0.102 | 0.102 |
+| None, for brown things: silt, brass, timber, platforms, the boards of a house, all furniture and plants, all Mobs, Items on the ground | 0.096 | 0.102 | 0.102 |
 
 - **d and l are how strong day and lamp light are at that place, 0 to 1,** smooth from Spot to Spot. `l` is what `Light` gives for the lamps alone, divided by `Light.Full`. `d` is what it gives for daylight alone, divided by what it gives under the open sky: 60 in the Bright, 40 in the Dim. So `d` is 1 under the open sky at any time, and the Dim is not counted twice.
 - **They must be two numbers.** `Light` as it is gives only the stronger of both, and then nobody can tell cool day from warm lamp. Two of them, one without lamps and one with daylight 0, would do it. How it is built is the Lead Programmer's choice.
