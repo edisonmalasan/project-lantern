@@ -604,7 +604,7 @@ namespace Lantern.Tests.Rules
             host.Hear(1, whole);
             door[door.Length - 1] = 2;
             host.Hear(1, door);
-            door[0] = 19;
+            door[0] = 63;
             host.Hear(1, door);
             Assert.AreEqual(sent, reed.ToGuest.Sent.Count, "none is answered");
 

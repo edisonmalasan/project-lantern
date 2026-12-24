@@ -31,7 +31,8 @@ import tomllib
 
 TESTS = "game/Assets/Lantern/Tests/Rules"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TOO_LONG = 180
+# In seconds. Far above what the tests take on a slow machine of GitHub (150): whatever takes longer counts as noticed.
+TOO_LONG = 480
 
 
 def run_tests():

@@ -1,0 +1,717 @@
+# What everybody hears of threads (#63). Written by the Lead Programmer (AI).
+# How this works: tools/break_rules.py
+
+[[break]]
+name = "a friend is held from further off"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'FriendFar = 20;'
+new = 'FriendFar = 21;'
+
+[[break]]
+name = "a friend is held only from near by"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'FriendFar = 20;'
+new = 'FriendFar = 19;'
+
+[[break]]
+name = "a Mob is held from further off"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'MobBehind = 4;'
+new = 'MobBehind = 5;'
+
+[[break]]
+name = "a Mob that is seen late is not held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'MobBehind = 4;'
+new = 'MobBehind = 3;'
+
+[[break]]
+name = "a friend is not free after an ending"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'FreeSeconds = 0.5;'
+new = 'FreeSeconds = 0;'
+
+[[break]]
+name = "a friend is free for a whole second"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'FreeSeconds = 0.5;'
+new = 'FreeSeconds = 1;'
+
+[[break]]
+name = "a Mob is pulled as often as they like"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'MobPullEvery = 2;'
+new = 'MobPullEvery = 0;'
+
+[[break]]
+name = "a Mob is pulled less often"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'MobPullEvery = 2;'
+new = 'MobPullEvery = 3;'
+
+[[break]]
+name = "a cut thread takes hold again at once"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'CutSeconds = 1;'
+new = 'CutSeconds = 0;'
+
+[[break]]
+name = "a cut thread takes hold of nothing for two seconds"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'CutSeconds = 1;'
+new = 'CutSeconds = 2;'
+
+[[break]]
+name = "nothing counts as held by all who hold nothing"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '!end.IsNothing && pair'
+new = 'pair'
+
+[[break]]
+name = "who falls goes on holding"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            EndThread(player, guest);
+            EndThreadsOn(ThreadEnd.OnPlayer(player));
+        }
+
+        /// <summary>
+        /// A Wick'''
+new = '''
+            EndThreadsOn(ThreadEnd.OnPlayer(player));
+        }
+
+        /// <summary>
+        /// A Wick'''
+
+[[break]]
+name = "who falls is still held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            EndThread(player, guest);
+            EndThreadsOn(ThreadEnd.OnPlayer(player));
+        }
+
+        /// <summary>
+        /// A Wick'''
+new = '''
+            EndThread(player, guest);
+        }
+
+        /// <summary>
+        /// A Wick'''
+
+[[break]]
+name = "a cut where there is no thread counts"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'out Guest guest) || guest.Thread.IsNothing)'
+new = 'out Guest guest))'
+
+[[break]]
+name = "a cut is told as an ending"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'EndThread(player, guest, isCut: true)'
+new = 'EndThread(player, guest)'
+
+[[break]]
+name = "a refused thread leaves the old one"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            // One thread each. On their PC the old one has ended already, whatever is said to the new one.
+            EndThread(asked.Player, asked.Guest);
+'''
+new = ''
+
+[[break]]
+name = "a thread is never too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'asked.IsTooFast ? Refusal.TooFast : MayHold(asked, end)'
+new = 'MayHold(asked, end)'
+
+[[break]]
+name = "an object keeps the Spot they named"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'end.To == ThreadTo.Object ? ThreadEnd.OnObject(objects[end.Spot].Spot) : end'
+new = 'end'
+
+[[break]]
+name = "a thread has no number"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+                asked.Guest.ThreadNumber = asked.Number;
+'''
+new = ''
+
+[[break]]
+name = "nobody hears of a new thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+                TellThread(asked.Player, asked.Guest);
+'''
+new = ''
+
+[[break]]
+name = "a cut thread may hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            if (clock < asked.Guest.HoldsAgainFrom)
+                return Refusal.NotYet;
+            if (asked.IsFarFromThere)
+                return Refusal.TooFar;
+            switch'''
+new = '''
+            if (asked.IsFarFromThere)
+                return Refusal.TooFar;
+            switch'''
+
+[[break]]
+name = "the Host believes where they say they are, to hold"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            if (asked.IsFarFromThere)
+                return Refusal.TooFar;
+            switch'''
+new = '            switch'
+
+[[break]]
+name = "every object holds a thread"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+: !it.Type.HoldsThread ? Refusal.HoldsNoThread
+'''
+new = '''
+
+'''
+
+[[break]]
+name = "a hook holds from anywhere"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'threadTuning.Reach + Hair, it.ThreadX'
+new = 'threadTuning.Reach + 9, it.ThreadX'
+
+[[break]]
+name = "friends may hang in a ring"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'friend == Refusal.None && WouldCloseARing(asked.Player, end.Id)'
+new = 'friend == Refusal.None && ThreadOf(end.Id).Equals(ThreadEnd.OnPlayer(asked.Player))'
+
+[[break]]
+name = "two friends may hang from each other"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'friend == Refusal.None && WouldCloseARing(asked.Player, end.Id)'
+new = 'false'
+
+[[break]]
+name = "one may hold oneself"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'player == asked.Player || !guests'
+new = '!guests'
+
+[[break]]
+name = "somebody who is not in yet is held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = ' || friend.Who == null)'
+new = ')'
+
+[[break]]
+name = "a friend has no free time"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            if (clock < friend.HeldAgainFrom)
+                return Refusal.NotYet;
+'''
+new = ''
+
+[[break]]
+name = "a Downpipe is held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            if (!Mob.Of(it.Kind).HoldsThread)
+                return Refusal.HoldsNoThread;
+'''
+new = ''
+
+[[break]]
+name = "a Mob in the ground is held"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'MobsThere.Has(mob) && MobsThere[mob].Act != MobAct.Hidden'
+new = 'MobsThere.Has(mob)'
+
+[[break]]
+name = "a pull is never too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'asked.IsTooFast ? Refusal.TooFast : MayPull(asked, end)'
+new = 'MayPull(asked, end)'
+
+[[break]]
+name = "a pull does not let go"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            // It also is their letting go, whatever is said to the pull.
+            EndThread(asked.Player, asked.Guest);
+'''
+new = ''
+
+[[break]]
+name = "a pulled friend goes on holding whoever pulls"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+                    if (friend.Thread.Equals(ThreadEnd.OnPlayer(asked.Player)))
+                        EndThread(end.Id, friend);
+'''
+new = ''
+
+[[break]]
+name = "a pulled friend is not free"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'friend.PulledUntil = friend.HeldAgainFrom = clock'
+new = 'friend.PulledUntil = clock'
+
+[[break]]
+name = "a pull is never known to be over"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'friend.PulledUntil = friend.HeldAgainFrom = clock'
+new = 'friend.HeldAgainFrom = clock'
+
+[[break]]
+name = "a pull ends too early for word of it"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'PulledUntil = friend.HeldAgainFrom = clock + PullSeconds + FreeSeconds'
+new = 'PulledUntil = friend.HeldAgainFrom = clock + PullSeconds'
+
+[[break]]
+name = "a pull of a Mob is not remembered"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '                    mobPulledAt[end.Id] = clock;'
+new = '                    mobPulledAt.Clear();'
+
+[[break]]
+name = "the Host is not told of a pull"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+                Pulled?.Invoke(end, asked.Player);
+'''
+new = ''
+
+[[break]]
+name = "a cut thread may pull"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'clock < asked.Guest.HoldsAgainFrom || clock < asked.Guest.PulledUntil'
+new = 'clock < asked.Guest.PulledUntil'
+
+[[break]]
+name = "the Host believes where they say they are, to pull"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            if (asked.IsFarFromThere)
+                return Refusal.TooFar;
+            if (end'''
+new = '            if (end'
+
+[[break]]
+name = "a Mob is pulled out of its attack"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+MobsThere[end.Id].Act == MobAct.Strikes
+                || '''
+new = ''
+
+[[break]]
+name = "word of a pull that is long over is told"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'isPulled = clock < asked.Guest.PulledUntil;'
+new = 'isPulled = asked.Guest.PulledUntil > 0;'
+
+[[break]]
+name = "a pull is over twice"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+                asked.Guest.PulledUntil = 0;
+'''
+new = ''
+
+[[break]]
+name = "a friend who shook a pull off is not free from then"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            if (isHeld || isPulled)
+                asked.Guest.HeldAgainFrom = clock + FreeSeconds;
+'''
+new = ''
+
+[[break]]
+name = "shaking off nothing makes free"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            if (isHeld || isPulled)
+                asked'''
+new = '            asked'
+
+[[break]]
+name = "letting go is not done"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            EndThread(asked.Player, asked.Guest);
+            Finish(asked, Refusal.None);'''
+new = '            Finish(asked, Refusal.None);'
+
+[[break]]
+name = "an ending shortens the free time of a pull"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'Math.Max(friend.HeldAgainFrom, clock + FreeSeconds)'
+new = 'clock + FreeSeconds'
+
+[[break]]
+name = "nobody hears of an ending"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = '''
+            TellThread(player, guest, isCut);
+'''
+new = ''
+
+[[break]]
+name = "a thread stays on a Block that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'ThreadAim.Holds(world, end.Spot, end.Side) != null'
+new = 'true'
+
+[[break]]
+name = "a thread stays on a hook that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'objects[end.Spot] is WorldObject it && it.Type.HoldsThread'
+new = 'true'
+
+[[break]]
+name = "a thread stays on a Mob that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            mobPulledAt.Remove(mob);
+            EndThreadsOn(ThreadEnd.OnMob(mob));
+'''
+new = '''
+            mobPulledAt.Remove(mob);
+'''
+
+[[break]]
+name = "whoever comes in is told of no thread"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            }));
+            TellAllThreads(guest);
+'''
+new = '''
+            }));
+'''
+
+[[break]]
+name = "the Host's own player is told of no thread"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                    guest.Send(About(id));
+            TellAllThreads(guest);
+'''
+new = '''
+                    guest.Send(About(id));
+'''
+
+[[break]]
+name = "who leaves goes on holding"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            EndThread(player, guest);
+'''
+new = ''
+
+[[break]]
+name = "who leaves is still held"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            EndThreadsOn(ThreadEnd.OnPlayer(player));
+'''
+new = ''
+
+[[break]]
+name = "a request of the last one with this number counts"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            threadsOnBlocks.Forget(player);
+'''
+new = ''
+
+[[break]]
+name = "nothing ends by itself"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            EndThreadsOnWhatIsGone();
+'''
+new = ''
+
+[[break]]
+name = "letting go can be too fast"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '!isFree && (isQuick'
+new = '(isQuick'
+
+[[break]]
+name = "letting go takes from what may be asked"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '!isTooFast && !isFree)'
+new = '!isTooFast)'
+
+[[break]]
+name = "a no to a thread that is too fast leaves the old one"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' && kind != MessageKind.Hold && kind'
+new = '  && kind'
+
+[[break]]
+name = "a no to a pull that is too fast leaves the old thread"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = ' && kind != MessageKind.Pull)'
+new = ')'
+
+[[break]]
+name = "a thread on nothing is asked for"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+                    if (end.IsNothing)
+                        throw new InvalidDataException("A thread on nothing is none.");
+'''
+new = ''
+
+[[break]]
+name = "a Block can be pulled"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end :'
+new = '!end.IsNothing ? end :'
+
+[[break]]
+name = "nothing can be pulled"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'end.To == ThreadTo.Player || end.To == ThreadTo.Mob ? end :'
+new = 'end.To != ThreadTo.Block ? end :'
+
+[[break]]
+name = "a Block has a sixth side"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = '(int)CellSide.Slope'
+new = '99'
+
+[[break]]
+name = "there is a sixth thing to hold"
+file = "game/Assets/Lantern/Rules/Messages.cs"
+old = 'ReadUpTo(reader, (int)ThreadTo.Mob)'
+new = 'ReadUpTo(reader, 99)'
+
+[[break]]
+name = "a thread shows only when the Host has said so"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            Held = end;
+            heldNumber = NextNumber();
+            Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);'''
+new = '''
+            heldNumber = NextNumber();
+            Ask(MessageKind.Hold, heldNumber, player, writer => Messages.Write(writer, end), null);
+            Held = end;'''
+
+[[break]]
+name = "nothing can be asked to be held"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '!IsIn || end.IsNothing'
+new = '!IsIn'
+
+[[break]]
+name = "letting go of nothing is sent"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            if (Held.IsNothing)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "who lets go shows the thread until the answer"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            HoldNothing();
+            Ask(MessageKind.LetGo'''
+new = '            Ask(MessageKind.LetGo'
+
+[[break]]
+name = "who pulls shows the thread until the answer"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            HoldNothing();
+            Ask(MessageKind.Pull'''
+new = '            Ask(MessageKind.Pull'
+
+[[break]]
+name = "a pull is asked for that cannot be"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '!IsIn || end.To != ThreadTo.Player && end.To != ThreadTo.Mob'
+new = '!IsIn'
+
+[[break]]
+name = "shaking off is always sent"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '!IsIn || !isPulled && !threads.Values.Contains(ThreadEnd.OnPlayer(Player))'
+new = '!IsIn'
+
+[[break]]
+name = "a pulled player cannot shake it off"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '!isPulled && !threads'
+new = '!threads'
+
+[[break]]
+name = "a held player cannot shake it off"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '!isPulled && !threads.Values.Contains(ThreadEnd.OnPlayer(Player))'
+new = '!isPulled'
+
+[[break]]
+name = "a pull is shaken off again and again"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            isPulled = false;
+'''
+new = ''
+
+[[break]]
+name = "who holds nothing loses it"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '!Held.IsNothing && number'
+new = 'number'
+
+[[break]]
+name = "news of an old thread ends the new one"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '!Held.IsNothing && number == heldNumber'
+new = '!Held.IsNothing'
+
+[[break]]
+name = "a refused thread stays"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = 'Lose(wasCut ? ThreadLoss.Cut : ThreadLoss.Refused);'
+new = 'return;'
+
+[[break]]
+name = "a yes counts as a no"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = 'if (refusal != Refusal.None)'
+new = 'if (true)'
+
+[[break]]
+name = "a thread that ended stays for the others"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+                        threads.Remove(player);
+'''
+new = ''
+
+[[break]]
+name = "another player's ending is taken for one's own"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = 'player == Player && IsHeld(number)'
+new = 'IsHeld(number)'
+
+[[break]]
+name = "every pull is taken for one's own"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+                    if (end.Equals(ThreadEnd.OnPlayer(Player)))
+                        isPulled'''
+new = '                    isPulled'
+
+[[break]]
+name = "a lamp post holds no thread"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'ItemKind.LampPost, shines: 12, holdsThread: true)'
+new = 'ItemKind.LampPost, shines: 12)'
+
+[[break]]
+name = "a thread is tied to the foot of a lamp post"
+file = "game/Assets/Lantern/Rules/WorldObject.cs"
+old = 'Spot.Y + Height - 0.5f'
+new = 'Spot.Y + 0.5f'
+
+[[break]]
+name = "a Downpipe holds a thread"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = ', holdsThread: false)'
+new = ')'
+
+[[break]]
+name = "whoever is pulled may pull"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'clock < asked.Guest.HoldsAgainFrom || clock < asked.Guest.PulledUntil'
+new = 'clock < asked.Guest.HoldsAgainFrom'
+
+[[break]]
+name = "a thread stays on a Mob that hides"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = '''
+            if (!CanBeHeld(mob))
+                EndThreadsOn(ThreadEnd.OnMob(mob));
+'''
+new = ''
+
+[[break]]
+name = "a Mob that does anything shakes a thread off"
+file = "game/Assets/Lantern/Rules/WorldHost.Mobs.cs"
+old = 'if (!CanBeHeld(mob))'
+new = 'if (true)'
+
+[[break]]
+name = "a hook is held through a wall"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'CellCast.First(world, asked.There.X, asked.There.Y, it.ThreadX, it.ThreadY, 0, platformsStop: false) == null'
+new = 'true'
+
+[[break]]
+name = "a Platform hides a hook"
+file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
+old = 'it.ThreadY, 0, platformsStop: false'
+new = 'it.ThreadY, 0, platformsStop: true'
+
+[[break]]
+name = "their own thread is where they named it"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+                        if (isHeld)
+                            Held = end;
+'''
+new = ''
+
+[[break]]
+name = "a cut is not known as one after they switched"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = 'wasCut = !Held.IsNothing'
+new = 'wasCut = false'
+
+[[break]]
+name = "a cut counts though they had let go"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = 'wasCut = !Held.IsNothing'
+new = 'wasCut = true'
+
+[[break]]
+name = "letting go does not forget the cut"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            heldNumber = 0;
+            wasCut = false;
+'''
+new = '''
+            heldNumber = 0;
+'''
+
+[[break]]
+name = "a yes does not forget the cut"
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            else
+                wasCut = false;
+'''
+new = ''

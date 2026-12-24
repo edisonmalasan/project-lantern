@@ -16,8 +16,8 @@ new = 'speed: 3, warning: 0.5f'
 [[break]]
 name = "the Downpipe does not walk"
 file = "game/Assets/Lantern/Rules/Mob.cs"
-old = ', moves: MobMoves.Pipes)'
-new = ')'
+old = ', moves: MobMoves.Pipes,'
+new = ','
 
 [[break]]
 name = "a body is as wide as the Mob, not as its Spots"
