@@ -67,7 +67,7 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(watch.HasStoodStill);
         }
 
-        // Turning round or a small step is still standing still. 2 Blocks is a proposal: no sheet says (#48).
+        // Turning round or a small step is still standing still: mob-numbers.md gives 2 Blocks.
         [TestCase(12f, 5f, true)]
         [TestCase(10f, 3f, true)]
         [TestCase(12.5f, 5f, false)]

@@ -24,7 +24,7 @@ namespace Lantern.Rules
     {
         public const double StillAfter = 120;
 
-        /// <summary>Who has not gone further than this has stood still. In no sheet: a proposal, asked on #48.</summary>
+        /// <summary>Who has not gone further than this from where the count began has stood still.</summary>
         public const float StillWithin = 2;
 
         // Where they stopped.

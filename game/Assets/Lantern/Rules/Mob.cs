@@ -3,8 +3,7 @@ using System;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// Who a Mob is. The number is the one in docs/sandbox/mobs.md, and a character counts its misses under it:
-    /// never change one, and never use one again.
+    /// Who a Mob is. The number is the one in docs/sandbox/mobs.md: never change one, and never use one again.
     /// </summary>
     public enum MobKind : byte
     {
