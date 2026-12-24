@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Lantern.Rules;
-using Lantern.Rules.Making;
 using NUnit.Framework;
 
 namespace Lantern.Tests.Rules
@@ -17,8 +16,8 @@ namespace Lantern.Tests.Rules
             ViewLayer.Wave, ViewLayer.CityFar, ViewLayer.City, ViewLayer.Roofs, ViewLayer.CaveFar, ViewLayer.CaveNear
         };
 
-        // 16 : 9 as the documents count it, 3440 x 1440, and 32 : 9: the camera always shows 14 Blocks of height.
-        private static readonly double[] ViewWidths = { 25, 14 * 3440 / 1440.0, 14 * 32 / 9.0 };
+        // The widest picture anybody gets (decision 66), and a 4 : 3 screen, which sees less to the sides.
+        private static readonly double[] ViewWidths = { 25, 14 * 4 / 3.0 };
 
         private static ViewBehind First() => new ViewBehind(400, Street, SkyFrom);
 
