@@ -52,7 +52,7 @@ By looking; and by one line of at most 12 words, from a Resident, on a found thi
 
 [The older story](words-and-story.md#1-the-story) was written when the city was the whole World. Where the two differ, this page holds:
 
-- **The wave** stands far out at the Shores, and no longer in every sky. It still leans once, on the last evening.
+- **The wave** stands far out at the Shores, and no longer in every sky. It still leans once, on the last evening. *A proposal until the user has said yes: the approved [design](../design.md) has the wave behind the city, as tall as the sky.*
 - **The Turning Point:** the Long Herd is beaten, and the minutes it kept penned in burst out. No sea gate, no falling water.
 - **Long Patience** guards the Toad Court.
 - **Machines and stopped people** live in the Sunk City only, and the sick grounds are lands with reasons of their own.
