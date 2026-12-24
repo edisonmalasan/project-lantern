@@ -16,7 +16,7 @@ new = 'if (reader.BaseStream.Position > reader.BaseStream.Length)'
 [[break]]
 name = "a Block of an unknown kind is read"
 file = "game/Assets/Lantern/Rules/Messages.cs"
-old = 'kind > Block.NewestKind || '
+old = '!BlockType.IsKnown(kind) || '
 new = ''
 
 [[break]]
