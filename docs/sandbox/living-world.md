@@ -264,7 +264,7 @@ Mobs and bosses hit harder and each boss gains one move from Very Hard.
 Better finds. A seed for players who have finished.
 
 **Birthday City**
-Lanterns everywhere, party hats, Residents arrive on the first day.
+Lanterns everywhere, cake hats, Residents arrive on the first day.
 Gentle and silly: the Parade can start at once.
 
 **Hungry Dark**
