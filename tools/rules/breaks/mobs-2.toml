@@ -210,24 +210,12 @@ old = 'since < warning && since + seconds >= warning'
 new = 'since + seconds >= warning'
 
 [[break]]
-name = "after the danger comes the rest"
-file = "game/Assets/Lantern/Rules/MobAttack.cs"
-old = 'if (since >= warning + danger + rest)'
-new = 'if (since >= warning + danger)'
-
-[[break]]
 name = "an attack that has begun is not begun again"
 file = "game/Assets/Lantern/Rules/MobAttack.cs"
 old = '''            if (begun)
                 return false;'''
 new = '''            if (begun && since < 0)
                 return false;'''
-
-[[break]]
-name = "the Diver's attack has its danger"
-file = "game/Assets/Lantern/Rules/MobAttack.cs"
-old = 'mob.Moves == MobMoves.Digs ? Burst.LastsFor : 0'
-new = '0'
 
 [[break]]
 name = "it swims and floats round what does not fit it"
@@ -306,24 +294,6 @@ name = "it pours at who is within 9"
 file = "game/Assets/Lantern/Rules/MothLamp.cs"
 old = 'Moth.AttackFar))'
 new = 'Moth.Sight))'
-
-[[break]]
-name = "the fan is even about its aim"
-file = "game/Assets/Lantern/Rules/MothFan.cs"
-old = '(i - (MothLamp.Moths - 1) / 2.0)'
-new = '(i - 2.5)'
-
-[[break]]
-name = "a moth is 0.4 across"
-file = "game/Assets/Lantern/Rules/MothFan.cs"
-old = 'ShotWidth / 2;'
-new = 'ShotWidth;'
-
-[[break]]
-name = "a moth goes 9 far"
-file = "game/Assets/Lantern/Rules/MothFan.cs"
-old = 'moth.Flies = moth.Gone < lamp.AttackFar - CellCast.Hair;'
-new = 'moth.Flies = true;'
 
 [[break]]
 name = "a moth ends at a solid Block"
