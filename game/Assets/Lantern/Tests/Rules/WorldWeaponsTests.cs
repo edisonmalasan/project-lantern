@@ -561,6 +561,87 @@ namespace Lantern.Tests.Rules
             Assert.Greater(answers[0].Answer.Damage, inItsFace);
         }
 
+        // ---- What cannot be hit
+
+        [TestCase(MobAct.Thing)]
+        [TestCase(MobAct.Hidden)]
+        public void AThingOfTheLandscapeAndWhatIsHiddenAreNotHitAndTheBlowIsNotUsedUp(MobAct act)
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mob = Dummy(162);
+            Mobs.Set(mob, Mobs[mob].Doing(act, now));
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Blow blow = Swing(reed);
+            Hit(reed, blow, HitTarget.Mob(mob));
+            Fight(0.2);
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Goes, now));
+            Hit(reed, blow, HitTarget.Mob(mob));
+            Fight(0.3);
+            CollectionAssert.AreEqual(new[] { HitRefusal.NothingThere, HitRefusal.None }, Whys(answers));
+            Assert.AreEqual(60_000 - 10, Mobs[mob].Health);
+        }
+
+        [TestCase(MobAct.Thing)]
+        [TestCase(MobAct.Hidden)]
+        public void ABoxPlaysForNoThingOfTheLandscapeAndForNothingHidden(MobAct act)
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox));
+            PutBox(reed, new Spot(162, Ground));
+            int mob = Dummy(164);
+            Mobs.Set(mob, Mobs[mob].Doing(act, now));
+            Fight(2);
+            Assert.IsNull(objects.Boxes.Of(1).TuneFrom);
+            Mobs.Set(mob, Mobs[mob].Doing(MobAct.Goes, now));
+            Fight(1);
+            Assert.AreEqual(60_000 - 38, Mobs[mob].Health);
+        }
+
+        // In the row under everybody's feet, in ground of that kind.
+        private int Buried(MobKind kind, BlockKind ground)
+        {
+            var at = new Spot(161, Ground - 1);
+            for (int x = 0; x < 2; x++)
+                truth[new Spot(at.X + x, at.Y)] = new Block(ground);
+            Body body = Mob.Of(kind).BodyAt(at);
+            return Mobs.Add(new MobState(kind, body.X, body.Y, true).With(60_000));
+        }
+
+        [TestCase(MobKind.ChimneyMole, BlockKind.MeadowSoil, MobAct.Goes)]
+        [TestCase(MobKind.ChimneyMole, BlockKind.MeadowSoil, MobAct.Warns)]
+        [TestCase(MobKind.SiltDiver, BlockKind.Silt, MobAct.Warns)]
+        public void NoWeaponReachesADiggerInItsGroundUntilItIsDugOut(MobKind kind, BlockKind ground, MobAct act)
+        {
+            Pc reed = Joined(1, character: Armed());
+            foreach (int open in new[] { 161, 162 })
+            {
+                int digger = Buried(kind, ground);
+                Mobs.Set(digger, Mobs[digger].Doing(act, now));
+                Fight(1);
+                var answers = AnswersOf(reed);
+                Blow blow = Swing(reed);
+                Hit(reed, blow, HitTarget.Mob(digger));
+                Fight(0.2);
+                truth[new Spot(open, Ground - 1)] = default;
+                Hit(reed, blow, HitTarget.Mob(digger));
+                Fight(0.3);
+                CollectionAssert.AreEqual(new[] { HitRefusal.NothingThere, HitRefusal.None }, Whys(answers), $"with {open} open");
+                host.MobTakenAway(digger);
+            }
+        }
+
+        [Test]
+        public void WhoeverCannotDigIsHitAlsoInLooseGround()
+        {
+            Pc reed = Joined(1, character: Armed());
+            int mob = Buried(MobKind.Trundler, BlockKind.Silt);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            Hit(reed, Swing(reed), HitTarget.Mob(mob));
+            Fight(0.3);
+            CollectionAssert.AreEqual(new[] { HitRefusal.None }, Whys(answers));
+        }
+
         [Test]
         public void ABossDecidesItselfWhatABlowDoesAndOneBlowIsOnHimOrHisPart()
         {
