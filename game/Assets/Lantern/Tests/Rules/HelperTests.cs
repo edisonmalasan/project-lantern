@@ -316,11 +316,62 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItRunsOnHalfBlocksAndJumpsFromThem()
+        {
+            for (int x = 0; x < 60; x++)
+                Put(x, 1, BlockShape.Half);
+            Wall(24, 3);
+            owner = At(20.5f, 1.5f);
+            Called();
+            owner = At(30.5f, 1.5f);
+
+            Run(3);
+
+            AssertAt(29f, 1.9f);
+            Assert.IsEmpty(steams);
+        }
+
+        [Test]
+        public void ItFallsFasterThanItRisesAndNoFasterThanTheMost()
+        {
+            Called();
+            owner = At(40.5f, 20f);
+            Step();
+
+            Run(0.3);
+
+            // 0.22 s to its fastest, 20 a second, over 2.2 Blocks, and then 1.6 Blocks more.
+            Assert.AreEqual(20.4f - 3.82f, kettle.Y, 0.15f);
+        }
+
+        [Test]
+        public void FallingIsNotStuck()
+        {
+            // A shaft of one Block from high up, and its player falls beside it.
+            for (int y = 1; y < 30; y++)
+            {
+                Put(18, y);
+                Put(20, y);
+            }
+            owner = At(20.5f, 27f);
+            Called();
+
+            for (int tick = 0; tick < 57; tick++)
+            {
+                owner = new Body(25.5f, kettle.Y, 0.8f, 0.8f);
+                Step();
+            }
+
+            Assert.Less(kettle.Y, 10f, "It is still falling after more than a second.");
+            Assert.IsEmpty(steams);
+        }
+
+        [Test]
         public void ItGoesForTheNearestMobToYouThatYouCanSee()
         {
             Called();
-            mobs.Add((7, At(27f)));
             mobs.Add((8, At(15f)));
+            mobs.Add((7, At(27f)));
 
             Until(() => hits.Count > 0);
 
@@ -378,14 +429,16 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(hits);
         }
 
+        // A long arm, which never boils.
+        private static readonly HelperKind LongArm = new HelperKind(ItemKind.WalkingKettle, width: 0.8f, height: 0.8f,
+            speed: 10f, jumpHeight: 3.5f, sight: 10f, leash: 15f, stuckAfter: 1, leftAlone: 3, trotsBehind: 1.5f,
+            standsWithin: 2.5f, orderFar: 10f, guards: 4f, orderLasts: 10, start: 0.30, hit: 0.10, rest: 0.60, damage: 4,
+            reach: 3f);
+
         [Test]
         public void ALaterHelperIsOtherNumbersAndHitsThroughNoBlockEither()
         {
-            // A long arm, which never boils.
-            var longArm = new HelperKind(ItemKind.WalkingKettle, width: 0.8f, height: 0.8f, speed: 10f, jumpHeight: 3.5f,
-                sight: 10f, leash: 15f, stuckAfter: 1, leftAlone: 3, trotsBehind: 1.5f, standsWithin: 2.5f, orderFar: 10f,
-                guards: 4f, orderLasts: 10, start: 0.30, hit: 0.10, rest: 0.60, damage: 4, reach: 3f);
-            kettle = helpers.Call(Anna, longArm);
+            kettle = helpers.Call(Anna, LongArm);
             Step();
             Wall(18, 5);
             mobs.Add((7, At(16.5f)));
@@ -468,6 +521,37 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AMobItCannotReachIsLeftAloneMarkedOrNot()
+        {
+            Called();
+            // In view, and high over its head.
+            mobs.Add((7, At(18.4f, 6f)));
+
+            Until(() => steams.Count > 0, 2);
+            Run(2.5);
+
+            Assert.AreEqual(1, steams.Count);
+            AssertAt(19.5f);
+        }
+
+        [Test]
+        public void SteamEndsAHeadbutt()
+        {
+            Called();
+            mobs.Add((7, At(18.4f)));
+            Step();
+            Run(0.2);
+
+            owner = At(40.5f);
+            mobs[0] = (7, At(38.4f));
+            Step();
+            Run(0.2);
+
+            Assert.IsEmpty(hits, "It leans back again.");
+            Until(() => hits.Count > 0, 1);
+        }
+
+        [Test]
         public void SteamForBeingTooFarLeavesNoMobAlone()
         {
             Called();
@@ -533,6 +617,57 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void EachFlightHurtsAMobOnce()
+        {
+            Called();
+            for (int flight = 0; flight < 2; flight++)
+            {
+                mobs.Clear();
+                Run(2.5);
+                Boil();
+                mobs[0] = (7, At(kettle.X, 6f));
+                hits.Clear();
+
+                Assert.IsTrue(kettle.Kick(0f, 1f, now));
+                Run(0.9);
+
+                CollectionAssert.AreEqual(new[] { (7, 27) }, hits);
+            }
+        }
+
+        [Test]
+        public void ACeilingStopsItsFlightAndItFightsAtOnce()
+        {
+            Called();
+            Put(19, 2);
+            Boil();
+            hits.Clear();
+
+            kettle.Kick(0f, 1f, now);
+            Step();
+
+            Assert.AreNotEqual(HelperMood.Flies, kettle.Mood);
+            Run(0.35);
+            Assert.AreEqual(1, hits.Count);
+        }
+
+        [Test]
+        public void ABlockPutWhereItFliesEndsTheFlight()
+        {
+            Called();
+            Boil();
+            mobs.Clear();
+            kettle.Kick(1f, 0f, now);
+            Step();
+
+            Put((int)kettle.X, 1);
+            Step();
+
+            Assert.AreEqual(1, steams.Count);
+            Assert.AreNotEqual(HelperMood.Flies, kettle.Mood);
+        }
+
+        [Test]
         public void OnlyAWhistlingKettleCanBeKicked()
         {
             Called();
@@ -591,7 +726,7 @@ namespace Lantern.Tests.Rules
         public void OrderedToASpotItStandsThereAndFightsWhatComesNear()
         {
             Called();
-            mobs.Add((7, At(17f)));
+            mobs.Add((7, At(19f)));
             kettle.Order(new Spot(27, 1), now);
 
             Run(1.5);
@@ -604,6 +739,46 @@ namespace Lantern.Tests.Rules
             mobs.RemoveAt(1);
             Run(1.5);
             AssertAt(27.5f);
+        }
+
+        [Test]
+        public void OrderedItFightsWhatYouCannotSee()
+        {
+            Called();
+            Wall(24, 2);
+            mobs.Add((7, At(29f)));
+            kettle.Order(new Spot(27, 1), now);
+
+            Until(() => hits.Count > 0, 3);
+        }
+
+        [Test]
+        public void AnOrderForgetsTheMark()
+        {
+            Called();
+            // Further than it looks by itself: only the mark would take it there.
+            mobs.Add((7, At(32f)));
+            helpers.Mark(Anna, 7);
+            kettle.Order(new Spot(17, 1), now);
+
+            Run(12);
+
+            Assert.IsEmpty(hits);
+        }
+
+        [Test]
+        public void UpAgainItComesBackToYouAndNotToTheSpot()
+        {
+            Called();
+            kettle.Order(new Spot(27, 1), now);
+            Run(1.5);
+            fallen = true;
+            Run(1);
+
+            fallen = false;
+            Run(2);
+
+            AssertAt(19f);
         }
 
         [Test]
@@ -709,6 +884,7 @@ namespace Lantern.Tests.Rules
             kettle = helpers.Call(Anna, HelperKind.WalkingKettle);
             Assert.AreSame(kettle, helpers.Call(Anna, HelperKind.WalkingKettle), "Called again it is the same one.");
             helpers.Call(Ben, HelperKind.WalkingKettle);
+            Assert.AreNotSame(helpers.Of(Ben), helpers.Call(Ben, LongArm));
 
             Assert.AreEqual(2, helpers.All.Count);
             Assert.AreEqual((Anna, HelperKind.WalkingKettle), (kettle.Owner, kettle.Kind));

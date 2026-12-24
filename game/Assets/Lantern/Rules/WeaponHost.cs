@@ -155,7 +155,8 @@ namespace Lantern.Rules
 
             int light = made.Struck.Count == 0 ? 1 : 0;
             made.Struck.Add(enemy);
-            if (weapon.Style == HandStyle.Baton)
+            // Only the baton that called a Helper points it at a Mob.
+            if (made.Blow.Weapon == Helpers.Of(player)?.Kind.Weapon)
                 Helpers.Mark(player, enemy);
             // Raised first: the knock that opens is not raised itself.
             int damage = Doors.Raised(enemy, power.Damage, now);

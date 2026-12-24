@@ -202,7 +202,7 @@ namespace Lantern.Rules
         public bool Kick(float dirX, float dirY, double now)
         {
             (float wayX, float wayY) = ShotPath.Way(dirX, dirY);
-            if (whistlesUntil == null || fliesUntil != null || (wayX, wayY) == (0f, 0f))
+            if (whistlesUntil == null || (wayX, wayY) == (0f, 0f))
                 return false;
             flightX = wayX * Kind.KickSpeed;
             flightY = wayY * Kind.KickSpeed;
@@ -234,7 +234,6 @@ namespace Lantern.Rules
             if (whistlesUntil <= now + Same)
             {
                 whistlesUntil = null;
-                buttsFrom = null;
                 hitCount = 0;
             }
 

@@ -114,6 +114,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnotherThingsSwingCallsNothing()
+        {
+            bag.Put(4, new Stack(new Thing(ItemKind.StrayHand, 0, Tuning.None, 0, ItemKind.WalkingKettle), 1));
+
+            Assert.AreEqual(HitRefusal.None, host.Use(new Blow(Anna, ++uses, ItemKind.StrayHand, ItemKind.WalkingKettle,
+                10.5f, 1.4f, 1, 0, 100), bag, Seen(), 100, out _));
+
+            Assert.IsNull(Kettle, "It is not in their hand.");
+        }
+
+        [Test]
         public void TheBatonHitsFor7AndMarksTheMob()
         {
             Out();
@@ -134,6 +145,8 @@ namespace Lantern.Tests.Rules
             Out();
             int use = Use(101, ItemKind.StrayHand);
             Assert.AreEqual(HitRefusal.None, host.Hit(Anna, use, Dummy, Seen(11.8f), 101.1).Refusal);
+            int box = Use(102, ItemKind.GrumpyBox);
+            Assert.AreEqual(HitRefusal.None, host.Hit(Anna, box, Dummy, Seen(11.8f), 102.1).Refusal);
 
             Kettle.Step(world, new HelperOwner(Seen(), false), new[] { (Dummy, Seen(22.5f)) }, 101.2, 0.1);
 
@@ -201,19 +214,22 @@ namespace Lantern.Tests.Rules
         public void AnArrowKicksItAndIsSpent()
         {
             double now = Whistling();
-            int arrow = Friends(now, ItemKind.Springbow, x: 3f);
+            // Shot from beyond it and on, away from it.
+            Assert.AreEqual(HitRefusal.TooFar, host.Kick(Ben, Friends(now, ItemKind.Springbow, x: 30f), Anna, world, now + 0.6));
+            int arrow = Friends(now + 2, ItemKind.Springbow, x: 3f);
 
-            Assert.AreEqual(HitRefusal.None, host.Kick(Ben, arrow, Anna, world, now + 0.6));
+            Assert.AreEqual(HitRefusal.None, host.Kick(Ben, arrow, Anna, world, now + 2.6));
 
-            Assert.AreEqual(HitRefusal.AlreadyHit, host.Hit(Ben, arrow, Dummy, Seen(8f), now + 0.6).Refusal);
-            Assert.AreEqual(HitRefusal.AlreadyHit, host.Kick(Ben, arrow, Anna, world, now + 0.65));
+            Assert.AreEqual(HitRefusal.AlreadyHit, host.Hit(Ben, arrow, Dummy, Seen(8f), now + 2.6).Refusal);
+            Assert.AreEqual(HitRefusal.AlreadyHit, host.Kick(Ben, arrow, Anna, world, now + 2.65));
         }
 
         [Test]
         public void ANoteKicksItAlongItsLine()
         {
             double now = Whistling();
-            Assert.AreEqual(HitRefusal.None, host.Kick(Ben, Friends(now, ItemKind.LowNote, x: 6.5f), Anna, world, now + 0.2));
+            Assert.AreEqual(HitRefusal.TooFar, host.Kick(Ben, Friends(now, ItemKind.LowNote, x: 30f), Anna, world, now + 0.2));
+            Assert.AreEqual(HitRefusal.None, host.Kick(Ben, Friends(now + 2, ItemKind.LowNote, x: 6.5f), Anna, world, now + 2.2));
         }
 
         [Test]
