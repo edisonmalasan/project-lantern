@@ -183,6 +183,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(1, pots.Count(spot => near.HasColumn(spot.X) && spot.Y == highest + 1), "on its highest platform");
         }
 
+        // The widest house has ten Spots inside.
+        [Test]
+        public void AHouseWithTooLittleRoomGetsAsManyPotsAsFit()
+        {
+            WorldRecipe many = WorldRecipe.First;
+            many.PotsInAHouse = 11;
+
+            MadeWorld made = WorldMaker.Make(1, many);
+
+            Assert.IsNotNull(made.World);
+            Assert.IsEmpty(made.Failures);
+        }
+
         [Test]
         public void AGlowbudStandsAtTheLipOfTheNearEntrance([Range(1, 20)] int seed)
         {

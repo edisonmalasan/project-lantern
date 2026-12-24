@@ -131,6 +131,24 @@ namespace Lantern.Tests.Rules
             }
         }
 
+        // One overlapping or touching column would do no harm in most Worlds, so it takes many to see it.
+        [Test]
+        public void BetweenAFlatStretchAndAllOtherFlatGroundIsAColumnOrMore()
+        {
+            Area Wider(Area place, int by) => new Area(place.X - by, 0, place.Width + 2 * by, 1);
+            for (ulong seed = 1; seed <= 60; seed++)
+            {
+                WorldPlan made = WorldMaker.Make(seed, WorldRecipe.First).Plan;
+                List<Area> flats = made.Houses.Select(house => Wider(house, 2)).Append(Wider(made.Belfry, 4))
+                    .Concat(made.Entrances).Append(new Area(180, 0, 40, 1)).ToList();
+                foreach (Area stretch in made.MobStretches)
+                {
+                    Assert.IsTrue(flats.All(flat => flat.ColumnsFrom(stretch) >= 1), $"seed {seed}, the stretch from {stretch.X}");
+                    flats.Add(stretch);
+                }
+            }
+        }
+
         // With steps of 1, two flats may differ so much in height that a third does not fit between them. Of the seeds
         // 1 to 300 only 20 comes to such a gap.
         [Test]
