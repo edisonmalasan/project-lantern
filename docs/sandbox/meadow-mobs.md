@@ -10,14 +10,16 @@ The rules for every Mob hold here too: [three signs before an attack, touching d
 
 All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
-| Mob | Shared body | When | Health (hits) | Hit | Wide × high | Speed | Warning, s | Rest, s | Sees you | Its attack |
+| Mob | Kind | When | Health (hits) | Hit | Wide × high | Speed | Warning, s | Rest, s | Sees you | Its attack |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Gulp** | Gulp | day and night | 30 (3) | 20 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
-| **Lucky Gulp** | Gulp | rare | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
-| **Hill Ram** | Four legs, heavy | day | 40 (4) | 20 | 2.4 × 2, its oak 1.5 more | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
-| **Crowcoat** | Walking undead | night | 30 (3) | 20 | 1 × 1.8 | 5, only unlit | 0.8 | 1.5 | 12 | Swings its pole 2 far |
-| **Dandelion Owlet** | Bird | night | 20 (2) | 20 | 1 × 0.9 | 6 | 0.7 | 1.5 | 14 | Swoops along a curve at 14 |
-| **Chimney Mole** | Digger | below | 30 (3) | 40, heavy | 1.2 × 1 | 4, in soil | 0.8 | 1.8 | 6, hears digging 15 | Bursts 3 up, 2 wide |
+| **Gulp** | slime | day and night | 30 (3) | 20 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
+| **Lucky Gulp** | slime | rare | 20 (2) | none | 0.7 × 0.6 | 8, in hops | – | – | 12 | None: it runs away |
+| **Hill Ram** | beast | day | 40 (4) | 20 | 2.4 × 2, its oak 1.5 more | 3 | 0.7 | 1.2; after a wall 2.4 | 8 | Runs 10 at 13 |
+| **Crowcoat** | undead | night | 30 (3) | 20 | 1 × 1.8 | 5, only unlit | 0.8 | 1.5 | 12 | Swings its hayfork 2 far |
+| **Dandelion Owlet** | bird | night | 20 (2) | 20 | 1 × 0.9 | 6 | 0.7 | 1.5 | 14 | Swoops along a curve at 14 |
+| **Chimney Mole** | beast | below | 30 (3) | 40, heavy | 1.2 × 1 | 4, in soil | 0.8 | 1.8 | 6, hears digging 15 | Bursts 3 up, 2 wide |
+
+**Their numbers between PCs and in saves, which never change** (1 to 26 are [the first twenty-six](mobs.md)): Gulp 27, Lucky Gulp 28, Hill Ram 29, Crowcoat 30, Chimney Mole 31, Dandelion Owlet 32.
 
 **The Hill Ram stays above ground:** with its oak it needs 3.5 Blocks of height. All others go through a tunnel 2 high; the Crowcoat just fits.
 
@@ -29,10 +31,11 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 
 | Question | Answer |
 |---|---|
-| **Calm** | By day a Gulp does nothing until somebody hits it. Then only that one is cross, with everybody. It is calm again when it has lost interest (8 s without a way to you). At night, and below ground, each is cross from the start |
-| How it hops | One hop every 0.8 s, 2 far and 1.5 high; higher, up to 2, when a step is in its way. A gap of 2 it hops over, 3 stops it, as for a Mob on feet |
+| **Calm** | By day a Gulp does nothing until somebody hits it. Then only that one is cross, with everybody. It is calm again when it has lost interest (8 s without a way to you). At night, and below ground, each is cross from the start. **At dawn** one that is cross stays so until it loses interest, and then keeps the calm of the day |
+| How it hops | One hop every 0.8 s: 0.5 s in the air, 0.3 s on the ground; 2 far and 1.5 high; higher, up to 2, when a step is in its way. A gap of 2 it hops over, 3 stops it, as for a Mob on feet |
 | **The warning** | It flattens like a pancake, its edge glows in the danger colour, and it squeaks: 0.6 s |
-| **The leap** | To where you stood when it left the ground. **It hurts only on the way down** and in the moment of landing, as wide as its body. On the way up you may walk under it |
+| **When it leaps** | A player it is cross with is within 5 across (the stone one: 3) and at most 2 above it |
+| **The leap** | To where your feet were at the end of the warning; if you were in the air, to the ground under you. With no ground there down to 4 below its own feet, it does not leap. It rises 3 above its start. A Block in the way stops it, and it falls there. **It hurts only on the way down** and in the moment of landing, as wide as its body. On the way up you may walk under it |
 | Best answer | Two steps aside, then hit it while it wobbles |
 | **It is what it ate** | One thing is in it from the start: see below |
 | Hit | It dents where you hit it and swings back. A hit in the air pushes it 3, on the ground 1 |
@@ -42,17 +45,27 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 | What it ate | Out of 100 | What changes | What you get |
 |---|---|---|---|
 | A flower bed | 40 | Nothing. The first lesson | 1 flower seed |
-| A garden gate | 20 | The gate is always turned to the nearest player it is cross with, and turns by half a round in 0.8 s. Hits from that side do nothing | 3 timber |
-| A stone wall | 15 | 50 health. Leaps only 3, and its landing pushes you 4 | 5 stone |
-| A beehive | 10 | Each hit lets 3 bees out: 0.6 s of warning, then each flies once at whoever hit, 8 far at 8 a second, 10 damage. A flame within 2 sends them back | 1 honey |
+| A garden gate | 20 | The gate is always turned to the nearest player it is cross with, and turns by half a round in 0.8 s; until it has turned, it still guards the old side. Hits from that side do nothing, from above and below they always count | 3 timber |
+| A stone wall | 15 | 50 health. Leaps only 3, and its landing pushes 4 whoever it hurts, nobody else | 5 stone |
+| A beehive | 10 | Each hit that does not beat it lets 3 bees out: 0.6 s of warning, then they leave 0.2 s apart. Each flies once, straight at where whoever hit it is at that moment, 8 far at 8 a second, 0.4 wide, 10 damage. They end at a Block and hurt only the one they are after. So whoever keeps moving is missed by most. A flame within 2 sends them back | 1 honey |
 | A lamp post | 10 | Shines, 4 Blocks. At night you see it from afar | 1 glowbud |
-| Somebody's lost thing | 5 | It is shy: it never gets cross and hops away from you | One roll from the pots of the Meadow |
+| Somebody's lost thing | 5 | It is shy: it never gets cross, and hops away at its usual speed from every player it sees within 10, hit or not | One roll from the pots of the Meadow; until they have a table, from [the Roofline's](finds.md#2-a-pot), stage 1 |
 
 **No Gulp is empty.** What it ate sticks out at the top, so that you know it from afar.
 
 - **The stone Gulp is the lesson of the whole family:** look first, then hit. In every other land something else is in it.
 
-**Lucky Gulp:** golden, no larger than a hat, with a wishing well in it. **Every hop leaves 1 coin;** they are taken off what it gives in the end. It sees you, squeaks and hops away at 8; you run 9. After 15 s it sinks into the ground, and for the last 3 s you see it sinking. Beaten: as many coins as 20 Mobs of its stage, and Bouncing Boots surely.
+**Lucky Gulp:** golden, no larger than a hat, with a wishing well in it.
+
+| Question | Answer |
+|---|---|
+| How it hops | One hop every 0.5 s, 0.4 s of it in the air; 4 far and 1 high, up to 2 where a step is in its way. A gap of 3 stops it too. That is 8 a second; you run 9 |
+| How long | It sees you, squeaks, hops away for 12 s and sinks into the ground in the 3 s after that. You can still hit it while it sinks |
+| **Its trail** | **Every hop leaves 1 coin on the ground,** at most 24, for whoever touches it first. Gone after 60 s, never saved |
+| Beaten | **Each player who took part gets 80 coins, less the coins it has left behind** (80 is what 20 Mobs of its stage give). So trail and end together are never more than 80 for anybody. And Bouncing Boots surely; no jelly |
+| Not caught | The trail is all there is |
+
+**Where the new things belong:** jelly, flower seed and honey are Quiet materials of stage 1; Bouncing Boots are Ticking, stage 1.
 
 ## Hill Ram
 
@@ -62,7 +75,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 |---|---|
 | Calm | It lies there and is a hill. It looks up when you are within 8, stamps for 1 s, and is cross if you are still within 8 then. So you can walk round it |
 | The warning | Two birds fly up out of its oak; it lowers its head, scratches the ground and snorts; the horns glow: 0.7 s |
-| **It cannot stop** | It runs straight, 10 far at 13, and jumps over nothing. Falls into any gap wider than itself. **The Trundler's rule** |
+| **It cannot stop** | It runs straight, 10 far at 13, and jumps over nothing. Runs up and down steps of 1; falls into any gap wider than itself and at least 2 deep. **The Trundler's rule** |
 | Into something solid | Stunned for 2.4 s instead of 1.2 |
 | **Its own oak** | Each run into something solid shakes 2 to 4 acorns out of the oak on its back, the first two times |
 | Two rams | Their horns meet, both are stunned. Lead one into the other |

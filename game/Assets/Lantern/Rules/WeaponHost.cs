@@ -15,7 +15,7 @@ namespace Lantern.Rules
         NotCarried = 3,
         TooOften = 4,
         TooFar = 5,
-        /// <summary>A flame cannot stick there, as the Host sees the World.</summary>
+        /// <summary>A flame cannot stick there, or no box stood there yet, as the Host has it.</summary>
         NothingThere = 6,
         /// <summary>A bat that came too long after its time, or after another had the stone.</summary>
         TooLate = 7,
@@ -27,12 +27,15 @@ namespace Lantern.Rules
     {
         public readonly HitRefusal Refusal;
         public readonly int Damage, Light;
+        /// <summary>This hit was the third knock: the target is open now.</summary>
+        public readonly bool Opens;
 
-        public HitAnswer(HitRefusal refusal, int damage = 0, int light = 0)
+        public HitAnswer(HitRefusal refusal, int damage = 0, int light = 0, bool opens = false)
         {
             Refusal = refusal;
             Damage = damage;
             Light = light;
+            Opens = opens;
         }
     }
 
@@ -121,9 +124,9 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A player's PC says that a use hit. enemy is a number of the caller's choice, the same for a boss and its Boss
-        /// Part; target is where the Host has it.
+        /// Part; target is where the Host has it. boss: whether it is one, for how long a Doorknocker opens it.
         /// </summary>
-        public HitAnswer Hit(int player, int use, int enemy, Body target, double now)
+        public HitAnswer Hit(int player, int use, int enemy, Body target, double now, bool boss = false)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -151,7 +154,10 @@ namespace Lantern.Rules
 
             int light = made.Struck.Count == 0 ? 1 : 0;
             made.Struck.Add(enemy);
-            return new HitAnswer(HitRefusal.None, power.Damage, light);
+            // Raised first: the knock that opens is not raised itself.
+            int damage = Doors.Raised(enemy, power.Damage, now);
+            bool opens = made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
+            return new HitAnswer(HitRefusal.None, damage, light, opens);
         }
 
         /// <summary>The candle's stuck flames. Only Stick puts one there.</summary>
@@ -180,12 +186,15 @@ namespace Lantern.Rules
             return HitRefusal.None;
         }
 
-        /// <summary>The player has left. If they come back, their uses are counted from the start again.</summary>
+        /// <summary>
+        /// The player has left. If they come back, their uses are counted from the start again. A box's sulk goes on.
+        /// </summary>
         public void Forget(int player)
         {
             attackers.Remove(player);
             ForgetStones(player);
             Lamps.Remove(player);
+            Boxes.Remove(player);
         }
 
         private Made Find(int player, int use) =>

@@ -1,0 +1,592 @@
+# The rules of the Grumpy Box, the baton, the Doorknocker and Open (#54).
+
+[[break]]
+name = "an open target takes more"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = '(damage * 5 + 2) / 4'
+new = 'damage'
+
+[[break]]
+name = "halves are rounded up"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = '(damage * 5 + 2) / 4'
+new = 'damage * 5 / 4'
+
+[[break]]
+name = "knocks count for nothing for a while"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = 'if (!(struck >= door.Opened + Again - Same))'
+new = 'if (false)'
+
+[[break]]
+name = "late news is put where its swing belongs"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = 'door.Knocked.FindLastIndex(at => at <= struck) + 1'
+new = 'door.Knocked.Count'
+
+[[break]]
+name = "each knock within a second of the last"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = '<= Within + Same ? chain + 1 : 1'
+new = '<= 99 ? chain + 1 : 1'
+
+[[break]]
+name = "three knocks and no fewer"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = 'if (chain >= Knocks)'
+new = 'if (chain >= 2)'
+
+[[break]]
+name = "not opened again too soon"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = 'if (!(now >= door.Opened + Again - Same))'
+new = 'if (false)'
+
+[[break]]
+name = "the 5 s run from the opening"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = 'door.Opened = now;'
+new = 'door.Opened = now - 5;'
+
+[[break]]
+name = "a boss is open shorter"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = '(boss ? BossOpen : Open)'
+new = 'Open'
+
+[[break]]
+name = "it shuts again"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = 'now < door.Shuts'
+new = 'door.Shuts > 0'
+
+[[break]]
+name = "what is gone is forgotten"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = 'public void Gone(int target) => doors.Remove(target);'
+new = 'public void Gone(int target) { }'
+
+[[break]]
+name = "all is forgotten"
+file = "game/Assets/Lantern/Rules/OpenDoors.cs"
+old = 'public void Clear() => doors.Clear();'
+new = 'public void Clear() { }'
+
+[[break]]
+name = "a swing hits an open target harder"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'int damage = Doors.Raised(enemy, power.Damage, now);'
+new = 'int damage = power.Damage;'
+
+[[break]]
+name = "a Doorknocker knocks"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock'
+new = 'false && Doors.Knock'
+
+[[break]]
+name = "only a Doorknocker knocks"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock'
+new = 'Doors.Knock'
+
+[[break]]
+name = "the time of the swing counts"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Doors.Knock(enemy, boss, made.Blow.Time, now)'
+new = 'Doors.Knock(enemy, boss, now, now)'
+
+[[break]]
+name = "the Host hears that it is a boss"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'Doors.Knock(enemy, boss, made.Blow.Time, now)'
+new = 'Doors.Knock(enemy, false, made.Blow.Time, now)'
+
+[[break]]
+name = "a stone hits an open target harder"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'Doors.Raised(enemy, damage, now), light);'
+new = 'damage, light);'
+
+[[break]]
+name = "a note hits an open target harder"
+file = "game/Assets/Lantern/Rules/WeaponHost.Stones.cs"
+old = 'Doors.Raised(enemy, line.DamageOn(world, target, boss), now)'
+new = 'line.DamageOn(world, target, boss)'
+
+[[break]]
+name = "the fist hits an open target harder"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'Doors.Raised(enemy, GrumpyBox.Damage, now)'
+new = 'GrumpyBox.Damage'
+
+[[break]]
+name = "who leaves takes their box"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+Boxes.Remove(player);
+        }'''
+new = '}'
+
+[[break]]
+name = "only a box baton places a box"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'made.Blow.Weapon != ItemKind.GrumpyBox || made.Planted'
+new = 'made.Planted'
+
+[[break]]
+name = "a swing places once"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'made.Blow.Weapon != ItemKind.GrumpyBox || made.Planted'
+new = 'made.Blow.Weapon != ItemKind.GrumpyBox'
+
+[[break]]
+name = "not put down from too far"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'if (!seen.IsWithin(GrumpyBox.Within + OrderSlack, cell.X + 0.5f, cell.Y + 0.5f))'
+new = 'if (false)'
+
+[[break]]
+name = "a little room for a late picture"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'GrumpyBox.Within + OrderSlack'
+new = 'GrumpyBox.Within'
+
+[[break]]
+name = "no place and it says so"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'if (!Boxes.Stand(world, player, cell, room, now))'
+new = 'if (Boxes.Stand(world, player, cell, room, now) && false)'
+
+[[break]]
+name = "old news starts nothing"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'if (!(now - at <= Late))'
+new = 'if (false)'
+
+[[break]]
+name = "only near the lid"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'if (!box.IsNear(seen))'
+new = 'if (false)'
+
+[[break]]
+name = "not from the future"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'at = Math.Min(now + Ahead, at);'
+new = '_ = 0;'
+
+[[break]]
+name = "a box no longer carried goes back"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = '!Carries(bag, ItemKind.GrumpyBox, ItemKind.GrumpyBox) && Boxes.Remove(player)'
+new = 'false && Boxes.Remove(player)'
+
+[[break]]
+name = "a carried box stays"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = '!Carries(bag, ItemKind.GrumpyBox, ItemKind.GrumpyBox) && Boxes.Remove(player)'
+new = 'Boxes.Remove(player)'
+
+[[break]]
+name = "no tune while it sulks"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '&& at < until - Same)'
+new = '&& false)'
+
+[[break]]
+name = "of two starts the earlier counts"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'Math.Min(already, at)'
+new = 'at'
+
+[[break]]
+name = "the fist waits for the tune"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (!(TuneFrom + Tune <= now + Same))'
+new = 'if (TuneFrom == null)'
+
+[[break]]
+name = "it sulks after the fist"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'sulks[Owner] = TuneFrom.Value + Tune + FistTime + Sulk;'
+new = '_ = 0;'
+
+[[break]]
+name = "one fist for a tune"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+            TuneFrom = null;
+            return true;'''
+new = '            return true;'
+
+[[break]]
+name = "on the way up nobody wakes it"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'upSpeed <= Rising && '
+new = ''
+
+[[break]]
+name = "feet on the lid"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'Math.Abs(feet - (Cell.Y + 1)) <= OnIt'
+new = 'feet >= Cell.Y'
+
+[[break]]
+name = "beside the lid is not on it"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '&& body.X + body.Width / 2f > Cell.X + Body.Touch && body.X - body.Width / 2f < Cell.X + 1 - Body.Touch'
+new = ''
+
+[[break]]
+name = "a Mob beside wakes it"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'IsOnLid(body, upSpeed) || Aside(world, body, Beside) != null'
+new = 'IsOnLid(body, upSpeed)'
+
+[[break]]
+name = "near the lid sideways"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'float across = Math.Max(Math.Max(Cell.X - (body.X + body.Width / 2f), body.X - body.Width / 2f - (Cell.X + 1)), 0f);'
+new = 'float across = 0f;'
+
+[[break]]
+name = "only at the height of the box"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (!(top - bottom > Body.Touch))'
+new = 'if (false)'
+
+[[break]]
+name = "no further than it reaches"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (!(gap <= far))'
+new = 'if (false)'
+
+[[break]]
+name = "a Block between stops it"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (gap > 0 && CellCast.First'
+new = 'if (false && CellCast.First'
+
+[[break]]
+name = "on the lid it strikes only up"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (onIt.Length > 0 || players.Any(player => IsOnLid(player, 0f)))'
+new = 'if (onIt.Length > 0)'
+
+[[break]]
+name = "a Mob on the lid is struck up"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (onIt.Length > 0 || players.Any(player => IsOnLid(player, 0f)))'
+new = 'if (players.Any(player => IsOnLid(player, 0f)))'
+
+[[break]]
+name = "towards the nearest"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '.OrderBy(one => one.Far)'
+new = ''
+
+[[break]]
+name = "only the one side"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'reached.Where(one => one.Side == side)'
+new = 'reached'
+
+[[break]]
+name = "a boss is hit once"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'one => one.Mob).Distinct().ToArray());'
+new = 'one => one.Mob).ToArray());'
+
+[[break]]
+name = "on a whole firm Block"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'world.Contains(under) && ground.Shape == BlockShape.Full && ground.HoldsThread'
+new = 'world.Contains(under) && ground.HoldsThread'
+
+[[break]]
+name = "on firm ground"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'ground.Shape == BlockShape.Full && ground.HoldsThread'
+new = 'ground.Shape == BlockShape.Full'
+
+[[break]]
+name = "the cell above is free too"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '&& IsFree(world, cell, owner, room) && IsFree(world, new Spot(cell.X, cell.Y + 1), owner, room);'
+new = '&& IsFree(world, cell, owner, room);'
+
+[[break]]
+name = "no Block in its cell"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'world.Contains(spot) && world[spot].Kind == BlockKind.None'
+new = 'world.Contains(spot)'
+
+[[break]]
+name = "not where another box is"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '!boxes.Exists(one => one.Owner != owner && one.Cell == spot)'
+new = 'true'
+
+[[break]]
+name = "its own place counts as free"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '(Of(owner)?.Cell == spot || room == null'
+new = '(room == null'
+
+[[break]]
+name = "not where something else is"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '|| room.IsFree(spot));'
+new = '|| true);'
+
+[[break]]
+name = "into the ground it goes up"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (world[pointed].IsSolid)'
+new = 'if (false)'
+
+[[break]]
+name = "at most 2 higher"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'row <= pointed.Y + Higher'
+new = 'row <= pointed.Y + 9'
+
+[[break]]
+name = "into the air it goes down"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'while (row > 0 && !world[new Spot(pointed.X, row - 1)].IsSolid)'
+new = 'while (false)'
+
+[[break]]
+name = "no further than 4"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '&& player.IsWithin(GrumpyBox.Within, cell.X + 0.5f, cell.Y + 0.5f)'
+new = ''
+
+[[break]]
+name = "just before a Block in the way"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '(met.X - wayX * Before, met.Y - wayY * Before)'
+new = '(x, y)'
+
+[[break]]
+name = "a player has one"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+if (box == null)
+                boxes.Add'''
+new = '''
+if (true)
+                boxes.Add'''
+
+[[break]]
+name = "what stands stays"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+if (Holds(new Spot(column, row)))
+                    continue;'''
+new = '''
+if (false)
+                    continue;'''
+
+[[break]]
+name = "it falls on to a Platform"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '|| world[spot].Shape == BlockShape.Platform);'
+new = ');'
+
+[[break]]
+name = "it does not stand on a slope"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'world[spot].Shape == BlockShape.Full && world[spot].HoldsThread'
+new = 'world[spot].HoldsThread'
+
+[[break]]
+name = "no room where it would land"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+IsFree(world, landing, box.Owner, room)
+'''
+new = '''
+true
+'''
+
+[[break]]
+name = "taken away"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'public bool Remove(int owner) => boxes.RemoveAll(one => one.Owner == owner) > 0;'
+new = 'public bool Remove(int owner) => false;'
+
+[[break]]
+name = "cleared"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+boxes.Clear();
+            sulks.Clear();'''
+new = '''
+sulks.Clear();'''
+
+[[break]]
+name = "a list with one owner twice is damaged"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (read.Of(owner) != null)'
+new = 'if (false)'
+
+[[break]]
+name = "a list of the wrong length is damaged"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'count < 0 || bytes.Length - CountSize != (long)count * EntrySize'
+new = 'count < 0'
+
+[[break]]
+name = "a lamp does not stand on a box"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '&& !Lamps.Takes(spot) && !Boxes.Takes(spot);'
+new = '&& !Lamps.Takes(spot);'
+
+[[break]]
+name = "no box on a lamp"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = '&& !Lamps.Takes(spot) && !Boxes.Takes(spot);'
+new = '&& !Boxes.Takes(spot);'
+
+[[break]]
+name = "nothing is put into a box"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'Lamps.Takes(one) || Boxes.Takes(one)))'
+new = 'Lamps.Takes(one)))'
+
+[[break]]
+name = "no Block into a box"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'return Lamps.Takes(spot) || Boxes.Takes(spot)'
+new = 'return Lamps.Takes(spot)'
+
+[[break]]
+name = "held it gives the order"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = 'orderAt = at + OrderHold;'
+new = '_ = 0;'
+
+[[break]]
+name = "only the baton gives orders"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+if (weapon.Style == HandStyle.Baton && held)
+'''
+new = '''
+if (held)
+'''
+
+[[break]]
+name = "a tap gives no order"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+glowAt = callAt = orderAt = double.PositiveInfinity;
+            if (winding)'''
+new = '''
+glowAt = callAt = double.PositiveInfinity;
+            if (winding)'''
+
+[[break]]
+name = "a dash stops the order"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+            BreakOff();
+            orderAt = double.PositiveInfinity;'''
+new = '            BreakOff();'
+
+[[break]]
+name = "a knockback stops the order"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '''
+sticky = glowing = false;
+            glowAt = callAt = orderAt = double.PositiveInfinity;'''
+new = '''
+sticky = glowing = false;
+            glowAt = callAt = double.PositiveInfinity;'''
+
+[[break]]
+name = "the baton does not repeat"
+file = "game/Assets/Lantern/Rules/Hand.cs"
+old = '&& weapon.Style != HandStyle.Baton)'
+new = ')'
+
+[[break]]
+name = "the Doorknocker is Ticking"
+file = "game/Assets/Lantern/Rules/Item.cs"
+old = 'or ItemKind.SpareFuse or ItemKind.Doorknocker => Rarity.Ticking,'
+new = 'or ItemKind.SpareFuse => Rarity.Ticking,'
+
+[[break]]
+name = "no tune from before it stood there"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (!StoodAt(at))'
+new = 'if (false)'
+
+[[break]]
+name = "put down, it counts from then"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'new GrumpyBox(owner, cell, now, sulks)'
+new = 'new GrumpyBox(owner, cell, double.NegativeInfinity, sulks)'
+
+[[break]]
+name = "moved, it counts from then"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'box.Move(cell, now);'
+new = 'box.Move(cell, double.NegativeInfinity);'
+
+[[break]]
+name = "fallen, it counts from then"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'box.Move(landing, now);'
+new = 'box.Move(landing, double.NegativeInfinity);'
+
+[[break]]
+name = "put down where it is, it has stood all along"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'else if (box.Cell != cell)'
+new = 'else'
+
+[[break]]
+name = "moved or fallen there is no fist"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+stoodFrom = now;
+            TuneFrom = null;'''
+new = '''
+stoodFrom = now;'''
+
+[[break]]
+name = "news of another place is called that"
+file = "game/Assets/Lantern/Rules/WeaponHost.Boxes.cs"
+old = 'return box.StoodAt(at) ? HitRefusal.TooOften : HitRefusal.NothingThere;'
+new = 'return HitRefusal.TooOften;'
+
+[[break]]
+name = "taken up, it still sulks"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'public bool Remove(int owner) => boxes.RemoveAll(one => one.Owner == owner) > 0;'
+new = 'public bool Remove(int owner) => sulks.Remove(owner) | boxes.RemoveAll(one => one.Owner == owner) > 0;'
+
+[[break]]
+name = "gone back for want of ground, it still sulks"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'boxes.Remove(box);'
+new = 'boxes.Remove(box); sulks.Remove(box.Owner);'
+
+[[break]]
+name = "a restart ends the sulk"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = '''
+boxes.Clear();
+            sulks.Clear();'''
+new = '''
+boxes.Clear();'''
+
+[[break]]
+name = "not on loose ground"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'BlockShape.Full && world[spot].HoldsThread'
+new = 'BlockShape.Full'
