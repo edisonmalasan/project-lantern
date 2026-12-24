@@ -395,7 +395,7 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual(new[] { "None=0", "Frame=1", "Stone=2", "Rubble=3", "Silt=4", "Timber=5", "BrassOre=6", "HardStone=7", "ColdIronOre=8" }, Numbers<BlockKind>());
             Assert.AreEqual(new[] { "None=0", "Stone=1" }, Numbers<WallKind>());
-            Assert.AreEqual(new[] { "Full=0", "RisesRight=1", "RisesLeft=2", "CeilingRisesRight=3", "CeilingRisesLeft=4", "Half=5" }, Numbers<BlockShape>());
+            Assert.AreEqual(new[] { "Full=0", "RisesRight=1", "RisesLeft=2", "CeilingRisesRight=3", "CeilingRisesLeft=4", "Half=5", "Platform=6" }, Numbers<BlockShape>());
             Assert.AreEqual(new[] { "None=0", "Hush=1", "Crumble=2", "Hurry=3" }, Numbers<Sickness>());
         }
 

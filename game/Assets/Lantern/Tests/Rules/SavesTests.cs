@@ -745,7 +745,7 @@ namespace Lantern.Tests.Rules
                 + "Tuning None Snappy Long Shoving Biting Glowing Airy Taut Waiting Stubborn Giving Jingling Friendly Sturdy Striding Beaming Muffled Generous; "
                 + "BlockKind None Frame Stone Rubble Silt Timber BrassOre HardStone ColdIronOre; "
                 + "WallKind None Stone; "
-                + "BlockShape Full RisesRight RisesLeft CeilingRisesRight CeilingRisesLeft Half; "
+                + "BlockShape Full RisesRight RisesLeft CeilingRisesRight CeilingRisesLeft Half Platform; "
                 + "Sickness None Hush Crumble Hurry; "
                 + "marks 15; "
                 + "stages 8; "
