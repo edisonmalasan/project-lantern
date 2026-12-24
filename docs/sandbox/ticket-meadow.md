@@ -51,7 +51,7 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 
 ### The pond green
 
-60 columns: a cottage (8 wide, 1 free each side), then **the green of [Great-Uncle Gulp's place](boss-fights.md), 48 wide,** then 2 of grass; the whole piece mirrored or not. That sheet wins where anything here differs. Counted from the cottage end of the green:
+60 columns: a cottage (8 wide, 1 free each side; **changed on 2026-12-25:** an empty plot until the [first win](boss-fights.md#8-waking-him-and-what-he-gives), and the boss's lamp in the free column beside the green), then **the green of [Great-Uncle Gulp's place](boss-fights.md), 48 wide,** then 2 of grass; the whole piece mirrored or not. That sheet wins where anything here differs. Counted from the cottage end of the green:
 
 | Columns of the green | What |
 |---|---|
