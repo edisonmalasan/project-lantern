@@ -66,6 +66,7 @@ namespace Lantern.Rules
             FindKind.SpareFlame => ObjectKind.SpareFlame,
             FindKind.StreetLamp => ObjectKind.StreetLamp,
             FindKind.PipeMouth => ObjectKind.PipeMouth,
+            FindKind.Crumb => ObjectKind.Crumb,
             _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
         };
 

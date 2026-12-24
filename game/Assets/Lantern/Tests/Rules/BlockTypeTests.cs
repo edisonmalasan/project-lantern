@@ -26,7 +26,8 @@ namespace Lantern.Tests.Rules
             "ColdIronOre: Firm, pick 3 in 0.75, pick 1 in 1.00 placed, gives ColdIronOre, as a platform nothing, thread, built with, dark, natural, i",
             "HouseTimber: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Timber, as a platform Platform, thread, not built with, dark, not natural, w",
             "Brick: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Brick, as a platform nothing, thread, built with, dark, not natural, b",
-            "Glass: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Glass, as a platform nothing, thread, built with, open to light, not natural, G"
+            "Glass: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives Glass, as a platform nothing, thread, built with, open to light, not natural, G",
+            "MeadowSoil: Firm, pick 1 in 0.67, pick 1 in 0.67 placed, gives MeadowSoil, as a platform nothing, thread, built with, dark, natural, d"
         };
 
         [Test]

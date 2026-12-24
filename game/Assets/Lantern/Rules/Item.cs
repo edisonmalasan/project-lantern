@@ -69,7 +69,8 @@ namespace Lantern.Rules
         PorchLight = 58,
         ButtonMice = 59,
         LamplighterCage = 60,
-        Doorknocker = 61
+        Doorknocker = 61,
+        MeadowSoil = 62
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -164,7 +165,8 @@ namespace Lantern.Rules
             new Item(ItemKind.PorchLight, "Porch Light", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.ButtonMice, "Button Mice", ItemGroup.Weapon, 2, Some),
             new Item(ItemKind.LamplighterCage, "Lamplighter lamp cage", ItemGroup.Other, 2, Some),
-            new Item(ItemKind.Doorknocker, "Doorknocker", ItemGroup.Weapon, 2, Some)
+            new Item(ItemKind.Doorknocker, "Doorknocker", ItemGroup.Weapon, 2, Some),
+            new Item(ItemKind.MeadowSoil, "Meadow soil", ItemGroup.Block, 1, Many, BlockKind.MeadowSoil)
         };
 
         public readonly ItemKind Kind;

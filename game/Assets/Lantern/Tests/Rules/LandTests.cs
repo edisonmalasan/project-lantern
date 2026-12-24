@@ -568,6 +568,15 @@ namespace Lantern.Tests.Rules
             Is(Sky, LandTable.Real.At(world, objects, new Spot(100, Lowest + 48)));
         }
 
+        [Test]
+        public void TheRealTableCountsMeadowSoilBelowTheGround()
+        {
+            Put(199, BlockKind.MeadowSoil, Below);
+            Is(Caverns, LandTable.Real.At(world, objects, Below));
+            Put(1, BlockKind.MeadowSoil, Below);
+            Is(Meadow, LandTable.Real.At(world, objects, Below));
+        }
+
         /// <summary>
         /// The Host's worst second: four players apart, each looked at twice, and a try for a Mob for each. Written down
         /// for the report; the limit only finds a mistake of another order.
