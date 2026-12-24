@@ -15,7 +15,7 @@ namespace Lantern.Tests.Rules
         private static readonly MobKind[] Nobody = new MobKind[0];
         private static readonly MobTime[] Always = { MobTime.Day, MobTime.Night, MobTime.Below };
 
-        /// <summary>The Orchard has Mobs by day only.</summary>
+        /// <summary>The Orchard has no Mobs by night.</summary>
         private static readonly MobLists Lists = new MobLists(new Dictionary<LandKind, MobList>
         {
             [LandKind.LongMeadow] = new MobList
@@ -26,10 +26,11 @@ namespace Lantern.Tests.Rules
                 InWeather = new (Weather, MobShare)[] { (Weather.SootFog, (Frog, 40)) },
                 Rare = new[] { (LuckyGulp, Always) }
             },
-            [Whitewood] = new MobList { Day = new MobShare[] { (Ape, 100) }, Night = new MobShare[] { (Ape, 100) }, Rare = new[] { (WhiteOne, new[] { MobTime.Night }) } }
+            [Whitewood] = new MobList { Day = new MobShare[] { (Ape, 100) }, Night = new MobShare[] { (Ape, 100) }, Rare = new[] { (WhiteOne, new[] { MobTime.Night }) } },
+            [LandKind.Caverns] = new MobList { Below = new MobShare[] { (Ape, 100) } }
         }, new Dictionary<Sickness, MobList>
         {
-            [Sickness.Crumble] = new MobList { Day = new MobShare[] { (Pumpkin, 100) }, Rare = new[] { (Prize, new[] { MobTime.Day }) } }
+            [Sickness.Crumble] = new MobList { Day = new MobShare[] { (Pumpkin, 100) }, Below = new MobShare[] { (Pumpkin, 100) }, Rare = new[] { (Prize, new[] { MobTime.Day }) } }
         });
 
         /// <summary>These numbers are drawn, one after the other, and no others.</summary>
@@ -176,7 +177,10 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Ram, Draw(Meadow(), MobTime.Day, Weather.SootFog, Nobody, 0, NotRare, 99));
             Assert.AreEqual(Frog, Draw(Meadow(), MobTime.Day, Weather.SootFog, Nobody, 0, NotRare, 100));
             Assert.AreEqual(Frog, Draw(Meadow(), MobTime.Night, Weather.SootFog, Nobody, 0, NotRare, 1));
-            Assert.AreEqual(Gulp, Draw(Meadow(), MobTime.Below, Weather.SootFog, Nobody, 0, NotRare, 99));
+            // The very last of the list: one that had joined would stand there.
+            MobKind Last(MobTime time) => Lists.Draw(Meadow(), time, Weather.SootFog, 0, Nobody, new Rolls(below => below - 1));
+            Assert.AreEqual(Frog, Last(MobTime.Day));
+            Assert.AreEqual(Gulp, Last(MobTime.Below));
         }
 
         // ---- An evil on top
@@ -194,13 +198,14 @@ namespace Lantern.Tests.Rules
         public void InTheMeadowAndTheCavernsOnlyTheEvilSendsItsMobs()
         {
             Assert.AreEqual(Pumpkin, Draw(Meadow(Sickness.Crumble), MobTime.Day, NotRare, 0));
-            Assert.AreEqual(Pumpkin, Draw(new LandHere(LandKind.Caverns, Sickness.Crumble), MobTime.Day, NotRare, 0));
+            Assert.AreEqual(Pumpkin, Draw(new LandHere(LandKind.Caverns, Sickness.Crumble), MobTime.Below, 0));
+            Assert.AreEqual(Ape, Draw(new LandHere(LandKind.Caverns), MobTime.Below, 0), "without an evil they have their own");
         }
 
         [Test]
         public void IfOneOfTheTwoHasNobodyForThisTimeTheOtherIsTakenAlone()
         {
-            Assert.AreEqual(Ape, Draw(new LandHere(Whitewood, Sickness.Crumble), MobTime.Night, NotRare, 0), "the evil only comes by day");
+            Assert.AreEqual(Ape, Draw(new LandHere(Whitewood, Sickness.Crumble), MobTime.Night, NotRare, 0), "the evil does not come by night");
             Assert.AreEqual(Gulp, Draw(Meadow(Sickness.Hush), MobTime.Day, NotRare, 0), "an evil without Mobs");
             Assert.AreEqual(Pumpkin, Draw(new LandHere(LandKind.OpenSky, Sickness.Crumble), MobTime.Day, NotRare, 0), "a land without Mobs");
         }
