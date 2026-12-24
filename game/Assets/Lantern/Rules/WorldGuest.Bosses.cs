@@ -65,7 +65,8 @@ namespace Lantern.Rules
                 {
                     (int boss, BossAttack attack) = Messages.ReadAll(reader, r => (r.ReadUInt16(), Messages.ReadBossAttack(r)));
                     attacks.Remove(boss);
-                    if (!bosses.TryGetValue(boss, out BossState there) || !HasGroundOf(there.Place))
+                    // The Host's own player has no Ground to wait for.
+                    if (!bosses.TryGetValue(boss, out BossState there) || Ground?.Has(there.Place) == false)
                         return true;
                     attacks[boss] = attack;
                     BossAttacks?.Invoke(boss, attack);
@@ -123,19 +124,6 @@ namespace Lantern.Rules
             bool isFreed = PackedRecord.ReadYesOrNo(reader);
             int by = reader.ReadInt32();
             return (boss, player, how, isFreed ? by : (int?)null);
-        }
-
-        // The Host's own player has all of it.
-        private bool HasGroundOf(Area place)
-        {
-            if (Ground == null)
-                return true;
-            Chunk first = Chunk.Of(new Spot(place.X, place.Y)), last = Chunk.Of(new Spot(place.Right, place.Top));
-            for (int x = first.X; x <= last.X; x++)
-                for (int y = first.Y; y <= last.Y; y++)
-                    if (!Ground.Has(new Chunk(x, y)))
-                        return false;
-            return true;
         }
     }
 }

@@ -338,8 +338,14 @@ new = '!character.Gifts'
 [[break]]
 name = "an attack is heard without the ground"
 file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
-old = ' || !HasGroundOf(there.Place)'
+old = ' || Ground?.Has(there.Place) == false'
 new = ''
+
+[[break]]
+name = "the Host's own player hears of no attack"
+file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
+old = 'Ground?.Has(there.Place) == false'
+new = 'Ground?.Has(there.Place) != true'
 
 [[break]]
 name = "an attack is not remembered"
@@ -417,34 +423,6 @@ name = "somebody always freed them"
 file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
 old = 'isFreed ? by : (int?)null'
 new = 'by'
-
-[[break]]
-name = "only the lowest left Chunk counts"
-file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
-old = 'last = Chunk.Of(new Spot(place.Right, place.Top))'
-new = 'last = first'
-
-[[break]]
-name = "only the lower Chunks count"
-file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
-old = 'new Spot(place.Right, place.Top)'
-new = 'new Spot(place.Right, place.Y)'
-
-[[break]]
-name = "only the left Chunks count"
-file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
-old = 'new Spot(place.Right, place.Top)'
-new = 'new Spot(place.X, place.Top)'
-
-[[break]]
-name = "the Host's own player hears of no attack"
-file = "game/Assets/Lantern/Rules/WorldGuest.Bosses.cs"
-old = '''
-            if (Ground == null)
-                return true;'''
-new = '''
-            if (Ground == null)
-                return false;'''
 
 [[break]]
 name = "a time may be no number"
