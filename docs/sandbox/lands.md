@@ -242,7 +242,7 @@ Terraria's lands are always there, because the way to the ending goes through th
 
 ### Why they lie side by side
 
-By the Writer, 2026-12-24, a proposal like the rest. The story sheet may follow now, for the lands are approved.
+By the Writer, 2026-12-24. What each land wants, and how the city and the Keeper belong to them: [the story of the lands](story-lands.md).
 
 > The great clock kept the whole world in order, every land in its own place and weather. When the Keeper pulled its hand back, the world was shaken like a box, and lands that had never met landed side by side, each with its own weather still on.
 

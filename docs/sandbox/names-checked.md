@@ -1,8 +1,8 @@
-# Names of creatures and lands: what was searched
+# Names of creatures, lands and weapons: what was searched
 
 By the Writer (AI), 2026-12-25, for [the lands](lands.md) and [their creatures](creatures.md). It lists only what was found. **Nothing is renamed by this sheet:** the Game Designer carries a change into the other sheets.
 
-**In short:** of about 300 names **three must change** (Spore Bat, Truffle, Moon Moth), one is your choice (the Cinder Grove), and six stand twice in our own sheets. Two of the first four lands are changed already.
+**In short, creatures and lands:** of about 300 names **three must change** (Spore Bat, Truffle, Moon Moth), one is your choice (the Cinder Grove), and six stand twice in our own sheets. Two of the first four lands are changed already.
 
 **How:** each bare name as an exact page title on 30 game wikis (Terraria, Silksong, Minecraft, Starbound, Don't Starve, Spyro, Mario, Pokémon, Zelda, World of Warcraft, Final Fantasy, Dungeons and Dragons and more), in the text of Terraria's wiki, and as the exact name of a game on Steam. As a test, *Zenith* went through each time and was found.
 
@@ -66,6 +66,42 @@ They have [a body of jelly](boss-fights.md#8-waking-him-and-what-he-gives) now. 
 | Seal Gun | **Stay There** | What you say to a Mob on the wall |
 | Ten Wicks | **Ten Drops** | Ten, each to its own target |
 | Moulded Friend | **Little Uncle** | He is related |
+
+## The weapons
+
+Searched in the same way. The 62 oldest had their search [on 2026-12-23](words-and-story.md#3-weapons-mobs-armour-and-bosses-what-was-checked).
+
+**Step 2, built first.** One changes, all others may be built under their names.
+
+| Name | Who has it | How strong | Better name |
+|---|---|---|---|
+| **Scorpion Tail** | **Final Fantasy: a flail in several parts of the series** | **Change.** Something long that you swing, with exactly this name | **Long Sting:** it is long, and its sting stays in |
+| Conker | A squirrel with games of his own | Stays: the everyday word for a chestnut on a string, and ours is one | – |
+| Icicle | Zelda and Mario: they hang from the ceiling and fall | Stays: an ordinary word | – |
+| Under Glass | A game on Steam | Stays | – |
+
+*Found nowhere:* Thigh Bone, Snow Roller, Camel Spit, Cold Nose, The Other Boot, Washing Line, Returned Post, Porch Light, Bell Pull, Button Mice, Sleepy Bells.
+
+**All others**
+
+| Name | Who has it | How strong | Better name |
+|---|---|---|---|
+| **Honey Dipper** | **Minecraft Dungeons II: something you use in a fight, with honey that sticks and helping bees** | **Change.** Same thing, same idea | **Sticky End.** Final Fantasy has a page of this name; ours is a weapon and a joke |
+| **Can of Worms** | **Terraria: a tin of worms from a chest** | **Change.** The same thing with the same name, though ours is a launcher | **Full of Worms** |
+| **Prism** | Terraria's *Last Prism* is a beam weapon too | **Your choice.** One word away, same kind of weapon | **Split Light** |
+| Blunderbuss | A gun in Don't Starve, Final Fantasy, Dungeons and Dragons and Donkey Kong | Stays: the name of a real old gun. That it shoots any Block is ours | – |
+| Quarterstaff | Dungeons and Dragons and others; a game on Steam | Stays: a real old weapon, and a play on our quarters | – |
+| Eel | Borderlands: a gun | Stays: an animal | – |
+| Letter Opener, Rattle, Bubble Pipe, Star Map, Spiral, Fan, Slipper, Ice Skate, Bouquet, Puffer, Liana, Sparkler, Thunderhead, Gem Lamps, Coral Branch, Crab Claws | Things, animals, clouds and spells in several games | Stays: ordinary words | – |
+| Loose Tooth, Rubber Stamp, Hold Your Breath, Ring Toss, Bright Idea | Small games in WarioWare and others; two on Steam | Stays | – |
+| Cold Breath, Thin Air, Weak Spot, Smoulder, Downbeat, Seven Sisters, Fragile, Pressed Flowers | Attacks, songs, people, things | Stays | – |
+| By the Horns, Follow the Light, Never Look Back, Long Distance, School's Out, Everything Must Go, Window Box, Bottle Rocket, Odds and Ends, Rule of Thumb | Pages in several games, such as quests and music; some are games on Steam | Stays: everyday words | – |
+
+The new names Long Sting, Full of Worms and Split Light were searched too, and found nowhere.
+
+*Toad Spout:* found nowhere. It can stay.
+
+*Found nowhere:* Hedge Blade, Wet Edge, Long Match, Long Thorn, Ember Fork, Colt's Horn, Paperweight, Hot Coal, Lily Plate, Buzz Button, Colour Wheel, Tooth Line, Great Shell, Spare Rib, Hazel Bow, Rib Bow, Cinder Bow, Wrong End, Quill Case, Small Change, Slow Pour, Stone Fist, Pod Pipe, Drinking Straw, Dry Thistle, Firefly Belly, Cider Spray, Spore Puffer, Bad Apple, Toad's Rain, Loose Pages, Dance Card, Dandelion Clock, Hot Star, Little Herd, Sugar Glass, Wrong Label, Ant Line, Fruit Flies, Cap on Cap, Little Slag, Little Planets, Last Calf, Third Taste, Trampoline Jelly, Back Stove, Long Lick, Comet Leash, Copper Edge, Two Burrs, Melon Mouth, Busy Friends, Sewn Together, Popped Button, Moth Holes, Two Poles, All Back, Next One Here, Harp Shot, In Canon, Soaked Log, Reed Breath, False Light, Left Hanging, Flash Pan, Familiar Wings, Falling Short, Rivet Gun, Lift Boy, Ice Tongs, Barrel Organ, Wooden Herd, Pattern Gun, Thimble Knights, Full Stop, Capital Letters, Whispering Threads, Hold Music, Switchboard Operator, Pruning Hour, Seed Catalogue, Tail End, Old Hooks, Second Fiddle, Hangers-On, Three-Four Time, Fine Print, By Order, Queue Here, Half a Chance, Third Wish, Grand Entrance, Front Seat, Spring Heels, Good Old Blade, Same Old Bow, Everlasting Candle, The Kettle's Mother, All My Yesterdays, Second Post, Long Exposure, Runner Bean, Pinch of Salt, Give Way, In Advance, Skipping Rope, String of Lamps, Float and Line, Kite Tail, Cold Chain, Tape Measure, Talking Cord, Curtain Rope, The Long Hand, Washing Cord, Coat Hanger, Stove Pipe, The Whole Clock.
 
 ## Found nowhere
 
