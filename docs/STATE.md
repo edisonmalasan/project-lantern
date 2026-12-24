@@ -45,7 +45,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### Next, in this order
 
-1. The three small notes of QA on #55 (`fix/find-each-other-notes` 1443dae: rules green, 16 of 16 noticed, with QA). Those on #50 are in; the full run of its list, 51571202224, still has to be read.
+1. QA's notes on #50 and #55 are merged. The full run of Old Hush's list, 51571202224, still has to be read.
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
 3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Open: only the Writer's Q17, which stops nothing. The GitHub tickets are opened one by one, when somebody can take them.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
