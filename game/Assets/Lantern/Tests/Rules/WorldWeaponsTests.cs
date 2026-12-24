@@ -1289,7 +1289,8 @@ namespace Lantern.Tests.Rules
         {
             Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox)), wick = JoinedHere(2, 158.5f, With());
             PutBox(reed, new Spot(162, Ground));
-            int mob = Dummy(163);
+            // Too far to start the box, which would refuse the tune while it sulks.
+            int mob = Dummy(168);
             Fight(1);
             Dictionary<byte, byte[]> good = OneOfEachWithWeapons(reed, mob).ToDictionary(request => request[0]);
             reed.ToHost.Cut();
@@ -1364,7 +1365,7 @@ namespace Lantern.Tests.Rules
             Hit(reed, thrown, HitTarget.Mob(mob));
             reed.Guest.CallBack(reed.Body);
             Fight(1.5);
-            Dictionary<byte, byte[]> all = reed.ToGuest.Sent.Skip(from).Where(message => message[0] >= 93).GroupBy(message => message[0])
+            Dictionary<byte, byte[]> all = reed.ToGuest.Sent.Skip(from).Where(message => message[0] >= 93 && message[0] <= 103).GroupBy(message => message[0])
                 .ToDictionary(group => group.Key, group => group.Last());
             CollectionAssert.AreEquivalent(Enumerable.Range(93, 11), all.Keys.Select(kind => (int)kind), "otherwise it was too tame");
 

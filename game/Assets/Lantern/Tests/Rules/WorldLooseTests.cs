@@ -256,6 +256,7 @@ namespace Lantern.Tests.Rules
         {
             var pc = new Pc { Player = player, Body = new Body(x, Ground + 0.4f, 0.8f, 0.8f), Character = character };
             pc.Guest = host.JoinHere(player, character, pc.Body);
+            GoesWhereTheHostSays(pc);
             pcs.Add(pc);
             return pc;
         }

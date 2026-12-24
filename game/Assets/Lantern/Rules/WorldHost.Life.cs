@@ -1,0 +1,218 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    // How the players are: health, Light and healing. Each PC says itself when its own player was hit.
+    public sealed partial class WorldHost
+    {
+        // News of a hit may be so late, in seconds, after the attack is over: a Downpipe's water flies on for 2.
+        private const double HurtsBehind = 3;
+
+        // Of each character that was here since the World was opened: leaving is no way to heal. In no file.
+        private readonly Dictionary<Guid, Vitals> lives = new Dictionary<Guid, Vitals>();
+
+        // The attacks that can have hurt somebody a moment ago: what a Mob's takes, the only one a bee is after, and when it
+        // was last under way.
+        private readonly Dictionary<HurtBy, (Mob Mob, int? Only, double Last)> dangers = new Dictionary<HurtBy, (Mob, int?, double)>();
+
+        /// <summary>What this hit of a boss takes. The boss's own code says so.</summary>
+        public Func<HurtBy, int> BossHurts { get; set; } = by => 0;
+
+        /// <summary>How this player is. Null if they are not here.</summary>
+        public LifeNow? LifeOf(int player) => guests.TryGetValue(player, out Guest guest) && guest.Life != null ? NowOf(guest) : (LifeNow?)null;
+
+        /// <summary>
+        /// The Host hurts this player by itself, such as when the time in a Snare is up. False if it does nothing, because
+        /// they have fallen or nothing hurts them yet.
+        /// </summary>
+        public bool Hurt(int player, int damage)
+        {
+            if (!guests.TryGetValue(player, out Guest guest) || guest.Life == null || !guest.Life.Hurt(damage, clock))
+                return false;
+            // A heal that they began before they heard of it does not count.
+            guest.HurtsByHost++;
+            StopsHelping(player);
+            TellHurt(guest, HurtBy.Host, damage);
+            FallsWithoutHealth(player, guest);
+            TellLives();
+            return true;
+        }
+
+        /// <summary>This player finds Light, or it is taken from them. How much it was.</summary>
+        public int GiveLight(int player, int many)
+        {
+            if (!guests.TryGetValue(player, out Guest guest) || guest.Life == null || guest.Life.State != LifeState.Stands)
+                return 0;
+            int light = guest.Life.AddLight(many);
+            TellLives();
+            return light;
+        }
+
+        // ---- What they ask for
+
+        private void BeHit(Asked asked, HurtBy by, double struck)
+        {
+            Vitals life = asked.Guest.Life;
+            int damage = asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) ? 0 : DamageOf(by, asked.Player);
+            // Also if it takes nothing: their own PC has ended their heal.
+            bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
+            if (hurts)
+                StopsHelping(asked.Player);
+            // It is over, also if nothing hurts them yet. It stings only whom it is after, and nobody who has fallen.
+            if (by.Of == HurtOf.Bee && !asked.IsTooFast && life.State == LifeState.Stands
+                && beesOut.TryGetValue(by.Number, out Bee bee) && bee.Player == asked.Player)
+                BeeStung(by.Number);
+            TellHurt(asked.Guest, by, hurts ? damage : 0);
+            FallsWithoutHealth(asked.Player, asked.Guest);
+            TellLives();
+        }
+
+        /// <summary>This player fell. How is in LifeOf.</summary>
+        public event Action<int> Fell;
+
+        private void FallsWithoutHealth(int player, Guest guest)
+        {
+            if (guest.Life.Health > 0 || guest.Life.State != LifeState.Stands)
+                return;
+            guest.Fight = guest.Seen is Body there ? FightAt(there) : null;
+            guest.Life.Falls(guest.Seen is Body fallen && Falling.BecomesGhost(fallen, StandingFriendsOf(player, fallen)), clock);
+            EndThreads(player);
+            EndSnaresOn(player, SnareEnd.Over);
+            Fell?.Invoke(player);
+        }
+
+        private IEnumerable<StandingFriend> StandingFriendsOf(int player, Body body) => guests
+            .Where(one => one.Key != player && one.Value.Stands && one.Value.Seen != null)
+            .Select(one => new StandingFriend(one.Value.Seen.Value, FightAt(body) is int fight && FightAt(one.Value.Seen.Value) == fight));
+
+        // The boss who fights in whose place this body is.
+        private int? FightAt(Body body)
+        {
+            var middle = new Spot((int)Math.Floor(body.X), (int)Math.Floor(body.Y));
+            foreach (KeyValuePair<int, BossThere> one in bosses)
+                if (one.Value.Now.Phase == BossPhase.Fighting && one.Value.Now.Place.Contains(middle))
+                    return one.Key;
+            return null;
+        }
+
+        // 0 if there was no such attack a moment ago, or not on this player.
+        private int DamageOf(HurtBy by, int player)
+        {
+            KeepDangers();
+            if (!dangers.TryGetValue(by.Whole, out (Mob Mob, int? Only, double Last) danger) || (danger.Only ?? player) != player)
+                return 0;
+            return by.Of switch
+            {
+                HurtOf.Mob => by.Part == 1 ? danger.Mob.HeavyHit : by.Part == 0 ? danger.Mob.Hit : 0,
+                HurtOf.Boss => BossHurts(by),
+                HurtOf.Bee => Bee.Hurt,
+                _ => 0
+            };
+        }
+
+        private void Heal(Asked asked, int hurtsHeard)
+        {
+            if (!asked.IsTooFast && hurtsHeard == asked.Guest.HurtsByHost && asked.Guest.Life.StartHeal(clock))
+                TellLives();
+            else
+                // Their PC shows one already.
+                asked.Guest.Send(AboutLife(asked.Player, asked.Guest));
+        }
+
+        private void StopHeal(Asked asked)
+        {
+            asked.Guest.Life.StopHeal(clock);
+            TellLives();
+        }
+
+        // ---- What can hurt
+
+        private void MobStrikes(int mob)
+        {
+            MobState it = MobsThere[mob];
+            if (it.Act == MobAct.Strikes || it.Act == MobAct.Hops)
+                dangers[HurtBy.Mob(mob, it)] = (Mob.Of(it.Kind), null, clock);
+        }
+
+        private void KeepDangers()
+        {
+            foreach (int mob in MobsThere.Ids)
+                MobStrikes(mob);
+            foreach (KeyValuePair<int, BossThere> one in bosses)
+                if (one.Value.Attack is BossAttack attack)
+                    dangers[HurtBy.Boss(one.Key, attack.Number)] = (null, null, clock);
+            foreach (KeyValuePair<int, Bee> one in beesOut)
+                dangers[HurtBy.Bee(one.Key)] = (null, one.Value.Player, clock);
+            foreach (HurtBy old in dangers.Where(one => one.Value.Last < clock - HurtsBehind).Select(one => one.Key).ToList())
+                dangers.Remove(old);
+        }
+
+        private void LetThemLive()
+        {
+            KeepDangers();
+            foreach (Guest guest in Everybody())
+            {
+                guest.Life.Tend(clock);
+                guest.Life.Grow(guest.Who.Finds.Health);
+                guest.HurtBefore.RemoveWhere(by => !dangers.ContainsKey(by.Whole));
+            }
+            TellLives();
+        }
+
+        // ---- Coming and going
+
+        // Everybody hears of them, and they of everybody.
+        private void ComesToLife(Guest guest)
+        {
+            if (!lives.TryGetValue(guest.Who.Id, out Vitals life))
+                lives.Add(guest.Who.Id, life = new Vitals(guest.Who.Finds.Health));
+            guest.Life = life;
+            foreach (KeyValuePair<int, Guest> one in guests)
+                if (one.Value != guest && one.Value.Life != null)
+                    guest.Send(AboutLife(one.Key, one.Value));
+            TellLives();
+        }
+
+        private void LeavesLife(int player, Guest guest)
+        {
+            guest.Life.StopHeal(clock);
+            // Nobody waits for them. When they come back they wake, but not sooner than if they had stayed.
+            guest.Life.GoesToItsLamp(clock);
+            TellEverybody(Messages.Write(MessageKind.LifeGone, writer => writer.Write(player)));
+        }
+
+        // ---- Telling
+
+        // Of whom anything has changed.
+        private void TellLives()
+        {
+            foreach (KeyValuePair<int, Guest> one in guests.ToList())
+            {
+                if (one.Value.Life == null)
+                    continue;
+                var now = NowOf(one.Value);
+                if (now.Equals(one.Value.LifeTold))
+                    continue;
+                one.Value.LifeTold = now;
+                TellEverybody(AboutLife(one.Key, one.Value));
+            }
+        }
+
+        private static LifeNow NowOf(Guest guest) => new LifeNow(guest.Life.State, guest.Life.Health, guest.Life.Most, guest.Life.Light,
+            guest.Life.Since, guest.Life.HealsAt, guest.PassesAt, guest.Rescue);
+
+        private static byte[] AboutLife(int player, Guest guest) => Messages.Write(MessageKind.Life, writer =>
+        {
+            writer.Write(player);
+            Messages.Write(writer, NowOf(guest));
+        });
+
+        private static void TellHurt(Guest guest, HurtBy by, int damage) => guest.Send(Messages.Write(MessageKind.Hurt, writer =>
+        {
+            Messages.Write(writer, by);
+            writer.Write(damage);
+        }));
+    }
+}

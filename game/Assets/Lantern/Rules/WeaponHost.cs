@@ -254,6 +254,13 @@ namespace Lantern.Rules
             Helpers.Remove(player);
         }
 
+        /// <summary>After a lost fight: what stands of this player's is back in their hands, and nothing of theirs sulks.</summary>
+        public void StartAgain(int player)
+        {
+            Forget(player);
+            Boxes.StopsSulking(player);
+        }
+
         private Made Find(int player, int use) =>
             attackers.TryGetValue(player, out Attacker attacker) ? attacker.Uses.Find(one => one.Blow.Use == use) : null;
 

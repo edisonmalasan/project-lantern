@@ -8,6 +8,9 @@ namespace Lantern.Rules
         /// <summary>From the nearest standing friend, from middle to middle, in Blocks.</summary>
         public const float StaysWithin = 20f;
 
+        /// <summary>From one shove of a Ghost's to the next, in seconds.</summary>
+        public const double ShovesEvery = 6;
+
         /// <summary>So fast it is drawn along when that friend is further away, in Blocks a second.</summary>
         public const float DrawnAt = 30f;
 

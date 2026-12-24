@@ -4,7 +4,7 @@
   python tools/break_rules.py tools/rules/breaks/bag.toml --part 2/6  every sixth of it, beginning with the second
   python tools/break_rules.py --fits                                  only whether every change of every list still finds its text
 
-Long lists belong on GitHub's machines, which do this for every list in a push: see .github/workflows/breaks.yml.
+Long lists belong on GitHub's machines, started by hand when QA has passed the branch: see .github/workflows/breaks.yml.
 A list holds one [[break]] for each change:
 
   [[break]]
