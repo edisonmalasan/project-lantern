@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 18:45**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 18:55**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -39,14 +39,15 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 1. The three small notes of QA on #50, and those on #55, each in a branch of its own (`fix/hush-notes`, `fix/find-each-other-notes`).
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
 3. After #61: the same messages for Mobs, the thread, weapons and Old Hush.
-4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
+4. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Its open questions are with their owners; GitHub tickets are opened when they are answered.
+5. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
 ## What only the user can do
 
 Unity needs a place to run. Any one of these:
 
 1. **The Windows memory test** ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash. Say so before starting it, so that all work is pushed first.
-2. **Unity's free cloud:** cloud.unity.com, Build Automation, switch on the free plan. If it asks for a card: stop.
+2. **Unity's free cloud:** cloud.unity.com, Build Automation, switch on the free plan. If it asks for a card: stop. **2026-12-24, 18:47:** the plan is on (200 Windows minutes a month). The user was asked to create the project "Project Lantern" there; the Producer does the rest from the command line. Unity still answered "free limit reached", perhaps only because no project exists.
 
 Until then: **no Unity and no `dotnet` on this PC.** All rule tests run on GitHub.
 

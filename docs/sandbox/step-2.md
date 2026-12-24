@@ -1,6 +1,6 @@
 # Step 2, a home: the spec and the tickets
 
-**A draft.** Written 2026-12-24 by the Assistant Producer (AI) for the Producer, then for the Game Designer and the Lead Programmer to check. No GitHub issue is open yet, so the tickets have letters: **2A** to **2X**.
+**A draft.** Written 2026-12-24 by the Assistant Producer (AI). The Producer has read it and answered Q10, Q15 and Q16; the owners of the other questions and the Lead Programmer have it now. No GitHub issue is open yet, so the tickets have letters: **2A** to **2X**.
 
 It holds no new design. Every rule stands in the sheet that is linked. Where sheets disagree or a number is missing, it is [a question](#2-open-questions) with an owner.
 
@@ -48,18 +48,18 @@ The roadmap's sentence: *"Somebody moves in with you, and the first strange nigh
 | **Q7** | Lost Property gives the *Luggage Ticket* in step 2 ([boss sheet](bosses-and-their-weapons.md), [table of bosses](more-bosses-and-events.md)) | [Gear](gear-and-growing.md) §7 and [screens](screens-two.md) say step 4 | Game Designer | Step 4. Whoever has won before gets it then |
 | **Q8** | The stall sells Outfit pieces and the pet *Odd Glove*; Lost Property gives an Outfit piece | Outfits come in step 3 at the earliest, pets in 4. With only The Other Boot on sale, claim tickets have one use | Game Designer | Tickets keep, and the stall says what comes later. Or a few plain pieces come early |
 | **Q9** | Crumb sells Rest potions, a dish of the day and seeds; Rest potions are also the reward of Crumb's Quest | Potions begin in step 3, food and growing in 4 | Game Designer | The Rest potion alone comes in step 2. Dish and seeds wait |
-| **Q10** | Crumb and Peg each have a first Quest | The [roadmap](roadmap.md) (2.3) begins Quests in step 3 with Dot | Producer | Build these two as they are, without a Quest system |
+| **Q10** | Crumb and Peg each have a first Quest | The [roadmap](roadmap.md) (2.3) begins Quests in step 3 with Dot | Producer | **Decided:** build these two as they are, without a Quest system |
 | **Q11** | A wish that comes true makes prices 5% lower | Roadmap and coverage put this in step 3. In step 2 neither has a neighbour they like: Dab comes in 4, Click in 5 | Game Designer | Step 3 |
 | **Q12** | **Who sells the Washing Line?** [Weapons by step](weapons-by-step.md) says Crumb | [Crafting and home](crafting-and-home.md) says Peg, twice | Game Designer | Peg |
 | **Q13** | Peg sells "a pot of paint" and gives brush, roller and scraper free with the first | Which of the 27 colours? Only Smudge, step 6, is said to have all | Game Designer | The 12 plain ones, white, grey and black |
 | **Q14** | *Hour hand, Plumb line, Compass Pin* are made in step 2 ([gear](gear-and-growing.md) §4, [recipes](crafting-and-home.md#6-everything-else-you-can-make)) | [Screens](screens-two.md#pocket-instruments-step-4-to-7) and the roadmap ("if there is time") say step 4 | UI Designer, Game Designer | Step 4, all together. Then 2U falls away |
-| **Q15** | Seven Firsts belong to step 2 (17 to 23) | How they are counted and shown comes in step 4 | Producer | Step 4. Nothing in step 2 has to remember them |
+| **Q15** | Seven Firsts belong to step 2 (17 to 23) | How they are counted and shown comes in step 4 | Producer | **Decided:** step 4. Nothing in step 2 has to remember them; a First that can be read from what is saved anyway is given then |
 
 **And those that no ticket waits for, but somebody must decide.**
 
 | # | The question | Whose |
 |---|---|---|
-| **Q16** | **What happens to a World of step 1?** It has no Dim, no Crumb and no place for the crooked house. [The World maker's sheet](first-world-maker.md) says such Worlds stay as they are. Does time run in them? Does Crumb knock there? May a player still make a new 400 × 120? | Producer, Level Designer |
+| **Q16** | **What happens to a World of step 1?** It has no Dim, no Crumb and no place for the crooked house. [The World maker's sheet](first-world-maker.md) says such Worlds stay as they are. Does time run in them? Does Crumb knock there? May a player still make a new 400 × 120? **Decided by the Producer:** it opens, and its time runs, with the Dim and its Mobs. Crumb, Peg and the crooked house do not come to it. New Worlds are only 800 × 240. Only QA has Worlds of step 1, because nobody plays before the game is finished ([decision 31](../decisions.md)) | Answered |
 | **Q17** | **After Old Hush, Crumb's tip points to Neverback,** who comes in step 3. What does Crumb say at the end of step 2? | Writer |
 | **Q18** | **Many recipes of stage 2 name no step:** Sewing Table, Stove, Brewing Shelf, Bucket, Jar, Tuning bell, dyes, Chime shot. I left them all out, because their use begins in step 3 or later | Game Designer |
 | **Q19** | **One version of the file for the whole step, or one for each ticket?** The clock, back walls, paint, Armour, Residents, prices and the night all add something to the World's or the character's file | Lead Programmer |
