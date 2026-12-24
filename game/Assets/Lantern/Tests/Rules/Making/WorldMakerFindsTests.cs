@@ -141,7 +141,7 @@ namespace Lantern.Tests.Rules
         {
             Look(seed);
 
-            var perChamber = All(FindKind.PipeMouth).GroupBy(spot => OpenChambers.Single(chamber => chamber.Inside.Contains(spot))).ToArray();
+            var perChamber = All(FindKind.PipeMouth).GroupBy(spot => OpenChambers.Single(chamber => chamber.Inside.Around(1).Contains(spot))).ToArray();
             Assert.That(perChamber.Length, Is.InRange(4, 6));
             foreach (var mouths in perChamber)
             {

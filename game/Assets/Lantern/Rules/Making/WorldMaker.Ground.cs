@@ -36,8 +36,9 @@ namespace Lantern.Rules
             {
                 int width = Pick(chance, recipe.HouseWidth);
                 int side = recipe.Edge + recipe.PlacesApart;
-                Area house = FindRoom(chance, "a house", taken, recipe.PlacesApart,
-                    () => new Area(chance.Range(side, recipe.Width - side - width), recipe.FlatRow, width, recipe.HouseHeight));
+                Area HouseAt(int x) => new Area(x, recipe.FlatRow, width, recipe.HouseHeight);
+                Area house = HouseAt(PickColumn(chance, side, recipe.Width - side - width,
+                    x => IsApart(HouseAt(x), taken)) ?? throw new NoRoom("a house"));
                 taken.Add(house);
                 plan.Houses.Add(house);
                 plan.Reserved.Add(house);
@@ -57,33 +58,23 @@ namespace Lantern.Rules
             var taken = new List<Area> { plan.Belfry };
             void Add(int least, int most)
             {
-                Area entrance = FindRoom(chance, "an entrance", taken, recipe.PlacesApart,
-                    () => new Area(chance.Range(least, most - recipe.ShaftWidth + 1), recipe.FlatRow, recipe.ShaftWidth, 1));
-                plan.Entrances.Add(entrance);
+                Area EntranceAt(int x) => new Area(x, recipe.FlatRow, recipe.ShaftWidth, 1);
+                plan.Entrances.Add(EntranceAt(PickColumn(chance, least, most - recipe.ShaftWidth + 1,
+                    x => IsApart(EntranceAt(x), taken)) ?? throw new NoRoom("an entrance")));
             }
 
             Amount far = recipe.EntranceFromStart;
             int start = recipe.StartColumn;
             Add(away > 0 ? start + far.Least : start - far.Most, away > 0 ? start + far.Most : start - far.Least);
             foreach (int slot in recipe.EntranceSlots)
-                Add(SlotStart(slot) + recipe.SlotMargin, SlotStart(slot + 1) - 1 - recipe.SlotMargin);
+                Add(SlotStart(slot), SlotStart(slot + 1) - 1);
         }
+
+        private bool IsApart(Area area, List<Area> taken) => !taken.Exists(other => area.ColumnsFrom(other) < recipe.PlacesApart);
 
         private Area StartFlat => new Area(recipe.StartFlat.Least, recipe.FlatRow, recipe.StartFlat.Most - recipe.StartFlat.Least + 1, 1);
         private int SlotStart(int slot) => recipe.FirstSlot + slot * recipe.SlotWidth;
         private int SlotOf(int x) => (x - recipe.FirstSlot) / recipe.SlotWidth;
-
-        /// <summary>The first of many tries that keeps so many columns away from everything taken.</summary>
-        private static Area FindRoom(Chance chance, string forWhat, List<Area> taken, int apart, Func<Area> next)
-        {
-            for (int i = 0; i < Tries; i++)
-            {
-                Area area = next();
-                if (!taken.Exists(other => area.ColumnsFrom(other) < apart))
-                    return area;
-            }
-            throw new NoRoom(forWhat);
-        }
 
         private void LaySurface(Chance chance)
         {
@@ -104,25 +95,43 @@ namespace Lantern.Rules
             foreach (Area entrance in plan.Entrances)
                 Flatten(entrance.X, entrance.Right, recipe.FlatRow);
 
-            // Two flats of any height can be joined if this many columns lie between them.
-            int apart = (recipe.SurfaceRows.Most - recipe.SurfaceRows.Least) / recipe.SteepestStep;
             for (int i = 0; i < recipe.MobStretches; i++)
             {
-                int width = Pick(chance, recipe.MobStretchWidth), row = Pick(chance, recipe.SurfaceRows);
-                Area stretch = FindRoom(chance, "a flat stretch for Mobs", flats, apart, () =>
-                {
-                    bool isLeft = chance.Range(0, 1) == 0;
-                    int from = isLeft ? recipe.Edge : recipe.StartColumn + recipe.MobStretchFromStart + 1;
-                    int to = isLeft ? recipe.StartColumn - recipe.MobStretchFromStart - 1 : recipe.Width - 1 - recipe.Edge;
-                    return new Area(chance.Range(from, to - width + 1), row, width, 1);
-                });
-                Flatten(stretch.X, stretch.Right, row);
+                Area stretch = PickStretch(chance, flats);
+                Flatten(stretch.X, stretch.Right, stretch.Y);
                 plan.MobStretches.Add(stretch);
             }
 
             plan.Surface = new int[recipe.Width];
             for (int x = 0; x < recipe.Width; x++)
                 plan.Surface[x] = isFixed[x] > 0 ? isFixed[x] : NextRow(chance, x, isFixed);
+        }
+
+        /// <summary>A shorter one if the length that was drawn fits nowhere.</summary>
+        private Area PickStretch(Chance chance, List<Area> flats)
+        {
+            for (int width = Pick(chance, recipe.MobStretchWidth); width >= recipe.MobStretchWidth.Least; width--)
+            {
+                int? x = PickColumn(chance, recipe.Edge, recipe.Width - recipe.Edge - width, from =>
+                {
+                    var stretch = new Area(from, 0, width, 1);
+                    bool isFar = stretch.Right < recipe.StartColumn - recipe.MobStretchFromStart || from > recipe.StartColumn + recipe.MobStretchFromStart;
+                    return isFar && !flats.Exists(flat => flat.ColumnsFrom(stretch) < 1);
+                });
+                if (x == null)
+                    continue;
+
+                // As high or low as its neighbours allow: they must still be reached without a steep step.
+                int least = recipe.SurfaceRows.Least, most = recipe.SurfaceRows.Most;
+                foreach (Area flat in flats)
+                {
+                    int reach = recipe.SteepestStep * (flat.ColumnsFrom(new Area(x.Value, 0, width, 1)) + 1);
+                    least = Math.Max(least, flat.Y - reach);
+                    most = Math.Min(most, flat.Y + reach);
+                }
+                return new Area(x.Value, chance.Range(least, most), width, 1);
+            }
+            throw new NoRoom("a flat stretch for Mobs");
         }
 
         /// <summary>One column on, never steeper than allowed, and always so that the next flat can still be reached.</summary>

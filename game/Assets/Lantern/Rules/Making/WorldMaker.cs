@@ -82,6 +82,19 @@ namespace Lantern.Rules
             }
         }
 
+        /// <summary>
+        /// Looks at every column and picks one of those that fit. Trying at random would give up too often where
+        /// room is tight.
+        /// </summary>
+        private static int? PickColumn(Chance chance, int least, int most, Predicate<int> fits)
+        {
+            var columns = new List<int>();
+            for (int x = least; x <= most; x++)
+                if (fits(x))
+                    columns.Add(x);
+            return columns.Count == 0 ? (int?)null : columns[chance.Range(0, columns.Count - 1)];
+        }
+
         private bool IsReserved(Spot spot)
         {
             foreach (Area area in plan.Reserved)

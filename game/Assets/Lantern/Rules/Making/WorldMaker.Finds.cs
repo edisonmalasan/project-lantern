@@ -28,12 +28,12 @@ namespace Lantern.Rules
             Chamber room = ChamberAt(roomSlot, false), cellar = ChamberAt(cellarSlot, true);
             Add(FindKind.Lamp, new Spot(room.Middle, room.Floor));
 
+            Spread(chance, FindKind.FlatStone, CountOf(chance, FindKind.FlatStone), PlacesOn(plan.StreamBeds));
             StrewChests(chance, room);
             Spread(chance, FindKind.SpareFlame, CountOf(chance, FindKind.SpareFlame),
                 PlacesIn(OpenChambers(isUpper: false)).FindAll(spot => FromStart(spot.X) >= recipe.FlameFromStart));
             StrewPipes(chance);
             StrewBeds(chance);
-            Spread(chance, FindKind.FlatStone, CountOf(chance, FindKind.FlatStone), PlacesOn(plan.StreamBeds));
             Spread(chance, FindKind.Lampcap, CountOf(chance, FindKind.Lampcap), PlacesIn(new[] { cellar }));
 
             PlantTrees(chance);
@@ -129,25 +129,29 @@ namespace Lantern.Rules
         {
             var chambers = new List<Chamber>(OpenChambers());
             Shuffle(chance, chambers);
-            int left = Pick(chance, recipe.PipeChambers);
+            int wanted = Pick(chance, recipe.PipeChambers), found = 0;
             foreach (Chamber chamber in chambers)
             {
-                if (left == 0)
+                if (found == wanted)
                     return;
                 var mouths = new List<Spot>();
-                foreach (Spot spot in SpotsOf(chamber.Inside))
-                {
-                    bool isAtWall = spot.X == chamber.Inside.X && world[new Spot(spot.X - 1, spot.Y)].IsSolid
-                        || spot.X == chamber.Inside.Right && world[new Spot(spot.X + 1, spot.Y)].IsSolid;
-                    if (isAtWall && world[spot].Kind == BlockKind.None && !used.Contains(spot) && CanBeReachedFromBeside(spot))
-                        mouths.Add(spot);
-                }
+                for (int y = chamber.Inside.Y; y <= chamber.Inside.Top; y++)
+                    foreach (int side in new[] { -1, 1 })
+                    {
+                        // Where the wall has a notch, the mouth lies in the notch.
+                        var spot = new Spot(side < 0 ? chamber.Inside.X : chamber.Inside.Right, y);
+                        var wall = new Spot(spot.X + side, y);
+                        if (!world[wall].IsSolid)
+                            (spot, wall) = (wall, new Spot(wall.X + side, y));
+                        if (world[wall].IsSolid && world[spot].Kind == BlockKind.None && !used.Contains(spot) && CanBeReachedFromBeside(spot))
+                            mouths.Add(spot);
+                    }
                 if (mouths.Count < recipe.PipesInAChamber)
                     continue;
                 Spread(chance, FindKind.PipeMouth, recipe.PipesInAChamber, mouths);
-                left--;
+                found++;
             }
-            if (left > 0)
+            if (found < recipe.PipeChambers.Least)
                 throw new NoRoom("pipe mouths");
         }
 

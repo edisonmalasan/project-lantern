@@ -49,25 +49,43 @@ namespace Lantern.Rules
                 int standing = chamber.Floor + level * recipe.LedgeStep;
                 if (standing + 1 > inside.Top)
                     return;
-                for (int i = 0; i < each; i++)
+                List<Area> below = chamber.Ledges.FindAll(ledge => ledge.Y == standing - 1 - recipe.LedgeStep);
+                // The lowest ones mostly touch a side wall, where a pipe mouth can be reached from them.
+                bool isLeft = chance.Range(0, 1) == 0;
+                var row = new List<Area>();
+                // The first may stand in the only place that the second could have had. Then both are placed anew.
+                for (int i = 0; row.Count < each; i++)
                 {
-                    int width = Pick(chance, recipe.LedgeWidth);
-                    int least = inside.X, most = inside.Right - width + 1;
-                    bool isAtWall = false;
-                    if (level == 1)
-                        // Every second one touches a side wall, where a pipe mouth can be reached from it.
-                        isAtWall = chance.Range(0, 1) == 0;
+                    if (i == Tries)
+                        throw new NoRoom("a ledge");
+                    bool isAtWall = level == 1 && !chance.OneIn(8);
+                    Area? ledge = PickLedge(chance, chamber, standing - 1, isAtWall, isLeft == (row.Count == 0), row, below);
+                    if (ledge == null)
+                        row.Clear();
                     else
-                    {
-                        Area below = chamber.Ledges[chamber.Ledges.Count - each];
-                        least = Math.Max(least, below.X - recipe.LedgeReach - width);
-                        most = Math.Min(most, below.Right + recipe.LedgeReach + 1);
-                    }
-                    var sameRow = chamber.Ledges.FindAll(other => other.Y == standing - 1);
-                    chamber.Ledges.Add(FindRoom(chance, "a ledge", sameRow, 1, () =>
-                        new Area(isAtWall ? (chance.Range(0, 1) == 0 ? least : most) : chance.Range(least, most), standing - 1, width, 1)));
+                        row.Add(ledge.Value);
                 }
+                chamber.Ledges.AddRange(row);
             }
+        }
+
+        /// <summary>A shorter one if the length that was drawn fits nowhere.</summary>
+        private Area? PickLedge(Chance chance, Chamber chamber, int row, bool isAtWall, bool isLeft, List<Area> beside, List<Area> below)
+        {
+            Area inside = chamber.Inside;
+            for (int width = Pick(chance, recipe.LedgeWidth); width >= recipe.LedgeWidth.Least; width--)
+            {
+                int last = inside.Right - width + 1;
+                int? x = PickColumn(chance, isAtWall && !isLeft ? last : inside.X, isAtWall && isLeft ? inside.X : last, from =>
+                {
+                    var ledge = new Area(from, row, width, 1);
+                    return !beside.Exists(other => other.ColumnsFrom(ledge) < 1)
+                        && (below.Count == 0 || below.Exists(other => other.ColumnsFrom(ledge) <= recipe.LedgeReach));
+                });
+                if (x != null)
+                    return new Area(x.Value, row, width, 1);
+            }
+            return null;
         }
 
         // Two low ledges and a high one between them.

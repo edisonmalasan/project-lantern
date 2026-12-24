@@ -112,30 +112,26 @@ namespace Lantern.Rules
                 else
                     widths[i % widths.Count] = Math.Min(widths[i % widths.Count] + 1, recipe.StreamWidth.Most);
 
+            // The widest first, because it is the hardest to place. Each has a chamber of its own.
+            widths.Sort((a, b) => b - a);
             Shuffle(chance, lower);
-            int next = 0;
             foreach (int width in widths)
-            {
-                Area? bed = null;
-                for (; bed == null; next++)
-                {
-                    if (next == lower.Count)
-                        throw new NoRoom("a stream bed");
-                    bed = BesideSilt(chance, lower[next].Inside, width);
-                }
-                plan.StreamBeds.Add(bed.Value);
-            }
+                plan.StreamBeds.Add(PickStreamBed(chance, lower, width));
         }
 
-        private Area? BesideSilt(Chance chance, Area floor, int width)
+        private Area PickStreamBed(Chance chance, List<Chamber> lower, int width)
         {
-            for (int i = 0; i < Tries; i++)
+            foreach (Chamber chamber in lower)
             {
-                var bed = new Area(chance.Range(floor.X, floor.Right - width + 1), floor.Y, width, 1);
-                if (!plan.SiltBeds.Exists(silt => silt.Top == bed.Y - 1 && silt.ColumnsFrom(bed) < 0))
-                    return bed;
+                Area floor = chamber.Inside;
+                if (plan.StreamBeds.Exists(bed => bed.Y == floor.Y && floor.HasColumn(bed.X)))
+                    continue;
+                int? x = PickColumn(chance, floor.X, floor.Right - width + 1,
+                    from => !plan.SiltBeds.Exists(silt => silt.ColumnsFrom(new Area(from, floor.Y, width, 1)) < 0));
+                if (x != null)
+                    return new Area(x.Value, floor.Y, width, 1);
             }
-            return null;
+            throw new NoRoom("a stream bed");
         }
 
         private static int Sum(List<int> numbers)
