@@ -117,7 +117,7 @@ namespace Lantern.Rules
             new Item(ItemKind.ThreadWax, "Thread wax", ItemGroup.Material, 2, Many),
             new Item(ItemKind.BellBronze, "Bell bronze", ItemGroup.Material, 3, Many),
             new Item(ItemKind.Workbench, "Workbench", ItemGroup.Block, 1, Some, placesObject: true),
-            new Item(ItemKind.Platform, "Platform", ItemGroup.Block, 1, Many),
+            new Item(ItemKind.Platform, "Platform", ItemGroup.Block, 1, Many, BlockKind.Timber, shape: BlockShape.Platform),
             new Item(ItemKind.Springbow, "Springbow", ItemGroup.Weapon, 1, Some),
             new Item(ItemKind.PocketCandle, "Pocket Candle", ItemGroup.Weapon, 1, Some),
             new Item(ItemKind.WalkingKettle, "Walking Kettle", ItemGroup.Weapon, 1, Some),

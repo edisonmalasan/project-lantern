@@ -56,7 +56,7 @@ namespace Lantern.Rules
 
             world[request.Spot] = request.IsDig ? before.Dug() : before.Placed(request.Kind, request.Shape);
             return new BlockAnswer(request.Number, request.Spot, Refusal.None, world[request.Spot], before.Kind,
-                request.IsDig && loose != null ? DropsOf(request.Spot, before) : null);
+                request.IsDig && loose != null ? DropsOf(request.Spot, before) : null, request.IsDig ? before.Shape : BlockShape.Full);
         }
 
         private List<Drop> DropsOf(Spot spot, Block dug)

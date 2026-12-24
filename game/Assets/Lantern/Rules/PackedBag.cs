@@ -11,7 +11,7 @@ namespace Lantern.Rules
     /// </summary>
     internal static class PackedBag
     {
-        private const byte Mark = (byte)'B', Version = 1;
+        private const byte Mark = (byte)'B', Version = 2;
         private const int CheckBytes = 4;
 
         private static readonly Tool[] Tools = { Tool.Pick, Tool.Axe, Tool.Hammer };
@@ -32,6 +32,9 @@ namespace Lantern.Rules
                 Write(writer, bag[place].Thing);
             }
             Thing[] worn = Tools.Select(bag.Worn).Where(tool => tool != null).ToArray();
+            writer.Write((byte)worn.Length);
+            foreach (Thing tool in worn)
+                Write(writer, tool);
             writer.Write(CheckNumber(packed.ToArray(), (int)packed.Length));
             return packed.ToArray();
         }
@@ -76,6 +79,10 @@ namespace Lantern.Rules
                     bag.Put(place, new Stack(ReadThing(reader, ref partsLeft), count), favourite == 1);
                     last = place;
                 }
+                if (version == 1)
+                    bag.PutOnTheFirstTools();
+                else
+                    ReadTools(reader, bag);
                 if (reader.BaseStream.Position != length)
                     throw new InvalidDataException("This bag has more in it than it says.");
                 return bag;

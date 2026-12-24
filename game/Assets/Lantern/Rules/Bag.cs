@@ -37,6 +37,9 @@ namespace Lantern.Rules
         public static Bag ToStartWith()
         {
             var bag = new Bag();
+            bag.Put(1, new Stack(ItemKind.StrayHand, 1));
+            bag.Put(2, new Stack(ItemKind.Lamp, 2));
+            bag.PutOnTheFirstTools();
             return bag;
         }
 
@@ -49,7 +52,7 @@ namespace Lantern.Rules
         /// <summary>Puts on a tool that lies in this place. The one that was worn goes into the bag.</summary>
         public bool Wear(int place, Thing seen)
         {
-            if (!Holds(place, seen) || Item.Of(seen.Kind).Tool != Tool.Hammer)
+            if (!Holds(place, seen) || Item.Of(seen.Kind).Tool == Tool.None)
                 return false;
             int tool = (int)Item.Of(seen.Kind).Tool;
             Thing old = worn[tool];
@@ -110,6 +113,7 @@ namespace Lantern.Rules
         public Stack Add(Stack stack)
         {
             int before = stack.Count;
+            WearIfBetter(ref stack);
             stack = Lay(stack);
             if (stack.Count != before)
                 Version++;
