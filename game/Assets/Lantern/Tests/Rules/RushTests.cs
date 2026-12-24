@@ -160,6 +160,23 @@ namespace Lantern.Tests.Rules
             Rush rush = From(5);
             rush.Passes(world, 2);
             Assert.IsTrue(rush.TryHit(1, Player(9)));
+
+            rush = From(20, right: false);
+            rush.Passes(world, 2);
+            Assert.IsTrue(rush.TryHit(1, Player(16)), "To the left too.");
+        }
+
+        [Test]
+        public void WhatIsOverStaysOver()
+        {
+            for (int y = 1; y <= 3; y++)
+                Stone(12, y);
+            Rush rush = From(5);
+            rush.Passes(world, 2);
+            for (int y = 1; y <= 3; y++)
+                world[new Spot(12, y)] = default;
+            Assert.AreEqual(RushEnd.Wall, rush.Passes(world, 2), "Though the wall is gone.");
+            IsAt(11.2f, 1, rush);
         }
 
         [Test]

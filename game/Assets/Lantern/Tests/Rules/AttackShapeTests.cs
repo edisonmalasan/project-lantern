@@ -91,7 +91,7 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(AttackPhase.Ready, attack.Phase);
 
             attack.Start();
-            attack.Passes(50);
+            attack.Passes(500);
             Assert.AreEqual(AttackPhase.Danger, attack.Phase, "The next one runs as long as it runs, too.");
         }
 
@@ -102,6 +102,8 @@ namespace Lantern.Tests.Rules
             attack.Start();
             attack.Over(9);
             Assert.AreEqual(AttackPhase.Warning, attack.Phase);
+            attack.Passes(0.7);
+            Assert.AreEqual(AttackPhase.Danger, attack.Phase, "The danger is still to come.");
 
             attack = Rushing();
             attack.Over(1);

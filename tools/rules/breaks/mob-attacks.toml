@@ -1,0 +1,265 @@
+[[break]]
+name = "after the danger comes the rest"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'if (since >= ends + resting)'
+new = 'if (since >= ends)'
+
+[[break]]
+name = "the Diver's attack has its danger"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'mob.Attack?.LastsFor ?? 0'
+new = '0'
+
+[[break]]
+name = "the fan is even about its aim"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = '(i - (shape.Shots - 1) / 2.0)'
+new = '(i - 2.5)'
+
+[[break]]
+name = "a moth is 0.4 across"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'shape.Across / 2;'
+new = 'shape.Across;'
+
+[[break]]
+name = "a moth goes 9 far"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'moth.Flies = moth.Gone < shape.Far - CellCast.Hair;'
+new = 'moth.Flies = true;'
+
+[[break]]
+name = "how far is read from the shape"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'AttackFar = attack?.Far ?? attackFar;'
+new = 'AttackFar = attackFar;'
+
+[[break]]
+name = "how fast is read from the shape"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'AttackSpeed = attack?.Speed ?? attackSpeed;'
+new = 'AttackSpeed = attackSpeed;'
+
+[[break]]
+name = "how large a shot is comes from the fan"
+file = "game/Assets/Lantern/Rules/Mob.cs"
+old = 'ShotWidth = (attack as FanShape)?.Across ?? shotWidth;'
+new = 'ShotWidth = shotWidth;'
+
+[[break]]
+name = "a burst is as wide as its shape"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'high = new int[shape.Wide];'
+new = 'high = new int[2];'
+
+[[break]]
+name = "a burst is as high as its shape"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'int far = (int)shape.Far;'
+new = 'int far = 4;'
+
+[[break]]
+name = "a burst lasts as long as its shape"
+file = "game/Assets/Lantern/Rules/Burst.cs"
+old = 'age >= shape.LastsFor'
+new = 'age >= LastsFor'
+
+[[break]]
+name = "a fan has the shots of its shape"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'moths = new Moth[shape.Shots];'
+new = 'moths = new Moth[5];'
+
+[[break]]
+name = "a fan is as wide as its shape"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'shape.Degrees / (shape.Shots - 1)'
+new = '15'
+
+[[break]]
+name = "one shot goes straight"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'shape.Shots > 1 ?'
+new = 'shape.Shots > 0 ?'
+
+[[break]]
+name = "shots fly as fast as their shape"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'shape.Speed * seconds'
+new = '6 * seconds'
+
+[[break]]
+name = "shots go as far as their shape"
+file = "game/Assets/Lantern/Rules/MothFan.cs"
+old = 'shape.Far - moth.Gone'
+new = '9 - moth.Gone'
+
+[[break]]
+name = "a rush lasts until it is over"
+file = "game/Assets/Lantern/Rules/AttackShape.cs"
+old = 'base(far, speed, float.PositiveInfinity)'
+new = 'base(far, speed, 0)'
+
+[[break]]
+name = "only a danger can be over"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'if (Phase != AttackPhase.Danger)'
+new = 'if (Phase == AttackPhase.Rest || Phase == AttackPhase.Ready)'
+
+[[break]]
+name = "a rest does not begin again"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'if (Phase != AttackPhase.Danger)'
+new = 'if (Phase == AttackPhase.Ready)'
+
+[[break]]
+name = "over ends the danger"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = '''
+ends = since;
+'''
+new = '''
+
+'''
+
+[[break]]
+name = "the rest after it is the one that is said"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = '''
+ends = since;
+'''
+new = '''
+ends = since; rest = this.rest;
+'''
+
+[[break]]
+name = "every attack has its own danger"
+file = "game/Assets/Lantern/Rules/MobAttack.cs"
+old = 'ends = warning + danger;'
+new = 'if (ends == 0) ends = warning + danger;'
+
+[[break]]
+name = "a rush has its speed"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'shape.Speed * seconds'
+new = '12 * seconds'
+
+[[break]]
+name = "a rush goes no further than its shape"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'Math.Min(shape.Speed * seconds, shape.Far - gone)'
+new = '(shape.Speed * seconds)'
+
+[[break]]
+name = "at its end it is over"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'End = RushEnd.Far;'
+new = 'gone += 0;'
+
+[[break]]
+name = "what is over stays over"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '''
+if (IsOver)
+'''
+new = '''
+if (false)
+'''
+
+[[break]]
+name = "something solid stops it"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'return End = RushEnd.Wall;'
+new = 'gone += 0;'
+
+[[break]]
+name = "to the left it looks left"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'way > 0 ? side : side - 1'
+new = 'side'
+
+[[break]]
+name = "a long step is taken Block by Block"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'Math.Min(left, Math.Min(ToSide(nose), ToSide(x - way * width / 2)))'
+new = 'left'
+
+[[break]]
+name = "a wide gap takes it"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'return End = RushEnd.Gap;'
+new = 'gone += 0;'
+
+[[break]]
+name = "it falls in the middle of the gap"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'x = middle;'
+new = ';'
+
+[[break]]
+name = "a Platform carries it"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '.CarriesFeet'
+new = '.IsSolid'
+
+[[break]]
+name = "it steps up 1"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'row++;'
+new = 'return false;'
+
+[[break]]
+name = "no step without room over it"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '!IsFree(world, under, row + 1)'
+new = 'false'
+
+[[break]]
+name = "no step without room ahead"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'if (!IsFree(world, column, row + 1))'
+new = 'if (false)'
+
+[[break]]
+name = "its whole height is in the way"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'y < lowest + Rows'
+new = 'y < lowest + 1'
+
+[[break]]
+name = "standing still it hurts nobody"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '''
+x != wasX
+'''
+new = '''
+true
+'''
+
+[[break]]
+name = "each player once"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '&& hurt.Add(player);'
+new = ';'
+
+[[break]]
+name = "hurts along the way it came, rightwards"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'Math.Min(x, wasX) - width / 2'
+new = 'x - width / 2'
+
+[[break]]
+name = "hurts along the way it came, leftwards"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = 'Math.Max(x, wasX) + width / 2'
+new = 'x + width / 2'
+
+[[break]]
+name = "after the wall it hurts nobody"
+file = "game/Assets/Lantern/Rules/Rush.cs"
+old = '''
+wasX = x;
+'''
+new = '''
+;
+'''
