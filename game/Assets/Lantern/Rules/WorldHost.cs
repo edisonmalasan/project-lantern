@@ -172,9 +172,9 @@ namespace Lantern.Rules
             foreach (int id in loose.Ids)
                 if (guest.Loose.Add(id))
                     guest.Send(About(id));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
-            TellAllThatStands(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -355,9 +355,9 @@ namespace Lantern.Rules
                 PackedRecord.WritePart(writer, world.PackFacts());
                 PackedRecord.WritePart(writer, character.Pack());
             }));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
-            TellAllThatStands(guest);
             CameIn?.Invoke(player);
         }
 

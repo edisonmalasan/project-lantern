@@ -61,7 +61,7 @@ namespace Lantern.Rules
         public Func<int, int> Luck { get; set; } = player => 0;
 
         /// <summary>
-        /// Whether something that this Mob carries stops a blow from there, such as the gate in a Great-Uncle's belly.
+        /// Whether something that this Mob carries stops a blow that began there, such as the gate in a Great-Uncle's belly.
         /// </summary>
         public Func<int, Body, bool> IsGuarded { get; set; } = (mob, from) => false;
 
@@ -171,10 +171,17 @@ namespace Lantern.Rules
 
         private void StartTune(Asked asked, int owner, double at)
         {
-            HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften : Weapons.StartBox(owner, at, asked.Seen, clock);
-            // Their PC falls silent at a no. It may play for somebody else all the same.
-            if (!IsRefused(asked, WeaponAsk.Tune, owner, refusal) || Weapons.Boxes.Of(owner)?.TuneFrom != null)
-                TellTune(Weapons.Boxes.Of(owner));
+            GrumpyBox box = Weapons.Boxes.Of(owner);
+            double? before = box?.TuneFrom;
+            IsRefused(asked, WeaponAsk.Tune, owner,
+                asked.IsTooFast ? HitRefusal.TooOften : Weapons.StartBox(owner, at, asked.Seen, clock));
+            if (box?.TuneFrom == null)
+                return;
+            if (box.TuneFrom != before)
+                TellEverybody(AboutTune(box));
+            else
+                // Their PC fell silent at a no, or began at another time. It plays for somebody else all the same.
+                asked.Guest.Send(AboutTune(box));
         }
 
         // Whether it was refused. Then they hear so: their PC has shown it already.
@@ -198,7 +205,7 @@ namespace Lantern.Rules
             HitTarget target = hit.Target;
             if (!(RoomOf(target, asked.Player) is Body room))
                 return new HitAnswer(HitRefusal.NothingThere);
-            if (target.On == HitOn.Mob && IsGuarded(target.Number, asked.Seen))
+            if (target.On == HitOn.Mob && IsBehindAGuard(asked, hit))
                 return new HitAnswer(HitRefusal.Guarded);
             HitAnswer answer = Weapons.Hit(asked.Player, hit, room, world, clock);
             if (answer.Refusal != HitRefusal.None)
@@ -210,6 +217,10 @@ namespace Lantern.Rules
                 LightWon?.Invoke(asked.Player, answer.Light);
             return new HitAnswer(HitRefusal.None, damage, answer.Light, answer.Opens);
         }
+
+        // It counts where the blow came from: whoever shot may have run on since. An unknown use is refused as such later.
+        private bool IsBehindAGuard(Asked asked, WeaponHit hit) => Weapons.CameFrom(asked.Player, hit, world) is (float x, float y)
+            && IsGuarded(hit.Target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height));
 
         // Where a hit may be on it: wherever it was a moment ago. Null if there is nothing to hit.
         private Body? RoomOf(HitTarget target, int attacker)
@@ -326,9 +337,10 @@ namespace Lantern.Rules
             {
                 PlantedLamp[] gone = lampsTold.Except(lamps).ToArray();
                 lampsTold = lamps;
-                TellEverybody(AboutLamps());
+                // First, so that no PC has a thread on a lamp that it does not know.
                 foreach (PlantedLamp lamp in gone)
                     EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                TellEverybody(AboutLamps());
             }
             (int, Spot)[] boxes = Weapons.Boxes.All.Select(box => (box.Owner, box.Cell)).ToArray();
             if (!boxes.SequenceEqual(boxesTold))
@@ -350,6 +362,9 @@ namespace Lantern.Rules
             guest.Send(AboutLamps());
             guest.Send(AboutBoxes());
             guest.Send(AboutFlames());
+            foreach (GrumpyBox box in Weapons.Boxes.All)
+                if (box.TuneFrom != null)
+                    guest.Send(AboutTune(box));
         }
 
         private byte[] AboutLamps() => Messages.Write(MessageKind.Lamps, writer => writer.Write(Weapons.Lamps.Pack()));
@@ -380,7 +395,7 @@ namespace Lantern.Rules
             {
                 // Whoever steps on a lid says so from their own PC.
                 if (box.TuneFrom == null && near.Any(one => box.Wakes(world, one.Body, 0)) && box.Start(clock))
-                    TellTune(box);
+                    TellEverybody(AboutTune(box));
                 if (!box.FiresBy(clock))
                     continue;
                 Punch punch = box.Strikes(world, Everybody().Where(guest => guest.Seen.HasValue).Select(guest => guest.Seen.Value),
@@ -403,11 +418,11 @@ namespace Lantern.Rules
             }
         }
 
-        private void TellTune(GrumpyBox box) => TellEverybody(Messages.Write(MessageKind.Tune, writer =>
+        private static byte[] AboutTune(GrumpyBox box) => Messages.Write(MessageKind.Tune, writer =>
         {
             writer.Write(box.Owner);
             writer.Write(box.TuneFrom.Value);
-        }));
+        });
 
         private void TellOpened(HitTarget target) => TellEverybody(Messages.Write(MessageKind.Opened, writer =>
         {

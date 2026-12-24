@@ -201,6 +201,39 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(60_000, Mobs[dummy].Health);
         }
 
+        [Test]
+        public void ABrokenOffStoneIsGoneButNotOneThatWasBatted()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.NineSkips)), wick = JoinedHere(2, 163.5f, Armed());
+            int mob = Dummy(162.5f);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            var refused = RefusedOf(wick);
+            int broken = 0;
+            wick.Guest.UseBrokenOff += (player, use) => broken++;
+            Blow first = Swing(reed, ItemKind.NineSkips);
+            reed.Guest.BreakOff(first.Use, reed.Body);
+            Fight(0.14);
+            Hit(reed, first, HitTarget.Mob(mob));
+            StoneState at = new SkipStone(first).At(truth, now);
+            wick.Guest.Bat(Swing(wick, dirX: -1).Use, 1, first.Use, 0, new StoneBat(2, at.X, at.Y, -1, 0, true, now, at.Skips), wick.Body);
+            Fight(0.6);
+            Assert.AreEqual(1, broken);
+            CollectionAssert.AreEqual(new[] { HitRefusal.UnknownUse }, Whys(answers));
+            CollectionAssert.AreEqual(new[] { HitRefusal.NothingThere }, refused.Select(one => one.Item3));
+            Assert.AreEqual(60_000, Mobs[mob].Health);
+
+            Blow second = Swing(reed, ItemKind.NineSkips);
+            Fight(0.14);
+            at = new SkipStone(second).At(truth, now);
+            wick.Guest.Bat(Swing(wick, dirX: -1).Use, 1, second.Use, 0, new StoneBat(2, at.X, at.Y, -1, 0, true, now, at.Skips), wick.Body);
+            reed.Guest.BreakOff(second.Use, reed.Body);
+            Fight(0.2);
+            Assert.AreEqual(1, refused.Count);
+            Assert.AreEqual(1, broken, "it is the friend's now");
+            Assert.AreEqual(1, host.Weapons.StoneOf(1, second.Use).Flight);
+        }
+
         // On a thread, to and fro at up to 22 Blocks a second, past Mobs that stand and one that runs 12 a second. The PC
         // sees that one late, and the Host sees the player late, as their movement comes on another way and is smoothed.
         [Test]
@@ -438,6 +471,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AGateStopsWhatCameFromItsSideWhereverTheAttackerIsNow()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.Springbow));
+            int mob = Dummy(163);
+            Fight(1);
+            var answers = AnswersOf(reed);
+            host.IsGuarded = (which, from) => from.X < 163;
+            Blow shot = Swing(reed, ItemKind.Springbow);
+            Fight(0.2);
+            reed.Body = new Body(165.5f, Ground + 0.4f, 0.8f, 0.8f);
+            Hit(reed, shot, HitTarget.Mob(mob));
+            Fight(0.5);
+            shot = Swing(reed, ItemKind.Springbow, dirX: -1);
+            Fight(0.2);
+            reed.Body = new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f);
+            Hit(reed, shot, HitTarget.Mob(mob));
+            Fight(0.5);
+            Hit(reed, new Blow(1, 9999, ItemKind.Springbow, ItemKind.Springbow, 160, Ground, 1, 0, now, 1), HitTarget.Mob(mob));
+            Fight(0.5);
+            CollectionAssert.AreEqual(new[] { HitRefusal.Guarded, HitRefusal.None, HitRefusal.UnknownUse }, Whys(answers));
+        }
+
+        [Test]
         public void ABossDecidesItselfWhatABlowDoesAndOneBlowIsOnHimOrHisPart()
         {
             Pc reed = Joined(1, character: Armed());
@@ -509,13 +565,15 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void ThreeHitsByFriendsFreeWhoeverIsSnared()
+        public void ThreeHitsByFriendsFreeWhoeverIsSnared([Values(ItemKind.StrayHand, ItemKind.Doorknocker)] ItemKind weapon)
         {
-            Pc reed = Joined(1, character: Armed()), wick = JoinedHere(2, 162.5f, Armed());
+            Pc reed = Joined(1, character: Armed(weapon)), wick = JoinedHere(2, 162.5f, Armed());
             HushFights();
             var over = new List<(int, SnareEnd, int?)>();
             reed.Guest.SnareOver += (boss, player, how, by) => over.Add((player, how, by));
             HitTarget snare = HitTarget.Snare(Hush.Number);
+            reed.Guest.Opened += (target, until) => Assert.Fail("there is nothing to open");
+            reed.Guest.HitAnswered += (hit, answer) => Assert.AreEqual((HitRefusal.None, 0, false), (answer.Refusal, answer.Damage, answer.Opens));
             for (int round = 1; round <= 2; round++)
             {
                 Assert.IsTrue(host.Snare(Hush.Number, 2));
@@ -681,8 +739,15 @@ namespace Lantern.Tests.Rules
 
             var answers = AnswersOf(wick);
             var hit = new WeaponHit(1, thrown.Use, HitTarget.Mob(mob), now, flight: 1);
+            var from = new List<float>();
+            host.IsGuarded = (which, body) =>
+            {
+                from.Add(body.X);
+                return false;
+            };
             wick.Guest.Hit(hit, now, wick.Body);
             Assert.AreEqual(HitRefusal.None, answers.Single().Answer.Refusal);
+            Assert.AreEqual(mine.X, from.Single(), 0.01f, "where it was batted");
             Assert.AreEqual(60_000 - answers.Single().Answer.Damage, Mobs[mob].Health);
             // It is no longer the thrower's.
             var theirs = AnswersOf(reed);
@@ -720,6 +785,12 @@ namespace Lantern.Tests.Rules
             Stick();
             Assert.AreEqual(1, friend.Guest.Flames.All.Count);
             now += 121;
+            Fight(0.5);
+            Assert.IsEmpty(friend.Guest.Flames.All);
+            Everybody();
+            Stick();
+            Assert.AreEqual(1, friend.Guest.Flames.All.Count);
+            host.Weapons.Flames.Clear();
             Fight(0.5);
             Assert.IsEmpty(friend.Guest.Flames.All);
             Everybody();
@@ -766,6 +837,7 @@ namespace Lantern.Tests.Rules
             AssertTheSameStands(Joined(4, 159.5f));
             var lost = new List<ThreadLoss>();
             friend.Guest.ThreadLost += lost.Add;
+            friend.Guest.ThreadLost += why => Assert.AreEqual(why == ThreadLoss.Ended, friend.Guest.Objects.Lamps.Of(player) != null, "the thread first");
             ThreadEnd hook = ThreadEnd.OnLamp(player);
             Assert.AreEqual(Refusal.None, friend.Guest.Hold(hook, friend.Body));
             Fight(0.5);
@@ -774,6 +846,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(hook, friend.Guest.Held);
             CollectionAssert.IsEmpty(lost);
             Assert.IsTrue(friend.Guest.Objects.IsProtected(foot), "no Block goes there");
+            List<byte> heard = Joined(5, 159.5f).ToGuest.Sent.Select(message => message[0]).ToList();
+            Assert.Less(heard.IndexOf(99), heard.IndexOf(79), "the lamp before the thread that is on it");
 
             if (end == 1)
             {
@@ -973,6 +1047,69 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(2, refused.Count);
             Assert.IsNotNull(objects.Boxes.Of(1).TuneFrom);
             Assert.AreEqual(objects.Boxes.Of(1).TuneFrom, there.TuneFrom);
+        }
+
+        [Test]
+        public void ATuneIsToldToAllOnlyWhenItChanges()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox)), far = Joined(2, 172.5f), wick = JoinedHere(3, 158.5f, With());
+            PutBox(reed, new Spot(162, Ground));
+            var heard = new List<double>();
+            wick.Guest.TunePlays += (owner, from) => heard.Add(from);
+            double first = now;
+            reed.Guest.StartTune(1, first, reed.Body);
+            Fight(0.2);
+            int before = reed.ToGuest.Sent.Count(message => message[0] == 102);
+            for (int i = 0; i < 40; i++)
+                far.Guest.StartTune(1, now, far.Body);
+            Fight(0.2);
+            Assert.AreEqual(before, reed.ToGuest.Sent.Count(message => message[0] == 102), "a no is nobody else's");
+            reed.Guest.StartTune(1, now, reed.Body);
+            Fight(0.2);
+            CollectionAssert.AreEqual(new[] { first }, heard);
+            Assert.AreEqual(first, far.Guest.Objects.Boxes.Of(1).TuneFrom, "it plays for somebody else");
+            reed.Guest.StartTune(1, first - 0.1, reed.Body);
+            Fight(0.15);
+            CollectionAssert.AreEqual(new[] { first, first - 0.1 }, heard, "of two starts the earlier");
+        }
+
+        [Test]
+        public void WhoeverJoinsHearsATuneThatPlays()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox));
+            PutBox(reed, new Spot(162, Ground));
+            Pc late = Connect(2, 163.5f);
+            var heard = new List<double>();
+            late.Guest.TunePlays += (owner, at) => heard.Add(at);
+            double from = now;
+            Assert.AreEqual(HitRefusal.None, reed.Guest.StartTune(1, from, reed.Body));
+            Fight(0.2);
+            late.Guest.Join();
+            Fight(0.4);
+            Assert.IsTrue(late.Guest.IsIn);
+            CollectionAssert.AreEqual(new[] { from }, heard);
+            Assert.AreEqual(from, late.Guest.Objects.Boxes.Of(1).TuneFrom);
+        }
+
+        [Test]
+        public void TheHostsWordOnATuneCountsAfterARestartButNotWhenItsFistHasCome()
+        {
+            Pc reed = Joined(1, character: Armed(ItemKind.GrumpyBox));
+            PutBox(reed, new Spot(162, Ground));
+            reed.Guest.StartTune(1, now, reed.Body);
+            Fight(1.2);
+            Assert.IsNull(reed.Guest.Objects.Boxes.Of(1).TuneFrom);
+            reed.Guest.Hear(reed.ToGuest.Sent.Last(message => message[0] == 102));
+            Assert.IsNull(reed.Guest.Objects.Boxes.Of(1).TuneFrom, "that tune is over");
+
+            host.Weapons.Boxes.Clear();
+            Fight(0.1);
+            PutBox(reed, new Spot(162, Ground));
+            Assert.AreEqual(HitRefusal.TooOften, reed.Guest.StartTune(1, now, reed.Body), "otherwise this shows nothing");
+            Dummy(164);
+            Fight(0.3);
+            Assert.IsNotNull(objects.Boxes.Of(1).TuneFrom);
+            Assert.AreEqual(objects.Boxes.Of(1).TuneFrom, reed.Guest.Objects.Boxes.Of(1).TuneFrom);
         }
 
         [Test]

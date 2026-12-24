@@ -1093,10 +1093,12 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
                 if (guest.Loose.Add(id))
                     guest.Send(About(id));
-            TellAllThreads'''
+            TellAllThatStands(guest);
+'''
 new = '''
                 guest.Send(Gone(id));
-            TellAllThreads'''
+            TellAllThatStands(guest);
+'''
 
 [[break]]
 name = "two have one number"
@@ -1131,16 +1133,16 @@ name = "nobody hears that a Guest came in"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             }));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
-            TellAllThatStands(guest);
             CameIn?.Invoke(player);
 '''
 new = '''
             }));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
-            TellAllThatStands(guest);
 '''
 
 [[break]]

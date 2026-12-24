@@ -397,10 +397,12 @@ name = "whoever comes in is told of no thread"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             }));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
 '''
 new = '''
             }));
+            TellAllThatStands(guest);
 '''
 
 [[break]]
@@ -408,10 +410,12 @@ name = "the Host's own player is told of no thread"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
                     guest.Send(About(id));
+            TellAllThatStands(guest);
             TellAllThreads(guest);
 '''
 new = '''
                     guest.Send(About(id));
+            TellAllThatStands(guest);
 '''
 
 [[break]]

@@ -69,8 +69,8 @@ new = '            _ = (Messages.Write(MessageKind.WeaponRefused,'
 [[break]]
 name = "a tune that plays is not told again after a no"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = ' || Weapons.Boxes.Of(owner)?.TuneFrom != null)'
-new = ')'
+old = '                asked.Guest.Send(AboutTune(box));'
+new = '                { }'
 
 [[break]]
 name = "the attacker hears of their own use"
@@ -81,7 +81,7 @@ new = 'if (true)'
 [[break]]
 name = "a gate stops nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (target.On == HitOn.Mob && IsGuarded(target.Number, asked.Seen))'
+old = 'if (target.On == HitOn.Mob && IsBehindAGuard(asked, hit))'
 new = 'if (false)'
 
 [[break]]
@@ -359,12 +359,9 @@ new = ''
 name = "the Host's own player who comes in sees no flames"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
-            TellAllThatStands(guest);
-            CameIn?.Invoke(player);
-            return end;'''
-new = '''
-            CameIn?.Invoke(player);
-            return end;'''
+                    guest.Send(About(id));
+            TellAllThatStands(guest);'''
+new = '                    guest.Send(About(id));'
 
 [[break]]
 name = "whoever leaves leaves their lamp and box"
@@ -397,7 +394,7 @@ name = "a tune for a Mob is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
 box.Start(clock))
-                    TellTune(box);'''
+                    TellEverybody(AboutTune(box));'''
 new = '''
 box.Start(clock))
                     { }'''
@@ -601,7 +598,7 @@ new = 'if (!box.Start(at))'
 [[break]]
 name = "a tune of the Host is not played"
 file = "game/Assets/Lantern/Rules/WorldGuest.Weapons.cs"
-old = 'Objects.Boxes.Of(owner)?.Start(from);'
+old = 'Objects.Boxes.Of(owner)?.PlaysSince(from);'
 new = '{ }'
 
 [[break]]
@@ -695,3 +692,104 @@ name = "a thread holds a lamp that is none"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = 'objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere'
 new = 'Refusal.None'
+
+[[break]]
+name = "a no to a tune is told to all"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (box.TuneFrom != before)'
+new = 'if (true)'
+
+[[break]]
+name = "a tune that begins is told only to whoever began it"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'if (box.TuneFrom != before)'
+new = 'if (false)'
+
+[[break]]
+name = "whoever joins hears no tune that plays"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                if (box.TuneFrom != null)
+                    guest.Send(AboutTune(box));'''
+new = '                { }'
+
+[[break]]
+name = "a gate looks where the attacker is now"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'new Body(x, y, asked.Seen.Width'
+new = 'new Body(asked.Seen.X, asked.Seen.Y, asked.Seen.Width'
+
+[[break]]
+name = "a batted stone comes from its throw"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'stone.LeftAt(hit.Flight)'
+new = 'stone.LeftAt(0)'
+
+[[break]]
+name = "a flight that never was comes from somewhere"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'if (hit.Flight < 0 || hit.Flight > stone.Flight)'
+new = 'if (false)'
+
+[[break]]
+name = "a thread is on a lamp that is gone"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = '''
+                foreach (PlantedLamp lamp in gone)
+                    EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));
+                TellEverybody(AboutLamps());'''
+new = '''
+                TellEverybody(AboutLamps());
+                foreach (PlantedLamp lamp in gone)
+                    EndThreadsOn(ThreadEnd.OnLamp(lamp.Player));'''
+
+[[break]]
+name = "whoever joins hears of a thread before its lamp"
+file = "game/Assets/Lantern/Rules/WorldHost.cs"
+old = '''
+            }));
+            TellAllThatStands(guest);
+            TellAllThreads(guest);'''
+new = '''
+            }));
+            TellAllThreads(guest);
+            TellAllThatStands(guest);'''
+
+[[break]]
+name = "a stone that was broken off flies on"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = 'stones.Remove((player, use));'
+new = ''
+
+[[break]]
+name = "a stone that a friend batted is broken off"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = '''
+                if (stone.Flight > 0)
+                    return false;
+                stones'''
+new = '                stones'
+
+[[break]]
+name = "a Doorknocker opens a snare"
+file = "game/Assets/Lantern/Rules/WeaponHost.cs"
+old = ', hit.Target.On != HitOn.Snare)'
+new = ')'
+
+[[break]]
+name = "late news plays a tune that is over"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'if (!(sulks.TryGetValue(Owner, out double until) && from < until - FistTime - Sulk - Same))'
+new = 'if (true)'
+
+[[break]]
+name = "a box sulks on their PC against the Host"
+file = "game/Assets/Lantern/Rules/GrumpyBox.cs"
+old = 'from < until - FistTime - Sulk - Same'
+new = 'from < until - Same'
+
+[[break]]
+name = "flames stay at a restart"
+file = "game/Assets/Lantern/Rules/StuckFlames.cs"
+old = 'public void Clear() => flames.Clear();'
+new = 'public void Clear() { }'

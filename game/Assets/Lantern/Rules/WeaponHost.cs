@@ -120,13 +120,19 @@ namespace Lantern.Rules
 
         /// <summary>
         /// A dash or a knockback broke the start off: nothing of this use hits. False if there is no such use that counted,
-        /// or it is broken off already.
+        /// or it is broken off already, or it is a stone that somebody has batted: that one has long left the hand.
         /// </summary>
         public bool Stopped(int player, int use)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Refusal != HitRefusal.None)
                 return false;
+            if (StoneOf(player, use) is SkipStone stone)
+            {
+                if (stone.Flight > 0)
+                    return false;
+                stones.Remove((player, use));
+            }
             made.Stopped = true;
             return true;
         }
@@ -145,15 +151,32 @@ namespace Lantern.Rules
                 return new HitAnswer(HitRefusal.UnknownUse);
             return hit.Piece == 0 && Find(player, hit.Use) is Made made && find(made.Blow.Weapon)?.Style == HandStyle.Once
                 ? HitNote(player, hit.Use, enemy, target, hit.Target.IsBoss, world, now)
-                : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece);
+                : Hit(player, hit.Use, enemy, target, now, hit.Target.IsBoss, hit.Piece, hit.Target.On != HitOn.Snare);
+        }
+
+        /// <summary>
+        /// Where the attack of this hit began: the use, or for a stone the throw or the bat of that flight. The player may
+        /// be elsewhere when it hits. Null if there is no such use.
+        /// </summary>
+        internal (float X, float Y)? CameFrom(int player, WeaponHit hit, World world)
+        {
+            if (hit.Piece == 0 && StoneOf(hit.Player, hit.Use) is SkipStone stone)
+            {
+                if (hit.Flight < 0 || hit.Flight > stone.Flight)
+                    return null;
+                StoneState there = stone.At(world, stone.LeftAt(hit.Flight));
+                return (there.X, there.Y);
+            }
+            return Find(player, hit.Use) is Made made ? (made.Blow.X, made.Blow.Y) : ((float, float)?)null;
         }
 
         /// <summary>
         /// A player's PC says that a use hit. enemy is a number of the caller's choice, the same for a boss and its Boss
         /// Part; target is where the Host has it. boss: whether it is one, for how long a Doorknocker opens it.
-        /// piece: which of the things the use brought forth.
+        /// piece: which of the things the use brought forth. hasDoor: whether a Doorknocker can open it.
         /// </summary>
-        public HitAnswer Hit(int player, int use, int enemy, Body target, double now, bool boss = false, int piece = 0)
+        public HitAnswer Hit(int player, int use, int enemy, Body target, double now, bool boss = false, int piece = 0,
+            bool hasDoor = true)
         {
             Made made = Find(player, use);
             if (made == null || made.Stopped || made.Arrived <= now - Keep)
@@ -185,7 +208,7 @@ namespace Lantern.Rules
             made.Struck.Add((piece, enemy));
             // Raised first: the knock that opens is not raised itself.
             int damage = Doors.Raised(enemy, power.Damage, now);
-            bool opens = made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
+            bool opens = hasDoor && made.Blow.Weapon == ItemKind.Doorknocker && Doors.Knock(enemy, boss, made.Blow.Time, now);
             return new HitAnswer(HitRefusal.None, damage, light, opens);
         }
 

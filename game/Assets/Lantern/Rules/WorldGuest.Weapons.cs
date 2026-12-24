@@ -225,7 +225,7 @@ namespace Lantern.Rules
                 {
                     (int owner, double from) = Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadTime(r)));
                     if (Ground != null)
-                        Objects.Boxes.Of(owner)?.Start(from);
+                        Objects.Boxes.Of(owner)?.PlaysSince(from);
                     TunePlays?.Invoke(owner, from);
                     return true;
                 }

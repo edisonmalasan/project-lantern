@@ -87,6 +87,14 @@ namespace Lantern.Rules
             return true;
         }
 
+        // The Host says so, and knows best where it stands, since when, and whether it sulks. Only when its fist has come
+        // here already is this late news of the tune before.
+        internal void PlaysSince(double from)
+        {
+            if (!(sulks.TryGetValue(Owner, out double until) && from < until - FistTime - Sulk - Same))
+                TuneFrom = from;
+        }
+
         // The Host did not agree to the tune.
         internal void Silence() => TuneFrom = null;
 
