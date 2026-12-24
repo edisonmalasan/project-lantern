@@ -176,6 +176,33 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(2, air.Flying.Single().Blow.Use);
         }
 
+        // The fewest bytes left behind by a hundred calls, of a few goes: the runtime leaves some of its own now and then.
+        internal static long GarbageOf(Action call)
+        {
+            long least = long.MaxValue;
+            for (int round = 0; round < 5; round++)
+            {
+                call();
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 100; i++)
+                    call();
+                least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
+            }
+            return least;
+        }
+
+        [Test]
+        public void StepsInWhichNoShotEndsLeaveNoRubbish()
+        {
+            var world = new World(60, 60);
+            var air = new ShotsInTheAir();
+            air.Add(new Shot(Arrow(5, 30, 1, 0)));
+            double now = Fired;
+
+            Assert.AreEqual(0, GarbageOf(() => air.Advance(world, now += 0.001)));
+            Assert.AreEqual(1, air.Flying.Count);
+        }
+
         [Test]
         public void AShotThatHitItsTargetIsTakenAway()
         {

@@ -98,6 +98,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void APlatformAboveTheFeetIsNoGround()
+        {
+            // On a half Block, with a hole beside it and a platform half a Block higher than the feet.
+            Put(5, 1, BlockShape.Half);
+            Put(6, 1, BlockShape.Platform);
+            NoGround(6);
+
+            Is(5.5f, Step(5f, feet: 1.5f));
+        }
+
+        [Test]
         public void ARampDownIsNotAnEdge()
         {
             for (int x = 0; x < 20; x++)

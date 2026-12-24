@@ -291,6 +291,21 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void StepsInWhichNothingHappensLeaveNoRubbish()
+        {
+            Bow();
+            Press(Began);
+            Advance(Began + 1);
+            double now = Began + 1;
+
+            // A bow that is wound and waits.
+            Assert.AreEqual(0, ShotTests.GarbageOf(() => hand.Advance(now += 0.02)));
+
+            AStrayHand();
+            Assert.AreEqual(0, ShotTests.GarbageOf(() => hand.Advance(now += 0.02)), "And a hand at rest.");
+        }
+
+        [Test]
         public void HowOftenTimeIsToldChangesNothing()
         {
             Press(Began);

@@ -272,9 +272,87 @@ namespace Lantern.Tests.Rules
 
         [TestCase(0f, 0f)]
         [TestCase(float.NaN, 0f)]
+        [TestCase(0f, float.NaN)]
+        [TestCase(float.NegativeInfinity, 0f)]
         [TestCase(1f, float.PositiveInfinity)]
-        public void AUseThatGoesNoWayIsRefused(float dirX, float dirY) =>
-            Assert.AreEqual(HitRefusal.UnknownUse, Use(Hand, dirX: dirX, dirY: dirY));
+        public void AUseThatGoesNoWayIsRefused(float dirX, float dirY)
+        {
+            Assert.AreEqual(HitRefusal.UnknownUse, Use(Candle, dirX: dirX, dirY: dirY));
+            Is(HitRefusal.UnknownUse, Hit(1f));
+            Assert.AreEqual(HitRefusal.UnknownUse, Stick(Wall(3), 3));
+        }
+
+        // Tiny and huge ways are ways, but their squares are 0 or endless in a float.
+        [TestCase(1e-25f)]
+        [TestCase(float.Epsilon)]
+        [TestCase(1e25f)]
+        [TestCase(float.MaxValue)]
+        public void AStrangeWayIsPassedOnWithLength1(float across)
+        {
+            Blow Passed(ItemKind weapon, int strength)
+            {
+                Assert.AreEqual(HitRefusal.None, host.Use(
+                    new Blow(Anna, ++uses, weapon, weapon, 0, 10, across, 0, now, strength), bag, At(0), now, out Blow accepted));
+                Assert.AreEqual((1f, 0f), (accepted.DirX, accepted.DirY));
+                // As another PC does with it.
+                Assert.DoesNotThrow(() => new Shot(accepted));
+                return accepted;
+            }
+
+            Passed(Bow, 3);
+            now += 0.3;
+            Is(HitRefusal.None, Hit(3f));
+            now += 1;
+            Passed(Candle, 1);
+            now += 0.5;
+            Passed(Candle, 2);
+            now += 0.3;
+            Assert.AreEqual(HitRefusal.None, Stick(Wall(3), 3));
+        }
+
+        [Test]
+        public void TheWayKeepsItsDirection()
+        {
+            host.Use(new Blow(Anna, ++uses, Bow, Bow, 0, 10, 3e38f, -3e38f, now), bag, At(0), now, out Blow accepted);
+
+            Assert.AreEqual(Math.Sqrt(0.5), accepted.DirX, 1e-6);
+            Assert.AreEqual(-Math.Sqrt(0.5), accepted.DirY, 1e-6);
+        }
+
+        [Test]
+        public void UsesDatedBackGiveAtMostTwoStrongShotsAtOnce()
+        {
+            int strong = 0;
+            for (int i = 0; i < 8; i++)
+            {
+                HitRefusal refusal = host.Use(new Blow(Anna, ++uses, Bow, Bow, 0, 10, 1, 0, now - 5 + i * 0.7, 3), bag, At(0),
+                    now, out Blow accepted);
+                if (refusal == HitRefusal.None && accepted.Strength == 3)
+                    strong++;
+            }
+
+            Assert.AreEqual(2, strong);
+        }
+
+        [Test]
+        public void AnHonestUseAndItsHitThatCome09SecondsLateCountInFull()
+        {
+            host.Use(new Blow(Anna, ++uses, Bow, Bow, 0, 10, 1, 0, now - 0.9, 3), bag, At(0), now, out Blow accepted);
+            Assert.AreEqual((now - 0.9, 3), (accepted.Time, accepted.Strength));
+
+            // Far along its way: a shot that had flown for less than it has could not be there.
+            HitAnswer answer = Hit(20f, y: 8.5f);
+
+            Assert.AreEqual((HitRefusal.None, 12, 1), (answer.Refusal, answer.Damage, answer.Light));
+        }
+
+        [Test]
+        public void NoUseIsOlderThanASecond()
+        {
+            host.Use(new Blow(Anna, ++uses, Bow, Bow, 0, 10, 1, 0, now - 3), bag, At(0), now, out Blow accepted);
+
+            Assert.AreEqual(now - 1, accepted.Time, 1e-9);
+        }
 
         [Test]
         public void ASmallerBlowReachesLessAndNoneReachesMore()

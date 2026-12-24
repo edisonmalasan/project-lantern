@@ -24,7 +24,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>What it lights with, from the Spot in front of its side.</summary>
-        public LightSource Light => LightSource.Round(Side switch
+        public LightSource LightIn(World world) => LightSource.Round(Side switch
         {
             CellSide.Left => new Spot(Spot.X - 1, Spot.Y),
             CellSide.Right => new Spot(Spot.X + 1, Spot.Y),

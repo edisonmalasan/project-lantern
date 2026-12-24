@@ -48,7 +48,7 @@ namespace Lantern.Tests.Rules
 
             StuckFlame flame = flames.All.Single();
             Assert.AreEqual((new Spot(10, 5), CellSide.Left, Anna, 127.0), (flame.Spot, flame.Side, flame.Player, flame.Until));
-            Assert.AreEqual(LightSource.Round(new Spot(9, 5), 5), flame.Light);
+            Assert.AreEqual(LightSource.Round(new Spot(9, 5), 5), flame.LightIn(world));
         }
 
         [TestCase(CellSide.Right, 11, 5)]
@@ -58,7 +58,7 @@ namespace Lantern.Tests.Rules
         {
             Stick(5, side: side);
 
-            Assert.AreEqual(LightSource.Round(new Spot(x, y), 5), flames.All.Single().Light);
+            Assert.AreEqual(LightSource.Round(new Spot(x, y), 5), flames.All.Single().LightIn(world));
         }
 
         [TestCase(BlockShape.Half, CellSide.Top, true)]
@@ -77,14 +77,55 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(sticks ? 1 : 0, flames.All.Count);
         }
 
-        [Test]
-        public void ASlopesFlameLightsFromItsOwnSpot()
+        // The slanted face of the slope at (15, 15) looks this way across and this way up.
+        private static readonly object[] Slopes =
         {
-            world[new Spot(5, 5)] = new Block(BlockKind.Stone, BlockShape.RisesRight);
-            flames.Stick(world, Anna, new Spot(5, 5), CellSide.Slope, 0);
+            new object[] { BlockShape.RisesRight, -1, 1 },
+            new object[] { BlockShape.RisesLeft, 1, 1 },
+            new object[] { BlockShape.CeilingRisesRight, 1, -1 },
+            new object[] { BlockShape.CeilingRisesLeft, -1, -1 }
+        };
 
-            Assert.AreEqual(LightSource.Round(new Spot(5, 5), 5), flames.All.Single().Light);
+        private LightSource OnTheSlope(BlockShape shape, params Spot[] stones)
+        {
+            world = new World(30, 30);
+            var slope = new Spot(15, 15);
+            world[slope] = new Block(BlockKind.Stone, shape);
+            foreach (Spot stone in stones)
+                world[stone] = new Block(BlockKind.Stone);
+            Assert.IsTrue(flames.Stick(world, Anna, slope, CellSide.Slope, 0));
+            return flames.All.Single().LightIn(world);
         }
+
+        [TestCaseSource(nameof(Slopes))]
+        public void ASlopesFlameShines5BlocksRoundInFrontOfItsFace(BlockShape shape, int across, int up)
+        {
+            LightSource source = OnTheSlope(shape);
+            var light = new Light(world);
+
+            light.Update(new Spot(0, 0), 30, 30, new[] { source }, 0);
+
+            Assert.AreEqual(LightSource.Round(new Spot(15, 15 + up), 5), source);
+            // Straight out from the face either way, and between the two.
+            Assert.Greater(light[new Spot(15, 15 + up * 5)], 0);
+            Assert.Greater(light[new Spot(15 + across * 4, 15 + up)], 0);
+            Assert.Greater(light[new Spot(15 + across * 3, 15 + up * 4)], 0);
+        }
+
+        [TestCaseSource(nameof(Slopes))]
+        public void UnderABlockASlopesFlameShinesFromBesideItsFace(BlockShape shape, int across, int up)
+        {
+            LightSource source = OnTheSlope(shape, new Spot(15, 15 + up));
+
+            Assert.AreEqual(LightSource.Round(new Spot(15 + across, 15), 5), source);
+        }
+
+        [TestCase(-1, 5, CellSide.Right)]
+        [TestCase(20, 5, CellSide.Left)]
+        [TestCase(5, -1, CellSide.Top)]
+        [TestCase(5, 20, CellSide.Bottom)]
+        public void NothingSticksOutsideTheWorld(int x, int y, CellSide side) =>
+            Assert.IsFalse(flames.Stick(world, Anna, new Spot(x, y), side, 0));
 
         [Test]
         public void NothingSticksToAirOrToWhatIsNoSide()
