@@ -1,0 +1,762 @@
+{
+ "silt-diver": {
+  "usual": [
+   {
+    "name": "diver-bubble-1",
+    "x": -0.75,
+    "y": 0,
+    "turn": 0
+   },
+   {
+    "name": "diver-bubble-2",
+    "x": -0.1,
+    "y": 0,
+    "turn": 0
+   },
+   {
+    "name": "diver-bubble-3",
+    "x": 0.6,
+    "y": 0,
+    "turn": 0
+   }
+  ],
+  "warning": [
+   {
+    "name": "diver-danger",
+    "x": 0,
+    "y": 0,
+    "turn": 0
+   }
+  ],
+  "attack": [
+   {
+    "name": "diver-hand",
+    "x": -0.371,
+    "y": -0.693,
+    "turn": 34,
+    "sx": -1
+   },
+   {
+    "name": "diver-hand",
+    "x": 0.427,
+    "y": -0.749,
+    "turn": -62
+   },
+   {
+    "name": "diver-danger",
+    "x": 0,
+    "y": -0.62,
+    "turn": 0
+   },
+   {
+    "name": "diver-helmet",
+    "x": 0,
+    "y": -1.12,
+    "turn": -4
+   },
+   {
+    "name": "diver-eye-2",
+    "x": 0.136,
+    "y": -1.18,
+    "turn": -2
+   }
+  ],
+  "rest": [
+   {
+    "name": "diver-hand",
+    "x": -0.48,
+    "y": -0.28,
+    "turn": 73,
+    "sx": -1
+   },
+   {
+    "name": "diver-hand",
+    "x": 0.3,
+    "y": -0.1,
+    "turn": -86
+   },
+   {
+    "name": "diver-helmet",
+    "x": 0,
+    "y": -0.58,
+    "turn": 13
+   },
+   {
+    "name": "diver-eye-3",
+    "x": 0.148,
+    "y": -0.597,
+    "turn": 6.5
+   }
+  ]
+ },
+ "moth-lamp": {
+  "usual": [
+   {
+    "name": "moth-body",
+    "x": 0,
+    "y": -0.1,
+    "turn": 0
+   },
+   {
+    "name": "moth-shade",
+    "x": 0,
+    "y": -1.693,
+    "turn": 0
+   },
+   {
+    "name": "moth-shade-light-1",
+    "x": 0.036,
+    "y": -1.482,
+    "turn": 0
+   },
+   {
+    "name": "moth-1",
+    "x": -0.648,
+    "y": -1.675,
+    "turn": -15
+   },
+   {
+    "name": "moth-2",
+    "x": 0.648,
+    "y": -1.81,
+    "turn": 12
+   },
+   {
+    "name": "moth-1",
+    "x": 0.558,
+    "y": -1.09,
+    "turn": 20
+   }
+  ],
+  "warning": [
+   {
+    "name": "moth-body",
+    "x": 0,
+    "y": -0.1,
+    "turn": 0
+   },
+   {
+    "name": "moth-shade",
+    "x": -0.048,
+    "y": -1.683,
+    "turn": -24
+   },
+   {
+    "name": "moth-shade-light-2",
+    "x": 0.071,
+    "y": -1.504,
+    "turn": -9.600000000000001
+   },
+   {
+    "name": "moth-2",
+    "x": -0.594,
+    "y": -1.765,
+    "turn": -10
+   },
+   {
+    "name": "moth-1",
+    "x": -0.18,
+    "y": -2.125,
+    "turn": 8
+   },
+   {
+    "name": "moth-danger-1",
+    "x": 0.585,
+    "y": -1.183,
+    "turn": 0
+   }
+  ],
+  "attack": [
+   {
+    "name": "moth-body",
+    "x": 0,
+    "y": -0.1,
+    "turn": 0
+   },
+   {
+    "name": "moth-shade",
+    "x": -0.075,
+    "y": -1.666,
+    "turn": -40
+   },
+   {
+    "name": "moth-shade-light-2",
+    "x": 0.088,
+    "y": -1.527,
+    "turn": -16
+   },
+   {
+    "name": "moth-danger-1",
+    "x": 1.344,
+    "y": -1.613,
+    "turn": 0
+   },
+   {
+    "name": "moth-danger-2",
+    "x": 1.755,
+    "y": -1.243,
+    "turn": 0
+   },
+   {
+    "name": "moth-danger-1",
+    "x": 1.372,
+    "y": -0.861,
+    "turn": 0
+   },
+   {
+    "name": "moth-danger-2",
+    "x": 1.4,
+    "y": -0.285,
+    "turn": 0
+   },
+   {
+    "name": "moth-danger-1",
+    "x": 0.813,
+    "y": -0.357,
+    "turn": 0
+   }
+  ],
+  "rest": [
+   {
+    "name": "moth-body",
+    "x": 0,
+    "y": -0.1,
+    "turn": 0
+   },
+   {
+    "name": "moth-shade",
+    "x": 0.02,
+    "y": -1.691,
+    "turn": 10
+   },
+   {
+    "name": "moth-shade-light-3",
+    "x": 0.019,
+    "y": -1.477,
+    "turn": 4
+   }
+  ]
+ },
+ "button-thief": {
+  "usual": [
+   {
+    "name": "thief-leg",
+    "x": -0.229,
+    "y": -0.575,
+    "turn": 16
+   },
+   {
+    "name": "thief-leg",
+    "x": 0.11,
+    "y": -0.551,
+    "turn": -14
+   },
+   {
+    "name": "thief-body",
+    "x": 0,
+    "y": -0.98,
+    "turn": 4
+   },
+   {
+    "name": "thief-eye-1",
+    "x": 0.192,
+    "y": -1.007,
+    "turn": 4
+   },
+   {
+    "name": "thief-arm",
+    "x": 0.211,
+    "y": -0.845,
+    "turn": 10
+   }
+  ],
+  "warning": [
+   {
+    "name": "thief-leg",
+    "x": -0.16,
+    "y": -0.566,
+    "turn": 10
+   },
+   {
+    "name": "thief-leg",
+    "x": 0.177,
+    "y": -0.614,
+    "turn": -6
+   },
+   {
+    "name": "thief-body",
+    "x": -0.02,
+    "y": -1.01,
+    "turn": -8
+   },
+   {
+    "name": "thief-eye-2",
+    "x": 0.163,
+    "y": -1.076,
+    "turn": -8
+   },
+   {
+    "name": "thief-arm",
+    "x": 0.215,
+    "y": -0.922,
+    "turn": -118
+   },
+   {
+    "name": "thief-danger",
+    "x": 0.568,
+    "y": -1.11,
+    "turn": -118
+   }
+  ],
+  "attack": [
+   {
+    "name": "thief-leg",
+    "x": -0.258,
+    "y": -0.616,
+    "turn": 38
+   },
+   {
+    "name": "thief-leg",
+    "x": 0.069,
+    "y": -0.523,
+    "turn": -20
+   },
+   {
+    "name": "thief-body",
+    "x": 0.05,
+    "y": -0.965,
+    "turn": 16
+   },
+   {
+    "name": "thief-eye-2",
+    "x": 0.244,
+    "y": -0.951,
+    "turn": 16
+   },
+   {
+    "name": "thief-arm",
+    "x": 0.228,
+    "y": -0.789,
+    "turn": -84
+   },
+   {
+    "name": "thief-danger",
+    "x": 0.626,
+    "y": -0.747,
+    "turn": -84
+   }
+  ],
+  "rest": [
+   {
+    "name": "thief-leg",
+    "x": -0.296,
+    "y": -0.631,
+    "turn": 62
+   },
+   {
+    "name": "thief-leg",
+    "x": 0.034,
+    "y": -0.549,
+    "turn": -40
+   },
+   {
+    "name": "thief-body",
+    "x": 0,
+    "y": -0.99,
+    "turn": 14
+   },
+   {
+    "name": "thief-eye-1",
+    "x": 0.194,
+    "y": -0.983,
+    "turn": 14
+   },
+   {
+    "name": "thief-arm",
+    "x": 0.184,
+    "y": -0.82,
+    "turn": 40
+   }
+  ],
+  "frozen": [
+   {
+    "name": "thief-luggage",
+    "x": 0,
+    "y": 0,
+    "turn": 0
+   }
+  ]
+ },
+ "trundler": {
+  "usual": [
+   {
+    "name": "trundler-wheel",
+    "x": -0.3,
+    "y": -0.27,
+    "turn": 0
+   },
+   {
+    "name": "trundler-wheel",
+    "x": 0.3,
+    "y": -0.27,
+    "turn": 20
+   },
+   {
+    "name": "trundler-body",
+    "x": 0,
+    "y": -0.72,
+    "turn": 0
+   },
+   {
+    "name": "trundler-lamp-1",
+    "x": 0.73,
+    "y": -0.82,
+    "turn": 0
+   }
+  ],
+  "warning": [
+   {
+    "name": "trundler-wheel",
+    "x": -0.3,
+    "y": -0.27,
+    "turn": 0
+   },
+   {
+    "name": "trundler-wheel",
+    "x": 0.244,
+    "y": -0.524,
+    "turn": 20
+   },
+   {
+    "name": "trundler-body",
+    "x": -0.218,
+    "y": -0.805,
+    "turn": -25
+   },
+   {
+    "name": "trundler-danger",
+    "x": 0.748,
+    "y": -1.123,
+    "turn": -25
+   },
+   {
+    "name": "trundler-lamp-2",
+    "x": 0.401,
+    "y": -1.204,
+    "turn": -10
+   }
+  ],
+  "attack": [
+   {
+    "name": "trundler-wheel",
+    "x": -0.296,
+    "y": -0.343,
+    "turn": 40
+   },
+   {
+    "name": "trundler-wheel",
+    "x": 0.3,
+    "y": -0.27,
+    "turn": 60
+   },
+   {
+    "name": "trundler-body",
+    "x": 0.057,
+    "y": -0.753,
+    "turn": 7
+   },
+   {
+    "name": "trundler-danger",
+    "x": 1.045,
+    "y": -0.511,
+    "turn": 7
+   },
+   {
+    "name": "trundler-lamp-2",
+    "x": 0.794,
+    "y": -0.763,
+    "turn": 2.8000000000000003
+   }
+  ],
+  "rest": [
+   {
+    "name": "trundler-wheel",
+    "x": -0.299,
+    "y": -0.312,
+    "turn": 0
+   },
+   {
+    "name": "trundler-wheel",
+    "x": 0.3,
+    "y": -0.27,
+    "turn": 20
+   },
+   {
+    "name": "trundler-body",
+    "x": 0.032,
+    "y": -0.74,
+    "turn": 4
+   },
+   {
+    "name": "trundler-lamp-4",
+    "x": 0.767,
+    "y": -0.789,
+    "turn": 1.6
+   }
+  ],
+  "stunned": [
+   {
+    "name": "trundler-wheel",
+    "x": -0.3,
+    "y": -0.27,
+    "turn": 0
+   },
+   {
+    "name": "trundler-wheel",
+    "x": 0.244,
+    "y": -0.524,
+    "turn": 20
+   },
+   {
+    "name": "trundler-body",
+    "x": -0.218,
+    "y": -0.805,
+    "turn": -25
+   },
+   {
+    "name": "trundler-lamp-3",
+    "x": 0.401,
+    "y": -1.204,
+    "turn": -10
+   }
+  ]
+ },
+ "wick-snipper": {
+  "usual": [
+   {
+    "name": "snipper-grip",
+    "x": 0.276,
+    "y": -1.49,
+    "turn": 20
+   },
+   {
+    "name": "snipper-blade",
+    "x": 0,
+    "y": -0.92,
+    "turn": 14,
+    "sx": -1
+   },
+   {
+    "name": "snipper-grip",
+    "x": -0.276,
+    "y": -1.49,
+    "turn": -20
+   },
+   {
+    "name": "snipper-blade",
+    "x": 0,
+    "y": -0.92,
+    "turn": -14
+   },
+   {
+    "name": "snipper-rivet-1",
+    "x": 0,
+    "y": -0.92,
+    "turn": 0
+   }
+  ],
+  "warning": [
+   {
+    "name": "snipper-grip",
+    "x": -0.158,
+    "y": -1.562,
+    "turn": -2
+   },
+   {
+    "name": "snipper-blade",
+    "x": -0.2,
+    "y": -0.93,
+    "turn": -8,
+    "sx": -1
+   },
+   {
+    "name": "snipper-grip",
+    "x": -0.833,
+    "y": -0.91,
+    "turn": -86
+   },
+   {
+    "name": "snipper-blade",
+    "x": -0.2,
+    "y": -0.93,
+    "turn": -80
+   },
+   {
+    "name": "snipper-danger",
+    "x": 0.089,
+    "y": -0.899,
+    "turn": -80
+   },
+   {
+    "name": "snipper-rivet-2",
+    "x": -0.2,
+    "y": -0.93,
+    "turn": 0
+   }
+  ],
+  "attack": [
+   {
+    "name": "snipper-grip",
+    "x": -0.688,
+    "y": -1.086,
+    "turn": -74
+   },
+   {
+    "name": "snipper-blade",
+    "x": -0.1,
+    "y": -0.85,
+    "turn": -80,
+    "sx": -1
+   },
+   {
+    "name": "snipper-grip",
+    "x": -0.724,
+    "y": -0.742,
+    "turn": -94
+   },
+   {
+    "name": "snipper-blade",
+    "x": -0.1,
+    "y": -0.85,
+    "turn": -88
+   },
+   {
+    "name": "snipper-danger",
+    "x": 0.191,
+    "y": -0.86,
+    "turn": -88
+   },
+   {
+    "name": "snipper-rivet-2",
+    "x": -0.1,
+    "y": -0.85,
+    "turn": 0
+   }
+  ],
+  "rest": [
+   {
+    "name": "snipper-grip",
+    "x": -0.252,
+    "y": -1.463,
+    "turn": -6
+   },
+   {
+    "name": "snipper-blade",
+    "x": -0.25,
+    "y": -0.83,
+    "turn": -12,
+    "sx": -1
+   },
+   {
+    "name": "snipper-grip",
+    "x": -0.809,
+    "y": -1.129,
+    "turn": -56
+   },
+   {
+    "name": "snipper-blade",
+    "x": -0.25,
+    "y": -0.83,
+    "turn": -50
+   },
+   {
+    "name": "snipper-rivet-3",
+    "x": -0.25,
+    "y": -0.83,
+    "turn": 0
+   }
+  ]
+ },
+ "downpipe": {
+  "usual": [
+   {
+    "name": "downpipe-eye-1",
+    "x": 0.6,
+    "y": 0,
+    "turn": 0
+   }
+  ],
+  "warning": [
+   {
+    "name": "downpipe-neck-2",
+    "x": 0.8,
+    "y": 0,
+    "turn": 0
+   },
+   {
+    "name": "downpipe-head-2",
+    "x": 1.6,
+    "y": 0,
+    "turn": 0
+   },
+   {
+    "name": "downpipe-eye-2",
+    "x": 1.57,
+    "y": -0.07,
+    "turn": 0
+   },
+   {
+    "name": "downpipe-danger",
+    "x": 1.95,
+    "y": 0.15,
+    "turn": 0
+   }
+  ],
+  "attack": [
+   {
+    "name": "downpipe-neck-2",
+    "x": 0.8,
+    "y": 0,
+    "turn": 0
+   },
+   {
+    "name": "downpipe-head-3",
+    "x": 1.6,
+    "y": 0,
+    "turn": 0
+   },
+   {
+    "name": "downpipe-eye-2",
+    "x": 1.57,
+    "y": -0.08,
+    "turn": 0
+   },
+   {
+    "name": "water-ball-1",
+    "x": 2.6,
+    "y": 0.16,
+    "turn": 0
+   }
+  ],
+  "rest": [
+   {
+    "name": "downpipe-neck-2",
+    "x": 0.8,
+    "y": 0,
+    "turn": 0
+   },
+   {
+    "name": "downpipe-head-4",
+    "x": 1.581,
+    "y": 0.138,
+    "turn": 16
+   },
+   {
+    "name": "downpipe-eye-3",
+    "x": 1.574,
+    "y": 0.053,
+    "turn": 0
+   }
+  ]
+ }
+}

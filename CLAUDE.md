@@ -135,6 +135,7 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - The same holds for `ItemKind`, `Tuning` and the bytes of a packed `Bag`. A new `BlockKind` that can be dug needs an item in the table in `Item.cs`; a test says so.
 - `Saves` writes and opens Worlds and characters; nothing else touches those files. While playing, save through a `Saver`: `Ask()` when something should be saved, `Continue(DateTime.UtcNow)` in every picture, `Finish(DateTime.UtcNow)` before leaving. A Guest's PC gives it no World. What is opened is locked for other copies of the game (`SaveRefusal.OpenElsewhere`) until `Saves.Close`, called after the last save, or until the program ends, also by a crash. Whoever plays in a World must enter it first: `world.Visits.Enter(character, Guid.NewGuid())`, the Host's own character too, and `Leave` when they go or their connection breaks. For a Guest the Host then sends the id and the packed character (the Guest's PC calls `StartVisit`), calls `Ask()` at once, and passes on `Saving.VisitsSaved` (the Guest's PC calls `VisitIsSaved`); before that the Guest's PC cannot save. Why: `docs/adr/0002`, How a visit ends. The bytes of `SaveFile` never change their meaning: a new part goes to the end under the next version, and one file of each version stays in `SavesTests`. After adding an Item, Block, wall, shape, mark or Tuning, raise `Saves.KnownKinds` as the failing test says.
 - Every chance goes through `Rolls`, with the player's Luck. Things move between bags and the World only through `LooseItems`, so that none is copied or lost.
+- What pots, chests and other finds give is in `Finds` (`docs/sandbox/finds.md`), and a test compares every row. Drops of every kind are rolled by `Loot` with the character's `BadLuck`, once for each player. `WorldFinds` (each character's own contents of found chests; for the World's file) and `CharacterFinds` (bad luck and spare flames; for the character's file, and a visit must carry it) are not in `SaveFile` yet.
 - `WorldMaker` (`Rules/Making`) makes a World from a seed. Its numbers are in `WorldRecipe`, its random numbers come only from `Chance`, and a new step gets a new step number. `python tools/world.py SEED` draws a World as a PNG in the current folder. If a change is meant to change Worlds, put the new check numbers into `MadeWorldTests`.
 - **For now, do not run the rule tests on this PC** ([decision 56](docs/decisions.md)): push, and GitHub runs them.
 - Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
@@ -150,6 +151,15 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - How far things shine is in `LightSource` and `Light`. A lamp's 12 Blocks is decided, and it is the same in the Dim; the rest are guesses until somebody sees them on a screen.
 - Where Mobs may appear goes by the distance to lit lamps, not by brightness.
 - How to time it: the top of `LightSpeedTests`.
+
+### Mobs in the rules
+
+The first three Mobs, so far without a picture or an attack. The Host's, all in `Lantern/Rules`.
+
+- `Mob` holds the numbers of the sheets; a test reads them there.
+- `MobWalking.Way` looks 32 Blocks to each side and 20 up and down. Ask it when a Mob has finished a step, its player's Spot changed or a Chunk near it changed, never every frame; digging then counts at once. No chance and no clock in it.
+- `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe.
+- `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
 
 ### Check without Unity
 

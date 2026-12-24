@@ -70,7 +70,8 @@ jobs:
     needs: which
     if: needs.which.outputs.linux != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # A push that changes several lists takes the longest: one part does its share of each, one after the other.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       # GitHub gives us 20 machines at once. The rule tests, which are short, must not wait behind these.

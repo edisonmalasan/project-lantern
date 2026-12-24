@@ -1,0 +1,109 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    public sealed class MobDropsTests
+    {
+        private static readonly MobKind[] Kinds = { MobKind.Trundler, MobKind.WickSnipper, MobKind.Downpipe };
+
+        [TestCaseSource(nameof(Kinds))]
+        public void AMobGivesCoinsMaterialSecondThingAndSpecialThing(MobKind kind)
+        {
+            Mob mob = Mob.Of(kind);
+
+            IReadOnlyList<LootLine> lines = MobDrops.LinesOf(kind);
+
+            Assert.AreEqual(4, lines.Count);
+            void Is(LootLine line, ItemKind item, int least, int most, Odds odds, Counter? counter)
+            {
+                Assert.AreEqual((item, least, most), (line.Item, line.Least, line.Most));
+                Assert.AreEqual((odds.A, odds.B, odds.SureAt), (line.Odds.A, line.Odds.B, line.Odds.SureAt), item.ToString());
+                Assert.AreEqual(counter, line.Counter, item.ToString());
+            }
+            Is(lines[0], ItemKind.None, mob.Coins, mob.Coins, Odds.Always, null);
+            Is(lines[1], mob.Material, 1, 3, Odds.Always, null);
+            Is(lines[2], mob.Second, 1, 1, Odds.SecondThing, null);
+            Is(lines[3], mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity), Counter.Mob(mob.Special));
+        }
+
+        // docs/sandbox/weapons-and-rarity.md, section 6: a Ticking thing comes on average with the 9th Mob, is certain
+        // at the 20th, and about one player in seven needs that. A fixed start, so that luck never fails the test.
+        [TestCaseSource(nameof(Kinds))]
+        public void AHundredThousandOfThemComeOutAsTheSheetSays(MobKind kind)
+        {
+            const int Kills = 100_000;
+            Mob mob = Mob.Of(kind);
+            var rolls = new Rolls(new Random(48).Next);
+            var badLuck = new BadLuck();
+            long coins = 0;
+            var many = new int[4];
+            int seconds = 0, specials = 0, atTheLast = 0, since = 0, longest = 0;
+
+            for (int kill = 0; kill < Kills; kill++)
+            {
+                Loot loot = Loot.Roll(MobDrops.LinesOf(kind), badLuck, rolls, luck: 0);
+
+                coins += loot.Coins;
+                Assert.AreEqual(mob.Material, loot.Things[0].Kind);
+                many[loot.Things[0].Count]++;
+                since++;
+                bool special = loot.Things[loot.Things.Count - 1].Kind == mob.Special;
+                if (loot.Things.Count == (special ? 3 : 2))
+                {
+                    Assert.AreEqual(mob.Second, loot.Things[1].Kind);
+                    seconds++;
+                }
+                if (!special)
+                    continue;
+                specials++;
+                longest = Math.Max(longest, since);
+                if (since == 20)
+                    atTheLast++;
+                since = 0;
+            }
+
+            Assert.AreEqual((long)Kills * mob.Coins, coins);
+            foreach (int count in many.Skip(1))
+                Assert.That(count, Is.InRange(32_700, 34_000));
+            Assert.That(seconds, Is.InRange(32_700, 34_000));
+            Assert.That((double)Kills / specials, Is.InRange(8.6, 9.0));
+            Assert.AreEqual(20, longest);
+            Assert.That((double)atTheLast / specials, Is.InRange(0.12, 0.15));
+        }
+
+        [Test]
+        public void EachCharacterCountsTheMissesForEachMobByItself()
+        {
+            // Every draw comes out as high as it can: nothing with a chance ever happens by luck.
+            var never = new Rolls(n => n - 1);
+            var ann = new BadLuck();
+            var ben = new BadLuck();
+            ItemKind soles = Mob.Of(MobKind.Trundler).Special, knot = Mob.Of(MobKind.WickSnipper).Special;
+
+            for (int kill = 1; kill < 20; kill++)
+                Assert.IsFalse(Has(Loot.Roll(MobDrops.LinesOf(MobKind.Trundler), ann, never, 0), soles), $"kill {kill}");
+
+            Assert.AreEqual(19, ann.Misses(Counter.Mob(soles)));
+            Assert.AreEqual(0, ann.Misses(Counter.Mob(knot)));
+            Assert.AreEqual(0, ben.Misses(Counter.Mob(soles)));
+            Assert.IsFalse(Has(Loot.Roll(MobDrops.LinesOf(MobKind.Trundler), ben, never, 0), soles));
+            Assert.IsTrue(Has(Loot.Roll(MobDrops.LinesOf(MobKind.Trundler), ann, never, 0), soles));
+            Assert.AreEqual(0, ann.Misses(Counter.Mob(soles)));
+        }
+
+        // Until there is water (step 4).
+        [Test]
+        public void TheDownpipesSecondThingIsASecondLeadPipe()
+        {
+            Loot loot = Loot.Roll(MobDrops.LinesOf(MobKind.Downpipe), new BadLuck(), new Rolls(n => 0), 0);
+
+            Assert.AreEqual(2, loot.Things.Count(stack => stack.Kind == ItemKind.LeadPipe));
+        }
+
+        private static bool Has(Loot loot, ItemKind item) => loot.Things.Any(stack => stack.Kind == item);
+    }
+}

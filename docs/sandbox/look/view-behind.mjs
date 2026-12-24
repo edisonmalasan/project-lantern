@@ -108,7 +108,7 @@ function clock(c, dim) {
 function city(cam, dim) {
   const c = dim ? DARK : BRIGHT, lit = dim ? '#d8c78f' : '#b9b48f', [l, t] = [(cam[0] - 13) * 100, -(cam[1] + 7.5) * 100], sky = fade([[0, c.top, 1], [0.75, c.low, 1], [1, c.low, 1]], [l, t, 2600, 1500]);
   const mist = (name, base, much) => { const y = -(base + 3.5 + (cam[1] - G - 5) * by[name]) * 100; return fade([[0, c.mist, 0], [0.6, c.mist, much], [1, c.mist, much]], [l, y, 2600, 1100]); };
-  const share = (cam[0] - MIDDLE) / HALF, clockAt = [cam[0] - 6 * share, cam[1] + 2.4 - (cam[1] - G - 5) * 0.05];
+  const share = (cam[0] - MIDDLE) / HALF, clockAt = [cam[0] - 6 * share, cam[1] + 2.5 - (cam[1] - G - 5) * 0.05];
   return sky + soft(repeated('wave', G + 9.4, cam, wave(c)), 7) + soft(`<g transform="translate(${n(clockAt[0] * 100)} ${n(-clockAt[1] * 100)}) scale(.84)">${clock(c, dim)}</g>`, 3.4) + mist('city-far', G + 1, 0.5) +
     soft(repeated('city-far', G, cam, towers(40, 3, 7.6, 0.5, 1, c.far, null, 31, 1.5)), 3) + mist('city', G + 0.5, 0.45) +
     soft(repeated('city', G - 1, cam, towers(48, 3, 8, 0.7, 1.5, c.city, lit, 77, 2.6)), 2.4) + mist('roofs', G, 0.5) +

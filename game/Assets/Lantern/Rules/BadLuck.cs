@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// One character's misses in a row, for every chance whose bad luck has an end. It goes with the character into
+    /// every World, so it belongs in the character's file.
+    /// </summary>
+    public sealed class BadLuck
+    {
+        private const char Mark = 'M';
+
+        private Dictionary<Counter, int> misses = new Dictionary<Counter, int>();
+
+        public int Misses(Counter counter) => misses.TryGetValue(counter, out int missed) ? missed : 0;
+
+        /// <summary>
+        /// Whether it comes this time. With a counter the miss is counted, or the count starts again; at the odds' sure
+        /// try it comes without a draw.
+        /// </summary>
+        public bool Happens(Odds odds, Counter? counter, Rolls rolls, int luck)
+        {
+            if (rolls == null)
+                throw new ArgumentNullException(nameof(rolls));
+            int missed = counter is { } key ? Misses(key) : 0;
+            bool yes = odds.SureAt > 0 && missed + 1 >= odds.SureAt || rolls.Happens(odds.A, odds.B, luck);
+            if (counter is { } counted)
+            {
+                if (yes)
+                    misses.Remove(counted);
+                else
+                    misses[counted] = Math.Min(missed + 1, ushort.MaxValue);
+            }
+            return yes;
+        }
+
+        /// <summary>The thing came from somewhere else: its count ends.</summary>
+        public void Forget(Counter counter) => misses.Remove(counter);
+
+        /// <summary>A PackedRecord with the letter M: how many counts, and those counts.</summary>
+        public byte[] Pack() => PackedRecord.Write(Mark, writer =>
+        {
+            writer.Write((ushort)misses.Count);
+            foreach (KeyValuePair<Counter, int> one in misses.OrderBy(one => Order(one.Key)))
+            {
+                writer.Write(one.Key.What);
+                writer.Write(one.Key.Which);
+                writer.Write((ushort)one.Value);
+            }
+        });
+
+        /// <summary>Throws InvalidDataException, and changes nothing, if the bytes are not what Pack writes.</summary>
+        public void Unpack(byte[] packed) => misses = PackedRecord.Read(packed, Mark, reader =>
+        {
+            var read = new Dictionary<Counter, int>();
+            for (int left = reader.ReadUInt16(); left > 0; left--)
+            {
+                var counter = new Counter(reader.ReadByte(), reader.ReadUInt16());
+                int missed = reader.ReadUInt16();
+                // A count that is there twice is refused by Add.
+                if (!counter.Exists || missed == 0)
+                    throw new InvalidDataException($"There is no such count: {counter}, {missed} misses.");
+                read.Add(counter, missed);
+            }
+            return read;
+        });
+
+        private static int Order(Counter counter) => counter.What << 16 | counter.Which;
+    }
+}

@@ -4,20 +4,38 @@ using System.Collections.Generic;
 namespace Lantern.Rules
 {
     /// <summary>
-    /// A careful test player on the grid of Blocks: docs/sandbox/first-world-maker.md, section 3. It asks less than
-    /// real players can do, so what it reaches, they reach. Falling never hurts it.
+    /// Who goes where on the grid of Blocks. It was made as a careful test player: docs/sandbox/first-world-maker.md,
+    /// section 3. That one asks less than real players can do, so what it reaches, they reach. Mobs walk with it too,
+    /// with their own moves. Falling never hurts.
     /// </summary>
     public sealed class Walker
     {
-        private const int JumpAcross = 5, DashAcross = 9, JumpUp = 3, ThreadLength = 6, SwingAcross = 5;
         /// <summary>The stage of the pick a player starts with.</summary>
         private const int FirstPick = 1;
 
-        private readonly int width, height;
+        /// <summary>What somebody can do on their way, in Blocks.</summary>
+        internal sealed class Gait
+        {
+            /// <summary>Up, onto what is no further than JumpAcross.</summary>
+            public int JumpUp, JumpAcross;
+            /// <summary>Further than that, to ground no higher than where the leap begins.</summary>
+            public int DashAcross;
+            /// <summary>0: no thread.</summary>
+            public int ThreadLength, SwingAcross;
+            /// <summary>A leap further than JumpAcross is only taken over a gap, never over ground.</summary>
+            public bool FarOnlyOverGaps;
+        }
+
+        private static readonly Gait Player = new Gait { JumpAcross = 5, DashAcross = 9, JumpUp = 3, ThreadLength = 6, SwingAcross = 5 };
+
+        private readonly Gait gait;
+        // Where in the World the Spots looked at begin, and how many there are.
+        private readonly int left, bottom, width, height;
         private readonly bool[] isSolid, isAir, holdsThread, opens;
 
         public Walker(World world, IEnumerable<Find> finds)
         {
+            gait = Player;
             width = world.Width;
             height = world.Height;
             isSolid = new bool[width * height];
@@ -39,6 +57,34 @@ namespace Lantern.Rules
                     holdsThread[find.Spot.Y * width + find.Spot.X] = true;
         }
 
+        /// <summary>
+        /// For somebody wide Spots wide and two high, who does not dig. Only the Spots of area are looked at, which
+        /// must lie in the World; beside and above it is as a wall. A place is named by the left one of its Spots.
+        /// </summary>
+        internal Walker(World world, Area area, int wide, Gait gait)
+        {
+            this.gait = gait;
+            left = area.X;
+            bottom = area.Y;
+            width = area.Width;
+            height = area.Height;
+            isSolid = new bool[width * height];
+            isAir = new bool[width * height];
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                {
+                    bool solid = false, air = true;
+                    for (int side = 0; side < wide; side++)
+                    {
+                        Block block = world[new Spot(left + x + side, bottom + y)];
+                        solid |= block.IsSolid;
+                        air &= !block.CarriesFeet;
+                    }
+                    isSolid[y * width + x] = solid;
+                    isAir[y * width + x] = air;
+                }
+        }
+
         /// <summary>Whether a player can stand there: two free rows, and something under the feet.</summary>
         public static bool IsStanding(World world, Spot spot) =>
             !world[spot].IsSolid && !world[new Spot(spot.X, spot.Y + 1)].IsSolid && world[new Spot(spot.X, spot.Y - 1)].CarriesFeet;
@@ -52,9 +98,11 @@ namespace Lantern.Rules
             var from = new List<int> { 0 };
             var next = new List<int> { 0 };
 
-            int first = start.Y * width + start.X;
+            int first = (start.Y - bottom) * width + start.X - left;
             var order = new List<int> { first };
             reached[first] = true;
+            // For each place reached, the one it was first reached from: the way there in the fewest moves.
+            var via = new int[width * height];
             var moves = new Moves(this);
             for (int i = 0; i < order.Count; i++)
             {
@@ -66,6 +114,7 @@ namespace Lantern.Rules
                     if (reached[to])
                         continue;
                     reached[to] = true;
+                    via[to] = order[i];
                     order.Add(to);
                 }
             }
@@ -81,12 +130,12 @@ namespace Lantern.Rules
                         comesHome[from[link]] = true;
                         back.Add(from[link]);
                     }
-            return new Walk(width, height, reached, comesHome);
+            return new Walk(left, bottom, width, height, reached, comesHome, order, via);
         }
 
         private bool IsSolid(int x, int y) => x < 0 || x >= width || y < 0 || y >= height || isSolid[y * width + x];
         private bool Opens(int x, int y) => x >= 0 && x < width && y >= 0 && y < height && opens[y * width + x];
-        private bool IsAir(int x, int y) => x >= 0 && x < width && y >= 0 && y < height && isAir[y * width + x];
+        private bool IsAir(int x, int y) => y < 0 ? bottom > 0 : x >= 0 && x < width && y < height && isAir[y * width + x];
 
         /// <summary>Everywhere one move leads, each place once.</summary>
         private sealed class Moves
@@ -95,13 +144,25 @@ namespace Lantern.Rules
             private readonly List<int> found = new List<int>();
             // Which place each Spot was last found from.
             private readonly int[] foundFrom;
+            private readonly int JumpAcross, DashAcross, JumpUp, ThreadLength, SwingAcross;
+            // How many rows above where it started a move may run.
+            private readonly int rows;
             // How far a thread carries to each side while the player is this many rows above where they started.
-            private readonly int[] swingLeft = new int[ThreadLength], swingRight = new int[ThreadLength];
+            private readonly int[] swingLeft, swingRight;
             private int source;
 
             public Moves(Walker walker)
             {
                 this.walker = walker;
+                Gait gait = walker.gait;
+                JumpAcross = gait.JumpAcross;
+                DashAcross = gait.DashAcross;
+                JumpUp = gait.JumpUp;
+                ThreadLength = gait.ThreadLength;
+                SwingAcross = gait.SwingAcross;
+                rows = Math.Max(ThreadLength, JumpUp + 1);
+                swingLeft = new int[rows];
+                swingRight = new int[rows];
                 foundFrom = new int[walker.width * walker.height];
                 Array.Fill(foundFrom, -1);
             }
@@ -114,7 +175,7 @@ namespace Lantern.Rules
                 Swing(x, y);
                 // Up the column, then along a row, then down a column: every cell and the one above it must be free.
                 // Along looks at the one above, in this column too.
-                for (int up = 0; up < ThreadLength && !walker.IsSolid(x, y + up); up++)
+                for (int up = 0; up < rows && !walker.IsSolid(x, y + up); up++)
                 {
                     Along(x, y, up, 1, swingRight[up]);
                     Along(x, y, up, -1, swingLeft[up]);
@@ -138,6 +199,9 @@ namespace Lantern.Rules
                     for (int row = y + up; !walker.IsSolid(to, row); row--)
                         if (row <= highest && !walker.IsAir(to, row - 1))
                             Find(to, row);
+                    // Ground on the way ends a leap that is only for gaps.
+                    if (walker.gait.FarOnlyOverGaps && across > 0 && across >= JumpAcross && !walker.IsAir(to, y - 1))
+                        return;
                 }
             }
 
@@ -200,16 +264,25 @@ namespace Lantern.Rules
     /// <summary>Where a Walker came.</summary>
     public sealed class Walk
     {
-        private readonly int width, height;
+        private readonly int left, bottom, width, height;
         private readonly bool[] reached, comesHome;
+        // The places reached, fewest moves first, and for each the one before it. The first is the start.
+        private readonly List<int> order;
+        private readonly int[] via;
 
-        internal Walk(int width, int height, bool[] reached, bool[] comesHome)
+        internal Walk(int left, int bottom, int width, int height, bool[] reached, bool[] comesHome, List<int> order, int[] via)
         {
+            this.left = left;
+            this.bottom = bottom;
             this.width = width;
             this.height = height;
             this.reached = reached;
             this.comesHome = comesHome;
+            this.order = order;
+            this.via = via;
         }
+
+        // These three are for a Walk over a whole World.
 
         public bool Reaches(Spot spot) => IsInside(spot) && reached[spot.Y * width + spot.X];
 
@@ -227,6 +300,47 @@ namespace Lantern.Rules
                 return null;
             }
         }
+
+        /// <summary>
+        /// The first place on the way, in the fewest moves, to a place that will do: the start itself if that one
+        /// does. Null if no place reached will do.
+        /// </summary>
+        internal Spot? TowardsOne(Predicate<Spot> willDo)
+        {
+            foreach (int place in order)
+                if (willDo(SpotOf(place)))
+                    return FirstStep(place);
+            return null;
+        }
+
+        /// <summary>
+        /// The first place on the way to the place for which away is smallest, of all it can reach and come back from.
+        /// </summary>
+        internal Spot TowardsNearest(Func<Spot, float> away)
+        {
+            int best = order[0];
+            float bestAway = away(SpotOf(best));
+            foreach (int place in order)
+            {
+                if (!comesHome[place])
+                    continue;
+                float here = away(SpotOf(place));
+                if (here >= bestAway)
+                    continue;
+                best = place;
+                bestAway = here;
+            }
+            return FirstStep(best);
+        }
+
+        private Spot FirstStep(int place)
+        {
+            while (place != order[0] && via[place] != order[0])
+                place = via[place];
+            return SpotOf(place);
+        }
+
+        private Spot SpotOf(int place) => new Spot(left + place % width, bottom + place / width);
 
         private bool IsInside(Spot spot) => spot.X >= 0 && spot.X < width && spot.Y >= 0 && spot.Y < height;
     }

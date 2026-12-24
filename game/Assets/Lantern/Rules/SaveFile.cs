@@ -231,20 +231,9 @@ namespace Lantern.Rules
             return (width, height);
         }
 
-        internal static void WritePart(BinaryWriter writer, byte[] part)
-        {
-            writer.Write(part.Length);
-            writer.Write(part);
-        }
+        internal static void WritePart(BinaryWriter writer, byte[] part) => PackedRecord.WritePart(writer, part);
 
-        internal static byte[] ReadPart(BinaryReader reader)
-        {
-            int length = reader.ReadInt32();
-            // Asked first, or a forged character could fill the memory of the Host.
-            if (length > reader.BaseStream.Length - reader.BaseStream.Position)
-                throw new EndOfStreamException("A part of it is longer than the file.");
-            return reader.ReadBytes(length);
-        }
+        internal static byte[] ReadPart(BinaryReader reader) => PackedRecord.ReadPart(reader);
 
         /// <summary>FNV-1a, as in PackedChunk. It finds damage, not cheating.</summary>
         private static uint CheckNumber(byte[] bytes, int count)
