@@ -10,7 +10,7 @@ export const here = dirname(fileURLToPath(import.meta.url));
 export const GROUND = 80, THING = 160, ICON = 72;
 
 // Where the picture's own 0,0 is, the point the game places it by.
-const FOOT = 'foot', HANG = 'top', MIDDLE = 'middle', WALL = 'wall', CORNER = 'corner';
+const RIVET = 'rivet hole', HUB = 'round end', FOOT = 'foot', HANG = 'top', MIDDLE = 'middle', WALL = 'wall', CORNER = 'corner';
 /** name, what it shows, width and height in Blocks as drawn, its 0,0, how many frames, tickets, a word on it. own: shines by itself, darkness does not dim it. */
 const p = (name, shows, w, h, at, tickets, { frames = 1, own = false, per = THING, note = '' } = {}) => ({ name, shows, w, h, at, tickets, frames, own, per, note });
 
@@ -108,16 +108,16 @@ const dashed = name => name.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()
 export const icons = [...ITEMS.map((n, i) => ({ name: dashed(n), code: `${n} = ${i + 1}`, tickets: '44' })), ...Object.entries(WEAPONS).map(([n, t]) => ({ name: dashed(n), code: `${n}, no number yet`, tickets: '44, ' + t }))];
 
 // ---------------------------------------------------------------- (d) Mobs: parts that the game turns, as it does for Lantern Spirits
-const m = (name, shows, w, h, tickets, more) => p(name, shows, w, h, MIDDLE, tickets, more);
+const m = (name, shows, w, h, tickets, { at = MIDDLE, ...more } = {}) => p(name, shows, w, h, at, tickets, more);
 export const mobs = [
   m('trundler-body', 'Trundler: the cart, with its handles as arms', 1.7, 1.1, '48'), m('trundler-wheel', 'Wheel with felt', 0.6, 0.6, '48', { note: 'Two of them; the game turns them' }),
   m('trundler-lamp', 'Its lamp eye: usual, narrow (warning, attack), swirl (stunned), half shut (rest)', 0.5, 0.5, '48', { own: true, frames: 4 }),
-  m('trundler-danger', 'The front that will hurt: red, 3 or 4 large teeth pointing forward', 0.6, 1.1, '48', { own: true }),
-  m('snipper-blade', 'Wick Snipper: one blade with its foot. The other is this one turned round', 0.5, 1.4, '48'), m('snipper-rivet', 'The rivet, with its eye: usual, narrow, half shut', 0.4, 0.4, '48', { own: true, frames: 3 }),
-  m('snipper-grip', 'Handle ring', 0.5, 0.6, '48'), m('snipper-danger', 'The cutting edge that will hurt: pink, one long smooth clock hand, point forward', 0.3, 1, '48', { own: true }),
+  m('trundler-danger', 'The front that will hurt: red, three long bent teeth on a bar', 0.9, 1.1, '48', { own: true, note: 'It lies on the cart and behind its lamp' }),
+  m('snipper-blade', 'Wick Snipper: one blade, with its point down. The other is its mirror picture', 0.5, 1.4, '48', { at: RIVET, note: '0,0 is the hole of the rivet, 0.4 from the top: the game turns it there' }), m('snipper-rivet', 'The rivet, with its eye: usual, narrow, half shut', 0.4, 0.4, '48', { own: true, frames: 3 }),
+  m('snipper-grip', 'Handle ring', 0.5, 0.6, '48'), m('snipper-danger', 'The cutting edge that will hurt: pink, one long smooth clock hand, point forward', 0.3, 1, '48', { own: true, at: HUB, note: '0,0 is its round end, 0.12 from the top. It lies along the blade that cuts' }),
   m('downpipe-head', 'Downpipe: the elbow with its mouth: usual, swollen (warning), spitting, dripping (rest)', 1, 1, '48', { frames: 4 }), m('downpipe-eye', 'Its lamp eye: usual, narrow, half shut', 0.4, 0.4, '48', { own: true, frames: 3 }),
-  m('downpipe-neck', 'One piece of its neck', 0.6, 0.5, '48', { note: 'Repeated as far as it leans out' }), m('downpipe-danger', 'The rim that will hurt: violet, closed, with short minute marks', 0.7, 0.7, '48', { own: true }),
-  m('water-ball', 'The ball it spits: violet closed rim with minute marks, dark violet inside', 1, 1, '48', { own: true, frames: 2 }), m('water-splash', 'The ball breaks', 1.4, 0.8, '48', { frames: 3 })
+  m('downpipe-neck', 'One piece of its neck, and the last one, which comes out of the dark', 0.6, 0.5, '48', { frames: 2, note: 'The first is repeated as far as it leans out, the last is there once, at the wall' }), m('downpipe-danger', 'The rim that will hurt: violet, closed, with short minute marks', 0.7, 0.7, '48', { own: true }),
+  m('water-ball', 'The ball it spits: violet closed rim with minute marks, dark violet inside', 1, 1, '48', { own: true, frames: 2 }), m('water-splash', 'The ball breaks', 1.4, 0.8, '48', { at: FOOT, frames: 3, note: '0,0 lies on what it hit' })
 ];
 export const POSES = [['Trundler', 'rolls', 'leans back 25 degrees and shakes, 0.6 s', 'tips forward, lamp narrow, 8 Blocks', 'pants, 1.2 s; on its back wheel after a wall, 2.4 s'],
   ['Wick Snipper', 'stands on its points and hops', 'opens wide, 0.5 s', 'snaps forward shut, 3 Blocks', 'stuck in the ground by one point, 1.0 s'],
