@@ -8,6 +8,7 @@ namespace Lantern.Tests.Rules
     public sealed class ObjectHostTests
     {
         private const int Wick = 1, Reed = 2;
+        private static readonly Guid Character = new Guid("7c9e6679-7425-40de-944b-e07fc1f90ae7");
         private static readonly Body[] Nobody = new Body[0];
         private static readonly Body Player = new Body(3.5f, 1.9f, 0.8f, 1.8f);
 
@@ -35,13 +36,13 @@ namespace Lantern.Tests.Rules
         }
 
         private ObjectAnswer Place(Thing thing, int x, int y, int from = 1, int player = Wick) =>
-            host.Decide(player, ObjectRequest.Place(++number, new Spot(x, y), Player.X, Player.Y, from, thing), Player, Nobody, bag);
+            host.Decide(player, ObjectRequest.Place(++number, new Spot(x, y), Player.X, Player.Y, from, thing), Player, Nobody, bag, Character);
 
         private ObjectAnswer Take(ObjectKind seen, int x, int y, int player = Wick) =>
-            host.Decide(player, ObjectRequest.Take(++number, new Spot(x, y), Player.X, Player.Y, seen), Player, Nobody, bag);
+            host.Decide(player, ObjectRequest.Take(++number, new Spot(x, y), Player.X, Player.Y, seen), Player, Nobody, bag, Character);
 
         private ObjectAnswer UseDoor(bool open, int x, int y, params Body[] others) =>
-            host.Decide(Wick, ObjectRequest.UseDoor(++number, new Spot(x, y), Player.X, Player.Y, open), Player, others, bag);
+            host.Decide(Wick, ObjectRequest.UseDoor(++number, new Spot(x, y), Player.X, Player.Y, open), Player, others, bag, Character);
 
         private BlockAnswer Dig(int x, int y) =>
             blocks.Decide(Wick, BlockRequest.Dig(++number, new Spot(x, y), Player.X, Player.Y, 1, world[new Spot(x, y)]), Player, Nobody);
@@ -60,6 +61,17 @@ namespace Lantern.Tests.Rules
             Assert.AreSame(answer.Truth, objects[new Spot(5, 1)]);
             Assert.IsFalse(answer.Truth.IsOfTheWorld);
             Assert.AreEqual(2, bag[1].Count);
+        }
+
+        [Test]
+        public void TheWorldNotesWhichCharacterPlacedAChest()
+        {
+            bag.Put(1, new Stack(ItemKind.Chest, 1));
+            bag.Put(2, new Stack(ItemKind.Lamp, 1));
+
+            Assert.AreEqual(Character, Place(ItemKind.Chest, 5, 1).Truth.PlacedBy);
+            Assert.AreEqual(Guid.Empty, Place(ItemKind.Lamp, 6, 1, 2).Truth.PlacedBy, "Nobody needs it of a lamp.");
+            Assert.AreEqual(Refusal.None, Take(ObjectKind.Chest, 5, 1, Reed).Refusal, "It gives nobody a right.");
         }
 
         [Test]
@@ -164,9 +176,9 @@ namespace Lantern.Tests.Rules
         {
             bag.Put(1, new Stack(ItemKind.Lamp, 1));
             var far = ObjectRequest.Place(1, new Spot(8, 1), 7.5f, 1.9f, 1, ItemKind.Lamp);
-            Assert.AreEqual(Refusal.TooFar, host.Decide(Wick, far, Player, Nobody, bag).Refusal);
+            Assert.AreEqual(Refusal.TooFar, host.Decide(Wick, far, Player, Nobody, bag, Character).Refusal);
             var near = ObjectRequest.Place(2, new Spot(8, 1), 6.4f, 1.9f, 1, ItemKind.Lamp);
-            Assert.AreEqual(Refusal.None, host.Decide(Wick, near, Player, Nobody, bag).Refusal);
+            Assert.AreEqual(Refusal.None, host.Decide(Wick, near, Player, Nobody, bag, Character).Refusal);
         }
 
         [Test]
@@ -175,13 +187,13 @@ namespace Lantern.Tests.Rules
             bag.Put(1, new Stack(ItemKind.Lamp, 9));
             ObjectRequest Ask(int id, int x) => ObjectRequest.Place(id, new Spot(x, 1), Player.X, Player.Y, 1, ItemKind.Lamp);
 
-            Assert.AreEqual(Refusal.None, host.Decide(Wick, Ask(5, 5), Player, Nobody, bag).Refusal);
-            Assert.AreEqual(Refusal.AlreadyAnswered, host.Decide(Wick, Ask(5, 6), Player, Nobody, bag).Refusal);
-            Assert.AreEqual(Refusal.AlreadyAnswered, host.Decide(Wick, Ask(4, 6), Player, Nobody, bag).Refusal);
-            Assert.AreEqual(Refusal.None, host.Decide(Reed, Ask(1, 6), Player, Nobody, bag).Refusal);
+            Assert.AreEqual(Refusal.None, host.Decide(Wick, Ask(5, 5), Player, Nobody, bag, Character).Refusal);
+            Assert.AreEqual(Refusal.AlreadyAnswered, host.Decide(Wick, Ask(5, 6), Player, Nobody, bag, Character).Refusal);
+            Assert.AreEqual(Refusal.AlreadyAnswered, host.Decide(Wick, Ask(4, 6), Player, Nobody, bag, Character).Refusal);
+            Assert.AreEqual(Refusal.None, host.Decide(Reed, Ask(1, 6), Player, Nobody, bag, Character).Refusal);
             host.Forget(Wick);
-            Assert.AreEqual(Refusal.None, host.Decide(Wick, Ask(1, 7), Player, Nobody, bag).Refusal);
-            Assert.AreEqual(Refusal.AlreadyAnswered, host.Decide(Reed, Ask(1, 2), Player, Nobody, bag).Refusal);
+            Assert.AreEqual(Refusal.None, host.Decide(Wick, Ask(1, 7), Player, Nobody, bag, Character).Refusal);
+            Assert.AreEqual(Refusal.AlreadyAnswered, host.Decide(Reed, Ask(1, 2), Player, Nobody, bag, Character).Refusal);
         }
 
         [Test]
@@ -318,7 +330,7 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentNullException>(() => new BlockHost(world, null, loose));
             Assert.Throws<ArgumentNullException>(() => new BlockHost(world, objects, null));
             Assert.Throws<ArgumentNullException>(() => new WorldObjects(null));
-            Assert.Throws<ArgumentNullException>(() => host.Decide(Wick, default, Player, null, bag));
+            Assert.Throws<ArgumentNullException>(() => host.Decide(Wick, default, Player, null, bag, Character));
             Assert.Throws<ArgumentNullException>(() => host.Decide(Wick, default, Player, Nobody, null));
         }
     }

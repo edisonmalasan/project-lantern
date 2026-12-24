@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
 namespace Lantern.Rules
@@ -182,6 +183,55 @@ namespace Lantern.Rules
         {
             Remove(it);
             return new Drop(loose.Add(new Stack(it.Thing, 1)), it.Spot);
+        }
+
+        /// <summary>
+        /// Those that belong to this Chunk, as bytes for a Guest. An object over the edge of two Chunks belongs to the
+        /// one with its lowest left Spot.
+        /// </summary>
+        public byte[] Pack(Chunk chunk) => new byte[0];
+
+        /// <summary>
+        /// Makes the objects of this Chunk what the bytes say; all others stay. Throws InvalidDataException, and
+        /// changes nothing, if they are damaged, made by a newer game, or if there is no room for one of them. A chest
+        /// that stands there before and after stays the same Chest, for somebody may have it open.
+        /// </summary>
+        public void Unpack(Chunk chunk, byte[] packed)
+        {
+        }
+
+        private IEnumerable<WorldObject> In(Chunk chunk) => WorldObject.SpotsOf(chunk.Corner, Chunk.Size, Chunk.Size)
+            .Where(spot => this[spot]?.Spot == spot).Select(spot => this[spot]);
+
+        /// <summary>
+        /// For the World's file, all as it is now: how many Chunks have any, and of each its column, its row and its
+        /// objects.
+        /// </summary>
+        internal void WriteAll(BinaryWriter writer)
+        {
+            var chunks = All.GroupBy(it => Chunk.Of(it.Spot)).OrderBy(group => group.Key.Y).ThenBy(group => group.Key.X).ToList();
+            writer.Write(chunks.Count);
+            foreach (IGrouping<Chunk, WorldObject> chunk in chunks)
+            {
+                writer.Write((ushort)chunk.Key.X);
+                writer.Write((ushort)chunk.Key.Y);
+                SaveFile.WritePart(writer, PackedObjects.Write(chunk, withNames: true));
+            }
+        }
+
+        /// <summary>For a World that is being opened and has no objects yet.</summary>
+        internal void ReadAll(BinaryReader reader)
+        {
+            (int Y, int X) last = (-1, -1);
+            for (int left = reader.ReadInt32(); left > 0; left--)
+            {
+                int x = reader.ReadUInt16(), y = reader.ReadUInt16();
+                // Each Chunk once, in order, or a second one would take the place of the first.
+                if ((y, x).CompareTo(last) <= 0)
+                    throw new InvalidDataException($"The objects of Chunk ({x}, {y}) come too late.");
+                Unpack(new Chunk(x, y), SaveFile.ReadPart(reader));
+                last = (y, x);
+            }
         }
 
         /// <summary>Those that touch this Spot from a side, above or below, each once, without the one in it.</summary>

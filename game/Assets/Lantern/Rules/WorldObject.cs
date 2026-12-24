@@ -23,16 +23,22 @@ namespace Lantern.Rules
         /// <summary>What is in it. Null for everything but a chest.</summary>
         public readonly Chest Chest;
 
+        /// <summary>
+        /// The id of the character who placed a chest, or empty. Nobody has any right by it. It is for the day when a
+        /// newer game must build something where the chest stands (decision 60).
+        /// </summary>
+        public readonly Guid PlacedBy;
+
         /// <summary>Only a door opens.</summary>
         public bool IsOpen { get; internal set; }
 
         /// <summary>An object of the World maker's. The height is asked only for a tree.</summary>
-        public WorldObject(ObjectKind kind, Spot spot, int height = 1) : this(kind, spot, null, height) { }
+        public WorldObject(ObjectKind kind, Spot spot, int height = 1) : this(kind, spot, null, height, Guid.Empty) { }
 
         /// <summary>What a player puts down with this Thing.</summary>
-        public WorldObject(Thing thing, Spot spot) : this(KindOf(thing), spot, thing, 1) { }
+        public WorldObject(Thing thing, Spot spot, Guid placedBy = default) : this(KindOf(thing), spot, thing, 1, placedBy) { }
 
-        private WorldObject(ObjectKind kind, Spot spot, Thing thing, int height)
+        private WorldObject(ObjectKind kind, Spot spot, Thing thing, int height, Guid placedBy)
         {
             ObjectType type = ObjectType.Of(kind);
             if (height < 1 || height > HighestTree || kind != ObjectKind.Tree && height != 1)
@@ -42,7 +48,21 @@ namespace Lantern.Rules
             Thing = thing;
             Height = kind == ObjectKind.Tree ? height : type.Height;
             if (kind == ObjectKind.Chest)
+            {
                 Chest = new Chest();
+            }
+        }
+
+        /// <summary>The same, but with a chest that is there already and becomes what its own chest is.</summary>
+        internal WorldObject(WorldObject other, Chest chest)
+        {
+            Kind = other.Kind;
+            Spot = other.Spot;
+            Thing = other.Thing;
+            Height = other.Height;
+            PlacedBy = other.PlacedBy;
+            Chest = chest;
+            Chest.Become(other.Chest);
         }
 
         private static ObjectKind KindOf(Thing thing) => thing == null

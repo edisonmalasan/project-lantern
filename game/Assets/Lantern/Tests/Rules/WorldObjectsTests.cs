@@ -39,6 +39,7 @@ namespace Lantern.Tests.Rules
         [TestCase(ObjectKind.Lamp, 1, 1)]
         [TestCase(ObjectKind.PearlLamp, 1, 1)]
         [TestCase(ObjectKind.DinnerBell, 1, 1)]
+        [TestCase(ObjectKind.Popper, 1, 1)]
         [TestCase(ObjectKind.Workbench, 2, 1)]
         [TestCase(ObjectKind.Table, 2, 1)]
         [TestCase(ObjectKind.Bed, 2, 1)]
@@ -179,8 +180,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void EveryItemThatPlacesAnObjectHasOneAndNoOther()
         {
-            // A Popper goes off; it does not stay. Who builds it says how it lies there (#59).
-            foreach (ItemKind item in Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Where(item => item != ItemKind.Popper))
+            foreach (ItemKind item in Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1))
                 Assert.AreEqual(Item.Of(item).PlacesObject, ObjectType.Of(item) != null, item.ToString());
             foreach (ObjectKind kind in Enum.GetValues(typeof(ObjectKind)).Cast<ObjectKind>().Skip(1))
                 Assert.AreEqual(kind, ObjectType.Of(kind).Kind);

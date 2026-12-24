@@ -40,7 +40,7 @@ namespace Lantern.Rules
 
         private Saving running, waiting;
         private DateTime moment;
-        private byte[] bag, start, visits;
+        private byte[] bag, start, rest;
         private Guid[] ids;
         private bool worldIsSaved, tooEarly;
         private WorldMoment blocks;
@@ -113,7 +113,7 @@ namespace Lantern.Rules
             if (world != null)
             {
                 Saves.RefuseStranger(character, world);
-                visits = world.Visits.Pack();
+                rest = SaveFile.RestOf(world);
                 ids = world.Visits.Ids();
                 blocks = new WorldMoment(world.Packed);
                 start = SaveFile.StartOf(world);
@@ -135,7 +135,7 @@ namespace Lantern.Rules
             {
                 if (world != null)
                 {
-                    saves.WriteDown(world, SaveFile.BodyOf(start, blocks.Pack(), visits), moment);
+                    saves.WriteDown(world, SaveFile.BodyOf(start, blocks.Pack(), rest), moment);
                     worldIsSaved = true;
                 }
                 if (tooEarly)
@@ -166,7 +166,7 @@ namespace Lantern.Rules
             running = null;
             writing = null;
             blocks = null;
-            bag = start = visits = null;
+            bag = start = rest = null;
             ids = null;
             worldIsSaved = false;
         }

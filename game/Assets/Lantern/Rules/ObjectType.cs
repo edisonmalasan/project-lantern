@@ -36,7 +36,9 @@ namespace Lantern.Rules
         LampPost = 22,
         PaperLantern = 23,
         PearlLamp = 24,
-        DinnerBell = 25
+        DinnerBell = 25,
+        /// <summary>Put down first, lit later. What its blast does is not here.</summary>
+        Popper = 26
     }
 
     /// <summary>What an object holds on to. Without it a player's object falls.</summary>

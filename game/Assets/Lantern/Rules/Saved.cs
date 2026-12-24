@@ -75,10 +75,22 @@ namespace Lantern.Rules
         internal readonly PackedWorld Packed;
         public readonly Visits Visits = new Visits();
 
+        /// <summary>All that stands in it and is no Block.</summary>
+        public readonly WorldObjects Objects;
+
+        /// <summary>What the World maker knew as it made it. Null if it did not come from there.</summary>
+        public WorldPlan Plan { get; internal set; }
+
         public SavedWorld(Guid id, string name, World world, long secondsPlayed = 0) : base(id, name, secondsPlayed)
         {
             World = world ?? throw new ArgumentNullException(nameof(world));
             Packed = new PackedWorld(world);
+            Objects = new WorldObjects(world);
+        }
+
+        /// <summary>A brand new World, with all that the World maker strewed.</summary>
+        public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
+        {
         }
     }
 

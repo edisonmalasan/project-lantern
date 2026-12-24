@@ -17,6 +17,7 @@ namespace Lantern.Rules
     /// So a game can tell a newer file from a damaged one without reading the rest.
     /// To add something, write it at the end under the next version and go on reading the older ones as "has none of it".
     /// Version 2 has the visits: in a World everybody who was there, in a character the last one.
+    /// Version 3 has, in a World, all its objects with what is in the chests, and the World maker's Plan.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -106,7 +107,7 @@ namespace Lantern.Rules
             if (it is SavedWorld world)
             {
                 world.Packed.Renew();
-                return BodyOf(StartOf(world), world.Packed, world.Visits.Pack());
+                return BodyOf(StartOf(world), world.Packed, RestOf(world));
             }
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes, Encoding.UTF8);
@@ -118,8 +119,8 @@ namespace Lantern.Rules
             return bytes.ToArray();
         }
 
-        /// <summary>The same for a World whose Chunks and visits are packed already. On any thread.</summary>
-        public static byte[] BodyOf(byte[] start, PackedWorld packed, byte[] visits)
+        /// <summary>The same for a World whose Chunks are packed already, with what RestOf gave. On any thread.</summary>
+        public static byte[] BodyOf(byte[] start, PackedWorld packed, byte[] rest)
         {
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes, Encoding.UTF8);
@@ -128,7 +129,19 @@ namespace Lantern.Rules
             writer.Write((ushort)packed.World.Height);
             foreach (byte[] chunk in packed.Chunks)
                 WritePart(writer, chunk);
-            writer.Write(visits);
+            writer.Write(rest);
+            return bytes.ToArray();
+        }
+
+        /// <summary>
+        /// All of a World but its Blocks, as it is now: the visits, the objects and the Plan. It must be of the same
+        /// moment as the Blocks, or something could be both in a chest and in a bag.
+        /// </summary>
+        public static byte[] RestOf(SavedWorld world)
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes, Encoding.UTF8);
+            writer.Write(world.Visits.Pack());
             return bytes.ToArray();
         }
 
@@ -218,6 +231,15 @@ namespace Lantern.Rules
             }
             if (version >= 2)
                 saved.Visits.Read(reader);
+            if (version >= 3)
+            {
+                saved.Objects.ReadAll(reader);
+                byte plan = reader.ReadByte();
+                if (plan > 1)
+                    throw new InvalidDataException($"The Plan is written in a way this game does not know: {plan}.");
+                if (plan == 1)
+                    saved.Plan = WorldPlan.Read(reader, width);
+            }
             return saved;
         }
 
