@@ -135,6 +135,8 @@ namespace Lantern.Rules
         /// larger stack. A test says so if you forget.
         /// 2 is shared: the Items of the first World (#45) and what the World maker brings (#46) both made it 2, and no
         /// player ever had either. Whoever is merged second keeps 2 and joins the lists in SavesTests.
+        /// 3: the lands of fixed places (#66). The branches of the Doorknocker (#54) have 3 as well. Whoever is merged second
+        /// keeps 3 and joins the lists if no player has had a game with 3 yet, and otherwise takes 4.
         /// </summary>
         public const ushort KnownKinds = 3;
 
