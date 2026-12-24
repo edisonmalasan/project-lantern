@@ -126,17 +126,19 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, Place(world, new Spot(12, 11), others: new[] { new Body(x, y, 0.8f, 0.8f) }));
         }
 
-        // Today's players are square; a Mob need not be. Both stand with their middle at 11.5, 11.7.
+        // Today's players are square; a Mob need not be. Both have their middle at 11.5, 11.5, in the Spot (11, 11).
         [TestCase(0.8f, 1.6f, 11, 10, Refusal.SomebodyThere, TestName = "ATallBodyReachesDown")]
+        [TestCase(0.8f, 1.6f, 11, 12, Refusal.SomebodyThere, TestName = "ATallBodyReachesUp")]
         [TestCase(0.8f, 1.6f, 12, 11, Refusal.None, TestName = "ATallBodyDoesNotReachAside")]
         [TestCase(1.6f, 0.8f, 11, 10, Refusal.None, TestName = "AWideBodyDoesNotReachDown")]
+        [TestCase(1.6f, 0.8f, 11, 12, Refusal.None, TestName = "AWideBodyDoesNotReachUp")]
         [TestCase(1.6f, 0.8f, 12, 11, Refusal.SomebodyThere, TestName = "AWideBodyReachesAside")]
         public void ABodyIsAsWideAndAsTallAsItSays(float width, float height, int x, int y, Refusal expected)
         {
             World world = Floor();
-            world[new Spot(13, 11)] = new Block(BlockKind.Stone);
+            world[new Spot(13, 11)] = world[new Spot(11, 13)] = new Block(BlockKind.Stone);
 
-            Assert.AreEqual(expected, Place(world, new Spot(x, y), others: new[] { new Body(11.5f, 11.7f, width, height) }));
+            Assert.AreEqual(expected, Place(world, new Spot(x, y), others: new[] { new Body(11.5f, 11.5f, width, height) }));
         }
 
         [Test]
