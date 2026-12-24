@@ -417,10 +417,15 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why);
             }
             // A tree of the first Chunk where the pot of the one above it is.
-            byte[] tree = Written(1, Tree, 1, 31, 3, 0);
-            byte[] treePart = new byte[4].Concat(BitConverter.GetBytes(tree.Length)).Concat(tree).ToArray();
-            disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(treePart).Concat(Part(Above)).Append((byte)0));
+            IEnumerable<byte> FirstPart(byte[] packed) => new byte[4].Concat(BitConverter.GetBytes(packed.Length)).Concat(packed);
+            disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(FirstPart(Written(1, Tree, 1, 31, 3, 0))).Concat(Part(Above)).Append((byte)0));
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "in each other's way");
+            // The first Chunk twice, though there is room for both pots.
+            disk.Files[Name] = Closed(start.Concat(BitConverter.GetBytes(2)).Concat(Part(First)).Concat(FirstPart(Written(1, Pot, 5, 1, 1, 0))).Append((byte)0));
+            Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "twice");
+            // Nothing follows this number, so nothing else can be wrong.
+            disk.Files[Name] = Closed(start.Concat(End(1, Above).SkipLast(1)).Append((byte)2));
+            Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => new Saves(disk).OpenWorld(Id)).Why, "a Plan of another kind");
 
             disk.Files[Name] = Closed(start.Concat(End(1, Above)));
             Assert.AreEqual(new Spot(1, 33), new Saves(disk).OpenWorld(Id).It.Objects.All.Single().Spot);
