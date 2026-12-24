@@ -138,7 +138,7 @@ new = 'moving.Count'
 name = "only this stack counts"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '.Where(place => bag[place].Thing == thing)'
-new = '.Where(place => place == bagPlace)'
+new = '.Where(place => bag[place].Thing == thing).Take(1)'
 
 [[break]]
 name = "what is answered still moves"
@@ -397,7 +397,9 @@ file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = '''
                 loose.Remove(id);
 '''
-new = ''
+new = '''
+                loose.Remove(~id);
+'''
 
 [[break]]
 name = "a saved visit is not heard"
