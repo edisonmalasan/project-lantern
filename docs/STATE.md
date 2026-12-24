@@ -31,7 +31,8 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
 | #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. Merge when its list 51571262160 (173 entries) is counted; the rules are green |
 | #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's notes on #61 |
-| Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | In work |
+| #67 the Bright and the Dim (2A), rules only | Extra worker, Mobs | `feat/bright-and-dim` e7dd9cf | Rules green, 24 of 24 noticed; with QA. Saving and sending the hour comes after #61 |
+| #68 attacks that any Mob can use | Extra worker, Mobs | `feat/mob-attacks` | Next; the first new Mobs wait for the user's yes on the lands |
 
 ### In work, and first in line: variety as Terraria has it
 
