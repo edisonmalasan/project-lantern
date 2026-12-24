@@ -90,10 +90,11 @@ namespace Lantern.Tests.Rules
                 AssertTheSame(reed);
             }
 
-            host.BossFills(Uncle.Number, new Area(163, Ground, 2, 1));
+            host.BossFills(Uncle.Number, new Area(162, Ground, 3, 1));
+            AssertPlaces(Refusal.SomebodyThere, 162);
             AssertPlaces(Refusal.SomebodyThere, 163);
             AssertPlaces(Refusal.SomebodyThere, 164);
-            AssertPlaces(Refusal.None, 162);
+            AssertPlaces(Refusal.None, 161);
             host.SetBoss(host.BossNow(Uncle.Number).Value.In(BossPhase.Beaten, now));
             AssertPlaces(Refusal.None, 163);
         }
