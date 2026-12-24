@@ -14,7 +14,7 @@ namespace Lantern.Rules
             new BlockType(BlockKind.None, '.', Ground.Air, null, letsLightThrough: true),
             new BlockType(BlockKind.Frame, 'E', Ground.Shell, null),
             new BlockType(BlockKind.Stone, '#', Ground.Firm, 1, ItemKind.Stone, isNatural: true),
-            new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true),
+            new BlockType(BlockKind.Rubble, 'r', Ground.Loose, 1, ItemKind.Rubble, isNatural: true, falls: true),
             new BlockType(BlockKind.Silt, 's', Ground.Loose, 1, ItemKind.Silt, isNatural: true),
             new BlockType(BlockKind.Timber, 't', Ground.Firm, 1, ItemKind.Timber, ItemKind.Platform),
             new BlockType(BlockKind.BrassOre, 'v', Ground.Firm, 1, ItemKind.BrassOre, isNatural: true),
@@ -45,11 +45,14 @@ namespace Lantern.Rules
         /// <summary>It takes no more light than air does.</summary>
         public readonly bool LetsLightThrough;
 
+        /// <summary>It comes down when the Spot under it becomes empty (LooseGround).</summary>
+        public readonly bool Falls;
+
         /// <summary>The ground itself and what lies in it, whose corners the World maker cuts off.</summary>
         public readonly bool IsNatural;
 
         private BlockType(BlockKind kind, char letter, Ground ground, int? hardness, ItemKind gives = ItemKind.None,
-            ItemKind givesAsPlatform = ItemKind.None, bool letsLightThrough = false, bool isNatural = false)
+            ItemKind givesAsPlatform = ItemKind.None, bool letsLightThrough = false, bool isNatural = false, bool falls = false)
         {
             Kind = kind;
             Letter = letter;
@@ -59,6 +62,7 @@ namespace Lantern.Rules
             GivesAsPlatform = givesAsPlatform;
             LetsLightThrough = letsLightThrough;
             IsNatural = isNatural;
+            Falls = falls;
         }
 
         internal static bool IsKnown(BlockKind kind) => (int)kind < all.Length;
