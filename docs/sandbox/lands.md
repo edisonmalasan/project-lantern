@@ -115,11 +115,11 @@ Terraria has none of these. Each has **one thing you do there with your feet or 
 
 | Creature | When | Moves | The strange idea, and what you do about it |
 |---|---|---|---|
-| **Squeeze Ox** | day | walk | Its body is an accordion. It stretches until it is three times as long and claps together with a blast from both nostrils. Stretched out, all its soft folds lie open |
-| **Clash** | day | walk | Two brass plates on short legs that long for each other. They walk far apart and run together, and you are in between. Step out, and they are stunned by their own noise |
+| **Squeeze Ox** | day | walk | An ox whose hide lies in deep folds. It breathes in until it is three times as long, and claps together with a blast from both nostrils. Stretched out, all its soft folds lie open |
+| **Clash** | day | walk | Two heavy animals with foreheads flat as shields, and they long for each other. They graze far apart and run together, and you are in between. Step out, and they are stunned by their own noise |
 | **The Long Rest** | night | float | A black sign that hangs in the air like a hole in the music. **Round it there is no sound at all,** also no warning you could hear. It is slow; whatever hides in its silence is not |
-| **Cello Hopper** | night | hop | A grasshopper whose body is a cello and whose leg is the bow. Its notes are long lines that fly slowly. They cut, and for a moment you can walk on them |
-| **Pipe Choir** | below | mouth | A round head in each pipe of a wall, and each can sing only one note. Hit them in the order of the tune you have been hearing all the time, and the wall opens |
+| **Cello Hopper** | night | hop | A grasshopper as large as a cow, hollow and brown, that draws one hind leg over its flank. Its notes are long lines that fly slowly. They cut, and for a moment you can walk on them |
+| **Pipe Choir** | below | mouth | A bird nests in each pipe of a wall, and each can sing only one note. Hit them in the order of the tune you have been hearing all the time, and the wall opens |
 | **The Tune in Your Head** | rare | – | There is nothing to see. A tune goes with you. Play it on the harp strings by walking over them, and it shows itself, delighted, and leads you to a find |
 | **The Tuner** (mini boss) | – | walk | A long figure with a tuning fork for a head, who finds everything out of tune, you most of all. **His own move: he strikes his fork, and all ground of one kind hums and gives way.** Hold the fork with the thread, and he only shakes himself |
 
@@ -143,12 +143,12 @@ Terraria has none of these. Each has **one thing you do there with your feet or 
 
 | Creature | When | Moves | The strange idea, and what you do about it |
 |---|---|---|---|
-| **Iron Fleece** | day | walk | It has no body. A stone rolls along, and black iron sand stands round it in long spines, in the shape of whatever it wants to be. Touch it with the other charge, and all the spines lie down flat |
-| **Weather Hen** | day | hop | A rusty hen from a roof, still on her pole. She points to where the next lightning strikes. Turn her with the thread, and it strikes there instead |
+| **Iron Fleece** | day | walk | A naked grey animal that wears the ground: black iron sand stands round it in long spines, in the shape of whatever it wants to be. Touch it with the other charge, and all the spines lie down flat |
+| **Weather Hen** | day | hop | A heavy black bird with one long feather on her head, and it bends to where the next lightning strikes. Turn her with the thread, and it strikes there instead |
 | **Curious Ball** | night | float | A ball of lightning that behaves like a puppy. It goes through walls, comes close and sniffs. Run, and it wants to play, and that hurts. Stand still, and it loses interest |
 | **Thunder Strider** | night | walk | A little cloud, high up, on two legs of lightning. Each step is a strike, and between two steps it has no legs. You see where it will put its foot. Its cloud is soft and quite unprotected |
-| **Strike Glass** | below | root | Lightning that went into the ground and stayed there as glass. It grows by a branch with each thunderclap, always towards you. It breaks at one blow, into two |
-| **Lost Compass** | rare | walk | It runs on two thin legs and its needle always points to the nearest find. When it is afraid of you, the needle spins. Go slowly |
+| **Strike Glass** | below | root | A plant that lives on lightning, clear as glass, with its roots where the bolts end. It grows by a branch with each thunderclap, always towards you. It breaks at one blow, into two |
+| **Needle Beetle** | rare | walk | A beetle whose long horn always points to the nearest find. When it is afraid of you, it turns round and round. Go slowly |
 | **Everything Sticks** (mini boss) | – | roll | A lodestone as big as a cart, and every piece of iron in the land hangs on it: ploughs, pans, a gate, a bed with somebody's blanket. **Its own move: it turns the charge of all the ground at once,** and what held you throws you. Knock pieces off, and it has less to throw |
 
 **The boss, After the Flash.** A hound of lightning, as tall as the screen. **It is only there at the moment it strikes.** Then it is gone, and where it stood remains its picture in glass, in full leap, with its claws exactly where they were. So each strike leaves a statue: to climb on, to hide behind, and to read, for the next pose follows from the last like the pages of a flip book. It can only come down where iron stands in the ground. One player plants the iron, and so decides where the hound must stand; the other waits there. *It changes:* the valley fills with its own statues, until it has no more room to leap. **The end:** it strikes once more, small, and there sits a glass puppy. It wags. Somebody has to polish it.
@@ -249,9 +249,9 @@ The page of sketches the user saw has the old names.
 | The White Court | **The White Stage** | There is a Toad Court already, and it is a theatre |
 | Her Heaviness | **The Carried Queen** | Laughs at her weight. The new one hints how to beat her |
 | Contrary | **Crosswind** | Hard to understand alone |
-| Toad Idol, Rain Singer | **Toad Spout, Croaker** | Recalled real peoples |
+| Toad Idol, Rain Singer | **Toad Spout, Water Ox** | Recalled real peoples |
 | Drowned Sailor, Frozen Traveller, Ash Family | **Bone Sailor, Warm-Hearted, Supper Imps** | They were people who had died. The way they fight stays |
-| Gulp (the monster), Gulper Gull | **Walking Belly, Bucket Gull** | Gulp is the slimes' name now |
+| Gulp (the monster), Gulper Gull | **Walking Belly, Long Swallow** | Gulp is the slimes' name now |
 
 **Searched** by the Writer (exact names, on 20 wikis, in the text of Terraria's wiki and on Steam): all lands, all bosses and their new names; The Hurry in an earlier round. **Not searched:** the new names in the last three rows, Frost Gulp, Lucky Gulp, all other Mobs, all weapons. No pictures were compared, and it is no legal check.
 
@@ -287,7 +287,7 @@ The page of sketches the user saw has the old names.
 | **Seven Coats** | day | a drift, and somebody | walk | A running snowdrift with ears, and on it a heap of coats with a lance. Each hit knocks one coat off | new |
 | **Still Coming** | night | an avalanche | walk | Pushes two snowballs that grow as it walks. **A thrown one stays as a step** for 10 seconds | 12 |
 | **Warm-Hearted** | night | snowman and stove | walk | Throws coals from the stove in his belly. Patches himself from the snow round him: dig it away | new |
-| **Open Window** | night | a flown window | fly | No eyes, no light: you see its panes glide over the snow. Pull its curtain, and it bangs shut | new |
+| **Nine Breaths** | night | beast | dig | Nine small clouds of breath rise from the snow, and it is one animal. When all stop at once, it is under you | new |
 | **Icicle Bat** | below | animal and umbrella | fly | An icicle that drops and sticks. While it sticks it is a hook and a step | new |
 | **The Snorer** | below | a sleeper in a snowball | roll | Rolls, grows, hops off walls. Stop it softly, or it wakes | 19 |
 | **Saw Pike** | below | fish | swim | Saws a circle round you through the ice | 11 |
@@ -297,20 +297,20 @@ The page of sketches the user saw has the old names.
 
 ### The Singing Dunes
 
-**What each of them is: [the creatures of the Singing Dunes](creatures-dunes.md).** Its mini boss, Old Sandglass, is a walking hourglass that turns over, and everything falls up.
+**What each of them is: [the creatures of the Singing Dunes](creatures-dunes.md).** Its mini boss, Old Sandglass, is an animal of glass and sand with a leg at each corner: it turns over, and everything falls up.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
 | **Sand Gulp** | day | slime | hop | A sandcastle. Falls apart when hit; its flag travels to where it comes up | new |
-| **Parasol Vulture** | day | bird and sunshade | fly | Waits shut on a bone. **Opens only when you are hurt,** and comes down in its own shadow | new |
+| **Kind Shade** | day | bird | walk, fly | Comes **only when you are hurt,** and stands over you. Its shade is cool. Then it folds | new |
 | **Small Town** | day | animal and houses | walk | A scorpion under a small sandstone town. Its tail draws a line that bursts up. Its roofs are steps | 23 |
 | **Nobody's Tracks** | night | paw prints | walk | Three trails run at you and nobody is in them. The sand shows them only in the leap. **They cannot cross stone** | new |
 | **Pantomime Camel** | night | two people | walk | Two robbers in one camel throw a noose, and pull in two directions | new |
-| **Last Row** | below | insect and theatre | root | Sits on the stage of a sunken theatre. The sand carries you down to it; the seats do not slide | new |
-| **Jar Eel** | below | serpent of jars | worm | Eight jars swim through the sand, each with something else in it. Stone stops it | new |
+| **Dry Well** | below | insect | root | Water glitters at the bottom of the sand funnel. It is its eye, and the funnel is its throat | new |
+| **Glassmaker** | below | serpent | worm | So hot that the sand melts behind it. Its glass arches carry you. Stone stops it | new |
 | **Loose End** | below | bandage and lizard | walk | Bandage wound round nothing. **Pull its loose end with the thread** and it spins | new |
 | **Wall Picture** | below | a painting | climb | Follows you flat along the painted wall, and peels off to bite | new |
-| **Which Jar?** | below | animal and jars | mouth | Plays the shell game with six jars. Watch the lid that rattles | 3 |
+| **Which End?** | below | beast | mouth | Two heads look out of two holes. One of them is its tail. The real one blinks | 3 |
 | **Dust Devil** | weather: storm | wind and what is in it | float | Draws you in and throws you up. Throw something in and it chokes. There is a goat in it | 26 |
 | **Four-Hump** | rare | a caravan grown together | walk | Its humps are lit tents. Walk beside it to its water, and it kneels | new |
 | **Creased One** | after, below | magical being | float | Grants you the opposite of what you did last. Folded too long; its creases are its weak place | new |
@@ -318,17 +318,17 @@ The page of sketches the user saw has the old names.
 
 ### The Two Shores
 
-**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-two-shores).** Mini boss: Ship in a Bottle.
+**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-two-shores).** Mini boss: Out Goes the Tide.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **First Fiddle** | day | a violin, a crab | walk | A violin was washed ashore, and a crab has moved in and learned it | new |
-| **Bucket Gull** | day | a pail that flies | fly | A tin pail with sailcloth wings collects your lunch | new |
-| **Big Top** | below (water) | jellyfish | float | A circus tent drifts through the sea, and inside there is a show | new |
-| **Loose Reef** | below (water) | a piece of reef | swim | A piece of the reef has had enough of lying still | new |
+| **Hanger-On** | day | sea creature | walk | A claw as high as a door walks along the beach, and a small crab hangs on behind | new |
+| **Long Swallow** | day | bird | fly | It swallows your lunch whole, and you see it wander down the neck | new |
+| **Standing Rain** | below (water) | sea creature | float | On a calm sea hundreds of threads stand up into the air, like rain that falls the wrong way | new |
+| **Loose Reef** | below (water) | sea creature | swim | A piece of the reef has had enough of lying still | new |
 | **Bone Sailor** | night | undead | walk | A very old skeleton looks for his ship, and is wearing it | 8 |
-| **Stage Fright** | night (water) | an ink bottle with arms | swim | A small bottle of ink pretends to be something terrible | new |
-| **Small Island** | rare | an island | walk | An island with one palm goes for a walk, and its castaway does not know it | new |
+| **Stage Fright** | night (water) | sea creature | swim | A small squid paints something terrible in the water and hides behind it | new |
+| **Small Island** | rare | beast | swim | An animal so old that an island has grown on it, with trees and somebody's fireplace | new |
 | **Sea Raiders** | after | people | walk | They steal your furniture and wear it at once | new |
 | **Nice and Warm** | after, below | fish | swim | Deep down stands a little lit house, and the door is open | new |
 
@@ -339,34 +339,34 @@ The page of sketches the user saw has the old names.
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
 | **Leaf Gulp** | day | slime | hop | It has swallowed a greenhouse, and the greenhouse is winning | new |
-| **Dish of the Day** | day | plant | root | It lays a table for you, and you are the meal | new |
-| **Many Hands** | day | plants | climb | Lianas with hands catch what you throw, and throw it back | new |
-| **Ripe Swarm** | night | fruit | fly | The fruit of the forest is ripe and will not wait to be picked | new |
-| **Hammock** | night | a hammock | climb | It hangs between two trees and looks so comfortable | new |
-| **Five in a Pod** | night | plant | walk | A pod with five peas in it, and each has its own opinion | new |
-| **Wild Rose** | below | flower | fly | A rose with a temper and nothing to sit on | new |
-| **Nut Jaw** | below (water) | fish | swim | A fish whose head is a nutcracker | 11 |
-| **Potter's Wheel** | below | animal of clay | roll | A tortoise of wet clay spins, and is another pot every time | 1 |
-| **Pan Pipes** | below | plant | root | Reeds in the wall play a tune, and every note is a seed | 13 |
+| **Second Taste** | day | plant or fungus | root | A fern unrolls over the path and touches you, very lightly. That was the first taste | new |
+| **Three Arms** | day | beast | climb | A troop without legs hangs in a chain, each on the next, and throws back whatever you throw | new |
+| **Ripe Swarm** | night | beast | fly | What hangs in the tree as ripe fruit opens its wings at dusk | new |
+| **Forty Eyes** | night | beast | climb | The spots on its flank are eyes, and they open one after another | new |
+| **Five in a Pod** | night | plant or fungus | walk | A pod with five peas in it, and each has its own opinion | new |
+| **Wild Rose** | below | insect | fly | A wasp so like a rose that bees sit down on it | new |
+| **Branch Fish** | below (water) | fish | climb | Shoals leap out of the river into the trees and hang there, waiting | 11 |
+| **Potter's Wheel** | below | thing come alive | roll | Wet clay on four feet spins, and is another pot every time | 1 |
+| **Pan Pipes** | below | plant or fungus | root | Reeds in the wall play a tune, and every note is a seed | 13 |
 | **Lost Explorer** | rare, night | undead | walk | A skeleton with a map, and a bird that lives in him reads it out wrongly | 7 |
-| **Bouquet** | after | plant | climb | Somebody brings you a huge bouquet, and there is nobody behind it | new |
-| **Family Portrait** | after, below | insect | fly | On its wings are the pictures of all of you, and they step out | new |
+| **Borrowed Legs** | after | plant or fungus | walk | An orchid has grown through an old skeleton and walks it | new |
+| **Familiar Wings** | after, below | insect | fly | Its wings show whoever it saw last, and at a distance you wave back | new |
 
 ### The Bad Orchard
 
-**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-bad-orchard).** Mini boss: The Big Cask.
+**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-bad-orchard).** Mini boss: The Grafter.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **House Hunter** | day | insect in an apple | worm | A maggot lives in an apple with gnawed windows and is always looking for something larger | new |
-| **Flying Keg** | day | a small barrel | fly | A keg of cider has got wings and has had some of it | new |
-| **Windfall** | day | a heap of apples | walk | A thousand fallen apples once saw a pig and thought: like that | 22 |
-| **Half a Sock** | night | insect and wool | climb | It lets itself down on its thread and is always knitting | 21 |
+| **House Hunter** | day | insect | worm | A maggot lives in its apple, and when it has eaten that up it needs another, quickly | new |
+| **Cider Wasp** | day | insect | fly | Its belly is one great clear drop of cider, ten times as large as the wasp | new |
+| **Windfall** | day | beast | walk | It has eaten nothing but fallen apples all its life, and is as heavy as a house | 22 |
+| **Wool Gatherer** | night | insect | climb | A flock of white wool hangs in the tree, and it has feet | 21 |
 | **Rotten Gulp** | night | slime | hop | It has swallowed one huge apple, and the apple's tenant came too | new |
-| **Slept In** | below | mould | walk | The mould has put on a nightshirt that lay about, and walks in its sleep | new |
-| **Prize Pumpkin** | rare | plant | root | Enormous, perfect, and it wants to be carried to the scales | new |
-| **Fruit Bowl** | after | a bowl that flies | fly | A bowl of fruit goes round, and what falls out hatches | new |
-| **Long Peel** | after, below | one apple peel | worm | Somebody peeled an apple in one single piece, and it has got away | new |
+| **Hollow Sleeper** | below | plant or fungus | walk | Mould grew round a sleeping deer. The deer got up one day and went. The mould got up too | new |
+| **Prize Pumpkin** | rare | plant or fungus | root | Enormous, perfect, and it wants to be carried to the scales | new |
+| **Pearl Mother** | after | insect | fly | A fly as large as a sheep carries her eggs on her back, clear as pearls, and in each one something turns round and looks at you | new |
+| **Both Ends** | after, below | worm | worm | A worm with a head at each end, and they are not of one mind | new |
 
 ### The Throat
 
@@ -374,32 +374,32 @@ The page of sketches the user saw has the old names.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **False Teeth** | day | a set of teeth | fly | Somebody's false teeth have learned to flutter | new |
-| **Warm Welcome** | day | tongue | root | A long soft carpet rolls itself out for you | new |
-| **Walking Belly** | day | a stomach | hop | It swallows you whole, and somebody has furnished it | new |
-| **Bad Hair** | night | a wig | climb | A lock of hair on the wall waits until something warm goes by | new |
-| **Follower** | night | the dark | walk | It moves only outside your Light, and in it, it looks like you, almost | 18 |
-| **Night Nurses** | below | cells | float | Round pale things come to where you were hurt and tuck you in | new |
-| **Lamp Sucker** | below (water) | animal | swim | It drinks Light, and you see it wander through its belly | new |
-| **Milk Tooth** | rare | a tooth | walk | Tiny, wobbly, embarrassed | new |
-| **Hiccup** | after | a knot | hop | Every hiccup of the ground throws it, and you, and it has learned to use that | new |
+| **Jaw Bird** | day | bird | fly | Birds clean the great teeth here, and they are nearly all beak | new |
+| **Floor Tongue** | day | beast | root | You have been walking on it for some time | new |
+| **Walking Belly** | day | beast | hop | It swallows you whole, and you fight on from inside | new |
+| **Leaning Hair** | night | beast | climb | All the hair on the wall leans towards you as you pass. One patch comes along | new |
+| **Follower** | night | elemental | walk | It moves only outside your Light, and in it, it looks like you, almost | 18 |
+| **Pale Cells** | below | slime | float | Round pale things come to wherever something is hurt, and close it in | new |
+| **Lamp Sucker** | below (water) | worm | swim | It drinks Light, and you see it wander through its belly | new |
+| **Milk Tooth** | rare | thing come alive | walk | Tiny, wobbly, embarrassed | new |
+| **Hiccup** | after | beast | hop | Every hiccup of the ground throws it, and you, and it has learned to use that | new |
 
 ### The Hurry
 
-**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-hurry).** Mini boss: The Finishing Line.
+**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-hurry).** Mini boss: Last One In.
 
 All of it comes after the Turning Point.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **Off the Carousel** | day | a carousel horse | walk | A glass colt has torn itself off its carousel and still goes up and down | 1 |
-| **Pinch of Sugar** | day | a sugar bowl | fly | A sugar bowl flies by, laughs, and you jump twice as high, whether you want to or not | new |
+| **Lifelong Colt** | day | beast | walk | It lives its whole life in one gallop: it starts as a foal, passes you as a stallion and comes to a stop old and white | 1 |
+| **Quicker Than You** | day | people | fly | You hear laughing before it comes and after it has gone; what is in between you see only when it is tired | new |
 | **Soap Gulp** | weather: rain | slime | hop | It has swallowed a bath, and somebody is still in it | new |
-| **Moon Snail** | night | animal | float | Its house is a small moon, and somebody is at home | new |
-| **Opera Glass** | night | a fan | walk | A lace fan opens, and from each fold somebody looks at you | new |
-| **Echo** | below | light | walk | It does your last move once more, against you | 17 |
-| **Show-Off** | below | a mirror | hop | It shows what stands behind you, and once in a while something really does | new |
-| **Shy Wish** | rare | magical being | walk | Three lights under a veil on very thin legs | new |
+| **Moon Snail** | night | beast | float | The only one here that has time: where it has crawled, everything goes slowly | new |
+| **Watching Tail** | night | bird | walk | It opens its tail, and every eye in it is a real one | new |
+| **Echo** | below | magical being | walk | It does your last move once more, against you | 17 |
+| **Show-Off** | below | thing come alive | hop | It shows what stands behind you, and once in a while something really does | new |
+| **Shy Wish** | rare | beast | walk | Three lights under a veil on very thin legs | new |
 
 ### The Lampcaps
 
@@ -407,14 +407,14 @@ All of it comes after the Turning Point.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **Button Boys** | day | fungus | walk | One runs away from you; ten climb on each other's shoulders and are somebody | new |
-| **Held Breath** | day | fungus | root | It holds its breath when you come, and cannot do that for long | new |
-| **Standard Lamp** | night | a lamp with claws | walk | The floor lamp in the corner has claws under its shade | new |
-| **Clap Caps** | night | two caps | fly | Two mushroom caps clap together, and that is how they fly | new |
-| **Party Line** | below | fungus threads | climb | A net of white threads runs along the wall and tells the others what you do | 2 |
-| **Lights Out** | below (water) | fish | swim | A fish switches off its light just before it bites | new |
-| **Truffle** | rare | a truffle | walk | It looks for what is buried, because it was buried itself | new |
-| **Old Cap** | after | fungus giant | walk | Everybody lives on his hat | new |
+| **Button Boys** | day | plant or fungus | walk | One runs away from you; ten climb on each other's shoulders and are somebody | new |
+| **Held Breath** | day | plant or fungus | root | It holds its breath when you come, and cannot do that for long | new |
+| **Garden Beetle** | night | insect | walk | A beetle that keeps a garden: shining caps on its back, and it feeds them | new |
+| **Spore Bat** | night | beast | fly | Under its wings it has gills like a mushroom, and out of them it snows | new |
+| **Whispering Threads** | below | plant or fungus | climb | White threads run along every wall, and what one of them has felt, all know | 2 |
+| **Lights Out** | below (water) | fish | swim | The lake is full of soft lights. One after another goes out, towards you | new |
+| **Truffle** | rare | beast | walk | It looks for what is buried, because it was born down there | new |
+| **Old Cap** | after | giant | walk | He is as large as a hill, and a village lives on his hat | new |
 
 ### The Locked Library
 
@@ -425,17 +425,17 @@ There is no day or night in it. "Later" is after Late Bloomer, when the night sh
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
 | **Freshman** | below | undead | walk | A pile of books on two thin legs | new |
-| **Candle Wizard** | below | a candle | float | He is the candle: each spell makes him shorter | new |
-| **Biting Book** | below | a book | fly | It snaps, and what it does depends on what it is about | new |
-| **Paper Clerk** | below | paper | walk | Folds itself into whatever the form requires | new |
-| **Over Your Shoulder** | below | a lamp | root | It likes to read what you are doing | new |
-| **Rolling Ladder** | below | a ladder | walk | It runs along its rail with somebody at the top who wants to get off | 10 |
+| **Candle Wizard** | below | people | float | Each spell burns him down a little | new |
+| **Biting Book** | below | thing come alive | fly | It snaps, and what it does depends on what it is about | new |
+| **Bookworm** | below | worm | worm | It has eaten so many words that you can read it | new |
+| **Over Your Shoulder** | below | beast | climb | Something very quiet with a very long neck reads what you are doing | new |
+| **The Index** | below | insect | climb | A spider with legs as long as shelves puts everything back where it belongs. You are in the wrong place | 10 |
 | **Ink Gulp** | below | slime | hop | It has swallowed an inkwell, and the quill writes down what it is going to do | new |
-| **Hush-Hush** | rare | dust | float | One raised finger, as tall as you, and dust | new |
-| **Professor of Fire** | later | a blackboard | float | He explains it first, neatly, in chalk, and then it burns | new |
-| **Red Pencil** | later | pens and pencils | walk | He answers every blow with the right one, and notes your mistake | new |
+| **Hush-Hush** | rare | insect | fly | A grey moth as wide as the hall. Under its wings there is no sound | new |
+| **Professor of Fire** | later | people | walk | He explains it first, neatly, in chalk, and then it burns | new |
+| **Four Lessons** | later | people | walk | An old gentleman with four arms: in one a foil, in three the books he learned it from | new |
 | **Straight Line** | later | undead | walk | Lies on the highest shelf and rules a line first | new |
-| **Suit of Armour** | later | armour | walk | Throws its own head, and then looks for it | new |
+| **Suit of Armour** | later | thing come alive | walk | Throws its own head, and then looks for it | new |
 
 ### The Toad Court
 
@@ -447,10 +447,10 @@ There is no day or night in it. "Later" is after Late Bloomer, when the night sh
 |---|---|---|---|---|---|
 | **Pike Toad** | day | people | hop | Leaps very high and comes down on a lily leaf, opened like a sunshade | new |
 | **Drummer Toad** | day | people | walk | He is the drum | new |
-| **Croaker** | night | people | walk | With each croak the water in the room rises by one step | new |
-| **Spout Snake** | below | water | fly | A snake of living water leaps from one spout into the next | new |
-| **Wall Faces** | below | carved stone | mouth | A row of stone faces, each in another mood, spits seeds | 3 |
-| **Clay Newt** | below | clay | walk | Broken, it puts itself together again, never quite the same | new |
+| **Water Ox** | night | beast | walk | The toads' ox carries the water of the whole court in its throat | new |
+| **Spout Snake** | below | elemental | fly | A snake of living water leaps from one spout into the next | new |
+| **Wall Faces** | below | thing come alive | mouth | A row of stone faces, each in another mood, spits seeds | 3 |
+| **Kept Dragonfly** | below | insect | fly | The toads keep a dragonfly as others keep a hawk, and it is as long as a boat | new |
 | **Tadpole Prince** | rare | people | swim | Lost, and very polite about it | new |
 
 ### The Low Fires
@@ -459,45 +459,45 @@ There is no day or night in it. "Later" is after Late Bloomer, when the night sh
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **Bellows** | below | bellows | fly | A pair of bellows flaps through the smoke and blows sparks | new |
+| **Real Firefly** | below | insect | fly | Its belly is not light. It is fire | new |
 | **Hot Gulp** | below | slime | hop | It has swallowed the soup, with the pot | new |
-| **Match Match Imp** | below | a match | climb | A match with a temper. It strikes itself | new |
+| **Two-Mouthed Imp** | below | demon | climb | One mouth laughs at you, and the other, in its belly, spits fire | new |
 | **The Cook** | below | demon | walk | He tastes, shakes his head, and pours it over you | 20 |
-| **Chain of Fire** | below | links of iron | worm | A chain that never cooled leaps from river to river | new |
-| **Kiln on Hooves** | below | a kiln | walk | A brick oven is in a hurry | 1 |
-| **Supper Imps** | below | demons | walk | Three at supper in a house without a roof. They do not look up | new |
-| **Bed Warmer** | rare | a copper pan | walk | A long-handled pan sleeps in the fire and lets you ride | 10 |
-| **Small Print** | after | a contract | fly | The contract itself comes flying, forty pages long | new |
+| **Slag Serpent** | below | serpent | worm | Its skin turns to rock in the air, and with every leap it breaks out of it anew | new |
+| **Ring-Horn** | below | demon | walk | Its two horns have grown together into one ring, and through that it looks at you | 1 |
+| **Supper Imps** | below | demon | walk | Three at supper in a house without a roof. They do not look up | new |
+| **Always Cold** | rare | beast | walk | It lives in the fire and freezes all the same | 10 |
+| **Signed Skin** | after | demon | fly | Tall, thin, very polite, and written on it from head to foot are the names of all who signed | new |
 
 ### The High Islands
 
-**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-high-islands).** Mini boss: A Hundred Balloons.
+**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-high-islands).** Mini boss: Legs from Above.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **Looks Like a Sheep** | day | a cloud | float | A cloud that somebody once took for a sheep, and it was flattered | new |
+| **Looks Like a Sheep** | day | elemental | float | A cloud that somebody once took for a sheep, and it was flattered | new |
 | **Kite and Warden** | day | people | fly | The kite is the guard, and it has taken its warden along | 14 |
-| **Weathercock** | day | iron bird | fly | It was torn off its roof and still knows better where the wind comes from | new |
-| **Loose Laundry** | weather: wind | washing | float | A whole family's washing has gone travelling, still in order of size | 25 |
-| **Thundercloud** | weather: rain | a cloud | float | It growls, follows you, and would like to be yours | 15 |
-| **Eiderdown** | night | a quilt | fly | A quilt as large as a door lands on your face | new |
-| **Loose Root** | below (inside the islands) | a root | dig | A beard of roots gnaws through what holds the island | new |
+| **Never Lands** | day | bird | fly | A bird without feet. It sleeps in the air, and carries its nest between its wings | new |
+| **Loose Laundry** | weather: wind | thing come alive | float | A whole family's washing has gone travelling, still in order of size | 25 |
+| **Thundercloud** | weather: rain | elemental | float | It growls and follows you wherever you go | 15 |
+| **Falling Dusk** | night | beast | fly | Where it glides over you it is night, with stars | new |
+| **Island Tick** | below (inside the islands) | insect | dig | It hangs under the island and drinks it, and the island sinks | new |
 | **Flight of One** | rare | bird | fly | A whole flock of geese in the moon's light, and it is only one | new |
-| **The Bridge That Left** | after | a rope bridge | worm | A rope bridge got tired of joining two islands and has gone to see others | new |
-| **Little Visitor** | after | from elsewhere | float | A round thing with one light looks at you, and makes a note | new |
+| **Hollow Serpent** | after | serpent | worm | It is open at both ends, and the wind goes through it. You hear it an hour before | new |
+| **Little Visitor** | after | from elsewhere | float | A round thing with one light looks at you, and flies off to tell | new |
 
 ### The Black Above
 
-**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-black-above).** Mini boss: The Star Hanger.
+**What each of them is: [the creatures of the other lands](creatures-other-lands.md#the-black-above).** Mini boss: The Shape of a Beast.
 
 | Mob | When | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
 | **Moon Moth** | below | insect | fly | It eats light, and on its wings you see the moon it has just eaten | 5 |
-| **Rock Hopper** | day | living stone | hop | A moon the size of a hut hops, because it has never been visited | new |
-| **Star Jelly** | night | jellyfish | float | A bell as large as a house, with a day in it | new |
-| **Brass Moon** | night | music box | float | A small moon goes round you in a circle and wants to stay | new |
-| **Empty Suit** | below | a diver's suit | walk | A diver's suit full of stars | new |
-| **Comet Dog** | rare | a comet | fly | A comet wants you to throw something. Anything. Now | new |
+| **Wrong Shadow** | day | from elsewhere | walk | On the pale ground walks a shadow, and there is nothing that throws it | new |
+| **Star Jelly** | night | sea creature | float | A bell as large as a house, with a day in it | new |
+| **Slow Orbit** | night | from elsewhere | float | Five smooth black stones go round a point in which there is nothing | new |
+| **Empty Suit** | below | thing come alive | walk | A diver's suit full of stars | new |
+| **Comet Dog** | rare | beast | fly | A comet wants you to throw something. Anything. Now | new |
 
 ### The Caverns
 
@@ -510,13 +510,13 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 | **Stone Beard** | below | undead, turned to dripstone | walk | Digs straight towards you; each step cracks his beard loose | new |
 | **Layer Worm** | below | worm | worm | Each ring is a rock it ate. Hit the ring whose ore you want | new |
 | **Geode Crab** | below | animal and crystal | walk | A dull stone that opens. Snaps at your thread and does not let go | 2 |
-| **Sunk Chandelier** | below (water) | jellyfish and glass | float | Its drops ring and give a shock when the water moves. Swim slowly | new |
+| **Night Water** | below (water) | sea creature | float | You swim among small lights, and it is one animal. Where the water moves it goes dark and stings | new |
 | **All Ears** | below (water) | fish | swim | One large ear. Sends a pale ring through the water; where it touches you, it knows | 4 |
 | **Nine Hundred Years** | below | living stone | climb | Has been taking aim at one polished ring on the floor. Push something else into it | new |
-| **Bottle Newt** | below | animal of glass | climb | Spits what it drank, and you see what that is | new |
+| **Glass Newt** | below | beast | climb | Spits what it drank, and you see what that is | new |
 | **Loose Fossil** | below | a fossil | roll | Swims through the back wall, comes out, and rolls downhill | 19 |
 | **The Lodger** | rare | animal | walk | A real chest, and somebody moved in. Runs off with it. Ring the bell, and it has to stop | new |
-| **The Conductor** | rare | a stone coat | root | All others attack on its beat, so you know when. Knock its baton away | new |
+| **Slow Heart** | rare | beast | root | Hangs from the roof and beats. All others attack on its beat, so you know when | new |
 | **Bow of Himself** | after | undead | walk | Bends into a bow and shoots its own arm in a high arc. The arm walks back | new |
 | **Holds the Roof** | after | giant | walk | Takes a hand off the roof to hit you, and the roof sinks. Prop it up, and it is content | 12 |
 | **Go Away** | after, rare | wizard behind a door | root | A door with six openings, and something else comes out of each | new |
@@ -527,15 +527,15 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 
 | Mob | Land | Kind | Moves | What it does | Rule |
 |---|---|---|---|---|---|
-| **Honey Ant** | Honeypot Nest | insect | climb | Carries things to the queen: food, eggs, you, with a label | new |
+| **Honey Ant** | Honeypot Nest | insect | climb | Carries things to the queen: food, eggs, you | new |
 | **Hanging Pot** | Honeypot Nest | insect | root | One of them has hung here so long that it has become the jar | new |
-| **Chorus** | White Stage | statues | walk | Statues that move only while nobody looks, always in step | 18 |
-| **Lady Stone-Eye** | White Stage | a statue | walk | A statue who is so bored that she makes herself company | new |
-| **Pillar Man** | Black Steps | living stone | walk | Folds into a pillar when hit | new |
-| **Hopscotch** | Black Steps | a spark | float | A spark plays from pillar to pillar, and never steps on the lines | new |
-| **Lace Maker** | The Webs | spider | climb | She works at a cloth, and you are standing in the pattern | new |
-| **Bundle** | The Webs | a parcel | mouth | One of the wrapped bundles moves | new |
-| **Star Crumb** | Star Crater | living stone | fly | Flies straight through the ground to where you stand | new |
+| **Chorus** | White Stage | thing come alive | walk | Statues that move only while nobody looks, always in step | 18 |
+| **Lady Stone-Eye** | White Stage | magical being | walk | She is so lonely that she makes herself company | new |
+| **Pillar Man** | Black Steps | elemental | walk | Folds into a pillar when hit | new |
+| **Hopscotch** | Black Steps | elemental | float | A spark plays from pillar to pillar, and never steps on the lines | new |
+| **Lace Maker** | The Webs | insect | climb | She works at a web like lace, and you are standing in the pattern | new |
+| **Bundle** | The Webs | insect | mouth | One of the wrapped bundles moves | new |
+| **Star Crumb** | Star Crater | from elsewhere | fly | Flies straight through the ground to where you stand | new |
 
 ### The Sunk City
 
@@ -566,7 +566,7 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 | 12 Plantera | **Late Bloomer** | giant flower | Big Green, below | grows, pulls itself along on shoots | A green hall that it changes | Grows towards the brightest light, and you carry the light (its old rule) | 7 |
 | 13 Golem | **Long Patience** | stone guardian | Toad Court | sits, then stands up | The highest bowl of the city | You climb it and fix steps to its body (its old rule) | 7 |
 | 14 Duke Fishron | **The One That Got Away** | sea beast | Shores | swims, leaps, tows you | The open sea | The whole fight hangs on one fishing line (as designed) | 7 |
-| 15 Empress of Light | **Shall We?** | one sheet of light that folds itself | Hurry, at night | dances in the air | A mirror lake | Shows every dance once, and then you dance it (its old rule) | 8 |
+| 15 Empress of Light | **Shall We?** | a bird of light with a train as wide as the lake | Hurry, at night | dances in the air | A mirror lake | Shows every dance once, and then you dance it (its old rule) | 8 |
 | 16 Lunatic Cultist | **House Rules** | an old wizard | Library steps | appears where he likes | The front steps | Hangs up rules that hold for everybody, also for him (its old rule) | 8 |
 | 17 Moon Lord | **The Keeper** | a small person, grown as big as a god | above everything | stands behind the World; two hands and a face | Pieces of all lands | Puts everything back to how it was a minute ago (its old rule), and clutches another land in each part of the fight. Take it out of their hands, and they get smaller | 8 |
 
@@ -579,7 +579,7 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 | **Old Hush** | a bell | Sunk City, the Belfry | hangs and falls | **As built** | 1 |
 | **Nobody Home** | a monster that looks like a cottage | Long Meadow | sits, runs and shakes itself like a stray dog | You fight it from inside, or calm it by furnishing it (as designed) | 2 |
 | **Neverback** | a paved road, rolled up like a carpet | Singing Dunes | rolls round and round, one way only, up walls | You brake it with Blocks (its old rule) | 3 |
-| **Lost Property** | a landslide of lost things with two eyes | Shores, end of its night | walks, rolls | Wears what it picks up, so it is as strong as what you left lying (its old rule) | 3 |
+| **Lost Property** | a giant crab in a landslide of lost things | Shores, end of its night | walks, rolls | Wears what it picks up, so it is as strong as what you left lying (its old rule) | 3 |
 | **Sixty of Us** | a shoal of glowing fish | the Lampcaps' lake | swims, also through ground | Sixty small ones that form one large thing (from The Little Minute) | 4 |
 | **Crosswind** | four winds with one tail | High Islands | flies on the wind | Turns the wind round. Gives Tailwind (from Brass Contrary) | 7 |
 | **The Other Two** | two people, treasure hunters | Caverns | exactly as you do | They play as you do: they dig, build and pull each other (from The Two Who Went Up) | 8 |
@@ -617,7 +617,7 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Guns** | *Pepper Pot* (Sea Raiders: six shots, the last one makes everybody sneeze) · *Blunderbuss* (Caverns: shoots whatever Block you put in) · **Small Change** (travelling seller: shoots coins) · **Before You Know It** (The Keeper) · *Slow Pour* (The Carried Queen: threads of honey that stay) · *Never Look Back* (The Long Herd: shoots behind you) |
 | **Launchers** | *Snow Roller* (Whitewood: the ball grows as it rolls) · **Bottle Rocket** (Caverns) · *Stone Fist* (Toad Court: flies out and pulls itself back) · *Can of Worms* (Bad Orchard: bursts, and the worms go on by themselves) |
 | **Darts** | *Pod Pipe* (Big Green: from the Five in a Pod; its seeds go on stinging) · **Drinking Straw** (Meadow: shoots seeds) · *Porcupine* (Dunes: darts in all directions when somebody hits you) |
-| **Flame throwers** | *Bellows* (Low Fires: pull air in, blow fire out) · *Cider Spray* (Bad Orchard: wets, and then one spark is enough) · *Spore Puffer* (Lampcaps: a cloud that makes them light, so they float off) |
+| **Flame throwers** | *Real Firefly* (Low Fires: pull air in, blow fire out) · *Cider Spray* (Bad Orchard: wets, and then one spark is enough) · *Spore Puffer* (Lampcaps: a cloud that makes them light, so they float off) |
 | **Things you throw** | **Nine Skips** (Meadow and Shores) · **Returned Post** (city) · *Bad Apple* (Bad Orchard: the longer you keep it, the worse for them) · **The Borrowed Moon** (Black Above) |
 | **Special shots** | *Ice, honey, thorn, pip, tooth, prism and star* shots, each from its land. The old special shots keep their rules |
 | **Staves** | **Gem Lamps** (Caverns, four) · *Toad's Rain* (Toad Court: three drops, each time from higher) · *Coral Branch* (Shores: grows where it hits) · *Thunderhead* (High Islands: put up a cloud) |
@@ -628,7 +628,7 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Songs and other magic** | **Low Note** (Caverns) · **Window Maker** (Hurry) · **Wind Road** (High Islands) · **Deep End** (Shores) · **Change Places** (Hurry) · *Little Herd* (The Long Herd: a stampede along the ground) · *Hold Your Breath* (Raw Nerve: whoever moves is hurt) · *Sugar Glass* (The Carried Queen: a pane that catches shots) · *Wrong Label* (Put Together Wrong: the Mob believes it) |
 | **Minions** | **Walking Kettle** (cottages) · *White Fox* (Whitewood: brings back what it catches) · *Ant Line* (The Carried Queen: carries small Mobs away) · *Fruit Flies* (Bad Orchard: more the longer you fight) · *Button Boys* (Lampcaps) · *Fire Newt* (Low Fires) · **Floor Fish** (Sixty of Us) · **Kite Family** (High Islands) · *Little Planets* (Black Above) · *Odds and Ends* (Put Together Wrong: another animal in each place) · *Last Calf* (The Long Herd: runs after you) |
 | **Turrets** | **Grumpy Box** (city) · *Snap Pot* (Big Green: a biting plant in a pot; feed it) · *Toad Spout* (Toad Court: opens its mouth on the beat) · *Parasol* (Shores: a jellyfish that is also a trampoline) · **Back Stove** (city: on your back) |
-| **Whips** | *Scorpion Tail* (Dunes: helpers go for whom it stung) · *Liana* (Big Green: also a rope) · *Warm Welcome* (Throat: brings the Mob to you) · *Comet Leash* (Black Above: what it touches falls slowly) |
+| **Whips** | *Scorpion Tail* (Dunes: helpers go for whom it stung) · *Liana* (Big Green: also a rope) · *Floor Tongue* (Throat: brings the Mob to you) · *Comet Leash* (Black Above: what it touches falls slowly) |
 
 **Whips are our [Lines](gear-and-growing.md#lines-whips-that-mark):** twelve are designed already, with their rule, a mark on the Mob that all helpers follow. The four above are new and come from lands; the twelve are in [section 5](#5-what-happens-to-what-we-have).
 
@@ -640,33 +640,33 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 
 | # | Mob | What becomes of it |
 |---|---|---|
-| 1 | Trundler | Stays in the city. Its rule also lives in the Hill Ram, Potter's Wheel, Off the Carousel and Kiln on Hooves |
-| 2 | Wick Snipper | Stays in the city. Rule also in the Party Line and the Geode Crab |
-| 3 | Downpipe | Stays in the city. Rule also in the Which Jar? and the Wall Faces |
-| 4 | Silt Diver | Stays in the city. Rule also in the Chimney Mole and the All Ears |
+| 1 | Trundler | Stays in the city. Its rule also lives in the Hill Ram, Potter's Wheel, Lifelong Colt and Ring-Horn |
+| 2 | Wick Snipper | Stays in the city. Rule also in the Whispering Threads and the Geode Crab |
+| 3 | Downpipe | Stays in the city. Rule also in Which End? and the Wall Faces |
+| 4 | Silt Diver | Stays in the city. Rule also in the Chimney Mole and All Ears |
 | 5 | Moth Lamp | Stays in the city. Rule also in the Moon Moth |
 | 6 | Button Thief | Stays in the city. Rule also in the Cutlery Magpie |
 | 7 | Lost Postman | Stays in the city. Rule also in the Lost Explorer |
 | 8 | Salvage Crane | Stays in the city's water. Rule also in the Bone Sailor |
 | 9 | Oiler | Stays in the city |
-| 10 | Stilt Wheel | Stays in the city. Riding also in the Rolling Ladder and the Bed Warmer |
-| 11 | Tin Snapper | New body: Nut Jaw and Saw Pike |
-| 12 | Frost Porter | New body: Still Coming; also the Holds the Roof |
+| 10 | Stilt Wheel | Stays in the city. Riding also in The Index and Always Cold |
+| 11 | Tin Snapper | New body: Branch Fish and Saw Pike |
+| 12 | Frost Porter | New body: Still Coming; also Holds the Roof |
 | 13 | Angry Gardener | New body: Pan Pipes |
 | 14 | Kite and Warden | Moves to the High Islands, as a living person |
 | 15 | Gale Coat | New body: Thundercloud |
 | 16 | Latecomer | Stays in the city |
 | 17 | Stand-in | New body: Echo |
 | 18 | Hush Figure | New body: Crowcoat, Follower, Chorus |
-| 19 | Humming Top | Stays in the city. Rule also in the The Snorer and the Loose Fossil |
+| 19 | Humming Top | Stays in the city. Rule also in The Snorer and the Loose Fossil |
 | 20 | Furnace Cook | New body: The Cook |
-| 21 | Scaler | New body: Half a Sock |
+| 21 | Scaler | New body: Wool Gatherer |
 | 22 | Hinge Hound | New body: Windfall |
 | 23 | Salt Rake | New body: Small Town |
 | 24 | Puddle Jack | New body: Standing Puddle |
 | 25 | Loose Laundry | Moves to the High Islands |
 | 26 | Grit Whirl | New body: Dust Devil |
-| – | Paper Clerk, Brass Moon | Move to the Library and the Black Above |
+| – | Paper Clerk, Brass Moon | New bodies: Bookworm in the Library, Slow Orbit in the Black Above |
 | – | Six sick forms, and the rest that are only names | Go. New ones for the mixed lands in step 6 |
 
 ### Bosses
@@ -693,7 +693,7 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | Late Bloomer | Stays; now in the Big Green |
 | All About Me | Stays; a star and no clockwork |
 | The One That Got Away | Stays as it is |
-| Shall We? | New body: one sheet of light that folds itself |
+| Shall We? | New body: a bird of light |
 | House Rules | New body: a wizard |
 | All Hands | Now the three machines joined |
 
@@ -704,7 +704,7 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | **Stay as they are** (city) | Street Lamp, Doorknocker, Long Swing, Grumpy Box, Walking Kettle, Returned Post, Porch Light, Button Mice, Buzz Button, Coffee Grinder, Back Stove, One Second Late, Crossed Threads, The Other Boot, Bell Pull, Sleepy Bells, Under Glass, Night Watchman, Local Train, Whatever Shape, Lap Runner, One-Way Gate |
 | **Stay, in another land** | Nine Skips (streams and Shores), Low Note, Marble Run, Bottle Rocket and Gem Lamps (Caverns), Drinking Straw (Meadow), Letter Opener and In Advance (Library), Floor Fish and Long Way Round (Sixty of Us), Window Maker, Change Places and Shadow Show (Hurry), Big Slosh, Deep End and Tall Light (Shores), Kite Family, Storm Rooster, Longest Bow, Wind Road, Weather Jar, Thin Air and The Other Way (High Islands), Runner Bean (Big Green), Cold Storage (Whitewood), Pinch of Salt (Dunes), Give Way (Bad Orchard), The Borrowed Moon (Black Above), Small Change (seller) |
 | **Stay with the end of the game** | Twelve at Once, Before You Know It, Once More, The Whole Orchestra, Five Minutes of Morning, Not Done Yet, Hand-Me-Down, Call and Answer, Your Double, Backwards Key |
-| **New body, same rule** | Stray Hand → Hedge Blade. Springbow → Hazel Bow. Pocket Candle → Dandelion Clock. Runaway Gear → Great Shell. Plumb Bob → Conker. Stove Pipe → Bellows. Big Glove → a stone hand (Long Patience). Revolving Door → a stone door (Long Patience). Contrary Hen → a thunder goose (Crosswind). Tiny Builders → small toads (Toad Court). Coat Hanger → Thigh Bone, with a new trick |
+| **New body, same rule** | Stray Hand → Hedge Blade. Springbow → Hazel Bow. Pocket Candle → Dandelion Clock. Runaway Gear → Great Shell. Plumb Bob → Conker. Stove Pipe → Real Firefly. Big Glove → a stone hand (Long Patience). Revolving Door → a stone door (Long Patience). Contrary Hen → a thunder goose (Crosswind). Tiny Builders → small toads (Toad Court). Coat Hanger → Thigh Bone, with a new trick |
 | **Later, if there is room** | Washing Line, House of Candles, Singing Tower, Waiting Fireworks, Thirsty Hose, This Side Up, Tall Order. They are good, but they are all things from a house or a street, and that shelf is full |
 
 **The weapons of the bosses follow their boss.** Four each, one for each Class. The rules stay; where the boss is no longer a thing from the city, so is the weapon, and it needs a new look and mostly a new name.
@@ -712,11 +712,11 @@ Every kind in the user's list, at least three times. *Italic* is new. The rest k
 | Boss now | Its weapons in our sheets | What becomes of them |
 |---|---|---|
 | Great-Uncle Gulp | Soft Hammer, Seal Gun, Ten Wicks, Moulded Friend | New bodies, of jelly. Ten Wicks becomes ten drops |
-| The Raw Nerve | Left Hanging, Flash Pan, Negative, Family Portrait | New bodies: they were made for a camera |
+| The Raw Nerve | Left Hanging, Flash Pan, Negative, Familiar Wings | New bodies: they were made for a camera |
 | The Last Bite | Falling Short, Rivet Gun, Weak Spot, Lift Boy | New bodies: they were made for a lift |
 | Slow Winter | Ice Tongs, Fragile, Cold Breath, Shovel Men | Cold Breath stays. The others get new bodies: rope, crates, snow and ice |
 | Gone Already | Wild Horse, Ring Toss, Barrel Organ, Wooden Herd | New bodies, of glass and light |
-| The three machines | Zip, Pattern Gun, Patchwork, Thimble Knights · Full Stop, Page One, Capital Letters, Folded Boy · Long Distance, Party Line, Hold Music, Switchboard Operator | Stay for now. Twelve things from a sewing room, a press and a telephone are many; as the machines get their new bodies, I look at each again |
+| The three machines | Zip, Pattern Gun, Patchwork, Thimble Knights · Full Stop, Page One, Capital Letters, Folded Boy · Long Distance, Whispering Threads, Hold Music, Switchboard Operator | Stay for now. Twelve things from a sewing room, a press and a telephone are many; as the machines get their new bodies, I look at each again |
 | Late Bloomer | Pruning Hour, Seed Catalogue, Follow the Light, Window Box | Stay |
 | The One That Got Away | Tail End, Old Hooks, Fish Story, School's Out | Stay |
 | All About Me | Second Fiddle, Seven Sisters, Bright Idea, Hangers-On | Stay |
@@ -761,29 +761,29 @@ The Hush and the Crumble are gone as names of sick ground, and the Hurry is now 
 |---|---|---|
 | **Hop** | every slime | small |
 | **Fly** (swoops, not drifts) | owlet, sunshade, bats | small to middle |
-| **Climb** (walls and ceilings) | Summer Beetle, Bottle Newt, spiders | middle |
+| **Climb** (walls and ceilings) | Summer Beetle, Glass Newt, spiders | middle |
 | **Swim** | pike, fish, shark | middle, needs water |
 | **Root** (sits, reaches out) | plants, tongue | small |
-| **Worm** (many parts through ground) | Jar Eel, Layer Worm, Last Bite | large |
+| **Worm** (many parts through ground) | Glassmaker, Layer Worm, Last Bite | large |
 
 **They share how they move, never how they look** (decision 69; the older rule of shared bodies is gone). One way of moving is written once, and the next creature that uses it is mostly a line of numbers. Outline, body, material, face and how it changes belong to each creature alone. Each land's sheet ends with a table that says which way of moving a creature uses and what it needs of its own. The one family that is meant to be seen is the Gulps.
 
 | Way of moving | Exists? | Who uses it, of those written anew | Of the other lands, for example |
 |---|---|---|---|
-| **Walk,** rush, leap | yes | Hill Ram, Crowcoat, Potted Guard, Moon Wolf; Seven Coats, Still Coming, Warm-Hearted, Thaw Mammoth; Small Town, Nobody's Tracks, Pantomime Camel, Loose End, Four-Hump, Everybody's Bones; Stone Beard, Geode Crab, Bow of Himself, Holds the Roof | Off the Carousel, Bone Sailor, Windfall |
+| **Walk,** rush, leap | yes | Hill Ram, Crowcoat, Potted Guard, Moon Wolf; Seven Coats, Still Coming, Warm-Hearted, Thaw Mammoth; Kind Shade, Small Town, Nobody's Tracks, Pantomime Camel, Loose End, Four-Hump, Everybody's Bones; Stone Beard, Geode Crab, Bow of Himself, Holds the Roof | Hanger-On, Windfall, Ring-Horn |
 | **Runs away** (the Button Thief's) | yes | The Lodger; Summer Beetle, on walls | Truffle |
-| **Float** | yes | The Mower, Northern Light, Dust Devil, Creased One, Sunk Chandelier | Parasol and Star Jelly, Night Nurses |
-| **Dig** | yes | Chimney Mole | Loose Root |
-| **Mouths** | yes | Which Jar? | Wall Faces, Bundle |
-| **Hop** | new | all Gulps, Standing Puddle | Walking Belly, Rock Hopper |
-| **Fly** and swoop | new | Dandelion Owlet, Cutlery Magpie, Open Window, Icicle Bat, Parasol Vulture, Scatter Stone | Weathercock, False Teeth |
-| **Climb** | new | Summer Beetle, Wall Picture, Nine Hundred Years, Bottle Newt | Bad Hair, Lace Maker |
-| **Root:** stays, reaches out | new | Last Row, The Conductor, Go Away | Dish of the Day, Warm Welcome |
+| **Float** | yes | The Mower, Northern Light, Dust Devil, Creased One, Night Water | Standing Rain, Star Jelly, Slow Orbit |
+| **Dig** | yes | Chimney Mole, Nine Breaths | Island Tick |
+| **Mouths** | yes | Which End? | Wall Faces, Bundle |
+| **Hop** | new | all Gulps, Standing Puddle | Walking Belly, Pike Toad |
+| **Fly** and swoop | new | Dandelion Owlet, Cutlery Magpie, Icicle Bat, Kind Shade, Scatter Stone | Never Lands, Jaw Bird, Kept Dragonfly |
+| **Climb** | new | Summer Beetle, Wall Picture, Nine Hundred Years, Glass Newt | Forty Eyes, The Index |
+| **Root:** stays, reaches out | new | Dry Well, Slow Heart, Go Away | Second Taste, Floor Tongue |
 | **Roll** | new, small | The Snorer, Loose Fossil; the bosses Neverback and Everything Sticks | Potter's Wheel |
 | **Swim** | new, needs water | Saw Pike, All Ears | Loose Reef, Nice and Warm |
-| **Worm** | new, large | Jar Eel, Layer Worm; the Mother Lode | Long Peel, Chain of Fire |
+| **Worm** | new, large | Glassmaker, Layer Worm; the Mother Lode | Both Ends, Slag Serpent |
 
-**Eyes that shine in the dark mean "this one attacks"** (the Art Director). Small harmless animals never have them. Four of those written anew attack without them, on purpose: the Open Window, Nobody's Tracks, Still Coming and Nine Hundred Years.
+**Eyes that shine in the dark mean "this one attacks"** (the Art Director). Small harmless animals never have them. Four of those written anew attack without them, on purpose: Nine Breaths, Nobody's Tracks, Still Coming and Nine Hundred Years.
 
 Also new: weather and day for each land, riding (already planned), and lands side by side in the World maker.
 
@@ -809,7 +809,7 @@ Also new: weather and day for each land, riding (already planned), and lands sid
 |---|---|---|---|---|
 | Seen from far | The mill | The Belfry | A frozen waterfall | The ribs of a giant |
 | Rule of the ground | none | pipes, silt | sliding | falling sand |
-| Mobs to begin with | Gulp, Hill Ram, Crowcoat, Dandelion Owlet, Chimney Mole, Lucky Gulp | the six that are built | Frost Gulp, Seven Coats, Still Coming, Warm-Hearted, Icicle Bat, Summer Beetle | Sand Gulp, Parasol Vulture, Nobody's Tracks, Pantomime Camel, Loose End, Four-Hump |
+| Mobs to begin with | Gulp, Hill Ram, Crowcoat, Dandelion Owlet, Chimney Mole, Lucky Gulp | the six that are built | Frost Gulp, Seven Coats, Still Coming, Nine Breaths, Icicle Bat, Summer Beetle | Sand Gulp, Kind Shade, Nobody's Tracks, Pantomime Camel, Loose End, Four-Hump |
 | Small animal | Hare, butterfly | Lamp sparrow | Penguin | Jerboa |
 | Weather | Rain | – | Snowfall | Sandstorm |
 | Weapon | Hedge Blade, Hazel Bow, Dandelion Clock, Conker | Street Lamp, Doorknocker, Low Note, Grumpy Box | Icicle, Snow Roller, White Fox | Thigh Bone, Camel Spit, Scorpion Tail |
