@@ -101,8 +101,9 @@ namespace Lantern.Rules
                     WorldObject it = objects[end.Spot];
                     return it == null ? Refusal.NothingThere
                         : !it.Type.HoldsThread ? Refusal.HoldsNoThread
-                        : asked.There.IsWithin(threadTuning.Reach + Hair, it.ThreadX, it.ThreadY) ? Refusal.None
-                        : Refusal.TooFar;
+                        : !asked.There.IsWithin(threadTuning.Reach + Hair, it.ThreadX, it.ThreadY) ? Refusal.TooFar
+                        : CellCast.First(world, asked.There.X, asked.There.Y, it.ThreadX, it.ThreadY, 0, platformsStop: false) == null ? Refusal.None
+                        : Refusal.HoldsNoThread;
                 case ThreadTo.Mob:
                     return MayReachMob(asked, end.Id);
                 default:
@@ -174,7 +175,8 @@ namespace Lantern.Rules
 
         private Refusal MayPull(Asked asked, ThreadEnd end)
         {
-            if (clock < asked.Guest.HoldsAgainFrom)
+            // Of two who pull each other at once only the first does.
+            if (clock < asked.Guest.HoldsAgainFrom || clock < asked.Guest.PulledUntil)
                 return Refusal.NotYet;
             if (asked.IsFarFromThere)
                 return Refusal.TooFar;
@@ -231,7 +233,8 @@ namespace Lantern.Rules
             TellThread(player, guest, isCut);
         }
 
-        // A thread is only as good as what it is tied to. Players who leave take theirs with them at once.
+        // A thread is only as good as what it is tied to. Those on players and Mobs end at once: see Disconnect, Remove
+        // and MobActs.
         private void EndThreadsOnWhatIsGone()
         {
             foreach (KeyValuePair<int, Guest> one in guests.ToList())
@@ -241,7 +244,6 @@ namespace Lantern.Rules
                 {
                     ThreadTo.Block => ThreadAim.Holds(world, end.Spot, end.Side) != null,
                     ThreadTo.Object => objects[end.Spot] is WorldObject it && it.Type.HoldsThread,
-                    ThreadTo.Mob => CanBeHeld(end.Id),
                     _ => true
                 };
                 if (!holds)

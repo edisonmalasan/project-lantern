@@ -12,6 +12,8 @@ namespace Lantern.Rules
         // The number of the request by which Held was asked for.
         private int heldNumber;
         private bool isPulled;
+        // An earlier thread was cut while Held was on its way to the Host, which refuses it for that.
+        private bool wasCut;
 
         /// <summary>The number by which the Host and everybody else name this player.</summary>
         public int Player { get; private set; }
@@ -84,6 +86,7 @@ namespace Lantern.Rules
         {
             Held = default;
             heldNumber = 0;
+            wasCut = false;
         }
 
         private void Lose(ThreadLoss why)
@@ -95,8 +98,12 @@ namespace Lantern.Rules
         private void HearAnswer(int number, Refusal refusal)
         {
             moving.Remove(number);
-            if (refusal != Refusal.None && IsHeld(number))
-                Lose(ThreadLoss.Refused);
+            if (!IsHeld(number))
+                return;
+            if (refusal != Refusal.None)
+                Lose(wasCut ? ThreadLoss.Cut : ThreadLoss.Refused);
+            else
+                wasCut = false;
         }
 
         // Whether it was about threads.
@@ -108,13 +115,21 @@ namespace Lantern.Rules
                 {
                     (int player, int number, ThreadEnd end, bool isCut) = Messages.ReadAll(reader, r =>
                         (r.ReadInt32(), r.ReadInt32(), Messages.ReadThreadEnd(r), PackedRecord.ReadYesOrNo(r)));
+                    bool isHeld = player == Player && IsHeld(number);
                     if (!end.IsNothing)
+                    {
                         threads[player] = end;
+                        // The Host names an object by its lowest Spot, whichever they named.
+                        if (isHeld)
+                            Held = end;
+                    }
                     else
                     {
                         threads.Remove(player);
-                        if (player == Player && IsHeld(number))
+                        if (isHeld)
                             Lose(isCut ? ThreadLoss.Cut : ThreadLoss.Ended);
+                        else if (player == Player && isCut)
+                            wasCut = !Held.IsNothing;
                     }
                     return true;
                 }

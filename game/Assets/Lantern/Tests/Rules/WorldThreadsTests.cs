@@ -278,6 +278,8 @@ namespace Lantern.Tests.Rules
             })
             {
                 Holds(reed, ThreadEnd.OnMob(mob));
+                Mobs.Set(mob, Mobs[mob].Doing(MobAct.Warns, now));
+                Assert.IsFalse(host.ThreadOf(1).IsNothing, "whatever else it does");
                 int sent = reed.ToGuest.Sent.Count;
                 goes();
                 Assert.IsTrue(host.ThreadOf(1).IsNothing, "at once, for whoever comes in now");
@@ -680,6 +682,12 @@ namespace Lantern.Tests.Rules
             host.CutThread(1);
             reed.Guest.Hold(OnHook, reed.Body);
             Play(0.1);
+            reed.Guest.LetGo(reed.Body);
+            Play(0.3);
+            HoldsNot(reed, OnHook, Refusal.NotYet);
+            Play(2);
+            Holds(reed, OnCeiling);
+            host.CutThread(1);
             reed.Guest.LetGo(reed.Body);
             Play(0.3);
             HoldsNot(reed, OnHook, Refusal.NotYet);
