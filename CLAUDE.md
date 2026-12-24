@@ -151,6 +151,15 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - Where Mobs may appear goes by the distance to lit lamps, not by brightness.
 - How to time it: the top of `LightSpeedTests`.
 
+### Mobs in the rules
+
+The first three Mobs, so far without a picture or an attack. The Host's, all in `Lantern/Rules`.
+
+- `Mob` holds the numbers of the sheets; a test reads them there.
+- `MobWalking.Way` is asked again whenever it matters, so digging counts at once. No chance and no clock in it.
+- `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe.
+- `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
+
 ### Check without Unity
 
 ```powershell
