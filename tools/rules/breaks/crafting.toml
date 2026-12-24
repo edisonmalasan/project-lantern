@@ -74,8 +74,8 @@ new = '"Chest", ItemGroup.Block, 1, Some'
 [[break]]
 name = "a platform is not"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = '"Platform", ItemGroup.Block, 1, Many'
-new = '"Platform", ItemGroup.Block, 1, Many, placesObject: true'
+old = 'BlockKind.Timber, shape: BlockShape.Platform'
+new = 'BlockKind.Timber, placesObject: true, shape: BlockShape.Platform'
 
 [[break]]
 name = "a lamp is a thing of its own"
@@ -545,9 +545,9 @@ new = 'int used = bag[place].Count;'
 
 [[break]]
 name = "the copy keeps favourites"
-file = "game/Assets/Lantern/Rules/Crafting.cs"
-old = 'copy.Put(place, bag[place], bag.IsFavourite(place));'
-new = 'copy.Put(place, bag[place]);'
+file = "game/Assets/Lantern/Rules/Bag.cs"
+old = 'favourites = (bool[])favourites.Clone(), '
+new = ''
 
 [[break]]
 name = "and so does the copy back"
@@ -651,11 +651,11 @@ file = "game/Assets/Lantern/Rules/Crafting.cs"
 old = '''return false;
         }
 
-        private static Bag Copy'''
+        private static int InBag'''
 new = '''return true;
         }
 
-        private static Bag Copy'''
+        private static int InBag'''
 
 [[break]]
 name = "missing is never null"

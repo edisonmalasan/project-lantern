@@ -19,6 +19,8 @@ namespace Lantern.Rules
 
         private Stack[] stacks = new Stack[Places];
         private bool[] favourites = new bool[Places];
+        // By the number of the Tool. The first is never used.
+        private Thing[] worn = new Thing[(int)Tool.Hammer + 1];
 
         /// <summary>Another number after every change. Whoever draws or sends the bag remembers the last one.</summary>
         public int Version { get; private set; } = 1;
@@ -28,7 +30,67 @@ namespace Lantern.Rules
         /// <summary>A favourite is not sorted and not thrown away. It can be moved and used up.</summary>
         public bool IsFavourite(int place) => favourites[place];
 
-        /// <summary>How many of a kind, whatever their stage, Tuning, colour and parts.</summary>
+        /// <summary>
+        /// What a new character has: Stray Hand, two lamps, and the Scrap pick and axe on. The first hammer comes later
+        /// (decision 45).
+        /// </summary>
+        public static Bag ToStartWith()
+        {
+            var bag = new Bag();
+            bag.Put(1, new Stack(ItemKind.StrayHand, 1));
+            bag.Put(2, new Stack(ItemKind.Lamp, 2));
+            bag.PutOnTheFirstTools();
+            return bag;
+        }
+
+        /// <summary>The tool that is worn, or null.</summary>
+        public Thing Worn(Tool tool) => worn[(int)tool];
+
+        /// <summary>How good the worn one is. 0 if there is none.</summary>
+        public int PowerOf(Tool tool) => Worn(tool) == null ? 0 : Item.Of(Worn(tool).Kind).Power;
+
+        /// <summary>Puts on a tool that lies in this place. The one that was worn goes into the bag.</summary>
+        public bool Wear(int place, Thing seen)
+        {
+            if (!Holds(place, seen) || Item.Of(seen.Kind).Tool == Tool.None)
+                return false;
+            int tool = (int)Item.Of(seen.Kind).Tool;
+            Thing old = worn[tool];
+            if (old == seen)
+                return false;
+            Stack rest = stacks[place].With(stacks[place].Count - 1);
+            if (rest.IsNothing)
+                Set(place, old == null ? default : new Stack(old, 1), false);
+            else if (old != null && !Lay(new Stack(old, 1)).IsNothing)
+                return false;
+            else
+                stacks[place] = rest;
+            worn[tool] = seen;
+            Version++;
+            return true;
+        }
+
+        /// <summary>For a bag that is being opened.</summary>
+        internal void PutOn(Thing thing)
+        {
+            worn[(int)Item.Of(thing.Kind).Tool] = thing;
+            Version++;
+        }
+
+        /// <summary>What everybody had before tools were things, and what a new character has.</summary>
+        internal void PutOnTheFirstTools()
+        {
+            PutOn(ItemKind.ScrapPick);
+            PutOn(ItemKind.Axe);
+        }
+
+        /// <summary>For Crafting, which tries everything with a copy first.</summary>
+        internal Bag Copy() => new Bag
+        {
+            stacks = (Stack[])stacks.Clone(), favourites = (bool[])favourites.Clone(), worn = (Thing[])worn.Clone()
+        };
+
+        /// <summary>How many of a kind lie in it, whatever their stage, Tuning, colour and parts. A worn tool does not.</summary>
         public int CountOf(ItemKind kind) => stacks.Where(stack => stack.Kind == kind).Sum(stack => stack.Count);
 
         /// <summary>
@@ -46,10 +108,33 @@ namespace Lantern.Rules
         /// <summary>
         /// Fills started stacks first, then free places: weapons and Blocks look in the quick bar first, everything
         /// else in the rows. Gives back what did not fit, which must stay where it came from.
+        /// A tool that is better than the worn one is put on, if there is room for the old one.
         /// </summary>
         public Stack Add(Stack stack)
         {
             int before = stack.Count;
+            WearIfBetter(ref stack);
+            stack = Lay(stack);
+            if (stack.Count != before)
+                Version++;
+            return stack;
+        }
+
+        private void WearIfBetter(ref Stack stack)
+        {
+            Item item = stack.IsNothing ? null : Item.Of(stack.Kind);
+            if (item == null || item.Tool == Tool.None || item.Power <= PowerOf(item.Tool))
+                return;
+            Thing old = Worn(item.Tool);
+            if (old != null && !Lay(new Stack(old, 1)).IsNothing)
+                return;
+            worn[(int)item.Tool] = stack.Thing;
+            stack = stack.With(stack.Count - 1);
+        }
+
+        /// <summary>Into the places. Gives back what did not fit.</summary>
+        private Stack Lay(Stack stack)
+        {
             for (int place = 0; place < Places; place++)
                 Stack.Pour(ref stack, ref stacks[place]);
 
@@ -65,8 +150,6 @@ namespace Lantern.Rules
                     stack = default;
                 }
             }
-            if (stack.Count != before)
-                Version++;
             return stack;
         }
 
@@ -164,6 +247,7 @@ namespace Lantern.Rules
             Bag read = PackedBag.Read(packed);
             stacks = read.stacks;
             favourites = read.favourites;
+            worn = read.worn;
             Version++;
         }
 

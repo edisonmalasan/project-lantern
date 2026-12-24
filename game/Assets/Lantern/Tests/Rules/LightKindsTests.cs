@@ -70,6 +70,26 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void GlassInATunnelTakesNothingFromTheDayOrFromTheLamp()
+        {
+            (int, int, int)[] Seen(BlockKind pane)
+            {
+                World world = Ground();
+                for (int x = 0; x < 20; x++)
+                    for (int y = 20; y <= 30; y++)
+                        world[new Spot(x, y)] = default;
+                for (int x = 20; x < 40; x++)
+                    world[new Spot(x, 25)] = world[new Spot(x, 25)].Dug();
+                world[new Spot(26, 25)] = new Block(pane, wall: WallKind.Stone);
+                Light light = Worked(world, Light.DaylightInTheBright, LightSource.Lamp(new Spot(35, 25)));
+                return Enumerable.Range(20, 15).Select(x => At(light, x, 25)).ToArray();
+            }
+
+            Assert.AreEqual(Seen(BlockKind.None), Seen(BlockKind.Glass));
+            Assert.AreNotEqual(Seen(BlockKind.None), Seen(BlockKind.Brick));
+        }
+
+        [Test]
         public void WhenTheBrightTurnsToTheDimOnlyTheDaylightChanges()
         {
             World world = Ground();

@@ -214,9 +214,9 @@ new = '''true
 '''
 
 [[break]]
-name = "SaveFile: the version is 2"
+name = "SaveFile: the version is 3"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 2;'
+old = 'Version = 3;'
 new = 'Version = 1;'
 
 [[break]]
@@ -293,14 +293,14 @@ new = ''
 name = "Saver: and still is when the save begins"
 file = "game/Assets/Lantern/Rules/Saver.cs"
 old = '''                Saves.RefuseStranger(character, world);
-                visits'''
-new = '                visits'
+                rest'''
+new = '                rest'
 
 [[break]]
 name = "Saver: the bags are of the moment"
 file = "game/Assets/Lantern/Rules/Saver.cs"
-old = 'blocks.Pack(), visits)'
-new = 'blocks.Pack(), world.Visits.Pack())'
+old = 'blocks.Pack(), rest)'
+new = 'blocks.Pack(), SaveFile.RestOf(world))'
 
 [[break]]
 name = "Saver: the visits are of the moment"

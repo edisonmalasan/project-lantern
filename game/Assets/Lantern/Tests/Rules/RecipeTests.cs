@@ -107,8 +107,7 @@ namespace Lantern.Tests.Rules
             foreach (Item item in Items())
             {
                 Assert.IsFalse(item.PlacesObject && item.Block != BlockKind.None, $"{item.Name} places one or the other.");
-                // Platform, brick and glass will be Blocks. There is no BlockKind for them yet.
-                if (item.Group == ItemGroup.Block && !new[] { "Platform", "Brick", "Glass" }.Contains(item.Name))
+                if (item.Group == ItemGroup.Block)
                     Assert.IsTrue(item.PlacesObject || item.Block != BlockKind.None, $"{item.Name} is something you place.");
             }
         }
@@ -120,7 +119,7 @@ namespace Lantern.Tests.Rules
                 new[] { "Stray Hand", "Springbow", "Pocket Candle", "Walking Kettle", "Nine Skips", "Street Lamp", "Low Note", "Grumpy Box" },
                 Items().Where(item => item.Group == ItemGroup.Weapon).Select(item => item.Name));
             CollectionAssert.AreEquivalent(
-                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Felt Soles", "Second Knot", "Spare Fuse" },
+                new[] { "Snipper axe", "Snipper hammer", "Rope shot", "Bell pick", "Popper", "Scrap pick", "Axe", "Felt Soles", "Second Knot", "Spare Fuse" },
                 Items().Where(item => item.Group == ItemGroup.Other).Select(item => item.Name));
             foreach (string material in ((Dictionary<string, object>)Sheet()["materials"]).Keys)
                 foreach (Item item in Items().Where(item => item.Name == material && item.Block == BlockKind.None))

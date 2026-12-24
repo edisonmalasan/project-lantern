@@ -100,8 +100,8 @@ new = 'saves.WriteDown(character, SaveFile.BodyOf(character), moment)'
 [[break]]
 name = "Saver: the time played is of the moment"
 file = "game/Assets/Lantern/Rules/Saver.cs"
-old = 'SaveFile.BodyOf(start, blocks.Pack(), visits)'
-new = 'SaveFile.BodyOf(SaveFile.StartOf(world), blocks.Pack(), visits)'
+old = 'SaveFile.BodyOf(start, blocks.Pack(), rest)'
+new = 'SaveFile.BodyOf(SaveFile.StartOf(world), blocks.Pack(), rest)'
 
 [[break]]
 name = "Saver: the time in the file is of the moment"

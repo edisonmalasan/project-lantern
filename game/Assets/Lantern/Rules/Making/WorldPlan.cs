@@ -179,5 +179,57 @@ namespace Lantern.Rules
             WriteSpot(GrumpyBoxChest);
             WriteSpot(LowNoteChest);
         }
+
+        /// <summary>What Write wrote, of a World so many columns wide. Throws if it cannot be one.</summary>
+        internal static WorldPlan Read(BinaryReader reader, int columns)
+        {
+            Spot ReadSpot() => new Spot(reader.ReadInt32(), reader.ReadInt32());
+            Area ReadArea() => new Area(reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32(), reader.ReadInt32());
+            void ReadAreas(List<Area> areas)
+            {
+                for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                    areas.Add(ReadArea());
+            }
+            int[] ReadRows()
+            {
+                // Asked before the memory is taken.
+                if (reader.ReadInt32() != columns)
+                    throw new InvalidDataException("The Plan is of a World of another width.");
+                var rows = new int[columns];
+                for (int x = 0; x < columns; x++)
+                    rows[x] = reader.ReadInt32();
+                return rows;
+            }
+
+            var plan = new WorldPlan
+            {
+                Seed = reader.ReadUInt64(), Attempt = reader.ReadInt32(), Surface = ReadRows(), LayerBorder = ReadRows(),
+                Start = ReadSpot(), Belfry = ReadArea(), BelfryFloor = ReadSpot()
+            };
+            ReadAreas(plan.Houses);
+            ReadAreas(plan.Reserved);
+            ReadAreas(plan.Entrances);
+            ReadAreas(plan.MobStretches);
+            ReadAreas(plan.SiltBeds);
+            ReadAreas(plan.StreamBeds);
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                var chamber = new Chamber(ReadArea(), reader.ReadInt32(), PackedRecord.ReadYesOrNo(reader), PackedRecord.ReadYesOrNo(reader));
+                ReadAreas(chamber.Ledges);
+                plan.Chambers.Add(chamber);
+            }
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+                plan.Ways.Add(new Way(ReadArea(), PackedRecord.ReadYesOrNo(reader)));
+            for (int left = PackedRecord.ReadCount(reader); left > 0; left--)
+            {
+                var kind = (FindKind)reader.ReadByte();
+                if (kind > FindKind.PipeMouth)
+                    throw new InvalidDataException($"The Plan has a find this game does not know: {kind}.");
+                plan.Finds.Add(new Find(kind, ReadSpot(), reader.ReadInt32()));
+            }
+            plan.GrumpyBoxChest = ReadSpot();
+            plan.LowNoteChest = ReadSpot();
+            return plan;
+        }
     }
 }

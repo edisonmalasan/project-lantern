@@ -54,7 +54,7 @@ namespace Lantern.Rules
                 if (spot.Y == house.Y)
                     continue;
                 bool isSide = spot.X == house.X || spot.X == house.Right, isDoor = spot.Y <= house.Y + DoorHeight;
-                Put(spot, spot.Y == house.Top || isSide && !isDoor ? BlockKind.Timber : BlockKind.None);
+                Put(spot, spot.Y == house.Top || isSide && !isDoor ? BlockKind.HouseTimber : BlockKind.None);
             }
         }
 

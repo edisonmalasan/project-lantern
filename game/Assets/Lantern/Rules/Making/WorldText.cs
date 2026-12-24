@@ -36,6 +36,7 @@ namespace Lantern.Rules
                 BlockKind.Frame => plan.Belfry.Contains(spot) ? '=' : 'E',
                 BlockKind.Stone => '#',
                 BlockKind.Timber => 't',
+                BlockKind.HouseTimber => 'w',
                 BlockKind.BrassOre => 'v',
                 BlockKind.Rubble => 'r',
                 BlockKind.Silt => 's',

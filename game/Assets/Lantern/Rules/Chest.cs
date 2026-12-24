@@ -149,9 +149,11 @@ namespace Lantern.Rules
         /// Makes this chest what the bytes say. Throws InvalidDataException, and changes nothing, if they are damaged,
         /// no chest, or made by a newer game.
         /// </summary>
-        public void Unpack(byte[] packed)
+        public void Unpack(byte[] packed) => Become(PackedChest.Read(packed));
+
+        /// <summary>The other one is not used any more.</summary>
+        internal void Become(Chest read)
         {
-            Chest read = PackedChest.Read(packed);
             stacks = read.stacks;
             NotForCrafting = read.NotForCrafting;
             Version++;
