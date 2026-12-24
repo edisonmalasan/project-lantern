@@ -66,7 +66,8 @@ namespace Lantern.Rules
         private const int BeforeTargets = 8;
 
         /// <summary>
-        /// body: which of the three, else 0. targets: only for Pips, where the one or two players stand.
+        /// body: which of the three, else 0. targets: for Pips where the one or two players stand, for a Hop where he hops
+        /// to, and for ClimbsOut what that gives.
         /// </summary>
         public static float[] Details(bool right, UncleForm form, int body, params float[] targets) =>
             new[] { right ? 1f : 0, (float)form.Shape, form.HasNotch ? 1f : 0, form.ThingsOut, body, form.Hole.X, form.Hole.Wide, form.Hole.Mouth }.Concat(targets).ToArray();
@@ -109,6 +110,34 @@ namespace Lantern.Rules
                 (UncleMove.Bite, UncleShape.Hill, 0) => new UncleBite(green, wide, from, right),
                 _ => null
             };
+        }
+
+        /// <summary>
+        /// The targets of UncleMove.ClimbsOut for each of his bodies, in the order of their numbers: from where he sets, and
+        /// where he then stands.
+        /// </summary>
+        public static float[] ClimbsOut(params (float FromX, float ToX)[] bodies) => bodies.SelectMany(body => new[] { body.FromX, body.ToX }).ToArray();
+
+        /// <summary>
+        /// His way in a ClimbsOut, one for each of his bodies, or in a Hop, whose only target is where he hops to. Null if it
+        /// is neither, or no order of his.
+        /// </summary>
+        public static IReadOnlyList<UncleWalk> Walks(BossAttack attack, UncleGreen green)
+        {
+            if (!(Form(attack) is UncleForm form))
+                return null;
+            float[] targets = attack.Details.Skip(BeforeTargets).Select(x => green.AtMost(x, form.Box.Wide)).ToArray();
+            int bodies = form.Shape == UncleShape.Three ? Uncle.LittleOnes : 1;
+            switch ((UncleMove)attack.Move)
+            {
+                case UncleMove.ClimbsOut when targets.Length == 2 * bodies:
+                    return Enumerable.Range(0, bodies).Select(body => new UncleWalk(targets[2 * body], targets[2 * body + 1], Uncle.Climbs)).ToArray();
+                case UncleMove.Hop when targets.Length == 1 && form.Shape == UncleShape.Hill:
+                    float from = form.Middle(green, attack.FromX);
+                    return new[] { new UncleWalk(from, targets[0], Math.Abs(targets[0] - from) / Uncle.HopSpeed[form.ThingsOut]) };
+                default:
+                    return null;
+            }
         }
 
         private static bool IsUpTo(float said, int most) => said >= 0 && said <= most && said == (int)said;

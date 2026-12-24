@@ -98,6 +98,137 @@ namespace Lantern.Tests.Rules
             AssertPlaces(Refusal.None, 163);
         }
 
+        private BossState Sleeping => new BossState(Uncle.Number, Green.Place, BossPhase.Waiting, now, 1, Uncle.Health, 0);
+
+        private void HeWakes()
+        {
+            host.BossFightsOn(Uncle.Number, Green.Ground);
+            host.SetBoss(Sleeping.In(BossPhase.Fighting, now));
+        }
+
+        // His bed is 141 to 154, three deep. In this World it is full, and its ground is of stone.
+        [Test]
+        public void WhileHeSleepsNobodyDigsHisPondOrPutsAnythingIntoIt()
+        {
+            var inBed = new Spot(154, Ground - 1);
+            truth[inBed] = default;
+            Pc reed = Joined(1, 156.5f, With(new Stack(ItemKind.Brick, 5), new Stack(ItemKind.Table, 2)));
+            void Ask(Func<Refusal> what)
+            {
+                Assert.AreEqual(Refusal.None, what(), "Their PC does not know of his bed.");
+                Play(1);
+                AssertTheSame(reed);
+            }
+            host.SetBoss(Sleeping);
+            host.BossKeeps(Uncle.Number, Green.Pond);
+
+            Ask(() => reed.Guest.Dig(new Spot(155, Ground - 1), reed.Body));
+            Assert.AreEqual(BlockKind.Stone, truth[new Spot(155, Ground - 1)].Kind, "The ground beside it.");
+            Ask(() => reed.Guest.Place(10, inBed, BlockShape.Full, reed.Body, Nobody));
+            Assert.AreEqual(BlockKind.None, truth[inBed].Kind);
+            // A table is 2 wide, and only its right half would be in it.
+            truth[new Spot(153, Ground - 1)] = truth[new Spot(152, Ground - 1)] = default;
+            host.BossKeeps(Uncle.Number, new Area(153, Ground - 3, 3, 3));
+            host.Changed(new Spot(152, Ground - 1));
+            host.Changed(new Spot(153, Ground - 1));
+            Play(1);
+            Ask(() => reed.Guest.PutObject(11, new Spot(152, Ground - 1), reed.Body, Nobody));
+            Assert.IsEmpty(objects.All);
+            Ask(() => reed.Guest.Dig(new Spot(156, Ground - 1), reed.Body));
+            Assert.AreEqual(BlockKind.None, truth[new Spot(156, Ground - 1)].Kind, "Beyond it one may.");
+
+            HeWakes();
+            Ask(() => reed.Guest.Place(10, inBed, BlockShape.Full, reed.Body, Nobody));
+            Assert.AreEqual(BlockKind.Brick, truth[inBed].Kind);
+            Ask(() => reed.Guest.PutObject(11, new Spot(152, Ground - 1), reed.Body, Nobody));
+            Assert.AreEqual(1, objects.All.Count());
+        }
+
+        [Test]
+        public void AfterTheFightTheGroundIsForEverybodyAsItWasWhenHeWoke([Values(BossPhase.Waiting, BossPhase.Lost, BossPhase.Beaten)] BossPhase ends)
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 5))), wick = Joined(2, 170.5f);
+            void Dig(int x, int deep = 1)
+            {
+                Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(x, Ground - deep), reed.Body));
+                Play(1);
+            }
+            host.SetBoss(Sleeping);
+            Dig(159);
+            Assert.AreEqual(1, loose.Ids.Count());
+            HeWakes();
+            Dig(161);
+            Dig(161, 2);
+            Assert.AreEqual(1, loose.Ids.Count(), "In the fight his ground gives nothing.");
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(162, Ground), BlockShape.Full, reed.Body, Nobody));
+            Play(1);
+            Dig(162, 0);
+            Assert.AreEqual(ItemKind.Brick, loose[loose.Ids.Last()].Kind, "What was placed does.");
+            Assert.AreEqual(Refusal.None, reed.Guest.Place(10, new Spot(158, Ground), BlockShape.Full, reed.Body, Nobody));
+            Play(3);
+            Assert.AreEqual((BlockKind.None, BlockKind.Brick), (truth[new Spot(161, Ground - 1)].Kind, truth[new Spot(158, Ground)].Kind), "Not before it is over.");
+
+            // Somebody stands in the hole.
+            host.See(2, new Body(161.5f, Ground - 0.6f, 0.8f, 0.8f));
+            host.SetBoss(host.BossNow(Uncle.Number).Value.In(ends, now));
+            Play(1);
+            Assert.AreEqual((BlockKind.None, BlockKind.None), (truth[new Spot(161, Ground - 1)].Kind, truth[new Spot(158, Ground)].Kind));
+            Assert.AreEqual(new Spot(158, Ground), loose.At(loose.Ids.Last()));
+            host.See(2, wick.Body);
+            Play(1);
+            Assert.AreEqual((BlockKind.Stone, BlockKind.Stone, BlockKind.None),
+                (truth[new Spot(161, Ground - 1)].Kind, truth[new Spot(161, Ground - 2)].Kind, truth[new Spot(159, Ground - 1)].Kind));
+            AssertTheSame(reed);
+            AssertTheSame(wick);
+
+            int things = loose.Ids.Count();
+            Dig(161);
+            Assert.AreEqual(things + 1, loose.Ids.Count(), "From now on it gives what it always does.");
+        }
+
+        [Test]
+        public void AMobInAHoleHoldsItOpenTooUntilTheWorldIsClosed()
+        {
+            Pc reed = Joined(1);
+            host.SetBoss(Sleeping);
+            HeWakes();
+            var hole = new Spot(165, Ground - 1);
+            truth[hole] = default;
+            host.Changed(hole);
+            host.Mobs = new[] { new Body(165.5f, Ground - 0.5f, 1, 1) };
+            host.SetBoss(Sleeping);
+            Play(2);
+            Assert.AreEqual(BlockKind.None, truth[hole].Kind);
+            host.GroundGoesBackNow();
+            Assert.AreEqual(BlockKind.Stone, truth[hole].Kind);
+            Play(1);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void ALampThatStoodOnAPlacedBlockFallsForEverybody()
+        {
+            Pc reed = Joined(1);
+            host.SetBoss(Sleeping);
+            HeWakes();
+            var block = new Spot(165, Ground);
+            truth[block] = truth[block].Placed(BlockKind.Brick);
+            host.Changed(block);
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(165, Ground + 1)));
+            host.ObjectsChanged(Chunk.Of(block));
+            host.SetBoss(Sleeping);
+            Play(1);
+            Assert.IsEmpty(objects.All);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void OnlyABossThatIsThereHasAPlace()
+        {
+            Assert.Throws<InvalidOperationException>(() => host.BossKeeps(Uncle.Number, Green.Pond));
+            Assert.Throws<InvalidOperationException>(() => host.BossFightsOn(Uncle.Number, Green.Ground));
+        }
+
         [Test]
         public void EveryPcMakesTheSameAttackOfHis()
         {

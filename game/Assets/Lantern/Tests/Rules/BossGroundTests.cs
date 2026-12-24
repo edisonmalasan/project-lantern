@@ -1,0 +1,207 @@
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    /// <summary>
+    /// The ground after a fight in open land goes back to how it stood when the boss woke: docs/sandbox/boss-fights.md,
+    /// section 1. The place is columns 5 to 14 and rows 5 to 14, and its highest Blocks are in row 9.
+    /// </summary>
+    public sealed class BossGroundTests
+    {
+        private const int Grass = 9;
+        private static readonly Area Place = new Area(5, 5, 10, 10);
+        private static readonly Body[] Nobody = new Body[0];
+
+        private World world;
+        private WorldObjects objects;
+        private LooseItems loose;
+        private BossGround ground;
+
+        [SetUp]
+        public void AFlatPlace()
+        {
+            world = new World(20, 20);
+            for (int x = 0; x < 20; x++)
+                for (int y = 0; y <= Grass; y++)
+                    world[new Spot(x, y)] = new Block(BlockKind.Silt, wall: WallKind.Stone);
+            objects = new WorldObjects(world);
+            loose = new LooseItems();
+            ground = new BossGround(world, objects, loose, Place);
+        }
+
+        private void Dig(int x, int fromY, int toY)
+        {
+            for (int y = fromY; y <= toY; y++)
+                world[new Spot(x, y)] = world[new Spot(x, y)].Dug();
+        }
+
+        private void Put(int x, int y, BlockKind kind = BlockKind.Timber) => world[new Spot(x, y)] = world[new Spot(x, y)].Placed(kind);
+
+        private BlockKind At(int x, int y) => world[new Spot(x, y)].Kind;
+
+        private static Body Standing(int x, int feet) => new Body(x + 0.5f, feet + 0.4f, 0.8f, 0.8f);
+
+        [Test]
+        public void HolesFromTheFightAreFilledAndThoseFromBeforeStay()
+        {
+            Dig(6, 7, 9);
+            Assert.IsTrue(ground.IsWhole);
+            ground.Remember();
+            Dig(8, 5, 9);
+            Dig(6, 5, 6);
+            Dig(9, 4, 4);
+            Dig(15, 9, 9);
+
+            (var blocks, var letGo) = ground.GoesBack(Nobody);
+
+            Assert.IsTrue(ground.IsWhole);
+            CollectionAssert.AreEquivalent(Enumerable.Range(5, 5).Select(y => new Spot(8, y)).Concat(new[] { new Spot(6, 5), new Spot(6, 6) }), blocks);
+            Assert.IsEmpty(letGo);
+            Assert.AreEqual(new Block(BlockKind.Silt, wall: WallKind.Stone), world[new Spot(8, 9)]);
+            Assert.AreEqual((BlockKind.Silt, BlockKind.None, BlockKind.None), (At(6, 6), At(6, 7), At(6, 9)));
+            Assert.AreEqual((BlockKind.None, BlockKind.None), (At(9, 4), At(15, 9)), "Outside of his place.");
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        [Test]
+        public void WhatWasPlacedInTheFightFallsWhereItWas()
+        {
+            ground.Remember();
+            Put(7, 10);
+            // Dug and built up again with something else.
+            Dig(9, 9, 9);
+            Put(9, 9, BlockKind.Brick);
+
+            (var blocks, _) = ground.GoesBack(Nobody);
+
+            CollectionAssert.AreEquivalent(new[] { new Spot(7, 10), new Spot(9, 9) }, blocks);
+            Assert.AreEqual(BlockKind.None, At(7, 10));
+            CollectionAssert.AreEquivalent(new[] { (ItemKind.Timber, new Spot(7, 10)), (ItemKind.Brick, new Spot(9, 9)) }, loose.Ids.Select(id => (loose[id].Kind, loose.At(id))));
+            Assert.IsFalse(ground.IsWhole, "The brick lies in the hole.");
+            Assert.IsEmpty(ground.GoesBack(Nobody).Blocks);
+
+            loose.MoveTo(loose.Ids.Last(), new Spot(1, 10));
+            loose.MoveTo(loose.Ids.First(), new Spot(1, 10));
+            CollectionAssert.AreEqual(new[] { new Spot(9, 9) }, ground.GoesBack(Nobody).Blocks);
+            Assert.AreEqual((BlockKind.Silt, true), (At(9, 9), ground.IsWhole));
+        }
+
+        [Test]
+        public void WhatWasPlacedBeforeStaysAndDoesNotComeBackOnceItIsGone()
+        {
+            Put(7, 10);
+            Put(8, 10);
+            Put(9, 10);
+            ground.Remember();
+            Dig(8, 10, 10);
+            Dig(9, 10, 10);
+            Put(9, 10, BlockKind.Brick);
+
+            ground.GoesBack(Nobody);
+
+            Assert.AreEqual((BlockKind.Timber, BlockKind.None, BlockKind.None, true), (At(7, 10), At(8, 10), At(9, 10), ground.IsWhole));
+            Assert.AreEqual(ItemKind.Brick, loose[loose.Ids.Single()].Kind);
+        }
+
+        [Test]
+        public void AHoleWaitsUntilNobodyIsInItAndTheOthersDoNot()
+        {
+            ground.Remember();
+            Dig(6, 6, 9);
+            Dig(7, 6, 6);
+            Dig(10, 6, 9);
+
+            CollectionAssert.AreEquivalent(new[] { 6, 7, 8, 9 }.Select(y => new Spot(10, y)), ground.GoesBack(new[] { Standing(7, 6) }).Blocks);
+            Assert.AreEqual((BlockKind.None, BlockKind.None, false), (At(6, 9), At(7, 6), ground.IsWhole));
+            Assert.IsEmpty(ground.GoesBack(new[] { Standing(6, 9) }).Blocks);
+
+            // On the grass, right beside the hole and over it.
+            Assert.AreEqual(5, ground.GoesBack(new[] { Standing(5, 10), Standing(6, 10) }).Blocks.Count);
+            Assert.IsTrue(ground.IsWhole);
+        }
+
+        [Test]
+        public void AThingThatLiesInAHoleIsNotBuried()
+        {
+            ground.Remember();
+            Dig(6, 5, 9);
+            Dig(7, 5, 9);
+            int thing = loose.Add(new Stack(ItemKind.Honey, 1), new Spot(6, 7));
+
+            ground.GoesBack(Nobody);
+
+            Assert.AreEqual((BlockKind.Silt, BlockKind.None, BlockKind.None, BlockKind.Silt), (At(6, 6), At(6, 7), At(6, 9), At(7, 7)), "There is a way out for it.");
+            loose.MoveTo(thing, new Spot(6, 10));
+            ground.GoesBack(Nobody);
+            Assert.IsTrue(ground.IsWhole);
+            Assert.AreEqual(BlockKind.Silt, At(6, 7));
+        }
+
+        [Test]
+        public void AChestThatStandsInAHoleKeepsItsPlace()
+        {
+            ground.Remember();
+            Dig(6, 8, 9);
+            objects.Put(new WorldObject(ItemKind.Chest, new Spot(6, 8)));
+
+            ground.GoesBack(Nobody);
+
+            Assert.AreEqual((BlockKind.None, BlockKind.None, false), (At(6, 8), At(6, 9), ground.IsWhole));
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        [Test]
+        public void AnObjectOnABlockThatGoesFallsToo()
+        {
+            ground.Remember();
+            Put(7, 10);
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(7, 11)));
+
+            (_, var letGo) = ground.GoesBack(Nobody);
+
+            CollectionAssert.AreEqual(new[] { Chunk.Of(new Spot(7, 11)) }, letGo);
+            Assert.IsNull(objects[new Spot(7, 11)]);
+            CollectionAssert.AreEquivalent(new[] { ItemKind.Timber, ItemKind.Lamp }, loose.Ids.Select(id => loose[id].Kind));
+        }
+
+        [Test]
+        public void GroundIsLentUntilItHasGoneBack()
+        {
+            Assert.IsFalse(ground.IsLent(new Spot(6, 9)));
+            ground.Remember();
+            Assert.AreEqual((true, false), (ground.IsLent(new Spot(6, 9)), ground.IsLent(new Spot(4, 9))));
+            Dig(6, 9, 9);
+            Dig(8, 9, 9);
+            ground.GoesBack(new[] { Standing(6, 9) });
+            Assert.AreEqual((true, false), (ground.IsLent(new Spot(6, 9)), ground.IsLent(new Spot(8, 9))));
+        }
+
+        [Test]
+        public void IfItWakesBeforeAllIsWholeTheRestGoesBackAfterTheNextFight()
+        {
+            ground.Remember();
+            Dig(6, 9, 9);
+            Dig(8, 9, 9);
+            ground.GoesBack(new[] { Standing(6, 9) });
+            Dig(10, 9, 9);
+            ground.Remember();
+            Dig(12, 9, 9);
+
+            ground.GoesBack(Nobody);
+
+            Assert.AreEqual((BlockKind.Silt, BlockKind.None, BlockKind.Silt), (At(6, 9), At(10, 9), At(12, 9)), "The one at 10 was dug in peace.");
+        }
+
+        // An evil turned it in the fight: that is none of the boss's doing.
+        [Test]
+        public void WhatIsOnlySickStays()
+        {
+            ground.Remember();
+            world[new Spot(6, 9)] = world[new Spot(6, 9)].Turned(Sickness.Hush);
+            Assert.IsEmpty(ground.GoesBack(Nobody).Blocks);
+            Assert.AreEqual((Sickness.Hush, true), (world[new Spot(6, 9)].Sickness, ground.IsWhole));
+        }
+    }
+}

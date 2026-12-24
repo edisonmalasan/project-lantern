@@ -1,0 +1,380 @@
+# Great-Uncle Gulp's place, how he is woken, more friends in the fight, and how he goes about (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "the pond without its edge"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'new Area(Bed.X - 1, Bed.Y - 1, Bed.Width + 2, Bed.Height + 1)'
+new = 'Bed'
+
+[[break]]
+name = "his ground without the soil"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'Floor - Uncle.SoilDeep, Place.Width, Place.Top - Floor + 1 + Uncle.SoilDeep'
+new = 'Floor, Place.Width, Place.Top - Floor + 1'
+
+[[break]]
+name = "near his middle"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = '<= box.Wide / 2f + Uncle.Near'
+new = '<= Uncle.Near'
+
+[[break]]
+name = "near from any height"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = '''
+            && player.Y >= Floor - Uncle.NearHigh && player.Y <= Floor + box.High + Uncle.NearHigh'''
+new = ''
+
+[[break]]
+name = "near from any depth"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'player.Y >= Floor - Uncle.NearHigh && '
+new = ''
+
+[[break]]
+name = "near from the grass up"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'Floor + box.High + Uncle.NearHigh'
+new = 'Floor + Uncle.NearHigh'
+
+[[break]]
+name = "he waits as short as Old Hush"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'GoesToBed = 10'
+new = 'GoesToBed = 3'
+
+[[break]]
+name = "two things wake him"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'Meals = 3'
+new = 'Meals = 2'
+
+[[break]]
+name = "he never forgets what he had"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '''            if (today != day)
+                eaten.Clear();
+'''
+new = ''
+
+[[break]]
+name = "he forgets in every step"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'if (today != day)'
+new = 'if (true)'
+
+[[break]]
+name = "fed he goes on eating"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'if (IsFed || isFullOn == today)'
+new = 'if (isFullOn == today)'
+
+[[break]]
+name = "beaten he is hungry at once"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'if (IsFed || isFullOn == today)'
+new = 'if (IsFed)'
+
+[[break]]
+name = "he eats what fell in"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'loose.IsThrown(id) && '
+new = ''
+
+[[break]]
+name = "he eats what lies on the green"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = ' && green.Bed.Contains(loose.At(id))'
+new = ''
+
+[[break]]
+name = "he eats anything"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'Likes(loose[id].Kind) && '
+new = ''
+
+[[break]]
+name = "he eats the same thing again"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '&& eaten.Add(loose[id].Kind))'
+new = '&& (eaten.Add(loose[id].Kind) || true))'
+
+[[break]]
+name = "what he eats is still there"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '                    loose.UseUpOne(id);'
+new = '                    ;'
+
+[[break]]
+name = "he keeps what he does not eat"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '''                loose.MoveTo(id, Beside());
+'''
+new = ''
+
+[[break]]
+name = "he eats a fourth thing"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'return IsFed = true;'
+new = 'IsFed = true;'
+
+[[break]]
+name = "awake again both eyes are open"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '''                eaten.Clear();
+                return'''
+new = '                return'
+
+[[break]]
+name = "beaten he can be struck"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '''            IsFed = false;
+'''
+new = ''
+
+[[break]]
+name = "beaten he forgets the day"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '''            isFullOn = today;
+'''
+new = ''
+
+[[break]]
+name = "he eats bell bronze"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = '''kind != ItemKind.BellBronze
+            && '''
+new = ''
+
+[[break]]
+name = "he eats weapons"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'ItemGroup.Block or'
+new = 'ItemGroup.Weapon or ItemGroup.Block or'
+
+[[break]]
+name = "he eats what is worn"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'ItemGroup.Block or'
+new = 'ItemGroup.Other or ItemGroup.Block or'
+
+[[break]]
+name = "he spits against the wall"
+file = "game/Assets/Lantern/Rules/UnclePond.cs"
+old = 'green.Bed.X == green.Inside.X ? green.Bed.Right + 1 : green.Bed.X - 1'
+new = 'green.Bed.Right + 1'
+
+[[break]]
+name = "everything was thrown"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'loose) && loose.Thrower != null'
+new = 'loose)'
+
+[[break]]
+name = "the whole stack is gone"
+file = "game/Assets/Lantern/Rules/LooseItems.cs"
+old = 'loose.Stack.With(loose.Stack.Count - 1)'
+new = 'default'
+
+[[break]]
+name = "he shrinks"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            if (Boss.HealthFor(Uncle.Health, players) <= before)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "he is whole again when a friend comes"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'left[body] = BossFight.Grown(left[body], before, Full);'
+new = 'left[body] = Full;'
+
+[[break]]
+name = "he keeps the health of before"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''                left[body] = BossFight.Grown(left[body], before, Full);
+'''
+new = ''
+
+[[break]]
+name = "he may have no more than before"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''                most[body] = BossFight.Grown(most[body], before, Full);
+'''
+new = ''
+
+[[break]]
+name = "what is out is still inside"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'Enumerable.Range(ThingsOut + 1, Uncle.Things - ThingsOut)'
+new = 'Enumerable.Range(1, Uncle.Things)'
+
+[[break]]
+name = "he hops as soon as he stands"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'hasBitten = mustSpit = mayHop = false;'
+new = 'hasBitten = mustSpit = false;'
+
+[[break]]
+name = "he hops away from his bite"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'mayHop = last == UncleMove.Flop || last == UncleMove.Pips && Shape == UncleShape.Hill;'
+new = 'mayHop = Shape == UncleShape.Hill;'
+
+[[break]]
+name = "a tower hops"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'last == UncleMove.Pips && Shape == UncleShape.Hill'
+new = 'last == UncleMove.Pips'
+
+[[break]]
+name = "after Pips he stays"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = 'last == UncleMove.Flop || last == UncleMove.Pips && Shape == UncleShape.Hill'
+new = 'last == UncleMove.Flop'
+
+[[break]]
+name = "he hops while he attacks"
+file = "game/Assets/Lantern/Rules/UncleChooser.cs"
+old = '''            mayHop = false;
+'''
+new = ''
+
+[[break]]
+name = "he hops beyond them"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'Math.Min(Math.Abs(toPlayer - x), Uncle.HopSpeed[thingsOut] * seconds)'
+new = 'Uncle.HopSpeed[thingsOut] * seconds'
+
+[[break]]
+name = "he hops one way only"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'toPlayer > x ? x + far : x - far'
+new = 'x + far'
+
+[[break]]
+name = "he is always as slow"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'Uncle.HopSpeed[thingsOut] * seconds'
+new = 'Uncle.HopSpeed[0] * seconds'
+
+[[break]]
+name = "he hops into the wall"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'return green.AtMost(toPlayer > x ? x + far : x - far, Uncle.Hill[thingsOut].Wide);'
+new = 'return toPlayer > x ? x + far : x - far;'
+
+[[break]]
+name = "a hole goes on under the wall"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'green.Inside.HasColumn(x) && '
+new = ''
+
+[[break]]
+name = "the hole ends at this column to the left"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'while (IsOpen(left - 1))'
+new = 'while (false)'
+
+[[break]]
+name = "the hole ends at this column to the right"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'while (IsOpen(right + 1))'
+new = 'while (false)'
+
+[[break]]
+name = "a pancake climbs out"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'UncleForm.IsRooted(form.Shape) || '
+new = ''
+
+[[break]]
+name = "without a hole he moves"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = ' || !IsOpen(column)'
+new = ''
+
+[[break]]
+name = "the ball stands over its hole"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = '(form.Shape == UncleShape.Ball ? Uncle.StopsWide : wide)'
+new = 'wide'
+
+[[break]]
+name = "a hole as wide as himself carries him"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'if (right - left + 1 < ('
+new = 'if (right - left + 1 <= ('
+
+[[break]]
+name = "he climbs out to the right"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'float near = toPlayer >= middle ? atRight : atLeft'
+new = 'float near = atRight'
+
+[[break]]
+name = "he climbs into the wall"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'return green.AtMost(near, wide) == near ? near :'
+new = 'return near >= 0 ? near :'
+
+[[break]]
+name = "in the hole though the other side is free"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'green.AtMost(far, wide) == far ? far : '
+new = ''
+
+[[break]]
+name = "he is there at once"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'time >= Takes ? ToX'
+new = 'time >= 0 ? ToX'
+
+[[break]]
+name = "he goes on"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'time >= Takes ? ToX : '
+new = ''
+
+[[break]]
+name = "he starts before he starts"
+file = "game/Assets/Lantern/Rules/UncleWalk.cs"
+old = 'Math.Max(0, time)'
+new = 'time'
+
+[[break]]
+name = "one way for three of them"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'int bodies = form.Shape == UncleShape.Three ? Uncle.LittleOnes : 1;'
+new = 'int bodies = 1;'
+
+[[break]]
+name = "half a way"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'when targets.Length == 2 * bodies'
+new = 'when targets.Length > 0'
+
+[[break]]
+name = "any shape hops"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = ' && form.Shape == UncleShape.Hill:'
+new = ':'
+
+[[break]]
+name = "a Hop to nowhere"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'when targets.Length == 1 && form'
+new = 'when form'
+
+[[break]]
+name = "each hop takes as long"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '/ Uncle.HopSpeed[form.ThingsOut])'
+new = '/ Uncle.HopSpeed[0])'
+
+[[break]]
+name = "out of the garden"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = '.Select(x => green.AtMost(x, form.Box.Wide)).ToArray();'
+new = '.ToArray();'

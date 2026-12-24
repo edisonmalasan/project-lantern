@@ -578,19 +578,19 @@ new = 'players.ToArray()'
 
 [[break]]
 name = "he waits longer"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/Hush.cs"
 old = 'HealsAfter = 3'
 new = 'HealsAfter = 4'
 
 [[break]]
 name = "the next try waits longer"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = 'AgainAfterLoss = 3'
 new = 'AgainAfterLoss = 4'
 
 [[break]]
 name = "a fight begins twice"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
             if (Phase != BossPhase.Waiting)
                 return false;
@@ -599,7 +599,7 @@ new = '            fighters'
 
 [[break]]
 name = "a new fight counts the last one's players"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
             fighters.Clear();
 '''
@@ -607,7 +607,7 @@ new = ''
 
 [[break]]
 name = "he is woken from outside"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
             if (fighters.Count == 0)
                 return false;
@@ -616,7 +616,7 @@ new = ''
 
 [[break]]
 name = "a new fight remembers that he was left"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
             Players = Fighting;
             isLeft = false;
@@ -627,47 +627,47 @@ new = '''
 
 [[break]]
 name = "nobody is ever lost for"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = 'players.Any(player => IsIn(player.Id)) && players'
 new = 'false && players'
 
 [[break]]
 name = "lost though none of them is there"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = 'players.Any(player => IsIn(player.Id)) && players'
 new = 'players'
 
 [[break]]
 name = "a friend far away keeps the fight"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = 'player.IsDown || !IsIn(player.Id)'
 new = 'player.IsDown'
 
 [[break]]
 name = "coming back does not count"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
                 isLeft = false;
-                return HushNews.CameBack;'''
-new = '                return HushNews.CameBack;'
+                return BossNews.CameBack;'''
+new = '                return BossNews.CameBack;'
 
 [[break]]
 name = "who joins is not counted"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
             Players = Fighting;
-            return HushNews.Joined;'''
-new = '            return HushNews.Joined;'
+            return BossNews.Joined;'''
+new = '            return BossNews.Joined;'
 
 [[break]]
 name = "a share is rounded down"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = 'fullNow + fullBefore - 1'
 new = 'fullNow'
 
 [[break]]
 name = "a lost fight is won"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
             if (Phase != BossPhase.Fighting)
                 return false;
@@ -676,7 +676,7 @@ new = '            Phase = BossPhase.Beaten'
 
 [[break]]
 name = "he wakes though he was not beaten"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
             if (Phase != BossPhase.Beaten)
                 return false;
@@ -685,7 +685,7 @@ new = ''
 
 [[break]]
 name = "the time begins anew each look"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = '''
             if (!isLeft)
 '''
@@ -695,20 +695,20 @@ new = '''
 
 [[break]]
 name = "more than four count"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
+file = "game/Assets/Lantern/Rules/BossFight.cs"
 old = 'Math.Min(fighters.Count, Boss.MostPlayers)'
 new = 'fighters.Count'
 
 [[break]]
 name = "a Ghost holds him"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
-old = '!player.IsDown && hall.Holds'
-new = 'hall.Holds'
+file = "game/Assets/Lantern/Rules/BossFight.cs"
+old = '!player.IsDown && isInItsPlace'
+new = 'isInItsPlace'
 
 [[break]]
 name = "everybody in the World is in his place"
-file = "game/Assets/Lantern/Rules/HushFight.cs"
-old = '!player.IsDown && hall.Holds(player.Body)'
+file = "game/Assets/Lantern/Rules/BossFight.cs"
+old = '!player.IsDown && isInItsPlace(player.Body)'
 new = '!player.IsDown'
 
 [[break]]

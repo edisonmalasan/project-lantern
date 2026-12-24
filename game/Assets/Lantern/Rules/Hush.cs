@@ -18,6 +18,9 @@ namespace Lantern.Rules
 
         public const float Margin = Boss.Margin;
 
+        /// <summary>So long he waits when nobody stands in his hall: for BossFight.</summary>
+        public const float HealsAfter = 3;
+
         public const float SlamWarning = 0.7f, SlamRaise = 1.5f, SlamDrop = 0.15f, SlamImpact = 0.05f, SlamStuck = 1.2f,
             SlamRise = 0.4f, SlamStuckHeight = 0.4f, WaveSpeed = 11, WaveWidth = 0.6f, WaveHeight = 0.5f;
 

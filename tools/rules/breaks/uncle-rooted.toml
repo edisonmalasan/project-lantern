@@ -245,8 +245,10 @@ new = 'return ('
 [[break]]
 name = "an order for him out of his place"
 file = "game/Assets/Lantern/Rules/UncleOrders.cs"
-old = 'form.Middle(green, attack.FromX)'
-new = 'attack.FromX'
+old = '''            float from = form.Middle(green, attack.FromX);
+            float[]'''
+new = '''            float from = attack.FromX;
+            float[]'''
 
 [[break]]
 name = "the ball spits"
@@ -287,7 +289,7 @@ new = 'from, right)'
 [[break]]
 name = "he falls though nobody is there"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = '!mustSpit && Nearest(bodies, near).Away <= wide / 2 + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near)'
+old = '!mustSpit && Nearest(bodies, near).Away <= box.Wide / 2f + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near)'
 new = 'AtTheNearest(move, bodies, near)'
 
 [[break]]
@@ -305,32 +307,32 @@ new = 'mustSpit |= hasTurned;'
 [[break]]
 name = "he bites once in a fight"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'hasBitten = mustSpit = false;'
-new = 'mustSpit = false;'
+old = 'hasBitten = mustSpit = mayHop = false;'
+new = 'mustSpit = mayHop = false;'
 
 [[break]]
 name = "he remembers the corner in his next shape"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'hasBitten = mustSpit = false;'
-new = 'hasBitten = false;'
+old = 'hasBitten = mustSpit = mayHop = false;'
+new = 'hasBitten = mayHop = false;'
 
 [[break]]
 name = "he reaches from his middle"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = '<= wide / 2 + reach'
+old = '<= box.Wide / 2f + reach'
 new = '<= reach'
 
 [[break]]
 name = "he does not reach quite so far"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = '<= wide / 2 + reach'
-new = '< wide / 2 + reach'
+old = '<= box.Wide / 2f + reach'
+new = '< box.Wide / 2f + reach'
 
 [[break]]
 name = "he is as wide as before"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'wide = form.Box.Wide;'
-new = 'wide = 4;'
+old = 'box = form.Box;'
+new = 'box = (4, 13);'
 
 [[break]]
 name = "anybody builds into his hole"

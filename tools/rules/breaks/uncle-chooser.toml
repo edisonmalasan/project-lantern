@@ -46,7 +46,7 @@ new = 'bodies'
 [[break]]
 name = "whoever is far away is meant"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = '!player.IsDown && bodies.Values.Any(x => Math.Abs(player.Body.X - x) <= Uncle.Near)'
+old = '!player.IsDown && bodies.Values.Any(x => green.IsNear(player.Body, x, box))'
 new = '!player.IsDown'
 
 [[break]]

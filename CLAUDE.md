@@ -245,7 +245,7 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 
 ### Great-Uncle Gulp
 
-`docs/sandbox/boss-fights.md`, ticket #74. The Host's, in `Lantern/Rules`; so far which shape a hole gives him, his attacks as shapes, when he does what to whom, and what is pulled out of him; not yet his Slurp, and his place.
+`docs/sandbox/boss-fights.md`, ticket #74. The Host's, in `Lantern/Rules`; so far which shape a hole gives him, his attacks as shapes, when he does what to whom, what is pulled out of him, his place, how he is woken and how he goes about; not yet his Slurp, his gifts, and that the World remembers him.
 
 - When his wave arrives, ask `UncleMould.Of` once and keep the answer: `Shape`, `HasNotch`, and in `Holes` where he climbs out. It reads the Blocks of that moment. Give it his green, the row of the grass, the first column the wave runs over and how many it runs.
 - The numbers of `UncleShape` and `UncleMove` will be sent: never change one.
@@ -254,7 +254,11 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - `UncleChooser` says what he does next: `Begin` when he wakes, `Next` in every step, `Over` when an attack is over with its Open time (`BossStrike.Length`; not for a little flop; with `UncleFall.HasTurned`), `Becomes` when he has climbed out. A Pour for nobody goes to his bed.
 - Say each attack to the Guests with `WorldHost.BossAttacks` and `UncleOrders.Details`; the Host and every Guest make it with `UncleOrders.Strike`. Every order also says how he looks (`UncleForm`); `UncleForm.Middle` is where his box stands. A boss has one attack at a time: the next order ends the one before on every PC, so send it only when nothing of that one hurts any more.
 - `UncleHealth` is his health, as one or as three, and the bulge: `Passes` in every step with the threads on it, `Hurt` for each blow, `Pours` when the wave begins and `Stops` when it stops, `ComesOutAsThree`. Only while `Bulge` says so there is one, and every thread on it lets go when it is gone. At `CameOut` give `LastOut` to `UncleThings.ComesOut`.
+- **He is woken** through `UnclePond`: `Eats` in every step while he sleeps, with `WorldClock.Day`; it eats what players threw in. True, or a blow on the pond while `IsFed`: `BossFight.Begin` for those near (`UncleGreen.IsNear`). `IsBeaten` when he is.
+- **His place:** say `WorldHost.BossKeeps` with `UncleGreen.Pond` once, and `BossFightsOn` with `UncleGreen.Ground` each time he wakes, before `SetBoss`. A friend joins (`BossNews.Joined`): `UncleHealth.Grows`. When he is beaten, all that is still `Inside` comes out.
+- **On his way:** in his rests ask `UncleChooser.HopsFor`, then `UncleWalk.Hop` says where to; out of a hole `UncleWalk.OutOf`. Both are orders like his attacks (`UncleMove.Hop` and `ClimbsOut`, made with `UncleOrders.Walks`) and hurt nobody.
 - `UncleThings` is what lies on the green: call `Settle` after digging, `Eats` for each player in every step, `Clear` when the fight is over. `UncleOrders.Strike` needs its `All`, for cart and boat stop Pips.
+- `BossFight` says for every boss when a fight begins, who is in it, and when it is left, lost or won: call `Look` often. A boss in open land has a `BossGround`, which `WorldHost.BossFightsOn` keeps: after the fight all goes back to how it was when it woke, and until then natural ground gives nothing. Call `WorldHost.GroundGoesBackNow` before the last save.
 - What is the same for all bosses, such as health for more players, is in `Boss`, and in `BossTurns` that no boss does the same three times and that all are meant in turn: no copies.
 
 ### Find each other

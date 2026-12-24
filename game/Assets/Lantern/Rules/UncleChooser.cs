@@ -15,7 +15,10 @@ namespace Lantern.Rules
         Roll = 5,
         LittleFlop = 6,
         Bite = 7,
-        Slurp = 8
+        Slurp = 8,
+        /// <summary>He climbs out of his hole in his new shape. He hurts nobody then, nor while he hops.</summary>
+        ClimbsOut = 9,
+        Hop = 10
     }
 
     /// <summary>One attack: what, by which of his bodies, and whom it means.</summary>
@@ -41,19 +44,24 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class UncleChooser
     {
+        private readonly UncleGreen green;
         private readonly BossTurns turns;
         // Which little uncles have had their turn in this round.
         private readonly HashSet<int> done = new HashSet<int>();
         // The last: when the last little flop is over, with its Open time.
         private double shapeSince, nextAt, littleIsOver;
-        private bool hasPoured, hasBitten, mustSpit;
+        private bool hasPoured, hasBitten, mustSpit, mayHop;
         private UncleMove last;
-        private float wide;
+        private (int Wide, int High) box;
 
         public UncleShape Shape { get; private set; }
 
         /// <summary>Given n, draw gives a whole number from 0 to n - 1.</summary>
-        public UncleChooser(Func<int, int> draw) => turns = new BossTurns(draw);
+        public UncleChooser(UncleGreen green, Func<int, int> draw)
+        {
+            this.green = green;
+            turns = new BossTurns(draw);
+        }
 
         /// <summary>He wakes.</summary>
         public void Begin(double now)
@@ -68,9 +76,9 @@ namespace Lantern.Rules
         public void Becomes(UncleForm form, double now, bool isBelowHalf)
         {
             Shape = form.Shape;
-            wide = form.Box.Wide;
+            box = form.Box;
             shapeSince = now;
-            hasBitten = mustSpit = false;
+            hasBitten = mustSpit = mayHop = false;
             done.Clear();
             turns.ForgetMoves();
             nextAt = now + RestFor(isBelowHalf);
@@ -84,7 +92,12 @@ namespace Lantern.Rules
         {
             nextAt = now + (last == UncleMove.Bite ? Uncle.AfterBite : RestFor(isBelowHalf));
             mustSpit = hasTurned;
+            // After a bite he stays beside the hole that his wave is to find.
+            mayHop = last == UncleMove.Flop || last == UncleMove.Pips && Shape == UncleShape.Hill;
         }
+
+        /// <summary>For so many seconds from now he may hop, for UncleWalk.Hop: only the hill does, and only in his rests.</summary>
+        public float HopsFor(double now) => mayHop ? (float)Math.Max(0, nextAt - now) : 0;
 
         private static float RestFor(bool isBelowHalf) => isBelowHalf ? Boss.RestBelowHalf : Boss.Rest;
 
@@ -94,7 +107,7 @@ namespace Lantern.Rules
         /// </summary>
         public UncleTurn? Next(double now, bool isBelowHalf, IReadOnlyDictionary<int, float> bodies, IEnumerable<BossPlayer> players)
         {
-            List<BossPlayer> near = players.Where(player => !player.IsDown && bodies.Values.Any(x => Math.Abs(player.Body.X - x) <= Uncle.Near)).ToList();
+            List<BossPlayer> near = players.Where(player => !player.IsDown && bodies.Values.Any(x => green.IsNear(player.Body, x, box))).ToList();
             if (now < nextAt || near.Count == 0)
                 return null;
 
@@ -123,6 +136,7 @@ namespace Lantern.Rules
                 hasPoured = true;
             }
             last = turn.Move;
+            mayHop = false;
             if (last != UncleMove.LittleFlop)
                 nextAt = double.PositiveInfinity;
             return turn;
@@ -137,7 +151,7 @@ namespace Lantern.Rules
 
         // Tower and pancake cannot follow anybody.
         private UncleTurn Rooted(UncleMove move, float reach, IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near) =>
-            !mustSpit && Nearest(bodies, near).Away <= wide / 2 + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near);
+            !mustSpit && Nearest(bodies, near).Away <= box.Wide / 2f + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near);
 
         private UncleTurn Pips(IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near)
         {

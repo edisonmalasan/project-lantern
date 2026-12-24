@@ -11,13 +11,15 @@ namespace Lantern.Tests.Rules
     {
         private static readonly BossPlayer Ann = At(1, 20), Ben = At(2, 40), Cat = At(3, 45);
 
+        private static readonly UncleGreen Green = new UncleGreen(new Area(10, 20, 48, 18), 19);
+
         private UncleChooser chooser;
         private Dictionary<int, float> bodies;
 
         [SetUp]
         public void HeWakesAtAHundred()
         {
-            chooser = new UncleChooser(new Random(7).Next);
+            chooser = new UncleChooser(Green, new Random(7).Next);
             chooser.Begin(100);
             bodies = new Dictionary<int, float> { [0] = 34 };
         }
@@ -51,7 +53,7 @@ namespace Lantern.Tests.Rules
                 $"first attack {Boss.FirstAttack} s after the boss wakes, {Boss.Rest} s of rest after each, {Boss.RestBelowHalf} s below half health"), text);
             StringAssert.Contains($"He keeps every shape for {Uncle.KeepsShape} s, the hill too.", text);
             StringAssert.Contains($"{Uncle.AfterBite} s after the bite the warning of the *Pour* begins", text);
-            StringAssert.Contains($"If nobody who stands is within {Uncle.Near} for 10 s", text);
+            StringAssert.Contains($"If nobody who stands is within {Uncle.Near} columns of his body and {Uncle.NearHigh} rows above or below it for {Uncle.GoesToBed} s", text);
             StringAssert.Contains("with three or four players to two at once", text);
             StringAssert.Contains(FormattableString.Invariant($"one every {Uncle.LittleWarning + Uncle.LittleOpen:0.0} s."), text);
             Assert.AreEqual(3, Uncle.TwoRowsFrom);
@@ -59,7 +61,7 @@ namespace Lantern.Tests.Rules
 
         [Test]
         public void TheNumbersOfHisMovesNeverChange() => Assert.AreEqual(
-            new[] { "Flop=0", "Pips=1", "Pour=2", "Topple=3", "Clap=4", "Roll=5", "LittleFlop=6", "Bite=7", "Slurp=8" },
+            new[] { "Flop=0", "Pips=1", "Pour=2", "Topple=3", "Clap=4", "Roll=5", "LittleFlop=6", "Bite=7", "Slurp=8", "ClimbsOut=9", "Hop=10" },
             Enum.GetValues(typeof(UncleMove)).Cast<UncleMove>().Select(move => $"{move}={(int)move}").ToArray());
 
         [Test]
@@ -83,7 +85,7 @@ namespace Lantern.Tests.Rules
             for (int i = 0; i < 30; i++)
             {
                 HeWakesAtAHundred();
-                chooser = new UncleChooser(new Random(i).Next);
+                chooser = new UncleChooser(Green, new Random(i).Next);
                 chooser.Begin(100);
                 List<UncleMove> now = Play(100, 120, false, Ann).Select(one => one.Turn.Move).ToList();
                 Assert.IsFalse(Enumerable.Range(2, now.Count - 2).Any(at => now[at] == now[at - 1] && now[at] == now[at - 2]));
@@ -95,7 +97,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void HeFlopsAtTheNearestAndANewShapeForgetsWhatHeDid()
         {
-            chooser = new UncleChooser(n => 0);
+            chooser = new UncleChooser(Green, n => 0);
             chooser.Begin(100);
             List<UncleTurn> turns = Play(100, 106, false, Ann, Ben).Select(one => one.Turn).ToList();
             CollectionAssert.AreEqual(new[] { UncleMove.Flop, UncleMove.Flop, UncleMove.Pips }, turns.Select(turn => turn.Move));
@@ -178,7 +180,7 @@ namespace Lantern.Tests.Rules
         {
             for (int waking = 0; waking < 2; waking++)
             {
-                chooser = waking == 0 ? new UncleChooser(n => n - 1) : chooser;
+                chooser = waking == 0 ? new UncleChooser(Green, n => n - 1) : chooser;
                 chooser.Begin(100);
                 UncleTurn turn = Next(102, false, Ann, Ben).Value;
                 Assert.AreEqual((UncleMove.Pips, 1), (turn.Move, turn.Targets.Single()));
@@ -211,8 +213,52 @@ namespace Lantern.Tests.Rules
         {
             Becomes(UncleShape.Tower, 200, false);
             Assert.IsNull(Next(201, false, At(1, 34, isDown: true)));
-            Assert.IsNull(Next(201, false, At(1, 74.5f), At(2, -6.5f)));
-            Assert.AreEqual(3, Next(201, false, At(1, 34, isDown: true), At(2, 74.5f), At(3, 73.5f)).Value.Targets.Single());
+            Assert.IsNull(Next(201, false, At(1, 76.5f), At(2, -8.5f)), "40 from the edges of a tower.");
+            Assert.AreEqual(3, Next(201, false, At(1, 34, isDown: true), At(2, 76.5f), At(3, 75.5f)).Value.Targets.Single());
+        }
+
+        [TestCase(-20.5f, false)]
+        [TestCase(-19.5f, true)]
+        [TestCase(32.5f, true)]
+        [TestCase(33.5f, false)]
+        public void HeMeansNobodyFarAboveOrBelowHim(float overTheGrass, bool isNear)
+        {
+            Becomes(UncleShape.Tower, 200, false);
+            Assert.AreEqual(isNear, Next(201, false, new BossPlayer(1, new Body(34, 20 + overTheGrass, 0.8f, 0.8f))) != null);
+        }
+
+        [Test]
+        public void OnlyTheHillHopsAndOnlyInHisRests()
+        {
+            Assert.AreEqual(0, chooser.HopsFor(100), "He has just stood up.");
+            Next(101.5, false, Ann);
+            Assert.AreEqual(0, chooser.HopsFor(102), "He attacks.");
+            chooser.Over(103, false);
+            Assert.AreEqual((1f, 0.25f, 0f), (chooser.HopsFor(103), chooser.HopsFor(103.75), chooser.HopsFor(105)));
+            Assert.IsNotNull(Next(104, false, Ann));
+            Assert.AreEqual(0, chooser.HopsFor(104));
+            chooser.Over(105, true);
+            Assert.AreEqual(0.8f, chooser.HopsFor(105), 1e-5f);
+
+            // A tower that spits is rooted too.
+            Becomes(UncleShape.Tower, 200, false);
+            Assert.AreEqual(0, chooser.HopsFor(200));
+            Assert.AreEqual(UncleMove.Pips, Next(201, false, At(1, 60)).Value.Move);
+            chooser.Over(202, false);
+            Assert.AreEqual(0, chooser.HopsFor(202));
+        }
+
+        [Test]
+        public void BesideTheHoleThatHeHasBittenHeStays()
+        {
+            Next(101.5, false, Ann);
+            chooser.Over(121, true);
+            Assert.AreEqual(UncleMove.Pour, Next(122, true, Ann).Value.Move);
+            Becomes(UncleShape.Hill, 126, true);
+            Assert.AreEqual(0, chooser.HopsFor(126), "He has just climbed out.");
+            Assert.AreEqual(UncleMove.Bite, Next(146, true, Ann).Value.Move);
+            chooser.Over(148, true);
+            Assert.AreEqual(0, chooser.HopsFor(148));
         }
 
         [TestCase(UncleShape.Tower, 4, UncleMove.Topple, 17)]

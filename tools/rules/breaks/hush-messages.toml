@@ -282,8 +282,11 @@ new = 'bosses.Values.Any(there => there.Snare != null)'
 [[break]]
 name = "a loss to no boss is said"
 file = "game/Assets/Lantern/Rules/WorldHost.Bosses.cs"
-old = '!bosses.ContainsKey(boss)'
-new = 'false'
+old = '''
+            There(boss);
+            TellEverybody'''
+new = '''
+            TellEverybody'''
 
 [[break]]
 name = "a place too wide"

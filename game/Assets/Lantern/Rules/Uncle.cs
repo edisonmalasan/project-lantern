@@ -52,12 +52,24 @@ namespace Lantern.Rules
         /// <summary>How long he keeps a shape, and from the end of his bite to the warning of his Pour.</summary>
         public const float KeepsShape = 20, AfterBite = 3;
 
-        /// <summary>Whoever is further away is not in the fight; and from so many players on, Pips come in two rows.</summary>
-        public const float Near = 40;
+        /// <summary>
+        /// Whoever is further away from his body, to the side or up and down, is not in the fight. If nobody is in it for so
+        /// many seconds, he goes back into his bed. And from so many players on, Pips come in two rows.
+        /// </summary>
+        public const float Near = 40, NearHigh = 20, GoesToBed = 10;
         public const int TwoRowsFrom = 3;
 
         /// <summary>How fast the hill hops in his rests, by how many things are out of him.</summary>
         public static readonly float[] HopSpeed = { 2.5f, 3, 3.5f, 4 };
+
+        /// <summary>So long he climbs out of a hole.</summary>
+        public const float Climbs = 0.5f;
+
+        /// <summary>So deep the ground of his green is without a stone.</summary>
+        public const int SoilDeep = 8;
+
+        /// <summary>So many different things wake him.</summary>
+        public const int Meals = 3;
 
         /// <summary>So many things can be pulled out of him: one at each quarter of his health.</summary>
         public const int Things = 3;
@@ -117,7 +129,21 @@ namespace Lantern.Rules
             Grass = grass;
         }
 
+        /// <summary>The pond with the one Block of ground round it, that nobody digs or fills while he sleeps: for WorldHost.BossKeeps.</summary>
+        public Area Pond => new Area(Bed.X - 1, Bed.Y - 1, Bed.Width + 2, Bed.Height + 1);
+
+        /// <summary>
+        /// What goes back to how it was after each fight: the whole place, down to the rock. For WorldHost.BossFightsOn.
+        /// </summary>
+        public Area Ground => new Area(Place.X, Floor - Uncle.SoilDeep, Place.Width, Place.Top - Floor + 1 + Uncle.SoilDeep);
+
+        /// <summary>
+        /// Whether somebody is near enough to him to be in the fight, if his box of this size stands with its middle at x.
+        /// </summary>
+        public bool IsNear(Body player, float x, (int Wide, int High) box) => System.Math.Abs(player.X - x) <= box.Wide / 2f + Uncle.Near
+            && player.Y >= Floor - Uncle.NearHigh && player.Y <= Floor + box.High + Uncle.NearHigh;
+
         /// <summary>The middle of something so wide, no nearer to a wall than there is room for it.</summary>
-        internal float AtMost(float x, float wide) => System.Math.Max(LeftWall + wide / 2, System.Math.Min(RightWall - wide / 2, x));
+        public float AtMost(float x, float wide) => System.Math.Max(LeftWall + wide / 2, System.Math.Min(RightWall - wide / 2, x));
     }
 }

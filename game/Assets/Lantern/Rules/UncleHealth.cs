@@ -29,7 +29,7 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class UncleHealth
     {
-        private readonly int back;
+        private int back;
         // By the number of the body: what it has, and the most it can have.
         private readonly Dictionary<int, int> left = new Dictionary<int, int>(), most = new Dictionary<int, int>();
         // How many quarters he has lost, though he may have got some health back.
@@ -40,15 +40,20 @@ namespace Lantern.Rules
         private float waits, staysFor, pulled, doubleFor;
         private int threads, hits;
 
-        /// <summary>players: how many are in the fight when he wakes.</summary>
+        /// <summary>players: how many are in the fight when he wakes: BossFight.Players.</summary>
         public UncleHealth(int players)
         {
-            Full = Boss.HealthFor(Uncle.Health, players);
-            back = Boss.HealthFor(Uncle.SucksBack, players);
+            IsFor(players);
             Is(new[] { Full });
         }
 
-        public int Full { get; }
+        private void IsFor(int players)
+        {
+            Full = Boss.HealthFor(Uncle.Health, players);
+            back = Boss.HealthFor(Uncle.SucksBack, players);
+        }
+
+        public int Full { get; private set; }
         public int Health => left.Values.Sum();
 
         /// <summary>From here on he bites his own holes, also if he has got some health back.</summary>
@@ -58,6 +63,26 @@ namespace Lantern.Rules
         public IReadOnlyCollection<int> Bodies => left.Keys;
 
         public int HealthOf(int body) => left.TryGetValue(body, out int health) ? health : 0;
+
+        /// <summary>
+        /// A friend has come into the fight: his health is for so many now, and he keeps his share of it. It never shrinks,
+        /// and a quarter that he has lost stays lost.
+        /// </summary>
+        public void Grows(int players)
+        {
+            int before = Full;
+            if (Boss.HealthFor(Uncle.Health, players) <= before)
+                return;
+            IsFor(players);
+            foreach (int body in left.Keys.ToList())
+            {
+                left[body] = BossFight.Grown(left[body], before, Full);
+                most[body] = BossFight.Grown(most[body], before, Full);
+            }
+        }
+
+        /// <summary>What is still in him, in the order in which it comes. When he is beaten all of it falls out.</summary>
+        public IEnumerable<UncleThing> Inside => Enumerable.Range(ThingsOut + 1, Uncle.Things - ThingsOut).Select(number => (UncleThing)number);
 
         /// <summary>How many things are out of him: which Uncle.Hill he is, and which Uncle.HopSpeed.</summary>
         public int ThingsOut { get; private set; }
