@@ -20,6 +20,15 @@ namespace Lantern.Rules
         /// <summary>The Chunk a Spot is in. Right for Spots left of and below the World too.</summary>
         public static Chunk Of(Spot spot) => new Chunk(spot.X >> 5, spot.Y >> 5);
 
+        /// <summary>
+        /// The column or row of Chunks that holds a place, along a side of a World that is so many Spots long. All that
+        /// is before the World counts as the one Chunk before it, and all past it, or no number, as the one after it.
+        /// So no walk goes further than the World, and no float too large for an int is made into one: what that gives
+        /// differs between .NET and Unity.
+        /// </summary>
+        internal static int Along(float place, int spots) =>
+            place < 0f ? -1 : place < spots ? (int)place / Size : (spots + Size - 1) / Size;
+
         /// <summary>Its lowest Spot on the left.</summary>
         public Spot Corner => new Spot(X * Size, Y * Size);
 

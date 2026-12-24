@@ -365,6 +365,8 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 
 **Weapons the sheet gives to Mobs, all placed:** Returned Post, Porch Light, Button Mice, Kite Family, Storm Rooster, One Second Late, Your Double.
 
+**Six Mobs carry one thing more,** 1 in 50 each: [those that stop an effect](gear-and-growing.md#who-carries-the-things-that-stop-an-effect).
+
 **A rule for new Mobs that come only in some weather or World Event:** their special thing drops twice as often as its Rarity says, and has a recipe from their own material.
 
 ## 6. What to try early, and what is dear

@@ -34,13 +34,34 @@ A weapon in a line is a promise, not a plan. Its numbers are in [all weapons, st
 - **Digging:** you make its mould. **Building:** a Block in the hole leaves a notch, and a candle with a notch breaks in two. **Light:** a flame close by keeps it soft for longer.
 - **Thread:** hold on to a burning wick and pull it out, like a splinter. Three wicks less, and it sets more slowly.
 - **How it is woken:** it ends Drip Night. Or light the great wick in any Candle Works with 5 lamp oil.
-- **A first win opens:** wax as a liquid to scoop and pour, **moulds** (furniture and statues cast in a hole of your own shape), and *Soft Landing*, an Accessory: once in each fall you land on a cushion of wax.
+- **A first win opens:** *Soft Landing*, an Accessory: once in each fall you land on a cushion of wax. **From step 6 on, when liquid wax comes,** also scooping and pouring it, and **moulds**: furniture and statues cast in a hole of your own shape ([how](#casting-in-a-mould)). Whoever won before has it from then on.
 - **Weapons:**
   - Steel, **Soft Hammer:** its wax head takes the shape of the last thing it hit, and hits like it: stone is heavy, a spring bounces, a wheel rolls on.
   - Shot, **Seal Gun:** thick drops of sealing wax. A Mob that touches a wall stays there, with your seal on it.
   - Spark, **Ten Wicks:** ten flames in one throw, each to its own target. They light again one by one while you hang on a thread.
   - Flock, **Moulded Friend:** pour it into a hole, and a helper of that shape climbs out: a tall guard, a flat bridge, a rolling ball.
 - **Friends will say:** "Dig it narrower!"
+
+#### Casting in a mould
+
+By the Game Designer, 2026-12-24. First guesses. **What the boss does with your hole, you now do yourself.** Step 6: liquid wax comes then, one step after the boss. The great wicks of an earlier win wait in your bag.
+
+1. **Dig a hole** in natural or placed Blocks: closed at the left, the right and below, open above. 1 to 64 free Spots that touch each other, at most 8 wide and 8 deep.
+2. **Fill it with liquid wax** to the brim, from a bucket.
+3. **Hang a casting wick in it** (5 for 1 great wick, at the Workbench). After 2 seconds the wax has set and stands beside the hole, on the side you stand on.
+
+| The hole is | You get |
+|---|---|
+| Exactly as wide and as high as a [piece of furniture](filling-gaps.md#how-large-everything-is) | That piece in the Wax theme, or a statue: you choose. If several pieces have this size, among them. What a piece [needs on top](filling-gaps.md#furniture-in-themes-row-95) (a clock its cogs, a lamp its lamp) you still bring |
+| Anything else | A **wax statue** of exactly that shape. You can stand on it, dye it, and pick it up with one swing. It counts as furniture, not as Blocks: no Biome, no wall of a room |
+
+| | |
+|---|---|
+| **Cost** | The wax in the hole and 1 casting wick. No candle wax, no timber |
+| **From the bosses** | 25 great wicks for the first win: 125 casts. 8 for each later one |
+| **If it does not work** | Not full, open at the side, too large or no room beside it: the wick goes back into the bag with a soft *no*, and the first faulty Spot blinks. The wax stays |
+| **Limits** | 40 statues for each player in a World. Not in a boss place |
+| **For the Programmer** | A statue is its width, its height and at most 64 yes or no: 8 bytes and the dye. The Host checks the hole and takes the wax in one step |
 
 ### Hold Still · stage 3 · optional · 2,100 health · step 5 · cost: middle
 
@@ -161,7 +182,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Building:** a Block you put down races backwards with the street, **straight into the carousel.** So you throw walls behind you. **Digging:** a hole makes it stumble, and it shows its organ.
 - **Thread:** from saddle to saddle. Tap a friend who has fallen off, and they land behind you, and one steers while the other hits.
 - **How it is woken:** put 5 tight springs (Humming Tops) into its ticket box and ride once around.
-- **A first win opens:** the **Carousel Swan**, the first animal that carries you through the air: it runs, takes off, and glides up to 40 Blocks. Not up, only far. And *Season Ticket*, an Accessory: you get on and off any ride without losing speed.
+- **A first win opens:** the **Carousel Swan**, the first animal that carries you through the air: it runs, takes off, and glides up to 40 Blocks. Not up, only far. In numbers: it runs 12 a second; press jump, and it hops 3 Blocks up and glides 14 a second, sinking 1 a second. So after 40 Blocks (2.9 s) it is back at the height where it began. Then it folds its wings, and you fall as ever. It can take off again after 1 s on the ground. And *Season Ticket*, an Accessory: you get on and off any ride without losing speed.
 - **Weapons:**
   - Steel, **Wild Horse:** a pole with a small horse on it. The longer you turn on the spot, the wider the horse gallops.
   - Shot, **Ring Toss:** throws brass rings that lie round a Mob. Every later ring slides down the same Mob and rings all the others.
@@ -194,7 +215,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Digging:** punch your own holes. **Building:** plug a hole with a Block, and that needle stays up. **Put a Firm Block in a lane and punch a hole above it: the needle comes down on it and bends.** A bent needle hangs in reach for 6 seconds. That is how you win.
 - **Thread:** the only way up to the card. Its unused bobbins are hooks.
 - **With friends:** one reads aloud, one punches, two hit. Alone, a bent needle stays bent for longer.
-- **Works part:** a pattern card. **A first win opens:** the **punched card** for machines, a timer with eight lanes which you punch yourself.
+- **Works part:** a pattern card. **A first win opens:** the **punched card** for machines, a timer with eight lanes which you punch yourself. The win gives each player 2; more at the Clock Bench, 2 for 1 pattern card and 1 thunder tin.
 - **Weapons:**
   - Steel, **Zip:** one half of a giant zip fastener, straight and flat, with square brass teeth along one edge and a slider with a big tag for a hilt. Every stab leaves a strip of teeth on the Mob. Stab another, and the slider runs across, *zzzip*, and closes the two together.
   - Shot, **Pattern Gun:** paint a shape of up to eight dots; every shot leaves in that shape.
@@ -217,7 +238,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **How you win: tilt it.** Pile up only one side, and the plate comes down crooked. The roller runs down to the low end and jams there, and the works behind it lie open for 8 seconds. The steeper, the longer.
 - **Thread:** hooks at both upper edges of the plate. A pull while it is tilted holds it there for 2 seconds more. **With friends,** one on each side.
 - **The headlines** are made from what you really did: "LOCAL LANTERN FALLS OFF OWN LADDER".
-- **Works part:** a stamp of type metal. **A first win opens:** the **hand press** for your Base: it prints any picture you took and any headline as a poster, and presses a Shaped Block out of 1 Block, a hundred at a time.
+- **Works part:** a stamp of type metal. **A first win opens:** the **hand press** for your Base: it prints any picture you took and any headline as a poster, and presses a Shaped Block out of 1 Block, a hundred at a time. The win gives each player one. Another: 4 type metal and 10 thunder tin, at the Clock Bench. **Printing costs** 1 paper wing for a poster; a Shaped Block costs its Block and no more.
 - **Weapons:**
   - Steel, **Full Stop:** a black ball on a long handle. At the end of three blows comes the Full Stop: everything small in reach simply stops for a second.
   - Shot, **Page One:** folds newspapers and throws them. They unfold in the air and wrap themselves round a head.
@@ -239,7 +260,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Thread: this is the fight that belongs to it.** Hold a cord's plug and carry it to another mouth. Join the mouth it is reaching into with the one behind its own back, and **it slaps itself.** Your own thread also works as a cord: hang it between two empty mouths and they are joined for as long as you hold.
 - **Building:** a Block in a mouth shuts it, and shuts the twin too. **Digging:** behind the wall run the cords; whoever digs there can cut a pair for the rest of the round.
 - **With friends:** two hold one line between them, the third walks through. Alone, a plug stays wherever you put it.
-- **Works part:** a coil of talking wire. **A first win opens:** a **pair of telephones**: one must stand in a room of your Base, the other may stand anywhere in the same World. Step in at one end, and you are at the other. One pair for each player. Not into a boss place, and not while you are being hit.
+- **Works part:** a coil of talking wire. **A first win opens:** a **pair of telephones**: one must stand in a room of your Base, the other may stand anywhere in the same World. Step in at one end, and you are at the other. One pair for each player. Not into a boss place, and not while you are being hit. The win gives the pair, and there is no recipe: it is never lost. Whoever takes one end down has it back in the bag.
 - **Weapons:**
   - Steel, **Long Distance:** a short blade with a door on it. The blow comes out at the place where you last hung up, however far.
   - Shot, **Party Line:** the first four shots make a chain of small mouths; every later shot flies through all of them.
@@ -270,7 +291,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
   - **Fast spreading ends.** Its pollen carried the Hush, the Crumble and the Hurry through the World. From now on they creep half as fast, for good.
   - The **ring key**, which had grown into its heart: the door of the Star Machine.
   - **The Locked Library's night shift:** the deep shelves open, with [four new Mobs](mob-numbers.md#step-7-high-wind-and-the-library-at-night) and the things of stage 7.
-  - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still.
+  - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still. In numbers: hang on a thread for 1 s, slower than 1 Block a second, and a step 3 wide grows under your feet. It holds you alone and stays 10 s, or until you have left it for 2 s. One at a time; the next needs 3 s. Not where no Block may be placed.
 - **Weapons:**
   - Steel, **Pruning Hour:** shears as long as you are. What you cut falls off and lies there as a weapon for once: a Mob's own claw, wheel, or umbrella.
   - Shot, **Seed Catalogue:** every shot plants a seed in what it hits. It grows for 5 seconds. Hit it again early for a little, or wait for a lot.
@@ -323,7 +344,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **Building:** posts on the shore. Let the line run round one, and it brakes. Two or three in a row, and you have a plan. **Digging:** a channel leads it into shallow water, where it cannot dive.
 - **With friends:** all on one line, one behind the other. If the first lets go, the second has it.
 - **How it is woken:** fish at the Wave's Foot with a **Loose Minute**: a tiny bright thing that swims in the Cisterns' black water in the Dim, and is caught with the thread or a bucket. There are always more.
-- **A first win opens:** nothing on the way to the ending. But its things are as good as those of the last stage: *Good Leap*, an Accessory that lets you glide 60 Blocks after leaping out of water, and up a little; and a tall tale for every Resident.
+- **A first win opens:** nothing on the way to the ending. But its things are as good as those of the last stage: *Good Leap*, an Accessory that lets you glide 60 Blocks after leaping out of water, and up a little (leave the water at 8 a second or more and hold jump: 5 Blocks up, then 16 a second, sinking 1 a second; after 60 Blocks, or when you let go, you fall as ever); and a tall tale for every Resident.
 - **Weapons:**
   - Steel, **Tail End:** a tail fin as a blade. Each blow pushes a wave ahead of it; three waves in a row stand up as one.
   - Shot, **Old Hooks:** shoots hooks on lines. When five are in, pull, and all come out together.
@@ -475,8 +496,21 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Its idea** | **Your lamps come back on one by one, in the order in which you put them down, and each throws its flame at you.** So you, and only you, know what comes next. If you put them up in a neat row, the attack is a neat row |
 | **Goal** | Stay standing until the hundredth has burned, about 90 seconds. Each does little harm. Nobody loses a lamp |
 | **End** | They all bow again |
-| **Reward** | **The Lamps' Favour,** for good: a choice in your bag, on or off. While on, every lamp you put down becomes the right lamp for its Biome by itself, and a little brighter. Also a bit of Luck in Biomes lit with their own lamps |
+| **Reward** | **The Lamps' Favour,** for good: a choice in your bag, on or off. While on, every lamp you put down **looks and shines** like [the right lamp](gear-and-growing.md#the-right-lamp-for-each-biome) of its Biome, in its own size, and counts as it for Luck. Its light reaches a quarter further. **It stays the lamp it is:** it keeps what it can do, gains nothing that the other lamp can do, and whoever takes it up gets back the lamp that was put down. So also a bit of Luck in Biomes lit with their own lamps: the +5 of the right lamp, not more |
 | **Alone** | Always alone. Friends may watch and shout |
+
+**In numbers** (Game Designer, 2026-12-24, first guesses):
+
+| | |
+|---|---|
+| **A lamp's warning** | It lights up, swells and leans towards you: 0.8 s |
+| **Its flame** | Flies straight at where you were at the end of the warning, 9 Blocks a second, half a Block wide. Gone after 30 Blocks or at the first Block or wall |
+| **Harm** | A twentieth of your full health, whatever you wear. No effect, no push |
+| **Time between two lamps** | 1.2 s for the first 20, 0.9 s for the next 60, 0.6 s for the last 20: 90 s together |
+| **So** | Whoever stands still falls after 20 flames. Healing is allowed |
+| **Friends** | Nothing touches them, and they cannot stop a flame |
+| **If you fall, or go more than 60 Blocks away** | It ends, and all lamps burn as before. Ask again with a hundredth lamp in the next Dim |
+| **Which 100** | Of more than 100 lamps the 100 put down last. Those of friends and of the World count too: for lamps nobody put down, the nearest first |
 
 ### Opening Night
 
@@ -571,7 +605,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Its idea** | **They measure everything, and where a tape lies, something happens.** Inspectors walk in twos with a tape between them. Whatever is between the two is hit on the next beat. Cut the tape, and both fall over |
 | **Who comes** | Tape Men (in twos), Plumb Bobs (hang above you and drop), Folding Rules (long, thin, fast in one line), Stampers (with a small shield of forms) |
 | **Goal** | 130 of them, or **The Long Ruler** |
-| **Reward** | Building tools with a longer reach, and the *Spirit Level*, an Accessory: a platform stays under you for a second after you walked off it. And your Base gets a certificate, with a mark. It is never quite the best |
+| **Reward** | Two building tools with a longer reach, the *Long Drill* and the *Long Trowel*: both reach 11 instead of 5. The Long Ruler drops them, 1 in 5 each, certain at the 10th ([tools](gear-and-growing.md#pick-or-drill)). For every player at a won Inspection: the *Spirit Level*, 1 in 4, certain at the 8th, an Accessory: a platform stays under you for a second after you walked off it; and the *Paper Airship*, 1 in 20, certain at the 40th. And your Base gets a certificate, with a mark. It is never quite the best |
 | **Alone** | Twos come one after the other, and the thread cuts a tape as you swing through it |
 
 ### The Quarters
@@ -611,6 +645,19 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 
 Sledges without anybody come down every roof, in rows, with snow figures on them that wear **lost hats** (yours too, if you ever lost one). They want one thing: to be let in where it is warm, and there they melt all over the floor. 80 of them. Their idea: **they are fast downhill and helpless uphill,** so the shape of your street decides the fight. Knock off the hat, and it is only snow. At the end the last sledge brings **Old Year**, a very tired guest with much luggage, a Resident who lives with you as long as the season lasts, or for ever if the World's settings say so. What Old Year sells is for looks only, as with all seasons.
 
+By the Game Designer, 2026-12-24. First guesses, not played.
+
+| | |
+|---|---|
+| **Starts** | At the beginning of a Dim, while *Warm Windows* runs (by date, by the Host's switch, or won at floor 20 of Last Shopping Night: then at the Dim that ends that one day), in a World after the Turning Point. **The first such Dim of a season: surely.** After that 1 Dim in 4. Never together with a boss or another Event |
+| **Or call it** | Hang a **COME IN sign** on your door (10 Ice Blocks, 2 felt), at the beginning of a Dim, only while *Warm Windows* runs. It is used up |
+| **Warning** | Sledge bells, far away, and frost flowers grow on every window: 60 seconds before the first sledge |
+| **Where** | Sledges come down roofs and slopes 30 to 60 Blocks from a player outdoors, from both sides. They break no Block and open no door; an open one they use |
+| **Goal** | 80 figures, four on each sledge, 5 sledges at once at most (alone 2, each friend 1 more) |
+| **End** | The 80th figure: the last sledge brings **Old Year**. Or the Bright: what is left melts, Old Year has not come, and the next Dim it may start again, 1 in 4 or by the sign |
+| **Reward** | *Old Year* as a guest, once in a season. Every time: 10 Mobs' worth of coins and 5 wrapping paper for each player. Lost hats from the figures, 1 in 25 |
+| **Alone** | Sledges from one side only |
+
 ## 4. Mini bosses
 
 Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-mini-bosses-in-numbers).
@@ -642,7 +689,7 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 |---|---|---|---|---|
 | 1 | Nobody Home | nothing | A first Resident's house | 2 |
 | 2 | **Old Hush** | nothing | Hard ground, Reel, all World Events | 0, 1 |
-| 2 | Drip Night, then The Big Drip | Old Hush | Wax, moulds | 5 |
+| 2 | Drip Night, then The Big Drip | Old Hush | *Soft Landing*; from step 6 liquid wax and moulds | 5 |
 | 2 | The Long Dim | Old Hush | Fish of the late Biomes, early | 5 |
 | 2 | Opening Night, A Comedy | Old Hush, Cue woken | Stage props to take home | 5 |
 | any | One Lamp Too Many | 100 lamps | The Lamps' Favour | 5 |
@@ -726,7 +773,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 
 | Material | From | Used for (so far) | Step |
 |---|---|---|---|
-| Great wick | The Big Drip | its weapons, moulds | 5 |
+| Great wick | The Big Drip | its weapons; moulds from step 6 | 5 |
 | Silver plate | Hold Still | its weapons | 5 |
 | Lift cable | Going Down | its weapons. Crumb swaps it 1 for 1 with silver plate | 6 |
 | Parcel string | Special Delivery | its weapons | 6 |
@@ -748,7 +795,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 | Half an hour | Visiting Day | Hour (2) | 7 |
 | Hour | made from 2 half an hour | the best weapons | 8 |
 
-**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 felt, 1 snipper iron), invitation (5 kinds of Mob material, 1 paper wing), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
+**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 felt, 1 snipper iron), invitation (5 kinds of Mob material, 1 paper wing), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), COME IN sign for Snowed Under (10 Ice Blocks, 2 felt), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
 
 **New Residents named here:** Tam, Cue, Mizzen, Old Year. **New Mobs named here:** about 40. A third are goods or toys that share one body and differ in shape and one move.
 

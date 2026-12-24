@@ -433,6 +433,23 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 - **Found shapes, all for Trim to keep:** 8 lamps (diving lamp, theatre lamp, mushroom, tea light in a cup, lighthouse, miner's lamp, bicycle lamp, paper boat with a candle), 8 things on top, 8 coats ([names below](#names-of-the-looks)). Each comes from one place or boss, 1 in 25, certain at the 50th, and is another picture and nothing else. **Two or three come with each step from 5 on.**
 - Nothing about looks costs more than an Outfit, and nothing changes the box that can be hit.
 
+#### Where the found metals and glasses come from
+
+By the Game Designer, 2026-12-24. First guesses. **Trim fits them** (step 5): bring the stuff once, and that look is yours for good. Every change that you keep costs 5 Mobs' worth, as with all looks.
+
+| Lamp metal | Bring Trim | Found | Step |
+|---|---|---|---|
+| **Sea glass** | 10 sea glass | Wave's Foot | 6 |
+| **Salt** | 10 rock salt | Salt Galleries | 6 |
+| **Clock silver** | 10 clock silver bars | Heartworks and the Foundry | 8 |
+| **Star brass** | 10 star brass | Star Machine, after All About Me | 8 |
+
+| Glass of the lamp | Bring Trim | Found | Step |
+|---|---|---|---|
+| **Round, drop, star, square cut** | 3 gems for each | Glass Cave. Trim cuts them: the same four cuts as the [Gem Lamps](gear-and-growing.md#5-potions-flasks-lines-and-weapons-of-new-kinds) | 5 |
+
+Sea glass and salt are pale, so the lamp of these two is drawn in a darker shade, like a pale coat. A cut changes only the edge of your light on the glass, never how far it shines.
+
 #### Names of the looks
 
 By the Writer, 2026-12-24. The names are checked. **Where each is found is a proposal.** "Chest" means any chest that stands there, never one of the six locked Biome chests. A World has only a few chests in some of these places (the Old Tramway, the Salt Galleries), so **from a chest it is 1 in 4, certain at the 4th** ([decision 48](../decisions.md)); from a boss or an Event it stays 1 in 25, certain at the 50th. The count goes with the character.
@@ -505,7 +522,7 @@ The 8 lamps had names but no places. A proposal, so that the list is whole:
 - **It is a Host without a player.** All that the Host decides, it decides. The screens are in *screens* 6.
 - **Asleep when empty:** nobody inside for 60 seconds, and it saves and stops the World. The first who joins wakes it.
 - **At most 4 players,** as everywhere. It needs one PC that stays on. On this PC with 8 GB it can run beside the game only in a Small World, if at all: to be measured.
-- **The design still lists this as open.** So this is a form to say yes or no to, not a decision. The Lead Programmer says whether it can be done.
+- **Decided ([61](../decisions.md)):** yes, as the last thing of step 8b, once a trial has shown that it runs. [How it is found, who decides, who is kept out](screens-two.md#decided-how-playing-together-works).
 
 ### Packs: own pictures, music and words (row 118, step 8b)
 
@@ -532,6 +549,19 @@ A folder with files and one page of text that says what it is. In the settings y
 - **No Firsts** in such a World, and its characters stay in it, as with Free Build.
 - **Never in a table:** the rules for warnings (0.5 and 0.8 seconds), the danger colours, the 90% limit for one hit.
 - **Mods with program code,** and a public place where strangers share them, are another matter: safety, support for years, and what others put in. Section 12.
+
+### How both kinds of packs are built (step 8b)
+
+By the Producer, 2026-12-24 ([decision 61](../decisions.md)). First guesses, nothing tried.
+
+- **When:** after the ending works, before the server of its own.
+- **Where:** a folder `Packs` beside the saves; a button in the settings opens it. One folder is one pack, and nothing is read from outside it.
+- **The page of text** is `pack.json`: kind (looks or rules), name, who made it, its version, the game's version it was made for, one sentence. Without it the folder is not a pack.
+- **Looks:** pictures as PNG, sounds and music as OGG, words as one text file per language. **A file has the name by which the game asks for the thing,** such as `block/cobble.png`. A name we do not have is skipped and listed. The names are written out for makers from the game itself, so the list is never old.
+- **Sizes are checked before anything is shown:** a picture must have exactly our width and height. A sound may be at most 10 seconds, music 10 minutes. One pack has at most 5,000 files and 500 MB. What does not fit is skipped, ours is used, and the list says which and why.
+- **Rules:** tables as JSON with the same columns as ours, and **only the rows that differ**: a row with a known name changes ours, a new name adds one. Each number has a lowest and a highest value, the same check that our own tables pass. One wrong row and the whole pack is refused with the file, the row and the reason: half a set of rules would be worse than none.
+- **How a friend gets the rules:** the Host sends the rows that differ, packed, at most 1 MB, before the first piece of the World. The friend's game checks them just as strictly as a file, uses them for this visit only, and forgets them on leaving. If they are refused, the visit ends before it begins, and the game says why. Next time the Host first sends the pack's fingerprint, and nothing more if the friend's game still holds it in this session.
+- **The World's file holds a copy of its rules,** so a World never breaks because a folder was thrown away.
 
 ## 8. Harder bosses, all 25
 
@@ -739,7 +769,7 @@ All three come only in their weather, so their special thing drops twice as ofte
 | **Best answer** | Put a Block or a lamp on the puddle: it needs open ones | Hold on to it with the thread, and it is a kite that carries you | Throw anything in: it takes it, chokes, and sits down |
 | **With a friend** | One stands beside a puddle, one waits at the other | One is lifted, the other pulls the sleeve | One in it, one hits: it cannot turn meanwhile |
 | **Always, often** | Rubber (3 for a *Puddle boots* recipe); siltweed | Felt; a button | Salt crystal; a gem |
-| **Special thing** | *Puddle Boots*, Accessory (moving), Ticking: in the Spray or in shallow water you run a tenth faster. Or 15 of its rubber | *Big Shirt*, Outfit, Chiming: its sleeves fly behind you. Or 15 felt and 5 buttons | *Dust Goggles*, Accessory (light), Chiming: storms, soot and pollen do not shorten your sight. Or 15 salt crystals, 4 glass |
+| **Special thing** | *Puddle Boots*, Accessory (moving), Ticking: in the Spray or in shallow water you run a tenth faster. Or 15 of its rubber | *Big Shirt*, Outfit, Chiming: its sleeves fly behind you. Or 15 felt and 5 buttons | *Dust Goggles*, Accessory (light), Chiming: storms, soot and pollen do not shorten your sight: their fog is [a fifth as thick](living-world.md#how-far-you-see-in-a-storm). Or 15 salt crystals, 4 glass |
 
 "Rubber" is the *hose rubber* we have. It gets a second source by this.
 
@@ -797,7 +827,7 @@ All three come only in their weather, so their special thing drops twice as ofte
 | **From far away** (10) | 20 of: ice Blocks, salt, shelf Blocks, roof slate, root soil, tank tile · 10 lampcap soil · 5 gems · 3 water pearls · 10 vane feathers. Only of a Biome that somebody here has been to | 15 to 40 |
 | **For the house** (10) | A globe that shows your World · a stuffed Trundler · a clock that goes backwards · a carpet of footprints · a very small door · a bath with feet · an umbrella tree · a window with another view · a record of somebody snoring · a mirror that is a second late | 20 to 60 |
 | **To wear, looks only** (8) | A coat with a hundred pockets · a hat with a smaller hat on it · odd socks · a false beard for lamps · ice cream (never melts) · a price label · a moustache for your pet · a sash that says SECOND | 100 |
-| **Toys** (6) | A tin fish on a string · soap bubbles · a whistle only friends hear · invisible ink for signs · a rubber duck · a box in a box in a box | 10 |
+| **Toys** (6) | A tin fish on a string · soap bubbles · a whistle only friends hear · invisible ink for signs · a rubber duck · *Moon Slice*, [a kite](machines-and-building.md#the-12-kites) | 10 |
 
 **Whoever** (8a): always the first list; from the second the one that belongs to the face of the moon dial.
 
@@ -881,7 +911,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | 2 | **House** | house nail, timber | Every piece has a sign: EMPTY |
 | 5 | **Movers'** | Movers' paper, timber | Labels: THIS WAY UP, upside down |
 | 5 | **Toy** | tin buttons, timber | Has a key in its back |
-| 5 | **Wax** | candle wax, moulds | Bends a bit in the middle |
+| 5 | **Wax** | candle wax; from step 6 also [cast](more-bosses-and-events.md#casting-in-a-mould) | Bends a bit in the middle |
 | 5 | **Dance** | marble of the Sunk Ballroom | The chairs bow |
 | 5 | **Lampcap** | cap skins, timber | Bounces you off gently |
 | 5 | **Pale** | bottled mist, timber | You see through it |
@@ -921,6 +951,23 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 
 Platforms come four at a time. The ten in **bold** are the new ones, step 5. For the Programmer: one recipe for each theme and one list of what comes on top, not 256 recipes.
 
+#### How large everything is
+
+By the Game Designer, 2026-12-24, first guesses. In Blocks, wide × high, the same in every theme. Those marked ★ are decided in [#59](https://github.com/edisonmalasan/project-lantern/issues/59).
+
+| Size | The 16 pieces | Stations | Other placed things |
+|---|---|---|---|
+| **1 × 1** | chair ★, chest ★, lamp ★, candle, sink, platform (a Block's shape, not an object) | – | practice dummy ★, dinner bell ★, paper lantern ★, hook ★, every lamp but the lamp post, jar, planter |
+| **2 × 1** | table ★, bed ★, bench, shelf, desk, bath | Workbench ★, Sewing Table, Brewing Shelf, Dipping Tray, Joining Bench, Night Desk | notice board |
+| **1 × 2** | door ★, clock | Stove | mirror, Games Post |
+| **2 × 2** | wardrobe, piano | Forge 2 ★ and all later forges, Clock Bench, hand press | cage for small animals |
+| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, family portrait 4 × 3, wax statue up to 8 × 8 |
+
+- **Whatever has no size here or in its own sheet is 1 × 1.**
+- **All stand on the ground under their whole width,** but: shelf, notice board, mirror and pictures hang on a back wall; a paper lantern hangs from a Block; a hook and a door as in #59.
+- **From step 5 on** a lamp, a candle and a jar may also stand on a table, a desk or a shelf.
+- **You walk past all of it.** Nothing but a shut door stops you. A drawing may be a little larger than its Spots, as yours is.
+
 16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
 
 ## 11. The two questions
@@ -936,8 +983,8 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 | # | Question | Why only the user | What is there without it |
 |---|---|---|---|
 | 1 | **Consoles, phones, Mac, and playing between them** (row 9) | Contracts, devices, fees | Windows. Messages are kept free of Windows-only parts, so the way stays open |
-| 2 | **A public list of games or servers for strangers** (row 11) | It is public: rules, reports, somebody who looks after it | A list of friends' games, invitations, three words for a server |
-| 3 | **Rented servers** (row 10) | Money | The Old Lamp Room on a friend's PC, if the Lead Programmer says it can be done |
+| 2 | **A public list of games or servers for strangers** (row 11) | It is public: rules, reports, somebody who looks after it | A list of friends' games, invitations, and servers where a friend is or you have been |
+| 3 | **Rented servers** (row 10) | Money | The Old Lamp Room on a friend's PC, step 8b |
 | 4 | **A public place for packs and mods, such as Steam's Workshop, and mods with program code** (row 119) | Public, legal (what others upload), and work for years | Packs and rule packs as folders that friends give each other |
 | 5 | **Joint things with other games** (rows 31, 46, 87, 113 to 116) | Contracts with their owners | The same uses in things of our own |
 

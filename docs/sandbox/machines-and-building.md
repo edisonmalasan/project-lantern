@@ -19,6 +19,20 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 
 A part takes all channels alike. Channels are for telling circuits apart and sharing pins.
 
+#### What a machine's thread is
+
+By the Game Designer, 2026-12-24. First guesses, not played.
+
+| | |
+|---|---|
+| **The thing** | **Machine thread:** thin brass wire, waxed. It is a thing in your bag and has nothing to do with the Tether |
+| **Made** | Clock Bench, step 5: 1 brass bar and 1 thread wax make 20. Click sells 20 for 2 Mobs' worth |
+| **Costs** | **1 for each line, however long** (up to 16). So a tidy machine is not dearer than a crowded one |
+| **The four channels** | **Are not four things.** There is one machine thread. You choose plain, knotted, beaded or twisted as you lay it, and may change a line's channel later for nothing |
+| **Back** | Whoever takes a line away gets its 1 back. If a part or pin goes, all its lines fall there as things. Nothing is lost |
+| **The Spindle, with too few** | It lays in its order as far as they go, and says how many are missing |
+| **In the World's own machines** | The same thread: take a line away and it is yours |
+
 ### The tick
 
 **20 ticks a second,** on the Host. In each tick, in this order:
@@ -227,10 +241,12 @@ By the Game Designer, 2026-12-24. **A plain dye:** 1 thread wax and 1 of the thi
 | Coating | Does |
 |---|---|
 | **Glowing** | Drawn at full brightness in the dark. **It gives no light**, so Mobs are not kept away |
-| **Swapped** | The picture's light and dark swapped |
+| **Swapped** | The picture's light and dark swapped. A warning is never swapped |
 | **Unseen** | Not drawn. Still solid, still held by the thread |
 
 **Finding unseen Blocks:** within 2 Spots of you they shimmer; your thread's aim outlines the one it would hold; dust and footsteps show on top; the **Finding glass** (worn) shows all on your screen; a **Finding lamp** (placed) shows all within 12 to everybody.
+
+**What they cost,** each coating for 30 Blocks: *Glowing* 2 spray spores and 1 thread wax · *Swapped* 1 oil and 2 spray spores, the dark and the pale (both Workbench, step 5) · *Unseen* 1 bottled mist and 2 silt pearls (Clock Bench in the mist). From step 6 Smudge sells all three, 30 for 4 Mobs' worth. The *Finding lamp*: 5 bottled mist, 1 lamp, 2 blue copper, at the Clock Bench in the mist.
 
 **No warning can be painted away.** Paint and coatings go only on plain Blocks, walls and furniture. Never on traps, machine parts, boss frames, liquids or sick Blocks; and a Block that becomes sick loses its paint. Every warning is drawn **above** paint.
 
@@ -240,7 +256,7 @@ By the Game Designer, 2026-12-24. **A plain dye:** 1 thread wax and 1 of the thi
 
 | Thing | Rule | Step |
 |---|---|---|
-| **Litter bag** | Places natural bits (stones, weeds, broken boards, bones of clocks) of the Biome you choose. Not solid, one a Spot, taken off by one swing | 5 |
+| **Litter bag** | Places natural bits (stones, weeds, broken boards, bones of clocks) of the Biome you choose. Not solid, one a Spot, taken off by one swing. From Perhaps, 60 Mobs' worth | 7b |
 | **Small things on top** | A table, shelf or **bar stack** (placed metal bars) holds one small thing a Spot: bottle, book, pot, candle, cup | 5 |
 | **Kite peg** | A post that flies a chosen kite in today's wind. A picture only | 7 |
 | **Handful of silt** | Thrown; makes a silt Block where it lands. Not on players, not in another's room | 5 |
@@ -280,7 +296,7 @@ Courses at the World's start: none. It is what players build.
 
 #### The 12 kites
 
-Names by the Writer, 2026-12-24, checked. **Where each comes from is a proposal.**
+Names by the Writer, 2026-12-24, checked. Odds and prices by the Game Designer, first guesses: with Luck, and the count goes with the character.
 
 | Kite | You see | From |
 |---|---|---|
@@ -288,16 +304,17 @@ Names by the Writer, 2026-12-24, checked. **Where each comes from is a proposal.
 | **Tea Towel** | Checked, and still a little wet | Turf |
 | **Big Button** | Round, with four holes. It hums | Turf, after a round of button golf |
 | **Long Ribbon** | Almost only tail | Turf, once you have flown three others |
-| **Long Sock** | One sock, very long. The other is missing | Loose Laundry |
-| **Flying Trousers** | They walk on the wind | Loose Laundry |
-| **Paper Goose** | It flaps, and honks once at the top | Shoo |
-| **Flat Teapot** | A teapot, seen from the side. Steam for a tail | Auntie |
-| **Lost Letter** | An envelope. The stamp says "Return" | Lost Postman |
-| **Broken Umbrella** | Inside out, and better so | Kite Warden |
-| **Moon Slice** | A thin moon that shines a little | Perhaps |
-| **Little House** | A house with one lit window | Nobody Home |
+| **Long Sock** | One sock, very long. The other is missing | Loose Laundry, 1 in 20, certain at the 40th |
+| **Flying Trousers** | They walk on the wind | Loose Laundry, the same, once you have the *Long Sock* |
+| **Paper Goose** | It flaps, and honks once at the top | Shoo, 10 Mobs' worth |
+| **Flat Teapot** | A teapot, seen from the side. Steam for a tail | Auntie, 10 Mobs' worth (step 8b) |
+| **Lost Letter** | An envelope. The stamp says "Return" | Lost Postman, 1 in 25, certain at the 50th |
+| **Broken Umbrella** | Inside out, and better so | Kite Warden, 1 in 25, certain at the 50th |
+| **Moon Slice** | A thin moon that shines a little | Perhaps, 10 Mobs' worth, one of [the 40 things](filling-gaps.md#perhaps-and-whoever-what-they-carry-row-72) |
+| **Little House** | A house with one lit window | Nobody Home, 1 in 4, certain at the 4th |
 
 - Any kite but *Moon Slice* can be painted, with the [colours marked A](#the-27-colours).
+- **From Mobs and the boss they come from step 7a on,** when kites can be flown. Nobody Home can be called again with 5 lamp oil, so an old World misses nothing.
 - The *Roof Kite* of the Kite Weeks is a decoration and does not count among the twelve.
 
 ## 8. Fishing, plants and small animals
@@ -385,6 +402,7 @@ The **gardener's sickle** (step 7) cuts 3 in a row, plants each again from the h
 | Evils | a still dove (Hush), a flake beetle (Crumble), a spring flea (Hurry) |
 
 - **Caught** by a Tether tap. Kept in a jar or cage, set free in a garden, sold, or used as bait.
+- **A jar** (2 glass) holds one, takes one Spot, and stands on a table or shelf. **A cage** (2 cold iron, 4 timber, both at the Workbench) holds three of any kind, takes 2 × 2, stands or hangs from a ceiling, and they move about and make their sounds. Open either, and they are free. Nibble sells a jar for 1 Mob's worth and a cage for 4.
 - **Cooked:** silt shrimp, pool crab and slag lizard go in the stove with the fish.
 - **Golden ones:** 1 in 400 of any kind is gilt, with a glint and a soft chime. Gives a golden jar, or the best bait (+30).
 - **Gentle hands** (worn): your swings and shots never hurt a small animal.
@@ -396,15 +414,15 @@ By the Game Designer, 2026-12-24. **Amounts stand in [the crafting sheet](crafti
 | Thing | Where from |
 |---|---|
 | Lever, **walker plate** (there: pressure plate), shutter Block, ticker, trip thread, pin, pump, teleport lamps, Clasp, Turncoat, wind machine | Recipes we had |
-| Push button, bell chest, Thread spectacles, handful of silt | New recipes, step 5 |
+| Machine thread, push button, bell chest, Thread spectacles, handful of silt, cage for a small animal, Swapped coating, Finding lamp | New recipes, step 5 |
 | Paw, weight and shot plate, the three eyes, float, plunger, Gem Keyhole, switch clips, home lamps, Fork, Slack clasp, Odd one, Twins, three beads, The Spindle, Tune Jar, polished and sprung slopes, Tall tonic, gardener's sickle, clubs, balls, tees, buttonholes | New recipes, step 7. **All at the Clock Bench,** if they do something when touched |
 | **Silent Jar** | A Tune Jar held for 3 s where no music plays |
 | **Polished flat** | The hammer turns a polished slope into it. One Block, two shapes |
 | **Trapped versions** (popper mine on a plunger and so on) | The trap, dug up whole |
-| Litter bag, scraper, brush, roller | Perhaps; the other three from Peg with the first pot, free |
+| Litter bag, scraper, brush, roller | The first from Perhaps, step 7b; the other three from Peg with the first pot, free |
 | **Gentle hands** | Nibble. An Accessory, kind trade |
 | **Master Thimble** | [Joined in three steps](gear-and-growing.md#joining-in-several-steps) |
-| Statues | Found only. How many lie in a World is for the Level Designer |
+| Statues | Found only, or in Worlds older than step 7a from Click and Nibble. [How many lie in a World](seeds.md#4-statues-step-7a), [prices and limits](crafting-and-home.md#who-sells-what-steps-5-to-8) |
 
 A gate costs the same whichever it is, so nobody builds a worse machine to save metal.
 

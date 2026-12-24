@@ -135,9 +135,20 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - The same holds for `ItemKind`, `Tuning` and the bytes of a packed `Bag`. A new `BlockKind` that can be dug needs an item in the table in `Item.cs`; a test says so.
 - `Saves` writes and opens Worlds and characters; nothing else touches those files. While playing, save through a `Saver`: `Ask()` when something should be saved, `Continue(DateTime.UtcNow)` in every picture, `Finish(DateTime.UtcNow)` before leaving. A Guest's PC gives it no World. Whoever plays in a World must enter it first: `world.Visits.Enter(character, Guid.NewGuid())`, the Host's own character too, and `Leave` when they go or their connection breaks. For a Guest the Host then sends the id and the packed character (the Guest's PC calls `StartVisit`), calls `Ask()` at once, and passes on `Saving.VisitsSaved` (the Guest's PC calls `VisitIsSaved`); before that the Guest's PC cannot save. Why: `docs/adr/0002`, How a visit ends. The bytes of `SaveFile` never change their meaning: a new part goes to the end under the next version, and one file of each version stays in `SavesTests`. After adding an Item, Block, wall, shape, mark or Tuning, raise `Saves.KnownKinds` as the failing test says.
 - Every chance goes through `Rolls`, with the player's Luck. Things move between bags and the World only through `LooseItems`, so that none is copied or lost.
+- **For now, do not run the rule tests on this PC** ([decision 56](docs/decisions.md)): push, and GitHub runs them.
 - Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
 - To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
+
+### Light in the World
+
+`Light` (`Lantern/Rules`) works out how bright each Spot of a rectangle is, for the picture. It is not the Light a Lantern Spirit spends. The game does not show it yet.
+
+- Every PC works it out for itself; it is never sent. Keep one `Light` for each rectangle looked at and call `Update` with the rectangle, every `LightSource` and how far daylight reaches (`Light.DaylightInTheBright` or `DaylightInTheDim`). It sees what was dug or placed by itself, and returns the rectangle to draw again.
+- Give it `skyFrom`, the lowest row of open sky, or a back wall missing deep down lets daylight in.
+- How far things shine is in `LightSource` and `Light`. A lamp's 12 Blocks is decided, and it is the same in the Dim; the rest are guesses until somebody sees them on a screen.
+- Where Mobs may appear goes by the distance to lit lamps, not by brightness.
+- How to time it: the top of `LightSpeedTests`.
 
 ### Check without Unity
 

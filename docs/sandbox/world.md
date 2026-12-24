@@ -22,6 +22,15 @@ Stone takes 2 swings at first. Better picks cut faster and 3 high. Digging must 
 
 **To try first:** dig, run and swing for ten minutes in a plain 1-unit cave, two players.
 
+### What a screen is, in Blocks
+
+By the Game Designer, 2026-12-24. **25 wide and 14 high:** from your own middle 12.5 to each side, 7 up and 7 down (`cameraSize` 7 on a 16 : 9 picture).
+
+- **"Within a screen" in any rule** means this rectangle round the player, not what a monitor shows. So a wider monitor gives nobody more, and the camera standing still at the edge of a room changes nothing. It counts for the drill's noise, the *Ore Whistle*, the 12 Mobs and the 12 traps on one screen.
+- **What is shown through walls further out than the picture reaches** (*Finder's potion* and *Good Eyes*, 20 Blocks) shows as a small glint on the edge of the screen, in its direction. The 8 nearest at most.
+- **A weapon's flight or a Mob's eyes** may reach further than 12.5: those are not sight. But no Mob attacks from outside the screen ([rules for every Mob](mobs.md#the-warning)).
+- **How far you see in a storm** is always less than this: [the storms](living-world.md#how-far-you-see-in-a-storm).
+
 ### What this asks of the Tether
 
 **The thread holds any Firm Block** (stone, timber, brass) in reach and in clear view, plus hooks and lamp posts that players place. Hard and deep ground (dark granite, cold iron and below) is Firm too. It does not hold loose ground (rubble, silt, snow) or polished iron. So a ceiling's material tells you at a glance whether you can swing.
@@ -38,7 +47,7 @@ You travel far in two ways only: between burning [great lamps](crafting-and-home
 
 | Layer, top down (Small) | Deep | What it is |
 |---|---|---|
-| The High Spray | 100 | Open sky and the standing wave's spray. You fall more slowly |
+| The High Spray | 100 | Open sky and the standing wave's spray. You fall more slowly: 12 Blocks a second at most in place of 20 ([where](#falling-in-the-high-spray)) |
 | The Roofline | 80 | The surface: streets, roofs, the clock in the distance |
 | Under-streets | 140 | Cellars, silt, the first caves |
 | The Deep Halls | 180 | Great caverns, old works, the best swinging |
@@ -85,11 +94,48 @@ Danger runs from 0 (safe) to 4.
 | Pin Cellar | Floors of pins | Cross by thread | An Accessory, on the far side | 3 |
 | Dark Square | Dead lamps in rows | Your light is short | A spare wick | 3 |
 | Fallen Clock Hand | A giant clock hand in a crater | Its length is a climbing beam | Hour metal: upgrades without bars, a statue | 3 |
-| Hanging Rain | Drops hanging in the air | You jump higher and fall slowly | Undo water, which unmakes a crafted thing (from step 8; the place itself stands from step 3) | 1 |
+| Hanging Rain | Drops hanging in the air | You jump higher and fall slowly ([numbers](#hanging-rain-in-numbers)) | Undo water, which unmakes a crafted thing (from step 8; the place itself stands from step 3) | 1 |
 | Drifting Roofs (High Spray) | Roofs held on spray | Long swings between them | Roof box: a movement item | 2 |
 | Lamplighter's Room | A small furnished cellar | None | A chest and a lamp | 0 |
 | Stopped Shrine | A clock figure holding a tool | None | That tool, if you wake the figure | 2 |
 | Great Pipe | A hollow pipe to walk inside | A long drop, hooks down its side | A chest at the bottom | 2 |
+
+#### Hanging Rain in numbers
+
+By the Game Designer, 2026-12-24. Worked out from today's movement, not played. The secret seed [*Raining Upwards*](living-world.md#the-38-secret-seeds) uses the same.
+
+| | Ordinary | Hanging Rain |
+|---|---|---|
+| **Gravity** | 1 | **two thirds** |
+| **Fastest fall** | 20 Blocks a second | **8** |
+| Speed at take-off | 19.4 | the same |
+| So a full jump is | 3.5 Blocks high | **5.25** |
+| Up, then down again to the same floor | 0.36 s + 0.28 s | 0.54 s + 0.72 s: twice as long in the air |
+
+- **Only the first two lines are new numbers;** the rest follows from them.
+- **As ever:** running, the dash, wings, paper steps, everything on a thread, and every Mob, shot and dropped thing.
+- **Where:** while your middle is among the hanging drops. Outside, the ordinary numbers are back at once.
+- **No gap may need the 5.25** but one inside the Hanging Rain.
+- **The secret seed:** the whole World, but **not in a boss's place, nor within 40 Blocks of a boss that is awake:** the answers to its attacks are timed with an ordinary jump. The same rule as in [Wax Works](seeds.md#wax-works).
+
+**Undo water** (step 8) uses the same two numbers, not those of the High Spray:
+
+- **While you are in it, and for 3 s after you have left it:** gravity two thirds, fastest fall 8.
+- **Touching it again** starts the 3 s again; they never add up.
+- **Not in a boss's place,** for the same reason as the seed.
+
+#### Falling in the High Spray
+
+By the Game Designer, 2026-12-24. Not the Hanging Rain's numbers: there you should float, here you should have time to throw a thread.
+
+| | Ordinary | High Spray |
+|---|---|---|
+| **Gravity, and so every jump** | 1; 3.5 Blocks high | the same |
+| **Fastest fall** | 20 Blocks a second | **12** |
+| Falling through the whole layer, 100 Blocks | about 5 s | about 8.5 s |
+
+- **Only under open sky:** no back wall behind you. In rooms, in the towers, in the Great Clock and in every boss place the ordinary numbers count, so no fight there changes.
+- For players only. Glider and wings sink more slowly than this anyway and keep their numbers.
 
 ## 4. Hush, Crumble and Hurry
 
@@ -100,7 +146,7 @@ The evil is the order that stopped the city, leaking. **A new World gets one of 
 | Looks | Pale, colourless, dust hanging still | Bright, humming, springs uncoiling |
 | Does | Your jump and fall are slowed; still figures wake as you pass | Ground bounces you; everything moves a quarter faster |
 | Only here | Hush glass | Tight springs |
-| Spreads into | Stone, soil, water | Stone, timber, brass |
+| Spreads into | Natural ground, vines, water | Natural ground, timber beams, brass ore |
 
 ### The Crumble, the other evil
 
@@ -111,7 +157,7 @@ Where the Hush holds everything still, **the Crumble lets go of everything.** Th
 | Looks | Dark blue-green crust, wet shine, flakes falling; it creaks and pings. Green is Reed's colour too: the Art Director must keep them apart |
 | Rule | A Firm Block turned green **gives way** 1.5 seconds after you hang from or stand on it, with a crack you hear. It grows back after 8 seconds |
 | Danger | The fall, not the blow. Keep moving, or bring your own footing |
-| Spreads into | Stone, timber, brass. Not loose ground |
+| Spreads into | Natural ground, timber beams, brass ore |
 | Only here | Green bronze (makes tuning bells and the Glassblower lamp cage, as Hush glass does) and patina: a dye, and a trap floor you can build |
 | Mobs | 21 Scaler and 22 Hinge Hound ([Mobs](mobs.md#the-crumble-pair)) |
 
@@ -139,11 +185,23 @@ A painted disc on the Great Clock moves one notch each time the Keeper drags the
 | Face | What it favours |
 |---|---|
 | Lamp | A calm night |
-| Drop | More Spray, rare fish, the only time a High Tide comes |
-| Gear | Machines run faster, ore glints more |
-| Blank | Rare Mobs twice as often; the Night of Lost Things is likelier |
+| Drop | Spray on 1 day in 2, rare fish, the only time a High Tide comes |
+| Gear | Pumps and drills a quarter faster; ore within 8 Blocks glints through the wall |
+| Blank | Rare Mobs twice as often; the Night of Lost Things in 1 Dim of 3 |
 
 After the ending, a fifth face sometimes shows a true moon: the rarest night, when the Borrowed Moon can be found.
+
+**In numbers** (Game Designer, 2026-12-24, first guesses):
+
+| What | On its face | On the other three | So on average |
+|---|---|---|---|
+| **Spray** | 1 day in 2 | 1 in 6 | 1 day in 4, as [the weather](living-world.md#5-weather-and-the-sky) says |
+| **Night of Lost Things** | 1 Dim in 3 | 1 in 8 | about 1 Dim in 6 |
+
+- **Before the dial comes (step 3)** the averages count.
+- **Gear:** a drill stays under [the cap on digging](gear-and-growing.md#pick-or-drill). Carts, tickers and everything else on a thread keep their time, so that no machine somebody built falls out of step.
+- The glint is the one of the *Finder's potion*, only nearer. With both, the potion's 20 Blocks count, and its glints on the [edge of the screen](#what-a-screen-is-in-blocks).
+- One World Event in a Dim: on the Blank *The Long Dim* is rolled first, then the Night of Lost Things.
 
 ### Loose ground
 
@@ -153,7 +211,7 @@ After the ending, a fifth face sometimes shows a true moon: the rarest night, wh
 |---|---|
 | Spray | Water falls from the wave: pools fill, lampcaps grow |
 | Gale | Pushes you in the air, and lengthens a swing with the wind |
-| Soot fog | You see less; lamps matter |
+| Soot fog | You see 8 Blocks; lamps make holes in it ([numbers](living-world.md#how-far-you-see-in-a-storm)) |
 | Falling Hour | Now and then a clock piece drops from the sky and leaves a Fallen Clock Hand |
 
 | Trap | Warning | Tether answer |
@@ -251,7 +309,7 @@ The rule: **never a screen with nothing that glints.** An explorer passes about 
 | 1 minute | An ore vein, 6 to 15 blocks | 1 per 3000 |
 | 3 minutes | A chest | 1 per 10,000 (about 120 in a Small World) |
 | 5 minutes | A small biome or handmade room | 1 per 15,000 |
-| 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000. **Spare wicks: two in a Small World,** one of them in the Dark Square |
+| 15 minutes | A spare flame, a spare wick, a rare weapon or a movement item | 1 per 45,000. **Spare wicks: two in a Small World,** one of them in the Dark Square. A World of step 3 has a few more, about 1 per 33,000: [how many of each](finds.md#the-rare-find-how-many) |
 | 30 to 60 minutes | A boss place | By hand |
 
 Each player gets their own chest contents. What rarity a find has is the Game Designer's (#19).

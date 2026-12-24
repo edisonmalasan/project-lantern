@@ -222,6 +222,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 | Salvage Crane | Drags a crate up from the sea and drops it, 2 × 2 |
 | Oiler (**Iron Oiler**) | Its trail stays for 12 s, and its cap must be knocked off before it takes full harm: 2 hits |
 | Stilt Wheel | After the stamp a kick to the side, 3 far |
+| Strongbox Walker | Lying there, its clasp rattles and the edge of its door glows in a danger colour, **0.6 s**. Then the door flies open, 2 far: no harm of its own, but you are Open for 3 s. Step back, then hit the open door |
 | Tin Snapper (**Lamp Snapper**) | Hangs its lamp above the water as a lure; it looks like a find |
 | Frost Porter (**Black Ice Porter**) | The crate slides on for 8 Blocks |
 | Angry Gardener | Throws a pot: a root ladder grows that blocks the way for 4 s |
@@ -352,7 +353,7 @@ Visitors drop what they drop at home, their special thing twice as often.
 | Shelf | From | You choose one |
 |---|---|---|
 | Lowest | 500 points | 3 small Luck potions · 100 special shots of one kind · a balloon on your thread (it lifts nothing) · toy furniture |
-| Middle | 1,200 | A shooting gallery for your Base with three Tin Ducks · a fair Outfit piece · 1 half an hour · 10 half tickets |
+| Middle | 1,200 | A shooting gallery for your Base with three Tin Ducks · a fair Outfit piece · 1 half an hour · 10 half tickets · the [*Runaway Broom*](gear-and-growing.md#something-to-ride) |
 | **Top** | wave 15 | **The Big Bear:** a cuddly bear 6 × 6 Blocks large. Its lap is a bed, and it counts as light, table and chair. Or 1 hour |
 
 After wave 15 it goes on with the 15th for the score, and each further 500 points give one more from the lowest shelf.
@@ -410,7 +411,7 @@ Three of the twelve are offered to each player, never one they have. The *Loyalt
 |---|---|---|---|---|---|---|---|---|---|---|
 | **Snow Figure** | 8 | 6 | small | 125 | 82 | 0.6 | 1.4 | uphill 2, level 5, downhill 16 | The sledge rushes; on foot it throws a snowball, 10 far at 12: Cold | The hat. One hit on it, and all is only snow |
 
-On their own feet uphill they do nothing but climb. Beside a fire they melt in 4 s. Every tenth wears a hat that one of you once lost.
+On their own feet uphill they do nothing but climb. Beside a fire they melt in 4 s. Every tenth wears a hat that one of you once lost. How it starts and ends: [the Event](more-bosses-and-events.md#snowed-under).
 
 | Mob | Always | Second thing | Special thing, odds |
 |---|---|---|---|
@@ -461,7 +462,7 @@ Health, looks and ideas: [the list](more-bosses-and-events.md#4-mini-bosses). Fi
 | The Grand Wardrobe | 20 Mobs' worth, an Outfit piece | *Winter Coat*, 1 in 4, certain at the 8th |
 | Out of His Box | 20 Mobs' worth, 3 tight springs | *Spring Heels*, 1 in 4, certain at the 8th |
 | The Manageress | 30 Mobs' worth, 1 half an hour | *Everything Must Go*, 1 in 4, certain at the 8th |
-| The Long Ruler | 30 Mobs' worth, 5 dawn metal | *Rule of Thumb*, 1 in 4, certain at the 8th |
+| The Long Ruler | 30 Mobs' worth, 5 dawn metal | *Rule of Thumb*, 1 in 4, certain at the 8th; *Long Drill* and *Long Trowel*, 1 in 5 each, certain at the 10th |
 
 ### The three from before
 
