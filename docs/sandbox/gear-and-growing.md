@@ -601,7 +601,7 @@ If you did not know and used up all your spare flames: a World makes one new spa
 ### Residents, visitors, animals
 
 - A Resident who steps in comes out in **the other coat:** the same person, another look, and the same lines ([decision 43](../decisions.md)). No other change. Again, and they are back.
-- With the **Splash Can** (2 glass, 4 brass, filled with undo water, never used up) you do it from 8 Blocks away. It works on visitors, pets and statues too, and on friends: they get wet and laugh.
+- With the **Splash Can** (2 glass, 4 brass, 1 undo water, never used up) you do it from 8 Blocks away. It works on visitors, pets and statues too, and on friends: they get wet and laugh.
 - A small animal becomes a **glass animal**, to put on a shelf. It is alive, it just does not need anything any more.
 
 ### Slipping through Blocks

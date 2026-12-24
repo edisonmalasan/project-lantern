@@ -616,6 +616,8 @@
   {"make": "All My Yesterdays", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Whole hour": 2, "Dawn metal": 10}, "note": "and any 6 Steel weapons from 6 stages"},
   {"make": "Second Post", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Whole hour": 2, "Dawn metal": 10, "Rope shot": 10, "Chime shot": 10, "Water shot": 10, "Slick shot": 10, "Frost shot": 10, "Wax shot": 10, "Splinter shot": 10, "Crackle shot": 10}, "note": "and any 4 Shot weapons"},
   {"make": "Long Exposure", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Whole hour": 2, "Gem": 10, "Dawn metal": 10}, "note": "and any 4 Spark weapons"},
-  {"make": "Family Reunion", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Whole hour": 2, "Cake": 1, "Dawn metal": 10}, "note": "and any 4 Flock weapons"}
+  {"make": "Family Reunion", "count": 1, "at": "Night Desk", "stage": 8, "needs": {"Whole hour": 2, "Cake": 1, "Dawn metal": 10}, "note": "and any 4 Flock weapons"},
+  {"make": "Splash Can", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Glass": 2, "Brass bar": 4, "Undo water": 1}, "waits": "step 8"},
+  {"make": "Clockwork Mole", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Cog": 6, "Spring": 4, "Cold iron": 6}}
  ]
 }

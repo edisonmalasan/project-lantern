@@ -514,6 +514,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 5, Dipping Tray:* **Lamp Fire flask** → 2 (2 glass, 2 lamp oil, 1 glowbud); **Hot Wax flask** → 2 (2 glass, 3 candle wax); **Slippery flask** → 2 (2 glass, 1 oil); **Rust flask** → 2 (2 glass, 2 Hush dust or patina); **Puddle flask** → 2 (2 glass, 1 lead pipe, 1 siltweed); **Jingle flask** → 2 (2 glass, 2 buttons, 1 claim ticket); **Paper Snow flask** → 2 (2 glass, 1 paper wing, 1 felt).
 - *Later, step 6, Dipping Tray:* **Deep Frost flask** → 2 (2 glass, 1 Ice Block, 1 frost mint).
 - *Later, step 5, Clock Bench:* **Bottled mist (in the mist)** → 5 (1 glass); **Unseen coating (in the mist)** → 30 (1 bottled mist, 2 silt pearls); **Old photograph (in the mist)** (1 bottled mist, 1 paper wing); **Pale furniture (in the mist, each piece)** (1 bottled mist, 6 timber); **Stopped pocket watch (in the mist)** (1 bottled mist, 3 cogs); **Lantern for the late (in the mist)** (3 bottled mist, 1 lamp).
+- *Later, step 8, Workbench:* **Splash Can** (2 glass, 4 brass bars, 1 undo water).
+- *Later, step 5, Clock Bench:* **Clockwork Mole** (6 cogs, 4 springs, 6 cold iron).
 
 **Stage 4**
 
@@ -640,7 +642,7 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Bell bronze | 3 | Old Hush | Bell pick, Forge 3, A weapon or piece upgraded to stage 3 and 2 more |
 | Claim ticket | 3 | Night of Lost Things | Any Outfit piece at the stall, Jingle flask, Umbrella Stand |
 | Clapper leather | 3 | Old Hush | Soft Collar |
-| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 26 more |
+| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 27 more |
 | Cold iron ore | 3 | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porter | Cold iron |
 | Frost mint | 3 | Frost Yard | Bite potion, Heat potion, Mint ice and 5 more |
 | Gem | 3 | Glass Cave | House of Candles, Teleport lamps, Gem window and 6 more |
@@ -653,9 +655,9 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Salt crystal | 3 | Salt Flats | Salt fish |
 | Saltwort | 3 | Salt Flats | Steady potion, Root pie, Clearing bottle and 4 more |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
-| Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap and 12 more |
+| Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap and 13 more |
 | Stamp | 3 | Lost Postman | Kitemaker lamp cage, Notice board, Games Post and 4 more |
-| Undo water | 3 | Hanging Rain (the place stands from step 3, its drops become undo water in step 8) | Unmaking basin, Upside potion |
+| Undo water | 3 | Hanging Rain (the place stands from step 3, its drops become undo water in step 8) | Unmaking basin, Upside potion, Splash Can |
 | Wheel part | 3 | Wheelhouse | Drill, Cart, Clock silver drill and 1 more |
 | Falling light | 3 | Night of falling lights; step 6 | Spare wick from falling lights, Falling-light shot |
 | Old cart part | 3 | Old carts in the Salt Galleries; step 6. Crumb swaps it 1 for 1 with a wheel part | Hanging cart |
