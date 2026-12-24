@@ -4,6 +4,7 @@
 
 A 2D action game in Unity for Windows on Steam, playable alone or with up to three invited friends. One player's own game acts as the server.
 
+- **Goal and state:** `docs/STATE.md` has the user's goal, what is in work and what comes next. Read it first when you lead or pick up work.
 - **Design:** `docs/design.md` is the approved design. Do not change a decision in it without asking the user.
 - **Words:** `GLOSSARY.md` defines the project's terms. Use them in code, issues and docs.
 - **Research:** `docs/research/`.
