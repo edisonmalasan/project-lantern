@@ -258,7 +258,7 @@ new = 'saved -= waiting.Length;'
 [[break]]
 name = "files say version 3"
 file = "game/Assets/Lantern/Rules/SaveFile.cs"
-old = 'Version = 5;'
+old = 'Version = 6;'
 new = 'Version = 3;'
 
 [[break]]
@@ -620,14 +620,14 @@ new = 'lowest = y;'
 [[break]]
 name = "a sky below the World"
 file = "game/Assets/Lantern/Rules/World.cs"
-old = 'value >= 0 && value <= Height'
-new = 'value <= Height'
+old = 'skyFrom = value >= 0 && value <= Height'
+new = 'skyFrom = value <= Height'
 
 [[break]]
 name = "a sky above the World"
 file = "game/Assets/Lantern/Rules/World.cs"
-old = 'value >= 0 && value <= Height'
-new = 'value >= 0'
+old = 'skyFrom = value >= 0 && value <= Height'
+new = 'skyFrom = value >= 0'
 
 [[break]]
 name = "the maker does not say where the sky begins"
@@ -640,29 +640,6 @@ new = ''
 [[break]]
 name = "a Guest does not hear of the sky"
 file = "game/Assets/Lantern/Rules/World.cs"
-old = '{ SkyFrom = sky }'
-new = '{ SkyFrom = 0 }'
+old = '{ SkyFrom = reader.ReadUInt16() }'
+new = '{ SkyFrom = 0 * reader.ReadUInt16() }'
 
-[[break]]
-name = "facts of any length"
-file = "game/Assets/Lantern/Rules/World.cs"
-old = 'facts.Length != FactsBytes'
-new = 'facts.Length < FactsBytes'
-
-[[break]]
-name = "facts cut off"
-file = "game/Assets/Lantern/Rules/World.cs"
-old = 'facts.Length != FactsBytes'
-new = 'facts.Length > FactsBytes'
-
-[[break]]
-name = "facts about a World that cannot be"
-file = "game/Assets/Lantern/Rules/World.cs"
-old = '!CanBe(width, height) || sky > height'
-new = 'sky > height'
-
-[[break]]
-name = "facts with a sky above the World"
-file = "game/Assets/Lantern/Rules/World.cs"
-old = '!CanBe(width, height) || sky > height'
-new = '!CanBe(width, height)'

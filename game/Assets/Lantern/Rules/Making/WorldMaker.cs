@@ -78,6 +78,7 @@ namespace Lantern.Rules
             StrewFinds(ChanceOf(10));
             CutSlopes();
             world.SkyFrom = plan.SkyFrom;
+            world.MakeAllSunkCity();
         }
 
         private Chance ChanceOf(int step) => new Chance(seed, attempt, step);

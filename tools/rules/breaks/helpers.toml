@@ -552,7 +552,7 @@ new = ''
 name = "the baton marks the Mob"
 file = "game/Assets/Lantern/Rules/WeaponHost.cs"
 old = 'Helpers.Mark(player, enemy);'
-new = ''
+new = ';'
 
 [[break]]
 name = "any Flock baton marks, no other weapon"

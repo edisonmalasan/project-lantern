@@ -119,6 +119,8 @@ For every Mob that comes by itself. Those of a World Event follow that Event's o
 - **"Stood still" is one rule for two things:** also for [Mobs beaten by traps or helpers](weapons-and-rarity.md#6-drops) that drop only coins. That is when **all** players near the Mob have stood still.
 - **Why 8 s:** the hunting times in the weapons sheet count on 4 of one kind a minute. At 8 s about 7 come in a minute, of two or three kinds.
 
+**Which Mob comes** is said by the lists of [the lands](lands.md#which-mobs-come-there).
+
 ### The thread on a Mob
 
 By the Game Designer, 2026-12-24, for [#63](https://github.com/edisonmalasan/project-lantern/issues/63). First guesses, not played. It holds for every Mob, unless its own line says otherwise. The parts of bosses have their own rules.
@@ -193,20 +195,6 @@ By the Game Designer, 2026-12-24, for [#52](https://github.com/edisonmalasan/pro
 | After giving up | Rests 10 s, then it may steal again |
 | Drops | Coins, 1 to 3 buttons, Button Mice 1 in 10. No second thing |
 | The thread | A Thief that is held [cannot run](#the-thread-on-a-mob) |
-
-#### As the Dim falls
-
-On the surface only; underground nothing changes. Seconds are counted from the start of the Dim, on the World's clock.
-
-| When | At most near one player | One comes every | Mobs of the dark |
-|---|---|---|---|
-| second 0 | 3 | 15 s | no |
-| second 10 | 4 | 12.7 s | no |
-| second 15 | 4 | 11.5 s | **from now** |
-| second 20 | 5 | 10.3 s | yes |
-| second 30 | 5 | 8 s | yes |
-
-The time between two shrinks evenly. Whoever is waiting for the next one never waits longer than the time that counts now. **At the first moment of the Bright** all numbers of the lit surface count at once. Nobody disappears: those above 3 stay until they are beaten or left behind, and no new one comes before there are fewer than 3.
 
 #### As the Dim falls
 
