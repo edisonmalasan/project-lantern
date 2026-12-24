@@ -169,7 +169,7 @@ By the Art Director, 2026-12-24. **On paper and in one test picture; nothing her
 ### How it repeats without a seam
 
 - A layer is drawn so that its right end runs on in its left end. What reaches over one end is drawn at the other end too.
-- **Every layer is wider than a 16 : 9 screen** (25 Blocks), so nothing is seen twice at once. Wider screens may see the same towers twice, from 40 Blocks on (32 : 9 shows about 50); 21 : 9 shows 33 and does not. We accept that and draw nothing larger for it. The cave is only seen through holes, which are much narrower than its 32. Sky and mist are stretched to any width. The same towers come back after 160 Blocks of walking, the roofs after 116, `city-far` after 267, and never all together. That is enough for 400 Blocks, and for 2,000, where each Biome brings a view of its own.
+- **Every layer is wider than a 16 : 9 screen** (25 Blocks), so nothing is seen twice at once. No screen shows more than that ([decision 66](../decisions.md)): a wider one gets dark bars. The cave is only seen through holes, which are much narrower than its 32. Sky and mist are stretched to any width. The same towers come back after 160 Blocks of walking, the roofs after 116, `city-far` after 267, and never all together. That is enough for 400 Blocks, and for 2,000, where each Biome brings a view of its own.
 - In Unity: one flat shape for each layer, two repeats wide, the picture set to repeat sideways, and moved on by a whole repeat when it runs out. Two pictures laid side by side can show a hair-thin line.
 
 **Today's five pictures were made for one room.** Measured, as the step from the right end to the left end, beside the steps between neighbours inside the picture (0 to 255):
