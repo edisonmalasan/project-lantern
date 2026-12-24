@@ -1,37 +1,54 @@
-# The current goal: Build 2 candidate
+# The goal: the whole game, with all of Terraria's features
 
-Set on 2026-12-23 by the Producer, with the Game Director, Lead Programmer and QA. The eight pieces are in [the team plan](team-plan.md), section 3.
+> This is a copy, so that the goal can be found in this folder too. The team works on the branch `next-playtest`, and [its goal.md](https://github.com/edisonmalasan/project-lantern/blob/next-playtest/docs/goal.md) is always the newest.
 
-**Finish writing and reviewing the improved first fight, ready for its first run. Then stop adding code until it has run.**
+**To pick this goal up again after it is lost:** read this file, then [the team](https://github.com/edisonmalasan/project-lantern/blob/next-playtest/docs/agents/team.md), [the order of building](https://github.com/edisonmalasan/project-lantern/blob/next-playtest/docs/sandbox/roadmap.md) and the open [tickets](https://github.com/edisonmalasan/project-lantern/issues). Take the first line under "Now" that is not done.
 
-"Candidate" means written, reviewed and **not run**. The PC crashes, so running it is the next goal.
+## In the user's own words
+
+Set by the user on 2026-12-23, 23:48, and again in the same words on 2026-12-24, 08:10:
+
+> Okay then continue leading (as you are the Producer/Lead) this game project with the "docs\agents\team.md" and here is the full feature terraria has "docs\research\terraria-features.md" that i want to fully adapt in our game. I also approve in using Unity's cloud if its free and possible. Follow mattpocock workflow (SDD, TDD and more) and ill leave the decisions to you since i trust you. We can also remove the part where it would be tested by my friends. I will be testing it myself if its fully done. For now QA Test agent is enough for testing. Don't make mistakes and mega swarm it. Save this goal in "\docs\goal.md" so that we can retrieve whenever it will be lost
+
+## What that means
+
+1. **Every feature in [the user's Terraria list](https://github.com/edisonmalasan/project-lantern/blob/next-playtest/docs/research/terraria-features.md) gets a place in our game,** in our own form: our names, pictures, sounds, story and maps. [The coverage sheet](https://github.com/edisonmalasan/project-lantern/blob/next-playtest/docs/sandbox/coverage.md) shows where each one is.
+2. **From Silksong:** the quality of look and characters, and how they move. Nothing copied.
+3. **Online for up to four from the start,** and every step is saved.
+4. **The workflow** is Matt Pocock's: spec, tickets, test first, build, review by somebody else. [The team sheet](https://github.com/edisonmalasan/project-lantern/blob/next-playtest/docs/agents/team.md) has the rules.
+5. **QA checks every step. No playtest with friends.** The user plays the finished game.
+6. **Unity's cloud may be used if it is free.** Nobody enters a payment card.
+7. **The Producer decides,** except on money, accounts, legal questions and anything public.
 
 ## Done when
 
-Each line needs proof in `docs/build-2-status.md`: who checked, which commit, what the result was. All proof is for **one final commit** on `next-playtest`. Any later change to the game means the checks are run again.
-
-| # | Must be true | Proof |
+| # | Must be true | Now |
 |---|---|---|
-| 1 | All eight pieces are on `next-playtest` and pushed | Commit for each |
-| 2 | A fresh clone passes `tools/check.py`: the code compiles with 0 errors, no asset or reference is missing, no ID is used twice, every image and sound is a real file, no file is over 50 MB | Its saved output |
-| 3 | Every piece passed a review by a role that did not make it. New online messages were read line by line, because the compiler cannot check them | Reviewer and verdict |
-| 4 | QA read the final commit. **0 serious bugs.** Smaller ones are listed. What only a running game can show is marked "not proven" | QA's list |
-| 5 | The Art Director passed every picture in the game's files. No player, hook or thread uses a danger colour | Verdict and colour check |
-| 6 | Every changed rule has a test, marked "written, not run" | List of tests |
-| 7 | The old zip opens and its fingerprint is written down. `first-playable` has no change in `game/` or `tools/` since `226fa4a` | Fingerprint and comparison |
-| 8 | `docs/next-build.md` says exactly what to run, try and decide next | The Lead Programmer agrees with it |
+| 1 | Every line of the user's Terraria list is in a design sheet and in a step of the roadmap | In work |
+| 2 | Every step of the roadmap, 0 to 8, is built, and each of its tickets has tests that pass in Unity | Step 0 written, its last run was cut off. Step 1 has its tickets, and its rules are being written and tested without Unity (#58, #41) |
+| 3 | Every ticket was reviewed by a role that did not write it, against the spec and our standards | Every ticket |
+| 4 | QA passed every step in the running game: 0 serious faults | Waits for Unity |
+| 5 | One zip of the finished game starts and can be played alone and by a Host with Guests | Waits for 2 |
+| 6 | The user has played it and says yes | **The user**, at the end |
 
-**A serious bug** crashes or hangs the game, stops friends joining or leaving, traps a player, makes two screens disagree about health, Light, the Tether or the boss, hides a warning or an attack, or breaks a rule in `first-fight.md`.
+## Now, in this order
 
-## The next goal: run it
+1. **The list against the design:** find what is missing, give it a form and a step.
+2. **A place where Unity can run** (below). Without it nothing can be called working.
+3. **Step 0:** the full test run on `fix/seen-in-pictures`, then join the new look to the main game ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)) and make the zip.
+4. **Step 1:** the first World that can be dug ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)), one ticket after the other.
 
-This starts only when the PC is repaired, or its memory tests are clean, **and** it has then gone 24 hours without a crash.
+While Unity cannot run, the team writes rules that can be checked without it, test first, and says "written, not run" about everything else.
 
-1. Fresh import, small groups of tests, the full run, a build. Check the crash log after each step.
-2. The user plays for 15 minutes with sound, on keyboard and controller, and says yes or no to the look.
-3. One win and one loss from the finished zip on a second PC.
+## A machine for Unity
 
-Any blue screen stops everything and starts the 24 hours again. A failed test goes back to its owner before the full run.
+The PC went down ten times between 20:33 and 22:29 on 2026-12-23, mostly without Unity running, and again at 00:47 on 2026-12-24 during a long loop of rule tests. There are no such loops any more ([decision 42](https://github.com/edisonmalasan/project-lantern/blob/next-playtest/docs/decisions.md)). Any **one** of these is enough:
+
+1. **This PC, repaired:** its memory tested or replaced ([#15](https://github.com/edisonmalasan/project-lantern/issues/15)), then 24 hours without a crash.
+2. **Unity's own cloud, Build Automation:** it runs the tests and makes the Windows build on Unity's machines. The price list seems to give about 200 free Windows minutes a month, enough for two or three full runs. **The user has agreed to it if it is free.** Checked on 2026-12-24: Unity answers that the free share is used up, although we never used it. Most likely the free plan must first be switched on for the account, which only the user can do (cloud.unity.com, Build Automation). If it asks for a card: stop. The steps after that are in [#15](https://github.com/edisonmalasan/project-lantern/issues/15).
+3. **Another Windows PC,** borrowed. Unity may run on only one PC at a time for each person.
+
+**Not used:** GitHub's machines. They could run the rule tests, which need no Unity, but on 2026-12-24 GitHub refused to start any job for this account ("recent account payments have failed or your spending limit needs to be increased"). For Unity itself they do not fit either, with the free Unity licence. Unity's manual does not support activating it that way, and Unity's own workflow file asks for a paid serial number.
 
 **The Game Director's quality bar**, checked in the running game:
 
@@ -43,9 +60,11 @@ Any blue screen stops everything and starts the 24 hours again. A failed test go
 
 ## Rules
 
-- No Unity before the PC is safe.
-- Nothing from the "later" list: spear, hammer, outfits, crafting, saves, new rooms, three or four players.
-- The user decides on `design.md`, money and anything public.
-- Push after every step. Nobody says "works" about something that has not run.
-- Two rounds of fixes for each piece at most. Then the Game Director cuts, in this order: music, extra sparks and background detail, the settings page except volume and shake.
-- **Never cut:** clear warnings, the thread, telling players apart, instant controls, hit sounds, the fast restart.
+- No Unity on this PC before it is safe. Any blue screen or sudden restart starts the 24 hours again.
+- Push after every small step: the PC can go down at any moment.
+- The PC has 8 GB of memory: at most four roles work at the same time, only while more than 1 GB is free, and only one Unity (then at most two roles beside it).
+- Nobody says "works" about something that has not run.
+- No test is loosened to make it pass.
+- **Never cut:** clear warnings, the thread, telling players apart, instant controls, hit sounds, the fast restart, saving.
+
+**Done before this goal:** "Build 2 candidate", see [the status sheet](https://github.com/edisonmalasan/project-lantern/blob/next-playtest/docs/build-2-status.md).
