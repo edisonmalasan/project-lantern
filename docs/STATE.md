@@ -27,8 +27,8 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | Ticket | Who | Branch | State |
 |---|---|---|---|
 | #52 Silt Diver, Moth Lamp, Button Thief | Extra worker, Mobs | `feat/mob-rules-2` f27e29f | QA passed. Merge when runs 51553783365, 51553788933 and 51553794808 are counted |
-| #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 880c6c3 | Built. QA reviews; run 51555588397 to be counted |
-| #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` | Being built |
+| #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` | A fault in the Street Lamp's hit is being mended. Then QA again, and its list on the new head |
+| #50 Old Hush among Blocks | Lead Programmer | `feat/hush-rules` | Built. Five gaps in the tests are mended but not pushed; then QA and its list again |
 | #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` | Being built. World and character files get version 4, once |
 | #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` | Being built |
 | #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | Being built |
