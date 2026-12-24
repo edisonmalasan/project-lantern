@@ -55,7 +55,7 @@ Health, hits and warnings are in [the Mobs](mobs.md#3-the-first-twenty). Here is
 
 ### How large each is
 
-By the Game Designer, 2026-12-24, for [#48](https://github.com/edisonmalasan/project-lantern/issues/48). First guesses. **The body:** what can be hit and what needs room, in Blocks. The drawing may be a little larger, as yours is.
+By the Game Designer, 2026-12-24, for [#48](https://github.com/edisonmalasan/project-lantern/issues/48). First guesses. **The body:** what can be hit and what needs room, in Blocks. The drawing may be a little larger, as yours is: up to 0.2 on each side while it stands or walks. Arms, legs, moths and what hurts do not count.
 
 | # | Mob | Wide | High |
 |---|---|---|---|
@@ -64,7 +64,7 @@ By the Game Designer, 2026-12-24, for [#48](https://github.com/edisonmalasan/pro
 | 3 | Downpipe | 1 | 1 |
 | 4 | Silt Diver | 1.2 | 1 |
 | 5 | Moth Lamp | 1 | 1.9 |
-| 6 | Button Thief | 1 | 1.2 |
+| 6 | Button Thief | 1 | 1.5 |
 | 7 | Lost Postman | 1 | 1.8 |
 | 8 | Salvage Crane | 1.8 | 1.6 |
 | 9 | Oiler | 1 | 1.6 |
@@ -88,6 +88,9 @@ By the Game Designer, 2026-12-24, for [#48](https://github.com/edisonmalasan/pro
 
 - **None but the Stilt Wheel is 2 high or more,** so all others follow you through a tunnel 2 high, which is what one swing digs. The Stilt Wheel needs 3.
 - **The Downpipe's body** is what looks out of the mouth. While it is in the pipes it has none: it cannot be hit and takes no room.
+- **The Button Thief, frozen as luggage,** can be hit only in its lower 0.9, as it is drawn. It keeps its room of 1.5, so it can always get up again.
+- **The Silt Diver's body is its helmet,** also in the burst: it goes up with it. The teeth round its collar and the spade hands cannot be hit.
+- **The Moth Lamp floats 0.1 above the ground,** so with its 1.9 it just fits through a tunnel 2 high.
 - **The Kite Warden's kite** is 1.6 × 1.6 besides.
 - **Every Mob of section 3,** unless its line says otherwise: swarm 0.7 × 0.7, small 1 × 1, usual 1 × 1.6, large 1.8 × 1.9.
 
