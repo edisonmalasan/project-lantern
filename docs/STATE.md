@@ -29,11 +29,11 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #53 Nine Skips, Low Note, Street Lamp | Extra worker, weapons | `feat/weapon-rules-2` 2455cf9 (bd3bf14 and one line of a test) | QA passed. Merge when run 51560821809 is counted and nothing is missed |
 | #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | QA passed. Merge when its ten lists are counted. Still to finish: saves and object-files. Four entries were not noticed (visits, two in saved-finds, mobs-2); accepted, because the game is right in each, and #47 brings the mends. File version 4 |
 | #47 falling and getting up in a dug World | Gameplay Programmer | `feat/falling-rules` | QA passed it at 7b930c4 (second look). Waits for its rules run 51576165037 and its list 51576165142. File version 5, so after #51. Brings the mends of the four entries of #51 |
-| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended on `fix/box-notes`. Goes in after #53; run 51565419379 to be counted |
-| #56 Walking Kettle | Extra worker, weapons | `feat/weapon-rules-4` | After the mend of #54 |
-| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed the code; the comparison with the ticket's text follows after 19:30. Merge after #51, when run 51571262225 is green and 51571262160 (173 entries) is counted |
-| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's three small notes on #61 |
-| Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | After `fix/find-each-other-notes` |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended by a new worker on `fix/box-notes` (since 19:46). Goes in after #53; run 51565419379 to be counted |
+| #56 Walking Kettle | Extra worker, weapons | `feat/kettle-rules` | After the mend of #54 |
+| #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` 1d69581 | QA passed it; four small points go into #63. Merge after #51, when run 51571262225 is green and 51571262160 (173 entries) is counted |
+| #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's notes on #61 |
+| Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | In work |
 
 ### In work, and first in line: variety as Terraria has it
 
@@ -45,7 +45,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### Next, in this order
 
-1. The three small notes of QA on #55 (`fix/find-each-other-notes`). Those on #50 are in; the full run of its list, 51571202224, still has to be read.
+1. The three small notes of QA on #55 (`fix/find-each-other-notes` 1443dae: rules green, 16 of 16 noticed, with QA). Those on #50 are in; the full run of its list, 51571202224, still has to be read.
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
 3. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Open: only the Writer's Q17, which stops nothing. The GitHub tickets are opened one by one, when somebody can take them.
 4. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
