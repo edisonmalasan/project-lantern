@@ -1,0 +1,63 @@
+using System;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// What an attack looks like: a shape and its numbers, named in the Mob's line of the table. Distances are in
+    /// Blocks, speeds in Blocks a second. How long it warns and rests stays with Mob and MobAttack.
+    /// </summary>
+    public abstract class AttackShape
+    {
+        /// <summary>How far it goes: how high a burst, how far shots fly or a rush runs.</summary>
+        public readonly float Far;
+        /// <summary>0 for what does not move.</summary>
+        public readonly float Speed;
+        /// <summary>
+        /// How long the danger of MobAttack lasts. 0: nothing more is the Mob's once it is done. Infinite: until the Host
+        /// says that it is over.
+        /// </summary>
+        public readonly float LastsFor;
+
+        private protected AttackShape(float far, float speed, float lasts)
+        {
+            Far = Above0(far, nameof(far));
+            Speed = speed;
+            LastsFor = lasts;
+        }
+
+        // A number that no Mob could use is a slip in the table: it says so there and not in play.
+        private protected static float Above0(float value, string name) =>
+            value > 0 ? value : throw new ArgumentOutOfRangeException(name, value, "Must be more than 0.");
+    }
+
+    /// <summary>Up out of the ground all at once, so many columns wide and so high: Burst.</summary>
+    public sealed class BurstShape : AttackShape
+    {
+        public readonly int Wide;
+
+        public BurstShape(int wide, float high, float lasts) : base(high, 0, Above0(lasts, nameof(lasts))) =>
+            Wide = (int)Above0(wide, nameof(wide));
+    }
+
+    /// <summary>Shots fanned out, flying straight: MothFan.</summary>
+    public sealed class FanShape : AttackShape
+    {
+        public readonly int Shots;
+        /// <summary>How wide the fan opens, and how large each shot is.</summary>
+        public readonly float Degrees, Across;
+
+        public FanShape(int shots, float degrees, float speed, float far, float across)
+            : base(far, Above0(speed, nameof(speed)), 0)
+        {
+            Shots = (int)Above0(shots, nameof(shots));
+            Degrees = degrees >= 0 ? degrees : throw new ArgumentOutOfRangeException(nameof(degrees));
+            Across = Above0(across, nameof(across));
+        }
+    }
+
+    /// <summary>A run along the ground that cannot stop: Rush.</summary>
+    public sealed class RushShape : AttackShape
+    {
+        public RushShape(float far, float speed) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity) { }
+    }
+}

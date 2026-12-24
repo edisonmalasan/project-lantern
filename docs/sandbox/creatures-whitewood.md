@@ -1,6 +1,6 @@
 # The creatures of the Whitewood
 
-Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). No numbers yet; nothing drawn or played; new names are not searched.
+Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). **The first six in numbers:** [here](first-lands-mobs.md). Nothing drawn or played; new names are not searched.
 
 **What holds the Whitewood together: the cold keeps things.** Nothing is lost here; it is only frozen where it was: a skating pond, last summer, somebody's warm room behind a window. So **every creature here has something warm, small and living in the middle of all the ice,** and that is mostly its weak place too.
 
@@ -15,7 +15,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Still Coming** | An avalanche that has not noticed that the mountain is over | night | walk | yes |
 | **Warm-Hearted** | A snowman who was so cold that he put a stove in his belly | night | walk | later |
 | **Nine Breaths** | Nine small clouds of breath rise from the snow side by side, and it is one animal | night | digs, bursts | yes |
-| **Icicle Bat** | An icicle that opens like an umbrella | below | hang, drop, fly | yes |
+| **Umbrella Bat** | An icicle that opens like an umbrella | below | hang, drop, fly | yes |
 | **The Snorer** | A snowball rolls through the ice halls, and somebody is asleep in it | below | roll | later |
 | **Saw Pike** | You see no fish, only a cut that runs round you through the ice | below | swim | with water |
 | **Summer Beetle** | It carries last summer in a glass case | rare | climb | yes |
@@ -74,7 +74,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** *hurt,* one breath after another is missing from the row, and it must come up sooner. *Beaten,* it breathes out once, very long, and a warm mist lies over the snow for a minute.
 - **For whoever looks closely:** beside some of them run nine quite tiny breaths.
 
-### Icicle Bat
+### Umbrella Bat
 
 - **Made of** ice as thin as paper over long ribs. **Shut it is an icicle among icicles; open it is an umbrella with a face at the handle.** **Outline:** a spike, then a scalloped half moon.
 - **Shows its fight:** *hurts:* the point, when it falls. The real icicles drip; this one never does. *Weak:* it sticks in the ground for 2 s, shut. *Use:* **while it sticks, it is a hook for your thread and a step.**
@@ -135,7 +135,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *A whole small wood gets up on its roots, and under it hang a thousand icicles, in tune.*
 
-It stands near the frozen waterfall and is a wood like any other. You may well have walked through it twice.
+[The whole fight, with its numbers](boss-fights-whitewood.md). It stands near the frozen waterfall and is a wood like any other. You may well have walked through it twice.
 
 | | |
 |---|---|
@@ -155,7 +155,7 @@ It stands near the frozen waterfall and is a wood like any other. You may well h
 
 *A mountain that is moving house, and wherever it walks it snows.*
 
-The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the whole World in three days, his wounds never heal, he sleeps at night, he walks round what you built. **His old body, a giant with a wood on his back, is gone:** a wood that walks is the Ringing Wood now, and a hill with a tree is the Ram.
+[What changes in his fight, and what friends do](boss-fights-whitewood.md). For the rest it is [Special Delivery](more-bosses-and-events.md)'s: he crosses the whole World in three days, his wounds never heal, he sleeps at night, he walks round what you built. **His old body, a giant with a wood on his back, is gone:** a wood that walks is the Ringing Wood now, and a hill with a tree is the Ram.
 
 | | |
 |---|---|
@@ -189,7 +189,7 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 | Drift Ape | 1, 2, 6 | An avalanche with everything it took along |
 | Snow Guard | 1, 4: a snowman in armour | Stove in the belly |
 | Snow Owl | 1, 2, 3 | Nine Breaths |
-| Icicle Bat | 1, 7 | Umbrella; a hook while it sticks |
+| Umbrella Bat | 1, 7 | Umbrella; a hook while it sticks |
 | Rolling Marmot | 1, 2, 6 | A sleeper in a snowball |
 | Under-Ice Pike | 1, 5 | The saw, the circle |
 | Glass Beetle | 1, 6: a beetle with a jewel on | Last summer in a case |
@@ -201,7 +201,7 @@ The fight is [Special Delivery](more-bosses-and-events.md)'s: he crosses the who
 
 By [never one theme again](creatures.md#never-one-theme-again). The table over all lands: [kinds by land](creatures-other-lands.md#kinds-by-land).
 
-**Slime 1 (Frost Gulp) · people 1 (Seven Coats) · elemental 2 (Still Coming, Northern Light) · beast 4 (Nine Breaths, Icicle Bat, The Snorer, Thaw Mammoth) · fish 1 (Saw Pike) · insect 1 (Summer Beetle) · thing 1 (Warm-Hearted).**
+**Slime 1 (Frost Gulp) · people 1 (Seven Coats) · elemental 2 (Still Coming, Northern Light) · beast 4 (Nine Breaths, Umbrella Bat, The Snorer, Thaw Mammoth) · fish 1 (Saw Pike) · insect 1 (Summer Beetle) · thing 1 (Warm-Hearted).**
 
 - **To be afraid or in awe of:** Nine Breaths, Saw Pike, Still Coming.
 - **Mainly a joke:** The Snorer, Warm-Hearted.
@@ -216,7 +216,7 @@ By [never one theme again](creatures.md#never-one-theme-again). The table over a
 | Still Coming | walk, throw | its balls grow with the way; a thrown one is a step |
 | Warm-Hearted | walk, a fan of shots (**the Moth Lamp's**) | patches himself from snow Blocks near him |
 | Nine Breaths | **all of the Silt Diver,** in snow | goes to the warmest thing, not to noise |
-| Icicle Bat | – | falls, sticks, is a hook, flies |
+| Umbrella Bat | – | falls, sticks, is a hook, flies |
 | The Snorer | – | rolling: the first roller, others follow it |
 | Summer Beetle | **Button Thief's running away,** on walls | climbing |
 

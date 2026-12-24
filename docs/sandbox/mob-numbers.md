@@ -98,7 +98,7 @@ By the Game Designer, 2026-12-24, for [#48](https://github.com/edisonmalasan/pro
 ### How far a walking Mob jumps
 
 - **2 up, and across a gap of 2:** two empty columns between two edges, to ground at the same height or lower. **So a ditch 3 wide stops it,** as it stops [the evils](living-world.md#3-spreading-and-cleaning). The Stilt Wheel strides over 4.
-- **In an attack that runs along the ground nothing jumps.** A rushing Trundler rolls over a gap of 1, because it is wider than that, and into any wider one. There its wheels spin as after a wall: 2.4 s. After that it may hop out, if the ditch is not deeper than 2.
+- **In an attack that runs along the ground nothing jumps.** A rushing Trundler rolls over a gap of 1, because it is wider than that, and into any wider one. **A step down of 1 it runs down, as it runs up a step of 1,** and goes on; a drop of 2 or more ends the rush with its 2.4 s of rest. That holds for the Hill Ram and all others with the Trundler's rule. So a ditch 1 deep catches nobody ([#68](https://github.com/edisonmalasan/project-lantern/issues/68)). In the deeper one its wheels spin as after a wall: 2.4 s. After that it may hop out, if the ditch is not deeper than 2.
 
 ### Where and when a new Mob comes
 
@@ -267,7 +267,7 @@ The lost things are **not Mobs until they are cross.** Calm ones cannot be hurt:
 | **Drop, middle** | 5 | 2 | small | 20 | 26 | 0.6 | 1.2 | 3, hops | Hops 3 far. Leaves 2 Blocks | From above, on the wick: it goes out at once |
 | **Drop, large** | 5 | 2 | usual | 40 | 26 | 0.7 | 1.6 | 2, hops | Hops 4 far and spreads 3 wide: Stuck. Leaves 4 Blocks | Step aside, then the wick |
 
-**The size of The Big Drip:** 1,050 health with 40 to 80 Blocks of wax lying, a quarter less with fewer, a quarter more with more. At most 200 Blocks of wax lie at once; the oldest melt.
+**The size of Great-Uncle Gulp:** 1,050 health with 40 to 80 Blocks of wax lying, a quarter less with fewer, a quarter more with more. At most 200 Blocks of wax lie at once; the oldest melt.
 
 **The Long Dim.** The Mobs of the place keep their own numbers. A fishing line brings up one of these in 1 catch of 5. One at a time for each line.
 
@@ -464,7 +464,7 @@ Visitors drop what they drop at home, their special thing twice as often.
 | **Folding Rule** | 8 | 8 | usual | 550 | 120 | 0.7 | 1.4 | 3; stretched 18 | Folds up, then shoots out 12 far in one line | Off the line. Unfolded it cannot turn |
 | **Stamper** | 8 | 8 | large | 1,100 | 120 | 0.7 | 1.8 | 3 | Behind a shield of forms. Stamps 2 far: your next attack comes 1 s late | From above or behind. Fire eats the forms |
 
-**The Inspection:** 130: 50 Tape Men, 25 Plumb Bobs, 30 Folding Rules, 25 Stampers. The Long Ruler comes at the 100th. The Surveyor: 1 Bright in 4, only one, gone after 90 s.
+**The Inspection:** 130: 50 Tape Men, 25 Plumb Bobs, 30 Folding Rules, 25 Stampers. Long Division comes at the 100th. The Surveyor: 1 Bright in 4, only one, gone after 90 s.
 
 **The Quarters.** Stage 8, 7 at once near one player. Rules and count: [the Event](more-bosses-and-events.md#the-quarters).
 
@@ -503,11 +503,11 @@ Visitors drop what they drop at home, their special thing twice as often.
 | The Fair | Number |
 |---|---|
 | Points a wave needs, alone | 80 for the first, 10 more for each further one: 220 for the 15th, 2,250 together. Each friend adds half |
-| A Mob is worth | swarm 5, small 10, usual 15; Test Your Strength and The Big Wheel 100 |
+| A Mob is worth | swarm 5, small 10, usual 15; Give and Take and Cartwheel 100 |
 | A **new** trick | Twice the points. New is what nobody did in the last 20 s |
 | The same again | Full, then three quarters, half, and a quarter from the fourth on |
 | Tricks that are told apart | From above (5 Blocks or more) · its own weight · a trap or machine · two at once · a friend's thread · off a swing · batted back · each Class · with a Block |
-| Test Your Strength, The Big Wheel | Waves 5 and 10 one each; from 13 on both; 15: two of each |
+| Give and Take, Cartwheel | Waves 5 and 10 one each; from 13 on both; 15: two of each |
 
 | Shelf | From | You choose one |
 |---|---|---|
@@ -532,14 +532,14 @@ After wave 15 it goes on with the 15th for the score, and each further 500 point
 |---|---|---|---|
 | 1 Kitchen | Saucepans | 11 Hot kitchen | Hot Saucepans, Standing Lamps |
 | 2 Beds | Pillows | 12 Wedding | Pillows, Shoes |
-| 3 Garden | Rakes | **13 Toys, large** | **Out of His Box** |
+| 3 Garden | Rakes | **13 Toys, large** | **One Note Less** |
 | 4 Toys | Teddies | 14 Hats | All that wear one: every Mob here has a hat, first hit knocks it off |
 | 5 Shoes | Shoes in pairs | 15 Winter garden | Rakes, Teddies |
 | 6 Lamps | Standing Lamps | 16 Dark lamps | Standing Lamps, no other light |
-| **7 Clothes** | **The Grand Wardrobe** | 17 Sports shoes | Shoes, half as fast again |
+| **7 Clothes** | **Between the Wings** | 17 Sports shoes | Shoes, half as fast again |
 | 8 Camping | Pillows, Saucepans | 18 Returns | What you beat most tonight |
 | 9 Nursery | Teddies, Standing Lamps | 19 Stocktaking | All six kinds |
-| 10 Hardware | Rakes, Shoes | **20 Office** | **The Manageress** |
+| 10 Hardware | Rakes, Shoes | **20 Office** | **What's Yours** |
 
 | From the shelf, one between two floors, for this night | |
 |---|---|
@@ -584,61 +584,61 @@ Health, looks and ideas: [the list](more-bosses-and-events.md#4-mini-bosses). Fi
 
 | Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
 |---|---|---|---|---|---|
-| The Spare Part | The move of the last Critic | 0.7 | 26 | As that one, half as large again | 1.4 |
-| The Spare Part | Trips over the costume | 0.8 | heavy 52 | Falls forward, 3 far | 2.5 |
+| Quick Study | The move of the last Critic | 0.7 | 26 | As that one, half as large again | 1.4 |
+| Quick Study | Treads on its own skin | 0.8 | heavy 52 | Falls forward, 3 far | 2.5 |
 | The Heavy | The long note | 0.8 | none | For 4 s it pushes everything away at 8 a second, 10 around him | 0 |
 | The Heavy | Breath, and a blow of the fist | 0.9, he breathes in | heavy 164 | 3 far. He can be reached only now | 2.0 |
-| The Heavy | Foil | 0.7 | 82 | Six scraps, 60 degrees wide, at 12 | 1.0 |
+| The Heavy | Bristles | 0.7 | 82 | Six, 60 degrees wide, at 12 | 1.0 |
 | The Diva | Roses | 0.6 | 120 | Five, 12 far, they stick for 4 s; a thorn costs 40 | 1.0 |
 | The Diva | Chandelier | 1.0 | heavy 240 | 6 wide, at your place | 1.5 |
 | The Diva | High note, without ropes | 0.9 | 120 | A ring 14 wide at 10 a second | 2.0 |
-| The Upright | Left keys | 0.9 | heavy 164 | One ball, low, at 8, 2 around it | 0.8 |
-| The Upright | Right keys | 0.6 | 82 | Four, high, at 16, 0.2 s apart | 0.8 |
-| The Upright | Lid | 0.8 | heavy 164 | Snaps shut, for those who stand on the keys | 2.0 |
-| Test Your Strength | Bell | 0.8 | heavy 200 | Your last blow comes back: up to one stage's blow a small one of 50, up to two 100, over that heavy. A ring 5 around it | 1.6 |
-| Test Your Strength | Hammer | 0.9 | heavy 200 | 4 far, 3 wide | 2.0 |
-| The Big Wheel | Rolls | 1.0 | heavy 200 | 10 high, 16 far at 9 | 1.5 |
-| The Big Wheel | The top gondola opens | 0.6 | none | One Mob of the Fair, every 5 s, 4 at once at most | 0 |
-| The Grand Wardrobe | Breathes in | 1.0 | 50 | Draws in from 10, 10 s in other clothes | 1.5 |
-| The Grand Wardrobe | Doors | 0.7 | 100 | Both clap, 4 far | 1.4 |
-| The Grand Wardrobe | Hangers | 0.6 | 100 | Six, out and back, 10 far at 12 | 1.0 |
-| Out of His Box | Jumps out | 0.8, the tune | heavy 200 | 6 far, where the box looks. Each time one note sooner, never under 0.8 s | 2.0 |
-| Out of His Box | Spring | 0.7 | 100 | Bounces three times, 6 high | 1.2 |
-| The Manageress | Labels | 0.6 | none | Four, at 14. A labelled Block jumps at you: 60. Off after 8 s or by a tap | 1.0 |
-| The Manageress | Till | 0.9 | heavy 240 | The drawer shoots out, 8 far | 1.8 |
-| The Manageress | Sale | 1.0 | 120 | All that has a label flies to one spot | 1.5 |
-| The Long Ruler | Unfolds | 1.0, the angle | heavy 240 | 24 long, 1 wide, falls along the line it shows | 1.4 |
-| The Long Ruler | Folds up | 0.9 | 120 | Who is between two joints. Then it lies still | 2.5 |
+| The Broadside | Rear holes | 0.9 | heavy 164 | One ball, low, at 8, 2 around it | 0.8 |
+| The Broadside | Front holes | 0.6 | 82 | Four, high, at 16, 0.2 s apart | 0.8 |
+| The Broadside | Tail | 0.8 | heavy 164 | Slaps down, for those who stand on its back | 2.0 |
+| Give and Take | Bellow | 0.8 | heavy 200 | Your last blow comes back: up to one stage's blow a small one of 50, up to two 100, over that heavy. A ring 5 around it | 1.6 |
+| Give and Take | Forehead | 0.9 | heavy 200 | 4 far, 3 wide | 2.0 |
+| Cartwheel | Turns over | 1.0 | heavy 200 | 10 high, 16 far at 9 | 1.5 |
+| Cartwheel | The top arm opens | 0.6 | none | One Mob of the Fair, every 5 s, 4 at once at most | 0 |
+| Between the Wings | Breathes in | 1.0 | 50 | Draws in from 10, 10 s in another skin | 1.5 |
+| Between the Wings | Wings | 0.7 | 100 | Both clap, 4 far | 1.4 |
+| Between the Wings | Old skins | 0.6 | 100 | Six, out and back, 10 far at 12 | 1.0 |
+| One Note Less | Jumps out | 0.8, the tune | heavy 200 | 6 far, where its hole opens. Each time one note sooner, never under 0.8 s | 2.0 |
+| One Note Less | Hops | 0.7 | 100 | Bounces three times, 6 high | 1.2 |
+| What's Yours | Feathers | 0.6 | none | Four, at 14. A Block with one jumps at you: 60. Off after 8 s or by a tap | 1.0 |
+| What's Yours | Beak | 0.9 | heavy 240 | Shoots forward, 8 far | 1.8 |
+| What's Yours | Call | 1.0 | 120 | All that has a feather flies to one spot | 1.5 |
+| Long Division | Unfolds | 1.0, the angle | heavy 240 | 24 long, 1 wide, falls along the line it shows | 1.4 |
+| Long Division | Folds up | 0.9 | 120 | Who is between two joints. Then it lies still | 2.5 |
 
 | Mini boss | Always, for each player | Its special thing, odds |
 |---|---|---|
-| The Spare Part | 40 Claps | *Quick Change*, 1 in 4, certain at the 8th |
+| Quick Study | 40 Claps | *Quick Change*, 1 in 4, certain at the 8th |
 | The Heavy | 60 Claps | *Deep Breath*, 1 in 4, certain at the 8th |
 | The Diva | 100 Claps | *Bouquet*, 1 in 4, certain at the 8th |
-| The Upright | 20 Mobs' worth, 6 thunder tin | *Grand Entrance*, 1 in 4, certain at the 8th |
-| Test Your Strength | 20 Mobs' worth, 3 half tickets | *Gold Star* 1 in 8, *Fuse* (Line) 1 in 8, each certain at the 16th |
-| The Big Wheel | 20 Mobs' worth, 3 half tickets | *Front Seat*, 1 in 8, certain at the 16th |
-| The Grand Wardrobe | 20 Mobs' worth, an Outfit piece | *Winter Coat*, 1 in 4, certain at the 8th |
-| Out of His Box | 20 Mobs' worth, 3 tight springs | *Spring Heels*, 1 in 4, certain at the 8th |
-| The Manageress | 30 Mobs' worth, 1 half an hour | *Everything Must Go*, 1 in 4, certain at the 8th |
-| The Long Ruler | 30 Mobs' worth, 5 dawn metal | *Rule of Thumb*, 1 in 4, certain at the 8th; *Long Drill* and *Long Trowel*, 1 in 5 each, certain at the 10th |
+| The Broadside | 20 Mobs' worth, 6 thunder tin | *Grand Entrance*, 1 in 4, certain at the 8th |
+| Give and Take | 20 Mobs' worth, 3 half tickets | *Gold Star* 1 in 8, *Fuse* (Line) 1 in 8, each certain at the 16th |
+| Cartwheel | 20 Mobs' worth, 3 half tickets | *Front Seat*, 1 in 8, certain at the 16th |
+| Between the Wings | 20 Mobs' worth, an Outfit piece | *Winter Coat*, 1 in 4, certain at the 8th |
+| One Note Less | 20 Mobs' worth, 3 tight springs | *Spring Heels*, 1 in 4, certain at the 8th |
+| What's Yours | 30 Mobs' worth, 1 half an hour | *Everything Must Go*, 1 in 4, certain at the 8th |
+| Long Division | 30 Mobs' worth, 5 dawn metal | *Rule of Thumb*, 1 in 4, certain at the 8th; *Long Drill* and *Long Trowel*, 1 in 5 each, certain at the 10th |
 
 ### The three from before
 
-Added on 2026-12-24, first guesses, not played. Looks, ideas and drops: [filling the gaps](filling-gaps.md#three-mini-bosses-with-one-line-each).
+Added on 2026-12-24, first guesses, not played. Looks, ideas and drops: [filling the gaps](filling-gaps.md#three-mini-bosses-with-one-line-each). **The Green Mother** was the Head Gardener until 2026-12-25; [her body and her Event](more-bosses-and-events.md#4-mini-bosses) are new, the numbers are not.
 
 | Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
 |---|---|---|---|---|---|
 | Night Cart | Rush | 0.6 | 34 | The whole train, 3 high, 14 far at 10 a second | 1.2; after a wall 2.4 |
 | Night Cart | Whip | 0.8 | heavy 68 | The last cart swings out, 5 around the bend | 1.6 |
-| Head Gardener | Sow | 0.7 | none | Three seeds, 8 far. Each is a plant after 2 s | 1.5 |
-| Head Gardener | Water | 0.8 | none | An arc 8 long: the plants in it strike twice as often for 5 s | 1.5 |
-| Head Gardener | A plant snaps | 0.6 | 82 | 2 around it | 1.0 |
-| Head Gardener | A plant reaches | 0.7 | 82 | A tendril 6 long, 1 wide | 1.0 |
-| Head Gardener | A plant rolls | 0.8 | heavy 164 | 2 high, 10 far at 9 a second, then it is gone | 0 |
+| Green Mother | Sow | 0.7 | none | Three seeds, 8 far. Each is a plant after 2 s | 1.5 |
+| Green Mother | Water | 0.8 | none | An arc 8 long: the plants in it strike twice as often for 5 s | 1.5 |
+| Green Mother | A plant snaps | 0.6 | 82 | 2 around it | 1.0 |
+| Green Mother | A plant reaches | 0.7 | 82 | A tendril 6 long, 1 wide | 1.0 |
+| Green Mother | A plant rolls | 0.8 | heavy 164 | 2 high, 10 far at 9 a second, then it is gone | 0 |
 
 - **Night Cart:** each cart you beat makes the rest a tenth faster, so the last one goes at 14. Uncoupled, both halves stay apart for 8 s.
-- **Head Gardener:** three plants at once, one more for each friend, 250 health each. Pulled out in its first 2 s and thrown, a plant does 112 to it: two blows of the stage.
+- **Green Mother:** three plants at once, one more for each friend, 250 health each. Pulled out in its first 2 s and thrown, a plant does 112 to it: two blows of the stage.
 
 **The Shrine Guard** has the stage of the place where it sits, so its hits are given as kinds: normal and heavy are [the stage's own](balance.md).
 

@@ -116,7 +116,8 @@ namespace Lantern.Rules
         {
             if (player == asked.Player || !guests.TryGetValue(player, out Guest friend) || !(friend.Seen is Body seen) || friend.Who == null)
                 return Refusal.NothingThere;
-            if (clock < friend.HeldAgainFrom)
+            // Nothing keeps a friend from the rescue: a tap on a snared one begins with a hold.
+            if (clock < friend.HeldAgainFrom && !IsSnared(player))
                 return Refusal.NotYet;
             return asked.There.IsWithin(FriendFar, seen.X, seen.Y) ? Refusal.None : Refusal.TooFar;
         }
@@ -161,6 +162,9 @@ namespace Lantern.Rules
                 }
                 else
                     mobPulledAt[end.Id] = clock;
+                // First, so that nothing holds them fast any longer when the pull begins.
+                if (friend != null)
+                    EndSnaresOn(end.Id, SnareEnd.Freed, asked.Player);
                 byte[] message = Messages.Write(MessageKind.Pulled, writer =>
                 {
                     Messages.Write(writer, end);

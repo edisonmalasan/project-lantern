@@ -92,7 +92,7 @@ Every weapon stands in the first step that has its place, its Mob, its boss and 
 | 7 | 8 | Storm Rooster | Steel | Striking | 6 | Gale Coat in a Gale, or made |
 | 7 | 51 | The Other Way | Steel | Striking | 6 | Brass Contrary |
 | 7 | 18 | Longest Bow | Shot | Striking | 6 | Brass Contrary |
-| 7 | 28 | Tall Light | Spark | Striking | 6 | Tall Goodnight |
+| 7 | 28 | Tall Light | Spark | Striking | 6 | The lighthouse at the Shores |
 | 7 | 52 | Wind Road | Spark | Striking | 6 | Brass Contrary |
 | 7 | 37 | Kite Family | Flock | Chiming | 5 | Kite Warden |
 | 7 | 38 | Tiny Builders | Flock | Striking | 6 | A Resident's Quest |
@@ -200,6 +200,21 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 | 42 | **Bell Pull** | Spark 2 | 0.3 | 0.1 | 0.44 | 1.2 | 26 | 0 | 6, a ring of 1.5 round the target | Big Spark, 3 Light: every lit lamp in view, 8 at most, strikes what stands within 2.5 Blocks of it for 65, a target once. A friend who pulls within 0.5 s makes them flash twice, the second time for half |
 | 43 | **Sleepy Bells** | Flock 2 | 0.4 | 0.1 | 1.5 | 3 × 0.5 | 8 | 0 | any ceiling up to 12 above | Three bells, one helper key. Each sees what passes within 1.5 to the side, falls 20 a second and is back up after 1.4 s. No ceiling: they hop beside you, 5 damage. Ring one from a thread and all drop at once |
 
+**The seven of the lands** (2026-12-25), also step 2, all of stage 2. They are found where their land is; of the drops each is 1 in 25 and certain at the 50th.
+
+| No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
+|---|---|---|---|---|---|---|---|---|---|---|
+| – | **Conker** | Steel 2 | 0.1 | 0.1 | 0.3 | 2 | 19 | 10 | 2.5 round you | Hold: it goes round you, and each round hits once. Let go: it flies 8 far at 14, the same damage, and is back after 1 s. **If the string meets a post, a hook or a trunk on its way, it winds round that,** goes on there by itself for 5 s, 2 hits a second, and your hands are free for another weapon |
+| – | **Icicle** | Steel 2 | 0.04 | 0.06 | 0.15 | 4 | 9 | 15 | 1.6 | Every fourth hit on the same Mob breaks it off. It sticks there 4 s, three in one Mob at most. **The next blow on it, by anybody, drives it in:** 16, by a friend 24. Your stump reaches 0.9 until it has grown back: 2 s, on ice and snow 1 s |
+| – | **Thigh Bone** | Steel 2 | 0.1 | flies | 0.56 | 1.5 | 23 | 20 | 9, out and back at 16 | Hits on the way out and on the way back, a Mob once in each throw. **Every third hit on a small Mob, it catches the bone,** runs to you at 8, lays it down and looks at you: 1.5 s Open. From a large one or a boss it comes back by itself |
+| – | **Snow Roller** | Shot 2 | 0.12 | flies | 0.88 | 1 | 14 | 80 | rolls 16; on snow 24 | Starts 0.5 high, 8 a second. 2 more damage for each 2 Blocks it has rolled, 30 at most, then it is 1.5 high and takes small Mobs along. Down any step of 1, up none. At the end it lies there for 5 s as a step, three at a time; a blow by anybody sends it on as large as it is |
+| – | **Camel Spit** | Spark 2 | 0.04 | flies | 0.36 | 2.5 | 11 | 15 | 9, in an arc | Sticks: a third slower for 2 s. **The third one on the same Mob goes in its eyes:** for 2 s it attacks where you stood. The same Mob once in 8 s, a boss never. Big Spark, 3 Light: 55 in a cone 5 long, and a puddle 3 wide that is slippery for 4 s. If you do nothing for 20 s, it spits at the nearest friend. That does nothing at all |
+| – | **Cold Nose** | Flock 2 | 0.2 | 0.1 | 0.7 | 1 | 13 | 0 | runs 9, jumps 4 | One helper key. Bites; a small Mob with less than a quarter of its health it brings to you and holds for 2 s. Fetches what has dropped within 12, **also from the bottom of a hole up to 20 deep.** Stand still for 2 s, and it does too: only the nose is seen, no Mob notices it, and its next bite does double |
+
+**The seventh is a [Line](gear-and-growing.md#lines-whips-that-mark),** in place of the baton: **Scorpion Tail,** 13 there.
+
+**Where they come from.** Umbrella Bat, Still Coming, the pack of Nobody's Tracks and the Pantomime Camel drop theirs ([drops](first-lands-mobs.md)). Made at the Workbench: *Conker* from 1 chestnut, 6 brass bars and 1 thread wax (a chestnut falls from 1 in 5 of the Meadow's round trees when you fell them); *Cold Nose* from 10 white hide and 2 claws; *Scorpion Tail* from 8 bones and 4 striped skin. **These go into `tools/recipes.json` with the lands' other materials, in ticket 2j,** for none of those is in there yet.
+
 ### Step 3
 
 | No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
@@ -235,7 +250,7 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 | 60 | **Tall Order** | Steel 4 | 0.08 | 0.1 | 0.32 | 2 | 42 | 0 | below you, 1.5 to the side | As in section 4. Growing 1 Block a hit; after 6 s without a hit 1 shorter each second. Fall: 42, 63, 84, 105, 126 at 2 to 6 high |
 | 61 | **Crossed Threads** | Spark 4 | 0.04 | flies | 0.36 | 2.5 | 25 | 0 | 8 | As in section 4. Second pin 2 Light, 8 s. Half of the harm goes over, a quarter to a boss |
 
-**New kinds of weapon, the Candle Works and the Hush.** What each one is: [new kinds](gear-and-growing.md#weapons-of-kinds-that-we-left-out), [The Big Drip and Hold Still](more-bosses-and-events.md#2-the-new-bosses). They have no number in our count, so "–".
+**New kinds of weapon, the Candle Works and the Hush.** What each one is: [new kinds](gear-and-growing.md#weapons-of-kinds-that-we-left-out), [Great-Uncle Gulp and Hold Still](more-bosses-and-events.md#2-the-new-bosses). They have no number in our count, so "–".
 
 | No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -251,10 +266,10 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 | – | **Gem Lamp, star** | Spark 3 | 0.04 | flies | 0.46 | 2 | 17 | 30 | 9 | Goes through three. Big Spark: through all, 85 |
 | – | **Gem Lamp, square** | Spark 3 | 0.1 | flies | 0.74 | 1.2 | 37 | 0 | 8 | 5 a second, 1.5 wide. Big Spark: 3 wide, 185, it pushes small Mobs along |
 | – | **Back Stove** | Flock 3 | 0.2 | 0.1 | 0.2 | 2 | 9 | 0 | 4 on your back; put down 6 | Put down: 12 a hit, Burning. On your back you run a tenth slower. E on it: cook |
-| – | **Soft Hammer** | Steel 2 | 0.3 | 0.16 | 0.54 | 1 | 36 | 15 | 2.2 | Its head keeps the last thing it hit for 10 s. Stone, brick: 45. Spring, bed: throws 5 up. Wheel: rolls on 6 far. Wax, silt: Stuck |
-| – | **Seal Gun** | Shot 2 | 0.08 | flies | 0.42 | 2 | 12 | 5 | 12 | Pushes 2. A small Mob that touches a wall within 0.5 s hangs there for 2 s, once in 6 s |
-| – | **Ten Wicks** | Spark 2 | 0.2 | flies | 1.46 | 10 × 0.6 | 5 | 0 | 8 | Ten flames, each another target; what is left over joins in on the nearest, 6 on one at most. On a thread one more lights every 0.3 s |
-| – | **Moulded Friend** | Flock 2 | 0.3 | 0.2 | 0.5 | 1 | 12 | 0 | 1.6 | Deep hole: a guard, 90 health, Mobs go for him. Flat: a bridge up to 6 long, it hits nobody. Round: a ball, 8 a second. Stays until called back |
+| – | **Pond on a Stick** | Steel 2 | 0.3 | 0.16 | 0.54 | 1 | 36 | 15 | 2.2 | Its head keeps the last thing it hit for 10 s. Stone, brick: 45. Spring, bed: throws 5 up. Wheel: rolls on 6 far. Wax, silt: Stuck |
+| – | **Stay There** | Shot 2 | 0.08 | flies | 0.42 | 2 | 12 | 5 | 12 | Pushes 2. A small Mob that touches a wall within 0.5 s hangs there for 2 s, once in 6 s |
+| – | **Ten Drops** | Spark 2 | 0.2 | flies | 1.46 | 10 × 0.6 | 5 | 0 | 8 | Ten drops, each another target; what is left over joins in on the nearest, 6 on one at most. On a thread one more lights every 0.3 s |
+| – | **Little Uncle** | Flock 2 | 0.3 | 0.2 | 0.5 | 1 | 12 | 0 | 1.6 | Deep hole: a guard, 90 health, Mobs go for him. Flat: a bridge up to 6 long, it hits nobody. Round: a ball, 8 a second. Stays until called back |
 | – | **Left Hanging** | Steel 3 | 0.1 | 0.12 | 0.28 | 2 | 20 | 50 | 2.0 | A swing hangs 3 s and hits each Mob once for 20. Six hang at most, one Mob takes three of them a second |
 | – | **Flash Pan** | Shot 3 | 0.3 | flies | 0.96 | 0.8 | 44 | 0 | 5, 70 degrees wide | Small Mobs stand still for 0.6 s, large ones 0.2, bosses not. The picture: one for each new Mob |
 | – | **Negative** | Spark 3 | 0.04 | flies | 0.46 | 2 | 22 | 0 | 8 | Hold, 3 Light: a square 6 × 6 for up to 8 s. 45 when it opens, 65 when you close it. Our warnings stay as they are in it |
@@ -281,7 +296,7 @@ The *Sapling Popgun* is a tool: 3 seeds a second, 20 far, no harm to anybody.
 | – | **Cold Breath** | Spark 4 | 0.1 | flies | 0.56 | 1.5 | 40 | 5 | 6, a cone | Cold. Hold, 3 Light: ice up to 10 Blocks long for 8 s, two lines at a time. It never closes a friend in |
 | – | **Shovel Men** | Flock 4 | 0.4 | 0.2 | 0.74 | 2 × 0.75 | 17 | 0 | throw 6 | They clear loose ground 2 high in front of you, 4 Blocks a second, and it goes into your bag |
 | – | **Coffee Grinder** | Shot 5 | 0 | flies | 0.12 | 9 | 8 | 0 | 12 | Starts at 4 a second, 9 after 1.5 s; the spread grows from 5 to 25 degrees. After letting go one more second |
-| – | **Grand Entrance** | Steel 6 | 0.5 | 0.2 | 0.96 | 0.6 | 250 | 10 | falls from 8 above the target, 3 wide | Its shadow lies there from the first moment. Hold: it hangs as a hook for 5 s, and the next hit on the rope drops it. Plays one chord |
+| – | **Grand Entrance** | Steel 6 | 0.5 | 0.2 | 0.96 | 0.6 | 250 | 10 | falls from 8 above the target, 3 wide | Its shadow lies there from the first moment. Hold: it hangs as a hook for 5 s, and the next hit on the rope drops it. It rings once |
 
 ### Step 7
 
@@ -371,9 +386,9 @@ From the last bosses, the great nights, the towers and the Night Desk:
 | – | **Third Wish** | Spark 8 | 0.1 | flies | 0.4 | 2 | 100 | 24 | 10 | Two small wishes free, the third great, also free, within 2 s. See below |
 | – | **Full House** | Flock 8 | 0.2 | 0.1 | 1.7 | 4 × 0.5 | 50 | 0 | 10 | One key, four small ones: hits · shoots 10 far · shines 4 wide, Faint for Mobs · fetches what lies within 12, and bites |
 | – | **Bouquet** | Shot 8 | 0.12 | flies | 1.12 | 5 × 0.8 | 48 | 0 | 12 | Roses stick for 6 s, fifteen at most. Who walks through: 25, once a second. Not in the way of players |
-| – | **Everything Must Go** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 90 | 10 | 9 | A label a hit, 10 s, ten at most. Hold, 3 Light, "Sale": all small ones and loose things fly to where you point, 450 there, 3 wide |
+| – | **Everything Must Go** | Spark 8 | 0.04 | flies | 0.36 | 2.5 | 90 | 10 | 9 | A feather a hit, 10 s, ten at most. Hold, 3 Light: all small ones and loose things fly to where you point, 450 there, 3 wide |
 | – | **Rule of Thumb** | Shot 8 | 0.4 | flies | 0.6 | 1 | 198 | 0 | 24, along your line | The line is straight and stays until you draw another. Through Mobs and up to 6 Blocks of wall |
-| – | **Front Seat** | Flock 7 | 0.4 | 0.2 | 1.4 | 0.5 | 140 | 0 | rolls 12 along | Carries two at 12 a second, over 2 high. Steer by leaning |
+| – | **Front Seat** | Flock 7 | 0.4 | 0.2 | 1.4 | 0.5 | 140 | 0 | goes 12 along | Carries two at 12 a second, over 2 high. Steer by leaning |
 | – | **Spring Heels** | Steel 7 | 0.06 | 0.1 | 0.18 | 3 | 72 | 8 | 1.8 | Up: you jump 2 higher once in the air. Down: you bounce off a Mob 5 up |
 | – | **Good Old Blade** | Steel 7 | 0.12 | 0.12 | 0.16 | 2.5 | 78 | 20 | 2.4; the copy 12 | The beat is that of the Stray Hand. The copy: 47, through everything small |
 | – | **Same Old Bow** | Shot 7 | 0.5 | flies | 0.76 | 0.8 | 117 | 50 | 20 | The second starts when the first has hit, from where you stood, for half. Hits nobody: no second |

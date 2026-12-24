@@ -1,0 +1,349 @@
+# The first Mobs of the Whitewood, the Dunes and the Caverns
+
+Written 2026-12-25 by the Game Designer (AI), after [the Meadow's](meadow-mobs.md) and in the same form. **What they are and how they look:** [Whitewood](creatures-whitewood.md), [Dunes](creatures-dunes.md), [Caverns](creatures-caverns.md). Here is how they fight. **Nothing is built or played; all numbers are first guesses.**
+
+The rules for every Mob hold: [three signs before an attack, touching does not hurt](mobs.md#1-rules-for-every-mob), [where and when they come](mob-numbers.md#where-and-when-a-new-mob-comes), [the thread on a Mob](mob-numbers.md#the-thread-on-a-mob), at most three attack one player.
+
+**All are stage 2:** a hit takes 26, a heavy one 52, half a hit 13; a usual Mob has 40 health. The first weapons do 10, brass ones 14. So the Meadow is where you begin, and the lands beside it and below it are a step up. Whoever goes there at once, without Armour, loses a quarter of their health at each hit.
+
+## The numbers
+
+**No.** is their number between PCs and in saves, which never changes. **Moves by:** *plain* exists as rules or comes with the Meadow (#68 to #71), **bold** is new.
+
+| No. | Mob | When | Moves by | Health (hits of 10) | Hit | Wide × high | Speed | Warning, s | Rest, s | Sees you | Its attack |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 33 | **Frost Gulp** | day, night, below | hop, **slides** | 40 (4) | 26 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 4 far, 2.5 high, in 0.6 s, then slides 4 on |
+| 34 | **Seven Coats** | day | walk, rush | 80 (8) | 26 | 3 × 1.9 | 3 | 0.7 | 2.5, fallen apart | 14 | Rushes 10 at 12 |
+| 35 | **Still Coming** | night | walk, throw | 80 (8) | 13, 26 or heavy 52 | 2 × 1.9 | 2.5 | 0.8; heavy 1.0 | 2.0, empty | 14 | Two balls, 0.4 s apart, 10 far at 10 |
+| 36 | **Nine Breaths** | night, snowfall | dig | 80 (8) | heavy 52 | 6 × 1 | 5, in snow | 0.9 | 2.5, on top | warmth, 16 | Bursts 3 high, 4 wide |
+| 37 | **Umbrella Bat** | below | **hangs**, falls, fly | 20 (2) | 26 | 0.6 × 1.2; open 1.6 × 0.8 | 6, flying | 0.6 | 2.0, stuck | 1.5 to each side, 12 down | Falls at 20 |
+| 38 | **Summer Beetle** | rare, below | **climb** | 20 (2) | none | 1 × 0.8 | 3; frightened 6 | – | – | 8 | None |
+| 39 | **Sand Gulp** | day, night, below | hop | 40 (4) | 26 | 1.2 × 1 | 2.5, in hops | 0.6 | 1.2 | 10 | Leaps 5 far, 3 high, in 0.7 s |
+| 40 | **Kind Shade** | day | walk, fly | 80 (8) | heavy 52 | 1.6 × 4 | 4; flying 7 | 0.9 | 2.0, head down | who is hurt, 24 | Beak straight down, 1 wide |
+| 41 | **Nobody's Tracks** | night, sandstorm | walk, leap | 20 (2) each, three of them | 26 | 1.2 × 1 | 7 | 0.6 | 1.0 | 16 | Leaps 5 far, 2 high, at 12 |
+| 42 | **Pantomime Camel** | night | walk | 80 (8) | 26 | 2.4 × 1.9 | 3 | 0.7, then 0.6 | 1.6 | 12 | Noose 5 far, pulls, kicks 2 far |
+| 43 | **Loose End** | below | walk | 40 (4) | 26 | 1 × 1.9 | 4 | 0.6 | 1.4 | 10 | Arm 4 far, 1 high, in 0.2 s |
+| 44 | **Four-Hump** | rare, day | walk | none: see there | none | 5 × 3.5 | 2 | – | – | – | None |
+| 45 | **Cave Gulp** | below | **hangs**, falls, hop | 40 (4) | 26 | 1.2 × 1.4 | 2.5, in hops | 0.7 | 1.5 | 2 to each side, 12 down | Falls at 18; on the floor leaps 4 far |
+| 46 | **Nine Hundred Years** | below | falls, **climb** | 40 (4) | heavy 52 | 0.9 × 1.6 | 1.5; climbs 2 | 0.8 | 1.5, then the way back | its ring | Falls at 24, up to 16 |
+| 47 | **Stone Beard** | below | walk, **digs through stone** | 40 (4) | 26 | 1 × 1.7 | 1; bare 4 | 0.7 | 1.4 | 10; hears 20 | Pick, 2 far |
+| 48 | **The Lodger** | rare, below | runs away (Button Thief) | none | none | 1 × 1.9 | 7 | – | – | 3 | None |
+| 49 | **Scatter Stone** | below | fly | 40 (4) | 26 | 1.8 × 1.6 | 8, as a swarm | 0.7 | 1.5, as a rock | 5 | Closes round you, from 3 away, in 0.8 s |
+| 50 | **Geode Crab** | below | walk | 40 (4) | 26 | 1.4 × 1 | 2 | 0.7 | 1.5, open | 6; a taut thread 3 | Claps, 1.5 far |
+
+**Only three new ways of moving** beside hop and fly: hang and fall (small, for three of them), climb (middle, for two), dig through stone (middle, for one). None needs water, none is a worm.
+
+**The Caverns' six:** the four of [their sheet](creatures-caverns.md#for-the-programmers), and Scatter Stone and Geode Crab. Scatter Stone needs flying, which #71 brings. Glass Newt waits for water, Slow Heart for more creatures round it.
+
+### Which come, and how often
+
+Shares as in [the lists of the lands](lands.md#which-mobs-come-there). **They move into that table when their Mobs are in the rules,** because a test compares the two.
+
+| Land | List | Mobs and their shares |
+|---|---|---|
+| Whitewood | day | Frost Gulp 60, Seven Coats 40 |
+| Whitewood | night | Frost Gulp 30, Still Coming 40, Nine Breaths 30 |
+| Whitewood | below | Umbrella Bat 60, Frost Gulp 40 |
+| Whitewood | rare | Summer Beetle: below |
+| Singing Dunes | day | Sand Gulp 70, Kind Shade 30 |
+| Singing Dunes | night | Sand Gulp 25, Nobody's Tracks 40, Pantomime Camel 35 |
+| Singing Dunes | below | Loose End 70, Sand Gulp 30 |
+| Singing Dunes | rare | Four-Hump: day |
+| Caverns | below | Cave Gulp 30, Nine Hundred Years 20, Stone Beard 20, Scatter Stone 15, Geode Crab 15 |
+| Caverns | rare | The Lodger: below |
+
+| Weather | Joins with its share |
+|---|---|
+| Snowfall, Whitewood | Nine Breaths 20: in snowfall it comes by day too |
+| Sandstorm, Dunes | Nobody's Tracks 30, the same |
+
+**At most one near a player:** Nine Breaths, Kind Shade, one pack of Nobody's Tracks. A pack counts as three and comes only if there is room for three.
+
+## The Whitewood
+
+**The ice they stand on:** on ice a Mob on feet slides on for 1 after it stops. A rush or a slide goes half as far again. Snow counts as loose ground.
+
+### Frost Gulp
+
+| Question | Answer |
+|---|---|
+| Calm, hops, sees | As [the Gulp](meadow-mobs.md#gulp): calm by day until hit, cross at night and below |
+| The warning | It flattens, its edge glows, and **the skater leans to the side it will slide:** 0.6 s |
+| **It slides on** | After the leap 4 further, from 8 a second to nothing. It hurts on the way down and in the first 2 of the slide |
+| **Its strip of ice** | Leap and slide leave ice on the ground, 4 long: players and Mobs slide on it. For 20 s, at most 3 strips for each Gulp. No Block, never saved |
+| **Warm** | Within 3 of a lit lamp or of your flame when you hold it still for 1 s: soft. It leaps only 3 and does not slide |
+| Best answer | Step towards it: it slides away under you |
+| Drops | 1 to 3 jelly. 1 in 3: 2 ice. Special: *Thumb Skates*, 1 in 10: on ice you can turn as on grass |
+
+### Seven Coats
+
+| Question | Answer |
+|---|---|
+| Calm | No. It keeps 8 to 12 away and trots beside you until its turn comes |
+| The warning | The drift lays its ears flat, the lance comes down and glows: 0.7 s |
+| **The rush** | **The Trundler's:** straight, over nothing, into any gap wider than 3. What hurts is the lance, 1.5 before it and 1 high, at half its height: you can jump over it |
+| **When it stops, it falls apart** | 2.5 s of loose snow: the drift cannot be hit, the rider sits in it and can. Against a wall 3.5 s |
+| **Seven coats** | Each eighth of its health is one coat, which stays in the snow for 30 s. After four coats it is 1.4 high, no longer 1.9 |
+| **The last eighth** | The general, on foot: 0.7 × 0.7, speed 5, pokes 1.5 far for 13, warning 0.6 |
+| Best answer | Stand before a tree, jump, turn round |
+| Drops | 2 to 4 fur. 1 in 3: a button. Special: *One More Coat* (to wear: the first hit after 20 s without one takes half), 1 in 25 |
+
+### Still Coming
+
+| Question | Answer |
+|---|---|
+| Walks | Straight to you, never stands still, climbs as every Mob on feet. No calm |
+| **Its balls grow with its way** | Counted from the last throw: **up to 5 Blocks** 0.6 wide, 13 damage; **up to 15** 1 wide, 26; **more** 1.6 wide, heavy 52. So go to it early, or bring it to a cliff |
+| The warning | It leans back, the balls glow: 0.8 s, for the largest 1.0 s |
+| When | You are within 9 with a free line |
+| **The throw** | First one, after 0.4 s the other, each to where you were when it left the hand |
+| **Empty** | 2 s in which it stands and is puzzled. Blows on its hollow front count double |
+| **A thrown ball** | Lies there for 10 s, and you can stand on it. At most 2, no Block, never saved |
+| Drops | 2 to 4 fir wood. 1 in 3: a thing it took along (door, sign, fence). Special: *Snow Roller*, 1 in 25 |
+
+### Nine Breaths
+
+**The Silt Diver's rules, in snow.** What is different:
+
+| Question | Answer |
+|---|---|
+| Needs | Loose ground 1 deep and 6 long for its whole body. In less it does not come |
+| **It feels warmth, not sound** | Within 16, through everything: standing players and lit lamps or fires. It goes to the nearest, **and a lamp counts as half as far as it is.** So a lamp 10 away is "nearer" than you at 6 |
+| Healing | A player who heals counts as half as far too |
+| The warning | All nine breaths stop: 0.9 s. The place is fixed then |
+| The burst | 3 high, 4 wide, for 0.3 s, heavy. A lamp there falls down as a thing, unhurt |
+| **After it** | 2.5 s on top. Blows from above, on the nostrils, count double |
+| Under your feet | Never through stone, ice, timber or anything built. **A floor of planks is safe** |
+| Hurt | Each ninth of its health is one breath less, and below half it warms up faster: it stays under for at most 6 s between two bursts |
+| Best answer | Put a lamp down, step 3 aside, wait |
+| Drops | 2 to 4 white hide. 1 in 3: a claw. Special: *Hold Your Breath,* 1 in 25 (to wear: standing still, you are not warm for it nor seen by others beyond 6) |
+
+### Umbrella Bat
+
+| Question | Answer |
+|---|---|
+| Hangs | From a ceiling of stone or ice, 4 to 14 above the ground, two or three together among real icicles. **Real ones drip, it does not** |
+| The warning | Somebody is within 1.5 to the side below it: it trembles, rings, and its point glows: 0.6 s |
+| **It falls** | Straight, at 20, hurts once. Then it sticks in the ground for 2 s, shut |
+| **While it sticks** | It is a hook for the thread and a step 1.2 high. It can be hit |
+| Then | It opens, flies up at 6 to the nearest ceiling within 12, and hangs again. In flight it hurts nobody. No ceiling: it flies to and fro, 4 up, until it is hit or finds one |
+| Drops | 1 ice. Special: *Icicle*, the weapon, 1 in 25 |
+
+### Summer Beetle
+
+| Question | Answer |
+|---|---|
+| **Climbs** | Along floor, wall and ceiling, round corners, at 3. Hurts nobody |
+| Sees you | Within 8 it walks away at 6 for 3 s, then looks round. You run 9 |
+| **Your light calms it** | Stand within 4 and do not hit for 3 s: it comes. Within 2 for 2 s more: it opens its case |
+| What you get | Each player within 10: a *summer gem*. And Bad Luck counts for nothing here, it is sure |
+| **Hit it** | The summer goes out: 3 glass, and that is all |
+| **What it opens** | *Clear ice,* a Block that only the World maker sets, before small niches with a find. Where the beetle passes, it melts, for good. So follow it |
+| Stays | 90 s, then into a crack |
+
+## The Singing Dunes
+
+### Sand Gulp
+
+| Question | Answer |
+|---|---|
+| Calm, hops, leaps | As [the Gulp](meadow-mobs.md#gulp) |
+| **Hit, it runs apart** | If it stands on loose ground; once in 3 s. Its health stays as it is |
+| **The flag** | Travels through the sand at 8 for up to 1 s, away from whoever hit it, and stops where there is loose ground and room. It cannot be hit then |
+| **It builds itself up** | 0.8 s, tower by tower. Hits count double, and do not make it run apart again |
+| On stone | It cannot run apart, and is a poor Gulp |
+| Best answer | Run after the flag |
+| Drops | 1 to 3 jelly. 1 in 3: 3 sand. Special: *Bucket and Spade*, 1 in 10: loose ground gives twice as much |
+
+### Kind Shade
+
+| Question | Answer |
+|---|---|
+| Nobody is hurt | It stands 16 to 24 away and does nothing. Hit it, and it flies off |
+| **It comes** | To a player with less than half their health within 24, under open sky. It flies, lands beside them and walks over them |
+| **Its shade** | 6 wide. In it you get 2 health a second, 12 at most for each visit |
+| **It folds** | After 3 s with somebody in the shade: the shade gets darker and its edge glows for 0.9 s |
+| **The beak** | Straight down, in the middle between its legs, 1 wide. Heavy, once. So stand at the edge, not in the middle |
+| After it | The head is down for 2.0 s, and hits on it count double. Then it folds again after 3 s, three times at most, and flies away for 30 s |
+| Can be hit | Head, and legs up to 2 high. The skin lets everything through |
+| Nobody in the shade | It follows at 4. After 8 s without anybody it gives up |
+| Drops | 2 to 4 striped skin. 1 in 3: a long bone. Special: *Parasol Hat*, 1 in 10: no harm from heat, and you fall slower while you hold up |
+
+### Nobody's Tracks
+
+| Question | Answer |
+|---|---|
+| **A pack of three** | One trail runs before you, two come round behind, 6 to 8 away. Only one leaps at a time |
+| **No body** | While it runs it is only prints: it cannot be hit, held or lit. They show clearly on sand and snow, also in the dark, and puff at each step |
+| **The warning** | The sand flies up and shows it: 0.6 s. **From now until the end of its rest it has a body** |
+| The leap | At your place when the warning ends. It must have loose ground to land on |
+| **Not on firm ground** | It walks only on sand and other loose ground. On stone or planks 3 wide you are safe from it: it sits down before them. After 8 s it loses interest |
+| Fewer of them | Alone, the last one keeps 10 away and leaps only every 6 s |
+| Best answer | Lay three Blocks and stand on them. Or wait for the leap, step aside, hit |
+| Drops | Each 1 bone. The last of the pack 2 more. Special: *Thigh Bone*, 1 in 25, once for a pack |
+
+### Pantomime Camel
+
+| Question | Answer |
+|---|---|
+| The warning | The wooden mouth opens and the noose glows in it: 0.7 s |
+| **The noose** | Flies 5 far at 14. It does not hurt. Caught, you are pulled in at 5 a second for at most 1.2 s |
+| **Out of it** | A dash, a hit on the row of buttons, or a friend's hit on the rope |
+| **The kick** | Whoever is within 2 behind or before it when the pull ends: hoof up, 0.6 s, 26. So you always have time to dash |
+| **Pull back** | Tap the thread on its head while the rope is tight: the head comes off, it sees nothing for 3 s |
+| **It splits at half its health** | The front: 1 × 1.9, speed 5, noose without a kick. The back: 1 × 1.4, runs 6 to and fro and turns at every wall; kicks who comes within 1.5. Each has half of what is left |
+| Best answer | Stay at its side: neither end reaches you there |
+| Drops | 2 to 4 sacking. 1 in 3: 3 buttons. Special: *Wooden Head* (a hat), 1 in 25; *Camel Spit*, 1 in 25 |
+
+### Loose End
+
+| Question | Answer |
+|---|---|
+| The warning | One arm unwinds from the shoulder, its end glows: 0.6 s |
+| The arm | 4 far, 1 high, at your height. Stops at a Block |
+| **The loose end** | Trails 1.5 behind it. **Tap the thread on it: it is not pulled, it spins** for 1.5 s, loses 10 health and hurts nobody. Once in 3 s |
+| Hurt | At half its health only one arm is left, and its rest is 2.0 s |
+| **The lizard** | Beaten the first time, it runs off with the end and winds up the nearest pot or pillar within 8: 1 × 1.5, 10 health, only hops towards you and pushes. Nothing near: it shrugs, and that is the end |
+| Drops | 1 to 3 bandage. 1 in 3: a pot's find. Special: *Shopping List*, 1 in 10: shows three things of this land you have not met |
+
+### Four-Hump
+
+| Question | Answer |
+|---|---|
+| **Its way** | To a water 100 to 120 Blocks away, in the direction that has more desert. **At 2 a second that is about a minute** |
+| Beside it | Whoever is within 12 when it arrives gets a chest of their own, rolled as [a chest of its place](finds.md). They stay for 5 minutes |
+| **What disturbs it** | It cannot be hurt. A Mob within 3 of it stops it for as long as it is there. After 20 s in all, it lies down and is a dune. Two Mobs of the list come on the way, after 15 and after 35 s |
+| A player hits it | All lamps out, a dune, at once |
+| Something in its way | It walks over steps of 3 and gaps of 4. What is higher it waits before, 10 s, then it is a dune |
+
+## The Caverns
+
+### Cave Gulp
+
+| Question | Answer |
+|---|---|
+| Hangs | By a neck 1 long, from a ceiling 4 to 12 above the ground. You see its lamps |
+| The warning | The lamps swing, it stretches: 0.7 s, when somebody is within 2 to the side below it |
+| It falls | At 18, 1.2 wide, hurts once. Then it is a Gulp on the floor: hops, leaps 4 far, 2 high. It does not go up again |
+| **The neck** | A hit on it, by blade, shot or a tap of the thread: it falls at once and lies stunned for 2 s, and hurts only Mobs it falls on |
+| Drops | 1 to 3 jelly, **and always 2 to 4 ore of what lies in the ground there,** brass in the first World. Special: *Miner's Bird*, 1 in 25 (a lamp as Helper that flies to ore within 8) |
+
+### Nine Hundred Years
+
+| Question | Answer |
+|---|---|
+| **The ring** | A polished circle 2 wide on the floor below it, always there, and never without one above |
+| The warning | **Somebody or something stands in the ring:** the drop stops, dust trickles, the point glows: 0.8 s |
+| **It falls for anybody** | At 24, exactly into the ring, up to 16 deep. A Mob in it takes 52 as well |
+| After it | Lies for 1.5 s, walks to the nearest wall at 1.5, climbs home at 2. All the time it can be hit and does nothing |
+| Nobody comes | It never leaves by itself |
+| Best answer | Step in and out. Then it is yours |
+| Drops | 1 to 3 dripstone. Special: *Patience*, 1 in 25 (to wear: the first hit after 5 s of standing still counts double) |
+
+### Stone Beard
+
+| Question | Answer |
+|---|---|
+| **You hear him** | Tapping, louder the nearer, from 20 away, through stone |
+| **He digs to you** | Straight, 2 high, half a Block a second, through **natural stone and soil only.** Everything built, ore, and what holds an object stops him. At most 40 Blocks for each Stone Beard; then he walks. **His Blocks give nothing** |
+| The way stays | It is a tunnel like one you dug |
+| Steps | One a second, with a *crack* half a second before |
+| The warning | The pick goes up and glows: 0.7 s. Down in front, 2 far, 2 high |
+| **The crust** | At half his health it breaks: 0.9 × 1.2, speed 4, he digs no more |
+| Knock back | Hit the wall twice with a pick: he comes from 30 away |
+| Drops | 1 to 3 dripstone. 1 in 3: 3 ore. Special: *Good Pick Hand*, 1 in 10: every tenth Block you dig falls at one stroke |
+
+### The Lodger
+
+| Question | Answer |
+|---|---|
+| Stands there | As a chest with light in its keyhole |
+| **It runs** | When somebody is within 3 or tries to open it: at 7, away from everybody, for 12 s. After 2, 5 and 8 s a piece of furniture falls out |
+| **The bell** | Use it (E) within 1.5, or tap the thread on it: it stops, and opens for all |
+| What is in it | One roll for each player from [a chest of its place](finds.md), and one thing sure |
+| Not caught | It is round a corner, and gone. The furniture stays |
+| Hits | Do nothing, but it says *ow* |
+
+### Scatter Stone
+
+| Question | Answer |
+|---|---|
+| A rock | It stands in the way like any other and breathes. **Hits on the rock count half** |
+| The warning | Somebody is within 5: forty eyes open and glow: 0.7 s |
+| **The ring** | The swarm flies out and stands round the place where you are, 3 away on all sides, **and closes in 0.8 s.** It hurts only at the end, in the last 1 round the middle. Walk or dash out through it: until then it does nothing |
+| Then | It is a rock again, just there, for 1.5 s |
+| **As a swarm** | It is one body, 3 × 2 round its middle, and every hit counts fully |
+| **Noise** | A Low Note, thunder, or 3 Blocks falling within 8: it lies on the floor for 3 s and takes double |
+| Smaller | With each quarter of its health the rock is 0.3 smaller, 0.9 at the end |
+| Drops | 1 to 3 stone, 1 in 3: leather. Special: *One Real Pebble*, 1 in 10: thrown, it comes back |
+
+### Geode Crab
+
+| Question | Answer |
+|---|---|
+| Shut | Hits do nothing; it rings |
+| The warning | It opens, crystals glow: 0.7 s. **From now it can be hurt** |
+| The clap | 1.5 before it, 1 high. Then it stays open for 1.5 s |
+| **Threads** | A taut thread within 3: it snaps at it, with the same warning, and **holds it for 2 s, open.** You hang or stand as before; you cannot let go, it cannot shut. It hurts nobody meanwhile |
+| Best answer | Offer it a thread, and let your friend hit |
+| Drops | 1 to 3 crystal. 1 in 3: a gem. Special: *Bookends* (a lamp of two halves), 1 in 10 |
+
+## With a friend
+
+| Mob | Two players |
+|---|---|
+| Frost Gulp | One is slid at, the other stands behind |
+| Seven Coats | One jumps, the other waits where it falls apart |
+| Still Coming | One goes near so that its balls stay small, the other hits its back |
+| Nine Breaths | **One holds a lamp on planks, the other stands beside the snow** |
+| Umbrella Bat | One sets it off, both climb on it |
+| Sand Gulp | One hits, the other runs after the flag |
+| Kind Shade | The hurt one stands at the edge, the other waits for the head |
+| Nobody's Tracks | Back to back on three Blocks |
+| Pantomime Camel | One is pulled in front, so the back wants to kick, and the other is at the buttons |
+| Loose End | One is shot at, the other pulls the end |
+| Four-Hump | One before it, one behind |
+| Nine Hundred Years | One lures a Mob, the other says when |
+| Stone Beard | Two knock on two sides, and he digs you a way between them |
+| Scatter Stone | Only one is in the ring; the other hits the swarm from outside |
+| Geode Crab | Thread and blade |
+
+## What it needs in the rules
+
+| New | For whom | Size (guess) |
+|---|---|---|
+| **Slide** of a Mob on ice; strips of ice for a time | Frost Gulp, all on feet | small |
+| **Hang and fall;** hook and step for a time | Umbrella Bat, Cave Gulp, Nine Hundred Years | small |
+| **Climb** along floor, wall, ceiling | Summer Beetle, Nine Hundred Years | middle |
+| **Warmth** in place of sound | Nine Breaths | small: the Silt Diver's code with another target |
+| **A body only for a while** | Nobody's Tracks, Sand Gulp, Scatter Stone | small, needed by many later |
+| Only loose ground carries it | Nobody's Tracks | small: a filter in `MobWalking.Way` |
+| **Parts that count double or not at all** | nearly all | middle. **Write it once:** a list of boxes with a factor and a time |
+| Digs through natural stone | Stone Beard | middle: through `BlockHost`, one Block at a time |
+| A second shape at a share of health | Seven Coats, Pantomime Camel, Stone Beard, Loose End | small. Write it once |
+| Things that stay for seconds and hold you | ball, stuck bat | small. At most 12 near a player |
+
+**In this order:** Seven Coats and Loose End (walk), Nine Breaths (dig), Frost Gulp and Sand Gulp (hop), Pantomime Camel, Nobody's Tracks, then Umbrella Bat, Cave Gulp and Nine Hundred Years, then what flies, last the climber.
+
+**On two PCs** the Host decides beginning, end and place of every leap, throw, fall and ring, as in [the Meadow](meadow-mobs.md#what-it-needs-in-the-rules). The noose and the thread in the crab move a player: the Host asks that player's own PC.
+
+**Tests worth writing first**
+
+1. Still Coming walks 4, 14 and 16 Blocks and throws: 13, 26 and 52.
+2. Nine Breaths, a player 6 away and a lamp 10 away: it goes to the lamp. With the lamp 13 away: to the player.
+3. It never bursts through planks, and never where its body has no room.
+4. Nobody's Tracks takes no damage while it runs; three planks stop it.
+5. Nine Hundred Years falls for a Mob in the ring, and hurts it.
+6. Stone Beard stops at one placed Block.
+7. Kind Shade does not come to a player with half their health or more, and never gives more than 12.
+8. Everybody caught by the noose can be free before the kick, with 150 ms.
+9. Whoever starts to walk when the ring of the Scatter Stone stands is out before it closes.
+10. A Sand Gulp on stone never runs apart.
+
+## What I doubt
+
+- **Kind Shade may be used as a doctor.** 12 health for a visit, and 30 s until the next: watch it.
+- **Three Mobs fall from the ceiling** in Whitewood and Caverns together. Each shows itself before (no drip, lamps, a ring), but too many of them would make everybody look up all the time. The shares of the bat may have to go down.
+- **Stage 2 beside the start.** If new players die in the snow at once, the first 40 columns of each land get the Meadow's numbers.
+- **Materials without a use yet:** ice, fur, white hide, striped skin, sacking, bandage, dripstone, crystal, leather, summer gem, and the special things. Their recipes come with ticket 2j; until then they are not in `tools/recipes.json`.
+- **Names** are working names and not searched.

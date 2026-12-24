@@ -35,6 +35,7 @@ Set by the user on 2026-12-23, 23:48, and again in the same words on 2026-12-24,
 2. **A place where Unity can run** (below). Without it nothing can be called working.
 3. **Step 0:** the full test run on `fix/seen-in-pictures`, then join the new look to the main game ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)) and make the zip.
 4. **Step 1:** the first World that can be dug ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)), one ticket after the other.
+5. **Step 2:** the first four lands beside and above the city, with their creatures, and a home ([its tickets](sandbox/step-2.md)). The Long Meadow first, all the way.
 
 While Unity cannot run, the team writes rules that can be checked without it, test first, and says "written, not run" about everything else.
 

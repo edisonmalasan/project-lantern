@@ -1,6 +1,6 @@
 # The creatures of the Singing Dunes
 
-Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). No numbers yet; nothing drawn or played; new names are not searched.
+Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md), decision 69. What each one **is.** How to read an entry: [the Meadow's sheet](creatures-meadow.md). **The first six in numbers:** [here](first-lands-mobs.md). Nothing drawn or played; new names are not searched.
 
 **What holds the Dunes together: everything has been buried once, and dug up again, mostly by itself.** Towns, jars, roads, whole theatres. The sand does not mind what it gives back or in which order. **So the animals here have grown round what lay in the sand, or live from waiting under it.** Nothing in it recalls a real people: no pyramids, no hieroglyphs, no turbans.
 
@@ -16,7 +16,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 | **Nobody's Tracks** | Tracks come running over the sand, and nobody is making them | night | walk | yes |
 | **Pantomime Camel** | Two robbers in one camel, and they do not agree | night | walk | yes |
 | **Dry Well** | At the bottom of the sand funnel water glitters. It is its eye | below | stays | later |
-| **Glassmaker** | A serpent swims through the sand so fast that the sand melts behind it | below | worm | later |
+| **Pane Maker** | A serpent swims through the sand so fast that the sand melts behind it | below | worm | later |
 | **Loose End** | A mummy that is only bandage, and a lizard at the wheel | below | walk | yes |
 | **Wall Picture** | The painting on the wall turns its head | below | climb | later |
 | **Which End?** | Two heads look out of two holes. One of them is its tail | below | mouth | later |
@@ -87,7 +87,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 - **Changes:** *hurt,* it blinks, and all the hair stands up the wrong way: for 3 s the slope carries you **up.** *Beaten,* it closes, the sand runs together, and a day later there is real water in the hollow.
 - **For whoever looks closely:** no animal's track leads away from it.
 
-### Glassmaker
+### Pane Maker
 
 *(Was: Sand Eel.)*
 
@@ -169,7 +169,7 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *A walking hourglass as high as a house; when it has run out it turns over, and you with it.*
 
-*(It was a toad with glasses on its back. Toads are the people of the Toad Court; the glass as the body is the Art Director's idea. **It is a living animal,** not a thing.)* It walks in a great circle through the open Dunes, and you see it from far away, flashing.
+*(It was a toad with glasses on its back. Toads are the people of the Toad Court; the glass as the body is the Art Director's idea. **It is a living animal,** not a thing.)* [The whole fight](boss-fights-dunes.md). It walks in a great circle through the open Dunes, and you see it from far away, flashing.
 
 | | |
 |---|---|
@@ -189,16 +189,16 @@ Written 2026-12-25 by the Game Designer (AI) for [the user's order](creatures.md
 
 *A whole buried road has rolled itself up and set off.*
 
-The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3): it rolls round and round, one way only, up walls and over the ceiling, and you brake it with Blocks in its track. **The armadillo is gone:** it was an ordinary animal, only large.
+[The whole fight](boss-fights-dunes.md): it rolls through the open Dunes, one way only, out of one cliff and into the next, and you brake it with holes and Blocks. **It is the big, fast, frightening one among the bosses of the first lands.** **The armadillo is gone:** it was an ordinary animal, only large.
 
 | | |
 |---|---|
-| **Made of** | A paved road, wound up like a carpet, twelve high. On the outside worn paving stones with cart ruts and weeds in the cracks. **Milestones and signposts stick out like spines,** each still points somewhere |
+| **Made of** | A paved road, wound up like a carpet, twelve high as it rises. Then it pulls itself tight, until the road creaks: 6 high in the fight. On the outside worn paving stones with cart ruts and weeds in the cracks. **Milestones and signposts stick out like spines,** each still points somewhere |
 | **Outline** | A wheel with signposts. From the side you see the turns, like a snail's |
 | **Why never back** | A road leads away. It has never understood the other direction |
 | **Entrance** | You follow an old road through the dunes. It ends. Then the last stones lift, and it rolls up, from the far end towards you, with you on it |
 | **What moves** | Signs turn when it passes. Behind it dust and a little post coach that is trying to keep up |
-| **Shows its fight** | *Hurts:* the wheel itself, milestones it throws, the shake when it comes down from the ceiling. *Weak:* the middle of the turns, from the side, when it lies. *Use:* **the signposts show which way it will take:** all arms turn there first. Your Block in its track makes it stumble |
+| **Shows its fight** | *Hurts:* the wheel itself, milestones it throws, the blow when it comes down from the cliff. *Weak:* the middle of the turns, from the side, when it lies. *Use:* **the signposts show which way it will take:** all arms turn there first. A hole or a Block in its track throws it on its side |
 | **How it changes** | **It gets smaller because it unrolls.** At two thirds and at one third a stretch of road comes off and stays on the ground: on it you run a third faster. The wheel is smaller now, and quicker |
 | **With a friend** | One holds a signpost with the thread as it passes, and swings along; the other brakes it below |
 | **End** | The last turn unrolls. In the middle, on nothing but an old shell, a small armadillo is asleep. It looks up, leaves you the shell (*Great Shell,* the weapon you ride) and trots off, back, the way it came. **The road lies there, across the whole of the Dunes, right to the next land,** and stays: the fastest way in your World |
@@ -225,7 +225,7 @@ The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3): it r
 | Dune Jackal | 1, 2 | Only the tracks are left of it |
 | Bandit | 1, 3, 5; and near a picture of a real people | Two in a camel |
 | Funnel Digger | 1, 5: known from nature | Dry Well: the funnel is the animal |
-| Sand Eel | 1, 2 | Glassmaker: it melts its own way |
+| Sand Eel | 1, 2 | Pane Maker: it melts its own way |
 | Unwrapped One | 1: everybody's mummy | Bandage round nothing, lizard at the wheel (the Producer's idea) |
 | Tomb Lizard | 1, 2 | The wall painting |
 | Snake Pot | 1, 6 | Which End? |
@@ -239,7 +239,7 @@ The fight is [as designed](bosses-and-their-weapons.md#neverback--stage-3): it r
 
 By [never one theme again](creatures.md#never-one-theme-again). The table over all lands: [kinds by land](creatures-other-lands.md#kinds-by-land).
 
-**Slime 1 (Sand Gulp) · bird 1 (Kind Shade) · beast 4 (Small Town, Nobody's Tracks, Which End?, Four-Hump) · people 1 (Pantomime Camel) · insect 1 (Dry Well) · serpent 1 (Glassmaker) · undead 2 (Loose End, Everybody's Bones) · thing 1 (Wall Picture) · elemental 1 (Dust Devil) · magical being 1 (Creased One).**
+**Slime 1 (Sand Gulp) · bird 1 (Kind Shade) · beast 4 (Small Town, Nobody's Tracks, Which End?, Four-Hump) · people 1 (Pantomime Camel) · insect 1 (Dry Well) · serpent 1 (Pane Maker) · undead 2 (Loose End, Everybody's Bones) · thing 1 (Wall Picture) · elemental 1 (Dust Devil) · magical being 1 (Creased One).**
 
 - **To be afraid or in awe of:** Dry Well, Kind Shade, Nobody's Tracks.
 - **Mainly a joke:** Pantomime Camel, Which End?.

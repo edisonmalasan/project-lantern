@@ -44,13 +44,13 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Half tower | Shot | 718 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
 | Third tower | Spark | 1218 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
 | Hour tower | Flock | 1718 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
-| Candle hall | The Big Drip | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
+| Candle hall | Great-Uncle Gulp | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
 | Dark Square | Tall Goodnight | 720 | 330 | 54 | 22 | Under | – | 50×18 | 0 | tunnel |
 | Stitch hall | Follow the Pattern | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
 | Ice hollow | Dab | 1290 | 330 | 10 | 6 | Under | – | 10×6 open | 0 | tunnel from the Sunk Streets; Dab lies in ice in it |
 | Ballroom | Shall We? | 1150 | 300 | 48 | 28 | Under | – | 44×24 | 0 | tunnel |
 | Glass hall | Late Bloomer | 1640 | 370 | 54 | 48 | Under | – | 50×36 | 8 | down from the Glasshouse |
-| Wheel pit | Neverback | 500 | 200 | 34 | 20 | Deep | – | 30×16 | 0 | tunnel from the Wheelhouse |
+| Old Road | Neverback | outer half of the Dunes | surface | 72 | 22 | Singing Dunes | – | 60×18 open | 0 | an old road leads to it |
 | Tank | The Little Minute | 1400 | 190 | 39 | 20 | Deep | – | 35×16 | 0 | tunnel from the Cisterns |
 | Press hall | Stop Press | 660 | 150 | 40 | 24 | Deep | – | 36×14 | 6 | tunnel |
 | Tower room | The Two Who Went Up | 980 | 250 | 40 | 26 | Deep | – | 36×22 | 0 | up through the Heartworks |
@@ -308,6 +308,8 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 - **No Sky keeps every place where it is:** the street becomes a gallery, and the high places become hollows in the rock ([seeds](seeds.md#no-sky)).
 
 ## 6. Finds: what lies where
+
+**Where, land by land, since 2026-12-25: [all lands in one table](lands-table.md).** The places named here are the city's old Biomes; the numbers hold.
 
 **The sheet that names a thing's source stays right.** Where the [gear sheet](gear-and-growing.md) makes a thing by hand or drops it from a Mob, a chest here is a **second road**, from the thing's own step on. Odds are the Game Designer's.
 

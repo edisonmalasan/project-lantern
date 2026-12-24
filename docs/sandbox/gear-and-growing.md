@@ -125,9 +125,9 @@ By the Game Designer, 2026-12-24. **The rule: a lamp made of the place.** Which 
 | 2 | **Brass pick** | 2 | 10 brass, 4 timber | 3.5 | 1.75 | – | 5 |
 | 3 | **Bell pick** | 3 | as it is | 4 | 2 | hard: dark granite, cold iron, blue copper | 1 |
 | 4 | **Blue pick** | 4 | 10 blue copper, 2 springs | 4.5 | 2.5 | – | 5 |
-| 5 | **Scale pick** | 5 | as it is | 5 | 3 | deep: singing nickel | 4 |
+| 5 | **Bone pick** | 5 | as it is | 5 | 3 | deep: singing nickel | 4 |
 | 6 | **Thunder pick** | 6 | 10 thunder tin, 10 magnet iron | 5.5 | 3.5 | – | 7 |
-| 7 | **Vane pick** | 7 | as it is | 6 | 4 | hardest: clock silver, slag brick, cog brass | 7 |
+| 7 | **Machine pick** | 7 | as it is | 6 | 4 | hardest: clock silver, slag brick, cog brass | 7 |
 | 8 | **Works pick**, fells trees too | 7 | 8 clock silver, 4 pattern cards, 4 type metal, 4 talking wire | 6.5 | 4.5 | – | 8 |
 | 9 | **Sun pick** | 8 | 10 medal brass, 8 dawn metal | 7 | 5 | star brass | 8 |
 | 10 | **Quarter picks**, four that look different and dig the same | 8 | 8 quarters of one kind, 6 dawn metal | 8 | 6 | – and reach +2 | 8 |
@@ -140,8 +140,8 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 |---|---|---|---|---|
 | **Shovel Gloves** | 6 | A pair of iron gloves. Twice as fast as the pick, **reach 2** instead of 5. For shafts straight ahead | Salvage Crane, 1 in 50, or 60 magnet iron and 10 thunder tin | 7 |
 | **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron. The Works drill: 12 clock silver, 4 of each Works part, 6 magnet iron | 7, 8, 8 |
-| **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a wasp in a jar | The Long Ruler gives it, 1 in 5, certain at the 10th | 8 |
-| **Long Trowel** | – | The same for building: held, it places the Block beside it in your bag up to 11 away, and up to 3 in a row at once. **11 is 11:** no Accessory, potion or Armour adds to it or to the Long Drill | The Long Ruler, a roll of its own: 1 in 5, certain at the 10th | 8 |
+| **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a wasp in a jar | Long Division gives it, 1 in 5, certain at the 10th | 8 |
+| **Long Trowel** | – | The same for building: held, it places the Block beside it in your bag up to 11 away, and up to 3 in a row at once. **11 is 11:** no Accessory, potion or Armour adds to it or to the Long Drill | Long Division, a roll of its own: 1 in 5, certain at the 10th | 8 |
 
 ### Pick or drill
 
@@ -157,7 +157,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 
 **How speeds add up:** `speed × (100 + sum) ÷ 100`. The sum is Tuning *Snappy* 10, Miner's potion 25, Cellar stew 10, *Second Wrist* 15, Cellar set 15, so 75 at best. **Then cut to 8.5 Blocks a second,** because running is 9 and digging must never overtake it.
 
-**Tests:** Vane pick, sum 75, loose: 6 × 1.75 = 10.5, cut to 8.5. The same in clock silver: 4 × 1.75 × ⅔ = 4.67. Brass pick at dark granite: a *clack*, a spark, no damage to the Block, and the words "needs power 3".
+**Tests:** Machine pick, sum 75, loose: 6 × 1.75 = 10.5, cut to 8.5. The same in clock silver: 4 × 1.75 × ⅔ = 4.67. Brass pick at dark granite: a *clack*, a spark, no damage to the Block, and the words "needs power 3".
 
 ### Wood
 
@@ -294,8 +294,8 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | Slot | Opens with | Step |
 |---|---|---|
 | 1 to 3 | from the start | 3 |
-| 4 | Neverback | 3 |
-| 5 | Long Patience | 6 |
+| 4 | **The evil's boss** (The Last Bite or The Raw Nerve) | 3 |
+| 5 | **The Long Herd**, with the Turning Point | 6 |
 | 6 | **Late Bloomer** | 7 |
 | 7 | **The Keeper** | 8 |
 
@@ -381,7 +381,7 @@ Those that the trees need, and one for every job that nobody did yet.
 |---|---|---|---|---|
 | *Duckboards* | moving | above | Silt Rises trunks, 1 in 25 | 5 |
 | *Oven Soles* | moving | above | Furnace Cook, 1 in 25 | 8 |
-| *Oven Mitts, Newspaper Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50 ([which one](#who-carries-the-things-that-stop-an-effect)). *Winter Coat*: The Grand Wardrobe, or Frost Porter 1 in 100 | 6, 7 |
+| *Oven Mitts, Newspaper Hat, Butter Dish, Chalk Bag, Good Match, Door Hook* | safety | above | The Mob that gives you the effect, 1 in 50 ([which one](#who-carries-the-things-that-stop-an-effect)). *Winter Coat*: Between the Wings, or Frost Porter 1 in 100 | 6, 7 |
 | *Class Pins*, four | trade | 8% more damage with your Class, and its Tether move is ready a third sooner | Long Patience: each player chooses one. The others by undo water | 6 |
 | *Full Row* | trade | All four Pins joined: 8% for whatever you hold | Joining Bench | 8 |
 | *Second Wrist* | trade | Dig and place 15% faster | Locked chests of the Deep Halls | 5 |
@@ -545,10 +545,11 @@ A **Line** is a Flock weapon in place of the baton: something long and soft that
 | 6 | **Kite Tail** | 5 | +12% | In the air it is twice as long. A marked small Mob floats up 2 Blocks | Kite Warden, 1 in 25 | 7 |
 | 7 | **Cold Chain** | 6 | +15% | Cold; on a Wet one, frozen | Special Delivery | 6 |
 | 8 | **Tape Measure** | 7 | +5% to +25% | The further away the tip hit, the higher the mark | Tape Men, 1 in 25 | 8 |
-| 9 | **Fuse** | 7 | – | The mark burns down for 4 s and gives back 20% of all that helpers did in that time, in one *bang* | Test Your Strength | 8 |
+| 9 | **Fuse** | 7 | – | The mark burns down for 4 s and gives back 20% of all that helpers did in that time, in one *bang* | Give and Take | 8 |
 | 10 | **Talking Cord** | 7 | +15% | Marks two at once; helpers' hits on one also count, for half, on the other | Wrong Number | 7 |
 | 11 | **Curtain Rope** | 8 | +20% | Every tenth blow drops a curtain: marked Mobs do not see you for 2 s | Cue's last shelf | 8 |
 | 12 | **The Long Hand** | 8 | +25% | Goes right round you like the hand of a clock, and helpers strike as it passes | 10 flock quarters, 6 dawn metal | 8 |
+| 13 | **Scorpion Tail** | 2 | +15% | 6 long, in an arc over your head, so it also hits what stands behind a Mob. The tip leaves its sting in: when the marked one falls, the mark jumps to the next Mob within 4 | 8 bones, 4 striped skin | 2 |
 
 **A boss** can be marked like everybody else. **Test:** 3 helpers with 20 damage on a target with marks +15% and +10%: each hit 25. A third Line pushes out the older mark.
 

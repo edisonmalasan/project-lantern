@@ -1,6 +1,6 @@
 # How a painted creature becomes game art
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A plan. Nothing of it has been tried;** the first try is [the Hill Ram](test-hill-ram.md).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **The first try works,** and a part can be painted again later: [the Hill Ram](test-hill-ram.md). What a whole land needs: [the Long Meadow](painted-meadow.md).
 
 **My recommendation: mixed.** Creatures, bosses and far views painted. Players, warnings, signs and the display stay drawn as code. Ground and furniture stay for now. **Only if the Hill Ram passes its test.** If it fails, creatures are drawn as code from the same new ideas.
 
@@ -27,7 +27,7 @@ One picture of the whole creature is not enough: it cannot move. For each creatu
 
 - **Gulp:** the whole drop is squashed by code; what it swallowed is a part inside that lags behind. Should work.
 - **Coats and bandages:** three to five overlapping strips that swing, as the players' coats do.
-- **Great-Uncle Gulp:** a pond that heaves needs a skin that bends. That is new work for the Lead Programmer, and I would not promise it before it is tried.
+- **Great-Uncle Gulp:** neither one painting that bends nor one for each shape. [How, and what we try first](#great-uncle-gulp-one-water-many-outlines).
 
 ## (b) How it stays the same creature
 
@@ -51,7 +51,7 @@ The list of the first World has 216 names now.
 | **Warnings, attacks, thread, hooks** | – | **Never painted.** They must be exact and plain, and louder than all else |
 | **Weapons in the hand, small signs, display** | 38 and the display | **Stay code.** They must match the players and be read at once |
 | **Icons** | 55 | Stay. Small and clear beats painted |
-| **Ground, edges, pieces** | 47 | **Stay for now.** They must join themselves without a seam in every direction, which image tools do badly. Then perhaps more brush texture by code |
+| **Ground, edges, pieces** | 47 | **To be tried:** surface painted, shape by code ([the list](painted-meadow.md)). They must join themselves without a seam in every direction, which image tools do badly. Then perhaps more brush texture by code |
 | **What stands in the World** | 46 | Stay for the first World. A few large ones (tree, forge) may be painted later if they look poor beside creatures |
 | **The six Mobs of the city** | 30 | **To be painted again, last.** They work and can be played as they are. The Meadow first |
 | **The Bell** | – | Stays until the first painted boss is in. Then compare |
@@ -85,3 +85,23 @@ The list of the first World has 216 names now.
 - **Moving them** costs more than drawing. Mobs off the screen are not moved, far ones may be simpler. **Measure 30 Mobs in a built game on the weakest PC before many are painted.**
 
 **Great-Uncle Gulp's skin that bends: reasonable,** a ticket of its own. A flat grid of about 12 x 6 fields with the painting on it, pulled by 8 to 12 points that our code moves, as the cloaks swing now. To try first: whether our 2D light falls on it as on a sprite. The skin is only a picture; what hurts and what can be hit stays a plain shape that the Host knows, and the drawing must cover it.
+
+## Great-Uncle Gulp: one water, many outlines
+
+By the Art Director, 2026-12-25, for [his fight](../sandbox/boss-fights.md): hill, tower, pancake, ball, three little ones. **Not tried yet. It takes the place of the grid that bends,** above: a painting 14 wide, squeezed into a tower 3 wide, shows smeared brush strokes. One painting for each shape would jump from one to the next, and the way between them, the pouring, is the best part.
+
+**The same rule as for the ground: code decides the shape, painting gives the surface.**
+
+| From back to front | |
+|---|---|
+| **Water behind** | One painted filling, dull dark green, that is never stretched: he moves through it like a window. Cut out by his outline |
+| **What he has swallowed** | Cart, boat, tree, cottage, cow in her bubble: each a painting of its own and stiff. Each hangs on a spring, slides late, and is pushed back by the outline. What is too large for the tower sticks out of it, as the fight wants |
+| **Water in front** | The same filling, thin, so that they lie *in* him |
+| **His skin** | The outline: a soft closed line through about 16 points, dark, by code. No pale rim, no foam |
+| **What floats on top** | Duckweed, reeds, ducks, the weathercock, his two eyes: small stiff paintings that ride on points of the outline |
+
+- **A shape is only a list of 16 places.** Pouring goes from one list to the next, and wobbling is each point on its spring. The three little ones are three small outlines.
+- **The box stays a box.** The picture always covers it, so hill, tower and pancake have blunt corners. **A ball cannot cover the corners of its box:** there the box must fit inside the ball, about 0.7 of its width, or empty air hurts. That is for the Lead Programmer.
+- **About 4 paintings:** his master, the water, the swallowed things, what floats on top.
+
+**What we try first costs no painting and no Unity:** a short moving picture by the Artist, plain colours, five grey boxes inside. Hill, pour, tower, pour, pancake. If he looks heavy and wet that way, he will as a painting too. If he looks like a bag, we have lost no paintings. After that: the water painting in the same picture, and only then the question whether our light in Unity falls on such a shape.

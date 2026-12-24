@@ -15,42 +15,66 @@ It builds on the [boss plan](../plan-bosses.md), which keeps each boss's look, s
 
 ## 1. The line
 
-| Stage | Boss | Kind | Where | How you wake it | What a first win opens |
-|---|---|---|---|---|---|
-| 1, surprise | **Nobody Home** | A house you fight from inside | Lamp Streets | Be in the empty house with the lit window when the Dim falls. It waits until somebody is | A finished home for your first Resident |
-| 2 | **Old Hush** | Hangs and falls | The Belfry, Roofline | Hit the Clapper | The Reel; the pick for hard ground; World Events begin |
-| 3, World Event | **Lost Property** | Grows from what it picks up | Anywhere on the Roofline | It ends the Night of Lost Things | A small chest you reach from anywhere |
-| 3 | **Neverback** | Runs, one way only | Wheelhouse, Deep Halls | Get its four stopped wheels turning | Carts and machines run by themselves; a fourth Accessory slot |
-| 4 | **The Little Minute** | A swarm of sixty | Cisterns, Deep Halls | Turn the key of a drowned watch and drop it into the black water | Skim; the pick for deep ground |
-| 5, optional | **Overdue** | A room that borrows your weapons | The Locked Library | Take the book from the desk | The Library's walls can be dug; plans for rare gear |
-| 5 | **Long Patience** | A giant you climb and build on | The Sea Gate, at the Wave's Foot | Show it a Go-Home Note | **The Turning Point**; a fifth Accessory slot |
-| 6 | **Brass Contrary** | Flies on the wind | Windy Roofs, High Spray | Fly a kite from its rod | Tailwind; the pick for everything but shells |
-| 6, optional | **Tall Goodnight** | Hunts you in the dark | The Dark Square | Light every dead lamp in the square | The lamps stay lit, and a safe place to live there |
-| 7 | **The Two Who Went Up** | A pair who play as you do | Heartworks, its top | Hang a Carried Flame on the empty hook | The lift to the Great Clock. Both move in as Residents |
-| 8 | **The Keeper** | Fast, your own size | The Great Clock | Hold the clock's hand at one minute to midnight | The ending; harder versions of every boss |
+**New on 2026-12-25, with [the lands](lands.md#3-the-bosses).** Terraria's order, in our lands. It replaces the old line. Where a boss has a new name, the old one stands beside it, because this sheet and the numbers still use it.
+
+**The way to the ending.** Each opens the next.
+
+| Stage | Boss | Land | How you wake it | Its piece, and what that makes | What else a first win opens | Step |
+|---|---|---|---|---|---|---|
+| 2 | **Old Hush** | Sunk City, the Belfry | Hit the Clapper | Bell bronze: Forge 3, Bell pick (hard ground) | **The Reel.** World Events begin | 1 |
+| 3 | **The evil's boss**: The Last Bite in the Bad Orchard, The Raw Nerve in the Throat | the evil | Its own way in each | Bitten iron: Forge 4 | **4th Accessory slot** | 3, 4b |
+| 4 | **Put Together Wrong** | Locked Library, its door | Ring at the door in the Dim | Wired bone: Forge 5, Bone pick (deep ground) | The Library's walls can be dug | 4b |
+| 5 | **The Long Herd** | Low Fires | Open the gate at one end | Brand iron: Forge 6 | **The Turning Point. 5th slot,** Class Pins | 6 |
+| 6 | The three machines: Stop Press, Wrong Number, Follow the Pattern, in any order | over the Dunes, in the Caverns, above the Meadow | Each its own way, decided with their new bodies | Machine steel from each: Forge 7 (with one part of each), Machine pick (hardest ground) | All three: the buds in the Big Green | 7a |
+| 7 | Late Bloomer | Big Green, below | Three lit lamps round the bud | – | **The ring key: it opens the Toad Court. 6th slot.** Evils creep half as fast. The Library's night shift | 7b |
+| 7 | **Long Patience** | Toad Court, highest bowl | Set the ring key into the bowl | Patient stone: Forge 8 | House Rules stands on the Library's steps | 7b |
+| 8 | House Rules | Library, front steps | Ring in the Dim | – | The Quarters begin | 8a |
+| 8 | **The Keeper** | above everything | Hold the clock's hand, after The Quarters | Mainspring steel: the last weapons | The ending. **7th slot.** Harder versions of all bosses | 8a |
+
+**Beside the way.** Optional: whoever skips them misses something good, and nothing they need.
+
+| Stage | Boss | Land | What only it gives | Step |
+|---|---|---|---|---|
+| 1 | Great-Uncle Gulp | Meadow | *Soft Landing;* the first weapons with a boss's name | 2 |
+| 1 | **Nobody Home** | Meadow | A finished home for your first Resident | 2 |
+| 3 | **Tall Goodnight** | Meadow, at night | Its lamps stay lit, and a safe place to live there | 3 |
+| 3 | **Neverback** | Dunes | *Great Shell* to ride, and its road stays: the fastest way in your World | 3 |
+| 3 | **Lost Property** | Shores, end of its night | *Luggage Ticket:* a small chest you reach from anywhere | 4a |
+| 4 | The Carried Queen | Big Green, Honeypot Nest | *Honey Dipper* and three more weapons | 4a |
+| 4 | **The Little Minute**, now Sixty of Us | Lampcaps, the lake | **Skim** | 4a |
+| 4 | Slow Winter (Special Delivery) | Whitewood | *Cold Box* | 6 |
+| 6 | Gone Already (Once Around) | the Hurry | Riding through the air | 6 |
+| 6 | **Brass Contrary**, now Crosswind | High Islands | **Tailwind** | 7a |
+| 8 | The One That Got Away | Shores, open sea | Things of the last stage, early | 7b |
+| 7 | **The Two Who Went Up**, now The Other Two | Caverns | Both move in with you | 8a |
+| 8 | All About Me | Black Above | Star brass, The Inspection | 8a |
+| 8 | Shall We? | the Hurry, at night | The Encore | 8b |
+| 5 | **Overdue** | – | **Goes** when Put Together Wrong is built; its Library furniture moves there | – |
+
+And [six in our own lands](lands.md#six-large-lands-of-our-own), each in the step of its land, and All Hands in its hidden seed.
 
 **Rules for the line**
 
-- **Nothing you need is behind an optional boss.**
-- Long Patience needs both Neverback and The Little Minute, because the Go-Home Note is made by hand from a piece of each. You may try those two in either order. Neverback is the easier one.
+- **Nothing you need is behind an optional boss.** Skim, Tailwind and riding in the air are joys; no way and no fight needs them. That is why they lie beside the way: they are reasons to go there.
 - **The next stage's metal needs a piece of the last main boss.** That is the lock. The way to a boss is never locked by height or by a movement ability.
+- **One evil in a World is enough.** The Last Bite and The Raw Nerve give the same bitten iron.
 - **Fight again:** a beaten boss leaves a small lamp in its place. Fill it with 5 lamp oil, and you fight it again as a memory. The World does not change back. Lost Property has no such lamp: it comes back with its night.
 - Every boss can be won alone.
+- **Machines and carts need no boss.** They come with step 5a, whoever you have beaten.
 
 ### What wakes them, and why it never runs out
 
-Seven of the eleven need no thing at all. For the others, and for every later fight, **each thing comes, in the end, from Mobs that keep coming back.** Nothing is used up when you lose.
+Most need no thing at all. For the others, and for every later fight, **each thing comes, in the end, from Mobs that keep coming back.** Nothing is used up when you lose.
 
 | Wakes | Thing | Made by hand from |
 |---|---|---|
 | The Little Minute | Drowned watch | 4 riveted plates (Tin Snappers, in the Cisterns) and 2 cogs (Stilt Wheels) |
-| Long Patience | Go-Home Note | 1 ratchet steel (Neverback) and 1 minute scale (The Little Minute) |
 | Brass Contrary | Kite | 4 kite cloth and 2 long strings (Kite Wardens) |
 | The Two Who Went Up | Carried Flame | 5 lamp oil and 2 pale springs (Latecomers) |
 | The Parade | Great key, never used up | 8 cogs and 4 lead pipes, at the Clock Bench |
 | Any beaten boss, again | 5 lamp oil in its memory lamp | Moth Lamps drop it, pots hold it, Crumb sells it |
 
-- **Why oil, and no longer the boss's own material:** a player who had spent all their ratchet steel could not have woken Neverback again, so could not have made the Go-Home Note, and that World would have been stuck before its Turning Point.
+- **Why oil, and not the boss's own material:** a player who had spent it all could not wake that boss again.
 - **Why a Carried Flame, and no longer a Spare Flame:** a spare flame is health for good, and a World holds only so many. Nobody should pay for a boss with health, or have none left.
 - **Checked** by `tools/recipe_check.py`: the first fight and every later one, for all bosses and World Events.
 
@@ -63,12 +87,12 @@ These add to the [World sheet](world.md)'s seven rules (section 9): the frame ca
 | Nobody Home | A light, a table and a chair in your bag | Its Slam: every wall shakes | You are inside it |
 | Old Hush | Platforms to reach the Clapper | Toll | It heals if nobody stands in its frame |
 | Lost Property | Junk to throw at it, chosen by you | Heap: it rolls over everything | It comes for the nearest player, and loose ground just feeds it |
-| Neverback | Firm Blocks as brakes on its track | Shed: spines fall through platforms | It climbs any wall and any roof |
+| Neverback | Holes: 2 wide to hide in, 3 wide to stop him | Shed: milestones fall through platforms | At most two Laps in a row: then Shed or Pounce find you in your hole |
 | The Little Minute | Low ledges over the water | Hand: to these fish, ground is water | The shoal swims through your wall |
 | Overdue | Different weapons in your bag | Stamp | The shelves are its walls, and they move |
 | Long Patience | Steps fixed **to its body** | Steam fills any hole | You win only by climbing |
 | Brass Contrary | Shelters against the wind | Dive | A shelter lasts one Dive |
-| Tall Goodnight | More lamps, further apart | Cone: reaches down any shaft | The dark puts out your lamps one by one |
+| Tall Goodnight | A wall of 2 Blocks beside each lamp | Claw: along the ground, through every wall you built | It puts out your lamps one by one, and hunts whoever is in the dark |
 | The Two Who Went Up | Little: **they build and dig too** | Tripwire: their thread cuts through | They dig you out |
 | The Keeper | Nothing for long | Once More | The room goes back to how it was a minute ago |
 
@@ -85,39 +109,40 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 - **The World after it:** the first hour strikes. Far lamps light up, and the city notices you: World Events can come.
 - **Material:** bell bronze. **Boss Part, the Clapper:** *Soft Collar*, an Accessory: a heavy hit pushes you half as far.
 
-### Neverback · stage 3
+### Neverback · stage 3 · 2,100 health
 
-- **New with Blocks:** its lap round floor, walls and ceiling is a track. **Put a Firm Block in the track and it breaks, but Neverback stumbles** for half a second. Only once each lap, and it comes a little faster afterwards. Brake at the right moment, and it stumbles right under your friend.
-- **Thread:** when it stops on the ceiling, hold its Catch and pull it down.
-- **The World after it:** pumps and wheels turn everywhere. Old tram lines run. Machines no longer need you to strike them.
-- **Material:** ratchet steel. **Boss Part, the Catch:** *Good Catch*, an Accessory: hold on to any Firm wall for one second before you slide.
+- **New: he runs in the open Dunes,** a road rolled up into a wheel, one way only, straight at you. [The whole fight](boss-fights-dunes.md#neverback-new-in-the-open). He no longer runs round a closed room.
+- **New with Blocks:** a hole 2 wide hides you, one 3 wide stops him, and so does a wall of 2 Firm Blocks. One brake counts in each Lap, and it makes him a tenth faster until that Lap ends.
+- **Thread:** when he hangs on the edge of the cliff, hold his Catch and pull him down.
+- **The World after it:** his road lies across the Dunes and stays.
+- **Boss Part, the Catch:** *Good Catch*, an Accessory: hold on to any Firm wall for one second before you slide.
 
-### The Little Minute · stage 4
+### The Little Minute · stage 4 · 3,200 health
 
 - **New with Blocks:** the fish swim **through** ground as if it were water. You see ripples on the wall first. So a tunnel is not a shelter: it is a place where they come from every side.
 - **Thread:** stretch it across their path. The shoal parts round it, and the Key fish hangs bare.
 - **The World after it:** the fish live in the fountains and pools of the World, and every stopped clock ticks.
-- **Material:** minute scales. **Boss Part, the Key:** *Small Fry*, an Accessory: one little fish brings you what you dropped or what fell, even through ground.
+- **Boss Part, the Key:** *Small Fry*, an Accessory: one little fish brings you what you dropped or what fell, even through ground.
 
-### Long Patience · stage 5 · the Turning Point
+### Long Patience · its numbers are still of stage 5 · 4,900 health
 
 - **New with Blocks: you may build on it.** Its suit counts as Firm. Fix platforms, hooks and lamps to it, as high as you like. Then its shoulders sink: **the Shrug throws off everything you built**, and you with it if you do not hold on. So you build only what you need for the next climb. It never attacks first. You can look at it for an hour.
 - **Thread:** hold a rivet during the Shrug, then pull open the latch of its face window.
-- **The World after it:** it locks the gate, says thank you and sits down. **The water drops in the whole World.** Drowned streets and old depths lie open, the Hurry wakes, harder Mobs and ores appear. It stays where it sits, and you can live on its knee.
-- **Material:** gate iron. **Boss Part, the Air Hose:** *Air Hose*, an Accessory: breathe under water.
+- **The World after it:** it stays where it sits down, and you can live on its knee. The Turning Point is The Long Herd's now.
+- **Material:** patient stone.
 - **This must be tried first in plain shapes**, online: a moving body that Blocks are fixed to is the riskiest thing in this sheet. **Fallback:** ready-made places on the suit where a platform can be clipped on, instead of free building.
 
-### Brass Contrary · stage 6
+### Brass Contrary · stage 6 · 7,600 health
 
 - **New with Blocks:** any wall you build stops the wind, until a Dive smashes it. The pieces fly in the wind, harmless to you.
 - **How you wake it:** it holds the wind so that nobody else may. A kite on its own rod is an insult.
 - **Thread:** hold its rod after a Dive and it carries you.
 - **The World after it:** the wind is back. Mills turn, and Gales are stronger and bring better things.
-- **Material:** vane brass. **Boss Part, the Tail:** *Tail Feather*, an Accessory: turn once in the middle of a dash.
+- **Boss Part, the Tail:** *Tail Feather*, an Accessory: turn once in the middle of a dash.
 
-### The Two Who Went Up · stage 7 · now a main boss
+### The Two Who Went Up · stage 7 · 11,000 health
 
-- **Why now main:** two lost Lantern Spirits, joined by a thread, are the idea of the game. And in a World like this they can do something no other boss does.
+- **Optional since the lands:** the way to the ending no longer passes them. Two joined by a thread are still the idea of the game, so nobody should miss them: they wave to you in the Caverns long before the fight.
 - **New with Blocks: they play the game as you do.** One digs the floor from under you. The other builds a wall to save their friend, or steps to reach you. At most 12 Blocks at once, each announced by a short glow, and all gone after the fight.
 - **Thread:** hold one of them away from the other, and both slow down.
 - **How it ends:** you relight them. No last blow.
@@ -206,14 +231,9 @@ By the Game Designer, 2026-12-24. First guesses. **One rule instead of a list: a
 
 So a plan is about half the hunt, and it is sure. The World Event **Late Fees** gives such a plan too, 1 in 4.
 
-### Tall Goodnight · stage 6 · 7,600 health
+### Tall Goodnight
 
-As in the boss plan, with these changes:
-
-- **Place:** the Dark Square, dead lamps in rows. No four rooms any more, so it costs less.
-- **New with Blocks:** your lamps are your ground. It puts out one after another, and you light them again or place new ones. If all are dark, it hunts you alone until somebody lights one. A lamp in a tight shaft does not help: the Cone comes down the shaft.
-- **Thread:** a lamp you hold cannot be put out.
-- **You get:** the Tall Light, or the choice between two Tunings once you have it, and *Night Cap*, an Accessory: Mobs of the Dim see you only half as far.
+Stage 3 now, in the dark wood of the Long Meadow, with a new body, new attacks and new numbers: [its fight](boss-fights-meadow.md). It gives *Night Cap*, an Accessory: Mobs of the Dim see you only half as far. The Tall Light belongs to the lighthouse at the Shores.
 
 **Not designed on purpose:** bosses for the Star Machine, the Glasshouse and the Foundry. They are good places, but I have no idea for them yet that is as good as these four. The Level Designer's three mini bosses hold those places until then.
 
@@ -461,9 +481,10 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | Lost Property | Drop, from its umbrellas | 0.8 | heavy 68 | Floats 8 up, follows you at 5 a second, falls. 5 wide | 1.5, stuck |
 | Lost Property | Stamp, from its boots | 0.6 | 34 | Four boots in a line, 0.3 s apart, each 2 wide | 1.0 |
 | Lost Property | Splinters | 0.7 | 34 | After glass. A ring 6 wide. Comes when it has lost 150 health within 3 s | 1.0 |
-| Neverback | Lap | 1.2 | heavy 68 | Once round the room, about 82 Blocks, at 16 a second. 3 high | 1.0 |
+| Neverback | Lap | 1.2 | heavy 68 | From left to right through the whole place, 60 Blocks. 6 high at 16 a second, then 5 at 19, then 4 at 22 | 1.0; 3.0 after a brake |
 | Neverback | Shed | 0.7 | 34 | Six spines, each mark 1 wide, 3 Blocks free between two | 0.8 |
 | Neverback | Pounce | 0.8 | heavy 68 | 5 wide, falls 24 a second | 1.6 |
+| Neverback | Unrolls | 1.0 | heavy 68 | 30 long, 1 high, in 0.5 s. Only in front of him | 3.0, he is dizzy |
 | The Little Minute | Hand | 1.2, three ticks | heavy 84 | 14 long, half a circle in 1.2 s | 1.0 |
 | The Little Minute | Wheel | 1.0 | heavy 84 | 7 high, rolls 11 a second. The gap in its rim is 3 wide | 1.2 |
 | The Little Minute | Net | 0.9 | 42 | A ring 8 wide that closes in 1.0 s. Gap 3, alone 5 | 1.0 |
@@ -480,7 +501,7 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Ol
 | **Old Hush** | His numbers are in `BellSettings.asset`. **Doorways** ([decision 53](../decisions.md)): while somebody stands in one, his next attack is the Toll, as often as it takes. Its rings go 18 far, a doorway ends 16 from the middle; dash through them. **Once the Clapper is broken he has no Toll, with two exceptions:** while somebody stands in a doorway, and in his pair for Very Hard. What you see and hear then: the place of the Clapper stays empty, he swings over and strikes his own rim against the frame, and it sounds dull and cracked. Warning, rings and damage are the same |
 | **Nobody Home** | 700 health. Light, table and chair: each that has stood for 10 s takes 234, once each. A Gust knocks over what nobody stands within 2 Blocks of, and its 10 s begin again. A thread on the stove door keeps it open for 2 s more |
 | **Lost Property** | 2,100 health. It eats 10 Blocks' worth of one kind before the kind counts, and keeps it for 20 s; two kinds at once at most. Silt or rubble: a third slower, and its trail is Slipping. Something soft: asleep for 3 s, once in 20 s. Hat pulled off: it cannot see for 3 s, once in 15 s. **For each pair you did not bring together in the night,** it starts with one portion of umbrellas or boots, two kinds at most |
-| **Neverback** | 2,100 health, the Catch 525. A Firm Block in the track: 0.5 s of stumbling, then a tenth faster until the lap ends. Pulled down by the Catch: stunned for 3 s, once in 12 s. Catch broken: a fifth faster, and every third lap ends with 3 s of lying on its back |
+| **Neverback** | 2,100 health, the Catch 525. A brake (a hole 3 wide and 2 deep, or 2 Firm Blocks): on his side for 3 s, once in a Lap, then a tenth faster until it ends. Pulled down by the Catch: stunned for 3 s, once in 12 s. Catch broken: every third Lap ends with 3 s of lying on his side. A Lap every 8 s, below half every 2 to 8 s |
 | **The Little Minute** | 3,200 health, the Key 800. A fish drops out for every 53 health. The shoal parts at a thread once in each attack and hangs still for 1.5 s, and 0.5 s more after a player alone lets go. Key broken: after every fourth attack all of it lies on the ground for 3 s |
 
 **For the Programmer: what Old Hush's code of today does not do yet**
@@ -527,13 +548,6 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 
 | Boss | Attack | Warning, s | Damage | Size and speed | Open, s |
 |---|---|---|---|---|---|
-| The Big Drip | Flop | 0.8 | heavy 52 | Falls 8 forward, 4 high, in 0.4 s | 1.5 |
-| The Big Drip | Drops | 0.7 | 26 | Six in a row, 0.15 s apart, each mark 1 wide, 3 Blocks free between two | 0.8 |
-| The Big Drip | Pour | 1.0 | 26 | A wave 1 high and 3 long runs up to 14 far at 8 a second, and down into every tunnel | 2.0, while it sets |
-| The Big Drip | Topples, as a candle | 0.8 | heavy 52 | 10 long, 2 wide, to the side it leans to | 3.0, lying |
-| The Big Drip | Falls flat, as a slab | 1.0 | heavy 52 | 8 wide. Walks 3 a second | 2.0 |
-| The Big Drip | Rolls, as a ball | 0.7 | 26 | 5 high, 7 a second: slower than you run. Until it meets a hole or a wall | 2.0, dizzy |
-| The Big Drip | Little Flop, as three | 0.6 | 26 | Each 3 forward, 2 high. Never two at the same moment | 1.0 |
 | Hold Still | Plates | 0.6 | 34 | Eight, each 1 wide, 3 Blocks free between two, 9 a second | 1.5 |
 | Hold Still | Flash | 1.5 | heavy 68 | A cone 60 degrees wide, 14 long, through Blocks | 2.0 |
 | Hold Still | Three legs | 0.8 | heavy 68 | One foot 3 wide, a step of 6 Blocks | 1.2 |
@@ -542,8 +556,6 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 
 | Boss | Number |
 |---|---|
-| **The Big Drip: the hole decides** | Candle: at most 3 wide, at least 5 deep. Slab: at least 7 wide, at most 3 deep. Ball: 4 to 6 wide and 4 to 6 deep. Three little ones: three holes within 12 Blocks, each at least 2 × 2. Anything else, or no hole: it stays a hill. It keeps a shape for 20 s, then Pours again |
-| **The Big Drip: the rest** | 1,050 health; on open ground there is no hook, and every attack is answered by running and jumping; as three, each has a third of what is left. Sets in 2 s; in 3 s with a flame within 4 Blocks, and in 3 s after three wicks were pulled out. It has 9 lit wicks, 1 s of holding pulls one out. A candle with a notch breaks and lies for 5 s. **The ball rolls over a hole less than 4 wide,** so you can sit in one 2 deep |
 | **Hold Still: its clock** | 2,100 health. All its times above are **seconds in which somebody moves.** Its clock runs as fast as the fastest player: running, jumping, falling and dashing 1; digging a quarter; reeling yourself in a half; standing, hanging still, hitting, placing a Block and being pulled 0. It never runs faster than 1 |
 | **Hold Still: the rest** | In front of each plate a pale outline 1.5 Blocks long shows how far it may still go after you stop (0.15 s on a bad connection). **If nobody has moved for 4 s, its black cloth falls over it and nothing hurts it until somebody has gone 3 Blocks.** Otherwise one Shot player could stand still and win |
 
@@ -592,9 +604,6 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 | Wrong Number | Putting You Through | 0.9 | heavy 164 | An arm 3 wide comes 10 far out of the twin mouth in 0.3 s | 1.2, the arm |
 | Wrong Number | Hold the Line | 2.0 | 82 | The whole room, through every Block, for 0.5 s | 1.5 |
 | Wrong Number | Crossed Lines | 0.8 | 41 | Only for whoever is halfway through a mouth | 1.0 |
-| Tall Goodnight | Cone | 1.0 | 82 | 3 wide. The shadow follows at 6 a second and stands still for the last 0.4 s | 1.5 |
-| Tall Goodnight | Reach | 0.8 | 82 | The pole, 14 long and 1 high, in 0.4 s | 1.0 |
-| Tall Goodnight | Big Breath | 1.2 | 41 | 16 far. Puts out lamps and pushes you 8 Blocks | 1.5 |
 | Late Bloomer | Shoot | 1.0 | 100 | Grows 6 a second, 2 thick, at most 40 long; thorns 4 around its tip for 1.5 s | 6.0, the flower |
 | Late Bloomer | Pollen | 1.0 | none | Slow for 4 s. Falls 6 a second in the whole hall, for 3 s | 1.0 |
 | Late Bloomer | Roots | 0.8 | 50 | Three, each comes up 3 high and 1 wide, then drinks | 1.0 |
@@ -612,7 +621,6 @@ Added on 2026-12-24 by the Game Designer (AI). **First guesses, not played.** Th
 | **Follow the Pattern** | 7,600 health. One beat is 1.2 s, so ten beats are 12 s. Holes in a row: 2 on the first card, 3 on the second, 4 on the third, **and a free lane is never more than two lanes away** (8 Blocks, 0.9 s). A needle bends on a Firm Block: 6 s in reach, alone 9 s. Your blows go on bent needles and on the reader, 56 for each hole you punch |
 | **Stop Press** | 7,600 health. A Block under the plate breaks after 3 s, a Hard one after 9 s. The plate is crooked when one side of what carries it is 3 higher: the works are open for 8 s, and 1 s more for each further Block, 12 s at most. A pull at the upper edge: 2 s more. The floor has filled in 2 s after the plate went up |
 | **Wrong Number** | 7,600 health. Eight mouths, **always three cords, so two mouths have none:** one among the left four, one among the right four, never the two in the middle side by side. Crossed Lines at least every 14 s. A slap from its own arm takes 380 (a twentieth) and stuns it for 4 s. A plug you carried stays for 10 s, alone until the next Crossed Lines |
-| **Tall Goodnight** | 7,600 health, the Cone 1,900. Walks 4 a second, 7 when all lamps are out, and then only after one player. A lamp you light: stunned for 3 s, each lamp once in 15 s. Alone a lamp stays lit for 6 s without you. Held in the Cone: 3 s, or three blows of a friend; alone it never holds you. **Whoever hangs from a lamp they hold is neither pushed nor hurt by the Big Breath** |
 | **Late Bloomer** | 11,000 health. At most 3 shoots at once. The flower opens at the lamp and stays 6 s. A root: 390 health, or one cut with the pick; while it drinks, the bloom heals 10 a second for each root; it grows again after 30 s. The hall has two stone roofs, 6 wide, one near each side. A lamp counts by its circle of light, your own Light too |
 | **The One That Got Away** | 22,000 health. Taut: more than 5 of the line out, and you pull away from it; then blows count double. Slack: it heals 40 a second. A post on the shore slows it by a third for 4 s, then the post breaks. Below 20 deep there is 10 s of air. No weapon is lost in the water |
 

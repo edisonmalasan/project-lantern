@@ -1,0 +1,42 @@
+leaves-2-again-1.png
+Input
+hill-ram-master.png
+
+Paint one isolated replacement sprite for this same 2D game creature. Use the supplied master as the reference. Reproduce just the HIGHEST little crown at the very top of the oak, directly above the nest, centered near (450,350) in the 1024×1536 master. Enlarge that one tuft alone. Exclude all other parts.
+
+Match the original painter's hand. One low, wide, slightly uneven fan of overlapping broad spoon-shaped leaf strokes with plump round tips. High central upright leaf, long low sprays fanning left and right, a couple of short leaves spilling forward at their meeting point, scalloped deep olive underlayer. Roughly 15 visible tips total. Each leaf is a few bold tapered opaque brushstrokes. No veins, no linework between leaves. Upper left light in muted straw yellow-green, mossy olive middle, very dark forest green underside. Continuous heavy midnight ink outer contour all around, about 3% of tuft width, absolutely no light rim. Just a tiny crooked fork of warm brown twig peeking out at bottom center, curving down toward the left, ending only one leaf-tip thickness below the foliage.
+
+The whole silhouette including twig is 1.58 times as wide as tall. Center it at 64% of a landscape canvas width, at least 150 pixels free on all sides. Flat uniform pure #FF00FF magenta background to the edges. No shadows on background, no glow, no text, no additional objects, no blossoms. No strong red, pink, violet or orange in the sprite.
+
+----------------------------------
+
+leaves-2-again-2.png
+Input
+hill-ram-master.png
+
+Square canvas. Paint an isolated game sprite from the supplied master: just the very TOP leaf tuft of the oak directly above the eggs, at (450,350). Keep the shape, colors and brushwork of this specific little tuft. Omit everything else. The tuft should occupy the middle 64% of the square's width and 40% of its height including twig. A compact domed crown, width to height 1.58:1.
+
+Its high point is just right of center. One big upright rounded leaf, two slanting up left and one up right. Broad round-ended leaves sweep outward and slightly down from a meeting point right of center, a short foreshortened leaf curls toward us there. Deep scalloped lower layer of plump drooping leaves in shadow, lower on left. A small slender forked brown twig comes out just right of center and bends down and left to end at bottom center, peeking one short leaf's width below. About fifteen tips. Each leaf is a few broad confident tapered streaks of opaque paint. No veins, no inner outlines. Same mellow straw-yellow olive highlights from upper left, moss green middle, dark forest olive underside as the master. Thick unbroken very dark midnight outline around the whole silhouette, 3 percent of its width. No pale border.
+
+Flat pure magenta #ff00ff background. Keep 150+ pixels empty on every side. No shadows on magenta, text, flowers or other objects. No strong red, pink, violet or orange on the part.
+
+----------------------------------
+
+leaves-2-again-3.png
+Input
+hill-ram-master.png
+
+Isolate and faithfully repaint only the uppermost tuft of oak foliage directly above the nest in the reference master. Solo 2D painted game part on a SQUARE solid pure magenta (#ff00ff) field. Make this small in the frame, centered with very wide empty margins of at least 180 pixels. Silhouette dimensions including the tiny twig: 60 percent canvas width, 38 percent canvas height.
+
+It is one compact, rounded mound of large soft spoon-tip brushstrokes. About 14 chunky overlapping leaf tips. Closely copy the master's top cluster. The highest leaf stands upright slightly right of center. A short leaf leans up to its right and two sweep up to its left. The left half fans a bit wider and lower than the right. Two stubby rounded leaves project toward the viewer just right of center. Lower third is a deep olive scalloped fringe in shade. A tiny brown Y-shaped twig emerges just right of center, curving down-left to stop right at bottom center. No trunk. Heavy continuous dark ink silhouette around everything, as thick as 1/30 of the crown width. Never a pale rim. Preserve the broad, broken strokes of matte paint, soft transitions between leaves, muted mossy olive greens and subtle warm straw yellow-green highlights from upper left. No bright saturated colors on the sprite, no strong red, pink, violet or orange. No cast shadow, lettering, other objects or flowers.
+
+----------------------------------
+
+leaves-2-bloom-1.png
+Inputs in order
+leaves-2-again-3.png
+hill-ram-master.png
+
+Edit image 1, the square isolated leaf tuft. Image 2 is the whole creature master for paint and lighting reference only. Add just three small cream-white blossoms nestled among the leaves of image 1. One at mid-left, one a little higher just right of center, one lower on the right. Each flower is only about 7% of the tuft width, with five softly painted rounded ivory petals, a tiny pale straw center and subtle dark olive contact shade. Keep them inside the outline. Match the upper-left lighting. No strong red, pink, violet or orange on the part.
+
+Keep everything else in image 1 fixed, down to individual brushstrokes. Preserve the exact silhouette, size, position, forked twig, colors, dark contour with no pale rim, square canvas and wide empty margins of over 150 pixels. Solid flat pure #ff00ff magenta background. No text, background shadows, or other changes.

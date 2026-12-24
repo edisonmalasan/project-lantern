@@ -324,7 +324,7 @@ QA wrote the check before the six sheets of the night. I went through every row 
 | 27 | Late Dungeon, Biome keys, Temple | closed here | *bosses* 2, *places* 6. The six weapons: [1](#1-the-six-biome-chest-weapons) |
 | 28 | Cultist, four pillars, last boss | answered | *bosses* 2 and 3: House Rules, The Quarters |
 | 29 | Two evil bosses | answered | *bosses* 2: Hold Still, Going Down |
-| 30 | Queen Bee | answered | *bosses* 2: The Big Drip |
+| 30 | Queen Bee | answered | *bosses* 2: Great-Uncle Gulp |
 | 31 | Deerclops (not to be copied) | answered | *bosses* 2: Special Delivery, with the *Cold Box* |
 | 32 | Wall of Flesh, Class emblems | answered | Long Patience; the chase is Going Down and Once Around; *Class Pins*: *gear* 4 |
 | 33 | Queen Slime | answered | *bosses* 2: Once Around and its Swan |
@@ -572,11 +572,11 @@ The rule for Hard is *one new rule for each boss*; for Very Hard *in the last th
 
 | Boss | Hard: its new rule | Very Hard: the pair, and the one answer | Hardest: borrows |
 |---|---|---|---|
-| Nobody Home | *The windows show another Biome, and its weather comes in* | Slam and Gust: hang from the ceiling beam | The Big Drip: Drops |
+| Nobody Home | *The windows show another Biome, and its weather comes in* | Slam and Gust: hang from the ceiling beam | Great-Uncle Gulp: Pips |
 | Old Hush | *Its waves come back from the walls* | Slam and Toll: be in the air on a thread, not on the way down | Nobody Home: Gust |
-| The Big Drip | Wicks you pulled out light again after 15 s | Pour and Drops: hang, or on open ground jump, between two marks | Old Hush: Toll |
+| Great-Uncle Gulp | What you pulled out he swallows again if nobody stands within 4 of it for 20 s | Pour and Pips: hang, or on open ground jump, between two marks | Old Hush: Toll |
 | Lost Property | It eats two things at a time and is both | Heap and a burst of splinters: on a hook above it | Old Hush: Sweep |
-| Neverback | *Your brakes stay in its teeth, and it throws them.* The boss plan's "it turns round once a lap" falls away: one rule is enough | Lap and Shed: the hook between two marks | *Old Hush: Toll* |
+| Neverback | *Your brakes stay in him, and he throws them.* The boss plan's "it turns round once a lap" falls away: one rule is enough | Lap and Shed: a hole or a signpost, between two marks | *Old Hush: Toll* |
 | Hold Still | A plate that has hung for 5 s goes on one step by itself | Plates and Flash: be pulled out of the cone; alone, reel yourself in | Neverback: Shed, and the spines too move only when you do |
 | Going Down | Two slabs, one close behind the other | Next Floor and Counterweight: let the weight break the slab, then go down through its hole | Neverback: Pounce |
 | The Little Minute | *Makes two shapes at once* | Hand and Rain: on the side where the hand starts, no line falls behind it | *Neverback: Shed* |
@@ -585,7 +585,7 @@ The rule for Hard is *one new rule for each boss*; for Very Hard *in the last th
 | Long Patience | *The water rises* | Palm and Steam: one strap further down | *The Little Minute: Rain* |
 | Once Around | Animals tire after 10 s, not 15 | Brass Rings and All Aboard: jump through the ring | Long Patience: Shrug |
 | Brass Contrary | *The air turns in mid-dive* | Gust and Plates: behind a post, or at the side wall behind it | *Long Patience: Steam* |
-| Tall Goodnight | *You have no lamp to hide behind* | Big Breath and Reach: hang from a lamp you hold | Overdue: Stamp. It puts out what it marks |
+| Tall Goodnight | No lamp shelters you from the Hood any more, only one that somebody holds | Wingbeat and Claw: hang from a lamp you hold | Nobody Home: Gust. The stumps slide |
 | Follow the Pattern | A hole you punched closes again after 6 beats | Stitch and Running Stitch: stand on the thread it leaves, in a lane without a hole | *One of the last of the three* |
 | Stop Press | The plate comes down crooked by itself, lower on the side where most players stand | Edition and Ink Roller: beside a pillar on the high side; only when one stands there | *the same* |
 | Wrong Number | One mouth lies: it rings, and its twin is another | Putting You Through and Hold the Line: in front of the mouth without a cord | *the same* |
@@ -614,9 +614,9 @@ Added on 2026-12-24, after all 25 bosses had [their attacks in numbers](bosses-a
 |---|---|---|---|---|---|---|
 | Nobody Home | Slam | Gust | 0.4 | 1.0 and 1.2 | On a thread, from the ceiling beam | The Slam hurts only on the floor, the furniture is 2 high. You hang at 3 or higher |
 | Old Hush | Slam | Toll | 1.0 | 0.7 and 1.9 | On a thread from a hook, in a gap of the rings | **Corrected.** The gap normally points down, into the floor. In this pair the rings leave from where the Bell lies, 2 above the floor, and each ring has a gap to the left and one to the right, level, wherever that side has a hook 5 or more from the Bell. **One such side there always is.** If it is both, everybody stays on their own side. If it is one, whoever stands on the other has at most 10 Blocks past the Bell: 0.88 s with a dash, and the first ring leaves 0.9 s after its warning began. He lies there until the third ring has left. The Slam's wave is 0.5 high and runs below you, also when it comes back. After the Clapper is broken he strikes these rings with his rim |
-| The Big Drip | Pour | Drops | 0.6 | 1.0 and 1.3 | On a hook of the hall, between two marks. On open ground: a jump, between two marks | The wave is 1 high. Three Blocks are free between two drops, and no mark is laid under a hook. The jump: you are above 1 for 0.54 s, the wave needs 0.48 s to pass below you, and 0.3 s if you move towards it a little |
+| Great-Uncle Gulp | Pour | Pips | 0.6 | 1.0 and 1.3 | On a hook of the hall, between two marks. On open ground: a jump, between two marks | The wave is 1 high. Three Blocks are free between two drops, and no mark is laid under a hook. The jump: you are above 1 for 0.54 s, the wave needs 0.48 s to pass below you, and 0.3 s if you move towards it a little |
 | Lost Property | Heap | Splinters | 0.6 | 1.0 and 1.3 | On a hook or a roof, 6 or more above the ground | **Corrected.** The Heap is 5 high and the ring reaches 5.5, so the hook must be 8 up: a high lamp or a roof edge. If there is none within 10 Blocks, the pair does not come |
-| Neverback | Lap | Shed | 0.9 | 1.2 and 1.6 | On the hook, between two marks | It laps the walls, all three hooks are clear of it. The marks are laid so that each hook is in the middle of a free space of 3 |
+| Neverback | Lap | Shed | 0.9 | 1.2 and 1.6 | In a hole 2 wide or on a signpost, between two marks | He rolls over a hole of 2 and passes below whoever hangs close under a hook 8 up. No mark is laid on a signpost or on a hole of 2 |
 | Hold Still | Plates | Flash | 0.3 | 0.6 and 1.8 | Outside the cone, pulled there | Its clock stands still while a friend pulls you. Alone: 7 Blocks of reeling in are 0.2 s of its clock, and it needs 1.8 |
 | Going Down | Next Floor | Counterweight | 0.8 | 1.2 and 1.8 | In the hole that the weight has made | The weight meets the slab at 2.4 s, 5 above the floor, and leaves a hole 4 wide. The slab needs until 5.2 s to the ceiling: 2.8 s to go through |
 | The Little Minute | Hand | Rain | 0.8 | 1.2 and 1.6 | Behind the hand, on the side where it starts | **Corrected.** Nobody can run behind its tip (36 a second). So go to the side where it starts, at most 14 Blocks in 1.2 s, and jump it as it leaves. Lines fall only where the hand has not been yet |
@@ -625,7 +625,7 @@ Added on 2026-12-24, after all 25 bosses had [their attacks in numbers](bosses-a
 | Long Patience | Palm | Steam | 0.3 | 1.0 and 1.1 | One strap further down | The Palm is 4 high, the next strap 4 lower, and behind a strap no steam ever comes |
 | Once Around | All Aboard | Brass Rings | 0.8 | 1.0 and 1.6 | In the air, through the ring | **Corrected.** The first ring took too long to reach riders far from the carousel. Here each rider has their own ring, and it is with them as the poles fall. The poles are 2 high, the ring's middle 3 |
 | Brass Contrary | Gust | Plates | 0.5 | 1.0 and 1.2 | Behind a post, on the side away from it, or at the side wall behind it | **Corrected.** Wind and plates could come from two sides. It stands upwind, 4 or more from the side wall, and the plates fly with the wind. So behind a post both miss you, and also at the side wall behind it, where the wind has not begun. One of the two is at most 10 Blocks away, and nobody has to cross a post |
-| Tall Goodnight | Big Breath | Reach | 0.6 | 1.2 and 1.4 | Hanging from a lamp you hold | **Corrected.** The push would have torn you off the thread. Whoever hangs from a lamp they hold is now neither pushed nor hurt. The pole is 1 high |
+| Tall Goodnight | Wingbeat | Claw | 0.6 | 1.2 and 1.4 | Hanging from a lamp you hold | **Corrected.** The push would have torn you off the thread. Whoever hangs from a lamp they hold is now neither pushed nor hurt. The Claw is 1 high |
 | Follow the Pattern | Running Stitch | Stitch | 1.0 | 1.0 and 1.8 | On the new thread, in a free lane | The running needle passes, you jump it (it is 2 high and 2 wide) and land on its thread. The card has shown the free lane for 12 s |
 | Stop Press | Edition | Ink Roller | 2.4 | 3.0 and 3.3 | Beside a pillar, on the high side | **Corrected.** The pair comes only when a pillar that a player built stands on the high side as the bells begin. The roller begins late, starts in the middle and runs to the low end. Which side is low is settled when the bells begin, so nobody can turn it round by running. 3 s are 27 Blocks, the hall has 36 |
 | Wrong Number | Hold the Line | Putting You Through | 0.6 | 2.0 and 1.5 | In front of a mouth without a cord | An arm comes only out of a mouth that has one. Two have none, one in each half of the row, never side by side, so one is at most 16 Blocks away: 1.8 s of running, of 2.0. The lying mouth of the Hard rule always has a cord |
@@ -669,11 +669,11 @@ The first two are in [modes and together](modes-and-together.md#what-it-gives). 
 
 ### Three mini bosses with one line each
 
-| | **Night Cart** | **Head Gardener** | **Shrine Guard** |
+| | **Night Cart** | **Green Mother** | **Shrine Guard** |
 |---|---|---|---|
 | **Where** | Lamp Streets, Old Tramway, 1 Dim in 6 after Neverback | A walled bed in the Wild Glasshouse, one in each great hall | At every Stopped Shrine |
 | **Health** | 670 (stage 3), five carts of 134 | 2,530 (stage 6) | A third of its stage's boss |
-| **You see** | Five Trundlers coupled together, one lamp in front, one behind | A Gardener as tall as three, a hat of glass, and the whole room is its bed | The clock figure's older brother, who sits in front of it and reads |
+| **You see** | Five Trundlers coupled together, one lamp in front, one behind | [New body](more-bosses-and-events.md#4-mini-bosses): a slow animal of moss and root, its back is the bed | The clock figure's older brother, who sits in front of it and reads |
 | **Its one idea** | **Each cart you beat makes the rest faster.** So choose: from behind, one by one; or uncouple it in the middle with the thread, and two short slow trains look for each other | **It never hits you. It plants.** What it plants attacks: snapping, reaching, rolling. Pull a plant out in the first 2 s, and it is yours to throw | **It copies the tool in the figure's hand.** Pick: it digs you a pit. Hammer: it raises slopes. Bucket: water. So the fight shows what you will win |
 | **Attacks, warning** | *Rush* (leans back, 0.6 s) · *Whip:* the last cart swings out in a bend (couplings clatter, 0.8 s) | *Sow* (shakes the packet, 0.7 s) · *Water* (tips the can, 0.8 s): all plants in the arc hurry | *Tool* (lifts it, 0.8 s) · *Shh* (finger to the lips, 0.6 s): a push of 4 Blocks |
 | **Thread** | Uncouple | Pull the plants | Take the tool out of its hand for 3 s |
@@ -1023,7 +1023,7 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 | 1 to 4 | Only: pictures, sounds and sentences asked for by name (1); colours of lamp metal, coat and glass (4); prizes of the notebook as far as it goes (4) | Very small |
 | 5 | An uninvited house, second roads, joining prices, cap skin and spore, six furniture themes, Residents' throws, pets and lamps, iron box, Free Build's switches | Middle: the 16 furniture shapes |
 | 6 | Six mixes with their finds, Salt Rake, Riddle, Salt Galleries' things, falling lights, the porter, liquids that meet, Puddle Jack, Grit Whirl, 27 dyes, moods, captain's box, four themes | Middle: six skins on old Mobs, three new Mobs |
-| 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Head Gardener is not |
+| 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Green Mother is not |
 | 8 | Silver that grows, ember ore, backwards glass, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
 
 ## 15. What I doubt

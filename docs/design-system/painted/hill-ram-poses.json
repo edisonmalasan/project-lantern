@@ -1,0 +1,1406 @@
+{
+ "hill-ram": {
+  "lies": [
+   {
+    "name": "ram-tail",
+    "x": -0.9103,
+    "y": -0.8877,
+    "turn": -8
+   },
+   {
+    "name": "ram-head",
+    "x": 0.0371,
+    "y": -0.6338,
+    "turn": 8
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.1871,
+    "y": -0.1138,
+    "turn": 8
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.0746,
+    "y": -0.78,
+    "turn": 3.2
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.3492,
+    "turn": 0
+   },
+   {
+    "name": "ram-sod-1",
+    "x": -0.0321,
+    "y": -0.6697,
+    "turn": 0
+   },
+   {
+    "name": "ram-sod-2",
+    "x": 0.4808,
+    "y": -0.6537,
+    "turn": 0
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.2564,
+    "y": -2.2883,
+    "turn": 0
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.5705,
+    "y": -1.2627,
+    "turn": 0
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.6026,
+    "y": -2.1954,
+    "turn": 2
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": -0.0577,
+    "y": -1.9967,
+    "turn": 3
+   },
+   {
+    "name": "ram-bird-sits",
+    "x": -0.1367,
+    "y": -2.0177,
+    "turn": 0
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.1667,
+    "y": -1.8877,
+    "turn": 0
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.2147,
+    "y": -1.2915,
+    "turn": 0
+   },
+   {
+    "name": "ram-daisy",
+    "x": 0.0224,
+    "y": -1.2787,
+    "turn": 0
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.0746,
+    "y": -0.78,
+    "turn": 3.2
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.6072,
+    "y": -0.6421,
+    "turn": 20
+   }
+  ],
+  "stands": [
+   {
+    "name": "ram-tail",
+    "x": -0.9103,
+    "y": -1.1827,
+    "turn": 0
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -0.4872,
+    "y": -0.5321,
+    "turn": 0,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.4872,
+    "y": -0.2756,
+    "turn": 0,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.6731,
+    "y": -0.5321,
+    "turn": 0,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.6731,
+    "y": -0.2756,
+    "turn": 0,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -1.0417,
+    "y": -0.5321,
+    "turn": 0
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -1.0417,
+    "y": -0.2756,
+    "turn": 0
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.0801,
+    "y": -0.5321,
+    "turn": 0
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.0801,
+    "y": -0.2756,
+    "turn": 0
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.3846,
+    "y": -1.125,
+    "turn": 0
+   },
+   {
+    "name": "ram-horn-far",
+    "x": 0.6571,
+    "y": -1.0288,
+    "turn": 0,
+    "light": 0.72
+   },
+   {
+    "name": "ram-head",
+    "x": 0.6571,
+    "y": -1.0288,
+    "turn": 0
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.6442,
+    "turn": 0
+   },
+   {
+    "name": "ram-sod-1",
+    "x": -0.0321,
+    "y": -0.9647,
+    "turn": 0
+   },
+   {
+    "name": "ram-sod-2",
+    "x": 0.4808,
+    "y": -0.9487,
+    "turn": 0
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.2564,
+    "y": -2.5833,
+    "turn": 0
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.5705,
+    "y": -1.5577,
+    "turn": 0
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.6026,
+    "y": -2.4904,
+    "turn": 0
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": -0.0577,
+    "y": -2.2917,
+    "turn": 0
+   },
+   {
+    "name": "ram-bird-sits",
+    "x": -0.1367,
+    "y": -2.3127,
+    "turn": 0
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.1667,
+    "y": -2.1827,
+    "turn": 0
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.2147,
+    "y": -1.5865,
+    "turn": 0
+   },
+   {
+    "name": "ram-daisy",
+    "x": 0.0224,
+    "y": -1.5737,
+    "turn": 0
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.3846,
+    "y": -1.125,
+    "turn": 0
+   },
+   {
+    "name": "ram-eye",
+    "x": 0.8622,
+    "y": -1.0737,
+    "turn": 0
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.6571,
+    "y": -1.0288,
+    "turn": 0
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.7372,
+    "y": -1.4071,
+    "turn": 0
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.3526,
+    "y": -1.484,
+    "turn": 0
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.5256,
+    "y": -1.4199,
+    "turn": 0
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.7019,
+    "y": -1.3814,
+    "turn": 0
+   }
+  ],
+  "walks": [
+   {
+    "name": "ram-tail",
+    "x": -0.913,
+    "y": -1.1472,
+    "turn": -6.29
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -0.5317,
+    "y": -0.6177,
+    "turn": 12.45,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.587,
+    "y": -0.3674,
+    "turn": 17.73,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.7365,
+    "y": -0.5224,
+    "turn": -32.84,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.8756,
+    "y": -0.3069,
+    "turn": -9.52,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -1.0258,
+    "y": -0.5369,
+    "turn": -8.75
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.9868,
+    "y": -0.2835,
+    "turn": -3.15
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.0526,
+    "y": -0.5362,
+    "turn": 14.92
+   },
+   {
+    "name": "ram-front-lower",
+    "x": -0.0135,
+    "y": -0.2885,
+    "turn": 5.37
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.3822,
+    "y": -1.0961,
+    "turn": 0.47
+   },
+   {
+    "name": "ram-horn-far",
+    "x": 0.6551,
+    "y": -1.0013,
+    "turn": 1.59,
+    "light": 0.72
+   },
+   {
+    "name": "ram-head",
+    "x": 0.6551,
+    "y": -1.0013,
+    "turn": 1.59
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.6121,
+    "turn": -0.29
+   },
+   {
+    "name": "ram-sod-1",
+    "x": -0.0337,
+    "y": -0.9337,
+    "turn": -0.29
+   },
+   {
+    "name": "ram-sod-2",
+    "x": 0.4792,
+    "y": -0.9203,
+    "turn": -0.29
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.2394,
+    "y": -2.5427,
+    "turn": 0.21
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.5751,
+    "y": -1.5239,
+    "turn": 1.21
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.5874,
+    "y": -2.4571,
+    "turn": 3.21
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": -0.0469,
+    "y": -2.2469,
+    "turn": 4.21
+   },
+   {
+    "name": "ram-bird-sits",
+    "x": -0.1254,
+    "y": -2.2696,
+    "turn": 1.21
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.1581,
+    "y": -2.1403,
+    "turn": 1.21
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.2195,
+    "y": -1.5546,
+    "turn": -0.29
+   },
+   {
+    "name": "ram-daisy",
+    "x": 0.0178,
+    "y": -1.5429,
+    "turn": -0.29
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.3822,
+    "y": -1.0961,
+    "turn": 0.47
+   },
+   {
+    "name": "ram-eye",
+    "x": 0.8614,
+    "y": -1.0404,
+    "turn": 1.59
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.6551,
+    "y": -1.0013,
+    "turn": 1.59
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.7457,
+    "y": -1.3771,
+    "turn": -2.41
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.3634,
+    "y": -1.4647,
+    "turn": 6
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.5346,
+    "y": -1.3958,
+    "turn": 4
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.7098,
+    "y": -1.3524,
+    "turn": 7
+   }
+  ],
+  "trots": [
+   {
+    "name": "ram-tail",
+    "x": -0.8977,
+    "y": -1.1292,
+    "turn": -7.69
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -0.4943,
+    "y": -0.6745,
+    "turn": -13.46,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.4346,
+    "y": -0.4251,
+    "turn": 15.26,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.6776,
+    "y": -0.5341,
+    "turn": -2.5,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.6887,
+    "y": -0.278,
+    "turn": -0.9,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -1.0372,
+    "y": -0.5341,
+    "turn": -2.5
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -1.026,
+    "y": -0.278,
+    "turn": -0.9
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.073,
+    "y": -0.6745,
+    "turn": -13.46
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.1327,
+    "y": -0.4251,
+    "turn": 15.26
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.3955,
+    "y": -1.0418,
+    "turn": 4.72
+   },
+   {
+    "name": "ram-horn-far",
+    "x": 0.6656,
+    "y": -0.9395,
+    "turn": 9.83,
+    "light": 0.72
+   },
+   {
+    "name": "ram-head",
+    "x": 0.6656,
+    "y": -0.9395,
+    "turn": 9.83
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.5759,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-sod-1",
+    "x": -0.0248,
+    "y": -0.8912,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-sod-2",
+    "x": 0.4876,
+    "y": -0.8634,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.2567,
+    "y": -2.5282,
+    "turn": -3.19
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.5495,
+    "y": -1.4963,
+    "turn": -1.19
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.6009,
+    "y": -2.4281,
+    "turn": -5.19
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": -0.052,
+    "y": -2.2407,
+    "turn": -4.19
+   },
+   {
+    "name": "ram-bird-sits",
+    "x": -0.1314,
+    "y": -2.2601,
+    "turn": -1.19
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.1587,
+    "y": -2.1295,
+    "turn": -1.19
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.1932,
+    "y": -1.517,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-daisy",
+    "x": 0.0437,
+    "y": -1.4987,
+    "turn": 1.31
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.3955,
+    "y": -1.0418,
+    "turn": 4.72
+   },
+   {
+    "name": "ram-eye",
+    "x": 0.8754,
+    "y": -0.9487,
+    "turn": 9.83
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.6656,
+    "y": -0.9395,
+    "turn": 9.83
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.8092,
+    "y": -1.2984,
+    "turn": 2.83
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.4433,
+    "y": -1.4399,
+    "turn": 11
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.6029,
+    "y": -1.3472,
+    "turn": 9
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.77,
+    "y": -1.2792,
+    "turn": 13
+   }
+  ],
+  "warns": [
+   {
+    "name": "ram-tail",
+    "x": -0.8812,
+    "y": -1.1592,
+    "turn": 13
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -0.503,
+    "y": -0.5369,
+    "turn": 8.75,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.542,
+    "y": -0.2835,
+    "turn": 3.15,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.6821,
+    "y": -0.5357,
+    "turn": -5,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.7044,
+    "y": -0.2802,
+    "turn": -1.8,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -1.0622,
+    "y": -0.537,
+    "turn": 11.25
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -1.1122,
+    "y": -0.2855,
+    "turn": 4.05
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.0878,
+    "y": -0.5353,
+    "turn": -4.27
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.1069,
+    "y": -0.2796,
+    "turn": -1.54
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.4189,
+    "y": -1.0038,
+    "turn": 16.6
+   },
+   {
+    "name": "ram-horn-far",
+    "x": 0.6959,
+    "y": -0.8635,
+    "turn": 37,
+    "light": 0.72
+   },
+   {
+    "name": "ram-head",
+    "x": 0.6959,
+    "y": -0.8635,
+    "turn": 37
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.5872,
+    "turn": 3
+   },
+   {
+    "name": "ram-sod-1",
+    "x": -0.0156,
+    "y": -0.8956,
+    "turn": 3
+   },
+   {
+    "name": "ram-sod-2",
+    "x": 0.4957,
+    "y": -0.8527,
+    "turn": 3
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.12,
+    "y": -2.5102,
+    "turn": 7
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.5223,
+    "y": -1.5159,
+    "turn": 5
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.4729,
+    "y": -2.4478,
+    "turn": 9
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": 0.0526,
+    "y": -2.2024,
+    "turn": 10
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.0655,
+    "y": -2.1033,
+    "turn": 5
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.1655,
+    "y": -1.5261,
+    "turn": 3
+   },
+   {
+    "name": "ram-daisy",
+    "x": 0.0707,
+    "y": -1.5009,
+    "turn": 3
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.4189,
+    "y": -1.0038,
+    "turn": 16.6
+   },
+   {
+    "name": "ram-eye",
+    "x": 0.8868,
+    "y": -0.7759,
+    "turn": 37
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.6959,
+    "y": -0.8635,
+    "turn": 37
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.9875,
+    "y": -1.1173,
+    "turn": 28
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.7267,
+    "y": -1.4102,
+    "turn": -9
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.8263,
+    "y": -1.2549,
+    "turn": -7
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.9439,
+    "y": -1.1181,
+    "turn": -10
+   },
+   {
+    "name": "ram-bird-wings-up",
+    "x": -0.38,
+    "y": -3.12,
+    "turn": 14
+   },
+   {
+    "name": "ram-bird-wings-down",
+    "x": 0.42,
+    "y": -2.98,
+    "turn": 12,
+    "sx": -1
+   }
+  ],
+  "rushes": [
+   {
+    "name": "ram-tail",
+    "x": -0.8974,
+    "y": -1.1734,
+    "turn": -22.65
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -0.5577,
+    "y": -0.5664,
+    "turn": 30.63,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.6883,
+    "y": -0.3457,
+    "turn": 16.28,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.7443,
+    "y": -0.5491,
+    "turn": -39.24,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.9065,
+    "y": -0.3505,
+    "turn": -5.96,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -1.104,
+    "y": -0.5195,
+    "turn": 30.88
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -1.2356,
+    "y": -0.2994,
+    "turn": 11.12
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.1306,
+    "y": -0.6013,
+    "turn": -35.45
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.2794,
+    "y": -0.3925,
+    "turn": 2.19
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.4158,
+    "y": -1.0552,
+    "turn": 14.37
+   },
+   {
+    "name": "ram-horn-far",
+    "x": 0.7059,
+    "y": -0.9226,
+    "turn": 33.9,
+    "light": 0.72
+   },
+   {
+    "name": "ram-head",
+    "x": 0.7059,
+    "y": -0.9226,
+    "turn": 33.9
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.6197,
+    "turn": 1.35
+   },
+   {
+    "name": "ram-sod-1",
+    "x": -0.0245,
+    "y": -0.9348,
+    "turn": 1.35
+   },
+   {
+    "name": "ram-sod-2",
+    "x": 0.4878,
+    "y": -0.9067,
+    "turn": 1.35
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.374,
+    "y": -2.5986,
+    "turn": -16.65
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.5489,
+    "y": -1.5403,
+    "turn": -7.65
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.7047,
+    "y": -2.4604,
+    "turn": -20.65
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": -0.1383,
+    "y": -2.336,
+    "turn": -18.65
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.2318,
+    "y": -2.2135,
+    "turn": -7.65
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.1925,
+    "y": -1.5607,
+    "turn": 1.35
+   },
+   {
+    "name": "ram-daisy",
+    "x": 0.0443,
+    "y": -1.5423,
+    "turn": 1.35
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.4158,
+    "y": -1.0552,
+    "turn": 14.37
+   },
+   {
+    "name": "ram-eye",
+    "x": 0.9012,
+    "y": -0.8455,
+    "turn": 33.9
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.7059,
+    "y": -0.9226,
+    "turn": 33.9
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.9833,
+    "y": -1.1919,
+    "turn": 20.9
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.707,
+    "y": -1.4702,
+    "turn": 38
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.8149,
+    "y": -1.3205,
+    "turn": 34
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.9398,
+    "y": -1.1902,
+    "turn": 41
+   }
+  ],
+  "stunned": [
+   {
+    "name": "ram-tail",
+    "x": -0.9462,
+    "y": -1.0608,
+    "turn": 8
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -0.5101,
+    "y": -0.5369,
+    "turn": 12.5,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.5656,
+    "y": -0.2866,
+    "turn": 4.5,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.7083,
+    "y": -0.5342,
+    "turn": -18.75,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.7907,
+    "y": -0.2914,
+    "turn": -6.75,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -1.0718,
+    "y": -0.5357,
+    "turn": 16.25
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -1.1436,
+    "y": -0.2895,
+    "turn": 5.85
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.1205,
+    "y": -0.5321,
+    "turn": -21.25
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.2134,
+    "y": -0.2932,
+    "turn": -7.65
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.3495,
+    "y": -1.0785,
+    "turn": 2.8
+   },
+   {
+    "name": "ram-horn-far",
+    "x": 0.628,
+    "y": -0.9866,
+    "turn": 13,
+    "light": 0.72
+   },
+   {
+    "name": "ram-head",
+    "x": 0.628,
+    "y": -0.9866,
+    "turn": 13
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.5692,
+    "turn": -4
+   },
+   {
+    "name": "ram-sod-1",
+    "x": -0.055,
+    "y": -0.9046,
+    "turn": -4
+   },
+   {
+    "name": "ram-sod-2",
+    "x": 0.4577,
+    "y": -0.9244,
+    "turn": -4
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.2312,
+    "y": -2.4529,
+    "turn": 12
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.6335,
+    "y": -1.4586,
+    "turn": 5
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.5841,
+    "y": -2.3905,
+    "turn": 17
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": -0.0586,
+    "y": -2.145,
+    "turn": 14
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.1767,
+    "y": -2.046,
+    "turn": 5
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.2806,
+    "y": -1.5121,
+    "turn": -4
+   },
+   {
+    "name": "ram-daisy",
+    "x": -0.0431,
+    "y": -1.5159,
+    "turn": -4
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.3495,
+    "y": -1.0785,
+    "turn": 2.8
+   },
+   {
+    "name": "ram-eye",
+    "x": 0.838,
+    "y": -0.9842,
+    "turn": 13
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.628,
+    "y": -0.9866,
+    "turn": 13
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.7911,
+    "y": -1.3371,
+    "turn": 1
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.4337,
+    "y": -1.4986,
+    "turn": -16
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.98,
+    "y": -0.1,
+    "turn": 74
+   },
+   {
+    "name": "ram-acorn",
+    "x": -0.75,
+    "y": -0.11,
+    "turn": -98
+   }
+  ],
+  "hurt": [
+   {
+    "name": "ram-tail",
+    "x": -0.8959,
+    "y": -1.1696,
+    "turn": 9.5
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -0.4872,
+    "y": -0.5321,
+    "turn": 0,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -0.4872,
+    "y": -0.2756,
+    "turn": 0,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.6618,
+    "y": -0.5362,
+    "turn": 6.25,
+    "light": 0.66
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.6339,
+    "y": -0.2813,
+    "turn": 2.25,
+    "light": 0.66
+   },
+   {
+    "name": "ram-back-upper",
+    "x": -1.0304,
+    "y": -0.5362,
+    "turn": -6.25
+   },
+   {
+    "name": "ram-back-lower",
+    "x": -1.0025,
+    "y": -0.2813,
+    "turn": -2.25
+   },
+   {
+    "name": "ram-front-upper",
+    "x": 0.0801,
+    "y": -0.5321,
+    "turn": 0
+   },
+   {
+    "name": "ram-front-lower",
+    "x": 0.0801,
+    "y": -0.2756,
+    "turn": 0
+   },
+   {
+    "name": "ram-collar-back",
+    "x": 0.397,
+    "y": -1.0681,
+    "turn": 6.3
+   },
+   {
+    "name": "ram-horn-far",
+    "x": 0.6668,
+    "y": -0.9548,
+    "turn": 13.5,
+    "light": 0.72
+   },
+   {
+    "name": "ram-head",
+    "x": 0.6668,
+    "y": -0.9548,
+    "turn": 13.5
+   },
+   {
+    "name": "ram-body",
+    "x": -0.2564,
+    "y": -0.6142,
+    "turn": 1.5
+   },
+   {
+    "name": "ram-leaves-2",
+    "x": -0.3874,
+    "y": -2.5964,
+    "turn": -12.5
+   },
+   {
+    "name": "ram-trunk",
+    "x": -0.5465,
+    "y": -1.5356,
+    "turn": -8.5
+   },
+   {
+    "name": "ram-leaves-1",
+    "x": -0.7161,
+    "y": -2.4533,
+    "turn": -15.5
+   },
+   {
+    "name": "ram-leaves-3",
+    "x": -0.1478,
+    "y": -2.3373,
+    "turn": -13.5
+   },
+   {
+    "name": "ram-nest",
+    "x": -0.2395,
+    "y": -2.2134,
+    "turn": -8.5
+   },
+   {
+    "name": "ram-bench",
+    "x": -0.1901,
+    "y": -1.5551,
+    "turn": 1.5
+   },
+   {
+    "name": "ram-daisy",
+    "x": 0.0467,
+    "y": -1.5361,
+    "turn": 1.5
+   },
+   {
+    "name": "ram-collar",
+    "x": 0.397,
+    "y": -1.0681,
+    "turn": 6.3
+   },
+   {
+    "name": "ram-eye",
+    "x": 0.8767,
+    "y": -0.9505,
+    "turn": 13.5
+   },
+   {
+    "name": "ram-horn",
+    "x": 0.6668,
+    "y": -0.9548,
+    "turn": 13.5
+   },
+   {
+    "name": "ram-fringe",
+    "x": 0.833,
+    "y": -1.3039,
+    "turn": 16.5
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.477,
+    "y": -1.4684,
+    "turn": -3
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.6303,
+    "y": -1.3657,
+    "turn": -3
+   },
+   {
+    "name": "ram-acorn",
+    "x": 0.7927,
+    "y": -1.2872,
+    "turn": -3
+   },
+   {
+    "name": "ram-sod-1-loose",
+    "x": -0.25,
+    "y": -0.25,
+    "turn": -7
+   },
+   {
+    "name": "ram-sod-2-loose",
+    "x": 0.62,
+    "y": -0.25,
+    "turn": 9
+   }
+  ]
+ }
+}
