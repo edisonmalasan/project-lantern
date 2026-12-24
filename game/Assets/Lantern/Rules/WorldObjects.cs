@@ -326,7 +326,8 @@ namespace Lantern.Rules
             WorldObject inside = this[block], on = this[Up(block, 1)];
             if (inside != null && inside.Kind != ObjectKind.PipeMouth)
                 return true;
-            return on != null && on != inside
+            // What lies inside a Block stands on nothing.
+            return on != null && world[Up(block, 1)].Kind == BlockKind.None
                 && (on.Type.Hold is Hold.Ground or Hold.GroundAndAbove
                     || on.Type.Hold == Hold.Anything && !HasWall(on.Spot));
         }

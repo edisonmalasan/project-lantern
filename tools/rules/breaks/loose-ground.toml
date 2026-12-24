@@ -123,3 +123,9 @@ name = "a pipe mouth keeps nothing"
 file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = 'inside.Kind != ObjectKind.PipeMouth'
 new = 'true'
+
+[[break]]
+name = "what lies in a Block stands on nothing"
+file = "game/Assets/Lantern/Rules/WorldObjects.cs"
+old = 'world[Up(block, 1)].Kind == BlockKind.None'
+new = 'true'
