@@ -1,4 +1,4 @@
-// Group (d): the first three Mobs, as parts that the game turns and moves. Writes mobs.png, mobs.json and poses.json.
+// Group (d): the Mobs of step 1, as parts that the game turns and moves. Writes mobs.png, mobs.json and poses.json.
 //   node docs/sandbox/look/step-1/mobs.mjs
 // All of them look to the right. Eyes are small and hard-edged, in the colour of the Bell's eyes. A danger's colour is only in the parts named "danger" and in the water ball.
 import { writeFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { C, PALE, UMBER, say, token } from '../cave.mjs';
 import { Canvas, sheet } from './canvas.mjs';
 import { BRASS, BRASS_DARK } from './ground.mjs';
 import { here, mobs } from './list.mjs';
+import { second } from './mobs-52.mjs';
 import { DARK_WOOD, INK, IRON, LINEN, SLATE, TAU, WOOD, arc, bar, contour, grain, knob, oval, put, rough, seam, soft, stitches, times } from './things.mjs';
 
 const EYE = light('#ffcf5c'), DEEP = times(light('#8a6326'), 0.35), FELT = light('#6a5f57'), closed = l => [...l, l[0]];
@@ -114,14 +115,16 @@ const cartPose = (lampFrame, tilt = 0, axle = -0.3, danger = false, roll = 0) =>
 /** The two blades turn round the rivet; each has its ring at its upper end. cut: the danger lies along the second blade. */
 const shears = (o, base, open, eyeFrame, cut = false) => { const one = (turn, s) => [part('snipper-grip', at(o, turn, [-0.13 * s, -0.62]), turn - 6 * s), part('snipper-blade', o, turn, s < 0 ? { sx: -1 } : {})]; return [...one(base + open, -1), ...one(base - open, 1), ...(cut ? [part('snipper-danger', at(o, base - open, [0.02, 0.29]), base - open)] : []), part('snipper-rivet-' + eyeFrame, o)]; };
 const pipePose = (necks, head, eyeFrame, tilt = 0, more = []) => { const x0 = 0.5, o = [x0 + 0.6 * necks, 0], b = (u, v) => at(o, tilt, [u, v]); return [...Array.from({ length: necks }, (_, k) => part('downpipe-neck-' + (k ? 1 : 2), [x0 + 0.3 + 0.6 * k, 0])), part('downpipe-head-' + head, b(0.5, 0), tilt), part('downpipe-eye-' + eyeFrame, b(0.47, [-0.11, -0.07, -0.08, -0.08][head - 1])), ...more]; };
+const more = second({ eye, rim, pale, minutes, DANGER, part, at });
 export const POSED = {
+  ...more.posed,
   trundler: { usual: cartPose(1), warning: cartPose(2, -25, -0.3, true), attack: cartPose(2, 7, 0.3, true, 40), rest: cartPose(4, 4, 0.3), stunned: cartPose(3, -25, -0.3) },
   'wick-snipper': { usual: shears([0, -0.92], 0, 14, 1), warning: shears([-0.2, -0.93], -44, 36, 2, true), attack: shears([-0.1, -0.85], -84, 4, 2, true), rest: shears([-0.25, -0.83], -31, 19, 3) },
   downpipe: { usual: [part('downpipe-eye-1', [0.6, 0])], warning: pipePose(1, 2, 2, 0, [part('downpipe-danger', [1.95, 0.15])]), attack: pipePose(1, 3, 2, 0, [part('water-ball-1', [2.6, 0.16])]), rest: pipePose(1, 4, 3, 16) }
 };
 
 // ---------------------------------------------------------------- To the sheet
-const TONE = 0.85, draw = { 'trundler-body': cart, 'trundler-wheel': wheel, 'trundler-lamp': cartLamp, 'trundler-danger': cartDanger, 'snipper-blade': blade, 'snipper-rivet': rivet, 'snipper-grip': grip, 'snipper-danger': bladeDanger, 'downpipe-head': pipeHead, 'downpipe-eye': pipeEye, 'downpipe-neck': pipeNeck, 'downpipe-danger': pipeDanger, 'water-ball': ball, 'water-splash': splash };
+const TONE = 0.85, draw = { ...more.draw, 'trundler-body': cart, 'trundler-wheel': wheel, 'trundler-lamp': cartLamp, 'trundler-danger': cartDanger, 'snipper-blade': blade, 'snipper-rivet': rivet, 'snipper-grip': grip, 'snipper-danger': bladeDanger, 'downpipe-head': pipeHead, 'downpipe-eye': pipeEye, 'downpipe-neck': pipeNeck, 'downpipe-danger': pipeDanger, 'water-ball': ball, 'water-splash': splash };
 const ORIGIN = { foot: q => [q.w / 2, q.h], middle: q => [q.w / 2, q.h / 2], 'rivet hole': q => [q.w / 2, 0.4], 'round end': q => [q.w / 2, 0.12] };
 const all = mobs.flatMap((q, n) => Array.from({ length: q.frames }, (_, k) => {
   const [x, y] = ORIGIN[q.at](q), canvas = new Canvas(Math.round(q.w * q.per), Math.round(q.h * q.per), q.per, { x, y }); draw[q.name](canvas, v => hash(n * 20 + k, v, 773), k); if (!q.own) { canvas.rgb.forEach((v, i, all) => { all[i] = v * TONE; }); contour(canvas); }

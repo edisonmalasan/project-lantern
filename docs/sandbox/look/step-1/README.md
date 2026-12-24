@@ -12,12 +12,11 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | (a) Single pieces of ground | 26 | 64 |
 | (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
-| (d) Three Mobs | 14 | 28 |
-| Later: Mobs of #52 | 16 | 25 |
+| (d) Six Mobs | 30 | 54 |
 | Later: weapons and tools in the hand | 26 | 38 |
 | Later: small signs | 6 | 13 |
 | Later: natural timber | 2 | 53 |
-| **All** | **207** | **727** |
+| **All** | **207** | **728** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -29,7 +28,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 - **Pixels for one Block:** ground **80**, things and Mobs **160**. The camera shows 77 at 1920 x 1080, 103 at 2560 x 1440. The pictures so far had 60, which would be a little soft, so I draw the three finished drawings again at 80.
 - **0,0**, the point a picture is placed by: *foot* is the middle of its lowest line, on the ground; *top* the middle of its upper line, where it hangs; *wall* the middle of the side at the wall; *corner* its lower left corner; *middle* its middle.
 - **Two layers.** *Lit* gets darker with the World. *Own light* is laid over it at full strength, also in the dark: flames, eyes, aim frames, and all that warns of danger. So one lamp is `lamp`, and lit it is `lamp` with `lamp-light` on it.
-- **How bright.** Everything *lit* is kept **twice as bright** as it is in light of strength 1, because a file has few dark steps. So the game shows: colour in the file (as real light, not sRGB) x 0.5 x the light at that place. In our pictures that light is 3.4 for ground and 2 for the back wall right beside a lamp, and about 0.13, 0.23, 0.29 (red, green, blue) where no lamp shines. **Brown things** (silt, brass, timber) would turn green in that blue-green dark, so for them it is a plain 0.19, 0.20, 0.20. *Own light* is kept as it is shown.
+- **How bright** a file is shown: [look.md, How bright a picture is shown](../../look.md#how-bright-a-picture-is-shown), the only place with the numbers. It starts from the pixel in the file. `scene.mjs` paints by it, and `node check-light.mjs` tests its example. The sheets painted before 24 December, 15:00, used other numbers. An Item on the ground is the same picture as in the bag.
 - **Glows are not in the list:** a soft round light is one picture for all, which the game has.
 
 ## The scripts
@@ -38,6 +37,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 |---|---|
 | [ground.mjs](ground.mjs) | The large drawings: `node docs/sandbox/look/step-1/ground.mjs`, or with names for only some |
 | [edges.mjs](edges.mjs) | The edge sheets with their masks |
+| [check-light.mjs](check-light.mjs) | Tests how scenes show a picture against look.md, and how much of each file turns white at a lamp |
 | [pieces.mjs](pieces.mjs) | The single pieces: sheets `ground` and `marks`, and `stones.json` |
 | [things.mjs](things.mjs) | How every single thing is painted: two tones, hair-thin lights, one uneven dark line round the whole |
 | [stands.mjs](stands.mjs) | What stands in the World: sheet `stands`. The street, plants and houses are in [street.mjs](street.mjs) |
@@ -250,9 +250,9 @@ Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity 
 
 **Named in [the words of step 1](../../words-step-1.md), but no Item yet,** so not drawn: Glowbud, Siltweed, Seed, Keepsake, Clapper leather, Hammer.
 
-## (d) The first three Mobs
+## (d) The six Mobs of step 1
 
-Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheet, [mobs-group.png](mobs-group.png), shows all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
+Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheets, [mobs-group.png](mobs-group.png) for the first three (PASS) and [mobs-52.png](mobs-52.png) for the second three (11 of 16 parts PASS; the teeth of the Diver, the coat of the Moth Lamp and the body, eyes and legs of the Thief are drawn anew and with the Art Director, [again.png](again.png)), show all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
 
 <!-- mobs -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -271,6 +271,22 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | `downpipe-danger` | The rim that will hurt: violet, closed, with short minute marks | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #48 |  |
 | `water-ball` | The ball it spits: violet closed rim with minute marks, dark violet inside | 1 x 1 | 160 x 160 | middle | 2 | own light | #48 |  |
 | `water-splash` | The ball breaks | 1.4 x 0.8 | 224 x 128 | foot | 3 | lit | #48 | 0,0 lies on what it hit |
+| `diver-helmet` | Silt Diver: its round brass helmet | 1.2 x 1.2 | 192 x 192 | middle | 1 | lit | #52 |  |
+| `diver-hand` | One spade hand, its edge down. The other is its mirror picture | 0.5 x 0.9 | 80 x 144 | round end | 1 | lit | #52 | 0,0 is the shoulder, 0.12 from the top |
+| `diver-eye` | Its front window with the eye: usual, narrow, half shut | 0.5 x 0.5 | 80 x 80 | middle | 3 | own light | #52 |  |
+| `diver-bubble` | Bubbles that break through the silt | 0.6 x 0.4 | 96 x 64 | foot | 3 | lit | #52 |  |
+| `diver-danger` | The spot where it bursts up: red, five teeth out of the ground, as wide as it hurts | 2.2 x 1.1 | 352 x 176 | foot | 1 | own light | #52 | In the attack it rises with the Diver, round its collar |
+| `moth-body` | Moth Lamp: its long coat | 0.7 x 1.7 | 112 x 272 | foot | 1 | lit | #52 | It floats 0.2 over the ground, its shoes hang |
+| `moth-shade` | Its fringed lampshade | 1.2 x 0.8 | 192 x 128 | middle | 1 | lit | #52 |  |
+| `moth-shade-light` | The eye under its shade: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #52 |  |
+| `moth` | One paper moth, two beats of its wings | 0.4 x 0.4 | 64 x 64 | middle | 2 | lit | #52 |  |
+| `moth-danger` | The same in the fan: in a closed violet rim with minute marks | 0.5 x 0.5 | 80 x 80 | middle | 2 | own light | #52 |  |
+| `thief-body` | Button Thief: a hunched sack, sewn shut with buttons, its neck like a hood | 1.2 x 1.2 | 192 x 192 | middle | 1 | lit | #52 |  |
+| `thief-leg` | One spindle leg, its knee bent, with its shoe | 0.5 x 0.8 | 80 x 128 | round end | 1 | lit | #52 |  |
+| `thief-arm` | Its arm, with long fingers | 0.3 x 0.8 | 48 x 128 | round end | 1 | lit | #52 |  |
+| `thief-eye` | Its button eyes: usual, narrow, shut | 0.6 x 0.4 | 96 x 64 | middle | 3 | own light | #52 |  |
+| `thief-luggage` | Frozen in your Light, pretending to be luggage | 1.2 x 1 | 192 x 160 | foot | 1 | lit | #52 |  |
+| `thief-danger` | The hand that will grab: pink, a bent clock hand | 0.4 x 0.9 | 64 x 144 | round end | 1 | own light | #52 | It lies along the arm, 0.4 from the shoulder |
 <!-- /mobs -->
 
 <!-- poses -->
@@ -279,6 +295,9 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | Trundler | rolls | leans back 25 degrees and shakes, 0.6 s | tips forward, lamp narrow, 8 Blocks | pants, 1.2 s; on its back wheel after a wall, 2.4 s |
 | Wick Snipper | stands on its points and hops | opens wide, 0.5 s | snaps forward shut, 3 Blocks | stuck in the ground by one point, 1.0 s |
 | Downpipe | only an eye in the pipe's mouth | comes out and swells, 0.7 s | spits | hangs half out and drips, 1.8 s |
+| Silt Diver | swims under silt: only a line of bubbles | the bubbles stop, 0.8 s; the spot shakes | bursts up, the teeth round its collar | sits on the silt, 1.5 s |
+| Moth Lamp | drifts, moths round its shade | tilts its shade, 0.6 s | pours out moths in a fan | its shade is empty, its eye half shut, 2.0 s |
+| Button Thief | sneaks | giggles and lifts its arm, 0.8 s | grabs | runs; in your Light it is luggage |
 <!-- /poses -->
 
 **Danger colours follow the boss,** so that a player learns them once. The Art Director made it a rule for all later Mobs too. **The shape must say it, not the colour:** with one kind of colour blindness (tritan) red and pink look nearly the same, and pink and orange as well.
@@ -298,7 +317,7 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 
 By [look.md, The view behind](../../look.md#the-view-behind), for #60. `node view.mjs` paints all of it and writes [view.json](view.json): how much each layer follows, how wide and high it is, how many pixels a Block has, and `below`, how many Blocks of the picture lie under the height of the street. `node check-view.mjs` measures the seams, level edges, lightness and reserved colours. The sheets: [view-day.png](view-day.png), the Bright, and [view-dim.png](view-dim.png), the Dim, on one whole screen; [view-clock.png](view-clock.png), the clock behind a platform, high up; [view-cave.png](view-cave.png), the far cave through two torn holes.
 
-**Open with the Art Director:** in the Dim the clock's face keeps 0.36 of its light here. look.md says all of it, but then the pale line on tops (0.65) is no lighter than the face (`node check-view.mjs 1` shows it). Step 1 has only the Bright.
+In the Dim the clock's face keeps 0.36 of its light, as look.md says; `node check-view.mjs 1` shows what fails at full light.
 
 | Picture | Shows | State |
 |---|---|---|
@@ -308,35 +327,12 @@ By [look.md, The view behind](../../look.md#the-view-behind), for #60. `node vie
 | `view-city` | Towers in groups, with low gaps between them for the clock and the wave | PASS |
 | `view-city-lights` | Its lit windows, alone. Never dimmed | PASS |
 | `view-roofs` | Houses close by: gables, steep roofs, turrets, chimneys | PASS |
-| `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave. The hands turn round the middle of the face, 7.5 above the street; `parts` in view.json says where each hand's own turning point is | with the Art Director |
-| `view-cave-far`, `view-cave-near` | Old arches going down, seen through holes. They join themselves sideways and up and down, and are laid from row 40 | with the Art Director |
+| `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave. The hands turn round the middle of the face, 7.5 above the street; `parts` in view.json says where each hand's own turning point is | PASS |
+| `view-cave-far`, `view-cave-near` | Older halls under the city, seen through holes: slim pillars through the whole height, pointed arches at uneven heights, some broken. They join themselves sideways and up and down, and are laid from row 40 | PASS |
 
 ## Later, after the four groups
 
 Needed in step 1 too, and drawn after (d), in this order. Sizes are a first guess.
-
-### The Mobs of #52
-
-<!-- later-mobs -->
-| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
-|---|---|---|---|---|---|---|---|---|
-| `diver-helmet` | Silt Diver: round brass helmet with its cage | 1.2 x 1.2 | 192 x 192 | middle | 1 | lit | #52 |  |
-| `diver-hand` | One spade hand | 0.7 x 0.8 | 112 x 128 | middle | 1 | lit | #52 | The other is turned round |
-| `diver-eye` | Its lamp eye: usual, narrow, half shut | 0.5 x 0.5 | 80 x 80 | middle | 3 | own light | #52 |  |
-| `diver-bubble` | Bubbles on silt | 0.4 x 0.4 | 64 x 64 | middle | 3 | lit | #52 |  |
-| `diver-danger` | The spot where it will burst up | 1.4 x 1 | 224 x 160 | middle | 1 | own light | #52 |  |
-| `moth-body` | Moth Lamp: tall thin figure | 0.7 x 1.6 | 112 x 256 | middle | 1 | lit | #52 |  |
-| `moth-shade` | Its fringed lampshade | 1.1 x 0.8 | 176 x 128 | middle | 1 | lit | #52 |  |
-| `moth-shade-light` | Its light: usual, tilted | 1.1 x 0.8 | 176 x 128 | middle | 2 | own light | #52 |  |
-| `moth` | One paper moth, two beats of its wings | 0.4 x 0.4 | 64 x 64 | middle | 2 | lit | #52 |  |
-| `moth-danger` | The same as it flies in the fan | 0.4 x 0.4 | 64 x 64 | middle | 2 | own light | #52 |  |
-| `thief-body` | Button Thief: hunched sack with buttons | 1.1 x 1.2 | 176 x 192 | middle | 1 | lit | #52 |  |
-| `thief-leg` | One spindle leg | 0.3 x 0.7 | 48 x 112 | middle | 1 | lit | #52 |  |
-| `thief-arm` | Its arm | 0.7 x 0.3 | 112 x 48 | middle | 1 | lit | #52 |  |
-| `thief-eye` | Its button eyes: usual, narrow, shut | 0.5 x 0.3 | 80 x 48 | middle | 3 | own light | #52 |  |
-| `thief-luggage` | Frozen, pretending to be luggage | 1.1 x 1.1 | 176 x 176 | middle | 1 | lit | #52 |  |
-| `thief-danger` | The hand that will grab | 0.4 x 0.4 | 64 x 64 | middle | 1 | own light | #52 |  |
-<!-- /later-mobs -->
 
 ### Weapons and tools in the hand
 
@@ -405,6 +401,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) the sky, the city, the roofs and the mist have it too. With them now: the clock, the wave and the cave.
+**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. With them now: the Mobs of #52.
 
-**Next:** the Mobs of #52, then what is held in the hand.
+**Next:** what is held in the hand.
