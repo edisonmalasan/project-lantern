@@ -324,7 +324,7 @@ QA wrote the check before the six sheets of the night. I went through every row 
 | 27 | Late Dungeon, Biome keys, Temple | closed here | *bosses* 2, *places* 6. The six weapons: [1](#1-the-six-biome-chest-weapons) |
 | 28 | Cultist, four pillars, last boss | answered | *bosses* 2 and 3: House Rules, The Quarters |
 | 29 | Two evil bosses | answered | *bosses* 2: Hold Still, Going Down |
-| 30 | Queen Bee | answered | *bosses* 2: The Big Drip |
+| 30 | Queen Bee | answered | *bosses* 2: Great-Uncle Gulp |
 | 31 | Deerclops (not to be copied) | answered | *bosses* 2: Special Delivery, with the *Cold Box* |
 | 32 | Wall of Flesh, Class emblems | answered | Long Patience; the chase is Going Down and Once Around; *Class Pins*: *gear* 4 |
 | 33 | Queen Slime | answered | *bosses* 2: Once Around and its Swan |
@@ -572,9 +572,9 @@ The rule for Hard is *one new rule for each boss*; for Very Hard *in the last th
 
 | Boss | Hard: its new rule | Very Hard: the pair, and the one answer | Hardest: borrows |
 |---|---|---|---|
-| Nobody Home | *The windows show another Biome, and its weather comes in* | Slam and Gust: hang from the ceiling beam | The Big Drip: Drops |
+| Nobody Home | *The windows show another Biome, and its weather comes in* | Slam and Gust: hang from the ceiling beam | Great-Uncle Gulp: Pips |
 | Old Hush | *Its waves come back from the walls* | Slam and Toll: be in the air on a thread, not on the way down | Nobody Home: Gust |
-| The Big Drip | Wicks you pulled out light again after 15 s | Pour and Drops: hang, or on open ground jump, between two marks | Old Hush: Toll |
+| Great-Uncle Gulp | What you pulled out he swallows again if nobody stands within 4 of it for 20 s | Pour and Pips: hang, or on open ground jump, between two marks | Old Hush: Toll |
 | Lost Property | It eats two things at a time and is both | Heap and a burst of splinters: on a hook above it | Old Hush: Sweep |
 | Neverback | *Your brakes stay in its teeth, and it throws them.* The boss plan's "it turns round once a lap" falls away: one rule is enough | Lap and Shed: the hook between two marks | *Old Hush: Toll* |
 | Hold Still | A plate that has hung for 5 s goes on one step by itself | Plates and Flash: be pulled out of the cone; alone, reel yourself in | Neverback: Shed, and the spines too move only when you do |
@@ -614,7 +614,7 @@ Added on 2026-12-24, after all 25 bosses had [their attacks in numbers](bosses-a
 |---|---|---|---|---|---|---|
 | Nobody Home | Slam | Gust | 0.4 | 1.0 and 1.2 | On a thread, from the ceiling beam | The Slam hurts only on the floor, the furniture is 2 high. You hang at 3 or higher |
 | Old Hush | Slam | Toll | 1.0 | 0.7 and 1.9 | On a thread from a hook, in a gap of the rings | **Corrected.** The gap normally points down, into the floor. In this pair the rings leave from where the Bell lies, 2 above the floor, and each ring has a gap to the left and one to the right, level, wherever that side has a hook 5 or more from the Bell. **One such side there always is.** If it is both, everybody stays on their own side. If it is one, whoever stands on the other has at most 10 Blocks past the Bell: 0.88 s with a dash, and the first ring leaves 0.9 s after its warning began. He lies there until the third ring has left. The Slam's wave is 0.5 high and runs below you, also when it comes back. After the Clapper is broken he strikes these rings with his rim |
-| The Big Drip | Pour | Drops | 0.6 | 1.0 and 1.3 | On a hook of the hall, between two marks. On open ground: a jump, between two marks | The wave is 1 high. Three Blocks are free between two drops, and no mark is laid under a hook. The jump: you are above 1 for 0.54 s, the wave needs 0.48 s to pass below you, and 0.3 s if you move towards it a little |
+| Great-Uncle Gulp | Pour | Pips | 0.6 | 1.0 and 1.3 | On a hook of the hall, between two marks. On open ground: a jump, between two marks | The wave is 1 high. Three Blocks are free between two drops, and no mark is laid under a hook. The jump: you are above 1 for 0.54 s, the wave needs 0.48 s to pass below you, and 0.3 s if you move towards it a little |
 | Lost Property | Heap | Splinters | 0.6 | 1.0 and 1.3 | On a hook or a roof, 6 or more above the ground | **Corrected.** The Heap is 5 high and the ring reaches 5.5, so the hook must be 8 up: a high lamp or a roof edge. If there is none within 10 Blocks, the pair does not come |
 | Neverback | Lap | Shed | 0.9 | 1.2 and 1.6 | On the hook, between two marks | It laps the walls, all three hooks are clear of it. The marks are laid so that each hook is in the middle of a free space of 3 |
 | Hold Still | Plates | Flash | 0.3 | 0.6 and 1.8 | Outside the cone, pulled there | Its clock stands still while a friend pulls you. Alone: 7 Blocks of reeling in are 0.2 s of its clock, and it needs 1.8 |

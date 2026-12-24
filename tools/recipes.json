@@ -39,7 +39,7 @@
   {"what": "High Tide", "stage": 3, "first": "comes by itself", "again": "comes by itself"},
   {"what": "The Parade", "stage": 4, "first": {"Great key": 1}, "again": "the same key, which is never used up"},
   {"what": "Almost Midnight", "stage": 8, "first": "comes by itself", "again": "comes by itself"},
-  {"what": "The Big Drip", "stage": 2, "first": "ends Drip Night; or light the great wick of a Candle Works", "again": {"Lamp oil": 5}},
+  {"what": "Great-Uncle Gulp", "stage": 2, "first": "throw three different things into the village pond on one day; also ends Drip Night", "again": "the same, on another day"},
   {"what": "Hold Still", "stage": 3, "first": "break every third Stopped Hour in the Hush", "again": {"Lamp oil": 5}},
   {"what": "Going Down", "stage": 3, "first": "cut every third Tired Chain in the Crumble", "again": {"Lamp oil": 5}},
   {"what": "Special Delivery", "stage": 4, "first": "ring the bell on the loading ramp", "again": {"Lamp oil": 5}},
@@ -182,7 +182,7 @@
   "Spark quarter": {"stage": 8, "step": 8, "from": "event", "where": "The Quarters, Third tower", "pick": 0},
   "Flock quarter": {"stage": 8, "step": 8, "from": "event", "where": "The Quarters, Hour tower", "pick": 0},
   "Golden snail": {"stage": 2, "step": 5, "from": "find", "where": "1 small animal in 400 is golden", "pick": 0},
-  "Great wick": {"stage": 2, "step": 5, "from": "boss", "where": "The Big Drip", "pick": 0}
+  "Great wick": {"stage": 2, "step": 5, "from": "boss", "where": "Great-Uncle Gulp", "pick": 0}
  },
  "recipes": [
   {"make": "Workbench", "count": 1, "at": "By hand", "stage": 1, "needs": {"Timber": 10}, "first_world": true},

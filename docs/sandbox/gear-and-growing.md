@@ -549,6 +549,7 @@ A **Line** is a Flock weapon in place of the baton: something long and soft that
 | 10 | **Talking Cord** | 7 | +15% | Marks two at once; helpers' hits on one also count, for half, on the other | Wrong Number | 7 |
 | 11 | **Curtain Rope** | 8 | +20% | Every tenth blow drops a curtain: marked Mobs do not see you for 2 s | Cue's last shelf | 8 |
 | 12 | **The Long Hand** | 8 | +25% | Goes right round you like the hand of a clock, and helpers strike as it passes | 10 flock quarters, 6 dawn metal | 8 |
+| 13 | **Scorpion Tail** | 2 | +15% | 6 long, in an arc over your head, so it also hits what stands behind a Mob. The tip leaves its sting in: when the marked one falls, the mark jumps to the next Mob within 4 | 8 bones, 4 striped skin | 2 |
 
 **A boss** can be marked like everybody else. **Test:** 3 helpers with 20 damage on a target with marks +15% and +10%: each hit 25. A third Line pushes out the older mark.
 

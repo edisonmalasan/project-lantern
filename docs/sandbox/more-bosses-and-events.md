@@ -16,31 +16,9 @@ A weapon in a line is a promise, not a plan. Its numbers are in [all weapons, st
 
 ## 2. The new bosses
 
-### The Big Drip · stage 2 · optional · 1,050 health · step 5 · cost: middle
+### Great-Uncle Gulp · stage 2 · optional · 1,050 health · step 2 · cost: middle
 
-**Two jobs:** the early boss of the Candle Works, and the end of [Drip Night](#drip-night).
-
-- **What you see:** a hill of warm pale wax with a hundred crooked wicks on its head, half of them lit. It leans over you like a big soft uncle.
-- **Its one idea: it takes the shape of the hole you dug.** When it flows into a hole it sets after 2 seconds and climbs out in that shape.
-
-| The hole | It comes out as | And then |
-|---|---|---|
-| Deep and narrow | A tall candle | It topples in one direction. While it lies there, its wicks are in reach |
-| Wide and flat | A slab | Slow, and it can only fall on you. Its back is soft |
-| Round, about 5 by 5 | A ball | Fast. It rolls, and down into the next hole you dug |
-| Three small ones | Three little ones | Each has a third of the health, and they get in each other's way |
-
-- **Attacks:** *Flop* (it swells, 0.8 s, and falls forward), *Drops* (its wicks lean over, and hot drops fall in a row), *Pour* (it melts, runs along the ground and into every tunnel; this is what stops hiding).
-- **Digging:** you make its mould. **Building:** a Block in the hole leaves a notch, and a candle with a notch breaks in two. **Light:** a flame close by keeps it soft for longer.
-- **Thread:** hold on to a burning wick and pull it out, like a splinter. Three wicks less, and it sets more slowly.
-- **How it is woken:** it ends Drip Night. Or light the great wick in any Candle Works with 5 lamp oil.
-- **A first win opens:** *Soft Landing*, an Accessory: once in each fall you land on a cushion of wax. **From step 6 on, when liquid wax comes,** also scooping and pouring it, and **moulds**: furniture and statues cast in a hole of your own shape ([how](#casting-in-a-mould)). Whoever won before has it from then on.
-- **Weapons:**
-  - Steel, **Soft Hammer:** its wax head takes the shape of the last thing it hit, and hits like it: stone is heavy, a spring bounces, a wheel rolls on.
-  - Shot, **Seal Gun:** thick drops of sealing wax. A Mob that touches a wall stays there, with your seal on it.
-  - Spark, **Ten Wicks:** ten flames in one throw, each to its own target. They light again one by one while you hang on a thread.
-  - Flock, **Moulded Friend:** pour it into a hole, and a helper of that shape climbs out: a tall guard, a flat bridge, a rolling ball.
-- **Friends will say:** "Dig it narrower!"
+He was *Great-Uncle Gulp*, a hill of wax, until the lands came. **Now he is the village pond, and his whole fight is in [the boss fights of the first lands](boss-fights.md).** He also comes at the end of [Drip Night](#drip-night). **From step 6 on, when liquid wax comes,** whoever has beaten him can scoop and pour it, and cast **moulds**: furniture and statues in a hole of your own shape. His great wicks come out of the lamps in his cottage.
 
 #### Casting in a mould
 
@@ -443,7 +421,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 
 ### Drip Night
 
-*Things fall from the sky, and an early boss ends it.* Stage 1 to 2 · step 5 · cost: small, once the Candle Works and The Big Drip are there
+*Things fall from the sky, and an early boss ends it.* Stage 1 to 2 · step 5 · cost: small, once the Candle Works and Great-Uncle Gulp are there
 
 | | |
 |---|---|
@@ -451,7 +429,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Warning** | The sky goes the colour of honey, and it smells of candles. First single drops |
 | **Its idea** | **It rains wax, and what falls stays lying.** Drops with a wick hop about (three sizes). Beaten or not, each leaves a soft heap, and the World slowly fills with a layer that you can shape, dig and stand on |
 | **Goal** | 60 drops with a wick |
-| **End** | The heaps run together: **The Big Drip.** It is as large as the wax you left lying. So clean up, or build it a nice deep mould while there is time |
+| **End** | The heaps run together: **Great-Uncle Gulp.** He is as large as the wax you left lying. So clean up, or dig him a nice deep hole while there is time |
 | **Reward** | Much wax, candles in all colours, the boss's things |
 | **Alone** | 60 drops, about 6 minutes. Roofs help: a wick that lands on one rolls off to where you want it |
 
@@ -717,7 +695,7 @@ Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-min
 
 | Boss | Place | Inside, wide × high | Notes |
 |---|---|---|---|
-| The Big Drip | Open ground, or a Candle Works | 40 × 16 | The floor must be dug at least 8 deep |
+| Great-Uncle Gulp | Open ground, or a Candle Works | 40 × 16 | The floor must be dug at least 8 deep |
 | Hold Still | A street in the Hush | 36 × 18 | Wherever the Stopped Hour was broken |
 | Going Down | A shaft in the Crumble | 24 × 18 | The walls run past |
 | Special Delivery | None: he crosses the World on the surface | – | Loading ramp in the Frost Yard. The Host must walk him also where no player is |
@@ -747,7 +725,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 
 | Material | From | Used for (so far) | Step |
 |---|---|---|---|
-| Great wick | The Big Drip | its weapons; moulds from step 6 | 5 |
+| Great wick | Great-Uncle Gulp | its weapons; moulds from step 6 | 5 |
 | Silver plate | Hold Still | its weapons | 5 |
 | Lift cable | Going Down | its weapons. Crumb swaps it 1 for 1 with silver plate | 6 |
 | Parcel string | Special Delivery | its weapons | 6 |

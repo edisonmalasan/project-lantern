@@ -85,7 +85,7 @@ Minutes. Main bosses in bold. "Health now" is for one player in Normal.
 |---|---|---|---|---|---|---|---|
 | Nobody Home | 1 | 450 | 700 | 2.1 · 1.4 · 1.4 · 1.4 | 1.7 · 1.1 · 1.1 · 1.1 | 3.5 | 3.2 |
 | **Old Hush** | 2 | – | 1,050 | 2.3 · 1.5 · 1.5 · 1.5 | 1.6 · 1.0 · 1.0 · 1.0 | 3.8 | 3.4 |
-| The Big Drip | 2 | 900 | 1,050 | 2.3 · 1.5 · 1.5 · 1.5 | 1.6 · 1.0 · 1.0 · 1.0 | 3.8 | 3.4 |
+| Great-Uncle Gulp | 2 | 900 | 1,050 | 2.3 · 1.5 · 1.5 · 1.5 | 1.6 · 1.0 · 1.0 · 1.0 | 3.8 | 3.4 |
 | Lost Property | 3 | 1,600 | 2,100 | 2.7 · 1.8 · 1.8 · 1.8 | 1.7 · 1.1 · 1.1 · 1.1 | 4.5 | 4.1 |
 | **Neverback** | 3 | 1,600 | 2,100 | 2.7 · 1.8 · 1.8 · 1.8 | 1.7 · 1.1 · 1.1 · 1.1 | 4.5 | 4.1 |
 | Hold Still | 3 | 1,600 | 2,100 | 2.7 · 1.8 · 1.8 · 1.8 | 1.7 · 1.1 · 1.1 · 1.1 | 4.5 | 4.1 |
@@ -159,7 +159,7 @@ So bonuses save one hit at most. That is right: gear should shorten a boss, not 
 |---|---|---|---|
 | **Health for a group** | A third more for each friend: 1, 1⅓, 1⅔, 2 | 1, 1⅓, 2, 2⅔ | Four players needed only half the time of one. Two players stay as in today's Bell |
 | **Bosses from stage 3 on** | 1,600 to 15,400 | 2,100 to 18,500 for the main ones | The old times were calculated without any bonus |
-| **Nobody Home, The Big Drip** | 450, 900 | 700, 1,050 | Over in under a minute for a group |
+| **Nobody Home, Great-Uncle Gulp** | 450, 900 | 700, 1,050 | Over in under a minute for a group |
 | **The One That Got Away** | 12,500 | 22,000 | Its taut line counts double, and that had not been counted |
 | **All Hands** | 24,000 | 19,500 | Somebody still learning needed over eight minutes |
 | **11 mini bosses** | A third of the old numbers | About a third of the new ones | Same rule as before |

@@ -16,7 +16,7 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | Slide on ice, and be caught by falling sand | [the lands](lands.md#1-the-lands) |
 | Meet 24 new creatures: six in each land, but for the City, which has its own | [Meadow](meadow-mobs.md), [Whitewood, Dunes and Caverns](first-lands-mobs.md) |
 | See rain, snowfall and a sandstorm, each over its own land | [the lands](lands.md#7-the-first-playable-world) |
-| Fight Great-Uncle Gulp, who takes the shape of the hole you dug | [his body](creatures-meadow.md), [his fight, as The Big Drip](more-bosses-and-events.md#2-the-new-bosses) |
+| Fight Great-Uncle Gulp, who takes the shape of the hole you dug | [his body](creatures-meadow.md), [his fight](boss-fights.md) |
 | See the Bright become the Dim and back: 24 minutes, about 15 and 9. The Dim has harsher Mobs, and those of the dark come up to the street | [world](world.md) §5, [look](look.md#the-bright-and-the-dim), [Mobs in numbers](mob-numbers.md) |
 | Take down and build back walls, and shape Blocks with the hammer | [one tool shapes](machines-and-building.md#one-tool-shapes), [build mode](screens-two.md#build-mode-with-everything-new-steps-1-2-5a-7a) |
 | Build a room that counts, and ask its door what is missing | [what makes a room count](crafting-and-home.md#what-makes-a-room-count) |
@@ -41,7 +41,6 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **Q17** | **After Old Hush, Crumb's tip points to Neverback,** who comes in step 3. It may point to Great-Uncle Gulp and into the two new lands now. What does Crumb say at the end of step 2? | Writer |
 | **Q20** | **800 × 240 with lands has no recipe of the World maker yet.** [The numbers of Q1](first-world-maker.md#11-the-larger-world-of-step-2-800--240) are for the city alone. Stops 2b | Level Designer |
 | **Q21** | **How does sand fall** for a Host with four players, how many Blocks at once, and what does a Guest see on the way? Stops 2d | Lead Programmer |
-| **Q22** | **The seven weapons of the lands have a trick and no numbers.** Stops 2j | Game Designer, next |
 
 **Answered.** The rule stands in the linked sheet.
 
@@ -87,8 +86,8 @@ The roadmap's sentence: *"You walk from the meadow into the snow and into the sa
 | **2g** | Six of the Whitewood | Put a lamp down in the snow and step aside | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-whitewood); **climbing** (Summer Beetle) | After 2c for the Gulp |
 | **2h** | Six of the Dunes | Run after a flag, stand on three planks, lead a caravan to its water | 2a, 2c, 2f | [Their numbers](first-lands-mobs.md#the-singing-dunes) | The two walkers after #68 |
 | **2i** | Six of the Caverns | Nobody is safe under a round polished ring | 2c, 2f, 2g | [Their numbers](first-lands-mobs.md#the-caverns) | Stone Beard after #68 |
-| **2j** | What the lands give | Icicle, Snow Roller, Cold Nose, Thigh Bone, Camel Spit, Scorpion Tail and Conker; one light and one thing to wear for each land | 2g, 2h, #49, #54 | Seven weapons, their materials and recipes | After Q22 |
-| **2k** | Great-Uncle Gulp | Dig the shape you want to fight | 2c, #41 | His attacks and times, the four shapes from the hole, health for more players | **Yes** |
+| **2j** | What the lands give | Icicle, Snow Roller, Cold Nose, Thigh Bone, Camel Spit, Scorpion Tail and Conker; one light and one thing to wear for each land | 2g, 2h, #49, #54 | [Seven weapons](weapons-by-step.md#step-2), their materials and recipes | After 2g, 2h |
+| **2k** | Great-Uncle Gulp | Dig the shape you want to fight | 2c, #41 | [His fight](boss-fights.md): which shape a hole gives, his attacks, what is pulled out of him, inside him | **Yes** |
 
 **Sky, music, the view behind and the weather of each land** hang on `LandShown` (#66) and need Unity; they come with 2b.
 
