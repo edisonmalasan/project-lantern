@@ -406,7 +406,10 @@ namespace Lantern.Tests.Rules
                 // Which sides there are, and how well each is seen, is the same for every aim.
                 List<(Spot Spot, CellSide Side, float X, float Y)> sides = Sides(world, x, y);
                 var thin = sides.ToDictionary(one => (one.Spot, one.Side), one => SlowlySeen(world, x, y, one, 0.001f));
-                var wide = sides.ToDictionary(one => (one.Spot, one.Side), one => SlowlySeen(world, x, y, one, 0.02f));
+                // With room to spare also means not seen edge-on: that side's own Block may be in the way.
+                var faced = new HashSet<(Spot, CellSide, float, float)>(Sides(world, x, y, 0.02f));
+                var wide = sides.ToDictionary(one => (one.Spot, one.Side),
+                    one => faced.Contains(one) && SlowlySeen(world, x, y, one, 0.02f));
 
                 for (int degrees = 0; degrees < 360; degrees++)
                 {
@@ -431,16 +434,7 @@ namespace Lantern.Tests.Rules
                         Assert.IsTrue(thin.TryGetValue((hold.Spot, hold.Side), out bool seen) && seen, $"{what}: {hold.Spot} {hold.Side} is not to be seen");
                         double score = Score(sides.Single(one => one.Spot == hold.Spot && one.Side == hold.Side));
                         Assert.AreEqual(score, choice.Score, 0.001, what);
-                        if (score > best + 0.001)
-                        {
-                            var one = sides.First(side => wide[(side.Spot, side.Side)] && Score(side) <= best);
-                            CellHit? hit = CellCast.First(world, x, y, one.X, one.Y, 0, false);
-                            string cells = string.Join("; ", sides.Select(side => side.Spot).Distinct()
-                                .Where(spot => Math.Abs(spot.X - x) < 8 && Math.Abs(spot.Y - y) < 8)
-                                .Select(spot => $"{spot.X},{spot.Y} {world[spot].Shape}"));
-                            Assert.Fail($"{what}: took {hold.Spot} {hold.Side} at {score}, but {one.Spot} {one.Side} at {one.X},{one.Y} scores {best}; "
-                                + $"the way there meets {hit?.Spot} {hit?.Side} at {hit?.Along}. Cells: {cells}");
-                        }
+                        Assert.LessOrEqual(score, best + 0.001, what);
                     }
                     else
                     {
@@ -489,8 +483,8 @@ namespace Lantern.Tests.Rules
             return false;
         }
 
-        // Every side of every Block that holds, that looks towards the place: its corners said over again here.
-        private static List<(Spot, CellSide, float, float)> Sides(World world, float x, float y)
+        // Every side of every Block that holds, that the place is this far in front of: its corners said over again here.
+        private static List<(Spot, CellSide, float, float)> Sides(World world, float x, float y, float inFront = 0)
         {
             var sides = new List<(Spot, CellSide, float, float)>();
             for (int cx = 0; cx < world.Width; cx++)
@@ -501,7 +495,7 @@ namespace Lantern.Tests.Rules
                         continue;
                     void Add(CellSide side, float u, float v, float outX, float outY)
                     {
-                        if ((x - cx - u) * outX + (y - cy - v) * outY > 0)
+                        if ((x - cx - u) * outX + (y - cy - v) * outY > inFront)
                             sides.Add((new Spot(cx, cy), side, cx + u, cy + v));
                     }
                     BlockShape shape = block.Shape;
