@@ -125,7 +125,7 @@ namespace Lantern.Tests.Rules
                 Assert.That(stretch.Width, Is.InRange(12, 20));
                 AssertFlat(stretch.X, stretch.Right, stretch.Y);
                 Assert.IsTrue(stretch.Right < 160 || stretch.X > 240);
-                Assert.IsFalse(plan.Reserved.Any(place => place.ColumnsFrom(stretch) < 0));
+                Assert.IsFalse(plan.Houses.Append(plan.Belfry).Any(place => place.ColumnsFrom(stretch) < 0));
             }
         }
 
