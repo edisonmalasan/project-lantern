@@ -30,14 +30,8 @@ new = 'y < place.Top; y++'
 [[break]]
 name = "a placed Block comes back by itself"
 file = "game/Assets/Lantern/Rules/BossGround.cs"
-old = 'bool wasGround = was.Kind != BlockKind.None && !was.IsPlaced;'
-new = 'bool wasGround = was.Kind != BlockKind.None;'
-
-[[break]]
-name = "what was air waits for ever"
-file = "game/Assets/Lantern/Rules/BossGround.cs"
-old = 'bool wasGround = was.Kind != BlockKind.None && !was.IsPlaced;'
-new = 'bool wasGround = !was.IsPlaced;'
+old = 'if (!was.IsPlaced && !IsSame(now, was))'
+new = 'if (!IsSame(now, was))'
 
 [[break]]
 name = "what was placed in the fight stays"

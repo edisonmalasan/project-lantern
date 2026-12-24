@@ -94,6 +94,19 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(loose.Ids);
         }
 
+        // His place is 5 to 14 both ways.
+        [Test]
+        public void ItsLastColumnAndItsTopRowBelongToIt()
+        {
+            ground.Remember();
+            Dig(5, 9, 9);
+            Dig(14, 9, 9);
+            Put(7, 14);
+            Put(8, 15);
+            ground.GoesBack(Nobody);
+            Assert.AreEqual((BlockKind.Silt, BlockKind.Silt, BlockKind.None, BlockKind.Timber), (At(5, 9), At(14, 9), At(7, 14), At(8, 15)));
+        }
+
         [Test]
         public void WhatWasPlacedInTheFightFallsWhereItWas()
         {

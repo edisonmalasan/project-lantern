@@ -59,8 +59,6 @@ namespace Lantern.Rules
             foreach (Spot spot in before.Keys.ToList())
             {
                 Block now = world[spot], was = before[spot];
-                // A Block that a player had put there is a thing by now, wherever it lies.
-                bool wasGround = was.Kind != BlockKind.None && !was.IsPlaced;
                 if (!IsSame(now, was) && now.Kind != BlockKind.None)
                 {
                     if (now.IsPlaced)
@@ -69,7 +67,8 @@ namespace Lantern.Rules
                     changed.Add(spot);
                     letGo.UnionWith(objects.LetGo(spot, loose).Select(drop => Chunk.Of(drop.Spot)));
                 }
-                if (wasGround && !IsSame(now, was))
+                // A Block that a player had put there is a thing by now, wherever it lies.
+                if (!was.IsPlaced && !IsSame(now, was))
                     holes.Add(spot);
                 else
                     before.Remove(spot);

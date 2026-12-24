@@ -192,16 +192,17 @@ namespace Lantern.Tests.Rules
             Pc reed = Joined(1);
             host.SetBoss(Sleeping);
             HeWakes();
-            var hole = new Spot(165, Ground - 1);
-            truth[hole] = default;
+            Spot hole = new Spot(165, Ground - 1), other = new Spot(168, Ground - 1);
+            truth[hole] = truth[other] = default;
             host.Changed(hole);
+            host.Changed(other);
             host.Mobs = new[] { new Body(165.5f, Ground - 0.5f, 1, 1) };
-            int thing = loose.Add(new Stack(ItemKind.Honey, 1), hole);
+            int thing = loose.Add(new Stack(ItemKind.Honey, 1), other);
             host.SetBoss(Sleeping);
             Play(2);
-            Assert.AreEqual(BlockKind.None, truth[hole].Kind);
+            Assert.AreEqual((BlockKind.None, BlockKind.None), (truth[hole].Kind, truth[other].Kind));
             host.GroundGoesBackNow();
-            Assert.AreEqual((BlockKind.Stone, new Spot(165, Ground)), (truth[hole].Kind, loose.At(thing)));
+            Assert.AreEqual((BlockKind.Stone, BlockKind.Stone, new Spot(168, Ground)), (truth[hole].Kind, truth[other].Kind, loose.At(thing)));
             Play(1);
             AssertTheSame(reed);
         }
