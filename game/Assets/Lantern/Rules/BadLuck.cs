@@ -56,15 +56,13 @@ namespace Lantern.Rules
         public void Unpack(byte[] packed) => misses = PackedRecord.Read(packed, Mark, reader =>
         {
             var read = new Dictionary<Counter, int>();
-            int last = -1;
             for (int left = reader.ReadUInt16(); left > 0; left--)
             {
                 var counter = new Counter(reader.ReadByte(), reader.ReadUInt16());
                 int missed = reader.ReadUInt16();
-                // Each once, in order.
-                if (counter.What < 1 || counter.What > Counter.Kinds || Order(counter) <= last || missed == 0)
+                // A count that is there twice is refused by Add.
+                if (counter.What < 1 || counter.What > Counter.Kinds || missed == 0)
                     throw new InvalidDataException($"There is no such count: {counter}, {missed} misses.");
-                last = Order(counter);
                 read.Add(counter, missed);
             }
             return read;
