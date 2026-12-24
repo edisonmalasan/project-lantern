@@ -81,7 +81,7 @@ BREAKS = [
      set_need("Drowned watch", {"Water pearl": 1})),
     ("a boss woken with a thing from a later stage", "cannot be woken: The Little Minute needs Kite", set_wake("The Little Minute", first={"Kite": 1})),
     ("a boss listed twice", "twice in the list: Old Hush", lambda data: data["wakes"].append(dict(wake(data, "Old Hush")))),
-    ("a material without a use", "no use: Claim ticket", set_need("Any Outfit piece at the stall", {"Felt": 5})),
+    ("a material without a use", "no use: Keepsake", set_need("Great lamp", {"Glass": 10})),
 ]
 
 

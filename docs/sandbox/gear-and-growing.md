@@ -114,7 +114,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 | Tool | Power | What is different | Made from, or where | Step |
 |---|---|---|---|---|
 | **Shovel Gloves** | 6 | A pair of iron gloves. Twice as fast as the pick, **reach 2** instead of 5. For shafts straight ahead | Salvage Crane, 1 in 50, or 60 magnet iron and 10 thunder tin | 7 |
-| **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron | 7, 8, 8 |
+| **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron. The Works drill: 12 clock silver, 4 of each Works part, 6 magnet iron | 7, 8, 8 |
 | **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a wasp in a jar | The Long Ruler gives it, 1 in 5, certain at the 10th | 8 |
 
 ### Pick or drill
@@ -458,7 +458,7 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | **Long Light** | F | Big Sparks cost 2 instead of 3, and never less. Heals still 3 | 2 gale poppies, 1 lamp oil | 7 |
 | **Thin Smoke** | F | Mobs see you half as far | 1 patina or Hush dust, 2 siltweed | 5 |
 | **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls | 2 glowbuds, 1 gem | 5 |
-| **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 trip thread | 5 |
+| **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 moth thread | 5 |
 | **Builder's** | W | Place a quarter faster, reach +1 | 1 lampcap, 1 brick, 1 thread wax | 5 |
 | **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 7 |
 | **Dry Socks** | W | Walk on water and wax | 1 water pearl, 1 siltweed | 5 |
@@ -601,7 +601,7 @@ If you did not know and used up all your spare flames: a World makes one new spa
 ### Residents, visitors, animals
 
 - A Resident who steps in comes out in **the other coat:** the same person, another look, and the same lines ([decision 43](../decisions.md)). No other change. Again, and they are back.
-- With the **Splash Can** (2 glass, 4 brass, filled with undo water, never used up) you do it from 8 Blocks away. It works on visitors, pets and statues too, and on friends: they get wet and laugh.
+- With the **Splash Can** (2 glass, 4 brass, 1 undo water, never used up) you do it from 8 Blocks away. It works on visitors, pets and statues too, and on friends: they get wet and laugh.
 - A small animal becomes a **glass animal**, to put on a shelf. It is alive, it just does not need anything any more.
 
 ### Slipping through Blocks
@@ -675,6 +675,8 @@ In the mist of a place of remembrance ([living World](living-world.md), section 
 
 Each win at a tower gives about 15 quarters of its kind. All of step 8.
 
+**Two halves are an hour** (changed on 2026-12-24): this sheet asked for four, the [boss sheet](more-bosses-and-events.md#visiting-day) for two. The word itself says two. So a weapon with 2 hours needs 4 halves; one Visiting Day gives about 3 (calculated: 60 pairs, 1 in 20, if you get every one).
+
 | Thing | Costs |
 |---|---|
 | Quarterstaff, Half a Chance, Third Wish, Full House | 10 quarters of its Class, 6 dawn metal |
@@ -683,7 +685,7 @@ Each win at a tower gives about 15 quarters of its kind. All of step 8.
 | The Quarters: coat, boots | 8 and 6 of any kind, 10 dawn metal each |
 | Quarter pick (four looks) | 8 of one kind, 6 dawn metal |
 | Quarter Wings | 10 of any kind, 8 dawn metal |
-| **A whole hour** | 1 of each kind and 2 half an hour, or 4 half an hour |
+| **A whole hour** | 2 half an hour, by hand; or here 1 half an hour and 2 quarters of different kinds |
 | A weapon of the four below | see there |
 
 **Everything for one Class** (weapon, set, pick, wings) costs 48 quarters: a bit more than three towers' worth if you swap in undo water, so after the first round everybody has the best part of a set.
@@ -699,7 +701,7 @@ Each win at a tower gives about 15 quarters of its kind. All of step 8.
 | **Long Exposure** | Spark | 2 hours, any 4 Spark weapons, 10 gems, 10 dawn metal | Hold: for 3 s your way, your thread and your dashes stay in the air as a line of light. Let go, and all that touches the line is hit, in the order in which you drew it. Each Light more makes it a second longer |
 | **Family Reunion** | Flock | 2 hours, any 4 Flock weapons, 1 cake, 10 dawn metal | All four kinds of helper at once, on **one** helper key each. Every 30 s they all come together for a photograph: *flash*, and what was in the picture has done its last quick move for 5 s |
 
-**One before each, stage 7,** so that the hour does not only count at the end. 1 hour, 10 clock silver, and one weapon that you have upgraded to stage 7:
+**One before each, stage 7,** so that the hour does not only count at the end. Made at Forge 7, so before the Night Desk stands: 1 hour, 10 clock silver, and one weapon that you have upgraded to stage 7:
 
 | Weapon | Class | From | What it does |
 |---|---|---|---|
@@ -778,6 +780,8 @@ So the four weapons with which everybody began on the first evening are there ag
 | 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · Hardest |
 
 **Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.
+
+**In `tools/recipes.json` since 2026-12-24:** every recipe of this sheet with amounts of its own. Not in it: joined Accessories (Joining Bench), what is only found, won or sold, and the seven upgrades.
 
 **New materials:** tree seed (5), bottled mist (5), golden root and golden snail (golden finds, 5), three fish (5). Quarters, half an hour, hour, medal brass, star brass, Works parts are in the boss sheet's list. **Checked with a small script, which reads the steps in `tools/recipes.json`:** no recipe here asks for a material that is built in a later step than the thing itself.
 
