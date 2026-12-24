@@ -1,0 +1,336 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    public enum SaveRefusal
+    {
+        NotThere,
+        /// <summary>Every copy is damaged.</summary>
+        Damaged,
+        /// <summary>A newer game made it. Nothing was touched.</summary>
+        NewerGame,
+        /// <summary>Since this was opened, another copy of the game has saved it. Nothing was touched.</summary>
+        SavedElsewhere,
+        /// <summary>A Guest's character. Only their own PC writes it.</summary>
+        Visitor,
+    }
+
+    /// <summary>A World or character was not opened or not saved, for a reason the player must be told.</summary>
+    public sealed class SaveRefusedException : Exception
+    {
+        public readonly SaveRefusal Why;
+
+        public SaveRefusedException(SaveRefusal why, string message, Exception inner = null) : base(message, inner) => Why = why;
+    }
+
+    public enum OpenedAs
+    {
+        Fine,
+        /// <summary>The last save was cut off. This is the one before it.</summary>
+        LastSaveCutOff,
+        /// <summary>The newest file was damaged or gone. This is an older copy: tell the player from when.</summary>
+        OlderCopy,
+    }
+
+    public readonly struct Opened<T> where T : Saved
+    {
+        public readonly T It;
+        public readonly OpenedAs As;
+        /// <summary>When it was saved, in universal time.</summary>
+        public readonly DateTime SavedAt;
+
+        internal Opened(T it, OpenedAs how, DateTime savedAt)
+        {
+            It = it;
+            As = how;
+            SavedAt = savedAt;
+        }
+    }
+
+    /// <summary>What the player sees of a World or character before they choose it.</summary>
+    public sealed class SaveInfo
+    {
+        public readonly Guid Id;
+
+        /// <summary>
+        /// Why it cannot be opened, or null. Only the beginning of the file was read, so opening may still find
+        /// damage. Name, time played and size are missing then.
+        /// </summary>
+        public readonly SaveRefusal? Refusal;
+        public readonly string Name;
+        public readonly long SecondsPlayed;
+
+        /// <summary>In universal time.</summary>
+        public readonly DateTime SavedAt;
+
+        /// <summary>Of a World, in Blocks. 0 for a character.</summary>
+        public readonly int Width, Height;
+
+        internal SaveInfo(Guid id, SaveRefusal refusal)
+        {
+            Id = id;
+            Refusal = refusal;
+        }
+
+        internal SaveInfo(Guid id, string name, long secondsPlayed, DateTime savedAt, int width, int height)
+        {
+            Id = id;
+            Name = name;
+            SecondsPlayed = secondsPlayed;
+            SavedAt = savedAt;
+            Width = width;
+            Height = height;
+        }
+    }
+
+    /// <summary>
+    /// Saves and opens Worlds and characters, one file each. A crash or a power cut at any moment costs at most the
+    /// time since the last save. Beside the file lie: .new, the save being written; .bak, the save before; .old1 to
+    /// .old3, how it was at the start of the last three sessions that saved; .damaged, the last file that had the
+    /// first name and was damaged (damaged copies are not kept, they are written over);
+    /// .done, which only says that all was put in its place.
+    /// What goes wrong with the disk itself comes out as IOException or UnauthorizedAccessException; nothing is lost
+    /// by it, and Save can be called again.
+    /// </summary>
+    public sealed class Saves
+    {
+        private const string New = ".new", Backup = ".bak", Damaged = ".damaged", Done = ".done";
+        private static readonly string[] Starts = { ".old1", ".old2", ".old3" };
+        private static readonly string[] Copies = { "", New, Backup, Starts[0], Starts[1], Starts[2] };
+
+        private readonly IDisk disk;
+
+        // Files that were read to their end, or were written here. Reading a large World takes most of a second.
+        private readonly HashSet<(Guid, long, uint, int)> readable = new HashSet<(Guid, long, uint, int)>();
+
+        public Saves(IDisk disk) => this.disk = disk ?? throw new ArgumentNullException(nameof(disk));
+
+        /// <summary>
+        /// It is in every file, so that an older game leaves alone what it cannot know. Raise it by one whenever a
+        /// file may hold something that it could not hold before: a new Item, Block, wall, shape, mark or Tuning, or a
+        /// larger stack. A test says so if you forget.
+        /// </summary>
+        public const ushort KnownKinds = 1;
+
+        /// <summary>
+        /// For the screen where a player chooses: every World on this disk, those of which only a copy is left too.
+        /// It reads the files, but does not unpack them.
+        /// </summary>
+        public IReadOnlyList<SaveInfo> ListWorlds() => List(SavedKind.World);
+        public IReadOnlyList<SaveInfo> ListCharacters() => List(SavedKind.Character);
+
+        /// <summary>
+        /// The newest whole copy, whatever its name. Only reads. Throws SaveRefusedException if there is none, or if a
+        /// newer game has been here.
+        /// </summary>
+        public Opened<SavedWorld> OpenWorld(Guid id) => Open<SavedWorld>(id, SavedKind.World);
+        public Opened<SavedCharacter> OpenCharacter(Guid id) => Open<SavedCharacter>(id, SavedKind.Character);
+
+        /// <summary>
+        /// For the Host. The character goes first: if the power goes between the two, something may be there twice,
+        /// but nothing is lost.
+        /// </summary>
+        public void Save(SavedCharacter character, SavedWorld world, DateTime now)
+        {
+            if (world == null)
+                throw new ArgumentNullException(nameof(world));
+            Save(character, now);
+            Save(world, now);
+        }
+
+        /// <summary>
+        /// Writes it, and comes back when it is on the disk. Throws SaveRefusedException, and touches nothing, if it is
+        /// a visitor, if a newer game has been here, or if another copy of the game saved it since it was opened.
+        /// </summary>
+        public void Save(Saved it, DateTime now)
+        {
+            if (it == null)
+                throw new ArgumentNullException(nameof(it));
+            if (now.Kind != DateTimeKind.Utc)
+                throw new ArgumentException("Files keep universal time: use DateTime.UtcNow.", nameof(now));
+            if (it is SavedCharacter { IsVisitor: true })
+                throw new SaveRefusedException(SaveRefusal.Visitor, "A Guest's character is saved on their own PC.");
+            SavedKind kind = SaveFile.KindOf(it);
+            string name = NameOf(it.Id, kind);
+
+            Dictionary<string, SaveFile> found = Look(name, it.Id, kind);
+            string best = BestToRead(found);
+            if (best != null && found[best].Number > it.Number)
+            {
+                if (!Same(found[best].Bytes, it.Unfinished))
+                    throw new SaveRefusedException(SaveRefusal.SavedElsewhere, "Another copy of the game has saved this since it was opened.");
+                it.Number = found[best].Number;
+            }
+            if (it.Number >= SaveFile.HighestNumber)
+                throw new SaveRefusedException(SaveRefusal.Damaged, "It says that it was saved more often than can be.");
+            if (best == New)
+            {
+                // The last save was written but did not get its place. It gets it before anything is written over it.
+                PutInPlace(name, IsWhole(found, ""), found.ContainsKey(""));
+                found = Look(name, it.Id, kind);
+                best = BestToRead(found);
+            }
+            if (!it.StartKept && best != null)
+                KeepStart(name, found, found[best]);
+            it.StartKept = true;
+
+            byte[] bytes = SaveFile.Write(it, it.Number + 1, now);
+            it.Unfinished = bytes;
+            disk.Write(name + New, bytes);
+            if (!Same(bytes, disk.Read(name + New)))
+                throw new IOException("The disk did not keep what was written.");
+            readable.Add(new SaveFile(bytes, kind).Key);
+            PutInPlace(name, IsWhole(found, ""), found.ContainsKey(""));
+            it.Number++;
+            it.Unfinished = null;
+        }
+
+        private void PutInPlace(string name, bool isWhole, bool isThere)
+        {
+            if (isThere)
+                disk.Move(name, name + (isWhole ? Backup : Damaged));
+            disk.Move(name + New, name);
+            // Windows may still forget a move. Then .new holds the only copy of this save, and the next one would be
+            // written over it. Writing any file to the end makes the moves before it sure.
+            disk.Write(name + Done, new byte[] { 1 });
+        }
+
+        // The copies move up only as far as the first that is missing or damaged, so that a session that was cut off
+        // here and comes again does not push out one more.
+        private void KeepStart(string name, Dictionary<string, SaveFile> found, SaveFile start)
+        {
+            if (IsWhole(found, Starts[0]) && found[Starts[0]].Number == start.Number)
+                return;
+            int free = 0;
+            while (free < Starts.Length - 1 && IsWhole(found, Starts[free]))
+                free++;
+            for (; free > 0; free--)
+                disk.Move(name + Starts[free - 1], name + Starts[free]);
+            disk.Write(name + Starts[0], start.Bytes);
+        }
+
+        private Opened<T> Open<T>(Guid id, SavedKind kind) where T : Saved
+        {
+            Dictionary<string, SaveFile> found = Look(NameOf(id, kind), id, kind);
+            if (found.Count == 0)
+                throw new SaveRefusedException(SaveRefusal.NotThere, "There is no such file.");
+            string best;
+            Saved it = null;
+            while ((best = Best(found)) != null && (it = ReadToTheEnd(found[best])) == null) { }
+            if (it == null)
+                throw new SaveRefusedException(SaveRefusal.Damaged, "Every copy of it is damaged.");
+
+            OpenedAs how = best != "" && best != New ? OpenedAs.OlderCopy
+                : found.ContainsKey(New) && !IsWhole(found, New) ? OpenedAs.LastSaveCutOff
+                : OpenedAs.Fine;
+            return new Opened<T>((T)it, how, found[best].SavedAt);
+        }
+
+        /// <summary>What is in it, or null if it cannot be read. Then it is no longer whole.</summary>
+        private Saved ReadToTheEnd(SaveFile file)
+        {
+            try
+            {
+                Saved it = file.Open();
+                readable.Add(file.Key);
+                return it;
+            }
+            catch (SaveRefusedException)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// For saving: the best copy as Open would find it, so that both judge a file the same way. The file with the
+        /// first name is read too, for it may become the backup. The starts of sessions are not: at worst one that
+        /// cannot be read keeps its place for three sessions.
+        /// </summary>
+        private string BestToRead(Dictionary<string, SaveFile> found)
+        {
+            string ending = IsWhole(found, "") ? "" : Best(found);
+            while (ending != null)
+            {
+                if (!readable.Contains(found[ending].Key))
+                    ReadToTheEnd(found[ending]);
+                string best = Best(found);
+                if (best == ending)
+                    break;
+                ending = best;
+            }
+            return ending;
+        }
+
+        /// <summary>Every copy there is, by its ending. Throws if one is from a newer game.</summary>
+        private Dictionary<string, SaveFile> Look(string name, Guid id, SavedKind kind)
+        {
+            var found = new Dictionary<string, SaveFile>();
+            foreach (string ending in Copies)
+            {
+                byte[] bytes = disk.Read(name + ending);
+                if (bytes == null)
+                    continue;
+                var file = new SaveFile(bytes, kind, id);
+                if (file.IsWhole && file.IsNewer)
+                    throw new SaveRefusedException(SaveRefusal.NewerGame, "It was made by a newer game.");
+                found.Add(ending, file);
+            }
+            return found;
+        }
+
+        private static bool IsWhole(Dictionary<string, SaveFile> found, string ending) =>
+            found.TryGetValue(ending, out SaveFile file) && file.IsWhole;
+
+        /// <summary>The ending of the whole copy with the highest number, or null. Of two that are the same, the first in Copies.</summary>
+        private static string Best(Dictionary<string, SaveFile> found)
+        {
+            string best = null;
+            foreach (string ending in Copies)
+                if (IsWhole(found, ending) && (best == null || found[ending].Number > found[best].Number))
+                    best = ending;
+            return best;
+        }
+
+        private IReadOnlyList<SaveInfo> List(SavedKind kind)
+        {
+            var list = new List<SaveInfo>();
+            foreach (Guid id in Ids(kind))
+                list.Add(InfoOf(id, kind));
+            return list;
+        }
+
+        private SaveInfo InfoOf(Guid id, SavedKind kind)
+        {
+            try
+            {
+                SaveInfo newest = null;
+                foreach (SaveFile file in Look(NameOf(id, kind), id, kind).Values.Where(file => file.IsWhole).OrderByDescending(file => file.Number))
+                    newest ??= file.Summary();
+                return newest ?? new SaveInfo(id, SaveRefusal.Damaged);
+            }
+            catch (SaveRefusedException newer)
+            {
+                return new SaveInfo(id, newer.Why);
+            }
+        }
+
+        private IEnumerable<Guid> Ids(SavedKind kind)
+        {
+            var ids = new HashSet<Guid>();
+            foreach (string file in disk.Names)
+                if (file.Length >= 32 && Guid.TryParseExact(file.Substring(0, 32), "N", out Guid id))
+                    foreach (string ending in Copies)
+                        if (file == NameOf(id, kind) + ending)
+                            ids.Add(id);
+            return ids;
+        }
+
+        private static string NameOf(Guid id, SavedKind kind) =>
+            id.ToString("N") + (kind == SavedKind.World ? ".world" : ".character");
+
+        private static bool Same(byte[] a, byte[] b) => b != null && a.AsSpan().SequenceEqual(b);
+    }
+}

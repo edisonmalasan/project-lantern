@@ -16,6 +16,9 @@ namespace Lantern.Rules
         private const int Spots = Chunk.Size * Chunk.Size;
         private const int CheckBytes = 4;
 
+        /// <summary>No packed Chunk is shorter: what stands before the Blocks, and the check number.</summary>
+        public const int FewestBytes = 9 + CheckBytes;
+
         public static byte[] Write(World world, Chunk chunk)
         {
             using var packed = new MemoryStream();
@@ -52,7 +55,7 @@ namespace Lantern.Rules
             if (packed == null)
                 throw new ArgumentNullException(nameof(packed));
             int length = packed.Length - CheckBytes;
-            if (length < 9 || BitConverter.ToUInt32(packed, length) != CheckNumber(packed, length))
+            if (length < FewestBytes - CheckBytes || BitConverter.ToUInt32(packed, length) != CheckNumber(packed, length))
                 throw new InvalidDataException("This Chunk is damaged.");
 
             using var reader = new BinaryReader(new MemoryStream(packed, 0, length));
