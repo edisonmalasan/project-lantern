@@ -204,15 +204,9 @@ As in the boss plan, with these changes:
 
 ### Harder versions
 
-They open after the ending, and in the harder modes from the start (4.8). **One changed rule each**, as decided. Those that change because of Blocks:
+They open after the ending, and in the harder modes from the start (4.8). **One changed rule each**, as decided. For all 25 bosses, with the pairs of attacks for Very Hard and what each borrows in Hardest: [harder bosses, all 25](filling-gaps.md#8-harder-bosses-all-25). That table wins over the boss plan.
 
-| Boss | The one new rule |
-|---|---|
-| Nobody Home | It really walks: the windows show another Biome, and its weather comes in |
-| Neverback | Your brakes stay in its teeth, and it throws them |
-| Long Patience | The water rises, so whatever you build below is lost |
-| The Two Who Went Up | They use the weapons **you** left at home |
-| The others | As in the boss plan |
+**Order:** Hard for every boss. **Very Hard for the thirteen main bosses first,** the optional ones after them ([decision 46](../decisions.md)). Until its pair is there, an optional boss in Very Hard has its Hard rule and the numbers of the mode.
 
 ## 5. The eighteen weapons
 
@@ -368,7 +362,7 @@ Steel has the fewest and Spark the most, so three of the [four newest](weapons-b
 
 ## 6. What a boss gives, in one place
 
-1. **A weapon:** you choose between two you do not have yet. Four wins give you all four.
+1. **A weapon:** you choose between two you do not have yet. Four wins give you all four. **In step 1,** when only the Doorknocker is built, Old Hush offers the Doorknocker or a Low Note ([decision 45](../decisions.md)); from step 2 on his own four. Whoever owns one of the two sees one card, whoever owns both gets 8 bell bronze more. (From step 4 on: two Tunings to choose from.)
 2. **Its material:** makes one piece of Armour of the next stage, or upgrades one weapon or piece to it.
 3. **Its Boss Part, if you broke it:** the material for its Accessory (section 3).
 4. **The first time:** what the last column of section 1 says, the same for everybody present. A friend who joins later gets it from the memory lamp.

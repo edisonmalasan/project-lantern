@@ -2,7 +2,7 @@
 
 Written 2026-12-24 by the Game Designer (AI) for the Producer. **Paper only: nothing here is built or played, and all numbers are first guesses.** Part 1 gives what the [second places sheet](places-two.md) asked for. Part 2 goes through [QA's strict check](coverage-user-list.md) of the user's list, row by row.
 
-I touched no other sheet. Section 13 lists the lines in others that should change. Names are working names; the Writer checks them.
+The other sheets were brought into line with this one afterwards (section 13). Names are working names; the Writer checks them.
 
 # Part 1: finds for the places
 
@@ -176,8 +176,9 @@ The rules for all weapons and the eight tests that every weapon gets are in [fir
 
 ### The chests
 
+- **Give Way comes last of the six:** it waits until we know whether players can stand on ground that moves ([decision 46](../decisions.md)). Until then the Crumble chest gives two Tunings and keeps the weapon for you.
 - **A chest gives its weapon surely**, to each player once in each World. In a further World the same chest gives two Tunings to choose from for it.
-- **The key** stays at 1 in 500, certain at the 1,000th (with +50 Luck about 1 in 333). At four Mobs a minute that is a bit under two hours for each key on average, and at most a bit over four (calculated). **The count of misses goes with you** into other Worlds and is shown in the notebook, as with every special thing. If that proves too long for something nobody needs, 1 in 300 and the 600th.
+- **The key** is 1 in 300, certain at the 600th ([decision 46](../decisions.md)); with +50 Luck 1 in 200. At four Mobs a minute that is a bit over an hour for each key on average, and at most two and a half (calculated). **The count of misses goes with you** into other Worlds and is shown in the notebook, as with every special thing.
 
 ## 2. Six mixes: a sick Mob and a find for each
 
@@ -259,24 +260,7 @@ The weapons sheet says: *a small Biome has one fixed thing of its own, always, s
 | **Spore lamp** | 3 spray spores, 1 glass | Let go of it, and it hangs in the air where it was. Light 6 Blocks wide. It is no hook | 5 |
 | **Glowing coating** → 30 | 2 spray spores, 1 thread wax | The machines sheet had no source for it | 5 |
 
-**Lines for `tools/recipes.json`.** I did not edit the file. I added them to a copy in memory and ran the file's own checks: 98 materials, 180 recipes, 0 problems. `--sheets` also wants each name to stand in the crafting sheet or the boss sheet, so the tables above have to go into `crafting-and-home.md` at the same time.
-
-```json
-"Rock salt": {"stage": 3, "step": 6, "from": "ground", "where": "Salt Galleries", "pick": 3},
-"Old cart part": {"stage": 3, "step": 6, "from": "find", "where": "old carts in the Salt Galleries", "pick": 0},
-"Cap skin": {"stage": 2, "step": 5, "from": "plant", "where": "giant caps on the Lampcap Green", "pick": 0},
-"Spray spore": {"stage": 2, "step": 5, "from": "plant", "where": "Lampcap Green, in the Spray", "pick": 0}
-```
-
-```json
-{"make": "Salt lamp", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Rock salt": 6, "Lamp": 1}, "waits": "Salt Galleries"},
-{"make": "Salt crock", "count": 1, "at": "Workbench", "stage": 3, "needs": {"Rock salt": 4, "Brick": 4}, "waits": "Salt Galleries"},
-{"make": "Rock salt Blocks", "count": 10, "at": "Workbench", "stage": 3, "needs": {"Rock salt": 2, "Stone": 10}, "waits": "Salt Galleries"},
-{"make": "Hanging cart", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Cart": 1, "Old cart part": 4}, "waits": "Salt Galleries"},
-{"make": "Cap cushion", "count": 4, "at": "Workbench", "stage": 2, "needs": {"Cap skin": 2, "Timber": 2}, "waits": "step 5"},
-{"make": "Spore lamp", "count": 1, "at": "Workbench", "stage": 2, "needs": {"Spray spore": 3, "Glass": 1}, "waits": "step 5"},
-{"make": "Glowing coating", "count": 30, "at": "Workbench", "stage": 2, "needs": {"Spray spore": 2, "Thread wax": 1}, "waits": "step 5"}
-```
+The recipes stand in [`tools/recipes.json`](../../tools/recipes.json) and the [crafting sheet](crafting-and-home.md#6-everything-else-you-can-make).
 
 ## 5. What joining costs
 
@@ -316,7 +300,7 @@ QA wrote the check before the six sheets of the night. I went through every row 
 | 3 | Mediumcore | answered | *gear* 8, *Empty Hands* |
 | 4 | Power menu of Journey | closed here | [7](#7-you-and-your-world): 24 times as fast, wind, number of Mobs, what "nothing hurts me" means |
 | 5 | Expert, Master and their rewards | closed here | [8](#8-harder-bosses-all-25): one new rule, second Accessory rule and joined pair for each boss. Walking trophies: *gear* 4 |
-| 6 | Legendary, the hidden one | answered | *gear* 8, *The Last Minute*. The pairs that were missing there: [8](#8-harder-bosses-all-25) |
+| 6 | Legendary, the hidden one | answered | *gear* 8, *Hardest*. The pairs that were missing there: [8](#8-harder-bosses-all-25) |
 | 7 | 9 special seeds, menu, mixing | answered | *living* 7, *screens* 5, *bosses* 2 (All Hands) |
 | 8 | 38 secret seeds | answered | *living* 7 |
 | 9 | Play across consoles, phones, Mac | **user** | Decision 34 |
@@ -500,9 +484,9 @@ A folder with files and one page of text that says what it is. In the settings y
 
 ## 8. Harder bosses, all 25
 
-The rule for Hard is *one new rule for each boss*; for Very Hard *in the last third, two attacks at once, with one place that answers both*; for The Last Minute *one attack of an earlier boss*. This table completes what was missing. **What stood in the boss plan or a sheet is in italics.** Built with each boss from step 7 on; the older ones in step 7 (Hard) and 8 (the other two).
+The rule for Hard is *one new rule for each boss*; for Very Hard *in the last third, two attacks at once, with one place that answers both*; for Hardest *one attack of an earlier boss*. This table completes what was missing. **What stood in the boss plan or a sheet is in italics.** **Order** ([decision 46](../decisions.md)): Hard for every boss, from step 7 on. **Very Hard for the thirteen main bosses first** (8a), then for the optional ones, and Hardest for all (8b).
 
-| Boss | Hard: its new rule | Very Hard: the pair, and the one answer | The Last Minute: borrows |
+| Boss | Hard: its new rule | Very Hard: the pair, and the one answer | Hardest: borrows |
 |---|---|---|---|
 | Nobody Home | *The windows show another Biome, and its weather comes in* | Slam and Gust: hang from the ceiling beam | The Big Drip: Drops |
 | Old Hush | *Its waves come back from the walls* | Slam and Toll: be in the air on a thread, not on the way down | Nobody Home: Gust |
@@ -608,7 +592,7 @@ Until Overdue is beaten, the Locked Library is shut. **There is one way in: the 
 - **What it does:** the pressure goes, the rock settles, and **8 new veins** of 6 to 15 Blocks appear in ground that nobody has dug or built on: the 1st and 4th main nests of magnet iron, the 2nd and 5th singing nickel, the 3rd and 6th clock silver ore (until step 8a, singing nickel). Never within 30 Blocks of a Base. Each metal still needs its pick.
 - The World gets a line: *"Something moved, far below."* With a sound, in every ear.
 - Every third one also brings a Falling Hour.
-- After the last, **a main closes again by itself in 3 days of the clock.** So ore never runs out in an old World.
+- **Each gives once** ([decision 46](../decisions.md)). It stays open and drips. The ore that never runs out is the silver that grows, below; every other metal can be had by dipping it down in undo water.
 
 *Magnet iron* came only from Salvage Cranes until now; the nests are a second source. Test: count of placed Blocks before and after: the same.
 
@@ -659,23 +643,6 @@ All three come only in their weather, so their special thing drops twice as ofte
 | **Special thing** | *Puddle Boots*, Accessory (moving), Ticking: in the Spray or in shallow water you run a tenth faster. Or 15 of its rubber | *Big Shirt*, Outfit, Chiming: its sleeves fly behind you. Or 15 felt and 5 buttons | *Dust Goggles*, Accessory (light), Chiming: storms, soot and pollen do not shorten your sight. Or 15 salt crystals, 4 glass |
 
 "Rubber" is the *hose rubber* we have. It gets a second source by this.
-
-### Lines for `tools/recipes.json`
-
-The things of this section that are made only from things we have. Checked together with those of section 4: 101 materials, 184 recipes, 0 problems. The rest (liquids that meet, furniture, dyes) needs Blocks and finds that the file does not know yet; its lines belong to the tickets of its step.
-
-```json
-"Falling light": {"stage": 3, "step": 6, "from": "event", "where": "night of falling lights", "pick": 0},
-"Quick drop": {"stage": 6, "step": 7, "from": "mob", "where": "any Mob in deep Hurry", "pick": 0},
-"Slow drop": {"stage": 6, "step": 7, "from": "mob", "where": "any Mob in deep Hush or Crumble", "pick": 0}
-```
-
-```json
-{"make": "Spare wick from falling lights", "count": 1, "at": "Clock Bench", "stage": 3, "needs": {"Falling light": 10, "Moth thread": 2}, "waits": "night of falling lights"},
-{"make": "Falling-light shot", "count": 50, "at": "Workbench", "stage": 6, "needs": {"Falling light": 1, "Glass": 1}},
-{"make": "Quick lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Quick drop": 4}},
-{"make": "Slow lamp", "count": 1, "at": "Workbench", "stage": 6, "needs": {"Lamp": 1, "Slow drop": 4}}
-```
 
 ### The seasons: bags, and one day more (row 93, step 8b)
 
@@ -803,13 +770,13 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 | 8 | **Cog** | cog brass, clock silver | Everything opens by itself, a bit late |
 | 8 | **Star** | star brass | The lamp has seven moons |
 
-**Price of a piece:** 1 to 4 of the material as in the lines we have, and 6 timber where it says so. 16 themes of 16 are 256 pieces. **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
+**Price of a piece:** 1 to 4 of the material as in the lines we have, and 6 timber where it says so. 16 themes of 16 would be 256 pieces. **Two are made first, Toy and Lampcap; the rest is promised only when these two have worked** ([decision 46](../decisions.md)). **First of each theme: door, table, chair, lamp, because these four make a room.** The rest follows when there is time: the shape is there, so each is small.
 
 ## 11. The two questions
 
-**(a) All My Yesterdays: only the blow of each weapon.** I agree with the Lead Programmer and the Producer. The weapon plays each weapon's **blow and what happens at the moment it lands** (Burning, Open, a push, a ring). It leaves nothing behind: no planted Street Lamp, no gear that rolls on, no furniture, no slab on a crowbar, no figure of ice. Three reasons: the picture stays readable; the Host keeps no list of six weapons' things for one player; and what stays standing belongs to somebody who carries that weapon. For a weapon whose trick **is** what it leaves (Street Lamp, This Side Up, Give Way), the blow is the large version of its own hit. **So every Steel weapon needs one thing more in its section: "its one blow".** That is a line, not a feature.
+**(a) All My Yesterdays: only the blow of each weapon.** I agree with the Lead Programmer and the Producer. The weapon plays each weapon's **blow and what happens at the moment it lands** (Burning, Open, a push, a ring). It leaves nothing behind: no planted Street Lamp, no gear that rolls on, no furniture, no slab on a crowbar, no figure of ice. Three reasons: the picture stays readable; the Host keeps no list of six weapons' things for one player; and what stays standing belongs to somebody who carries that weapon. For a weapon whose trick **is** what it leaves (Street Lamp, This Side Up, Give Way), the blow is the large version of its own hit. **So every Steel weapon needs one thing more: "its one blow".** All of them stand in [one table](weapons-and-rarity.md#its-one-blow).
 
-**(b) One Wick and Empty Hands together: no.** One choice, as the second screens sheet has it. With One Wick the character ends when you wake at a lamp or all fall, and a chest keeps all their gear. Empty Hands acts at exactly that moment and drops all gear in a bundle. So there is no case left in which both would do something: the pair would be a name without a rule. Whoever wants the hardest takes One Wick in a World of The Last Minute.
+**(b) One Wick and Empty Hands together: no.** One choice, as the second screens sheet has it. With One Wick the character ends when you wake at a lamp or all fall, and a chest keeps all their gear. Empty Hands acts at exactly that moment and drops all gear in a bundle. So there is no case left in which both would do something: the pair would be a name without a rule. Whoever wants the hardest takes One Wick in a World of Hardest.
 
 ## 12. For the user alone
 
@@ -825,34 +792,7 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 
 ## 13. Lines in other sheets that should change
 
-| Sheet | Where | Change |
-|---|---|---|
-| [gear](gear-and-growing.md) | 2, hard ground | Already right after decision 41. Nothing to do |
-| gear | 4, "Each join costs 4 bars … and 10 Mobs' worth" | The table of section 5 here. And: undo water gives back the bars, not the coins |
-| gear | 4, *Held Breath* | "Moth Loft, 1 in 8, certain at the 16th", not 1 in 40 |
-| gear | 6, "a second set of lines" for the other coat | Falls away (decision 43) |
-| gear | 7, All My Yesterdays | "Each blow is the blow of one of them", with question (a) |
-| gear | 8, *The Last Minute*, table of pairs | Points to section 8 here, which has all bosses |
-| gear | 9, moving dyes | Points to section 10 here |
-| [places](places-two.md) | 6, small Biomes' chests, *Held Breath*, keys | The odds of section 3; certain counts as in section 1 |
-| places | 2, sick Salt Flats and Frost Yard | The table of section 2 here |
-| places | 1, Locked Library; 3, checks | The slot for books, half a Block high, and four ordinary chests behind it |
-| places | 3, steps of the World maker | Six old mains; twelve veins of silver in the Glasshouse; root soil enough for them |
-| [crafting](crafting-and-home.md) | Recipes, "where each material comes from" | The four materials and seven recipes of section 4 (then the lines for `recipes.json`), the quick and slow drops, the season's things |
-| crafting | 3, happy Residents, great lamps | Moody Residents as a setting; two pets count as one Resident |
-| crafting | 5, drowned box | Three kinds |
-| [liquids](liquids.md) | 1, "Where two meet" | Candied brass, mirror Block; "gives nothing to craft with" becomes "gives no metal" |
-| [mobs](mobs.md) | 2 and 4 | Six sick forms, Salt Rake, three weather Mobs, three mini bosses |
-| [bosses](bosses-and-their-weapons.md) | 4, harder versions | Section 8 here in place of "as in the boss plan" |
-| [modes](modes-and-together.md) | 1, Free Build | The switches of section 7: up to 24 times as fast |
-| modes | 1, "what it gives", Hard | Second rules for all: section 8 |
-| modes | 2, last line, "Left out on purpose: dropping all your gear" | Falls away: *Empty Hands* has it |
-| [living](living-world.md) | 5, "use: Game Designer" | Section 9 here |
-| [people](people-and-firsts.md) | 1, rule 5; Penny; 5 | The numbers of section 10 |
-| [screens](screens-two.md) | 3, Join | "4 Blue Copper and 260 coins", and no coins at the Clock Bench |
-| screens | 5, making a character | Metal, glass, colour and pattern: four more rows |
-| screens | 5, World settings; Free Build's page | "Residents have moods"; the new values |
-| [roadmap](roadmap.md) | Steps 5a to 8b | What stands with a step here |
+**Done on 2026-12-24.** Every line of the list that stood here is carried out in its sheet, with decisions 45 and 46.
 
 ## 14. What comes when, and what it costs to draw
 
@@ -862,16 +802,14 @@ Nothing here is a rule. In each case we can finish the Windows game without an a
 | 5 | An uninvited house, second roads, joining prices, cap skin and spore, six furniture themes, Residents' throws, pets and lamps, iron box, Free Build's switches | Middle: the 16 furniture shapes |
 | 6 | Six mixes with their finds, Salt Rake, Riddle, Salt Galleries' things, falling lights, the porter, liquids that meet, Puddle Jack, Grit Whirl, 27 dyes, moods, captain's box, four themes | Middle: six skins on old Mobs, three new Mobs |
 | 7 | Six Biome weapons, Hard for all bosses, old mains, quick and slow drops, Loose Laundry, three mini bosses, moving dyes, Perhaps, two themes | Middle: the weapons are small, the Head Gardener is not |
-| 8 | Silver that grows, ember ore, mirror Blocks, Whoever, Very Hard's pairs, The Last Minute, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
+| 8 | Silver that grows, ember ore, mirror Blocks, Whoever, Very Hard's pairs, Hardest, seasons' bags, packs, rule packs, a server of its own, two themes | Small |
 
 ## 15. What I doubt
 
-1. **24 pairs and 24 borrowed attacks** exist only as sentences. Each needs an hour of trying. If time is short, Very Hard comes with the main bosses first.
+1. **24 pairs and 24 borrowed attacks** exist only as sentences. Each needs an hour of trying. The main bosses come first.
 2. **Give Way** and **Runner Bean** put players on things that the Host makes and moves. Give Way waits for the answer to Long Patience's "Blocks on a moving body".
 3. **Thin Air** makes hooks out of nothing. In a boss's place whose idea is "there are too few hooks" (Follow the Pattern, Dark Square) it may take away the fight. Then pins last 3 seconds there, for everybody, and the game says so.
 4. **Pinch of Salt on friends' potions** before a boss could become a duty. If testers call it a chore, it works on Mobs only.
 5. **In Advance** is about 1,030 damage in two seconds at stage 7, an eighth of that boss. Paid back later, yes. But a boss near its end does not wait for that.
-6. **Old mains and growing silver** make ore endless in two ways. One may be enough; I would keep the silver, which is a garden, and let the mains give veins only once.
-7. **256 pieces of furniture** is the largest number in this sheet. It is only true if the Artist can really work with one shape and a skin. Try it with two themes.
-8. **The key at 1 in 500** is a long hunt for six weapons that nobody needs. I kept the Level Designer's number.
-9. **Names:** I looked for the new ones only in our own docs. The Writer's check on the 20 wikis is still to come. *Cold Storage, Riddle, Soap, Static* and *Tide* are plain words that others use as well.
+6. **256 pieces of furniture** is the largest number in this sheet. It is only true if the Artist can really work with one shape and a skin. So two themes are tried first.
+7. **Names:** I looked for the new ones only in our own docs. The Writer's check on the 20 wikis is still to come. *Cold Storage, Riddle, Soap, Static* and *Tide* are plain words that others use as well.

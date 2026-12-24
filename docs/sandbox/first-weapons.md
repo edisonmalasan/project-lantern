@@ -237,7 +237,7 @@ The best toy for two in this list, and the one most in danger from a slow connec
 
 ## 8. Low Note
 
-The only weapon that is better **because** there are Blocks. Version 1 needs Blocks from the first day, so it cannot be tried in today's arena.
+The only weapon that is better **because** there are Blocks. Version 1 needs Blocks from the first day, so it cannot be tried in today's arena. It lies in a chest in the Under-streets, and in step 1 Old Hush offers it as the second of his two cards.
 
 | | |
 |---|---|
@@ -286,7 +286,7 @@ The only weapon that is better **because** there are Blocks. Version 1 needs Blo
 
 ## 10. Doorknocker
 
-Old Hush's own weapon. Nobody can make it, so nobody has it before winning.
+Old Hush's own weapon. Nobody can make it, so nobody has it before winning. **In step 1 each player chooses between this and a Low Note** ([decision 45](../decisions.md)); the other one comes with the next win.
 
 | | |
 |---|---|

@@ -23,6 +23,9 @@ Written 2026-12-23 by the Game Designer (AI) for [the roadmap](roadmap.md). It s
 | 8 | 3 | 3 | 4 | 3 | **13** |
 | **All** | **16** | **14** | **17** | **15** | **62** |
 
+**Not counted here:** the six of the Biome chests in 7b ([Runner Bean, Cold Storage, Pinch of Salt, Thin Air, Give Way, In Advance](filling-gaps.md#1-the-six-biome-chest-weapons); Give Way waits for the answer about ground that moves), those of [the new kinds](gear-and-growing.md#weapons-of-kinds-that-we-left-out) and the bosses of [the second boss sheet](more-bosses-and-events.md).
+
+**In step 1 Old Hush offers two:** the Doorknocker or a Low Note. His other three come in step 2, and from then on he offers two of his own four ([decision 45](../decisions.md)).
 
 ## 2. What moved, and why
 
@@ -47,11 +50,11 @@ Every weapon stands in the first step that has its place, its Mob, its boss and 
 |---|---|---|---|---|---|---|
 | 1 | 1 | Stray Hand | Steel | Quiet | 1 | Made from Scrap |
 | 1 | 2 | Street Lamp | Steel | Ticking | 2 | Dug out of the ground, whole |
-| 1 | 3 | Doorknocker | Steel | Ticking | 2 | Old Hush |
+| 1 | 3 | Doorknocker | Steel | Ticking | 2 | Old Hush: choose between this and a Low Note |
 | 1 | 11 | Springbow | Shot | Quiet | 1 | Made from Scrap and a bed spring |
 | 1 | 12 | Nine Skips | Shot | Ticking | 1 | Made from flat stones of the Sunk Streets |
 | 1 | 21 | Pocket Candle | Spark | Quiet | 1 | Made from lampcaps and wax |
-| 1 | 22 | Low Note | Spark | Ticking | 2 | Chest in the Under-streets |
+| 1 | 22 | Low Note | Spark | Ticking | 2 | Chest in the Under-streets; **in step 1 also from Old Hush** |
 | 1 | 31 | Walking Kettle | Flock | Quiet | 1 | Made from Scrap |
 | 1 | 32 | Grumpy Box | Flock | Ticking | 2 | Chest in a Lamplighter's Room |
 | 2 | 62 | The Other Boot **new** | Steel | Chiming | 3 | Night of Lost Things |

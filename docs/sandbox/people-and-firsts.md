@@ -7,7 +7,7 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 - **31 Residents:** 17 we had and 14 new. Two more only pass through.
 - **Three house pets and eight strays**, each found by doing something silly.
 - **Every step from 2 on brings two to five people.** Steps 2 to 4 bring only seven, all of them old friends.
-- **Nobody is ever unhappy.** A wish that comes true gives something. A wish that does not costs nothing.
+- **Nobody is ever unhappy.** A wish that comes true gives something. A wish that does not costs nothing. (Whoever wants it otherwise switches on ["Residents have moods"](filling-gaps.md#moody-residents-a-world-setting-row-73-step-6) in the World settings.)
 
 ## 1. Rules for all of them
 
@@ -15,7 +15,7 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 2. **Each was interrupted.** Finishing it is always their first Quest.
 3. **How they come:** some knock, as the first ones do. Others come by themselves when their reason is there, and wait at the first lamp until a room is free.
 4. **Once somebody has come, they stay in that World.** If one falls, they are back in their room at the next Bright.
-5. **When a Mob comes near,** a Resident goes indoors. With no door near, they throw the thing named below, badly. It pushes a little and hurts a little (Game Designer: the numbers).
+5. **When a Mob comes near,** a Resident goes indoors. With no door near, they throw the thing named below, badly. It pushes a little and hurts a little, never takes a Mob's last health, and misses 1 time in 3 ([the numbers](filling-gaps.md#what-a-residents-throw-does-row-71-step-5)).
 6. **Each has a page in the notebook** with a picture, both looks and what they were in the middle of. It fills when you meet them.
 7. **The second look.** Undo water shows a figure as it was before somebody gave it a job. Splash a Resident, and they change. Splash again, and they change back. It is a picture only: same shop, same prices, same lines. Undo water is a finished thing of step 8, so all second looks come in **step 8b**. **They are other colours first,** and the drawings described here only if time is left ([decision 39](../decisions.md)).
 
@@ -126,7 +126,7 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 - **Was in the middle of:** adding it all up. "Seven, carry the one. Carry it where?"
 - **Says:** *"You owe nothing. I've checked. It was exciting."* · *"Count it again. I like the sound."*
 - **Comes when:** ten Residents live in rooms.
-- **Does:** collects rent **from the Residents, never from you.** Each one with a room pays about one Mob's worth of coins a day into the **Rent Purse**, more if they are happy. It fills for three days at most, so nobody has to come every evening. Everybody in the World gets the same share.
+- **Does:** collects rent **from the Residents, never from you.** Each one with a room pays one Mob's worth of the World's stage a day into the **Rent Purse**, a happy one 1½, **at most 30 a day together.** It fills for three days, so 90 at most, and nobody has to come every evening. Everybody in the World gets the same share.
 - **Likes:** the Locked Library · Sill. **Throws:** a coin, then goes and fetches it. **Second look:** a pink china pig.
 
 ### Shoo · step 7b · for people with Helpers
@@ -257,7 +257,7 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 - **What you see:** a tall coat with a hundred pockets and a tray on a strap. Between hat and collar there is only a pleasant voice.
 - **Says:** *"Do I have it? Perhaps. Do you want it? Perhaps."* · *"I was here yesterday. Not here. But here."*
 - **Comes when:** three Residents have rooms. Then 1 day in 4: there at the first hour of the Bright, gone when the Dim falls. Dot's notice board says so in the morning.
-- **Has:** 4 things out of a list of about 40, the same for everybody in the World. Looks, furniture, toys and materials from Biomes far away, sometimes an odd weapon that can also be found elsewhere. **Nothing you need, and nothing only luck can bring.**
+- **Has:** 4 things out of [a list of 40](filling-gaps.md#perhaps-and-whoever-what-they-carry-row-72), the same for everybody in the World. Looks, furniture, toys and materials from Biomes far away, sometimes an odd weapon that can also be found elsewhere. **Nothing you need, and nothing only luck can bring.**
 - **The rule that is ours:** *put it by.* Too dear, or no room in the bag? Perhaps keeps **one** thing for each player, for as long as you like, and brings it next time. So nobody is sorry they were poor on a Tuesday.
 - **Second look:** none. Splash the coat, and it is somebody else's coat.
 
@@ -266,7 +266,7 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 - **What you see:** in the Deep Halls or lower a very small yellow light, a blanket, a teapot, and a figure who has their back to you. If you knock on the wall, they do not turn round: *"Who's there?"*
 - **Says:** *"Whoever it is, sit down. Mind the teapot."* · *"Up? I tried up. Very bright. Too many hellos."*
 - **Where:** always one in a World, somewhere else each day, never within 100 Blocks of where they were. Your flame leans to the light from 40 Blocks away. Mobs leave the blanket alone: 12 Blocks around it are as safe as at a lit lamp.
-- **Has:** what you need just then. Light to throw, Rope shots, Spools, Poppers, Rest potions, one tool that digs faster for ten minutes. A bit dearer than above, and they also take ore instead of coins. **With each face of the moon dial one odd thing more:** a lamp that shines round corners, a bottled echo, boots that make no sound.
+- **Has:** what you need just then. Light to throw, Rope shots, Spools, Poppers, Rest potions, a cup of tea once a day. A bit dearer than above, and they also take ore instead of coins. **With each face of the moon dial one odd thing more:** a lamp that shines round corners, a bottled echo, a drill for ten minutes, boots that make no sound ([all with prices](filling-gaps.md#perhaps-and-whoever-what-they-carry-row-72)).
 - **Does not want to be rescued.** Everybody else in this city was interrupted. Whoever is having a rest.
 - **Second look:** facing you. Nobody will believe you.
 
@@ -575,7 +575,7 @@ I found these on 2026-12-24, and [decision 39](../decisions.md) settled them. Th
 
 ## 11. For others
 
-- **Game Designer:** what a Resident's throw does; Penny's rent; the lists of Perhaps and Whoever; whether two house pets count as one Resident for a great lamp.
+- **Game Designer:** all answered in [filling the gaps](filling-gaps.md#10-people-things-and-looks). Two house pets or strays with a home count as one Resident for a great lamp and for a town; Perhaps and Whoever never count.
 - **Level Designer:** a place for Whoever each day; Perhaps's way in and out. Only Crumb, Peg, Dot and the others we had knock from below. My 14 come by themselves, so they need no places.
 - **UI/UX:** "What now?" at Crumb's; "Put it by" at Perhaps's; the Rent Purse; Trim's mirror, which can use the screen for a new character; eight empty frames in the notebook.
 - **Art Director:** 14 figures, 2 passers-by, 3 house pets, 8 strays, and 31 second looks. Eleven of the small ones are single things with feet, on purpose.

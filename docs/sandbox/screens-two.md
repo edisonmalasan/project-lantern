@@ -433,14 +433,15 @@ The Joining Bench and the Clock Bench open the same page with another tab: **Joi
 |  +- Second Step                         Pin Cellar           |
 |--------------------------------------------------------------|
 |  Street Shoes: run at 12, also on ice.                       |
-|  Costs 4 Blue Copper and 80 coins.                           |
+|  Costs 4 Blue Copper and 260 coins.                          |
 |  The Tuning of the first one stays: Striding                 |
 ```
 
 - Every row says **where the part is, or where it comes from**, if you know it. So the tree is also a list of wishes.
 - Only the join you can do now has a button. What you wear may be joined without taking it off; sets follow by themselves (section 2).
 - **Before you say yes** it names what is new and what gets lost, such as the second Tuning.
-- *For the Game Designer:* which Tuning stays is not in the gear sheet. I suggest: you choose one of the two.
+- **Which Tuning stays:** you choose one of the two.
+- **At the Clock Bench** the line reads *"Costs 4 Blue Copper."* and there are no coins in it. At Tam's: *"Costs 520 coins."* and no bars.
 
 ### Undo water (step 8a)
 
@@ -637,7 +638,11 @@ These screens have no World behind them, so they use the whole width. Somebody w
 |    Eyes       <  5 of 8  Half moons >     |           swinging in turn)        |
 |    On top     <  2 of 8  Ring       >     |                                    |
 |    Coat       <  4 of 8  Raincoat   >     |   (as small as in   (as a plain    |
-|    Your notes <  1 of 6  (plays)    >     |    the game)         dark shape)   |
+|    Metal      <  1 of 8  Brass      >     |    the game)         dark shape)   |
+|    Glass      <  1 of 3  Clear      >     |                                    |
+|    Colours    < 13 of 13 As my flame>     |                                    |
+|    Pattern    <  1 of 4  Plain      >     |                                    |
+|    Your notes <  1 of 6  (plays)    >     |                                    |
 |    Name       [ Moss________ ]            |                                    |
 |                                           |                                    |
 |    How you play   < Ordinary >            |   You can change all but how you   |
@@ -661,10 +666,14 @@ These screens have no World behind them, so they use the whole width. Somebody w
 | **Its shape** (6) | Candle · leaf · round · curl · crown · restless | All equally tall at full health, because a low flame means "hurt". None with two tongues: that is Burning |
 | **Eyes** (8) | Drops (today) · dots · lines · half moons · wide · one large, one small · squares · rings, like glasses | No mouths: the flame is the face |
 | **On top** (8) | Nothing · ring · pennant · knob · feather · bow · weathercock · paper boat | Our "hair". It swings when you turn |
-| **Coat** (8) | Cloak (today) · short jacket · apron · raincoat · dungarees · shawl · postman's coat · patched blanket | The first coat has your flame's colour. Dyes come with Hem |
+| **Coat** (8) | Cloak (today) · short jacket · apron · raincoat · dungarees · shawl · postman's coat · patched blanket | It starts in your flame's colour. More dyes come with Hem |
+| **Lamp metal** (8) | Brass · iron · tin · copper · white enamel · black enamel · moss green · slate blue | Darker than any flame, never a danger colour |
+| **Glass** (3) | Clear · frosted · ribbed | Gem cuts are found later |
+| **Colours** (13) | 12 plain ones of the paint list, and "like my flame" (standard). One row for the coat; press E there for what is on top | Everything that is not your light is free ([why](filling-gaps.md#how-you-look-the-colours-and-what-you-find-later-rows-1-117)) |
+| **Pattern** (4) | Plain · stripes · dots · checks | 8 more from Hem |
 | **Your notes** (6) | Six short tunes of three notes | They sound with your ping, so friends know you by ear |
 
-8 × 4 × 6 × 8 × 8 × 8 × 6 are about 590,000 different ones, from 48 drawings and tunes.
+8 × 4 × 6 × 8 × 8 × 8 × 6 are about 590,000 different ones, from 48 drawings and tunes, before any metal, glass, colour or pattern.
 
 **Why only four flame colours.** I measured 11 more with the usual sums for the three kinds of colour blindness (Machado's tables, distance in OKLab × 100). Between today's four the smallest distance is 10. Ten of the eleven fall below that beside a danger, the thread or another flame: lime 2 beside gold, grass green 1 beside a Slam's red, silver 6 beside green, ice blue 2 beside the thread. The last, a dark blue, is only a darker Glim. **So four players have four colours, and more variety comes from shapes.**
 
@@ -733,6 +742,7 @@ These screens have no World behind them, so they use the whole width. Somebody w
 | **Short Way** | off | "The Keeper wakes earlier. For those who know the way" | until The Keeper |
 | **Old Year stays** | off | "The winter guest lives with you all year" | yes |
 | **Teams may fight outside the ring** | off | See section 6 | yes |
+| **Residents have moods** (step 6) | off | "Residents can dislike a place or a neighbour. Then they charge more" | yes |
 | **Everything is open** | off | Free Build only: "Copy everything at once, learn nothing" | no |
 
 ### Special and secret seeds (step 8b)
@@ -817,7 +827,7 @@ These screens have no World behind them, so they use the whole width. Somebody w
 
 ### Two small pages
 
-**Free Build's switches** (step 5a) are a fifth page of the bag, "World", after the notebook. Left the World's switches (time, wind, weather, dial, how many Mobs, difficulty, spreading), right your own (nothing hurts me, fly, reach, dig at once). Every one is a row with a name, a value and left and right; those the Host has not allowed you say "Ask Wick". With **Fly** on, hold jump to rise and hold down to sink; wings and paper steps rest meanwhile, so no key is shared.
+**Free Build's switches** (step 5a) are a fifth page of the bag, "World", after the notebook. Left the World's switches (time up to 24 times as fast, a jump to Bright, noon, Dim or midnight, wind, weather, dial, how many Mobs from none to 10 times, difficulty, spreading off, usual or four times), right your own (nothing hurts me, nobody sees me, fly, reach, dig at once). Every one is a row with a name, a value and left and right; those the Host has not allowed you say "Ask Wick". With **Fly** on, hold jump to rise and hold down to sink; wings and paper steps rest meanwhile, so no key is shared.
 
 **Packs** (open: the Lead Programmer decides whether and when) would be a page in the settings: a list with a tick for each pack, moved up and down, "what it changes: pictures, sound, words" and a picture before and after. Two rules from my side: **a pack can never change a warning, a danger's colour or the display's places**, and at the top always stands "Everything as made". Mods that change rules are another matter: then the World's card must say so, and a friend must read it before joining.
 

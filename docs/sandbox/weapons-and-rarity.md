@@ -117,6 +117,61 @@ Four players with helpers could hide every warning. So:
 - **Thread or friend:** friends' hits leave marks too. Swinging round the target sets them fastest.
 - **Show a friend because** everything is quiet, and then it is midnight.
 
+### Its one blow
+
+**Every Steel weapon says here what a single blow of it looks like and does at the moment it lands.** *All My Yesterdays* plays exactly this line, and nothing else ([decision 46](../decisions.md)). Whoever builds a Steel weapon builds this line as a piece of its own that something else may call, and adds a line here for each new one.
+
+- **The number is not in the line.** Played by All My Yesterdays, each does what that weapon does with one blow, once for each target. "In thirds" or "half each way" shares that number.
+- **Nothing stays:** no lamp, no figure, no Block, no mark, no thing to pick up. Pushes and the seven effects are allowed, for their usual time, and on a boss half as long and no push, as always.
+- **It never moves the player** and costs no Light.
+- **Test, the same for all:** play the line in an empty room and again with a Mob in it; one second after it ends, the World and the list of things in it are the same as before.
+
+| No. | Weapon | Its one blow |
+|---|---|---|
+| 1 | **Stray Hand** | The third on the beat: straight ahead, 1 Block further than the others |
+| 2 | **Street Lamp** | From above, down on the spot; small Mobs fall over |
+| 3 | **Doorknocker** | One deep knock, and the little door opens: Open |
+| 4 | **Runaway Gear** | The wheel stands before you and turns once: everything it touches is pushed on in the direction of the blow |
+| 5 | **Long Swing** | The third, wide swing, half a circle in front of you |
+| 6 | **Big Slosh** | A flat blow that draws what it hits 2 Blocks towards you. Wet |
+| 7 | **Revolving Door** | One turn: a small thrown thing inside its circle flies back |
+| 8 | **Storm Rooster** | A stab, and the lightning strikes in the same moment, not 2 seconds later |
+| 9 | **One Second Late** | Two blows on one place, the dark one and the pale one, each for half |
+| 10 | **Twelve at Once** | A quiet hand that sweeps once round you. Its marks count at once |
+| 47 | **Whatever Shape** | The falling shape: a block as wide as you, straight down |
+| 51 | **The Other Way** | A hammer blow that pushes what it hits. **It does not move you** |
+| 54 | **Hand-Me-Down** | A broad cut from left to right, as if it had changed hands once |
+| 59 | **This Side Up** | The crate from above. Never your own furniture |
+| 60 | **Tall Order** | The fall, full length: 4 Blocks along the ground in front of you |
+| 62 | **The Other Boot** | The other boot, full size, on the spot |
+| – | **Plumb Bob** | The lead once round you, 2 Blocks wide |
+| – | **Buzz Button** | It hums on one spot in front of you: the hit in three thirds |
+| – | **Coat Hanger** | Out 5 Blocks and back, half each way. Nothing to catch |
+| – | **Letter Opener** | One quick stab. No second material from it |
+| – | **Soft Hammer** | From above, always as if of stone: heavy, a wide push |
+| – | **Left Hanging** | A cut across. It does not stay in the air |
+| – | **Falling Short** | The stab, and all its pieces fly out in a fan, 3 Blocks |
+| – | **Ice Tongs** | They snap shut: Cold. Nobody is carried |
+| – | **Wild Horse** | The horse at full gallop, once round you, 3 Blocks wide |
+| – | **Zip** | A long straight stab through up to two, and the second is drawn to the first |
+| – | **Full Stop** | The ball from above, and everything small in reach stands still for half a second |
+| – | **Long Distance** | The blow comes out of a door behind the target |
+| – | **Pruning Hour** | The shears close once. Nothing falls off to pick up |
+| – | **Second Fiddle** | The moon takes the long way round once, 4 Blocks wide |
+| – | **Tail End** | The third wave, standing up: 5 Blocks along the ground |
+| – | **Slipper** | The furthest kick, 3 Blocks |
+| – | **Rubber Stamp** | From above. DENIED: a small Mob leaves out its next attack |
+| – | **Whole Clock, as a great hand** | The hand strikes the hour: a ring, 3 Blocks wide |
+| – | **Quarterstaff** | The fourth blow: both ends at once, and the ring |
+| – | **Grand Entrance** | The piano from above, with its chord. It is gone when the chord ends |
+| – | **Spring Heels** | One punch upwards. Small Mobs fly 3 Blocks high |
+| – | **Good Old Blade** | The copy that flies off, 12 Blocks far |
+| – | **Cold Storage** | The hook from above: Cold. Nobody stays standing as ice |
+| – | **Give Way** | The bar from above, with a crack that runs 4 Blocks along the ground. Not one Block is moved |
+| – | **All My Yesterdays** | It cannot be put into itself |
+
+Weapons without a number stand in [gear](gear-and-growing.md#weapons-of-kinds-that-we-left-out), [more bosses](more-bosses-and-events.md#2-the-new-bosses) and [filling the gaps](filling-gaps.md#1-the-six-biome-chest-weapons). **The Encore** belongs to every Class and has none: it repeats another weapon.
+
 ### Shot
 
 **11. Springbow** · Quiet · stage 1 · made from Scrap and a bed spring
@@ -566,7 +621,7 @@ For the first playable step: two friends dig, place and fight in a small World. 
 
 Weapons 1 to 4 and 6 are stage 1 strength, 5, 7 and 8 stage 2.
 
-The first step also has the Belfry. When Old Hush falls there, it lets you choose between two of these eight that you do not have. Its own Doorknocker is the ninth weapon to build.
+The first step also has the Belfry. When Old Hush falls there, each player chooses between its own Doorknocker, the ninth weapon to build, and a Low Note ([decision 45](../decisions.md)).
 
 **How it stays right online**, the same way as today: the attacker's PC decides that it hit, the Host decides health, and each PC moves only its own player. A shot is sent once, with place, direction and time, and every PC draws the flight itself. Only helpers need their place sent again and again. Being thrown by a Grumpy Box is asked of the owner's PC.
 
@@ -661,7 +716,7 @@ A special shot changes **what a shot does**, never how hard it hits by itself.
 |---|---|---|---|
 | **Rope** | Ties the target to the nearest Firm Block for 3 seconds | 1 thread wax, 2 Scrap | 2 |
 | **Chime** | It rings. The next hit by **anybody else** does 30% more | 1 glass, 1 brass | 2 |
-| **Water** | Wet, and puts out fires | 1 lead pipe, 1 glass. Downpipes drop it too | 2 |
+| **Water** | Wet, and puts out fires | 1 lead pipe, 1 glass. Downpipes drop it too, from step 4 on | 2 |
 | **Slick** | A trail of oil: Slipping | 1 oil | 3 |
 | **Frost** | Cold | 1 Ice Block | 3 |
 | **Wax** | Stuck | 2 candle wax | 3 |

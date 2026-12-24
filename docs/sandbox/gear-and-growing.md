@@ -276,11 +276,19 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 
 ### Joining in several steps
 
-**The rule "only once" ends.** The Clock Bench joins two simple Accessories without coins, as before; Tam does the same for coins, without a bench. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
+**The rule "only once" ends.** The Clock Bench joins two simple Accessories for bars, without coins; Tam does the same for coins, without a bench. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
 
 - A joined thing does **all** that its parts did. The same number from two parts counts once, the larger.
-- Each join costs 4 bars of the furthest stage among its parts, and 10 Mobs' worth of coins for each part.
-- Undo water takes the last join apart, and everything comes back.
+- **What a join costs.** "Bars" and coins are those of the furthest stage among the parts:
+
+| Where | What it joins | Bars | Coins |
+|---|---|---|---|
+| **Clock Bench** | Two simple Accessories | 4 | none |
+| **Tam, by hand** | Two simple Accessories | none | 40 Mobs' worth: 160, 240, 360, 520, 760, 1,120, 1,600, 2,320 from stage 1 to 8 |
+| **Joining Bench** | Everything in a tree, three or four parts at once too, and any two simple ones | 4 for each join | 10 Mobs' worth for each simple Accessory that is new in this join: 40, 60, 90, 130, 190, 280, 400, 580 |
+
+- **Two Tunings, one place:** you choose which of the two stays, before you say yes.
+- Undo water takes the last join apart: the parts and the bars come back, **not the coins.**
 - For the Programmer: a thing with a list of parts. No joined thing has code of its own, except the last of each tree.
 
 **The tree of moving: Anywhere Shoes**
@@ -335,7 +343,7 @@ Those that the trees need, and one for every job that nobody did yet.
 | *Night Light* | light | Drinks a Light potion by itself when you want a Big Spark and have too little | 3 Light potions, 4 singing nickel | 6 |
 | *Third Step* | moving | A second paper step in the same jump, 1.5 high | Late Bloomer's hall, in the crown | 7 |
 | **Paper Stairs** | moving | *Second Step* + *Third Step* joined: 2.5, then 1.5 | Joining Bench | 7 |
-| *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Moth Loft, 1 in 40 | 7 |
+| *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Every Moth Loft, 1 in 8, certain at the 16th | 7 |
 | *Bent Farthing, Soot Feather* | finding | section 1 | – | 5, 7 |
 | *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's Quests | 5 |
 | *Gentle hands, Master Thimble* | | in the [machines sheet](machines-and-building.md) | – | 5, 7 |
@@ -667,7 +675,7 @@ Each win at a tower gives about 15 quarters of its kind. All of step 8.
 
 | Weapon | Class | Made from | What it does |
 |---|---|---|---|
-| **All My Yesterdays** | Steel | 2 hours, any 6 Steel weapons from 6 stages, 10 dawn metal | Each blow is **one of the weapons you put in**, in turn, grown large and made of light, with its own trick, and they overtake each other. The order is the order in which you put them in. So no two are alike |
+| **All My Yesterdays** | Steel | 2 hours, any 6 Steel weapons from 6 stages, 10 dawn metal | Each blow is **the blow of one of the weapons you put in**, in turn, grown large and made of light, with what happens as it lands, and they overtake each other. Nothing stays behind (["its one blow"](weapons-and-rarity.md#its-one-blow)). The order is the order in which you put them in. So no two are alike |
 | **Second Post** | Shot | 2 hours, any 4 Shot weapons, all 8 kinds of special shot (10 each), 10 dawn metal | Shoots small parcels. Each flies like one of the four and opens as one of the eight. The address is always right: a parcel that misses comes round again, once |
 | **Long Exposure** | Spark | 2 hours, any 4 Spark weapons, 10 gems, 10 dawn metal | Hold: for 3 s your way, your thread and your dashes stay in the air as a line of light. Let go, and all that touches the line is hit, in the order in which you drew it. Each Light more makes it a second longer |
 | **Family Reunion** | Flock | 2 hours, any 4 Flock weapons, 1 cake, 10 dawn metal | All four kinds of helper at once, on **one** helper key each. Every 30 s they all come together for a photograph: *flash*, and what was in the picture has done its last quick move for 5 s |
@@ -722,15 +730,7 @@ So the four weapons with which everybody began on the first evening are there ag
 - **Not changed later:** a Hardest World may be set down to Very Hard, never up again.
 - **Fair:** every pair "boss and borrowed attack" is chosen and tried by hand, one move answers both. If a pair cannot be made fair, the boss borrows from the one before that.
 
-| Boss | Borrows | Boss | Borrows |
-|---|---|---|---|
-| Neverback | Old Hush: Toll | Late Bloomer | Wrong Number: Hold the Line |
-| The Little Minute | Neverback: Shed | The Two Who Went Up | Late Bloomer: Pollen |
-| Long Patience | The Little Minute: Rain | All About Me | The Two: Tripwire |
-| Brass Contrary | Long Patience: Steam | House Rules | All About Me: Look at Me |
-| Follow the Pattern, Stop Press, Wrong Number | One from the last of the three you beat | The Keeper | House Rules: one sign, NO STANDING |
-
-The others borrow from the boss of the same stage. Those pairs belong to the ticket.
+**Who borrows what,** for all 24 bosses that take part: [harder bosses, all 25](filling-gaps.md#8-harder-bosses-all-25).
 
 ## 9. Small gaps, closed
 
@@ -741,7 +741,7 @@ The others borrow from the boss of the same stage. Those pairs belong to the tic
 | Brewing saves something | At a **Brewing Shelf with a lamp and a chair** beside it: each ingredient is saved 1 in 3 (with Luck) | 5 |
 | Chute and sorting arm | Chute: 4 lead pipes, 1 cog. Draws in what lies within 2 Blocks above its mouth and puts it into the chest below. Sorting arm: 2 cogs, 2 springs, 2 cold iron | 5 |
 | Tabs in crafting | the same six as in the bag | 5 |
-| Colours for all | Dye slots for Accessories you can see, pet, what you ride, thread end (never its cyan), helpers. **Moving dyes** (7) from odd plants: 1 plant a day somewhere in the World | 6 |
+| Colours for all | Dye slots for Accessories you can see, pet, what you ride, thread end (never its cyan), helpers. **Twelve moving dyes** (7b) from odd plants: 1 plant a day somewhere in the World ([the list](filling-gaps.md#colours-dyes-for-everything-row-117)) | 6 |
 | Ingredients from fish | Three: moon bream (Finder's), ink eel (Thin Smoke), lamp carp (Light). Each stands for one ingredient of that potion | 5 |
 | Mending a Tuning by mistake | You always see the old one beside the three new ones, and must choose | 4, as it is |
 
@@ -804,7 +804,7 @@ One "small" is a thing in the bag with one picture; "middle" has moves of its ow
 2. **Wings and the thread.** I made the thread fill the wings at once. If people still stop swinging once they have wings, Quarter Wings go down to 7.
 3. **17.5 Blocks of height** changes which places are out of reach. The Level Designer should know before step 8.
 4. **Upside** (you fall up) turns the whole movement round: camera, thread, slopes. It is one potion, and it may cost as much as a boss. A cheap answer: only in seed 4, "Raining Upwards".
-5. **All My Yesterdays** needs the tricks of six weapons to work out of one. Easy if every weapon's trick is written so that something else can call it. The Lead Programmer should say so before many are built.
+5. **All My Yesterdays** plays only blows ([decision 46](../decisions.md)). So each weapon's blow must be written so that something else can call it. That is one line for each Steel weapon, from the first on.
 6. **Eight more damage percent** (Pins, Strong Hand, Soot Feather, 8% each, with Biting) make about a third together. Boss health was not counted with that. It belongs into the numbers of step 6.
 7. **Slipping through Blocks** breaks "nothing passes through a Block". I made it one request to the Host with a known end, so it is a journey and not a movement.
 8. **Trust:** nobody has checked these names against other games. Good Ear, Company and Strong Hand are plain on purpose.

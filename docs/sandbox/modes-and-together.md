@@ -47,7 +47,7 @@ A **flame** is a fifth of your full health, as on the screen, in gear of the sam
 |---|---|
 | Gentle | Everything Normal gives: every boss, weapon, find and the ending. No screen ever calls it easy |
 | Normal | The game. After the ending, harder bosses open here as well |
-| Hard | Beating a **harder** boss gives its Accessory a second rule. *Soft Collar* also rings when something heavy is about to hit. *Air Hose* also gives air to the friend on your thread. Normal players earn the same after the ending, so it comes earlier here, not only here |
+| Hard | Beating a **harder** boss gives its Accessory a second rule. *Soft Collar* also rings when something heavy is about to hit. *Air Hose* also gives air to the friend on your thread. Normal players earn the same after the ending, so it comes earlier here, not only here. [All second rules](filling-gaps.md#what-the-harder-boss-gives-a-second-rule) |
 | Very Hard | The boss's trophy, surely, with its last pose and the names of everybody who was there. Nothing that makes you stronger |
 
 ### May it be changed later?
@@ -76,11 +76,13 @@ Friends are rarely equally good. So **each player can switch on a Steady Hand fo
 
 | Switches of the World (the Host, or friends the Host allows) | Switches for yourself |
 |---|---|
-| Time: stop it, set it, up to 8 times as fast | Nothing hurts me |
-| Weather and the face of the moon dial | Fly |
-| Mobs: none, few, normal, many | Reach 15 Blocks |
-| Fights as in: Gentle, Normal, Hard, Very Hard | Dig at once |
-| Spreading: on or off | |
+| Time: stop it, set it, 1, 2, 4, 8 or 24 times as fast | Nothing hurts me: no health lost, no push, no effects, air and Light always full |
+| Weather, the air from 40 left to 40 right, the face of the moon dial | Nobody sees me, until I hit somebody |
+| Mobs: none, ¼, ½, 1, 2, 5, 10 times as often, never over 12 on one screen | Fly |
+| Fights as in: Gentle, Normal, Hard, Very Hard | Reach 15 Blocks |
+| Spreading: off, usual, four times | Dig at once |
+
+What each switch does exactly, with a test: [the switches, finished](filling-gaps.md#free-builds-switches-finished-row-4-step-5a).
 
 **How it stays apart**
 
@@ -142,7 +144,7 @@ Only outside boss fights, and only if nobody got you up:
 - **A lost connection or a crash never counts.**
 - The only prize is a small ring round their name.
 
-**Left out on purpose:** dropping all your gear. You would need the gear to fetch the gear.
+**Dropping all your gear** is a choice of its own, [*Empty Hands*](gear-and-growing.md#empty-hands). One Wick or Empty Hands, never both ([decision 46](../decisions.md)).
 
 ## 3. Finding and reaching friends
 
