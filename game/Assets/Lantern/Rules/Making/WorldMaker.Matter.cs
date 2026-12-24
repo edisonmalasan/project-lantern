@@ -32,24 +32,17 @@ namespace Lantern.Rules
                 StampHouse(house);
         }
 
-        // As today's BossArena, to the nearest whole Block. The Bell is not a Block and hangs itself up.
         private void StampBelfry()
         {
-            const int Frame = 2, DoorHeight = 3;
-            Area belfry = plan.Belfry;
-            foreach (Spot spot in SpotsOf(belfry))
+            foreach (Spot spot in SpotsOf(plan.Belfry))
             {
-                bool isFloor = spot.Y < belfry.Y + Frame, isRoof = spot.Y > belfry.Top - Frame;
-                bool isWall = spot.X < belfry.X + Frame || spot.X > belfry.Right - Frame;
-                bool isDoor = !isFloor && spot.Y < belfry.Y + Frame + DoorHeight;
-                Put(spot, isFloor || isRoof || isWall && !isDoor ? BlockKind.Frame : BlockKind.None);
+                char letter = BelfryDrawing.At(spot.X - plan.Belfry.X, spot.Y - plan.Belfry.Y);
+                Put(spot, letter == '=' ? BlockKind.Frame : BlockKind.None);
+                if (letter == '-')
+                    LayPlatform(new Area(spot.X, spot.Y, 1, 1));
+                if (letter == 'o')
+                    plan.Finds.Add(new Find(FindKind.Hook, spot));
             }
-
-            int left = belfry.X + Frame, floor = plan.BelfryFloor.Y;
-            LayPlatform(new Area(left + 4, floor + 2, 4, 1));
-            LayPlatform(new Area(left + 20, floor + 2, 4, 1));
-            foreach ((int x, int y) in new[] { (5, 6), (13, 5), (22, 6) })
-                plan.Finds.Add(new Find(FindKind.Hook, new Spot(left + x, floor + y)));
         }
 
         // Its floor is the ground, and it has a doorway without a door on both sides.

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 
 namespace Lantern.Rules
 {
@@ -105,5 +106,72 @@ namespace Lantern.Rules
         public readonly List<Find> Finds = new List<Find>();
         /// <summary>The chests that hold Grumpy Box and the Low Note.</summary>
         public Spot GrumpyBoxChest, LowNoteChest;
+
+        /// <summary>Everything in the Plan, in this order.</summary>
+        internal void Write(BinaryWriter writer)
+        {
+            void WriteSpot(Spot spot)
+            {
+                writer.Write(spot.X);
+                writer.Write(spot.Y);
+            }
+            void WriteArea(Area area)
+            {
+                writer.Write(area.X);
+                writer.Write(area.Y);
+                writer.Write(area.Width);
+                writer.Write(area.Height);
+            }
+            void WriteAreas(List<Area> areas)
+            {
+                writer.Write(areas.Count);
+                foreach (Area area in areas)
+                    WriteArea(area);
+            }
+            void WriteRows(int[] rows)
+            {
+                writer.Write(rows.Length);
+                foreach (int row in rows)
+                    writer.Write(row);
+            }
+
+            writer.Write(Seed);
+            writer.Write(Attempt);
+            WriteRows(Surface);
+            WriteRows(LayerBorder);
+            WriteSpot(Start);
+            WriteArea(Belfry);
+            WriteSpot(BelfryFloor);
+            WriteAreas(Houses);
+            WriteAreas(Reserved);
+            WriteAreas(Entrances);
+            WriteAreas(MobStretches);
+            WriteAreas(SiltBeds);
+            WriteAreas(StreamBeds);
+            writer.Write(Chambers.Count);
+            foreach (Chamber chamber in Chambers)
+            {
+                WriteArea(chamber.Inside);
+                writer.Write(chamber.Slot);
+                writer.Write(chamber.IsUpper);
+                writer.Write(chamber.IsSmallRoom);
+                WriteAreas(chamber.Ledges);
+            }
+            writer.Write(Ways.Count);
+            foreach (Way way in Ways)
+            {
+                WriteArea(way.Space);
+                writer.Write(way.IsShaft);
+            }
+            writer.Write(Finds.Count);
+            foreach (Find find in Finds)
+            {
+                writer.Write((byte)find.Kind);
+                WriteSpot(find.Spot);
+                writer.Write(find.Size);
+            }
+            WriteSpot(GrumpyBoxChest);
+            WriteSpot(LowNoteChest);
+        }
     }
 }

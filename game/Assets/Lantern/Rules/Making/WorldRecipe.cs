@@ -12,6 +12,8 @@ namespace Lantern.Rules
         public static WorldRecipe First => new WorldRecipe();
 
         public int Width = 400, Height = 120, Edge = 2;
+        /// <summary>A drawn World of the tests has no chambers, no Belfry of full size and no surface line.</summary>
+        public bool IsFull = true;
 
         // Ground
         public Amount SurfaceRows = new Amount(76, 86);

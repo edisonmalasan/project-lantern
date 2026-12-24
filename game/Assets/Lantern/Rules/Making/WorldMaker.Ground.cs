@@ -9,8 +9,6 @@ namespace Lantern.Rules
         private bool belfryIsLeft;
         private int lampColumn, cellarSlot, roomSlot;
 
-        private const int BelfryWidth = 32, BelfryHeight = 17;
-
         private int StandingRow => recipe.FlatRow + 1;
 
         private void ChoosePlaces(Chance chance)
@@ -18,9 +16,9 @@ namespace Lantern.Rules
             belfryIsLeft = chance.Range(0, 1) == 0;
             int away = belfryIsLeft ? 1 : -1;
             int wall = Pick(chance, recipe.BelfryFromStart);
-            int belfry = belfryIsLeft ? recipe.StartColumn - wall - BelfryWidth + 1 : recipe.StartColumn + wall;
-            plan.Belfry = new Area(belfry, recipe.FlatRow - 1, BelfryWidth, BelfryHeight);
-            plan.BelfryFloor = new Spot(belfry + BelfryWidth / 2, StandingRow);
+            int belfry = belfryIsLeft ? recipe.StartColumn - wall - BelfryDrawing.Width + 1 : recipe.StartColumn + wall;
+            plan.Belfry = new Area(belfry, recipe.FlatRow - 1, BelfryDrawing.Width, BelfryDrawing.Height);
+            plan.BelfryFloor = new Spot(belfry + BelfryDrawing.Width / 2, StandingRow);
             plan.Start = new Spot(recipe.StartColumn, StandingRow);
             lampColumn = recipe.StartColumn + away * Pick(chance, recipe.LampFromStart);
 

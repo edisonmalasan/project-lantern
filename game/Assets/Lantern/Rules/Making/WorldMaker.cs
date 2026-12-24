@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace Lantern.Rules
 {
@@ -41,7 +42,10 @@ namespace Lantern.Rules
                 try
                 {
                     maker.RunSteps();
-                    return new MadeWorld(maker.world, maker.plan, failures);
+                    IReadOnlyList<string> faults = WorldCheck.Failures(maker.world, maker.plan, recipe);
+                    if (faults.Count == 0)
+                        return new MadeWorld(maker.world, maker.plan, failures);
+                    failures.Add($"attempt {attempt}: {string.Join("; ", faults)}");
                 }
                 catch (NoRoom failure)
                 {
@@ -111,6 +115,30 @@ namespace Lantern.Rules
         public readonly WorldPlan Plan;
         /// <summary>Why each earlier attempt was thrown away, for the log.</summary>
         public readonly IReadOnlyList<string> Failures;
+
+        /// <summary>
+        /// One number out of every Block and the whole Plan. Two Worlds with the same number are the same World.
+        /// It does not use World.Pack, because squeezed bytes may differ from one .NET to the next.
+        /// </summary>
+        public ulong CheckNumber()
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes);
+            writer.Write(World.Width);
+            writer.Write(World.Height);
+            for (int y = 0; y < World.Height; y++)
+                for (int x = 0; x < World.Width; x++)
+                {
+                    Block block = World[new Spot(x, y)];
+                    writer.Write((ushort)block.Kind);
+                    writer.Write((ushort)block.Wall);
+                    writer.Write((byte)block.Shape);
+                    writer.Write(block.Marks);
+                }
+            Plan.Write(writer);
+            writer.Flush();
+            return Seed.Mix(bytes.ToArray());
+        }
 
         internal MadeWorld(World world, WorldPlan plan, IReadOnlyList<string> failures)
         {

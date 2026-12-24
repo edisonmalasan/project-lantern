@@ -1,0 +1,305 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>
+    /// Asks of a finished World whether it can be played: docs/sandbox/first-world-maker.md, section 3, checks C01 to
+    /// C21. C22 to C24 are about many Worlds, and belong to the tests and to tools/world.py.
+    /// </summary>
+    public sealed class WorldCheck
+    {
+        private readonly World world;
+        private readonly WorldPlan plan;
+        private readonly WorldRecipe recipe;
+        private readonly Walk walking, digging;
+        private readonly List<string> failures = new List<string>();
+
+        /// <summary>One line for each check that failed, beginning with its number. Empty for a good World.</summary>
+        public static IReadOnlyList<string> Failures(World world, WorldPlan plan, WorldRecipe recipe)
+        {
+            var check = new WorldCheck(world, plan, recipe);
+            check.AskAll();
+            return check.failures;
+        }
+
+        private WorldCheck(World world, WorldPlan plan, WorldRecipe recipe)
+        {
+            this.world = world;
+            this.plan = plan;
+            this.recipe = recipe;
+            var walker = new Walker(world, plan.Finds);
+            walking = walker.From(plan.Start, digs: false);
+            digging = walker.From(plan.Start, digs: true);
+        }
+
+        private void AskAll()
+        {
+            Ask("C01", Edge());
+            Ask("C02", StartAndLamp());
+            Ask("C03", Counts());
+            Ask("C04", WayToTheBelfry());
+            Ask("C05", WaysToFinds());
+            Ask("C06", WayToTheStreetLamp());
+            Ask("C07", BrassNearTheStart());
+            Ask("C08", RubbleOnGround());
+            Ask("C09", digging.Trap is Spot trap ? $"no way back from {trap}" : null);
+            if (!recipe.IsFull)
+                return;
+            Ask("C10", SurfaceLine());
+            Ask("C11", FlatStart());
+            Ask("C12", BelfryAsDrawn());
+            Ask("C13", HardGroundOnlyBelow());
+            Ask("C14", OreAmounts());
+            Ask("C15", ChamberSizes());
+            Ask("C16", WaysToFloorsAndLedges());
+            Ask("C17", RoofsOfChambers());
+            Ask("C18", FirstThingsNear());
+            Ask("C19", EntranceNear());
+            Ask("C20", RoomForMobs());
+            Ask("C21", CutCorners());
+        }
+
+        private void Ask(string number, string fault)
+        {
+            if (fault != null)
+                failures.Add($"{number}: {fault}");
+        }
+
+        // Each question below gives what is wrong, or null.
+
+        private IEnumerable<Spot> Spots => SpotsOf(new Area(0, 0, world.Width, world.Height));
+
+        private static IEnumerable<Spot> SpotsOf(Area area)
+        {
+            for (int y = area.Y; y <= area.Top; y++)
+                for (int x = area.X; x <= area.Right; x++)
+                    yield return new Spot(x, y);
+        }
+
+        private BlockKind At(int x, int y) => world[new Spot(x, y)].Kind;
+        private int FromStart(int x) => Math.Abs(x - plan.Start.X);
+        private IEnumerable<Find> FindsOf(FindKind kind) => plan.Finds.Where(find => find.Kind == kind);
+        private IEnumerable<Chamber> OpenChambers => plan.Chambers.Where(chamber => !chamber.IsSmallRoom);
+
+        private string Edge()
+        {
+            foreach (Spot spot in Spots)
+            {
+                bool isEdge = spot.X < recipe.Edge || spot.X >= world.Width - recipe.Edge || spot.Y < recipe.Edge;
+                bool isFrame = world[spot].Kind == BlockKind.Frame;
+                if (isEdge && !isFrame)
+                    return $"the edge is open at {spot}";
+                if (!isEdge && isFrame && !plan.Belfry.Contains(spot))
+                    return $"a frame at {spot}, where none belongs";
+            }
+            return null;
+        }
+
+        private string StartAndLamp()
+        {
+            if (FindsOf(FindKind.Start).Count() != 1 || !Walker.IsStanding(world, plan.Start))
+                return "nobody can stand at the start";
+            bool hasLamp = FindsOf(FindKind.Lamp).Any(lamp => lamp.Spot.Y == plan.Start.Y && recipe.LampFromStart.Contains(FromStart(lamp.Spot.X)));
+            return hasLamp ? null : "no lit lamp beside the start";
+        }
+
+        private string Counts()
+        {
+            foreach (KeyValuePair<FindKind, Amount> wanted in recipe.Finds)
+            {
+                int count = FindsOf(wanted.Key).Count();
+                if (!wanted.Value.Contains(count))
+                    return $"{count} of {wanted.Key}, not {wanted.Value}";
+            }
+            return null;
+        }
+
+        private string WayToTheBelfry()
+        {
+            if (!walking.ReachesAndReturns(plan.BelfryFloor))
+                return "no way into the Belfry and back";
+            if (recipe.IsFull)
+                foreach (int door in new[] { plan.Belfry.X, plan.Belfry.Right })
+                    if (!walking.ReachesAndReturns(new Spot(door, plan.BelfryFloor.Y)))
+                        return $"no way through the door at column {door}";
+            return null;
+        }
+
+        private string WaysToFinds()
+        {
+            foreach (Find find in plan.Finds)
+                if (find.Kind != FindKind.StreetLamp && find.Kind != FindKind.Hook && !IsAtHand(find))
+                    return $"no way to {find} and back";
+            return null;
+        }
+
+        /// <summary>The walker stands at most one column away, in the same row or the one below, and comes home again.</summary>
+        private bool IsAtHand(Find find)
+        {
+            for (int across = -1; across <= 1; across++)
+                for (int down = 0; down <= 1; down++)
+                    if (walking.ReachesAndReturns(new Spot(find.Spot.X + across, find.Spot.Y - down)))
+                        return true;
+            return false;
+        }
+
+        private string WayToTheStreetLamp()
+        {
+            foreach (Find lamp in FindsOf(FindKind.StreetLamp))
+                if (!SpotsOf(new Area(lamp.Spot.X, lamp.Spot.Y, 1, 1).Around(1)).Any(digging.ReachesAndReturns))
+                    return $"nobody can dig to {lamp} and back";
+            return null;
+        }
+
+        private string BrassNearTheStart()
+        {
+            int near = Spots.Count(spot => world[spot].Kind == BlockKind.BrassOre && FromStart(spot.X) <= recipe.BrassNearColumns);
+            return near >= recipe.BrassNear ? null : $"only {near} brass near the start";
+        }
+
+        private string RubbleOnGround()
+        {
+            foreach (Spot spot in Spots)
+                if (world[spot].Kind == BlockKind.Rubble && !world[new Spot(spot.X, spot.Y - 1)].IsSolid)
+                    return $"nothing under the rubble at {spot}";
+            return null;
+        }
+
+        private string SurfaceLine()
+        {
+            for (int x = 0; x < world.Width; x++)
+                if (!recipe.SurfaceRows.Contains(plan.Surface[x]) || x > 0 && Math.Abs(plan.Surface[x] - plan.Surface[x - 1]) > recipe.SteepestStep)
+                    return $"the ground at column {x} is too high, too low or too steep";
+            return null;
+        }
+
+        private string FlatStart()
+        {
+            for (int x = recipe.StartFlat.Least; x <= recipe.StartFlat.Most; x++)
+            {
+                if (plan.Surface[x] != recipe.FlatRow)
+                    return $"the start is not flat at column {x}";
+                for (int up = 1; up <= recipe.StartSky; up++)
+                    if (world[new Spot(x, recipe.FlatRow + up)].IsSolid)
+                        return $"something solid over the start, at column {x}";
+            }
+            return null;
+        }
+
+        private string BelfryAsDrawn()
+        {
+            Area belfry = plan.Belfry;
+            foreach (Spot spot in SpotsOf(new Area(belfry.X, belfry.Y, BelfryDrawing.Width, BelfryDrawing.Height)))
+            {
+                Block block = world[spot];
+                char found = block.Kind == BlockKind.Frame ? '='
+                    : block.Shape == BlockShape.Platform ? '-'
+                    : block.Kind != BlockKind.None ? '?'
+                    : FindsOf(FindKind.Hook).Any(hook => hook.Spot == spot) ? 'o' : '.';
+                if (found != BelfryDrawing.At(spot.X - belfry.X, spot.Y - belfry.Y))
+                    return $"the Belfry is not as drawn at {spot}";
+            }
+            int wall = belfry.X > plan.Start.X ? belfry.X - plan.Start.X : plan.Start.X - belfry.Right;
+            return belfry.Y == recipe.FlatRow - 1 && recipe.BelfryFromStart.Contains(wall) ? null : $"the Belfry stands {wall} from the start";
+        }
+
+        private string HardGroundOnlyBelow()
+        {
+            foreach (Spot spot in Spots)
+                if (spot.Y > recipe.HardBandRows.Most && (world[spot].Kind == BlockKind.HardStone || world[spot].Kind == BlockKind.ColdIronOre))
+                    return $"hard ground at {spot}";
+            return null;
+        }
+
+        private string OreAmounts()
+        {
+            int brass = Spots.Count(spot => world[spot].Kind == BlockKind.BrassOre);
+            int iron = Spots.Count(spot => world[spot].Kind == BlockKind.ColdIronOre);
+            return recipe.Brass.Contains(brass) && recipe.ColdIron.Contains(iron) ? null : $"{brass} brass and {iron} cold iron";
+        }
+
+        private string ChamberSizes()
+        {
+            int wanted = 2 * recipe.SlotColumns - 2;
+            if (OpenChambers.Count() != wanted)
+                return $"{OpenChambers.Count()} chambers, not {wanted}";
+            foreach (Chamber chamber in OpenChambers)
+            {
+                Area inside = chamber.Inside;
+                int slot = recipe.FirstSlot + chamber.Slot * recipe.SlotWidth;
+                Amount rows = chamber.IsUpper ? recipe.UpperRows : recipe.LowerRows;
+                if (!recipe.ChamberWidth.Contains(inside.Width) || !recipe.ChamberHeight.Contains(inside.Height)
+                    || inside.X < slot + recipe.SlotMargin || inside.Right >= slot + recipe.SlotWidth - recipe.SlotMargin
+                    || inside.Y < rows.Least || inside.Top > rows.Most)
+                    return $"the chamber {inside} has a wrong size or place";
+            }
+            return null;
+        }
+
+        private string WaysToFloorsAndLedges()
+        {
+            foreach (Chamber chamber in plan.Chambers)
+                foreach (Area floor in chamber.Ledges.Append(new Area(chamber.Inside.X, chamber.Floor - 1, chamber.Inside.Width, 1)))
+                    foreach (Spot spot in SpotsOf(floor))
+                        if (!walking.ReachesAndReturns(new Spot(spot.X, spot.Y + 1)))
+                            return $"no way to stand on {spot} and back";
+            return null;
+        }
+
+        private string RoofsOfChambers()
+        {
+            foreach (Chamber chamber in plan.Chambers)
+                foreach (Spot spot in SpotsOf(new Area(chamber.Inside.X, chamber.Inside.Top + 1, chamber.Inside.Width, 2)))
+                    if (world[spot].Kind != BlockKind.Stone && !plan.Ways.Exists(way => way.Space.Contains(spot)))
+                        return $"the roof over {chamber.Inside} is not whole at {spot}";
+            return null;
+        }
+
+        private string FirstThingsNear()
+        {
+            int Near(FindKind kind) => FindsOf(kind).Where(find => FromStart(find.Spot.X) <= recipe.NearColumns && IsAtHand(find)).Sum(find => find.Size);
+            int timber = Near(FindKind.Tree), heaps = Near(FindKind.ScrapHeap), glowbuds = Near(FindKind.Glowbud);
+            return timber >= recipe.TreeCellsNear && heaps >= recipe.HeapsNear && glowbuds >= recipe.GlowbudsNear ? null
+                : $"near the start are only {timber} timber, {heaps} Scrap heaps and {glowbuds} glowbuds";
+        }
+
+        private string EntranceNear()
+        {
+            foreach (Area entrance in plan.Entrances)
+                if (recipe.EntranceFromStart.Contains(FromStart(entrance.X)) && recipe.EntranceFromStart.Contains(FromStart(entrance.Right))
+                    && !SpotsOf(entrance).Any(spot => world[spot].IsSolid))
+                    return null;
+            return "no entrance near the start";
+        }
+
+        private string RoomForMobs()
+        {
+            int stretches = plan.MobStretches.Count(stretch => stretch.Width >= recipe.MobStretchWidth.Least
+                && FromStart(stretch.X) > recipe.MobStretchFromStart && FromStart(stretch.Right) > recipe.MobStretchFromStart
+                && Enumerable.Range(stretch.X, stretch.Width).All(x => plan.Surface[x] == stretch.Y));
+            int beds = plan.SiltBeds.Count(bed => bed.Width >= recipe.SiltWidth.Least && bed.Height >= recipe.SiltDepth
+                && SpotsOf(bed).All(spot => world[spot].Kind == BlockKind.Silt));
+            int pipes = FindsOf(FindKind.PipeMouth).Count();
+            int chambers = plan.Chambers.Count(chamber => FindsOf(FindKind.PipeMouth).Any(pipe => chamber.Inside.Around(1).Contains(pipe.Spot)));
+            return stretches >= recipe.MobStretches && beds >= recipe.SiltBeds.Least
+                && pipes >= recipe.Finds[FindKind.PipeMouth].Least && chambers >= recipe.PipeChambers.Least ? null
+                : $"room for Mobs: {stretches} stretches, {beds} silt beds, {pipes} pipe mouths in {chambers} chambers";
+        }
+
+        private string CutCorners()
+        {
+            foreach (Spot spot in Spots)
+            {
+                Block block = world[spot];
+                if (block.Shape == BlockShape.Platform)
+                    continue;
+                bool mayBeCut = Slopes.IsNatural(block.Kind) && !plan.Reserved.Exists(place => place.Contains(spot));
+                if (block.Shape != (mayBeCut ? Slopes.ShapeAt(world, spot, recipe.FloorSlopes) : BlockShape.Full))
+                    return $"the corner at {spot} is cut wrongly";
+            }
+            return null;
+        }
+    }
+}

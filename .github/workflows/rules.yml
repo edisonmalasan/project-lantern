@@ -32,6 +32,9 @@ jobs:
           dotnet-version: "10.0.x"
       - name: Tests of the game's rules
         run: python3 tools/rules.py
+      - name: A thousand Worlds, each made and checked
+        if: always()
+        run: python3 tools/world.py --check 1 1000
       - name: Checks of the design sheets
         if: always()
         run: |
