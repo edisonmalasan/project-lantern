@@ -99,14 +99,14 @@ By the Game Designer, 2026-12-24. **The rule: a lamp made of the place.** Which 
 | Open sky of the High Spray | Paper lantern | 1 |
 | Lampcap ground | Spore lamp | 5 |
 | Wheelhouse, plain Deep Halls | **Pipe lamp** (1 lamp, 1 lead pipe, 2 oil) | 5 |
-| Cisterns | **Tank lamp** (1 lamp, 2 riveted plates) | 5 |
+| Cisterns | **Cistern lamp** (1 lamp, 2 riveted plates) | 5 |
 | Wave's Foot | Shell and sea glass lamp | 6 |
 | Salt Flats, Salt Galleries | Salt lamp | 6 |
 | Frost Yard · Locked Library | The lamp of Ice furniture · of Library furniture | 6 |
 | Hush, Crumble | **Trouble lamp** (1 lamp, 4 Hush glass or 4 green bronze) | 6 |
 | Hurry | Quick lamp | 7 |
 | Wild Glasshouse · Windy Roofs | The lamp of Living wood furniture · of Roof furniture | 7 |
-| Foundry, plain Low Fires | **Slag lamp** (1 lamp, 2 white slag) | 8 |
+| Foundry, plain Low Fires | **Foundry lamp** (1 lamp, 2 white slag) | 8 |
 | Heartworks · Star Machine | The lamp of Cog furniture · of Planet furniture | 8 |
 
 - **On sick ground** the lamp of the sickness and the lamp of the Biome are both right.
@@ -464,7 +464,7 @@ You turn back only where there is room for you (one free Spot); if there is none
 | **Padded Cart** | Pushes Mobs off the rails and hits them with your weapon's damage. 1 cart, 6 felt, 4 springs; or Click, 25 Mobs' worth | 5 |
 | **Express Cart** | 22 a second. 1 cart, 10 thunder tin | 7 |
 | **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works, 60 Mobs' worth: 1,680 coins | 7 |
-| **Rails** | plain; **buffer** (sends you back); **station** (stops, press to go on); **sprung** (pushes to full speed); **switch** (by wire, or lean with up and down). For two: 2 rails and **1 spring** (buffer), **1 cog** (station), **2 springs and 1 cold iron** (sprung). A switch: 2 rails, 2 cogs, 1 cold iron. All at the Clock Bench; Click sells them too ([prices](crafting-and-home.md#who-sells-what-steps-5-to-8)) | 5, switch 7 |
+| **Rails** | plain; **turn-back** (sends you back); **station** (stops, press to go on); **push** (pushes to full speed); **switch** (by wire, or lean with up and down). For two: 2 plain rails and **1 spring** (turn-back), **1 cog** (station), **2 springs and 1 cold iron** (push). A switch: 2 plain rails, 2 cogs, 1 cold iron. All at the Clock Bench; Click sells them too ([prices](crafting-and-home.md#who-sells-what-steps-5-to-8)) | 5, switch 7 |
 | **Off the end** | You fly on as you came, cart and all, and land on the next rail if one is there, up to 12 Blocks | 5 |
 
 ## 5. Potions, flasks, Lines, and weapons of new kinds

@@ -27,16 +27,21 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: No merge left half done
+        run: "! git grep -nE '^(<<<<<<<|>>>>>>>) ' -- docs game/Assets/Lantern tools .github '*.md'"
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
       - name: Tests of the game's rules
         run: python3 tools/rules.py
+      - name: A thousand Worlds, each made and checked
+        if: always()
+        run: python3 tools/world.py --check 1 1000
       - name: Checks of the design sheets
         if: always()
         run: |
           status=0
-          for check in recipe_check recipe_check_test screens_check screens_check_test places_check places_check_test rooms_check rooms_check_test balance balance_test names_check_test finds_check finds_check_test; do
+          for check in recipe_check recipe_check_test screens_check screens_check_test places_check places_check_test rooms_check rooms_check_test balance balance_test names_check_test finds_check finds_check_test break_rules_test world_test; do
             echo "== $check"
             python3 "tools/$check.py" || status=1
           done

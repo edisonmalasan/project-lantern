@@ -154,15 +154,15 @@ Terraria players found a trick in a fault. Ours is a rule, said out loud, and **
 |---|---|
 | **Polished slope** (polished iron) | Touching it, you slide **downhill**, gaining 40 Blocks a second each second, up to 22 |
 | **Polished flat** | Keeps the speed you have |
-| **Sprung slope** (a slope with a spring clip) | Touching it, you are carried **along the way it rises**, at 18 a second. A thread into the clip turns it on; with none, it is always on |
+| **Push slope** (a slope with a spring clip) | Touching it, you are carried **along the way it rises**, at 18 a second. A thread into the clip turns it on; with none, it is always on |
 
 - It carries players, Mobs, small animals and dropped items.
 - **Jump or dash leaves it** at any moment, keeping the speed.
 - If a Block is in the way you stop against it. No damage.
-- A wall of sprung slopes, left and right in turn, is a lift. A long polished track is a ride home, or a way to drag a Mob into a trap.
+- A wall of push slopes, left and right in turn, is a lift. A long polished track is a ride home, or a way to drag a Mob into a trap.
 - 22 is the dash's speed, which collision must already bear. **Do not raise it without a trial.**
 
-**Tests:** on a 10-long polished slope from rest, the speed at the end is at most 22; a sprung slope under a ceiling stops you below the ceiling; a jump on it leaves it in that tick.
+**Tests:** on a 10-long polished slope from rest, the speed at the end is at most 22; a push slope under a ceiling stops you below the ceiling; a jump on it leaves it in that tick.
 
 ## 5. Shaping, paint and coatings
 
@@ -305,7 +305,7 @@ By the Game Designer, 2026-12-24. **A plain dye:** 1 thread wax and 1 of the thi
 |---|---|
 | **The ball** | A brass button. Set it on a **tee** |
 | **The stroke** | Your blade is the club. Aim for the angle; hold for strength, up to 1 second. Three clubs: **tapper** (rolls), **driver** (far, low), **lifter** (high) |
-| **The ball's path** | Worked out by the Host at 50 steps a second; a bounce keeps half the speed; silt stops it; sprung and polished slopes work on it |
+| **The ball's path** | Worked out by the Host at 50 steps a second; a bounce keeps half the speed; silt stops it; push and polished slopes work on it |
 | **Buttonhole and flag** | The ball must arrive slower than 8 to drop |
 | **Out** | Into liquid or out of the World: back where you struck, 1 stroke more |
 | **Course** | Up to 9 holes, numbered tees and buttonholes; the builder sets each par |
@@ -447,7 +447,7 @@ By the Game Designer, 2026-12-24. **Amounts stand in [the crafting sheet](crafti
 |---|---|
 | Lever, **walker plate** (there: pressure plate), shutter Block, ticker, trip thread, pin, pump, teleport lamps, Clasp, Turncoat, wind machine | Recipes we had |
 | Machine thread, push button, bell chest, Thread spectacles, handful of silt, cage for a small animal, Swapped coating, Finding lamp | New recipes, step 5 |
-| Paw, weight and shot plate, the three eyes, float, plunger, Gem Keyhole, switch clips, home lamps, Fork, Slack clasp, Odd one, Twins, three beads, The Spindle, Tune Jar, polished and sprung slopes, Tall tonic, gardener's sickle, clubs, balls, tees, buttonholes | New recipes, step 7. **All at the Clock Bench,** if they do something when touched |
+| Paw, weight and shot plate, the three eyes, float, plunger, Gem Keyhole, switch clips, home lamps, Fork, Slack clasp, Odd one, Twins, three beads, The Spindle, Tune Jar, polished and push slopes, Tall tonic, gardener's sickle, clubs, balls, tees, buttonholes | New recipes, step 7. **All at the Clock Bench,** if they do something when touched |
 | **Silent Jar** | A Tune Jar held for 3 s where no music plays |
 | **Polished flat** | The hammer turns a polished slope into it. One Block, two shapes |
 | **Trapped versions** (popper mine on a plunger and so on) | The trap, dug up whole |

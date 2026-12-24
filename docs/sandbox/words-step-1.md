@@ -1,6 +1,6 @@
 # The words of step 1
 
-Written 2026-12-24 by the Writer (AI) for tickets [#38 to #56](https://github.com/edisonmalasan/project-lantern/issues/37). Every text a player reads in [step 1](roadmap.md#step-1-in-tickets), each with a key. The names come from [our words](words-and-story.md), the numbers from [the crafting sheet](crafting-and-home.md) and [the first nine weapons](first-weapons.md). **On paper only: nobody has seen these lines on a screen.**
+Written 2026-12-24 by the Writer (AI) for tickets [#38 to #56](https://github.com/edisonmalasan/project-lantern/issues/37). Every text a player reads in [step 1](roadmap.md#step-1-in-tickets), each with a key. The names come from [our words](words-and-story.md), the numbers from [the crafting sheet](crafting-and-home.md) and [the first nine weapons](first-weapons.md). **On paper only: nobody has seen these lines on a screen.** The words of steps 3 to 8 stand in [a sheet of their own](words-later.md).
 
 ## How to use it
 
@@ -275,6 +275,16 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `chest.put_all` | Put all in | `pickup.stored` | {number} {item} into the chest |
 | `chest.take_all` | Take all | `bag.throw_sure` | Throw this away for good? |
 | `chest.not_for_craft` | Do not use for crafting | `bag.throw_yes` | Hold to throw it away |
+
+**The card of a favourite,** added 2026-12-24. New keys only; nothing above has changed.
+
+| Key | Text | When |
+|---|---|---|
+| `bag.favourite.card` | Never sold, never stored, never used to make things. | You mark a thing, or look at a marked one |
+| `bag.favourite.card.do` | You can still place it, eat it or throw it. | Under it |
+| `bag.favourite.off` | Take the mark off | In place of `bag.favourite`, if it has the mark |
+
+"Stored" is said of chests here, as in `pickup.stored`. "Throw" is throwing from the hand; throwing *away* is refused with `refuse.favourite`.
 
 ## 11. Who are you, and where to?
 

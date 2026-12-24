@@ -15,7 +15,24 @@ namespace Lantern.Tests.Rules
         [Test]
         public void ABlockMayStandOnTheFloor([Values] BlockShape shape)
         {
-            Assert.AreEqual(Refusal.None, Place(Floor(), OnTheFloor, shape: shape));
+            Assert.AreEqual(Refusal.None, Place(Floor(), OnTheFloor, BlockKind.Timber, shape));
+        }
+
+        [Test]
+        public void OnlyTimberBecomesAPlatform()
+        {
+            foreach (BlockKind kind in Enum.GetValues(typeof(BlockKind)))
+                Assert.AreEqual(kind == BlockKind.Timber ? Refusal.None : Refusal.CannotBePlaced,
+                    Place(Floor(), OnTheFloor, kind, BlockShape.Platform), kind.ToString());
+        }
+
+        [Test]
+        public void APlatformMayGoWhereSomebodyStandsBecauseEverybodyPassesThroughIt()
+        {
+            var others = new[] { new Body(12.5f, 10.4f, 0.8f, 0.8f) };
+
+            Assert.AreEqual(Refusal.None, Place(Floor(), new Spot(10, 10), BlockKind.Timber, BlockShape.Platform));
+            Assert.AreEqual(Refusal.None, Place(Floor(), OnTheFloor, BlockKind.Timber, BlockShape.Platform, others));
         }
 
         [TestCase(12, 10)]

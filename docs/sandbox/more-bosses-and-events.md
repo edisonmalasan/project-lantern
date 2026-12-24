@@ -48,7 +48,7 @@ By the Game Designer, 2026-12-24. First guesses. **What the boss does with your 
 
 1. **Dig a hole** in natural or placed Blocks: closed at the left, the right and below, open above. 1 to 64 free Spots that touch each other, at most 8 wide and 8 deep.
 2. **Fill it with liquid wax** to the brim, from a bucket.
-3. **Hang a casting wick in it** (5 for 1 great wick, at the Workbench). After 2 seconds the wax has set and stands beside the hole, on the side you stand on.
+3. **Hang a shape wick in it** (5 for 1 great wick, at the Workbench). After 2 seconds the wax has set and stands beside the hole, on the side you stand on.
 
 | The hole is | You get |
 |---|---|
@@ -57,8 +57,8 @@ By the Game Designer, 2026-12-24. First guesses. **What the boss does with your 
 
 | | |
 |---|---|
-| **Cost** | The wax in the hole and 1 casting wick. No candle wax, no timber |
-| **From the bosses** | 25 great wicks for the first win: 125 casts. 8 for each later one |
+| **Cost** | The wax in the hole and 1 shape wick. No candle wax, no timber |
+| **From the bosses** | 25 great wicks for the first win: 125 shapes. 8 for each later one |
 | **If it does not work** | Not full, open at the side, too large or no room beside it: the wick goes back into the bag with a soft *no*, and the first faulty Spot blinks. The wax stays |
 | **Limits** | 40 statues for each player in a World. Not in a boss place |
 | **For the Programmer** | A statue is its width, its height and at most 64 yes or no: 8 bytes and the dye. The Host checks the hole and takes the wax in one step |

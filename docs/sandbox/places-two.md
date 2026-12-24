@@ -137,7 +137,7 @@ With the fifteen we have, these give one of our own for each of the fourteen on 
 
 ## 3. What the World maker must do more
 
-The rules of [the first World maker](first-world-maker.md) stay. A new step takes a **new number** (13 on), so it has its own randomness and old steps do not move. It runs where the column "after" says. **A saved World is never made again;** a later version adds nothing to it except what a boss or Event itself places.
+The rules of [the first World maker](first-world-maker.md) stay. A new step takes a **new number** (13 on), so it has its own randomness and old steps do not move. It runs where the column "after" says. **A saved World is never made again;** a later version adds only what a boss or Event itself places, the places in its kept rectangles, the water in its dry tanks and pools, and [the finds of a layer that wakes later](finds.md#the-two-layers-that-wake-later).
 
 ### Steps
 
@@ -149,10 +149,10 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 |---|---|---|---|---|---|
 | 13 | 2 | Day surface: the recipe for 800 × 240; a plot kept flat for Lost Property; a Resident's buried knock | 7 | – | new |
 | 14 | 3 | Choose the sides (mirror or not) and lay the Biome columns of section 1 | 1 | has them | new |
-| 15 | **3 (was: as built)** | **All five layers' ground:** Roofline, Under-streets, Deep Halls, and also the Low Fires (with the Foundry's ground) and the High Spray (the Windy Roofs' buildings), with every Biome's own ground and caves: Frost Yard, Salt Flats and Galleries, Wave's Foot, Wild Glasshouse, Cisterns, Wheelhouse, Heartworks, Lampcap Green | 2 | has all of it; Mobs and plants start when their version comes | #46 has two layers and one chalk and stone mix |
+| 15 | **3 (was: as built)** | **All five layers' ground:** Roofline, Under-streets, Deep Halls, and also the Low Fires (with the Foundry's ground) and the High Spray (the Windy Roofs' buildings), with every Biome's own ground and caves: Frost Yard, Salt Flats and Galleries, Wave's Foot, Wild Glasshouse, Cisterns, Wheelhouse, Heartworks, Lampcap Green | 2 | has all of it; Mobs and plants start when their version comes, and then the High Spray (step 7) and the Low Fires (step 8) get their pots, chests and flame | #46 has two layers and one chalk and stone mix |
 | 16 | 3 | Keep **every rectangle of section 1**, filled with the ground or air of its place: no ore, find, tank or small Biome inside; a tunnel cut up to its door | 3 | has them | #46 keeps only the Belfry, the start and the houses, and saves no name for a rectangle |
-| 17 | 3 | Small Biomes of step 3, by their counts | 5 | keeps what it has; later small Biomes are **only in a new World** | new |
-| 18 | 3 | Traps | 10 | has them; later kinds only in a new World | new |
+| 17 | 3 | Small Biomes of step 3, by their counts; **the Great Pipe is one of them** | 5 | keeps what it has; later small Biomes are **only in a new World** | new |
+| 18 | 3 | Traps, each only where [its whole size](filling-gaps.md#how-large-everything-is) is free and the way through stays open | 10 | has them; later kinds only in a new World | new |
 | 19 | 3 | One starting patch of the World's sickness, 60 or more from the start | 10 | has it | new |
 | 20 | 3 | **All ores, each in its Biome and depth:** brass, cold iron, blue copper, singing nickel, **clock silver (all of it in the Heartworks until there is a Foundry)**; **700 Blocks of each mined metal** (350 bars). Cold iron: a third under the Sunk Streets, two thirds in the Frost Yard, from the start | 8 | has all of it | #46 lays brass (160 to 192) and cold iron (40 to 55) in one hard band |
 | 21 | **3 (was: 4)** | **All tanks and pool basins, dry,** written in the Plan with the height to fill; sea water's basins marked | 7 | the water version fills them once; what a player built in one stays | #46 has no water or tanks |
@@ -162,10 +162,11 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | 25 | **roots 3; places 8** | Star Machine, towers' mist, Great Clock: kept rectangles. **Twelve veins of silver roots**, 3 Blocks each, in the Wild Glasshouse, 8 or more apart, each with 40 Blocks of root soil round it: an ore, so step 3 | 17 | places are built into their rectangles; the roots are there | new |
 | 26 | 8 | Special and secret seeds change the recipe **before** step 1 | – | a new World by nature | new |
 | 31 | **3 (was: with the Low Fires)** | **Ember ore** ([below](#ember-ore-and-the-twelve-spare-flames)) | 20 | has it | new |
-| 32 | 3 | **Spare flames** of a Small World: 12 in the Roofline, Under-streets and Deep Halls; a 13th and a 14th in Worlds made once the High Spray and the Low Fires have their content | 17 | keeps its 12 | #46 has 1, in the first World |
+| 32 | 3 | **Spare flames** of a Small World: 12 in the Roofline, Under-streets and Deep Halls; a 13th and a 14th in Worlds made once the High Spray and the Low Fires have their content | 17 | keeps its 12, and gets 13 and 14 with that layer's finds | #46 has 1, in the first World |
 | 33 | 3 | **Rare finds, 10, and the second spare wick** ([below](#the-rare-finds)) | 32 | has them | new |
+| 34 | 3 | **Torn holes** in the back walls of natural chambers and caves ([the rule](first-world-maker.md#10-torn-holes-in-the-back-walls)) | 33 | keeps the walls it has | after #59 |
 
-**Built with its boss, so never missing:** every place in section 1's rectangle table. **Only in a new World:** small Biomes of steps after 3 (Drifting Roofs, Buried Pavilion, Courtyard Fountain and the others of later steps), the Tramway, old mains. Nothing on the main road is among them. Their fixed things still turn up in chests nobody has opened ([finds](finds.md)).
+**Built with its boss, so never missing:** every place in section 1's rectangle table. **Only in a new World:** small Biomes of steps after 3 (Drifting Roofs, Buried Pavilion, Courtyard Fountain and the others of later steps), the Tramway, old mains. Nothing on the main road is among them. Their fixed things still turn up, in chests you have not opened: [what an old World lacks](finds.md#what-an-old-world-lacks).
 
 **What is made during play** is not the maker's: the stripe of the Turning Point, Hurry patches, new ores after bosses, spare flames at a Falling Hour. Each has its own test.
 
@@ -181,8 +182,8 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C30 | 3 | Is no sick Spot within 60 of the start, and no trap within 40 of it? |
 | C31 | 3 | Is each ore only in its Biome and depth, at least 700 Blocks of each mined metal? |
 | C32 | 3 | Does surface travel pass every reserved rectangle: a street over it, or a door on each side? |
-| C33 | 4 | After the water has settled, does no pool stand in a doorway or on the way of C04 and C28? |
-| C34 | 4 | Does every pool deeper than 3 have a way out? |
+| C33 | 3 | With every dry tank and basin filled to its height in the Plan, does each hold its water (no open side below that height), and does no pool stand in a doorway or on the way of C04 and C28? |
+| C34 | 3 | Filled the same way, does every pool deeper than 3 have a way out? |
 | C35 | 5 | Can Stopped Hours or Tired Chains be reached, three at least? |
 | C36 | 6 | Has each half of the World its Biomes, and the Library a front door at street level? |
 | C37 | 7 | Is the floor under each boss that wants digging soft as deep as section 1 says? |
@@ -204,7 +205,7 @@ C36, C37, C39 and C42 are asked when the place is built, in a new or an old Worl
 
 ### Ember ore, and the twelve spare flames
 
-**Ember ore.** A Small World has **30 veins of 4 to 6** (about 150 Blocks, so about 300 white slag: two players need about 180 for their gear, and Furnace Cooks drop it too). Rows 8 to 92, veins 8 or more apart, at least 6 in each quarter (500 columns). It is laid in every new World from the day the Low Fires exist, though nobody can dig it before the pick of stage 7: a saved World is never made again.
+**Ember ore.** A Small World has **30 veins of 4 to 6** (about 150 Blocks, so about 300 white slag: two players need about 180 for their gear, and Furnace Cooks drop it too). Rows 8 to 92, veins 8 or more apart, at least 6 in each quarter (500 columns). It is laid in every new World from step 3 (step 31), though nobody can dig it before the pick of stage 7: a saved World is never made again.
 
 **Spare flames: 12, and 2 more later** ([the finds sheet](finds.md); 10 can be used). Flames 1 to 12 stand in the Roofline, the Under-streets and the Deep Halls, which every World has from step 3, so no World is ever short: a saved World is never made again. Columns are those of the table in section 1 and mirror with the World.
 
@@ -314,7 +315,7 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 |---|---|
 | **First chest** of a kind that you open in a World | **Surely** the thing in the table below. If you own it already: the next in its circle ([undo water](gear-and-growing.md#6-undo-water)) that you do not own, or two Tunings to choose from |
 | **Each further one** of that kind, for a "second road" | 1 in 5, with Luck, for the next in the circle, or what [the odds table](filling-gaps.md#3-odds-of-the-second-roads) names. Otherwise an ordinary chest of its layer |
-| **Not before its step** | A World made earlier gives the thing from the chests that nobody has opened yet |
+| **Not before its step** | If the World lacks the place, or you had opened the chest before the game had the thing: [what an old World lacks](finds.md#what-an-old-world-lacks) |
 | **Each player** | has their own contents and their own count |
 
 | Small Biome | Its chest | The first one holds | Source |

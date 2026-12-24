@@ -53,6 +53,74 @@ Health, hits and warnings are in [the Mobs](mobs.md#3-the-first-twenty). Here is
 | 25 | Loose Laundry | 4, floating | Lifts 6 up at 5, then lets go | 2.0 | 10 |
 | 26 | Grit Whirl | 5 | Draws in from 4 around it for 1 s, throws 5 up | 2.0 | 12 |
 
+### How large each is
+
+By the Game Designer, 2026-12-24, for [#48](https://github.com/edisonmalasan/project-lantern/issues/48). First guesses. **The body:** what can be hit and what needs room, in Blocks. The drawing may be a little larger, as yours is.
+
+| # | Mob | Wide | High |
+|---|---|---|---|
+| 1 | Trundler | 1.6 | 1.2 |
+| 2 | Wick Snipper | 1 | 1.6 |
+| 3 | Downpipe | 1 | 1 |
+| 4 | Silt Diver | 1.2 | 1 |
+| 5 | Moth Lamp | 1 | 1.9 |
+| 6 | Button Thief | 1 | 1.2 |
+| 7 | Lost Postman | 1 | 1.8 |
+| 8 | Salvage Crane | 1.8 | 1.6 |
+| 9 | Oiler | 1 | 1.6 |
+| 10 | Stilt Wheel | 1.6 | 2.8 |
+| 11 | Tin Snapper | 1.8 | 0.9 |
+| 12 | Frost Porter | 1.2 | 1.9 |
+| 13 | Angry Gardener | 1.2 | 1.9 |
+| 14 | Kite Warden | 1 | 1.9 |
+| 15 | Gale Coat | 1.6 | 1.9 |
+| 16 | Latecomer | 1 | 1.9 |
+| 17 | Stand-in | 1 | 1.9 |
+| 18 | Hush Figure | 1 | 1.8 |
+| 19 | Humming Top | 1.2 | 1.4 |
+| 20 | Furnace Cook | 1.8 | 1.9 |
+| 21 | Scaler | 1 | 1.6 |
+| 22 | Hinge Hound | 1.8 | 1.2 |
+| 23 | Salt Rake | 1 | 1.6 |
+| 24 | Puddle Jack | 1 | 1.2 |
+| 25 | Loose Laundry | 1.4 | 1.6 |
+| 26 | Grit Whirl | 1.4 | 1.9 |
+
+- **None but the Stilt Wheel is 2 high or more,** so all others follow you through a tunnel 2 high, which is what one swing digs. The Stilt Wheel needs 3.
+- **The Downpipe's body** is what looks out of the mouth. While it is in the pipes it has none: it cannot be hit and takes no room.
+- **The Kite Warden's kite** is 1.6 × 1.6 besides.
+- **Every Mob of section 3,** unless its line says otherwise: swarm 0.7 × 0.7, small 1 × 1, usual 1 × 1.6, large 1.8 × 1.9.
+
+### How far a walking Mob jumps
+
+- **2 up, and across a gap of 2:** two empty columns between two edges, to ground at the same height or lower. **So a ditch 3 wide stops it,** as it stops [the evils](living-world.md#3-spreading-and-cleaning). The Stilt Wheel strides over 4.
+- **In an attack that runs along the ground nothing jumps.** A rushing Trundler rolls over a gap of 1, because it is wider than that, and into any wider one. There its wheels spin as after a wall: 2.4 s. After that it may hop out, if the ditch is not deeper than 2.
+
+### Where and when a new Mob comes
+
+For every Mob that comes by itself. Those of a World Event follow that Event's own numbers, if it has some.
+
+| Word | Means |
+|---|---|
+| **Near a player**, **a friend nearby** | Within 32 across and 20 up or down, middle to middle |
+| **How many** | A Mob counts for **every** player it is near. A new one comes only if it goes over nobody's number, and nobody ever has more than 12 near |
+| **Where** | Off every player's screen with 3 to spare, **and within 24 across and 14 up or down of at least one player.** That is less than "near", so that you meet it, and so that a few steps away do not make room for the next |
+| **The screen**, for this and for taking away | The picture of 25 × 14, moved inside the World at its edges as the camera does. Nobody may see a Mob come or go |
+| **Room** | Its whole body in free Spots, on ground it can stand on. A floating one needs only the free Spots, a swimmer water, a digger loose ground |
+| **How often**, for each player below their number | One every 15 s on the lit surface, 8 s in the Dim or underground, 6 s deep. If no place is found, the next try is 1 s later |
+| **Potions and towns** | Calm: half the number (rounded up) and twice the time. Loud: twice the number, still at most 12, and half the time. [A town](living-world.md#a-town-step-5) of 3 Residents: three times the time |
+| **Stood still** | For 120 s never more than **2 Blocks** from the place where the count began. Whoever gets further away, by themselves or pushed, begins a new count there. Hitting, digging and building do not end it. It counts for each player alone: a friend who walks about still meets Mobs |
+
+- **"Stood still" is one rule for two things:** also for [Mobs beaten by traps or helpers](weapons-and-rarity.md#6-drops) that drop only coins. That is when **all** players near the Mob have stood still.
+- **Why 8 s:** the hunting times in the weapons sheet count on 4 of one kind a minute. At 8 s about 7 come in a minute, of two or three kinds.
+
+### Pipe mouths
+
+- **The mouths of one chamber belong together,** three of them, on whichever side wall they stand. Not a distance: a chamber is 20 to 40 wide, so 12 Blocks would cut most groups in two, and a Downpipe with one mouth has no choice to make. The Plan knows the chambers.
+- **One Downpipe for each group.** It comes into the pipes through a mouth that is off every screen and not within 12 of a lit lamp, under the rules above. Then it may look out of any free mouth of its group, also beside a lamp.
+- **It chooses** the free mouth nearest to the player it is after, if they are within its 12 Blocks, but not the same one twice in a row, unless no other is free. From mouth to mouth it takes the straight distance at 5 a second, 0.5 s at least, and you hear it run.
+- **A Block in the Spot of a mouth shuts it.** With one mouth left it always comes out there. With none left it stays in: after 8 s it has lost interest, and after 30 s off every screen it is gone, as any Mob. In the pipes it counts as off the screen.
+
 ## 3. New ones, step by step
 
 ### Step 2: the Night of Lost Things
@@ -176,7 +244,7 @@ The theatre itself costs 360 coins (60 Mobs' worth of stage 2). **At home a prop
 | Mob | Always | Second thing | Special thing, odds |
 |---|---|---|---|
 | Wax Dipper | Candle wax | Lamp oil | from step 6 on *Butter Dish*, 1 in 50 |
-| Tram Rider | Wheel part | Rail | *Buffers*, 1 in 25 |
+| Tram Rider | Wheel part | Old rail | *Buffers*, 1 in 25 |
 | Strongbox Walker | Cog | Gem | none; five times the coins |
 | Tin Porter | Cog | Button | none |
 | Drops of Drip Night | Candle wax | Lamp oil | none |

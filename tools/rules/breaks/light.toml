@@ -140,8 +140,14 @@ new = 'for (int now = 1; now <= MostStrength; now++)'
 [[break]]
 name = "a switched-off Block is see-through"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = ' || block.IsOff;'
-new = ';'
+old = 'bool open = !block.IsSolid;'
+new = 'bool open = block.Kind == BlockKind.None || block.Shape == BlockShape.Platform;'
+
+[[break]]
+name = "a Platform lets light through"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'bool open = !block.IsSolid;'
+new = 'bool open = !block.CarriesFeet;'
 
 [[break]]
 name = "what glows takes what air takes"
