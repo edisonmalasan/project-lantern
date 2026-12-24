@@ -45,8 +45,8 @@ name = "a thing is left too fast"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = '''
 HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
-                : what == LeftThing.Flame'''
-new = 'HitRefusal refusal = what == LeftThing.Flame'
+                : what != LeftThing.Flame'''
+new = 'HitRefusal refusal = what != LeftThing.Flame'
 
 [[break]]
 name = "a pull-out too fast is served"

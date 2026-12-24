@@ -55,14 +55,18 @@ namespace Lantern.Rules
                         row--;
                 if (row >= highest)
                     break;
-                (float atLeft, float atRight) = Top(world, x, row);
-                strips.AddRange(DangerStrip.Cut(new[]
-                {
-                    new DangerStrip(x, x + 1, atLeft, atRight, atLeft + height, atRight + height)
-                }, Math.Min(from, to), Math.Max(from, to)));
-                level = step > 0 ? atRight : atLeft;
+                DangerStrip over = Over(world, new Spot(x, row), height);
+                strips.AddRange(DangerStrip.Cut(new[] { over }, Math.Min(from, to), Math.Max(from, to)));
+                level = step > 0 ? over.BottomRight : over.BottomLeft;
             }
             return strips;
+        }
+
+        /// <summary>What lies so high on one Block.</summary>
+        public static DangerStrip Over(World world, Spot ground, float height)
+        {
+            (float left, float right) = Top(world, ground.X, ground.Y);
+            return new DangerStrip(ground.X, ground.X + 1, left, right, left + height, right + height);
         }
 
         /// <summary>What a player placed breaks when a boss touches it.</summary>

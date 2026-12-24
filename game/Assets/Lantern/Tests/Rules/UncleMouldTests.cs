@@ -190,6 +190,68 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(Mould(far: 40).Holes);
         }
 
+        // ---- The hole he leaves
+
+        [Test]
+        public void TheHoleHeLeavesDoesNotCountHoweverLargeItIsByNow()
+        {
+            UncleMould Leaving() => UncleMould.Of(world, Place, Grass, From, true, Far, From + 2);
+            Dig(1, 3, 5);
+            Assert.AreEqual((UncleShape.Hill, 0), (Leaving().Shape, Leaving().Holes.Count));
+            Assert.AreEqual(UncleShape.Tower, Mould().Shape);
+
+            // Dug wider, and a tunnel to the next one: all of it is his hole.
+            Dig(4, 3, 5);
+            Dig(7, 2, 1, under: 2);
+            Dig(9, 2, 5);
+            Assert.IsEmpty(Leaving().Holes);
+
+            Dig(12, 2, 5);
+            Assert.AreEqual(AreaOf(12, 2, 5), Leaving().Holes.Single().Area);
+        }
+
+        // A hole that hangs over an edge of his own, with a Block of ground between them, is another one.
+        [Test]
+        public void AHoleOverAnOverhangOfTheOneHeLeavesCounts()
+        {
+            Dig(6, 1, 6);
+            Dig(5, 1, 4, under: 2);
+            Dig(4, 1, 3, under: 3);
+            Dig(3, 2, 2);
+            UncleForm tower = UncleForm.Of(UncleMould.Of(world, Place, Grass, From + 10, false, Far), 0);
+            Assert.AreEqual((UncleShape.Tower, (From + 4, 3, From + 6)), (tower.Shape, tower.Hole));
+
+            UncleMould next = UncleMould.Of(world, Place, Grass, From, true, Far, tower.Leaves);
+            Assert.AreEqual(AreaOf(3, 2, 2), next.Holes.Single().Area);
+        }
+
+        // ---- The heap he is while he sets
+
+        [Test]
+        public void HeSetsAsAHeapOverHisHole()
+        {
+            var green = new UncleGreen(new Area(Place.X - 1, Place.Y, Place.Width + 2, Place.Height), Grass);
+            (float, float, float, float)[] Heaps(float stoppedAt = 0) =>
+                Mould().Heaps(green, stoppedAt).Select(heap => (heap.X, heap.Y, heap.Width, heap.Height)).ToArray();
+
+            CollectionAssert.AreEqual(new[] { (40f, Grass + 2f, 5f, 2f) }, Heaps(40));
+            Dig(2, 2, 5);
+            CollectionAssert.AreEqual(new[] { (From + 3f, Grass + 2f, 5f, 2f) }, Heaps());
+            Dig(4, 3, 5);
+            CollectionAssert.AreEqual(new[] { (From + 4.5f, Grass + 2f, 7f, 2f) }, Heaps());
+        }
+
+        [Test]
+        public void OrAsThreeAndNeverInAWall()
+        {
+            var green = new UncleGreen(new Area(From, 0, 40, 40), Grass);
+            Dig(1, 2, 2);
+            Dig(5, 2, 2);
+            Dig(9, 2, 2);
+            CollectionAssert.AreEqual(new[] { (From + 2.5f, 3f), (From + 6f, 3f), (From + 10f, 3f) },
+                Mould().Heaps(green, 0).Select(heap => (heap.X, heap.Width)));
+        }
+
         // ---- A Block in it
 
         [TestCase(3, 5, UncleShape.Tower)]

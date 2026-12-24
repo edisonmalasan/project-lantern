@@ -55,7 +55,7 @@ namespace Lantern.Rules
         private void BeHit(Asked asked, HurtBy by, double struck)
         {
             Vitals life = asked.Guest.Life;
-            int damage = asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) ? 0 : DamageOf(by, asked.Player);
+            int damage = asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) || IsInside(asked.Player, struck) ? 0 : DamageOf(by, asked.Player);
             // Also if it takes nothing: their own PC has ended their heal.
             bool hurts = life.Hurt(damage, clock, Math.Min(clock, struck));
             if (hurts)

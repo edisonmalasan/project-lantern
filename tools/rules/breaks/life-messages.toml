@@ -54,8 +54,8 @@ new = '''
 [[break]]
 name = "one attack hurts twice"
 file = "game/Assets/Lantern/Rules/WorldHost.Life.cs"
-old = 'asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) ? 0'
-new = 'asked.IsTooFast ? 0'
+old = 'asked.IsTooFast || !asked.Guest.HurtBefore.Add(by) || IsInside(asked.Player, struck) ? 0'
+new = 'asked.IsTooFast || IsInside(asked.Player, struck) ? 0'
 
 [[break]]
 name = "hits may come as fast as they like"

@@ -36,10 +36,16 @@ namespace Lantern.Rules
         /// <summary>A player put a Block in it. What was never dug out is no notch.</summary>
         public readonly bool HasNotch;
 
-        internal UncleHole(Area area, int free, bool hasNotch)
+        /// <summary>The first column where his water comes in, and every Spot it reaches.</summary>
+        internal int Mouth { get; }
+        internal IReadOnlyCollection<Spot> Water { get; }
+
+        internal UncleHole(Area area, int mouth, IReadOnlyCollection<Spot> water, bool hasNotch)
         {
+            Mouth = mouth;
+            Water = water;
             Area = area;
-            IsNeat = 3 * free >= 2 * area.Width * area.Height;
+            IsNeat = 3 * water.Count >= 2 * area.Width * area.Height;
             HasNotch = hasNotch;
         }
 
@@ -88,13 +94,29 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// place: his green, whose columns no hole goes beyond. grass: the row of its highest Blocks. from: the first column
-        /// that the wave runs over, and far: how many columns it runs, with that one.
+        /// The heap he is over his hole while he sets, or three of them: what can be hit, and where the bulge is. Without a
+        /// hole he lies where the wave stopped.
         /// </summary>
-        public static UncleMould Of(World world, Area place, int grass, int from, bool right, int far)
+        public IReadOnlyList<Body> Heaps(UncleGreen green, float stoppedAt)
+        {
+            Body Heap(float x, float wide) => new Body(green.AtMost(x, wide), green.Floor + Uncle.HeapHigh / 2f, wide, Uncle.HeapHigh);
+            if (Holes.Count == 0)
+                return new[] { Heap(stoppedAt, Uncle.HeapLeast) };
+            return Holes.Select(hole => Heap(hole.Area.X + hole.Area.Width / 2f,
+                Shape == UncleShape.Three ? Uncle.LittleSize : Math.Max(Uncle.HeapLeast, hole.Area.Width + Uncle.HeapWider))).ToList();
+        }
+
+        /// <summary>
+        /// place: his green, whose columns no hole goes beyond. grass: the row of its highest Blocks. from: the first column
+        /// that the wave runs over, and far: how many columns it runs, with that one. leaves: the mouth of the hole he stood
+        /// in until now. All that his water reaches from there does not count, however large it is by now.
+        /// </summary>
+        public static UncleMould Of(World world, Area place, int grass, int from, bool right, int far, int? leaves = null)
         {
             var holes = new List<UncleHole>();
             var seen = new HashSet<Spot>();
+            if (leaves is int mouth)
+                HoleAt(world, place, new Spot(mouth, grass), seen);
             for (int gone = 0; gone < far && holes.Count < 3; gone++)
                 if (HoleAt(world, place, new Spot(right ? from + gone : from - gone, grass), seen) is UncleHole hole)
                     holes.Add(hole);
@@ -117,13 +139,14 @@ namespace Lantern.Rules
 
             if (!IsFree(mouth) || !seen.Add(mouth))
                 return null;
-            int left = mouth.X, right = mouth.X, bottom = mouth.Y, free = 0;
+            int left = mouth.X, right = mouth.X, bottom = mouth.Y;
+            var water = new List<Spot>();
             var next = new Queue<Spot>();
             next.Enqueue(mouth);
             while (next.Count > 0)
             {
                 Spot at = next.Dequeue();
-                free++;
+                water.Add(at);
                 left = Math.Min(left, at.X);
                 right = Math.Max(right, at.X);
                 bottom = Math.Min(bottom, at.Y);
@@ -134,7 +157,7 @@ namespace Lantern.Rules
 
             var area = new Area(left, bottom, right - left + 1, mouth.Y - bottom + 1);
             bool isHole = area.Width >= UncleHole.Least && area.Height >= UncleHole.Least;
-            return isHole ? new UncleHole(area, free, HasBlockPutIn(world, area)) : null;
+            return isHole ? new UncleHole(area, mouth.X, water, HasBlockPutIn(world, area)) : null;
         }
 
         private static bool HasBlockPutIn(World world, Area area)

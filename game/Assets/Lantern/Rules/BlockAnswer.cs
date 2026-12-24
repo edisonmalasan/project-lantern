@@ -21,8 +21,8 @@ namespace Lantern.Rules
         private readonly IReadOnlyList<Drop> drops;
 
         /// <summary>
-        /// Only on the Host, and only if it was given the loose Items: what lies there now. The Block first, then the
-        /// objects that lost their hold by it.
+        /// Only on the Host, and only if it was given the loose Items: what lies there now. The Block first, unless it gives
+        /// nothing, then the objects that lost their hold by it.
         /// </summary>
         public IReadOnlyList<Drop> Drops => drops ?? Array.Empty<Drop>();
 

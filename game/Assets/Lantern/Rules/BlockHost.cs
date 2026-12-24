@@ -22,6 +22,9 @@ namespace Lantern.Rules
         /// </summary>
         internal const float Behind = 3f;
 
+        /// <summary>Where natural ground gives nothing when it is dug, because it will be there again: see BossGround.</summary>
+        internal Predicate<Spot> IsLent { get; set; } = spot => false;
+
         /// <summary>isProtected names Spots that must stay as they are, such as those under a chest.</summary>
         public BlockHost(World world, Predicate<Spot> isProtected = null)
         {
@@ -61,7 +64,9 @@ namespace Lantern.Rules
 
         private List<Drop> DropsOf(Spot spot, Block dug)
         {
-            var drops = new List<Drop> { new Drop(loose.Add(Item.Dug(dug), spot), spot) };
+            var drops = new List<Drop>();
+            if (dug.IsPlaced || !IsLent(spot))
+                drops.Add(new Drop(loose.Add(Item.Dug(dug), spot), spot));
             drops.AddRange(objects.LetGo(spot, loose));
             return drops;
         }

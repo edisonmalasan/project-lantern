@@ -163,7 +163,7 @@ namespace Lantern.Rules
             this.loose = loose ?? throw new ArgumentNullException(nameof(loose));
             this.visits = visits ?? throw new ArgumentNullException(nameof(visits));
             this.lamps = lamps ?? new LastLamps();
-            blocks = new BlockHost(world, objects, loose);
+            blocks = new BlockHost(world, objects, loose) { IsLent = IsLent };
             things = new ObjectHost(objects, loose);
             threadTuning = threads ?? new ThreadTuning();
             threadsOnBlocks = new ThreadHost(world, threadTuning);
@@ -277,6 +277,7 @@ namespace Lantern.Rules
             if (now > clock)
                 clock = now;
             // Before the Chunks: so whatever comes after one is newer than it.
+            GroundGoesBack();
             TellLoose();
             EndThreadsOnWhatIsGone();
             TakeOldCoins();
@@ -700,19 +701,20 @@ namespace Lantern.Rules
             double takes = (Digging.SecondsFor(world[spot], pick, MostFaster) ?? 0) / MostInASwing;
             BlockAnswer answer = asked.IsTooFast || takes > asked.Guest.Digging
                 ? new BlockAnswer(asked.Number, spot, Refusal.TooFast, world[spot])
+                : IsKept(spot) ? new BlockAnswer(asked.Number, spot, Refusal.Protected, world[spot])
                 : blocks.Decide(asked.Player, BlockRequest.Dig(asked.Number, spot, asked.There.X, asked.There.Y, pick, saw),
                     asked.Seen, OthersThan(asked.Guest));
             if (answer.Refusal == Refusal.None)
                 asked.Guest.Digging -= takes;
             Tell(asked.Guest, answer);
-            // The first is the Block itself, the others are objects that lost their hold.
-            foreach (Chunk chunk in answer.Drops.Skip(1).Select(drop => Chunk.Of(drop.Spot)).Distinct())
+            // All but the Block itself are objects that lost their hold.
+            foreach (Chunk chunk in answer.Drops.Where(drop => drop.Spot != spot).Select(drop => Chunk.Of(drop.Spot)).Distinct())
                 TellObjects(chunk);
         }
 
         private void Place(Asked asked, Spot spot, BlockShape shape, int place, Thing thing)
         {
-            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : MayUse(asked.Bag, place, thing, shape);
+            Refusal refusal = asked.IsTooFast ? Refusal.TooFast : IsKept(spot) ? Refusal.Protected : MayUse(asked.Bag, place, thing, shape);
             BlockAnswer answer = refusal == Refusal.None
                 ? blocks.Decide(asked.Player, BlockRequest.Place(asked.Number, spot, asked.There.X, asked.There.Y, Item.Of(thing.Kind).Block, shape),
                     asked.Seen, OthersThan(asked.Guest))
@@ -738,12 +740,19 @@ namespace Lantern.Rules
 
         private IEnumerable<Body> OthersThan(Guest guest) =>
             // A Ghost is in nobody's way.
-            Everybody().Where(other => other != guest && other.Stands && other.Seen != null).Select(other => other.Seen.Value).Concat(Mobs);
+            Everybody().Where(other => other != guest && other.Stands && other.Seen != null).Select(other => other.Seen.Value).Concat(Mobs)
+                .Concat(bosses.Values.SelectMany(boss => boss.Fills));
 
         // ---- Objects, chests, the bag and crafting: their PC shows nothing of it before the Host has said so
 
         private void UseObject(Asked asked, ObjectRequest request)
         {
+            if (request.What == ObjectRequest.Wish.Place && request.Thing != null && ObjectType.Of(request.Thing.Kind) is ObjectType type
+                && WorldObject.SpotsOf(request.Spot, type.Width, type.Height).Any(IsKept))
+            {
+                Finish(asked, Refusal.Protected);
+                return;
+            }
             // Of a door or a wide thing they may have named any Spot. It belongs to the Chunk of its lowest left one.
             Spot spot = objects[request.Spot]?.Spot ?? request.Spot;
             ObjectAnswer answer = things.Decide(asked.Player, request, asked.Seen, OthersThan(asked.Guest), asked.Bag, asked.Guest.Who.Id);

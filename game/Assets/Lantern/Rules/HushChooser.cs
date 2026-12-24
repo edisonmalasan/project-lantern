@@ -36,23 +36,20 @@ namespace Lantern.Rules
     public sealed class HushChooser
     {
         private readonly HushHall hall;
-        private readonly Func<int, int> draw;
-        private HushMove? last, beforeLast;
-        private int lastTarget = int.MinValue;
+        private readonly BossTurns turns;
         private double snareFrom;
 
         /// <summary>Given n, draw gives a whole number from 0 to n - 1.</summary>
         public HushChooser(HushHall hall, Func<int, int> draw)
         {
             this.hall = hall;
-            this.draw = draw;
+            turns = new BossTurns(draw);
         }
 
         /// <summary>A fight begins: nothing of the last one counts.</summary>
         public void Begin(double now)
         {
-            last = beforeLast = null;
-            lastTarget = int.MinValue;
+            turns.Forget();
             snareFrom = now + Hush.FirstSnare;
         }
 
@@ -69,28 +66,21 @@ namespace Lantern.Rules
             HushMove move = standing.Exists(player => hall.IsInDoorway(player.Body))
                 ? HushMove.Toll
                 : Any(isClapperBroken, now >= snareFrom && standing.Count >= 2 && !players.Any(player => player.IsDown));
-            beforeLast = last;
-            last = move;
+            turns.Did((int)move);
             if (move == HushMove.Snare)
                 snareFrom = now + Hush.SnareAgainAfter;
 
-            // Everybody in turn, by their numbers.
-            standing.Sort((one, other) => one.Id.CompareTo(other.Id));
-            int next = standing.FindIndex(player => player.Id > lastTarget);
-            lastTarget = standing[Math.Max(next, 0)].Id;
-            return (move, lastTarget);
+            return (move, turns.Next(standing.Select(player => player.Id)));
         }
 
         private HushMove Any(bool isClapperBroken, bool maySnare)
         {
-            var allowed = new List<HushMove> { HushMove.Slam, HushMove.Sweep };
+            var allowed = new List<int> { (int)HushMove.Slam, (int)HushMove.Sweep };
             if (!isClapperBroken)
-                allowed.Add(HushMove.Toll);
+                allowed.Add((int)HushMove.Toll);
             if (maySnare)
-                allowed.Add(HushMove.Snare);
-            if (last == beforeLast && last is HushMove twice)
-                allowed.Remove(twice);
-            return allowed[draw(allowed.Count)];
+                allowed.Add((int)HushMove.Snare);
+            return (HushMove)turns.Any(allowed.ToArray());
         }
     }
 }

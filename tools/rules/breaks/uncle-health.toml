@@ -1,0 +1,484 @@
+# Great-Uncle Gulp's health, and how things are pulled out of him (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "alone and with friends he has the same health"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'Full = Boss.HealthFor(Uncle.Health, players);'
+new = 'Full = Uncle.Health;'
+
+[[break]]
+name = "alone and with friends he has the same back"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'back = Boss.HealthFor(Uncle.SucksBack, players);'
+new = 'back = Uncle.SucksBack;'
+
+[[break]]
+name = "below half a mark late"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'marks >= 2'
+new = 'marks >= 3'
+
+[[break]]
+name = "a wave has a bulge"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isBulging && !isWave && holder'
+new = 'isBulging && holder'
+
+[[break]]
+name = "always the cart"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '? LastOut + 1 :'
+new = '? UncleThing.HayCart :'
+
+[[break]]
+name = "a wave can be pulled at"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            isWave = true;
+'''
+new = ''
+
+[[break]]
+name = "threads hold a wave"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            isWave = true;
+            threads = 0;
+            pulled = 0;'''
+new = '''            isWave = true;
+            threads = 0;'''
+
+[[break]]
+name = "the setting stays long"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            pulled = 0;
+            Sets = Uncle.Sets;'''
+new = '            pulled = 0;'
+
+[[break]]
+name = "the three never run together"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            Sets = Uncle.Sets;
+            RunsTogether();'''
+new = '            Sets = Uncle.Sets;'
+
+[[break]]
+name = "the wave never stops"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'public void Stops() => isWave = false;'
+new = 'public void Stops() { }'
+
+[[break]]
+name = "each of three has all"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '(health + Uncle.LittleOnes - 1 - body) / Uncle.LittleOnes'
+new = 'health'
+
+[[break]]
+name = "a rest of his health is lost"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '(health + Uncle.LittleOnes - 1 - body) / Uncle.LittleOnes'
+new = 'health / Uncle.LittleOnes'
+
+[[break]]
+name = "one without health comes out"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''                if (each[body] > 0)
+'''
+new = ''
+
+[[break]]
+name = "a little one may have all his health back"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'each.Count == 1 ? Full : body.Value'
+new = 'Full'
+
+[[break]]
+name = "after a Pour he gets nothing back"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'each.Count == 1 ? Full : body.Value'
+new = 'body.Value'
+
+[[break]]
+name = "the thing stays with the same number"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''each.Count == 1 ? Full : body.Value;
+            holder = TheOnly();'''
+new = '''each.Count == 1 ? Full : body.Value;
+            holder ??= TheOnly();'''
+
+[[break]]
+name = "whoever is down pulls and counts"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'players.Where(player => !player.IsDown).ToList()'
+new = 'players.ToList()'
+
+[[break]]
+name = "nobody is ever alone"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isAlone = standing.Count == 1;'
+new = 'isAlone = false;'
+
+[[break]]
+name = "double blows for ever"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'doubleFor = Math.Max(0, doubleFor - seconds);'
+new = ''
+
+[[break]]
+name = "his times run on in a wave"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'if (isWave || Health == 0'
+new = 'if (Health == 0'
+
+[[break]]
+name = "a thing bulges out of a beaten one"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'if (isWave || Health == 0 || marks'
+new = 'if (isWave || marks'
+
+[[break]]
+name = "things without a mark"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = ' || marks <= ThingsOut)'
+new = ' || ThingsOut == 3)'
+
+[[break]]
+name = "the first of three has the thing"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'holder = UncleChooser.Nearest(bodies, standing).Body;'
+new = 'holder = left.Keys.Min();'
+
+[[break]]
+name = "the nearest anew in every step"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            if (holder == null)
+'''
+new = '''            if (true)
+'''
+
+[[break]]
+name = "no waiting for the next"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''                if (waits > 0)
+                    return UncleNews.None;
+'''
+new = ''
+
+[[break]]
+name = "it bulges out for a moment"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'staysFor = Uncle.Bulges;'
+new = ''
+
+[[break]]
+name = "letting go keeps the pull"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''                pulled = 0;
+                staysFor -= seconds;'''
+new = '                staysFor -= seconds;'
+
+[[break]]
+name = "he never sucks it in"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'staysFor -= seconds;'
+new = ''
+
+[[break]]
+name = "his 8 s run on under a thread"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            threads = held;
+            if (threads == 0)'''
+new = '''            threads = held;
+            if (threads > 0) staysFor -= seconds;
+            if (threads == 0 || staysFor <= 0)'''
+
+[[break]]
+name = "a held bulge makes no longer setting"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'Sets = Uncle.SetsHeld;'
+new = ''
+
+[[break]]
+name = "a dead body can be hurt"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            if (!left.ContainsKey(body))
+                return UncleNews.None;'''
+new = '''            if (!left.ContainsKey(body))
+                left[body] = 0;'''
+
+[[break]]
+name = "a bulge that is none counts"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isOnBulge &= Bulge != UncleThing.None && body == holder;'
+new = 'isOnBulge &= body == holder;'
+
+[[break]]
+name = "no double blows alone"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'if (doubleFor > 0 || isOnBulge && threads > 0)'
+new = 'if (isOnBulge && threads > 0)'
+
+[[break]]
+name = "no double blows on the bulge"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'if (doubleFor > 0 || isOnBulge && threads > 0)'
+new = 'if (doubleFor > 0)'
+
+[[break]]
+name = "double blows anywhere while a thread holds"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isOnBulge && threads > 0)'
+new = 'threads > 0)'
+
+[[break]]
+name = "double blows without a thread"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isOnBulge && threads > 0)'
+new = 'isOnBulge)'
+
+[[break]]
+name = "more is lost than one has"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            if (isGone)
+                left.Remove(body);'''
+new = ''
+
+[[break]]
+name = "nobody hears that he is beaten"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            if (Health == 0)
+                return UncleNews.Beaten;'''
+new = ''
+
+[[break]]
+name = "one mark for each blow"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'while (marks < Uncle.Things && Health'
+new = 'if (marks < Uncle.Things && Health'
+
+[[break]]
+name = "a mark just missed"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '<= Full * (Uncle.Things - marks)'
+new = '< Full * (Uncle.Things - marks)'
+
+[[break]]
+name = "hits count with friends too"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'if (isOnBulge && isAlone)'
+new = 'if (isOnBulge)'
+
+[[break]]
+name = "every hit counts for the bulge"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'if (isOnBulge && isAlone)'
+new = 'if (isAlone)'
+
+[[break]]
+name = "beaten, that one keeps the thing"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isGone && body == holder || hits == Uncle.HitsOut'
+new = 'hits == Uncle.HitsOut'
+
+[[break]]
+name = "any beaten little one had it"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isGone && body == holder ||'
+new = 'isGone ||'
+
+[[break]]
+name = "hits bring nothing out"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = ' || hits == Uncle.HitsOut ?'
+new = ' ?'
+
+[[break]]
+name = "alone it goes as fast"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isAlone ? Uncle.PullAlone : threads'
+new = 'threads'
+
+[[break]]
+name = "two threads are no faster"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'threads > 1 ? Uncle.PullByTwo : Uncle.Pull'
+new = 'Uncle.Pull'
+
+[[break]]
+name = "a third thread slows it"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'threads > 1 ?'
+new = 'threads == 2 ?'
+
+[[break]]
+name = "a tower holds it as fast"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'shape == UncleShape.Tower ? Uncle.TowerFaster : 1'
+new = '1'
+
+[[break]]
+name = "sucked in it comes at once"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'waits = Uncle.BulgesAgain;'
+new = ''
+
+[[break]]
+name = "sucked in the hits stay"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            waits = Uncle.BulgesAgain;
+            hits = 0;'''
+new = '            waits = Uncle.BulgesAgain;'
+
+[[break]]
+name = "he has health back each time"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'if (!hadHealthBack)'
+new = 'if (true)'
+
+[[break]]
+name = "more back than he may have"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'Math.Min(most[body], left[body] + back)'
+new = 'left[body] + back'
+
+[[break]]
+name = "health back for the first thing only"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isBulging = hadHealthBack = false;'
+new = 'isBulging = false;'
+
+[[break]]
+name = "the next comes at once"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'waits = marks > ThingsOut ? Uncle.BulgesNext : 0;'
+new = 'waits = 0;'
+
+[[break]]
+name = "the next always waits"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'waits = marks > ThingsOut ? Uncle.BulgesNext : 0;'
+new = 'waits = Uncle.BulgesNext;'
+
+[[break]]
+name = "the next is pulled already"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            threads = hits = 0;
+            pulled = 0;'''
+new = '            threads = hits = 0;'
+
+[[break]]
+name = "the old threads hold the next"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'threads = hits = 0;'
+new = 'hits = 0;'
+
+[[break]]
+name = "the old threads hold after a Pour"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            isWave = true;
+            threads = 0;'''
+new = '            isWave = true;'
+
+[[break]]
+name = "hits stay for the next"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'threads = hits = 0;'
+new = 'threads = 0;'
+
+[[break]]
+name = "double blows with a friend"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''            if (isAlone)
+                doubleFor'''
+new = '            doubleFor'
+
+[[break]]
+name = "a pull takes longer"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'Pull = 1.5f'
+new = 'Pull = 1.6f'
+
+[[break]]
+name = "two pull slower"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'PullByTwo = 0.8f'
+new = 'PullByTwo = 0.9f'
+
+[[break]]
+name = "alone it takes longer"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'PullAlone = 3'
+new = 'PullAlone = 4'
+
+[[break]]
+name = "it bulges longer"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'Bulges = 8'
+new = 'Bulges = 9'
+
+[[break]]
+name = "it comes again later"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'BulgesAgain = 10'
+new = 'BulgesAgain = 11'
+
+[[break]]
+name = "the next comes later"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'BulgesNext = 3'
+new = 'BulgesNext = 4'
+
+[[break]]
+name = "he has more back"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'SucksBack = 40'
+new = 'SucksBack = 50'
+
+[[break]]
+name = "six hits"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'HitsOut = 5'
+new = 'HitsOut = 6'
+
+[[break]]
+name = "double for longer"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'DoubleAlone = 2'
+new = 'DoubleAlone = 3'
+
+[[break]]
+name = "a bulge that nobody has"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '&& !isWave && holder != null ?'
+new = '&& !isWave ?'
+
+[[break]]
+name = "nobody has it when he is one"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''holder = TheOnly();
+        }
+
+'''
+new = '''holder = null;
+        }
+
+'''
+
+[[break]]
+name = "the last of three has the next thing only once somebody stands"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = '''holder = TheOnly();
+            threads'''
+new = '''holder = null;
+            threads'''
+
+[[break]]
+name = "the first of what is left has it"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'left.Count == 1 ? left.Keys.First() : (int?)null'
+new = 'left.Keys.First()'
+
+[[break]]
+name = "the bulge is on each of the three"
+file = "game/Assets/Lantern/Rules/UncleHealth.cs"
+old = 'isOnBulge &= Bulge != UncleThing.None && body == holder;'
+new = 'isOnBulge &= Bulge != UncleThing.None;'

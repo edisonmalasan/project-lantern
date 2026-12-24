@@ -130,7 +130,7 @@ namespace Lantern.Rules
     /// <summary>Why nobody is snared any longer. The numbers are sent: never change one.</summary>
     public enum SnareEnd : byte
     {
-        /// <summary>A friend helped them out.</summary>
+        /// <summary>A friend helped them out, or they jumped: then they freed themselves.</summary>
         Freed = 1,
         /// <summary>Nobody came in time.</summary>
         TimeUp = 2,

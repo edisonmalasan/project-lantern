@@ -4,12 +4,15 @@ using System.Linq;
 
 namespace Lantern.Rules
 {
-    // What everybody must know of bosses. The boss's own code decides, such as HushFight and HushChooser, and says it here
+    // What everybody must know of bosses. The boss's own code decides, such as BossFight and HushChooser, and says it here
     // once. Every PC plays it by itself, and sees whether its own player is hit.
     public sealed partial class WorldHost
     {
         // So often is the health alone told, in seconds.
         private const double BossHealthEvery = 0.1;
+
+        // So often does ground that is still waiting look whether it can go back.
+        private const double GroundEvery = 0.25;
 
         private sealed class BossThere
         {
@@ -20,12 +23,16 @@ namespace Lantern.Rules
             // The waves or rings of that attack that were shoved away.
             public readonly HashSet<int> GoneParts = new HashSet<int>();
             public BossSnare? Snare;
+            public Body[] Fills = { };
+            public Area[] Keeps = { };
+            public BossGround Ground;
             // How often friends have hit it.
             public int SnareHits;
         }
 
         private readonly Dictionary<int, BossThere> bosses = new Dictionary<int, BossThere>();
         private int lastAttack;
+        private double groundNext;
 
         /// <summary>
         /// Who is no longer snared by which boss, why, and who freed them, if somebody did.
@@ -49,6 +56,7 @@ namespace Lantern.Rules
             there.Now = now;
             if (now.Phase != BossPhase.Fighting)
             {
+                there.Fills = new Body[0];
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
                 Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
@@ -78,6 +86,40 @@ namespace Lantern.Rules
         }
 
         /// <summary>
+        /// Nobody can put a solid Block or a door into these places while it fights, until this is said anew. Platforms, which
+        /// everybody passes through, and digging go on.
+        /// </summary>
+        public void BossFills(int boss, params Area[] places) => Fighting(boss).Fills =
+            places.Select(place => new Body(place.X + place.Width / 2f, place.Y + place.Height / 2f, place.Width, place.Height)).ToArray();
+
+        /// <summary>
+        /// While this boss does not fight, nobody can dig in these places, nor put a Block or an object there. For a boss that
+        /// was set already.
+        /// </summary>
+        public void BossKeeps(int boss, params Area[] places) => There(boss).Keeps = places;
+
+        /// <summary>
+        /// It wakes in open land: say so just before SetBoss says that it fights. When it does not fight any longer, all the
+        /// ground of this place goes back to how it is now; until then natural ground gives nothing there.
+        /// </summary>
+        public void BossFightsOn(int boss, Area ground)
+        {
+            BossThere there = There(boss);
+            there.Ground ??= new BossGround(world, objects, loose, ground);
+            there.Ground.Remember();
+        }
+
+        /// <summary>
+        /// The World is being closed: all the ground of bosses goes back now, whoever stands there and
+        /// whatever lies there. Before the last save.
+        /// </summary>
+        public void GroundGoesBackNow()
+        {
+            foreach (BossThere there in bosses.Values)
+                GoesBack(there, new Body[0], isClosing: true);
+        }
+
+        /// <summary>
         /// A Ghost shoved one wave or ring of the attack away. False if it is gone already, or that attack is over.
         /// </summary>
         public bool BossPartGone(int boss, int attack, int part)
@@ -96,13 +138,13 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// This player is held fast from now on, until a friend taps the thread on them, or EndSnare. False if they are not
-        /// here, or this boss holds somebody already.
+        /// This player is held fast from now on, until a friend taps the thread on them, they fall, or EndSnare. False if they
+        /// do not stand here, or this boss holds somebody already.
         /// </summary>
         public bool Snare(int boss, int player)
         {
             BossThere there = Fighting(boss);
-            if (there.Snare != null || !IsIn(player))
+            if (there.Snare != null || !guests.TryGetValue(player, out Guest guest) || !guest.Stands)
                 return false;
             there.Snare = new BossSnare(player, clock);
             there.SnareHits = 0;
@@ -130,14 +172,41 @@ namespace Lantern.Rules
         /// <summary>For the line after a lost fight. Once.</summary>
         public void BossLost(int boss, BossLoss loss)
         {
-            if (!bosses.ContainsKey(boss))
-                throw new InvalidOperationException("There is no such boss.");
+            There(boss);
             TellEverybody(Messages.Write(MessageKind.BossLost, writer =>
             {
                 writer.Write((ushort)boss);
                 Messages.Write(writer, loss);
             }));
         }
+
+        // What the bosses who do not fight have to say to the ground. Nobody has to be asked twice in a moment.
+        private void GroundGoesBack()
+        {
+            if (clock < groundNext)
+                return;
+            groundNext = clock + GroundEvery;
+            foreach (BossThere there in bosses.Values.Where(there => there.Now.Phase != BossPhase.Fighting))
+                GoesBack(there, Everybody().Where(guest => guest.Stands && guest.Seen != null).Select(guest => guest.Seen.Value).Concat(Mobs));
+        }
+
+        private void GoesBack(BossThere there, IEnumerable<Body> bodies, bool isClosing = false)
+        {
+            if (there.Ground == null || there.Ground.IsWhole)
+                return;
+            (IReadOnlyList<Spot> changed, IReadOnlyCollection<Chunk> letGo) = there.Ground.GoesBack(bodies, isClosing);
+            foreach (Spot spot in changed)
+                TellChanged(spot, null);
+            foreach (Chunk chunk in letGo)
+                TellObjects(chunk);
+        }
+
+        private bool IsKept(Spot spot) => bosses.Values.Any(there => there.Now.Phase != BossPhase.Fighting && there.Keeps.Any(place => place.Contains(spot)));
+
+        private bool IsLent(Spot spot) => bosses.Values.Any(there => there.Ground != null && there.Ground.IsLent(spot));
+
+        private BossThere There(int boss) =>
+            bosses.TryGetValue(boss, out BossThere there) ? there : throw new InvalidOperationException("There is no such boss.");
 
         private BossThere Fighting(int boss) =>
             bosses.TryGetValue(boss, out BossThere there) && there.Now.Phase == BossPhase.Fighting
@@ -155,6 +224,19 @@ namespace Lantern.Rules
                 writer.Write(attack.Number);
             }));
         }
+
+        // They jumped. Whether there was anything to jump out of.
+        private bool JumpsOut(int player)
+        {
+            List<int> left = bosses.Where(one => one.Value.Snare?.Player == player && Boss.IsLeftByJumping(one.Key)).Select(one => one.Key).ToList();
+            foreach (int boss in left)
+                EndSnare(boss, SnareEnd.Freed, player);
+            return left.Count > 0;
+        }
+
+        // Inside Great-Uncle Gulp nothing else reaches them.
+        private bool IsInside(int player, double when) =>
+            bosses.Any(one => one.Value.Snare is BossSnare snare && snare.Player == player && when >= snare.Since && Boss.IsLeftByJumping(one.Key));
 
         private bool IsSnared(int player) => bosses.Values.Any(there => there.Snare?.Player == player);
 

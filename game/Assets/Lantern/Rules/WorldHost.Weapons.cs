@@ -153,6 +153,7 @@ namespace Lantern.Rules
         private void Leave(Asked asked, LeftThing what, int use, Spot spot, CellSide side)
         {
             HitRefusal refusal = asked.IsTooFast ? HitRefusal.TooOften
+                : what != LeftThing.Flame && IsKept(spot) ? HitRefusal.NothingThere
                 : what == LeftThing.Flame ? Weapons.Stick(asked.Player, use, world, spot, side, clock)
                 : what == LeftThing.Lamp ? Weapons.Plant(asked.Player, use, world, spot, objects, asked.Seen, clock)
                 : Weapons.PlaceBox(asked.Player, use, world, spot, objects, asked.Seen, clock);
@@ -245,8 +246,8 @@ namespace Lantern.Rules
                 case HitOn.Mob:
                     return MobsThere.Has(target.Number) ? BodyOf(MobsThere[target.Number]) : (Body?)null;
                 case HitOn.Snare:
-                    // Nobody frees themselves.
-                    return SnareOf(target.Number) is BossSnare snare && snare.Player != attacker && guests.TryGetValue(snare.Player, out Guest friend)
+                    // Nobody frees themselves, and no blow gets anybody out of Great-Uncle Gulp.
+                    return SnareOf(target.Number) is BossSnare snare && !Boss.IsLeftByJumping(target.Number) && snare.Player != attacker && guests.TryGetValue(snare.Player, out Guest friend)
                         ? friend.Seen
                         : null;
                 default:
