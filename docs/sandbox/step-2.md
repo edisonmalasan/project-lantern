@@ -98,7 +98,7 @@ The roadmap's sentence: *"Somebody moves in with you, and the first strange nigh
 | **2S** | The Other Boot | Kick eight times and wait for the boot. From a Cross Boot or for 10 tickets | 2R, #49 | The weapon with its late blow | **Yes** |
 | **2T** | The Lost Postman | Bat its letters back, or carry a dropped one to its door for a gift. Another is a map to a chest. *Returned Post* follows whom it hit | 2R | The Mob; which door or chest a letter names; a shot that turns by a flying Mob's way | **Yes** |
 | **2U** | Three pocket instruments | See the hour, the depth, the way to the start | 2A, #45 | Three recipes, three sums | Only if Q14 says step 2 |
-| **2V** | The larger World | Start in 800 × 240, with Crumb, Peg, the crooked house and the open place in it | #46, 2A | A second `WorldRecipe`, step 13 of the maker, check C25 and the new places in `WorldCheck` | **After Q1** |
+| **2V** | The larger World | Start in 800 × 240, with Crumb, Peg, the crooked house and the open place in it | #46, 2A | A second `WorldRecipe`, step 13 of the maker, check C25 and the new places in `WorldCheck` | Yes, but [last](#5-what-could-be-wasted-work). First of all measure the walker on the larger ground (check C24) |
 | **2W** | Lost Property | At the night's end the heap climbs out, wearing what you did not pair. Feed it, and choose your fight | 2R | Its attacks and times, what it eats and becomes, what it gives | After 2R |
 | **2X** | QA plays step 2 | The zip, two copies of the game, the questions of this step's gate | All | – | – |
 
