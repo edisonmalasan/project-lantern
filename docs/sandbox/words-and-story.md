@@ -6,6 +6,8 @@ Ticket [#23](https://github.com/edisonmalasan/project-lantern/issues/23), map #1
 
 ## 1. The story
 
+**Since 2026-12-25 the World is many lands, and [the story of the lands](story-lands.md) comes first.** This section is the story of the Sunk City. Where the two differ, the lands win.
+
 **Somebody stopped the city's great clock one minute before midnight, to hold back the wave that would have drowned it. Then they had to keep holding it. Nobody told the lamps.**
 
 ### What happened
