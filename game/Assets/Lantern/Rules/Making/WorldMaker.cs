@@ -43,10 +43,10 @@ namespace Lantern.Rules
                 try
                 {
                     maker.RunSteps();
-                    IReadOnlyList<string> faults = WorldCheck.Failures(maker.world, maker.plan, recipe);
-                    if (faults.Count == 0)
+                    IReadOnlyList<string> failed = WorldCheck.Failures(maker.world, maker.plan, recipe);
+                    if (failed.Count == 0)
                         return new MadeWorld(maker.world, maker.plan, failures, faults);
-                    failures.Add($"attempt {attempt}: {string.Join("; ", faults)}");
+                    failures.Add($"attempt {attempt}: {string.Join("; ", failed)}");
                 }
                 catch (NoRoom failure)
                 {
