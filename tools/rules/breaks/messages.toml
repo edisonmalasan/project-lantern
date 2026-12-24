@@ -351,9 +351,11 @@ new = '''
 
 [[break]]
 name = "what is done still moves"
-file = "game/Assets/Lantern/Rules/WorldGuest.cs"
-old = 'moving.Remove(Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoRoom))).Item1);'
-new = 'Messages.ReadAll(reader, r => (r.ReadInt32(), Messages.ReadUpTo(r, (int)Refusal.NoRoom)));'
+file = "game/Assets/Lantern/Rules/WorldGuest.Threads.cs"
+old = '''
+            moving.Remove(number);
+'''
+new = ''
 
 [[break]]
 name = "one picks up twice"
@@ -489,8 +491,8 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             if (guest.Who == null)
                 return;
-            int? thief'''
-new = '            int? thief'
+            EndThread(player'''
+new = '            EndThread(player'
 
 [[break]]
 name = "the Host names another Chunk"
@@ -991,7 +993,7 @@ new = '''
 [[break]]
 name = "a press too fast is served"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = 'if (isTooFast && !isBlock)'
+old = 'if (isTooFast && !isBlock && kind != MessageKind.Hold && kind != MessageKind.Pull)'
 new = 'if (false)'
 
 [[break]]
@@ -1022,13 +1024,8 @@ name = "what changed by itself is not told of what lies loose"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             TellLoose();
-            foreach (Guest guest in Everybody())
-            {
-                TellBag'''
-new = '''
-            foreach (Guest guest in Everybody())
-            {
-                TellBag'''
+            EndThreadsOnWhatIsGone();'''
+new = '            EndThreadsOnWhatIsGone();'
 
 [[break]]
 name = "a Chunk comes without what lies in it"
@@ -1096,10 +1093,10 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
                 if (guest.Loose.Add(id))
                     guest.Send(About(id));
-            CameIn'''
+            TellAllThreads'''
 new = '''
                 guest.Send(Gone(id));
-            CameIn'''
+            TellAllThreads'''
 
 [[break]]
 name = "two have one number"
@@ -1134,11 +1131,13 @@ name = "nobody hears that a Guest came in"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             }));
+            TellAllThreads(guest);
             CameIn?.Invoke(player);
-        }'''
+'''
 new = '''
             }));
-        }'''
+            TellAllThreads(guest);
+'''
 
 [[break]]
 name = "a saved visit is not told"
