@@ -122,7 +122,7 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 - **Look:** a round brass diving helmet with two spade hands.
 - **Moves and attacks:** swims under silt, showing a line of bubbles. The bubbles stop (0.8 s), then it bursts up.
 - **Answer:** step off the spot, or hang from a Firm Block above it.
-- **Its own idea:** **it follows the sound of digging.** Dig to call it where you want it.
+- **Its own idea:** **it follows the sound of digging,** even when it sees you. Dig to call it where you want it.
 - **With a friend:** one digs as bait; the other hooks its helmet with the thread as it surfaces and drags it out.
 - **Special:** Lamplighter lamp cage (its helmet).
 
@@ -140,7 +140,7 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 - **Look:** a hunched sack on spindle legs, sewn shut with big buttons.
 - **Moves and attacks:** sneaks up behind, grabs a few coins or a material from your bag (it giggles and lifts its arm, 0.8 s), and runs.
 - **Answer:** turn round; chase with dash; catch it with the thread.
-- **Its own idea:** **a coward that keeps everything.** Catch it and you get your things back and more. In your Light it freezes, pretending to be luggage.
+- **Its own idea:** **a coward that keeps everything.** Catch it and you get your things back and more. In your Light it freezes, pretending to be luggage, as long as it has stolen nothing.
 - **With a friend:** one lights it, one grabs.
 - **Special:** Button Mice (peeping from the sack).
 
@@ -362,6 +362,8 @@ Odds are the weapons sheet's: Ticking 1 in 10 (certain at 20), Chiming 1 in 25 (
 | 26 | Grit Whirl | Salt crystal: Salt fish | Gem: House of Candles, Gem Lamps | Dust Goggles (Accessory, light), Chiming |
 
 **After the Turning Point,** any Mob beaten in sick ground below the Under-streets leaves one thing more, 1 in 8: a **quick drop** in the Hurry, a **slow drop** in the Hush or the Crumble (step 7a).
+
+**"Its stolen coins"** are what it took from you, and they [come back surely](mob-numbers.md#the-silt-diver-the-moth-lamp-and-the-button-thief-in-detail), not 1 in 3. Besides them the Button Thief has no second thing.
 
 **Armour:** every piece can also be made at a bench, so nobody waits for luck. Mobs drop five of the eighteen pieces as a shortcut (4, 9, 11, 19, 20).
 
