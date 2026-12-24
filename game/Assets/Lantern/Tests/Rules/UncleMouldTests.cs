@@ -228,6 +228,17 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((UncleShape.Tower, false), (Mould().Shape, Mould().HasNotch));
         }
 
+        [TestCase(0)]
+        [TestCase(2)]
+        [TestCase(4)]
+        public void HisWaterRunsThroughARowOfPlatforms(int row)
+        {
+            Dig(2, 3, 5);
+            for (int column = 2; column < 5; column++)
+                Put(At(column, row), BlockShape.Platform);
+            AssertIsOut(UncleShape.Tower, AreaOf(2, 3, 5));
+        }
+
         [Test]
         public void AHillHasNoNotch()
         {
