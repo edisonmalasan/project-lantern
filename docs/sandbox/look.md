@@ -135,11 +135,114 @@ Light stays a filled gold diamond. The rule "no diamonds" is for ground; the Sna
 | Built stone, timber and brass: Block, cap, back wall | 9 | All |
 | Platform | 3 | All |
 | Natural back walls and torn edge | 4 | Half |
-| Far cave behind holes below ground; the city exists | 2 | Yes |
+| Far cave behind holes below ground. The city must be set out anew: [the view behind](#the-view-behind), 11 pictures in all | 2 | Yes |
 | Street lamp, lampcaps, pot, chest, drain pipe, spare flame, spare wick | 14 | Most |
 | **Total** | **about 68** | **about 50** |
 
 A later Biome then needs about 15 to 25 new parts: 1 or 2 large drawings, an ore, a back wall, a far view and its own props.
+
+## The view behind
+
+By the Art Director, 2026-12-24. **On paper and in one test picture; nothing here is in the game.** The picture: [view-behind.png](look/view-behind.png): the street in the Bright, the west end in the Dim, high up, and a hole in a cave wall. Its shapes are stand-ins, the Artist draws the real ones. [view-behind.mjs](look/view-behind.mjs) holds the list of layers, and paints and measures all that is said here.
+
+**The idea:** above the ground you always see the same three things: the city, the one great clock, and behind them the wave that stands still. Below the ground there is no city, only older arches going down.
+
+### The layers, from far to near
+
+**Follows** says how much a layer goes along with the camera, as in `RoomLook`: 1 stays with it, as if endlessly far away; 0 stays in the World. It counts sideways and up and down. *G* is the height of the street, 80 in the first World.
+
+| Layer | Shows | Follows | Its place, seen from the street | Comes again after |
+|---|---|---|---|---|
+| `sky` | Dark above, pale at the horizon | 1 | Fills the screen | – |
+| `wave` | The standing wave: dark water, a curling lip, thin foam that hangs down | 0.97 | Its crest 9.5 above G | 60 Blocks |
+| `clock-tower`, `clock-hands` | The great clock on its tower. **Only one** | Its own rule, below | Its middle 7.5 above G | Never |
+| `city-far` | Thin pale towers | 0.85 | Tops 3 to 8 above G | 40 |
+| `city`, `city-lights` | Towers with windows; the lit windows are a picture of their own | 0.7 | Tops 2 to 7 above G | 48 |
+| `roofs` | Steep roofs and chimneys, close by | 0.45 | Tops 1.5 to 4 above G | 64 |
+| Ground and back wall | | 0 | | |
+
+- **`mist`,** one soft strip, lies before `city-far`, before `city` and before and over `roofs`, and moves with the layer behind which it stands. So it is palest just where the players are, and the foot of a tower is never seen.
+- **The clock's own rule:** it stands `6 x (camera - middle) / (half the World's width)` Blocks to the other side of the screen's middle. At the west end it is on the right, at the east end on the left, at the start in the middle. So in a World of any width it is always on the screen, and always points the way home. Up and down it follows by 0.95.
+- **The hands are pictures of their own.** In step 1 they stand at one minute to midnight. When time comes, they turn, and the moon dial gets its place on the clock.
+- Each PC does this for its own camera. Nothing is sent.
+
+### How it repeats without a seam
+
+- A layer is drawn so that its right end runs on in its left end. What reaches over one end is drawn at the other end too.
+- **Every layer is wider than a screen** (25 Blocks), so nothing is seen twice at once. The same towers come back after 160 Blocks of walking, the roofs after 116, `city-far` after 267, and never all together. That is enough for 400 Blocks, and for 2,000, where each Biome brings a view of its own.
+- In Unity: one flat shape for each layer, two repeats wide, the picture set to repeat sideways, and moved on by a whole repeat when it runs out. Two pictures laid side by side can show a hair-thin line.
+
+**Today's five pictures were made for one room.** Measured, as the step from the right end to the left end, beside the steps between neighbours inside the picture (0 to 255):
+
+| Picture | At the seam | Inside, on average | Can it be used |
+|---|---|---|---|
+| `far` | 1.7 | 2.3 | No seam, but every repeat would bring a second clock |
+| `city` | **5.5** | 1.0 | **A seam:** a tower is cut in two. Cut to columns 16 to 1892, between two towers, it repeats. Good enough as a stand-in while programming |
+| `mid` | 3.0 | 0.6 | No. It is the inside of a hall |
+| `beams` | 0.0 | 0.1 | Only inside a hall |
+| `near` | **8.6** | 1.5 | No. It is the hall's window |
+
+**They stay as they are, for the Belfry.** There they must be **cut off at the inside of the frame**, 28 x 13. The room's camera never sees past its walls today, but in the World you walk up to it from outside, and its hall would hang in the sky.
+
+### Above and below
+
+- The first World ends at 120, so the camera gets to 113, 33 above the street. Going up, the roofs sink out of the picture first, then the city, until its tops are at the lower edge of the screen. **The wave and the clock stay.** So nothing more is needed above the city, and the High Spray (from step 7) works with the same layers. Near the real Great Clock the far one fades out.
+- **The World's height decides city or cave,** not the camera: at 72 and above it is the city, at 66 and below the far cave, and between them one fades into the other. That is where the Roofline ends (67 to 73). For other Worlds: 8 and 14 below G.
+
+### The Bright and the Dim
+
+**The same pictures, in less light.** The Dim multiplies each layer, as amounts of light (linear), by 0.27 red, 0.32 green and 0.42 blue. `city-lights` and the clock's face are not dimmed, so the windows seem to come on. No second set of pictures, no memory. The change takes 30 seconds. **Step 1 has no time, so there it is always the Bright.** Weather later uses the same three numbers and the strength of `mist`.
+
+| Lightness (0 to 1), without players and ground | Darkest | Middle | Lightest |
+|---|---|---|---|
+| Street, Bright | 0.38 | 0.48 | 0.68, the clock |
+| Street, Dim | 0.26 | 0.33 | 0.60, the clock |
+| Far cave | 0.32 | 0.43 | 0.47 |
+
+Ground is ink, 0.18, and the pale line on tops 0.91. **So the view is always lighter than the ground and darker than its lit edge.**
+
+### Through a hole in a back wall
+
+- **You see the far cave:** two layers of old arches, `cave-far` (follows 0.85) and `cave-near` (0.6), with mist between them. Each arch is pointed above and below and grows out of the one under it, so they repeat **up and down** as well, every 16 Blocks, for any depth.
+- No clock, no windows, no wave. A lit window down there would look like somebody to visit.
+- **The hole shines by itself, faintly,** also where no lamp is lit. It is not a light: it lights no ground and no wall and does not count for Mobs or for the rules of light. So the darkness is laid over ground, back walls and things, but not over the view. A Mob in front of a hole is seen as a dark shape, and that is welcome.
+- **The first World has no such holes yet:** its maker puts a back wall in every cell below the street, and nobody can take one down before step 2. My wish to the Level Designer: **one torn hole in each of the 14 large chambers,** 5 to 9 wide and 3 to 5 high, at least 2 above the floor, not behind a ledge or a hook. Without them the far cave need not be drawn for step 1.
+- A window in a house shows only its own painted light, not the view.
+
+### Never taken for ground, a danger or a hook
+
+1. **No level edge longer than 1 Block.** Towers end in points, roofs are steep, arches are pointed, the wave has foam only where it is steep. In the test picture the longest is 0.8 Blocks. My first wave had an even pale crest, 2.4 Blocks level, and looked like a path.
+2. **Nothing in it is ink, and nothing has the pale line.** Those two mean ground.
+3. **Always a little soft:** blurred by at least 2 pixels at 1920 x 1080. What you can touch is sharp.
+4. **No red, pink, violet or orange, no cyan, no diamonds, no teeth, no open rings.** The clock is the one round thing. It is never drawn over the players, and it does not turn like a Toll. The nearest reserved colour in the test picture is the thread's, 13 away; less than 8 counts as the same.
+5. **Lights are pale gold, smaller than a player's lamp,** and never closer than 2 above the street.
+6. Nothing in it moves by itself, except the clock's hands and, later, thin mist. What moves is alive.
+7. No layer lies **in front of** the players in the World. The dark drapes of the Bell's room stay there.
+
+### What must be drawn
+
+Sizes repeat exactly and divide by four, so they can be packed.
+
+| Picture | Blocks | Pixels | Graphics memory | Work |
+|---|---|---|---|---|
+| `sky` | screen | 4 x 512 | 0.01 MB | New, a colour run |
+| `wave` | 60 x 20 | 1440 x 480 | 0.88 MB | **New drawing** |
+| `clock-tower` | 10 x 16 | 640 x 1024 | 0.83 MB | The clock's face exists; its tower is new |
+| `clock-hands` | 2 x 8 | 128 x 512 | 0.08 MB | Cut from the face |
+| `city-far` | 40 x 9 | 1920 x 432 | 1.05 MB | Today's towers, set out anew |
+| `city` | 48 x 11 | 3072 x 704 | 2.75 MB | Today's towers, set out anew, without windows that are lit |
+| `city-lights` | 48 x 11 | 1536 x 352 | 0.69 MB | The lit windows alone |
+| `roofs` | 64 x 6 | 4096 x 384 | 2.00 MB | **New drawing** |
+| `mist` | screen x 8 | 4 x 256 | 0.01 MB | New, a colour run |
+| `cave-far` | 32 x 16 | 1536 x 768 | 1.50 MB | **New drawing**, repeats both ways |
+| `cave-near` | 32 x 16 | 2048 x 1024 | 2.67 MB | **New drawing**, repeats both ways |
+| **All** | | | **12.5 MB** | 11 pictures, 4 of them really new |
+
+- **Memory is worked out, not measured:** packed as BC7, one byte for each pixel and a third more for the smaller copies. The Bell's room takes 11.4 MB today, so both together are **23.8 MB**. That is small beside the 1 GB we allow the game, so nothing has to be loaded and thrown away while walking.
+- **What may cost more is drawing,** because the layers cover the screen several times over. Nobody has measured that on this PC. If it is too slow, leave out `mist` before `city-far` first, then `city-far`.
+- **A later Biome** brings its own `city` and `roofs`, or its own two cave pictures: about 5 MB. Sky, wave and clock stay the same everywhere.
+
+**In this order:** the sky, `city`, `roofs` and `mist` make a street. Then the clock and the wave. The cave last, once holes are decided.
 
 ## The test cave
 
