@@ -231,6 +231,13 @@ Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.
 - A tied thread is known by cell and side. When that cell changes, ask `ThreadAim.Holds` and let go on null.
 - `CellCast.First` is what a circle meets on its way through the cells: the thread's clear view, and the way of a shot.
 
+### Great-Uncle Gulp
+
+`docs/sandbox/boss-fights.md`, ticket #74. The Host's, in `Lantern/Rules`; so far only which shape a hole gives him.
+
+- When his wave arrives, ask `UncleMould.Of` once and keep the answer: `Shape`, `HasNotch`, and in `Holes` where he climbs out. It reads the Blocks of that moment. Give it his green, the row of the grass, the first column the wave runs over and how many it runs.
+- The numbers of `UncleShape` will be sent: never change one.
+
 ### Find each other
 
 Arrows to friends, pings, and the lists of characters and Worlds, so far without a screen. All in `Lantern/Rules`; the numbers are in the sheets (`screens-two.md`, `modes-and-together.md`).
