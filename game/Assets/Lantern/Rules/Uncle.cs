@@ -11,7 +11,7 @@ namespace Lantern.Rules
 
         /// <summary>His box, wide and high. The hill gets smaller with each thing that is pulled out of him.</summary>
         public static readonly (int Wide, int High)[] Hill = { (14, 9), (12, 8), (10, 7), (8, 6) };
-        public const int TowerWide = 2, TowerHigh = 10, PancakeWide = 8, PancakeHigh = 2;
+        public const int TowerWide = 2, TowerHigh = 10, PancakeWide = 8, PancakeHigh = 2, BallSize = 5, LittleSize = 3;
 
         /// <summary>So long what fell still hurts once it is down.</summary>
         public const float Impact = 0.05f;
@@ -29,6 +29,22 @@ namespace Lantern.Rules
 
         public const float ToppleWarning = 0.8f, ToppleLong = 10, ToppleHigh = 2, ToppleTakes = 0.3f, ToppleOpen = 3, ToppleOpenWithNotch = 5;
         public const float ClapWarning = 1, ClapLong = 8, ClapHigh = 2, ClapTakes = 0.3f, ClapOpen = 2, PancakeSpeed = 3;
+
+        public const float RollWarning = 0.7f, RollSpeed = 7, Dizzy = 2, LimpSpeed = 3.5f, DizzyWithNotch = 3;
+        /// <summary>A hole so deep hides a player from the ball, unless it is so wide: then he drops into it.</summary>
+        public const int HidesDeep = 2, StopsWide = 4;
+
+        public const float LittleWarning = 0.6f, LittleFar = 3, LittleHigh = 2, LittleTakes = 0.3f, LittleOpen = 1;
+
+        public const int BiteSize = 5;
+        public const float BiteWarning = 0.8f, BiteOpen = 1;
+
+        /// <summary>How long he keeps a shape, and from the end of his bite to the warning of his Pour.</summary>
+        public const float KeepsShape = 20, AfterBite = 3;
+
+        /// <summary>Whoever is further away is not in the fight; and from so many players on, Pips come in two rows.</summary>
+        public const float Near = 40;
+        public const int TwoRowsFrom = 3;
     }
 
     /// <summary>Great-Uncle Gulp's place in a World: the village green, between two low garden walls.</summary>

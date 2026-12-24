@@ -527,24 +527,20 @@ new = ''
 [[break]]
 name = "a doorway Toll is not remembered"
 file = "game/Assets/Lantern/Rules/HushChooser.cs"
-old = '''
-            last = move;
-'''
-new = '''
-            last = standing.Exists(player => hall.IsInDoorway(player.Body)) ? null : move;
-'''
+old = 'turns.Did((int)move);'
+new = 'if (!standing.Exists(player => hall.IsInDoorway(player.Body))) turns.Did((int)move);'
 
 [[break]]
 name = "a new fight remembers the last moves"
-file = "game/Assets/Lantern/Rules/HushChooser.cs"
+file = "game/Assets/Lantern/Rules/BossTurns.cs"
 old = '''
-            last = beforeLast = null;
+            ForgetMoves();
 '''
 new = ''
 
 [[break]]
 name = "a new fight remembers whose turn it was"
-file = "game/Assets/Lantern/Rules/HushChooser.cs"
+file = "game/Assets/Lantern/Rules/BossTurns.cs"
 old = '''
             lastTarget = int.MinValue;
 '''
@@ -552,13 +548,13 @@ new = ''
 
 [[break]]
 name = "three times the same"
-file = "game/Assets/Lantern/Rules/HushChooser.cs"
-old = 'if (last == beforeLast && last is HushMove twice)'
-new = 'if (false && last is HushMove twice)'
+file = "game/Assets/Lantern/Rules/BossTurns.cs"
+old = 'if (last == beforeLast && last is int twice)'
+new = 'if (false && last is int twice)'
 
 [[break]]
 name = "never twice the same"
-file = "game/Assets/Lantern/Rules/HushChooser.cs"
+file = "game/Assets/Lantern/Rules/BossTurns.cs"
 old = 'last == beforeLast && last is'
 new = 'last is'
 
@@ -570,17 +566,15 @@ new = 'if (true)'
 
 [[break]]
 name = "always the same target"
-file = "game/Assets/Lantern/Rules/HushChooser.cs"
-old = 'player.Id > lastTarget'
+file = "game/Assets/Lantern/Rules/BossTurns.cs"
+old = 'id > lastTarget'
 new = 'true'
 
 [[break]]
 name = "turns by the order they are told in"
-file = "game/Assets/Lantern/Rules/HushChooser.cs"
-old = '''
-            standing.Sort((one, other) => one.Id.CompareTo(other.Id));
-'''
-new = ''
+file = "game/Assets/Lantern/Rules/BossTurns.cs"
+old = 'players.OrderBy(id => id).ToArray()'
+new = 'players.ToArray()'
 
 [[break]]
 name = "he waits longer"

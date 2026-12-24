@@ -76,6 +76,15 @@ namespace Lantern.Tests.Rules
                 Say($"{Uncle.ToppleOpen:0.0}, lying; {Uncle.ToppleOpenWithNotch:0.0} with a notch"));
             Says("Claps down, as a pancake", Uncle.ClapWarning, Say($"{Uncle.ClapLong} long, {Uncle.ClapHigh} high. Walks {Uncle.PancakeSpeed} a second"), Say($"{Uncle.ClapOpen:0.0}"));
 
+            Says("Rolls, as a ball", Uncle.RollWarning, Say($"{Uncle.BallSize} high, {Uncle.RollSpeed} a second"), Say($"{Uncle.Dizzy:0.0}, dizzy"));
+            Says("Little flop, as three", Uncle.LittleWarning, Say($"Each {Uncle.LittleFar} forward, {Uncle.LittleHigh} high."), Say($"{Uncle.LittleOpen:0.0}"));
+            Says("Bite, below half", Uncle.BiteWarning, Say($"Takes {Uncle.BiteSize} × {Uncle.BiteSize} out of the ground"), Say($"{Uncle.BiteOpen:0.0}"));
+            StringAssert.Contains(Say($"over the edge of a hole at least {Uncle.StopsWide} wide and {Uncle.HidesDeep} deep"), text);
+            StringAssert.Contains(Say($"**In a hole less than {Uncle.StopsWide} wide and at least {Uncle.HidesDeep} deep you are safe;**"), text);
+            StringAssert.Contains(Say($"the ball limps: {Uncle.LimpSpeed} a second, dizzy for {Uncle.DizzyWithNotch} s."), text);
+            StringAssert.Contains(Say($"***Little flop:*** an arc of {Uncle.LittleTakes} s."), text);
+            StringAssert.Contains(Say($"ball {Uncle.BallSize} × {Uncle.BallSize}; each little uncle {Uncle.LittleSize} × {Uncle.LittleSize}."), text);
+
             string hill = string.Join(", ", Uncle.Hill.Select(box => $"{box.Wide} × {box.High}"));
             StringAssert.Contains($"hill {hill}; tower {Uncle.TowerWide} × {Uncle.TowerHigh}; pancake {Uncle.PancakeWide} × {Uncle.PancakeHigh};", text);
             StringAssert.Contains(Say($"**Setting takes {Uncle.Sets} s,** {Uncle.SetsHeld} s if somebody holds"), text);
@@ -106,7 +115,8 @@ namespace Lantern.Tests.Rules
                 new UncleFlop(world, Green, 14, 9, at, right), new UncleFlop(world, Green, 8, 6, at, right),
                 UncleFall.Topple(world, Green, at, right, false), UncleFall.Clap(world, Green, at, right),
                 new UnclePips(world, Green, 14, 9, at, new[] { 11 + 46 * (float)random.NextDouble() }),
-                new UnclePour(world, Green, 14, at, right)
+                new UnclePour(world, Green, 14, at, right), new UncleRoll(world, Green, at, right, false),
+                UncleFlop.Little(world, Green, at, right), new UncleBite(Green, 14, at, right)
             })
                 WhatHurtsWasWarnedAndWhatIsWarnedHurts(strike);
         }
@@ -441,6 +451,146 @@ namespace Lantern.Tests.Rules
             world.Placed(40, 20).Placed(40, 23).Placed(30, 20).Natural(41, 20);
             CollectionAssert.AreEqual(new[] { new Spot(40, 20) }, UncleFall.Topple(world, Green, 34, true, false).Shattered(world, 0, 4));
             CollectionAssert.AreEqual(new[] { new Spot(40, 20) }, UncleFall.Clap(world, Green, 34, true).Shattered(world, 0, 4));
+        }
+
+        // ---- Ball
+
+        [Test]
+        public void TheBallRollsToTheGardenWall([Values] bool right)
+        {
+            float X(float x) => right ? x : 68 - x;
+            var roll = new UncleRoll(world, Green, 34, right, hasNotch: false);
+
+            Assert.AreEqual((X(54.5f), false), (roll.EndsAt, roll.IsInHole));
+            Assert.AreEqual(0.7f + 20.5f / 7, roll.Stops, Close);
+            Assert.AreEqual(roll.Stops + 2, roll.Length, Close);
+            Assert.AreEqual(right ? (31.65f, 56.85f) : (11.15f, 36.35f), Ends(roll.Warned));
+            Assert.IsTrue(roll.Warned.All(strip => strip.BottomLeft == 20 && Math.Abs(strip.TopLeft - 24.85f) < Close));
+
+            // After a second of rolling his middle is at 41.
+            Assert.AreEqual(X(41), roll.XAt(1.7f), Close);
+            Assert.IsTrue(Hurts(roll, 1.7f, X(43)));
+            Assert.IsTrue(Hurts(roll, 1.7f, X(39)));
+            Assert.IsFalse(Hurts(roll, 1.7f, X(44)));
+            Assert.IsFalse(Hurts(roll, 1.7f, X(38)));
+            Assert.IsFalse(Hurts(roll, 1.7f, X(41), 25), "They jumped over him.");
+            Assert.IsFalse(Hurts(roll, roll.Stops + 0.1f, X(54.5f)), "He is dizzy.");
+        }
+
+        [Test]
+        public void WithANotchHeLimps()
+        {
+            var roll = new UncleRoll(world, Green, 34, true, hasNotch: true);
+            Assert.AreEqual(0.7f + 20.5f / 3.5f, roll.Stops, Close);
+            Assert.AreEqual(roll.Stops + 3, roll.Length, Close);
+        }
+
+        [TestCase(4, 2, true)]
+        [TestCase(5, 5, true)]
+        [TestCase(3, 5, false)]
+        [TestCase(5, 1, false)]
+        public void HeDropsIntoAHoleThatIsLargeEnough(int wide, int deep, bool drops)
+        {
+            Dig(44, 43 + wide, 20 - deep);
+            Assert.AreEqual((drops ? 44 : 54.5f, drops), (new UncleRoll(world, Green, 34, true, false).EndsAt, new UncleRoll(world, Green, 34, true, false).IsInHole));
+            float edge = 44 + wide;
+            Assert.AreEqual((drops ? edge : 13.5f, drops), (new UncleRoll(world, Green, 53, false, false).EndsAt, new UncleRoll(world, Green, 53, false, false).IsInHole));
+        }
+
+        [Test]
+        public void IntoTheNearestOfThem()
+        {
+            Dig(48, 52, 15);
+            Dig(40, 43, 17);
+            Dig(20, 25, 15);
+            Assert.AreEqual(40, new UncleRoll(world, Green, 34, true, false).EndsAt);
+            Assert.AreEqual(26, new UncleRoll(world, Green, 34, false, false).EndsAt);
+        }
+
+        [Test]
+        public void AHoleAtTheWallCountsToo()
+        {
+            Dig(53, 56, 15);
+            Dig(11, 14, 15);
+            Assert.AreEqual((53f, true), (new UncleRoll(world, Green, 34, true, false).EndsAt, new UncleRoll(world, Green, 34, true, false).IsInHole));
+            Assert.AreEqual((15f, true), (new UncleRoll(world, Green, 34, false, false).EndsAt, new UncleRoll(world, Green, 34, false, false).IsInHole));
+        }
+
+        [Test]
+        public void TheHoleHeCameOutOfDoesNotHoldHim([Values(40f, 42.5f)] float middle)
+        {
+            Dig(40, 44, 15);
+            Assert.AreEqual(54.5f, new UncleRoll(world, Green, middle, true, false).EndsAt);
+        }
+
+        [Test]
+        public void InANarrowHoleOneIsSafeIfItIsDeepEnough()
+        {
+            Dig(40, 42, 18);
+            Dig(46, 47, 19);
+            var roll = new UncleRoll(world, Green, 34, true, false);
+            Assert.IsFalse(EverHurts(roll, 41.5f, 18));
+            Assert.IsTrue(EverHurts(roll, 41.5f));
+            Assert.IsTrue(EverHurts(roll, 47, 19));
+        }
+
+        [Test]
+        public void WhatIsPlacedInHisWayBreaksAndDoesNotStopHim()
+        {
+            world.Placed(45, 20).Placed(45, 24).Placed(45, 25).Placed(30, 20);
+            var roll = new UncleRoll(world, Green, 34, true, false);
+            Assert.AreEqual(54.5f, roll.EndsAt);
+            CollectionAssert.AreEquivalent(new[] { new Spot(45, 20), new Spot(45, 24) }, roll.Shattered(world, 0, roll.Length));
+        }
+
+        // ---- Three little ones
+
+        [Test]
+        public void ALittleOneFlopsAsTheBigOneButLess()
+        {
+            UncleFlop flop = UncleFlop.Little(world, Green, 34, true);
+            Assert.AreEqual((37f, 0.6f, 0.9f, 1.9f), (flop.LandsAt, flop.Warning, (float)Math.Round(flop.Lands, 3), (float)Math.Round(flop.Length, 3)));
+            Assert.AreEqual((35.65f, 38.35f), Ends(flop.Warned));
+            Assert.AreEqual(22, flop.BodyAt(0.75f).Y - 1.5f, 0.01f);
+            Assert.AreEqual((3f, 3f), (flop.BodyAt(0).Width, flop.BodyAt(0).Height));
+            Assert.AreEqual(55.5f, UncleFlop.Little(world, Green, 54, true).LandsAt);
+        }
+
+        // ---- Bite
+
+        [TestCase(34, true, 41)]
+        [TestCase(34, false, 22)]
+        [TestCase(34.5f, true, 42)]
+        [TestCase(34.5f, false, 22)]
+        [TestCase(48, true, 52)]
+        [TestCase(20, false, 11)]
+        public void HeBitesRightInFrontOfHim(float middle, bool right, int left) =>
+            Assert.AreEqual(new Area(left, 15, 5, 5), new UncleBite(Green, 14, middle, right).Hole);
+
+        [Test]
+        public void ItHurtsForAMomentWhenTheWarningIsOver()
+        {
+            var bite = new UncleBite(Green, 14, 34, true);
+            Assert.AreEqual(1.8f, bite.Length, Close);
+            Assert.IsFalse(Hurts(bite, 0.79f, 43));
+            Assert.IsTrue(Hurts(bite, 0.81f, 43));
+            Assert.IsTrue(Hurts(bite, 0.81f, 43, 24));
+            Assert.IsTrue(Hurts(bite, 0.81f, 43, 15), "In a hole that was there.");
+            Assert.IsFalse(Hurts(bite, 0.81f, 43, 25));
+            Assert.IsFalse(Hurts(bite, 0.81f, 40.5f));
+            Assert.IsFalse(Hurts(bite, 0.86f, 43));
+        }
+
+        [Test]
+        public void HeEatsWhatIsLeftOfTheGroundAndBreaksWhatWasPlaced()
+        {
+            Dig(41, 44, 16);
+            world.Placed(41, 16).Placed(43, 22).Placed(43, 26);
+            world[new Spot(45, 15)] = new Block(BlockKind.Frame);
+            var bite = new UncleBite(Green, 14, 34, true);
+            CollectionAssert.AreEquivalent(Enumerable.Range(41, 4).Select(x => new Spot(x, 15)).Concat(Enumerable.Range(16, 4).Select(y => new Spot(45, y))),
+                bite.Eaten(world));
+            CollectionAssert.AreEquivalent(new[] { new Spot(41, 16), new Spot(43, 22) }, bite.Shattered(world, 0, bite.Length));
         }
 
         private static void AssertIs(float x, float wide, float high, Body body)

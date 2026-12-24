@@ -3,34 +3,36 @@
 [[break]]
 name = "he flops both ways"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'fromX + (right ? Uncle.FlopFar : -Uncle.FlopFar), wide'
-new = 'fromX + Uncle.FlopFar, wide'
+old = 'fromX + (right ? far : -far), wide'
+new = 'fromX + far, wide'
 
 [[break]]
 name = "a flop stays between the walls"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'LandsAt = green.AtMost(fromX + (right ? Uncle.FlopFar : -Uncle.FlopFar), wide);'
-new = 'LandsAt = fromX + (right ? Uncle.FlopFar : -Uncle.FlopFar);'
+old = 'LandsAt = green.AtMost(fromX + (right ? far : -far), wide);'
+new = 'LandsAt = fromX + (right ? far : -far);'
 
 [[break]]
 name = "a flop warns as high as he is"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
 old = '''floor + high - Boss.Margin);
-            Warning = Uncle.FlopWarning;'''
+            Warning = warning;
+            Length = Lands'''
 new = '''floor + 1);
-            Warning = Uncle.FlopWarning;'''
+            Warning = warning;
+            Length = Lands'''
 
 [[break]]
 name = "a flop is over after his open time"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'Lands + Uncle.FlopOpen'
+old = 'Lands + open'
 new = 'Lands'
 
 [[break]]
 name = "a flop hurts only on the way down"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'time < Uncle.FlopWarning + arc.Rises'
-new = 'time < Uncle.FlopWarning'
+old = 'time < Warning + arc.Rises'
+new = 'time < Warning'
 
 [[break]]
 name = "a flop hurts for a moment once he is down"
@@ -79,7 +81,7 @@ new = 'floor'
 [[break]]
 name = "his box flies along"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'Between(fromX, LandsAt, since / Uncle.FlopTakes)'
+old = 'Between(fromX, LandsAt, since / takes)'
 new = 'since > 0 ? LandsAt : fromX'
 
 [[break]]

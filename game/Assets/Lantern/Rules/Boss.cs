@@ -7,6 +7,9 @@ namespace Lantern.Rules
     {
         public const int MostPlayers = 4;
 
+        /// <summary>From waking to its first warning, and from the end of each attack to the next. In seconds.</summary>
+        public const float FirstAttack = 1.5f, Rest = 1, RestBelowHalf = 0.8f;
+
         /// <summary>It hurts so much less far than it looks, on every side, so that a near miss is a miss.</summary>
         public const float Margin = 0.15f;
 

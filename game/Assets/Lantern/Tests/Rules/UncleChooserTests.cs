@@ -1,0 +1,229 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    /// <summary>In which order he does what, and to whom: docs/sandbox/boss-fights.md, sections 2, 4 and 7.</summary>
+    public sealed class UncleChooserTests
+    {
+        private static readonly BossPlayer Ann = At(1, 20), Ben = At(2, 40), Cat = At(3, 45);
+
+        private UncleChooser chooser;
+        private Dictionary<int, float> bodies;
+
+        [SetUp]
+        public void HeWakesAtAHundred()
+        {
+            chooser = new UncleChooser(new Random(7).Next);
+            chooser.Begin(100);
+            bodies = new Dictionary<int, float> { [0] = 34 };
+        }
+
+        private static BossPlayer At(int id, float x, bool isDown = false) => new BossPlayer(id, HushPlace.Standing(x, 20), isDown);
+
+        private UncleTurn? Next(double now, bool isBelowHalf, params BossPlayer[] players) => chooser.Next(now, isBelowHalf, bodies, players);
+
+        // His turns one after the other, each a second long.
+        private List<(double At, UncleTurn Turn)> Play(double from, double to, bool isBelowHalf, params BossPlayer[] players)
+        {
+            var turns = new List<(double, UncleTurn)>();
+            for (double now = from; now < to; now = Math.Round(now + 0.1, 1))
+                if (Next(now, isBelowHalf, players) is UncleTurn turn)
+                {
+                    turns.Add((now, turn));
+                    if (turn.Move != UncleMove.LittleFlop)
+                        chooser.Over(now + 1, isBelowHalf);
+                }
+            return turns;
+        }
+
+        [Test]
+        public void TheTimesAreTheSheets()
+        {
+            string text = Sheets.Read("docs/sandbox/boss-fights.md");
+            StringAssert.Contains(FormattableString.Invariant(
+                $"first attack {Boss.FirstAttack} s after the boss wakes, {Boss.Rest} s of rest after each, {Boss.RestBelowHalf} s below half health"), text);
+            StringAssert.Contains($"He keeps every shape for {Uncle.KeepsShape} s, the hill too.", text);
+            StringAssert.Contains($"{Uncle.AfterBite} s after the bite the warning of the *Pour* begins", text);
+            StringAssert.Contains($"If nobody who stands is within {Uncle.Near} for 10 s", text);
+            StringAssert.Contains("with three or four players to two at once", text);
+            StringAssert.Contains(FormattableString.Invariant($"one every {Uncle.LittleWarning + Uncle.LittleOpen:0.0} s."), text);
+            Assert.AreEqual(3, Uncle.TwoRowsFrom);
+        }
+
+        [Test]
+        public void TheNumbersOfHisMovesNeverChange() => Assert.AreEqual(
+            new[] { "Flop=0", "Pips=1", "Pour=2", "Topple=3", "Clap=4", "Roll=5", "LittleFlop=6", "Bite=7", "Slurp=8" },
+            Enum.GetValues(typeof(UncleMove)).Cast<UncleMove>().Select(move => $"{move}={(int)move}").ToArray());
+
+        [Test]
+        public void HeBeginsAndRestsAsEveryBoss()
+        {
+            Assert.IsNull(Next(101.4, false, Ann));
+            Assert.IsNotNull(Next(101.5, false, Ann));
+            Assert.IsNull(Next(110, false, Ann), "His attack is not over.");
+            chooser.Over(110, false);
+            Assert.IsNull(Next(110.9, false, Ann));
+            Assert.IsNotNull(Next(111, false, Ann));
+            chooser.Over(112, true);
+            Assert.IsNull(Next(112.7, true, Ann));
+            Assert.IsNotNull(Next(112.81, true, Ann));
+        }
+
+        [Test]
+        public void AsAHillHeFlopsAndSpitsAndNeverThreeTimesTheSame()
+        {
+            var moves = new List<UncleMove>();
+            for (int i = 0; i < 30; i++)
+            {
+                HeWakesAtAHundred();
+                chooser = new UncleChooser(new Random(i).Next);
+                chooser.Begin(100);
+                List<UncleMove> now = Play(100, 120, false, Ann).Select(one => one.Turn.Move).ToList();
+                Assert.IsFalse(Enumerable.Range(2, now.Count - 2).Any(at => now[at] == now[at - 1] && now[at] == now[at - 2]));
+                moves.AddRange(now);
+            }
+            CollectionAssert.AreEquivalent(new[] { UncleMove.Flop, UncleMove.Pips }, moves.Distinct());
+        }
+
+        [TestCase(UncleShape.Tower, UncleMove.Topple)]
+        [TestCase(UncleShape.Pancake, UncleMove.Clap)]
+        [TestCase(UncleShape.Ball, UncleMove.Roll)]
+        public void InAShapeHeDoesOnlyItsOwnAttack(UncleShape shape, UncleMove move)
+        {
+            chooser.Becomes(shape, 200, false);
+            Assert.AreEqual(shape, chooser.Shape);
+            List<(double At, UncleTurn Turn)> turns = Play(200, 220, false, Ann, Ben);
+            Assert.AreEqual(201, turns[0].At);
+            Assert.AreEqual(10, turns.Count);
+            Assert.IsTrue(turns.All(one => one.Turn.Move == move && one.Turn.Targets.Single() == 2), "Always the nearest.");
+        }
+
+        [Test]
+        public void AfterTwentySecondsHePoursHimselfOutAndTheFirstTimeIntoHisBed()
+        {
+            List<(double At, UncleTurn Turn)> turns = Play(100, 124, false, Ann, Ben);
+            (double at, UncleTurn pour) = turns.First(one => one.Turn.Move == UncleMove.Pour);
+            Assert.That(at, Is.InRange(120, 122));
+            Assert.IsTrue(turns.Where(one => one.At < 120).All(one => one.Turn.Move != UncleMove.Pour));
+            Assert.IsEmpty(pour.Targets);
+
+            chooser.Becomes(UncleShape.Pancake, 130, false);
+            (_, pour) = Play(130, 152, false, Ann, Ben).Last();
+            Assert.AreEqual(UncleMove.Pour, pour.Move);
+            CollectionAssert.AreEqual(new[] { 2 }, pour.Targets, "To the nearest from now on.");
+        }
+
+        [Test]
+        public void FromHalfHisHealthHeBitesThreeSecondsBefore()
+        {
+            CollectionAssert.DoesNotContain(Play(100, 124, true, Ann).Select(one => one.Turn.Move), UncleMove.Bite, "The first Pour shows the rule.");
+            for (int round = 0; round < 2; round++)
+            {
+                double since = 200 + 100 * round;
+                chooser.Becomes(UncleShape.Tower, since, true);
+                List<(double At, UncleTurn Turn)> turns = Play(since, since + 27, true, Ann, Ben).Where(one => one.At >= since + 20).ToList();
+                CollectionAssert.AreEqual(new[] { UncleMove.Bite, UncleMove.Pour }, turns.Take(2).Select(one => one.Turn.Move));
+                CollectionAssert.AreEqual(new[] { 2 }, turns[0].Turn.Targets);
+                Assert.AreEqual(4, turns[1].At - turns[0].At, 0.11, "A second of biting and three to spoil it.");
+                Assert.AreEqual(UncleShape.Hill, chooser.Shape, "For that he is a hill again.");
+            }
+        }
+
+        [Test]
+        public void HeEndsAnAttackFirst()
+        {
+            chooser.Becomes(UncleShape.Tower, 200, false);
+            Assert.IsNotNull(Next(219, false, Ann));
+            Assert.IsNull(Next(222, false, Ann));
+            chooser.Over(223, false);
+            Assert.AreEqual(UncleMove.Pour, Next(224, false, Ann).Value.Move);
+        }
+
+        [Test]
+        public void ANewWakingForgetsTheLast()
+        {
+            Play(100, 124, false, Ann);
+            chooser.Begin(300);
+            Assert.AreEqual(UncleShape.Hill, chooser.Shape);
+            Assert.IsNull(Next(301.4, false, Ann));
+            Assert.IsEmpty(Play(301, 324, false, Ann).First(one => one.Turn.Move == UncleMove.Pour).Turn.Targets);
+        }
+
+        // ---- Whom he means
+
+        [Test]
+        public void PipsGoToEverybodyInTurnAndToTwoAtOnceIfThereAreThree()
+        {
+            List<int[]> Pips(params BossPlayer[] players)
+            {
+                HeWakesAtAHundred();
+                var targets = new List<int[]>();
+                for (int i = 0; i < 40; i++)
+                {
+                    chooser.Becomes(UncleShape.Hill, 200, false);
+                    if (Next(201, false, players) is UncleTurn { Move: UncleMove.Pips } turn)
+                        targets.Add(turn.Targets.ToArray());
+                }
+                return targets.Take(4).ToList();
+            }
+            CollectionAssert.AreEqual(new[] { new[] { 1 }, new[] { 2 }, new[] { 1 }, new[] { 2 } }, Pips(Ben, Ann));
+            CollectionAssert.AreEqual(new[] { new[] { 1, 2 }, new[] { 3, 1 }, new[] { 2, 3 }, new[] { 1, 2 } }, Pips(Cat, Ann, Ben));
+        }
+
+        [Test]
+        public void HeMeansNobodyWhoIsDownOrFarAway()
+        {
+            chooser.Becomes(UncleShape.Tower, 200, false);
+            Assert.IsNull(Next(201, false, At(1, 34, isDown: true)));
+            Assert.IsNull(Next(201, false, At(1, 74.5f), At(2, -6.5f)));
+            Assert.AreEqual(3, Next(201, false, At(1, 34, isDown: true), At(2, 74.5f), At(3, 73.5f)).Value.Targets.Single());
+        }
+
+        // ---- Three little ones
+
+        private void ThreeOfThem()
+        {
+            bodies = new Dictionary<int, float> { [0] = 20, [1] = 26, [2] = 32 };
+            chooser.Becomes(UncleShape.Three, 200, false);
+        }
+
+        [Test]
+        public void LittleOnesTakeTurnsTheNearestFirst()
+        {
+            ThreeOfThem();
+            List<(double At, UncleTurn Turn)> turns = Play(200, 210, false, At(1, 25), At(2, 40));
+            CollectionAssert.AreEqual(new[] { 1, 0, 2, 1, 0, 2 }, turns.Select(one => one.Turn.Body));
+            CollectionAssert.AreEqual(new[] { 1, 1, 2, 1, 1, 2 }, turns.Select(one => one.Turn.Targets.Single()));
+            Assert.IsTrue(turns.All(one => one.Turn.Move == UncleMove.LittleFlop));
+            Assert.AreEqual(1.6, turns[1].At - turns[0].At, 0.11);
+        }
+
+        [Test]
+        public void WhoIsLeftGoesOnAndTheLastOneWaitsLonger()
+        {
+            ThreeOfThem();
+            Play(200, 202, false, At(1, 25));
+            bodies.Remove(0);
+            CollectionAssert.AreEqual(new[] { 2, 1, 2 }, Play(202, 207, false, At(1, 25)).Select(one => one.Turn.Body));
+            bodies.Remove(1);
+            List<(double At, UncleTurn Turn)> alone = Play(207, 215, false, At(1, 25));
+            Assert.IsTrue(alone.All(one => one.Turn.Body == 2));
+            Assert.AreEqual(1.9, alone[2].At - alone[1].At, 0.11);
+        }
+
+        [Test]
+        public void TheyRunTogetherOnlyWhenTheLastFlopIsOver()
+        {
+            Play(100, 124, false, Ann);
+            ThreeOfThem();
+            List<(double At, UncleTurn Turn)> turns = Play(200, 225, false, At(1, 25));
+            int pour = turns.FindIndex(one => one.Turn.Move == UncleMove.Pour);
+            Assert.GreaterOrEqual(turns[pour].At, 220);
+            Assert.AreEqual(1.9, turns[pour].At - turns[pour - 1].At, 0.11);
+        }
+    }
+}

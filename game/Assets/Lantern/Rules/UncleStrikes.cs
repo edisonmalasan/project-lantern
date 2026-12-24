@@ -10,40 +10,49 @@ namespace Lantern.Rules
     /// </summary>
     public sealed class UncleFlop : BossStrike
     {
-        private readonly float fromX, floor, wide, high;
-        private readonly Arc arc = new Arc(Uncle.FlopHigh, Arc.PullFor(Uncle.FlopHigh, Uncle.FlopTakes), 0);
+        private readonly float fromX, floor, wide, high, takes;
+        private readonly Arc arc;
         private readonly List<DangerStrip> landing;
 
         /// <summary>wide and high are his box, and fromX is its middle.</summary>
         public UncleFlop(World world, UncleGreen green, int wide, int high, float fromX, bool right)
+            : this(world, green, wide, high, fromX, right, Uncle.FlopWarning, Uncle.FlopFar, Uncle.FlopHigh, Uncle.FlopTakes, Uncle.FlopOpen) { }
+
+        /// <summary>One of the three little uncles.</summary>
+        public static UncleFlop Little(World world, UncleGreen green, float fromX, bool right) => throw new NotImplementedException();
+
+        private UncleFlop(World world, UncleGreen green, int wide, int high, float fromX, bool right, float warning, float far, float rises,
+            float takes, float open)
         {
+            this.takes = takes;
+            arc = new Arc(rises, Arc.PullFor(rises, takes), 0);
             this.wide = wide;
             this.high = high;
             this.fromX = fromX;
             floor = green.Floor;
-            LandsAt = green.AtMost(fromX + (right ? Uncle.FlopFar : -Uncle.FlopFar), wide);
+            LandsAt = green.AtMost(fromX + (right ? far : -far), wide);
             landing = GroundLine.Fill(world, LandsAt - Half, LandsAt + Half, floor + high - Boss.Margin);
-            Warning = Uncle.FlopWarning;
-            Length = Lands + Uncle.FlopOpen;
+            Warning = warning;
+            Length = Lands + open;
         }
 
         public override IReadOnlyList<DangerStrip> Warned => landing;
 
         /// <summary>When he is down, and where his middle is then.</summary>
-        public float Lands => Uncle.FlopWarning + Uncle.FlopTakes;
+        public float Lands => Warning + takes;
         public float LandsAt { get; }
 
         /// <summary>His box at that moment.</summary>
         public Body BodyAt(float time)
         {
-            float since = Math.Max(0, Math.Min(Uncle.FlopTakes, time - Uncle.FlopWarning));
+            float since = Math.Max(0, Math.Min(takes, time - Warning));
             float feet = floor + Math.Max(0, (float)arc.HeightAt(since));
-            return new Body(Between(fromX, LandsAt, since / Uncle.FlopTakes), feet + high / 2, wide, high);
+            return new Body(Between(fromX, LandsAt, since / takes), feet + high / 2, wide, high);
         }
 
         public override IEnumerable<DangerStrip> Hurting(float time)
         {
-            if (time < Uncle.FlopWarning + arc.Rises || time >= Lands + Uncle.Impact)
+            if (time < Warning + arc.Rises || time >= Lands + Uncle.Impact)
                 return Nothing;
             Body body = BodyAt(time);
             IEnumerable<DangerStrip> under = DangerStrip.Cut(landing, body.X - Half, body.X + Half);
@@ -277,5 +286,29 @@ namespace Lantern.Rules
                     run.AddRange(DangerStrip.Cut(new[] { strip }, way > 0 ? start : float.NegativeInfinity, way > 0 ? float.PositiveInfinity : start));
             }
         }
+    }
+
+    /// <summary>The ball rolls.</summary>
+    public sealed class UncleRoll : BossStrike
+    {
+        public UncleRoll(World world, UncleGreen green, float fromX, bool right, bool hasNotch) => throw new NotImplementedException();
+        public override IReadOnlyList<DangerStrip> Warned => Array.Empty<DangerStrip>();
+        public float Stops => 0;
+        public float EndsAt => 0;
+        public bool IsInHole => false;
+        public float XAt(float time) => 0;
+        public override IEnumerable<DangerStrip> Hurting(float time) => Nothing;
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Array.Empty<DangerStrip>();
+    }
+
+    /// <summary>He bites a hole of his own shape out of the green, right in front of him.</summary>
+    public sealed class UncleBite : BossStrike
+    {
+        public UncleBite(UncleGreen green, int wide, float fromX, bool right) => throw new NotImplementedException();
+        public Area Hole => default;
+        public override IReadOnlyList<DangerStrip> Warned => Array.Empty<DangerStrip>();
+        public override IEnumerable<DangerStrip> Hurting(float time) => Nothing;
+        public IEnumerable<Spot> Eaten(World world) => Array.Empty<Spot>();
+        protected override IEnumerable<DangerStrip> Breaking(float time) => Array.Empty<DangerStrip>();
     }
 }
