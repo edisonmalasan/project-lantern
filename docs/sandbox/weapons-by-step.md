@@ -211,9 +211,9 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 | – | **Camel Spit** | Spark 2 | 0.04 | flies | 0.36 | 2.5 | 11 | 15 | 9, in an arc | Sticks: a third slower for 2 s. **The third one on the same Mob goes in its eyes:** for 2 s it attacks where you stood. The same Mob once in 8 s, a boss never. Big Spark, 3 Light: 55 in a cone 5 long, and a puddle 3 wide that is slippery for 4 s. If you do nothing for 20 s, it spits at the nearest friend. That does nothing at all |
 | – | **Cold Nose** | Flock 2 | 0.2 | 0.1 | 0.7 | 1 | 13 | 0 | runs 9, jumps 4 | One helper key. Bites; a small Mob with less than a quarter of its health it brings to you and holds for 2 s. Fetches what has dropped within 12, **also from the bottom of a hole up to 20 deep.** Stand still for 2 s, and it does too: only the nose is seen, no Mob notices it, and its next bite does double |
 
-**The seventh is a [Line](gear-and-growing.md#lines-whips-that-mark),** in place of the baton: **Scorpion Tail,** 13 there.
+**The seventh is a [Line](gear-and-growing.md#lines-whips-that-mark),** in place of the baton: **Long Sting,** 13 there.
 
-**Where they come from.** Umbrella Bat, Still Coming, the pack of Nobody's Tracks and the Pantomime Camel drop theirs ([drops](first-lands-mobs.md)). Made at the Workbench: *Conker* from 1 chestnut, 6 brass bars and 1 thread wax (a chestnut falls from 1 in 5 of the Meadow's round trees when you fell them); *Cold Nose* from 10 white hide and 2 claws; *Scorpion Tail* from 8 bones and 4 striped skin. **These go into `tools/recipes.json` with the lands' other materials, in ticket 2j,** for none of those is in there yet.
+**Where they come from.** Umbrella Bat, Still Coming, the pack of Nobody's Tracks and the Pantomime Camel drop theirs ([drops](first-lands-mobs.md)). Made at the Workbench: *Conker* from 1 chestnut, 6 brass bars and 1 thread wax (a chestnut falls from 1 in 5 of the Meadow's round trees when you fell them); *Cold Nose* from 10 white hide and 2 claws; *Long Sting* from 8 bones and 4 striped skin. **These go into `tools/recipes.json` with the lands' other materials, in ticket 2j,** for none of those is in there yet.
 
 ### Step 3
 
