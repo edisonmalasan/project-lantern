@@ -138,6 +138,21 @@ namespace Lantern.Rules
             return true;
         }
 
+        internal int CountOf(ItemKind kind) => stacks.Where(stack => stack.Kind == kind).Sum(stack => stack.Count);
+
+        /// <summary>For Crafting: uses up so many of a kind, from the last place backwards. They are there.</summary>
+        internal void Use(ItemKind kind, int count)
+        {
+            for (int place = Places - 1; place >= 0 && count > 0; place--)
+            {
+                if (stacks[place].Kind != kind)
+                    continue;
+                int used = Math.Min(count, stacks[place].Count);
+                Put(place, stacks[place].With(stacks[place].Count - used));
+                count -= used;
+            }
+        }
+
         private bool Move(Bag bag, Place from, Thing seen, Place to, Thing seenThere, bool half)
         {
             // From the bag to the bag is the bag's own rule.
