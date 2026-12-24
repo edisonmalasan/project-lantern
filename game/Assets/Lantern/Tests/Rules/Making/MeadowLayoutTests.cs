@@ -51,7 +51,7 @@ namespace Lantern.Tests.Rules
                 int wide = int.Parse(row[1].Split(' ')[0]);
                 Assert.AreEqual(wide, One(Drawn[0].Parts, Pieces[i]).Width, names[i]);
             }
-            foreach (string columns in new[] { "| 344–359 |", "| 360–385 |", "| 380–419 |", "| 486–525 |", "| 526–531 |" })
+            foreach (string columns in new[] { "| 344–359 |", "| 360–379 |", "| 380–419 |", "| 486–525 |", "| 526–531 |" })
                 StringAssert.Contains(columns, sheet);
         }
 
