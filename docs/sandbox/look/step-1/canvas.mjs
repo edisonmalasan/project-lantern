@@ -126,15 +126,15 @@ export function writePng(file, { width, height, data }) {
   writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(raw, { level: 9, memLevel: 9 })), chunk('IEND', Buffer.alloc(0))]));
 }
 
-/** Puts many small pictures on one sheet with a list, in the form the game reads (PictureSheet). all: [{ name, canvas, hinge: [x, y] in pixels, lift }]. */
-export function sheet(file, name, per, all, wide = 1024, gap = 2) {
+/** Puts many small pictures on one sheet with a list, in the form the game reads (PictureSheet). all: [{ name, canvas, hinge: [x, y] in pixels, lift, picture: its pixels, if they are ready }]. solid: no clear pixels between them. */
+export function sheet(file, name, per, all, { wide = 1024, gap = 2, solid = false } = {}) {
   const parts = []; let x = gap, y = gap, row = 0;
   for (const p of [...all].sort((a, b) => b.canvas.high - a.canvas.high || a.name.localeCompare(b.name, 'en', { numeric: true }))) {
     const { wide: w, high: h } = p.canvas; if (x + w + gap > wide) { x = gap; y += row + gap; row = 0; }
     parts.push({ ...p, x, y, w, h }); x += w + gap; row = Math.max(row, h);
   }
-  const height = Math.ceil((y + row + gap) / 4) * 4, data = Buffer.alloc(wide * height * 4);
-  for (const p of parts) { const { data: from } = p.canvas.picture(p.lift); for (let j = 0; j < p.h; j++) from.copy(data, ((p.y + j) * wide + p.x) * 4, j * p.w * 4, (j + 1) * p.w * 4); }
+  const height = Math.ceil((y + row + gap) / 4) * 4, data = Buffer.alloc(wide * height * 4); if (solid) for (let i = 3; i < data.length; i += 4) data[i] = 255;
+  for (const p of parts) { const { data: from } = p.picture ?? p.canvas.picture(p.lift); for (let j = 0; j < p.h; j++) from.copy(data, ((p.y + j) * wide + p.x) * 4, j * p.w * 4, (j + 1) * p.w * 4); }
   writePng(file + '.png', { width: wide, height, data });
   return { name, pixelsPerUnit: per, width: wide, height, parts: parts.map(p => ({ name: p.name, x: p.x, y: p.y, width: p.w, height: p.h, hingeX: p.hinge[0], hingeY: p.hinge[1] })) };
 }

@@ -1,6 +1,6 @@
 # The pictures of the first World: the list
 
-Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-tickets). **Nothing here is in the game yet.** What is drawn so far: the nine large drawings of (a). The look was decided in [How Blocks look](../../look.md); sizes in Spots are those of [#59](https://github.com/edisonmalasan/project-lantern/issues/59). What is drawn may be a little larger than its Spots.
+Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-tickets). **Nothing here is in the game yet.** What is drawn so far: the nine large drawings and the seven edges of (a). The look was decided in [How Blocks look](../../look.md); sizes in Spots are those of [#59](https://github.com/edisonmalasan/project-lantern/issues/59). What is drawn may be a little larger than its Spots.
 
 **Change [list.mjs](list.mjs), not the tables here.** `node docs/sandbox/look/step-1/list.mjs` writes them again, and `--check` says what is not drawn yet or has the wrong size.
 
@@ -37,6 +37,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 | Script | Makes |
 |---|---|
 | [ground.mjs](ground.mjs) | The large drawings: `node docs/sandbox/look/step-1/ground.mjs`, or with names for only some |
+| [edges.mjs](edges.mjs) | The edge sheets with their masks |
 | [show.mjs](show.mjs) | The contact sheets, with [scene.mjs](scene.mjs), which puts the pictures together as the game will |
 | [check.mjs](check.mjs) | Says whether the large drawings join themselves, and how large all files are |
 | [canvas.mjs](canvas.mjs) | The paper and pens all of them use |
@@ -63,7 +64,7 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 
 ![The new grounds beside silt, stone and brass, lit and unlit](kinds.png)
 
-**Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, stone, brass ore, hard stone, cold iron ore, old wall. In this sheet the pale line on top is only a straight stand-in: the edges come next.
+**Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, stone, brass ore, hard stone, cold iron ore, old wall.
 
 ### The edges
 
@@ -90,6 +91,18 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `edge-frame` | Edge of frame: dead straight, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #50 |  |
 | `edge-wall` | Edge of wall: torn edge of the back wall, no pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 <!-- /edges -->
+
+![Tops, slopes, steps and holes of each kind](edges.png)
+
+**How a quarter finds its picture,** tried in [scene.mjs](scene.mjs), which made the sheet above from nothing but these files:
+
+1. **It asks its three neighbours twice.** Once *against air*: is anything solid there? Once *against softer ground*: is something there that is as hard as this kind, or harder? (The order is above, under the large drawings.)
+2. If both answers are the same, one drawing is enough: this kind, cut by the mask of that case.
+3. If they differ, softer ground lies beside it. Then first the **softer** drawing, cut by the mask of the case *against air*, and on it **this** kind, cut by the mask of the case *against softer ground*. Without the first, small holes show between the two.
+4. **Lines** only for the case *against air*. So no pale line runs between two kinds.
+5. **The dark crack between two kinds is in the mask:** red (and green) says how much is ground, blue says the same without a dark rim. Where red is full and blue is not, darken the drawing by 0.8. Around ore the rim is broad: that is its socket. Whoever needs only the mask reads red.
+6. **Beside a slope there is no inner corner:** if the neighbour at the side, or above or below, is a slope, use nothing there.
+7. Which of the three looks: by the place of the Block, never by chance, so that all PCs show the same.
 
 ### Single pieces
 

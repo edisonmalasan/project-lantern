@@ -7,7 +7,7 @@ import { statSync } from 'node:fs';
 import { clamp, mix, smooth, light, blend, hash, curve } from '../brush.mjs';
 import { C, PALE, STONE, UMBER, UMBER_DARK, UMBER_PALE, grey, say } from '../cave.mjs';
 import { GROUNDS } from '../grounds.mjs';
-import { BRASS, SCRAPS } from '../made.mjs';
+import { BRASS as OLD_BRASS, SCRAPS } from '../made.mjs';
 import { Canvas, writePng } from './canvas.mjs';
 import { GROUND, here } from './list.mjs';
 
@@ -19,6 +19,8 @@ export function waves(x, y, fx, fy, s, size = 16) {
   return 2 * mix(mix(at(i, j), at(i + 1, j), p), mix(at(i, j + 1), at(i + 1, j + 1), p), q) - 1;
 }
 const INK = C.abyss.map(v => v * 0.8);
+/** Brass, a little yellower than in the pictures before step 1, away from the Snare's orange. Everything of brass in step 1 takes it from here. */
+export const BRASS = [OLD_BRASS[0] * 0.46, OLD_BRASS[1] * 0.7, OLD_BRASS[2] * 0.8], BRASS_LIT = light('#c8c298'), BRASS_DARK = [C['bronze-dark'][0] * 0.9, C['bronze-dark'][1] * 1.1, C['bronze-dark'][2]];
 
 // ---------------------------------------------------------------- Hard stone: tall closed columns, as they stand in a cliff. Facets instead of joints
 const COLUMNS = 11, HARD = [light('#14181d'), light('#39424b'), light('#67737c')];
@@ -32,12 +34,13 @@ function hard(x, y) {
   let v = mod(y - s.at - s.low * (t - 0.5) * w, 16); const half = v < 8 ? 0 : 1; v -= half * 8; const top = s.long[half] + (s.up - s.low) * (t - 0.5) * w, back = v < top; // back: the part that lost its front.
   const many = w > 1.6 ? 4 : 3, cut = q => (q + (q && q < many ? 0.55 * (h(q + (back ? 30 : 20)) - 0.5) : 0)) / many; let f = 0; while (t >= cut(f + 1) && f < many - 1) f++;
   // The facets turn from the light to the dark, one after the other.
-  let tone = mix(0.66, 0.12, f / (many - 1)) + 0.22 * (h(6) - 0.5) + 0.12 * (h(40 + f) - 0.5) + 0.05 * waves(x, y, 9, 0.4, 520) + 0.1 * waves(x, y, 0.4, 0.3, 521) - (back ? 0.17 : 0);
+  let tone = mix(0.66, 0.3, f / (many - 1)) + 0.22 * (h(6) - 0.5) + 0.12 * (h(40 + f) - 0.5) + 0.05 * waves(x, y, 9, 0.4, 520) + 0.1 * waves(x, y, 0.4, 0.3, 521) - (back ? 0.12 : 0);
+  tone = Math.max(tone, 0.34); // No face is so dark that it looks like a slit to fall into. Black is only in the joints.
   let c = tone < 0.5 ? blend(HARD[0], HARD[1], clamp(tone) * 2) : blend(HARD[1], HARD[2], clamp(tone * 2 - 1));
   if (f < many - 1) { const near = (cut(f + 1) - t) * w; if (f === 0) c = blend(c, HARD[2], 0.45 * smooth(0.03, 0.008, near)); }
   c = blend(c, INK, 0.8 * smooth(0.034, 0.012, Math.min(t, 1 - t) * w));
   if (back) { c = blend(c, INK, 0.6 * smooth(0.45, 0, v)); c = blend(c, INK, 0.75 * smooth(0.03, 0.01, top - v)); } // It lies in the shadow of the piece above it.
-  else { const under = v - top; c = blend(c, HARD[2], 0.6 * smooth(0.05, 0.03, under) + 0.12 * smooth(0.6, 0, under)); if (8 - v < 0.03) c = blend(c, INK, 0.7); }
+  else { const under = v - top; c = blend(c, HARD[2], 0.3 * smooth(0.05, 0.03, under) + 0.12 * smooth(0.6, 0, under)); if (8 - v < 0.03) c = blend(c, INK, 0.7); }
   return c;
 }
 
@@ -105,9 +108,9 @@ function brass(paper) {
     const at = ([u, v]) => [s.x + (u * Math.cos(s.a) - v * Math.sin(s.a)) * s.r, s.y + (u * Math.sin(s.a) + v * Math.cos(s.a)) * s.r], { shape, fold, holes = [] } = SCRAPS[Math.floor(h(s.n, 6) * 3)](), out = shape.map(at), far = mix(0.5, 1, clamp(s.z / 1.3)), dark = c => c.map(v => v * far), tone = 0.55 + 0.4 * h(s.n, 7);
     paper.lay(paper.line([...out, out[0]], 0.085), SOCKET, 0.95); const body = paper.area(out);
     paper.lay(body, (x, y) => dark(BRASS.map(v => v * tone * (1 - 0.3 * clamp((y - s.y) / s.r, -1, 1) + 0.12 * waves(x, y, 6, 6, 572, 8)))));
-    if (fold) paper.lay(paper.area(fold.map(at)), dark(C['bronze-dark']), 0.72);
+    if (fold) paper.lay(paper.area(fold.map(at)), dark(BRASS_DARK), 0.72);
     for (const q of holes) paper.lay(paper.dot(...at(q), s.r * 0.11 + 0.008), SOCKET);
-    for (let k = 0; k < out.length; k++) { const p = out[k], q = out[(k + 1) % out.length]; if (q[0] - p[0] > Math.abs(q[1] - p[1]) * 0.3) paper.lay(paper.line([p, q], 0.032), dark(light('#e9d7a4')), 0.5, body); }
+    for (let k = 0; k < out.length; k++) { const p = out[k], q = out[(k + 1) % out.length]; if (q[0] - p[0] > Math.abs(q[1] - p[1]) * 0.3) paper.lay(paper.line([p, q], 0.032), dark(BRASS_LIT), 0.5, body); }
   }
 }
 

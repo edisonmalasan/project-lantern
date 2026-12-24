@@ -8,7 +8,7 @@ import { light } from '../brush.mjs';
 import { write } from '../words.mjs';
 import { screen, writePng } from './canvas.mjs';
 import { GROUND as B, here } from './list.mjs';
-import { REED_LIGHT, Scene, WICK_LIGHT, lamp, plainTops } from './scene.mjs';
+import { REED_LIGHT, Scene, WICK_LIGHT, lamp } from './scene.mjs';
 
 const W = 1920, H = 1080, page = new Float32Array(W * H * 3);
 /** Puts a scene on the page, with its upper left corner at x, y. */
@@ -26,10 +26,20 @@ export function measure(data) {
 }
 
 const sheets = {
+  edges() {
+    // For each kind: a top, a slope up and down, a step, a hole of one Block, an underside, and a piece that hangs free.
+    const at = (k, soft) => ['............', '............', `..${k}.........`, `.${k}${k}${k}....${k}${k}..`, `${k}${k}${k}${k}${k}.${k}${k}${k}${k}${k}.`, `${k}${k}.${k}${k}.${k}${k}${k}${soft}${k}${k}`], kinds = [['#', 's', 'Stone, with silt in it'], ['s', 'd', 'Silt, with rubble in it'], ['d', 'd', 'Rubble'], ['h', '#', 'Hard stone, with stone in it'], ['b', '#', 'Brass ore, with stone in it'], ['f', 'h', 'Old wall, with hard stone in it']], words = [];
+    kinds.forEach(([k, soft, name], n) => {
+      const col = n % 2, row = Math.floor(n / 2), dark = false, s = new Scene(at(k, soft).slice(1), { inside: 5, slopes: [[1, 2, 'br'], [3, 2, 'bl'], [7, 2, 'br'], [10, 3, 'bl']], lamps: [lamp(2.6, 0.3, 7.5, WICK_LIGHT), lamp(8.5, 0.5, 6.5)] });
+      if (n === 0) { s.soft(6.5, 2.2, 1.4, light(token.wick), 0.1); s.figure('wick', 6.5, 3, 1); } if (n === 3) s.figure('reed', 6.5, 3, -1);
+      for (let j = 0; j < s.high; j++) for (let i = 0; i < s.wide; i++) { const f = 1; for (let q = 0; q < 3; q++) s.rgb[(j * s.wide + i) * 3 + q] *= f; }
+      onto(s, col * 960, row * 360 - 40 + 0); words.push([col * 960 + 14, row * 360 + 4, name, 17, '#efe8d8']);
+    });
+    finish('edges', words);
+  },
   kinds() {
     const rows = ['........................', '........................', 's#######hhhhhhhhhhffffff', 'ss##bb##hhhiiihhhhffffff', 'ss#bbb##hhhhiiihhhffffff', 'sss#b###hhhhhhihhhffffff'], tops = [0, 1].map(dark => {
-      const s = new Scene(rows, { inside: 6, lamps: dark ? [] : [lamp(1.8, 0.7, 7.5, WICK_LIGHT), lamp(8.4, 0.5, 8), lamp(15.4, 0.6, 8.5), lamp(21.6, 0.8, 7.5, REED_LIGHT)] }); plainTops(s);
-      s.soft(1.8, 1.12, 1.5, light(token.wick), 0.12); s.figure('wick', 1.8, 2, 1); s.soft(21.6, 1.05, 1, light(token.reed), 0.07); s.figure('reed', 21.6, 2, -1); return s;
+      const s = new Scene(rows, { inside: 6, lamps: dark ? [] : [lamp(1.8, 0.7, 7.5, WICK_LIGHT), lamp(8.4, 0.5, 8), lamp(15.4, 0.6, 8.5), lamp(21.6, 0.8, 7.5, REED_LIGHT)] });       s.soft(1.8, 1.12, 1.5, light(token.wick), 0.12); s.figure('wick', 1.8, 2, 1); s.soft(21.6, 1.05, 1, light(token.reed), 0.07); s.figure('reed', 21.6, 2, -1); return s;
     });
     tops.forEach((s, n) => onto(s, 0, 60 + n * 540));
     const names = [[45, 'Silt'], [170, 'Stone'], [400, 'Brass ore in stone'], [720, 'Hard stone'], [1000, 'Cold iron ore in hard stone'], [1660, 'Old wall: nobody can dig it']];
