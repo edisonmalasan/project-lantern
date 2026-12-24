@@ -138,6 +138,9 @@ namespace Lantern.Rules
         public readonly ItemGroup Group;
         public readonly int Stage;
 
+        /// <summary>Quiet, unless a sheet gives it another.</summary>
+        public Rarity Rarity => Kind == ItemKind.NineSkips ? Rarity.Ticking : Rarity.Quiet;
+
         /// <summary>How many fit in one place.</summary>
         public readonly int Largest;
 
