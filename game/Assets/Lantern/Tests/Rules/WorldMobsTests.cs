@@ -81,6 +81,37 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void EveryChangeIsHeardOfByItself()
+        {
+            Pc reed = Joined(1);
+            int id = Trundler(168);
+            foreach (Func<MobState, MobState> change in new Func<MobState, MobState>[]
+            {
+                mob => mob.At(169, mob.Y, mob.FacesRight), mob => mob.At(mob.X, mob.Y + 1, mob.FacesRight),
+                mob => mob.At(mob.X, mob.Y, false), mob => mob.With(3), mob => mob.Doing(MobAct.Warns, 1, 5, 6),
+                mob => mob.Doing(MobAct.Warns, 2, 5, 6), mob => mob.Doing(MobAct.Warns, 2, 7, 6), mob => mob.Doing(MobAct.Warns, 2, 7, 8)
+            })
+            {
+                MobState before = Mobs[id];
+                Mobs.Set(id, change(before));
+                Assert.AreNotEqual(before, Mobs[id]);
+                Play(0.5);
+                Assert.AreEqual(Mobs[id], reed.Guest.Mobs[id]);
+            }
+        }
+
+        [Test]
+        public void NoNumberIsGivenTwice()
+        {
+            int first = Trundler(165), second = Trundler(166);
+            host.MobTakenAway(first);
+            int third = Trundler(167);
+            host.MobTakenAway(third);
+            Assert.AreEqual(4, new[] { first, second, third, Trundler(168) }.Distinct().Count());
+            Assert.AreEqual(2, Mobs.Ids.Count());
+        }
+
+        [Test]
         public void MobsAreHeardOfWhenTheyComeNearAndNoLongerWhenTheyAreFarOff()
         {
             Pc reed = Joined(1);
@@ -88,7 +119,10 @@ namespace Lantern.Tests.Rules
             reed.Guest.MobGone += (mob, last, how) => gone.Add((mob, how));
             int id = Trundler(160.5f + 33);
             Play(1);
+            Mobs.Set(id, Mobs[id].Doing(MobAct.Warns, now));
+            Play(1);
             Assert.IsEmpty(reed.Guest.Mobs);
+            Assert.IsEmpty(gone);
 
             Walk(32);
             Assert.AreEqual(1, reed.Guest.Mobs.Count);
@@ -190,6 +224,30 @@ namespace Lantern.Tests.Rules
             Assert.IsEmpty(wick.Guest.Mobs);
             foreach (Pc pc in pcs)
                 AssertTheSame(pc);
+        }
+
+        [Test]
+        public void EachPlayersLuckAndBadLuckCount()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            Rolls rolls = Even(3), same = Even(3);
+            var badLuck = new[] { new BadLuck(), new BadLuck() };
+            var scrap = new int[2];
+            for (int i = 0; i < 60; i++)
+            {
+                host.MobBeaten(Trundler(165), new[] { 1, 2 }, rolls, player => player == 1 ? 50 : -20);
+                for (int who = 0; who < 2; who++)
+                    scrap[who] += Loot.Roll(MobDrops.LinesOf(MobKind.Trundler), badLuck[who], same, who == 0 ? 50 : -20)
+                        .Things.Where(one => one.Kind == ItemKind.Scrap).Sum(one => one.Count);
+            }
+            Play(1);
+            Assert.Greater(scrap[0], scrap[1]);
+            foreach (Pc pc in pcs)
+            {
+                Assert.AreEqual(scrap[pc.Player - 1], pc.Character.Bag.CountOf(ItemKind.Scrap));
+                CollectionAssert.AreEqual(badLuck[pc.Player - 1].Pack(), pc.Character.Finds.BadLuck.Pack());
+                AssertTheSameCharacter(pc);
+            }
         }
 
         [Test]
