@@ -38,7 +38,8 @@ namespace Lantern.Rules
         public static HurtBy Mob(int mob, MobState it, bool isHeavy = false) => new HurtBy(HurtOf.Mob, mob, it.Since, (byte)(isHeavy ? 1 : 0));
         public static HurtBy Boss(int boss, int attack, byte part = 0) => new HurtBy(HurtOf.Boss, boss, attack, part);
         public static HurtBy Bee(int bee) => new HurtBy(HurtOf.Bee, bee, 0, 0);
-        internal static HurtBy Host => new HurtBy(HurtOf.Host, 0, 0, 0);
+        /// <summary>Only the Host says so. From a Guest it counts for nothing.</summary>
+        public static HurtBy Host => new HurtBy(HurtOf.Host, 0, 0, 0);
 
         /// <summary>The attack as a whole.</summary>
         internal HurtBy Whole => new HurtBy(Of, Number, Which, 0);
