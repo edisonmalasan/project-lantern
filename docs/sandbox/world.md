@@ -45,7 +45,7 @@ By the Game Designer, 2026-12-24. **25 wide and 14 high:** from your own middle 
 
 ### The Reel (step 2)
 
-By the Game Designer, 2026-12-24, for ticket 2N. First guesses, not played; the Lead Programmer has not checked yet that it can be built. It takes the place of the one in [the old plan](../first-area-rules.md#the-reel).
+By the Game Designer, 2026-12-24, for ticket 2N. First guesses, not played. The Lead Programmer has checked, by reading and calculating, that it can be built. It takes the place of the one in [the old plan](../first-area-rules.md#the-reel).
 
 **A tap flies you to it, holding swings.** The button, the aim and the choice stay as they are.
 
@@ -58,10 +58,11 @@ By the Game Designer, 2026-12-24, for ticket 2N. First guesses, not played; the 
 | A friend, a Ghost, a Mob, one of your Helpers | The same as without the Reel |
 
 - **Reach 6,** as the thread. **Speed 18,** so 0.33 s for the whole way. After 0.5 s it ends, wherever you are.
-- **The hop:** 13 a second upwards, as when you jump off a thread; sideways at most 8. Your air dash is back.
-- **Ends early:** jump gives the hop at once, dash a dash. A hit, a friend's pull, falling, the pause menu or the target going away end it without a hop. A corner in the way does not: you slide along it.
+- **The hop:** it sets your upward speed to 13 a second and never adds to the speed of the flight; sideways at most 8. Your air dash is back.
+- **Over the edge:** after the side of a Block, the hop carries you gently over the edge, 3 a second towards it once your feet are above it, unless you hold away. So you land on the top Block without touching the stick.
+- **Ends early:** jump gives the hop at once, dash a dash. A hit, a friend's pull, falling, the pause menu or the target going away end it without a hop. A corner in the way does not: you slide along it, also when you fly straight up under an edge.
 - **Not while** healing, fallen or snared.
-- **No hovering:** the same hook, or a Block within 2 of the last one, takes you again only when you have landed or been somewhere else on the thread.
+- **No hovering and no endless climbing:** only one flight to a Block until you have landed, or taken a hook, a lamp post or a Street Lamp. The same hook, lamp post or Street Lamp not twice in a row, until you have landed or taken something else. Holding to swing is always allowed, as without the Reel. So a high wall without a hook still needs a landing on the way, and digging shafts keeps its use.
 - **It costs nothing,** takes no slot and is yours for good, in every World.
 - **You get it** from Old Hush, everybody who took part, on the first win. Whoever has not got it, also from a win in step 1, touches the memory lamp of a beaten Old Hush.
 - **Your own PC moves you,** as in a swing, and tells the Host only what you hold.
