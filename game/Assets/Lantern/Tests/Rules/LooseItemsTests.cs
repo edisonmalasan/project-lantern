@@ -252,7 +252,13 @@ namespace Lantern.Tests.Rules
                     case 2: worked = bag.Move(from, to, seen); break;
                     case 3: worked = bag.MoveHalf(from, to, seen); break;
                     case 4: worked = room && loose.Throw(bag, from, seen, random.Next(-1, 1200), player, now) != 0; break;
-                    case 5: worked = loose.Join(id, other, now); break;
+                    case 5:
+                        // With so many kinds, two at random are hardly ever the same: mostly take one that is.
+                        int[] same = ids.Where(i => i != id && loose[i].Thing == loose[id].Thing).ToArray();
+                        if (same.Length > 0 && random.Next(4) > 0)
+                            other = same[random.Next(same.Length)];
+                        worked = loose.Join(id, other, now);
+                        break;
                     case 6: worked = bag.Mark(from, seen, random.Next(3) == 0); break;
                     case 7:
                         int before = bag.Version;
