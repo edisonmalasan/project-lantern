@@ -100,6 +100,18 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(MayBegin(GulpAt(20, 7), Player(25, 7)));
         }
 
+        [Test]
+        public void NotThroughAWallNorWhenTheyHaveClimbedMeanwhile()
+        {
+            for (int y = 1; y <= 5; y++)
+                Stone(22, y);
+            Assert.IsFalse(MayBegin(GulpAt(20), Player(24)));
+            Assert.IsTrue(MayBegin(GulpAt(20), Player(17)));
+            for (int y = 1; y <= 3; y++)
+                Stone(17, y);
+            Assert.IsNull(Leap.Target(world, Shape, GulpAt(20), Player(17.5f, 4)), "They stand 3 above it now.");
+        }
+
         // ---- The way
 
         [Test]
@@ -167,6 +179,17 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(rests, leap.Body.X, 0.1);
                 Assert.AreEqual(1, Feet(leap), 0.001);
             }
+        }
+
+        [Test]
+        public void WhatHangsInTheWayStopsItAndItDoesNotGoOnUnderIt()
+        {
+            for (int y = 3; y <= 10; y++)
+                Stone(22, y);
+            var leap = new Leap(Shape, GulpAt(20), 25, 1);
+            leap.Passes(world, 2);
+            Assert.AreEqual(21.4f, leap.Body.X, 0.1);
+            Assert.AreEqual(1, Feet(leap), 0.001);
         }
 
         [Test]

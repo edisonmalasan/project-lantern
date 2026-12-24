@@ -106,16 +106,9 @@ namespace Lantern.Rules
             return new Hop(world, its, PlaceOf(mob.FromX, mob.FromY), PlaceOf(mob.AimX, mob.AimY));
         }
 
-        // As the Walker looks at it: up where it is, along two rows, and down where it lands.
-        private static bool IsFree(World world, Mob mob, Spot from, Spot to, int over)
-        {
-            if (!MobWalking.HasRoom(world, mob, from, to.X, over) || !MobWalking.HasRoom(world, mob, from, to.X, over + 1))
-                return false;
-            for (int row = to.Y; row < from.Y + over; row++)
-                if (!MobWalking.HasRoom(world, mob, new Spot(to.X, row)))
-                    return false;
-            return true;
-        }
+        // Two rows are free all along, as the Walker asks for. Then the way down is free too: it would stand higher else.
+        private static bool IsFree(World world, Mob mob, Spot from, Spot to, int over) =>
+            MobWalking.HasRoom(world, mob, from, to.X, over) && MobWalking.HasRoom(world, mob, from, to.X, over + 1);
 
         /// <summary>The body, so many seconds after the hop began.</summary>
         public Body At(double since)

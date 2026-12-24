@@ -363,6 +363,7 @@ namespace Lantern.Tests.Rules
             hopping.Push(world, right: true, blocks: 3);
             Assert.IsNull(hopping.Now);
             Assert.AreEqual(new Spot(14, 3), hopping.At, "From where it was in the air.");
+            Assert.IsTrue(hopping.IsReady, "Over nothing it falls at once.");
 
             Fill(world, 13, 13, 1, 9);
             hopping = new Hopping(Gulp, new Spot(10, 1));

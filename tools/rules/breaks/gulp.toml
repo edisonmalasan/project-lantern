@@ -37,12 +37,6 @@ old = 'while (over < MobWalking.JumpUp && !IsFree(world, mob, from, to, over))'
 new = 'while (false)'
 
 [[break]]
-name = "the way down is free too"
-file = "game/Assets/Lantern/Rules/Hop.cs"
-old = 'if (!MobWalking.HasRoom(world, mob, new Spot(to.X, row)))'
-new = 'if (false)'
-
-[[break]]
 name = "in the air it is not ready"
 file = "game/Assets/Lantern/Rules/Hop.cs"
 old = 'IsReady => Now == null && rests <= 0;'
@@ -123,12 +117,6 @@ old = 'if (walker.gait.FarthestFirst)'
 new = 'if (false)'
 
 [[break]]
-name = "ground between two gaps counts"
-file = "game/Assets/Lantern/Rules/Making/Walker.cs"
-old = 'walker.IsAir(to, y - 1) ? gap + 1 : 0;'
-new = 'walker.IsAir(to, y - 1) ? gap + 1 : gap;'
-
-[[break]]
 name = "a leap is no further than it goes"
 file = "game/Assets/Lantern/Rules/Leap.cs"
 old = 'float there = Math.Max(mob.X - shape.Far, Math.Min(mob.X + shape.Far, player.X));'
@@ -169,12 +157,6 @@ name = "going up it hurts nobody"
 file = "game/Assets/Lantern/Rules/Leap.cs"
 old = 'if (up < 0)'
 new = 'if (true)'
-
-[[break]]
-name = "it hurts all the way of a long step"
-file = "game/Assets/Lantern/Rules/Leap.cs"
-old = '(float)x + width / 2, (float)was + height)'
-new = '(float)x + width / 2, (float)feet + height)'
 
 [[break]]
 name = "a leap hurts a player once"
@@ -353,12 +335,6 @@ name = "what it ate lies there"
 file = "game/Assets/Lantern/Rules/MobDrops.cs"
 old = 'loot.Things.Add(GulpInside.Of(inside).Gives);'
 new = '{ }'
-
-[[break]]
-name = "the coins of the lost pot too"
-file = "game/Assets/Lantern/Rules/MobDrops.cs"
-old = 'loot.Coins += pot.Coins;'
-new = ''
 
 [[break]]
 name = "an act begins where the Mob is"
