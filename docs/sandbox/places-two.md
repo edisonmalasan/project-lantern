@@ -34,7 +34,7 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Front steps | House Rules | 268 | 448 | 44 | 24 | Roofline | – | 40×20 | 0 | street; open until woken |
 | Loading ramp | Special Delivery | 330 | 448 | 24 | 10 | Roofline | – | 24×10 open | 0 | street |
 | Start | the start | 990 | 448 | 21 | 13 | Roofline | – | 21×13 open | 0 | – |
-| Crooked house | Nobody Home | 1040 | 448 | 20 | 12 | Roofline | – | 16×8 | 0 | street, two doors |
+| Crooked house | Nobody Home | 1040 | 449 | 20 | 12 | Roofline | – | 16×8 | 0 | street, two doors |
 | Belfry | Old Hush | 1090 | 449 | 32 | 17 | Roofline | – | 28×13 | 0 | street, two doors |
 | Exchange | Wrong Number | 700 | 424 | 40 | 26 | Roofline | – | 36×22 | 0 | stairs down from the street; its roof is the street |
 | Fairground | Once Around | 1450 | 448 | 54 | 20 | Roofline | – | 50×16 | 0 | street; open until woken |
@@ -58,6 +58,8 @@ Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any fl
 | Sun room | All About Me | 1706 | 166 | 48 | 48 | Deep | Star Machine | 44×44 | 0 | from the door |
 
 **Check:** `python tools/places_check.py` reads this table: every outer size follows from inside and floor, all are inside the World and their layer, any two are 8 or more apart (so a tunnel fits), a room within another is wholly in it, the four towers stand one in each quarter, and the mirrored World passes too. `python tools/places_check_test.py` shows that each check can fail. **It does not show that the places can be walked to;** that is check C28 below.
+
+**Crumb and Peg** are not in the table: Crumb lies straight under the start, and Peg's cellar hangs under a chamber that the seed picks. Both stand as in [the 800 × 240 World](first-world-maker.md#how-it-grows-into-the-small-world).
 
 ### Places that appear later
 
@@ -147,7 +149,7 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 
 | No. | Laid from game step | Does | After | An older Small World | Differs from #46 |
 |---|---|---|---|---|---|
-| 13 | 2 | Day surface: the recipe for 800 × 240; a plot kept flat for Lost Property; a Resident's buried knock | 7 | – | new |
+| 13 | 2 | [The recipe for 800 × 240](first-world-maker.md#11-the-larger-world-of-step-2-800--240): the crooked house, a flat plot for Lost Property, Crumb under the start and Peg's cellar. The step's own draw is Peg's slot | 4 | – | new |
 | 14 | 3 | Choose the sides (mirror or not) and lay the Biome columns of section 1 | 1 | has them | new |
 | 15 | **3 (was: as built)** | **All five layers' ground:** Roofline, Under-streets, Deep Halls, and also the Low Fires (with the Foundry's ground) and the High Spray (the Windy Roofs' buildings), with every Biome's own ground and caves: Frost Yard, Salt Flats and Galleries, Wave's Foot, Wild Glasshouse, Cisterns, Wheelhouse, Heartworks, Lampcap Green | 2 | has all of it; Mobs and plants start when their version comes, and then the High Spray (step 7) and the Low Fires (step 8) get their pots, chests and flame | #46 has two layers and one chalk and stone mix |
 | 16 | 3 | Keep **every rectangle of section 1**, filled with the ground or air of its place: no ore, find, tank or small Biome inside; a tunnel cut up to its door | 3 | has them | #46 keeps only the Belfry, the start and the houses, and saves no name for a rectangle |
