@@ -5,8 +5,11 @@ name = "a heal goes on after a hit"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
 old = '''
             healsAt = null;
-            if (State != LifeState.Stands || Health == 0'''
-new = '            if (State != LifeState.Stands || Health == 0'
+            // Whoever has fallen has no health.
+            if (Health == 0'''
+new = '''
+            // Whoever has fallen has no health.
+            if (Health == 0'''
 
 [[break]]
 name = "a hit from the old place counts"
@@ -15,16 +18,10 @@ old = 'if (struck < Since)'
 new = 'if (false)'
 
 [[break]]
-name = "a Ghost is hurt"
+name = "one without health, fallen or about to, is hurt"
 file = "game/Assets/Lantern/Rules/Vitals.cs"
-old = 'if (State != LifeState.Stands || Health == 0 || damage'
-new = 'if (Health == 0 || damage'
-
-[[break]]
-name = "one without health is hit again before they fall"
-file = "game/Assets/Lantern/Rules/Vitals.cs"
-old = 'State != LifeState.Stands || Health == 0 || damage'
-new = 'State != LifeState.Stands || damage'
+old = 'if (Health == 0 || damage'
+new = 'if (damage'
 
 [[break]]
 name = "a hit without damage makes safe"

@@ -68,7 +68,8 @@ namespace Lantern.Rules
             if (struck < Since)
                 return false;
             healsAt = null;
-            if (State != LifeState.Stands || Health == 0 || damage <= 0 || now < safeUntil)
+            // Whoever has fallen has no health.
+            if (Health == 0 || damage <= 0 || now < safeUntil)
                 return false;
             Health = Math.Max(0, Health - damage);
             safeUntil = now + SafeAfterHit - Early;
