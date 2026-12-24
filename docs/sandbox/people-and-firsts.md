@@ -396,7 +396,7 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 | Neverback | Crumb | *"The old road in the Dunes is not where it was yesterday."* |
 | Tall Goodnight | Sill | *"Light the five dead lamps in the wood tonight. Someone will object."* |
 | The Carried Queen | Crumb | *"I need honey. The ants have a whole queen full of it."* |
-| Sixty of Us | Bob | *"That big fish in the lake? Count again. It's sixty small ones."* |
+| Sixty of Us | Bob | *"Fifty-nine fish in that lake. I counted. One of them is missing."* |
 | Slow Winter | Dot | *"It snowed on the Dunes this morning. The mountain must be moving."* |
 | Gone Already | Tam | *"You won't catch that hare on foot. Try a colt's back."* |
 | Crosswind | Cork | *"The wind turned round today. All four winds did. With one tail."* |
@@ -425,7 +425,7 @@ Each is told by one Resident, once, when the thing has become possible. Then it 
 | Almost Midnight | Sill | *"The wave leaned. I check every day. Today it leaned."* |
 | Snowed Under | Dab | *"They only want to be warm. That's rather the problem."* |
 
-**Sixty of Us** is one of the four bosses of the first full game, so Bob has plain words too, if you ask again: *"Make a drowned watch, and throw it into the Lampcaps' lake."* It stays beside the way and never holds up Crumb's next tip.
+**Sixty of Us** is one of the four bosses of the first full game, so Bob has plain words too, if you ask again: *"One fish sits alone beside the Lampcaps' lake. Dig it a way."* It stays beside the way and never holds up Crumb's next tip.
 
 **Gone with their bosses, since 2026-12-25:** the rumours of Hold Still, Going Down, Special Delivery, Once Around and Overdue.
 
