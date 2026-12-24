@@ -132,6 +132,8 @@ No small event breaks a placed Block.
 | The Two Who Went Up | Tower room | 36 × 22 | With the World, Heartworks top |
 | The Keeper | The Great Clock | 40 × 24 | With the World |
 
+**What stands inside each room**, compared with the attacks: [boss rooms](boss-rooms.md). Where the two differ, that sheet wins (Neverback's pit is 11 high inside).
+
 ### The four new ones
 
 One character is about 2 blocks across.
@@ -213,7 +215,7 @@ A seed never breaks the rule that every required path can be finished alone, and
 | Secret seed | The World |
 |---|---|
 | **Both Troubles** | The Hush and the Crumble, one at each end |
-| **Raining Upwards** | Hanging Rain everywhere: high, slow jumps |
+| **Raining Upwards** | Hanging Rain everywhere: high, slow jumps ([numbers](world.md#hanging-rain-in-numbers)) |
 | **Every Lost Thing** | The stall never leaves, and odd things wander every Dim |
 | **Everybody Home** | Every early Resident is already there, among ruined houses you mend |
 
@@ -226,7 +228,7 @@ In a Base with Residents, during the Bright or an evening. They cost nothing, yo
 | **Moving-in Supper** | A new Resident's first evening | Everyone gathers at a table; that Resident sells one extra fresh thing |
 | **Chairs Outside** | Four or more happy Residents, on a Lamp face of the moon dial | Everybody carries a chair out into the street, all windows are lit, music, dancing you can join |
 | **Well Done** | The day after a main boss is first beaten | Residents hang a banner of it and say what they saw |
-| **Your Own** | You ring a small hand bell at home, any time | Music and lanterns until you ring it again |
+| **Your Own** | You ring a [hand bell](people-and-firsts.md#what-jolly-sells) at home, any time | Music and lanterns until you ring it again |
 
 ## Events of the seasons
 
@@ -236,7 +238,7 @@ Written by the Writer. **The clock stands still, but somewhere outside a real ye
 - **Missed it?** The Host can switch any of the four on in the World's settings, on any day, and then everything in it can be had. So nobody waits a year, and nobody needs to change their PC's date.
 - **What you can only get while one runs** is for looks and laughs, never strength. What you got stays yours, and you may give it to a friend.
 - **The boss:** Lost Property in other clothes, with the same attacks and warnings. It comes at the end of the Night of Lost Things, as always, and gives that season's Outfit piece.
-- None touches a placed Block, and none changes the Bright, the Dim or what Mobs drop.
+- None touches a placed Block, and none changes the Bright, the Dim or what Mobs drop, **but for one thing more:** every Mob may leave a [season bag](filling-gaps.md#the-seasons-bags-and-one-day-more-row-93-step-8b), 1 in 30.
 
 | Event | What you see | What changes | Only then | Lost Property wears |
 |---|---|---|---|---|
@@ -256,8 +258,15 @@ By the Writer, 2026-12-24, checked. **Bold** was already promised in the table a
 | **Wrong Faces** | Somebody Else's Hat, Backwards Coat, Inside Out Coat, False Nose, Big Paper Ears, Two-Faced Mask, Tall Shoulders, Curtain Dress, Moustache Mask, Wrong Shoes, Sack Suit, Egg Mask | **Wall of Masks**, Painted Stranger, Grinning Lamp, Cardboard Friend, Coat in a Coat, Mirror with a Face | Toffee Pear, Nut Loaf, Lampcap Pie, Wrong Cake, Baked Chestnuts |
 | **Warm Windows** | **Scarf for Two**, Wrapping Paper Coat, Bow on Your Back, Bobble Hat, Thick Mittens, Ear Warmers, Parcel Hat, Blanket Boots, Lamp Cosy, String and Label, Window Cape, Woolly Jumper | **Glowing Window**, Paper Stars, Stack of Parcels, Snowball Lamp, Candle Row, Fireside Rug | Spice Biscuits, Thick Chocolate, Baked Pudding, Orange Slices, Leek Soup |
 
-- **Looks are looks:** they change no number. What the dishes do and cost is for the Game Designer.
-- **The paper masks** of Mobs you have unmasked (*Wrong Faces*) and the wrapping paper (*Warm Windows*) come on top and are not counted.
+- **Looks are looks:** they change no number. What the dishes do and cost, and what the rest costs: [the seasons' bags](filling-gaps.md#the-seasons-bags-and-one-day-more-row-93-step-8b).
+- **The paper masks** of Mobs you have unmasked (*Wrong Faces*) and the wrapping paper (*Warm Windows*) come on top and are not counted. By the Game Designer, 2026-12-24, both at the Sewing Table:
+
+| | Made from | How it works |
+|---|---|---|
+| **Paper mask** | 2 paper wings, 1 dye of any colour | You learn it when you take the mask off that Mob with your thread. A look for *what is on top*. It hides neither your flame nor your arrow. Mobs are not fooled |
+| **Wrapping paper** | 1 paper wing, 1 dye of any colour, makes 5 | One sheet wraps one thing, or one pile of the same. Whoever opens it tears the paper. A parcel that comes back unopened still has it on |
+
+You know wrapping paper as soon as the season runs, and **the first parcel you take from a sill holds 3 sheets,** so everybody can leave one. Old Year sells 5 for 2 Mobs' worth. What you know, you keep, but both can be made only while their season runs.
 - *Wrong Cake* looks like a pie. *Cardboard Friend* waves when you turn your back. *Mirror with a Face* is a painting. *Lamp Cosy* is a tea cosy for your head, and your flame always shines through.
 - No look covers the flame or the white arrow over your head. The colours come from [the 27](machines-and-building.md#the-27-colours).
 - No brand, no real holiday, no religion. **Six decorations** is my number: no sheet gave one.

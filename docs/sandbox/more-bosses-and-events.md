@@ -12,7 +12,7 @@ Written 2026-12-24 by the Game Designer (AI) after [decisions 30 and 33](../deci
 6. A frame around the place, Blocks that break in the fight and come back to your bag, health that grows with friends (a third more for two, twice for three, two and two thirds times for four: [balance](balance.md)): all as before.
 7. **Cost:** small (like Nobody Home), middle (like Neverback), large (like The Two Who Went Up).
 
-A weapon in a line is a promise, not a plan. Each gets its own section in the step in which it is built.
+A weapon in a line is a promise, not a plan. Its numbers are in [all weapons, step by step](weapons-by-step.md#5-the-numbers); each gets its own section in the step in which it is built.
 
 ## 2. The new bosses
 
@@ -269,7 +269,7 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 - **A first win opens:**
   - **Fast spreading ends.** Its pollen carried the Hush, the Crumble and the Hurry through the World. From now on they creep half as fast, for good.
   - The **ring key**, which had grown into its heart: the door of the Star Machine.
-  - **The Locked Library's night shift:** the deep shelves open, with new Mobs and the things of stage 7.
+  - **The Locked Library's night shift:** the deep shelves open, with [four new Mobs](mob-numbers.md#step-7-high-wind-and-the-library-at-night) and the things of stage 7.
   - *Green Thumb*, an Accessory: vines and roots grow a step where you hang still.
 - **Weapons:**
   - Steel, **Pruning Hour:** shears as long as you are. What you cut falls off and lies there as a weapon for once: a Mob's own claw, wheel, or umbrella.
@@ -411,6 +411,8 @@ Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 
 
 The rules for all of [our World Events](events-and-places.md) hold here too: 60 seconds' warning, no placed Block broken, nothing taken, no Resident hurt, ignoring one costs nothing, never two at once, never during a boss.
 
+**Waves, Mobs, prices and prizes in numbers:** [Mobs in numbers](mob-numbers.md#3-new-ones-step-by-step).
+
 **New for all Events, old and new:**
 
 - **A bar at the top of the screen** with the Event's name and how far it is, in hours of a small clock face. For Events with waves, also the number of the wave.
@@ -453,7 +455,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 
 | | |
 |---|---|
-| **Starts** | After Old Hush, once anybody has 140 health, 1 day in 8 until the first win, then 1 in 20. Or beat a **tin drum** (8 tin soldiers' buttons, dropped by the single scouts who walk about on the surface) |
+| **Starts** | After Old Hush, once anybody has 140 health, 1 day in 8 until the first win, then 1 in 20. Or beat a **tin drum** (8 tin soldiers' buttons, dropped by the single Flag Bearers who walk about on the surface) |
 | **Warning** | A drum, very far away, that gets nearer |
 | **Its idea** | **An army of 90 tin toy soldiers out of the shop windows marches to one drum.** They step, turn, stop and strike on its beat, all together. Beside the drum they are strong; where nobody hears it they walk into walls |
 | **Four kinds** | Riflemen (in rows), Lancers (on wooden horses), Cooks (throw hot soup, slow and wide), Sappers (bring a ladder and climb over your wall; they never break it) |
@@ -569,7 +571,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Its idea** | **They measure everything, and where a tape lies, something happens.** Inspectors walk in twos with a tape between them. Whatever is between the two is hit on the next beat. Cut the tape, and both fall over |
 | **Who comes** | Tape Men (in twos), Plumb Bobs (hang above you and drop), Folding Rules (long, thin, fast in one line), Stampers (with a small shield of forms) |
 | **Goal** | 130 of them, or **The Long Ruler** |
-| **Reward** | Building tools with a longer reach, and the *Spirit Level*, an Accessory: a platform stays under you for a second after you walked off it. And your Base gets a certificate, with a mark. It is never quite the best |
+| **Reward** | Two building tools with a longer reach, the *Long Drill* and the *Long Trowel*: both reach 11 instead of 5. The Long Ruler drops them, 1 in 5 each, certain at the 10th ([tools](gear-and-growing.md#pick-or-drill)). For every player at a won Inspection: the *Spirit Level*, 1 in 4, certain at the 8th, an Accessory: a platform stays under you for a second after you walked off it; and the *Paper Airship*, 1 in 20, certain at the 40th. And your Base gets a certificate, with a mark. It is never quite the best |
 | **Alone** | Twos come one after the other, and the thread cuts a tape as you swing through it |
 
 ### The Quarters
@@ -584,8 +586,8 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 
 | Quarter | Class | What the place is like | The tower's way | Three Mobs of its own |
 |---|---|---|---|---|
-| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Beadles with poles, Cannonball Dancers, Boxers on springs |
-| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Skeets, Weather Hens, Glass Riders |
+| **First Quarter** | Steel | Narrow ledges, everything comes close. Shots get tired after 10 Blocks | From arm's length | Pole Guards, Cannonball Dancers, Boxers on springs |
+| **Half Past** | Shot | Wide and open, small islands in the air. What stands far away is marked | From more than 15 Blocks away | Clay Birds, Weather Hens, Glass Riders |
 | **Third Quarter** | Spark | Dark, without lamps. Your Light fills twice as fast, and shines twice as far | With Light, or in the light of your lamp | Snuffers, Smoke Rings, Dim Bulbs |
 | **On the Hour** | Flock | You get 3 more helper keys. The Mobs go for your helpers first | By helpers, traps, props and friends' pulls | Dog Catchers, Magnets, Brass Nannies |
 
@@ -609,7 +611,22 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 
 Sledges without anybody come down every roof, in rows, with snow figures on them that wear **lost hats** (yours too, if you ever lost one). They want one thing: to be let in where it is warm, and there they melt all over the floor. 80 of them. Their idea: **they are fast downhill and helpless uphill,** so the shape of your street decides the fight. Knock off the hat, and it is only snow. At the end the last sledge brings **Old Year**, a very tired guest with much luggage, a Resident who lives with you as long as the season lasts, or for ever if the World's settings say so. What Old Year sells is for looks only, as with all seasons.
 
+By the Game Designer, 2026-12-24. First guesses, not played.
+
+| | |
+|---|---|
+| **Starts** | At the beginning of a Dim, while *Warm Windows* runs (by date, by the Host's switch, or won at floor 20 of Last Shopping Night: then at the Dim that ends that one day), in a World after the Turning Point. **The first such Dim of a season: surely.** After that 1 Dim in 4. Never together with a boss or another Event |
+| **Or call it** | Hang a **COME IN sign** on your door (10 Ice Blocks, 2 felt), at the beginning of a Dim, only while *Warm Windows* runs. It is used up |
+| **Warning** | Sledge bells, far away, and frost flowers grow on every window: 60 seconds before the first sledge |
+| **Where** | Sledges come down roofs and slopes 30 to 60 Blocks from a player outdoors, from both sides. They break no Block and open no door; an open one they use |
+| **Goal** | 80 figures, four on each sledge, 5 sledges at once at most (alone 2, each friend 1 more) |
+| **End** | The 80th figure: the last sledge brings **Old Year**. Or the Bright: what is left melts, Old Year has not come, and the next Dim it may start again, 1 in 4 or by the sign |
+| **Reward** | *Old Year* as a guest, once in a season. Every time: 10 Mobs' worth of coins and 5 wrapping paper for each player. Lost hats from the figures, 1 in 25 |
+| **Alone** | Sledges from one side only |
+
 ## 4. Mini bosses
+
+Their attacks, warnings and odds: [Mobs in numbers](mob-numbers.md#4-the-ten-mini-bosses-in-numbers).
 
 **What a mini boss is:** one large Mob with a name and one idea, a third of its stage's boss health, no frame, no memory lamp. It comes with its Event or its place, again and again. If you leave, it goes. Everything has a warning, as with all Mobs.
 
@@ -744,7 +761,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 | Half an hour | Visiting Day | Hour (2) | 7 |
 | Hour | made from 2 half an hour | the best weapons | 8 |
 
-**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 felt, 1 snipper iron), invitation (5 kinds of Mob material, 1 paper wing), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
+**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 felt, 1 snipper iron), invitation (5 kinds of Mob material, 1 paper wing), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), COME IN sign for Snowed Under (10 Ice Blocks, 2 felt), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
 
 **New Residents named here:** Tam, Cue, Mizzen, Old Year. **New Mobs named here:** about 40. A third are goods or toys that share one body and differ in shape and one move.
 

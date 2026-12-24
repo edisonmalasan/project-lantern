@@ -114,8 +114,9 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 | Tool | Power | What is different | Made from, or where | Step |
 |---|---|---|---|---|
 | **Shovel Gloves** | 6 | A pair of iron gloves. Twice as fast as the pick, **reach 2** instead of 5. For shafts straight ahead | Salvage Crane, 1 in 50, or 60 magnet iron and 10 thunder tin | 7 |
-| **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron | 7, 8, 8 |
+| **Drills**: thunder tin, clock silver, Works | 6, 7, 8 | See below | 12 of the metal, 4 wheel parts, 6 magnet iron. The Works drill: 12 clock silver, 4 of each Works part, 6 magnet iron | 7, 8, 8 |
 | **Long Drill** | 10 | Reach 11, digs a line of 3. It hums like a wasp in a jar | The Long Ruler gives it, 1 in 5, certain at the 10th | 8 |
+| **Long Trowel** | – | The same for building: held, it places the Block beside it in your bag up to 11 away, and up to 3 in a row at once. **11 is 11:** no Accessory, potion or Armour adds to it or to the Long Drill | The Long Ruler, a roll of its own: 1 in 5, certain at the 10th | 8 |
 
 ### Pick or drill
 
@@ -159,14 +160,14 @@ A Popper has a **size** and a **temper.** All of them keep the rules we have: th
 
 | Temper | What it changes | Add to any Popper (Workbench) | Step |
 |---|---|---|---|
-| **Sticky** | Stays where it hits, on walls, ceilings, Mobs | 1 thread wax | 5 |
-| **Bouncy** | Bounces 5 times, each jump two thirds as high | 1 spring for 3 | 5 |
+| **Waxed** | Stays where it hits, on walls, ceilings, Mobs | 1 thread wax | 5 |
+| **Hopping** | Bounces 5 times, each jump two thirds as high | 1 spring for 3 | 5 |
 | **Frost** | Clears nothing: turns water in its square to ice, freezes Wet Mobs | 1 Ice Block | 6 |
 | **Stuffed** | Clears nothing: **fills** its square with silt, only free Spots, never on somebody | 10 silt | 5 |
 | **Thirsty** | Clears nothing: drinks all liquid in its square | 3 felt | 6 |
 | **Quiet** | For Mobs only: ground stays whole, damage as usual | 1 felt | 5 |
 
-**The Long Popper is thrown, not put down.** It flies 14 Blocks at most, sticks where it hits, and 1.5 s later goes off **the way it was flying**, turned to the nearest of eight directions. Each Block it clears must be soft enough: at the first that is too hard, a placed Block, a chest or liquid, the tunnel ends. Whoever stands in the tunnel is pushed along it, 12 a second, and not hurt. Mobs in it are hit like by a Big Popper. *Bouncy* and *Sticky* do nothing for it; the other tempers fill, freeze or drink the same 3 × 12.
+**The Long Popper is thrown, not put down.** It flies 14 Blocks at most, sticks where it hits, and 1.5 s later goes off **the way it was flying**, turned to the nearest of eight directions. Each Block it clears must be soft enough: at the first that is too hard, a placed Block, a chest or liquid, the tunnel ends. Whoever stands in the tunnel is pushed along it, 12 a second, and not hurt. Mobs in it are hit like by a Big Popper. *Hopping* and *Waxed* do nothing for it; the other tempers fill, freeze or drink the same 3 × 12.
 
 One temper for each Popper. **Bottle Rocket** (section 5) and the Street Cannon shoot all of them, so "breaks the ground" or "leaves it whole" is chosen by what you load.
 
@@ -175,7 +176,7 @@ One temper for each Popper. **Bottle Rocket** (section 5) and the Street Cannon 
 | Thing | What it does | Made from | Step |
 |---|---|---|---|
 | **Glow reed** → 6 | Throw it: light 8 Blocks wide for 5 minutes, also under water. Pick it up again | 1 glowbud, 1 glass | 5 |
-| **Sticky, bouncy, finding glow reed** | Sticks. Bounces. Ore, chests, pots and spare flames within 10 Blocks glint through the wall while it glows | + 1 thread wax; + 1 spring for 6; + 1 gem for 6 | 5 |
+| **Waxed, hopping, finding glow reed** | Sticks. Bounces. Ore, chests, pots and spare flames within 10 Blocks glint through the wall while it glows | + 1 thread wax; + 1 spring for 6; + 1 gem for 6 | 5 |
 | **Folding Yard** | While you hold it, the grid of Spots lies over the World, with the width and height from where you pressed | 4 timber, 1 brass | 5 |
 | **Your thread measures too** | With the Yard in the bag, the thread shows its length in Blocks | – | 5 |
 | **Pocket instruments** | Twelve of them, see section 4, third tree | – | 4 to 7 |
@@ -329,6 +330,20 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | 2 | **The Good Watch** | all four + *Latchkey* | Press it: home to your bed. No slot, and you can press it from the bag |
 | 3 | **The Everywhere Watch** | dip The Good Watch in undo water after The Keeper | A dial to choose from: your bed, the start, both shores of the Wave's Foot, the edge of the Low Fires, the last place where you fell |
 
+**The tree of building: Master Thimble** (step 7, by the Game Designer, 2026-12-24)
+
+| Step | Name | From | New in it |
+|---|---|---|---|
+| 0 | *Long Sleeve* | Clock Bench, step 6: 6 singing nickel, 6 felt, 4 springs | Dig and place 2 Blocks further |
+| 0 | *Quick Thimble* | Clock Bench, step 6: 6 singing nickel, 6 cogs, 4 buttons | Place half as fast again |
+| 0 | *Thread spectacles* · *Finding glass* | Clock Bench, step 5 · in the mist, step 5 | You see threads · you see unseen Blocks |
+| 0 | *Paint Thumb* | Smudge, 40 Mobs' worth | Your brush takes the colour of the Block you point at |
+| 1 | **Long Thimble** | *Long Sleeve* + *Quick Thimble* | – |
+| 1 | **Both Glasses** | *Thread spectacles* + *Finding glass* | – |
+| 2 | **Master Thimble** | Long Thimble + Both Glasses + *Paint Thumb* | Reach +4 in place of +2, and placing is twice as fast |
+
+All of it is of the kind trade. *Second Wrist* is not in it: digging stays under its [cap](#pick-or-drill).
+
 You reach only what you have been to, never while a boss is awake or something has just hit you, and it takes 3 s. That is a fourth way to travel, on purpose at the very end.
 
 ### New simple Accessories
@@ -349,7 +364,10 @@ Those that the trees need, and one for every job that nobody did yet.
 | *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Every Moth Loft, 1 in 8, certain at the 16th | 7 |
 | *Bent Farthing, Soot Feather* | finding | section 1 | – | 5, 7 |
 | *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's Quests | 5 |
-| *Gentle hands, Master Thimble* | | in the [machines sheet](machines-and-building.md) | – | 5, 7 |
+| *Gentle hands* | trade | Your swings and shots never hurt a small animal | Nibble, once your notebook has 10 kinds of them, 40 Mobs' worth | 5 |
+| *Long Sleeve, Quick Thimble, Thread spectacles, Finding glass, Paint Thumb* | trade | in the tree of building, above | there | 5, 6 |
+| *Spirit Level* | moving | Walk or run off an edge, and a platform 3 wide stays under you for 1 s. It counts as ground: a full jump, and the dash is ready again. Hold down to fall through. Once, until you touch real ground or a thread | [The Inspection](more-bosses-and-events.md#the-inspection), 1 in 4, certain at the 8th | 8 |
+| *Brass-proof wrap* | thread | Your thread does not burn: you can fish in molten brass | 20 white slag, 6 felt, 2 clock silver; Bob | 8 |
 
 ### Wings
 
@@ -379,7 +397,7 @@ One slot, key V. Blade yes, healing on foot, folded away when a boss wakes (exce
 | **Tin Hare** | jumping | Three jumps one after the other, each higher: 4, 6, 9 Blocks. Miss the beat, and begin again | Cart Race, 1 in 10 | 5 |
 | **Milk Float** | for all four | Slow (7 a second), four seats, a lamp in front, and it clinks | Peg, a great work | 5 |
 | **Paddle Duck** | on water | 16 a second on water and wax, dives for 3 s, then pops up 5 Blocks into the air | Bob's 20th Quest | 6 |
-| **Runaway Broom** | fast, ground | 18 a second, sweeps small things up into your bag, turns badly | The Fair, 200 points | 8 |
+| **Runaway Broom** | fast, ground | 18 a second, sweeps small things up into your bag, turns badly | The Fair, one of the prizes of the middle shelf: 1,200 points | 8 |
 | **Carousel Swan** | gliding | [Once Around](more-bosses-and-events.md) | Once Around | 7 |
 | **Newspaper Heron** | flying | 4 s up and down as you like, then it glides | as it is | 7 |
 | **Paper Airship** | flying, late | 12 s, 10 a second, two seats. Fills on the ground in 3 s | The Inspection, 1 in 20 | 8 |
@@ -403,10 +421,10 @@ You turn back only where there is room for you (one free Spot); if there is none
 | Thing | What it does | Step |
 |---|---|---|
 | **Cart** | As it is: 18 a second. Two can be hooked by the thread | 5 |
-| **Padded Cart** | Pushes Mobs off the rails and hits them with your weapon's damage | 5 |
+| **Padded Cart** | Pushes Mobs off the rails and hits them with your weapon's damage. 1 cart, 6 felt, 4 springs; or Click, 25 Mobs' worth | 5 |
 | **Express Cart** | 22 a second. 1 cart, 10 thunder tin | 7 |
-| **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works | 7 |
-| **Rails** | plain; **buffer** (sends you back); **station** (stops, press to go on); **sprung** (pushes to full speed); **switch** (by wire, or lean with up and down) | 5, switch 7 |
+| **Grease Book** | Read once: every cart you sit in is as fast as an Express Cart, for good. Click sells it after the three Works, 60 Mobs' worth: 2,400 coins | 7 |
+| **Rails** | plain; **buffer** (sends you back); **station** (stops, press to go on); **sprung** (pushes to full speed); **switch** (by wire, or lean with up and down). For two: 2 rails and **1 spring** (buffer), **1 cog** (station), **2 springs and 1 cold iron** (sprung). A switch: 2 rails, 2 cogs, 1 cold iron. All at the Clock Bench; Click sells them too ([prices](crafting-and-home.md#who-sells-what-steps-5-to-8)) | 5, switch 7 |
 | **Off the end** | You fly on as you came, cart and all, and land on the next rail if one is there, up to 12 Blocks | 5 |
 
 ## 5. Potions, flasks, Lines, and weapons of new kinds
@@ -442,7 +460,7 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | **Long Light** | F | Big Sparks cost 2 instead of 3, and never less. Heals still 3 | 2 gale poppies, 1 lamp oil | 7 |
 | **Thin Smoke** | F | Mobs see you half as far | 1 patina or Hush dust, 2 siltweed | 5 |
 | **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls | 2 glowbuds, 1 gem | 5 |
-| **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 trip thread | 5 |
+| **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 moth thread | 5 |
 | **Builder's** | W | Place a quarter faster, reach +1 | 1 lampcap, 1 brick, 1 thread wax | 5 |
 | **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 7 |
 | **Dry Socks** | W | Walk on water and wax | 1 water pearl, 1 siltweed | 5 |
@@ -498,7 +516,7 @@ A **Line** is a Flock weapon in place of the baton: something long and soft that
 
 ### Weapons of kinds that we left out
 
-The weapons sheet left some out because others have them. The kind comes; the thing is ours. Each gets its full section in its step. Damage by Class and stage, as always.
+The weapons sheet left some out because others have them. The kind comes; the thing is ours. Each gets its full section in its step. Damage by Class and stage, as always; [the numbers](weapons-by-step.md#5-the-numbers) stand with all the others.
 
 | Kind | Ours | Class, stage | What you see, and its trick | From | Step |
 |---|---|---|---|---|---|
@@ -585,7 +603,7 @@ If you did not know and used up all your spare flames: a World makes one new spa
 ### Residents, visitors, animals
 
 - A Resident who steps in comes out in **the other coat:** the same person, another look, and the same lines ([decision 43](../decisions.md)). No other change. Again, and they are back.
-- With the **Splash Can** (2 glass, 4 brass, filled with undo water, never used up) you do it from 8 Blocks away. It works on visitors, pets and statues too, and on friends: they get wet and laugh.
+- With the **Splash Can** (2 glass, 4 brass, 1 undo water, never used up) you do it from 8 Blocks away. It works on visitors, pets and statues too, and on friends: they get wet and laugh.
 - A small animal becomes a **glass animal**, to put on a shelf. It is alive, it just does not need anything any more.
 
 ### Slipping through Blocks
@@ -659,6 +677,8 @@ In the mist of a place of remembrance ([living World](living-world.md), section 
 
 Each win at a tower gives about 15 quarters of its kind. All of step 8.
 
+**Two halves are an hour** (changed on 2026-12-24): this sheet asked for four, the [boss sheet](more-bosses-and-events.md#visiting-day) for two. The word itself says two. So a weapon with 2 hours needs 4 halves; one Visiting Day gives about 3 (calculated: 60 pairs, 1 in 20, if you get every one).
+
 | Thing | Costs |
 |---|---|
 | Quarterstaff, Half a Chance, Third Wish, Full House | 10 quarters of its Class, 6 dawn metal |
@@ -667,7 +687,7 @@ Each win at a tower gives about 15 quarters of its kind. All of step 8.
 | The Quarters: coat, boots | 8 and 6 of any kind, 10 dawn metal each |
 | Quarter pick (four looks) | 8 of one kind, 6 dawn metal |
 | Quarter Wings | 10 of any kind, 8 dawn metal |
-| **A whole hour** | 1 of each kind and 2 half an hour, or 4 half an hour |
+| **A whole hour** | 2 half an hour, by hand; or here 1 half an hour and 2 quarters of different kinds |
 | A weapon of the four below | see there |
 
 **Everything for one Class** (weapon, set, pick, wings) costs 48 quarters: a bit more than three towers' worth if you swap in undo water, so after the first round everybody has the best part of a set.
@@ -683,7 +703,7 @@ Each win at a tower gives about 15 quarters of its kind. All of step 8.
 | **Long Exposure** | Spark | 2 hours, any 4 Spark weapons, 10 gems, 10 dawn metal | Hold: for 3 s your way, your thread and your dashes stay in the air as a line of light. Let go, and all that touches the line is hit, in the order in which you drew it. Each Light more makes it a second longer |
 | **Family Reunion** | Flock | 2 hours, any 4 Flock weapons, 1 cake, 10 dawn metal | All four kinds of helper at once, on **one** helper key each. Every 30 s they all come together for a photograph: *flash*, and what was in the picture has done its last quick move for 5 s |
 
-**One before each, stage 7,** so that the hour does not only count at the end. 1 hour, 10 clock silver, and one weapon that you have upgraded to stage 7:
+**One before each, stage 7,** so that the hour does not only count at the end. Made at Forge 7, so before the Night Desk stands: 1 hour, 10 clock silver, and one weapon that you have upgraded to stage 7:
 
 | Weapon | Class | From | What it does |
 |---|---|---|---|
@@ -762,6 +782,8 @@ So the four weapons with which everybody began on the first evening are there ag
 | 8b | 7th slot, Quarter Wings, Everywhere Watch, Burrower, Airship, walking trophies · after The Keeper · Hardest |
 
 **Step 5 is large now:** much of it is small and only numbers, but it is a lot. If it is too long, move first the Pier and Scaffold sets, the Milk Float and the weapons Drinking Straw, Buzz Button, Small Change to 6.
+
+**In `tools/recipes.json` since 2026-12-24:** every recipe of this sheet with amounts of its own. Not in it: joined Accessories (Joining Bench), what is only found, won or sold, and the seven upgrades.
 
 **New materials:** tree seed (5), bottled mist (5), golden root and golden snail (golden finds, 5), three fish (5). Quarters, half an hour, hour, medal brass, star brass, Works parts are in the boss sheet's list. **Checked with a small script, which reads the steps in `tools/recipes.json`:** no recipe here asks for a material that is built in a later step than the thing itself.
 

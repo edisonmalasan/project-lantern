@@ -101,7 +101,7 @@ A city park where the lampcaps got out, on the surface between the Lamp Streets 
 
 ### Sick Salt Flats and Frost Yard (with each sickness)
 
-**Salt crust, ice, frost stone, root soil and shell sand can turn,** besides stone, timber and brass. So every surface Biome can fall sick, and 150 sick Spots mix them as before. Each mix has one old Mob in a sick form and one find:
+**All natural ground can turn, the same for all three evils** ([the list](living-world.md#creeping)): salt, ice, frost stone, root soil, sand and shell sand as well as stone and silt. So these Biomes can fall sick, and 150 sick Spots mix them as before. Each mix has one old Mob in a sick form and one find:
 
 | Mix | What changes | Sick Mob | Find |
 |---|---|---|---|

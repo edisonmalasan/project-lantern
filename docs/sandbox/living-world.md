@@ -129,7 +129,15 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 
 **What stops it:** a lit lamp's 12, a Base, a gap of **3 or more** empty Spots, or a wall of placed Blocks **3 or more** thick. **Choice:** 3, where world.md says a 4 wide trench or a brass wall.
 
-**What turns:** Hush: stone, silt, salt, ice, root soil, sand, vines. Crumble: stone, timber, brass ore, frost stone, salt, ice. Hurry: the Crumble's list and silt. Never back walls, never furniture.
+**What turns:** natural ground is the same for all three.
+
+| | Hush | Crumble | Hurry |
+|---|---|---|---|
+| Stone, cobble, silt, salt and salt crust, ice, frost stone, root soil, sand, shell sand | yes | yes | yes |
+| Vines | yes | – | – |
+| Timber beams, brass ore | – | yes | yes |
+
+Never back walls, never furniture, never a placed Block.
 
 ### Ways to clean
 
@@ -138,7 +146,8 @@ Every 30 seconds of play, each sick Spot has a chance to turn **one** healthy Sp
 | Lamps, trenches, tuning bell | As in world.md | 3, 6 |
 | **Clearing chalk** (thrown) | Cleans a 5 × 5 patch. Bought by the handful | 6 |
 | **Hand bellows** (held) | A puff 12 long, 3 wide, that cleans, or with another bottle turns ground Hush, Crumble or Hurry. Uses bottles | 6 |
-| **Wind organ** (after the Keeper) | A jet 30 long, 9 wide, that reshapes **Biomes**: with a Biome's cartridge it turns stone, soil and their kin into that Biome's Blocks. Never a placed room, boss place or ore | 8 |
+| **Bottles** | One holds 10 puffs. *Clearing bottle* (step 6), *sick bottle* with your World's own evil (6), *Hurry bottle* (7): [recipes](crafting-and-home.md#6-everything-else-you-can-make), later also from Bellow. Sick ground made on purpose is never within 12 of a lit lamp or in anybody's Base | 6, 7 |
+| **Wind organ** (after the Keeper) | A jet 30 long, 9 wide, that reshapes **Biomes**: with a Biome's cartridge it turns stone, soil and their kin into that Biome's Blocks. Never a placed room, boss place or ore. It is made at the Clock Bench from the hand bellows and the Keeper's steel. **A cartridge:** an empty one, filled with 40 Blocks of the Biome from your bag; it lasts for 20 jets | 8 |
 
 **Tests:** a sick Spot beside healthy stone and a lamp 12 away: never turns. A 3-wide gap: never crosses. With the chance set to 1 in 1, one tick turns exactly one Spot for each sick Spot that has one in reach.
 
@@ -263,7 +272,7 @@ Mobs and bosses hit harder and each boss gains one move from Very Hard.
 Better finds. A seed for players who have finished.
 
 **Birthday City**
-Lanterns everywhere, party hats, Residents arrive on the first day.
+Lanterns everywhere, cake hats, Residents arrive on the first day.
 Gentle and silly: the Parade can start at once.
 
 **Hungry Dark**
@@ -295,7 +304,7 @@ Each is words found on a plaque in some World. Once found, it is in the list and
 | 1 | High Water | sea level up to the Roofline |
 | 2 | Long Night | the clock stays in the Dim |
 | 3 | Loose Ceilings | chamber ceilings are rubble |
-| 4 | Raining Upwards | everywhere you jump higher and fall slower |
+| 4 | Raining Upwards | everywhere you jump half as high again and fall at 8 at most ([numbers](world.md#hanging-rain-in-numbers)) |
 | 5 | Every Lost Thing | the lost-property stall comes every Dim |
 | 6 | Everybody Home | the early Residents are there at the start |
 | 7 | Already Turned | the World begins after the Turning Point |

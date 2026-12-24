@@ -21,17 +21,32 @@ Harmless Walk and Midnight Sharp were finished already.
 | Turns to wax | Stays as it is |
 |---|---|
 | Every water pool that the maker fills | the sea, the Cisterns, water in boss places (their fish and fights need it) |
-| Spray: it looks like falling wax and leaves no Block. Open ground outdoors is tacky while it lasts: run 20% slower, long falls are soft | lampcaps and fishing still gain as in Spray |
-| Traps look like wax. Those that harm do three quarters of their number and leave you **Stuck** for 2 s | warnings, sounds and the danger-colour glint |
+| Spray: it looks like falling wax and leaves no Block. Open ground outdoors is tacky while it lasts: run 20% slower, long falls are soft. **Not in a boss's place, and not within 40 Blocks of a boss that is awake:** the answers to its attacks are measured with a full run | lampcaps and fishing still gain as in Spray |
+| Traps look like wax, also those you build. Those that harm do three quarters of their number, to you and to Mobs, and leave whoever they hit **Stuck** for 2 s ([in numbers](#wax-traps-in-numbers)) | warnings, sounds and the danger-colour glint |
 | Furniture the maker sets is the Candle Works' kind (looks only) | Mobs, bosses, brass pools |
 
 **Check C46:** no water outside the three exceptions; no wax pool touches molten brass, which would flare it away.
+
+#### Wax traps in numbers
+
+Checked by the Game Designer on 2026-12-24 against [the traps](living-world.md#the-traps-in-numbers). Calculated, not played. **It fits, with three rules more.**
+
+| | As usual | Wax Works |
+|---|---|---|
+| Small, normal, heavy hit in stage 3 | 17, 34, 68 | 13, 26, 51 |
+| A heavy one, of your full health | 49% | 36% |
+| Worst case: Oil barrel and Burning, which burns twice as well on wax | 49% + 10% | 36% + 20%, still under the cap of 60% |
+
+- **Stuck comes once for each setting-off,** from its first touch. A cloud, a jet or a puddle does not renew it. A Steam valve pushes you first, and you stick where you land.
+- **You always get out:** two presses of jump, or a pull on the thread. The second after a hit in which nothing hurts you covers half of it.
+- **The Glue pot** is Stuck already: it keeps its 3 s and takes three quarters like the rest. A trap that harms nobody (Trip thread, Spring plate, Cracked shelf) leaves nobody Stuck.
+- **For Mobs** Stuck counts as being stopped, so [decision 51](../decisions.md) holds: not again for 3 s. A boss is not Stuck.
 
 ### Iron Hour
 
 | What | Times |
 |---|---|
-| Harm from Mobs, mini bosses and bosses | **× 1.25** (the cap of 90% of full health stays) |
+| Harm from Mobs, mini bosses and bosses | **× 1.25**, but a normal hit never more than **45%** of full health (the cap of 90% for any hit stays) |
 | Traps | × 1 (their cap of 60% stays) |
 | Health of Mobs and bosses | **× 1**, so every time in [balance](balance.md) stays true |
 | Luck | **+10** for everybody in the World |
@@ -42,13 +57,21 @@ Harmless Walk and Midnight Sharp were finished already.
 | Gentle | 12.5% | 25% |
 | Normal, Hard | 25% (four mistakes) | 50% (two) |
 | Very Hard | 37.5% (three) | 75% |
+| Hardest | 45% (three; without the cap 50%, two) | 75% |
+
+**Checked by the Game Designer on 2026-12-24.** × 1.25 fits: it takes one mistake away in Normal, Hard and Very Hard (five become four, four become three) and two in Gentle (ten become eight), and no boss lasts longer. **Two corrections:**
+
+- **The cap of 45%** is new. It changes only Hardest, where two normal hits would have been the end, one of them often from a Mob you did not see.
+- **In Gentle, warnings last a third longer, so the pair needs that too:** both warnings and the time between them × 4/3. Otherwise [the 24 pairs](filling-gaps.md#the-24-pairs-with-their-times) do not fit.
+
+The percentages are for gear of the same stage. What costs a part of your health (Burning) stays as it is; what costs a number (a Mob's hit, the light of All About Me) goes × 1.25.
 
 ### Birthday City
 
 | What | Number |
 |---|---|
 | Paper lanterns | one on the street every 8 columns (about 230), two in each party room. They give light and **do not** keep Mobs away |
-| Party hats | one on every player and Resident; a look, taken off in the mirror |
+| Cake hats | one on every player and Resident; a look, taken off in the mirror |
 | Residents on the first day | **six**: Crumb, Peg, Dot, Hem, Pling, Bob, each in a room of **Party Street**, 80 × 8, west of the start. Dab stays in the ice |
 | Parade | the great key lies in the start box. You still build the road |
 | Effect to know | with five or more Residents near, no ordinary Mob appears, so the start is calm. Hunting begins a screen further out |
@@ -215,10 +238,10 @@ See section 3. **C02** changes (one start and four home lamps); **C53** is new.
 
 The maker tries 20 attempts. Then it says:
 
-> *"These do not make a World together: no room for the home of the **Hat**. Try another number, or leave out Far Homes."*
+> *"These do not make a World together: there is no room for the **Hat's** home. Try another number, or leave out Far Homes."*
 
 - **On the first World (400 wide)** Far Homes is greyed out: *"Needs a Small World or larger."*
-- **Far Homes clashes** with One Roof, Upside Clock and Midnight Sharp (*"Each begins in another place"*). With No Sky and Only Roofs it joins: the homes are on the street.
+- **Far Homes clashes** with One Roof, Upside Clock and Midnight Sharp (*"They begin in different places"*). With No Sky and Only Roofs it joins: the homes are on the street.
 - **Check C53:** four homes 360 or more apart, each passes C07, C18, C19 and C30 measured from itself, and from each the round trip to the Belfry works.
 
 **For the Lead Programmer:** which lamp is whose changes when somebody changes Team: you wake at your Team's home, or at a lit lamp or bed that you touched later, as always.
@@ -238,7 +261,7 @@ The maker sets **44 in a Small World**, in its **step 27** (after the small Biom
 - A statue can be picked up and carried home. So what is found is all there is in that World.
 - **Check C54:** 12, 16, 8 and 8, each reached with a round trip.
 
-**In a World made before step 7a** there are none, because a World is never made again. There Click sells Heart and Light statues and Nibble sells nests ([decision 50](../decisions.md)); the prices are the Game Designer's.
+**In a World made before step 7a** there are none, because a World is never made again. There Click sells Heart and Light statues for 40 M each and Nibble sells nests for 10 M ([decision 50](../decisions.md)), never more than the table above has: [prices and limits](crafting-and-home.md#who-sells-what-steps-5-to-8). Click also sells **Mob statues** for 40 M each, 16 at most, but only of an ordinary Mob whose page in your notebook is full ([decision 52](../decisions.md)).
 
 ## What the maker cannot do yet
 
@@ -261,12 +284,11 @@ Read in `feat/world-maker` at `b3704c2`. It makes the first World; all of this i
 - **Only Roofs** may be far harder than it reads; bridges and ladders are guesses that only a made World can test.
 - **No Sky** adds 118 rows of rock. It may make a World that is slow to make and to walk.
 - **Hungry Dark:** 3 minutes of Light may be too tight for the first evening, or nothing once everybody carries lamps.
-- **Iron Hour** leaves health alone, so it may feel hard but not different.
+- **Iron Hour** leaves health alone, so it may feel hard but not different. The pairs are what is different, and those come only in the last third.
 - **Far Homes** lays four strips of Lamp Streets into other Biomes. It will look patched unless the edges are drawn well.
 - The rectangles are checked; **no seed's World has been made or walked.**
 
 ## For others
 
-- **Game Designer:** prices for the statues that Click and Nibble sell in old Worlds; whether Wax Works' weaker, sticky traps and Iron Hour's × 1.25 pass his balance.
 - **Gameplay Programmer:** the table above.
-- **Writer:** the names Party Street, Start Cellar, Long Stair; the sentences in quotes.
+- **Writer:** done on 2026-12-24. The names Party Street, Start Cellar and Long Stair stay ([ninth round](words-and-story.md#found-and-what-i-did)); two sentences in quotes are plainer.

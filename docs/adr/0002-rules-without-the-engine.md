@@ -18,7 +18,7 @@ Movement, the Tether's swing and the boss stay where they are. They stand on Uni
 
 ## How a rule is written
 
-- **It is told everything it needs.** Time, a random number and a player's place come in as values. It never looks at a clock, a file, or a static.
+- **It is told everything it needs.** Time, a random number and a player's place come in as values. It never looks at a clock, a file, or a static. One exception: `Folder` reads and writes the files of `Saves`. Everything else, `Saves` too, knows only `IDisk`, so that a test can cut the power at every step.
 - **It returns what happened** instead of showing it. The game draws and sends the answer.
 - **The Host and the Guest call the same rule.** The Guest to show a change at once, the Host to decide. So the two cannot disagree about what is allowed.
 - No `UnityEngine`, no FishNet, C# 9, .NET Standard 2.1. Unity (`noEngineReferences`), `tools/check.py` and `tools/rules.py` each refuse anything else.
@@ -32,7 +32,13 @@ A `World` is read and changed at a `Spot`. Outside it is Frame, which nobody can
 
 A `Block` is changed only through what can happen to it: `Dug`, `Placed`, `Turned` (by an evil) and `Switched` (by a machine). Each keeps what it does not name, so nobody forgets by accident that a player built it.
 
-A packed Chunk has six bytes for each Block: kind 2, wall 2, shape 1, marks 1. Four of the eight mark bits are free, and a new one needs no new format: an older game refuses a Chunk that uses it. Liquids will be version 2, with version 1 still read as "no liquid". How a Block lies in memory may change at any time without touching a saved World.
+A packed Chunk has six bytes for each Block: kind 2, wall 2, shape 1, marks 1. Four of the eight mark bits are free, and a new one needs no new format, only the next number in `Saves.KnownKinds` (below). Liquids will be version 2, with version 1 still read as "no liquid". How a Block lies in memory may change at any time without touching a saved World.
+
+## Saved files
+
+`Saves` keeps one file for each World and one for each character, named by their ids. `SaveFile` says what is in them: every version begins with the same 40 bytes and ends with a check number. They say what a game must know to read the file: the format, and a number for the known kinds (`Saves.KnownKinds`: Items, Blocks, marks, Tunings, sizes of stacks). A file that needs more than this game knows is from a **newer game**: it is refused, and nothing is touched. A file whose beginning we know but whose rest cannot be read is **damaged**, and the next copy is used. So whoever adds a kind raises the number; a test fails if they forget. A new part goes to the end, under the next version. One file of each version stays in `SavesTests` and must always open.
+
+A save is written beside the old one, forced onto the disk and read back before it takes its place. **We rely on this:** a file is on the disk after `Flush(true)`; and once a later file is, the moves before it are too. **We do not rely on this:** that a move happens whole or not at all (Windows does not promise it), or that a file that was cut off can be told by its length. No test here can cut the real power, and a disk that says "written" too early can break any of it. The backups are for that.
 
 ## Considered options
 
