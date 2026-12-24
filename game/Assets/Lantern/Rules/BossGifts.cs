@@ -1,0 +1,78 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Lantern.Rules
+{
+    /// <summary>What a beaten boss leaves for one character, besides its material.</summary>
+    public readonly struct BossGift
+    {
+        /// <summary>A weapon to be given now, because its cards still lay open from the last win; else None.</summary>
+        public readonly ItemKind Settled;
+
+        /// <summary>So much more of the boss's material, for who has all its weapons and sees no cards.</summary>
+        public readonly int Material;
+
+        internal BossGift(ItemKind settled, int material)
+        {
+            Settled = settled;
+            Material = material;
+        }
+    }
+
+    /// <summary>
+    /// The weapons bosses gave to one character, and the cards that lie open before them. There is no hurry to choose, and
+    /// however it ends, every win gives one weapon. The Host's; it belongs in the character's file beside the bag, so that
+    /// a weapon and the choice it came from are saved together.
+    /// </summary>
+    public sealed class BossGifts
+    {
+        /// <summary>For who has every weapon the boss offers.</summary>
+        public const int MaterialInstead = 8;
+
+        private readonly HashSet<ItemKind> given;
+        private ItemKind[] cards;
+
+        public BossGifts() : this(new ItemKind[0], new ItemKind[0]) { }
+
+        /// <summary>As they were saved.</summary>
+        public BossGifts(IEnumerable<ItemKind> given, IEnumerable<ItemKind> cards)
+        {
+            this.given = new HashSet<ItemKind>(given);
+            this.cards = cards.ToArray();
+        }
+
+        public IReadOnlyCollection<ItemKind> Given => given;
+
+        /// <summary>The weapons to choose from now: two, one or none.</summary>
+        public IReadOnlyList<ItemKind> Cards => cards;
+
+        /// <summary>
+        /// A boss is beaten and offers these. Only what this character was never given and does not have lies on a card. has
+        /// says what is in their bag.
+        /// </summary>
+        public BossGift Offer(IReadOnlyList<ItemKind> weapons, Predicate<ItemKind> has)
+        {
+            ItemKind settled = Settle(has);
+            cards = weapons.Where(weapon => !given.Contains(weapon) && !has(weapon)).ToArray();
+            return new BossGift(settled, cards.Length == 0 ? MaterialInstead : 0);
+        }
+
+        /// <summary>The weapon to give now, or None: they have chosen already, or it is on no card of theirs.</summary>
+        public ItemKind Choose(ItemKind weapon)
+        {
+            if (!cards.Contains(weapon))
+                return ItemKind.None;
+            cards = new ItemKind[0];
+            given.Add(weapon);
+            return weapon;
+        }
+
+        /// <summary>
+        /// They go without having chosen, or come back after a game that ended without a goodbye: the first card they do not
+        /// have. None if no card lies open, so doing it twice gives nothing more.
+        /// </summary>
+        public ItemKind Settle(Predicate<ItemKind> has) =>
+            cards.Length == 0 ? ItemKind.None : Choose(cards.Where(card => !has(card)).Append(cards[0]).First());
+    }
+}
