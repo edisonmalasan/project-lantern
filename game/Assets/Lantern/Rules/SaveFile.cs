@@ -17,7 +17,8 @@ namespace Lantern.Rules
     /// So a game can tell a newer file from a damaged one without reading the rest.
     /// To add something, write it at the end under the next version and go on reading the older ones as "has none of it".
     /// Version 2 has the visits: in a World everybody who was there, in a character the last one.
-    /// Version 3 has, in a World, all its objects with what is in the chests, and the World maker's Plan.
+    /// Version 3 has, in a World, the row where the sky begins, all its objects with what is in the chests,
+    /// and the World maker's Plan.
     /// A new Block or Item needs no new version, but the next number in Saves.KnownKinds.
     /// </summary>
     internal sealed class SaveFile
@@ -134,7 +135,7 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// All of a World but its Blocks, as it is now: the visits, the objects and the Plan. It must be of the same
+        /// All of a World but its Blocks, as it is now: the visits, the sky, the objects and the Plan. It must be of the same
         /// moment as the Blocks, or something could be both in a chest and in a bag.
         /// </summary>
         public static byte[] RestOf(SavedWorld world)
@@ -142,6 +143,7 @@ namespace Lantern.Rules
             using var bytes = new MemoryStream();
             using var writer = new BinaryWriter(bytes, Encoding.UTF8);
             writer.Write(world.Visits.Pack());
+            writer.Write((ushort)world.World.SkyFrom);
             world.Objects.WriteAll(writer);
             // 1 is the way in which this Plan is written. Another way gets another number.
             writer.Write((byte)(world.Plan == null ? 0 : 1));
@@ -235,6 +237,7 @@ namespace Lantern.Rules
             }
             if (version >= 2)
                 saved.Visits.Read(reader);
+            world.SkyFrom = version >= 3 ? reader.ReadUInt16() : LowestOpenRow(world);
             if (version >= 3)
             {
                 saved.Objects.ReadAll(reader);
@@ -245,6 +248,20 @@ namespace Lantern.Rules
                     saved.Plan = WorldPlan.Read(reader, width);
             }
             return saved;
+        }
+
+        // Older files do not say where the sky begins. No daylight below the lowest row that one can see from above.
+        private static int LowestOpenRow(World world)
+        {
+            int lowest = world.Height;
+            for (int x = 0; x < world.Width; x++)
+            {
+                int y = world.Height;
+                while (y > 0 && !world[new Spot(x, y - 1)].IsSolid && world[new Spot(x, y - 1)].Wall == WallKind.None)
+                    y--;
+                lowest = Math.Min(lowest, y);
+            }
+            return lowest;
         }
 
         // Asked before a World takes its memory: can it be, and can so many Chunks be in what is left?

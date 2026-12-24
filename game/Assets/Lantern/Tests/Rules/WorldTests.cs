@@ -70,6 +70,38 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheSkyBeginsInARowOfTheWorld()
+        {
+            var world = new World(400, 120);
+            Assert.AreEqual(0, world.SkyFrom, "A World of air sees the sky everywhere.");
+            foreach (int row in new[] { 77, 0, 120 })
+            {
+                world.SkyFrom = row;
+                Assert.AreEqual(row, world.SkyFrom);
+            }
+            Assert.Throws<ArgumentOutOfRangeException>(() => world.SkyFrom = -1);
+            Assert.Throws<ArgumentOutOfRangeException>(() => world.SkyFrom = 121);
+            Assert.AreEqual(120, world.SkyFrom);
+        }
+
+        [Test]
+        public void AGuestLearnsTheSizeAndTheSkyBeforeTheFirstChunk()
+        {
+            byte[] facts = new World(400, 120) { SkyFrom = 77 }.PackFacts();
+            World guests = World.FromFacts(facts);
+            Assert.AreEqual((400, 120, 77), (guests.Width, guests.Height, guests.SkyFrom));
+
+            Assert.Throws<ArgumentNullException>(() => World.FromFacts(null));
+            foreach (byte[] wrong in new[] { new byte[0], facts.Take(5).ToArray(), facts.Append((byte)0).ToArray() })
+                Assert.Throws<InvalidDataException>(() => World.FromFacts(wrong), wrong.Length + " bytes");
+            foreach ((int width, int height, int sky) in new[] { (0, 120, 0), (400, 0, 0), (65535, 65535, 0), (400, 120, 121) })
+            {
+                byte[] wrong = new[] { width, height, sky }.SelectMany(number => BitConverter.GetBytes((ushort)number)).ToArray();
+                Assert.Throws<InvalidDataException>(() => World.FromFacts(wrong), $"{width} x {height}, sky from {sky}");
+            }
+        }
+
+        [Test]
         public void SpotsLeftOfAndBelowTheWorldAreInChunksOfTheirOwn()
         {
             Assert.AreEqual(new Chunk(-1, -1), Chunk.Of(new Spot(-1, -1)));

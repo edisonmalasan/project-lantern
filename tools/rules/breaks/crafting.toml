@@ -74,8 +74,8 @@ new = '"Chest", ItemGroup.Block, 1, Some'
 [[break]]
 name = "a platform is not"
 file = "game/Assets/Lantern/Rules/Item.cs"
-old = '"Platform", ItemGroup.Block, 1, Many'
-new = '"Platform", ItemGroup.Block, 1, Many, placesObject: true'
+old = 'BlockKind.Timber, shape: BlockShape.Platform'
+new = 'BlockKind.Timber, placesObject: true, shape: BlockShape.Platform'
 
 [[break]]
 name = "a lamp is a thing of its own"

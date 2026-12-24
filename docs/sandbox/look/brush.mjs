@@ -101,7 +101,7 @@ export function nearest(pieces, reach) {
 }
 
 /** Lays part of a painted picture down. scale: Blocks for one of its pixels. use(pixel, colour, how clear). */
-export function place(picture, part, { x, y, turn = 0, sx = 1, sy = 1, scale }, use) {
+export function place(picture, part, { x, y, turn = 0, sx = 1, sy = 1, scale }, use, { B, W, H } = PAPER) {
   // Halve it until it is less than twice too large, so that no detail is lost in between.
   let w = part.width, h = part.height, k = scale * B * Math.max(Math.abs(sx), Math.abs(sy)), step = 1, d = new Float32Array(w * h * 4);
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const o = ((part.y + j) * picture.width + part.x + i) * 4, q = (j * w + i) * 4, a = picture.data[o + 3] / 255; d[q + 3] = a; for (let c = 0; c < 3; c++) d[q + c] = LINEAR[picture.data[o + c]] * a; }
@@ -124,4 +124,5 @@ export function place(picture, part, { x, y, turn = 0, sx = 1, sy = 1, scale }, 
     if (alpha > 0.002) use(j * W + i, [c[0] / alpha, c[1] / alpha, c[2] / alpha], alpha);
   }
 }
+const PAPER = { B, W, H }; // The paper of the pictures here. Those of step-1 are of other sizes.
 const LINEAR = Float32Array.from({ length: 256 }, (_, i) => toLinear(i / 255));

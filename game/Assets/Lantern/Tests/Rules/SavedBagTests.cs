@@ -166,6 +166,17 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ABagOfAnotherVersionIsRefusedThoughAllElseIsRight([Values(0, 3)] int version)
+        {
+            // How version 2 ends: no tools.
+            byte[] bag = OneStone.Append((byte)0).ToArray();
+            bag[1] = 2;
+            Assert.DoesNotThrow(() => new Bag().Unpack(Closed(bag)));
+            bag[1] = (byte)version;
+            AssertRefused(Closed(bag), "version " + version);
+        }
+
+        [Test]
         public void ABagWithTheNextKindIsFromANewerGame()
         {
             byte[] wrong = (byte[])OneStone.Clone();

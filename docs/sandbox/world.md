@@ -35,6 +35,14 @@ By the Game Designer, 2026-12-24. **25 wide and 14 high:** from your own middle 
 
 **The thread holds any Firm Block** (stone, timber, brass) in reach and in clear view, plus hooks and lamp posts that players place. Hard and deep ground (dark granite, cold iron and below) is Firm too. It does not hold loose ground (rubble, silt, snow) or polished iron. So a ceiling's material tells you at a glance whether you can swing.
 
+**Which Block it takes** (by the Game Designer for [#40](https://github.com/edisonmalasan/project-lantern/issues/40), 2026-12-24; first guesses, not played). The choice works as it does for hooks today: 40 degrees of help with the mouse or right stick, 80 without, and the nearer one counts for more. Besides:
+
+- **Platforms** let the thread through, upwards and downwards, and hold none themselves. Shots fly through them too.
+- **Loose ground beside stone:** aim at the rubble and the thread takes the stone. It refuses only when nothing that holds is within the help, and then it names the reason of the Block nearest to your aim.
+- **It does not flicker:** another Block must be better by 0.08 of today's score, as with hooks. That is about 3 degrees of exact aim, or 1 Block of distance.
+- **A hook or lamp post wins over a Block,** unless the Block is better by more than 0.25, about 10 degrees of exact aim. Somebody put it there for a reason. A friend you point at beats both.
+- **Without mouse or right stick it never takes the floor.** For Blocks, steering flat, downwards or not at all counts as forwards and up at 45 degrees. The thread's end must be at least 1 Block above your middle and never on a Block's top side. Otherwise a runner would catch the ground in front of them. With the mouse or right stick every side of every Block is allowed.
+
 ## 2. Sizes and layers
 
 | World | Blocks, wide by deep | Running straight across | For |

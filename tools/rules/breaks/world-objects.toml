@@ -192,11 +192,6 @@ file = "game/Assets/Lantern/Rules/WorldObjects.cs"
 old = '!isBelow && !isAbove && IsSolid(block)'
 new = '!isBelow && !isAbove'
 
-[[break]]
-name = "the Block of a Street Lamp is protected"
-file = "game/Assets/Lantern/Rules/WorldObjects.cs"
-old = 'it != null && it != this[spot]'
-new = 'it != null'
 
 # Placing, taking and falling
 

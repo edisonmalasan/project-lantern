@@ -934,7 +934,7 @@ namespace Lantern.Tests.Rules
             string name = Id.ToString("N") + ".world";
             byte[][] parts = saved.World.Chunks.Select(chunk => saved.World.Pack(chunk)).Select(part => BitConverter.GetBytes(part.Length).Concat(part).ToArray()).ToArray();
             byte[] file = disk.Files[name];
-            byte[] nothingElse = new byte[2 + 4 + 1]; // no visits, no objects, no Plan
+            byte[] nothingElse = new byte[2 + 2 + 4 + 1]; // no visits, the sky from row 0, no objects, no Plan
             IEnumerable<byte> start = file.Take(file.Length - 4 - nothingElse.Length - parts.Sum(part => part.Length));
             Assert.AreEqual(file, Closed(start.Concat(parts.SelectMany(part => part)).Concat(nothingElse).ToArray()), "This is how a World is written.");
 
@@ -942,6 +942,74 @@ namespace Lantern.Tests.Rules
             disk.Files[name] = Closed(start.Concat(parts.SelectMany(part => part)).Concat(nothingElse).ToArray());
 
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id));
+        }
+
+        // Where the sky begins
+
+        /// <summary>40 x 35. The ground is 10 high, and some columns are open further down.</summary>
+        private static SavedWorld WithHoles()
+        {
+            var world = new World(40, 35) { SkyFrom = 21 };
+            for (int x = 0; x < 40; x++)
+                for (int y = 0; y < 10; y++)
+                    if (x != 9 || y < 5)
+                        world[new Spot(x, y)] = new Block(BlockKind.Stone);
+            // Column 9 is open down to row 5, with a platform across.
+            world[new Spot(9, 12)] = new Block(BlockKind.Timber, BlockShape.Platform);
+            // Deeper, but with a back wall, and a cave that nobody sees from above.
+            for (int y = 2; y < 10; y++)
+                world[new Spot(5, y)] = new Block(BlockKind.None, wall: WallKind.Stone);
+            world[new Spot(20, 1)] = default;
+            return new SavedWorld(Id, "Old Harbour", world);
+        }
+
+        [Test]
+        public void TheRowWhereTheSkyBeginsIsInTheFileWhateverWasDugSince([Values(0, 21, 35)] int row)
+        {
+            var disk = new PretendDisk();
+            SavedWorld saved = WithHoles();
+            saved.World.SkyFrom = row;
+            new Saves(disk).Save(saved, Evening);
+            Assert.AreEqual(row, new Saves(disk).OpenWorld(Id).It.World.SkyFrom);
+        }
+
+        [Test]
+        public void ASkyAboveTheWorldIsDamage()
+        {
+            var disk = new PretendDisk();
+            new Saves(disk).Save(WithHoles(), Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[] body = disk.Files[name].SkipLast(4).ToArray();
+            // Behind it are the number of Chunks with objects and the Plan.
+            int at = body.Length - 1 - 4 - 2;
+            Assert.AreEqual(21, body[at]);
+            body[at] = 36;
+            disk.Files[name] = Closed(body);
+            Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id));
+        }
+
+        [Test]
+        public void AnOlderFileHasNoDaylightBelowItsLowestOpenColumn()
+        {
+            var disk = new PretendDisk();
+            string name = Id.ToString("N") + ".world";
+            int SkyOfVersion2(SavedWorld world)
+            {
+                new Saves(disk).Save(world, Evening);
+                // Version 2 ends behind the visits.
+                byte[] body = disk.Files[name].SkipLast(4 + 1 + 4 + 2).ToArray();
+                body[5] = 2;
+                disk.Files[name] = Closed(body);
+                return new Saves(disk).OpenWorld(Id).It.World.SkyFrom;
+            }
+
+            Assert.AreEqual(5, SkyOfVersion2(WithHoles()));
+
+            disk = new PretendDisk();
+            var full = new World(3, 4);
+            for (int x = 0; x < 3; x++)
+                full[new Spot(x, 3)] = new Block(BlockKind.Stone);
+            Assert.AreEqual(4, SkyOfVersion2(new SavedWorld(Id, "Old Harbour", full)), "no daylight at all");
         }
 
         // Files written by the first version

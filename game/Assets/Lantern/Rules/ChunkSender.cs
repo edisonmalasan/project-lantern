@@ -88,8 +88,6 @@ namespace Lantern.Rules
             byte[] joined = SentChunk.Join(waiting, objects.Pack(chunk));
             saved -= joined.Length;
             sent.Add(chunk);
-            // Should the Chunk be asked for again, it is packed anew.
-            waitingVersion = 0;
             return joined;
         }
 

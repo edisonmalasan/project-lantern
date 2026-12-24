@@ -219,6 +219,8 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Refusal.None, UseDoor(true, 5, 2, inIt).Refusal);
             Assert.IsTrue(door.IsOpen);
             Assert.AreEqual(Refusal.SomebodyThere, UseDoor(false, 5, 1, inIt).Refusal);
+            ObjectRequest own = ObjectRequest.UseDoor(++number, new Spot(5, 1), inIt.X, inIt.Y, false);
+            Assert.AreEqual(Refusal.SomebodyThere, host.Decide(Wick, own, inIt, Nobody, bag, Character).Refusal, "the player themselves");
             Assert.IsTrue(door.IsOpen);
             Assert.AreEqual(Refusal.None, UseDoor(false, 5, 1).Refusal);
             Assert.IsFalse(door.IsOpen);

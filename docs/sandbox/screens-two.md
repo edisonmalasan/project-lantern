@@ -2,7 +2,7 @@
 
 Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2026-12-24 by the UI/UX Designer (AI), after [the goal](../goal.md), decisions 30 to 37 and [QA's strict check](coverage-user-list.md). It goes on from [screens and controls](screens-and-controls.md). **Where the two differ, this one wins, and it says so.** On paper: nothing here is built or tried, and every number is a first guess.
 
-Sizes are for a screen of 1920 by 1080. "Step" is a step of [the roadmap](roadmap.md). Names follow [our words](words-and-story.md); new screen words are for the Writer to check.
+Sizes are for a screen of 1920 by 1080. A wider screen shows the same picture with dark bars at its sides ([decision 66](../decisions.md)). "Step" is a step of [the roadmap](roadmap.md). Names follow [our words](words-and-story.md); new screen words are for the Writer to check.
 
 **The short version**
 

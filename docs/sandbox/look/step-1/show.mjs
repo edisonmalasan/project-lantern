@@ -1,0 +1,192 @@
+// The contact sheets of step 1.
+//   node docs/sandbox/look/step-1/show.mjs ground    all of group (a), put together
+//   node docs/sandbox/look/step-1/show.mjs stands    group (b), first half, lit and unlit
+//   node docs/sandbox/look/step-1/show.mjs street    group (b), second half
+//   node docs/sandbox/look/step-1/show.mjs three     the chest, the workbench and the lamp, large
+//   node docs/sandbox/look/step-1/show.mjs icons     group (c)
+//   node docs/sandbox/look/step-1/show.mjs mobs      group (d), in every pose, and how their dangers look to colour-blind eyes
+//   node docs/sandbox/look/step-1/show.mjs view-day  the view behind the World on one whole screen; view-dim: the same in the Dim; view-clock: high up; view-cave: through a hole
+//   node docs/sandbox/look/step-1/show.mjs again     what was returned and is shown again
+//   node docs/sandbox/look/step-1/show.mjs sight     what must be found quickly, for colour-blind eyes
+//   node docs/sandbox/look/step-1/show.mjs edges     tops, slopes, steps and holes of each kind
+import { join } from 'node:path';
+import { readFileSync, rmSync, statSync } from 'node:fs';
+import { readPng, toLinear } from '../../../design-system/tools/sheet.mjs';
+import { say, token } from '../cave.mjs';
+import { light, place } from '../brush.mjs';
+import { write } from '../words.mjs';
+import { screen, writePng } from './canvas.mjs';
+import { behind, deep } from './view.mjs';
+import { GROUND as B, here, icons } from './list.mjs';
+import { LAMP_LIGHT, REED_LIGHT, Scene, WICK_LIGHT, lamp } from './scene.mjs';
+
+const W = 1920, H = 1080, page = new Float32Array(W * H * 3);
+/** Puts a scene on the page, with its upper left corner at x, y. */
+const onto = (s, x, y) => { for (let j = 0; j < s.high && y + j < H; j++) for (let i = 0; i < s.wide && x + i < W; i++) for (let k = 0; k < 3; k++) page[((y + j) * W + x + i) * 3 + k] = s.rgb[(j * s.wide + i) * 3 + k]; };
+function finish(name, words) {
+  const picture = screen(page, W, H), plain = join(here, name + '-plain.png'), file = join(here, name + '.png'); writePng(plain, picture, 1); measure(picture.data);
+  write(plain, file, words); rmSync(plain); writePng(file, readPng(file), 7); say(`${name}.png, ${(statSync(file).size / 1048576).toFixed(2)} MB`);
+}
+/** The same distance as in check-colours.mjs: under 8 is the same colour to the eye. */
+export function measure(data) {
+  const lab = ([r, g, b]) => { const q = [Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)]; return [0.2104542553 * q[0] + 0.793617785 * q[1] - 0.0040720468 * q[2], 1.9779984951 * q[0] - 2.428592205 * q[1] + 0.4505937099 * q[2], 0.0259040371 * q[0] + 0.7827717662 * q[1] - 0.808675766 * q[2]]; };
+  const table = Float32Array.from({ length: 256 }, (_, i) => toLinear(i / 255)), dangers = ['slam', 'sweep', 'toll', 'snare'].map(d => ({ d, m: lab(light(token['danger-' + d])), least: 1e9 })); let same = 0;
+  for (let i = 0; i < data.length; i += 4) { const q = lab([table[data[i]], table[data[i + 1]], table[data[i + 2]]]); let bad = false; for (const g of dangers) { const f = 100 * Math.hypot(q[0] - g.m[0], q[1] - g.m[1], q[2] - g.m[2]); if (f < g.least) { g.least = f; g.at = [i / 4 % W, Math.floor(i / 4 / W)]; } if (f < 8) bad = true; } if (bad) same++; }
+  console.log(`Pixels in the colour of a danger: ${same}. Closest: ` + dangers.map(g => `${g.d} ${g.least.toFixed(1)} at ${g.at}`).join(', '));
+}
+
+/** How colours reach other eyes. */
+const EYES = { grey: [[0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722]], protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]], deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]], tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]] };
+
+/** Lays an icon on a round slot of the bag. */
+const iconOn = (picture, slot) => (part, x, y, size, grey) => { const r = size * 0.62; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (Math.hypot(i, j) <= r) for (let k = 0; k < 3; k++) page[(Math.round(y + j) * W + Math.round(x + i)) * 3 + k] = slot[k]; place(picture, part, { x, y, scale: size / 72 }, (i, c, a) => { if (grey) { const v = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; c = [v, v, v]; } for (let k = 0; k < 3; k++) page[i * 3 + k] += (c[k] - page[i * 3 + k]) * a; }, { B: 1, W, H }); };
+
+/** Puts a Mob together from its parts. */
+const mobs = () => { const poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')); return (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { turn: p.turn, sx: p.sx, brown: true, own: /lamp|danger|rivet|eye|ball/.test(p.name) }); }; };
+
+/** A picture of a scene in another size: 80 pixels a Block become 76.8, as on a screen 25 Blocks wide. */
+function whole(s) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = (x + 0.5) * s.wide / W - 0.5, v = (y + 0.5) * s.wide / W - 0.5, x0 = Math.max(0, Math.min(s.wide - 2, Math.floor(u))), y0 = Math.max(0, Math.min(s.high - 2, Math.floor(v))), a = u - x0, b = v - y0; for (let k = 0; k < 3; k++) { const o = (y0 * s.wide + x0) * 3 + k; page[(y * W + x) * 3 + k] = (s.rgb[o] * (1 - a) + s.rgb[o + 3] * a) * (1 - b) + (s.rgb[o + s.wide * 3] * (1 - a) + s.rgb[o + s.wide * 3 + 3] * a) * b; } } }
+/** Daylight by look.md: the painted colour times these. The files are painted twice as bright, and a little light is there without any lamp, so what is still missing is worked out here. */
+const DAY = Object.fromEntries(Object.entries({ bright: [0.79, 0.86, 0.92], dim: [0.3, 0.37, 0.46] }).map(([k, v]) => [k, v.map((n, i) => (n * 2 - [0.012, 0.021, 0.026][i] * 11) / 3.4)]));
+/** A street with a house, players and a Mob, before the view. */
+function street(name, dim) {
+  const rows = ['~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~~~~~~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~~~~~', '~~~~~,,,,~~~~~~~~~~~~####', '~~~~~,,,,~~~~~~~~~~######', '#########################', 'ssss#####################'];
+  const s = new Scene(rows, { inside: 3, view: behind([200, 85], { dim }), day: dim ? DAY.dim : DAY.bright, lamps: [lamp(6.9, 10.2, 5, LAMP_LIGHT, 0.7), lamp(17.5, 9.4, 7, LAMP_LIGHT, dim ? 0.75 : 0.45)] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), F = 12;
+  put('house-window', 6.9, 9.7); own('house-window-light', 6.9, 9.7); const solid = [[4, 7], [5, 7], [6, 7], [7, 7], [8, 7], [9, 7]].map(q => ['stone', ...q, true]); for (let y = 8; y < 12; y++) { solid.push(['timber', 4, y]); if (y < 10) solid.push(['timber', 9, y]); }
+  solid.forEach(([k, x, y, top], i) => { s.piece('ground', `built-${k}-${1 + (i * 2) % 3}`, x, y + 1, { brown: k === 'timber' }); if (top) s.piece('ground', 'cap-' + k, x, y + 1); }); put('house-door-frame', 9.5, F); put('house-eaves-1', 3.5, 8); put('house-eaves-3', 10.5, 8);
+  ['left', 'middle', 'right'].forEach((n, k) => s.piece('ground', 'platform-' + n, 13 + k, 9)); put('tree-foot', 1.6, F); put('tree-trunk-1', 1.6, F - 1); put('tree-crown-1', 1.6, F - 2); put('lamp-post', 17.5, F); own('lamp-post-light', 17.5, F); s.soft(17.5, 9.45, 1.7, light('#ffe6b8'), 0.12); s.lay('Drawn/signs', 'hook', { x: 17.9, y: 10.5, size: 0.62 });
+  for (const [n, x, y] of [[1, 11.2, F], [2, 16.4, F], [4, 20.2, 11], [3, 23, 10]]) s.piece('ground', 'grass-' + n, x, y); s.soft(12.5, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.5, F, 1); mobs()(s, 'trundler', 'usual', 15.2, F); s.soft(23, 9, 1, light(token.reed), 0.06); s.figure('reed', 23, 10, -1);
+  whole(s); finish(name, []);
+}
+
+const sheets = {
+  /** High over the street: the clock behind a platform. */
+  'view-clock'() {
+    const rows = Array.from({ length: 14 }, (_, y) => y === 7 ? '###~~~~~~~~~~~~~~~~~~~~~~' : y > 7 ? '####~~~~~~~~~~~~~~~~~~~~~' : '~~~~~~~~~~~~~~~~~~~~~~~~~'), s = new Scene(rows, { inside: 3, view: behind([200, 94]), day: DAY.bright }), plank = (x, y, n) => { for (let k = 0; k < n; k++) s.piece('ground', 'platform-' + (k === 0 ? 'left' : k === n - 1 ? 'right' : 'middle'), x + k, y); };
+    plank(6, 7, 4); plank(10.5, 6, 6); plank(19, 9, 5); s.soft(12, 4.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12, 5, 1); mobs()(s, 'wick-snipper', 'usual', 14.6, 5); s.soft(20.5, 7, 1, light(token.reed), 0.06); s.figure('reed', 20.5, 8, -1); s.lay('Drawn/signs', 'hook', { x: 8, y: 2.6, size: 0.62 }); whole(s); finish('view-clock', []);
+  },
+  /** A large chamber with a torn hole in its back wall. Left: lamps, right: none near. */
+  'view-cave'() {
+    const rows = ['#########################', '#####...............#####', '###...................###', '###....      .........###', '##....        ....  ...##', '##....        ...    ..##', '##.....      ....    ..##', '##........  ......   ..##', '##.....................##', '##.....................##', '##.....................##', '###....................##', '#########################', '#########################'], s = new Scene(rows, { inside: 3, view: deep([180, 48]), lamps: [lamp(4.5, 10.6, 8.5), lamp(12.6, 11, 6, WICK_LIGHT)] });
+    s.piece('stands', 'lamp', 4.5, 12, { brown: true }); s.piece('stands', 'lamp-light', 4.5, 12, { own: true }); s.soft(4.5, 11.3, 1.2, light('#ffe6b8'), 0.12); s.soft(12.6, 11.1, 1.5, light(token.wick), 0.1); s.figure('wick', 12.6, 12, 1); mobs()(s, 'wick-snipper', 'usual', 16, 12); for (const [x, y] of [[7, 8], [17.6, 8]]) for (let k = 0; k < 4; k++) s.piece('ground', 'platform-' + ['left', 'middle', 'middle', 'right'][k], x + k, y); mobs()(s, 'wick-snipper', 'usual', 19.4, 7); s.soft(8.7, 6, 1, light(token.reed), 0.06); s.figure('reed', 8.7, 7, 1); whole(s); finish('view-cave', []);
+  },
+  'view-day'() { street('view-day', false); }, 'view-dim'() { street('view-dim', true); },
+  ground() {
+    const rows = ['########sssshhhhhhhhffff', '###...............hhhhff', '##........   .......hhff', '#........     ......hhff', '.........     .......hff', '.........    .........hf', '..,,,,,................f', '..,,,,,................f', '..,,,,,...ddd..........f', 'ssssssssdddddd###......f', 'sssss####dbbd####......f', 'ss######bbbb#####......f', '######bb#####hhhiihhhhhf'];
+    const s = new Scene(rows, { inside: 4.5, lamps: [lamp(4.5, 7.4, 8.5), lamp(11.4, 6.9, 7.5, REED_LIGHT, 0.95)] }), put = (n, x, y, more) => s.piece('ground', n, x, y, more), mark = (n, x, y, more) => s.piece('marks', n, x, y, more);
+    // Large stones: only where all their Blocks are rubble.
+    for (const q of JSON.parse(readFileSync(join(here, 'stones.json'), 'utf8'))) for (const i of [0, 16]) { const x = q.x + i, y = q.y; if (Array.from({ length: 12 }, (_, k) => k * Math.PI / 6).every(a => s.at(Math.floor(x + Math.cos(a) * (q.r - 0.06)), Math.floor(y + Math.sin(a) * (q.r - (Math.sin(a) < 0 ? 0.01 : 0.06)))) === 'd')) put('stone-large-' + q.picture, x, y); }
+    // A house: roof of stone, one wall of timber with a window, one of brick over the open door.
+    const build = (k, x, y, n, top) => { put(`built-${k}-${n}`, x, y + 1, { brown: k === 'timber' }); if (top) put('cap-' + k, x, y + 1); };
+    for (let x = 1; x < 8; x++) build(['stone', 'stone', 'hard', 'stone', 'brick', 'brick', 'timber'][x - 1], x, 5, 1 + x % 3, true); build('timber', 1, 6, 1); build('glass', 1, 7, 1); build('timber', 1, 8, 2); build('brick', 7, 6, 1);
+    ['left', 'middle', 'middle', 'right'].forEach((n, k) => put('platform-' + n, 18 + k, 11)); put('platform-single', 19, 8);
+    [1, 2, 3].forEach(k => { put('crack-firm-' + k, 13 + k, 10); put('crack-loose-' + k, 1 + k, 10); mark('trickle-' + k, 7.6 + k, 1); });
+    for (const [n, x, y] of [[1, 0.5, 9], [2, 8.4, 9], [3, 14.5, 9], [4, 15.6, 9], [2, 16.4, 9]]) put('grass-' + n, x, y); for (const [n, x, y] of [[1, 4.4, 1], [2, 6.1, 1], [3, 3.4, 1], [1, 16.3, 1]]) put('root-' + n, x, y); for (const [n, x, y] of [[1, 17.4, 12], [2, 22.5, 12], [3, 9.6, 9]]) put('pebble-' + n, x, y);
+    for (const [x, y] of [[10.3, 11.4], [11.6, 10.4], [6.6, 12.4], [16.6, 12.4]]) mark('glint', x, y, { own: true });
+    for (let k = 1; k < 10; k++) mark('crumb-' + k, 13.7 + 0.32 * k, 7.9 - 0.35 * Math.sin(k), { turn: k * 40 });
+    s.soft(4.5, 8.1, 1.5, light(token.wick), 0.12); s.figure('wick', 4.5, 9, 1); s.soft(11.4, 7, 1, light(token.reed), 0.07); s.figure('reed', 11.4, 8, 1);
+    mark('aim', 16.5, 9.5, { own: true }); mark('aim-far', 20.5, 12.5, { own: true }); mark('aim-no', 22.5, 3.5, { own: true });
+    onto(s, 0, 0); finish('ground-group', [[20, 1050, 'Everything of group (a), put together only from its files, at true size. At the right no lamp is near.', 17], [240, 800, 'half dug: loose', 14, '#efe8d8'], [1130, 850, 'half dug: firm', 14, '#efe8d8'], [1125, 565, '9 crumbs', 14], [820, 330, 'torn back wall', 14, '#efe8d8'], [700, 145, 'about to fall', 14, '#efe8d8'], [1325, 690, 'aimed at', 14, '#efe8d8'], [1590, 942, 'too far', 14, '#efe8d8'], [1705, 270, 'refused', 14, '#efe8d8']]);
+  },
+  /** The three things that show how everything of group (b) is painted. Left: lit, right: no lamp near. */
+  three() {
+    for (const bright of [true, false]) {
+      const s = new Scene([',,,,,.......', ',,,,,.......', ',,,,,.......', '############', '############', '############', '############'], { inside: 3, lamps: bright ? [lamp(3, 0.8, 9, LAMP_LIGHT, 0.8), lamp(8.5, 0.8, 9, LAMP_LIGHT, 0.8)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
+      put('workbench', 1.5, 3); s.soft(3.4, 2.1, 1.4, light(token.wick), 0.08); s.figure('wick', 3.4, 3, 1); put('lamp', 5, 3); put('lamp', 6, 3); if (bright) put('lamp-light', 6, 3, { own: true }); put('chest-1', 7.2, 3); put('chest-light', 7.2, 3, { own: true }); put('chest-1', 8.5, 3); put('chest-2', 9.8, 3); put('chest-3', 11.1, 3);
+      onto(s, bright ? 0 : 960, 0);
+    }
+    for (const [n, y0] of [[0, 400], [960, 740]]) for (let y = 0; y < 330; y++) for (let x = 0; x < W; x++) for (let k = 0; k < 3; k++) page[((y0 + y) * W + x) * 3 + k] = page[((88 + (y >> 1)) * W + n + (x >> 1)) * 3 + k];
+    finish('three', [[20, 380, 'Lit, at true size', 15, '#efe8d8'], [980, 380, 'No lamp near', 15, '#efe8d8'], [20, 424, 'Twice as large', 15, '#efe8d8']]);
+  },
+  /** Group (b), first half: the same things in full light, with every lamp lit, and below with no lamp near and every lamp out. */
+  stands() {
+    const words = [], rows = [',,,,,,,,,,,,,,,,,.......', ',,,,,,,,,,,,,,,,,.......', ',,,,,,,,,,,,,,,,,.......', '########################', '....................#...', '....................#...', '########################'];
+    for (const bright of [true, false]) {
+      const s = new Scene(rows, { inside: 3, lamps: bright ? [2, 8, 14, 20].flatMap(x => [lamp(x, 1.3, 9, LAMP_LIGHT, 0.62), lamp(x + 2, 5, 8, LAMP_LIGHT, 0.55)]) : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), hook = (x, y) => s.lay('Drawn/signs', 'hook', { x, y, size: 0.62 }), say = (text, x, y) => bright && words.push([x * B, y * B, text, 13, '#efe8d8']);
+      const wick = (x, y) => { if (bright) s.soft(x, y - 0.9, 1.5, light(token.wick), 0.1); s.figure('wick', x, y, 1); }, reed = (x, y) => { s.soft(x, y - 1, 1, light(token.reed), 0.06); s.figure('reed', x, y, -1); };
+      put('lamp-post', 0.9, 3); hook(1.3, 1.5); if (bright) { own('lamp-post-light', 0.9, 3); s.soft(0.9, 0.45, 1.6, light('#ffe6b8'), 0.12); } wick(2.4, 3); put('workbench', 4.4, 3); put('forge-2', 6.8, 3); if (bright) { own('forge-2-light-1', 6.8, 3); s.soft(6.55, 2.7, 1.3, light('#ffe6b8'), 0.12); }
+      put('door-open', 8.6, 3); put('door-shut', 9.6, 3); put('table', 11.3, 3); put('chair', 12.9, 3); put('bed', 14.6, 3); reed(16.4, 3); put('chest-1', 17.7, 3); own('chest-light', 17.7, 3); put('chest-1', 18.9, 3); put('chest-2', 20.1, 3); put('chest-3', 21.3, 3); put('dinner-bell-1', 22.4, 3); put('dinner-bell-2', 23.4, 3);
+      put('lamp', 0.6, 6); put('lamp', 1.6, 6); put('pearl-lamp', 2.6, 6); put('pearl-lamp', 3.6, 6); put('paper-lantern', 4.6, 4); put('paper-lantern', 5.6, 4); if (bright) { own('lamp-light', 1.6, 6); own('pearl-lamp-light', 3.6, 6); own('paper-lantern-light', 5.6, 4); for (const [x, y] of [[1.6, 5.35], [3.6, 5.5], [5.6, 4.5]]) s.soft(x, y, 1.2, light('#ffe6b8'), 0.12); } own('lamp-mine', 1.6, 4.6);
+      wick(6.6, 6); [1, 2, 3].forEach(k => put('pot-' + k, 6.7 + k, 6)); [1, 2, 3, 4].forEach(k => put('shard-' + k, 10.1 + 0.3 * k, 5.86 - (k % 2) * 0.03, { turn: k * 25 })); put('practice-dummy-1', 12.2, 6); put('practice-dummy-2', 13.3, 6); put('popper', 14.3, 6); [1, 2, 3].forEach(k => { put('popper', 14.3 + 0.75 * k, 6); own('popper-light-' + k, 14.3 + 0.75 * k, 6); }); reed(17.5, 6);
+      put('hook-arm-1', 18.5, 4.5); hook(18.5, 4.5); put('hook-arm-3', 19.5, 5); hook(19.5, 5); put('hook-arm-2', 21.5, 5); hook(21.5, 5); own('lamp-mine', 23, 5);
+      for (const [t, x, y] of [['Lamp post', 1.75, 0.3], ['Workbench', 3.9, 1.35], ['Forge 2', 5.95, 0.5], ['Door: open, shut', 8.1, 0.75], ['Table', 11.05, 1.85], ['Chair', 12.65, 1.55], ['Bed', 14.4, 1.65], ['Chest: not opened yet, shut, open, empty', 17.7, 1.6], ['Dinner bell', 22.3, 1.6], ['Lamp', 0.4, 4.75], ['Pearl lamp', 2.6, 4.7], ['Paper lantern', 4.55, 5.25], ['Pots, and a broken one', 7.4, 4.9], ['Practice dummy, hit', 11.8, 4.55], ['Popper, its fuse grows shorter', 14.1, 5.15], ['What holds a hook', 18.1, 5.75], ['Woken up here', 22.45, 5.6]]) say(t, x, y);
+      onto(s, 0, bright ? 0 : 7 * B);
+    }
+    finish('stands-group', [...words, [20, 540, 'Group (b), first half, in full light and with every lamp lit. Below: no lamp near and every lamp out. The hook is the one of the game.', 15, '#efe8d8']]);
+  },
+  /** Group (b), second half: a street with a house, lit, and below with no lamp near. */
+  street() {
+    const words = [], rows = ['........................', '......ooooooooooo.......', '........T,,,,,T.......#.', '........T,,,,,T...######', '........T,,,,,..........', '........T,,,,,..........', '########################'].map(r => r.replaceAll(/[oT]/g, '.')), solid = [];
+    for (let x = 6; x <= 16; x++) solid.push(['stone', x, 1, true]); for (let y = 2; y < 6; y++) { solid.push(['timber', 8, y]); if (y < 4) solid.push(['timber', 14, y]); }
+    for (const bright of [true, false]) {
+      const s = new Scene(rows, { inside: 3, lamps: bright ? [lamp(2.5, 2.5, 9, LAMP_LIGHT, 0.75), lamp(10.6, 3.2, 8, LAMP_LIGHT, 0.95), lamp(17, 3.5, 8, LAMP_LIGHT, 0.7), lamp(21, 1.2, 7, LAMP_LIGHT, 0.75), lamp(21.5, 5, 7, LAMP_LIGHT, 0.65)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more }), own = (n, x, y) => put(n, x, y, { own: true }), say = (text, x, y) => bright && words.push([x * B, y * B, text, 13, '#efe8d8']);
+      const tree = (x, foot, trunks, crown) => { trunks.forEach((k, i) => put('tree-trunk-' + k, x, foot - 1 - i)); put('tree-foot', x, foot); put('tree-crown-' + crown, x, foot - 1 - trunks.length); }; tree(1.8, 6, [1, 2], 1); put('tree-branch-1', 0.95, 3.7); tree(5, 6, [3], 2); put('tree-branch-2', 5.85, 4.3, { sx: -1 });
+      put('house-window', 10.4, 3.4); if (bright) { own('house-window-light', 10.4, 3.4); s.soft(10.4, 3.4, 1.8, light('#ffe6b8'), 0.08); }
+      solid.forEach(([k, x, y, top], i) => { s.piece('ground', `built-${k}-${1 + (i * 2) % 3}`, x, y + 1, { brown: k === 'timber' }); if (top) s.piece('ground', 'cap-' + k, x, y + 1); }); put('house-door-frame', 14.5, 6); ['1', '2'].forEach((k, i) => put('house-eaves-' + k, 6.5 + i, 2)); ['2', '3'].forEach((k, i) => put('house-eaves-' + k, 15.5 + i, 2));
+      put('old-bed-1', 9.8, 6); put('old-bed-2', 11.2, 6); own('spare-flame-1', 12.7, 6); s.soft(12.7, 5.5, 1.5, light('#ffe6b8'), 0.1);
+      put('scrap-heap-1', 16.7, 6); put('scrap-heap-2', 18.1, 6); [1, 2, 3].forEach(k => { put('lampcap-' + k, 18.5 + k, 6); own('lampcap-light-' + k, 18.5 + k, 6); s.soft(18.5 + k, 5.6, 1, light('#dcebd6'), 0.05); }); put('glowbud-1', 22.5, 6); put('glowbud-2', 23.3, 6);
+      put('sign-quiet', 18.9, 1.6); put('flat-stone-1', 18.6, 3); put('flat-stone-2', 19.6, 3); own('spare-flame-3', 20.5, 3); own('spare-flame-taken', 21.4, 3); put('pipe-mouth', 23, 2.5); put('buried-lamp', 20, 4); own('buried-lamp-light', 20, 4); s.soft(20.5, 3.5, 0.9, light('#ffe6b8'), 0.08);
+      if (bright) s.soft(3.4, 5.1, 1.5, light(token.wick), 0.1); s.figure('wick', 3.4, 6, 1); s.soft(14.5, 5, 1, light(token.reed), 0.06); s.figure('reed', 14.5, 6, -1);
+      for (const [t, x, y] of [['Street tree', 2.9, 3.5], ['House: window, eaves, door frame', 9.3, 2.4], ['Old bed, and taken', 9.6, 4.75], ['Spare flame', 12, 4.8], ['Scrap heap, and taken', 16.3, 4.75], ['Lampcaps', 20, 4.75], ['Glowbud', 22.4, 4.75], ['The sign, without words', 18.2, 0.75], ['Flat stones', 18.5, 2.5], ['Spare flame, and taken', 20, 1.75], ['Drain pipe', 22.9, 1.75], ['Buried lamp', 20, 4.25]]) say(t, x, y);
+      onto(s, 0, bright ? 0 : 7 * B);
+    }
+    finish('street-group', [...words, [20, 540, 'Group (b), second half, lit. Below: no lamp near.', 15, '#efe8d8']]);
+  },
+  /** Group (c): all Items, larger, at the size of the bag in colour and in grey, and lying on the ground. */
+  icons() {
+    const list = JSON.parse(readFileSync(join(here, 'icons.json'), 'utf8')), picture = readPng(join(here, 'icons.png')), ink = light('#0b111b'), slot = light('#141d2a'), words = [], names = icons.map(q => list.parts.find(p => p.name === q.name)); for (let i = 0; i < W * H; i++) for (let k = 0; k < 3; k++) page[i * 3 + k] = ink[k];
+    const lay = iconOn(picture, slot);
+    names.forEach((p, n) => { const x = 68 + (n % 14) * 137, y = 56 + Math.floor(n / 14) * 128; lay(p, x, y, 84); words.push([x - p.name.length * 3, y + 60, p.name, 11, '#efe8d8']); lay(p, 28 + (n % 20) * 47, 560 + Math.floor(n / 20) * 48, 36); lay(p, 988 + (n % 20) * 47, 560 + Math.floor(n / 20) * 48, 36, true); });
+    for (const bright of [true, false]) { const s = new Scene(['............', '............', '............', 'ssssss######', '############'], { inside: 3, lamps: bright ? [lamp(3, 0.5, 9), lamp(9, 0.5, 9)] : [] }); s.soft(6, 2.1, 1.3, light(token.wick), 0.08); s.figure('wick', 6, 3, 1); names.slice(0, 40).forEach((p, n) => { const x = 0.3 + (n % 20) * 0.6; if (n < 20 && Math.abs(x - 6) < 0.5) return; s.piece('icons', p.name, x, n < 20 ? 2.75 : 1.2, { size: 0.5, brown: true }); }); onto(s, bright ? 0 : 960, 712); }
+    finish('icons-group', [...words, [14, 528, 'As large as in the bag (36), in colour and in grey', 13, '#efe8d8'], [14, 734, 'Lying in the World, half a Block large (the upper row floats only here), lit and with no lamp near', 13, '#efe8d8']]);
+  },
+  /** Group (d): every pose, lit and with no lamp near, and the three attacks side by side in the dark, as four kinds of eyes see them. */
+  mobs() {
+    const words = [], mob = mobs(), down = (s, pose, x, y) => { s.piece('stands', 'pipe-mouth', x, y, { brown: true }); mob(s, 'downpipe', pose, x, y); };
+    for (const bright of [true, false]) {
+      const top = bright ? 0 : 440, tell = (t, x, y) => bright && words.push([x * B, y * B, t, 13, '#efe8d8']), wick = (s, x, y, f = 1) => { if (bright) s.soft(x, y - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', x, y, f); }, reed = (s, x, y, f = -1) => { s.soft(x, y - 1, 1, light(token.reed), 0.06); s.figure('reed', x, y, f); };
+      const a = new Scene(['........................', '........................', '........................', '########################'], { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] }), F = 3;
+      wick(a, 0.7, F); [['usual', 2.3], ['warning', 4.9], ['attack', 7.4], ['rest', 10.2], ['stunned', 12.6]].forEach(([p, x]) => mob(a, 'trundler', p, x, F)); reed(a, 14.6, F); [['usual', 16.1], ['warning', 18], ['attack', 20.3], ['rest', 22.6]].forEach(([p, x]) => mob(a, 'wick-snipper', p, x, F));
+      const b = new Scene(['#.....#.....#.....#......', '#.....#.....#.....#......', '#.....#.....#.....#......', '#########################'].map(r => r.slice(0, 24)), { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] });
+      ['usual', 'warning', 'attack', 'rest'].forEach((p, k) => down(b, p, 1 + 6 * k, 1.2)); wick(b, 3, F, -1); reed(b, 10.7, F); [1, 2, 3].forEach(k => b.piece('mobs', 'water-splash-' + k, 19.8 + 1.15 * k, F, { brown: true })); b.piece('mobs', 'water-ball-2', 16.7, 1.4, { own: true });
+      // 40 pixels of air above each row are left out.
+      const cut = (s, y) => { for (let j = 0; j < 220; j++) for (let i = 0; i < W; i++) for (let k = 0; k < 3; k++) page[((y + j) * W + i) * 3 + k] = s.rgb[((j + 60) * s.wide + i) * 3 + k]; }; cut(a, top); cut(b, top + 220);
+      if (bright) for (const [t, x, y] of [['Trundler: usual', 1.6, 0.25], ['warning', 4.5, 0.25], ['attack', 7, 0.25], ['rest', 9.8, 0.25], ['stunned', 12.2, 0.25], ['Wick Snipper: usual', 15.3, 0.25], ['warning', 17.8, 0.25], ['attack', 20, 0.25], ['rest', 22.4, 0.25], ['Downpipe: usual', 1.2, 4], ['warning', 7.2, 4], ['attack', 13.2, 4], ['rest', 19.2, 4], ['its water breaks', 21.4, 4.4]]) tell(t, x, y);
+    }
+    const s = new Scene(['.........', '.........', '.........', '#########'], { inside: 3 }); mob(s, 'trundler', 'attack', 1.1, 3); mob(s, 'wick-snipper', 'attack', 3.8, 3); mob(s, 'downpipe', 'attack', 4.6, 1.9);
+    [['The three attacks, no lamp near', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { for (let y = 0; y < 200; y++) for (let x = 0; x < 636; x++) { const o = ((y + 70) * s.wide + x) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((880 + y) * W + n * 642 + x) * 3 + k] = q[k]; } words.push([n * 642 + 12, 890, name, 13, '#efe8d8']); });
+    finish('mobs-group', words);
+  },
+  /** What was returned and is shown again, lit and with no lamp near, at true size and twice as large. */
+  again() {
+    const words = [], mob = mobs(), scenes = [true, false].map(bright => {
+      const s = new Scene(['.............#...#......', '.............#...#......', '.............#...#......', '########################'], { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] }), down = (pose, x) => { s.piece('stands', 'pipe-mouth', x, 1.2, { brown: true }); mob(s, 'downpipe', pose, x, 1.2); };
+      mob(s, 'trundler', 'warning', 1.1, 3); mob(s, 'trundler', 'attack', 3.8, 3); s.soft(6.1, 2.1, 1.3, light(token.wick), 0.08); s.figure('wick', 6.1, 3, 1); ['warning', 'attack', 'rest'].forEach((p, k) => mob(s, 'wick-snipper', p, 7.8 + 2.1 * k, 3)); down('warning', 14); down('rest', 18); [1, 2, 3].forEach(k => s.piece('mobs', 'water-splash-' + k, 19.4 + 1.3 * k, 3, { brown: true })); onto(s, 0, bright ? 0 : 320); return s;
+    });
+    // The two dangers: with no lamp near, in grey and for tritan, twice as large.
+    [['The dangers with no lamp near, twice as large', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { [[250, 0], [700, 220]].forEach(([from, y0]) => { for (let y = 0; y < 220; y++) for (let x = 0; x < 636; x++) { const o = (((y >> 1) + (y0 ? 90 : 135)) * W + from + (x >> 1)) * 3, c = [0, 1, 2].map(k => scenes[1].rgb[o + k]), v = m ? m.map(q => Math.max(0, q[0] * c[0] + q[1] * c[1] + q[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((640 + y0 + y) * W + n * 642 + x) * 3 + k] = v[k]; } }); words.push([n * 642 + 12, 1064, name, 14, '#efe8d8']); });
+    finish('again', [...words, [14, 304, 'Lit, at true size', 14, '#efe8d8'], [14, 624, 'No lamp near', 14, '#efe8d8']]);
+  },
+  /** What a player must find quickly, for eyes that see colours differently: as it is, without colour, and for three kinds of colour blindness. */
+  sight() {
+    const words = [], ways = [['As it is', null], ['Without colour', EYES.grey], ['Without red (protan)', EYES.protan], ['Without green (deutan)', EYES.deutan], ['Without blue (tritan)', EYES.tritan]];
+    for (const bright of [true, false]) {
+      const s = new Scene(['............', '............', '............'].map((r, i) => i === 2 ? '############' : r), { lamps: bright ? [lamp(3, 0.5, 9), lamp(9, 0.5, 9)] : [] }), put = (n, x, y, more) => s.piece('stands', n, x, y, { brown: true, ...more });
+      [1, 2, 3].forEach(k => { put('popper', 0.2 + k * 0.9, 2); put('popper-light-' + k, 0.2 + k * 0.9, 2, { own: true }); }); put('lamp', 4, 2); put('lamp-light', 4, 2, { own: true }); put('lamp-mine', 4, 0.6, { own: true }); put('bed', 5.8, 2); put('lamp-mine', 5.8, 0.6, { own: true }); put('hook-arm-1', 7.5, 0.5); s.lay('Drawn/signs', 'hook', { x: 7.5, y: 0.5, size: 0.62 }); put('hook-arm-3', 8.6, 0.9); s.lay('Drawn/signs', 'hook', { x: 8.6, y: 0.9, size: 0.62 }); s.figure('wick', 10, 2, 1); s.figure('reed', 11.2, 2, -1);
+      ways.forEach(([name, m], n) => { const y0 = n * 216; for (let y = 0; y < 208; y++) for (let x = 0; x < 960; x++) { const o = (Math.min(s.high - 1, y) * s.wide + x) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((y0 + y) * W + x + (bright ? 0 : 960)) * 3 + k] = q[k]; } if (bright) words.push([12, y0 + 200, name, 14, '#efe8d8']); });
+    }
+    finish('sight', words);
+  },
+  edges() {
+    // For each kind: a top, a slope up and down, a step, a hole of one Block, an underside, and a piece that hangs free.
+    const at = (k, soft) => ['............', '............', `..${k}.........`, `.${k}${k}${k}....${k}${k}..`, `${k}${k}${k}${k}${k}.${k}${k}${k}${k}${k}.`, `${k}${k}.${k}${k}.${k}${k}${k}${soft}${k}${k}`], kinds = [['#', 's', 'Stone, with silt in it'], ['s', 'd', 'Silt, with rubble in it'], ['d', 'd', 'Rubble'], ['h', '#', 'Hard stone, with stone in it'], ['b', '#', 'Brass ore, with stone in it'], ['f', 'h', 'Old wall, with hard stone in it']], words = [];
+    kinds.forEach(([k, soft, name], n) => {
+      const col = n % 2, row = Math.floor(n / 2), dark = false, s = new Scene(at(k, soft).slice(1), { inside: 5, slopes: [[1, 2, 'br'], [3, 2, 'bl'], [7, 2, 'br'], [10, 3, 'bl']], lamps: [lamp(2.6, 0.3, 7.5, WICK_LIGHT), lamp(8.5, 0.5, 6.5)] });
+      if (n === 0) { s.soft(6.5, 2.2, 1.4, light(token.wick), 0.1); s.figure('wick', 6.5, 3, 1); } if (n === 3) s.figure('reed', 6.5, 3, -1);
+      for (let j = 0; j < s.high; j++) for (let i = 0; i < s.wide; i++) { const f = 1; for (let q = 0; q < 3; q++) s.rgb[(j * s.wide + i) * 3 + q] *= f; }
+      onto(s, col * 960, row * 360 - 40 + 0); words.push([col * 960 + 14, row * 360 + 4, name, 17, '#efe8d8']);
+    });
+    finish('edges', words);
+  }
+};
+for (const name of process.argv.slice(2)) sheets[name]();

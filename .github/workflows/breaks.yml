@@ -23,9 +23,12 @@ concurrency:
 jobs:
   breaks:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # A push that changes several lists takes the longest: one part does its share of each, one after the other.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
+      # GitHub gives us 20 machines at once. The rule tests, which are short, must not wait behind these.
+      max-parallel: 4
       matrix:
         part: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:

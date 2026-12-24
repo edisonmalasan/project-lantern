@@ -45,16 +45,10 @@ old = 'if (version != Version)'
 new = 'if (version == 0)'
 
 [[break]]
-name = "two in one Spot"
-file = "game/Assets/Lantern/Rules/PackedObjects.cs"
-old = 'if (at <= last)'
-new = 'if (at < last)'
-
-[[break]]
 name = "in any order"
 file = "game/Assets/Lantern/Rules/PackedObjects.cs"
-old = 'if (at <= last)'
-new = 'if (at == last)'
+old = 'if (at < last)'
+new = 'if (false)'
 
 [[break]]
 name = "more than it says"
@@ -509,3 +503,91 @@ name = "placing says that something came out"
 file = "game/Assets/Lantern/Rules/BlockHost.cs"
 old = 'request.IsDig ? before.Shape : BlockShape.Full'
 new = 'world[request.Spot].Shape'
+
+# Where the sky begins
+
+[[break]]
+name = "the sky is not in the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'writer.Write((ushort)world.World.SkyFrom);'
+new = 'writer.Write((ushort)0);'
+
+[[break]]
+name = "the sky in the file is not used"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'world.SkyFrom = version >= 3 ? reader.ReadUInt16()'
+new = 'world.SkyFrom = version >= 3 ? reader.ReadUInt16() * 0'
+
+[[break]]
+name = "an older file sees the sky everywhere"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = ': LowestOpenRow(world);'
+new = ': 0;'
+
+[[break]]
+name = "a back wall is open"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = ' && world[new Spot(x, y - 1)].Wall == WallKind.None'
+new = ''
+
+[[break]]
+name = "a platform hides the sky"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '!world[new Spot(x, y - 1)].IsSolid'
+new = 'world[new Spot(x, y - 1)].Kind == BlockKind.None'
+
+[[break]]
+name = "the highest open row"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'lowest = Math.Min(lowest, y);'
+new = 'lowest = y;'
+
+[[break]]
+name = "a sky below the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'value >= 0 && value <= Height'
+new = 'value <= Height'
+
+[[break]]
+name = "a sky above the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'value >= 0 && value <= Height'
+new = 'value >= 0'
+
+[[break]]
+name = "the maker does not say where the sky begins"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = '''
+            world.SkyFrom = plan.SkyFrom;
+'''
+new = ''
+
+[[break]]
+name = "a Guest does not hear of the sky"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '{ SkyFrom = sky }'
+new = '{ SkyFrom = 0 }'
+
+[[break]]
+name = "facts of any length"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'facts.Length != FactsBytes'
+new = 'facts.Length < FactsBytes'
+
+[[break]]
+name = "facts cut off"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'facts.Length != FactsBytes'
+new = 'facts.Length > FactsBytes'
+
+[[break]]
+name = "facts about a World that cannot be"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '!CanBe(width, height) || sky > height'
+new = 'sky > height'
+
+[[break]]
+name = "facts with a sky above the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '!CanBe(width, height) || sky > height'
+new = '!CanBe(width, height)'

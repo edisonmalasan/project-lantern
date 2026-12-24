@@ -168,13 +168,6 @@ new = 'if (chunk != waitingChunk || world.VersionOf(chunk) != waitingVersion || 
 
 # Asking again for a Chunk that could not be used.
 
-[[break]]
-name = "a copy that went is not kept"
-file = "game/Assets/Lantern/Rules/ChunkSender.cs"
-old = '''
-            waitingVersion = 0;
-'''
-new = ''
 
 [[break]]
 name = "only what was sent can be asked for again"

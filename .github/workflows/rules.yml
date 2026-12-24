@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: No merge left half done
+        run: "! git grep -nE '^(<<<<<<<|>>>>>>>) ' -- docs game/Assets/Lantern tools .github '*.md'"
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"

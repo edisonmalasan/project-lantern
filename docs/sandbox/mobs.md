@@ -18,7 +18,7 @@ Ticket [#29](https://github.com/edisonmalasan/project-lantern/issues/29), map #1
 
 | Mob moves by | On dug or built ground |
 |---|---|
-| Walking | Steps up 1, jumps 2, drops any height. It stops at a gap it cannot jump |
+| Walking | Steps up 1, jumps 2 up and [2 across](mob-numbers.md#how-far-a-walking-mob-jumps), drops any height. It stops at a gap it cannot jump |
 | Flying | Goes round. It waits if there is no way |
 | Digging | Through loose ground only, and you see the bubbling or dust |
 
@@ -38,6 +38,8 @@ Ticket [#29](https://github.com/edisonmalasan/project-lantern/issues/29), map #1
 - They appear **only off every player's screen**, with 3 blocks to spare.
 - **Never within 12 blocks of a lit lamp, and never in a Base** that has a light, except in a World Event that attacks it.
 - Where you have stood still for 2 minutes, nothing new comes.
+
+[What "near" is, how far off and how often they come, and what counts as standing still](mob-numbers.md#where-and-when-a-new-mob-comes). [How large each is](mob-numbers.md#how-large-each-is).
 
 ### Darkness
 
@@ -109,7 +111,7 @@ Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has
 ### ★ 3. Downpipe · stage 2 · 40 (3) · 26
 
 - **Look:** a crooked drain pipe with one lamp eye in its elbow.
-- **Moves and attacks:** travels only through pipes and walls you can see into. Pokes out, gurgles (0.7 s), spits a slow ball of water.
+- **Moves and attacks:** travels only through pipes and walls you can see into ([which mouths belong together](mob-numbers.md#pipe-mouths)). Pokes out, gurgles (0.7 s), spits a slow ball of water.
 - **Answer:** dash under the ball; strike while it is out.
 - **Its own idea:** **plug its holes with your Blocks** and it must come out of the one you left, where you are waiting.
 - **With a friend:** one plugs, one waits.

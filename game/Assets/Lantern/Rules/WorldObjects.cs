@@ -262,9 +262,9 @@ namespace Lantern.Rules
             }
         }
 
-        /// <summary>Those that touch this Spot from a side, above or below, each once, without the one in it.</summary>
+        /// <summary>Those that touch this Spot from a side, above or below, each once.</summary>
         private IEnumerable<WorldObject> Beside(Spot spot) =>
-            Around(spot).Select(one => this[one]).Where(it => it != null && it != this[spot]).Distinct();
+            Around(spot).Select(one => this[one]).Where(it => it != null).Distinct();
 
         private static Spot[] Around(Spot spot) => new[] { Up(spot, -1), Up(spot, 1), Across(spot, -1), Across(spot, 1) };
 

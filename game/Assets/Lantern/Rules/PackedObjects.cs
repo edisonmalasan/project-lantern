@@ -73,8 +73,8 @@ namespace Lantern.Rules
                 for (int left = reader.ReadUInt16(); left > 0; left--)
                 {
                     WorldObject it = ReadOne(reader, chunk, out int at);
-                    // Each Spot once, in order.
-                    if (at <= last)
+                    // In order. Two in one Spot are in each other's way, and WorldObjects refuses that.
+                    if (at < last)
                         throw new InvalidDataException($"{it} comes too late.");
                     read.Add(it);
                     last = at;
