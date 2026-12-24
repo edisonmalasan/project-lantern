@@ -131,6 +131,8 @@ It is one ending, and it works alone: the Residents take hold of the thread with
 
 ## 2. The words
 
+Every text of step 1, ready to build, is in [the words of step 1](words-step-1.md).
+
 **Bold** is new. The rest are working names that stay.
 
 ### Layers, top to bottom
