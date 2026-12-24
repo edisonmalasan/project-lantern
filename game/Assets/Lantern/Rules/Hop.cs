@@ -95,6 +95,14 @@ namespace Lantern.Rules
             arrives = Math.Min(arc.Rises + across, arc.Seconds);
         }
 
+        /// <summary>The hop of a Mob that Hops, as the Host said it.</summary>
+        public static Hop Of(World world, MobState mob)
+        {
+            Mob its = Mob.Of(mob.Kind);
+            Spot PlaceOf(float x, float y) => MobWalking.PlaceOf(its, new Body(x, y, its.Width, its.Height));
+            return new Hop(world, its, PlaceOf(mob.FromX, mob.FromY), PlaceOf(mob.AimX, mob.AimY));
+        }
+
         // As the Walker looks at it: up where it is, along two rows, and down where it lands.
         private static bool IsFree(World world, Mob mob, Spot from, Spot to, int over)
         {

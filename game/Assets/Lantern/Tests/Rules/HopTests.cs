@@ -61,8 +61,7 @@ namespace Lantern.Tests.Rules
         {
             World world = Hall();
             List<Spot> path = Follow(world, Gulp, new Spot(3, 1), PlayerOn(14, 1));
-            CollectionAssert.AreEqual(new[] { 3, 5, 7, 9, 11 }, path.Take(5).Select(spot => spot.X));
-            Assert.AreEqual(12, path.Last().X, "Beside them, two wide.");
+            CollectionAssert.AreEqual(new[] { 3, 5, 7, 9, 11, 13 }, path.Select(spot => spot.X), "Under them, two wide.");
 
             path = Follow(world, Lucky, new Spot(3, 1), PlayerOn(20, 1));
             CollectionAssert.AreEqual(new[] { 3, 7, 11, 15, 19 }, path.Select(spot => spot.X));

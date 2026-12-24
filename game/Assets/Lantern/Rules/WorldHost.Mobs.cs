@@ -25,9 +25,10 @@ namespace Lantern.Rules
 
         /// <summary>
         /// This Mob has no health left. Everybody who takes part (TakingPart.Of) gets their own drops straight into
-        /// their bag, or is owed them if it is full. What it had stolen goes back. luck is each player's Luck.
+        /// their bag, or is owed them if it is full. What it had stolen goes back. luck is each player's Luck,
+        /// and trail how many coins a Lucky Gulp has left behind (LuckyRun).
         /// </summary>
-        public void MobBeaten(int mob, IEnumerable<int> takingPart, Rolls rolls, Func<int, int> luck)
+        public void MobBeaten(int mob, IEnumerable<int> takingPart, Rolls rolls, Func<int, int> luck, int trail = 0)
         {
             if (takingPart == null)
                 throw new ArgumentNullException(nameof(takingPart));

@@ -58,6 +58,17 @@ namespace Lantern.Rules
         public static GulpInside Of(Swallowed what) => All.FirstOrDefault(one => one.What == what)
             ?? throw new ArgumentOutOfRangeException(nameof(what), what, "No Gulp has that in it.");
 
+        /// <summary>No Gulp is empty, a wishing well is only in a Lucky one, and the other Mobs have swallowed nothing.</summary>
+        internal static bool MayBeIn(MobKind kind, Swallowed what) => kind switch
+        {
+            MobKind.Gulp => All.Any(one => one.What == what),
+            MobKind.LuckyGulp => what == Swallowed.WishingWell,
+            _ => what == Swallowed.Nothing
+        };
+
+        internal static int HealthOf(MobKind kind, Swallowed what) =>
+            kind == MobKind.Gulp && MayBeIn(kind, what) ? Of(what).Health : Mob.Of(kind).Health;
+
         /// <summary>What a Gulp of the Meadow has in it when it comes. The Host's.</summary>
         public static Swallowed Draw(Rolls rolls) => All[rolls.OneOf(shares)].What;
     }

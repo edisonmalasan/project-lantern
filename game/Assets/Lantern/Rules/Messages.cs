@@ -258,7 +258,7 @@ namespace Lantern.Rules
             if (!double.IsFinite(since))
                 throw new InvalidDataException("That is no time.");
             return new MobState(kind, x, y, facesRight, act, since, ReadNumber(reader), ReadNumber(reader), reader.ReadUInt16(),
-                PackedRecord.ReadYesOrNo(reader));
+                PackedRecord.ReadYesOrNo(reader), Swallowed.Nothing, 0, 0);
         }
 
         public static Block ReadBlock(BinaryReader reader)

@@ -15,6 +15,10 @@ namespace Lantern.Tests.Rules
 
         private int Trundler(float x) => Mobs.Add(new MobState(MobKind.Trundler, x, Ground + 0.6f, true));
 
+        // One of its kind. A Gulp is never empty.
+        private static MobState New(MobKind kind, float x, float y, bool facesRight) => new MobState(kind, x, y, facesRight,
+            kind == MobKind.Gulp ? Swallowed.Beehive : kind == MobKind.LuckyGulp ? Swallowed.WishingWell : Swallowed.Nothing);
+
         private static Rolls Even(int seed = 1) => new Rolls(new Random(seed).Next);
 
         // Those near this player, and only those, just as the Host has them.
@@ -45,7 +49,7 @@ namespace Lantern.Tests.Rules
         public void EveryKindOfMobIsSeenAsTheHostHasIt([ValueSource(nameof(EveryMob))] MobKind kind)
         {
             Pc reed = Joined(1), wick = JoinedHere(2, 163.5f, With());
-            int id = Mobs.Add(new MobState(kind, 170.25f, Ground + 1.5f, true));
+            int id = Mobs.Add(New(kind, 170.25f, Ground + 1.5f, true));
             Play(0.3);
             Assert.AreEqual(kind, reed.Guest.Mobs[id].Kind);
             Assert.AreEqual(Mob.Of(kind).Health, reed.Guest.Mobs[id].Health);
@@ -374,8 +378,8 @@ namespace Lantern.Tests.Rules
         {
             JoinedHere(1, 162.5f, With());
             double began = now;
-            var ids = EveryMob.Select((kind, i) => Mobs.Add(new MobState(kind, 150 + i * 3, Ground + 1, false)
-                .Doing((MobAct)(i % 7), began, 160, Ground).With(5 + i))).ToList();
+            var ids = EveryMob.Select((kind, i) => Mobs.Add(New(kind, 150 + i * 3, Ground + 1, false)
+                .Doing((MobAct)i, began, 160, Ground).With(5 + i))).ToList();
             int beaten = Trundler(161);
             Play(0.1);
             host.MobBeaten(beaten, new[] { 1 }, Even(), player => 0);
@@ -413,7 +417,7 @@ namespace Lantern.Tests.Rules
             byte[] first = about.First(message => message[0] == 75);
             // Another game's Mob, one with an act that is none, and one at no place.
             foreach ((int at, byte[] bytes) in new[]
-                { (5, new byte[] { 0 }), (5, new byte[] { 250 }), (15, new byte[] { 99 }), (6, BitConverter.GetBytes(float.NaN)),
+                { (5, new byte[] { 0 }), (5, new byte[] { 250 }), (15, new byte[] { 99 }), (35, new byte[] { 1 }), (35, new byte[] { 99 }), (36, BitConverter.GetBytes(float.NaN)), (6, BitConverter.GetBytes(float.NaN)),
                     (16, BitConverter.GetBytes(double.PositiveInfinity)) })
             {
                 var wrong = (byte[])first.Clone();
@@ -450,6 +454,10 @@ namespace Lantern.Tests.Rules
         {
             int id = Trundler(165);
             Assert.Throws<ArgumentOutOfRangeException>(() => Mobs.Add(default));
+            Assert.Throws<ArgumentException>(() => Mobs.Add(new MobState(MobKind.Gulp, 1, 1, true)), "No Gulp is empty.");
+            Assert.Throws<ArgumentException>(() => Mobs.Add(new MobState(MobKind.Gulp, 1, 1, true, Swallowed.WishingWell)));
+            Assert.Throws<ArgumentException>(() => Mobs.Add(new MobState(MobKind.LuckyGulp, 1, 1, true, Swallowed.Beehive)));
+            Assert.Throws<ArgumentException>(() => Mobs.Add(new MobState(MobKind.Trundler, 1, 1, true, Swallowed.Beehive)));
             Assert.Throws<ArgumentException>(() => Mobs.Set(id, Mobs[id].At(float.NaN, 0, true)));
             Assert.Throws<ArgumentException>(() => Mobs.Set(id, Mobs[id].At(0, float.PositiveInfinity, true)));
             Assert.Throws<ArgumentException>(() => Mobs.Set(id, Mobs[id].With(-1)));
@@ -476,7 +484,7 @@ namespace Lantern.Tests.Rules
             {
                 PlayATick();
                 if (Mobs.Ids.Count() < 12 && random.Next(20) == 0)
-                    Mobs.Add(new MobState(EveryMob[random.Next(EveryMob.Length)], 120 + random.Next(80), Ground + 1, true));
+                    Mobs.Add(New(EveryMob[random.Next(EveryMob.Length)], 120 + random.Next(80), Ground + 1, true));
                 foreach (int id in Mobs.Ids.ToList())
                 {
                     MobState mob = Mobs[id];
@@ -484,7 +492,7 @@ namespace Lantern.Tests.Rules
                         Mobs.Set(id, mob = mob.At(mob.X + random.Next(-2, 3) * 0.4f, mob.Y, random.Next(2) == 0));
                     if (random.Next(40) == 0)
                     {
-                        Mobs.Set(id, mob = mob.Doing((MobAct)random.Next(7), now, random.Next(320)));
+                        Mobs.Set(id, mob = mob.Doing((MobAct)random.Next(8), now, random.Next(320)));
                         acts++;
                     }
                     if (random.Next(60) == 0)
