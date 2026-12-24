@@ -81,7 +81,7 @@ new = 'if (true)'
 [[break]]
 name = "a gate stops nothing"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = 'if (target.On == HitOn.Mob && IsBehindAGuard(asked, hit))'
+old = 'if (from is (float x, float y) && IsGuarded(target.Number, new Body(x, y, asked.Seen.Width, asked.Seen.Height)))'
 new = 'if (false)'
 
 [[break]]

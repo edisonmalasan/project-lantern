@@ -549,3 +549,27 @@ name = "a Crowcoat comes before it is really dark"
 file = "game/Assets/Lantern/Rules/Mob.cs"
 old = 'mostNearOne: 2, dark: true'
 new = 'mostNearOne: 2'
+
+[[break]]
+name = "a weapon does not ask for a weak back"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'fromBehind: it.FacesRight ? from < it.X : from > it.X'
+new = 'fromBehind: false'
+
+[[break]]
+name = "a back is always on the left"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'fromBehind: it.FacesRight ? from < it.X : from > it.X'
+new = 'fromBehind: from < it.X'
+
+[[break]]
+name = "a back is where the attacker is now, not where the blow began"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'answer.Damage, from?.X)'
+new = 'answer.Damage, asked.Seen.X)'
+
+[[break]]
+name = "a fist does not say where it came from"
+file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
+old = 'Damage, from.X)'
+new = 'Damage, null)'
