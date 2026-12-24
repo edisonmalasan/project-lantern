@@ -102,10 +102,10 @@ old = 'Ground.IsUnknown(spot) || Objects.IsProtected(spot)'
 new = 'Ground.IsUnknown(spot)'
 
 [[break]]
-name = "no reason counts as one"
+name = "a no that is cut off counts"
 file = "game/Assets/Lantern/Rules/WorldGuest.cs"
 old = 'if (why <= 0)'
-new = 'if (why < 0)'
+new = 'if (why < -1)'
 
 [[break]]
 name = "a reason that is cut off counts as one"

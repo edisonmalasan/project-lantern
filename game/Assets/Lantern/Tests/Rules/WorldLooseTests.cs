@@ -312,6 +312,59 @@ namespace Lantern.Tests.Rules
             Assert.IsFalse(visits.IsHere(wick.Character.Id));
         }
 
+        [Test]
+        public void TheHostsOwnPlayerIsAnnouncedAndTheirBagIsLeftAlone()
+        {
+            var cameIn = new List<int>();
+            host.CameIn += cameIn.Add;
+            Pc wick = JoinedHere(2, 163.5f, With(new Stack(ItemKind.Brick, 5)));
+            CollectionAssert.AreEqual(new[] { 2 }, cameIn);
+            Play(1);
+            int version = wick.Character.Bag.Version;
+            Play(1);
+            Assert.AreEqual(version, wick.Character.Bag.Version, "it is the true one, so there is nothing to tell");
+        }
+
+        [Test]
+        public void WhatADugBlockLeavesIsToldAtOnce()
+        {
+            Pc wick = JoinedHere(2, 163.5f, With());
+            Assert.AreEqual(Refusal.None, wick.Guest.Dig(new Spot(163, Ground - 1), wick.Body));
+            Assert.AreEqual(ItemKind.Stone, wick.Guest.Loose.Values.Single().Stack.Kind);
+        }
+
+        [Test]
+        public void NothingFliesWhenTheHostKnowsOfNothingThere()
+        {
+            Pc reed = Joined(1, character: With(new Stack(ItemKind.Brick, 5)));
+            int events = 0;
+            host.Thrown += (player, id, x, y) => events++;
+            HostsBag(reed).Put(10, new Stack(ItemKind.Felt, 1));
+            Assert.AreEqual(Refusal.None, reed.Guest.Throw(10, 1, 0, 0, reed.Body));
+            Play(1);
+            Assert.AreEqual(0, events);
+            Assert.IsEmpty(loose.Ids);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void WhatWasOwedMovesIntoTheBagInOnePiece()
+        {
+            var full = new Bag();
+            for (int place = 1; place < Bag.Places; place++)
+                full.Put(place, new Stack(ItemKind.StrayHand, 1));
+            Pc reed = Joined(1, character: new SavedCharacter(Guid.NewGuid(), "Reed", full));
+            host.WhoIs(1).Owed.Add(new Stack(ItemKind.Felt, 3));
+            host.CharacterChanged(1);
+            Play(1);
+            Assert.AreEqual(3, reed.Character.Owed.Things.Single().Count);
+
+            loose.Throw(HostsBag(reed), 20, HostsBag(reed)[20].Thing, 1, 1, now, new Spot(20, Ground));
+            Play(1);
+            Assert.AreEqual(3, reed.Character.Bag.CountOf(ItemKind.Felt));
+            Assert.IsTrue(reed.Character.Owed.IsNothing);
+        }
+
         // ---- Nobody is faster than a person
 
         private static bool IsTooFast(byte[] message) =>

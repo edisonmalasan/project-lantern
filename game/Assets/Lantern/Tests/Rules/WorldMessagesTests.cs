@@ -222,7 +222,40 @@ namespace Lantern.Tests.Rules
             Assert.Throws<InvalidOperationException>(() => reed.Guest.Join());
         }
 
+        [Test]
+        public void JoiningAgainBeforeTheAnswerIsAMistakeToo()
+        {
+            Pc reed = Connect(1);
+            reed.Guest.Join();
+            Assert.Throws<InvalidOperationException>(() => reed.Guest.Join());
+            Assert.AreEqual(1, reed.ToHost.Sent.Count);
+        }
+
+        [Test]
+        public void ANoWithoutAReasonIsNone()
+        {
+            Pc reed = Connect(1);
+            reed.Guest.Join();
+            reed.Guest.Hear(new byte[] { 65 });
+            reed.Guest.Hear(new byte[] { 65, 0 });
+            Assert.AreEqual(JoinRefusal.None, reed.Guest.Refused);
+            Play(1);
+            Assert.IsTrue(reed.Guest.IsIn);
+        }
+
         // ---- Digging
+
+        [Test]
+        public void WhoDigsHearsTheAnswerAndNotTheNewsToo()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body));
+            Play(1);
+            Assert.AreEqual((1, 0), (Heard(reed, 68), Heard(reed, 67)));
+            Assert.AreEqual((0, 1), (Heard(wick, 68), Heard(wick, 67)));
+
+            int Heard(Pc pc, byte kind) => pc.ToGuest.Sent.Count(message => message[0] == kind);
+        }
 
         [Test]
         public void ADugBlockIsGoneAtOnceHereThenOnTheHostThenForTheOthers()
