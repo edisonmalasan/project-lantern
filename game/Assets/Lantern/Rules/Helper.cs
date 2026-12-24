@@ -209,6 +209,8 @@ namespace Lantern.Rules
             fliesUntil = now + Kind.KickTime;
             whistlesUntil = null;
             buttsFrom = null;
+            // After a flight the count is 0 again.
+            hitCount = 0;
             flownThrough.Clear();
             return true;
         }
@@ -401,7 +403,6 @@ namespace Lantern.Rules
             if (stopped || now >= fliesUntil - Same)
             {
                 fliesUntil = null;
-                hitCount = 0;
                 upSpeed = 0f;
                 grounded = false;
             }
@@ -508,16 +509,15 @@ namespace Lantern.Rules
             return false;
         }
 
-        // At once beside its player: behind them, in front of them, or where they are.
+        // At once beside its player, at their height: behind them, in front of them, or where they are.
         private void Steam(World world, HelperOwner owner, double now)
         {
-            int column = (int)Math.Floor(owner.Body.X), row = (int)Math.Floor(owner.Body.Y);
-            int back = owner.FacesLeft ? 1 : -1;
-            var behind = new Spot(column + back, row);
-            var ahead = new Spot(column - back, row);
-            Spot cell = !world[behind].IsSolid ? behind : !world[ahead].IsSolid ? ahead : new Spot(column, row);
-            X = cell.X + 0.5f;
-            Y = cell.Y + Kind.Height / 2f;
+            int column = (int)Math.Floor(owner.Body.X), back = owner.FacesLeft ? 1 : -1;
+            // Its feet where theirs are, so that it fits where they stand, also on a half Block.
+            float height = owner.Body.Y - owner.Body.Height / 2f + Kind.Height / 2f;
+            float behind = column + back + 0.5f, ahead = column - back + 0.5f;
+            X = !Overlaps(world, behind, height) ? behind : !Overlaps(world, ahead, height) ? ahead : owner.Body.X;
+            Y = height;
             FacesLeft = owner.FacesLeft;
             upSpeed = 0f;
             grounded = trots = false;

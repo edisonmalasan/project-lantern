@@ -85,7 +85,6 @@ namespace Lantern.Rules
                     SkipStone stone = StoneOf(player, made.Blow.Use);
                     if (stone == null)
                         return false;
-                    stone.FlyTo(world, now);
                     for (double at = Math.Max(made.Blow.Time, now - Late); at <= Math.Min(now, stone.EndsAt); at += FlightStep)
                     {
                         StoneState state = stone.At(world, at);
