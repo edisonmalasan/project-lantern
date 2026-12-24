@@ -175,18 +175,23 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((new Spot(1, 0), 200, 20), near);
         }
 
-        // The rightmost named Spot is 199: a light 32 further still reaches it, one 33 further does not.
-        [Test]
-        public void AStrongLightCountsFromJustWithinItsReach()
+        // From each side of a rectangle of one Spot.
+        [TestCase(-1, 0)]
+        [TestCase(1, 0)]
+        [TestCase(0, -1)]
+        [TestCase(0, 1)]
+        public void AStrongLightCountsFromJustWithinItsReachAndNoFurther(int across, int up)
         {
-            var light = new Light(new World(400, 100));
-            Wide(light, 0);
+            var light = new Light(new World(400, 120));
+            var named = new Spot(200, 50);
+            LightSource[] Off(int away) => new[] { LightSource.Round(new Spot(200 + across * away, 50 + up * away), 32) };
+            light.Update(named, 1, 1, Nothing, 0);
 
-            Assert.AreEqual((default(Spot), 0, 0), Wide(light, 0, LightSource.Round(new Spot(232, 10), 32)));
-            Assert.AreEqual(0, light[new Spot(199, 10)]);
+            // One Spot too far: it is not looked further round for, so nothing is worked out.
+            Assert.AreEqual((default(Spot), 0, 0), light.Update(named, 1, 1, Off(33), 0));
 
-            Wide(light, 0, LightSource.Round(new Spot(231, 10), 32));
-            Assert.AreEqual(10, light[new Spot(199, 10)]);
+            light.Update(named, 1, 1, Off(32), 0);
+            Assert.AreEqual(10, light[named]);
         }
 
         [Test]

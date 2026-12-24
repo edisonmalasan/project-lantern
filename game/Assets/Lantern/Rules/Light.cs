@@ -42,6 +42,7 @@ namespace Lantern.Rules
         private Spot corner;
         private int width, height;
         // What of it is in the World, up to but without inRight and inTop. Empty when one of these is not past the other.
+        // All four are from 0 to the World's size.
         private int inLeft, inBottom, inRight, inTop;
 
         // The Spots worked on: that, and all round it from where light could come, but only in the World.
@@ -106,11 +107,11 @@ namespace Lantern.Rules
             shining.Clear();
             shining.AddRange(sources); // Throws if there are none at all.
             // The one place where the named rectangle is cut to the World. Its far end can be more than an int holds,
-            // so it is found in long; what is left is small, and nothing after this can overflow.
-            int fromLeft = Math.Max(corner.X, 0), fromBottom = Math.Max(corner.Y, 0);
-            int toRight = (int)Math.Min((long)corner.X + width, world.Width);
-            int toTop = (int)Math.Min((long)corner.Y + height, world.Height);
-            (inLeft, inBottom, inRight, inTop) = (fromLeft, fromBottom, toRight, toTop);
+            // so it is counted in long. What is left is small, and nothing after this can overflow.
+            inLeft = Cut(corner.X, world.Width);
+            inRight = Cut((long)corner.X + width, world.Width);
+            inBottom = Cut(corner.Y, world.Height);
+            inTop = Cut((long)corner.Y + height, world.Height);
 
             int skyNow = daylight == 0 ? 0 : (daylight + 1) * Air;
             int most = Math.Max(skyNow, mostGlow);
@@ -166,14 +167,17 @@ namespace Lantern.Rules
             }
         }
 
+        private static int Cut(long end, int size) => (int)Math.Max(0, Math.Min(end, size));
+
         // Whether it can shine as far as what is in the World of the named rectangle. Outside the World it shines
         // nowhere, and then it need not be looked for.
         private bool Reaches(LightSource source)
         {
             if (!world.Contains(source.At))
                 return false;
-            int x = Math.Max(Math.Max(inLeft - source.At.X, source.At.X - (inRight - 1)), 0);
-            int y = Math.Max(Math.Max(inBottom - source.At.Y, source.At.Y - (inTop - 1)), 0);
+            // How many Spots it is off, across and upwards: nothing or less when it is level with the rectangle.
+            int x = Math.Max(inLeft - source.At.X, source.At.X - (inRight - 1));
+            int y = Math.Max(inBottom - source.At.Y, source.At.Y - (inTop - 1));
             return Math.Max(x, y) <= (source.Strength - 1) / Air;
         }
 
