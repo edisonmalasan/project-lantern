@@ -1,12 +1,12 @@
 # Ticket draft: Rules: the World maker makes the Long Meadow
 
-Draft of 2026-12-25 by the Level Designer (AI), for the Producer. **Not a GitHub issue yet.** Numbers are choices on paper; nothing has been made or walked.
+By the Level Designer (AI), 2026-12-25. **On GitHub: [#72](https://github.com/edisonmalasan/project-lantern/issues/72).** Numbers are choices on paper; nothing has been made or walked.
 
 **What to build:** in the 800 × 240 World ([its numbers](first-world-maker.md#11-the-larger-world-of-step-2-800--240)), the surface and the ground down to row 177, columns 208 to 591, as [the Long Meadow](lands-fit.md#4-the-long-meadow-built-first). Rules only (`Lantern.Rules`), each slice tested without Unity.
 
-**Needs:** [#46](https://github.com/edisonmalasan/project-lantern/issues/46) and the 800 × 240 recipe (step 2, ticket 2V). **Not in it:** the side lands, the counting of lands, Great-Uncle Gulp's fight, water, the mill's moving sails.
+**Needs:** [#46](https://github.com/edisonmalasan/project-lantern/issues/46) and the 800 × 240 recipe (step 2, ticket 2b), from slice 2 on. **Not in it:** the side lands, the counting of lands, Great-Uncle Gulp's fight, water, the mill's moving sails.
 
-**It changes section 11:** the Belfry **always stands to the right** (the seed no longer picks a side); 4 cottages instead of 10 to 14 houses (8 beds, enough by [the rule](first-world-maker.md#enough-for-four-players)); the second and third Meadow ways down are where this ticket says, not in slot columns 5 and 10 as written there.
+**It changes section 11:** the columns here are for the Belfry to the right, and **the seed may mirror the whole World** as before (Producer): a place at `x`, `w` wide, then stands at `800 − x − w`; 4 cottages instead of 10 to 14 houses (8 beds, enough by [the rule](first-world-maker.md#enough-for-four-players)); the second and third Meadow ways down are where this ticket says, not in slot columns 5 and 10 as written there.
 
 ## The layout
 
