@@ -873,8 +873,8 @@ By the Level Designer, 2026-12-24. **All sizes are guesses.**
 |---|---|---|
 | Whitewood and Dunes, one on each side; the seed picks which | 2 to 207 and 592 to 797 | Their upper two rows of chambers, to about row 120: 8 chambers each. Ice halls with one great hall; burrows with one tomb |
 | Long Meadow | 208 to 591, start at 400 | Ground and burrows, rows 157 to 196. On it the Belfry, the crooked house, the stall, the mill and 8 to 10 cottages |
-| Sunk City | under the Meadow | Rows 84 to 174: 16 places for chambers. **About as large as in step 1** |
-| Caverns | the whole width | The lower two rows of chambers, 32 of them, then solid ground |
+| Sunk City | under the Meadow | Rows 84 to 174: 24 places for chambers ([the recipe](ticket-lands-maker.md#the-map)) |
+| Caverns | the whole width | The lower two rows of chambers where the City is not, 24 of them, then solid ground |
 
 - **Two lands meet** in a ragged line that wanders up to 8 Blocks to either side; trees of both stand within 16. Every rule of the ground belongs to its Block, so nothing has to be mixed. Sky and music change over about one screen.
 - **The Belfry** stays as drawn. City stonework under it makes it the top of a sunken tower.
