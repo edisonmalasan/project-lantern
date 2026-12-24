@@ -350,6 +350,21 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual((3L, OpenedAs.Fine), (whole.It.SecondsPlayed, whole.As));
         }
 
+        [Test]
+        public void AMistakeOfTheCallerWritesNothing()
+        {
+            var disk = new PretendDisk();
+            var saves = new Saves(disk);
+
+            Assert.Throws<ArgumentNullException>(() => saves.Save(null, Evening));
+            Assert.Throws<ArgumentNullException>(() => saves.Save(Character(), null, Evening));
+            Assert.Throws<ArgumentNullException>(() => saves.Save(null, SmallWorld(), Evening));
+            Assert.Throws<ArgumentException>(() => saves.Save(Character(), Evening.ToLocalTime()), "the time of this place");
+            Assert.Throws<ArgumentNullException>(() => new Saves(null));
+            Assert.Throws<ArgumentNullException>(() => SavedCharacter.Visitor(null));
+            Assert.AreEqual(0, disk.Steps.Count);
+        }
+
         // Damaged, newer, not ours
 
         [Test]
@@ -421,7 +436,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void AWholeFileWithSomethingUnknownInItIsFromANewerGameToo()
         {
-            // The same format, but the bag has an Item that this game does not have yet.
+            // The same format, but there is something in it that this game cannot have written.
             byte[] file = SavedOften(1).Files[Main];
             foreach (byte[] unknown in new[] { FromVersion(file, 1, 7), FromVersion(file, 0) })
             {

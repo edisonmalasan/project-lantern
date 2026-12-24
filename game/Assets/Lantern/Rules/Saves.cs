@@ -84,6 +84,8 @@ namespace Lantern.Rules
         /// </summary>
         public void Save(SavedCharacter character, SavedWorld world, DateTime now)
         {
+            if (world == null)
+                throw new ArgumentNullException(nameof(world));
             Save(character, now);
             Save(world, now);
         }
@@ -94,6 +96,10 @@ namespace Lantern.Rules
         /// </summary>
         public void Save(Saved it, DateTime now)
         {
+            if (it == null)
+                throw new ArgumentNullException(nameof(it));
+            if (now.Kind != DateTimeKind.Utc)
+                throw new ArgumentException("Files keep universal time: use DateTime.UtcNow.", nameof(now));
             if (it is SavedCharacter { IsVisitor: true })
                 throw new SaveRefusedException(SaveRefusal.Visitor, "A Guest's character is saved on their own PC.");
             SavedKind kind = SaveFile.KindOf(it);

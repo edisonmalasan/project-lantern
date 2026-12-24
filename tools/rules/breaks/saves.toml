@@ -1,0 +1,437 @@
+# Saving and opening Worlds and characters (#42). How this works: tools/break_rules.py
+# Not here, because no test can see it: Flush(flushToDisk: true) in Folder. Only a real power cut would show it.
+# Nor the waiting for a virus scanner: only Windows refuses a held file, and this list runs on Linux.
+
+[[break]]
+name = "Saves: written beside, not over"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'disk.Write(name + New, bytes);'
+new = 'disk.Write(name, bytes); disk.Write(name + New, bytes);'
+
+[[break]]
+name = "Saves: read back and compared"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (!Same(bytes, disk.Read(name + New)))'
+new = 'if (false)'
+
+[[break]]
+name = "Saves: the old one becomes the backup"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '(isWhole ? Backup : Damaged)'
+new = '(isWhole ? Damaged : Damaged)'
+
+[[break]]
+name = "Saves: a damaged one never becomes the backup"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '(isWhole ? Backup : Damaged)'
+new = 'Backup'
+
+[[break]]
+name = "Saves: a move is made sure before the next save"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            disk.Write(name + Done, new byte[] { 1 });
+'''
+new = ''
+
+[[break]]
+name = "Saves: a save without its place gets it first"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            if (best == New)
+'''
+new = '''            if (false)
+'''
+
+[[break]]
+name = "Saves: after that the copies are looked at again"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''                found = Look(name, it.Id, kind);
+                best = Best(found);
+'''
+new = ''
+
+[[break]]
+name = "Saves: another copy of the game has saved"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (best != null && found[best].Number > it.Number)'
+new = 'if (false)'
+
+[[break]]
+name = "Saves: the same number is my own save"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'found[best].Number > it.Number'
+new = 'found[best].Number >= it.Number'
+
+[[break]]
+name = "Saves: every save has the next number"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '++it.Number'
+new = 'it.Number'
+
+[[break]]
+name = "Saves: the start of a session is kept"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (!it.StartKept && best != null)'
+new = 'if (false)'
+
+[[break]]
+name = "Saves: only the start of a session is kept"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (!it.StartKept && best != null)'
+new = 'if (best != null)'
+
+[[break]]
+name = "Saves: kept once, even if the session was cut off"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (IsWhole(found, Starts[0]) && found[Starts[0]].Number == start.Number)'
+new = 'if (false)'
+
+[[break]]
+name = "Saves: the copies move up only to the first gap"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'while (free < Starts.Length - 1 && IsWhole(found, Starts[free]))'
+new = 'while (free < Starts.Length - 1)'
+
+[[break]]
+name = "Saves: three starts, not two"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'free < Starts.Length - 1 &&'
+new = 'free < Starts.Length - 2 &&'
+
+[[break]]
+name = "Saves: the kept start is the best copy"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'KeepStart(name, found, found[best]);'
+new = 'KeepStart(name, found, new SaveFile(found.ContainsKey("") ? found[""].Bytes : found[best].Bytes, kind, it.Id));'
+
+[[break]]
+name = "Saves: a visitor is never written"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (it is SavedCharacter { IsVisitor: true })'
+new = 'if (false)'
+
+[[break]]
+name = "Saves: universal time only"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (now.Kind != DateTimeKind.Utc)'
+new = 'if (false)'
+
+[[break]]
+name = "Saves: nothing to save is a mistake"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            if (it == null)
+                throw new ArgumentNullException(nameof(it));
+'''
+new = ''
+
+[[break]]
+name = "Saves: the character is not saved without the World"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            if (world == null)
+                throw new ArgumentNullException(nameof(world));
+'''
+new = ''
+
+[[break]]
+name = "Saves: the character goes first"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            Save(character, now);
+            Save(world, now);'''
+new = '''            Save(world, now);
+            Save(character, now);'''
+
+[[break]]
+name = "Saves: a disk is needed"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = ' ?? throw new ArgumentNullException(nameof(disk))'
+new = ''
+
+[[break]]
+name = "Saves: the highest number wins"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'found[ending].Number > found[best].Number'
+new = 'found[ending].Number < found[best].Number'
+
+[[break]]
+name = "Saves: of the same save the first copy counts"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'found[ending].Number > found[best].Number'
+new = 'found[ending].Number >= found[best].Number'
+
+[[break]]
+name = "Saves: a damaged copy is never the best"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (IsWhole(found, ending) && (best'
+new = 'if (found.ContainsKey(ending) && (best'
+
+[[break]]
+name = "Saves: a newer game stops everything"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (file.IsWhole && file.IsNewer)'
+new = 'if (false)'
+
+[[break]]
+name = "Saves: the game is told of an older copy"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''best != "" && best != New ? OpenedAs.OlderCopy
+                : '''
+new = ''
+
+[[break]]
+name = "Saves: a save without its place is not an older copy"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'best != "" && best != New ?'
+new = 'best != "" ?'
+
+[[break]]
+name = "Saves: the game is told of a save cut off"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''found.ContainsKey(New) && !IsWhole(found, New) ? OpenedAs.LastSaveCutOff
+                : '''
+new = ''
+
+[[break]]
+name = "Saves: not there is not damaged"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'throw new SaveRefusedException(SaveRefusal.NotThere,'
+new = 'throw new SaveRefusedException(SaveRefusal.Damaged,'
+
+[[break]]
+name = "Saves: a World is known by its copies too"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (file == NameOf(id, kind) + ending)'
+new = 'if (file == NameOf(id, kind))'
+
+[[break]]
+name = "Saves: only our own files are listed"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (file == NameOf(id, kind) + ending)'
+new = 'if (file.StartsWith(NameOf(id, kind)))'
+
+[[break]]
+name = "Saves: a file with a short name is not ours"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'file.Length >= 32 && '
+new = ''
+
+[[break]]
+name = "Saves: every one is listed once"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'new HashSet<Guid>()'
+new = 'new List<Guid>()'
+
+[[break]]
+name = "SaveFile: damage is noticed"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (length < HeadBytes || BitConverter.ToUInt32(bytes, length) != CheckNumber(bytes, length))'
+new = 'if (length < HeadBytes)'
+
+[[break]]
+name = "SaveFile: a file shorter than its beginning"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (length < HeadBytes || '
+new = 'if ('
+
+[[break]]
+name = "SaveFile: a World is not a character"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '|| reader.ReadByte() != (byte)kind'
+new = '|| reader.ReadByte() == 0'
+
+[[break]]
+name = "SaveFile: the mark"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (reader.ReadUInt32() != Mark || '
+new = 'if (reader.ReadUInt32() == 0 || '
+
+[[break]]
+name = "SaveFile: a newer version"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'IsNewer = version != Version || '
+new = 'IsNewer = '
+
+[[break]]
+name = "SaveFile: a number that cannot be"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'Number < 0 || '
+new = ''
+
+[[break]]
+name = "SaveFile: a time that cannot be"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'time < 0 || time > DateTime.MaxValue.Ticks'
+new = 'false'
+
+[[break]]
+name = "SaveFile: the time is universal"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'DateTimeKind.Utc'
+new = 'DateTimeKind.Local'
+
+[[break]]
+name = "SaveFile: the file of another one"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'expected == null || expected == Id'
+new = 'true'
+
+[[break]]
+name = "SaveFile: a visitor that is damaged"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''            if (!IsWhole)
+                throw new SaveRefusedException(SaveRefusal.Damaged, "It is damaged.");
+'''
+new = ''
+
+[[break]]
+name = "SaveFile: a visitor from a newer game"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''            if (IsNewer)
+                throw new SaveRefusedException(SaveRefusal.NewerGame, "It was made by a newer game.");
+'''
+new = ''
+
+[[break]]
+name = "SaveFile: nothing may be left over"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (reader.BaseStream.Position != reader.BaseStream.Length)'
+new = 'if (false)'
+
+[[break]]
+name = "SaveFile: an opened file remembers its number"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''                it.Number = Number;
+'''
+new = ''
+
+[[break]]
+name = "SaveFile: a Chunk in a wrong place"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (world.Unpack(ReadPart(reader)) != chunk)'
+new = 'if (world.Unpack(ReadPart(reader)) == new Chunk(-1, -1))'
+
+[[break]]
+name = "SaveFile: a part longer than the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'length < 0 || length > reader.BaseStream.Length - reader.BaseStream.Position'
+new = 'false'
+
+[[break]]
+name = "SaveFile: something unknown is told as a newer game"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'when (wrong is ArgumentException or IOException or InvalidDataException or FormatException)'
+new = 'when (wrong is FormatException)'
+
+[[break]]
+name = "Saved: an id of its own"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'if (id == Guid.Empty)'
+new = 'if (false)'
+
+[[break]]
+name = "Saved: a name"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            if (name == null)
+                throw new ArgumentNullException(nameof(name));
+'''
+new = ''
+
+[[break]]
+name = "Saved: a name of spaces"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'string.IsNullOrWhiteSpace(name)'
+new = 'name.Length == 0'
+
+[[break]]
+name = "Saved: a name too long"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'name.Length > LongestName || '
+new = ''
+
+[[break]]
+name = "Saved: half a letter"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''                else if (char.IsSurrogate(name[i]))
+                    return false;
+'''
+new = ''
+
+[[break]]
+name = "Saved: a whole letter of two halves"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''                if (char.IsSurrogatePair(name, i))
+                    i++;
+                else if'''
+new = '                if'
+
+[[break]]
+name = "Saved: one line"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''                if (char.IsControl(name[i]))
+                    return false;
+'''
+new = ''
+
+[[break]]
+name = "Saved: nobody played less than nothing"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'secondsPlayed = value >= 0'
+new = 'secondsPlayed = value >= long.MinValue'
+
+[[break]]
+name = "Saved: a World is needed"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'world ?? throw new ArgumentNullException(nameof(world))'
+new = 'world'
+
+[[break]]
+name = "Saved: a bag is needed"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'bag ?? throw new ArgumentNullException(nameof(bag))'
+new = 'bag'
+
+[[break]]
+name = "Saved: a visitor is marked"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            visitor.IsVisitor = true;
+'''
+new = ''
+
+[[break]]
+name = "Saved: no bytes is a mistake"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = '''            if (packed == null)
+                throw new ArgumentNullException(nameof(packed));
+'''
+new = ''
+
+[[break]]
+name = "Folder: makes itself"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''            Directory.CreateDirectory(path);
+'''
+new = ''
+
+[[break]]
+name = "Folder: a file that is not there"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = '''            catch (FileNotFoundException)
+'''
+new = '''            catch (OverflowException)
+'''
+
+[[break]]
+name = "Folder: nothing of a longer file is left"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = 'FileMode.Create'
+new = 'FileMode.OpenOrCreate'
+
+[[break]]
+name = "Folder: takes the place of another file"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = 'if (File.Exists(At(to)))'
+new = 'if (false)'
+
+[[break]]
+name = "Folder: moves to a free place"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = 'if (File.Exists(At(to)))'
+new = 'if (true)'
