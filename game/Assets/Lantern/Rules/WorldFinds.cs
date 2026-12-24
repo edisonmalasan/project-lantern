@@ -43,7 +43,7 @@ namespace Lantern.Rules
         public bool Holds(Guid character, ItemKind kind) => chests.Any(one => one.Key.Item1 == character
             && Enumerable.Range(0, Chest.Places).Any(place => one.Value[place].Thing?.Kind == kind));
 
-        /// <summary>A heap, a bed or a Street Lamp: true the first time for each character.</summary>
+        /// <summary>What is there for each player (ObjectType.IsForEach): true the first time for each character.</summary>
         public bool TakeOnce(Guid character, Spot find) => taken.Add((character, find));
 
         public bool HasTaken(Guid character, Spot find) => taken.Contains((character, find));

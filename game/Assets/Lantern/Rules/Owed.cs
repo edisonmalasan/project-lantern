@@ -78,7 +78,7 @@ namespace Lantern.Rules
         }
 
         // Never less than nothing, and nobody has more coins than a number can hold.
-        private static int Sum(int coins, int more) => more >= 0
+        internal static int Sum(int coins, int more) => more >= 0
             ? (int)Math.Min((long)coins + more, int.MaxValue)
             : throw new ArgumentOutOfRangeException(nameof(more), more, "Nobody is owed less than nothing.");
 

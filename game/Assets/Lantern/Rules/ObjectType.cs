@@ -66,14 +66,14 @@ namespace Lantern.Rules
             new ObjectType(ObjectKind.Start, 1, 2, Hold.Ground),
             // As high as the World maker made it.
             new ObjectType(ObjectKind.Tree, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.ScrapHeap, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.ScrapHeap, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.Glowbud, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.OldBed, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.OldBed, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.Lampcap, 1, 1, Hold.Ground, isUsedUp: true, shines: 3),
-            new ObjectType(ObjectKind.FlatStone, 1, 1, Hold.Ground, isUsedUp: true),
+            new ObjectType(ObjectKind.FlatStone, 1, 1, Hold.Ground, isForEach: true),
             new ObjectType(ObjectKind.Pot, 1, 1, Hold.Ground, isUsedUp: true),
             new ObjectType(ObjectKind.SpareFlame, 1, 1, Hold.Ground, isUsedUp: true),
-            new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground, shines: 12),
+            new ObjectType(ObjectKind.StreetLamp, 1, 1, Hold.Ground, shines: 12, isForEach: true),
             new ObjectType(ObjectKind.PipeMouth, 1, 1, Hold.Beside),
             new ObjectType(ObjectKind.Chest, 1, 1, Hold.Ground, ItemKind.Chest),
             new ObjectType(ObjectKind.Lamp, 1, 1, Hold.Ground, ItemKind.Lamp, shines: 12),
@@ -107,11 +107,17 @@ namespace Lantern.Rules
         /// <summary>The World maker sets it for players to take or break, once.</summary>
         public readonly bool IsUsedUp;
 
+        /// <summary>
+        /// Every player takes what it gives, once (WorldFinds.TakeOnce), so it stays for the others: a friend can never
+        /// take the last one away.
+        /// </summary>
+        public readonly bool IsForEach;
+
         /// <summary>How far it shines, in Blocks, from the highest of its Spots. 0 if it does not.</summary>
         public readonly int Shines;
 
         private ObjectType(ObjectKind kind, int width, int height, Hold hold, ItemKind item = ItemKind.None,
-            bool isStation = false, bool isUsedUp = false, int shines = 0)
+            bool isStation = false, bool isUsedUp = false, int shines = 0, bool isForEach = false)
         {
             Kind = kind;
             Width = width;
@@ -121,6 +127,7 @@ namespace Lantern.Rules
             IsStation = isStation;
             IsUsedUp = isUsedUp;
             Shines = shines;
+            IsForEach = isForEach;
         }
 
         internal static bool IsKnown(ObjectKind kind) => kind != ObjectKind.None && (int)kind < all.Length;
