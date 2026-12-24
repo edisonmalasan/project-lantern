@@ -36,7 +36,7 @@ Told apart three times over: by the outline of the far view, by the edge you wal
 | Singing Dunes | 0.92, 0.86, 0.74 | 0.32, 0.37, 0.52 | hot; a cold night after it |
 | Caverns | that of the land above, where a shaft lets it in | the same | |
 
-- At a border the three numbers pass into each other over 16 Blocks. So do the skies.
+- At a border the three numbers and the skies pass into each other over about one screen, 25 Blocks. The ground does not mix: each Block belongs to one land, and the border is [ragged](lands.md#where-the-lands-lie).
 - **"None" for new things:** the brown row for earth, sand, sandstone, wood, plants, fur and all Mobs. The other row for snow, ice, stone, chalk and water.
 - **Night is not black above ground.** You see the ground and the outline of every Mob against the sky. Really dark is only below.
 - *For the Lead Programmer:* three numbers for each land and time, by the player's column. If one set for the whole World is much simpler, take today's and I put the warmth into the drawings.
@@ -156,21 +156,29 @@ About 170 Mobs can only be drawn if they share. **A family shares three things: 
 
 ### The families
 
+The bodies are those of [the table of lands, section 6](lands.md#6-what-is-new-work), with two changes, because one set of parts cannot make both:
+
+- **"Four legs, large" becomes two.** Heavy: Butting Ram, Golden Camel, Mould Hog, Bull Demon. Quick: Dune Jackal, Moon Wolf, Glass Colt, the rider's hare.
+- **"Climber" becomes two.** Six legs: Glass Beetle, Honey Ant, and the Funnel Digger, which is an insect and no mole. Four legs and a tail: Tomb Lizard, Spitting Newt. The Curtain Spider with eight legs shares only the movement of the first.
+
 | Family | The shared body | Meadow | Whitewood | Dunes | Caverns |
 |---|---|---|---|---|---|
 | **Slimes** (Wobbles) | A soft heap with a flat foot; hops by squashing | **Wobble:** clear green, round. What it ate lies inside and can be seen | **Frost Wobble:** low and wide, with flat cut sides like a melting ice cube, snow on top; slides | **Sand Wobble:** a small pointed heap that trickles all the time; falls apart and heaps up again | **Cave Wobble:** hangs as a long drop, with lumps of ore in it |
 | **Birds** | A body like a pear, two-part wings, neck and head set on | **Lantern Owlet:** almost all head, two great round eyes, tiny feet. **Pocket Magpie:** long tail, a bag | **Snow Owl:** broad, flat, silent wings | **Hungry Vulture:** bare bent neck, collar of feathers, trouser legs | none |
 | **Bats** | Two large wings, a body like a nut | none | **Icicle Bat:** folded up it is an icicle, long and pointed | none | **Pebble Bat:** round as a pebble, large ears, comes in flocks. **Crowned Bat:** twice as large, with a bell |
 | **Undead** | A slim walking figure, about 1.6 Blocks high; loose joints, slow start | **Scarecrow:** arms straight out, straw at every end. **Old Soldier:** grass on the shoulders, bows first | **Frozen Traveller:** a block of ice with a figure in it, then only the figure | **Unwrapped One:** all bandage, one long loose end behind it | **Old Miner:** bent, broad helmet with a lamp, pick |
-| **Large animals, heavy** | Four short legs, high shoulders, head low | **Butting Ram:** a ball of wool, coiled horns that lie flat at the side | **Drift Ape:** the shoulders only; walks on its fists | **Golden Camel:** long legs, chest between two humps | **Shell Roller:** a snail; shares only its movement |
-| **Large animals, quick** | Long body, thin legs, deep chest | *later:* **Moon Wolf** | the **hare** of the Snow Hare Rider: long ears, long hind legs | **Dune Jackal:** huge ears, thin as a line | none |
-| **Diggers** | A rounded wedge with strong front paws | **Tunnel Mole:** pale pink nose, broad paws | **Rolling Marmot:** curls to a ball | **Funnel Digger:** flat, two long pincers | *see Stone Worm, a body of its own* |
+| **Four legs, heavy** | Strong legs, high shoulders, head low | **Butting Ram:** a ball of wool on short legs, coiled horns that lie flat at the side | *later:* Thaw Mammoth | **Golden Camel:** the same trunk on long legs, chest between two humps | none |
+| **Four legs, quick** | Long body, thin legs, deep chest | *later:* **Moon Wolf** | the **hare** of the Snow Hare Rider: long ears, long hind legs | **Dune Jackal:** huge ears, thin as a line | none |
+| **Giants** | Shoulders above all, small head, walks on its fists | none | **Drift Ape:** a hill of fur with a dark face, snow on the back | none | *later:* **Boulder Giant** |
+| **Rollers** | Walks slowly, shuts to a ball | none | **Rolling Marmot:** fat, with a flat tail | none | **Shell Roller:** a snail |
+| **Diggers** | A rounded wedge with broad front paws | **Tunnel Mole:** velvet, pale pink nose | none | none | none |
+| **Six legs** | Three parts, thin bent legs, feelers | none | **Glass Beetle:** clear wing covers, a gem on its back | **Funnel Digger:** flat, two long pincers | none |
 | **Small people** | A short figure, large hood or hat, face in shadow, hands to be seen | none | the **Rider:** furs, a round hood | **Bandit:** a wide cloth, a rope | *later:* **Hermit Wizard** |
 
 - **Slimes are not drops with a face.** No pointed top, no mouth, no smile: others have made that one famous. Ours is a heap whose two dark eyes swim about inside it, never quite level, and look at what they want to eat.
 - **Undead here are polite, tired or busy,** not cruel: no blood, no grinning skulls. If a skull is seen, it is small and has a hat.
 - **How large it may be drawn:** no more than 0.2 of a Block over its body on each side ([numbers of the Mobs](mob-numbers.md)). Horns, ears, tails and wings do not count, as arms and legs do not.
-- **New bodies that no family gives** and that must be drawn from nothing: Glass Beetle, Stone Worm, Snapping Crayfish, Glass Jelly.
+- **New bodies that no family gives** and that must be drawn from nothing: Stone Worm, Snapping Crayfish, Glass Jelly, Dripstone, and **The Lodger**, a chest on many small legs with somebody shy inside. Its chest is teal like every chest, because it is a real one. No teeth, no tongue: a chest that bites belongs to other games.
 
 ### What to draw first for the first World
 
@@ -183,6 +191,14 @@ Four slimes, two birds, three undead, then the heavy animals: **each family's fi
 3. All four warnings in front of its brightest and its darkest place, also for the three kinds of colour blindness.
 4. The thread and a hook in front of its sky.
 5. Nobody names another game first.
+
+## Kept for later: the toads of the Toad Court (step 7)
+
+From the Game Designer, 2026-12-24, agreed. Nothing is drawn yet.
+
+- **Toads, not people with toads' heads:** broad, wet, dignified, short legs, wide mouth, calm golden eyes. You should like them at first sight.
+- **Nothing recalls a real people:** no feather crowns, stepped pyramids, carved glyphs, jade masks or war paint, no jaguars or feathered snakes.
+- They wear and make lily leaves, reed, wet glaze, spawn beads and pond bronze. Their city is round: bowls within bowls, spouts, canals, terraces like lily pads, in smooth yellow stone. Long Patience comes from the same hands, round and smooth.
 
 ## What I am not sure of
 
