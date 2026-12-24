@@ -113,7 +113,7 @@ namespace Lantern.Rules
 
         private string Counts()
         {
-            if (false)
+            if (shared != null)
                 return $"{shared} shares its Spot with another thing";
             foreach (KeyValuePair<FindKind, Amount> wanted in recipe.Finds)
             {

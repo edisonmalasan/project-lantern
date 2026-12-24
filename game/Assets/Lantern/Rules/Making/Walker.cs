@@ -34,7 +34,7 @@ namespace Lantern.Rules
                     isSolid[at] = block.IsSolid;
                     isAir[at] = block.Kind == BlockKind.None;
                     holdsThread[at] = block.HoldsThread;
-                    opens[at] = !block.IsSolid || Digging.SecondsFor(block, FirstPick) != null;
+                    opens[at] = !block.IsSolid || Digging.SecondsFor(block, FirstPick) != null && isProtected?.Invoke(spot) != true;
                 }
             foreach (Find find in finds)
                 if (find.Kind == FindKind.Hook)

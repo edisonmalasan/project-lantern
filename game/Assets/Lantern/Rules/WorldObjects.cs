@@ -24,7 +24,7 @@ namespace Lantern.Rules
         {
             var objects = new WorldObjects(world);
             foreach (Find find in (plan ?? throw new ArgumentNullException(nameof(plan))).Finds)
-                _ = find;
+                objects.Put(ObjectOf(find));
             return objects;
         }
 
@@ -139,11 +139,11 @@ namespace Lantern.Rules
 
         /// <summary>For Crafting: the stations near this player, each kind once. The Host asks from where it sees them.</summary>
         public IEnumerable<ItemKind> StationsNear(Body player) =>
-            All.Where(it => it.Type.IsStation).Select(it => it.Type.Item).Distinct();
+            All.Where(it => it.Type.IsStation && Reaches(player, it, Near)).Select(it => it.Type.Item).Distinct();
 
         /// <summary>For Crafting: the chests near this player, the nearest first.</summary>
         public IEnumerable<Chest> ChestsNear(Body player) =>
-            All.Where(it => it.Chest != null)
+            All.Where(it => it.Chest != null && Reaches(player, it, Near))
                 .OrderBy(it => Distance(player, it)).ThenBy(it => it.Spot.Y).ThenBy(it => it.Spot.X).Select(it => it.Chest);
 
         // Of a chest, which has one Spot. Squared.
@@ -157,7 +157,7 @@ namespace Lantern.Rules
         public IEnumerable<LightSource> Lights =>
             from it in All
             let top = Up(it.Spot, it.Height - 1)
-            where it.Height > 99
+            where it.Type.Shines > 0 && world[top].Kind == BlockKind.None
             select LightSource.Round(top, it.Type.Shines);
 
         internal bool Reaches(Body player, WorldObject it, float distance) =>

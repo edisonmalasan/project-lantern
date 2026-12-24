@@ -153,10 +153,10 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TakingHasTheReachOfDigging()
         {
-            objects.Put(new WorldObject(ItemKind.Workbench, new Spot(8, 1)));
-            objects.Put(new WorldObject(ItemKind.Chair, new Spot(10, 1)));
-            Assert.AreEqual(Refusal.None, Take(ObjectKind.Workbench, 9, 1).Refusal, "Its nearest Spot is near enough.");
-            Assert.AreEqual(Refusal.TooFar, Take(ObjectKind.Chair, 10, 1).Refusal);
+            objects.Put(new WorldObject(ItemKind.Workbench, new Spot(7, 1)));
+            objects.Put(new WorldObject(ItemKind.Chair, new Spot(9, 1)));
+            Assert.AreEqual(Refusal.None, Take(ObjectKind.Workbench, 8, 1).Refusal, "Its nearest Spot is near enough.");
+            Assert.AreEqual(Refusal.TooFar, Take(ObjectKind.Chair, 9, 1).Refusal);
         }
 
         [Test]
