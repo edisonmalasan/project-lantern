@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using Lantern.Rules;
 using NUnit.Framework;
 
-namespace Lantern.Rules.Tests
+namespace Lantern.Tests.Rules
 {
     /// <summary>A ping, on the Host's side and where one aims: modes-and-together.md, section 3.</summary>
     public sealed class PingTests
@@ -31,7 +32,7 @@ namespace Lantern.Rules.Tests
         {
             world = new World(100, 60);
             for (int x = 0; x < 100; x++)
-                world[new Spot(x, 9)] = new Block(BlockKind.Cobble);
+                world[new Spot(x, 9)] = new Block(BlockKind.Stone);
             objects = new WorldObjects(world);
             objects.Put(new WorldObject(ObjectKind.Chest, new Spot(26, 10)));
             sights = new Sights();
@@ -59,7 +60,7 @@ namespace Lantern.Rules.Tests
             Assert.AreEqual(PingAnswer.Set, Ask(At(24.5f, 9.5f, word: PingWord.Look)));
             Assert.AreEqual(PingWord.Look, The().Word);
             Assert.AreEqual(PingOn.Place, The().On);
-            world[new Spot(24, 9)] = Block.Air;
+            world[new Spot(24, 9)] = default;
             Assert.IsEmpty(pings.Passes(9.9f));
             IsAt(24.5f, 9.5f, The());
             Assert.AreEqual(0.1f, The().Left, 0.001f);
@@ -270,8 +271,8 @@ namespace Lantern.Rules.Tests
         [Test]
         public void AWallStandsInTheWayOfTheStick()
         {
-            world[new Spot(28, 10)] = new Block(BlockKind.Cobble);
-            world[new Spot(28, 11)] = new Block(BlockKind.Cobble);
+            world[new Spot(28, 10)] = new Block(BlockKind.Stone);
+            world[new Spot(28, 11)] = new Block(BlockKind.Stone);
             PingRequest request = Stick(0.1f, 10);
             Assert.AreEqual(PingOn.Place, request.On);
             Assert.AreEqual(28f, request.X, 0.02f);

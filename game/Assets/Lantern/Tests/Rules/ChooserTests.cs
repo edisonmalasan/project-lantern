@@ -1,9 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Lantern.Rules;
 using NUnit.Framework;
 
-namespace Lantern.Rules.Tests
+namespace Lantern.Tests.Rules
 {
     /// <summary>The two lists a player chooses from: modes-and-together.md, "Choosing a character and a World".</summary>
     public sealed class ChooserTests

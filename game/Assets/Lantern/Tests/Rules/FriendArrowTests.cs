@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Lantern.Rules;
 using NUnit.Framework;
 
-namespace Lantern.Rules.Tests
+namespace Lantern.Tests.Rules
 {
     /// <summary>The arrows to friends and the marks of pings at the edge of the picture: screens-and-controls.md.</summary>
     public sealed class FriendArrowTests
