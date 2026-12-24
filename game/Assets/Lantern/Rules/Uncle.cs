@@ -6,12 +6,15 @@ namespace Lantern.Rules
     /// </summary>
     public static class Uncle
     {
+        /// <summary>By this Guests know him from other bosses. It is sent: never change it.</summary>
+        public const int Number = 2;
+
         /// <summary>Alone, in Normal.</summary>
         public const int Health = 1050;
 
         /// <summary>His box, wide and high. The hill gets smaller with each thing that is pulled out of him.</summary>
         public static readonly (int Wide, int High)[] Hill = { (14, 9), (12, 8), (10, 7), (8, 6) };
-        public const int TowerWide = 2, TowerHigh = 10, PancakeWide = 8, PancakeHigh = 2, BallSize = 5, LittleSize = 3, LittleOnes = 3;
+        public const int TowerWide = 4, TowerHigh = 13, PancakeWide = 16, PancakeHigh = 3, BallSize = 5, LittleSize = 3, LittleOnes = 3;
 
         /// <summary>So long what fell still hurts once it is down.</summary>
         public const float Impact = 0.05f;
@@ -26,9 +29,16 @@ namespace Lantern.Rules
 
         /// <summary>How long he sets in his hole; longer while a thread holds him.</summary>
         public const float Sets = 2, SetsHeld = 3;
+        /// <summary>The heap he is meanwhile: so much wider than the hole, but at least so wide; and so high.</summary>
+        public const int HeapWider = 2, HeapLeast = 5, HeapHigh = 2;
 
-        public const float ToppleWarning = 0.8f, ToppleLong = 10, ToppleHigh = 2, ToppleTakes = 0.3f, ToppleOpen = 3, ToppleOpenWithNotch = 5;
-        public const float ClapWarning = 1, ClapLong = 8, ClapHigh = 2, ClapTakes = 0.3f, ClapOpen = 2, PancakeSpeed = 3;
+        public const float ToppleWarning = 0.8f, ToppleLong = 13, ToppleHigh = 2, ToppleTakes = 0.3f, ToppleOpen = 3, ToppleOpenWithNotch = 5;
+        public const float ClapWarning = 1, ClapLong = 8, ClapHigh = 2, ClapTakes = 0.3f, ClapOpen = 2;
+        /// <summary>With less room than this up to a garden wall he falls to his other side.</summary>
+        public const float LeastRoom = 4;
+        /// <summary>If nobody stands so near to his edge, tower and pancake spit Pips instead. These fall from so high at most.</summary>
+        public const float ToppleNear = 15, ClapNear = 10;
+        public const int PipsHighest = 9;
 
         public const float RollWarning = 0.7f, RollSpeed = 7, Dizzy = 2, LimpSpeed = 3.5f, DizzyWithNotch = 3;
         /// <summary>A hole so deep hides a player from the ball, unless it is so wide: then he drops into it.</summary>
@@ -67,11 +77,21 @@ namespace Lantern.Rules
         /// <summary>For whoever is alone: so many hits bring a thing out too, and so long afterwards every blow counts double.</summary>
         public const int HitsOut = 5;
         public const float DoubleAlone = 2;
+
+        /// <summary>What is out flies so long and hurts nobody. Then it lies on the green, so wide and so high.</summary>
+        public const float ThingFlies = 0.4f;
+        public const int CartWide = 4, CartHigh = 2, BoatWide = 5, BoatHigh = 3, TreeWide = 1, TreeHook = 6;
+
+        /// <summary>The apples of the tree: how far from its trunk each falls, and what one heals.</summary>
+        public static readonly int[] Apples = { -3, -1, 1, 3 };
+        public const int AppleHeals = 10;
     }
 
     /// <summary>Great-Uncle Gulp's place in a World: the village green, between two low garden walls.</summary>
     public sealed class UncleGreen
     {
+        private const int BedWide = 14, BedDeep = 3;
+
         /// <summary>The whole place: its outermost columns are the walls.</summary>
         public Area Place { get; }
 
@@ -85,8 +105,13 @@ namespace Lantern.Rules
         public float LeftWall => Inside.X;
         public float RightWall => Inside.Right + 1;
 
-        public UncleGreen(Area place, int grass)
+        /// <summary>The pond he sleeps in, 14 wide and 3 deep, at one end of the green. In the fight it is empty.</summary>
+        public Area Bed { get; }
+
+        /// <summary>isMirrored: his bed is at the right.</summary>
+        public UncleGreen(Area place, int grass, bool isMirrored = false)
         {
+            Bed = new Area(isMirrored ? place.Right - BedWide : place.X + 1, grass + 1 - BedDeep, BedWide, BedDeep);
             Place = place;
             Inside = new Area(place.X + 1, place.Y, place.Width - 2, place.Height);
             Grass = grass;

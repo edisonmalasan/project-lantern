@@ -105,3 +105,18 @@ By the Art Director, 2026-12-25, for [his fight](../sandbox/boss-fights.md): hil
 - **About 4 paintings:** his master, the water, the swallowed things, what floats on top.
 
 **What we try first costs no painting and no Unity:** a short moving picture by the Artist, plain colours, five grey boxes inside. Hill, pour, tower, pour, pancake. If he looks heavy and wet that way, he will as a painting too. If he looks like a bag, we have lost no paintings. After that: the water painting in the same picture, and only then the question whether our light in Unity falls on such a shape.
+
+### The first moving try
+
+![Hill, pour, tower, pour, pancake](pictures/gulp-moves.png)
+
+By the Artist, 596be28; [with his box](pictures/gulp-moves-box.png). My verdict, from 24 single pictures: **the way works. He is heavy, and he is wet as long as he moves.**
+
+- **The tower is half a sock,** as the Artist says. Water sinks, so when he is painted: the weight hangs low, a slow bulge runs down him, and what he has swallowed pushes his skin out from inside before it breaks through.
+- **He stays rooted in the hole.** Better than climbing out of it: one sees why he has this shape, and he is corked in.
+- **The heap over the hole and the lost water** are fine. Nobody counts it.
+- **The wave:** cottage and tree may ride on it like flotsam, never behind its tail. What hurts is only its front, 3 long. **So only the front gets the danger's colour, and the rest is a flat, dull tail,** or people jump away from water that does nothing.
+- **The box** may shrink before the picture and grow after it, and leans with the tower. No box in empty air at any moment.
+- **The weathercock** was a stick here and looks like a cross on a grave. It needs its cock and its arrow, also in tests.
+
+**Open:** toppling, the ball, the three little ones. Nothing more is made of him until the user has decided about the painted look.

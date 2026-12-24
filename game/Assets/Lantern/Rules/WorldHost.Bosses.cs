@@ -20,6 +20,7 @@ namespace Lantern.Rules
             // The waves or rings of that attack that were shoved away.
             public readonly HashSet<int> GoneParts = new HashSet<int>();
             public BossSnare? Snare;
+            public Body[] Fills = { };
         }
 
         private readonly Dictionary<int, BossThere> bosses = new Dictionary<int, BossThere>();
@@ -47,6 +48,7 @@ namespace Lantern.Rules
             there.Now = now;
             if (now.Phase != BossPhase.Fighting)
             {
+                there.Fills = new Body[0];
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
             }
@@ -72,6 +74,12 @@ namespace Lantern.Rules
             }));
             return attack;
         }
+
+        /// <summary>
+        /// Nobody can put anything into these places while it fights, until this is said anew. Digging there goes on.
+        /// </summary>
+        public void BossFills(int boss, params Area[] places) => Fighting(boss).Fills =
+            places.Select(place => new Body(place.X + place.Width / 2f, place.Y + place.Height / 2f, place.Width, place.Height)).ToArray();
 
         /// <summary>
         /// A Ghost shoved one wave or ring of the attack away. False if it is gone already, or that attack is over.

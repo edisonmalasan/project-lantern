@@ -94,13 +94,29 @@ namespace Lantern.Rules
         }
 
         /// <summary>
-        /// place: his green, whose columns no hole goes beyond. grass: the row of its highest Blocks. from: the first column
-        /// that the wave runs over, and far: how many columns it runs, with that one.
+        /// The heap he is over his hole while he sets, or three of them: what can be hit, and where the bulge is. Without a
+        /// hole he lies where the wave stopped.
         /// </summary>
-        public static UncleMould Of(World world, Area place, int grass, int from, bool right, int far)
+        public IReadOnlyList<Body> Heaps(UncleGreen green, float stoppedAt)
+        {
+            Body Heap(float x, float wide) => new Body(green.AtMost(x, wide), green.Floor + Uncle.HeapHigh / 2f, wide, Uncle.HeapHigh);
+            if (Holes.Count == 0)
+                return new[] { Heap(stoppedAt, Uncle.HeapLeast) };
+            return Holes.Select(hole => Heap(hole.Area.X + hole.Area.Width / 2f,
+                Shape == UncleShape.Three ? Uncle.LittleSize : Math.Max(Uncle.HeapLeast, hole.Area.Width + Uncle.HeapWider))).ToList();
+        }
+
+        /// <summary>
+        /// place: his green, whose columns no hole goes beyond. grass: the row of its highest Blocks. from: the first column
+        /// that the wave runs over, and far: how many columns it runs, with that one. leaves: the first column and the width
+        /// of the hole he stood in until now. It does not count, however large it is by now.
+        /// </summary>
+        public static UncleMould Of(World world, Area place, int grass, int from, bool right, int far, (int X, int Wide) leaves = default)
         {
             var holes = new List<UncleHole>();
             var seen = new HashSet<Spot>();
+            for (int x = leaves.X; x < leaves.X + leaves.Wide; x++)
+                HoleAt(world, place, new Spot(x, grass), seen);
             for (int gone = 0; gone < far && holes.Count < 3; gone++)
                 if (HoleAt(world, place, new Spot(right ? from + gone : from - gone, grass), seen) is UncleHole hole)
                     holes.Add(hole);

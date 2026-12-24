@@ -1,0 +1,259 @@
+# What lies on Great-Uncle Gulp's green once it is out of him (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a tree is a roof"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'Kind == UncleThing.HayCart || Kind == UncleThing.Boat;'
+new = 'Kind != UncleThing.None;'
+
+[[break]]
+name = "no boat over a head"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'Kind == UncleThing.HayCart || Kind == UncleThing.Boat;'
+new = 'Kind == UncleThing.HayCart;'
+
+[[break]]
+name = "the cart is as high as the boat"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'Kind == UncleThing.HayCart ? Uncle.CartHigh :'
+new = 'Kind == UncleThing.HayCart ? Uncle.BoatHigh :'
+
+[[break]]
+name = "the hook is on the ground"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'new Spot(X, Feet + Uncle.TreeHook)'
+new = 'new Spot(X, Feet)'
+
+[[break]]
+name = "a hook on everything"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'Kind == UncleThing.AppleTree ? new Spot'
+new = 'Kind != UncleThing.None ? new Spot'
+
+[[break]]
+name = "one column too few"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'column < X + Wide'
+new = 'column < X + Wide - 1'
+
+[[break]]
+name = "one column too many to its left"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'column >= X &&'
+new = 'column >= X - 1 &&'
+
+[[break]]
+name = "always to his right"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'bool right = toX >= him.X;'
+new = 'bool right = true;'
+
+[[break]]
+name = "never on his other side"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = ' ?? Beside(him, wide, !right)'
+new = ''
+
+[[break]]
+name = "it lands inside him to the right"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '(int)Math.Ceiling(him.X + him.Width / 2)'
+new = '(int)Math.Floor(him.X + him.Width / 2)'
+
+[[break]]
+name = "it lands inside him to the left"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '(int)Math.Floor(him.X - him.Width / 2) - wide'
+new = '(int)Math.Ceiling(him.X - him.Width / 2) - wide + 1'
+
+[[break]]
+name = "it lands in the right wall"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'Math.Min(last, (int)Math.Ceiling(him.X + him.Width / 2))'
+new = '(int)Math.Ceiling(him.X + him.Width / 2)'
+
+[[break]]
+name = "towards him if the place is taken"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'left += right ? 1 : -1'
+new = 'left += right ? -1 : 1'
+
+[[break]]
+name = "the farthest free place"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '.OrderBy(left => Math.Abs('
+new = '.OrderByDescending(left => Math.Abs('
+
+[[break]]
+name = "in his bed"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '''(left + wide <= green.Bed.X || left > green.Bed.Right)
+            && '''
+new = ''
+
+[[break]]
+name = "half in his bed"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'left > green.Bed.Right)'
+new = 'left >= green.Bed.Right)'
+
+[[break]]
+name = "nothing beside a bed at the right"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'left + wide <= green.Bed.X ||'
+new = 'left + wide < green.Bed.X ||'
+
+[[break]]
+name = "a gap before another"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'left + wide <= other.X ||'
+new = 'left + wide < other.X ||'
+
+[[break]]
+name = "it lands in the left wall"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'Math.Max(first, (int)Math.Floor(him.X - him.Width / 2) - wide)'
+new = '(int)Math.Floor(him.X - him.Width / 2) - wide'
+
+[[break]]
+name = "apples in the left wall"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'Math.Max(green.Inside.X, Math.Min(green.Inside.Right, x + away))'
+new = 'Math.Min(green.Inside.Right, x + away)'
+
+[[break]]
+name = "one on another"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '''
+            && all.All(other => left + wide <= other.X || other.X + other.Wide <= left)'''
+new = ''
+
+[[break]]
+name = "a gap between two"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'other.X + other.Wide <= left)'
+new = 'other.X + other.Wide < left)'
+
+[[break]]
+name = "it lands in the air"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'new UncleProp(kind, x, GroundUnder(x, wide, green.Floor))'
+new = 'new UncleProp(kind, x, green.Floor)'
+
+[[break]]
+name = "apples from everything"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '''            if (kind == UncleThing.AppleTree)
+'''
+new = ''
+
+[[break]]
+name = "apples in the right wall"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'Math.Max(green.Inside.X, Math.Min(green.Inside.Right, x + away))'
+new = 'Math.Max(green.Inside.X, x + away)'
+
+[[break]]
+name = "apples in the air"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'apples.Add(new Spot(column, GroundUnder(column, 1, green.Floor)));'
+new = 'apples.Add(new Spot(column, green.Floor));'
+
+[[break]]
+name = "nothing sinks"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'all[i] = new UncleProp(all[i].Kind, all[i].X, GroundUnder(all[i].X, all[i].Wide, all[i].Feet));'
+new = ''
+
+[[break]]
+name = "apples do not sink"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'apples[i] = new Spot(apples[i].X, GroundUnder(apples[i].X, 1, apples[i].Y));'
+new = ''
+
+[[break]]
+name = "it sinks as soon as one side is dug"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '!Enumerable.Range(left, wide).Any('
+new = '!Enumerable.Range(left, wide).All('
+
+[[break]]
+name = "Ghosts eat"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'player.IsDown || isWhole ?'
+new = 'isWhole ?'
+
+[[break]]
+name = "apples for the healthy"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'player.IsDown || isWhole ?'
+new = 'player.IsDown ?'
+
+[[break]]
+name = "an apple for ever"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = 'apples.RemoveAt(touched);'
+new = ''
+
+[[break]]
+name = "apples stay after the fight"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '''            all.Clear();
+            apples.Clear();'''
+new = '            all.Clear();'
+
+[[break]]
+name = "things stay after the fight"
+file = "game/Assets/Lantern/Rules/UncleThings.cs"
+old = '''            all.Clear();
+'''
+new = ''
+
+[[break]]
+name = "his bed is always at the left"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'isMirrored ? place.Right - BedWide : place.X + 1'
+new = 'place.X + 1'
+
+[[break]]
+name = "his bed is always at the right"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'isMirrored ? place.Right - BedWide : place.X + 1'
+new = 'place.Right - BedWide'
+
+[[break]]
+name = "his bed is a row higher"
+file = "game/Assets/Lantern/Rules/Uncle.cs"
+old = 'grass + 1 - BedDeep'
+new = 'grass + 2 - BedDeep'
+
+[[break]]
+name = "Pips fall through a boat"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'new[] { way }, roof, float'
+new = 'new[] { way }, 0, float'
+
+[[break]]
+name = "every thing stops a pip"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'thing.IsRoof && thing.Covers(column)'
+new = 'thing.Covers(column)'
+
+[[break]]
+name = "a boat stops all Pips"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = 'thing.IsRoof && thing.Covers(column)'
+new = 'thing.IsRoof'
+
+[[break]]
+name = "a pip on a boat as high as he"
+file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
+old = '''            if (roof < green.Floor + high)
+'''
+new = ''
+
+[[break]]
+name = "an order forgets the boat"
+file = "game/Assets/Lantern/Rules/UncleOrders.cs"
+old = 'high, from, targets, things)'
+new = 'high, from, targets)'

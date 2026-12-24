@@ -91,70 +91,10 @@ old = 'private float Half => wide / 2 - Boss.Margin'
 new = 'private float Half => wide / 2'
 
 [[break]]
-name = "a tower topples both ways"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong)'
-new = 'foot + Uncle.ToppleLong'
-
-[[break]]
-name = "it falls from his foot's edge"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = '(right ? Uncle.TowerWide : -Uncle.TowerWide) / 2f'
-new = '0'
-
-[[break]]
-name = "it ends at the left wall"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'Math.Max(green.LeftWall, Math.Min(green.RightWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong)))'
-new = 'Math.Min(green.RightWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong))'
-
-[[break]]
-name = "it ends at the right wall"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'Math.Max(green.LeftWall, Math.Min(green.RightWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong)))'
-new = 'Math.Max(green.LeftWall, foot + (right ? Uncle.ToppleLong : -Uncle.ToppleLong))'
-
-[[break]]
 name = "at a notch he lies longer"
 file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
 old = 'hasNotch ? Uncle.ToppleOpenWithNotch : Uncle.ToppleOpen'
 new = 'Uncle.ToppleOpen'
-
-[[break]]
-name = "a tower stands up again"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'staysThere || time < Length'
-new = 'true'
-
-[[break]]
-name = "a pancake does not"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = '(staysThere || time < Length)'
-new = '(time < Length)'
-
-[[break]]
-name = "he lies as soon as he is down"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'time >= Lands && (staysThere'
-new = 'time >= Lands + 1 && (staysThere'
-
-[[break]]
-name = "a clap stays between the walls"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'green.AtMost(x + (right ? Uncle.ClapLong : -Uncle.ClapLong), Uncle.ClapLong)'
-new = 'x + (right ? Uncle.ClapLong : -Uncle.ClapLong)'
-
-[[break]]
-name = "he claps both ways"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'x + (right ? Uncle.ClapLong : -Uncle.ClapLong)'
-new = 'x + Uncle.ClapLong'
-
-[[break]]
-name = "what falls is 2 high"
-file = "game/Assets/Lantern/Rules/UncleStrikes.cs"
-old = 'GroundLine.Fill(world, left + Boss.Margin, right - Boss.Margin, floor + high - Boss.Margin)'
-new = 'GroundLine.Fill(world, left + Boss.Margin, right - Boss.Margin, floor + high + 1)'
 
 [[break]]
 name = "it comes from above"

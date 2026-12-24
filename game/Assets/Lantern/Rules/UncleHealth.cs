@@ -30,7 +30,7 @@ namespace Lantern.Rules
     public sealed class UncleHealth
     {
         private readonly int back;
-        // By the number of the body: what it has, and what it had when he came out like this.
+        // By the number of the body: what it has, and the most it can have.
         private readonly Dictionary<int, int> left = new Dictionary<int, int>(), most = new Dictionary<int, int>();
         // How many quarters he has lost, though he may have got some health back.
         private int marks;
@@ -107,7 +107,7 @@ namespace Lantern.Rules
                 if (each[body] > 0)
                     left[body] = each[body];
             foreach (KeyValuePair<int, int> body in left)
-                most[body.Key] = body.Value;
+                most[body.Key] = each.Count == 1 ? Full : body.Value;
             holder = null;
         }
 
@@ -132,7 +132,6 @@ namespace Lantern.Rules
                     return UncleNews.None;
                 isBulging = true;
                 staysFor = Uncle.Bulges;
-                hits = 0;
                 return UncleNews.None;
             }
 

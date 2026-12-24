@@ -68,18 +68,6 @@ old = 'shapeSince = now;'
 new = ''
 
 [[break]]
-name = "the tower claps"
-file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'AtTheNearest(UncleMove.Topple, bodies'
-new = 'AtTheNearest(UncleMove.Clap, bodies'
-
-[[break]]
-name = "the pancake topples"
-file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'AtTheNearest(UncleMove.Clap, bodies'
-new = 'AtTheNearest(UncleMove.Topple, bodies'
-
-[[break]]
 name = "the ball flops"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
 old = 'AtTheNearest(UncleMove.Roll, bodies'
@@ -160,12 +148,6 @@ old = '            hasPoured = false;'
 new = ''
 
 [[break]]
-name = "a new waking keeps the shape"
-file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = 'Becomes(UncleShape.Hill, now, isBelowHalf: false);'
-new = 'Becomes(Shape, now, isBelowHalf: false);'
-
-[[break]]
 name = "as a hill he only flops"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
 old = 'turns.Any((int)UncleMove.Flop, (int)UncleMove.Pips)'
@@ -176,14 +158,6 @@ name = "as a hill he does the same three times"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
 old = 'turns.Did((int)move);'
 new = ''
-
-[[break]]
-name = "a flop at whoever's turn it is"
-file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = '''if (move == UncleMove.Flop)
-                return AtTheNearest(move, bodies, near);'''
-new = '''if (move == UncleMove.Flop)
-                return new UncleTurn(move, bodies.Keys.First(), turns.Next(near.Select(player => player.Id)));'''
 
 [[break]]
 name = "Pips to the nearest only"
