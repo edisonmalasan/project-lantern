@@ -88,7 +88,35 @@ namespace Lantern.Tests.Rules
                 Assert.AreEqual(chamber.Inside.X + chamber.Inside.Width / 2, hooks[0].Spot.X);
                 Assert.That(hooks[0].Spot.Y - chamber.Inside.Y, Is.InRange(5, 6));
                 Assert.AreEqual(BlockKind.None, At(hooks[0].Spot.X, hooks[0].Spot.Y));
+                Assert.IsFalse(chamber.Ledges.Any(ledge => ledge.Contains(hooks[0].Spot)), "in the middle of a ledge");
             }
+        }
+
+        [Test]
+        public void AnEntranceLeadsIntoItsChamber([Range(1, 30)] int seed)
+        {
+            Look(seed);
+
+            foreach (Area entrance in plan.Entrances)
+            {
+                Chamber chamber = plan.Chambers.Single(one => one.IsUpper && one.Slot == (entrance.X - 8) / 48);
+                int from = Math.Min(entrance.X, chamber.Inside.X), to = Math.Max(entrance.Right, chamber.Inside.Right);
+                foreach (Spot spot in SpotsOf(new Area(from, chamber.Inside.Y, to - from + 1, 3)))
+                    Assert.IsFalse(IsSolid(spot.X, spot.Y), $"between the shaft and the chamber at {spot}");
+                foreach (Spot spot in SpotsOf(new Area(entrance.X, chamber.Inside.Y, 4, 81 - chamber.Inside.Y)))
+                    Assert.IsFalse(IsSolid(spot.X, spot.Y), $"in the shaft at {spot}");
+            }
+        }
+
+        [Test]
+        public void ASmallRoomIsOpenOnlyWhereATunnelComesInAtItsSide([Range(1, 30)] int seed)
+        {
+            Look(seed);
+
+            foreach (Chamber room in plan.Chambers.Where(chamber => chamber.IsSmallRoom))
+                foreach (Spot spot in SpotsOf(room.Inside.Around(1)))
+                    if (!room.Inside.Contains(spot) && !(spot.Y >= room.Inside.Y && spot.Y < room.Inside.Y + 3))
+                        Assert.IsTrue(IsSolid(spot.X, spot.Y), $"a hole at {spot}");
         }
 
         [Test]

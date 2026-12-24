@@ -80,6 +80,19 @@ namespace Lantern.Tests.Rules
             Assert.That(trees.Where(tree => FromStart(tree.Spot) <= 40).Sum(tree => tree.Size), Is.GreaterThanOrEqualTo(24), "timber near the start");
         }
 
+        // Luck alone would do in most Worlds, but not in all of these.
+        [Test]
+        public void TheFirstThingsAPlayerNeedsAreNearInEveryWorld()
+        {
+            for (int seed = 1; seed <= 100; seed++)
+            {
+                Look(seed);
+                Assert.That(plan.Finds.Where(find => find.Kind == FindKind.Tree && FromStart(find.Spot) <= 40).Sum(tree => tree.Size),
+                    Is.GreaterThanOrEqualTo(24), $"timber, seed {seed}");
+                Assert.That(SpotsWith(BlockKind.BrassOre).Count(spot => FromStart(spot) <= 60), Is.GreaterThanOrEqualTo(24), $"brass, seed {seed}");
+            }
+        }
+
         [Test]
         public void ThereIsEnoughNearTheStart([Range(1, 8)] int seed)
         {
@@ -149,6 +162,22 @@ namespace Lantern.Tests.Rules
                 foreach (Spot spot in mouths)
                     Assert.IsTrue(IsSolid(spot.X - 1, spot.Y) || IsSolid(spot.X + 1, spot.Y), $"at {spot}");
             }
+        }
+
+        // The two drawings of the sheet, section 5.
+        [Test]
+        public void ANotchOneWideStaysSquareAndAWiderOneLosesACorner()
+        {
+            AssertCorners(new[] { "#######", "###.###", "......." });
+            AssertCorners(new[] { "########", "#####...", "........" }, new Spot(4, 1));
+        }
+
+        private static void AssertCorners(string[] rows, params Spot[] cut)
+        {
+            World drawn = new DrawnWorld(rows).World;
+            Spot[] found = SpotsOf(new Area(0, 0, drawn.Width, drawn.Height)).Where(spot => Slopes.IsNatural(drawn[spot].Kind)
+                && Slopes.ShapeAt(drawn, spot, cutFloors: false) != BlockShape.Full).ToArray();
+            Assert.AreEqual(cut, found);
         }
 
         // The rule of the sheet, written a second time: d is the side of the step.

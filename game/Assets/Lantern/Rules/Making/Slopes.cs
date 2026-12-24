@@ -4,7 +4,7 @@ namespace Lantern.Rules
     /// Step 11: which corners of natural ground are cut off, so that caves look less like stairs. A cut Block stays
     /// solid for everything that counts in whole Blocks.
     /// </summary>
-    internal static class Slopes
+    public static class Slopes
     {
         /// <summary>The shape a Block here should have. It looks only at what is solid, so cutting one changes no other.</summary>
         public static BlockShape ShapeAt(World world, Spot spot, bool cutFloors)
