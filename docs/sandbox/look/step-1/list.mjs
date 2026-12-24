@@ -152,18 +152,20 @@ export const laterGround = [
   whole('timber', 'Natural timber: crushed beams', 16, '38', 'Chosen look. The first World has none: its houses show `built-timber`'),
   p('edge-timber', 'Its edge: cornered, splinters, unbroken pale line', 1, 1, MIDDLE, '38', { ...G, frames: EDGE_PIECES })
 ];
-export const laterSigns = [
-  l('sign-burning', 'Burning', 0.5, 0.5, '49', { own }), l('sign-open', 'Open', 0.5, 0.5, '54', { own }), l('thread-on-mob', 'Where the thread holds a Mob', 0.5, 0.5, '48', { own }), l('ping', 'Ping: four, one for each word', 0.8, 0.8, '55', { own, frames: 4 }), l('friend-arrow', 'Arrow to a friend', 0.6, 0.6, '55', { own }), l('rarity-mark', 'On a dropped thing, where the frame is too small', 0.3, 0.3, '51', { own, frames: 5 })
+const DISC = 'White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game\'s, in the free rim';
+export const signs = [
+  l('sign-burning', 'Burning: a flame with two tongues', 0.5, 0.5, '49', { own, note: DISC }), l('sign-open', 'Open: a small open door', 0.5, 0.5, '54', { own, note: DISC }), l('thread-on-mob', 'Where the thread holds a Mob: a knot of it', 0.5, 0.5, '48', { own, note: 'In the thread\'s own colour. It turns with the thread, which comes from the left' }),
+  p('ping', 'Ping: here (a short press), Come, Wait, Help, Look', 0.7, 0.8, FOOT, '55', { own, frames: 5, note: '0,0 is its tip, on the thing meant. The game writes the word beside it, with the lamp of whoever pings' }), l('friend-arrow', 'Arrow to a friend, at the edge of the screen', 0.7, 0.7, '55', { own, note: 'Points to the right; the game turns it and lays the friend\'s lamp, upright, in its middle' }), l('rarity-mark', 'On a dropped thing, where the frame is too small: Ticking, Chiming, Striking, Midnight, Thirteenth', 0.3, 0.3, '51', { own, frames: 5, note: 'Still has none: it just lies there' })
 ];
 
 // ---------------------------------------------------------------- To the README
 const many = list => list.reduce((n, q) => n + (q.frames ?? 1), 0), px = (q, v) => q.name.startsWith('edge-') ? 80 : Math.round(v * q.per / 4) * 4;
-const later = [...laterSigns, ...laterGround];
+const later = [...laterGround];
 const row = q => `| \`${q.name}\` | ${q.shows} | ${q.spots ? q.spots + ' | ' : ''}${q.w} x ${q.h} | ${px(q, q.w)} x ${px(q, q.h)} | ${q.at} | ${q.frames} | ${q.own ? 'own light' : 'lit'} | ${q.tickets.split(', ').map(t => '#' + t).join(' ')} | ${q.note} |`;
 const table = (list, spots) => [`| Name | Shows | ${spots ? 'Spots | ' : ''}Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |`, `|---|---|${spots ? '---|' : ''}---|---|---|---|---|---|---|`, ...list.map(row)].join('\n');
 export const tables = () => ({
-  count: ['| Group | Names | Pictures with all frames |', '|---|---|---|', ...[['(a) Large drawings', drawings], ['(a) Edge sheets', edges], ['(a) Single pieces of ground', pieces], ['(b) What stands in the World', stands], ['(c) Icons', icons], ['(d) Six Mobs', mobs], ['(f) Weapons and tools in the hand', hand], ['Later: small signs', laterSigns], ['Later: natural timber', laterGround]].map(([n, l]) => `| ${n} | ${l.length} | ${many(l)} |`), `| **All** | **${[drawings, edges, pieces, stands, icons, mobs, later].reduce((n, l) => n + l.length, 0)}** | **${[drawings, edges, pieces, stands, icons, mobs, later].reduce((n, l) => n + many(l), 0)}** |`].join('\n'),
-  drawings: table(drawings), edges: table(edges), pieces: table(pieces), stands: table(stands, true), mobs: table(mobs), hand: table(hand), 'later-signs': table(laterSigns), 'later-ground': table(laterGround),
+  count: ['| Group | Names | Pictures with all frames |', '|---|---|---|', ...[['(a) Large drawings', drawings], ['(a) Edge sheets', edges], ['(a) Single pieces of ground', pieces], ['(b) What stands in the World', stands], ['(c) Icons', icons], ['(d) Six Mobs', mobs], ['(f) Weapons and tools in the hand', hand], ['(g) Small signs', signs], ['Later: natural timber', laterGround]].map(([n, l]) => `| ${n} | ${l.length} | ${many(l)} |`), `| **All** | **${[drawings, edges, pieces, stands, icons, mobs, hand, signs, later].reduce((n, l) => n + l.length, 0)}** | **${[drawings, edges, pieces, stands, icons, mobs, hand, signs, later].reduce((n, l) => n + many(l), 0)}** |`].join('\n'),
+  drawings: table(drawings), edges: table(edges), pieces: table(pieces), stands: table(stands, true), mobs: table(mobs), hand: table(hand), signs: table(signs), 'later-ground': table(laterGround),
   icons: ['| Name | In the code | Ticket | Name | In the code | Ticket |', '|---|---|---|---|---|---|', ...Array.from({ length: Math.ceil(icons.length / 2) }, (_, i) => [icons[i], icons[i + Math.ceil(icons.length / 2)]].map(q => q ? `| \`${q.name}\` | ${q.code} | ${q.tickets.split(', ').map(t => '#' + t).join(' ')} ` : '| | | ').join('') + '|')].join('\n'),
   poses: ['| Mob | Usual | Warning | Attack | Rest |', '|---|---|---|---|---|', ...POSES.map(q => `| ${q.join(' | ')} |`)].join('\n')
 });
@@ -175,13 +177,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     text = text.replace(found, (_, a, b) => a + body + '\n' + b);
   }
   writeFileSync(file, text);
-  const all = [...drawings, ...edges, ...pieces, ...stands, ...icons, ...mobs, ...hand, ...later], twice = all.map(q => q.name).filter((n, i, l) => icons.every(k => k.name !== n) && l.indexOf(n) !== i);
+  const all = [...drawings, ...edges, ...pieces, ...stands, ...icons, ...mobs, ...hand, ...signs, ...later], twice = all.map(q => q.name).filter((n, i, l) => icons.every(k => k.name !== n) && l.indexOf(n) !== i);
   if (twice.length) throw new Error('Twice in the list: ' + twice);
   console.log(`${all.length} names, written into README.md`);
   if (process.argv.includes('--check')) {
     // A drawing is a file of its own; everything else lies on a sheet with a list, as in the game's Resources/Drawn.
     const missing = drawings.filter(q => !existsSync(join(here, q.name + '.png'))).map(q => q.name), wrong = [];
-    for (const [sheet, list] of [['ground', pieces.filter(q => q.per === GROUND)], ['marks', pieces.filter(q => q.per !== GROUND)], ['stands', stands], ['icons', icons], ['mobs', mobs], ['hand', hand], ...edges.map(q => [q.name, [q]])]) {
+    for (const [sheet, list] of [['ground', pieces.filter(q => q.per === GROUND)], ['marks', pieces.filter(q => q.per !== GROUND)], ['stands', stands], ['icons', icons], ['mobs', mobs], ['hand', hand], ['small', signs], ...edges.map(q => [q.name, [q]])]) {
       const at = join(here, sheet + '.json'), parts = existsSync(at) ? JSON.parse(readFileSync(at, 'utf8')).parts : [];
       for (const q of list) for (let k = 0; k < (q.frames ?? 1); k++) {
         const name = sheet.startsWith('edge-') ? edgeNames[k] : (q.frames ?? 1) > 1 ? `${q.name}-${k + 1}` : q.name, part = parts.find(r => r.name === name);

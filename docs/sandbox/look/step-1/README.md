@@ -14,9 +14,9 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | (c) Icons | 55 | 55 |
 | (d) Six Mobs | 30 | 54 |
 | (f) Weapons and tools in the hand | 31 | 48 |
-| Later: small signs | 6 | 13 |
+| (g) Small signs | 6 | 14 |
 | Later: natural timber | 2 | 53 |
-| **All** | **181** | **690** |
+| **All** | **212** | **739** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -43,6 +43,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 | [stands.mjs](stands.mjs) | What stands in the World: sheet `stands`. The street, plants and houses are in [street.mjs](street.mjs) |
 | [show.mjs](show.mjs) | The contact sheets, with [scene.mjs](scene.mjs), which puts the pictures together as the game will |
 | [check.mjs](check.mjs) | Says whether the large drawings join themselves, and how large all files are |
+| [small.mjs](small.mjs) | The small signs: sheet `small` |
 | [canvas.mjs](canvas.mjs) | The paper and pens all of them use |
 
 ## (a) Ground
@@ -378,22 +379,31 @@ For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-gro
 | `kettle-leg` | One leg | 0.3 x 0.45 | 48 x 72 | top | 1 | lit | #56 | 0,0 is the hip, 0.05 from the top |
 <!-- /hand -->
 
+## (g) Small signs
+
+![Every small sign where it is used, with no lamp near, without colour, and twice as large](small-group.png)
+
+Made by [small.mjs](small.mjs), sheet `small`. All shine by themselves, so that they are the same in the dark.
+
+- **The shape says it, never the colour alone.** The third row of the picture has no colour.
+- **Pings have five pictures, not four:** a short press says "Here" and needs one too. The pin stands with its tip on what is meant. In a boss fight the game draws it half as large, and always behind warnings.
+- **Marks of the Rarities** are their frames with fewer and deeper parts, because here they are only 23 pixels wide: two gaps, three gaps, a cog, a star, and a ring with a mark on top. Still has none.
+- **The arrow** has room for the friend's lamp from the health display, 0.3 high. The game turns the arrow, never the lamp.
+
+<!-- signs -->
+| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
+|---|---|---|---|---|---|---|---|---|
+| `sign-burning` | Burning: a flame with two tongues | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #49 | White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game's, in the free rim |
+| `sign-open` | Open: a small open door | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #54 | White on a dark disc, shown 36 wide in the health display. The ring that runs out is the game's, in the free rim |
+| `thread-on-mob` | Where the thread holds a Mob: a knot of it | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #48 | In the thread's own colour. It turns with the thread, which comes from the left |
+| `ping` | Ping: here (a short press), Come, Wait, Help, Look | 0.7 x 0.8 | 112 x 128 | foot | 5 | own light | #55 | 0,0 is its tip, on the thing meant. The game writes the word beside it, with the lamp of whoever pings |
+| `friend-arrow` | Arrow to a friend, at the edge of the screen | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #55 | Points to the right; the game turns it and lays the friend's lamp, upright, in its middle |
+| `rarity-mark` | On a dropped thing, where the frame is too small: Ticking, Chiming, Striking, Midnight, Thirteenth | 0.3 x 0.3 | 48 x 48 | middle | 5 | own light | #51 | Still has none: it just lies there |
+<!-- /signs -->
+
 ## Later, after the four groups
 
 Needed in step 1 too, and drawn after (d), in this order. Sizes are a first guess.
-
-### Small signs
-
-<!-- later-signs -->
-| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
-|---|---|---|---|---|---|---|---|---|
-| `sign-burning` | Burning | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #49 |  |
-| `sign-open` | Open | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #54 |  |
-| `thread-on-mob` | Where the thread holds a Mob | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #48 |  |
-| `ping` | Ping: four, one for each word | 0.8 x 0.8 | 128 x 128 | middle | 4 | own light | #55 |  |
-| `friend-arrow` | Arrow to a friend | 0.6 x 0.6 | 96 x 96 | middle | 1 | own light | #55 |  |
-| `rarity-mark` | On a dropped thing, where the frame is too small | 0.3 x 0.3 | 48 x 48 | middle | 5 | own light | #51 |  |
-<!-- /later-signs -->
 
 ### Natural timber
 
@@ -416,6 +426,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. Of group (f) 25 of 31. With them now: the other six.
+**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. Of group (f) 25 of 31. With them now: the other six, and group (g).
 
-**Next:** small signs, then natural timber.
+**Next:** natural timber.
