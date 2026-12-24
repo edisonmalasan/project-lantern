@@ -1,0 +1,511 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Lantern.Rules;
+using NUnit.Framework;
+
+namespace Lantern.Tests.Rules
+{
+    /// <summary>WorldHost and WorldGuest together, over pretend lines with 150 ms there and back and 2% lost (#61).</summary>
+    public sealed class WorldMessagesTests
+    {
+        private const double Tick = 0.02;
+        private const int Ground = 150;
+
+        private World truth;
+        private WorldObjects objects;
+        private Visits visits;
+        private WorldHost host;
+        private double now;
+        private readonly List<Pc> pcs = new List<Pc>();
+
+        /// <summary>A Guest's PC with its two lines.</summary>
+        private sealed class Pc
+        {
+            public int Player;
+            public SavedCharacter Character;
+            public WorldGuest Guest;
+            public PretendLine ToHost, ToGuest;
+            public Body Body;
+        }
+
+        [SetUp]
+        public void AWorldWithGroundBelowAndSkyAbove()
+        {
+            pcs.Clear();
+            now = 0;
+            truth = new World(320, 320) { SkyFrom = 200 };
+            for (int y = 0; y < Ground; y++)
+                for (int x = 0; x < truth.Width; x++)
+                    truth[new Spot(x, y)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            objects = new WorldObjects(truth);
+            visits = new Visits();
+            host = new WorldHost(truth, objects, new LooseItems(), visits);
+        }
+
+        private Pc Connect(int player, float x = 160.5f, SavedCharacter character = null, int seed = 1)
+        {
+            var pc = new Pc { Player = player, Body = new Body(x, Ground + 0.4f, 0.8f, 0.8f) };
+            pc.Character = character ?? NewCharacter("Reed");
+            pc.ToHost = new PretendLine(seed * 100 + player, bytes => host.Hear(player, bytes));
+            pc.ToGuest = new PretendLine(seed * 100 + 50 + player, bytes => pc.Guest.Hear(bytes));
+            pc.Guest = new WorldGuest(pc.Character, bytes => pc.ToHost.Send(now, bytes));
+            host.Connect(player, bytes => pc.ToGuest.Send(now, bytes));
+            host.See(player, pc.Body);
+            pcs.Add(pc);
+            return pc;
+        }
+
+        private Pc Joined(int player, float x = 160.5f, SavedCharacter character = null, int seed = 1)
+        {
+            Pc pc = Connect(player, x, character, seed);
+            pc.Guest.Join();
+            Play(5);
+            Assert.IsTrue(pc.Guest.IsIn, "they are let in");
+            Assert.IsTrue(pc.Guest.Ground.Has(pc.Body), "the ground under them is there");
+            return pc;
+        }
+
+        private static SavedCharacter NewCharacter(string name) => new SavedCharacter(Guid.NewGuid(), name, Bag.ToStartWith());
+
+        private void Play(double seconds)
+        {
+            for (double end = now + seconds; now < end;)
+                PlayATick();
+        }
+
+        private void PlayATick()
+        {
+            now += Tick;
+            foreach (Pc pc in pcs)
+            {
+                pc.ToHost.Deliver(now);
+                pc.ToGuest.Deliver(now);
+            }
+            host.Tick(now);
+        }
+
+        private void Leave(Pc pc)
+        {
+            pcs.Remove(pc);
+            pc.ToHost.Cut();
+            pc.ToGuest.Cut();
+            host.Disconnect(pc.Player);
+        }
+
+        private void AssertTheSame(Pc pc)
+        {
+            int arrived = 0;
+            foreach (Chunk chunk in truth.Chunks.Where(pc.Guest.Ground.Has))
+            {
+                arrived++;
+                CollectionAssert.AreEqual(truth.Pack(chunk), pc.Guest.World.Pack(chunk), $"player {pc.Player}: Blocks of {chunk}");
+                CollectionAssert.AreEqual(objects.Pack(chunk), pc.Guest.Objects.Pack(chunk), $"player {pc.Player}: objects of {chunk}");
+            }
+            Assert.GreaterOrEqual(arrived, 25, "Chunks that arrived");
+        }
+
+        // ---- Joining
+
+        [Test]
+        public void AGuestIsLetInAndGetsTheFactsTheirBagAndTheGroundWithinFiveSeconds()
+        {
+            objects.Put(new WorldObject(ItemKind.Lamp, new Spot(162, Ground)));
+            Pc reed = Joined(1);
+
+            Assert.IsTrue(host.IsIn(1));
+            Assert.IsTrue(visits.IsHere(reed.Character.Id));
+            Assert.AreEqual((320, 320, 200), (reed.Guest.World.Width, reed.Guest.World.Height, reed.Guest.World.SkyFrom));
+            CollectionAssert.AreEqual(Bag.ToStartWith().Pack(), reed.Character.Bag.Pack());
+            Assert.IsNotNull(reed.Guest.Objects[new Spot(162, Ground)], "the lamp");
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void TheBagThatTheWorldKeptComesBackWithThem()
+        {
+            Pc reed = Joined(1);
+            Leave(reed);
+            var bag = new Bag();
+            bag.Add(new Stack(ItemKind.Stone, 7));
+            // Their PC crashed: the file still says no visit, and an older bag.
+            Pc again = Joined(1, character: new SavedCharacter(reed.Character.Id, "Reed", bag));
+
+            CollectionAssert.AreEqual(Bag.ToStartWith().Pack(), again.Character.Bag.Pack());
+        }
+
+        [Test]
+        public void NoChunkIsSentBeforeTheyAreIn()
+        {
+            Pc reed = Connect(1);
+            Play(1);
+            Assert.IsEmpty(reed.ToGuest.Sent);
+            Assert.IsFalse(host.IsIn(1));
+            reed.Guest.Join();
+            Play(1);
+            Assert.IsNotEmpty(reed.ToGuest.Sent);
+        }
+
+        [Test]
+        public void AnotherVersionIsRefusedWithoutReadingOn()
+        {
+            Pc reed = Connect(1);
+            reed.Guest.Join();
+            byte[] hello = reed.ToHost.Sent.Single();
+            reed.ToHost.Cut();
+            // The kind, another version, and nothing this version could read.
+            host.Hear(1, new byte[] { hello[0], (byte)(hello[1] + 1), hello[2], 9, 9 });
+            Play(1);
+
+            Assert.AreEqual(JoinRefusal.OtherVersion, reed.Guest.Refused);
+            Assert.IsFalse(reed.Guest.IsIn);
+            Assert.IsFalse(host.IsIn(1));
+        }
+
+        [Test]
+        public void AReasonThatOnlyANewerGameKnowsMeansAnotherVersion()
+        {
+            Pc reed = Connect(1);
+            reed.Guest.Join();
+            reed.ToHost.Cut();
+            reed.Guest.Hear(new byte[] { 65, 200, 7, 0, 1, 2, 3 });
+            Assert.AreEqual(JoinRefusal.OtherVersion, reed.Guest.Refused);
+        }
+
+        [Test]
+        public void TheSameCharacterDoesNotComeInTwice()
+        {
+            Pc reed = Joined(1);
+            Pc copy = Connect(2, character: new SavedCharacter(reed.Character.Id, "Reed", new Bag()));
+            copy.Guest.Join();
+            Play(1);
+
+            Assert.AreEqual(JoinRefusal.AlreadyHere, copy.Guest.Refused);
+            Assert.IsFalse(host.IsIn(2));
+            Leave(copy);
+            Assert.IsTrue(visits.IsHere(reed.Character.Id), "the first one stays");
+        }
+
+        [Test]
+        public void ADamagedCharacterIsRefusedAndNotAskedAgain()
+        {
+            Pc reed = Connect(1);
+            reed.Guest.Join();
+            byte[] hello = reed.ToHost.Sent.Single();
+            reed.ToHost.Cut();
+            var damaged = (byte[])hello.Clone();
+            damaged[hello.Length / 2] ^= 1;
+            host.Hear(1, damaged);
+            host.Hear(1, hello);
+            Play(1);
+
+            Assert.AreEqual(JoinRefusal.CharacterUnreadable, reed.Guest.Refused);
+            Assert.IsFalse(host.IsIn(1), "a second Hello after a no");
+            Assert.AreEqual(1, reed.ToGuest.Sent.Count);
+        }
+
+        [Test]
+        public void JoiningTwiceWithTheSameEndIsAMistakeOfTheCaller()
+        {
+            Pc reed = Joined(1);
+            Assert.Throws<InvalidOperationException>(() => reed.Guest.Join());
+        }
+
+        // ---- Digging
+
+        [Test]
+        public void ADugBlockIsGoneAtOnceHereThenOnTheHostThenForTheOthers()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            var spot = new Spot(161, Ground - 1);
+
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
+            Assert.AreEqual(BlockKind.None, reed.Guest.World[spot].Kind, "at once on their own PC");
+            Assert.AreEqual(BlockKind.Stone, truth[spot].Kind, "not yet on the Host");
+            Play(0.14);
+            Assert.AreEqual(BlockKind.None, truth[spot].Kind, "on the Host after one way");
+            Play(0.14);
+            Assert.AreEqual(BlockKind.None, wick.Guest.World[spot].Kind, "for the others after two");
+            Assert.AreEqual(WallKind.Stone, wick.Guest.World[spot].Wall);
+            AssertTheSame(reed);
+            AssertTheSame(wick);
+        }
+
+        [Test]
+        public void ANoPutsTheTruthBack()
+        {
+            Pc reed = Joined(1);
+            var spot = new Spot(161, Ground - 1);
+            // It turned to hard ground, and the news is still on its way.
+            truth[spot] = new Block(BlockKind.HardStone);
+            host.Changed(spot);
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
+            Play(1);
+
+            Assert.AreEqual(new Block(BlockKind.HardStone), truth[spot]);
+            Assert.AreEqual(truth[spot], reed.Guest.World[spot]);
+        }
+
+        [Test]
+        public void TheHostLooksAtItsOwnCopyOfThePick()
+        {
+            var spot = new Spot(161, Ground - 1);
+            truth[spot] = new Block(BlockKind.HardStone);
+            Pc cheat = Joined(1);
+            Assert.AreEqual(Refusal.PickTooWeak, cheat.Guest.Dig(spot, cheat.Body));
+
+            cheat.Character.Bag.Put(5, new Stack(ItemKind.BellPick, 1));
+            Assert.IsTrue(cheat.Character.Bag.Wear(5, ItemKind.BellPick));
+            Assert.AreEqual(Refusal.None, cheat.Guest.Dig(spot, cheat.Body), "their own PC believes it");
+            Play(1);
+
+            Assert.AreEqual(BlockKind.HardStone, truth[spot].Kind);
+            Assert.AreEqual(BlockKind.HardStone, cheat.Guest.World[spot].Kind);
+        }
+
+        [Test]
+        public void NobodyDigsWhereTheirGroundHasNotArrivedNorBeforeTheyAreIn()
+        {
+            Pc reed = Connect(1);
+            var spot = new Spot(161, Ground - 1);
+            Assert.AreEqual(Refusal.Protected, reed.Guest.Dig(spot, reed.Body));
+            reed.Guest.Join();
+            while (!reed.Guest.IsIn)
+                PlayATick();
+            Assert.IsFalse(reed.Guest.Ground.Has(reed.Body));
+            int sent = reed.ToHost.Sent.Count;
+            Assert.AreEqual(Refusal.Protected, reed.Guest.Dig(spot, reed.Body));
+            Assert.AreEqual(sent, reed.ToHost.Sent.Count);
+        }
+
+        [Test]
+        public void TheSameRequestCountsOnlyOnce()
+        {
+            Pc reed = Joined(1);
+            var spot = new Spot(161, Ground - 1);
+            reed.Guest.Dig(spot, reed.Body);
+            byte[] request = reed.ToHost.Sent.Last();
+            Play(1);
+            int answers = reed.ToGuest.Sent.Count;
+            truth[spot] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+            host.Hear(1, request);
+
+            Assert.AreEqual(BlockKind.Stone, truth[spot].Kind);
+            Assert.AreEqual(answers, reed.ToGuest.Sent.Count, "it is not even answered");
+        }
+
+        [Test]
+        public void ARequestFromTheLastStayIsNotTakenForOneOfThis()
+        {
+            Pc reed = Joined(1);
+            Leave(reed);
+            var spot = new Spot(161, Ground - 1);
+            Assert.AreEqual(Refusal.None, reed.Guest.Dig(spot, reed.Body));
+            byte[] late = reed.ToHost.Sent.Last();
+
+            Pc again = Joined(1, character: new SavedCharacter(reed.Character.Id, "Reed", new Bag()));
+            host.Hear(1, late);
+            Assert.AreEqual(BlockKind.Stone, truth[spot].Kind);
+
+            // Their own first request of this stay counts, though it has the same number.
+            Assert.AreEqual(Refusal.None, again.Guest.Dig(spot, again.Body));
+            Play(1);
+            Assert.AreEqual(BlockKind.None, truth[spot].Kind);
+            AssertTheSame(again);
+        }
+
+        [Test]
+        public void AChangeInAChunkTheyDoNotHaveIsNotSent()
+        {
+            Pc reed = Joined(1);
+            var far = new Spot(5, 5);
+            int sent = reed.ToGuest.Sent.Count;
+            truth[far] = truth[far].Dug();
+            host.Changed(far);
+            Assert.AreEqual(sent, reed.ToGuest.Sent.Count);
+
+            var near = new Spot(161, Ground - 1);
+            truth[near] = truth[near].Turned(Sickness.Hush);
+            host.Changed(near);
+            Assert.AreEqual(sent + 1, reed.ToGuest.Sent.Count);
+            Play(1);
+            AssertTheSame(reed);
+        }
+
+        // ---- Nothing is believed
+
+        [Test]
+        public void ADamagedChunkIsAskedForAgain()
+        {
+            Pc reed = Connect(1);
+            reed.Guest.Join();
+            var spoiled = false;
+            // The first Chunk of the Host goes wrong on its way.
+            reed.ToGuest = new PretendLine(7, bytes =>
+            {
+                if (bytes[0] == 66 && !spoiled)
+                {
+                    spoiled = true;
+                    bytes = (byte[])bytes.Clone();
+                    bytes[bytes.Length / 2] ^= 1;
+                }
+                reed.Guest.Hear(bytes);
+            });
+            Play(5);
+
+            Assert.IsTrue(spoiled);
+            AssertTheSame(reed);
+        }
+
+        [Test]
+        public void ACutOffOrTooLongMessageChangesNothing()
+        {
+            Pc reed = Joined(1);
+            var spot = new Spot(161, Ground - 1);
+            reed.Guest.Dig(spot, reed.Body);
+            byte[] hello = reed.ToHost.Sent.First(), dig = reed.ToHost.Sent.Last();
+            reed.ToHost.Cut();
+            Pc other = Connect(2);
+            foreach (int player in new[] { 1, 2 })
+                foreach (byte[] message in new[] { hello, dig })
+                {
+                    for (int length = 0; length < message.Length; length++)
+                    {
+                        // A Hello that lost its end is a damaged character, and that is a no: so each needs its own Guest.
+                        if (player == 2)
+                        {
+                            Leave(other);
+                            other = Connect(2);
+                        }
+                        host.Hear(player, message.Take(length).ToArray());
+                        Assert.IsFalse(host.IsIn(2));
+                    }
+                    host.Hear(1, message.Append((byte)0).ToArray());
+                }
+            host.Hear(1, null);
+            Assert.AreEqual(BlockKind.Stone, truth[spot].Kind);
+
+            // The whole one does count, so the pieces were pieces of something real.
+            host.Hear(1, dig);
+            Assert.AreEqual(BlockKind.None, truth[spot].Kind);
+        }
+
+        [Test]
+        public void AMessageThatIsLongerThanAnyMayBeIsNotRead()
+        {
+            Pc reed = Connect(1);
+            reed.Guest.Join();
+            byte[] hello = reed.ToHost.Sent.Single();
+            reed.ToHost.Cut();
+            var long_ = new byte[WorldHost.MostBytes + 1];
+            hello.CopyTo(long_, 0);
+            host.Hear(1, long_);
+            Play(1);
+            Assert.AreEqual(JoinRefusal.None, reed.Guest.Refused, "nobody answers it");
+        }
+
+        [Test]
+        public void AFullCharacterFitsIntoAMessageMoreThanFourTimes()
+        {
+            var bag = new Bag();
+            for (int place = 1; place < Bag.Places; place++)
+                bag.Put(place, new Stack(ItemKind.Stone, 1));
+            Assert.Less(new SavedCharacter(Guid.NewGuid(), new string('W', 20), bag).Pack().Length * 4, WorldHost.MostBytes);
+        }
+
+        [Test]
+        public void ACutOffMessageFromTheHostChangesNothingAndNeverThrows()
+        {
+            Pc reed = Joined(1), wick = Joined(2, 163.5f);
+            wick.Guest.Dig(new Spot(163, Ground - 1), wick.Body);
+            reed.Guest.Dig(new Spot(161, Ground - 1), reed.Body);
+            Play(1);
+            var kinds = reed.ToGuest.Sent.GroupBy(message => message[0]).Select(some => some.Last()).ToList();
+            Assert.AreEqual(4, kinds.Count, "Welcome, a Chunk, a changed Spot and an answer");
+
+            foreach (byte[] message in kinds)
+                for (int length = 0; length < message.Length; length++)
+                    reed.Guest.Hear(message.Take(length).ToArray());
+            reed.Guest.Hear(null);
+            AssertTheSame(reed);
+
+            // And the same with somebody who is not in yet.
+            Pc late = Connect(3);
+            late.Guest.Join();
+            late.ToHost.Cut();
+            foreach (byte[] message in kinds)
+                for (int length = 0; length <= message.Length; length++)
+                    late.Guest.Hear(message.Take(length).ToArray());
+            Assert.IsFalse(late.Guest.IsIn, "that Welcome was for another character");
+        }
+
+        [Test]
+        public void RandomBytesNeverThrowAndNeverChangeTheTrueWorld([Range(1, 4)] int seed)
+        {
+            Pc reed = Joined(1), stranger = Connect(2);
+            var before = truth.Chunks.ToDictionary(chunk => chunk, truth.VersionOf);
+            var random = new Random(seed);
+            var kinds = new byte[] { 1, 2, 3, 64, 65, 66, 67, 68, 0, 255 };
+            for (int i = 0; i < 20_000; i++)
+            {
+                var message = new byte[random.Next(1, 60)];
+                random.NextBytes(message);
+                message[0] = kinds[random.Next(kinds.Length)];
+                host.Hear(1, message);
+                host.Hear(2, message);
+                reed.Guest.Hear(message);
+                stranger.Guest.Hear(message);
+            }
+            Play(1);
+
+            Assert.IsFalse(host.IsIn(2));
+            Assert.IsFalse(stranger.Guest.IsIn);
+            foreach (Chunk chunk in truth.Chunks)
+                Assert.AreEqual(before[chunk], truth.VersionOf(chunk), chunk.ToString());
+        }
+
+        // ---- All together
+
+        [Test]
+        public void ThreeWhoDigTheSameGroundAndComeAndGoAgreeInTheEnd([Range(1, 8)] int seed)
+        {
+            var random = new Random(seed);
+            var here = new List<Pc>();
+            int dug = 0;
+            for (int player = 1; player <= 3; player++)
+            {
+                Pc pc = Connect(player, 158.5f + player, seed: seed);
+                pc.Guest.Join();
+                here.Add(pc);
+            }
+            for (int tick = 0; tick < 1500; tick++)
+            {
+                PlayATick();
+                foreach (Pc pc in here)
+                    if (random.Next(8) == 0 && pc.Guest.Dig(
+                            new Spot((int)pc.Body.X + random.Next(-4, 5), Ground - random.Next(1, 5)), pc.Body) == Refusal.None)
+                        dug++;
+                if (random.Next(300) == 0)
+                {
+                    int who = random.Next(here.Count);
+                    Pc gone = here[who];
+                    Leave(gone);
+                    here[who] = Connect(gone.Player, gone.Body.X, new SavedCharacter(gone.Character.Id, "Reed", new Bag()), seed + tick);
+                    here[who].Guest.Join();
+                }
+                if (random.Next(10) == 0)
+                {
+                    var spot = new Spot(155 + random.Next(12), Ground - random.Next(1, 5));
+                    truth[spot] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+                    host.Changed(spot);
+                }
+            }
+            Play(5);
+
+            Assert.IsTrue(here.All(pc => pc.ToHost.IsQuiet && pc.ToGuest.IsQuiet), "nothing is on its way any more");
+            foreach (Pc pc in here)
+                AssertTheSame(pc);
+            Assert.Greater(dug, 50, "otherwise it was too tame");
+        }
+    }
+}
