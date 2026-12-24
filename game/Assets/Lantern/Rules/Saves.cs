@@ -16,6 +16,11 @@ namespace Lantern.Rules
         SavedElsewhere,
         /// <summary>A Guest's character. Only their own PC writes it.</summary>
         Visitor,
+        /// <summary>
+        /// The Host's World with this visit in it is not on the disk yet. Until then the character's file stays as it
+        /// was before the visit, so that the two fit together.
+        /// </summary>
+        VisitNotSaved,
     }
 
     /// <summary>A World or character was not opened or not saved, for a reason the player must be told.</summary>

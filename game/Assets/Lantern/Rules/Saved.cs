@@ -73,6 +73,7 @@ namespace Lantern.Rules
     {
         public readonly World World;
         internal readonly PackedWorld Packed;
+        public readonly Visits Visits = new Visits();
 
         public SavedWorld(Guid id, string name, World world, long secondsPlayed = 0) : base(id, name, secondsPlayed)
         {
@@ -94,6 +95,10 @@ namespace Lantern.Rules
 
         public SavedCharacter(Guid id, string name, Bag bag, long secondsPlayed = 0) : base(id, name, secondsPlayed) =>
             Bag = bag ?? throw new ArgumentNullException(nameof(bag));
+
+        public Guid Visit => throw new NotImplementedException();
+        public void StartVisit(Guid visit, byte[] asTheHostHasIt) => throw new NotImplementedException();
+        public void VisitIsSaved(Guid visit) => throw new NotImplementedException();
 
         /// <summary>The character as bytes, for the Host of the World they are going to.</summary>
         public byte[] Pack() => SaveFile.Write(this, SaveFile.BodyOf(this), Number, default);

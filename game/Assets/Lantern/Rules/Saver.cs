@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Lantern.Rules
@@ -10,6 +11,12 @@ namespace Lantern.Rules
 
         /// <summary>Why it failed, or null: a SaveRefusedException, or the disk's IOException or UnauthorizedAccessException.</summary>
         public Exception Wrong { get; internal set; }
+
+        /// <summary>
+        /// The visits that are on the disk with the World now. Tell each of these Guests: their PC may save the
+        /// character from now on. It can hold some even if Wrong says that something failed after the World.
+        /// </summary>
+        public IReadOnlyCollection<Guid> VisitsSaved { get; internal set; } = Array.Empty<Guid>();
     }
 
     /// <summary>

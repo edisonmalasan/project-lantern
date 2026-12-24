@@ -85,7 +85,9 @@ namespace Lantern.Tests.Rules
                 SavedCharacter character = i == 1 ? new SavedCharacter(id, "Wren", new Bag()) : saves.OpenCharacter(id).It;
                 Assert.AreEqual(i - 1, character.SecondsPlayed);
                 character.SecondsPlayed = i;
-                saves.Save(character, new SavedWorld(id, "Old Harbour", new World(70, 40)), Evening);
+                var world = new SavedWorld(id, "Old Harbour", new World(70, 40));
+                world.Visits.Enter(character, Guid.NewGuid());
+                saves.Save(character, world, Evening);
                 // The World is made anew each time.
                 foreach (string file in Directory.GetFiles(path, "*.world*"))
                     File.Delete(file);
