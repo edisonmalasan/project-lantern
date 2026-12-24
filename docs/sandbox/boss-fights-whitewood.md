@@ -8,7 +8,7 @@ About 350 health, the same for one player and for four. Step 2.
 
 **The fight in one sentence:** it plays you a tune with falling icicles, and if you play it back, it holds still and listens.
 
-**Why it does that:** it has rung for a hundred years and nobody has ever answered.
+**Why it does that:** the whole wood sleeps, and this one piece cannot. It has rung for company for a hundred years, and nobody has ever answered.
 
 **Its place.** By the frozen waterfall: 40 columns of level snow, 2 deep, ice under it. The wood is a plate of ground, 12 wide and 3 thick, and stands 5 above the snow on its roots. On top thirty small firs and the hut. If nobody who stands is within 40 for 10 s, it sits down in its old place, with full health.
 
