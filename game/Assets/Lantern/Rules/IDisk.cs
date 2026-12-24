@@ -25,5 +25,15 @@ namespace Lantern.Rules
         /// happened, until the next Write is done.
         /// </summary>
         void Move(string from, string to);
+
+        /// <summary>
+        /// Holds a file open, and makes it if there is none, so that no other program can hold it. False if another one
+        /// does. The file itself means nothing: it may lie there for ever. Windows lets go when the program ends, also
+        /// after a crash. Whoever holds it already may ask again. Others can read and copy it.
+        /// </summary>
+        bool Hold(string name);
+
+        /// <summary>Does nothing if this program does not hold it.</summary>
+        void LetGo(string name);
     }
 }

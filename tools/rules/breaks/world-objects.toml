@@ -431,8 +431,8 @@ new = ''
 [[break]]
 name = "daylight is born in glass"
 file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'if (open && block.Wall'
-new = 'if ((open || block.Kind == BlockKind.Glass) && block.Wall'
+old = 'daylight = open && block.Wall'
+new = 'daylight = (open || block.Kind == BlockKind.Glass) && block.Wall'
 
 [[break]]
 name = "glass places nothing"

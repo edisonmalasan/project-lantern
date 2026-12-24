@@ -27,9 +27,9 @@ namespace Lantern.Rules
         private sealed class Stay
         {
             public Guid Visit, Before;
-            /// <summary>While they are here. Null after they left.</summary>
-            public SavedCharacter Here;
-            /// <summary>How they were when they left.</summary>
+            /// <summary>Who came. Null if that was before the World was opened.</summary>
+            public SavedCharacter Who;
+            /// <summary>How they were when they left. Null while they are here.</summary>
             public byte[] Left;
         }
 
@@ -49,10 +49,12 @@ namespace Lantern.Rules
                 throw new ArgumentException("Every visit needs a new id.", nameof(visit));
 
             var entered = Entered.AsBrought;
+            if (IsHere(character.Id))
+                return Entered.AlreadyHere;
+            if (character.Coming != Guid.Empty || character.In != null && character.In != this)
+                throw new InvalidOperationException("Their last visit is not saved. Wait for that save, or open their file again.");
             if (stays.TryGetValue(character.Id, out Stay last))
             {
-                if (last.Here != null)
-                    return Entered.AlreadyHere;
                 SavedCharacter kept = SavedCharacter.Visitor(last.Left);
                 character.Learn(kept);
                 if (character.Visit == last.Visit || character.Visit == last.Before)
@@ -61,34 +63,49 @@ namespace Lantern.Rules
                     entered = Entered.AsKept;
                 }
             }
-            stays[character.Id] = new Stay { Visit = visit, Before = character.Visit, Here = character };
+            stays[character.Id] = new Stay { Visit = visit, Before = character.Visit, Who = character };
             character.Coming = visit;
+            character.In = this;
             return entered;
         }
 
-        public bool IsHere(Guid character) => stays.TryGetValue(character, out Stay stay) && stay.Here != null;
+        public bool IsHere(Guid character) => stays.TryGetValue(character, out Stay stay) && stay.Left == null;
 
-        /// <summary>They left, or their connection broke. The World keeps them as they are now.</summary>
+        /// <summary>
+        /// They left, or their connection broke. The World keeps them as they are now. The Host's own character can
+        /// still be saved with it, before or after, and again if that fails; until it is, they enter no other World.
+        /// </summary>
         public void Leave(Guid character)
         {
             if (!IsHere(character))
                 throw new ArgumentException("They are not here.", nameof(character));
             Stay stay = stays[character];
-            stay.Left = stay.Here.PackAsItIs();
-            stay.Here = null;
+            stay.Left = stay.Who.PackAsItIs();
         }
 
-        /// <summary>Whether it is this very one, and not another copy of the same character.</summary>
-        internal bool Holds(SavedCharacter character) => stays.TryGetValue(character.Id, out Stay stay) && stay.Here == character;
+        /// <summary>
+        /// Whether this very one, and not another copy of the same character, is here or was nowhere else since.
+        /// </summary>
+        internal bool Holds(SavedCharacter character) => stays.TryGetValue(character.Id, out Stay stay) && stay.Who == character && stay.Visit == character.Latest;
 
         internal Guid[] Ids() => stays.Values.Select(stay => stay.Visit).ToArray();
 
-        /// <summary>The World with these visits is on the disk.</summary>
-        internal void WereSaved(IEnumerable<Guid> visits)
+        /// <summary>The visits that are over.</summary>
+        internal Guid[] WhoLeft() => stays.Values.Where(stay => stay.Left != null).Select(stay => stay.Visit).ToArray();
+
+        /// <summary>
+        /// The World with these visits is on the disk, and those in whoLeft were over in it. Who left while it was
+        /// written hears of it too.
+        /// </summary>
+        internal void WereSaved(Guid[] visits, Guid[] whoLeft)
         {
-            foreach (Guid visit in visits)
-                foreach (Stay stay in stays.Values)
-                    stay.Here?.VisitIsSaved(visit);
+            foreach (Stay stay in stays.Values.Where(stay => stay.Who != null))
+            {
+                if (visits.Contains(stay.Visit))
+                    stay.Who.VisitIsSaved(stay.Visit);
+                if (whoLeft.Contains(stay.Visit) && stay.Who.In == this)
+                    stay.Who.In = null;
+            }
         }
 
         /// <summary>As it is now.</summary>
@@ -101,7 +118,7 @@ namespace Lantern.Rules
             {
                 writer.Write(stay.Visit.ToByteArray());
                 writer.Write(stay.Before.ToByteArray());
-                SaveFile.WritePart(writer, stay.Here?.PackAsItIs() ?? stay.Left);
+                SaveFile.WritePart(writer, stay.Left ?? stay.Who.PackAsItIs());
             }
             return bytes.ToArray();
         }

@@ -156,12 +156,6 @@ old = '|| glows > 0 ? Air : Solid'
 new = '? Air : Solid'
 
 [[break]]
-name = "Glass lets light through"
-file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'block.Kind == BlockKind.Glass || '
-new = ''
-
-[[break]]
 name = "daylight is born only in open air"
 file = "game/Assets/Lantern/Rules/Light.cs"
 old = 'daylight = open && block.Wall'

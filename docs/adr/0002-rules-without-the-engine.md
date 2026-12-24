@@ -40,6 +40,8 @@ A packed Chunk has six bytes for each Block: kind 2, wall 2, shape 1, marks 1. F
 
 A save is written beside the old one, forced onto the disk and read back before it takes its place. **We rely on this:** a file is on the disk after `Flush(true)`; and once a later file is, the moves before it are too. **We do not rely on this:** that a move happens whole or not at all (Windows does not promise it), or that a file that was cut off can be told by its length. No test here can cut the real power, and a disk that says "written" too early can break any of it. The backups are for that.
 
+**Open in one program only.** Whoever opens a World or character holds a small `.lock` file open until `Saves.Close` or the end of the program. A second copy of the game is refused when it opens, not when it saves. What counts is that a program **holds** the file, not that it is there: Windows closes it however a program ends, so a crash or a power cut shuts nobody out. Others may read it, so copies and backups work. It keeps out programs on this PC. Two PCs that share a folder, by a cloud for example, are still caught only at saving.
+
 ## How a visit ends
 
 Two PCs hold a copy of a visiting character, and either may crash. The rule: **the bag that fits the World counts, as long as the character has not been in another World since** (`Visits`).

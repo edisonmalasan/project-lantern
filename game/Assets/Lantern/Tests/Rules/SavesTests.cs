@@ -276,7 +276,7 @@ namespace Lantern.Tests.Rules
                 var alone = new PretendDisk(new Dictionary<string, byte[]> { [Main] = disk.Files[Main + ending] });
                 Assert.AreEqual(seconds, new Saves(alone).OpenCharacter(Id).It.SecondsPlayed, ending);
             }
-            Assert.AreEqual(6, disk.Files.Count, "These, and .done.");
+            CollectionAssert.AreEquivalent(new[] { "", ".bak", ".old1", ".old2", ".old3", ".done", ".lock" }.Select(ending => Main + ending), disk.Files.Keys);
         }
 
         [Test]

@@ -1,6 +1,6 @@
 # Saving and opening Worlds and characters (#42). How this works: tools/break_rules.py
+# Not here, because only Windows can show it: how Folder holds a lock and waits for a virus scanner. folder-windows.toml
 # Not here, because no test can see it: Flush(flushToDisk: true) in Folder. Only a real power cut would show it.
-# Nor the waiting for a virus scanner: only Windows refuses a held file, and this list runs on Linux.
 # A part of negative length has no rule of its own: reading it fails, and what cannot be read is damaged.
 
 [[break]]
@@ -221,10 +221,12 @@ new = 'if (false)'
 [[break]]
 name = "Saves: nothing to save is a mistake"
 file = "game/Assets/Lantern/Rules/Saves.cs"
-old = '''            if (it == null)
+old = '''            RefuseWhileInUse();
+            if (it == null)
                 throw new ArgumentNullException(nameof(it));
 '''
-new = ''
+new = '''            RefuseWhileInUse();
+'''
 
 [[break]]
 name = "Saves: the character is not saved without the World"
@@ -642,3 +644,95 @@ name = "Folder: waits for a file that is not there for a moment"
 file = "game/Assets/Lantern/Rules/Folder.cs"
 old = 'when (left > 0 && wrong is IOException or UnauthorizedAccessException)'
 new = 'when (left > 0 && wrong is IOException or UnauthorizedAccessException && !(wrong is FileNotFoundException))'
+
+[[break]]
+name = "Saves: a lock is asked for"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '            if (!disk.Hold(name + Lock))'
+new = '            if (!disk.Hold(name + Lock) && false)'
+
+[[break]]
+name = "Saves: when opening"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'return Holding(name, () => Read<T>(Look(name, id, kind)));'
+new = 'return Read<T>(Look(name, id, kind));'
+
+[[break]]
+name = "Saves: when saving"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'Holding(name, () => WriteDown(it, kind, name, body, now));'
+new = 'WriteDown(it, kind, name, body, now);'
+
+[[break]]
+name = "Saves: each has its own lock"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'disk.Hold(name + Lock)'
+new = 'disk.Hold(Lock)'
+
+[[break]]
+name = "Saves: closing lets go"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '                disk.LetGo(name + Lock);'
+new = '                return;'
+
+[[break]]
+name = "Saves: closed is forgotten here too"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (open.Remove(name))'
+new = 'if (open.Contains(name))'
+
+[[break]]
+name = "Saves: nothing is closed during a save"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            RefuseWhileInUse();
+            LetGo('''
+new = '            LetGo('
+
+[[break]]
+name = "Saves: closing nothing is a mistake"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''                throw new ArgumentNullException(nameof(it));
+            RefuseWhileInUse();
+            LetGo'''
+new = '''                return;
+            RefuseWhileInUse();
+            LetGo'''
+
+[[break]]
+name = "Saves: what cannot be opened or saved is not held"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''                LetGo(name);
+                throw;'''
+new = '                throw;'
+
+[[break]]
+name = "Saves: unless it was open before"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = '''            if (open.Contains(name))
+                return what();
+'''
+new = ''
+
+[[break]]
+name = "Saves: what is not there gets no lock"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'if (!Ids(kind).Contains(id))'
+new = 'if (false)'
+
+[[break]]
+name = "Folder: what cannot be made is not held by another"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = 'when ((wrong.HResult & 0xFFFF) == SharingViolation)'
+new = 'when (wrong != null)'
+
+[[break]]
+name = "Saves: a save that fails lets go too"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'Holding(name, () => WriteDown(it, kind, name, body, now));'
+new = 'Holding(name, () => true); WriteDown(it, kind, name, body, now);'
+
+[[break]]
+name = "Folder: nothing is written when it is over"
+file = "game/Assets/Lantern/Rules/Folder.cs"
+old = 'isOver ? throw new ObjectDisposedException(nameof(Folder)) : '
+new = ''
