@@ -136,6 +136,10 @@ namespace Lantern.Tests.Rules
             world.Loose.Add(new Stack(Hand, 1), new Spot(5, 99));
             LooseItems opened = Open(FileOf(world)).Loose;
             Assert.AreEqual((spot, new Spot(5, 34)), (opened.At(1), opened.At(2)));
+
+            // Now the only room is where a Platform is.
+            world.World[spot] = new Block(BlockKind.Timber, BlockShape.Platform);
+            Assert.AreEqual(spot, Open(FileOf(world)).Loose.At(2));
         }
 
         /// <summary>A file that somebody made to stop the game: the largest World, one free Spot, and things far from it.</summary>

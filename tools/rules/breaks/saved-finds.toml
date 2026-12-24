@@ -564,9 +564,9 @@ new = ''
 
 [[break]]
 name = "a Platform pushes things away"
-file = "game/Assets/Lantern/Rules/LooseItems.cs"
-old = 'world[loose.Spot].IsSolid'
-new = 'world[loose.Spot].Kind != BlockKind.None'
+file = "game/Assets/Lantern/Rules/FreeSpots.cs"
+old = '!world[SpotAt(i)].IsSolid'
+new = 'world[SpotAt(i)].Kind == BlockKind.None'
 
 [[break]]
 name = "the search begins at some free ones only"

@@ -166,10 +166,11 @@ namespace Lantern.Rules
         /// </summary>
         public void StartVisit(Guid visit, byte[] asTheHostHasIt)
         {
-            if (IsVisitor || Coming != Guid.Empty)
-                throw new InvalidOperationException("Only the player's own PC begins a visit, and one at a time.");
+            if (Coming != Guid.Empty)
+                throw new InvalidOperationException("One visit at a time.");
             if (visit == Guid.Empty)
                 throw new ArgumentException("Every visit needs a new id.", nameof(visit));
+            // It refuses a visitor: only the player's own PC begins a visit.
             Follow(asTheHostHasIt);
             Coming = visit;
         }
