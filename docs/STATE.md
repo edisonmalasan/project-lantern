@@ -12,7 +12,7 @@ It carries on the goal of 2026-12-23. What that one added still holds: QA tests,
 
 ## Where we are
 
-As of **2026-12-24, 18:55**. The branch everybody works from is `next-playtest`.
+As of **2026-12-24, 19:00**. The branch everybody works from is `next-playtest`.
 
 - **Step 0, the fight:** built. Its last full run in Unity was cut off by a crash ([#13](https://github.com/edisonmalasan/project-lantern/issues/13)).
 - **Step 1, the first World ([#37](https://github.com/edisonmalasan/project-lantern/issues/37)):** its rules are written and tested without Unity, one ticket after the other. **Nothing of step 1 has run in Unity yet.**
@@ -30,16 +30,17 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #51 saving finds, coins, a boss's gifts, what a Thief holds | Gameplay Programmer | `feat/saved-finds` 2e9fe21 | QA passed. Merge when its ten lists are counted and nothing is missed. File version 4 |
 | #47 falling and getting up in a dug World | Gameplay Programmer | | Just started |
 | #55 finding each other: arrows, pings, lists | Extra worker, Mobs | `feat/find-each-other` 1d93122 | QA passed. Merge when run 51561394850 is counted and nothing is missed |
-| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. Being mended. Goes in after #53; run 51565419379 to be counted |
-| #56 Walking Kettle | Extra worker, weapons | `feat/weapon-rules-4` | Just started |
+| #54 Grumpy Box, Doorknocker | Extra worker, weapons | `feat/weapon-rules-3` | QA failed it: a box can fire without its tune, its sulk is forgotten when it is taken up, it lands on loose Blocks. The mend, `fix/box-notes`, starts at 20:32: the worker's account is at its limit. Goes in after #53; run 51565419379 to be counted |
+| #56 Walking Kettle | Extra worker, weapons | `feat/weapon-rules-4` | After the mend of #54 |
 | #61 what Host and Guest tell each other about the World | Lead Programmer | `feat/world-messages` | Tests written, code half in |
+| Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | After `fix/find-each-other-notes` |
 
 ### Next, in this order
 
 1. The three small notes of QA on #50, and those on #55, each in a branch of its own (`fix/hush-notes`, `fix/find-each-other-notes`).
 2. Enough for four players ([#62](https://github.com/edisonmalasan/project-lantern/issues/62), after #51).
 3. After #61: the same messages for Mobs, the thread, weapons and Old Hush ([#63](https://github.com/edisonmalasan/project-lantern/issues/63)).
-4. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Its open questions are with their owners; GitHub tickets are opened when they are answered.
+4. **Step 2, rules only,** when the tickets above are taken: [the draft of its spec and tickets](sandbox/step-2.md). Its open questions are with the Game Designer (from 20:32) and the Writer (Q17); GitHub tickets are opened when they are answered.
 5. **As soon as Unity can run:** step 0's full run and zip (#13), then joining step 1 to the game, ticket by ticket, from #38 on. The Art Director then needs pictures lit, in the Dim and with no lamp.
 
 ## What only the user can do
