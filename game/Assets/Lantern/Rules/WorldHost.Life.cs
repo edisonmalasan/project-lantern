@@ -50,6 +50,9 @@ namespace Lantern.Rules
             return light;
         }
 
+        /// <summary>This player eats something that gives so much health. How much it was: nothing for whoever has fallen.</summary>
+        public int GiveHealth(int player, int many) => 0;
+
         // ---- What they ask for
 
         private void BeHit(Asked asked, HurtBy by, double struck)

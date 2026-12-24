@@ -227,6 +227,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void FoodGivesHealthButNeverMoreThanTheyMayHave()
+        {
+            Vitals one = With(50);
+            Assert.AreEqual((10, 60), (one.AddHealth(10), one.Health));
+            Assert.AreEqual((0, 60), (one.AddHealth(-5), one.Health), "it hurts nobody");
+            Assert.AreEqual((40, 100), (one.AddHealth(int.MaxValue), one.Health));
+            Assert.AreEqual((0, 100), (one.AddHealth(10), one.Health));
+        }
+
+        [Test]
+        public void FoodDoesNothingForSomebodyWithoutHealth([Values] bool asGhost)
+        {
+            Vitals one = With(0);
+            Assert.AreEqual((0, 0), (one.AddHealth(10), one.Health), "they fall in this step");
+            Assert.IsTrue(one.Falls(asGhost, 10));
+            Assert.AreEqual((0, 0), (one.AddHealth(10), one.Health));
+        }
+
+        [Test]
+        public void AHealGoesOnWhileTheyEatAndCostsNothingIfTheyAreWholeByThen([Values(10, 15)] int food)
+        {
+            Vitals one = With(85, 3);
+            Assert.IsTrue(one.StartHeal(10));
+            Assert.AreEqual(food, one.AddHealth(food));
+            Assert.IsTrue(one.IsHealing);
+            one.Tend(11);
+            Assert.AreEqual((100, food == 10 ? 0 : 3, false), (one.Health, one.Light, one.IsHealing));
+        }
+
+        [Test]
         public void ASpareFlameGivesWhatIsNewOfFullHealth()
         {
             Vitals one = With(50);
@@ -253,7 +283,7 @@ namespace Lantern.Tests.Rules
             {
                 now += random.NextDouble() * 0.4;
                 int light = one.Light;
-                switch (random.Next(9))
+                switch (random.Next(10))
                 {
                     case 0: case 1:
                         if (one.Hurt(random.Next(40), now) && one.Health == 0)
@@ -265,6 +295,7 @@ namespace Lantern.Tests.Rules
                     case 5: if (random.Next(5) == 0) one.Wakes(now); break;
                     case 6: if (random.Next(20) == 0) one.GoesToItsLamp(now); break;
                     case 7: one.AddLight(1); break;
+                    case 8: one.AddHealth(random.Next(-3, 6)); break;
                     default: one.Tend(now); break;
                 }
                 heals += one.Light < light ? 1 : 0;
