@@ -261,7 +261,7 @@ The maker sets **44 in a Small World**, in its **step 27** (after the small Biom
 - A statue can be picked up and carried home. So what is found is all there is in that World.
 - **Check C54:** 12, 16, 8 and 8, each reached with a round trip.
 
-**In a World made before step 7a** there are none, because a World is never made again. There Click sells Heart and Light statues for 40 M each and Nibble sells nests for 10 M ([decision 50](../decisions.md)), never more than the table above has: [prices and limits](crafting-and-home.md#who-sells-what-steps-5-to-8). Mob statues are not sold.
+**In a World made before step 7a** there are none, because a World is never made again. There Click sells Heart and Light statues for 40 M each and Nibble sells nests for 10 M ([decision 50](../decisions.md)), never more than the table above has: [prices and limits](crafting-and-home.md#who-sells-what-steps-5-to-8). Click also sells **Mob statues** for 40 M each, 16 at most, but only of an ordinary Mob whose page in your notebook is full ([decision 52](../decisions.md)).
 
 ## What the maker cannot do yet
 
