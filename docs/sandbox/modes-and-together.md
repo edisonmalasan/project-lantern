@@ -105,7 +105,9 @@ What each switch does exactly, with a test: [the switches, finished](filling-gap
 | **Everybody, in a boss fight** | The same for all, together. The line says how close it was | 3 seconds (as built today) |
 | **Everybody, elsewhere** | Each to their own last lamp | 3 seconds |
 
-- **Getting up:** two fifths of your health, and 2 seconds in which nothing hurts you, as today. **At a lamp:** full health, and at least Light for one heal.
+- **Getting up:** two fifths of your health, and 2 seconds in which nothing hurts you, as today. They keep the Light they had. **At a lamp:** full health, and at least 3 Light, enough for one heal: whoever had more keeps it, whoever had less has 3.
+- **Coming into a World is like waking at a lamp:** full health and 3 Light. Neither is saved, not with the character and not with the World.
+- **Whoever leaves and comes back while the World is still open** has the health and Light they left with, also after a lost connection. The Host remembers both for each character until the World closes, and writes them into no file. So nobody loses Light to a bad connection, and nobody leaves to be healed. Whoever left as a fallen player or a Ghost wakes at their lamp by the rule above.
 - **Your last lamp** is the lit lamp or bed you touched last. If it is gone, the one before it. The first lamp of a World cannot be removed.
 - **The Latchkey**, an Accessory from Nobody Home, changes only what you do on purpose: hold Heal for 3 seconds, and you go to **your own bed**, whichever lamp you touched last. It changes nothing about falling: you still wake at your last lamp. Your own bed is the last one you slept in. Without one, hold Heal goes to your last lamp as usual.
 

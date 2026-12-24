@@ -67,7 +67,7 @@ In other lands other gardens are in it: a frozen pond, a cactus bed, a shelf of 
 | **Changes** | *Angry:* **two small birds fly up out of the nest in its oak. That is the sign,** before the head goes down. *Hurt:* sods fall off, the oak leans further. *Beaten:* it lies down with a sigh and is a hill; a daisy opens on it. Where it lay a sapling stays, 1 in 3 |
 | **Joke** | On its back stands a tiny bench with a view |
 
-**Changed rule:** every run into something solid shakes 2 to 4 acorns from **its own** oak, the first two times. No tree is needed and no tree has to remember its day. Instead of wool it leaves **moss wool,** for the same recipes. It needs 3 Blocks of height with its tree, so it stays above ground.
+**Changed rule:** every run into something solid shakes 2 to 4 acorns from **its own** oak, the first two times. No tree is needed and no tree has to remember its day. Instead of wool it leaves **moss wool,** for the same recipes. It needs 4 rows of height with its tree, so it stays above ground, or in a cave as high as that.
 
 ### Crowcoat
 
