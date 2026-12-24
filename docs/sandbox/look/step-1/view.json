@@ -1,0 +1,61 @@
+[
+ {
+  "name": "sky",
+  "follows": 1,
+  "wide": 25,
+  "high": 14,
+  "size": [
+   4,
+   512
+  ]
+ },
+ {
+  "name": "city-far",
+  "follows": 0.85,
+  "wide": 40,
+  "high": 9,
+  "per": 48,
+  "below": 1,
+  "soft": 0.036,
+  "repeats": true
+ },
+ {
+  "name": "city",
+  "follows": 0.7,
+  "wide": 48,
+  "high": 11,
+  "per": 64,
+  "below": 4,
+  "soft": 0.028,
+  "repeats": true
+ },
+ {
+  "name": "city-lights",
+  "follows": 0.7,
+  "wide": 48,
+  "high": 11,
+  "per": 32,
+  "below": 4,
+  "repeats": true
+ },
+ {
+  "name": "roofs",
+  "follows": 0.45,
+  "wide": 64,
+  "high": 6,
+  "per": 64,
+  "below": 2,
+  "soft": 0.026,
+  "repeats": true
+ },
+ {
+  "name": "mist",
+  "follows": null,
+  "wide": 25,
+  "high": 8,
+  "size": [
+   4,
+   256
+  ]
+ }
+]

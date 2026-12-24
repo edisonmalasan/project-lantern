@@ -22,10 +22,10 @@ const FAR = [light('#2d4d56'), light('#3a626b')]; // The far cave behind a hole,
 const sheets = new Map(), edgeSheet = kind => { if (!sheets.has(kind)) { const file = join(here, 'edge-' + kind); sheets.set(kind, { lines: open(file + '.png'), mask: readPng(file + '-mask.png'), parts: Object.fromEntries(JSON.parse(readFileSync(file + '.json', 'utf8')).parts.map(p => [p.name, p])) }); } return sheets.get(kind); };
 
 export class Scene {
-  /** rows: a map, one letter for a Block, '.' the back wall, ',' boards of a house, ' ' nothing. lamps: [{ at: [x, y], reach, much, colour }]. slopes: [[x, y, corner that is solid]]. */
-  constructor(rows, { lamps = [], inside = 3.2, slopes = [] } = {}) {
+  /** rows: a map, one letter for a Block, '.' the back wall, ',' boards of a house, ' ' a torn hole, '~' the open sky. view: what is seen there, a function of the place that fills a colour. day: the light of the sky. lamps: [{ at: [x, y], reach, much, colour }]. slopes: [[x, y, corner that is solid]]. */
+  constructor(rows, { lamps = [], inside = 3.2, slopes = [], view = null, day = [0, 0, 0] } = {}) {
     const wide = rows[0].length * B, high = rows.length * B;
-    Object.assign(this, { rows, lamps, inside, slopes, wide, high, rgb: new Float32Array(wide * high * 3), lit: new Float32Array(wide * high * 3), paper: { B, W: wide, H: high } });
+    Object.assign(this, { rows, lamps, inside, slopes, view, day, wide, high, rgb: new Float32Array(wide * high * 3), lit: new Float32Array(wide * high * 3), paper: { B, W: wide, H: high } });
     const at = (x, y) => rows[clamp(y, 0, rows.length - 1)][clamp(x, 0, rows[0].length - 1)]; this.at = at;
     Object.assign(this, layOn(this, this.paper));
     this.soft = (x, y, r, c, a) => { for (let j = Math.max(0, Math.floor((y - r) * B)); j < Math.min(high, (y + r) * B); j++) for (let i = Math.max(0, Math.floor((x - r) * B)); i < Math.min(wide, (x + r) * B); i++) { const d = Math.hypot((i + 0.5) / B - x, (j + 0.5) / B - y) / r; if (d < 1) this.add(j * wide + i, c, (1 - d) ** 2 * (1 + d) * a); } };
@@ -35,7 +35,7 @@ export class Scene {
   add(i, c, a) { for (let k = 0; k < 3; k++) this.rgb[i * 3 + k] += c[k] * a; }
   /** The light at a pixel, without what stands in its way. */
   light(x, y, out) {
-    out[0] = out[1] = out[2] = 0;
+    for (let k = 0; k < 3; k++) out[k] = this.day[k];
     for (const l of this.lamps) { const d = Math.hypot(x - l.at[0], y - l.at[1]) / l.reach; if (d >= 1) continue; const f = l.much * (1 - d * d) ** 2 / (1 + (d / 0.42) ** 2); for (let k = 0; k < 3; k++) out[k] += f * l.colour[k]; }
     return out;
   }
@@ -83,8 +83,8 @@ export class Scene {
     const trim = new Float32Array(wallLines.length ? wide * high * 4 : 0); for (const [name, x, y] of wallLines) stampBlock('wall', name, x, y, (i, px, py, sx, sy, e) => { e.lines.at(sx, sy, u); const a = u[3]; for (let k = 0; k < 3; k++) trim[i * 4 + k] += (u[k] - trim[i * 4 + k]) * a; trim[i * 4 + 3] += (1 - trim[i * 4 + 3]) * a; });
     for (let y = 0; y < high; y++) for (let x = 0; x < wide; x++) {
       const i = y * wide + x, p = (x + 0.5) / B, v = (y + 0.5) / B, behind = this.at(Math.floor(p), Math.floor(v)), body = much[i]; this.light(p, v, l); lit.set(l, i * 3);
-      if (torn && body < 1) for (let k = 0; k < 3; k++) rgb[i * 3 + k] = mix(FAR[0][k], FAR[1][k], smooth(1, 7, v)) * (1 - body);
-      if (hole[i] > 0 && body < 1) { drawing(behind === ',' ? 'wall-built' : 'wall').at(x % side, y % side, c); const shade = mix(1, 0.26, smooth(0.02, 0.52, shadow(x, y))); const t = trim.length ? trim[i * 4 + 3] : 0; for (let k = 0; k < 3; k++) { if (t) c[k] = mix(c[k], trim[i * 4 + k] / t, t); rgb[i * 3 + k] = mix(rgb[i * 3 + k], (c[k] * shade * (DARK[k] * 11 + l[k] * 2) + l[k] * 0.016) * (1 - body), hole[i]); } }
+      if (behind === '~') { if (body < 1 && this.view) { this.view(p, v, c); for (let k = 0; k < 3; k++) rgb[i * 3 + k] = c[k] * (1 - body); } } else if (torn && body < 1) for (let k = 0; k < 3; k++) rgb[i * 3 + k] = mix(FAR[0][k], FAR[1][k], smooth(1, 7, v)) * (1 - body);
+      if (behind !== '~' && hole[i] > 0 && body < 1) { drawing(behind === ',' ? 'wall-built' : 'wall').at(x % side, y % side, c); const shade = mix(1, 0.26, smooth(0.02, 0.52, shadow(x, y))); const t = trim.length ? trim[i * 4 + 3] : 0; for (let k = 0; k < 3; k++) { if (t) c[k] = mix(c[k], trim[i * 4 + k] / t, t); rgb[i * 3 + k] = mix(rgb[i * 3 + k], (c[k] * shade * (DARK[k] * 11 + l[k] * 2) + l[k] * 0.016) * (1 - body), hole[i]); } }
       if (body > 0) { const deep = smooth(0.5, this.inside, this.far(p, v)), dark = soft[i] ? PLAIN : DARK; for (let k = 0; k < 3; k++) rgb[i * 3 + k] += mix(paint[i * 3 + k] / body * (dark[k] * 11 + l[k] * 3.4), INK[k], deep) * body; }
     }
   }
