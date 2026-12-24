@@ -48,6 +48,17 @@ namespace Lantern.Rules
 
         public bool Has(Chunk chunk) => arrived.Contains(chunk);
 
+        /// <summary>Whether all of this rectangle that lies in the World has arrived.</summary>
+        internal bool Has(Area area)
+        {
+            Chunk first = Chunk.Of(new Spot(area.X, area.Y)), last = Chunk.Of(new Spot(area.Right, area.Top));
+            for (int x = first.X; x <= last.X; x++)
+                for (int y = first.Y; y <= last.Y; y++)
+                    if (IsMissing(new Chunk(x, y)))
+                        return false;
+            return true;
+        }
+
         /// <summary>
         /// Whether all the ground this body is in has arrived. Ask before somebody is put somewhere at once: joining,
         /// waking at a lamp, the Long Thread. Never for a body whose place or size is no number.

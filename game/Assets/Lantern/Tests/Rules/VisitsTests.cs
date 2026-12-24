@@ -265,9 +265,10 @@ namespace Lantern.Tests.Rules
             var disk = new PretendDisk();
             new Saves(disk).Save(harbour, Evening);
             string name = harbour.Id.ToString("N") + ".world";
-            // Behind the visits: the sky from row 0, no objects, no Plan, no finds, nothing loose and no last lamps, all three with their length.
+            // Behind the visits: the sky from row 0, no objects, no Plan, no finds, nothing loose and no last lamps, all
+            // three with their length, and the ground from row 0 with no fixed places.
             byte[] end = new byte[2 + 4 + 1].Concat(new[] { new WorldFinds().Pack(), new LooseItems().Pack(), new LastLamps().Pack() }
-                .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part))).ToArray();
+                .SelectMany(part => BitConverter.GetBytes(part.Length).Concat(part))).Concat(new byte[3]).ToArray();
             byte[] whole = disk.Files[name].Take(disk.Files[name].Length - 4 - end.Length).ToArray();
             // Two ids, how long the packed character is, and the character.
             byte[] entry = whole.Skip(whole.Length - 16 - 16 - 4 - visitor.Pack().Length).ToArray();

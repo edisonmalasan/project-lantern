@@ -56,19 +56,99 @@ namespace Lantern.Rules
                 : throw new ArgumentOutOfRangeException(nameof(value), value, $"The sky begins in a row from 0 to {Height}.");
         }
 
-        private const int FactsBytes = 6;
+        private int lowestGround;
+        private readonly List<FixedPlace> fixedPlaces = new List<FixedPlace>();
 
         /// <summary>
-        /// What a Guest must know of the World before its first Chunk: width, height and where the sky begins. The Host
-        /// sends it once to everybody who joins.
+        /// The lowest row in which one stands on dry ground, for LandTable: from here up is the surface. Not SkyFrom,
+        /// which the bed of a sea pulls down. The World maker sets it once, and it never changes once the World is open: a
+        /// Guest hears it only as they come in.
+        /// </summary>
+        public int LowestGround
+        {
+            get => lowestGround;
+            set => lowestGround = value >= 0 && value <= Height
+                ? value
+                : throw new ArgumentOutOfRangeException(nameof(value), value, $"The lowest ground is in a row from 0 to {Height}.");
+        }
+
+        /// <summary>The places whose land never changes. Like LowestGround they are set before anybody comes in.</summary>
+        public IReadOnlyList<FixedPlace> FixedPlaces => fixedPlaces;
+
+        /// <summary>For the World maker. Throws if it is not wholly in the World, or its land is not known.</summary>
+        public void Fix(LandKind land, Area area)
+        {
+            if (Width > 0)
+                return;
+            if (!LandTable.Real.Has(land))
+                throw new ArgumentOutOfRangeException(nameof(land), land, "There is no such land.");
+            if (area.Width < 1 || area.Height < 1 || area.X < 0 || area.Y < 0
+                || (long)area.X + area.Width > Width || (long)area.Y + area.Height > Height)
+                throw new ArgumentOutOfRangeException(nameof(area), area, "It is not in this World.");
+            if (fixedPlaces.Count == byte.MaxValue)
+                throw new InvalidOperationException("A World has at most 255 of them.");
+            fixedPlaces.Add(new FixedPlace(land, area));
+        }
+
+        /// <summary>For the World maker's first World and for every older one: all of it is the Sunk City.</summary>
+        internal void MakeAllSunkCity()
+        {
+            LowestGround = SkyFrom;
+            Fix(LandKind.SunkCity, new Area(0, 0, Width, Height));
+        }
+
+        /// <summary>The fixed place a Spot is in, or null. Of several the smallest; of equal ones the first.</summary>
+        internal FixedPlace? FixedPlaceAt(Spot spot)
+        {
+            FixedPlace? smallest = null;
+            foreach (FixedPlace place in fixedPlaces)
+                if (place.Area.Contains(spot) && (smallest == null || SizeOf(place.Area) < SizeOf(smallest.Value.Area)))
+                    smallest = place;
+            return smallest;
+        }
+
+        private static int SizeOf(Area area) => area.Width * area.Height;
+
+        /// <summary>LowestGround and the fixed places, the same for a file and for a Guest.</summary>
+        internal void WriteLands(BinaryWriter writer)
+        {
+            if (Width > 0)
+                return;
+            writer.Write((ushort)LowestGround);
+            writer.Write((byte)fixedPlaces.Count);
+            foreach (FixedPlace place in fixedPlaces)
+            {
+                writer.Write((byte)place.Land);
+                writer.Write((ushort)place.Area.X);
+                writer.Write((ushort)place.Area.Y);
+                writer.Write((ushort)place.Area.Width);
+                writer.Write((ushort)place.Area.Height);
+            }
+        }
+
+        /// <summary>Into a new World. What Fix refuses is refused here too, with an ArgumentException.</summary>
+        internal void ReadLands(BinaryReader reader)
+        {
+            if (Width > 0)
+                return;
+            LowestGround = reader.ReadUInt16();
+            for (int left = reader.ReadByte(); left > 0; left--)
+                Fix((LandKind)reader.ReadByte(), new Area(reader.ReadUInt16(), reader.ReadUInt16(), reader.ReadUInt16(), reader.ReadUInt16()));
+        }
+
+        /// <summary>
+        /// What a Guest must know of the World before its first Chunk: width, height, where the sky begins, the lowest
+        /// ground and the fixed places. The Host sends it once to everybody who joins.
         /// </summary>
         public byte[] PackFacts()
         {
-            var facts = new byte[FactsBytes];
-            BitConverter.GetBytes((ushort)Width).CopyTo(facts, 0);
-            BitConverter.GetBytes((ushort)Height).CopyTo(facts, 2);
-            BitConverter.GetBytes((ushort)SkyFrom).CopyTo(facts, 4);
-            return facts;
+            using var facts = new MemoryStream();
+            using var writer = new BinaryWriter(facts);
+            writer.Write((ushort)Width);
+            writer.Write((ushort)Height);
+            writer.Write((ushort)SkyFrom);
+            WriteLands(writer);
+            return facts.ToArray();
         }
 
         /// <summary>
@@ -79,12 +159,22 @@ namespace Lantern.Rules
         {
             if (facts == null)
                 throw new ArgumentNullException(nameof(facts));
-            if (facts.Length != FactsBytes)
-                throw new InvalidDataException($"The facts about a World are {FactsBytes} bytes, not {facts.Length}.");
-            int width = BitConverter.ToUInt16(facts, 0), height = BitConverter.ToUInt16(facts, 2), sky = BitConverter.ToUInt16(facts, 4);
-            if (!CanBe(width, height) || sky > height)
-                throw new InvalidDataException($"There is no World of {width} x {height} with the sky from row {sky}.");
-            return new World(width, height) { SkyFrom = sky };
+            using var reader = new BinaryReader(new MemoryStream(facts));
+            try
+            {
+                int width = reader.ReadUInt16(), height = reader.ReadUInt16(), sky = reader.ReadUInt16();
+                if (!CanBe(width, height))
+                    throw new InvalidDataException($"There is no World of {width} x {height}.");
+                var world = new World(width, height) { SkyFrom = sky };
+                world.ReadLands(reader);
+                if (reader.BaseStream.Position != facts.Length)
+                    throw new InvalidDataException("There is more behind the facts about a World.");
+                return world;
+            }
+            catch (Exception wrong) when (wrong is ArgumentException or EndOfStreamException)
+            {
+                throw new InvalidDataException("These are no facts about a World: " + wrong.Message, wrong);
+            }
         }
 
         /// <summary>Whether the constructor would take this size.</summary>

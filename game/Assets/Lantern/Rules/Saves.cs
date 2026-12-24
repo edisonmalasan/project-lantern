@@ -136,7 +136,7 @@ namespace Lantern.Rules
         /// 2 is shared: the Items of the first World (#45) and what the World maker brings (#46) both made it 2, and no
         /// player ever had either. Whoever is merged second keeps 2 and joins the lists in SavesTests.
         /// </summary>
-        public const ushort KnownKinds = 2;
+        public const ushort KnownKinds = 3;
 
         /// <summary>
         /// For the screen where a player chooses: every World on this disk, those of which only a copy is left too.
