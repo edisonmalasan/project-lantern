@@ -68,9 +68,9 @@ function springbow(p, h, k) { // The bow is the spring of a bed. With each click
 }
 const shaft = p => { bar(p, [[-0.25, 0], [0.18, 0]], 0.036, WOOD); for (const s of [-1, 1]) put(p, [[-0.27, s * 0.012], [-0.29, s * 0.075], [-0.19, s * 0.07], [-0.13, s * 0.012]], times(WAX, s < 0 ? 0.95 : 0.65), { rim: 0.5 }); };
 const bolt = p => { shaft(p); put(p, [[0.15, -0.06], [0.28, 0], [0.15, 0.06], [0.18, 0]], STEEL, { rim: 1 }); };
-function ropeBolt(p) { // The same bolt with a barbed hook for a tip. Its rope hangs from the shaft in loose loops.
-  for (const [w, d, k] of [[0.13, 0.16, 0.6], [0.09, 0.12, 0.85], [0.05, 0.08, 1.05]]) { const l = curve([[-0.02 - w, 0.0], [-0.03 - w, d * 0.6], [-0.02, d], [-0.01 + w, d * 0.6], [-0.02 + w, 0.0]], 6); p.lay(p.line(l, 0.04), INK, 0.75).lay(p.line(l, 0.026), times(LINEN, k)).lay(p.line(l.map(([x, y]) => [x - 0.004, y - 0.006]), 0.008), PALE, 0.5); }
-  shaft(p); for (const x of [-0.05, -0.015, 0.02]) bar(p, [[x - 0.006, -0.032], [x + 0.006, 0.034]], 0.03, LINEN, { rim: 0.5 }); put(p, [[0.17, -0.036], [0.35, 0], [0.17, 0.036]], STEEL, { rim: 1 }); for (const s of [-1, 1]) bar(p, curve([[0.29, s * 0.01], [0.26, s * 0.075], [0.18, s * 0.1]], 5), t => 0.034 * (1 - 0.5 * t), STEEL, { rim: 0.8 });
+function ropeBolt(p) { // As its icon: a straight bolt with an arrow's head, and its rope as one round coil that hangs from the shaft.
+  const y = 0.125, r = 0.1, ring = closed(oval(-0.02, y, r, r, 26)); p.lay(p.line(ring, 0.076), INK, 0.8).lay(p.line(ring, 0.054), times(LINEN, 0.9)).lay(p.line(closed(oval(-0.02, y, r, r, 26)), 0.01), INK, 0.55).lay(p.line(arc(-0.02, y, r + 0.017, r + 0.017, 0.48, 0.82), 0.012), PALE, 0.75);
+  shaft(p); put(p, [[0.13, -0.075], [0.33, 0], [0.13, 0.075], [0.17, 0]], STEEL, { rim: 1 }); bar(p, [[-0.028, -0.034], [-0.012, 0.05]], 0.046, LINEN, { rim: 0.6 });
 }
 
 // ---------------------------------------------------------------- Pocket Candle
@@ -85,16 +85,19 @@ const at0 = (pts, y) => pts.map(([u, v]) => [u, v + y]);
 function candleFlame(p, h, k) { p.lay(p.area(at0(tongue(k, 0.345, 0.092, 0.9), -0.014)), blend(WARM, CREAM, 0.55), 0.97).lay(p.area(at0(tongue(k, 0.33, 0.085, 0.58), -0.022)), [1, 1, 0.95]); }
 /** White, so that it takes any colour. */
 function candleFlameEdge(p, h, k) { p.lay(p.halo(0, -0.15, 0.15), [1, 1, 1], 0.32); p.lay(p.area(tongue(k, 0.36, 0.104, 1.07)), [1, 1, 1], 0.95); }
-/** The Big Spark rolls forward to the right: a round body of fire that is leading, and tongues that lick back and up from it. Their tips are sharp. */
-const MID = [0.14, 0.13], big = (k, q, more = 1) => {
-  const tips = k ? [[2.95, 1.6], [3.6, 1.7], [4.22, 1.88], [4.85, 1.42]] : [[2.8, 1.42], [3.42, 1.72], [4.05, 1.7], [4.7, 1.62]], r = 0.42 * q, on = (a, d) => [MID[0] + Math.cos(a) * r * d, MID[1] + Math.sin(a) * r * d], out = arc(...MID, r, r, -0.2, 0.38, 26);
-  tips.forEach(([a, d], n) => { const long = 1 + (d - 1) * more, from = n ? on((tips[n - 1][0] + a) / 2 - 0.05, 1.03) : on(2.42, 1), end = n < 3 ? on((a + tips[n + 1][0]) / 2 - 0.05, 1.03) : on(5.05, 1); out.push(...curve([from, on(a - 0.2, 1 + (long - 1) * 0.42), on(a, long)], 5), ...curve([on(a, long), on(a + 0.06, 1 + (long - 1) * 0.5), end], 5).slice(1)); }); return out;
+/** The Big Spark is the small flame grown large: one slender body that leans and streams back. Its tongues all run the same way: one long one, and three shorter ones that come off its sides. k: its two frames.
+ * a: how far along its axis, 0 in the hot middle, 1 at the longest tip. b: how far beside it, in Blocks, + is the front. */
+const HOT = [0.27, 0.43], AXIS = [-0.6, -1.13], LONG = Math.hypot(...AXIS), along = ([a, b]) => [HOT[0] + AXIS[0] * a - AXIS[1] / LONG * b, HOT[1] + AXIS[1] * a + AXIS[0] / LONG * b];
+const big = k => {
+  const s = k ? 1 : -1, legs = [
+    [[0, 0.225], [0.14, 0.24], [0.32, 0.2], [0.5, 0.2 + 0.02 * s], [0.68 + 0.04 * s, 0.25 + 0.03 * s]], [[0.68 + 0.04 * s, 0.25 + 0.03 * s], [0.54, 0.15], [0.42, 0.105]],
+    [[0.42, 0.105], [0.58, 0.085 + 0.02 * s], [0.78, 0.07 + 0.03 * s], [0.96, 0.02 - 0.05 * s]], [[0.96, 0.02 - 0.05 * s], [0.78, -0.02 + 0.02 * s], [0.6, -0.06], [0.47, -0.075]],
+    [[0.47, -0.075], [0.62, -0.12], [0.79 - 0.05 * s, -0.17 + 0.03 * s]], [[0.79 - 0.05 * s, -0.17 + 0.03 * s], [0.58, -0.205], [0.4, -0.2], [0.27, -0.175]],
+    [[0.27, -0.175], [0.37, -0.24], [0.5 + 0.04 * s, -0.33 - 0.02 * s]], [[0.5 + 0.04 * s, -0.33 - 0.02 * s], [0.3, -0.31], [0.12, -0.27], [0, -0.225]], Array.from({ length: 9 }, (_, n) => [-Math.sin(n / 8 * Math.PI) * 0.225 / LONG, -Math.cos(n / 8 * Math.PI) * 0.225])];
+  return legs.flatMap((l, n) => curve(l, 8).slice(n ? 1 : 0)).map(along);
 };
-function candleBig(p, h, k) {
-  p.lay(p.area(big(k, 0.88)), (x, y) => blend(WARM, times(WARM, 0.8), smooth(0.2, 0.75, Math.hypot(x - 0.25, y - 0.2))), 0.97); p.lay(p.area(big(1 - k, 0.62, 0.9)), blend(CREAM, WARM, 0.35), 0.95); p.lay(p.area(big(k, 0.36, 0.7)), [1, 1, 0.97], 0.97);
-  for (const l of [arc(...MID, 0.32, 0.32, -0.02, 0.2, 10), arc(...MID, 0.3, 0.3, 0.3, 0.42, 8)]) p.lay(p.line(l, t => 0.022 * Math.sin(Math.PI * clamp(t, 0.05, 0.95))), [1, 1, 1], 0.8);
-}
-function candleBigEdge(p, h, k) { p.lay(p.halo(0.0, 0.08, 0.6), [1, 1, 1], 0.4); p.lay(p.area(big(k, 1)), [1, 1, 1], 0.95); for (const [x, y, r] of k ? [[-0.5, -0.42, 0.03], [0.24, -0.62, 0.022]] : [[-0.52, -0.3, 0.026], [-0.12, -0.66, 0.028]]) p.lay(p.dot(x, y, r), [1, 1, 1], 0.9); }
+function candleBig(p, h, k) { p.lay(p.area(big(k)), (x, y) => blend([1, 1, 0.97], times(WARM, 0.92), smooth(0.08, 0.95, Math.hypot(x - HOT[0], y - HOT[1]))), 0.97); } // One soft change from white to pale gold, no steps.
+function candleBigEdge(p, h, k) { p.lay(p.halo(0.12, 0.2, 0.54), [1, 1, 1], 0.4); const l = big(k); p.lay(p.area(l), [1, 1, 1], 0.95).lay(p.line(closed(l), 0.062), [1, 1, 1], 0.95); }
 
 // ---------------------------------------------------------------- Street Lamp
 function lampPost(p) { // Lying: its foot at the left, its bent end at the right, over the front. The black iron of the street's own lamps.
@@ -131,8 +134,8 @@ function grumpyBox(p, h, k) { // Tired and stern: heavy level lids, a flat mouth
   if (k === 1) { const lid = [[-0.5, -1.4], [0.44, -1.455], [0.46, -1.375], [-0.49, -1.315]]; bar(p, [[-0.42, -1.34], [-0.44, top]], 0.035, IRON); bar(p, [[0.36, -1.4], [0.43, top]], 0.035, IRON); put(p, lid, times(wood, 1.2), { rim: 0.9 }); p.lay(p.area([[-0.44, top - 0.05], [0.44, top - 0.05], [0.45, top + 0.05], [-0.45, top + 0.05]]), INK); }
   const f = put(p, soft(-0.455, top, 0.455, -0.045, 0.03), wood, { rim: 0.8, skin: rough(1) }); for (const y of [-0.62, -0.34]) seam(p, [[-0.44, y], [0.44, y + 0.008]], INK, 0.018, 0.45); for (const s of [-1, 1]) { p.lay(p.area(box(s > 0 ? 0.335 : -0.415, top + 0.03, s > 0 ? 0.415 : -0.335, -0.07)), CREAMY, 0.65, f); for (const y of [-0.76, -0.16]) p.lay(p.dot(s * 0.375, y, 0.016), INK, 0.8); put(p, box(s * 0.36 - 0.07, -0.06, s * 0.36 + 0.07, 0), times(DARK_WOOD, 1.1), { rim: 0.6 }); }
   p.lay(p.area([[0.19, -0.11], [0.31, -0.24], [0.33, -0.08]]), times(WOOD, 0.95), 0.85, f).lay(p.area([[-0.32, -0.8], [-0.2, -0.82], [-0.26, -0.74]]), times(WOOD, 0.95), 0.85, f); // Paint has come off.
-  for (const s of [-1, 1]) { const x = s * 0.165, y = -0.6; p.lay(p.area(oval(x, y, 0.115, 0.1, 22)), times(wood, 0.55), 1, f); if (k < 2) { const deep = k ? 0.09 : 0.075; p.lay(p.area(arc(x, y - 0.02, 0.098, deep, 0, 0.5, 14)), times(CREAMY, 1.25)).lay(p.dot(x + 0.01, y + 0.015, 0.03), INK); } p.lay(p.line([[x - 0.12, y - (k === 1 ? 0.045 : 0.015)], [x + 0.12, y - (k === 1 ? 0.045 : 0.015)]], 0.055), times(wood, 1.25)).lay(p.line([[x - 0.115, y + (k === 1 ? -0.02 : 0.012)], [x + 0.115, y + (k === 1 ? -0.02 : 0.012)]], 0.024), INK); seam(p, curve([[x - 0.07, y + 0.12], [x, y + 0.14], [x + 0.07, y + 0.11]], 4), INK, 0.022, 0.6); }
-  put(p, [[-0.03, -0.55], [0.03, -0.55], [0.055, -0.41], [0, -0.385], [-0.055, -0.41]], times(wood, 1.2), { rim: 0.8 }); if (k === 1) { p.lay(p.area(soft(-0.18, -0.33, 0.18, -0.17, 0.02)), INK); for (const x of [-0.09, 0, 0.09]) p.lay(p.line([[x, -0.33], [x, -0.29]], 0.05), CREAMY, 0.7); } else p.lay(p.line(k ? curve([[-0.17, -0.215], [0, -0.255], [0.17, -0.215]], 6) : [[-0.17, -0.245], [0.17, -0.245]], 0.045), INK).lay(p.line(k ? [[-0.1, -0.2], [0.1, -0.2]] : [[-0.12, -0.21], [0.12, -0.21]], 0.012), PALE, 0.35);
+  for (const s of [-1, 1]) { const x = s * 0.165, y = -0.6; p.lay(p.area(oval(x, y, 0.115, 0.1, 22)), times(wood, 0.55), 1, f); if (k < 2) { const deep = 0.075; p.lay(p.area(arc(x, y - 0.02, 0.098, deep, 0, 0.5, 14)), times(CREAMY, 1.25)).lay(p.dot(x + 0.01, y + 0.015, 0.03), INK); } p.lay(p.line([[x - 0.12, y - (k === 1 ? 0.028 : 0.015)], [x + 0.12, y - (k === 1 ? 0.028 : 0.015)]], 0.055), times(wood, 1.25)).lay(p.line([[x - 0.115, y + (k === 1 ? -0.002 : 0.012)], [x + 0.115, y + (k === 1 ? -0.002 : 0.012)]], 0.024), INK); seam(p, curve([[x - 0.07, y + 0.12], [x, y + 0.14], [x + 0.07, y + 0.11]], 4), INK, 0.022, 0.6); }
+  put(p, [[-0.03, -0.55], [0.03, -0.55], [0.055, -0.41], [0, -0.385], [-0.055, -0.41]], times(wood, 1.2), { rim: 0.8 }); if (k === 1) { p.lay(p.area(curve([[-0.17, -0.25], [0, -0.275], [0.17, -0.25], [0.15, -0.195], [0, -0.18], [-0.15, -0.195]], 5, true)), INK); p.lay(p.line([[-0.1, -0.155], [0.1, -0.155]], 0.012), PALE, 0.3); } else p.lay(p.line(k ? curve([[-0.17, -0.215], [0, -0.255], [0.17, -0.215]], 6) : [[-0.17, -0.245], [0.17, -0.245]], 0.045), INK).lay(p.line(k ? [[-0.1, -0.2], [0.1, -0.2]] : [[-0.12, -0.21], [0.12, -0.21]], 0.012), PALE, 0.35);
   if (k !== 1) { put(p, soft(-0.5, -0.99, 0.5, top + 0.01, 0.02), times(wood, 1.3), { rim: 1 }); p.lay(p.line([[-0.46, top - 0.03], [0.46, top - 0.03]], 0.012), INK, 0.5); put(p, soft(-0.06, -0.92, 0.06, -0.8, 0.015), BRASS_DARK, { rim: 0.9 }); }
 }
 function crank(p) { bar(p, [[0, 0], [0.085, -0.06]], 0.036, STEEL); knob(p, 0, 0, 0.034, BRASS_DARK); put(p, turned(soft(0.05, -0.105, 0.13, -0.025, 0.02), 0.4, 0.09, -0.065), WOOD, { rim: 0.9 }); }
@@ -142,13 +145,14 @@ function fist(p) { // A boxing glove of patched leather.
 }
 function spring(p) { const w = x => 0.115 * Math.cos((x + 0.15) / 0.3 * TAU * 1.5), pts = Array.from({ length: 40 }, (_, k) => { const x = -0.16 + k / 39 * 0.32; return [x, w(x)]; }), back = pts.filter(([x]) => Math.sin((x + 0.15) / 0.3 * TAU * 1.5) < 0); bar(p, pts, 0.04, STEEL, { rim: 0.9 }); void back; }
 function kettle(p, h, k) { // Small, dented, black. The spout is its nose, the lid its pride. Drawn a little lower than the middle: the lid needs room.
-  const c = light('#39434a'), y = 0.16; bar(p, curve([[-0.2, y - 0.16], [-0.27, y - 0.44], [0.02, y - 0.56 - 0.03 * k], [0.21, y - 0.4], [0.19, y - 0.16]], 7), 0.045, WOOD); bar(p, curve([[0.21, y + 0.1], [0.35, y + 0.02], [0.41, y - 0.2]], 6), t => 0.13 - 0.07 * t, c, { rim: 1 }); p.lay(p.line([[0.375, y - 0.225], [0.445, y - 0.2]], 0.03), INK);
+  const c = light('#39434a'), y = 0.16; bar(p, curve([[-0.2, y - 0.16], [-0.27, y - 0.44], [0.02, y - 0.56 - 0.03 * k], [0.21, y - 0.4], [0.19, y - 0.16]], 7), 0.045, WOOD); const nose = k ? [0.405, y - 0.3] : [0.41, y - 0.18]; bar(p, curve([[0.21, y + 0.1], [0.35, y + (k ? -0.02 : 0.03)], nose], 6), t => 0.13 - 0.07 * t, c, { rim: 1 }); p.lay(p.line([[nose[0] - 0.035, nose[1] - 0.022], [nose[0] + 0.035, nose[1]]], 0.03), INK); // Proud, it holds its nose higher.
+ 
   const f = put(p, curve([[-0.2, y - 0.15], [0.18, y - 0.15], [0.31, y + 0.05], [0.26, y + 0.22], [0, y + 0.28], [-0.27, y + 0.22], [-0.335, y + 0.04]], 6, true), c, { rim: 1, deep: 0.6, skin: rough(2) }); p.lay(p.area(curve([[-0.24, y + 0.03], [-0.14, y - 0.02], [-0.11, y + 0.1], [-0.2, y + 0.15]], 5, true)), INK, 0.45, f); seam(p, curve([[-0.23, y + 0.04], [-0.15, y + 0.0], [-0.115, y + 0.07]], 5), PALE, 0.014, 0.5); // The dent.
   const up = k ? 0.13 : 0, tip = k ? -0.16 : 0, lid = pts => turned(pts, tip, 0.12, y - 0.16).map(([u, v]) => [u, v - up * 0.75]); if (k) p.lay(p.area(oval(-0.01, y - 0.155, 0.17, 0.035)), INK); put(p, lid(curve([[-0.19, y - 0.15], [-0.11, y - 0.235], [0.09, y - 0.235], [0.17, y - 0.15]], 5)), times(c, 1.35), { rim: 1 }); knob(p, ...lid([[-0.01, y - 0.265]])[0], 0.04, BRASS_DARK);
-  for (const x of [0.03, 0.17]) { p.lay(p.dot(x, y + 0.02, 0.052), INK).lay(p.dot(x, y + 0.02, 0.04), light('#ffe8b4')); if (k) p.lay(p.line(curve([[x - 0.045, y + 0.05], [x, y + 0.015], [x + 0.045, y + 0.05]], 4), 0.03), times(c, 0.9)); else p.lay(p.dot(x + 0.01, y + 0.02, 0.016), INK); } // Proud, it shuts them.
-  if (k) { const puff = (x, v, r, a) => p.lay(p.area(curve(Array.from({ length: 8 }, (_, n) => { const q = n / 8 * TAU; return [x + Math.cos(q) * r * (0.85 + 0.3 * hash(n, r * 99, 771)), v + Math.sin(q) * r * (0.85 + 0.3 * hash(n, r * 77, 772))]; }), 4, true)), blend(LINEN, PALE, 0.5), a); puff(0.42, y - 0.34, 0.045, 0.75); puff(0.4, y - 0.45, 0.06, 0.55); puff(0.35, y - 0.56, 0.05, 0.35); p.lay(p.line(curve([[0.12, y + 0.13], [0.17, y + 0.15], [0.23, y + 0.12]], 4), 0.02), INK, 0.7); }
+  for (const [x, r] of [[0.1, 0.025], [0.205, 0.022]]) p.lay(p.dot(x, y + 0.0, r + 0.014), INK, 0.8).lay(p.dot(x, y + 0.0, r), light('#f4e2b4')); // Two small pale dots beside its nose, as on its icon. No mouth.
+  if (k) { const puff = (x, v, r, a) => p.lay(p.area(curve(Array.from({ length: 8 }, (_, n) => { const q = n / 8 * TAU; return [x + Math.cos(q) * r * (0.85 + 0.3 * hash(n, r * 99, 771)), v + Math.sin(q) * r * (0.85 + 0.3 * hash(n, r * 77, 772))]; }), 4, true)), blend(LINEN, PALE, 0.5), a); puff(0.43, y - 0.41, 0.045, 0.75); puff(0.4, y - 0.51, 0.055, 0.55); puff(0.35, y - 0.6, 0.05, 0.35); }
 }
-function kettleLeg(p) { bar(p, [[0, 0], [-0.045, 0.14], [0.0, 0.29]], 0.034, STEEL); knob(p, -0.045, 0.14, 0.026, IRON); put(p, curve([[-0.03, 0.28], [0.03, 0.27], [0.11, 0.31], [0.11, 0.335], [-0.03, 0.335]], 3, true), times(IRON, 1.05), { rim: 0.8 }); }
+function kettleLeg(p) { bar(p, [[0, 0], [-0.045, 0.14], [0.0, 0.3]], t => 0.024 - 0.006 * t, STEEL); p.lay(p.dot(-0.045, 0.14, 0.017), IRON); put(p, curve([[-0.025, 0.296], [0.015, 0.29], [0.05, 0.31], [0.12, 0.328], [0.04, 0.338], [-0.025, 0.336]], 3, true), times(IRON, 1.05), { rim: 0.7 }); } // As thin as the Thief's, with a small pointed foot.
 
 // ---------------------------------------------------------------- Doorknocker
 function knocker(p) { // A small stern old face, worn on the fist by two straps. The ring hangs from its mouth.
@@ -165,7 +169,7 @@ function lightDoor(p) { // It stands ajar: a finger's width of light, and the ed
 // ---------------------------------------------------------------- How each is carried
 /** carry, run: which way it points, as `weapon` in lantern-motion.js: 0 down, 90 ahead, 180 up. The blow itself is that of the figures' moves. null: it stays upright. parts: what else belongs to it, where, from the hand. */
 export const HOLDS = {
-  'hand-scrap-pick': { carry: 150, run: 150 }, 'hand-bell-pick': { carry: 150, run: 150 }, 'hand-axe': { carry: 150, run: 150 }, 'hand-snipper-axe': { carry: 150, run: 150 }, 'hand-snipper-hammer': { carry: 150, run: 150 },
+  'hand-scrap-pick': { carry: 120, run: 120 }, 'hand-bell-pick': { carry: 120, run: 120 }, 'hand-axe': { carry: 150, run: 150 }, 'hand-snipper-axe': { carry: 150, run: 150 }, 'hand-snipper-hammer': { carry: 150, run: 150 },
   'hand-stray-hand': { carry: 128, run: -112 }, 'hand-springbow': { carry: 104, run: 104 }, 'hand-pocket-candle': { carry: null, parts: [['candle-flame-edge', 0.24, -0.25], ['candle-flame', 0.24, -0.25]] },
   'hand-street-lamp': { carry: 226, run: 250, parts: [['hand-street-lamp-head', 2.19, 0.42, 'hangs'], ['hand-street-lamp-light', 2.19, 0.42, 'hangs']] }, 'nine-skips-stone': { carry: 90 }, 'hand-low-note': { carry: 140, run: -112 }, 'hand-baton': { carry: 115, run: 115 },
   'hand-doorknocker': { carry: null, parts: [['hand-doorknocker-ring', 0.13, 0.05, 'hangs']] }

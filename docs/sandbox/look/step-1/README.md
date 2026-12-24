@@ -252,7 +252,7 @@ Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity 
 
 ## (d) The six Mobs of step 1
 
-Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheets, [mobs-group.png](mobs-group.png) for the first three (PASS) and [mobs-52.png](mobs-52.png) for the second three (PASS; after it the Moth Lamp was made a tenth smaller, so that it fits through a tunnel 2 high), show all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head. `node check-mobs.mjs` tests that no Mob is drawn more than 0.2 beyond its body in [mob-numbers.md](../../mob-numbers.md), while it stands or walks.
+Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheets, [mobs-group.png](mobs-group.png) for the first three (PASS) and [mobs-52.png](mobs-52.png) for the second three (PASS; after it the Moth Lamp was made a tenth smaller, so that it fits through a tunnel 2 high), show all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head. `node check-mobs.mjs` tests that no Mob is drawn more than 0.2 beyond its body in [mob-numbers.md](../../mob-numbers.md), while it stands or walks. The Silt Diver and the Downpipe hide then, so they are measured at rest.
 
 <!-- mobs -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -332,7 +332,7 @@ In the Dim the clock's face keeps 0.36 of its light, as look.md says; `node chec
 
 ## (f) Weapons and tools in the hand
 
-For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **Shown to the Art Director, no answer yet. Not in the game.**
+For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **25 of 31 names PASS; the Big Spark with its edge, the open Grumpy Box, the Walking Kettle with its leg and the rope shot are drawn anew and with the Art Director, [again.png](again.png). Not in the game.**
 
 - **How a held thing lies:** as today's blade: it points to the right, 0,0 is the hand, the edge that hits first is below. The game puts it where the blade is now, and the figures' moves turn it. What stays upright (candle, door knocker) is only moved, not turned.
 - **`holds.json`** says how each thing is carried while nobody strikes, and which parts belong to it. The angles count as `weapon` does in `lantern-motion.js`: 0 down, 90 ahead, 180 up. Today's 58 would push the long ones into the ground.
@@ -354,7 +354,7 @@ For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-gro
 | `stray-hand-outline` | The pale outline on the third hit | 1.55 x 0.4 | 248 x 64 | hand | 1 | own light | #49 | 0,0 is 0.34 from the left, 0.2 from the top |
 | `hand-springbow` | Springbow: loose, then after each of its three clicks | 1.05 x 1.1 | 168 x 176 | hand | 4 | lit | #49 | 0,0 is 0.33 from the left, 0.55 from the top |
 | `bolt` | Its bolt | 0.7 x 0.25 | 112 x 40 | middle | 1 | lit | #49 | Points to the right. Also stuck in a Block for 3 s |
-| `bolt-rope` | Rope shot | 0.8 x 0.35 | 128 x 56 | middle | 1 | lit | #49 #51 |  |
+| `bolt-rope` | Rope shot | 0.8 x 0.6 | 128 x 96 | middle | 1 | lit | #49 #51 |  |
 | `hand-pocket-candle` | Pocket Candle, without its flame | 0.7 x 0.5 | 112 x 80 | hand | 1 | lit | #49 | 0,0 is 0.14 from the left, 0.34 from the top. Stays upright |
 | `candle-flame` | Its flame: on the candle, in the air, on a Block | 0.3 x 0.45 | 48 x 72 | foot | 3 | own light | #49 |  |
 | `candle-flame-edge` | Its edge | 0.3 x 0.45 | 48 x 72 | foot | 3 | own light | #49 | Lies behind its pale one, in the player's colour: the game multiplies |
@@ -416,6 +416,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. With them now: group (f), and the smaller Moth Lamp.
+**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. The Mobs of #52 have it as well. Of group (f) 25 of 31. With them now: the other six.
 
 **Next:** small signs, then natural timber.

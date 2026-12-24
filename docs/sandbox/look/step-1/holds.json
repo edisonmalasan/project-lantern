@@ -1,11 +1,11 @@
 {
  "hand-scrap-pick": {
-  "carry": 150,
-  "run": 150
+  "carry": 120,
+  "run": 120
  },
  "hand-bell-pick": {
-  "carry": 150,
-  "run": 150
+  "carry": 120,
+  "run": 120
  },
  "hand-axe": {
   "carry": 150,

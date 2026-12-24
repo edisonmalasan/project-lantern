@@ -210,11 +210,18 @@ const sheets = {
   },
   /** What was returned and is shown again, lit and with no lamp near, at true size and twice as large. */
   again() {
-    const mob = mobs(), row = [['button-thief', 'usual', 2.6], ['button-thief', 'warning', 4.8], ['button-thief', 'attack', 7], ['button-thief', 'rest', 9.8], ['button-thief', 'frozen', 12], ['silt-diver', 'warning', 14.4], ['silt-diver', 'attack', 17.2], ['moth-lamp', 'usual', 20], ['moth-lamp', 'warning', 22.4]], F = 4;
-    const scenes = [true, false].map((bright, n) => { const s = new Scene(['........................', '........................', '........................', '........................', '########################'], { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 1.6)) : [] }); s.soft(0.8, F - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', 0.8, F, 1); for (const [who, pose, x] of row) mob(s, who, pose, x, F); for (let y = 0; y < 270; y++) for (let x = 0; x < W * 3; x++) page[(n * 270 + y) * W * 3 + x] = s.rgb[(y + 80) * s.wide * 3 + x]; return s; });
-    // The Thief lit, and the Diver's teeth in the dark, twice as large.
-    for (const [s, from, to, wide] of [[scenes[0], 1.7, 0, 1280], [scenes[1], 15.4, 1288, 632]]) for (let y = 0; y < 536; y++) for (let x = 0; x < wide; x++) for (let k = 0; k < 3; k++) page[((544 + y) * W + to + x) * 3 + k] = s.rgb[((95 + (y >> 1)) * s.wide + Math.round(from * B) + (x >> 1)) * 3 + k];
-    finish('again', [...row.map(([who, pose, x]) => [(x - 0.45) * B, 8, pose, 13, '#efe8d8']), [14, 1056, 'Twice as large', 14, '#efe8d8']]);
+    const hold = armed(), F = 4, map = [...Array(4).fill('........................'), '########################'];
+    const scenes = [true, false].map((bright, n) => {
+      const s = new Scene(map, { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 1.6)) : [] }), pot = (x, k, turn) => { for (const [u, a] of [[-0.12, turn], [0.12, -turn]]) s.piece('hand', 'kettle-leg', x + u, F - 0.32, { turn: a, brown: true }); s.piece('hand', 'kettle-' + k, x, F - 0.7, { brown: true, turn: k === 1 ? 4 : -4 }); };
+      const spark = (who, x, k) => { s.piece('hand', 'candle-big-edge-' + k, x, F - 1, { own: true, tint: light(token[who]) }); s.piece('hand', 'candle-big-' + k, x, F - 1, { own: true }); };
+      s.soft(0.8, F - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', 0.8, F, 1); pot(1.9, 1, 16); pot(3, 2, -12); s.piece('icons', 'walking-kettle', 4, F - 1.5, { own: true }); spark('wick', 5.6, 1); spark('reed', 7.1, 2); for (const [k, x] of [[1, 8.7], [2, 10]]) s.piece('hand', 'grumpy-box-stand-' + k, x, F, { brown: true });
+      s.piece('hand', 'bolt-rope', 11.4, F - 0.7, { own: true }); s.piece('hand', 'bolt-rope', 11.4, F - 1.5, { own: true, turn: -20 }); s.piece('icons', 'rope-shot', 12.3, F - 1.5, { own: true }); hold(s, 'wick', 13.4, F, 1, 'hand-bell-pick'); hold(s, 'reed', 15, F, 1, 'hand-scrap-pick'); hold(s, 'wick', 17.3, F, -1, 'hand-scrap-pick');
+      for (const [kind, x0] of [['stone', 18.4], ['timber', 20.6]]) for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) { s.piece('ground', `built-${kind}-${1 + (x + y) % 3}`, x0 + x, F - y, { brown: kind === 'timber' }); if (y) s.piece('ground', 'cap-' + kind, x0 + x, F - 1, { brown: kind === 'timber' }); } if (bright) { s.piece('stands', 'lamp', 23.2, F, { brown: true }); s.piece('stands', 'lamp-light', 23.2, F, { own: true }); }
+      for (let y = 0; y < 270; y++) for (let x = 0; x < W * 3; x++) page[(n * 270 + y) * W * 3 + x] = s.rgb[(y + 80) * s.wide * 3 + x]; return s;
+    });
+    // Twice as large, lit: Wick with the Kettle to the open box; then the rope shot with the picks.
+    for (const [from, to, wide, high, y0, top] of [[0, 0, 1920, 270, 215, 544], [10.8, 0, 1920, 270, 215, 814]]) for (let y = 0; y < high && top + y < H; y++) for (let x = 0; x < wide; x++) for (let k = 0; k < 3; k++) page[((top + y) * W + to + x) * 3 + k] = scenes[0].rgb[((y0 + (y >> 1)) * scenes[0].wide + Math.min(scenes[0].wide - 1, Math.round(from * B) + (x >> 1))) * 3 + k];
+    finish('again', [[1.5, 'Walking Kettle, its icon'], [5.2, 'Big Spark'], [8.3, 'Grumpy Box: waits, open'], [11, 'Rope shot, its icon'], [13.2, 'The picks, carried'], [18.4, 'Built stone'], [20.6, 'Timber']].map(([x, t]) => [x * B, 8, t, 13, '#efe8d8']));
   },
   /** What a player must find quickly, for eyes that see colours differently: as it is, without colour, and for three kinds of colour blindness. */
   sight() {
