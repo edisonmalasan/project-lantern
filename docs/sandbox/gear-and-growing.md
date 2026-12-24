@@ -107,7 +107,7 @@ All together would be 95, so nobody needs all. Time runs only while you play, an
 | 9 | **Sun pick** | 8 | 10 medal brass, 8 dawn metal | 7 | 5 | star brass | 8 |
 | 10 | **Quarter picks**, four that look different and dig the same | 8 | 8 quarters of one kind, 6 dawn metal | 8 | 6 | – and reach +2 | 8 |
 
-Speeds are Blocks a second, as in the weapons sheet. Ground of the pick's own hardness from 3 up goes at **two thirds of Firm.** Never opened by any pick: boss frames, and star brass before All About Me. (In that fight, the rings count as hardness 7.)
+Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or more goes at **two thirds of Firm** while the pick's power is not above that hardness; a stronger pick digs it at the full Firm speed ([decision 41](../decisions.md)). Never opened by any pick: boss frames, and star brass before All About Me. (In that fight, the rings count as hardness 7.)
 
 **In the same power, other shapes**
 
@@ -276,7 +276,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 
 ### Joining in several steps
 
-**The rule "only once" ends.** The Clock Bench joins two simple Accessories, as before. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
+**The rule "only once" ends.** The Clock Bench joins two simple Accessories without coins, as before; Tam does the same for coins, without a bench. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
 
 - A joined thing does **all** that its parts did. The same number from two parts counts once, the larger.
 - Each join costs 4 bars of the furthest stage among its parts, and 10 Mobs' worth of coins for each part.
@@ -436,7 +436,7 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 7 |
 | **Dry Socks** | W | Walk on water and wax | 1 water pearl, 1 siltweed | 5 |
 | **Box Tide** | W | Drowned boxes come a third sooner | 1 riveted plate, 1 fishing bait, 1 siltweed | 6 |
-| **Upside** | W | **You fall up.** Press jump twice on the ground to turn it round and back. Lasts 2 minutes | 1 undo water, 2 gale poppies | 8 |
+| **Upside** | W | **You fall up.** Down and jump on solid ground turns it round and back. Lasts 2 minutes | 1 undo water, 2 gale poppies | 8 |
 | **Light potion** | – | 4 Light at once, then none for 45 s | 2 glowbuds, 1 lamp oil | 5 |
 | **Rest potion, strong** | – | 40% instead of 30, same wait. From stage 6 | 2 rootfruit, 1 gale poppy | 7 |
 | **Home potion** | – | To your bed, after 1 s. Not while a boss is awake | 1 lampcap, 1 stamp | 5 |
@@ -713,7 +713,7 @@ So the four weapons with which everybody began on the first evening are there ag
 | **A normal hit costs** | Two flames, a heavy one three. One hit never takes more than 90%, as always |
 | **Boss health** | Half as much again |
 | **What one boss knows, the next has learned** | In the last third, each boss uses **one attack of the boss before it** in the line, in its own body, with that attack's own warning. Before that, two joined attacks from half of its health on |
-| **Mobs** | 1 in 8 is a Winding one. At most 5 attack at once |
+| **Mobs** | 1 in 8 is a Great one. At most 5 attack at once |
 | **Reviving** | Once for each player in a fight, and the Ghost must stay close for a second longer |
 | **Lamps** | Keep Mobs away from 8 Blocks, not 12 |
 | **Odds** | As in Very Hard. It gives nothing that makes you stronger |
@@ -728,7 +728,7 @@ So the four weapons with which everybody began on the first evening are there ag
 | The Little Minute | Neverback: Shed | The Two Who Went Up | Late Bloomer: Pollen |
 | Long Patience | The Little Minute: Rain | All About Me | The Two: Tripwire |
 | Brass Contrary | Long Patience: Steam | House Rules | All About Me: Look at Me |
-| Cross Stitch, Stop Press, Wrong Number | One from the last of the three you beat | The Keeper | House Rules: one sign, NO STANDING |
+| Follow the Pattern, Stop Press, Wrong Number | One from the last of the three you beat | The Keeper | House Rules: one sign, NO STANDING |
 
 The others borrow from the boss of the same stage. Those pairs belong to the ticket.
 
@@ -736,7 +736,7 @@ The others borrow from the boss of the same stage. Those pairs belong to the tic
 
 | Gap | Rule | Step |
 |---|---|---|
-| Saved sets with one press | F1, F2, F3; on a controller hold View and D-pad. Outside a fight | 4 |
+| Saved sets with one press | F1, F2, F3; on a controller hold LB and D-pad ([keys](screens-two.md)). Outside a fight | 4 |
 | A sign for every 100 beaten | A drawer in the notebook. Take as many as you have earned, at 50 more each time another one. Nothing lies in the bag until you ask | 4 |
 | Brewing saves something | At a **Brewing Shelf with a lamp and a chair** beside it: each ingredient is saved 1 in 3 (with Luck) | 5 |
 | Chute and sorting arm | Chute: 4 lead pipes, 1 cog. Draws in what lies within 2 Blocks above its mouth and puts it into the chest below. Sorting arm: 2 cogs, 2 springs, 2 cold iron | 5 |
@@ -771,7 +771,7 @@ I have not touched them.
 | [weapons](weapons-and-rarity.md) | Section 4: joining more than once; 5 slots become 7; cages for each Class; immune to effects at the end of a tree. Section 10: Luck exists. "Left out": the kinds in section 5 here |
 | [crafting](crafting-and-home.md) | Two potions become five shelves; six stations and four more; swapping is no longer only Crumb's |
 | [liquids](liquids.md) | A never-empty bucket of undo water, after The Keeper |
-| [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. **Sleepless Night there and The Long Dim in my boss sheet are the same Event, written twice on the same day:** I suggest The Long Dim's rule (you move the hand), and their fishing chance (1 catch in 5, 1 second of warning) and their three kinds |
+| [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. The wild night is one Event, The Long Dim ([decision 39](../decisions.md)): its own rule (you move the hand), with the fishing chance from there (1 catch in 5, 1 second of warning) and the three kinds |
 | [screens](screens-and-controls.md) | Key C, F1 to F3, seven slots, five shelves, Luck line, seven rings |
 | [modes](modes-and-together.md) | Empty Hands, The Last Minute |
 

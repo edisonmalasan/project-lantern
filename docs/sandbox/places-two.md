@@ -1,0 +1,299 @@
+# Places, part two
+
+Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2026-12-24 by the Level Designer for section 2 of [QA's check](coverage-user-list.md) and for what the newer sheets ask of the World. **Nothing is built or tried; numbers are guesses, except that the rectangles of section 1 pass a script.**
+
+## 1. Places for the new bosses and towers
+
+### A Small World, west to east
+
+`x` 0 to 1999 west to east, `y` 0 to 599 bottom to top. Layers: Low Fires 0 to 99, Deep Halls 100 to 279, Under-streets 280 to 419, Roofline 420 to 499, High Spray 500 to 599. Ground in the flat places is at `y` 450.
+
+| Columns | Surface Biome | Below it |
+|---|---|---|
+| 0–159 | Wave's Foot | – |
+| 160–299 | Locked Library | the Library, down to the Deep Halls |
+| 300–659 | Frost Yard; Windy Roofs above | Wheelhouse, Candle Works |
+| 660–1239 | Lamp Streets; start at 1000; the Great Clock high above | Heartworks, Works halls |
+| 1240–1359 | Lampcap Green | Sunk Streets |
+| 1360–1599 | Salt Flats | Salt Galleries, Cisterns |
+| 1600–1859 | Wild Glasshouse | the Star Machine |
+| 1860–1999 | Wave's Foot | – |
+
+The seed may mirror the whole World (`x` becomes `2000 − x − wide`). The **Library half** is Library and Frost Yard; the **Glasshouse half** is Salt Flats, Hanging Rain and Glasshouse.
+
+### The reserved rectangles
+
+Outer size: the boss sheet's inside, plus a shell 2 thick all round, plus any floor to dig. They are reserved **before** caves are cut. `x`, `y` is the lower left Spot.
+
+| Place | For | x | y | Wide | High | Layer | Within | Inside | Soft floor | Reached |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Shore | The One That Got Away | 4 | 425 | 140 | 50 | Roofline | – | 140×50 open | 0 | walk west; fish from the shore |
+| Sea Gate | Long Patience | 1930 | 430 | 34 | 46 | Roofline | – | 30×42 | 0 | walk east |
+| Library | the whole tower | 180 | 250 | 80 | 230 | Deep to Roofline | – | shell | 0 | front door at street level, west of the steps |
+| Reading room | Overdue | 206 | 270 | 28 | 46 | Deep to Under | Library | 24×42 | 0 | down through the Library |
+| Front steps | House Rules | 268 | 448 | 44 | 24 | Roofline | – | 40×20 | 0 | street; open until woken |
+| Loading ramp | Special Delivery | 330 | 448 | 24 | 10 | Roofline | – | 24×10 open | 0 | street |
+| Start | the start | 990 | 448 | 21 | 13 | Roofline | – | 21×13 open | 0 | – |
+| Crooked house | Nobody Home | 1040 | 448 | 20 | 12 | Roofline | – | 16×8 | 0 | street, two doors |
+| Belfry | Old Hush | 1090 | 449 | 32 | 17 | Roofline | – | 28×13 | 0 | street, two doors |
+| Exchange | Wrong Number | 700 | 424 | 40 | 26 | Roofline | – | 36×22 | 0 | stairs down from the street; its roof is the street |
+| Fairground | Once Around | 1450 | 448 | 54 | 20 | Roofline | – | 50×16 | 0 | street; open until woken |
+| Windy rods | Brass Contrary | 460 | 500 | 44 | 26 | High Spray | – | 40×22 | 0 | up the Windy Roofs |
+| Great Clock | The Keeper, All Hands | 978 | 560 | 44 | 28 | High Spray | – | 40×24 | 0 | the lift |
+| First tower | Steel | 218 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
+| Half tower | Shot | 718 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
+| Third tower | Spark | 1218 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
+| Hour tower | Flock | 1718 | 520 | 64 | 44 | High Spray | – | 60×40 | 0 | its chime rope |
+| Candle hall | The Big Drip | 560 | 360 | 44 | 30 | Under | – | 40×16 | 10 | tunnel from the Candle Works |
+| Dark Square | Tall Goodnight | 720 | 330 | 54 | 22 | Under | – | 50×18 | 0 | tunnel |
+| Stitch hall | Follow the Pattern | 860 | 370 | 36 | 24 | Under | – | 32×20 | 0 | stairs under the Lamp Streets |
+| Ballroom | Shall We? | 1150 | 300 | 48 | 28 | Under | – | 44×24 | 0 | tunnel |
+| Glass hall | Late Bloomer | 1640 | 370 | 54 | 48 | Under | – | 50×36 | 8 | down from the Glasshouse |
+| Wheel pit | Neverback | 500 | 200 | 34 | 20 | Deep | – | 30×16 | 0 | tunnel from the Wheelhouse |
+| Tank | The Little Minute | 1400 | 190 | 39 | 20 | Deep | – | 35×16 | 0 | tunnel from the Cisterns |
+| Press hall | Stop Press | 660 | 150 | 40 | 24 | Deep | – | 36×14 | 6 | tunnel |
+| Tower room | The Two Who Went Up | 980 | 250 | 40 | 26 | Deep | – | 36×22 | 0 | up through the Heartworks |
+| Star Machine | the brass globe | 1690 | 150 | 80 | 80 | Deep | – | shell | 0 | door for the ring key, west side |
+| Sun room | All About Me | 1706 | 166 | 48 | 48 | Deep | Star Machine | 44×44 | 0 | from the door |
+
+**Check:** `python tools/places_check.py` reads this table: every outer size follows from inside and floor, all are inside the World and their layer, any two are 8 or more apart (so a tunnel fits), a room within another is wholly in it, the four towers stand one in each quarter, and the mirrored World passes too. `python tools/places_check_test.py` shows that each check can fail. **It does not show that the places can be walked to;** that is check C28 below.
+
+### Places that appear later
+
+Not reserved, because they stand where the player or the sickness is.
+
+| Place | When | Rule |
+|---|---|---|
+| Hold Still's street, 36 × 18 | third Stopped Hour | Needs no placed Block and no Base within 10. Natural Blocks inside step aside for the fight and come back after |
+| Going Down's shaft, 24 × 18 | third Tired Chain | The same |
+| Lost Property's stall | on the night | as before |
+| Drip Night, open ground | the Event | flat open ground; the floor must still be diggable 8 deep |
+
+### How the awkward ones work
+
+- **Towers.** The default rectangles are kept empty by the maker and hold mist. If somebody has built there, or a Base is within 100, the Host takes another free 64 × 44 in the same quarter of the High Spray; if there is none, the tower waits and says why. **Chime rope:** hooks every 5 Blocks from the tower down to 6 above the ground, so no wings are needed.
+- **The porter** walks from the ramp to the far edge, about 1,650 Blocks. As the boss sheet says, he stands still while nobody is near (150 Blocks), so he costs the Host nothing then.
+- **Hurry places** (Fairground, Ballroom): the Hurry's patches at the Turning Point start **in these two rectangles first**, unless a Base is within 60; then the boss can be woken there without the sickness.
+
+## 2. The missing Biomes
+
+Already answered elsewhere: counting Blocks, towns, remembrance, Biomes that players make, and spreading ([living World](living-world.md), sections 1 to 3).
+
+### The two halves
+
+The table of section 1 sets the last mirrored rules: the **Locked Library stands on the Frost Yard's side**, and the **Salt Flats and Hanging Rain on the Wild Glasshouse's side**.
+
+### Salt Galleries (step 6)
+
+The Salt Flats go down: under them, in the Under-streets, halls the salt carriers cut.
+
+| | |
+|---|---|
+| **Counts as** | Salt Flats, by the same 220 salt Blocks |
+| **You see** | White halls, salt pillars, rails, hanging sacks |
+| **Its rule** | Cut a pillar and its roof of salt falls, with the dust warning. A thread on salt leaves a crumb trail that shows the way you came |
+| **Only here** | Rock salt (preserving), old cart parts; its own chest (section 6) |
+
+### Lampcap Green (step 3)
+
+A city park where the lampcaps got out, on the surface between the Lamp Streets and the Salt Flats, 120 wide. It is the **Lampcap ground** Biome that the counting already has (90 lampcap soil). Caps as tall as a house bounce you; in the Spray they let go spores that glow and do no harm. Lampcaps farm here or in any made patch.
+
+### Sick Salt Flats and Frost Yard (with each sickness)
+
+**Salt crust, ice, frost stone, root soil and shell sand can turn,** besides stone, timber and brass. So every surface Biome can fall sick, and 150 sick Spots mix them as before. One sick look for an old Mob and one find each; the Game Designer sets them.
+
+| Mix | What changes |
+|---|---|
+| Hush on ice | You no longer slide: everything holds still, also your speed |
+| Crumble on ice | A sheet cracks 1.5 s after you stand on it, and water below shows |
+| Hurry on ice | You slide faster |
+| Hush on salt | Falling salt hangs in the air for 3 s before it drops |
+| Crumble on salt | Salt falls without being undercut, after the usual dust |
+| Hurry on salt | Salt heaps bounce you |
+
+### Four more small Biomes
+
+With the fifteen we have, these give one of our own for each of the fourteen on the list.
+
+| Theirs, by job | Ours | Where, in a Small World | Its rule | Step |
+|---|---|---|---|---|
+| Sky islands | Drifting Roofs | High Spray, 3 to 5 | as before | 7 |
+| Hollow trees | **Tower Tree** (new): a street tree as high as a tower, with rooms inside | Lamp Streets, 2 | Branches are platforms; its wood does not spread sickness | 3 |
+| Buried monument | **Buried Pavilion** (new): a bandstand under the salt | Salt Galleries, 1 | Stepped roof; a lever in its middle lets the salt run out and uncovers the door | 6 |
+| Desert pool | **Courtyard Fountain** (new): a walled yard with washing lines | Salt Flats, 2 | The only fresh water there; lines are hooks | 6 |
+| Hives | Candle Works | Under-streets | as before | 5 |
+| Marble halls | Sunk Ballroom | Under-streets | as before | 3 |
+| Granite halls | Bank Vault | Deep Halls | as before | 5 |
+| Spider nests | Moth Loft | Under-streets | as before | 5 |
+| Glowing moss | **Dial Paint Caves** (new): spilled clock paint that shines | Deep Halls, 3 | They give light without lamps; touch it and you glow for 30 s, which some Mobs follow | 5 |
+| Sword shrines | Stopped Shrine | any depth | as before | 3 |
+| Cabins | Lamplighter's Room | cellars | as before | 1 |
+| Meteorites | Fallen Clock Hand | surface | as before | 5 |
+| Temple | Star Machine | Deep Halls | as before | 8 |
+| The odd shimmer | Hanging Rain | Glasshouse half | as before | 3 |
+
+## 3. What the World maker must do more
+
+The rules of [the first World maker](first-world-maker.md) stay. A new step takes a **new number** (13 on), so it has its own randomness and old steps do not move. It runs where the column "after" says. **A saved World is never made again;** a later version adds nothing to it except what a boss or Event itself places.
+
+### Steps
+
+| No. | Game step | Does | After |
+|---|---|---|---|
+| 13 | 2 | Day surface: the recipe for 800 × 240; a plot kept flat for Lost Property; a Resident's buried knock | 7 |
+| 14 | 3 | Choose the sides (mirror or not) and lay the Biome columns of section 1 | 1 |
+| 15 | 3 | Three layers, then five as they are built | 2 |
+| 16 | 3 | Reserve every rectangle of section 1 whose boss exists in this version, **and every one of a later step too,** empty, so an old World can still get its later bosses | 3 |
+| 17 | 3 | Small Biomes, by their counts | 5 |
+| 18 | 3 | Traps | 10 |
+| 19 | 3 | One starting patch of the World's sickness, 60 or more from the start | 10 |
+| 20 | 3 | Ores of each Biome and depth | 8 |
+| 21 | 4 | Water: tanks, pools; sea water carries its mark | 7 |
+| 22 | 5 | Tramway with its signal box; Candle hall floor; Stopped Hours or Tired Chains | 17 |
+| 23 | 6 | Frost Yard's ramp, Library shell, Salt Galleries | 17 |
+| 24 | 7 | Works halls, Glass hall, Drifting Roofs, fairground | 17 |
+| 25 | 8 | Star Machine, towers' mist, Great Clock | 17 |
+| 26 | 8 | Special and secret seeds change the recipe **before** step 1 | – |
+
+**What is made during play** is not the maker's: the stripe of the Turning Point, Hurry patches, new ores after bosses, spare flames at a Falling Hour. Each has its own test.
+
+### Checks
+
+| No. | Game step | Question (yes passes) |
+|---|---|---|
+| C25 | 2 | Is there a flat open spot of 30 × 14, 40 or more from the start, for the stall? |
+| C26 | 3 | Are the Biome columns in the order of section 1, or its mirror? |
+| C27 | 3 | Is every reserved rectangle where the table says, and does nothing but its own stamp stand in it? |
+| C28 | 3 | From the start, can the **digging** walker reach each boss place's door and come back, with the pick of that boss's stage, through nothing harder than it digs? |
+| C29 | 3 | Is every small Biome there in its count, each with its chest, and reached with a round trip? |
+| C30 | 3 | Is no sick Spot within 60 of the start, and no trap within 40 of it? |
+| C31 | 3 | Is each ore only in its Biome and depth, in at least the recipe's amount? |
+| C32 | 3 | Does surface travel pass every reserved rectangle: a street over it, or a door on each side? |
+| C33 | 4 | After the water has settled, does no pool stand in a doorway or on the way of C04 and C28? |
+| C34 | 4 | Does every pool deeper than 3 have a way out? |
+| C35 | 5 | Can Stopped Hours or Tired Chains be reached, three at least? |
+| C36 | 6 | Has each half of the World its Biomes, and the Library a front door at street level? |
+| C37 | 7 | Is the floor under each boss that wants digging soft as deep as section 1 says? |
+| C38 | 7 | Is there ground beside the Wave's Foot shore for posts, 40 wide? |
+| C39 | 8 | Has each tower a chime rope unbroken to 6 above the ground? |
+| C40 | 8 | Can every main boss be reached **alone**, with no friend, wings or Accessory? |
+| C41 | 8 | For each seed pair allowed by section 5 and seeds 1 to 100, do all checks pass within 20 attempts, or is the mix listed as failing? |
+
+**For the Lead Programmer:** C28, C32 and C41 on 2000 × 600 are slow with a walker that tries every cell. Walk chunk by chunk and stop when the target is met. Measure before promising 20 seconds.
+
+## 4. Heights, now that players climb 17.5
+
+**No lock of ours holds by height.** Since digging and building came in, a height was never a lock ([World](world.md), section 7). I went through what looks high:
+
+| Place | Looks locked by height | What really holds it |
+|---|---|---|
+| Great Clock | far up in the High Spray | a sealed shell, opened by the lift; the Keeper also waits for The Quarters |
+| The towers | in the sky | they do not exist until House Rules |
+| Drifting Roofs and their chest | stage 6 | **nothing.** An early builder reaches them and gets Folding Wings early. I suggest: let them. It is a reward for a long climb |
+| Locked Library | a tall tower | its walls cannot be dug, its door is shut until Overdue; no window can be climbed into |
+| Star Machine | – | the ring key |
+| Shelled boss rooms | ledges | a roof |
+
+**Inside fights,** wings and stairs could skip a fight's way up:
+
+| Fight | Risk | Rule |
+|---|---|---|
+| Follow the Pattern | the thread is meant to be the way to the card | the card is **punched by tugging it with the thread**, however you got up there |
+| Long Patience, replayed | the face at y 34 is a flight away | allowed; it is a replay with better gear |
+| Brass Contrary, open sky | climb over everything | its frame has a top, as every frame |
+| Two Who Went Up, All About Me | wings shorten dodges | allowed: wings fill only on ground or thread |
+
+**Pin Cellar:** its Accessory is crossed by thread. Its roof is 5 above the pins, so there is no room to glide over. Keep it low.
+
+## 5. The five seed pairs
+
+A pair is greyed out only when one of the two changes **cannot happen at all.**
+
+| Pair | Clash? | Why, and what happens |
+|---|---|---|
+| High Water + Dry City | **No** | Dry City takes away pools; the sea still comes up |
+| Long Night + Bright Burns | **Yes** | There is never a Bright. "The sun never comes up" |
+| Bare Streets + One Roof | **No** | The roof's own tree is part of the start, not a street tree. It drops seeds, so timber never runs out |
+| Dry City + Wax Works | **No** | Dry City empties every pool, wax ones too. Rain, traps and furniture stay wax |
+| No Sky + Bright Burns, or + Loud Sky | **No** | There are still 8 Blocks of sky above the ground; both can happen there |
+
+So one new line for the screen, and four pairs the UI/UX Designer can let be.
+
+**Two things these showed:**
+
+- **Bare Streets + One Roof relies on tree seeds** (felled trees drop them, step 5). Seed choices come in step 8, so they will be there.
+- **No Sky breaks the sky places.** With the ground 8 below the top there is no High Spray. The maker must then cut Brass Contrary's arena, the Great Clock and the four towers as **hollows underground** at their `x`, with their tops at the ground. Checks C39 and C40 cover it.
+
+## 6. Finds: what lies where
+
+**The sheet that names a thing's source stays right.** Where the [gear sheet](gear-and-growing.md) makes a thing by hand or drops it from a Mob, a chest here is a **second road**, from the thing's own step on. Odds are the Game Designer's.
+
+### One fixed thing in each small Biome's chest
+
+| Small Biome | Its chest | Always holds | Source |
+|---|---|---|---|
+| Lamplighter's Room | tin trunk | *Grumpy Box* | weapons |
+| Sunk Ballroom | music chest | *Shadow Show* | weapons |
+| Old Tramway | signal box locker | *Crossed Threads* | weapons |
+| Pin Cellar | pin box | *Second Step* | weapons |
+| Drifting Roofs | roof box | *Folding Wings* | weapons |
+| Dark Square | a bare hook | a spare wick | World |
+| Stopped Shrine | the figure's hand | its tool | World |
+| Candle Works | wax-sealed crate | *Oven Mitts* | second road |
+| Moth Loft | moth-proof press | *Rain Hat*; *Held Breath* 1 in 40, as the gear sheet says | second road; gear |
+| Lampcap Cellar | lampcap basket | *Chalk Bag* | second road |
+| Glass Cave | crystal case | a Gem Lamp, the shape by seed | second road |
+| Bank Vault | deposit box | *Small Change* | second road |
+| Great Pipe | grating box | *Door Hook* | second road |
+| Hanging Rain | floating hatbox | *Drinking Straw* | second road |
+| Fallen Clock Hand | hub box | *Plumb Bob* | second road |
+| Tower Tree | knot hole | *Sapling Popgun* | second road |
+| Buried Pavilion | bandsman's case | *Back Stove* | second road |
+| Courtyard Fountain | peg bag | *Duckboards* | second road |
+| Dial Paint Caves | painter's satchel | *Night Light* | second road |
+| Salt Galleries | carrier's chest | *Butter Dish* | second road |
+
+### Other chests
+
+| Chest | Holds |
+|---|---|
+| Any ordinary chest | *Bent Farthing*, 1 in 40 |
+| Under-streets | *Low Note* |
+| Deep Halls | *Marble Run* |
+| Banded, Wheelhouse and Cisterns | *Long Swing*; in the Deep Halls also *Second Wrist* |
+| Hour chest, Heartworks | *Backwards Key* |
+| Great Wild Glasshouse hall, in the crown | *Third Step* |
+
+### Locked chests late in the game: six Biome chests
+
+They stand in the Locked Library's deep shelves, which open with Late Bloomer. Each holds **one weapon that is found nowhere else** (the Game Designer names six, Midnight Rarity).
+
+| Chest | Key from any Mob in |
+|---|---|
+| Glasshouse | the Wild Glasshouse |
+| Frost | the Frost Yard |
+| Salt | the Salt Flats or Galleries |
+| Hush | a Hush |
+| Crumble | a Crumble |
+| Hurry | a Hurry |
+
+- **The key:** 1 in 500 from each Mob there, certain at the 1,000th, only after Late Bloomer. Luck counts.
+- As all our keys: yours for good, no bag place, never used up, opens that chest in any World.
+- A World has one evil. **For the other evil's key, play in a World that has it,** or in one with Both Troubles. The key then works at home.
+
+## What I doubt
+
+- The layout is paper. Only the rectangles are checked; whether the walker reaches them in a made World is not.
+- Reserving later bosses' rectangles in early Worlds costs cave space, about 3% of a Small World.
+- The exchange under the street and the two open places on the street may look like holes or lots. The Art Director should see them.
+- The six keys are a long hunt; 1 in 500 is a guess.
+- Medium and Large Worlds have no rectangle table yet. The same order, spread wider, should work, but nobody has checked.
+
+## For others
+
+- **Game Designer:** the six Biome weapons, the sick Mobs and finds of six mixes, odds of the second roads, Salt Galleries' and Lampcap Green's materials.
+- **Game Director:** whether early Folding Wings may stay (section 4).
+- **UI/UX Designer:** one new greyed pair, Long Night with Bright Burns.
+- **Lead Programmer:** later rectangles reserved from the start; slow checks on a Small World.
+- **Writer:** the names of the four new small Biomes and the chests.
+- **Art Director:** looks for the four small Biomes, Salt Galleries, Lampcap Green.

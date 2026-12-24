@@ -167,12 +167,16 @@ It is one ending, and it works alone: the Residents take hold of the thread with
 |---|---|---|---|
 | Lampcap Cellar | Glowing mushrooms you bounce on | **Dark Square** | Rows of dead lamps |
 | **Glass Cave** | Crystal that rings | **Fallen Clock Hand** | A giant hand in a crater |
-| Moth Loft | Soft pale moth thread | **Hanging Rain** | Drops that stopped in the air |
+| Moth Loft | Soft pale moth thread | **Hanging Rain** | Drops that stopped in the air. Undo water from step 8 |
 | **Candle Works** | Tubs of wax | Drifting Roofs | Roofs floating on spray |
 | Old Tramway | Rails and a cart | Lamplighter's Room | A safe little cellar |
 | Sunk Ballroom | Marble and chandeliers | Stopped Shrine | A figure holding a tool |
 | Bank Vault | Mirror walls, no thread | Great Pipe | A pipe you walk inside |
-| Pin Cellar | A floor of pins | | |
+| Pin Cellar | A floor of pins | **Tower Tree** | A street tree as high as a tower, with rooms inside |
+| **Buried Pavilion** | A bandstand under the salt | **Courtyard Fountain** | A walled yard with washing lines |
+| **Dial Paint Caves** | Spilled clock paint that shines | | |
+
+**Two larger places:** the **Salt Galleries**, under the Salt Flats, and the **Lampcap Green**, on the surface beside the Sunk Streets. Where they lie, and the name of each small Biome's chest, is in [the second places sheet](places-two.md).
 
 ### Sick ground, day and weather
 
@@ -271,13 +275,14 @@ Six, in plain words, because everybody has to find them in a list.
 | **Sewing Table** | Outfits, dyes, rugs and flags |
 | **Stove** | Food |
 | **Brewing Shelf** | Potions |
-| **Clock Bench** | Machines, Accessories, joining two Accessories |
+| **Clock Bench** | Machines, Accessories, joining two Accessories without coins |
+| **Joining Bench** | Joining Accessories in several steps. Tam sells it |
 
 My Smelter, Glass Oven and Tuning Stand are gone: the forge does their work.
 
-### Residents, ten to start
+### Residents: the first ten of 31
 
-Clock figures, small and stiff, a little proud of their job. **Each one was interrupted, and their Quest finishes it.** I recommend Crumb, Peg and Dot for the smallest version. When each arrives and what things cost is in [ores, crafting and home](crafting-and-home.md).
+Clock figures, small and stiff, a little proud of their job. **Each one was interrupted, and their Quest finishes it.** I recommend Crumb, Peg and Dot for the smallest version. Dab comes in step 4. What things cost is in [ores, crafting and home](crafting-and-home.md).
 
 | Name | Was, and is | Does for you | Was in the middle of | A line |
 |---|---|---|---|---|
@@ -292,7 +297,7 @@ Clock figures, small and stiff, a little proud of their job. **Each one was inte
 | **Bob** | The fisher | Bait, fishing Quests | A very long wait | *"Shh. It nearly bit. In spring."* |
 | **Sill** | The one at the window | Warns of World Events, sells maps | Watching the wave | *"It hasn't moved. I check. It hasn't moved."* |
 
-**Later:** the Two Who Went Up, who wave. And the Keeper, who has one line on the first evening: *"Is it always this quiet, when somebody else holds it?"*
+**The others, step by step,** with their lines, are in [people and Firsts](people-and-firsts.md): the Two Who Went Up, **Tam, Cue, Mizzen**, and the new **Trim, Nibble, Oops, Smudge, Cork, Turf, Giddy, Bellow, Penny, Shoo, Moss, Jolly, Presto, Auntie**. **Perhaps** and **Whoever** only pass through. And the Keeper, who has one line on the first evening: *"Is it always this quiet, when somebody else holds it?"*
 
 ### World Events
 
@@ -312,6 +317,8 @@ Small ones that belong to one Biome: **Cart Race** (Lamp Streets), **Silt Rises*
 
 **Peaceful celebrations:** Moving-in Supper, **Chairs Outside**, Well Done, Your Own. **Secret seeds:** Both Troubles, Raining Upwards, **Every Lost Thing**, **Everybody Home**. **Locked chests:** Banded chest, Hour chest.
 
+**The later ones,** from [more bosses and Events](more-bosses-and-events.md): **Drip Night, The Long Dim** (the one wild night), **Toy March, One Lamp Too Many, Opening Night, All Aboard, Visiting Day, The Fair Has Come, Last Shopping Night, The Inspection, The Quarters, Snowed Under**.
+
 ### Difficulty
 
 **Free Build · Gentle · Normal · Hard · Very Hard.** Plain on purpose. This is the one choice nobody should have to guess, and it is made before the game has taught any of our words. What each changes is in [modes and friends](modes-and-together.md).
@@ -330,7 +337,7 @@ Small ones that belong to one Biome: **Cart Race** (Lamp Streets), **Silt Rises*
 | **Odd Glove, Small Seven, Paper Moth, Dust Cat** | The first pets. **Squeaky Pup** is the Hinge Hound's |
 | **Folding Wheel, Bath on Feet, Newspaper Heron** | Things and creatures to ride |
 | **The Floor Is Brass, Finders Keepers, Tug of Light** | The three little games |
-| Somebody Lives Here, Got You, After You, **Right Address**, It Has My Street Lamp, No Floor Today, Full House | The named Firsts |
+| Somebody Lives Here, Got You, After You, **Right Address**, It Has My Street Lamp, No Floor Today, **Room for Four** | The first seven Firsts. All 100 are in [people and Firsts](people-and-firsts.md#8-firsts) |
 
 **Buttons that hide you:** the *Stopped Button* works while you stand still, the *Loose Button* while you fall. One belongs to the Hush, the other to the Crumble.
 
@@ -419,7 +426,19 @@ To see that the check works, I put in names I knew were taken (*Zenith*, *Lanter
 - *Crossed Threads, The Other Boot, Lead Soles, Buffers, Second Step, Running Start, Folding Wings:* no wiki has a page for them, and Steam has no game with the name.
 - *Tall Order:* only a game on Steam. *This Side Up:* a game on Steam, and an achievement (not a weapon) in World of Warcraft. Both are everyday sayings, and neither other use is anything like ours. *This Side Up* is what is stamped on every mover's crate, so no other name says it as well.
 
-**Common words that others use too, and I keep:** Finders Keepers, Full House, Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Tall Order, This Side Up, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
+**The fifth round: people, Firsts, and the three sheets of 2026-12-24** (the living World, machines and building, more bosses and Events; about 370 names). 24 names changed, one of my own Residents too. The reasons are in [people and Firsts](people-and-firsts.md#9-the-names-in-the-three-new-sheets-and-mine), the names in section 5 below.
+
+**The sixth round: the new places and their chests**, on the 20 wikis:
+
+| Name | Taken by, or why | Now |
+|---|---|---|
+| Sky chest | Terraria: its Skyware Chest is found by that name, also up in the sky | **Roof box**, on the Drifting Roofs |
+| Old Plane | Not taken. But a plane is also an aircraft, and nobody expects a tree | **Tower Tree** |
+| Mushroom basket | Not taken. But our glowing mushrooms are lampcaps | **Lampcap basket** |
+
+*Buried Pavilion, Courtyard Fountain, Dial Paint Caves, Salt Galleries, Lampcap Green*, the other chests and the six Biome chests have no page of that name on any of the 20 wikis.
+
+**Common words that others use too, and I keep:** Finders Keepers, Full House (now a weapon), Steady Hand, Spool, Bundle, Air potion, Got You, After You, Beaming, Crackle, Lamplighter, Night Watchman, Wheelhouse, Tailwind, Midnight, Striking, Flock, Steel, Shot, Spark, Quiet, Snappy, Friendly, Glowing, Overdue, Lights Out, Deep End, Workbench, Smelter, Forge, High Tide, Long Night, High Water, the Keeper, the Hush (a boss called Hush is in *The Binding of Isaac*). Nobody owns them, but **our picture and rule must be our own**. These are also names of games on Steam, which matters little for a thing inside our game but rules them out for a title: *Marble Run, Tall Order, This Side Up, Lamplighter, Toymaker, Under Glass, Deep End, Once More, Not Done Yet, The Wind Road, Overdue, Scaler, Crumble, No Body Home*.
 
 **The Humming Top** stays the same Mob in every rule: it bounces, winds up faster and faster, has a key in its back, and plays a tune when you unwind it. It is now a tin spinning top with a frilled skirt instead of a dancing girl. The Mob sheet and the weapons sheet describe it that way now.
 
@@ -444,7 +463,9 @@ Lamplighter, **Boiler Suit**, Kitemaker, Glassblower, **Toymaker**, Two Halves. 
 
 ### Bosses
 
-They stay, except **To Let**, now **Nobody Home**. "To let" is mostly British, and many players will read "toilet". The new name is what you think as you walk in, and it stops being true when you win. The sign on the house can say EMPTY.
+The first ones stay, except **To Let**, now **Nobody Home**. "To let" is mostly British, and many players will read "toilet". The new name is what you think as you walk in, and it stops being true when you win. The sign on the house can say EMPTY.
+
+**The later ones,** from [their sheet](more-bosses-and-events.md): The Big Drip, Hold Still, Going Down, Special Delivery, Once Around, **Follow the Pattern**, Stop Press, Wrong Number, Late Bloomer, All About Me, The One That Got Away, Shall We?, House Rules, All Hands.
 
 ### What I could not check
 
@@ -466,7 +487,7 @@ For anybody who reads an old issue or note. Anything not here kept its name.
 |---|---|
 | Layers | The Crest → **The High Spray** · The Undercroft → **The Deep Halls** · The Mainspring Deep → **The Low Fires** |
 | Biomes | Silt Streets → **Sunk Streets** · Windward Roofs → **Windy Roofs** · Tide Flats → **Wave's Foot** · Glasshouse Tangle → **Wild Glasshouse** · Ice Stores → **Frost Yard** · Salt Pans → **Salt Flats** · Sealed Archive → **Locked Library** · The Orrery → **Star Machine** · Furnace Deep → **The Foundry** |
-| Small biomes | Glass Grotto → **Glass Cave** · Chandlery → **Candle Works** · Snuffed Square → **Dark Square** · Fallen Hand → **Fallen Clock Hand** · Still Pocket → **Hanging Rain** |
+| Small biomes | Glass Grotto → **Glass Cave** · Chandlery → **Candle Works** · Snuffed Square → **Dark Square** · Fallen Hand → **Fallen Clock Hand** · Still Pocket → **Hanging Rain** · Old Plane → **Tower Tree** |
 | Sick ground | The Overwind → **The Hurry** · The Verdigris → **The Crumble** |
 | Time | Lit → **the Bright** · the Guttering → **the Dim** |
 | Classes | Forge → **Steel** · Flight → **Shot** · Flame → **Spark** · big cast → **Big Spark** |
@@ -480,15 +501,19 @@ For anybody who reads an old issue or note. Anything not here kept its name.
 | Mobs | Shade Bearer → **Moth Lamp** · Cog Strider → **Stilt Wheel** · Tank Snapper → **Tin Snapper** · Grafter → **Angry Gardener** · Overwound Dancer → **Humming Top** · Brass Stoker → **Furnace Cook** |
 | Other Mobs | Shrine Keeper → **Shrine Guard** (there is one Keeper) · Tram Ghosts → **Tram Riders** (a Ghost is a player) · Drowned crews → **Stranded crews** (nobody drowned) · "Winding" versions → **"Great"** versions |
 | Armour | Boilerplate → **Boiler Suit** · Keywinder → **Toymaker** |
-| Accessories | Quiet Button → **Stopped Button** · Winding Crank → **Folding Wheel** · Left-Luggage Ticket → **Luggage Ticket** |
+| Accessories | Quiet Button → **Stopped Button** · Winding Crank → **Folding Wheel** · Left-Luggage Ticket → **Luggage Ticket** · Flying Fish → **Good Leap** · Shutter → **Lens Cap** · Night Shift Badge → **Night Badge** |
 | Materials | shear steel → **snipper iron** · tank plate → **riveted plate** · tank pearl → **water pearl** · wound spring → **tight spring** · raw brass → **white slag** · still dust → **Hush dust** · star metal → **hour metal** · spring steel, deep ore → **clock silver** · hand metal → **hour metal** · river tin → **blue copper** · dark copper → **singing nickel** · the Crumble's bell bronze → **green bronze** (Old Hush's bell bronze keeps its name) |
 | Things you make | Keen axe and hammer → **Snipper axe and hammer** · odd potion → **Wrong potion** |
-| First | Return to Sender → **Right Address** |
-| Secret seeds, celebrations | House Call → **Everybody Home** · Lost and Found → **Every Lost Thing** · Lamp Evening → **Chairs Outside** |
+| Firsts | Return to Sender → **Right Address** · Full House → **Room for Four** · Third Step → **Extra Step** (*Third Step* is an Accessory) |
+| Secret seeds, celebrations | House Call → **Everybody Home** · Lost and Found → **Every Lost Thing** · Lamp Evening → **Chairs Outside** · Rush Hour → **Crowded** · Wound Too Tight → **Turned Too Tight** |
 | Attack of Nobody Home | Draught → **Gust** |
-| Boss | To Let → **Nobody Home** |
+| Bosses, mini boss | To Let → **Nobody Home** · Cross Stitch → **Follow the Pattern** · The Understudy → **The Spare Part** |
+| Weapons of the later bosses | Hem → **Zip** (Hem is the tailor) · Bad News → **Page One** · Paper Boy → **Folded Boy** · Whopper → **Fish Story** · The Works → **The Whole Clock** · Corps de Ballet → **Back Row** · Snow Shovellers → **Shovel Men** · Merry-Go-Mace → **Wild Horse** |
+| Resident | Fuse → **Oops** |
+| Machines and building | Music box (the one that records) → **Tune Jar** · Silent box → **Silent Jar** · Negative (the coating) → **Swapped** · Gem lock → **Gem Keyhole** · Golf cup → **Buttonhole** · Silt ball → **Handful of silt** · Critter plate → **Paw plate** · Long lamps → **Home lamps** |
+| Chests | Sky chest → **Roof box** · mushroom basket → **lampcap basket** |
 | Summon | Relief Slip → **Go-Home Note** |
-| World Events | The Bailiffs → **The Movers** · A Falling Hour → **Falling Hour** · Spring Tide → **High Tide** · Rehearsal for Midnight → **Almost Midnight** |
+| World Events | The Bailiffs → **The Movers** · A Falling Hour → **Falling Hour** · Spring Tide → **High Tide** · Rehearsal for Midnight → **Almost Midnight** · The Wrong Drum → **Toy March** · Sleepless Night → **The Long Dim** |
 | Biome events | Silt surge → **Silt Rises** · Runaway shift → **Night Shift** · Bloom → **Big Bloom** · Cold snap → **Hard Frost** · Audit → **Late Fees** · Alignment → **Stars in Line** |
 | Screens | loadouts → **saved sets** · raise → **upgrade** · key (Flock) → **helper key** · load → **special shot** · still water → **undo water** |
 
