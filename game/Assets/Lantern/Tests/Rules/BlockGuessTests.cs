@@ -124,6 +124,32 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void TheHostHearsWhereIStoodWhenIDugAndPlaced()
+        {
+            // Far to the right, so that across and up cannot be taken for each other.
+            World hosts = Floor(40);
+            host = new BlockHost(hosts);
+            guess = new BlockGuess(Floor(40));
+            var there = new Body(30.5f, 10.4f, 0.8f, 0.8f);
+
+            guess.Dig(new Spot(32, 9), 1, there, out BlockRequest dig);
+            guess.Place(new Spot(33, 10), BlockKind.Timber, BlockShape.Full, there, Nobody, out BlockRequest place);
+
+            Assert.AreEqual(Refusal.None, host.Decide(Me, dig, there, Nobody).Refusal);
+            Assert.AreEqual(Refusal.None, host.Decide(Me, place, there, Nobody).Refusal);
+        }
+
+        [Test]
+        public void TheHostHearsHowStrongMyPickIs()
+        {
+            truth[Ground] = mine[Ground] = new Block(BlockKind.HardStone);
+
+            Assert.AreEqual(Refusal.None, guess.Dig(Ground, 3, Player, out BlockRequest request));
+
+            Assert.AreEqual(Refusal.None, Ask(request).Refusal);
+        }
+
+        [Test]
         public void ANoPutsBackWhatWasThere()
         {
             truth[Ground] = truth[Ground].Placed(BlockKind.Timber, BlockShape.Half);
@@ -242,10 +268,10 @@ namespace Lantern.Tests.Rules
 
         private BlockAnswer Ask(BlockRequest request) => host.Decide(Me, request, Player, Nobody);
 
-        private static World Floor()
+        private static World Floor(int width = 20)
         {
-            var world = new World(20, 20);
-            for (int x = 0; x < 20; x++)
+            var world = new World(width, 20);
+            for (int x = 0; x < width; x++)
                 world[new Spot(x, 9)] = new Block(BlockKind.Stone, wall: WallKind.Stone);
             return world;
         }
