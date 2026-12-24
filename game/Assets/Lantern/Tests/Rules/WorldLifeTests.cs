@@ -186,6 +186,36 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnAttackHurtsAlsoIfTheNextFollowsInTheSameMoment()
+        {
+            Pc reed = JoinedHere(1, 160.5f, With());
+            HushFights();
+            host.BossHurts = by => 15;
+            Play(1);
+            BossAttack first = Slam();
+            Slam();
+            reed.Guest.BeHit(HurtBy.Boss(Hush.Number, first.Number), now, reed.Body);
+            Assert.AreEqual(85, Life(1).Health);
+        }
+
+        [Test]
+        public void WhoeverFallsIsNoLongerSnared()
+        {
+            Joined(1);
+            Pc friend = Joined(2, 163.5f);
+            HushFights();
+            Assert.IsTrue(host.Snare(Hush.Number, 1));
+            Play(0.3);
+            Assert.IsTrue(friend.Guest.Snares.ContainsKey(Hush.Number));
+            var over = new List<(int, SnareEnd)>();
+            friend.Guest.SnareOver += (boss, player, how, by) => over.Add((player, how));
+            host.Hurt(1, 100);
+            Assert.IsNull(host.SnareOf(Hush.Number));
+            Play(0.3);
+            CollectionAssert.AreEqual(new[] { (1, SnareEnd.Over) }, over);
+        }
+
+        [Test]
         public void AHealTakesLightAndGivesHealthForEverybody([Values] bool isTheHosts)
         {
             Pc reed = isTheHosts ? JoinedHere(1, 160.5f, With()) : Joined(1), friend = Joined(2, 163.5f);
