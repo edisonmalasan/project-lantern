@@ -1,10 +1,10 @@
 namespace Lantern.Rules
 {
-    public readonly struct Area
+    public readonly struct ScreenArea
     {
         public readonly float X, Y, Width, Height;
 
-        public Area(float x, float y, float width, float height)
+        public ScreenArea(float x, float y, float width, float height)
         {
             X = x;
             Y = y;

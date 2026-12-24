@@ -12,7 +12,7 @@ namespace Lantern.Rules
         public int Player, Blocks;
         public float X, Y, Degrees;
         public bool Droops, IsEmber;
-        public Area Box;
+        public ScreenArea Box;
     }
 
     public sealed class PingMark
@@ -20,7 +20,7 @@ namespace Lantern.Rules
         public Ping Ping;
         public int Blocks;
         public float X, Y, Degrees;
-        public Area Box;
+        public ScreenArea Box;
     }
 
     public sealed class EdgeMarks
@@ -29,6 +29,6 @@ namespace Lantern.Rules
         public IReadOnlyList<PingMark> Pings;
 
         public static EdgeMarks Place(Picture picture, Body you, IReadOnlyList<FriendThere> friends, IEnumerable<Ping> pings,
-            IReadOnlyList<Area> keptFree) => throw new System.NotImplementedException();
+            IReadOnlyList<ScreenArea> keptFree) => throw new System.NotImplementedException();
     }
 }

@@ -11,13 +11,13 @@ namespace Lantern.Rules.Tests
         private static readonly Picture View = new Picture(100, 50);
         private static readonly Body You = new Body(100, 50, 0.6f, 1.4f);
 
-        private static readonly Area[] KeptFree = { new Area(48, 48, 446, 128), new Area(48, 240, 316, 208), new Area(48, 1014, 550, 56) };
+        private static readonly ScreenArea[] KeptFree = { new ScreenArea(48, 48, 446, 128), new ScreenArea(48, 240, 316, 208), new ScreenArea(48, 1014, 550, 56) };
 
         private static FriendThere Friend(float x, float y, int health = 100, bool isGhost = false, int player = 1) =>
             new FriendThere(player, new Body(x, y, 0.6f, 1.4f), health, 100, isGhost);
 
-        private static EdgeMarks Marks(Area[] keptFree, params FriendThere[] friends) =>
-            EdgeMarks.Place(View, You, friends, Array.Empty<Ping>(), keptFree ?? Array.Empty<Area>());
+        private static EdgeMarks Marks(ScreenArea[] keptFree, params FriendThere[] friends) =>
+            EdgeMarks.Place(View, You, friends, Array.Empty<Ping>(), keptFree ?? Array.Empty<ScreenArea>());
 
         private static FriendArrow Only(float x, float y) => Marks(null, Friend(x, y)).Arrows[0];
 
@@ -95,7 +95,7 @@ namespace Lantern.Rules.Tests
         public void FromOutsideThePictureTheLineStartsInItsMiddle()
         {
             var fallenBehind = new Body(100, 80, 0.6f, 1.4f);
-            FriendArrow arrow = EdgeMarks.Place(View, fallenBehind, new[] { Friend(140, 50) }, Array.Empty<Ping>(), Array.Empty<Area>()).Arrows[0];
+            FriendArrow arrow = EdgeMarks.Place(View, fallenBehind, new[] { Friend(140, 50) }, Array.Empty<Ping>(), Array.Empty<ScreenArea>()).Arrows[0];
             IsAt(1860, 540, arrow);
             Assert.AreEqual(323.13f, arrow.Degrees, 0.05f, "It still points from you to them.");
             Assert.AreEqual(50, arrow.Blocks);
@@ -195,7 +195,7 @@ namespace Lantern.Rules.Tests
             Box(840, 908, 240, 148, Only(100, 20));
         }
 
-        private static bool Overlap(Area a, Area b, float margin) =>
+        private static bool Overlap(ScreenArea a, ScreenArea b, float margin) =>
             a.X < b.Right + margin - 0.5f && a.Right > b.X - margin + 0.5f && a.Y < b.Bottom + margin - 0.5f && a.Bottom > b.Y - margin + 0.5f;
 
         [Test]
@@ -218,7 +218,7 @@ namespace Lantern.Rules.Tests
                 EdgeMarks marks = EdgeMarks.Place(View, You, friends, pings, KeptFree);
                 Assert.AreEqual(3, marks.Arrows.Count);
                 Assert.AreEqual(4, marks.Pings.Count, $"Round {round}: all fit.");
-                var boxes = new List<Area>();
+                var boxes = new List<ScreenArea>();
                 foreach (FriendArrow arrow in marks.Arrows)
                     boxes.Add(arrow.Box);
                 foreach (PingMark mark in marks.Pings)
@@ -227,7 +227,7 @@ namespace Lantern.Rules.Tests
                 {
                     Assert.IsTrue(boxes[i].X >= -0.5f && boxes[i].Right <= 1920.5f && boxes[i].Y >= -0.5f && boxes[i].Bottom <= 1080.5f,
                         $"Round {round}: in the picture.");
-                    foreach (Area area in KeptFree)
+                    foreach (ScreenArea area in KeptFree)
                         Assert.IsFalse(Overlap(boxes[i], area, 12), $"Round {round}: {boxes[i].X}, {boxes[i].Y} is on what is kept free.");
                     for (int j = i + 1; j < boxes.Count; j++)
                         Assert.IsFalse(Overlap(boxes[i], boxes[j], 0), $"Round {round}: {i} lies on {j}.");
@@ -238,7 +238,7 @@ namespace Lantern.Rules.Tests
         [Test]
         public void WithoutRoomAPingIsLeftOutAndAFriendNever()
         {
-            var all = new[] { new Area(0, 0, 1920, 1080) };
+            var all = new[] { new ScreenArea(0, 0, 1920, 1080) };
             var ping = new Ping(2, PingWord.Help, PingOn.Place, 0, 140, 50);
             EdgeMarks marks = EdgeMarks.Place(View, You, new[] { Friend(140, 50) }, new[] { ping }, all);
             IsAt(1860, 540, marks.Arrows[0]);
@@ -250,7 +250,7 @@ namespace Lantern.Rules.Tests
         {
             var old = new Ping(1, PingWord.Here, PingOn.Place, 0, 140, 50, 3);
             var young = new Ping(2, PingWord.Here, PingOn.Place, 0, 160, 50, 9);
-            EdgeMarks marks = EdgeMarks.Place(View, You, Array.Empty<FriendThere>(), new[] { old, young }, Array.Empty<Area>());
+            EdgeMarks marks = EdgeMarks.Place(View, You, Array.Empty<FriendThere>(), new[] { old, young }, Array.Empty<ScreenArea>());
             Assert.AreSame(young, marks.Pings[0].Ping);
             Assert.AreEqual(540, marks.Pings[0].Y, 0.5f);
             Assert.AreEqual(636, marks.Pings[1].Y, 0.5f);
@@ -261,7 +261,7 @@ namespace Lantern.Rules.Tests
         {
             Ping far = new Ping(2, PingWord.Help, PingOn.Place, 0, 140, 50);
             Ping near = new Ping(1, PingWord.Here, PingOn.Place, 0, 105, 50);
-            EdgeMarks marks = EdgeMarks.Place(View, You, new[] { Friend(140, 50) }, new[] { near, far }, Array.Empty<Area>());
+            EdgeMarks marks = EdgeMarks.Place(View, You, new[] { Friend(140, 50) }, new[] { near, far }, Array.Empty<ScreenArea>());
             Assert.AreEqual(1, marks.Pings.Count, "The one in view is drawn where it is.");
             Assert.AreSame(far, marks.Pings[0].Ping);
             IsAt(1860, 540, marks.Arrows[0]);
