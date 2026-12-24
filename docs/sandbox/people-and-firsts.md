@@ -6,7 +6,7 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 
 - **31 Residents:** 17 we had and 14 new. Two more only pass through.
 - **Three house pets and eight strays**, each found by doing something silly.
-- **Every step from 2 on brings two to five people.** Steps 2 to 4 bring only the six that were already planned there.
+- **Every step from 2 on brings two to five people.** Steps 2 to 4 bring only seven, all of them old friends.
 - **Nobody is ever unhappy.** A wish that comes true gives something. A wish that does not costs nothing.
 
 ## 1. Rules for all of them
@@ -17,7 +17,7 @@ Map [#17](https://github.com/edisonmalasan/project-lantern/issues/17). Written 2
 4. **Once somebody has come, they stay in that World.** If one falls, they are back in their room at the next Bright.
 5. **When a Mob comes near,** a Resident goes indoors. With no door near, they throw the thing named below, badly. It pushes a little and hurts a little (Game Designer: the numbers).
 6. **Each has a page in the notebook** with a picture, both looks and what they were in the middle of. It fills when you meet them.
-7. **The second look.** Undo water shows a figure as it was before somebody gave it a job. Splash a Resident, and they change. Splash again, and they change back. It is a picture only: same shop, same prices, same lines. Undo water is a finished thing of step 8, so all second looks come in **step 8b**, and they wait first if something must wait.
+7. **The second look.** Undo water shows a figure as it was before somebody gave it a job. Splash a Resident, and they change. Splash again, and they change back. It is a picture only: same shop, same prices, same lines. Undo water is a finished thing of step 8, so all second looks come in **step 8b**. **They are other colours first,** and the drawings described here only if time is left ([decision 39](../decisions.md)).
 
 ## 2. The 17 we have
 
@@ -31,11 +31,11 @@ A line each. The step of each is new here. Everything else stands in [who comes,
 | 3 | **Hem** | Tailor. Dyes, Outfits, mirrors | Pins, very politely | Inside out, with all the seams showing |
 | 4 | **Pling** | Tuner. Changes Tunings | One wrong note | A silver spoon for a hand |
 | 4 | **Bob** | Fisher. Bait, and one odd fish a day | A wet boot | In a diving helmet with a fish in it |
+| 4 | **Dab** | Mender, in a block of ice under the Sunk Streets. Heals, ends effects, potions | A roll of bandage | Patched together from ten cloths |
 | 5 | **Click** | Switch-maker. Machines, threads, carts | A switch that does nothing | See-through, all wheels on show |
-| 5 | **Tam** | Small drummer, freed from [Toy March](more-bosses-and-events.md#toy-march). Machine parts, and joins two Accessories | A drumstick, and wants it back | Without the uniform, in striped pyjamas |
+| 5 | **Tam** | Small drummer, freed from [Toy March](more-bosses-and-events.md#toy-march). Sells machine parts, and joins two things for coins | A drumstick, and wants it back | Without the uniform, in striped pyjamas |
 | 5 | **Cue** | Stage manager. The theatre and its props | A bouquet | In the costume of a tree |
-| 6 | **Dab** | Mender. Heals, ends effects, potions | A roll of bandage | Patched together from ten cloths |
-| 6 | **Sill** | At the window. Warns of Events, maps, notebook prizes | A flowerpot | Their own shadow, cut from paper |
+| 6 | **Sill** | At the window. Warns of Events, maps, notebook prizes, and for a full notebook the great lamp that works anywhere | A flowerpot | Their own shadow, cut from paper |
 | 6 | **Mizzen** | Captain of a wardrobe, after All Aboard. Ship's things | An anchor. A small one | In a paper hat, in a tin bath |
 | 7b | **Thumb** | Gardener. Seeds, planters, living wood | Mud | All leaves, with a bird on top |
 | 8a | **The Two Who Went Up** | One teaches, one keeps your memory lamps. They never speak; they wave | Nothing. They step in front of you | Each wears the other's colours |
@@ -180,9 +180,9 @@ The Two are two Residents who share a room, so this table has 16 lines for 17 pe
 |---|---|---|---|---|
 | 2 | Crumb, Peg | – | – | 2 |
 | 3 | Dot, Hem | – | – | 2 |
-| 4 | Pling, Bob | – | – | 2 |
-| 5 | Click, Tam, Cue | Trim, Nibble | – | 5 |
-| 6 | Dab, Sill, Mizzen | Oops, Smudge | – | 5 |
+| 4 | Pling, Bob, Dab | – | – | 3 |
+| 5 (5a, 5b) | Click; Tam and Cue with the nights of 5b | Trim, Nibble | – | 5 |
+| 6 | Sill, Mizzen | Oops, Smudge | – | 4 |
 | 7a | – | Cork, Turf, Giddy, Bellow, Penny | – | 5 |
 | 7b | Thumb | Shoo, Moss, Jolly | Perhaps | 5 |
 | 8a | The Two (2), the Keeper | Presto | Whoever | 5 |
@@ -519,11 +519,11 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 
 **It is no legal check,** it finds the same name and not the same idea, and nobody has compared pictures.
 
-### Please change
+### What changed
 
-I have changed nothing in those sheets. New names went through the 20 wikis as well, except *Lens Cap*, *Shovel Men* and other plain descriptions where that says little.
+All of it was accepted ([decision 39](../decisions.md)) and stands in every sheet. New names went through the 20 wikis as well, except *Lens Cap*, *Shovel Men* and other plain descriptions where that says little.
 
-| Now | What it is | Why | Better |
+| It was | What it is | Why | Now |
 |---|---|---|---|
 | **Cross Stitch** | Boss, step 7a | **Silksong has a move with exactly this name** | **Follow the Pattern**, which also says how to win |
 | **Hem** | Steel weapon of that boss | Our tailor is Hem. **And a lance-long needle that trails a thread is very close to the heroine of Silksong.** Name and picture should both go | **Zip**: a blade like a large zip fastener. Stab one Mob, then another, and it zips them together. The rule stays |
@@ -550,42 +550,42 @@ I have changed nothing in those sheets. New names went through the 20 wikis as w
 | **"Winding" Mobs** | Secret seed 27 | An old word | **"Great" Mobs** |
 | **Long lamps** | Machine | Not long. And we have Long Thread, Long Dim, Long Night, Long Ruler | **Home lamps**, because both ends must be in a Base |
 
-**Mine that changed:** the explosives Resident was *Fuse*. *Apex Legends* has an explosives expert with that name (from memory), so ours is **Oops**.
+**Mine that changed:** the explosives Resident was *Fuse*. *Apex Legends* has an explosives expert with that name (from memory), so ours is **Oops**. The stray *Third Step* is **Extra Step**, because an Accessory of the [gear sheet](gear-and-growing.md) has that name.
 
 ### Used elsewhere, and I would keep them
 
 *Special Delivery, Hold Still, Going Down, All Aboard, The One That Got Away, Test Your Strength, Deep Breath, Soft Landing, Party Line, Quick Change, Green Thumb, Rule of Thumb, Ring Toss, Handrail, Spotlight, Trapdoor, Magnet, Coconut, Plunger, Ticker, Turncoat, Loyalty Card; Nibble, Smudge, Moss, Shoo, Presto, Penny, Strays; By the Book, Mind Your Step, Top Floor, Machinery, Ribbons.* Everyday words, or used for something different. The pages behind most of them I have not read one by one.
 
-**Not as the title of our game:** *Wrong Number* (also half the name of *Hotline Miami 2*), *Hold Still, All Hands, Going Down, Special Delivery, Overtime, Limelight, Spindle, Deep Breath, Long Night, Sleepless Night, Everything Must Go, Cardboard Hero, Rubber Stamp, Spirit Level* are games on Steam or parts of their names.
+**Not as the title of our game:** *Wrong Number* (also half the name of *Hotline Miami 2*), *Hold Still, All Hands, Going Down, Special Delivery, Overtime, Limelight, Spindle, Deep Breath, Long Night, Everything Must Go, Cardboard Hero, Rubber Stamp, Spirit Level* are games on Steam or parts of their names.
 
-**Many with "Night":** Drip Night, Long Night, Sleepless Night, Opening Night, Last Shopping Night, Night Shift, Night Desk. One less would help, see the first line below.
+**Many with "Night":** Drip Night, Long Night, Opening Night, Last Shopping Night, Night Shift, Night Desk. Please no more.
 
-## 10. Where the sheets do not agree
+## 10. Where the sheets did not agree
 
-I decide none of these.
+I found these on 2026-12-24, and [decision 39](../decisions.md) settled them. The other sheets say so now.
 
-1. **Two wild nights.** *Sleepless Night* (machines, section 8) and *The Long Dim* (bosses, section 3) are the same feature with different odds (1 Dim in 4 on a Blank face; 1 in 9), different numbers of Mobs (twice; three times) and three or two Mobs to fish up. I would keep The Long Dim.
-2. **Two ways to travel far between any two points.** Home lamps only work between rooms of a Base, so that exploring stays worth it. The pair of telephones from Wrong Number works anywhere, which undoes that rule.
-3. **A net.** The Loose Minute is caught "with a net or a bucket". Small animals are caught with the thread, and *not* with a net.
-4. **Dab comes late.** Healing for coins waits for the Frost Yard, which we build in step 6 only. Until then nobody heals. Dab could lie in a block of ice in the cold ground under the Sunk Streets instead, and come in step 4.
-5. **Undo water.** Hanging Rain gives it in stage 3, the roadmap builds it in step 8. Second looks and the First *Back to Bits* follow the roadmap.
-6. **Luck.** Machines and bosses give "+1 Luck". The weapons sheet still says "no hidden luck".
-7. **Tam joins Accessories,** and so does the Clock Bench. Either Tam does it cheaper, or Tam only sells the parts.
-8. **The great lamp that works anywhere** and comes with a full notebook is on the user's list and in none of our sheets that I read. Sill could give it.
+1. **One wild night:** The Long Dim.
+2. **The pair of telephones:** one must stand in a room of your Base, the other may stand anywhere. Home lamps join rooms of a Base only.
+3. **No net.** The Loose Minute is caught with the thread or a bucket.
+4. **Dab** lies in a block of ice under the Sunk Streets and comes in step 4.
+5. **Hanging Rain** stands from step 3 as a place. Its drops become undo water in step 8.
+6. **Luck** is open and has [its own rules](gear-and-growing.md#1-luck).
+7. **Tam** sells the parts and joins two things for coins. The Clock Bench does it without coins.
+8. **Sill** gives the great lamp that works anywhere, for a full notebook.
 
 ## 11. For others
 
-- **Game Designer:** what a Resident's throw does; Penny's rent; the lists of Perhaps and Whoever; whether two house pets count as one Resident for a great lamp; the points in section 10.
+- **Game Designer:** what a Resident's throw does; Penny's rent; the lists of Perhaps and Whoever; whether two house pets count as one Resident for a great lamp.
 - **Level Designer:** a place for Whoever each day; Perhaps's way in and out. Only Crumb, Peg, Dot and the others we had knock from below. My 14 come by themselves, so they need no places.
 - **UI/UX:** "What now?" at Crumb's; "Put it by" at Perhaps's; the Rent Purse; Trim's mirror, which can use the screen for a new character; eight empty frames in the notebook.
 - **Art Director:** 14 figures, 2 passers-by, 3 house pets, 8 strays, and 31 second looks. Eleven of the small ones are single things with feet, on purpose.
 - **Lead Programmer:** 100 Firsts as a table of counters, not as 100 pieces of code.
-- **After it is decided,** the names go into [our words](words-and-story.md) and the list of Firsts in [modes and together](modes-and-together.md#firsts) points here.
+- **Done:** the names are in [our words](words-and-story.md), and the list of Firsts in [modes and together](modes-and-together.md#firsts) points here.
 
 ## What I doubt
 
 1. **31 is many.** The user's list has 26. If some must go: Giddy (Turf could sell saddles), Smudge (Peg has paint) and Cork (Crumb sells Rope shots already). Everybody would still have every service.
-2. **Second looks** are 31 more drawings for one joke each. They are the first thing I would cut, or make as colours only.
+2. **Second looks** are 31 more drawings for one joke each. So they are colours first.
 3. **Things done on purpose by accident.** Nobody finds *Extra Step* without the half sentence. I cannot tell from paper whether the half sentences are too clear or too dark.
 4. **Same Hole** needs two PCs to agree on half a second. On a bad connection it may never count.
 5. **Several Firsts lean on bosses nobody has played,** such as eclipses and slabs. If the fight changes, the First must change with it.

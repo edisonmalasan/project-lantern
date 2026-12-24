@@ -276,7 +276,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 
 ### Joining in several steps
 
-**The rule "only once" ends.** The Clock Bench joins two simple Accessories, as before. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
+**The rule "only once" ends.** The Clock Bench joins two simple Accessories without coins, as before; Tam does the same for coins, without a bench. **Tam's Joining Bench** (step 5; 12 timber, 6 cogs, 2 cold iron, sold by Tam) joins anything with anything **that stands in a tree below**, up to four steps, and any two simple ones that are not in a tree.
 
 - A joined thing does **all** that its parts did. The same number from two parts counts once, the larger.
 - Each join costs 4 bars of the furthest stage among its parts, and 10 Mobs' worth of coins for each part.
@@ -771,7 +771,7 @@ I have not touched them.
 | [weapons](weapons-and-rarity.md) | Section 4: joining more than once; 5 slots become 7; cages for each Class; immune to effects at the end of a tree. Section 10: Luck exists. "Left out": the kinds in section 5 here |
 | [crafting](crafting-and-home.md) | Two potions become five shelves; six stations and four more; swapping is no longer only Crumb's |
 | [liquids](liquids.md) | A never-empty bucket of undo water, after The Keeper |
-| [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. **Sleepless Night there and The Long Dim in my boss sheet are the same Event, written twice on the same day:** I suggest The Long Dim's rule (you move the hand), and their fishing chance (1 catch in 5, 1 second of warning) and their three kinds |
+| [machines](machines-and-building.md) | A kite gives +5 Luck, not +1. The wild night is one Event, The Long Dim ([decision 39](../decisions.md)): its own rule (you move the hand), with the fishing chance from there (1 catch in 5, 1 second of warning) and the three kinds |
 | [screens](screens-and-controls.md) | Key C, F1 to F3, seven slots, five shelves, Luck line, seven rings |
 | [modes](modes-and-together.md) | Empty Hands, The Last Minute |
 

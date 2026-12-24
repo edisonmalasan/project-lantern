@@ -215,7 +215,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Thread: this is the fight that belongs to it.** Hold a cord's plug and carry it to another mouth. Join the mouth it is reaching into with the one behind its own back, and **it slaps itself.** Your own thread also works as a cord: hang it between two empty mouths and they are joined for as long as you hold.
 - **Building:** a Block in a mouth shuts it, and shuts the twin too. **Digging:** behind the wall run the cords; whoever digs there can cut a pair for the rest of the round.
 - **With friends:** two hold one line between them, the third walks through. Alone, a plug stays wherever you put it.
-- **Works part:** a coil of talking wire. **A first win opens:** a **pair of telephones**: put down one here and one there, anywhere in the same World, and step in at one end. One pair for each player. Not into a boss place, and not while you are being hit.
+- **Works part:** a coil of talking wire. **A first win opens:** a **pair of telephones**: one must stand in a room of your Base, the other may stand anywhere in the same World. Step in at one end, and you are at the other. One pair for each player. Not into a boss place, and not while you are being hit.
 - **Weapons:**
   - Steel, **Long Distance:** a short blade with a door on it. The blow comes out at the place where you last hung up, however far.
   - Shot, **Party Line:** the first four shots make a chain of small mouths; every later shot flies through all of them.
@@ -298,7 +298,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **If the line is lost for 10 seconds, it gets away,** with all its health. The bait does not come back, but it is easy to get. Next time it wears **your** lost line, and one more hook. By the tenth time it looks like a wreck itself.
 - **Building:** posts on the shore. Let the line run round one, and it brakes. Two or three in a row, and you have a plan. **Digging:** a channel leads it into shallow water, where it cannot dive.
 - **With friends:** all on one line, one behind the other. If the first lets go, the second has it.
-- **How it is woken:** fish at the Wave's Foot with a **Loose Minute**: a tiny bright thing that swims in the Cisterns' black water in the Dim, and is caught with a net or a bucket. There are always more.
+- **How it is woken:** fish at the Wave's Foot with a **Loose Minute**: a tiny bright thing that swims in the Cisterns' black water in the Dim, and is caught with the thread or a bucket. There are always more.
 - **A first win opens:** nothing on the way to the ending. But its things are as good as those of the last stage: *Good Leap*, an Accessory that lets you glide 60 Blocks after leaping out of water, and up a little; and a tall tale for every Resident.
 - **Weapons:**
   - Steel, **Tail End:** a tail fin as a blade. Each blow pushes a wave ahead of it; three waves in a row stand up as one.
@@ -435,7 +435,7 @@ The rules for all of [our World Events](events-and-places.md) hold here too: 60 
 | **Four kinds** | Riflemen (in rows), Lancers (on wooden horses), Cooks (throw hot soup, slow and wide), Sappers (bring a ladder and climb over your wall; they never break it) |
 | **What you do** | The drum cart goes in the middle. Reach the drum with the thread, or by a swing, and **beat it yourself: for ten seconds they march to your beat, wherever you walk.** Into a pit, for instance |
 | **End** | At 90, or when somebody unties the small drummer from the cart. He has been trying to say all the time that he does not even like marches |
-| **Reward** | **Tam moves in,** a Resident: he trades in machines' parts and joins things (his work belongs to the gear sheet). Tin, toy furniture, a tin soldier who salutes your friends |
+| **Reward** | **Tam moves in,** a Resident: he sells machine parts and joins two things for coins ([gear and growing](gear-and-growing.md#joining-in-several-steps)). Tin, toy furniture, a tin soldier who salutes your friends |
 | **Alone** | 90. The four kinds never use all their moves at once. A trench in front of the house is worth ten friends |
 
 ### One Lamp Too Many

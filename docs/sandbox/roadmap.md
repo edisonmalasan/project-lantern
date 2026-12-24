@@ -65,13 +65,13 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | 1.3 Slopes, half-Blocks, platforms | 1 platforms, and slopes the World maker cuts, **if #26 shows that you can walk up them** | 2 slopes and half-Blocks you hammer yourself |
 | 1.4 Depth layers | 1: two | 3 three, 7 High Spray, 8 Low Fires |
 | 1.5 Moving light | 1 | 3 glowing ores and Biomes |
-| 1.6 Liquids | 4 water | 5 buckets and pumps, 6 wax and the draining, 8 molten brass, undo water |
+| 1.6 Liquids | 4 water | 5 buckets and pumps, 6 wax and the draining, 8 molten brass, undo water. The Hanging Rain stands from step 3 as a place; its drops become undo water in 8 |
 | 1.7 Biomes | 1: two | 3, 4, 6, 7, 8. Small ones a few in each step |
 | 1.8 Spreading places and cleaning | 3 the Hush | 6 the Crumble, and the Hurry wakes at the Turning Point; 7 its own places and Mobs |
 | 1.9 Time, weather, dangers | 2 Bright and Dim | 3 rain, traps, ground that falls and the moon dial, 6 storms, 7 wind |
 | 2.1 Free building | 1 | 2 furniture and paint, 5 most of it |
 | 2.2 Rooms that count | 2 | |
-| 2.3 Residents, shops, coins, healing, Tunings, Quests | 2 Crumb, Peg, coins | 3 Dot and Quests, 4 Pling and Tunings, the rest one at a time |
+| 2.3 Residents, shops, coins, healing, Tunings, Quests | 2 Crumb, Peg, coins | 3 Dot and Quests, 4 Pling and Tunings, Dab and healing for coins, then two to five people in every step ([people and Firsts](people-and-firsts.md#who-comes-in-which-step)) |
 | 2.4 Happiness and great lamps | 3 | |
 | 3.1 Tools | 1 | Three better picks: from Old Hush (1), The Little Minute (4) and Brass Contrary (7). Drill and chain saw 7 |
 | 3.2 Ores | 1 brass | 3 cold iron, 4 blue copper, 6 singing nickel, 7 thunder tin, 8 the last two |

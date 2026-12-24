@@ -85,7 +85,7 @@ Danger runs from 0 (safe) to 4.
 | Pin Cellar | Floors of pins | Cross by thread | An Accessory, on the far side | 3 |
 | Dark Square | Dead lamps in rows | Your light is short | A spare wick | 3 |
 | Fallen Clock Hand | A giant clock hand in a crater | Its length is a climbing beam | Hour metal: upgrades without bars, a statue | 3 |
-| Hanging Rain | Drops hanging in the air | You jump higher and fall slowly | Undo water, which unmakes a crafted thing | 1 |
+| Hanging Rain | Drops hanging in the air | You jump higher and fall slowly | Undo water, which unmakes a crafted thing (from step 8; the place itself stands from step 3) | 1 |
 | Drifting Roofs (High Spray) | Roofs held on spray | Long swings between them | Sky chest: a movement item | 2 |
 | Lamplighter's Room | A small furnished cellar | None | A chest and a lamp | 0 |
 | Stopped Shrine | A clock figure holding a tool | None | That tool, if you wake the figure | 2 |
@@ -180,7 +180,7 @@ One seed number decides everything. **Only the Host makes the World**, so two co
 8. **Lay ores** by depth: deeper is better. Where each one lies is below.
 9. **Fill water** as still pools. How they flow: [liquids](liquids.md).
 10. **Scatter finds** to the quota in section 8. Then **cut slopes** (below).
-11. **Set the start** and a lit lamp on the flat stretch. **Bury the Residents who knock:** Crumb about 8 blocks under the start, not beside the lamp, and no two Residents within 80 blocks of each other. The first playable step leaves the Residents out.
+11. **Set the start** and a lit lamp on the flat stretch. **Bury the Residents who knock:** Crumb about 8 blocks under the start, not beside the lamp, and no two Residents within 80 blocks of each other. **Dab** lies in a block of ice in the cold ground under the Sunk Streets (step 4). The first playable step leaves the Residents out.
 12. **Check** (below). A failed check repairs the spot; a failed repair makes that region again.
 
 ### Slopes

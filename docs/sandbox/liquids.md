@@ -75,6 +75,6 @@ Changed cells travel in batches with Block changes. Each PC moves its own player
 | First playable step | No liquids |
 | **Smallest version** (Cisterns) | Water only: filled tanks, flowing when dug into, wading, swimming, air, drips as warning, Skim |
 | Next | Buckets, pumps, pipes, the air thread |
-| Later | Molten brass, wax, undo water, never-empty buckets, the draining |
+| Later | Molten brass, wax, undo water (step 8; until then the Hanging Rain is only a place where you jump higher and fall slowly), never-empty buckets, the draining |
 
 **Try first, two players, slow connection:** dig into the floor of a full tank and watch both screens; swim and swing under water; hand air down the thread.

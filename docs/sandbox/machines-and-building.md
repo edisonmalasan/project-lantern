@@ -236,7 +236,7 @@ Courses at the World's start: none. It is what players build.
 
 ### The wild night (step 5)
 
-This is [The Long Dim](more-bosses-and-events.md#the-long-dim) of the boss sheet, and its rules hold (the two were written on the same day as two Events). Added from here: a fishing line brings up **a Mob** in 1 catch of 5, after a 1-second warning (the thread jerks and hums). There are three kinds, only then, with their own finds. They never enter a Base.
+This is [The Long Dim](more-bosses-and-events.md#the-long-dim) of the boss sheet, and its rules hold. Added from here: a fishing line brings up **a Mob** in 1 catch of 5, after a 1-second warning (the thread jerks and hums). There are three kinds, only then, with their own finds. They never enter a Base.
 
 ### Other liquids
 
