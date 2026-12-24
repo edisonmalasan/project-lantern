@@ -137,7 +137,7 @@ All are stage 1: a hit takes 20, a heavy one 40, and the first weapons do 10.
 | **In your light** | It sits on top, blinded, 1 s longer than the usual 1.8 |
 | Best answer | Step off the heap, then hit it |
 | Never | Up through a floor that somebody built, or in a room of a Base |
-| Drops | 1 to 3 **velvet**. 1 in 3: brass ore, as it digs there too. Special: *Mole Mitts* (the name is taken, a new one is on its way), 1 in 10: you dig soil and loose ground a quarter faster |
+| Drops | 1 to 3 **velvet**. 1 in 3: brass ore, as it digs there too. Special: *Dirty Fingernails*, 1 in 10: you dig soil and loose ground a quarter faster |
 
 ## With a friend
 
