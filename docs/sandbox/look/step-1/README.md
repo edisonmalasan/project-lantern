@@ -338,7 +338,7 @@ In the Dim the clock's face keeps 0.36 of its light, as look.md says; `node chec
 
 ## (f) Weapons and tools in the hand
 
-For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **All 31 names of the first list PASS.** New since then: `kettle-eyes`, two pale dots that shine by themselves, so that you find your Kettle in the dark. The game always shows them with it, also while it whistles.
+For #41, #49, #51, #53, #54 and #56. The sheet is `hand`; seen in use: [hand-group.png](hand-group.png). **All its names PASS.** The last to come was `kettle-eyes`, two pale dots that shine by themselves, so that you find your Kettle in the dark. The game always shows them with it, also while it whistles.
 
 - **How a held thing lies:** as today's blade: it points to the right, 0,0 is the hand, the edge that hits first is below. The game puts it where the blade is now, and the figures' moves turn it. What stays upright (candle, door knocker) is only moved, not turned.
 - **`holds.json`** says how each thing is carried while nobody strikes, and which parts belong to it. The angles count as `weapon` does in `lantern-motion.js`: 0 down, 90 ahead, 180 up. Today's 58 would push the long ones into the ground.
@@ -421,6 +421,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** groups (a) to (f) and the Mobs of #52 have their PASS. Of group (g) `sign-burning`, `sign-open`, `thread-on-mob`, `friend-arrow` and four of the five Rarity marks have it. With them now, seen in [again.png](again.png): the pings, the mark of Ticking and `kettle-eyes`; and in [timber-group.png](timber-group.png) natural timber.
+**Art Director:** every name on the list has its PASS, all 213. The last ones are in [again.png](again.png) and [timber-group.png](timber-group.png). They were judged as still pictures; none has been seen in the running game yet.
 
 **Next:** nothing. Every name on the list is drawn; what comes back is drawn again.
