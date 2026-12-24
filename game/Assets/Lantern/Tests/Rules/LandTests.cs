@@ -28,6 +28,8 @@ namespace Lantern.Tests.Rules
 
         private const int Lowest = 80;
         private static readonly Spot Surface = new Spot(100, Lowest), Below = new Spot(100, 40);
+        // The middle of the window of everybody who is higher than this.
+        private static readonly Spot UpThere = new Spot(100, Lowest + LandTable.HighestMiddle);
 
         private World world;
         private WorldObjects objects;
@@ -223,7 +225,7 @@ namespace Lantern.Tests.Rules
         [Test]
         public void OnATreeTheGroundUnderItCounts()
         {
-            Put(300, Snow);
+            Put(300, Snow, UpThere);
             Is(Whitewood, At(new Spot(100, Lowest + 30)));
         }
 
@@ -250,8 +252,8 @@ namespace Lantern.Tests.Rules
         [Test]
         public void FromFortyEightRowsUpOnlyTheHeightCounts()
         {
-            Put(400, Snow);
-            Put(200, Marked(Sand, Sickness.Hurry), Surface);
+            Put(400, Snow, UpThere);
+            Put(200, Marked(Sand, Sickness.Hurry), UpThere);
             Assert.AreEqual(new LandHere(Whitewood, Sickness.Hurry), At(new Spot(100, Lowest + 47)));
             Is(Sky, At(new Spot(100, Lowest + 48)));
             Is(Sky, At(new Spot(100, 179)));
@@ -567,7 +569,7 @@ namespace Lantern.Tests.Rules
             for (int i = 0; i < Seconds * 12; i++)
                 At(Surface);
             double each = watch.Elapsed.TotalMilliseconds / Seconds;
-            TestContext.Progress.WriteLine($"Lands: {each:0.000} ms for each second of the Host, {each / 12:0.0000} ms for one count.");
+            WorldMessagesTests.Measured($"Lands: {each:0.000} ms for each second of the Host, {each / 12:0.0000} ms for one count.");
             Assert.Less(each, 50);
         }
     }

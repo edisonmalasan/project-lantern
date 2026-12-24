@@ -144,7 +144,8 @@ namespace Lantern.Rules
 
         /// <summary>
         /// All of a World but its Blocks, as it is now: the visits, the sky, the objects, the Plan, the finds, what lies
-        /// loose, the last lamps and the lands. It must be of the same moment as the Blocks, or something could be both on the ground and in a bag.
+        /// loose, the last lamps and the lands. It must be of the same moment as the Blocks, or something could be both on
+        /// the ground and in a bag.
         /// </summary>
         public static byte[] RestOf(SavedWorld world)
         {

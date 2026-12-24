@@ -509,7 +509,7 @@ namespace Lantern.Tests.Rules
         // ---- How much is sent
 
         // To a file, for a passing test's own words are not shown on GitHub.
-        private static void Measured(string what)
+        internal static void Measured(string what)
         {
             TestContext.Progress.WriteLine(what);
             string file = Environment.GetEnvironmentVariable("LANTERN_MEASURED");

@@ -1,0 +1,654 @@
+# Which land a place is, which Mobs come there, and what is saved and sent of it (#66). How this works: tools/break_rules.py
+
+[[break]]
+name = "window: one narrower"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'Across = 24'
+new = 'Across = 23'
+
+[[break]]
+name = "window: one wider"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'Across = 24'
+new = 'Across = 25'
+
+[[break]]
+name = "window: one lower"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'Up = 16'
+new = 'Up = 15'
+
+[[break]]
+name = "window: one higher"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'Up = 16'
+new = 'Up = 17'
+
+[[break]]
+name = "its middle may be four rows up"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'HighestMiddle = 3'
+new = 'HighestMiddle = 4'
+
+[[break]]
+name = "its middle may be two rows up"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'HighestMiddle = 3'
+new = 'HighestMiddle = 2'
+
+[[break]]
+name = "its middle is always at the player"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'Math.Min(spot.Y, world.LowestGround + HighestMiddle)'
+new = 'spot.Y'
+
+[[break]]
+name = "the sky a row later"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'SkyFrom = 48'
+new = 'SkyFrom = 49'
+
+[[break]]
+name = "the sky a row sooner"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'SkyFrom = 48'
+new = 'SkyFrom = 47'
+
+[[break]]
+name = "an evil from 149"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'EvilNeeded = 150'
+new = 'EvilNeeded = 149'
+
+[[break]]
+name = "an evil from 151"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'EvilNeeded = 150'
+new = 'EvilNeeded = 151'
+
+[[break]]
+name = "equal evils in another order"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '{ Sickness.Hurry, Sickness.Crumble, Sickness.Hush }'
+new = '{ Sickness.Crumble, Sickness.Hurry, Sickness.Hush }'
+
+[[break]]
+name = "equal evils in a third order"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '{ Sickness.Hurry, Sickness.Crumble, Sickness.Hush }'
+new = '{ Sickness.Hurry, Sickness.Hush, Sickness.Crumble }'
+
+[[break]]
+name = "no line for the city"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '''
+            new Land(LandKind.SunkCity),
+'''
+new = ''
+
+[[break]]
+name = "the surface begins a row higher"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'spot.Y >= world.LowestGround;'
+new = 'spot.Y > world.LowestGround;'
+
+[[break]]
+name = "the height goes before a fixed place"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'if (world.FixedPlaceAt(spot) is FixedPlace there)'
+new = 'if (spot.Y < world.LowestGround + SkyFrom && world.FixedPlaceAt(spot) is FixedPlace there)'
+
+[[break]]
+name = "no fixed places"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'return new LandHere(there.Land);'
+new = 'return null;'
+
+[[break]]
+name = "no sky"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'new LandHere(LandKind.OpenSky) : (LandHere?)null'
+new = 'new LandHere(LandKind.LongMeadow) : (LandHere?)null'
+
+[[break]]
+name = "a wide thing is two"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = ' && it.Spot == at && '
+new = ' && '
+
+[[break]]
+name = "things never count"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '                        counts[of]++;'
+new = '                        counts[of] += 0;'
+
+[[break]]
+name = "a platform counts"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'if (block.Shape == BlockShape.Platform)'
+new = 'if (block.Shape == BlockShape.Platform && block.Sickness == Sickness.None && false)'
+
+[[break]]
+name = "a marked platform counts for its evil"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '''
+                    if (block.Shape == BlockShape.Platform)
+                        continue;
+                    sick[(int)block.Sickness]++;'''
+new = '''
+                    sick[(int)block.Sickness]++;
+                    if (block.Shape == BlockShape.Platform)
+                        continue;'''
+
+[[break]]
+name = "a Block that is switched off does not count"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'if (block.Shape == BlockShape.Platform)'
+new = 'if (block.Shape == BlockShape.Platform || block.IsOff)'
+
+[[break]]
+name = "only healthy Blocks count for their land"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'int land = byBlock[(int)block.Kind];'
+new = 'int land = block.Sickness == Sickness.None ? byBlock[(int)block.Kind] : -1;'
+
+[[break]]
+name = "left of the World counts"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'int x = Math.Max(window.X, 0)'
+new = 'int x = window.X'
+
+[[break]]
+name = "below the World counts"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'int y = Math.Max(window.Y, 0)'
+new = 'int y = window.Y'
+
+[[break]]
+name = "right of the World counts"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'int right = Math.Min(window.Right, world.Width - 1)'
+new = 'int right = window.Right'
+
+[[break]]
+name = "above the World counts"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'top = Math.Min(window.Top, world.Height - 1)'
+new = 'top = window.Top'
+
+[[break]]
+name = "the surface is no meadow"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'isSurface ? LandKind.LongMeadow : LandKind.Caverns'
+new = 'isSurface ? LandKind.Caverns : LandKind.Caverns'
+
+[[break]]
+name = "below is a meadow"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'isSurface ? LandKind.LongMeadow : LandKind.Caverns'
+new = 'LandKind.LongMeadow'
+
+[[break]]
+name = "one more than its number"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'counts[i] >= needed(i) &&'
+new = 'counts[i] > needed(i) &&'
+
+[[break]]
+name = "lines do not matter"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '''
+line(i) < line(best)
+                    || line(i) == line(best) && counts[i]'''
+new = 'counts[i]'
+
+[[break]]
+name = "the upper line does not go first"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '(best < 0 || line(i) < line(best)'
+new = '(best < 0 || line(i) > line(best)'
+
+[[break]]
+name = "the larger number and not the larger share"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'counts[i] * needed(best) > counts[best] * needed(i)'
+new = 'counts[i] > counts[best]'
+
+[[break]]
+name = "of equal shares the last"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'counts[i] * needed(best) > counts[best] * needed(i)'
+new = 'counts[i] * needed(best) >= counts[best] * needed(i)'
+
+[[break]]
+name = "the picture has no memory"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'if (before < 0 || needed(before) == 0 ||'
+new = 'if (before < 10 || needed(before) == 0 ||'
+
+[[break]]
+name = "the picture keeps a land that was never counted"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = ' || needed(before) == 0 || '
+new = ' || '
+
+[[break]]
+name = "it stays only above nine tenths"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'counts[before] * 10 < needed(before) * 9'
+new = 'counts[before] * 10 <= needed(before) * 9'
+
+[[break]]
+name = "it stays down to eight tenths"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'counts[before] * 10 < needed(before) * 9'
+new = 'counts[before] * 10 < needed(before) * 8'
+
+[[break]]
+name = "an upper line does not take over"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '''
+bool gives = best >= 0 && (line(best) < line(before)
+                || line(best) == line(before)'''
+new = 'bool gives = best >= 0 && (line(best) == line(before)'
+
+[[break]]
+name = "a lower line takes over"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '|| line(best) == line(before) && counts[best]'
+new = '|| line(best) >= line(before) && counts[best]'
+
+[[break]]
+name = "a little more share is enough"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'counts[before] * needed(best) * 11'
+new = 'counts[before] * needed(best) * 10'
+
+[[break]]
+name = "more than a tenth more is needed"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '* 10 >= counts[before] * needed(best) * 11'
+new = '* 10 > counts[before] * needed(best) * 11'
+
+[[break]]
+name = "two lands may count the same Block"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'found[kind] = found[kind] < 0 ? i : throw new ArgumentException($"{lands[i].Kind} counts what another land counts.");'
+new = 'found[kind] = i;'
+
+[[break]]
+name = "a land may have two lines"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'if (lands.Select(land => land.Kind).Distinct().Count() != lands.Length)'
+new = 'if (lands.Length < 0)'
+
+[[break]]
+name = "the caverns are no ordinary ground"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'kind == LandKind.LongMeadow || kind == LandKind.Caverns'
+new = 'kind == LandKind.LongMeadow'
+
+[[break]]
+name = "the meadow is no ordinary ground"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = 'kind == LandKind.LongMeadow || kind == LandKind.Caverns'
+new = 'kind == LandKind.Caverns'
+
+[[break]]
+name = "a Guest counts what has not arrived"
+file = "game/Assets/Lantern/Rules/LandShown.cs"
+old = 'else if (arrived == null || arrived.Has(LandTable.Window(world, player)))'
+new = 'else'
+
+[[break]]
+name = "a Guest never counts"
+file = "game/Assets/Lantern/Rules/LandShown.cs"
+old = 'else if (arrived == null || arrived.Has(LandTable.Window(world, player)))'
+new = 'else if (arrived == null)'
+
+[[break]]
+name = "what is shown forgets"
+file = "game/Assets/Lantern/Rules/LandShown.cs"
+old = 'LandTable.IsSurface(world, player), Now)'
+new = 'LandTable.IsSurface(world, player), null)'
+
+[[break]]
+name = "a Guest waits also in a fixed place"
+file = "game/Assets/Lantern/Rules/LandShown.cs"
+old = 'if (LandTable.WithoutCounting(world, player) is LandHere sure)'
+new = 'if ((arrived == null || arrived.Has(LandTable.Window(world, player))) && LandTable.WithoutCounting(world, player) is LandHere sure)'
+
+[[break]]
+name = "only the first columns are asked for"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = 'for (int x = first.X; x <= last.X; x++)'
+new = 'for (int x = first.X; x < last.X; x++)'
+
+[[break]]
+name = "only the first rows are asked for"
+file = "game/Assets/Lantern/Rules/ArrivedChunks.cs"
+old = 'for (int y = first.Y; y <= last.Y; y++)'
+new = 'for (int y = first.Y; y < last.Y; y++)'
+
+[[break]]
+name = "the lowest ground may be below the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'set => lowestGround = value >= 0 && value <= Height'
+new = 'set => lowestGround = value <= Height'
+
+[[break]]
+name = "the lowest ground may be above the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'set => lowestGround = value >= 0 && value <= Height'
+new = 'set => lowestGround = value >= 0'
+
+[[break]]
+name = "a place of an unknown land"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'if (!LandTable.Real.Has(land))'
+new = 'if (land == LandKind.None)'
+
+[[break]]
+name = "a place without a width"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'area.Width < 1 || area.Height < 1'
+new = 'area.Height < 1'
+
+[[break]]
+name = "a place without a height"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'area.Width < 1 || area.Height < 1'
+new = 'area.Width < 1'
+
+[[break]]
+name = "a place that begins left of the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''
+|| area.X < 0 || area.Y < 0
+'''
+new = '''
+|| area.Y < 0
+'''
+
+[[break]]
+name = "a place that begins below the World"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''
+|| area.X < 0 || area.Y < 0
+'''
+new = '''
+|| area.X < 0
+'''
+
+[[break]]
+name = "a place out to the right"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '(long)area.X + area.Width > Width || '
+new = ''
+
+[[break]]
+name = "a place out above"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = ' || (long)area.Y + area.Height > Height)'
+new = ')'
+
+[[break]]
+name = "its right side runs over"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '(long)area.X + area.Width > Width'
+new = 'area.X + area.Width > Width'
+
+[[break]]
+name = "its top runs over"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '(long)area.Y + area.Height > Height'
+new = 'area.Y + area.Height > Height'
+
+[[break]]
+name = "more places than can be written"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'if (fixedPlaces.Count == byte.MaxValue)'
+new = 'if (fixedPlaces.Count == 1000)'
+
+[[break]]
+name = "only 254 places"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'if (fixedPlaces.Count == byte.MaxValue)'
+new = 'if (fixedPlaces.Count == byte.MaxValue - 1)'
+
+[[break]]
+name = "an old World's ground begins at its bottom"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''
+            LowestGround = SkyFrom;
+'''
+new = ''
+
+[[break]]
+name = "an old World is no city"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''
+            Fix(LandKind.SunkCity, new Area(0, 0, Width, Height));
+'''
+new = ''
+
+[[break]]
+name = "the larger place wins"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'SizeOf(place.Area) < SizeOf(smallest.Value.Area)'
+new = 'SizeOf(place.Area) > SizeOf(smallest.Value.Area)'
+
+[[break]]
+name = "of equal places the last"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'SizeOf(place.Area) < SizeOf(smallest.Value.Area)'
+new = 'SizeOf(place.Area) <= SizeOf(smallest.Value.Area)'
+
+[[break]]
+name = "the size of a place is its width"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'area.Width * area.Height;'
+new = 'area.Width;'
+
+[[break]]
+name = "a Guest hears nothing of the lands"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = '''
+            WriteLands(writer);
+'''
+new = '''
+            writer.Write(new byte[3]);
+'''
+
+[[break]]
+name = "more behind the facts"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'if (reader.BaseStream.Position != facts.Length)'
+new = 'if (reader.BaseStream.Position > facts.Length)'
+
+[[break]]
+name = "facts that are cut off are another error"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'wrong is ArgumentException or EndOfStreamException'
+new = 'wrong is ArgumentException'
+
+[[break]]
+name = "facts that cannot be are another error"
+file = "game/Assets/Lantern/Rules/World.cs"
+old = 'wrong is ArgumentException or EndOfStreamException'
+new = 'wrong is EndOfStreamException'
+
+[[break]]
+name = "not in the file"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+            world.World.WriteLands(writer);
+'''
+new = '''
+            writer.Write(new byte[3]);
+'''
+
+[[break]]
+name = "version 5 has lands already"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = 'if (version >= 6)'
+new = 'if (version >= 5)'
+
+[[break]]
+name = "a World of before is nothing"
+file = "game/Assets/Lantern/Rules/SaveFile.cs"
+old = '''
+                world.MakeAllSunkCity();
+'''
+new = '''
+                world.LowestGround = 0;
+'''
+
+[[break]]
+name = "a new World is nothing"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = '''
+            world.MakeAllSunkCity();
+'''
+new = ''
+
+[[break]]
+name = "around: across for up"
+file = "game/Assets/Lantern/Rules/Making/Area.cs"
+old = 'new Area(X - across, Y - up, Width + 2 * across, Height + 2 * up)'
+new = 'new Area(X - across, Y - across, Width + 2 * across, Height + 2 * across)'
+
+[[break]]
+name = "rare: one in fifty"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'RareOdds = 100'
+new = 'RareOdds = 50'
+
+[[break]]
+name = "day: other shares"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'Day = new MobShare[] { (MobKind.Trundler, 60)'
+new = 'Day = new MobShare[] { (MobKind.Trundler, 50)'
+
+[[break]]
+name = "night: other shares"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = '(MobKind.MothLamp, 25), (MobKind.ButtonThief, 15)'
+new = '(MobKind.MothLamp, 15), (MobKind.ButtonThief, 25)'
+
+[[break]]
+name = "below: no Silt Diver"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = '(MobKind.Downpipe, 10), (MobKind.SiltDiver, 20),'
+new = '(MobKind.Downpipe, 10),'
+
+[[break]]
+name = "fog: other shares"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = '(Weather.SootFog, (MobKind.MothLamp, 25))'
+new = '(Weather.SootFog, (MobKind.MothLamp, 20))'
+
+[[break]]
+name = "weather comes below too"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = '''
+            if (time == MobTime.Below)
+                return Below;
+            MobShare[] list = time == MobTime.Day ? Day : Night;'''
+new = '            MobShare[] list = time == MobTime.Below ? Below : time == MobTime.Day ? Day : Night;'
+
+[[break]]
+name = "weather replaces the list"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'list.Concat(InWeather.Where(line => line.Weather == weather).Select(line => line.Joins)).ToArray()'
+new = 'InWeather.Where(line => line.Weather == weather).Select(line => line.Joins).ToArray()'
+
+[[break]]
+name = "any weather brings them"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'InWeather.Where(line => line.Weather == weather)'
+new = 'InWeather.Where(line => true)'
+
+[[break]]
+name = "night by day"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'time == MobTime.Day ? Day : Night;'
+new = 'time == MobTime.Night ? Day : Night;'
+
+[[break]]
+name = "below goes by the clock"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = '!LandTable.IsSurface(world, spot) ? MobTime.Below : isDim ? MobTime.Night : MobTime.Day'
+new = 'isDim ? MobTime.Night : !LandTable.IsSurface(world, spot) ? MobTime.Below : MobTime.Day'
+
+[[break]]
+name = "the clock the wrong way round"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'isDim ? MobTime.Night : MobTime.Day'
+new = 'isDim ? MobTime.Day : MobTime.Night'
+
+[[break]]
+name = "a rare one at any time"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'list.Rare.Where(one => one.Times.Contains(time))'
+new = 'list.Rare.Where(one => true)'
+
+[[break]]
+name = "two rare ones"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = '!near.Any(IsRare) && '
+new = ''
+
+[[break]]
+name = "nobody's luck"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'rolls.Happens(1, RareOdds, luck)'
+new = 'rolls.Happens(1, RareOdds, 0)'
+
+[[break]]
+name = "all shares are equal"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'Array.ConvertAll(usual, line => line.Share)'
+new = 'Array.ConvertAll(usual, line => 1)'
+
+[[break]]
+name = "an evil without Mobs keeps the land's away"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = '''
+            if (evil.At(time, weather).Length == 0)
+                return land;
+'''
+new = '''
+            if (here.Evil == Sickness.None)
+                return land;
+'''
+
+[[break]]
+name = "in the meadow half are the land's"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'if (LandTable.IsOrdinary(here.Land) || land.At'
+new = 'if (land.At'
+
+[[break]]
+name = "a land without Mobs keeps the evil's away"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = ' || land.At(time, weather).Length == 0)'
+new = ')'
+
+[[break]]
+name = "the land's and the evil's changed about"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'rolls.OneOf(new[] { 1, 1 }) == 0 ? land : evil'
+new = 'rolls.OneOf(new[] { 1, 1 }) == 0 ? evil : land'
+
+[[break]]
+name = "a rare one of an evil does not count"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'lands.Values.Concat(evils.Values).Any('
+new = 'lands.Values.Any('
+
+[[break]]
+name = "a rare one of a land does not count"
+file = "game/Assets/Lantern/Rules/MobLists.cs"
+old = 'lands.Values.Concat(evils.Values).Any('
+new = 'evils.Values.Any('
