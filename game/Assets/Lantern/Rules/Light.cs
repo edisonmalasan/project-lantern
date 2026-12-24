@@ -96,13 +96,11 @@ namespace Lantern.Rules
                 throw new ArgumentOutOfRangeException(nameof(width), width, "A rectangle is at least one Spot wide.");
             if (height < 1)
                 throw new ArgumentOutOfRangeException(nameof(height), height, "A rectangle is at least one Spot high.");
-            if (sources == null)
-                throw new ArgumentNullException(nameof(sources));
             if (daylight < 0 || daylight > MostReach)
                 throw new ArgumentOutOfRangeException(nameof(daylight), daylight, "Daylight reaches 0 to 32 Blocks.");
 
             shining.Clear();
-            shining.AddRange(sources);
+            shining.AddRange(sources); // Throws if there are none at all.
             int skyNow = daylight == 0 ? 0 : (daylight + 1) * Air;
             int most = Math.Max(skyNow, mostGlow);
             foreach (LightSource source in shining)

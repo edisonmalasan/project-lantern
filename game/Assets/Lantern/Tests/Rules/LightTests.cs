@@ -428,11 +428,11 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
-        public void AGlowingBlockThatIsSwitchedOffUnderTheSkyStillGlows()
+        public void AGlowingBlockThatIsSwitchedOffUnderADarkSkyStillGlows()
         {
             var world = new World(80, 60);
             world[Middle] = new Block(BlockKind.Timber).Switched(true);
-            var light = new Light(world, skyFrom: 60, glowOf: kind => kind == BlockKind.Timber ? 3 : 0);
+            var light = new Light(world, glowOf: kind => kind == BlockKind.Timber ? 3 : 0);
 
             light.Update(new Spot(0, 0), 80, 60, new LightSource[0], 0);
 
