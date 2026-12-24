@@ -92,8 +92,8 @@ namespace Lantern.Rules
 
             float left = stands.X - stands.Width / 2, end = stands.X + stands.Width / 2;
             float atLeft = Math.Min(far, left - green.LeftWall), atRight = Math.Min(far, green.RightWall - end);
-            if (right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft)
-                right = !right;
+            HasTurned = right ? atRight < Uncle.LeastRoom && atLeft > atRight : atLeft < Uncle.LeastRoom && atRight > atLeft;
+            right ^= HasTurned;
             (float from, float to) = right ? (end, end + atRight) : (left - atLeft, left);
             landing = GroundLine.Fill(world, from + Boss.Margin, to - Boss.Margin, floor + high - Boss.Margin);
             if (isStretched)
@@ -116,6 +116,9 @@ namespace Lantern.Rules
         public override IReadOnlyList<DangerStrip> Warned => landing;
 
         public float Lands => Warning + takes;
+
+        /// <summary>A garden wall was too near, so he fell to his other side. Tell UncleChooser.Over.</summary>
+        public bool HasTurned { get; }
 
         /// <summary>
         /// His box: as he stood until he is down, then as he lies while he is Open. At the end he stands again.

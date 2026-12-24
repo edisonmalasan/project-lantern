@@ -1,6 +1,6 @@
 # What the Long Meadow needs as paintings
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** All three have their PASS; now comes [the comparison](#the-comparison-by-the-artist). The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A list, one recommendation, and [the words for a trial of three paintings](#the-trial-words-for-the-painter).** All three have their PASS; [the verdict](#the-verdict-on-the-ground): painted earth, drawn grass, and then the view. The other eleven need the user's yes. How the land looks: [the first five lands](../sandbox/lands-look.md#1-the-long-meadow).
 
 **The rule behind the list:** code decides the shape, painting gives the surface. We never ask for a finished piece of ground or a finished view, only for things that a script lays out. Then nothing has to fit without a seam but the two fillings.
 
@@ -129,3 +129,29 @@ Two pictures, 1920 x 1080, 77 pixels for a Block, **the same in everything but t
 - **Each of them** by day, in the dark with one lamp, and without colour. Not a word in the picture about which is which.
 
 I judge first, by four questions: Does the ram belong there? Where can I stand, seen in one glance? Are the players the first thing I see? Can I look at it for an hour? Then the user decides by the same two pictures.
+
+## The verdict on the ground
+
+By the Art Director, 2026-12-25. Pictures by the Artist (36f939f), the third by me with the same script.
+
+| | Earth | Grass | |
+|---|---|---|---|
+| [a](pictures/meadow-ground-a.png) | drawn | drawn | Good. The gap that the ram's sheet showed was mostly missing care, not missing paint |
+| [b](pictures/meadow-ground-b.png) | painted | painted | Prettiest on long level ground: soft, full, the green of the ram |
+| [**c**](pictures/meadow-ground-c.png) | **painted** | **drawn, in the painted greens** | **My recommendation** |
+
+[In the dark and without colour](pictures/meadow-ground-states.png) (a and b).
+
+**The four questions:** the ram belongs there in b and c, a little less in a, whose green is cooler. Where one can stand is seen at one glance in all three. The players stand out in all three. For an hour I would rather look at b or c: their earth is quieter and has no yellow glow.
+
+**Digging decides between b and c.** A hole and a ledge of 1 Block, b left, c right:
+
+![Painted and drawn grass on narrow ground](pictures/meadow-ground-narrow.png)
+
+The painted tufts are at least 2 Blocks long. On the narrow ledge one runs on into the step beside it. Shorter painted pieces could mend that, but players dig every shape there is, and drawn blades fit each of them by themselves. They can also bend in the wind one by one.
+
+**So the rule gets sharper:** what a player can dig or build has its edge from code. What only stands or lies there may be painted. The painted grass is kept as the model for colour and fullness, and is not used in the game.
+
+**What is now the weakest thing in the picture is the view and the oak:** flat clouds, flat hills, a tree of round bows. There painting helps most and costs least, for nobody digs in it. If the user says yes, the order is: view first (10 to 14), then the oak (8, 9), then flowers and bushes (6, 7), field stone (3) and small things in the earth (5). **11 more paintings, and 4 is not one of them: it is painted already and stays a model.**
+
+**Not looked at:** a pillar with two open sides, slopes longer than 2 Blocks, and how fast Unity draws new blades after each dug Block. The Lead Programmer measures the last one before anybody relies on it.

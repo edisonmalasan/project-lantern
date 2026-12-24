@@ -459,6 +459,9 @@ namespace Lantern.Tests.Rules
         {
             Assert.AreEqual((53.15f, 56.85f), Ends(UncleFall.Topple(world, Green, 51, true, false).Warned));
             Assert.AreEqual((36.65f, 49.35f), Ends(UncleFall.Topple(world, Green, 51.5f, true, false).Warned));
+            Assert.AreEqual((false, true, false), (UncleFall.Topple(world, Green, 51, true, false).HasTurned,
+                UncleFall.Topple(world, Green, 51.5f, true, false).HasTurned, UncleFall.Topple(world, Green, 51.5f, false, false).HasTurned));
+            StringAssert.Contains($"with less than {Uncle.LeastRoom} columns of room on the nearest player's side", Sheets.Read("docs/sandbox/boss-fights.md"));
             Assert.AreEqual((18.65f, 31.35f), Ends(UncleFall.Topple(world, Green, 16.5f, false, false).Warned));
             Assert.AreEqual((33.15f, 40.85f), Ends(UncleFall.Clap(world, Green, 16, 49, true).Warned));
             // With 2 columns at his left and 3 at his right he takes the 3.

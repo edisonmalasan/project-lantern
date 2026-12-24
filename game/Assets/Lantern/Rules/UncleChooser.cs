@@ -46,7 +46,7 @@ namespace Lantern.Rules
         private readonly HashSet<int> done = new HashSet<int>();
         // The last: when the last little flop is over, with its Open time.
         private double shapeSince, nextAt, littleIsOver;
-        private bool hasPoured, hasBitten;
+        private bool hasPoured, hasBitten, mustSpit;
         private UncleMove last;
         private float wide;
 
@@ -70,14 +70,21 @@ namespace Lantern.Rules
             Shape = form.Shape;
             wide = form.Box.Wide;
             shapeSince = now;
-            hasBitten = false;
+            hasBitten = mustSpit = false;
             done.Clear();
             turns.ForgetMoves();
             nextAt = now + RestFor(isBelowHalf);
         }
 
-        /// <summary>His attack is over, with the time he is Open afterwards. Not for a little flop.</summary>
-        public void Over(double now, bool isBelowHalf) => nextAt = now + (last == UncleMove.Bite ? Uncle.AfterBite : RestFor(isBelowHalf));
+        /// <summary>
+        /// His attack is over, with the time he is Open afterwards. Not for a little flop. hasTurned: as UncleFall says. Then
+        /// he spits next, or nobody could reach whoever stands in that corner.
+        /// </summary>
+        public void Over(double now, bool isBelowHalf, bool hasTurned = false)
+        {
+            nextAt = now + (last == UncleMove.Bite ? Uncle.AfterBite : RestFor(isBelowHalf));
+            mustSpit = hasTurned;
+        }
 
         private static float RestFor(bool isBelowHalf) => isBelowHalf ? Boss.RestBelowHalf : Boss.Rest;
 
@@ -130,7 +137,7 @@ namespace Lantern.Rules
 
         // Tower and pancake cannot follow anybody.
         private UncleTurn Rooted(UncleMove move, float reach, IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near) =>
-            Nearest(bodies, near).Away <= wide / 2 + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near);
+            !mustSpit && Nearest(bodies, near).Away <= wide / 2 + reach ? AtTheNearest(move, bodies, near) : Pips(bodies, near);
 
         private UncleTurn Pips(IReadOnlyDictionary<int, float> bodies, List<BossPlayer> near)
         {

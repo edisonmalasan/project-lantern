@@ -231,6 +231,24 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(UncleMove.Pips, Turn(At(1, 34, isDown: true), At(2, 33.9f - reach)).Move);
         }
 
+        [Test]
+        public void WhoeverStandsInTheCornerBesideHimGetsPips()
+        {
+            Becomes(UncleShape.Tower, 200, false);
+            var moves = new List<UncleMove>();
+            for (double now = 201; now < 211; now += 2)
+            {
+                moves.Add(Next(now, false, Ann, Ben).Value.Move);
+                chooser.Over(now + 0.5, false, hasTurned: moves.Count == 2);
+            }
+            CollectionAssert.AreEqual(new[] { UncleMove.Topple, UncleMove.Topple, UncleMove.Pips, UncleMove.Topple, UncleMove.Topple }, moves);
+
+            Next(211, false, Ann, Ben);
+            chooser.Over(212, false, hasTurned: true);
+            Becomes(UncleShape.Pancake, 220, false);
+            Assert.AreEqual(UncleMove.Clap, Next(221, false, Ann, Ben).Value.Move);
+        }
+
         // ---- Three little ones
 
         private void ThreeOfThem()

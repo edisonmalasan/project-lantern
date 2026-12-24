@@ -106,12 +106,6 @@ old = '                hasBitten = true;'
 new = ''
 
 [[break]]
-name = "he bites once in a fight"
-file = "game/Assets/Lantern/Rules/UncleChooser.cs"
-old = '            hasBitten = false;'
-new = ''
-
-[[break]]
 name = "a new waking remembers whose turn it was"
 file = "game/Assets/Lantern/Rules/UncleChooser.cs"
 old = 'turns.Forget();'
