@@ -22,6 +22,15 @@ Stone takes 2 swings at first. Better picks cut faster and 3 high. Digging must 
 
 **To try first:** dig, run and swing for ten minutes in a plain 1-unit cave, two players.
 
+### What a screen is, in Blocks
+
+By the Game Designer, 2026-12-24. **25 wide and 14 high:** from your own middle 12.5 to each side, 7 up and 7 down (`cameraSize` 7 on a 16 : 9 picture).
+
+- **"Within a screen" in any rule** means this rectangle round the player, not what a monitor shows. So a wider monitor gives nobody more, and the camera standing still at the edge of a room changes nothing. It counts for the drill's noise, the *Ore Whistle*, the 12 Mobs and the 12 traps on one screen.
+- **What is shown through walls further out than the picture reaches** (*Finder's potion* and *Good Eyes*, 20 Blocks) shows as a small glint on the edge of the screen, in its direction. The 8 nearest at most.
+- **A weapon's flight or a Mob's eyes** may reach further than 12.5: those are not sight. But no Mob attacks from outside the screen ([rules for every Mob](mobs.md#the-warning)).
+- **How far you see in a storm** is always less than this: [the storms](living-world.md#how-far-you-see-in-a-storm).
+
 ### What this asks of the Tether
 
 **The thread holds any Firm Block** (stone, timber, brass) in reach and in clear view, plus hooks and lamp posts that players place. Hard and deep ground (dark granite, cold iron and below) is Firm too. It does not hold loose ground (rubble, silt, snow) or polished iron. So a ceiling's material tells you at a glance whether you can swing.
@@ -186,7 +195,7 @@ After the ending, a fifth face sometimes shows a true moon: the rarest night, wh
 
 - **Before the dial comes (step 3)** the averages count.
 - **Gear:** a drill stays under [the cap on digging](gear-and-growing.md#pick-or-drill). Carts, tickers and everything else on a thread keep their time, so that no machine somebody built falls out of step.
-- The glint is the one of the *Finder's potion*, only nearer. With both, the potion's 20 Blocks count.
+- The glint is the one of the *Finder's potion*, only nearer. With both, the potion's 20 Blocks count, and its glints on the [edge of the screen](#what-a-screen-is-in-blocks).
 - One World Event in a Dim: on the Blank *The Long Dim* is rolled first, then the Night of Lost Things.
 
 ### Loose ground
@@ -197,7 +206,7 @@ After the ending, a fifth face sometimes shows a true moon: the rarest night, wh
 |---|---|
 | Spray | Water falls from the wave: pools fill, lampcaps grow |
 | Gale | Pushes you in the air, and lengthens a swing with the wind |
-| Soot fog | You see 14 Blocks; lamps make holes in it ([numbers](living-world.md#the-rest)) |
+| Soot fog | You see 8 Blocks; lamps make holes in it ([numbers](living-world.md#how-far-you-see-in-a-storm)) |
 | Falling Hour | Now and then a clock piece drops from the sky and leaves a Fallen Clock Hand |
 
 | Trap | Warning | Tether answer |

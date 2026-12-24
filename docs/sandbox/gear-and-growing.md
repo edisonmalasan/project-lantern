@@ -149,7 +149,7 @@ Speeds are Blocks a second, as in the weapons sheet. Ground of hardness 3 or mor
 |---|---|---|
 | Speed | as in the table | a third faster |
 | Reach | 5 | 4 |
-| Noise | Mobs within 8 Blocks look | Mobs within a screen look |
+| Noise | Mobs within 8 Blocks look | Mobs within [a screen](world.md#what-a-screen-is-in-blocks) look |
 | Tuning | yes | no |
 | Gains from "swing faster" (blades) | **half of it** | nothing |
 | Gains from "dig faster" | all | all |
@@ -274,7 +274,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 
 | Set | Each piece | All three | Power | Made from | Step |
 |---|---|---|---|---|---|
-| **Cellar set** (digging) | dig 5% faster | Your circle of light is half as wide again, ore within 8 Blocks glints | **Lamp Up:** for 10 s you see the ground within 15 Blocks as if it were glass | from stage 2: 8 metal and 10 felt; 10 snipper iron; 10 lead pipes | 5 |
+| **Cellar set** (digging) | dig 5% faster | Your circle of light is half as wide again, ore within 8 Blocks glints | **Lamp Up:** for 10 s you see the ground on your whole screen as if it were glass | from stage 2: 8 metal and 10 felt; 10 snipper iron; 10 lead pipes | 5 |
 | **Pier set** (fishing) | +5 fishing number | Two lines at once | **Quiet Now:** the next bite comes at once | 8 metal and 10 thread wax; 20 siltweed; 10 riveted plates | 5 |
 | **Scaffold set** (building) | place 10% faster | Reach +2, and in build mode you do not walk off an edge | **Bring Ladders:** a stair of platforms unfolds in front of you, 8 long, from your bag | 8 metal and 20 timber; 10 Rope shots; 10 buttons | 5 |
 | **Garden set** (growing, animals) | plants near you grow a tenth faster | A ripe plant you touch is cut and planted again | **Sunny Side:** the row in front of you ripens without Light, once a day | 8 metal and 10 rootfruit; 10 seeds; 4 living wood | 7 |
@@ -347,7 +347,7 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | When | *Hour hand* (time), *Moon Glass* (the dial's face), *Small Vane* (wind, weather) | **Almanac** |
 | Where | *Plumb line* (depth), *Compass Pin* (left and right of the start), *Ribbon gauge* (speed) | **Street Plan** |
 | Who | *Chalk Marks* (this Mob, beaten), *Head Count* (Mobs near), *Peep Glass* (a rare Mob or golden animal near) | **Guest List** |
-| What | *Float Bell* (fishing number), *Damage Dial* (damage a second), *Ore Whistle* (the best ore within a screen) | **Toolbox Lid** |
+| What | *Float Bell* (fishing number), *Damage Dial* (damage a second), *Ore Whistle* (the best ore within [a screen](world.md#what-a-screen-is-in-blocks)) | **Toolbox Lid** |
 
 **Where the twelve come from:** eleven are made at the Workbench, two metals and one small thing each, so you can have most of them long before the tree ([recipes](crafting-and-home.md#6-everything-else-you-can-make)): *Hour hand, Plumb line, Compass Pin* in step 2, *Ribbon gauge, Chalk Marks, Moon Glass, Small Vane* 3, *Head Count, Damage Dial* 4, *Float Bell* 5, *Ore Whistle* 6. The *Peep Glass* is the notebook's prize for 40%.
 
@@ -499,7 +499,7 @@ Those we have: Steady, Heat, Taut are **F**. Miner's, Glow, Air, Calm, Loud, Bit
 | **Company** | F | One more helper key | 1 music box, 2 lampcaps | 5 |
 | **Long Light** | F | Big Sparks cost 2 instead of 3, and never less. Heals still 3 | 2 gale poppies, 1 lamp oil | 7 |
 | **Thin Smoke** | F | Mobs see you half as far | 1 patina or Hush dust, 2 siltweed | 5 |
-| **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls | 2 glowbuds, 1 gem | 5 |
+| **Finder's** | W | Chests, pots, ore and spare flames within 20 Blocks glint through walls; those off the picture as a glint [on its edge](world.md#what-a-screen-is-in-blocks) | 2 glowbuds, 1 gem | 5 |
 | **Good Eyes** | W | Traps and their triggers show a bright edge within 20 Blocks | 1 glowbud, 1 moth thread | 5 |
 | **Builder's** | W | Place a quarter faster, reach +1 | 1 lampcap, 1 brick, 1 thread wax | 5 |
 | **Feather** | W | Fall half as fast; hold down to fall as usual | 1 paper wing, 1 gale poppy | 7 |
