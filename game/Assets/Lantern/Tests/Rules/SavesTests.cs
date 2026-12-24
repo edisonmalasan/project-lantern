@@ -66,6 +66,11 @@ namespace Lantern.Tests.Rules
         {
             byte[] bytes = file.Take(file.Length - 4).Concat(more).ToArray();
             bytes[5] = version;
+            return Closed(bytes);
+        }
+
+        private static byte[] Closed(byte[] bytes)
+        {
             uint number = 2166136261;
             foreach (byte one in bytes)
                 number = unchecked((number ^ one) * 16777619);
@@ -109,14 +114,17 @@ namespace Lantern.Tests.Rules
         {
             var disk = new PretendDisk();
             var saves = new Saves(disk);
-            saves.Save(SmallWorld(), Evening);
+            SavedWorld harbour = SmallWorld();
+            saves.Save(harbour, Evening);
+            saves.Save(harbour, Evening);
             saves.Save(new SavedCharacter(Other, "Reed", new Bag()), Evening);
             SavedCharacter wren = Character();
             saves.Save(wren, Evening);
             saves.Save(wren, Evening);
             disk.Files["notes.txt"] = new byte[3];
             disk.Files["x.world"] = new byte[3];
-            disk.Files[Id.ToString("N") + ".worldly"] = new byte[3];
+            disk.Files[Other.ToString("N") + ".worldly"] = new byte[3];
+            disk.Files[Other.ToString("N") + ".world.done"] = new byte[1];
             disk.Files.Remove(Main);
 
             CollectionAssert.AreEqual(new[] { Id }, saves.Worlds);
@@ -135,6 +143,7 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentOutOfRangeException>(() => Character(-1));
             Assert.Throws<ArgumentOutOfRangeException>(() => Character().SecondsPlayed = -1);
             Assert.AreEqual(Saved.LongestName, new SavedCharacter(Id, new string('ñ', Saved.LongestName), new Bag()).Name.Length);
+            Assert.AreEqual("Wren \ud83d\udd6f", SavedCharacter.Visitor(new SavedCharacter(Id, "Wren \ud83d\udd6f", new Bag()).Pack()).Name, "with a candle");
         }
 
         // Saving
@@ -235,6 +244,40 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(damaged, disk.Files[Main + ".damaged"]);
             Assert.AreEqual(backup, disk.Files[Main + ".bak"]);
             Assert.AreEqual(4, new Saves(disk).OpenCharacter(Id).It.SecondsPlayed);
+        }
+
+        [Test]
+        public void TheStartOfASessionIsKeptFromTheBackupIfTheFileWasDamaged()
+        {
+            PretendDisk disk = SavedOften(2);
+            var saves = new Saves(disk);
+            SavedCharacter character = saves.OpenCharacter(Id).It;
+            saves.Save(character, Evening);
+            saves.Save(character, Evening);
+            byte[] backup = disk.Files[Main + ".bak"];
+            disk.Files[Main] = Broken(disk.Files[Main]);
+
+            SaveNext(disk, 3);
+
+            Assert.AreEqual(backup, disk.Files[Main + ".old1"]);
+        }
+
+        [Test]
+        public void ASaveThatMissedItsPlaceBecomesTheBackupOfTheNext()
+        {
+            foreach (bool isThere in new[] { false, true })
+            {
+                PretendDisk disk = SavedOften(3);
+                byte[] missed = disk.Files[Main];
+                disk.Files[Main + ".new"] = missed;
+                disk.Files.Remove(Main);
+                if (isThere)
+                    disk.Files[Main] = Broken(missed);
+
+                SaveNext(disk, 4);
+
+                Assert.AreEqual(missed, disk.Files[Main + ".bak"], $"A damaged file in its place: {isThere}.");
+            }
         }
 
         [Test]
@@ -456,6 +499,57 @@ namespace Lantern.Tests.Rules
 
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenCharacter(Other), "another character's file");
             Refused(SaveRefusal.Damaged, () => new Saves(disk).OpenWorld(Id), "a character is not a World");
+
+            // Nor does it hide a copy of the right one, though it was saved more often.
+            PretendDisk often = SavedOften(5);
+            var other = new SavedCharacter(Other, "Reed", new Bag(), 77);
+            new Saves(often).Save(other, Evening);
+            often.Files[Other.ToString("N") + ".character.bak"] = often.Files[Other.ToString("N") + ".character"];
+            often.Files[Other.ToString("N") + ".character"] = often.Files[Main];
+            Assert.AreEqual(77, new Saves(often).OpenCharacter(Other).It.SecondsPlayed);
+        }
+
+        [Test]
+        public void AWholeFileThatCannotBeIsRefused()
+        {
+            byte[] character = SavedOften(1).Files[Main];
+
+            byte[] notOurs = character.Take(character.Length - 4).ToArray();
+            notOurs[0] ^= 1;
+            Refused(SaveRefusal.Damaged, () => SavedCharacter.Visitor(Closed(notOurs)), "another mark");
+
+            foreach (byte highest in new byte[] { 0xFF, 0x7F })
+            {
+                byte[] time = character.Take(character.Length - 4).ToArray();
+                time[37] = highest;
+                Refused(SaveRefusal.NewerGame, () => SavedCharacter.Visitor(Closed(time)), "a time before or after all times");
+            }
+
+            // The bag is last, and before it is written how long it is.
+            byte[] huge = character.Take(character.Length - 4).ToArray();
+            BitConverter.GetBytes(500_000_000).CopyTo(huge, huge.Length - new Bag().Pack().Length - 4);
+            huge = Closed(huge);
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            Refused(SaveRefusal.NewerGame, () => SavedCharacter.Visitor(huge), "a bag longer than the file");
+            Assert.Less(GC.GetAllocatedBytesForCurrentThread() - before, 1_000_000);
+        }
+
+        [Test]
+        public void AWorldWithOneChunkTwiceAndAnotherMissingIsRefused()
+        {
+            var disk = new PretendDisk();
+            SavedWorld saved = SmallWorld();
+            new Saves(disk).Save(saved, Evening);
+            string name = Id.ToString("N") + ".world";
+            byte[][] parts = saved.World.Chunks.Select(chunk => saved.World.Pack(chunk)).Select(part => BitConverter.GetBytes(part.Length).Concat(part).ToArray()).ToArray();
+            byte[] file = disk.Files[name];
+            IEnumerable<byte> start = file.Take(file.Length - 4 - parts.Sum(part => part.Length));
+            Assert.AreEqual(file, Closed(start.Concat(parts.SelectMany(part => part)).ToArray()), "This is how a World is written.");
+
+            parts[2] = parts[1];
+            disk.Files[name] = Closed(start.Concat(parts.SelectMany(part => part)).ToArray());
+
+            Refused(SaveRefusal.NewerGame, () => new Saves(disk).OpenWorld(Id));
         }
 
         // Files written by the first version

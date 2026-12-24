@@ -55,7 +55,7 @@ namespace Lantern.Rules
             Id = new Guid(reader.ReadBytes(16));
             Number = reader.ReadInt64();
             long time = reader.ReadInt64();
-            IsNewer = version != Version || Number < 0 || time < 0 || time > DateTime.MaxValue.Ticks;
+            IsNewer = version != Version || time < 0 || time > DateTime.MaxValue.Ticks;
             SavedAt = IsNewer ? default : new DateTime(time, DateTimeKind.Utc);
             IsWhole = expected == null || expected == Id;
         }
@@ -139,7 +139,8 @@ namespace Lantern.Rules
         private static byte[] ReadPart(BinaryReader reader)
         {
             int length = reader.ReadInt32();
-            if (length < 0 || length > reader.BaseStream.Length - reader.BaseStream.Position)
+            // Asked first, or a forged character could fill the memory of the Host.
+            if (length > reader.BaseStream.Length - reader.BaseStream.Position)
                 throw new EndOfStreamException("A part of it is longer than the file.");
             return reader.ReadBytes(length);
         }
