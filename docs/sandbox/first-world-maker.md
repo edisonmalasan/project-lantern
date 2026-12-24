@@ -670,7 +670,7 @@ t.....Q....#
 | `P` pipe mouths | 12 to 18 | **48 to 72**, 3 in each of 16 to 24 chambers |
 | `L` lit lamps | 2 | 2 |
 
-**The twenty chests,** in this order: 1 the Lamplighter's Room (*Grumpy Box*); 2 a chamber of the lower two rows (*Low Note*); 3 the chamber under the near entrance; 4 to 11 chambers of the upper two rows; 12 to 19 of the lower two; 20 the nearest house. The 30 between chests and "one in a chamber" stay. **The Game Designer's to confirm:** the number of chests and flames, and whether a chest here holds the bars of the ordinary row in [finds](finds.md) (I assume so: 20 chests in 192,000 Blocks is the usual 1 in 10,000).
+**The twenty chests,** in this order: 1 the Lamplighter's Room (*Grumpy Box*); 2 a chamber of the lower two rows (*Low Note*); 3 the chamber under the near entrance; 4 to 11 chambers of the upper two rows; 12 to 19 of the lower two; 20 the nearest house. The 30 between chests and "one in a chamber" stay. **Confirmed by the Game Designer:** 20 chests, 2 flames, and the bars of the ordinary row in [finds](finds.md). 20 chests in 192,000 Blocks is the usual 1 in 10,000.
 
 ### When the new things are made
 
@@ -705,7 +705,7 @@ By [the rule](#enough-for-four-players), with step 2's one large new need, **bra
 | Flat stone, for each player once | 9 each | 9 each | | 90 | Yes |
 | Silt | 20 | 40 | 30 · 50 | over 400 | Yes |
 
-The other things step 2's recipes ask (silt pearls, paper wings, snipper iron, lamp oil) come from Mobs without end. **Coins and Peg's prices are not counted here.** **What grows again:** a larger World gives back a thirtieth of its plants each minute (section 6), here 2 or 3 lampcaps.
+The other things step 2's recipes ask (silt pearls, paper wings, snipper iron, lamp oil) come from Mobs without end. **Coins cannot leave anybody stuck** ([why](crafting-and-home.md#who-sells-what-steps-2-to-4)). **Back walls** take 1 Block for 4: a room 10 × 5 is 13 stone. **What grows again:** a larger World gives back a thirtieth of its plants each minute (section 6), here 2 or 3 lampcaps.
 
 ### What the code needs, and what I doubt
 

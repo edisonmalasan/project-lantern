@@ -43,6 +43,30 @@ By the Game Designer, 2026-12-24. **25 wide and 14 high:** from your own middle 
 - **A hook or lamp post wins over a Block,** unless the Block is better by more than 0.25, about 10 degrees of exact aim. Somebody put it there for a reason. A friend you point at beats both.
 - **Without mouse or right stick it never takes the floor.** For Blocks, steering flat, downwards or not at all counts as forwards and up at 45 degrees. The thread's end must be at least 1 Block above your middle and never on a Block's top side. Otherwise a runner would catch the ground in front of them. With the mouse or right stick every side of every Block is allowed.
 
+### The Reel (step 2)
+
+By the Game Designer, 2026-12-24, for ticket 2N. First guesses, not played; the Lead Programmer has not checked yet that it can be built. It takes the place of the one in [the old plan](../first-area-rules.md#the-reel).
+
+**A tap flies you to it, holding swings.** The button, the aim and the choice stay as they are.
+
+| You tap (let go within 0.18 s) | With the Reel |
+|---|---|
+| A hook, a lamp post, a planted Street Lamp | You fly to it, then hop up |
+| The side of a Firm Block | You fly to it, then hop up. **Aim at the top Block of a wall and you land on it** |
+| The underside of a Firm Block | You fly until the thread is 1.5 long, then drop. Hold again to hang there |
+| The floor (only with mouse or right stick) | You fly there and land |
+| A friend, a Ghost, a Mob, one of your Helpers | The same as without the Reel |
+
+- **Reach 6,** as the thread. **Speed 18,** so 0.33 s for the whole way. After 0.5 s it ends, wherever you are.
+- **The hop:** 13 a second upwards, as when you jump off a thread; sideways at most 8. Your air dash is back.
+- **Ends early:** jump gives the hop at once, dash a dash. A hit, a friend's pull, falling, the pause menu or the target going away end it without a hop. A corner in the way does not: you slide along it.
+- **Not while** healing, fallen or snared.
+- **No hovering:** the same hook, or a Block within 2 of the last one, takes you again only when you have landed or been somewhere else on the thread.
+- **It costs nothing,** takes no slot and is yours for good, in every World.
+- **You get it** from Old Hush, everybody who took part, on the first win. Whoever has not got it, also from a win in step 1, touches the memory lamp of a beaten Old Hush.
+- **Your own PC moves you,** as in a swing, and tells the Host only what you hold.
+- **If hands tap by mistake too often,** or climbing walls makes digging shafts pointless, **take the Blocks away first** and keep hooks, lamp posts and Street Lamps.
+
 ## 2. Sizes and layers
 
 | World | Blocks, wide by deep | Running straight across | For |

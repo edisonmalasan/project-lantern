@@ -115,6 +115,7 @@ For every Mob that comes by itself. Those of a World Event follow that Event's o
 | **Potions and towns** | Calm: half the number (rounded up) and twice the time. Loud: twice the number, still at most 12, and half the time. [A town](living-world.md#a-town-step-5) of 3 Residents: three times the time |
 | **Stood still** | For 120 s never more than **2 Blocks** from the place where the count began. Whoever gets further away, by themselves or pushed, begins a new count there. Hitting, digging and building do not end it. It counts for each player alone: a friend who walks about still meets Mobs |
 
+- **From step 2 on nothing new comes in front of a back wall that a player built,** lit or not ([back walls](crafting-and-home.md#back-walls-step-2)). In front of a natural one the table holds.
 - **"Stood still" is one rule for two things:** also for [Mobs beaten by traps or helpers](weapons-and-rarity.md#6-drops) that drop only coins. That is when **all** players near the Mob have stood still.
 - **Why 8 s:** the hunting times in the weapons sheet count on 4 of one kind a minute. At 8 s about 7 come in a minute, of two or three kinds.
 
@@ -195,7 +196,7 @@ The lost things are **not Mobs until they are cross.** Calm ones cannot be hurt:
 | A pair counts | When the two touch, or stand within 1 Block for 0.5 s |
 | Tickets | 1 for each player for a pair, 2 when two players brought the twins |
 | The Other Boot | From a Cross Boot, 2 in 25, certain at the 25th |
-| At the stall | One Outfit piece 5 tickets · The Other Boot 10 · *Odd Glove*, the pet, 15. Open until dawn, also after Lost Property |
+| At the stall | One Outfit piece 5 tickets · The Other Boot 10 · *Odd Glove*, the pet, 15. Open until dawn, also after Lost Property. **In step 2 only The Other Boot is on sale:** Outfit pieces come in step 3, the pet in 4. Both hang there already with a card, "soon", and tickets keep for good |
 
 ### Step 3: the Glass Cave and the Sunk Ballroom
 
