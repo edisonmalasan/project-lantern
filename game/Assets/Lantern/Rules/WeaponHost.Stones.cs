@@ -147,12 +147,10 @@ namespace Lantern.Rules
         /// The Street Lamps that stand, as the Host has them. It takes away: Remove for who has fallen, Clear at a
         /// restart and when the World closes, Unheld after digging.
         /// </summary>
-        public PlantedLamps Lamps { get; } = new PlantedLamps();
+        public PlantedLamps Lamps { get; }
 
-        /// <summary>lamps: the World's, or null where there is no World with objects.</summary>
-        public WeaponHost(PlantedLamps lamps = null)
-        {
-        }
+        /// <summary>lamps: the World's (WorldObjects.Lamps), or null where there is no World with objects.</summary>
+        public WeaponHost(PlantedLamps lamps = null) => Lamps = lamps ?? new PlantedLamps();
 
         // A swing only with the lamp in the hand; a pull-out only beside your own.
         private HitRefusal JudgeLamp(Blow said)
