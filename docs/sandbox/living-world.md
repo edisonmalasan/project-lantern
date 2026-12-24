@@ -245,7 +245,7 @@ Added on 2026-12-24 by the Game Designer (AI). First guesses, not played. `pytho
 
 ## 7. Seeds (step 8)
 
-They replace the list in [events-and-places.md](events-and-places.md) section 5. A seed changes the recipe or one World rule; the maker's checks run on every mix, and a mix that fails 20 attempts says so.
+They replace the list in [events-and-places.md](events-and-places.md) section 5. **Their exact numbers, and the seeds that change the World's shape: [seeds](seeds.md).** A seed changes the recipe or one World rule; the maker's checks run on every mix, and a mix that fails 20 attempts says so.
 
 ### The nine special seeds
 

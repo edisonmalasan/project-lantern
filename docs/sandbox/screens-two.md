@@ -785,6 +785,8 @@ These screens have no World behind them, so they use the whole width. Somebody w
 | No Sky, Only Roofs, Upside Clock, One Roof: one of them | "Each begins in another place" |
 | Crowded, Golden Day, Big Ones with Nobody Out | "There would be nobody to change" |
 | No Sky or Only Roofs with Midnight Sharp | "Midnight Sharp already begins somewhere of its own" |
+| Far Homes with One Roof, Upside Clock or Midnight Sharp | "Each begins in another place" |
+| Far Homes in a World of 400 wide | "Needs a Small World or larger" |
 | Far Homes with fewer than two Teams | "Needs two Teams. Choose them after you start" (allowed) |
 
 **Decided by the Level Designer** ([places, part two](places-two.md#5-the-five-seed-pairs)): of five more pairs only one cannot join, and it is in the table. High Water with Dry City, Bare Streets with One Roof, Dry City with Wax Works, and No Sky with Bright Burns or Loud Sky **may all be ticked together.**

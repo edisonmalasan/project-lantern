@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Checks the reserved rectangles of docs/sandbox/places-two.md."""
+"""Checks the reserved rectangles of docs/sandbox/places-two.md and the seeds' of docs/sandbox/seeds.md."""
 import sys
 from pathlib import Path
 
 SHEET = Path(__file__).resolve().parent.parent / "docs/sandbox/places-two.md"
+SEEDS = SHEET.with_name("seeds.md")
 WIDE, HIGH, GAP, SHELL = 2000, 600, 8, 2
+HOMES, HOMES_APART = 4, 360
+SUNK = (1240, 1359)
 LAYERS = {"Low Fires": (0, 99), "Deep": (100, 279), "Under": (280, 419),
           "Roofline": (420, 499), "High Spray": (500, 599)}
 
@@ -62,6 +65,57 @@ def check(places):
                       for p in places if p["name"].endswith("tower"))
     if quarters != [(q, q) for q in range(4)]:
         faults.append("towers: not one in each quarter")
+    dab = [p for p in places if p["boss"] == "Dab"]
+    if not dab or dab[0]["layer"] != "Under":
+        faults.append("Dab: no place under the streets")
+    return faults
+
+
+def under_sunk_streets(places):
+    """Only the sheet as written: a mirrored World moves the Sunk Streets with it."""
+    return [f"{p['name']}: not under the Sunk Streets" for p in places
+            if p["boss"] == "Dab" and not (p["x"] >= SUNK[0] and p["x"] + p["w"] - 1 <= SUNK[1])]
+
+
+def read_seeds(text):
+    rects = []
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 8 or not cells[2].isdigit():
+            continue
+        seed, name, x, y, w, h, kind, within = cells
+        rects.append(dict(seed=seed, name=name, x=int(x), y=int(y), w=int(w), h=int(h),
+                          kind=kind, within=within))
+    return rects
+
+
+def inside(a, b):
+    return (a["x"] >= b["x"] and a["y"] >= b["y"]
+            and a["x"] + a["w"] <= b["x"] + b["w"] and a["y"] + a["h"] <= b["y"] + b["h"])
+
+
+def check_seeds(rects, places):
+    faults = []
+    by_name = {r["name"]: r for r in rects}
+    for r in rects:
+        n = r["name"]
+        if r["x"] < SHELL or r["y"] < SHELL or r["x"] + r["w"] > WIDE - SHELL or r["y"] + r["h"] > HIGH - SHELL:
+            faults.append(f"{n}: outside the World")
+        if r["within"] != "–" and not inside(r, by_name[r["within"]]):
+            faults.append(f"{n}: not inside {r['within']}")
+        need = GAP if r["kind"] == "place" else 0
+        for p in places:
+            if apart(r, p) < need:
+                faults.append(f"{n} and {p['name']}: too close")
+    for i, a in enumerate(rects):
+        for b in rects[i + 1:]:
+            if a["within"] != b["name"] and b["within"] != a["name"] and apart(a, b) < 0:
+                faults.append(f"{a['name']} and {b['name']}: overlap")
+    homes = sorted(r["x"] + r["w"] // 2 for r in rects if r["seed"] == "Far Homes")
+    if len(homes) != HOMES:
+        faults.append(f"homes: not {HOMES}")
+    if any(b - a < HOMES_APART for a, b in zip(homes, homes[1:])):
+        faults.append(f"homes: nearer than {HOMES_APART}")
     return faults
 
 
@@ -71,10 +125,13 @@ def mirrored(places):
 
 def main():
     places = read(SHEET.read_text(encoding="utf-8"))
-    faults = check(places) + [f"mirrored: {f}" for f in check(mirrored(places))]
+    faults = check(places) + under_sunk_streets(places) + [f"mirrored: {f}" for f in check(mirrored(places))]
+    rects = read_seeds(SEEDS.read_text(encoding="utf-8"))
+    faults += check_seeds(rects, places)
+    faults += [f"mirrored: {f}" for f in check_seeds(mirrored(rects), mirrored(places))]
     for f in faults:
         print(f)
-    print(f"{len(places)} places, {len(faults)} faults")
+    print(f"{len(places)} places, {len(rects)} of seeds, {len(faults)} faults")
     return 1 if faults or not places else 0
 
 
