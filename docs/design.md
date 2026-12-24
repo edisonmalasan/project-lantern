@@ -94,6 +94,7 @@ Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and
 | Movement (4.4) | The Reel, Skim and Tailwind; extra jumps, boots, dashes, wings, creatures to ride, carts and rails. They save time and reach treasure, but are never the only key |
 | Growing (4.5) | Hidden spare flames give health for good, and spare wicks give room for Light |
 | Healing | Hitting Mobs and bosses fills Light. Healing spends it. Potions help |
+| Variety | **As Terraria has it:** every Biome is a land of its own, with its own Mobs, boss, weapons, colours and mood. The clockwork city is one of them. [The order](sandbox/variety.md) comes before every older list of Biomes, Mobs, bosses and weapons |
 | Mobs | Each has a warning, an answer in our movement, and drops whose odds the notebook shows |
 | Bosses (4.6) | [Seven main bosses and four optional ones](sandbox/bosses-and-their-weapons.md), each a different kind of fight. Each has a place, a way to wake it and its own finds. A first win always gives what the next step needs. A Boss Part adds an extra reward. Beaten bosses can be fought again |
 | Difficulty (4.8) | [Five modes](sandbox/modes-and-together.md), chosen for each World: Free Build, for builders, with item research; Gentle; Normal; Hard; Very Hard. Harder means a new rule, not only numbers. All but Free Build can be switched later. Any player can make hits on themselves gentler |
@@ -126,7 +127,7 @@ Exact rules and numbers: [weapons, Rarity, Armour and drops](sandbox/weapons-and
 
 | Area | Decision |
 |---|---|
-| Look | Silksong's level of finish, in our own style: hand-drawn dark shapes, dark metal masks with a living flame behind them, clock parts, warm lamps against cold depth. Blocks are drawn as soft masses, not a grid of squares. The Artist and Animator thread draws and animates; the Art Director reviews |
+| Look | Silksong's level of finish, in our own style: hand-drawn dark shapes, dark metal masks with a living flame behind them, clear outlines. Every land has its own colours, light and mood, from bright and green to dark; clock parts and lamps belong to the city. Blocks are drawn as soft masses, not a grid of squares. The Artist and Animator thread draws and animates; the Art Director reviews |
 | Danger colours | Red, pink, violet and orange mean danger, and nothing else in a fight uses them |
 | Engine and platform | Unity, 2D. Windows on Steam first, controller and keyboard from the start. Each PC moves only its own player; the Host decides the rest ([why](adr/0001-players-own-their-movement.md)) |
 | Developer | One person, full time, new to Unity, with AI agents |

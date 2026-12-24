@@ -10,7 +10,7 @@ Lantern Spirits are small people in dark metal masks with a living flame burning
 2. **Dark in front of light.** Play happens in front of haze that is lighter than any character. Limbs, floors and outlines are `ink`. The nearer a layer, the darker it is.
 3. **Outline first, colour second.** Every character, attack and button must be clear as a black shape. Then it gets its colour.
 4. **The flame is the face.** Mood, health and speed are shown by the flame behind the mask and the two bright eyes in it. No mouths, no text over heads.
-5. **It is all one clock.** Weapons are clock hands and a pendulum, rings are minute marks, hours are flames, the first boss is a bell. When something new is needed, look for it in a clock tower first.
+5. **It is all one clock, in the clockwork city only.** Since 24 December 2026 every other land has its own shapes, colours and mood ([variety](../sandbox/variety.md)); the Art Director is rewriting this page for it. In the city, weapons are clock hands and a pendulum, rings are minute marks, hours are flames, the first boss is a bell. When something new is needed, look for it in a clock tower first.
 
 ## Our own, not a copy
 

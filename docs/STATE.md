@@ -35,6 +35,10 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 | #63 the same for Mobs, the thread, weapons and Old Hush | Lead Programmer | `feat/fight-messages` | Starts with QA's three small notes on #61 |
 | Step 2, 2A: the Bright and the Dim, rules only | Extra worker, Mobs | `feat/bright-and-dim` | After `fix/find-each-other-notes` |
 
+### In work, and first in line: variety as Terraria has it
+
+**The user's order of 2026-12-24:** no more one dark theme for everything. Every Biome is a land of its own with its own Mobs, boss and weapons. [The order, and who does what](sandbox/variety.md). The Game Designer leads and makes the big table; the user sees it, with one picture of several lands, before anything is drawn in number. Until then nobody designs, draws or builds new Mobs, bosses, weapons or Biomes from the older lists. Rules that every land needs (digging, saving, messages, falling, light, day and night) go on as planned.
+
 ### In work: the new head and hands
 
 **The user approved them** on 2026-12-24: a dark metal mask with a living flame behind it, and simple glowing hands ([new heads](concepts/heads/README.md), number 1). The Art Director leads: rules and sheets first, then the Artist draws the four players, their Ghosts and every small picture that shows a player. Names, words and rules do not change.
