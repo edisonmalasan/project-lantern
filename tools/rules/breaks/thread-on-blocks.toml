@@ -144,13 +144,7 @@ new = '''CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: true);'''
 [[break]]
 name = "a side met from behind is not seen"
 file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = '&& (met.Side == hold.Side || met.Along >= AtTheEnd)'
-new = ''
-
-[[break]]
-name = "a way may end where the Block has another side too"
-file = "game/Assets/Lantern/Rules/ThreadAim.cs"
-old = '|| met.Along >= AtTheEnd'
+old = '&& met.Side == hold.Side'
 new = ''
 
 [[break]]

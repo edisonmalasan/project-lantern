@@ -11,8 +11,6 @@ namespace Lantern.Rules
     {
         // Without mouse or right stick the thread's end is at least this far above the player's middle.
         private const float RoughlyAbove = 1f;
-        // This far along the way to the end counts as there.
-        private const float AtTheEnd = 0.99f;
 
         // One side of one cell that could be taken, or could be the reason why nothing is.
         private readonly struct Face
@@ -132,11 +130,11 @@ namespace Lantern.Rules
             !look.Rough || hold.Y >= look.Y + RoughlyAbove && side.ToX >= side.X;
 
         // Whether the straight way to the end meets nothing before it. The Host asks the same, so that it grants what was
-        // chosen. Meeting the cell itself by another of its sides, well before the end, means the side faces away.
+        // chosen. Meeting the cell itself by another of its sides means the side faces away.
         internal static bool IsInView(World world, float x, float y, ThreadHold hold)
         {
             CellHit? hit = CellCast.First(world, x, y, hold.X, hold.Y, 0, platformsStop: false);
-            return !(hit is CellHit met) || met.Spot == hold.Spot && (met.Side == hold.Side || met.Along >= AtTheEnd);
+            return !(hit is CellHit met) || met.Spot == hold.Spot && met.Side == hold.Side;
         }
 
         // Nothing that holds was to be had: the reason of the Block nearest to the aim, or none.
