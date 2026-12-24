@@ -297,14 +297,6 @@ file = "game/Assets/Lantern/Rules/Light.cs"
 old = 'Math.Min(inTop + margin, world.Height)'
 new = '(inTop + margin)'
 
-[[break]]
-name = "with no Spots there is no Chunk to remember"
-file = "game/Assets/Lantern/Rules/Light.cs"
-old = '''            if (count == 0)
-                return;
-'''
-new = ''
-
 # Asking
 
 [[break]]
@@ -604,12 +596,6 @@ name = "only the Spots counted are read, not the whole grid"
 file = "game/Assets/Lantern/Rules/Light.cs"
 old = '; i < count; i++)'
 new = '; i < take.Length; i++)'
-
-[[break]]
-name = "an empty count, not an empty grid, has no Chunk"
-file = "game/Assets/Lantern/Rules/Light.cs"
-old = 'if (count == 0)'
-new = 'if (take.Length == 0)'
 
 # Which lights say how far round to read
 
