@@ -8,15 +8,19 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | Group | Names | Pictures with all frames |
 |---|---|---|
 | (a) Large drawings | 9 | 9 |
-| (a) Edge sheets | 8 | 416 |
-| (a) Single pieces of ground | 26 | 83 |
-| (b) What stands in the World | 41 | 71 |
+| (a) Edge sheets | 7 | 364 |
+| (a) Single pieces of ground | 26 | 64 |
+| (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
 | (d) Three Mobs | 14 | 27 |
-| **All** | **153** | **661** |
+| Later: Mobs of #52 | 16 | 25 |
+| Later: weapons and tools in the hand | 26 | 38 |
+| Later: small signs | 6 | 13 |
+| Later: natural timber | 2 | 53 |
+| **All** | **207** | **726** |
 <!-- /count -->
 
-An edge sheet counts as one name and 52 small pictures, because one script makes all eight. So there are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
+An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
 
 ## How they reach the game
 
@@ -37,30 +41,34 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
 |---|---|---|---|---|---|---|---|---|
 | `ground-stone` | Stone: boulders and broken masonry | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look, drawn again at 80 |
-| `ground-timber` | Timber: crushed beams | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look, drawn again at 80 |
 | `ground-silt` | Silt: long soft layers | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look, drawn again at 80 |
 | `ground-rubble` | Rubble: small stones and grit. The large stones lie on top, one by one | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | New as a drawing |
 | `ground-hard` | Hard stone: tall, closed, without joints. Not darker stone, another shape | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | New look |
-| `ground-brass` | Brass ore: bent scraps, packed | 8 x 8 | 640 x 640 | corner | 1 | lit | #38 #51 | Looks like today's vein |
-| `ground-cold-iron` | Cold iron ore: straight needles, pale and dull | 8 x 8 | 640 x 640 | corner | 1 | lit | #38 #46 | New look. Told from brass by shape |
-| `ground-frame` | Old wall, which nobody can dig: large cut stones with iron clamps | 8 x 8 | 640 x 640 | corner | 1 | lit | #38 #50 | New look. Not in the brief, but the Belfry and the World's edge are made of it |
+| `ground-brass` | Brass ore: bent scraps, packed | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #51 | Looks like today's vein. Repeats every 8 Blocks, so it is there twice each way |
+| `ground-cold-iron` | Cold iron ore: straight needles, pale and dull | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | New look. Told from brass by shape. Repeats every 8 |
+| `ground-frame` | Old wall, which nobody can dig: large cut stones with iron clamps | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #50 | New look. Not in the brief, but the Belfry and the World's edge are made of it. Repeats every 8 |
 | `ground-wall` | Natural back wall: folds, no joints, no pale line | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | New as a drawing |
+| `ground-wall-built` | Built back wall: plain boards that lie flat, darker and softer than the Blocks in front | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet |
 <!-- /drawings -->
 
 ### The edges
 
-**One Block is cut into four quarters.** Each quarter looks at three neighbours and is one of five things: outer corner, inner corner, side edge, level edge, or nothing, in the middle. That is 4 quarters x 4 cases, each in 3 looks, and 4 slopes: 52 pieces. Every piece is there twice: **a mask** (how much of it is ground; the large drawing shows through it) and **the lines** on it (pale line, chips, crumbs, which may stick out).
+**One Block is cut into four quarters.** Each quarter looks at three neighbours and is one of five things: outer corner, inner corner, side edge, level edge, or nothing, in the middle. That is 4 quarters x 4 cases, each in 3 looks, and 4 slopes: 52 pieces. Every piece is there twice, at the same place on two sheets: **`edge-stone-mask`** (white is ground: the large drawing shows through it) and **`edge-stone`**, the lines on it (pale line, chips, crumbs, which may stick out).
 
 - So one large drawing works with any edge, and ore is only one more ground with an edge of its own.
 - Tops stay within 0.05 of what is solid, sides within 0.12, as decided.
-- It fits a Unity Tilemap with half-Block cells and a small shader. **This is a proposal to the Lead Programmer.** The other way is one mesh for each Chunk; the same pictures work for it.
+- **How the game puts them together:** one mesh for each Chunk with a small shader, not the Tilemap ([the Lead Programmer's answer](https://github.com/edisonmalasan/project-lantern/issues/38#issuecomment-8022055740), not tried yet). It asks for these:
+  - A quarter is 40 x 40 pixels in the middle of a piece of 80 x 80. A slope is a whole Block, 80 x 80 in the middle of 120 x 120.
+  - Where the ground goes on, the mask stays full for 2 pixels past the quarter. Only towards air may it stick out further.
+  - 2 clear pixels between pieces at least. The clear pixels round a line have the line's colour.
+  - All large drawings are 1280 x 1280. A half Block is the two lower quarters.
+- Names: `tl`, `tr`, `bl`, `br` is the quarter (top left and so on), then the case (`outer` corner, `inner` corner, `side`, `level`), then the look 1 to 3: `tl-outer-1`. A slope has the name of the corner that is solid: `slope-bl`.
 - Dark towards the inside, and shadow on the back wall, are not pictures. They come from how far a Block is from air, which the rules of light know.
 
 <!-- edges -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
 |---|---|---|---|---|---|---|---|---|
 | `edge-stone` | Edge of stone: cornered, chips, unbroken pale line on tops | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
-| `edge-timber` | Edge of timber: cornered, splinters, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-silt` | Edge of silt: round, crumbs, broken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-rubble` | Edge of rubble: round stones stick out, broken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
 | `edge-hard` | Edge of hard: straight, long facets, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 #41 |  |
@@ -76,16 +84,16 @@ Those drawn at 160 pixels for a Block lie on the sheet `marks`, the others on `g
 <!-- pieces -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
 |---|---|---|---|---|---|---|---|---|
-| `built-stone` | Stone that a player placed: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 |  |
-| `built-timber` | Timber that a player placed: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 |  |
-| `built-hard` | Hard stone that a player placed: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 |  |
-| `built-brick` | Brick that a player placed: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 #51 |  |
-| `built-glass` | Glass, seen through that a player placed: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 #51 |  |
-| `cap-stone` | Stone: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 3 | lit | #41 |  |
-| `cap-timber` | Timber: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 3 | lit | #41 |  |
-| `cap-hard` | Hard stone: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 3 | lit | #41 |  |
-| `cap-brick` | Brick: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 3 | lit | #41 |  |
-| `cap-glass` | Glass, seen through: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 3 | lit | #41 |  |
+| `built-stone` | Stone, built: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 |  |
+| `built-timber` | Timber, built: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 | Also the walls of houses that stood there already |
+| `built-hard` | Hard stone, built: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 |  |
+| `built-brick` | Brick, built: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 #51 | Its kind of Block comes with #59 |
+| `built-glass` | Glass, seen through, built: one cut piece, straight joints | 1 x 1 | 80 x 80 | corner | 3 | lit | #41 #51 | Its kind of Block comes with #59 |
+| `cap-stone` | Stone: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 1 | lit | #41 |  |
+| `cap-timber` | Timber: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 1 | lit | #41 |  |
+| `cap-hard` | Hard stone: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 1 | lit | #41 |  |
+| `cap-brick` | Brick: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 1 | lit | #41 |  |
+| `cap-glass` | Glass, seen through: the pale cap on its top | 1 x 0.2 | 80 x 16 | corner | 1 | lit | #41 |  |
 | `platform-left` | Platform, left | 1 x 0.5 | 80 x 40 | corner | 1 | lit | #38 #41 |  |
 | `platform-middle` | Platform, middle | 1 x 0.5 | 80 x 40 | corner | 1 | lit | #38 #41 |  |
 | `platform-right` | Platform, right | 1 x 0.5 | 80 x 40 | corner | 1 | lit | #38 #41 |  |
@@ -96,7 +104,7 @@ Those drawn at 160 pixels for a Block lie on the sheet `marks`, the others on `g
 | `aim` | The Block you aim at | 1.2 x 1.2 | 192 x 192 | middle | 1 | own light | #41 |  |
 | `aim-far` | Out of reach: corners only | 1.2 x 1.2 | 192 x 192 | middle | 1 | own light | #41 |  |
 | `aim-no` | Refused: the frame is broken in two | 1.2 x 1.2 | 192 x 192 | middle | 1 | own light | #41 |  |
-| `crumb` | Pieces that fly off: stone, timber, silt, brass, cold iron, glass | 0.25 x 0.25 | 40 x 40 | middle | 18 | lit | #41 | 3 of each |
+| `crumb` | Pieces that fly off: 1 to 3 stone, 4 to 6 splinters, 7 to 9 soft | 0.25 x 0.25 | 40 x 40 | middle | 9 | lit | #41 | Pale, so that the game can tint them: ore and glass use the first three |
 | `trickle` | Dust under loose ground that is about to fall | 0.6 x 0.8 | 96 x 128 | top | 3 | lit | #41 |  |
 | `glint` | Star on ore | 0.6 x 0.6 | 96 x 96 | middle | 1 | own light | #38 | The game turns it on and off |
 | `grass` | Tufts on tops | 0.6 x 0.4 | 48 x 32 | foot | 4 | lit | #38 |  |
@@ -112,7 +120,7 @@ The far city behind holes is there already (`Resources/Room`).
 | Name | Shows | Spots | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | `chest` | Chest: shut, open, open and empty | 1 x 1 | 1.1 x 1.1 | 176 x 176 | foot | 3 | lit | #45 #51 #59 |  |
-| `chest-light` | What shines out of its gap before you have opened it | 1 x 1 | 1.4 x 1.1 | 224 x 176 | foot | 1 | own light | #51 |  |
+| `chest-light` | What shines out of its gap | 1 x 1 | 1.4 x 1.1 | 224 x 176 | foot | 1 | own light | #51 | Only on a found chest that you have not opened yet. Each player sees their own |
 | `workbench` | Workbench, with vice and saw | 2 x 1 | 2.1 x 1.3 | 336 x 208 | foot | 1 | lit | #45 #59 |  |
 | `forge-2` | Forge 2: a stove with a chimney and a melting pot | 2 x 2 | 2.1 x 2.2 | 336 x 352 | foot | 1 | lit | #45 #51 #59 |  |
 | `forge-2-light` | Its fire | 2 x 2 | 2.1 x 2.2 | 336 x 352 | foot | 3 | own light | #45 #51 | Pale gold, never orange |
@@ -146,7 +154,12 @@ The far city behind holes is there already (`Resources/Room`).
 | `glowbud` | Glowbud: shut, open | 1 x 1 | 0.6 x 0.8 | 96 x 128 | foot | 2 | lit | #46 #59 |  |
 | `flat-stone` | Flat stones in a dry stream | 1 x 1 | 0.9 x 0.3 | 144 x 48 | foot | 2 | lit | #46 #59 |  |
 | `pipe-mouth` | Mouth of a drain pipe, out of the wall at the left | 1 x 1 | 1 x 1 | 160 x 160 | wall | 1 | lit | #46 #48 #59 |  |
-| `buried-lamp` | The Street Lamp in its stone: a lit head behind cracks | 1 x 1 | 1 x 1 | 160 x 160 | corner | 1 | own light | #46 #53 |  |
+| `buried-lamp` | The Street Lamp in its stone: the stone | 1 x 1 | 1 x 1 | 160 x 160 | corner | 1 | lit | #46 #53 |  |
+| `buried-lamp-light` | Its lit head behind the cracks | 1 x 1 | 1 x 1 | 160 x 160 | corner | 1 | own light | #46 #53 |  |
+| `house-window` | Window on the back wall of a house | - | 1.2 x 1.4 | 192 x 224 | middle | 1 | lit | #46 | A picture only: nothing to stand on |
+| `house-window-light` | Somebody left the light on | - | 1.2 x 1.4 | 192 x 224 | middle | 1 | own light | #46 |  |
+| `house-door-frame` | Frame round the open doorway, 2 high | - | 1.2 x 2.2 | 192 x 352 | foot | 1 | lit | #46 | A picture only |
+| `house-eaves` | Eaves that hang under the edge of the roof: left end, middle, right end | - | 1 x 0.5 | 160 x 80 | top | 3 | lit | #46 | A picture only. The top of the roof stays exactly true |
 | `practice-dummy` | Practice dummy: at rest, hit | 1 x 1 | 0.9 x 1.3 | 144 x 208 | foot | 2 | lit | #45 #59 |  |
 | `dinner-bell` | Dinner bell on its stand: at rest, ringing | 1 x 1 | 0.8 x 1.1 | 128 x 176 | foot | 2 | lit | #45 #59 | Flat triangle, so nobody takes it for the boss |
 | `popper` | Popper, standing | 1 x 1 | 0.6 x 0.7 | 96 x 112 | foot | 1 | lit | #51 #59 |  |
@@ -205,16 +218,16 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | `trundler-body` | Trundler: the cart, with its handles as arms | 1.7 x 1.1 | 272 x 176 | middle | 1 | lit | #48 |  |
 | `trundler-wheel` | Wheel with felt | 0.6 x 0.6 | 96 x 96 | middle | 1 | lit | #48 | Two of them; the game turns them |
 | `trundler-lamp` | Its lamp eye: usual, narrow (warning, attack), swirl (stunned), half shut (rest) | 0.5 x 0.5 | 80 x 80 | middle | 4 | own light | #48 |  |
-| `trundler-danger` | The front that will hurt: a red plate with teeth | 0.6 x 1.1 | 96 x 176 | middle | 1 | own light | #48 |  |
+| `trundler-danger` | The front that will hurt: red, 3 or 4 large teeth pointing forward | 0.6 x 1.1 | 96 x 176 | middle | 1 | own light | #48 |  |
 | `snipper-blade` | Wick Snipper: one blade with its foot. The other is this one turned round | 0.5 x 1.4 | 80 x 224 | middle | 1 | lit | #48 |  |
 | `snipper-rivet` | The rivet, with its eye: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #48 |  |
 | `snipper-grip` | Handle ring | 0.5 x 0.6 | 80 x 96 | middle | 1 | lit | #48 |  |
-| `snipper-danger` | The cutting edge that will hurt | 0.3 x 1 | 48 x 160 | middle | 1 | own light | #48 |  |
+| `snipper-danger` | The cutting edge that will hurt: pink, one long smooth clock hand, point forward | 0.3 x 1 | 48 x 160 | middle | 1 | own light | #48 |  |
 | `downpipe-head` | Downpipe: the elbow with its mouth: usual, swollen (warning), spitting, dripping (rest) | 1 x 1 | 160 x 160 | middle | 4 | lit | #48 |  |
 | `downpipe-eye` | Its lamp eye: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #48 |  |
 | `downpipe-neck` | One piece of its neck | 0.6 x 0.5 | 96 x 80 | middle | 1 | lit | #48 | Repeated as far as it leans out |
-| `downpipe-danger` | The rim that will hurt | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #48 |  |
-| `water-ball` | The ball it spits | 1 x 1 | 160 x 160 | middle | 2 | own light | #48 |  |
+| `downpipe-danger` | The rim that will hurt: violet, closed, with short minute marks | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #48 |  |
+| `water-ball` | The ball it spits: violet closed rim with minute marks, dark violet inside | 1 x 1 | 160 x 160 | middle | 2 | own light | #48 |  |
 | `water-splash` | The ball breaks | 1.4 x 0.8 | 224 x 128 | middle | 3 | lit | #48 |  |
 <!-- /mobs -->
 
@@ -226,23 +239,111 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | Downpipe | only an eye in the pipe's mouth | comes out and swells, 0.7 s | spits | hangs half out and drips, 1.8 s |
 <!-- /poses -->
 
-**Danger colours follow the boss,** so that a player learns them once: what runs along the ground is red with teeth (Trundler, as a Slam's wave), what crosses the air is pink (Wick Snipper, as a Sweep), what comes from one point is violet (the Downpipe's ball, as a Toll). *A proposal to the Art Director.*
+**Danger colours follow the boss,** so that a player learns them once. The Art Director made it a rule for all later Mobs too. **The shape must say it, not the colour:** with one kind of colour blindness (tritan) red and pink look nearly the same, and pink and orange as well.
 
-## Needed in step 1, but not in this job
+| Danger | Colour | Shape | Here |
+|---|---|---|---|
+| Runs along the ground, or falls | red | teeth | Trundler |
+| A body or a blade crosses the air | pink | a clock hand that points the way | Wick Snipper |
+| Let go from a point, and flies on its own | violet | minute marks. No gap in the rim: on a Toll a gap means "go through here" | the Downpipe's ball |
+| Holds you | orange | diamond, thorns | none of these three |
 
-| What | Ticket | About how many |
-|---|---|---|
-| Nine weapons and the baton in the hand, with what flies out of them, and the four they put down | #49 #53 #54 #56 | 30 |
-| Pick, axe and their better ones in the hand | #41 #51 | 5 |
-| Silt Diver, Moth Lamp, Button Thief | #52 | 20 |
-| Small signs: Burning, Open, the thread on a Mob, ping, arrow to a friend | #48 #49 #55 | 10 |
+- All keep the dark edge and the pale line, in own light. They show only from the start of the warning to the end of the attack, never at rest or stunned.
+- Eyes have the colour of the Bell's eyes, small, with a hard edge and no wide glow. Never cyan or a danger colour.
+- The contact sheet also shows all three attacking side by side, unlit, at 77 pixels a Block: in colour, in grey, and as somebody with tritan sees them.
+
+## Later, after the four groups
+
+Needed in step 1 too, and drawn after (d), in this order. Sizes are a first guess.
+
+### The Mobs of #52
+
+<!-- later-mobs -->
+| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
+|---|---|---|---|---|---|---|---|---|
+| `diver-helmet` | Silt Diver: round brass helmet with its cage | 1.2 x 1.2 | 192 x 192 | middle | 1 | lit | #52 |  |
+| `diver-hand` | One spade hand | 0.7 x 0.8 | 112 x 128 | middle | 1 | lit | #52 | The other is turned round |
+| `diver-eye` | Its lamp eye: usual, narrow, half shut | 0.5 x 0.5 | 80 x 80 | middle | 3 | own light | #52 |  |
+| `diver-bubble` | Bubbles on silt | 0.4 x 0.4 | 64 x 64 | middle | 3 | lit | #52 |  |
+| `diver-danger` | The spot where it will burst up | 1.4 x 1 | 224 x 160 | middle | 1 | own light | #52 |  |
+| `moth-body` | Moth Lamp: tall thin figure | 0.7 x 1.6 | 112 x 256 | middle | 1 | lit | #52 |  |
+| `moth-shade` | Its fringed lampshade | 1.1 x 0.8 | 176 x 128 | middle | 1 | lit | #52 |  |
+| `moth-shade-light` | Its light: usual, tilted | 1.1 x 0.8 | 176 x 128 | middle | 2 | own light | #52 |  |
+| `moth` | One paper moth, two beats of its wings | 0.4 x 0.4 | 64 x 64 | middle | 2 | lit | #52 |  |
+| `moth-danger` | The same as it flies in the fan | 0.4 x 0.4 | 64 x 64 | middle | 2 | own light | #52 |  |
+| `thief-body` | Button Thief: hunched sack with buttons | 1.1 x 1.2 | 176 x 192 | middle | 1 | lit | #52 |  |
+| `thief-leg` | One spindle leg | 0.3 x 0.7 | 48 x 112 | middle | 1 | lit | #52 |  |
+| `thief-arm` | Its arm | 0.7 x 0.3 | 112 x 48 | middle | 1 | lit | #52 |  |
+| `thief-eye` | Its button eyes: usual, narrow, shut | 0.5 x 0.3 | 80 x 48 | middle | 3 | own light | #52 |  |
+| `thief-luggage` | Frozen, pretending to be luggage | 1.1 x 1.1 | 176 x 176 | middle | 1 | lit | #52 |  |
+| `thief-danger` | The hand that will grab | 0.4 x 0.4 | 64 x 64 | middle | 1 | own light | #52 |  |
+<!-- /later-mobs -->
+
+### Weapons and tools in the hand
+
+<!-- later-hand -->
+| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
+|---|---|---|---|---|---|---|---|---|
+| `hand-scrap-pick` | Scrap pick | 0.9 x 0.9 | 144 x 144 | middle | 1 | lit | #41 |  |
+| `hand-bell-pick` | Bell pick | 0.9 x 0.9 | 144 x 144 | middle | 1 | lit | #41 #51 |  |
+| `hand-axe` | Axe | 0.8 x 0.9 | 128 x 144 | middle | 1 | lit | #41 |  |
+| `hand-snipper-axe` | Snipper axe | 0.8 x 0.9 | 128 x 144 | middle | 1 | lit | #51 |  |
+| `hand-snipper-hammer` | Snipper hammer | 0.7 x 0.9 | 112 x 144 | middle | 1 | lit | #51 |  |
+| `hand-stray-hand` | Stray Hand | 0.4 x 1.7 | 64 x 272 | middle | 1 | lit | #49 |  |
+| `stray-hand-outline` | The pale outline on the third hit | 0.4 x 1.7 | 64 x 272 | middle | 1 | own light | #49 |  |
+| `hand-springbow` | Springbow, its spring in three steps | 0.9 x 0.8 | 144 x 128 | middle | 3 | lit | #49 |  |
+| `bolt` | Its bolt | 0.6 x 0.15 | 96 x 24 | middle | 1 | lit | #49 |  |
+| `bolt-rope` | Rope shot | 0.7 x 0.2 | 112 x 32 | middle | 1 | lit | #49 #51 |  |
+| `hand-pocket-candle` | Pocket Candle | 0.5 x 0.6 | 80 x 96 | middle | 1 | lit | #49 |  |
+| `candle-flame` | Its flame. The game adds the player's colour | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #49 |  |
+| `candle-big` | Its Big Spark | 0.8 x 0.8 | 128 x 128 | middle | 2 | own light | #49 |  |
+| `hand-street-lamp` | Street Lamp, also as it stands in the ground | 0.8 x 3 | 128 x 480 | middle | 1 | lit | #53 |  |
+| `hand-street-lamp-light` | Its light | 0.8 x 3 | 128 x 480 | middle | 1 | own light | #53 |  |
+| `nine-skips-stone` | Nine Skips: the stone, with 0, 3, 6 and 9 rings | 0.5 x 0.3 | 80 x 48 | middle | 4 | lit | #53 |  |
+| `hand-low-note` | Low Note: tuning fork | 0.4 x 1.4 | 64 x 224 | middle | 1 | lit | #53 |  |
+| `low-note-dust` | Dust that jumps along its line | 0.5 x 0.4 | 80 x 64 | middle | 3 | lit | #53 |  |
+| `hand-baton` | The baton of Flock | 0.7 x 0.2 | 112 x 32 | middle | 1 | lit | #54 |  |
+| `grumpy-box-stand` | Grumpy Box: shut, open | 1 x 1 | 160 x 160 | middle | 2 | lit | #54 |  |
+| `grumpy-box-fist` | Its fist | 0.6 x 0.6 | 96 x 96 | middle | 1 | lit | #54 |  |
+| `grumpy-box-spring` | One piece of its spring | 0.4 x 0.3 | 64 x 48 | middle | 1 | lit | #54 |  |
+| `hand-doorknocker` | Doorknocker | 0.6 x 0.6 | 96 x 96 | middle | 1 | lit | #54 |  |
+| `door-of-light` | The door it opens in its target | 0.4 x 0.9 | 64 x 144 | middle | 1 | own light | #54 |  |
+| `kettle` | Walking Kettle: usual, whistling | 0.9 x 0.8 | 144 x 128 | middle | 2 | lit | #56 |  |
+| `kettle-leg` | One leg | 0.2 x 0.4 | 32 x 64 | middle | 1 | lit | #56 |  |
+<!-- /later-hand -->
+
+### Small signs
+
+<!-- later-signs -->
+| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
+|---|---|---|---|---|---|---|---|---|
+| `sign-burning` | Burning | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #49 |  |
+| `sign-open` | Open | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #54 |  |
+| `thread-on-mob` | Where the thread holds a Mob | 0.5 x 0.5 | 80 x 80 | middle | 1 | own light | #48 |  |
+| `ping` | Ping: four, one for each word | 0.8 x 0.8 | 128 x 128 | middle | 4 | own light | #55 |  |
+| `friend-arrow` | Arrow to a friend | 0.6 x 0.6 | 96 x 96 | middle | 1 | own light | #55 |  |
+| `rarity-mark` | On a dropped thing, where the frame is too small | 0.3 x 0.3 | 48 x 48 | middle | 5 | own light | #51 |  |
+<!-- /later-signs -->
+
+### Natural timber
+
+<!-- later-ground -->
+| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
+|---|---|---|---|---|---|---|---|---|
+| `ground-timber` | Natural timber: crushed beams | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | Chosen look. The first World has none: its houses show `built-timber` |
+| `edge-timber` | Its edge: cornered, splinters, unbroken pale line | 1 x 1 | 80 x 80 | middle | 52 | lit | #38 |  |
+<!-- /later-ground -->
 
 Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. Tallow and Glim, the other two of the four lamps, are drawn in the design system but have no parts in the game yet.
 
-## Questions
+## Answered
 
-1. **Lead Programmer:** do quarters, mask and shader suit you (see *The edges*)?
-2. **Producer:** a house of the World maker is made of the same `Timber` as crushed beams underground, so its walls would look like a heap of beams. Could the maker mark those Blocks as *placed*? Then they look built, and nothing else changes. But marked Blocks are also safe from spreading evil and from a Popper: is that wanted?
-3. **Producer:** Brick and Glass are Items that place Blocks, but have no `BlockKind` yet. I draw them all the same.
-4. **Producer:** may a chest that was found look like one that a player made? I draw one chest, with a light in its gap until you have opened it.
-5. **Art Director:** the danger colours of the three Mobs, and Hard stone, Cold iron and Old wall, which nobody has seen yet. They come first in group (a).
+1. **Lead Programmer:** quarters, mask and shader suit. What they ask for stands under *The edges*.
+2. **Producer:** walls of houses that stood there already become a kind of their own, "house timber". It gives Timber and behaves as natural ground, and shows `built-timber`.
+3. **Producer:** Brick and Glass are drawn now; their kinds of Block come with #59.
+4. **Producer:** one chest, found or made. The light in its gap is only on a found one that you have not opened yet, and each player sees their own.
+5. **Art Director:** the danger colours of the three Mobs, as they stand above. Fewer caps and crumbs, a built back wall, and dressing for houses. A fixed hook high in a chamber hangs on `hanging-chain` from `Drawn/room`, which the game has.
+
+## Open
+
+**Art Director:** the look of Hard stone, Cold iron, Old wall and the back walls, which nobody has judged yet.
