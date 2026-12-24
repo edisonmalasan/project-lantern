@@ -357,6 +357,29 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void WhoLeavesWhileASaveRunsHasTheirVisitSavedToo()
+        {
+            var saves = new Saves(new PretendDisk());
+            SavedCharacter host = NewCharacter("Wren", 1);
+            Guid own = Guid.NewGuid();
+            harbour.Visits.Enter(host, own);
+            var saver = new Saver(saves, host, harbour);
+            Saving saving = saver.Ask();
+            saver.Continue(Evening, 1);
+
+            harbour.Visits.Leave(host.Id);
+            Assert.Throws<InvalidOperationException>(() => harbour.Visits.Enter(host, Guid.NewGuid()), "Not before it is known how the last visit ended.");
+            Assert.IsFalse(harbour.Visits.IsHere(host.Id));
+            saver.Finish(Evening);
+
+            Assert.IsNull(saving.Wrong);
+            Assert.AreEqual(own, host.Visit);
+            Assert.AreEqual(own, saves.OpenCharacter(host.Id).It.Visit);
+            saves.Save(host, Evening);
+            Assert.AreEqual(Entered.AsKept, harbour.Visits.Enter(host, Guid.NewGuid()));
+        }
+
+        [Test]
         public void TheHostsOwnBagAlwaysFitsTheWorldWhereverThePowerGoes([Values] bool withSaver)
         {
             var disk = new PretendDisk();

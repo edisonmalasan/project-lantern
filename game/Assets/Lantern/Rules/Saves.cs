@@ -21,6 +21,8 @@ namespace Lantern.Rules
         /// was before the visit, so that the two fit together.
         /// </summary>
         VisitNotSaved,
+        /// <summary>Another copy of the game on this PC has it open. Nothing was touched.</summary>
+        OpenElsewhere,
     }
 
     /// <summary>A World or character was not opened or not saved, for a reason the player must be told.</summary>
@@ -178,6 +180,8 @@ namespace Lantern.Rules
             if (it.IsBeingSaved)
                 throw new InvalidOperationException("A Saver is at work on it: ask that one.");
         }
+
+        public void Close(Saved it) => throw new NotImplementedException();
 
         internal void RefuseWhileInUse()
         {

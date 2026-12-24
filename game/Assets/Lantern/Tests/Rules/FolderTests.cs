@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -88,6 +89,8 @@ namespace Lantern.Tests.Rules
                 var world = new SavedWorld(id, "Old Harbour", new World(70, 40));
                 world.Visits.Enter(character, Guid.NewGuid());
                 saves.Save(character, world, Evening);
+                saves.Close(character);
+                saves.Close(world);
                 // The World is made anew each time.
                 foreach (string file in Directory.GetFiles(path, "*.world*"))
                     File.Delete(file);
@@ -136,6 +139,87 @@ namespace Lantern.Tests.Rules
             character.SecondsPlayed = 3;
             saves.Save(character, Evening);
             Assert.AreEqual(3, saves.OpenCharacter(id).It.SecondsPlayed);
+        }
+
+        // Only Windows keeps others out of an open file in the way that Hold needs.
+
+        [Test, Platform("Win")]
+        public void OneProgramHoldsAFileUntilItLetsGo()
+        {
+            var other = new Folder(path);
+            Assert.IsTrue(folder.Hold("a.lock"));
+            Assert.IsTrue(folder.Hold("a.lock"), "It has it already.");
+            Assert.IsFalse(other.Hold("a.lock"));
+            Assert.IsTrue(other.Hold("b.lock"));
+            other.LetGo("a.lock");
+            Assert.IsFalse(other.Hold("a.lock"), "Nobody lets go for another.");
+
+            folder.LetGo("a.lock");
+            folder.LetGo("a.lock");
+            Assert.IsTrue(other.Hold("a.lock"), "The file is still there, but that means nothing.");
+            other.LetGo("a.lock");
+            other.LetGo("b.lock");
+        }
+
+        [Test, Platform("Win")]
+        public void WindowsLetsGoWhenAProgramIsKilled()
+        {
+            string file = Path.Combine(path, "a.lock");
+            var start = new ProcessStartInfo("powershell.exe",
+                $"-NoProfile -Command \"$f = [IO.File]::Open('{file}', 'OpenOrCreate', 'ReadWrite', 'Read'); 'held'; Start-Sleep 60\"")
+            {
+                RedirectStandardOutput = true,
+                UseShellExecute = false,
+            };
+            using Process program = Process.Start(start);
+            try
+            {
+                Assert.AreEqual("held", program.StandardOutput.ReadLine());
+                Assert.IsFalse(folder.Hold("a.lock"));
+            }
+            finally
+            {
+                program.Kill();
+                program.WaitForExit();
+            }
+
+            Assert.IsTrue(File.Exists(file));
+            Assert.IsTrue(folder.Hold("a.lock"));
+            folder.LetGo("a.lock");
+        }
+
+        [Test, Platform("Win")]
+        public void ALockThatSomebodyLooksAtForAMomentIsWaitedFor()
+        {
+            folder.Write("a.lock", Short);
+            Task letGo = HoldFor(100, "a.lock");
+            Assert.IsTrue(folder.Hold("a.lock"));
+            letGo.Wait();
+            folder.LetGo("a.lock");
+        }
+
+        [Test]
+        public void AFileThatCannotBeMadeIsNotTakenForOneThatIsHeld() =>
+            Assert.That(() => folder.Hold(Path.Combine("not there", "a.lock")), Throws.InstanceOf<IOException>());
+
+        [Test]
+        public void EverythingCanBeCopiedWhileItIsOpen()
+        {
+            Guid id = Guid.NewGuid();
+            var saves = new Saves(folder);
+            var world = new SavedWorld(id, "Old Harbour", new World(70, 40));
+            saves.Save(world, Evening);
+            string copy = Path.Combine(Path.GetDirectoryName(path), "copy");
+            Directory.CreateDirectory(copy);
+
+            foreach (string file in Directory.GetFiles(path))
+                File.Copy(file, Path.Combine(copy, Path.GetFileName(file)));
+
+            var backup = new Saves(new Folder(copy));
+            SavedWorld opened = backup.OpenWorld(id).It;
+            Assert.AreEqual("Old Harbour", opened.Name);
+            backup.Close(opened);
+            saves.Close(world);
         }
 
         private Task HoldFor(int milliseconds, string name)

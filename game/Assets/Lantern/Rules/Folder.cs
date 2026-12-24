@@ -58,6 +58,9 @@ namespace Lantern.Rules
             return true;
         });
 
+        public bool Hold(string name) => throw new NotImplementedException();
+        public void LetGo(string name) => throw new NotImplementedException();
+
         private string At(string name) => Path.Combine(path, name);
 
         private static T Patiently<T>(Func<T> what)
