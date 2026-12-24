@@ -71,6 +71,20 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void OneKindGrowsWhileNoneOfTheOtherIsMissing()
+        {
+            foreach (ObjectKind there in new[] { ObjectKind.Lampcap, ObjectKind.Glowbud })
+            {
+                var world = new Hall(Lampcap(3), Glowbud(7));
+                world.Objects.Put(new WorldObject(there, new Spot(there == ObjectKind.Lampcap ? 3 : 7, 1)));
+
+                string grown = world.Regrowth().Continue(60, Nobody, First).Single().ToString();
+
+                Assert.AreEqual(there == ObjectKind.Lampcap ? "Glowbud at (7, 1)" : "Lampcap at (3, 1)", grown);
+            }
+        }
+
+        [Test]
         public void WhichOneIsByLotAmongTheEmptyOnes()
         {
             var world = new Hall(Lampcap(3), Lampcap(5), Lampcap(7));
