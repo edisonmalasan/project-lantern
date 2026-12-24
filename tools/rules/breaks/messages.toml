@@ -491,8 +491,8 @@ file = "game/Assets/Lantern/Rules/WorldHost.cs"
 old = '''
             if (guest.Who == null)
                 return;
-            EndThread(player'''
-new = '            EndThread(player'
+            LeavesLife(player'''
+new = '            LeavesLife(player'
 
 [[break]]
 name = "the Host names another Chunk"
@@ -1136,6 +1136,7 @@ old = '''
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
 '''
 new = '''
@@ -1143,6 +1144,7 @@ new = '''
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
 '''
 
 [[break]]

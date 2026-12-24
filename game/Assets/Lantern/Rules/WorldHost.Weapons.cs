@@ -217,7 +217,10 @@ namespace Lantern.Rules
                 TellOpened(target);
             int damage = Hurt(target, asked.Player, answer.Damage);
             if (answer.Light > 0)
+            {
+                GiveLight(asked.Player, answer.Light);
                 LightWon?.Invoke(asked.Player, answer.Light);
+            }
             return new HitAnswer(HitRefusal.None, damage, answer.Light, answer.Opens);
         }
 

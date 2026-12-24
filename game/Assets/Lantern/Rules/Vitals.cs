@@ -46,9 +46,11 @@ namespace Lantern.Rules
         public int Most { get; private set; }
         public int Light { get; private set; } = HealCosts;
         public LifeState State { get; private set; } = LifeState.Stands;
-        /// <summary>When they fell, got up or woke.</summary>
-        public double Since { get; private set; } = double.NegativeInfinity;
+        /// <summary>When they fell, got up or woke; 0 if they never did.</summary>
+        public double Since { get; private set; }
         public bool IsHealing => healsAt.HasValue;
+        /// <summary>When the heal under way will be done.</summary>
+        public double? HealsAt => healsAt;
 
         private bool CanHeal => State == LifeState.Stands && Light >= HealCosts && Health < Most;
 

@@ -95,9 +95,7 @@ new = ''
 [[break]]
 name = "Light is not told"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
-old = '''
-if (answer.Light > 0)
-                LightWon?.Invoke(asked.Player, answer.Light);'''
+old = 'LightWon?.Invoke(asked.Player, answer.Light);'
 new = ''
 
 [[break]]
@@ -456,8 +454,8 @@ new = 'Blows += passed * BlowsASecond;'
 [[break]]
 name = "a break-off can be too fast"
 file = "game/Assets/Lantern/Rules/WorldHost.cs"
-old = ' || kind == MessageKind.BreakOff;'
-new = ';'
+old = 'kind == MessageKind.ShakeOff || kind == MessageKind.BreakOff'
+new = 'kind == MessageKind.ShakeOff'
 
 [[break]]
 name = "whose use it is says the message"

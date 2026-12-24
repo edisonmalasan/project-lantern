@@ -67,6 +67,12 @@ namespace Lantern.Rules
             public double MobsNext;
             // The bees and coins they know.
             public readonly HashSet<int> Bees = new HashSet<int>(), Coins = new HashSet<int>();
+            // Null until they were let in. How everybody was told of it last, and which attacks hit them a moment ago.
+            public Vitals Life;
+            public LifeNow LifeTold;
+            public readonly HashSet<HurtBy> HurtBefore = new HashSet<HurtBy>();
+            // How often the Host hurt them by itself.
+            public int HurtsByHost;
             // What their thread is tied to, and by which request.
             public ThreadEnd Thread;
             public int ThreadNumber;
@@ -177,6 +183,7 @@ namespace Lantern.Rules
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
             return end;
         }
@@ -203,6 +210,7 @@ namespace Lantern.Rules
             TakingPart.Forget(player);
             if (guest.Who == null)
                 return;
+            LeavesLife(player, guest);
             EndThread(player, guest);
             EndThreadsOn(ThreadEnd.OnPlayer(player));
             EndSnaresOn(player, SnareEnd.Over);
@@ -250,6 +258,7 @@ namespace Lantern.Rules
             TendWhatStands();
             TellWhatStands();
             PlayBoxes();
+            LetThemLive();
             TellBossesHealth();
             foreach (Guest guest in Everybody())
             {
@@ -362,6 +371,7 @@ namespace Lantern.Rules
             TellAllThatStands(guest);
             TellAllThreads(guest);
             TellAllBosses(guest);
+            ComesToLife(guest);
             CameIn?.Invoke(player);
         }
 
@@ -389,8 +399,9 @@ namespace Lantern.Rules
             guest.SaveUp(clock);
             bool isBlock = kind == MessageKind.Dig || kind == MessageKind.Place, isQuick = isBlock || kind == MessageKind.PickUp;
             // Whoever lets go must always be able to.
-            bool isFree = kind == MessageKind.LetGo || kind == MessageKind.ShakeOff || kind == MessageKind.BreakOff;
-            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StartTune;
+            bool isFree = kind == MessageKind.LetGo || kind == MessageKind.ShakeOff || kind == MessageKind.BreakOff
+                || kind == MessageKind.StopHeal;
+            bool isBlow = kind >= MessageKind.Use && kind <= MessageKind.StopHeal;
             bool isTooFast = !isFree && (isQuick ? guest.Quick : isBlow ? guest.Blows : guest.Presses) < 1;
             if (!isTooFast && isQuick)
                 guest.Quick--;
@@ -450,6 +461,19 @@ namespace Lantern.Rules
                     Thing thing = Messages.ReadThing(r);
                     return asked => Place(asked, spot, shape, place, thing);
                 }
+                case MessageKind.BeHit:
+                {
+                    HurtBy by = Messages.ReadHurtBy(r);
+                    double struck = Messages.ReadTime(r);
+                    return asked => BeHit(asked, by, struck);
+                }
+                case MessageKind.Heal:
+                {
+                    int hurtsHeard = r.ReadInt32();
+                    return asked => Heal(asked, hurtsHeard);
+                }
+                case MessageKind.StopHeal:
+                    return StopHeal;
                 case MessageKind.PutObject:
                 {
                     Spot spot = Messages.ReadSpot(r);
