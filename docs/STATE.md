@@ -41,7 +41,7 @@ Digging and placing (#41), drops and the bag (#44), saving, visits and the lock 
 
 ### In work: the new head and hands
 
-**The user approved them** on 2026-12-24: a dark metal mask with a living flame behind it, and simple glowing hands ([new heads](concepts/heads/README.md), number 1). The Art Director leads: rules and sheets first, then the Artist draws the four players, their Ghosts and every small picture that shows a player. Names, words and rules do not change.
+**The user approved them** on 2026-12-24: a dark metal mask with a living flame behind it, and simple glowing hands ([new heads](concepts/heads/README.md), number 1). The Art Director's rules are in ([README](design-system/README.md#the-players-mask-flame-and-hands), [what must be drawn again](design-system/new-heads.md)). The Artist draws sheet 1, the four standing (`art/masks-sheet-1`); **the user sees it before anything else is drawn.** To pass on after that yes: UI/UX Designer, making a character offers 4 masks and 4 flame shapes, chosen freely, instead of lamps and glasses (`sandbox/screens-two.md`); Game Designer and Writer, a new name for the "lamp cage" in Armour, and a new form for found lamps, glasses and metals (`sandbox/filling-gaps.md`).
 
 ### Next, in this order
 
