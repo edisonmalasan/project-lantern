@@ -70,7 +70,7 @@ namespace Lantern.Rules
                     if (place <= last || favourite > 1)
                         throw new InvalidDataException($"This bag has a place this game does not know: {place}, mark {favourite}.");
                     int partsLeft = Thing.MostPartsInAll;
-                    bag.Put(place, new Stack(ReadThing(reader, 0, ref partsLeft), count), favourite == 1);
+                    bag.Put(place, new Stack(ReadThing(reader, ref partsLeft), count), favourite == 1);
                     last = place;
                 }
                 if (reader.BaseStream.Position != length)
@@ -84,10 +84,8 @@ namespace Lantern.Rules
             }
         }
 
-        private static Thing ReadThing(BinaryReader reader, int joins, ref int partsLeft)
+        private static Thing ReadThing(BinaryReader reader, ref int partsLeft)
         {
-            if (joins > Thing.MostJoins)
-                throw new InvalidDataException("This bag has a thing joined too often.");
             var kind = (ItemKind)reader.ReadUInt16();
             byte stage = reader.ReadByte();
             var tuning = (Tuning)reader.ReadByte();
@@ -100,7 +98,7 @@ namespace Lantern.Rules
                 throw new InvalidDataException("This bag has a thing with too many parts.");
             var read = new Thing[parts];
             for (int i = 0; i < parts; i++)
-                read[i] = ReadThing(reader, joins + 1, ref partsLeft);
+                read[i] = ReadThing(reader, ref partsLeft);
             return new Thing(kind, stage, tuning, colour, read);
         }
 
