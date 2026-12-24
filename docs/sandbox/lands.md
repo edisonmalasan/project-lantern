@@ -599,7 +599,7 @@ They lie under every land, so their Mobs are the ones you meet most. **What each
 |---|---|---|---|---|---|
 | **Old Hush** | a bell | Sunk City, the Belfry | hangs and falls | **As built** | 1 |
 | **Nobody Home** | a monster that looks like a cottage | Long Meadow | sits, runs and shakes itself like a stray dog | You fight it from inside, or calm it by furnishing it (as designed) | 2 |
-| **Neverback** | a paved road, rolled up like a carpet | Singing Dunes | rolls round and round, one way only, up walls | You brake it with Blocks (its old rule) | 3 |
+| **Neverback** | a paved road, rolled up like a carpet | Singing Dunes | rolls through the open Dunes, one way only, fast | A small hole hides you, a large one stops it | 3 |
 | **Lost Property** | a giant crab in a landslide of lost things | Shores, end of its night | walks, rolls | Wears what it picks up, so it is as strong as what you left lying (its old rule) | 4a |
 | **Sixty of Us** | a shoal of glowing fish | the Lampcaps' lake | swims, also through ground | Sixty small ones that form one large thing (from The Little Minute) | 4a |
 | **Crosswind** | four winds with one tail | High Islands | flies on the wind | Turns the wind round. Gives Tailwind (from Brass Contrary) | 7a |

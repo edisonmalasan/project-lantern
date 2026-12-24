@@ -358,7 +358,7 @@ Neither needs a room, neither counts for a town, and neither can be hurt.
 |---|---|---|
 | You have a room | *"I could bake, if I had a roof. I'm not hinting."* | *"Walls, back walls, a door, light, table, chair. Then I move in."* |
 | Old Hush | *"The bell hasn't rung for ages. I miss it. Nobody hits it."* | *"Go into the Belfry. Jump, and strike the Clapper under the bell."* |
-| Neverback | *"Something runs round in the Wheelhouse. Always the same way round."* | *"Dig down to the Wheelhouse. Your new pick gets you there."* |
+| Neverback | *"The old road in the Dunes is not where it was yesterday."* | *"Follow the old road to its end. Then dig a hole, quickly."* |
 | The Little Minute | *"The fish in the Cisterns swim in the shape of a seven."* | *"Make a drowned watch, and take it to the black water."* |
 | Long Patience | *"Somebody holds the sea gate. With one arm. Since then."* | *"Bring a Go-Home Note to the sea gate. Bring Armour, too."* |
 | Brass Contrary | *"The wind is back! No. It is stuck on the roofs."* | *"Make a kite, and fly it on the Windy Roofs."* |
@@ -476,7 +476,7 @@ As [with the first eleven](words-and-story.md#how-it-is-told): on the screen, th
 | 24 | **No Floor Today** | Cross three chambers without touching the ground | – |
 | 25 | **Right Address** | Bring the Lost Postman's letter to its door | – |
 | 26 | → **Two Homes** | Great lamps burn in two Biomes of one World | – |
-| 27 | **Same Way Round** | Hang on Neverback through one whole lap: floor, wall, ceiling, wall | – |
+| 27 | **Same Way Round** | Ride on one of Neverback's signposts through one whole Lap, and back below the ground | – |
 | 28 | → **Machinery** | Beat Neverback | – |
 | 29 | **That Was Close** | Set off four different kinds of trap within one Bright and lose no health to them | – |
 | 30 | **Wet Through** | Stand outdoors for a whole Spray, from the first drop to the last | – |
