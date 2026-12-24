@@ -52,4 +52,17 @@ namespace Lantern.Rules
     {
         public RushShape(float far, float speed) : base(far, speed, float.PositiveInfinity) { }
     }
+
+    /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>
+    public sealed class LeapShape : AttackShape
+    {
+        /// <summary>How high it rises over its start, and how long a leap on level ground takes.</summary>
+        public readonly float High, Takes;
+
+        public LeapShape(float far, float high, float takes) : base(far, far / takes, float.PositiveInfinity)
+        {
+            High = high;
+            Takes = takes;
+        }
+    }
 }

@@ -22,5 +22,12 @@ namespace Lantern.Rules
             lines.Add(new LootLine(mob.Special, 1, 1, Odds.OfSpecial(Item.Of(mob.Special).Rarity), Counter.Mob(mob.Special)));
             return lines;
         }
+
+        /// <summary>
+        /// All that one character gets from this Mob: inside is what a Gulp has swallowed, trail how many coins a Lucky one
+        /// has left behind. A pot's Light comes as lamp oil.
+        /// </summary>
+        public static Loot Roll(MobKind kind, Swallowed inside, int trail, BadLuck badLuck, Rolls rolls, int luck) =>
+            Loot.Roll(LinesOf(kind), badLuck, rolls, luck);
     }
 }

@@ -59,6 +59,9 @@ namespace Lantern.Tests.Rules
                 if (special.Success && !weapons.ContainsKey(special.Groups[1].Value))
                     weapons.Add(special.Groups[1].Value, Named(special.Groups[2].Value));
             }
+            // The Meadow's sheet says it in a sentence.
+            Match boots = Regex.Match(Sheets.Read("docs/sandbox/meadow-mobs.md"), @"(Bouncing Boots) are (\w+), stage 1");
+            weapons.Add(boots.Groups[1].Value, Named(boots.Groups[2].Value));
             Item[] items = Enum.GetValues(typeof(ItemKind)).Cast<ItemKind>().Skip(1).Select(Item.Of).ToArray();
 
             foreach (Item item in items)
