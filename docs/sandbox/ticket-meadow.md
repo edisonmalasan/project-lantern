@@ -16,7 +16,7 @@ Rows: the flat is 190, the surface stays between 186 and 196.
 |---|---|---|
 | 208–343 | **West area:** pieces, a way down 8 wide, drawn stretches | drawn |
 | 344–359 | a drawn stretch | drawn |
-| 360–385 | the near way down (shaft 15 to 40 from the start) | fixed |
+| 360–379 | the near way down (shaft 15 to 40 from the start) | fixed |
 | 380–419 | the start's flat | fixed |
 | 420–485 | **Middle area:** pieces and drawn stretches | drawn |
 | 486–525 | the Belfry | fixed |
