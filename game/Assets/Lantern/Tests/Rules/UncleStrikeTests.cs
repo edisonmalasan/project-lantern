@@ -557,6 +557,7 @@ namespace Lantern.Tests.Rules
             Dig(48, 52, 15);
             Dig(40, 43, 17);
             Dig(20, 25, 15);
+            Dig(12, 16, 15);
             Assert.AreEqual(40, new UncleRoll(world, Green, 34, true, false).EndsAt);
             Assert.AreEqual(26, new UncleRoll(world, Green, 34, false, false).EndsAt);
         }
@@ -585,6 +586,7 @@ namespace Lantern.Tests.Rules
             Dig(46, 47, 19);
             var roll = new UncleRoll(world, Green, 34, true, false);
             Assert.IsFalse(EverHurts(roll, 41.5f, 18));
+            Assert.IsFalse(EverHurts(roll, 41.5f, 19), "Nor if they hop in there.");
             Assert.IsTrue(EverHurts(roll, 41.5f));
             Assert.IsTrue(EverHurts(roll, 47, 19));
         }
