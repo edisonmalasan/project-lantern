@@ -256,7 +256,7 @@ By the Writer, 2026-12-24, checked. **Bold** was already promised in the table a
 | **Wrong Faces** | Somebody Else's Hat, Backwards Coat, Inside Out Coat, False Nose, Big Paper Ears, Two-Faced Mask, Tall Shoulders, Curtain Dress, Moustache Mask, Wrong Shoes, Sack Suit, Egg Mask | **Wall of Masks**, Painted Stranger, Grinning Lamp, Cardboard Friend, Coat in a Coat, Mirror with a Face | Toffee Pear, Nut Loaf, Lampcap Pie, Wrong Cake, Baked Chestnuts |
 | **Warm Windows** | **Scarf for Two**, Wrapping Paper Coat, Bow on Your Back, Bobble Hat, Thick Mittens, Ear Warmers, Parcel Hat, Blanket Boots, Lamp Cosy, String and Label, Window Cape, Woolly Jumper | **Glowing Window**, Paper Stars, Stack of Parcels, Snowball Lamp, Candle Row, Fireside Rug | Spice Biscuits, Thick Chocolate, Baked Pudding, Orange Slices, Leek Soup |
 
-- **Looks are looks:** they change no number. What the dishes do and cost is for the Game Designer.
+- **Looks are looks:** they change no number. What the dishes do and cost, and what the rest costs: [the seasons' bags](filling-gaps.md#the-seasons-bags-and-one-day-more-row-93-step-8b).
 - **The paper masks** of Mobs you have unmasked (*Wrong Faces*) and the wrapping paper (*Warm Windows*) come on top and are not counted.
 - *Wrong Cake* looks like a pie. *Cardboard Friend* waves when you turn your back. *Mirror with a Face* is a painting. *Lamp Cosy* is a tea cosy for your head, and your flame always shines through.
 - No look covers the flame or the white arrow over your head. The colours come from [the 27](machines-and-building.md#the-27-colours).

@@ -329,6 +329,20 @@ Each piece gives a part, all three the rule. Armour is that of the **stage befor
 | 2 | **The Good Watch** | all four + *Latchkey* | Press it: home to your bed. No slot, and you can press it from the bag |
 | 3 | **The Everywhere Watch** | dip The Good Watch in undo water after The Keeper | A dial to choose from: your bed, the start, both shores of the Wave's Foot, the edge of the Low Fires, the last place where you fell |
 
+**The tree of building: Master Thimble** (step 7, by the Game Designer, 2026-12-24)
+
+| Step | Name | From | New in it |
+|---|---|---|---|
+| 0 | *Long Sleeve* | Clock Bench, step 6: 6 singing nickel, 6 felt, 4 springs | Dig and place 2 Blocks further |
+| 0 | *Quick Thimble* | Clock Bench, step 6: 6 singing nickel, 6 cogs, 4 buttons | Place half as fast again |
+| 0 | *Thread spectacles* · *Finding glass* | Clock Bench, step 5 · in the mist, step 5 | You see threads · you see unseen Blocks |
+| 0 | *Paint Thumb* | Smudge, 40 Mobs' worth | Your brush takes the colour of the Block you point at |
+| 1 | **Long Thimble** | *Long Sleeve* + *Quick Thimble* | – |
+| 1 | **Both Glasses** | *Thread spectacles* + *Finding glass* | – |
+| 2 | **Master Thimble** | Long Thimble + Both Glasses + *Paint Thumb* | Reach +4 in place of +2, and placing is twice as fast |
+
+All of it is of the kind trade. *Second Wrist* is not in it: digging stays under its [cap](#pick-or-drill).
+
 You reach only what you have been to, never while a boss is awake or something has just hit you, and it takes 3 s. That is a fourth way to travel, on purpose at the very end.
 
 ### New simple Accessories
@@ -349,7 +363,9 @@ Those that the trees need, and one for every job that nobody did yet.
 | *Held Breath* | moving | Hold down and jump in the air: you hang still, up to 1.5 s | Every Moth Loft, 1 in 8, certain at the 16th | 7 |
 | *Bent Farthing, Soot Feather* | finding | section 1 | – | 5, 7 |
 | *Tackle Tin, Float Cap* | trade | Fishing number +8, +7. Joined: +15 | Bob's Quests | 5 |
-| *Gentle hands, Master Thimble* | | in the [machines sheet](machines-and-building.md) | – | 5, 7 |
+| *Gentle hands* | trade | Your swings and shots never hurt a small animal | Nibble, once your notebook has 10 kinds of them, 40 Mobs' worth | 5 |
+| *Long Sleeve, Quick Thimble, Thread spectacles, Finding glass, Paint Thumb* | trade | in the tree of building, above | there | 5, 6 |
+| *Brass-proof wrap* | thread | Your thread does not burn: you can fish in molten brass | 20 white slag, 6 felt, 2 clock silver; Bob | 8 |
 
 ### Wings
 

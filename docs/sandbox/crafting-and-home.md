@@ -281,6 +281,35 @@ Added on 2026-12-24 by the Game Designer (AI), first guesses. **M** is one Mob's
 
 **What Crumb pays for one:** a Mob's or a found material half an M, ore, bars and plants a third, ground nothing. In stage 2 that is 3 and 2 coins. Everything else a fifth of its price. Boss pieces, hour metal and things of a Quest cannot be sold.
 
+### Who sells what, steps 5 to 8
+
+Added on 2026-12-24, first guesses, only what has no price elsewhere. M is 19, 28, 40 and 58 coins in stages 5 to 8. Whatever has a recipe can also be made ([section 6](#6-everything-else-you-can-make)).
+
+| Who, step | Thing | M | Coins |
+|---|---|---|---|
+| **Click**, 5 | 2 push buttons; bell chest | 3; 6 | 27; 54 |
+| | Thread spectacles | 20 | 180 |
+| | From step 7: any plate, eye, gate or 4 clips | 3 | 84 |
+| | The Spindle | 60 | 1,680 |
+| **Nibble**, 5 | *Gentle hands*, once your notebook has 10 kinds of small animals | 40 | 360 |
+| **Bob**, 5 | 3 fish crumbs | 4 | 24 |
+| | From step 8: *Brass-proof wrap* | 60 | 2,400 |
+| **Crumb**, 6 | 5 clearing chalk | 5 | 95 |
+| **Smudge**, 6 | Pot of paint for 30 Blocks, any of the 27 | 2 | 12 |
+| | *Paint Thumb* | 40 | 760 |
+| **Oops**, 6 | From step 7: a plunger | 5 | 140 |
+| **Bellow**, 7a | 2 clearing bottles, or 2 of any sick ground | 5 | 140 |
+| | 20 clearing chalk | 15 | 420 |
+| | Wind machine; pair of home lamps | 30; 60 | 840; 1,680 |
+| **Turf**, 7a | Three clubs | 20 | 560 |
+| | 3 balls; 3 tees | 1; 1 | 28; 28 |
+| | Buttonhole and flag; kite peg | 3; 3 | 84; 84 |
+| | One of Turf's four kites | 10 | 280 |
+| **Thumb**, 7b | Gardener's sickle | 60 | 1,680 |
+| | 5 Tall tonic | 5 | 65 |
+
+**Turf's prizes** are for looks only and free, once for each player: 9 holes at par or under: a ball in a colour of your choice, a new one each time · 3 under par: a flag with your flame on it · 9 under par: the trophy. A kite flown 1, 3 and 10 minutes in all: a longer tail · a string in your colour (the ones marked A) · a kite for the wall that turns with the real wind.
+
 ### Quests, steps 2 to 4
 
 **The first Quest of each** finishes what they were in the middle of. It has no time limit, everybody in the World may help, and every player who did gets the whole reward, once in each World.
@@ -432,6 +461,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 **Stage 1**
 
 - *Workbench:* **Planter** (4 timber, 1 seed, 2 rubble).
+- *Later, step 5, By hand:* **Handful of silt** (1 silt).
+- *Later, step 5, Workbench:* **Shelf** (6 timber); **Bench (to sit on)** (6 timber); **Desk** (10 timber); **Wardrobe** (14 timber); **Candle** → 2 (2 candle wax); **Timber lamp** (1 lamp, 4 timber); **Wax furniture (each piece)** (4 candle wax).
 
 **Stage 2**
 
@@ -441,6 +472,10 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *By hand:* **Spool (one Long Thread from anywhere)** (1 thread wax, 1 lamp oil).
 
 - *Later, step 5, Workbench:* **Cap cushion** → 4 (2 cap skins, 2 timber): a Block that bounces you 8 Blocks up, 4 if you hold down; **Spore lamp** (3 spray spores, 1 glass): let go of it, and it hangs in the air; **Glowing coating** → 30 (2 spray spores, 1 thread wax).
+- *Later, step 5, Workbench:* **Fish crumbs (thrown into water)** → 3 (3 fishing bait, 1 silt pearl); **Bath** (10 timber, 2 lead pipes); **Sink** (4 timber, 1 lead pipe); **Lampcap furniture (each piece)** (2 cap skins, 6 timber).
+- *Later, step 6, Workbench:* **Pot of paint (30 Blocks in the colour of the dye)** (1 dye, 2 silt).
+- *Later, step 6, Sewing Table:* **Butter dye** → 2 (1 thread wax, 1 glowbud); **Biscuit dye** → 2 (1 thread wax, 1 timber); **Mustard dye** → 2 (1 thread wax, 1 lamp oil); **Pear dye** → 2 (1 thread wax, 1 seed); **Pond dye** → 2 (1 thread wax, 1 sea glass); **Slate dye** → 2 (1 thread wax, 1 stone); **Cocoa dye** → 2 (1 thread wax, 1 brick); **Ash dye** → 2 (1 thread wax, 1 rubble).
+- *Later, step 8, Stove:* **Egg in a Cup** → 2 (2 seeds, 1 lampcap); **Cucumber Bread** → 2 (2 glowbuds, 1 siltweed); **Nut Loaf** → 2 (3 seeds, 1 lampcap).
 
 **Stage 3**
 
@@ -452,6 +487,14 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *By hand:* **More room for Light (+3)** (1 spare wick).
 
 - *Later, step 6, Workbench:* **Salt lamp** (6 rock salt, 1 lamp): a lamp, and near it nobody is Wet; **Salt crock** (4 rock salt, 4 bricks): dishes put in for one Bright work half as long again; **Rock salt Blocks** → 10 (2 rock salt, 10 stone). *Clock Bench:* **Hanging cart** (1 cart, 4 old cart parts): runs under a rail; **Spare wick from falling lights** (10 falling lights, 2 moth thread): for everybody who has fewer than 15.
+- *Later, step 5, Clock Bench:* **Push button** → 2 (1 cog, 1 cold iron); **Bell chest** (1 chest, 2 cogs, 1 brass bar); **Thread spectacles (an Accessory)** (2 glass, 2 cold iron, 2 moth thread).
+- *Later, step 5, Workbench:* **Clock** (8 timber, 3 cogs, 1 glass); **Piano** (14 timber, 6 springs, 2 felt); **Toy furniture (each piece)** (2 tin buttons, 6 timber).
+- *Later, step 6, Brewing Shelf:* **Clearing bottle (for the bellows)** → 2 (2 glass, 2 saltwort, 1 rock salt); **Sick bottle (the World's own evil)** → 2 (2 glass, 3 Hush dust or patina).
+- *Later, step 6, Workbench:* **Ice furniture (each piece)** (4 Ice Blocks, 1 felt); **Salt furniture (each piece)** (2 rock salt, 6 timber).
+- *Later, step 6, Sewing Table:* **Sage dye** → 2 (1 thread wax, 1 saltwort); **Mint dye** → 2 (1 thread wax, 1 frost mint); **Sky dye** → 2 (1 thread wax, 1 Ice Block); **Chalk dye** → 2 (1 thread wax, 1 rock salt); **Soot dye** → 2 (1 thread wax, 1 oil); **Honey dye** → 2 (2 butter dyes, 1 oil); **Rope dye** → 2 (2 biscuit dyes, 1 oil); **Old Brass dye** → 2 (2 mustard dyes, 1 oil); **Olive dye** → 2 (2 pear dyes, 1 oil); **Forest dye** → 2 (2 sage dyes, 1 oil); **Bottle Green dye** → 2 (2 dyes, 1 oil); **Duck Green dye** → 2 (2 mint dyes, 1 oil); **Lagoon dye** → 2 (2 pond dyes, 1 oil); **Harbour dye** → 2 (2 sky dyes, 1 oil); **Storm dye** → 2 (2 slate dyes, 1 oil); **Coffee dye** → 2 (2 cocoa dyes, 1 oil).
+- *Later, step 7, Clock Bench:* **Gem Keyhole (the gem comes on top)** (10 stone, 2 cogs, 2 brass bars); **Lit or dead bead** → 4 (1 glass, 1 cog); **Golf ball** → 3 (1 button); **Tee** → 3 (1 timber, 1 brass bar); **Buttonhole and flag** (1 brass bar, 1 felt).
+- *Later, step 7, Workbench:* **Polished iron (the hammer makes slopes and flats of it)** → 10 (1 cold iron, 10 stone, 1 oil).
+- *Later, step 8, Stove:* **Green Soup** → 2 (2 siltweed, 1 saltwort); **Honey Tea** → 2 (2 glowbuds, 1 frost mint); **Cloudy Lemon** → 2 (2 glowbuds, 1 Ice Block); **Lampcap Pie** → 2 (4 lampcaps, 1 saltwort); **Leek Soup** → 2 (3 siltweed, 1 frost mint).
 
 **Stage 4**
 
@@ -459,6 +502,10 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Clock Bench:* **Good Catch** (3 catch teeth, 4 blue copper); **Teleport lamps (a pair)** (4 gems, 6 blue copper, 6 glass); **Great key (starts the Parade, never used up)** (8 cogs, 4 lead pipes).
 - *Workbench:* **See-through tank Blocks** → 10 (2 riveted plates, 10 stone); **Living wood furniture** (4 living wood); **Never-empty bucket (water)** (1 bucket, 8 water pearls); **Big Popper** → 2 (1 blue copper, 3 lamp oil); **Street cannon** (10 blue copper, 6 cogs, 6 riveted plates).
 - *By hand:* **Drowned watch (wakes The Little Minute)** (4 riveted plates, 2 cogs).
+- *Later, step 6, Sewing Table:* **Kite Blue dye** → 2 (1 thread wax, 1 blue copper ore); **Night Blue dye** → 2 (2 Kite Blue dyes, 1 oil).
+- *Later, step 7, Clock Bench:* **Float** → 2 (1 riveted plate, 1 cog).
+- *Later, step 7, Brewing Shelf:* **Tall tonic** → 5 (1 glass, 1 rootfruit, 2 siltweed).
+- *Later, step 8, Stove:* **Lemon Cake** → 2 (3 glowbuds, 1 rootfruit); **Fruit Ice** → 2 (1 Ice Block, 2 rootfruit); **Picnic Pie** → 2 (2 rootfruit, 1 food fish, 1 saltwort); **Baked Pudding** → 2 (2 lampcaps, 1 rootfruit); **Orange Slices** → 2 (1 rootfruit, 2 frost mint).
 
 **Stage 5**
 
@@ -467,6 +514,8 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Clock Bench:* **Small Fry** (3 bright keys, 4 singing nickel); **Shot Box (one special shot, never runs out)** (10 singing nickel, 10 buttons).
 - *Workbench:* **Crackle shot** → 10 (1 magnet iron, 1 singing nickel); **Library furniture (each piece)** (1 index card, 6 timber); **Rope Blocks** → 20 (1 long string); **Glider** (12 kite cloth, 4 long strings, 4 singing nickel).
 - *By hand:* **Go-Home Note (wakes Long Patience)** (1 ratchet steel, 1 minute scale).
+- *Later, step 6, Clock Bench:* **Hand bellows** (8 singing nickel, 6 felt, 2 lead pipes); **Long Sleeve (an Accessory)** (6 singing nickel, 6 felt, 4 springs); **Quick Thimble (an Accessory)** (6 singing nickel, 6 cogs, 4 buttons).
+- *Later, step 8, Stove:* **Pillow Buns** → 2 (2 glowbuds, 1 gale poppy); **Cherry Tart** → 2 (1 gale poppy, 2 rootfruit); **Wrong Cake** → 2 (2 lampcaps, 1 gale poppy).
 
 **Stage 6**
 
@@ -476,6 +525,9 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *By hand:* **Kite (wakes Brass Contrary)** (4 kite cloth, 2 long strings).
 
 - *Later, Workbench:* **Falling-light shot** → 50 (1 falling light, 1 glass), step 6: falls from the sky where you aim; **Quick lamp** (1 lamp, 4 quick drops), step 7: near it plants and pots are twice as fast; **Slow lamp** (1 lamp, 4 slow drops), step 7: small thrown things of Mobs fly half as fast near it.
+- *Later, step 7, Clock Bench:* **Paw, weight or shot plate** → 2 (1 thunder tin, 1 spring); **Day, night or watching eye** (1 thunder tin, 2 glass, 1 cog); **Plunger** (1 thunder tin, 4 timber, 1 spring); **Switch clip** → 4 (1 thunder tin, 1 cog); **Fork, slack clasp, odd one or twins** (1 thunder tin, 2 cogs); **Flicker bead** → 2 (1 glass, 1 tight spring); **The Spindle** (8 thunder tin, 4 long strings, 6 cogs); **Home lamps (a pair)** (1 teleport lamps, 8 thunder tin, 2 Loose Minutes); **Gardener's sickle** (8 thunder tin, 4 living wood); **Golf clubs (all three)** (2 thunder tin, 4 timber).
+- *Later, step 7, Workbench:* **Tune Jar (a Silent Jar is one that heard nothing)** (1 thunder tin, 4 glass, 1 paper wing); **Sprung slope** → 2 (2 polished iron, 1 tight spring).
+- *Later, step 7, Brewing Shelf:* **Hurry bottle (for the bellows)** → 2 (2 glass, 3 quick drops).
 
 **Stage 7**
 
@@ -488,12 +540,15 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 - *Later, step 7, Workbench:* **Long Popper** → 2 (1 thunder tin, 1 tight spring, 3 lamp oil).
 - *Later, step 7, Workbench:* **Ink lamp** (4 night ink, 1 lamp); **Night shelf** (2 night ink, 6 timber).
 - *Later, step 7, Forge 7:* **An upgrade without clock silver** (20 night ink, 1 vane brass).
+- *Later, step 8, Sewing Table:* **Brass-proof wrap (an Accessory)** (20 white slag, 6 felt, 2 clock silver).
+- *Later, step 8, Stove:* **Toffee Pear** → 2 (2 rootfruit, 1 cinderwort); **Baked Chestnuts** → 2 (2 seeds, 1 cinderwort); **Spice Biscuits** → 2 (1 glowbud, 1 cinderwort); **Thick Chocolate** → 2 (3 lampcaps, 1 cinderwort).
 
 **Stage 8**
 
 - *Forge 8:* **Five Minutes of Morning** (1 bell bronze, 1 ratchet steel, 1 minute scale, 1 gate iron, 1 vane brass, 1 frayed thread, 1 mainspring steel).
 - *Clock Bench:* **Good Knot** (3 knots, 4 dawn metal); **Spare Crank** (3 old cranks, 4 dawn metal).
 - *Workbench:* **The Keeper's chair** (5 mainspring steel, 4 dawn metal).
+- *Later, step 8, Clock Bench:* **Wind organ** (1 hand bellows, 5 mainspring steel, 10 dawn metal, 10 storm cloth, 20 lead pipes); **Empty cartridge** → 5 (1 star gear, 5 glass).
 
 **Five Minutes of Morning** needs one piece of each main boss. **Upgrading** a weapon or a piece of Armour always costs 8 bars of the new metal and 1 piece of the boss that opened it; to stage 2 it costs only 8 brass.
 
@@ -502,99 +557,99 @@ Stage by stage. `→` shows how many you get when it is more than one. Every lin
 | Material | From stage | Where | Goes into |
 |---|---|---|---|
 | Bed spring | 1 | old beds in empty houses | Springbow, Walking Kettle |
-| Candle wax | 1 | pots; in plenty in the Candle Works | Pocket Candle, House of Candles, Wax shot and 1 more |
-| Felt | 1 | Trundler | Bed, Practice dummy, Outfit piece and 3 more |
+| Candle wax | 1 | pots; in plenty in the Candle Works | Pocket Candle, House of Candles, Candle and 3 more |
+| Felt | 1 | Trundler | Bed, Practice dummy, Outfit piece and 9 more |
 | Flat stone | 1 | Sunk Streets, in old stream beds; any shore | Nine Skips |
-| Glowbud | 1 | Lamp Streets, near lit lamps | Rest potion, Glow potion, Calm potion and 1 more |
-| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 9 more |
-| Lampcap | 1 | Lampcap Cellar | Candle wax, Pocket Candle, Singing Tower and 4 more |
-| Rubble | 1 | everywhere | Brick, Planter |
+| Glowbud | 1 | Lamp Streets, near lit lamps | Rest potion, Glow potion, Calm potion and 8 more |
+| Lamp oil | 1 | pots, street lamps; Moth Lamp | Lamp, Walking Kettle, Forge 2 and 10 more |
+| Lampcap | 1 | Lampcap Cellar | Candle wax, Pocket Candle, Singing Tower and 10 more |
+| Rubble | 1 | everywhere | Brick, Planter, Ash dye |
 | Scrap | 1 | Trundler; heaps in the Lamp Streets | Lamp, Stray Hand, Springbow and 5 more |
-| Seed | 1 | any ripe plant; Angry Gardener | Planter |
-| Silt | 1 | Sunk Streets | Glass |
-| Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 2 more |
-| Timber | 1 | beams and street trees | Workbench, Platform, Springbow and 20 more |
+| Seed | 1 | any ripe plant; Angry Gardener | Planter, Pear dye, Egg in a Cup and 2 more |
+| Silt | 1 | Sunk Streets | Glass, Handful of silt, Pot of paint |
+| Stone | 1 | everywhere | Forge 2, See-through tank Blocks, White slag Blocks and 5 more |
+| Timber | 1 | beams and street trees | Workbench, Platform, Bench and 36 more |
 | Brass ore | 2 | Roofline and Under-streets | Brass bar |
-| Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 1 more |
-| Fishing bait | 2 | Salvage Crane; sold | Bite potion |
-| Food fish | 2 | fishing; Tin Snapper | Fish on a stick, Salt fish, Cinder soup |
+| Button | 2 | Button Thief | Bed, Toymaker lamp cage, Shot Box and 3 more |
+| Fishing bait | 2 | Salvage Crane; sold | Bite potion, Fish crumbs |
+| Food fish | 2 | fishing; Tin Snapper | Fish on a stick, Salt fish, Cinder soup and 1 more |
 | Green bronze | 2 | Scaler, Hinge Hound | Glassblower lamp cage, Tuning bell |
 | House nail | 2 | Nobody Home | House furniture |
-| Hush dust | 2 | Hush Figure | Hush trap |
+| Hush dust | 2 | Hush Figure | Hush trap, Sick bottle |
 | Hush glass | 2 | Hush Figure; Lights Out | Glassblower lamp cage, Tuning bell |
 | Keepsake | 2 | Sunk Streets | Great lamp |
-| Lead pipe | 2 | Downpipe | Lamp post, Boiler Suit coat, Stove and 7 more |
+| Lead pipe | 2 | Downpipe | Lamp post, Boiler Suit coat, Stove and 11 more |
 | Magnet iron | 2 | Salvage Crane | Drill, Steady potion, Crackle shot and 1 more |
-| Moth thread | 2 | Moth Loft | Taut potion, Rug, curtain or flag, Spare wick from falling lights |
-| Paper wing | 2 | Moth Lamp | Paper lantern, Lamplighter coat, Kitemaker coat and 2 more |
-| Patina | 2 | Scaler | Weak floor, Dark green dye |
-| Sea glass | 2 | Wave's Foot | Glassblower coat, Shell and sea glass lamp |
+| Moth thread | 2 | Moth Loft | Taut potion, Rug, curtain or flag, Spare wick from falling lights and 1 more |
+| Paper wing | 2 | Moth Lamp | Paper lantern, Lamplighter coat, Kitemaker coat and 3 more |
+| Patina | 2 | Scaler | Weak floor, Dark green dye, Sick bottle |
+| Sea glass | 2 | Wave's Foot | Glassblower coat, Shell and sea glass lamp, Pond dye |
 | Shell | 2 | Wave's Foot | Shell and sea glass lamp |
-| Silt pearl | 2 | Silt Diver | Pearl lamp, Lamplighter lamp cage, Air potion |
-| Siltweed | 2 | Sunk Streets | Miner's potion, Air potion, Calm potion and 2 more |
+| Silt pearl | 2 | Silt Diver | Pearl lamp, Lamplighter lamp cage, Air potion and 1 more |
+| Siltweed | 2 | Sunk Streets | Miner's potion, Air potion, Calm potion and 6 more |
 | Snipper iron | 2 | Wick Snipper | Snipper axe and hammer, Chain saw, Lamplighter boots and 4 more |
 | Stiff hinge | 2 | Hinge Hound | Trapdoor |
-| Thread wax | 2 | Wick Snipper | Rope shot, Sewing Table, Dye and 4 more |
-| Cap skin | 2 | Giant caps of the Lampcap Green, cut with an axe; step 5 | Cap cushion |
+| Thread wax | 2 | Wick Snipper | Rope shot, Sewing Table, Dye and 18 more |
+| Cap skin | 2 | Giant caps of the Lampcap Green, cut with an axe; step 5 | Cap cushion, Lampcap furniture |
 | Spray spore | 2 | Lampcap Green, in the Spray, caught with a tap of the thread; step 5 | Spore lamp, Glowing coating |
 | Bell bronze | 3 | Old Hush | Bell pick, Forge 3, A weapon or piece upgraded to stage 3 and 1 more |
 | Claim ticket | 3 | Night of Lost Things | Any Outfit piece at the stall |
 | Clapper leather | 3 | Old Hush | Soft Collar |
-| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Clock Bench and 11 more |
+| Cog | 3 | Stilt Wheel | Boiler Suit lamp cage, Toymaker boots, Lever, pressure plate or shutter Block and 22 more |
 | Cold iron ore | 3 | Hard ground deep under the Sunk Streets; most of it in the Frost Yard; Frost Porter | Cold iron |
-| Frost mint | 3 | Frost Yard | Bite potion, Heat potion, Mint ice |
+| Frost mint | 3 | Frost Yard | Bite potion, Heat potion, Mint ice and 4 more |
 | Gem | 3 | Glass Cave | House of Candles, Teleport lamps, Gem window |
-| Ice Block | 3 | Frost Porter; Frost Yard | Mint ice, Frost shot |
+| Ice Block | 3 | Frost Porter; Frost Yard | Mint ice, Frost shot, Ice furniture and 3 more |
 | Movers' paper | 3 | The Movers | Movers' furniture |
 | Music box | 3 | Sunk Ballroom; Humming Top | Singing Tower |
 | Odd glove | 3 | Lost Property | Outfit piece |
-| Oil | 3 | Oiler | Boiler Suit boots, Slick shot, Pump and pipes and 1 more |
+| Oil | 3 | Oiler | Boiler Suit boots, Slick shot, Pump and pipes and 15 more |
 | Rail | 3 | Old Tramway | Rails |
 | Salt crystal | 3 | Salt Flats | Salt fish |
-| Saltwort | 3 | Salt Flats | Steady potion, Root pie |
+| Saltwort | 3 | Salt Flats | Steady potion, Root pie, Clearing bottle and 4 more |
 | Spare wick | 3 | Dark Square and rare finds | More room for Light |
-| Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap |
+| Spring | 3 | Stilt Wheel | Ticker, spring plate or trip thread, Spring trap and 4 more |
 | Stamp | 3 | Lost Postman | Kitemaker lamp cage, Notice board, Games Post |
 | Undo water | 3 | Hanging Rain (the place stands from step 3, its drops become undo water in step 8) | Unmaking basin |
 | Wheel part | 3 | Wheelhouse | Drill, Cart |
 | Falling light | 3 | Night of falling lights; step 6 | Spare wick from falling lights, Falling-light shot |
 | Old cart part | 3 | Old carts in the Salt Galleries; step 6. Crumb swaps it 1 for 1 with a wheel part | Hanging cart |
-| Rock salt | 3 | Pillars of the Salt Galleries, hardness 3; step 6 | Salt lamp, Salt crock, Rock salt Blocks |
-| Blue copper ore | 4 | Wheelhouse and Cisterns, hard ground | Blue copper |
+| Rock salt | 3 | Pillars of the Salt Galleries, hardness 3; step 6 | Salt lamp, Salt crock, Rock salt Blocks and 3 more |
+| Blue copper ore | 4 | Wheelhouse and Cisterns, hard ground | Blue copper, Kite Blue dye |
 | Catch tooth | 4 | Neverback | Good Catch |
 | Hour metal | 4 | Fallen Clock Hand; a Falling Hour | Clock-hand statue, An upgrade without bars |
-| Living wood | 4 | Angry Gardener; Wild Glasshouse | Living wood furniture |
+| Living wood | 4 | Angry Gardener; Wild Glasshouse | Living wood furniture, Gardener's sickle |
 | Ratchet steel | 4 | Neverback | Forge 4, A weapon or piece upgraded to stage 4, Five Minutes of Morning and 2 more |
-| Riveted plate | 4 | Tin Snapper | Kitemaker boots, See-through tank Blocks, Street cannon and 1 more |
-| Rootfruit | 4 | Wild Glasshouse | Heat potion, Root pie, Poppy cake |
+| Riveted plate | 4 | Tin Snapper | Kitemaker boots, See-through tank Blocks, Street cannon and 2 more |
+| Rootfruit | 4 | Wild Glasshouse | Heat potion, Root pie, Poppy cake and 8 more |
 | Water pearl | 4 | Cisterns | Weather Jar, Never-empty bucket |
 | Bright key | 5 | The Little Minute | Small Fry |
-| Gale poppy | 5 | Windy Roofs | Taut potion, Poppy cake |
+| Gale poppy | 5 | Windy Roofs | Taut potion, Poppy cake, Pillow Buns and 2 more |
 | Index card | 5 | Overdue | Library furniture |
 | Kite cloth | 5 | Kite Warden | Glassblower boots, Glider, Kite |
-| Long string | 5 | Kite Warden | Rope Blocks, Glider, Kite |
+| Long string | 5 | Kite Warden | Rope Blocks, Glider, Kite and 1 more |
 | Minute scale | 5 | The Little Minute | Forge 5, A weapon or piece upgraded to stage 5, Scale pick and 2 more |
 | Singing nickel ore | 5 | bottom of the Deep Halls, deep ground | Singing nickel |
 | Vane feather | 5 | Windy Roofs | Storm Rooster |
 | Gate iron | 6 | Long Patience | Forge 6, A weapon or piece upgraded to stage 6, Five Minutes of Morning |
 | Hose rubber | 6 | Long Patience | Air Hose |
 | Snuff tin | 6 | Tall Goodnight | Night lamp |
-| Storm cloth | 6 | Gale Coat | Storm Rooster, Wind machine |
-| Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard and 1 more |
-| Quick drop | 6 | Any Mob in the Hurry below the Under-streets, after the Turning Point; step 7. Crumb swaps 2 for 1 slow drop | Quick lamp |
+| Storm cloth | 6 | Gale Coat | Storm Rooster, Wind machine, Wind organ |
+| Tight spring | 6 | Humming Top; the Hurry | Thunder tin, Toymaker coat, Springboard and 3 more |
+| Quick drop | 6 | Any Mob in the Hurry below the Under-streets, after the Turning Point; step 7. Crumb swaps 2 for 1 slow drop | Quick lamp, Hurry bottle |
 | Slow drop | 6 | The same in the Hush or the Crumble; step 7 | Slow lamp |
-| Cinderwort | 7 | Foundry | Time potion, Cinder soup |
+| Cinderwort | 7 | Foundry | Time potion, Cinder soup, Toffee Pear and 3 more |
 | Clock silver ore | 7 | Heartworks and the Foundry, the hardest ground | Clock silver |
 | Grease paint | 7 | Stand-in | Two Halves boots, Stage Outfit |
 | Pale spring | 7 | Latecomer | Two Halves coat, Time potion, Carried Flame |
 | Tail plate | 7 | Brass Contrary | Tail Feather |
 | Vane brass | 7 | Brass Contrary | Forge 7, A weapon or piece upgraded to stage 7, Vane pick and 2 more |
-| White slag | 7 | Furnace Cook | Two Halves lamp cage, White slag Blocks, Never-empty bucket |
+| White slag | 7 | Furnace Cook | Two Halves lamp cage, White slag Blocks, Never-empty bucket and 1 more |
 | Frayed thread | 8 | The Two Who Went Up | Forge 8, A weapon or piece upgraded to stage 8, Five Minutes of Morning |
 | Knot | 8 | The Two Who Went Up | Good Knot |
-| Mainspring steel | 8 | The Keeper | Five Minutes of Morning, The Keeper's chair |
+| Mainspring steel | 8 | The Keeper | Five Minutes of Morning, The Keeper's chair, Wind organ |
 | Old crank | 8 | The Keeper | Spare Crank |
-| Star gear | 8 | Star Machine | Dawn metal |
+| Star gear | 8 | Star Machine | Dawn metal, Empty cartridge |
 | Night ink | 7 | The Locked Library's night shift, after Late Bloomer; step 7 | Ink lamp, An upgrade without clock silver, Night shelf |
 
 **What wakes a boss or a World Event** never comes only from finds, ground or that boss itself, so it cannot run out: see [the boss sheet](bosses-and-their-weapons.md#what-wakes-them-and-why-it-never-runs-out).
