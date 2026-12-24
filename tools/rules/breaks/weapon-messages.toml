@@ -212,7 +212,7 @@ new = 'if (MobsThere[mob].Health == 0)'
 name = "a Mob without health goes on"
 file = "game/Assets/Lantern/Rules/WorldHost.Weapons.cs"
 old = 'MobBeaten(mob, TakingPart.Of(mob, clock), Rolls, Luck, CoinsBehind(mob));'
-new = ''
+new = '{ }'
 
 [[break]]
 name = "two hits free"
