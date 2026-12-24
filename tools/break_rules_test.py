@@ -108,6 +108,24 @@ class Breaks(unittest.TestCase):
             self.assertEqual(1, sum(f"| {name} |" in one for one in said), name)
         self.assertEqual(0, self.run_list(("a", "full", "x"), part="2/3")[0], "An empty part is no fault.")
 
+    def test_a_look_at_all_lists_names_each_change_that_lost_its_text(self):
+        lists = self.root / break_rules.LISTS
+        lists.mkdir(parents=True)
+
+        def look(*olds):
+            for i, (old, new, file) in enumerate(olds):
+                (lists / f"{i}.toml").write_text(f"[[break]]\nname = 'n{i}'\nfile = '{file}'\nold = '''{old}'''\nnew = '{new}'", encoding="utf-8")
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                return break_rules.main(["--fits"], root=self.root, run=None), said.getvalue()
+        self.assertEqual(1, look()[0], "No list at all is a wrong place.")
+        self.assertEqual((0, "1 of 1 changes in 1 lists find their text.\n"), look(("if (full)\n    return;", "", "Rule.cs")))
+        code, said = look(("full", "x", "Rule.cs"), ("return;", "x", "Rule.cs"), ("full", "full", "Rule.cs"), ("full", "x", "No.cs"))
+        self.assertEqual(1, code)
+        for line in ("1: n1: OLD TEXT FOUND 2 TIMES in Rule.cs", "2: n2: CHANGES NOTHING", "3: n3: NO SUCH FILE", "1 of 4 changes"):
+            self.assertIn(line, said)
+        self.assertNotIn("n0", said)
+
 
 if __name__ == "__main__":
     unittest.main()

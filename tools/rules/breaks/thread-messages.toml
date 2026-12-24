@@ -217,7 +217,7 @@ new = ')'
 name = "a friend has no free time"
 file = "game/Assets/Lantern/Rules/WorldHost.Threads.cs"
 old = '''
-            if (clock < friend.HeldAgainFrom)
+            if (clock < friend.HeldAgainFrom && !IsSnared(player))
                 return Refusal.NotYet;
 '''
 new = ''
