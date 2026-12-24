@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -93,7 +94,7 @@ namespace Lantern.Rules
         /// The lowest row that sees the sky: daylight is born from here up (Light), and a hole in a back wall shows the
         /// city (ViewBehind).
         /// </summary>
-        public int SkyFrom => 0;
+        public int SkyFrom => Surface.Min() + 1;
 
         public Spot Start;
         public Area Belfry;
