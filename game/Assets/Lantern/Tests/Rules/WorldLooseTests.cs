@@ -481,7 +481,7 @@ namespace Lantern.Tests.Rules
                 most = Math.Max(most, four.Select((pc, i) => pc.ToGuest.Bytes - before[i]).Max());
             }
             Measured($"while the ground loads, at most {most} bytes in a second to one Guest");
-            Assert.Less(most, 42_000);
+            Assert.Less(most, 40_960);
 
             four.Add(JoinedHere(4, 180.5f, With(new Stack(ItemKind.BellPick, 1))));
             foreach (Pc pc in four)
@@ -520,6 +520,29 @@ namespace Lantern.Tests.Rules
             Assert.Greater(dug, 250);
             Assert.Less(each.Max(), 10_000);
             Assert.Less(each.Sum(), 120_000);
+        }
+
+        // Every Block another than its neighbour, which packs far worse than any World.
+        [Test]
+        public void TheRoughestGroundStaysUnderWhatTheTicketAllows()
+        {
+            var random = new Random(5);
+            for (int y = 0; y < Ground; y++)
+                for (int x = 0; x < truth.Width; x++)
+                    truth[new Spot(x, y)] = new Block((BlockKind)random.Next(2, (int)Block.NewestKind + 1), (BlockShape)random.Next(3), WallKind.Stone);
+            Pc reed = Connect(1);
+            reed.Guest.Join();
+            int most = 0, all = 0;
+            for (int second = 0; second < 15; second++)
+            {
+                int before = reed.ToGuest.Bytes;
+                Play(1);
+                most = Math.Max(most, reed.ToGuest.Bytes - before);
+                all = reed.ToGuest.Bytes;
+            }
+            Measured($"the roughest ground there can be: at most {most} bytes in a second to one Guest, {all} in all");
+            Assert.Less(most, 40_960);
+            AssertTheSame(reed);
         }
 
         [Test]

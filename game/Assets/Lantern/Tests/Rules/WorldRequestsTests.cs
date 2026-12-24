@@ -506,6 +506,87 @@ namespace Lantern.Tests.Rules
             byte[] Around() => objects.Pack(Chunk.Of(Box)).Concat(objects.Pack(Chunk.Of(new Spot(159, Ground)))).ToArray();
         }
 
+        // ---- What the screens show meanwhile
+
+        [Test]
+        public void WhatWasAskedForShowsAsMovingUntilTheHostHasAnswered()
+        {
+            Pc reed = AmongEverything();
+            WorldGuest guest = reed.Guest;
+            int lies = guest.Loose.Keys.Single(), upgrade = Recipe.All.Single(recipe => recipe.UpgradesTo == 2).Number;
+            Assert.IsFalse(Enumerable.Range(0, Bag.Places).Any(guest.IsMoving));
+
+            Moves(guest.Place(10, new Spot(158, Ground), BlockShape.Full, reed.Body, Nobody), () => guest.IsMoving(10));
+            Moves(guest.PutObject(2, new Spot(161, Ground), reed.Body, Nobody), () => guest.IsMoving(2));
+            Moves(guest.MoveInChest(Box, Place.InChest(0), Place.InBag(20), true, reed.Body), () => guest.IsMoving(Box, 0), () => guest.IsMoving(20));
+            Moves(guest.SendToOtherSide(Box, Place.InChest(1), reed.Body), () => guest.IsMoving(Box, 1));
+            Moves(guest.SendToOtherSide(Box, Place.InBag(20), reed.Body), () => guest.IsMoving(20));
+            Moves(guest.MoveInBag(11, 40, true, reed.Body), () => guest.IsMoving(11), () => guest.IsMoving(40));
+            Moves(guest.Wear(12, reed.Body), () => guest.IsMoving(12));
+            Moves(guest.Throw(10, 1, 0, 0, reed.Body), () => guest.IsMoving(10));
+            Moves(guest.PickUp(lies, reed.Body), () => guest.IsPickingUp(lies));
+            Moves(guest.Make(2, reed.Body), () => guest.IsMaking(2));
+            Moves(guest.Upgrade(upgrade, 1, reed.Body), () => guest.IsMaking(upgrade), () => guest.IsMoving(1));
+            Assert.AreEqual(Refusal.None, guest.Mark(1, true, reed.Body));
+            Assert.AreEqual(Refusal.None, guest.UseWholeChest(Box, ChestWish.NotForCrafting, reed.Body));
+            Assert.AreEqual(Refusal.None, guest.UseWholeChest(Box, ChestWish.ForCrafting, reed.Body));
+            Assert.IsFalse(guest.IsMoving(1) || guest.IsMoving(Box, 0), "a mark moves nothing");
+            Assert.AreEqual(Refusal.None, guest.UseWholeChest(Box, ChestWish.Sort, reed.Body));
+            Assert.IsTrue(guest.IsMoving(Box, 0) && !guest.IsMoving(10));
+            Play(1);
+            Moves(guest.SortBag(reed.Body), () => guest.IsMoving(10));
+            foreach (ChestWish wish in new[] { ChestWish.AddToWhatIsHere, ChestWish.PutAllIn, ChestWish.TakeAll })
+                Moves(guest.UseWholeChest(Box, wish, reed.Body), () => guest.IsMoving(Box, 0), () => guest.IsMoving(10));
+
+            void Moves(Refusal asked, params Func<bool>[] shown)
+            {
+                Assert.AreEqual(Refusal.None, asked);
+                foreach (Func<bool> isShown in shown)
+                    Assert.IsTrue(isShown());
+                Assert.IsFalse(guest.IsMoving(new Spot(159, Ground), 0) || guest.IsMaking(99) || guest.IsPickingUp(99));
+                Play(1);
+                foreach (Func<bool> isShown in shown)
+                    Assert.IsFalse(isShown(), "it was answered");
+            }
+        }
+
+        [Test]
+        public void OnlyWhatWasAskedForShowsAsMoving()
+        {
+            Pc reed = AmongEverything();
+            reed.Guest.MoveInChest(Box, Place.InChest(0), Place.InBag(20), true, reed.Body);
+            CollectionAssert.AreEqual(new[] { 20 }, Enumerable.Range(0, Bag.Places).Where(reed.Guest.IsMoving));
+            CollectionAssert.AreEqual(new[] { 0 }, Enumerable.Range(0, Chest.Places).Where(place => reed.Guest.IsMoving(Box, place)));
+            // A chest that is gone by now: the answer is no, and it moves no longer.
+            objects.Remove(objects[Box]);
+            Play(1);
+            Assert.IsFalse(reed.Guest.IsMoving(20));
+        }
+
+        [Test]
+        public void WhoWasNeverSeenHearsNoAndNothingKeepsMoving()
+        {
+            var answers = new List<byte[]>();
+            WorldGuest reed = null;
+            host.Connect(5, bytes =>
+            {
+                answers.Add(bytes);
+                reed.Hear(bytes);
+            });
+            reed = new WorldGuest(NewCharacter("Reed"), bytes => host.Hear(5, bytes));
+            reed.Join();
+            var body = new Body(160.5f, Ground + 0.4f, 0.8f, 0.8f);
+
+            Assert.AreEqual(Refusal.None, reed.Throw(1, 1, 0, 0, body));
+
+            Assert.AreEqual((byte)Refusal.TooFar, answers.Last()[5]);
+            Assert.AreEqual(71, answers.Last()[0]);
+            Assert.IsFalse(reed.IsMoving(1));
+            Assert.IsEmpty(loose.Ids);
+        }
+
+        // ----
+
         [Test]
         public void ThingsAndWishesThatThisGameDoesNotKnowAreNoRequests()
         {

@@ -758,12 +758,51 @@ namespace Lantern.Tests.Rules
         // ---- All together
 
         [Test]
+        public void WhoJoinsWhileTwoOthersDigAndBuildAndFillChestsHasGroundWithinFiveSeconds([Range(1, 5)] int seed)
+        {
+            var random = new Random(seed);
+            ChestWith(new Stack(ItemKind.Brick, 30), new Stack(ItemKind.Timber, 60), new Stack(ItemKind.Lamp, 20));
+            Pc wick = JoinedHere(1, 162.5f, With(new Stack(ItemKind.Brick, 99))), reed = Joined(2, 163.5f, With(new Stack(ItemKind.Brick, 99)), seed), late = null;
+            int done = 0;
+            double joined = 0, ground = 0;
+            for (int tick = 0; tick < 600; tick++)
+            {
+                if (tick == 200)
+                {
+                    late = Connect(3, 160.5f, null, seed);
+                    late.Guest.Join();
+                    joined = now;
+                }
+                PlayATick();
+                foreach (Pc pc in new[] { wick, reed })
+                {
+                    if (random.Next(8) == 0 && pc.Guest.Dig(new Spot(158 + random.Next(9), Ground - random.Next(1, 4)), pc.Body) == Refusal.None)
+                        done++;
+                    if (random.Next(8) == 0 && pc.Guest.Place(10, new Spot(158 + random.Next(9), Ground + random.Next(-3, 3)), BlockShape.Full, pc.Body, Nobody) == Refusal.None)
+                        done++;
+                    if (random.Next(5) == 0 && AskForSomething(pc, random) == Refusal.None)
+                        done++;
+                }
+                if (late != null && ground == 0 && late.Guest.IsIn && late.Guest.Ground.Has(late.Body))
+                    ground = now;
+            }
+            Play(3);
+
+            Assert.Greater(done, 100, "otherwise it was too tame");
+            Assert.Greater(ground, 0, "it came at all");
+            Assert.Less(ground - joined, 5);
+            foreach (Pc pc in pcs)
+                AssertTheSame(pc);
+        }
+
+        [Test]
         public void ThreeWhoDigTheSameGroundAndComeAndGoAgreeInTheEnd([Range(1, 8)] int seed)
         {
             var random = new Random(seed);
             var here = new List<Pc>();
             int dug = 0, placed = 0, asked = 0;
-            var swept = new Bag();
+            var swept = new Dictionary<ItemKind, int>();
+            int naturalAtFirst = Natural(), putBack = 0;
             Chest chest = ChestWith(new Stack(ItemKind.Brick, 30), new Stack(ItemKind.Timber, 60), new Stack(ItemKind.Lamp, 20));
             for (int player = 1; player <= 3; player++)
             {
@@ -797,8 +836,7 @@ namespace Lantern.Tests.Rules
                         continue;
                     ItemKind kind = loose[id].Kind;
                     int got = loose.PickUp(id, new Bag(), 99, now);
-                    if (kind == ItemKind.Brick)
-                        swept.Add(new Stack(kind, got));
+                    Count(swept, kind, got);
                 }
                 if (random.Next(300) == 0)
                 {
@@ -814,6 +852,7 @@ namespace Lantern.Tests.Rules
                     if (truth[spot].Kind == BlockKind.None && objects[spot] == null)
                     {
                         truth[spot] = new Block(BlockKind.Stone, wall: WallKind.Stone);
+                        putBack++;
                         host.Changed(spot);
                     }
                 }
@@ -827,14 +866,52 @@ namespace Lantern.Tests.Rules
             Assert.Greater(dug, 50, "otherwise it was too tame");
             Assert.Greater(placed, 50, "otherwise it was too tame");
             Assert.Greater(asked, 50, "otherwise it was too tame");
-            int bricks = Enumerable.Range(0, Chest.Places).Select(place => chest[place]).Where(stack => stack.Kind == ItemKind.Brick).Sum(stack => stack.Count);
-            foreach (Chunk chunk in truth.Chunks)
-                for (int i = 0; i < Chunk.Size * Chunk.Size; i++)
-                    if (truth[new Spot(chunk.Corner.X + i % Chunk.Size, chunk.Corner.Y + i / Chunk.Size)].Kind == BlockKind.Brick)
-                        bricks++;
-            bricks += here.Sum(pc => HostsBag(pc).CountOf(ItemKind.Brick)) + swept.CountOf(ItemKind.Brick)
-                + loose.Ids.Where(id => loose[id].Kind == ItemKind.Brick).Sum(id => loose[id].Count);
-            Assert.AreEqual(4 * 80 + 30, bricks, "every brick is there exactly once");
+
+            Dictionary<ItemKind, int> all = swept;
+            foreach (Pc pc in here)
+            {
+                CountBag(all, HostsBag(pc));
+                foreach (Stack stack in host.WhoIs(pc.Player).Owed.Things)
+                    Count(all, stack.Kind, stack.Count);
+            }
+            for (int place = 0; place < Chest.Places; place++)
+                Count(all, chest[place].Kind, chest[place].Count);
+            foreach (int id in loose.Ids)
+                Count(all, loose[id].Kind, loose[id].Count);
+            foreach (WorldObject it in objects.All.Where(it => it.Chest != chest))
+                Count(all, it.Type.Item, 1);
+            foreach (Block block in Blocks().Where(block => block.IsPlaced))
+                Count(all, Item.Dug(block).Kind, 1);
+
+            Assert.Greater(all.GetValueOrDefault(ItemKind.Platform) + all.GetValueOrDefault(ItemKind.Workbench), 0, "something was made");
+            // What was made counts as the Timber in it: 4 Platforms are one, and a Workbench is 10.
+            int quarters = all.GetValueOrDefault(ItemKind.Timber) * 4 + all.GetValueOrDefault(ItemKind.Platform) + all.GetValueOrDefault(ItemKind.Workbench) * 40;
+            foreach (ItemKind made in new[] { ItemKind.Timber, ItemKind.Platform, ItemKind.Workbench })
+                all.Remove(made);
+            Assert.AreEqual(60 * 4, quarters, "Timber and what was made of it");
+            var atFirst = new Dictionary<ItemKind, int> { [ItemKind.Brick] = 30 + 4 * 80, [ItemKind.Lamp] = 20 };
+            for (int i = 0; i < 4; i++)
+                CountBag(atFirst, Bag.ToStartWith());
+            Count(atFirst, ItemKind.Stone, naturalAtFirst + putBack - Natural());
+            CollectionAssert.AreEquivalent(atFirst, all, "every Item is there exactly once");
+
+            IEnumerable<Block> Blocks() => Enumerable.Range(0, truth.Width * truth.Height).Select(i => truth[new Spot(i % truth.Width, i / truth.Width)]);
+            int Natural() => Blocks().Count(block => block.Kind == BlockKind.Stone && !block.IsPlaced);
+        }
+
+        private static void Count(Dictionary<ItemKind, int> all, ItemKind kind, int count)
+        {
+            if (count > 0)
+                all[kind] = all.GetValueOrDefault(kind) + count;
+        }
+
+        private static void CountBag(Dictionary<ItemKind, int> all, Bag bag)
+        {
+            for (int place = 0; place < Bag.Places; place++)
+                Count(all, bag[place].Kind, bag[place].Count);
+            foreach (Tool tool in new[] { Tool.Pick, Tool.Axe, Tool.Hammer })
+                if (bag.Worn(tool) != null)
+                    Count(all, bag.Worn(tool).Kind, 1);
         }
 
         private static Refusal AskForSomething(Pc pc, Random random)
