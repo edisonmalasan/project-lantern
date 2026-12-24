@@ -40,7 +40,7 @@ Four players with helpers could hide every warning. So:
 3. **A friend's effects are drawn at half strength.** Yours are full.
 4. **Limits for each player:** 8 shots in the air, 6 helpers (to be measured before step 7), 1 large placed thing. A shoal or a row of moths counts as one. The Programmer checks these against the slow-connection test (#21, #26).
 5. **No weapon moves, stops or rewinds a boss.** Where a trick would, the boss takes a quarter more damage from that hit instead.
-6. **Plain shots stop at blocks.** The two weapons that go through ground do half damage to a boss that way, so a wall is not a safe place to win from.
+6. **Plain shots stop at blocks.** The two weapons that go through ground do half damage to a boss with a Block between you and it, so a wall is not a safe place to win from.
 
 ## 2. The first forty weapons
 
