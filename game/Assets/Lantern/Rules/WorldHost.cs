@@ -60,6 +60,8 @@ namespace Lantern.Rules
             // The Mobs they know, as they were told of them last, and when they may hear again where those are.
             public readonly Dictionary<int, MobState> Mobs = new Dictionary<int, MobState>();
             public double MobsNext;
+            // The bees and coins they know.
+            public readonly HashSet<int> Bees = new HashSet<int>(), Coins = new HashSet<int>();
             // What their thread is tied to, and by which request.
             public ThreadEnd Thread;
             public int ThreadNumber;
@@ -231,11 +233,13 @@ namespace Lantern.Rules
             // Before the Chunks: so whatever comes after one is newer than it.
             TellLoose();
             EndThreadsOnWhatIsGone();
+            TakeOldCoins();
             TellBossesHealth();
             foreach (Guest guest in Everybody())
             {
                 TellBag(guest);
                 TellMobs(guest);
+                TellCoins(guest);
                 // Saver and Saves say so to the character that entered.
                 if (!guest.IsOfTheHost && !guest.KnowsVisitIsSaved && guest.Who.Visit == guest.Visit)
                 {

@@ -142,7 +142,7 @@ python tools/rules.py WorldTests   # only those whose name contains this
 - `MeadowLayout.Draw(seed, attempt)` says which pieces and stretches the Long Meadow has and in which columns (`docs/sandbox/ticket-meadow.md`, slice 1); `Mirrored()` turns it round for a Belfry to the left. The World maker does not use it yet.
 - **For now, do not run the rule tests on this PC** ([decision 56](docs/decisions.md)): push, and GitHub runs them.
 - Runs of `rules.py` and `unity.py` take turns over all worktrees, with 15 seconds of rest in between and 60 after five in a row. The script says for whom it waits; let it. Never call `dotnet test` directly, never run it in a loop, and stop a run you no longer need together with its `dotnet`. The numbers are in `tools/turns.py`; `python tools/turns_test.py` checks it.
-- To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`) and push it. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
+- To prove that each rule has a test, write a list in `tools/rules/breaks` (how: the top of `tools/break_rules.py`), push it, and check with `python tools/break_rules.py --fits`. When QA has passed the branch, start it: `gh workflow run breaks.yml --ref <branch> -f list=<name>`, at most three at a time. A push alone starts nothing. GitHub takes each rule out once and shows which test noticed: `gh run list --workflow breaks.yml --branch <branch>`, tables on the run's page. Do not run long lists on this PC. Report the number it prints ("x of y noticed"), never only the green mark: once a green run had checked nothing. Now an empty run fails.
 - The first run on a PC downloads the test packages from nuget.org. It uses the .NET kit inside Unity's folder and does not start Unity.
 
 ### Weapons
@@ -195,11 +195,23 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - `Mob` holds the numbers of the sheets; a test reads them there.
 - `MobWalking.Way` looks 32 Blocks to each side and 20 up and down. Ask it when a Mob has finished a step, its player's Spot changed or a Chunk near it changed, never every frame; digging then counts at once. No chance and no clock in it.
 - `MobSpawning` says where and how many, `SpawnClock` when, `MobPatience` when it goes, `StillWatch` who stands still. `PipeMouths` moves the Downpipe: take its mouths from `GroupsIn`, and while it leans out use `LeaningOut` for what can be hit and as one of the others in `Placing`.
-- `AttackTurns`: at most 3 attack one player. `TakingPart`, then `Loot.Roll(MobDrops.LinesOf(kind), ...)` once for each who did.
+- `AttackTurns`: at most 3 attack one player. `TakingPart`, then `MobDrops.Roll(kind, ...)` once for each who did.
 - To look for players give a `SeenPlayer` for each. `MobAttack` times warning, danger and rest. Silt Diver: `SiltDiver.Swim` with a `DigHearing`, `BurstsAt`, then a `Burst`. Moth Lamp: `MothLamp.Brightest`, `MobFloating.Way`, `MayPour`, then a `MothFan`.
-- An attack is a shape with numbers (`AttackShape`), named in the Mob's line: `BurstShape` (`Burst`), `FanShape` (`MothFan`) and `RushShape` (`Rush`). `MobAttack.Of` takes its times from both. A `Rush` lasts until it ends: then call `MobAttack.Over` with `Rest`, or `RestAfterWall` unless it ran its whole way. One shot and reach are not built.
+- An attack is a shape with numbers (`AttackShape`), named in the Mob's line: `BurstShape` (`Burst`), `FanShape` (`MothFan`), `RushShape` (`Rush`) and `LeapShape` (`Leap`). `MobAttack.Of` takes its times from both. A `Rush` lasts until it ends: then call `MobAttack.Over` with `Rest`, or `RestAfterWall` unless it ran its whole way. One shot and reach are not built.
 - Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. What a thief holds is in its owner's `Owed`, so it is saved, and `Leave` gives it back by itself: after that `Thefts.Holds` says no, and the thief's `ThiefMind` needs `GaveBack`.
 - A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
+
+### Things that hop, and the Gulp
+
+`docs/sandbox/meadow-mobs.md`. The Host's, all in `Lantern/Rules`; the game does not use them yet.
+
+- A Mob hops if its line in `Mob` has `MobMoves.Hops` and a `HopShape`; it may be at most 1 high. Keep one `Hopping` for each: when `IsReady`, ask `MobWalking.Way` or `Away` and `Start` the hop there. `Push` and `Put` end a hop.
+- Say a hop with `Doing(MobAct.Hops, now, landing)`. `Hop.Of(world, mob)` is that hop on every PC. If anything ends it early (`HopStep.Stopped`, a push, a pull), say a new act at once, or the others go on drawing the old one.
+- A `Leap` is an attack for any Mob whose line has a `LeapShape`: `MayBegin` before the warning, `Target` at its end, `TryHit` after each `Passes`, then `MobAttack.Over`.
+- `Temper` is for every Mob that is calm until it is hit.
+- `GulpInside` says what a Gulp ate and what that changes. Its number (`Swallowed`) is sent: never change one, and add new ones at the end. A Gulp is never empty: `new MobState(..., GulpInside.Draw(rolls))`. Beehive: `WorldHost.LetBeesOut` at each hit that does not beat it, `BeesPass` in every step. Gate: one `GardenGate` for each.
+- Lucky Gulp: one `LuckyRun` for each. When `Hopped` says yes, call `WorldHost.DropCoin`; give `CoinsLeft` to `MobBeaten` as its trail. Call `TouchCoins` for every player who stands, never for a Ghost.
+- What a Mob drops comes from `MobDrops.Roll`, not from `LinesOf` alone.
 
 ### Which land a place is
 

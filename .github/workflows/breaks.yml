@@ -1,16 +1,11 @@
 # Takes each rule of a list out once and shows which test notices (tools/break_rules.py). It runs
-# - when a push changes a list in tools/rules/breaks, for every list that any of its commits changed;
-# - by hand, for one list:  gh workflow run breaks.yml --ref <branch> -f list=bag
-# A list whose name ends in -windows runs on Windows, the others on Linux. folder-windows also runs when Folder.cs changes.
+# only by hand, for one list:  gh workflow run breaks.yml --ref <branch> -f list=bag
+# Start it when QA has passed the branch, at most three lists at a time: a list takes hours of GitHub's machines, and
+# what QA finds would make it run twice.
+# A list whose name ends in -windows runs on Windows, the others on Linux. When Folder.cs changes, start folder-windows.
 name: breaks
 
 on:
-  push:
-    # Not again after a merge: a list is counted on its own branch before that. By hand it runs anywhere.
-    branches-ignore: ["docs/**", "next-playtest"]
-    paths:
-      - "tools/rules/breaks/**"
-      - "game/Assets/Lantern/Rules/Folder.cs"
   workflow_dispatch:
     inputs:
       list:
@@ -33,28 +28,16 @@ jobs:
       windows: ${{ steps.lists.outputs.windows }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
       - name: Find the lists
         id: lists
         shell: bash
         env:
           # Never written into the script itself, so that no text can become a command.
           LIST: ${{ inputs.list }}
-          BEFORE: ${{ github.event.before }}
         run: |
-          if [ -n "$LIST" ]; then
-            [[ "$LIST" =~ ^[a-z0-9-]+$ ]] || { echo "A name has only a to z, 0 to 9 and -."; exit 2; }
-            lists="tools/rules/breaks/$LIST.toml"
-            [ -f "$lists" ] || { echo "There is no $lists."; exit 2; }
-          else
-            # From what the branch was before the push. A new branch has no before: then its last commit.
-            if [[ "$BEFORE" =~ [1-9a-f] ]] && git fetch -q --depth=1 origin "$BEFORE"; then from="$BEFORE"; else from=HEAD~1; fi
-            lists=$(git diff --name-only --diff-filter=d "$from" HEAD -- tools/rules/breaks)
-            if ! git diff --quiet "$from" HEAD -- game/Assets/Lantern/Rules/Folder.cs; then
-              lists="$lists tools/rules/breaks/folder-windows.toml"
-            fi
-          fi
+          [[ "$LIST" =~ ^[a-z0-9-]+$ ]] || { echo "A name has only a to z, 0 to 9 and -."; exit 2; }
+          lists="tools/rules/breaks/$LIST.toml"
+          [ -f "$lists" ] || { echo "There is no $lists."; exit 2; }
           linux="" windows=""
           for list in $(printf '%s\n' $lists | sort -u); do
             [[ "$list" =~ ^tools/rules/breaks/[a-z0-9-]+\.toml$ ]] || { echo "Not the name of a list: $list"; exit 2; }
@@ -72,7 +55,6 @@ jobs:
     needs: which
     if: needs.which.outputs.linux != ''
     runs-on: ubuntu-latest
-    # A push that changes several lists takes the longest: one part does its share of each, one after the other.
     timeout-minutes: 90
     strategy:
       fail-fast: false
