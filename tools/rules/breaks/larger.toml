@@ -1,0 +1,166 @@
+# The larger World so far, and meadow soil: slice 2b-1 of #73.
+
+# It compares whole made Worlds of the first recipe with fixed numbers.
+does_not_count = ["TheSameSeedGivesTheSameWorldForEver"]
+
+[[break]]
+name = "the larger World is 800 wide"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'Width = 800, Height = 240,'
+new = 'Width = 798, Height = 240,'
+
+[[break]]
+name = "its flat is row 190"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'FlatRow = 190,'
+new = 'FlatRow = 189,'
+
+[[break]]
+name = "its Belfry is 90 from the start"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'BelfryFromStart = new Amount(90, 90),'
+new = 'BelfryFromStart = new Amount(89, 89),'
+
+[[break]]
+name = "its Roofline is higher than the first World's"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'LayerBorderRows = new Amount(157, 163)'
+new = 'LayerBorderRows = new Amount(150, 156)'
+
+[[break]]
+name = "its hard band reaches row 38"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'HardBandRows = new Amount(30, 38),'
+new = 'HardBandRows = new Amount(40, 48),'
+
+[[break]]
+name = "the meadow soil reaches down to row 177"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'BlockKind.MeadowSoil, 177)'
+new = 'BlockKind.MeadowSoil, 178)'
+
+[[break]]
+name = "the Meadow begins in column 208"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'new LandArea(new Amount(208, 591)'
+new = 'new LandArea(new Amount(209, 591)'
+
+[[break]]
+name = "the City's place reaches row 176"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'SunkCity = new Area(208, 80, 384, 97),'
+new = 'SunkCity = new Area(208, 80, 384, 96),'
+
+[[break]]
+name = "Crumb's pocket is reserved down to row 180"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'CrumbPocket = new Area(397, 180, 7, 7)'
+new = 'CrumbPocket = new Area(397, 181, 7, 6)'
+
+[[break]]
+name = "Crumb is in row 182"
+file = "game/Assets/Lantern/Rules/Making/WorldRecipe.cs"
+old = 'Crumb = new Spot(400, 182)'
+new = 'Crumb = new Spot(400, 181)'
+
+[[break]]
+name = "the pocket is written down as reserved"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'plan.Reserved.Add(recipe.CrumbPocket);'
+new = ';'
+
+[[break]]
+name = "a place to the left stands at width - x - w"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'belfry = recipe.Width - belfry - BelfryDrawing.Width;'
+new = 'belfry = recipe.Width - belfry - BelfryDrawing.Width + 1;'
+
+[[break]]
+name = "the lamp is on the other side than the Belfry"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'int away = belfryIsLeft ? 1 : -1;'
+new = 'int away = belfryIsLeft ? -1 : 1;'
+
+[[break]]
+name = "the Belfry is drawn"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'StampBelfry();'
+new = ';'
+
+[[break]]
+name = "the pocket is two high"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'Put(new Spot(recipe.Crumb.X, recipe.Crumb.Y + 1), BlockKind.None);'
+new = ';'
+
+[[break]]
+name = "Crumb waits in it"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'plan.Finds.Add(new Find(FindKind.Crumb, recipe.Crumb));'
+new = ';'
+
+[[break]]
+name = "daylight reaches to the ground"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'world.SkyFrom = plan.SkyFrom;'
+new = ';'
+
+[[break]]
+name = "the lowest ground is set"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'world.LowestGround = plan.SkyFrom;'
+new = ';'
+
+[[break]]
+name = "the Belfry is a fixed place"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Larger.cs"
+old = 'world.Fix(LandKind.SunkCity, plan.Belfry);'
+new = ';'
+
+[[break]]
+name = "each land has its own ground"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.Ground.cs"
+old = 'return land.Ground;'
+new = 'return BlockKind.Stone;'
+
+[[break]]
+name = "the first World's checks are not asked of it"
+file = "game/Assets/Lantern/Rules/Making/WorldMaker.cs"
+old = 'recipe.Areas.Length > 0 ? Array.Empty<string>()'
+new = 'recipe.Areas.Length < 0 ? Array.Empty<string>()'
+
+[[break]]
+name = "a saved Plan with Crumb is opened"
+file = "game/Assets/Lantern/Rules/Making/WorldPlan.cs"
+old = 'if (kind > FindKind.Crumb)'
+new = 'if (kind > FindKind.PipeMouth)'
+
+[[break]]
+name = "Crumb is two high"
+file = "game/Assets/Lantern/Rules/ObjectType.cs"
+old = 'new ObjectType(ObjectKind.Crumb, 1, 2, Hold.Ground)'
+new = 'new ObjectType(ObjectKind.Crumb, 1, 1, Hold.Ground)'
+
+[[break]]
+name = "meadow soil is firm"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = "'d', Ground.Firm,"
+new = "'d', Ground.Loose,"
+
+[[break]]
+name = "meadow soil is natural"
+file = "game/Assets/Lantern/Rules/BlockType.cs"
+old = 'ItemKind.MeadowSoil, isNatural: true)'
+new = 'ItemKind.MeadowSoil)'
+
+[[break]]
+name = "meadow soil makes a Long Meadow"
+file = "game/Assets/Lantern/Rules/LandTable.cs"
+old = '200, new[] { BlockKind.MeadowSoil }),'
+new = '200),'
+
+[[break]]
+name = "an older game leaves such a World alone"
+file = "game/Assets/Lantern/Rules/Saves.cs"
+old = 'public const ushort KnownKinds = 4;'
+new = 'public const ushort KnownKinds = 3;'

@@ -88,7 +88,7 @@ No small event breaks a placed Block.
 | Old Hush | Hard ground, Reel, World Events | Events | Bases | The hour strikes; far lamps come on one by one |
 | Lost Property | A chest from anywhere | Nothing | All | Every dropped thing turns and waves |
 | Neverback | Carts, self-running machines | Machinery traps wake | Bases | Every wheel and pipe starts at once |
-| The Little Minute | Deep ground, Skim | Snappers in the pools | Bases | Fish swim in the fountains; stopped clocks tick |
+| The Little Minute | Deep ground, Skim | Snappers in the pools | Bases | The sixty fish go home, each to another cave: a small light in sixty dark pools |
 | Overdue | The Locked Library can be dug | The Library's deep shelves | Bases | Every drawer in the World slams |
 | **Long Patience** | **See below** | | | |
 | Brass Contrary | Shells can be cut, Tailwind | Gales | Indoors | Flags, smoke and hanging signs all move |

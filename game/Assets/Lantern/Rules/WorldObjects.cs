@@ -66,6 +66,7 @@ namespace Lantern.Rules
             FindKind.SpareFlame => ObjectKind.SpareFlame,
             FindKind.StreetLamp => ObjectKind.StreetLamp,
             FindKind.PipeMouth => ObjectKind.PipeMouth,
+            FindKind.Crumb => ObjectKind.Crumb,
             _ => throw new ArgumentOutOfRangeException(nameof(find), find, "No object stands for this find.")
         };
 
@@ -318,6 +319,18 @@ namespace Lantern.Rules
                 Hold.Anything => !HasWall(it.Spot) && IsSolid(block),
                 _ => !isBelow && !isAbove && IsSolid(block)
             };
+        }
+
+        /// <summary>For LooseGround: a Block that something stands on, or that has something lying in it, stays.</summary>
+        internal bool Keeps(Spot block)
+        {
+            WorldObject inside = this[block], on = this[Up(block, 1)];
+            if (inside != null && inside.Kind != ObjectKind.PipeMouth)
+                return true;
+            // What lies inside a Block stands on nothing.
+            return on != null && world[Up(block, 1)].Kind == BlockKind.None
+                && (on.Type.Hold is Hold.Ground or Hold.GroundAndAbove
+                    || on.Type.Hold == Hold.Anything && !HasWall(on.Spot));
         }
 
         private bool HasWall(Spot spot) => world[spot].Wall != WallKind.None;

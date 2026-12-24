@@ -688,7 +688,7 @@ C01 to C24 and C61 are asked with this recipe's numbers (C07 stays 24 brass with
 | C62 | Are the Belfry and the crooked house on the same side, at their columns, cell for cell as drawn? From the start, **without digging**, can the walker pass both doors of each and come back? |
 | C63 | Is there exactly one `C`, at (400, 182), in its 1 × 2 pocket? **Without digging the walker cannot reach them; digging, they can, and get back to the start** |
 | C64 | Is there exactly one `Q`, in a cellar as drawn? Without digging, can the walker stand outside the door and come back, and **not** reach Peg? Digging, can they reach Peg and come back? |
-| C65 | Does the World hold, for four players: 510 brass ore, 177 tree cells, 65 lampcaps, 8 beds, 30 flat stones? |
+| C65 | Does the World hold, for four players: 510 brass ore, 177 tree cells, 65 lampcaps, 6 beds, 30 flat stones? |
 
 "Reach" is section 3's: standing at most one column away, in the row or the one below.
 
@@ -703,7 +703,7 @@ By [the rule](#enough-for-four-players), with step 2's one large new need, **bra
 | Brass ore | 80 + 120 = 200 | 168 + 240 = 408 | 300 · 510 | 640 | Yes, and chests hold bars |
 | Timber | 105 | 141 | 158 · 177 | 320 (80 trees of 4) | Yes, for doors and chairs on top |
 | Lampcap | 26 | 52 | 39 · 65 | 84 | Yes, and they grow again |
-| Bed spring, beds for each player once | 3 each | 3 each | | 16 beds | Yes |
+| Bed spring, beds for each player once | 3 each | 3 each | | 6 beds (8 after Great-Uncle Gulp) | Yes |
 | Flat stone, for each player once | 9 each | 9 each | | 90 | Yes |
 | Silt | 20 | 40 | 30 · 50 | over 400 | Yes |
 

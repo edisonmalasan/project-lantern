@@ -22,9 +22,8 @@ namespace Lantern.Rules
             plan.Start = new Spot(recipe.StartColumn, StandingRow);
             lampColumn = recipe.StartColumn + away * Pick(chance, recipe.LampFromStart);
 
-            int lampReach = recipe.LampFromStart.Most;
             plan.Reserved.Add(plan.Belfry);
-            plan.Reserved.Add(new Area(recipe.StartColumn - lampReach, recipe.FlatRow, 2 * lampReach + 1, recipe.StartSky + 1));
+            plan.Reserved.Add(StartZone);
 
             ChooseEntrances(chance, away);
 
@@ -70,6 +69,9 @@ namespace Lantern.Rules
 
         private bool IsApart(Area area, List<Area> taken) => !taken.Exists(other => area.ColumnsFrom(other) < recipe.PlacesApart);
 
+        // The start and as far as its lamp can be, with the sky over them.
+        private Area StartZone => new Area(recipe.StartColumn - recipe.LampFromStart.Most, recipe.FlatRow,
+            2 * recipe.LampFromStart.Most + 1, recipe.StartSky + 1);
         private Area StartFlat => new Area(recipe.StartFlat.Least, recipe.FlatRow, recipe.StartFlat.Most - recipe.StartFlat.Least + 1, 1);
         private int SlotStart(int slot) => recipe.FirstSlot + slot * recipe.SlotWidth;
         private int SlotOf(int x) => (x - recipe.FirstSlot) / recipe.SlotWidth;
@@ -173,9 +175,17 @@ namespace Lantern.Rules
                     BlockKind kind = isEdge ? BlockKind.Frame
                         : y > plan.Surface[x] ? BlockKind.None
                         : y <= hardBand[x] ? BlockKind.HardStone
-                        : BlockKind.Stone;
+                        : GroundAt(x, y);
                     world[new Spot(x, y)] = new Block(kind, wall: y <= plan.Surface[x] ? WallKind.Stone : WallKind.None);
                 }
+        }
+
+        private BlockKind GroundAt(int x, int y)
+        {
+            foreach (LandArea land in recipe.Areas)
+                if (x >= land.Columns.Least && x <= land.Columns.Most && y >= land.Down)
+                    return land.Ground;
+            return BlockKind.Stone;
         }
 
         /// <summary>
