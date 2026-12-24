@@ -98,8 +98,10 @@ namespace Lantern.Tests.Rules
 
             string main = Path.Combine(path, id.ToString("N") + ".character");
             File.WriteAllBytes(main, new byte[File.ReadAllBytes(main).Length]);
-            Opened<SavedCharacter> opened = new Saves(folder).OpenCharacter(id);
+            var last = new Saves(folder);
+            Opened<SavedCharacter> opened = last.OpenCharacter(id);
             Assert.AreEqual((5L, OpenedAs.OlderCopy), (opened.It.SecondsPlayed, opened.As));
+            last.Close(opened.It);
         }
 
         // Virus scanners and backup programs hold a new file for a moment. Only Windows refuses then.
@@ -139,6 +141,7 @@ namespace Lantern.Tests.Rules
             character.SecondsPlayed = 3;
             saves.Save(character, Evening);
             Assert.AreEqual(3, saves.OpenCharacter(id).It.SecondsPlayed);
+            saves.Close(character);
         }
 
         // Only Windows keeps others out of an open file in the way that Hold needs.
