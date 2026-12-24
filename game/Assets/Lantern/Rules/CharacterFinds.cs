@@ -30,6 +30,9 @@ namespace Lantern.Rules
 
         public bool HasTaken(Guid world, Spot flame) => flames.Contains((world, flame));
 
+        /// <summary>Spare flames are never taken back: those of both, each once, and ten at the most.</summary>
+        internal void Join(CharacterFinds other) => throw new NotImplementedException();
+
         public byte[] Pack() => PackedRecord.Write(Mark, writer =>
         {
             PackedRecord.WritePart(writer, BadLuck.Pack());

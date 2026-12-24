@@ -88,6 +88,9 @@ namespace Lantern.Rules
             Objects = new WorldObjects(world);
         }
 
+        /// <summary>What each character has found in it.</summary>
+        public readonly WorldFinds Finds = new WorldFinds();
+
         /// <summary>A brand new World, with all that the World maker strewed.</summary>
         public SavedWorld(Guid id, string name, MadeWorld made) : this(id, name, made?.World)
         {
@@ -103,6 +106,23 @@ namespace Lantern.Rules
     public sealed class SavedCharacter : Saved
     {
         public readonly Bag Bag;
+
+        /// <summary>Their spare flames and their bad luck.</summary>
+        public readonly CharacterFinds Finds = new CharacterFinds();
+
+        /// <summary>The weapons that bosses gave them, and the cards that lie open.</summary>
+        public readonly BossGifts Gifts = new BossGifts();
+
+        /// <summary>What is theirs and not in the bag now.</summary>
+        public readonly Owed Owed = new Owed();
+
+        private int coins;
+
+        public int Coins
+        {
+            get => coins;
+            set => coins = value;
+        }
 
         /// <summary>A Guest's character on the Host's PC. It is never written there.</summary>
         public bool IsVisitor { get; private set; }
@@ -154,6 +174,18 @@ namespace Lantern.Rules
             Visit = Coming;
             Coming = Guid.Empty;
         }
+
+        /// <summary>
+        /// On a Guest's PC during a visit: all that counts there, as the Host has it now (Pack on the Host's PC). Send it
+        /// whenever something of it changed. It comes in one piece, so that nothing is in two places here or in none.
+        /// </summary>
+        public void Follow(byte[] asTheHostHasIt) => throw new NotImplementedException();
+
+        /// <summary>
+        /// Puts into the bag what they are owed, as far as there is room. The Host asks this when somebody has come in and
+        /// when their bag has changed, but not while a thief holds it. True if something moved.
+        /// </summary>
+        public bool TakeOwed() => throw new NotImplementedException();
 
         /// <summary>What a player has learned is never taken back, whichever bag counts: each time the larger of both.</summary>
         internal void Learn(SavedCharacter other) => SecondsPlayed = Math.Max(SecondsPlayed, other.SecondsPlayed);

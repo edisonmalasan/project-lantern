@@ -68,6 +68,11 @@ namespace Lantern.Rules
             return weapon;
         }
 
+        public byte[] Pack() => throw new NotImplementedException();
+
+        /// <summary>Throws InvalidDataException, and changes nothing, if the bytes are not what Pack writes.</summary>
+        public void Unpack(byte[] packed) => throw new NotImplementedException();
+
         /// <summary>
         /// They go without having chosen, or come back after a game that ended without a goodbye: the first card they do not
         /// have. None if no card lies open, so doing it twice gives nothing more.
