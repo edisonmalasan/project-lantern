@@ -98,6 +98,20 @@ At three quarters, half and a quarter of his health a thing bulges out of his si
 - **"Alone"** means that only one of you stands, at this moment, also when friends are down. If a friend falls or gets up during a pull, what is done stays done. The same count decides how often he *Slurps.* His health does not change in a fight.
 - **Alone, five hits on the same bulge** bring it out too, with or without a thread. Only hits while you are alone count; a *Pour* does not wipe them out, sucking in does. **The double blows for 2 s** count on any part of him, however the thing came out.
 
+**What the things are, once they are out:**
+
+| Thing | Size | What it does |
+|---|---|---|
+| **Hay cart** | 4 wide, 2 high | You stand on it as on a Platform: up through it, down through it |
+| **Boat,** upside down | 5 wide, keel 3 above the ground | A Platform on top, open below: room for two |
+| **Apple tree** | 1 wide, nothing solid, hook 6 above the ground | As it lands, its four apples fall to the grass, 3 and 1 columns to its left and 1 and 3 to its right. Each heals 10, once, for whoever touches it first; not with full health, and not for a Ghost |
+
+- **Where:** it flies 0.4 s and hurts nobody. It lands right beside him (or beside the little one), on the side of the nearest player who stands, as near to a garden wall as that lets it. **Never in his bed:** if that side has no room on the green, on his other side; if neither has, on the nearest free place of the green.
+- **Never one on another:** the later one goes to the next free place away from him, or else on his other side.
+- **He runs, flops and rolls through all of them,** and nothing breaks or moves them. Cart and boat stop pips and nothing else: under the boat a *Flop*, a wave or the ball hurts as anywhere.
+- **If the ground under one is dug or bitten away,** it sinks to the highest ground under its width and stays level. The apples each fall for themselves. None of them hides a hole: his water runs through.
+- **At the end:** all go, apples too, when the fight is lost or he goes back to his bed. After a first win boat and tree stay ([section 8](#8-waking-him-and-what-he-gives)); the cart goes. After a later win all go.
+
 **If you pull nothing out,** he can be beaten too. He stays large and slow, and it takes longer. Nobody is stuck without a thread.
 
 ## 4. What changes at half his health
