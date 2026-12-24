@@ -68,7 +68,6 @@ Most need no thing at all. For the others, and for every later fight, **each thi
 
 | Wakes | Thing | Made by hand from |
 |---|---|---|
-| The Little Minute | Drowned watch | 4 riveted plates (Tin Snappers, in the Cisterns) and 2 cogs (Stilt Wheels) |
 | Brass Contrary | Kite | 4 kite cloth and 2 long strings (Kite Wardens) |
 | The Two Who Went Up | Carried Flame | 5 lamp oil and 2 pale springs (Latecomers) |
 | The Parade | Great key, never used up | 8 cogs and 4 lead pipes, at the Clock Bench |
@@ -90,6 +89,7 @@ New on 2026-12-25, for their new bodies. None of them needs a thing from your ba
 | **Wrong Number** | On a wall in the Caverns hangs an old telephone, and it rings when somebody comes near. **Pick it up.** It is for you |
 | **Follow the Pattern** | In the Dim a single thread hangs down from the sky over the Meadow, to just above the grass. **Tie yours to it and pull,** until the sky comes undone |
 
+- **Sixty of Us** in the Lampcaps' lake is woken without a thing too, and no longer by a drowned watch: that belonged to its old body, the clock scales. **Fifty-nine fish circle in the lake. The sixtieth sits in a small pool beside it, behind a few Blocks of stone, and swims against the wall. Dig it a way through,** and they are sixty. Alone it cannot swim through ground; only all of them together can. After a lost fight it sits in its pool again at once.
 - **Apples and teeth** take the place of the Stopped Hours and Tired Chains: the same finds, the same count for the whole World, one new one each Bright ([the list](more-bosses-and-events.md#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). After the second, all the others tremble, so nobody wakes a boss without a warning. **New: after a lost fight one is enough,** until the boss is beaten.
 - **The machines** come only after the Turning Point, in any order, one at a time. Paper, telephone and thread are there again right after a loss; the paper and the thread only while it is Dim. Whoever leaves them alone is left alone.
 - **Alone** each of them works too. The thread reaches 6, so the one from the sky ends 3 above the grass.
@@ -137,7 +137,7 @@ Attacks not named here stay as in the boss plan. The **thread** line is the one 
 
 - **New with Blocks:** the fish swim **through** ground as if it were water. You see ripples on the wall first. So a tunnel is not a shelter: it is a place where they come from every side.
 - **Thread:** stretch it across their path. The shoal parts round it, and the Key fish hangs bare.
-- **The World after it:** the fish live in the fountains and pools of the World, and every stopped clock ticks.
+- **The World after it:** the sixty go home, each to another cave, and from then on a small light swims in sixty dark pools below ground. Only a picture, no rule.
 - **Boss Part, the Key:** *Small Fry*, an Accessory: one little fish brings you what you dropped or what fell, even through ground.
 
 ### Long Patience · its numbers are still of stage 5 · 4,900 health
