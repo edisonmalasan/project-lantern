@@ -12,12 +12,11 @@ Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-
 | (a) Single pieces of ground | 26 | 64 |
 | (b) What stands in the World | 46 | 78 |
 | (c) Icons | 55 | 55 |
-| (d) Three Mobs | 14 | 28 |
-| Later: Mobs of #52 | 16 | 25 |
+| (d) Six Mobs | 30 | 54 |
 | Later: weapons and tools in the hand | 26 | 38 |
 | Later: small signs | 6 | 13 |
 | Later: natural timber | 2 | 53 |
-| **All** | **207** | **727** |
+| **All** | **207** | **728** |
 <!-- /count -->
 
 An edge sheet counts as one name and 52 small pictures, because one script makes all of them. So the four groups are about 150 different drawings. The look sheet guessed 68, without items, icons, Mobs and furniture.
@@ -250,9 +249,9 @@ Each is **72 x 72 pixels**, shown at 36: exactly the free circle of the [Rarity 
 
 **Named in [the words of step 1](../../words-step-1.md), but no Item yet,** so not drawn: Glowbud, Siltweed, Seed, Keepsake, Clapper leather, Hammer.
 
-## (d) The first three Mobs
+## (d) The six Mobs of step 1
 
-Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheet, [mobs-group.png](mobs-group.png), shows all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
+Parts that the game turns and moves, like the Lantern Spirits, instead of whole pictures for each moment. The contact sheets, [mobs-group.png](mobs-group.png) for the first three (PASS) and [mobs-52.png](mobs-52.png) for the second three (with the Art Director), show all poses put together, and [poses.json](poses.json) says how each part lies in them: x and y in Blocks, y down, from the ground under the middle of the Mob (for the Downpipe from the middle of its pipe, where the wall ends), and `turn` in degrees, clockwise. Parts further down the list lie in front. All look to the right. A Lantern Spirit is 1.2 (Wick) to 1.5 Blocks (Reed) high in our pictures. No sheet gives sizes for these three, so these are mine: Trundler 1.7 x 1.3, Wick Snipper 0.9 x 1.7, Downpipe 1 x 1 at the head.
 
 <!-- mobs -->
 | Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
@@ -271,6 +270,22 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | `downpipe-danger` | The rim that will hurt: violet, closed, with short minute marks | 0.7 x 0.7 | 112 x 112 | middle | 1 | own light | #48 |  |
 | `water-ball` | The ball it spits: violet closed rim with minute marks, dark violet inside | 1 x 1 | 160 x 160 | middle | 2 | own light | #48 |  |
 | `water-splash` | The ball breaks | 1.4 x 0.8 | 224 x 128 | foot | 3 | lit | #48 | 0,0 lies on what it hit |
+| `diver-helmet` | Silt Diver: its round brass helmet | 1.2 x 1.2 | 192 x 192 | middle | 1 | lit | #52 |  |
+| `diver-hand` | One spade hand, its edge down. The other is its mirror picture | 0.5 x 0.9 | 80 x 144 | round end | 1 | lit | #52 | 0,0 is the shoulder, 0.12 from the top |
+| `diver-eye` | Its front window with the eye: usual, narrow, half shut | 0.5 x 0.5 | 80 x 80 | middle | 3 | own light | #52 |  |
+| `diver-bubble` | Bubbles that break through the silt | 0.6 x 0.4 | 96 x 64 | foot | 3 | lit | #52 |  |
+| `diver-danger` | The spot where it bursts up: red, four long bent teeth out of the ground | 1.4 x 1 | 224 x 160 | foot | 1 | own light | #52 |  |
+| `moth-body` | Moth Lamp: its long coat | 0.7 x 1.7 | 112 x 272 | foot | 1 | lit | #52 |  |
+| `moth-shade` | Its fringed lampshade | 1.2 x 0.8 | 192 x 128 | middle | 1 | lit | #52 |  |
+| `moth-shade-light` | The eye under its shade: usual, narrow, half shut | 0.4 x 0.4 | 64 x 64 | middle | 3 | own light | #52 |  |
+| `moth` | One paper moth, two beats of its wings | 0.4 x 0.4 | 64 x 64 | middle | 2 | lit | #52 |  |
+| `moth-danger` | The same in the fan: in a closed violet rim with minute marks | 0.5 x 0.5 | 80 x 80 | middle | 2 | own light | #52 |  |
+| `thief-body` | Button Thief: a hunched sack, sewn shut with buttons | 1.1 x 1.2 | 176 x 192 | middle | 1 | lit | #52 |  |
+| `thief-leg` | One spindle leg with its shoe | 0.4 x 0.7 | 64 x 112 | round end | 1 | lit | #52 |  |
+| `thief-arm` | Its arm, with long fingers | 0.3 x 0.8 | 48 x 128 | round end | 1 | lit | #52 |  |
+| `thief-eye` | Its button eyes: usual, narrow, shut | 0.5 x 0.3 | 80 x 48 | middle | 3 | own light | #52 |  |
+| `thief-luggage` | Frozen in your Light, pretending to be luggage | 1.2 x 1 | 192 x 160 | foot | 1 | lit | #52 |  |
+| `thief-danger` | The hand that will grab: pink, a bent clock hand | 0.4 x 0.9 | 64 x 144 | round end | 1 | own light | #52 | It lies along the arm, 0.4 from the shoulder |
 <!-- /mobs -->
 
 <!-- poses -->
@@ -279,6 +294,9 @@ Parts that the game turns and moves, like the Lantern Spirits, instead of whole 
 | Trundler | rolls | leans back 25 degrees and shakes, 0.6 s | tips forward, lamp narrow, 8 Blocks | pants, 1.2 s; on its back wheel after a wall, 2.4 s |
 | Wick Snipper | stands on its points and hops | opens wide, 0.5 s | snaps forward shut, 3 Blocks | stuck in the ground by one point, 1.0 s |
 | Downpipe | only an eye in the pipe's mouth | comes out and swells, 0.7 s | spits | hangs half out and drips, 1.8 s |
+| Silt Diver | swims under silt: only a line of bubbles | the bubbles stop, 0.8 s; the spot shakes | bursts up, hands high | sits on the silt, tired |
+| Moth Lamp | drifts, moths round its shade | tilts its shade, 0.6 s | pours out moths in a fan | its shade is empty, its eye half shut |
+| Button Thief | sneaks | giggles and lifts its arm, 0.8 s | grabs | runs; in your Light it is luggage |
 <!-- /poses -->
 
 **Danger colours follow the boss,** so that a player learns them once. The Art Director made it a rule for all later Mobs too. **The shape must say it, not the colour:** with one kind of colour blindness (tritan) red and pink look nearly the same, and pink and orange as well.
@@ -314,29 +332,6 @@ By [look.md, The view behind](../../look.md#the-view-behind), for #60. `node vie
 ## Later, after the four groups
 
 Needed in step 1 too, and drawn after (d), in this order. Sizes are a first guess.
-
-### The Mobs of #52
-
-<!-- later-mobs -->
-| Name | Shows | Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |
-|---|---|---|---|---|---|---|---|---|
-| `diver-helmet` | Silt Diver: round brass helmet with its cage | 1.2 x 1.2 | 192 x 192 | middle | 1 | lit | #52 |  |
-| `diver-hand` | One spade hand | 0.7 x 0.8 | 112 x 128 | middle | 1 | lit | #52 | The other is turned round |
-| `diver-eye` | Its lamp eye: usual, narrow, half shut | 0.5 x 0.5 | 80 x 80 | middle | 3 | own light | #52 |  |
-| `diver-bubble` | Bubbles on silt | 0.4 x 0.4 | 64 x 64 | middle | 3 | lit | #52 |  |
-| `diver-danger` | The spot where it will burst up | 1.4 x 1 | 224 x 160 | middle | 1 | own light | #52 |  |
-| `moth-body` | Moth Lamp: tall thin figure | 0.7 x 1.6 | 112 x 256 | middle | 1 | lit | #52 |  |
-| `moth-shade` | Its fringed lampshade | 1.1 x 0.8 | 176 x 128 | middle | 1 | lit | #52 |  |
-| `moth-shade-light` | Its light: usual, tilted | 1.1 x 0.8 | 176 x 128 | middle | 2 | own light | #52 |  |
-| `moth` | One paper moth, two beats of its wings | 0.4 x 0.4 | 64 x 64 | middle | 2 | lit | #52 |  |
-| `moth-danger` | The same as it flies in the fan | 0.4 x 0.4 | 64 x 64 | middle | 2 | own light | #52 |  |
-| `thief-body` | Button Thief: hunched sack with buttons | 1.1 x 1.2 | 176 x 192 | middle | 1 | lit | #52 |  |
-| `thief-leg` | One spindle leg | 0.3 x 0.7 | 48 x 112 | middle | 1 | lit | #52 |  |
-| `thief-arm` | Its arm | 0.7 x 0.3 | 112 x 48 | middle | 1 | lit | #52 |  |
-| `thief-eye` | Its button eyes: usual, narrow, shut | 0.5 x 0.3 | 80 x 48 | middle | 3 | own light | #52 |  |
-| `thief-luggage` | Frozen, pretending to be luggage | 1.1 x 1.1 | 176 x 176 | middle | 1 | lit | #52 |  |
-| `thief-danger` | The hand that will grab | 0.4 x 0.4 | 64 x 64 | middle | 1 | own light | #52 |  |
-<!-- /later-mobs -->
 
 ### Weapons and tools in the hand
 
@@ -405,6 +400,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) the sky, the city, the roofs and the mist have it too. With them now: the clock, the wave and the cave.
+**Art Director:** all four groups have their PASS. Of group (e) the sky, the city, the roofs and the mist have it too. With them now: the clock, the wave and the cave, and the Mobs of #52.
 
-**Next:** the Mobs of #52, then what is held in the hand.
+**Next:** what is held in the hand.

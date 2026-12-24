@@ -117,20 +117,23 @@ export const mobs = [
   m('snipper-grip', 'Handle ring', 0.5, 0.6, '48'), m('snipper-danger', 'The cutting edge that will hurt: pink, one long smooth clock hand, point forward', 0.3, 1, '48', { own: true, at: HUB, note: '0,0 is its round end, 0.12 from the top. It lies along the blade that cuts' }),
   m('downpipe-head', 'Downpipe: the elbow with its mouth: usual, swollen (warning), spitting, dripping (rest)', 1, 1, '48', { frames: 4 }), m('downpipe-eye', 'Its lamp eye: usual, narrow, half shut', 0.4, 0.4, '48', { own: true, frames: 3 }),
   m('downpipe-neck', 'One piece of its neck, and the last one, which comes out of the dark', 0.6, 0.5, '48', { frames: 2, note: 'The first is repeated as far as it leans out, the last is there once, at the wall' }), m('downpipe-danger', 'The rim that will hurt: violet, closed, with short minute marks', 0.7, 0.7, '48', { own: true }),
-  m('water-ball', 'The ball it spits: violet closed rim with minute marks, dark violet inside', 1, 1, '48', { own: true, frames: 2 }), m('water-splash', 'The ball breaks', 1.4, 0.8, '48', { at: FOOT, frames: 3, note: '0,0 lies on what it hit' })
+  m('water-ball', 'The ball it spits: violet closed rim with minute marks, dark violet inside', 1, 1, '48', { own: true, frames: 2 }), m('water-splash', 'The ball breaks', 1.4, 0.8, '48', { at: FOOT, frames: 3, note: '0,0 lies on what it hit' }),
+  m('diver-helmet', 'Silt Diver: its round brass helmet', 1.2, 1.2, '52'), m('diver-hand', 'One spade hand, its edge down. The other is its mirror picture', 0.5, 0.9, '52', { at: HUB, note: '0,0 is the shoulder, 0.12 from the top' }), m('diver-eye', 'Its front window with the eye: usual, narrow, half shut', 0.5, 0.5, '52', { own: true, frames: 3 }),
+  m('diver-bubble', 'Bubbles that break through the silt', 0.6, 0.4, '52', { at: FOOT, frames: 3 }), m('diver-danger', 'The spot where it bursts up: red, four long bent teeth out of the ground', 1.4, 1, '52', { own: true, at: FOOT }),
+  m('moth-body', 'Moth Lamp: its long coat', 0.7, 1.7, '52', { at: FOOT }), m('moth-shade', 'Its fringed lampshade', 1.2, 0.8, '52'), m('moth-shade-light', 'The eye under its shade: usual, narrow, half shut', 0.4, 0.4, '52', { own: true, frames: 3 }),
+  m('moth', 'One paper moth, two beats of its wings', 0.4, 0.4, '52', { frames: 2 }), m('moth-danger', 'The same in the fan: in a closed violet rim with minute marks', 0.5, 0.5, '52', { own: true, frames: 2 }),
+  m('thief-body', 'Button Thief: a hunched sack, sewn shut with buttons', 1.1, 1.2, '52'), m('thief-leg', 'One spindle leg with its shoe', 0.4, 0.7, '52', { at: HUB }), m('thief-arm', 'Its arm, with long fingers', 0.3, 0.8, '52', { at: HUB }), m('thief-eye', 'Its button eyes: usual, narrow, shut', 0.5, 0.3, '52', { own: true, frames: 3 }),
+  m('thief-luggage', 'Frozen in your Light, pretending to be luggage', 1.2, 1, '52', { at: FOOT }), m('thief-danger', 'The hand that will grab: pink, a bent clock hand', 0.4, 0.9, '52', { own: true, at: HUB, note: 'It lies along the arm, 0.4 from the shoulder' })
 ];
 export const POSES = [['Trundler', 'rolls', 'leans back 25 degrees and shakes, 0.6 s', 'tips forward, lamp narrow, 8 Blocks', 'pants, 1.2 s; on its back wheel after a wall, 2.4 s'],
   ['Wick Snipper', 'stands on its points and hops', 'opens wide, 0.5 s', 'snaps forward shut, 3 Blocks', 'stuck in the ground by one point, 1.0 s'],
-  ['Downpipe', 'only an eye in the pipe\'s mouth', 'comes out and swells, 0.7 s', 'spits', 'hangs half out and drips, 1.8 s']];
+  ['Downpipe', 'only an eye in the pipe\'s mouth', 'comes out and swells, 0.7 s', 'spits', 'hangs half out and drips, 1.8 s'],
+  ['Silt Diver', 'swims under silt: only a line of bubbles', 'the bubbles stop, 0.8 s; the spot shakes', 'bursts up, hands high', 'sits on the silt, tired'],
+  ['Moth Lamp', 'drifts, moths round its shade', 'tilts its shade, 0.6 s', 'pours out moths in a fan', 'its shade is empty, its eye half shut'],
+  ['Button Thief', 'sneaks', 'giggles and lifts its arm, 0.8 s', 'grabs', 'runs; in your Light it is luggage']];
 
 // ---------------------------------------------------------------- Later, after the four groups. Sizes are a first guess: they are settled when their turn comes
 const l = (name, shows, w, h, tickets, more) => p(name, shows, w, h, MIDDLE, tickets, more), own = true;
-export const laterMobs = [
-  l('diver-helmet', 'Silt Diver: round brass helmet with its cage', 1.2, 1.2, '52'), l('diver-hand', 'One spade hand', 0.7, 0.8, '52', { note: 'The other is turned round' }), l('diver-eye', 'Its lamp eye: usual, narrow, half shut', 0.5, 0.5, '52', { own, frames: 3 }),
-  l('diver-bubble', 'Bubbles on silt', 0.4, 0.4, '52', { frames: 3 }), l('diver-danger', 'The spot where it will burst up', 1.4, 1, '52', { own }),
-  l('moth-body', 'Moth Lamp: tall thin figure', 0.7, 1.6, '52'), l('moth-shade', 'Its fringed lampshade', 1.1, 0.8, '52'), l('moth-shade-light', 'Its light: usual, tilted', 1.1, 0.8, '52', { own, frames: 2 }), l('moth', 'One paper moth, two beats of its wings', 0.4, 0.4, '52', { frames: 2 }), l('moth-danger', 'The same as it flies in the fan', 0.4, 0.4, '52', { own, frames: 2 }),
-  l('thief-body', 'Button Thief: hunched sack with buttons', 1.1, 1.2, '52'), l('thief-leg', 'One spindle leg', 0.3, 0.7, '52'), l('thief-arm', 'Its arm', 0.7, 0.3, '52'), l('thief-eye', 'Its button eyes: usual, narrow, shut', 0.5, 0.3, '52', { own, frames: 3 }), l('thief-luggage', 'Frozen, pretending to be luggage', 1.1, 1.1, '52'), l('thief-danger', 'The hand that will grab', 0.4, 0.4, '52', { own })
-];
 export const laterHand = [
   l('hand-scrap-pick', 'Scrap pick', 0.9, 0.9, '41'), l('hand-bell-pick', 'Bell pick', 0.9, 0.9, '41, 51'), l('hand-axe', 'Axe', 0.8, 0.9, '41'), l('hand-snipper-axe', 'Snipper axe', 0.8, 0.9, '51'), l('hand-snipper-hammer', 'Snipper hammer', 0.7, 0.9, '51'),
   l('hand-stray-hand', 'Stray Hand', 0.4, 1.7, '49'), l('stray-hand-outline', 'The pale outline on the third hit', 0.4, 1.7, '49', { own }),
@@ -151,12 +154,12 @@ export const laterSigns = [
 
 // ---------------------------------------------------------------- To the README
 const many = list => list.reduce((n, q) => n + (q.frames ?? 1), 0), px = (q, v) => q.name.startsWith('edge-') ? 80 : Math.round(v * q.per / 4) * 4;
-const later = [...laterMobs, ...laterHand, ...laterSigns, ...laterGround];
+const later = [...laterHand, ...laterSigns, ...laterGround];
 const row = q => `| \`${q.name}\` | ${q.shows} | ${q.spots ? q.spots + ' | ' : ''}${q.w} x ${q.h} | ${px(q, q.w)} x ${px(q, q.h)} | ${q.at} | ${q.frames} | ${q.own ? 'own light' : 'lit'} | ${q.tickets.split(', ').map(t => '#' + t).join(' ')} | ${q.note} |`;
 const table = (list, spots) => [`| Name | Shows | ${spots ? 'Spots | ' : ''}Drawn, Blocks | Pixels | 0,0 | Frames | Layer | Ticket | Note |`, `|---|---|${spots ? '---|' : ''}---|---|---|---|---|---|---|`, ...list.map(row)].join('\n');
 export const tables = () => ({
-  count: ['| Group | Names | Pictures with all frames |', '|---|---|---|', ...[['(a) Large drawings', drawings], ['(a) Edge sheets', edges], ['(a) Single pieces of ground', pieces], ['(b) What stands in the World', stands], ['(c) Icons', icons], ['(d) Three Mobs', mobs], ['Later: Mobs of #52', laterMobs], ['Later: weapons and tools in the hand', laterHand], ['Later: small signs', laterSigns], ['Later: natural timber', laterGround]].map(([n, l]) => `| ${n} | ${l.length} | ${many(l)} |`), `| **All** | **${[drawings, edges, pieces, stands, icons, mobs, later].reduce((n, l) => n + l.length, 0)}** | **${[drawings, edges, pieces, stands, icons, mobs, later].reduce((n, l) => n + many(l), 0)}** |`].join('\n'),
-  drawings: table(drawings), edges: table(edges), pieces: table(pieces), stands: table(stands, true), mobs: table(mobs), 'later-mobs': table(laterMobs), 'later-hand': table(laterHand), 'later-signs': table(laterSigns), 'later-ground': table(laterGround),
+  count: ['| Group | Names | Pictures with all frames |', '|---|---|---|', ...[['(a) Large drawings', drawings], ['(a) Edge sheets', edges], ['(a) Single pieces of ground', pieces], ['(b) What stands in the World', stands], ['(c) Icons', icons], ['(d) Six Mobs', mobs], ['Later: weapons and tools in the hand', laterHand], ['Later: small signs', laterSigns], ['Later: natural timber', laterGround]].map(([n, l]) => `| ${n} | ${l.length} | ${many(l)} |`), `| **All** | **${[drawings, edges, pieces, stands, icons, mobs, later].reduce((n, l) => n + l.length, 0)}** | **${[drawings, edges, pieces, stands, icons, mobs, later].reduce((n, l) => n + many(l), 0)}** |`].join('\n'),
+  drawings: table(drawings), edges: table(edges), pieces: table(pieces), stands: table(stands, true), mobs: table(mobs), 'later-hand': table(laterHand), 'later-signs': table(laterSigns), 'later-ground': table(laterGround),
   icons: ['| Name | In the code | Ticket | Name | In the code | Ticket |', '|---|---|---|---|---|---|', ...Array.from({ length: Math.ceil(icons.length / 2) }, (_, i) => [icons[i], icons[i + Math.ceil(icons.length / 2)]].map(q => q ? `| \`${q.name}\` | ${q.code} | ${q.tickets.split(', ').map(t => '#' + t).join(' ')} ` : '| | | ').join('') + '|')].join('\n'),
   poses: ['| Mob | Usual | Warning | Attack | Rest |', '|---|---|---|---|---|', ...POSES.map(q => `| ${q.join(' | ')} |`)].join('\n')
 });

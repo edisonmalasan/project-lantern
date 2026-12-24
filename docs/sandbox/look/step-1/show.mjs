@@ -4,6 +4,7 @@
 //   node docs/sandbox/look/step-1/show.mjs street    group (b), second half
 //   node docs/sandbox/look/step-1/show.mjs three     the chest, the workbench and the lamp, large
 //   node docs/sandbox/look/step-1/show.mjs icons     group (c)
+//   node docs/sandbox/look/step-1/show.mjs mobs-52   the Mobs of #52 in every pose
 //   node docs/sandbox/look/step-1/show.mjs mobs      group (d), in every pose, and how their dangers look to colour-blind eyes
 //   node docs/sandbox/look/step-1/show.mjs view-day  the view behind the World on one whole screen; view-dim: the same in the Dim; view-clock: high up; view-cave: through a hole
 //   node docs/sandbox/look/step-1/show.mjs again     what was returned and is shown again
@@ -42,7 +43,7 @@ const EYES = { grey: [[0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722], [0.212
 const iconOn = (picture, slot) => (part, x, y, size, grey) => { const r = size * 0.62; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (Math.hypot(i, j) <= r) for (let k = 0; k < 3; k++) page[(Math.round(y + j) * W + Math.round(x + i)) * 3 + k] = slot[k]; place(picture, part, { x, y, scale: size / 72 }, (i, c, a) => { if (grey) { const v = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; c = [v, v, v]; } for (let k = 0; k < 3; k++) page[i * 3 + k] += (c[k] - page[i * 3 + k]) * a; }, { B: 1, W, H }); };
 
 /** Puts a Mob together from its parts. */
-const mobs = () => { const poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')); return (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { turn: p.turn, sx: p.sx, brown: true, own: /lamp|danger|rivet|eye|ball/.test(p.name) }); }; };
+const mobs = () => { const poses = JSON.parse(readFileSync(join(here, 'poses.json'), 'utf8')); return (s, who, pose, x, y) => { for (const p of poses[who][pose]) s.piece('mobs', p.name, x + p.x, y + p.y, { turn: p.turn, sx: p.sx, brown: true, own: /lamp|danger|rivet|eye|ball|light/.test(p.name) }); }; };
 
 /** A picture of a scene in another size: 80 pixels a Block become 76.8, as on a screen 25 Blocks wide. */
 function whole(s) { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const u = (x + 0.5) * s.wide / W - 0.5, v = (y + 0.5) * s.wide / W - 0.5, x0 = Math.max(0, Math.min(s.wide - 2, Math.floor(u))), y0 = Math.max(0, Math.min(s.high - 2, Math.floor(v))), a = u - x0, b = v - y0; for (let k = 0; k < 3; k++) { const o = (y0 * s.wide + x0) * 3 + k; page[(y * W + x) * 3 + k] = (s.rgb[o] * (1 - a) + s.rgb[o + 3] * a) * (1 - b) + (s.rgb[o + s.wide * 3] * (1 - a) + s.rgb[o + s.wide * 3 + 3] * a) * b; } } }
@@ -156,6 +157,19 @@ const sheets = {
     const s = new Scene(['.........', '.........', '.........', '#########'], { inside: 3 }); mob(s, 'trundler', 'attack', 1.1, 3); mob(s, 'wick-snipper', 'attack', 3.8, 3); mob(s, 'downpipe', 'attack', 4.6, 1.9);
     [['The three attacks, no lamp near', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { for (let y = 0; y < 200; y++) for (let x = 0; x < 636; x++) { const o = ((y + 70) * s.wide + x) * 3, c = [s.rgb[o], s.rgb[o + 1], s.rgb[o + 2]], q = m ? m.map(v => Math.max(0, v[0] * c[0] + v[1] * c[1] + v[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((880 + y) * W + n * 642 + x) * 3 + k] = q[k]; } words.push([n * 642 + 12, 890, name, 13, '#efe8d8']); });
     finish('mobs-group', words);
+  },
+  /** The second three, for #52: in every pose, lit and with no lamp near, and their dangers for other eyes. */
+  'mobs-52'() {
+    const words = [], mob = mobs(), rows = [[['silt-diver', 'usual', 2.9], ['silt-diver', 'warning', 5.3], ['silt-diver', 'attack', 8], ['silt-diver', 'rest', 10.6], ['button-thief', 'usual', 14], ['button-thief', 'warning', 16], ['button-thief', 'attack', 18.2], ['button-thief', 'rest', 20.6], ['button-thief', 'frozen', 22.6]], [['moth-lamp', 'usual', 2.9], ['moth-lamp', 'warning', 6.4], ['moth-lamp', 'attack', 10], ['moth-lamp', 'rest', 14.2]]], says = { usual: { 'silt-diver': 'Silt Diver: usual', 'moth-lamp': 'Moth Lamp: usual', 'button-thief': 'Button Thief: usual' } };
+    const map = ['........................', '........................', '........................', '########################'], tall = ['........................', ...map], page2 = [];
+    for (const bright of [true, false]) rows.forEach((row, n) => {
+      const F = n ? 4 : 3, s = new Scene(n ? tall : map, { inside: 3, lamps: bright ? [3, 9, 15, 21].map(x => lamp(x, 0.6, 8, LAMP_LIGHT, 0.7)) : [] }), top = (bright ? 0 : 440) + (n ? 190 : 0), high = n ? 250 : 190, from = n ? 78 : 70; page2.push([s, F]);
+      if (!n) { s.soft(0.8, F - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', 0.8, F, 1); s.soft(12.2, F - 1, 1, light(token.reed), 0.06); s.figure('reed', 12.2, F, -1); } else { s.soft(0.8, F - 0.9, 1.4, light(token.wick), 0.1); s.figure('wick', 0.8, F, 1); s.soft(18, F - 1, 1, light(token.reed), 0.06); s.figure('reed', 18, F, -1); ['trundler', 'wick-snipper'].forEach((who, k) => mob(s, who, 'usual', 20.2 + 2.2 * k, F)); }
+      for (const [who, pose, x] of row) { mob(s, who, pose, x, F); if (bright) words.push([(x - 0.55) * B, top + 14, says[pose]?.[who] ?? pose, 13, '#efe8d8']); } for (let j = 0; j < high; j++) for (let i = 0; i < W; i++) for (let k = 0; k < 3; k++) page[((top + j) * W + i) * 3 + k] = s.rgb[((j + from) * s.wide + i) * 3 + k];
+    });
+    const [a] = page2[2], [b] = page2[3];
+    [['The three attacks, no lamp near', null], ['Without colour', EYES.grey], ['Without blue (tritan)', EYES.tritan]].forEach(([name, m], n) => { for (const [s, x0, wide, to, y0] of [[a, 7, 2, 0, 65], [a, 17.4, 2.2, 170, 65], [b, 9.4, 3.2, 356, 145]]) for (let y = 0; y < 190; y++) for (let x = 0; x < wide * B && to + x < 636; x++) { const o = ((y + y0) * s.wide + Math.round(x0 * B) + x) * 3, c = [0, 1, 2].map(k => s.rgb[o + k]), v = m ? m.map(q => Math.max(0, q[0] * c[0] + q[1] * c[1] + q[2] * c[2])) : c; for (let k = 0; k < 3; k++) page[((884 + y) * W + n * 642 + to + x) * 3 + k] = v[k]; } words.push([n * 642 + 12, 888, name, 13, '#efe8d8']); });
+    finish('mobs-52', words);
   },
   /** What was returned and is shown again, lit and with no lamp near, at true size and twice as large. */
   again() {
