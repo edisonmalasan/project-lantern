@@ -563,6 +563,7 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)). First guesses, not
 - **Sizes are checked before anything is shown:** a picture must have exactly our width and height. A sound may be at most 10 seconds, music 10 minutes. One pack has at most 5,000 files and 500 MB. What does not fit is skipped, ours is used, and the list says which and why.
 - **Rules:** tables as JSON with the same columns as ours, and **only the rows that differ**: a row with a known name changes ours. A new name is allowed only in the table of recipes, and such a recipe uses and makes only things we have. Otherwise it is refused. Each number has a lowest and a highest value, the same check that our own tables pass. One wrong row and the whole pack is refused with the file, the row and the reason: half a set of rules would be worse than none.
 - **How a friend gets the rules:** the Host sends the rows that differ, packed, at most 1 MB, before the first piece of the World. The friend's game checks them just as strictly as a file, uses them for this visit only, and forgets them on leaving. *What it costs us:* today our tables are fixed in the code; they must then belong to a World. That is a real rebuild and the first job of this feature. If they are refused, the visit ends before it begins, and the game says why. Next time the Host first sends the pack's fingerprint, and nothing more if the friend's game still holds it in this session.
+- **What the game says** when it refuses: [the words of the later steps](words-later.md#5-rule-packs-step-8b).
 - **The World's file holds a copy of its rules,** so a World never breaks because a folder was thrown away.
 
 ## 8. Harder bosses, all 25
@@ -963,7 +964,7 @@ By the Game Designer, 2026-12-24, first guesses. In Blocks, wide × high, the sa
 | **2 × 1** | table ★, bed ★, bench, shelf, desk, bath | Workbench ★, Sewing Table, Brewing Shelf, Dipping Tray, Joining Bench, Night Desk | notice board |
 | **1 × 2** | door ★, clock | Stove | mirror, Games Post |
 | **2 × 2** | wardrobe, piano | Forge 2 ★ and all later forges, Clock Bench, hand press | cage for small animals |
-| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, family portrait 4 × 3, wax statue up to 8 × 8 |
+| **Larger** | – | – | lamp post ★ 1 × 3, great lamp 2 × 3, stable door 3 × 3, picture of a Biome 3 × 2, group picture 4 × 3, wax statue up to 8 × 8 |
 
 - **Whatever has no size here or in its own sheet is 1 × 1.**
 - **All stand on the ground under their whole width,** but: shelf, notice board, mirror and pictures hang on a back wall; a paper lantern hangs from a Block; a hook and a door as in #59.

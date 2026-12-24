@@ -429,10 +429,10 @@ Added 2026-12-24. The Producer's rule: **an old World never lacks anything the m
 
 Shown when a newer game first opens the World, and kept on the World's card in the list:
 
-- For each place built: "**The Sea Gate** has been built. What was there is in crates by the start lamp." (The second sentence only if there was something.)
-- If it lacks optional places: "This World is older than some places: **the Tramway, the Buried Pavilion.** They are only in a new World. What they hold turns up in other chests. Everything the main road needs is here." The names are those whose first version is later than the World's maker version.
+- For each place built: "New here: **The Sea Gate**", then once: "What stood there is in crates at the start lamp." (Only if there was something.)
+- If it lacks optional places: "This World is older than some places: **the Tramway, the Buried Pavilion.** You find them only in a new World. Nothing you need is missing here." The names are those whose first version is later than the World's maker version.
 
-Making a new World is always free. Nothing is asked before the old one opens.
+The keys: [the words of the later steps](words-later.md#1-an-older-world-in-a-newer-game-step-3). Making a new World is always free. Nothing is asked before the old one opens.
 
 ### What the save must hold, beyond today
 

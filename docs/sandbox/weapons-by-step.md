@@ -228,7 +228,7 @@ Added on 2026-12-24 by the Game Designer (AI). For the nine of step 1 see [the f
 
 | No. | Weapon | Class, stage | Start | Hit | Rest | Uses a second | Damage | Trick, % | Reach | The rest of its numbers |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 16 | **Waiting Fireworks** | Shot 4 | 0.3 | flies | 0.7 | 1 | 42 | 20 | 14, then it waits | Shells fly 16 a second and stop where you let go, 8 at most, for 20 s. All together: each 42, 3 wide, and one Mob takes at most four of them. The burst throws you and friends 7 up |
+| 16 | **Waiting Fireworks** | Shot 4 | 0.3 | flies | 0.7 | 1 | 42 | 20 | 14, then it waits | Rockets fly 16 a second and stop where you let go, 8 at most, for 20 s. All together: each 42, 3 wide, and one Mob takes at most four of them. The burst throws you and friends 7 up |
 | 35 | **Night Watchman** | Flock 3 | 0.4 | 0.2 | 0.4 | 1 | 18 | 0 | lantern light 5 | "Halt": a small Mob stands for 1 s, the same one once in 6 s. He never moves from his place. A Ghost within 5 gets up a fifth faster |
 | 46 | **Local Train** | Flock 3 | 0.1 | 0.1 | 0.46 | 1.5 | 12 | 0 | on your way of 0.8 s ago | One carriage for each helper key, 0.2 s behind the last; the keys share their strength as always. A friend rides on the roof. Stand still, and it runs round you, 2 wide |
 | 59 | **This Side Up** | Steel 4 | 0.3 | 0.16 | 0.54 | 1 | 84 | 0 | 2.6 | As in section 4. Wardrobe: throws 8 far. Bed: 6 up. Piano: ring 3 wide for 42. Heaving takes 0.4 s |
