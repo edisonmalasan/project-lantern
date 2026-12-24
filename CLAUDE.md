@@ -148,6 +148,7 @@ python tools/rules.py WorldTests   # only those whose name contains this
 
 - Every PC works it out for itself; it is never sent. Keep one `Light` for each rectangle looked at and call `Update` with the rectangle, every `LightSource` and how far daylight reaches (`Light.DaylightInTheBright` or `DaylightInTheDim`). It sees what was dug or placed by itself, and returns the rectangle to draw again.
 - Give it `skyFrom`, the lowest row of open sky, or a back wall missing deep down lets daylight in.
+- For drawing, take lamps and daylight apart: `LampsAt` and `DaylightAt`, the second divided by `OpenSky` when that is not 0. How the two become one colour is in `docs/sandbox/look.md`, "How bright a picture is shown". `light[spot]` is the stronger of the two, for rules.
 - How far things shine is in `LightSource` and `Light`. A lamp's 12 Blocks is decided, and it is the same in the Dim; the rest are guesses until somebody sees them on a screen.
 - Where Mobs may appear goes by the distance to lit lamps, not by brightness.
 - How to time it: the top of `LightSpeedTests`.
