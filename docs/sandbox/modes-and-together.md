@@ -165,8 +165,9 @@ By the Game Designer, 2026-12-24, for [#55](https://github.com/edisonmalasan/pro
 | **The arrow droops** | At two of the five flames or fewer: two fifths of full health, whatever that is |
 | **What a ping takes,** if several things are in one place | A Mob before a thing on the ground, before a chest, before a Block |
 | **In the dark** | It names a chest or a thing on the ground only if light falls on it; otherwise it says "Here". So nobody can feel for finds with the right stick. A Mob is always named: you see its eyes |
-| **Follows** | A Mob or a thing on the ground, until it is beaten, picked up or gone. If a Mob goes into its pipe, the ping stays at the mouth |
-| **Stays** | On a chest, until the chest is gone. On a Block or in the air for its 10 s, even if the Block is dug |
+| **How long** | 10 s, never longer, whatever it is on. It can only end sooner |
+| **Follows** | A Mob or a thing on the ground, and ends sooner if that is beaten, picked up or gone. If a Mob goes into its pipe, the ping stays at the mouth |
+| **Stays** | On a chest, and ends sooner if the chest is gone. On a Block or in the air for all of its 10 s, even if the Block is dug |
 | **"Here"** | Also for a friend, a lamp, a door or a station. It marks the place and follows nobody: a friend has their arrow |
 | **Three in 5 seconds** | In any 5 seconds, names and words together. A refused one does not count |
 | **The Host refuses without a word** | What is further from the sender than 32 across or 20 up or down, what is not there, and any place outside the World. Later the map and watchers get their own rule |
