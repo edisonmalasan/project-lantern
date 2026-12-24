@@ -163,6 +163,35 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(world[spot], copy[spot]);
         }
 
+        [Test]
+        public void AskingInVainMakesNoGarbage()
+        {
+            SendTwoFullOnesAndReachAThird(out Body guest);
+            Assert.AreEqual(0, GarbageOf(() => sender.Next(guest, now)), "while a Chunk waits");
+
+            SendAll(guest);
+
+            Assert.AreEqual(0, GarbageOf(() => sender.Next(guest, now)), "when all is sent");
+        }
+
+        /// <summary>
+        /// The bytes that a hundred calls leave behind. The quietest of five rounds: the runtime itself leaves some now
+        /// and then, but a call that does would do it in every round.
+        /// </summary>
+        private static long GarbageOf(Action call)
+        {
+            long least = long.MaxValue;
+            for (int round = 0; round < 5; round++)
+            {
+                call();
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < 100; i++)
+                    call();
+                least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
+            }
+            return least;
+        }
+
         // The three nearest are full and the rest are empty and tiny. Two full ones leave too little for the third.
         private void SendTwoFullOnesAndReachAThird(out Body guest)
         {
@@ -200,7 +229,10 @@ namespace Lantern.Tests.Rules
         {
             var chunks = new List<Chunk>();
             for (byte[] packed; (packed = Wait(guest)) != null;)
+            {
                 chunks.Add(ChunkOf(packed));
+                Assert.Less(chunks.Count, 100, "it never stops sending");
+            }
             return chunks;
         }
 

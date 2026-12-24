@@ -53,6 +53,9 @@ namespace Lantern.Tests.Rules
         {
             foreach (Spot spot in new[] { new Spot(-1, 50), new Spot(120, 50), new Spot(50, -1), new Spot(50, 100) })
                 Assert.IsFalse(arrived.IsUnknown(spot), spot.ToString());
+            // Nor is there anything to wait for just past the left and bottom edges, where nothing has arrived.
+            Assert.IsTrue(arrived.Has(At(-0.5f, 50)));
+            Assert.IsTrue(arrived.Has(At(50, -0.5f)));
         }
 
         [Test]
@@ -142,6 +145,21 @@ namespace Lantern.Tests.Rules
 
             AssertAt(63.6f, 40, arrived.Move(At(63.6f, 48), 70, 40));
             AssertAt(40, 32.4f, arrived.Move(At(48, 32.4f), 40, 30));
+        }
+
+        // Standing on the line, or a hair over it, with the missing ground on the far side of it, and going along it
+        // into the next Chunk.
+        [TestCase(48, 32.4f, 90, 32.4f, 2, 1)]
+        [TestCase(48, 32.39f, 90, 32.39f, 2, 1)]
+        [TestCase(48, 63.61f, 90, 63.61f, 2, 1)]
+        [TestCase(32.39f, 48, 32.39f, 90, 1, 2)]
+        [TestCase(63.61f, 48, 63.61f, 90, 1, 2)]
+        public void AlongTheEdgeABodyGoesOnIntoTheNextChunk(float fromX, float fromY, float toX, float toY, int chunkX, int chunkY)
+        {
+            Arrive(new Chunk(1, 1));
+            Arrive(new Chunk(chunkX, chunkY));
+
+            AssertAt(toX, toY, arrived.Move(At(fromX, fromY), toX, toY), 0.011f);
         }
 
         [Test]
