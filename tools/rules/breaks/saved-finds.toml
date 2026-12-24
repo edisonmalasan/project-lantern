@@ -369,8 +369,20 @@ new = '                { }'
 [[break]]
 name = "a weapon they have is given"
 file = "game/Assets/Lantern/Rules/Saved.cs"
-old = 'Gifts.Settle(kind => Bag.CountOf(kind) > 0)'
+old = 'Gifts.Settle(Has)'
 new = 'Gifts.Settle(kind => false)'
+
+[[break]]
+name = "what is owed is not theirs"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = ' || Owed.Things.Any(stack => stack.Kind == kind)'
+new = ''
+
+[[break]]
+name = "what is in the bag is not theirs"
+file = "game/Assets/Lantern/Rules/Saved.cs"
+old = 'Bag.CountOf(kind) > 0 || Owed'
+new = 'Owed'
 
 [[break]]
 name = "what is owed waits though there is room"

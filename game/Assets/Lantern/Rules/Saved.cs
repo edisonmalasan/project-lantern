@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -213,11 +214,14 @@ namespace Lantern.Rules
         /// </summary>
         internal void Settle()
         {
-            ItemKind weapon = Gifts.Settle(kind => Bag.CountOf(kind) > 0);
+            ItemKind weapon = Gifts.Settle(Has);
             if (weapon != ItemKind.None)
                 Owed.Add(new Stack(weapon, 1));
             TakeOwed();
         }
+
+        /// <summary>Whether such a thing is theirs, in the bag or owed. For BossGifts.Offer.</summary>
+        public bool Has(ItemKind kind) => Bag.CountOf(kind) > 0 || Owed.Things.Any(stack => stack.Kind == kind);
 
         /// <summary>
         /// Puts into the bag what they are owed, as far as there is room. The Host asks this when somebody has come in and
