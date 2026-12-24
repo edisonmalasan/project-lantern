@@ -100,6 +100,7 @@ namespace Lantern.Rules
     /// first name and was damaged (damaged copies are not kept, they are written over);
     /// .done, which only says that all was put in its place; .lock, which this program holds open while the World or
     /// character is open. A .lock that nobody holds means nothing, so a crash shuts nobody out.
+    /// One folder has one Saves in a program: a second one there would not know what the first has open.
     /// What goes wrong with the disk itself comes out as IOException or UnauthorizedAccessException; nothing is lost
     /// by it, and Save can be called again.
     /// </summary>
@@ -172,7 +173,7 @@ namespace Lantern.Rules
                 throw TooEarly();
             WriteDown(it, SaveFile.BodyOf(it), now);
             if (it is SavedWorld world)
-                world.Visits.WereSaved(world.Visits.Ids());
+                world.Visits.WereSaved(world.Visits.Ids(), world.Visits.WhoLeft());
         }
 
         private void RefuseToSave(Saved it, DateTime now)
@@ -198,13 +199,26 @@ namespace Lantern.Rules
             LetGo(NameOf(it.Id, SaveFile.KindOf(it)));
         }
 
-        private void Take(string name)
+        /// <summary>
+        /// Holds the lock and does it. If it goes well, the lock stays until Close. If not, only what was open before
+        /// stays open: otherwise one refused save would shut the other copy of the game out until this one ends.
+        /// </summary>
+        private T Holding<T>(string name, Func<T> what)
         {
             if (open.Contains(name))
-                return;
+                return what();
             if (!disk.Hold(name + Lock))
                 throw new SaveRefusedException(SaveRefusal.OpenElsewhere, "Another copy of the game has it open.");
             open.Add(name);
+            try
+            {
+                return what();
+            }
+            catch
+            {
+                LetGo(name);
+                throw;
+            }
         }
 
         private void LetGo(string name)
@@ -245,8 +259,11 @@ namespace Lantern.Rules
         {
             SavedKind kind = SaveFile.KindOf(it);
             string name = NameOf(it.Id, kind);
-            Take(name);
+            Holding(name, () => WriteDown(it, kind, name, body, now));
+        }
 
+        private bool WriteDown(Saved it, SavedKind kind, string name, byte[] body, DateTime now)
+        {
             Dictionary<string, SaveFile> found = Look(name, it.Id, kind);
             string best = BestToRead(found);
             if (best != null && found[best].Number > it.Number)
@@ -277,6 +294,7 @@ namespace Lantern.Rules
             PutInPlace(name, IsWhole(found, ""), found.ContainsKey(""));
             it.Number++;
             it.Unfinished = null;
+            return true;
         }
 
         private void PutInPlace(string name, bool isWhole, bool isThere)
@@ -309,17 +327,7 @@ namespace Lantern.Rules
             if (!Ids(kind).Contains(id))
                 throw new SaveRefusedException(SaveRefusal.NotThere, "There is no such file.");
             string name = NameOf(id, kind);
-            bool wasOpen = open.Contains(name);
-            Take(name);
-            try
-            {
-                return Read<T>(Look(name, id, kind));
-            }
-            catch when (!wasOpen)
-            {
-                LetGo(name);
-                throw;
-            }
+            return Holding(name, () => Read<T>(Look(name, id, kind)));
         }
 
         private Opened<T> Read<T>(Dictionary<string, SaveFile> found) where T : Saved

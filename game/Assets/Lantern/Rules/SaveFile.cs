@@ -114,7 +114,7 @@ namespace Lantern.Rules
             var character = (SavedCharacter)it;
             WritePart(writer, character.Bag.Pack());
             // Nobody writes the coming one into a character's file before the World is on the disk: Saves sees to that.
-            writer.Write((character.Coming != Guid.Empty ? character.Coming : character.Visit).ToByteArray());
+            writer.Write(character.Latest.ToByteArray());
             return bytes.ToArray();
         }
 

@@ -89,7 +89,6 @@ namespace Lantern.Tests.Rules
         {
             saves.OpenWorld(Id);
             saves.OpenWorld(Id);
-            new Saves(disk).OpenWorld(Id);
             Refused(() => second.OpenWorld(Id));
         }
 
@@ -124,6 +123,66 @@ namespace Lantern.Tests.Rules
             disk.Files[main] = new byte[100];
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => second.OpenWorld(Id)).Why);
             Refused(() => saves.OpenWorld(Id));
+        }
+
+        // A save that did not happen holds nothing
+
+        [Test]
+        public void ALateSaveAfterClosingShutsNobodyOut()
+        {
+            SavedWorld closed = saves.OpenWorld(Id).It;
+            saves.Close(closed);
+            SavedWorld world = second.OpenWorld(Id).It;
+            second.Save(world, Evening);
+            second.Close(world);
+
+            Assert.AreEqual(SaveRefusal.SavedElsewhere, Assert.Throws<SaveRefusedException>(() => saves.Save(closed, Evening)).Why);
+
+            Assert.AreEqual("Old Harbour", second.OpenWorld(Id).It.Name);
+        }
+
+        [Test]
+        public void ASaveOverTheFileOfANewerGameShutsNobodyOut()
+        {
+            byte[] bytes = disk.Files[Id.ToString("N") + ".world"];
+            // The version. Its check number, at the end, is made right again.
+            bytes[5]++;
+            uint number = 2166136261;
+            foreach (byte one in bytes.Take(bytes.Length - 4))
+                number = unchecked((number ^ one) * 16777619);
+            BitConverter.GetBytes(number).CopyTo(bytes, bytes.Length - 4);
+
+            Assert.AreEqual(SaveRefusal.NewerGame, Assert.Throws<SaveRefusedException>(() => saves.Save(Harbour(), Evening)).Why);
+
+            Assert.IsTrue(others.Hold(Lock), "The newer game may open it.");
+        }
+
+        [Test]
+        public void AFirstSaveOnAFullDiskShutsNobodyOutAndCanBeTriedAgain()
+        {
+            var world = new SavedWorld(Guid.NewGuid(), "New", new World(40, 35));
+            string itsLock = world.Id.ToString("N") + ".world.lock";
+            disk.Before = _ => throw new IOException("The disk is full.");
+
+            Assert.Throws<IOException>(() => saves.Save(world, Evening));
+
+            Assert.IsTrue(others.Hold(itsLock));
+            Refused(() => saves.Save(world, Evening));
+            others.LetGo(itsLock);
+            disk.Before = _ => { };
+            saves.Save(world, Evening);
+            Assert.IsFalse(others.Hold(itsLock), "Now it is open here.");
+        }
+
+        [Test]
+        public void WhatWasOpenStaysSoWhenASaveFails()
+        {
+            SavedWorld world = saves.OpenWorld(Id).It;
+            disk.Before = _ => throw new IOException("The disk is full.");
+
+            Assert.Throws<IOException>(() => saves.Save(world, Evening));
+
+            Refused(() => second.OpenWorld(Id));
         }
 
         [Test]

@@ -41,7 +41,7 @@ namespace Lantern.Rules
         private Saving running, waiting;
         private DateTime moment;
         private byte[] bag, start, visits;
-        private Guid[] ids;
+        private Guid[] ids, whoLeft;
         private bool worldIsSaved, tooEarly;
         private WorldMoment blocks;
         private Task<Exception> writing;
@@ -115,6 +115,7 @@ namespace Lantern.Rules
                 Saves.RefuseStranger(character, world);
                 visits = world.Visits.Pack();
                 ids = world.Visits.Ids();
+                whoLeft = world.Visits.WhoLeft();
                 blocks = new WorldMoment(world.Packed);
                 start = SaveFile.StartOf(world);
                 world.IsBeingSaved = true;
@@ -155,7 +156,7 @@ namespace Lantern.Rules
             running.Wrong = writing.Result;
             if (worldIsSaved)
             {
-                world.Visits.WereSaved(ids);
+                world.Visits.WereSaved(ids, whoLeft);
                 running.VisitsSaved = ids;
             }
             running.IsOver = true;
@@ -167,7 +168,7 @@ namespace Lantern.Rules
             writing = null;
             blocks = null;
             bag = start = visits = null;
-            ids = null;
+            ids = whoLeft = null;
             worldIsSaved = false;
         }
     }

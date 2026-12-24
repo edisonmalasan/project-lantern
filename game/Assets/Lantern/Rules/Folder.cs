@@ -10,8 +10,10 @@ namespace Lantern.Rules
     /// A real folder on this PC. It is the only place in these rules that touches a file.
     /// Windows promises that Write is on the disk when it comes back, if the disk itself does not lie about it. It does
     /// not promise that a move happens whole or not at all; Saves is made so that it need not.
+    /// Dispose it when the game ends, after the last save: that lets go of everything held at once. The program may live
+    /// on, as Unity's Editor does.
     /// </summary>
-    public sealed class Folder : IDisk
+    public sealed class Folder : IDisk, IDisposable
     {
         // A virus scanner may hold a new file for a moment.
         private const int Tries = 10, MillisecondsBetween = 50;
@@ -21,6 +23,7 @@ namespace Lantern.Rules
 
         private readonly string path;
         private readonly Dictionary<string, FileStream> held = new Dictionary<string, FileStream>();
+        private bool isOver;
 
         /// <summary>Makes the folder if it is not there.</summary>
         public Folder(string path)
@@ -84,7 +87,16 @@ namespace Lantern.Rules
                 file.Dispose();
         }
 
-        private string At(string name) => Path.Combine(path, name);
+        public void Dispose()
+        {
+            isOver = true;
+            foreach (FileStream file in held.Values)
+                file.Dispose();
+            held.Clear();
+        }
+
+        // Without the locks a late save would be written behind the back of whoever has it open now.
+        private string At(string name) => isOver ? throw new ObjectDisposedException(nameof(Folder)) : Path.Combine(path, name);
 
         private static T Patiently<T>(Func<T> what)
         {

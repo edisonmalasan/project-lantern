@@ -25,7 +25,11 @@ namespace Lantern.Tests.Rules
         }
 
         [TearDown]
-        public void Away() => Directory.Delete(Path.GetDirectoryName(path), true);
+        public void Away()
+        {
+            folder.Dispose();
+            Directory.Delete(Path.GetDirectoryName(path), true);
+        }
 
         [Test]
         public void WhatIsWrittenIsReadAndNothingOfALongerOneIsLeft()
@@ -162,6 +166,36 @@ namespace Lantern.Tests.Rules
             Assert.IsTrue(other.Hold("a.lock"), "The file is still there, but that means nothing.");
             other.LetGo("a.lock");
             other.LetGo("b.lock");
+        }
+
+        // Unity's Editor goes on living after a game.
+        [Test, Platform("Win")]
+        public void AFolderThatIsNoLongerUsedLetsGoOfEverything()
+        {
+            using var other = new Folder(path);
+            folder.Hold("a.lock");
+            folder.Hold("b.lock");
+            Assert.IsFalse(other.Hold("a.lock") || other.Hold("b.lock"));
+
+            folder.Dispose();
+            folder.Dispose();
+
+            Assert.IsTrue(other.Hold("a.lock"));
+            Assert.IsTrue(other.Hold("b.lock"));
+        }
+
+        [Test]
+        public void NothingIsWrittenAfterwards()
+        {
+            folder.Write("a", Short);
+            folder.Dispose();
+
+            Assert.Throws<ObjectDisposedException>(() => folder.Write("a", Long));
+            Assert.Throws<ObjectDisposedException>(() => folder.Move("a", "b"));
+            Assert.Throws<ObjectDisposedException>(() => folder.Hold("a.lock"));
+            using var again = new Folder(path);
+            Assert.AreEqual(Short, again.Read("a"));
+            CollectionAssert.AreEqual(new[] { "a" }, again.Names);
         }
 
         [Test, Platform("Win")]
