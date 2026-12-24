@@ -81,7 +81,7 @@ const DANGERS = { slam: hexLab('#f3443b'), sweep: hexLab('#e950b1'), toll: hexLa
 export function colours({ w, h, p }) { let least = 1e9, of = '', bad = 0, pink = 1e9; for (let i = 0; i < w * h * 4; i += 4) { const a = p[i + 3]; if (a < 0.5) continue; const l = lab(p[i] / a, p[i + 1] / a, p[i + 2] / a), d = q => 100 * Math.hypot(l[0] - q[0], l[1] - q[1], l[2] - q[2]); pink = Math.min(pink, d(MAGENTA)); let near = false; for (const [n, q] of Object.entries(DANGERS)) { const v = d(q); if (v < least) { least = v; of = n; } if (v < 8) near = true; } if (near) bad++; } return { least, of, bad, pink }; }
 
 /** Thin twigs and root tips keep some magenta of the ground they were painted on. Red there becomes the brown beside it. */
-function brown(q) { for (let i = 0; i < q.w * q.h * 4; i += 4) { const a = q.p[i + 3]; if (!a) continue; const l = lab(q.p[i] / a, q.p[i + 1] / a, q.p[i + 2] / a), most = 0.006 + 0.75 * Math.max(0, l[2]); if (l[1] <= most) continue; const c = unlab([l[0], most, Math.max(l[2], -0.02)]); for (let k = 0; k < 3; k++) q.p[i + k] = clamp(c[k]) * a; } }
+export function brown(q) { for (let i = 0; i < q.w * q.h * 4; i += 4) { const a = q.p[i + 3]; if (!a) continue; const l = lab(q.p[i] / a, q.p[i + 1] / a, q.p[i + 2] / a), most = 0.006 + 0.75 * Math.max(0, l[2]); if (l[1] <= most) continue; const c = unlab([l[0], most, Math.max(l[2], -0.02)]); for (let k = 0; k < 3; k++) q.p[i + k] = clamp(c[k]) * a; } }
 export const GLOWS = ['horn-glow', 'horn-hot', 'horn-far-hot'];
 /** The glow of the horns while it warns and rushes. Not painted: the game does the same with a light and a colour. */
 export function glow(parts, danger = '#f3443b') {
