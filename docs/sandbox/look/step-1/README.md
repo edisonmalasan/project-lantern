@@ -28,7 +28,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 - **Pixels for one Block:** ground **80**, things and Mobs **160**. The camera shows 77 at 1920 x 1080, 103 at 2560 x 1440. The pictures so far had 60, which would be a little soft, so I draw the three finished drawings again at 80.
 - **0,0**, the point a picture is placed by: *foot* is the middle of its lowest line, on the ground; *top* the middle of its upper line, where it hangs; *wall* the middle of the side at the wall; *corner* its lower left corner; *middle* its middle.
 - **Two layers.** *Lit* gets darker with the World. *Own light* is laid over it at full strength, also in the dark: flames, eyes, aim frames, and all that warns of danger. So one lamp is `lamp`, and lit it is `lamp` with `lamp-light` on it.
-- **How bright.** Everything *lit* is kept **twice as bright** as it is in light of strength 1, because a file has few dark steps. So the game shows: colour in the file (as real light, not sRGB) x 0.5 x the light at that place. In our pictures that light is 3.4 for ground and 2 for the back wall right beside a lamp, and about 0.13, 0.23, 0.29 (red, green, blue) where no lamp shines. **Brown things** (silt, brass, timber) would turn green in that blue-green dark, so for them it is a plain 0.19, 0.20, 0.20. *Own light* is kept as it is shown.
+- **How bright** a file is shown: [look.md, How bright a picture is shown](../../look.md#how-bright-a-picture-is-shown), the only place with the numbers. It starts from the pixel in the file. `scene.mjs` paints by it, and `node check-light.mjs` tests its example. The sheets painted before 24 December, 15:00, used other numbers. An Item on the ground is the same picture as in the bag.
 - **Glows are not in the list:** a soft round light is one picture for all, which the game has.
 
 ## The scripts
@@ -37,6 +37,7 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 |---|---|
 | [ground.mjs](ground.mjs) | The large drawings: `node docs/sandbox/look/step-1/ground.mjs`, or with names for only some |
 | [edges.mjs](edges.mjs) | The edge sheets with their masks |
+| [check-light.mjs](check-light.mjs) | Tests how scenes show a picture against look.md, and how much of each file turns white at a lamp |
 | [pieces.mjs](pieces.mjs) | The single pieces: sheets `ground` and `marks`, and `stones.json` |
 | [things.mjs](things.mjs) | How every single thing is painted: two tones, hair-thin lights, one uneven dark line round the whole |
 | [stands.mjs](stands.mjs) | What stands in the World: sheet `stands`. The street, plants and houses are in [street.mjs](street.mjs) |
@@ -327,7 +328,7 @@ In the Dim the clock's face keeps 0.36 of its light, as look.md says; `node chec
 | `view-city-lights` | Its lit windows, alone. Never dimmed | PASS |
 | `view-roofs` | Houses close by: gables, steep roofs, turrets, chimneys | PASS |
 | `view-clock-tower`, `view-clock-hands`, `view-wave` | The great clock and the standing wave. The hands turn round the middle of the face, 7.5 above the street; `parts` in view.json says where each hand's own turning point is | PASS |
-| `view-cave-far`, `view-cave-near` | Older halls under the city, seen through holes: slim pillars through the whole height, pointed arches at uneven heights, some broken. They join themselves sideways and up and down, and are laid from row 40 | drawn anew, with the Art Director |
+| `view-cave-far`, `view-cave-near` | Older halls under the city, seen through holes: slim pillars through the whole height, pointed arches at uneven heights, some broken. They join themselves sideways and up and down, and are laid from row 40 | PASS |
 
 ## Later, after the four groups
 
@@ -400,6 +401,6 @@ Old Hush, both Lantern Spirits, hooks, thread and the display are in the game. T
 
 ## Open
 
-**Art Director:** all four groups have their PASS. Of group (e) all but the cave have it too. With them now: the cave, drawn anew, and the Mobs of #52.
+**Art Director:** all four groups have their PASS. Of group (e) all eleven pictures have it too. With them now: the Mobs of #52.
 
 **Next:** what is held in the hand.
