@@ -1,6 +1,6 @@
 # The pictures of the first World: the list
 
-Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-tickets). **Nothing here is drawn or in the game yet.** The look was decided in [How Blocks look](../../look.md); sizes in Spots are those of [#59](https://github.com/edisonmalasan/project-lantern/issues/59). What is drawn may be a little larger than its Spots.
+Written 2026-12-24 by the Designer (AI) for [step 1](../../roadmap.md#step-1-in-tickets). **Nothing here is in the game yet.** What is drawn so far: the nine large drawings of (a). The look was decided in [How Blocks look](../../look.md); sizes in Spots are those of [#59](https://github.com/edisonmalasan/project-lantern/issues/59). What is drawn may be a little larger than its Spots.
 
 **Change [list.mjs](list.mjs), not the tables here.** `node docs/sandbox/look/step-1/list.mjs` writes them again, and `--check` says what is not drawn yet or has the wrong size.
 
@@ -29,7 +29,17 @@ An edge sheet counts as one name and 52 small pictures, because one script makes
 - **Pixels for one Block:** ground **80**, things and Mobs **160**. The camera shows 77 at 1920 x 1080, 103 at 2560 x 1440. The pictures so far had 60, which would be a little soft, so I draw the three finished drawings again at 80.
 - **0,0**, the point a picture is placed by: *foot* is the middle of its lowest line, on the ground; *top* the middle of its upper line, where it hangs; *wall* the middle of the side at the wall; *corner* its lower left corner; *middle* its middle.
 - **Two layers.** *Lit* gets darker with the World. *Own light* is laid over it at full strength, also in the dark: flames, eyes, aim frames, and all that warns of danger. So one lamp is `lamp`, and lit it is `lamp` with `lamp-light` on it.
+- **How bright.** Everything *lit* is kept **twice as bright** as it is in light of strength 1, because a file has few dark steps. So the game shows: colour in the file (as real light, not sRGB) x 0.5 x the light at that place. In our pictures that light is 3.4 for ground and 2 for the back wall right beside a lamp, and about 0.13, 0.23, 0.29 (red, green, blue) where no lamp shines. *Own light* is kept as it is shown.
 - **Glows are not in the list:** a soft round light is one picture for all, which the game has.
+
+## The scripts
+
+| Script | Makes |
+|---|---|
+| [ground.mjs](ground.mjs) | The large drawings: `node docs/sandbox/look/step-1/ground.mjs`, or with names for only some |
+| [show.mjs](show.mjs) | The contact sheets, with [scene.mjs](scene.mjs), which puts the pictures together as the game will |
+| [check.mjs](check.mjs) | Says whether the large drawings join themselves, and how large all files are |
+| [canvas.mjs](canvas.mjs) | The paper and pens all of them use |
 
 ## (a) Ground
 
@@ -50,6 +60,10 @@ Each lies fixed in the World and repeats. A Block shows the part that belongs to
 | `ground-wall` | Natural back wall: folds, no joints, no pale line | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 | New as a drawing |
 | `ground-wall-built` | Built back wall: plain boards that lie flat, darker and softer than the Blocks in front | 16 x 16 | 1280 x 1280 | corner | 1 | lit | #38 #46 | For houses, the two small rooms and the Belfry. Repeats every 8. Its edges are straight, so it has no edge sheet |
 <!-- /drawings -->
+
+![The new grounds beside silt, stone and brass, lit and unlit](kinds.png)
+
+**Where two kinds meet,** the harder lies over the softer with a ragged edge, and a dark crack runs between them. From soft to hard: rubble, silt, stone, brass ore, hard stone, cold iron ore, old wall. In this sheet the pale line on top is only a straight stand-in: the edges come next.
 
 ### The edges
 
