@@ -478,7 +478,7 @@ namespace Lantern.Tests.Rules
 
                 List<Spot> path = Follow(scene, mob);
                 for (int i = 1; i < path.Count; i++)
-                    CollectionAssert.Contains(model.Moves(path[i - 1]).ToList(), path[i], $"{what}: no such move from {path[i - 1]}");
+                    CollectionAssert.Contains(model.Moves(path[i - 1]), path[i], $"{what}: no such move from {path[i - 1]}");
                 if (should)
                 {
                     with++;
@@ -518,10 +518,21 @@ namespace Lantern.Tests.Rules
                 return row;
             }
 
-            // Up its own column to some height, along that row, and down the other column.
-            public IEnumerable<Spot> Moves(Spot from)
+            // Each place is asked for again and again, so its moves are worked out once.
+            private readonly Dictionary<Spot, List<Spot>> known = new Dictionary<Spot, List<Spot>>();
+
+            public List<Spot> Moves(Spot from)
             {
-                for (int x = 0; x < world.Width; x++)
+                if (!known.TryGetValue(from, out List<Spot> moves))
+                    known.Add(from, moves = WorkOut(from).ToList());
+                return moves;
+            }
+
+            // Up its own column to some height, along that row, and down the other column.
+            private IEnumerable<Spot> WorkOut(Spot from)
+            {
+                int farthest = Math.Max(1, 4 - wide);
+                for (int x = Math.Max(0, from.X - farthest); x <= Math.Min(world.Width - 1, from.X + farthest); x++)
                     for (int y = 0; y < world.Height; y++)
                     {
                         int across = Math.Abs(x - from.X), side = Math.Sign(x - from.X);
