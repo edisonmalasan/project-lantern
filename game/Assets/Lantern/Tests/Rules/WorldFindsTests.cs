@@ -304,7 +304,8 @@ namespace Lantern.Tests.Rules
             Refused(() => other.Unpack(Changed(ten, body =>
             {
                 body[6 + BitConverter.ToInt32(body, 2)]++;
-                return body.Concat(Town.ToByteArray()).Concat(new byte[8]).ToArray();
+                // One that is not among the ten: (99, 0).
+                return body.Concat(Town.ToByteArray()).Concat(BitConverter.GetBytes(99)).Concat(new byte[4]).ToArray();
             })));
             CollectionAssert.AreEqual(before, other.Pack());
         }
