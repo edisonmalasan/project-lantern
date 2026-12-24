@@ -269,6 +269,11 @@ def mob_faults(data, sheets):
             who = f"{name}: {row['Boss']}, {row['Attack']}"
             stage = stage_of.get(row["Boss"].lower())
             faults += attack_faults(who, data["stages"][stage - 1], row["Warning, s"], row["Damage"]) if stage else [f"{who}: no such boss"]
+        for row in rows_under(text, "Trap", "To you", "To Mobs", "Warning, s"):
+            who, stage = f"{name}: {row['Trap']}", data["stages"][int(row["Stage"]) - 1]
+            faults += attack_faults(who, stage, row["Warning, s"], re.sub(r"(\d+).*", r"\1", row["To you"]))
+            if row["To Mobs"] != "none" and int(row["To Mobs"]) / stage["weapon"] not in (0.5, 1, 1.5, 2, 3, 4, 5):
+                faults.append(f"{who}: {row['To Mobs']} to Mobs is not so many blows of the stage's weapon ({stage['weapon']})")
         for head in ("Of 100 catches", "Of 100 times"):
             for table in re.findall(rf"^\| {head} \|.*\n\|[-|]+\n((?:\|.*\n)+)", text, re.M):
                 total = sum(int(line.split("|")[1]) for line in table.splitlines())
@@ -359,9 +364,10 @@ def main():
     for fault in faults:
         print(fault)
     counted = [sum(len(rows_under(text, *heads)) for text in sheets.values())
-               for heads in (("Weapon", "Trick, %"), ("Mob", "Size", "Health"), ("Boss", "Attack", "Damage"))]
+               for heads in (("Weapon", "Trick, %"), ("Mob", "Size", "Health"), ("Boss", "Attack", "Damage"), ("Trap", "To Mobs"))]
     print(f"{len(data['bosses'])} bosses, {len(data['mini_bosses'])} mini bosses, {len(data['bonuses'])} bonuses, "
-          f"{counted[0]} weapons, {counted[1]} Mobs, {counted[2]} attacks of bosses: {len(faults)} problem(s)")
+          f"{counted[0]} weapons, {counted[1]} Mobs, {counted[2]} attacks of bosses, "
+          f"{counted[3]} traps: {len(faults)} problem(s)")
     return 1 if faults else 0
 
 

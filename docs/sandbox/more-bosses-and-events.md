@@ -59,7 +59,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Digging** counts as moving, but slowly. **Building** is thinking time turned into a wall.
 - **Thread:** hanging still on a thread is standing still. And if a friend who stands still pulls you, **nobody moves, and you travel across the whole room for nothing.** That is the moment of this fight. Alone, a hook does it: reel yourself in, and it counts half.
 - **With friends:** it moves as much as the one who moves most. So somebody has to say "Stop!"
-- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good (a Hush weapon, a spare part, oil). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
+- **How it is woken:** in every Hush lie **Stopped Hours**, clocks under glass. Break one, and you find something early and good ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). The first ever broken in a World also brings a Falling Hour. **Each third one wakes Hold Still.** A new one forms every day, and its own frame stays pale until it is beaten, so there is always one.
 - **A first win opens:** **clearing chalk** at Crumb's ([living World](living-world.md), section 3): throw it, and a patch of 5 × 5 sick ground is well again. And *Lens Cap*, an Accessory: stand still for a second, and the first thing that would hit you stops in the air.
 - **Weapons:**
   - Steel, **Left Hanging:** every swing stays in the air for 3 seconds, where you made it. Mobs walk into it.
@@ -86,7 +86,7 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
 - **Digging:** the way through. A better pick means more time to hit. **Building:** a Block placed in the air falls along with you, so it stays where it is, until the next slab sweeps it away. A Block in the gate jams it for 3 seconds.
 - **Thread:** take the lift's cable, and you ride on its roof where nothing hits you, for as long as it takes to notice you.
 - **With friends:** one digs the hole, the others follow through it.
-- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it. **Each third one calls the lift.** They grow rusty again after a day.
+- **How it is woken:** in every Crumble hang **Tired Chains** with old weights. Cut one, and something useful falls down with it ([the list](#what-lies-in-a-stopped-hour-and-under-a-tired-chain)). **Each third one calls the lift.** They grow rusty again after a day.
 - **A first win opens:** the same clearing chalk, and *Handrail*, an Accessory: when ground gives way under you, your thread takes the nearest edge by itself, once in 10 seconds.
 - **Weapons:**
   - Steel, **Falling Short:** a short stabbing blade that loses a piece with every hit. Dash, and all the pieces fly back through whatever is in between.
@@ -94,6 +94,30 @@ A weapon in a line is a promise, not a plan. Each gets its own section in the st
   - Spark, **Weak Spot:** touch the ground, and it is gone for 2 seconds, and then it is back. Whoever stood on it is in the cellar.
   - Flock, **Lift Boy:** a small lift that goes up and down in one place, hits what it passes, and takes you with it if you step on.
 - **Friends will say:** "Which floor?" "All of them."
+
+### What lies in a Stopped Hour and under a Tired Chain
+
+Added on 2026-12-24. Both give the same, each in its own evil; the Hour in step 5, the Chain in step 6. **Each player near it has their own finds,** as with a chest. Odds and amounts are first guesses.
+
+| | Stopped Hour (Hush) | Tired Chain (Crumble) |
+|---|---|---|
+| **How it breaks** | 60 health, any weapon. The glass rings: Mobs within 20 hear it | 60 health, any weapon, or cut it with the pick. The weight falls: 0.9 s of warning, the hit of an [Hour weight](living-world.md#the-traps-in-numbers) |
+| **Always** | 4 Hush glass, 2 Hush dust, 10 Mobs' worth of coins | 4 green bronze, 2 patina, 10 Mobs' worth of coins |
+| **Your first one in a World** | Surely one of the four weapons below | The same |
+| **Each further one** | One roll in the table | The same |
+| **How many** | 6 in a Small World, at least 3 to be reached. **One new one each Bright** until there are 6 again, at least 40 Blocks from any placed Block | The same |
+
+| Of 100 times | You find |
+|---|---|
+| 25 | **One of four early weapons** that you do not have, one for each Class: *Plumb Bob* (Steel), *Bottle Rocket* (Shot), a *Gem Lamp* (Spark), *Back Stove* (Flock). If you have all four: two Tunings to choose from |
+| 10 | *Stopped Button* in the Hush, *Loose Button* in the Crumble. If you have it: 10 Mobs' worth of coins more |
+| 20 | 20 special shots of one kind: Chime, Splinter or Wax |
+| 20 | 3 lamp oil and 5 oil |
+| 15 | 2 Thin Smoke potions |
+| 10 | Spare parts: 4 cogs, 2 springs |
+
+- **Luck counts** for the first two lines. No count of misses: after the first sure one nothing here is the only road, for all four weapons can be made.
+- **The third one** wakes the boss at once, and what it holds lies there when the fight is over, won or lost. The count belongs to the World and starts again after each waking.
 
 ### Special Delivery · stage 4 · optional · 4,000 health · step 6 · cost: middle
 

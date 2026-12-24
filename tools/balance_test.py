@@ -113,6 +113,9 @@ NUMBERS = [
     ("Neverback, Pounce: a hit of heavy 90", change("bosses-and-their-weapons.md", "| Pounce | 0.8 | heavy 68 |", "| Pounce | 0.8 | heavy 90 |")),
     ("Neverback, Pounce: a warning of 0.6", change("bosses-and-their-weapons.md", "| Pounce | 0.8 | heavy 68 |", "| Pounce | 0.6 | heavy 68 |")),
     ("Nevermore, Pounce: no such boss", change("bosses-and-their-weapons.md", "| Neverback | Pounce |", "| Nevermore | Pounce |")),
+    ("Hour weight: a hit of heavy 60", change("living-world.md", "| 3 | heavy 68 | 80 | 0.9, the chain", "| 3 | heavy 60 | 80 | 0.9, the chain")),
+    ("Hour weight: a warning", change("living-world.md", "| 3 | heavy 68 | 80 | 0.9, the chain", "| 3 | heavy 68 | 80 | 0.7, the chain")),
+    ("Hour weight: 85 to Mobs", change("living-world.md", "| 3 | heavy 68 | 80 | 0.9, the chain", "| 3 | heavy 68 | 85 | 0.9, the chain")),
     ("adds up to 101", change("crafting-and-home.md", "| 45 | 1 food fish |", "| 46 | 1 food fish |")),
 ]
 expect("weapons and Mobs have no fault", not balance.weapon_faults(DATA, TEXTS) + balance.mob_faults(DATA, TEXTS))
