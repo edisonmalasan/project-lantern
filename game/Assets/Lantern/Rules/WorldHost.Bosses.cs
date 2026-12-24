@@ -20,6 +20,8 @@ namespace Lantern.Rules
             // The waves or rings of that attack that were shoved away.
             public readonly HashSet<int> GoneParts = new HashSet<int>();
             public BossSnare? Snare;
+            // How often friends have hit it.
+            public int SnareHits;
         }
 
         private readonly Dictionary<int, BossThere> bosses = new Dictionary<int, BossThere>();
@@ -49,6 +51,7 @@ namespace Lantern.Rules
             {
                 EndAttack(there);
                 EndSnare(now.Boss, SnareEnd.Over);
+                Weapons.Doors.Gone(HitTarget.Boss(now.Boss).Enemy);
             }
             if (!now.IsOnlyHurtSince(there.Told))
                 TellBoss(there);
@@ -65,6 +68,7 @@ namespace Lantern.Rules
             lastAttack++;
             there.Attack = attack;
             there.GoneParts.Clear();
+            KeepDangers();
             TellEverybody(Messages.Write(MessageKind.BossAttack, writer =>
             {
                 writer.Write((ushort)boss);
@@ -101,6 +105,7 @@ namespace Lantern.Rules
             if (there.Snare != null || !IsIn(player))
                 return false;
             there.Snare = new BossSnare(player, clock);
+            there.SnareHits = 0;
             TellEverybody(AboutSnare(boss, there.Snare.Value));
             return true;
         }

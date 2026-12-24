@@ -116,7 +116,7 @@ For every Mob that comes by itself. Those of a World Event follow that Event's o
 | **Stood still** | For 120 s never more than **2 Blocks** from the place where the count began. Whoever gets further away, by themselves or pushed, begins a new count there. Hitting, digging and building do not end it. It counts for each player alone: a friend who walks about still meets Mobs |
 
 - **From step 2 on nothing new comes in front of a back wall that a player built,** lit or not ([back walls](crafting-and-home.md#back-walls-step-2)). In front of a natural one the table holds.
-- **"Stood still" is one rule for two things:** also for [Mobs beaten by traps or helpers](weapons-and-rarity.md#6-drops) that drop only coins. That is when **all** players near the Mob have stood still.
+- **"Stood still" is one rule for two things:** also for [Mobs beaten by traps or helpers](weapons-and-rarity.md#6-drops) that drop only coins. That is when **all** players near the Mob have stood still. With no player near it at all it is coins only too: nobody earns a World's finds while away.
 - **Why 8 s:** the hunting times in the weapons sheet count on 4 of one kind a minute. At 8 s about 7 come in a minute, of two or three kinds.
 
 **Which Mob comes** is said by the lists of [the lands](lands.md#which-mobs-come-there).

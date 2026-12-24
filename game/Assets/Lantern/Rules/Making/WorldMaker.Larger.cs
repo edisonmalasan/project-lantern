@@ -1,7 +1,8 @@
 namespace Lantern.Rules
 {
-    // The larger World of step 2: docs/sandbox/ticket-lands-maker.md. So far slice 2b-1: the ground of its lands, flat,
-    // and the places that stand whatever is built later. Each step keeps the number it has for the first World.
+    // The larger World of step 2: docs/sandbox/ticket-lands-maker.md. So far slice 2b-1: the ground of its lands and
+    // the places that stand whatever is built later, and the ground of the Long Meadow. A step that the first World has
+    // too keeps its number.
     public sealed partial class WorldMaker
     {
         private void RunLargerSteps()
@@ -10,8 +11,12 @@ namespace Lantern.Rules
             plan.Surface = new int[recipe.Width];
             for (int x = 0; x < recipe.Width; x++)
                 plan.Surface[x] = recipe.FlatRow;
+            LayMeadowSurface(ChanceOf(42));
             FillGround(ChanceOf(2));
             StampBelfry();
+            StampMeadow();
+            StrewStonePatches(ChanceOf(41));
+            FindMobStretches();
             SetCrumb();
             plan.Finds.Add(new Find(FindKind.Start, plan.Start));
             plan.Finds.Add(new Find(FindKind.Lamp, new Spot(lampColumn, StandingRow)));

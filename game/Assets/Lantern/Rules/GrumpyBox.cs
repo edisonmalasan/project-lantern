@@ -87,6 +87,17 @@ namespace Lantern.Rules
             return true;
         }
 
+        // The Host says so, and knows best where it stands, since when, and whether it sulks. Only when its fist has come
+        // here already is this late news of the tune before.
+        internal void PlaysSince(double from)
+        {
+            if (!(sulks.TryGetValue(Owner, out double until) && from < until - FistTime - Sulk - Same))
+                TuneFrom = from;
+        }
+
+        // The Host did not agree to the tune.
+        internal void Silence() => TuneFrom = null;
+
         // Whether it already stood where it stands: news of a tune from before is about another place.
         internal bool StoodAt(double at) => at >= stoodFrom - Same;
 
@@ -290,6 +301,9 @@ namespace Lantern.Rules
         /// <summary>Back to its owner. False if none stood.</summary>
         public bool Remove(int owner) => boxes.RemoveAll(one => one.Owner == owner) > 0;
 
+        /// <summary>This player starts again after a lost fight: their box does not sulk any longer.</summary>
+        internal void StopsSulking(int owner) => sulks.Remove(owner);
+
         /// <summary>A restart, and the World closing.</summary>
         public void Clear()
         {
@@ -336,6 +350,20 @@ namespace Lantern.Rules
                 read.boxes.Add(new GrumpyBox(owner, cell, double.NegativeInfinity, read.sulks));
             }
             return read;
+        }
+
+        /// <summary>
+        /// On a Guest's PC: these stand now, as the Host says at this time. One that stands where it stood keeps its tune.
+        /// </summary>
+        internal void Follow(byte[] packed, double at)
+        {
+            GrumpyBoxes read = Unpack(packed);
+            boxes.RemoveAll(one => read.Of(one.Owner) == null);
+            foreach (GrumpyBox one in read.boxes)
+                if (!(Of(one.Owner) is GrumpyBox mine))
+                    boxes.Add(new GrumpyBox(one.Owner, one.Cell, at, sulks));
+                else if (mine.Cell != one.Cell)
+                    mine.Move(one.Cell, at);
         }
 
         private static InvalidDataException Damaged() => new InvalidDataException("This list of boxes is damaged.");

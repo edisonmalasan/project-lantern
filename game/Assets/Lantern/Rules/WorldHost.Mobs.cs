@@ -157,6 +157,7 @@ namespace Lantern.Rules
             mobPulledAt.Remove(mob);
             oaks.Remove(mob);
             EndThreadsOn(ThreadEnd.OnMob(mob));
+            ForgetTarget(mob);
             foreach (Guest guest in Everybody())
                 if (guest.Mobs.Remove(mob))
                     guest.Send(Gone(mob, how));
@@ -171,6 +172,7 @@ namespace Lantern.Rules
         // What it does has changed. Whoever knows it hears so at once.
         private void MobActs(int mob)
         {
+            MobStrikes(mob);
             if (!CanBeHeld(mob))
                 EndThreadsOn(ThreadEnd.OnMob(mob));
             foreach (Guest guest in Everybody())

@@ -101,9 +101,9 @@ namespace Lantern.Rules
                     WorldObject it = objects[end.Spot];
                     return it == null ? Refusal.NothingThere
                         : !it.Type.HoldsThread ? Refusal.HoldsNoThread
-                        : !asked.There.IsWithin(threadTuning.Reach + Hair, it.ThreadX, it.ThreadY) ? Refusal.TooFar
-                        : CellCast.First(world, asked.There.X, asked.There.Y, it.ThreadX, it.ThreadY, 0, platformsStop: false) == null ? Refusal.None
-                        : Refusal.HoldsNoThread;
+                        : MayReachHook(asked, it.ThreadX, it.ThreadY);
+                case ThreadTo.Lamp:
+                    return objects.Lamps.Of(end.Id) is PlantedLamp lamp ? MayReachHook(asked, lamp.Hook.X, lamp.Hook.Y) : Refusal.NothingThere;
                 case ThreadTo.Mob:
                     return MayReachMob(asked, end.Id);
                 default:
@@ -112,9 +112,16 @@ namespace Lantern.Rules
             }
         }
 
+        private Refusal MayReachHook(Asked asked, float x, float y) =>
+            !asked.There.IsWithin(threadTuning.Reach + Hair, x, y) ? Refusal.TooFar
+            : CellCast.First(world, asked.There.X, asked.There.Y, x, y, 0, platformsStop: false) == null ? Refusal.None
+            : Refusal.HoldsNoThread;
+
         private Refusal MayReachFriend(Asked asked, int player)
         {
-            if (player == asked.Player || !guests.TryGetValue(player, out Guest friend) || !(friend.Seen is Body seen) || friend.Who == null)
+            if (player == asked.Player || !guests.TryGetValue(player, out Guest friend) || !(friend.Seen is Body seen) || friend.Who == null
+                // Whoever waits for their lamp is as good as gone.
+                || friend.Life?.State == LifeState.Waits)
                 return Refusal.NothingThere;
             // Nothing keeps a friend from the rescue: a tap on a snared one begins with a hold.
             if (clock < friend.HeldAgainFrom && !IsSnared(player))
@@ -240,13 +247,14 @@ namespace Lantern.Rules
             if (was.IsNothing)
                 return;
             guest.Thread = default;
+            guest.PassesAt = null;
             if (was.To == ThreadTo.Player && guests.TryGetValue(was.Id, out Guest friend))
                 friend.HeldAgainFrom = Math.Max(friend.HeldAgainFrom, clock + FreeSeconds);
             TellThread(player, guest, isCut);
         }
 
-        // A thread is only as good as what it is tied to. Those on players and Mobs end at once: see Disconnect, Remove
-        // and MobActs.
+        // A thread is only as good as what it is tied to. Those on players, Mobs and lamps end at once: see
+        // Disconnect, Remove, MobActs and TellWhatStands.
         private void EndThreadsOnWhatIsGone()
         {
             foreach (KeyValuePair<int, Guest> one in guests.ToList())
