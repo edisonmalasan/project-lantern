@@ -94,6 +94,32 @@ namespace Lantern.Tests.Rules
             CollectionAssert.IsEmpty(flames.All);
         }
 
+        [TestCase(BlockShape.Full)]
+        [TestCase(BlockShape.Half)]
+        [TestCase(BlockShape.RisesRight)]
+        [TestCase(BlockShape.RisesLeft)]
+        [TestCase(BlockShape.CeilingRisesRight)]
+        [TestCase(BlockShape.CeilingRisesLeft)]
+        public void WhereverAFlameMeetsABlockItCanStick(BlockShape shape)
+        {
+            var spot = new Spot(5, 5);
+            world[spot] = new Block(BlockKind.Stone, shape);
+            int met = 0;
+            for (int i = 0; i < 72; i++)
+            {
+                double angle = i * Math.PI / 36;
+                var blow = new Blow(Anna, i, ItemKind.PocketCandle, ItemKind.PocketCandle, 5.5f + 3 * (float)Math.Cos(angle),
+                    5.5f + 3 * (float)Math.Sin(angle), -(float)Math.Cos(angle), -(float)Math.Sin(angle), 0, 2);
+                var shot = new Shot(blow);
+                shot.FlyTo(world, 1);
+                if (!(shot.Stuck is CellHit hit) || hit.Spot != spot)
+                    continue;
+                met++;
+                Assert.IsTrue(new StuckFlames().Stick(world, Anna, hit.Spot, hit.Side, 0), $"Angle {i}: {hit.Side}");
+            }
+            Assert.Greater(met, 50);
+        }
+
         [Test]
         public void TheFourthPutsOutTheOldest()
         {
