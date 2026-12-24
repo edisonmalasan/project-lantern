@@ -151,6 +151,8 @@ Both were decided this way (decision 18). Holding to repeat an attack is in sect
 +--------------------------------------------------------------------------------+
 ```
 
+**The places below are out of date.** The ones that count are in [the second sheet](screens-two.md#every-place-on-the-screen): friends and their question stand lower there.
+
 | Always | Where (pixels from left, top) | Notes |
 |---|---|---|
 | Your health and Light | 48 to 494, 48 to 176 | **Still five flames, each a fifth of your health**, whether that is 100 or 300. A normal hit costs one flame at every stage, so the picture always means the same. The number stands beside it. Light grows to 15 beads in groups of three |
@@ -194,7 +196,7 @@ Gentle, a Steady Hand and Armour all make hits that cost less than a flame.
 4. The display never uses red, pink, violet or orange. Not for low health, not for "cannot".
 5. Friends get no numbers, no bars over their heads and no names while they are in view: their lamp says who they are.
 
-6. Arrows and pings at the screen's edge slide aside for the health displays and the boss bar.
+6. Arrows and pings at the screen's edge slide aside for everything on the display ([how](screens-two.md#arrows-to-friends-and-pings-at-the-edge-step-1)).
 
 **To check with a picture before building:** the busiest moment we allow (4 players, 32 shots, 16 helpers, one Toll) in grey only. If somebody cannot point at the warning at once, helpers get fewer.
 
@@ -397,6 +399,7 @@ The price says why it is so. "20 coins short" is written out. What you sold can 
    to your friend.
 ```
 
+- What the lists show in step 1, and in which order: [the second sheet](screens-two.md#choosing-a-character-and-a-world-in-step-1).
 - Somebody who played before presses A twice: the last character and the last World are already chosen.
 - New character: lamp shape, flame colour, name. If a friend in the World looks the same, the later one picks a free look for this visit.
 - New World: name, size, difficulty, seed. Each choice has one sentence on what it changes.
