@@ -571,7 +571,7 @@ The ships never land on a placed Block. If there is no free ground, they turn in
 | **Its idea** | **They measure everything, and where a tape lies, something happens.** Inspectors walk in twos with a tape between them. Whatever is between the two is hit on the next beat. Cut the tape, and both fall over |
 | **Who comes** | Tape Men (in twos), Plumb Bobs (hang above you and drop), Folding Rules (long, thin, fast in one line), Stampers (with a small shield of forms) |
 | **Goal** | 130 of them, or **The Long Ruler** |
-| **Reward** | Building tools with a longer reach, and the *Spirit Level*, an Accessory: a platform stays under you for a second after you walked off it. And your Base gets a certificate, with a mark. It is never quite the best |
+| **Reward** | Two building tools with a longer reach, the *Long Drill* and the *Long Trowel*: both reach 11 instead of 5. The Long Ruler drops them, 1 in 5 each, certain at the 10th ([tools](gear-and-growing.md#pick-or-drill)). For every player at a won Inspection: the *Spirit Level*, 1 in 4, certain at the 8th, an Accessory: a platform stays under you for a second after you walked off it; and the *Paper Airship*, 1 in 20, certain at the 40th. And your Base gets a certificate, with a mark. It is never quite the best |
 | **Alone** | Twos come one after the other, and the thread cuts a tape as you swing through it |
 
 ### The Quarters
@@ -610,6 +610,19 @@ The Great Clock strikes four quarters before the hour. They have been missing si
 *The winter raid, small.* From stage 6 · with the season Warm Windows · step 8 · cost: small
 
 Sledges without anybody come down every roof, in rows, with snow figures on them that wear **lost hats** (yours too, if you ever lost one). They want one thing: to be let in where it is warm, and there they melt all over the floor. 80 of them. Their idea: **they are fast downhill and helpless uphill,** so the shape of your street decides the fight. Knock off the hat, and it is only snow. At the end the last sledge brings **Old Year**, a very tired guest with much luggage, a Resident who lives with you as long as the season lasts, or for ever if the World's settings say so. What Old Year sells is for looks only, as with all seasons.
+
+By the Game Designer, 2026-12-24. First guesses, not played.
+
+| | |
+|---|---|
+| **Starts** | At the beginning of a Dim, while *Warm Windows* runs (by date, by the Host's switch, or won at floor 20 of Last Shopping Night: then at the Dim that ends that one day), in a World after the Turning Point. **The first such Dim of a season: surely.** After that 1 Dim in 4. Never together with a boss or another Event |
+| **Or call it** | Hang a **COME IN sign** on your door (10 Ice Blocks, 2 felt), at the beginning of a Dim, only while *Warm Windows* runs. It is used up |
+| **Warning** | Sledge bells, far away, and frost flowers grow on every window: 60 seconds before the first sledge |
+| **Where** | Sledges come down roofs and slopes 30 to 60 Blocks from a player outdoors, from both sides. They break no Block and open no door; an open one they use |
+| **Goal** | 80 figures, four on each sledge, 5 sledges at once at most (alone 2, each friend 1 more) |
+| **End** | The 80th figure: the last sledge brings **Old Year**. Or the Bright: what is left melts, Old Year has not come, and the next Dim it may start again, 1 in 4 or by the sign |
+| **Reward** | *Old Year* as a guest, once in a season. Every time: 10 Mobs' worth of coins and 5 wrapping paper for each player. Lost hats from the figures, 1 in 25 |
+| **Alone** | Sledges from one side only |
 
 ## 4. Mini bosses
 
@@ -748,7 +761,7 @@ A first win gives each player 25 of a boss's material, later ones 8, as before. 
 | Half an hour | Visiting Day | Hour (2) | 7 |
 | Hour | made from 2 half an hour | the best weapons | 8 |
 
-**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 felt, 1 snipper iron), invitation (5 kinds of Mob material, 1 paper wing), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
+**Things that wake or start something:** stopped watch for The Long Dim (6 cogs, 1 lamp oil), tin drum (8 tin buttons), striped flag (4 felt, 1 snipper iron), invitation (5 kinds of Mob material, 1 paper wing), poster (10 half tickets, at the hand press), SALE sign (5 storm cloth, 1 type metal), COME IN sign for Snowed Under (10 Ice Blocks, 2 felt), Loose Minute (caught in the Cisterns in the Dim), Brass Moon (dropped by Brass Moons), 5 tight springs for Once Around. **Benches:** Night Desk, hand press.
 
 **New Residents named here:** Tam, Cue, Mizzen, Old Year. **New Mobs named here:** about 40. A third are goods or toys that share one body and differ in shape and one move.
 

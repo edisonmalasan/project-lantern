@@ -91,7 +91,7 @@ The numbers are those of the [user's list](../proposal-terraria/brief.md). "Begi
 | 3.1 Tools | 1 | Three better picks: from Old Hush (1), The Little Minute (4) and Brass Contrary (7). Drill and chain saw 7 |
 | 3.2 Ores | 1 brass | 3 cold iron, 4 blue copper, 6 singing nickel, 7 thunder tin, 8 the last two |
 | 3.3 Stations | 1 workbench, Forge 2 | One forge step with each main boss |
-| 3.4 Recipes | 1: 29 of them | 439 so far |
+| 3.4 Recipes | 1: 29 of them | 451 so far |
 | 3.5 Plants, potions, food | 1 wild plants | 3 potions, 4 growing and three dishes |
 | 3.6 Fishing | 4 | 5 more liquids and pets |
 | 4.1 Classes | 1: all four | |

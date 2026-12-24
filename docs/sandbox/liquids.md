@@ -8,7 +8,7 @@ Ticket [#34](https://github.com/edisonmalasan/project-lantern/issues/34), map #1
 |---|---|---|---|---|
 | Looks | Dark, clear at the edge | Glowing gold, **with a bright orange skin** (danger) | Cream, thick, matte | A perfect mirror, not one ripple |
 | Flows | Fast, spreads far | Slow | Very slow, only a few Blocks | **Never.** It hangs where it is, even in mid-air |
-| You | Wade and swim | Burns 15% of health a second and **tosses you up**. Never the last of it in one touch | Slow, low jump. **Breaks any fall** | Pass through it: you jump higher after |
+| You | Wade and swim | Burns 15% of health a second and **tosses you up**. Never the last of it in one touch | Slow, low jump. **Breaks any fall** | Pass through it: for 3 s you jump higher and fall slowly ([numbers](world.md#hanging-rain-in-numbers)) |
 | Mobs | Walkers swim badly; some live in it | Burns them | They stick | Those inside move at half speed |
 | Blocks | Held by every full Block | The same: it melts nothing | The same | The same |
 | Light | Dims with depth; yours keeps shining | Lights the cave around it | No light | Reflects, so lamps count further |
