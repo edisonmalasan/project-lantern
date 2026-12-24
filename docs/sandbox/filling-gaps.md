@@ -424,7 +424,7 @@ The flame has four colours and stays so: the UI/UX Designer measured that there 
 | What | When you make a character (step 4) | Later |
 |---|---|---|
 | **Lamp metal** | 8: brass, iron, tin, copper, white enamel, black enamel, moss green, slate blue | 4 that you find: star brass, clock silver, sea glass, salt |
-| **Coat** | 12 plain colours of the [paint list](machines-and-building.md#5-shaping-paint-and-coatings), and "like my flame" (standard) | All 27 at Trim's or with dye |
+| **Coat** | The 12 plain colours, [numbers 1 to 12 of the list](machines-and-building.md#the-27-colours), and "like my flame" (standard) | All 27 at Trim's or with dye |
 | **What is on top** | The same 12 | The same |
 | **Glass of the lamp** | Clear, frosted, ribbed | With a gem's cut, 4 |
 | **Pattern on the coat** | Plain, stripes, dots, checks | 8 more from Hem |
@@ -729,7 +729,7 @@ Sill hands it over (Crumb until Sill has moved in). The per cent number is the w
 
 ### Colours: dyes for everything (row 117)
 
-- **27 plain dyes,** the same colours and numbers as the paints (step 6; the two we have in step 4). Made from thread wax and what gives the colour, 1 and 1 for 2. Two plain dyes make a **two-coloured** one: first colour above, second below.
+- **27 plain dyes,** the same [colours, names and numbers](machines-and-building.md#the-27-colours) as the paints (step 6; the two we have in step 4). Made from thread wax and what gives the colour, 1 and 1 for 2. Two plain dyes make a **two-coloured** one: first colour above, second below.
 - **Odd plants:** one appears each day of the clock somewhere on the surface or just below. Hem gives one moving dye for each, **you choose from three.**
 - **Twelve moving dyes** (step 7b), each a picture that runs over the cloth. They stand still if "Moving pictures" is off:
 
