@@ -51,15 +51,11 @@ The seed **draws one of the 35 sharings first, then the order.** So rare sharing
 
 ### The pond green
 
-<<<<<<< HEAD
-60 columns: a cottage (8 wide, 1 free each side; **changed on 2026-12-25:** an empty plot until the [first win](boss-fights.md#8-waking-him-and-what-he-gives), and the boss's lamp in the free column beside the green), then **the green of [Great-Uncle Gulp's place](boss-fights.md), 48 wide,** then 2 of grass; the whole piece mirrored or not. That sheet wins where anything here differs. Counted from the cottage end of the green:
-=======
 60 columns: a cottage's plot (8 wide, 1 free each side), then **the green of [Great-Uncle Gulp's place](boss-fights.md), 48 wide,** then 2 of grass; the whole piece mirrored or not. That sheet wins where anything here differs. Counted from the plot's end of the green:
 
 **He has swallowed the cottage.** Until the World's first win the plot is empty, with a doorstep, a chimney and a note, *Back soon,* and nobody can dig or build on it. The maker keeps the finished cottage as a stamp and notes the plot in the Plan; the Host sets it there after the win, with a free room, once nobody stands on the plot.
 
 **His lamp,** unlit, stands in the free column between the plot and the garden wall. Whoever falls in the fight wakes beside it, so there is room to stand there while the plot is empty.
->>>>>>> origin/docs/gulp-plot
 
 | Columns of the green | What |
 |---|---|
