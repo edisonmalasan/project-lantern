@@ -1,0 +1,253 @@
+# Which shape a hole gives Great-Uncle Gulp (#74). How: the top of tools/break_rules.py.
+
+[[break]]
+name = "a tower is at most 3 wide"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'wide <= TowerWide && '
+new = 'wide < TowerWide && '
+
+[[break]]
+name = "a tower is no wider"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'wide <= TowerWide && '
+new = 'wide <= TowerWide + 1 && '
+
+[[break]]
+name = "a tower is deep"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'deep >= TowerDeep'
+new = 'deep >= TowerDeep - 1'
+
+[[break]]
+name = "5 deep is enough for a tower"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'deep >= TowerDeep'
+new = 'deep > TowerDeep'
+
+[[break]]
+name = "a pancake is wide"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'wide >= PancakeWide'
+new = 'wide >= PancakeWide - 1'
+
+[[break]]
+name = "7 wide is enough for a pancake"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'wide >= PancakeWide'
+new = 'wide > PancakeWide'
+
+[[break]]
+name = "a pancake is flat"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'deep <= PancakeDeep'
+new = 'deep <= PancakeDeep + 1'
+
+[[break]]
+name = "3 deep is still a pancake"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'deep <= PancakeDeep'
+new = 'deep < PancakeDeep'
+
+[[break]]
+name = "a ball is as deep as wide"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'IsLikeABall(wide) && IsLikeABall(deep)'
+new = 'IsLikeABall(wide)'
+
+[[break]]
+name = "a ball is as wide as deep"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'IsLikeABall(wide) && IsLikeABall(deep)'
+new = 'IsLikeABall(deep)'
+
+[[break]]
+name = "4 is enough for a ball"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'size >= BallLeast'
+new = 'size > BallLeast'
+
+[[break]]
+name = "3 is not enough for a ball"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'size >= BallLeast'
+new = 'size >= BallLeast - 1'
+
+[[break]]
+name = "6 is still a ball"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'size <= BallMost'
+new = 'size < BallMost'
+
+[[break]]
+name = "7 is no ball"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'size <= BallMost'
+new = 'size <= BallMost + 1'
+
+[[break]]
+name = "he finds holes from his first column"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'for (int gone = 0;'
+new = 'for (int gone = 1;'
+
+[[break]]
+name = "he finds holes to his last column"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'gone < far && '
+new = 'gone < far - 1 && '
+
+[[break]]
+name = "he finds none beyond"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'gone < far && '
+new = 'gone <= far && '
+
+[[break]]
+name = "he runs both ways"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'right ? from + gone : from - gone'
+new = 'from + gone'
+
+[[break]]
+name = "only the next three count"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = ' && holes.Count < 3;'
+new = ' && holes.Count < 4;'
+
+[[break]]
+name = "the nearest wins if it makes something of him"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'nearest.Shape == UncleShape.Hill && holes.Count == 3'
+new = 'holes.Count == 3'
+
+[[break]]
+name = "two are not three"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'holes.Count == 3 &&'
+new = 'holes.Count >= 2 &&'
+
+[[break]]
+name = "three are close together"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = ' && AreClose(holes)'
+new = ''
+
+[[break]]
+name = "12 is close"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '< ThreeWithin'
+new = '< ThreeWithin - 1'
+
+[[break]]
+name = "13 is not"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '< ThreeWithin'
+new = '<= ThreeWithin'
+
+[[break]]
+name = "he climbs out of three"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'new UncleMould(UncleShape.Three, false, holes)'
+new = 'new UncleMould(UncleShape.Three, false, new[] { nearest })'
+
+[[break]]
+name = "a notch is told"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'nearest.HasNotch && nearest.Shape'
+new = 'false && nearest.Shape'
+
+[[break]]
+name = "a hill has no notch"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = ' && nearest.Shape != UncleShape.Hill, new'
+new = ', new'
+
+[[break]]
+name = "no hole goes beyond his green"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'place.HasColumn(spot.X) && '
+new = ''
+
+[[break]]
+name = "no hole is above the grass"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'spot.Y <= mouth.Y && '
+new = 'spot.Y <= mouth.Y + 1 && '
+
+[[break]]
+name = "water runs through what is not solid"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '!world[spot].IsSolid'
+new = 'world[spot].Kind == BlockKind.None'
+
+[[break]]
+name = "a hole is read once"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = ' || !seen.Add(mouth)'
+new = ''
+
+[[break]]
+name = "it goes to the left"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'Math.Min(left, at.X)'
+new = 'left'
+
+[[break]]
+name = "it goes to the right"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'Math.Max(right, at.X)'
+new = 'right'
+
+[[break]]
+name = "it goes down"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'Math.Min(bottom, at.Y)'
+new = 'bottom'
+
+[[break]]
+name = "a hole is 2 wide"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'area.Width >= UncleHole.Least && '
+new = ''
+
+[[break]]
+name = "a hole is 2 deep"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'area.Height >= UncleHole.Least && '
+new = ''
+
+[[break]]
+name = "two thirds are free"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = ' && 3 * free >= 2 * area.Width * area.Height'
+new = ''
+
+[[break]]
+name = "two thirds are enough"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '3 * free >= 2'
+new = '3 * free > 2'
+
+[[break]]
+name = "a notch is a Block that was put in"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '{ IsSolid: true, IsPlaced: true }'
+new = '{ IsSolid: true }'
+
+[[break]]
+name = "a Platform is no notch"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = '{ IsSolid: true, IsPlaced: true }'
+new = '{ IsPlaced: true }'
+
+[[break]]
+name = "what lines it on the right is no notch"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'x <= area.Right; x++'
+new = 'x <= area.Right + 1; x++'
+
+[[break]]
+name = "what covers it is no notch"
+file = "game/Assets/Lantern/Rules/UncleMould.cs"
+old = 'y <= area.Top; y++'
+new = 'y <= area.Top + 1; y++'

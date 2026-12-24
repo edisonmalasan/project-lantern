@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Lantern.Rules
 {
@@ -39,7 +40,20 @@ namespace Lantern.Rules
         }
 
         /// <summary>What this hole alone makes of him.</summary>
-        public UncleShape Shape => throw new NotImplementedException();
+        public UncleShape Shape
+        {
+            get
+            {
+                int wide = Area.Width, deep = Area.Height;
+                if (wide <= TowerWide && deep >= TowerDeep)
+                    return UncleShape.Tower;
+                if (wide >= PancakeWide && deep <= PancakeDeep)
+                    return UncleShape.Pancake;
+                return IsLikeABall(wide) && IsLikeABall(deep) ? UncleShape.Ball : UncleShape.Hill;
+            }
+        }
+
+        private static bool IsLikeABall(int size) => size >= BallLeast && size <= BallMost;
     }
 
     /// <summary>
@@ -71,7 +85,59 @@ namespace Lantern.Rules
         /// place: his green, whose columns no hole goes beyond. grass: the row of its highest Blocks. from: the first column
         /// that the wave runs over, and far: how many columns it runs, with that one.
         /// </summary>
-        public static UncleMould Of(World world, Area place, int grass, int from, bool right, int far) =>
-            throw new NotImplementedException();
+        public static UncleMould Of(World world, Area place, int grass, int from, bool right, int far)
+        {
+            var holes = new List<UncleHole>();
+            var seen = new HashSet<Spot>();
+            for (int gone = 0; gone < far && holes.Count < 3; gone++)
+                if (HoleAt(world, place, new Spot(right ? from + gone : from - gone, grass), seen) is UncleHole hole)
+                    holes.Add(hole);
+            if (holes.Count == 0)
+                return new UncleMould(UncleShape.Hill, false, holes);
+
+            UncleHole nearest = holes[0];
+            if (nearest.Shape == UncleShape.Hill && holes.Count == 3 && AreClose(holes))
+                return new UncleMould(UncleShape.Three, false, holes);
+            return new UncleMould(nearest.Shape, nearest.HasNotch && nearest.Shape != UncleShape.Hill, new[] { nearest });
+        }
+
+        private static bool AreClose(List<UncleHole> holes) =>
+            holes.Max(hole => hole.Area.Right) - holes.Min(hole => hole.Area.X) < ThreeWithin;
+
+        // All that his water reaches from this mouth. Null where there is none, where he has been, or if it is no hole.
+        private static UncleHole HoleAt(World world, Area place, Spot mouth, HashSet<Spot> seen)
+        {
+            bool IsFree(Spot spot) => place.HasColumn(spot.X) && spot.Y <= mouth.Y && !world[spot].IsSolid;
+
+            if (!IsFree(mouth) || !seen.Add(mouth))
+                return null;
+            int left = mouth.X, right = mouth.X, bottom = mouth.Y, free = 0;
+            var next = new Queue<Spot>();
+            next.Enqueue(mouth);
+            while (next.Count > 0)
+            {
+                Spot at = next.Dequeue();
+                free++;
+                left = Math.Min(left, at.X);
+                right = Math.Max(right, at.X);
+                bottom = Math.Min(bottom, at.Y);
+                foreach (var beside in new[] { new Spot(at.X - 1, at.Y), new Spot(at.X + 1, at.Y), new Spot(at.X, at.Y - 1), new Spot(at.X, at.Y + 1) })
+                    if (IsFree(beside) && seen.Add(beside))
+                        next.Enqueue(beside);
+            }
+
+            var area = new Area(left, bottom, right - left + 1, mouth.Y - bottom + 1);
+            bool isHole = area.Width >= UncleHole.Least && area.Height >= UncleHole.Least && 3 * free >= 2 * area.Width * area.Height;
+            return isHole ? new UncleHole(area, HasBlockPutIn(world, area)) : null;
+        }
+
+        private static bool HasBlockPutIn(World world, Area area)
+        {
+            for (int x = area.X; x <= area.Right; x++)
+                for (int y = area.Y; y <= area.Top; y++)
+                    if (world[new Spot(x, y)] is { IsSolid: true, IsPlaced: true })
+                        return true;
+            return false;
+        }
     }
 }
