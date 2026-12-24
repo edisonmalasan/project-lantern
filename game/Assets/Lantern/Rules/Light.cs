@@ -207,8 +207,6 @@ namespace Lantern.Rules
                 Read(new Spot(left + i % across, bottom + i / across), out take[i], out own[i]);
 
             seen.Clear();
-            if (count == 0)
-                return;
             Chunk first = Chunk.Of(new Spot(left, bottom)), last = Chunk.Of(new Spot(left + across - 1, bottom + up - 1));
             for (int y = first.Y; y <= last.Y; y++)
                 for (int x = first.X; x <= last.X; x++)

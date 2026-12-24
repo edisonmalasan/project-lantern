@@ -9,12 +9,13 @@ namespace Lantern.Tests.Rules
     {
         private static readonly LightSource[] Nothing = new LightSource[0];
 
-        // The far end of most of these rectangles is more than an int holds.
+        // From a corner above 0 the far end is more than an int holds.
         [TestCase(0, int.MaxValue)]
         [TestCase(-3, int.MaxValue)]
+        [TestCase(5, int.MaxValue)]
         public void ARectangleFarLargerThanTheWorldShowsTheWorld(int from, int size)
         {
-            var lamp = new[] { LightSource.Lamp(new Spot(0, 0)) };
+            var lamp = new[] { LightSource.Lamp(new Spot(10, 10)) };
             var rectangles = new[]
             {
                 (Corner: new Spot(from, 0), Width: size, Height: 60),
@@ -27,9 +28,9 @@ namespace Lantern.Tests.Rules
 
                 var worked = light.Update(named.Corner, named.Width, named.Height, lamp, 0);
 
-                Assert.AreEqual(60, light[new Spot(0, 0)], named.ToString());
+                Assert.AreEqual(60, light[new Spot(10, 10)], named.ToString());
                 // Nine Blocks from the lamp: 40.
-                Assert.AreEqual(40, light[new Spot(9, 0)], named.ToString());
+                Assert.AreEqual(40, light[new Spot(19, 10)], named.ToString());
                 Assert.AreEqual(named, worked);
             }
         }
