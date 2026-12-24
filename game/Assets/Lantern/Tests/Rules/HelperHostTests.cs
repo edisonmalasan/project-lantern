@@ -30,6 +30,7 @@ namespace Lantern.Tests.Rules
             friends.Put(1, new Stack(ItemKind.StrayHand, 1));
             friends.Put(2, new Stack(ItemKind.Springbow, 1));
             friends.Put(3, new Stack(ItemKind.LowNote, 1));
+            friends.Put(4, new Stack(ItemKind.NineSkips, 1));
             uses = friendsUses = 0;
         }
 
@@ -213,6 +214,17 @@ namespace Lantern.Tests.Rules
         {
             double now = Whistling();
             Assert.AreEqual(HitRefusal.None, host.Kick(Ben, Friends(now, ItemKind.LowNote, x: 6.5f), Anna, world, now + 0.2));
+        }
+
+        [Test]
+        public void ASkippedStoneKicksItOnlyIfItPassesNearIt()
+        {
+            double now = Whistling();
+            // Thrown from beyond it and on, away from it.
+            Assert.AreEqual(HitRefusal.TooFar, host.Kick(Ben, Friends(now, ItemKind.NineSkips, x: 30f), Anna, world, now + 0.3));
+
+            int stone = Friends(now + 1, ItemKind.NineSkips, x: 5.5f);
+            Assert.AreEqual(HitRefusal.None, host.Kick(Ben, stone, Anna, world, now + 1.3));
         }
 
         [Test]

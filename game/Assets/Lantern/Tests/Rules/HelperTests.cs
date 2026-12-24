@@ -269,7 +269,21 @@ namespace Lantern.Tests.Rules
             AssertAt(39.5f, 6.4f);
             owner = At(40.5f);
             Run(1);
-            AssertAt(39.5f);
+            AssertAt(39f);
+        }
+
+        [Test]
+        public void OnHalfBlocksItAppearsAtYourHeight()
+        {
+            for (int x = 17; x < 24; x++)
+                Put(x, 1, BlockShape.Half);
+            owner = At(20.5f, 1.5f);
+            kettle = helpers.Call(Anna, HelperKind.WalkingKettle);
+
+            Run(0.5);
+
+            Assert.AreEqual(1, steams.Count);
+            AssertAt(19.5f, 1.9f);
         }
 
         [Test]
@@ -738,8 +752,9 @@ namespace Lantern.Tests.Rules
                 // The owner is carried to places that are free, as a player would be.
                 float x = owner.X + Math.Clamp(goal - owner.X, -0.18f, 0.18f);
                 float y = owner.Y + Math.Clamp(height - owner.Y, -0.3f, 0.3f);
-                var there = new Spot((int)x, (int)y);
-                world[there] = default;
+                for (int column = (int)(x - 0.39f); column <= (int)(x + 0.39f); column++)
+                    for (int row = (int)(y - 0.39f); row <= (int)(y + 0.39f); row++)
+                        world[new Spot(column, row)] = default;
                 owner = new Body(x, y, 0.8f, 0.8f);
                 left = goal < x;
 
