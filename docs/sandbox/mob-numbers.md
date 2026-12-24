@@ -125,6 +125,52 @@ For every Mob that comes by itself. Those of a World Event follow that Event's o
 - **It chooses** the free mouth nearest to the player it is after, if they are within its 12 Blocks, but not the same one twice in a row, unless no other is free. From mouth to mouth it takes the straight distance at 5 a second, 0.5 s at least, and you hear it run.
 - **A Block in the Spot of a mouth, or in the one right in front of it, shuts it.** What you can pass through, such as a Platform, does not. This is wanted: whoever builds before a pipe has found an answer to the Downpipe. But while it leans out, nobody can place a Block in either Spot, as with any Mob's body. With one mouth left it always comes out there. With none left it stays in: after 8 s it has lost interest, and after 30 s off every screen it is gone, as any Mob. In the pipes it counts as off the screen.
 
+### The Silt Diver, the Moth Lamp and the Button Thief in detail
+
+By the Game Designer, 2026-12-24, for [#52](https://github.com/edisonmalasan/project-lantern/issues/52). First guesses. A fallen player is no target for any of them, and their Light does not count.
+
+**Silt Diver**
+
+| Question | Answer |
+|---|---|
+| Swims in | Any loose ground: silt, rubble, later snow. Its whole body must be in it: 2 columns, 1 row |
+| Sees | 8, with a free line that begins just above the loose ground over it. If something firm lies on that ground, it sees nothing and only hears |
+| Hears digging | 15, through stone too. It swims to the place nearest the last Block dug that it can reach through loose ground, and stays about there for 8 s. Each new Block begins the 8 s again. **Sound goes before sight:** so you can call it away from a friend, or to where you want it |
+| Bursts when | Both Spots above it are free, and a player's middle is within 1 across of its own and at most 4 above the ground there, with a free line. Also while it follows a sound |
+| The burst | The place is fixed when the bubbles stop. It hurts for 0.3 s, 2 wide and 4 high from the top of the loose ground, each player once. **It is the heavy hit,** 52 in stage 2; it has no other attack. In each column a solid Block ends it, a Platform does not |
+| After it | It sits on the loose ground for its rest of 1.5 s, then dives. **On firm ground,** because you dug its bed away or dragged it out, it can neither move nor attack |
+
+**Moth Lamp**
+
+| Question | Answer |
+|---|---|
+| Moves | Floats to anywhere its body fits, over gaps and up shafts too. Over ground it hangs 0.1 above it |
+| What it is after | **The brightest thing,** always in this order: a healing player within 12; else the nearest lit lamp within 20; else the player with the most Light within 12, the nearer one if equal. All with a free line, so a lamp behind a wall does not count. It floats towards that, and stops 2 before a lamp |
+| Begins to pour when | A **player** is within 9 with a free line, whatever it is after. It never pours at a lamp alone |
+| Where the moths go | To the brightest thing at the moment it pours, not when the warning begins. So a lamp put down during the 0.6 s still helps. They fly straight and do not follow |
+| The fan | 5 moths, 15 degrees apart, at 6. Each hurts as a circle 0.4 across. One fan hurts a player once |
+| A moth is gone | After 9 Blocks, at a solid Block (a Platform lets it through), at a player it hurts, or at any blow, shot or flame of a player. The shot flies on |
+
+**Button Thief**
+
+| Question | Answer |
+|---|---|
+| **In your Light** | Within your own circle (4 to 8 Blocks), on the side you face, with a free line. Any player's Light counts, a lamp's does not |
+| Freezes | While it is in somebody's Light and **holds nothing.** Lit during its warning, it freezes too and the grab is off. It gets up 0.5 s after the Light has left it. **From the grab until it has given the things up, no Light stops it:** otherwise turning round would end every chase before it began |
+| Sneaks | Walks to a player it sees, 10 far as in the table, and begins its warning within 1.5 |
+| The grab | At the end of the 0.8 s, if you are still within 1.5. It is its hit, 26 in stage 2. **Who dodges it loses nothing** |
+| What it takes | Coins or a material, an even chance if both are possible. **Material:** one kind at random, never a favourite, 3 of it, or fewer so that 1 stays in the bag. **Coins:** 5 times what it drops itself, so 30 in stage 2, but never the last one |
+| Nothing to take, or missed | It giggles and runs all the same, for 3 s, and then rests |
+| One at a time | While one Thief holds something of yours, no other grabs from you |
+| Beaten | **Everything goes straight back to its owner,** into the bag, or to their feet if there is no room. This is "catch it"; the "more" is its own drops |
+| Not beaten | After 12 s it gives up. Coins go straight back. The material falls at its feet, for anybody to pick up, if the owner is [near](#where-and-when-a-new-mob-comes); if not, it goes straight back too. In 12 s it can run 96 Blocks, and nobody should have to search for that |
+| Taken away, the owner leaves, the World closes | Straight back to the owner |
+| After giving up | Rests 10 s, then it may steal again |
+| Drops | Coins, 1 to 3 buttons, Button Mice 1 in 10. No second thing |
+| The thread | Once the thread can hold a Mob, a Thief that is held cannot run |
+
+**Mobs of the dark** (Moth Lamp and Button Thief) never come on the lit surface: only underground, and on the surface in the Dim or, once there is weather, in a Soot fog. One that is already there when it gets light stays until it is taken away as any other.
+
 ## 3. New ones, step by step
 
 ### Step 2: the Night of Lost Things
