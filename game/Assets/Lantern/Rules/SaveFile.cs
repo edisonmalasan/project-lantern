@@ -1,0 +1,156 @@
+using System;
+using System.IO;
+using System.Text;
+
+namespace Lantern.Rules
+{
+    /// <summary>These numbers are in every file. They never change their meaning.</summary>
+    internal enum SavedKind : byte
+    {
+        World = 1,
+        Character = 2,
+    }
+
+    /// <summary>
+    /// The bytes of one World or character file. Every version, for ever, begins with the same 38: LNTN, World or
+    /// character, version, id, save number, time of saving. And every version ends with a check number. So a game can
+    /// tell a newer file from a damaged one.
+    /// To add something, write it at the end under the next version and go on reading the older ones as "has none of it".
+    /// A new Block or Item needs no new version: an older game refuses it, and leaves the file alone.
+    /// </summary>
+    internal sealed class SaveFile
+    {
+        private const uint Mark = 0x4E544E4C; // "LNTN"
+        private const byte Version = 1;
+        private const int HeadBytes = 38, CheckBytes = 4;
+
+        /// <summary>Whether it is all there. If not, nothing else here means anything.</summary>
+        public readonly bool IsWhole;
+        public readonly bool IsNewer;
+        public readonly Guid Id;
+        public readonly long Number;
+        public readonly DateTime SavedAt;
+
+        /// <summary>The file as it is.</summary>
+        public readonly byte[] Bytes;
+
+        private readonly SavedKind kind;
+
+        /// <summary>
+        /// Looks at the beginning and the check number. Open reads the rest. With an expected id, a file of another one
+        /// counts as damaged: somebody gave it a wrong name.
+        /// </summary>
+        public SaveFile(byte[] bytes, SavedKind kind, Guid? expected = null)
+        {
+            Bytes = bytes;
+            this.kind = kind;
+            int length = bytes.Length - CheckBytes;
+            if (length < HeadBytes || BitConverter.ToUInt32(bytes, length) != CheckNumber(bytes, length))
+                return;
+
+            using var reader = new BinaryReader(new MemoryStream(bytes, 0, length));
+            if (reader.ReadUInt32() != Mark || reader.ReadByte() != (byte)kind)
+                return;
+            byte version = reader.ReadByte();
+            Id = new Guid(reader.ReadBytes(16));
+            Number = reader.ReadInt64();
+            long time = reader.ReadInt64();
+            IsNewer = version != Version || Number < 0 || time < 0 || time > DateTime.MaxValue.Ticks;
+            SavedAt = IsNewer ? default : new DateTime(time, DateTimeKind.Utc);
+            IsWhole = expected == null || expected == Id;
+        }
+
+        public static byte[] Write(Saved it, long number, DateTime now)
+        {
+            using var bytes = new MemoryStream();
+            using var writer = new BinaryWriter(bytes, Encoding.UTF8);
+            writer.Write(Mark);
+            writer.Write((byte)KindOf(it));
+            writer.Write(Version);
+            writer.Write(it.Id.ToByteArray());
+            writer.Write(number);
+            writer.Write(now.Ticks);
+            writer.Write(it.Name);
+            writer.Write(it.SecondsPlayed);
+            if (it is SavedWorld { World: var world })
+            {
+                writer.Write((ushort)world.Width);
+                writer.Write((ushort)world.Height);
+                foreach (Chunk chunk in world.Chunks)
+                    WritePart(writer, world.Pack(chunk));
+            }
+            else
+                WritePart(writer, ((SavedCharacter)it).Bag.Pack());
+            writer.Write(CheckNumber(bytes.GetBuffer(), (int)bytes.Length));
+            return bytes.ToArray();
+        }
+
+        public static SavedKind KindOf(Saved it) => it is SavedWorld ? SavedKind.World : SavedKind.Character;
+
+        /// <summary>What was saved. Throws SaveRefusedException.</summary>
+        public Saved Open()
+        {
+            if (!IsWhole)
+                throw new SaveRefusedException(SaveRefusal.Damaged, "It is damaged.");
+            if (IsNewer)
+                throw new SaveRefusedException(SaveRefusal.NewerGame, "It was made by a newer game.");
+
+            int length = Bytes.Length - CheckBytes;
+            using var reader = new BinaryReader(new MemoryStream(Bytes, HeadBytes, length - HeadBytes), Encoding.UTF8);
+            try
+            {
+                Saved it = ReadRest(reader);
+                if (reader.BaseStream.Position != reader.BaseStream.Length)
+                    throw new InvalidDataException("There is more in it than there should be.");
+                it.Number = Number;
+                return it;
+            }
+            // It is whole, so it was written like this: by a game that knows more than this one.
+            catch (Exception wrong) when (wrong is ArgumentException or IOException or InvalidDataException or FormatException)
+            {
+                throw new SaveRefusedException(SaveRefusal.NewerGame, "It has something in it that this game does not know: " + wrong.Message, wrong);
+            }
+        }
+
+        private Saved ReadRest(BinaryReader reader)
+        {
+            string name = reader.ReadString();
+            long seconds = reader.ReadInt64();
+            if (kind == SavedKind.Character)
+            {
+                var bag = new Bag();
+                bag.Unpack(ReadPart(reader));
+                return new SavedCharacter(Id, name, bag, seconds);
+            }
+
+            var world = new World(reader.ReadUInt16(), reader.ReadUInt16());
+            foreach (Chunk chunk in world.Chunks)
+                if (world.Unpack(ReadPart(reader)) != chunk)
+                    throw new InvalidDataException($"{chunk} is not where it should be.");
+            return new SavedWorld(Id, name, world, seconds);
+        }
+
+        private static void WritePart(BinaryWriter writer, byte[] part)
+        {
+            writer.Write(part.Length);
+            writer.Write(part);
+        }
+
+        private static byte[] ReadPart(BinaryReader reader)
+        {
+            int length = reader.ReadInt32();
+            if (length < 0 || length > reader.BaseStream.Length - reader.BaseStream.Position)
+                throw new EndOfStreamException("A part of it is longer than the file.");
+            return reader.ReadBytes(length);
+        }
+
+        /// <summary>FNV-1a, as in PackedChunk. It finds damage, not cheating.</summary>
+        private static uint CheckNumber(byte[] bytes, int count)
+        {
+            uint number = 2166136261;
+            for (int i = 0; i < count; i++)
+                number = unchecked((number ^ bytes[i]) * 16777619);
+            return number;
+        }
+    }
+}
