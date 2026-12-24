@@ -927,10 +927,12 @@ It is the page "Together" in the pause menu.
 |  JOIN         Friends     [ SERVERS ]     Same network         as: Moss (lamp) |
 |--------------------------------------------------------------------------------|
 |  > * The Old Lamp Room      kept by Reed       Normal   1 of 4  good  [Join]   |
-|      Tuesday World          kept by Tallow     Hard     asleep        [Wake]   |
+|      Tuesday World          kept by Tallow     Hard     asleep        [Join]   |
+|      Ember's Cellar         kept by Ember      not found: ask Ember            |
 |  Asked at the door, the first time:  its words [ lamp - otter - kettle ]       |
 ```
 
+- **[Join] wakes a sleeping server.** One that does not answer is "not found": its PC is off or asleep, or it was started again and has a new number ([why](technical-plan.md#11-the-server-program-the-old-lamp-room-step-8b)).
 - **Servers are only those you know:** where you have been, where you were invited, or where a friend is now. A star keeps one at the top.
 - **Three words are the key at the door.** They can be said aloud, and the owner can change them at any time. The words are shown as dots with an eye to open them, for people who stream.
 - **There is no list of strangers' servers.** The design says "invited friends". Whether that ever changes is a question for the user, because it is public.
@@ -965,14 +967,14 @@ By the Producer, 2026-12-24 ([decision 61](../decisions.md)), from Valve's docum
 | 4 | Can "good, slow, poor" be known before joining? | **Yes.** The Host writes Steam's own mark of where they are in the network into the lobby's data, and the friend's game works out the time from it without sending anything. Good: under 80 ms there and back. Slow: under 160. Poor: above. Not known yet: "--". *To prove* |
 | 5 | "Ask" and "Friends may ask" | **Not built at first.** Friends write to each other in Steam, and the Host invites. The two words leave the screens until somebody misses them |
 | 6 | Does Steam keep addresses from each other? | **Only if we say so.** Steam's relay hides them, but Steam may also try a direct way between two PCs, and for that they tell each other their addresses. **So the game switches the direct way off** (`k_ESteamNetworkingConfig_P2P_Transport_ICE_Enable` = 0, "do not share any IP addresses with peer") before it opens or joins anything. It may cost a little time on the way. *To prove.* On the same network without Steam the PCs do know each other's address; the screen shows it as dots |
-| 7 | Will there be a server program? | **Yes, as the last thing of step 8b: The Old Lamp Room.** The rules of the World already run without a picture. If it cannot be made to run beside a game on an ordinary PC, it is left out, and nothing else depends on it |
-| 8 | Three words that lead to a server: who keeps that list? | **Nobody. The three words are the key, not the address.** A server is found through a friend who is on it, by an invitation, on the same network, or because you were there before and its keeper's game is open. The three words are asked at the door the first time. "Add a server" on the screen becomes "Its words", asked when you join |
-| 9 | Who is "the Host" where nobody sits? | The keeper. If they are not there, the helper who has been there longest. If nobody is there, the World's settings |
-| 10 | A server at a player's home has a private address | Its log and its screen never show it. Through Steam nobody else learns it (6) |
+| 7 | Will there be a server program? | **Yes, as the last thing of step 8b: The Old Lamp Room.** It is the same game, started a second time without a picture: [the plan](technical-plan.md#11-the-server-program-the-old-lamp-room-step-8b). Bosses, Mobs and the network need Unity, and today our Host always has a player; both must be tried first. If it cannot be made to run beside a game on an ordinary PC, it is left out, and nothing else depends on it |
+| 8 | Three words that lead to a server: who keeps that list? | **Nobody. The three words are the key, not the address.** A server is found through a friend who is on it, by an invitation, on the same network, or because you were there before: your game remembers its number, and that works **also when the keeper is not playing**, until the server program is started again (*to prove*). Then a friend who is on it or the keeper's game has the new one. A keeper can make the number stay with a token from Valve. The three words are asked at the door the first time. "Add a server" on the screen becomes "Its words", asked when you join |
+| 9 | Who is "the Host" where nobody sits? | The keeper: on the server's own PC known by a secret in their folder, elsewhere by their Steam account. If they are not there, the helper who has been there longest. If nobody is there, the World's settings |
+| 10 | A server at a player's home has a private address | Its log and its screen never show it. The direct way (6) is switched off in the server too. **Not certain:** Valve has a lookup from a server's number to its address. *To prove* that it does not answer for ours; if it does, the keeper must be told before starting one |
 | 11 | Which machines? | Windows only ([decision 34](../decisions.md)) |
 | 12 | How are people kept out for good? | By Steam account, kept in the World's file and shown by name. Without Steam there is no sure sign of who somebody is; there, sending away lasts until the game is closed, and the game says so |
 
-**A server of its own in Steam's eyes:** Steam has a separate way in for servers that belong to no player. Whether it serves a small free game like ours without a further registration is *to prove*, before anything is built.
+**A server of its own in Steam's eyes:** Steam has a separate way in for servers that belong to no player, also without a registration of the keeper's. What it can and cannot do, with sources: [the plan](technical-plan.md#11-the-server-program-the-old-lamp-room-step-8b). It needs our game's own place on Steam, which is the user's step.
 
 **For the Producer or the user:** a public list of servers (for strangers, sending people away is not enough); whether a rented server is ever offered (money).
 
