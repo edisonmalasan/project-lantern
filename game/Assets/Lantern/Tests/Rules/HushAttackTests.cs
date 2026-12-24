@@ -89,6 +89,7 @@ namespace Lantern.Tests.Rules
         {
             HushSlam slam = SlamAt(HushPlace.Built().Placed(41, 11, BlockShape.Platform), 30);
 
+            Assert.AreEqual((30.9f, 44f), Ends(slam.WayOf(1)));
             Assert.IsTrue(slam.WayOf(1).All(strip => strip.BottomLeft == 11), "the hall's own, and one on the floor");
         }
 
@@ -179,6 +180,7 @@ namespace Lantern.Tests.Rules
 
             // The middle of every piece, if it is wide enough to have one.
             var toHurt = attack.Warned.Where(strip => strip.Right - strip.Left > 0.1f && Middle(strip).High > 0.05f).ToList();
+            Assert.IsNotEmpty(toHurt);
             for (float time = 0; time <= attack.Length; time += 1 / 240f)
             {
                 List<DangerStrip> now = attack.Hurting(time).ToList();

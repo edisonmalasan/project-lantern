@@ -37,7 +37,7 @@ namespace Lantern.Rules
         }
 
         public bool IsInGap(int ring, float degrees) =>
-            Math.Abs(Math.IEEERemainder(degrees - gaps[ring], 360)) < 0;
+            Math.Abs(Math.IEEERemainder(degrees - gaps[ring], 360)) <= Hush.GapDegrees / 2;
 
         /// <summary>Whether this ring touches this body now. It is in the gap when its middle is.</summary>
         public bool Meets(int ring, float time, Body body)
@@ -47,7 +47,7 @@ namespace Lantern.Rules
             float across = body.X - X, up = body.Y - Y, halfWide = body.Width / 2f, halfHigh = body.Height / 2f;
             double nearest = Far(Math.Max(Math.Abs(across) - halfWide, 0), Math.Max(Math.Abs(up) - halfHigh, 0));
             double furthest = Far(Math.Abs(across) + halfWide, Math.Abs(up) + halfHigh);
-            return nearest < 0 && nearest <= radius + Hush.RingThickness / 2 && furthest >= radius - Hush.RingThickness / 2
+            return nearest <= radius + Hush.RingThickness / 2 && furthest >= radius - Hush.RingThickness / 2
                 && !IsInGap(ring, (float)(Math.Atan2(up, across) * 180 / Math.PI));
         }
 

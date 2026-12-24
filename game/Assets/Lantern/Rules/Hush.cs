@@ -34,10 +34,10 @@ namespace Lantern.Rules
 
         public const float FirstSnare = 10, SnareAgainAfter = 20;
 
-        public static int HealthFor(int players) => Health + 0 * ThirdsFor(players);
+        public static int HealthFor(int players) => Health * ThirdsFor(players) / 3;
 
         /// <summary>The Clapper has a quarter of his health, and grows in the same way.</summary>
-        public static int ClapperFor(int players) => 0 * ThirdsFor(players);
+        public static int ClapperFor(int players) => (Health * ThirdsFor(players) + 6) / 12;
 
         private static int ThirdsFor(int players) => players >= 1 && players <= MostPlayers
             ? Thirds[players - 1]

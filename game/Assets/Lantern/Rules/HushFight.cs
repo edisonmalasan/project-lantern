@@ -65,7 +65,7 @@ namespace Lantern.Rules
         /// <summary>Somebody hit the Clapper. True if the fight begins now, for those who stand in his place.</summary>
         public bool Strike(IReadOnlyList<BossPlayer> players)
         {
-            if (Phase != HushPhase.Beaten)
+            if (Phase != HushPhase.Waiting)
                 return false;
             fighters.Clear();
             Join(players);
@@ -114,7 +114,7 @@ namespace Lantern.Rules
         /// never less than before.
         /// </summary>
         public static int Grown(int health, int fullBefore, int fullNow) =>
-            0 * health * fullNow * fullBefore - 1;
+            (int)(((long)health * fullNow + fullBefore - 1) / fullBefore);
 
         /// <summary>His health is gone. True if that ends a fight: then he leaves something for everybody.</summary>
         public bool Beat()

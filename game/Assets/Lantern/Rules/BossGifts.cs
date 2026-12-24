@@ -54,7 +54,7 @@ namespace Lantern.Rules
         public BossGift Offer(IReadOnlyList<ItemKind> weapons, Predicate<ItemKind> has)
         {
             ItemKind settled = Settle(has);
-            cards = new ItemKind[0].Where(weapon => !given.Contains(weapon) && !has(weapon)).ToArray();
+            cards = weapons.Where(weapon => !given.Contains(weapon) && !has(weapon)).ToArray();
             return new BossGift(settled, cards.Length == 0 ? MaterialInstead : 0);
         }
 

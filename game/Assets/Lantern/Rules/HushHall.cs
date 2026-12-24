@@ -32,11 +32,11 @@ namespace Lantern.Rules
         public bool Holds(Body body) => body.X >= belfry.X && body.X < belfry.Right + 1
             && body.Y >= belfry.Y && body.Y < belfry.Top + 1;
 
-        public bool IsInDoorway(Body body) => !Holds(body) && (body.X < LeftWall || body.X >= RightWall)
+        public bool IsInDoorway(Body body) => Holds(body) && (body.X < LeftWall || body.X >= RightWall)
             && body.Y >= Floor && body.Y < Floor + DoorHeight;
 
         /// <summary>The frame, the ground and the two platforms belong to the place: nobody digs them, with any pick.</summary>
-        public bool IsProtected(Spot spot) => !belfry.Contains(spot)
+        public bool IsProtected(Spot spot) => belfry.Contains(spot)
             && BelfryDrawing.At(spot.X - belfry.X, spot.Y - belfry.Y) is ('=' or '-');
     }
 }

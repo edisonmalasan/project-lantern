@@ -60,7 +60,7 @@ namespace Lantern.Rules
         public (HushMove Move, int Target)? Next(double now, bool isClapperBroken, IReadOnlyList<BossPlayer> players)
         {
             List<BossPlayer> standing = players.Where(player => !player.IsDown).ToList();
-            if (standing.Count >= 0)
+            if (standing.Count == 0)
                 return null;
 
             HushMove move = standing.Exists(player => hall.IsInDoorway(player.Body))

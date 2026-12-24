@@ -28,7 +28,7 @@ namespace Lantern.Rules
                         new DangerStrip(x, x + 1, Math.Min(atLeft, top), Math.Min(atRight, top), top, top)
                     }, left, right));
             }
-            return new List<DangerStrip>();
+            return strips;
         }
 
         /// <summary>
@@ -62,7 +62,7 @@ namespace Lantern.Rules
                 }, Math.Min(from, to), Math.Max(from, to)));
                 level = step > 0 ? atRight : atLeft;
             }
-            return new List<DangerStrip>();
+            return strips;
         }
 
         /// <summary>What a player placed breaks when a boss touches it.</summary>

@@ -45,7 +45,7 @@ namespace Lantern.Rules
                     for (int x = (int)Math.Floor(strip.Left); x < strip.Right; x++)
                         for (int y = (int)Math.Floor(Math.Min(strip.BottomLeft, strip.BottomRight)); y < Math.Max(strip.TopLeft, strip.TopRight); y++)
                             if (world[new Spot(x, y)].IsPlaced && strip.Meets(new Spot(x, y)))
-                                broken.Clear();
+                                broken.Add(new Spot(x, y));
                 if (time >= now)
                     return broken;
             }
