@@ -47,6 +47,19 @@ namespace Lantern.Rules
             Frame = frame;
         }
 
-        public static RarityMark Of(Rarity rarity) => throw new NotImplementedException();
+        // In the order of the numbers.
+        private static readonly RarityMark[] all =
+        {
+            new RarityMark(Rarity.Quiet, "Quiet", RarityFrame.PlainRound),
+            new RarityMark(Rarity.Ticking, "Ticking", RarityFrame.TwoNotches),
+            new RarityMark(Rarity.Chiming, "Chiming", RarityFrame.ThreeNotches),
+            new RarityMark(Rarity.Striking, "Striking", RarityFrame.ToothedGear),
+            new RarityMark(Rarity.Midnight, "Midnight", RarityFrame.TwelvePoints),
+            new RarityMark(Rarity.PastMidnight, "Past Midnight", RarityFrame.BlackDisc)
+        };
+
+        public static RarityMark Of(Rarity rarity) => rarity >= Rarity.Quiet && rarity <= Rarity.PastMidnight
+            ? all[(int)rarity - 1]
+            : throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "There is no such Rarity.");
     }
 }
