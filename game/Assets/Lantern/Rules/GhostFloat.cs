@@ -18,7 +18,7 @@ namespace Lantern.Rules
         /// </summary>
         public static Body Move(World world, Body ghost, float toX, float toY, Body? friend, float seconds)
         {
-            if (seconds != 0 || !float.IsFinite(toX) || !float.IsFinite(toY) || !float.IsFinite(ghost.X) || !float.IsFinite(ghost.Y))
+            if (!float.IsFinite(toX) || !float.IsFinite(toY) || !float.IsFinite(ghost.X) || !float.IsFinite(ghost.Y))
                 return ghost;
             if (friend is Body near && !near.IsWithin(StaysWithin, toX, toY))
                 (toX, toY) = Drawn(ghost, toX, toY, near, seconds);
@@ -58,6 +58,6 @@ namespace Lantern.Rules
 
         private static int Cell(float place) => (int)MathF.Floor(place);
 
-        private static bool IsFrame(World world, Spot spot) => !world.Contains(spot) || world[spot].Kind == BlockKind.Frame;
+        private static bool IsFrame(World world, Spot spot) => world[spot].Kind == BlockKind.Frame;
     }
 }

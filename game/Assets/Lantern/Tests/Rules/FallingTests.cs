@@ -72,8 +72,9 @@ namespace Lantern.Tests.Rules
             World world = Places.Solid(100, 60);
             IsAt(70, 40, GhostFloat.Move(world, Ghost(10, 10), 70, 40, null, Second));
 
-            // Thinner than one step, and only at the height of its feet.
+            // Thinner than one step, at the height of its feet or of its head.
             world[new Spot(30, 10)] = Frame;
+            IsAt(29.6f, 10, GhostFloat.Move(world, Ghost(10, 10), 70, 10, null, Second));
             IsAt(29.6f, 11, GhostFloat.Move(world, Ghost(10, 11), 70, 11, null, Second));
             IsAt(31.4f, 11, GhostFloat.Move(world, Ghost(50, 11), 2, 11, null, Second));
             IsAt(30.5f, 11.9f, GhostFloat.Move(world, Ghost(30.5f, 40), 30.5f, 2, null, Second));
@@ -96,6 +97,16 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void ItGoesAcrossFirstAndThenUp()
+        {
+            var world = new World(100, 60);
+            world[new Spot(60, 20)] = Frame;
+
+            IsAt(60.5f, 19.1f, GhostFloat.Move(world, Ghost(50, 10), 60.5f, 40, null, Second));
+            IsAt(50, 40, GhostFloat.Move(world, Ghost(60.5f, 10), 50, 40, null, Second));
+        }
+
+        [Test]
         public void ItStaysInTheWorld()
         {
             var world = new World(100, 60);
@@ -111,7 +122,7 @@ namespace Lantern.Tests.Rules
             Body friend = new Body(50, 30, 1, 4);
 
             IsAt(70, 30, GhostFloat.Move(world, Ghost(68, 30), 75, 30, friend, Second));
-            IsAt(62, 46, GhostFloat.Move(world, Ghost(60, 40), 74, 62, friend, Second));
+            IsAt(62, 46, GhostFloat.Move(world, Ghost(60, 40), 74, 62, friend, 0.1f));
             IsAt(69, 30, GhostFloat.Move(world, Ghost(68, 30), 69, 30, friend, Second));
         }
 

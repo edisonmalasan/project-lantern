@@ -186,6 +186,16 @@ The first six Mobs, so far without a picture. The Host's, all in `Lantern/Rules`
 - Button Thief: a `ThiefMind` for each, `ButtonThief.IsLit`, `MobWalking.Away`, and one `Thefts` for the World. What a thief holds is in its owner's `Owed`, so it is saved, and `Leave` gives it back by itself: after that `Thefts.Holds` says no, and the thief's `ThiefMind` needs `GaveBack`.
 - A Moth Lamp and a Button Thief are of the dark: ask `Mob.MayComeIn` with the place of the Spot before one appears.
 
+### Falling in a World of Blocks
+
+The rules of [falling](docs/sandbox/modes-and-together.md#2-falling) in `Lantern.Rules`, for the Host. The game does not use them yet; Falling and getting up, above, is what it does today.
+
+- When somebody touches a lamp or bed, call `SavedWorld.Lamps.Touch`; it says no if it does not count. It is saved with the World. `Waking.Place` with `Lamps.Of(character)` says where they wake.
+- `Falling.BecomesGhost` when somebody falls, `Falling.GhostGoesToItsLamp` while they are a Ghost, `Falling.PlaysAgain` for the wait and Jump.
+- `GhostFloat.Move` in every step on the Ghost's own PC, with the nearest friend who stands.
+- `GettingUp.Place` needs the friend's last safe ground. On a Guest's PC give it `ArrivedChunks.IsUnknown`.
+- Both places come from `Footing`: room for the body, no drop deeper than 3 Blocks, and a way on by walking or digging.
+
 ### The thread on Blocks
 
 Which Block the Tether takes is decided in `Lantern.Rules` (`docs/sandbox/world.md`, Which Block it takes). The game does not use it yet: the swing, the messages and the look are still to be written. Hooks, friends and Boss Parts are as above.

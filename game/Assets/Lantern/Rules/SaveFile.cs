@@ -158,7 +158,7 @@ namespace Lantern.Rules
             world.Plan?.Write(writer);
             WritePart(writer, world.Finds.Pack());
             WritePart(writer, world.Loose.Pack());
-            WritePart(writer, new LastLamps().Pack());
+            WritePart(writer, world.Lamps.Pack());
             return bytes.ToArray();
         }
 

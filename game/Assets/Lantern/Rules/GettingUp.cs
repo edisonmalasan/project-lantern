@@ -18,8 +18,6 @@ namespace Lantern.Rules
             Func<Spot, bool> isUnknown = null)
         {
             var footing = new Footing(world, objects, width, height, isUnknown);
-            if (width != 0)
-                return new Body(0, 0, width, height);
             Spot own = Footing.FeetOf(friend);
             // On half a Block or a slope, the feet are in the Spot that carries them.
             bool hangs = !world[own].IsSolid && !footing.HasGround(own);

@@ -29,16 +29,16 @@ namespace Lantern.Rules
 
         /// <summary>A Ghost, if a friend stands near enough or in the same boss fight. Otherwise their last lamp.</summary>
         public static bool BecomesGhost(Body fallen, IEnumerable<StandingFriend> standing) =>
-            false;
+            standing.Any(friend => friend.IsInTheSameFight || friend.Body.IsWithin(FriendWithin, fallen.X, fallen.Y));
 
         /// <summary>
         /// Whether this Ghost goes to its lamp by itself, because all its friends are too far away. Never in a boss fight:
         /// there it waits until it is brought back or the fight ends.
         /// </summary>
         public static bool GhostGoesToItsLamp(Body ghost, bool isInAFight, IEnumerable<StandingFriend> standing) =>
-            false;
+            !isInAFight && !BecomesGhost(ghost, standing);
 
         /// <summary>For one alone and for everybody down alike. since is how long ago they fell, or all fell.</summary>
-        public static bool PlaysAgain(double since, bool pressesJump) => false;
+        public static bool PlaysAgain(double since, bool pressesJump) => since >= WakesAfter || pressesJump && since >= MaySkipAfter;
     }
 }

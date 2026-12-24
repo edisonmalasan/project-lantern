@@ -121,6 +121,9 @@ namespace Lantern.Tests.Rules
 
             WakesAt(28, 1);
             WakesAt(28, 1, new Spot(9, 9));
+
+            Put(ObjectKind.Lamp, 21);
+            WakesAt(22, 1);
         }
 
         [Test]
@@ -135,6 +138,16 @@ namespace Lantern.Tests.Rules
             Places.Fill(world, 40, 10, 50, 10, default);
 
             WakesAt(150, 30);
+        }
+
+        [Test]
+        public void ARoomStraightDownIsNearerThanOneInTheCorner()
+        {
+            Use(Places.Solid(40, 40));
+            Places.Fill(world, 10, 29, 10, 30, default);
+            Places.Fill(world, 20, 27, 20, 28, default);
+
+            WakesAt(20, 27);
         }
 
         [Test]
@@ -169,6 +182,9 @@ namespace Lantern.Tests.Rules
             world[new Spot(6, 3)] = Stone;
 
             WakesAt(5, 3);
+
+            Places.Fill(world, 30, 10, 31, 11, default);
+            WakesAt(30, 10);
         }
 
         [Test]

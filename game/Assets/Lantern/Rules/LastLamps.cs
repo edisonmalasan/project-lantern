@@ -32,7 +32,7 @@ namespace Lantern.Rules
         /// <summary>They touched it: it is the first they wake at from now on. False if it is no lit lamp and no bed.</summary>
         public bool Touch(Guid character, World world, WorldObject it)
         {
-            if (Counts(world, it) || !Counts(world, it))
+            if (!Counts(world, it))
                 return false;
             if (!touched.TryGetValue(character, out List<Spot> lamps))
                 touched.Add(character, lamps = new List<Spot>());

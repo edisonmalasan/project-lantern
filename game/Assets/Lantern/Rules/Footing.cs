@@ -35,7 +35,10 @@ namespace Lantern.Rules
         public static Spot FeetOf(Body body) =>
             new Spot((int)Math.Floor(body.X), (int)Math.Floor(body.Y - body.Height / 2f + Body.Touch));
 
-        /// <summary>It is in no Block, in no shut door, inside the World, and in ground that this PC knows.</summary>
+        /// <summary>
+        /// It is in no Block, in no shut door, and in ground that this PC knows. Outside the World is Frame, so it is
+        /// inside too.
+        /// </summary>
         public bool Fits(Spot feet)
         {
             Body body = At(feet);
@@ -45,7 +48,7 @@ namespace Lantern.Rules
                 for (int x = left; x <= right; x++)
                 {
                     var spot = new Spot(x, y);
-                    if (!world.Contains(spot) || IsUnknown(spot) || IsShut(spot)
+                    if (IsUnknown(spot) || IsShut(spot)
                         || world[spot].IsSolid && body.IsIn(spot, world[spot].Shape))
                         return false;
                 }
@@ -55,15 +58,12 @@ namespace Lantern.Rules
         /// <summary>It fits, falls no deeper than that, and can go or dig on from there.</summary>
         public bool IsGood(Spot feet) => Fits(feet) && HasGround(feet) && CanGoOn(feet);
 
-        /// <summary>Under the World is Frame: one can stand on it.</summary>
         public bool HasGround(Spot feet)
         {
             for (int drop = 0; drop <= DeepestDrop; drop++)
             {
                 var below = new Spot(feet.X, feet.Y - 1 - drop);
-                if (below.Y < 0)
-                    return true;
-                if (!world.Contains(below) || IsUnknown(below))
+                if (IsUnknown(below))
                     return false;
                 if (world[below].CarriesFeet)
                     return true;
@@ -74,7 +74,7 @@ namespace Lantern.Rules
         private bool CanGoOn(Spot feet)
         {
             foreach (Spot beside in Beside(feet))
-                if (Fits(beside) || world.Contains(beside) && !IsUnknown(beside) && world[beside].IsSolid && world[beside].Kind != BlockKind.Frame)
+                if (Fits(beside) || world[beside].IsSolid && world[beside].Kind != BlockKind.Frame)
                     return true;
             return false;
         }
@@ -110,7 +110,8 @@ namespace Lantern.Rules
             return best;
         }
 
-        public bool IsOpen(Spot spot) => world.Contains(spot) && !IsUnknown(spot) && !IsShut(spot) && !world[spot].IsSolid;
+        /// <summary>One can reach through it.</summary>
+        public bool IsOpen(Spot spot) => !IsShut(spot) && !world[spot].IsSolid;
 
         private bool IsUnknown(Spot spot) => isUnknown != null && isUnknown(spot);
 

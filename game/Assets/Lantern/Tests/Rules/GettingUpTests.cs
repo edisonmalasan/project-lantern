@@ -119,6 +119,17 @@ namespace Lantern.Tests.Rules
             Assert.AreEqual(Places.Standing(9, 1), Up(world, friend, isUnknown: spot => spot.X > 10 && spot.Y == 0), "nor above such ground");
         }
 
+        [Test]
+        public void TheNearestPlaceAsTheCrowFlies()
+        {
+            // Three to the side, or two to the side and two down: more steps, but nearer.
+            var world = new World(40, 50);
+            world[new Spot(23, 29)] = Stone;
+            world[new Spot(22, 24)] = Stone;
+
+            Assert.AreEqual(Places.Standing(22, 28), Up(world, Places.Standing(20, 30)));
+        }
+
         [TestCase(14, 18)]
         [TestCase(13, null)]
         public void NoFurtherThanTwelveBlocks(int ground, int? feet)

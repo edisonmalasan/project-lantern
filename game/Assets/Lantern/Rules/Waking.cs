@@ -14,9 +14,7 @@ namespace Lantern.Rules
         /// </summary>
         public static Body Place(World world, WorldObjects objects, IReadOnlyList<Spot> lamps, float width, float height)
         {
-            var footing = new Footing(world, objects, 1, 1);
-            if (width != 0)
-                return new Body(0, 0, width, height);
+            var footing = new Footing(world, objects, width, height);
             foreach (Spot lamp in lamps)
                 if (objects[lamp] is WorldObject it && it.Spot == lamp && LastLamps.Counts(world, it) && BesideIt(footing, it) is Spot feet)
                     return footing.At(feet);
@@ -36,7 +34,7 @@ namespace Lantern.Rules
             WorldObject start = Array.Find(set, it => it.Kind == ObjectKind.Start);
             return set.Where(it => it.Kind == ObjectKind.Lamp)
                 .OrderBy(it => start == null ? 0 : Math.Abs(it.Spot.X - start.Spot.X) + Math.Abs(it.Spot.Y - start.Spot.Y))
-                .ThenBy(it => it.Spot.X).ThenBy(it => it.Spot.Y).FirstOrDefault() ?? start;
+                .ThenBy(it => it.Spot.X).ThenBy(it => it.Spot.Y).FirstOrDefault();
         }
 
         // At its right, at its left, or in front of it. One that hangs has its room below.

@@ -143,7 +143,8 @@ namespace Lantern.Tests.Rules
         public void NobodyTouchedALampOutsideTheWorld(int x, int y)
         {
             SavedWorld world = Fifth();
-            world.Lamps.Unpack(Record('W', 1, Of(Wren, new Spot(1, 1), new Spot(x, y))));
+            byte[] good = Of(Reed, new Spot(1, 1)), bad = Of(Wren, new Spot(1, 1), new Spot(x, y));
+            world.Lamps.Unpack(Record('W', 2, Wren.CompareTo(Reed) < 0 ? new[] { bad, good } : new[] { good, bad }));
             byte[] file = FileOf(world);
 
             Assert.AreEqual(SaveRefusal.Damaged, Assert.Throws<SaveRefusedException>(() => Open(file)).Why);
