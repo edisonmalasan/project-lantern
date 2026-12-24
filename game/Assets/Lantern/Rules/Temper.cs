@@ -11,7 +11,9 @@ namespace Lantern.Rules
 
         public bool IsCross { get; private set; }
 
-        public Temper(bool inTheDark) => IsCross = inTheDark;
+        public bool IsStamping => false;
+
+        public Temper(bool inTheDark, double stamps = 0) => IsCross = inTheDark;
 
         public void Hit() => Rouse();
 

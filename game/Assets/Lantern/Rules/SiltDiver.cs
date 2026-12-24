@@ -31,6 +31,21 @@ namespace Lantern.Rules
             return true;
         }
 
+        public static bool IsIn(World world, Mob digger, Spot at) => false;
+
+        public static Spot Swim(World world, Mob digger, Spot from, DigHearing ear, IReadOnlyList<SeenPlayer> players,
+            bool inTheDark, bool held = false) => from;
+
+        public static Spot SwimTowards(World world, Mob digger, Spot from, float x, float y, bool held = false) => from;
+
+        public static bool Sees(World world, Mob digger, Spot at, SeenPlayer player, bool inTheDark) => false;
+
+        public static bool BurstsAt(World world, Mob digger, Spot at, SeenPlayer player) => false;
+
+        public static Spot? Chimney(World world, Mob digger, Spot at) => null;
+
+        public static Spot ComesUpAt(World world, Mob digger, Spot at) => at;
+
         /// <summary>
         /// Its next step through loose ground to the place nearest to (x, y): where it is when it goes nowhere.
         /// </summary>

@@ -48,6 +48,8 @@ namespace Lantern.Rules
             }
         }
 
+        public void ShakeOak(int mob, Rolls rolls) { }
+
         /// <summary>
         /// Call it in every step. standing says where a player is, null for whoever has fallen or gone. flames are all that
         /// burn.

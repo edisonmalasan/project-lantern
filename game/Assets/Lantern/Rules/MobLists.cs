@@ -117,7 +117,7 @@ namespace Lantern.Rules
         /// Who comes, or None: here is LandTable.At for the Spot, luck that of the player it comes for, and near the
         /// Mobs that are near that player: never two rare ones.
         /// </summary>
-        public MobKind Draw(LandHere here, MobTime time, Weather weather, int luck, IEnumerable<MobKind> near, Rolls rolls)
+        public MobKind Draw(LandHere here, MobTime time, Weather weather, int luck, IEnumerable<MobKind> near, Rolls rolls, double worldTime)
         {
             if (near == null)
                 throw new ArgumentNullException(nameof(near));

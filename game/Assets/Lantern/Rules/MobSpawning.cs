@@ -87,7 +87,7 @@ namespace Lantern.Rules
         /// at a Spot but by a mouth. Whether that Spot may have a Mob of the dark is Mob.MayComeIn's matter.
         /// </summary>
         public static bool MayAppear(World world, Mob mob, Spot at, IReadOnlyList<PlayerThere> players,
-            IEnumerable<Body> mobs, IEnumerable<Spot> lamps) =>
+            IEnumerable<Body> mobs, IEnumerable<Spot> lamps, IEnumerable<Body> alike = null) =>
             mob.Moves switch
             {
                 MobMoves.Walks or MobMoves.Hops => MobWalking.CanStand(world, mob, at),

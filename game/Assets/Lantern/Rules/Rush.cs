@@ -44,6 +44,10 @@ namespace Lantern.Rules
             row = (int)Math.Ceiling(from.Y - from.Height / 2 - Body.Touch);
         }
 
+        public Rush(Mob mob, Body from, bool right) : this((RushShape)mob.Attack, from, right) { }
+
+        public bool Meets(Body other) => false;
+
         public Body Body => new Body(x, row + height / 2, width, height);
 
         public RushEnd End { get; private set; }

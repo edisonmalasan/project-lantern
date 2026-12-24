@@ -77,6 +77,10 @@ namespace Lantern.Rules
                 begun = false;
         }
 
+        public void Stun(double seconds) { }
+
+        public void Dazzle(double longer) { }
+
         /// <summary>Ready again, whatever it was doing.</summary>
         public void Stop() => begun = false;
     }

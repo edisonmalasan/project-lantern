@@ -74,7 +74,17 @@ namespace Lantern.Rules
         FlowerSeed = 63,
         Honey = 64,
         BouncingBoots = 65,
-        Glowbud = 66
+        Glowbud = 66,
+        // The Hill Ram's, the Crowcoat's and the Chimney Mole's things, and acorns.
+        MossWool = 67,
+        RootHorn = 68,
+        HardHead = 69,
+        PatchCloth = 70,
+        TurnipLantern = 71,
+        TurnipGrin = 72,
+        Velvet = 73,
+        DirtyFingernails = 74,
+        Acorn = 75
     }
 
     /// <summary>What is worn beside the bag, one of each. The right one comes out by itself.</summary>
@@ -174,7 +184,16 @@ namespace Lantern.Rules
             new Item(ItemKind.FlowerSeed, "Flower seed", ItemGroup.Material, 1, Many),
             new Item(ItemKind.Honey, "Honey", ItemGroup.Material, 1, Many),
             new Item(ItemKind.BouncingBoots, "Bouncing Boots", ItemGroup.Other, 1, Some),
-            new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many)
+            new Item(ItemKind.Glowbud, "Glowbud", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.MossWool, "Moss wool", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.RootHorn, "Root horn", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.HardHead, "Hard Head", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.PatchCloth, "Patch cloth", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.TurnipLantern, "Turnip lantern", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.TurnipGrin, "Turnip Grin", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.Velvet, "Velvet", ItemGroup.Material, 1, Many),
+            new Item(ItemKind.DirtyFingernails, "Dirty Fingernails", ItemGroup.Other, 1, Some),
+            new Item(ItemKind.Acorn, "Acorn", ItemGroup.Material, 1, Many)
         };
 
         public readonly ItemKind Kind;

@@ -41,7 +41,7 @@ namespace Lantern.Tests.Rules
             {
                 Assert.Less(left.Peek(), below);
                 return left.Dequeue();
-            }));
+            }), worldTime: 0);
             Assert.IsEmpty(left, "draws that nobody asked for");
             return drawn;
         }
@@ -74,7 +74,7 @@ namespace Lantern.Tests.Rules
                 string rare = rows.SingleOrDefault(row => row[0] == name && row[1] == "rare")?[2] ?? "";
                 Assert.AreEqual(rare, string.Join(", ", list.Rare.Select(one => $"{Mob.Of(one.Kind).Name}: {string.Join(", ", one.Times).ToLowerInvariant()}")), name);
             }
-            Assert.AreEqual("Gulp 65; Gulp 30; Gulp 40", string.Join("; ", new[] { MobLists.Real.Of(LandKind.LongMeadow) }
+            Assert.AreEqual("Gulp 65, Hill Ram 35; Gulp 30, Crowcoat 35; Chimney Mole 60, Gulp 40", string.Join("; ", new[] { MobLists.Real.Of(LandKind.LongMeadow) }
                 .SelectMany(list => new[] { list.Day, list.Night, list.Below }).Select(list => string.Join(", ", list.Select(Name)))));
             Assert.AreEqual("Trundler 60, Wick Snipper 25, Downpipe 15", string.Join(", ", MobLists.Real.Of(LandKind.SunkCity).Day.Select(Name)));
             string[] fog = Sheets.Table(sheet, "**Weather** joins").Single(row => row[1] == "Soot fog");

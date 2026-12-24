@@ -35,7 +35,7 @@ namespace Lantern.Rules
     {
         public readonly int Wide;
 
-        public BurstShape(int wide, float high, float lasts) : base(high, 0, Above0(lasts, nameof(lasts))) =>
+        public BurstShape(int wide, float high, float lasts, bool sparesBuilt = false) : base(high, 0, Above0(lasts, nameof(lasts))) =>
             Wide = (int)Above0(wide, nameof(wide));
     }
 
@@ -59,6 +59,12 @@ namespace Lantern.Rules
     public sealed class RushShape : AttackShape
     {
         public RushShape(float far, float speed) : base(far, Above0(speed, nameof(speed)), float.PositiveInfinity) { }
+    }
+
+    /// <summary>A swing to one side: Swing.</summary>
+    public sealed class SwingShape : AttackShape
+    {
+        public SwingShape(float far, float lasts) : base(far, 0, lasts) { }
     }
 
     /// <summary>A leap at somebody, up and down again: Leap. It hurts on the way down, until it has landed.</summary>

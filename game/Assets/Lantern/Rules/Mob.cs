@@ -18,7 +18,10 @@ namespace Lantern.Rules
         MothLamp = 5,
         ButtonThief = 6,
         Gulp = 27,
-        LuckyGulp = 28
+        LuckyGulp = 28,
+        HillRam = 29,
+        Crowcoat = 30,
+        ChimneyMole = 31
     }
 
     /// <summary>How a Mob gets about.</summary>
@@ -68,6 +71,13 @@ namespace Lantern.Rules
         public readonly bool IsOfTheDark;
         /// <summary>A thread can be tied to it, while it is neither in the ground nor in a pipe.</summary>
         public readonly bool HoldsThread;
+
+        public readonly float Above, Dazzled, KeptUpFor;
+        public readonly double StampsFor, NotBefore;
+        public readonly int MostNearOne;
+        public bool ShunsBuilt => false;
+        public int DamageFrom(int damage, bool fromBehind) => damage;
+        public float RestAfter(RushEnd end) => Rest;
 
         // From when on the surface in the Dim is dark enough for a Mob of the dark, in WorldClock.Dimness.
         private const float DarkOnesFrom = 0.5f;
