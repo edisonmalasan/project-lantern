@@ -243,12 +243,19 @@ namespace Lantern.Rules
             if (wall is CellHit hit)
                 nearest = (float)Math.Sqrt((hit.X - you.X) * (hit.X - you.X) + (hit.Y - you.Y) * (hit.Y - you.Y));
 
-            PingRequest? found = null;
+            PingRequest? found = null, behind = null;
             void Meet(Body body, PingOn on, int id)
             {
                 if (!Enters(you.X, you.Y, dx, dy, body, out float along) || along >= nearest
                     || !picture.Shows(you.X + dx * along, you.Y + dy * along))
                     return;
+                // A thing or a chest where one stands, with the stick away from its middle, is not what one means
+                // as long as there is anything else.
+                if (on != PingOn.Mob && along <= 0 && (body.X - you.X) * dx + (body.Y - you.Y) * dy <= 0)
+                {
+                    behind ??= new PingRequest(word, on, id, body.X, body.Y);
+                    return;
+                }
                 nearest = along;
                 found = new PingRequest(word, on, id, body.X, body.Y);
             }
@@ -266,6 +273,8 @@ namespace Lantern.Rules
                 return found.Value;
             if (wall is CellHit met && picture.Shows(met.X, met.Y))
                 return new PingRequest(word, PingOn.Place, 0, met.X, met.Y);
+            if (behind.HasValue)
+                return behind.Value;
 
             var last = new PingRequest(word, PingOn.Place, 0, you.X, you.Y);
             for (float along = 0; along <= far; along += Step)

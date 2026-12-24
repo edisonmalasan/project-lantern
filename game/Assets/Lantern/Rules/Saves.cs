@@ -140,8 +140,7 @@ namespace Lantern.Rules
 
         /// <summary>
         /// For the screen where a player chooses: every World on this disk, those of which only a copy is left too.
-        /// It reads the files, but does not unpack them. What another copy of the game has open says so; to see that, its
-        /// lock is taken and given back at once.
+        /// It reads the files, but does not unpack them. What another copy of the game has open says so.
         /// </summary>
         public IReadOnlyList<SaveInfo> ListWorlds() => List(SavedKind.World);
         public IReadOnlyList<SaveInfo> ListCharacters() => List(SavedKind.Character);
@@ -423,19 +422,9 @@ namespace Lantern.Rules
             foreach (Guid id in Ids(kind))
             {
                 SaveInfo info = InfoOf(id, kind);
-                list.Add(info.Refusal == null && IsHeldElsewhere(NameOf(id, kind)) ? info.Refused(SaveRefusal.OpenElsewhere) : info);
+                list.Add(info.Refusal == null && disk.IsHeld(NameOf(id, kind) + Lock) ? info.Refused(SaveRefusal.OpenElsewhere) : info);
             }
             return list;
-        }
-
-        private bool IsHeldElsewhere(string name)
-        {
-            if (open.Contains(name))
-                return false;
-            if (!disk.Hold(name + Lock))
-                return true;
-            disk.LetGo(name + Lock);
-            return false;
         }
 
         private SaveInfo InfoOf(Guid id, SavedKind kind)
