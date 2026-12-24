@@ -287,6 +287,14 @@ def sheet_problems(data, sheets=SHEETS):
         for drop in (cell.split(":")[0].strip() for cell in drops):
             if plain(drop) not in known:
                 found.append(f"not in recipes.json: {drop}, dropped by Mob {number} in mobs.md")
+    numbers = (sheets / "mob-numbers.md").read_text(encoding="utf-8")
+    tables = re.findall(r"^\| Mob \| Always \|.*\n\|[-|]+\n((?:\|.*\n)+)", numbers, re.MULTILINE)
+    if not tables:
+        found.append("mob-numbers.md: no table of drops, '| Mob | Always |'")
+    for mob, *drops in re.findall(r"^\| ([^|]+) \| ([^|]+) \| ([^|]+) \|", "".join(tables), re.MULTILINE):
+        for drop in (re.split(r"[:,]", cell)[0].strip() for cell in drops):
+            if drop != "none" and plain(drop) not in known:
+                found.append(f"not in recipes.json: {drop}, dropped by {mob} in mob-numbers.md")
     return found
 
 

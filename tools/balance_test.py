@@ -103,6 +103,22 @@ expect("the sheets have no fault", not balance.sheet_faults(DATA, TEXTS))
 for what, texts in SHEETS:
     expect(f"noticed: {what}", any(what in fault for fault in balance.sheet_faults(DATA, texts)))
 
+NUMBERS = [
+    ("Bell Pull: does", change("weapons-by-step.md", "| 1.2 | 26 | 0 |", "| 1.2 | 36 | 0 |")),
+    ("Bell Pull: start, hit and rest", change("weapons-by-step.md", "| 1.2 | 26 | 0 |", "| 1.3 | 26 | 0 |")),
+    ("Cross Boot: 40 health", change("mob-numbers.md", "| small | 35 |", "| small | 40 |")),
+    ("no such size: tiny", change("mob-numbers.md", "| small | 35 |", "| tiny | 35 |")),
+    ("Cross Boot: a hit of 44", change("mob-numbers.md", "| small | 35 | 34 | 0.6 |", "| small | 35 | 44 | 0.6 |")),
+    ("Cross Boot: a warning of 0.4", change("mob-numbers.md", "| small | 35 | 34 | 0.6 |", "| small | 35 | 34 | 0.4 |")),
+    ("Neverback, Pounce: a hit of heavy 90", change("bosses-and-their-weapons.md", "| Pounce | 0.8 | heavy 68 |", "| Pounce | 0.8 | heavy 90 |")),
+    ("Neverback, Pounce: a warning of 0.6", change("bosses-and-their-weapons.md", "| Pounce | 0.8 | heavy 68 |", "| Pounce | 0.6 | heavy 68 |")),
+    ("Nevermore, Pounce: no such boss", change("bosses-and-their-weapons.md", "| Neverback | Pounce |", "| Nevermore | Pounce |")),
+    ("adds up to 101", change("crafting-and-home.md", "| 45 | 1 food fish |", "| 46 | 1 food fish |")),
+]
+expect("weapons and Mobs have no fault", not balance.weapon_faults(DATA, TEXTS) + balance.mob_faults(DATA, TEXTS))
+for what, texts in NUMBERS:
+    expect(f"noticed: {what}", any(what in fault for fault in balance.weapon_faults(DATA, texts) + balance.mob_faults(DATA, texts)))
+
 changed = copy.deepcopy(DATA)
 boss(changed, "Neverback")["health"] = 2200
 sheet = balance.SHEET.read_text(encoding="utf-8")
@@ -111,5 +127,5 @@ expect("noticed: old tables", balance.written(sheet, balance.tables(changed)) !=
 
 for what in failed:
     print("FAILED:", what)
-print(f"{len(BROKEN)} broken numbers and {len(SHEETS)} broken sheets, {len(failed)} failed")
+print(f"{len(BROKEN)} broken numbers and {len(SHEETS) + len(NUMBERS)} broken sheets, {len(failed)} failed")
 sys.exit(1 if failed else 0)

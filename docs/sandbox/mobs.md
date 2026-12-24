@@ -51,7 +51,7 @@ Everybody who took part gets their own drop. Each player has their own count tow
 
 ## 2. Who lives where
 
-Numbers are the 20 below. Words are others, not yet designed. "After" means after the Turning Point, when every Mob of an earlier stage also gets one new move.
+Numbers are those below. Words are others: [Mobs in numbers](mob-numbers.md) has them step by step. How fast each moves, how far it reaches and how long it rests is there too. "After" means after the Turning Point, when every Mob of an earlier stage also gets one new move.
 
 | Biome (Layer) | Bright | Dark or Dim | World Event | After |
 |---|---|---|---|---|
