@@ -137,7 +137,7 @@ With the fifteen we have, these give one of our own for each of the fourteen on 
 
 ## 3. What the World maker must do more
 
-The rules of [the first World maker](first-world-maker.md) stay. A new step takes a **new number** (13 on), so it has its own randomness and old steps do not move. It runs where the column "after" says. **A saved World is never made again;** a later version adds nothing to it except what a boss or Event itself places.
+The rules of [the first World maker](first-world-maker.md) stay. A new step takes a **new number** (13 on), so it has its own randomness and old steps do not move. It runs where the column "after" says. **A saved World is never made again;** a later version adds only what a boss or Event itself places, the places in its kept rectangles, and the water in its dry tanks and pools.
 
 ### Steps
 
@@ -181,8 +181,8 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C30 | 3 | Is no sick Spot within 60 of the start, and no trap within 40 of it? |
 | C31 | 3 | Is each ore only in its Biome and depth, at least 700 Blocks of each mined metal? |
 | C32 | 3 | Does surface travel pass every reserved rectangle: a street over it, or a door on each side? |
-| C33 | 4 | After the water has settled, does no pool stand in a doorway or on the way of C04 and C28? |
-| C34 | 4 | Does every pool deeper than 3 have a way out? |
+| C33 | 3 | With every dry tank and basin filled to its height in the Plan, does each hold its water (no open side below that height), and does no pool stand in a doorway or on the way of C04 and C28? |
+| C34 | 3 | Filled the same way, does every pool deeper than 3 have a way out? |
 | C35 | 5 | Can Stopped Hours or Tired Chains be reached, three at least? |
 | C36 | 6 | Has each half of the World its Biomes, and the Library a front door at street level? |
 | C37 | 7 | Is the floor under each boss that wants digging soft as deep as section 1 says? |
@@ -204,7 +204,7 @@ C36, C37, C39 and C42 are asked when the place is built, in a new or an old Worl
 
 ### Ember ore, and the twelve spare flames
 
-**Ember ore.** A Small World has **30 veins of 4 to 6** (about 150 Blocks, so about 300 white slag: two players need about 180 for their gear, and Furnace Cooks drop it too). Rows 8 to 92, veins 8 or more apart, at least 6 in each quarter (500 columns). It is laid in every new World from the day the Low Fires exist, though nobody can dig it before the pick of stage 7: a saved World is never made again.
+**Ember ore.** A Small World has **30 veins of 4 to 6** (about 150 Blocks, so about 300 white slag: two players need about 180 for their gear, and Furnace Cooks drop it too). Rows 8 to 92, veins 8 or more apart, at least 6 in each quarter (500 columns). It is laid in every new World from step 3 (step 31), though nobody can dig it before the pick of stage 7: a saved World is never made again.
 
 **Spare flames: 12, and 2 more later** ([the finds sheet](finds.md); 10 can be used). Flames 1 to 12 stand in the Roofline, the Under-streets and the Deep Halls, which every World has from step 3, so no World is ever short: a saved World is never made again. Columns are those of the table in section 1 and mirror with the World.
 
