@@ -18,7 +18,11 @@ namespace Lantern.Rules
         /// <summary>Loose, but it holds its shape.</summary>
         Silt = 4,
         Timber = 5,
-        BrassOre = 6
+        BrassOre = 6,
+        /// <summary>Hard ground: its hardness is 3.</summary>
+        HardStone = 7,
+        /// <summary>Lies in hard ground, and is as hard.</summary>
+        ColdIronOre = 8
     }
 
     /// <summary>What is behind a Spot, seen when no Block is in front of it. The numbers are saved, as above.</summary>
@@ -39,7 +43,9 @@ namespace Lantern.Rules
         /// <summary>A ceiling that climbs to the right: solid above the slope.</summary>
         CeilingRisesRight = 3,
         /// <summary>A ceiling that climbs to the left.</summary>
-        CeilingRisesLeft = 4
+        CeilingRisesLeft = 4,
+        /// <summary>The bottom half.</summary>
+        Half = 5
     }
 
     /// <summary>What has turned a Block. It keeps its kind. The numbers are saved, as above.</summary>
@@ -54,9 +60,9 @@ namespace Lantern.Rules
     /// <summary>What is at one Spot: a Block or air, and the wall behind it. Six bytes.</summary>
     public readonly struct Block : IEquatable<Block>
     {
-        internal const BlockKind NewestKind = BlockKind.BrassOre;
+        internal const BlockKind NewestKind = BlockKind.ColdIronOre;
         internal const WallKind NewestWall = WallKind.Stone;
-        internal const BlockShape NewestShape = BlockShape.CeilingRisesLeft;
+        internal const BlockShape NewestShape = BlockShape.Half;
         internal const Sickness NewestSickness = Sickness.Hurry;
 
         public readonly BlockKind Kind;
@@ -75,6 +81,9 @@ namespace Lantern.Rules
 
         /// <summary>A player put it here, so no spreading evil may take it.</summary>
         public bool IsPlaced => (Marks & PlacedBit) != 0;
+
+        /// <summary>The Tether can take hold of it.</summary>
+        public bool HoldsThread => !IsOff && Digging.GroundOf(Kind) >= Ground.Firm;
 
         /// <summary>A natural Block, as the World maker puts it. What a player builds comes from Placed.</summary>
         public Block(BlockKind kind, BlockShape shape = BlockShape.Full, WallKind wall = WallKind.None)
@@ -105,6 +114,12 @@ namespace Lantern.Rules
 
         /// <summary>The same Block switched off or on by a machine.</summary>
         public Block Switched(bool off) => new Block(Kind, Shape, Wall, off ? Marks | OffBit : Marks & ~OffBit);
+
+        /// <summary>The same Block in another shape. Air has none.</summary>
+        public Block Shaped(BlockShape shape) => new Block(Kind, shape, Wall, Marks);
+
+        /// <summary>The same Block or air with another wall behind it, or with none.</summary>
+        public Block Walled(WallKind wall) => new Block(Kind, Shape, wall, Marks);
 
         public bool Equals(Block other) => Kind == other.Kind && Wall == other.Wall && Shape == other.Shape && Marks == other.Marks;
         public override bool Equals(object other) => other is Block block && Equals(block);

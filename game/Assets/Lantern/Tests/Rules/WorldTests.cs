@@ -149,6 +149,25 @@ namespace Lantern.Tests.Rules
         }
 
         [Test]
+        public void AnotherShapeOrWallLeavesTheRestAlone([Values] Sickness sickness, [Values] bool off, [Values] bool placed)
+        {
+            Block Make(BlockShape shape, WallKind wall) =>
+                (placed ? new Block(BlockKind.None, wall: wall).Placed(BlockKind.Silt, shape) : new Block(BlockKind.Silt, shape, wall))
+                .Turned(sickness).Switched(off);
+            Block block = Make(BlockShape.RisesLeft, WallKind.Stone);
+
+            Assert.AreEqual(Make(BlockShape.Half, WallKind.Stone), block.Shaped(BlockShape.Half));
+            Assert.AreEqual(Make(BlockShape.RisesLeft, WallKind.None), block.Walled(WallKind.None));
+        }
+
+        [Test]
+        public void AirGetsAWallButNoShape()
+        {
+            Assert.AreEqual(new Block(BlockKind.None, wall: WallKind.Stone), default(Block).Walled(WallKind.Stone));
+            Assert.AreEqual(default(Block), default(Block).Shaped(BlockShape.Half));
+        }
+
+        [Test]
         public void ADugOutOrNewBlockKeepsNoMarkOfTheOldOne()
         {
             Block old = default(Block).Placed(BlockKind.Stone).Turned(Sickness.Hurry).Switched(true);
@@ -374,9 +393,9 @@ namespace Lantern.Tests.Rules
         [Test]
         public void TheNumbersInSavedWorldsNeverChange()
         {
-            Assert.AreEqual(new[] { "None=0", "Frame=1", "Stone=2", "Rubble=3", "Silt=4", "Timber=5", "BrassOre=6" }, Numbers<BlockKind>());
+            Assert.AreEqual(new[] { "None=0", "Frame=1", "Stone=2", "Rubble=3", "Silt=4", "Timber=5", "BrassOre=6", "HardStone=7", "ColdIronOre=8" }, Numbers<BlockKind>());
             Assert.AreEqual(new[] { "None=0", "Stone=1" }, Numbers<WallKind>());
-            Assert.AreEqual(new[] { "Full=0", "RisesRight=1", "RisesLeft=2", "CeilingRisesRight=3", "CeilingRisesLeft=4" }, Numbers<BlockShape>());
+            Assert.AreEqual(new[] { "Full=0", "RisesRight=1", "RisesLeft=2", "CeilingRisesRight=3", "CeilingRisesLeft=4", "Half=5" }, Numbers<BlockShape>());
             Assert.AreEqual(new[] { "None=0", "Hush=1", "Crumble=2", "Hurry=3" }, Numbers<Sickness>());
         }
 
@@ -393,6 +412,13 @@ namespace Lantern.Tests.Rules
             received.Unpack(sent.Pack(new Chunk(0, 0)));
 
             AssertSame(sent, received);
+        }
+
+        [Test]
+        public void EveryShapeFitsInThreeBitsBesideTheMarks()
+        {
+            // docs/sandbox/living-world.md: shape and marks may one day share a byte in memory. Platforms still have to come.
+            Assert.Less((int)Last<BlockShape>(), 7);
         }
 
         private static T Last<T>() where T : Enum => Enum.GetValues(typeof(T)).Cast<T>().Last();
