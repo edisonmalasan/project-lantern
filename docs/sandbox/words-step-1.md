@@ -346,7 +346,7 @@ The button's picture stands in front: **[E]** *Open the chest*. At most seven wo
 | `load.character_spare` | This character's file was damaged. |
 | `load.spare.do` | We opened the last good one, from {when}. |
 | `load.none_good` | This file is damaged, and no good copy is left. |
-| `load.none_good.do` | We kept the file. Please send it to us. |
+| `load.none_good.do` | We kept the file. |
 | `load.in_use` | This World is already open in another game. |
 | `join.joining` | Going to your friend... |
 | `join.arriving` | The World is coming. One moment. |
