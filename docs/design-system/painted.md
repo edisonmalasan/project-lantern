@@ -1,6 +1,6 @@
 # How a painted creature becomes game art
 
-By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **A plan. Nothing of it has been tried;** the first try is [the Hill Ram](test-hill-ram.md).
+By the Art Director, 2026-12-25, for [decision 69](../decisions.md). **The first try works, two checks are open:** [the Hill Ram](test-hill-ram.md). What a whole land needs: [the Long Meadow](painted-meadow.md).
 
 **My recommendation: mixed.** Creatures, bosses and far views painted. Players, warnings, signs and the display stay drawn as code. Ground and furniture stay for now. **Only if the Hill Ram passes its test.** If it fails, creatures are drawn as code from the same new ideas.
 
@@ -51,7 +51,7 @@ The list of the first World has 216 names now.
 | **Warnings, attacks, thread, hooks** | – | **Never painted.** They must be exact and plain, and louder than all else |
 | **Weapons in the hand, small signs, display** | 38 and the display | **Stay code.** They must match the players and be read at once |
 | **Icons** | 55 | Stay. Small and clear beats painted |
-| **Ground, edges, pieces** | 47 | **Stay for now.** They must join themselves without a seam in every direction, which image tools do badly. Then perhaps more brush texture by code |
+| **Ground, edges, pieces** | 47 | **To be tried:** surface painted, shape by code ([the list](painted-meadow.md)). They must join themselves without a seam in every direction, which image tools do badly. Then perhaps more brush texture by code |
 | **What stands in the World** | 46 | Stay for the first World. A few large ones (tree, forge) may be painted later if they look poor beside creatures |
 | **The six Mobs of the city** | 30 | **To be painted again, last.** They work and can be played as they are. The Meadow first |
 | **The Bell** | – | Stays until the first painted boss is in. Then compare |
