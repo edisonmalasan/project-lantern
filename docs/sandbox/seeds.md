@@ -110,3 +110,67 @@ A *place* keeps 8 from every boss place; a *way* only must not cut into one.
 ### One correction
 
 **Dry City** empties pools, but keeps water in the Cisterns and in boss places, or The Little Minute could not be fought.
+
+## 2. Seeds that change the World's shape
+
+The maker's steps and checks are numbered in [places, part two](places-two.md#3-what-the-world-maker-must-do-more). New ones here: steps 28 to 30, checks C45 on.
+
+| Step | Does | After |
+|---|---|---|
+| 28 | Reserve the rectangles of the chosen seeds (section 1 above) | 16 |
+| 29 | **Reshape:** Only Roofs takes rock away; No Sky puts rock in | 6 |
+| 30 | **Turn:** Already Turned | 19 |
+
+Whatever the seed, **C28 stays: from the start to every main boss's door and back, alone.**
+
+### Already Turned
+
+| What | Number |
+|---|---|
+| Step 30 | lay the [great stripe](living-world.md#3-spreading-and-cleaning) (40 wide, 250 to 450 from the start) and the Hurry's patches; take away the sea water that carries its mark; open what the Turning Point opens in the ground |
+| Stronger Mobs | **only inside the two stripes,** until Long Patience is beaten. Elsewhere Mobs are as in any new World. A new player is not met by stage 6 at the door |
+| Locks | stay. Forge 6, the fifth slot and the rest still come from Long Patience; new ores lie there, but the pick for them does not exist yet |
+| Long Patience | still there and still to be beaten; winning it does not turn the World a second time |
+| Boss places | get no sick Spot and keep their water (their water carries no sea mark) |
+| Checks | **C30** changes: the stripes are allowed, 250 or more from the start. **C50** new: stripes there, sea gone, boss places untouched |
+
+### No Sky
+
+The old sheet said "ground line at y = top − 8". **The street stays where it is,** so that no place has to move.
+
+| What | Number |
+|---|---|
+| The street | becomes a gallery 24 high, y 450 to 473, with everything on it |
+| Above it | step 29 fills stone from y 474 to 591. The new ground is at y 592, with 8 rows of sky |
+| High places | Brass Contrary's roofs, the Great Clock, the towers, Drifting Roofs: hollows in the rock, at their own places |
+| Shafts | 5 wide, a platform every third row: one under each tower, one to Brass Contrary (the Windy Roofs' slate lines its hollow), the lift's to the Great Clock, one to the new ground 100 columns from the start |
+| Weather | the gallery is indoors. Rain, wind and falling lights happen on the new ground only |
+| Checks | C10, C11 stay (the street is the same). **C39** stays, through the shaft. **C51** new: between y 474 and 591 there is no air outside places and shafts |
+
+**This replaces** what [places, part two](places-two.md#5-the-five-seed-pairs) said about hollows with their tops at the ground.
+
+### Only Roofs
+
+| What | Number |
+|---|---|
+| Kept | each chamber with a ceiling 3 thick and a floor 2 thick; each way with a floor 2 thick; each reserved place with 3 of stone round it; pools with walls 3 thick; the street, 6 thick |
+| Gone | all other rock between y 100 and 449, and its back walls |
+| The net | the Low Fires, y 0 to 99, stay whole |
+| Back up | from the Low Fires, a ladder of platforms to the street every 100 columns. And holding Heal takes you to your lamp, as always |
+| Ways to places | every door gets a bridge, 2 thick, to the nearest way |
+| Ores | the same amounts, put into what is kept |
+| Checks | C08 and C14 stay. **C52** new: every door and chamber floor a round trip without digging, and a way back up from every 100 columns of the Low Fires |
+
+### Springy
+
+| What | Number |
+|---|---|
+| A landing after **6 Blocks** or more of fall | you bounce to half the height fallen, at most 12 |
+| Again | each bounce half of the last; under 3 you stand |
+| Stop it | hold down as you land |
+| Not | in a fight with an awake boss, and never for Mobs or things |
+| World maker | **nothing differs,** and no check changes. The test walker does not use bounces, so it asks less than you can do |
+
+### Far Homes
+
+See section 3. **C02** changes (one start and four home lamps); **C53** is new.

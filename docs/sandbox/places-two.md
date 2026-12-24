@@ -71,7 +71,7 @@ Not reserved, because they stand where the player or the sickness is.
 
 ### How the awkward ones work
 
-- **Towers.** The default rectangles are kept empty by the maker and hold mist. If somebody has built there, or a Base is within 100, the Host takes another free 64 × 44 in the same quarter of the High Spray; if there is none, the tower waits and says why. **Chime rope:** hooks every 5 Blocks from the tower down to 6 above the ground, so no wings are needed.
+- **Towers.** The default rectangles are kept empty by the maker and hold mist. If somebody has built there, or a Base is within 100, the Host takes another free 64 × 44 in the same quarter of the High Spray; if there is none, the tower waits and says why. **Chime rope:** from the tower down to 6 above the ground, a small platform every third row and a hook every 5, so no wings are needed and the test walker can climb it.
 - **The porter** walks from the ramp to the far edge, about 1,650 Blocks. As the boss sheet says, he stands still while nobody is near (150 Blocks), so he costs the Host nothing then.
 - **Hurry places** (Fairground, Ballroom): the Hurry's patches at the Turning Point start **in these two rectangles first**, unless a Base is within 60; then the boss can be woken there without the sickness.
 
@@ -227,7 +227,7 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 **Two things these showed:**
 
 - **Bare Streets + One Roof relies on tree seeds** (felled trees drop them, step 5). Seed choices come in step 8, so they will be there.
-- **No Sky breaks the sky places.** With the ground 8 below the top there is no High Spray. The maker must then cut Brass Contrary's arena, the Great Clock and the four towers as **hollows underground** at their `x`, with their tops at the ground. Checks C39 and C40 cover it.
+- **No Sky keeps every place where it is:** the street becomes a gallery, and the high places become hollows in the rock ([seeds](seeds.md#no-sky)).
 
 ## 6. Finds: what lies where
 
