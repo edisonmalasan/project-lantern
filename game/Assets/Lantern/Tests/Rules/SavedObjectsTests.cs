@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using Lantern.Rules;
 using NUnit.Framework;
+using Stack = Lantern.Rules.Stack;
 
 namespace Lantern.Tests.Rules
 {

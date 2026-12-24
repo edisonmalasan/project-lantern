@@ -331,7 +331,7 @@ namespace Lantern.Tests.Rules
             Assert.Throws<ArgumentNullException>(() => new BlockHost(world, objects, null));
             Assert.Throws<ArgumentNullException>(() => new WorldObjects(null));
             Assert.Throws<ArgumentNullException>(() => host.Decide(Wick, default, Player, null, bag, Character));
-            Assert.Throws<ArgumentNullException>(() => host.Decide(Wick, default, Player, Nobody, null));
+            Assert.Throws<ArgumentNullException>(() => host.Decide(Wick, default, Player, Nobody, null, Character));
         }
     }
 }
