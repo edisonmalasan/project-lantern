@@ -157,6 +157,8 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | 24 | 7 | Works halls, Glass hall, Drifting Roofs, fairground; **old mains**: 6 in a Small World, 9 in Medium, 12 in Large, in the Deep Halls and Low Fires, never within 30 of a reserved rectangle | 17 |
 | 25 | 8 | Star Machine, towers' mist, Great Clock; **twelve veins of silver roots**, 3 Blocks each, in the Wild Glasshouse, 8 or more apart, each with 40 Blocks of root soil round it | 17 |
 | 26 | 8 | Special and secret seeds change the recipe **before** step 1 | – |
+| 31 | when the Low Fires are first made | **Ember ore** ([below](#ember-ore-and-the-twelve-spare-flames)) | 20 |
+| 32 | 3 | **Spare flames** of a Small World | 17 |
 
 **What is made during play** is not the maker's: the stripe of the Turning Point, Hurry patches, new ores after bosses, spare flames at a Falling Hour. Each has its own test.
 
@@ -185,6 +187,29 @@ The rules of [the first World maker](first-world-maker.md) stay. A new step take
 | C43 | 7 | Does each old main have room for one swing round it, and is there free ground for its 8 veins, 30 or more from the start? |
 | C44 | 8 | Has each vein of silver roots its 40 Blocks of root soil? |
 | C55 | 4 | Is Dab's ice hollow there, under the Sunk Streets, reached with a round trip? (C45 to C54 are the [seeds'](seeds.md)) |
+
+| C56 | with 31 | Are there 30 veins of Ember ore, all in the Low Fires, none within 8 of a reserved rectangle, at least 6 in each quarter of the columns? |
+| C57 | 3 | Do the spare flames stand as the table says, each reached as it says? |
+
+### Ember ore, and the twelve spare flames
+
+**Ember ore.** A Small World has **30 veins of 4 to 6** (about 150 Blocks, so about 300 white slag: two players need about 180 for their gear, and Furnace Cooks drop it too). Rows 8 to 92, veins 8 or more apart, at least 6 in each quarter (500 columns). It is laid in every new World from the day the Low Fires exist, though nobody can dig it before the pick of stage 7: a saved World is never made again.
+
+**Spare flames: 12** ([the finds sheet](finds.md) asks for them; 10 can be used). Columns are those of the table in section 1 and mirror with the World.
+
+| No. | Layer | Columns | Rows | Reached |
+|---|---|---|---|---|
+| 1 | Roofline, a cellar under the Lamp Streets | 660–850 | 425–445 | without digging |
+| 2 | Under-streets, below the Candle Works | 340–620 | 290–400 | without digging |
+| 3 | Under-streets, the Sunk Streets | 1240–1359 | 290–400 | without digging |
+| 4 | Under-streets, the Salt Galleries | 1440–1600 | 290–400 | without digging |
+| 5 to 9 | Deep Halls, one in each | 170–420, 480–740, 800–1100, 1240–1560, 1700–1850 | 110–270 | digging with a pick of stage 3 or lower |
+| 10 | High Spray, on the Windy Roofs | 300–659 | 505–570 | with the thread, from a roof |
+| 11, 12 | Low Fires, west and east | 200–900, 1100–1800 | 10–90 | digging with that layer's pick |
+
+- Each stands on firm ground in a **nook open on one side to a cave or a street**, so that its light is seen before it is reached.
+- Not in a reserved rectangle nor within 20 of one; any two are 150 or more columns, or 80 or more rows, apart.
+- **Medium and Large Worlds** get their counts with the rest of their tables, after the measurement in Unity.
 
 **For the Lead Programmer:** C28, C32 and C41 on 2000 × 600 are slow with a walker that tries every cell. Walk chunk by chunk and stop when the target is met. Measure before promising 20 seconds.
 
@@ -268,6 +293,8 @@ So one new line for the screen, and four pairs the UI/UX Designer can let be.
 | Salt Galleries | carrier's chest | *Butter Dish* | second road |
 
 ### Other chests
+
+What lies beside the thing in this table: [what a pot and a chest hold](finds.md).
 
 | Chest | Holds |
 |---|---|

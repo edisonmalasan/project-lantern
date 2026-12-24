@@ -1,0 +1,674 @@
+# Light: how bright each Spot is (#43). Left out on purpose: what only saves time or memory, such as skipping a Chunk
+# whose version is the same, or reusing a list; with it gone every answer stays the same. Nor the length of the
+# table of glowing kinds: it differs from their count only once their numbers have a gap.
+# How this works: tools/break_rules.py
+
+# What shines
+
+[[break]]
+name = "a source has ten left at the last Spot it reaches"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = 'Strength = tenthsOfABlock + Light.Air;'
+new = 'Strength = tenthsOfABlock;'
+
+[[break]]
+name = "a lamp reaches 12 Blocks"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = 'LampStrength = 120 + Light.Air;'
+new = 'LampStrength = 110 + Light.Air;'
+
+[[break]]
+name = "a lampcap reaches 3 Blocks"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = 'new LightSource(at, 30);'
+new = 'new LightSource(at, 40);'
+
+[[break]]
+name = "a spirit with no Light has a circle of 4 Blocks"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = '40 + (int)('
+new = '50 + (int)('
+
+[[break]]
+name = "a spirit's circle grows with its Light"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = '(int)(40 * held / mostLight)'
+new = '(int)(30 * held / mostLight)'
+
+[[break]]
+name = "Light below nothing counts as nothing"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = 'Math.Max(0, Math.Min(light, mostLight))'
+new = 'Math.Min(light, mostLight)'
+
+[[break]]
+name = "Light above the most counts as the most"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = 'Math.Max(0, Math.Min(light, mostLight))'
+new = 'Math.Max(0, light)'
+
+[[break]]
+name = "a very large Light does not overflow"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = 'long held ='
+new = 'int held ='
+
+[[break]]
+name = "a spirit holds 1 Light or more"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = 'if (mostLight < 1)'
+new = 'if (mostLight < -1)'
+
+[[break]]
+name = "nothing reaches less than nothing"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = 'blocks >= 0 && '
+new = ''
+
+[[break]]
+name = "nothing reaches further than the limit"
+file = "game/Assets/Lantern/Rules/LightSource.cs"
+old = ' && blocks <= Light.MostReach'
+new = ''
+
+# The numbers
+
+[[break]]
+name = "full brightness is 60"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Full = 60;'
+new = 'Full = 50;'
+
+[[break]]
+name = "daylight in the Bright reaches 10"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'DaylightInTheBright = 10,'
+new = 'DaylightInTheBright = 9,'
+
+[[break]]
+name = "daylight in the Dim reaches 3"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'DaylightInTheDim = 3;'
+new = 'DaylightInTheDim = 4;'
+
+[[break]]
+name = "the farthest reach is 32"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'MostReach = 32;'
+new = 'MostReach = 31;'
+
+[[break]]
+name = "a Block takes five times what air takes"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Solid = 5 * Air;'
+new = 'Solid = 4 * Air;'
+
+# How light walks
+
+[[break]]
+name = "the way on a slant is longer"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' * 7 / 5;'
+new = ';'
+
+[[break]]
+name = "a Block takes as much on a slant"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(lost, Math.Min(take[from + acrossBy], take[to - acrossBy])) * 7 / 5'
+new = 'Math.Min(take[from + acrossBy], take[to - acrossBy]) * 7 / 5'
+
+[[break]]
+name = "light does not slip between two Blocks at a corner"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(lost, Math.Min(take[from + acrossBy], take[to - acrossBy]))'
+new = 'lost'
+
+[[break]]
+name = "a Spot keeps the brightest that reaches it"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'if (level[from] - lost <= level[to])'
+new = 'if (level[to] > 0)'
+
+[[break]]
+name = "the brightest Spots pass on first"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'for (int now = MostStrength; now > 0; now--)'
+new = 'for (int now = 1; now <= MostStrength; now++)'
+
+# What a Spot is
+
+[[break]]
+name = "a switched-off Block is see-through"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' || block.IsOff;'
+new = ';'
+
+[[break]]
+name = "what glows takes what air takes"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'open || shines > 0 ? Air : Solid'
+new = 'open ? Air : Solid'
+
+[[break]]
+name = "daylight is born only in open air"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'if (open && block.Wall'
+new = 'if (block.Wall'
+
+[[break]]
+name = "a back wall stops daylight being born"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' && block.Wall == WallKind.None'
+new = ''
+
+[[break]]
+name = "no daylight below the row the caller names"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' && spot.Y >= skyFrom'
+new = ''
+
+[[break]]
+name = "the row the caller names is kept"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'this.skyFrom = skyFrom;'
+new = ''
+
+[[break]]
+name = "daylight does not put out a glow"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'shines = Math.Max(shines, sky);'
+new = 'shines = sky;'
+
+[[break]]
+name = "a kind that reaches 0 does not glow"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'reach == 0 ? 0 : (reach + 1) * Air'
+new = '(reach + 1) * Air'
+
+[[break]]
+name = "a glow table cannot say less than nothing"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'reach < 0 || '
+new = ''
+
+[[break]]
+name = "a glow table cannot say more than the limit"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' || reach > MostReach'
+new = ''
+
+# What the caller says
+
+[[break]]
+name = "a World is needed"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' ?? throw new ArgumentNullException(nameof(world))'
+new = ''
+
+[[break]]
+name = "a rectangle is at least one wide"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'if (width < 1)'
+new = 'if (width < -1)'
+
+[[break]]
+name = "a rectangle is at least one high"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'if (height < 1)'
+new = 'if (height < -1)'
+
+[[break]]
+name = "daylight is not less than nothing"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'daylight < 0 || '
+new = ''
+
+[[break]]
+name = "daylight is not more than the limit"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' || daylight > MostReach'
+new = ''
+
+[[break]]
+name = "no daylight means no daylight at all"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'daylight == 0 ? 0 : (daylight + 1) * Air'
+new = '(daylight + 1) * Air'
+
+# Seeing what shines from outside the named rectangle
+
+[[break]]
+name = "the sources are looked at to know how far round to read"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'most = Math.Max(most, source.Strength);'
+new = ';'
+
+[[break]]
+name = "daylight is looked at to know how far round to read"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(skyNow, mostGlow)'
+new = 'mostGlow'
+
+[[break]]
+name = "glowing Blocks are looked at to know how far round to read"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(skyNow, mostGlow)'
+new = 'skyNow'
+
+[[break]]
+name = "never less far round than a lamp needs"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(most, LightSource.LampStrength) / Air'
+new = 'most / Air'
+
+[[break]]
+name = "read far round on the left"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'left = Math.Max(inLeft - margin, 0);'
+new = 'left = inLeft;'
+
+[[break]]
+name = "read far round below"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'bottom = Math.Max(inBottom - margin, 0);'
+new = 'bottom = inBottom;'
+
+[[break]]
+name = "read far round on the right"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'across = Math.Min(inRight + margin, world.Width) - left;'
+new = 'across = inRight - left;'
+
+[[break]]
+name = "read far round above"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'up = Math.Min(inTop + margin, world.Height) - bottom;'
+new = 'up = inTop - bottom;'
+
+[[break]]
+name = "nothing is read beyond the right of the World"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Min(inRight + margin, world.Width)'
+new = '(inRight + margin)'
+
+[[break]]
+name = "nothing is read above the World"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Min(inTop + margin, world.Height)'
+new = '(inTop + margin)'
+
+# Asking
+
+[[break]]
+name = "asking left of the rectangle is an error"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'x < 0 || '
+new = ''
+
+[[break]]
+name = "asking right of the rectangle is an error"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'x >= width || '
+new = ''
+
+[[break]]
+name = "asking below the rectangle is an error"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'y < 0 || '
+new = ''
+
+[[break]]
+name = "asking above the rectangle is an error"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' || y >= height)'
+new = ')'
+
+[[break]]
+name = "outside the World is black"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'return world.Contains(spot) ? Math.Min(level[IndexOf(spot)], Full) : 0;'
+new = 'return Math.Min(level[IndexOf(spot)], Full);'
+
+[[break]]
+name = "nothing reads brighter than full"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Min(level[IndexOf(spot)], Full)'
+new = 'level[IndexOf(spot)]'
+
+# The sources
+
+[[break]]
+name = "a source outside what is read is left alone"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'if (Holds(source.At))'
+new = 'if (true)'
+
+[[break]]
+name = "of two sources on one Spot the stronger shines"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(other, source.Strength)'
+new = 'source.Strength'
+
+[[break]]
+name = "the list of sources starts empty each time"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'shining.Clear();'
+new = ''
+
+[[break]]
+name = "the sources by Spot start empty each time"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'lit.Clear();'
+new = ''
+
+[[break]]
+name = "the sources of last time are remembered"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '(lit, before) = (before, lit);'
+new = ''
+
+# Knowing when to work out everything
+
+[[break]]
+name = "another corner: everything anew"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'corner != this.corner || '
+new = ''
+
+[[break]]
+name = "another width: everything anew"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'width != this.width || '
+new = ''
+
+[[break]]
+name = "another height: everything anew"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'height != this.height || '
+new = ''
+
+[[break]]
+name = "another daylight: everything anew"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'skyNow != sky || '
+new = ''
+
+[[break]]
+name = "a stronger light than ever: everything anew"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' || needed > margin;'
+new = ';'
+
+# Working out only what can change
+
+[[break]]
+name = "a dug or placed Block is seen"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''            if (!anew)
+                ReadWhatChanged();
+'''
+new = ''
+
+[[break]]
+name = "a change of what a Spot takes counts"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'takes == take[i] && '
+new = ''
+
+[[break]]
+name = "a change of what a Spot shines counts"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' && shines == own[i]'
+new = ''
+
+[[break]]
+name = "a Spot that did not change is not marked"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''                        if (takes == take[i] && shines == own[i])
+                            continue;
+'''
+new = ''
+
+[[break]]
+name = "what a changed Spot takes is remembered"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'take[i] = takes;'
+new = ''
+
+[[break]]
+name = "what a changed Spot shines is remembered"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'own[i] = shines;'
+new = ''
+
+[[break]]
+name = "a changed Spot is marked with what newly shines there"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Mark(i, shines);'
+new = 'Mark(i, 0);'
+
+[[break]]
+name = "a new or changed source is marked"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Mark(spot.Key, spot.Value);'
+new = ';'
+
+[[break]]
+name = "a source that only changed its strength is marked"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = ' || was != spot.Value'
+new = ''
+
+[[break]]
+name = "a source that is gone is marked"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Mark(spot.Key, 0);'
+new = ';'
+
+[[break]]
+name = "the old light at a changed Spot says how far to look"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'most = Math.Max(shines, level[i]);'
+new = 'most = shines;'
+
+[[break]]
+name = "in the dark nothing is worked out"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''            if (most == 0)
+                return;
+'''
+new = ''
+
+[[break]]
+name = "light passing a corner is followed one Spot further"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '(most - 1) / Air + 1;'
+new = '(most - 1) / Air;'
+
+[[break]]
+name = "the part to work out starts empty (left and bottom)"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'fromX = fromY = int.MaxValue;'
+new = ''
+
+[[break]]
+name = "the part to work out starts empty (right and top)"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'toX = toY = int.MinValue;'
+new = ''
+
+[[break]]
+name = "nothing changed: an empty rectangle"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''            if (fromX > toX)
+                return default;
+'''
+new = ''
+
+[[break]]
+name = "the rectangle returned starts inside the named one"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'int x = Math.Max(left + fromX, inLeft), y = Math.Max(bottom + fromY, inBottom);'
+new = 'int x = left + fromX, y = bottom + fromY;'
+
+[[break]]
+name = "the rectangle returned ends inside the named one"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'int wide = Math.Min(left + toX + 1, inRight) - x, high = Math.Min(bottom + toY + 1, inTop) - y;'
+new = 'int wide = left + toX + 1 - x, high = bottom + toY + 1 - y;'
+
+[[break]]
+name = "a change outside the named rectangle gives an empty one"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'wide > 0 && high > 0 ? (new Spot(x, y), wide, high) : default'
+new = '(new Spot(x, y), wide, high)'
+
+[[break]]
+name = "what is worked out again starts from what the World shines"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'level[y * across + x] = own[y * across + x];'
+new = ';'
+
+[[break]]
+name = "what is worked out again gets its sources back"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'level[spot.Key] = Math.Max(level[spot.Key], spot.Value);'
+new = ';'
+
+[[break]]
+name = "light comes in from the ring round what is worked out"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''            for (int y = Math.Max(y0 - 1, 0); y <= Math.Min(y1 + 1, up - 1); y++)
+                for (int x = Math.Max(x0 - 1, 0); x <= Math.Min(x1 + 1, across - 1); x++)
+'''
+new = '''            for (int y = y0; y <= y1; y++)
+                for (int x = x0; x <= x1; x++)
+'''
+
+# A rectangle of any size, cut to the World in one place
+
+[[break]]
+name = "the rectangle is cut where the World begins"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(0, Math.Min(end, size))'
+new = 'Math.Min(end, size)'
+
+[[break]]
+name = "the rectangle is cut where the World ends"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(0, Math.Min(end, size))'
+new = 'Math.Max(0, end)'
+
+[[break]]
+name = "the far right end is counted in long"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '(long)corner.X + width'
+new = 'corner.X + width'
+
+[[break]]
+name = "the far top end is counted in long"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '(long)corner.Y + height'
+new = 'corner.Y + height'
+
+[[break]]
+name = "how far right of the corner is asked is counted in long"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '(long)spot.X'
+new = 'spot.X'
+
+[[break]]
+name = "how far above the corner is asked is counted in long"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '(long)spot.Y'
+new = 'spot.Y'
+
+# The grid only grows
+
+[[break]]
+name = "a smaller part keeps the grid"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'if (take.Length < count)'
+new = 'if (take.Length != count)'
+
+[[break]]
+name = "only the Spots counted are read, not the whole grid"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '; i < count; i++)'
+new = '; i < take.Length; i++)'
+
+# Which lights say how far round to read
+
+[[break]]
+name = "a light that cannot reach does not count"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'if (Reaches(source))'
+new = 'if (true)'
+
+[[break]]
+name = "a light outside the World does not count"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '''            if (!world.Contains(source.At))
+                return false;
+'''
+new = ''
+
+[[break]]
+name = "a light counts up to the last Spot it reaches"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '<= (source.Strength - 1) / Air;'
+new = '< (source.Strength - 1) / Air;'
+
+[[break]]
+name = "across and upwards both say whether it reaches"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(x, y)'
+new = 'Math.Min(x, y)'
+
+[[break]]
+name = "how far left of the rectangle it is"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(inLeft - source.At.X, source.At.X - (inRight - 1))'
+new = '(source.At.X - (inRight - 1))'
+
+[[break]]
+name = "how far right of the rectangle it is"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(inLeft - source.At.X, source.At.X - (inRight - 1))'
+new = '(inLeft - source.At.X)'
+
+[[break]]
+name = "how far below the rectangle it is"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(inBottom - source.At.Y, source.At.Y - (inTop - 1))'
+new = '(source.At.Y - (inTop - 1))'
+
+[[break]]
+name = "how far above the rectangle it is"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'Math.Max(inBottom - source.At.Y, source.At.Y - (inTop - 1))'
+new = '(inBottom - source.At.Y)'
+
+[[break]]
+name = "the last column of the rectangle is inRight - 1"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '(inRight - 1)'
+new = 'inRight'
+
+[[break]]
+name = "the last row of the rectangle is inTop - 1"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = '(inTop - 1)'
+new = 'inTop'
+
+[[break]]
+name = "worked out again, it looks only as far as needed now"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'margin = needed;'
+new = 'margin = Math.Max(margin, needed);'
+
+[[break]]
+name = "in between it does not look less far"
+file = "game/Assets/Lantern/Rules/Light.cs"
+old = 'needed > margin;'
+new = 'needed != margin;'
